@@ -22,6 +22,8 @@ Vorgesehene Lernziele, schwierige Fehlerfälle und mögliche Bilder nur im getre
 
 ## Präzisierungen der vorhandenen Folgeprompts
 
+Hinweis: Den Gemini-Folgeprompt gibt es nicht mehr; seit 26.10.2026 (Commit 7a5ecb9) gilt allein `portal/dist/imports/KI-Kommandodatei.md` (Version 2.0 und später).
+
 - In Phase 1 das Transkript in der jeweiligen Originalsprache liefern, bei englischen Videos also Englisch. Die historische Formulierung „italienisches Transkript“ gilt nicht für englische Quellen.
 - Frühere und spätere Richtwerte zur Frageanzahl sind keine Quoten. Ergiebige Strecken benötigen genügend eigenständige Fragen; sehr kurze Clips dürfen kompakt bleiben. Keine Redundanz zur Erfüllung einer Zahl.
 - transcript enthält ausschließlich die Mitschrift und sinnvolle belegte Kennzeichnungen. Prüfstand ausschließlich in reviewNotes, sources und separatem Bericht.
