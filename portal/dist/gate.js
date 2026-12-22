@@ -45,7 +45,7 @@
     const x = findTask(id);
     if (!x) return '';
     const [kind, ic] = KIND[x.kind] || KIND.listening;
-    return `<button class="gate-sample" data-lesson="${esc(id)}" style="--i:${i}"><span class="gate-sample-ico" aria-hidden="true">${icon(ic)}</span><span class="gate-sample-txt"><span class="gate-kind">${kind} · ${esc(x.level)}</span><b lang="it">${esc(x.title)}</b><small>${esc(x.grammar?.topicTitle || x.description || '')}</small></span><span class="gate-go" aria-hidden="true">›</span></button>`;
+    return `<button class="gate-sample" data-lesson="${esc(id)}" style="--i:${i}"><span class="gate-sample-ico" aria-hidden="true">${icon(ic)}</span><span class="gate-sample-txt"><span class="gate-kind">${kind} · ${esc(x.level)}${x.estimatedMinutes ? ` · ${Number(x.estimatedMinutes)} Min.` : ''}</span><b lang="it">${esc(x.title)}</b><small>${esc(x.grammar?.topicTitle || x.description || '')}</small></span><span class="gate-go" aria-hidden="true">›</span></button>`;
   }
 
   // Vorschau aus echten Inhalten (erste Lücke der ersten Probeübung, Titel der Hörübung); nur Dekoration.
