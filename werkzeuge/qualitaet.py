@@ -32,7 +32,7 @@ def check_listening(p, f):
             longest = max(x['options'], key=lambda o: len(o['text']))
             if x['correctOptionId'] == longest['id'] and len(longest['text']) > 1.6 * sorted(len(o['text']) for o in x['options'])[-2]:
                 soft.append(f'{f}/{x["id"]}: richtige Option auffällig am längsten')
-    if not p.get('transcript') and not p.get('series'): soft.append(f'{f}: kein Transkript (Aufgaben ungeprüft am Medium)')
+    if not p.get('transcript') and not p.get('series') and p.get('transcriptPublic') is not False: soft.append(f'{f}: kein Transkript (Aufgaben ungeprüft am Medium)')
     if not p.get('teacherNotes'): soft.append(f'{f}: keine Lehrkraft-Hinweise')
 
 def check_vocab(p, f):

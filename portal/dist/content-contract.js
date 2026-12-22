@@ -223,6 +223,13 @@
           fail('media.end', 'muss nach media.start liegen');
       }
       out.transcript = str(a.transcript, 'transcript', 16000, true);
+      // transcriptPublic: Darf die Mitschrift Lernenden, im Druck und in der Lehrkräfte-Ansicht erscheinen?
+      // true nur bei eigenem Material, gemeinfreien Quellen oder offener Lizenz; false = nie zeigen.
+      // Ohne Angabe gilt transcriptVisible(): fremde Videos (youtube, film, link) aus, eigene Texte und Audio an.
+      if (a.transcriptPublic !== undefined) {
+        if (typeof a.transcriptPublic !== 'boolean') fail('transcriptPublic', 'true oder false erwartet');
+        else out.transcriptPublic = a.transcriptPublic;
+      }
       if (a.series !== undefined) out.series = id(a.series, 'series');
       if (a.seriesTitle !== undefined) out.seriesTitle = str(a.seriesTitle, 'seriesTitle', 80);
       if (a.levelLabel !== undefined) out.levelLabel = str(a.levelLabel, 'levelLabel', 40);
@@ -690,7 +697,16 @@
     }
     return { got: list.filter(x => x[1]).length, max: list.length, units: Object.fromEntries(list) };
   }
-  const api = { validatePackage, assessAnswer, scoreAnswer, containsKey, phraseHas: containsKey, sameFix: fixedError, normAnswer, LANGUAGES, QUESTION_TYPES };
+  /* Mitschrift nur zeigen, wenn die Rechte am Text eindeutig frei sind (Urheberrecht des Kanals bzw. Verlags):
+     transcriptPublic true → zeigen, false → nie; ohne Angabe sind fremde Videos (youtube, film, link) aus. */
+  function transcriptVisible(x) {
+    if (!x || typeof x.transcript !== 'string' || !x.transcript.trim()) return false;
+    if (x.transcriptPublic === true) return true;
+    if (x.transcriptPublic === false) return false;
+    const t = x.media && x.media.type;
+    return !(t === 'youtube' || t === 'film' || t === 'link');
+  }
+  const api = { validatePackage, transcriptVisible, assessAnswer, scoreAnswer, containsKey, phraseHas: containsKey, sameFix: fixedError, normAnswer, LANGUAGES, QUESTION_TYPES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TheisContent = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

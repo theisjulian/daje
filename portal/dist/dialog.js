@@ -385,7 +385,7 @@ printTeaching = function (solutions) {
     dlgBlock('Ausgabe', dlgSeg('data-hb="mode"', 'hb-mode', [[0, 'Aufgabenblatt'], [1, 'Lösungen'], [2, 'Kurzer Schlüssel']], solutions === 2 ? 2 : solutions ? 1 : 0)) +
     dlgBlock('Sprache der Anweisungen', dlgSeg('data-instr="pref"', 'instr', [['target', 'Zielsprache'], ['de', 'Deutsch']], instrPref)) +
     dlgBlock('Design', dlgDesigns()) + dlgBlock('Schrift', dlgFonts()) + dlgBlock('Farbe', dlgAccents()) +
-    dlgBlock('Zusätze', x.kind === 'grammar' ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="rule" ${hbOpt.rule !== false ? 'checked' : ''}><span>Merkkasten mitdrucken</span></label>` : `<label class="dlg-check"><input type="checkbox" data-hb-opt="link" ${hbOpt.link ? 'checked' : ''}><span>Link zum Anhören aufdrucken</span></label>${x.transcript ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="transcript" ${hbOpt.transcript ? 'checked' : ''}><span>Transkript bei den Lösungen</span></label>` : ''}`);
+    dlgBlock('Zusätze', x.kind === 'grammar' ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="rule" ${hbOpt.rule !== false ? 'checked' : ''}><span>Merkkasten mitdrucken</span></label>` : `<label class="dlg-check"><input type="checkbox" data-hb-opt="link" ${hbOpt.link ? 'checked' : ''}><span>Link zum Anhören aufdrucken</span></label>${transcriptShown(x) ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="transcript" ${hbOpt.transcript ? 'checked' : ''}><span>Transkript bei den Lösungen</span></label>` : ''}`);
   if ($('teaching-dialog')?.open) $('teaching-dialog').close();
   dlgShow({ title: x.title, side, paper: hbHTML(x, !!solutions) });
 };

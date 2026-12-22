@@ -1009,14 +1009,19 @@ function toolsHTML(x, state, preview) {
   const words = hasWords
     ? `<section class="tool-card"><div class="eyebrow">Passend dazu</div><h3>Wörter zu dieser Übung</h3><p>Bereite dich mit Wortschatz vor oder wiederhole nach dem Hören.</p><button class="button secondary" data-portal="related-words">Wörter ansehen${x.vocabulary?.length ? ' · ' + x.vocabulary.length : ''}</button></section>`
     : '';
-  const transcript =
-    x.kind !== 'grammar' && (teacher || transcriptForDisplay(x.transcript))
-      ? `<details class="tool-card listen-transcript" ${state.transcriptOpened || (teacher && x.transcript) ? 'open' : ''}><summary>Transkript</summary>
+  // Mitschrift nur bei freien Rechten (TheisContent.transcriptVisible) – für Lernende, Druck und Lehrkräfte gleich.
+  const shown = x.kind !== 'grammar' ? transcriptShown(x) : '';
+  const transcript = shown
+    ? `<details class="tool-card listen-transcript" ${state.transcriptOpened || teacher ? 'open' : ''}><summary>Transkript</summary>
     ${label ? `<div class="origin-line"><span class="flag">${esc(label)}</span>${teacher && isWorkingLesson(x) ? '<span class="flag">Nicht am Audio geprüft</span>' : ''}</div>` : ''}
-    <p class="transcript-text" lang="${x.language}">${esc(transcriptForDisplay(x.transcript) || 'Für diese Übung ist noch kein Transkript hinterlegt.').replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, '<span class="ts">$1</span>')}</p></details>`
+    <p class="transcript-text" lang="${x.language}">${esc(shown).replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, '<span class="ts">$1</span>')}</p></details>`
+    : '';
+  const noTranscript =
+    x.kind !== 'grammar' && !shown && ['youtube', 'film', 'link'].includes(x.media?.type)
+      ? '<p class="muted no-transcript">Keine Mitschrift: Die Rechte am gesprochenen Text liegen beim Kanal. Alle Aufgaben lassen sich mit dem Video lösen.</p>'
       : '';
   return `${words}${transcript}
-  <details class="tool-card listen-sources"><summary>Quelle und Hinweise</summary>${sources}${teacher ? x.reviewNotes.map(t => `<p class="muted">${esc(t)}</p>`).join('') : ''}</details>`;
+  <details class="tool-card listen-sources"><summary>Quelle und Hinweise</summary>${sources}${noTranscript}${teacher ? x.reviewNotes.map(t => `<p class="muted">${esc(t)}</p>`).join('') : ''}</details>`;
 }
 
 function seriesSwitcher(x) {

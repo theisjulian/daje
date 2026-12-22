@@ -661,7 +661,8 @@ function editorFormHTML(item) {
     <section class="ed-box"><h3>Medium</h3>
       ${edField('Art', edSel('mediaType', ['youtube', 'audio', 'speech'].includes(m.type) ? m.type : m.type, [['youtube', 'YouTube-Video'], ['audio', 'Audiodatei (Link)'], ['speech', 'Text vorlesen lassen'], ...(['youtube', 'audio', 'speech'].includes(m.type) ? [] : [[m.type, m.type]])]))}
       ${mediaFields}
-      <details><summary>Transkript (optional)</summary>${edField('', `<textarea data-ed="transcript" rows="6" maxlength="40000">${esc(x.transcript || '')}</textarea>`, 'Lernende können es als Hilfe öffnen. Liedtexte nur, wenn du sie verwenden darfst.')}</details>
+      <details><summary>Transkript (optional)</summary>${edField('', `<textarea data-ed="transcript" rows="6" maxlength="40000">${esc(x.transcript || '')}</textarea>`, 'Dient dir zum Prüfen der Aufgaben. Lernende sehen es nur, wenn du es unten freigibst.')}
+        <label class="dlg-check"><input type="checkbox" data-ed="transcriptPublic" ${TheisContent.transcriptVisible({ ...x, transcript: 'x' }) ? 'checked' : ''}><span>Lernenden als Hilfe zeigen – nur bei eigenem Material, gemeinfreien Quellen oder offener Lizenz (fremde Videos: aus)</span></label></details>
     </section>
     ${tasksBox()}${open ? '' : rights}`;
 }
@@ -1047,6 +1048,7 @@ document.addEventListener('input', e => {
   } else if (k === 'audio') x.media.url = t.value.trim();
   else if (k === 'speech') x.media.text = t.value;
   else if (k === 'transcript') x.transcript = t.value;
+  else if (k === 'transcriptPublic') x.transcriptPublic = t.checked;
   else if (k === 'gTopic') edSetTopic(x, t.value);
   else if (k === 'gRule') x.grammar.rule = t.value;
   else if (k === 'gRuleHelp') x.grammar.ruleHelp = t.value;
@@ -1270,7 +1272,7 @@ const KI_DEFAULT = {
   transcript: '',
   wishes: '',
   answer: '',
-  showTranscript: true,
+  showTranscript: false,
   structure: 'durchgaenge'
 };
 let kiForm = null; // erst bei Bedarf laden (read/save stehen in app.js, das später geladen wird)
@@ -1315,7 +1317,7 @@ function kiPanelHTML() {
       <label class="field">Transkript<textarea data-ki="transcript" rows="7" placeholder="Transkript hier einfügen …">${esc(f.transcript)}</textarea></label>
       <details class="ki-help"><summary>So kopierst du das Transkript bei YouTube</summary><p>Unter dem Video auf „… mehr“ tippen, dann „Transkript anzeigen“. Im Transkript-Fenster den Text markieren und kopieren (am Computer: hineinklicken, Strg/⌘ + A, Strg/⌘ + C). Zeitmarken dürfen mitkopiert werden. Ohne Transkript kann nur Gemini das Video selbst anhören, das ist aber weniger zuverlässig.</p></details>
       <label class="field">Wünsche (optional)<input data-ki="wishes" value="${esc(f.wishes)}" placeholder="z. B. Schwerpunkt Wortschatz Essen, Klasse 9"></label>
-      <label class="dlg-check"><input type="checkbox" data-ki="showTranscript" ${f.showTranscript ? 'checked' : ''}><span>Transkript in der Übung als Hilfe anzeigen (bei Liedern und Filmen aus)</span></label>
+      <label class="dlg-check"><input type="checkbox" data-ki="showTranscript" ${f.showTranscript ? 'checked' : ''}><span>Transkript in der Übung als Hilfe anzeigen – nur bei eigenem Video, gemeinfreiem Material oder offener Lizenz (fremde Videos, Lieder, Filme: aus)</span></label>
     </div></div>
     <div class="ki-step"><span class="ki-n">2</span><div>
       <h3>Auftrag an die KI</h3>
@@ -1354,6 +1356,7 @@ function kiInputs() {
     wishes: f.wishes,
     structure: f.structure,
     keepTranscript: f.showTranscript && !['lied', 'film'].includes(f.kind),
+    transcriptPublic: f.showTranscript && !['lied', 'film'].includes(f.kind),
     transcriptOrigin: /\d:\d\d/.test(f.transcript) ? 'provider' : 'own'
   };
 }

@@ -18,7 +18,7 @@
     "type": "youtube",
     "videoId": "-DpfIOInJfY"
   },
-  "transcript": "[00:00] Scusa, potresti dirmi dov'è la stazione per favore?\n[00:05] Certo, vai dritto e poi gira a sinistra.",
+  "transcriptPublic": false,
   "sources": [
     {
       "kind": "external",

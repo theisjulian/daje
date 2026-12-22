@@ -108,7 +108,7 @@
 
   /*
    * ai: Objekt der KI. inp: { language, level, mediaUrl, start, end, transcript, id, citation, rights,
-   *   transcriptOrigin, keepTranscript (Standard true), keepEvidence (Standard true) }
+   *   transcriptOrigin, keepTranscript (Standard true), transcriptPublic (Freigabe für Lernende, nur true/false), keepEvidence (Standard true) }
    * Ergebnis: { pkg, result (validatePackage), evidence, warnings }
    */
   function buildPackage(ai, inp, validate) {
@@ -172,6 +172,8 @@
     if (transcript && inp.keepTranscript !== false) {
       pkg.transcript = transcript.slice(0, 16000);
       pkg.transcriptOrigin = inp.transcriptOrigin || 'provider';
+      // Freigabe für Lernende nur ausdrücklich (eigenes Material, gemeinfrei, offene Lizenz); sonst gilt transcriptVisible().
+      if (typeof inp.transcriptPublic === 'boolean') pkg.transcriptPublic = inp.transcriptPublic;
       if (transcript.length > 16000) warnings.push('Transkript auf 16.000 Zeichen gekürzt.');
     }
     const evidence = checkEvidence(pkg, transcript);

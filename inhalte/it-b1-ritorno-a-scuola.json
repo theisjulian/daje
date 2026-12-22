@@ -18,7 +18,7 @@
     "type": "youtube",
     "videoId": "G9sK8oyPGUM"
   },
-  "transcript": "",
+  "transcriptPublic": false,
   "sources": [
     {
       "kind": "external",
