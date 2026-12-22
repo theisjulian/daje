@@ -74,7 +74,7 @@
    "translations": [
     "das Erklärvideo"
    ],
-   "definition": "Un video che spiega come funziona una cosa.",
+   "definition": "Un breve filmato che spiega come funziona una cosa.",
    "example": "Ho capito la regola grazie a un video esplicativo.",
    "usage": "pl. i video esplicativi",
    "grammar": {
@@ -244,6 +244,7 @@
    "id": "u2-2a-017",
    "target": "valido/-a",
    "translations": [
+    "gültig",
     "wirksam",
     "wertvoll"
    ],
@@ -362,7 +363,7 @@
    "translations": [
     "akzeptabel"
    ],
-   "definition": "Che si può accettare.",
+   "definition": "Che va abbastanza bene, che si può tollerare.",
    "example": "Il prezzo è accettabile.",
    "related": "E acceptable; F acceptable"
   },
@@ -490,7 +491,7 @@
    "translations": [
     "sich anfreunden"
    ],
-   "definition": "Diventare amici.",
+   "definition": "Cominciare un legame di affetto con qualcuno.",
    "example": "In vacanza ho fatto amicizia con due ragazze."
   },
   {
@@ -499,7 +500,7 @@
    "translations": [
     "aufpassen"
    ],
-   "definition": "Stare attento.",
+   "definition": "Essere prudente e concentrato.",
    "example": "Fai attenzione quando attraversi la strada!"
   },
   {
@@ -569,8 +570,8 @@
    "id": "u2-2a-046",
    "target": "fare parte di",
    "translations": [
-    "teilnehmen an",
-    "ein Teil sein von"
+    "zu etw. gehören",
+    "Teil von etw. sein"
    ],
    "definition": "Essere dentro un gruppo.",
    "example": "Faccio parte della squadra di pallavolo."

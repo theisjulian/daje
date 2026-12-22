@@ -52,8 +52,7 @@
    "id": "u1-approccio-003",
    "target": "la piazza",
    "translations": [
-    "der Platz",
-    "die Straße"
+    "der Platz"
    ],
    "definition": "Spazio aperto al centro di una città, circondato da edifici.",
    "example": "In piazza ci sono molte persone.",
@@ -73,7 +72,7 @@
    "translations": [
     "das Zentrum"
    ],
-   "definition": "La zona più importante e centrale di una città.",
+   "definition": "La zona più importante di una città, con monumenti, negozi e uffici.",
    "example": "Il centro è bello.",
    "grammar": {
     "partOfSpeech": "noun",

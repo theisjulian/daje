@@ -205,7 +205,8 @@
    "id": "u4-4b-014",
    "target": "appena",
    "translations": [
-    "eben"
+    "eben",
+    "gerade (erst)"
    ],
    "definition": "Da pochissimo.",
    "example": "Ho appena visto il tuo messaggio.",
@@ -561,14 +562,15 @@
    "translations": [
     "Es tut mir leid."
    ],
-   "definition": "Frase per dire che sei dispiaciuto.",
+   "definition": "Frase per esprimere rammarico o per scusarsi.",
    "example": "Mi dispiace, non posso venire."
   },
   {
    "id": "u4-4b-042",
    "target": "Ci sentiamo!",
    "translations": [
-    "Bis später!"
+    "Wir hören voneinander!",
+    "Bis dann!"
    ],
    "definition": "Si dice per dire che ci si telefona o ci si scrive presto.",
    "example": "Ciao, ci sentiamo domani!",
@@ -578,7 +580,9 @@
    "id": "u4-4b-043",
    "target": "Ci vediamo!",
    "translations": [
-    "Bis später!"
+    "Bis später!",
+    "Bis bald!",
+    "Wir sehen uns!"
    ],
    "definition": "Si dice quando ci si saluta e ci si rivede presto.",
    "example": "Ci vediamo domani a scuola!"

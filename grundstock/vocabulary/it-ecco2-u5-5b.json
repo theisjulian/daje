@@ -252,6 +252,7 @@
    "id": "u5-5b-017",
    "target": "il maschio, i maschi",
    "translations": [
+    "der Junge",
     "der Mann"
    ],
    "definition": "Persona di sesso maschile.",
@@ -330,7 +331,9 @@
    "id": "u5-5b-022",
    "target": "piuttosto",
    "translations": [
-    "eher"
+    "eher",
+    "ziemlich",
+    "lieber"
    ],
    "definition": "In modo abbastanza intenso.",
    "example": "È piuttosto difficile.",
@@ -361,7 +364,7 @@
    "translations": [
     "zu (dreizehnt)"
    ],
-   "definition": "Espressione che indica un gruppo di persone, come in tredici.",
+   "definition": "Espressione che indica quante persone formano un gruppo.",
    "example": "Erano in tredici a tavola.",
    "acceptedAnswers": [
     "in 13",

@@ -108,7 +108,7 @@
    "translations": [
     "Gast-"
    ],
-   "definition": "Che accoglie un ospite a casa.",
+   "definition": "Che accoglie qualcuno in casa propria.",
    "example": "La mia famiglia ospitante ad Amburgo era molto gentile.",
    "family": "l’ospite"
   },
@@ -287,7 +287,7 @@
    "translations": [
     "Freundschaft schließen"
    ],
-   "definition": "Diventare amici.",
+   "definition": "Cominciare un legame di affetto con qualcuno.",
    "example": "Ad Amburgo ho fatto amicizia con due ragazzi."
   },
   {
@@ -324,7 +324,7 @@
    "translations": [
     "die Nordsee"
    ],
-   "definition": "Il mare al nord della Germania.",
+   "definition": "Il mare tra Germania, Danimarca, Paesi Bassi, Gran Bretagna e Norvegia.",
    "example": "D’estate siamo andati al mare del Nord.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -362,7 +362,7 @@
    "translations": [
     "der Strandkorb"
    ],
-   "definition": "Una grande sedia per la spiaggia che protegge dal vento.",
+   "definition": "Una grande sedia di vimini, tipica delle coste tedesche, che protegge dal vento.",
    "example": "Al mare del Nord ci sono tante poltrone da spiaggia.",
    "grammar": {
     "partOfSpeech": "noun",

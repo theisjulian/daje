@@ -32,7 +32,7 @@
    "translations": [
     "die Grundschule"
    ],
-   "definition": "Scuola per i bambini da sei a dieci anni.",
+   "definition": "Primo ciclo di studi, per i bambini da sei a dieci anni.",
    "example": "Alla scuola elementare ho imparato a leggere.",
    "related": "E elementary school",
    "grammar": {
@@ -51,7 +51,7 @@
    "translations": [
     "3-jährige Schule der Sekundarstufe I"
    ],
-   "definition": "Scuola per ragazzi da undici a quattordici anni.",
+   "definition": "Ciclo di studi per ragazzi da undici a quattordici anni.",
    "example": "Alla scuola media studio tre lingue.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -106,7 +106,7 @@
    "translations": [
     "dritte Klasse der Sek. I (entspricht 8. Schuljahr)"
    ],
-   "definition": "Ultimo anno della scuola media italiana.",
+   "definition": "Ultimo anno del ciclo di studi che va dagli 11 ai 14 anni.",
    "example": "In terza media faccio l’esame.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -172,7 +172,7 @@
    "translations": [
     "die Fachoberschule (Sekundarstufe II)"
    ],
-   "definition": "Scuola superiore che prepara a lavori tecnici.",
+   "definition": "Scuola superiore che prepara a lavori nell’industria, nell’informatica o nell’edilizia.",
    "example": "Mio fratello va all’istituto tecnico."
   },
   {
@@ -398,8 +398,7 @@
    "target": "numeroso/-a",
    "translations": [
     "zahlreich",
-    "unzählig",
-    "kinderreich"
+    "kinderreich (Familie)"
    ],
    "definition": "Con molti membri.",
    "example": "Ho una famiglia numerosa.",
@@ -588,7 +587,7 @@
    "tags": [
     "fakultativ"
    ],
-   "definition": "Della Puglia.",
+   "definition": "Della regione del “tacco” d’Italia, con capoluogo Bari.",
    "example": "L’olio pugliese è famoso."
   },
   {

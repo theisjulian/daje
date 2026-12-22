@@ -52,7 +52,7 @@
    "translations": [
     "Auto(mobil)-"
    ],
-   "definition": "Che riguarda le automobili.",
+   "definition": "Che riguarda la produzione di macchine e veicoli.",
    "example": "Torino è famosa per l’industria automobilistica.",
    "usage": "pl. automobilistici/-istiche"
   },
@@ -81,7 +81,7 @@
     "Schiffs-",
     "See-"
    ],
-   "definition": "Che riguarda le navi.",
+   "definition": "Che riguarda la costruzione di imbarcazioni.",
    "example": "A Genova c’è un grande cantiere navale."
   },
   {
@@ -240,7 +240,8 @@
    "id": "u4-approccio-016",
    "target": "il consorzio",
    "translations": [
-    "die Genossenschaft"
+    "das Konsortium",
+    "der Verband"
    ],
    "definition": "Un gruppo di aziende che lavorano insieme.",
    "example": "Il consorzio protegge la qualità del Parmigiano.",
@@ -394,7 +395,7 @@
    "translations": [
     "die Modernität"
    ],
-   "definition": "Il fatto di essere moderno.",
+   "definition": "Il fatto di essere al passo con i tempi.",
    "example": "Milano è il simbolo della modernità italiana.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -423,7 +424,7 @@
    "translations": [
     "verbessern"
    ],
-   "definition": "Rendere migliore.",
+   "definition": "Rendere più bello o più efficace; fare progressi.",
    "example": "Voglio migliorare il mio italiano.",
    "family": "meglio"
   },
@@ -433,7 +434,7 @@
    "translations": [
     "der Arbeitsplatz"
    ],
-   "definition": "Il lavoro di una persona; il luogo dove lavora.",
+   "definition": "L’impiego di una persona; anche il luogo dove lo svolge.",
    "example": "La nuova fabbrica ha creato cento posti di lavoro.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -480,7 +481,7 @@
    "translations": [
     "die Arbeitskraft"
    ],
-   "definition": "Tutte le persone che lavorano o possono lavorare.",
+   "definition": "Tutte le persone occupate o in cerca di occupazione.",
    "example": "Le donne sono metà della forza lavoro.",
    "grammar": {
     "partOfSpeech": "noun",

@@ -71,7 +71,7 @@
    "translations": [
     "Zeitungen austragen"
    ],
-   "definition": "Portare i giornali alle persone.",
+   "definition": "Portare quotidiani e riviste a casa delle persone.",
    "example": "Consegno giornali al mattino."
   },
   {
@@ -80,7 +80,7 @@
    "translations": [
     "(Fahrräder) reparieren"
    ],
-   "definition": "Aggiustare le biciclette rotte.",
+   "definition": "Aggiustare mezzi a due ruote con i pedali.",
    "example": "Riparo biciclette.",
    "acceptedAnswers": [
     "riparare",

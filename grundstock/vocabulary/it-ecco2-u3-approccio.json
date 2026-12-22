@@ -50,7 +50,7 @@
    "id": "u3-approccio-002",
    "target": "la sede",
    "translations": [
-    "der Wohnsitz",
+    "der Sitz",
     "der Firmensitz"
    ],
    "definition": "Luogo principale di un’organizzazione.",
@@ -254,7 +254,7 @@
    "translations": [
     "der Rollstuhl"
    ],
-   "definition": "Sedia con ruote per chi non può camminare.",
+   "definition": "Mezzo con ruote su cui si siede chi non può camminare.",
    "example": "L’ascensore è per chi usa la sedia a rotelle.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -303,7 +303,7 @@
    "translations": [
     "die Rolltreppe"
    ],
-   "definition": "Scala che si muove da sola.",
+   "definition": "Gradini che si muovono da soli, come nei grandi negozi.",
    "example": "Prendiamo la scala mobile.",
    "grammar": {
     "partOfSpeech": "noun",

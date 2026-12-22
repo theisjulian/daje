@@ -50,7 +50,8 @@
    "target": "il caso",
    "translations": [
     "der Fall",
-    "der Vorfall"
+    "der Vorfall",
+    "der Zufall"
    ],
    "definition": "Situazione particolare; anche la sorte.",
    "example": "È un caso molto strano.",
@@ -217,7 +218,7 @@
    "id": "u2-2a-015",
    "target": "fare dei selfie",
    "translations": [
-    "Selbstporträts aufnehmen"
+    "Selfies machen"
    ],
    "definition": "Fotografarsi da soli con il telefono.",
    "example": "Facciamo dei selfie in gita."
@@ -293,7 +294,8 @@
    "id": "u2-2a-022",
    "target": "in seguito",
    "translations": [
-    "darauf(-hin)"
+    "daraufhin",
+    "später"
    ],
    "definition": "Dopo, successivamente.",
    "example": "In seguito ho capito tutto."
@@ -354,7 +356,7 @@
     "verbieten"
    ],
    "definition": "Non permettere.",
-   "example": "Vietano di fumare qui.",
+   "example": "La scuola vieta l’uso del telefono in classe.",
    "related": "L vetare"
   },
   {
@@ -374,7 +376,7 @@
    "translations": [
     "unvermeidbar"
    ],
-   "definition": "Che non si può evitare.",
+   "definition": "Che deve succedere per forza.",
    "example": "È un problema inevitabile."
   },
   {
@@ -404,7 +406,9 @@
    "id": "u2-2a-032",
    "target": "in realtà",
    "translations": [
-    "tatsächlich"
+    "tatsächlich",
+    "eigentlich",
+    "in Wirklichkeit"
    ],
    "definition": "In verità.",
    "example": "In realtà non sono stanco.",
@@ -538,8 +542,9 @@
    "id": "u2-2a-044",
    "target": "la conseguenza",
    "translations": [
-    "das Nachspiel",
-    "die Konsequenz"
+    "die Folge",
+    "die Konsequenz",
+    "das Nachspiel"
    ],
    "definition": "Effetto di un’azione.",
    "example": "La conseguenza è una nota.",

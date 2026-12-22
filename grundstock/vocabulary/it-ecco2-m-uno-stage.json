@@ -214,7 +214,8 @@
    "id": "m-uno-stage-014",
    "target": "frequentare",
    "translations": [
-    "besuchen"
+    "besuchen",
+    "regelmäßig besuchen"
    ],
    "tags": [
     "fakultativ"
@@ -371,7 +372,8 @@
    "id": "m-uno-stage-024",
    "target": "realizzare",
    "translations": [
-    "realisieren"
+    "realisieren",
+    "verwirklichen"
    ],
    "tags": [
     "fakultativ"
@@ -554,12 +556,12 @@
    "id": "m-uno-stage-036",
    "target": "porgere i saluti a qn",
    "translations": [
-    "jdn begrüßen (formell in Briefen)"
+    "jdm Grüße übermitteln (formell, in Briefen)"
    ],
    "tags": [
     "fakultativ"
    ],
-   "definition": "Mandare saluti.",
+   "definition": "Inviare un augurio cortese a qualcuno, nelle lettere formali.",
    "example": "Porgo i miei saluti alla signora.",
    "acceptedAnswers": [
     "porgere i saluti a"
@@ -687,7 +689,8 @@
    "id": "m-uno-stage-045",
    "target": "l’applicazione",
    "translations": [
-    "die Anwendung"
+    "die Anwendung",
+    "die App"
    ],
    "tags": [
     "fakultativ"
@@ -760,8 +763,8 @@
    "id": "m-uno-stage-049",
    "target": "l’istruzione",
    "translations": [
-    "die Ausbildung",
-    "die Weiterbildung"
+    "die Bildung",
+    "die Ausbildung"
    ],
    "tags": [
     "fakultativ"

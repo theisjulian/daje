@@ -88,6 +88,7 @@
    "id": "u6-approccio-005",
    "target": "i pantaloni",
    "translations": [
+    "die Hose",
     "die Hosen"
    ],
    "definition": "Vestito per le gambe.",
@@ -234,6 +235,7 @@
    "id": "u6-approccio-015",
    "target": "blu",
    "translations": [
+    "blau",
     "dunkelblau"
    ],
    "definition": "Colore del mare profondo.",
@@ -350,7 +352,7 @@
     "das Kleid",
     "auch: der Anzug"
    ],
-   "definition": "Abito lungo da donna o indumento in generale.",
+   "definition": "Abito intero da donna; anche indumento in generale.",
    "example": "Ho un vestito rosso.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -410,6 +412,7 @@
    "id": "u6-approccio-028",
    "target": "blu",
    "translations": [
+    "blau",
     "dunkelblau"
    ],
    "definition": "Colore del mare profondo.",

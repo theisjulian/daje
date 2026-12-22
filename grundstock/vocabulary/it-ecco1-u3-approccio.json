@@ -436,7 +436,7 @@
    "translations": [
     "halb (zwei)"
    ],
-   "definition": "Mezz’ora dopo l’una.",
+   "definition": "Trenta minuti dopo l’una.",
    "example": "Torno a casa alle due e mezzo.",
    "acceptedAnswers": [
     "e mezzo",
@@ -570,7 +570,8 @@
    "id": "u3-approccio-042",
    "target": "in ritardo",
    "translations": [
-    "verspätet"
+    "verspätet",
+    "zu spät"
    ],
    "definition": "Dopo l’ora prevista.",
    "example": "Aiuto! Sono già le 8 e 15. Sono in ritardo.",

@@ -31,7 +31,7 @@
    "translations": [
     "Verbinde die (Wörter/Sätze) mit den (Bildern)."
    ],
-   "definition": "Consegna di un esercizio: collega le parole alle immagini.",
+   "definition": "Consegna: unisci ogni elemento all’immagine giusta.",
    "acceptedAnswers": [
     "Abbina le frasi alle vignette.",
     "Abbina le parole alle vignette."
@@ -51,7 +51,7 @@
    "translations": [
     "Ergänze die fehlenden Formen."
    ],
-   "definition": "Consegna: completa le parti mancanti."
+   "definition": "Consegna: scrivi quello che manca."
   },
   {
    "id": "aa-arbeitsauftraege-004",
@@ -67,7 +67,7 @@
    "translations": [
     "Suche die Formen im Text."
    ],
-   "definition": "Consegna: trova le forme nel testo."
+   "definition": "Consegna: individua nel brano gli esempi richiesti."
   },
   {
    "id": "aa-arbeitsauftraege-006",
@@ -83,7 +83,7 @@
    "translations": [
     "Frage (deine/n Mitschüler/in)."
    ],
-   "definition": "Consegna: fai una domanda a un compagno.",
+   "definition": "Consegna: fai una domanda a chi ti siede vicino.",
    "acceptedAnswers": [
     "Chiedi.",
     "Chiedi al tuo compagno.",
@@ -112,7 +112,7 @@
    "translations": [
     "Setze die Sätze richtig fort."
    ],
-   "definition": "Consegna: finisci le frasi."
+   "definition": "Consegna: scrivi come finiscono."
   },
   {
    "id": "aa-arbeitsauftraege-011",
@@ -120,7 +120,7 @@
    "translations": [
     "Kopiere (die Liste) in dein Arbeitsheft."
    ],
-   "definition": "Consegna: riscrivi la lista sul quaderno.",
+   "definition": "Consegna: trascrivi l’elenco a mano per averlo sempre con te.",
    "acceptedAnswers": [
     "Copia nel tuo quaderno.",
     "Copia la lista nel tuo quaderno."
@@ -188,7 +188,7 @@
    "translations": [
     "Bilde richtige Sätze."
    ],
-   "definition": "Consegna: costruisci frasi giuste."
+   "definition": "Consegna: costruisci periodi giusti."
   },
   {
    "id": "aa-arbeitsauftraege-019",
@@ -220,7 +220,7 @@
    "translations": [
     "Setze die Verben in (den Singular / das Perfekt)."
    ],
-   "definition": "Consegna: cambia la forma dei verbi.",
+   "definition": "Consegna: cambia il numero o il tempo delle forme verbali.",
    "acceptedAnswers": [
     "Metti i verbi al singolare.",
     "Metti i verbi al passato prossimo."
@@ -232,7 +232,7 @@
    "translations": [
     "Setze die richtige Form des Verbs ein."
    ],
-   "definition": "Consegna: scegli la forma corretta."
+   "definition": "Consegna: scrivi la coniugazione corretta."
   },
   {
    "id": "aa-arbeitsauftraege-024",
@@ -241,7 +241,7 @@
     "Ordne (die Sätze).",
     "Bringe (die Sätze) in die richtige Reihenfolge."
    ],
-   "definition": "Consegna: metti in sequenza corretta.",
+   "definition": "Consegna: disponi gli elementi nella sequenza corretta.",
    "acceptedAnswers": [
     "Metti nell’ordine giusto.",
     "Metti le frasi nell’ordine giusto."
@@ -261,7 +261,7 @@
    "translations": [
     "Präsentiere die Ergebnisse in der Klasse."
    ],
-   "definition": "Consegna: mostra il lavoro alla classe."
+   "definition": "Consegna: mostra il lavoro ai compagni."
   },
   {
    "id": "aa-arbeitsauftraege-027",
@@ -269,7 +269,7 @@
    "translations": [
     "Erzähl über …"
    ],
-   "definition": "Consegna: racconta a voce."
+   "definition": "Consegna: narra a voce un fatto o un’esperienza."
   },
   {
    "id": "aa-arbeitsauftraege-028",
@@ -294,7 +294,7 @@
    "translations": [
     "Wähle die richtige Zusammenfassung aus."
    ],
-   "definition": "Consegna: scegli quello giusto."
+   "definition": "Consegna: individua la sintesi corretta."
   },
   {
    "id": "aa-arbeitsauftraege-031",
@@ -318,7 +318,7 @@
    "translations": [
     "Finde die Wortpaare."
    ],
-   "definition": "Consegna: collega le parole che vanno insieme."
+   "definition": "Consegna: collega i termini che vanno insieme."
   },
   {
    "id": "aa-arbeitsauftraege-034",

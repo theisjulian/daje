@@ -42,7 +42,7 @@
    "translations": [
     "mit Gewalt"
    ],
-   "definition": "Usando la forza, contro la volontà.",
+   "definition": "Usando la violenza, contro la volontà di qualcuno.",
    "example": "Il bambino non voleva andare, l’hanno portato via quasi a forza.",
    "contrast": "per forza – unbedingt; Forza! – Auf geht’s! Los!"
   },
@@ -135,7 +135,7 @@
    "translations": [
     "fotografieren"
    ],
-   "definition": "Fare una foto.",
+   "definition": "Scattare un’immagine con la macchina o il telefono.",
    "example": "Mi piace fotografare i tramonti."
   },
   {
@@ -325,7 +325,7 @@
    "translations": [
     "das Kreuzfahrtschiff"
    ],
-   "definition": "Una nave enorme per le vacanze in mare.",
+   "definition": "Un enorme battello per le vacanze in mare.",
    "example": "Le navi da crociera sono un problema per Venezia.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -381,7 +381,7 @@
    "translations": [
     "die Vergangenheit"
    ],
-   "definition": "Il tempo che è già passato.",
+   "definition": "Il tempo di prima, che non c’è più.",
    "example": "Nel passato Venezia era una città molto potente.",
    "related": "E past; F le passé",
    "grammar": {
@@ -503,7 +503,7 @@
    ],
    "definition": "Anche se.",
    "example": "Nonostante la pioggia siamo andati in centro.",
-   "usage": "cong."
+   "usage": "+ cong. (Konjunktion: obwohl); + Nomen: trotz"
   },
   {
    "id": "u1-1b-038",

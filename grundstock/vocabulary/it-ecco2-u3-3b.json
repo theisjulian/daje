@@ -269,13 +269,14 @@
    "translations": [
     "Wasser mit Kohlensäure"
    ],
-   "definition": "Acqua con le bollicine.",
+   "definition": "Liquido da bere con le bollicine.",
    "example": "Preferisco l’acqua frizzante."
   },
   {
    "id": "u3-3b-020",
    "target": "la trattoria",
    "translations": [
+    "die Trattoria (einfaches Gasthaus)",
     "italienische Gaststättenart"
    ],
    "definition": "Ristorante semplice con cucina tradizionale.",
@@ -388,7 +389,7 @@
    "id": "u3-3b-029",
    "target": "pagare alla romana",
    "translations": [
-    "Zahlungsart aller Teilnehmer/innen zu gleichen Anteilen"
+    "die Rechnung zu gleichen Teilen aufteilen"
    ],
    "definition": "Dividere il conto in parti uguali.",
    "example": "Paghiamo alla romana."
@@ -479,7 +480,7 @@
    "translations": [
     "stilles Wasser"
    ],
-   "definition": "Acqua senza bollicine.",
+   "definition": "Liquido da bere senza bollicine.",
    "example": "Prendo l’acqua naturale."
   },
   {

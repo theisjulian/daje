@@ -54,9 +54,9 @@ done('it-a2-informazioni-strada', pre, post, notes(['Immagine: una piccola mappa
 # ---- weekend
 pre = Q(); pre.n = 3
 pre.sc(T['P'] + 'Che cosa fai nel fine settimana? Quale lessico serve?', ['Uscire, cenare, fare sport', 'Fare esami', 'Prendere l’aereo di lavoro', 'Pulire la scuola'], 0, 'Lessico del tempo libero.')
-pre.mt(T['P'] + 'Collega verbo e significato.', [('frequentare', 'vedere spesso'), ('chiacchierare', 'parlare in modo leggero'), ('divertirsi', 'passare il tempo in modo piacevole'), ('correre', 'andare di corsa')], 'Verbi del tempo libero.')
+pre.mt(T['P'] + 'Collega verbo e significato.', [('trascorrere', 'passare (il tempo)'), ('chiacchierare', 'parlare in modo leggero'), ('divertirsi', 'passare il tempo in modo piacevole'), ('correre', 'andare di corsa')], 'Verbi del tempo libero.')
 post = Q(); post.n = 5
-post.mc(T['D'] + 'Che cosa fa nel fine settimana? (più risposte)', ['Esce a cena', 'Chiacchiera con le amiche', 'Beve del buon vino', 'Studia per l’esame', 'Lavora in ufficio'], [0, 1, 2], 'Tre attività sociali.')
+post.mc(T['D'] + 'Che cosa fa con le amiche nel fine settimana? (più risposte)', ['Chiacchiera', 'Beve del buon vino', 'Va al cinema', 'Studia per l’esame', 'Gioca a carte'], [0, 1], 'Chiacchierano e bevono del buon vino; cinema, studio e carte non vengono nominati.')
 post.tf(T['D'] + 'Fa sport sempre, ogni giorno.', False, 'Dice “quando ho tempo”.')
 post.sc(T['D'] + 'Con quale domanda comincia questa scena?', ['Come trascorre il fine settimana?', 'Che lavoro fa?', 'Dove abita?', 'Che sport pratica?'], 0, 'La domanda è: “Come trascorre il fine settimana?”')
 post.gf(T['L'] + 'Completa con le forme del testo.', '[[a]] insieme a cena, [[b]] del buon vino e ci divertiamo.', [['usciamo'], ['beviamo']], 'Presente, prima persona plurale.')
@@ -71,10 +71,10 @@ pre.sc(T['P'] + 'Quali hobby conosci in italiano?', ['Sport, teatro, internet', 
 pre.mt(T['P'] + 'Collega parola e spiegazione.', [('il judo', 'arte marziale'), ('il teatro', 'si recita davanti al pubblico'), ('lo sport', 'attività fisica'), ('utile', 'che serve a qualcosa')], 'Parole per capire le risposte.')
 post = Q(); post.n = 7
 post.tf(T['D'] + 'Una persona dedica 5 ore a settimana allo sport.', True, 'Dice “5 ore a settimana”.')
-post.tf(T['D'] + 'Una persona dedica 2 o 3 ore a internet e televisione.', True, 'Dice “2 o 3 ore”.')
-post.mc(T['D'] + 'Quali attività vengono nominate? (più risposte)', ['Judo', 'Teatro', 'Sport', 'Cucina', 'Pittura'], [0, 1, 2], 'Judo, teatro, sport.')
-post.mt(T['D'] + 'Attività e vantaggio.', [('il judo', 'aiuta a superare le paure'), ('il teatro', 'fa perdere la paura di mostrarsi'), ('lo sport', 'migliora la forma fisica'), ('computer e televisione', 'dipende dallo scopo')], 'Vantaggi delle attività.')
-post.gf(T['L'] + 'Completa con le parole del testo.', '[[a]] judo, uscendo con le [[b]] e [[c]] teatro.', [['facendo'], ['amiche'], ['facendo']], 'Dal testo: “Facendo judo, uscendo con le amiche e facendo teatro.”')
+post.tf(T['D'] + 'Una persona dedica 5 ore a settimana a internet e televisione.', False, 'Le 5 ore sono per lo sport; a internet e televisione dedica 2 o 3 ore.')
+post.mc(T['D'] + 'Che cosa fa nel tempo libero la seconda persona (00:10)? (più risposte)', ['Fa judo', 'Esce con le amiche', 'Fa teatro', 'Gioca a calcio', 'Suona la chitarra'], [0, 1, 2], 'Judo, uscire con le amiche e teatro; calcio e chitarra non vengono nominati.')
+post.mt(T['D'] + 'Attività e vantaggio.', [('il judo', 'aiuta a superare le paure'), ('il teatro', 'fa perdere la paura di mostrarsi'), ('lo sport', 'migliora la forma fisica'), ('computer e televisione', 'dipende dallo scopo')], 'Vantaggi delle attività. Due spiegazioni non vengono dette nel testo.', ['aiuta a fare nuove amicizie', 'aiuta a dormire meglio'])
+post.gf(T['L'] + 'Completa con le parole del testo.', '[[a]] judo, [[b]] con le amiche e [[c]] teatro.', [['facendo'], ['uscendo'], ['facendo']], 'Dal testo: “Facendo judo, uscendo con le amiche e facendo teatro.”')
 post.sc(T['L'] + '“Uscendo” è una forma di…', ['gerundio', 'participio passato', 'imperativo', 'futuro'], 0, 'Gerundio presente.')
 post.sc(T['L'] + 'Che cosa significa “dedicare”?', ['Usare tempo per qualcosa', 'Cancellare', 'Comprare', 'Rimandare'], 0, 'Dedicare tempo.')
 post.sc(T['A'] + 'Quale hobby ti fa bene, e perché? Quale frase è corretta?', ['Il mio hobby è utile perché mi rilassa.', 'Mio hobby utile perché rilassare.', 'Io hobby rilassa utile.', 'Hobby è utile io.'], 0, 'Esempio di frase argomentata.')
@@ -83,7 +83,7 @@ done('it-a2-hobby-interviste', pre, post, notes(['Domanda: Come passi il tuo tem
 # ---- vita in italia
 pre = Q(); pre.n = 5
 pre.sc(T['P'] + 'Che cosa significa “straniero”?', ['Persona che viene da un altro paese', 'Persona anziana', 'Un tipo di lavoro', 'Un colore'], 0, 'Tema: persone che vivono in Italia.')
-pre.mt(T['P'] + 'Collega parola e spiegazione.', [('arrivare', 'giungere in un posto'), ('il lavoro', 'attività per guadagnare'), ('la badante', 'persona che assiste anziani'), ('sporadico', 'ogni tanto')], 'Lessico.')
+pre.mt(T['P'] + 'Collega parola e spiegazione.', [('arrivare', 'giungere in un posto'), ('il lavoro', 'attività per guadagnare'), ('il corso', 'serie di lezioni per imparare qualcosa'), ('sporadico', 'ogni tanto')], 'Lessico.')
 post = Q(); post.n = 7
 post.tf(T['D'] + 'Diamante viene dalla Lituania.', True, 'Dice “vengo da Lituania”.')
 post.tf(T['D'] + 'Per Diamante il nome ha un significato diverso nella lingua d’origine.', False, 'Il significato è sempre lo stesso.')
@@ -101,7 +101,7 @@ pre = Q(); pre.n = 5
 pre.sc(T['P'] + 'Quali espressioni si usano per invitare qualcuno?', ['Vieni con noi? / Perché non andiamo…?', 'Quanto costa?', 'Dove abiti?', 'Chi sei?'], 0, 'Funzioni: invitare e rifiutare.')
 pre.mt(T['P'] + 'Collega espressione e uso.', [('Pronto?', 'risposta al telefono'), ('Dai!', 'per insistere'), ('Ahia!', 'esclamazione di disappunto'), ('Senti', 'per attirare l’attenzione')], 'Espressioni del parlato.')
 post = Q(); post.n = 7
-post.mc(T['D'] + 'Chi va al cinema? (più risposte)', ['Giulia', 'Alessia', 'Dino', 'Chiara', 'Marta'], [0, 1, 2, 3], 'Giulia, Alessia, Dino e Chiara.')
+post.mc(T['D'] + 'Chi va al cinema? (più risposte)', ['Giulia', 'Alessia', 'Dino', 'Chiara', 'Paolo'], [0, 1, 2, 3], 'Giulia, Alessia, Dino e Chiara. Paolo non va: ha l’allenamento.')
 post.tf(T['D'] + 'Il film finisce intorno alle 8:15.', True, '“Intorno alle 8:15”.')
 post.sa(T['D'] + 'A che ora finisce l’allenamento di Paolo?', ['alle 7:30', '7:30', '19:30', 'alle 19.30', 'sette e mezza', 'alle sette e mezza', '7.30', 'alle 7.30', 'alle 19:30', '19.30', 'alle sette e trenta', 'sette e trenta'], 'alle 7:30', 'Dice “io oggi finisco alle 7:30”.')
 post.sa(T['D'] + 'A che ora è lo spettacolo che propone Paolo?', ['alle 8:30', '8:30', '20:30', 'alle 20.30', 'otto e mezza', 'alle otto e mezza', '8.30', 'alle 8.30', 'alle 20:30', '20.30', 'alle otto e trenta', 'otto e trenta'], 'alle 8:30', 'Propone “il prossimo spettacolo alle 8:30”.')
@@ -122,21 +122,21 @@ post.sa(T['D'] + 'Quanta farina comprano?', ['un chilo', '1 kg', 'un chilo di fa
 post.sa(T['D'] + 'Quante mozzarelle comprano? (numero o parola)', ['due', '2', 'due mozzarelle', '2 mozzarelle'], 'due', 'Chiedono “due mozzarelle”.')
 post.sa(T['D'] + 'Quanto olio comprano?', ['mezzo litro', '0,5 l', 'una bottiglia da mezzo litro', 'bottiglia da mezzo litro', 'mezzo litro di olio', 'mezzo litro d’olio', 'una bottiglia', 'una bottiglia da mezzo litro di olio', '0,5 litri', '0.5 l', '500 ml', '1/2 litro'], 'mezzo litro', 'Una bottiglia da mezzo litro.')
 post.sa(T['D'] + 'Quanto zucchero comprano?', ['un chilo', '1 kg', 'un chilo di zucchero', '1 chilo', 'un kg', 'un chilogrammo', '1 chilo di zucchero', '1 kg di zucchero', 'un kg di zucchero'], 'un chilo', 'Un chilo di zucchero.')
-post.sa(T['D'] + 'Quanto resto ricevono?', ['26 euro e 85 centesimi', '26,85', '26,85 euro', '26 euro e 85', '26.85', '26.85 euro', '26,85 €', '26.85 €', 'ventisei euro e ottantacinque centesimi'], '26 euro e 85 centesimi', 'Pagano con 50 € e ricevono 26,85 €.')
+post.sa(T['D'] + 'Quanto caffè comprano?', ['un pacchetto', 'un pacchetto di caffè', 'un pacchetto di caffe', '1 pacchetto', 'pacchetto', 'un pacco', 'un pacco di caffè'], 'un pacchetto', 'Chiedono “un pacchetto di caffè”.')
 post.tf(T['D'] + 'Comprano anche un po’ di lievito.', True, 'Chiedono “anche un po’ di lievito”.')
 post.mt(T['D'] + 'Prodotto e quantità.', [('il mascarpone', 'mezzo chilo'), ('le uova', 'sei'), ('il latte', 'un litro'), ('la farina', 'un chilo')], 'Quantità della spesa.')
-post.sc(T['D'] + 'Perché scelgono altri biscotti?', ['Sono più spugnosi', 'Costano meno', 'Sono più grandi', 'Sono al cioccolato'], 0, '“Meglio questi, sono più spugnosi.”')
+post.sc(T['D'] + 'Che cosa chiedono subito dopo aver detto “basta così”?', ['Un pacchetto di biscotti', 'Un litro di latte', 'Mezzo chilo di mascarpone', 'Un barattolo di cacao'], 0, '“Aspettate, abbiamo bisogno anche di un pacchetto di biscotti.” Il latte lo chiedono più tardi; il cacao non viene nominato.')
 post.gf(T['L'] + 'Completa con le parole del testo.', 'Vi [[a]] altro? … Aspettate, abbiamo [[b]] anche di un pacchetto di biscotti.', [['occorre'], ['bisogno']], 'Espressioni per fare la spesa: “Vi occorre altro?”, “abbiamo bisogno di…”.')
 post.sc(T['L'] + 'Con “Vorremmo” chi parla?', ['Più persone (noi)', 'Una persona', 'Il commesso', 'Nessuno'], 0, 'Condizionale, prima persona plurale.')
-post.mc(T['A'] + 'Quali di questi prodotti compaiono nella spesa? (più risposte)', ['Farina', 'Pomodori', 'Latte', 'Pasta', 'Pesce'], [0, 1, 2], 'Farina, pomodori e latte sono nella spesa; pasta e pesce no.')
+post.mc(T['A'] + 'Quali di questi prodotti compaiono nella spesa? (più risposte)', ['Pomodori', 'Latte', 'Pasta', 'Prosciutto', 'Cacao'], [0, 1], 'Una scatola di pomodori e un litro di latte sono nella spesa; pasta, prosciutto e cacao no.')
 done('it-a2-cucina-tiramisu', pre, post, notes(['Domanda: Qual è il dolce italiano più famoso?'], STEPS_IT, ['Per i numeri: far scrivere cifre e importi prima di confrontare.', 'Il passaggio “Quante sono?” è segnalato come poco chiaro: non usarlo per domande.'], ['Rollenspiel al negozio: cliente e commesso, lista della spesa per una cena.', 'Scrivi la lista della spesa per una cena in 4.']), 'Livello A2 · Fare la spesa')
 
 # ---- roma
 pre = Q(); pre.n = 6
 pre.sc(T['P'] + 'Quali monumenti di Roma conosci?', ['Colosseo, Pantheon, Fontana di Trevi', 'Duomo, Rialto, Arena', 'Mole, Superga', 'Vesuvio, Pompei'], 0, 'Monumenti romani.')
-pre.mt(T['P'] + 'Collega parola e spiegazione.', [('la scalinata', 'grande scala all’aperto'), ('la cupola', 'tetto rotondo di un edificio'), ('settecentesco', 'del Settecento'), ('restaurato', 'riportato allo stato originale')], 'Lessico.')
+pre.mt(T['P'] + 'Collega parola e spiegazione.', [('la scalinata', 'grande scala all’aperto'), ('la cupola', 'tetto rotondo di un edificio'), ('affollato', 'pieno di gente'), ('restaurato', 'riportato allo stato originale')], 'Lessico.')
 post = Q(); post.n = 8
-post.mc(T['D'] + 'Che cosa si vede dall’alto della chiesa? (più risposte)', ['Le vie centrali', 'Le fontane di Piazza di Spagna', 'Le cupole', 'Il mare', 'Le montagne'], [0, 1, 2], 'Vie, fontane, cupole, tetti, balconi.')
+post.mc(T['D'] + 'Che cosa si può ammirare dall’alto della chiesa, secondo il testo? (più risposte)', ['Le vie centrali', 'Le fontane di Piazza di Spagna', 'Le cupole', 'Il Colosseo', 'Il Tevere'], [0, 1, 2], 'Il testo nomina vie, fontane, cupole, tetti e balconi; Colosseo e Tevere no.')
 post.sc(T['D'] + 'Quali stili unisce la Fontana di Trevi?', ['Classicismo e barocco', 'Gotico e moderno', 'Romanico e liberty', 'Barocco e futurismo'], 0, 'Unisce classicismo e barocco.')
 post.tf(T['D'] + 'La Fontana di Trevi è stata restaurata di recente.', True, '“È stata recentemente restaurata.”')
 post.sa(T['D'] + 'Come viene chiamata Roma nel testo?', ['la città eterna', 'città eterna'], 'la città eterna', '“Città eterna”.')
@@ -151,9 +151,9 @@ done('it-a2-roma-citta', pre, post, notes(['Immagine: la Fontana di Trevi. Chi l
 # ---- conoscere italia
 pre = Q(); pre.n = 5
 pre.sc(T['P'] + 'Quali città italiane conosci all’estero?', ['Roma, Venezia, Milano, Napoli, Firenze', 'Berlino, Parigi', 'Madrid, Lisbona', 'Londra, Dublino'], 0, 'Anticipazione.')
-pre.mt(T['P'] + 'Collega regione e città.', [('Umbria', 'Perugia'), ('Toscana', 'Siena'), ('Puglia', 'Alberobello'), ('Campania', 'Napoli')], 'Regioni e città.')
+pre.mt(T['P'] + 'Collega regione e città.', [('Umbria', 'Perugia'), ('Toscana', 'Siena'), ('Puglia', 'Bari'), ('Campania', 'Napoli')], 'Regioni e città.')
 post = Q(); post.n = 7
-post.mc(T['D'] + 'Quali città vengono nominate come famose all’estero? (più risposte)', ['Roma', 'Venezia', 'Milano', 'Napoli', 'Firenze', 'Palermo'], [0, 1, 2, 3, 4], 'Le prime cinque nel testo.')
+post.mc(T['D'] + 'Quali città vengono nominate come famose all’estero? (più risposte)', ['Roma', 'Venezia', 'Milano', 'Napoli', 'Firenze', 'Palermo', 'Bologna'], [0, 1, 2, 3, 4], 'La prima persona nomina Roma, Venezia, Milano, Napoli e Firenze; Palermo e Bologna no.')
 post.tf(T['D'] + 'Una persona dice che anche la zona di Napoli e Pompei sta diventando più nota.', True, '“Sta cominciando a prendere piede anche la zona di Napoli e Pompei.”')
 post.sc(T['D'] + 'Che cosa si dice delle spiagge vicino a Positano?', ['Hanno i sassi', 'Sono di sabbia bianca', 'Sono sempre vuote', 'Non ci sono'], 0, '“Tutte le spiagge con i sassi.”')
 post.sc(T['D'] + 'Quali due luoghi della Puglia vengono nominati?', ['Ostuni e Alberobello', 'Bari e Lecce', 'Matera e Taranto', 'Brindisi e Foggia'], 0, 'Ostuni, Alberobello.')
@@ -173,11 +173,11 @@ pre.mt(T['P'] + 'Match expression and use.', [('Nice to meet you', 'first meetin
 post = Q(); post.n = 5
 post.tf(T['D'] + 'The first question in the dialogue is “Are you Anna?”', True, 'The dialogue begins with “Hi! Are you Anna?”')
 post.sc(T['D'] + 'How does Anna spell her name?', ['A-N-N-A', 'A-N-A', 'A-N-N-I-E', 'E-N-N-A'], 0, 'She says A-N-N-A.')
-post.tf(T['D'] + 'The apartment is on Irving Street.', True, '1400 Irving Street.')
+post.tf(T['D'] + 'Anna is happy about her new apartment.', True, 'She says: “My new apartment! Yes!”')
 post.sc(T['D'] + 'Who says “Welcome”?', ['Pete', 'Anna', 'A neighbor', 'A teacher'], 0, 'Pete welcomes Anna.')
 post.od(T['D'] + 'Put the dialogue in order.', ['Are you Anna?', 'Yes! Are you Pete?', 'I am Pete.', 'Is that A-N-A?', 'No. A-N-N-A.'], 'Order of the lines.')
 post.gf(T['L'] + 'Complete the sentences.', 'I’m [[a]]. Nice to [[b]] you.', [['Anna', 'Pete'], ['meet']], 'Introductions.')
-post.sc(T['L'] + 'Which phrase can you use to suggest starting again?', ['Let’s try that again.', 'Good morning.', 'I like pizza.', 'How old are you?'], 0, 'Said by Anna.')
+post.sc(T['L'] + 'Anna says “Hi there!” What is it?', ['A friendly, informal greeting', 'A question about a place', 'A way to say goodbye', 'An apology'], 0, '“Hi there!” is an informal way to say hello.')
 post.sc(T['A'] + 'How would you introduce yourself?', ['Hi, I’m Max. Nice to meet you.', 'Me Max name.', 'Hello, you Max.', 'Nice meet me.'], 0, 'Transfer.')
 done('en-voa-welcome', pre, post, notes(['Question: What do you say when you meet someone for the first time?'], STEPS_EN, ['Very short audio (about 29 seconds): listen several times, then role-play.'], ['Role-play: introduce yourself and spell your name.', 'Write a short dialogue: meeting a new neighbour.']), 'Level A1 · Introductions')
 
@@ -186,14 +186,14 @@ pre = Q(); pre.n = 8
 pre.sc(T['P'] + 'Which of these is a greenhouse gas?', ['Carbon dioxide', 'Oxygen', 'Nitrogen', 'Helium'], 0, 'The video mentions “greenhouse gases like carbon dioxide”.')
 pre.mt(T['P'] + 'Match the words and their meanings.', [('emissions', 'gases released into the air'), ('insulated', 'protected against heat loss'), ('sustainable', 'not using up resources'), ('to graze', 'to feed on grass')], 'Key vocabulary.')
 post = Q(); post.n = 10
-post.tf(T['D'] + 'A carbon footprint only counts what individuals do, not organizations.', False, '“An individual or an organization.”')
-post.mc(T['D'] + 'Which actions reduce a carbon footprint, according to the video? (more than one)', ['Taking fewer flights', 'Using less petrol or diesel', 'Using solar or wind power', 'Insulating the home', 'Eating more red meat'], [0, 1, 2, 3], 'Transport, energy, home.')
+post.tf(T['D'] + 'According to the video, a carbon footprint is easy to measure precisely.', False, '“It’s a difficult thing to measure precisely.”')
+post.mc(T['D'] + 'Which actions reduce a carbon footprint, according to the video? (more than one)', ['Using solar or wind power', 'Insulating the home well', 'Recycling', 'Switching from a petrol car to a diesel car', 'Buying more new things'], [0, 1, 2], 'Sustainable energy, a well-insulated home and recycling help (recycling less than travel and heating). Petrol and diesel cars should both be used less, and consuming more makes the footprint bigger.')
 post.sc(T['D'] + 'Why does red meat increase the carbon footprint?', ['Cows produce methane, and trees are cut down for pastures', 'It is transported by plane', 'It is expensive', 'It needs a lot of plastic'], 0, 'Methane and deforestation.')
 post.sa(T['D'] + 'How many tonnes per person per year does the UK produce? (number)', ['5.5', '5,5'], '5.5', 'About 5.5 tonnes.')
 post.sc(T['D'] + 'How many tonnes per person per year in the United States?', ['16.1', '7.1', '0.03', '38.6'], 0, '16.1 tonnes.')
 post.tf(T['D'] + 'China has more emissions per person than the UK.', True, '7.1 vs 5.5 tonnes.')
-post.sc(T['D'] + 'Why is Qatar’s figure so high?', ['It produces a lot of oil and gas with a small population', 'It has many cars', 'It has many farms', 'It has no trees'], 0, '38.6 tonnes per person.')
-post.gf(T['L'] + 'Complete with words from the video.', 'Greenhouse gases [[a]] heat inside the atmosphere and [[b]] the planet.', [['trap'], ['overheat', 'overheating']], 'Cause and effect.')
+post.sc(T['D'] + 'Why is Qatar’s figure so high?', ['It produces a lot of oil and gas with a small population', 'It has many cars', 'It has many farms', 'It has no trees'], 0, 'Qatar has a really small population but produces so much oil and gas: 38.6 tonnes per person.')
+post.gf(T['L'] + 'Complete with words from the video.', 'Greenhouse gases [[a]] heat inside the atmosphere, and that’s [[b]] the planet.', [['trap'], ['overheating']], 'Cause and effect.')
 post.sc(T['L'] + '“Roughly speaking” means…', ['approximately', 'exactly', 'rudely', 'loudly'], 0, '“Roughly speaking” = approximately, without exact details.')
 post.sc(T['A'] + 'Which change would reduce your own footprint most?', ['Flying less and heating more efficiently', 'Buying more plastic', 'Leaving lights on', 'Using more petrol'], 0, 'Transport and heating matter most.')
 done('en-b1-carbon-footprint', pre, post, notes(['Question: What do you already do to protect the environment?'], STEPS_EN, ['Numbers (tonnes per person) are good for a second listening with a table.'], ['Calculate your own footprint with an online calculator and compare.', 'Write a short text: three changes I could make.']), 'Level B1 · Environment')
@@ -206,9 +206,9 @@ post = Q(); post.n = 12
 post.sa(T['D'] + 'How often does she start a new language? (every … years)', ['two', 'every two years', '2', 'every 2 years', '2 years', 'two years'], 'two', '“Every two years.”')
 post.tf(T['D'] + 'Benny starts speaking to native speakers from day one.', True, 'He doesn’t mind making 200 mistakes a day.')
 post.sa(T['D'] + 'How many Russian speakers did Lucas add on Skype? (number)', ['100', 'a hundred', 'hundred', 'one hundred'], '100', 'A hundred random speakers.')
-post.mt(T['D'] + 'Match the person and the method.', [('Benny', 'speaking from day one'), ('Lucas', 'Skype chats with strangers'), ('The speaker learning Spanish', 'reading a favourite childhood book'), ('The speaker learning German', 'watching a favourite sitcom')], 'Methods in the talk.')
-post.tf(T['D'] + 'She learned German by watching Friends.', True, 'The sitcom is Friends.')
-post.mc(T['D'] + 'Which principles does she name? (more than one)', ['Enjoying the process', 'Effective methods', 'A system', 'Patience', 'Natural talent'], [0, 1, 2, 3], 'Enjoyment, methods, system, patience.')
+post.mt(T['D'] + 'Match the number and what it refers to.', [('200', 'mistakes a day Benny doesn’t mind making'), ('500', 'most frequent words some polyglots learn first'), ('21', 'Benny’s age when he still thought he had no talent for languages'), ('20', 'minutes of speaking practice with a friend on Tuesdays and Thursdays')], 'Numbers in the talk.', ['years Lucas studied English at school'])
+post.tf(T['D'] + 'After understanding her first German joke, she stopped watching for that day.', False, 'She was so happy and motivated that she watched two more episodes that day.')
+post.mc(T['D'] + 'Which principles does she name? (more than one)', ['Enjoying the process', 'Effective methods', 'A system', 'Patience', 'Natural talent', 'Living abroad'], [0, 1, 2, 3], 'Enjoyment, methods, system, patience.')
 post.sc(T['D'] + 'Which app based on spaced repetition does she mention?', ['Anki', 'Duolingo', 'Netflix', 'Skype'], 0, 'Anki (and Memrise).')
 post.sa(T['D'] + 'How many minutes earlier could you wake up? (number)', ['15', 'fifteen'], '15', '“Wake up 15 minutes earlier.”')
 post.tf(T['D'] + 'She says it is possible to learn a language in two months.', False, 'A visible improvement is possible, not full fluency.')
@@ -219,10 +219,12 @@ done('en-b2-secrets-learning-language', pre, post, notes(['Question: What is the
 
 # Meinungs-/Selbstauskunftsfragen mit einer „richtigen“ Antwort entfernen (Review 25.10.2026)
 DROPX = {'it-a2-ordine-al-bar': [], 'it-a2-weekend-scena-tre': ['q4', 'q12'], 'it-a2-hobby-interviste': ['q6', 'q15'],
-         'it-a2-roma-citta': ['q7', 'q18', 'q16'], 'it-a2-conoscere-italia': ['q6', 'q17'], 'en-voa-welcome': ['q13', 'q7'],
+         'it-a2-roma-citta': ['q7', 'q18', 'q16', 'q15'], 'it-a2-conoscere-italia': ['q6', 'q17'], 'en-voa-welcome': ['q13', 'q7'],
          'en-b1-carbon-footprint': ['q20', 'q13'], 'en-b2-secrets-learning-language': ['q24', 'q14'],
          # Doppelungen (26.10.2026): fragen dasselbe wie eine Kernaufgabe oder verraten deren Lösung
-         'it-a2-cucina-tiramisu': ['q16']}
+         'it-a2-cucina-tiramisu': ['q16'],
+         # Prüfung 22.12.2026: Reihenfolge ergibt sich vollständig aus anderen Aufgaben (strada q2; roma q4 und q13)
+         'it-a2-informazioni-strada': ['q6']}
 for k, ids in DROPX.items():
     for part in ('pre', 'post'):
         EX[k][part] = [q for q in EX[k][part] if q['id'] not in ids]

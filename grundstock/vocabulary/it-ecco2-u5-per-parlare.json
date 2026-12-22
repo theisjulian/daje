@@ -41,7 +41,7 @@
    "translations": [
     "Städtereise"
    ],
-   "definition": "Vacanze in una grande città.",
+   "definition": "Periodo di ferie passato visitando un grande centro urbano.",
    "example": "Quest’anno facciamo le vacanze in città."
   },
   {
@@ -50,7 +50,7 @@
    "translations": [
     "Urlaub am Meer"
    ],
-   "definition": "Vacanze sulla costa.",
+   "definition": "Periodo di ferie passato sulla costa.",
    "example": "Passiamo le vacanze al mare."
   },
   {
@@ -59,7 +59,7 @@
    "translations": [
     "Urlaub in den Bergen"
    ],
-   "definition": "Vacanze tra le montagne.",
+   "definition": "Periodo di ferie passato tra le vette.",
    "example": "Faccio le vacanze in montagna."
   },
   {
@@ -68,7 +68,7 @@
    "translations": [
     "Urlaub auf dem Lande"
    ],
-   "definition": "Vacanze in zona rurale.",
+   "definition": "Periodo di ferie passato in zona rurale, tra campi e fattorie.",
    "example": "Mi piacciono le vacanze in campagna."
   },
   {
@@ -77,7 +77,7 @@
    "translations": [
     "Urlaub auf dem Campingplatz"
    ],
-   "definition": "Vacanze dormendo in tenda.",
+   "definition": "Periodo di ferie passato dormendo in tenda.",
    "example": "Facciamo le vacanze in campeggio."
   },
   {
@@ -93,7 +93,8 @@
    "id": "u5-per-parlare-008",
    "target": "l’appartamento",
    "translations": [
-    "das Apartment"
+    "die Wohnung",
+    "die Ferienwohnung"
    ],
    "definition": "Casa in un palazzo.",
    "example": "Affitto un appartamento."
@@ -158,7 +159,7 @@
    "translations": [
     "das Mobilheim"
    ],
-   "definition": "Piccola casa con ruote per le vacanze.",
+   "definition": "Piccola abitazione prefabbricata per le ferie, spesso in campeggio.",
    "example": "Dormiamo in una casa mobile.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -259,7 +260,7 @@
    "translations": [
     "mit Meerblick"
    ],
-   "definition": "Con panorama sul mare.",
+   "definition": "Con panorama sulla distesa d’acqua salata.",
    "example": "La camera ha vista sul mare.",
    "acceptedAnswers": [
     "con una vista sul mare"
@@ -344,7 +345,7 @@
    "translations": [
     "der Tennisplatz"
    ],
-   "definition": "Terreno con la rete dove si gioca a tennis.",
+   "definition": "Terreno con la rete dove si gioca con racchetta e pallina.",
    "example": "Giochiamo sul campo da tennis.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -360,7 +361,7 @@
    "id": "u5-per-parlare-024",
    "target": "il campo da beach-volley",
    "translations": [
-    "der Volleyballplatz"
+    "der Beachvolleyballplatz"
    ],
    "definition": "Terreno di sabbia dove si gioca a pallavolo.",
    "example": "Il campo da beach-volley è sulla spiaggia.",
@@ -381,7 +382,7 @@
     "der Ausritt",
     "Ausflug mit dem Pferd"
    ],
-   "definition": "Gita fatta montando i cavalli.",
+   "definition": "Gita fatta in sella a un animale.",
    "example": "Domani facciamo un’escursione a cavallo."
   },
   {
@@ -426,7 +427,7 @@
    "translations": [
     "Wasserski fahren"
    ],
-   "definition": "Scivolare sull’acqua con gli sci trainati da una barca.",
+   "definition": "Scivolare sull’acqua trainati da una barca.",
    "example": "Faccio sci nautico d’estate."
   },
   {
@@ -444,7 +445,7 @@
    "translations": [
     "Ski fahren"
    ],
-   "definition": "Scivolare sulla neve con gli sci.",
+   "definition": "Scendere sulla neve con due assi ai piedi.",
    "example": "Faccio sci in inverno."
   },
   {
@@ -462,7 +463,7 @@
    "translations": [
     "Boot fahren"
    ],
-   "definition": "Navigare su acqua con una barca.",
+   "definition": "Navigare su un lago o sul mare.",
    "example": "Andiamo in barca sul lago."
   }
  ],

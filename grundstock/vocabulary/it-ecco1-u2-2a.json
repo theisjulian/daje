@@ -188,7 +188,9 @@
    "id": "u2-2a-010",
    "target": "entrare (in)",
    "translations": [
-    "hereinkommen (in)"
+    "hereinkommen (in)",
+    "hineingehen (in)",
+    "eintreten (in)"
    ],
    "definition": "Andare dentro un luogo.",
    "example": "Entro in casa.",
@@ -577,7 +579,7 @@
    "translations": [
     "die Fußballtasche"
    ],
-   "definition": "Sacca dove si mettono scarpe e vestiti per giocare a calcio.",
+   "definition": "Sacca per scarpe e divisa da portare agli allenamenti di pallone.",
    "example": "Metto le scarpe nella borsa da calcio.",
    "grammar": {
     "partOfSpeech": "noun",

@@ -203,7 +203,8 @@
    "id": "u5-approccio-013",
    "target": "il mini market",
    "translations": [
-    "der Einkaufsladen"
+    "der kleine Supermarkt",
+    "der Lebensmittelladen"
    ],
    "definition": "Piccolo negozio di alimentari.",
    "example": "Compro il pane al mini market.",
@@ -360,7 +361,7 @@
    "translations": [
     "erreichbar"
    ],
-   "definition": "Che si può raggiungere.",
+   "definition": "A cui si può arrivare senza difficoltà.",
    "example": "Il paese è raggiungibile in autobus."
   },
   {
@@ -429,7 +430,7 @@
     "zu Pferd",
     "mit dem Pferd"
    ],
-   "definition": "Montando un cavallo.",
+   "definition": "In sella a un animale da equitazione.",
    "example": "Facciamo un giro a cavallo."
   },
   {

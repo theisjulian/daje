@@ -72,7 +72,7 @@
    "translations": [
     "der (Quadrat-)Kilometer"
    ],
-   "definition": "Misura di lunghezza: mille metri; il chilometro quadrato misura le superfici.",
+   "definition": "Misura di lunghezza pari a 1000 m; si usa anche per misurare le superfici (km²).",
    "example": "Il paese è lungo due chilometri.",
    "acceptedAnswers": [
     "il chilometro",
@@ -122,7 +122,8 @@
    "id": "u1-approccio-006",
    "target": "il capoluogo, i capoluoghi",
    "translations": [
-    "die Landeshauptstadt"
+    "die Landeshauptstadt",
+    "die Provinzhauptstadt"
    ],
    "definition": "Città più importante di una regione o di una provincia.",
    "example": "Firenze è il capoluogo della Toscana.",
@@ -280,7 +281,7 @@
    "translations": [
     "der Cent"
    ],
-   "definition": "La monetina più piccola, cento di queste fanno un euro.",
+   "definition": "La moneta più piccola: ne servono 100 per fare un euro.",
    "example": "Il caffè costa ottanta centesimi.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -318,7 +319,7 @@
    "translations": [
     "mittelalterlich"
    ],
-   "definition": "Del Medioevo, periodo tra l’antichità e l’età moderna.",
+   "definition": "Dell’età di mezzo, tra l’antichità e l’età moderna (circa 500–1500).",
    "example": "Visitiamo una città medievale.",
    "related": "E medieval; F médiéval(e)",
    "acceptedAnswers": [
@@ -332,7 +333,7 @@
    "translations": [
     "der/die Kaiser/-in"
    ],
-   "definition": "Capo di un grande impero.",
+   "definition": "Sovrano di un grande stato con molti popoli, come Augusto a Roma.",
    "example": "L’imperatore romano abitava a Roma.",
    "related": "E emperor; F l’empereur"
   },
@@ -426,7 +427,7 @@
    "translations": [
     "die Olive"
    ],
-   "definition": "Piccolo frutto verde o nero da cui si ricava un olio.",
+   "definition": "Piccolo frutto verde o nero da cui si spreme un condimento.",
    "example": "Mangio le olive con il pane."
   },
   {
@@ -435,7 +436,7 @@
    "translations": [
     "die Produktion"
    ],
-   "definition": "Fabbricazione di molti prodotti.",
+   "definition": "Fabbricazione di merci in grande quantità.",
    "example": "La produzione di vino è importante in Piemonte.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -518,7 +519,8 @@
    "id": "u1-approccio-034",
    "target": "lo scoglio",
    "translations": [
-    "die Klippe"
+    "die Klippe",
+    "der Felsen (im Meer)"
    ],
    "definition": "Grande pietra che esce dal mare.",
    "example": "I gabbiani sono sullo scoglio.",
