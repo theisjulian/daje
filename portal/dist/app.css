@@ -11762,3 +11762,6 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
 @media (min-width: 900px) {
   body:has(.lesson-page .checkbar) #toast { bottom: 104px; }
 }
+/* Übungsspalte: gleichmäßige Abstände zwischen Merkkasten, Einstieg, Hinweisen (vorher 38/24/14 px) */
+.lesson-page :is(.rule-fold, .learn-note) { margin-block: 0; }
+.lesson-page :is(.rule-fold, .learn-note):has(+ *) { margin-bottom: 4px; }
