@@ -9951,3 +9951,66 @@ dialog[tabindex='-1']:focus { outline: none; }
 #ws-train-dialog .mode[data-training-mode='write'] { --tr-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z'/%3E%3Cpath d='M14.5 7.5l2 2'/%3E%3C/svg%3E"); }
 #ws-train-dialog .mode[data-training-mode='match'] { --tr-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6.5' r='2.5'/%3E%3Ccircle cx='18' cy='17.5' r='2.5'/%3E%3Cpath d='M8.5 6.5H11a3 3 0 0 1 3 3v5a3 3 0 0 0 3 3h-1'/%3E%3C/svg%3E"); }
 #ws-train-dialog .mode[data-training-mode='definition'] { --tr-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5h9a4 4 0 0 1 4 4v11H9a4 4 0 0 1-4-4z'/%3E%3Cpath d='M9 10h5.5M9 14h3.5'/%3E%3C/svg%3E"); }
+
+/* -- Runde 3: Lernjahre als Bücherreihe, Kennzahlen lesbar, Fokus und Bewegung einheitlich -- */
+@media (max-width: 560px) {
+  .ws-books {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 44%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin: 0 -20px 8px;
+    padding: 6px 20px 26px;
+  }
+  .ws-books::-webkit-scrollbar { display: none; }
+  .ws-books .ws-cover { scroll-snap-align: start; aspect-ratio: 3 / 4; }
+  .ws-books .wc-num { font-size: 92px; }
+}
+.ws-coll {
+  border-radius: 22px;
+  transition: transform 0.2s var(--tr-ease), box-shadow 0.2s;
+}
+@media (hover: hover) {
+  .ws-coll:hover, .ws-row:hover { box-shadow: var(--lift-2); }
+  .ws-coll:hover { transform: translateY(-2px); }
+}
+.ws-coll .lcard-progress, .feature-card .lcard-progress { height: 6px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.feature-card { border-radius: 26px; }
+.lookup-card { border-radius: 22px; }
+
+/* Fortschritt: Kennzahlen größer, Beschriftung lesbar */
+.stat-grid { gap: 10px; }
+.stat-box { padding: 18px 16px; display: grid; align-content: start; gap: 4px; }
+.stat-box b { font-size: clamp(30px, 7vw, 40px); line-height: 1; }
+.stat-box span { font-size: 13px !important; line-height: 1.3; }
+.stat-box:nth-child(3) b { background: var(--tr-sun); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.today-panel, .week-panel, .chapter-progress, .backup-panel { border-radius: 26px; }
+.today-count { font-size: clamp(52px, 12vw, 72px); line-height: 1; }
+.today-panel .progress-track, .chapter-progress .progress-track { height: 8px; border-radius: 99px; overflow: hidden; }
+.week-bars { gap: 8px; }
+.day-bar b { font-variant-numeric: tabular-nums; color: var(--label-2); font-weight: 600; }
+
+/* Einheitlicher Fokusring auf allen Trainer-Bedienelementen */
+:is(.match-tile, .vb-opt, .vb-mode-btn, .vb-chip, .vb-verb, .ws-row .button, #ws-train-dialog .mode, .wf-levels .button, .ws-coll, .session .flashcard.tappable, .speak-btn, .close-btn):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--blue) 60%, transparent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .session .flashcard, .ws-cover, .ws-coll, .match-tile, .vb-opt, .vb-mode-btn { transition: none !important; animation: none !important; }
+}
+
+/* CILS / Prüfungstraining: Stufenkacheln und Aufgabentypen ruhiger */
+.pt-levels button, .cils-levels button { border-radius: 16px; transition: transform 0.15s var(--tr-ease); }
+.pt-levels button:active, .cils-levels button:active { transform: scale(0.97); }
+.cils-type { border-radius: 16px; }
+@media (max-width: 560px) {
+  .stat-box { padding: 16px 12px; }
+  .stat-box span { font-size: 12px !important; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }
+}
+.day-bar .bar-space { background: color-mix(in srgb, var(--fill) 70%, transparent); }
