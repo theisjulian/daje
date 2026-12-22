@@ -8,19 +8,19 @@ Il **gerundio** e il **participio passato** possono sostituire una frase seconda
 | **gerundio semplice** | parlando, leggendo, partendo | azione nello stesso momento |
 | **gerundio composto** | avendo parlato, essendo partito/-a/-i/-e | azione che succede prima |
 
-| tempo (mentre) | _**Tornando** a casa, ho incontrato Sara._ |
+| tempo (mentre) | _**Tornando** da scuola, ho incontrato un vecchio amico._ |
 | causa (siccome) | _**Essendo** stanca, Giulia resta a casa._ |
 | modo (come?) | _Ho imparato l’italiano **ascoltando** canzoni._ |
 | condizione (se) | _**Partendo** adesso, arrivi in tempo._ |
 | concessione (anche se) | _**Pur essendo** stanca, Giulia esce._ |
-**Participio passato** al posto di _dopo che / quando_: _**Finita** la lezione, siamo usciti._ · _**Arrivati** a casa, abbiamo cenato._ Il participio concorda (finit**a** la lezione, arrivat**i** noi).
-I **pronomi** si attaccano: _vedendo**lo**, avendo**lo** letto, alzando**si**_.
+**Participio passato** al posto di _dopo che / quando_: _**Finita** la cena, siamo usciti._ · _**Arrivati** alla stazione, abbiamo preso un caffè._ Il participio concorda (finit**a** la cena, arrivat**i** noi).
+I **pronomi** si attaccano: _chiamando**lo**, avendo**la** vista, sedendo**si**_.
 Il **participio presente** (-ante, -ente) oggi è quasi sempre aggettivo o nome: _un film divertente, i partecipanti_.
 #regel-de
 **Gerundium** und **Partizip Perfekt** verkürzen Nebensätze; das Subjekt ist normalerweise **dasselbe** wie im Hauptsatz. Das Deutsche braucht dafür fast immer einen Nebensatz (während, weil, wenn, obwohl, nachdem) oder „indem“.
-gerundio semplice = gleichzeitig (_Tornando a casa …_ = Als ich nach Hause ging …), gerundio composto = vorher (_Avendo finito …_ = Nachdem/Weil ich fertig war …; mit essere wird angeglichen: _essendo arrivata_). **pur + gerundio** = obwohl.
-Partizip Perfekt: _Finita la lezione, …_ (Nachdem die Stunde zu Ende war, …), _Arrivati a casa, …_ – das Partizip wird angeglichen.
-Pronomen werden angehängt: _vedendolo, avendolo letto_. Das participio presente (_divertente, cantante_) musst du nur erkennen.
+gerundio semplice = gleichzeitig (_Tornando da scuola …_ = Als ich von der Schule zurückkam …), gerundio composto = vorher (_Avendo mangiato …_ = Nachdem/Weil ich gegessen hatte …; mit essere wird angeglichen: _essendo uscita_). **pur + gerundio** = obwohl.
+Partizip Perfekt: _Finita la cena, …_ (Nachdem das Abendessen vorbei war, …), _Arrivati alla stazione, …_ – das Partizip wird angeglichen.
+Pronomen werden angehängt: _chiamandolo, avendola vista_. Das participio presente (_divertente, cantante_) musst du nur erkennen.
 
 %übung leicht | Due modi per dire la stessa cosa
 ?zuordnen | Abbina ogni frase alla frase secondaria esplicita con lo stesso significato. || Verbinde jeden Satz mit dem ausformulierten Nebensatz, der dasselbe bedeutet.
@@ -200,18 +200,18 @@ un libro interessante = un libro che interessa
 #regel
 Per **mettere in rilievo** una parte della frase l’italiano ha diverse strutture:
 **1. La frase scissa:** essere + elemento + **che** + verbo
-- _**È** Marco **che** ha telefonato._ · _**Sono** i miei genitori **che** decidono._
-- _**Sono io che** pago._ · _**Sei tu che** devi decidere._ (il verbo concorda con io, tu, noi, voi)
+- _**È** Marco **che** ha telefonato._ · _**Sono** le mie sorelle **che** decidono._
+- _**Sono io che** cucino._ · _**Sei tu che** hai ragione._ (il verbo concorda con io, tu, noi, voi)
 - _**È** a Roma **che** voglio studiare._ · _**È per questo che** sono qui._
-Con il soggetto anche: essere + soggetto + **a + infinito**: _**È stato** Marco **a** dirlo._ · _**Sono state** le ragazze **a** cominciare._
+Con il soggetto anche: essere + soggetto + **a + infinito**: _**È stato** Marco **a** vincere._ · _**Sono state** le ragazze **a** cominciare._
 **2. La dislocazione** (con il pronome!):
-| a sinistra | _Il giornale, **lo** compro io._ · _Le chiavi, **le** ho pres**e** io._ · _Di politica, non **ne** parlo._ |
-| a destra | _**Lo** compro io, il giornale._ |
+| a sinistra | _Il vino, **lo** porto io._ · _Le lettere, **le** ho scritt**e** io._ · _Di dolci, **ne** mangio pochi._ |
+| a destra | _**Lo** porto io, il vino._ |
 **3. Quello che / Ciò che … è …:** _**Quello che** mi piace di Roma **è** la luce._
 #regel-de
 Im Deutschen hebt man meist durch **Betonung** oder Wortstellung hervor, das Italienische nutzt eigene Satzbaumuster:
-**Frase scissa (Spaltsatz):** _È Marco che ha telefonato._ (MARCO hat angerufen. / Es war Marco, der …) – essere richtet sich nach dem hervorgehobenen Teil (_Sono i miei genitori che …_), das Verb nach che nach der Person (_Sono io che pago_). Mit Subjekt auch **a + Infinitiv**: _È stato Marco a dirlo._ (stato/-a/-i/-e wird angeglichen). _È per questo che …_ = Deshalb …
-**Dislocazione:** Das Satzglied steht vorn (oder hinten) und wird durch ein **Pronomen** wieder aufgenommen: _Il giornale, lo compro io._ (Die Zeitung kaufe ICH.) Im passato prossimo wird das Partizip angeglichen: _Le chiavi, le ho prese io._
+**Frase scissa (Spaltsatz):** _È Marco che ha telefonato._ (MARCO hat angerufen. / Es war Marco, der …) – essere richtet sich nach dem hervorgehobenen Teil (_Sono le mie sorelle che …_), das Verb nach che nach der Person (_Sono io che cucino_). Mit Subjekt auch **a + Infinitiv**: _È stato Marco a vincere._ (stato/-a/-i/-e wird angeglichen). _È per questo che …_ = Deshalb …
+**Dislocazione:** Das Satzglied steht vorn (oder hinten) und wird durch ein **Pronomen** wieder aufgenommen: _Il vino, lo porto io._ (Den Wein bringe ICH mit.) Im passato prossimo wird das Partizip angeglichen: _Le lettere, le ho scritte io._
 **Quello che mi piace è …** = Was mir gefällt, ist …
 
 %übung leicht | Chi è che …?
@@ -343,7 +343,7 @@ Ho mandato le foto a Luca. (d: le foto) | Le foto le ho mandate a Luca | Le foto
 – E la presentazione, [la] facciamo lo stesso?
 – Certo. Quello [che] conta [è] il contenuto, non le immagini.
 – È per [questo/ciò] che ti voglio sempre nel mio gruppo!
-?frei | Che cosa ti piace e che cosa non ti piace della tua città o della tua scuola? Scrivi 5 frasi con la messa in rilievo (Quello che … è …, È … che …, È per questo che …, dislocazione). || Was gefällt dir an deiner Stadt oder Schule, was nicht? Schreibe 5 Sätze mit Hervorhebung.
+?frei | Che cosa ti piace e che cosa non ti piace della tua città o della tua scuola? Scrivi 5 frasi con la messa in rilievo (Quello che … è …, È … che …, dislocazione). || Was gefällt dir an deiner Stadt oder Schule, was nicht? Schreibe 5 Sätze mit Hervorhebung.
 Quello che mi piace della mia città è il fiume. È lì che incontro i miei amici in estate. I negozi del centro, invece, non li amo molto: sono troppo cari. Sono soprattutto i giovani che chiedono più piste ciclabili. Ed è in piazza che ci incontriamo il sabato sera.
 Zeilen: 6
 
@@ -355,7 +355,7 @@ Zeilen: 6
 | preposizione + **il quale / la quale / i quali / le quali** | più formale; concorda con il nome | _l’amica **con la quale** esco_ · _il tema **del quale** parliamo_ |
 | **il cui / la cui / i cui / le cui** | possesso (dessen, deren) | _la scrittrice **i cui** romanzi amo_ |
 | **il che** | = e questo (tutta la frase prima) | _Arriva sempre tardi, **il che** mi dà fastidio._ |
-| **chi** | = la persona che (verbo al singolare) | _**Chi** arriva tardi non trova posto._ |
+| **chi** | = la persona che (verbo al singolare) | _**Chi** cerca trova._ |
 | **colui che / colei che / coloro che** | formale: quello che / quella che / quelli che | _**Coloro che** vogliono possono restare._ |
 Attenzione: l’articolo davanti a **cui** concorda con la cosa **posseduta**, non con il possessore: _un ragazzo **la cui** sorell**a** …_, _una ragazza **il cui** padr**e** …_
 #regel-de
@@ -410,7 +410,7 @@ Luca non ha salutato nessuno, [il che] mi ha sorpreso molto.
 
 %übung mittel | Da cui a il quale
 ?tabelle | Sostituisci cui con la forma giusta di il quale (preposizione + articolo!). || Ersetze cui durch die richtige Form von il quale (Präposition + Artikel!).
-Spalten: con cui | con il quale
+Spalten: preposizione + cui | preposizione + il quale
 il libro di cui parlo | [del quale]
 la città in cui vivo | [nella quale]
 gli amici a cui scrivo | [ai quali]

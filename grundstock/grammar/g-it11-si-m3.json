@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-it11-si-m3",
- "title": "La traduzione giusta",
+ "title": "Quale frase è giusta?",
  "language": "it",
  "level": "B1",
- "description": "Si impersonale e si passivante · La traduzione giusta · livello medio.",
+ "description": "Si impersonale e si passivante · Quale frase è giusta? · livello medio.",
  "topics": [
   "Si impersonale e si passivante",
   "Grammatik"
@@ -40,14 +40,14 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 33,
-  "rule": "**si** = «la gente, tutti» (tedesco: _man_).\n- **si impersonale** (senza oggetto): si + 3ª persona **singolare**: _In Italia **si cena** tardi._\n- **si passivante** (con oggetto): il verbo concorda con il nome: _Qui **si vende** il pane. Qui **si vendono** i giornali._\n- con **aggettivo**: sempre al **plurale**: _Quando **si è giovani**, si hanno molti sogni._\n- con i verbi **riflessivi**: **ci si**: _In vacanza **ci si alza** tardi._\nTempi composti: sempre con **essere**.\n| verbo con avere, senza oggetto | _Si è mangiat**o** bene._ |\n| verbo con essere / riflessivo | _Si è partit**i** presto. Ci si è divertit**i**._ |\n| con oggetto (si passivante) | _Si sono vist**e** molte cose. Si è visitat**a** la città._ |",
-  "ruleHelp": "**si** = „man“. Ohne Objekt: si + 3. Person **Singular** (_si cena tardi_). Mit Objekt richtet sich das Verb nach dem Nomen: _si vende il pane_, aber _si vendono i giornali_ (Deutsch immer: „man verkauft“).\nAdjektive stehen im **Plural**: _quando si è giovani_. Reflexive Verben: **ci si** (_ci si alza_, nicht „si si“).\nZusammengesetzte Zeiten immer mit **essere**: _si è mangiato bene_ (avere-Verb ohne Objekt: -o), _si è partiti_ (essere-Verb: -i), _si sono viste molte cose_ (mit Objekt: Angleichung an das Nomen)."
+  "rule": "**si** = «la gente, tutti» (tedesco: _man_).\n- **si impersonale** (senza oggetto): si + 3ª persona **singolare**: _In Spagna **si pranza** tardi._\n- **si passivante** (con oggetto): il verbo concorda con il nome: _Qui **si affitta** una camera. Qui **si affittano** biciclette._\n- con **aggettivo**: sempre al **plurale**: _Quando **si è contenti**, si lavora meglio._\n- con i verbi **riflessivi**: **ci si**: _La domenica **ci si riposa**._\nTempi composti: sempre con **essere**.\n| verbo con avere, senza oggetto | _Si è lavorat**o** molto._ |\n| verbo con essere / riflessivo | _Si è arrivat**i** tardi. Ci si è annoiat**i**._ |\n| con oggetto (si passivante) | _Si sono scritt**e** molte lettere. Si è vist**a** una mostra._ |",
+  "ruleHelp": "**si** = „man“. Ohne Objekt: si + 3. Person **Singular** (_si pranza tardi_). Mit Objekt richtet sich das Verb nach dem Nomen: _si affitta una camera_, aber _si affittano biciclette_ (Deutsch immer: „man vermietet“).\nAdjektive stehen im **Plural**: _quando si è contenti_. Reflexive Verben: **ci si** (_ci si riposa_, nicht „si si“).\nZusammengesetzte Zeiten immer mit **essere**: _si è lavorato molto_ (avere-Verb ohne Objekt: -o), _si è arrivati tardi_ (essere-Verb: -i), _si sono scritte molte lettere_ (mit Objekt: Angleichung an das Nomen)."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Qual è la traduzione giusta?\n„Wenn man müde ist, arbeitet man schlecht.“",
-   "promptHelp": "Welche Übersetzung ist richtig?",
+   "prompt": "Quale frase è corretta?",
+   "promptHelp": "Welcher Satz ist richtig? (Bedeutung: „Wenn man müde ist, arbeitet man schlecht.“)",
    "type": "single_choice",
    "options": [
     {
@@ -67,8 +67,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Qual è la traduzione giusta?\n„Im Urlaub steht man spät auf.“",
-   "promptHelp": "Welche Übersetzung ist richtig?",
+   "prompt": "Quale frase è corretta?",
+   "promptHelp": "Welcher Satz ist richtig? (Bedeutung: „Im Urlaub steht man spät auf.“)",
    "type": "single_choice",
    "options": [
     {
@@ -88,8 +88,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Qual è la traduzione giusta?\n„Hier verkauft man alte Schallplatten.“",
-   "promptHelp": "Welche Übersetzung ist richtig?",
+   "prompt": "Quale frase è corretta?",
+   "promptHelp": "Welcher Satz ist richtig? (Bedeutung: „Hier verkauft man alte Schallplatten.“)",
    "type": "single_choice",
    "options": [
     {
@@ -109,8 +109,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Qual è la traduzione giusta?\n„Man hat gut gegessen.“",
-   "promptHelp": "Welche Übersetzung ist richtig?",
+   "prompt": "Quale frase è corretta?",
+   "promptHelp": "Welcher Satz ist richtig? (Bedeutung: „Man hat gut gegessen.“)",
    "type": "single_choice",
    "options": [
     {
@@ -130,8 +130,8 @@
   },
   {
    "id": "q5",
-   "prompt": "Qual è la traduzione giusta?\n„Man ist früh abgefahren.“",
-   "promptHelp": "Welche Übersetzung ist richtig?",
+   "prompt": "Quale frase è corretta?",
+   "promptHelp": "Welcher Satz ist richtig? (Bedeutung: „Man ist früh abgefahren.“)",
    "type": "single_choice",
    "options": [
     {
@@ -151,8 +151,8 @@
   },
   {
    "id": "q6",
-   "prompt": "Qual è la traduzione giusta?\n„In Italien trinkt man viel Kaffee.“",
-   "promptHelp": "Welche Übersetzung ist richtig?",
+   "prompt": "Quale frase è corretta?",
+   "promptHelp": "Welcher Satz ist richtig? (Bedeutung: „In Italien trinkt man viel Kaffee.“)",
    "type": "single_choice",
    "options": [
     {
@@ -172,8 +172,8 @@
   },
   {
    "id": "q7",
-   "prompt": "Qual è la traduzione giusta?\n„Hier amüsiert man sich sehr.“",
-   "promptHelp": "Welche Übersetzung ist richtig?",
+   "prompt": "Quale frase è corretta?",
+   "promptHelp": "Welcher Satz ist richtig? (Bedeutung: „Hier amüsiert man sich sehr.“)",
    "type": "single_choice",
    "options": [
     {
@@ -193,8 +193,8 @@
   },
   {
    "id": "q8",
-   "prompt": "Qual è la traduzione giusta?\n„Man hat viele Museen gesehen.“",
-   "promptHelp": "Welche Übersetzung ist richtig?",
+   "prompt": "Quale frase è corretta?",
+   "promptHelp": "Welcher Satz ist richtig? (Bedeutung: „Man hat viele Museen gesehen.“)",
    "type": "single_choice",
    "options": [
     {

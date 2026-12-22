@@ -14,12 +14,12 @@ Il **condizionale composto** si forma con il condizionale presente di **avere** 
 | loro | **avrebbero** parlato | **sarebbero** andati/-e |
 Lo usiamo per:
 - un **desiderio non realizzato** nel passato: _**Avrei voluto** aiutare, ma ero malato._
-- un **rimprovero** o un consiglio in ritardo: _**Avresti dovuto** dirmelo!_
+- un **rimprovero** o un consiglio in ritardo: _**Avresti dovuto** chiamarmi!_
 - un’azione che **non è successa**: _**Sarei venuta**, ma ho perso il treno._
 - il **futuro nel passato**: _Ha detto che **sarebbe venuto**._
 #regel-de
 Das **condizionale composto** = Konditional von **avere/essere** + Partizip (bei essere wird das Partizip angeglichen): _avrei parlato_ (ich hätte gesprochen), _sarei andata_ (ich wäre gegangen).
-Gebrauch: unerfüllter Wunsch (_Avrei voluto …_ – Ich hätte gern …), Vorwurf (_Avresti dovuto dirmelo!_ – Du hättest es mir sagen sollen!), nicht eingetretene Handlung (_Sarei venuto, ma …_).
+Gebrauch: unerfüllter Wunsch (_Avrei voluto …_ – Ich hätte gern …), Vorwurf (_Avresti dovuto chiamarmi!_ – Du hättest mich anrufen sollen!), nicht eingetretene Handlung (_Sarei venuto, ma …_).
 **Achtung, anders als im Deutschen:** Die Zukunft aus Sicht der Vergangenheit steht im condizionale **composto**: _Ha detto che **sarebbe venuto**._ (Er hat gesagt, dass er kommen **würde**.)
 
 %übung leicht | Che cosa vuol dire?
@@ -144,14 +144,14 @@ Il **congiuntivo trapassato** si forma con il congiuntivo imperfetto di **avere*
 | voi | **aveste** parlato | **foste** andati/-e |
 | loro | **avessero** parlato | **fossero** andati/-e |
 Lo usiamo quando la frase principale è **al passato** e l’azione è successa **prima**:
-- _Pensavo che Luca **fosse** già **partito**._
+- _Credevo che Paolo **avesse** già **mangiato**._
 Anche dopo **magari** (desiderio impossibile nel passato) e **come se**:
-- _Magari **avessi studiato** di più!_
+- _Magari **fossi partito** prima!_
 - _Parla come se **avesse visto** tutto._
 #regel-de
 Der **congiuntivo trapassato** = congiuntivo imperfetto von **avere/essere** + Partizip: _avessi parlato, fossi andata_.
-Er steht, wenn der Hauptsatz in der **Vergangenheit** steht und die Handlung im Nebensatz **vorher** passiert ist: _Pensavo che fosse già partito._ (Ich dachte, er sei schon abgefahren.)
-Außerdem nach **magari** (_Magari avessi studiato!_ – Hätte ich doch gelernt!) und nach **come se** (_come se avesse visto tutto_ – als ob er alles gesehen hätte).
+Er steht, wenn der Hauptsatz in der **Vergangenheit** steht und die Handlung im Nebensatz **vorher** passiert ist: _Credevo che avesse già mangiato._ (Ich dachte, er hätte schon gegessen.)
+Außerdem nach **magari** (_Magari fossi partito prima!_ – Wäre ich doch früher losgefahren!) und nach **come se** (_come se avesse visto tutto_ – als ob er alles gesehen hätte).
 
 %übung leicht | Chi è?
 ?zuordnen | Abbina persona e infinito alla forma del congiuntivo trapassato. || Verbinde Person und Infinitiv mit der Form des congiuntivo trapassato.
@@ -270,18 +270,18 @@ Parlate di Roma come se … (voi: abitare lì per anni) | aveste abitato lì per
 #regel
 Per parlare di una condizione **non realizzata nel passato** usiamo:
 **se + congiuntivo trapassato** → **condizionale composto**
-- _**Se avessi saputo** della festa, **sarei venuto**._ (Ma non lo sapevo e non sono venuto.)
+- _**Se avessi letto** il tuo messaggio, **sarei venuto**._ (Ma non l’ho letto e non sono venuto.)
 I tre tipi a confronto:
 | tipo | dopo se | frase principale | esempio |
 | I (realtà) | indicativo | indicativo / imperativo | Se **ho** tempo, **vengo**. |
 | II (possibilità) | congiuntivo imperfetto | condizionale presente | Se **avessi** tempo, **verrei**. |
-| III (irrealtà nel passato) | congiuntivo trapassato | condizionale composto | Se **avessi avuto** tempo, **sarei venuto**. |
+| III (irrealtà nel passato) | congiuntivo trapassato | condizionale composto | Se **fossi stato** libero, **sarei venuto**. |
 **Tipo misto:** condizione nel passato, conseguenza adesso: _Se ieri **avessi studiato**, ora **sarei** tranquillo._
-**Attenzione:** dopo **se** non c’è mai il condizionale! Non «se avrei avuto», «se sarei stato», ma _se **avessi** avuto, se **fossi** stato_.
+**Attenzione:** dopo **se** non c’è mai il condizionale! Non «se avrei saputo», «se sarei andato», ma _se **avessi** saputo, se **fossi** andato_.
 #regel-de
-Irreale Bedingung in der **Vergangenheit**: **se + congiuntivo trapassato**, im Hauptsatz **condizionale composto**: _Se avessi saputo della festa, sarei venuto._ (Wenn ich von dem Fest gewusst hätte, wäre ich gekommen.)
+Irreale Bedingung in der **Vergangenheit**: **se + congiuntivo trapassato**, im Hauptsatz **condizionale composto**: _Se avessi letto il tuo messaggio, sarei venuto._ (Wenn ich deine Nachricht gelesen hätte, wäre ich gekommen.)
 Gemischter Typ (Bedingung früher, Folge jetzt): _Se ieri avessi studiato, ora sarei tranquillo._
-**Achtung:** Im Deutschen steht in beiden Satzteilen „hätte/wäre“. Im Italienischen steht nach **se** nie das Konditional: nicht „se avrei avuto“, sondern _se **avessi** avuto_.
+**Achtung:** Im Deutschen steht in beiden Satzteilen „hätte/wäre“. Im Italienischen steht nach **se** nie das Konditional: nicht „se avrei saputo“, sondern _se **avessi** saputo_.
 
 %übung leicht | Le due metà
 ?zuordnen | Abbina l’inizio e la fine delle frasi. || Verbinde Satzanfang und Satzende.
@@ -399,19 +399,19 @@ Se non {avessimo perso*|avremmo perso} l’autobus, saremmo arrivati in tempo.
 #lehrplan Jgst. 10 · Passiv mit essere und venire
 #regel
 La forma passiva: **essere + participio passato**. Il participio **concorda** con il soggetto. Chi fa l’azione si indica con **da** (dal, dalla, dai, dagli, dalle …).
-| attivo | I volontari **puliscono** il parco. |
-| passivo | Il parco **è pulito** / **viene pulito** **dai** volontari. |
+| attivo | I volontari **curano** il giardino. |
+| passivo | Il giardino **è curato** / **viene curato** **dai** volontari. |
 Nei **tempi semplici** possiamo usare anche **venire**; nei **tempi composti** solo **essere**:
 | tempo | essere | venire |
-| presente | la spiaggia **è pulita** | la spiaggia **viene pulita** |
-| imperfetto | **era pulita** | **veniva pulita** |
-| futuro | **sarà pulita** | **verrà pulita** |
-| passato prossimo | **è stata pulita** | – |
-| trapassato | **era stata pulita** | – |
-_La festa **è stata organizzata dagli** studenti. I pacchi **vengono distribuiti** ogni venerdì._
+| presente | la casa **è dipinta** | la casa **viene dipinta** |
+| imperfetto | **era dipinta** | **veniva dipinta** |
+| futuro | **sarà dipinta** | **verrà dipinta** |
+| passato prossimo | **è stata dipinta** | – |
+| trapassato | **era stata dipinta** | – |
+_La mostra **è stata visitata da** molte scuole. I regali **vengono consegnati** ogni lunedì._
 #regel-de
-Passiv: **essere + Partizip**; das Partizip richtet sich nach dem Subjekt. Der Urheber steht mit **da** (+ Artikel: dal, dalla, dai, dagli …): _Il parco è pulito **dai** volontari._ (… **von** den Freiwilligen – nicht „di“!)
-In den **einfachen Zeiten** geht auch **venire** (_viene pulito, veniva pulito, verrà pulito_ – betont den Vorgang, wie deutsch „wird“). In den **zusammengesetzten Zeiten** nur **essere**: _è stato pulito_ (ist geputzt worden), nie „è venuto pulito“.
+Passiv: **essere + Partizip**; das Partizip richtet sich nach dem Subjekt. Der Urheber steht mit **da** (+ Artikel: dal, dalla, dai, dagli …): _Il giardino è curato **dai** volontari._ (… **von** den Freiwilligen – nicht „di“!)
+In den **einfachen Zeiten** geht auch **venire** (_viene curato, veniva curato, verrà curato_ – betont den Vorgang, wie deutsch „wird“). In den **zusammengesetzten Zeiten** nur **essere**: _è stato curato_ (ist gepflegt worden), nie „è venuto curato“.
 
 %übung leicht | Attivo o passivo?
 ?sortieren | La frase è attiva o passiva? || Ist der Satz aktiv oder passiv?
@@ -442,10 +442,10 @@ L’orto della scuola è curato {dall’insegnante*|dal insegnante|dell’insegn
 
 %übung leicht | Dall’attivo al passivo
 ?zuordnen | Abbina la frase attiva alla frase passiva con lo stesso tempo. || Verbinde den Aktivsatz mit dem Passivsatz in derselben Zeit.
-Il sindaco apre la mostra. = La mostra è aperta dal sindaco.
+Il sindaco apre la mostra. = La mostra viene aperta dal sindaco.
 Il sindaco ha aperto la mostra. = La mostra è stata aperta dal sindaco.
 Il sindaco aprirà la mostra. = La mostra sarà aperta dal sindaco.
-Il sindaco apriva la mostra ogni anno. = La mostra era aperta dal sindaco ogni anno.
+Il sindaco apriva la mostra ogni anno. = La mostra veniva aperta dal sindaco ogni anno.
 Gli studenti scrivono gli articoli. = Gli articoli vengono scritti dagli studenti.
 Gli studenti hanno scritto gli articoli. = Gli articoli sono stati scritti dagli studenti.
 Gli studenti scriveranno gli articoli. = Gli articoli verranno scritti dagli studenti.
@@ -503,14 +503,14 @@ Il prossimo anno anche le altre scuole della città (invitare, futuro) [saranno 
 @thema ci-ne-ripasso | 3 · Società e solidarietà | Ripasso | Ci, ne e pronomi personali: ripasso | 5
 #lehrplan Jgst. 10 · Wiederholung: ci, ne, Objektpronomen und kombinierte Pronomen
 #regel
-| **ci** | luogo: _Vai al centro? – Sì, **ci** vado._ · a qualcosa: _**Ci** penso. Non **ci** credo._ |
-| **ne** | quantità: _Quanti libri hai? – **Ne** ho due._ · di qualcosa: _**Ne** parliamo domani._ |
+| **ci** | luogo: _Vai in palestra? – Sì, **ci** vado._ · a qualcosa: _Hai pensato al regalo? – Sì, **ci** ho pensato._ |
+| **ne** | quantità: _Quante sorelle hai? – **Ne** ho una._ · di qualcosa: _**Ne** discutiamo dopo._ |
 | **lo, la, li, le** | oggetto diretto: _Il libro? **Lo** leggo. Le foto? **Le** mando._ |
-| **gli, le** | oggetto indiretto: _Scrivo a Luca → **gli** scrivo. Telefono a Sara → **le** telefono._ |
+| **gli, le** | oggetto indiretto: _Rispondo a Luca → **gli** rispondo. Sorrido a Sara → **le** sorrido._ |
 Pronomi combinati: _**me lo**, **te la**, **glielo**, **gliene**, **ce ne**_ (mi, ti, ci, vi → me, te, ce, ve).
 Espressioni utili: _**Ce l’ho.** · **Ce ne sono** tre. · **Me ne vado.** · **Non ne posso più!** · **Ci tengo.** · **Ci penso io.**_
 #regel-de
-**ci** = dort(hin) oder „daran/darauf“ (a qualcosa): _Ci vado. Ci penso._ **ne** = „davon/darüber“ oder Menge: _Ne ho due. Ne parliamo._
+**ci** = dort(hin) oder „daran/darauf“ (a qualcosa): _Ci vado. Ci ho pensato._ **ne** = „davon/darüber“ oder Menge: _Ne ho una. Ne discutiamo._
 Direktes Objekt: **lo, la, li, le**; indirektes: **gli** (ihm, ihnen), **le** (ihr). Kombiniert: _me lo, te la, glielo, gliene, ce ne_.
 Feste Wendungen: _Ce l’ho_ (ich habe es), _Ce ne sono tre_ (es gibt drei davon), _Me ne vado_ (ich gehe weg), _Non ne posso più_ (ich kann nicht mehr), _Ci tengo_ (es ist mir wichtig), _Ci penso io_ (ich kümmere mich darum).
 

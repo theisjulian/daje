@@ -8,9 +8,9 @@ Per capire e scrivere testi difficili devi usare con sicurezza queste strutture:
 | **congiuntivo** | _Penso che **sia** giusto._ · _Pensavo che **fosse** giusto._ · _Benché **piova**, esco._ |
 | **periodo ipotetico** | _Se **ho** tempo, **vengo**._ · _Se **avessi** tempo, **verrei**._ · _Se **avessi avuto** tempo, **sarei venuto**._ |
 | **tipo misto** | _Se **avessi studiato** ieri, oggi **sarei** tranquillo._ |
-| **discorso indiretto** (passato) | «Parto domani.» → _Ha detto che **sarebbe partito il giorno dopo**._ · «Vieni!» → _Mi ha detto **di venire**._ |
-| **passivo** | _La legge **è / viene** approvata._ · _La legge **è stata** approvata._ · _Le regole **vanno** rispettate._ (= devono essere) · _Qui **si parlano** tre lingue._ |
-| **relativi** | _il libro **di cui** parlo_ · _la ragione **per la quale** parto_ · _l’autore **il cui** libro …_ · _la città **le cui** strade …_ |
+| **discorso indiretto** (passato) | «Torno domani.» → _Ha detto che **sarebbe tornato il giorno dopo**._ · «Vieni!» → _Mi ha detto **di venire**._ |
+| **passivo** | _La legge **è / viene** approvata._ · _La legge **è stata** approvata._ · _I documenti **vanno** firmati._ (= devono essere) · _Qui **si parlano** tre lingue._ |
+| **relativi** | _il libro **di cui** parlo_ · _la ragione **per la quale** parto_ · _l’autore **il cui** libro …_ · _la città **le cui** piazze …_ |
 **venire** + participio solo nei tempi semplici: _viene fatto, veniva fatto_ – ma: _è stato fatto_.
 **il cui / la cui / i cui / le cui**: l’articolo concorda con il nome che **segue** (_la scrittrice **il cui** romanzo_).
 **Verbi e aggettivi con preposizione:** rinunciare **a**, abituarsi **a**, partecipare **a**, riuscire **a** · accorgersi **di**, fidarsi **di**, capace **di**, cercare **di** · dipendere **da**, diverso **da**.
@@ -334,18 +334,18 @@ Egregio dottor Verdi, [puoi=>può/potrebbe] mandarmi il modulo d’iscrizione?
 **1. Frasi relative**
 - **indicativo**: la persona o la cosa **esiste ed è nota**: _Ho un’amica che **parla** quattro lingue._
 - **congiuntivo**: descriviamo una **caratteristica cercata o desiderata** (non sappiamo se esiste), dopo una **negazione** (_non c’è nessuno che …_), dopo il **superlativo** e dopo **il primo, l’ultimo, l’unico, il solo**:
-_Cerchiamo un volontario che **parli** tedesco._ · _Non c’è nessuno che **sappia** la risposta._ · _È il libro più bello che io **abbia** mai letto._
+_Cerchiamo un volontario che **parli** tedesco._ · _Non c’è nessuno che **sappia** la risposta._ · _È la città più bella che io **abbia** mai visitato._
 Nel parlato dopo il superlativo e dopo _l’unico_ si sente anche l’indicativo; nello **scritto curato** si usa il congiuntivo.
 **2. Frasi comparative**
 - **più / meno … di quanto (non)** + **congiuntivo**: _L’esame è stato più facile **di quanto pensassi**._ (il _non_ è facoltativo e non nega niente)
-- **come / proprio come** + **indicativo**: _È andata proprio **come pensavo**._
+- **come / proprio come** + **indicativo**: _Il film è finito proprio **come prevedevo**._
 **3. Frasi principali** (di solito con l’indicativo). Il congiuntivo esprime:
-| un **desiderio** (spesso con _magari_) | _**Magari fosse** vero!_ · _**Avessi** più tempo!_ |
+| un **desiderio** (spesso con _magari_) | _**Magari fosse** vero!_ · _**Fossi** più coraggioso!_ |
 | un **permesso** o un’**esortazione** (3ª persona) | _**Che entri** pure!_ · _Chi vuole parlare, **parli**!_ |
 | un **dubbio** (domanda con _che_) | _**Che sia** già partito?_ |
 #regel-de
 **Relativsätze:** Indikativ, wenn es die Person/Sache wirklich gibt und sie bekannt ist (_Ho un’amica che parla …_). Konjunktiv, wenn eine **gesuchte oder gewünschte Eigenschaft** beschrieben wird (_Cerchiamo un volontario che parli tedesco._), nach Verneinung (_Non c’è nessuno che sappia …_), nach dem **Superlativ** und nach _il primo / l’ultimo / l’unico / il solo_. Im gesprochenen Italienisch hört man dort auch den Indikativ – im sorgfältigen Schriftitalienisch steht der Konjunktiv.
-**Vergleichssätze:** _più / meno … di quanto (non)_ + Konjunktiv (_più facile di quanto pensassi_ – leichter, als ich dachte); _come_ + Indikativ (_come pensavo_ – wie ich dachte).
+**Vergleichssätze:** _più / meno … di quanto (non)_ + Konjunktiv (_più facile di quanto pensassi_ – leichter, als ich dachte); _come_ + Indikativ (_come prevedevo_ – wie ich erwartet hatte).
 **Hauptsätze mit Konjunktiv:** Wunsch (_Magari fosse vero!_ – Wenn es doch wahr wäre!), Erlaubnis/Aufforderung in der 3. Person (_Che entri pure!_ – Soll er/sie ruhig hereinkommen!), Zweifel (_Che sia già partito?_ – Ob er wohl schon weg ist?).
 #einstieg
 - Vergleicht: _Cerco una ragazza che parla cinese._ – _Cerco una ragazza che parli cinese._ Welche Person kennt der Sprecher schon?

@@ -11,14 +11,14 @@ Ma: **anche se, dopo che, siccome, poiché, mentre** + indicativo.
 | presente: _Penso che …_ | … _**venga**._ | … _**sia venuto**._ |
 | passato: _Pensavo che …_ | … _**venisse**._ | … _**fosse venuto**._ |
 | condizionale: _Vorrei che …_ | … _**venisse**._ | … _**fosse venuto**._ |
-**Stesso soggetto → infinito:** _Penso **di avere** ragione._ · _**Prima di** partire ti telefono._ · _**Dopo aver** finito, sono uscito._ · _È uscito **senza** salutare._
-**Gerundio e participio:** _**Essendo** stanca, è rimasta a casa._ · _**Pur essendo** giovane, ha molta esperienza._ · _**Finita** la lezione, siamo usciti._
-**Periodo ipotetico misto:** _Se **avessi studiato** medicina, oggi **farei** il medico._
-**Errori tipici** (forma giusta): se **avessi** (non: se avrei) · penso **di avere** ragione (non: penso che ho) · la gente **è** (non: sono) · studio l’italiano **da** tre anni (non: per) · tre anni **fa** (non: prima di tre anni) · ho chiesto **a** mio padre · **il** problema (non: la problema).
+**Stesso soggetto → infinito:** _Credo **di aver** sbagliato._ · _**Prima di** uscire spegni la luce._ · _**Dopo aver** mangiato, siamo usciti._ · _È andato via **senza** dire niente._
+**Gerundio e participio:** _**Essendo** malato, è rimasto a letto._ · _**Pur avendo** poco tempo, mi aiuta sempre._ · _**Finita** la partita, siamo tornati a casa._
+**Periodo ipotetico misto:** _Se **fossi nato** in Italia, oggi **parlerei** italiano senza accento._
+**Errori tipici** (forma giusta): se **avessi** (non: se avrei) · credo **di aver** sbagliato (non: credo che ho sbagliato) · la gente **è** (non: sono) · studio l’italiano **da** tre anni (non: per) · tre anni **fa** (non: prima di tre anni) · ho chiesto **a** mio padre · **il** problema (non: la problema).
 #regel-de
 **Konnektoren mit Konjunktiv:** benché / sebbene / nonostante (obwohl), affinché (damit), a meno che (non) (es sei denn), qualora (falls), purché (vorausgesetzt, dass), prima che (bevor). **Mit Indikativ:** anche se, dopo che, siccome, poiché, mentre.
 **Zeitenfolge:** Hauptsatz im Präsens → congiuntivo presente (gleichzeitig/nachzeitig) oder passato (vorzeitig); Hauptsatz in der Vergangenheit oder im condizionale → congiuntivo imperfetto oder trapassato.
-**Gleiches Subjekt → Infinitiv:** _Penso di avere ragione_ (nicht: penso che ho), _prima di partire, dopo aver finito, senza salutare_. Gerundium und Partizip verkürzen Nebensätze: _Essendo stanca … · Pur essendo giovane … · Finita la lezione …_
+**Gleiches Subjekt → Infinitiv:** _Credo di aver sbagliato_ (nicht: credo che ho sbagliato), _prima di uscire, dopo aver mangiato, senza dire niente_. Gerundium und Partizip verkürzen Nebensätze: _Essendo malato … · Pur avendo poco tempo … · Finita la partita …_
 **Typische Fehler deutschsprachiger Lernender:** „wenn ich hätte“ = se **avessi** (nie condizionale nach se) · „seit drei Jahren“ = **da** tre anni · „vor drei Jahren“ = tre anni **fa** · „jemanden fragen“ = chiedere **a** qualcuno · _la gente_ ist Singular · _il problema_ ist maskulin.
 
 %übung leicht | Congiuntivo o indicativo?
@@ -298,13 +298,13 @@ Non [tornai=>tornò] mai a vivere in Calabria, ma la portò sempre nel cuore.
 | promettere | dire che si farà qualcosa |
 | aggiungere | dire ancora una cosa |
 | spiegare | dire come o perché |
-**Stile nominale** (tipico dei testi scritti): _perché i prezzi aumentano_ → _a causa dell’**aumento** dei prezzi_ · _dopo che è caduto il muro_ → _dopo la **caduta** del muro_ · _per proteggere l’ambiente_ → _per la **protezione** dell’ambiente_.
-**Modi di dire:** _In bocca al lupo!_ (Buona fortuna!) · _Non vedo l’ora._ · _Costa un occhio della testa._ · _È un gioco da ragazzi._ · _Acqua in bocca!_
+**Stile nominale** (tipico dei testi scritti): _perché i negozi chiudono_ → _a causa della **chiusura** dei negozi_ · _dopo che è stato eletto il sindaco_ → _dopo l’**elezione** del sindaco_ · _per migliorare i trasporti_ → _per il **miglioramento** dei trasporti_.
+**Modi di dire:** _In bocca al lupo!_ (si dice prima di un esame; si risponde: _Crepi!_) · _Non vedo l’ora._ · _Costa un occhio della testa._ · _È un gioco da ragazzi._ · _Acqua in bocca!_
 #regel-de
 **Textanalyse:** _Il testo tratta di …_ (handelt von), _L’autore sostiene che …_ (vertritt die Auffassung), _mette in evidenza …_ (hebt hervor). Achtung: _il testo **tratta di**_, aber _**si tratta di** un articolo_ (es handelt sich um) – nie „il testo si tratta di“.
 **Kommentar:** _A mio avviso_ (meiner Meinung nach), _Da un lato … dall’altro_ (einerseits … andererseits), _Per quanto riguarda_ (was … betrifft), _In conclusione_ (abschließend). „Laut dem Autor“ = **secondo** l’autore (nicht „dopo“).
 **Statt immer „dire“:** affermare / sostenere (behaupten, die These vertreten), dichiarare (offiziell erklären), ammettere (zugeben), negare (bestreiten), promettere (versprechen), aggiungere (hinzufügen), spiegare (erklären).
-**Nominalstil** macht Texte sachlicher: Verb → Nomen (_aumentare → l’aumento, crescere → la crescita, cadere → la caduta, proteggere → la protezione, sviluppare → lo sviluppo_).
+**Nominalstil** macht Texte sachlicher: Verb → Nomen (_chiudere → la chiusura, eleggere → l’elezione, migliorare → il miglioramento, uscire → l’uscita, vendere → la vendita_).
 **Redewendungen** nicht wörtlich übersetzen: _In bocca al lupo!_ = Viel Glück! · _Costa un occhio della testa._ = Das kostet ein Vermögen.
 
 %übung leicht | Le parole dei grandi temi
@@ -434,18 +434,18 @@ A mio {avviso*|opinione|pensiero}, la situazione può ancora cambiare.
 #regel
 Quando un **indefinito** introduce una frase con un verbo, questa frase vuole il **congiuntivo**:
 | **chiunque** + verbo | _**Chiunque** ti **chieda** aiuto, ascoltalo._ |
-| **qualunque / qualsiasi** + nome | _**Qualunque** scelta tu **faccia**, ti sosterrò._ · _**Qualsiasi** cosa **succeda**, chiamami._ |
-| **dovunque / ovunque** | _**Dovunque** tu **vada**, scrivimi._ |
+| **qualunque / qualsiasi** + nome | _**Qualunque** scelta tu **faccia**, ti sosterrò._ · _**Qualsiasi** cosa **accada**, avvisami._ |
+| **dovunque / ovunque** | _**Dovunque** tu **viaggi**, scrivimi._ |
 | **comunque** + verbo | _**Comunque** **vadano** le cose, resteremo amici._ |
-Con un tempo passato nella principale: congiuntivo imperfetto o trapassato: _Qualunque cosa **dicesse**, nessuno lo ascoltava._
+Con un tempo passato nella principale: congiuntivo imperfetto o trapassato: _Chiunque **chiamasse**, la segretaria rispondeva gentilmente._
 
 **Attenzione – indicativo** quando l’indefinito **non introduce** una frase:
-- _chiunque_ soggetto della principale: _**Chiunque può** partecipare._
-- _qualsiasi / qualunque_ dopo il nome (= „beliebig“): _Prendi un libro **qualsiasi**: **vanno** bene tutti._
-- _comunque_ avverbio (= „trotzdem, jedenfalls“): _Piove, ma **comunque** **esco**._
+- _chiunque_ soggetto della principale: _**Chiunque sa** rispondere a questa domanda._
+- _qualsiasi / qualunque_ dopo il nome (= „beliebig“): _Scegli un colore **qualsiasi**: mi **piacciono** tutti._
+- _comunque_ avverbio (= „trotzdem, jedenfalls“): _Il film era lungo, ma **comunque** mi **è piaciuto**._
 #regel-de
-Leitet ein **Indefinitum** einen eigenen Satz ein, steht dort der **Konjunktiv**: _chiunque_ (wer auch immer), _qualunque / qualsiasi_ + Nomen (welche/r … auch immer), _dovunque / ovunque_ (wo/wohin auch immer), _comunque_ + Verb (wie auch immer): _Chiunque ti chieda aiuto … · Qualunque scelta tu faccia … · Dovunque tu vada … · Comunque vadano le cose …_ Nach einem Hauptsatz in der Vergangenheit: congiuntivo imperfetto/trapassato.
-**Indikativ** dagegen, wenn das Wort keinen eigenen Satz einleitet: _Chiunque può partecipare._ (Jeder kann teilnehmen.) · _un libro qualsiasi_ (irgendein beliebiges Buch) · _comunque_ als Adverb = trotzdem, jedenfalls (_Piove, ma comunque esco._).
+Leitet ein **Indefinitum** einen eigenen Satz ein, steht dort der **Konjunktiv**: _chiunque_ (wer auch immer), _qualunque / qualsiasi_ + Nomen (welche/r … auch immer), _dovunque / ovunque_ (wo/wohin auch immer), _comunque_ + Verb (wie auch immer): _Chiunque ti chieda aiuto … · Qualunque scelta tu faccia … · Dovunque tu viaggi … · Comunque vadano le cose …_ Nach einem Hauptsatz in der Vergangenheit: congiuntivo imperfetto/trapassato.
+**Indikativ** dagegen, wenn das Wort keinen eigenen Satz einleitet: _Chiunque sa rispondere._ (Jeder kann antworten.) · _un colore qualsiasi_ (irgendeine beliebige Farbe) · _comunque_ als Adverb = trotzdem, jedenfalls (_Il film era lungo, ma comunque mi è piaciuto._).
 #einstieg
 - Wie sagt ihr auf Deutsch „wer auch immer“, „was auch immer“, „wo auch immer“? Sammelt die italienischen Entsprechungen.
 
@@ -464,7 +464,7 @@ Chiunque può farlo. = Jeder kann es machen.
 
 %übung leicht | Congiuntivo o indicativo?
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
-Chiunque {voglia*|vuole} iscriversi, deve farlo entro venerdì.
+Chiunque {voglia*|vuole} iscriversi deve farlo entro venerdì.
 Qualunque strada {scegliate*|scegliete}, vi aiuterò.
 Dovunque {vadano*|vanno} in vacanza, i miei nonni portano il cane.
 Comunque {finisca*|finisce} la partita, festeggeremo lo stesso.
@@ -489,7 +489,7 @@ Qualunque problema tu (avere) [abbia], puoi parlarne con me.
 %übung mittel | Frase o no?
 ?sortieren | Il verbo tra parentesi va al congiuntivo o all’indicativo? || Steht das Verb in Klammern im Konjunktiv oder im Indikativ?
 Kategorien: c=congiuntivo; i=indicativo
-Chiunque … (volere) partecipare, si presenti alle otto. > c
+Chiunque … (volere) partecipare si presenti alle otto. > c
 Chiunque … (potere) usare la biblioteca della scuola. > i
 Qualsiasi libro tu … (leggere), impari qualcosa. > c
 Leggi un libro qualsiasi: … (andare) bene tutti. > i
@@ -501,13 +501,13 @@ In centro ci … (essere) negozi di souvenir dappertutto. > i
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli otto errori (scritto curato). || Korrigiere die acht Fehler (sorgfältiges Schriftitalienisch).
-Chiunque [ha=>abbia] dubbi sul compito, può scrivere alla prof.
+Chiunque [ha=>abbia] dubbi sul compito può scrivere alla prof.
 Qualunque cosa tu [fai=>faccia], pensaci bene.
 Dovunque [vado=>vada], porto sempre un libro con me.
 Comunque [va=>vada] a finire, avremo imparato qualcosa.
 Qualsiasi decisione [prendevano=>prendessero], i genitori li appoggiavano.
 Dovunque tu [sei=>sia] adesso, spero che tu stia bene.
-Chiunque [arriva=>arrivi] per ultimo, chiuda la porta.
+Chiunque [arriva=>arrivi] per ultimo chiuda la porta.
 Ci [siano=>sono] posti liberi ovunque in sala.
 ! Congiuntivo dopo chiunque / qualunque / dovunque / comunque / qualsiasi che introducono una frase; dopo un passato → congiuntivo imperfetto (prendessero). Qui «ovunque» non introduce una frase: è un semplice avverbio (= dappertutto), quindi indicativo (ci sono). || Leitet das Indefinitum einen Satz ein → Konjunktiv; nach Vergangenheit → Imperfekt. „ovunque“ ist hier ein einfaches Adverb (überall) und leitet keinen Satz ein.
 

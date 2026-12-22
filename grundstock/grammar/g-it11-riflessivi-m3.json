@@ -40,23 +40,23 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 53,
-  "rule": "Non sempre l’italiano e il tedesco sono uguali!\n| **italiano: riflessivo** | **tedesco: non riflessivo** |\n| alzarsi, svegliarsi, addormentarsi | aufstehen, aufwachen, einschlafen |\n| chiamarsi, sposarsi, laurearsi | heißen, heiraten, das Studium abschließen |\n| accorgersi di, dimenticarsi di, fermarsi | bemerken, vergessen, stehen bleiben |\n\n| **italiano: non riflessivo** | **tedesco: riflessivo** |\n| ringraziare qualcuno | sich bei jemandem bedanken |\n| cambiare | sich ändern |\n| succedere | sich ereignen |\nPassato prossimo: sempre **essere**, il participio concorda: _Giulia **si è laureata**. I ragazzi **si sono svegliati** tardi._\nReciproco (_einander_): _**Ci vediamo** domani. **Si sono conosciuti** a Roma._\nCon **dovere, potere, volere** ci sono due possibilità: _**Mi sono dovuto** alzare presto._ = _**Ho dovuto** alzar**mi** presto._",
-  "ruleHelp": "**Italienisch reflexiv – deutsch nicht:** alzarsi (aufstehen), svegliarsi (aufwachen), addormentarsi (einschlafen), chiamarsi (heißen), sposarsi (heiraten), laurearsi, accorgersi di (bemerken), dimenticarsi di (vergessen), fermarsi (stehen bleiben).\n**Deutsch reflexiv – italienisch nicht:** ringraziare (sich bedanken), cambiare (sich ändern), succedere (sich ereignen).\nIm passato prossimo immer **essere** + Angleichung: _si è laureata, si sono conosciuti_. Mit Modalverb zwei Möglichkeiten: _mi sono dovuto alzare_ (Pronomen vorn → essere) = _ho dovuto alzarmi_ (Pronomen am Infinitiv → avere)."
+  "rule": "Non sempre l’italiano e il tedesco sono uguali!\n| **italiano: riflessivo** | **tedesco: non riflessivo** |\n| alzarsi, svegliarsi, addormentarsi | aufstehen, aufwachen, einschlafen |\n| chiamarsi, sposarsi, laurearsi | heißen, heiraten, das Studium abschließen |\n| accorgersi di, dimenticarsi di, fermarsi | bemerken, vergessen, stehen bleiben |\n\n| **italiano: non riflessivo** | **tedesco: riflessivo** |\n| ringraziare qualcuno | sich bei jemandem bedanken |\n| cambiare | sich ändern |\n| succedere | sich ereignen |\nPassato prossimo: sempre **essere**, il participio concorda: _Elena **si è iscritta** all’università. I ragazzi **si sono svegliati** tardi._\nReciproco (_einander_): _**Ci scriviamo** ogni giorno. **Si sono incontrati** a Milano._\nCon **dovere, potere, volere** ci sono due possibilità: _**Mi sono dovuto** vestire in fretta._ = _**Ho dovuto** vestir**mi** in fretta._",
+  "ruleHelp": "**Italienisch reflexiv – deutsch nicht:** alzarsi (aufstehen), svegliarsi (aufwachen), addormentarsi (einschlafen), chiamarsi (heißen), sposarsi (heiraten), laurearsi, accorgersi di (bemerken), dimenticarsi di (vergessen), fermarsi (stehen bleiben).\n**Deutsch reflexiv – italienisch nicht:** ringraziare (sich bedanken), cambiare (sich ändern), succedere (sich ereignen).\nIm passato prossimo immer **essere** + Angleichung: _si è iscritta, si sono incontrati_. Mit Modalverb zwei Möglichkeiten: _mi sono dovuto vestire_ (Pronomen vorn → essere) = _ho dovuto vestirmi_ (Pronomen am Infinitiv → avere)."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi il verbo italiano (infinito) e il passato prossimo per «lei».",
-   "promptHelp": "Schreibe das italienische Verb (Infinitiv) und das passato prossimo für „lei“ (sie).",
+   "prompt": "Leggi la spiegazione e scrivi il verbo (infinito) e il passato prossimo per «lei». Attenzione: riflessivo o no? Tra parentesi trovi il verbo tedesco per confronto.",
+   "promptHelp": "Lies die Erklärung und schreibe das Verb (Infinitiv) und das passato prossimo für „lei“ (sie). Achtung: reflexiv oder nicht? In Klammern steht zum Vergleich das deutsche Verb.",
    "type": "table_fill",
    "columns": [
-    "tedesco",
-    "italiano (infinito)",
+    "spiegazione",
+    "verbo (infinito)",
     "passato prossimo (lei)"
    ],
    "rows": [
     [
-     "aufstehen (al…)",
+     "lasciare il letto la mattina · al… (dt. aufstehen)",
      {
       "id": "c1",
       "acceptedAnswers": [
@@ -71,7 +71,7 @@
      }
     ],
     [
-     "einschlafen (ad…)",
+     "cominciare a dormire · ad… (dt. einschlafen)",
      {
       "id": "c3",
       "acceptedAnswers": [
@@ -86,7 +86,7 @@
      }
     ],
     [
-     "heiraten (sp…)",
+     "diventare moglie o marito · sp… (dt. heiraten)",
      {
       "id": "c5",
       "acceptedAnswers": [
@@ -101,7 +101,7 @@
      }
     ],
     [
-     "etwas bemerken (ac… di)",
+     "notare qualcosa · ac… di (dt. bemerken)",
      {
       "id": "c7",
       "acceptedAnswers": [
@@ -116,7 +116,7 @@
      }
     ],
     [
-     "sich bedanken (rin…)",
+     "dire grazie a qualcuno · rin… (dt. sich bedanken)",
      {
       "id": "c9",
       "acceptedAnswers": [
@@ -131,7 +131,7 @@
      }
     ],
     [
-     "sich ändern (ca…)",
+     "diventare diverso/-a · ca… (dt. sich ändern)",
      {
       "id": "c11",
       "acceptedAnswers": [

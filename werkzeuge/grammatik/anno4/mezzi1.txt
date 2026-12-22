@@ -13,13 +13,13 @@ Il **futuro anteriore** = futuro di **avere / essere** + **participio passato**:
 | voi | **avrete** finito | **sarete** partiti/-e |
 | loro | **avranno** finito | **saranno** partiti/-e |
 Si usa:
-- per un’azione futura che succede **prima** di un’altra azione futura, dopo **quando, appena, dopo che**: _Quando **avrò finito** i compiti, uscirò._
-- con **entro** + momento futuro: _Entro venerdì **avrò letto** il libro._
-- per una **supposizione sul passato**: _Marco non c’è: **sarà uscito**. **Avrà dimenticato** l’appuntamento._
+- per un’azione futura che succede **prima** di un’altra azione futura, dopo **quando, appena, dopo che**: _Appena **avrò finito** di lavorare, verrò da te._
+- con **entro** + momento futuro: _Entro stasera **avrò sistemato** la camera._
+- per una **supposizione sul passato**: _Marco non risponde: **sarà** già **andato** a dormire. **Avrà avuto** una giornata faticosa._
 Con **essere** il participio concorda con il soggetto: _Appena Giulia **sarà arrivata** …_
 #regel-de
 **Futuro anteriore** (Futur II) = Futur von avere/essere + Partizip: _avrò finito, sarò partito/-a_.
-Gebrauch: 1. **Vorzeitigkeit in der Zukunft** nach quando, appena, dopo che: _Quando avrò finito, uscirò._ (Wenn ich fertig bin, gehe ich raus – im Deutschen meist Präsens oder Perfekt!) 2. mit **entro** + Zeitpunkt: _Entro venerdì avrò letto il libro._ 3. **Vermutung über Vergangenes**: _Sarà uscito._ (Er ist wohl ausgegangen.) _Avrà dimenticato l’appuntamento._ (Er hat den Termin wohl vergessen.)
+Gebrauch: 1. **Vorzeitigkeit in der Zukunft** nach quando, appena, dopo che: _Appena avrò finito di lavorare, verrò da te._ (Sobald ich mit der Arbeit fertig bin, komme ich zu dir – im Deutschen meist Präsens oder Perfekt!) 2. mit **entro** + Zeitpunkt: _Entro stasera avrò sistemato la camera._ 3. **Vermutung über Vergangenes**: _Sarà già andato a dormire._ (Er ist wohl schon schlafen gegangen.) _Avrà avuto una giornata faticosa._ (Er hatte wohl einen anstrengenden Tag.)
 
 %übung leicht | Avere o essere?
 ?auswahl | Scegli l’ausiliare giusto. || Wähle das richtige Hilfsverb.
@@ -131,17 +131,17 @@ Luca non è in classe: {sarà andato*|sarà andata|avrà andato} a casa.
 #lehrplan Jgst. 11 · Passiv mit andare (Notwendigkeit)
 #regel
 **andare + participio passato** = **dover essere** + participio (obbligo, necessità):
-- _Il modulo **va compilato**._ = Il modulo **deve essere compilato**.
-- _Le regole **vanno rispettate**._ = Le regole **devono essere rispettate**.
-Il participio concorda con il soggetto: _la domanda va presentat**a**, i documenti vanno firmat**i**_.
+- _Il biglietto **va timbrato**._ = Il biglietto **deve essere timbrato**.
+- _Le piante **vanno innaffiate**._ = Le piante **devono essere innaffiate**.
+Il participio concorda con il soggetto: _la finestra va chius**a**, i piatti vanno lavat**i**_.
 Solo nei **tempi semplici**: _va fatto, andava fatto, andrà fatto, andrebbe fatto_ (non: ~~è andato fatto~~).
 Confronto:
-| Il modulo **è / viene compilato**. | passivo «normale»: succede |
-| Il modulo **va compilato**. | passivo con obbligo: è necessario |
+| Il pacco **è / viene spedito**. | passivo «normale»: succede |
+| Il pacco **va spedito**. | passivo con obbligo: è necessario |
 #regel-de
-**andare + Partizip** = „muss … werden“: _Il modulo va compilato._ (Das Formular muss ausgefüllt werden.) _Le regole vanno rispettate._ (Die Regeln müssen eingehalten werden.)
+**andare + Partizip** = „muss … werden“: _Il biglietto va timbrato._ (Die Fahrkarte muss entwertet werden.) _Le piante vanno innaffiate._ (Die Pflanzen müssen gegossen werden.)
 Das Partizip richtet sich nach dem Subjekt. Nur in **einfachen Zeiten** (va, andava, andrà, andrebbe + Partizip).
-Unterschied: _viene/è compilato_ = wird ausgefüllt (neutral); _va compilato_ = muss ausgefüllt werden = _deve essere compilato_.
+Unterschied: _viene/è spedito_ = wird verschickt (neutral); _va spedito_ = muss verschickt werden = _deve essere spedito_.
 
 %übung leicht | Va o viene?
 ?zuordnen | Abbina la frase alla traduzione. Attenzione: andare o venire? || Verbinde den Satz mit der Übersetzung. Achtung: andare oder venire?
@@ -257,18 +257,18 @@ Dovevamo prenotare i biglietti una settimana fa. → I biglietti … | andavano 
 #lehrplan Jgst. 11 · si impersonale mit Prädikativ (quando si è stanchi); rezeptiv: si in zusammengesetzten Zeiten
 #regel
 **si** = «la gente, tutti» (tedesco: _man_).
-- **si impersonale** (senza oggetto): si + 3ª persona **singolare**: _In Italia **si cena** tardi._
-- **si passivante** (con oggetto): il verbo concorda con il nome: _Qui **si vende** il pane. Qui **si vendono** i giornali._
-- con **aggettivo**: sempre al **plurale**: _Quando **si è giovani**, si hanno molti sogni._
-- con i verbi **riflessivi**: **ci si**: _In vacanza **ci si alza** tardi._
+- **si impersonale** (senza oggetto): si + 3ª persona **singolare**: _In Spagna **si pranza** tardi._
+- **si passivante** (con oggetto): il verbo concorda con il nome: _Qui **si affitta** una camera. Qui **si affittano** biciclette._
+- con **aggettivo**: sempre al **plurale**: _Quando **si è contenti**, si lavora meglio._
+- con i verbi **riflessivi**: **ci si**: _La domenica **ci si riposa**._
 Tempi composti: sempre con **essere**.
-| verbo con avere, senza oggetto | _Si è mangiat**o** bene._ |
-| verbo con essere / riflessivo | _Si è partit**i** presto. Ci si è divertit**i**._ |
-| con oggetto (si passivante) | _Si sono vist**e** molte cose. Si è visitat**a** la città._ |
+| verbo con avere, senza oggetto | _Si è lavorat**o** molto._ |
+| verbo con essere / riflessivo | _Si è arrivat**i** tardi. Ci si è annoiat**i**._ |
+| con oggetto (si passivante) | _Si sono scritt**e** molte lettere. Si è vist**a** una mostra._ |
 #regel-de
-**si** = „man“. Ohne Objekt: si + 3. Person **Singular** (_si cena tardi_). Mit Objekt richtet sich das Verb nach dem Nomen: _si vende il pane_, aber _si vendono i giornali_ (Deutsch immer: „man verkauft“).
-Adjektive stehen im **Plural**: _quando si è giovani_. Reflexive Verben: **ci si** (_ci si alza_, nicht „si si“).
-Zusammengesetzte Zeiten immer mit **essere**: _si è mangiato bene_ (avere-Verb ohne Objekt: -o), _si è partiti_ (essere-Verb: -i), _si sono viste molte cose_ (mit Objekt: Angleichung an das Nomen).
+**si** = „man“. Ohne Objekt: si + 3. Person **Singular** (_si pranza tardi_). Mit Objekt richtet sich das Verb nach dem Nomen: _si affitta una camera_, aber _si affittano biciclette_ (Deutsch immer: „man vermietet“).
+Adjektive stehen im **Plural**: _quando si è contenti_. Reflexive Verben: **ci si** (_ci si riposa_, nicht „si si“).
+Zusammengesetzte Zeiten immer mit **essere**: _si è lavorato molto_ (avere-Verb ohne Objekt: -o), _si è arrivati tardi_ (essere-Verb: -i), _si sono scritte molte lettere_ (mit Objekt: Angleichung an das Nomen).
 
 %übung leicht | Singolare o plurale?
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
@@ -336,44 +336,36 @@ In Italia la gente si saluta con due baci. → In Italia … | ci si saluta con 
 Sui social le persone condividono troppe foto. → Sui social … | si condividono troppe foto | Sui social si condividono troppe foto.
 Quando uno è giovane, vuole cambiare il mondo. → Quando …, si vuole cambiare il mondo. | si è giovani | Quando si è giovani, si vuole cambiare il mondo.
 
-%übung mittel | La traduzione giusta
-?mc | Qual è la traduzione giusta? || Welche Übersetzung ist richtig?
-„Wenn man müde ist, arbeitet man schlecht.“
+%übung mittel | Quale frase è giusta?
+?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Wenn man müde ist, arbeitet man schlecht.“)
 * Quando si è stanchi, si lavora male.
 - Quando si è stanco, si lavora male.
 - Quando si sono stanchi, si lavora male.
-?mc | Qual è la traduzione giusta? || Welche Übersetzung ist richtig?
-„Im Urlaub steht man spät auf.“
+?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Im Urlaub steht man spät auf.“)
 * In vacanza ci si alza tardi.
 - In vacanza si si alza tardi.
 - In vacanza si alzarsi tardi.
-?mc | Qual è la traduzione giusta? || Welche Übersetzung ist richtig?
-„Hier verkauft man alte Schallplatten.“
+?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Hier verkauft man alte Schallplatten.“)
 * Qui si vendono vecchi dischi.
 - Qui si vende vecchi dischi.
 - Qui si vendiamo vecchi dischi.
-?mc | Qual è la traduzione giusta? || Welche Übersetzung ist richtig?
-„Man hat gut gegessen.“
+?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Man hat gut gegessen.“)
 * Si è mangiato bene.
 - Si ha mangiato bene.
 - Si sono mangiato bene.
-?mc | Qual è la traduzione giusta? || Welche Übersetzung ist richtig?
-„Man ist früh abgefahren.“
+?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Man ist früh abgefahren.“)
 * Si è partiti presto.
 - Si è partito presto.
 - Si ha partito presto.
-?mc | Qual è la traduzione giusta? || Welche Übersetzung ist richtig?
-„In Italien trinkt man viel Kaffee.“
+?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „In Italien trinkt man viel Kaffee.“)
 * In Italia si beve molto caffè.
 - In Italia si bevono molto caffè.
 - In Italia uomo beve molto caffè.
-?mc | Qual è la traduzione giusta? || Welche Übersetzung ist richtig?
-„Hier amüsiert man sich sehr.“
+?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Hier amüsiert man sich sehr.“)
 * Qui ci si diverte molto.
 - Qui si si diverte molto.
 - Qui si divertirsi molto.
-?mc | Qual è la traduzione giusta? || Welche Übersetzung ist richtig?
-„Man hat viele Museen gesehen.“
+?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Man hat viele Museen gesehen.“)
 * Si sono visti molti musei.
 - Si è visto molti musei.
 - Si hanno visto molti musei.
@@ -418,18 +410,18 @@ Durante la festa si {è*|ha} ballato tutta la sera.
 #lehrplan Jgst. 11 · fare / lasciare + Infinitiv
 #regel
 **fare + infinito** = un’altra persona fa l’azione per me, o io provoco l’azione:
-- _**Faccio riparare** la bici._ · _Questo film mi **fa ridere**._
-- Chi fa l’azione? **a / da** + persona: _Faccio leggere il testo **agli** studenti. Faccio riparare la bici **dal** meccanico._
-**farsi + infinito** (per sé; ausiliare **essere**): _**Mi faccio tagliare** i capelli. Giulia **si è fatta tagliare** i capelli._
-**lasciare + infinito** = permettere, non impedire: _I miei genitori mi **lasciano uscire**. **Lasciami parlare**!_
-**Pronomi:** prima di fare / lasciare, non dopo l’infinito: _**Lo** faccio riparare. **Glielo** faccio vedere._
-Con l’imperativo, attaccati: _**Fammelo** sapere! **Lasciami** dormire!_
+- _**Faccio stampare** le foto._ · _Questo film mi **fa piangere**._
+- Chi fa l’azione? **a / da** + persona: _Faccio ascoltare la canzone **agli** amici. Faccio tagliare l’erba **dal** giardiniere._
+**farsi + infinito** (per sé; ausiliare **essere**): _**Mi faccio spiegare** la strada. Chiara **si è fatta accompagnare** a casa._
+**lasciare + infinito** = permettere, non impedire: _Mio padre mi **lascia usare** il suo computer. **Lasciami pensare**!_
+**Pronomi:** prima di fare / lasciare, non dopo l’infinito: _**Lo** faccio controllare. **Glielo** faccio assaggiare._
+Con l’imperativo, attaccati: _**Fammi** provare! **Lasciala** parlare!_
 #regel-de
 Deutsches „**lassen**“ hat zwei Entsprechungen:
-- **fare + Infinitiv** = veranlassen, beauftragen, jemanden zu etwas bringen: _Faccio riparare la bici._ (Ich lasse das Rad reparieren.) _Mi fai ridere._ (Du bringst mich zum Lachen.)
-- **lasciare + Infinitiv** = zulassen, erlauben: _Lasciami dormire!_ (Lass mich schlafen!)
-Der Ausführende steht mit **a** oder **da**: _Faccio riparare la bici dal meccanico._ **farsi + Infinitiv** mit essere: _Mi sono fatto/fatta tagliare i capelli._
-Pronomen stehen **vor** fare/lasciare (_glielo faccio vedere_), beim Imperativ angehängt (_fammelo sapere_).
+- **fare + Infinitiv** = veranlassen, beauftragen, jemanden zu etwas bringen: _Faccio stampare le foto._ (Ich lasse die Fotos drucken.) _Questo film mi fa piangere._ (Dieser Film bringt mich zum Weinen.)
+- **lasciare + Infinitiv** = zulassen, erlauben: _Lasciami pensare!_ (Lass mich nachdenken!)
+Der Ausführende steht mit **a** oder **da**: _Faccio tagliare l’erba dal giardiniere._ **farsi + Infinitiv** mit essere: _Mi sono fatto/fatta spiegare la strada._
+Pronomen stehen **vor** fare/lasciare (_glielo faccio assaggiare_), beim Imperativ angehängt (_fammi provare, lasciala parlare_).
 
 %übung leicht | Che cosa vuol dire?
 ?zuordnen | Abbina le frasi alla traduzione. || Verbinde die Sätze mit der Übersetzung.
@@ -564,13 +556,13 @@ Non sempre l’italiano e il tedesco sono uguali!
 | ringraziare qualcuno | sich bei jemandem bedanken |
 | cambiare | sich ändern |
 | succedere | sich ereignen |
-Passato prossimo: sempre **essere**, il participio concorda: _Giulia **si è laureata**. I ragazzi **si sono svegliati** tardi._
-Reciproco (_einander_): _**Ci vediamo** domani. **Si sono conosciuti** a Roma._
-Con **dovere, potere, volere** ci sono due possibilità: _**Mi sono dovuto** alzare presto._ = _**Ho dovuto** alzar**mi** presto._
+Passato prossimo: sempre **essere**, il participio concorda: _Elena **si è iscritta** all’università. I ragazzi **si sono svegliati** tardi._
+Reciproco (_einander_): _**Ci scriviamo** ogni giorno. **Si sono incontrati** a Milano._
+Con **dovere, potere, volere** ci sono due possibilità: _**Mi sono dovuto** vestire in fretta._ = _**Ho dovuto** vestir**mi** in fretta._
 #regel-de
 **Italienisch reflexiv – deutsch nicht:** alzarsi (aufstehen), svegliarsi (aufwachen), addormentarsi (einschlafen), chiamarsi (heißen), sposarsi (heiraten), laurearsi, accorgersi di (bemerken), dimenticarsi di (vergessen), fermarsi (stehen bleiben).
 **Deutsch reflexiv – italienisch nicht:** ringraziare (sich bedanken), cambiare (sich ändern), succedere (sich ereignen).
-Im passato prossimo immer **essere** + Angleichung: _si è laureata, si sono conosciuti_. Mit Modalverb zwei Möglichkeiten: _mi sono dovuto alzare_ (Pronomen vorn → essere) = _ho dovuto alzarmi_ (Pronomen am Infinitiv → avere).
+Im passato prossimo immer **essere** + Angleichung: _si è iscritta, si sono incontrati_. Mit Modalverb zwei Möglichkeiten: _mi sono dovuto vestire_ (Pronomen vorn → essere) = _ho dovuto vestirmi_ (Pronomen am Infinitiv → avere).
 
 %übung leicht | Riflessivo in quale lingua?
 ?sortieren | Confronta l’italiano e il tedesco. || Vergleiche Italienisch und Deutsch.
@@ -640,14 +632,14 @@ Marco, devi svegliarti presto. → Marco, ieri … | ti sei dovuto svegliare/hai
 ! Pronome prima del verbo modale → essere + concordanza (mi sono dovuta alzare); pronome attaccato all’infinito → avere (ho dovuto alzarmi). || Pronomen vor dem Modalverb → essere + Angleichung; Pronomen am Infinitiv → avere.
 
 %übung mittel | Tedesco – italiano
-?tabelle | Scrivi il verbo italiano (infinito) e il passato prossimo per «lei». || Schreibe das italienische Verb (Infinitiv) und das passato prossimo für „lei“ (sie).
-Spalten: tedesco | italiano (infinito) | passato prossimo (lei)
-aufstehen (al…) | [alzarsi] | [si è alzata]
-einschlafen (ad…) | [addormentarsi] | [si è addormentata]
-heiraten (sp…) | [sposarsi] | [si è sposata]
-etwas bemerken (ac… di) | [accorgersi] | [si è accorta]
-sich bedanken (rin…) | [ringraziare] | [ha ringraziato]
-sich ändern (ca…) | [cambiare] | [è cambiata]
+?tabelle | Leggi la spiegazione e scrivi il verbo (infinito) e il passato prossimo per «lei». Attenzione: riflessivo o no? Tra parentesi trovi il verbo tedesco per confronto. || Lies die Erklärung und schreibe das Verb (Infinitiv) und das passato prossimo für „lei“ (sie). Achtung: reflexiv oder nicht? In Klammern steht zum Vergleich das deutsche Verb.
+Spalten: spiegazione | verbo (infinito) | passato prossimo (lei)
+lasciare il letto la mattina · al… (dt. aufstehen) | [alzarsi] | [si è alzata]
+cominciare a dormire · ad… (dt. einschlafen) | [addormentarsi] | [si è addormentata]
+diventare moglie o marito · sp… (dt. heiraten) | [sposarsi] | [si è sposata]
+notare qualcosa · ac… di (dt. bemerken) | [accorgersi] | [si è accorta]
+dire grazie a qualcuno · rin… (dt. sich bedanken) | [ringraziare] | [ha ringraziato]
+diventare diverso/-a · ca… (dt. sich ändern) | [cambiare] | [è cambiata]
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi i nove errori. || Korrigiere die neun Fehler.
@@ -663,15 +655,15 @@ Mio fratello [chiama=>si chiama] Davide.
 ! „sich bedanken“ = ringraziare qualcuno; „sich ereignen“ = succedere; „sich ändern“ = cambiare: senza pronome riflessivo! accorgersi **di** qualcosa. || ringraziare, succedere, cambiare: ohne Reflexivpronomen! accorgersi di.
 
 %übung schwer | Lo stage di Matteo
-?luecke | Matteo racconta il suo stage a Verona. Scrivi i verbi al passato prossimo. Attenzione: riflessivo in italiano o no? || Matteo erzählt von seinem Praktikum in Verona. Setze die Verben ins passato prossimo. Achtung: im Italienischen reflexiv oder nicht?
-Il primo giorno io (aufwachen) [mi sono svegliato] prestissimo.
-Ma sull’autobus (einschlafen) [mi sono addormentato] e ho quasi perso la fermata!
-Per fortuna l’autobus (anhalten) [si è fermato] proprio davanti all’ufficio.
-Lì io e la mia tutor Elena (sich kennenlernen) [ci siamo conosciuti].
-Dopo una settimana io (bemerken) [mi sono accorto] di un errore nel sito dell’azienda.
-Il capo mi (sich bedanken) [ha ringraziato] davanti a tutti.
-In un mese (sich ändern) [sono cambiate] molte cose: ora parlo italiano senza paura.
-E l’ultimo giorno (sich ereignen) [è successa] una cosa bellissima: mi hanno offerto un lavoro per l’estate!
+?luecke | Matteo racconta il suo stage a Verona. Scrivi i verbi al passato prossimo. Tra parentesi trovi l’infinito e, per confronto, il verbo tedesco: attenzione all’ausiliare e al participio! || Matteo erzählt von seinem Praktikum in Verona. Setze die Verben ins passato prossimo. In Klammern stehen der Infinitiv und zum Vergleich das deutsche Verb: Achte auf Hilfsverb und Partizip!
+Il primo giorno io (svegliarsi · dt. aufwachen) [mi sono svegliato] prestissimo.
+Ma sull’autobus (addormentarsi · dt. einschlafen) [mi sono addormentato] e ho quasi perso la fermata!
+Per fortuna l’autobus (fermarsi · dt. anhalten) [si è fermato] proprio davanti all’ufficio.
+Lì io e la mia tutor Elena (conoscersi · dt. sich kennenlernen) [ci siamo conosciuti].
+Dopo una settimana io (accorgersi · dt. bemerken) [mi sono accorto] di un errore nel sito dell’azienda.
+Il capo mi (ringraziare · dt. sich bedanken) [ha ringraziato] davanti a tutti.
+In un mese (cambiare · dt. sich ändern) [sono cambiate] molte cose: ora parlo italiano senza paura.
+E l’ultimo giorno (succedere · dt. sich ereignen) [è successa] una cosa bellissima: mi hanno offerto un lavoro per l’estate!
 ! svegliarsi, addormentarsi, fermarsi, conoscersi, accorgersi: riflessivi. ringraziare (avere), cambiare e succedere (essere): non riflessivi. || Reflexiv: svegliarsi, addormentarsi, fermarsi, conoscersi, accorgersi. Nicht reflexiv: ringraziare (avere), cambiare und succedere (essere).
 
 %übung schwer | Come si sono conosciuti?

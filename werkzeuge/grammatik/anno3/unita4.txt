@@ -240,18 +240,18 @@ Dicono che il treno è partito in orario. → Dicevano che il treno … | era pa
 #lehrplan Jgst. 10 · Zeitangaben und Erzählkonnektoren (fa, da, per, fra, in, entro, fino a, nel frattempo …)
 #regel
 | due anni **fa** | nel passato (fa sta **dopo**!) | _Sono arrivata due anni fa._ |
-| **da** due anni | comincia nel passato e **continua**: presente | _Studio italiano da due anni._ |
-| **per** due anni | durata **finita**: passato prossimo | _Ho studiato per due anni._ |
+| **da** due anni | comincia nel passato e **continua**: presente | _Suono la chitarra da due anni._ |
+| **per** due anni | durata **finita**: passato prossimo | _Ho suonato in una band per due anni._ |
 | **fra / tra** due anni | nel futuro | _Parto fra due giorni._ |
-| **in** due ore | tempo necessario per finire | _Ho letto il libro in due ore._ |
+| **in** due ore | tempo necessario per finire | _Ho fatto il puzzle in due ore._ |
 | **entro** venerdì | non più tardi di | _Rispondi entro venerdì!_ |
 | **fino a** venerdì | la fine di un periodo | _Resto fino a venerdì._ |
-| **dal** … **al** … | inizio e fine | _dal lunedì al sabato_ |
+| **dal** … **al** … | inizio e fine | _dal 1° al 15 luglio_ |
 | **a partire da** lunedì | l’inizio | _A partire da lunedì cambia l’orario._ |
 Per raccontare: **ogni volta che** (jedes Mal, wenn), **nel frattempo** (inzwischen), **a un tratto** (plötzlich), **il giorno dopo / il giorno prima**.
 #regel-de
-**fa** = vor (steht hinten: _due anni fa_), **da** + Präsens = seit (dauert noch an: _Studio da due anni_), **per** + passato prossimo = … lang (abgeschlossen: _Ho studiato per due anni_), **fra / tra** = in (Zukunft), **in** = innerhalb von, **entro** = bis spätestens, **fino a** = bis (Ende eines Zeitraums), **dal … al** = von … bis, **a partire da** = ab.
-Achtung: Deutsch „Ich lerne seit zwei Jahren“ → Präsens + da; deutsches „in zehn Minuten“ (Zukunft) → _fra dieci minuti_, nicht _in_.
+**fa** = vor (steht hinten: _due anni fa_), **da** + Präsens = seit (dauert noch an: _Suono la chitarra da due anni_), **per** + passato prossimo = … lang (abgeschlossen: _Ho suonato in una band per due anni_), **fra / tra** = in (Zukunft), **in** = innerhalb von, **entro** = bis spätestens, **fino a** = bis (Ende eines Zeitraums), **dal … al** = von … bis, **a partire da** = ab.
+Achtung: Deutsch „Ich spiele seit zwei Jahren Gitarre“ → Präsens + da; deutsches „in einer Stunde“ (Zukunft) → _fra un’ora_, nicht _in_.
 Zum Erzählen: ogni volta che, nel frattempo, a un tratto, il giorno dopo / prima.
 
 %übung leicht | Che cosa vuol dire?
@@ -481,7 +481,7 @@ Alcuni verbi hanno uno o due **pronomi fissi** (ci, ne, la, si) e un **significa
 | **prendersela** | offendersi, arrabbiarsi | _Non te la prendere! · Se l’è pres**a**._ |
 | **mettercela tutta** | fare il massimo | _Ce la metto tutta._ |
 | **volerci** | essere necessario | _Ci vuole un’ora. Ci vogliono due ore._ |
-| **metterci** | avere bisogno di tempo (persona) | _Ci metto dieci minuti._ |
+| **metterci** | avere bisogno di tempo (persona) | _Ci metto cinque minuti._ |
 | **tenerci** | considerare importante | _Ci tengo molto._ |
 | **sentirsela** | avere il coraggio | _Non me la sento._ |
 | **smetterla / finirla** | non continuare | _Smettila! Finiscila!_ |
@@ -489,7 +489,7 @@ Alcuni verbi hanno uno o due **pronomi fissi** (ci, ne, la, si) e un **significa
 | **entrarci** | avere a che fare | _Io non c’entro niente._ |
 Al passato prossimo: con **-la** il participio finisce sempre in **-a** (_ce l’ho fatt**a**, me la sono cavat**a**_). **Andarsene** vuole **essere** e il participio concorda con il soggetto (_Luca se n’è andat**o**, Anna se n’è andat**a**_). Anche **volerci** vuole **essere**: _c’è volut**a** un’ora, ci sono volut**e** due ore_.
 #regel-de
-Einige Verben haben **feste Pronomen** und eine **eigene Bedeutung**: farcela (es schaffen), andarsene (weggehen), cavarsela (zurechtkommen), prendersela (etwas übel nehmen), mettercela tutta (sein Bestes geben), volerci (nötig sein: _ci vuole un’ora, ci vogliono due ore_), metterci (brauchen, mit Person: _ci metto dieci minuti_), tenerci (Wert legen auf), sentirsela (sich etwas zutrauen), smetterla / finirla (aufhören), avercela con (sauer sein auf), entrarci (damit zu tun haben).
+Einige Verben haben **feste Pronomen** und eine **eigene Bedeutung**: farcela (es schaffen), andarsene (weggehen), cavarsela (zurechtkommen), prendersela (etwas übel nehmen), mettercela tutta (sein Bestes geben), volerci (nötig sein: _ci vuole un’ora, ci vogliono due ore_), metterci (brauchen, mit Person: _ci metto cinque minuti_), tenerci (Wert legen auf), sentirsela (sich etwas zutrauen), smetterla / finirla (aufhören), avercela con (sauer sein auf), entrarci (damit zu tun haben).
 Im passato prossimo endet das Partizip bei **-la** immer auf **-a**: _ce l’ho fatta, me la sono cavata, se l’è presa_. **Andarsene** mit essere: _se n’è andato / andata_. Auch **volerci** mit essere: _c’è voluta un’ora, ci sono volute due ore_.
 
 %übung leicht | Che cosa vuol dire?
@@ -574,7 +574,7 @@ Luca se la prende. → Anche ieri Luca … | se l’è presa/se la è presa | An
 Ce la mettiamo tutta. → Anche nella partita di ieri … | ce l’abbiamo messa tutta | Anche nella partita di ieri ce l’abbiamo messa tutta.
 I miei amici se ne vanno. → Ieri sera i miei amici … | se ne sono andati | Ieri sera i miei amici se ne sono andati.
 Ci vuole un’ora. → Anche ieri … | c’è voluta un’ora/ci è voluta un’ora | Anche ieri c’è voluta un’ora.
-Ci metto venti minuti. → Anche ieri … | ci ho messo venti minuti/c’ho messo venti minuti | Anche ieri ci ho messo venti minuti.
+Ci metto venti minuti. → Anche ieri … | ci ho messo venti minuti | Anche ieri ci ho messo venti minuti.
 Ragazzi, ce la fate? → Ragazzi, ieri …? | ce l’avete fatta | Ragazzi, ieri ce l’avete fatta?
 ! Con -la il participio finisce in -a: fatta, cavata, presa, messa. Andarsene e volerci vogliono essere. || Bei -la endet das Partizip auf -a: fatta, cavata, presa, messa. Andarsene und volerci bilden das Perfekt mit essere.
 
