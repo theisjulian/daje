@@ -1118,7 +1118,7 @@ function grammarRuleOf(x) {
 function grammarSideHTML(x) {
   const g = x.grammar;
   const r = grammarRuleOf(x);
-  return readingHTML(x) + (r ? `<details class="rule-card rule-fold"${window.innerWidth >= 760 ? ' open' : ''}><summary><span class="eyebrow">Merkkasten</span><b>${esc(g.topicTitle)}</b></summary>${ruleBodyHTML(r.rule, r.help, x.language)}</details>` : '');
+  return readingHTML(x) + (r ? `<details class="rule-card rule-fold"${window.innerWidth > 860 ? ' open' : ''}><summary><span class="eyebrow">Merkkasten</span><b>${esc(g.topicTitle)}</b></summary>${ruleBodyHTML(r.rule, r.help, x.language)}</details>` : '');
 }
 function renderListening(preview = false) {
   const x = currentLesson();

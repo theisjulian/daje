@@ -58,7 +58,9 @@ nur für Konto/Klassensitzungen (Supabase), YouTube-Videos, Audiodateien fremder
 7. **Natives Gefühl**: nativer Startbildschirm, der nahtlos in die Startanimation übergeht; Statusleiste passt sich
    Hell/Dunkel an; kein Zoomen und kein Nachschwingen der ganzen Seite; kein Tipp-Schleier, keine Textauswahl und kein
    Link-Kontextmenü auf Bedienelementen; sichere Bereiche (Notch, Home-Indikator); externe Links im In-App-Browser
-   (Safari-Ansicht); iPad in allen Ausrichtungen mit Split View und Slide Over; iPhone im Hochformat.
+   (Safari-Ansicht); iPad in allen Ausrichtungen mit Split View und Slide Over; iPhone im Hochformat; Wischen vom linken
+   Rand = Zurück (`allowsBackForwardNavigationGestures` in `DajeDruck.swift`); Inhalt beginnt unter der Statusleiste,
+   beim Scrollen liegt ein Glasstreifen darüber (Block „Geräte“ am Ende von `app.css`, nur `html.native-app`).
 8. **Konto in der App löschbar** (Richtlinie 5.1.1(v)), sobald die Migration aus `KONTO-LOESCHEN.md` eingespielt ist.
 
 ## Startbildschirm und Startanimation

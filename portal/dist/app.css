@@ -12280,6 +12280,9 @@ html.is-beamer .beamer-bar:is(:hover, :focus-within) { opacity: 1; }
 }
 .beamer-bar button:disabled { opacity: 0.4; cursor: default; }
 .beamer-bar button.is-end { background: var(--label); color: var(--canvas); }
+.beamer-bar button.is-key[aria-pressed='true'] { background: var(--blue); color: #fff; }
+.beamer-bar button[hidden] { display: none; }
+html.is-beamer .rule-card .rule-table { width: 100%; }
 .beamer-bar button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 @media print { .beamer-bar, #beamer-open { display: none !important; } }
 

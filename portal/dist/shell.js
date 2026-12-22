@@ -338,6 +338,7 @@ document.addEventListener('keydown', e => {
       localStorage.setItem(KEY, JSON.stringify({ level }));
     } catch {}
   };
+  let watch = null;
   function makeBar() {
     bar = document.createElement('div');
     bar.className = 'beamer-bar';
@@ -346,11 +347,23 @@ document.addEventListener('keydown', e => {
     bar.innerHTML =
       '<button type="button" data-beamer="minus" aria-label="Schrift kleiner" title="Schrift kleiner">A−</button>' +
       '<button type="button" data-beamer="plus" aria-label="Schrift größer" title="Schrift größer">A+</button>' +
+      '<button type="button" data-portal="toggle-key" class="is-key" hidden>Lösungen einblenden</button>' +
       '<button type="button" data-beamer="end" class="is-end">Beamer beenden</button>';
     document.body.append(bar);
+    watch = new MutationObserver(() => root.classList.contains('is-beamer') && sync());
+    watch.observe(document.getElementById('main'), { childList: true });
   }
   const sync = () => {
     if (!bar) return;
+    // „Lösungen einblenden“ der Übung (Lehrkräfte-Leiste ist in der Beamer-Ansicht ausgeblendet)
+    const key = bar.querySelector('.is-key');
+    const has = !!document.querySelector('#main [data-portal="toggle-key"]');
+    key.hidden = !has;
+    if (has) {
+      const on = typeof teacherKeyVisible !== 'undefined' && teacherKeyVisible;
+      key.setAttribute('aria-pressed', String(on));
+      key.textContent = on ? 'Lösungen ausblenden' : 'Lösungen einblenden';
+    }
     bar.querySelector('[data-beamer="minus"]').disabled = level === 0;
     bar.querySelector('[data-beamer="plus"]').disabled = level === ZOOM.length - 1;
   };
