@@ -52,7 +52,7 @@
    "explanation": "Dopo una quantità precisa: solo di (o d’), senza articolo.",
    "explanationHelp": "Nach genauer Menge: nur di (oder d’), ohne Artikel.",
    "type": "error_correction",
-   "text": "Vorrei un chilo [[g1]] mele.\nUn litro [[g2]] latte, per favore.\nUn litro [[g3]] olio.\nDue etti [[g4]] speck.\nUn pacco [[g5]] pasta.\nUna fetta [[g6]] formaggio.\nUn vasetto [[g7]] miele.\nMezzo chilo [[g8]] pomodori.",
+   "text": "Vorrei un chilo [[g1]] mele.\nUn litro [[g2]] latte, per favore.\nUn litro [[g3]] olio.\nDue etti [[g4]] speck.\nUn pacco [[g5]] pasta.\nUna fetta [[g6]] formaggio.\nUna scatola [[g7]] biscotti.\nMezzo chilo [[g8]] pomodori.",
    "errors": [
     {
      "id": "g1",
@@ -99,7 +99,7 @@
     },
     {
      "id": "g7",
-     "wrong": "del",
+     "wrong": "dei",
      "acceptedAnswers": [
       "di"
      ]

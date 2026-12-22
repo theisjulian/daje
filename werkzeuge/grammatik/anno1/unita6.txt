@@ -572,7 +572,7 @@ Un litro [dell’=>d’/di] olio.
 Due etti [dello=>di] speck.
 Un pacco [della=>di] pasta.
 Una fetta [del=>di] formaggio.
-Un vasetto [del=>di] miele.
+Una scatola [dei=>di] biscotti.
 Mezzo chilo [dei=>di] pomodori.
 ! Dopo una quantità precisa: solo di (o d’), senza articolo. || Nach genauer Menge: nur di (oder d’), ohne Artikel.
 
