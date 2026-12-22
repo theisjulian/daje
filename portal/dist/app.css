@@ -9735,3 +9735,53 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
   .gate-hero h1 { font-size: 2.45rem; margin: 8px 0 10px; }
   .gate-lead { font-size: 1.02rem; }
 }
+
+/* Runde 2: Probierkarten als Kacheln, Einstellungen, Quellen */
+@media (min-width: 600px) {
+  .gate-samples { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .gate-sample { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; align-items: start; gap: 18px 10px; padding: 18px; min-height: 196px; border-radius: 24px; position: relative; overflow: hidden; }
+  .gate-sample::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 92px; background: radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--accent2) 9%, transparent), transparent 70%); pointer-events: none; }
+  .gate-sample-ico { grid-column: 1; grid-row: 1; width: 52px; height: 52px; border-radius: 16px; position: relative; }
+  .gate-go { grid-column: 2; grid-row: 1; position: relative; }
+  .gate-sample-txt { grid-column: 1 / -1; grid-row: 2; align-self: end; gap: 4px; }
+  .gate-sample b { font-size: 1.08rem; }
+}
+.gate-try { margin-top: 52px; }
+.gate-sec-head h2 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+
+/* Einstellungen: ruhiger, in der Farbwelt des Icons */
+.settings-dialog .set-account { background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 9%, var(--glass-solid)), color-mix(in srgb, var(--accent2) 7%, var(--glass-solid))); border-color: color-mix(in srgb, var(--blue) 16%, var(--hairline)); }
+.settings-dialog .set-avatar.is-guest { background: var(--sun-grad); color: #fff; box-shadow: 0 8px 18px -10px rgba(90, 35, 135, 0.8); }
+.settings-dialog .pill.is-strong { background: linear-gradient(135deg, #4a2fcf 0%, #7d2c9a 60%, #b8336f 100%); color: #fff; border-color: transparent; min-height: 40px; padding-inline: 18px; }
+.settings-dialog .set-h { letter-spacing: 0.08em; }
+.settings-dialog .set-x:focus-visible, .settings-dialog .pill:focus-visible, .settings-dialog .skin-pill:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Quellen: gute Zeilenlänge, lesbare Schrift, gleiche Abstände */
+#main:has(> .source-item) { max-width: 900px; margin-inline: auto; width: 100%; }
+.source-item, .source-text { background: var(--glass-solid); border: 1px solid var(--hairline); box-shadow: var(--lift); border-radius: 22px; padding: 20px; margin: 0 0 14px; }
+.source-item { grid-template-columns: 148px minmax(0, 1fr); gap: 20px; align-items: center; }
+.source-item img { width: 148px; height: 112px; border-radius: 14px; }
+.source-item h3, .source-text h3 { font-size: 1.08rem; margin: 0 0 6px; }
+.source-item p, .source-text p { font-size: 14px; line-height: 1.5; color: var(--label-2); margin: 0 0 8px; }
+.source-text { font-size: 14px; }
+.source-links { font-size: 13.5px; gap: 6px 18px; align-items: center; }
+.source-links a, .source-links .quiet { color: var(--blue); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--blue) 40%, transparent); font-size: 13.5px; padding: 0; min-height: 0; }
+.source-links a:hover, .source-links .quiet:hover { text-decoration-color: currentColor; }
+@media (max-width: 599px) {
+  .source-item { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 14px 18px; }
+  .source-item img { width: 100%; height: 170px; }
+  .source-item > div, .source-text { padding-inline: 4px; }
+  .source-text { padding: 18px; }
+}
+/* Bühne Tablet quer / Desktop: Icon, Karten ohne Überlappung */
+@media (min-width: 900px) {
+  .gate-icon { left: 38%; top: 50%; width: clamp(116px, 11vw, 150px); height: clamp(116px, 11vw, 150px); border-radius: 26%; }
+  .gd-gap { left: 24px; top: 24px; width: min(260px, 62%); }
+  .gd-verb { right: 22px; left: auto; top: 37%; width: clamp(128px, 11vw, 150px); }
+  .gd-audio { bottom: 24px; }
+}
+#main:has(> .source-item) .page-title p { font-size: 1rem; color: var(--label-2); }
+.source-text p:last-child, .source-item p:last-of-type { margin-bottom: 0; }
+.source-text .source-links { margin-top: 10px; }
+.settings-dialog .set-account .pill.is-strong { padding-inline: 14px; flex: none; }
+.settings-dialog .set-account .set-who small { line-height: 1.35; }

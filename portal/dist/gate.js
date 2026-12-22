@@ -10,7 +10,7 @@
  */
 (function () {
   const SAMPLES = ['g-ecco1-articolo-indeterminativo-l2', 'g-daje-202-005', 'eigen-roma-monumenti-e-luoghi-fa-4c9x'];
-  const GUEST_VIEWS = new Set(['klasse', 'aufgabe', 'quellen', 'impressum', 'datenschutz']);
+  const GUEST_VIEWS = new Set(['klasse', 'aufgabe', 'quellen']);
   // Eine gespeicherte Supabase-Sitzung zählt sofort als angemeldet (kein Aufblitzen der Willkommensseite beim Laden).
   const storedSession = () => {
     try {
