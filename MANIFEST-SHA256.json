@@ -25,16 +25,6 @@
     "sha256": "d380eca88c3329052add73238d76e07a47e6c14f7bfa990b6d2cd5c32f9633a4"
   },
   {
-    "path": "inhalte/en-b1-carbon-footprint.json",
-    "bytes": 8044,
-    "sha256": "02da6eed573e16bedde5a0ac07942ce4011194110abd5733f8ec9066d22a4c6e"
-  },
-  {
-    "path": "inhalte/en-b2-secrets-learning-language.json",
-    "bytes": 18017,
-    "sha256": "e36ce8803125612775fcefda990eeb6d400959d014fbcf49edc2aebb8e6dfbd2"
-  },
-  {
     "path": "inhalte/en-voa-welcome.json",
     "bytes": 2661,
     "sha256": "19f4816f44be4ff42ffd13fdf10c859ad317fa25d0b02f2e00e8ab73f34c5d64"
@@ -225,11 +215,6 @@
     "sha256": "ad53f89f311174608ec2fb216c66eb28dbf91884138221fa31145b57cebc2121"
   },
   {
-    "path": "portal/dist/assets/youtube-a9yO-K8mwL0.jpg",
-    "bytes": 23977,
-    "sha256": "094f4debe6cad48565512f0fbd62ada52f44ba967acca64e30ede1050f1ee7a8"
-  },
-  {
     "path": "portal/dist/assets/youtube-dK9KAT5BDBM.jpg",
     "bytes": 28078,
     "sha256": "f1d6a683f37f30d1cb4383bea1f896275141e860c1c134ae28859b75bf537a6b"
@@ -238,11 +223,6 @@
     "path": "portal/dist/assets/youtube-oLfYx4cgTMg.jpg",
     "bytes": 22921,
     "sha256": "d399788c382a73e60ed72fe01e0382538d2c37e450037248bb6e3b46fe89cf3f"
-  },
-  {
-    "path": "portal/dist/assets/youtube-o_XVt5rdpFY.jpg",
-    "bytes": 23044,
-    "sha256": "4cba3ba8ea6139d375d6d057924672b6d32ac1dddb694b99e369488da685f8ba"
   },
   {
     "path": "portal/dist/assets/youtube-pW8Fuo1Oh-g.jpg",

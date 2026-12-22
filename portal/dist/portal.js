@@ -128,7 +128,9 @@ function isWorkingLesson(x) {
 function workingLessonNotice(x) {
   return isWorkingLesson(x)
     ? '<div class="editor-banner"><b>Arbeitsfassung · Prüfung offen.</b> Aufgaben, Transkript, Zeitmarken und Nutzungsrechte sind noch nicht abschließend geprüft. ' +
-        (!x.transcript && !x.series ? 'Das vollständige Transkript fehlt noch. ' : '') +
+        (!x.transcript && !x.series && x.transcriptPublic !== false && !['youtube', 'film', 'link'].includes(x.media?.type)
+          ? 'Das vollständige Transkript fehlt noch. '
+          : '') +
         (editorState.items.some(i => edId(i) === x.id)
           ? `<button class="quiet" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>`
           : '') +
@@ -174,6 +176,11 @@ function transcriptForDisplay(text) {
     .replace(/\[(\d{2}:\d{2}); laut Gemini\]/g, '[$1]')
     .replace(/\[(?:Wortlaut zu prüfen|Wortlaut unsicher|unverständlich)\]/g, '[…]')
     .trim();
+}
+/* Mitschrift, wie sie angezeigt oder gedruckt werden darf; '' wenn keine da ist oder die Rechte sie nicht erlauben
+   (fremde Videos: transcriptPublic fehlt oder false, siehe content-contract.js transcriptVisible). */
+function transcriptShown(x) {
+  return TheisContent.transcriptVisible(x) ? transcriptForDisplay(x.transcript) : '';
 }
 /* Titelbild einer Hörübung. Eigene Fotos zuerst; bei YouTube-Videos das Titelbild des Videos (beim
    Veröffentlichen in guter Auflösung mitgeliefert, sonst lokal oder direkt von YouTube); sonst ein gestaltetes

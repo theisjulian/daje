@@ -28,10 +28,10 @@ Alle Originaldateien unter portal. Dateigrößen und SHA-256 in SOURCE-SNAPSHOT.
 | dist/assets/youtube-DRzHA4LuFC0.jpg | 12971 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-FaS5AIuXw_E.jpg | 17384 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-G9sK8oyPGUM.jpg | 30307 | Bild Schrift oder Audioasset |
-| dist/assets/youtube-a9yO-K8mwL0.jpg | 23977 | Bild Schrift oder Audioasset |
+| dist/assets/youtube-a9yO-K8mwL0.jpg | 23977 | Bild Schrift oder Audioasset; heute entfernt (BBC-Paket en-b1-carbon-footprint gelöscht, 12/2026) |
 | dist/assets/youtube-dK9KAT5BDBM.jpg | 28078 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-oLfYx4cgTMg.jpg | 22921 | Bild Schrift oder Audioasset |
-| dist/assets/youtube-o_XVt5rdpFY.jpg | 23044 | Bild Schrift oder Audioasset |
+| dist/assets/youtube-o_XVt5rdpFY.jpg | 23044 | Bild Schrift oder Audioasset; heute entfernt (TED-Paket en-b2-secrets-learning-language gelöscht, 12/2026) |
 | dist/assets/youtube-pW8Fuo1Oh-g.jpg | 43810 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-vSCE4ml9ti8.jpg | 22335 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-wPkbySTrndI.jpg | 18817 | Bild Schrift oder Audioasset |

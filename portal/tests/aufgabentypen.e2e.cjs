@@ -910,10 +910,22 @@ const submit = async (page, how) => {
       assert.equal(await page.locator('.result-banner').count(), 0);
     });
 
-    await step('Hörübung: Transkript öffnen wird als Hilfe vermerkt, Merkliste, Fortschritt, Verlauf', async () => {
-      const id = await page.evaluate(() => contentList('listening').find(x => x.transcript).id);
+    await step('Hörübung: fremdes Video ohne Mitschrift; freigegebenes Transkript wird als Hilfe vermerkt, Merkliste, Fortschritt, Verlauf', async () => {
+      // Mitschriften fremder Videos werden nicht ausgeliefert und nicht angezeigt (Rechte beim Kanal).
+      const id = await page.evaluate(() => contentList('listening').find(x => x.media.type === 'youtube' && LISTENING_REVIEW_SEEDS.some(s => s.id === x.id)).id);
       await page.goto(base + '?hoeren=' + id, { waitUntil: 'networkidle' });
       await page.evaluate(() => (setFocusMode(false), renderListening()));
+      assert.equal(await page.locator('.listen-transcript').count(), 0, 'Mitschrift eines fremden Videos sichtbar');
+      assert.equal(await page.locator('.listen-sources .no-transcript').count(), 1, 'Hinweis „Keine Mitschrift“ fehlt');
+      // Eigenes Material mit freigegebener Mitschrift (transcriptPublic: true): Öffnen zählt als Hilfe.
+      await page.evaluate(i => {
+        // Vorlage und Redaktionskopie (editorState) gleich setzen: die Kopie überlagert die Vorlage im Katalog.
+        for (const s of [LISTENING_REVIEW_SEEDS.find(x => x.id === i), ...editorState.items.map(x => x.payload).filter(p => p?.id === i)]) {
+          s.transcript = 'Eigene Mitschrift für den Test. '.repeat(4);
+          s.transcriptPublic = true;
+        }
+        renderListening();
+      }, id);
       await page.click('.listen-transcript summary');
       assert.ok(await page.locator('.transcript-text').isVisible());
       assert.ok((await page.textContent('.transcript-text')).length > 50, 'Transkript leer');

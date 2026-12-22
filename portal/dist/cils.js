@@ -358,7 +358,8 @@
       need(/^https:\/\/\S+$/.test(url), 'Bitte einen https-Link zur Audiodatei angeben.');
       media = { type: 'audio', url };
     } else media = { type: 'speech', text: transcript };
-    return { media, transcript, transcriptOrigin: 'own' };
+    // Das Formular verlangt die eigene Aufnahme der Lehrkraft: Mitschrift ist eigenes Material (transcriptPublic).
+    return { media, transcript, transcriptOrigin: 'own', transcriptPublic: true };
   }
 
   /*
@@ -745,7 +746,7 @@ if (typeof document !== 'undefined') {
           ? `<div class="cs-text">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</div>`
           : '';
         const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<p class="cs-link">Ascolto online: ${esc(location.origin + location.pathname + '?hoeren=' + encodeURIComponent(x.id))}</p>` : '';
-        const tr = sol === 1 && (x.transcript || x.media?.type === 'speech') ? `<div class="cs-tr"><b>Trascrizione</b>${String(x.transcript || x.media.text).split(/\n+/).map(l => `<p>${esc(l)}</p>`).join('')}</div>` : '';
+        const tr = sol === 1 && (TheisContent.transcriptVisible(x) || x.media?.type === 'speech') ? `<div class="cs-tr"><b>Trascrizione</b>${String((TheisContent.transcriptVisible(x) && x.transcript) || x.media.text).split(/\n+/).map(l => `<p>${esc(l)}</p>`).join('')}</div>` : '';
         const src = (x.sources || []).some(z => z.kind === 'external') ? printSources(x, de ? 'de' : 'it').map(c => `<p class="cs-src">${esc(c)}</p>`).join('') : '';
         return `<section class="cs-prova"><header class="cs-h">${esc(ty ? DajeCILS.PARTS[ty.part].label : 'CILS')}${prova ? ` – Prova n. ${esc(prova)}` : ''}</header>
           <p class="cs-cons">${esc(instr)}</p>${ex && !de ? `<p class="cs-ex">${esc(ex)}</p>` : ''}${link}${reading}${src}<ol class="cs-qs">${qs}</ol>${tr}</section>`;
