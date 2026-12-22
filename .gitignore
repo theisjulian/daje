@@ -16,5 +16,8 @@ werkzeuge/entwuerfe/
 # Abschriften aus Lehrwerken und Werkzeuge dazu: nur lokal, nie ins öffentliche Repository
 werkzeuge/privat/
 
+# Entsteht nur bei der Veröffentlichung (werkzeuge/versionen.cjs im build-Schritt), nie committen
+portal/dist/versionen.json
+
 # Arbeitskopien der Agenten (lokal)
 .claude/worktrees/

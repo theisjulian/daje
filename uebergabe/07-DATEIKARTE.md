@@ -88,3 +88,12 @@ Startanimation (22.12.2026, eigene Dateien neben app.css; Beschreibung und Über
 | --- | ---: | --- |
 | dist/intro.js | 11927 | Startanimation „Was heißt daje?“: decide (wann sie kommt, Schlüssel daje-intro-v1), findTarget, flyTo, leave, finish, start; läuft synchron gleich nach `<body>` |
 | dist/intro.css | 16650 | Gestaltung und Zeitleiste der Startanimation (Web, nativ nach dem Splash, weniger Bewegung, Druck) |
+
+Neue Dateien für Ladezeit und Offline-Betrieb (22.12.2026):
+
+| Datei | Bytes | Funktionen oder Daten |
+| --- | ---: | --- |
+| dist/sw.js | 12766 | Service Worker: Startseite vom Netz, unveränderte Dateien per Prüfsumme aus dem Speicher, vollständige Fassungen für den Offline-Betrieb |
+| dist/versionen.json | – | entsteht nur bei der Veröffentlichung (werkzeuge/versionen.cjs), nicht im Repository |
+| ../werkzeuge/versionen.cjs | 2917 | Schreibt versionen.json (Prüfsumme je Datei, Fassung); läuft im build-Schritt der Veröffentlichung |
+| tests/offline.e2e.cjs | 10846 | Browsertest Service Worker: Wiederaufruf, ohne Netz, neue Fassung, Rückfall ohne Verzeichnis |

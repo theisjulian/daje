@@ -44,6 +44,7 @@ Passt die Playwright-Version nicht zum installierten Browser („Executable does
 | `verbs.test.cjs` | Verbtrainer: Formen und Zeiten |
 | `cils.test.cjs` | CILS-Katalog und -Generator: Anzahlen nach den Heften, Toleranz, Mischung |
 | `e2e.test.cjs` | 39 Abläufe im echten Browser: Start, Katalog, Übungen, Druck, Handy 390 px, Lehrkräfteansicht, Einbettung, Klassensitzung (Server nachgebildet), Fokus-Modus, Unterrichtsmappe |
+| `offline.e2e.cjs` | Service Worker im echten Browser: Fassung wird vollständig abgelegt, Wiederaufruf lädt nur `index.html` und `versionen.json` übers Netz, ohne Netz gehen Start, Grammatik-Übung und Wortschatz, neue Veröffentlichung ersetzt die alte erst vollständig (nie gemischt), ohne `versionen.json` Netz zuerst wie bisher |
 | `uebergabe/validate-inventory.cjs` | `INHALTSINVENTAR.json` und `inhalte/` stimmen überein, alle Pakete gültig, YouTube-Bilder vorhanden |
 
 Zusätzlich vor jedem Commit mit Inhaltsänderungen die Generatoren laufen lassen und das Ergebnis mitcommitten (die Pipeline prüft das):
@@ -67,6 +68,10 @@ python3 werkzeuge/qualitaet.py
 GitHub Pages über `.github/workflows/veroeffentlichen.yml`:
 
 1. **pruefen** (bei jedem Push und Pull Request): Generatoren, `bundle_stock.cjs`, Abgleich „generierte Dateien committet“, `qualitaet.py`, `npm test`, Browsertest.
-2. **build** und **deploy** (nur `main`): Grundstock bündeln, YouTube-Titelbilder laden, `portal/dist` als Pages-Artefakt hochladen und veröffentlichen.
+2. **build** und **deploy** (nur `main`): Grundstock bündeln, Verzeichnis der Fassung schreiben (`node werkzeuge/versionen.cjs` → `portal/dist/versionen.json`, Prüfsumme je Datei; immer als letzter Schritt, der `portal/dist` verändert), `portal/dist` als Pages-Artefakt hochladen und veröffentlichen.
+
+### Ladezeit, Wiederaufruf und Offline-Betrieb
+
+`portal/dist/sw.js` (nur über https registriert) holt die Startseite online immer vom Server. Passt sie zu `versionen.json`, kommen unveränderte Skripte und Daten sofort aus dem Speicher; nur geänderte Dateien werden geladen und nach Prüfung der Prüfsumme gespeichert. Jede Fassung wird vollständig abgelegt (`daje-app-<Fassung>`), bevor sie die vorige für den Offline-Betrieb ersetzt. `versionen.json` wird nicht committet (`.gitignore`); lokal und in den übrigen Tests fehlt sie, dann gilt wie bisher „Netz zuerst“. Messung (Dezember 2026, Handy-Profil 4× langsamere CPU, „Slow 4G“): Erstbesuch unverändert ≈ 10 s (Netz: ≈ 1,7 MB gzip, davon `stock-data.js` ≈ 0,9 MB), Wiederaufruf nach Ablauf des Browser-Caches ≈ 2,7 s (59 Anfragen) → ≈ 2,4 s (2 Anfragen), bei sehr schwachem Netz ≈ 5,8 s → ≈ 3,3–5 s (siehe `UEBERGABE-OPUS.md`, 7j).
 
 Adresse aktuell `theisjulian.github.io/daje/`, geplant `daje.theisapps.de` (`portal/dist/CNAME`). Push nur nach `theisjulian/daje`. Keine Schlüssel, Scans, Liedtexte oder Arbeitsblätter ins Repo.
