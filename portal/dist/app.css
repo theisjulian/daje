@@ -9359,3 +9359,8 @@ dialog[tabindex='-1']:focus { outline: none; }
 .rule-fold[open] > summary::after { transform: translateY(-30%) rotate(225deg); }
 .rule-fold[open] > summary { margin-bottom: 0.5em; }
 .listening-side > details, .rule-fold { box-sizing: border-box; width: 100%; }
+/* „Nur die falschen noch einmal“: richtige Antworten bleiben stehen, grün und gesperrt */
+.result-banner p.retry-row { margin-top: 12px; }
+[data-kept] { pointer-events: none; }
+[data-kept] :disabled, [data-kept]:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
+.q.is-kept .q-num { background: var(--green); color: #fff; }

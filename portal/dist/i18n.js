@@ -470,6 +470,7 @@ const UI_ROWS = [
     'Controlla le risposte'
   ],
   ['Erneut prüfen', 'Controlla di nuovo', 'Check again', 'Vérifier à nouveau', 'Controlla ancora'],
+  ['Nur die falschen noch einmal', 'Di nuovo solo quelle sbagliate', 'Only the wrong ones again', 'Seulement les erreurs, encore une fois', 'Solo quelle sbagliate'],
   [
     'Lösungen erscheinen erst nach deiner Korrektur.',
     'Le soluzioni appaiono dopo il controllo.',

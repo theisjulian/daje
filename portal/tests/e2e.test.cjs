@@ -999,6 +999,34 @@ async function step(name, fn) {
     await g.ctx.close();
   });
 
+  await step('Nur die falschen noch einmal: falsche Lücke geleert, richtige bleibt gesperrt', async () => {
+    const r = await fresh({ width: 390, height: 844 });
+    const rp = r.page;
+    await rp.goto(base, { waitUntil: 'networkidle' });
+    const id = await rp.evaluate(() => contentList('grammar').find(x => x.questions[0].type === 'gap_fill' && x.questions[0].gaps.length >= 2 && !x.questions[0].wordBank).id);
+    await rp.evaluate(i => (setFocusMode(false), openListening(i)), id);
+    const q = await rp.evaluate(i => findTask(i).questions[0], id);
+    await rp.fill(`#q-${q.id} input.gap[data-part="${q.gaps[0].id}"]`, 'xyzxyz');
+    await rp.fill(`#q-${q.id} input.gap[data-part="${q.gaps[1].id}"]`, q.gaps[1].acceptedAnswers[0]);
+    await rp.click('#listening-form [type=submit]');
+    const before = await rp.evaluate(() => lessonProgress().lastResult);
+    await rp.click('.result-banner [data-portal="retry-wrong"]');
+    const wrong = rp.locator(`#q-${q.id} input.gap[data-part="${q.gaps[0].id}"]`);
+    const right = rp.locator(`#q-${q.id} input.gap[data-part="${q.gaps[1].id}"]`);
+    assert.equal(await wrong.inputValue(), '', 'falsche Lücke geleert');
+    assert.ok(await wrong.isEnabled(), 'falsche Lücke bearbeitbar');
+    assert.equal(await right.inputValue(), q.gaps[1].acceptedAnswers[0], 'richtige Lücke bleibt');
+    assert.ok(await right.isDisabled(), 'richtige Lücke gesperrt');
+    assert.ok(!(await rp.$('.result-banner')), 'Ergebnis ausgeblendet bis zur nächsten Korrektur');
+    assert.deepEqual(await rp.evaluate(() => lessonProgress().lastResult), before, 'gespeichertes Ergebnis unverändert');
+    await wrong.fill(q.gaps[0].acceptedAnswers[0]);
+    assert.ok(await right.isDisabled(), 'bleibt nach Eingabe gesperrt');
+    await rp.click('#listening-form [type=submit]');
+    const after = await rp.evaluate(() => lessonProgress().lastResult);
+    assert.ok(after.correct > before.correct, JSON.stringify([before, after]));
+    await r.ctx.close();
+  });
+
   await step('Keine Seiten- oder Konsolenfehler während aller Tests', async () => {
     assert.deepEqual(problems, [], JSON.stringify(problems));
   });

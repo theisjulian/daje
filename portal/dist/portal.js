@@ -377,6 +377,7 @@ function checkListening() {
   const x = currentLesson(),
     s = lessonProgress();
   s.checked = true;
+  retryKeep = null;
   // Offene Antworten zählen nicht in die Punktzahl (keine automatische Bewertung).
   const graded = x.questions.filter(GRADED);
   // Teilpunkte: jede Lücke, jedes Paar, jeder Satz zählt einzeln (eine falsche Lücke macht nicht die ganze Aufgabe falsch).
@@ -798,6 +799,7 @@ function portalClick(e) {
     $('youtube-container').innerHTML =
       `<iframe title="${esc(x.title)}" src="https://www.youtube-nocookie.com/embed/${x.media.videoId}?rel=0&playsinline=1${x.media.start ? '&start=' + x.media.start : ''}${x.media.end ? '&end=' + x.media.end : ''}" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   }
+  if (a === 'retry-wrong') retryWrong();
   if (a === 'reset-listening') {
     if (
       confirm(
@@ -809,6 +811,7 @@ function portalClick(e) {
       s.checked = false;
       s.transcriptOpened = false;
       s.usedTranscript = false;
+      retryKeep = null;
       persistPortal();
       renderListening();
     }
