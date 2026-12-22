@@ -77,7 +77,7 @@ Heutige Nachfolgedateien (Stand 22.12.2026; app.css wächst mit jeder Gestaltung
 
 | Datei | Bytes | Funktionen oder Daten |
 | --- | ---: | --- |
-| dist/app.css | 393683 | Daten Stil Vorlage oder Dokumentation |
+| dist/app.css | 409355 | Daten Stil Vorlage oder Dokumentation |
 | dist/assets/daje-icon.png | 57823 | Bild Schrift oder Audioasset |
 | dist/assets/daje-icon.svg | 1934 | Bild Schrift oder Audioasset |
 | dist/imports/KI-Kommandodatei.md | 17304 | Daten Stil Vorlage oder Dokumentation |
