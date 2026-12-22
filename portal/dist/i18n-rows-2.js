@@ -688,5 +688,7 @@ UI_ROWS_EXTRA.push(
 ["Etwas zum Üben finden", "Trova qualcosa da esercitare", "Find something to practise", "Trouver un exercice", "Cerca un esercizio"],
 ["Geöffnete Übungen, die zuletzt geöffnete zuerst.", "Esercizi aperti, dal più recente.", "Opened exercises, most recent first.", "Exercices ouverts, le plus récent d’abord.", "Esercizi aperti, dal più recente."],
 ["Noch nichts geöffnet.", "Ancora niente di aperto.", "Nothing opened yet.", "Rien d’ouvert pour l’instant.", "Ancora niente."],
-["Dein Verlauf füllt sich, sobald du eine Übung öffnest.", "La cronologia si riempie quando apri un esercizio.", "Your history fills up as soon as you open an exercise.", "Ton historique se remplit dès que tu ouvres un exercice.", "Apri un esercizio e lo trovi qui."]
+["Dein Verlauf füllt sich, sobald du eine Übung öffnest.", "La cronologia si riempie quando apri un esercizio.", "Your history fills up as soon as you open an exercise.", "Ton historique se remplit dès que tu ouvres un exercice.", "Apri un esercizio e lo trovi qui."],
+["Wird beim Tippen gespeichert.", "Si salva mentre scrivi.", "Saved as you type.", "Enregistré pendant la saisie.", "Si salva da solo."],
+["Notiz gespeichert.", "Nota salvata.", "Note saved.", "Note enregistrée.", "Nota salvata."]
 );

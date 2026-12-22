@@ -394,9 +394,10 @@ function checkListening() {
   focusIndex = 0; // im Fokus-Modus die Rückmeldung von vorn durchgehen
   const ok = persistPortal();
   renderListening();
-  // Ergebnis mit „Nur die falschen noch einmal“ und „Nächste Übung“ in den Blick holen (sonst bleibt es oberhalb verborgen).
+  // Ergebnis mit „Nur die falschen noch einmal“ und „Nächste Übung“ in den Blick holen (sonst bleibt es oberhalb verborgen);
+  // Abstand oben, damit die Meldung („… richtig“) die Überschrift nicht verdeckt.
   const banner = document.querySelector('.result-banner');
-  if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - 16), behavior: 'instant' });
+  if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - 84), behavior: 'instant' });
   toast(
     ok
       ? !graded.length
@@ -632,7 +633,7 @@ function setupPortal() {
     if (e.target.id === 'listening-note') {
       portalProfile().notes[openedListening] = e.target.value;
       $('note-status').textContent = persistPortal()
-        ? 'Notiz lokal gespeichert.'
+        ? 'Notiz gespeichert.'
         : 'Notiz konnte nicht gespeichert werden.';
     }
   });
