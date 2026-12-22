@@ -283,8 +283,8 @@ function progress() {
    Datenschutz-Übersicht: nur, was der Code tatsächlich tut (Belege: konto.js, aufgabe.js, portal.js, sw.js, extras2.js).
    Impressum und vollständige Datenschutzerklärung stehen bei theis auf theisapps.de. */
 const LEGAL = {
-  impressum: 'https://theisapps.de', // TODO Eigentümer: genaue Adresse des Impressums eintragen (z. B. …/impressum)
-  datenschutz: 'https://theisapps.de/datenschutz',
+  impressum: 'https://theisapps.de/impressum.html',
+  datenschutz: 'https://theisapps.de/datenschutz.html',
   mail: 'hallo@theisapps.de'
 };
 const LEGAL_PRIVACY = [
