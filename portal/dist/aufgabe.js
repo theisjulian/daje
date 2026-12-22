@@ -230,7 +230,11 @@ function klDialog() {
 function klLinkDialog(ids, title0) {
   klOverride = Array.isArray(ids) ? { ids, title: title0 } : null;
   const keys = klKeysFromSheet();
-  if (!keys.length && !(typeof ACC !== 'undefined' && ACC.user && !accIsTeacher())) return toast('Die Mappe ist noch leer.');
+  if (!keys.length && !(typeof ACC !== 'undefined' && ACC.user && !accIsTeacher())) {
+    // Keine Sackgasse: leere Mappe gleich öffnen, dort „Übungen schnell zusammenstellen“
+    toast('Die Mappe ist noch leer.');
+    return typeof wsComposer === 'function' ? wsComposer() : undefined;
+  }
   const d = klDialog();
   const langs = [...new Set(keys.map(k => findTask(k.slice(2))?.language).filter(Boolean))];
   const title = klOverride?.title || wsDraft.title || 'Aufgaben für die Stunde';

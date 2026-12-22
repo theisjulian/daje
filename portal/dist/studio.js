@@ -1842,3 +1842,15 @@ document.addEventListener('click', e => {
     renderStudio();
   }
 });
+/* Direkt zum passenden KI-Formular (Startseite der Lehrkräfte: „Grammatik mit KI“, „Wortliste mit KI“, „Hörübung mit KI“). */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ed-ki]');
+  if (!b) return;
+  const k = b.dataset.edKi;
+  nav('redaktion');
+  kiOpen = k === 'ki';
+  vkOpen = k === 'vk';
+  gkOpen = k === 'gk';
+  renderStudio();
+  document.querySelector('.ed-ki')?.scrollIntoView({ block: 'start' });
+});

@@ -527,7 +527,8 @@ function applyAudienceLabels() {
     verlauf: teacher ? 'Zuletzt angesehen' : 'Verlauf',
     fortschritt: teacher ? 'Lernübersicht' : 'Mein Fortschritt'
   };
-  document.querySelectorAll('.nav-list [data-nav]').forEach(b => {
+  // Seitenleiste und „Mehr“-Blatt (Handy) mit denselben Namen
+  document.querySelectorAll('.nav-list [data-nav], #more-sheet [data-nav]').forEach(b => {
     const label = b.querySelector('.nav-label');
     if (label && titles[b.dataset.nav]) label.textContent = titles[b.dataset.nav];
   });

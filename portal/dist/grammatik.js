@@ -85,7 +85,9 @@ function grOverview() {
   if (!bands.includes(GR_STATE.band) && bands.length) GR_STATE.band = bands.includes(1) ? 1 : bands[0];
   // Suche: Thema, Lektion, Abschnitt, Lehrplan und Übungstitel, über alle Lernjahre
   const q = (GR_STATE.query || '').trim().toLocaleLowerCase();
-  const hit = t => !q || [t.title, t.unit, t.section, t.curriculum || '', ...t.items.map(x => x.title)].join(' ').toLocaleLowerCase().includes(q);
+  const hay = t => [t.title, t.unit, t.section, t.curriculum || '', ...t.items.map(x => x.title)].join(' ');
+  // Deutsche Fachbegriffe finden die italienischen Themen („Perfekt“ → passato prossimo), siehe suche.js
+  const hit = t => !q || (typeof dajeSuche !== 'undefined' ? dajeSuche.match(hay(t), q, t.title) : hay(t).toLocaleLowerCase().includes(q));
   const shown = all.filter(t => (q ? true : t.band === GR_STATE.band) && hit(t));
   const units = [];
   shown.forEach(t => {
@@ -102,7 +104,7 @@ function grOverview() {
     const done = grDone(items);
     return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(t.section || t.unit)}</span><b>${esc(t.title)}</b><span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span></button>`;
   };
-  const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 6, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${GR_STATE.band === b}" data-gr-band="${b}">${b ? b + '. Lernjahr' : 'Weitere'}</button>`).join('')}</div>`;
+  const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 6, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${GR_STATE.band === b}" data-gr-band="${b}">${b ? b + '. Lernjahr' : 'Weitere'}${b ? `<small class="band-grade">Klasse ${b + 7}</small>` : ''}</button>`).join('')}</div>`;
   const lvlChips = `<div class="chip-row gr-filter" role="group" aria-label="Stufe">${[['alle', 'Alle Stufen'], ...GR_LEVELS].map(([k, l]) => `<button class="chip" data-gr-level="${k}" aria-pressed="${lvl === k}">${l}</button>`).join('')}</div>`;
   const body = units.length
     ? units
@@ -116,7 +118,7 @@ function grOverview() {
   $('main').innerHTML = `<div class="page gr-page">
     <header class="page-head"><div class="eyebrow">Grammatik</div><h1>Regeln verstehen, Formen sicher anwenden.</h1><p>Wähle dein Lernjahr und ein Thema. Fang mit „einfach“ an.</p></header>
     ${grTrainers()}
-    <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen, zum Beispiel articolo, passato prossimo, pronomi" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
+    <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen, z. B. Perfekt, congiuntivo, Artikel" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
     ${q ? `<p class="small muted"><span>${plural(shown.length, 'Thema gefunden', 'Themen gefunden')}, in allen Lernjahren.</span> <button class="quiet" data-gr-clear>Suche löschen</button></p>` : bandSeg}${lvlChips}
     ${body}
   </div>`;

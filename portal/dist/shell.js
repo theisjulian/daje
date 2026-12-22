@@ -44,7 +44,8 @@ Object.assign(ICONS, {
   nachricht: '<path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5v-3.5H5.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/>',
   timer: '<circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.3 1.6M10 3h4M12 3v3.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  stift: ICONS.redaktion
+  stift: ICONS.redaktion,
+  suche: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'
 });
 const DAJE_MARK = '<img class="daje-mark" src="assets/daje-icon.svg" alt="" width="20" height="20">';
 const icon = name =>
@@ -89,6 +90,7 @@ function markNav(route) {
     if (b.dataset.nav === current) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
+  document.querySelectorAll('[data-su-open].top-btn').forEach(b => (route === 'suche' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
   const more = document.querySelector('.tabbar [data-sheet="more"]');
   if (more) {
     if (MORE_ROUTES.includes(current)) more.setAttribute('aria-current', 'page');
@@ -146,12 +148,23 @@ function setupShell() {
     '<button data-audience="learn" aria-pressed="true">Lernende</button><button data-audience="teach" aria-pressed="false">Lehrkräfte</button>';
   top.prepend(brand);
   crumb.after(sw);
+  // Suche: am Computer bei den Aktionen oben rechts, auf iPhone/iPad neben dem Umschalter (dort ohne Aktionsleiste)
+  const searchM = document.createElement('button');
+  searchM.type = 'button';
+  searchM.className = 'top-search-m';
+  searchM.dataset.suOpen = '';
+  iconButton(searchM, 'suche', 'Suchen');
+  sw.after(searchM);
+  const search = document.createElement('button');
+  search.type = 'button';
+  search.dataset.suOpen = '';
+  iconButton(search, 'suche', 'Suchen');
 
   iconButton($('look-open'), 'look', 'Darstellung');
   iconButton($('share'), 'share', 'Auswahl teilen');
   const profile = $('profile-open');
   if (profile) iconButton(profile, 'profile', 'Lernprofil');
-  [profile, $('share'), $('look-open')].filter(Boolean).forEach(b => actions.append(b));
+  [search, profile, $('share'), $('look-open')].filter(Boolean).forEach(b => actions.append(b));
 
   // Fußzeile: Redaktion nur hier
   const foot = document.querySelector('.foot');

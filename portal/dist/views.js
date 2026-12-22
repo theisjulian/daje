@@ -189,6 +189,8 @@ function nextGrammar(limit = 3) {
   }
   return out;
 }
+/* Suchfeld der Startseite: öffnet die Suche (suche.js) mit Tastatur. */
+const searchField = label => `<button type="button" class="su-field" data-su-open>${icon('suche')}<span>${label}</span></button>`;
 /* Kachel für einen Lernbereich */
 const areaTile = (nav, title, text, extra = '') => `<button class="area" data-nav="${nav}">${icon(nav === 'wuerfeln' ? 'wuerfeln' : nav)}<span><b>${title}</b><small>${text}</small></span>${extra}</button>`;
 function areaTiles(teacher) {
@@ -234,6 +236,7 @@ function learnerHome(list, p) {
         ${streak.n ? `<span class="streak" title="Lernserie"><b>${streak.n}</b> ${streak.n === 1 ? 'Tag' : 'Tage'} in Folge</span>` : ''}
       </div>
     </section>
+    ${searchField('Thema, Lektion oder Wort suchen')}
     ${
       recent
         ? `<article class="resume">
@@ -286,6 +289,7 @@ function teacherHome(list, p) {
         <button class="tq" data-nav="redaktion">${icon('ki')}<span><b>Übung erstellen</b><small>mit KI oder selbst</small></span></button>
       </div>
     </header>
+    ${searchField('Material suchen: Thema, Lektion, Übung')}
     <div class="tdash-kpis" id="tdash-kpis">${
       user
         ? ['Laufende Sitzungen', 'Heute aktiv', 'Heute erledigt', 'Richtig im Schnitt'].map(l => `<div class="kpi is-loading"><b>–</b><span>${l}</span></div>`).join('')
@@ -302,10 +306,10 @@ function teacherHome(list, p) {
       <article class="tdc tdc-cils"><header><span class="tdc-ico">${icon('cils')}</span><div><h2>CILS-Training</h2><small>Hören, Lesen, Strukturen, Schreiben, Sprechen</small></div><button class="quiet" data-nav="cils">Neu</button></header>
         ${cils || '<p class="muted small">Einzelne Aufgabentypen der CILS von A1 bis C2: Typ wählen, Auftrag an die KI kopieren, Antwort einfügen. Hörverstehen mit deiner eigenen Aufnahme.</p><div class="tdc-act"><button class="button primary" data-nav="cils">Übung erstellen</button></div>'}</article>
       <article class="tdc tdc-own"><header><span class="tdc-ico">${icon('ki')}</span><div><h2>Eigene Übungen</h2><small>${own ? plural(own, 'eigene Übung', 'eigene Übungen') : 'aus Text, Buchseite oder Video'}</small></div><button class="quiet" data-nav="redaktion">Alle</button></header>
-        <div class="tdc-chips"><button class="chip" data-nav="redaktion">Grammatik mit KI</button><button class="chip" data-nav="redaktion">Wortliste mit KI</button><button class="chip" data-nav="redaktion">Hörübung mit KI</button></div></article>
+        <div class="tdc-chips"><button class="chip" data-ed-ki="gk">Grammatik mit KI</button><button class="chip" data-ed-ki="vk">Wortliste mit KI</button><button class="chip" data-ed-ki="ki">Hörübung mit KI</button></div></article>
       <article class="tdc tdc-material"><header><span class="tdc-ico">${icon('grammatik')}</span><div><h2>Material</h2><small>mit Lösungen und Druckfassung</small></div></header>
         <div class="tdc-body">${lernSwitch()}
-        <form class="xsearch" data-home-search role="search"><input id="home-search" type="search" placeholder="Material suchen, zum Beispiel città" aria-label="Material suchen"><button class="button primary" type="submit">Suchen</button></form></div>
+</div>
         <div class="tdc-chips"><button class="chip" data-nav="grammatik">Grammatik</button><button class="chip" data-nav="vokabeln">Wortschatz</button><button class="chip" data-nav="hoeren">Hörverstehen</button><button class="chip" data-nav="verben">Verben</button><button class="chip" data-nav="wuerfeln">Neu würfeln</button></div></article>
       ${
         recent.length

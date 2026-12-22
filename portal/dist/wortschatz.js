@@ -143,16 +143,17 @@ let wsBook = { get: () => null, set() {} };
       u.items.push(s);
     });
     const row = s => `<div class="ws-row"><label class="ws-pick"><input type="checkbox" data-ws="pick" data-key="${esc(s.key)}" ${ws.sel.has(s.key) ? 'checked' : ''}><span><b>${esc(s.title)}</b><small>${[pagesText(s.pages), plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span></label>${bar(s.n, s.seen)}${s.id && typeof hwButton === 'function' ? hwButton('v:' + s.id) : ''}${s.id && isTeacher() ? (editorState.items.some(i => edId(i) === s.id) ? `<button class="quiet" data-ed-edit="${esc(s.id)}" title="Eigene Liste auf diesem Gerät">Eigene Liste · bearbeiten</button>` : typeof liveEditButton === 'function' ? liveEditButton(s.id, 'quiet') : '') : ''}<button class="button secondary" data-ws="one" data-key="${esc(s.key)}">Üben</button></div>`;
-    const lessonView = `<div class="ws-tools"><label>Alles bis einschließlich auswählen <select data-ws="upto"><option value="">–</option>${c.secs.map(s => `<option value="${esc(s.key)}">${esc((s.unit ? s.unit + ' · ' : '') + s.title)}</option>`).join('')}</select></label><button class="quiet" data-ws="all">Alle</button><button class="quiet" data-ws="none">Keine</button></div>${units.map(u => `<section class="ws-unit">${u.name ? `<h3>${esc(u.name)}</h3>` : ''}${u.items.map(row).join('')}</section>`).join('')}`;
+    const lessonView = `<div class="ws-tools"><label>Alles bis einschließlich auswählen <select data-ws="upto"><option value="">–</option>${c.secs.map(s => `<option value="${esc(s.key)}">${esc((s.unit ? s.unit + ' · ' : '') + s.title)}</option>`).join('')}</select></label><button class="quiet" data-ws="all">Alle</button><button class="quiet" data-ws="none">Keine</button></div>${units.map(u => `<section class="ws-unit" data-unit="${esc(u.name || '')}">${u.name ? `<div class="ws-unit-head"><h3>${esc(u.name)}</h3>${u.items.length > 1 ? `<button class="quiet ws-unit-go" data-ws="unit" data-unit="${esc(u.name)}">${/^\d/.test(u.name) ? 'Ganze Lektion üben' : 'Alle üben'}</button>` : ''}</div>` : ''}${u.items.map(row).join('')}</section>`).join('')}`;
     const inRange = chosen(c);
     const pageView = `<div class="ws-tools"><label>von Seite <input type="number" inputmode="numeric" data-ws="from" min="${pMin}" max="${pMax}" value="${esc(String(ws.from))}"></label><label>bis einschließlich Seite <input type="number" inputmode="numeric" data-ws="to" min="${pMin}" max="${pMax}" value="${esc(String(ws.to))}"></label><button class="quiet" data-ws="allpages">Ganzes Buch</button></div><p class="muted small">Abschnitte, die den Seitenbereich berühren, sind enthalten.</p>${inRange.map(s => `<div class="ws-row"><span class="ws-pick"><span><b>${esc(s.title)}</b><small>${[s.unit, pagesText(s.pages), plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span></span></div>`).join('') || '<p class="muted">In diesem Bereich liegt noch kein Abschnitt.</p>'}`;
-    const prior = earlierVolumes(c);
+    // Frühere Lernjahre zählen nur mit, wenn in diesem Buch etwas gewählt ist (sonst stünde „1026 Wörter ausgewählt“ ohne Auswahl).
+    const prior = chosen(c).length ? earlierVolumes(c) : [];
     const cumBox = c.volume > 1 && priorVolumes(c).length ? `<label class="ws-cum"><input type="checkbox" data-ws="cum" ${ws.cum ? 'checked' : ''}> <b>${esc(priorVolumes(c).map(z => z.title).join(', '))}</b> <span>als bekannt voraussetzen und mitrechnen</span></label>` : '';
     const sel = chosen(c);
     const words = [...prior.flatMap(z => z.secs), ...sel].reduce((s, z) => s + secWords(z).length, 0);
     const optBox = c.secs.some(z => z.id && (contentList('vocabulary').find(x => x.id === z.id) || { entries: [] }).entries.some(w => (w.tags || []).includes('fakultativ'))) ? `<label class="ws-cum"><input type="checkbox" data-ws="opt" ${ws.opt ? 'checked' : ''}> Zusatzwörter (freiwillig) mitüben</label>` : '';
     $('main').innerHTML = `<div class="page ws-page">
-      <button class="quiet" data-ws="home">← Wortschatz</button>
+      <button class="quiet back-link" data-ws="home">Wortschatz</button>
       <header class="page-head"><div class="eyebrow">${esc(c.label ? 'Italienisch' : c.kind)}${c.sub ? ' · ' + esc(c.sub) : ''}</div><h1>${esc(c.title)}</h1><p>${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')} · ${c.seen} geübt</p></header>
       ${hasPages ? `<div class="ws-seg" role="tablist"><button role="tab" aria-selected="${ws.mode === 'lesson'}" data-ws="mode" data-wsmode="lesson">Nach Lektion</button><button role="tab" aria-selected="${ws.mode === 'page'}" data-ws="mode" data-wsmode="page">Nach Seiten</button></div>` : ''}
       ${cumBox}
@@ -173,7 +174,7 @@ let wsBook = { get: () => null, set() {} };
       ? x.entries.filter(w => ws.opt || !(w.tags || []).includes('fakultativ')).map(w => ({ id: x.id + '-' + w.id, target: w.target, translations: w.translations, acceptedAnswers: w.acceptedAnswers, grammar: w.grammar, answerPolicy: w.answerPolicy, language: x.language, label: x.title, def: w.definition, example: w.example, related: w.related, synonyms: w.synonyms, antonyms: w.antonyms, family: w.family, usage: w.usage, contrast: w.contrast, say: w.say, ipa: w.ipa, audio: w.audio, image: w.image }))
       : [];
   };
-  const allSecs = c => [...earlierVolumes(c).flatMap(z => z.secs), ...chosen(c)];
+  const allSecs = c => (chosen(c).length ? [...earlierVolumes(c).flatMap(z => z.secs), ...chosen(c)] : []);
 
   function trainDialog(secs, label) {
     const n = secs.reduce((s, z) => s + z.n, 0);
@@ -229,6 +230,20 @@ let wsBook = { get: () => null, set() {} };
     }
   };
 
+  /* Aus der Suche: Buch öffnen (über den Bücherknopf, damit Verlauf und Zurück stimmen) und zur Lektion scrollen. */
+  window.wsOpenUnit = (coll, unit) => {
+    nav('vokabeln');
+    const btn = [...document.querySelectorAll('[data-ws="open"]')].find(b => b.dataset.coll === coll);
+    if (!btn) return;
+    btn.click();
+    const sec = unit && [...document.querySelectorAll('.ws-unit')].find(s => s.dataset.unit === unit);
+    if (sec) setTimeout(() => sec.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 30);
+  };
+  window.wsUnits = () =>
+    sections()
+      .filter(c => c.kind === 'Lehrwerk')
+      .flatMap(c => [...new Set(c.secs.map(s => s.unit).filter(Boolean))].map(u => ({ coll: c.id, book: c.title, sub: c.sub || '', grade: c.grade || 0, unit: u, n: c.secs.filter(s => s.unit === u).reduce((n, s) => n + s.n, 0) })));
+
   document.addEventListener('click', e => {
     const closer = e.target.closest('[data-portal="close-print"]');
     if (closer && wsSynth) setTimeout(() => (wsSynth = null), 0);
@@ -249,6 +264,8 @@ let wsBook = { get: () => null, set() {} };
       return showVocabularySet(s.id);
     }
     if (a === 'train') return trainDialog(allSecs(c), c.title);
+    // Eine ganze Lektion üben: nur ihre Abschnitte, ohne frühere Lernjahre und ohne die Auswahl darüber
+    if (a === 'unit') return trainDialog(c.secs.filter(s => s.unit === b.dataset.unit), c.title + ' · ' + b.dataset.unit);
     if (a === 'print') return printSel(c);
     if (a === 'go') return go(b.dataset.trainingMode);
   });
