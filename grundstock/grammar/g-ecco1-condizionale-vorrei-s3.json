@@ -58,7 +58,7 @@
    "prompt": "Quale forma?",
    "promptHelp": "Welche Form?",
    "type": "gap_choice",
-   "text": "[[g1]] fare un corso. (io)\n[[g2]] mandarmi il programma? (Lei)\n[[g3]] abitare in famiglia? (io)\n[[g4]] venire in due. (noi)",
+   "text": "[[g1]] prenotare una camera. (io)\n[[g2]] dirmi il prezzo? (Lei)\n[[g3]] pagare con la carta? (io)\n[[g4]] arrivare il 3 luglio. (noi)",
    "gaps": [
     {
      "id": "g1",

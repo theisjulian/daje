@@ -47,31 +47,31 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi la quantità in italiano.",
-   "promptHelp": "Schreibe die Menge auf Italienisch.",
+   "prompt": "Scrivi la quantità in lettere con di / d’.",
+   "promptHelp": "Schreibe die Menge in Worten mit di / d’.",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "(1 kg Kartoffeln)",
+     "start": "(1 kg / patate)",
      "acceptedAnswers": [
-      "un chilo di patate"
+      "un chilo di patate",
+      "un kilo di patate"
      ],
      "modelAnswer": "un chilo di patate"
     },
     {
      "id": "s2",
-     "start": "(200 g Käse)",
+     "start": "(200 g / formaggio)",
      "acceptedAnswers": [
       "due etti di formaggio",
-      "duecento grammi di formaggio",
-      "200 grammi di formaggio"
+      "duecento grammi di formaggio"
      ],
      "modelAnswer": "due etti di formaggio"
     },
     {
      "id": "s3",
-     "start": "(1 Liter Saft)",
+     "start": "(1 l / succo)",
      "acceptedAnswers": [
       "un litro di succo"
      ],
@@ -79,7 +79,7 @@
     },
     {
      "id": "s4",
-     "start": "(1 Flasche Öl)",
+     "start": "(1 bottiglia / olio)",
      "acceptedAnswers": [
       "una bottiglia d’olio",
       "una bottiglia di olio"
@@ -88,7 +88,7 @@
     },
     {
      "id": "s5",
-     "start": "(3 Scheiben Brot)",
+     "start": "(3 fette / pane)",
      "acceptedAnswers": [
       "tre fette di pane"
      ],
@@ -96,30 +96,27 @@
     },
     {
      "id": "s6",
-     "start": "(1 Packung Reis)",
+     "start": "(1 pacco / riso)",
      "acceptedAnswers": [
-      "un pacco di riso",
-      "un pacchetto di riso",
-      "una scatola di riso",
-      "una confezione di riso"
+      "un pacco di riso"
      ],
      "modelAnswer": "un pacco di riso"
     },
     {
      "id": "s7",
-     "start": "(ein Stück Kuchen)",
+     "start": "(1 pezzo / torta)",
      "acceptedAnswers": [
-      "un pezzo di torta",
-      "una fetta di torta"
+      "un pezzo di torta"
      ],
      "modelAnswer": "un pezzo di torta"
     },
     {
      "id": "s8",
-     "start": "(ein halbes Kilo Kirschen)",
+     "start": "(500 g / ciliegie)",
      "acceptedAnswers": [
       "mezzo chilo di ciliegie",
-      "cinque etti di ciliegie"
+      "cinque etti di ciliegie",
+      "cinquecento grammi di ciliegie"
      ],
      "modelAnswer": "mezzo chilo di ciliegie"
     }

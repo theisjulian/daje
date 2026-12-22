@@ -57,7 +57,7 @@
    "prompt": "Controlla: quale forma?",
    "promptHelp": "Prüfe: welche Form?",
    "type": "gap_choice",
-   "text": "Preferisco [[g1]] grigia.\n[[g2]] jeans sono belli.\nQuanto costa [[g3]] cappello?\nMi piacciono [[g4]] scarpe.",
+   "text": "Questa gonna? No, preferisco [[g1]] lunga.\n[[g2]] stivali sono belli.\nQuanto costa [[g3]] zaino?\nMi piacciono [[g4]] borse.",
    "gaps": [
     {
      "id": "g1",
@@ -71,20 +71,20 @@
     {
      "id": "g2",
      "options": [
-      "Quei",
       "Quegli",
+      "Quei",
       "Quelle"
      ],
-     "answer": "Quei"
+     "answer": "Quegli"
     },
     {
      "id": "g3",
      "options": [
-      "quel",
       "quello",
+      "quel",
       "quella"
      ],
-     "answer": "quel"
+     "answer": "quello"
     },
     {
      "id": "g4",

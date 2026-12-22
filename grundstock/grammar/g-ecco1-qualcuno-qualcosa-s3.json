@@ -58,7 +58,7 @@
    "prompt": "Controlla.",
    "promptHelp": "Prüfe.",
    "type": "gap_choice",
-   "text": "Faccio qualcosa [[g1]] sportivo.\nPorto qualcosa [[g2]] mangiare.\n[[g3]] racconta una storia.\n[[g4]] sabato vado al parco.",
+   "text": "Cerco qualcosa [[g1]] divertente.\nPorto qualcosa [[g2]] bere.\n[[g3]] sceglie un film.\n[[g4]] domenica dormo fino a tardi.",
    "gaps": [
     {
      "id": "g1",

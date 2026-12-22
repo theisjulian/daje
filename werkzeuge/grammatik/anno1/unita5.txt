@@ -113,7 +113,7 @@ La festa è [l’undicesimo=>l’undici] giugno.
 Il mio compleanno è [lo=>il] tre aprile.
 Oggi è [il undici=>l’undici] novembre.
 La gita è [il secondo=>il due] ottobre.
-Ci vediamo [il sabato 14 marzo=>sabato 14 marzo].
+Ci vediamo [il sabato 14 marzo=>sabato 14 marzo/sabato quattordici marzo].
 ! il + numero (il venticinque), il primo, l’otto, l’undici; nessun articolo davanti al giorno della settimana nella data. || il + Zahl (il venticinque), il primo, l’otto, l’undici; kein Artikel vor dem Wochentag im Datum.
 
 %übung schwer | Il calendario di Khalid
@@ -135,11 +135,14 @@ Con i **parenti al singolare** non c’è l’articolo: _mia madre, tuo padre, s
 **Con l’articolo** il possessivo sta
 - al **plurale**: _i miei fratelli, le sue cugine_
 - con **loro**: _il loro padre_
-- con le parole affettuose e con un aggettivo davanti al nome: _la mia mamma, il mio papà, la mia piccola sorella_
+- con le forme affettuose (diminutivi) e con un aggettivo davanti al nome: _il mio fratellino, la mia sorellina, la mia piccola sorella_
 - con _famiglia_: _la mia famiglia_
+
+_mamma_ e _papà_: si dice **la mia mamma** e anche **mia mamma** (tutte e due vanno bene).
 #regel-de
 Bei **Verwandten im Singular** steht **kein Artikel**: _mia madre, tuo padre, suo fratello._
-**Mit Artikel** im **Plural** (_i miei fratelli_), mit **loro** (_il loro padre_), bei Koseformen und mit Adjektiv (_la mia mamma, la mia piccola sorella_) und bei _famiglia_ (_la mia famiglia_).
+**Mit Artikel** im **Plural** (_i miei fratelli_), mit **loro** (_il loro padre_), bei Verkleinerungsformen und mit Adjektiv vor dem Nomen (_il mio fratellino, la mia piccola sorella_) und bei _famiglia_ (_la mia famiglia_).
+Bei _mamma_ und _papà_ geht beides: _la mia mamma_ und _mia mamma_.
 
 %übung leicht | Con o senza articolo?
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
@@ -169,13 +172,13 @@ vostro fratello = euer Bruder
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
 {Mio*|Il mio} fratello ha sedici anni.
 {I miei*|Miei} fratelli sono più grandi di me.
-{La mia*|Mia} mamma è di Bologna.
+{Il mio*|Mio} fratellino ha tre anni.
 {Tua*|La tua} zia è simpatica.
 {Le sue*|Sue} cugine abitano a Napoli.
 {Il loro*|Loro} figlio si chiama Matteo.
 {Nostro*|Il nostro} nonno racconta sempre storie.
 {La mia*|Mia} piccola sorella va all’asilo.
-! Parole affettuose (mamma, papà) e con aggettivo davanti al nome (piccola sorella) → con articolo. || Koseform (mamma, papà) und Adjektiv vor dem Nomen (piccola sorella) → mit Artikel.
+! Diminutivi (fratellino) e aggettivo davanti al nome (piccola sorella) → con articolo. || Verkleinerungsform (fratellino) und Adjektiv vor dem Nomen (piccola sorella) → mit Artikel.
 
 %übung mittel | La famiglia di Giulia
 ?luecke | Scrivi i possessivi (con o senza articolo). || Ergänze die Possessivbegleiter (mit oder ohne Artikel).
@@ -217,7 +220,7 @@ Com’è il tuo papà? (simpatico) – … | Il mio papà è simpatico/Mio papà
 [Loro=>Il loro] padre è simpatico.
 [Mia=>La mia] famiglia è molto grande.
 [Il mio=>Mio] cugino ha diciotto anni.
-[Mio=>Il mio] papà lavora in banca.
+[Mio=>Il mio] fratellino gioca in giardino.
 [Tuoi=>I tuoi] nonni sono gentili.
 [La sua=>Sua] zia è di Torino.
 
@@ -225,11 +228,11 @@ Com’è il tuo papà? (simpatico) – … | Il mio papà è simpatico/Mio papà
 ?frei | Presenta la tua famiglia (6 frasi). Attenzione a mio/mia con e senza articolo. || Stell deine Familie vor (6 Sätze). Achte auf mio/mia mit und ohne Artikel.
 La mia famiglia non è grande. Mia madre si chiama Sabine e mio padre Thomas. Ho un fratello. Mio fratello ha dieci anni. I miei nonni abitano a Monaco.
 Zeilen: 6
-?luecke | E adesso completa. || Und jetzt ergänze.
-[La mia] famiglia abita a Monaco.
-[Mia] madre lavora in un ospedale.
-[I miei] nonni abitano in campagna.
-[Il mio/Mio] fratello piccolo ha sei anni.
+?luecke | E adesso completa con i possessivi. || Und jetzt ergänze die Possessivbegleiter.
+(io) [La mia] famiglia abita a Monaco.
+(io) [Mia] madre lavora in un ospedale.
+(io) [I miei] nonni abitano in campagna.
+(io) [Il mio/Mio] fratello piccolo ha sei anni.
 
 %übung schwer | Il compleanno della nonna
 ?luecke | Scrivi i possessivi (con o senza articolo). || Ergänze die Possessivbegleiter.
@@ -276,7 +279,7 @@ Ho un cane = che abbaia sempre.
 Questi sono i ragazzi = che giocano a calcio.
 È un film = che guardiamo al cinema.
 Conosco una signora = che ha novant’anni.
-Ho una sorella = che ha otto anni.
+Prendo l’autobus = che parte alle otto.
 Ecco la torta = che prepara mia nonna.
 
 %übung leicht | Quale frase relativa?
@@ -312,7 +315,7 @@ Ho un amico. L’amico abita a Milano. → Ho un amico … | che abita a Milano 
 Ho un cane. Il cane si chiama Rex. → Ho un cane … | che si chiama Rex | Ho un cane che si chiama Rex.
 Conosco una ragazza. La ragazza suona il violino. → Conosco una ragazza … | che suona il violino | Conosco una ragazza che suona il violino.
 Abito in una casa. La casa ha un giardino. → Abito in una casa … | che ha un giardino | Abito in una casa che ha un giardino.
-Ho due cugini. I cugini abitano a Milano. → Ho due cugini … | che abitano a Milano | Ho due cugini che abitano a Milano.
+Ho due cugini. I cugini abitano a Torino. → Ho due cugini … | che abitano a Torino | Ho due cugini che abitano a Torino.
 
 %übung mittel | Persone e cose
 ?luecke | Completa con che e il verbo giusto. || Ergänze mit che und dem richtigen Verb.
@@ -337,22 +340,22 @@ Leo ha un gatto [che] [dorme] sempre sul divano.
 ?frei | Descrivi tre persone della tua famiglia o dei tuoi amici con che. || Beschreibe drei Personen aus deiner Familie oder deinem Freundeskreis mit che.
 Ho un fratello che ama il calcio. Mia nonna è una donna che racconta storie bellissime. Ho un’amica che parla italiano.
 Zeilen: 4
-?ergaenzen | E adesso completa le frasi con che. || Und jetzt ergänze die Sätze mit che.
-Ho un’amica … (abita a Roma) | che abita a Roma | Ho un’amica che abita a Roma.
-Mio padre è una persona … (lavora molto) | che lavora molto | Mio padre è una persona che lavora molto.
-Ho due fratelli … (giocano a calcio) | che giocano a calcio | Ho due fratelli che giocano a calcio.
-Ecco la torta … (fa mia nonna) | che fa mia nonna | Ecco la torta che fa mia nonna.
+?ergaenzen | E adesso completa le frasi con che e il verbo al presente. || Und jetzt ergänze die Sätze mit che und dem Verb im Präsens.
+Ho un’amica … (abitare a Roma) | che abita a Roma | Ho un’amica che abita a Roma.
+Mio padre è una persona … (lavorare molto) | che lavora molto | Mio padre è una persona che lavora molto.
+Ho due fratelli … (giocare a calcio) | che giocano a calcio | Ho due fratelli che giocano a calcio.
+Ecco la torta … (fare mia nonna) | che fa mia nonna | Ecco la torta che fa mia nonna.
 
 %übung schwer | Indovinelli
-?ergaenzen | Scrivi l’indovinello con che: «È un animale che …». || Schreibe das Rätsel mit che.
-(il gatto: dice «miao») | è un animale che dice miao | È un animale che dice «miao».
-(il frigorifero: tiene fresco il cibo) | è una cosa che tiene fresco il cibo/è un oggetto che tiene fresco il cibo/è un elettrodomestico che tiene fresco il cibo | È una cosa che tiene fresco il cibo.
-(la prof: insegna a scuola) | è una persona che insegna a scuola | È una persona che insegna a scuola.
-(la penna: serve per scrivere) | è una cosa che serve per scrivere/è un oggetto che serve per scrivere | È una cosa che serve per scrivere.
-(il cane: abbaia) | è un animale che abbaia | È un animale che abbaia.
-(il medico: lavora in ospedale) | è una persona che lavora in ospedale | È una persona che lavora in ospedale.
-(il letto: usiamo per dormire) | è una cosa che usiamo per dormire/è un mobile che usiamo per dormire/è un oggetto che usiamo per dormire | È una cosa che usiamo per dormire.
-(il pesce: vive nell’acqua) | è un animale che vive nell’acqua | È un animale che vive nell’acqua.
+?ergaenzen | Scrivi l’indovinello con che e il verbo al presente: «È un animale / una cosa / una persona che …». || Schreibe das Rätsel mit che und dem Verb im Präsens.
+(il gatto: dire «miao») | è un animale che dice miao | È un animale che dice «miao».
+(il frigorifero: tenere fresco il cibo) | è una cosa che tiene fresco il cibo/è un oggetto che tiene fresco il cibo/è un elettrodomestico che tiene fresco il cibo | È una cosa che tiene fresco il cibo.
+(la prof: insegnare a scuola) | è una persona che insegna a scuola | È una persona che insegna a scuola.
+(la penna: servire per scrivere) | è una cosa che serve per scrivere/è un oggetto che serve per scrivere | È una cosa che serve per scrivere.
+(il cane: abbaiare) | è un animale che abbaia | È un animale che abbaia.
+(il medico: lavorare in ospedale) | è una persona che lavora in ospedale | È una persona che lavora in ospedale.
+(il letto: noi / usare per dormire) | è una cosa che usiamo per dormire/è un mobile che usiamo per dormire/è un oggetto che usiamo per dormire | È una cosa che usiamo per dormire.
+(il pesce: vivere nell’acqua) | è un animale che vive nell’acqua | È un animale che vive nell’acqua.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli errori con che. || Korrigiere die Fehler mit che.
@@ -423,7 +426,7 @@ Noi {abbiamo voluto*|siamo voluti|abbiamo voluti} vedere il museo.
 I miei cugini {sono potuti*|hanno potuti|sono potute} venire alla festa.
 Tu {hai dovuto*|sei dovuto|hai dovuta} fare i compiti?
 Le ragazze {sono volute*|hanno volute|sono voluti} restare a casa.
-Io (Luca) {sono dovuto*|ho dovuto essere|sono dovuta} tornare presto.
+Io (Luca) {sono dovuto*|ho dovuta|sono dovuta} tornare presto.
 Voi {avete potuto*|siete potuti|avete potuti} dormire?
 Mia madre {è voluta*|ha voluta|è voluto} partire presto.
 ! andare, venire, restare, tornare, partire → essere (desinenza!) · vedere, fare, dormire → avere. || Mit essere passt sich die Endung an.
@@ -460,7 +463,7 @@ Noi [abbiamo=>siamo] dovuti partire presto.
 Io [sono=>ho] voluto vedere il film.
 Le mie amiche sono [potuto=>potute] venire.
 Tu [sei=>hai] dovuto studiare tanto?
-Mia sorella [ha voluta=>è voluta] restare a casa.
+Mia sorella [ha voluta=>è voluta/ha voluto] restare a casa.
 
 %übung schwer | Scuse
 ?ergaenzen | Spiega perché non è stato possibile (passato prossimo del modale). || Erkläre, warum es nicht ging.
@@ -514,7 +517,7 @@ Partiamo domani! = Lass uns morgen abfahren!
 Telefoniamo alla nonna! = Lass uns Oma anrufen!
 Restiamo a casa! = Lass uns zu Hause bleiben!
 
-%übung leicht | Proposta o domanda?
+%übung leicht | Ancora proposte
 ?auswahl | Scegli la forma giusta per la proposta. || Wähle die passende Form für den Vorschlag.
 Ragazzi, {usciamo*|uscite|esco} stasera!
 Dai, {prendiamo*|prendi|prende} la bici!
@@ -547,17 +550,17 @@ Non (dimenticare) [dimentichiamo] il costume!
 (tornare) [Torniamo] prima di cena!
 ! dimenticare → dimentichiamo (h prima di i, così il suono resta duro). || dimenticare → dimentichiamo (h vor i).
 
-%übung mittel | Dal presente alla proposta
-?ergaenzen | Trasforma la domanda in una proposta. || Mache aus der Frage einen Vorschlag.
-Andiamo al cinema? → … | Andiamo al cinema | Andiamo al cinema!
-Mangiamo insieme? → … | Mangiamo insieme | Mangiamo insieme!
-Facciamo i compiti? → … | Facciamo i compiti | Facciamo i compiti!
-Prendiamo il tram? → … | Prendiamo il tram | Prendiamo il tram!
-Chiamiamo Leo? → … | Chiamiamo Leo | Chiamiamo Leo!
-Usciamo stasera? → … | Usciamo stasera | Usciamo stasera!
-Non aspettiamo più? → … | Non aspettiamo più | Non aspettiamo più!
-Giochiamo a pallavolo? → … | Giochiamo a pallavolo | Giochiamo a pallavolo!
-! La forma è uguale al presente; cambia solo l’intonazione (!). || Die Form ist gleich wie im Präsens; nur die Satzmelodie ändert sich.
+%übung mittel | Dall’infinito alla proposta
+?ergaenzen | Rispondi con una proposta (prima persona plurale). || Antworte mit einem Vorschlag (1. Person Plural).
+Che ne dici di andare al cinema? – Sì, dai, … | andiamo al cinema | Sì, dai, andiamo al cinema!
+Che ne dici di mangiare insieme? – Sì, dai, … | mangiamo insieme | Sì, dai, mangiamo insieme!
+Che ne dici di fare i compiti insieme? – Sì, dai, … | facciamo i compiti | Sì, dai, facciamo i compiti insieme!
+Che ne dici di prendere il tram? – Sì, dai, … | prendiamo il tram | Sì, dai, prendiamo il tram!
+Che ne dici di chiamare Leo? – Sì, dai, … | chiamiamo Leo | Sì, dai, chiamiamo Leo!
+Che ne dici di uscire stasera? – Sì, dai, … | usciamo stasera | Sì, dai, usciamo stasera!
+Che ne dici di cercare un bar? – Sì, dai, … | cerchiamo un bar | Sì, dai, cerchiamo un bar!
+Che ne dici di giocare a pallavolo? – Sì, dai, … | giochiamo a pallavolo | Sì, dai, giochiamo a pallavolo!
+! La forma è uguale al presente: andare → andiamo, uscire → usciamo; cercare → cerchiamo, giocare → giochiamo (con la h). || Die Form ist wie im Präsens; bei -care/-gare kommt ein h dazu (cerchiamo, giochiamo).
 
 %übung schwer | Imperativo: tu, voi, noi
 ?auswahl | Chi è? Scegli la forma giusta. || Wer ist gemeint? Wähle die passende Form.
@@ -590,7 +593,7 @@ Non [prendete=>prendiamo] il taxi, è caro!
 [Chiama=>Chiamiamo] Sara insieme, è sola!
 [Restano=>Restiamo] a casa, piove!
 [Dimenticamo=>Dimentichiamo] i compiti per oggi!
-[Partite=>Partiamo] presto domani, noi due domani!
+[Partite=>Partiamo] presto domani, noi due!
 ! Proposta con noi: andiamo, mangiamo, facciamo. || Vorschlag mit noi.
 
 @thema quantita | 5 · Famiglia e gite | Parte B | Molto, poco, tanto, troppo | 6
@@ -704,7 +707,7 @@ Dormo {poco*|pochi|poca} durante la settimana.
 
 %übung schwer | La mia città
 ?ergaenzen | Scrivi la frase con molto, poco, tanto o troppo. || Schreibe den Satz mit molto, poco, tanto oder troppo.
-(nella mia città / tanto / parchi) | ci sono tanti parchi | Nella mia città ci sono tanti parchi.
+(nella mia città ci sono / tanto / parchi) | ci sono tanti parchi | Nella mia città ci sono tanti parchi.
 (c’è / poco / traffico) | c’è poco traffico | C’è poco traffico.
 (ci sono / molto / negozi) | ci sono molti negozi | Ci sono molti negozi.
 (d’estate c’è / troppo / gente) | c’è troppa gente | D’estate c’è troppa gente.

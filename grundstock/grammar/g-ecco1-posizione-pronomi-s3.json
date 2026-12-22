@@ -69,11 +69,11 @@
     },
     {
      "id": "s2",
-     "start": "Le puoi portare? → Puoi …",
+     "start": "Lo puoi comprare? → Puoi …",
      "acceptedAnswers": [
-      "portarle"
+      "comprarlo"
      ],
-     "modelAnswer": "Puoi portarle?"
+     "modelAnswer": "Puoi comprarlo?"
     },
     {
      "id": "s3",

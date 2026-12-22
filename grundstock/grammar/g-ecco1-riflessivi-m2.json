@@ -71,7 +71,7 @@
      "id": "s3",
      "start": "Vi divertite al mare? (sì) – …",
      "acceptedAnswers": [
-      "Sì, ci divertiamo"
+      "ci divertiamo"
      ],
      "modelAnswer": "Sì, ci divertiamo."
     },
@@ -87,7 +87,7 @@
      "id": "s5",
      "start": "Ti annoi a scuola? (no) – …",
      "acceptedAnswers": [
-      "No, non mi annoio"
+      "non mi annoio"
      ],
      "modelAnswer": "No, non mi annoio."
     },
@@ -115,7 +115,8 @@
      "id": "s8",
      "start": "Ti metti il cappello? (sì) – …",
      "acceptedAnswers": [
-      "Sì, mi metto il cappello"
+      "mi metto il cappello",
+      "me lo metto"
      ],
      "modelAnswer": "Sì, mi metto il cappello."
     }

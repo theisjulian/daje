@@ -51,7 +51,7 @@
    "explanation": "Davanti al nome come l’articolo; da solo: quello, quella, quelli, quelle.",
    "explanationHelp": "Vor dem Nomen wie der Artikel; allein: quello, quella, quelli, quelle.",
    "type": "error_correction",
-   "text": "[[g1]] maglione è troppo caro.\n[[g2]] zaino è di Marco.\n[[g3]] occhiali sono di mia madre.\n[[g4]] pantaloni sono lunghi.\n[[g5]] amica abita a Roma.\nQuale maglietta vuoi? – [[g6]] rossa.\n[[g7]] ragazzi giocano a calcio.\nQuali scarpe? – [[g8]] bianche.",
+   "text": "[[g1]] maglione è troppo caro.\n[[g2]] zaino è di Marco.\n[[g3]] occhiali sono di mia madre.\n[[g4]] jeans sono stretti.\n[[g5]] amica abita a Roma.\nQuale maglietta vuoi? – [[g6]] rossa.\n[[g7]] ragazzi giocano a calcio.\nQuali scarpe? – [[g8]] bianche.",
    "errors": [
     {
      "id": "g1",

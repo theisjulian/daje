@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 12,
+ "estimatedMinutes": 13,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -111,7 +111,7 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Die Fotos? Schickt sie mir heute Abend!“",
+   "prompt": "Metti le parole in ordine: „Die Fotos? Schickt sie heute Abend an Sara!“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
@@ -121,11 +121,15 @@
     },
     {
      "id": "i2",
-     "text": "Mandatemele"
+     "text": "Mandatele"
     },
     {
      "id": "i3",
-     "text": "stasera!"
+     "text": "stasera"
+    },
+    {
+     "id": "i4",
+     "text": "a Sara!"
     }
    ]
   }

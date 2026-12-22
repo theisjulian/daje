@@ -69,26 +69,26 @@ Le sciarpe della nonna sono (marrone) [marroni].
 
 %übung mittel | Singolare e plurale
 ?tabelle | Scrivi il plurale. || Schreibe den Plural.
-Spalten: singolare | plurale
-una gonna bianca | [due gonne bianche]
-un maglione grigio | [due maglioni grigi]
-una maglietta rosa | [due magliette rosa]
-un vestito blu | [due vestiti blu]
-una scarpa verde | [due scarpe verdi]
-un cappello nero | [due cappelli neri]
-una felpa arancione | [due felpe arancioni]
-un pantalone marrone | [due pantaloni marroni]
+Spalten: singolare | plurale (due …)
+una gonna bianca | [due gonne bianche/gonne bianche]
+un maglione grigio | [due maglioni grigi/maglioni grigi]
+una maglietta rosa | [due magliette rosa/magliette rosa]
+un vestito blu | [due vestiti blu/vestiti blu]
+una scarpa verde | [due scarpe verdi/scarpe verdi]
+un cappello nero | [due cappelli neri/cappelli neri]
+una felpa arancione | [due felpe arancioni/felpe arancioni]
+un cappotto marrone | [due cappotti marroni/cappotti marroni]
 
 %übung mittel | Che cosa portano?
-?ergaenzen | Descrivi i vestiti con il colore giusto. || Beschreibe die Kleidung mit der richtigen Farbe.
-Luca porta … (Hose, blau) | i pantaloni blu/pantaloni blu/dei pantaloni blu/un paio di pantaloni blu | Luca porta i pantaloni blu.
-Sara porta … (Rock, rot) | una gonna rossa/la gonna rossa | Sara porta una gonna rossa.
-Paolo porta … (Schuhe, schwarz) | le scarpe nere/scarpe nere | Paolo porta le scarpe nere.
-Anna porta … (Pullover, grau) | un maglione grigio/il maglione grigio/un pullover grigio | Anna porta un maglione grigio.
-Marco porta … (Mütze, grün) | un cappello verde/il cappello verde/un berretto verde/il berretto verde | Marco porta un cappello verde.
-Giulia porta … (Socken, rosa) | le calze rosa/calze rosa/calzini rosa | Giulia porta le calze rosa.
-La prof porta … (Jacke, weiß) | una giacca bianca/la giacca bianca | La prof porta una giacca bianca.
-Il nonno porta … (Hemden, hellblau) | camicie azzurre/le camicie azzurre/delle camicie azzurre/camicie celesti/le camicie celesti | Il nonno porta camicie azzurre.
+?ergaenzen | Descrivi i vestiti: scrivi il nome e il colore nella forma giusta. || Beschreibe die Kleidung: Nomen und Farbe in der richtigen Form.
+Luca porta … (i pantaloni / blu) | pantaloni blu | Luca porta i pantaloni blu.
+Sara porta … (una gonna / rosso) | gonna rossa | Sara porta una gonna rossa.
+Paolo porta … (le scarpe / nero) | scarpe nere | Paolo porta le scarpe nere.
+Anna porta … (un maglione / grigio) | maglione grigio | Anna porta un maglione grigio.
+Marco porta … (un cappello / verde) | cappello verde | Marco porta un cappello verde.
+Giulia porta … (le calze / rosa) | calze rosa | Giulia porta le calze rosa.
+La prof porta … (una giacca / bianco) | giacca bianca | La prof porta una giacca bianca.
+Il nonno porta … (le camicie / azzurro) | camicie azzurre | Il nonno porta le camicie azzurre.
 ! Il colore va dopo il nome e cambia (tranne blu, rosa, viola). || Farbe nach dem Nomen und angepasst (außer blu, rosa, viola).
 
 %übung schwer | Trova gli errori
@@ -150,15 +150,16 @@ Allein (Pronomen): quello, quella, quelli, quelle: _Quale maglietta? – Quella 
 ! quello cambia come l’articolo: il → quel, lo → quello, i → quei, gli → quegli. || quello geht wie der Artikel.
 
 %übung leicht | Articolo e quello
-?zuordnen | Abbina articolo e forma di quello. || Verbinde Artikel und Form von quello.
-il cappello = quel cappello
-lo zaino = quello zaino
-l’armadio = quell’armadio
-la gonna = quella gonna
-i jeans = quei jeans
-gli stivali = quegli stivali
-le scarpe = quelle scarpe
-gli amici = quegli amici
+?zuordnen | Quale forma di quello va con il nome? || Welche Form von quello passt zum Nomen?
+il cappello = quel
+lo zaino = quello
+l’armadio = quell’
+la gonna = quella
+i jeans = quei
+gli stivali = quegli
+le scarpe = quelle
+gli amici = quegli
++ quelli
 
 %übung leicht | Questo o quello?
 ?auswahl | Vicino (questo) o lontano (quello)? || Nah (questo) oder fern (quello)?
@@ -184,15 +185,15 @@ E [quell’]insalata quanto costa?
 ! quell’ davanti a vocale; quello e quegli con s + consonante, z, e (quegli) vocale. || quell’ vor Vokal; quello/quegli vor s + Konsonant, z; quegli auch vor Vokal (Plural).
 
 %übung mittel | Quale vuoi?
-?ergaenzen | Rispondi con il pronome quello / quella / quelli / quelle + colore. || Antworte mit dem Pronomen + Farbe.
-Quale maglietta vuoi? (rot) – … | Quella rossa | Quella rossa.
-Quali pantaloni prendi? (schwarz) – … | Quelli neri | Quelli neri.
-Quale cappello ti piace? (blau) – … | Quello blu | Quello blu.
-Quali scarpe compri? (weiß) – … | Quelle bianche | Quelle bianche.
-Quale gonna provi? (grün) – … | Quella verde | Quella verde.
-Quali calzini vuoi? (gelb) – … | Quelli gialli | Quelli gialli.
-Quale vestito porti? (lila) – … | Quello viola/Quello lilla | Quello viola.
-Quali felpe ti piacciono? (grau) – … | Quelle grigie | Quelle grigie.
+?ergaenzen | Rispondi con il pronome quello / quella / quelli / quelle + il colore nella forma giusta. || Antworte mit dem Pronomen + Farbe in der richtigen Form.
+Quale maglietta vuoi? (rosso) – … | Quella rossa | Quella rossa.
+Quali pantaloni prendi? (nero) – … | Quelli neri | Quelli neri.
+Quale cappello ti piace? (blu) – … | Quello blu | Quello blu.
+Quali scarpe compri? (bianco) – … | Quelle bianche | Quelle bianche.
+Quale gonna provi? (verde) – … | Quella verde | Quella verde.
+Quali calzini vuoi? (giallo) – … | Quelli gialli | Quelli gialli.
+Quale vestito porti? (viola) – … | Quello viola | Quello viola.
+Quali felpe ti piacciono? (grigio) – … | Quelle grigie | Quelle grigie.
 ! Come pronome: quello, quella, quelli, quelle (non quel, quei). || Als Pronomen: quello, quella, quelli, quelle.
 
 %übung mittel | Quello davanti al nome
@@ -212,7 +213,7 @@ l’amica | [quell’amica]
 [Quello=>Quel] maglione è troppo caro.
 [Quel=>Quello] zaino è di Marco.
 [Quei=>Quegli] occhiali sono di mia madre.
-[Quelli=>Quei] pantaloni sono lunghi.
+[Quelli=>Quei] jeans sono stretti.
 [Quella=>Quell’] amica abita a Roma.
 Quale maglietta vuoi? – [Quel=>Quella] rossa.
 [Quegli=>Quei] ragazzi giocano a calcio.
@@ -235,10 +236,10 @@ Quali scarpe? – [Quei=>Quelle] bianche.
 – Ti piace questa felpa? – No, preferisco quella grigia. – E quei jeans? – Sì, ma questi sono più belli. – Quanto costa quel cappello? – Venti euro.
 Zeilen: 5
 ?auswahl | Controlla: quale forma? || Prüfe: welche Form?
-Preferisco {quella*|quel|quelle} grigia.
-{Quei*|Quegli|Quelle} jeans sono belli.
-Quanto costa {quel*|quello|quella} cappello?
-Mi piacciono {quelle*|quei|quelli} scarpe.
+Questa gonna? No, preferisco {quella*|quel|quelle} lunga.
+{Quegli*|Quei|Quelle} stivali sono belli.
+Quanto costa {quello*|quel|quella} zaino?
+Mi piacciono {quelle*|quei|quelli} borse.
 
 @thema pronomi-diretti | 6 · Vestiti e cibo | Parte A | I pronomi diretti (lo, la, li, le …) | 3
 #lehrplan Jgst. 8 · unbetonte direkte Objektpronomen
@@ -339,7 +340,7 @@ La gonna? Non [lo=>la] voglio.
 Marco? [Li=>Lo] vedo domani.
 Le amiche? [Lo=>Le] invito sabato.
 Il latte? Non [li=>lo] bevo.
-I pantaloni? [Le=>Li] prendo blu.
+I pantaloni? [Le=>Li] compro domani.
 
 %übung schwer | Dal nome al pronome
 ?ergaenzen | Riscrivi la frase con il pronome. || Schreibe den Satz mit Pronomen.
@@ -442,14 +443,14 @@ Noi (tenere) [teniamo] i biglietti nello zaino.
 
 %übung mittel | Domande
 ?ergaenzen | Rispondi con la forma giusta. || Antworte mit der richtigen Form.
-Esci stasera? (sì) – … | Sì, esco | Sì, esco stasera.
-Uscite con noi? (sì) – … | Sì, usciamo | Sì, usciamo con voi.
+Esci stasera? (sì) – … | esco | Sì, esco stasera.
+Uscite con noi? (sì) – … | usciamo | Sì, usciamo con voi.
 Che cosa bevi? (un succo) – … | Bevo un succo | Bevo un succo.
 Che cosa bevete? (acqua) – … | Beviamo acqua/Beviamo l’acqua/Beviamo dell’acqua | Beviamo acqua.
 A che ora escono i ragazzi? (alle nove) – … | Escono alle nove | Escono alle nove.
 Tieni tu le chiavi? (sì) – … | tengo io le chiavi/le tengo/tengo le chiavi | Sì, le tengo io.
 Beve il latte tuo fratello? (no) – … | non beve il latte/non lo beve | No, non beve il latte.
-Esce spesso tua sorella? (sì) – … | Sì, esce spesso | Sì, esce spesso.
+Esce spesso tua sorella? (sì) – … | esce spesso/esce | Sì, esce spesso.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi le forme sbagliate. || Korrigiere die falschen Formen.
@@ -457,7 +458,7 @@ Io [usco=>esco] alle sette.
 Noi [esciamo=>usciamo] insieme.
 Loro [uscono=>escono] tardi.
 Tu [beri=>bevi] il tè?
-Voi [berete=>bevete] acqua?
+Voi [bete=>bevete] acqua?
 Io [teno=>tengo] il cane.
 Lui [tene=>tiene] il libro.
 Loro [tenono=>tengono] la porta aperta.
@@ -495,16 +496,16 @@ _Quanto costa? / Quanto costano?_ · _Quanti ne vuole?_ (più avanti)
 Nach einer genauen Menge steht **di** (ohne Artikel): _un chilo di mele, un etto di prosciutto (100 g), un litro di latte, una bottiglia d’acqua, un pacco di pasta, una fetta di torta._ Vor Vokal: **d’**.
 
 %übung leicht | Quale quantità?
-?zuordnen | Abbina la quantità al prodotto. || Was passt zusammen?
-un litro di = latte
-un chilo di = mele
-un etto di = prosciutto
-una bottiglia di = acqua
-un pacco di = pasta
-una scatola di = uova
-una fetta di = torta
-un mazzo di = basilico
-+ scarpe
+?zuordnen | Abbina la quantità alla parola italiana. || Welche Mengenangabe passt?
+100 g = un etto
+200 g = due etti
+250 g = due etti e mezzo
+500 g = mezzo chilo
+1 kg = un chilo
+1 l = un litro
+2 l = due litri
+0,5 l = mezzo litro
++ un etto e mezzo
 
 %übung leicht | Di o d’?
 ?auswahl | Davanti a vocale di solito usiamo d’. Scegli la forma più comune. || Vor Vokal meist d’. Wähle die übliche Form.
@@ -544,34 +545,34 @@ Vorrei mezzo {chilo*|litro|fetta} di pane.
 %übung mittel | Al mercato
 ?luecke | Completa il dialogo con le quantità e di. || Ergänze den Dialog mit Mengen und di.
 Commessa: Buongiorno! Che cosa desidera?
-Cliente: Buongiorno, vorrei un [chilo/kilo] [di] mele.
+Cliente: Buongiorno, vorrei un [chilo/kilo] [di] mele (1 kg).
 Commessa: Ecco. Altro?
-Cliente: Sì, due [etti] [di] prosciutto (200 g) e un pezzo [di] parmigiano (Stück).
+Cliente: Sì, due [etti] [di] prosciutto (200 g) e un pezzo [di] parmigiano.
 Commessa: Benissimo. Nient’altro?
-Cliente: Ah sì, una [bottiglia] [d’/di] acqua e un [pacco/pacchetto] [di] biscotti.
+Cliente: Ah sì, una [bottiglia] [d’/di] acqua (Flasche) e un [pacco/pacchetto] [di] biscotti (Packung).
 Commessa: Sono dodici euro.
 ! Dopo la quantità: di senza articolo (un pezzo di parmigiano). || Nach der Menge: di ohne Artikel.
 
 %übung mittel | Quanto?
-?ergaenzen | Scrivi la quantità in italiano. || Schreibe die Menge auf Italienisch.
-(1 kg Kartoffeln) | un chilo di patate | un chilo di patate
-(200 g Käse) | due etti di formaggio/duecento grammi di formaggio/200 grammi di formaggio | due etti di formaggio
-(1 Liter Saft) | un litro di succo | un litro di succo
-(1 Flasche Öl) | una bottiglia d’olio/una bottiglia di olio | una bottiglia d’olio
-(3 Scheiben Brot) | tre fette di pane | tre fette di pane
-(1 Packung Reis) | un pacco di riso/un pacchetto di riso/una scatola di riso/una confezione di riso | un pacco di riso
-(ein Stück Kuchen) | un pezzo di torta/una fetta di torta | un pezzo di torta
-(ein halbes Kilo Kirschen) | mezzo chilo di ciliegie/cinque etti di ciliegie | mezzo chilo di ciliegie
+?ergaenzen | Scrivi la quantità in lettere con di / d’. || Schreibe die Menge in Worten mit di / d’.
+(1 kg / patate) | un chilo di patate/un kilo di patate | un chilo di patate
+(200 g / formaggio) | due etti di formaggio/duecento grammi di formaggio | due etti di formaggio
+(1 l / succo) | un litro di succo | un litro di succo
+(1 bottiglia / olio) | una bottiglia d’olio/una bottiglia di olio | una bottiglia d’olio
+(3 fette / pane) | tre fette di pane | tre fette di pane
+(1 pacco / riso) | un pacco di riso | un pacco di riso
+(1 pezzo / torta) | un pezzo di torta | un pezzo di torta
+(500 g / ciliegie) | mezzo chilo di ciliegie/cinque etti di ciliegie/cinquecento grammi di ciliegie | mezzo chilo di ciliegie
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli errori. || Korrigiere die Fehler.
 Vorrei un chilo [delle=>di] mele.
 Un litro [del=>di] latte, per favore.
-Una bottiglia [dell’=>d’/di] acqua.
+Un litro [dell’=>d’/di] olio.
 Due etti [dello=>di] speck.
 Un pacco [della=>di] pasta.
 Una fetta [del=>di] formaggio.
-Un mazzo [del=>di] basilico.
+Un vasetto [del=>di] miele.
 Mezzo chilo [dei=>di] pomodori.
 ! Dopo una quantità precisa: solo di (o d’), senza articolo. || Nach genauer Menge: nur di (oder d’), ohne Artikel.
 
@@ -592,11 +593,11 @@ Prima tagliamo i pomodori, poi mettiamo tutto sulle fette [di] pane.
 ?frei | Prepari una cena per gli amici. Scrivi la lista della spesa con almeno sei quantità. || Schreibe eine Einkaufsliste mit mindestens sechs Mengen.
 un chilo di pasta, mezzo chilo di pomodori, due etti di parmigiano, una bottiglia d’olio, un mazzo di basilico, una scatola di biscotti, due litri d’acqua
 Zeilen: 5
-?ergaenzen | E adesso scrivi in italiano. || Und jetzt auf Italienisch.
-(2 Liter Wasser) | due litri d’acqua/due litri di acqua | due litri d’acqua
-(500 g Nudeln) | mezzo chilo di pasta/cinque etti di pasta/cinquecento grammi di pasta/500 grammi di pasta | mezzo chilo di pasta
-(1 Packung Kekse) | un pacco di biscotti/una scatola di biscotti/un pacchetto di biscotti | un pacco di biscotti
-(300 g Schinken) | tre etti di prosciutto/trecento grammi di prosciutto/300 grammi di prosciutto | tre etti di prosciutto
+?ergaenzen | E adesso scrivi la quantità in lettere. || Und jetzt die Menge in Worten.
+(2 l / acqua) | due litri d’acqua/due litri di acqua | due litri d’acqua
+(500 g / pasta) | mezzo chilo di pasta/cinque etti di pasta/cinquecento grammi di pasta/500 grammi di pasta | mezzo chilo di pasta
+(1 pacco / biscotti) | un pacco di biscotti | un pacco di biscotti
+(300 g / prosciutto) | tre etti di prosciutto/trecento grammi di prosciutto | tre etti di prosciutto
 
 @thema pronomi-indiretti-2 | 6 · Vestiti e cibo | Parte B | Pronomi indiretti e pronomi tonici | 6
 #lehrplan Jgst. 8 · unbetonte indirekte und betonte Objektpronomen
@@ -675,7 +676,7 @@ Ragazzi, vengo con [voi]!
 ! con, per, di, a, senza + me, te, lui, lei, Lei, noi, voi, loro. || Nach Präpositionen: me, te, lui, lei, Lei, noi, voi, loro.
 
 %übung mittel | A me sì, a te no
-?ergaenzen | Completa con il pronome tonico, come nell’esempio: A me piace il rosso, a lui (no) … || Ergänze wie im Beispiel.
+?ergaenzen | Completa con il pronome tonico, come nell’esempio: A me piace il blu, a lei (anche) → anche a lei. || Ergänze wie im Beispiel.
 A me piace il rosso, a lui (no) … | a lui no | A me piace il rosso, a lui no.
 A Sara piacciono i gatti, a me (anche) … | anche a me | Anche a me.
 A noi piace la pasta, a voi (no?) … | a voi no | A voi no?
@@ -775,6 +776,8 @@ Ti posso aiutare? = Posso aiutarti?
 Mi devi ascoltare! = Devi ascoltarmi!
 Vi voglio invitare. = Voglio invitarvi.
 Ci puoi chiamare? = Puoi chiamarci?
++ Voglio comprarla.
++ Devo chiamarlo.
 
 %übung leicht | Prima o dopo?
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
@@ -850,7 +853,7 @@ Ciao Leo, sabato faccio una cena. Ti voglio invitare! La pizza la preparo io. Le
 Zeilen: 5
 ?ergaenzen | E adesso riscrivi con il pronome attaccato. || Und jetzt mit angehängtem Pronomen.
 Ti voglio invitare. → Voglio … | invitarti | Voglio invitarti.
-Le puoi portare? → Puoi … | portarle | Puoi portarle?
+Lo puoi comprare? → Puoi … | comprarlo | Puoi comprarlo?
 Li devo chiamare. → Devo … | chiamarli | Devo chiamarli.
 La voglio preparare. → Voglio … | prepararla | Voglio prepararla.
 
@@ -965,11 +968,11 @@ Buongiorno signora, come [stai=>sta]?
 ?frei | Scrivi un dialogo al mercato tra te e un venditore (forma di cortesia). Usa vorrei, mi dia, quanto costa, ho bisogno di. || Schreibe einen Dialog auf dem Markt.
 – Buongiorno, mi dica! – Buongiorno, vorrei un chilo di mele. – Ecco. Altro? – Mi dia anche due etti di formaggio. Ho bisogno di basilico per la cena. – Ecco il basilico. – Quanto costa tutto? – Otto euro.
 Zeilen: 6
-?ergaenzen | E adesso scrivi in forma di cortesia. || Und jetzt in der Höflichkeitsform.
-Gib mir zwei Äpfel! → … | Mi dia due mele | Mi dia due mele, per favore.
-Entschuldigung! (zu einem Herrn) → … | Scusi | Scusi!
-Können Sie mir helfen? → … | Può aiutarmi/Potrebbe aiutarmi/Mi può aiutare/Mi potrebbe aiutare | Può aiutarmi?
-Ich hätte gern ein Wasser. → … | Vorrei un’acqua/Vorrei una bottiglia d’acqua/Vorrei dell’acqua/Vorrei un bicchiere d’acqua | Vorrei un’acqua.
+?ergaenzen | E adesso trasforma in forma di cortesia (Lei). || Und jetzt in die Höflichkeitsform (Lei).
+Dammi due mele, per favore! → … | Mi dia due mele | Mi dia due mele, per favore!
+Scusa! (a un signore) → … | Scusi | Scusi!
+Senti, dov’è la cassa? → … | Senta | Senta, dov’è la cassa?
+Voglio un’acqua! (più gentile) → … | Vorrei | Vorrei un’acqua, per favore.
 
 @mehr posizione-pronomi
 %übung mittel | Dove va il pronome?

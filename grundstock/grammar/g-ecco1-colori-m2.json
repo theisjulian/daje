@@ -52,7 +52,7 @@
    "type": "table_fill",
    "columns": [
     "singolare",
-    "plurale"
+    "plurale (due …)"
    ],
    "rows": [
     [
@@ -60,7 +60,8 @@
      {
       "id": "c1",
       "acceptedAnswers": [
-       "due gonne bianche"
+       "due gonne bianche",
+       "gonne bianche"
       ]
      }
     ],
@@ -69,7 +70,8 @@
      {
       "id": "c2",
       "acceptedAnswers": [
-       "due maglioni grigi"
+       "due maglioni grigi",
+       "maglioni grigi"
       ]
      }
     ],
@@ -78,7 +80,8 @@
      {
       "id": "c3",
       "acceptedAnswers": [
-       "due magliette rosa"
+       "due magliette rosa",
+       "magliette rosa"
       ]
      }
     ],
@@ -87,7 +90,8 @@
      {
       "id": "c4",
       "acceptedAnswers": [
-       "due vestiti blu"
+       "due vestiti blu",
+       "vestiti blu"
       ]
      }
     ],
@@ -96,7 +100,8 @@
      {
       "id": "c5",
       "acceptedAnswers": [
-       "due scarpe verdi"
+       "due scarpe verdi",
+       "scarpe verdi"
       ]
      }
     ],
@@ -105,7 +110,8 @@
      {
       "id": "c6",
       "acceptedAnswers": [
-       "due cappelli neri"
+       "due cappelli neri",
+       "cappelli neri"
       ]
      }
     ],
@@ -114,16 +120,18 @@
      {
       "id": "c7",
       "acceptedAnswers": [
-       "due felpe arancioni"
+       "due felpe arancioni",
+       "felpe arancioni"
       ]
      }
     ],
     [
-     "un pantalone marrone",
+     "un cappotto marrone",
      {
       "id": "c8",
       "acceptedAnswers": [
-       "due pantaloni marroni"
+       "due cappotti marroni",
+       "cappotti marroni"
       ]
      }
     ]

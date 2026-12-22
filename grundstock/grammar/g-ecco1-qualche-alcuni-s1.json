@@ -50,7 +50,7 @@
    "prompt": "Correggi gli otto errori.",
    "promptHelp": "Korrigiere die acht Fehler.",
    "type": "error_correction",
-   "text": "Ho [[g1]] amici a Roma.\nResto [[g2]] giorno.\nHo [[g3]] amiche in Italia.\nCi sono [[g4]] nuvole.\nHo fatto [[g5]] foto.\nMando [[g6]] cartolina.\n[[g7]] ragazzi giocano.\nTra [[g8]] ora partiamo.",
+   "text": "Ho [[g1]] cugini a Roma.\nResto [[g2]] giorno.\nHo [[g3]] amiche in Italia.\nCi sono [[g4]] nuvole.\nHo fatto [[g5]] foto.\nMangio [[g6]] biscotto.\n[[g7]] ragazzi giocano.\nTra [[g8]] ora partiamo.",
    "errors": [
     {
      "id": "g1",
@@ -89,7 +89,7 @@
     },
     {
      "id": "g6",
-     "wrong": "alcune",
+     "wrong": "alcuni",
      "acceptedAnswers": [
       "qualche"
      ]

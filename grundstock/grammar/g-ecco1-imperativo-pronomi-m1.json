@@ -101,12 +101,11 @@
     },
     {
      "id": "s7",
-     "start": "Ti dico la verità? – Sì, …",
+     "start": "Ti scrivo domani? – Sì, …",
      "acceptedAnswers": [
-      "dimmela",
-      "dimmi la verità"
+      "scrivimi"
      ],
-     "modelAnswer": "Sì, dimmela!"
+     "modelAnswer": "Sì, scrivimi!"
     },
     {
      "id": "s8",

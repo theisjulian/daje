@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi le frasi al passato prossimo.",
-   "promptHelp": "Schreibe die Sätze ins passato prossimo.",
+   "prompt": "Scrivi le frasi al passato prossimo. Tra parentesi c’è la persona di cui si parla.",
+   "promptHelp": "Schreibe die Sätze ins passato prossimo. In Klammern steht, um wen es geht.",
    "type": "sentence_completion",
    "items": [
     {

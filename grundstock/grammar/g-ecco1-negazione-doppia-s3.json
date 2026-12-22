@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi 5 cose che non fai mai, che non fai più e che non vuoi fare per niente.",
-   "promptHelp": "Schreibe 5 Dinge, die du nie / nicht mehr machst.",
+   "prompt": "Scrivi 5 frasi su che cosa non fai mai o non fai più. Usa anche niente e nessuno.",
+   "promptHelp": "Schreibe 5 Sätze darüber, was du nie oder nicht mehr machst. Verwende auch niente und nessuno.",
    "type": "open_answer",
    "modelAnswer": "Non mangio mai il fegato. Non gioco più con le bambole. Non vado mai a letto prima delle nove. Non conosco nessuno in Cina. Non capisco niente di fisica.",
    "lines": 5
@@ -58,7 +58,7 @@
    "prompt": "Controlla: quale parola?",
    "promptHelp": "Prüfe: welches Wort?",
    "type": "gap_choice",
-   "text": "Non mangio [[g1]] il fegato.\nNon conosco [[g2]] in Cina.\nNon capisco [[g3]] di fisica.\nNon gioco [[g4]] con le bambole.",
+   "text": "Non guardo [[g1]] la TV la mattina.\nNon invito [[g2]] alla festa.\nNon ho capito [[g3]] della lezione.\nNon vado [[g4]] a danza, ora faccio judo.",
    "gaps": [
     {
      "id": "g1",

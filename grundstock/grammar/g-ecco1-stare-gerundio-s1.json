@@ -50,7 +50,7 @@
    "prompt": "Correggi gli otto errori.",
    "promptHelp": "Korrigiere die acht Fehler.",
    "type": "error_correction",
-   "text": "Io [[g1]] leggendo.\nMarco sta [[g2]] un fumetto.\nNoi [[g3]] mangiando.\nChe cosa stai [[g4]]?\nLe ragazze [[g5]] ballando.\nSto [[g6]] un messaggio.\nVoi state [[g7]]?\nMio padre sta [[g8]] un caffè.",
+   "text": "Io [[g1]] leggendo.\nMarco sta [[g2]] un fumetto.\nNoi [[g3]] mangiando.\nChe cosa stai [[g4]]?\nI bambini [[g5]] giocando.\nSto [[g6]] un messaggio.\nVoi state [[g7]]?\nMio padre sta [[g8]] un caffè.",
    "errors": [
     {
      "id": "g1",

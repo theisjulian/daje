@@ -58,31 +58,31 @@
    "prompt": "Controlla: quale forma?",
    "promptHelp": "Welche Form?",
    "type": "gap_choice",
-   "text": "Ieri (io, Lena) mi [[g1]].\nIl film mi [[g2]].\nIo (Lena) e Sara ci [[g3]].\nLe lezioni mi [[g4]].",
+   "text": "Ieri (io, Lena) mi [[g1]] un po’.\nLa gita mi [[g2]].\nIo (Lena) e Sara ci [[g3]].\nLe canzoni mi [[g4]].",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "sono svegliata",
-      "ho svegliata"
+      "sono riposata",
+      "ho riposata"
      ],
-     "answer": "sono svegliata"
+     "answer": "sono riposata"
     },
     {
      "id": "g2",
      "options": [
-      "è piaciuto",
-      "è piaciuta"
+      "è piaciuta",
+      "è piaciuto"
      ],
-     "answer": "è piaciuto"
+     "answer": "è piaciuta"
     },
     {
      "id": "g3",
      "options": [
-      "siamo incontrate",
-      "siamo incontrati"
+      "siamo salutate",
+      "siamo salutati"
      ],
-     "answer": "siamo incontrate"
+     "answer": "siamo salutate"
     },
     {
      "id": "g4",

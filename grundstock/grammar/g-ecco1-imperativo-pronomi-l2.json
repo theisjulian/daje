@@ -50,7 +50,7 @@
    "prompt": "Scegli la forma giusta.",
    "promptHelp": "Wähle die richtige Form.",
    "type": "gap_choice",
-   "text": "Hai il mio numero? [[g1]] stasera!\nLa pizza è buona: [[g2]]!\nDov’è Paolo? [[g3]] qui!\nChe cosa è successo? [[g4]] tutto!\nÈ tardi, [[g5]] subito!\nHo bisogno della penna: [[g6]], per favore.\nÈ il compleanno di Anna: [[g7]] un messaggio!\nRagazzi, i compiti: [[g8]] adesso!",
+   "text": "Hai il mio numero? [[g1]] stasera!\nLa pizza è buona: [[g2]]!\nDov’è Paolo? [[g3]] qui!\nChe cosa è successo? [[g4]] tutto!\nÈ tardi, [[g5]] subito!\nNon ho una penna: [[g6]] la tua, per favore.\nÈ il compleanno di Anna: [[g7]] un messaggio!\nRagazzi, i compiti: [[g8]] adesso!",
    "gaps": [
     {
      "id": "g1",
@@ -100,11 +100,11 @@
     {
      "id": "g6",
      "options": [
-      "dammela",
-      "dami la",
-      "da me la"
+      "dammi",
+      "dami",
+      "da mi"
      ],
-     "answer": "dammela"
+     "answer": "dammi"
     },
     {
      "id": "g7",

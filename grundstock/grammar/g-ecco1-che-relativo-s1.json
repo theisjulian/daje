@@ -55,13 +55,13 @@
   },
   {
    "id": "q2",
-   "prompt": "E adesso completa le frasi con che.",
-   "promptHelp": "Und jetzt ergänze die Sätze mit che.",
+   "prompt": "E adesso completa le frasi con che e il verbo al presente.",
+   "promptHelp": "Und jetzt ergänze die Sätze mit che und dem Verb im Präsens.",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "Ho un’amica … (abita a Roma)",
+     "start": "Ho un’amica … (abitare a Roma)",
      "acceptedAnswers": [
       "che abita a Roma"
      ],
@@ -69,7 +69,7 @@
     },
     {
      "id": "s2",
-     "start": "Mio padre è una persona … (lavora molto)",
+     "start": "Mio padre è una persona … (lavorare molto)",
      "acceptedAnswers": [
       "che lavora molto"
      ],
@@ -77,7 +77,7 @@
     },
     {
      "id": "s3",
-     "start": "Ho due fratelli … (giocano a calcio)",
+     "start": "Ho due fratelli … (giocare a calcio)",
      "acceptedAnswers": [
       "che giocano a calcio"
      ],
@@ -85,7 +85,7 @@
     },
     {
      "id": "s4",
-     "start": "Ecco la torta … (fa mia nonna)",
+     "start": "Ecco la torta … (fare mia nonna)",
      "acceptedAnswers": [
       "che fa mia nonna"
      ],

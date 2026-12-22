@@ -58,39 +58,39 @@
    "prompt": "Controlla: quale forma?",
    "promptHelp": "Welche Form?",
    "type": "gap_choice",
-   "text": "L’acqua è [[g1]].\nI paesi sono [[g2]].\nIn estate fa [[g3]].\nLe spiagge sono [[g4]].",
+   "text": "La piazza è [[g1]].\nI musei sono [[g2]].\nLe strade sono [[g3]].\nIl ponte è [[g4]].",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "pulitissima",
-      "pulitissimo"
+      "grandissima",
+      "grandissimo"
      ],
-     "answer": "pulitissima"
+     "answer": "grandissima"
     },
     {
      "id": "g2",
      "options": [
-      "bellissimi",
-      "bellissime"
+      "interessantissimi",
+      "interessantissime"
      ],
-     "answer": "bellissimi"
+     "answer": "interessantissimi"
     },
     {
      "id": "g3",
      "options": [
-      "caldissimo",
-      "caldissima"
+      "strettissime",
+      "strettissimi"
      ],
-     "answer": "caldissimo"
+     "answer": "strettissime"
     },
     {
      "id": "g4",
      "options": [
-      "lunghissime",
-      "lungissime"
+      "lunghissimo",
+      "lungissimo"
      ],
-     "answer": "lunghissime"
+     "answer": "lunghissimo"
     }
    ]
   }

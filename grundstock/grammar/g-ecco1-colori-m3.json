@@ -47,92 +47,75 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Descrivi i vestiti con il colore giusto.",
-   "promptHelp": "Beschreibe die Kleidung mit der richtigen Farbe.",
+   "prompt": "Descrivi i vestiti: scrivi il nome e il colore nella forma giusta.",
+   "promptHelp": "Beschreibe die Kleidung: Nomen und Farbe in der richtigen Form.",
    "explanation": "Il colore va dopo il nome e cambia (tranne blu, rosa, viola).",
    "explanationHelp": "Farbe nach dem Nomen und angepasst (außer blu, rosa, viola).",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "Luca porta … (Hose, blau)",
+     "start": "Luca porta … (i pantaloni / blu)",
      "acceptedAnswers": [
-      "i pantaloni blu",
-      "pantaloni blu",
-      "dei pantaloni blu",
-      "un paio di pantaloni blu"
+      "pantaloni blu"
      ],
      "modelAnswer": "Luca porta i pantaloni blu."
     },
     {
      "id": "s2",
-     "start": "Sara porta … (Rock, rot)",
+     "start": "Sara porta … (una gonna / rosso)",
      "acceptedAnswers": [
-      "una gonna rossa",
-      "la gonna rossa"
+      "gonna rossa"
      ],
      "modelAnswer": "Sara porta una gonna rossa."
     },
     {
      "id": "s3",
-     "start": "Paolo porta … (Schuhe, schwarz)",
+     "start": "Paolo porta … (le scarpe / nero)",
      "acceptedAnswers": [
-      "le scarpe nere",
       "scarpe nere"
      ],
      "modelAnswer": "Paolo porta le scarpe nere."
     },
     {
      "id": "s4",
-     "start": "Anna porta … (Pullover, grau)",
+     "start": "Anna porta … (un maglione / grigio)",
      "acceptedAnswers": [
-      "un maglione grigio",
-      "il maglione grigio",
-      "un pullover grigio"
+      "maglione grigio"
      ],
      "modelAnswer": "Anna porta un maglione grigio."
     },
     {
      "id": "s5",
-     "start": "Marco porta … (Mütze, grün)",
+     "start": "Marco porta … (un cappello / verde)",
      "acceptedAnswers": [
-      "un cappello verde",
-      "il cappello verde",
-      "un berretto verde",
-      "il berretto verde"
+      "cappello verde"
      ],
      "modelAnswer": "Marco porta un cappello verde."
     },
     {
      "id": "s6",
-     "start": "Giulia porta … (Socken, rosa)",
+     "start": "Giulia porta … (le calze / rosa)",
      "acceptedAnswers": [
-      "le calze rosa",
-      "calze rosa",
-      "calzini rosa"
+      "calze rosa"
      ],
      "modelAnswer": "Giulia porta le calze rosa."
     },
     {
      "id": "s7",
-     "start": "La prof porta … (Jacke, weiß)",
+     "start": "La prof porta … (una giacca / bianco)",
      "acceptedAnswers": [
-      "una giacca bianca",
-      "la giacca bianca"
+      "giacca bianca"
      ],
      "modelAnswer": "La prof porta una giacca bianca."
     },
     {
      "id": "s8",
-     "start": "Il nonno porta … (Hemden, hellblau)",
+     "start": "Il nonno porta … (le camicie / azzurro)",
      "acceptedAnswers": [
-      "camicie azzurre",
-      "le camicie azzurre",
-      "delle camicie azzurre",
-      "camicie celesti",
-      "le camicie celesti"
+      "camicie azzurre"
      ],
-     "modelAnswer": "Il nonno porta camicie azzurre."
+     "modelAnswer": "Il nonno porta le camicie azzurre."
     }
    ]
   }

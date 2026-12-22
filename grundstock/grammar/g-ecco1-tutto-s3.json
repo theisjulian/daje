@@ -58,7 +58,7 @@
    "prompt": "Controlla: quale forma?",
    "promptHelp": "Prüfe: welche Form?",
    "type": "gap_choice",
-   "text": "[[g1]] i giorni sono belli.\nDormo [[g2]] la mattina.\n[[g3]] le sere esco.\n[[g4]] la famiglia viene.",
+   "text": "[[g1]] gli anni andiamo in Sicilia.\nNuoto [[g2]] il pomeriggio.\n[[g3]] le settimane vado in piscina.\nGioco a tennis [[g4]] l’estate.",
    "gaps": [
     {
      "id": "g1",
@@ -71,10 +71,10 @@
     {
      "id": "g2",
      "options": [
-      "tutta",
-      "tutto"
+      "tutto",
+      "tutta"
      ],
-     "answer": "tutta"
+     "answer": "tutto"
     },
     {
      "id": "g3",
@@ -87,10 +87,10 @@
     {
      "id": "g4",
      "options": [
-      "Tutta",
-      "Tutto"
+      "tutta",
+      "tutto"
      ],
-     "answer": "Tutta"
+     "answer": "tutta"
     }
    ]
   }

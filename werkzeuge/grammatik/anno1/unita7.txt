@@ -74,12 +74,12 @@ La sera Luca (vestirsi) [si veste] elegante per la festa.
 ?ergaenzen | Rispondi con il verbo riflessivo. || Antworte mit dem reflexiven Verb.
 A che ora ti svegli? (alle sette) – … | Mi sveglio alle sette | Mi sveglio alle sette.
 Come si chiama tua sorella? (Anna) – … | Si chiama Anna | Si chiama Anna.
-Vi divertite al mare? (sì) – … | Sì, ci divertiamo | Sì, ci divertiamo.
+Vi divertite al mare? (sì) – … | ci divertiamo | Sì, ci divertiamo.
 A che ora si alzano i tuoi? (alle sei) – … | Si alzano alle sei | Si alzano alle sei.
-Ti annoi a scuola? (no) – … | No, non mi annoio | No, non mi annoio.
+Ti annoi a scuola? (no) – … | non mi annoio | No, non mi annoio.
 Quando vi riposate? (il pomeriggio) – … | Ci riposiamo il pomeriggio/Ci riposiamo nel pomeriggio/Ci riposiamo di pomeriggio/Il pomeriggio ci riposiamo/Nel pomeriggio ci riposiamo | Ci riposiamo il pomeriggio.
 Come ti senti? (bene) – … | Mi sento bene | Mi sento bene.
-Ti metti il cappello? (sì) – … | Sì, mi metto il cappello | Sì, mi metto il cappello.
+Ti metti il cappello? (sì) – … | mi metto il cappello/me lo metto | Sì, mi metto il cappello.
 
 %übung mittel | La tabella
 ?tabelle | Completa le forme. || Ergänze die Formen.
@@ -202,7 +202,7 @@ lo zaino | [tutto lo zaino]
 le cugine | [tutte le cugine]
 
 %übung mittel | Sempre o tutto il tempo?
-?ergaenzen | Riscrivi con tutto: «ogni giorno» → «tutti i giorni». || Schreibe mit tutto um.
+?ergaenzen | Riscrivi con tutto: «ogni estate» → «tutte le estati». || Schreibe mit tutto um.
 ogni giorno | tutti i giorni | tutti i giorni
 ogni sera | tutte le sere | tutte le sere
 ogni mattina | tutte le mattine | tutte le mattine
@@ -216,7 +216,7 @@ ogni anno | tutti gli anni | tutti gli anni
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
 [Tutto=>Tutti] i ragazzi sono in spiaggia.
-[Tutti=>Tutte] le sere usciamo.
+[Tutti=>Tutte] le domeniche andiamo al mare.
 Ho mangiato [tutto=>tutta] la pizza.
 [Tutta=>Tutto] il giorno piove.
 Viene [tutte=>tutta] la classe.
@@ -240,10 +240,10 @@ Dormiamo [tutta la] mattina dopo!
 Tutti i giorni vado al mare. Dormo tutta la mattina. Tutte le sere mangio un gelato. Tutta la famiglia è contenta.
 Zeilen: 4
 ?auswahl | Controlla: quale forma? || Prüfe: welche Form?
-{Tutti*|Tutte} i giorni sono belli.
-Dormo {tutta*|tutto} la mattina.
-{Tutte*|Tutti} le sere esco.
-{Tutta*|Tutto} la famiglia viene.
+{Tutti*|Tutte} gli anni andiamo in Sicilia.
+Nuoto {tutto*|tutta} il pomeriggio.
+{Tutte*|Tutti} le settimane vado in piscina.
+Gioco a tennis {tutta*|tutto} l’estate.
 
 @thema qualche-alcuni | 7 · Estate in Italia | Parte B | Qualche e alcuni / alcune | 3
 #lehrplan Jgst. 8 · Indefinitbegleiter qualche, alcuni / alcune
@@ -330,12 +330,12 @@ Attraversate [alcune] strade e poi girate a destra.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
-Ho [qualche=>alcuni] amici a Roma.
+Ho [qualche=>alcuni] cugini a Roma.
 Resto [alcuni=>qualche] giorno.
 Ho [alcuni=>alcune] amiche in Italia.
 Ci sono [qualche=>alcune] nuvole.
 Ho fatto [qualche=>alcune] foto.
-Mando [alcune=>qualche] cartolina.
+Mangio [alcuni=>qualche] biscotto.
 [Alcune=>Alcuni] ragazzi giocano.
 Tra [alcuni=>qualche] ora partiamo.
 
@@ -354,8 +354,8 @@ E poi (fare, loro) [hanno fatto] [alcune] foto molto belle.
 Sono stato al mare per qualche giorno. Ho conosciuto alcuni ragazzi simpatici. Abbiamo fatto alcune gite. Qualche volta siamo andati in pizzeria.
 Zeilen: 5
 ?ergaenzen | E adesso riscrivi con qualche. || Und jetzt schreibe mit qualche um.
-alcuni giorni | qualche giorno | qualche giorno
-alcune volte | qualche volta | qualche volta
+alcuni musei | qualche museo | qualche museo
+alcune sere | qualche sera | qualche sera
 alcuni amici | qualche amico | qualche amico
 alcune gite | qualche gita | qualche gita
 

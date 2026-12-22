@@ -91,6 +91,10 @@
      "left": "Ci puoi chiamare?",
      "right": "Puoi chiamarci?"
     }
+   ],
+   "distractors": [
+    "Voglio comprarla.",
+    "Devo chiamarlo."
    ]
   }
  ]

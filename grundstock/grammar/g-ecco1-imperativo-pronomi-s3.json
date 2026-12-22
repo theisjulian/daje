@@ -58,39 +58,39 @@
    "prompt": "Controlla: quale forma?",
    "promptHelp": "Welche Form?",
    "type": "gap_choice",
-   "text": "La mensa? [[g1]]!\nI compiti? [[g2]] subito!\nSe hai problemi, [[g3]]!\nIl libro? Non [[g4]]!",
+   "text": "La biblioteca? [[g1]] presto!\nI quaderni? [[g2]] ogni giorno!\nLa prof di inglese? [[g3]] sempre!\nIl cellulare? Non [[g4]] in classe!",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "Provala",
-      "La prova"
+      "Visitala",
+      "La visita"
      ],
-     "answer": "Provala"
+     "answer": "Visitala"
     },
     {
      "id": "g2",
      "options": [
-      "Falli",
-      "Fali"
+      "Portali",
+      "Porta li"
      ],
-     "answer": "Falli"
+     "answer": "Portali"
     },
     {
      "id": "g3",
      "options": [
-      "chiamami",
-      "mi chiama"
+      "Salutala",
+      "Saluta la"
      ],
-     "answer": "chiamami"
+     "answer": "Salutala"
     },
     {
      "id": "g4",
      "options": [
-      "dimenticarlo",
-      "dimenticalo"
+      "usarlo",
+      "usalo"
      ],
-     "answer": "dimenticarlo"
+     "answer": "usarlo"
     }
    ]
   }

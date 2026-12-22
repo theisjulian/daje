@@ -65,13 +65,13 @@ fare → {facendo*|fando|fatto}
 %übung mittel | Adesso!
 ?ergaenzen | Che cosa stanno facendo adesso? Scrivi con stare + gerundio. || Was machen sie gerade?
 (io / scrivere una mail) | Sto scrivendo una mail | Sto scrivendo una mail.
-(Marco / dormire) | Marco sta dormendo | Marco sta dormendo.
+(Marco / dormire) | sta dormendo | Marco sta dormendo.
 (noi / mangiare la pizza) | Stiamo mangiando la pizza | Stiamo mangiando la pizza.
 (tu / studiare?) | Stai studiando | Stai studiando?
-(le ragazze / fare shopping) | Le ragazze stanno facendo shopping | Le ragazze stanno facendo shopping.
+(le ragazze / fare shopping) | stanno facendo shopping | Le ragazze stanno facendo shopping.
 (voi / bere un caffè?) | State bevendo un caffè | State bevendo un caffè?
-(la prof / spiegare la regola) | La prof sta spiegando la regola | La prof sta spiegando la regola.
-(i ragazzi / correre al parco) | I ragazzi stanno correndo al parco | I ragazzi stanno correndo al parco.
+(la prof / spiegare la regola) | sta spiegando la regola | La prof sta spiegando la regola.
+(i ragazzi / correre al parco) | stanno correndo al parco | I ragazzi stanno correndo al parco.
 
 %übung mittel | Presente o stare + gerundio?
 ?auswahl | Abitudine (presente) o proprio adesso (stare + gerundio)? || Gewohnheit oder gerade jetzt?
@@ -91,7 +91,7 @@ Io [sono=>sto] leggendo.
 Marco sta [leggiando=>leggendo] un fumetto.
 Noi [stanno=>stiamo] mangiando.
 Che cosa stai [fando=>facendo]?
-Le ragazze [sta=>stanno] ballando.
+I bambini [sta=>stanno] giocando.
 Sto [scrivando=>scrivendo] un messaggio.
 Voi state [dormando=>dormendo]?
 Mio padre sta [beviendo=>bevendo] un caffè.
@@ -107,8 +107,8 @@ E voi? Che cosa (fare) [state facendo] a casa?
 Papà (lavorare) [sta lavorando], vero?
 Ti chiamo stasera, adesso (partire, noi) [stiamo partendo] per Siena!
 
-%übung schwer | Che cosa stanno facendo?
-?frei | Guarda fuori dalla finestra o pensa alla tua famiglia: che cosa stanno facendo adesso? Scrivi 5 frasi con stare + gerundio. || Was macht deine Familie gerade, was machen die Leute draußen? Schreibe 5 Sätze.
+%übung schwer | Proprio adesso
+?frei | Guarda fuori dalla finestra o pensa alla tua famiglia: che cosa succede proprio adesso? Scrivi 5 frasi con stare + gerundio. || Was macht deine Familie gerade, was machen die Leute draußen? Schreibe 5 Sätze.
 Mia madre sta lavorando. Mio fratello sta giocando ai videogiochi. Il cane sta dormendo. Due bambini stanno correndo nel parco. Io sto scrivendo questo testo.
 Zeilen: 5
 ?ergaenzen | E adesso scrivi il gerundio. || Und jetzt das Gerundium.
@@ -243,14 +243,14 @@ Il negozio è chiuso: [non] vende [più] niente.
 Ma io [non] voglio andare via: è casa mia!»
 
 %übung schwer | Mai, mai, mai!
-?frei | Scrivi 5 cose che non fai mai, che non fai più e che non vuoi fare per niente. || Schreibe 5 Dinge, die du nie / nicht mehr machst.
+?frei | Scrivi 5 frasi su che cosa non fai mai o non fai più. Usa anche niente e nessuno. || Schreibe 5 Sätze darüber, was du nie oder nicht mehr machst. Verwende auch niente und nessuno.
 Non mangio mai il fegato. Non gioco più con le bambole. Non vado mai a letto prima delle nove. Non conosco nessuno in Cina. Non capisco niente di fisica.
 Zeilen: 5
 ?auswahl | Controlla: quale parola? || Prüfe: welches Wort?
-Non mangio {mai*|nessuno} il fegato.
-Non conosco {nessuno*|niente} in Cina.
-Non capisco {niente*|nessuno} di fisica.
-Non gioco {più*|niente} con le bambole.
+Non guardo {mai*|nessuno} la TV la mattina.
+Non invito {nessuno*|niente} alla festa.
+Non ho capito {niente*|nessuno} della lezione.
+Non vado {più*|niente} a danza, ora faccio judo.
 
 @thema condizionale-vorrei | Extra 1 · In giro per l’Italia | Grammatica | Vorrei, potrei, dovrei: chiedere con gentilezza | 3
 #lehrplan Jgst. 8 · Höflichkeitsformen (vorrei, potrebbe …)
@@ -377,10 +377,10 @@ Io [potrebbe=>potrei] avere il conto?
 Gentile signora, vorrei fare un corso di italiano a luglio. Potrebbe mandarmi il programma? Vorrei anche sapere il prezzo. Potrei abitare in famiglia? Grazie mille, cordiali saluti.
 Zeilen: 6
 ?auswahl | Quale forma? || Welche Form?
-{Vorrei*|Vorrebbe} fare un corso. (io)
-{Potrebbe*|Potresti} mandarmi il programma? (Lei)
-{Potrei*|Potrebbe} abitare in famiglia? (io)
-{Vorremmo*|Vorrebbero} venire in due. (noi)
+{Vorrei*|Vorrebbe} prenotare una camera. (io)
+{Potrebbe*|Potresti} dirmi il prezzo? (Lei)
+{Potrei*|Potrebbe} pagare con la carta? (io)
+{Vorremmo*|Vorrebbero} arrivare il 3 luglio. (noi)
 
 @thema imperativo-pronomi | Extra 1 · In giro per l’Italia | Grammatica | L’imperativo con i pronomi: dimmi, fallo! | 4
 #lehrplan Jgst. 8 · Imperativ (tu, voi) mit Objektpronomen
@@ -413,7 +413,7 @@ La pizza è buona: {mangiala*|la mangia|mangia la}!
 Dov’è Paolo? {Aspettalo*|Lo aspetta|Aspetta lo} qui!
 Che cosa è successo? {Dimmi*|Dimi|Di mi} tutto!
 È tardi, {fallo*|falo|fa lo} subito!
-Ho bisogno della penna: {dammela*|dami la|da me la}, per favore.
+Non ho una penna: {dammi*|dami|da mi} la tua, per favore.
 È il compleanno di Anna: {scrivile*|le scrivi|scrivi le} un messaggio!
 Ragazzi, i compiti: {fateli*|li fate|fate li} adesso!
 
@@ -437,7 +437,7 @@ Apro le finestre? – Sì, … | aprile | Sì, aprile!
 Invito i miei amici? – Sì, … | invitali | Sì, invitali!
 Ti aspetto? – Sì, … | aspettami | Sì, aspettami!
 Faccio i compiti adesso? – Sì, … | falli | Sì, falli adesso!
-Ti dico la verità? – Sì, … | dimmela/dimmi la verità | Sì, dimmela!
+Ti scrivo domani? – Sì, … | scrivimi | Sì, scrivimi!
 Scrivo a Marco? – Sì, … | scrivigli | Sì, scrivigli!
 
 %übung mittel | No, non farlo!
@@ -471,7 +471,7 @@ E quando la torta è pronta, (dare, mi) [dammi] un pezzo!
 La torta? [La mangia=>Mangiala], Marco!
 [Dami=>Dammi] il libro, per favore!
 Ragazzi, i compiti? [Li fate=>Fateli] adesso!
-Non [mangiarlola=>mangiarla/la mangiare], la torta è per la festa!
+Non [mangiala=>mangiarla/la mangiare], la torta è per la festa!
 [Vaci=>Vacci] in bici, è vicino!
 
 %übung schwer | Consigli a un amico
@@ -490,10 +490,10 @@ E non (dimenticare, mi) [dimenticarmi/mi dimenticare]: (mandare, mi) [mandami] u
 La mensa? Provala, è buona! Il prof di matematica? Ascoltalo bene. I compiti? Falli subito. Se hai problemi, chiamami! Il libro di storia? Non dimenticarlo!
 Zeilen: 5
 ?auswahl | Controlla: quale forma? || Welche Form?
-La mensa? {Provala*|La prova}!
-I compiti? {Falli*|Fali} subito!
-Se hai problemi, {chiamami*|mi chiama}!
-Il libro? Non {dimenticarlo*|dimenticalo}!
+La biblioteca? {Visitala*|La visita} presto!
+I quaderni? {Portali*|Porta li} ogni giorno!
+La prof di inglese? {Salutala*|Saluta la} sempre!
+Il cellulare? Non {usarlo*|usalo} in classe!
 
 @thema domande | Extra 1 · In giro per l’Italia | Grammatica | Le domande: chi, che cosa, dove, quando … | 5
 #lehrplan Jgst. 7/8 · Fragewörter, Fragesätze
@@ -603,6 +603,11 @@ Vado a casa perché sono stanca. | Perché vai a casa | Perché vai a casa?
 ?frei | Scrivi 8 domande per intervistare un cantante o una sportiva italiana. Usa parole interrogative diverse. || 8 Fragen an einen Star mit verschiedenen Fragewörtern.
 Come stai? Di dove sei? Quanti anni hai? Dove abiti adesso? Quando hai cominciato a cantare? Perché ami la musica? Qual è la tua canzone preferita? Che cosa fai nel tempo libero?
 Zeilen: 8
+?auswahl | Controlla: quale parola interrogativa? || Prüfe: welches Fragewort?
+{Con chi*|Chi|Che cosa} vai in tour? – Con la mia band.
+{Quante*|Quanti|Quanto} canzoni hai scritto? – Più di cento.
+{Quali*|Quale|Qual} sono i tuoi cantanti preferiti? – Mina e Lucio Dalla.
+{Perché*|Quando|Come} canti in italiano? – Perché è la mia lingua.
 
 @thema superlativo-issimo | Extra 1 · In giro per l’Italia | Grammatica | Bellissimo! – L’aggettivo con -issimo | 6
 #lehrplan Jgst. 8 · absoluter Superlativ (-issimo), Steigerung mit molto
@@ -712,10 +717,10 @@ Voto: 9! Ci torniamo (presto) [prestissimo].
 Il mio posto preferito è il lago di Garda. L’acqua è pulitissima e azzurrissima. I paesi sono bellissimi e il gelato è buonissimo. In estate fa caldissimo, ma la sera è freschissima.
 Zeilen: 6
 ?auswahl | Controlla: quale forma? || Welche Form?
-L’acqua è {pulitissima*|pulitissimo}.
-I paesi sono {bellissimi*|bellissime}.
-In estate fa {caldissimo*|caldissima}.
-Le spiagge sono {lunghissime*|lungissime}.
+La piazza è {grandissima*|grandissimo}.
+I musei sono {interessantissimi*|interessantissime}.
+Le strade sono {strettissime*|strettissimi}.
+Il ponte è {lunghissimo*|lungissimo}.
 
 @thema passato-riflessivo | Extra 1 · In giro per l’Italia | Grammatica | Mi sono alzato: il passato prossimo dei verbi riflessivi | 7
 #lehrplan Jgst. 8 · passato prossimo (reflexive Verben, piacere)
@@ -777,7 +782,7 @@ Dopo la lezione Chiara e Ada (incontrarsi) [si sono incontrate] in piazza.
 La sera Chiara (addormentarsi) [si è addormentata] presto.
 
 %übung mittel | E tu?
-?ergaenzen | Scrivi le frasi al passato prossimo. || Schreibe die Sätze ins passato prossimo.
+?ergaenzen | Scrivi le frasi al passato prossimo. Tra parentesi c’è la persona di cui si parla. || Schreibe die Sätze ins passato prossimo. In Klammern steht, um wen es geht.
 Mi alzo alle sette. (Marco) | Mi sono alzato alle sette | Mi sono alzato alle sette.
 Ti diverti alla festa? (Lisa) | Ti sei divertita alla festa | Ti sei divertita alla festa?
 Si veste in fretta. (Paolo) | Si è vestito in fretta | Si è vestito in fretta.
@@ -826,10 +831,10 @@ Tutti (divertirsi) [si sono divertiti] tantissimo!
 Ieri mi sono svegliata alle sette. Mi sono lavata e mi sono vestita. A scuola mi sono annoiata un po’. Il pomeriggio mi sono incontrata con Sara. Il film di sera mi è piaciuto molto. Mi sono addormentata alle dieci.
 Zeilen: 6
 ?auswahl | Controlla: quale forma? || Welche Form?
-Ieri (io, Lena) mi {sono svegliata*|ho svegliata}.
-Il film mi {è piaciuto*|è piaciuta}.
-Io (Lena) e Sara ci {siamo incontrate*|siamo incontrati}.
-Le lezioni mi {sono piaciute*|sono piaciuti}.
+Ieri (io, Lena) mi {sono riposata*|ho riposata} un po’.
+La gita mi {è piaciuta*|è piaciuto}.
+Io (Lena) e Sara ci {siamo salutate*|siamo salutati}.
+Le canzoni mi {sono piaciute*|sono piaciuti}.
 
 @thema qualcuno-qualcosa | Extra 1 · In giro per l’Italia | Grammatica | Qualcuno, qualcosa, ognuno, ogni | 8
 #lehrplan Jgst. 8 · Indefinitpronomen
@@ -891,7 +896,7 @@ Hai qualcosa {da*|di} mangiare?
 
 %übung mittel | Alla festa di Matteo
 ?luecke wortkasten | Completa con qualcuno, qualcosa, ognuno o ogni. || Ergänze.
-Sabato c’è la festa di Matteo. [Ognuno] porta [qualcosa] da mangiare.
+Sabato c’è la festa di Matteo. [Ognuno/Qualcuno] porta [qualcosa] da mangiare.
 Io porto una torta: la faccio [ogni] anno.
 Matteo chiede: «C’è [qualcuno] che porta la musica?»
 Lia dice: «Io! Ho [qualcosa] di nuovo da ascoltare.»
@@ -914,8 +919,8 @@ Hai fatto qualcosa di bello? – No, … | non ho fatto niente di bello | No, no
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
 [Qualcosa=>Qualcuno] ha telefonato: era la nonna.
-Vuoi qualcosa [di=>da] bere?
-Ho visto qualcosa [da=>di] strano.
+Stasera ho qualcosa [di=>da] fare.
+Ho sentito qualcosa [da=>di] interessante.
 [Ognuno=>Ogni] giorno vado a scuola.
 [Ogni=>Ognuno] porta un panino.
 Vado al cinema ogni [settimane=>settimana].
@@ -938,10 +943,10 @@ E da allora disegna sulla lavagna [ogni] lunedì.
 Il mio weekend ideale: sabato mattina faccio qualcosa di sportivo. Poi incontro qualcuno al parco. La sera ogni amico porta qualcosa da mangiare e ognuno racconta una storia.
 Zeilen: 5
 ?auswahl | Controlla. || Prüfe.
-Faccio qualcosa {di*|da} sportivo.
-Porto qualcosa {da*|di} mangiare.
-{Ognuno*|Ogni} racconta una storia.
-{Ogni*|Ognuno} sabato vado al parco.
+Cerco qualcosa {di*|da} divertente.
+Porto qualcosa {da*|di} bere.
+{Ognuno*|Ogni} sceglie un film.
+{Ogni*|Ognuno} domenica dormo fino a tardi.
 
 @mehr negazione-doppia
 %übung mittel | Costruisci la frase
@@ -982,10 +987,11 @@ Per favore,
 dimmi
 la
 verità!
-?ordnen | Metti le parole in ordine: „Die Fotos? Schickt sie mir heute Abend!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine: „Die Fotos? Schickt sie heute Abend an Sara!“ || Bringe die Wörter in die richtige Reihenfolge.
 Le foto?
-Mandatemele
-stasera!
+Mandatele
+stasera
+a Sara!
 
 @mehr domande
 %übung mittel | Fai la domanda

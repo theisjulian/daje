@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-ecco1-imperativo-noi-m3",
- "title": "Dal presente alla proposta",
+ "title": "Dall’infinito alla proposta",
  "language": "it",
  "level": "A1",
- "description": "L’imperativo della prima persona plurale · Dal presente alla proposta · livello medio.",
+ "description": "L’imperativo della prima persona plurale · Dall’infinito alla proposta · livello medio.",
  "topics": [
   "L’imperativo della prima persona plurale",
   "Grammatik"
@@ -47,75 +47,75 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Trasforma la domanda in una proposta.",
-   "promptHelp": "Mache aus der Frage einen Vorschlag.",
-   "explanation": "La forma è uguale al presente; cambia solo l’intonazione (!).",
-   "explanationHelp": "Die Form ist gleich wie im Präsens; nur die Satzmelodie ändert sich.",
+   "prompt": "Rispondi con una proposta (prima persona plurale).",
+   "promptHelp": "Antworte mit einem Vorschlag (1. Person Plural).",
+   "explanation": "La forma è uguale al presente: andare → andiamo, uscire → usciamo; cercare → cerchiamo, giocare → giochiamo (con la h).",
+   "explanationHelp": "Die Form ist wie im Präsens; bei -care/-gare kommt ein h dazu (cerchiamo, giochiamo).",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "Andiamo al cinema? → …",
+     "start": "Che ne dici di andare al cinema? – Sì, dai, …",
      "acceptedAnswers": [
-      "Andiamo al cinema"
+      "andiamo al cinema"
      ],
-     "modelAnswer": "Andiamo al cinema!"
+     "modelAnswer": "Sì, dai, andiamo al cinema!"
     },
     {
      "id": "s2",
-     "start": "Mangiamo insieme? → …",
+     "start": "Che ne dici di mangiare insieme? – Sì, dai, …",
      "acceptedAnswers": [
-      "Mangiamo insieme"
+      "mangiamo insieme"
      ],
-     "modelAnswer": "Mangiamo insieme!"
+     "modelAnswer": "Sì, dai, mangiamo insieme!"
     },
     {
      "id": "s3",
-     "start": "Facciamo i compiti? → …",
+     "start": "Che ne dici di fare i compiti insieme? – Sì, dai, …",
      "acceptedAnswers": [
-      "Facciamo i compiti"
+      "facciamo i compiti"
      ],
-     "modelAnswer": "Facciamo i compiti!"
+     "modelAnswer": "Sì, dai, facciamo i compiti insieme!"
     },
     {
      "id": "s4",
-     "start": "Prendiamo il tram? → …",
+     "start": "Che ne dici di prendere il tram? – Sì, dai, …",
      "acceptedAnswers": [
-      "Prendiamo il tram"
+      "prendiamo il tram"
      ],
-     "modelAnswer": "Prendiamo il tram!"
+     "modelAnswer": "Sì, dai, prendiamo il tram!"
     },
     {
      "id": "s5",
-     "start": "Chiamiamo Leo? → …",
+     "start": "Che ne dici di chiamare Leo? – Sì, dai, …",
      "acceptedAnswers": [
-      "Chiamiamo Leo"
+      "chiamiamo Leo"
      ],
-     "modelAnswer": "Chiamiamo Leo!"
+     "modelAnswer": "Sì, dai, chiamiamo Leo!"
     },
     {
      "id": "s6",
-     "start": "Usciamo stasera? → …",
+     "start": "Che ne dici di uscire stasera? – Sì, dai, …",
      "acceptedAnswers": [
-      "Usciamo stasera"
+      "usciamo stasera"
      ],
-     "modelAnswer": "Usciamo stasera!"
+     "modelAnswer": "Sì, dai, usciamo stasera!"
     },
     {
      "id": "s7",
-     "start": "Non aspettiamo più? → …",
+     "start": "Che ne dici di cercare un bar? – Sì, dai, …",
      "acceptedAnswers": [
-      "Non aspettiamo più"
+      "cerchiamo un bar"
      ],
-     "modelAnswer": "Non aspettiamo più!"
+     "modelAnswer": "Sì, dai, cerchiamo un bar!"
     },
     {
      "id": "s8",
-     "start": "Giochiamo a pallavolo? → …",
+     "start": "Che ne dici di giocare a pallavolo? – Sì, dai, …",
      "acceptedAnswers": [
-      "Giochiamo a pallavolo"
+      "giochiamo a pallavolo"
      ],
-     "modelAnswer": "Giochiamo a pallavolo!"
+     "modelAnswer": "Sì, dai, giochiamo a pallavolo!"
     }
    ]
   }
