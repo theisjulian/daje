@@ -71,6 +71,7 @@ function hwShow(code) {
   if (!a) return toast('Dieser Link ist unvollständig.');
   hwCurrent = a;
   klCur = null;
+  klRememberCtx();
   nav('aufgabe');
 }
 /* Kompatibilität: Knöpfe „Zur Hausaufgabe“ gibt es nicht mehr; gesammelt wird in der Unterrichtsmappe. */
@@ -127,6 +128,7 @@ async function klOpen(code) {
   klStorePackages(lesson.packages);
   klCur = { code, title: lesson.title, items: lesson.items || [], language: lesson.language, ...(mine || {}) };
   hwCurrent = null;
+  klRememberCtx();
   view = 'klasse';
   klPage();
 }
@@ -777,6 +779,25 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   klJoin();
 });
+/* Zusammenhang dieses Tabs (Klassensitzung oder Link ohne Konto) für ein Neuladen mitten in einer Übung merken:
+   Die Adresse zeigt dann nur ?hoeren=…, und Lernende ohne Konto landeten sonst auf der Willkommensseite (gate.js). */
+const KL_CTX = 'daje-kontext-v1';
+function klRememberCtx() {
+  try {
+    sessionStorage.setItem(KL_CTX, JSON.stringify(klCur ? { k: klCur.code } : hwCurrent ? { a: hwCurrent.code } : null));
+  } catch {}
+}
+function klRestoreCtx() {
+  let c = null;
+  try {
+    c = JSON.parse(sessionStorage.getItem(KL_CTX) || 'null');
+  } catch {}
+  if (c && c.a) hwCurrent = hwDecode(c.a);
+  else if (c && c.k) {
+    const mine = klStore().sessions[c.k];
+    if (mine) klCur = { code: c.k, title: mine.title, items: mine.items || [], language: mine.language, ...mine };
+  }
+}
 /* Beim Laden: ?k=… (Klassensitzung), ?sitzung=… (Übersicht der Lehrkraft), ?aufgabe=… (Link ohne Konto) */
 if (params.get('k')) klOpen(params.get('k'));
 else if (params.get('sitzung')) {
@@ -787,9 +808,10 @@ else if (params.get('sitzung')) {
   if (a) {
     hwReceive(a);
     hwCurrent = a;
+    klRememberCtx();
     nav('aufgabe');
   } else toast('Dieser Link ist unvollständig.');
-}
+} else if (params.get('hoeren')) klRestoreCtx();
 if (params.get('eigene')) receiveShared(params.get('eigene'));
 if (params.get('einreichung')) receiveSubmission(params.get('einreichung'));
 // Offline gebliebene Ergebnisse nachsenden, sobald wieder Netz da ist

@@ -549,7 +549,7 @@ function gapHTML(text, fn) {
   let n = 0;
   return rich(marked).replace(/\uE000(\d+)\uE001/g, (m, k) => fn(parts[k - 1], ++n));
 }
-const sameAnswer = (list, v) => list.some(a => TheisContent.normAnswer(a) === TheisContent.normAnswer(v));
+const sameAnswer = (list, v) => list.some(a => TheisContent.sameText(a, v));
 
 /* Leeres Aufgabenblatt für den Druck */
 function printBody(q) {

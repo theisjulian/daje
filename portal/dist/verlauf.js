@@ -145,5 +145,15 @@
     nav(page);
     restoring = false;
   }
+  // Neu geladen mitten in einer Wortschatz-Runde (Verlaufseintrag mit s): Runde fortsetzen (app.js restoreRound).
+  const before = history.state;
+  if (before && before.s && !before.l && !before.a && !before.k && (!window.dajeSignedIn || dajeSignedIn())) {
+    restoring = true;
+    try {
+      restoreRound();
+    } finally {
+      restoring = false;
+    }
+  }
   history.replaceState(snapshot(), '', location.href);
 }

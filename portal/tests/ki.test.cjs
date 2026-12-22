@@ -7,6 +7,7 @@ const { validatePackage } = require('../dist/content-contract.js');
 const ai = KI.extractJSON(fs.readFileSync(__dirname + '/fixtures/ki-antwort.txt', 'utf8'));
 assert.equal(ai.questions.length, 5);
 assert.throws(() => KI.extractJSON('Leider kann ich das Video nicht ansehen.'), /kein JSON/);
+assert.throws(() => KI.extractJSON('  '), /Füge zuerst die Antwort/);
 
 const transcript = '[00:01] Buongiorno! Vorrei un cappuccino e un cornetto, per favore.\n[00:06] Ecco a lei. Pago in contanti, ecco cinque euro. Grazie, arrivederci.';
 const r = KI.buildPackage(ai, { language: 'it', level: 'A2', mediaUrl: 'https://youtu.be/dK9KAT5BDBM?t=3', transcript }, validatePackage);

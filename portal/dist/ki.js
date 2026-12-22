@@ -11,6 +11,7 @@
     let s = String(text || '')
       .replace(/^﻿/, '')
       .trim();
+    if (!s) throw new Error('Füge zuerst die Antwort der KI in das Feld ein.');
     const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
     if (fence) s = fence[1].trim();
     const a = s.indexOf('{'),

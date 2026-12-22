@@ -27,6 +27,8 @@ function wsSave() {
   wsRefresh();
 }
 const wsAll = () => wsDraft.sheets.flat();
+/* Nur Übungen, die es (noch) gibt: gelöschte Pakete bleiben gespeichert, zählen und drucken aber nicht mit. */
+const wsKnown = () => wsAll().filter(id => findTask(id));
 
 function wsButton(id) {
   if (!isTeacher() || EMBED) return '';
@@ -50,7 +52,7 @@ function wsRefresh() {
     b.textContent = on ? 'In der Mappe ✓' : 'In die Mappe';
   });
   let pill = $('ws-pill');
-  const n = wsAll().length;
+  const n = wsKnown().length;
   if (!isTeacher() || !n || EMBED) return pill?.remove();
   if (!pill) {
     pill = document.createElement('button');
@@ -232,9 +234,9 @@ function wsComposer() {
     return `<li class="ws-item" data-id="${esc(id)}"><span class="ws-grip" aria-hidden="true" title="Ziehen zum Verschieben">⠿</span><span class="ws-text"><b>${esc(x.title)}</b><small>${esc(kind)} · ${esc(portalLang(x.language))} · ${esc(x.level)} · ${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}${x.grammar ? ' · ' + esc(x.grammar.topicTitle) : ''}</small></span><span class="ws-acts">${move}<button class="quiet" data-ws-move="${esc(id)}" data-dir="-1" aria-label="Nach oben" ${i === 0 ? 'disabled' : ''}>↑</button><button class="quiet" data-ws-move="${esc(id)}" data-dir="1" aria-label="Nach unten" ${i === len - 1 ? 'disabled' : ''}>↓</button><button class="quiet" data-ws-add="${esc(id)}" aria-label="Entfernen">✕</button></span></li>`;
   };
   const sheets = wsDraft.sheets
-    .map((s, k) => `<section class="ws-sheet"><div class="ws-sheet-h"><h3>Blatt ${k + 1}</h3><small>${plural(s.length, 'Übung', 'Übungen')}</small>${wsDraft.sheets.length > 1 && !s.length ? `<button class="quiet" data-ws-del="${k}">Blatt entfernen</button>` : ''}</div><ol class="ws-items" data-sheet="${k}">${s.map((id, i) => item(id, k, i, s.length)).join('') || '<li class="ws-empty">Leer. Ziehe Übungen hierher, lege sie mit „In die Mappe“ ab oder stelle oben fünf zusammen.</li>'}</ol></section>`)
+    .map((s, k) => `<section class="ws-sheet"><div class="ws-sheet-h"><h3>Blatt ${k + 1}</h3><small>${plural(s.filter(id => findTask(id)).length, 'Übung', 'Übungen')}</small>${wsDraft.sheets.length > 1 && !s.length ? `<button class="quiet" data-ws-del="${k}">Blatt entfernen</button>` : ''}</div><ol class="ws-items" data-sheet="${k}">${s.filter(id => findTask(id)).map((id, i, vis) => item(id, k, i, vis.length)).join('') || '<li class="ws-empty">Leer. Ziehe Übungen hierher, lege sie mit „In die Mappe“ ab oder stelle oben fünf zusammen.</li>'}</ol></section>`)
     .join('');
-  const n = wsAll().length;
+  const n = wsKnown().length;
   const langs = [...new Set(wsAll().map(id => findTask(id)?.language).filter(Boolean))];
   d.innerHTML = `<div class="dialog-head"><h2 id="ws-title">Unterrichtsmappe</h2><button class="button secondary" data-close="ws-dialog">Schließen</button></div>
     <p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder ein Klassenlink.</p>
@@ -310,11 +312,17 @@ document.addEventListener('click', e => {
   if (t.dataset.wsOpen) return wsComposer();
   if (t.dataset.wsMove) {
     const k = wsDraft.sheets.findIndex(s => s.includes(t.dataset.wsMove));
-    const s = wsDraft.sheets[k], i = s.indexOf(t.dataset.wsMove), j = i + Number(t.dataset.dir);
-    if (j < 0 || j >= s.length) return;
+    // Nachbar unter den sichtbaren Übungen (gelöschte Pakete überspringen)
+    const s = wsDraft.sheets[k], vis = s.filter(id => findTask(id));
+    const other = vis[vis.indexOf(t.dataset.wsMove) + Number(t.dataset.dir)];
+    if (!other) return;
+    const i = s.indexOf(t.dataset.wsMove), j = s.indexOf(other);
     [s[i], s[j]] = [s[j], s[i]];
     wsSave();
-    return wsComposer();
+    wsComposer();
+    // Tastatur: Fokus bleibt beim verschobenen Eintrag (Pfeil in dieselbe Richtung, am Rand der andere)
+    const q = d => document.querySelector(`[data-ws-move="${CSS.escape(t.dataset.wsMove)}"][data-dir="${d}"]:not(:disabled)`);
+    return (q(t.dataset.dir) || q(-Number(t.dataset.dir)))?.focus();
   }
   if (t.hasAttribute('data-ws-new')) {
     wsDraft.sheets.push([]);
@@ -447,7 +455,7 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
   ${docFooter()}</div>`;
 }
 function wsPrint(sol) {
-  if (!wsAll().length) return toast('Die Unterrichtsmappe ist noch leer.');
+  if (!wsKnown().length) return toast('Die Unterrichtsmappe ist noch leer.');
   docCurrent = { kind: 'worksheet', solutions: sol };
   const side =
     dlgBlock('Ausgabe', dlgSeg('data-ws-mode', 'ws-mode', [[0, 'Aufgabenblatt'], [1, 'Lösungen'], [2, 'Kurzer Schlüssel']], sol)) +

@@ -1,0 +1,237 @@
+/* Browsertest der Werkzeuge (Werkzeug-Prüfung 12/2026): Trainer, Klassenlink, Mappe, Sicherung, Einstellungen.
+ *
+ * Start (im Ordner portal):  CHROMIUM_PATH=/opt/pw-browsers/chromium node tests/werkzeuge.e2e.cjs
+ * Startet einen eigenen Server auf dist, frische Browserprofile, kein Netz nach außen.
+ * Jede Prüfung steht für einen Fehler, der behoben wurde (siehe UEBERGABE-OPUS.md, 7k-werkzeuge).
+ */
+const http = require('node:http');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+const DIST = path.resolve(path.join(__dirname, '..', 'dist'));
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.md': 'text/markdown; charset=utf-8' };
+function serve() {
+  const server = http.createServer((req, res) => {
+    const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const file = path.join(DIST, rel === '/' ? 'index.html' : rel);
+    if (!file.startsWith(DIST) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return res.writeHead(404).end('not found');
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+const results = [];
+async function step(name, fn) {
+  try {
+    await fn();
+    results.push(['ok', name]);
+    console.log('ok   ' + name);
+  } catch (e) {
+    results.push(['FAIL', name]);
+    console.log('FAIL ' + name + '\n     ' + String(e.message).split('\n').slice(0, 6).join(' / '));
+  }
+}
+
+(async () => {
+  const server = await serve();
+  const base = 'http://127.0.0.1:' + server.address().port + '/';
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const problems = [];
+  async function fresh(opts = {}) {
+    const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 860 }, locale: 'de-DE', reducedMotion: 'reduce', acceptDownloads: true });
+    await ctx.route(/supabase\.co|youtube|ytimg|openverse/, r => r.abort());
+    if (!opts.guest) await ctx.addInitScript(() => (window.DAJE_E2E = true));
+    const page = await ctx.newPage();
+    page.on('dialog', d => d.accept());
+    page.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
+    page.on('console', m => {
+      if (m.type() === 'error' && !/net::ERR|Failed to load resource/.test(m.text())) problems.push('Konsole: ' + m.text());
+    });
+    await page.goto(base, { waitUntil: 'networkidle' });
+    return { ctx, page };
+  }
+  const active = page => page.evaluate(() => document.activeElement?.dataset?.vb || document.activeElement?.dataset?.nu || document.activeElement?.dataset?.action || document.activeElement?.id || document.activeElement?.tagName);
+
+  const { page: p } = await fresh();
+
+  await step('Verben: Eingabetaste prüft, zweite Eingabetaste führt weiter; Apostroph statt Akzent zählt', async () => {
+    await p.evaluate(() => {
+      VB_STATE.mode = 'quiz';
+      nav('verben');
+    });
+    await p.click('[data-vb="quiz-start"]');
+    // erste Aufgabe: richtige Form mit Apostroph statt Akzent, falls die Form auf Akzent endet; sonst groß geschrieben
+    const f = await p.evaluate(() => VB_STATE.quiz.items[0].forms[0]);
+    const typed = /[àèéìòù]$/.test(f) ? f.normalize('NFD').replace(/[\u0300-\u036f]$/, '') + "'" : f.toUpperCase() + '.';
+    await p.fill('#vb-q', typed);
+    await p.keyboard.press('Enter');
+    assert.equal(await p.evaluate(() => VB_STATE.quiz.good), 1, 'richtige Form nicht gewertet: ' + typed);
+    assert.equal(await active(p), 'quiz-next');
+    await p.keyboard.press('Enter');
+    assert.equal(await p.evaluate(() => VB_STATE.quiz.i), 1);
+    assert.equal(await active(p), 'vb-q');
+  });
+
+  await step('Verben: „Fehler wiederholen“ übt genau die falschen Aufgaben', async () => {
+    const n = await p.evaluate(() => VB_STATE.quiz.total);
+    for (let i = 1; i < n; i++) {
+      await p.fill('#vb-q', i % 2 ? 'sbagliato' : await p.evaluate(() => VB_STATE.quiz.items[VB_STATE.quiz.i].forms[0]));
+      await p.keyboard.press('Enter');
+      await p.keyboard.press('Enter');
+    }
+    const wrong = await p.evaluate(() => VB_STATE.quiz.missed.map(c => c.verb.inf + c.p + c.tense).sort());
+    assert.ok(wrong.length >= 1);
+    assert.match(await p.textContent('[data-vb="quiz-retry"]'), new RegExp('Fehler wiederholen \\(' + wrong.length + '\\)'));
+    await p.click('[data-vb="quiz-retry"]');
+    assert.deepEqual(await p.evaluate(() => VB_STATE.quiz.items.map(c => c.verb.inf + c.p + c.tense).sort()), wrong);
+    // Akzent-Hinweis im Satzmodus ändert nichts; Tabelle: nach dem Prüfen steht der Fokus auf „Nächstes Verb“
+    await p.click('[data-vb="mode"][data-v="table"]');
+    await p.fill('[data-vb-in="5"]', 'x');
+    await p.focus('[data-vb-in="5"]');
+    await p.keyboard.press('Enter');
+    assert.equal(await active(p), 'next');
+  });
+
+  await step(`Zahlen: Eingabetaste führt weiter, „ventitre'“ zählt, Fehler wiederholen`, async () => {
+    await p.evaluate(() => {
+      NU_STATE.mode = 'num';
+      NU_STATE.level = 'mittel';
+      nav('zahlen');
+    });
+    await p.click('[data-nu="start"]');
+    for (let i = 0; i < 10; i++) {
+      const a = await p.evaluate(() => NU_STATE.quiz.items[NU_STATE.quiz.i].answers[0]);
+      await p.fill('#nu-in', i === 0 ? 'falsch' : a.replace(/é$/, "e'"));
+      await p.keyboard.press('Enter');
+      assert.equal(await active(p), 'next');
+      await p.keyboard.press('Enter');
+    }
+    assert.equal(await p.evaluate(() => NU_STATE.quiz.good), 9);
+    await p.click('[data-nu="retry"]');
+    assert.equal(await p.evaluate(() => NU_STATE.quiz.items.length), 1);
+  });
+
+  await step('Wortschatz schreiben: Fokus im Feld, Eingabetaste weiter, Runde übersteht Neuladen samt Entwurf', async () => {
+    await p.evaluate(() => {
+      config.mode = 'write';
+      config.direction = 'de-it';
+      nav('lernen');
+    });
+    await p.click('[data-action="start"]');
+    assert.equal(await active(p), 'answer');
+    const t = await p.evaluate(() => session.words[0].target);
+    await p.fill('#answer', t);
+    await p.keyboard.press('Enter');
+    assert.equal(await active(p), 'next');
+    await p.keyboard.press('Enter');
+    await p.fill('#answer', 'bozza');
+    const before = await p.evaluate(() => ({ i: session.index, g: session.good, w: session.words.map(w => w.id).join() }));
+    await p.reload({ waitUntil: 'networkidle' });
+    const after = await p.evaluate(() => session && { i: session.index, g: session.good, w: session.words.map(w => w.id).join() });
+    assert.deepEqual(after, before);
+    assert.equal(await p.inputValue('#answer'), 'bozza');
+    // Runde verlassen: kein Wiederherstellen mehr
+    await p.click('[data-action="end"]');
+    await p.reload({ waitUntil: 'networkidle' });
+    assert.equal(await p.evaluate(() => !!session), false);
+  });
+
+  await step('Wortschatz: Akzent als Apostroph zählt und zeigt die Schreibung mit Akzent', async () => {
+    const ok = await p.evaluate(() => {
+      const w = allTrainingWords().find(x => /[àèìòù]$/.test(x.target) && !/\s/.test(x.target));
+      if (!w) return 'kein Wort';
+      config.direction = 'de-it';
+      start([w], 'write');
+      document.getElementById('answer').value = w.target.normalize('NFD').replace(/[\u0300-\u036f]$/, '') + '’';
+      checkAnswer();
+      return session.correct && /Mit Akzent/.test(document.querySelector('.feedback').textContent) ? 'ok' : document.querySelector('.feedback').textContent;
+    });
+    assert.equal(ok, 'ok');
+  });
+
+  await step('Einstellungen in einer Übung: Tagesziel ändern lässt die Übung offen', async () => {
+    await p.goto(base + '?hoeren=g-daje-202-005', { waitUntil: 'networkidle' });
+    await p.evaluate(() => openSettings());
+    await p.click('#look-dialog [data-set-goal="20"]');
+    await p.waitForTimeout(100);
+    assert.equal(await p.evaluate(() => view + ':' + !!document.getElementById('listening-form')), 'hoeruebung:true');
+    await p.keyboard.press('Escape');
+  });
+
+  await step(`Übung: „E'“ und „perche’“ gelten in Lücken als è und perché`, async () => {
+    const r = await p.evaluate(() => [
+      TheisContent.assessAnswer({ type: 'gap_fill', gaps: [{ id: 'a', acceptedAnswers: ['è'] }] }, JSON.stringify({ a: "E'" })),
+      TheisContent.assessAnswer({ type: 'short_answer', acceptedAnswers: ['perché'] }, 'perche’'),
+      TheisContent.assessAnswer({ type: 'gap_fill', gaps: [{ id: 'a', acceptedAnswers: ["po'"] }] }, JSON.stringify({ a: 'pò' }))
+    ]);
+    assert.deepEqual(r, [true, true, false]);
+  });
+
+  await step('Unterrichtsmappe: Pfeile überspringen gelöschte Übungen, Fokus bleibt am Eintrag', async () => {
+    await p.evaluate(() => {
+      wsDraft = { title: '', rule: true, sheets: [['g-daje-202-005', 'gibt-es-nicht-mehr', 'g-ecco1-articolo-indeterminativo-l2']] };
+      setPortalAudience('teach');
+      wsComposer();
+    });
+    assert.match(await p.textContent('.ws-sum'), /^2 Übungen/);
+    await p.focus('[data-ws-move="g-daje-202-005"][data-dir="1"]');
+    await p.keyboard.press('Enter');
+    const order = await p.evaluate(() => wsDraft.sheets[0].filter(id => findTask(id)));
+    assert.deepEqual(order, ['g-ecco1-articolo-indeterminativo-l2', 'g-daje-202-005']);
+    assert.equal(await p.evaluate(() => document.activeElement?.dataset.wsMove), 'g-daje-202-005');
+    await p.evaluate(() => {
+      document.getElementById('ws-dialog').close();
+      setPortalAudience('learn');
+    });
+  });
+
+  await step('Sicherung: zweimal importieren, Name wächst nicht und die neue Sicherung bleibt gültig', async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'daje-sicherung-'));
+    let file = '';
+    for (let round = 0; round < 3; round++) {
+      await p.evaluate(() => nav('fortschritt'));
+      const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-extra="export"]')]);
+      file = path.join(tmp, 'sicherung-' + round + '.json');
+      await dl.saveAs(file);
+      await p.setInputFiles('#progress-import', file);
+      await p.waitForFunction(r => activeProfile().name.endsWith('importiert') && profileState.profiles.length === r + 2, round);
+    }
+    const name = await p.evaluate(() => activeProfile().name);
+    assert.equal(name, 'Mein Lernprofil · importiert');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+
+  // Lernende ohne Konto mit einem Link der Lehrkraft: Neuladen mitten in der Übung bleibt in der Übung
+  const g = await fresh({ guest: true, viewport: { width: 390, height: 844 } });
+  await step('Klassenlink ohne Konto: Neuladen in einer Übung zeigt die Übung, nicht die Willkommensseite', async () => {
+    const id = await g.page.evaluate(() => contentList('grammar')[40].id);
+    const code = await g.page.evaluate(i => hwEncode({ t: 'Stunde', i: ['g:' + i] }), id);
+    await g.page.goto(base + '?aufgabe=' + code, { waitUntil: 'networkidle' });
+    await g.page.click('main [data-lesson]');
+    await g.page.reload({ waitUntil: 'networkidle' });
+    assert.equal(await g.page.evaluate(() => view + ':' + openedListening), 'hoeruebung:' + id);
+    assert.equal(await g.page.evaluate(() => document.documentElement.classList.contains('is-gated') && !!document.querySelector('.gate')), false);
+  });
+  await step('Klassensitzung ohne Konto: Neuladen in einer Übung (Sitzung auf dem Gerät gespeichert)', async () => {
+    const id = await g.page.evaluate(() => contentList('grammar')[41].id);
+    await g.page.evaluate(i => {
+      localStorage.setItem('daje-klasse-v1', JSON.stringify({ sessions: { abc123: { participant: 'p1', secret: 's1', name: 'Anna', title: 'Stunde', items: ['g:' + i], language: 'it', reported: {} } } }));
+      sessionStorage.setItem('daje-kontext-v1', JSON.stringify({ k: 'abc123' }));
+    }, id);
+    await g.page.goto(base + '?hoeren=' + id, { waitUntil: 'networkidle' });
+    assert.equal(await g.page.evaluate(() => view + ':' + (klCur && klCur.code)), 'hoeruebung:abc123');
+  });
+
+  await browser.close();
+  server.close();
+  if (problems.length) {
+    results.push(['FAIL', 'Fehler auf der Seite']);
+    console.log('FAIL Fehler auf der Seite\n     ' + [...new Set(problems)].slice(0, 8).join('\n     '));
+  }
+  const ok = results.filter(r => r[0] === 'ok').length;
+  console.log(`\n${ok} von ${results.length} Prüfungen bestanden`);
+  process.exit(ok === results.length ? 0 : 1);
+})();

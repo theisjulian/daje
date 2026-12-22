@@ -146,7 +146,7 @@ function nuItem(mode, level) {
     const n = nuRand(level === 'schwer' ? 21 : 0, max);
     const near = [n + 1, n - 1, n + 10, n - 10, n + 2, (n % 10) * 10 + Math.floor(n / 10)].filter(x => x >= 0 && x !== n);
     if (mode === 'hear')
-      return { q: '<p class="nu-big" aria-hidden="true">🔊</p><p class="muted">Hör zu und schreib die Zahl in Ziffern.</p>', answers: [String(n)], options: choice ? nuShuffle([String(n), ...near.slice(0, 3).map(String)]) : null, say: numIt(n), digits: true, auto: true };
+      return { q: '<p class="nu-big nu-ear" aria-hidden="true"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></p><p class="muted">Hör zu und schreib die Zahl in Ziffern.</p>', answers: [String(n)], options: choice ? nuShuffle([String(n), ...near.slice(0, 3).map(String)]) : null, say: numIt(n), digits: true, auto: true };
     return mk(`<p class="nu-big">${n.toLocaleString('de-DE')}</p>`, numVariants(n), near.map(numIt), numIt(n));
   }
   if (mode === 'time') {
@@ -184,9 +184,15 @@ function nuItem(mode, level) {
   return mk(q, [list[target]], list.filter((_, j) => j !== target), list[target]);
 }
 
-const nuNorm = s => String(s).toLocaleLowerCase().normalize('NFC').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').replace(/\.(?=\d{3})/g, '');
+const nuNorm = s => String(s).toLocaleLowerCase().normalize('NFC').replace(/[’‘ʼ`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').replace(/\.(?=\d{3})/g, '');
+/* Akzent als Apostroph getippt (ventitre', lunedi', e' l'una) zählt als richtig; die Rückmeldung zeigt die Schreibung mit Akzent. */
+const NU_APOS = { à: 'a', è: 'e', é: 'e', ì: 'i', í: 'i', ò: 'o', ó: 'o', ù: 'u', ú: 'u' };
+const nuApos = x => x.replace(/[àèéìíòóùú](?!\p{L})/gu, c => NU_APOS[c] + "'");
+const nuOk = r => r === 'ok' || r === 'apos';
 function nuJudge(item, raw) {
   let v = nuNorm(raw);
+  // Ziffern: Tausender-Leerzeichen (1 000) zählen nicht
+  if (item.digits) v = v.replace(/(\d) (?=\d{3}\b)/g, '$1');
   if (!v) return 'empty';
   const forms = item.answers.map(nuNorm);
   // Uhrzeit: „le tre e mezza“ oder nur „tre e mezza“ genügt auch
@@ -194,6 +200,7 @@ function nuJudge(item, raw) {
   // Datum: der ganze Satz („Oggi è il tre maggio“, „È il tre maggio“) zählt ebenfalls
   if (item.lead) alt.push(...forms.flatMap(f => ['oggi è ' + f, 'è ' + f]));
   if (alt.includes(v)) return 'ok';
+  if (/'/.test(v) && alt.some(f => nuApos(f) === v)) return 'apos';
   const plain = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '');
   if (alt.some(f => plain(f) === plain(v))) return 'accent';
   return 'wrong';
@@ -207,8 +214,10 @@ function nuSpeak(text) {
   u.rate = 0.9;
   speechSynthesis.speak(u);
 }
-function nuStart() {
-  NU_STATE.quiz = { items: Array.from({ length: 10 }, () => nuItem(NU_STATE.mode, NU_STATE.level)), i: 0, good: 0, checked: false, answer: '', res: '' };
+function nuStart(again) {
+  // „Fehler wiederholen“: dieselben Aufgaben, neu gemischt (auch die Antwortmöglichkeiten)
+  const items = again ? nuShuffle(again).map(it => (it.options ? { ...it, options: nuShuffle(it.options) } : it)) : Array.from({ length: 10 }, () => nuItem(NU_STATE.mode, NU_STATE.level));
+  NU_STATE.quiz = { items, i: 0, good: 0, checked: false, answer: '', res: '', missed: [] };
 }
 function numbersPage() {
   const q = NU_STATE.quiz;
@@ -216,12 +225,12 @@ function numbersPage() {
   const levels = `<div class="ws-seg nu-level" role="tablist" aria-label="Stufe">${NU_LEVELS.map(([k, l]) => `<button role="tab" aria-selected="${NU_STATE.level === k}" data-nu="level" data-v="${k}">${l}</button>`).join('')}</div>`;
   let card;
   if (!q || q.done) {
-    card = `<section class="vb-card glass vb-quiz nu-card"><div class="eyebrow">${NU_MODES.find(m => m[0] === NU_STATE.mode)[1]}</div><h2>Zehn Aufgaben.</h2><p class="muted">${NU_STATE.level === 'leicht' ? 'Du tippst die richtige Antwort an.' : 'Du schreibst die Antwort. Akzente kannst du mit den Tasten einfügen.'}</p>${q && q.done ? `<p class="vb-final"><b>${q.good} von ${q.items.length}</b> richtig${q.good === q.items.length ? ' · perfetto!' : ''}</p>` : ''}<button class="button primary large" data-nu="start">${q ? 'Neue Runde' : 'Los geht’s'}</button></section>`;
+    card = `<section class="vb-card glass vb-quiz nu-card"><div class="eyebrow">${NU_MODES.find(m => m[0] === NU_STATE.mode)[1]}</div><h2>Zehn Aufgaben.</h2><p class="muted">${NU_STATE.level === 'leicht' ? 'Du tippst die richtige Antwort an.' : 'Du schreibst die Antwort. Akzente kannst du mit den Tasten einfügen.'}</p>${q && q.done ? `<p class="vb-final" role="status"><b>${q.good} von ${q.items.length}</b> richtig${q.good === q.items.length ? ' · perfetto!' : ''}</p>` : ''}<div class="vb-actions">${q && q.done && q.missed?.length ? `<button class="button primary large" data-nu="retry">Fehler wiederholen (${q.missed.length})</button>` : ''}<button class="button ${q && q.done && q.missed?.length ? 'secondary' : 'primary'} large" data-nu="start">${q ? 'Neue Runde' : 'Los geht’s'}</button></div></section>`;
   } else {
     const it = q.items[q.i];
-    const fb = q.checked ? `<div class="vb-fb ${q.res}" role="status">${q.res === 'ok' ? 'Richtig' : q.res === 'accent' ? 'Fast: Prüfe den Akzent. ' + esc(it.answers[0]) : 'Lösung: ' + esc(it.answers[0])}</div>` : '';
+    const fb = q.checked ? `<div class="vb-fb ${nuOk(q.res) ? 'ok' : q.res}" role="status">${q.res === 'ok' ? 'Richtig' : `${q.res === 'apos' ? 'Richtig. Mit Akzent:' : q.res === 'accent' ? 'Fast: Prüfe den Akzent.' : 'Lösung:'} <b lang="${it.digits ? 'de' : 'it'}">${esc(it.answers[0])}</b>`}</div>` : '';
     const next = `<button type="button" class="button primary" data-nu="next">${q.i + 1 === q.items.length ? 'Ergebnis' : 'Weiter'}</button>`;
-    const speak = `<button type="button" class="speak-btn" data-nu="speak" aria-label="Vorlesen">🔊</button>`;
+    const speak = `<button type="button" class="speak-btn" data-nu="speak" aria-label="Vorlesen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`;
     const answer = it.options
       ? `<div class="vb-opts">${it.options.map(o => `<button type="button" class="vb-opt ${q.checked ? (it.answers.includes(o) ? 'ok' : o === q.answer ? 'wrong' : '') : ''}" data-nu="pick" data-v="${esc(o)}" ${q.checked ? 'disabled' : ''} lang="${it.digits ? 'de' : 'it'}">${esc(o)}</button>`).join('')}</div><div class="vb-actions">${q.checked ? fb + next : ''}</div>`
       : `<form id="nu-form" novalidate><input class="vb-in vb-big" id="nu-in" ${it.digits ? 'inputmode="numeric"' : ''} autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer)}" ${q.checked ? 'readonly' : ''} aria-label="Antwort">${q.checked || it.digits ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : '<button class="button primary" type="submit">Prüfen</button>'}</div></form>`;
@@ -236,6 +245,8 @@ function numbersPage() {
     }
     if (autoFocusOK()) document.getElementById('nu-in')?.focus({ preventScroll: true });
   }
+  // Nach dem Prüfen: „Weiter“ in den Fokus, damit die Eingabetaste weiterführt.
+  if (cur && q.checked) document.querySelector('[data-nu="next"]')?.focus({ preventScroll: true });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-nu]');
@@ -247,18 +258,19 @@ document.addEventListener('click', e => {
     nuSave();
     return numbersPage();
   }
-  if (a === 'start') {
-    nuStart();
+  if (a === 'start' || (a === 'retry' && q?.missed?.length)) {
+    nuStart(a === 'retry' ? q.missed : null);
     numbersPage();
     return document.querySelector('.nu-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
-  if (!q) return;
+  if (!q || q.done) return;
   const it = q.items[q.i];
   if (a === 'speak') return nuSpeak(it.say);
   if (a === 'pick') {
     q.answer = v;
     q.res = it.answers.includes(v) ? 'ok' : 'wrong';
     if (q.res === 'ok') q.good++;
+    else q.missed.push(it);
     q.checked = true;
     window.dajeHaptik?.(q.res === 'ok' ? 'richtig' : 'falsch'); // nur iOS-App
     if (!it.digits) nuSpeak(it.say);
@@ -280,10 +292,11 @@ document.addEventListener('submit', e => {
   const q = NU_STATE.quiz, it = q.items[q.i];
   q.answer = document.getElementById('nu-in').value;
   q.res = nuJudge(it, q.answer);
-  if (q.res === 'empty') return;
-  if (q.res === 'ok') q.good++;
+  if (q.res === 'empty') return document.getElementById('nu-in')?.focus();
+  if (nuOk(q.res)) q.good++;
+  else q.missed.push(it);
   q.checked = true;
-  window.dajeHaptik?.(q.res === 'ok' ? 'richtig' : 'falsch'); // nur iOS-App
+  window.dajeHaptik?.(nuOk(q.res) ? 'richtig' : 'falsch'); // nur iOS-App
   if (!it.digits) nuSpeak(it.say);
   numbersPage();
 });

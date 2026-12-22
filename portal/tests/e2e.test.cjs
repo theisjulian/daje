@@ -907,6 +907,9 @@ async function step(name, fn) {
       return r.fulfill({ status: 200, body: '{}' });
     });
     await pp.goto(base, { waitUntil: 'networkidle' });
+    // Betreiber-Kasten nur mit GitHub-Zugang in diesem Browser (oder als Administrator)
+    await pp.evaluate(() => localStorage.setItem('daje-github-v1', JSON.stringify({ token: 'github_pat_ALT' })));
+    await pp.reload({ waitUntil: 'networkidle' });
     await pp.click('[data-audience="teach"]');
     await pp.evaluate(() => edCopyFrom('it-a2-roma-citta'));
     await pp.waitForSelector('details#ed-rights');
@@ -915,6 +918,7 @@ async function step(name, fn) {
     assert.equal(await pp.evaluate(() => edItem().payload.sources[0].rights), 'cleared');
     assert.match(await pp.textContent('#ed-status'), /bereit zum Teilen/);
     await pp.evaluate(() => (document.getElementById('live-box').open = true));
+    await pp.evaluate(() => (document.querySelector('#live-box .live-access').open = true));
     await pp.fill('#live-token', 'github_pat_TEST');
     await pp.click('[data-live="push"]');
     await pp.waitForFunction(() => /Übertragen/.test(document.getElementById('live-msg').textContent));

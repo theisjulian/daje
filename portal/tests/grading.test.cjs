@@ -75,3 +75,13 @@ console.log('Toleranz und Hinweise passed.');
   assert.match(G.hint(negozio, 'article_wrong'), /Artikel passt nicht/);
   console.log('Artikel-Toleranz und Synonyme passed.');
 }
+// Akzent als Apostroph (Werkzeug-Prüfung 12/2026): caffe' = caffè, E' = È; umgekehrt bleibt „pò“ falsch für „po'“.
+{
+  const caffe = { target: 'il caffè', language: 'it', translations: ['der Kaffee'], grammar: { partOfSpeech: 'noun', gender: 'masculine' } };
+  assert.equal(compare(caffe, "il caffe'").kind, 'apostrophe');
+  assert.equal(compare(caffe, 'il caffe’').status, 'correct');
+  assert.equal(compare(caffe, 'il caffe').kind, 'accent');
+  assert.equal(compare({ target: 'perché', language: 'it', translations: ['warum'] }, "Perche'").status, 'correct');
+  assert.notEqual(compare({ target: "un po'", language: 'it', translations: ['ein bisschen'] }, 'un pò').status, 'correct');
+  console.log('Akzent als Apostroph passed.');
+}

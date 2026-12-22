@@ -138,3 +138,10 @@ assert.ok(VB_SENT.some(s => s[4].includes('lo Stato')) && !VB_SENT.some(s => s[4
 // Jede Form bleibt eine nicht leere Liste von Zeichenketten
 VB_VERBS.forEach(v => Object.entries(v.tenses).forEach(([t, rows]) => rows.forEach(f => assert.ok(Array.isArray(f) && f.length && f.every(x => typeof x === 'string' && x && !/undefined/.test(x)), v.inf + ' ' + t))));
 console.log('Verben passed.');
+// Akzent als Apostroph (Werkzeug-Prüfung 12/2026): „sara'“ für sarà zählt, „va'“ bleibt eigene Form
+assert.equal(vbJudge(['sarà'], "sara'"), 'apos');
+assert.equal(vbJudge(['sarà'], 'SARA’'), 'apos');
+assert.equal(vbJudge(['sarà'], 'sara'), 'accent');
+assert.equal(vbJudge(["va'", 'vai'], "va'"), 'ok');
+assert.equal(vbJudge(['è'], "E'"), 'apos');
+console.log('Verben (Apostroph) passed.');
