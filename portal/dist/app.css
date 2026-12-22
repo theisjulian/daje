@@ -10043,3 +10043,77 @@ dialog[tabindex='-1']:focus { outline: none; }
 .sheet-grid.actions .ico {
   color: var(--label-2);
 }
+
+/* Runde 2: Richtungszeichen, ruhigere Überzeilen, Kopf am Handy für wiederkehrende Lernende */
+.area::after,
+.stat-row button::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 auto;
+  border-top: 1.8px solid var(--label-3);
+  border-right: 1.8px solid var(--label-3);
+  transform: rotate(45deg);
+  transition: transform 0.22s var(--sh-ease), border-color 0.22s;
+}
+.area:hover::after,
+.stat-row button:hover::after {
+  transform: translateX(2px) rotate(45deg);
+  border-color: var(--blue);
+}
+.stat-row button {
+  position: relative;
+  padding-right: 44px;
+}
+.stat-row button::after {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  margin: -4px 0 0;
+}
+.next-card .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--label-2);
+}
+.next-card .eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sh-sun);
+}
+.nav-list button:hover:not([aria-current='page']) {
+  background: color-mix(in srgb, var(--label) 4.5%, transparent);
+}
+:root[data-skin='daje'][data-theme='dark'] .nav-list button[aria-current='page'] {
+  background: rgba(255, 255, 255, 0.11);
+}
+@media (max-width: 860px) {
+  .today {
+    grid-template-areas: 'eyebrow side' 'title side' 'text side' 'switch switch';
+  }
+  .today p {
+    margin-top: 8px;
+  }
+  .today:has(h1 em) {
+    grid-template-areas: 'eyebrow side' 'title side' 'text text' 'switch switch';
+  }
+  .today:has(h1 em) p {
+    margin-top: 12px;
+  }
+  .today-side {
+    align-self: center;
+  }
+}
+:root .next-card .eyebrow {
+  color: var(--label-2);
+}
+.today-ring {
+  background:
+    radial-gradient(closest-side, var(--sh-card) 87%, transparent 88.5%),
+    conic-gradient(var(--blue), var(--sh-ink) calc(var(--p) * 0.6%), var(--sh-gold) calc(var(--p) * 1%), var(--track) 0);
+  box-shadow: 0 1px 2px rgba(48, 30, 110, 0.06), 0 12px 30px -16px rgba(72, 34, 120, 0.45);
+}
