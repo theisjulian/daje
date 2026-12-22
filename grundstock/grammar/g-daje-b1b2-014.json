@@ -50,11 +50,11 @@
    "options": [
     {
      "id": "o1",
-     "text": "Per vendere divise nuove."
+     "text": "Per vendere divise nuove alle famiglie della scuola."
     },
     {
      "id": "o2",
-     "text": "Per scegliere il mestiere migliore."
+     "text": "Per scegliere insieme il mestiere più interessante."
     },
     {
      "id": "o3",
@@ -72,7 +72,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "La mostra viene annullata."
+     "text": "La mostra viene prima rinviata e poi annullata del tutto dalla scuola."
     },
     {
      "id": "o2",
@@ -80,7 +80,7 @@
     },
     {
      "id": "o3",
-     "text": "Si accettano soltanto divise professionali."
+     "text": "Si decide di accettare soltanto divise professionali."
     }
    ],
    "correctOptionId": "o2"
@@ -97,7 +97,7 @@
     },
     {
      "id": "o2",
-     "text": "Non vuole raccontare nulla."
+     "text": "Non vuole raccontare nulla del proprio lavoro."
     },
     {
      "id": "o3",
@@ -114,11 +114,11 @@
    "options": [
     {
      "id": "o1",
-     "text": "Soltanto un fotografo esterno."
+     "text": "Soltanto un fotografo esterno alla scuola."
     },
     {
      "id": "o2",
-     "text": "Nessuno, per non perdere tempo."
+     "text": "Nessuno, per non perdere tempo prima dell’apertura."
     },
     {
      "id": "o3",
@@ -135,7 +135,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "Nessun visitatore fa domande."
+     "text": "Nessun visitatore fa domande sugli abiti esposti."
     },
     {
      "id": "o2",
@@ -143,7 +143,7 @@
     },
     {
      "id": "o3",
-     "text": "Gli abiti hanno tutti lo stesso prezzo."
+     "text": "Gli abiti esposti hanno tutti lo stesso prezzo di mercato."
     }
    ],
    "correctOptionId": "o2"
@@ -156,7 +156,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "Solo dopo una vendita pubblica."
+     "text": "Soltanto dopo una vendita pubblica di tutti gli oggetti raccolti."
     },
     {
      "id": "o2",
@@ -164,7 +164,7 @@
     },
     {
      "id": "o3",
-     "text": "Senza alcuna indicazione."
+     "text": "Senza alcuna indicazione, così come erano arrivati."
     }
    ],
    "correctOptionId": "o2"
@@ -198,7 +198,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "Ogni spiegazione è superflua."
+     "text": "Ogni spiegazione aggiunta risulta superflua."
     },
     {
      "id": "o2",
@@ -206,14 +206,14 @@
     },
     {
      "id": "o3",
-     "text": "Le autorizzazioni non servono più."
+     "text": "Le autorizzazioni dei proprietari non servono più."
     }
    ],
    "correctOptionId": "o2"
   }
  ],
  "reading": {
-  "text": "Per la festa della scuola non volevamo comprare costumi da usare una sola volta. Abbiamo chiesto alle famiglie di prestare un abito che raccontasse qualcosa del loro lavoro. La proposta sembrava semplice, ma le prime risposte ci hanno fatto cambiare idea. Non tutte le professioni hanno una divisa e non tutti vogliono essere riconosciuti attraverso il proprio mestiere.\nUna madre ha portato una giacca le cui tasche erano piene di piccoli strumenti. Un nonno ha scelto un cappello a cui teneva molto, anche se non lo metteva più. Un’altra persona ha offerto soltanto una fotografia: l’abito di cui parlava non esisteva più. Abbiamo capito che avremmo dovuto ascoltare le storie, non limitare il progetto agli oggetti.\nLa mostra è stata organizzata in coppie: un oggetto o un’immagine e un breve testo. Gli autori hanno riletto le parole con cui li descrivevamo. Alcuni hanno chiesto di togliere il nome dell’azienda, altri hanno aggiunto una spiegazione. Una giacca macchiata di colore non raccontava soltanto fatica: per la proprietaria ricordava il primo lavoro realizzato da sola.\nIl giorno dell’apertura una visitatrice ha domandato quale fosse l’abito più importante. Non abbiamo saputo rispondere, perché il criterio non era il valore economico. Ci interessava il rapporto fra un oggetto e chi lo aveva usato. Una divisa può rendere visibile una funzione, ma non contiene tutta una persona.\nAlla fine abbiamo restituito ogni prestito con un’etichetta nuova, sulla quale compariva il titolo scelto dal proprietario. La classe ha conservato soltanto i testi autorizzati. Nessuno ha sfilato travestito da qualcun altro: abbiamo preferito leggere le storie insieme, lasciando agli oggetti il loro contesto. La mostra e tutte le testimonianze sono immaginarie, create per questa attività.\nDopo la restituzione abbiamo riletto i testi senza guardare le immagini. Alcuni sembravano meno chiari: mancavano indicazioni che avevamo dato per scontate. Li abbiamo corretti, mantenendo le parole approvate dai proprietari. Anche questa revisione è entrata nel diario del progetto.\nLa classe ha capito che un oggetto richiede spiegazioni. Questo non riduce il suo valore. Quelli che sembravano più comuni hanno suscitato molte domande. Una persona ha detto che avrebbe preferito aggiungere una registrazione. Gli studenti hanno risposto che ne avrebbero discusso per una futura mostra.",
+  "text": "Per la festa della scuola non volevamo comprare costumi da usare una sola volta. Abbiamo chiesto alle famiglie di prestare un abito che raccontasse qualcosa del loro lavoro. La proposta sembrava semplice, ma le prime risposte ci hanno fatto cambiare idea. Non tutte le professioni hanno una divisa e non tutti vogliono essere riconosciuti attraverso il proprio mestiere.\nUna madre ha portato una giacca le cui tasche erano piene di piccoli strumenti. Un nonno ha scelto un cappello a cui teneva molto, anche se non lo metteva più. Un’altra persona ha offerto soltanto una fotografia: l’abito di cui parlava non esisteva più. Abbiamo capito che avremmo dovuto ascoltare le storie, non limitare il progetto agli oggetti.\nLa mostra è stata organizzata in coppie: un oggetto o un’immagine e un breve testo. Gli autori hanno riletto le parole con cui li descrivevamo. Alcuni hanno chiesto di togliere il nome dell’azienda, altri hanno aggiunto una spiegazione. Una giacca macchiata di colore non raccontava soltanto fatica: per la proprietaria ricordava il primo lavoro realizzato da sola.\nIl giorno dell’apertura una visitatrice ha domandato quale fosse l’abito più importante. Non abbiamo saputo rispondere, perché il criterio non era il valore economico. Ci interessava il rapporto fra un oggetto e chi lo aveva usato. Una divisa può rendere visibile una funzione, ma non contiene tutta una persona.\nAlla fine abbiamo restituito ogni prestito con un’etichetta nuova, sulla quale compariva il titolo scelto dal proprietario. La classe ha conservato soltanto i testi autorizzati. Nessuno ha sfilato travestito da qualcun altro: abbiamo preferito leggere le storie insieme, lasciando agli oggetti il loro contesto.\nDopo la restituzione abbiamo riletto i testi senza guardare le immagini. Alcuni sembravano meno chiari: mancavano indicazioni che avevamo dato per scontate. Li abbiamo corretti, mantenendo le parole approvate dai proprietari. Anche questa revisione è entrata nel diario del progetto.\nLa classe ha capito che un oggetto richiede spiegazioni. Questo non riduce il suo valore. Quelli che sembravano più comuni hanno suscitato molte domande. Una persona ha detto che avrebbe preferito aggiungere una registrazione. Gli studenti hanno risposto che ne avrebbero discusso per una futura mostra.",
   "title": "Il vestito che racconta un mestiere"
  }
 }

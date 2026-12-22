@@ -52,7 +52,7 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Riassumi in non più di 50 parole il nucleo documentato di «Chi decide se una parola esiste?»: diffusione, dizionari, ruolo della Crusca. Non riassumere la vicenda inventata della classe.",
+   "prompt": "Riassumi in non più di 50 parole il nucleo documentato di «Chi decide se una parola esiste?»: diffusione, dizionari, ruolo della Crusca. Non riassumere la vicenda della classe.",
    "modelAnswer": "Una parola inventata non diventa automaticamente di uso comune: contano diffusione e continuità. La Crusca osserva e descrive i nuovi usi, anche attraverso segnalazioni. Una scheda nella sezione «Parole nuove» non è un’approvazione ufficiale né garantisce l’ingresso della parola nei dizionari.",
    "lines": 15,
    "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",

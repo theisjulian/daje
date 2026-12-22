@@ -50,23 +50,23 @@
    "items": [
     {
      "id": "p1",
-     "text": "Dialogo A"
+     "text": "Milo: Ho finito"
     },
     {
      "id": "p2",
-     "text": "— In"
+     "text": "il testo, ma"
     },
     {
      "id": "p3",
-     "text": "una sala"
+     "text": "non so se mandarlo"
     },
     {
      "id": "p4",
-     "text": "condivisa."
+     "text": "subito alla redazione."
     }
    ],
-   "explanation": "Dialogo A — In una sala condivisa.",
-   "explanationHelp": "Dialog A – In einem gemeinsam genutzten Raum.",
+   "explanation": "Milo: Ho finito il testo, ma non so se mandarlo subito alla redazione.",
+   "explanationHelp": "Milo: Ich habe den Text fertig, weiß aber nicht, ob ich ihn gleich an die Redaktion schicken soll.",
    "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt."
   },
   {
@@ -77,23 +77,23 @@
    "items": [
     {
      "id": "p1",
-     "text": "Nina: Avevamo"
+     "text": "Ada: Secondo me,"
     },
     {
      "id": "p2",
-     "text": "prenotato questa"
+     "text": "manca ancora"
     },
     {
      "id": "p3",
-     "text": "stanza per"
+     "text": "il controllo"
     },
     {
      "id": "p4",
-     "text": "le cinque."
+     "text": "dei nomi."
     }
    ],
-   "explanation": "Nina: Avevamo prenotato questa stanza per le cinque.",
-   "explanationHelp": "Nina: Wir hatten diesen Raum für fünf Uhr reserviert."
+   "explanation": "Ada: Secondo me, manca ancora il controllo dei nomi.",
+   "explanationHelp": "Ada: Meiner Meinung nach fehlt noch die Überprüfung der Namen."
   },
   {
    "id": "q1s3",
@@ -103,19 +103,19 @@
    "items": [
     {
      "id": "p1",
-     "text": "Vedo però"
+     "text": "Avevo chiesto"
     },
     {
      "id": "p2",
-     "text": "che state"
+     "text": "una conferma e"
     },
     {
      "id": "p3",
-     "text": "ancora provando."
+     "text": "non è arrivata."
     }
    ],
-   "explanation": "Vedo però che state ancora provando.",
-   "explanationHelp": "Ich sehe aber, dass ihr noch probt."
+   "explanation": "Avevo chiesto una conferma e non è arrivata.",
+   "explanationHelp": "Ich hatte um eine Bestätigung gebeten, und sie ist nicht gekommen."
   },
   {
    "id": "q1s4",
@@ -125,23 +125,23 @@
    "items": [
     {
      "id": "p1",
-     "text": "Leo: In"
+     "text": "Ada: Hai indicato"
     },
     {
      "id": "p2",
-     "text": "effetti, abbiamo"
+     "text": "da dove"
     },
     {
      "id": "p3",
-     "text": "cominciato in"
+     "text": "vengono"
     },
     {
      "id": "p4",
-     "text": "ritardo."
+     "text": "i dati?"
     }
    ],
-   "explanation": "Leo: In effetti, abbiamo cominciato in ritardo.",
-   "explanationHelp": "Leo: Stimmt, wir haben zu spät angefangen."
+   "explanation": "Ada: Hai indicato da dove vengono i dati?",
+   "explanationHelp": "Ada: Hast du angegeben, woher die Daten stammen?"
   }
  ]
 }

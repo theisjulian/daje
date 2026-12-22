@@ -59,28 +59,26 @@
     {
      "id": "g2",
      "acceptedAnswers": [
-      "un",
-      "il"
+      "un"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "il",
-      "un"
+      "il"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "Un",
-      "Il"
+      "Un"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "un"
+      "un",
+      "l’"
      ]
     },
     {
@@ -93,15 +91,13 @@
     {
      "id": "g7",
      "acceptedAnswers": [
-      "il",
-      "un"
+      "il"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "Una",
-      "La"
+      "Una"
      ]
     },
     {
@@ -121,15 +117,13 @@
     {
      "id": "g11",
      "acceptedAnswers": [
-      "il",
-      "un"
+      "il"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "Il",
-      "Un"
+      "Il"
      ]
     }
    ],

@@ -56,7 +56,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "Le intenzioni personali degli abitanti."
+     "text": "Le intenzioni personali degli abitanti del quartiere."
     },
     {
      "id": "o2",
@@ -78,7 +78,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "Nessuna immagine può contenere informazioni."
+     "text": "Nessuna immagine satellitare può contenere informazioni utili."
     },
     {
      "id": "o2",
@@ -86,7 +86,7 @@
     },
     {
      "id": "o3",
-     "text": "Conosce già tutte le risposte."
+     "text": "Conosce già tutte le risposte grazie ai giornali locali."
     }
    ],
    "correctOptionId": "o2"
@@ -124,11 +124,11 @@
     },
     {
      "id": "o2",
-     "text": "Il nome di chi stampa il cartellone."
+     "text": "Il nome della persona che stampa il cartellone finale."
     },
     {
      "id": "o3",
-     "text": "Il colore delle cartelle scolastiche."
+     "text": "Il colore delle cartelle usate dagli studenti del gruppo."
     }
    ],
    "correctOptionId": "o1"
@@ -141,7 +141,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "Devono tutte ripetere la stessa frase."
+     "text": "Devono confermare tutte la stessa conclusione iniziale."
     },
     {
      "id": "o2",
@@ -149,7 +149,7 @@
     },
     {
      "id": "o3",
-     "text": "Servono a evitare la passeggiata."
+     "text": "Servono a evitare la passeggiata nel quartiere."
     }
    ],
    "correctOptionId": "o2"
@@ -166,18 +166,18 @@
     },
     {
      "id": "o2",
-     "text": "Con una classifica degli abitanti."
+     "text": "Con una classifica dei quartieri migliori e peggiori della città."
     },
     {
      "id": "o3",
-     "text": "Con un verdetto definitivo su ogni problema."
+     "text": "Con un verdetto definitivo su ogni problema del quartiere."
     }
    ],
    "correctOptionId": "o1"
   }
  ],
  "reading": {
-  "text": "Secondo la spiegazione divulgativa dell’ESA, i satelliti di osservazione della Terra aiutano a studiare fenomeni come l’espansione urbana, gli incendi e le variazioni dei ghiacci. Le immagini dallo spazio offrono quindi un punto di osservazione utile per confrontare luoghi e momenti diversi. La pagina consultata risale al 2010: qui ne riprendiamo il principio generale, non l’elenco delle missioni allora in preparazione.\nImmaginiamo ora una classe che confronta due immagini della stessa città. Nella prima si vede un grande terreno libero; nella seconda quel terreno ospita edifici e strade. Un ragazzo conclude subito che la città è peggiorata. Una compagna gli chiede quali informazioni permettano di sostenerlo. L’immagine mostra una trasformazione, ma non racconta da sola chi abita nei nuovi edifici, quali servizi siano disponibili o quali decisioni abbiano preceduto i lavori.\nIl gruppo prepara allora due colonne: «osserviamo» e «vorremmo sapere». Nella prima scrive soltanto ciò che riesce a distinguere; nella seconda raccoglie le domande. Alcune zone sembrano più scure, ma questo basta per dire che contengano alberi? Le immagini sono state riprese nella stessa stagione? L’ombra di un edificio potrebbe essere scambiata per un oggetto diverso? Prima di discutere le conseguenze, occorre capire quanto sia affidabile il confronto.\nGli studenti decidono di aggiungere una passeggiata nel quartiere. Portano una mappa, annotano i luoghi accessibili e osservano come le persone usano gli spazi. Non fotografano i passanti per identificarli. Parlano con un bibliotecario, che suggerisce di cercare vecchi giornali locali. Le fonti non offrono tutte la stessa prospettiva: una mappa aiuta a orientarsi, un articolo riporta una discussione, un’immagine mostra una configurazione visibile in un certo momento.\nAlla fine il cartellone non contiene un verdetto definitivo. Presenta una trasformazione documentata, alcune possibili conseguenze e domande ancora aperte. Una studentessa propone il titolo «Vedere di più non significa sapere tutto». Il titolo riassume il lavoro senza svalutare gli strumenti: una nuova prospettiva diventa utile quando sappiamo quali domande può aiutare a risolvere. L’attività scolastica è inventata; la fonte dell’ESA sostiene il breve quadro iniziale sulle applicazioni dell’osservazione terrestre.\nPrima di esporre il cartellone, ogni gruppo rilegge le conclusioni di un altro. Deve distinguere un fatto osservabile da una spiegazione possibile e suggerire quale documento potrebbe aiutare a controllarla. Il confronto rende alcune frasi meno sicure, ma più precise.",
+  "text": "Secondo la spiegazione divulgativa dell’ESA, i satelliti di osservazione della Terra aiutano a studiare fenomeni come l’espansione urbana, gli incendi e le variazioni dei ghiacci. Le immagini dallo spazio offrono quindi un punto di osservazione utile per confrontare luoghi e momenti diversi.\nImmaginiamo ora una classe che confronta due immagini della stessa città. Nella prima si vede un grande terreno libero; nella seconda quel terreno ospita edifici e strade. Un ragazzo conclude subito che la città è peggiorata. Una compagna gli chiede quali informazioni permettano di sostenerlo. L’immagine mostra una trasformazione, ma non racconta da sola chi abita nei nuovi edifici, quali servizi siano disponibili o quali decisioni abbiano preceduto i lavori.\nIl gruppo prepara allora due colonne: «osserviamo» e «vorremmo sapere». Nella prima scrive soltanto ciò che riesce a distinguere; nella seconda raccoglie le domande. Alcune zone sembrano più scure, ma questo basta per dire che contengano alberi? Le immagini sono state riprese nella stessa stagione? L’ombra di un edificio potrebbe essere scambiata per un oggetto diverso? Prima di discutere le conseguenze, occorre capire quanto sia affidabile il confronto.\nGli studenti decidono di aggiungere una passeggiata nel quartiere. Portano una mappa, annotano i luoghi accessibili e osservano come le persone usano gli spazi. Non fotografano i passanti per identificarli. Parlano con un bibliotecario, che suggerisce di cercare vecchi giornali locali. Le fonti non offrono tutte la stessa prospettiva: una mappa aiuta a orientarsi, un articolo riporta una discussione, un’immagine mostra una configurazione visibile in un certo momento.\nAlla fine il cartellone non contiene un verdetto definitivo. Presenta una trasformazione documentata, alcune possibili conseguenze e domande ancora aperte. Una studentessa propone il titolo «Vedere di più non significa sapere tutto». Il titolo riassume il lavoro senza svalutare gli strumenti: una nuova prospettiva diventa utile quando sappiamo quali domande può aiutare a risolvere.\nPrima di esporre il cartellone, ogni gruppo rilegge le conclusioni di un altro. Deve distinguere un fatto osservabile da una spiegazione possibile e suggerire quale documento potrebbe aiutare a controllarla. Il confronto rende alcune frasi meno sicure, ma più precise.",
   "title": "Guardare una città dall’alto"
  }
 }

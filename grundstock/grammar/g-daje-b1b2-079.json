@@ -46,8 +46,8 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "Quando Nora [[g1]] (essere) piccola, suo nonno raccoglieva le fotografie del quartiere. Non [[g2]] (scrivere) quasi mai i nomi sul retro, perché riconosceva tutti. Dopo il trasloco, quelle persone [[g3]] (sembrare) sconosciute anche a lui. Un sabato Nora ha trovato una scatola sotto il tavolo della soffitta e [[g4]] (decidere) di portarla alla biblioteca di zona.\nPrima di uscire, aveva telefonato alla bibliotecaria e [[g5]] (chiedere) se qualcuno potesse aiutarla. La signora le aveva suggerito di non separare le immagini dalle buste. Nora [[g6]] (preparare) anche un quaderno, ma aveva dimenticato la matita sul tavolo.\nIn biblioteca [[g7]] (esserci) sei persone. Tutte [[g8]] (guardare) una fotografia della piazza, che un visitatore aveva ingrandito. La donna con cui Nora [[g9]] (parlare) per prima abitava proprio lì. Mentre raccontava, un ragazzo [[g10]] (notare) un’insegna quasi invisibile. Nessuno aveva visto prima quel particolare.\nAlla fine il gruppo [[g11]] (riconoscere) il negozio, ma non tutte le persone. Nora ha scritto soltanto i nomi sicuri; accanto agli altri [[g12]] (mettere) un punto interrogativo. Perciò il quaderno non è diventato un elenco di certezze, ma un invito a continuare la ricerca. Oggi la scatola resta in casa; in biblioteca si consultano le copie, accompagnate dalle domande ancora aperte.\nNei giorni successivi Nora ha organizzato un secondo incontro. Questa volta [[g13]] (chiedere, forma composta) ai partecipanti di portare un documento o una fotografia che aiutasse a controllare i ricordi. Non tutti ricordavano la stessa data e due persone attribuivano nomi diversi allo stesso negozio. La bibliotecaria ha suggerito di registrare entrambe le versioni, senza scegliere in fretta. Nora [[g14]] (aggiungere, forma composta) una colonna al quaderno: accanto a ogni informazione compariva la persona che l’aveva fornita. Per pubblicare un’immagine sarebbe servito anche verificare i diritti e chiedere le autorizzazioni necessarie. Il gruppo ha quindi deciso di cominciare con una descrizione del lavoro, lasciando le fotografie nell’archivio familiare. Cercare insieme non significava rendere pubblico tutto.",
+   "prompt": "Completa il testo con l’imperfetto, il passato prossimo o il trapassato prossimo. Usa le indicazioni tra parentesi.",
+   "text": "Quando Nora [[g1]] (essere) piccola, suo nonno raccoglieva le fotografie del quartiere. Non [[g2]] (scrivere) quasi mai i nomi sul retro, perché [[g3]] (riconoscere) tutti. Dopo il trasloco, quelle persone [[g4]] (sembrare) sconosciute anche a lui. Un sabato Nora ha trovato una scatola sotto il tavolo della soffitta e ha deciso di portarla alla biblioteca di zona.\nPrima di uscire, aveva telefonato alla bibliotecaria e [[g5]] (chiedere) se qualcuno potesse aiutarla. La signora le aveva suggerito di non separare le immagini dalle buste. Nora aveva preparato anche un quaderno, ma aveva dimenticato la matita sul tavolo.\nIn biblioteca [[g6]] (esserci) sei persone. Tutte [[g7]] (guardare) una fotografia della piazza, che un visitatore aveva ingrandito. La donna con cui Nora ha parlato per prima [[g8]] (abitare) proprio lì. Mentre [[g9]] (raccontare), un ragazzo [[g10]] (notare) un’insegna quasi invisibile. Nessuno aveva visto prima quel particolare.\nAlla fine il gruppo ha riconosciuto il negozio, ma non tutte le persone. Nora ha scritto soltanto i nomi sicuri; accanto agli altri ha messo un punto interrogativo. Perciò il quaderno non è diventato un elenco di certezze, ma un invito a continuare la ricerca. Oggi la scatola resta in casa; in biblioteca si consultano le copie, accompagnate dalle domande ancora aperte.\nNei giorni successivi Nora ha organizzato un secondo incontro. Questa volta ha chiesto ai partecipanti di portare un documento o una fotografia che aiutasse a controllare i ricordi. Non tutti [[g11]] (ricordare) la stessa data e due persone [[g12]] (attribuire) nomi diversi allo stesso negozio. La bibliotecaria ha suggerito di registrare entrambe le versioni, senza scegliere in fretta. Nora ha aggiunto una colonna al quaderno: accanto a ogni informazione [[g13]] (comparire) la persona che l’aveva fornita. Per pubblicare un’immagine sarebbe servito anche verificare i diritti e chiedere le autorizzazioni necessarie. Il gruppo ha quindi deciso di cominciare con una descrizione del lavoro, lasciando le fotografie nell’archivio familiare. Cercare insieme non significava rendere pubblico tutto.",
    "gaps": [
     {
      "id": "g1",
@@ -64,43 +64,44 @@
     {
      "id": "g3",
      "acceptedAnswers": [
-      "sembravano"
+      "riconosceva"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "ha deciso"
+      "sembravano"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "aveva chiesto"
+      "aveva chiesto",
+      "ha chiesto"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "aveva preparato"
+      "c’erano"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "c’erano"
+      "guardavano"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "guardavano"
+      "abitava"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "ha parlato"
+      "raccontava"
      ]
     },
     {
@@ -112,29 +113,23 @@
     {
      "id": "g11",
      "acceptedAnswers": [
-      "ha riconosciuto"
+      "ricordavano"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "ha messo"
+      "attribuivano"
      ]
     },
     {
      "id": "g13",
      "acceptedAnswers": [
-      "ha chiesto"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "ha aggiunto"
+      "compariva"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+   "promptHelp": "Ergänze den Text mit imperfetto, passato prossimo oder trapassato prossimo. Beachte die Angaben in Klammern."
   }
  ]
 }

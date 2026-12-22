@@ -46,10 +46,10 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.\n1. «legno» — materiale ricavato dagli alberi\n2. «cartone» — materiale spesso fatto di carta\n3. «metallo» — materiale come ferro o alluminio\n4. «stoffa» — materiale tessile\n5. «vetro» — materiale trasparente e fragile",
-   "modelAnswer": "1. nome di materiale\n2. nome di materiale\n3. nome di materiale\n4. nome di materiale\n5. nome di materiale",
-   "lines": 6,
-   "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform."
+   "prompt": "Trova nel testo il contrario delle parole indicate.\n1. buio\n2. grandi\n3. uguale\n4. approssimative\n5. stabile\n6. facile",
+   "modelAnswer": "1. luminoso\n2. piccoli\n3. diversa\n4. precise\n5. instabile\n6. difficile",
+   "lines": 7,
+   "promptHelp": "Finde im Text das Gegenteil der angegebenen Wörter."
   }
  ],
  "reading": {

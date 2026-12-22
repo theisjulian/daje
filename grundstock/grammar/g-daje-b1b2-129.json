@@ -50,31 +50,23 @@
    "items": [
     {
      "id": "p1",
-     "text": "Alla responsabile del"
+     "text": "Ho pagato la quota entro"
     },
     {
      "id": "p2",
-     "text": "centro civico: scrivo"
+     "text": "la scadenza indicata e"
     },
     {
      "id": "p3",
-     "text": "per segnalare un"
+     "text": "ho conservato"
     },
     {
      "id": "p4",
-     "text": "problema relativo al"
-    },
-    {
-     "id": "p5",
-     "text": "corso di fotografia"
-    },
-    {
-     "id": "p6",
-     "text": "iniziato lunedì."
+     "text": "la ricevuta."
     }
    ],
-   "explanation": "Alla responsabile del centro civico: scrivo per segnalare un problema relativo al corso di fotografia iniziato lunedì.",
-   "explanationHelp": "An die Leiterin des Bürgerzentrums: Ich schreibe, um auf ein Problem mit dem Fotokurs hinzuweisen, der am Montag begonnen hat.",
+   "explanation": "Ho pagato la quota entro la scadenza indicata e ho conservato la ricevuta.",
+   "explanationHelp": "Ich habe die Gebühr fristgerecht bezahlt und die Quittung aufbewahrt.",
    "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau."
   },
   {
@@ -85,23 +77,27 @@
    "items": [
     {
      "id": "p1",
-     "text": "Nell’annuncio erano"
+     "text": "Chiedo quindi se"
     },
     {
      "id": "p2",
-     "text": "indicati quattro"
+     "text": "sia possibile mantenere"
     },
     {
      "id": "p3",
-     "text": "incontri in"
+     "text": "il programma oppure"
     },
     {
      "id": "p4",
-     "text": "presenza."
+     "text": "proporre un’alternativa"
+    },
+    {
+     "id": "p5",
+     "text": "equivalente."
     }
    ],
-   "explanation": "Nell’annuncio erano indicati quattro incontri in presenza.",
-   "explanationHelp": "In der Anzeige waren vier Präsenztreffen angegeben."
+   "explanation": "Chiedo quindi se sia possibile mantenere il programma oppure proporre un’alternativa equivalente.",
+   "explanationHelp": "Ich frage daher, ob es möglich ist, das Programm beizubehalten oder eine gleichwertige Alternative anzubieten."
   },
   {
    "id": "q1s3",
@@ -111,27 +107,23 @@
    "items": [
     {
      "id": "p1",
-     "text": "Dopo il primo"
+     "text": "In caso contrario"
     },
     {
      "id": "p2",
-     "text": "incontro abbiamo ricevuto"
+     "text": "vorrei conoscere"
     },
     {
      "id": "p3",
-     "text": "una comunicazione: le"
+     "text": "le modalità"
     },
     {
      "id": "p4",
-     "text": "altre lezioni si"
-    },
-    {
-     "id": "p5",
-     "text": "sarebbero svolte online."
+     "text": "di rimborso."
     }
    ],
-   "explanation": "Dopo il primo incontro abbiamo ricevuto una comunicazione: le altre lezioni si sarebbero svolte online.",
-   "explanationHelp": "Nach dem ersten Treffen haben wir eine Mitteilung bekommen: Die übrigen Stunden sollten online stattfinden."
+   "explanation": "In caso contrario vorrei conoscere le modalità di rimborso.",
+   "explanationHelp": "Andernfalls möchte ich wissen, wie die Rückerstattung abläuft."
   },
   {
    "id": "q1s4",
@@ -141,31 +133,27 @@
    "items": [
     {
      "id": "p1",
-     "text": "Non discuto"
+     "text": "Non mi sembra"
     },
     {
      "id": "p2",
-     "text": "la competenza"
+     "text": "una pretesa eccessiva:"
     },
     {
      "id": "p3",
-     "text": "del docente;"
+     "text": "il servizio offerto"
     },
     {
      "id": "p4",
-     "text": "desidero però"
+     "text": "è diverso da"
     },
     {
      "id": "p5",
-     "text": "una spiegazione"
-    },
-    {
-     "id": "p6",
-     "text": "del cambiamento."
+     "text": "quello descritto."
     }
    ],
-   "explanation": "Non discuto la competenza del docente; desidero però una spiegazione del cambiamento.",
-   "explanationHelp": "Ich stelle die Kompetenz des Kursleiters nicht infrage; ich möchte aber eine Erklärung für die Änderung."
+   "explanation": "Non mi sembra una pretesa eccessiva: il servizio offerto è diverso da quello descritto.",
+   "explanationHelp": "Das scheint mir keine übertriebene Forderung: Die angebotene Leistung unterscheidet sich von der beschriebenen."
   },
   {
    "id": "q1s5",
@@ -175,31 +163,23 @@
    "items": [
     {
      "id": "p1",
-     "text": "Avevo scelto"
+     "text": "Resto disponibile"
     },
     {
      "id": "p2",
-     "text": "il corso"
+     "text": "a un colloquio"
     },
     {
      "id": "p3",
-     "text": "per usare"
+     "text": "per trovare"
     },
     {
      "id": "p4",
-     "text": "insieme agli"
-    },
-    {
-     "id": "p5",
-     "text": "altri la"
-    },
-    {
-     "id": "p6",
-     "text": "camera oscura."
+     "text": "un accordo."
     }
    ],
-   "explanation": "Avevo scelto il corso per usare insieme agli altri la camera oscura.",
-   "explanationHelp": "Ich hatte den Kurs gewählt, um zusammen mit den anderen die Dunkelkammer zu benutzen."
+   "explanation": "Resto disponibile a un colloquio per trovare un accordo.",
+   "explanationHelp": "Ich stehe für ein Gespräch zur Verfügung, um eine Einigung zu finden."
   }
  ]
 }

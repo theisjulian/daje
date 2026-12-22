@@ -50,28 +50,28 @@
    "pairs": [
     {
      "id": "p1",
-     "left": "candidatura",
-     "right": "Proposta di sé per un incarico."
+     "left": "iscrizione",
+     "right": "Registrazione del proprio nome per partecipare a un’attività."
     },
     {
      "id": "p2",
-     "left": "compenso",
-     "right": "Somma corrisposta per un lavoro."
+     "left": "accessibilità",
+     "right": "Possibilità per tutti di raggiungere e usare un luogo o un servizio."
     },
     {
      "id": "p3",
-     "left": "scadenza",
-     "right": "Termine entro cui completare un’attività."
+     "left": "requisito",
+     "right": "Condizione necessaria per essere ammessi."
     },
     {
      "id": "p4",
-     "left": "ricevuta",
-     "right": "Documento che prova un pagamento."
+     "left": "assemblea",
+     "right": "Riunione in cui un gruppo discute e prende decisioni."
     },
     {
      "id": "p5",
-     "left": "itinerario",
-     "right": "Percorso previsto per uno spostamento."
+     "left": "consenso",
+     "right": "Permesso esplicito dato da una persona."
     }
    ],
    "promptHelp": "Ordne jedem Begriff die passende Definition zu. Die Definitionen unterscheiden Bedeutungen, die in den Texten der Lerneinheit vorkommen. (Teil 1/2)"
@@ -84,28 +84,28 @@
    "pairs": [
     {
      "id": "p1",
-     "left": "didascalia",
-     "right": "Breve testo che accompagna un’immagine."
+     "left": "proposta",
+     "right": "Idea presentata perché altri la valutino."
     },
     {
      "id": "p2",
-     "left": "archivio",
-     "right": "Raccolta ordinata di documenti."
+     "left": "esclusione",
+     "right": "Fatto di restare fuori da un gruppo o da un’attività."
     },
     {
      "id": "p3",
-     "left": "bozza",
-     "right": "Versione provvisoria di un testo."
+     "left": "turno",
+     "right": "Periodo in cui tocca a una persona svolgere un compito."
     },
     {
      "id": "p4",
-     "left": "revisione",
-     "right": "Controllo e modifica di un lavoro."
+     "left": "questionario",
+     "right": "Serie di domande scritte per raccogliere opinioni."
     },
     {
      "id": "p5",
-     "left": "recapito",
-     "right": "Informazione utile per contattare una persona."
+     "left": "partecipante",
+     "right": "Persona che prende parte a un’attività."
     }
    ]
   }
