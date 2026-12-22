@@ -118,13 +118,13 @@ Oggi un’ora non basta per finire i compiti. → Ieri un’ora non … | è bas
 #lehrplan Jgst. 8 · verallgemeinernde Aussagen: si impersonale / si passivante in einfachen Zeiten (Einführung; Wiederholung in Lernjahr 2)
 #regel
 Con **si** + verbo parliamo di **tutti**, della **gente**. In tedesco si dice **man**.
-- **si** + verbo alla **3ª persona singolare**: _In Italia **si mangia** bene._ · _Come **si arriva** alla stazione?_
-- C’è un **nome plurale**? Allora il verbo va al **plurale**: _Al mercato **si vende** la frutta._ · _Al mercato **si vendono** le mele._
+- **si** + verbo alla **3ª persona singolare**: _In Italia **si vive** bene._ · _Come **si arriva** alla stazione?_
+- C’è un **nome plurale**? Allora il verbo va al **plurale**: _In biblioteca **si legge** un libro._ · _In biblioteca **si leggono** i giornali._
 - **non** va prima di **si**: _Al cinema **non si** parla._
 - Con **potere** e **dovere** + infinito: _Qui **si può** giocare._ · _A scuola **si deve** arrivare in orario._
 #regel-de
-**si** + Verb = deutsch **man**: _In Italia si mangia bene._ – In Italien isst man gut.
-Das Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabei, steht das Verb im **Plural**: _si vende la frutta_, aber _si vendono le mele_ (wörtlich: „die Äpfel werden verkauft“).
+**si** + Verb = deutsch **man**: _In Italia si vive bene._ – In Italien lebt man gut.
+Das Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabei, steht das Verb im **Plural**: _si legge un libro_, aber _si leggono i giornali_ (wörtlich: „die Zeitungen werden gelesen“).
 **non** steht vor si: _Al cinema non si parla._ Mit potere / dovere: _si può_ (man darf / kann), _si deve_ (man muss) + Infinitiv.
 #einstieg
 - Was macht man in deiner Schule, was macht man nicht? Sammelt Sätze mit „man“ und sagt sie auf Italienisch mit _si_.
@@ -134,7 +134,7 @@ Das Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabe
 ?zuordnen | Abbina la frase italiana alla frase tedesca. || Verbinde den italienischen Satz mit dem deutschen.
 A scuola si studia molto. = In der Schule lernt man viel.
 In classe non si mangia. = Im Klassenzimmer isst man nicht.
-In piazza si incontrano gli amici. = Auf dem Platz trifft man die Freunde.
+In piazza si beve un caffè. = Auf dem Platz trinkt man einen Kaffee.
 Dallo stadio si vede tutta la città. = Vom Stadion aus sieht man die ganze Stadt.
 Come si dice „Fahrrad“ in italiano? = Wie sagt man „Fahrrad“ auf Italienisch?
 In questo parco non si può giocare a calcio. = In diesem Park darf man nicht Fußball spielen.
@@ -184,12 +184,12 @@ Le tende non (potere) [si possono] mettere sulla spiaggia.
 In questo bar si [mangiano=>mangia] bene.
 In questa città si [parla=>parlano] due lingue.
 Qui [si non=>non si] può entrare con lo zaino.
-Al mercato si [vende=>vendono] i pomodori migliori della città.
+Al bar della stazione si [vende=>vendono] anche i biglietti dell’autobus.
 Come [si scrivono=>si scrive] il tuo cognome?
 Dalla torre si [vede=>vedono] tutte le piazze della città.
 In classe si [devono=>deve] fare attenzione.
-A merenda si [mangia=>mangiano] due panini.
-! Nessun nome o un nome singolare → verbo al singolare (si mangia, si scrive il cognome, si deve fare attenzione). Nome plurale → verbo al plurale (si parlano due lingue, si vendono i pomodori). non va prima di si. || Kein Nomen oder Nomen im Singular → Verb im Singular; Nomen im Plural → Verb im Plural; non steht vor si.
+In gita si [mangia=>mangiano] i panini preparati a casa.
+! Nessun nome o un nome singolare → verbo al singolare (si mangia, si scrive il cognome, si deve fare attenzione). Nome plurale → verbo al plurale (si parlano due lingue, si vendono i biglietti, si mangiano i panini). non va prima di si. || Kein Nomen oder Nomen im Singular → Verb im Singular; Nomen im Plural → Verb im Plural; non steht vor si.
 ?frei | Un ragazzo italiano viene nella tua scuola per una settimana. Spiegagli quattro o cinque regole con si (si può, non si può, si deve …). || Ein italienischer Junge kommt für eine Woche an deine Schule. Erkläre ihm vier oder fünf Regeln mit si.
 Zeilen: 5
 Nella mia scuola si comincia alle otto. In classe non si può usare il cellulare. Durante l’intervallo si mangia la merenda. Si devono fare i compiti ogni giorno. Il venerdì pomeriggio non si va a scuola.
@@ -197,7 +197,7 @@ Nella mia scuola si comincia alle otto. In classe non si può usare il cellulare
 @thema condizionale-regolare | Lehrplan · Sprachliche Mittel |  | Parlerei, prenderei, finirei: il condizionale dei verbi regolari | 3
 #lehrplan Jgst. 8 · condizionale semplice: Formen und Gebrauch (regelmäßige Verben; Wünsche, Ratschläge, gedachte Situationen)
 #regel
-Con il **condizionale** esprimiamo un **desiderio**, un **consiglio** o una situazione **immaginata**: _Mi **piacerebbe** visitare Roma._ · _Al posto tuo **studierei** di più._
+Con il **condizionale** esprimiamo un **desiderio**, un **consiglio** o una situazione **immaginata**: _Mi **piacerebbe** visitare Roma._ · _Al posto tuo **scriverei** a Luca._
 Si forma dall’**infinito** senza la **-e** finale + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**. Nei verbi in **-are** la **a** diventa **e**:
 | | parl**are** | prend**ere** | fin**ire** |
 | io | parl**erei** | prend**erei** | fin**irei** |
@@ -206,12 +206,12 @@ Si forma dall’**infinito** senza la **-e** finale + **-ei, -esti, -ebbe, -emmo
 | noi | parl**eremmo** | prend**eremmo** | fin**iremmo** |
 | voi | parl**ereste** | prend**ereste** | fin**ireste** |
 | loro | parl**erebbero** | prend**erebbero** | fin**irebbero** |
-Attenzione all’ortografia: cer**ch**erei, pa**gh**erei · comin**c**erei, man**g**erei.
+Attenzione all’ortografia: pa**gh**erei, spie**gh**erei (con **h**) · la**sc**erei, viag**g**erei (senza **i**).
 Alcuni verbi frequenti sono irregolari: essere → **sarei**, avere → **avrei**, fare → **farei**, andare → **andrei**. Conosci già: **vorrei, potrei, dovrei**.
 #regel-de
-Mit dem **Konditional** drückst du Wünsche, Ratschläge und gedachte Situationen aus – im Deutschen meist mit „würde“: _Mi piacerebbe visitare Roma._ (Ich würde gern Rom besuchen.) _Al posto tuo studierei di più._ (An deiner Stelle würde ich mehr lernen.)
+Mit dem **Konditional** drückst du Wünsche, Ratschläge und gedachte Situationen aus – im Deutschen meist mit „würde“: _Mi piacerebbe visitare Roma._ (Ich würde gern Rom besuchen.) _Al posto tuo scriverei a Luca._ (An deiner Stelle würde ich Luca schreiben.)
 Bildung: Infinitiv ohne **-e** + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**; bei Verben auf **-are** wird das **a** zu **e**: _parlare → parlerei_.
-Schreibung: _cercherei, pagherei_ (mit h, damit der Laut gleich bleibt) · _comincerei, mangerei_ (ohne i).
+Schreibung: _pagherei, spiegherei_ (mit h, damit der Laut gleich bleibt) · _lascerei, viaggerei_ (ohne i).
 Unregelmäßig: _sarei, avrei, farei, andrei_ (und schon bekannt: _vorrei, potrei, dovrei_).
 #einstieg
 - Was würdest du mit einem freien Tag machen? Sammelt Ideen auf Deutsch und sucht die italienischen Verben.
@@ -275,7 +275,7 @@ Marco [giocarebbe=>giocherebbe] a calcio tutto il giorno.
 Ragazzi, [preferirebbero=>preferireste] la pizza o la pasta?
 I miei genitori [comprerebbe=>comprerebbero] una casa al mare.
 Mi [piacerei=>piacerebbe] tanto visitare Venezia.
-! -are → -er- (mangerei, cercheremmo, giocherebbe; con h dopo c/g). Desinenze: io -ei, tu -esti, lui -ebbe, voi -este, loro -ebbero. Mi piace → mi piacerebbe. || -are → -er- (mit h nach c/g); auf die Endung der Person achten; mi piace → mi piacerebbe.
+! -are → -er-: mangerei (senza i), cercheremmo e giocherebbe (con h). Desinenze: io -ei, tu -esti, lui -ebbe, voi -este, loro -ebbero. Mi piace → mi piacerebbe. || -are → -er- (mangerei ohne i; cercheremmo, giocherebbe mit h); auf die Endung der Person achten; mi piace → mi piacerebbe.
 
 %übung schwer | Desideri e consigli
 ?sortieren | Che cosa esprime il condizionale in queste frasi? || Was drückt das Konditional in diesen Sätzen aus?
@@ -288,27 +288,28 @@ Dovresti telefonare alla nonna. > c
 Al posto tuo non mangerei tutte quelle patatine. > c
 Potresti aiutarmi con i compiti? > r
 Mi presteresti la tua bicicletta? > r
-Scusi, mi spiegherebbe la strada per la stazione? > r
-! Desiderio: mi piacerebbe, comprerei volentieri. Consiglio: al posto tuo …, dovresti … Richiesta gentile: una domanda (potresti …? mi presteresti …? mi spiegherebbe …?). || Wunsch: mi piacerebbe …; Rat: al posto tuo …, dovresti …; höfliche Bitte: eine Frage mit Konditional.
+Scusi, mi direbbe dov’è la stazione? > r
+! Desiderio: mi piacerebbe, comprerei volentieri. Consiglio: al posto tuo …, dovresti … Richiesta gentile: una domanda (potresti …? mi presteresti …? mi direbbe …?). || Wunsch: mi piacerebbe …; Rat: al posto tuo …, dovresti …; höfliche Bitte: eine Frage mit Konditional.
 ?frei | Immagina: hai un giorno libero a Roma con i tuoi amici. Che cosa fareste? Scrivi quattro o cinque frasi con il condizionale. || Stell dir vor: Du hast einen freien Tag in Rom mit deinen Freunden. Was würdet ihr machen? Schreibe vier oder fünf Sätze mit dem Konditional.
 Zeilen: 5
 La mattina visiteremmo il Colosseo. A pranzo mangeremmo una pizza in una piazza. Io comprerei una maglietta della Roma per mio fratello. Il pomeriggio prenderemmo il sole al parco. La sera passeggeremmo in centro e prenderemmo un gelato.
 
-@thema alterati-ino | Lehrplan · Sprachliche Mittel |  | Un gattino, una casina: il suffisso -ino | 4
+@thema alterati-ino | Lehrplan · Sprachliche Mittel |  | Un gattino, una scarpina: il suffisso -ino | 4
 #lehrplan Jgst. 8 · Wortschatz: einfache Wortbildungsmuster zur Modifizierung der Aussage (-ino; zu -issimo s. „Bellissimo!“)
 #regel
 Con **-ino / -ina** una cosa diventa **piccola** o **carina** (si chiama **diminutivo**):
-| il gatt**o** → il gatt**ino** | la cas**a** → la cas**ina** | il ragazz**o** → il ragazz**ino** |
-Si toglie l’ultima vocale e si aggiunge **-ino** (maschile) o **-ina** (femminile). Il plurale è regolare: _i gattini, le casine_.
-Funziona anche con alcuni aggettivi e avverbi: _piccolo → piccol**ino**_ (molto piccolo e carino).
-**Attenzione:** non tutte le parole in -ino sono piccole! _il vicino, il cugino, il giardino, lo zaino, il vino_ sono parole normali.
+| il gatt**o** → il gatt**ino** | la scarp**a** → la scarp**ina** | il ragazz**o** → il ragazz**ino** |
+Si toglie l’ultima vocale e si aggiunge **-ino** (maschile) o **-ina** (femminile). Il plurale è regolare: _i gattini, le scarpine_.
+Funziona anche con alcuni aggettivi e avverbi: _povero → pover**ino**_ (_Poverino!_ = mi dispiace per lui) · _bene → ben**ino**_ (abbastanza bene).
+Non tutte le parole prendono -ino: _la casa_ → di solito _la cas**etta**_ (lo impari nel secondo anno).
+**Attenzione:** non tutte le parole in -ino / -ina sono piccole! _la cucina, la piscina, la mattina_ sono parole normali.
 #regel-de
-Mit **-ino / -ina** wird etwas **klein** oder **niedlich** (Verkleinerungsform, ähnlich wie deutsch **-chen / -lein**): _il gatto → il gattino_ (Kätzchen), _la casa → la casina_ (Häuschen).
-Letzten Vokal weglassen, **-ino** (männlich) bzw. **-ina** (weiblich) anhängen; Plural regelmäßig: _i gattini, le casine_.
-**Achtung:** Nicht jedes Wort auf -ino ist eine Verkleinerung: _il vicino_ (Nachbar), _il cugino_ (Cousin), _il giardino_ (Garten), _lo zaino_ (Rucksack), _il vino_ (Wein).
+Mit **-ino / -ina** wird etwas **klein** oder **niedlich** (Verkleinerungsform, ähnlich wie deutsch **-chen / -lein**): _il gatto → il gattino_ (Kätzchen), _la scarpa → la scarpina_ (Schühchen, z. B. für Babys).
+Letzten Vokal weglassen, **-ino** (männlich) bzw. **-ina** (weiblich) anhängen; Plural regelmäßig: _i gattini, le scarpine_. Nicht jedes Wort nimmt -ino: „Häuschen“ heißt meist _la casetta_ (das lernst du im zweiten Lernjahr). Auch bei manchen Adjektiven und Adverbien: _Poverino!_ (Der Arme!), _benino_ (ganz gut).
+**Achtung:** Nicht jedes Wort auf -ino ist eine Verkleinerung: _la cucina_ (Küche), _la piscina_ (Schwimmbad), _la mattina_ (Morgen).
 #einstieg
 - Welche deutschen Wörter auf -chen oder -lein kennst du? Wie könnte man sie auf Italienisch sagen?
-- Wie nennen italienische Familien kleine Geschwister? _il fratellino, la sorellina_
+- Sucht auf einer italienischen Speisekarte Wörter auf -ino / -ina (z. B. _crostini, tortellini_). Was könnten sie bedeuten?
 
 %übung leicht | Piccolo piccolo
 ?luecke | Forma il diminutivo con -ino o -ina. || Bilde die Verkleinerungsform mit -ino oder -ina.
@@ -338,7 +339,7 @@ il vino > b
 ! sorellina, fratellino, nonnino, piedino, pomodorino vengono da sorella, fratello, nonno, piede, pomodoro. Vicino, cugino, giardino, zaino e vino sono parole normali: non vengono da un’altra parola. || Diese Verkleinerungen kommen von sorella, fratello …; vicino, cugino, giardino, zaino, vino sind eigene Wörter.
 
 %übung mittel | La famiglia di Lucia
-?luecke | Completa con il diminutivo della parola tra parentesi. || Ergänze die Verkleinerungsform des Wortes in Klammern.
+?luecke | Completa con il diminutivo in -ino / -ina della parola tra parentesi. || Ergänze die Verkleinerungsform auf -ino / -ina des Wortes in Klammern.
 Lucia abita in un (paese) [paesino] in Toscana: ci sono solo mille persone.
 Ha un (fratello) [fratellino] di quattro anni, Leo.
 La sera Leo dorme nel suo (letto) [lettino] con il gatto.
@@ -363,7 +364,7 @@ Alcune espressioni con **ci** e **ne** si usano moltissimo. Impara a memoria tut
 | **Non ci credo!** | per una notizia incredibile |
 | **Ci sto!** | per dire di sì a una proposta |
 | **Che ne pensi?** | per chiedere un’opinione |
-| **Ce l’ho.** / **Non ce l’ho.** | _Hai la penna? – Sì, ce l’ho._ |
+| **Ce l’ho.** / **Non ce l’ho.** | _Hai il libro? – Sì, ce l’ho._ |
 | **Non c’entra.** | non ha niente a che fare con questo |
 | **Ne ho abbastanza!** | basta, non ne voglio più |
 | **Non ne ho voglia.** | non ho voglia di farlo |
@@ -404,12 +405,12 @@ Quanti ne abbiamo oggi? = Den Wievielten haben wir heute?
 ?luecke wortkasten | Completa il dialogo con le espressioni del riquadro. Due espressioni non servono. || Ergänze den Dialog mit den Wendungen aus dem Kasten. Zwei Wendungen brauchst du nicht.
 Giulia: Sabato c’è la festa di Sara. Vieni anche tu? – Marco: Certo, [ci sto]!
 Giulia: Hai già la musica per la festa? – Marco: Sì, [ce l’ho] sul cellulare.
-Giulia: Ho un’idea: prepariamo una torta per Sara. [che ne pensi]?
-Marco: Buona idea! Ma tu sai cucinare? – Giulia: Io? Ho vinto un premio di cucina! – Marco: Davvero? [non ci credo]!
+Giulia: Ho un’idea: prepariamo una torta per Sara. [Che ne pensi]?
+Marco: Buona idea! Ma tu sai cucinare? – Giulia: Io? Ho vinto un premio di cucina! – Marco: Davvero? [Non ci credo]!
 Giulia: E Luca? Lui come sta? – Marco: Luca? Che cosa [c’entra] Luca adesso? Parliamo della festa!
 Giulia: E domani studiamo insieme per il compito di storia? – Marco: No, scusa, domani [non ne ho voglia].
 Giulia: Ma il compito è il quindici! Scusa, [quanti ne abbiamo] oggi? – Marco: Il tredici… Oh no, mancano solo due giorni!
-Marco: Uff, quante domande! [ne ho abbastanza]! Ci vediamo sabato.
+Marco: Uff, quante domande! [Ne ho abbastanza]! Ci vediamo sabato.
 + ce l’hai, che ne pensate
 ! ci sto (sì alla proposta) · ce l’ho (ho la musica) · che ne pensi? (opinione) · non ci credo (notizia incredibile) · c’entra (ha a che fare con) · non ne ho voglia · quanti ne abbiamo? (la data) · ne ho abbastanza (basta!). || ci sto = ich bin dabei · ce l’ho = ich habe es · che ne pensi? = was hältst du davon? · non ci credo = unglaublich · c’entra = hat damit zu tun · non ne ho voglia = keine Lust · quanti ne abbiamo? = welches Datum? · ne ho abbastanza = mir reicht’s.
 
@@ -433,17 +434,17 @@ Zeilen: 6
 #regel
 Alcuni verbi italiani hanno un oggetto **diverso dal tedesco**. Fai attenzione!
 **Oggetto diretto** (senza _a_) → pronomi **lo, la, li, le**:
-- **aiutare** qualcuno: _Aiuto la nonna. → **La** aiuto._ (anche: _L’aiuto._)
-- **ascoltare** qualcuno: _Ascolto il prof. → **Lo** ascolto._ (anche: _L’ascolto._)
-- **chiamare** qualcuno: _Chiamo Luca. → **Lo** chiamo._
-**Oggetto indiretto** (con _a_) → pronomi **gli, le**:
-- **telefonare a** qualcuno: _Telefono a Sara. → **Le** telefono._
-- **chiedere / domandare** qualcosa **a** qualcuno: _Chiedo l’ora a Marco. → **Gli** chiedo l’ora._
+- **aiutare** qualcuno: _Aiuto la zia. → **La** aiuto._ (anche: _L’aiuto._)
+- **ascoltare** qualcuno: _Ascolto il papà. → **Lo** ascolto._ (anche: _L’ascolto._)
+- **chiamare** qualcuno: _Chiamo Anna e Pietro. → **Li** chiamo._
+**Oggetto indiretto** (con _a_) → pronomi **gli** (a lui, a loro) e **le** (a lei):
+- **telefonare a** qualcuno: _Telefono a Chiara. → **Le** telefono._
+- **chiedere / domandare** qualcosa **a** qualcuno: _Chiedo la penna a Davide. → **Gli** chiedo la penna._
 **chiamare** e **telefonare** vogliono dire quasi la stessa cosa, ma: _**lo** chiamo_ – _**gli** telefono_.
 #regel-de
 Bei manchen Verben ist das Objekt im Italienischen anders als im Deutschen:
 - **aiutare** (helfen + Dativ) und **ascoltare** (zuhören + Dativ) haben ein **direktes** Objekt: _La aiuto._ (Ich helfe **ihr**.) _Lo ascolto._ (Ich höre **ihm** zu.)
-- **telefonare a** (anrufen + Akkusativ) und **chiedere / domandare a** (fragen + Akkusativ) haben ein **indirektes** Objekt: _Le telefono._ (Ich rufe **sie** an.) _Gli chiedo l’ora._ (Ich frage **ihn** nach der Uhrzeit.)
+- **telefonare a** (anrufen + Akkusativ) und **chiedere / domandare a** (fragen + Akkusativ) haben ein **indirektes** Objekt: _Le telefono._ (Ich rufe **sie** an.) _Gli chiedo la penna._ (Ich bitte **ihn** um den Stift.) **gli** steht für „a lui“ und „a loro“, **le** für „a lei“.
 - Vergleiche: _chiamare qualcuno_ → _lo chiamo_, aber _telefonare a qualcuno_ → _gli telefono_.
 #einstieg
 - Übersetzt wörtlich: „Ich helfe ihm.“ – „Ich rufe sie an.“ Was fällt euch beim Vergleich mit dem Italienischen auf?
@@ -486,7 +487,7 @@ I nonni abitano a Roma: [gli] telefoniamo ogni domenica.
 Luca è al parco: adesso [lo] chiamo.
 Le mie amiche hanno molti compiti: [le] aiuto io.
 Mia madre sa tutto sui computer: [le] domando sempre aiuto.
-! diretto: lo aiuto (l’aiuto), la ascoltiamo (l’ascoltiamo), lo chiamo, le aiuto (le amiche). indiretto: le telefono (a Giulia), gli chiedo (al ragazzo), gli telefoniamo (ai nonni), le domando (alla mamma). || direkt: lo, la, le (aiuto, ascoltiamo, chiamo); indirekt: le, gli (telefono, chiedo, domando).
+! diretto: lo aiuto (l’aiuto), la ascoltiamo (l’ascoltiamo), lo chiamo, le aiuto (le amiche). indiretto: le telefono (a Giulia), gli chiedo (al ragazzo), gli telefoniamo (ai nonni), le domando (a mia madre). || direkt: lo, la, le (aiuto, ascoltiamo, chiamo); indirekt: le, gli (telefono, chiedo, domando).
 
 %übung mittel | Con il pronome
 ?ergaenzen | Riscrivi la frase con un pronome. || Schreibe den Satz mit einem Pronomen neu.
@@ -496,17 +497,17 @@ Chiedo l’ora a un ragazzo. → … | Gli chiedo l’ora | Gli chiedo l’ora.
 Ascoltiamo i nonni. → … | Li ascoltiamo | Li ascoltiamo.
 Telefonate ai vostri amici? → … | Gli telefonate/Telefonate loro | Gli telefonate?
 Chiami la tua amica? → … | La chiami | La chiami?
-Domando alla prof. → … | Le domando | Le domando.
+Domando un esempio alla prof. → … | Le domando un esempio | Le domando un esempio.
 Aiutate la mamma? → … | La aiutate/L’aiutate | La aiutate?
 ! Senza a → lo, la, li, le (Lo aiuto, Li ascoltiamo, La chiami, La aiutate). Con a → gli, le (Le telefono, Gli chiedo, Gli telefonate, Le domando). || Ohne a → lo, la, li, le; mit a → gli, le.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli otto errori. Attenzione: in tedesco è diverso! || Korrigiere die acht Fehler. Achtung: Im Deutschen ist es anders!
 Telefono [Sara=>a Sara] stasera.
-Marco ha un problema: [gli=>lo] aiuto io.
+Davide non capisce la matematica: [gli=>lo] aiuto io.
 Ascolto [alla prof=>la prof] con attenzione.
 Chiedo [Luca=>a Luca] il suo numero.
-La nonna è sola: [la=>le] telefono ogni giorno.
+Mia zia abita a Milano: [la=>le] telefono ogni settimana.
 Aiuto [a mia sorella=>mia sorella] con l’inglese.
 Ecco Paolo: [lo=>gli] domando che ore sono.
 I miei cugini sono simpatici: [gli=>li] chiamo spesso.

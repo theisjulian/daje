@@ -40,8 +40,8 @@
   "difficulty": "leicht",
   "origin": "own",
   "order": 21,
-  "rule": "Con un **suffisso** cambiamo il significato di un nome (o di un aggettivo):\n| **-etto / -etta** | piccolo, carino | _la camera → la camer**etta** · il giro → il gir**etto**_ |\n| **-one / -ona** | grande | _il ragazzo → il ragazz**one** · il bicchiere → il bicchier**one**_ |\n| **-accio / -accia** | brutto, cattivo | _il tempo → il temp**accio** · la parola → la parol**accia**_ |\nSpesso un nome femminile con **-one** diventa maschile: _la macchina → il macchin**one**_.\nIl prefisso **s-** davanti a un aggettivo o a un verbo spesso dà il **contrario**: _contento → **s**contento · caricare → **s**caricare_.\n**Attenzione:** non tutte le parole in -etto, -one, -accio sono alterate: _il rubinetto, il mattone, il burrone_ sono parole normali. E non ogni parola con s- è un contrario: _la scuola, lo sport, studiare_.",
-  "ruleHelp": "Mit einer Nachsilbe veränderst du die Bedeutung: **-etto / -etta** = klein, niedlich (_la cameretta_ = das Kinderzimmer, kleine Zimmer) · **-one / -ona** = groß (_il ragazzone_ = großer, kräftiger Junge) · **-accio / -accia** = schlecht, hässlich (_il tempaccio_ = Mistwetter, _la parolaccia_ = Schimpfwort). Weibliche Nomen werden mit -one oft männlich: _la macchina → il macchinone_.\nDie Vorsilbe **s-** drückt oft das **Gegenteil** aus (wie deutsch „un-“ oder „ent-“): _scontento_ (unzufrieden), _scaricare_ (entladen).\n**Achtung:** _il rubinetto_ (Wasserhahn), _il mattone_ (Ziegelstein), _il burrone_ (Schlucht) sind eigene Wörter, keine Verkleinerungen oder Vergrößerungen."
+  "rule": "Con un **suffisso** cambiamo il significato di un nome (o di un aggettivo):\n| **-etto / -etta** | piccolo, carino | _la camera → la camer**etta** · il lago → il la**gh**etto_ |\n| **-one / -ona** | grande | _il ragazzo → il ragazz**one** · il bicchiere → il bicchier**one**_ |\n| **-accio / -accia** | brutto, cattivo | _il tempo → il temp**accio** · la parola → la parol**accia**_ |\nSpesso un nome femminile con **-one** diventa maschile: _la macchina → il macchin**one**_.\nIl prefisso **s-** davanti a un aggettivo, a un nome o a un verbo spesso dà il **contrario**: _contento → **s**contento · caricare → **s**caricare_.\n**Attenzione:** non tutte le parole in -etto, -one, -accio sono alterate: _il rubinetto, il mattone, il burrone_ sono parole normali. E non tutte le parole con s- indicano il contrario: _la scuola, lo sport, studiare_.",
+  "ruleHelp": "Mit einer Nachsilbe veränderst du die Bedeutung: **-etto / -etta** = klein, niedlich (_la cameretta_ = kleines Zimmer, Kinderzimmer; _il laghetto_ = kleiner See) · **-one / -ona** = groß (_il ragazzone_ = großer, kräftiger Junge) · **-accio / -accia** = schlecht, hässlich (_il tempaccio_ = Mistwetter, _la parolaccia_ = Schimpfwort). Weibliche Nomen werden mit -one oft männlich: _la macchina → il macchinone_.\nDie Vorsilbe **s-** drückt oft das **Gegenteil** aus (wie deutsch „un-“ oder „ent-“): _scontento_ (unzufrieden), _scaricare_ (entladen).\n**Achtung:** _il rubinetto_ (Wasserhahn), _il mattone_ (Ziegelstein), _il burrone_ (Schlucht) sind eigene Wörter, keine Verkleinerungen oder Vergrößerungen."
  },
  "questions": [
   {
@@ -135,7 +135,7 @@
  ],
  "teacherNotes": {
   "warmup": [
-   "Wie heißt auf Deutsch ein „Mistwetter“, ein „Riesenbuch“, ein „Häuschen“? Welche italienischen Nachsilben passen?",
+   "Im Deutschen sagt man „Mistwetter“, „Riesenglas“, „Häuschen“. Welche italienischen Nachsilben könnten dazu passen?",
    "Kennt ihr italienische Wörter auf -one, die gar nicht „groß“ bedeuten?"
   ]
  }

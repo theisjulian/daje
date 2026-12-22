@@ -6,9 +6,9 @@
  "title": "Piccolo piccolo",
  "language": "it",
  "level": "A1",
- "description": "Un gattino, una casina: il suffisso -ino · Piccolo piccolo · livello facile.",
+ "description": "Un gattino, una scarpina: il suffisso -ino · Piccolo piccolo · livello facile.",
  "topics": [
-  "Un gattino, una casina: il suffisso -ino",
+  "Un gattino, una scarpina: il suffisso -ino",
   "Grammatik"
  ],
  "sources": [
@@ -36,12 +36,12 @@
  },
  "grammar": {
   "topic": "ecco1-alterati-ino",
-  "topicTitle": "Un gattino, una casina: il suffisso -ino",
+  "topicTitle": "Un gattino, una scarpina: il suffisso -ino",
   "difficulty": "leicht",
   "origin": "own",
   "order": 41,
-  "rule": "Con **-ino / -ina** una cosa diventa **piccola** o **carina** (si chiama **diminutivo**):\n| il gatt**o** → il gatt**ino** | la cas**a** → la cas**ina** | il ragazz**o** → il ragazz**ino** |\nSi toglie l’ultima vocale e si aggiunge **-ino** (maschile) o **-ina** (femminile). Il plurale è regolare: _i gattini, le casine_.\nFunziona anche con alcuni aggettivi e avverbi: _piccolo → piccol**ino**_ (molto piccolo e carino).\n**Attenzione:** non tutte le parole in -ino sono piccole! _il vicino, il cugino, il giardino, lo zaino, il vino_ sono parole normali.",
-  "ruleHelp": "Mit **-ino / -ina** wird etwas **klein** oder **niedlich** (Verkleinerungsform, ähnlich wie deutsch **-chen / -lein**): _il gatto → il gattino_ (Kätzchen), _la casa → la casina_ (Häuschen).\nLetzten Vokal weglassen, **-ino** (männlich) bzw. **-ina** (weiblich) anhängen; Plural regelmäßig: _i gattini, le casine_.\n**Achtung:** Nicht jedes Wort auf -ino ist eine Verkleinerung: _il vicino_ (Nachbar), _il cugino_ (Cousin), _il giardino_ (Garten), _lo zaino_ (Rucksack), _il vino_ (Wein)."
+  "rule": "Con **-ino / -ina** una cosa diventa **piccola** o **carina** (si chiama **diminutivo**):\n| il gatt**o** → il gatt**ino** | la scarp**a** → la scarp**ina** | il ragazz**o** → il ragazz**ino** |\nSi toglie l’ultima vocale e si aggiunge **-ino** (maschile) o **-ina** (femminile). Il plurale è regolare: _i gattini, le scarpine_.\nFunziona anche con alcuni aggettivi e avverbi: _povero → pover**ino**_ (_Poverino!_ = mi dispiace per lui) · _bene → ben**ino**_ (abbastanza bene).\nNon tutte le parole prendono -ino: _la casa_ → di solito _la cas**etta**_ (lo impari nel secondo anno).\n**Attenzione:** non tutte le parole in -ino / -ina sono piccole! _la cucina, la piscina, la mattina_ sono parole normali.",
+  "ruleHelp": "Mit **-ino / -ina** wird etwas **klein** oder **niedlich** (Verkleinerungsform, ähnlich wie deutsch **-chen / -lein**): _il gatto → il gattino_ (Kätzchen), _la scarpa → la scarpina_ (Schühchen, z. B. für Babys).\nLetzten Vokal weglassen, **-ino** (männlich) bzw. **-ina** (weiblich) anhängen; Plural regelmäßig: _i gattini, le scarpine_. Nicht jedes Wort nimmt -ino: „Häuschen“ heißt meist _la casetta_ (das lernst du im zweiten Lernjahr). Auch bei manchen Adjektiven und Adverbien: _Poverino!_ (Der Arme!), _benino_ (ganz gut).\n**Achtung:** Nicht jedes Wort auf -ino ist eine Verkleinerung: _la cucina_ (Küche), _la piscina_ (Schwimmbad), _la mattina_ (Morgen)."
  },
  "questions": [
   {
@@ -107,7 +107,7 @@
  "teacherNotes": {
   "warmup": [
    "Welche deutschen Wörter auf -chen oder -lein kennst du? Wie könnte man sie auf Italienisch sagen?",
-   "Wie nennen italienische Familien kleine Geschwister? _il fratellino, la sorellina_"
+   "Sucht auf einer italienischen Speisekarte Wörter auf -ino / -ina (z. B. _crostini, tortellini_). Was könnten sie bedeuten?"
   ]
  }
 }
