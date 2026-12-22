@@ -10014,3 +10014,13 @@ dialog[tabindex='-1']:focus { outline: none; }
   .stat-box span { font-size: 12px !important; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }
 }
 .day-bar .bar-space { background: color-mix(in srgb, var(--fill) 70%, transparent); }
+/* Verben-Tabelle auf dem Handy: Block statt Tabelle, damit jede Zeile exakt gleich ausgerichtet ist */
+@media (max-width: 560px) {
+  .vb-table, .vb-table tbody { display: block; width: 100%; }
+  .vb-table tr { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 8px; align-items: center; width: 100%; padding: 6px 0; }
+  .vb-table tr + tr { border-top: 1px solid var(--hairline) !important; border-radius: 0 !important; }
+  .vb-table tr + tr td, .vb-table tr + tr th { border-top: 0 !important; }
+  .vb-table th, .vb-table td { width: auto !important; padding: 2px 0 !important; }
+  .vb-table td.vb-fb { grid-column: 2; padding: 4px 0 2px 4px !important; min-width: 0; }
+  .vb-table td.vb-fb:empty { display: none; }
+}
