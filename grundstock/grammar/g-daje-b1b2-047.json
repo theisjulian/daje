@@ -108,7 +108,7 @@
    ],
    "explanation": "chiude il sabato a mezzanotte → chiude il sabato a mezzogiorno: Ripristinare l’orario della lettera. · chiusura pomeridiana → apertura pomeridiana: Si propone di aprire. · dentro casa → lontano da casa: Il corso è lontano. · manubri → manuali: Manuali sono libri; manubri appartengono a biciclette o attrezzi. · questionario in forno → questionario online: Online indica il canale digitale. · posto rumorosamente → posto tranquillo: Serve un aggettivo appropriato al nome. · periodo di pioggia → periodo di prova: Si propone una sperimentazione. · personaggio → personale: Qui personale significa chi lavora nel servizio.",
    "explanationHelp": "chiude il sabato a mezzanotte → chiude il sabato a mezzogiorno: Die Uhrzeit aus dem Brief wiederherstellen. · chiusura pomeridiana → apertura pomeridiana: Vorgeschlagen wird, zu öffnen. · dentro casa → lontano da casa: Der Kurs ist weit weg. · manubri → manuali: „manuali“ sind Bücher; „manubri“ gehören zu Fahrrädern oder Sportgeräten. · questionario in forno → questionario online: „online“ bezeichnet den digitalen Weg. · posto rumorosamente → posto tranquillo: Nötig ist ein Adjektiv, das zum Nomen passt. · periodo di pioggia → periodo di prova: Vorgeschlagen wird ein Versuch. · personaggio → personale: „personale“ meint hier die Menschen, die dort arbeiten.",
-   "promptHelp": "Korrigiere die Fehler."
+   "promptHelp": "Korrigiere die veränderten Wörter, indem du diese Fassung mit den beiden Briefen aus derselben Lektion vergleichst. Im Text sind 8 Stellen zu korrigieren."
   }
  ]
 }

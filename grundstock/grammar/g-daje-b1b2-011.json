@@ -49,7 +49,7 @@
    "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\nLo avevamo costruito",
    "modelAnswer": "Lo = il plastico.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „Lo avevamo costruito“"
   },
   {
    "id": "q1r2",

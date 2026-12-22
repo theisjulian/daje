@@ -49,7 +49,7 @@
       "prompt": "Leggi il nuovo pannello della mostra preparata nell’attività 90.\nQuali tre gruppi di parole presenta il pannello?",
       "modelAnswer": "Parti della testa, del tronco e degli arti.",
       "lines": 3,
-      "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+      "promptHelp": "Lies die neue Tafel der Ausstellung, die in Aufgabe 90 vorbereitet wurde. Welche drei Wortgruppen stellt die Tafel vor?"
     },
     {
       "id": "q1r2",
@@ -139,7 +139,7 @@
           "category": "c3"
         }
       ],
-      "promptHelp": "Ordne die Wörter den Gruppen zu."
+      "promptHelp": "Finde die Wörter auf der Ausstellungstafel wieder und ordne sie nach Kopf, Rumpf und Gliedmaßen. Nutze den Text derselben Lektion, keine Liste ohne Zusammenhang. (Teil 1/2)"
     },
     {
       "id": "q2b",

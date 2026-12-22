@@ -49,7 +49,7 @@
    "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. (parte 1/2)\n1. prendili\n2. mettili\n3. non appenderli\n4. usala\n5. Controllale\n6. dille\n7. prepara\n8. lascia\n9. Non spostare\n10. scegli",
    "modelAnswer": "1. prendere + li\n2. mettere + li\n3. non appendere + li\n4. usare + la\n5. controllare + le\n6. dire + le\n7. preparare\n8. lasciare\n9. non spostare\n10. scegliere",
    "lines": 11,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. (Teil 1/2)"
   },
   {
    "id": "q1b",

@@ -75,7 +75,7 @@
    ],
    "explanation": "Ti va di mangiare qualcosa dopo?",
    "explanationHelp": "Hast du Lust, danach etwas zu essen?",
-   "promptHelp": "Bring die Teile in die richtige Reihenfolge."
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge."
   },
   {
    "id": "q2s1",
@@ -182,13 +182,13 @@
     "Lei legge il programma."
    ],
    "modelAnswer": "Noi leggiamo il programma.",
-   "promptHelp": "Schreibe den Satz richtig."
+   "promptHelp": "Korrigiere in jedem Satz einen Fehler. Satz: „Noi legge il programma.“"
   },
   {
    "id": "q5s2",
    "type": "short_answer",
    "prompt": "Le fotografie? Li porto io.",
-   "promptHelp": "Korrigiere den Fehler im Satz.",
+   "promptHelp": "Korrigiere den Fehler im Satz „Le fotografie? Li porto io.“.",
    "acceptedAnswers": [
     "Le fotografie? Le porto io."
    ],
@@ -198,7 +198,7 @@
    "id": "q5s3",
    "type": "short_answer",
    "prompt": "Sara hanno i cartelloni.",
-   "promptHelp": "Korrigiere den Fehler im Satz.",
+   "promptHelp": "Korrigiere den Fehler im Satz „Sara hanno i cartelloni.“.",
    "acceptedAnswers": [
     "Sara ha i cartelloni."
    ],
@@ -208,7 +208,7 @@
    "id": "q5s4",
    "type": "short_answer",
    "prompt": "Tu preferisce la pizza?",
-   "promptHelp": "Korrigiere den Fehler im Satz.",
+   "promptHelp": "Korrigiere den Fehler im Satz „Tu preferisce la pizza?“.",
    "acceptedAnswers": [
     "Tu preferisci la pizza?",
     "Preferisci la pizza?",

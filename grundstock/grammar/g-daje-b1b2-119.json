@@ -49,7 +49,7 @@
    "prompt": "Riscrivi «La corsa a coppie» con Giulio ed Elio al posto di Giulia ed Eva. Mantieni i tempi; cambia nomi, accordi e pronomi necessari.",
    "modelAnswer": "La squadra della scuola aveva preparato una corsa a coppie nel parco. Il regolamento prevedeva che i compagni arrivassero insieme, non che uno aspettasse l’altro soltanto alla fine. Giulio correva più velocemente di Elio e all’inizio pensava che avrebbe dovuto rallentare senza ottenere nulla in cambio.\nPrima della partenza i due ragazzi hanno parlato del percorso. Elio aveva osservato bene la mappa e aveva individuato alcuni punti in cui era facile sbagliare direzione. Giulio invece aveva provato la salita e sapeva dove conveniva mantenere un ritmo regolare. Si sono divisi i compiti senza fare una gara fra le proprie capacità.\nDurante la corsa Giulio ha preso una curva troppo presto. Elio lo ha chiamato e i due sono tornati sul percorso. Poco dopo Elio ha rallentato. Giulio ha adattato il passo e ha proposto di ripartire insieme dopo una breve pausa. Nessuno dei due ha accusato l’altro.\nAll’arrivo non erano primi, ma avevano rispettato la regola che rendeva diversa quella corsa. L’organizzatore ha chiesto a ogni coppia che cosa avesse imparato. Giulio ha risposto che conoscere il percorso contava quanto essere veloci; Elio ha aggiunto che chiedere di rallentare non significava rinunciare. La gara è immaginaria e non offre indicazioni per un allenamento reale.",
    "lines": 15,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Schreibe „La corsa a coppie“ neu, mit Giulio und Elio statt Giulia und Eva. Behalte die Zeitformen bei; ändere Namen, Angleichungen und die nötigen Pronomen."
   }
  ],
  "reading": {

@@ -49,7 +49,7 @@
    "prompt": "Analizza infinito, modo, tempo e persona: passato remoto. (parte 1/2)\n1. noi: «invitammo»\n2. io: «ricevei»\n3. tu: «osservasti»\n4. noi: «ascoltammo»\n5. voi: «vendeste»\n6. voi: «temeste»\n7. voi: «faceste»\n8. io: «venni»\n9. loro: «fecero»",
    "modelAnswer": "1. invitare — indicativo — passato remoto — noi\n2. ricevere — indicativo — passato remoto — io\n3. osservare — indicativo — passato remoto — tu\n4. ascoltare — indicativo — passato remoto — noi\n5. vendere — indicativo — passato remoto — voi\n6. temere — indicativo — passato remoto — voi\n7. fare — indicativo — passato remoto — voi\n8. venire — indicativo — passato remoto — io\n9. fare — indicativo — passato remoto — loro",
    "lines": 10,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Bestimme Infinitiv, Modus, Zeitform und Person: passato remoto. (Teil 1/2)"
   },
   {
    "id": "q1b",

@@ -49,7 +49,7 @@
    "prompt": "Analizza le espressioni nel contesto. Indica se ogni espressione risponde alla domanda «quando?» (tempo, frequenza) o «quanto?» (quantità, durata). (parte 1/2)\n1. In queste settimane\n2. molto\n3. troppo tempo\n4. Quando finisco i compiti\n5. subito\n6. La sera\n7. Da lunedì\n8. Due pomeriggi alla settimana",
    "modelAnswer": "1. quando\n2. quanto\n3. quanto\n4. quando\n5. quando\n6. quando\n7. quando\n8. quando / frequenza",
    "lines": 9,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib an, ob jeder Ausdruck auf die Frage „quando?“ (wann? – Zeitpunkt, Häufigkeit) oder „quanto?“ (wie viel/wie lange? – Menge, Dauer) antwortet. (Teil 1/2)"
   },
   {
    "id": "q1b",

@@ -75,7 +75,7 @@
    ],
    "explanation": "Alla responsabile del centro civico: scrivo per segnalare un problema relativo al corso di fotografia iniziato lunedì.",
    "explanationHelp": "An die Leiterin des Bürgerzentrums: Ich schreibe, um auf ein Problem mit dem Fotokurs hinzuweisen, der am Montag begonnen hat.",
-   "promptHelp": "Bring die Teile in die richtige Reihenfolge."
+   "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt."
   },
   {
    "id": "q1s2",

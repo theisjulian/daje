@@ -55,7 +55,7 @@
    "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nIl testo promette un ingresso ufficiale per saltare la fila?",
    "modelAnswer": "No.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Verspricht der Text einen offiziellen Eintritt ohne Anstehen?"
   },
   {
    "id": "q1r2",

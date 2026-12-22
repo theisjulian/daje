@@ -260,7 +260,7 @@
      ]
     }
    ],
-   "promptHelp": "Schreibe Infinitiv und Zeitform, getrennt durch einen Strichpunkt (Beispiel: andare; presente)."
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente)."
   }
  ],
  "reading": {

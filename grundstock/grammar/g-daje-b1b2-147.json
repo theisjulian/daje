@@ -71,7 +71,7 @@
    ],
    "explanation": "Cara Elisa, quando leggerai questa lettera sarò già sul treno.",
    "explanationHelp": "Liebe Elisa, wenn du diesen Brief liest, sitze ich schon im Zug.",
-   "promptHelp": "Bring die Teile in die richtige Reihenfolge."
+   "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau."
   },
   {
    "id": "q1s2",

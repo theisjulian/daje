@@ -49,7 +49,7 @@
    "prompt": "Rispondi in base al testo. Usa parole tue e indica il passaggio che giustifica la risposta.\nChi ha difficoltà a frequentare la biblioteca durante la settimana?",
    "modelAnswer": "Bianca, perché segue un corso lontano da casa.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Antworte auf Grundlage des Textes. Verwende eigene Worte und gib die Textstelle an, die deine Antwort belegt. Wer hat Schwierigkeiten, unter der Woche in die Bibliothek zu gehen?"
   },
   {
    "id": "q1r2",

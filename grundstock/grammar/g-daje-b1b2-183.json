@@ -49,7 +49,7 @@
    "prompt": "Individua nelle trasformazioni soggetto, agente, tempo e ausiliare. Esegui la trasformazione richiesta; per andare spiega il valore di obbligo. (parte 1/2)\n1. Passivo: La classe ha preparato la mostra.\n2. Passivo: I lettori hanno corretto le didascalie.\n3. Passivo: La bibliotecaria conservava i documenti.\n4. Passivo con venire: Il personale controllava le finestre.\n5. Passivo: Il gruppo ha scelto gli oggetti.\n6. Passivo: La redazione pubblicava gli avvisi.",
    "modelAnswer": "1. La mostra è stata preparata dalla classe.\n2. Le didascalie sono state corrette dai lettori.\n3. I documenti erano conservati dalla bibliotecaria.\n4. Le finestre venivano controllate dal personale.\n5. Gli oggetti sono stati scelti dal gruppo.\n6. Gli avvisi erano pubblicati dalla redazione.",
    "lines": 7,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Bestimme bei den Umformungen Subjekt, Urheber der Handlung (agente), Zeitform und Hilfsverb. Führe die verlangte Umformung durch; erkläre bei „andare“ die Bedeutung der Pflicht (‚muss‘). (Teil 1/2)"
   },
   {
    "id": "q1b",

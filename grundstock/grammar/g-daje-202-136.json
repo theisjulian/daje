@@ -49,7 +49,7 @@
    "prompt": "Racconta l’infanzia di Alma: lei. Quando il testo parla del gruppo di bambini, usa loro.",
    "modelAnswer": "Quando Alma era piccola, abitava in un edificio con un cortile grande. Non c’erano automobili nel cortile e i bambini avevano molto spazio. Ogni pomeriggio scendeva dopo i compiti e chiamava gli amici dalle finestre. Sua nonna sedeva su una panchina e parlava con i vicini. Alcune persone coltivavano piante in vecchi vasi; altre riparavano oggetti davanti alle cantine. Alma portava un quaderno e disegnava quello che vedeva. Le piacevano soprattutto le biciclette, perché ogni ruota aveva forme difficili da riprodurre.\nD’estate restavano fuori fino a tardi. Inventavano giochi, dividevano il cortile in piccoli territori e cambiavano le regole quando arrivava qualcuno di nuovo. Se litigavano, la nonna li ascoltava e chiedeva loro di spiegare il problema. Non decideva subito chi aveva ragione. Una sera un vicino ha portato un vecchio proiettore e ha appeso un telo bianco. Hanno guardato fotografie del quartiere e hanno riconosciuto alcuni luoghi. Prima del loro palazzo c’era un giardino: per lei era una scoperta. Da quella sera ha cominciato a chiedere storie agli adulti. Oggi il cortile è cambiato, ma quando torna riconosce ancora la panchina. Le ricorda un tempo in cui una piccola avventura poteva cominciare proprio sotto casa.",
    "lines": 15,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Erzähle Almas Kindheit in der Form „lei“. Wenn der Text von der Kindergruppe spricht, verwende „loro“."
   }
  ],
  "reading": {

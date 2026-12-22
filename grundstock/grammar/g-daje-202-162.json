@@ -49,7 +49,7 @@
    "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 1/2)\n1. raccontarti\n2. mi ha aiutata\n3. Gli abbiamo consegnato\n4. lui ci ha mostrato\n5. ci ha mostrato\n6. l’ho provato\n7. l’ho lasciato\n8. l’ho salutata",
    "modelAnswer": "1. alla zia\n2. Alina\n3. al tecnico\n4. il tecnico\n5. ad Alina e Ilaria\n6. il comando\n7. il comando\n8. la madre",
    "lines": 9,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 1/2)"
   },
   {
    "id": "q1b",

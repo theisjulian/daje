@@ -49,7 +49,7 @@
    "prompt": "Riscrivi il messaggio rivolgendoti a Teo e Nina: usa voi. Elia continua a parlare di sé in prima persona.",
    "modelAnswer": "Ciao Teo e Nina, vi spiego come arrivare al nostro laboratorio. Voi partite dalla piazza della stazione e attraversate il giardino. Camminate lungo il viale alberato e osservate i cartelli blu. Al piccolo cinema girate a sinistra, poi continuate fino al ponte. Non attraversate il ponte: prima del fiume trovate una strada sulla destra. Passate davanti a una panetteria e cercate un cancello verde. Quando arrivate, suonate il campanello con il disegno di una ruota. Io lavoro nella stanza al piano terra e vi apro subito. Se non trovate l’ingresso, telefonate al centro e chiedete di me. Di solito il percorso dura quindici minuti. Portate il quaderno, perché oggi progettiamo una nuova insegna. Dopo il laboratorio prepariamo insieme una merenda. Se piove, aspettate nell’atrio della stazione: vi raggiungo lì. A presto, Elia.",
    "lines": 15,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Schreibe die Nachricht neu und sprich dabei Teo und Nina an: Verwende „voi“. Elia spricht weiterhin in der ersten Person von sich."
   }
  ],
  "reading": {

@@ -49,7 +49,7 @@
    "prompt": "Trasforma il messaggio in un resoconto su Chiara. Mantieni il presente per la situazione attuale.",
    "modelAnswer": "A Chiara è successa una cosa spiacevole. Ha letto un messaggio del suo gruppo e ha pensato: «I compagni vogliono lavorare senza di me». Si è arrabbiata e ha risposto troppo in fretta. Ha scritto che il progetto non le interessava più. Poi una compagna le ha telefonato e le ha spiegato la situazione: l’incontro era soltanto per chi doveva montare il video. Chiara, invece, doveva preparare il testo con un altro compagno. Poi ha letto l’ultimo messaggio: i compiti erano indicati chiaramente.\nAdesso si vergogna un po’. I suoi amici la conoscono e sanno che tiene molto al progetto, però le sue parole li hanno feriti. Ha chiesto scusa nella chat e ha proposto di parlarne a scuola. La sua compagna le ha risposto con gentilezza. Le ha detto che anche lei qualche volta interpreta male un messaggio breve. Domani incontrerà gli altri e ascolterà quello che vogliono dirle. La prossima volta leggerà tutto con calma e farà una domanda prima di reagire. Non vuole decidere al posto degli altri che cosa pensano.",
    "lines": 15,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Mach aus der Nachricht einen Bericht über Chiara. Behalte für die aktuelle Situation das Präsens bei."
   }
  ],
  "reading": {

@@ -49,7 +49,7 @@
    "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\nLo aggiorno",
    "modelAnswer": "Lo = il registro.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „Lo aggiorno“"
   },
   {
    "id": "q1r2",

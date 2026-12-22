@@ -77,7 +77,7 @@
    "prompt": "Forma e riconosci i superlativi, mantenendo il genere richiesto.\n1. molto piccolo → superlativo assoluto, maschile singolare\n2. molto intensa → superlativo assoluto, femminile singolare\n3. molto tranquille → superlativo assoluto, femminile plurale\n4. molto utili → superlativo assoluto, plurale\n5. La stanza più luminosa della casa: relativo o assoluto?\n6. Un armadio grandissimo: relativo o assoluto?\n7. Il luogo meno rumoroso del quartiere: relativo o assoluto?\n8. Completa: È la stanza più piccola ___ casa.\n9. Completa: È il più giovane ___ coinquilini.",
    "modelAnswer": "1. piccolissimo\n2. intensissima\n3. tranquillissime\n4. utilissimi / utilissime, secondo il genere del nome\n5. Superlativo relativo di maggioranza.\n6. Superlativo assoluto.\n7. Superlativo relativo di minoranza.\n8. della\n9. dei",
    "lines": 10,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Bilde und erkenne die Superlative und behalte dabei das verlangte Genus bei."
   }
  ]
 }

@@ -49,7 +49,7 @@
    "prompt": "Riscrivi le frasi di applicazione al passato remoto sostituendo soltanto il complemento indicato. Sono frasi ispirate al testo, non nuove affermazioni sulla vicenda. (parte 1/2)\n1. Teresa portò il fascicolo alla nipote. Sostituisci alla nipote.\n2. Il professore prese il giornale. Sostituisci il giornale.\n3. Gli studenti scrissero la nota. Sostituisci la nota.\n4. Il professore mostrò la pagina ai ragazzi. Sostituisci ai ragazzi con loro dopo il verbo.\n5. Teresa trovò i fascicoli. Sostituisci i fascicoli.\n6. La nipote chiese una spiegazione a Teresa. Sostituisci a Teresa.",
    "modelAnswer": "1. Teresa le portò il fascicolo.\n2. Il professore lo prese.\n3. Gli studenti la scrissero.\n4. Il professore mostrò loro la pagina.\n5. Teresa li trovò.\n6. La nipote le chiese una spiegazione.",
    "lines": 7,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Schreibe die Übungssätze im passato remoto neu und ersetze dabei nur die angegebene Satzergänzung. Die Sätze sind vom Text angeregt, aber keine neuen Aussagen über die Geschichte. (Teil 1/2)"
   },
   {
    "id": "q1b",

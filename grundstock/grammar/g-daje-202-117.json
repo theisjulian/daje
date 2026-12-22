@@ -49,7 +49,7 @@
    "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nQuale forma è normale tra compagni di scuola?",
    "modelAnswer": "Tu.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Welche Anredeform ist unter Mitschülerinnen und Mitschülern normal?"
   },
   {
    "id": "q1r2",

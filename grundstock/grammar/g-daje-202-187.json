@@ -49,7 +49,7 @@
    "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 1/2)\n1. avrei bisogno\n2. informazioni\n3. Mi dica\n4. serale\n5. Lavoro\n6. alle diciotto\n7. Quattro settimane\n8. Può usare",
    "modelAnswer": "1. condizionale presente, io\n2. sostantivo femminile plurale\n3. disponibilità ad ascoltare\n4. aggettivo\n5. presente indicativo, io\n6. preposizione articolata a + le\n7. durata\n8. possibilità espressa con potere",
    "lines": 9,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 1/2)"
   },
   {
    "id": "q1b",

@@ -139,7 +139,7 @@
    "prompt": "Sposta anche e spiega come cambia il fuoco dell’aggiunta.\nAnche Gianni preparerà le domande.",
    "modelAnswer": "Oltre ad altre persone, Gianni preparerà le domande.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Verschiebe „anche“ und erkläre, wie sich der Schwerpunkt der Ergänzung verändert. Satz: „Anche Gianni preparerà le domande.“"
   },
   {
    "id": "q2r2",

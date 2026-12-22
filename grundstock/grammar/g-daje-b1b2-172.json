@@ -53,7 +53,7 @@
    "modelAnswer": "a pagamento",
    "explanation": "Coppia di significato contrario nel senso indicato.",
    "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung.",
-   "promptHelp": "Schreibe das Gegenteil des angegebenen Wortes."
+   "promptHelp": "Schreibe das Gegenteil des angegebenen Wortes. Ersetze durch das verlangte Gegenteil: „gratuito“."
   },
   {
    "id": "q1s2",

@@ -76,7 +76,7 @@
       "prompt": "Unisci le frasi di applicazione al testo con il relativo che. Non cambiare il significato.\n1. La classe prepara una rassegna. La rassegna si svolge nel cortile.\n2. Abbiamo ascoltato una vicina. La vicina temeva il rumore.\n3. Il tecnico controlla l’impianto. L’impianto serve alla proiezione.\n4. Arriva una ragazza. La ragazza studia suono.\n5. Mostriamo un lavoro. Gli studenti hanno realizzato il lavoro.\n6. Leggiamo un avviso. La responsabile ha scritto l’avviso.\n7. Spostiamo il telo. Il vento muove il telo.\n8. Invitiamo i vicini. I vicini hanno partecipato alla riunione.\n9. Raccogliamo le domande. I visitatori hanno lasciato le domande.",
       "modelAnswer": "1. La classe prepara una rassegna che si svolge nel cortile.\n2. Abbiamo ascoltato una vicina che temeva il rumore.\n3. Il tecnico controlla l’impianto che serve alla proiezione.\n4. Arriva una ragazza che studia suono.\n5. Mostriamo un lavoro che gli studenti hanno realizzato.\n6. Leggiamo un avviso che la responsabile ha scritto.\n7. Spostiamo il telo che il vento muove.\n8. Invitiamo i vicini che hanno partecipato alla riunione.\n9. Raccogliamo le domande che i visitatori hanno lasciato.",
       "lines": 10,
-      "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+      "promptHelp": "Verbinde die Übungssätze zum Text mit dem Relativpronomen „che“. Ändere die Bedeutung nicht."
     }
   ]
 }

@@ -49,7 +49,7 @@
    "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nQuale parte del laboratorio seguirà Giada?",
    "modelAnswer": "Le storie.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Welchen Teil des Workshops wird Giada übernehmen?"
   },
   {
    "id": "q1r2",

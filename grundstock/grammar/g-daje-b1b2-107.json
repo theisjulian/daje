@@ -49,7 +49,7 @@
    "prompt": "Ricostruisci il soggetto delle azioni nel testo, anche quando è sottinteso.\nChi nota le luci accese?",
    "modelAnswer": "L’autore della lettera.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Finde heraus, wer im Text die Handlungen ausführt (Subjekt), auch wenn es nicht ausdrücklich genannt ist. Wer bemerkt die eingeschalteten Lichter?"
   },
   {
    "id": "q1r2",

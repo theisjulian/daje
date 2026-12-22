@@ -49,7 +49,7 @@
    "prompt": "Riscrivi le frasi di applicazione al racconto usando i pronomi indicati. Le ultime frasi ampliano la situazione per esercitare le combinazioni. (parte 1/2)\n1. La responsabile restituisce il quaderno al ragazzo. Sostituisci entrambi.\n2. Ada consegna l’avviso al collega. Sostituisci entrambi.\n3. Il ragazzo descrive la copertina alla responsabile. Sostituisci entrambi.\n4. La responsabile mostra l’etichetta al ragazzo. Sostituisci entrambi.\n5. Ada porta il quaderno alla reception. Sostituisci il quaderno.\n6. La responsabile chiede al ragazzo un dettaglio. Sostituisci al ragazzo.",
    "modelAnswer": "1. La responsabile glielo restituisce.\n2. Ada glielo consegna.\n3. Il ragazzo gliela descrive.\n4. La responsabile gliela mostra.\n5. Ada lo porta alla reception.\n6. La responsabile gli chiede un dettaglio.",
    "lines": 7,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Schreibe die Übungssätze zur Erzählung mit den angegebenen Pronomen neu. Die letzten Sätze erweitern die Situation, damit du die Kombinationen üben kannst. (Teil 1/2)"
   },
   {
    "id": "q1b",

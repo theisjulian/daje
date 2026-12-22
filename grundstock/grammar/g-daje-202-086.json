@@ -113,7 +113,7 @@
           "category": "c3"
         }
       ],
-      "promptHelp": "Ordne die Wörter den Gruppen zu."
+      "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. Wenn mehrere Verwendungen möglich sind, begründe deine Wahl. (Teil 1/2)"
     },
     {
       "id": "q1b",

@@ -49,7 +49,7 @@
    "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nDove si svolgono le attività del mattino durante i lavori?",
    "modelAnswer": "Nella sala verde.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Wo finden die Vormittagsangebote während der Bauarbeiten statt?"
   },
   {
    "id": "q1r2",

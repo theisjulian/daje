@@ -87,7 +87,7 @@
    ],
    "explanation": "venivano usata → veniva usata: Sala: soggetto singolare. · era coperte → erano coperte: Finestre: soggetto plurale. · venivano conservate → venivano conservati: Oggetti: maschile plurale. · è stato riaperto → è stata riaperta: Sala: femminile singolare. · sono stati selezionati → sono state selezionate: Fotografie: femminile plurale.",
    "explanationHelp": "venivano usata → veniva usata: „sala“ ist Subjekt im Singular. · era coperte → erano coperte: „finestre“ ist Subjekt im Plural. · venivano conservate → venivano conservati: „oggetti“ ist maskulin Plural. · è stato riaperto → è stata riaperta: „sala“ ist feminin Singular. · sono stati selezionati → sono state selezionate: „fotografie“ ist feminin Plural.",
-   "promptHelp": "Korrigiere die Fehler."
+   "promptHelp": "Korrigiere die Angleichung der Passivformen im Ausstellungstext. Im Text sind 5 Stellen zu korrigieren."
   }
  ]
 }

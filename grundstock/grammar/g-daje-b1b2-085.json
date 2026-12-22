@@ -124,7 +124,7 @@
       "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. conservare — congiuntivo presente — noi",
       "modelAnswer": "1. conserviamo",
       "lines": 4,
-      "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+      "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast."
     },
     {
       "id": "q3a",

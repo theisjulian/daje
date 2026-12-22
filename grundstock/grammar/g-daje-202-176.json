@@ -49,7 +49,7 @@
    "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. (parte 1/2)\n1. è rimasta\n2. ha fatto\n3. ha visto\n4. ha avvisato\n5. sono arrivati\n6. hanno raccolto\n7. hanno divisi\n8. ha deciso",
    "modelAnswer": "1. rimanere; passato prossimo; participio irregolare\n2. fare; passato prossimo; participio irregolare\n3. vedere; passato prossimo; participio irregolare\n4. avvisare; passato prossimo; participio regolare\n5. arrivare; passato prossimo; participio regolare\n6. raccogliere; passato prossimo; participio irregolare\n7. dividere; passato prossimo; participio irregolare\n8. decidere; passato prossimo; participio irregolare",
    "lines": 9,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. (Teil 1/2)"
   },
   {
    "id": "q1b",

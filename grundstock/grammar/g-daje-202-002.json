@@ -49,7 +49,7 @@
    "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nChi prepara una trasmissione il mercoledì?",
    "modelAnswer": "Daria",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Wer bereitet mittwochs eine Sendung vor?"
   },
   {
    "id": "q1r2",

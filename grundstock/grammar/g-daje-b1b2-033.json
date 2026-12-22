@@ -112,7 +112,7 @@
    "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Sostituisci una copia della lettera: Voglio una copia della lettera.\n2. Sostituisci il testo: Rileggo il testo prima dell’incontro.\n3. Sostituisci le domande: Preparo le domande per il gruppo.",
    "modelAnswer": "1. Ne voglio una copia.\n2. Lo rileggo prima dell’incontro.\n3. Le preparo per il gruppo.",
    "lines": 4,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast."
   }
  ]
 }

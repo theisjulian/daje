@@ -99,7 +99,7 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze die Lücken."
+   "promptHelp": "Stelle den Dialog wieder her und erkläre dann, auf wen oder was sich jedes eingesetzte Pronomen bezieht."
   },
   {
    "id": "q2",
@@ -107,7 +107,7 @@
    "prompt": "Indica il referente o la funzione delle forme. Le indicazioni identificano il punto del dialogo.\n1. Ci sono due incontri: funzione di ci\n2. Le porti: referente di le\n3. li ha Sara: referente di li\n4. le telefono: referente di le\n5. Ti va: referente di ti\n6. mi alzo: funzione di mi\n7. li mangiamo: referente di li\n8. Glielo restituisco: referenti di glie e lo",
    "modelAnswer": "1. Ci fa parte della costruzione esistenziale esserci.\n2. Le fotografie.\n3. I cartelloni.\n4. A Sara.\n5. Alla persona B.\n6. Pronome riflessivo riferito alla persona B.\n7. I due panini.\n8. Glie si riferisce a Sara e lo si riferisce al quaderno.",
    "lines": 9,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Gib den Bezug oder die Funktion der Formen an. Die Angaben zeigen, um welche Stelle im Dialog es geht."
   }
  ]
 }

@@ -112,7 +112,7 @@
    "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Unisci con il cui: Conosco un ragazzo. Il padre del ragazzo lavora qui.\n2. Unisci con sulla quale: Guarda la mappa. Sulla mappa abbiamo segnato il percorso.\n3. Unisci con da cui: Questa è la fonte. Abbiamo ricavato il dato dalla fonte.",
    "modelAnswer": "1. Conosco un ragazzo il cui padre lavora qui.\n2. Guarda la mappa sulla quale abbiamo segnato il percorso.\n3. Questa è la fonte da cui abbiamo ricavato il dato.",
    "lines": 4,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast."
   }
  ]
 }

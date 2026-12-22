@@ -49,7 +49,7 @@
    "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 1/3)\n1. ti scrivo\n2. ti sorprenderà\n3. mi occuperò\n4. Le ho raccontato\n5. lei mi ha invitata\n6. Li leggeremo\n7. quelli più adatti\n8. semplificarle",
    "modelAnswer": "1. a Sofia\n2. Sofia\n3. Giada\n4. alla responsabile\n5. la responsabile / Giada\n6. i racconti\n7. i racconti più adatti\n8. le storie",
    "lines": 9,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 1/3)"
   },
   {
    "id": "q1b",

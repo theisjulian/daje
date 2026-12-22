@@ -51,7 +51,7 @@
    "lines": 15,
    "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
    "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Beschreibe einen typischen Tag in 130–170 Wörtern. Verwende mindestens acht reflexive Verben und fünf Zeitangaben. Du kannst die Person erfinden."
   }
  ]
 }

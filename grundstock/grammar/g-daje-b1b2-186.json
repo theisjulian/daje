@@ -155,7 +155,7 @@
    "prompt": "Confronta le quattro voci del forum.\nQuale priorità distingue Marta?",
    "modelAnswer": "Continuità della manutenzione e risorse.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Vergleiche die vier Stimmen aus dem Forum. Welche Priorität unterscheidet Marta von den anderen?"
   },
   {
    "id": "q2r2",

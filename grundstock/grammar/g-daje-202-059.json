@@ -51,7 +51,7 @@
    "lines": 15,
    "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
    "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Ordne zwölf Lebensmittel danach, wie gern du sie magst (die Liste steht in der Aufgabe). Schreibe dann 80–110 Wörter: Nenne drei Lieblingslebensmittel, zwei Lebensmittel, die du selten isst, und ein Gericht, das du gern zubereitest. Es gibt keine richtige Rangfolge."
   }
  ]
 }

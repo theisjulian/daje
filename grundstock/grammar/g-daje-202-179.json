@@ -49,7 +49,7 @@
    "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 1/2)\n1. ci basta\n2. ci ha chiesto\n3. Le abbiamo mostrato\n4. lei ci ha suggerito\n5. si è offerto\n6. aiutarci\n7. Gli abbiamo spiegato\n8. vi invitiamo",
    "modelAnswer": "1. a noi studenti\n2. a noi studenti\n3. alla rappresentante\n4. la rappresentante / a noi\n5. il soggetto è l’insegnante, verbo offrirsi\n6. aiutare noi\n7. all’insegnante\n8. invitiamo voi lettori",
    "lines": 9,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 1/2)"
   },
   {
    "id": "q1b",

@@ -42738,7 +42738,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica i nomi indicati per genere e numero. Usa il testo per capire il significato. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die angegebenen Nomen nach Genus (maskulin/feminin) und Numerus (Singular/Plural). Nutze den Text, um die Bedeutung zu verstehen. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -42930,7 +42930,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nChi prepara una trasmissione il mercoledì?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Wer bereitet mittwochs eine Sendung vor?",
     "modelAnswer": "Daria",
     "lines": 3
    },
@@ -43168,7 +43168,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Calcola e scrivi il risultato in lettere. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Rechne und schreibe das Ergebnis in Buchstaben aus. (Teil 1/2)",
     "text": "8 + 4 = ? → [[g1]]\n15 - 7 = ? → [[g2]]\n6 + 5 = ? → [[g3]]\n18 - 9 = ? → [[g4]]\n3 + 4 = ? → [[g5]]\n12 - 8 = ? → [[g6]]\n9 + 9 = ? → [[g7]]\n17 - 5 = ? → [[g8]]\n7 + 6 = ? → [[g9]]\n20 - 4 = ? → [[g10]]",
     "gaps": [
      {
@@ -43492,7 +43492,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung.",
     "categories": [
      {
       "id": "c1",
@@ -43625,7 +43625,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nDove si svolge lo scambio se piove?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Wo findet der Tausch statt, wenn es regnet?",
     "modelAnswer": "Nella sala verde.",
     "lines": 3
    },
@@ -43715,7 +43715,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Indica genere e numero dei gruppi nominali.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Gib Genus und Numerus der Nominalgruppen an.",
     "categories": [
      {
       "id": "c1",
@@ -43851,7 +43851,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Inserisci gli spazi fra le parole e ricostruisci il testo. Conserva apostrofi e punteggiatura.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Setze die Leerzeichen zwischen die Wörter und stelle den Text wieder her. Behalte Apostrophe und Satzzeichen bei.",
     "modelAnswer": "Nel nostro quartiere apre un laboratorio di riparazione. Il locale è vicino alla biblioteca, ma l’ingresso si trova in una strada tranquilla. Dentro ci sono tavoli grandi, sedie leggere, scaffali alti e lampade nuove. Una finestra dà sul giardino. I volontari aiutano gli abitanti a riparare oggetti semplici: una borsa, un giocattolo, una cornice o una piccola sedia. Non riparano apparecchi elettrici. Ogni persona porta il proprio materiale e lavora insieme agli altri. Una sarta prepara le stoffe; un falegname controlla gli attrezzi. Le famiglie trovano anche uno spazio per disegnare. Sul tavolo dei bambini ci sono matite, fogli, colori e scatole vuote. Il sabato mattina il laboratorio ospita un incontro per nuovi partecipanti. La responsabile presenta il progetto e risponde alle domande. Non serve esperienza: servono curiosità, pazienza e voglia di collaborare. Prima di uscire, tutti puliscono i tavoli e mettono gli strumenti al loro posto. Così la stanza è pronta per il gruppo successivo.",
     "lines": 15
    }
@@ -43911,7 +43911,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Scegli l’articolo indeterminativo giusto per ogni nome. (parte 1/3)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Wähle für jedes Nomen den richtigen unbestimmten Artikel. (Teil 1/3)",
     "categories": [
      {
       "id": "c1",
@@ -44183,7 +44183,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Trasforma i numeri: dalle cifre alle lettere e dalle lettere alle cifre. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Wandle die Zahlen um: von Ziffern in Buchstaben und von Buchstaben in Ziffern. (Teil 1/2)",
     "text": "18 → [[g1]]\nventiquattro → [[g2]]\n12 → [[g3]]\nquindici → [[g4]]\n7 → [[g5]]\notto → [[g6]]\n32 → [[g7]]\ndue → [[g8]]\n4 → [[g9]]\nsei → [[g10]]",
     "gaps": [
      {
@@ -44500,7 +44500,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -44669,7 +44669,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. (parte 1/3)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/3)",
     "categories": [
      {
       "id": "c1",
@@ -44964,7 +44964,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Per ogni forma verbale indica l’infinito e il tempo (esempio: andare; presente). Osserva il contesto del testo.",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an (Beispiel: andare; presente). Achte auf den Zusammenhang im Text.",
     "text": "sono → [[g1]]\nHo → [[g2]]\nvivo → [[g3]]\nFrequento → [[g4]]\npreparo → [[g5]]\nCerco → [[g6]]\nfaccio → [[g7]]\nregistro → [[g8]]\nparlo → [[g9]]\nsento → [[g10]]",
     "gaps": [
      {
@@ -45166,7 +45166,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Analizza le espressioni nel contesto. Indica la funzione, il referente o il significato richiesto dalla tabella.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib die Funktion, den Bezug (worauf oder auf wen sich der Ausdruck bezieht) oder die Bedeutung an, wie es die Tabelle verlangt.",
     "categories": [
      {
       "id": "c1",
@@ -45920,7 +45920,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Abbina ogni servizio alla descrizione corretta.",
     "explanation": "",
-    "promptHelp": "Ordne die passenden Paare zu.",
+    "promptHelp": "Ordne jedem Angebot die richtige Beschreibung zu.",
     "pairs": [
      {
       "id": "p1",
@@ -46436,7 +46436,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Trova nel testo i nomi di mobili e oggetti domestici. Completa la lista con almeno sedici parole.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Finde im Text die Namen von Möbeln und Haushaltsgegenständen. Vervollständige die Liste mit mindestens sechzehn Wörtern.",
     "modelAnswer": "specchio, cassettiera, lampade, scaffale, frigorifero, forno, credenza, tavolo, sedie, piatti, bicchieri, tazze, pentole, posate, tovaglia, divano, poltrone, libreria, tappeto, letto, armadio, scrivania, lavatrice, armadietto",
     "lines": 6
    }
@@ -46496,7 +46496,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Scrivi una presentazione di 90–120 parole per il gruppo della radio. Includi nome inventato, età, luogo, studio, due interessi, un’attività e una domanda al gruppo.",
     "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe eine Vorstellung von 90–120 Wörtern für die Radiogruppe. Nenne einen erfundenen Namen, Alter, Wohnort, Schule bzw. Ausbildung, zwei Interessen, eine Aktivität und eine Frage an die Gruppe.",
     "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
     "modelAnswer": "Mi chiamo Emma e ho sedici anni. Abito in una piccola città vicino a Ferrara e frequento un istituto tecnico. Vivo con mia madre e mio fratello. Mi interessano la musica e le storie delle persone. Nel tempo libero suono la chitarra e leggo racconti brevi. Il sabato incontro i miei amici in biblioteca. Vorrei partecipare alla radio perché mi piace fare domande e ascoltare risposte diverse. Non conosco ancora gli strumenti, ma posso imparare. Preferisco lavorare in un piccolo gruppo e preparare bene gli incontri. Voi come scegliete gli argomenti delle trasmissioni?",
     "lines": 15
@@ -47017,7 +47017,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi il messaggio rivolgendoti a Teo e Nina: usa voi. Elia continua a parlare di sé in prima persona.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe die Nachricht neu und sprich dabei Teo und Nina an: Verwende „voi“. Elia spricht weiterhin in der ersten Person von sich.",
     "modelAnswer": "Ciao Teo e Nina, vi spiego come arrivare al nostro laboratorio. Voi partite dalla piazza della stazione e attraversate il giardino. Camminate lungo il viale alberato e osservate i cartelli blu. Al piccolo cinema girate a sinistra, poi continuate fino al ponte. Non attraversate il ponte: prima del fiume trovate una strada sulla destra. Passate davanti a una panetteria e cercate un cancello verde. Quando arrivate, suonate il campanello con il disegno di una ruota. Io lavoro nella stanza al piano terra e vi apro subito. Se non trovate l’ingresso, telefonate al centro e chiedete di me. Di solito il percorso dura quindici minuti. Portate il quaderno, perché oggi progettiamo una nuova insegna. Dopo il laboratorio prepariamo insieme una merenda. Se piove, aspettate nell’atrio della stazione: vi raggiungo lì. A presto, Elia.",
     "lines": 15
    }
@@ -47282,7 +47282,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Ricostruisci un ordine coerente. Usa domande, risposte e indicatori temporali.",
     "explanation": "",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Stelle eine sinnvolle Reihenfolge her. Achte auf Fragen, Antworten und Zeitangaben.",
     "items": [
      {
       "id": "p1",
@@ -47593,7 +47593,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Compila il modulo per una classe immaginaria. Non inserire dati personali reali.\n– nome della scuola:\n– città:\n– nome inventato dell’insegnante:\n– numero di partecipanti:\n– due argomenti proposti:\n– breve descrizione del progetto:",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Fülle das Formular für eine erfundene Klasse aus. Trage keine echten persönlichen Daten ein.",
     "modelAnswer": "nome della scuola: Scuola delle Idee\ncittà: Ferrara\nnome inventato dell’insegnante: professoressa Ada Riva\nnumero di partecipanti: 18\ndue argomenti proposti: sport e quartieri\nbreve descrizione del progetto: Un giornale mensile con articoli e fotografie degli studenti.",
     "lines": 7
    }
@@ -47959,7 +47959,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nQuale corso costa sessanta euro?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Welcher Kurs kostet sechzig Euro?",
     "modelAnswer": "Officina Foto.",
     "lines": 3
    },
@@ -49499,7 +49499,7 @@ const STOCK_PACKAGES = [
     "type": "single_choice",
     "prompt": "Trova la parola che non appartiene al gruppo.\nGruppo 1",
     "explanation": "Gli altri servono per sedersi.",
-    "promptHelp": "Wähle die richtige Antwort.",
+    "promptHelp": "Finde das Wort, das nicht zur Gruppe passt. Gruppe 1",
     "explanationHelp": "Die anderen dienen zum Sitzen.",
     "options": [
      {
@@ -49793,7 +49793,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Scrivi un’e-mail di 90–120 parole all’insegnante: spiega un problema con il progetto, indica che cosa hai già fatto e chiedi un incontro. Usa dati inventati.",
     "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe eine E-Mail von 90–120 Wörtern an deine Lehrkraft: Erkläre ein Problem mit dem Projekt, schreibe, was du schon gemacht hast, und bitte um ein Treffen. Verwende erfundene Daten.",
     "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
     "modelAnswer": "Gentile professoressa, Le scrivo perché ho una difficoltà con il progetto di classe. Il mio gruppo ha raccolto le informazioni e ha preparato una lista delle fonti. Abbiamo anche scelto alcune immagini nostre. Non sappiamo però come dividere il testo in parti chiare. Ogni persona propone una soluzione diversa e perdiamo molto tempo. Vorremmo mostrarLe il materiale e ascoltare un consiglio. È possibile incontrarLa giovedì dopo la lezione? Possiamo portare una copia stampata e spiegare brevemente il problema. Se questo momento non va bene, siamo disponibili anche venerdì durante l’intervallo. La ringrazio per l’aiuto. Cordiali saluti, Elisa",
     "lines": 15
@@ -50412,7 +50412,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i gruppi di parole.",
     "explanation": "Mi sveglio alle sei e mezza.",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
     "explanationHelp": "Ich wache um halb sieben auf.",
     "items": [
      {
@@ -50658,7 +50658,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nChe cosa consegna Ines?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Was liefert Ines aus?",
     "modelAnswer": "Libri.",
     "lines": 3
    },
@@ -51017,7 +51017,7 @@ const STOCK_PACKAGES = [
     "type": "single_choice",
     "prompt": "Trova la parola che non appartiene al gruppo.\nGruppo 1",
     "explanation": "Gli altri sono mesi.",
-    "promptHelp": "Wähle die richtige Antwort.",
+    "promptHelp": "Finde das Wort, das nicht zur Gruppe passt. Gruppe 1",
     "explanationHelp": "Die anderen sind Monate.",
     "options": [
      {
@@ -51284,7 +51284,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Scegli l’articolo determinativo giusto per ogni nome. (parte 1/3)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Wähle für jedes Nomen den richtigen bestimmten Artikel. (Teil 1/3)",
     "categories": [
      {
       "id": "c1",
@@ -51560,7 +51560,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. (parte 1/4)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/4)",
     "categories": [
      {
       "id": "c2",
@@ -52052,7 +52052,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -52249,7 +52249,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Ordina dodici alimenti secondo le tue preferenze: mela, pera, pane, riso, pasta, ceci, carote, patate, yogurt, formaggio, pesce, uova. Poi scrivi 80–110 parole: indica tre preferenze, due alimenti che mangi raramente e un pasto che prepari volentieri. Non esiste una classifica corretta.",
     "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Ordne zwölf Lebensmittel danach, wie gern du sie magst (die Liste steht in der Aufgabe). Schreibe dann 80–110 Wörter: Nenne drei Lieblingslebensmittel, zwei Lebensmittel, die du selten isst, und ein Gericht, das du gern zubereitest. Es gibt keine richtige Rangfolge.",
     "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
     "modelAnswer": "Mi piacciono molto la pasta, il pane e le mele. Mangio volentieri anche il riso con le verdure, soprattutto quando cuciniamo insieme in famiglia. Il pesce mi piace meno e lo mangio raramente. Anche il formaggio non è tra i miei alimenti preferiti. A colazione scelgo spesso yogurt e frutta. Quando ho tempo preparo un’insalata di ceci con carote e pane. È un piatto semplice e posso portarlo a scuola. Le mie preferenze cambiano con le stagioni: in inverno desidero piatti caldi, mentre in estate preferisco qualcosa di fresco.",
     "lines": 15
@@ -52310,7 +52310,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -52633,7 +52633,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nDove si svolgono le attività del mattino durante i lavori?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Wo finden die Vormittagsangebote während der Bauarbeiten statt?",
     "modelAnswer": "Nella sala verde.",
     "lines": 3
    },
@@ -52881,7 +52881,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung.",
     "categories": [
      {
       "id": "c1",
@@ -53237,7 +53237,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Analizza le espressioni nel contesto. Indica la funzione, il referente o il significato richiesto dalla tabella.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib die Funktion, den Bezug (worauf oder auf wen sich der Ausdruck bezieht) oder die Bedeutung an, wie es die Tabelle verlangt.",
     "categories": [
      {
       "id": "c1",
@@ -53359,7 +53359,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/2)",
     "categories": [
      {
       "id": "c3",
@@ -53799,7 +53799,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Abbina ogni verbo al nome corrispondente. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne jedem Verb das passende Nomen zu.",
+    "promptHelp": "Ordne jedem Verb das passende Nomen zu. (Teil 1/2)",
     "pairs": [
      {
       "id": "p1",
@@ -54068,7 +54068,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Ricostruisci un ordine coerente. Usa domande, risposte e indicatori temporali.",
     "explanation": "",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Stelle eine sinnvolle Reihenfolge her. Achte auf Fragen, Antworten und Zeitangaben.",
     "items": [
      {
       "id": "p1",
@@ -54617,7 +54617,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nIl testo promette un ingresso ufficiale per saltare la fila?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Verspricht der Text einen offiziellen Eintritt ohne Anstehen?",
     "modelAnswer": "No.",
     "lines": 3
    },
@@ -54704,7 +54704,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -55083,7 +55083,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i gruppi di parole.",
     "explanation": "Ti va di mangiare qualcosa dopo?",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
     "explanationHelp": "Hast du Lust, danach etwas zu essen?",
     "items": [
      {
@@ -55265,7 +55265,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Per ogni forma verbale indica l’infinito e il tempo (esempio: andare; passato prossimo). Osserva il contesto del testo.",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an (Beispiel: andare; passato prossimo). Achte auf den Zusammenhang im Text.",
     "text": "hai cominciato → [[g1]]\nHo studiato → [[g2]]\nho frequentato → [[g3]]\nho conosciuto → [[g4]]\nha invitata → [[g5]]\nSono rimasta → [[g6]]\nho imparato → [[g7]]\nHai lavorato → [[g8]]\nHo aiutato → [[g9]]",
     "gaps": [
      {
@@ -55446,7 +55446,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi le battute rivolte al visitatore usando tu invece di Lei. Mantieni invariati i dati sul corso.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe die Sätze, die sich an den Besucher richten, mit „tu“ statt „Lei“ neu. Lass die Angaben zum Kurs unverändert.",
     "modelAnswer": "Visitatore: Buongiorno, scusi, avrei bisogno di alcune informazioni sul corso di fotografia.\nAddetta: Dimmi. Cerchi il corso del sabato o quello serale?\nVisitatore: Quello serale. Lavoro fino alle cinque e posso arrivare qui alle sei.\nAddetta: Allora va bene. Le lezioni cominciano alle diciotto e trenta.\nVisitatore: Quanto dura il corso?\nAddetta: Quattro settimane, con due incontri alla settimana. Ogni incontro dura un’ora e mezza.\nVisitatore: Devo portare una macchina fotografica?\nAddetta: Puoi usare anche il telefono. Guarda, nel programma trovi tutte le informazioni.\nVisitatore: Grazie. E dove si svolgono le lezioni?\nAddetta: Nella sala al primo piano. Per favore, sali dalle scale a sinistra oppure prendi l’ascensore.\nVisitatore: Posso iscrivermi adesso?\nAddetta: Certo. Compila questo modulo e consegnalo alla reception. Non ti preoccupare se non conosci ancora tutti i termini: il corso è per principianti.\nVisitatore: Bene, allora leggo il programma e torno fra poco.\nAddetta: Va bene. Siamo qui fino alle sette. Arrivederci!",
     "lines": 15
    }
@@ -55652,7 +55652,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Descrivi una giornata tipica in 130–170 parole. Usa almeno otto verbi riflessivi e cinque indicazioni temporali. Puoi inventare la persona.",
     "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Beschreibe einen typischen Tag in 130–170 Wörtern. Verwende mindestens acht reflexive Verben und fünf Zeitangaben. Du kannst die Person erfinden.",
     "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
     "modelAnswer": "Durante la settimana mi sveglio alle sette e mi alzo dopo pochi minuti. Mi lavo, mi vesto e faccio colazione con mia sorella. Prima di uscire mi preparo lo zaino e controllo il programma. Alle otto mi incontro con un compagno alla fermata. A scuola ci salutiamo nel cortile e poi ci sediamo in classe. Durante le lezioni mi concentro, ma qualche volta mi distraggo. All’intervallo mi rilasso e parlo con gli amici. Torno a casa verso le due. Dopo pranzo mi riposo per mezz’ora, poi studio. Il martedì mi alleno con la squadra. Quando rientro, mi faccio una doccia e preparo la cena con mio padre. La sera ci raccontiamo la giornata. Prima di dormire mi sistemo sul divano e leggo qualche pagina. Mi addormento intorno alle dieci e mezza.",
     "lines": 15
@@ -55716,7 +55716,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente).",
     "explanation": "",
-    "promptHelp": "Schreibe Infinitiv und Zeitform, getrennt durch einen Strichpunkt (Beispiel: andare; presente).",
+    "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente).",
     "text": "ha visitato → [[g1]]\nsono arrivati → [[g2]]\nha chiesto → [[g3]]\nsono tornati → [[g4]]\nha ricordato → [[g5]]\nHa telefonato → [[g6]]\nha spiegato → [[g7]]\nha guardato → [[g8]]\nha trovato → [[g9]]\nha detto → [[g10]]",
     "gaps": [
      {
@@ -56041,7 +56041,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. Nei casi in cui sono possibili più usi, spiega la tua scelta. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. Wenn mehrere Verwendungen möglich sind, begründe deine Wahl. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -56630,7 +56630,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. Esempio: portalo → portare + lo. (parte 1/3)",
     "explanation": "",
-    "promptHelp": "Schreibe den Infinitiv. Hängt ein Pronomen am Verb, trenne es mit + ab (Beispiel: portalo → portare + lo).",
+    "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. Beispiel: portalo → portare + lo. (Teil 1/3)",
     "text": "Comincia → [[g1]]\nScegli → [[g2]]\ncontrolla → [[g3]]\nLeggi → [[g4]]\nscrivi → [[g5]]\nNon copiare → [[g6]]\nPrepara → [[g7]]\naggiungi → [[g8]]\nPrendi → [[g9]]\ndisegna → [[g10]]",
     "gaps": [
      {
@@ -56888,7 +56888,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il nuovo pannello della mostra preparata nell’attività 90.\nQuali tre gruppi di parole presenta il pannello?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies die neue Tafel der Ausstellung, die in Aufgabe 90 vorbereitet wurde. Welche drei Wortgruppen stellt die Tafel vor?",
     "modelAnswer": "Parti della testa, del tronco e degli arti.",
     "lines": 3
    },
@@ -56906,7 +56906,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Ritrova nel pannello le parole e classificale in testa, tronco e arti. Usa il testo della stessa unità, non un elenco scollegato. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Finde die Wörter auf der Ausstellungstafel wieder und ordne sie nach Kopf, Rumpf und Gliedmaßen. Nutze den Text derselben Lektion, keine Liste ohne Zusammenhang. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -57126,7 +57126,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nLa scuola ha già confermato il viaggio?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Hat die Schule die Reise schon bestätigt?",
     "modelAnswer": "Sì.",
     "lines": 3
    },
@@ -57252,7 +57252,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le espressioni nel contesto. Indica la funzione, il referente o il significato richiesto dalla tabella. (parte 1/2)\n1. aggiorno\n2. confermato\n3. consegnato\n4. provvisorio\n5. ospiterà\n6. materiale giusto\n7. finire\n8. controllare",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib die Funktion, den Bezug (worauf oder auf wen sich der Ausdruck bezieht) oder die Bedeutung an, wie es die Tabelle verlangt. (Teil 1/2)",
     "modelAnswer": "1. do nuove informazioni\n2. detto che il progetto si farà\n3. dato al destinatario\n4. non ancora definitivo\n5. accoglierà a casa\n6. materiale adatto\n7. terminare\n8. verificare",
     "lines": 9
    },
@@ -57443,7 +57443,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Ricostruisci un ordine coerente. Usa domande, risposte e indicatori temporali.",
     "explanation": "",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Stelle eine sinnvolle Reihenfolge her. Achte auf Fragen, Antworten und Zeitangaben.",
     "items": [
      {
       "id": "p1",
@@ -57538,7 +57538,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente).",
     "explanation": "",
-    "promptHelp": "Schreibe Infinitiv und Zeitform, getrennt durch einen Strichpunkt (Beispiel: andare; presente).",
+    "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente).",
     "text": "presenteremo → [[g1]]\navrà → [[g2]]\npotrà → [[g3]]\nfaremo → [[g4]]\nraccoglieremo → [[g5]]\nandremo → [[g6]]\nPorteremo → [[g7]]\ndivideremo → [[g8]]\nsaranno → [[g9]]\nincontreremo → [[g10]]",
     "gaps": [
      {
@@ -59170,7 +59170,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Racconta il sabato di Lucia in terza persona. Nei passaggi sul gruppo usa loro; conserva i rapporti fra le persone.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Erzähle Lucias Samstag in der dritten Person. In den Abschnitten über die Gruppe verwendest du „loro“; die Beziehungen zwischen den Personen bleiben gleich.",
     "modelAnswer": "Il sabato Lucia si sveglia senza fretta, ma non resta a letto tutta la mattina. Si alza alle otto, si lava e si veste con abiti comodi. Prima di uscire si prepara un panino e controlla lo zaino. Alle nove si incontra con gli altri del gruppo teatrale. Si salutano nel cortile, poi si mettono in cerchio. La loro insegnante si presenta ai nuovi partecipanti e spiega loro il programma. Per cominciare si muovono nello spazio e si fermano quando la musica finisce. Nessuno deve correre. In seguito si siedono e leggono alcune battute. Lucia si concentra sulle parole, mentre una compagna si occupa dei rumori. Quando sbaglia, non si arrabbia: si corregge e prova di nuovo. Durante la pausa si riposano e si raccontano le novità della settimana. Alla fine si dividono i compiti per la prova successiva. Lucia si offre di preparare una lista degli oggetti di scena. A casa si sistema alla scrivania e scrive tutto prima di dimenticare i dettagli. La sera si rilassa con un libro. Non tutti i sabati sono uguali, ma questo ritmo le piace.",
     "lines": 15
    }
@@ -59460,7 +59460,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. Nei casi in cui sono possibili più usi, spiega la tua scelta. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. Wenn mehrere Verwendungen möglich sind, begründe deine Wahl. (Teil 1/2)",
     "categories": [
      {
       "id": "c2",
@@ -59672,7 +59672,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nPerché Silvia è uscita prima?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Warum ist Silvia früher gegangen?",
     "modelAnswer": "Perché l’hanno chiamata dalla scuola.",
     "lines": 3
    },
@@ -59816,7 +59816,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. (parte 1/2)\n1. prendili\n2. mettili\n3. non appenderli\n4. usala\n5. Controllale\n6. dille\n7. prepara\n8. lascia\n9. Non spostare\n10. scegli",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. (Teil 1/2)",
     "modelAnswer": "1. prendere + li\n2. mettere + li\n3. non appendere + li\n4. usare + la\n5. controllare + le\n6. dire + le\n7. preparare\n8. lasciare\n9. non spostare\n10. scegliere",
     "lines": 11
    },
@@ -60054,7 +60054,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Applica lo stesso punto linguistico in contesti nuovi.\n1. Completa: La classe viaggia __ treno. (mezzo di trasporto)",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Wende dieselbe sprachliche Erscheinung in neuen Zusammenhängen an.",
     "modelAnswer": "1. in",
     "lines": 4
    }
@@ -60371,7 +60371,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Rivolgi le istruzioni a un gruppo: usa voi e adegua i pronomi.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Richte die Anweisungen an eine Gruppe: Verwende „voi“ und passe die Pronomen an.",
     "modelAnswer": "Volete organizzare una mostra con la vostra classe? Cominciate da un tema preciso. Scegliete poche immagini e controllate se potete usarle. Leggete le indicazioni sulle fonti e scrivete il nome dell’autore quando è necessario. Non copiate fotografie trovate per caso online. Preparate un titolo chiaro e aggiungete una breve spiegazione per ogni oggetto. Prendete un foglio grande e disegnate la disposizione dei tavoli. Lasciate spazio tra gli oggetti e non bloccate le porte. Chiedete a un compagno di leggere i cartelli: se una frase non è chiara, riscrivetela. Mettete le informazioni principali all’inizio e usate parole comprensibili. Guardate la sala da diversi punti e verificate se tutti possono leggere. Portate il materiale soltanto quando lo spazio è pronto. Prima dell’apertura, provate il percorso con due persone che non conoscono il progetto. Ascoltate le loro domande, annotate i problemi e correggete quello che serve. Durante la mostra salutate i visitatori, rispondete con calma e ammettete quando non conoscete una risposta. Alla fine raccogliete i commenti e conservate le idee utili per il prossimo lavoro.",
     "lines": 15
    }
@@ -60593,7 +60593,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nQuale forma è normale tra compagni di scuola?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Welche Anredeform ist unter Mitschülerinnen und Mitschülern normal?",
     "modelAnswer": "Tu.",
     "lines": 3
    },
@@ -60692,7 +60692,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "L’intervistato è Marco, un restauratore. Cambia soltanto i riferimenti a lui e le concordanze necessarie. La sua prima insegnante resta una restauratrice.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Die interviewte Person ist Marco, ein Restaurator. Ändere nur das, was sich auf Marco bezieht, und die nötigen Angleichungen. Marcos erste Lehrerin bleibt eine Restauratorin.",
     "modelAnswer": "Intervistatore: Come ti chiami e che lavoro fai?\nMarco: Mi chiamo Marco e restauro oggetti di carta. Lavoro soprattutto con libri e vecchie fotografie.\nIntervistatore: Come hai cominciato?\nMarco: Ho studiato arte, poi ho frequentato un corso pratico. Durante il corso ho conosciuto una restauratrice che mi ha invitato nel suo laboratorio. Sono rimasto con lei per alcuni mesi e ho imparato a osservare i materiali con pazienza.\nIntervistatore: Hai lavorato subito da solo?\nMarco: No. Ho aiutato i colleghi, ho preparato gli strumenti e ho scritto le schede degli oggetti. All’inizio ho pulito soltanto materiali semplici. Poi ho ricevuto compiti più difficili.\nIntervistatore: Ti sei trasferito per lavorare?\nMarco: Sì, sono partito per un’altra città. Ho trovato una stanza vicino al laboratorio e sono tornato a casa nei fine settimana. Dopo due anni sono rientrato nella mia regione e ho aperto uno spazio con un’amica.\nIntervistatore: Che cosa ti piace del tuo lavoro?\nMarco: Ogni oggetto racconta una storia diversa. Non cerco di farlo sembrare nuovo: voglio conservarlo e permettere alle persone di usarlo ancora. La storia e l’intervista sono immaginarie.",
     "lines": 15
    }
@@ -60755,7 +60755,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Il messaggio è scritto da Dario. Adegua le forme riferite a lui; gli altri personaggi non cambiano.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Die Nachricht ist von Dario geschrieben. Passe die Formen an, die sich auf Dario beziehen; die anderen Personen bleiben gleich.",
     "modelAnswer": "Ciao redazione, mi è successa una cosa spiacevole. Ho letto un messaggio del mio gruppo e ho pensato: «I compagni vogliono lavorare senza di me». Mi sono arrabbiato e ho risposto troppo in fretta. Ho scritto che il progetto non mi interessava più. Poi una compagna mi ha telefonato e mi ha spiegato la situazione: l’incontro era soltanto per chi doveva montare il video. Io, invece, dovevo preparare il testo con un altro compagno. Poi ho letto l’ultimo messaggio: i compiti erano indicati chiaramente.\nAdesso mi vergogno un po’. I miei amici mi conoscono e sanno che tengo molto al progetto, però le mie parole li hanno feriti. Ho chiesto scusa nella chat e ho proposto di parlarne a scuola. La mia compagna mi ha risposto con gentilezza. Mi ha detto che anche lei qualche volta interpreta male un messaggio breve. Domani incontrerò gli altri e ascolterò quello che vogliono dirmi. La prossima volta leggerò tutto con calma e farò una domanda prima di reagire. Non voglio decidere al posto degli altri che cosa pensano. Un saluto, Dario.",
     "lines": 15
    }
@@ -60818,7 +60818,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Trasforma il messaggio in un resoconto su Chiara. Mantieni il presente per la situazione attuale.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Mach aus der Nachricht einen Bericht über Chiara. Behalte für die aktuelle Situation das Präsens bei.",
     "modelAnswer": "A Chiara è successa una cosa spiacevole. Ha letto un messaggio del suo gruppo e ha pensato: «I compagni vogliono lavorare senza di me». Si è arrabbiata e ha risposto troppo in fretta. Ha scritto che il progetto non le interessava più. Poi una compagna le ha telefonato e le ha spiegato la situazione: l’incontro era soltanto per chi doveva montare il video. Chiara, invece, doveva preparare il testo con un altro compagno. Poi ha letto l’ultimo messaggio: i compiti erano indicati chiaramente.\nAdesso si vergogna un po’. I suoi amici la conoscono e sanno che tiene molto al progetto, però le sue parole li hanno feriti. Ha chiesto scusa nella chat e ha proposto di parlarne a scuola. La sua compagna le ha risposto con gentilezza. Le ha detto che anche lei qualche volta interpreta male un messaggio breve. Domani incontrerà gli altri e ascolterà quello che vogliono dirle. La prossima volta leggerà tutto con calma e farà una domanda prima di reagire. Non vuole decidere al posto degli altri che cosa pensano.",
     "lines": 15
    }
@@ -60990,7 +60990,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi il messaggio tre volte: A) Leo; B) Lea e Nora; C) Lea e Leo. Adegua anche le persone verbali.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe die Nachricht dreimal neu: A) Leo; B) Lea und Nora; C) Lea und Leo. Passe auch die Personalformen der Verben an.",
     "modelAnswer": "Ciao! Sono arrivato al centro culturale alle nove. Ho incontrato il gruppo e ho preparato i cartelloni. Poi sono salito nella sala grande e sono rimasto lì fino a mezzogiorno. Ho fatto una pausa in giardino e ho mangiato un panino. Nel pomeriggio sono tornato in sala, ho controllato i materiali e ho parlato con la responsabile. Alla fine sono uscito con gli altri e ho fotografato la mostra. È stata una giornata intensa. A presto, Leo.\n\nCiao! Siamo arrivate al centro culturale alle nove. Abbiamo incontrato il gruppo e abbiamo preparato i cartelloni. Poi siamo salite nella sala grande e siamo rimaste lì fino a mezzogiorno. Abbiamo fatto una pausa in giardino e abbiamo mangiato un panino. Nel pomeriggio siamo tornate in sala, abbiamo controllato i materiali e abbiamo parlato con la responsabile. Alla fine siamo uscite con gli altri e abbiamo fotografato la mostra. È stata una giornata intensa. A presto, Lea e Nora.\n\nCiao! Siamo arrivati al centro culturale alle nove. Abbiamo incontrato il gruppo e abbiamo preparato i cartelloni. Poi siamo saliti nella sala grande e siamo rimasti lì fino a mezzogiorno. Abbiamo fatto una pausa in giardino e abbiamo mangiato un panino. Nel pomeriggio siamo tornati in sala, abbiamo controllato i materiali e abbiamo parlato con la responsabile. Alla fine siamo usciti con gli altri e abbiamo fotografato la mostra. È stata una giornata intensa. A presto, Lea e Leo.",
     "lines": 15
    }
@@ -61175,7 +61175,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Racconta l’esperienza di Elena in terza persona. Il gruppo classe comprende Elena.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Erzähle Elenas Erlebnis in der dritten Person. Elena gehört zur Klassengruppe.",
     "modelAnswer": "Lunedì Elena ha ordinato alcuni materiali per la mostra della classe. Sul sito del negozio la consegna era prevista per giovedì. Ha ricevuto una conferma e ha comunicato la data ai compagni. Giovedì, però, il pacco non è arrivato. Ha controllato il messaggio del corriere: l’indirizzo era corretto, ma mancava il numero dell’edificio. Si è accorta di un errore nel modulo: mancava il numero dell’edificio. Ha telefonato al servizio clienti e ha spiegato il problema. L’addetta ha corretto i dati e ha confermato la consegna per il giorno seguente.\nNel frattempo la classe ha preparato una soluzione provvisoria. Hanno usato cartoncini già disponibili nella scuola e hanno spostato il lavoro più impegnativo al pomeriggio di venerdì. Quando il corriere è arrivato, due compagni hanno controllato il contenuto della scatola. C’erano tutti i materiali, tranne un rotolo di carta. L’hanno segnalato al negozio, che ha risposto subito. Alla fine la mostra è stata pronta in tempo. Ha imparato a controllare l’indirizzo prima di inviare un ordine e a non organizzare tutto intorno a una sola consegna. Il racconto è inventato e non descrive un’azienda reale.",
     "lines": 15
    }
@@ -61235,7 +61235,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Completa le coppie. Usa la forma adatta al contesto. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die passenden Paare zu.",
+    "promptHelp": "Vervollständige die Paare. Verwende die Form, die zum Zusammenhang passt. (Teil 1/2)",
     "pairs": [
      {
       "id": "p1",
@@ -61359,7 +61359,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci un ordine coerente. Usa domande, risposte e indicatori temporali. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis J im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Stelle eine sinnvolle Reihenfolge her. Achte auf Fragen, Antworten und Zeitangaben. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]]",
     "gaps": [
      {
@@ -61480,7 +61480,7 @@ const STOCK_PACKAGES = [
     "type": "single_choice",
     "prompt": "Trova la parola che non appartiene al gruppo e spiega il criterio.\nGruppo 1",
     "explanation": "Gli altri sono frutti.",
-    "promptHelp": "Wähle die richtige Antwort.",
+    "promptHelp": "Finde das Wort, das nicht zur Gruppe passt, und erkläre das Kriterium. Gruppe 1",
     "explanationHelp": "Die anderen sind Obstsorten.",
     "options": [
      {
@@ -62007,7 +62007,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente). (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Schreibe Infinitiv und Zeitform, getrennt durch einen Strichpunkt (Beispiel: andare; presente).",
+    "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente). (Teil 1/2)",
     "text": "ero → [[g1]]\nabitavo → [[g2]]\navevamo → [[g3]]\nscendevo → [[g4]]\nchiamavo → [[g5]]\nsedeva → [[g6]]\nparlava → [[g7]]\nriparavano → [[g8]]\nportavo → [[g9]]\ndisegnavo → [[g10]]",
     "gaps": [
      {
@@ -62579,7 +62579,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i gruppi di parole.",
     "explanation": "Ti va di mangiare qualcosa dopo?",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
     "explanationHelp": "Hast du Lust, danach etwas zu essen?",
     "items": [
      {
@@ -62707,7 +62707,7 @@ const STOCK_PACKAGES = [
     "type": "short_answer",
     "prompt": "Correggi un errore in ogni frase.\nNoi legge il programma.",
     "explanation": "",
-    "promptHelp": "Schreibe den Satz richtig.",
+    "promptHelp": "Korrigiere in jedem Satz einen Fehler. Satz: „Noi legge il programma.“",
     "acceptedAnswers": [
      "Noi leggiamo il programma.",
      "Leggiamo il programma.",
@@ -62721,7 +62721,7 @@ const STOCK_PACKAGES = [
     "type": "short_answer",
     "prompt": "Le fotografie? Li porto io.",
     "explanation": "",
-    "promptHelp": "Korrigiere den Fehler im Satz.",
+    "promptHelp": "Korrigiere den Fehler im Satz „Le fotografie? Li porto io.“.",
     "acceptedAnswers": [
      "Le fotografie? Le porto io."
     ],
@@ -62732,7 +62732,7 @@ const STOCK_PACKAGES = [
     "type": "short_answer",
     "prompt": "Sara hanno i cartelloni.",
     "explanation": "",
-    "promptHelp": "Korrigiere den Fehler im Satz.",
+    "promptHelp": "Korrigiere den Fehler im Satz „Sara hanno i cartelloni.“.",
     "acceptedAnswers": [
      "Sara ha i cartelloni."
     ],
@@ -62743,7 +62743,7 @@ const STOCK_PACKAGES = [
     "type": "short_answer",
     "prompt": "Tu preferisce la pizza?",
     "explanation": "",
-    "promptHelp": "Korrigiere den Fehler im Satz.",
+    "promptHelp": "Korrigiere den Fehler im Satz „Tu preferisce la pizza?“.",
     "acceptedAnswers": [
      "Tu preferisci la pizza?",
      "Preferisci la pizza?",
@@ -63092,7 +63092,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Raccontate l’infanzia di due sorelle: noi. I vicini e la nonna restano gli stessi.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Erzählt die Kindheit von zwei Schwestern in der Form „noi“. Die Nachbarn und die Großmutter bleiben dieselben.",
     "modelAnswer": "Quando eravamo piccole, abitavamo in un edificio con un cortile grande. Non c’erano automobili nel cortile e noi bambini avevamo molto spazio. Ogni pomeriggio scendevamo dopo i compiti e chiamavamo gli amici dalle finestre. Nostra nonna sedeva su una panchina e parlava con i vicini. Alcune persone coltivavano piante in vecchi vasi; altre riparavano oggetti davanti alle cantine. Noi portavamo un quaderno e disegnavamo quello che vedevamo. Ci piacevano soprattutto le biciclette, perché ogni ruota aveva forme difficili da riprodurre.\nD’estate restavamo fuori fino a tardi. Inventavamo giochi, dividevamo il cortile in piccoli territori e cambiavamo le regole quando arrivava qualcuno di nuovo. Se litigavamo, la nonna ci ascoltava e ci chiedeva di spiegare il problema. Non decideva subito chi aveva ragione. Una sera un vicino ha portato un vecchio proiettore e ha appeso un telo bianco. Abbiamo guardato fotografie del quartiere e abbiamo riconosciuto alcuni luoghi. Prima del nostro palazzo c’era un giardino: per noi era una scoperta. Da quella sera abbiamo cominciato a chiedere storie agli adulti. Oggi il cortile è cambiato, ma quando torniamo riconosciamo ancora la panchina. Ci ricorda un tempo in cui una piccola avventura poteva cominciare proprio sotto casa.",
     "lines": 15
    }
@@ -63155,7 +63155,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Racconta l’infanzia di Alma: lei. Quando il testo parla del gruppo di bambini, usa loro.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Erzähle Almas Kindheit in der Form „lei“. Wenn der Text von der Kindergruppe spricht, verwende „loro“.",
     "modelAnswer": "Quando Alma era piccola, abitava in un edificio con un cortile grande. Non c’erano automobili nel cortile e i bambini avevano molto spazio. Ogni pomeriggio scendeva dopo i compiti e chiamava gli amici dalle finestre. Sua nonna sedeva su una panchina e parlava con i vicini. Alcune persone coltivavano piante in vecchi vasi; altre riparavano oggetti davanti alle cantine. Alma portava un quaderno e disegnava quello che vedeva. Le piacevano soprattutto le biciclette, perché ogni ruota aveva forme difficili da riprodurre.\nD’estate restavano fuori fino a tardi. Inventavano giochi, dividevano il cortile in piccoli territori e cambiavano le regole quando arrivava qualcuno di nuovo. Se litigavano, la nonna li ascoltava e chiedeva loro di spiegare il problema. Non decideva subito chi aveva ragione. Una sera un vicino ha portato un vecchio proiettore e ha appeso un telo bianco. Hanno guardato fotografie del quartiere e hanno riconosciuto alcuni luoghi. Prima del loro palazzo c’era un giardino: per lei era una scoperta. Da quella sera ha cominciato a chiedere storie agli adulti. Oggi il cortile è cambiato, ma quando torna riconosce ancora la panchina. Le ricorda un tempo in cui una piccola avventura poteva cominciare proprio sotto casa.",
     "lines": 15
    }
@@ -64561,7 +64561,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le espressioni nel contesto. Indica la funzione, il referente o il significato richiesto dalla tabella.\n1. mi siedo\n2. mi sorprende\n3. mi aiuta\n4. mi occupo\n5. Mi preoccupo\n6. mi suggerisce\n7. mi accorgo",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib die Funktion, den Bezug (worauf oder auf wen sich der Ausdruck bezieht) oder die Bedeutung an, wie es die Tabelle verlangt.",
     "modelAnswer": "1. riflessivo: sedersi\n2. diretto: sorprendere me\n3. diretto: aiutare me\n4. parte del verbo pronominale occuparsi\n5. parte del verbo pronominale preoccuparsi\n6. indiretto: suggerire a me\n7. parte del verbo pronominale accorgersi",
     "lines": 8
    }
@@ -64621,7 +64621,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Risolvi il laboratorio di parole e forme. Le definizioni sono autonome; scrivi una risposta per riga. (parte 1/3)",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Löse die Wort- und Formenwerkstatt. Die Definitionen sind unabhängig voneinander; schreibe eine Antwort pro Zeile. (Teil 1/3)",
     "text": "essere · imperfetto · io → [[g1]]\nessere · imperfetto · tu → [[g2]]\nessere · imperfetto · lui/lei → [[g3]]\nessere · imperfetto · noi → [[g4]]\nessere · imperfetto · voi → [[g5]]\nessere · imperfetto · loro → [[g6]]\navere · imperfetto · io → [[g7]]\navere · imperfetto · tu → [[g8]]\navere · imperfetto · lui/lei → [[g9]]",
     "gaps": [
      {
@@ -64861,7 +64861,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le espressioni nel contesto. Indica la funzione, il referente o il significato richiesto dalla tabella.\n1. l’ho letto\n2. Lo prenoto\n3. Le porti\n4. li ha Sara\n5. le telefono\n6. le chiedo\n7. dividerla\n8. li mangiamo\n9. il suo quaderno\n10. Glielo restituisco",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib die Funktion, den Bezug (worauf oder auf wen sich der Ausdruck bezieht) oder die Bedeutung an, wie es die Tabelle verlangt.",
     "modelAnswer": "1. il programma\n2. il primo incontro\n3. le fotografie\n4. i cartelloni\n5. a Sara\n6. a Sara\n7. la pizza\n8. i panini\n9. il quaderno di Sara\n10. a Sara / il quaderno",
     "lines": 11
    }
@@ -65063,7 +65063,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nIl viaggio era una gara?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. War die Reise ein Wettrennen?",
     "modelAnswer": "No, prevedeva tappe brevi e soste.",
     "lines": 3
    },
@@ -65189,7 +65189,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente). (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Schreibe Infinitiv und Zeitform, getrennt durch einen Strichpunkt (Beispiel: andare; presente).",
+    "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente). (Teil 1/2)",
     "text": "era → [[g1]]\nEravamo → [[g2]]\nconoscevano → [[g3]]\ncontrollavamo → [[g4]]\nriempivamo → [[g5]]\nleggevamo → [[g6]]\nPartivamo → [[g7]]\nseguivamo → [[g8]]\nera → [[g9]]\nfermavamo → [[g10]]",
     "gaps": [
      {
@@ -65539,7 +65539,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Analizza le espressioni nel contesto. Indica la funzione, il referente o il significato richiesto dalla tabella.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib die Funktion, den Bezug (worauf oder auf wen sich der Ausdruck bezieht) oder die Bedeutung an, wie es die Tabelle verlangt.",
     "categories": [
      {
       "id": "c1",
@@ -65802,7 +65802,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Ricostruisci un ordine coerente. Usa domande, risposte e indicatori temporali.",
     "explanation": "",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Stelle eine sinnvolle Reihenfolge her. Achte auf Fragen, Antworten und Zeitangaben.",
     "items": [
      {
       "id": "p1",
@@ -66334,7 +66334,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Trasforma il racconto al passato: eventi al passato prossimo, sfondo all’imperfetto, azione precedente al trapassato. Mantieni il punto di vista di Elena.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Setze die Erzählung in die Vergangenheit: Ereignisse im passato prossimo, Hintergrund im imperfetto, vorher Geschehenes im trapassato. Behalte Elenas Sichtweise bei.",
     "modelAnswer": "Elena ha ordinato i materiali per una mostra. La consegna era prevista per giovedì, ma il pacco non è arrivato. Lei ha controllato la conferma e si è accorta di un errore: aveva dimenticato il numero dell’edificio. Ha telefonato al negozio e ha spiegato il problema. L’addetta ha corretto i dati. Intanto i compagni aspettavano e preparavano una soluzione provvisoria. Hanno usato alcuni cartoncini della scuola e hanno spostato una parte del lavoro al giorno seguente. Venerdì il corriere è arrivato e due studenti hanno controllato il contenuto. Mancava un rotolo di carta. Il gruppo ha segnalato il problema al negozio e ha ricevuto una risposta. Alla fine la mostra era pronta. Elena ha capito che è meglio controllare tutti i dati prima di inviare un ordine.",
     "lines": 15
    }
@@ -66539,7 +66539,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Abbina a ogni espressione il contrario dell’aggettivo. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne jedem Ausdruck das Gegenteil des Adjektivs zu.",
+    "promptHelp": "Ordne jedem Ausdruck das Gegenteil des Adjektivs zu. (Teil 1/2)",
     "pairs": [
      {
       "id": "p1",
@@ -66833,7 +66833,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Rileggi la lettera dell’attività 159. Distingui aggettivo, avverbio e locuzione avverbiale negli esempi, poi forma le coppie della seconda parte.\n1. ero molto nervosa → nervosa\n2. Il pubblico entrava lentamente → lentamente\n3. parlava a bassa voce → a bassa voce\n4. un gesto gentile → gentile\n5. lo abbiamo detto chiaramente → chiaramente",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Brief aus Aufgabe 159 noch einmal. Unterscheide in den Beispielen Adjektiv, Adverb und adverbiale Wendung; bilde dann die Paare im zweiten Teil.",
     "modelAnswer": "1. Aggettivo: descrive la narratrice.\n2. Avverbio di modo: modifica entrava.\n3. Locuzione avverbiale di modo.\n4. Aggettivo: modifica gesto.\n5. Avverbio di modo: modifica abbiamo detto.",
     "lines": 6
    },
@@ -66842,7 +66842,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Completa le coppie. Usa la forma adatta al contesto. (parte 1/3)",
     "explanation": "",
-    "promptHelp": "Ordne die passenden Paare zu.",
+    "promptHelp": "Vervollständige die Paare. Verwende die Form, die zum Zusammenhang passt. (Teil 1/3)",
     "pairs": [
      {
       "id": "p1",
@@ -67144,7 +67144,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Completa anche il passato prossimo (prima persona singolare).",
     "explanation": "",
-    "promptHelp": "Trage die verlangte Form bzw. Ergänzung rechts ein.",
+    "promptHelp": "Ergänze auch das passato prossimo (1. Person Singular).",
     "text": "1. accendere · io · passato prossimo → [[g1]]\n2. aggiungere · io · passato prossimo → [[g2]]\n3. aprire · io · passato prossimo → [[g3]]\n4. bere · io · passato prossimo → [[g4]]\n5. chiedere · io · passato prossimo → [[g5]]\n6. chiudere · io · passato prossimo → [[g6]]\n7. decidere · io · passato prossimo → [[g7]]\n8. descrivere · io · passato prossimo → [[g8]]\n9. dire · io · passato prossimo → [[g9]]\n10. discutere · io · passato prossimo → [[g10]]\n11. dividere · io · passato prossimo → [[g11]]\n12. esprimere · io · passato prossimo → [[g12]]\n13. essere · io · passato prossimo (maschile) → [[g13]]\n14. fare · io · passato prossimo → [[g14]]\n15. leggere · io · passato prossimo → [[g15]]\n16. muovere · io · passato prossimo → [[g16]]\n17. morire · io · passato prossimo (maschile) → [[g17]]\n18. nascere · io · passato prossimo (maschile) → [[g18]]\n19. vedere · io · passato prossimo → [[g19]]\n20. mettere · io · passato prossimo → [[g20]]",
     "gaps": [
      {
@@ -67329,7 +67329,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 1/2)\n1. raccontarti\n2. mi ha aiutata\n3. Gli abbiamo consegnato\n4. lui ci ha mostrato\n5. ci ha mostrato\n6. l’ho provato\n7. l’ho lasciato\n8. l’ho salutata",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 1/2)",
     "modelAnswer": "1. alla zia\n2. Alina\n3. al tecnico\n4. il tecnico\n5. ad Alina e Ilaria\n6. il comando\n7. il comando\n8. la madre",
     "lines": 9
    },
@@ -68096,7 +68096,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Sami racconta lo stesso lavoro dal proprio punto di vista. Conserva tutte le informazioni e distingui lui, mi, gli e si.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Sami erzählt dieselbe Arbeit aus der eigenen Sicht. Behalte alle Informationen bei und unterscheide „lui“, „mi“, „gli“ und „si“.",
     "modelAnswer": "Io e il mio compagno lavoriamo allo stesso giornale, ma affrontiamo i compiti in modo diverso. Lui prepara una lista prima di cominciare; io preferisco discutere le idee ad alta voce. Quando si siede davanti al computer, vuole sapere quale testo scriverà. Io, invece, apro molte pagine, prendo appunti e trovo collegamenti inattesi. Qualche volta lo sorprendo con una proposta molto semplice che risolve un problema. Lui mi ricorda le scadenze e io lo aiuto a non fermarsi al primo errore.\nDurante le interviste, lui si occupa delle domande e io registro. Si preoccupa se una risposta è troppo breve; io gli suggerisco di aspettare e ascoltare. Spesso l’intervistato continua da solo. Quando rilegge il testo, si accorge di nuovi dettagli. A me interessa soprattutto il ritmo del racconto, a lui la chiarezza delle informazioni. Non siamo sempre d’accordo. Se una frase non funziona, la leggiamo a un terzo compagno e chiediamo che cosa capisce. Così la discussione non diventa una gara tra noi.\nFuori dalla redazione abbiamo interessi diversi, ma questo rende il lavoro più ricco. Io conosco molti musicisti; lui segue le attività della biblioteca. Ci scambiamo notizie e scegliamo insieme che cosa raccontare. Lui non deve diventare come me e io non devo diventare come lui. Dobbiamo soltanto imparare a usare bene le nostre differenze.",
     "lines": 15
    }
@@ -68288,7 +68288,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Completa anche il passato prossimo. Per scendere intendi “scendere dal treno”.",
     "explanation": "",
-    "promptHelp": "Trage die verlangte Form bzw. Ergänzung rechts ein.",
+    "promptHelp": "Ergänze auch das passato prossimo. Mit „scendere“ ist „scendere dal treno“ (aus dem Zug aussteigen) gemeint.",
     "text": "1. perdere · io · passato prossimo → [[g1]]\n2. permettere · io · passato prossimo → [[g2]]\n3. piangere · io · passato prossimo → [[g3]]\n4. prendere · io · passato prossimo → [[g4]]\n5. rendere · io · passato prossimo → [[g5]]\n6. ridere · io · passato prossimo → [[g6]]\n7. rimanere · io · passato prossimo (maschile) → [[g7]]\n8. rispondere · io · passato prossimo → [[g8]]\n9. rompere · io · passato prossimo → [[g9]]\n10. scegliere · io · passato prossimo → [[g10]]\n11. scendere · io · passato prossimo (maschile, movimento intransitivo) → [[g11]]\n12. scoprire · io · passato prossimo → [[g12]]\n13. scrivere · io · passato prossimo → [[g13]]\n14. smettere · io · passato prossimo → [[g14]]\n15. spegnere · io · passato prossimo → [[g15]]\n16. spendere · io · passato prossimo → [[g16]]\n17. vedere · io · passato prossimo → [[g17]]\n18. venire · io · passato prossimo (maschile) → [[g18]]\n19. vivere · io · passato prossimo → [[g19]]\n20. tradurre · io · passato prossimo → [[g20]]",
     "gaps": [
      {
@@ -68472,7 +68472,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Confronta due persone inventate in 180–220 parole. Descrivi abitudini, interessi, modo di lavorare, una differenza che crea difficoltà e una soluzione condivisa. Evita caricature e giudizi assoluti.",
     "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Vergleiche zwei erfundene Personen in 180–220 Wörtern. Beschreibe Gewohnheiten, Interessen, Arbeitsweise, einen Unterschied, der Schwierigkeiten macht, und eine gemeinsame Lösung. Vermeide Übertreibungen und pauschale Urteile.",
     "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
     "modelAnswer": "Lena e Amir preparano insieme il giornale della scuola. Lena ama programmare ogni attività. Scrive una lista, controlla le scadenze e comincia dal compito più urgente. Amir preferisce raccogliere molte idee e decidere soltanto dopo aver parlato con gli altri. Lei lavora bene in silenzio, mentre lui trova utile discutere ad alta voce. Anche i loro interessi sono diversi: Lena segue le attività sportive, Amir si occupa di musica e teatro. Questa differenza permette al giornale di raccontare più aspetti della vita scolastica. A volte, però, Lena pensa che Amir perda tempo, mentre lui teme che una lista troppo precisa limiti le idee. Per risolvere il problema hanno diviso il lavoro in due momenti. Prima parlano liberamente per venti minuti; poi scelgono una proposta e preparano un piano. Lena controlla le informazioni, Amir organizza le interviste. Alla fine leggono insieme gli articoli e chiedono un parere a una compagna. Non hanno cambiato completamente il proprio carattere, ma hanno imparato a spiegare quello di cui hanno bisogno. Il progetto funziona meglio perché entrambi possono contribuire in modo diverso.",
     "lines": 15
@@ -68896,7 +68896,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i gruppi di parole.",
     "explanation": "La biblioteca rimane aperta dalle nove alle diciassette.",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
     "explanationHelp": "Die Bibliothek bleibt von neun bis siebzehn Uhr geöffnet.",
     "items": [
      {
@@ -69291,7 +69291,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci un ordine coerente. Usa domande, risposte e indicatori temporali. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis L im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Stelle eine sinnvolle Reihenfolge her. Achte auf Fragen, Antworten und Zeitangaben. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]] · 11. [[g11]] · 12. [[g12]]",
     "gaps": [
      {
@@ -69429,7 +69429,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. (parte 1/2)\n1. è rimasta\n2. ha fatto\n3. ha visto\n4. ha avvisato\n5. sono arrivati\n6. hanno raccolto\n7. hanno divisi\n8. ha deciso",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. (Teil 1/2)",
     "modelAnswer": "1. rimanere; passato prossimo; participio irregolare\n2. fare; passato prossimo; participio irregolare\n3. vedere; passato prossimo; participio irregolare\n4. avvisare; passato prossimo; participio regolare\n5. arrivare; passato prossimo; participio regolare\n6. raccogliere; passato prossimo; participio irregolare\n7. dividere; passato prossimo; participio irregolare\n8. decidere; passato prossimo; participio irregolare",
     "lines": 9
    },
@@ -69803,7 +69803,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 1/2)\n1. ci basta\n2. ci ha chiesto\n3. Le abbiamo mostrato\n4. lei ci ha suggerito\n5. si è offerto\n6. aiutarci\n7. Gli abbiamo spiegato\n8. vi invitiamo",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 1/2)",
     "modelAnswer": "1. a noi studenti\n2. a noi studenti\n3. alla rappresentante\n4. la rappresentante / a noi\n5. il soggetto è l’insegnante, verbo offrirsi\n6. aiutare noi\n7. all’insegnante\n8. invitiamo voi lettori",
     "lines": 9
    },
@@ -69872,7 +69872,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il dialogo e poi spiega a chi o a che cosa rimanda ogni pronome inserito.",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Stelle den Dialog wieder her und erkläre dann, auf wen oder was sich jedes eingesetzte Pronomen bezieht.",
     "text": "A: Hai visto il programma del festival?\nB: Sì, l’ho letto stamattina. [[g1]] sono due incontri interessanti.\nA: Il primo comincia alle cinque. Lo prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? [[g2]] tu?\nA: Le porto io. I cartelloni invece [[g3]] Sara.\nB: Allora [[g4]] e [[g5]] di arrivare un po’ prima.\nA: Bene. [[g6]] va di mangiare qualcosa dopo?\nB: Volentieri, ma non voglio tornare tardi. Domani [[g7]] alzo presto.\nA: Possiamo prendere una pizza e [[g8]]. Tu preferisci quella con le verdure?\nB: Sì. Se il locale è pieno, compriamo due panini e li mangiamo nel parco.\nA: D’accordo. Ci vediamo davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora sono ancora sul bus. Facciamo alle quattro e quarantacinque?\nA: Va bene. Ti mando un messaggio quando arrivo.\nB: Perfetto. Se incontri Sara, dille che ho trovato il suo quaderno. Glielo restituisco domani.",
     "gaps": [
      {
@@ -69931,7 +69931,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Indica il referente o la funzione delle forme. Le indicazioni identificano il punto del dialogo.\n1. Ci sono due incontri: funzione di ci\n2. Le porti: referente di le\n3. li ha Sara: referente di li\n4. le telefono: referente di le\n5. Ti va: referente di ti\n6. mi alzo: funzione di mi\n7. li mangiamo: referente di li\n8. Glielo restituisco: referenti di glie e lo",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Gib den Bezug oder die Funktion der Formen an. Die Angaben zeigen, um welche Stelle im Dialog es geht.",
     "modelAnswer": "1. Ci fa parte della costruzione esistenziale esserci.\n2. Le fotografie.\n3. I cartelloni.\n4. A Sara.\n5. Alla persona B.\n6. Pronome riflessivo riferito alla persona B.\n7. I due panini.\n8. Glie si riferisce a Sara e lo si riferisce al quaderno.",
     "lines": 9
    }
@@ -70199,7 +70199,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Risolvi il laboratorio di parole e forme. Le definizioni sono autonome; scrivi una risposta per riga. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Löse die Wort- und Formenwerkstatt. Die Definitionen sind unabhängig voneinander; schreibe eine Antwort pro Zeile. (Teil 1/2)",
     "text": "Formula per chiedere attenzione in modo formale → [[g1]]\nContrario di tardi → [[g2]]\nPrima persona singolare di lavorare al presente → [[g3]]\nTerza persona singolare di cominciare al presente → [[g4]]\nPlurale di settimana → [[g5]]\nA + le → [[g6]]\nIn + la → [[g7]]\nPrendere, imperativo formale → [[g8]]\nSalire, imperativo formale → [[g9]]\nCompilare, imperativo formale → [[g10]]\nOggetto che si compila → [[g11]]\nLuogo dove si consegna il modulo → [[g12]]",
     "gaps": [
      {
@@ -70884,7 +70884,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 1/2)\n1. avrei bisogno\n2. informazioni\n3. Mi dica\n4. serale\n5. Lavoro\n6. alle diciotto\n7. Quattro settimane\n8. Può usare",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 1/2)",
     "modelAnswer": "1. condizionale presente, io\n2. sostantivo femminile plurale\n3. disponibilità ad ascoltare\n4. aggettivo\n5. presente indicativo, io\n6. preposizione articolata a + le\n7. durata\n8. possibilità espressa con potere",
     "lines": 9
    },
@@ -71012,7 +71012,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Trova un sinonimo o un contrario adatto al contesto. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die passenden Paare zu.",
+    "promptHelp": "Finde ein Synonym oder ein Gegenteil, das zum Zusammenhang passt. (Teil 1/2)",
     "pairs": [
      {
       "id": "p1",
@@ -71146,7 +71146,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Scrivi la parola di base: per i nomi il verbo all’infinito, per gli avverbi in -mente l’aggettivo (maschile singolare). (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Schreibe das Grundwort: zum Nomen das Verb im Infinitiv, zum Adverb auf -mente das Adjektiv (maskulin Singular).",
+    "promptHelp": "Schreibe das Grundwort: zu Nomen das Verb im Infinitiv, zu Adverbien auf -mente das Adjektiv (maskulin Singular). (Teil 1/2)",
     "text": "iscrizione → [[g1]]\npreparazione → [[g2]]\nosservazione → [[g3]]\ncostruzione → [[g4]]\nriflessione → [[g5]]\ncollaborazione → [[g6]]\nesposizione → [[g7]]\nvalutazione → [[g8]]\ncomprensione → [[g9]]",
     "gaps": [
      {
@@ -71844,7 +71844,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole secondo il significato indicato. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -72060,7 +72060,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nQuale parte del laboratorio seguirà Giada?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Welchen Teil des Workshops wird Giada übernehmen?",
     "modelAnswer": "Le storie.",
     "lines": 3
    },
@@ -72240,7 +72240,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 1/3)\n1. ti scrivo\n2. ti sorprenderà\n3. mi occuperò\n4. Le ho raccontato\n5. lei mi ha invitata\n6. Li leggeremo\n7. quelli più adatti\n8. semplificarle",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 1/3)",
     "modelAnswer": "1. a Sofia\n2. Sofia\n3. Giada\n4. alla responsabile\n5. la responsabile / Giada\n6. i racconti\n7. i racconti più adatti\n8. le storie",
     "lines": 9
    },
@@ -72545,7 +72545,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le espressioni nel contesto. Indica se ogni espressione risponde alla domanda «quando?» (tempo, frequenza) o «quanto?» (quantità, durata). (parte 1/2)\n1. In queste settimane\n2. molto\n3. troppo tempo\n4. Quando finisco i compiti\n5. subito\n6. La sera\n7. Da lunedì\n8. Due pomeriggi alla settimana",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib an, ob jeder Ausdruck auf die Frage „quando?“ (wann? – Zeitpunkt, Häufigkeit) oder „quanto?“ (wie viel/wie lange? – Menge, Dauer) antwortet. (Teil 1/2)",
     "modelAnswer": "1. quando\n2. quanto\n3. quanto\n4. quando\n5. quando\n6. quando\n7. quando\n8. quando / frequenza",
     "lines": 9
    },
@@ -73158,7 +73158,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Abbina ogni verbo al nome corrispondente. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die passenden Paare zu.",
+    "promptHelp": "Ordne jedem Verb das passende Nomen zu. (Teil 1/2)",
     "pairs": [
      {
       "id": "p1",
@@ -73292,7 +73292,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis G im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]]",
     "gaps": [
      {
@@ -73399,7 +73399,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.\n1. «aveva telefonato» — telefonare\n2. «aveva chiesto» — chiedere\n3. «aveva suggerito» — suggerire\n4. «aveva preparato» — preparare\n5. «aveva dimenticato» — dimenticare\n6. «aveva ingrandito» — ingrandire\n7. «aveva visto» — vedere",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform.",
     "modelAnswer": "1. indicativo trapassato prossimo\n2. indicativo trapassato prossimo\n3. indicativo trapassato prossimo\n4. indicativo trapassato prossimo\n5. indicativo trapassato prossimo\n6. indicativo trapassato prossimo\n7. indicativo trapassato prossimo",
     "lines": 8
    }
@@ -73769,7 +73769,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.\n1. «legno» — materiale ricavato dagli alberi\n2. «cartone» — materiale spesso fatto di carta\n3. «metallo» — materiale come ferro o alluminio\n4. «stoffa» — materiale tessile\n5. «vetro» — materiale trasparente e fragile",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform.",
     "modelAnswer": "1. nome di materiale\n2. nome di materiale\n3. nome di materiale\n4. nome di materiale\n5. nome di materiale",
     "lines": 6
    }
@@ -73975,7 +73975,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform.",
     "categories": [
      {
       "id": "c1",
@@ -74247,7 +74247,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i segmenti di ogni frase. Conserva maiuscole, punteggiatura e legami sintattici; sono accettabili varianti grammaticali che mantengono il significato.",
     "explanation": "Alla responsabile del centro civico: scrivo per segnalare un problema relativo al corso di fotografia iniziato lunedì.",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt.",
     "explanationHelp": "An die Leiterin des Bürgerzentrums: Ich schreibe, um auf ein Problem mit dem Fotokurs hinzuweisen, der am Montag begonnen hat.",
     "items": [
      {
@@ -74686,7 +74686,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\nLo avevamo costruito",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „Lo avevamo costruito“",
     "modelAnswer": "Lo = il plastico.",
     "lines": 3
    },
@@ -75065,7 +75065,7 @@ const STOCK_PACKAGES = [
     "type": "single_choice",
     "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nPerché la classe avvia il progetto?",
     "explanation": "",
-    "promptHelp": "Wähle die richtige Antwort.",
+    "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Warum startet die Klasse das Projekt?",
     "options": [
      {
       "id": "o1",
@@ -75292,7 +75292,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i segmenti di ogni frase. Conserva maiuscole, punteggiatura e legami sintattici; sono accettabili varianti grammaticali che mantengono il significato.",
     "explanation": "Dialogo A — In una sala condivisa.",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt.",
     "explanationHelp": "Dialog A – In einem gemeinsam genutzten Raum.",
     "items": [
      {
@@ -75446,7 +75446,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis P im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]] · 11. [[g11]] · 12. [[g12]] · 13. [[g13]] · 14. [[g14]] · 15. [[g15]] · 16. [[g16]]",
     "gaps": [
      {
@@ -75607,7 +75607,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Racconta «La luce nella sala prove» come un episodio avvenuto giovedì scorso. Usa passato prossimo per gli eventi e imperfetto per sfondo e abitudini. Non trasformare meccanicamente ogni presente nello stesso tempo.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Erzähle „La luce nella sala prove“ als Ereignis vom letzten Donnerstag. Verwende das passato prossimo für Ereignisse und das imperfetto für Hintergrund und Gewohnheiten. Setze nicht jedes Präsens automatisch in dieselbe Zeitform.",
     "modelAnswer": "Ogni giovedì il coro si riuniva in una sala al piano terra. La porta si apriva su un cortile e chi arrivava per primo accendeva la luce. Giovedì scorso Elena è entrata alle sette, ha appoggiato la borsa su una sedia e ha cercato gli spartiti. Sul tavolo non c’era nulla. Ha controllato l’armadio, ma ha trovato soltanto una scatola di cavi e alcuni programmi di vecchi concerti.\nNel frattempo sono arrivati gli altri. Faceva freddo e tutti tenevano ancora il cappotto. Il direttore ha ascoltato la spiegazione di Elena, poi ha telefonato al custode. Il custode ha ricordato che nel pomeriggio un gruppo di ragazzi usava la stessa sala per un laboratorio. Forse i fogli erano stati spostati per liberare il tavolo. Due coristi sono usciti e hanno chiesto informazioni nell’aula vicina.\nUna ragazza li ha accompagnati fino a un carrello. Sotto alcuni cartelloni c’erano gli spartiti, raccolti con attenzione in una cartella. Nessuno voleva nasconderli; mancava soltanto un biglietto che indicasse il nuovo posto. I coristi hanno ringraziato e sono tornati nella sala.\nLa prova è cominciata con mezz’ora di ritardo. Il direttore ha proposto un esercizio breve di ascolto, senza fogli. Elena ha chiuso gli occhi e ha riconosciuto le voci dei compagni una alla volta. Alla fine tutti hanno riso: la serata che sembrava rovinata ha offerto un modo diverso di cantare insieme. Prima di uscire, Elena ha scritto un avviso e lo ha attaccato sull’armadio. La settimana successiva gli spartiti avrebbero finalmente avuto un posto chiaro.",
     "lines": 15
    }
@@ -75863,7 +75863,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Scrivi l’imperativo informale o formale come indicato. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Schreibe den Imperativ in der informellen oder der formellen Form, wie angegeben. (Teil 1/2)",
     "text": "aprire la finestra — tu → [[g1]]\naprire la finestra — Lei → [[g2]]\nleggere l’avviso — tu → [[g3]]\nleggere l’avviso — Lei → [[g4]]\naspettare qui — tu → [[g5]]\naspettare qui — Lei → [[g6]]\nfare attenzione — tu → [[g7]]",
     "gaps": [
      {
@@ -76188,7 +76188,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Forma e riconosci i superlativi, mantenendo il genere richiesto.\n1. molto piccolo → superlativo assoluto, maschile singolare\n2. molto intensa → superlativo assoluto, femminile singolare\n3. molto tranquille → superlativo assoluto, femminile plurale\n4. molto utili → superlativo assoluto, plurale\n5. La stanza più luminosa della casa: relativo o assoluto?\n6. Un armadio grandissimo: relativo o assoluto?\n7. Il luogo meno rumoroso del quartiere: relativo o assoluto?\n8. Completa: È la stanza più piccola ___ casa.\n9. Completa: È il più giovane ___ coinquilini.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bilde und erkenne die Superlative und behalte dabei das verlangte Genus bei.",
     "modelAnswer": "1. piccolissimo\n2. intensissima\n3. tranquillissime\n4. utilissimi / utilissime, secondo il genere del nome\n5. Superlativo relativo di maggioranza.\n6. Superlativo assoluto.\n7. Superlativo relativo di minoranza.\n8. della\n9. dei",
     "lines": 10
    }
@@ -76553,7 +76553,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Racconta un’abitudine della tua infanzia e un episodio che l’ha cambiata. Distingui lo sfondo all’imperfetto dagli eventi al passato prossimo. Scrivi 160–220 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Erzähle von einer Gewohnheit aus deiner Kindheit und einem Erlebnis, das sie verändert hat. Unterscheide den Hintergrund im imperfetto von den Ereignissen im passato prossimo. Schreibe 160–220 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Da bambino passavo quasi tutti i sabati dai miei nonni. Abitavano vicino a una piccola stazione e, dopo pranzo, andavamo a guardare i treni. Mio nonno conosceva gli orari a memoria, mentre io inventavo storie sulle persone che partivano. Pensavo che ogni viaggio dovesse portare molto lontano per essere interessante.\nUn sabato il nonno mi ha proposto di salire sul treno invece di osservarlo soltanto. Abbiamo comprato due biglietti per il paese successivo. Il viaggio è durato poco e all’inizio sono rimasto deluso: mi aspettavo montagne, gallerie e città sconosciute. Poi siamo scesi e abbiamo cercato un posto dove sederci.\nIn una piazza c’era un uomo che riparava una bicicletta. Gli abbiamo chiesto informazioni e lui ci ha raccontato la storia della fontana. Non era una storia straordinaria, ma io non l’avevo mai sentita. Abbiamo trascorso il pomeriggio parlando e osservando le strade.\nDa quel giorno ho continuato ad andare alla stazione, però guardavo anche i nomi delle fermate vicine. Avevo capito che la distanza non decide da sola quanto possa essere nuovo un luogo. A volte basta scendere dove prima passavamo senza fermarci.",
     "lines": 15
@@ -76845,7 +76845,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Abbina ciascun termine alla definizione appropriata. Le definizioni distinguono significati usati nei testi del percorso.",
     "explanation": "",
-    "promptHelp": "Ordne die passenden Paare zu.",
+    "promptHelp": "Ordne jedem Begriff die passende Definition zu. Die Definitionen unterscheiden Bedeutungen, die in den Texten der Lerneinheit vorkommen.",
     "pairs": [
      {
       "id": "p1",
@@ -77126,7 +77126,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Rispondi in base al testo. Usa parole tue e indica il passaggio che giustifica la risposta.\nChi ha difficoltà a frequentare la biblioteca durante la settimana?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Antworte auf Grundlage des Textes. Verwende eigene Worte und gib die Textstelle an, die deine Antwort belegt. Wer hat Schwierigkeiten, unter der Woche in die Bibliothek zu gehen?",
     "modelAnswer": "Bianca, perché segue un corso lontano da casa.",
     "lines": 3
    },
@@ -77797,7 +77797,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Sostituisci una copia della lettera: Voglio una copia della lettera.\n2. Sostituisci il testo: Rileggo il testo prima dell’incontro.\n3. Sostituisci le domande: Preparo le domande per il gruppo.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast.",
     "modelAnswer": "1. Ne voglio una copia.\n2. Lo rileggo prima dell’incontro.\n3. Le preparo per il gruppo.",
     "lines": 4
    }
@@ -78126,7 +78126,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le 21 parole: persone, parti del libro, generi e attività. Per editrice usa qui il significato di persona che dirige o cura l’edizione. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die 21 Wörter: Personen, Teile des Buches, Gattungen und Tätigkeiten. Verwende für „editrice“ hier die Bedeutung „Person, die die Ausgabe leitet oder betreut“. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -78320,7 +78320,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Dopo «Un cortile aperto dopo le lezioni?», scrivi al consiglio degli studenti. Presenta una posizione, due motivi, un’obiezione e una proposta realizzabile. Usa il condizionale. 180–240 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe nach dem Text „Un cortile aperto dopo le lezioni?“ an die Schülervertretung. Vertritt eine Position, nenne zwei Gründe, einen Einwand und einen umsetzbaren Vorschlag. Verwende den condizionale. 180–240 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Al consiglio degli studenti,\nsono favorevole ad aprire il cortile nel pomeriggio, ma proporrei un periodo di prova invece di partire subito con tutti i giorni della settimana. Molti compagni cercano un luogo gratuito in cui incontrarsi e non tutti possono raggiungere facilmente un centro sportivo. Il cortile potrebbe offrire anche uno spazio tranquillo per leggere o lavorare insieme.\nComincerei con due pomeriggi e dividerei lo spazio in zone, lasciando liberi i passaggi. Prima di preparare un calendario, chiederei alla direzione quali condizioni siano necessarie e quali risorse siano disponibili. Gli studenti potrebbero aiutare a raccogliere proposte, ma non dovrebbero assumere compiti per cui non sono preparati.\nCapisco l’obiezione di chi teme rumore e disordine. Non la liquiderei dicendo che bisogna fidarsi di noi. Definirei orari, responsabilità e un modo semplice per segnalare problemi. Dopo un mese ascolterei anche i vicini e il personale, non soltanto chi ha usato il cortile.\nSe l’esperimento funzionasse, potremmo discutere un’apertura più ampia. Se emergessero difficoltà, avremmo informazioni concrete per cambiare il progetto. Preferirei una proposta piccola che continui nel tempo a un’inaugurazione molto partecipata seguita da una chiusura. Sono disponibile a collaborare alla preparazione del questionario e a raccogliere i suggerimenti della mia classe.\nUn saluto, Elena",
     "lines": 15
@@ -78384,7 +78384,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis J im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]]",
     "gaps": [
      {
@@ -78563,7 +78563,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Completa o riscrivi come indicato. Queste frasi di applicazione riprendono il tema del testo.\n1. Passivo: La classe ha preparato la mostra.\n2. Passivo: I lettori hanno corretto le didascalie.\n3. Passivo: La bibliotecaria conservava i documenti.\n4. Passivo con venire: Il personale controllava le finestre.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Ergänze oder schreibe um, wie angegeben. Diese Übungssätze greifen das Thema des Textes auf.",
     "modelAnswer": "1. La mostra è stata preparata dalla classe.\n2. Le didascalie sono state corrette dai lettori.\n3. I documenti erano conservati dalla bibliotecaria.\n4. Le finestre venivano controllate dal personale.",
     "lines": 5
    }
@@ -79133,7 +79133,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Un’amica ti invita all’inaugurazione di una mostra scolastica. Rispondi: ringrazia, accetta con un vincolo di orario, chiedi un’informazione e offri un aiuto concreto. 100–120 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Eine Freundin lädt dich zur Eröffnung einer Schulausstellung ein. Antworte: Bedanke dich, sag zu, aber mit einer zeitlichen Einschränkung, frag nach einer Information und biete konkrete Hilfe an. 100–120 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Ciao Viola,\ngrazie per l’invito alla mostra! Vengo volentieri: mi hai parlato così tanto del progetto che sono curioso di vedere il risultato. Sabato ho una lezione fino alle tre, quindi potrò arrivare soltanto verso le quattro. Spero di non perdere la presentazione del vostro gruppo.\nMi dici qual è l’ingresso giusto? Non conosco bene l’edificio e vorrei evitare di girare intorno alla scuola con lo zaino. Se vi serve una mano dopo l’apertura, posso restare per sistemare le sedie o distribuire i programmi. Non sono bravo a parlare al microfono, ma nei lavori pratici me la cavo.\nFammi sapere anche se devo prenotare un posto.\nA sabato, Matteo",
     "lines": 15
@@ -79411,7 +79411,7 @@ const STOCK_PACKAGES = [
     "type": "error_correction",
     "prompt": "Correggi le alterazioni lessicali confrontando questa versione con le due lettere lette nella stessa unità. Il testo contiene 8 interventi da correggere.",
     "explanation": "chiude il sabato a mezzanotte → chiude il sabato a mezzogiorno: Ripristinare l’orario della lettera. · chiusura pomeridiana → apertura pomeridiana: Si propone di aprire. · dentro casa → lontano da casa: Il corso è lontano. · manubri → manuali: Manuali sono libri; manubri appartengono a biciclette o attrezzi. · questionario in forno → questionario online: Online indica il canale digitale. · posto rumorosamente → posto tranquillo: Serve un aggettivo appropriato al nome. · periodo di pioggia → periodo di prova: Si propone una sperimentazione. · personaggio → personale: Qui personale significa chi lavora nel servizio.",
-    "promptHelp": "Korrigiere die Fehler.",
+    "promptHelp": "Korrigiere die veränderten Wörter, indem du diese Fassung mit den beiden Briefen aus derselben Lektion vergleichst. Im Text sind 8 Stellen zu korrigieren.",
     "explanationHelp": "chiude il sabato a mezzanotte → chiude il sabato a mezzogiorno: Die Uhrzeit aus dem Brief wiederherstellen. · chiusura pomeridiana → apertura pomeridiana: Vorgeschlagen wird, zu öffnen. · dentro casa → lontano da casa: Der Kurs ist weit weg. · manubri → manuali: „manuali“ sind Bücher; „manubri“ gehören zu Fahrrädern oder Sportgeräten. · questionario in forno → questionario online: „online“ bezeichnet den digitalen Weg. · posto rumorosamente → posto tranquillo: Nötig ist ein Adjektiv, das zum Nomen passt. · periodo di pioggia → periodo di prova: Vorgeschlagen wird ein Versuch. · personaggio → personale: „personale“ meint hier die Menschen, die dort arbeiten.",
     "text": "A — Lettera di Bianca. La biblioteca del nostro quartiere [[e1]]. Vorrei proporre un’[[e2]] una volta al mese. Durante la settimana seguo un corso [[e3]] e riesco raramente a passarci. Non chiedo che il [[e8]] lavori senza pausa: immagino un orario diverso, da discutere con chi organizza il servizio. Mi piacerebbe soprattutto partecipare a un incontro in cui i lettori presentino un libro senza dover preparare una relazione lunga.\nHo parlato della proposta con mio fratello. Lui non legge molti romanzi, ma usa la biblioteca per studiare e cercare [[e4]]. Gli ho chiesto se verrebbe; mi ha risposto che dipenderebbe dal programma. Questa risposta mi sembra utile: un’apertura aggiuntiva non interessa automaticamente tutti. Per capire le esigenze, preparerei poche domande e le lascerei sia all’ingresso sia sul sito. Non userei soltanto un [[e5]], perché rischierei di non ascoltare alcuni frequentatori.\nB — Risposta di Karim. L’idea di Bianca mi interessa, ma prima di cambiare gli orari guarderei come viene usato lo spazio. Il sabato mattina accompagno mia sorella alla sezione ragazzi e spesso non troviamo un [[e6]]. Se aprissimo più a lungo senza organizzare meglio le sale, potremmo spostare il problema invece di risolverlo.\nPer questo proporrei un [[e7]]. Un pomeriggio sarebbe dedicato allo studio, un altro agli incontri. Alla fine raccoglieremmo osservazioni dai lettori e dal personale. Chi non partecipa dovrebbe poter spiegare perché: forse l’orario non va bene, forse non conosce l’iniziativa, forse cerca un servizio diverso. Non vorrei che il numero dei presenti diventasse l’unico criterio.\nSono disponibile ad aiutare nella comunicazione della prova, ma non a sostituire il lavoro di persone formate. Alla biblioteca chiediamo competenza, cura e continuità. Un progetto nato dai lettori può essere prezioso se riconosce queste esigenze. Le due lettere sono state scritte per l’esercizio e non riportano una consultazione reale.\nNota comune dei due autori: «Abbiamo scritto le nostre proposte e le abbiamo rilette insieme. Alla responsabile le manderemo una copia. Il calendario non lo decidiamo noi; ne discuteremo con chi organizza il servizio. I lettori possono darci suggerimenti. Se li raccogliamo con ordine, sarà più facile usarli. Nessuno dovrà giustificarsi se non verrà. A chi chiede una risposta promettiamo di scrivergli dopo il confronto; le domande aperte non le dimenticheremo».",
     "errors": [
@@ -79770,7 +79770,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Indica il valore del condizionale nelle sei situazioni. Una forma non ha sempre la stessa funzione.\n1. Vorrei un’informazione sul corso.\n2. Io sceglierei un programma più breve.\n3. Mi piacerebbe partecipare alla mostra.\n4. Senza una mappa ci perderemmo.\n5. Secondo una notizia non confermata, il centro aprirebbe sabato.\n6. Potresti inviarmi il documento?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Gib an, welche Bedeutung der condizionale in den sechs Situationen hat. Eine Form hat nicht immer dieselbe Funktion.",
     "modelAnswer": "1. Richiesta cortese.\n2. Consiglio o proposta, a seconda del contesto.\n3. Desiderio.\n4. Conseguenza ipotetica di una condizione implicita.\n5. Informazione riportata con riserva; non presentata come certa.\n6. Richiesta cortese, non domanda sulla capacità fisica.",
     "lines": 7
    }
@@ -79830,7 +79830,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riprendi «Domande prima di iscriversi». Scrivi una nuova richiesta per un laboratorio di fotografia: esperienza, attrezzatura, orari, uso delle immagini. Non copiare la lettera. 140–180 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Greif „Domande prima di iscriversi“ wieder auf. Schreibe eine neue Anfrage für einen Fotoworkshop: Erfahrung, Ausrüstung, Zeiten, Verwendung der Bilder. Schreib den Brief nicht ab. 140–180 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Gentile segreteria,\nho letto la presentazione del laboratorio di fotografia e vorrei ricevere alcune informazioni prima di iscrivermi. Frequento la scuola secondaria e fotografo soprattutto paesaggi con il telefono. Non ho mai partecipato a un corso, quindi desidererei sapere se il laboratorio è adatto anche a chi comincia.\nPossiedo una macchina fotografica semplice, ma non conosco tutte le sue funzioni. Sarebbe possibile usarla durante gli incontri? Vorrei inoltre capire se le attività si svolgeranno sempre nella vostra sede o se sono previste uscite. Il martedì potrei arrivare soltanto alle diciassette, mentre il sabato sarei disponibile per l’intero pomeriggio.\nMi interessa anche l’uso delle fotografie finali. Saranno mostrate soltanto ai partecipanti oppure pubblicate? Mi piacerebbe imparare a preparare una piccola esposizione, ma preferirei conoscere prima le condizioni e le autorizzazioni richieste.\nVi ringrazio per l’attenzione. Se esiste un programma dettagliato, potreste inviarmelo insieme alle informazioni sulle modalità di iscrizione?\nCordiali saluti,\nArianna Ferri",
     "lines": 15
@@ -79894,7 +79894,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis J im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]]",
     "gaps": [
      {
@@ -80197,7 +80197,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\nLo aggiorno",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „Lo aggiorno“",
     "modelAnswer": "Lo = il registro.",
     "lines": 3
    },
@@ -80582,7 +80582,7 @@ const STOCK_PACKAGES = [
     "type": "speaker_match",
     "prompt": "Attribuisci ogni proposta alla persona corretta. Cerca una prova nel suo intervento. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne jede Aussage der richtigen Person zu.",
+    "promptHelp": "Ordne jeden Vorschlag der richtigen Person zu. Suche einen Beleg in ihrem Beitrag. (Teil 1/2)",
     "categories": [
      {
       "id": "c1",
@@ -80739,7 +80739,7 @@ const STOCK_PACKAGES = [
     "type": "error_correction",
     "prompt": "Correggi la versione del testo «La prima settimana al banco». Mantieni persona, significato e registro. Il testo contiene 8 interventi da correggere.",
     "explanation": "ho imparata → ho imparato: Participio con avere. · una registro → un registro: Registro è maschile. · Gli aggiorno → Lo aggiorno: Pronome diretto, il registro. · Gli ho chiesto → Le ho chiesto: Alla cliente: le. · gliela ho scritto → gliel’ho scritto: Il recapito è maschile; elisione prima di ho. · Mia fratello → Mio fratello: Accordo con fratello. · Lo ho proposto → Gli ho proposto: Al fratello: gli. · un libro è rovinata → un libro è rovinato: Accordo con libro.",
-    "promptHelp": "Korrigiere die Fehler.",
+    "promptHelp": "Korrigiere diese Fassung des Textes „La prima settimana al banco“. Behalte Person, Bedeutung und Stilebene bei. Im Text sind 8 Stellen zu korrigieren.",
     "explanationHelp": "ho imparata → ho imparato: Partizip mit avere. · una registro → un registro: „registro“ ist maskulin. · Gli aggiorno → Lo aggiorno: direktes Pronomen für „il registro“. · Gli ho chiesto → Le ho chiesto: alla cliente → le. · gliela ho scritto → gliel’ho scritto: „recapito“ ist maskulin; vor „ho“ wird apostrophiert. · Mia fratello → Mio fratello: Angleichung an „fratello“. · Lo ho proposto → Gli ho proposto: al fratello → gli. · un libro è rovinata → un libro è rovinato: Angleichung an „libro“.",
     "text": "Da quando gestisco il piccolo banco di libri usati, [[e1]] che essere autonomi non significa fare tutto da soli. All’inizio pensavo di poter ricordare ogni prezzo e ogni richiesta. Dopo pochi giorni ho preparato [[e2]]. [[e3]] la sera e ci annoto anche le domande rimaste senza risposta.\nUna cliente cercava un volume per sua figlia. Non lo avevo, ma conoscevo una collega che forse poteva aiutarla. [[e4]] se volesse il suo recapito. La cliente ha accettato e io [[e5]] su un foglio. Il giorno seguente la collega mi ha ringraziato. Non avevo venduto niente, eppure il lavoro era stato utile.\n[[e6]] viene il sabato. Lui preferisce sistemare gli scaffali; io parlo con i visitatori. A volte discutiamo sull’ordine dei libri. Questo mi irritava, poi ho capito che vedevamo problemi diversi. [[e7]] di provare la sua disposizione per una settimana e confrontare le richieste dei clienti.\nAdesso il banco è più ordinato, ma soprattutto sappiamo spiegare le nostre scelte. Quando manca un’informazione, non la inventiamo. Quando [[e8]], lo diciamo prima della vendita. Il progetto resta piccolo e non so ancora se diventerà il mio lavoro principale. Intanto mi insegna a prendere decisioni e a riconoscere quando serve il consiglio di un’altra persona.",
     "errors": [
@@ -81112,7 +81112,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Leggi «Un colloquio diverso». Rispondi a un’offerta fittizia per aiutare un festival scolastico: motivazione, esperienze, disponibilità, una domanda. Usa un registro formale e non inventare titoli professionali. 140–200 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Lies „Un colloquio diverso“. Antworte auf ein erfundenes Angebot, bei einem Schulfestival zu helfen: Motivation, Erfahrungen, zeitliche Verfügbarkeit, eine Frage. Schreibe formell und erfinde keine Berufsabschlüsse. 140–200 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Gentile responsabile,\nvorrei candidarmi per collaborare al festival scolastico di giugno. Mi interessa l’organizzazione degli eventi e desidererei fare un’esperienza concreta, lavorando con persone che possano guidarmi. Non ho ancora svolto un impiego, ma ho partecipato alla preparazione della giornata aperta della mia scuola.\nIn quell’occasione mi sono occupato degli avvisi e ho accompagnato i visitatori nelle aule. Ho imparato a controllare gli orari, a chiedere chiarimenti quando mancava un’informazione e a restare calmo quando il programma cambiava. So usare programmi semplici per preparare locandine e brevi video; non possiedo invece competenze tecniche per gestire da solo audio e luci.\nSarei disponibile nei pomeriggi dal lunedì al giovedì e durante il fine settimana del festival. Prima di confermare, vorrei conoscere gli orari, i compiti previsti e la persona a cui potrei rivolgermi in caso di difficoltà. Sarebbe possibile fissare un breve colloquio?\nAllego una presentazione delle attività scolastiche a cui ho collaborato. Vi ringrazio per il tempo dedicato alla mia candidatura e resto disponibile per ulteriori informazioni.\nCordiali saluti,\nLeonardo Sala",
     "lines": 15
@@ -81177,7 +81177,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi «Il laboratorio delle mappe» sostituendo la studentessa con le studentesse. Cambia solo le forme che dipendono dal nuovo soggetto; non trasformare anche l’insegnante o il ragazzo.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe „Il laboratorio delle mappe“ neu und ersetze „la studentessa“ durch „le studentesse“. Ändere nur die Formen, die vom neuen Subjekt abhängen; die Lehrkraft und der Junge bleiben unverändert.",
     "modelAnswer": "Le studentesse incaricate del progetto avevano preparato una mappa del quartiere prima dell’incontro. Volevano segnare i luoghi accessibili a piedi dalla scuola e avevano scelto tre percorsi. Quando sono arrivate in aula, hanno scoperto che la stampante non funzionava. Erano preoccupate, perché avevano previsto un lavoro a coppie con una copia per gruppo.\nL’insegnante ha proposto loro di usare il grande foglio appeso alla parete. Le studentesse hanno disegnato soltanto le strade principali e hanno invitato i compagni ad aggiungere i punti che conoscevano. Alcuni indicavano negozi, altri ricordavano cortili e passaggi. Un ragazzo aveva notato una scala poco visibile e l’ha segnalata con un colore diverso.\nDopo la passeggiata, le studentesse sono tornate sulla mappa. Hanno corretto due distanze e hanno aggiunto una nota: il percorso più breve non era comodo per tutti. Un tratto presentava gradini e un attraversamento richiedeva attenzione. La mappa è diventata meno elegante, ma più utile.\nNel rapporto finale le studentesse hanno spiegato come l’imprevisto avesse modificato il lavoro. Non hanno nascosto il problema della stampante e non lo hanno presentato come una catastrofe. Hanno descritto la scelta fatta, i suoi limiti e ciò che sarebbe stato necessario controllare ancora. Il progetto è immaginario: i percorsi non indicano strade reali.",
     "lines": 15
    }
@@ -81696,7 +81696,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 1/2)\n1. noi: «lavoriamo»\n2. tu: «avevi»\n3. tu: «facessi»\n4. tu: «dormissi»\n5. noi: «invitiamo»\n6. noi: «conserviamo»\n7. io: «parto»\n8. noi: «osservavamo»\n9. tu: «porteresti»",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 1/2)",
     "modelAnswer": "1. lavorare — indicativo (o congiuntivo) — presente — noi\n2. avere — indicativo — imperfetto — tu\n3. fare — congiuntivo — imperfetto — tu\n4. dormire — congiuntivo — imperfetto — tu\n5. invitare — indicativo (o congiuntivo) — presente — noi\n6. conservare — indicativo (o congiuntivo) — presente — noi\n7. partire — indicativo — presente — io\n8. osservare — indicativo — imperfetto — noi\n9. portare — condizionale — presente — tu",
     "lines": 10
    },
@@ -81901,7 +81901,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis G im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]]",
     "gaps": [
      {
@@ -82008,7 +82008,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi «La biblioteca dopo il temporale» sostituendo il volontario con le volontarie. Conserva gli altri personaggi e controlla participi, aggettivi e pronomi.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe „La biblioteca dopo il temporale“ neu und ersetze „il volontario“ durch „le volontarie“. Die anderen Personen bleiben gleich; überprüfe Partizipien, Adjektive und Pronomen.",
     "modelAnswer": "Dopo un temporale, una piccola biblioteca immaginaria ha trovato acqua vicino alla finestra della sala ragazzi. La responsabile ha chiuso la zona e ha chiesto un controllo dell’edificio. Alcuni lettori hanno offerto aiuto, ma prima di accettarlo era necessario capire quali attività potessero essere svolte senza rischi e senza danneggiare i materiali.\nLe volontarie incaricate della comunicazione sono arrivate nel pomeriggio. Erano stanche dopo il lavoro, ma hanno ascoltato con attenzione le indicazioni. Hanno preparato un elenco dei compiti autorizzati: spostare le sedie asciutte, aggiornare gli avvisi e rispondere alle domande dei visitatori. Non hanno toccato i libri bagnati, che richiedevano indicazioni competenti. Poi sono uscite a comprare alcune cartelline.\nQuando sono tornate, hanno trovato una coda all’ingresso. Hanno spiegato che parte della biblioteca rimaneva aperta e hanno accompagnato i lettori al banco provvisorio. Un bambino cercava un libro prenotato; le volontarie hanno controllato il numero e lo hanno consegnato alla collega, che ha completato il prestito. Il bambino è andato via soddisfatto.\nAlla fine della giornata le volontarie hanno scritto un breve rapporto. Erano contente di essere state utili, ma non volevano trasformare il proprio intervento in una storia eroica. Il risultato dipendeva dal lavoro di molte persone e da istruzioni chiare. La settimana seguente sono tornate per aiutare con gli avvisi aggiornati. La continuità, hanno pensato, conta anche quando l’emergenza non fa più notizia.",
     "lines": 15
    }
@@ -82243,7 +82243,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Dopo le sei proposte di «Se potessimo scegliere», scrivi una settima proposta. Spiega uso della stanza, destinatari, condizioni e un limite. Usa almeno quattro condizionali e due ipotesi con se + congiuntivo imperfetto. 180–240 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe nach den sechs Vorschlägen aus „Se potessimo scegliere“ einen siebten Vorschlag. Erkläre die Nutzung des Raums, für wen er gedacht ist, die Bedingungen und eine Grenze. Verwende mindestens vier condizionale-Formen und zwei Bedingungssätze mit se + congiuntivo imperfetto. 180–240 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Se potessimo scegliere un’altra attività per la stanza libera, proporrei un piccolo laboratorio di giochi da tavolo creati dagli studenti. Non comprerei subito molti giochi: comincerei con materiali semplici e inviterei i compagni a inventare regole comprensibili. Chi non ama disegnare potrebbe scrivere le istruzioni o provare i giochi degli altri.\nLa stanza aprirebbe un pomeriggio alla settimana. Se avessimo un armadio, conserveremmo ogni progetto in una scatola con il nome del gruppo e la data dell’ultima revisione. Prima di usare un gioco, due persone che non lo conoscono dovrebbero leggere le istruzioni senza ricevere spiegazioni dagli autori. In questo modo scopriremmo quali regole sono poco chiare.\nIl progetto potrebbe aiutare a collaborare, ma non vorrei promettere che piacerebbe a tutti. Alcuni preferiscono attività più tranquille o non amano competere. Perciò proporrei anche giochi cooperativi, nei quali il gruppo cerca una soluzione comune. Nessuno sarebbe obbligato a partecipare a una gara.\nIl limite principale sarebbe il tempo necessario per seguire i progetti. Se mancasse una persona disponibile ad accompagnarci, inizierei con un solo gruppo e pochi incontri. Alla fine raccoglierei osservazioni e deciderei insieme agli altri se continuare. Mi interesserebbe soprattutto imparare a spiegare bene un’idea e a modificarla dopo aver ascoltato chi la prova.",
     "lines": 15
@@ -82586,7 +82586,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Trasforma la nota per Nadia in una comunicazione formale a una nuova collaboratrice. Usa Lei, formule di apertura e chiusura e richieste cortesi. Mantieni le informazioni pratiche.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Mach aus der Notiz für Nadia eine formelle Mitteilung an eine neue Mitarbeiterin. Verwende „Lei“, Anrede- und Schlussformeln und höfliche Bitten. Behalte die praktischen Informationen bei.",
     "modelAnswer": "Gentile signora,\nLa ringrazio per la disponibilità a sostituirmi nel laboratorio di lettura. Le riassumo le informazioni necessarie per il pomeriggio. Prima di aprire la sala, ritiri le chiavi alla reception: la responsabile gliele consegnerà dopo il controllo del registro. Troverà il cartellone con i nomi nel mio armadio; La prego di appenderlo vicino alla porta.\nI partecipanti arriveranno alle quattro. Chieda loro di scegliere una sedia e di lasciare libero il passaggio. Le due ragazze nuove non conoscono ancora il gruppo: le presenti agli altri senza obbligarle a parlare subito. I genitori verranno a prenderle alle cinque e mezza.\nPer cominciare, mostri tre copertine e domandi quale libro incuriosisce di più. Lasci ai partecipanti la possibilità di proporre un ordine. Chi si stanca può sfogliare un altro volume nell’angolo tranquillo. Le forbici servono soltanto per il cartellone finale e devono restare sul tavolo grande.\nDopo la lettura, raccolga le domande in una busta. Non è necessario rispondere a tutte nello stesso pomeriggio. Mi comunichi quali temi hanno interessato maggiormente il gruppo e se manca del materiale. Prima di uscire, controlli le finestre, spenga la luce e restituisca le chiavi. Il programma può cambiare: l’importante è offrire a tutti un modo per partecipare.\nCordiali saluti,\nPietro",
     "lines": 15
    }
@@ -82894,7 +82894,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Rispondi in base al testo. Usa parole tue e indica il passaggio che giustifica la risposta.\nQuale forma di dipendenza descrive Livia?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Antworte auf Grundlage des Textes. Verwende eigene Worte und gib die Textstelle an, die deine Antwort belegt. Welche Art von Abhängigkeit beschreibt Livia?",
     "modelAnswer": "La sera dipende spesso dai genitori perché non passa l’autobus.",
     "lines": 3
    },
@@ -83151,7 +83151,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Confronta le voci di «Due modi di abitare». Scegli dove vorresti vivere e valuta almeno un vantaggio e un limite di entrambe le possibilità. 180–240 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Vergleiche die Stimmen aus „Due modi di abitare“. Entscheide, wo du leben möchtest, und bewerte bei beiden Möglichkeiten mindestens einen Vorteil und einen Nachteil. 180–240 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Se dovessi scegliere adesso, preferirei vivere in una città di medie dimensioni. Per me sarebbe importante raggiungere la scuola, la biblioteca e gli amici senza dipendere sempre da qualcuno. Il messaggio di Livia mi ha fatto pensare proprio all’autonomia: un luogo può essere piacevole, ma difficile da vivere quando non ci sono collegamenti negli orari necessari.\nNon credo però che la città garantisca automaticamente una vita sociale migliore. Omar racconta che nel suo palazzo le persone si conoscevano poco. Anche io potrei sentirmi isolato in mezzo a molti abitanti. Per questo cercherei un quartiere con spazi in cui fermarsi e attività accessibili, non soltanto negozi.\nIl paese offrirebbe probabilmente un ambiente che conosco meglio e, in alcune situazioni, più tranquillità. Avrei però bisogno di verificare i servizi reali, senza immaginare una vita sempre silenziosa e semplice. Allo stesso modo dovrei considerare il costo della casa in città e il rumore vicino alle strade.\nSono d’accordo con Renata: visiterei il luogo durante una settimana normale. Guarderei come cambiano gli spostamenti e gli orari, non soltanto il paesaggio in una giornata di vacanza. La scelta dipenderebbe dalle mie esigenze del momento e potrebbe cambiare. Preferisco una decisione motivata a una classifica definitiva fra città e paese.",
     "lines": 15
@@ -83212,7 +83212,7 @@ const STOCK_PACKAGES = [
     "type": "error_correction",
     "prompt": "Nel testo della merenda sono state sostituite parole del lessico quotidiano con parole incongrue. Ripristina una versione coerente. Il testo contiene 11 interventi da correggere.",
     "explanation": "cuscino → ciotola: Per mescolare serve una ciotola. · calendario → tagliere: Superficie usata per tagliare. · vestiti → utensili: Strumenti di cucina. · Leggiamo → Laviamo: Azione adatta alla frutta. · pagine → pezzi: Parti della mela. · finestre → rondelle: Fette rotonde. · capitolo → spicchio: Parte del mandarino. · sedie → semi: Elementi che possono trovarsi nel frutto. · quaderno → cucchiaio: Utensile per mescolare. · scarpe → coppette: Recipienti per servire. · nuvole → superfici: Parti del tavolo da pulire.",
-    "promptHelp": "Korrigiere die Fehler.",
+    "promptHelp": "Im Text über den Imbiss wurden Alltagswörter durch unpassende Wörter ersetzt. Stelle eine stimmige Fassung wieder her. Im Text sind 11 Stellen zu korrigieren.",
     "explanationHelp": "cuscino → ciotola: Zum Mischen braucht man eine Schüssel. · calendario → tagliere: Fläche zum Schneiden. · vestiti → utensili: Küchengeräte. · Leggiamo → Laviamo: Tätigkeit, die zum Obst passt. · pagine → pezzi: Teile des Apfels. · finestre → rondelle: runde Scheiben. · capitolo → spicchio: Teil der Mandarine. · sedie → semi: Dinge, die in der Frucht sein können. · quaderno → cucchiaio: Gerät zum Mischen. · scarpe → coppette: Gefäße zum Servieren. · nuvole → superfici: Teile des Tisches, die man putzen muss.",
     "text": "Per la merenda del laboratorio prepariamo un’insalata di frutta. Prima controlliamo quali ingredienti possono essere condivisi con il gruppo e teniamo disponibili le informazioni sui prodotti. Chi ha esigenze individuali concorda una soluzione con l’organizzatore; la ricetta non deve diventare un obbligo per partecipare.\nDisponiamo sul tavolo una [[e1]] grande, un [[e2]] pulito e gli [[e3]] necessari. [[e4]] la frutta, poi un adulto o una persona capace di usare gli strumenti si occupa dei tagli. Le mele vengono divise in piccoli [[e5]] e le banane in [[e6]]. Aggiungiamo qualche [[e7]] di mandarino, togliendo i [[e8]] quando ci sono. Non occorre ottenere forme identiche: serve che le porzioni siano comode da mangiare.\nMescoliamo con un [[e9]] e distribuiamo l’insalata in [[e10]]. Lasciamo a parte gli eventuali ingredienti aggiuntivi, con la loro confezione, invece di nasconderli nella preparazione. Ogni partecipante può scegliere se assaggiare. Prima di cominciare la lettura, rimettiamo in ordine il tavolo e puliamo le [[e11]] usate.\nUna persona annota quantità e osservazioni per il prossimo incontro. Se la frutta avanzata non può essere conservata nelle condizioni necessarie, chiediamo all’organizzatore come gestirla. Non scriviamo che la merenda è adatta a tutti: descriviamo ciò che contiene. Il progetto è immaginario e serve soprattutto a lavorare sul lessico degli oggetti e delle azioni quotidiane.",
     "errors": [
@@ -83989,7 +83989,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis K im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]] · 11. [[g11]]",
     "gaps": [
      {
@@ -84392,7 +84392,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. conservare — congiuntivo presente — noi",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast.",
     "modelAnswer": "1. conserviamo",
     "lines": 4
    },
@@ -84489,7 +84489,7 @@ const STOCK_PACKAGES = [
     "type": "single_choice",
     "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nChe cosa non implica una scheda della Crusca?",
     "explanation": "",
-    "promptHelp": "Wähle die richtige Antwort.",
+    "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Was bedeutet ein Eintrag der Crusca nicht?",
     "options": [
      {
       "id": "o1",
@@ -84682,7 +84682,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Classifica le forme verbali evidenziate nel loro contesto: indica infinito, modo e tempo.\n1. «debba»\n2. «sia»\n3. «dia»\n4. «indichi»\n5. «rimanga»\n6. «la adottino»",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme die hervorgehobenen Verbformen in ihrem Zusammenhang: Gib Infinitiv, Modus und Zeitform an.",
     "modelAnswer": "1. dovere — congiuntivo presente (dopo «pensano che»)\n2. essere — congiuntivo presente (dopo «dimostrare che»)\n3. dare — congiuntivo presente (dopo «teme che»)\n4. indicare — congiuntivo presente (dopo «chiede che»)\n5. rimanere — congiuntivo presente (dopo «è possibile che»)\n6. adottare — congiuntivo presente, con pronome «la» (dopo «è altrettanto possibile che»)",
     "lines": 7
    }
@@ -84742,7 +84742,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 1/2)\n1. tu: «venissi»\n2. lui/lei: «ha scritto»\n3. voi: «vendereste»\n4. tu: «prepareresti»\n5. lui/lei: «aveva telefonato»\n6. voi: «ascoltereste»\n7. lui/lei: «aveva ricevuto»\n8. tu: «hai temuto»\n9. tu: «ascolteresti»",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 1/2)",
     "modelAnswer": "1. venire — congiuntivo — imperfetto — tu\n2. scrivere — indicativo — passato prossimo — lui/lei\n3. vendere — condizionale — presente — voi\n4. preparare — condizionale — presente — tu\n5. telefonare — indicativo — trapassato prossimo — lui/lei\n6. ascoltare — condizionale — presente — voi\n7. ricevere — indicativo — trapassato prossimo — lui/lei\n8. temere — indicativo — passato prossimo — tu\n9. ascoltare — condizionale — presente — tu",
     "lines": 10
    },
@@ -84814,7 +84814,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Ripristina maiuscole e punteggiatura nel testo. Sono possibili soluzioni diverse: devono rendere chiari saluto, frasi e paragrafi.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Setze im Text Großschreibung und Satzzeichen wieder ein. Verschiedene Lösungen sind möglich: Gruß, Sätze und Absätze müssen klar erkennbar sein.",
     "modelAnswer": "Caro Davide, ti scrivo da una piccola isola dove mia zia vive da anni. Prima della partenza avevo preparato un programma preciso: visite, passeggiate e fotografie. Adesso capisco che quel foglio mi serve poco. Qui le giornate dipendono anche dal vento e dalle persone che si incontrano.\nIeri sono uscita presto. Il porto era quasi vuoto e alcuni pescatori parlavano vicino alle barche. Una signora mi ha chiesto se conoscevo la strada per la scuola. Lei aveva abitato sull’isola da bambina, ma non riconosceva più il quartiere. L’edificio era stato trasformato in una sala per incontri.\nL’ho accompagnata e abbiamo trovato una mostra di disegni. Suo padre compariva in una fotografia all’ingresso. La signora si è fermata a guardarla a lungo; io aspettavo accanto alla porta. Poi abbiamo bevuto un caffè e lei mi ha raccontato una storia che nessuna guida avrebbe potuto conoscere.\nOggi piove, così resto in casa con i miei appunti. Non cerco di ricordare tutto: scelgo un dettaglio e lo descrivo. Domani forse andrò alla spiaggia, oppure aiuterò mia zia nel suo negozio. La tua idea di viaggiare senza prenotare ogni minuto comincia a sembrarmi ragionevole. A presto, Giada.",
     "lines": 15
    }
@@ -84974,7 +84974,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le forme verbali del testo secondo il tempo.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Verbformen aus dem Text nach ihrer Zeitform.",
     "categories": [
      {
       "id": "c1",
@@ -85083,7 +85083,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie.\n1. voi: «partiate»\n2. io: «avevo scelto»\n3. io: «conserverei»\n4. loro: «ascoltino»\n5. voi: «poteste»\n6. io: «venda»\n7. io: «ho scelto»\n8. loro: «temono»\n9. io: «ascolti»\n10. tu: «andresti»",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig.",
     "modelAnswer": "1. partire — congiuntivo — presente — voi\n2. scegliere — indicativo — trapassato prossimo — io\n3. conservare — condizionale — presente — io\n4. ascoltare — congiuntivo — presente — loro\n5. potere — congiuntivo — imperfetto — voi\n6. vendere — congiuntivo — presente — io\n7. scegliere — indicativo — passato prossimo — io\n8. temere — indicativo — presente — loro\n9. ascoltare — congiuntivo — presente — io\n10. andare — condizionale — presente — tu",
     "lines": 11
    }
@@ -85289,7 +85289,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Racconta un progetto in cui un imprevisto ti ha costretto a cambiare programma. Può essere inventato, ma dichiaralo. Usa passato prossimo, imperfetto e almeno due trapassati. 180–240 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Erzähle von einem Projekt, bei dem dich etwas Unvorhergesehenes gezwungen hat, deine Pläne zu ändern. Es darf erfunden sein, aber sag das dazu. Verwende passato prossimo, imperfetto und mindestens zwei trapassato-Formen. 180–240 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Questo episodio è inventato. La nostra classe aveva preparato una presentazione per gli studenti più giovani. Avevamo registrato brevi video e organizzato il lavoro in quattro gruppi. Il giorno dell’incontro eravamo emozionati e io controllavo continuamente il programma sul telefono.\nQuando siamo entrati nell’aula, abbiamo scoperto che il proiettore non funzionava. Un compagno ha cercato aiuto, ma non era possibile risolvere subito il problema. All’inizio nessuno parlava: ci sembrava di aver perso tutto il lavoro. Poi una ragazza ha proposto di usare le immagini stampate che avevamo portato come materiale di riserva.\nAbbiamo spostato le sedie e diviso i visitatori in piccoli gruppi. Invece di guardare i video, hanno ascoltato i nostri racconti e fatto domande. Io avevo paura di dimenticare le parole, ma le domande mi hanno aiutato a capire che cosa interessava davvero. Alcuni dettagli che nel video erano poco chiari sono diventati l’argomento principale della discussione.\nAlla fine abbiamo raccolto i commenti e promesso di inviare i collegamenti ai materiali autorizzati. Non direi che l’imprevisto sia stato una fortuna: ci ha creato una difficoltà concreta. Abbiamo però trovato una soluzione perché avevamo preparato bene i contenuti e ci siamo ascoltati. La volta successiva abbiamo provato anche un piano senza schermo.",
     "lines": 15
@@ -85459,7 +85459,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Sostituisci a loro con gli: Parlo a loro dell’incontro.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast.",
     "modelAnswer": "1. Gli parlo dell’incontro.",
     "lines": 4
    }
@@ -85664,7 +85664,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Continua «Il cartografo e il sentiero» dal punto di vista del ragazzo che trova la carta. Mantieni i fatti del testo, ma inventa un seguito autonomo. 160–220 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Setze „Il cartografo e il sentiero“ aus der Sicht des Jungen fort, der die Karte findet. Behalte die Fakten aus dem Text bei, erfinde aber eine eigene Fortsetzung. 160–220 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Il ragazzo chiese alla donna se poteva portare la carta alla biblioteca. Lei accettò, purché non venissero cancellati i punti interrogativi. «Non sono errori», disse. «Sono domande che aspettano qualcuno». Il ragazzo piegò il foglio con attenzione e lo mise in una cartella.\nIn biblioteca incontrò una compagna che conosceva un sentiero segnato sulla carta. Secondo lei arrivava a una casa abbandonata; secondo il ragazzo finiva al torrente. Decisero di non scegliere subito una versione. Cercarono prima altre mappe e trovarono un disegno più recente, nel quale il percorso era stato modificato.\nLa settimana seguente parteciparono a una passeggiata organizzata da una guida. Portarono copie dei documenti e confrontarono i nomi. Non attraversarono il torrente: il passaggio non era sicuro e non volevano dimostrare nulla rischiando. Da lontano videro però i resti di un vecchio muro.\nTornati in biblioteca, aggiunsero una nota su un foglio separato. La carta antica rimase com’era. Il ragazzo capì che continuare il lavoro del cartografo non significava correggerlo con sicurezza, ma rendere riconoscibile ciò che loro avevano osservato. Accanto alla nota lasciò la data e una nuova domanda.",
     "lines": 15
@@ -85725,7 +85725,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i segmenti di ogni frase. Conserva maiuscole, punteggiatura e legami sintattici; sono accettabili varianti grammaticali che mantengono il significato.",
     "explanation": "Dialogo A — In una sala condivisa.",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt.",
     "explanationHelp": "Dialog A – In einem gemeinsam genutzten Raum.",
     "items": [
      {
@@ -86318,7 +86318,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Sposta anche e spiega come cambia il fuoco dell’aggiunta.\nAnche Gianni preparerà le domande.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Verschiebe „anche“ und erkläre, wie sich der Schwerpunkt der Ergänzung verändert. Satz: „Anche Gianni preparerà le domande.“",
     "modelAnswer": "Oltre ad altre persone, Gianni preparerà le domande.",
     "lines": 3
    },
@@ -86718,7 +86718,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Unisci le frasi di applicazione al testo con il relativo che. Non cambiare il significato.\n1. La classe prepara una rassegna. La rassegna si svolge nel cortile.\n2. Abbiamo ascoltato una vicina. La vicina temeva il rumore.\n3. Il tecnico controlla l’impianto. L’impianto serve alla proiezione.\n4. Arriva una ragazza. La ragazza studia suono.\n5. Mostriamo un lavoro. Gli studenti hanno realizzato il lavoro.\n6. Leggiamo un avviso. La responsabile ha scritto l’avviso.\n7. Spostiamo il telo. Il vento muove il telo.\n8. Invitiamo i vicini. I vicini hanno partecipato alla riunione.\n9. Raccogliamo le domande. I visitatori hanno lasciato le domande.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Verbinde die Übungssätze zum Text mit dem Relativpronomen „che“. Ändere die Bedeutung nicht.",
     "modelAnswer": "1. La classe prepara una rassegna che si svolge nel cortile.\n2. Abbiamo ascoltato una vicina che temeva il rumore.\n3. Il tecnico controlla l’impianto che serve alla proiezione.\n4. Arriva una ragazza che studia suono.\n5. Mostriamo un lavoro che gli studenti hanno realizzato.\n6. Leggiamo un avviso che la responsabile ha scritto.\n7. Spostiamo il telo che il vento muove.\n8. Invitiamo i vicini che hanno partecipato alla riunione.\n9. Raccogliamo le domande che i visitatori hanno lasciato.",
     "lines": 10
    }
@@ -86783,7 +86783,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Usa il testo su Venezia come modello di viaggio consapevole. Proponi un itinerario immaginario nel tuo quartiere: tre tappe, motivi, tempi flessibili e informazioni da verificare. 180–240 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Nutze den Text über Venedig als Vorbild für bewusstes Reisen. Schlage eine erfundene Route durch dein Viertel vor: drei Stationen, Gründe, flexible Zeiten und Informationen, die man überprüfen muss. 180–240 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Un quartiere da osservare con calma\nPropongo una passeggiata immaginaria nel quartiere in cui vivo. Non occorre vedere tutto: l’itinerario invita a fermarsi in tre luoghi e a osservare come vengono usati durante una giornata normale. Prima di organizzare una visita reale, bisognerebbe controllare gli orari e l’accessibilità dei percorsi.\nLa prima tappa è la piccola piazza vicino alla fermata. Qui osserverei i movimenti delle persone senza fotografarle: chi attraversa, chi aspetta e chi si ferma a parlare. Dedicherei circa venti minuti alla descrizione dello spazio, lasciando però libertà a chi vuole prendere più appunti.\nProseguirei verso la biblioteca. Se fosse aperta e il personale fosse d’accordo, chiederei informazioni sulla sua storia e sui servizi. Non darei per scontato che tutti conoscano le possibilità offerte. L’ultima tappa sarebbe il giardino dietro il centro civico, dove confronteremmo le nostre osservazioni.\nLa passeggiata non si concluderebbe con una classifica dei posti migliori. Ogni partecipante sceglierebbe una domanda da approfondire: perché una strada è così larga, come è cambiato un edificio o quali attività mancano? Le risposte richiederebbero fonti diverse. Il nostro primo compito sarebbe imparare a guardare, distinguendo ciò che vediamo da ciò che immaginiamo. La guida finale indicherebbe chiaramente la data delle informazioni raccolte.",
     "lines": 15
@@ -86904,7 +86904,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Presente passivo con venire: Il gruppo aggiorna il calendario.\n2. Attivo: La proposta è stata discussa dagli studenti.\n3. Passivo: La classe ha preparato la mostra.\n4. Passivo: I lettori hanno corretto le didascalie.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast.",
     "modelAnswer": "1. Il calendario viene aggiornato dal gruppo.\n2. Gli studenti hanno discusso la proposta.\n3. La mostra è stata preparata dalla classe.\n4. Le didascalie sono state corrette dai lettori.",
     "lines": 5
    }
@@ -86967,7 +86967,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Ricostruisci il soggetto delle azioni nel testo, anche quando è sottinteso.\nChi nota le luci accese?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Finde heraus, wer im Text die Handlungen ausführt (Subjekt), auch wenn es nicht ausdrücklich genannt ist. Wer bemerkt die eingeschalteten Lichter?",
     "modelAnswer": "L’autore della lettera.",
     "lines": 3
    },
@@ -87261,7 +87261,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\nIo non so",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „Io non so“",
     "modelAnswer": "Io = la persona che scrive la lettera.",
     "lines": 3
    },
@@ -87392,7 +87392,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante.",
     "explanation": "",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft.",
     "items": [
      {
       "id": "p1",
@@ -87736,7 +87736,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi «Il sentiero interrotto» con Marta e Anna al posto di Marta. Non cambiare il numero di «la guida» o «il gruppo».",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe „Il sentiero interrotto“ neu, mit Marta und Anna statt nur Marta. Ändere den Numerus von „la guida“ und „il gruppo“ nicht.",
     "modelAnswer": "La mattina della passeggiata Marta e Anna controllavano il cielo dalla finestra. Durante la notte aveva piovuto e il gruppo aveva ricevuto un messaggio dalla guida. Il percorso previsto non era praticabile. Marta e Anna avevano preparato lo zaino la sera prima ed erano deluse, ma non volevano rinunciare all’intera giornata.\nLa guida ha proposto un itinerario diverso, lungo una strada accessibile. Non sarebbe stato corretto cercare un passaggio improvvisato. Il gruppo ha accettato e si è fermato nel paese vicino. Una piccola esposizione raccontava la costruzione del vecchio acquedotto. Marta e Anna conoscevano quel paese soltanto come un punto sulla carta; ora scoprivano un motivo per visitarlo.\nAll’uscita un volontario ha mostrato alcune fotografie. Il gruppo ha domandato chi le avesse scattate e se fosse possibile citarle nel diario di viaggio. Il volontario non sapeva rispondere per tutte le immagini e ha indicato i recapiti dell’archivio. Marta e Anna hanno annotato la domanda invece di fotografare tutto senza pensarci.\nNel pomeriggio il tempo è migliorato, ma il percorso iniziale è rimasto escluso. La guida ha spiegato che un cielo sereno non elimina automaticamente i problemi del terreno. Tornando a casa, Marta e Anna hanno scritto che il viaggio non era andato come previsto. Avevano però imparato a cambiare programma senza trattare l’imprevisto come un fallimento. Il luogo e la vicenda sono inventati; il testo non fornisce indicazioni per un’escursione reale.",
     "lines": 15
    }
@@ -87795,7 +87795,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Abbina ciascun termine alla definizione appropriata. Le definizioni distinguono significati usati nei testi del percorso. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die passenden Paare zu.",
+    "promptHelp": "Ordne jedem Begriff die passende Definition zu. Die Definitionen unterscheiden Bedeutungen, die in den Texten der Lerneinheit vorkommen. (Teil 1/2)",
     "pairs": [
      {
       "id": "p1",
@@ -88269,7 +88269,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Unisci con il cui: Conosco un ragazzo. Il padre del ragazzo lavora qui.\n2. Unisci con sulla quale: Guarda la mappa. Sulla mappa abbiamo segnato il percorso.\n3. Unisci con da cui: Questa è la fonte. Abbiamo ricavato il dato dalla fonte.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast.",
     "modelAnswer": "1. Conosco un ragazzo il cui padre lavora qui.\n2. Guarda la mappa sulla quale abbiamo segnato il percorso.\n3. Questa è la fonte da cui abbiamo ricavato il dato.",
     "lines": 4
    }
@@ -88554,7 +88554,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi «La corsa a coppie» con Giulio ed Elio al posto di Giulia ed Eva. Mantieni i tempi; cambia nomi, accordi e pronomi necessari.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe „La corsa a coppie“ neu, mit Giulio und Elio statt Giulia und Eva. Behalte die Zeitformen bei; ändere Namen, Angleichungen und die nötigen Pronomen.",
     "modelAnswer": "La squadra della scuola aveva preparato una corsa a coppie nel parco. Il regolamento prevedeva che i compagni arrivassero insieme, non che uno aspettasse l’altro soltanto alla fine. Giulio correva più velocemente di Elio e all’inizio pensava che avrebbe dovuto rallentare senza ottenere nulla in cambio.\nPrima della partenza i due ragazzi hanno parlato del percorso. Elio aveva osservato bene la mappa e aveva individuato alcuni punti in cui era facile sbagliare direzione. Giulio invece aveva provato la salita e sapeva dove conveniva mantenere un ritmo regolare. Si sono divisi i compiti senza fare una gara fra le proprie capacità.\nDurante la corsa Giulio ha preso una curva troppo presto. Elio lo ha chiamato e i due sono tornati sul percorso. Poco dopo Elio ha rallentato. Giulio ha adattato il passo e ha proposto di ripartire insieme dopo una breve pausa. Nessuno dei due ha accusato l’altro.\nAll’arrivo non erano primi, ma avevano rispettato la regola che rendeva diversa quella corsa. L’organizzatore ha chiesto a ogni coppia che cosa avesse imparato. Giulio ha risposto che conoscere il percorso contava quanto essere veloci; Elio ha aggiunto che chiedere di rallentare non significava rinunciare. La gara è immaginaria e non offre indicazioni per un allenamento reale.",
     "lines": 15
    }
@@ -88928,7 +88928,7 @@ const STOCK_PACKAGES = [
     "type": "single_choice",
     "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nPerché il giornale contiene una pagina bianca?",
     "explanation": "",
-    "promptHelp": "Wähle die richtige Antwort.",
+    "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Warum enthält die Zeitung eine leere Seite?",
     "options": [
      {
       "id": "o1",
@@ -89773,7 +89773,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.\n1. «uscì» — uscire\n2. «vide» — vedere\n3. «disse» — dire\n4. «Chiese» — chiedere\n5. «prese» — prendere\n6. «portò» — portare\n7. «Chiese» — chiedere\n8. «dissero» — dire\n9. «Disse» — dire\n10. «prese» — prendere",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform.",
     "modelAnswer": "1. indicativo passato remoto\n2. indicativo passato remoto\n3. indicativo passato remoto\n4. indicativo passato remoto\n5. indicativo passato remoto\n6. indicativo passato remoto\n7. indicativo passato remoto\n8. indicativo passato remoto\n9. indicativo passato remoto\n10. indicativo passato remoto",
     "lines": 11
    }
@@ -90036,7 +90036,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i segmenti di ogni frase. Fai attenzione a maiuscole, punteggiatura e legami sintattici.",
     "explanation": "Alla responsabile del centro civico: scrivo per segnalare un problema relativo al corso di fotografia iniziato lunedì.",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau.",
     "explanationHelp": "An die Leiterin des Bürgerzentrums: Ich schreibe, um auf ein Problem mit dem Fotokurs hinzuweisen, der am Montag begonnen hat.",
     "items": [
      {
@@ -90381,7 +90381,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi il racconto del quaderno riducendo le ripetizioni. Usa pronomi diretti, indiretti e almeno un relativo. Non eliminare informazioni per abbreviare il testo.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe die Geschichte vom Heft neu und vermeide dabei Wiederholungen. Verwende direkte und indirekte Pronomen und mindestens ein Relativpronomen. Lass keine Informationen weg, um den Text zu kürzen.",
     "modelAnswer": "Alla fine del laboratorio, Ada ha trovato un quaderno sul banco vicino alla finestra. La copertina non aveva un nome. Lo ha aperto soltanto alla prima pagina per cercare un recapito, poi lo ha richiuso. Non voleva leggere appunti personali che non le appartenevano. Lo ha consegnato alla responsabile del centro.\nQuest’ultima ha preparato un avviso: «È stato trovato un quaderno durante il laboratorio di sabato». Non ne ha descritto ogni particolare, così il proprietario avrebbe potuto riconoscerlo indicando un dettaglio. Ada ha portato l’avviso alla reception e ha spiegato l’accaduto al collega che iniziava il turno. Lui ha scritto il luogo in cui conservavano l’oggetto.\nIl giorno seguente un ragazzo è tornato al centro. Cercava il quaderno e sembrava preoccupato. La responsabile gli ha chiesto di descriverlo. Lui ha ricordato una piccola etichetta all’interno della copertina e ha indicato il colore del filo che usava come segnalibro. La descrizione corrispondeva. La responsabile glielo ha restituito e gli ha suggerito di aggiungere un recapito, se lo desiderava.\nAda ha saputo soltanto che l’oggetto era stato riconsegnato. Non ha chiesto quali appunti contenesse e non ha pubblicato una fotografia delle pagine. Il ragazzo ha lasciato un ringraziamento alla reception. Il messaggio era breve, ma mostrava quanto potesse contare un gesto semplice: conservare una cosa senza trasformarla in una curiosità da condividere. Tutta la vicenda è inventata.",
     "lines": 15
    }
@@ -90564,7 +90564,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform.",
     "categories": [
      {
       "id": "c1",
@@ -90979,7 +90979,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riassumi in non più di 50 parole il nucleo documentato di «Chi decide se una parola esiste?»: diffusione, dizionari, ruolo della Crusca. Non riassumere la vicenda inventata della classe.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Fasse in höchstens 50 Wörtern den belegten Kern von „Chi decide se una parola esiste?“ zusammen: Verbreitung, Wörterbücher, Rolle der Crusca. Fasse nicht die erfundene Geschichte der Klasse zusammen.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Una parola inventata non diventa automaticamente di uso comune: contano diffusione e continuità. La Crusca osserva e descrive i nuovi usi, anche attraverso segnalazioni. Una scheda nella sezione «Parole nuove» non è un’approvazione ufficiale né garantisce l’ingresso della parola nei dizionari.",
     "lines": 15
@@ -91290,7 +91290,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform.",
     "categories": [
      {
       "id": "c1",
@@ -91403,7 +91403,7 @@ const STOCK_PACKAGES = [
     "type": "single_choice",
     "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nQuale distinzione propone la lettera?",
     "explanation": "",
-    "promptHelp": "Wähle die richtige Antwort.",
+    "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Welche Unterscheidung schlägt der Brief vor?",
     "options": [
      {
       "id": "o1",
@@ -92337,7 +92337,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Rispondi formalmente alla lettera «Chi può partecipare davvero?». Accogli due osservazioni, chiarisci un limite e proponi un confronto. 180–240 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Antworte formell auf den Brief „Chi può partecipare davvero?“. Greif zwei Beobachtungen auf, erkläre eine Grenze und schlage ein Gespräch vor. 180–240 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Gentile lettrice,\nla ringraziamo per la lettera e per le domande concrete che ha posto. Condividiamo l’idea che un’attività gratuita non sia automaticamente accessibile a ogni persona. Nella prossima comunicazione indicheremo quindi con maggiore chiarezza gli orari, le modalità di prenotazione e il percorso per raggiungere la sala.\nAccogliamo anche la proposta di ascoltare chi non frequenta abitualmente il centro. Vorremmo preparare un breve incontro aperto e offrire la possibilità di inviare osservazioni per iscritto. Nessuno dovrà raccontare informazioni personali per motivare una richiesta. Ci interessa conoscere le condizioni che facilitano o rendono difficile la partecipazione.\nDobbiamo però precisare un limite: in questa fase non possiamo garantire aperture in tutte le fasce orarie. Il personale e gli spazi disponibili sono limitati. Potremmo sperimentare due orari diversi e verificare che cosa cambia, spiegando fin dall’inizio la durata della prova.\nAl termine raccoglieremo commenti dai partecipanti e da chi avrà scelto di non venire. Pubblicheremo poi una sintesi delle osservazioni, senza nomi, e indicheremo quali modifiche possiamo realizzare. Se desidera collaborare alla preparazione delle domande, saremo lieti di incontrarla insieme ad altri interessati.\nLa sua lettera ci aiuta a trasformare un’intenzione generale in un lavoro più preciso. Grazie per averla formulata in modo costruttivo.\nCordiali saluti,\nLa redazione del centro",
     "lines": 15
@@ -92757,7 +92757,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i segmenti di ogni frase. Fai attenzione a maiuscole, punteggiatura e legami sintattici.",
     "explanation": "Cara Elisa, quando leggerai questa lettera sarò già sul treno.",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau.",
     "explanationHelp": "Liebe Elisa, wenn du diesen Brief liest, sitze ich schon im Zug.",
     "items": [
      {
@@ -93005,7 +93005,7 @@ const STOCK_PACKAGES = [
     "type": "matching",
     "prompt": "Abbina ciascun termine alla definizione appropriata. Le definizioni distinguono significati usati nei testi del percorso. (parte 1/2)",
     "explanation": "",
-    "promptHelp": "Ordne die passenden Paare zu.",
+    "promptHelp": "Ordne jedem Begriff die passende Definition zu. Die Definitionen unterscheiden Bedeutungen, die in den Texten der Lerneinheit vorkommen. (Teil 1/2)",
     "pairs": [
      {
       "id": "p1",
@@ -93201,7 +93201,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Sostituisci le risposte: Ho ricevuto le risposte.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast.",
     "modelAnswer": "1. Le ho ricevute.",
     "lines": 4
    }
@@ -93264,7 +93264,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\ngli ospiti",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „gli ospiti“",
     "modelAnswer": "Le persone che soggiornano nella residenza.",
     "lines": 3
    },
@@ -93368,7 +93368,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 1/2)\n1. io: «avevo telefonato»\n2. lui/lei: «dormiva»\n3. lui/lei: «abbia»\n4. io: «ho»\n5. loro: «temessero»\n6. loro: «controllano»",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 1/2)",
     "modelAnswer": "1. telefonare — indicativo — trapassato prossimo — io\n2. dormire — indicativo — imperfetto — lui/lei\n3. avere — congiuntivo — presente — lui/lei\n4. avere — indicativo — presente — io\n5. temere — congiuntivo — imperfetto — loro\n6. controllare — indicativo — presente — loro",
     "lines": 7
    },
@@ -93440,7 +93440,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform.",
     "text": "«una» — articolo: scegli genere e numero in base al nome → [[g1]]\n«della» — preposizione semplice o articolata → [[g2]]\n«sono» — essere → [[g3]]\n«in» — preposizione semplice o articolata → [[g4]]\n«aprirei» — aprire, io → [[g5]]\n«una» — articolo: scegli genere e numero in base al nome → [[g6]]\n«di» — preposizione semplice o articolata → [[g7]]\n«abbiano» — avere, loro → [[g8]]\n«di» — preposizione semplice o articolata → [[g9]]\n«a» — preposizione semplice o articolata → [[g10]]\n«un» — articolo: scegli genere e numero in base al nome → [[g11]]\n«avessimo» — avere, noi → [[g12]]",
     "gaps": [
      {
@@ -93958,7 +93958,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Scrivi a un amico dopo una breve vacanza: un luogo, un episodio, una cosa diversa dalle aspettative. 80–120 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe einem Freund nach einem kurzen Urlaub: ein Ort, ein Erlebnis, etwas, das anders war als erwartet. 80–120 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Ciao Davide,\nsono tornata ieri dal paese dove vive mia zia. Pensavo di trascorrere quattro giorni senza fare molto, invece ho partecipato a un piccolo laboratorio di fotografia. Dovevamo descrivere una strada attraverso tre immagini, evitando i monumenti più conosciuti.\nIo ho scelto una finestra, una panchina e l’ingresso della biblioteca. La cosa più interessante è stata ascoltare le interpretazioni degli altri: nelle mie fotografie vedevano dettagli che non avevo notato. Non ho vinto nessun premio, perché non era una gara, ma ho portato a casa molte domande nuove.\nLa prossima volta ti piacerebbe venire? Potremmo inventare un percorso insieme.\nA presto, Elisa",
     "lines": 15
@@ -94018,7 +94018,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi le frasi di applicazione al passato remoto sostituendo soltanto il complemento indicato. Sono frasi ispirate al testo, non nuove affermazioni sulla vicenda. (parte 1/2)\n1. Teresa portò il fascicolo alla nipote. Sostituisci alla nipote.\n2. Il professore prese il giornale. Sostituisci il giornale.\n3. Gli studenti scrissero la nota. Sostituisci la nota.\n4. Il professore mostrò la pagina ai ragazzi. Sostituisci ai ragazzi con loro dopo il verbo.\n5. Teresa trovò i fascicoli. Sostituisci i fascicoli.\n6. La nipote chiese una spiegazione a Teresa. Sostituisci a Teresa.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe die Übungssätze im passato remoto neu und ersetze dabei nur die angegebene Satzergänzung. Die Sätze sind vom Text angeregt, aber keine neuen Aussagen über die Geschichte. (Teil 1/2)",
     "modelAnswer": "1. Teresa le portò il fascicolo.\n2. Il professore lo prese.\n3. Gli studenti la scrissero.\n4. Il professore mostrò loro la pagina.\n5. Teresa li trovò.\n6. La nipote le chiese una spiegazione.",
     "lines": 7
    },
@@ -94863,7 +94863,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis H im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]]",
     "gaps": [
      {
@@ -95494,7 +95494,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Nel contesto del prestito, riscrivi evitando le ripetizioni con pronomi diretti, indiretti e combinati. Segui i complementi indicati. (parte 1/2)\n1. Sostituisci a Sara + il programma: Mando il programma a Sara.\n2. Sostituisci a Paolo + la mappa: Consegno la mappa a Paolo.\n3. Sostituisci a noi + i fogli: Portano i fogli a noi.\n4. Sostituisci a te + le chiavi: Lascio le chiavi a te.\n5. Sostituisci a me + il quaderno: Restituisci il quaderno a me?\n6. Sostituisci a loro + le istruzioni: Spieghiamo le istruzioni a loro.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Es geht ums Ausleihen: Schreibe die Sätze neu und vermeide Wiederholungen mit direkten, indirekten und kombinierten Pronomen. Halte dich an die angegebenen Satzergänzungen. (Teil 1/2)",
     "modelAnswer": "1. Glielo mando.\n2. Gliela consegno.\n3. Ce li portano.\n4. Te le lascio.\n5. Me lo restituisci?\n6. Gliele spieghiamo.",
     "lines": 7
    },
@@ -95980,7 +95980,7 @@ const STOCK_PACKAGES = [
     "type": "ordering",
     "prompt": "Riordina i segmenti di ogni frase. Conserva maiuscole, punteggiatura e legami sintattici; sono accettabili varianti grammaticali che mantengono il significato.",
     "explanation": "La mattina della passeggiata Marta controllava il cielo dalla finestra.",
-    "promptHelp": "Bring die Teile in die richtige Reihenfolge.",
+    "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt.",
     "explanationHelp": "Am Morgen der Wanderung beobachtete Marta vom Fenster aus den Himmel.",
     "items": [
      {
@@ -96546,7 +96546,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Completa o riscrivi come indicato. Queste frasi di applicazione riprendono il tema del testo.\n1. Sostituisci il testo: Rileggo il testo prima dell’incontro.\n2. Sostituisci le domande: Preparo le domande per il gruppo.\n3. Sostituisci a Sara: Spiego a Sara il progetto.\n4. Sostituisci a Paolo: Scrivo a Paolo dopo la riunione.\n5. Sostituisci i documenti: Controlliamo i documenti insieme.\n6. Sostituisci la proposta: Discutiamo la proposta in classe.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Ergänze oder schreibe um, wie angegeben. Diese Übungssätze greifen das Thema des Textes auf.",
     "modelAnswer": "1. Lo rileggo prima dell’incontro.\n2. Le preparo per il gruppo.\n3. Le spiego il progetto.\n4. Gli scrivo dopo la riunione.\n5. Li controlliamo insieme.\n6. La discutiamo in classe.",
     "lines": 7
    }
@@ -96605,7 +96605,7 @@ const STOCK_PACKAGES = [
     "type": "short_answer",
     "prompt": "Scrivi il contrario della parola indicata.\nSostituisci con il contrario richiesto: «gratuito».",
     "explanation": "Coppia di significato contrario nel senso indicato.",
-    "promptHelp": "Schreibe das Gegenteil des angegebenen Wortes.",
+    "promptHelp": "Schreibe das Gegenteil des angegebenen Wortes. Ersetze durch das verlangte Gegenteil: „gratuito“.",
     "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung.",
     "acceptedAnswers": [
      "a pagamento"
@@ -96828,7 +96828,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Nel resoconto distingui imperfetto di sfondo, futuro nel passato e desiderio non realizzato. Analizza le forme intere.\n1. preparavamo\n2. pensavamo\n3. avremmo pubblicato\n4. lavorava\n5. mancava\n6. controllava\n7. avrebbe raccolto\n8. avrebbe richiesto\n9. Avrei voluto\n10. sarebbe stato",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Unterscheide im Bericht: imperfetto für den Hintergrund, Zukunft aus Sicht der Vergangenheit und nicht erfüllter Wunsch. Bestimme jeweils die ganze Form.",
     "modelAnswer": "1. Preparare, indicativo imperfetto: attività in corso nel passato.\n2. Pensare, indicativo imperfetto: stato mentale passato.\n3. Pubblicare, condizionale passato: futuro rispetto a pensavamo.\n4. Lavorare, indicativo imperfetto: situazione di sfondo.\n5. Mancare, indicativo imperfetto: situazione ripetuta.\n6. Controllare, indicativo imperfetto: attività nel passato.\n7. Raccogliere, condizionale passato: futuro rispetto a diceva.\n8. Richiedere, condizionale passato: futuro rispetto al momento di non sapevamo.\n9. Volere, condizionale passato: desiderio non realizzato, come chiarisce però non avevo ricevuto il consenso.\n10. Essere, condizionale passato: futuro rispetto a speravamo.",
     "lines": 11
    }
@@ -97024,7 +97024,7 @@ const STOCK_PACKAGES = [
     "type": "speaker_match",
     "prompt": "Attribuisci ogni posizione alla voce che la sostiene. Le due voci condividono anche alcuni principi: qui cerca la proposta specifica.",
     "explanation": "",
-    "promptHelp": "Ordne jede Aussage der richtigen Person zu.",
+    "promptHelp": "Ordne jede Position der Stimme zu, die sie vertritt. Die beiden Stimmen teilen auch einige Grundsätze: Suche hier den jeweils eigenen Vorschlag.",
     "categories": [
      {
       "id": "c1",
@@ -97147,7 +97147,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza il condizionale e distingui desiderio, proposta, possibilità e futuro nel passato.\n1. «Vorrei» — indica modo e valore nel contesto.\n2. «potrebbe» — indica modo e valore nel contesto.\n3. «potrebbe» — indica modo e valore nel contesto.\n4. «sarebbe» — indica modo e valore nel contesto.\n5. «avrebbe» — indica modo e valore nel contesto.\n6. «conserverebbe» — indica modo e valore nel contesto.\n7. «vorrei» — indica modo e valore nel contesto.\n8. «potremmo» — indica modo e valore nel contesto.\n9. «potrebbe» — indica modo e valore nel contesto.\n10. «conserverei» — indica modo e valore nel contesto.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme den condizionale und unterscheide Wunsch, Vorschlag, Möglichkeit und Zukunft aus Sicht der Vergangenheit.",
     "modelAnswer": "1. volere, condizionale presente: desiderio (Vorrei che ciascuno potesse…).\n2. potere, condizionale presente: possibilità.\n3. potere, condizionale presente: possibilità.\n4. essere, condizionale presente: conseguenza ipotetica della proposta (sarebbe dedicato).\n5. avere, condizionale presente: valutazione ipotetica della proposta (avrebbe un limite).\n6. conservare, condizionale presente: conseguenza ipotetica della proposta.\n7. volere, condizionale presente: desiderio (vorrei che il giornale potesse…).\n8. potere, condizionale presente: possibilità, proposta attenuata.\n9. potere, condizionale presente: possibilità.\n10. conservare, condizionale presente: proposta (ciò che farebbe chi parla).\nNota: in questi due interventi non compare il futuro nel passato, che richiederebbe il condizionale passato.",
     "lines": 11
    }
@@ -97206,7 +97206,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Dopo le due opinioni sul giornale di classe, argomenta una soluzione che tenga conto di entrambe. Esplicita un rischio e come valuteresti la prova. 200–260 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Begründe nach den beiden Meinungen zur Klassenzeitung eine Lösung, die beide berücksichtigt. Nenne ausdrücklich ein Risiko und wie du den Versuch bewerten würdest. 200–260 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Per il giornale di classe proporrei una soluzione che distingua gli articoli conclusi dai progetti ancora aperti. Irene ha ragione quando chiede tempo per verificare: un nome sbagliato o una citazione non autorizzata non diventano meno importanti soltanto perché il testo è pubblicato dagli studenti. Samuele, però, mostra un vantaggio reale del confronto durante il lavoro: i lettori possono suggerire domande che la redazione non aveva considerato.\nCreerei quindi un’edizione mensile con contenuti controllati e una piccola sezione dedicata a un solo progetto in corso. In quella sezione pubblicheremmo il tema, le domande e il modo per inviare osservazioni. Non inseriremmo bozze di interviste né informazioni personali. Ogni contributo sarebbe letto prima di essere eventualmente utilizzato.\nIl rischio principale sarebbe moltiplicare i compiti senza avere tempo sufficiente. Per evitarlo, stabilirei turni e limiti chiari. Nessuno dovrebbe rispondere a qualsiasi ora e il progetto potrebbe essere sospeso se mancassero persone disponibili. Le correzioni agli articoli pubblicati resterebbero visibili, con una breve spiegazione.\nDopo due mesi valuterei la prova. Non conterei soltanto i messaggi ricevuti: chiederei quali osservazioni abbiano migliorato gli articoli e quanto lavoro sia stato necessario per gestirle. Ascolterei anche chi non ha partecipato, per capire se il canale fosse chiaro e accessibile. Se i vantaggi fossero modesti, manterrei soltanto l’edizione stabile. Una soluzione digitale non deve continuare per forza: deve dimostrare di essere utile al progetto e alle persone.",
     "lines": 15
@@ -97266,7 +97266,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Riscrivi le frasi di applicazione al racconto usando i pronomi indicati. Le ultime frasi ampliano la situazione per esercitare le combinazioni. (parte 1/2)\n1. La responsabile restituisce il quaderno al ragazzo. Sostituisci entrambi.\n2. Ada consegna l’avviso al collega. Sostituisci entrambi.\n3. Il ragazzo descrive la copertina alla responsabile. Sostituisci entrambi.\n4. La responsabile mostra l’etichetta al ragazzo. Sostituisci entrambi.\n5. Ada porta il quaderno alla reception. Sostituisci il quaderno.\n6. La responsabile chiede al ragazzo un dettaglio. Sostituisci al ragazzo.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe die Übungssätze zur Erzählung mit den angegebenen Pronomen neu. Die letzten Sätze erweitern die Situation, damit du die Kombinationen üben kannst. (Teil 1/2)",
     "modelAnswer": "1. La responsabile glielo restituisce.\n2. Ada glielo consegna.\n3. Il ragazzo gliela descrive.\n4. La responsabile gliela mostra.\n5. Ada lo porta alla reception.\n6. La responsabile gli chiede un dettaglio.",
     "lines": 7
    },
@@ -97538,7 +97538,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 1/3)\n1. loro: «avevano venduto»\n2. noi: «abbiamo dormito»\n3. loro: «hanno fatto»\n4. noi: «avevamo temuto»\n5. tu: «osservi»\n6. loro: «vorrebbero»\n7. lui/lei: «aveva letto»\n8. loro: «osservavano»",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 1/3)",
     "modelAnswer": "1. vendere — indicativo — trapassato prossimo — loro\n2. dormire — indicativo — passato prossimo — noi\n3. fare — indicativo — passato prossimo — loro\n4. temere — indicativo — trapassato prossimo — noi\n5. osservare — indicativo oppure congiuntivo — presente — tu (le due forme coincidono)\n6. volere — condizionale — presente — loro\n7. leggere — indicativo — trapassato prossimo — lui/lei\n8. osservare — indicativo — imperfetto — loro",
     "lines": 9
    },
@@ -97758,7 +97758,7 @@ const STOCK_PACKAGES = [
     "type": "categorize",
     "prompt": "Classifica le parole tratte dal testo secondo la loro categoria grammaticale.",
     "explanation": "",
-    "promptHelp": "Ordne die Wörter den Gruppen zu.",
+    "promptHelp": "Ordne die Wörter aus dem Text nach ihrer Wortart.",
     "categories": [
      {
       "id": "c1",
@@ -97871,7 +97871,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Individua nelle trasformazioni soggetto, agente, tempo e ausiliare. Esegui la trasformazione richiesta; per andare spiega il valore di obbligo. (parte 1/2)\n1. Passivo: La classe ha preparato la mostra.\n2. Passivo: I lettori hanno corretto le didascalie.\n3. Passivo: La bibliotecaria conservava i documenti.\n4. Passivo con venire: Il personale controllava le finestre.\n5. Passivo: Il gruppo ha scelto gli oggetti.\n6. Passivo: La redazione pubblicava gli avvisi.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme bei den Umformungen Subjekt, Urheber der Handlung (agente), Zeitform und Hilfsverb. Führe die verlangte Umformung durch; erkläre bei „andare“ die Bedeutung der Pflicht (‚muss‘). (Teil 1/2)",
     "modelAnswer": "1. La mostra è stata preparata dalla classe.\n2. Le didascalie sono state corrette dai lettori.\n3. I documenti erano conservati dalla bibliotecaria.\n4. Le finestre venivano controllate dal personale.\n5. Gli oggetti sono stati scelti dal gruppo.\n6. Gli avvisi erano pubblicati dalla redazione.",
     "lines": 7
    },
@@ -98362,7 +98362,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Confronta le quattro voci del forum.\nQuale priorità distingue Marta?",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Vergleiche die vier Stimmen aus dem Forum. Welche Priorität unterscheidet Marta von den anderen?",
     "modelAnswer": "Continuità della manutenzione e risorse.",
     "lines": 3
    },
@@ -98451,7 +98451,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis H im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]]",
     "gaps": [
      {
@@ -98622,7 +98622,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Unisci con in cui: Visitiamo la sala. Nella sala si tiene la mostra.\n2. Unisci con il cui: Conosco un ragazzo. Il padre del ragazzo lavora qui.\n3. Unisci con sulla quale: Guarda la mappa. Sulla mappa abbiamo segnato il percorso.\n4. Unisci con da cui: Questa è la fonte. Abbiamo ricavato il dato dalla fonte.",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast.",
     "modelAnswer": "1. Visitiamo la sala in cui si tiene la mostra.\n2. Conosco un ragazzo il cui padre lavora qui.\n3. Guarda la mappa sulla quale abbiamo segnato il percorso.\n4. Questa è la fonte da cui abbiamo ricavato il dato.",
     "lines": 5
    }
@@ -98691,7 +98691,7 @@ const STOCK_PACKAGES = [
     "type": "single_choice",
     "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nChe cosa può mostrare il confronto delle immagini?",
     "explanation": "",
-    "promptHelp": "Wähle die richtige Antwort.",
+    "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Was kann der Vergleich der Bilder zeigen?",
     "options": [
      {
       "id": "o1",
@@ -99072,7 +99072,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Scrivi una notizia inventata per il giornale scolastico su un oggetto ritrovato. Indica chiaramente che è fittizia. Rispondi a chi, che cosa, dove, quando e come, senza dati personali reali. 120–180 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe eine erfundene Meldung für die Schülerzeitung über einen gefundenen Gegenstand. Mach deutlich, dass sie erfunden ist. Beantworte die Fragen wer, was, wo, wann und wie, ohne echte persönliche Daten. 120–180 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Notizia fittizia — Ritrovato il quaderno della mostra\nLunedì pomeriggio un quaderno utilizzato per preparare la mostra scolastica è stato riconsegnato alla redazione del progetto. Era rimasto nella sala riunioni dopo l’incontro del venerdì. Una studentessa lo ha trovato mentre sistemava le sedie e lo ha portato alla reception senza fotografarne le pagine.\nIl personale ha pubblicato un avviso breve, chiedendo al proprietario di descrivere l’oggetto. La mattina seguente un componente della redazione ha indicato il colore della copertina e un’etichetta interna. Dopo il controllo, il quaderno è stato restituito.\nIl gruppo ha ringraziato chi aveva segnalato il ritrovamento. Per evitare altri problemi, conserverà una copia dei materiali del progetto in uno spazio condiviso e aggiungerà un recapito ai quaderni di lavoro. Non saranno pubblicati nomi o appunti personali. La vicenda mostra come un oggetto possa essere restituito senza trasformare il suo contenuto in una curiosità da diffondere.",
     "lines": 15
@@ -99132,7 +99132,7 @@ const STOCK_PACKAGES = [
     "type": "error_correction",
     "prompt": "Correggi gli accordi delle forme passive nel testo della mostra. Il testo contiene 5 interventi da correggere.",
     "explanation": "venivano usata → veniva usata: Sala: soggetto singolare. · era coperte → erano coperte: Finestre: soggetto plurale. · venivano conservate → venivano conservati: Oggetti: maschile plurale. · è stato riaperto → è stata riaperta: Sala: femminile singolare. · sono stati selezionati → sono state selezionate: Fotografie: femminile plurale.",
-    "promptHelp": "Korrigiere die Fehler.",
+    "promptHelp": "Korrigiere die Angleichung der Passivformen im Ausstellungstext. Im Text sind 5 Stellen zu korrigieren.",
     "explanationHelp": "venivano usata → veniva usata: „sala“ ist Subjekt im Singular. · era coperte → erano coperte: „finestre“ ist Subjekt im Plural. · venivano conservate → venivano conservati: „oggetti“ ist maskulin Plural. · è stato riaperto → è stata riaperta: „sala“ ist feminin Singular. · sono stati selezionati → sono state selezionate: „fotografie“ ist feminin Plural.",
     "text": "Nel nostro museo di quartiere una vecchia sala [[e1]] come deposito. Le finestre [[e2]] da tende pesanti e gli oggetti [[e3]] in scatole chiuse. L’anno scorso la sala [[e4]] per un progetto scolastico.\nLa prima scelta è stata discussa con gli abitanti: esporre oggetti preziosi oppure raccontare lavori quotidiani? Alla fine sono stati scelti oggetti comuni: un grembiule, un biglietto del tram, una radio rotta. Ogni oggetto veniva accompagnato da una breve intervista registrata. Le fotografie [[e5]] dai ragazzi insieme ai proprietari.\nLa radio apparteneva a una donna che l’aveva ricevuta da suo padre. Il biglietto era di un signore il cui primo lavoro era lontano da casa. Una sarta ha prestato il grembiule con cui aveva imparato il mestiere. Nessuno di questi racconti pretendeva di rappresentare l’intero quartiere.\nPrima dell’apertura, le didascalie sono state rilette dalle persone intervistate. Alcune date sono state corrette; un nome non è stato pubblicato, su richiesta della famiglia. La mostra ora invita i visitatori a lasciare una domanda, non soltanto un commento. Il personale raccoglie le domande e le usa per preparare nuovi incontri. Anche un piccolo museo può cambiare quando ascolta chi gli sta intorno.",
     "errors": [
@@ -99234,7 +99234,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Trasforma al plurale le espressioni usate per discutere dati e fonti. Mantieni il tempo e la struttura; queste frasi sono applicazioni linguistiche, non nuovi risultati Istat.",
     "explanation": "",
-    "promptHelp": "Ergänze die Lücken.",
+    "promptHelp": "Setze die Ausdrücke, mit denen man über Daten und Quellen spricht, in den Plural. Behalte Zeitform und Satzbau bei; die Sätze sind Sprachübungen, keine neuen Istat-Ergebnisse.",
     "text": "Il dato è stato pubblicato → I dati … → [[g1]]\nLa percentuale è precisa → Le percentuali … → [[g2]]\nL’attività è gratuita → Le attività … → [[g3]]\nIl periodo è breve → I periodi … → [[g4]]\nLa domanda è stata corretta → Le domande … → [[g5]]\nL’esempio è inventato → Gli esempi … → [[g6]]\nLa fonte è indicata → Le fonti … → [[g7]]\nIl gruppo è distinto → I gruppi … → [[g8]]\nL’informazione è verificata → Le informazioni … → [[g9]]\nIl titolo è ingannevole → I titoli … → [[g10]]\nLa risposta è stata raccolta → Le risposte … → [[g11]]\nIl confronto è utile → I confronti … → [[g12]]",
     "gaps": [
      {
@@ -99694,7 +99694,7 @@ const STOCK_PACKAGES = [
     "type": "gap_fill",
     "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
     "explanation": "",
-    "promptHelp": "Lies die Blöcke A bis G im Text und trage die Buchstaben in der richtigen Reihenfolge ein.",
+    "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle.",
     "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]]",
     "gaps": [
      {
@@ -99897,7 +99897,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Analizza infinito, modo, tempo e persona: passato remoto. (parte 1/2)\n1. noi: «invitammo»\n2. io: «ricevei»\n3. tu: «osservasti»\n4. noi: «ascoltammo»\n5. voi: «vendeste»\n6. voi: «temeste»\n7. voi: «faceste»\n8. io: «venni»\n9. loro: «fecero»",
     "explanation": "",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Bestimme Infinitiv, Modus, Zeitform und Person: passato remoto. (Teil 1/2)",
     "modelAnswer": "1. invitare — indicativo — passato remoto — noi\n2. ricevere — indicativo — passato remoto — io\n3. osservare — indicativo — passato remoto — tu\n4. ascoltare — indicativo — passato remoto — noi\n5. vendere — indicativo — passato remoto — voi\n6. temere — indicativo — passato remoto — voi\n7. fare — indicativo — passato remoto — voi\n8. venire — indicativo — passato remoto — io\n9. fare — indicativo — passato remoto — loro",
     "lines": 10
    },
@@ -99983,7 +99983,7 @@ const STOCK_PACKAGES = [
     "type": "open_answer",
     "prompt": "Scrivi un invito formale a un incontro pubblico immaginario sul giornale scolastico: scopo, destinatari, programma, luogo fittizio, risposta richiesta. 130–180 parole.",
     "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-    "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung.",
+    "promptHelp": "Schreibe eine formelle Einladung zu einer erfundenen öffentlichen Veranstaltung über die Schülerzeitung: Zweck, Zielgruppe, Programm, erfundener Ort, erbetene Rückmeldung. 130–180 Wörter.",
     "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
     "modelAnswer": "Gentili lettrici e lettori,\nla redazione del giornale scolastico è lieta di invitarvi a un incontro dedicato alle proposte per il prossimo numero. L’appuntamento immaginario si terrà venerdì alle diciassette nella sala riunioni della scuola Aurora. L’incontro è aperto a studenti, famiglie e personale interessato; non è richiesta alcuna esperienza giornalistica.\nPresenteremo brevemente il lavoro svolto, poi raccoglieremo domande e suggerimenti in piccoli gruppi. Dedicheremo una parte della discussione alle correzioni e all’uso delle fonti: vorremmo spiegare come controlliamo le informazioni prima di pubblicarle. Chi preferisce non intervenire a voce potrà lasciare un contributo scritto.\nPer organizzare i posti, vi chiediamo di comunicare la partecipazione alla segreteria scolastica entro mercoledì. Segnalate anche eventuali esigenze relative all’accesso alla sala, senza inserire informazioni personali non necessarie. Al termine prepareremo una sintesi anonima delle proposte ricevute.\nVi ringraziamo per l’attenzione e speriamo di incontrarvi per costruire un giornale utile alla comunità scolastica.\nCordiali saluti,\nLa redazione",
     "lines": 15
@@ -100280,7 +100280,7 @@ const STOCK_PACKAGES = [
     "type": "error_correction",
     "prompt": "Correggi la mail sul podcast senza cambiare il progetto descritto. Il testo contiene 8 interventi da correggere.",
     "explanation": "abbiamo incontrati → abbiamo incontrato: Participio con avere senza pronome oggetto precedente. · Ci hanno proposto → Ci ha proposto: La responsabile: soggetto singolare. · avrebbe bisogno → avrei bisogno: Il soggetto è io. · sarebbero più utile → sarebbe più utile: Costruzione impersonale singolare. · a questo problema → di questo problema: Parlare di un argomento. · di una giornalista → a una giornalista: Parlare a (oppure con) una persona. · dovremo chiesto → dovremo chiedere: Dovere regge l’infinito. · ogni persona riconoscessero → ogni persona riconoscesse: Soggetto singolare.",
-    "promptHelp": "Korrigiere die Fehler.",
+    "promptHelp": "Korrigiere die Mail über den Podcast, ohne das beschriebene Projekt zu verändern. Im Text sind 8 Stellen zu korrigieren.",
     "explanationHelp": "abbiamo incontrati → abbiamo incontrato: Partizip mit avere ohne vorangehendes Objektpronomen. · Ci hanno proposto → Ci ha proposto: „la responsabile“ ist Subjekt im Singular. · avrebbe bisogno → avrei bisogno: Das Subjekt ist „io“. · sarebbero più utile → sarebbe più utile: unpersönliche Konstruktion im Singular. · a questo problema → di questo problema: parlare di + Thema. · di una giornalista → a una giornalista: parlare a (oder con) + Person. · dovremo chiesto → dovremo chiedere: Nach „dovere“ steht der Infinitiv. · ogni persona riconoscessero → ogni persona riconoscesse: Subjekt im Singular.",
     "text": "Gentili compagni, la settimana scorsa [[e1]] la responsabile della biblioteca. [[e2]] di realizzare un breve podcast sui luoghi del quartiere. Noi abbiamo accettato e abbiamo scelto tre possibili itinerari. Prima di registrare, però, [[e7]] il consenso alle persone intervistate.\nIl gruppo di Gianni preparerà le domande; quello di Ada controllerà i rumori di fondo. Io vorrei occuparmi del montaggio, ma [[e3]] di un compagno. Qualcuno potrebbe lavorare con me martedì? Non occorre un’attrezzatura costosa: [[e4]] ascoltare con attenzione e lasciare alle persone il tempo di rispondere.\nAbbiamo già parlato [[e5]] [[e6]]. Lei ci ha consigliato di fare prima una prova da intervistatori. Anche chi non vuole parlare davanti al microfono avrà un compito: cercare informazioni, verificare i nomi o scrivere la presentazione.\nAlla fine pubblicheremo soltanto le registrazioni autorizzate. Se una risposta sarà troppo lunga, chiederemo se possiamo tagliarla senza cambiarne il significato. Il progetto finirà con un ascolto collettivo. Mi piacerebbe che [[e8]] la propria voce e il senso delle proprie parole. Una registrazione chiara serve; una relazione di fiducia serve ancora di più.",
     "errors": [

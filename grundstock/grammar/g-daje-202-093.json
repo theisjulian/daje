@@ -49,7 +49,7 @@
    "prompt": "Analizza le espressioni nel contesto. Indica la funzione, il referente o il significato richiesto dalla tabella. (parte 1/2)\n1. aggiorno\n2. confermato\n3. consegnato\n4. provvisorio\n5. ospiterà\n6. materiale giusto\n7. finire\n8. controllare",
    "modelAnswer": "1. do nuove informazioni\n2. detto che il progetto si farà\n3. dato al destinatario\n4. non ancora definitivo\n5. accoglierà a casa\n6. materiale adatto\n7. terminare\n8. verificare",
    "lines": 9,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib die Funktion, den Bezug (worauf oder auf wen sich der Ausdruck bezieht) oder die Bedeutung an, wie es die Tabelle verlangt. (Teil 1/2)"
   },
   {
    "id": "q1b",

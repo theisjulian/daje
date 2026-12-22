@@ -49,7 +49,7 @@
    "prompt": "Rispondi in base al testo. Usa parole tue e indica il passaggio che giustifica la risposta.\nQuale forma di dipendenza descrive Livia?",
    "modelAnswer": "La sera dipende spesso dai genitori perché non passa l’autobus.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Antworte auf Grundlage des Textes. Verwende eigene Worte und gib die Textstelle an, die deine Antwort belegt. Welche Art von Abhängigkeit beschreibt Livia?"
   },
   {
    "id": "q1r2",

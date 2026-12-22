@@ -71,7 +71,7 @@
       ],
       "explanation": "La mattina della passeggiata Marta controllava il cielo dalla finestra.",
       "explanationHelp": "Am Morgen der Wanderung beobachtete Marta vom Fenster aus den Himmel.",
-      "promptHelp": "Bring die Teile in die richtige Reihenfolge."
+      "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt."
     },
     {
       "id": "q1s2",

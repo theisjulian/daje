@@ -49,7 +49,7 @@
    "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nPerché Silvia è uscita prima?",
    "modelAnswer": "Perché l’hanno chiamata dalla scuola.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Warum ist Silvia früher gegangen?"
   },
   {
    "id": "q1r2",

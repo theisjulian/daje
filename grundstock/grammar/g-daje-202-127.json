@@ -68,7 +68,7 @@
    "correctOptionId": "o4",
    "explanation": "Gli altri sono frutti.",
    "explanationHelp": "Die anderen sind Obstsorten.",
-   "promptHelp": "Wähle die richtige Antwort."
+   "promptHelp": "Finde das Wort, das nicht zur Gruppe passt, und erkläre das Kriterium. Gruppe 1"
   },
   {
    "id": "q1r2",

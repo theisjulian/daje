@@ -49,7 +49,7 @@
    "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nIl viaggio era una gara?",
    "modelAnswer": "No, prevedeva tappe brevi e soste.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. War die Reise ein Wettrennen?"
   },
   {
    "id": "q1r2",
