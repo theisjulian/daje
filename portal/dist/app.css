@@ -11507,3 +11507,8 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
   .vb-table td.vb-fb { grid-column: 2; padding: 4px 0 2px 4px !important; min-width: 0; }
   .vb-table td.vb-fb:empty { display: none; }
 }
+
+/* Gestaltetes Ersatz-Cover im Videoplayer (YouTube-Bild gesperrt, z. B. im Schulnetz): Titel steht schon über dem Player,
+   im Cover also nur die Art zeigen, damit nichts mit „Video abspielen“ kollidiert. */
+.player-poster .hcover .hc-title,
+.player-poster .hcover .hc-sub { display: none; }

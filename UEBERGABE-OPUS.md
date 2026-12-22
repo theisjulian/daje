@@ -449,3 +449,11 @@ Hinweis: Das Repo enthält keine Scans, keine Liedtexte, keine Schlüssel.
 - **Barrierefreiheit (axe-core, 19 Ansichten, hell/dunkel, iPhone/iPad):** keine ernsten/kritischen Befunde mehr (u. a. `aria-pressed` landete auf `<html>`, Kontrast der Akzent-Chips, Rückmeldungen über dauerhafte Live-Region `#sr-live`). Offen: Überschriftenebenen in Hören/Wortschatzrunde, Pop-Pink-Kontrast (Gestaltungsentscheidung).
 - **iPhone/iPad-Layout:** kein Querscrollen mehr (Fehlerkorrektur), keine iOS-Zoom-Felder unter 16 px, Seitenleiste im iPad-Querformat kompakt (theis-Logo sichtbar), Druckvorschau/Unterrichtsmappe auf iPhone SE, Tippflächen ≥ 40 px. Auf echtem Gerät prüfen: Safari-Höhe quer, Tastatur, Ziehen.
 - **Deutsche Hilfen:** alle 417 fehlenden `promptHelp`/`explanationHelp` in `g-daje-202-*`/`g-daje-b1b2-*` als echte Übersetzung der jeweiligen Anweisung (keine Sammeltexte je Aufgabentyp; Lösungen werden nicht verraten).
+
+### 7g · Gestaltung in vier Bereichen, je 3–4 Runden (22.12.2026)
+- Farbklang aus dem neuen Icon (Indigo/Violett → Pflaume/Magenta → Koralle, Goldpunkt) durchgängig im Skin „daje“; andere Farbwelten behalten ihren Akzent.
+- `app.css` endet mit vier Blöcken: „Rahmen & Start“, „Übungen“, „Willkommen & Konto“, „Trainer“ (je mit Kopfkommentar). Spätere Änderungen dort vornehmen.
+- Willkommensseite: Bühne mit großem Icon und drei Karten aus echten Inhalten (dekorativ), Funktions-Pillen, Probier-Kacheln mit echter Dauer. `#impressum`/`#datenschutz` aus der Gast-Liste entfernt (Seiten gibt es in der App nicht; Datenschutz-Link führt nach theisapps.de).
+- Übungen: Lücken im Lesefluss, Rückmeldung mit Farbe + Zeichen, Ergebnis als „Medaille“. Trainer: Lernkarte als gestapelte Karte mit 3D-Umdrehen, Verbtabelle am Handy zeilenweise.
+- Gestaltetes Ersatz-Cover im Videoplayer zeigt keinen Titel mehr (kollidierte mit „Video abspielen“, wenn YouTube-Bilder gesperrt sind).
+- Offen (Gestaltung): Überschriftenebenen Hören/Wortschatzrunde; breite Merkkasten-Tabellen in der schmalen Seitenspalte scrollen seitlich; Zeitmarken im Transkript sind reiner Text.
