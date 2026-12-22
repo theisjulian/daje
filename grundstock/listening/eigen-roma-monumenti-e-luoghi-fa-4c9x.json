@@ -72,7 +72,6 @@
         }
       ],
       "correctOptionId": "a",
-      "evidenceAt": 0,
       "evidence": "Roma è la capitale d'Italia una delle strade più importanti è via del Corso"
     },
     {
@@ -81,7 +80,6 @@
       "prompt": "Primo ascolto: Via del Corso arriva fino al Colosseo.",
       "explanation": "Via del Corso va da Porta del Popolo all'Altare della Patria, chiamato anche Vittoriano.",
       "answer": false,
-      "evidenceAt": 40,
       "evidence": "dalla porta del Popolo arriva all'altare della Patria chiamato anche Il Vittoriano"
     },
     {
@@ -116,7 +114,6 @@
       "type": "single_choice",
       "prompt": "Primo ascolto: Per ricordare chi è stato costruito il Vittoriano?",
       "explanation": "Il Vittoriano è un grande monumento costruito per ricordare Vittorio Emanuele II, il primo re d'Italia.",
-      "evidenceAt": 50,
       "evidence": "è un grande monumento costruito per ricordare Vittorio Emanuele II, il primo re d'Italia",
       "options": [
         {
@@ -261,7 +258,6 @@
       "type": "short_answer",
       "prompt": "Secondo ascolto: Quale basilica si vede in particolare dall'alto di Castel Sant'Angelo?",
       "explanation": "Da Castel Sant'Angelo si vede tutta la città, «in particolare la stupenda Basilica di San Pietro della Città del Vaticano».",
-      "evidenceAt": 210,
       "evidence": "guardare tutta la città dall'alto in particolare la stupenda Basilica di San Pietro della Città del Vaticano",
       "acceptedAnswers": [
         "la Basilica di San Pietro",
@@ -278,7 +274,6 @@
       "type": "word_select",
       "prompt": "Lessico e lingua: Quali di queste parole compaiono nel testo del video, anche al plurale? (Scegli più risposte)",
       "explanation": "Nel testo: «musei teatri e piazze» e «luci e colori». Stadio, ponte e stazione non vengono nominati.",
-      "evidenceAt": 121,
       "evidence": "Roma è una città ricca di monumenti musei teatri e piazze [...] il mercatino di Natale che la riempie di luci e colori",
       "options": [
         {

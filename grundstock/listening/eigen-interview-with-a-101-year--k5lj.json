@@ -79,7 +79,6 @@
       "prompt": "First listening: The woman and one of the children were both born on the east coast of the USA.",
       "explanation": "Both say they were born in the east: “So, you were born in the east too.”",
       "answer": true,
-      "evidenceAt": 54,
       "evidence": "way, way over on the east coast. [...] So, you were born in the east too."
     },
     {
@@ -329,7 +328,6 @@
       "type": "word_select",
       "prompt": "Language: Which of these words or topics appear in the video transcript? (Choose multiple answers)",
       "explanation": "She mentions marbles, puzzles and Scrabble; smartphones, chess and airplanes are not mentioned.",
-      "evidenceAt": 128,
       "evidence": "I liked marbles and tops. [...] I do puzzles. [...] I even play Scrabble",
       "options": [
         {
