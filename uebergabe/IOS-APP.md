@@ -111,20 +111,21 @@ Die Build-Nummer muss je Version steigen; `github.run_number` steigt immer. Ein 
 
 ## Secrets und Signatur
 
-Repository-Secrets (Settings → Secrets and variables → Actions): `ASC_KEY_ID` (RHFP92CF67), `ASC_ISSUER_ID`,
-`ASC_PRIVATE_KEY` (kompletter Inhalt der .p8-Datei inkl. `-----BEGIN PRIVATE KEY-----`). Schlüssel „theis CI3“,
-Rolle App Manager. Der Workflow schreibt die .p8 nur nach `$RUNNER_TEMP/asc`, löscht sie am Ende (`if: always()`),
+Repository-Secrets (Settings → Secrets and variables → Actions): `ASC_KEY_ID`, `ASC_ISSUER_ID`,
+`ASC_PRIVATE_KEY` (kompletter Inhalt der .p8-Datei inkl. `-----BEGIN PRIVATE KEY-----`). Der Schlüssel braucht die
+Rolle **Admin** (ein App-Manager-Schlüssel scheiterte am 22.12.2026 mit „Cloud signing permission error“). Der Workflow schreibt die .p8 nur nach `$RUNNER_TEMP/asc`, löscht sie am Ende (`if: always()`),
 gibt sie nie aus; Protokolle, die bei Fehlern als Artefakt gesichert werden, sind um Key-ID und Issuer-ID bereinigt.
 
 Signiert wird **automatisch** (`-allowProvisioningUpdates` + `-authenticationKeyPath/-ID/-IssuerID`): Xcode legt
 Zertifikate und Profile bei Apple selbst an. Nichts davon liegt im Repo.
 
-- Archiv: `xcodebuild archive` (Release, `generic/platform=iOS`) – Xcode legt dafür ein Entwicklungszertifikat und
-  -profil an.
+- Archiv: `xcodebuild archive` (Release, `generic/platform=iOS`) **unsigniert** – Standard für Tag-Pushes und
+  „Run workflow“ (`unsigned_archive` = an). Grund: Im Team ist kein Gerät registriert, ein signiertes Archiv
+  bräuchte ein Entwicklungsprofil und scheitert mit „Your team has no devices“ (Lauf #3).
 - Export: `xcodebuild -exportArchive` mit `ExportOptions.plist` (method `app-store-connect`, destination `upload`)
   signiert mit dem cloud-verwalteten Distributionszertifikat und lädt hoch.
-- **Ausweg** (Run workflow → „unsigned_archive“): Archiv unsigniert, Signatur nur beim Export. Für den Fall, dass das
-  Archivieren an Entwicklungszertifikat oder fehlenden registrierten Geräten scheitert.
+- Erster erfolgreicher Upload: Lauf #4 am 22.12.2026, daje 1.0.0 (Build 4).
+- Signiertes Archiv nur noch per „Run workflow“ mit `unsigned_archive` aus (sinnvoll erst, wenn ein Gerät registriert ist).
 
 ## Was nur in CI geprüft werden kann (hier ungetestet)
 

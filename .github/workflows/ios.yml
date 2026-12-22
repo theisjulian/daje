@@ -17,10 +17,10 @@ on:
         required: false
         default: ''
       unsigned_archive:
-        description: 'Ausweg: Archiv unsigniert bauen und erst beim Export (Cloud-Signatur) signieren'
+        description: 'Archiv unsigniert bauen und erst beim Export (Cloud-Signatur) signieren – Standard, solange im Team kein Gerät registriert ist'
         type: boolean
         required: false
-        default: false
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -118,7 +118,7 @@ jobs:
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          UNSIGNED: ${{ inputs.unsigned_archive && 'ja' || 'nein' }}
+          UNSIGNED: ${{ (github.event_name != 'workflow_dispatch' || inputs.unsigned_archive) && 'ja' || 'nein' }}
         run: |
           set -o pipefail
           SIGN=(-allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" CODE_SIGN_STYLE=Automatic)
