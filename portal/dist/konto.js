@@ -9,7 +9,14 @@
  */
 const SB_URL = 'https://holpayuwppblpupcgulo.supabase.co';
 const SB_KEY = 'sb_publishable_XTGeidk-j1CEWZT6cxpR2w_QVwoYAbo'; // öffentlicher Schlüssel (nur mit Zugriffsregeln nutzbar)
-const ACC = { user: null, admin: false, syncing: false, lastSync: null, error: '' };
+const ACC = { user: null, admin: false, syncing: false, lastSync: null, error: '', canDelete: false };
+/* Konto löschen (Apple 5.1.1(v), DSGVO Art. 17): braucht die Funktionen aus supabase/migrations/20261222_daje_konto_loeschen.sql.
+   true = Knopf immer zeigen. Bei false fragt die App nach der Anmeldung einmal daje_delete_account_ready() ab und zeigt
+   den Knopf nur, wenn die Migration eingespielt ist; sonst steht dort der Weg per E-Mail. Siehe uebergabe/KONTO-LOESCHEN.md. */
+const ACCOUNT_DELETE_READY = false;
+const accDeleteReady = () => ACCOUNT_DELETE_READY || ACC.canDelete === true;
+let accView = ''; // '' = Kontoübersicht, 'delete' = Konto löschen (Bestätigung)
+let accLoginKept = false; // nach dem Löschen: Anmeldung bleibt, weil eine andere theis-App sie nutzt
 let sb = null;
 // „Angemeldet bleiben“ abgewählt: Die Sitzung gilt nur, solange der Browser-Tab offen ist.
 // Beim nächsten Start ohne Tab-Markierung wird die gespeicherte Sitzung vor dem Verbinden entfernt.
@@ -260,6 +267,11 @@ function accDialog() {
     d.id = 'acc-dialog';
     d.className = 'acc-dialog';
     d.setAttribute('aria-labelledby', 'acc-title');
+    // Beim Schließen zurück zur Übersicht (Bestätigung „Konto löschen“ bzw. „Konto gelöscht“ nicht wieder zeigen)
+    d.addEventListener('close', () => {
+      accView = '';
+      if (accMode === 'deleted') accMode = 'login';
+    });
     document.body.append(d);
   }
   return d;
@@ -290,6 +302,8 @@ function showTheisAccountSb() {
   d.classList.toggle('is-auth', !!sb && !ACC.user);
   if (!sb) {
     d.innerHTML = head('Dein daje-Konto') + '<p>Die Anmeldung ist gerade nicht erreichbar. Du kannst wie gewohnt ohne Konto üben; dein Lernstand bleibt auf diesem Gerät.</p><button class="button secondary" data-extra="export">Lernstand als Datei sichern</button>';
+  } else if (ACC.user && accView === 'delete') {
+    d.innerHTML = accDeleteHTML();
   } else if (ACC.user) {
     const at = ACC.lastSync || syncMeta().at;
     const md = accMeta();
@@ -333,12 +347,13 @@ function showTheisAccountSb() {
           <button class="button secondary" data-acc="logout">Abmelden</button>
         </details>
       </div>
-      ${ACC.admin ? '' : `<details class="acc-more acc-danger"><summary>Konto löschen</summary>
-        <p class="small">Dein daje-Konto wird endgültig gelöscht: Name, E-Mail-Adresse, gespeicherter Lernstand${isTeacher() ? ', deine Klassensitzungen mit allen Ergebnissen' : ''} und ein Antrag als Lehrkraft. Das lässt sich nicht rückgängig machen. Der Lernstand auf diesem Gerät bleibt, bis du ihn selbst entfernst.</p>
-        <label class="field">Zur Bestätigung deine E-Mail-Adresse eingeben<input id="acc-del-mail" type="email" autocomplete="off" placeholder="${esc(ACC.user.email)}"></label>
-        <button class="button danger" data-acc="delete-account">Konto endgültig löschen</button><p class="small" id="acc-del-msg" role="status"></p>
-      </details>`}
-      <p class="acc-foot small muted">Server in der EU · kein Tracking · <a href="https://theisapps.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>`;
+      ${ACC.admin ? '' : accDeleteReady() ? `<div class="acc-group acc-del-group">${row('data-acc="delete-open"', '<span class="acc-red">Konto löschen</span>')}</div>` : `<p class="acc-del-mail small muted"><span>Konto löschen lassen:</span> <a href="mailto:hallo@theisapps.de?subject=daje%20%C2%B7%20Konto%20l%C3%B6schen">hallo@theisapps.de</a></p>`}
+      <p class="acc-foot small muted">Server in der EU · kein Tracking · <button class="quiet" data-legal="recht-datenschutz">Datenschutz</button></p>`;
+  } else if (accMode === 'deleted') {
+    d.innerHTML = `<div class="auth auth-done acc-gone">${close}<div class="auth-mail" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="m16.5 24.5 5 5 10-11"/></svg></div>
+      <h2 id="acc-title">Konto gelöscht</h2><p>Dein daje-Konto und alle Daten darin sind gelöscht.</p>
+      ${accLoginKept ? '<p class="small muted">Deine Anmeldedaten bleiben bestehen, weil du sie auch für eine andere App von theis nutzt.</p>' : ''}
+      <div class="auth-done-act"><button class="button primary" data-close="acc-dialog">Fertig</button></div></div>`;
   } else if (accMode === 'sent') {
     d.innerHTML = `<div class="auth auth-done">${close}<div class="auth-mail" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="36" height="26" rx="5"/><path d="m8 14 16 12 16-12"/></svg></div>
       <h2 id="acc-title">Fast geschafft!</h2><p>Wir haben dir eine E-Mail an <b>${esc(accSentTo)}</b> geschickt. Tippe auf <b>„E-Mail bestätigen“</b>, dann ist dein Konto bereit.</p>
@@ -373,6 +388,34 @@ function showTheisAccountSb() {
       </div></div>`;
   }
   if (!d.open) d.showModal();
+}
+/* Konto löschen: klare Bestätigung mit Liste, Wahl für den Lernstand auf dem Gerät und Eingabe der E-Mail-Adresse */
+function accDeleteHTML() {
+  const teacher = ACC.teacher === 'approved';
+  const items = ['Name, E-Mail-Adresse und Passwort', 'Dein Lernstand im Konto'];
+  if (teacher) items.push('Deine Klassensitzungen mit allen Ergebnissen der Lernenden');
+  if (ACC.teacher) items.push('Dein Antrag als Lehrkraft');
+  return `<div class="dialog-head acc-del-head"><button class="quiet acc-back" data-acc="delete-back"><span aria-hidden="true">‹</span> Konto</button><h2 id="acc-title">Konto löschen</h2></div>
+    <div class="acc-del">
+      <p class="acc-del-lead">Dein daje-Konto wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.</p>
+      <h3 class="acc-gh">Das wird gelöscht</h3>
+      <ul class="acc-del-list">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <h3 class="acc-gh" id="acc-del-local-h">Lernstand auf diesem Gerät</h3>
+      <div class="acc-group acc-del-opts" role="radiogroup" aria-labelledby="acc-del-local-h">
+        <label class="acc-opt"><input type="radio" name="acc-del-local" value="keep" checked><span><b>Behalten</b><small>bleibt im Browser, z. B. für ein neues Konto</small></span></label>
+        <label class="acc-opt"><input type="radio" name="acc-del-local" value="wipe"><span><b>Auch hier löschen</b><small>z. B. auf einem geteilten iPad</small></span></label>
+      </div>
+      <label class="field acc-del-field">Zur Bestätigung deine E-Mail-Adresse eingeben<input id="acc-del-mail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="acc-del-msg"></label>
+      <div class="acc-del-act"><button class="button secondary" data-acc="delete-back">Abbrechen</button><button class="button danger" data-acc="delete-account" disabled>Konto endgültig löschen</button></div>
+      <p class="small" id="acc-del-msg" role="status" aria-live="polite"></p>
+    </div>`;
+}
+async function accDeleteProbe() {
+  if (ACCOUNT_DELETE_READY || ACC.canDelete || !sb) return;
+  try {
+    const { data, error } = await sb.rpc('daje_delete_account_ready');
+    ACC.canDelete = !error && data === true;
+  } catch (e) {}
 }
 const AUTH_EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const AUTH_EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -514,7 +557,7 @@ async function accAfterLogin(user) {
     const { data } = await sb.rpc('daje_is_admin');
     ACC.admin = data === true;
   } catch (e) {}
-  await accTeacherStatus(user);
+  await Promise.all([accTeacherStatus(user), accDeleteProbe()]);
   accRefresh();
   syncPull();
   accRerender();
@@ -541,10 +584,17 @@ function accRefresh() {
     b.classList.toggle('is-signed', !!ACC.user);
     b.title = ACC.user ? 'Angemeldet: ' + ACC.user.email : 'Anmelden (optional)';
   });
-  if ($('acc-dialog')?.open && !$('acc-form')) showTheisAccountSb();
+  if ($('acc-dialog')?.open && !$('acc-form') && !(accView === 'delete' && ACC.user)) showTheisAccountSb();
 }
 showTheisAccount = showTheisAccountSb;
 document.addEventListener('input', e => {
+  if (e.target.id === 'acc-del-mail') {
+    const ok = !!ACC.user && e.target.value.trim().toLowerCase() === String(ACC.user.email).toLowerCase();
+    const go = document.querySelector('[data-acc="delete-account"]');
+    if (go) go.disabled = !ok;
+    e.target.setAttribute('aria-invalid', 'false');
+    return;
+  }
   if (e.target.closest?.('#acc-form') && e.target.getAttribute('aria-invalid') === 'true' && e.target.id !== 'acc-pw2') e.target.setAttribute('aria-invalid', 'false');
   if (e.target.id === 'acc-pw' || e.target.id === 'acc-pw2') accPw2Check();
   if (e.target.id !== 'acc-pw' || !document.querySelector('.auth-meter')) return;
@@ -633,22 +683,56 @@ document.addEventListener('click', async e => {
     }
     return;
   }
+  if (a === 'delete-open' || a === 'delete-back') {
+    accView = a === 'delete-open' ? 'delete' : '';
+    showTheisAccountSb();
+    (a === 'delete-open' ? $('acc-del-mail') : document.querySelector('[data-acc="delete-open"]'))?.focus();
+    return;
+  }
   if (a === 'delete-account') {
-    const msg = $('acc-del-msg');
-    if (($('acc-del-mail')?.value || '').trim().toLowerCase() !== String(ACC.user.email).toLowerCase()) return (msg.textContent = 'Bitte genau deine E-Mail-Adresse eintragen.');
-    if (!confirm('Konto jetzt endgültig löschen?')) return;
+    const msg = $('acc-del-mail') && $('acc-del-msg');
+    if (!msg || !accDeleteReady()) return;
+    if ($('acc-del-mail').value.trim().toLowerCase() !== String(ACC.user.email).toLowerCase()) {
+      $('acc-del-mail').setAttribute('aria-invalid', 'true');
+      return (msg.textContent = 'Bitte genau deine E-Mail-Adresse eintragen.');
+    }
+    const wipe = document.querySelector('input[name="acc-del-local"]:checked')?.value === 'wipe';
     b.disabled = true;
+    msg.classList.remove('is-error');
     msg.textContent = 'Wird gelöscht …';
-    const { error } = await sb.rpc('daje_delete_account');
+    const { data, error } = await sb.rpc('daje_delete_account');
     if (error) {
       b.disabled = false;
-      msg.textContent = /admin_account/.test(error.message) ? 'Ein Administratorkonto lässt sich hier nicht löschen.' : 'Löschen hat nicht geklappt. Bitte später noch einmal versuchen.';
+      msg.classList.add('is-error');
+      msg.textContent = /admin_account/.test(error.message) ? 'Ein Administratorkonto lässt sich hier nicht löschen.' : /Failed to fetch|NetworkError/i.test(error.message) ? 'Keine Verbindung. Bitte später noch einmal versuchen.' : 'Löschen hat nicht geklappt. Bitte später noch einmal versuchen.';
       return;
     }
-    syncMetaSave({});
+    accLoginKept = !!data && data.login_deleted === false;
+    // Lokale Kontoverknüpfung entfernen (Schlüssel bleiben dieselben, nur die Einträge gehen)
+    try {
+      localStorage.removeItem(SYNC_META);
+      localStorage.removeItem('daje-auth-kurz');
+    } catch (e) {}
+    accView = '';
+    accMode = 'deleted';
     await sb.auth.signOut({ scope: 'local' }).catch(() => {});
-    $('acc-dialog')?.close();
-    toast('Dein daje-Konto wurde gelöscht.');
+    try {
+      localStorage.removeItem('daje-auth-v1');
+    } catch (e) {}
+    if (wipe) {
+      SYNC_KEYS.forEach(k => localStorage.removeItem(k));
+      try {
+        sessionStorage.setItem('daje-konto-geloescht', accLoginKept ? '2' : '1');
+      } catch (e) {}
+      location.reload();
+      return;
+    }
+    ACC.user = null;
+    ACC.admin = false;
+    ACC.canDelete = false;
+    accRefresh();
+    showTheisAccountSb();
+    accRerender();
     return;
   }
   if (a === 'delete-progress') {
@@ -696,6 +780,15 @@ if (sb) {
   });
 }
 accRefresh();
+try {
+  const gone = sessionStorage.getItem('daje-konto-geloescht');
+  if (gone) {
+    sessionStorage.removeItem('daje-konto-geloescht');
+    accLoginKept = gone === '2';
+    accMode = 'deleted';
+    setTimeout(showTheisAccountSb, 0);
+  }
+} catch (e) {}
 });
 
 /* ---------- Stärken und Schwächen (Mein Fortschritt) ---------- */

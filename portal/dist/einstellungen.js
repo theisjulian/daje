@@ -51,6 +51,13 @@
         <div class="set-skins">${themeList.map(([k, n, bg, ac]) => `<button type="button" class="skin-pill" data-skin="${k}" aria-pressed="${skin === k}"><i style="--sb:${bg};--sa:${ac}"></i><span><b>${esc(n)}</b><small>${SKIN_NOTE[k] || ''}</small></span></button>`).join('')}</div>
         ${skin === 'tag' ? row('Tageszeit', pills('data-set-phase', [['auto', 'automatisch'], ['morgen', 'Morgen'], ['mittag', 'Mittag'], ['abend', 'Abend'], ['nacht', 'Nacht']], prefs.phase)) : row('Helligkeit', pills('data-set-appearance', [['system', 'automatisch'], ['light', 'hell'], ['dark', 'dunkel']], prefs.appearance))}
         ${row('Schrift', pills('data-font', fontList.map(([k, n]) => [k, n.split(' · ')[0]]), document.documentElement.dataset.font || 'standard'))}
+      </section>
+      <h3 class="set-h">Rechtliches</h3>
+      <section class="set-card set-legal">
+        <a class="set-link" href="${LEGAL.impressum}" target="_blank" rel="noopener"><span>Impressum</span><span class="set-link-go" aria-hidden="true">↗</span></a>
+        <button type="button" class="set-link" data-legal="recht-datenschutz"><span>Datenschutz</span><span class="set-link-go" aria-hidden="true">›</span></button>
+        <button type="button" class="set-link" data-legal="recht-lizenzen"><span>Lizenzen</span><span class="set-link-go" aria-hidden="true">›</span></button>
+        <button type="button" class="set-link" data-legal=""><span>Quellen und Bildnachweise</span><span class="set-link-go" aria-hidden="true">›</span></button>
       </section>`;
   }
 
