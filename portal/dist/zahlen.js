@@ -146,7 +146,7 @@ function nuItem(mode, level) {
     const n = nuRand(level === 'schwer' ? 21 : 0, max);
     const near = [n + 1, n - 1, n + 10, n - 10, n + 2, (n % 10) * 10 + Math.floor(n / 10)].filter(x => x >= 0 && x !== n);
     if (mode === 'hear')
-      return { q: '<p class="nu-big" aria-hidden="true">🔊</p><p class="muted">Hör zu und schreib die Zahl in Ziffern.</p>', answers: [String(n)], options: choice ? nuShuffle([String(n), ...near.slice(0, 3).map(String)]) : null, say: numIt(n), digits: true, auto: true };
+      return { q: '<p class="nu-big nu-ear" aria-hidden="true"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></p><p class="muted">Hör zu und schreib die Zahl in Ziffern.</p>', answers: [String(n)], options: choice ? nuShuffle([String(n), ...near.slice(0, 3).map(String)]) : null, say: numIt(n), digits: true, auto: true };
     return mk(`<p class="nu-big">${n.toLocaleString('de-DE')}</p>`, numVariants(n), near.map(numIt), numIt(n));
   }
   if (mode === 'time') {
@@ -230,7 +230,7 @@ function numbersPage() {
     const it = q.items[q.i];
     const fb = q.checked ? `<div class="vb-fb ${nuOk(q.res) ? 'ok' : q.res}" role="status">${q.res === 'ok' ? 'Richtig' : `${q.res === 'apos' ? 'Richtig. Mit Akzent:' : q.res === 'accent' ? 'Fast: Prüfe den Akzent.' : 'Lösung:'} <b lang="${it.digits ? 'de' : 'it'}">${esc(it.answers[0])}</b>`}</div>` : '';
     const next = `<button type="button" class="button primary" data-nu="next">${q.i + 1 === q.items.length ? 'Ergebnis' : 'Weiter'}</button>`;
-    const speak = `<button type="button" class="speak-btn" data-nu="speak" aria-label="Vorlesen">🔊</button>`;
+    const speak = `<button type="button" class="speak-btn" data-nu="speak" aria-label="Vorlesen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`;
     const answer = it.options
       ? `<div class="vb-opts">${it.options.map(o => `<button type="button" class="vb-opt ${q.checked ? (it.answers.includes(o) ? 'ok' : o === q.answer ? 'wrong' : '') : ''}" data-nu="pick" data-v="${esc(o)}" ${q.checked ? 'disabled' : ''} lang="${it.digits ? 'de' : 'it'}">${esc(o)}</button>`).join('')}</div><div class="vb-actions">${q.checked ? fb + next : ''}</div>`
       : `<form id="nu-form" novalidate><input class="vb-in vb-big" id="nu-in" ${it.digits ? 'inputmode="numeric"' : ''} autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer)}" ${q.checked ? 'readonly' : ''} aria-label="Antwort">${q.checked || it.digits ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : '<button class="button primary" type="submit">Prüfen</button>'}</div></form>`;

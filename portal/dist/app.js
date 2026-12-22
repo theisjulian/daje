@@ -220,7 +220,9 @@ function render() {
       verben: () => verbsPage(),
       grammatik: () => grammarPage(),
       zahlen: () => numbersPage(),
-      hilfe: help
+      hilfe: help,
+      // offene Übung neu zeichnen (z. B. nach einer Einstellung), statt auf die Wortschatz-Seite zu springen
+      hoeruebung: () => renderListening()
     })[view] || home
   )();
 }

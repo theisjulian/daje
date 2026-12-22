@@ -76,6 +76,8 @@ async function liveError(r, step) {
 {
   const baseForm = editorFormHTML;
   editorFormHTML = function (item) {
+    // Nur für den Betreiber (GitHub-Zugang in diesem Browser oder Administrator): Lehrkräfte sehen den Kasten nicht.
+    if (!liveAdmin()) return baseForm(item);
     const c = liveCfg();
     const has = !!c.token;
     return (

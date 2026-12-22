@@ -907,6 +907,9 @@ async function step(name, fn) {
       return r.fulfill({ status: 200, body: '{}' });
     });
     await pp.goto(base, { waitUntil: 'networkidle' });
+    // Betreiber-Kasten nur mit GitHub-Zugang in diesem Browser (oder als Administrator)
+    await pp.evaluate(() => localStorage.setItem('daje-github-v1', JSON.stringify({ token: 'github_pat_ALT' })));
+    await pp.reload({ waitUntil: 'networkidle' });
     await pp.click('[data-audience="teach"]');
     await pp.evaluate(() => edCopyFrom('it-a2-roma-citta'));
     await pp.waitForSelector('details#ed-rights');
