@@ -106,7 +106,7 @@
    "prompt": "Completa o riscrivi come indicato. Queste frasi di applicazione riprendono il tema del testo.\n1. Passivo: La classe ha preparato la mostra.\n2. Passivo: I lettori hanno corretto le didascalie.\n3. Passivo: La bibliotecaria conservava i documenti.\n4. Passivo con venire: Il personale controllava le finestre.",
    "modelAnswer": "1. La mostra è stata preparata dalla classe.\n2. Le didascalie sono state corrette dai lettori.\n3. I documenti erano conservati dalla bibliotecaria.\n4. Le finestre venivano controllate dal personale.",
    "lines": 5,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Ergänze oder schreibe um, wie angegeben. Diese Übungssätze greifen das Thema des Textes auf."
   }
  ]
 }

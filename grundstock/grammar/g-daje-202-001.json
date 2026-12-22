@@ -109,12 +109,13 @@
      "category": "c3"
     }
    ],
-   "promptHelp": "Ordne die Wörter den Gruppen zu."
+   "promptHelp": "Ordne die angegebenen Nomen nach Genus (maskulin/feminin) und Numerus (Singular/Plural). Nutze den Text, um die Bedeutung zu verstehen. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "categorize",
    "prompt": "Classifica i nomi indicati per genere e numero. Usa il testo per capire il significato. (parte 2/2)",
+   "promptHelp": "Ordne die angegebenen Nomen nach Genus (maskulin/feminin) und Numerus (Singular/Plural). Nutze den Text, um die Bedeutung zu verstehen. (Teil 2/2)",
    "categories": [
     {
      "id": "c2",

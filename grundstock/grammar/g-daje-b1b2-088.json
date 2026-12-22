@@ -49,12 +49,13 @@
    "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 1/2)\n1. tu: «venissi»\n2. lui/lei: «ha scritto»\n3. voi: «vendereste»\n4. tu: «prepareresti»\n5. lui/lei: «aveva telefonato»\n6. voi: «ascoltereste»\n7. lui/lei: «aveva ricevuto»\n8. tu: «hai temuto»\n9. tu: «ascolteresti»",
    "modelAnswer": "1. venire — congiuntivo — imperfetto — tu\n2. scrivere — indicativo — passato prossimo — lui/lei\n3. vendere — condizionale — presente — voi\n4. preparare — condizionale — presente — tu\n5. telefonare — indicativo — trapassato prossimo — lui/lei\n6. ascoltare — condizionale — presente — voi\n7. ricevere — indicativo — trapassato prossimo — lui/lei\n8. temere — indicativo — passato prossimo — tu\n9. ascoltare — condizionale — presente — tu",
    "lines": 10,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 2/2)\n1. lui/lei: «invitava»\n2. loro: «potessero»\n3. voi: «conservavate»\n4. voi: «temeste»\n5. voi: «ricevevate»\n6. noi: «abbiamo scelto»\n7. io: «vada»\n8. loro: «temano»\n9. io: «ho dormito»",
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 2/2)",
    "modelAnswer": "1. invitare — indicativo — imperfetto — lui/lei\n2. potere — congiuntivo — imperfetto — loro\n3. conservare — indicativo — imperfetto — voi\n4. temere — congiuntivo — imperfetto — voi\n5. ricevere — indicativo — imperfetto — voi\n6. scegliere — indicativo — passato prossimo — noi\n7. andare — congiuntivo — presente — io\n8. temere — congiuntivo — presente — loro\n9. dormire — indicativo — passato prossimo — io",
    "lines": 10
   }

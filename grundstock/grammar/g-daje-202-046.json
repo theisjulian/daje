@@ -67,12 +67,14 @@
    ],
    "correctOptionId": "o4",
    "explanation": "Gli altri servono per sedersi.",
-   "promptHelp": "Wähle die richtige Antwort."
+   "explanationHelp": "Die anderen dienen zum Sitzen.",
+   "promptHelp": "Finde das Wort, das nicht zur Gruppe passt. Gruppe 1"
   },
   {
    "id": "q1r2",
    "type": "single_choice",
    "prompt": "Gruppo 2",
+   "promptHelp": "Gruppe 2: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -92,12 +94,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri si usano sul letto."
+   "explanation": "Gli altri si usano sul letto.",
+   "explanationHelp": "Die anderen benutzt man auf dem Bett."
   },
   {
    "id": "q1r3",
    "type": "single_choice",
    "prompt": "Gruppo 3",
+   "promptHelp": "Gruppe 3: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -117,12 +121,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono ambienti interni della casa."
+   "explanation": "Gli altri sono ambienti interni della casa.",
+   "explanationHelp": "Die anderen sind Räume im Inneren des Hauses."
   },
   {
    "id": "q1r4",
    "type": "single_choice",
    "prompt": "Gruppo 4",
+   "promptHelp": "Gruppe 4: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -142,12 +148,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono elettrodomestici."
+   "explanation": "Gli altri sono elettrodomestici.",
+   "explanationHelp": "Die anderen sind Haushaltsgeräte."
   },
   {
    "id": "q1r5",
    "type": "single_choice",
    "prompt": "Gruppo 5",
+   "promptHelp": "Gruppe 5: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -167,12 +175,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono posate."
+   "explanation": "Gli altri sono posate.",
+   "explanationHelp": "Die anderen sind Besteckteile."
   },
   {
    "id": "q1r6",
    "type": "single_choice",
    "prompt": "Gruppo 6",
+   "promptHelp": "Gruppe 6: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -192,12 +202,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono spazi esterni."
+   "explanation": "Gli altri sono spazi esterni.",
+   "explanationHelp": "Die anderen sind Außenbereiche."
   },
   {
    "id": "q1r7",
    "type": "single_choice",
    "prompt": "Gruppo 7",
+   "promptHelp": "Gruppe 7: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -217,12 +229,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono prodotti per l’igiene personale."
+   "explanation": "Gli altri sono prodotti per l’igiene personale.",
+   "explanationHelp": "Die anderen sind Produkte für die Körperpflege."
   },
   {
    "id": "q1r8",
    "type": "single_choice",
    "prompt": "Gruppo 8",
+   "promptHelp": "Gruppe 8: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -242,12 +256,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri si usano a tavola."
+   "explanation": "Gli altri si usano a tavola.",
+   "explanationHelp": "Die anderen benutzt man bei Tisch."
   },
   {
    "id": "q1r9",
    "type": "single_choice",
    "prompt": "Gruppo 9",
+   "promptHelp": "Gruppe 9: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -267,7 +283,8 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri producono luce."
+   "explanation": "Gli altri producono luce.",
+   "explanationHelp": "Die anderen erzeugen Licht."
   }
  ]
 }

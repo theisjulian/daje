@@ -74,12 +74,14 @@
     }
    ],
    "explanation": "Ti va di mangiare qualcosa dopo?",
-   "promptHelp": "Bring die Teile in die richtige Reihenfolge."
+   "explanationHelp": "Hast du Lust, danach etwas zu essen?",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge."
   },
   {
    "id": "q2s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -106,12 +108,14 @@
      "text": "dividerla"
     }
    ],
-   "explanation": "Possiamo prendere una pizza e dividerla."
+   "explanation": "Possiamo prendere una pizza e dividerla.",
+   "explanationHelp": "Wir können eine Pizza nehmen und sie teilen."
   },
   {
    "id": "q3s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -130,12 +134,14 @@
      "text": "all’ingresso"
     }
    ],
-   "explanation": "Ci vediamo davanti all’ingresso."
+   "explanation": "Ci vediamo davanti all’ingresso.",
+   "explanationHelp": "Wir treffen uns vor dem Eingang."
   },
   {
    "id": "q4s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -162,7 +168,8 @@
      "text": "arrivo"
     }
    ],
-   "explanation": "Ti mando un messaggio quando arrivo."
+   "explanation": "Ti mando un messaggio quando arrivo.",
+   "explanationHelp": "Ich schicke dir eine Nachricht, wenn ich ankomme."
   },
   {
    "id": "q5s1",
@@ -175,12 +182,13 @@
     "Lei legge il programma."
    ],
    "modelAnswer": "Noi leggiamo il programma.",
-   "promptHelp": "Schreibe den Satz richtig."
+   "promptHelp": "Korrigiere in jedem Satz einen Fehler. Satz: „Noi legge il programma.“"
   },
   {
    "id": "q5s2",
    "type": "short_answer",
    "prompt": "Le fotografie? Li porto io.",
+   "promptHelp": "Korrigiere den Fehler im Satz „Le fotografie? Li porto io.“.",
    "acceptedAnswers": [
     "Le fotografie? Le porto io."
    ],
@@ -190,6 +198,7 @@
    "id": "q5s3",
    "type": "short_answer",
    "prompt": "Sara hanno i cartelloni.",
+   "promptHelp": "Korrigiere den Fehler im Satz „Sara hanno i cartelloni.“.",
    "acceptedAnswers": [
     "Sara ha i cartelloni."
    ],
@@ -199,6 +208,7 @@
    "id": "q5s4",
    "type": "short_answer",
    "prompt": "Tu preferisce la pizza?",
+   "promptHelp": "Korrigiere den Fehler im Satz „Tu preferisce la pizza?“.",
    "acceptedAnswers": [
     "Tu preferisci la pizza?",
     "Preferisci la pizza?",

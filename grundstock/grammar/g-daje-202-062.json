@@ -49,12 +49,13 @@
    "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nDove si svolgono le attività del mattino durante i lavori?",
    "modelAnswer": "Nella sala verde.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Wo finden die Vormittagsangebote während der Bauarbeiten statt?"
   },
   {
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "Quale corso serale continua online?",
+   "promptHelp": "Welcher Abendkurs läuft online weiter?",
    "modelAnswer": "Il laboratorio di scrittura del giovedì.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "La biblioteca chiude per tutta la settimana?",
+   "promptHelp": "Ist die Bibliothek die ganze Woche geschlossen?",
    "modelAnswer": "No, rimane aperta dalle nove alle diciassette.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Dove si restituiscono i libri dopo le diciassette?",
+   "promptHelp": "Wo gibt man die Bücher nach 17 Uhr zurück?",
    "modelAnswer": "Nella cassetta accanto al cancello.",
    "lines": 3
   }

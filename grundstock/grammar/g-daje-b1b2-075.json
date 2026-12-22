@@ -49,12 +49,13 @@
    "prompt": "Rispondi in base al testo. Usa parole tue e indica il passaggio che giustifica la risposta.\nQuale forma di dipendenza descrive Livia?",
    "modelAnswer": "La sera dipende spesso dai genitori perché non passa l’autobus.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Antworte auf Grundlage des Textes. Verwende eigene Worte und gib die Textstelle an, die deine Antwort belegt. Welche Art von Abhängigkeit beschreibt Livia?"
   },
   {
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "Che cosa rende comoda la città per Omar?",
+   "promptHelp": "Was macht die Stadt für Omar bequem?",
    "modelAnswer": "La fermata sotto casa e il cinema raggiungibile a piedi.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Perché comodità e socialità non coincidono?",
+   "promptHelp": "Warum fallen Bequemlichkeit und Kontakt zu anderen nicht zusammen?",
    "modelAnswer": "Nel palazzo di Omar le persone si conoscevano poco.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Quale iniziativa cambia questa situazione?",
+   "promptHelp": "Welche Initiative verändert diese Situation?",
    "modelAnswer": "Uno scambio di libri nell’ingresso.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Quale confronto propone Renata?",
+   "promptHelp": "Welchen Vergleich schlägt Renata vor?",
    "modelAnswer": "Valutare una settimana normale e le esigenze concrete, non soltanto una domenica piacevole.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "Che cosa rileva il gruppo di Elia?",
+   "promptHelp": "Was stellt die Gruppe von Elia fest?",
    "modelAnswer": "Luoghi gratuiti poco conosciuti e orari non adatti all’uscita da scuola.",
    "lines": 3
   },
@@ -90,6 +95,7 @@
    "id": "q1r7",
    "type": "open_answer",
    "prompt": "Quali bisogni accomunano le prime due voci?",
+   "promptHelp": "Welche Bedürfnisse haben die ersten beiden Stimmen gemeinsam?",
    "modelAnswer": "Autonomia, tranquillità e occasioni d’incontro.",
    "lines": 3
   },
@@ -97,6 +103,7 @@
    "id": "q1r8",
    "type": "open_answer",
    "prompt": "Qual è lo statuto delle quattro testimonianze?",
+   "promptHelp": "Welchen Status haben die vier Erfahrungsberichte?",
    "modelAnswer": "Sono voci inventate, non interviste reali.",
    "lines": 3
   }

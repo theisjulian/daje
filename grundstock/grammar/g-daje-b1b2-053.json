@@ -49,12 +49,13 @@
    "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\nLo aggiorno",
    "modelAnswer": "Lo = il registro.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „Lo aggiorno“"
   },
   {
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "ci annoto",
+   "promptHelp": "Auf wen oder was verweist „ci annoto“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Ci = nel registro.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Le ho chiesto",
+   "promptHelp": "Auf wen oder was verweist „Le ho chiesto“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Le = alla cliente.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "gliel’ho scritto",
+   "promptHelp": "Auf wen oder was verweist „gliel’ho scritto“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Gliel’ = alla cliente + il recapito; ho appartiene al verbo.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Lui preferisce",
+   "promptHelp": "Auf wen oder was verweist „Lui preferisce“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Lui = il fratello.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "Questo mi irritava",
+   "promptHelp": "Auf wen oder was verweist „Questo mi irritava“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Questo = discutere sull’ordine dei libri.",
    "lines": 3
   },
@@ -90,6 +95,7 @@
    "id": "q1r7",
    "type": "open_answer",
    "prompt": "Gli ho proposto",
+   "promptHelp": "Auf wen oder was verweist „Gli ho proposto“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Gli = al fratello.",
    "lines": 3
   }

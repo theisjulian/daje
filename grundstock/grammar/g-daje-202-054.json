@@ -67,12 +67,14 @@
    ],
    "correctOptionId": "o4",
    "explanation": "Gli altri sono mesi.",
-   "promptHelp": "Wähle die richtige Antwort."
+   "explanationHelp": "Die anderen sind Monate.",
+   "promptHelp": "Finde das Wort, das nicht zur Gruppe passt. Gruppe 1"
   },
   {
    "id": "q1r2",
    "type": "single_choice",
    "prompt": "Gruppo 2",
+   "promptHelp": "Gruppe 2: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -92,12 +94,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono verbi."
+   "explanation": "Gli altri sono verbi.",
+   "explanationHelp": "Die anderen sind Verben."
   },
   {
    "id": "q1r3",
    "type": "single_choice",
    "prompt": "Gruppo 3",
+   "promptHelp": "Gruppe 3: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -117,12 +121,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono pronomi."
+   "explanation": "Gli altri sono pronomi.",
+   "explanationHelp": "Die anderen sind Pronomen."
   },
   {
    "id": "q1r4",
    "type": "single_choice",
    "prompt": "Gruppo 4",
+   "promptHelp": "Gruppe 4: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -142,12 +148,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono avverbi."
+   "explanation": "Gli altri sono avverbi.",
+   "explanationHelp": "Die anderen sind Adverbien."
   },
   {
    "id": "q1r5",
    "type": "single_choice",
    "prompt": "Gruppo 5",
+   "promptHelp": "Gruppe 5: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -167,12 +175,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono materiali scolastici."
+   "explanation": "Gli altri sono materiali scolastici.",
+   "explanationHelp": "Die anderen sind Schulsachen."
   },
   {
    "id": "q1r6",
    "type": "single_choice",
    "prompt": "Gruppo 6",
+   "promptHelp": "Gruppe 6: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -192,12 +202,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono forme di noi."
+   "explanation": "Gli altri sono forme di noi.",
+   "explanationHelp": "Die anderen sind Formen für „noi“."
   },
   {
    "id": "q1r7",
    "type": "single_choice",
    "prompt": "Gruppo 7",
+   "promptHelp": "Gruppe 7: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -217,12 +229,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono aggettivi."
+   "explanation": "Gli altri sono aggettivi.",
+   "explanationHelp": "Die anderen sind Adjektive."
   },
   {
    "id": "q1r8",
    "type": "single_choice",
    "prompt": "Gruppo 8",
+   "promptHelp": "Gruppe 8: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -242,7 +256,8 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri indicano il tempo."
+   "explanation": "Gli altri indicano il tempo.",
+   "explanationHelp": "Die anderen geben eine Zeit an."
   }
  ]
 }

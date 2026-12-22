@@ -125,12 +125,13 @@
      ]
     }
    ],
-   "promptHelp": "Ergänze die Lücken."
+   "promptHelp": "Löse die Wort- und Formenwerkstatt. Die Definitionen sind unabhängig voneinander; schreibe eine Antwort pro Zeile. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "gap_fill",
    "prompt": "Risolvi il laboratorio di parole e forme. Le definizioni sono autonome; scrivi una risposta per riga. (parte 2/2)",
+   "promptHelp": "Löse die Wort- und Formenwerkstatt. Die Definitionen sind unabhängig voneinander; schreibe eine Antwort pro Zeile. (Teil 2/2)",
    "text": "Contrario di breve → [[g1]]\nPrima persona singolare di leggere al presente → [[g2]]\nFuturo di essere, lui → [[g3]]\nImperfetto di essere, lui → [[g4]]\nGerundio di aspettare → [[g5]]\nStare, io, presente → [[g6]]\nFotografia, plurale → [[g7]]\nQuattro in cifre → [[g8]]\nSessanta in cifre → [[g9]]\nPotere, tu, presente → [[g10]]\nTelefono, plurale → [[g11]]\nProgramma, plurale → [[g12]]",
    "gaps": [
     {

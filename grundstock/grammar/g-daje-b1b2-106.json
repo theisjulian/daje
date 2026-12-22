@@ -109,7 +109,7 @@
    "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Presente passivo con venire: Il gruppo aggiorna il calendario.\n2. Attivo: La proposta è stata discussa dagli studenti.\n3. Passivo: La classe ha preparato la mostra.\n4. Passivo: I lettori hanno corretto le didascalie.",
    "modelAnswer": "1. Il calendario viene aggiornato dal gruppo.\n2. Gli studenti hanno discusso la proposta.\n3. La mostra è stata preparata dalla classe.\n4. Le didascalie sono state corrette dai lettori.",
    "lines": 5,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast."
   }
  ]
 }

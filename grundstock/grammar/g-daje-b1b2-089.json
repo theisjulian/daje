@@ -49,7 +49,7 @@
    "prompt": "Ripristina maiuscole e punteggiatura nel testo. Sono possibili soluzioni diverse: devono rendere chiari saluto, frasi e paragrafi.",
    "modelAnswer": "Caro Davide, ti scrivo da una piccola isola dove mia zia vive da anni. Prima della partenza avevo preparato un programma preciso: visite, passeggiate e fotografie. Adesso capisco che quel foglio mi serve poco. Qui le giornate dipendono anche dal vento e dalle persone che si incontrano.\nIeri sono uscita presto. Il porto era quasi vuoto e alcuni pescatori parlavano vicino alle barche. Una signora mi ha chiesto se conoscevo la strada per la scuola. Lei aveva abitato sull’isola da bambina, ma non riconosceva più il quartiere. L’edificio era stato trasformato in una sala per incontri.\nL’ho accompagnata e abbiamo trovato una mostra di disegni. Suo padre compariva in una fotografia all’ingresso. La signora si è fermata a guardarla a lungo; io aspettavo accanto alla porta. Poi abbiamo bevuto un caffè e lei mi ha raccontato una storia che nessuna guida avrebbe potuto conoscere.\nOggi piove, così resto in casa con i miei appunti. Non cerco di ricordare tutto: scelgo un dettaglio e lo descrivo. Domani forse andrò alla spiaggia, oppure aiuterò mia zia nel suo negozio. La tua idea di viaggiare senza prenotare ogni minuto comincia a sembrarmi ragionevole. A presto, Giada.",
    "lines": 15,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Setze im Text Großschreibung und Satzzeichen wieder ein. Verschiedene Lösungen sind möglich: Gruß, Sätze und Absätze müssen klar erkennbar sein."
   }
  ],
  "reading": {

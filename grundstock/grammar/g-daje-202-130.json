@@ -180,12 +180,13 @@
      ]
     }
    ],
-   "promptHelp": "Schreibe Infinitiv und Zeitform, getrennt durch einen Strichpunkt (Beispiel: andare; presente)."
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente). (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "gap_fill",
    "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente). (parte 2/2)",
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente). (Teil 2/2)",
    "text": "vedevo → [[g1]]\npiacevano → [[g2]]\naveva → [[g3]]\nrestavamo → [[g4]]\ndividevamo → [[g5]]\ncambiavamo → [[g6]]\narrivava → [[g7]]\nlitigavamo → [[g8]]\nascoltava → [[g9]]\nchiedeva → [[g10]]",
    "gaps": [
     {

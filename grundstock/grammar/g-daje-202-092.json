@@ -49,12 +49,13 @@
    "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nLa scuola ha già confermato il viaggio?",
    "modelAnswer": "Sì.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Hat die Schule die Reise schon bestätigt?"
   },
   {
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "Elena deve cercare un albergo?",
+   "promptHelp": "Muss Elena ein Hotel suchen?",
    "modelAnswer": "No, sarà ospitata da una famiglia.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Che cosa ha già consegnato?",
+   "promptHelp": "Was hat Elena schon abgegeben?",
    "modelAnswer": "Il modulo firmato.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Che cosa visiterà il gruppo?",
+   "promptHelp": "Was wird die Gruppe besichtigen?",
    "modelAnswer": "Un laboratorio di fotografia.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Quando comprerà il quaderno?",
+   "promptHelp": "Wann wird Elena das Heft kaufen?",
    "modelAnswer": "Venerdì.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "Ha già preparato la valigia?",
+   "promptHelp": "Hat Elena den Koffer schon gepackt?",
    "modelAnswer": "No, ha scritto una lista.",
    "lines": 3
   },
@@ -90,6 +95,7 @@
    "id": "q1r7",
    "type": "open_answer",
    "prompt": "Quante borse chiede di portare la scuola?",
+   "promptHelp": "Wie viele Taschen soll man laut der Schule mitbringen?",
    "modelAnswer": "Una.",
    "lines": 3
   },
@@ -97,6 +103,7 @@
    "id": "q1r8",
    "type": "open_answer",
    "prompt": "Quale espressione introduce un altro argomento?",
+   "promptHelp": "Welcher Ausdruck leitet ein anderes Thema ein?",
    "modelAnswer": "A proposito, cambiamo argomento.",
    "lines": 3
   }

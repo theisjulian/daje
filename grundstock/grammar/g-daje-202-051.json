@@ -74,12 +74,14 @@
     }
    ],
    "explanation": "Mi sveglio alle sei e mezza.",
-   "promptHelp": "Bring die Teile in die richtige Reihenfolge."
+   "explanationHelp": "Ich wache um halb sieben auf.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge."
   },
   {
    "id": "q2s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -110,12 +112,14 @@
      "text": "scuola"
     }
    ],
-   "explanation": "Prendo il treno per andare a scuola."
+   "explanation": "Prendo il treno per andare a scuola.",
+   "explanationHelp": "Ich nehme den Zug, um zur Schule zu fahren."
   },
   {
    "id": "q3s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -134,12 +138,14 @@
      "text": "ancora"
     }
    ],
-   "explanation": "Mio fratello dorme ancora."
+   "explanation": "Mio fratello dorme ancora.",
+   "explanationHelp": "Mein Bruder schläft noch."
   },
   {
    "id": "q4s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -162,12 +168,14 @@
      "text": "minuti"
     }
    ],
-   "explanation": "Il viaggio dura quaranta minuti."
+   "explanation": "Il viaggio dura quaranta minuti.",
+   "explanationHelp": "Die Fahrt dauert vierzig Minuten."
   },
   {
    "id": "q5s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -190,12 +198,14 @@
      "text": "podcast"
     }
    ],
-   "explanation": "In treno ascolto un podcast."
+   "explanation": "In treno ascolto un podcast.",
+   "explanationHelp": "Im Zug höre ich einen Podcast."
   },
   {
    "id": "q6s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -222,7 +232,8 @@
      "text": "lavoro"
     }
    ],
-   "explanation": "Un tecnico ci spiega il lavoro."
+   "explanation": "Un tecnico ci spiega il lavoro.",
+   "explanationHelp": "Ein Techniker erklärt uns die Arbeit."
   }
  ]
 }

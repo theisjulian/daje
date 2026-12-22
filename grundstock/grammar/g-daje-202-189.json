@@ -105,12 +105,13 @@
      ]
     }
    ],
-   "promptHelp": "Schreibe das Grundwort: zum Nomen das Verb im Infinitiv, zum Adverb auf -mente das Adjektiv (maskulin Singular)."
+   "promptHelp": "Schreibe das Grundwort: zu Nomen das Verb im Infinitiv, zu Adverbien auf -mente das Adjektiv (maskulin Singular). (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "gap_fill",
    "prompt": "Scrivi la parola di base: per i nomi il verbo all’infinito, per gli avverbi in -mente l’aggettivo (maschile singolare). (parte 2/2)",
+   "promptHelp": "Schreibe das Grundwort: zu Nomen das Verb im Infinitiv, zu Adverbien auf -mente das Adjektiv (maskulin Singular). (Teil 2/2)",
    "text": "lentamente → [[g1]]\nconcretamente → [[g2]]\nchiaramente → [[g3]]\ndirettamente → [[g4]]\nautonomamente → [[g5]]\nresponsabilmente → [[g6]]\ndisegno → [[g7]]\nfunzione → [[g8]]\nindicazioni → [[g9]]",
    "gaps": [
     {

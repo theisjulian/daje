@@ -79,12 +79,13 @@
      "right": "inutile"
     }
    ],
-   "promptHelp": "Ordne jedem Ausdruck das Gegenteil des Adjektivs zu."
+   "promptHelp": "Ordne jedem Ausdruck das Gegenteil des Adjektivs zu. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "matching",
    "prompt": "Abbina a ogni espressione il contrario dell’aggettivo. (parte 2/2)",
+   "promptHelp": "Ordne jedem Ausdruck das Gegenteil des Adjektivs zu. (Teil 2/2)",
    "pairs": [
     {
      "id": "p1",

@@ -82,12 +82,14 @@
     }
    ],
    "explanation": "La biblioteca rimane aperta dalle nove alle diciassette.",
-   "promptHelp": "Bring die Teile in die richtige Reihenfolge."
+   "explanationHelp": "Die Bibliothek bleibt von neun bis siebzehn Uhr geöffnet.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge."
   },
   {
    "id": "q2s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -110,12 +112,14 @@
      "text": "giardino"
     }
    ],
-   "explanation": "L’ingresso provvisorio è dal giardino."
+   "explanation": "L’ingresso provvisorio è dal giardino.",
+   "explanationHelp": "Der vorläufige Eingang ist über den Garten."
   },
   {
    "id": "q3s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -150,12 +154,14 @@
      "text": "verde"
     }
    ],
-   "explanation": "Le attività del mattino sono nella sala verde."
+   "explanation": "Le attività del mattino sono nella sala verde.",
+   "explanationHelp": "Die Angebote am Vormittag finden im grünen Saal statt."
   },
   {
    "id": "q4s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -182,7 +188,8 @@
      "text": "normalmente"
     }
    ],
-   "explanation": "Sabato tutti i servizi riprendono normalmente."
+   "explanation": "Sabato tutti i servizi riprendono normalmente.",
+   "explanationHelp": "Am Samstag laufen alle Angebote wieder normal."
   }
  ]
 }

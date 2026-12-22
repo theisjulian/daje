@@ -49,12 +49,13 @@
    "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. (parte 1/2)\n1. prendili\n2. mettili\n3. non appenderli\n4. usala\n5. Controllale\n6. dille\n7. prepara\n8. lascia\n9. Non spostare\n10. scegli",
    "modelAnswer": "1. prendere + li\n2. mettere + li\n3. non appendere + li\n4. usare + la\n5. controllare + le\n6. dire + le\n7. preparare\n8. lasciare\n9. non spostare\n10. scegliere",
    "lines": 11,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. (parte 2/2)\n1. portali\n2. dagli\n3. Ricordati\n4. non preoccuparti\n5. Scrivimi\n6. raccogli\n7. contali\n8. riponili\n9. Chiudi\n10. spegni",
+   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. (Teil 2/2)",
    "modelAnswer": "1. portare + li\n2. dare + gli\n3. ricordarsi\n4. non preoccuparsi\n5. scrivere + mi\n6. raccogliere\n7. contare + li\n8. riporre + li\n9. chiudere\n10. spegnere",
    "lines": 11
   }

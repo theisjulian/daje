@@ -110,12 +110,13 @@
      ]
     }
    ],
-   "promptHelp": "Ergänze die Lücken."
+   "promptHelp": "Wandle die Zahlen um: von Ziffern in Buchstaben und von Buchstaben in Ziffern. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "gap_fill",
    "prompt": "Trasforma i numeri: dalle cifre alle lettere e dalle lettere alle cifre. (parte 2/2)",
+   "promptHelp": "Wandle die Zahlen um: von Ziffern in Buchstaben und von Buchstaben in Ziffern. (Teil 2/2)",
    "text": "10 → [[g1]]\nundici → [[g2]]\n13 → [[g3]]\nquattordici → [[g4]]\n90 → [[g5]]\ntre → [[g6]]\n30 → [[g7]]\nsedici → [[g8]]\n17 → [[g9]]\ndiciannove → [[g10]]",
    "gaps": [
     {

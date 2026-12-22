@@ -144,7 +144,8 @@
     }
    ],
    "explanation": "cuscino → ciotola: Per mescolare serve una ciotola. · calendario → tagliere: Superficie usata per tagliare. · vestiti → utensili: Strumenti di cucina. · Leggiamo → Laviamo: Azione adatta alla frutta. · pagine → pezzi: Parti della mela. · finestre → rondelle: Fette rotonde. · capitolo → spicchio: Parte del mandarino. · sedie → semi: Elementi che possono trovarsi nel frutto. · quaderno → cucchiaio: Utensile per mescolare. · scarpe → coppette: Recipienti per servire. · nuvole → superfici: Parti del tavolo da pulire.",
-   "promptHelp": "Korrigiere die Fehler."
+   "explanationHelp": "cuscino → ciotola: Zum Mischen braucht man eine Schüssel. · calendario → tagliere: Fläche zum Schneiden. · vestiti → utensili: Küchengeräte. · Leggiamo → Laviamo: Tätigkeit, die zum Obst passt. · pagine → pezzi: Teile des Apfels. · finestre → rondelle: runde Scheiben. · capitolo → spicchio: Teil der Mandarine. · sedie → semi: Dinge, die in der Frucht sein können. · quaderno → cucchiaio: Gerät zum Mischen. · scarpe → coppette: Gefäße zum Servieren. · nuvole → superfici: Teile des Tisches, die man putzen muss.",
+   "promptHelp": "Im Text über den Imbiss wurden Alltagswörter durch unpassende Wörter ersetzt. Stelle eine stimmige Fassung wieder her. Im Text sind 11 Stellen zu korrigieren."
   }
  ]
 }

@@ -49,7 +49,7 @@
       "prompt": "Racconta l’esperienza di Elena in terza persona. Il gruppo classe comprende Elena.",
       "modelAnswer": "Lunedì Elena ha ordinato alcuni materiali per la mostra della classe. Sul sito del negozio la consegna era prevista per giovedì. Ha ricevuto una conferma e ha comunicato la data ai compagni. Giovedì, però, il pacco non è arrivato. Ha controllato il messaggio del corriere: l’indirizzo era corretto, ma mancava il numero dell’edificio. Si è accorta di un errore nel modulo: mancava il numero dell’edificio. Ha telefonato al servizio clienti e ha spiegato il problema. L’addetta ha corretto i dati e ha confermato la consegna per il giorno seguente.\nNel frattempo la classe ha preparato una soluzione provvisoria. Hanno usato cartoncini già disponibili nella scuola e hanno spostato il lavoro più impegnativo al pomeriggio di venerdì. Quando il corriere è arrivato, due compagni hanno controllato il contenuto della scatola. C’erano tutti i materiali, tranne un rotolo di carta. L’hanno segnalato al negozio, che ha risposto subito. Alla fine la mostra è stata pronta in tempo. Ha imparato a controllare l’indirizzo prima di inviare un ordine e a non organizzare tutto intorno a una sola consegna. Il racconto è inventato e non descrive un’azienda reale.",
       "lines": 15,
-      "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+      "promptHelp": "Erzähle Elenas Erlebnis in der dritten Person. Elena gehört zur Klassengruppe."
     }
   ],
   "reading": {

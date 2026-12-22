@@ -110,12 +110,13 @@
      ]
     }
    ],
-   "promptHelp": "Ergänze die Lücken."
+   "promptHelp": "Rechne und schreibe das Ergebnis in Buchstaben aus. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "gap_fill",
    "prompt": "Calcola e scrivi il risultato in lettere. (parte 2/2)",
+   "promptHelp": "Rechne und schreibe das Ergebnis in Buchstaben aus. (Teil 2/2)",
    "text": "8 + 7 = ? → [[g1]]\n14 - 9 = ? → [[g2]]\n10 + 9 = ? → [[g3]]\n11 - 8 = ? → [[g4]]\n4 + 6 = ? → [[g5]]\n19 - 5 = ? → [[g6]]\n2 + 4 = ? → [[g7]]\n20 - 3 = ? → [[g8]]\n9 - 7 = ? → [[g9]]\n16 - 16 = ? → [[g10]]",
    "gaps": [
     {

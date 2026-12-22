@@ -108,7 +108,8 @@
     }
    ],
    "explanation": "ho imparata → ho imparato: Participio con avere. · una registro → un registro: Registro è maschile. · Gli aggiorno → Lo aggiorno: Pronome diretto, il registro. · Gli ho chiesto → Le ho chiesto: Alla cliente: le. · gliela ho scritto → gliel’ho scritto: Il recapito è maschile; elisione prima di ho. · Mia fratello → Mio fratello: Accordo con fratello. · Lo ho proposto → Gli ho proposto: Al fratello: gli. · un libro è rovinata → un libro è rovinato: Accordo con libro.",
-   "promptHelp": "Korrigiere die Fehler."
+   "explanationHelp": "ho imparata → ho imparato: Partizip mit avere. · una registro → un registro: „registro“ ist maskulin. · Gli aggiorno → Lo aggiorno: direktes Pronomen für „il registro“. · Gli ho chiesto → Le ho chiesto: alla cliente → le. · gliela ho scritto → gliel’ho scritto: „recapito“ ist maskulin; vor „ho“ wird apostrophiert. · Mia fratello → Mio fratello: Angleichung an „fratello“. · Lo ho proposto → Gli ho proposto: al fratello → gli. · un libro è rovinata → un libro è rovinato: Angleichung an „libro“.",
+   "promptHelp": "Korrigiere diese Fassung des Textes „La prima settimana al banco“. Behalte Person, Bedeutung und Stilebene bei. Im Text sind 8 Stellen zu korrigieren."
   }
  ]
 }

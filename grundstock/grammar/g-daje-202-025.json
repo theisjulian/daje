@@ -49,7 +49,7 @@
    "prompt": "Trova nel testo i nomi di mobili e oggetti domestici. Completa la lista con almeno sedici parole.",
    "modelAnswer": "specchio, cassettiera, lampade, scaffale, frigorifero, forno, credenza, tavolo, sedie, piatti, bicchieri, tazze, pentole, posate, tovaglia, divano, poltrone, libreria, tappeto, letto, armadio, scrivania, lavatrice, armadietto",
    "lines": 6,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Finde im Text die Namen von Möbeln und Haushaltsgegenständen. Vervollständige die Liste mit mindestens sechzehn Wörtern."
   }
  ],
  "reading": {

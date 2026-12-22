@@ -178,7 +178,7 @@
    "id": "q2",
    "type": "gap_fill",
    "prompt": "Completa anche il passato prossimo. Per scendere intendi “scendere dal treno”.",
-   "promptHelp": "Trage die verlangte Form bzw. Ergänzung rechts ein.",
+   "promptHelp": "Ergänze auch das passato prossimo. Mit „scendere“ ist „scendere dal treno“ (aus dem Zug aussteigen) gemeint.",
    "text": "1. perdere · io · passato prossimo → [[g1]]\n2. permettere · io · passato prossimo → [[g2]]\n3. piangere · io · passato prossimo → [[g3]]\n4. prendere · io · passato prossimo → [[g4]]\n5. rendere · io · passato prossimo → [[g5]]\n6. ridere · io · passato prossimo → [[g6]]\n7. rimanere · io · passato prossimo (maschile) → [[g7]]\n8. rispondere · io · passato prossimo → [[g8]]\n9. rompere · io · passato prossimo → [[g9]]\n10. scegliere · io · passato prossimo → [[g10]]\n11. scendere · io · passato prossimo (maschile, movimento intransitivo) → [[g11]]\n12. scoprire · io · passato prossimo → [[g12]]\n13. scrivere · io · passato prossimo → [[g13]]\n14. smettere · io · passato prossimo → [[g14]]\n15. spegnere · io · passato prossimo → [[g15]]\n16. spendere · io · passato prossimo → [[g16]]\n17. vedere · io · passato prossimo → [[g17]]\n18. venire · io · passato prossimo (maschile) → [[g18]]\n19. vivere · io · passato prossimo → [[g19]]\n20. tradurre · io · passato prossimo → [[g20]]",
    "gaps": [
     {

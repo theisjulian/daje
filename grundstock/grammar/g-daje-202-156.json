@@ -49,7 +49,7 @@
    "prompt": "Trasforma il racconto al passato: eventi al passato prossimo, sfondo all’imperfetto, azione precedente al trapassato. Mantieni il punto di vista di Elena.",
    "modelAnswer": "Elena ha ordinato i materiali per una mostra. La consegna era prevista per giovedì, ma il pacco non è arrivato. Lei ha controllato la conferma e si è accorta di un errore: aveva dimenticato il numero dell’edificio. Ha telefonato al negozio e ha spiegato il problema. L’addetta ha corretto i dati. Intanto i compagni aspettavano e preparavano una soluzione provvisoria. Hanno usato alcuni cartoncini della scuola e hanno spostato una parte del lavoro al giorno seguente. Venerdì il corriere è arrivato e due studenti hanno controllato il contenuto. Mancava un rotolo di carta. Il gruppo ha segnalato il problema al negozio e ha ricevuto una risposta. Alla fine la mostra era pronta. Elena ha capito che è meglio controllare tutti i dati prima di inviare un ordine.",
    "lines": 15,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Setze die Erzählung in die Vergangenheit: Ereignisse im passato prossimo, Hintergrund im imperfetto, vorher Geschehenes im trapassato. Behalte Elenas Sichtweise bei."
   }
  ],
  "reading": {

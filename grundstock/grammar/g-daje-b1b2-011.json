@@ -49,12 +49,13 @@
    "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\nLo avevamo costruito",
    "modelAnswer": "Lo = il plastico.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „Lo avevamo costruito“"
   },
   {
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "il nostro progetto",
+   "promptHelp": "Auf wen oder was verweist „il nostro progetto“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Il plastico della città preparato dalla classe.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Lei viaggiava",
+   "promptHelp": "Auf wen oder was verweist „Lei viaggiava“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Lei = la viaggiatrice che aiuta.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "ci ha lasciato spazio",
+   "promptHelp": "Auf wen oder was verweist „ci ha lasciato spazio“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Ci = agli studenti del gruppo.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Questa città",
+   "promptHelp": "Auf wen oder was verweist „Questa città“? Nenne auch den Zusammenhang.",
    "modelAnswer": "La città rappresentata nel plastico, non una città che si sposta realmente.",
    "lines": 3
   }

@@ -49,12 +49,13 @@
    "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 1/2)\n1. io: «avevo telefonato»\n2. lui/lei: «dormiva»\n3. lui/lei: «abbia»\n4. io: «ho»\n5. loro: «temessero»\n6. loro: «controllano»",
    "modelAnswer": "1. telefonare — indicativo — trapassato prossimo — io\n2. dormire — indicativo — imperfetto — lui/lei\n3. avere — congiuntivo — presente — lui/lei\n4. avere — indicativo — presente — io\n5. temere — congiuntivo — imperfetto — loro\n6. controllare — indicativo — presente — loro",
    "lines": 7,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 2/2)\n1. loro: «parlassero»\n2. lui/lei: «invitasse»\n3. loro: «hanno controllato»\n4. io: «conservi»\n5. tu: «hai osservato»",
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 2/2)",
    "modelAnswer": "1. parlare — congiuntivo — imperfetto — loro\n2. invitare — congiuntivo — imperfetto — lui/lei\n3. controllare — indicativo — passato prossimo — loro\n4. conservare — congiuntivo — presente — io\n5. osservare — indicativo — passato prossimo — tu",
    "lines": 6
   }

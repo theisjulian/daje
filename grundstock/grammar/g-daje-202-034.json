@@ -113,7 +113,7 @@
    "prompt": "Compila il modulo per una classe immaginaria. Non inserire dati personali reali.\n– nome della scuola:\n– città:\n– nome inventato dell’insegnante:\n– numero di partecipanti:\n– due argomenti proposti:\n– breve descrizione del progetto:",
    "modelAnswer": "nome della scuola: Scuola delle Idee\ncittà: Ferrara\nnome inventato dell’insegnante: professoressa Ada Riva\nnumero di partecipanti: 18\ndue argomenti proposti: sport e quartieri\nbreve descrizione del progetto: Un giornale mensile con articoli e fotografie degli studenti.",
    "lines": 7,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Fülle das Formular für eine erfundene Klasse aus. Trage keine echten persönlichen Daten ein."
   }
  ]
 }

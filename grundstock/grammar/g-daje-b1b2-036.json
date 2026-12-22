@@ -114,12 +114,13 @@
      "category": "c1"
     }
    ],
-   "promptHelp": "Ordne die Wörter den Gruppen zu."
+   "promptHelp": "Ordne die 21 Wörter: Personen, Teile des Buches, Gattungen und Tätigkeiten. Verwende für „editrice“ hier die Bedeutung „Person, die die Ausgabe leitet oder betreut“. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "categorize",
    "prompt": "Classifica le 21 parole: persone, parti del libro, generi e attività. Per editrice usa qui il significato di persona che dirige o cura l’edizione. (parte 2/2)",
+   "promptHelp": "Ordne die 21 Wörter: Personen, Teile des Buches, Gattungen und Tätigkeiten. Verwende für „editrice“ hier die Bedeutung „Person, die die Ausgabe leitet oder betreut“. (Teil 2/2)",
    "categories": [
     {
      "id": "c2",

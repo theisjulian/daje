@@ -50,7 +50,8 @@
    "modelAnswer": "Mi chiamo Emma e ho sedici anni. Abito in una piccola città vicino a Ferrara e frequento un istituto tecnico. Vivo con mia madre e mio fratello. Mi interessano la musica e le storie delle persone. Nel tempo libero suono la chitarra e leggo racconti brevi. Il sabato incontro i miei amici in biblioteca. Vorrei partecipare alla radio perché mi piace fare domande e ascoltare risposte diverse. Non conosco ancora gli strumenti, ma posso imparare. Preferisco lavorare in un piccolo gruppo e preparare bene gli incontri. Voi come scegliete gli argomenti delle trasmissioni?",
    "lines": 15,
    "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
+   "promptHelp": "Schreibe eine Vorstellung von 90–120 Wörtern für die Radiogruppe. Nenne einen erfundenen Namen, Alter, Wohnort, Schule bzw. Ausbildung, zwei Interessen, eine Aktivität und eine Frage an die Gruppe."
   }
  ]
 }

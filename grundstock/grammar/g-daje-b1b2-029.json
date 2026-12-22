@@ -49,12 +49,13 @@
    "prompt": "Rispondi in base al testo. Usa parole tue e indica il passaggio che giustifica la risposta.\nChi ha difficoltà a frequentare la biblioteca durante la settimana?",
    "modelAnswer": "Bianca, perché segue un corso lontano da casa.",
    "lines": 3,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Antworte auf Grundlage des Textes. Verwende eigene Worte und gib die Textstelle an, die deine Antwort belegt. Wer hat Schwierigkeiten, unter der Woche in die Bibliothek zu gehen?"
   },
   {
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "Quale apertura propone Bianca?",
+   "promptHelp": "Welche Öffnungszeit schlägt Bianca vor?",
    "modelAnswer": "Un pomeriggio di sabato una volta al mese.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Chiede lavoro senza pause al personale?",
+   "promptHelp": "Verlangt Bianca vom Personal Arbeit ohne Pausen?",
    "modelAnswer": "No; propone di discutere una diversa organizzazione dell’orario.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Quale incontro le piacerebbe?",
+   "promptHelp": "Welches Treffen würde Bianca gefallen?",
    "modelAnswer": "Un incontro in cui i lettori presentino un libro senza una lunga relazione.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Come usa la biblioteca suo fratello?",
+   "promptHelp": "Wie nutzt Biancas Bruder die Bibliothek?",
    "modelAnswer": "Per studiare e cercare manuali.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "La risposta del fratello è un sì incondizionato?",
+   "promptHelp": "Ist die Antwort des Bruders ein bedingungsloses Ja?",
    "modelAnswer": "No, dipende dal programma.",
    "lines": 3
   },
@@ -90,6 +95,7 @@
    "id": "q1r7",
    "type": "open_answer",
    "prompt": "Perché evitare un questionario soltanto online?",
+   "promptHelp": "Warum sollte man einen Fragebogen vermeiden, den es nur online gibt?",
    "modelAnswer": "Potrebbe escludere alcuni frequentatori.",
    "lines": 3
   },
@@ -97,6 +103,7 @@
    "id": "q1r8",
    "type": "open_answer",
    "prompt": "Chi accompagna Karim in biblioteca?",
+   "promptHelp": "Wer begleitet Karim in die Bibliothek?",
    "modelAnswer": "Sua sorella.",
    "lines": 3
   },
@@ -104,6 +111,7 @@
    "id": "q1r9",
    "type": "open_answer",
    "prompt": "Quale problema nota Karim?",
+   "promptHelp": "Welches Problem bemerkt Karim?",
    "modelAnswer": "Spesso manca un posto tranquillo.",
    "lines": 3
   },
@@ -111,6 +119,7 @@
    "id": "q1r10",
    "type": "open_answer",
    "prompt": "Perché cambiare soltanto l’orario potrebbe non bastare?",
+   "promptHelp": "Warum könnte es nicht reichen, nur die Öffnungszeiten zu ändern?",
    "modelAnswer": "Senza organizzare meglio gli spazi si potrebbe solo spostare il problema.",
    "lines": 3
   },
@@ -118,6 +127,7 @@
    "id": "q1r11",
    "type": "open_answer",
    "prompt": "Quale prova propone Karim?",
+   "promptHelp": "Welchen Versuch schlägt Karim vor?",
    "modelAnswer": "Pomeriggi con usi diversi, poi raccolta di osservazioni.",
    "lines": 3
   },
@@ -125,6 +135,7 @@
    "id": "q1r12",
    "type": "open_answer",
    "prompt": "Chi dovrebbe poter spiegare la propria scelta?",
+   "promptHelp": "Wer sollte die eigene Entscheidung erklären können?",
    "modelAnswer": "Anche chi non partecipa.",
    "lines": 3
   },
@@ -132,6 +143,7 @@
    "id": "q1r13",
    "type": "open_answer",
    "prompt": "Quale aiuto offre Karim e quale esclude?",
+   "promptHelp": "Welche Hilfe bietet Karim an – und welche nicht?",
    "modelAnswer": "Aiuto nella comunicazione; non sostituirebbe il lavoro di persone formate.",
    "lines": 3
   }

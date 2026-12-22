@@ -113,7 +113,7 @@
    "prompt": "Completa o riscrivi come indicato. Queste frasi di applicazione riprendono il tema del testo.\n1. Sostituisci il testo: Rileggo il testo prima dell’incontro.\n2. Sostituisci le domande: Preparo le domande per il gruppo.\n3. Sostituisci a Sara: Spiego a Sara il progetto.\n4. Sostituisci a Paolo: Scrivo a Paolo dopo la riunione.\n5. Sostituisci i documenti: Controlliamo i documenti insieme.\n6. Sostituisci la proposta: Discutiamo la proposta in classe.",
    "modelAnswer": "1. Lo rileggo prima dell’incontro.\n2. Le preparo per il gruppo.\n3. Le spiego il progetto.\n4. Gli scrivo dopo la riunione.\n5. Li controlliamo insieme.\n6. La discutiamo in classe.",
    "lines": 7,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Ergänze oder schreibe um, wie angegeben. Diese Übungssätze greifen das Thema des Textes auf."
   }
  ]
 }

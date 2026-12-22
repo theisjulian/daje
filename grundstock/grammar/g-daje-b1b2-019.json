@@ -101,12 +101,13 @@
           ]
         }
       ],
-      "promptHelp": "Ergänze die Lücken."
+      "promptHelp": "Schreibe den Imperativ in der informellen oder der formellen Form, wie angegeben. (Teil 1/2)"
     },
     {
       "id": "q1b",
       "type": "gap_fill",
       "prompt": "Scrivi l’imperativo informale o formale come indicato. (parte 2/2)",
+      "promptHelp": "Schreibe den Imperativ in der informellen oder der formellen Form, wie angegeben. (Teil 2/2)",
       "text": "fare attenzione — Lei → [[g1]]\ndire il nome — tu → [[g2]]\ndire il nome — Lei → [[g3]]\nnon entrare — tu → [[g4]]\nnon entrare — Lei → [[g5]]\nvenire domani — Lei → [[g6]]",
       "gaps": [
         {

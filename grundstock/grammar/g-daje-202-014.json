@@ -122,12 +122,13 @@
      "category": "c2"
     }
    ],
-   "promptHelp": "Ordne die Wörter den Gruppen zu."
+   "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/3)"
   },
   {
    "id": "q1b",
    "type": "categorize",
    "prompt": "Classifica le parole secondo il significato indicato. (parte 2/3)",
+   "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 2/3)",
    "categories": [
     {
      "id": "c1",
@@ -208,6 +209,7 @@
    "id": "q1c",
    "type": "categorize",
    "prompt": "Classifica le parole secondo il significato indicato. (parte 3/3)",
+   "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 3/3)",
    "categories": [
     {
      "id": "c1",

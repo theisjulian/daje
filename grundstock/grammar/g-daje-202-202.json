@@ -91,12 +91,13 @@
      "right": "controllo"
     }
    ],
-   "promptHelp": "Ordne die passenden Paare zu."
+   "promptHelp": "Ordne jedem Verb das passende Nomen zu. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "matching",
    "prompt": "Abbina ogni verbo al nome corrispondente. (parte 2/2)",
+   "promptHelp": "Ordne jedem Verb das passende Nomen zu. (Teil 2/2)",
    "pairs": [
     {
      "id": "p1",

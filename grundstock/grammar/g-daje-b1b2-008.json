@@ -105,6 +105,7 @@
    "id": "q2",
    "type": "gap_fill",
    "prompt": "Completa o riscrivi come indicato. Queste frasi di applicazione riprendono il tema del testo.",
+   "promptHelp": "Ergänze oder schreibe um, wie angegeben. Diese Übungssätze greifen das Thema des Textes auf.",
    "text": "Spiega in modo chiaro → spiega … → [[g1]]\nOsserva con attenzione → osserva … → [[g2]]\nRisponde in modo gentile → risponde … → [[g3]]\nLavora con regolarità → lavora … → [[g4]]",
    "gaps": [
     {

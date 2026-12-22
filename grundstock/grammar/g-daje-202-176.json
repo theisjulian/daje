@@ -49,12 +49,13 @@
    "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. (parte 1/2)\n1. è rimasta\n2. ha fatto\n3. ha visto\n4. ha avvisato\n5. sono arrivati\n6. hanno raccolto\n7. hanno divisi\n8. ha deciso",
    "modelAnswer": "1. rimanere; passato prossimo; participio irregolare\n2. fare; passato prossimo; participio irregolare\n3. vedere; passato prossimo; participio irregolare\n4. avvisare; passato prossimo; participio regolare\n5. arrivare; passato prossimo; participio regolare\n6. raccogliere; passato prossimo; participio irregolare\n7. dividere; passato prossimo; participio irregolare\n8. decidere; passato prossimo; participio irregolare",
    "lines": 9,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. (parte 2/2)\n1. ha portato\n2. ha stampato\n3. ha chiesto\n4. ha prestato\n5. hanno lavorato\n6. hanno aggiunto\n7. hanno letto\n8. hanno fatto",
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. (Teil 2/2)",
    "modelAnswer": "1. portare; passato prossimo; participio regolare\n2. stampare; passato prossimo; participio regolare\n3. chiedere; passato prossimo; participio irregolare\n4. prestare; passato prossimo; participio regolare\n5. lavorare; passato prossimo; participio regolare\n6. aggiungere; passato prossimo; participio irregolare\n7. leggere; passato prossimo; participio irregolare\n8. fare; passato prossimo; participio irregolare",
    "lines": 9
   }

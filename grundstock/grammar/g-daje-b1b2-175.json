@@ -109,7 +109,7 @@
      "category": "c2"
     }
    ],
-   "promptHelp": "Ordne jede Aussage der richtigen Person zu."
+   "promptHelp": "Ordne jede Position der Stimme zu, die sie vertritt. Die beiden Stimmen teilen auch einige Grundsätze: Suche hier den jeweils eigenen Vorschlag."
   }
  ],
  "reading": {

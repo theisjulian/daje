@@ -117,12 +117,13 @@
      "category": "c1"
     }
    ],
-   "promptHelp": "Ordne die Wörter den Gruppen zu."
+   "promptHelp": "Wähle für jedes Nomen den richtigen unbestimmten Artikel. (Teil 1/3)"
   },
   {
    "id": "q1b",
    "type": "categorize",
    "prompt": "Scegli l’articolo indeterminativo giusto per ogni nome. (parte 2/3)",
+   "promptHelp": "Wähle für jedes Nomen den richtigen unbestimmten Artikel. (Teil 2/3)",
    "categories": [
     {
      "id": "c1",
@@ -193,6 +194,7 @@
    "id": "q1c",
    "type": "categorize",
    "prompt": "Scegli l’articolo indeterminativo giusto per ogni nome. (parte 3/3)",
+   "promptHelp": "Wähle für jedes Nomen den richtigen unbestimmten Artikel. (Teil 3/3)",
    "categories": [
     {
      "id": "c1",

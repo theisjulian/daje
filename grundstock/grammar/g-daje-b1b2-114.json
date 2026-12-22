@@ -89,12 +89,13 @@
      "right": "Versione provvisoria di un testo."
     }
    ],
-   "promptHelp": "Ordne die passenden Paare zu."
+   "promptHelp": "Ordne jedem Begriff die passende Definition zu. Die Definitionen unterscheiden Bedeutungen, die in den Texten der Lerneinheit vorkommen. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "matching",
    "prompt": "Abbina ciascun termine alla definizione appropriata. Le definizioni distinguono significati usati nei testi del percorso. (parte 2/2)",
+   "promptHelp": "Ordne jedem Begriff die passende Definition zu. Die Definitionen unterscheiden Bedeutungen, die in den Texten der Lerneinheit vorkommen. (Teil 2/2)",
    "pairs": [
     {
      "id": "p1",

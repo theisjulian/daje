@@ -95,7 +95,7 @@
    "prompt": "Applica lo stesso punto linguistico in contesti nuovi.\n1. Completa: La classe viaggia __ treno. (mezzo di trasporto)",
    "modelAnswer": "1. in",
    "lines": 4,
-   "promptHelp": "Antworte frei und vergleiche danach mit der möglichen Lösung."
+   "promptHelp": "Wende dieselbe sprachliche Erscheinung in neuen Zusammenhängen an."
   }
  ]
 }
