@@ -2,7 +2,7 @@
 ## Quinto anno · Lehrplan Jgst. 12 · Sprachliche Mittel: gemischte Grammatik, passato remoto produktiv, Wortschatz und Register. Eigene Übungen.
 
 @thema grammatica | Lehrplan · Sprachliche Mittel |  | Grammatica per comprendere e scrivere | 1
-#lehrplan Jgst. 12 · Konjunktiv und Zeitenfolge, Bedingungssätze, indirekte Rede, Passiv, Relativsätze, Präpositionen
+#lehrplan Jgst. 12/13 · gefestigtes Repertoire: Konjunktiv, Zeitenfolge, Bedingungssätze, indirekte Rede, Passiv, Relativsätze
 #regel
 Per capire e scrivere testi difficili devi usare con sicurezza queste strutture:
 | **congiuntivo** | _Penso che **sia** giusto._ · _Pensavo che **fosse** giusto._ · _Benché **piova**, esco._ |
@@ -60,12 +60,12 @@ Il giornalista [il cui] articolo ha vinto il premio lavora a Torino.
 La scrittrice [la cui] famiglia viene dalla Sicilia vive a Roma.
 Un’azienda [i cui] dipendenti lavorano da casa risparmia energia.
 È una città [le cui] strade sono sempre piene di turisti.
-Il progetto [del quale] ti ho parlato riguarda l’energia solare.
+Il progetto [del quale/di cui] ti ho parlato riguarda l’energia solare.
 I ragazzi [che] partecipano allo scambio partono domani.
 [Chi] vuole studiare all’estero deve informarsi presto.
-[Ciò che] mi preoccupa di più è il cambiamento climatico.
+[Ciò che/Quello che] mi preoccupa di più è il cambiamento climatico.
 Ho intervistato venti studenti, molti [dei quali] lavorano già.
-La professoressa [alla quale] ho scritto mi ha risposto subito.
+La professoressa [alla quale/a cui] ho scritto mi ha risposto subito.
 + quale, dove
 ! il cui / la cui / i cui / le cui: l’articolo concorda con il nome che segue (il cui articolo, le cui strade). Chi = la persona che; ciò che = la cosa che. || Bei il cui / la cui / i cui / le cui richtet sich der Artikel nach dem folgenden Nomen. Chi = wer, derjenige, der; ciò che = das, was.
 
@@ -126,7 +126,7 @@ Dopo [visitare=>aver visitato/avere visitato] il museo, siamo tornati in albergo
 ! benché + congiuntivo · rinunciare a, dipendere da · la cui bellezza (concorda con bellezza) · futuro nel passato = condizionale passato · passivo nei tempi composti solo con essere · periodo ipotetico misto · gerundio composto con essere per arrivare · dopo + infinito passato. || benché + Konjunktiv · rinunciare a, dipendere da · la cui richtet sich nach bellezza · Zukunft in der Vergangenheit = condizionale passato · Passiv in zusammengesetzten Zeiten nur mit essere · gemischter Bedingungssatz · gerundio composto mit essere bei arrivare · dopo + Infinitiv Perfekt.
 
 @thema remoto-prod | Lehrplan · Sprachliche Mittel |  | Passato remoto: uso produttivo | 2
-#lehrplan Jgst. 12 · passato remoto bilden und beim Erzählen verwenden (regelmäßige und häufige unregelmäßige Formen)
+#lehrplan Jgst. 12/13 (eA) · passato remoto produktiv; grundlegendes Niveau nur rezeptiv (Jgst. 11)
 #regel
 Il **passato remoto** si usa per raccontare fatti **lontani e conclusi**: fiabe, romanzi, storia, biografie.
 | | parl**are** | cred**ere** | part**ire** |
@@ -217,7 +217,7 @@ Galileo (dovere) [dovette/dové] passare gli ultimi anni nella sua casa vicino a
 ! Nelle biografie di personaggi storici si usa il passato remoto: nacque, visse, scrisse, morì. || In Biografien historischer Personen steht das passato remoto: nacque, visse, scrisse, morì.
 
 @thema lessico | Lehrplan · Sprachliche Mittel |  | Lessico tematico e registro | 3
-#lehrplan Jgst. 12 · Themenwortschatz, Register (formell/informell), Kollokationen, Konnektoren des Argumentierens, falsche Freunde
+#lehrplan Jgst. 12/13 · Themenwortschatz, Register (formell/informell), Kollokationen, Konnektoren des Argumentierens, falsche Freunde
 #regel
 **Registro:** scegli le parole secondo la situazione.
 | informale (amici, chat) | formale (mail, lettera, commento) |
@@ -327,3 +327,102 @@ Un buon giornalista deve tenere conto [a=>di] tutte le opinioni.
 Gentile signora Bianchi, [ti=>Le] scrivo per chiedere informazioni sul corso di lingua.
 Egregio dottor Verdi, [puoi=>può/potrebbe] mandarmi il modulo d’iscrizione?
 ! Falsi amici: caldo ≠ kalt, firma ≠ Firma, camera ≠ Kamera, regalo ≠ Regal. Collocazioni: prendere una decisione, raggiungere un obiettivo, tenere conto di. In una mail formale si usa il Lei. || Falsche Freunde: caldo ≠ kalt, firma ≠ Firma, camera ≠ Kamera, regalo ≠ Regal. Kollokationen: prendere una decisione, raggiungere un obiettivo, tenere conto di. In einer formellen Mail steht die Höflichkeitsform Lei.
+
+@thema modi-frase | Lehrplan · Sprachliche Mittel |  | Indicativo o congiuntivo? Relative, comparative e principali | 4
+#lehrplan Jgst. 12/13 · indicativo vs. congiuntivo nelle proposizioni relative, comparative e principali
+#regel
+**1. Frasi relative**
+- **indicativo**: la persona o la cosa **esiste ed è nota**: _Ho un’amica che **parla** quattro lingue._
+- **congiuntivo**: descriviamo una **caratteristica cercata o desiderata** (non sappiamo se esiste), dopo una **negazione** (_non c’è nessuno che …_), dopo il **superlativo** e dopo **il primo, l’ultimo, l’unico, il solo**:
+_Cerchiamo un volontario che **parli** tedesco._ · _Non c’è nessuno che **sappia** la risposta._ · _È il libro più bello che io **abbia** mai letto._
+Nel parlato dopo il superlativo e dopo _l’unico_ si sente anche l’indicativo; nello **scritto curato** si usa il congiuntivo.
+**2. Frasi comparative**
+- **più / meno … di quanto (non)** + **congiuntivo**: _L’esame è stato più facile **di quanto pensassi**._ (il _non_ è facoltativo e non nega niente)
+- **come / proprio come** + **indicativo**: _È andata proprio **come pensavo**._
+**3. Frasi principali** (di solito con l’indicativo). Il congiuntivo esprime:
+| un **desiderio** (spesso con _magari_) | _**Magari fosse** vero!_ · _**Avessi** più tempo!_ |
+| un **permesso** o un’**esortazione** (3ª persona) | _**Che entri** pure!_ · _Chi vuole parlare, **parli**!_ |
+| un **dubbio** (domanda con _che_) | _**Che sia** già partito?_ |
+#regel-de
+**Relativsätze:** Indikativ, wenn es die Person/Sache wirklich gibt und sie bekannt ist (_Ho un’amica che parla …_). Konjunktiv, wenn eine **gesuchte oder gewünschte Eigenschaft** beschrieben wird (_Cerchiamo un volontario che parli tedesco._), nach Verneinung (_Non c’è nessuno che sappia …_), nach dem **Superlativ** und nach _il primo / l’ultimo / l’unico / il solo_. Im gesprochenen Italienisch hört man dort auch den Indikativ – im sorgfältigen Schriftitalienisch steht der Konjunktiv.
+**Vergleichssätze:** _più / meno … di quanto (non)_ + Konjunktiv (_più facile di quanto pensassi_ – leichter, als ich dachte); _come_ + Indikativ (_come pensavo_ – wie ich dachte).
+**Hauptsätze mit Konjunktiv:** Wunsch (_Magari fosse vero!_ – Wenn es doch wahr wäre!), Erlaubnis/Aufforderung in der 3. Person (_Che entri pure!_ – Soll er/sie ruhig hereinkommen!), Zweifel (_Che sia già partito?_ – Ob er wohl schon weg ist?).
+#einstieg
+- Vergleicht: _Cerco una ragazza che parla cinese._ – _Cerco una ragazza che parli cinese._ Welche Person kennt der Sprecher schon?
+- Formuliere einen Wunsch für die Sommerferien mit _Magari …!_
+
+%übung leicht | Esiste o no?
+?auswahl | Scegli il modo giusto (scritto curato). || Wähle den richtigen Modus (sorgfältiges Schriftitalienisch).
+Mio cugino ha una ragazza che {studia*|studi} medicina a Padova.
+Per lo scambio la scuola cerca una famiglia che {abbia*|ha} una camera libera: chi si offre?
+In classe non c’è nessuno che {suoni*|suona} il violino.
+Questo è il film più emozionante che io {abbia*|ho} mai visto.
+Il ragazzo che {abita*|abiti} al terzo piano è di Bari.
+Mi servirebbe un programma che {traduca*|traduce} i testi senza errori: esiste?
+Finalmente abbiamo trovato un appartamento che {costa*|costi} poco.
+Sei l’unica persona che mi {capisca*|capisce} davvero.
+! Indicativo: la persona o la cosa esiste ed è nota (la ragazza del cugino, il ragazzo del terzo piano, l’appartamento trovato). Congiuntivo: caratteristica cercata, dopo «nessuno che», dopo il superlativo e dopo «l’unica». || Indikativ: Es gibt die Person/Sache, sie ist bekannt. Konjunktiv: gesuchte Eigenschaft, nach Verneinung, nach Superlativ und „l’unica“.
+
+%übung leicht | Che cosa vuol dire?
+?zuordnen | Abbina la frase al significato. || Verbinde den Satz mit seiner Bedeutung.
+Magari fosse già venerdì! = Vorrei tanto che fosse venerdì, ma non lo è.
+Che sia già arrivato? = Mi chiedo se è già arrivato.
+Che aspettino pure! = Possono aspettare, per me non è un problema.
+Avessi studiato di più! = Mi dispiace di non aver studiato di più.
+È già arrivato? = Domanda semplice: è qui o no?
+Chi ha fame, mangi pure! = Chi ha fame può mangiare, nessuno lo vieta.
+Potessi tornare indietro! = Mi piacerebbe tanto, ma non è possibile.
+Che abbia ragione lui? = Forse ha ragione lui: ci sto pensando.
++ Sono sicuro che è già arrivato.
+! Nelle frasi principali il congiuntivo esprime un desiderio (magari fosse, avessi studiato), un dubbio (che sia arrivato?) o un permesso / un’esortazione (che aspettino, mangi pure). La domanda semplice usa l’indicativo. || Im Hauptsatz drückt der Konjunktiv Wunsch, Zweifel oder Erlaubnis/Aufforderung aus; die einfache Frage steht im Indikativ.
+
+%übung mittel | Più di quanto pensassi
+?luecke | Completa con la forma giusta del verbo (scritto curato). || Ergänze die richtige Verbform (sorgfältiges Schriftitalienisch).
+Il viaggio è stato più lungo di quanto (pensare, noi) [pensassimo/avessimo pensato].
+L’esame era meno difficile di quanto (temere, io) [temessi/avessi temuto].
+Questo telefono costa più di quanto (valere) [valga].
+La situazione è più complessa di quanto (sembrare) [sembri/non sembri].
+È andata proprio come (immaginare, io) [immaginavo/avevo immaginato].
+Cerco un’app che mi (aiutare) [aiuti] a organizzare lo studio.
+È la persona più generosa che io (conoscere) [conosca/abbia mai conosciuto].
+Non conosco nessuno che (avere) [abbia] il coraggio di dirglielo.
+Ho letto un articolo che (spiegare) [spiega/spiegava/ha spiegato] bene il problema.
+Il concerto è stato meno affollato di quanto (prevedere, gli organizzatori) [prevedessero/avessero previsto].
+! di quanto + congiuntivo (con la concordanza dei tempi: è stato … pensassimo); come + indicativo. Relative: congiuntivo per una caratteristica cercata, dopo il superlativo e dopo «nessuno che»; indicativo per un fatto reale (l’articolo che ho letto). || di quanto + Konjunktiv (Zeitenfolge beachten); come + Indikativ. Relativsatz: Konjunktiv bei gesuchter Eigenschaft, nach Superlativ und Verneinung; Indikativ bei realem Bezug.
+
+%übung mittel | Desideri, dubbi, permessi
+?luecke | Completa le frasi principali con il congiuntivo. || Ergänze die Hauptsätze mit dem Konjunktiv.
+Magari (smettere) [smettesse] di piovere!
+(Avere, io) [Avessi] più tempo per leggere!
+Non risponde al telefono: che (dormire) [dorma] ancora?
+Se vogliono uscire, che (uscire) [escano] pure!
+Magari (esserci) [ci fosse] più verde in città!
+Il treno ha due ore di ritardo: che (esserci, passato) [ci sia stato] un incidente?
+Chi vuole intervenire, (intervenire) [intervenga]!
+(Sapere, io) [Sapessi] dove ho messo le chiavi!
+! Desiderio: magari / (verbo all’inizio) + congiuntivo imperfetto (smettesse, avessi, ci fosse, sapessi). Dubbio: che + congiuntivo presente o passato (dorma, ci sia stato). Permesso/esortazione: (che) + congiuntivo presente (escano, intervenga). || Wunsch: congiuntivo imperfetto; Zweifel: che + congiuntivo presente/passato; Erlaubnis/Aufforderung: congiuntivo presente.
+
+%übung schwer | Trova gli errori
+?fehler | Nello scritto curato queste frasi hanno nove errori di modo o di tempo. Correggili. || Im sorgfältigen Schriftitalienisch enthalten diese Sätze neun Modus- oder Tempusfehler. Korrigiere sie.
+Conosco un ristorante che [faccia=>fa] una pizza ottima.
+È il libro più interessante che io [ho=>abbia] letto quest’anno.
+Non c’è nessuno che [può=>possa] aiutarci.
+Il film è stato più divertente di quanto [credo=>credessi/avessi creduto].
+Magari [ho=>avessi] più tempo libero!
+Luca non risponde ai messaggi: che [ha=>abbia] perso il telefono?
+Abbiamo trovato una guida che [parli=>parla] tedesco.
+Cerco qualcuno che mi [presta=>presti] una bicicletta per domani.
+Il nuovo prof è severo come ci [avessero detto=>avevano detto].
+! Indicativo per ciò che esiste ed è noto (un ristorante, la guida trovata) e dopo «come». Congiuntivo dopo il superlativo, dopo «nessuno che», per una caratteristica cercata, dopo «di quanto», nei desideri e nei dubbi. || Indikativ bei Bekanntem/Realem und nach „come“; Konjunktiv nach Superlativ, Verneinung, bei gesuchter Eigenschaft, nach „di quanto“, in Wünschen und Zweifeln.
+
+%übung schwer | Riformula
+?ergaenzen | Riformula con la struttura indicata. || Formuliere mit der angegebenen Struktur um.
+Mi aspettavo una gita noiosa, invece è stata bellissima. → La gita è stata più bella di quanto … | mi aspettassi/mi fossi aspettato/mi fossi aspettata | La gita è stata più bella di quanto mi aspettassi.
+Con questa pioggia nessuno ha voglia di uscire. → Non c’è nessuno che … | abbia | Non c’è nessuno che abbia voglia di uscire con questa pioggia.
+Non ho mai mangiato una pizza così buona. → È la pizza più buona che io … | abbia mai mangiato/abbia mangiato | È la pizza più buona che io abbia mai mangiato.
+Vorrei tanto che i miei amici venissero con me. → Magari … | venissero | Magari i miei amici venissero con me!
+Forse Giulia ha dimenticato l’appuntamento? Me lo chiedo. → Che Giulia … | abbia dimenticato | Che Giulia abbia dimenticato l’appuntamento?
+Non mi importa se vanno via: possono andare. → Che … | vadano/se ne vadano | Che se ne vadano pure!
+Ci serve una persona; deve conoscere bene l’inglese. → Ci serve una persona che … | conosca | Ci serve una persona che conosca bene l’inglese.
+Credevo che la riunione durasse meno. → La riunione è durata più di quanto … | credessi/pensassi/avessi creduto/avessi pensato | La riunione è durata più di quanto credessi.
+! di quanto + congiuntivo imperfetto o trapassato dopo un tempo passato; nessuno che / il più … che / una persona che (cercata) + congiuntivo; magari + congiuntivo imperfetto; che + congiuntivo per il dubbio e il permesso. || di quanto + Konjunktiv (Vergangenheit: imperfetto/trapassato); nach Verneinung, Superlativ, gesuchter Eigenschaft Konjunktiv; magari + congiuntivo imperfetto; che + Konjunktiv für Zweifel und Erlaubnis.

@@ -77,7 +77,7 @@ ROWS = [
 ["{n} geübt","{n} fatte","{n} practised","{n} faits","{n} fatte"],
 ["{n} Abschnitte ausgewählt","{n} sezioni scelte","{n} sections selected","{n} sections choisies","{n} parti scelte"],
 ["{n} Abschnitt ausgewählt","{n} sezione scelta","{n} section selected","{n} section choisie","{n} parte scelta"],
-["Zusatzwörter (fakultativ) einbeziehen","Includi le parole facoltative","Include optional words","Inclure les mots facultatifs","Anche parole extra"],
+["Zusatzwörter (freiwillig) mitüben","Esercita anche le parole extra (facoltative)","Practise extra words too (optional)","Travailler aussi les mots en plus (facultatifs)","Anche parole extra"],
 ["Alles bis einschließlich","Tutto fino a","Everything up to","Tout jusqu’à","Tutto fino a"],
 ["Auswahl üben","Esercita la scelta","Practise selection","Travailler la sélection","Fai la scelta"],
 ["Drucken / Word","Stampa / Word","Print / Word","Imprimer / Word","Stampa / Word"],

@@ -128,7 +128,9 @@ function isWorkingLesson(x) {
 function workingLessonNotice(x) {
   return isWorkingLesson(x)
     ? '<div class="editor-banner"><b>Arbeitsfassung · Prüfung offen.</b> Aufgaben, Transkript, Zeitmarken und Nutzungsrechte sind noch nicht abschließend geprüft. ' +
-        (!x.transcript && !x.series ? 'Das vollständige Transkript fehlt noch. ' : '') +
+        (!x.transcript && !x.series && x.transcriptPublic !== false && !['youtube', 'film', 'link'].includes(x.media?.type)
+          ? 'Das vollständige Transkript fehlt noch. '
+          : '') +
         (editorState.items.some(i => edId(i) === x.id)
           ? `<button class="quiet" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>`
           : '') +
@@ -175,6 +177,11 @@ function transcriptForDisplay(text) {
     .replace(/\[(?:Wortlaut zu prüfen|Wortlaut unsicher|unverständlich)\]/g, '[…]')
     .trim();
 }
+/* Mitschrift, wie sie angezeigt oder gedruckt werden darf; '' wenn keine da ist oder die Rechte sie nicht erlauben
+   (fremde Videos: transcriptPublic fehlt oder false, siehe content-contract.js transcriptVisible). */
+function transcriptShown(x) {
+  return TheisContent.transcriptVisible(x) ? transcriptForDisplay(x.transcript) : '';
+}
 /* Titelbild einer Hörübung. Eigene Fotos zuerst; bei YouTube-Videos das Titelbild des Videos (beim
    Veröffentlichen in guter Auflösung mitgeliefert, sonst lokal oder direkt von YouTube); sonst ein gestaltetes
    Cover in der Farbe der Sprache. Lädt ein Bild nicht, springt das gestaltete Cover ein. */
@@ -196,8 +203,13 @@ function generatedCoverHTML(x) {
   const [main, ...rest] = String(x.title).split(' · ');
   return `<span class="hcover" style="--hc:${hue};--hc-l:${38 + (seed % 3) * 4}%;--hc-x:${55 + (seed % 4) * 12}%" aria-hidden="true"><span class="hc-kind">${esc(coverKind(x))}</span><span class="hc-title">${esc(main)}</span>${rest.length ? `<span class="hc-sub">${esc(rest.join(' · '))}</span>` : ''}</span>`;
 }
-/* Bildquelle des Video-Titelbilds; Ersatz-Adresse für den Fall, dass die große Fassung fehlt. */
+/* Bildquelle des Video-Titelbilds; Ersatz-Adresse für den Fall, dass die große Fassung fehlt.
+   Abgeschaltet (Urheberrecht/Datenschutz): Titelbilder fremder Videos werden weder als Kopie mitgeliefert
+   noch vorab von i.ytimg.com geladen; Videos zeigen das gestaltete Cover, YouTube erst beim Abspielen.
+   Zum Wiedereinschalten VIDEO_THUMBS auf true setzen (nur mit geklärten Bildrechten). */
+const VIDEO_THUMBS = false;
 function youtubeThumb(x) {
+  if (!VIDEO_THUMBS) return null;
   const id = x.media?.type === 'youtube' && /^[A-Za-z0-9_-]{11}$/.test(x.media.videoId || '') ? x.media.videoId : '';
   if (!id) return null;
   const built = (typeof YT_THUMBS === 'object' && YT_THUMBS[id]) || null;
@@ -407,7 +419,7 @@ function checkListening() {
         : correct === total
         ? 'Alles richtig. Bravo!'
         : `${correct} von ${total} richtig. Ergebnis gespeichert.`
-      : 'Speichern fehlgeschlagen. Sichere dein Profil.'
+      : 'Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.'
   );
 }
 function favoritePage() {
@@ -481,7 +493,7 @@ function showTheisAccount() {
     document.body.append(dialog);
   }
   dialog.innerHTML =
-    '<div class="dialog-head"><h2 id="theis-account-title">Dein theis-Konto</h2><button class="button secondary" data-close="theis-account-dialog">Schließen</button></div><div class="account-symbol">theis</div><h3>Ein Konto. Deine Lernwege.</h3><p>Geplant sind Lernstände, Merkliste und Notizen auf mehreren Geräten – später auch Online-Backups für weitere Theis-Apps.</p><div class="editor-banner">Noch nicht verbunden</div><p>Diese Vorschau hat keine Registrierung und überträgt keine Lernstände an Supabase. Nutze aktuell dein lokales Lernprofil und sichere es als Datei.</p><button class="button primary" data-extra="export">Lokales Lernprofil sichern</button>';
+    '<div class="dialog-head"><h2 id="theis-account-title">Dein theis-Konto</h2><button class="button secondary" data-close="theis-account-dialog">Schließen</button></div><div class="account-symbol">theis</div><h3>Ein Konto. Deine Lernwege.</h3><p>Geplant sind Lernstände, Merkliste und Notizen auf mehreren Geräten – später auch Online-Sicherungen für weitere theis-Apps.</p><div class="editor-banner">Noch nicht verbunden</div><p>Diese Vorschau hat keine Registrierung und überträgt keine Lernstände. Nutze aktuell dein lokales Lernprofil und sichere es als Datei.</p><button class="button primary" data-extra="export">Lokales Lernprofil sichern</button>';
   dialog.showModal();
 }
 function portalProgressSummary() {

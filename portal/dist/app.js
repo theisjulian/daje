@@ -18,7 +18,7 @@ const save = (key, value) => {
     return true;
   } catch {
     toast(
-      'Dein Browser erlaubt gerade keine dauerhafte Speicherung. Bitte exportiere deinen Lernstand.'
+      'Dein Browser erlaubt gerade keine dauerhafte Speicherung. Sichere deinen Lernstand bitte als Datei.'
     );
     return false;
   }
@@ -172,21 +172,21 @@ function nav(next) {
   markNav(next);
   $('breadcrumb').textContent =
     {
-      start: 'Dein Lernbereich',
+      start: 'Mein Lernbereich',
       hoeren: 'Hörverstehen',
       vokabeln: 'Wortschatz',
-      sammlung: 'Deine Merkliste',
-      verlauf: 'Dein Verlauf',
+      sammlung: 'Merkliste',
+      verlauf: 'Verlauf',
       redaktion: 'Eigene Übungen',
       lernen: 'Wortschatz trainieren',
       wortschatz: 'Dein Wortschatz',
-      fortschritt: 'Dein Fortschritt',
+      fortschritt: 'Mein Fortschritt',
       verben: 'Verben',
       grammatik: 'Grammatik',
       zahlen: 'Zahlen, Uhrzeit, Datum',
-      quellen: 'Quellen und Bildnachweise',
-      hilfe: 'Hilfe · Lerntipps'
-    }[next] || 'Dein Lernbereich';
+      quellen: 'Rechtliches und Quellen',
+      hilfe: 'Lerntipps'
+    }[next] || 'Mein Lernbereich';
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
   pageIn();
@@ -290,19 +290,93 @@ function collection(query = '') {
 function progress() {
   progressV2();
 }
+/* ---------- Rechtliches und Quellen (Route „quellen“, auch ohne Konto erreichbar) ----------
+   Datenschutz-Übersicht: nur, was der Code tatsächlich tut (Belege: konto.js, aufgabe.js, portal.js, sw.js, extras2.js).
+   Impressum und vollständige Datenschutzerklärung stehen bei theis auf theisapps.de. */
+const LEGAL = {
+  impressum: 'https://theisapps.de', // TODO Eigentümer: genaue Adresse des Impressums eintragen (z. B. …/impressum)
+  datenschutz: 'https://theisapps.de/datenschutz',
+  mail: 'hallo@theisapps.de'
+};
+const LEGAL_PRIVACY = [
+  ['Ohne Anmeldung', 'Alles bleibt auf deinem Gerät', 'Lernstand, Merkliste, Einstellungen und eigene Übungen speichert daje im Speicher deines Browsers. Davon wird nichts übertragen.'],
+  ['Mit Konto', 'Server in der EU', 'Das Konto läuft über Supabase (Rechenzentrum Frankfurt). Gespeichert werden E-Mail-Adresse, Passwort (verschlüsselt), Vor- und Nachname, Rolle und Sprache der E-Mails sowie eine Kopie deines Lernstands, damit er auf allen Geräten gleich ist. Bei Lehrkräften kommt der Antrag auf Freischaltung dazu (Name, E-Mail-Adresse, Schule).'],
+  ['Klassensitzungen', 'Nur die Lehrkraft sieht Ergebnisse', 'Wer einer Sitzung beitritt, gibt nur einen Namen ein, ein Konto ist nicht nötig. Übertragen werden Antworten und Ergebnisse der Aufgaben dieser Sitzung. Sehen kann sie nur die Lehrkraft. Sitzungen laufen nach 30 Tagen ab; die Lehrkraft kann sie jederzeit löschen.'],
+  ['Videos und Audio', 'Erst beim Abspielen', 'YouTube-Videos laden erst, wenn du auf Abspielen tippst, im erweiterten Datenschutzmodus (youtube-nocookie.com). Ab dann gelten die Regeln von YouTube. Aufnahmen und Links anderer Anbieter laden ebenfalls erst beim Abspielen oder Öffnen.'],
+  ['KI-Aufträge', 'daje sendet nichts an KI-Dienste', 'Du kopierst einen Auftrag und fügst ihn selbst bei einem Dienst deiner Wahl ein; dort gelten dessen Regeln. Gib dort keine persönlichen Daten ein. Beim Import eigener Hörübungen sucht daje bei Openverse ein frei lizenziertes Titelbild; übertragen wird nur der Suchbegriff.'],
+  ['Kein Tracking', 'Keine Werbung, keine Analyse', 'daje nutzt keine Analyse-, Werbe- oder Tracking-Dienste und setzt keine Cookies. Schriften liegen in der App. Damit daje auch ohne Netz läuft, speichert der Browser die Dateien der App (Service Worker), keine Daten anderer Anbieter.'],
+  ['Deine Rechte', 'Auskunft, Export, Löschen', 'Du kannst deinen Lernstand jederzeit als Datei sichern, im Konto löschen oder das ganze Konto löschen. Fragen zum Datenschutz: hallo@theisapps.de.']
+];
+const LEGAL_LIBS = [
+  ['jsPDF', '2.5.2', '© 2010–2021 James Hall, yWorks GmbH', 'PDF-Arbeitsblätter', 'MIT', 'vendor/LICENSE-jspdf.txt'],
+  ['html2canvas-pro', '2.4.5', '© 2024 yorickshan and html2canvas-pro contributors', 'PDF-Arbeitsblätter', 'MIT', 'vendor/LICENSE-html2canvas-pro.txt'],
+  ['supabase-js', '2.117.2', '© 2020 Supabase', 'Konto und Klassensitzungen', 'MIT', 'vendor/supabase-LICENSE'],
+  ['QR Code Generator', '', '© 2009 Kazuhiko Arase', 'QR-Codes für Klassenlinks', 'MIT', 'vendor/LICENSE-qrcode.txt'],
+  ['Inter', '', '© 2016 The Inter Project Authors', 'Schrift', 'OFL 1.1', 'assets/OFL-Inter.txt'],
+  ['Schibsted Grotesk', '', '© 2023 The Schibsted-Grotesk Project Authors', 'Schrift', 'OFL 1.1', 'assets/OFL-Schibsted.txt'],
+  ['Atkinson Hyperlegible', '', '© 2020 Braille Institute of America', 'Schrift', 'OFL 1.1', 'assets/fonts/OFL-atkinson-hyperlegible.txt'],
+  ['Lora', '', '© 2011 The Lora Project Authors', 'Schrift', 'OFL 1.1', 'assets/fonts/OFL-lora.txt']
+];
+const LEGAL_ICON = {
+  impressum: '<path d="M5 20.5V6.5L12 3l7 3.5v14"/><path d="M3.5 20.5h17"/><path d="M9 20.5v-5h6v5"/><path d="M9.5 10h5"/>',
+  datenschutz: '<path d="M12 3.2 19 6v5.6c0 4.4-3 7.8-7 9.2-4-1.4-7-4.8-7-9.2V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  lizenzen: '<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M15 3.5V7h3.5"/><path d="M9 12h6M9 15.5h6"/>'
+};
+const legalIcon = k => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LEGAL_ICON[k]}</svg>`;
+let legalJump = '';
+function legalOpen(target) {
+  legalJump = target || '';
+  if (view === 'quellen') return legalScroll();
+  nav('quellen');
+}
+function legalScroll() {
+  const id = legalJump;
+  legalJump = '';
+  const el = id && $(id);
+  if (!el) return;
+  setTimeout(() => {
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    el.querySelector('h2')?.focus({ preventScroll: true });
+  }, 30);
+}
 function sources() {
+  const ext = '<span class="legal-go" aria-hidden="true">↗</span>';
+  const card = (k, title, sub, attrs) => `<${attrs.startsWith('href') ? 'a' : 'button type="button"'} class="legal-card glass" ${attrs}><span class="legal-ico">${legalIcon(k)}</span><span class="legal-txt"><b>${title}</b><small>${sub}</small></span>${attrs.startsWith('href') ? ext : '<span class="legal-go" aria-hidden="true">›</span>'}</${attrs.startsWith('href') ? 'a' : 'button'}>`;
+  const signed = typeof ACC !== 'undefined' && ACC.user;
   $('main').innerHTML =
-    `<div class="page-title"><div class="eyebrow">TRANSPARENT DOKUMENTIERT</div><h1>Quellen und Bildnachweise.</h1><p>Hier findest du Bildquellen, Schriften und Hinweise zu den Inhalten.</p></div>${Object.entries(
-      PHOTOS
-    )
+    `<div class="page legal-page"><div class="page-title"><div class="eyebrow">RECHTLICHES</div><h1>Rechtliches und Quellen.</h1><p>Impressum, Datenschutz, Lizenzen und Bildnachweise auf einen Blick.</p></div>
+    <nav class="legal-cards" aria-label="Rechtliches">
+      ${card('impressum', 'Impressum', 'Anbieter · theisapps.de', `href="${LEGAL.impressum}" target="_blank" rel="noopener"`)}
+      ${card('datenschutz', 'Datenschutz', 'Was daje speichert', 'data-legal="recht-datenschutz"')}
+      ${card('lizenzen', 'Lizenzen', 'Open Source und Schriften', 'data-legal="recht-lizenzen"')}
+    </nav>
+    <section class="legal-sec glass" id="recht-datenschutz" aria-labelledby="recht-ds-h"><h2 id="recht-ds-h" tabindex="-1">Datenschutz kurz erklärt</h2>
+      <p class="legal-lead">Ohne Werbung, ohne Tracking. Hier das Wichtigste; verbindlich ist die vollständige Erklärung auf theisapps.de.</p>
+      <div class="legal-list">${LEGAL_PRIVACY.map(([t, s, b]) => `<details class="legal-det"><summary><span class="legal-sum"><b>${t}</b><small>${s}</small></span><span class="acc-chev" aria-hidden="true">›</span></summary><p>${b}</p></details>`).join('')}</div>
+      <div class="legal-actions"><a class="button secondary" href="${LEGAL.datenschutz}" target="_blank" rel="noopener">Vollständige Datenschutzerklärung</a>${signed ? '<button class="button secondary" type="button" data-acc-open>Konto und Daten verwalten</button>' : ''}<a class="quiet" href="mailto:${LEGAL.mail}">${LEGAL.mail}</a></div>
+    </section>
+    <section class="legal-sec glass" id="recht-lizenzen" aria-labelledby="recht-lz-h"><h2 id="recht-lz-h" tabindex="-1">Open Source und Schriften</h2>
+      <p class="legal-lead">daje nutzt diese freien Bausteine. Die Lizenztexte liegen der App bei.</p>
+      <ul class="legal-lic">${LEGAL_LIBS.map(([n, v, c, use, lic, file]) => `<li><span class="legal-lic-name"><b>${n}</b>${v ? `<small class="legal-ver">${v}</small>` : ''}<small>${c} · <span>${use}</span></small></span><a class="legal-badge" href="${file}" target="_blank" rel="noopener"><span class="sr-only">Lizenztext</span> ${lic}</a></li>`).join('')}</ul>
+      <p class="legal-note small muted">„QR Code“ ist eine eingetragene Marke der DENSO WAVE INCORPORATED.</p>
+    </section>
+    <h2 class="legal-h">Bildnachweise und Inhalte</h2>${Object.entries(PHOTOS)
       .map(
         ([id, x]) =>
           `<article class="source-item glass" id="source-${id}"><img src="${x.file}" alt="${x.alt}"><div><h3>${esc(x.title)}</h3><p>${esc(x.author)} · ${x.platform} · ${x.license}</p><p>${x.changes} Recherche und Abruf: 24. Oktober 2026.</p><div class="source-links"><a href="${x.source}" target="_blank" rel="noopener">Original und Urheber</a><a href="${x.licenseUrl}" target="_blank" rel="noopener">Lizenzbedingungen</a></div></div></article>`
       )
       .join(
         ''
-      )}<section class="source-text glass"><h3>Vorschaubilder der Hörübungen</h3><p>Die Titelbilder der Hörübungen sind für daje gestaltet: Schrift und Farbe, keine Fotos. Vorschaubilder werden nicht von YouTube geladen; eine Verbindung zum Anbieter entsteht erst beim Abspielen. Einige Videos zeigen im Player ein Standbild des Originalvideos. Originalquelle und Anbieter stehen bei jeder Hörübung unter Quelle und Hinweise.</p></section><section class="source-text glass"><h3>Wortschatz und Grammatik</h3><p>Die Wortlisten und Grammatikübungen sind nach Lernjahren gegliedert (Primo, Secondo, Terzo anno) und orientieren sich am Lehrplan für Italienisch als dritte Fremdsprache. Erklärungen, Beispielsätze und Übungen sind eigene Formulierungen für daje.</p></section><section class="source-text glass"><h3>Gestaltung und Schrift</h3><p>Eigene Farbwelt daje und weitere Farbwelten (darunter Glas). Schriften: Inter (Rasmus Andersson), Schibsted Grotesk (Bakken & Bæck), Atkinson Hyperlegible (Braille Institute) und Lora (Cyreal), alle unter der SIL Open Font License.</p><div class="source-links"><a href="https://github.com/google/fonts/tree/main/ofl/schibstedgrotesk" target="_blank" rel="noopener">Schibsted Grotesk und Lizenz</a><a href="https://rsms.me/inter/" target="_blank" rel="noopener">Inter und Lizenz</a><button class="quiet" data-nav="hilfe">Wissenschaftliche Quellen der Lerntipps</button></div></section>`;
+      )}<section class="source-text glass"><h3>Vorschaubilder der Hörübungen</h3><p>Die Titelbilder der Hörübungen sind für daje gestaltet: Schrift und Farbe, keine Fotos. Vorschaubilder werden nicht von YouTube geladen; eine Verbindung zum Anbieter entsteht erst beim Abspielen. Originalquelle und Anbieter stehen bei jeder Hörübung unter Quelle und Hinweise.</p></section><section class="source-text glass"><h3>Wortschatz und Grammatik</h3><p>Die Wortlisten und Grammatikübungen sind nach Lernjahren gegliedert (Primo, Secondo, Terzo anno) und orientieren sich am Lehrplan für Italienisch als dritte Fremdsprache. Erklärungen, Beispielsätze und Übungen sind eigene Formulierungen für daje.</p></section><section class="source-text glass"><h3>Gestaltung und Schrift</h3><p>Eigene Farbwelt daje und weitere Farbwelten (darunter Glas). Schriften: Inter (Rasmus Andersson), Schibsted Grotesk (Bakken & Bæck), Atkinson Hyperlegible (Braille Institute) und Lora (Cyreal), alle unter der SIL Open Font License.</p><div class="source-links"><button class="quiet" data-nav="hilfe">Wissenschaftliche Quellen der Lerntipps</button></div></section></div>`;
+  legalScroll();
 }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-legal]');
+  if (!b) return;
+  e.preventDefault();
+  b.closest('dialog')?.close();
+  legalOpen(b.dataset.legal);
+});
 function verbs() {
   const v = $('verb-select')?.value || 'essere';
   $('main').innerHTML =

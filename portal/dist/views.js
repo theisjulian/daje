@@ -439,7 +439,7 @@ function playerHTML(x) {
     ? `<div class="player-frame audio has-cover">${lessonCoverHTML(x)}</div>`
     : `<div class="player-frame audio">${waveHTML()}</div>`;
   if (x.media.type === 'speech') {
-    return `${art}<div class="player-controls"><button class="button primary large" data-portal="play-speech">Anhören</button><button class="button secondary large" data-portal="stop-speech">Stoppen</button><label class="speed-control">Tempo<select id="listen-speed"><option value="0.8">Langsamer · 0,8×</option><option value="1" selected>Normal · 1×</option></select></label></div><p class="player-note" id="audio-status" role="status">Eigener Übungstext mit synthetischer Stimme. Sie hängt von deinem Browser und Gerät ab.</p>`;
+    return `${art}<div class="player-controls"><button class="button primary large" data-portal="play-speech">Anhören</button><button class="button secondary large" data-portal="stop-speech">Stoppen</button><label class="speed-control">Tempo<select id="listen-speed"><option value="0.8">Langsamer · 0,8×</option><option value="1" selected>Normal · 1×</option></select></label></div><p class="player-note" id="audio-status" role="status">Eigener Übungstext, vorgelesen von einer Computerstimme. Wie sie klingt, hängt von Browser und Gerät ab.</p>`;
   }
   return `${art}<div class="player-controls"><button class="button primary large audio-play-button" data-portal="play-audio">Aufnahme abspielen</button><label class="speed-control">Tempo<select id="listen-speed"><option value="0.8">Langsamer · 0,8×</option><option value="1" selected>Normal · 1×</option></select></label></div><audio id="listening-audio" controls preload="none" src="${esc(x.localMedia || x.media.url)}"></audio><p class="player-note" id="audio-status" role="status">${x.localMedia ? 'Originalaufnahme · VOA Learning English' : 'Audio wird vom angegebenen Anbieter geladen.'}</p>`;
 }
@@ -940,7 +940,7 @@ function retryWrong() {
   s.checked = false;
   retryKeep = keep;
   focusIndex = x.questions.indexOf(first);
-  if (!persistPortal()) toast('Speichern fehlgeschlagen. Sichere dein Profil.');
+  if (!persistPortal()) toast('Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.');
   renderListening();
   const fs = $('q-' + first.id);
   if (fs) {
@@ -1009,14 +1009,19 @@ function toolsHTML(x, state, preview) {
   const words = hasWords
     ? `<section class="tool-card"><div class="eyebrow">Passend dazu</div><h3>Wörter zu dieser Übung</h3><p>Bereite dich mit Wortschatz vor oder wiederhole nach dem Hören.</p><button class="button secondary" data-portal="related-words">Wörter ansehen${x.vocabulary?.length ? ' · ' + x.vocabulary.length : ''}</button></section>`
     : '';
-  const transcript =
-    x.kind !== 'grammar' && (teacher || transcriptForDisplay(x.transcript))
-      ? `<details class="tool-card listen-transcript" ${state.transcriptOpened || (teacher && x.transcript) ? 'open' : ''}><summary>Transkript</summary>
+  // Mitschrift nur bei freien Rechten (TheisContent.transcriptVisible) – für Lernende, Druck und Lehrkräfte gleich.
+  const shown = x.kind !== 'grammar' ? transcriptShown(x) : '';
+  const transcript = shown
+    ? `<details class="tool-card listen-transcript" ${state.transcriptOpened || teacher ? 'open' : ''}><summary>Transkript</summary>
     ${label ? `<div class="origin-line"><span class="flag">${esc(label)}</span>${teacher && isWorkingLesson(x) ? '<span class="flag">Nicht am Audio geprüft</span>' : ''}</div>` : ''}
-    <p class="transcript-text" lang="${x.language}">${esc(transcriptForDisplay(x.transcript) || 'Für diese Übung ist noch kein Transkript hinterlegt.').replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, '<span class="ts">$1</span>')}</p></details>`
+    <p class="transcript-text" lang="${x.language}">${esc(shown).replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, '<span class="ts">$1</span>')}</p></details>`
+    : '';
+  const noTranscript =
+    x.kind !== 'grammar' && !shown && ['youtube', 'film', 'link'].includes(x.media?.type)
+      ? '<p class="muted no-transcript">Keine Mitschrift: Die Rechte am gesprochenen Text liegen beim Kanal. Alle Aufgaben lassen sich mit dem Video lösen.</p>'
       : '';
   return `${words}${transcript}
-  <details class="tool-card listen-sources"><summary>Quelle und Hinweise</summary>${sources}${teacher ? x.reviewNotes.map(t => `<p class="muted">${esc(t)}</p>`).join('') : ''}</details>`;
+  <details class="tool-card listen-sources"><summary>Quelle und Hinweise</summary>${sources}${noTranscript}${teacher ? x.reviewNotes.map(t => `<p class="muted">${esc(t)}</p>`).join('') : ''}</details>`;
 }
 
 function seriesSwitcher(x) {
@@ -1226,7 +1231,7 @@ function vocabularyLibrary() {
   const goal = activeProfile().goal || 10;
   const done = day?.ids.length || 0;
   const lead = teacher
-    ? `<section class="feature-card"><div><div class="eyebrow">Für den Unterricht</div><h2>Wortlisten zum Üben und Teilen</h2><p>Wähle eine Liste und teile den Link über die Schaltfläche Teilen oben. Lernende üben ohne Anmeldung.</p></div></section>`
+    ? `<section class="feature-card"><div><div class="eyebrow">Für den Unterricht</div><h2>Wortlisten zum Üben und Teilen</h2><p>Wähle eine Liste und teile den Link über „Teilen“ oben. Lernende üben ohne Anmeldung.</p></div></section>`
     : `<section class="feature-card"><div><div class="eyebrow">Heute</div><h2>${due ? plural(due, 'Wort wartet', 'Wörter warten') + ' auf ein Wiedersehen.' : 'Eine kleine Runde passt immer.'}</h2><p>${done} von ${goal} Wörtern heute geübt.</p><div class="lcard-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round((100 * done) / goal))}%"></i></div></div><button class="button primary large" data-extra="recommend">${due ? 'Jetzt wiederholen' : 'Runde starten'}</button></section>`;
   $('main').innerHTML = `<div class="page">
     <header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter, die bleiben.</h1><p>Wähle eine Liste. Danach entscheidest du, wie du übst: Karten, Schreiben, Zuordnen oder Erklärungen.</p></header>

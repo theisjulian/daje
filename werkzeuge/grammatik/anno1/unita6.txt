@@ -124,6 +124,7 @@ Le mie scarpe sono (rosa) [rosa].
 La mia giacca è (verde) [verde].
 
 @thema quello | 6 · Vestiti e cibo | Parte A | Quello: aggettivo e pronome | 2
+#lehrplan Jgst. 8 · Demonstrativpronomen quello; Demonstrativbegleiter quello laut Lehrplan erst Jgst. 9
 #regel
 **quello** (dort, jener) indica una cosa **lontana**. Davanti al nome cambia come l’articolo:
 | il → **quel** cappello | lo → **quello** zaino | l’ → **quell’**armadio / **quell’**amica | la → **quella** gonna |
@@ -568,11 +569,11 @@ Commessa: Sono dodici euro.
 ?fehler | Correggi gli errori. || Korrigiere die Fehler.
 Vorrei un chilo [delle=>di] mele.
 Un litro [del=>di] latte, per favore.
-Un litro [dell’=>d’/di] olio.
+Un bicchiere [dell’=>d’/di] acqua.
 Due etti [dello=>di] speck.
 Un pacco [della=>di] pasta.
 Una fetta [del=>di] formaggio.
-Una scatola [dei=>di] biscotti.
+Un sacchetto [delle=>di] caramelle.
 Mezzo chilo [dei=>di] pomodori.
 ! Dopo una quantità precisa: solo di (o d’), senza articolo. || Nach genauer Menge: nur di (oder d’), ohne Artikel.
 
@@ -594,7 +595,7 @@ Prima tagliamo i pomodori, poi mettiamo tutto sulle fette [di] pane.
 un chilo di pasta, mezzo chilo di pomodori, due etti di parmigiano, una bottiglia d’olio, un mazzo di basilico, una scatola di biscotti, due litri d’acqua
 Zeilen: 5
 ?ergaenzen | E adesso scrivi la quantità in lettere. || Und jetzt die Menge in Worten.
-(2 l / acqua) | due litri d’acqua/due litri di acqua | due litri d’acqua
+(1 l / aranciata) | un litro d’aranciata/un litro di aranciata | un litro d’aranciata
 (500 g / pasta) | mezzo chilo di pasta/cinque etti di pasta/cinquecento grammi di pasta/500 grammi di pasta | mezzo chilo di pasta
 (1 pacco / biscotti) | un pacco di biscotti | un pacco di biscotti
 (300 g / prosciutto) | tre etti di prosciutto/trecento grammi di prosciutto | tre etti di prosciutto

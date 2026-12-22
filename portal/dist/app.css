@@ -11773,6 +11773,83 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
   body.kb-open .ws-action { bottom: 0; }
 }
 
+/* ===== Rechtliches & Konto löschen ===== */
+/* Seite „Rechtliches und Quellen“: drei Karten, aufklappbare Datenschutz-Punkte, Lizenzliste */
+.legal-page { max-width: 880px; }
+.legal-page .page-title { margin-bottom: 0; }
+.legal-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.legal-card { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--hairline); color: var(--label); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.legal-card:hover { transform: translateY(-1px); box-shadow: 0 8px 22px -14px rgba(0, 0, 0, .35); }
+.legal-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.legal-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); }
+.legal-txt { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.legal-txt b { font-size: 15px; }
+.legal-txt small { font-size: 12.5px; color: var(--label-2); }
+.legal-go { flex: none; font-size: 18px; color: var(--label-2); }
+.legal-sec { padding: 22px 24px; border-radius: 20px; scroll-margin-top: 84px; }
+.legal-sec h2 { font-size: 20px; margin: 0 0 4px; outline: none; }
+.legal-lead { color: var(--label-2); font-size: 14px; margin: 0 0 14px; max-width: 640px; }
+.legal-list { border-radius: 16px; background: var(--fill); overflow: hidden; }
+.legal-det + .legal-det { border-top: 1px solid var(--hairline); }
+.legal-det > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 11px 16px; cursor: pointer; list-style: none; }
+.legal-det > summary::-webkit-details-marker { display: none; }
+.legal-det > summary:hover { background: var(--fill); }
+.legal-det > summary:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; border-radius: 12px; }
+.legal-sum { display: grid; gap: 1px; }
+.legal-sum b { font-size: 15px; }
+.legal-sum small { font-size: 12.5px; color: var(--label-2); }
+.legal-det[open] .acc-chev { transform: rotate(90deg); }
+.legal-det > p { margin: 0 16px 14px; font-size: 14px; line-height: 1.55; color: var(--label); max-width: 680px; }
+.legal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; }
+.legal-actions .quiet { font-size: 13px; }
+.legal-lic { list-style: none; margin: 0; padding: 0; border-radius: 16px; background: var(--fill); }
+.legal-lic li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; }
+.legal-lic li + li { border-top: 1px solid var(--hairline); }
+.legal-lic-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.legal-lic-name b { font-size: 14.5px; }
+.legal-lic-name small { font-size: 12.5px; color: var(--label-2); }
+.legal-lic-name small:last-child { flex-basis: 100%; }
+.legal-ver { font-variant-numeric: tabular-nums; }
+.legal-badge { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--blue); background: color-mix(in srgb, var(--blue) 11%, transparent); text-decoration: none; white-space: nowrap; }
+.legal-badge:hover { background: color-mix(in srgb, var(--blue) 18%, transparent); }
+.legal-note { margin: 10px 4px 0; }
+.legal-h { font-size: 20px; margin: 8px 0 -10px; }
+.legal-links, .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.legal-links a, .foot-links a { color: inherit; }
+@media (max-width: 720px) {
+  .legal-cards { grid-template-columns: 1fr; gap: 8px; }
+  .legal-card { min-height: 60px; padding: 10px 14px; }
+  .legal-sec { padding: 18px 16px; }
+  .legal-det > summary, .legal-lic li { padding-inline: 14px; }
+}
+/* Einstellungen → Rechtliches */
+.set-legal { padding: 2px 14px; }
+.set-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 0; border: 0; background: none; color: var(--label); font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; }
+.set-link + .set-link { border-top: 1px solid var(--hairline); }
+.set-link-go { color: var(--label-2); font-size: 17px; }
+.set-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+/* Konto-Dialog: Fußzeile mit Datenschutz-Knopf, Löschweg */
+.acc-foot .quiet { font-size: inherit; padding: 0; min-height: 0; text-decoration: underline; text-underline-offset: 2px; }
+.acc-del-group { margin-top: 12px; }
+.acc-del-mail { margin: 16px 4px 0; text-align: center; }
+.acc-del-head { display: flex; align-items: center; gap: 10px; }
+.acc-del-head h2 { flex: 1; margin: 0; }
+.acc-back { order: -1; font-size: 15px; font-weight: 600; color: var(--blue); }
+.acc-back span { font-size: 22px; line-height: 0; margin-right: 2px; }
+.acc-del-lead { margin: 4px 4px 6px; padding: 12px 14px; border-radius: 14px; font-weight: 600; color: var(--label); background: color-mix(in srgb, var(--red, #d93a4a) 10%, transparent); border: 1px solid color-mix(in srgb, var(--red, #d93a4a) 30%, transparent); }
+.acc-del-list { margin: 0 4px; padding-left: 20px; display: grid; gap: 4px; font-size: 14.5px; }
+.acc-del-list li::marker { color: var(--red, #d93a4a); }
+.acc-opt { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; cursor: pointer; min-height: 48px; box-sizing: border-box; }
+.acc-opt input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--blue); flex: none; }
+.acc-opt span { display: grid; gap: 1px; }
+.acc-opt small { font-size: 12.5px; color: var(--label-2); }
+.acc-del-field { display: grid; gap: 6px; margin: 16px 4px 0; }
+.acc-del-act { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.acc-del .button.danger { background: #c8303f; color: #fff; border-color: transparent; }
+.acc-del .button.danger:disabled { opacity: .45; cursor: not-allowed; }
+.acc-del .is-error { color: var(--red, #d93a4a); }
+@media (max-width: 480px) { .acc-del-act { flex-direction: column-reverse; } .acc-del-act .button { width: 100%; } }
+
 /* ===== Gestaltung: Runde 3 – Momente, Bewegung, Lehrkräfte, Druck ===== */
 /* Ein Bewegungssystem (kurz: 160–240 ms, eine Kurve, nie wartend), dezent feierliche Ergebnis-Momente
    (Ring zeigt den Anteil, Goldpunkt nur bei „alles richtig“), ruhigere Lehrkräfte-Ansichten und ein

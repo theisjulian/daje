@@ -253,7 +253,7 @@ Non ho capito {niente*|nessuno} della lezione.
 Non vado {più*|niente} a danza, ora faccio judo.
 
 @thema condizionale-vorrei | Extra 1 · In giro per l’Italia | Grammatica | Vorrei, potrei, dovrei: chiedere con gentilezza | 3
-#lehrplan Jgst. 8 · Höflichkeitsformen (vorrei, potrebbe …)
+#lehrplan Jgst. 8 · condizionale semplice: Formen und Gebrauch (höfliche Bitten: vorrei, potrei, dovrei)
 #regel
 Per chiedere **con gentilezza** usiamo il **condizionale**:
 | io | tu | Lei / lui / lei | noi | voi | loro |
@@ -496,7 +496,7 @@ La prof di inglese? {Salutala*|Saluta la} sempre!
 Il cellulare? Non {usarlo*|usalo} in classe!
 
 @thema domande | Extra 1 · In giro per l’Italia | Grammatica | Le domande: chi, che cosa, dove, quando … | 5
-#lehrplan Jgst. 7/8 · Fragewörter, Fragesätze
+#lehrplan Jgst. 8 · Fragesätze (Fragewörter, Satzstellung, Intonation)
 #regel
 | **chi?** | wer? | **dove?** | wo? wohin? |
 | **che cosa?** | was? | **quando?** | wann? |
@@ -610,7 +610,7 @@ Zeilen: 8
 {Perché*|Quando|Come} canti in italiano? – Perché è la mia lingua.
 
 @thema superlativo-issimo | Extra 1 · In giro per l’Italia | Grammatica | Bellissimo! – L’aggettivo con -issimo | 6
-#lehrplan Jgst. 8 · absoluter Superlativ (-issimo), Steigerung mit molto
+#lehrplan Jgst. 8 · Wortbildung mit -issimo; Modifizierung von Adjektiven durch molto und Doppelung
 #regel
 Per dire **molto** + aggettivo usiamo **-issimo**:
 | bello → **bellissimo** | molto bello |
@@ -723,7 +723,7 @@ Le strade sono {strettissime*|strettissimi}.
 Il ponte è {lunghissimo*|lungissimo}.
 
 @thema passato-riflessivo | Extra 1 · In giro per l’Italia | Grammatica | Mi sono alzato: il passato prossimo dei verbi riflessivi | 7
-#lehrplan Jgst. 8 · passato prossimo (reflexive Verben, piacere)
+#lehrplan Jgst. 8 · passato prossimo: reflexive Verben; piacere (Hilfsverb anders als im Deutschen)
 #regel
 I verbi riflessivi formano il passato prossimo con **essere**. Il participio **concorda** con il soggetto:
 | io | **mi sono** alzato/-a |

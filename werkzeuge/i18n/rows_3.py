@@ -76,7 +76,7 @@ ROWS = [
 ["Grammatik · Neu würfeln","Grammatica · Nuovo giro","Grammar · Roll again","Grammaire · Nouveau tirage","Grammatica · Nuovo giro"],
 ["Für diese Auswahl gibt es noch zu wenige Wörter. Wähle eine spätere Lektion.","Per questa scelta ci sono ancora poche parole. Scegli una lezione più avanti.","There are not enough words for this selection yet. Choose a later lesson.","Il n’y a pas encore assez de mots pour cette sélection. Choisis une leçon plus loin.","Poche parole: scegli una lezione dopo."],
 ["Kommen öfter dran, bis sie sitzen:","Tornano più spesso finché le sai:","Come up more often until you know them:","Reviennent plus souvent jusqu’à ce que tu les saches :","Tornano più spesso:"],
-["Automatisch zusammengestellte Übung aus dem Wortschatz (daje).","Esercizio creato automaticamente dal lessico (daje).","Exercise put together automatically from the vocabulary (daje).","Exercice créé automatiquement à partir du vocabulaire (daje).","Esercizio automatico (daje)."],
+["Übung aus dem Wortschatz von daje, jede Runde neu gemischt.","Esercizio dal lessico di daje, mescolato di nuovo a ogni giro.","Exercise from the daje vocabulary, shuffled anew each round.","Exercice tiré du vocabulaire de daje, mélangé à chaque tour.","Esercizio dal lessico di daje, sempre nuovo."],
 ["Noch übrig","Rimasti","Left","Restants","Rimasti"],
 ["Deine Reihenfolge","Il tuo ordine","Your order","Ton ordre","Il tuo ordine"],
 ["Karten","Carte","Cards","Cartes","Carte"],

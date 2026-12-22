@@ -18,14 +18,8 @@
    "rights": "own"
   },
   {
-   "kind": "own",
-   "rights": "own",
-   "citation": "Accademia della Crusca: Parole nuove. 23.04.2012; Seite erläutert auch die seit November 2018 verwendete Struktur. Abruf 29.10.2026. Eigene Formulierung auf Faktenbasis; erfundener Rahmen gekennzeichnet.",
-   "url": "https://accademiadellacrusca.it/it/contenuti/titolo/7092"
-  },
-  {
    "kind": "external",
-   "citation": "Sachinformationen: Accademia della Crusca – Parole nuove (abgerufen 2026-10-29). Eigene Formulierung; Rahmenhandlung frei erfunden.",
+   "citation": "Sachangaben nach: Accademia della Crusca: Parole nuove (Einführung zur Rubrik, 23.04.2012). accademiadellacrusca.it, abgerufen am 22.12.2026. Eigener Text, Rahmenhandlung frei erfunden.",
    "url": "https://accademiadellacrusca.it/it/contenuti/titolo/7092",
    "rights": "cleared"
   }
@@ -44,7 +38,7 @@
    "unit": "Extra · Approfondire",
    "section": "Laboratorio"
   },
-  "curriculum": "It10 Methodische Kompetenzen"
+  "curriculum": "It10 1.2 Wortschatz und Grammatik (Wortschatz im Kontext, Indikativ/Konjunktiv)"
  },
  "grammar": {
   "topic": "daje3-ripasso-strutture",

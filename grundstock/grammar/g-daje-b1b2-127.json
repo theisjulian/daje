@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Indica modo e tempo delle forme verbali nel loro contesto.\n1. «uscì» — uscire\n2. «aveva aspettato» — aspettare\n3. «arrivò» — arrivare\n4. «pensava» — pensare\n5. «fosse» — essere\n6. «sarebbe stata pubblicata» — pubblicare\n7. «dissero» — dire\n8. «si produce» — produrre\n9. «avessero ricevuto» — ricevere\n10. «avrebbe raccontato» — raccontare",
+   "prompt": "Indica modo e tempo delle forme verbali nel loro contesto.\n1. «uscì» — uscire\n2. «aveva aspettato» — aspettare\n3. «arrivò» — arrivare\n4. «pensava» — pensare\n5. «fosse» — essere\n6. «sarebbe stata pubblicata» — pubblicare\n7. «dissero» — dire\n8. «si produce» — produrre\n9. «avessero (poi) ricevuto» — ricevere\n10. «avrebbe raccontato» — raccontare",
    "modelAnswer": "1. indicativo passato remoto\n2. indicativo trapassato prossimo\n3. indicativo passato remoto\n4. indicativo imperfetto\n5. congiuntivo imperfetto\n6. condizionale passato (forma passiva)\n7. indicativo passato remoto\n8. indicativo presente (si passivante)\n9. congiuntivo trapassato\n10. condizionale passato",
    "lines": 11,
    "promptHelp": "Bestimme Modus und Zeitform der Verbformen in ihrem Zusammenhang."

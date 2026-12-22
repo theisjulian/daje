@@ -18,14 +18,8 @@
    "rights": "own"
   },
   {
-   "kind": "own",
-   "rights": "own",
-   "citation": "UNESCO World Heritage Centre: Venice and its Lagoon. Welterbe-Einschreibung 1987; aktuelle Objektdarstellung am Abrufdatum. Abruf 29.10.2026. Eigene Formulierung auf Faktenbasis; erfundener Rahmen gekennzeichnet.",
-   "url": "https://whc.unesco.org/en/list/394/"
-  },
-  {
    "kind": "external",
-   "citation": "Sachinformationen: UNESCO World Heritage Centre – Venice and its Lagoon (abgerufen 2026-10-29). Eigene Formulierung; Rahmenhandlung frei erfunden.",
+   "citation": "Sachangaben nach: UNESCO World Heritage Centre: Venice and its Lagoon (Welterbe seit 1987). whc.unesco.org, abgerufen am 22.12.2026. Eigener Text, Rahmenhandlung frei erfunden.",
    "url": "https://whc.unesco.org/en/list/394/",
    "rights": "cleared"
   }
@@ -73,7 +67,7 @@
     {
      "id": "g2",
      "options": [
-      "animali",
+      "viaggi",
       "insediamenti",
       "monumenti"
      ],
@@ -93,7 +87,7 @@
      "options": [
       "comprino",
       "dimentichino",
-      "nascondano"
+      "vendano"
      ],
      "answer": "comprino"
     },
@@ -101,17 +95,17 @@
      "id": "g5",
      "options": [
       "abitanti",
-      "monumenti",
-      "canali"
+      "turisti",
+      "visitatori"
      ],
      "answer": "abitanti"
     },
     {
      "id": "g6",
      "options": [
-      "pioggia",
+      "mercato",
       "scuola",
-      "pizza"
+      "porto"
      ],
      "answer": "scuola"
     },
@@ -127,8 +121,8 @@
     {
      "id": "g8",
      "options": [
-      "dormono",
-      "cucinano",
+      "dimenticano",
+      "pubblicano",
       "cercano"
      ],
      "answer": "cercano"
@@ -137,25 +131,25 @@
      "id": "g9",
      "options": [
       "culturale",
-      "giovane",
-      "veloce"
+      "colta",
+      "coltivata"
      ],
      "answer": "culturale"
     },
     {
      "id": "g10",
      "options": [
-      "spente",
+      "incontrando",
       "incontrate",
-      "dimenticate"
+      "incontrare"
      ],
      "answer": "incontrate"
     },
     {
      "id": "g12",
      "options": [
-      "dimenticherà",
-      "venderà",
+      "aggiornasse",
+      "aggiornata",
       "aggiornerà"
      ],
      "answer": "aggiornerà"
@@ -164,25 +158,25 @@
      "id": "g13",
      "options": [
       "scelto",
-      "dormito",
-      "piovuto"
+      "sceso",
+      "scelta"
      ],
      "answer": "scelto"
     },
     {
      "id": "g15",
      "options": [
-      "stanca",
+      "controllato",
       "controllata",
-      "arrabbiata"
+      "controllando"
      ],
      "answer": "controllata"
     },
     {
      "id": "g16",
      "options": [
-      "automobile",
-      "isola",
+      "impressionante",
+      "impressa",
       "impressione"
      ],
      "answer": "impressione"
@@ -190,9 +184,9 @@
     {
      "id": "g17",
      "options": [
-      "canteranno",
+      "proverebbero",
       "proveranno",
-      "dormiranno"
+      "provino"
      ],
      "answer": "proveranno"
     },

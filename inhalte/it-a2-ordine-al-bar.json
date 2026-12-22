@@ -16,7 +16,7 @@
     "type": "youtube",
     "videoId": "wPkbySTrndI"
   },
-  "transcript": "[00:00] Buongiorno. Buongiorno. Un caffè per favore.\n[00:10] Ecco il caffè. Non bevo il caffè qui, prendo il caffè e vado via.\n[00:16] Ah, ho capito, vuole un caffè da portare via?\n[00:20] Sì, un caffè da portare via, per favore.\n[00:35] Prego.\n[00:38] Per favore, vorrei anche una...\n[00:43] una...\n[00:51] Ha una bustina di zucchero? Sì, una bustina di zucchero.",
+  "transcriptPublic": false,
   "sources": [
     {
       "kind": "external",

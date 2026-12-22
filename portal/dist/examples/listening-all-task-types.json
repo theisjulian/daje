@@ -10,7 +10,10 @@
   "topics": ["città", "gelato"],
   "cover": "torino",
   "coverImage": "assets/covers/it-demo-aufgabentypen.jpg",
-  "sources": [{ "kind": "own", "citation": "Eigener Übungstext zur Demonstration.", "rights": "own" }],
+  "sources": [
+    { "kind": "own", "citation": "Eigener Übungstext zur Demonstration.", "rights": "own" },
+    { "kind": "external", "citation": "Titelbild: Alexander Schimmeck, Piazza Castello, Torino. Unsplash, Unsplash License; skaliert und beschnitten.", "url": "https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-tall-buildings-HuLnGguFGmI", "rights": "cleared" }
+  ],
   "reviewNotes": ["Demopaket: coverImage verweist auf eine Datei, die erst in assets/covers/ liegen muss."],
   "estimatedMinutes": 6,
   "media": { "type": "speech", "text": "Ciao, sono Sofia e abito a Torino. Oggi incontro il mio amico Luca in Piazza Castello alle quattro. Prima andiamo in gelateria: io prendo un gelato al limone e Luca un gelato al cioccolato. Poi andiamo al parco a piedi. Torno a casa alle sei." },

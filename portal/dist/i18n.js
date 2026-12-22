@@ -693,7 +693,7 @@ const UI_ROWS = [
     'Sources et crédits',
     'Fonti e immagini'
   ],
-  ['Zu Theis Apps', 'Vai a Theis Apps', 'Go to Theis Apps', 'Vers Theis Apps', 'Theis Apps'],
+  ['Zu theis Apps', 'Vai a theis Apps', 'Go to theis Apps', 'Vers theis Apps', 'theis Apps'],
   ['Private Vorschau', 'Anteprima privata', 'Private preview', 'Aperçu privé', 'Anteprima privata'],
   [
     'Das Wort stimmt. Welcher Artikel gehört dazu?',

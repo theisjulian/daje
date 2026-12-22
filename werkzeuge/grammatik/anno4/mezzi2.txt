@@ -2,7 +2,7 @@
 ## Quarto anno · Lehrplan Jgst. 11 · Sprachliche Mittel (Teil 2): implizite Sätze, Hervorhebung, Relativsätze, passato remoto. Eigene Übungen.
 
 @thema implicite | Lehrplan · Sprachliche Mittel |  | Gerundio e participi | 1
-#lehrplan Jgst. 11 · Gerundium und Partizipien als verkürzte Nebensätze (frasi implicite)
+#lehrplan Jgst. 11 · Gerund und Partizipien zur Nebensatzverkürzung (rezeptiv: zusammengesetzte Zeiten, enklitische Pronomen)
 #regel
 Il **gerundio** e il **participio passato** possono sostituire una frase secondaria. Il soggetto è di solito **lo stesso** della frase principale.
 | **gerundio semplice** | parlando, leggendo, partendo | azione nello stesso momento |

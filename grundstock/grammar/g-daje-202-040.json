@@ -46,8 +46,8 @@
     {
       "id": "q1",
       "type": "gap_fill",
-      "prompt": "Completa il testo con la forma giusta degli aggettivi tra parentesi (colori e nazionalità). Attenzione: alcuni colori non cambiano.",
-      "promptHelp": "Ergänze den Text mit der richtigen Form der Adjektive in Klammern (Farben und Nationalitäten). Achtung: Manche Farben bleiben unverändert.",
+      "prompt": "Completa il testo con la forma giusta degli aggettivi tra parentesi. Attenzione: alcuni colori non cambiano.",
+      "promptHelp": "Ergänze den Text mit der richtigen Form der Adjektive in Klammern. Achtung: Manche Farben bleiben unverändert.",
       "text": "Nel laboratorio di teatro prepariamo i costumi per una storia sul mare. La protagonista indossa una giacca [[g1]] (blu) e una gonna verde. I due pescatori hanno pantaloni [[g2]] (grigio) e maglie bianche. Le barche sono piccole, costruite con scatole leggere. Per le onde usiamo stoffe azzurre; per il sole un disco giallo. Una studentessa disegna pesci rossi e stelle arancioni. Gli sfondi sono semplici, ma molto colorati. Le scarpe [[g3]] (nero) degli attori non si vedono dietro alle onde. Sulla scena arriva anche una turista [[g4]] (francese) con una valigia [[g5]] (rosso). Incontra un fotografo [[g6]] (spagnolo), due musicisti [[g7]] (italiano) e alcune viaggiatrici [[g8]] (tedesco). Non tutti parlano la stessa lingua, ma la musica li aiuta a capirsi. I personaggi indossano cappelli [[g9]] (diverso): quello della turista è [[g10]] (bianco), quello del fotografo è [[g11]] (marrone). Alla fine della storia, le luci diventano [[g12]] (viola) e tutti cantano insieme. I costumi non sono costosi: vengono dal mercatino della scuola. Gli studenti trasformano vestiti [[g13]] (usato) in oggetti [[g14]] (nuovo) e [[g15]] (originale).",
       "gaps": [
         {

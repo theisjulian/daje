@@ -1,0 +1,107 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-modi-frase-l2",
+ "title": "Che cosa vuol dire?",
+ "language": "it",
+ "level": "B2",
+ "description": "Indicativo o congiuntivo? Relative, comparative e principali · Che cosa vuol dire? · livello facile.",
+ "topics": [
+  "Indicativo o congiuntivo? Relative, comparative e principali",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quinto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 7,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 · indicativo vs. congiuntivo nelle proposizioni relative, comparative e principali"
+ },
+ "grammar": {
+  "topic": "it12-modi-frase",
+  "topicTitle": "Indicativo o congiuntivo? Relative, comparative e principali",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 42,
+  "rule": "**1. Frasi relative**\n- **indicativo**: la persona o la cosa **esiste ed è nota**: _Ho un’amica che **parla** quattro lingue._\n- **congiuntivo**: descriviamo una **caratteristica cercata o desiderata** (non sappiamo se esiste), dopo una **negazione** (_non c’è nessuno che …_), dopo il **superlativo** e dopo **il primo, l’ultimo, l’unico, il solo**:\n_Cerchiamo un volontario che **parli** tedesco._ · _Non c’è nessuno che **sappia** la risposta._ · _È il libro più bello che io **abbia** mai letto._\nNel parlato dopo il superlativo e dopo _l’unico_ si sente anche l’indicativo; nello **scritto curato** si usa il congiuntivo.\n**2. Frasi comparative**\n- **più / meno … di quanto (non)** + **congiuntivo**: _L’esame è stato più facile **di quanto pensassi**._ (il _non_ è facoltativo e non nega niente)\n- **come / proprio come** + **indicativo**: _È andata proprio **come pensavo**._\n**3. Frasi principali** (di solito con l’indicativo). Il congiuntivo esprime:\n| un **desiderio** (spesso con _magari_) | _**Magari fosse** vero!_ · _**Avessi** più tempo!_ |\n| un **permesso** o un’**esortazione** (3ª persona) | _**Che entri** pure!_ · _Chi vuole parlare, **parli**!_ |\n| un **dubbio** (domanda con _che_) | _**Che sia** già partito?_ |",
+  "ruleHelp": "**Relativsätze:** Indikativ, wenn es die Person/Sache wirklich gibt und sie bekannt ist (_Ho un’amica che parla …_). Konjunktiv, wenn eine **gesuchte oder gewünschte Eigenschaft** beschrieben wird (_Cerchiamo un volontario che parli tedesco._), nach Verneinung (_Non c’è nessuno che sappia …_), nach dem **Superlativ** und nach _il primo / l’ultimo / l’unico / il solo_. Im gesprochenen Italienisch hört man dort auch den Indikativ – im sorgfältigen Schriftitalienisch steht der Konjunktiv.\n**Vergleichssätze:** _più / meno … di quanto (non)_ + Konjunktiv (_più facile di quanto pensassi_ – leichter, als ich dachte); _come_ + Indikativ (_come pensavo_ – wie ich dachte).\n**Hauptsätze mit Konjunktiv:** Wunsch (_Magari fosse vero!_ – Wenn es doch wahr wäre!), Erlaubnis/Aufforderung in der 3. Person (_Che entri pure!_ – Soll er/sie ruhig hereinkommen!), Zweifel (_Che sia già partito?_ – Ob er wohl schon weg ist?)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Abbina la frase al significato.",
+   "promptHelp": "Verbinde den Satz mit seiner Bedeutung.",
+   "explanation": "Nelle frasi principali il congiuntivo esprime un desiderio (magari fosse, avessi studiato), un dubbio (che sia arrivato?) o un permesso / un’esortazione (che aspettino, mangi pure). La domanda semplice usa l’indicativo.",
+   "explanationHelp": "Im Hauptsatz drückt der Konjunktiv Wunsch, Zweifel oder Erlaubnis/Aufforderung aus; die einfache Frage steht im Indikativ.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "Magari fosse già venerdì!",
+     "right": "Vorrei tanto che fosse venerdì, ma non lo è."
+    },
+    {
+     "id": "p2",
+     "left": "Che sia già arrivato?",
+     "right": "Mi chiedo se è già arrivato."
+    },
+    {
+     "id": "p3",
+     "left": "Che aspettino pure!",
+     "right": "Possono aspettare, per me non è un problema."
+    },
+    {
+     "id": "p4",
+     "left": "Avessi studiato di più!",
+     "right": "Mi dispiace di non aver studiato di più."
+    },
+    {
+     "id": "p5",
+     "left": "È già arrivato?",
+     "right": "Domanda semplice: è qui o no?"
+    },
+    {
+     "id": "p6",
+     "left": "Chi ha fame, mangi pure!",
+     "right": "Chi ha fame può mangiare, nessuno lo vieta."
+    },
+    {
+     "id": "p7",
+     "left": "Potessi tornare indietro!",
+     "right": "Mi piacerebbe tanto, ma non è possibile."
+    },
+    {
+     "id": "p8",
+     "left": "Che abbia ragione lui?",
+     "right": "Forse ha ragione lui: ci sto pensando."
+    }
+   ],
+   "distractors": [
+    "Sono sicuro che è già arrivato."
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Vergleicht: _Cerco una ragazza che parla cinese._ – _Cerco una ragazza che parli cinese._ Welche Person kennt der Sprecher schon?",
+   "Formuliere einen Wunsch für die Sommerferien mit _Magari …!_"
+  ]
+ }
+}

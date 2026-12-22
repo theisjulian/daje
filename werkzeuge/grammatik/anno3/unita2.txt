@@ -270,7 +270,7 @@ Se potessi vivere un anno all’estero, andrei in Italia. Se abitassi a Bologna,
 Zeilen: 6
 
 @thema trapassato | 2 · Vivere all’estero | Parte B | Il trapassato prossimo | 3
-#lehrplan Jgst. 10 · trapassato prossimo (Vorvergangenheit)
+#lehrplan Jgst. 10 · trapassato prossimo (Indikativ)
 #regel
 Il **trapassato prossimo** = **imperfetto** di _avere_ o _essere_ + **participio passato**.
 | avere | **avevo, avevi, aveva, avevamo, avevate, avevano** + visto |

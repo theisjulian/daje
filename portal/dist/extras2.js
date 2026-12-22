@@ -45,7 +45,7 @@ const LISTEN_TIPS = [
       'Drei Wörter notieren, die vorkommen könnten',
       'Beim Hören abhaken, was stimmt'
     ],
-    teach: 'Lassen Sie die Klasse vor dem ersten Hören Erwartungen sammeln und danach abgleichen.',
+    teach: 'Lass die Klasse vor dem ersten Hören Erwartungen sammeln und danach abgleichen.',
     visual: '<div class="tv-chips"><span>il mercato</span><span>comprare</span><span>la frutta</span></div>',
     level: 'good',
     sources: ['hoerzyklus'],
@@ -62,7 +62,7 @@ const LISTEN_TIPS = [
       'Zweites Hören: Zahlen, Namen, Gründe',
       'Drittes Hören: Antworten prüfen'
     ],
-    teach: 'Teilen Sie die Aufgaben in Globalverstehen und Detailverstehen und lassen Sie sie getrennt bearbeiten.',
+    teach: 'Teile die Aufgaben in Global- und Detailverstehen und lass sie getrennt bearbeiten.',
     visual: '<div class="tv-steps"><b>1×</b><i></i><b>2×</b><i></i><b>3×</b></div>',
     level: 'good',
     sources: ['hoerzyklus'],
@@ -106,8 +106,8 @@ const WORD_TIPS = [
     num: '01',
     title: 'Erst denken. Dann aufdecken.',
     lead: 'Selbst erinnern lehrt mehr als Wiedererkennen.',
-    steps: ['Karte ansehen, Antwort im Kopf formulieren', 'Erst dann umdrehen', 'Ehrlich wählen: gewusst oder nochmal'],
-    teach: 'Karten bewusst mit Antwort-vor-Aufdecken einführen.',
+    steps: ['Karte ansehen, Antwort im Kopf formulieren', 'Erst dann umdrehen', 'Ehrlich wählen: gewusst oder noch einmal'],
+    teach: 'Bei Karten erst die Antwort sagen lassen, dann aufdecken.',
     visual: 'recall',
     level: 'strong',
     sources: ['dunlosky', 'retrieval'],
@@ -204,7 +204,7 @@ function helpV2() {
   $('main').innerHTML = `<div class="page-title"><div class="eyebrow">LERNTIPPS · AUS DER FORSCHUNG</div><h1>${portalAudience === 'teach' ? 'Was im Unterricht wirkt.' : 'Besser lernen in kleinen Schritten.'}</h1><p>Kurz und praktisch. Zu jedem Tipp gibt es die Studie und ihre Grenzen.</p></div>
   <div class="tseg" role="group" aria-label="Bereich wählen"><button data-tip-view="hoeren" aria-pressed="${tipView === 'hoeren'}">Hören</button><button data-tip-view="wortschatz" aria-pressed="${tipView === 'wortschatz'}">Wortschatz</button></div>
   <section class="troutine" aria-label="Kurzroutine"><b>3-Minuten-Routine</b><ol>${(tipView === 'hoeren'
-    ? ['Vorhersagen', 'Hören und antworten', 'Prüfen und nochmal hören']
+    ? ['Vorhersagen', 'Hören und antworten', 'Prüfen und noch einmal hören']
     : ['Selbst erinnern', 'Aufdecken und prüfen', 'Morgen wiederholen']
   )
     .map((s, i) => `<li><i>${i + 1}</i>${s}</li>`)

@@ -94,6 +94,37 @@ origin.transcriptOrigin = 'gemini';
 assert.equal(validatePackage(origin).ok, false);
 console.log('Optional transcriptOrigin is validated and kept.');
 {
+  // Mitschriften fremder Videos: Feld transcriptPublic, Standard aus bei youtube/film/link.
+  const { transcriptVisible } = require('../' + dir + '/content-contract.js');
+  const p = structuredClone(withWords);
+  p.transcript = 'Ciao, come stai?';
+  p.transcriptPublic = 'ja';
+  assert.equal(validatePackage(p).ok, false);
+  p.transcriptPublic = false;
+  assert.equal(validatePackage(p).value.transcriptPublic, false);
+  const yt = { transcript: 'Testo', media: { type: 'youtube', videoId: 'abcdefghijk' } };
+  assert.equal(transcriptVisible(yt), false);
+  assert.equal(transcriptVisible({ ...yt, transcriptPublic: true }), true);
+  assert.equal(transcriptVisible({ ...yt, media: { type: 'film' } }), false);
+  assert.equal(transcriptVisible({ transcript: 'Testo', media: { type: 'audio' } }), true);
+  assert.equal(transcriptVisible({ transcript: 'Testo', media: { type: 'audio' }, transcriptPublic: false }), false);
+  assert.equal(transcriptVisible({ transcript: '', media: { type: 'speech' } }), false);
+  // Ausgelieferte Pakete: kein fremdes Video mit Mitschrift (Rechte beim Kanal/Verlag).
+  const all = {};
+  vm.createContext(all);
+  for (const f of ['listening-data.js', 'review-data.js', 'stock-data.js'])
+    vm.runInContext(fs.readFileSync(dir + '/' + f, 'utf8').replace(/^'use strict';/, '').replace(/^const /gm, 'var '), all);
+  const shipped = [...all.LISTENING_SEEDS, ...all.LISTENING_REVIEW_SEEDS, ...all.STOCK_PACKAGES.filter(x => x.kind === 'listening')];
+  const files = fs.readdirSync('../inhalte').filter(n => n.endsWith('.json')).map(n => JSON.parse(fs.readFileSync('../inhalte/' + n, 'utf8')));
+  for (const x of [...shipped, ...files])
+    if (['youtube', 'film', 'link'].includes(x.media?.type)) {
+      assert.ok(!String(x.transcript || '').trim(), x.id + ': Mitschrift eines fremden Videos ausgeliefert');
+      assert.notEqual(x.transcriptPublic, true, x.id + ': fremdes Video mit freigegebener Mitschrift');
+    }
+  assert.ok(!shipped.some(x => /^en-b[12]-(carbon-footprint|secrets-learning-language)$/.test(x.id)), 'TED/BBC-Pakete entfernt');
+}
+console.log('transcriptPublic: validated; no transcripts of third-party videos shipped.');
+{
   const base = structuredClone(withWords);
   base.questions = [
     {

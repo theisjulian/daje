@@ -139,7 +139,7 @@ L’estate scorsa ho passato due belle settimane in Toscana con la mia famiglia.
 Zeilen: 6
 
 @thema numeri-grandi | 1 · Ricordi | Per cominciare | I numeri oltre cento | 2
-#lehrplan Jgst. 9 · Grundzahlen über 100, Jahreszahlen, Preise
+#lehrplan Jgst. 8 · Kardinalzahlen, Jahreszahlen, Preise (Wiederholung und Erweiterung in Jgst. 9)
 #regel
 | 100 | **cento** | 1.000 | **mille** |
 | 200 | due**cento** | 2.000 | due**mila** |
@@ -147,9 +147,9 @@ Zeilen: 6
 | 999 | novecentonovantanove | 100.000 | cento**mila** |
 | 1.000.000 | **un milione** | 2.000.000 | due **milioni** |
 - **cento** non cambia: _duecento, trecento_. **mille** ha il plurale **-mila**: _duemila, tremila_.
-- I numeri si scrivono in una sola parola: _millenovecentonovanta_.
+- I numeri si scrivono in una sola parola: _millenovecentosettanta_.
 - **milione** è un nome: _un milione **di** abitanti, due milioni **di** euro_.
-- Gli anni: _**nel** 1815_ (nel milleottocentoquindici), _nel 2008_ (nel duemilaotto).
+- Gli anni: _**nel** 1748_ (nel millesettecentoquarantotto), _nel 2008_ (nel duemilaotto).
 - I prezzi: _3,50 € = tre euro e cinquanta_. **euro** non cambia: _duecento euro_.
 #regel-de
 **cento** bleibt unverändert (duecento, trecento). **mille** hat den Plural **-mila** (duemila, diecimila). Zahlen schreibt man in einem Wort.
@@ -359,7 +359,7 @@ Oggi i ragazzi fanno sport in palestra. → Una volta … sport in strada. | fac
 Oggi bevi il caffè. → Da piccolo … il latte. | bevevi | Da piccolo bevevi il latte.
 
 @thema si-ripasso | 1 · Ricordi | Parte A | Si impersonale e si passivante: ripasso | 4
-#lehrplan Jgst. 9 · si impersonale und si passivante (Wiederholung)
+#lehrplan Jgst. 8 · verallgemeinernde Aussagen: si impersonale / si passivante in einfachen Zeiten (Wiederholung und Vertiefung in Jgst. 9)
 #regel
 Con **si** parliamo di quello che fanno tutti, la gente (in tedesco: _man_).
 - **si + verbo alla terza persona singolare** (si impersonale): _In Italia **si cena** tardi. Qui **si sta** bene._
