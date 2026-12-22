@@ -40,8 +40,8 @@
   "difficulty": "leicht",
   "origin": "own",
   "order": 32,
-  "rule": "I **numeri collettivi** indicano una **quantità** (spesso **circa**). Dopo il numero collettivo c’è **di**:\n| **un paio di** | due (o pochi) | _un paio di scarpe · un paio di giorni_ |\n| **una decina di** | circa dieci | _una decina di studenti_ |\n| **una dozzina di** | dodici | _una dozzina di uova_ |\n| **una ventina, una trentina … di** | circa 20, 30 … | _una ventina di minuti · una cinquantina d’anni_ |\n| **un centinaio di** | circa cento | _un centinaio di persone_ |\n| **un migliaio di** | circa mille | _un migliaio di turisti_ |\n**Attenzione al plurale (femminile!):** un paio → due **paia** · un centinaio → **centinaia** · un migliaio → **migliaia**: _due paia di jeans · centinaia di libri · migliaia di persone_.\nDavanti a vocale: _un’ottantina d’anni_.",
-  "ruleHelp": "**Sammelzahlen** geben eine (meist ungefähre) Menge an; danach steht **di**: _un paio di_ (ein paar, ein Paar), _una decina di_ (etwa zehn), _una dozzina di_ (ein Dutzend), _una ventina di_ (etwa zwanzig), _un centinaio di_ (etwa hundert), _un migliaio di_ (etwa tausend).\n**Achtung:** Der Plural ist unregelmäßig und **weiblich**: _due paia_, _centinaia_, _migliaia_ (Hunderte, Tausende). Vor Vokal mit Apostroph: _un’ottantina d’anni_ (etwa 80 Jahre)."
+  "rule": "I **numeri collettivi** indicano una **quantità** (spesso **circa**). Dopo il numero collettivo c’è **di**:\n| **un paio di** | due (o pochi) | _un paio di guanti · un paio di settimane_ |\n| **una decina di** | circa dieci | _una decina di studenti_ |\n| **una dozzina di** | dodici | _una dozzina di cornetti_ |\n| **una ventina, una trentina … di** | circa 20, 30 … | _una ventina di euro · una trentina di chilometri_ |\n| **un centinaio di** | circa cento | _un centinaio di posti_ |\n| **un migliaio di** | circa mille | _un migliaio di turisti_ |\n**Attenzione al plurale (femminile!):** un paio → due **paia** · un centinaio → **centinaia** · un migliaio → **migliaia**: _due paia di calzini · centinaia di messaggi · migliaia di stelle_.\nDavanti a vocale: _un’ottantina di persone_.",
+  "ruleHelp": "**Sammelzahlen** geben eine (meist ungefähre) Menge an; danach steht **di**: _un paio di_ (ein paar, ein Paar), _una decina di_ (etwa zehn), _una dozzina di_ (ein Dutzend), _una ventina di_ (etwa zwanzig), _un centinaio di_ (etwa hundert), _un migliaio di_ (etwa tausend).\n**Achtung:** Der Plural ist unregelmäßig und **weiblich**: _due paia_, _centinaia_, _migliaia_ (Hunderte, Tausende). Vor Vokal mit Apostroph: _un’ottantina di persone_ (etwa 80 Personen)."
  },
  "questions": [
   {
@@ -51,7 +51,7 @@
    "explanation": "Singolare: un paio, un centinaio, un migliaio (maschile); una decina, una dozzina, una ventina (femminile). Plurale: due paia, centinaia, migliaia (femminile).",
    "explanationHelp": "Singular: un paio, un centinaio, un migliaio; una decina, una dozzina … Plural: paia, centinaia, migliaia (weiblich).",
    "type": "gap_choice",
-   "text": "Al concerto c’erano [[g1]] di persone.\nHo comprato due [[g2]] di scarpe.\nPer la torta servono una [[g3]] di uova.\nCi vediamo tra una [[g4]] di minuti.\nIn questo paesino vivono [[g5]] di persone.\nIl museo riceve [[g6]] di visitatori al giorno.\nMia nonna ha una [[g7]] d’anni.\nPrendo [[g8]] di giorni di vacanza.\nIn biblioteca ci sono [[g9]] di libri.",
+   "text": "Al concerto c’erano [[g1]] di persone.\nHo comprato due [[g2]] di scarpe.\nPer la torta compro una [[g3]] di uova.\nCi vediamo tra una [[g4]] di minuti.\nIn questo paesino vivono [[g5]] di persone.\nIl museo riceve [[g6]] di visitatori al giorno.\nMia nonna ha una [[g7]] d’anni.\nPrendo [[g8]] di giorni di vacanza.\nIn biblioteca ci sono [[g9]] di libri.",
    "gaps": [
     {
      "id": "g1",

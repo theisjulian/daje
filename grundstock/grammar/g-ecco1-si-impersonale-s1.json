@@ -40,18 +40,18 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 21,
-  "rule": "Con **si** + verbo parliamo di **tutti**, della **gente**. In tedesco si dice **man**.\n- **si** + verbo alla **3ª persona singolare**: _In Italia **si mangia** bene._ · _Come **si arriva** alla stazione?_\n- C’è un **nome plurale**? Allora il verbo va al **plurale**: _Al mercato **si vende** la frutta._ · _Al mercato **si vendono** le mele._\n- **non** va prima di **si**: _Al cinema **non si** parla._\n- Con **potere** e **dovere** + infinito: _Qui **si può** giocare._ · _A scuola **si deve** arrivare in orario._",
-  "ruleHelp": "**si** + Verb = deutsch **man**: _In Italia si mangia bene._ – In Italien isst man gut.\nDas Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabei, steht das Verb im **Plural**: _si vende la frutta_, aber _si vendono le mele_ (wörtlich: „die Äpfel werden verkauft“).\n**non** steht vor si: _Al cinema non si parla._ Mit potere / dovere: _si può_ (man darf / kann), _si deve_ (man muss) + Infinitiv."
+  "rule": "Con **si** + verbo parliamo di **tutti**, della **gente**. In tedesco si dice **man**.\n- **si** + verbo alla **3ª persona singolare**: _In Italia **si vive** bene._ · _Come **si arriva** alla stazione?_\n- C’è un **nome plurale**? Allora il verbo va al **plurale**: _In biblioteca **si legge** un libro._ · _In biblioteca **si leggono** i giornali._\n- **non** va prima di **si**: _Al cinema **non si** parla._\n- Con **potere** e **dovere** + infinito: _Qui **si può** giocare._ · _A scuola **si deve** arrivare in orario._",
+  "ruleHelp": "**si** + Verb = deutsch **man**: _In Italia si vive bene._ – In Italien lebt man gut.\nDas Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabei, steht das Verb im **Plural**: _si legge un libro_, aber _si leggono i giornali_ (wörtlich: „die Zeitungen werden gelesen“).\n**non** steht vor si: _Al cinema non si parla._ Mit potere / dovere: _si può_ (man darf / kann), _si deve_ (man muss) + Infinitiv."
  },
  "questions": [
   {
    "id": "q1",
    "prompt": "Correggi gli otto errori.",
    "promptHelp": "Korrigiere die acht Fehler.",
-   "explanation": "Nessun nome o un nome singolare → verbo al singolare (si mangia, si scrive il cognome, si deve fare attenzione). Nome plurale → verbo al plurale (si parlano due lingue, si vendono i pomodori). non va prima di si.",
+   "explanation": "Nessun nome o un nome singolare → verbo al singolare (si mangia, si scrive il cognome, si deve fare attenzione). Nome plurale → verbo al plurale (si parlano due lingue, si vendono i biglietti, si mangiano i panini). non va prima di si.",
    "explanationHelp": "Kein Nomen oder Nomen im Singular → Verb im Singular; Nomen im Plural → Verb im Plural; non steht vor si.",
    "type": "error_correction",
-   "text": "In questo bar si [[g1]] bene.\nIn questa città si [[g2]] due lingue.\nQui [[g3]] può entrare con lo zaino.\nAl mercato si [[g4]] i pomodori migliori della città.\nCome [[g5]] il tuo cognome?\nDalla torre si [[g6]] tutte le piazze della città.\nIn classe si [[g7]] fare attenzione.\nA merenda si [[g8]] due panini.",
+   "text": "In questo bar si [[g1]] bene.\nIn questa città si [[g2]] due lingue.\nQui [[g3]] può entrare con lo zaino.\nAl bar della stazione si [[g4]] anche i biglietti dell’autobus.\nCome [[g5]] il tuo cognome?\nDalla torre si [[g6]] tutte le piazze della città.\nIn classe si [[g7]] fare attenzione.\nIn gita si [[g8]] i panini preparati a casa.",
    "errors": [
     {
      "id": "g1",

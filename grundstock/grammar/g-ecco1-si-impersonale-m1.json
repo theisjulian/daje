@@ -40,8 +40,8 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 21,
-  "rule": "Con **si** + verbo parliamo di **tutti**, della **gente**. In tedesco si dice **man**.\n- **si** + verbo alla **3ª persona singolare**: _In Italia **si mangia** bene._ · _Come **si arriva** alla stazione?_\n- C’è un **nome plurale**? Allora il verbo va al **plurale**: _Al mercato **si vende** la frutta._ · _Al mercato **si vendono** le mele._\n- **non** va prima di **si**: _Al cinema **non si** parla._\n- Con **potere** e **dovere** + infinito: _Qui **si può** giocare._ · _A scuola **si deve** arrivare in orario._",
-  "ruleHelp": "**si** + Verb = deutsch **man**: _In Italia si mangia bene._ – In Italien isst man gut.\nDas Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabei, steht das Verb im **Plural**: _si vende la frutta_, aber _si vendono le mele_ (wörtlich: „die Äpfel werden verkauft“).\n**non** steht vor si: _Al cinema non si parla._ Mit potere / dovere: _si può_ (man darf / kann), _si deve_ (man muss) + Infinitiv."
+  "rule": "Con **si** + verbo parliamo di **tutti**, della **gente**. In tedesco si dice **man**.\n- **si** + verbo alla **3ª persona singolare**: _In Italia **si vive** bene._ · _Come **si arriva** alla stazione?_\n- C’è un **nome plurale**? Allora il verbo va al **plurale**: _In biblioteca **si legge** un libro._ · _In biblioteca **si leggono** i giornali._\n- **non** va prima di **si**: _Al cinema **non si** parla._\n- Con **potere** e **dovere** + infinito: _Qui **si può** giocare._ · _A scuola **si deve** arrivare in orario._",
+  "ruleHelp": "**si** + Verb = deutsch **man**: _In Italia si vive bene._ – In Italien lebt man gut.\nDas Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabei, steht das Verb im **Plural**: _si legge un libro_, aber _si leggono i giornali_ (wörtlich: „die Zeitungen werden gelesen“).\n**non** steht vor si: _Al cinema non si parla._ Mit potere / dovere: _si può_ (man darf / kann), _si deve_ (man muss) + Infinitiv."
  },
  "questions": [
   {
