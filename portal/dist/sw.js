@@ -36,6 +36,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/yt.html')) return; // Videohülle der iOS-App, nie als Startseite speichern
   // Alle Seitenaufrufe (auch ?klasse=…, ?hoeren=…) teilen sich dieselbe index.html.
   const key = req.mode === 'navigate' ? new URL('./', self.registration.scope).href : req;
   e.respondWith(

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><title>daje · Video</title>
+<!-- Nur für die iPhone-/iPad-App: Dort läuft daje unter capacitor://localhost, und WKWebView schickt YouTube dann keinen
+     Referer; YouTube verweigert das Video (Fehler 153). Diese Seite liegt auf der https-Adresse von daje und bettet das
+     Video im erweiterten Datenschutzmodus ein, sodass YouTube eine gültige Herkunft sieht. Die Webfassung nutzt sie nicht. -->
+<style>html,body{margin:0;height:100%;background:#000}iframe{display:block;border:0;width:100%;height:100%}p{color:#fff;font:15px/1.4 -apple-system,system-ui,sans-serif;padding:16px;margin:0}</style></head>
+<body><script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var v = q.get('v') || '';
+  var num = function (k) { var n = q.get(k); return /^\d{1,6}$/.test(n || '') ? '&' + k + '=' + n : ''; };
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v)) {
+    document.body.innerHTML = '<p>Dieses Video kann nicht geladen werden.</p>';
+    return;
+  }
+  var f = document.createElement('iframe');
+  f.title = 'YouTube-Video';
+  f.allow = 'fullscreen; encrypted-media; picture-in-picture';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.src = 'https://www.youtube-nocookie.com/embed/' + v + '?rel=0&playsinline=1' + num('start') + num('end') + '&origin=' + encodeURIComponent(location.origin);
+  document.body.appendChild(f);
+})();
+</script></body></html>

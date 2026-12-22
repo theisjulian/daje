@@ -1,13 +1,17 @@
 /* QR-Codes für Direktlinks: Lehrkraft zeigt den Code, Lernende landen sofort auf der Aufgabe. */
+/* Öffentliche Adresse für geteilte Links und QR-Codes (ohne Suche und Anker). In der iPhone-/iPad-App läuft daje
+   unter capacitor://localhost; dort zeigen geteilte Links auf die Webfassung (window.DAJE_WEB_URL, gesetzt von
+   ios-app/web/native.js). Im Browser ist das genau die aktuelle Seite. */
+function dajeLinkBase() {
+  return new URL(window.DAJE_WEB_URL || location.origin + location.pathname);
+}
 function qrLessonURL(id) {
-  const u = new URL(location.href);
-  u.search = ''; u.hash = '';
+  const u = dajeLinkBase();
   u.searchParams.set('hoeren', id);
   return u.href;
 }
 function qrSeriesURL(series) {
-  const u = new URL(location.href);
-  u.search = ''; u.hash = '';
+  const u = dajeLinkBase();
   u.searchParams.set('reihe', series);
   return u.href;
 }

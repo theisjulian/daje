@@ -170,7 +170,7 @@ function hbHTML(x, sol) {
   const total = x.questions.reduce((s, q) => s + hbPoints(q), 0);
   // Link nur für Übungen, die unter dieser Adresse für alle abrufbar sind (Katalog), nicht für private Entwürfe.
   const local = ![...LISTENING_SEEDS, ...LISTENING_REVIEW_SEEDS, ...STOCK_PACKAGES].some(s => s.id === x.id);
-  const link = location.origin + location.pathname + '?hoeren=' + encodeURIComponent(x.id);
+  const link = dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id);
   instrCtx = x.language;
   // Abschnitte („Prima dell’ascolto: …“) werden als Zwischenüberschrift gedruckt, nicht in jeder Frage.
   let phase = '';

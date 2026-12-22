@@ -462,7 +462,7 @@ async function accSubmit() {
   const msg = $('acc-msg');
   const mail = $('acc-mail')?.value.trim();
   const pw = $('acc-pw')?.value || '';
-  const redirectTo = location.origin + location.pathname;
+  const redirectTo = dajeLinkBase().href; // in der App: Webfassung (capacitor:// kann kein E-Mail-Link öffnen)
   document.querySelectorAll('#acc-form [aria-invalid="true"]').forEach(f => f.setAttribute('aria-invalid', 'false'));
   msg.classList.remove('is-error');
   try {
@@ -665,7 +665,7 @@ document.addEventListener('click', async e => {
   if (a === 'resend') {
     const msg = $('acc-msg');
     b.disabled = true;
-    const { error } = await sb.auth.resend({ type: 'signup', email: accSentTo, options: { emailRedirectTo: location.origin + location.pathname } });
+    const { error } = await sb.auth.resend({ type: 'signup', email: accSentTo, options: { emailRedirectTo: dajeLinkBase().href } });
     msg.textContent = error ? (/rate|seconds/i.test(error.message) ? 'Bitte kurz warten und dann noch einmal versuchen.' : error.message) : 'Neue E-Mail ist unterwegs.';
     setTimeout(() => (b.disabled = false), 30000);
     return;

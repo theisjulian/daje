@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  daje · Nativer Startbildschirm. Muss pixelgleich zum ersten Frame der Web-Startanimation (intro.js, App-Fassung) sein:
+  Verlauf vollflächig (SplashGrund, Seitenverhältnis wahrend beschnitten), Icon mittig im sicheren Bereich
+  (wie .intro mit padding env(safe-area-inset-*) und place-items:center). Icon-Kante s = clamp(104, 27vmin, 208) pt;
+  das Bild SplashIcon ist 1,32 × s groß (Schatten unter dem Icon), also clamp(137.28, 35.64 % der kürzeren Seite, 274.56) pt.
+  Bilder erzeugt ios-app/scripts/icons.cjs.
+-->
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Startbildschirm-->
+        <scene sceneID="EHf-IW-A2E">
+            <objects>
+                <viewController id="01J-lp-oVM" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SplashGrund" translatesAutoresizingMaskIntoConstraints="NO" id="Grd-Bg-001">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SplashIcon" translatesAutoresizingMaskIntoConstraints="NO" id="Icn-Sp-001">
+                                <rect key="frame" x="126.5" y="374.5" width="140" height="140"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Icn-Sp-001" secondAttribute="height" multiplier="1:1" id="Icn-Cn-001"/>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="137.28" id="Icn-Cn-002"/>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="274.56" id="Icn-Cn-003"/>
+                                    <constraint firstAttribute="width" priority="250" constant="274.56" id="Icn-Cn-004"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Saf-Ar-001"/>
+                        <color key="backgroundColor" red="0.16470588235294117" green="0.11372549019607843" blue="0.41568627450980394" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="Grd-Bg-001" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="Grd-Cn-001"/>
+                            <constraint firstItem="Grd-Bg-001" firstAttribute="bottom" secondItem="Ze5-6b-2t3" secondAttribute="bottom" id="Grd-Cn-002"/>
+                            <constraint firstItem="Grd-Bg-001" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="Grd-Cn-003"/>
+                            <constraint firstItem="Grd-Bg-001" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="Grd-Cn-004"/>
+                            <constraint firstItem="Icn-Sp-001" firstAttribute="centerX" secondItem="Saf-Ar-001" secondAttribute="centerX" id="Icn-Cn-005"/>
+                            <constraint firstItem="Icn-Sp-001" firstAttribute="centerY" secondItem="Saf-Ar-001" secondAttribute="centerY" id="Icn-Cn-006"/>
+                            <constraint firstItem="Icn-Sp-001" firstAttribute="width" relation="lessThanOrEqual" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.3564" priority="750" id="Icn-Cn-007"/>
+                            <constraint firstItem="Icn-Sp-001" firstAttribute="width" relation="lessThanOrEqual" secondItem="Ze5-6b-2t3" secondAttribute="height" multiplier="0.3564" priority="750" id="Icn-Cn-008"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="53" y="375"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="SplashGrund" width="430" height="932"/>
+        <image name="SplashIcon" width="274" height="274"/>
+    </resources>
+</document>

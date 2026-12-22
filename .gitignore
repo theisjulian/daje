@@ -18,3 +18,8 @@ werkzeuge/privat/
 
 # Arbeitskopien der Agenten (lokal)
 .claude/worktrees/
+
+# iOS-App: Arbeitskopie der Web-App (ios-app/scripts/web-kopieren.cjs) und Xcode-Erzeugnisse
+ios-app/www/
+ios-app/ios/App/App/public/
+ios-app/build/
