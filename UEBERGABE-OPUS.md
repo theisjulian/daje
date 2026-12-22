@@ -440,3 +440,12 @@ Hinweis: Das Repo enthält keine Scans, keine Liedtexte, keine Schlüssel.
   (8.11.: Druck, Übungskorrekturen, Wortschatz-Übersetzungen). Bei Konflikten gilt die am 22.11. geprüfte Fassung, zusätzliche
   richtige Varianten des älteren Stands sind übernommen. Satzergänzung: Schlüssel als ganze Wörter, nicht verneint
   (außer der Satzanfang gibt „non …“ vor), keine längere Uhrzeit („alle nove e mezza“ ≠ „alle nove“).
+
+### 7f · Neues Icon, offline, Barrierefreiheit, iPad-Layout, deutsche Hilfen (22.12.2026)
+- **Neues App-Icon:** Abendrot-Verlauf (Violett → Koralle) mit weißem „d“ und goldenem Punkt. Vorlagen in `werkzeuge/icon/` (`final.svg` abgerundet, `full.svg` randlos für iOS, `mask.svg` für Android); alle PNG-Größen mit `CHROMIUM_PATH=… node werkzeuge/icon/png.cjs`.
+- **Offline-Betrieb:** `portal/dist/sw.js` (nur über https registriert, in `app.js`). Netz zuerst, gespeicherte Fassung nur ohne Netz; fremde Adressen (Supabase, YouTube) unberührt. Bei grundlegenden Änderungen `CACHE` hochzählen.
+- **Bündel kompakter:** `stock-data.js` ein Paket je Zeile (7,3 → 5,9 MB).
+- **„Nur die falschen noch einmal“** im Ergebnis von Grammatik-/Hörübungen: falsche Teile werden geleert, richtige bleiben grün und gesperrt (nur im Speicher, keine neuen Schlüssel). e2e-Prüfung ergänzt.
+- **Barrierefreiheit (axe-core, 19 Ansichten, hell/dunkel, iPhone/iPad):** keine ernsten/kritischen Befunde mehr (u. a. `aria-pressed` landete auf `<html>`, Kontrast der Akzent-Chips, Rückmeldungen über dauerhafte Live-Region `#sr-live`). Offen: Überschriftenebenen in Hören/Wortschatzrunde, Pop-Pink-Kontrast (Gestaltungsentscheidung).
+- **iPhone/iPad-Layout:** kein Querscrollen mehr (Fehlerkorrektur), keine iOS-Zoom-Felder unter 16 px, Seitenleiste im iPad-Querformat kompakt (theis-Logo sichtbar), Druckvorschau/Unterrichtsmappe auf iPhone SE, Tippflächen ≥ 40 px. Auf echtem Gerät prüfen: Safari-Höhe quer, Tastatur, Ziehen.
+- **Deutsche Hilfen:** alle 417 fehlenden `promptHelp`/`explanationHelp` in `g-daje-202-*`/`g-daje-b1b2-*` als echte Übersetzung der jeweiligen Anweisung (keine Sammeltexte je Aufgabentyp; Lösungen werden nicht verraten).
