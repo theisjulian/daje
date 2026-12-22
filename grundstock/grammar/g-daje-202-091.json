@@ -55,6 +55,7 @@
       "id": "q1r2",
       "type": "open_answer",
       "prompt": "Perché mano richiede attenzione?",
+      "promptHelp": "Warum muss man bei „mano“ aufpassen?",
       "modelAnswer": "È femminile e il plurale è mani: una mano, due mani.",
       "lines": 3
     },
@@ -144,6 +145,7 @@
       "id": "q2b",
       "type": "categorize",
       "prompt": "Ritrova nel pannello le parole e classificale in testa, tronco e arti. Usa il testo della stessa unità, non un elenco scollegato. (parte 2/2)",
+      "promptHelp": "Finde die Wörter auf der Ausstellungstafel wieder und ordne sie nach Kopf, Rumpf und Gliedmaßen. Nutze den Text derselben Lektion, keine Liste ohne Zusammenhang. (Teil 2/2)",
       "categories": [
         {
           "id": "c1",

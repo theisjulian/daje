@@ -55,6 +55,7 @@
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "Quale corso si svolge il sabato?",
+   "promptHelp": "Welcher Kurs findet am Samstag statt?",
    "modelAnswer": "Sguardi di sabato.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Quale corso permette di usare una macchina fotografica?",
+   "promptHelp": "In welchem Kurs kann man eine Kamera benutzen?",
    "modelAnswer": "Officina Foto.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Quale corso dura tre incontri?",
+   "promptHelp": "Welcher Kurs umfasst drei Treffen?",
    "modelAnswer": "Sguardi di sabato.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Quale gruppo può avere quindici partecipanti?",
+   "promptHelp": "Welche Gruppe kann fünfzehn Teilnehmende haben?",
    "modelAnswer": "Sguardi di sabato.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "Officina Foto offre una prova gratuita?",
+   "promptHelp": "Bietet Officina Foto eine kostenlose Probestunde an?",
    "modelAnswer": "No.",
    "lines": 3
   }

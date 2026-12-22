@@ -66,12 +66,14 @@
     }
    ],
    "explanation": "Dialogo A — In una sala condivisa.",
+   "explanationHelp": "Dialog A – In einem gemeinsam genutzten Raum.",
    "promptHelp": "Bring die Teile in die richtige Reihenfolge."
   },
   {
    "id": "q1s2",
    "type": "ordering",
    "prompt": "Frase 2: riordina i gruppi di parole.",
+   "promptHelp": "Satz 2: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -90,12 +92,14 @@
      "text": "le cinque."
     }
    ],
-   "explanation": "Nina: Avevamo prenotato questa stanza per le cinque."
+   "explanation": "Nina: Avevamo prenotato questa stanza per le cinque.",
+   "explanationHelp": "Nina: Wir hatten diesen Raum für fünf Uhr reserviert."
   },
   {
    "id": "q1s3",
    "type": "ordering",
    "prompt": "Frase 3: riordina i gruppi di parole.",
+   "promptHelp": "Satz 3: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -110,12 +114,14 @@
      "text": "ancora provando."
     }
    ],
-   "explanation": "Vedo però che state ancora provando."
+   "explanation": "Vedo però che state ancora provando.",
+   "explanationHelp": "Ich sehe aber, dass ihr noch probt."
   },
   {
    "id": "q1s4",
    "type": "ordering",
    "prompt": "Frase 4: riordina i gruppi di parole.",
+   "promptHelp": "Satz 4: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -134,7 +140,8 @@
      "text": "ritardo."
     }
    ],
-   "explanation": "Leo: In effetti, abbiamo cominciato in ritardo."
+   "explanation": "Leo: In effetti, abbiamo cominciato in ritardo.",
+   "explanationHelp": "Leo: Stimmt, wir haben zu spät angefangen."
   }
  ]
 }

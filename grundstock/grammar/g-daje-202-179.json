@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 2/2)\n1. Scriveteci\n2. Ci incontriamo\n3. risorse\n4. un’alternativa\n5. concreta\n6. coinvolgere\n7. realizzato\n8. accogliente",
+   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 2/2)",
    "modelAnswer": "1. scrivete a noi\n2. noi, valore reciproco\n3. mezzi disponibili\n4. un’altra possibilità\n5. realistica e definita\n6. far partecipare\n7. messo in pratica\n8. che fa sentire benvenute le persone",
    "lines": 9
   }

@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 2/2)\n1. lui/lei: «faccia»\n2. noi: «conservavamo»\n3. io: «avevo fatto»\n4. io: «ho parlato»\n5. voi: «andiate»\n6. tu: «andresti»\n7. voi: «controllavate»\n8. tu: «parlavi»\n9. lui/lei: «ha scelto»",
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 2/2)",
    "modelAnswer": "1. fare — congiuntivo — presente — lui/lei\n2. conservare — indicativo — imperfetto — noi\n3. fare — indicativo — trapassato prossimo — io\n4. parlare — indicativo — passato prossimo — io\n5. andare — congiuntivo — presente — voi\n6. andare — condizionale — presente — tu\n7. controllare — indicativo — imperfetto — voi\n8. parlare — indicativo — imperfetto — tu\n9. scegliere — indicativo — passato prossimo — lui/lei",
    "lines": 10
   }

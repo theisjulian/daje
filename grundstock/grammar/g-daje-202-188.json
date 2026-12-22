@@ -143,6 +143,7 @@
    "id": "q2b",
    "type": "matching",
    "prompt": "Trova un sinonimo o un contrario adatto al contesto. (parte 2/2)",
+   "promptHelp": "Finde ein Synonym oder ein Gegenteil, das zum Zusammenhang passt. (Teil 2/2)",
    "pairs": [
     {
      "id": "p1",

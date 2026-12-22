@@ -55,6 +55,7 @@
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "Chi ha discusso il problema?",
+   "promptHelp": "Wer hat das Problem besprochen?",
    "modelAnswer": "La classe dell’autore.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Chi potrebbe incontrare il personale?",
+   "promptHelp": "Wer könnte sich mit dem Personal treffen?",
    "modelAnswer": "I rappresentanti.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Chi spiega l’uso dopo le lezioni?",
+   "promptHelp": "Wer erklärt die Nutzung nach dem Unterricht?",
    "modelAnswer": "Il custode.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Chi chiede un calendario visibile?",
+   "promptHelp": "Wer bittet um einen gut sichtbaren Kalender?",
    "modelAnswer": "Gli studenti.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "Chi discuterà la proposta con i colleghi?",
+   "promptHelp": "Wer wird den Vorschlag mit den Kolleginnen und Kollegen besprechen?",
    "modelAnswer": "Il custode.",
    "lines": 3
   },
@@ -90,6 +95,7 @@
    "id": "q1r7",
    "type": "open_answer",
    "prompt": "Chi non vuole accusare una persona?",
+   "promptHelp": "Wer will keine einzelne Person beschuldigen?",
    "modelAnswer": "L’autore della lettera.",
    "lines": 3
   },
@@ -97,6 +103,7 @@
    "id": "q1r8",
    "type": "open_answer",
    "prompt": "Chi pensa che un cartello da solo non basti?",
+   "promptHelp": "Wer meint, dass ein Schild allein nicht reicht?",
    "modelAnswer": "La classe, espressa da noi.",
    "lines": 3
   },
@@ -104,6 +111,7 @@
    "id": "q1r9",
    "type": "open_answer",
    "prompt": "Chi dice che ne discuterà con i colleghi?",
+   "promptHelp": "Wer kündigt an, mit den Kolleginnen und Kollegen darüber zu sprechen?",
    "modelAnswer": "Il custode.",
    "lines": 3
   },
@@ -111,6 +119,7 @@
    "id": "q1r10",
    "type": "open_answer",
    "prompt": "Chi osserverà le aree autorizzate?",
+   "promptHelp": "Wer wird die erlaubten Bereiche beobachten?",
    "modelAnswer": "Gli studenti della classe.",
    "lines": 3
   },
@@ -118,6 +127,7 @@
    "id": "q1r11",
    "type": "open_answer",
    "prompt": "Chi non toccherà gli impianti?",
+   "promptHelp": "Wer wird die Anlagen nicht anfassen?",
    "modelAnswer": "Gli studenti della classe.",
    "lines": 3
   },
@@ -125,6 +135,7 @@
    "id": "q1r12",
    "type": "open_answer",
    "prompt": "Chi presenterà le osservazioni?",
+   "promptHelp": "Wer wird die Beobachtungen vorstellen?",
    "modelAnswer": "Gli studenti della classe.",
    "lines": 3
   }

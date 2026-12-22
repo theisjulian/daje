@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 2/3)\n1. tu: «visiti»\n2. loro: «hanno conservato»\n3. lui/lei: «visiti»\n4. lui/lei: «lavora»\n5. io: «venda»\n6. lui/lei: «volesse»\n7. loro: «invitassero»\n8. lui/lei: «avesse»",
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 2/3)",
    "modelAnswer": "1. visitare — indicativo oppure congiuntivo — presente — tu (le due forme coincidono)\n2. conservare — indicativo — passato prossimo — loro\n3. visitare — congiuntivo — presente — lui/lei\n4. lavorare — indicativo — presente — lui/lei\n5. vendere — congiuntivo — presente — io\n6. volere — congiuntivo — imperfetto — lui/lei\n7. invitare — congiuntivo — imperfetto — loro\n8. avere — congiuntivo — imperfetto — lui/lei",
    "lines": 9
   },
@@ -62,6 +63,7 @@
    "id": "q1c",
    "type": "open_answer",
    "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 3/3)\n1. voi: «parlate»\n2. voi: «partiste»\n3. io: «parlerei»\n4. tu: «osservi»\n5. voi: «avete ricevuto»\n6. tu: «porteresti»\n7. noi: «temevamo»",
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 3/3)",
    "modelAnswer": "1. parlare — indicativo — presente — voi\n2. partire — congiuntivo — imperfetto — voi (uguale all’indicativo passato remoto: voi partiste)\n3. parlare — condizionale — presente — io\n4. osservare — indicativo oppure congiuntivo — presente — tu (le due forme coincidono)\n5. ricevere — indicativo — passato prossimo — voi\n6. portare — condizionale — presente — tu\n7. temere — indicativo — imperfetto — noi",
    "lines": 8
   }

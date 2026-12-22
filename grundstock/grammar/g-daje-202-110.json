@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. (parte 2/2)\n1. portali\n2. dagli\n3. Ricordati\n4. non preoccuparti\n5. Scrivimi\n6. raccogli\n7. contali\n8. riponili\n9. Chiudi\n10. spegni",
+   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. (Teil 2/2)",
    "modelAnswer": "1. portare + li\n2. dare + gli\n3. ricordarsi\n4. non preoccuparsi\n5. scrivere + mi\n6. raccogliere\n7. contare + li\n8. riporre + li\n9. chiudere\n10. spegnere",
    "lines": 11
   }

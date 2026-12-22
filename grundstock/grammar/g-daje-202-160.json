@@ -93,6 +93,7 @@
    "id": "q2b",
    "type": "matching",
    "prompt": "Completa le coppie. Usa la forma adatta al contesto. (parte 2/3)",
+   "promptHelp": "Vervollständige die Paare. Verwende die Form, die zum Zusammenhang passt. (Teil 2/3)",
    "pairs": [
     {
      "id": "p1",
@@ -130,6 +131,7 @@
    "id": "q2c",
    "type": "matching",
    "prompt": "Completa le coppie. Usa la forma adatta al contesto. (parte 3/3)",
+   "promptHelp": "Vervollständige die Paare. Verwende die Form, die zum Zusammenhang passt. (Teil 3/3)",
    "pairs": [
     {
      "id": "p1",

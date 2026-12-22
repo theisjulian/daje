@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Analizza le espressioni nel contesto. Indica se ogni espressione risponde alla domanda «quando?» (tempo, frequenza) o «quanto?» (quantità, durata). (parte 2/2)\n1. spesso\n2. qualche invito\n3. a volte\n4. mezz’ora\n5. Nel fine settimana\n6. della settimana successiva\n7. ogni minuto\n8. tutto subito",
+   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib an, ob jeder Ausdruck auf die Frage „quando?“ (wann? – Zeitpunkt, Häufigkeit) oder „quanto?“ (wie viel/wie lange? – Menge, Dauer) antwortet. (Teil 2/2)",
    "modelAnswer": "1. quando / frequenza\n2. quanto\n3. quando / frequenza\n4. quanto / durata\n5. quando\n6. quando\n7. quanto / scansione temporale\n8. tutto: quantità / subito: tempo",
    "lines": 9
   }

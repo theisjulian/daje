@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Analizza le espressioni nel contesto. Indica per ogni espressione la funzione, il referente o il significato. (parte 2/2)\n1. da lei\n2. Mi sono alzata\n3. mi ha fatto un gesto\n4. mi ha guardata\n5. le ho detto\n6. lo abbiamo detto\n7. ci ha ringraziate\n8. Ti mostrerò",
+   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib für jeden Ausdruck die Funktion, den Bezug (worauf oder auf wen er sich bezieht) oder die Bedeutung an. (Teil 2/2)",
    "modelAnswer": "1. dalla madre\n2. Alina\n3. ad Alina\n4. Alina\n5. a Ilaria\n6. che non conoscevamo una risposta\n7. Alina e Ilaria\n8. alla zia",
    "lines": 9
   }

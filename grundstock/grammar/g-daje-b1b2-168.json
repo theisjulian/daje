@@ -70,12 +70,14 @@
         }
       ],
       "explanation": "La mattina della passeggiata Marta controllava il cielo dalla finestra.",
+      "explanationHelp": "Am Morgen der Wanderung beobachtete Marta vom Fenster aus den Himmel.",
       "promptHelp": "Bring die Teile in die richtige Reihenfolge."
     },
     {
       "id": "q1s2",
       "type": "ordering",
       "prompt": "Frase 2: riordina i gruppi di parole.",
+      "promptHelp": "Satz 2: Bring die Wortgruppen in die richtige Reihenfolge.",
       "items": [
         {
           "id": "p1",
@@ -98,12 +100,14 @@
           "text": "dalla guida."
         }
       ],
-      "explanation": "Durante la notte aveva piovuto e il gruppo aveva ricevuto un messaggio dalla guida."
+      "explanation": "Durante la notte aveva piovuto e il gruppo aveva ricevuto un messaggio dalla guida.",
+      "explanationHelp": "In der Nacht hatte es geregnet, und die Gruppe hatte eine Nachricht von der Wanderleitung bekommen."
     },
     {
       "id": "q1s3",
       "type": "ordering",
       "prompt": "Frase 3: riordina i gruppi di parole.",
+      "promptHelp": "Satz 3: Bring die Wortgruppen in die richtige Reihenfolge.",
       "items": [
         {
           "id": "p1",
@@ -118,12 +122,14 @@
           "text": "era praticabile."
         }
       ],
-      "explanation": "Il percorso previsto non era praticabile."
+      "explanation": "Il percorso previsto non era praticabile.",
+      "explanationHelp": "Die geplante Strecke war nicht begehbar."
     },
     {
       "id": "q1s4",
       "type": "ordering",
       "prompt": "Frase 4: riordina i gruppi di parole.",
+      "promptHelp": "Satz 4: Bring die Wortgruppen in die richtige Reihenfolge.",
       "items": [
         {
           "id": "p1",
@@ -150,12 +156,14 @@
           "text": "all’intera giornata."
         }
       ],
-      "explanation": "Marta aveva preparato lo zaino la sera prima ed era delusa, ma non voleva rinunciare all’intera giornata."
+      "explanation": "Marta aveva preparato lo zaino la sera prima ed era delusa, ma non voleva rinunciare all’intera giornata.",
+      "explanationHelp": "Marta hatte am Abend vorher den Rucksack gepackt und war enttäuscht, aber sie wollte nicht auf den ganzen Tag verzichten."
     },
     {
       "id": "q1s5",
       "type": "ordering",
       "prompt": "Frase 5: riordina i gruppi di parole.",
+      "promptHelp": "Satz 5: Bring die Wortgruppen in die richtige Reihenfolge.",
       "items": [
         {
           "id": "p1",
@@ -182,7 +190,8 @@
           "text": "accessibile."
         }
       ],
-      "explanation": "La guida ha proposto un itinerario diverso, lungo una strada accessibile."
+      "explanation": "La guida ha proposto un itinerario diverso, lungo una strada accessibile.",
+      "explanationHelp": "Die Wanderleitung hat eine andere Route vorgeschlagen, auf einem gut zugänglichen Weg."
     }
   ]
 }

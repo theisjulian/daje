@@ -74,12 +74,14 @@
     }
    ],
    "explanation": "Ti va di mangiare qualcosa dopo?",
+   "explanationHelp": "Hast du Lust, danach etwas zu essen?",
    "promptHelp": "Bring die Teile in die richtige Reihenfolge."
   },
   {
    "id": "q2s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -106,12 +108,14 @@
      "text": "dividerla"
     }
    ],
-   "explanation": "Possiamo prendere una pizza e dividerla."
+   "explanation": "Possiamo prendere una pizza e dividerla.",
+   "explanationHelp": "Wir können eine Pizza nehmen und sie teilen."
   },
   {
    "id": "q3s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -130,12 +134,14 @@
      "text": "all’ingresso"
     }
    ],
-   "explanation": "Ci vediamo davanti all’ingresso."
+   "explanation": "Ci vediamo davanti all’ingresso.",
+   "explanationHelp": "Wir treffen uns vor dem Eingang."
   },
   {
    "id": "q4s1",
    "type": "ordering",
    "prompt": "Riordina i gruppi di parole.",
+   "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -162,7 +168,8 @@
      "text": "arrivo"
     }
    ],
-   "explanation": "Ti mando un messaggio quando arrivo."
+   "explanation": "Ti mando un messaggio quando arrivo.",
+   "explanationHelp": "Ich schicke dir eine Nachricht, wenn ich ankomme."
   }
  ]
 }

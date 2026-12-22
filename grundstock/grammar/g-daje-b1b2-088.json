@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 2/2)\n1. lui/lei: «invitava»\n2. loro: «potessero»\n3. voi: «conservavate»\n4. voi: «temeste»\n5. voi: «ricevevate»\n6. noi: «abbiamo scelto»\n7. io: «vada»\n8. loro: «temano»\n9. io: «ho dormito»",
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 2/2)",
    "modelAnswer": "1. invitare — indicativo — imperfetto — lui/lei\n2. potere — congiuntivo — imperfetto — loro\n3. conservare — indicativo — imperfetto — voi\n4. temere — congiuntivo — imperfetto — voi\n5. ricevere — indicativo — imperfetto — voi\n6. scegliere — indicativo — passato prossimo — noi\n7. andare — congiuntivo — presente — io\n8. temere — congiuntivo — presente — loro\n9. dormire — indicativo — passato prossimo — io",
    "lines": 10
   }

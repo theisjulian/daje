@@ -161,6 +161,7 @@
    "id": "q2r2",
    "type": "open_answer",
    "prompt": "Quale priorità distingue Enrico?",
+   "promptHelp": "Welche Priorität unterscheidet Enrico von den anderen?",
    "modelAnswer": "Pluralità degli usi e passaggi liberi.",
    "lines": 3
   },
@@ -168,6 +169,7 @@
    "id": "q2r3",
    "type": "open_answer",
    "prompt": "Quale priorità distingue Sara?",
+   "promptHelp": "Welche Priorität unterscheidet Sara von den anderen?",
    "modelAnswer": "Osservazione prima delle conclusioni.",
    "lines": 3
   },
@@ -175,6 +177,7 @@
    "id": "q2r4",
    "type": "open_answer",
    "prompt": "Quale priorità distingue Paolo?",
+   "promptHelp": "Welche Priorität unterscheidet Paolo von den anderen?",
    "modelAnswer": "Partecipazione e spiegazione delle scelte.",
    "lines": 3
   }

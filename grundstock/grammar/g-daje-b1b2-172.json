@@ -52,12 +52,14 @@
    ],
    "modelAnswer": "a pagamento",
    "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung.",
    "promptHelp": "Schreibe das Gegenteil des angegebenen Wortes."
   },
   {
    "id": "q1s2",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «chiaro».",
+   "promptHelp": "Schreibe das Gegenteil von „chiaro“.",
    "acceptedAnswers": [
     "confuso",
     "scuro",
@@ -65,128 +67,151 @@
     "poco chiaro"
    ],
    "modelAnswer": "confuso",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s3",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «completo».",
+   "promptHelp": "Schreibe das Gegenteil von „completo“.",
    "acceptedAnswers": [
     "incompleto",
     "parziale"
    ],
    "modelAnswer": "incompleto",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s4",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «utile».",
+   "promptHelp": "Schreibe das Gegenteil von „utile“.",
    "acceptedAnswers": [
     "inutile"
    ],
    "modelAnswer": "inutile",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s5",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «semplice».",
+   "promptHelp": "Schreibe das Gegenteil von „semplice“.",
    "acceptedAnswers": [
     "complesso",
     "complicato",
     "difficile"
    ],
    "modelAnswer": "complesso",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s6",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «preciso».",
+   "promptHelp": "Schreibe das Gegenteil von „preciso“.",
    "acceptedAnswers": [
     "impreciso",
     "vago",
     "approssimativo"
    ],
    "modelAnswer": "impreciso",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s7",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «puntuale».",
+   "promptHelp": "Schreibe das Gegenteil von „puntuale“.",
    "acceptedAnswers": [
     "in ritardo",
     "ritardatario",
     "non puntuale"
    ],
    "modelAnswer": "in ritardo",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s8",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «pubblico».",
+   "promptHelp": "Schreibe das Gegenteil von „pubblico“.",
    "acceptedAnswers": [
     "privato"
    ],
    "modelAnswer": "privato",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s9",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «aperto».",
+   "promptHelp": "Schreibe das Gegenteil von „aperto“.",
    "acceptedAnswers": [
     "chiuso"
    ],
    "modelAnswer": "chiuso",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s10",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «disponibile».",
+   "promptHelp": "Schreibe das Gegenteil von „disponibile“.",
    "acceptedAnswers": [
     "indisponibile",
     "non disponibile",
     "occupato"
    ],
    "modelAnswer": "indisponibile",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s11",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «iniziale».",
+   "promptHelp": "Schreibe das Gegenteil von „iniziale“.",
    "acceptedAnswers": [
     "finale",
     "conclusivo"
    ],
    "modelAnswer": "finale",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s12",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «vicino».",
+   "promptHelp": "Schreibe das Gegenteil von „vicino“.",
    "acceptedAnswers": [
     "lontano",
     "distante"
    ],
    "modelAnswer": "lontano",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   },
   {
    "id": "q1s13",
    "type": "short_answer",
    "prompt": "Sostituisci con il contrario richiesto: «possibile».",
+   "promptHelp": "Schreibe das Gegenteil von „possibile“.",
    "acceptedAnswers": [
     "impossibile"
    ],
    "modelAnswer": "impossibile",
-   "explanation": "Coppia di significato contrario nel senso indicato."
+   "explanation": "Coppia di significato contrario nel senso indicato.",
+   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
   }
  ]
 }

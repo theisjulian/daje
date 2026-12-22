@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Riscrivi le frasi di applicazione al passato remoto sostituendo soltanto il complemento indicato. Sono frasi ispirate al testo, non nuove affermazioni sulla vicenda. (parte 2/2)\n1. Il gruppo non inventò le risposte. Sostituisci le risposte.\n2. Teresa disse la verità alla nipote. Sostituisci alla nipote.\n3. Il professore lesse gli articoli. Sostituisci gli articoli.\n4. I ragazzi rivolsero una domanda al professore. Sostituisci al professore.\n5. Teresa promise alla nipote un’altra ricerca. Sostituisci alla nipote.\n6. La redazione pubblicò il numero. Sostituisci il numero.",
+   "promptHelp": "Schreibe die Übungssätze im passato remoto neu und ersetze dabei nur die angegebene Satzergänzung. Die Sätze sind vom Text angeregt, aber keine neuen Aussagen über die Geschichte. (Teil 2/2)",
    "modelAnswer": "1. Il gruppo non le inventò.\n2. Teresa le disse la verità.\n3. Il professore li lesse.\n4. I ragazzi gli rivolsero una domanda.\n5. Teresa le promise un’altra ricerca.\n6. La redazione lo pubblicò.",
    "lines": 7
   }

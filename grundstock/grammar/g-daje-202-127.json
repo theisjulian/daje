@@ -67,12 +67,14 @@
    ],
    "correctOptionId": "o4",
    "explanation": "Gli altri sono frutti.",
+   "explanationHelp": "Die anderen sind Obstsorten.",
    "promptHelp": "Wähle die richtige Antwort."
   },
   {
    "id": "q1r2",
    "type": "single_choice",
    "prompt": "Gruppo 2",
+   "promptHelp": "Gruppe 2: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -92,12 +94,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono alimenti a base di cereali."
+   "explanation": "Gli altri sono alimenti a base di cereali.",
+   "explanationHelp": "Die anderen sind Lebensmittel aus Getreide."
   },
   {
    "id": "q1r3",
    "type": "single_choice",
    "prompt": "Gruppo 3",
+   "promptHelp": "Gruppe 3: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -117,12 +121,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono pesci."
+   "explanation": "Gli altri sono pesci.",
+   "explanationHelp": "Die anderen sind Fische."
   },
   {
    "id": "q1r4",
    "type": "single_choice",
    "prompt": "Gruppo 4",
+   "promptHelp": "Gruppe 4: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -142,12 +148,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri derivano dal latte."
+   "explanation": "Gli altri derivano dal latte.",
+   "explanationHelp": "Die anderen werden aus Milch hergestellt."
   },
   {
    "id": "q1r5",
    "type": "single_choice",
    "prompt": "Gruppo 5",
+   "promptHelp": "Gruppe 5: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -167,12 +175,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono erbe aromatiche."
+   "explanation": "Gli altri sono erbe aromatiche.",
+   "explanationHelp": "Die anderen sind Küchenkräuter."
   },
   {
    "id": "q1r6",
    "type": "single_choice",
    "prompt": "Gruppo 6",
+   "promptHelp": "Gruppe 6: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -192,12 +202,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono posate."
+   "explanation": "Gli altri sono posate.",
+   "explanationHelp": "Die anderen sind Besteckteile."
   },
   {
    "id": "q1r7",
    "type": "single_choice",
    "prompt": "Gruppo 7",
+   "promptHelp": "Gruppe 7: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -217,12 +229,14 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri sono unità di massa."
+   "explanation": "Gli altri sono unità di massa.",
+   "explanationHelp": "Die anderen sind Gewichtseinheiten."
   },
   {
    "id": "q1r8",
    "type": "single_choice",
    "prompt": "Gruppo 8",
+   "promptHelp": "Gruppe 8: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
      "id": "o1",
@@ -242,7 +256,8 @@
     }
    ],
    "correctOptionId": "o4",
-   "explanation": "Gli altri riguardano la cottura."
+   "explanation": "Gli altri riguardano la cottura.",
+   "explanationHelp": "Die anderen haben mit dem Garen zu tun."
   }
  ]
 }

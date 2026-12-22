@@ -68,6 +68,7 @@
    "id": "q1r2",
    "type": "single_choice",
    "prompt": "Che cosa cambia dopo le prime risposte?",
+   "promptHelp": "Was ändert sich nach den ersten Antworten?",
    "options": [
     {
      "id": "o1",
@@ -88,6 +89,7 @@
    "id": "q1r3",
    "type": "single_choice",
    "prompt": "Perché una persona offre una fotografia?",
+   "promptHelp": "Warum bietet eine Person ein Foto an?",
    "options": [
     {
      "id": "o1",
@@ -108,6 +110,7 @@
    "id": "q1r4",
    "type": "single_choice",
    "prompt": "Chi rilegge i testi prima della mostra?",
+   "promptHelp": "Wer liest die Texte vor der Ausstellung noch einmal durch?",
    "options": [
     {
      "id": "o1",
@@ -128,6 +131,7 @@
    "id": "q1r5",
    "type": "single_choice",
    "prompt": "Perché non scelgono l’abito più importante?",
+   "promptHelp": "Warum wählen sie nicht das wichtigste Kleidungsstück aus?",
    "options": [
     {
      "id": "o1",
@@ -148,6 +152,7 @@
    "id": "q1r6",
    "type": "single_choice",
    "prompt": "Come vengono restituiti i prestiti?",
+   "promptHelp": "Wie werden die Leihgaben zurückgegeben?",
    "options": [
     {
      "id": "o1",
@@ -168,6 +173,7 @@
    "id": "q1r7",
    "type": "single_choice",
    "prompt": "Che cosa conserva la classe?",
+   "promptHelp": "Was bewahrt die Klasse auf?",
    "options": [
     {
      "id": "o1",
@@ -188,6 +194,7 @@
    "id": "q1r8",
    "type": "single_choice",
    "prompt": "Che cosa emerge dalla rilettura senza immagini?",
+   "promptHelp": "Was zeigt sich, wenn man die Texte ohne Bilder noch einmal liest?",
    "options": [
     {
      "id": "o1",

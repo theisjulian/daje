@@ -55,6 +55,7 @@
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "la nostra classe",
+   "promptHelp": "Auf wen oder was verweist „la nostra classe“? Nenne auch den Zusammenhang.",
    "modelAnswer": "La classe dell’autore della lettera.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "ci ha spiegato",
+   "promptHelp": "Auf wen oder was verweist „ci ha spiegato“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Ci = agli studenti della classe.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Questo cambia",
+   "promptHelp": "Auf wen oder was verweist „Questo cambia“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Questo = l’uso di alcuni locali dopo le lezioni.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Gli abbiamo chiesto",
+   "promptHelp": "Auf wen oder was verweist „Gli abbiamo chiesto“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Gli = al custode.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "lo avrebbe discusso",
+   "promptHelp": "Auf wen oder was verweist „lo avrebbe discusso“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Lo = il calendario visibile proposto.",
    "lines": 3
   },
@@ -90,6 +95,7 @@
    "id": "q1r7",
    "type": "open_answer",
    "prompt": "Questa non è",
+   "promptHelp": "Auf wen oder was verweist „Questa non è“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Questa = la proposta descritta nella lettera.",
    "lines": 3
   },
@@ -97,6 +103,7 @@
    "id": "q1r8",
    "type": "open_answer",
    "prompt": "le nostre ipotesi",
+   "promptHelp": "Auf wen oder was verweist „le nostre ipotesi“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Le ipotesi degli studenti della classe.",
    "lines": 3
   },
@@ -104,6 +111,7 @@
    "id": "q1r9",
    "type": "open_answer",
    "prompt": "chi dovesse spegnerle → le",
+   "promptHelp": "Auf wen oder was verweist „le“ in „chi dovesse spegnerle“? Nenne auch den Zusammenhang.",
    "modelAnswer": "Le luci accese nelle aule.",
    "lines": 3
   }

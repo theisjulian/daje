@@ -55,6 +55,7 @@
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "Quanti accompagnatori c’erano?",
+   "promptHelp": "Wie viele Begleitpersonen waren dabei?",
    "modelAnswer": "Due.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "A che ora partiva normalmente il gruppo?",
+   "promptHelp": "Um wie viel Uhr fuhr die Gruppe normalerweise los?",
    "modelAnswer": "Verso le nove.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Come si sentiva Nina il primo giorno?",
+   "promptHelp": "Wie fühlte sich Nina am ersten Tag?",
    "modelAnswer": "Aveva paura di non tenere il ritmo.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Cambiavano alloggio ogni notte?",
+   "promptHelp": "Haben sie jede Nacht die Unterkunft gewechselt?",
    "modelAnswer": "No, in un paese sono rimasti due giorni.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "Che cosa hanno fatto quando è arrivata la pioggia?",
+   "promptHelp": "Was haben sie gemacht, als der Regen kam?",
    "modelAnswer": "Hanno lasciato le biciclette al coperto, preso un autobus e visitato un museo.",
    "lines": 3
   },
@@ -90,6 +95,7 @@
    "id": "q1r7",
    "type": "open_answer",
    "prompt": "Nina si considera ormai un’atleta?",
+   "promptHelp": "Hält sich Nina inzwischen für eine Sportlerin?",
    "modelAnswer": "No.",
    "lines": 3
   },
@@ -97,6 +103,7 @@
    "id": "q1r8",
    "type": "open_answer",
    "prompt": "Che cosa propone ad Ada prima del prossimo viaggio?",
+   "promptHelp": "Was schlägt Nina Ada vor der nächsten Reise vor?",
    "modelAnswer": "Qualche giro in bicicletta vicino a casa.",
    "lines": 3
   }

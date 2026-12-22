@@ -55,6 +55,7 @@
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "Chi accompagna Ines quando piove molto?",
+   "promptHelp": "Wer begleitet Ines, wenn es stark regnet?",
    "modelAnswer": "Un collega.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Quando non lavora Ines?",
+   "promptHelp": "Wann arbeitet Ines nicht?",
    "modelAnswer": "Il sabato.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Con chi cucina la sera?",
+   "promptHelp": "Mit wem kocht Ines abends?",
    "modelAnswer": "Con sua figlia.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Chi ha insegnato ad Ayo a riparare biciclette?",
+   "promptHelp": "Wer hat Ayo beigebracht, Fahrräder zu reparieren?",
    "modelAnswer": "Suo zio.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "Con chi condivide l’officina?",
+   "promptHelp": "Mit wem teilt sich Ayo die Werkstatt?",
    "modelAnswer": "Con una collega.",
    "lines": 3
   },
@@ -90,6 +95,7 @@
    "id": "q1r7",
    "type": "open_answer",
    "prompt": "Quando spiegano il costo ai clienti?",
+   "promptHelp": "Wann erklären sie der Kundschaft die Kosten?",
    "modelAnswer": "Prima di cominciare.",
    "lines": 3
   },
@@ -97,6 +103,7 @@
    "id": "q1r8",
    "type": "open_answer",
    "prompt": "Che cosa organizzano nei mesi tranquilli?",
+   "promptHelp": "Was organisieren sie in den ruhigen Monaten?",
    "modelAnswer": "Lezioni di manutenzione.",
    "lines": 3
   },
@@ -104,6 +111,7 @@
    "id": "q1r9",
    "type": "open_answer",
    "prompt": "Perché Ayo non vuole un negozio più grande?",
+   "promptHelp": "Warum möchte Ayo keinen größeren Laden?",
    "modelAnswer": "Preferisce migliorare il servizio e avere tempo per la famiglia.",
    "lines": 3
   },
@@ -111,6 +119,7 @@
    "id": "q1r10",
    "type": "open_answer",
    "prompt": "Le testimonianze sono interviste reali?",
+   "promptHelp": "Sind die Erfahrungsberichte echte Interviews?",
    "modelAnswer": "No, sono immaginarie.",
    "lines": 3
   }

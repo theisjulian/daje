@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Individua nelle trasformazioni soggetto, agente, tempo e ausiliare. Esegui la trasformazione richiesta; per andare spiega il valore di obbligo. (parte 2/2)\n1. Passivo: I volontari hanno aperto la sala.\n2. Passivo: L’autrice ha riletto il testo.\n3. Valore di obbligo con andare: Bisogna controllare le fonti.\n4. Valore di obbligo con andare: Bisogna conservare il documento.\n5. Presente passivo con venire: Il gruppo aggiorna il calendario.\n6. Attivo: La proposta è stata discussa dagli studenti.",
+   "promptHelp": "Bestimme bei den Umformungen Subjekt, Urheber der Handlung (agente), Zeitform und Hilfsverb. Führe die verlangte Umformung durch; erkläre bei „andare“ die Bedeutung der Pflicht (‚muss‘). (Teil 2/2)",
    "modelAnswer": "1. La sala è stata aperta dai volontari.\n2. Il testo è stato riletto dall’autrice.\n3. Le fonti vanno controllate.\n4. Il documento va conservato.\n5. Il calendario viene aggiornato dal gruppo.\n6. Gli studenti hanno discusso la proposta.",
    "lines": 7
   }

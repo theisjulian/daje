@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Riscrivi le frasi di applicazione al racconto usando i pronomi indicati. Le ultime frasi ampliano la situazione per esercitare le combinazioni. (parte 2/2)\n1. Il ragazzo lascia un messaggio alle addette. Sostituisci alle addette con loro dopo il verbo.\n2. Ada non legge le pagine. Sostituisci le pagine.\n3. La responsabile ha restituito la cartella a me. Sostituisci entrambi.\n4. Il collega ha dato i fogli a noi. Sostituisci entrambi.\n5. Il ragazzo porta due copie del messaggio a voi. Sostituisci a voi + del messaggio.\n6. Tu consegni il quaderno a me. Imperativo con entrambi i pronomi.",
+   "promptHelp": "Schreibe die Übungssätze zur Erzählung mit den angegebenen Pronomen neu. Die letzten Sätze erweitern die Situation, damit du die Kombinationen üben kannst. (Teil 2/2)",
    "modelAnswer": "1. Il ragazzo lascia loro un messaggio.\n2. Ada non le legge.\n3. La responsabile me l’ha restituita.\n4. Il collega ce li ha dati.\n5. Il ragazzo ve ne porta due copie.\n6. Consegnamelo.",
    "lines": 7
   }

@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. (parte 2/2)\n1. ha portato\n2. ha stampato\n3. ha chiesto\n4. ha prestato\n5. hanno lavorato\n6. hanno aggiunto\n7. hanno letto\n8. hanno fatto",
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. (Teil 2/2)",
    "modelAnswer": "1. portare; passato prossimo; participio regolare\n2. stampare; passato prossimo; participio regolare\n3. chiedere; passato prossimo; participio irregolare\n4. prestare; passato prossimo; participio regolare\n5. lavorare; passato prossimo; participio regolare\n6. aggiungere; passato prossimo; participio irregolare\n7. leggere; passato prossimo; participio irregolare\n8. fare; passato prossimo; participio irregolare",
    "lines": 9
   }

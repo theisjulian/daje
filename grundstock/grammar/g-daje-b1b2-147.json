@@ -70,12 +70,14 @@
     }
    ],
    "explanation": "Cara Elisa, quando leggerai questa lettera sarò già sul treno.",
+   "explanationHelp": "Liebe Elisa, wenn du diesen Brief liest, sitze ich schon im Zug.",
    "promptHelp": "Bring die Teile in die richtige Reihenfolge."
   },
   {
    "id": "q1s2",
    "type": "ordering",
    "prompt": "Frase 2: riordina i gruppi di parole.",
+   "promptHelp": "Satz 2: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -98,12 +100,14 @@
      "text": "nuova coinquilina."
     }
    ],
-   "explanation": "Ti lascio le mie chiavi nel cassetto; per favore, consegnale alla nuova coinquilina."
+   "explanation": "Ti lascio le mie chiavi nel cassetto; per favore, consegnale alla nuova coinquilina.",
+   "explanationHelp": "Ich lasse dir meine Schlüssel in der Schublade; gib sie bitte der neuen Mitbewohnerin."
   },
   {
    "id": "q1s3",
    "type": "ordering",
    "prompt": "Frase 3: riordina i gruppi di parole.",
+   "promptHelp": "Satz 3: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -130,12 +134,14 @@
      "text": "il riscaldamento."
     }
    ],
-   "explanation": "Ho incontrato Marta ieri e le ho spiegato come funziona il riscaldamento."
+   "explanation": "Ho incontrato Marta ieri e le ho spiegato come funziona il riscaldamento.",
+   "explanationHelp": "Ich habe Marta gestern getroffen und ihr erklärt, wie die Heizung funktioniert."
   },
   {
    "id": "q1s4",
    "type": "ordering",
    "prompt": "Frase 4: riordina i gruppi di parole.",
+   "promptHelp": "Satz 4: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -154,12 +160,14 @@
      "text": "tu."
     }
    ],
-   "explanation": "Se avrà altre domande, potrai aiutarla tu."
+   "explanation": "Se avrà altre domande, potrai aiutarla tu.",
+   "explanationHelp": "Wenn sie noch Fragen hat, kannst du ihr helfen."
   },
   {
    "id": "q1s5",
    "type": "ordering",
    "prompt": "Frase 5: riordina i gruppi di parole.",
+   "promptHelp": "Satz 5: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -174,12 +182,14 @@
      "text": "svuotato l’armadio."
     }
    ],
-   "explanation": "Prima di partire ho svuotato l’armadio."
+   "explanation": "Prima di partire ho svuotato l’armadio.",
+   "explanationHelp": "Vor der Abreise habe ich den Schrank ausgeräumt."
   },
   {
    "id": "q1s6",
    "type": "ordering",
    "prompt": "Frase 6: riordina i gruppi di parole.",
+   "promptHelp": "Satz 6: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -202,12 +212,14 @@
      "text": "camera mia."
     }
    ],
-   "explanation": "Quel maglione blu vicino alla finestra è tuo: lo avevi dimenticato in camera mia."
+   "explanation": "Quel maglione blu vicino alla finestra è tuo: lo avevi dimenticato in camera mia.",
+   "explanationHelp": "Der blaue Pullover am Fenster gehört dir: Du hattest ihn in meinem Zimmer vergessen."
   },
   {
    "id": "q1s7",
    "type": "ordering",
    "prompt": "Frase 7: riordina i gruppi di parole.",
+   "promptHelp": "Satz 7: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -226,7 +238,8 @@
      "text": "dove sistemarle."
     }
    ],
-   "explanation": "Le piante sono nostre; scegli tu dove sistemarle."
+   "explanation": "Le piante sono nostre; scegli tu dove sistemarle.",
+   "explanationHelp": "Die Pflanzen gehören uns; such du aus, wo sie hinkommen."
   }
  ]
 }

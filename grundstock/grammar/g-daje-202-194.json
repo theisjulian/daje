@@ -55,6 +55,7 @@
    "id": "q1r2",
    "type": "open_answer",
    "prompt": "Dove ha conosciuto la responsabile?",
+   "promptHelp": "Wo hat Giada die Leiterin kennengelernt?",
    "modelAnswer": "Alla festa della scuola.",
    "lines": 3
   },
@@ -62,6 +63,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Ha accettato immediatamente?",
+   "promptHelp": "Hat Giada sofort zugesagt?",
    "modelAnswer": "No, temeva di non avere abbastanza esperienza.",
    "lines": 3
   },
@@ -69,6 +71,7 @@
    "id": "q1r4",
    "type": "open_answer",
    "prompt": "Quante persone comprende il gruppo?",
+   "promptHelp": "Wie viele Personen gehören zur Gruppe?",
    "modelAnswer": "Sei.",
    "lines": 3
   },
@@ -76,6 +79,7 @@
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Quante studiano musica?",
+   "promptHelp": "Wie viele davon studieren Musik?",
    "modelAnswer": "Due.",
    "lines": 3
   },
@@ -83,6 +87,7 @@
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "Useranno tutti i racconti?",
+   "promptHelp": "Werden sie alle Geschichten verwenden?",
    "modelAnswer": "No, alcuni sono troppo lunghi o difficili.",
    "lines": 3
   },
@@ -90,6 +95,7 @@
    "id": "q1r7",
    "type": "open_answer",
    "prompt": "Chi aiuterà a semplificarli?",
+   "promptHelp": "Wer wird helfen, sie zu vereinfachen?",
    "modelAnswer": "La responsabile.",
    "lines": 3
   },
@@ -97,6 +103,7 @@
    "id": "q1r8",
    "type": "open_answer",
    "prompt": "Quando saranno gli incontri?",
+   "promptHelp": "Wann finden die Treffen statt?",
    "modelAnswer": "Il sabato mattina.",
    "lines": 3
   },
@@ -104,6 +111,7 @@
    "id": "q1r9",
    "type": "open_answer",
    "prompt": "Il progetto impedisce a Giada di nuotare?",
+   "promptHelp": "Hindert das Projekt Giada am Schwimmen?",
    "modelAnswer": "No, il suo corso è al pomeriggio.",
    "lines": 3
   },
@@ -111,6 +119,7 @@
    "id": "q1r10",
    "type": "open_answer",
    "prompt": "Riceveranno denaro?",
+   "promptHelp": "Bekommen sie dafür Geld?",
    "modelAnswer": "No.",
    "lines": 3
   },
@@ -118,6 +127,7 @@
    "id": "q1r11",
    "type": "open_answer",
    "prompt": "Che cosa fornirà il centro?",
+   "promptHelp": "Was wird das Zentrum zur Verfügung stellen?",
    "modelAnswer": "Materiali e spazio per le prove.",
    "lines": 3
   },
@@ -125,6 +135,7 @@
    "id": "q1r12",
    "type": "open_answer",
    "prompt": "Giada conosce la data del primo laboratorio?",
+   "promptHelp": "Kennt Giada schon das Datum des ersten Workshops?",
    "modelAnswer": "No.",
    "lines": 3
   },
@@ -132,6 +143,7 @@
    "id": "q1r13",
    "type": "open_answer",
    "prompt": "Quale aiuto chiede a Sofia?",
+   "promptHelp": "Um welche Hilfe bittet Giada Sofia?",
    "modelAnswer": "Leggere una storia e indicare punti noiosi o poco chiari.",
    "lines": 3
   },
@@ -139,6 +151,7 @@
    "id": "q1r14",
    "type": "open_answer",
    "prompt": "Dove propone di incontrarsi domenica?",
+   "promptHelp": "Wo schlägt Giada vor, sich am Sonntag zu treffen?",
    "modelAnswer": "In biblioteca.",
    "lines": 3
   }

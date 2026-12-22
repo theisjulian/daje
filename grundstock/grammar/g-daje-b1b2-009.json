@@ -74,12 +74,14 @@
     }
    ],
    "explanation": "Alla responsabile del centro civico: scrivo per segnalare un problema relativo al corso di fotografia iniziato lunedì.",
+   "explanationHelp": "An die Leiterin des Bürgerzentrums: Ich schreibe, um auf ein Problem mit dem Fotokurs hinzuweisen, der am Montag begonnen hat.",
    "promptHelp": "Bring die Teile in die richtige Reihenfolge."
   },
   {
    "id": "q1s2",
    "type": "ordering",
    "prompt": "Frase 2: riordina i gruppi di parole.",
+   "promptHelp": "Satz 2: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -98,12 +100,14 @@
      "text": "presenza."
     }
    ],
-   "explanation": "Nell’annuncio erano indicati quattro incontri in presenza."
+   "explanation": "Nell’annuncio erano indicati quattro incontri in presenza.",
+   "explanationHelp": "In der Anzeige waren vier Präsenztreffen angegeben."
   },
   {
    "id": "q1s3",
    "type": "ordering",
    "prompt": "Frase 3: riordina i gruppi di parole.",
+   "promptHelp": "Satz 3: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -126,12 +130,14 @@
      "text": "sarebbero svolte online."
     }
    ],
-   "explanation": "Dopo il primo incontro abbiamo ricevuto una comunicazione: le altre lezioni si sarebbero svolte online."
+   "explanation": "Dopo il primo incontro abbiamo ricevuto una comunicazione: le altre lezioni si sarebbero svolte online.",
+   "explanationHelp": "Nach dem ersten Treffen haben wir eine Mitteilung bekommen: Die übrigen Stunden sollten online stattfinden."
   },
   {
    "id": "q1s4",
    "type": "ordering",
    "prompt": "Frase 4: riordina i gruppi di parole.",
+   "promptHelp": "Satz 4: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -158,12 +164,14 @@
      "text": "del cambiamento."
     }
    ],
-   "explanation": "Non discuto la competenza del docente; desidero però una spiegazione del cambiamento."
+   "explanation": "Non discuto la competenza del docente; desidero però una spiegazione del cambiamento.",
+   "explanationHelp": "Ich stelle die Kompetenz des Kursleiters nicht infrage; ich möchte aber eine Erklärung für die Änderung."
   },
   {
    "id": "q1s5",
    "type": "ordering",
    "prompt": "Frase 5: riordina i gruppi di parole.",
+   "promptHelp": "Satz 5: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -190,12 +198,14 @@
      "text": "camera oscura."
     }
    ],
-   "explanation": "Avevo scelto il corso per usare insieme agli altri la camera oscura."
+   "explanation": "Avevo scelto il corso per usare insieme agli altri la camera oscura.",
+   "explanationHelp": "Ich hatte den Kurs gewählt, um zusammen mit den anderen die Dunkelkammer zu benutzen."
   },
   {
    "id": "q1s6",
    "type": "ordering",
    "prompt": "Frase 6: riordina i gruppi di parole.",
+   "promptHelp": "Satz 6: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -218,12 +228,14 @@
      "text": "videoconferenza."
     }
    ],
-   "explanation": "Questa attività non può essere sostituita da una videoconferenza."
+   "explanation": "Questa attività non può essere sostituita da una videoconferenza.",
+   "explanationHelp": "Diese Tätigkeit kann nicht durch eine Videokonferenz ersetzt werden."
   },
   {
    "id": "q1s7",
    "type": "ordering",
    "prompt": "Frase 7: riordina i gruppi di parole.",
+   "promptHelp": "Satz 7: Bring die Wortgruppen in die richtige Reihenfolge.",
    "items": [
     {
      "id": "p1",
@@ -242,7 +254,8 @@
      "text": "strumenti necessari."
     }
    ],
-   "explanation": "Inoltre, a casa non dispongo degli strumenti necessari."
+   "explanation": "Inoltre, a casa non dispongo degli strumenti necessari.",
+   "explanationHelp": "Außerdem habe ich zu Hause nicht die nötigen Geräte."
   }
  ]
 }

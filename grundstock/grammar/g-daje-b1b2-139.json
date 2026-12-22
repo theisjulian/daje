@@ -68,6 +68,7 @@
    "id": "q1r2",
    "type": "single_choice",
    "prompt": "Che cosa chiede sugli incontri?",
+   "promptHelp": "Was wird im Brief zu den Treffen gefragt oder gefordert?",
    "options": [
     {
      "id": "o1",
@@ -88,6 +89,7 @@
    "id": "q1r3",
    "type": "single_choice",
    "prompt": "Chi dovrebbe essere ascoltato?",
+   "promptHelp": "Wer sollte angehört werden?",
    "options": [
     {
      "id": "o1",
@@ -108,6 +110,7 @@
    "id": "q1r4",
    "type": "single_choice",
    "prompt": "Che cosa non dovrebbe essere obbligatorio?",
+   "promptHelp": "Was sollte nicht verpflichtend sein?",
    "options": [
     {
      "id": "o1",
@@ -128,6 +131,7 @@
    "id": "q1r5",
    "type": "single_choice",
    "prompt": "A che cosa servirebbe un periodo di prova?",
+   "promptHelp": "Wozu würde eine Probezeit dienen?",
    "options": [
     {
      "id": "o1",
@@ -148,6 +152,7 @@
    "id": "q1r6",
    "type": "single_choice",
    "prompt": "Quale criterio non basta da solo?",
+   "promptHelp": "Welches Kriterium reicht allein nicht aus?",
    "options": [
     {
      "id": "o1",
@@ -168,6 +173,7 @@
    "id": "q1r7",
    "type": "single_choice",
    "prompt": "Qual è il tono della lettera?",
+   "promptHelp": "Welchen Ton hat der Brief?",
    "options": [
     {
      "id": "o1",

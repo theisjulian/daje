@@ -55,6 +55,7 @@
    "id": "q1b",
    "type": "open_answer",
    "prompt": "Nel contesto del prestito, riscrivi evitando le ripetizioni con pronomi diretti, indiretti e combinati. Segui i complementi indicati. (parte 2/2)\n1. Sostituisci a lei + il libro: Ho prestato il libro a lei.\n2. Sostituisci a lui + la fotografia: Ho mostrato la fotografia a lui.\n3. Sostituisci a noi + due copie del testo: Danno due copie del testo a noi.\n4. Sostituisci a voi + tre biglietti: Porto tre biglietti a voi.\n5. Imperativo tu con a me + il testo: Porta il testo a me.\n6. Imperativo tu con a lei + la chiave: Consegna la chiave a lei.",
+   "promptHelp": "Es geht ums Ausleihen: Schreibe die Sätze neu und vermeide Wiederholungen mit direkten, indirekten und kombinierten Pronomen. Halte dich an die angegebenen Satzergänzungen. (Teil 2/2)",
    "modelAnswer": "1. Gliel’ho prestato.\n2. Gliel’ho mostrata.\n3. Ce ne danno due.\n4. Ve ne porto tre.\n5. Portamelo.\n6. Consegnagliela.",
    "lines": 7
   }
