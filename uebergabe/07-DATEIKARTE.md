@@ -73,11 +73,11 @@ Nur die oben markierten Dateien; die übrigen Größen weichen inzwischen ebenfa
 | dist/themes.css, dist/style.css, dist/lessico.css, dist/portal.css | Mit design.css, skins.css, docs.css, wortschatz.css, verbs.css und mobile.css (später entstanden, nie in dieser Tabelle) in Ladereihenfolge zu dist/app.css zusammengeführt; Abschnittsköpfe in app.css nennen die Herkunft | 9919b41 (26.10.2026) |
 | dist/imports/Gemini-Folgeprompt.md | Entfällt; KI-Kommandodatei 2.0 gilt für Gemini, ChatGPT und Claude und ersetzt Version 1.2 und den Folgeprompt | 7a5ecb9 (26.10.2026) |
 
-Heutige Nachfolgedateien:
+Heutige Nachfolgedateien (Stand 22.12.2026; app.css wächst mit jeder Gestaltungsrunde, Icon am 22.12.2026 neu gestaltet, Vorlagen in werkzeuge/icon/):
 
 | Datei | Bytes | Funktionen oder Daten |
 | --- | ---: | --- |
-| dist/app.css | 292904 | Daten Stil Vorlage oder Dokumentation |
-| dist/assets/daje-icon.png | 8724 | Bild Schrift oder Audioasset |
-| dist/assets/daje-icon.svg | 545 | Bild Schrift oder Audioasset |
+| dist/app.css | 393683 | Daten Stil Vorlage oder Dokumentation |
+| dist/assets/daje-icon.png | 57823 | Bild Schrift oder Audioasset |
+| dist/assets/daje-icon.svg | 1934 | Bild Schrift oder Audioasset |
 | dist/imports/KI-Kommandodatei.md | 17304 | Daten Stil Vorlage oder Dokumentation |
