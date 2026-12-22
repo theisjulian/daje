@@ -48,84 +48,96 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "A — [[g1]] (essere, presente) Alessia e [[g2]] (cercare, presente) studenti curiosi per costruire una piccola guida del quartiere. [[g3]] (abitare, presente) qui da due anni e [[g4]] (conoscere, presente) alcune strade, ma [[g5]] (volere, presente) scoprire posti nuovi. Mi [[g6]] (interessare, presente) le botteghe, i cortili e le storie degli abitanti. Lavoro il martedì pomeriggio; negli altri giorni [[g7]] (essere, presente) libera dopo le quattro. [[g8]] (preferire, presente) un gruppo piccolo. Tu [[g9]] (avere, presente) una macchina fotografica? Ti [[g10]] (piacere, presente) parlare con le persone? Scrivimi attraverso la bacheca della scuola.\nB — Noi [[g11]] (essere, presente) Tommaso e Nour. [[g12]] (frequentare, presente) il primo anno del liceo e [[g13]] (preparare, presente) brevi video senza pubblicità. Abbiamo idee interessanti, però ci manca una persona esperta di suono. Non chiediamo strumenti professionali: basta un telefono e un ambiente silenzioso. Possiamo incontrarci il venerdì in biblioteca. Il progetto è gratuito e tutti possono proporre un argomento. Io, Nour, scrivo i testi; Tommaso controlla le immagini. Alla fine leggiamo insieme ogni frase. Vogliamo una guida chiara anche per le famiglie nuove del quartiere. Se non conosci ancora bene l’italiano, sei il benvenuto: le tue domande ci aiutano a migliorare.",
+   "text": "A — Sono Alessia e cerco studenti curiosi per costruire una piccola guida del quartiere. Abito qui da due anni e conosco alcune strade, ma voglio scoprire posti nuovi. Mi interessano le botteghe, i cortili e le storie degli abitanti. Lavoro il martedì pomeriggio; negli altri giorni sono libera dopo le quattro. Preferisco un gruppo piccolo. Tu [[g1]] (avere, presente) una macchina fotografica? Ti [[g2]] (piacere, presente) parlare con le persone? Scrivimi attraverso la bacheca della scuola.\nB — Noi [[g3]] (essere, presente) Tommaso e Nour. [[g4]] (frequentare, presente) il primo anno del liceo e [[g5]] (preparare, presente) brevi video senza pubblicità. [[g6]] (avere, presente) idee interessanti, però ci [[g7]] (mancare, presente) una persona esperta di suono. Non [[g8]] (chiedere, presente) strumenti professionali: [[g9]] (bastare, presente) un telefono e un ambiente silenzioso. Possiamo incontrarci il venerdì in biblioteca. Il progetto è gratuito e tutti possono proporre un argomento. Io, Nour, [[g10]] (scrivere, presente) i testi; Tommaso [[g11]] (controllare, presente) le immagini. Alla fine [[g12]] (leggere, presente) insieme ogni frase. Vogliamo una guida chiara anche per le famiglie nuove del quartiere. Se non [[g13]] (conoscere, presente) ancora bene l’italiano, [[g14]] (essere, presente) il benvenuto: le tue domande ci [[g15]] (aiutare, presente) a migliorare.",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "Sono"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "cerco"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "Abito"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "conosco"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "voglio"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "interessano"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "sono"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "Preferisco"
-     ]
-    },
-    {
-     "id": "g9",
      "acceptedAnswers": [
       "hai"
      ]
     },
     {
-     "id": "g10",
+     "id": "g2",
      "acceptedAnswers": [
       "piace"
      ]
     },
     {
-     "id": "g11",
+     "id": "g3",
      "acceptedAnswers": [
       "siamo"
      ]
     },
     {
-     "id": "g12",
+     "id": "g4",
      "acceptedAnswers": [
       "Frequentiamo"
      ]
     },
     {
-     "id": "g13",
+     "id": "g5",
      "acceptedAnswers": [
       "prepariamo"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "Abbiamo"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "manca"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "chiediamo"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "basta"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "scrivo"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "controlla"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "leggiamo"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "conosci"
+     ]
+    },
+    {
+     "id": "g14",
+     "acceptedAnswers": [
+      "sei"
+     ]
+    },
+    {
+     "id": "g15",
+     "acceptedAnswers": [
+      "aiutano"
      ]
     }
    ]

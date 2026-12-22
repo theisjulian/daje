@@ -77,6 +77,10 @@
    "promptHelp": "Gruppe 2: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
+     "id": "o4",
+     "text": "lavello"
+    },
+    {
      "id": "o1",
      "text": "lenzuolo"
     },
@@ -87,10 +91,6 @@
     {
      "id": "o3",
      "text": "cuscino"
-    },
-    {
-     "id": "o4",
-     "text": "lavello"
     }
    ],
    "correctOptionId": "o4",
@@ -112,12 +112,12 @@
      "text": "bagno"
     },
     {
-     "id": "o3",
-     "text": "camera"
-    },
-    {
      "id": "o4",
      "text": "marciapiede"
+    },
+    {
+     "id": "o3",
+     "text": "camera"
     }
    ],
    "correctOptionId": "o4",
@@ -139,12 +139,12 @@
      "text": "frigorifero"
     },
     {
-     "id": "o3",
-     "text": "lavatrice"
-    },
-    {
      "id": "o4",
      "text": "tovaglia"
+    },
+    {
+     "id": "o3",
+     "text": "lavatrice"
     }
    ],
    "correctOptionId": "o4",
@@ -158,6 +158,10 @@
    "promptHelp": "Gruppe 5: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
+     "id": "o4",
+     "text": "armadio"
+    },
+    {
      "id": "o1",
      "text": "coltello"
     },
@@ -168,10 +172,6 @@
     {
      "id": "o3",
      "text": "cucchiaio"
-    },
-    {
-     "id": "o4",
-     "text": "armadio"
     }
    ],
    "correctOptionId": "o4",
@@ -216,16 +216,16 @@
      "text": "sapone"
     },
     {
+     "id": "o4",
+     "text": "tappeto"
+    },
+    {
      "id": "o2",
      "text": "shampoo"
     },
     {
      "id": "o3",
      "text": "dentifricio"
-    },
-    {
-     "id": "o4",
-     "text": "tappeto"
     }
    ],
    "correctOptionId": "o4",
@@ -239,6 +239,10 @@
    "promptHelp": "Gruppe 8: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
+     "id": "o4",
+     "text": "cuscino"
+    },
+    {
      "id": "o1",
      "text": "piatto"
     },
@@ -249,10 +253,6 @@
     {
      "id": "o3",
      "text": "bicchiere"
-    },
-    {
-     "id": "o4",
-     "text": "cuscino"
     }
    ],
    "correctOptionId": "o4",
@@ -270,16 +270,16 @@
      "text": "lampada"
     },
     {
+     "id": "o4",
+     "text": "divano"
+    },
+    {
      "id": "o2",
      "text": "lampadario"
     },
     {
      "id": "o3",
      "text": "torcia"
-    },
-    {
-     "id": "o4",
-     "text": "divano"
     }
    ],
    "correctOptionId": "o4",

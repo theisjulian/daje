@@ -53,8 +53,16 @@
      "label": "maschile singolare"
     },
     {
+     "id": "c2",
+     "label": "maschile plurale"
+    },
+    {
      "id": "c3",
      "label": "femminile singolare"
+    },
+    {
+     "id": "c4",
+     "label": "femminile plurale"
     }
    ],
    "items": [
@@ -65,8 +73,8 @@
     },
     {
      "id": "i2",
-     "text": "strada",
-     "category": "c3"
+     "text": "lampade",
+     "category": "c4"
     },
     {
      "id": "i3",
@@ -75,38 +83,38 @@
     },
     {
      "id": "i4",
-     "text": "finestra",
+     "text": "strada",
      "category": "c3"
     },
     {
      "id": "i5",
-     "text": "ingresso",
-     "category": "c1"
+     "text": "tavoli",
+     "category": "c2"
     },
     {
      "id": "i6",
-     "text": "sarta",
-     "category": "c3"
-    },
-    {
-     "id": "i7",
      "text": "locale",
      "category": "c1"
     },
     {
-     "id": "i8",
-     "text": "borsa",
+     "id": "i7",
+     "text": "cornice",
      "category": "c3"
+    },
+    {
+     "id": "i8",
+     "text": "sedie",
+     "category": "c4"
     },
     {
      "id": "i9",
-     "text": "giardino",
-     "category": "c1"
+     "text": "strumenti",
+     "category": "c2"
     },
     {
      "id": "i10",
-     "text": "cornice",
-     "category": "c3"
+     "text": "scatole",
+     "category": "c4"
     }
    ],
    "promptHelp": "Ordne die angegebenen Nomen nach Genus (maskulin/feminin) und Numerus (Singular/Plural). Nutze den Text, um die Bedeutung zu verstehen. (Teil 1/2)"
@@ -118,8 +126,16 @@
    "promptHelp": "Ordne die angegebenen Nomen nach Genus (maskulin/feminin) und Numerus (Singular/Plural). Nutze den Text, um die Bedeutung zu verstehen. (Teil 2/2)",
    "categories": [
     {
+     "id": "c1",
+     "label": "maschile singolare"
+    },
+    {
      "id": "c2",
      "label": "maschile plurale"
+    },
+    {
+     "id": "c3",
+     "label": "femminile singolare"
     },
     {
      "id": "c4",
@@ -129,33 +145,33 @@
    "items": [
     {
      "id": "i1",
-     "text": "tavoli",
-     "category": "c2"
+     "text": "ingresso",
+     "category": "c1"
     },
     {
      "id": "i2",
-     "text": "sedie",
+     "text": "famiglie",
      "category": "c4"
     },
     {
      "id": "i3",
-     "text": "scaffali",
-     "category": "c2"
+     "text": "finestra",
+     "category": "c3"
     },
     {
      "id": "i4",
-     "text": "lampade",
-     "category": "c4"
-    },
-    {
-     "id": "i5",
      "text": "volontari",
      "category": "c2"
     },
     {
+     "id": "i5",
+     "text": "giardino",
+     "category": "c1"
+    },
+    {
      "id": "i6",
-     "text": "famiglie",
-     "category": "c4"
+     "text": "sarta",
+     "category": "c3"
     },
     {
      "id": "i7",
@@ -169,13 +185,13 @@
     },
     {
      "id": "i9",
-     "text": "strumenti",
-     "category": "c2"
+     "text": "borsa",
+     "category": "c3"
     },
     {
      "id": "i10",
-     "text": "scatole",
-     "category": "c4"
+     "text": "scaffali",
+     "category": "c2"
     }
    ]
   }

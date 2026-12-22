@@ -46,49 +46,49 @@
     {
       "id": "q1",
       "type": "gap_fill",
-      "prompt": "Completa il testo con le parole date. Alcune parole si usano più volte.",
-      "text": "Ciao Rocco, sono uscita prima del previsto perché [[g1]] hanno chiamata dalla scuola. [[g2]] lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: [[g3]] e [[g4]] vicino alla parete, ma non appenderli ancora. La colla è nell’armadio; [[g5]] soltanto sui fogli di prova. Ho comprato nuove forbici: le trovi nella scatola blu. [[g6]] prima di distribuirle. Se arriva Emma, [[g7]] che il suo gruppo lavorerà vicino alla finestra. Ho già telefonato a suo padre e gli ho spiegato l’orario.\nPer favore, prepara i tavoli e lascia libero il passaggio. Non spostare la pianta: ieri l’ho sistemata lì perché riceve più luce. I libri [[g8]] ho messi sullo scaffale; scegli quelli con le immagini grandi e [[g9]] al gruppo. Se qualcuno [[g10]] chiede un foglio, [[g11]] quelli nel primo cassetto. Ricordati di fare una pausa e non preoccuparti se non finite tutto. [[g12]] interessa che tutti partecipino. [[g13]] soltanto se c’è un problema urgente; altrimenti [[g14]] sentiamo quando torno. Alla fine raccogli gli strumenti, [[g15]] e [[g16]] nella scatola. Chiudi le finestre, spegni le luci e lascia la chiave alla reception. Grazie per il tuo aiuto, Silvia.",
+      "prompt": "Il giorno dopo Silvia telefona a Rocco. Completa il dialogo con i pronomi dati. Alcune parole si usano più volte.",
+      "text": "Silvia: Pronto, Rocco? Sono Silvia. Com’è andato il laboratorio ieri?\nRocco: Bene, grazie! I cartelloni [[g1]] ho trovati subito sul tavolo.\nSilvia: E la colla? [[g2]] usi anche oggi?\nRocco: No, oggi non serve: dopo la pausa [[g3]] rimetto nell’armadio.\nSilvia: Hai visto Emma?\nRocco: Sì, [[g4]]ho vista alle tre e [[g5]] ho detto dove lavora il suo gruppo.\nSilvia: Perfetto. E le forbici nuove?\nRocco: [[g6]] ho controllate prima della lezione: funzionano tutte.\nSilvia: I libri con le immagini grandi sono piaciuti?\nRocco: Moltissimo. [[g7]] ho portati al gruppo dei più piccoli e adesso [[g8]] leggono ogni giorno.\nSilvia: E la pianta? È ancora vicino alla finestra?\nRocco: Sì, tranquilla, non [[g9]]ho toccata.\nSilvia: Grazie. Domani [[g10]] chiamo prima delle due.\nRocco: Va bene, [[g11]] aspetto in sala.",
       "gaps": [
         {
           "id": "g1",
           "acceptedAnswers": [
-            "mi"
+            "li"
           ]
         },
         {
           "id": "g2",
           "acceptedAnswers": [
-            "Ti"
+            "La"
           ]
         },
         {
           "id": "g3",
           "acceptedAnswers": [
-            "prendili"
+            "la"
           ]
         },
         {
           "id": "g4",
           "acceptedAnswers": [
-            "mettili"
+            "l’"
           ]
         },
         {
           "id": "g5",
           "acceptedAnswers": [
-            "usala"
+            "le"
           ]
         },
         {
           "id": "g6",
           "acceptedAnswers": [
-            "Controllale"
+            "Le"
           ]
         },
         {
           "id": "g7",
           "acceptedAnswers": [
-            "dille"
+            "Li"
           ]
         },
         {
@@ -100,7 +100,7 @@
         {
           "id": "g9",
           "acceptedAnswers": [
-            "portali"
+            "l’"
           ]
         },
         {
@@ -112,42 +112,12 @@
         {
           "id": "g11",
           "acceptedAnswers": [
-            "dagli"
-          ]
-        },
-        {
-          "id": "g12",
-          "acceptedAnswers": [
-            "Mi"
-          ]
-        },
-        {
-          "id": "g13",
-          "acceptedAnswers": [
-            "Scrivimi"
-          ]
-        },
-        {
-          "id": "g14",
-          "acceptedAnswers": [
-            "ci"
-          ]
-        },
-        {
-          "id": "g15",
-          "acceptedAnswers": [
-            "contali"
-          ]
-        },
-        {
-          "id": "g16",
-          "acceptedAnswers": [
-            "riponili"
+            "ti"
           ]
         }
       ],
       "wordBank": true,
-      "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Manche Wörter brauchst du mehrmals."
+      "promptHelp": "Am nächsten Tag ruft Silvia Rocco an. Ergänze den Dialog mit den vorgegebenen Pronomen. Manche Wörter brauchst du mehrmals."
     }
   ]
 }

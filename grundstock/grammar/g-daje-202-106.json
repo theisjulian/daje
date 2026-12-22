@@ -48,66 +48,96 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "A: [[g1]] (vedere, passato prossimo) il programma del festival?\nB: Sì, l’[[g2]] (leggere, passato prossimo) stamattina. Ci [[g3]] (essere, presente) due incontri interessanti.\nA: Il primo [[g4]] (cominciare, presente) alle cinque. Lo prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? Le [[g5]] (portare, presente) tu?\nA: Le porto io. I cartelloni invece li [[g6]] (avere, presente) Sara.\nB: Allora le telefono e le [[g7]] (chiedere, presente) di arrivare un po’ prima.\nA: Bene. Ti [[g8]] (andare, presente) di mangiare qualcosa dopo?\nB: Volentieri, ma non [[g9]] (volere, presente) tornare tardi. Domani mi [[g10]] (alzare, presente) presto.\nA: Possiamo prendere una pizza e dividerla. Tu preferisci quella con le verdure?\nB: Sì. Se il locale è pieno, compriamo due panini e li mangiamo nel parco.\nA: D’accordo. Ci vediamo davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora sono ancora sul bus. Facciamo alle quattro e quarantacinque?\nA: Va bene. Ti mando un messaggio quando arrivo.\nB: Perfetto. Se incontri Sara, dille che ho trovato il suo quaderno. Glielo restituisco domani.",
+   "text": "A: Hai visto il programma del festival?\nB: Sì, l’ho letto stamattina. Ci sono due incontri interessanti.\nA: Il primo comincia alle cinque. Lo prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? Le porti tu?\nA: Le porto io. I cartelloni invece li ha Sara.\nB: Allora le telefono e le chiedo di arrivare un po’ prima.\nA: Bene. Ti va di mangiare qualcosa dopo?\nB: Volentieri, ma non [[g1]] (volere, presente) tornare tardi. Domani mi [[g2]] (alzarsi, presente) presto.\nA: [[g3]] (potere, presente) prendere una pizza e dividerla. Tu [[g4]] (preferire, presente) quella con le verdure?\nB: Sì. Se il locale [[g5]] (essere, presente) pieno, [[g6]] (comprare, presente) due panini e li [[g7]] (mangiare, presente) nel parco.\nA: D’accordo. Ci [[g8]] (vedersi, presente) davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora [[g9]] (essere, presente) ancora sul bus. [[g10]] (fare, presente) alle quattro e quarantacinque?\nA: Va bene. Ti [[g11]] (mandare, presente) un messaggio quando [[g12]] (arrivare, presente).\nB: Perfetto. Se [[g13]] (incontrare, presente) Sara, dille che [[g14]] (trovare, passato prossimo) il suo quaderno. Glielo [[g15]] (restituire, presente) domani.",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "Hai visto"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "ho letto"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "sono"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "comincia"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "porti"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "ha"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "chiedo"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "va"
-     ]
-    },
-    {
-     "id": "g9",
      "acceptedAnswers": [
       "voglio"
      ]
     },
     {
-     "id": "g10",
+     "id": "g2",
      "acceptedAnswers": [
       "alzo"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "Possiamo"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "preferisci"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "è"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "compriamo"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "mangiamo"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "vediamo"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "sono"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "Facciamo"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "mando"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "arrivo"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "incontri"
+     ]
+    },
+    {
+     "id": "g14",
+     "acceptedAnswers": [
+      "ho trovato"
+     ]
+    },
+    {
+     "id": "g15",
+     "acceptedAnswers": [
+      "restituisco"
      ]
     }
    ]

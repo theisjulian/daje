@@ -176,9 +176,9 @@
   {
    "id": "q2",
    "type": "gap_fill",
-   "prompt": "Completa anche il passato prossimo (prima persona singolare).",
-   "promptHelp": "Ergänze auch das passato prossimo (1. Person Singular).",
-   "text": "1. accendere · io · passato prossimo → [[g1]]\n2. aggiungere · io · passato prossimo → [[g2]]\n3. aprire · io · passato prossimo → [[g3]]\n4. bere · io · passato prossimo → [[g4]]\n5. chiedere · io · passato prossimo → [[g5]]\n6. chiudere · io · passato prossimo → [[g6]]\n7. decidere · io · passato prossimo → [[g7]]\n8. descrivere · io · passato prossimo → [[g8]]\n9. dire · io · passato prossimo → [[g9]]\n10. discutere · io · passato prossimo → [[g10]]\n11. dividere · io · passato prossimo → [[g11]]\n12. esprimere · io · passato prossimo → [[g12]]\n13. essere · io · passato prossimo (maschile) → [[g13]]\n14. fare · io · passato prossimo → [[g14]]\n15. leggere · io · passato prossimo → [[g15]]\n16. muovere · io · passato prossimo → [[g16]]\n17. morire · io · passato prossimo (maschile) → [[g17]]\n18. nascere · io · passato prossimo (maschile) → [[g18]]\n19. vedere · io · passato prossimo → [[g19]]\n20. mettere · io · passato prossimo → [[g20]]",
+   "prompt": "Completa anche il passato prossimo (io, soggetto maschile).",
+   "promptHelp": "Ergänze auch das passato prossimo (ich, männliches Subjekt).",
+   "text": "1. accendere · io · passato prossimo → [[g1]]\n2. aggiungere · io · passato prossimo → [[g2]]\n3. aprire · io · passato prossimo → [[g3]]\n4. bere · io · passato prossimo → [[g4]]\n5. chiedere · io · passato prossimo → [[g5]]\n6. chiudere · io · passato prossimo → [[g6]]\n7. decidere · io · passato prossimo → [[g7]]\n8. descrivere · io · passato prossimo → [[g8]]\n9. dire · io · passato prossimo → [[g9]]\n10. discutere · io · passato prossimo → [[g10]]\n11. dividere · io · passato prossimo → [[g11]]\n12. esprimere · io · passato prossimo → [[g12]]\n13. essere · io · passato prossimo → [[g13]]\n14. fare · io · passato prossimo → [[g14]]\n15. leggere · io · passato prossimo → [[g15]]\n16. muovere · io · passato prossimo → [[g16]]\n17. morire · io · passato prossimo → [[g17]]\n18. nascere · io · passato prossimo → [[g18]]\n19. vedere · io · passato prossimo → [[g19]]\n20. mettere · io · passato prossimo → [[g20]]",
    "gaps": [
     {
      "id": "g1",

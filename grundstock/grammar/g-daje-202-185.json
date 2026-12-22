@@ -46,96 +46,77 @@
     {
       "id": "q1",
       "type": "gap_fill",
-      "prompt": "Completa il testo con le parole date. Alcune parole si usano più volte.",
-      "text": "Ciao Rocco, sono uscita prima del previsto perché [[g1]] hanno chiamata dalla scuola. [[g2]] lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: [[g3]] e [[g4]] vicino alla parete, ma non appenderli ancora. La colla è nell’armadio; [[g5]] soltanto sui fogli di prova. Ho comprato nuove forbici: le trovi nella scatola blu. [[g6]] prima di distribuirle. Se arriva Emma, [[g7]] che il suo gruppo lavorerà vicino alla finestra. Ho già telefonato a suo padre e gli ho spiegato l’orario.\nPer favore, prepara i tavoli e lascia libero il passaggio. Non spostare la pianta: ieri l’ho sistemata lì perché riceve più luce. I libri [[g8]] ho messi sullo scaffale; scegli quelli con le immagini grandi e [[g9]] al gruppo. Se qualcuno [[g10]] chiede un foglio, [[g11]] quelli nel primo cassetto. Ricordati di fare una pausa e non preoccuparti se non finite tutto. [[g12]] interessa che tutti partecipino. [[g13]] soltanto se c’è un problema urgente; altrimenti [[g14]] sentiamo quando torno. Alla fine raccogli gli strumenti, contali e riponili nella scatola. Chiudi le finestre, spegni le luci e lascia la chiave alla reception. Grazie per il tuo aiuto, Silvia.",
+      "prompt": "Rocco risponde a Silvia. Completa con il participio passato dei verbi tra parentesi. Attenzione: con lo, la, li, le il participio si accorda.",
+      "text": "Ciao Silvia, ho fatto tutto. I cartelloni li ho [[g1]] (prendere) e li ho [[g2]] (mettere) vicino alla parete, ma non li ho [[g3]] (appendere). La colla l’ho [[g4]] (usare) soltanto sui fogli di prova. Le forbici le ho [[g5]] (trovare) nella scatola blu e le ho [[g6]] (controllare) prima di distribuirle. Emma è arrivata alle tre: l’ho [[g7]] (salutare) e le ho detto che il suo gruppo lavora vicino alla finestra. La pianta non l’ho [[g8]] (spostare). I libri con le immagini grandi li ho [[g9]] (portare) al gruppo. Alla fine ho raccolto gli strumenti, li ho [[g10]] (contare) e li ho [[g11]] (riporre) nella scatola. Ho chiuso le finestre e ho lasciato la chiave alla reception. A domani, Rocco.",
       "gaps": [
         {
           "id": "g1",
           "acceptedAnswers": [
-            "mi"
+            "presi"
           ]
         },
         {
           "id": "g2",
           "acceptedAnswers": [
-            "Ti"
+            "messi"
           ]
         },
         {
           "id": "g3",
           "acceptedAnswers": [
-            "prendili"
+            "appesi"
           ]
         },
         {
           "id": "g4",
           "acceptedAnswers": [
-            "mettili"
+            "usata"
           ]
         },
         {
           "id": "g5",
           "acceptedAnswers": [
-            "usala"
+            "trovate"
           ]
         },
         {
           "id": "g6",
           "acceptedAnswers": [
-            "Controllale"
+            "controllate"
           ]
         },
         {
           "id": "g7",
           "acceptedAnswers": [
-            "dille"
+            "salutata"
           ]
         },
         {
           "id": "g8",
           "acceptedAnswers": [
-            "li"
+            "spostata"
           ]
         },
         {
           "id": "g9",
           "acceptedAnswers": [
-            "portali"
+            "portati"
           ]
         },
         {
           "id": "g10",
           "acceptedAnswers": [
-            "ti"
+            "contati"
           ]
         },
         {
           "id": "g11",
           "acceptedAnswers": [
-            "dagli"
-          ]
-        },
-        {
-          "id": "g12",
-          "acceptedAnswers": [
-            "Mi"
-          ]
-        },
-        {
-          "id": "g13",
-          "acceptedAnswers": [
-            "Scrivimi"
-          ]
-        },
-        {
-          "id": "g14",
-          "acceptedAnswers": [
-            "ci"
+            "riposti"
           ]
         }
       ],
-      "wordBank": true,
-      "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Manche Wörter brauchst du mehrmals."
+      "promptHelp": "Rocco antwortet Silvia. Ergänze das Partizip Perfekt der Verben in Klammern. Achtung: Nach lo, la, li, le wird das Partizip angeglichen."
     }
   ]
 }

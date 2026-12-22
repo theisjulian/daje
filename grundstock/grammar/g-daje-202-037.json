@@ -70,7 +70,7 @@
   {
    "id": "q1r4",
    "type": "open_answer",
-   "prompt": "Quale corso dura tre incontri?",
+   "prompt": "Quale corso comprende tre incontri?",
    "promptHelp": "Welcher Kurs umfasst drei Treffen?",
    "modelAnswer": "Sguardi di sabato.",
    "lines": 3
@@ -93,6 +93,6 @@
   }
  ],
  "reading": {
-  "text": "A — OFFICINA FOTO. Il corso per principianti si svolge il lunedì e il giovedì dalle diciotto alle diciannove e trenta. Dura quattro settimane e costa sessanta euro. Ogni gruppo ha al massimo dieci persone. È possibile usare una macchina fotografica o il telefono. La prima lezione presenta luce e inquadratura; le altre includono brevi esercizi all’aperto. In caso di pioggia si lavora nella sala del centro. Non sono previste lezioni di prova gratuite. I partecipanti ricevono una scheda con il programma.\nB — SGUARDI DI SABATO. Questo laboratorio gratuito comprende tre incontri di due ore, sempre il sabato mattina. Si lavora soltanto con il telefono. Non è necessario conoscere programmi di fotografia. Il gruppo può ospitare fino a quindici persone. Ogni partecipante sceglie un oggetto del quartiere e lo fotografa da punti di vista diversi. Nell’ultimo incontro, tutti presentano cinque immagini e spiegano la scelta. Per partecipare bisogna prenotare; chi non può venire è invitato ad avvisare il centro. I due corsi sono offerte immaginarie create per l’esercizio, non annunci reali."
+  "text": "A — OFFICINA FOTO. Il corso per principianti si svolge il lunedì e il giovedì dalle diciotto alle diciannove e trenta. Dura quattro settimane e costa sessanta euro. Ogni gruppo ha al massimo dieci persone. È possibile usare una macchina fotografica o il telefono. La prima lezione presenta luce e inquadratura; le altre includono brevi esercizi all’aperto. In caso di pioggia si lavora nella sala del centro. Non sono previste lezioni di prova gratuite. I partecipanti ricevono una scheda con il programma.\nB — SGUARDI DI SABATO. Questo laboratorio gratuito comprende tre incontri di due ore, sempre il sabato mattina. Si lavora soltanto con il telefono. Non è necessario conoscere programmi di fotografia. Il gruppo può ospitare fino a quindici persone. Ogni partecipante sceglie un oggetto del quartiere e lo fotografa da punti di vista diversi. Nell’ultimo incontro, tutti presentano cinque immagini e spiegano la scelta. Per partecipare bisogna prenotare; chi non può venire è invitato ad avvisare il centro."
  }
 }

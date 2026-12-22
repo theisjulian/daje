@@ -48,12 +48,12 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Ciao redazione, mi [[g1]] (essere, presente) successa una cosa spiacevole. [[g2]] (leggere, passato prossimo) un messaggio del mio gruppo e [[g3]] (pensare, passato prossimo): «I compagni [[g4]] (volere, presente) lavorare senza di me». [[g5]] (arrabbiarsi, passato prossimo) e [[g6]] (rispondere, passato prossimo) troppo in fretta. [[g7]] (scrivere, passato prossimo) che il progetto non mi interessava più. Poi una compagna mi [[g8]] (telefonare, passato prossimo) e mi ha spiegato la situazione: l’incontro era soltanto per chi doveva montare il video. Io, invece, dovevo preparare il testo con un altro compagno. Poi ho letto l’ultimo messaggio: i compiti erano indicati chiaramente.\nAdesso mi vergogno un po’. I miei amici mi conoscono e sanno che tengo molto al progetto, però le mie parole li hanno feriti. Ho chiesto scusa nella chat e ho proposto di parlarne a scuola. La mia compagna mi ha risposto con gentilezza. Mi ha detto che anche lei qualche volta interpreta male un messaggio breve. Domani incontrerò gli altri e ascolterò quello che vogliono dirmi. La prossima volta leggerò tutto con calma e farò una domanda prima di reagire. Non voglio decidere al posto degli altri che cosa pensano. Un saluto, Chiara.",
+   "text": "Ciao redazione, mi [[g1]] (succedere, passato prossimo) una cosa spiacevole. [[g2]] (leggere, passato prossimo) un messaggio del mio gruppo e [[g3]] (pensare, passato prossimo): «I compagni [[g4]] (volere, presente) lavorare senza di me». [[g5]] (arrabbiarsi, passato prossimo) e [[g6]] (rispondere, passato prossimo) troppo in fretta. [[g7]] (scrivere, passato prossimo) che il progetto non mi interessava più. Poi una compagna mi [[g8]] (telefonare, passato prossimo) e mi ha spiegato la situazione: l’incontro era soltanto per chi doveva montare il video. Io, invece, dovevo preparare il testo con un altro compagno. Poi ho letto l’ultimo messaggio: i compiti erano indicati chiaramente.\nAdesso mi vergogno un po’. I miei amici mi conoscono e sanno che tengo molto al progetto, però le mie parole li hanno feriti. Ho chiesto scusa nella chat e ho proposto di parlarne a scuola. La mia compagna mi ha risposto con gentilezza. Mi ha detto che anche lei qualche volta interpreta male un messaggio breve. Domani incontrerò gli altri e ascolterò quello che vogliono dirmi. La prossima volta leggerò tutto con calma e farò una domanda prima di reagire. Non voglio decidere al posto degli altri che cosa pensano. Un saluto, Chiara.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "è"
+      "è successa"
      ]
     },
     {

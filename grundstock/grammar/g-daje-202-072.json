@@ -50,35 +50,35 @@
    "items": [
     {
      "id": "p1",
-     "text": "Visitatore: Buongiorno, vorrei informazioni sul corso serale."
+     "text": "Visitatrice: Scusi, dove si svolgono le lezioni di fotografia?"
     },
     {
      "id": "p2",
-     "text": "Addetta: Certo. Le lezioni cominciano alle diciotto e trenta."
+     "text": "Addetto: Nella sala al primo piano. Può salire dalle scale a sinistra."
     },
     {
      "id": "p3",
-     "text": "Visitatore: Bene, a quell’ora sono libero. Quanto dura il corso?"
+     "text": "Visitatrice: Le scale? Ho una borsa pesante: c’è anche un ascensore?"
     },
     {
      "id": "p4",
-     "text": "Addetta: Dura quattro settimane, con due incontri alla settimana."
+     "text": "Addetto: Sì, è dietro la reception."
     },
     {
      "id": "p5",
-     "text": "Visitatore: E devo portare una macchina fotografica?"
+     "text": "Visitatrice: Grazie. E fino a che ora è aperto il centro oggi?"
     },
     {
      "id": "p6",
-     "text": "Addetta: No, può usare anche il telefono."
+     "text": "Addetto: Oggi fino alle sette; il sabato chiudiamo a mezzogiorno."
     },
     {
      "id": "p7",
-     "text": "Visitatore: Perfetto. Dove posso iscrivermi?"
+     "text": "Visitatrice: Allora torno sabato mattina per iscrivermi."
     },
     {
      "id": "p8",
-     "text": "Addetta: Alla reception. Compili il modulo e lo consegni lì."
+     "text": "Addetto: Va bene. Porti un documento, per favore."
     }
    ],
    "promptHelp": "Stelle eine sinnvolle Reihenfolge her. Achte auf Fragen, Antworten und Zeitangaben."

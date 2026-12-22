@@ -46,99 +46,90 @@
   {
    "id": "q1",
    "type": "gap_choice",
-   "prompt": "Scegli la forma del passato prossimo corretta nel contesto.",
-   "promptHelp": "Wähle die passende Form des passato prossimo.",
-   "text": "Ieri pomeriggio una classe [[g1]] (visitare, passato prossimo) il centro culturale per preparare una mostra. Gli studenti portavano fotografie, disegni e una scatola di vecchie cartoline. Quando [[g2]] (arrivare, passato prossimo) nella sala, mancava proprio la scatola. La professoressa [[g3]] (chiedere, passato prossimo) a tutti di controllare le borse. Due ragazzi [[g4]] (tornare, passato prossimo) all’ingresso, mentre gli altri cercavano vicino ai tavoli. Una volontaria [[g5]] (ricordare, passato prossimo) che un gruppo precedente usava una scatola simile. [[g6]] (telefonare, passato prossimo) al responsabile e gli [[g7]] (spiegare, passato prossimo) il problema. Il responsabile [[g8]] (guardare, passato prossimo) nel suo ufficio e [[g9]] (trovare, passato prossimo) due scatole sullo scaffale. Una conteneva fogli bianchi; l’altra era quella della classe. Un collega [[g10]] (dire, passato prossimo): «Ho spostato la scatola per liberare il passaggio». La volontaria è scesa nella sala e ha consegnato le cartoline agli studenti. Tutti hanno controllato il contenuto: non mancava nulla. Prima di cominciare il lavoro, una studentessa ha scritto il nome della classe su un’etichetta. Alla fine del pomeriggio la mostra era pronta. La professoressa ha ringraziato i volontari e gli studenti hanno fotografato il loro lavoro. È un episodio inventato per l’esercizio.",
+   "prompt": "Scegli la forma corretta del passato prossimo.",
+   "promptHelp": "Wähle die richtige Form des passato prossimo.",
+   "text": "Ieri pomeriggio una classe ha visitato il centro culturale per preparare una mostra. Gli studenti portavano fotografie, disegni e una scatola di vecchie cartoline. Quando sono arrivati nella sala, mancava proprio la scatola. La professoressa ha chiesto a tutti di controllare le borse. Due ragazzi sono tornati all’ingresso, mentre gli altri cercavano vicino ai tavoli. Una volontaria ha ricordato che un gruppo precedente usava una scatola simile. Ha telefonato al responsabile e gli ha spiegato il problema. Il responsabile ha guardato nel suo ufficio e [[g1]] (trovare) due scatole sullo scaffale. Una conteneva fogli bianchi; l’altra era quella della classe. Un collega [[g2]] (dire): «[[g3]] (spostare) la scatola per liberare il passaggio». La volontaria [[g4]] (scendere) nella sala e [[g5]] (consegnare) le cartoline agli studenti. Tutti [[g6]] (controllare) il contenuto: non mancava nulla. Prima di cominciare il lavoro, una studentessa [[g7]] (scrivere) il nome della classe su un’etichetta. Alla fine del pomeriggio la mostra era pronta. La professoressa [[g8]] (ringraziare) i volontari e gli studenti [[g9]] (fotografare) il loro lavoro.",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "ha visitato",
-      "è visitato",
-      "visitava"
-     ],
-     "answer": "ha visitato"
-    },
-    {
-     "id": "g2",
-     "options": [
-      "sono arrivati",
-      "hanno arrivato",
-      "arrivavano"
-     ],
-     "answer": "sono arrivati"
-    },
-    {
-     "id": "g3",
-     "options": [
-      "è chiesta",
-      "chiedeva",
-      "ha chiesto"
-     ],
-     "answer": "ha chiesto"
-    },
-    {
-     "id": "g4",
-     "options": [
-      "hanno tornato",
-      "tornavano",
-      "sono tornati"
-     ],
-     "answer": "sono tornati"
-    },
-    {
-     "id": "g5",
-     "options": [
-      "ricordava",
-      "ha ricordato",
-      "è ricordata"
-     ],
-     "answer": "ha ricordato"
-    },
-    {
-     "id": "g6",
-     "options": [
-      "Ha telefonato",
-      "È telefonato",
-      "Telefonava"
-     ],
-     "answer": "Ha telefonato"
-    },
-    {
-     "id": "g7",
-     "options": [
-      "è spiegato",
-      "spiegava",
-      "ha spiegato"
-     ],
-     "answer": "ha spiegato"
-    },
-    {
-     "id": "g8",
-     "options": [
-      "ha guardato",
-      "è guardato",
-      "guardava"
-     ],
-     "answer": "ha guardato"
-    },
-    {
-     "id": "g9",
-     "options": [
-      "trovava",
       "ha trovato",
-      "è trovato"
+      "è trovato",
+      "hanno trovato"
      ],
      "answer": "ha trovato"
     },
     {
-     "id": "g10",
+     "id": "g2",
      "options": [
-      "diceva",
+      "è detto",
       "ha detto",
-      "è detto"
+      "ha diceto"
      ],
      "answer": "ha detto"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "Sono spostato",
+      "Ho spostato",
+      "Ha spostato"
+     ],
+     "answer": "Ho spostato"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "ha scesa",
+      "è sceso",
+      "è scesa"
+     ],
+     "answer": "è scesa"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "ha consegnato",
+      "è consegnata",
+      "hanno consegnato"
+     ],
+     "answer": "ha consegnato"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "ha controllato",
+      "hanno controllato",
+      "sono controllati"
+     ],
+     "answer": "hanno controllato"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "ha scritto",
+      "ha scrivuto",
+      "è scritta"
+     ],
+     "answer": "ha scritto"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "è ringraziata",
+      "hanno ringraziato",
+      "ha ringraziato"
+     ],
+     "answer": "ha ringraziato"
+    },
+    {
+     "id": "g9",
+     "options": [
+      "sono fotografati",
+      "hanno fotografato",
+      "ha fotografato"
+     ],
+     "answer": "hanno fotografato"
     }
    ]
   }

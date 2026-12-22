@@ -46,7 +46,7 @@
   {
    "id": "q1a",
    "type": "categorize",
-   "prompt": "Classifica le parole secondo il significato indicato. Nei casi in cui sono possibili più usi, spiega la tua scelta. (parte 1/2)",
+   "prompt": "Classifica le parole secondo il significato indicato. (parte 1/2)",
    "categories": [
     {
      "id": "c2",
@@ -119,13 +119,13 @@
      "category": "c3"
     }
    ],
-   "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. Wenn mehrere Verwendungen möglich sind, begründe deine Wahl. (Teil 1/2)"
+   "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "categorize",
-   "prompt": "Classifica le parole secondo il significato indicato. Nei casi in cui sono possibili più usi, spiega la tua scelta. (parte 2/2)",
-   "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. Wenn mehrere Verwendungen möglich sind, begründe deine Wahl. (Teil 2/2)",
+   "prompt": "Classifica le parole secondo il significato indicato. (parte 2/2)",
+   "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 2/2)",
    "categories": [
     {
      "id": "c1",

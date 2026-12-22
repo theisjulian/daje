@@ -46,7 +46,7 @@
     {
       "id": "q1",
       "type": "categorize",
-      "prompt": "Analizza le espressioni nel contesto. Indica la funzione, il referente o il significato richiesto dalla tabella.",
+      "prompt": "Leggi le espressioni del testo. Indicano un’azione abituale o uno stato/sfondo (sentimenti, descrizione)?",
       "categories": [
         {
           "id": "c1",
@@ -119,7 +119,7 @@
           "category": "c1"
         }
       ],
-      "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib die Funktion, den Bezug (worauf oder auf wen sich der Ausdruck bezieht) oder die Bedeutung an, wie es die Tabelle verlangt."
+      "promptHelp": "Lies die Ausdrücke aus dem Text. Bezeichnen sie eine gewohnheitsmäßige Handlung oder einen Zustand/Hintergrund (Gefühle, Beschreibung)?"
     }
   ],
   "reading": {

@@ -46,179 +46,68 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con gli articoli e le preposizioni articolate.",
-   "promptHelp": "Ergänze den Text mit Artikeln und Präpositionen mit Artikel (preposizioni articolate).",
-   "text": "Lunedì ho ordinato alcuni materiali per la mostra [[g1]] classe. [[g2]] sito [[g3]] negozio la consegna era prevista per giovedì. Ho ricevuto [[g4]] conferma e ho comunicato [[g5]] data [[g6]] compagni. Giovedì, però, [[g7]] pacco non è arrivato. Ho controllato [[g8]] messaggio [[g9]] corriere: la via era corretta, ma il corriere non aveva trovato [[g10]] numero dell’edificio. Mi sono accorto di [[g11]] errore [[g12]] modulo: mancava [[g13]] numero dell’edificio. Ho telefonato [[g14]] servizio clienti e ho spiegato [[g15]] problema. L’addetta ha corretto [[g16]] dati e ha confermato la consegna per [[g17]] giorno seguente.\n[[g18]] frattempo [[g19]] classe ha preparato [[g20]] soluzione provvisoria. Abbiamo usato cartoncini già disponibili [[g21]] scuola e abbiamo spostato [[g22]] lavoro più impegnativo [[g23]] pomeriggio di venerdì. Quando [[g24]] corriere è arrivato, due compagni hanno controllato [[g25]] contenuto [[g26]] scatola. C’erano tutti i materiali, tranne un rotolo di carta. L’abbiamo segnalato al negozio, che ha risposto subito. Alla fine la mostra è stata pronta in tempo. Ho imparato a controllare l’indirizzo prima di inviare un ordine e a non organizzare tutto intorno a una sola consegna. Il racconto è inventato e non descrive un’azienda reale.",
+   "prompt": "Completa il testo con le preposizioni semplici (di, a, da, in, con, su, per, tra/fra).",
+   "promptHelp": "Ergänze den Text mit einfachen Präpositionen (di, a, da, in, con, su, per, tra/fra).",
+   "text": "Lunedì ho ordinato alcuni materiali [[g1]] la mostra della classe. Sul sito del negozio la consegna era prevista [[g2]] giovedì. Ho ricevuto una conferma e ho comunicato la data ai compagni. Giovedì, però, il pacco non è arrivato. Ho controllato il messaggio del corriere: la via era corretta, ma il corriere non aveva trovato l’edificio. Mi sono accorto [[g3]] un errore nel modulo: mancava il numero dell’edificio. Ho telefonato al servizio clienti e ho spiegato il problema. L’addetta ha corretto i dati e ha confermato la consegna per il giorno seguente.\nNel frattempo la classe ha preparato una soluzione provvisoria. Abbiamo usato cartoncini già disponibili nella scuola e abbiamo spostato il lavoro più impegnativo al pomeriggio [[g4]] venerdì. Quando il corriere è arrivato, due compagni hanno controllato il contenuto della scatola. C’erano tutti i materiali, tranne un rotolo [[g5]] carta. L’abbiamo segnalato al negozio, che ha risposto subito. Alla fine la mostra è stata pronta [[g6]] tempo. Ho imparato [[g7]] controllare l’indirizzo prima [[g8]] inviare un ordine e [[g9]] non organizzare tutto intorno [[g10]] una sola consegna.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "della"
+      "per"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "Sul",
-      "Nel"
+      "per"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "del"
+      "di"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "una",
-      "la"
+      "di"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "la",
-      "una"
+      "di"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "ai"
+      "in"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "il",
-      "un"
+      "a"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "il",
-      "un"
+      "di"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "del"
+      "a"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "il",
-      "un"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "un"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "nel",
-      "sul"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "il",
-      "un"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "al"
-     ]
-    },
-    {
-     "id": "g15",
-     "acceptedAnswers": [
-      "il",
-      "un"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "i"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "il",
-      "un"
-     ]
-    },
-    {
-     "id": "g18",
-     "acceptedAnswers": [
-      "Nel"
-     ]
-    },
-    {
-     "id": "g19",
-     "acceptedAnswers": [
-      "la",
-      "una"
-     ]
-    },
-    {
-     "id": "g20",
-     "acceptedAnswers": [
-      "una",
-      "la"
-     ]
-    },
-    {
-     "id": "g21",
-     "acceptedAnswers": [
-      "nella"
-     ]
-    },
-    {
-     "id": "g22",
-     "acceptedAnswers": [
-      "il",
-      "un"
-     ]
-    },
-    {
-     "id": "g23",
-     "acceptedAnswers": [
-      "al"
-     ]
-    },
-    {
-     "id": "g24",
-     "acceptedAnswers": [
-      "il",
-      "un"
-     ]
-    },
-    {
-     "id": "g25",
-     "acceptedAnswers": [
-      "il",
-      "un"
-     ]
-    },
-    {
-     "id": "g26",
-     "acceptedAnswers": [
-      "della"
+      "a"
      ]
     }
    ]

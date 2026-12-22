@@ -70,7 +70,7 @@
   {
    "id": "q1r4",
    "type": "open_answer",
-   "prompt": "Come si può dimostrare che un oggetto trovato è tuo?",
+   "prompt": "Come puoi dimostrare che un oggetto trovato è tuo?",
    "promptHelp": "Wie kannst du beweisen, dass ein Fundstück dir gehört?",
    "modelAnswer": "Descrivendo il colore e il giorno in cui è stato perso.",
    "lines": 3

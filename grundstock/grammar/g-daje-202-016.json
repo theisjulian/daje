@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "categorize",
-   "prompt": "Analizza le espressioni nel contesto. Indica la funzione, il referente o il significato richiesto dalla tabella.",
+   "prompt": "Leggi le espressioni del testo e classifica la parola dopo i due punti secondo la categoria grammaticale.",
    "categories": [
     {
      "id": "c1",
@@ -109,7 +109,7 @@
      "category": "c2"
     }
    ],
-   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib die Funktion, den Bezug (worauf oder auf wen sich der Ausdruck bezieht) oder die Bedeutung an, wie es die Tabelle verlangt."
+   "promptHelp": "Lies die Ausdrücke aus dem Text und ordne das Wort nach dem Doppelpunkt der passenden Wortart zu."
   }
  ],
  "reading": {

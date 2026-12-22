@@ -237,42 +237,42 @@
    "type": "gap_fill",
    "prompt": "Completa le forme del verbo al presente.",
    "promptHelp": "Ergänze die Verbformen im Präsens.",
-   "text": "31. preferire · io · presente → [[g1]]\n32. preferire · tu · presente → [[g2]]\n33. preferire · lui/lei · presente → [[g3]]\n34. preferire · noi · presente → [[g4]]\n35. preferire · voi · presente → [[g5]]\n36. preferire · loro · presente → [[g6]]",
+   "text": "31. fare · io · presente → [[g1]]\n32. fare · tu · presente → [[g2]]\n33. fare · lui/lei · presente → [[g3]]\n34. fare · noi · presente → [[g4]]\n35. fare · voi · presente → [[g5]]\n36. fare · loro · presente → [[g6]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "preferisco"
+      "faccio"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "preferisci"
+      "fai"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "preferisce"
+      "fa"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "preferiamo"
+      "facciamo"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "preferite"
+      "fate"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "preferiscono"
+      "fanno"
      ]
     }
    ]

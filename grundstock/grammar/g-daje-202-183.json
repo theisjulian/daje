@@ -48,114 +48,108 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Il prossimo mese il nostro quartiere [[g1]] (ospitare, futuro) una giornata di scambio di competenze. L’iniziativa qui descritta [[g2]] (essere, presente) immaginaria. Gli abitanti [[g3]] (potere, futuro) insegnare qualcosa che [[g4]] (sapere, presente) fare: cucire un bottone, riparare una ruota, raccontare una storia o disegnare una mappa. Il centro culturale [[g5]] (aprire, futuro) le sale alle nove. I volontari [[g6]] (preparare, futuro) i tavoli e [[g7]] (distribuire, futuro) il programma. Ogni partecipante [[g8]] (scegliere, futuro) due attività e [[g9]] (ricevere, futuro) una scheda per gli appunti. Non ci [[g10]] (essere, futuro) una classifica. Le persone [[g11]] (lavorare, futuro) in piccoli gruppi e cambieranno stanza dopo un’ora.\nLa mattina una sarta [[g12]] (mostrare, futuro) alcune riparazioni semplici; due studenti [[g13]] (spiegare, futuro) come registrare un’intervista. Nel cortile un gruppo [[g14]] (costruire, futuro) cassette per le piante. Chi [[g15]] (preferire, futuro) leggere [[g16]] (trovare, futuro) uno spazio tranquillo con racconti brevi. A mezzogiorno tutti [[g17]] (fare, futuro) una pausa. Nel pomeriggio i gruppi [[g18]] (presentare, futuro) quello che hanno imparato. Gli organizzatori raccoglieranno le proposte e pubblicheranno un resoconto senza dati personali. Io parteciperò al laboratorio di mappe; mia sorella porterà vecchie stoffe e mio padre aiuterà a sistemare le sedie. Se pioverà, useremo soltanto gli spazi interni. Alla fine avremo nuove idee e forse conosceremo meglio i nostri vicini.",
+   "text": "Il prossimo mese il nostro quartiere ospiterà una giornata di scambio di competenze. Gli abitanti potranno insegnare qualcosa che [[g1]] (sapere, presente) fare: cucire un bottone, riparare una ruota, raccontare una storia o disegnare una mappa. Il centro culturale aprirà le sale alle nove. I volontari prepareranno i tavoli e distribuiranno il programma. Ogni partecipante sceglierà due attività e riceverà una scheda per gli appunti. Non ci sarà una classifica. Le persone lavoreranno in piccoli gruppi e [[g2]] (cambiare, futuro) stanza dopo un’ora.\nLa mattina una sarta mostrerà alcune riparazioni semplici; due studenti [[g3]] (spiegare, futuro) come registrare un’intervista. Nel cortile un gruppo [[g4]] (costruire, futuro) cassette per le piante. Chi [[g5]] (preferire, futuro) leggere [[g6]] (trovare, futuro) uno spazio tranquillo con racconti brevi. A mezzogiorno tutti [[g7]] (fare, futuro) una pausa. Nel pomeriggio i gruppi [[g8]] (presentare, futuro) quello che hanno imparato. Gli organizzatori [[g9]] (raccogliere, futuro) le proposte e [[g10]] (pubblicare, futuro) un resoconto senza dati personali. Io [[g11]] (partecipare, futuro) al laboratorio di mappe; mia sorella [[g12]] (portare, futuro) vecchie stoffe e mio padre [[g13]] (aiutare, futuro) a sistemare le sedie. Se [[g14]] (piovere, futuro), [[g15]] (usare, futuro) soltanto gli spazi interni. Alla fine [[g16]] (avere, futuro) nuove idee e forse [[g17]] (conoscere, futuro) meglio i nostri vicini.",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "ospiterà"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "è"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "potranno"
-     ]
-    },
-    {
-     "id": "g4",
      "acceptedAnswers": [
       "sanno"
      ]
     },
     {
-     "id": "g5",
+     "id": "g2",
      "acceptedAnswers": [
-      "aprirà"
+      "cambieranno"
      ]
     },
     {
-     "id": "g6",
-     "acceptedAnswers": [
-      "prepareranno"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "distribuiranno"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "sceglierà"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "riceverà"
-     ]
-    },
-    {
-     "id": "g10",
-     "acceptedAnswers": [
-      "sarà"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "lavoreranno"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "mostrerà"
-     ]
-    },
-    {
-     "id": "g13",
+     "id": "g3",
      "acceptedAnswers": [
       "spiegheranno"
      ]
     },
     {
-     "id": "g14",
+     "id": "g4",
      "acceptedAnswers": [
       "costruirà"
      ]
     },
     {
-     "id": "g15",
+     "id": "g5",
      "acceptedAnswers": [
       "preferirà"
      ]
     },
     {
-     "id": "g16",
+     "id": "g6",
      "acceptedAnswers": [
       "troverà"
      ]
     },
     {
-     "id": "g17",
+     "id": "g7",
      "acceptedAnswers": [
       "faranno"
      ]
     },
     {
-     "id": "g18",
+     "id": "g8",
      "acceptedAnswers": [
       "presenteranno"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "raccoglieranno"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "pubblicheranno"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "parteciperò"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "porterà"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "aiuterà"
+     ]
+    },
+    {
+     "id": "g14",
+     "acceptedAnswers": [
+      "pioverà"
+     ]
+    },
+    {
+     "id": "g15",
+     "acceptedAnswers": [
+      "useremo"
+     ]
+    },
+    {
+     "id": "g16",
+     "acceptedAnswers": [
+      "avremo"
+     ]
+    },
+    {
+     "id": "g17",
+     "acceptedAnswers": [
+      "conosceremo"
      ]
     }
    ]

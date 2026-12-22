@@ -46,7 +46,7 @@
   {
    "id": "q1a",
    "type": "gap_fill",
-   "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. Esempio: portalo → portare + lo. (parte 1/3)",
+   "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. Esempio: aprilo → aprire + lo. (parte 1/3)",
    "text": "Comincia → [[g1]]\nScegli → [[g2]]\ncontrolla → [[g3]]\nLeggi → [[g4]]\nscrivi → [[g5]]\nNon copiare → [[g6]]\nPrepara → [[g7]]\naggiungi → [[g8]]\nPrendi → [[g9]]\ndisegna → [[g10]]",
    "gaps": [
     {
@@ -111,13 +111,13 @@
      ]
     }
    ],
-   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. Beispiel: portalo → portare + lo. (Teil 1/3)"
+   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. Beispiel: aprilo → aprire + lo. (Teil 1/3)"
   },
   {
    "id": "q1b",
    "type": "gap_fill",
-   "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. Esempio: portalo → portare + lo. (parte 2/3)",
-   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. Beispiel: portalo → portare + lo. (Teil 2/3)",
+   "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. Esempio: aprilo → aprire + lo. (parte 2/3)",
+   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. Beispiel: aprilo → aprire + lo. (Teil 2/3)",
    "text": "Lascia → [[g1]]\nnon bloccare → [[g2]]\nChiedi → [[g3]]\nriscrivila → [[g4]]\nMetti → [[g5]]\nusa → [[g6]]\nGuarda → [[g7]]\nverifica → [[g8]]\nPorta → [[g9]]",
    "gaps": [
     {
@@ -184,8 +184,8 @@
   {
    "id": "q1c",
    "type": "gap_fill",
-   "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. Esempio: portalo → portare + lo. (parte 3/3)",
-   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. Beispiel: portalo → portare + lo. (Teil 3/3)",
+   "prompt": "Trova le forme di comando indicate e scrivi l’infinito. Quando c’è un pronome, separalo dal verbo. Esempio: aprilo → aprire + lo. (parte 3/3)",
+   "promptHelp": "Finde die angegebenen Befehlsformen und schreibe den Infinitiv. Wenn ein Pronomen dabei ist, trenne es vom Verb. Beispiel: aprilo → aprire + lo. (Teil 3/3)",
    "text": "prova → [[g1]]\nAscolta → [[g2]]\nannota → [[g3]]\ncorreggi → [[g4]]\nsaluta → [[g5]]\nrispondi → [[g6]]\nammetti → [[g7]]\nraccogli → [[g8]]\nconserva → [[g9]]",
    "gaps": [
     {

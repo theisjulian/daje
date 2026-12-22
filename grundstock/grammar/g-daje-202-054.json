@@ -53,16 +53,16 @@
      "text": "gennaio"
     },
     {
+     "id": "o4",
+     "text": "giovedì"
+    },
+    {
      "id": "o2",
      "text": "aprile"
     },
     {
      "id": "o3",
      "text": "agosto"
-    },
-    {
-     "id": "o4",
-     "text": "giovedì"
     }
    ],
    "correctOptionId": "o4",
@@ -104,6 +104,10 @@
    "promptHelp": "Gruppe 3: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
+     "id": "o4",
+     "text": "sempre"
+    },
+    {
      "id": "o1",
      "text": "noi"
     },
@@ -114,10 +118,6 @@
     {
      "id": "o3",
      "text": "loro"
-    },
-    {
-     "id": "o4",
-     "text": "sempre"
     }
    ],
    "correctOptionId": "o4",
@@ -139,12 +139,12 @@
      "text": "bene"
     },
     {
-     "id": "o3",
-     "text": "qui"
-    },
-    {
      "id": "o4",
      "text": "felice"
+    },
+    {
+     "id": "o3",
+     "text": "qui"
     }
    ],
    "correctOptionId": "o4",
@@ -166,12 +166,12 @@
      "text": "penna"
     },
     {
-     "id": "o3",
-     "text": "gomma"
-    },
-    {
      "id": "o4",
      "text": "camicia"
+    },
+    {
+     "id": "o3",
+     "text": "gomma"
     }
    ],
    "correctOptionId": "o4",
@@ -185,6 +185,10 @@
    "promptHelp": "Gruppe 6: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
+     "id": "o4",
+     "text": "aprite"
+    },
+    {
      "id": "o1",
      "text": "arriviamo"
     },
@@ -195,10 +199,6 @@
     {
      "id": "o3",
      "text": "leggiamo"
-    },
-    {
-     "id": "o4",
-     "text": "aprite"
     }
    ],
    "correctOptionId": "o4",
@@ -243,16 +243,16 @@
      "text": "domani"
     },
     {
+     "id": "o4",
+     "text": "rosso"
+    },
+    {
      "id": "o2",
      "text": "ieri"
     },
     {
      "id": "o3",
      "text": "oggi"
-    },
-    {
-     "id": "o4",
-     "text": "rosso"
     }
    ],
    "correctOptionId": "o4",

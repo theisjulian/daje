@@ -48,7 +48,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Caro Leo, ho deciso che [[g1]] (volere, presente) organizzare meglio il mio tempo. In queste settimane studio molto e passo troppo tempo davanti allo schermo. Nelle mie giornate [[g2]] (mancare, presente) una pausa vera. Quando [[g3]] (finire, presente) i compiti, [[g4]] (controllare, presente) i messaggi e [[g5]] (cominciare, presente) subito un’altra attività. La sera [[g6]] (essere, presente) stanca, ma [[g7]] (avere, presente) la sensazione di non aver fatto quello che mi [[g8]] (piacere, presente).\nDa lunedì cambierò alcune abitudini. Prima [[g9]] (preparare, futuro) una lista breve e [[g10]] (scegliere, futuro) le attività più importanti. Non [[g11]] (riempire, futuro) ogni minuto. Due pomeriggi alla settimana [[g12]] (uscire, futuro) per una passeggiata e [[g13]] (lasciare, futuro) il telefono nello zaino. Riprenderò anche il mio quaderno di disegni. I miei amici mi [[g14]] (invitare, presente) spesso, però [[g15]] (rispondere, presente) che non [[g16]] (avere, presente) tempo; d’ora in poi [[g17]] (accettare, futuro) qualche invito e [[g18]] (proporre, futuro) incontri semplici. Non [[g19]] (servire, presente) organizzare una giornata intera: a volte basta mezz’ora insieme.\nDurante i miei spostamenti [[g20]] (leggere, futuro) qualcosa, se [[g21]] (avere, futuro) voglia, ma non trasformerò ogni viaggio in un altro compito. Nel fine settimana [[g22]] (controllare, futuro) il programma della settimana successiva e [[g23]] (lasciare, futuro) spazio agli imprevisti. [[g24]] (sapere, presente) che non riuscirò a cambiare tutto subito. Se una scelta non funzionerà, la modificherò. Il mio obiettivo non è fare sempre di più: è capire che cosa conta per me. Tu come organizzi le tue pause? Mi interessa conoscere le tue idee. Scrivimi quando hai un momento. A presto, Eva.",
+   "text": "Caro Leo, ho deciso che [[g1]] (volere, presente) organizzare meglio il mio tempo. In queste settimane studio molto e passo troppo tempo davanti allo schermo. Nelle mie giornate [[g2]] (mancare, presente) una pausa vera. Quando [[g3]] (finire, presente) i compiti, [[g4]] (controllare, presente) i messaggi e [[g5]] (cominciare, presente) subito un’altra attività. La sera [[g6]] (essere, presente) stanca, ma [[g7]] (avere, presente) la sensazione di non aver fatto quello che mi [[g8]] (piacere, presente).\nDa lunedì [[g9]] (cambiare, futuro) alcune abitudini. Prima preparerò una lista breve e sceglierò le attività più importanti. Non riempirò ogni minuto. Due pomeriggi alla settimana uscirò per una passeggiata e lascerò il telefono nello zaino. [[g10]] (riprendere, futuro) anche il mio quaderno di disegni. I miei amici mi [[g11]] (invitare, presente) spesso, però [[g12]] (rispondere, presente) che non [[g13]] (avere, presente) tempo; d’ora in poi accetterò qualche invito e proporrò incontri semplici. Non [[g14]] (servire, presente) organizzare una giornata intera: a volte [[g15]] (bastare, presente) mezz’ora insieme.\nDurante i miei spostamenti leggerò qualcosa, se avrò voglia, ma non [[g16]] (trasformare, futuro) ogni viaggio in un altro compito. Nel fine settimana controllerò il programma della settimana successiva e lascerò spazio agli imprevisti. [[g17]] (sapere, presente) che non riuscirò a cambiare tutto subito. Se una scelta non [[g18]] (funzionare, futuro), la [[g19]] (modificare, futuro). Il mio obiettivo non è fare sempre di più: è capire che cosa [[g20]] (contare, presente) per me. Tu come [[g21]] (organizzare, presente) le tue pause? Mi interessa conoscere le tue idee. Scrivimi quando [[g22]] (avere, presente) un momento. A presto, Eva.",
    "gaps": [
     {
      "id": "g1",
@@ -101,97 +101,85 @@
     {
      "id": "g9",
      "acceptedAnswers": [
-      "preparerò"
+      "cambierò"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "sceglierò"
+      "Riprenderò"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "riempirò"
+      "invitano"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "uscirò"
+      "rispondo"
      ]
     },
     {
      "id": "g13",
      "acceptedAnswers": [
-      "lascerò"
+      "ho"
      ]
     },
     {
      "id": "g14",
      "acceptedAnswers": [
-      "invitano"
+      "serve"
      ]
     },
     {
      "id": "g15",
      "acceptedAnswers": [
-      "rispondo"
+      "basta"
      ]
     },
     {
      "id": "g16",
      "acceptedAnswers": [
-      "ho"
+      "trasformerò"
      ]
     },
     {
      "id": "g17",
      "acceptedAnswers": [
-      "accetterò"
+      "So"
      ]
     },
     {
      "id": "g18",
      "acceptedAnswers": [
-      "proporrò"
+      "funzionerà"
      ]
     },
     {
      "id": "g19",
      "acceptedAnswers": [
-      "serve"
+      "modificherò"
      ]
     },
     {
      "id": "g20",
      "acceptedAnswers": [
-      "leggerò"
+      "conta"
      ]
     },
     {
      "id": "g21",
      "acceptedAnswers": [
-      "avrò"
+      "organizzi"
      ]
     },
     {
      "id": "g22",
      "acceptedAnswers": [
-      "controllerò"
-     ]
-    },
-    {
-     "id": "g23",
-     "acceptedAnswers": [
-      "lascerò"
-     ]
-    },
-    {
-     "id": "g24",
-     "acceptedAnswers": [
-      "So"
+      "hai"
      ]
     }
    ]
@@ -201,7 +189,7 @@
    "type": "gap_fill",
    "prompt": "Scegli: e oppure che?",
    "promptHelp": "Wähle: e oder che?",
-   "text": "1. Ho deciso [[g1]] voglio cambiare ritmo.\n2. Studio [[g2]] preparo i materiali.\n3. So [[g3]] la pausa è utile.\n4. Esco [[g4]] incontro gli amici.",
+   "text": "1. Ho capito [[g1]] il mio ritmo è troppo veloce.\n2. Studio [[g2]] preparo i materiali.\n3. Leo dice [[g3]] la pausa è utile.\n4. Esco [[g4]] incontro gli amici.",
    "gaps": [
     {
      "id": "g1",

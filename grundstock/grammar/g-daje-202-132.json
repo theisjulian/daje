@@ -50,31 +50,23 @@
    "items": [
     {
      "id": "p1",
-     "text": "Ti"
+     "text": "Il primo"
     },
     {
      "id": "p2",
-     "text": "va"
+     "text": "comincia"
     },
     {
      "id": "p3",
-     "text": "di"
+     "text": "alle"
     },
     {
      "id": "p4",
-     "text": "mangiare"
-    },
-    {
-     "id": "p5",
-     "text": "qualcosa"
-    },
-    {
-     "id": "p6",
-     "text": "dopo"
+     "text": "cinque."
     }
    ],
-   "explanation": "Ti va di mangiare qualcosa dopo?",
-   "explanationHelp": "Hast du Lust, danach etwas zu essen?",
+   "explanation": "Il primo comincia alle cinque.",
+   "explanationHelp": "Das erste beginnt um fünf.",
    "promptHelp": "Bring die Wortgruppen in die richtige Reihenfolge."
   },
   {
@@ -85,31 +77,31 @@
    "items": [
     {
      "id": "p1",
-     "text": "Possiamo"
+     "text": "Allora"
     },
     {
      "id": "p2",
-     "text": "prendere"
+     "text": "le telefono"
     },
     {
      "id": "p3",
-     "text": "una"
-    },
-    {
-     "id": "p4",
-     "text": "pizza"
-    },
-    {
-     "id": "p5",
      "text": "e"
     },
     {
+     "id": "p4",
+     "text": "le chiedo"
+    },
+    {
+     "id": "p5",
+     "text": "di arrivare"
+    },
+    {
      "id": "p6",
-     "text": "dividerla"
+     "text": "un po’ prima."
     }
    ],
-   "explanation": "Possiamo prendere una pizza e dividerla.",
-   "explanationHelp": "Wir können eine Pizza nehmen und sie teilen."
+   "explanation": "Allora le telefono e le chiedo di arrivare un po’ prima.",
+   "explanationHelp": "Dann rufe ich sie an und bitte sie, etwas früher zu kommen."
   },
   {
    "id": "q3s1",
@@ -119,23 +111,23 @@
    "items": [
     {
      "id": "p1",
-     "text": "Ci"
+     "text": "A quell’ora"
     },
     {
      "id": "p2",
-     "text": "vediamo"
+     "text": "sono"
     },
     {
      "id": "p3",
-     "text": "davanti"
+     "text": "ancora"
     },
     {
      "id": "p4",
-     "text": "all’ingresso"
+     "text": "sul bus."
     }
    ],
-   "explanation": "Ci vediamo davanti all’ingresso.",
-   "explanationHelp": "Wir treffen uns vor dem Eingang."
+   "explanation": "A quell’ora sono ancora sul bus.",
+   "explanationHelp": "Um diese Uhrzeit bin ich noch im Bus."
   },
   {
    "id": "q4s1",
@@ -145,31 +137,35 @@
    "items": [
     {
      "id": "p1",
-     "text": "Ti"
+     "text": "Se"
     },
     {
      "id": "p2",
-     "text": "mando"
+     "text": "incontri"
     },
     {
      "id": "p3",
-     "text": "un"
+     "text": "Sara,"
     },
     {
      "id": "p4",
-     "text": "messaggio"
+     "text": "dille"
     },
     {
      "id": "p5",
-     "text": "quando"
+     "text": "che"
     },
     {
      "id": "p6",
-     "text": "arrivo"
+     "text": "ho trovato"
+    },
+    {
+     "id": "p7",
+     "text": "il suo quaderno."
     }
    ],
-   "explanation": "Ti mando un messaggio quando arrivo.",
-   "explanationHelp": "Ich schicke dir eine Nachricht, wenn ich ankomme."
+   "explanation": "Se incontri Sara, dille che ho trovato il suo quaderno.",
+   "explanationHelp": "Wenn du Sara triffst, sag ihr, dass ich ihr Heft gefunden habe."
   },
   {
    "id": "q5s1",
