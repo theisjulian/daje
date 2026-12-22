@@ -405,20 +405,32 @@ function accPw2Check() {
   h.classList.toggle('ok', !!ok);
   b.setAttribute('aria-invalid', b.value && !ok ? 'true' : 'false');
 }
+/* Fehlendes Feld markieren und dorthin springen (Fehlermeldung steht unter dem Knopf). */
+function accFieldError(id, text) {
+  const f = $(id);
+  if (f) {
+    f.setAttribute('aria-invalid', 'true');
+    f.setAttribute('aria-describedby', 'acc-msg');
+    f.focus();
+  }
+  return new Error(text);
+}
 async function accSubmit() {
   const msg = $('acc-msg');
   const mail = $('acc-mail')?.value.trim();
   const pw = $('acc-pw')?.value || '';
   const redirectTo = location.origin + location.pathname;
+  document.querySelectorAll('#acc-form [aria-invalid="true"]').forEach(f => f.setAttribute('aria-invalid', 'false'));
+  msg.classList.remove('is-error');
   try {
     if (accMode === 'register') {
       const first = $('acc-first').value.trim(), last = $('acc-last').value.trim();
-      if (!first || !last) throw new Error('Bitte Vor- und Nachnamen eintragen.');
+      if (!first || !last) throw accFieldError(first ? 'acc-last' : 'acc-first', 'Bitte Vor- und Nachnamen eintragen.');
     }
-    if (accMode !== 'newpw' && !/^\S+@\S+\.\S+$/.test(mail || '')) throw new Error('Bitte eine gültige E-Mail-Adresse eingeben.');
-    if (accMode !== 'reset' && pw.length < 8) throw new Error('Das Passwort braucht mindestens 8 Zeichen.');
-    if ((accMode === 'register' || accMode === 'newpw') && pw !== ($('acc-pw2')?.value || '')) throw new Error('Die beiden Passwörter stimmen nicht überein.');
-    if (accMode === 'register' && !$('acc-consent').checked) throw new Error('Bitte bestätige, dass deine Angaben gespeichert werden dürfen.');
+    if (accMode !== 'newpw' && !/^\S+@\S+\.\S+$/.test(mail || '')) throw accFieldError('acc-mail', 'Bitte eine gültige E-Mail-Adresse eingeben.');
+    if (accMode !== 'reset' && pw.length < 8) throw accFieldError('acc-pw', 'Das Passwort braucht mindestens 8 Zeichen.');
+    if ((accMode === 'register' || accMode === 'newpw') && pw !== ($('acc-pw2')?.value || '')) throw accFieldError('acc-pw2', 'Die beiden Passwörter stimmen nicht überein.');
+    if (accMode === 'register' && !$('acc-consent').checked) throw accFieldError('acc-consent', 'Bitte bestätige, dass deine Angaben gespeichert werden dürfen.');
     msg.textContent = 'Einen Moment …';
     if (accMode === 'register') {
       const first = $('acc-first').value.trim(), last = $('acc-last').value.trim();
@@ -459,6 +471,7 @@ async function accSubmit() {
     }
   } catch (e) {
     const m = String(e.message || e);
+    msg.classList.add('is-error');
     msg.textContent = /Invalid login/i.test(m)
       ? 'E-Mail oder Passwort stimmen nicht.'
       : /Email not confirmed/i.test(m)
@@ -532,6 +545,7 @@ function accRefresh() {
 }
 showTheisAccount = showTheisAccountSb;
 document.addEventListener('input', e => {
+  if (e.target.closest?.('#acc-form') && e.target.getAttribute('aria-invalid') === 'true' && e.target.id !== 'acc-pw2') e.target.setAttribute('aria-invalid', 'false');
   if (e.target.id === 'acc-pw' || e.target.id === 'acc-pw2') accPw2Check();
   if (e.target.id !== 'acc-pw' || !document.querySelector('.auth-meter')) return;
   const n = accPwStrength(e.target.value);

@@ -10,7 +10,7 @@
  */
 (function () {
   const SAMPLES = ['g-ecco1-articolo-indeterminativo-l2', 'g-daje-202-005', 'eigen-roma-monumenti-e-luoghi-fa-4c9x'];
-  const GUEST_VIEWS = new Set(['klasse', 'aufgabe', 'quellen', 'impressum', 'datenschutz']);
+  const GUEST_VIEWS = new Set(['klasse', 'aufgabe', 'quellen']);
   // Eine gespeicherte Supabase-Sitzung zählt sofort als angemeldet (kein Aufblitzen der Willkommensseite beim Laden).
   const storedSession = () => {
     try {
@@ -40,36 +40,65 @@
   };
   window.dajeSignedIn = signedIn;
 
-  function sampleCard(id) {
+  const KIND = { grammar: ['Grammatik', 'grammatik'], listening: ['Hörverstehen', 'hoeren'] };
+  function sampleCard(id, i) {
     const x = findTask(id);
     if (!x) return '';
-    const kind = x.kind === 'grammar' ? 'Grammatik' : 'Hörverstehen';
-    return `<button class="gate-sample" data-lesson="${esc(id)}"><span class="gate-kind">${kind} · ${esc(x.level)}</span><b>${esc(x.title)}</b><small>${esc(x.grammar?.topicTitle || x.description || '')}</small></button>`;
+    const [kind, ic] = KIND[x.kind] || KIND.listening;
+    return `<button class="gate-sample" data-lesson="${esc(id)}" style="--i:${i}"><span class="gate-sample-ico" aria-hidden="true">${icon(ic)}</span><span class="gate-sample-txt"><span class="gate-kind">${kind} · ${esc(x.level)}${x.estimatedMinutes ? ` · ${Number(x.estimatedMinutes)} Min.` : ''}</span><b lang="it">${esc(x.title)}</b><small>${esc(x.grammar?.topicTitle || x.description || '')}</small></span><span class="gate-go" aria-hidden="true">›</span></button>`;
   }
 
+  // Vorschau aus echten Inhalten (erste Lücke der ersten Probeübung, Titel der Hörübung); nur Dekoration.
+  function stageHTML() {
+    const g = findTask(SAMPLES[0]);
+    const q = g?.questions?.[0];
+    const line = (q?.text || '').split('\n')[0];
+    const gap = q?.gaps?.[0];
+    const m = line.match(/^(.*?)\[\[(\w+)\]\](.*)$/);
+    const demoGap =
+      m && gap?.options
+        ? `<div class="gd gd-gap"><span class="gd-k">${icon('grammatik')}Grammatik · ${esc(g.level)}</span><p lang="it">${esc(m[1])}<span class="gd-slot">${esc(gap.answer)}</span>${esc(m[3])}</p><span class="gd-opts">${gap.options.map(o => `<i${o === gap.answer ? ' class="on"' : ''}>${esc(o)}</i>`).join('')}</span></div>`
+        : '';
+    const h = findTask(SAMPLES[2]);
+    const demoAudio = h
+      ? `<div class="gd gd-audio"><span class="gd-play">${'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>'}</span><span class="gd-at"><span class="gd-k">Hörverstehen · ${esc(h.level)}</span><b lang="it">${esc(h.title)}</b><span class="gd-wave">${'<i></i>'.repeat(22)}</span></span></div>`
+      : '';
+    const demoVerb = `<div class="gd gd-verb"><span class="gd-k">${icon('verben')}Verben</span><b lang="it">essere</b><span class="gd-conj" lang="it"><i>io <em>sono</em></i><i>tu <em>sei</em></i><i>lei <em>è</em></i></span></div>`;
+    return `<div class="gate-stage" aria-hidden="true"><div class="gate-sun"></div><img class="gate-icon" src="assets/daje-icon.svg" alt="" width="132" height="132">${demoGap}${demoVerb}${demoAudio}</div>`;
+  }
+
+  const FEATS = [['grammatik', 'Grammatik'], ['vokabeln', 'Wortschatz'], ['verben', 'Verben'], ['hoeren', 'Hörverstehen'], ['cils', 'CILS-Prüfungstraining']];
+
+  let gateShown = false;
   function gatePage() {
+    const first = !gateShown;
+    gateShown = true;
     view = 'gate';
     session = null;
     document.documentElement.classList.add('is-gated');
     $('breadcrumb').textContent = 'Willkommen';
-    $('main').innerHTML = `<div class="page gate">
+    $('main').innerHTML = `<div class="page gate${first ? ' gate-anim' : ''}">
       <section class="gate-hero">
-        <div class="eyebrow">Italienisch lernen und unterrichten</div>
-        <h1>Willkommen bei daje.</h1>
-        <p>Grammatik, Wortschatz, Verben, Hörverstehen und CILS-Prüfungstraining, geordnet nach Lernjahr und Lehrplan. Mit einem kostenlosen Konto hast du alles und übst auf allen Geräten weiter.</p>
-        <div class="gate-act"><button class="button primary large" data-gate="register">Konto erstellen</button><button class="button secondary large" data-gate="login">Anmelden</button></div>
+        <div class="gate-copy">
+          <div class="eyebrow">Italienisch lernen und unterrichten</div>
+          <h1>Willkommen bei <span class="gate-word">daje</span>.</h1>
+          <p class="gate-lead">Geordnet nach Lernjahr und Lehrplan. Mit kostenlosem Konto auf allen Geräten.</p>
+          <ul class="gate-feats" aria-label="Inhalte">${FEATS.map(([i, t]) => `<li>${icon(i)}${t}</li>`).join('')}</ul>
+          <div class="gate-act"><button class="button primary large" data-gate="register">Konto erstellen</button><button class="button secondary large" data-gate="login">Anmelden</button></div>
+        </div>
+        ${stageHTML()}
+      </section>
+      <section class="gate-try">
+        <div class="gate-sec-head"><h2>Erst mal ausprobieren</h2><p class="muted">Drei Übungen, ohne Konto.</p></div>
+        <div class="gate-samples">${SAMPLES.map(sampleCard).join('')}</div>
       </section>
       <section class="gate-card glass">
-        <h2>Mit der Klasse dabei?</h2>
-        <p class="muted">Deine Lehrkraft hat dir einen Link oder Code gegeben? Dafür brauchst du kein Konto.</p>
+        <span class="gate-card-ico" aria-hidden="true">${icon('klassen')}</span>
+        <div class="gate-card-txt"><h2>Mit der Klasse dabei?</h2>
+        <p class="muted">Code oder Link von deiner Lehrkraft? Dafür brauchst du kein Konto.</p></div>
         <form class="gate-code" id="gate-code" novalidate><label class="field">Klassencode<input id="gate-code-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. ab3k9x" maxlength="40"></label><button class="button primary" type="submit">Beitreten</button></form>
         <p class="small" id="gate-msg" role="status"></p>
       </section>
-      <section class="gate-try">
-        <h2>Erst mal ausprobieren</h2>
-        <div class="gate-samples">${SAMPLES.map(sampleCard).join('')}</div>
-      </section>
-      <p class="small muted gate-foot"><button class="quiet" data-nav="quellen">Quellen und Hinweise</button></p>
     </div>`;
   }
 
