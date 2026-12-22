@@ -46,26 +46,26 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con l’imperfetto di essere.",
-   "promptHelp": "Ergänze den Text mit dem imperfetto von essere.",
-   "text": "Ciao gruppo, grazie per il pomeriggio di ieri! La sala [[g1]] luminosa, i tavoli erano ordinati e le fotografie [[g2]] davvero interessanti. Il programma [[g3]] semplice, ma ogni attività aveva uno scopo chiaro. Le spiegazioni [[g4]] brevi e comprensibili. La musica [[g5]] piacevole e il volume non [[g6]] troppo alto. I volontari [[g7]] disponibili; anche le persone nuove si sentivano a proprio agio. La pausa [[g8]] un momento tranquillo: le bevande erano fresche e la torta era buonissima. I bambini erano curiosi e facevano domande divertenti. Il nostro ospite era un po’ stanco, però era felice di raccontare il suo lavoro. Io ero preoccupata prima dell’incontro, perché non conoscevo quasi nessuno. Alla fine ero contenta e avevo molti spunti per il progetto. Siete stati gentili anche con chi è arrivato tardi. Ho apprezzato soprattutto il tempo dedicato alle domande. Non sempre un evento piccolo riesce a creare un’atmosfera così accogliente. Grazie ancora e alla prossima, Luce.",
+   "prompt": "Completa il testo con l’imperfetto dei verbi tra parentesi.",
+   "promptHelp": "Ergänze den Text mit dem imperfetto der Verben in Klammern.",
+   "text": "Ciao gruppo, grazie per il pomeriggio di ieri! La sala era luminosa, i tavoli [[g1]] (essere) ordinati e le fotografie erano davvero interessanti. Il programma era semplice, ma ogni attività [[g2]] (avere) uno scopo chiaro. Le spiegazioni erano brevi e comprensibili. La musica era piacevole e il volume non era troppo alto. I volontari erano disponibili; anche le persone nuove [[g3]] (sentirsi) a proprio agio. La pausa era un momento tranquillo: le bevande [[g4]] (essere) fresche e la torta [[g5]] (essere) buonissima. I bambini erano curiosi e [[g6]] (fare) domande divertenti. Il nostro ospite [[g7]] (essere) un po’ stanco, però [[g8]] (volere) raccontare il suo lavoro. Io [[g9]] (essere) preoccupata prima dell’incontro, perché non [[g10]] (conoscere) quasi nessuno. Alla fine [[g11]] (essere) contenta e [[g12]] (avere) molti spunti per il progetto. Siete stati gentili anche con chi è arrivato tardi. Ho apprezzato soprattutto il tempo dedicato alle domande. Non sempre un evento piccolo riesce a creare un’atmosfera così accogliente. Grazie ancora e alla prossima, Luce.",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "era"
-     ]
-    },
-    {
-     "id": "g2",
      "acceptedAnswers": [
       "erano"
      ]
     },
     {
+     "id": "g2",
+     "acceptedAnswers": [
+      "aveva"
+     ]
+    },
+    {
      "id": "g3",
      "acceptedAnswers": [
-      "era"
+      "si sentivano"
      ]
     },
     {
@@ -83,19 +83,43 @@
     {
      "id": "g6",
      "acceptedAnswers": [
-      "era"
+      "facevano"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "erano"
+      "era"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "era"
+      "voleva"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "ero"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "conoscevo"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "ero"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "avevo"
      ]
     }
    ]

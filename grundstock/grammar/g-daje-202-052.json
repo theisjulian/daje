@@ -70,7 +70,7 @@
   {
    "id": "q1r4",
    "type": "open_answer",
-   "prompt": "Con chi cucina la sera?",
+   "prompt": "Con chi cucina Ines la sera?",
    "promptHelp": "Mit wem kocht Ines abends?",
    "modelAnswer": "Con sua figlia.",
    "lines": 3
@@ -86,7 +86,7 @@
   {
    "id": "q1r6",
    "type": "open_answer",
-   "prompt": "Con chi condivide l’officina?",
+   "prompt": "Con chi condivide l’officina Ayo?",
    "promptHelp": "Mit wem teilt sich Ayo die Werkstatt?",
    "modelAnswer": "Con una collega.",
    "lines": 3
@@ -118,13 +118,13 @@
   {
    "id": "q1r10",
    "type": "open_answer",
-   "prompt": "Le testimonianze sono interviste reali?",
-   "promptHelp": "Sind die Erfahrungsberichte echte Interviews?",
-   "modelAnswer": "No, sono immaginarie.",
+   "prompt": "Che cosa paga Ayo insieme alla collega?",
+   "promptHelp": "Was bezahlt Ayo zusammen mit seiner Kollegin?",
+   "modelAnswer": "L’affitto del locale e gli attrezzi.",
    "lines": 3
   }
  ],
  "reading": {
-  "text": "A — Mi chiamo Ines e vivo in una città di provincia. Lavoro in una cooperativa che consegna libri alle persone che non possono andare in biblioteca. Ogni mattina controllo le richieste, preparo le borse e organizzo il percorso. Uso una bicicletta elettrica per le consegne vicine. Quando piove molto, un collega mi accompagna con il furgone. Il lavoro richiede attenzione: non tutti desiderano gli stessi libri e qualcuno preferisce caratteri grandi. Ho una figlia che frequenta la scuola media. La sera cuciniamo insieme e ci raccontiamo la giornata. Non guadagno molto, ma mi piace un lavoro che mi permette di conoscere le persone. Per risparmiare tempo, faccio la spesa due volte alla settimana. Il sabato non lavoro e spesso incontro i miei amici.\nB — Io sono Ayo e riparo biciclette. Ho imparato da mio zio, poi ho seguito un corso professionale. Adesso condivido un’officina con una collega. Lei controlla i freni e le ruote; io mi occupo soprattutto delle luci e delle trasmissioni. I clienti arrivano da quartieri diversi. Alcuni usano la bicicletta tutti i giorni, altri soltanto nel fine settimana. Noi spieghiamo sempre il costo prima di cominciare. Paghiamo l’affitto del locale e compriamo gli attrezzi insieme. D’estate abbiamo molto lavoro; nei mesi tranquilli organizziamo lezioni di manutenzione. Non voglio aprire un negozio più grande: preferisco migliorare il servizio e avere tempo per la mia famiglia. Queste due testimonianze sono immaginarie."
+  "text": "A — Mi chiamo Ines e vivo in una città di provincia. Lavoro in una cooperativa che consegna libri alle persone che non possono andare in biblioteca. Ogni mattina controllo le richieste, preparo le borse e organizzo il percorso. Uso una bicicletta elettrica per le consegne vicine. Quando piove molto, un collega mi accompagna con il furgone. Il lavoro richiede attenzione: non tutti desiderano gli stessi libri e qualcuno preferisce caratteri grandi. Ho una figlia che frequenta la scuola media. La sera cuciniamo insieme e ci raccontiamo la giornata. Non guadagno molto, ma mi piace un lavoro che mi permette di conoscere le persone. Per risparmiare tempo, faccio la spesa due volte alla settimana. Il sabato non lavoro e spesso incontro i miei amici.\nB — Io sono Ayo e riparo biciclette. Ho imparato da mio zio, poi ho seguito un corso professionale. Adesso condivido un’officina con una collega. Lei controlla i freni e le ruote; io mi occupo soprattutto delle luci e delle trasmissioni. I clienti arrivano da quartieri diversi. Alcuni usano la bicicletta tutti i giorni, altri soltanto nel fine settimana. Noi spieghiamo sempre il costo prima di cominciare. Paghiamo l’affitto del locale e compriamo gli attrezzi insieme. D’estate abbiamo molto lavoro; nei mesi tranquilli organizziamo lezioni di manutenzione. Non voglio aprire un negozio più grande: preferisco migliorare il servizio e avere tempo per la mia famiglia."
  }
 }

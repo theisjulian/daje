@@ -46,116 +46,104 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Vuoi organizzare una mostra con la tua classe? [[g1]] (cominciare) da un tema preciso. [[g2]] (scegliere) poche immagini e [[g3]] (controllare) se puoi usarle. [[g4]] (leggere) le indicazioni sulle fonti e [[g5]] (scrivere) il nome dell’autore quando è necessario. [[g6]] (non copiare) fotografie trovate per caso online. [[g7]] (preparare) un titolo chiaro e [[g8]] (aggiungere) una breve spiegazione per ogni oggetto. [[g9]] (prendere) un foglio grande e [[g10]] (disegnare) la disposizione dei tavoli. [[g11]] (lasciare) spazio tra gli oggetti e [[g12]] (non bloccare) le porte. [[g13]] (chiedere) a un compagno di leggere i cartelli: se una frase non è chiara, [[g14]] (riscrivere + la). [[g15]] (mettere) le informazioni principali all’inizio e [[g16]] (usare) parole comprensibili. [[g17]] (guardare) la sala da diversi punti e [[g18]] (verificare) se tutti possono leggere. Porta il materiale soltanto quando lo spazio è pronto. Prima dell’apertura, prova il percorso con due persone che non conoscono il progetto. Ascolta le loro domande, annota i problemi e correggi quello che serve. Durante la mostra saluta i visitatori, rispondi con calma e ammetti quando non conosci una risposta. Alla fine raccogli i commenti e conserva le idee utili per il prossimo lavoro.",
+   "prompt": "Completa il testo con l’imperativo (tu) dei verbi tra parentesi.",
+   "promptHelp": "Ergänze den Text mit dem Imperativ (du) der Verben in Klammern.",
+   "text": "Vuoi organizzare una mostra con la tua classe? Comincia da un tema preciso. Scegli poche immagini e controlla se puoi usarle. Leggi le indicazioni sulle fonti e scrivi il nome dell’autore quando è necessario. Non copiare fotografie trovate per caso online. Prepara un titolo chiaro e aggiungi una breve spiegazione per ogni oggetto. Prendi un foglio grande e disegna la disposizione dei tavoli. Lascia spazio tra gli oggetti e non bloccare le porte. [[g1]] (chiedere) a un compagno di leggere i cartelli: se una frase non è chiara, [[g2]] (riscrivere + la). [[g3]] (mettere) le informazioni principali all’inizio e [[g4]] (usare) parole comprensibili. [[g5]] (guardare) la sala da diversi punti e [[g6]] (verificare) se tutti possono leggere. [[g7]] (portare) il materiale soltanto quando lo spazio è pronto. Prima dell’apertura, [[g8]] (provare) il percorso con due persone che non conoscono il progetto. [[g9]] (ascoltare) le loro domande, [[g10]] (annotare) i problemi e [[g11]] (correggere) quello che serve. Durante la mostra [[g12]] (salutare) i visitatori, [[g13]] (rispondere) con calma e [[g14]] (ammettere) quando non conosci una risposta. Alla fine [[g15]] (raccogliere) i commenti e [[g16]] (conservare) le idee utili per il prossimo lavoro.",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "Comincia"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "Scegli"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "controlla"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "Leggi"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "scrivi"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "Non copiare"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "Prepara"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "aggiungi"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "Prendi"
-     ]
-    },
-    {
-     "id": "g10",
-     "acceptedAnswers": [
-      "disegna"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "Lascia"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "non bloccare"
-     ]
-    },
-    {
-     "id": "g13",
      "acceptedAnswers": [
       "Chiedi"
      ]
     },
     {
-     "id": "g14",
+     "id": "g2",
      "acceptedAnswers": [
       "riscrivila"
      ]
     },
     {
-     "id": "g15",
+     "id": "g3",
      "acceptedAnswers": [
       "Metti"
      ]
     },
     {
-     "id": "g16",
+     "id": "g4",
      "acceptedAnswers": [
       "usa"
      ]
     },
     {
-     "id": "g17",
+     "id": "g5",
      "acceptedAnswers": [
       "Guarda"
      ]
     },
     {
-     "id": "g18",
+     "id": "g6",
      "acceptedAnswers": [
       "verifica"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "Porta"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "prova"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "Ascolta"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "annota"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "correggi"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "saluta"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "rispondi"
+     ]
+    },
+    {
+     "id": "g14",
+     "acceptedAnswers": [
+      "ammetti"
+     ]
+    },
+    {
+     "id": "g15",
+     "acceptedAnswers": [
+      "raccogli"
+     ]
+    },
+    {
+     "id": "g16",
+     "acceptedAnswers": [
+      "conserva"
      ]
     }
    ]

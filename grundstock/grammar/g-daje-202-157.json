@@ -46,9 +46,9 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Quando [[g1]] (essere, imperfetto) piccola, [[g2]] (abitare, imperfetto) in un edificio con un cortile grande. Non c’erano automobili nel cortile e noi bambini [[g3]] (avere, imperfetto) molto spazio. Ogni pomeriggio [[g4]] (scendere, imperfetto) dopo i compiti e [[g5]] (chiamare, imperfetto) gli amici dalle finestre. Mia nonna [[g6]] (sedere, imperfetto) su una panchina e [[g7]] (parlare, imperfetto) con i vicini. Alcune persone coltivavano piante in vecchi vasi; altre [[g8]] (riparare, imperfetto) oggetti davanti alle cantine. Io [[g9]] (portare, imperfetto) un quaderno e [[g10]] (disegnare, imperfetto) quello che [[g11]] (vedere, imperfetto). Mi [[g12]] (piacere, imperfetto) soprattutto le biciclette, perché ogni ruota [[g13]] (avere, imperfetto) forme difficili da riprodurre.\nD’estate [[g14]] (restare, imperfetto) fuori fino a tardi. Inventavamo giochi, dividevamo il cortile in piccoli territori e cambiavamo le regole quando arrivava qualcuno di nuovo. Se litigavamo, la nonna ci ascoltava e ci chiedeva di spiegare il problema. Non decideva subito chi aveva ragione. Una sera un vicino ha portato un vecchio proiettore e ha appeso un telo bianco. Abbiamo guardato fotografie del quartiere e abbiamo riconosciuto alcuni luoghi. Prima del nostro palazzo c’era un giardino: per me era una scoperta. Da quella sera ho cominciato a chiedere storie agli adulti. Oggi il cortile è cambiato, ma quando torno riconosco ancora la panchina. Mi ricorda un tempo in cui una piccola avventura poteva cominciare proprio sotto casa.",
+   "prompt": "Completa il testo con il passato prossimo o l’imperfetto dei verbi tra parentesi.",
+   "promptHelp": "Ergänze den Text mit dem passato prossimo oder dem imperfetto der Verben in Klammern.",
+   "text": "Quando [[g1]] (essere) piccola, [[g2]] (abitare) in un edificio con un cortile grande. Non c’erano automobili nel cortile e noi bambini avevamo molto spazio. Ogni pomeriggio [[g3]] (scendere) dopo i compiti e chiamavo gli amici dalle finestre. Mia nonna [[g4]] (sedere) su una panchina e parlava con i vicini. Alcune persone coltivavano piante in vecchi vasi; altre riparavano oggetti davanti alle cantine. Io portavo un quaderno e disegnavo quello che vedevo. Mi piacevano soprattutto le biciclette, perché ogni ruota aveva forme difficili da riprodurre.\nD’estate [[g5]] (restare) fuori fino a tardi. Inventavamo giochi, dividevamo il cortile in piccoli territori e cambiavamo le regole quando [[g6]] (arrivare) qualcuno di nuovo. Se litigavamo, la nonna ci ascoltava e ci chiedeva di spiegare il problema. Non decideva subito chi aveva ragione. Una sera un vicino [[g7]] (portare) un vecchio proiettore e [[g8]] (appendere) un telo bianco. [[g9]] (guardare) fotografie del quartiere e [[g10]] (riconoscere) alcuni luoghi. Prima del nostro palazzo c’[[g11]] (essere) un giardino: per me [[g12]] (essere) una scoperta. Da quella sera [[g13]] (cominciare) a chiedere storie agli adulti. Oggi il cortile è cambiato, ma quando torno riconosco ancora la panchina. Mi ricorda un tempo in cui una piccola avventura poteva cominciare proprio sotto casa.",
    "gaps": [
     {
      "id": "g1",
@@ -65,73 +65,68 @@
     {
      "id": "g3",
      "acceptedAnswers": [
-      "avevamo"
+      "scendevo"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "scendevo"
+      "sedeva"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "chiamavo"
+      "restavamo"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "sedeva"
+      "arrivava"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "parlava"
+      "ha portato"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "riparavano"
+      "ha appeso"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "portavo"
+      "Abbiamo guardato"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "disegnavo"
+      "abbiamo riconosciuto"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "vedevo"
+      "era"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "piacevano"
+      "era",
+      "è stata"
      ]
     },
     {
      "id": "g13",
      "acceptedAnswers": [
-      "aveva"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "restavamo"
+      "ho cominciato"
      ]
     }
    ]

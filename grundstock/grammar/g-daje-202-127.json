@@ -46,7 +46,7 @@
   {
    "id": "q1r1",
    "type": "single_choice",
-   "prompt": "Trova la parola che non appartiene al gruppo e spiega il criterio.\nGruppo 1",
+   "prompt": "Trova la parola che non appartiene al gruppo.\nGruppo 1",
    "options": [
     {
      "id": "o1",
@@ -68,7 +68,7 @@
    "correctOptionId": "o4",
    "explanation": "Gli altri sono frutti.",
    "explanationHelp": "Die anderen sind Obstsorten.",
-   "promptHelp": "Finde das Wort, das nicht zur Gruppe passt, und erkläre das Kriterium. Gruppe 1"
+   "promptHelp": "Finde das Wort, das nicht zur Gruppe passt. Gruppe 1"
   },
   {
    "id": "q1r2",
@@ -76,6 +76,10 @@
    "prompt": "Gruppo 2",
    "promptHelp": "Gruppe 2: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
+    {
+     "id": "o4",
+     "text": "tonno"
+    },
     {
      "id": "o1",
      "text": "pane"
@@ -87,10 +91,6 @@
     {
      "id": "o3",
      "text": "pasta"
-    },
-    {
-     "id": "o4",
-     "text": "tonno"
     }
    ],
    "correctOptionId": "o4",
@@ -112,12 +112,12 @@
      "text": "merluzzo"
     },
     {
-     "id": "o3",
-     "text": "orata"
-    },
-    {
      "id": "o4",
      "text": "pollo"
+    },
+    {
+     "id": "o3",
+     "text": "orata"
     }
    ],
    "correctOptionId": "o4",
@@ -139,12 +139,12 @@
      "text": "yogurt"
     },
     {
-     "id": "o3",
-     "text": "formaggio"
-    },
-    {
      "id": "o4",
      "text": "olio"
+    },
+    {
+     "id": "o3",
+     "text": "formaggio"
     }
    ],
    "correctOptionId": "o4",
@@ -158,6 +158,10 @@
    "promptHelp": "Gruppe 5: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
+     "id": "o4",
+     "text": "zucchina"
+    },
+    {
      "id": "o1",
      "text": "basilico"
     },
@@ -168,10 +172,6 @@
     {
      "id": "o3",
      "text": "salvia"
-    },
-    {
-     "id": "o4",
-     "text": "zucchina"
     }
    ],
    "correctOptionId": "o4",
@@ -216,16 +216,16 @@
      "text": "etto"
     },
     {
+     "id": "o4",
+     "text": "piatto"
+    },
+    {
      "id": "o2",
      "text": "chilo"
     },
     {
      "id": "o3",
      "text": "grammo"
-    },
-    {
-     "id": "o4",
-     "text": "piatto"
     }
    ],
    "correctOptionId": "o4",
@@ -239,6 +239,10 @@
    "promptHelp": "Gruppe 8: Finde das Wort, das nicht zur Gruppe passt.",
    "options": [
     {
+     "id": "o4",
+     "text": "leggere"
+    },
+    {
      "id": "o1",
      "text": "bollire"
     },
@@ -249,10 +253,6 @@
     {
      "id": "o3",
      "text": "friggere"
-    },
-    {
-     "id": "o4",
-     "text": "leggere"
     }
    ],
    "correctOptionId": "o4",

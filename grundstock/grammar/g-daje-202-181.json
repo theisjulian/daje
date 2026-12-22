@@ -59,7 +59,7 @@
     {
      "id": "g2",
      "acceptedAnswers": [
-      "immaginario"
+      "culturale"
      ]
     },
     {
@@ -156,20 +156,20 @@
   {
    "id": "q2",
    "type": "gap_fill",
-   "prompt": "Usa la stessa struttura in frasi nuove.",
-   "promptHelp": "Wende dieselbe Struktur in neuen Sätzen an.",
-   "text": "1. Le attività sono (pratico). → [[g1]]\n2. I materiali sono (economico). → [[g2]]\n3. La spiegazione è (chiaro). → [[g3]]\n4. Gli oggetti sono (utile). → [[g4]]\n5. Le istruzioni sono (semplice). → [[g5]]\n6. Il risultato è (interessante). → [[g6]]",
+   "prompt": "Scrivi l’aggettivo tra parentesi nella forma giusta.",
+   "promptHelp": "Schreibe das Adjektiv in Klammern in der richtigen Form.",
+   "text": "1. Le scarpe sono (comodo). → [[g1]]\n2. I quaderni sono (bianco). → [[g2]]\n3. La spiegazione è (chiaro). → [[g3]]\n4. Gli oggetti sono (utile). → [[g4]]\n5. Le regole sono (facile). → [[g5]]\n6. Il risultato è (interessante). → [[g6]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "pratiche"
+      "comode"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "economici"
+      "bianchi"
      ]
     },
     {
@@ -187,7 +187,7 @@
     {
      "id": "g5",
      "acceptedAnswers": [
-      "semplici"
+      "facili"
      ]
     },
     {

@@ -46,8 +46,8 @@
     {
       "id": "q1",
       "type": "gap_fill",
-      "prompt": "Completa il testo con le parole date. Alcune parole si usano più volte.",
-      "text": "Ciao Rocco, sono uscita prima del previsto perché [[g1]] hanno chiamata dalla scuola. [[g2]] lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: [[g3]] e [[g4]] vicino alla parete, ma non appenderli ancora. La colla è nell’armadio; [[g5]] soltanto sui fogli di prova. Ho comprato nuove forbici: le trovi nella scatola blu. [[g6]] prima di distribuirle. Se arriva Emma, [[g7]] che il suo gruppo lavorerà vicino alla finestra. Ho già telefonato a suo padre e gli ho spiegato l’orario.\nPer favore, prepara i tavoli e lascia libero il passaggio. Non spostare la pianta: ieri l’ho sistemata lì perché riceve più luce. I libri [[g8]] ho messi sullo scaffale; scegli quelli con le immagini grandi e [[g9]] al gruppo. Se qualcuno [[g10]] chiede un foglio, dagli quelli nel primo cassetto. Ricordati di fare una pausa e non preoccuparti se non finite tutto. Mi interessa che tutti partecipino. Scrivimi soltanto se c’è un problema urgente; altrimenti ci sentiamo quando torno. Alla fine raccogli gli strumenti, contali e riponili nella scatola. Chiudi le finestre, spegni le luci e lascia la chiave alla reception. Grazie per il tuo aiuto, Silvia.",
+      "prompt": "Completa il testo con i pronomi dati. Alcune parole si usano più volte.",
+      "text": "Ciao Rocco, sono uscita prima del previsto perché [[g1]] hanno chiamata dalla scuola. [[g2]] lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: prendili e mettili vicino alla parete, ma non appenderli ancora. La colla è nell’armadio; usala soltanto sui fogli di prova. Ho comprato nuove forbici: [[g3]] trovi nella scatola blu. Controllale prima di distribuirle. Se arriva Emma, dille che il suo gruppo lavorerà vicino alla finestra. Ho già telefonato a suo padre e [[g4]] ho spiegato l’orario.\nPer favore, prepara i tavoli e lascia libero il passaggio. Non spostare la pianta: ieri [[g5]]ho sistemata lì perché riceve più luce. I libri [[g6]] ho messi sullo scaffale; scegli quelli con le immagini grandi e portali al gruppo. Se qualcuno [[g7]] chiede un foglio, dagli quelli nel primo cassetto. Ricordati di fare una pausa e non preoccuparti se non finite tutto. [[g8]] interessa che tutti partecipino. Scrivimi soltanto se c’è un problema urgente; altrimenti [[g9]] sentiamo quando torno. Alla fine raccogli gli strumenti, contali e riponili nella scatola. Chiudi le finestre, spegni le luci e lascia la chiave alla reception. Grazie per il tuo aiuto, Silvia.",
       "gaps": [
         {
           "id": "g1",
@@ -64,54 +64,48 @@
         {
           "id": "g3",
           "acceptedAnswers": [
-            "prendili"
+            "le"
           ]
         },
         {
           "id": "g4",
           "acceptedAnswers": [
-            "mettili"
+            "gli"
           ]
         },
         {
           "id": "g5",
           "acceptedAnswers": [
-            "usala"
+            "l’"
           ]
         },
         {
           "id": "g6",
           "acceptedAnswers": [
-            "Controllale"
+            "li"
           ]
         },
         {
           "id": "g7",
           "acceptedAnswers": [
-            "dille"
+            "ti"
           ]
         },
         {
           "id": "g8",
           "acceptedAnswers": [
-            "li"
+            "Mi"
           ]
         },
         {
           "id": "g9",
           "acceptedAnswers": [
-            "portali"
-          ]
-        },
-        {
-          "id": "g10",
-          "acceptedAnswers": [
-            "ti"
+            "ci"
           ]
         }
       ],
       "wordBank": true,
-      "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Manche Wörter brauchst du mehrmals."
+      "promptHelp": "Ergänze den Text mit den vorgegebenen Pronomen. Manche Wörter brauchst du mehrmals."
     }
   ]
 }

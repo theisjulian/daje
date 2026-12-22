@@ -48,7 +48,7 @@
       "type": "gap_fill",
       "prompt": "Completa il testo con le parole date. Alcune parole si usano più volte.",
       "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Manche Wörter brauchst du mehrmals.",
-      "text": "Una biblioteca non è soltanto una stanza piena di libri. Nel [[g1]] centro [[g2]], [[g3]] biblioteca propone quattro servizi. [[g4]] [[g5]] è un banco per [[g6]] prestito: una bibliotecaria spiega come cercare un titolo e controlla [[g7]] restituzioni. [[g8]] secondo è una sala per [[g9]] giornali e riviste. Qui [[g10]] persone parlano a voce [[g11]] e lasciano [[g12]] tavoli in ordine. [[g13]] terzo servizio è un laboratorio digitale. [[g14]] partecipanti imparano a usare [[g15]] catalogo, a scrivere un messaggio e a riconoscere informazioni poco [[g16]]. Non devono comunicare password o dati personali agli altri. [[g17]] quarto servizio è uno spazio per [[g18]] lingue. Una volta alla settimana si incontrano [[g19]] gruppi di conversazione. Ogni gruppo sceglie un tema semplice, come [[g20]] casa, [[g21]] tempo libero o [[g22]] cibo. Una volontaria prepara [[g23]] domande e aiuta chi non trova una parola. Gli incontri sono [[g24]]; per partecipare occorre prenotare un posto. [[g25]] attività cambiano ogni mese. [[g26]] orari aggiornati sono esposti vicino alla porta, insieme al programma degli incontri. Prima di andare via, ogni visitatore può lasciare una proposta nella scatola delle idee.",
+      "text": "Una biblioteca non è soltanto una stanza piena di libri. Nel [[g1]] centro [[g2]], la biblioteca propone quattro servizi. Il [[g3]] è un banco per il prestito: una bibliotecaria spiega come cercare un titolo e controlla [[g4]] restituzioni. Il secondo è una sala per [[g5]] giornali e riviste. Qui [[g6]] persone parlano a voce [[g7]] e lasciano [[g8]] tavoli in ordine. [[g9]] terzo servizio è un laboratorio digitale. [[g10]] partecipanti imparano a usare [[g11]] catalogo, a scrivere un messaggio e a riconoscere informazioni poco [[g12]]. Non devono comunicare password o dati personali agli altri. [[g13]] quarto servizio è uno spazio per [[g14]] lingue. Una volta alla settimana si incontrano [[g15]] gruppi di conversazione. Ogni gruppo sceglie un tema semplice, come [[g16]] casa, [[g17]] tempo libero o [[g18]] cibo. Una volontaria prepara [[g19]] domande e aiuta chi non trova una parola. Gli incontri sono [[g20]]; per partecipare occorre prenotare un posto. [[g21]] attività cambiano ogni mese. [[g22]] orari aggiornati sono esposti vicino alla porta, insieme al programma degli incontri. Prima di andare via, ogni visitatore può lasciare una proposta nella scatola delle idee.",
       "gaps": [
         {
           "id": "g1",
@@ -59,67 +59,67 @@
         {
           "id": "g2",
           "acceptedAnswers": [
-            "immaginario"
+            "culturale"
           ]
         },
         {
           "id": "g3",
           "acceptedAnswers": [
-            "la"
+            "primo"
           ]
         },
         {
           "id": "g4",
           "acceptedAnswers": [
-            "Il"
+            "le"
           ]
         },
         {
           "id": "g5",
           "acceptedAnswers": [
-            "primo"
+            "leggere"
           ]
         },
         {
           "id": "g6",
           "acceptedAnswers": [
-            "il"
+            "le"
           ]
         },
         {
           "id": "g7",
           "acceptedAnswers": [
-            "le"
+            "bassa"
           ]
         },
         {
           "id": "g8",
           "acceptedAnswers": [
-            "Il"
+            "i"
           ]
         },
         {
           "id": "g9",
           "acceptedAnswers": [
-            "leggere"
+            "Il"
           ]
         },
         {
           "id": "g10",
           "acceptedAnswers": [
-            "le"
+            "I"
           ]
         },
         {
           "id": "g11",
           "acceptedAnswers": [
-            "bassa"
+            "il"
           ]
         },
         {
           "id": "g12",
           "acceptedAnswers": [
-            "i"
+            "affidabili"
           ]
         },
         {
@@ -131,77 +131,53 @@
         {
           "id": "g14",
           "acceptedAnswers": [
-            "I"
+            "le"
           ]
         },
         {
           "id": "g15",
           "acceptedAnswers": [
-            "il"
+            "piccoli"
           ]
         },
         {
           "id": "g16",
           "acceptedAnswers": [
-            "affidabili"
+            "la"
           ]
         },
         {
           "id": "g17",
           "acceptedAnswers": [
-            "Il"
+            "il"
           ]
         },
         {
           "id": "g18",
           "acceptedAnswers": [
-            "le"
+            "il"
           ]
         },
         {
           "id": "g19",
           "acceptedAnswers": [
-            "piccoli"
+            "le"
           ]
         },
         {
           "id": "g20",
           "acceptedAnswers": [
-            "la"
+            "gratuiti"
           ]
         },
         {
           "id": "g21",
           "acceptedAnswers": [
-            "il"
-          ]
-        },
-        {
-          "id": "g22",
-          "acceptedAnswers": [
-            "il"
-          ]
-        },
-        {
-          "id": "g23",
-          "acceptedAnswers": [
-            "le"
-          ]
-        },
-        {
-          "id": "g24",
-          "acceptedAnswers": [
-            "gratuiti"
-          ]
-        },
-        {
-          "id": "g25",
-          "acceptedAnswers": [
             "Le"
           ]
         },
         {
-          "id": "g26",
+          "id": "g22",
           "acceptedAnswers": [
             "Gli"
           ]

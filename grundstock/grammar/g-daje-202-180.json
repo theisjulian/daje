@@ -46,68 +46,62 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Ricostruisci il dialogo e poi spiega a chi o a che cosa rimanda ogni pronome inserito.",
-   "text": "A: Hai visto il programma del festival?\nB: Sì, l’ho letto stamattina. [[g1]] sono due incontri interessanti.\nA: Il primo comincia alle cinque. Lo prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? [[g2]] tu?\nA: Le porto io. I cartelloni invece [[g3]] Sara.\nB: Allora [[g4]] e [[g5]] di arrivare un po’ prima.\nA: Bene. [[g6]] va di mangiare qualcosa dopo?\nB: Volentieri, ma non voglio tornare tardi. Domani [[g7]] alzo presto.\nA: Possiamo prendere una pizza e [[g8]]. Tu preferisci quella con le verdure?\nB: Sì. Se il locale è pieno, compriamo due panini e li mangiamo nel parco.\nA: D’accordo. Ci vediamo davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora sono ancora sul bus. Facciamo alle quattro e quarantacinque?\nA: Va bene. Ti mando un messaggio quando arrivo.\nB: Perfetto. Se incontri Sara, dille che ho trovato il suo quaderno. Glielo restituisco domani.",
+   "prompt": "Completa il dialogo con i pronomi dati. Usa ogni parola una volta.",
+   "text": "A: Hai visto il programma del festival?\nB: Sì, [[g1]]ho letto stamattina. Ci sono due incontri interessanti.\nA: Il primo comincia alle cinque. [[g2]] prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? Le porti tu?\nA: Le porto io. I cartelloni invece li ha Sara.\nB: Allora le telefono e le chiedo di arrivare un po’ prima.\nA: Bene. Ti va di mangiare qualcosa dopo?\nB: Volentieri, ma non voglio tornare tardi. Domani mi alzo presto.\nA: Possiamo prendere una pizza e dividerla. Tu preferisci quella con le verdure?\nB: Sì. Se il locale è pieno, compriamo due panini e [[g3]] mangiamo nel parco.\nA: D’accordo. [[g4]] vediamo davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora sono ancora sul bus. Facciamo alle quattro e quarantacinque?\nA: Va bene. [[g5]] mando un messaggio quando arrivo.\nB: Perfetto. Se incontri Sara, [[g6]] che ho trovato il suo quaderno. [[g7]] restituisco domani.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "Ci"
+      "l’"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "Le porti"
+      "Lo"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "li ha"
+      "li"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "le telefono"
+      "Ci"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "le chiedo"
+      "Ti"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "Ti"
+      "dille"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "mi"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "dividerla"
+      "Glielo"
      ]
     }
    ],
    "wordBank": true,
-   "promptHelp": "Stelle den Dialog wieder her und erkläre dann, auf wen oder was sich jedes eingesetzte Pronomen bezieht."
+   "promptHelp": "Ergänze den Dialog mit den vorgegebenen Pronomen. Verwende jedes Wort einmal."
   },
   {
    "id": "q2",
    "type": "open_answer",
-   "prompt": "Indica il referente o la funzione delle forme. Le indicazioni identificano il punto del dialogo.\n1. Ci sono due incontri: funzione di ci\n2. Le porti: referente di le\n3. li ha Sara: referente di li\n4. le telefono: referente di le\n5. Ti va: referente di ti\n6. mi alzo: funzione di mi\n7. li mangiamo: referente di li\n8. Glielo restituisco: referenti di glie e lo",
-   "modelAnswer": "1. Ci fa parte della costruzione esistenziale esserci.\n2. Le fotografie.\n3. I cartelloni.\n4. A Sara.\n5. Alla persona B.\n6. Pronome riflessivo riferito alla persona B.\n7. I due panini.\n8. Glie si riferisce a Sara e lo si riferisce al quaderno.",
-   "lines": 9,
-   "promptHelp": "Gib den Bezug oder die Funktion der Formen an. Die Angaben zeigen, um welche Stelle im Dialog es geht."
+   "prompt": "Che tipo di pronome hai inserito nelle lacune 1–7? Scrivi per ogni lacuna: diretto, indiretto, riflessivo/reciproco oppure combinato (indiretto + diretto).",
+   "modelAnswer": "1. diretto (l’ = il programma)\n2. diretto (lo = il primo incontro)\n3. diretto (li = i panini)\n4. riflessivo/reciproco (vedersi)\n5. indiretto (ti = a te)\n6. indiretto (-le = a Sara)\n7. combinato (glie = a Sara, lo = il quaderno)",
+   "lines": 7,
+   "promptHelp": "Welche Art von Pronomen hast du in die Lücken 1–7 eingesetzt? Schreibe zu jeder Lücke: direkt, indirekt, reflexiv/reziprok oder kombiniert (indirekt + direkt)."
   }
  ]
 }

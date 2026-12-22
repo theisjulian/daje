@@ -52,8 +52,8 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta.",
-   "text": "Il Pantheon si trova [[g1]] Roma ed è anche una basilica. [[g2]] una visita, il Ministero della Cultura indica l’acquisto dei biglietti ufficiali [[g3]] portale Musei Italiani, nell’app oppure presso le casse e i distributori automatici sul posto. Non sono previsti biglietti ufficiali per saltare la fila. Le visite seguono l’ordine [[g4]] arrivo. Questa breve informazione è stata riformulata a partire dalla pagina ufficiale consultata il 29 ottobre 2026; prima di un viaggio reale occorre verificare le condizioni aggiornate.\nPer il nostro esercizio immaginiamo una classe che prepara una visita. Gli studenti divideranno il lavoro [[g5]] piccoli gruppi. Il primo gruppo cercherà le informazioni ufficiali, il secondo preparerà una mappa e il terzo raccoglierà le domande. Ogni gruppo avrà un portavoce. Prima della partenza, tutti confronteranno i risultati e controlleranno le fonti. La classe non userà messaggi pubblicitari come prova delle condizioni di ingresso. Durante la visita, gli studenti osserveranno l’edificio e prenderanno appunti. Dopo il ritorno, scriveranno un breve resoconto e distingueranno ciò che hanno visto dalle informazioni lette. Chi non parteciperà potrà lavorare sulle immagini autorizzate e sui materiali ufficiali disponibili online. Il programma scolastico qui descritto è inventato.",
+   "prompt": "Completa il testo con le preposizioni date (semplici o articolate). Usa ogni parola una volta.",
+   "text": "Il Pantheon si trova [[g1]] Roma ed è anche una basilica. [[g2]] una visita, il Ministero della Cultura indica l’acquisto [[g3]] biglietti ufficiali [[g4]] portale Musei Italiani, [[g5]]app oppure presso le casse e i distributori automatici sul posto. Non sono previsti biglietti ufficiali per saltare la fila. Le visite seguono l’ordine [[g6]] arrivo. Prima della visita conviene verificare le condizioni aggiornate.\nUna classe prepara una visita. Gli studenti divideranno il lavoro [[g7]] piccoli gruppi. Il primo gruppo cercherà le informazioni ufficiali, il secondo preparerà una mappa e il terzo raccoglierà le domande. Ogni gruppo avrà un portavoce. Prima [[g8]] partenza, tutti confronteranno i risultati e controlleranno le fonti. La classe non userà messaggi pubblicitari come prova delle condizioni di ingresso. Durante la visita, gli studenti osserveranno l’edificio e prenderanno appunti. Dopo il ritorno, scriveranno un breve resoconto e distingueranno ciò che hanno visto [[g9]] informazioni lette. Chi non parteciperà potrà lavorare [[g10]] immagini autorizzate e [[g11]] materiali ufficiali disponibili online.",
    "gaps": [
     {
      "id": "g1",
@@ -70,32 +70,68 @@
     {
      "id": "g3",
      "acceptedAnswers": [
-      "sul"
+      "dei"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "di"
+      "sul"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
+      "nell’"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "di"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
       "in"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "della"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "dalle"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "sulle"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "sui"
      ]
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal."
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Präpositionen (einfach oder mit Artikel verschmolzen). Verwende jedes Wort einmal."
   },
   {
    "id": "q2",
    "type": "open_answer",
-   "prompt": "Applica lo stesso punto linguistico in contesti nuovi.\n1. Completa: La classe viaggia __ treno. (mezzo di trasporto)",
-   "modelAnswer": "1. in",
-   "lines": 4,
-   "promptHelp": "Wende dieselbe sprachliche Erscheinung in neuen Zusammenhängen an."
+   "prompt": "Completa le frasi con una preposizione semplice o articolata.\n1. La classe viaggia __ treno.\n2. Metto il biglietto __ zaino.\n3. Scarico la mappa __ sito del museo.\n4. Ci incontriamo __ ingresso alle nove.\n5. Scrivo le domande __ quaderno.\n6. Il pannello racconta una parte __ storia della città.",
+   "modelAnswer": "1. in\n2. nello\n3. dal\n4. all’\n5. nel\n6. della",
+   "lines": 6,
+   "promptHelp": "Ergänze die Sätze mit einer einfachen Präposition oder einer Präposition mit Artikel."
   }
  ]
 }

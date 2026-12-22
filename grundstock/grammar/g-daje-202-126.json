@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Ricostruisci un ordine coerente. Usa domande, risposte e indicatori temporali. Scrivi la lettera di ogni blocco nella posizione giusta.",
+   "prompt": "Ricostruisci l’ordine dei blocchi. Fai attenzione agli indicatori temporali (prima, poi, quando …). Scrivi la lettera di ogni blocco nella posizione giusta.",
    "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]]",
    "gaps": [
     {
@@ -110,10 +110,10 @@
      ]
     }
    ],
-   "promptHelp": "Stelle eine sinnvolle Reihenfolge her. Achte auf Fragen, Antworten und Zeitangaben. Schreibe den Buchstaben jedes Blocks an die richtige Stelle."
+   "promptHelp": "Stelle die Reihenfolge der Blöcke her. Achte auf Zeitangaben und Verbindungswörter (prima, poi, quando …). Schreibe den Buchstaben jedes Blocks an die richtige Stelle."
   }
  ],
  "reading": {
-  "text": "A — Coprite e aspettate il tempo necessario.\n\nB — Condite con olio, limone e basilico secondo il vostro gusto.\n\nC — Quando il couscous è pronto, lavate le verdure e asciugatele.\n\nD — Poi separate i granelli con una forchetta.\n\nE — Quando le verdure sono tagliate, scolate i ceci e uniteli al couscous.\n\nF — Subito dopo tagliate pomodori e cetriolo e grattugiate la carota.\n\nG — Versate il couscous in una ciotola e aggiungete l’acqua come indicato.\n\nH — Aggiungete anche le verdure e mescolate.\n\nI — Prima leggete le istruzioni sulla confezione del couscous.\n\nJ — Infine dividete in quattro porzioni e servite."
+  "text": "A — Coprite e aspettate il tempo necessario.\n\nB — Condite con olio, limone e basilico secondo il vostro gusto.\n\nC — Quando i granelli sono separati, lavate le verdure e asciugatele.\n\nD — Poi separate i granelli con una forchetta.\n\nE — Quando le verdure sono tagliate, scolate i ceci e uniteli al couscous.\n\nF — Subito dopo tagliate pomodori e cetriolo e grattugiate la carota.\n\nG — Versate il couscous in una ciotola e aggiungete l’acqua come indicato.\n\nH — Aggiungete anche le verdure e mescolate.\n\nI — Prima leggete le istruzioni sulla confezione del couscous.\n\nJ — Infine dividete in quattro porzioni e servite."
  }
 }

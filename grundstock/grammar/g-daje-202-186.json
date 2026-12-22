@@ -46,95 +46,98 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Ciao Rocco, [[g1]] (uscire, passato prossimo) prima del previsto perché mi [[g2]] (chiamare, passato prossimo) dalla scuola. Ti lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: [[g3]] (prendere + li) e [[g4]] (mettere + li) vicino alla parete, ma [[g5]] (non appendere + li) ancora. La colla è nell’armadio; [[g6]] (usare + la) soltanto sui fogli di prova. [[g7]] (comprare, passato prossimo) nuove forbici: le trovi nella scatola blu. [[g8]] (controllare + le) prima di distribuirle. Se arriva Emma, [[g9]] (dire + le) che il suo gruppo lavorerà vicino alla finestra. [[g10]] (telefonare, passato prossimo + già) a suo padre e gli [[g11]] (spiegare, passato prossimo) l’orario.\nPer favore, [[g12]] (preparare) i tavoli e [[g13]] (lasciare) libero il passaggio. [[g14]] (non spostare) la pianta: ieri l’ho sistemata lì perché riceve più luce. I libri li ho messi sullo scaffale; scegli quelli con le immagini grandi e portali al gruppo. Se qualcuno ti chiede un foglio, dagli quelli nel primo cassetto. Ricordati di fare una pausa e non preoccuparti se non finite tutto. Mi interessa che tutti partecipino. Scrivimi soltanto se c’è un problema urgente; altrimenti ci sentiamo quando torno. Alla fine raccogli gli strumenti, contali e riponili nella scatola. Chiudi le finestre, spegni le luci e lascia la chiave alla reception. Grazie per il tuo aiuto, Silvia.",
+   "prompt": "Completa il messaggio con l’imperativo (tu o voi), affermativo o negativo. Usa le indicazioni tra parentesi.",
+   "promptHelp": "Ergänze die Nachricht mit dem Imperativ (du oder ihr), bejaht oder verneint. Beachte die Angaben in Klammern.",
+   "text": "Ciao Rocco, domani sono di nuovo fuori per una riunione, quindi ti lascio qualche regola per il laboratorio. [[g1]] (arrivare, tu, negativo) in ritardo: i ragazzi entrano alle tre in punto. [[g2]] (aprire, tu) la sala, ma [[g3]] (accendere, tu, negativo) il proiettore prima dell’inizio. [[g4]] (lasciare, tu, negativo) le forbici sui tavoli dei più piccoli e [[g5]] (chiudere, tu) l’armadio della colla. Se c’è troppo rumore, [[g6]] (gridare, tu, negativo): [[g7]] (aspettare, tu) un momento in silenzio, di solito funziona. Ho scritto anche un cartello per i ragazzi: [[g8]] (appendere, tu) il foglio vicino alla porta.\n«Ragazzi, [[g9]] (entrare, voi) con calma e [[g10]] (correre, voi, negativo) nel corridoio. [[g11]] (mangiare, voi, negativo) vicino ai cartelloni. Alla fine [[g12]] (lavare, voi) i pennelli e [[g13]] (buttare, voi, negativo) la carta per terra. Se avete un dubbio, [[g14]] (chiedere, voi) a Rocco e [[g15]] (disturbare, voi, negativo) gli altri gruppi.»\nGrazie mille, Silvia.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "sono uscita"
+      "Non arrivare"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "hanno chiamata",
-      "hanno chiamato"
+      "Apri"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "prendili"
+      "non accendere"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "mettili"
+      "Non lasciare"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "non appenderli",
-      "non li appendere"
+      "chiudi"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "usala"
+      "non gridare"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "Ho comprato"
+      "aspetta"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "Controllale"
+      "appendi"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "dille"
+      "entrate"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "Ho già telefonato",
-      "Ho telefonato già"
+      "non correte"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "ho spiegato"
+      "Non mangiate"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "prepara"
+      "lavate"
      ]
     },
     {
      "id": "g13",
      "acceptedAnswers": [
-      "lascia"
+      "non buttate"
      ]
     },
     {
      "id": "g14",
      "acceptedAnswers": [
-      "Non spostare"
+      "chiedete"
+     ]
+    },
+    {
+     "id": "g15",
+     "acceptedAnswers": [
+      "non disturbate"
      ]
     }
    ]
