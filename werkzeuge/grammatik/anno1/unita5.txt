@@ -135,13 +135,13 @@ Con i **parenti al singolare** non c’è l’articolo: _mia madre, tuo padre, s
 **Con l’articolo** il possessivo sta
 - al **plurale**: _i miei fratelli, le sue cugine_
 - con **loro**: _il loro padre_
-- con le forme affettuose (diminutivi) e con un aggettivo davanti al nome: _il mio fratellino, la mia sorellina, la mia piccola sorella_
+- con le forme affettuose (diminutivi) e con un aggettivo davanti al nome: _il mio cuginetto, la mia nipotina, il mio caro nonno_
 - con _famiglia_: _la mia famiglia_
 
 _mamma_ e _papà_: si dice **la mia mamma** e anche **mia mamma** (tutte e due vanno bene).
 #regel-de
 Bei **Verwandten im Singular** steht **kein Artikel**: _mia madre, tuo padre, suo fratello._
-**Mit Artikel** im **Plural** (_i miei fratelli_), mit **loro** (_il loro padre_), bei Verkleinerungsformen und mit Adjektiv vor dem Nomen (_il mio fratellino, la mia piccola sorella_) und bei _famiglia_ (_la mia famiglia_).
+**Mit Artikel** im **Plural** (_i miei fratelli_), mit **loro** (_il loro padre_), bei Verkleinerungsformen und mit Adjektiv vor dem Nomen (_il mio cuginetto, il mio caro nonno_) und bei _famiglia_ (_la mia famiglia_).
 Bei _mamma_ und _papà_ geht beides: _la mia mamma_ und _mia mamma_.
 
 %übung leicht | Con o senza articolo?

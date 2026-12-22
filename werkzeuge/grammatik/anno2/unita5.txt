@@ -399,12 +399,12 @@ Zeilen: 6
 #regel
 **Ci** sostituisce un **luogo** (a, in, da + luogo) o **a + cosa**:
 - _– Vai **a Roma**? – Sì, **ci** vado domani._
-- pensare **a**, credere **a**, riuscire **a**: _– Pensi **al futuro**? – Sì, **ci** penso spesso. Non **ci** riesco!_
+- pensare **a**, credere **a**, riuscire **a**: _– Pensi **al tuo compleanno**? – Sì, **ci** penso tanto. Non **ci** riesco!_
 **Ne** sostituisce una **quantità** o **di + cosa**:
 - _– Quanti fratelli hai? – **Ne** ho due. Non **ne** ho._
 - parlare **di**, avere bisogno **di**: _– Parlate **della scuola**? – Sì, **ne** parliamo spesso._
-| c’è + ne → **ce n’è** | _– C’è un supermercato? – Sì, **ce n’è** uno._ |
-| ci sono + ne → **ce ne sono** | _– Ci sono panini? – Sì, **ce ne sono** tre._ |
+| c’è + ne → **ce n’è** | _– C’è una piscina in città? – Sì, **ce n’è** una._ |
+| ci sono + ne → **ce ne sono** | _– Ci sono panini? – Sì, **ce ne sono** cinque._ |
 | **ci vuole** + singolare | _**Ci vuole** un’ora._ |
 | **ci vogliono** + plurale | _**Ci vogliono** due ore._ |
 **Posizione:** prima del verbo (_Non **ci** vado. **Ne** prendo due._) o attaccati all’infinito (_Voglio andar**ci**. Voglio comprar**ne** due._).
