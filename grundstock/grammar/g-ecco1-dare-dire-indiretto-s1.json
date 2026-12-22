@@ -50,7 +50,7 @@
    "prompt": "Correggi le parole segnate.",
    "promptHelp": "Korrigiere die markierten Wörter.",
    "type": "error_correction",
-   "text": "La prof [[g1]] un compito difficile.\nSara non sta bene, io [[g2]] porto i compiti.\nNoi [[g3]] la verità.\nA Luca? Io [[g4]] do il pallone.\nVoi [[g5]] sempre di sì.\nRagazzi, [[g6]] do un consiglio.\nSignora, [[g7]] do il mio posto.\nLoro [[g8]] i biglietti.",
+   "text": "La prof [[g1]] un compito difficile.\nSara non sta bene, io [[g2]] porto i compiti.\nNoi [[g3]] la verità.\nA Luca? Io [[g4]] do il pallone.\nVoi [[g5]] sempre di sì.\nRagazzi, [[g6]] spiego la regola.\nProfessore, [[g7]] do il mio compito.\nLoro [[g8]] i biglietti.",
    "errors": [
     {
      "id": "g1",

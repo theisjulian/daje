@@ -119,8 +119,8 @@ Il prossimo {anno*|hanno} vado in Italia.
 Ho tredici anni. Ho una sorella. Mia sorella ha dieci anni. Abbiamo un cane.
 Zeilen: 4
 ?luecke | E adesso completa. || Und jetzt ergänze.
-Io [ho] … anni.
-La mia famiglia [ha] un animale? Sì / No.
+Io [ho] dodici anni.
+Mio fratello [ha] un cane.
 I miei amici [hanno] tanti videogiochi.
 Noi [abbiamo] lezione di italiano il lunedì.
 ! Usa sempre avere per l’età. || Für das Alter immer avere.
@@ -154,7 +154,7 @@ Io [hai=>ho] una bici nuova.
 … ? – Mio fratello ha diciotto anni. | Quanti anni ha tuo fratello | Quanti anni ha tuo fratello?
 … ? – Sì, ho un cellulare nuovo. | Hai un cellulare | Hai un cellulare nuovo?
 … ? – I nonni hanno settant’anni. | Quanti anni hanno i nonni/Quanti anni hanno i tuoi nonni | Quanti anni hanno i tuoi nonni?
-… ? – Sì, abbiamo un cane e due gatti. | Avete animali/Avete un animale/Avete degli animali | Avete animali?
+… ? – Abbiamo quattordici anni. | Quanti anni avete | Quanti anni avete?
 … ? – No, Marco non ha fratelli. | Marco ha fratelli/Ha fratelli Marco | Marco ha fratelli?
 ! Domande con «quanti anni» + avere. || Fragen mit „quanti anni“ + avere.
 
@@ -238,14 +238,14 @@ Ti {piace*|piacciono} nuotare?
 
 %übung mittel | Domande e risposte
 ?ergaenzen | Rispondi come nell’esempio: Ti piace lo sport? (☺) – Sì, mi piace. || Antworte wie im Beispiel.
-Ti piace la scuola? (☺) – … | Sì, mi piace | Sì, mi piace.
+Ti piace la scuola? (☺) – … | mi piace | Sì, mi piace.
 Ti piacciono i compiti? (☹) – … | non mi piacciono | No, non mi piacciono.
-Ti piace cantare? (☺) – … | Sì, mi piace | Sì, mi piace.
-Ti piacciono i cani? (☺) – … | Sì, mi piacciono | Sì, mi piacciono.
+Ti piace cantare? (☺) – … | mi piace | Sì, mi piace.
+Ti piacciono i cani? (☺) – … | mi piacciono | Sì, mi piacciono.
 Ti piace il calcio? (☹) – … | non mi piace | No, non mi piace.
-Ti piacciono le lingue? (☺) – … | Sì, mi piacciono | Sì, mi piacciono.
+Ti piacciono le lingue? (☺) – … | mi piacciono | Sì, mi piacciono.
 Ti piace la pizza ai funghi? (☹) – … | non mi piace | No, non mi piace.
-Ti piacciono i videogiochi? (☺) – … | Sì, mi piacciono | Sì, mi piacciono.
+Ti piacciono i videogiochi? (☺) – … | mi piacciono | Sì, mi piacciono.
 
 %übung mittel | Frasi da costruire
 ?ergaenzen | Forma la frase con mi piace / mi piacciono. || Bilde den Satz mit mi piace / mi piacciono.
@@ -382,9 +382,9 @@ questa città → … | queste città | queste città
 ?luecke | Scrivi questo, questa, questi o queste. || Ergänze questo, questa, questi oder queste.
 Mamma mia, che disordine! Di chi è [questo] zaino?
 E [questa] borsa da calcio?
-[Questi] vestiti sono per terra!
+[Questi] jeans sono per terra!
 E [queste] riviste? Sono sul divano.
-[Questo/Quest’] asciugamano è nel salotto!
+[Questo/Quest’] asciugamano è in salotto!
 [Questa] tazza è sulla scrivania.
 [Questi] libri sono sotto il letto.
 E [queste] calze? Sono in cucina!
@@ -393,7 +393,7 @@ E [queste] calze? Sono in cucina!
 %übung schwer | Errori in ordine
 ?fehler | Correggi le otto forme sbagliate. || Korrigiere die acht falschen Formen.
 [Questa=>Questo] zaino è di Luca.
-[Questi=>Queste] scarpe sono nuove.
+[Questi=>Queste] scarpe sono di Marta.
 [Queste=>Questi] libri sono sul tavolo.
 [Questo=>Questa] sedia è rotta.
 [Questa=>Queste] magliette sono sporche.
@@ -434,11 +434,11 @@ Il libro è {sul*|sulla|sui} tavolo.
 I vestiti sono {nell’*|nel|nella} armadio.
 La borsa è {sulla*|sul|sulle} sedia.
 Lo zaino è {nel*|nella|nello} corridoio.
-Il fon è {nella*|nel|nelle} vasca da bagno.
+Il sapone è {nella*|nel|nelle} doccia.
 Le riviste sono {sullo*|sul|sulla} scaffale.
 Le scarpe sono {sotto il*|sotto lo|sotto nel} letto.
 Il gatto dorme {sul*|sulla|sullo} divano.
-Il pallone è {nell’*|nella|nello} armadio.
+Il pallone è {nell’*|nella|nello} angolo.
 I libri sono {sugli*|sui|sulle} scaffali.
 ! su + il = sul, su + la = sulla, in + il = nel, in + l’ = nell’, su + lo = sullo, su + gli = sugli. || su + il = sul, su + la = sulla, in + il = nel, in + l’ = nell’, su + lo = sullo, su + gli = sugli.
 
@@ -483,7 +483,7 @@ in + le | [nelle]
 %übung mittel | La casa di Filippo
 ?luecke | Scrivi la preposizione articolata. || Ergänze die Präposition mit Artikel.
 Il computer è (su + la) [sulla] scrivania.
-Il poster è (su + la) [sulla] parete.
+I poster sono (su + le) [sulle] pareti.
 Il pallone è (in + la) [nella] borsa da calcio.
 Il libro (di + il) [del] cantante è (in + lo) [nello] zaino.
 Andiamo (a + il) [al] mercato con la mamma.
@@ -516,11 +516,11 @@ Dove metti la lampada? (accanto a + il letto) | accanto al letto | Accanto al le
 %übung schwer | Errori nella camera
 ?fehler | Correggi le forme segnate. || Korrigiere die markierten Formen.
 Il gatto dorme [sulla=>sul] letto, non sotto.
-I vestiti sono [nella=>nell’] armadio.
+La felpa è [nella=>nell’] armadio.
 Il pallone è [sul=>sulla] sedia.
 Torno [dalla=>dal] mercato.
 La foto [di il=>del] cantante è bellissima.
-I libri sono [sui=>sugli] scaffali.
+Le riviste sono [sui=>sugli] scaffali.
 Vado [alla=>allo] stadio con mio padre.
 Le chiavi sono [nel=>nella] borsa.
 ! scaffale → lo scaffale, gli scaffali → sugli; stadio → lo stadio → allo. || scaffale → lo scaffale, gli scaffali → sugli; stadio → lo stadio → allo.
@@ -620,7 +620,7 @@ noi | [il nostro] | [la nostra] | [i nostri] | [le nostre]
 (tu) Dove sono [i tuoi] vestiti?
 (Marco) [La sua] chitarra è nell’armadio.
 (Anna) [Il suo] zaino è in corridoio.
-(noi) [I nostri] poster sono sulla parete.
+(noi) [Le nostre] biciclette sono in garage.
 (voi) [Le vostre] scarpe sono sotto il letto!
 (Luca e Sara) [La loro] casa è vicino al parco.
 (io) [Le mie] foto sono sulla scrivania.
@@ -635,12 +635,12 @@ Sono i libri di Marco? – Sì, sono … | i suoi | Sì, sono i suoi libri.
 È la vostra classe? – Sì, è … | la nostra | Sì, è la nostra classe.
 Sono i vostri amici? – Sì, sono … | i nostri | Sì, sono i nostri amici.
 È la casa dei nonni? – Sì, è … | la loro | Sì, è la loro casa.
-È il tuo cellulare? – Sì, è … | il mio | Sì, è il mio cellulare.
-! tuo → mio, vostro → nostro, di Anna → suo/sua, dei nonni → loro. || tuo → mio, vostro → nostro, di Anna → suo/sua, dei nonni → loro.
+È la tua bici? – Sì, è … | la mia | Sì, è la mia bici.
+! tuo/tua → mio/mia, vostro → nostro, di Anna → suo/sua, dei nonni → loro. || tuo/tua → mio/mia, vostro → nostro, di Anna → suo/sua, dei nonni → loro.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi le forme segnate. || Korrigiere die markierten Formen.
-Giulia cerca [la sua=>il suo] zaino.
+Giulia prende [la sua=>il suo] quaderno.
 [Mio=>Il mio] libro è in cucina.
 Ragazzi, dov’è [il vostro=>la vostra] classe?
 [Le mie=>I miei] vestiti sono per terra.
@@ -732,14 +732,14 @@ Io e Giulia {andiamo*|andate|vado} in centro.
 Tu e Leo {andate*|andiamo|vanno} alla festa?
 
 %übung mittel | La tabella di andare
-?tabelle | Scrivi le forme di andare e di dormire. || Ergänze die Formen von andare und dormire.
-Spalten: persona | andare | dormire
-io | [vado] | [dormo]
-tu | [vai] | [dormi]
-lui / lei | [va] | [dorme]
-noi | [andiamo] | [dormiamo]
-voi | [andate] | [dormite]
-loro | [vanno] | [dormono]
+?tabelle | Scrivi le forme di andare e di aprire. || Ergänze die Formen von andare und aprire.
+Spalten: persona | andare | aprire
+io | [vado] | [apro]
+tu | [vai] | [apri]
+lui / lei | [va] | [apre]
+noi | [andiamo] | [apriamo]
+voi | [andate] | [aprite]
+loro | [vanno] | [aprono]
 
 %übung mittel | Il fine settimana
 ?luecke | Scrivi il verbo nella forma giusta. || Setze das Verb in der richtigen Form ein.
@@ -776,7 +776,7 @@ Dove vanno i tuoi amici? (in centro) | Vanno in centro | Vanno in centro.
 %übung schwer | Trova gli errori
 ?fehler | Correggi le forme dei verbi. || Korrigiere die Verbformen.
 Voi [dormete=>dormite] tanto!
-Io [ando=>vado] a scuola a piedi.
+Io [ando=>vado] in palestra.
 Noi [vanno=>andiamo] al cinema.
 Luca [senta=>sente] la musica.
 Tu [va=>vai] al concerto?
@@ -798,8 +798,8 @@ lui / lei | [vede] | [dorme] | [parte]
 Il sabato dormo fino alle nove. Poi vado in piscina con mia sorella. Nel pomeriggio sento musica in camera. La domenica andiamo dai nonni. A volte partiamo per una gita.
 Zeilen: 5
 ?luecke | E adesso completa. || Und jetzt ergänze.
-Il sabato io (dormire) [dormo] fino a tardi.
-Poi (andare) [vado] al parco.
+La domenica mio padre (dormire) [dorme] fino a tardi.
+Io (andare) [vado] al parco.
 I miei genitori (andare) [vanno] al mercato.
 Noi (partire) [partiamo] alle dieci per la gita.
 

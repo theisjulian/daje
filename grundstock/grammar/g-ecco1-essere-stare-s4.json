@@ -57,7 +57,8 @@
      "id": "s1",
      "start": "(io / di Monaco)",
      "acceptedAnswers": [
-      "Sono di Monaco"
+      "Sono di Monaco",
+      "Io sono di Monaco"
      ],
      "modelAnswer": "Sono di Monaco."
     },
@@ -75,7 +76,8 @@
      "id": "s3",
      "start": "(noi / in centro)",
      "acceptedAnswers": [
-      "Siamo in centro"
+      "Siamo in centro",
+      "Noi siamo in centro"
      ],
      "modelAnswer": "Siamo in centro."
     },
@@ -83,7 +85,8 @@
      "id": "s4",
      "start": "(tu / male?)",
      "acceptedAnswers": [
-      "Stai male"
+      "Stai male",
+      "Tu stai male"
      ],
      "modelAnswer": "Stai male?"
     },
@@ -107,7 +110,8 @@
      "id": "s7",
      "start": "(voi / amici?)",
      "acceptedAnswers": [
-      "Siete amici"
+      "Siete amici",
+      "Voi siete amici"
      ],
      "modelAnswer": "Siete amici?"
     },
@@ -116,7 +120,9 @@
      "start": "(io / stanco)",
      "acceptedAnswers": [
       "Sono stanco",
-      "Sono stanca"
+      "Sono stanca",
+      "Io sono stanco",
+      "Io sono stanca"
      ],
      "modelAnswer": "Sono stanco."
     }

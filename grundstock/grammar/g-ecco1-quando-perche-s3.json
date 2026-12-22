@@ -103,19 +103,19 @@
     },
     {
      "id": "s7",
-     "start": "Perché prendi l’autobus? (piove)",
+     "start": "Perché prendi l’autobus? (la mia bici è rotta)",
      "acceptedAnswers": [
-      "perché piove"
+      "perché la mia bici è rotta"
      ],
-     "modelAnswer": "Perché piove."
+     "modelAnswer": "Perché la mia bici è rotta."
     },
     {
      "id": "s8",
-     "start": "Perché sei contento? (ho un bel voto)",
+     "start": "Perché sei contento? (oggi è il mio compleanno)",
      "acceptedAnswers": [
-      "perché ho un bel voto"
+      "perché oggi è il mio compleanno"
      ],
-     "modelAnswer": "Perché ho un bel voto."
+     "modelAnswer": "Perché oggi è il mio compleanno."
     }
    ]
   }

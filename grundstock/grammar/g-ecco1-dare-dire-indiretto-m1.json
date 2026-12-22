@@ -52,7 +52,7 @@
    "explanation": "gli = a lui (e a loro), le = a lei, Le = a Lei (formale).",
    "explanationHelp": "gli = ihm (und ihnen), le = ihr, Le = Ihnen (höflich).",
    "type": "gap_choice",
-   "text": "Luca mi scrive. → Io [[g1]] rispondo.\nSara mi telefona. → Io [[g2]] rispondo.\nRagazzi, [[g3]] do un consiglio.\nMamma, [[g4]] dico una cosa.\nLa prof [[g5]] restituisce le relazioni. (a noi)\nSignora, [[g6]] do il mio posto.\nMarco non capisce: la prof [[g7]] spiega la regola.\nAnna è triste: [[g8]] racconto una storia.",
+   "text": "Luca mi scrive. → Io [[g1]] rispondo.\nSara mi telefona. → Io [[g2]] rispondo.\nRagazzi, [[g3]] do un consiglio.\nMamma, [[g4]] dico una cosa.\nLa prof [[g5]] restituisce le relazioni. (a noi)\nSignora, [[g6]] porto un caffè?\nMarco non capisce: la prof [[g7]] spiega la regola.\nAnna è triste: [[g8]] racconto una storia.",
    "gaps": [
     {
      "id": "g1",

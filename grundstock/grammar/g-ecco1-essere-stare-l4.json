@@ -49,10 +49,10 @@
    "id": "q1",
    "prompt": "Scegli la forma giusta.",
    "promptHelp": "Wähle die richtige Form.",
-   "explanation": "Formale: Lei sta · informale: tu stai.",
-   "explanationHelp": "Höflich: Lei sta (3. Person) · tu stai.",
+   "explanation": "essere: sono, sei, è, siamo, siete, sono · stare: sto, stai, sta, stiamo, state, stanno.",
+   "explanationHelp": "essere: sono, sei, è, siamo, siete, sono · stare: sto, stai, sta, stiamo, state, stanno.",
    "type": "gap_choice",
-   "text": "Ciao, io [[g1]] Marco.\nLei [[g2]] la mia professoressa.\nTu e Luca [[g3]] fratelli?\nNoi [[g4]] di Torino.\nTu [[g5]] italiano?\nGiulia e Sara [[g6]] in classe.\nI ragazzi [[g7]] bene.\nSignora, come [[g8]]?",
+   "text": "Ciao, io [[g1]] Marco.\nLei [[g2]] la mia professoressa.\nTu e Luca [[g3]] fratelli?\nNoi [[g4]] di Torino.\nTu [[g5]] italiano?\nGiulia e Sara [[g6]] in classe.\nI ragazzi [[g7]] bene.\nIo e Luca [[g8]] bene.",
    "gaps": [
     {
      "id": "g1",
@@ -120,11 +120,11 @@
     {
      "id": "g8",
      "options": [
-      "sta",
-      "stai",
-      "state"
+      "stiamo",
+      "state",
+      "stanno"
      ],
-     "answer": "sta"
+     "answer": "stiamo"
     }
    ]
   }

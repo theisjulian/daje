@@ -44,17 +44,17 @@ Im Italienischen hat jedes Nomen ein Geschlecht: **männlich** (meist auf -o) od
 %übung leicht | Maschile o femminile?
 ?sortieren | Maschile o femminile? Metti le parole nel gruppo giusto. || Männlich oder weiblich? Ordne die Wörter zu.
 Kategorien: m=maschile; f=femminile
-il centro > m
-la città > f
-lo stadio > m
-l’industria > f
-il fiume > m
-la piazza > f
-l’amico > m
-la via > f
-il negozio > m
-la scuola > f
-! L’articolo mostra il genere. Con l’ aiuta la fine della parola: l’industria (-a) è femminile, l’amico (-o) è maschile. || Der Artikel verrät das Geschlecht. Bei l’ hilft die Endung: l’industria (-a) ist weiblich, l’amico (-o) männlich.
+centro > m
+città > f
+stadio > m
+industria > f
+fiume > m
+piazza > f
+amico > m
+via > f
+negozio > m
+scuola > f
+! Spesso la fine della parola aiuta: -o è maschile (centro, amico), -a è femminile (piazza, industria). Città e via sono femminili. Fiume (-e) è maschile: impara il nome con l’articolo (il fiume). || Oft hilft die Endung: -o ist männlich (centro, amico), -a weiblich (piazza, industria). Auch città und via sind weiblich. fiume (-e) ist männlich: Lerne das Nomen mit Artikel (il fiume).
 
 %übung leicht | Una passeggiata per Torino
 ?auswahl | Scegli l’articolo giusto. || Wähle den richtigen bestimmten Artikel.
@@ -160,21 +160,21 @@ Ecco [lo=>il] ponte sul Po.
 Vicino al fiume c’è [lo=>il] parco Valentino.
 [Il=>La] città è bella di sera.
 [Lo=>Il] ponte è vecchio.
-In piazza vedo [la=>l’] industria del cioccolato.
+In piazza c’è anche [la=>l’] edicola di Franco.
 [Il=>Lo] zaino di Sara è rosso.
 [Lo=>Il] museo apre alle nove.
 ! Prima il genere, poi la prima lettera del nome. || Erst das Geschlecht, dann den Anfangsbuchstaben prüfen.
 
 %übung schwer | Il mio quartiere
-?ergaenzen | Completa le frasi con articolo e nome. || Ergänze die Sätze mit Artikel und Nomen.
-Il mio posto preferito è … (Park) | il parco | Il mio posto preferito è il parco.
-In centro c’è … (Platz) | la piazza | In centro c’è la piazza.
-Vicino a casa mia c’è … (Fluss) | il fiume | Vicino a casa mia c’è il fiume.
-Nella mia città c’è … (Krankenhaus) | l’ospedale | Nella mia città c’è l’ospedale.
-Mio fratello cerca … (Stadion) | lo stadio | Mio fratello cerca lo stadio.
-Davanti alla scuola c’è … (Baum) | l’albero | Davanti alla scuola c’è l’albero.
-In via Roma c’è … (Eisdiele) | la gelateria | In via Roma c’è la gelateria.
-Prendo sempre … (Rucksack) | lo zaino | Prendo sempre lo zaino.
+?ergaenzen | Completa le frasi: scrivi il nome tra parentesi con l’articolo determinativo. || Ergänze die Sätze: Schreibe das Nomen in Klammern mit dem bestimmten Artikel.
+Il mio posto preferito è … (parco) | il parco | Il mio posto preferito è il parco.
+… in centro è molto bella. (piazza) | la piazza | La piazza in centro è molto bella.
+… passa vicino a casa mia. (fiume) | il fiume | Il fiume passa vicino a casa mia.
+… della mia città è nuovo. (ospedale) | l’ospedale | L’ospedale della mia città è nuovo.
+Mio fratello cerca … (stadio) | lo stadio | Mio fratello cerca lo stadio.
+… davanti alla scuola è molto vecchio. (albero) | l’albero | L’albero davanti alla scuola è molto vecchio.
+… in via Roma è aperta anche la domenica. (gelateria) | la gelateria | La gelateria in via Roma è aperta anche la domenica.
+Per la gita prendo … (zaino) | lo zaino | Per la gita prendo lo zaino.
 ! Scrivi sempre il nome con l’articolo. || Schreibe das Nomen immer mit Artikel.
 
 %übung schwer | La mia città
@@ -308,13 +308,13 @@ Giulia
 
 %übung schwer | Tabella dei verbi
 ?tabelle | Completa la tabella. || Ergänze die Formen.
-Spalten: persona | abitare | guardare
-io | [abito] | [guardo]
-tu | [abiti] | [guardi]
-lui / lei | [abita] | [guarda]
-noi | [abitiamo] | [guardiamo]
-voi | [abitate] | [guardate]
-loro | [abitano] | [guardano]
+Spalten: persona | lavorare | ascoltare
+io | [lavoro] | [ascolto]
+tu | [lavori] | [ascolti]
+lui / lei | [lavora] | [ascolta]
+noi | [lavoriamo] | [ascoltiamo]
+voi | [lavorate] | [ascoltate]
+loro | [lavorano] | [ascoltano]
 ! Le desinenze sono uguali per tutti i verbi regolari in -are. || Die Endungen sind bei allen regelmäßigen Verben auf -are gleich.
 
 %übung schwer | Trova gli errori
@@ -420,8 +420,8 @@ Noi {siamo*|siete|sono} di Torino.
 Tu {sei*|è|sono} italiano?
 Giulia e Sara {sono*|siamo|è} in classe.
 I ragazzi {stanno*|stiamo|sta} bene.
-Signora, come {sta*|stai|state}?
-! Formale: Lei sta · informale: tu stai. || Höflich: Lei sta (3. Person) · tu stai.
+Io e Luca {stiamo*|state|stanno} bene.
+! essere: sono, sei, è, siamo, siete, sono · stare: sto, stai, sta, stiamo, state, stanno. || essere: sono, sei, è, siamo, siete, sono · stare: sto, stai, sta, stiamo, state, stanno.
 
 %übung mittel | essere o stare?
 ?auswahl | essere o stare? Scegli la forma giusta. || essere oder stare? Wähle die passende Form.
@@ -480,10 +480,10 @@ Come [sei=>stai]? – Sto bene.
 Luca e Marco [è=>sono] di Torino.
 Noi [stiamo=>siamo] amici.
 Oggi la nonna [è=>sta] male.
-Voi [state=>siete] in classe 2B?
+Voi [state=>siete] di Roma?
 Mio padre [sto=>è] di Milano.
 Ragazzi, come [siete=>state]?
-! Amici, di Torino, in classe → essere. Bene, male, come va → stare. || Amici, di Torino, in classe → essere. Bene, male, wie geht’s → stare.
+! Amici, di Torino, di Roma → essere. Bene, male, come va → stare. || Amici, di Torino, di Roma → essere. Bene, male, wie geht’s → stare.
 
 %übung schwer | Chi sei?
 ?frei | Presentati: come ti chiami, di dove sei, come stai? Scrivi 4 frasi con essere e stare. || Stell dich vor: Wie heißt du, woher kommst du, wie geht es dir? Schreibe 4 Sätze mit essere und stare.
@@ -503,14 +503,14 @@ Noi [siamo] amiche da un mese, che bello!
 
 %übung schwer | Frasi da costruire
 ?ergaenzen | Scrivi la frase con essere o stare. || Bilde den Satz mit essere oder stare.
-(io / di Monaco) | Sono di Monaco | Sono di Monaco.
+(io / di Monaco) | Sono di Monaco/Io sono di Monaco | Sono di Monaco.
 (Marco / bene oggi) | Marco sta bene oggi/Oggi Marco sta bene/Marco oggi sta bene | Marco sta bene oggi.
-(noi / in centro) | Siamo in centro | Siamo in centro.
-(tu / male?) | Stai male | Stai male?
+(noi / in centro) | Siamo in centro/Noi siamo in centro | Siamo in centro.
+(tu / male?) | Stai male/Tu stai male | Stai male?
 (la piazza / grande) | La piazza è grande | La piazza è grande.
 (i nonni / bene) | I nonni stanno bene | I nonni stanno bene.
-(voi / amici?) | Siete amici | Siete amici?
-(io / stanco) | Sono stanco/Sono stanca | Sono stanco.
+(voi / amici?) | Siete amici/Voi siete amici | Siete amici?
+(io / stanco) | Sono stanco/Sono stanca/Io sono stanco/Io sono stanca | Sono stanco.
 ! Come va → stare. Tutto il resto qui → essere. || Befinden → stare. Alles andere hier → essere.
 
 @thema a-in | 1 · La città | Parte A | Le preposizioni a e in | 4
@@ -577,8 +577,8 @@ Il liceo è [in] piazza Castello.
 Oggi io sto [a/in] casa.
 Luca e Anna sono [a] scuola.
 Il papà lavora [in] via Po.
-Paolo abita [a] Napoli, [in] Campania.
-Mia zia abita [in] Austria, [a] Vienna.
+Paolo abita [a] Bari, [in] Puglia.
+Mia zia abita [in] Svizzera, [a] Zurigo.
 ! Città → a, paese → in, via/piazza → in, a casa, a scuola. || Stadt → a, Land → in, Straße/Platz → in, a casa, a scuola.
 
 %übung mittel | Una giornata in città
@@ -614,7 +614,7 @@ Il negozio è [a=>in] via Roma.
 Oggi studio [a=>in] biblioteca.
 Mia nonna abita [in=>a] Bari.
 Andiamo [a=>in] centro?
-La sera torno [in=>a] casa.
+Dopo l’allenamento torno [in=>a] casa.
 ! Città → a, paese → in, via → in, a scuola, a casa, in biblioteca, in centro. || Stadt → a, Land → in, Straße → in, a scuola, a casa, in biblioteca, in centro.
 
 %übung schwer | Un viaggio
@@ -624,7 +624,7 @@ Prima siamo [in=>a] Milano, poi [a=>in] Toscana.
 A Firenze la nostra casa è [a=>in] via dei Neri.
 Il pomeriggio andiamo [a=>in] centro.
 La sera siamo stanchi e andiamo [in=>a] casa.
-Domenica andiamo [a=>in] montagna.
+Domenica andiamo [a=>in] Liguria.
 Poi torniamo [in=>a] Monaco, [a=>in] Germania.
 ! Paese e regione → in Italia, in Toscana · città → a Milano · a casa. || Land und Region → in Italia, in Toscana · Stadt → a Milano · casa → a casa.
 
@@ -633,8 +633,8 @@ Poi torniamo [in=>a] Monaco, [a=>in] Germania.
 Abito a Monaco, in Germania. Mia nonna abita a Verona, in Italia. La mia scuola è in via Mozart. Il pomeriggio sono a casa.
 Zeilen: 4
 ?luecke | E adesso completa. || Und jetzt ergänze.
-Io abito [a] Monaco, [in] Baviera.
-La mia scuola è [in] via Mozart.
+Io abito [a] Norimberga, [in] Baviera.
+La mia scuola è [in] via Verdi.
 Il sabato sono [in] centro con gli amici.
 La domenica resto [a/in] casa.
 ! Città → a, regione e via → in. || Stadt → a, Region und Straße → in.
@@ -707,7 +707,7 @@ Luca? [Lui] abita a Torino, [io] abito a Berlino.
 Voi siete di Roma? No, [noi] siamo di Milano.
 Signora, [Lei] è di Torino?
 Giulia e Sara? [Loro] arrivano alle tre.
-E [tu]? Tu dove abiti?
+E [tu]? Dove abiti?
 Anna? [Lei] studia in biblioteca.
 Ragazzi, [voi] venite in centro?
 ! Il pronome serve per confrontare e sottolineare. Lei maiuscolo = forma di cortesia. || Pronomen setzt man zum Vergleichen und Betonen. Lei groß = Höflichkeitsform.
@@ -732,7 +732,7 @@ Io sono di Torino, loro … di Napoli. | sono | Io sono di Torino, loro sono di 
 Tu studi inglese, io … francese. | studio | Tu studi inglese, io studio francese.
 Voi guardate la partita, noi … un film. | guardiamo | Voi guardate la partita, noi guardiamo un film.
 Lei (Anna) abita in centro, io … in periferia. | abito | Lei abita in centro, io abito in periferia.
-Loro arrivano alle tre, noi … alle quattro. | arriviamo | Noi arriviamo alle quattro.
+Loro arrivano alle tre, noi … alle quattro. | arriviamo | Loro arrivano alle tre, noi arriviamo alle quattro.
 ! Nel contrasto il pronome serve. || Beim Gegensatz braucht man das Pronomen.
 
 %übung schwer | Chi? Scrivi il pronome
@@ -888,22 +888,22 @@ prendiamo
 l’autobus
 
 %übung schwer | Il profilo: vero o falso?
-?luecke | Leggi il profilo e scrivi frasi giuste. Usa non quando qualcosa non è vero. || Lies den Steckbrief und schreibe richtige Sätze. Verwende non, wenn etwas nicht stimmt.
-Profilo: Marta, 14 anni, abita a Torino, parla italiano e inglese, non gioca a calcio, gioca a pallavolo.
-Marta [non] abita a Milano, abita a Torino.
-Marta parla inglese, ma [non] parla francese.
-Lei [non] gioca a calcio.
-Lei gioca a [pallavolo].
-Marta [non] ha 16 anni, ha 14 anni.
-Lei [non] è di Roma.
-Marta [abita/vive] a Torino.
-Lei [parla] italiano e inglese.
-! non prima del verbo. || non vor dem Verb.
+?luecke | Leggi il profilo. Scrivi il verbo nella forma giusta: con non se la frase non è vera, senza non se è vera. || Lies den Steckbrief. Schreibe das Verb in der richtigen Form: mit non, wenn die Aussage nicht stimmt, ohne non, wenn sie stimmt.
+Profilo: Marta, 14 anni, è di Napoli, abita a Torino, parla italiano e inglese, non gioca a calcio, gioca a pallavolo.
+Marta (abitare) [non abita] a Milano.
+Lei (abitare) [abita] a Torino.
+Marta (essere) [non è] di Torino.
+Lei (essere) [è] di Napoli.
+Marta (parlare) [parla] italiano e inglese.
+Lei (parlare) [non parla] francese.
+Marta (giocare) [non gioca] a calcio.
+Lei (giocare) [gioca] a pallavolo.
+! non va prima del verbo: Marta non abita a Milano. Attenzione: Marta abita a Torino, ma è di Napoli. || non steht vor dem Verb: Marta non abita a Milano. Achtung: Marta wohnt in Turin, kommt aber aus Neapel.
 
 %übung schwer | Rispondi e correggi
 ?ergaenzen | Rispondi e correggi, come nell’esempio: Abiti a Milano? (Torino) – No, non abito a Milano. Abito a Torino. || Antworte und korrigiere wie im Beispiel.
 Come stai? Stai male? (bene) | No, non sto male. Sto bene | No, non sto male. Sto bene.
-Abiti a Milano? (Torino) | No, non abito a Milano. Abito a Torino | No, non abito a Milano. Abito a Torino.
+Abitate a Milano? (Torino) | No, non abitiamo a Milano. Abitiamo a Torino | No, non abitiamo a Milano. Abitiamo a Torino.
 Ti chiami Marco? (Filippo) | No, non mi chiamo Marco. Mi chiamo Filippo | No, non mi chiamo Marco. Mi chiamo Filippo.
 Siete di Roma? (Napoli) | No, non siamo di Roma. Siamo di Napoli | No, non siamo di Roma. Siamo di Napoli.
 Parli francese? (inglese) | No, non parlo francese. Parlo inglese | No, non parlo francese. Parlo inglese.
@@ -949,7 +949,7 @@ C’è {uno*|un|una} spuntino.
 C’è {un’*|una|un} agenda.
 C’è {un*|un’|uno} astuccio.
 C’è {una*|un|uno} bottiglia d’acqua.
-C’è {uno*|un|una} zaino piccolo per la palestra.
+C’è anche {uno*|un|una} smartphone.
 ! un astuccio (maschile + vocale, senza apostrofo) · un’agenda (femminile + vocale, con apostrofo). || un astuccio (m, vor Vokal ohne Apostroph) · un’agenda (f, vor Vokal mit Apostroph) · uno spuntino (s + Konsonant).
 
 %übung leicht | Quattro gruppi
@@ -1021,7 +1021,7 @@ Paolo è [uno] studente di Lecce.
 Ho [un’=>un] amico a Roma.
 Lei è [un=>un’] amica di Sara.
 C’è [un=>uno] zaino sotto il banco.
-Paolo è [una=>uno] studente di Torino.
+Luca è [una=>uno] studente di Torino.
 Ho [uno=>un] gatto e [un=>una] tartaruga.
 Abitiamo in [una=>un] appartamento piccolo.
 Vicino c’è [un=>un’] edicola.
@@ -1029,15 +1029,15 @@ Vicino c’è [un=>un’] edicola.
 ! Maschile + vocale: un amico (senza apostrofo). Femminile + vocale: un’amica. || Männlich vor Vokal: un amico (kein Apostroph). Weiblich vor Vokal: un’amica.
 
 %übung schwer | In città
-?ergaenzen | Che cosa c’è in città? Scrivi con l’articolo indeterminativo. || Was gibt es in der Stadt? Schreibe mit unbestimmtem Artikel.
-C’è … (Brücke) | un ponte | C’è un ponte.
-C’è … (Platz) | una piazza | C’è una piazza.
-C’è … (Stadion) | uno stadio | C’è uno stadio.
-C’è … (Kiosk, edicola) | un’edicola | C’è un’edicola.
-C’è … (Baum) | un albero | C’è un albero.
-C’è … (Schule) | una scuola | C’è una scuola.
-C’è … (Student) | uno studente | C’è uno studente.
-C’è … (Freundin) | un’amica | C’è un’amica.
+?ergaenzen | Che cosa c’è in città? Scrivi il nome tra parentesi con l’articolo indeterminativo. || Was gibt es in der Stadt? Schreibe das Nomen in Klammern mit dem unbestimmten Artikel.
+C’è … (ponte) | un ponte | C’è un ponte.
+C’è … (piazza) | una piazza | C’è una piazza.
+C’è … (stadio) | uno stadio | C’è uno stadio.
+C’è … (edicola) | un’edicola | C’è un’edicola.
+C’è … (albero) | un albero | C’è un albero.
+C’è … (scuola) | una scuola | C’è una scuola.
+C’è … (studente) | uno studente | C’è uno studente.
+C’è … (università) | un’università | C’è un’università.
 ! Pensa al genere e alla prima lettera. || Denk an das Geschlecht und den Anfangsbuchstaben.
 
 @thema plurale | 1 · La città | Parte B | Il plurale: articolo e nome | 8
@@ -1239,14 +1239,14 @@ arriva > a
 
 %übung mittel | -are o -ere?
 ?tabelle | Completa le forme. || Ergänze die Formen.
-Spalten: persona | guardare | vedere
-io | [guardo] | [vedo]
-tu | [guardi] | [vedi]
-lui / lei | [guarda] | [vede]
-noi | [guardiamo] | [vediamo]
-voi | [guardate] | [vedete]
-loro | [guardano] | [vedono]
-! -are: guarda, guardate, guardano · -ere: vede, vedete, vedono. || -are: guarda, guardate, guardano · -ere: vede, vedete, vedono.
+Spalten: persona | lavorare | vendere
+io | [lavoro] | [vendo]
+tu | [lavori] | [vendi]
+lui / lei | [lavora] | [vende]
+noi | [lavoriamo] | [vendiamo]
+voi | [lavorate] | [vendete]
+loro | [lavorano] | [vendono]
+! -are: lavora, lavorate, lavorano · -ere: vende, vendete, vendono. || -are: lavora, lavorate, lavorano · -ere: vende, vendete, vendono.
 
 %übung mittel | Nel quartiere
 ?luecke | Scrivi il verbo nella forma giusta. || Setze das Verb in der richtigen Form ein.
@@ -1375,7 +1375,7 @@ Vicino al fiume [c’è] il parco Valentino.
 Nel parco [ci sono] tanti alberi e una pista per le bici.
 [Non ci sono] negozi di sport, ma [c’è] un cinema.
 La sera in piazza [ci sono] tanti ragazzi.
-+ ci sono, c’è
++ è, sono
 ! Negazione: non prima di c’è / ci sono. || Verneinung: non steht vor c’è / ci sono.
 
 %übung mittel | C’è o è?

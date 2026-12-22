@@ -109,13 +109,11 @@
     },
     {
      "id": "s7",
-     "start": "… ? – Sì, abbiamo un cane e due gatti.",
+     "start": "… ? – Abbiamo quattordici anni.",
      "acceptedAnswers": [
-      "Avete animali",
-      "Avete un animale",
-      "Avete degli animali"
+      "Quanti anni avete"
      ],
-     "modelAnswer": "Avete animali?"
+     "modelAnswer": "Quanti anni avete?"
     },
     {
      "id": "s8",

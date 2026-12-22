@@ -49,12 +49,14 @@
    "id": "q1",
    "prompt": "Completa le forme.",
    "promptHelp": "Ergänze die Formen.",
+   "explanation": "noi e voi senza -isc-: preferiamo, restituite, spedite.",
+   "explanationHelp": "noi und voi ohne -isc-: preferiamo, restituite, spedite.",
    "type": "table_fill",
    "columns": [
     "persona",
-    "capire",
     "preferire",
-    "pulire"
+    "restituire",
+    "spedire"
    ],
    "rows": [
     [
@@ -62,19 +64,19 @@
      {
       "id": "c1",
       "acceptedAnswers": [
-       "capisco"
+       "preferisco"
       ]
      },
      {
       "id": "c2",
       "acceptedAnswers": [
-       "preferisco"
+       "restituisco"
       ]
      },
      {
       "id": "c3",
       "acceptedAnswers": [
-       "pulisco"
+       "spedisco"
       ]
      }
     ],
@@ -83,19 +85,19 @@
      {
       "id": "c4",
       "acceptedAnswers": [
-       "capisci"
+       "preferisci"
       ]
      },
      {
       "id": "c5",
       "acceptedAnswers": [
-       "preferisci"
+       "restituisci"
       ]
      },
      {
       "id": "c6",
       "acceptedAnswers": [
-       "pulisci"
+       "spedisci"
       ]
      }
     ],
@@ -104,19 +106,19 @@
      {
       "id": "c7",
       "acceptedAnswers": [
-       "capisce"
+       "preferisce"
       ]
      },
      {
       "id": "c8",
       "acceptedAnswers": [
-       "preferisce"
+       "restituisce"
       ]
      },
      {
       "id": "c9",
       "acceptedAnswers": [
-       "pulisce"
+       "spedisce"
       ]
      }
     ],
@@ -125,19 +127,19 @@
      {
       "id": "c10",
       "acceptedAnswers": [
-       "capiamo"
+       "preferiamo"
       ]
      },
      {
       "id": "c11",
       "acceptedAnswers": [
-       "preferiamo"
+       "restituiamo"
       ]
      },
      {
       "id": "c12",
       "acceptedAnswers": [
-       "puliamo"
+       "spediamo"
       ]
      }
     ],
@@ -146,19 +148,19 @@
      {
       "id": "c13",
       "acceptedAnswers": [
-       "capite"
+       "preferite"
       ]
      },
      {
       "id": "c14",
       "acceptedAnswers": [
-       "preferite"
+       "restituite"
       ]
      },
      {
       "id": "c15",
       "acceptedAnswers": [
-       "pulite"
+       "spedite"
       ]
      }
     ],
@@ -167,19 +169,19 @@
      {
       "id": "c16",
       "acceptedAnswers": [
-       "capiscono"
+       "preferiscono"
       ]
      },
      {
       "id": "c17",
       "acceptedAnswers": [
-       "preferiscono"
+       "restituiscono"
       ]
      },
      {
       "id": "c18",
       "acceptedAnswers": [
-       "puliscono"
+       "spediscono"
       ]
      }
     ]

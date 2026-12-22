@@ -47,60 +47,59 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Leggi il profilo e scrivi frasi giuste. Usa non quando qualcosa non è vero.",
-   "promptHelp": "Lies den Steckbrief und schreibe richtige Sätze. Verwende non, wenn etwas nicht stimmt.",
-   "explanation": "non prima del verbo.",
-   "explanationHelp": "non vor dem Verb.",
+   "prompt": "Leggi il profilo. Scrivi il verbo nella forma giusta: con non se la frase non è vera, senza non se è vera.",
+   "promptHelp": "Lies den Steckbrief. Schreibe das Verb in der richtigen Form: mit non, wenn die Aussage nicht stimmt, ohne non, wenn sie stimmt.",
+   "explanation": "non va prima del verbo: Marta non abita a Milano. Attenzione: Marta abita a Torino, ma è di Napoli.",
+   "explanationHelp": "non steht vor dem Verb: Marta non abita a Milano. Achtung: Marta wohnt in Turin, kommt aber aus Neapel.",
    "type": "gap_fill",
-   "text": "Profilo: Marta, 14 anni, abita a Torino, parla italiano e inglese, non gioca a calcio, gioca a pallavolo.\nMarta [[g1]] abita a Milano, abita a Torino.\nMarta parla inglese, ma [[g2]] parla francese.\nLei [[g3]] gioca a calcio.\nLei gioca a [[g4]].\nMarta [[g5]] ha 16 anni, ha 14 anni.\nLei [[g6]] è di Roma.\nMarta [[g7]] a Torino.\nLei [[g8]] italiano e inglese.",
+   "text": "Profilo: Marta, 14 anni, è di Napoli, abita a Torino, parla italiano e inglese, non gioca a calcio, gioca a pallavolo.\nMarta (abitare) [[g1]] a Milano.\nLei (abitare) [[g2]] a Torino.\nMarta (essere) [[g3]] di Torino.\nLei (essere) [[g4]] di Napoli.\nMarta (parlare) [[g5]] italiano e inglese.\nLei (parlare) [[g6]] francese.\nMarta (giocare) [[g7]] a calcio.\nLei (giocare) [[g8]] a pallavolo.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "non"
+      "non abita"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "non"
+      "abita"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "non"
+      "non è"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "pallavolo"
+      "è"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "non"
+      "parla"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "non"
+      "non parla"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "abita",
-      "vive"
+      "non gioca"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "parla"
+      "gioca"
      ]
     }
    ]

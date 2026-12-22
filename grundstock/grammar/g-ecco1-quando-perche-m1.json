@@ -58,13 +58,13 @@
     },
     {
      "id": "p2",
-     "left": "Vado in montagna",
-     "right": "perché mi piace sciare."
+     "left": "Vado in biblioteca",
+     "right": "perché lì c’è silenzio."
     },
     {
      "id": "p3",
-     "left": "Prendo l’ombrello",
-     "right": "perché piove."
+     "left": "Metto la giacca",
+     "right": "perché fa freddo."
     },
     {
      "id": "p4",
@@ -84,7 +84,7 @@
     {
      "id": "p7",
      "left": "Studio molto",
-     "right": "perché domani ho un test."
+     "right": "perché voglio un bel voto."
     },
     {
      "id": "p8",

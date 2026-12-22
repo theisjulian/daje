@@ -52,7 +52,7 @@
    "explanation": "Davanti a vocale questo può diventare quest’: quest’asciugamano.",
    "explanationHelp": "Vor Vokal kann man questo zu quest’ verkürzen.",
    "type": "gap_fill",
-   "text": "Mamma mia, che disordine! Di chi è [[g1]] zaino?\nE [[g2]] borsa da calcio?\n[[g3]] vestiti sono per terra!\nE [[g4]] riviste? Sono sul divano.\n[[g5]] asciugamano è nel salotto!\n[[g6]] tazza è sulla scrivania.\n[[g7]] libri sono sotto il letto.\nE [[g8]] calze? Sono in cucina!",
+   "text": "Mamma mia, che disordine! Di chi è [[g1]] zaino?\nE [[g2]] borsa da calcio?\n[[g3]] jeans sono per terra!\nE [[g4]] riviste? Sono sul divano.\n[[g5]] asciugamano è in salotto!\n[[g6]] tazza è sulla scrivania.\n[[g7]] libri sono sotto il letto.\nE [[g8]] calze? Sono in cucina!",
    "gaps": [
     {
      "id": "g1",

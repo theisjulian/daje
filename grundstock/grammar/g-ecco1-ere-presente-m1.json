@@ -49,13 +49,13 @@
    "id": "q1",
    "prompt": "Completa le forme.",
    "promptHelp": "Ergänze die Formen.",
-   "explanation": "-are: guarda, guardate, guardano · -ere: vede, vedete, vedono.",
-   "explanationHelp": "-are: guarda, guardate, guardano · -ere: vede, vedete, vedono.",
+   "explanation": "-are: lavora, lavorate, lavorano · -ere: vende, vendete, vendono.",
+   "explanationHelp": "-are: lavora, lavorate, lavorano · -ere: vende, vendete, vendono.",
    "type": "table_fill",
    "columns": [
     "persona",
-    "guardare",
-    "vedere"
+    "lavorare",
+    "vendere"
    ],
    "rows": [
     [
@@ -63,13 +63,13 @@
      {
       "id": "c1",
       "acceptedAnswers": [
-       "guardo"
+       "lavoro"
       ]
      },
      {
       "id": "c2",
       "acceptedAnswers": [
-       "vedo"
+       "vendo"
       ]
      }
     ],
@@ -78,13 +78,13 @@
      {
       "id": "c3",
       "acceptedAnswers": [
-       "guardi"
+       "lavori"
       ]
      },
      {
       "id": "c4",
       "acceptedAnswers": [
-       "vedi"
+       "vendi"
       ]
      }
     ],
@@ -93,13 +93,13 @@
      {
       "id": "c5",
       "acceptedAnswers": [
-       "guarda"
+       "lavora"
       ]
      },
      {
       "id": "c6",
       "acceptedAnswers": [
-       "vede"
+       "vende"
       ]
      }
     ],
@@ -108,13 +108,13 @@
      {
       "id": "c7",
       "acceptedAnswers": [
-       "guardiamo"
+       "lavoriamo"
       ]
      },
      {
       "id": "c8",
       "acceptedAnswers": [
-       "vediamo"
+       "vendiamo"
       ]
      }
     ],
@@ -123,13 +123,13 @@
      {
       "id": "c9",
       "acceptedAnswers": [
-       "guardate"
+       "lavorate"
       ]
      },
      {
       "id": "c10",
       "acceptedAnswers": [
-       "vedete"
+       "vendete"
       ]
      }
     ],
@@ -138,13 +138,13 @@
      {
       "id": "c11",
       "acceptedAnswers": [
-       "guardano"
+       "lavorano"
       ]
      },
      {
       "id": "c12",
       "acceptedAnswers": [
-       "vedono"
+       "vendono"
       ]
      }
     ]

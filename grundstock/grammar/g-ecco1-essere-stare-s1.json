@@ -49,10 +49,10 @@
    "id": "q1",
    "prompt": "Correggi le forme segnate.",
    "promptHelp": "Korrigiere die markierten Formen.",
-   "explanation": "Amici, di Torino, in classe → essere. Bene, male, come va → stare.",
-   "explanationHelp": "Amici, di Torino, in classe → essere. Bene, male, wie geht’s → stare.",
+   "explanation": "Amici, di Torino, di Roma → essere. Bene, male, come va → stare.",
+   "explanationHelp": "Amici, di Torino, di Roma → essere. Bene, male, wie geht’s → stare.",
    "type": "error_correction",
-   "text": "Ciao, io [[g1]] Francesca.\nCome [[g2]]? – Sto bene.\nLuca e Marco [[g3]] di Torino.\nNoi [[g4]] amici.\nOggi la nonna [[g5]] male.\nVoi [[g6]] in classe 2B?\nMio padre [[g7]] di Milano.\nRagazzi, come [[g8]]?",
+   "text": "Ciao, io [[g1]] Francesca.\nCome [[g2]]? – Sto bene.\nLuca e Marco [[g3]] di Torino.\nNoi [[g4]] amici.\nOggi la nonna [[g5]] male.\nVoi [[g6]] di Roma?\nMio padre [[g7]] di Milano.\nRagazzi, come [[g8]]?",
    "errors": [
     {
      "id": "g1",

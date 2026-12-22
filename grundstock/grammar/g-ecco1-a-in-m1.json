@@ -52,7 +52,7 @@
    "explanation": "Città → a, paese → in, via/piazza → in, a casa, a scuola.",
    "explanationHelp": "Stadt → a, Land → in, Straße/Platz → in, a casa, a scuola.",
    "type": "gap_fill",
-   "text": "Giulia abita [[g1]] Milano, [[g2]] Italia.\nTim abita [[g3]] Amburgo, [[g4]] Germania.\nIl liceo è [[g5]] piazza Castello.\nOggi io sto [[g6]] casa.\nLuca e Anna sono [[g7]] scuola.\nIl papà lavora [[g8]] via Po.\nPaolo abita [[g9]] Napoli, [[g10]] Campania.\nMia zia abita [[g11]] Austria, [[g12]] Vienna.",
+   "text": "Giulia abita [[g1]] Milano, [[g2]] Italia.\nTim abita [[g3]] Amburgo, [[g4]] Germania.\nIl liceo è [[g5]] piazza Castello.\nOggi io sto [[g6]] casa.\nLuca e Anna sono [[g7]] scuola.\nIl papà lavora [[g8]] via Po.\nPaolo abita [[g9]] Bari, [[g10]] Puglia.\nMia zia abita [[g11]] Svizzera, [[g12]] Zurigo.",
    "gaps": [
     {
      "id": "g1",

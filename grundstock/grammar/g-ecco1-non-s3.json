@@ -63,11 +63,11 @@
     },
     {
      "id": "s2",
-     "start": "Abiti a Milano? (Torino)",
+     "start": "Abitate a Milano? (Torino)",
      "acceptedAnswers": [
-      "No, non abito a Milano. Abito a Torino"
+      "No, non abitiamo a Milano. Abitiamo a Torino"
      ],
-     "modelAnswer": "No, non abito a Milano. Abito a Torino."
+     "modelAnswer": "No, non abitiamo a Milano. Abitiamo a Torino."
     },
     {
      "id": "s3",

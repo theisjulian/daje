@@ -60,7 +60,7 @@
    "explanation": "Usa sempre avere per l’età.",
    "explanationHelp": "Für das Alter immer avere.",
    "type": "gap_fill",
-   "text": "Io [[g1]] … anni.\nLa mia famiglia [[g2]] un animale? Sì / No.\nI miei amici [[g3]] tanti videogiochi.\nNoi [[g4]] lezione di italiano il lunedì.",
+   "text": "Io [[g1]] dodici anni.\nMio fratello [[g2]] un cane.\nI miei amici [[g3]] tanti videogiochi.\nNoi [[g4]] lezione di italiano il lunedì.",
    "gaps": [
     {
      "id": "g1",

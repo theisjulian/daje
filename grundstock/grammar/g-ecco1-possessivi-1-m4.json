@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "Rispondi con il possessivo.",
    "promptHelp": "Antworte mit dem Possessivbegleiter.",
-   "explanation": "tuo → mio, vostro → nostro, di Anna → suo/sua, dei nonni → loro.",
-   "explanationHelp": "tuo → mio, vostro → nostro, di Anna → suo/sua, dei nonni → loro.",
+   "explanation": "tuo/tua → mio/mia, vostro → nostro, di Anna → suo/sua, dei nonni → loro.",
+   "explanationHelp": "tuo/tua → mio/mia, vostro → nostro, di Anna → suo/sua, dei nonni → loro.",
    "type": "sentence_completion",
    "items": [
     {
@@ -111,11 +111,11 @@
     },
     {
      "id": "s8",
-     "start": "È il tuo cellulare? – Sì, è …",
+     "start": "È la tua bici? – Sì, è …",
      "acceptedAnswers": [
-      "il mio"
+      "la mia"
      ],
-     "modelAnswer": "Sì, è il mio cellulare."
+     "modelAnswer": "Sì, è la mia bici."
     }
    ]
   }

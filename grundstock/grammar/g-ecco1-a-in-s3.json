@@ -60,7 +60,7 @@
    "explanation": "Città → a, regione e via → in.",
    "explanationHelp": "Stadt → a, Region und Straße → in.",
    "type": "gap_fill",
-   "text": "Io abito [[g1]] Monaco, [[g2]] Baviera.\nLa mia scuola è [[g3]] via Mozart.\nIl sabato sono [[g4]] centro con gli amici.\nLa domenica resto [[g5]] casa.",
+   "text": "Io abito [[g1]] Norimberga, [[g2]] Baviera.\nLa mia scuola è [[g3]] via Verdi.\nIl sabato sono [[g4]] centro con gli amici.\nLa domenica resto [[g5]] casa.",
    "gaps": [
     {
      "id": "g1",

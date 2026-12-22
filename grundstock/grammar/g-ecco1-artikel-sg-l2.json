@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "Maschile o femminile? Metti le parole nel gruppo giusto.",
    "promptHelp": "Männlich oder weiblich? Ordne die Wörter zu.",
-   "explanation": "L’articolo mostra il genere. Con l’ aiuta la fine della parola: l’industria (-a) è femminile, l’amico (-o) è maschile.",
-   "explanationHelp": "Der Artikel verrät das Geschlecht. Bei l’ hilft die Endung: l’industria (-a) ist weiblich, l’amico (-o) männlich.",
+   "explanation": "Spesso la fine della parola aiuta: -o è maschile (centro, amico), -a è femminile (piazza, industria). Città e via sono femminili. Fiume (-e) è maschile: impara il nome con l’articolo (il fiume).",
+   "explanationHelp": "Oft hilft die Endung: -o ist männlich (centro, amico), -a weiblich (piazza, industria). Auch città und via sind weiblich. fiume (-e) ist männlich: Lerne das Nomen mit Artikel (il fiume).",
    "type": "categorize",
    "categories": [
     {
@@ -65,52 +65,52 @@
    "items": [
     {
      "id": "i1",
-     "text": "il centro",
+     "text": "centro",
      "category": "m"
     },
     {
      "id": "i2",
-     "text": "la città",
+     "text": "città",
      "category": "f"
     },
     {
      "id": "i3",
-     "text": "lo stadio",
+     "text": "stadio",
      "category": "m"
     },
     {
      "id": "i4",
-     "text": "l’industria",
+     "text": "industria",
      "category": "f"
     },
     {
      "id": "i5",
-     "text": "il fiume",
+     "text": "fiume",
      "category": "m"
     },
     {
      "id": "i6",
-     "text": "la piazza",
+     "text": "piazza",
      "category": "f"
     },
     {
      "id": "i7",
-     "text": "l’amico",
+     "text": "amico",
      "category": "m"
     },
     {
      "id": "i8",
-     "text": "la via",
+     "text": "via",
      "category": "f"
     },
     {
      "id": "i9",
-     "text": "il negozio",
+     "text": "negozio",
      "category": "m"
     },
     {
      "id": "i10",
-     "text": "la scuola",
+     "text": "scuola",
      "category": "f"
     }
    ]
