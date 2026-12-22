@@ -60,11 +60,11 @@
    "items": [
     {
      "id": "s1",
-     "start": "La mia bici è rotta, ma io non so ripararla: la porto dal meccanico. → La … (riparare)",
+     "start": "Il mio cappotto è sporco, ma non posso lavarlo a casa: lo porto in tintoria. → Lo … (pulire)",
      "acceptedAnswers": [
-      "faccio riparare"
+      "faccio pulire"
      ],
-     "modelAnswer": "La faccio riparare dal meccanico."
+     "modelAnswer": "Lo faccio pulire in tintoria."
     },
     {
      "id": "s2",

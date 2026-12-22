@@ -127,9 +127,9 @@ Un abbraccio, Elena
 L’anno scorso avrei voluto fare uno scambio con una scuola italiana. Avrei dovuto studiare di più per la verifica di matematica. Mi sarebbe piaciuto partecipare al progetto sull’ambiente. Sarei andata volentieri al concerto, ma non avevo il biglietto. Avrei potuto aiutare di più i miei genitori.
 Zeilen: 6
 ?auswahl | Controlla: quale forma è giusta? || Prüfe: Welche Form ist richtig?
-L’anno scorso {avrei dovuto*|dovrei} studiare di più.
-Mi {sarebbe piaciuto*|avrebbe piaciuto} fare uno scambio.
-Lena dice: «{Sarei andata*|Avrei andata} volentieri in Italia con la classe.»
+L’anno scorso {avrei dovuto*|dovrei} leggere più libri.
+Mi {sarebbe piaciuto*|avrebbe piaciuto} imparare a suonare il pianoforte.
+Lena dice: «{Sarei rimasta*|Avrei rimasta} volentieri più a lungo in Italia.»
 Sapevo che {sarebbe stato*|sarebbe} un anno difficile.
 
 @thema congiuntivo-trapassato | 3 · Società e solidarietà | Parte A | Il congiuntivo trapassato | 2
@@ -391,7 +391,7 @@ Se fossi nata in Italia, avrei imparato l’italiano da piccola. Se non avessi s
 Zeilen: 6
 ?auswahl | Controlla: quale forma è giusta? || Prüfe: Welche Form ist richtig?
 Se {avessi*|avrei} saputo la verità, non avrei detto niente.
-Se fossi nato in Italia, {avrei imparato*|avessi imparato} l’italiano da piccolo.
+Se fossi nato in Italia, {avrei frequentato*|avessi frequentato} una scuola italiana.
 Se ieri fossi andato a letto presto, adesso non {sarei*|fossi} stanco.
 Se non {avessimo perso*|avremmo perso} l’autobus, saremmo arrivati in tempo.
 

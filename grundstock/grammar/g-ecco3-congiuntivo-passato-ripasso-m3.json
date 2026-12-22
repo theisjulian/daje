@@ -57,7 +57,8 @@
      "id": "s1",
      "start": "Marta è già partita. – Penso che …",
      "acceptedAnswers": [
-      "Marta sia già partita"
+      "Marta sia già partita",
+      "sia già partita"
      ],
      "modelAnswer": "Penso che Marta sia già partita."
     },
@@ -65,7 +66,8 @@
      "id": "s2",
      "start": "I ragazzi hanno visto la sfilata. – Credo che …",
      "acceptedAnswers": [
-      "i ragazzi abbiano visto la sfilata"
+      "i ragazzi abbiano visto la sfilata",
+      "abbiano visto la sfilata"
      ],
      "modelAnswer": "Credo che i ragazzi abbiano visto la sfilata."
     },
@@ -73,7 +75,8 @@
      "id": "s3",
      "start": "Luca ha dimenticato il costume. – Ho paura che …",
      "acceptedAnswers": [
-      "Luca abbia dimenticato il costume"
+      "Luca abbia dimenticato il costume",
+      "abbia dimenticato il costume"
      ],
      "modelAnswer": "Ho paura che Luca abbia dimenticato il costume."
     },
@@ -81,7 +84,8 @@
      "id": "s4",
      "start": "Le zie sono arrivate ieri. – Mi sembra che …",
      "acceptedAnswers": [
-      "le zie siano arrivate ieri"
+      "le zie siano arrivate ieri",
+      "siano arrivate ieri"
      ],
      "modelAnswer": "Mi sembra che le zie siano arrivate ieri."
     },
@@ -105,7 +109,8 @@
      "id": "s7",
      "start": "La festa è finita tardi. – È probabile che …",
      "acceptedAnswers": [
-      "la festa sia finita tardi"
+      "la festa sia finita tardi",
+      "sia finita tardi"
      ],
      "modelAnswer": "È probabile che la festa sia finita tardi."
     },

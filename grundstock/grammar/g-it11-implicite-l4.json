@@ -49,7 +49,7 @@
    "prompt": "Chiara racconta il suo scambio. Completa con i gerundi.",
    "promptHelp": "Chiara erzählt von ihrem Austausch. Ergänze die Gerundien.",
    "type": "gap_fill",
-   "text": "[[g1]] a Bologna per sei mesi, ho scoperto una città vivace e piena di studenti.\nLa mattina andavo a scuola [[g2]] l’autobus numero 20.\n[[g3]] poche persone, all’inizio ero un po’ timida.\nPoi ho trovato nuovi amici [[g4]] a pallavolo nella squadra della scuola.\n[[g5]] ogni giorno con loro, ho perso la paura di sbagliare.\nLa sera mi rilassavo [[g6]] musica italiana.\nPur [[g7]] nostalgia di casa, alla fine non volevo più partire.\n[[g8]] a quei mesi, capisco quanto sono cambiata.",
+   "text": "[[g1]] a Bologna per sei mesi, ho scoperto una città vivace e piena di studenti.\nLa mattina leggevo un libro [[g2]] l’autobus numero 20.\n[[g3]] poche persone, all’inizio ero un po’ timida.\nPoi ho trovato nuovi amici [[g4]] a pallavolo nella squadra della scuola.\n[[g5]] ogni giorno con loro, ho perso la paura di sbagliare.\nLa sera mi rilassavo [[g6]] musica italiana.\nPur [[g7]] nostalgia di casa, alla fine non volevo più partire.\n[[g8]] a quei mesi, capisco quanto sono cambiata.",
    "gaps": [
     {
      "id": "g1",
@@ -60,7 +60,7 @@
     {
      "id": "g2",
      "acceptedAnswers": [
-      "prendendo"
+      "aspettando"
      ]
     },
     {

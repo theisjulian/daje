@@ -50,7 +50,7 @@
    "prompt": "Fai un piccolo sondaggio (vero o inventato) nella tua classe su una festa o una tradizione e presenta i risultati in 5–6 frasi. Usa: la metà, un terzo / un quarto, uno su …, il … per cento, rispetto a, in aumento / in calo.",
    "promptHelp": "Mach eine kleine (echte oder erfundene) Umfrage in deiner Klasse zu einem Fest oder Brauch und stelle die Ergebnisse in 5–6 Sätzen vor.",
    "type": "open_answer",
-   "modelAnswer": "Abbiamo fatto un sondaggio nella nostra classe: «Qual è il tuo dolce di Natale preferito?» Hanno risposto 24 studenti. La metà della classe preferisce il panettone. Un terzo ha scelto il pandoro. Solo uno studente su sei non mangia dolci di Natale. Rispetto all’anno scorso, il pandoro è in aumento.",
+   "modelAnswer": "Abbiamo fatto un sondaggio nella nostra classe: «Qual è il tuo dolce di Natale preferito?» Hanno risposto 24 studenti. Il 50 per cento preferisce il panettone. Otto studenti, cioè un terzo, hanno scelto il pandoro. Solo uno studente su sei non mangia dolci di Natale. Rispetto all’anno scorso, il pandoro è in aumento.",
    "lines": 6
   },
   {
@@ -58,7 +58,7 @@
    "prompt": "Controlla: quale espressione è giusta?",
    "promptHelp": "Prüfe: Welcher Ausdruck ist richtig?",
    "type": "gap_choice",
-   "text": "[[g1]] della classe preferisce il panettone.\nUno studente [[g2]] sei non mangia dolci di Natale.\nRispetto [[g3]]anno scorso, il pandoro è in aumento.\n[[g4]] 8 per cento non ha risposto.",
+   "text": "[[g1]] dei miei compagni va in montagna a Capodanno.\nUna famiglia [[g2]] quattro fa ancora il presepe.\nRispetto [[g3]] sondaggio di maggio, le risposte sono in calo.\n[[g4]] 11 per cento non festeggia il Carnevale.",
    "gaps": [
     {
      "id": "g1",
@@ -79,10 +79,10 @@
     {
      "id": "g3",
      "options": [
-      "all’",
-      "dell’"
+      "al",
+      "del"
      ],
-     "answer": "all’"
+     "answer": "al"
     },
     {
      "id": "g4",

@@ -114,7 +114,11 @@
      ]
     }
    ],
-   "wordBank": true
+   "wordBank": true,
+   "extraWords": [
+    "quale",
+    "dove"
+   ]
   }
  ]
 }

@@ -58,39 +58,39 @@
    "prompt": "Controlla: quale forma è giusta?",
    "promptHelp": "Prüfe: Welche Form ist richtig?",
    "type": "gap_choice",
-   "text": "Credevo che Babbo Natale [[g1]] al Polo Nord.\nPensavo che le renne [[g2]] davvero.\nVorrei che le feste [[g3]] di più.\nMagari [[g4]] a Natale!",
+   "text": "Da piccolo pensavo che la Befana [[g1]] la moglie di Babbo Natale.\nCredevo che i regali [[g2]] dal camino.\nVorrei che a Natale tutta la famiglia [[g3]] insieme.\nMagari [[g4]] ancora otto anni!",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "abitasse",
-      "abiti"
+      "fosse",
+      "sia"
      ],
-     "answer": "abitasse"
+     "answer": "fosse"
     },
     {
      "id": "g2",
      "options": [
-      "volassero",
-      "volano"
+      "arrivassero",
+      "arrivano"
      ],
-     "answer": "volassero"
+     "answer": "arrivassero"
     },
     {
      "id": "g3",
      "options": [
-      "durassero",
-      "durano"
+      "stesse",
+      "sta"
      ],
-     "answer": "durassero"
+     "answer": "stesse"
     },
     {
      "id": "g4",
      "options": [
-      "nevicasse",
-      "nevicherebbe"
+      "avessi",
+      "avrei"
      ],
-     "answer": "nevicasse"
+     "answer": "avessi"
     }
    ]
   }

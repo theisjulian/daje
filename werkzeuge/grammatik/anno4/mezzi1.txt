@@ -122,8 +122,8 @@ A presto, Davide
 Fra dieci anni avrò finito l’università. Entro il 2035 avrò visitato molti Paesi. Quando avrò trovato un lavoro, andrò a vivere da solo. Appena avrò risparmiato abbastanza, comprerò una macchina elettrica. Dopo che avrò imparato bene l’italiano, passerò un anno a Roma.
 Zeilen: 6
 ?auswahl | Controlla: quale forma? || Prüfe: welche Form?
-Fra dieci anni {avrò finito*|ho finito|avevo finito} l’università.
-Quando {avrò trovato*|avrei trovato|avevo trovato} un lavoro, andrò a vivere da solo.
+Fra cinque anni {avrò preso*|ho preso|avevo preso} la patente.
+Quando {avrò superato*|avrei superato|avevo superato} la maturità, farò un viaggio in Giappone.
 Entro l’estate prossima {avremo visitato*|abbiamo visitato|avevamo visitato} tre Paesi.
 Luca non è in classe: {sarà andato*|sarà andata|avrà andato} a casa.
 
@@ -143,16 +143,17 @@ Confronto:
 Das Partizip richtet sich nach dem Subjekt. Nur in **einfachen Zeiten** (va, andava, andrà, andrebbe + Partizip).
 Unterschied: _viene/è compilato_ = wird ausgefüllt (neutral); _va compilato_ = muss ausgefüllt werden = _deve essere compilato_.
 
-%übung leicht | Stesso significato
-?zuordnen | Abbina le frasi con lo stesso significato. || Verbinde die Sätze mit gleicher Bedeutung.
-Il modulo va compilato. = Il modulo deve essere compilato.
-Le regole vanno rispettate. = Le regole devono essere rispettate.
-I compiti vanno fatti subito. = I compiti devono essere fatti subito.
-La domanda va presentata entro maggio. = La domanda deve essere presentata entro maggio.
-Il telefono va spento. = Il telefono deve essere spento.
-Le finestre vanno chiuse. = Le finestre devono essere chiuse.
-I rifiuti vanno separati. = I rifiuti devono essere separati.
-La password va cambiata. = La password deve essere cambiata.
+%übung leicht | Va o viene?
+?zuordnen | Abbina la frase alla traduzione. Attenzione: andare o venire? || Verbinde den Satz mit der Übersetzung. Achtung: andare oder venire?
+Il modulo va compilato. = Das Formular muss ausgefüllt werden.
+Il modulo viene compilato. = Das Formular wird ausgefüllt.
+Le regole vanno rispettate. = Die Regeln müssen eingehalten werden.
+Le regole vengono rispettate. = Die Regeln werden eingehalten.
+I rifiuti vanno separati. = Der Müll muss getrennt werden.
+I rifiuti vengono separati. = Der Müll wird getrennt.
+La domanda andava presentata entro maggio. = Der Antrag musste bis Mai eingereicht werden.
+La domanda veniva presentata entro maggio. = Der Antrag wurde bis Mai eingereicht.
+! andare + participio = „muss … werden“ (obbligo); venire + participio = „wird …“ (passivo normale). || andare + Partizip = „muss … werden“; venire + Partizip = „wird …“.
 
 %übung leicht | La raccolta differenziata
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
@@ -408,10 +409,10 @@ Insomma, (divertirsi) [ci si è divertiti] molto!
 Nella mia città si vive bene. In centro si trovano molti negozi e si va spesso in bici. A scuola non si usano i telefoni durante le lezioni. Il sabato sera ci si incontra in piazza. Durante l’ultima gita si è camminato molto e si sono visitati due musei. Ci si è divertiti tantissimo.
 Zeilen: 6
 ?auswahl | Controlla: quale forma? || Prüfe: welche Form?
-Nella mia città si {vive*|vivono} bene.
-In centro si {trovano*|trova} molti negozi.
-Il sabato sera {ci si*|si si} incontra in piazza.
-Durante l’ultima gita si {è*|ha} camminato molto.
+In campagna si {vive*|vivono} più tranquilli che in città.
+Al mercato si {trovano*|trova} prodotti locali.
+Dopo la scuola {ci si*|si si} ritrova al bar.
+Durante la festa si {è*|ha} ballato tutta la sera.
 
 @thema causativi | Lehrplan · Sprachliche Mittel |  | Fare e lasciare + infinito | 4
 #lehrplan Jgst. 11 · fare / lasciare + Infinitiv
@@ -545,7 +546,7 @@ E le foto della serata? Le (fare vedere, io) [ho fatte vedere/ho fatto vedere] s
 Ogni tre mesi mi faccio tagliare i capelli. Quando la mia bici è rotta, la faccio riparare da mio padre. I miei genitori mi lasciano uscire il sabato sera, ma non mi lasciano tornare dopo mezzanotte. La mia sorellina mi fa sempre ridere. A scuola la prof ci fa scrivere molti testi.
 Zeilen: 6
 ?ergaenzen | Completa con fare, farsi o lasciare + infinito. || Ergänze mit fare, farsi oder lasciare + Infinitiv.
-La mia bici è rotta, ma io non so ripararla: la porto dal meccanico. → La … (riparare) | faccio riparare | La faccio riparare dal meccanico.
+Il mio cappotto è sporco, ma non posso lavarlo a casa: lo porto in tintoria. → Lo … (pulire) | faccio pulire | Lo faccio pulire in tintoria.
 Ho sonno, non svegliarmi! → Per favore, … (dormire) | lasciami dormire | Per favore, lasciami dormire!
 Hai una foto nuova? Voglio vederla anch’io! → Dai, … (vedere) | fammela vedere | Dai, fammela vedere!
 Giulia è stata dal parrucchiere e adesso ha i capelli rossi. → Giulia … i capelli. (tingere) | si è fatta tingere | Giulia si è fatta tingere i capelli.
@@ -678,7 +679,7 @@ E l’ultimo giorno (sich ereignen) [è successa] una cosa bellissima: mi hanno 
 I miei genitori si sono conosciuti all’università. Si sono visti per la prima volta in biblioteca e si sono innamorati subito. Mia madre si è laureata un anno dopo. Poi si sono trasferiti a Monaco e si sono sposati. All’inizio non si sono trovati bene, ma poi si sono abituati. Da allora tutto è cambiato.
 Zeilen: 7
 ?auswahl | Controlla: quale forma? || Prüfe: welche Form?
-I miei genitori {si sono conosciuti*|si hanno conosciuto|hanno conosciuti} all’università.
-Mia madre {si è laureata*|ha laureato|si è laureato} un anno dopo.
-Dopo il matrimonio tutto {è cambiato*|si è cambiato|si ha cambiato}.
+I miei zii {si sono sposati*|si hanno sposato|hanno sposati} in Sicilia.
+Mia sorella {si è diplomata*|ha diplomato|si è diplomato} l’anno scorso.
+Che cosa {è successo*|si è successo|si ha successo} alla festa?
 Li {ringrazio*|mi ringrazio|ringrazio mi} per tutto quello che fanno per me.

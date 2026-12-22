@@ -199,11 +199,11 @@
     {
      "id": "g3",
      "options": [
-      "i biglietti",
+      "i cornetti",
       "le pizze",
-      "il libro"
+      "il dolce"
      ],
-     "answer": "i biglietti"
+     "answer": "i cornetti"
     }
    ]
   }

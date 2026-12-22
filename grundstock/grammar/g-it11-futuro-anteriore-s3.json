@@ -57,25 +57,25 @@
    "prompt": "Controlla: quale forma?",
    "promptHelp": "Prüfe: welche Form?",
    "type": "gap_choice",
-   "text": "Fra dieci anni [[g1]] l’università.\nQuando [[g2]] un lavoro, andrò a vivere da solo.\nEntro l’estate prossima [[g3]] tre Paesi.\nLuca non è in classe: [[g4]] a casa.",
+   "text": "Fra cinque anni [[g1]] la patente.\nQuando [[g2]] la maturità, farò un viaggio in Giappone.\nEntro l’estate prossima [[g3]] tre Paesi.\nLuca non è in classe: [[g4]] a casa.",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "avrò finito",
-      "ho finito",
-      "avevo finito"
+      "avrò preso",
+      "ho preso",
+      "avevo preso"
      ],
-     "answer": "avrò finito"
+     "answer": "avrò preso"
     },
     {
      "id": "g2",
      "options": [
-      "avrò trovato",
-      "avrei trovato",
-      "avevo trovato"
+      "avrò superato",
+      "avrei superato",
+      "avevo superato"
      ],
-     "answer": "avrò trovato"
+     "answer": "avrò superato"
     },
     {
      "id": "g3",

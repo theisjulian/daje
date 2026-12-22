@@ -128,11 +128,11 @@
     {
      "id": "g9",
      "options": [
-      "ha finito",
-      "abbia finito",
+      "aveva finito",
+      "avesse finito",
       "finisse"
      ],
-     "answer": "ha finito"
+     "answer": "aveva finito"
     },
     {
      "id": "g10",

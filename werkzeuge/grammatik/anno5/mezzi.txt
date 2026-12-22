@@ -50,7 +50,7 @@ Se ieri avessi studiato, oggi non {avrei*|avessi|avrò} paura dell’esame.
 È importante che tutti {possano*|possono|potrebbero} esprimere la propria opinione.
 Vorrei che tu mi {dicessi*|dici|dirai} la verità.
 Secondo me, il turismo di massa {è*|sia|fosse} un problema per molte città.
-Dopo che {ha finito*|abbia finito|finisse} gli studi, Sara si è trasferita a Milano.
+Dopo che {aveva finito*|avesse finito|finisse} gli studi, Sara si è trasferita a Milano.
 Dobbiamo ridurre i rifiuti prima che {sia*|è|sarà} troppo tardi.
 ! penso che / è importante che / sebbene / prima che + congiuntivo; verbo principale al passato o al condizionale (credevo, vorrei) → congiuntivo imperfetto; secondo me e dopo che + indicativo; se + congiuntivo → condizionale nella frase principale. Nel parlato si sente spesso l’indicativo (_penso che hanno_), ma nei testi scritti e all’esame è considerato un errore. || Nach penso che, è importante che, sebbene, prima che steht der Konjunktiv; nach Vergangenheit oder condizionale im Hauptsatz (credevo, vorrei) der congiuntivo imperfetto; nach secondo me und dopo che der Indikativ; im se-Satz Konjunktiv, im Hauptsatz condizionale. In der gesprochenen Sprache hört man nach penso che oft den Indikativ; in geschriebenen Texten und in Prüfungen gilt er als Fehler.
 
@@ -66,6 +66,7 @@ I ragazzi [che] partecipano allo scambio partono domani.
 [Ciò che] mi preoccupa di più è il cambiamento climatico.
 Ho intervistato venti studenti, molti [dei quali] lavorano già.
 La professoressa [alla quale] ho scritto mi ha risposto subito.
++ quale, dove
 ! il cui / la cui / i cui / le cui: l’articolo concorda con il nome che segue (il cui articolo, le cui strade). Chi = la persona che; ciò che = la cosa che. || Bei il cui / la cui / i cui / le cui richtet sich der Artikel nach dem folgenden Nomen. Chi = wer, derjenige, der; ciò che = das, was.
 
 %übung mittel | Se …

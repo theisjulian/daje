@@ -46,8 +46,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Abbina le frasi che hanno lo stesso significato.",
-   "promptHelp": "Verbinde die Sätze mit gleicher Bedeutung.",
+   "prompt": "Abbina ogni frase alla frase secondaria esplicita con lo stesso significato.",
+   "promptHelp": "Verbinde jeden Satz mit dem ausformulierten Nebensatz, der dasselbe bedeutet.",
    "explanation": "Il gerundio può esprimere tempo, causa, condizione; pur + gerundio = anche se.",
    "explanationHelp": "Das Gerundium kann Zeit, Grund oder Bedingung ausdrücken; pur + Gerundium = obwohl.",
    "type": "matching",
@@ -55,42 +55,42 @@
     {
      "id": "p1",
      "left": "Tornando a casa, ho incontrato Sara.",
-     "right": "Mentre tornavo a casa, ho incontrato Sara."
+     "right": "Mentre tornavo a casa, …"
     },
     {
      "id": "p2",
-     "left": "Essendo malato, Luca non è venuto a scuola.",
-     "right": "Siccome era malato, Luca non è venuto a scuola."
+     "left": "Tornato a casa, ho chiamato Sara.",
+     "right": "Dopo che ero tornato a casa, …"
     },
     {
      "id": "p3",
-     "left": "Prendendo il treno delle sette, arrivate in tempo.",
-     "right": "Se prendete il treno delle sette, arrivate in tempo."
+     "left": "Essendo malato, Luca non è venuto a scuola.",
+     "right": "Siccome era malato, …"
     },
     {
      "id": "p4",
-     "left": "Pur avendo studiato molto, ho preso un brutto voto.",
-     "right": "Anche se avevo studiato molto, ho preso un brutto voto."
+     "left": "Pur essendo malato, Luca è venuto a scuola.",
+     "right": "Anche se era malato, …"
     },
     {
      "id": "p5",
-     "left": "Avendo finito i compiti, Chiara è uscita.",
-     "right": "Dopo aver finito i compiti, Chiara è uscita."
+     "left": "Prendendo il treno delle sette, arrivate in tempo.",
+     "right": "Se prendete il treno delle sette, …"
     },
     {
      "id": "p6",
-     "left": "Finita la partita, i tifosi sono tornati a casa.",
-     "right": "Quando la partita è finita, i tifosi sono tornati a casa."
+     "left": "Avendo preso il treno delle sette, siete arrivati in tempo.",
+     "right": "Siccome avete preso il treno delle sette, …"
     },
     {
      "id": "p7",
-     "left": "Non avendo soldi, non compro il biglietto.",
-     "right": "Poiché non ho soldi, non compro il biglietto."
+     "left": "Pur avendo studiato molto, ho preso un brutto voto.",
+     "right": "Anche se avevo studiato molto, …"
     },
     {
      "id": "p8",
-     "left": "Leggendo molto, si impara meglio una lingua.",
-     "right": "Se si legge molto, si impara meglio una lingua."
+     "left": "Avendo studiato molto, ho preso un bel voto.",
+     "right": "Siccome avevo studiato molto, …"
     }
    ]
   }
