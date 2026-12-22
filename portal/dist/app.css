@@ -9432,3 +9432,614 @@ dialog[tabindex='-1']:focus { outline: none; }
   .dialog-head h2 { min-width: 0; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
   .dialog-head > .button { flex: none; }
 }
+
+/* ===== Gestaltung: Rahmen & Start (22.12.2026) ===== */
+/* Rahmen (Seitenleiste, Kopfzeile, Tab-Leiste, „Mehr“-Blatt) und Startseite Lernende.
+   Farben aus dem App-Icon: Indigo → Pflaume → Koralle, goldener Punkt. Ruhige Flächen, feine Tiefe. */
+:root {
+  --sh-ink: var(--accent2, var(--blue));
+  --sh-sun: linear-gradient(100deg, var(--blue), var(--accent2, var(--blue)));
+  --sh-gold: #f2a93b;
+  --sh-card: var(--glass-solid);
+  --sh-card-line: var(--hairline);
+  --sh-card-shadow: 0 1px 2px rgba(20, 16, 50, 0.04);
+  --sh-card-hover: 0 2px 4px rgba(20, 16, 50, 0.04), 0 14px 32px -14px rgba(20, 16, 50, 0.22);
+  --sh-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-skin='daje'] {
+  --sh-ink: #a8257a;
+  --sh-sun: linear-gradient(100deg, #4b32cf 0%, #9a2b92 52%, #dc4b63 100%);
+  --sh-card-shadow: 0 1px 2px rgba(48, 30, 110, 0.04), 0 4px 14px -8px rgba(48, 30, 110, 0.12);
+  --sh-card-hover: 0 2px 4px rgba(48, 30, 110, 0.05), 0 18px 36px -16px rgba(72, 34, 120, 0.3);
+}
+:root[data-skin='daje'][data-theme='dark'] {
+  --sh-ink: #ff8dc2;
+  --sh-sun: linear-gradient(100deg, #b5a7ff 0%, #f08ac8 52%, #ffab80 100%);
+  --sh-card: #1b1827;
+  --sh-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-card-hover: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- Seitenleiste ---------- */
+.appname {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  min-height: 40px;
+  align-content: center;
+  margin: 4px 6px 26px;
+  padding-left: 52px;
+  line-height: 1.1;
+}
+.appname a {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--label);
+}
+.appname .daje-mark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0;
+  border-radius: 11px;
+  box-shadow: 0 1px 1px rgba(30, 10, 60, 0.12), 0 6px 16px -6px rgba(110, 40, 120, 0.55);
+}
+.appname small {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--label-2);
+  white-space: nowrap;
+}
+.nav-list {
+  gap: 2px;
+}
+.nav-list button {
+  position: relative;
+  min-height: 44px;
+  padding: 10px 12px;
+  gap: 12px;
+  font-weight: 550;
+  color: var(--label-2);
+  border-radius: var(--nav-r, 12px);
+  transition: background-color 0.18s var(--sh-ease), color 0.18s var(--sh-ease);
+}
+.nav-list button .ico {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+  opacity: 0.85;
+}
+.nav-list button:hover:not([aria-current='page']) {
+  background: var(--fill);
+  color: var(--label);
+}
+.nav-list button[aria-current='page'] {
+  color: var(--label);
+  font-weight: 600;
+}
+@media (max-width: 1100px) {
+  .nav-list button {
+    gap: 10px;
+    padding-inline: 10px;
+    font-size: 14.5px;
+  }
+}
+.nav-list button[aria-current='page'] .ico {
+  opacity: 1;
+}
+:root[data-skin='daje'] .nav-list button[aria-current='page'] {
+  background: var(--sh-card);
+  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 2px rgba(48, 30, 110, 0.06), 0 6px 16px -10px rgba(72, 34, 120, 0.35);
+}
+:root[data-skin='daje'][data-theme='dark'] .nav-list button[aria-current='page'] {
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+:root[data-skin='daje'] .nav-list button[aria-current='page'] .ico {
+  color: var(--sh-ink);
+}
+.nav-sep {
+  height: 1px !important;
+  margin: 12px 12px !important;
+  background: var(--hairline) !important;
+}
+.sidebar-bottom {
+  gap: 10px;
+  padding: 18px 6px 0;
+}
+.sidebar-bottom .privacy-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--label-2);
+}
+.sidebar-bottom .quiet {
+  font-size: 12.5px;
+  color: var(--label-2);
+}
+.sidebar-bottom .brandmark {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  width: 100%;
+}
+
+/* ---------- Kopfzeile ---------- */
+.topbar::before {
+  background: color-mix(in srgb, var(--canvas) 64%, transparent);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+#breadcrumb {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.audience-switch {
+  padding: 3px;
+  gap: 0;
+  background: var(--fill);
+  border: 0;
+  box-shadow: inset 0 0 0 0.5px var(--hairline);
+}
+.audience-switch button {
+  min-height: 36px;
+  padding: 7px 18px;
+  font-size: 13.5px;
+  color: var(--label-2);
+  transition: background-color 0.2s var(--sh-ease), color 0.2s var(--sh-ease), box-shadow 0.2s var(--sh-ease);
+}
+.audience-switch button:hover:not([aria-pressed='true']) {
+  color: var(--label);
+}
+:root:not([data-skin='pop']):not([data-skin='heft']) .audience-switch button[aria-pressed='true'] {
+  background: var(--sh-card);
+  color: var(--label);
+  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 2px rgba(20, 16, 50, 0.08), 0 4px 10px -4px rgba(20, 16, 50, 0.16);
+}
+:root[data-theme='dark']:not([data-skin='pop']):not([data-skin='heft']) .audience-switch button[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+.top-actions {
+  gap: 2px;
+}
+.top-btn {
+  border-radius: 999px;
+  color: var(--label-2);
+  transition: background-color 0.18s var(--sh-ease), color 0.18s var(--sh-ease);
+}
+.top-brand {
+  font-size: 21px;
+  color: var(--label) !important;
+  letter-spacing: -0.04em;
+}
+.top-brand .daje-mark {
+  width: 30px;
+  height: 30px;
+  margin-right: 9px;
+  border-radius: 8.5px;
+  vertical-align: middle;
+  box-shadow: 0 1px 1px rgba(30, 10, 60, 0.12), 0 4px 12px -5px rgba(110, 40, 120, 0.55);
+}
+
+/* ---------- Startseite: Kopf mit Tagesziel ---------- */
+.page:has(> .today) {
+  gap: 14px;
+}
+.page:has(> .today) > .sec-head {
+  margin-top: 30px;
+}
+.page:has(> .today) > .resume {
+  margin-top: 14px;
+}
+.page:has(> .today) > .areas,
+.page:has(> .today) > .next-grid {
+  margin: 0;
+}
+.today {
+  padding: 8px 0 6px;
+  gap: 32px;
+}
+.today h1 {
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  margin-bottom: 14px;
+}
+:root[data-skin='daje'] .today h1 em,
+:root[data-skin='glas'] .today h1 em {
+  background: var(--sh-sun);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: 0.06em;
+}
+.today p {
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 46ch;
+}
+:root[data-skin='daje'] .eyebrow {
+  color: var(--sh-ink);
+}
+.today .eyebrow {
+  letter-spacing: 0.09em;
+  font-weight: 700;
+}
+@media (min-width: 861px) {
+  /* Die Kopfzeile nennt den Bereich schon */
+  .today .eyebrow {
+    display: none;
+  }
+}
+.today-ring {
+  width: 116px;
+  height: 116px;
+  gap: 1px;
+  cursor: pointer;
+  background:
+    radial-gradient(closest-side, var(--sh-card) 84%, transparent 85.5%),
+    conic-gradient(var(--blue), var(--sh-ink) calc(var(--p) * 0.6%), var(--sh-gold) calc(var(--p) * 1%), var(--track) 0);
+  box-shadow: 0 10px 28px -14px rgba(72, 34, 120, 0.45);
+  transition: transform 0.25s var(--sh-ease), box-shadow 0.25s var(--sh-ease);
+}
+.today-ring:hover {
+  transform: translateY(-2px);
+}
+.today-ring b {
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.today-ring small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 9px;
+  font-size: 12px;
+  background: var(--sh-card);
+  box-shadow: 0 0 0 0.5px var(--hairline);
+}
+.streak::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe3a3, #ffbe5c 60%, #f59a3c);
+}
+.streak b {
+  color: var(--label);
+}
+
+/* ---------- Abschnittsköpfe ---------- */
+.sec-head {
+  align-items: baseline;
+}
+.sec-head h2 {
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.sec-head > .quiet {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+}
+.sec-head > .quiet:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Bereichskacheln ---------- */
+.areas {
+  gap: 12px;
+}
+.area {
+  align-items: center;
+  gap: 14px;
+  min-height: 84px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--sh-card-line);
+  background: var(--sh-card);
+  box-shadow: var(--sh-card-shadow);
+  transition: transform 0.22s var(--sh-ease), box-shadow 0.22s var(--sh-ease), border-color 0.22s;
+}
+.area > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.area b {
+  font-size: 16.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.area small {
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.area .ico {
+  --tint: var(--blue);
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 14px;
+  color: var(--tint);
+  background: color-mix(in srgb, var(--tint) 11%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 10%, transparent);
+  stroke-width: 1.8;
+}
+.area:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-card-hover);
+  border-color: color-mix(in srgb, var(--blue) 18%, var(--sh-card-line));
+}
+.area:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 0.08s;
+}
+:root[data-skin='daje'] .area[data-nav='grammatik'] .ico { --tint: #5136d6; }
+:root[data-skin='daje'] .area[data-nav='vokabeln'] .ico { --tint: #7a35c9; }
+:root[data-skin='daje'] .area[data-nav='hoeren'] .ico { --tint: #a12d93; }
+:root[data-skin='daje'] .area[data-nav='verben'] .ico { --tint: #c3336f; }
+:root[data-skin='daje'] .area[data-nav='wuerfeln'] .ico { --tint: #d24a4f; }
+:root[data-skin='daje'] .area[data-nav='zahlen'] .ico { --tint: #c06a12; }
+:root[data-skin='daje'][data-theme='dark'] .area .ico {
+  color: color-mix(in srgb, var(--tint) 55%, #fff);
+  background: color-mix(in srgb, var(--tint) 24%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 30%, transparent);
+}
+
+/* ---------- Als Nächstes ---------- */
+.next-grid {
+  gap: 12px;
+}
+@media (min-width: 861px) {
+  .next-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.next-card {
+  align-content: start;
+  gap: 6px;
+  padding: 18px 20px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--sh-card-line);
+  background: var(--sh-card);
+  box-shadow: var(--sh-card-shadow);
+  transition: transform 0.22s var(--sh-ease), box-shadow 0.22s var(--sh-ease), border-color 0.22s;
+}
+.next-card .eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.next-card b {
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.next-card small {
+  font-size: 13.5px;
+}
+.next-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-card-hover);
+  border-color: color-mix(in srgb, var(--blue) 18%, var(--sh-card-line));
+}
+.next-card:active {
+  transform: scale(0.985);
+}
+
+/* ---------- Weitermachen und Lernstand ---------- */
+.resume {
+  border-radius: 24px;
+  border: 1px solid var(--sh-card-line);
+  background: var(--sh-card);
+  box-shadow: var(--sh-card-shadow);
+}
+.stat-row {
+  margin-top: 30px;
+  gap: 12px;
+}
+.stat-row button {
+  align-content: center;
+  gap: 4px;
+  min-height: 96px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--sh-card-line);
+  background: var(--sh-card);
+  box-shadow: var(--sh-card-shadow);
+  color: var(--label);
+  transition: transform 0.22s var(--sh-ease), box-shadow 0.22s var(--sh-ease);
+}
+.stat-row button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-card-hover);
+}
+.stat-row b {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.stat-row span {
+  font-size: 13.5px;
+}
+
+/* ---------- Fußzeile ---------- */
+.foot {
+  margin: 40px 0 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+}
+.foot .quiet {
+  font-size: 13px;
+}
+
+/* ---------- Fokus ---------- */
+:is(.area, .next-card, .stat-row button, .today-ring, .nav-list button, .tabbar button, .sheet-grid button, .audience-switch button):focus-visible {
+  outline: 2.5px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 860px) {
+  .today {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'eyebrow side' 'title side' 'text text' 'switch switch';
+    column-gap: 16px;
+    row-gap: 0;
+    align-items: center;
+    padding-top: 4px;
+  }
+  .today-copy {
+    display: contents;
+  }
+  .today .eyebrow { grid-area: eyebrow; align-self: end; margin-bottom: 8px; }
+  .today h1 { grid-area: title; align-self: start; margin-bottom: 0; }
+  .today p { grid-area: text; margin-top: 12px; }
+  .today .lern-switch { grid-area: switch; }
+  .today-side { grid-area: side; }
+  .today h1 {
+    font-size: 31px;
+  }
+  .today p {
+    font-size: 15.5px;
+    max-width: none;
+  }
+  .today-ring {
+    width: 84px;
+    height: 84px;
+  }
+  .today-ring b {
+    font-size: 26px;
+  }
+  .today-ring small {
+    font-size: 11px;
+  }
+  .page:has(> .today) > .sec-head {
+    margin-top: 22px;
+  }
+  .sec-head h2 {
+    font-size: 20px;
+  }
+  .area {
+    min-height: 76px;
+    padding: 14px 16px;
+  }
+  .stat-row {
+    margin-top: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat-row button {
+    min-height: 88px;
+    padding: 16px 18px;
+  }
+  .stat-row b {
+    font-size: 18px;
+  }
+  .foot {
+    gap: 8px;
+    padding-top: 18px;
+    margin: 28px 0 14px;
+  }
+  /* Tab-Leiste */
+  .tabbar {
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 6px;
+    border-radius: 24px;
+    box-shadow: 0 1px 2px rgba(20, 16, 50, 0.06), 0 14px 34px -14px rgba(20, 16, 50, 0.35);
+  }
+  .tabbar button {
+    min-height: 54px;
+    gap: 4px;
+    padding: 7px 2px 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border-radius: 18px;
+  }
+  .tabbar .ico {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.8;
+  }
+  :root[data-skin='daje'] .tabbar button[aria-current='page'] {
+    color: var(--label);
+  }
+  :root[data-skin='daje'] .tabbar [aria-current='page'] .ico {
+    color: var(--sh-ink);
+  }
+}
+
+/* ---------- „Mehr“-Blatt ---------- */
+.sheet {
+  border-radius: 28px 28px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+}
+.sheet-grip {
+  width: 38px;
+  margin-bottom: 16px;
+  background: var(--fill-2);
+}
+.sheet-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sheet-grid button {
+  min-height: 88px;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  border-radius: 18px;
+  background: var(--fill);
+  font-size: 12.5px;
+  color: var(--label);
+  transition: transform 0.15s var(--sh-ease), background-color 0.15s;
+}
+.sheet-grid button:active {
+  transform: scale(0.96);
+}
+.sheet-grid .ico {
+  width: 23px;
+  height: 23px;
+  color: var(--blue);
+}
+:root[data-skin='daje'] .sheet-grid .ico {
+  color: var(--sh-ink);
+}
+.sheet-grid.actions {
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+}
+.sheet-grid.actions button {
+  min-height: 76px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.sheet-grid.actions .ico {
+  color: var(--label-2);
+}
