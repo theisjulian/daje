@@ -253,7 +253,7 @@ function exportProgress() {
 }
 function validateLegacyProgressBackup(data) {
   if (!data || data.app !== 'sprachtrainer' || data.schemaVersion !== 2 || !data.profile)
-    throw new Error('Diese Datei ist keine unterstützte Sprachtrainer-Sicherung.');
+    throw new Error('Diese Datei ist keine daje-Sicherung.');
   const p = data.profile;
   if (
     typeof p.name !== 'string' ||
@@ -432,7 +432,7 @@ function helpV2() {
       )
       .join(
         ''
-      )}</div><p class="small muted" style="margin-top:22px">Studien untersuchen bestimmte Gruppen und Aufgaben. Die Tipps sind begründete Anregungen, keine Garantie für einzelne Schüler. Dein Tagesziel wählst du selbst.</p>`;
+      )}</div><p class="small muted" style="margin-top:22px">Studien untersuchen bestimmte Gruppen und Aufgaben. Die Tipps sind begründete Anregungen, keine Garantie im Einzelfall. Dein Tagesziel wählst du selbst.</p>`;
 }
 function setupExtras() {
   initProfiles();
@@ -548,7 +548,7 @@ function validateProgressBackup(data) {
 }
 function validatePortalBackup(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw))
-    throw new Error('Ungültige Portal-Sicherung.');
+    throw new Error('Die Sicherung enthält ungültige Daten.');
   const out = {
     favorites: [],
     history: [],
@@ -582,7 +582,7 @@ function validatePortalBackup(raw) {
       Array.isArray(raw[key]) ||
       Object.keys(raw[key]).length > 1000
     )
-      throw new Error('Ungültige Portaldaten.');
+      throw new Error('Die Sicherung enthält ungültige Daten.');
     for (const [id, val] of Object.entries(raw[key])) {
       if (!idOk(id) || ['constructor', 'prototype'].includes(id))
         throw new Error('Ungültige Inhalts-ID.');

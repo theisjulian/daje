@@ -237,7 +237,7 @@ function wsComposer() {
   const n = wsAll().length;
   const langs = [...new Set(wsAll().map(id => findTask(id)?.language).filter(Boolean))];
   d.innerHTML = `<div class="dialog-head"><h2 id="ws-title">Unterrichtsmappe</h2><button class="button secondary" data-close="ws-dialog">Schließen</button></div>
-    <p class="muted small">Hier sammelst du Material für die Stunde: mit „In die Mappe“ bei Grammatik- und Hörübungen oder unten mit „5 Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen ein Arbeitsblatt mit Lösungsblatt (PDF) oder ein Klassenlink für die iPads.</p>
+    <p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder ein Klassenlink.</p>
     ${n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · ${langs.map(l => esc(portalLang(l))).join(', ')}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : ''}</p>` : ''}
     ${wsQuickHTML(!n)}
     <div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken</span></label></div>

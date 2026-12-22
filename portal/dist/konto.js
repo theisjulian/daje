@@ -479,7 +479,7 @@ async function accSubmit() {
         : /already registered/i.test(m)
           ? 'Für diese Adresse gibt es schon ein Konto. Bitte anmelden.'
           : /rate limit|too many/i.test(m)
-            ? 'Gerade zu viele Versuche. Bitte in ein paar Minuten noch einmal.'
+            ? 'Gerade zu viele Versuche. Bitte in ein paar Minuten noch einmal versuchen.'
             : /signups? not allowed|signup.*disabled/i.test(m)
               ? 'Neue Konten können gerade nicht angelegt werden. Bitte später noch einmal versuchen oder an hallo@theisapps.de schreiben.'
             : /Failed to fetch|NetworkError/i.test(m)

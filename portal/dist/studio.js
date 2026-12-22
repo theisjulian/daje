@@ -394,7 +394,7 @@ async function edSubmitSend(how) {
       }
     }
     downloadJSON(p, fileName);
-    return (status.textContent = `Datei „${fileName}“ gespeichert. Bitte an eine E-Mail an ${DAJE_MAIL} anhängen.`);
+    return (status.textContent = `Datei „${fileName}“ gespeichert. Häng sie an eine E-Mail an ${DAJE_MAIL}.`);
   }
   const u = new URL(location.href);
   u.search = '';
@@ -439,7 +439,7 @@ async function receiveSubmission(code) {
     d._pkg = p;
     d.showModal();
   } catch (err) {
-    toast('Dieser Einreichungs-Link ist unvollständig. Bitte um die Datei bitten.');
+    toast('Dieser Einreichungs-Link ist unvollständig. Bitte die Person um die Datei.');
   }
 }
 document.addEventListener('click', e => {
@@ -1329,7 +1329,7 @@ function kiPanelHTML() {
       <div class="ki-actions"><button class="button primary" data-ki-build>Übung anlegen</button><button class="quiet" data-ki-reset>Formular leeren</button></div>
       <div id="ki-result" role="status"></div>
     </div></div>
-    <details class="ed-box ki-advanced"><summary>Fertiges Paket importieren (JSON, für Fortgeschrittene)</summary>
+    <details class="ed-box ki-advanced"><summary>Fertige Übung importieren (JSON, für Fortgeschrittene)</summary>
       <div class="studio-downloads"><a class="button secondary" href="imports/KI-Kommandodatei.md" download>KI-Kommandodatei</a><a class="button secondary" href="imports/KI-Wortschatz.md" download>Kommandodatei Wortschatz</a><a class="button secondary" href="imports/KI-Grammatik.md" download>Kommandodatei Grammatik</a><button class="button secondary" data-portal="studio-load">Datei auswählen</button></div>
       <label class="field">JSON einfügen<textarea id="studio-json" rows="5" maxlength="2000000" spellcheck="false" placeholder="{ ... }">${esc(lastValidation?.raw || '')}</textarea></label>
       <button class="button secondary" data-portal="studio-validate">Prüfen</button>

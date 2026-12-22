@@ -26,7 +26,7 @@
         throw new Error(
           'Die Antwort ist kein gültiges JSON (' +
             e.message +
-            '). Bitte die KI um eine korrigierte Ausgabe bitten.'
+            '). Bitte die KI um eine korrigierte Antwort.'
         );
       }
     }

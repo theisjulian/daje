@@ -18,7 +18,7 @@ const save = (key, value) => {
     return true;
   } catch {
     toast(
-      'Dein Browser erlaubt gerade keine dauerhafte Speicherung. Bitte exportiere deinen Lernstand.'
+      'Dein Browser erlaubt gerade keine dauerhafte Speicherung. Sichere deinen Lernstand bitte als Datei.'
     );
     return false;
   }
@@ -172,21 +172,21 @@ function nav(next) {
   markNav(next);
   $('breadcrumb').textContent =
     {
-      start: 'Dein Lernbereich',
+      start: 'Mein Lernbereich',
       hoeren: 'Hörverstehen',
       vokabeln: 'Wortschatz',
-      sammlung: 'Deine Merkliste',
-      verlauf: 'Dein Verlauf',
+      sammlung: 'Merkliste',
+      verlauf: 'Verlauf',
       redaktion: 'Eigene Übungen',
       lernen: 'Wortschatz trainieren',
       wortschatz: 'Dein Wortschatz',
-      fortschritt: 'Dein Fortschritt',
+      fortschritt: 'Mein Fortschritt',
       verben: 'Verben',
       grammatik: 'Grammatik',
       zahlen: 'Zahlen, Uhrzeit, Datum',
       quellen: 'Quellen und Bildnachweise',
-      hilfe: 'Hilfe · Lerntipps'
-    }[next] || 'Dein Lernbereich';
+      hilfe: 'Lerntipps'
+    }[next] || 'Mein Lernbereich';
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }

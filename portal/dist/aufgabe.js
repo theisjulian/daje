@@ -123,7 +123,7 @@ async function klOpen(code) {
     if (mine) lesson = { title: mine.title, items: mine.items, language: mine.language, offline: true };
   }
   if (!lesson) {
-    $('main').innerHTML = `<div class="page"><header class="page-head"><div class="eyebrow">Klassensitzung</div><h1>Sitzung nicht gefunden.</h1><p>Prüfe den Klassencode auf Tippfehler. Vielleicht ist die Sitzung auch schon beendet oder das Internet weg. Sonst frag deine Lehrkraft nach einem neuen Code.</p></header><button class="button secondary" data-nav="start">Zur Startseite</button></div>`;
+    $('main').innerHTML = `<div class="page"><header class="page-head"><div class="eyebrow">Klassensitzung</div><h1>Sitzung nicht gefunden.</h1><p>Prüfe den Code auf Tippfehler und deine Internetverbindung. Ist die Sitzung schon beendet, frag deine Lehrkraft nach einem neuen Code.</p></header><button class="button secondary" data-nav="start">Zur Startseite</button></div>`;
     return;
   }
   klStorePackages(lesson.packages);
@@ -255,7 +255,7 @@ function klLinkDialog(ids, title0) {
       head +
       `<div class="kl-login"><b>Mit Anmeldung:</b> kurzer QR-Code (auch mit vielen und eigenen Übungen), Namenseingabe und Übersicht, wer wie weit ist. <button class="button primary" data-acc-open>Anmelden</button></div>
       <h3>Ohne Anmeldung</h3><p class="muted small">Link ohne Namen und ohne Übersicht.${own ? ' Eigene Übungen sind darin nicht enthalten.' : ''}</p>
-      ${url.length <= 1800 ? `<div class="qr-card hw-qr">${qrSVG(url, 'QR-Code zu den Aufgaben')}</div>` : '<p class="hw-long">Der Link ist für einen QR-Code zu lang. Melde dich an (kurzer QR-Code) oder teile den Link per AirDrop, Mail oder Lernplattform.</p>'}
+      ${url.length <= 1800 ? `<div class="qr-card hw-qr">${qrSVG(url, 'QR-Code zu den Aufgaben')}</div>` : '<p class="hw-long">Der Link ist für einen QR-Code zu lang. Melde dich an (kurzer QR-Code) oder teile den Link per AirDrop, E-Mail oder Lernplattform.</p>'}
       <div class="hw-actions"><button class="button secondary" data-qr-copy="${esc(url)}">Link kopieren</button></div>`;
   }
   if (!d.open) d.showModal();
@@ -735,7 +735,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.kl === 'create') return klCreate();
   if (b.dataset.kl === 'request') {
     ACC.teacher = await accTeacherRequest(ACC.user, $('kl-school')?.value.trim());
-    $('kl-msg').textContent = ACC.teacher === 'pending' ? 'Danke! Dein Antrag ist eingegangen.' : 'Gerade nicht möglich. Bitte später noch einmal.';
+    $('kl-msg').textContent = ACC.teacher === 'pending' ? 'Danke! Dein Antrag ist eingegangen.' : 'Gerade nicht möglich. Bitte später noch einmal versuchen.';
     return;
   }
   if (b.dataset.klApprove || b.dataset.klReject) {
