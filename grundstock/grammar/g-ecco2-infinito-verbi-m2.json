@@ -1,0 +1,129 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-infinito-verbi-m2",
+ "title": "Propositi e risultati",
+ "language": "it",
+ "level": "A2",
+ "description": "Cominciare a, cercare di, bisogna: verbo + infinito · Propositi e risultati · livello medio.",
+ "topics": [
+  "Cominciare a, cercare di, bisogna: verbo + infinito",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Infinitivanschluss nach Verben und unpersönlichen Ausdrücken (cominciare a, cercare di, bisogna …)"
+ },
+ "grammar": {
+  "topic": "ecco2-infinito-verbi",
+  "topicTitle": "Cominciare a, cercare di, bisogna: verbo + infinito",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 12,
+  "rule": "Dopo molti verbi segue un **infinito**. Ma attenzione alla **preposizione**:\n| **a** + infinito | cominciare **a**, continuare **a**, imparare **a**, provare **a**, riuscire **a**, aiutare qualcuno **a** | _Ho cominciato **a** studiare._ |\n| **di** + infinito | finire **di**, smettere **di**, cercare **di**, decidere **di**, dimenticare **di**, sperare **di**, avere voglia / paura **di** | _Ho smesso **di** fumare._ |\n| **senza preposizione** | dovere, potere, volere, sapere, preferire; **bisogna**, **è importante**, **è meglio**, **è necessario** | _Bisogna studiare._ · _È importante dormire._ |\nDavanti a una vocale spesso si scrive **ad**: _Comincio **ad** andare in palestra._\n**provare a** = fare un tentativo (ausprobieren) · **cercare di** = fare uno sforzo (sich bemühen). In tedesco tutti e due: „versuchen“.",
+  "ruleHelp": "Nach vielen Verben folgt ein **Infinitiv** – aber mit unterschiedlicher Präposition:\n- **a**: cominciare, continuare, imparare, provare, riuscire, aiutare qualcuno → _Ho cominciato a studiare._\n- **di**: finire, smettere, cercare, decidere, dimenticare, sperare, avere voglia / paura → _Ho smesso di fumare._\n- **ohne Präposition**: dovere, potere, volere, sapere, preferire und unpersönliche Ausdrücke wie **bisogna**, **è importante**, **è meglio**, **è necessario** → _Bisogna studiare._ _È importante dormire._\nAnders als im Deutschen („Es ist wichtig, **zu** schlafen“) steht nach _è importante_ **kein** di. Vor Vokal oft **ad**: _ad andare_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Completa la frase: preposizione + infinito del verbo tra parentesi.",
+   "promptHelp": "Ergänze den Satz: Präposition + Infinitiv des Verbs in Klammern.",
+   "explanation": "decidere / dimenticare / smettere / cercare + di; imparare / riuscire / continuare / aiutare + a.",
+   "explanationHelp": "decidere, dimenticare, smettere, cercare + di; imparare, riuscire, continuare, aiutare + a.",
+   "type": "sentence_completion",
+   "items": [
+    {
+     "id": "s1",
+     "start": "Da settembre ho deciso … (andare in palestra due volte alla settimana)",
+     "acceptedAnswers": [
+      "di andare"
+     ],
+     "modelAnswer": "Da settembre ho deciso di andare in palestra due volte alla settimana."
+    },
+    {
+     "id": "s2",
+     "start": "Mia nonna ha imparato … (usare lo smartphone)",
+     "acceptedAnswers": [
+      "a usare",
+      "ad usare"
+     ],
+     "modelAnswer": "Mia nonna ha imparato a usare lo smartphone."
+    },
+    {
+     "id": "s3",
+     "start": "Ieri sera ho dimenticato … (caricare il telefono)",
+     "acceptedAnswers": [
+      "di caricare"
+     ],
+     "modelAnswer": "Ieri sera ho dimenticato di caricare il telefono."
+    },
+    {
+     "id": "s4",
+     "start": "Finalmente Paolo è riuscito … (superare l’esame di guida)",
+     "acceptedAnswers": [
+      "a superare"
+     ],
+     "modelAnswer": "Finalmente Paolo è riuscito a superare l’esame di guida."
+    },
+    {
+     "id": "s5",
+     "start": "Mia madre ha smesso … (bere caffè la sera)",
+     "acceptedAnswers": [
+      "di bere"
+     ],
+     "modelAnswer": "Mia madre ha smesso di bere caffè la sera."
+    },
+    {
+     "id": "s6",
+     "start": "Giulia continua … (fare domande)",
+     "acceptedAnswers": [
+      "a fare"
+     ],
+     "modelAnswer": "Giulia continua a fare domande."
+    },
+    {
+     "id": "s7",
+     "start": "Abbiamo cercato … (convincere Marco)",
+     "acceptedAnswers": [
+      "di convincere"
+     ],
+     "modelAnswer": "Abbiamo cercato di convincere Marco."
+    },
+    {
+     "id": "s8",
+     "start": "I miei amici mi hanno aiutato … (portare le valigie)",
+     "acceptedAnswers": [
+      "a portare"
+     ],
+     "modelAnswer": "I miei amici mi hanno aiutato a portare le valigie."
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Was hast du dieses Jahr angefangen, was hast du aufgehört? _Ho cominciato a … / Ho smesso di …_",
+   "Sammelt Verben auf drei Kärtchen: **a** – **di** – **ohne**."
+  ]
+ }
+}

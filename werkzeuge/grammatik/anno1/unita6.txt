@@ -124,6 +124,7 @@ Le mie scarpe sono (rosa) [rosa].
 La mia giacca è (verde) [verde].
 
 @thema quello | 6 · Vestiti e cibo | Parte A | Quello: aggettivo e pronome | 2
+#lehrplan Jgst. 8 · Demonstrativpronomen quello; Demonstrativbegleiter quello laut Lehrplan erst Jgst. 9
 #regel
 **quello** (dort, jener) indica una cosa **lontana**. Davanti al nome cambia come l’articolo:
 | il → **quel** cappello | lo → **quello** zaino | l’ → **quell’**armadio / **quell’**amica | la → **quella** gonna |

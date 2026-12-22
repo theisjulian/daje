@@ -139,7 +139,7 @@ L’estate scorsa ho passato due belle settimane in Toscana con la mia famiglia.
 Zeilen: 6
 
 @thema numeri-grandi | 1 · Ricordi | Per cominciare | I numeri oltre cento | 2
-#lehrplan Jgst. 9 · Grundzahlen über 100, Jahreszahlen, Preise
+#lehrplan Jgst. 8 · Kardinalzahlen, Jahreszahlen, Preise (Wiederholung und Erweiterung in Jgst. 9)
 #regel
 | 100 | **cento** | 1.000 | **mille** |
 | 200 | due**cento** | 2.000 | due**mila** |
@@ -359,7 +359,7 @@ Oggi i ragazzi fanno sport in palestra. → Una volta … sport in strada. | fac
 Oggi bevi il caffè. → Da piccolo … il latte. | bevevi | Da piccolo bevevi il latte.
 
 @thema si-ripasso | 1 · Ricordi | Parte A | Si impersonale e si passivante: ripasso | 4
-#lehrplan Jgst. 9 · si impersonale und si passivante (Wiederholung)
+#lehrplan Jgst. 8 · verallgemeinernde Aussagen: si impersonale / si passivante in einfachen Zeiten (Wiederholung und Vertiefung in Jgst. 9)
 #regel
 Con **si** parliamo di quello che fanno tutti, la gente (in tedesco: _man_).
 - **si + verbo alla terza persona singolare** (si impersonale): _In Italia **si cena** tardi. Qui **si sta** bene._

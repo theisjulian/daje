@@ -1,0 +1,104 @@
+#!buch series=Corso_daje volume=2 grade=9 cefr=A2 prefix=ecco2
+## Secondo anno · Lehrplan Jgst. 9 · Sprachliche Mittel, die im Lehrwerk-Teil der App fehlten. Eigene Übungen (daje), kein Lehrwerkbezug.
+
+@thema infinito-verbi | Lehrplan · Sprachliche Mittel |  | Cominciare a, cercare di, bisogna: verbo + infinito | 1
+#lehrplan Jgst. 9 · Infinitivanschluss nach Verben und unpersönlichen Ausdrücken (cominciare a, cercare di, bisogna …)
+#regel
+Dopo molti verbi segue un **infinito**. Ma attenzione alla **preposizione**:
+| **a** + infinito | cominciare **a**, continuare **a**, imparare **a**, provare **a**, riuscire **a**, aiutare qualcuno **a** | _Ho cominciato **a** studiare._ |
+| **di** + infinito | finire **di**, smettere **di**, cercare **di**, decidere **di**, dimenticare **di**, sperare **di**, avere voglia / paura **di** | _Ho smesso **di** fumare._ |
+| **senza preposizione** | dovere, potere, volere, sapere, preferire; **bisogna**, **è importante**, **è meglio**, **è necessario** | _Bisogna studiare._ · _È importante dormire._ |
+Davanti a una vocale spesso si scrive **ad**: _Comincio **ad** andare in palestra._
+**provare a** = fare un tentativo (ausprobieren) · **cercare di** = fare uno sforzo (sich bemühen). In tedesco tutti e due: „versuchen“.
+#regel-de
+Nach vielen Verben folgt ein **Infinitiv** – aber mit unterschiedlicher Präposition:
+- **a**: cominciare, continuare, imparare, provare, riuscire, aiutare qualcuno → _Ho cominciato a studiare._
+- **di**: finire, smettere, cercare, decidere, dimenticare, sperare, avere voglia / paura → _Ho smesso di fumare._
+- **ohne Präposition**: dovere, potere, volere, sapere, preferire und unpersönliche Ausdrücke wie **bisogna**, **è importante**, **è meglio**, **è necessario** → _Bisogna studiare._ _È importante dormire._
+Anders als im Deutschen („Es ist wichtig, **zu** schlafen“) steht nach _è importante_ **kein** di. Vor Vokal oft **ad**: _ad andare_.
+#einstieg
+- Was hast du dieses Jahr angefangen, was hast du aufgehört? _Ho cominciato a … / Ho smesso di …_
+- Sammelt Verben auf drei Kärtchen: **a** – **di** – **ohne**.
+
+%übung leicht | A, di o niente?
+?sortieren | Quale preposizione segue il verbo prima di un infinito? || Welche Präposition steht nach dem Verb vor einem Infinitiv?
+Kategorien: a=a; di=di; no=senza preposizione
+cominciare > a
+imparare > a
+riuscire > a
+provare > a
+finire > di
+smettere > di
+cercare > di
+decidere > di
+dovere > no
+volere > no
+bisogna > no
+è importante > no
+! a: cominciare, imparare, riuscire, provare. di: finire, smettere, cercare, decidere. Senza preposizione: i verbi modali e le espressioni impersonali (bisogna, è importante). || a: cominciare, imparare … · di: finire, smettere … · ohne: Modalverben, preferire, bisogna, è importante.
+
+%übung leicht | Scegli la forma giusta
+?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
+Ho cominciato {a studiare*|di studiare|studiare} l’italiano due anni fa.
+Mio padre ha smesso {di fumare*|a fumare|fumare} l’anno scorso.
+Cerco {di essere*|a essere|essere} sempre puntuale.
+Non riesco {a dormire*|di dormire|dormire} quando fa caldo.
+Per il ristorante bisogna {prenotare*|di prenotare|a prenotare} il tavolo.
+Quest’estate vorrei {andare*|ad andare|di andare} in Sicilia.
+D’estate è importante {bere*|di bere|a bere} molta acqua.
+Abbiamo deciso {di partire*|a partire|partire} domani mattina.
+Proviamo {a chiamare*|di chiamare|chiamare} Luca, forse è a casa.
+! cominciare / riuscire / provare + a; smettere / cercare / decidere + di; volere, bisogna, è importante + infinito senza preposizione. || cominciare, riuscire, provare + a; smettere, cercare, decidere + di; volere, bisogna, è importante + Infinitiv ohne Präposition.
+
+%übung mittel | A o di?
+?luecke | Completa con a o di. || Ergänze a oder di.
+Luca ha imparato [a] nuotare a sei anni.
+Ho dimenticato [di] chiudere la finestra.
+Non sono riuscita [a] trovare le chiavi.
+Mia sorella spera [di] vincere la gara.
+Continuate [a] leggere, per favore!
+Hai voglia [di] venire al cinema stasera?
+La prof ci aiuta [a] preparare l’esame.
+Devi smettere [di] mangiare tanti dolci.
+Abbiamo paura [di] perdere il treno.
+Hai finito [di] fare i compiti?
+! a: imparare, riuscire, continuare, aiutare. di: dimenticare, sperare, avere voglia, smettere, avere paura, finire. || a: imparare, riuscire, continuare, aiutare · di: dimenticare, sperare, avere voglia/paura, smettere, finire.
+
+%übung mittel | Propositi e risultati
+?ergaenzen | Completa la frase: preposizione + infinito del verbo tra parentesi. || Ergänze den Satz: Präposition + Infinitiv des Verbs in Klammern.
+Da settembre ho deciso … (andare in palestra due volte alla settimana) | di andare | Da settembre ho deciso di andare in palestra due volte alla settimana.
+Mia nonna ha imparato … (usare lo smartphone) | a usare/ad usare | Mia nonna ha imparato a usare lo smartphone.
+Ieri sera ho dimenticato … (caricare il telefono) | di caricare | Ieri sera ho dimenticato di caricare il telefono.
+Finalmente Paolo è riuscito … (superare l’esame di guida) | a superare | Finalmente Paolo è riuscito a superare l’esame di guida.
+Mia madre ha smesso … (bere caffè la sera) | di bere | Mia madre ha smesso di bere caffè la sera.
+Giulia continua … (fare domande) | a fare | Giulia continua a fare domande.
+Abbiamo cercato … (convincere Marco) | di convincere | Abbiamo cercato di convincere Marco.
+I miei amici mi hanno aiutato … (portare le valigie) | a portare | I miei amici mi hanno aiutato a portare le valigie.
+! decidere / dimenticare / smettere / cercare + di; imparare / riuscire / continuare / aiutare + a. || decidere, dimenticare, smettere, cercare + di; imparare, riuscire, continuare, aiutare + a.
+
+%übung schwer | Trova gli errori
+?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
+Per entrare bisogna [di comprare=>comprare] il biglietto.
+Ho provato [di aprire=>ad aprire/a aprire] la porta, ma era chiusa.
+È importante [di arrivare=>arrivare] in orario all’esame.
+Vorrei [di venire=>venire] con voi alla festa.
+Luca ha smesso [a giocare=>di giocare] a calcio.
+Non riesco [di capire=>a capire] questo esercizio.
+Sara ha deciso [studiare=>di studiare] medicina.
+Piano piano comincio [capire=>a capire] la grammatica.
+! bisogna, è importante, volere + infinito senza preposizione; provare, riuscire, cominciare + a; smettere, decidere + di. || bisogna, è importante, volere: ohne Präposition; provare, riuscire, cominciare + a; smettere, decidere + di.
+
+%übung schwer | I buoni propositi di Marta
+?auswahl | Leggi il testo e scegli la forma giusta. || Lies den Text und wähle die richtige Form.
+A gennaio Marta ha deciso {di cambiare*|a cambiare|cambiare} alcune abitudini.
+Prima di tutto vuole {dormire*|di dormire|a dormire} di più, perché la mattina è sempre stanca.
+Poi ha intenzione {di smettere*|a smettere|smettere} {di guardare*|a guardare|guardare} il telefono a letto.
+Il medico dice che è importante {fare*|di fare|a fare} un po’ di sport ogni giorno.
+Così Marta ha cominciato {ad andare*|di andare|andare} a scuola in bicicletta.
+All’inizio non riusciva {a salire*|di salire|salire} sulla collina senza fermarsi, ma adesso ci riesce.
+Per non dimenticare niente, ha imparato {a scrivere*|di scrivere|scrivere} una lista ogni sera.
+Secondo lei bisogna {avere*|di avere|ad avere} pazienza: le abitudini non cambiano in un giorno.
+! decidere / avere intenzione / smettere + di; cominciare / riuscire / imparare + a; volere, è importante, bisogna + infinito senza preposizione. || decidere, avere intenzione, smettere + di; cominciare, riuscire, imparare + a; volere, è importante, bisogna ohne Präposition.
+?frei | Scrivi quattro o cinque frasi sui tuoi propositi per il prossimo anno scolastico. Usa almeno tre di queste espressioni: ho deciso di, voglio, cercherò di, comincerò a, bisogna, è importante. || Schreibe vier oder fünf Sätze über deine Vorsätze für das nächste Schuljahr. Verwende mindestens drei der Ausdrücke.
+Zeilen: 5
+Quest’anno ho deciso di organizzarmi meglio. Voglio fare i compiti subito dopo pranzo e cercherò di non lasciare tutto all’ultimo momento. Comincerò a leggere un libro italiano al mese. Secondo me è importante dormire abbastanza, quindi bisogna spegnere il telefono alle dieci.

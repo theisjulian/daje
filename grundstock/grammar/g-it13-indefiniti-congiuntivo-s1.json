@@ -1,0 +1,120 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-indefiniti-congiuntivo-s1",
+ "title": "Trova gli errori",
+ "language": "it",
+ "level": "B2",
+ "description": "Chiunque, qualunque, dovunque: il congiuntivo dopo gli indefiniti · Trova gli errori · livello difficile.",
+ "topics": [
+  "Chiunque, qualunque, dovunque: il congiuntivo dopo gli indefiniti",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Sesto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 (eA) · congiuntivo nach indefiniten Adjektiven und Pronomen (chiunque, qualunque, qualsiasi, dovunque, comunque)"
+ },
+ "grammar": {
+  "topic": "it13-indefiniti-congiuntivo",
+  "topicTitle": "Chiunque, qualunque, dovunque: il congiuntivo dopo gli indefiniti",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 41,
+  "rule": "Quando un **indefinito** introduce una frase con un verbo, questa frase vuole il **congiuntivo**:\n| **chiunque** + verbo | _**Chiunque** ti **chieda** aiuto, ascoltalo._ |\n| **qualunque / qualsiasi** + nome (+ **che**) | _**Qualunque** scelta tu **faccia**, ti sosterrò._ · _**Qualsiasi** cosa **succeda**, chiamami._ |\n| **dovunque / ovunque** | _**Dovunque** tu **vada**, scrivimi._ |\n| **comunque** + verbo | _**Comunque** **vadano** le cose, resteremo amici._ |\nCon un tempo passato nella principale: congiuntivo imperfetto o trapassato: _Qualunque cosa **dicesse**, nessuno lo ascoltava._\n\n**Attenzione – indicativo** quando l’indefinito **non introduce** una frase:\n- _chiunque_ soggetto della principale: _**Chiunque può** partecipare._\n- _qualsiasi / qualunque_ dopo il nome (= „beliebig“): _Prendi un libro **qualsiasi**: **vanno** bene tutti._\n- _comunque_ avverbio (= „trotzdem, jedenfalls“): _Piove, ma **comunque** **esco**._",
+  "ruleHelp": "Leitet ein **Indefinitum** einen eigenen Satz ein, steht dort der **Konjunktiv**: _chiunque_ (wer auch immer), _qualunque / qualsiasi_ + Nomen (welche/r … auch immer), _dovunque / ovunque_ (wo/wohin auch immer), _comunque_ + Verb (wie auch immer): _Chiunque ti chieda aiuto … · Qualunque scelta tu faccia … · Dovunque tu vada … · Comunque vadano le cose …_ Nach einem Hauptsatz in der Vergangenheit: congiuntivo imperfetto/trapassato.\n**Indikativ** dagegen, wenn das Wort keinen eigenen Satz einleitet: _Chiunque può partecipare._ (Jeder kann teilnehmen.) · _un libro qualsiasi_ (irgendein beliebiges Buch) · _comunque_ als Adverb = trotzdem, jedenfalls (_Piove, ma comunque esco._)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Correggi gli otto errori (scritto curato).",
+   "promptHelp": "Korrigiere die acht Fehler (sorgfältiges Schriftitalienisch).",
+   "explanation": "Congiuntivo dopo chiunque / qualunque / dovunque / comunque / qualsiasi che introducono una frase; dopo un passato → congiuntivo imperfetto (prendessero). «Ovunque» alla fine della frase non introduce una frase: è un semplice avverbio (= dappertutto), quindi indicativo (ci sono).",
+   "explanationHelp": "Leitet das Indefinitum einen Satz ein → Konjunktiv; nach Vergangenheit → Imperfekt. „ovunque“ am Satzende ist ein einfaches Adverb (überall).",
+   "type": "error_correction",
+   "text": "Chiunque [[g1]] dubbi sul compito, può scrivere alla prof.\nQualunque cosa tu [[g2]], pensaci bene.\nDovunque [[g3]], porto sempre un libro con me.\nComunque [[g4]] a finire, avremo imparato qualcosa.\nQualsiasi decisione [[g5]], i genitori li appoggiavano.\nDovunque tu [[g6]] adesso, spero che tu stia bene.\nChiunque [[g7]] per ultimo, chiuda la porta.\nCi [[g8]] posti liberi ovunque in sala.",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "ha",
+     "acceptedAnswers": [
+      "abbia"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "fai",
+     "acceptedAnswers": [
+      "faccia"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "vado",
+     "acceptedAnswers": [
+      "vada"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "va",
+     "acceptedAnswers": [
+      "vada"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "prendevano",
+     "acceptedAnswers": [
+      "prendessero"
+     ]
+    },
+    {
+     "id": "g6",
+     "wrong": "sei",
+     "acceptedAnswers": [
+      "sia"
+     ]
+    },
+    {
+     "id": "g7",
+     "wrong": "arriva",
+     "acceptedAnswers": [
+      "arrivi"
+     ]
+    },
+    {
+     "id": "g8",
+     "wrong": "siano",
+     "acceptedAnswers": [
+      "sono"
+     ]
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Wie sagt ihr auf Deutsch „wer auch immer“, „was auch immer“, „wo auch immer“? Sammelt die italienischen Entsprechungen."
+  ]
+ }
+}

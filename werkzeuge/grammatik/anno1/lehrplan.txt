@@ -1,0 +1,115 @@
+#!buch series=Corso_daje volume=1 grade=8 cefr=A2 prefix=ecco1
+## Primo anno · Lehrplan Jgst. 8 · Sprachliche Mittel, die im Lehrwerk-Teil der App fehlten. Eigene Übungen (daje), kein Lehrwerkbezug.
+
+@thema verbi-con-essere | Lehrplan · Sprachliche Mittel |  | È costato, è durato: altri verbi con essere | 1
+#lehrplan Jgst. 8 · passato prossimo: Verben mit anderem Hilfsverb als im Deutschen (costare, bastare, piacere, cominciare, finire)
+#regel
+Alcuni verbi fanno il passato prossimo con **essere**, anche se in tedesco si usa „haben“:
+| **costare** | _Il biglietto **è costato** dieci euro._ |
+| **durare** | _Il concerto **è durato** due ore._ |
+| **bastare** | _Un panino non mi **è bastato**._ |
+| **piacere** | _La gita mi **è piaciuta**._ |
+| **sembrare** | _Il test mi **è sembrato** facile._ |
+Con essere il participio **concorda con il soggetto**: _la pizza è costat**a**, i biglietti sono costat**i**, le vacanze sono durat**e**_.
+Anche **succedere** va con essere: _Che cosa **è successo**?_
+
+**cominciare** e **finire** hanno due possibilità:
+- **senza oggetto** → **essere**: _La lezione **è cominciata** alle otto._ · _Il film **è finito** tardi._
+- **con un oggetto** → **avere**: _**Ho cominciato** un libro nuovo._ · _Luca **ha finito** i compiti._
+#regel-de
+Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen „haben“ sagt: **costare** (hat gekostet), **durare** (hat gedauert), **bastare** (hat gereicht), **piacere** (hat gefallen), **sembrare** (hat … gewirkt / kam mir … vor). Das Partizip richtet sich dann nach dem **Subjekt**: _la pizza è costata, le vacanze sono durate_.
+**succedere** (passieren) geht wie im Deutschen mit „sein“: _Che cosa è successo?_ – Was ist passiert?
+**cominciare / finire:** Fängt **etwas** an oder hört **etwas** auf (kein Objekt), dann **essere**: _La lezione è cominciata._ Fängt **jemand etwas** an (mit Objekt), dann **avere**: _Ho cominciato un libro._
+#einstieg
+- Was hat dein letztes Paar Schuhe gekostet? Wie lange hat dein letzter Ausflug gedauert? Sag es auf Italienisch: _Le scarpe sono costate … / La gita è durata …_
+- Vergleiche: _Il film è finito._ – _Ho finito il film._ Wer macht hier etwas?
+
+%übung leicht | Avere o essere?
+?sortieren | Quale ausiliare manca: avere o essere? || Welches Hilfsverb fehlt: avere oder essere?
+Kategorien: es=essere; av=avere
+Il concerto … durato tre ore. > es
+Il biglietto … costato dieci euro. > es
+Il film … finito a mezzanotte. > es
+Luca … finito i compiti alle sei. > av
+Il corso di chitarra … cominciato a settembre. > es
+Paolo … cominciato un libro nuovo. > av
+Il panino mi … piaciuto molto. > es
+Marco … pagato il biglietto. > av
+Un caffè non mi … bastato. > es
+Il nonno … preparato il pranzo. > av
+! costare, durare, piacere, bastare → essere. cominciare / finire: senza oggetto → essere (il film è finito), con oggetto → avere (Luca ha finito i compiti). || costare, durare, piacere, bastare → essere. cominciare / finire ohne Objekt → essere, mit Objekt → avere.
+
+%übung leicht | Il participio giusto
+?auswahl | Scegli il participio giusto. || Wähle das richtige Partizip.
+La maglietta è {costata*|costato|costati} solo quindici euro.
+Le vacanze sono {durate*|durato|durata} due settimane.
+I biscotti ti sono {piaciuti*|piaciuto|piaciute}?
+La lezione è {finita*|finito|finite} all’una.
+Le scarpe sono {costate*|costato|costati} troppo.
+Due ore non sono {bastate*|bastato|bastata} per visitare il museo.
+La festa è {cominciata*|cominciato|cominciate} alle otto.
+Il film mi è {sembrato*|sembrata|sembrati} un po’ noioso.
+! Con essere il participio concorda con il soggetto: la maglietta → costata, le vacanze → durate, i biscotti → piaciuti. || Mit essere passt sich das Partizip an das Subjekt an.
+?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
+* Il film è durato due ore.
+- Il film ha durato due ore.
+- Il film è durata due ore.
+?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
+* Che cosa è successo ieri?
+- Che cosa ha successo ieri?
+- Che cosa è successa ieri?
+?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
+* Ho cominciato un corso di teatro.
+- Sono cominciato un corso di teatro.
+- Ho cominciati un corso di teatro.
+! durare e succedere → essere; cominciare + oggetto (un corso) → avere, il participio non cambia. || durare und succedere → essere; cominciare mit Objekt → avere, das Partizip bleibt unverändert.
+
+%übung mittel | La gita al lago
+?luecke | Completa il racconto con il passato prossimo. || Ergänze die Erzählung mit dem passato prossimo.
+Sabato la gita al lago (cominciare) [è cominciata] presto, alle sette.
+Il viaggio in treno (durare) [è durato] un’ora e mezza.
+Noi (cominciare) [abbiamo cominciato] la giornata con una passeggiata.
+A pranzo i panini non (bastare) [sono bastati] e abbiamo comprato una pizza.
+La pizza (costare) [è costata] dodici euro.
+Il giro in barca mi (piacere) [è piaciuto] tantissimo.
+Il prof (finire) [ha finito] la visita con una foto di gruppo.
+La gita (finire) [è finita] alle sei.
+Al ritorno Giulia ha chiesto: «Che cosa (succedere) [è successo]?» Il treno è arrivato con quaranta minuti di ritardo.
+Ma la giornata ci (sembrare) [è sembrata] bellissima lo stesso.
+! Soggetto + essere: la gita è cominciata/finita, il viaggio è durato, i panini sono bastati, la pizza è costata. Con oggetto: abbiamo cominciato la giornata, il prof ha finito la visita. || Mit essere passt sich das Partizip an das Subjekt an; mit Objekt (la giornata, la visita) → avere.
+
+%übung mittel | Cominciare e finire
+?luecke | Completa con il passato prossimo. C’è un oggetto o no? || Ergänze das passato prossimo. Gibt es ein Objekt oder nicht?
+La scuola (cominciare) [è cominciata] lunedì.
+Gli studenti (cominciare) [hanno cominciato] un progetto sull’ambiente.
+La partita di ieri (finire) [è finita] due a uno.
+Io (finire) [ho finito] il libro in due giorni.
+Quando (cominciare) [è cominciato] lo spettacolo?
+Noi (finire) [abbiamo finito] la torta in cinque minuti.
+Le vacanze di Natale (finire) [sono finite] ieri.
+Tu (cominciare) [hai cominciato] il corso di nuoto?
+! Senza oggetto (la scuola, la partita, lo spettacolo, le vacanze) → essere + participio concordato. Con oggetto (un progetto, il libro, la torta, il corso) → avere. || Ohne Objekt → essere, mit Objekt → avere.
+
+%übung schwer | Trova gli errori
+?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
+La lezione di ieri [ha durato=>è durata] due ore.
+Quanto [hanno costato=>sono costati] i biglietti?
+La festa [è cominciato=>è cominciata] alle nove.
+Anna [è finita=>ha finito] i compiti presto.
+Le vacanze [sono durato=>sono durate] troppo poco.
+Il libro non mi [ha piaciuto=>è piaciuto].
+Due pizze non [hanno bastato=>sono bastate] per sei persone.
+Il test mi [ha sembrato=>è sembrato] difficile.
+! costare, durare, piacere, bastare, sembrare → essere, e il participio concorda con il soggetto. finire + oggetto (i compiti) → avere. || Diese Verben → essere, Partizip passt sich an. finire mit Objekt → avere.
+
+%übung schwer | Oggi e ieri
+?ergaenzen | Racconta la giornata di ieri: completa la frase con il passato prossimo. || Erzähle vom gestrigen Tag: Ergänze den Satz mit dem passato prossimo.
+Oggi il film comincia alle otto. → Ieri il film … | è cominciato | Ieri il film è cominciato alle otto.
+Oggi la scuola finisce alle due. → Ieri la scuola … | è finita | Ieri la scuola è finita alle due.
+Oggi Sara finisce il progetto. → Ieri Sara … | ha finito | Ieri Sara ha finito il progetto.
+Oggi la riunione dura tre ore. → Ieri la riunione … | è durata | Ieri la riunione è durata tre ore.
+Oggi le fragole costano poco. → Ieri le fragole … | sono costate | Ieri le fragole sono costate poco.
+Oggi i ragazzi cominciano il torneo. → Ieri i ragazzi … | hanno cominciato | Ieri i ragazzi hanno cominciato il torneo.
+Oggi mi piacciono le canzoni del concerto. → Ieri mi … | sono piaciute | Ieri mi sono piaciute le canzoni del concerto.
+Oggi un caffè non basta. → Ieri un caffè non … | è bastato | Ieri un caffè non è bastato.
+! Senza oggetto: è cominciato, è finita, è durata, sono costate, sono piaciute, è bastato. Con oggetto: ha finito il progetto, hanno cominciato il torneo. || Ohne Objekt → essere (Partizip angeglichen), mit Objekt → avere.

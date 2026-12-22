@@ -1,0 +1,133 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-modi-frase-m1",
+ "title": "Più di quanto pensassi",
+ "language": "it",
+ "level": "B2",
+ "description": "Indicativo o congiuntivo? Relative, comparative e principali · Più di quanto pensassi · livello medio.",
+ "topics": [
+  "Indicativo o congiuntivo? Relative, comparative e principali",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quinto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 · indicativo vs. congiuntivo nelle proposizioni relative, comparative e principali"
+ },
+ "grammar": {
+  "topic": "it12-modi-frase",
+  "topicTitle": "Indicativo o congiuntivo? Relative, comparative e principali",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 41,
+  "rule": "**1. Frasi relative**\n- **indicativo**: la persona o la cosa **esiste ed è nota**: _Ho un’amica che **parla** quattro lingue._\n- **congiuntivo**: descriviamo una **caratteristica cercata o desiderata** (non sappiamo se esiste), dopo una **negazione** (_non c’è nessuno che …_), dopo il **superlativo** e dopo **il primo, l’ultimo, l’unico, il solo**:\n_Cerchiamo un volontario che **parli** tedesco._ · _Non c’è nessuno che **sappia** la risposta._ · _È il libro più bello che io **abbia** mai letto._\nNel parlato dopo il superlativo e dopo _l’unico_ si sente anche l’indicativo; nello **scritto curato** si usa il congiuntivo.\n**2. Frasi comparative**\n- **più / meno … di quanto (non)** + **congiuntivo**: _L’esame è stato più facile **di quanto pensassi**._ (il _non_ è facoltativo e non nega niente)\n- **come / proprio come** + **indicativo**: _È andata proprio **come pensavo**._\n**3. Frasi principali** (di solito con l’indicativo). Il congiuntivo esprime:\n| un **desiderio** (spesso con _magari_) | _**Magari fosse** vero!_ · _**Avessi** più tempo!_ |\n| un **permesso** o un’**esortazione** (3ª persona) | _**Che entri** pure!_ · _Chi vuole parlare, **parli**!_ |\n| un **dubbio** (domanda con _che_) | _**Che sia** già partito?_ |",
+  "ruleHelp": "**Relativsätze:** Indikativ, wenn es die Person/Sache wirklich gibt und sie bekannt ist (_Ho un’amica che parla …_). Konjunktiv, wenn eine **gesuchte oder gewünschte Eigenschaft** beschrieben wird (_Cerchiamo un volontario che parli tedesco._), nach Verneinung (_Non c’è nessuno che sappia …_), nach dem **Superlativ** und nach _il primo / l’ultimo / l’unico / il solo_. Im gesprochenen Italienisch hört man dort auch den Indikativ – im sorgfältigen Schriftitalienisch steht der Konjunktiv.\n**Vergleichssätze:** _più / meno … di quanto (non)_ + Konjunktiv (_più facile di quanto pensassi_ – leichter, als ich dachte); _come_ + Indikativ (_come pensavo_ – wie ich dachte).\n**Hauptsätze mit Konjunktiv:** Wunsch (_Magari fosse vero!_ – Wenn es doch wahr wäre!), Erlaubnis/Aufforderung in der 3. Person (_Che entri pure!_ – Soll er/sie ruhig hereinkommen!), Zweifel (_Che sia già partito?_ – Ob er wohl schon weg ist?)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Completa con la forma giusta del verbo (scritto curato).",
+   "promptHelp": "Ergänze die richtige Verbform (sorgfältiges Schriftitalienisch).",
+   "explanation": "di quanto + congiuntivo (con la concordanza dei tempi: è stato … pensassimo); come + indicativo. Relative: congiuntivo per una caratteristica cercata, dopo il superlativo e dopo «nessuno che»; indicativo per un fatto reale (l’articolo che ho letto).",
+   "explanationHelp": "di quanto + Konjunktiv (Zeitenfolge beachten); come + Indikativ. Relativsatz: Konjunktiv bei gesuchter Eigenschaft, nach Superlativ und Verneinung; Indikativ bei realem Bezug.",
+   "type": "gap_fill",
+   "text": "Il viaggio è stato più lungo di quanto (pensare, noi) [[g1]].\nL’esame era meno difficile di quanto (temere, io) [[g2]].\nQuesto telefono costa più di quanto (valere) [[g3]].\nLa situazione è più complessa di quanto (sembrare) [[g4]].\nÈ andata proprio come (immaginare, io) [[g5]].\nCerco un’app che mi (aiutare) [[g6]] a organizzare lo studio.\nÈ la persona più generosa che io (conoscere) [[g7]].\nNon conosco nessuno che (avere) [[g8]] il coraggio di dirglielo.\nHo letto un articolo che (spiegare) [[g9]] bene il problema.\nIl concerto è stato meno affollato di quanto (prevedere, gli organizzatori) [[g10]].",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "pensassimo",
+      "avessimo pensato"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "temessi",
+      "avessi temuto"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "valga"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "sembri",
+      "non sembri"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "immaginavo",
+      "avevo immaginato"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "aiuti"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "conosca",
+      "abbia mai conosciuto"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "abbia"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "spiega",
+      "spiegava",
+      "ha spiegato"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "prevedessero",
+      "avessero previsto"
+     ]
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Vergleicht: _Cerco una ragazza che parla cinese._ – _Cerco una ragazza che parli cinese._ Welche Person kennt der Sprecher schon?",
+   "Formuliere einen Wunsch für die Sommerferien mit _Magari …!_"
+  ]
+ }
+}

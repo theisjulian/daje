@@ -2,7 +2,7 @@
 ## Terzo anno · Unità 1 · Tradizioni. Eigene Übungen. Alle Zahlen in den Statistik-Übungen stammen aus erfundenen Klassenumfragen.
 
 @thema statistiche | 1 · Tradizioni | Per cominciare | Leggere e presentare statistiche | 1
-#lehrplan Jgst. 10 · Statistiken und Umfragen versprachlichen (Redemittel)
+#lehrplan Jgst. 10 · Text- und Medienkompetenzen: Diagramme und Statistiken versprachlichen (Redemittel)
 #regel
 Per **presentare una statistica** o un sondaggio usiamo queste espressioni:
 | **il 40 per cento** (40 %) di … | 40 persone su 100 |
@@ -142,7 +142,7 @@ Rispetto {al*|del} sondaggio di maggio, le risposte sono in calo.
 {L’*|Il} 11 per cento non festeggia il Carnevale.
 
 @thema congiuntivo-passato-ripasso | 1 · Tradizioni | Parte A | Il congiuntivo passato: ripasso | 2
-#lehrplan Jgst. 10 · congiuntivo passato (Wiederholung), Vorzeitigkeit nach Ausdrücken der Meinung, des Gefühls und des Zweifels
+#lehrplan Jgst. 9 · congiuntivo passato (Wiederholung); Jgst. 10 · Konjunktiv bei Meinungsäußerung und Zweifel
 #regel
 Il **congiuntivo passato** = congiuntivo presente di **avere** o **essere** + **participio passato**.
 | | avere + fatto | essere + andato |

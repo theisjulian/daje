@@ -313,7 +313,7 @@ La musica, la sceglie Luca. Le bibite, le compro io. È Giulia che prepara la to
 Zeilen: 5
 
 @thema gerundio-ripasso | 6 · Città e creatività | Parte A | Stare + gerundio: ripasso | 3
-#lehrplan Jgst. 9 · stare + Gerundium (Präsens und Imperfekt), Stellung der Pronomen
+#lehrplan Jgst. 8 · stare + Gerund (Wiederholung in Jgst. 9, auch im imperfetto; Stellung der Pronomen)
 #regel
 Con **stare + gerundio** diciamo che un’azione è **in corso** (= succede proprio in quel momento).
 | -are → **-ando** | -ere → **-endo** | -ire → **-endo** |
