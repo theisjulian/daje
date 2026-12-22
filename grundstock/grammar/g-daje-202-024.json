@@ -135,7 +135,7 @@
       "type": "gap_fill",
       "prompt": "Completa le frasi con gli articoli determinativi.",
       "promptHelp": "Ergänze die Sätze mit den bestimmten Artikeln.",
-      "text": "1. [[g1]] zaino è sotto il letto.\n2. [[g2]] armadi sono nuovi.\n3. [[g3]] specchi sono grandi.\n4. [[g4]] poltrone sono comode.\n5. [[g5]] letto è vicino alla finestra.\n6. [[g6]] cucina è luminosa.\n7. [[g7]] scaffale è alto.",
+      "text": "1. [[g1]] zaino è sotto la sedia.\n2. [[g2]] armadi sono nuovi.\n3. [[g3]] specchi sono grandi.\n4. [[g4]] poltrone sono comode.\n5. [[g5]] letto è vicino alla finestra.\n6. [[g6]] cucina è luminosa.\n7. [[g7]] scaffale è alto.",
       "gaps": [
         {
           "id": "g1",
