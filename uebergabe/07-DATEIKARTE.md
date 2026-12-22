@@ -81,3 +81,10 @@ Heutige Nachfolgedateien (Stand 22.12.2026; app.css wächst mit jeder Gestaltung
 | dist/assets/daje-icon.png | 57823 | Bild Schrift oder Audioasset |
 | dist/assets/daje-icon.svg | 1934 | Bild Schrift oder Audioasset |
 | dist/imports/KI-Kommandodatei.md | 17304 | Daten Stil Vorlage oder Dokumentation |
+
+Startanimation (22.12.2026, eigene Dateien neben app.css; Beschreibung und Übergabe an die native App in `uebergabe/START-ANIMATION.md`):
+
+| Datei | Bytes | Funktionen oder Daten |
+| --- | ---: | --- |
+| dist/intro.js | 11927 | Startanimation „Was heißt daje?“: decide (wann sie kommt, Schlüssel daje-intro-v1), findTarget, flyTo, leave, finish, start; läuft synchron gleich nach `<body>` |
+| dist/intro.css | 16650 | Gestaltung und Zeitleiste der Startanimation (Web, nativ nach dem Splash, weniger Bewegung, Druck) |
