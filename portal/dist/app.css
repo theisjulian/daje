@@ -12354,7 +12354,7 @@ html.is-beamer .rule-card .rule-table { width: 100%; }
 body:not(.is-scrolled) .topbar::before { opacity: 0; }
 body.is-scrolled .topbar::before {
   opacity: 1;
-  background: color-mix(in srgb, var(--canvas) 88%, transparent);
+  background: color-mix(in srgb, var(--canvas) 93%, transparent);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
   backdrop-filter: blur(20px) saturate(170%);
   -webkit-mask-image: none;
@@ -12419,3 +12419,18 @@ html.is-beamer .beamer-bar { opacity: 0.82; }
 /* 5. Beamer-Ansicht und Textgröße: beide setzen zoom auf #main; vorher gewann die Textgröße (höhere Spezifität),
       A−/A+ blieben dann ohne Wirkung. In der Beamer-Ansicht gilt nur die Beamer-Stufe. */
 html.is-beamer[data-textsize] #main { zoom: var(--beamer-zoom, 1.4); }
+
+/* 6. Zeilenumbruch: keine einzelnen Wörter/Zeichen in der letzten Zeile von Merkkasten-Titeln, Suchtreffern,
+      Kacheln und Rückmeldungen (Überschriften und Absätze regelt schon der Block „text-wrap“ weiter oben). */
+:is(.rule-card summary, .su-txt b, .vb-mode-btn b, .gr-trainer b, .back-link, .eyebrow, .lesson-head h1, .page-head h1) { text-wrap: balance; }
+:is(.su-txt small, .vb-fb, .page-head > p, .lesson-head p) { text-wrap: pretty; }
+:root[data-skin='glas'] body.is-scrolled .topbar::before { background: color-mix(in srgb, var(--canvas) 80%, transparent); }
+/* 7. Start ohne Springen: Rahmen erst zeigen, wenn shell.js ihn aufgebaut hat (spätestens nach 2,5 s, falls ein Skript fehlt). */
+html:not(.shell-ready) :is(.sidebar, .topbar, .foot) { visibility: hidden; animation: shell-late 0s 2.5s forwards; }
+@keyframes shell-late { to { visibility: visible; } }
+/* 8. Antippen: dieselbe kurze Rückmeldung auf allen Knöpfen (wie Kacheln und Tab-Leiste), ohne bei reduzierter Bewegung. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button, .chip, .pill, .ws-seg button, .top-btn, .speak-btn, .su-tips .chip):not(:disabled):active { transform: scale(0.97); }
+}
+.back-link { transition: opacity 0.15s ease; }
+.back-link:active { opacity: 0.55; }

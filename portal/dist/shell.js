@@ -449,3 +449,16 @@ document.addEventListener('keydown', e => {
   }, { passive: true });
   addEventListener('DOMContentLoaded', step);
 })();
+
+/* Design-Runde 4: Die Seitenleiste, Kopf- und Fußzeile aus index.html werden in setupShell umgebaut. Bis dahin
+   unsichtbar (app.css, „shell-ready“), damit sie beim Start nicht sichtbar springen (Layout-Verschiebung). */
+{
+  const baseSetup = setupShell;
+  setupShell = function () {
+    try {
+      return baseSetup.apply(this, arguments);
+    } finally {
+      document.documentElement.classList.add('shell-ready');
+    }
+  };
+}
