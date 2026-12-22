@@ -9432,3 +9432,313 @@ dialog[tabindex='-1']:focus { outline: none; }
   .dialog-head h2 { min-width: 0; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
   .dialog-head > .button { flex: none; }
 }
+
+/* ===== Gestaltung: Übungen (22.12.2026) ===== */
+/* Ruhiger, hochwertiger Übungsbereich: klare Aufgabenkarten, Lücken im Lesefluss, eindeutige
+   Rückmeldung (Farbe + Zeichen), Ergebnis als „Medaille“ in den Farben des App-Icons
+   (Violett → Magenta → Koralle, goldener Punkt). Struktur gilt für alle Farbwelten,
+   Farben und Tiefe nur für „daje“. */
+:root {
+  --ex-ok: var(--green);
+  --ex-bad: var(--red);
+  --ex-part: var(--amber, #b7791f);
+  --ex-r: 18px;
+}
+:root[data-skin='daje'] {
+  --ex-violet: #5b3de6;
+  --ex-magenta: #b8288f;
+  --ex-coral: #ff7a59;
+  --ex-gold: #f4b740;
+  --ex-grad: linear-gradient(135deg, var(--ex-violet) 0%, var(--ex-magenta) 62%, var(--ex-coral) 100%);
+  --ex-medal: linear-gradient(160deg, #6a45f0 0%, #8f2fc0 48%, #c02a86 100%);
+  --ex-card-shadow: 0 1px 1px rgba(48, 30, 110, 0.04), 0 10px 30px -18px rgba(48, 30, 110, 0.28);
+  --ex-btn: linear-gradient(135deg, #5b3de6 0%, #a72a9c 60%, #d9465a 100%);
+  --ex-r: 22px;
+}
+:root[data-skin='daje'][data-theme='dark'] {
+  --ex-violet: #8f7bff;
+  --ex-magenta: #e05bb4;
+  --ex-coral: #ff9a7a;
+  --ex-medal: linear-gradient(160deg, #6a45f0 0%, #8f2fc0 48%, #b5287f 100%);
+  --ex-card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- Kopf der Aufgaben, Fortschritt, Ansicht ---------- */
+/* Handy: Aufgabenspalte immer volle Breite (vorher schrumpfte sie bei eingeklapptem Merkkasten auf den Inhalt) */
+@media (max-width: 899px) { .lesson-page .listening-layout { align-items: stretch; } }
+.lesson-page .tasks-head { align-items: baseline; }
+.lesson-page .tasks-head span { font-variant-numeric: tabular-nums; }
+.lesson-page .qsteps { gap: 4px; margin: 2px 0 16px; }
+.lesson-page .qstep { height: 5px; transition: background-color 0.2s ease; }
+:root[data-skin='daje'] .lesson-page .qstep { background: var(--track); }
+:root[data-skin='daje'] .lesson-page .qstep.is-done { background: color-mix(in srgb, var(--blue) 55%, var(--track)); }
+:root[data-skin='daje'] .lesson-page .qstep.is-current { background: var(--ex-grad); }
+@media (max-width: 899px) {
+  .lesson-page .view-switch { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin: 4px 0 12px; }
+  .lesson-page .view-switch button { min-height: 40px; }
+}
+
+/* ---------- Aufgabenkarte ---------- */
+:root[data-skin='daje'] #listening-form .q {
+  border-radius: var(--ex-r);
+  border: 1px solid var(--hairline);
+  background: var(--glass-solid);
+  box-shadow: var(--ex-card-shadow);
+}
+#listening-form .q { padding: 22px 24px 24px; margin-bottom: 14px; }
+@media (max-width: 899px) { #listening-form .q { padding: 18px 16px 20px; margin-bottom: 12px; } }
+.lesson-page .q-head { gap: 12px; margin-bottom: 16px; }
+.lesson-page .q-num { width: 32px; height: 32px; border-radius: 11px; font-size: 15px; }
+.lesson-page .q-type { font-size: 11.5px; letter-spacing: 0.12em; margin-top: 1px; }
+.lesson-page .q-prompt { font-size: 18px; font-weight: 650; line-height: 1.4; margin-top: 3px; text-wrap: pretty; }
+@media (max-width: 899px) { .lesson-page .q-prompt { font-size: 17px; } }
+.lesson-page .q-help-row { margin: -6px 0 14px 44px; }
+.lesson-page .q-hint { font-size: 14px; color: var(--label-2); margin: 0 0 2px; }
+.lesson-page .q-options { gap: 10px; }
+:root[data-skin='daje'] .lesson-page .q-num { background: color-mix(in srgb, var(--blue) 11%, transparent); }
+
+/* ---------- Auswahl (eine / mehrere Antworten, richtig/falsch) ---------- */
+:root[data-skin='daje'] .lesson-page .opt {
+  border-radius: 16px;
+  border: 1.5px solid var(--hairline);
+  background: var(--glass-solid);
+  min-height: 56px;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+:root[data-skin='daje'] .lesson-page .opt:hover { border-color: color-mix(in srgb, var(--blue) 40%, var(--hairline)); background: color-mix(in srgb, var(--blue) 3%, var(--glass-solid)); }
+:root[data-skin='daje'] .lesson-page .opt:active { transform: scale(0.99); }
+:root[data-skin='daje'] .lesson-page .opt:has(input:checked) {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 7%, var(--glass-solid));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 12%, transparent);
+}
+:root[data-skin='daje'] .lesson-page .opt:has(input:checked) .opt-mark { border-color: transparent; background: var(--ex-grad); }
+:root[data-skin='daje'] .lesson-page .opt:has(input:checked) .opt-mark::after { background: #fff; width: 8px; height: 8px; }
+.lesson-page .opt-mark.box { border-radius: 7px; }
+:root[data-skin='daje'] .lesson-page .opt:has(input:checked) .opt-mark.box::after { content: '✓'; width: auto; height: auto; background: none; color: #fff; font-size: 14px; font-weight: 800; line-height: 1; }
+/* Rückmeldung: Farbe und Zeichen (✓ / ✕), nicht nur Farbe */
+.lesson-page .opt.is-correct .opt-mark,
+.lesson-page .opt.is-wrong .opt-mark { border-color: transparent !important; background: var(--ex-ok) !important; }
+.lesson-page .opt.is-wrong .opt-mark { background: var(--ex-bad) !important; }
+.lesson-page .opt.is-correct .opt-mark::after,
+.lesson-page .opt.is-wrong .opt-mark::after { content: '✓' !important; width: auto !important; height: auto !important; background: none !important; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; }
+.lesson-page .opt.is-wrong .opt-mark::after { content: '✕' !important; font-size: 11px; }
+:root[data-theme='dark'] .lesson-page :is(.opt.is-correct, .opt.is-wrong) .opt-mark::after { color: #111; }
+:root[data-skin='daje'] .lesson-page .opt.is-correct { box-shadow: none; border-color: color-mix(in srgb, var(--ex-ok) 70%, transparent); background: color-mix(in srgb, var(--ex-ok) 9%, var(--glass-solid)); }
+:root[data-skin='daje'] .lesson-page .opt.is-wrong { box-shadow: none; border-color: color-mix(in srgb, var(--ex-bad) 65%, transparent); background: color-mix(in srgb, var(--ex-bad) 7%, var(--glass-solid)); }
+
+/* ---------- Lückentext ---------- */
+.lesson-page .gap-text { font-size: 18px; line-height: 2.55; letter-spacing: 0.002em; }
+.lesson-page .q input.gap:not(.cell) {
+  min-height: 0;
+  height: 38px;
+  max-width: min(100%, 11.5em);
+  margin: 0 2px;
+  padding: 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  vertical-align: 1px;
+  line-height: 38px;
+}
+.lesson-page .q input.gap.gap-short { padding: 0 4px; }
+:root[data-skin='daje'] .lesson-page input.gap {
+  border: 0;
+  border-radius: 10px 10px 6px 6px;
+  background: color-mix(in srgb, var(--blue) 6%, var(--glass-solid));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--blue) 55%, transparent);
+  color: var(--label);
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+:root[data-skin='daje'] .lesson-page input.gap:hover { background: color-mix(in srgb, var(--blue) 10%, var(--glass-solid)); }
+:root[data-skin='daje'] .lesson-page input.gap:focus { outline: none; background: var(--glass-solid); box-shadow: inset 0 -2px 0 var(--blue), 0 0 0 3px color-mix(in srgb, var(--blue) 28%, transparent); }
+:root[data-skin='daje'] .lesson-page input.gap:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* Richtig/falsch in der Lücke: farbige Unterkante, zarte Fläche, Zeichen rechts */
+.lesson-page input.gap.is-correct,
+.lesson-page input.gap.is-wrong { padding-right: 26px !important; background-repeat: no-repeat; background-position: right 8px center; background-size: 13px; }
+.lesson-page input.gap.gap-short.is-correct,
+.lesson-page input.gap.gap-short.is-wrong { padding-right: 20px !important; background-position: right 5px center; background-size: 11px; }
+.lesson-page input.gap.is-correct { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%231f8a55' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.lesson-page input.gap.is-wrong { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23cc2f3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:root[data-theme='dark'] .lesson-page input.gap.is-correct { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%235fd38d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root[data-theme='dark'] .lesson-page input.gap.is-wrong { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23ff7b7b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:root[data-skin='daje'] .lesson-page input.gap.is-correct { background-color: color-mix(in srgb, var(--ex-ok) 11%, var(--glass-solid)); box-shadow: inset 0 -2px 0 var(--ex-ok); }
+:root[data-skin='daje'] .lesson-page input.gap.is-wrong { background-color: color-mix(in srgb, var(--ex-bad) 9%, var(--glass-solid)); box-shadow: inset 0 -2px 0 var(--ex-bad); }
+
+/* Wortkasten: ruhige Fläche, Wörter als kleine Kärtchen zum Antippen */
+:root[data-skin='daje'] .lesson-page .word-bank { border: 0; background: var(--fill); border-radius: 16px; padding: 12px; gap: 8px; margin-bottom: 14px; }
+:root[data-skin='daje'] .lesson-page .word-bank .wb-chip { background: var(--glass-solid); border: 1px solid var(--hairline); box-shadow: 0 1px 2px rgba(48, 30, 110, 0.08); font-weight: 500; }
+:root[data-skin='daje'] .lesson-page .word-bank .wb-chip:hover { border-color: color-mix(in srgb, var(--blue) 45%, var(--hairline)); }
+:root[data-skin='daje'] .lesson-page .word-bank .wb-chip.is-used { opacity: 0.38; box-shadow: none; background: transparent; }
+
+/* Auswahl-Lücke: kleine Segmente statt gestrichelter Rahmen */
+:root[data-skin='daje'] .lesson-page .gc { border: 0; background: var(--fill); padding: 3px; border-radius: 12px; gap: 3px; margin: 3px 2px; }
+:root[data-skin='daje'] .lesson-page .gc-o { background: transparent; border-radius: 9px; font-weight: 500; }
+:root[data-skin='daje'] .lesson-page .gc-o:hover { background: color-mix(in srgb, var(--blue) 9%, transparent); }
+:root[data-skin='daje'] .lesson-page .gc-o[aria-pressed='true'],
+:root[data-skin='daje'] .lesson-page .gc.is-set .gc-pick { background: var(--glass-solid); color: var(--blue); font-weight: 650; box-shadow: 0 1px 3px rgba(48, 30, 110, 0.14); }
+:root[data-skin='daje'] .lesson-page .gc.is-set { background: color-mix(in srgb, var(--blue) 10%, var(--fill)); }
+:root[data-skin='daje'] .lesson-page .gc.is-correct { background: color-mix(in srgb, var(--ex-ok) 16%, transparent); }
+:root[data-skin='daje'] .lesson-page .gc.is-correct .gc-pick { color: var(--ex-ok); background: var(--glass-solid); }
+:root[data-skin='daje'] .lesson-page .gc.is-wrong { background: color-mix(in srgb, var(--ex-bad) 13%, transparent); }
+:root[data-skin='daje'] .lesson-page .gc.is-wrong .gc-pick { color: var(--ex-bad); background: var(--glass-solid); }
+
+/* ---------- Zuordnen in Gruppen: ein Segment-Schalter je Wort ---------- */
+.lesson-page .cat-row { gap: 10px 14px; padding: 12px 12px 12px 16px; }
+.lesson-page .cat-text { font-size: 17px; }
+:root[data-skin='daje'] .lesson-page .cat-row { border-radius: 16px; border: 1px solid var(--hairline); background: var(--glass-solid); }
+:root[data-skin='daje'] .lesson-page .cat-opts { gap: 3px; padding: 3px; border-radius: 12px; background: var(--fill); }
+:root[data-skin='daje'] .lesson-page .cat-opt { flex: 1 1 auto; }
+:root[data-skin='daje'] .lesson-page .cat-opt span { width: 100%; justify-content: center; border: 0; background: transparent; border-radius: 9px; font-size: 15px; font-weight: 500; color: var(--label-2); transition: background-color 0.15s, color 0.15s; }
+:root[data-skin='daje'] .lesson-page .cat-opt:hover span { color: var(--label); }
+:root[data-skin='daje'] .lesson-page .cat-opt input:checked + span { background: var(--glass-solid); color: var(--blue); font-weight: 650; box-shadow: 0 1px 3px rgba(48, 30, 110, 0.16); }
+:root[data-skin='daje'][data-theme='dark'] .lesson-page .cat-opt input:checked + span { background: color-mix(in srgb, var(--blue) 22%, var(--glass-solid)); color: var(--label); }
+:root[data-skin='daje'] .lesson-page .cat-row.is-correct { border-color: color-mix(in srgb, var(--ex-ok) 60%, transparent); background: color-mix(in srgb, var(--ex-ok) 8%, var(--glass-solid)); }
+:root[data-skin='daje'] .lesson-page .cat-row.is-wrong { border-color: color-mix(in srgb, var(--ex-bad) 55%, transparent); background: color-mix(in srgb, var(--ex-bad) 6%, var(--glass-solid)); }
+@media (max-width: 560px) {
+  .lesson-page .cat-opts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+  .lesson-page .cat-opt span { width: 100%; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; min-height: 44px; padding: 6px 8px; box-sizing: border-box; }
+}
+
+/* ---------- Zuordnen, Ordnen, Sätze, Tabelle, offene Antwort ---------- */
+:root[data-skin='daje'] .lesson-page .mt-pool { border-radius: 16px; padding: 12px; }
+:root[data-skin='daje'] .lesson-page .mt-row { border-radius: 16px; border: 1px solid var(--hairline); background: var(--glass-solid); }
+:root[data-skin='daje'] .lesson-page .mt-slot { border: 1.5px dashed color-mix(in srgb, var(--blue) 28%, var(--hairline)); background: color-mix(in srgb, var(--blue) 3%, transparent); }
+:root[data-skin='daje'] .lesson-page .ix-chip { border-radius: 12px; border: 1px solid var(--hairline); box-shadow: 0 1px 2px rgba(48, 30, 110, 0.08); }
+:root[data-skin='daje'] .lesson-page .ord-item { border-radius: 16px; border: 1px solid var(--hairline); }
+:root[data-skin='daje'] .lesson-page .sb-line { border-radius: 16px; border-width: 1.5px; }
+:root[data-skin='daje'] .lesson-page .fill-table { border: 1px solid var(--hairline); border-radius: 16px; background: var(--glass-solid); }
+:root[data-skin='daje'] .lesson-page .fill-table th { background: var(--fill); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--label-2); }
+.lesson-page .fill-table .gap.cell { height: 42px; font-size: 17px; }
+:root[data-skin='daje'] .lesson-page .fill-table .gap.cell { border: 0; border-radius: 10px; background: var(--fill); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--blue) 40%, transparent); }
+:root[data-skin='daje'] .lesson-page :is(.sc-input, .answer-field input, .answer-field textarea) { border-radius: 14px; border: 1.5px solid var(--hairline); background: var(--glass-solid); }
+:root[data-skin='daje'] .lesson-page :is(.sc-input, .answer-field input, .answer-field textarea):focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 22%, transparent); }
+:root[data-skin='daje'] .lesson-page .chip-opt span { border-width: 1px; }
+:root[data-skin='daje'] .lesson-page .chip-opt:has(input:checked) span { border-color: var(--blue); color: var(--blue); background: color-mix(in srgb, var(--blue) 8%, var(--glass-solid)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 12%, transparent); }
+
+/* ---------- Rückmeldung unter der Aufgabe ---------- */
+.lesson-page .listen-feedback {
+  position: relative;
+  margin-top: 16px;
+  padding: 14px 16px 14px 50px;
+  border-left: 0;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.lesson-page .listen-feedback > b:first-child { font-size: 15.5px; }
+.lesson-page .listen-feedback::before {
+  content: '✕';
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--ex-bad);
+}
+.lesson-page .listen-feedback.correct::before { content: '✓'; font-size: 14px; background: var(--ex-ok); }
+.lesson-page .listen-feedback.partial::before { content: '½'; font-size: 13px; background: var(--ex-part); }
+.lesson-page .listen-feedback.open::before { content: 'i'; font-family: Georgia, serif; font-style: italic; font-size: 14px; background: var(--blue); }
+:root[data-theme='dark'] .lesson-page .listen-feedback::before { color: #111; }
+:root[data-skin='daje'] .lesson-page .listen-feedback { background: color-mix(in srgb, var(--ex-bad) 7%, var(--glass-solid)); border: 1px solid color-mix(in srgb, var(--ex-bad) 22%, transparent); }
+:root[data-skin='daje'] .lesson-page .listen-feedback.correct { background: color-mix(in srgb, var(--ex-ok) 8%, var(--glass-solid)); border-color: color-mix(in srgb, var(--ex-ok) 26%, transparent); }
+:root[data-skin='daje'] .lesson-page .listen-feedback.partial { background: color-mix(in srgb, var(--ex-part) 9%, var(--glass-solid)); border-color: color-mix(in srgb, var(--ex-part) 30%, transparent); }
+:root[data-skin='daje'] .lesson-page .listen-feedback.open { background: color-mix(in srgb, var(--blue) 6%, var(--glass-solid)); border-color: color-mix(in srgb, var(--blue) 22%, transparent); }
+.lesson-page .listen-feedback .fb-score { justify-self: start; vertical-align: 1px; margin: 0; }
+.lesson-page .listen-feedback .sol-list { font-weight: 600; }
+
+/* ---------- Ergebnis ---------- */
+.lesson-page .result-banner { margin: 2px 0 16px; }
+:root[data-skin='daje'] .lesson-page .result-banner {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 24px 26px;
+  border-radius: var(--ex-r);
+  border: 1px solid var(--hairline);
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--ex-violet) 13%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--ex-coral) 12%, transparent), transparent 60%),
+    var(--glass-solid);
+  box-shadow: var(--ex-card-shadow);
+}
+:root[data-skin='daje'] .lesson-page .result-score {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  color: #fff;
+  background: var(--ex-medal);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ex-coral) 18%, transparent), 0 14px 28px -12px color-mix(in srgb, var(--ex-magenta) 70%, transparent);
+}
+:root[data-skin='daje'] .lesson-page .result-score::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--ex-gold);
+  box-shadow: 0 0 0 3px var(--glass-solid);
+}
+:root[data-skin='daje'] .lesson-page .result-score b { font-size: 40px; line-height: 1; letter-spacing: -0.03em; }
+:root[data-skin='daje'] .lesson-page .result-score span { color: rgba(255, 255, 255, 0.92); font-size: 12.5px; font-weight: 600; margin-top: 3px; }
+:root[data-skin='daje'] .lesson-page .result-banner h2 { font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 6px; text-wrap: balance; }
+:root[data-skin='daje'] .lesson-page .result-banner p { font-size: 15px; line-height: 1.5; }
+:root[data-skin='daje'] .lesson-page .result-banner .retry-row .button { background: var(--ex-btn); color: #fff; border: 0; min-height: 46px; padding: 0 20px; font-weight: 650; box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--ex-magenta) 80%, transparent); }
+@media (max-width: 560px) {
+  :root[data-skin='daje'] .lesson-page .result-banner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 14px; padding: 22px 18px; }
+  :root[data-skin='daje'] .lesson-page .result-banner .retry-row .button { width: 100%; }
+}
+
+/* ---------- Korrigieren-Leiste und Fokus-Navigation ---------- */
+:root[data-skin='daje'] .lesson-page .checkbar {
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--glass-solid) 86%, transparent);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  box-shadow: 0 1px 1px rgba(48, 30, 110, 0.04), 0 16px 36px -16px rgba(48, 30, 110, 0.35);
+}
+.lesson-page .focus-nav { margin: 6px 0 16px; }
+.lesson-page .focus-count { font-variant-numeric: tabular-nums; font-size: 15px; }
+:root[data-skin='daje'] .lesson-page .focus-nav [data-focus='prev'] { background: transparent; box-shadow: none; }
+:root[data-skin='daje'] .lesson-page .focus-nav [data-focus='prev']:disabled { opacity: 0.35; }
+
+/* ---------- Grammatikthema: Merkkasten und Übungsliste ---------- */
+:root[data-skin='daje'] .rule-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-solid);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--ex-card-shadow);
+  padding: 20px 22px 18px;
+}
+:root[data-skin='daje'] .rule-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--ex-grad); }
+.rule-card .rule-body { font-size: 16.5px; line-height: 1.6; }
+.rule-card .rule-table td:first-child { font-weight: 650; white-space: nowrap; }
+.rule-card .rule-table th, .rule-card .rule-table td { padding: 8px 14px 8px 0; }
+.gr-page .gr-lvl { margin-top: 28px; }
+.gr-page .gr-list { gap: 8px; }
+:root[data-skin='daje'] .gr-page .gr-ex { border-radius: 18px; padding: 14px 14px 14px 18px; box-shadow: 0 1px 2px rgba(48, 30, 110, 0.04); transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s; }
+:root[data-skin='daje'] .gr-page .gr-ex:hover { border-color: color-mix(in srgb, var(--blue) 30%, var(--hairline)); box-shadow: var(--ex-card-shadow); }
+.gr-page .gr-ex-text b { font-size: 16.5px; line-height: 1.3; }
+.gr-page .gr-ex-text small { font-size: 13.5px; margin-top: 2px; }
+:root[data-skin='daje'] .gr-page .gr-ex .button.primary { background: color-mix(in srgb, var(--blue) 11%, transparent); color: var(--blue); box-shadow: none; }
+:root[data-skin='daje'] .gr-page .gr-ex .button.primary:hover { background: var(--ex-btn); color: #fff; }
+:root[data-skin='daje'] .gr-page .gr-ex .button { min-height: 42px; padding: 0 18px; font-weight: 650; }
+:root[data-skin='daje'] .gr-page .gr-ex.is-done { border-color: color-mix(in srgb, var(--ex-ok) 35%, var(--hairline)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-page :is(.opt, input.gap, .cat-opt span, .qstep), .gr-page .gr-ex { transition: none !important; }
+}
