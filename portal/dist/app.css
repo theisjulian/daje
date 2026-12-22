@@ -9492,7 +9492,7 @@ dialog[tabindex='-1']:focus { outline: none; }
 .lesson-page .q-type { font-size: 11.5px; letter-spacing: 0.12em; margin-top: 1px; }
 .lesson-page .q-prompt { font-size: 18px; font-weight: 650; line-height: 1.4; margin-top: 3px; text-wrap: pretty; }
 @media (max-width: 899px) { .lesson-page .q-prompt { font-size: 17px; } }
-.lesson-page .q-help-row { margin: -6px 0 14px 44px; }
+.lesson-page .q > .q-help-row { margin: -6px 0 14px 44px; }
 .lesson-page .q-hint { font-size: 14px; color: var(--label-2); margin: 0 0 2px; }
 .lesson-page .q-options { gap: 10px; }
 :root[data-skin='daje'] .lesson-page .q-num { background: color-mix(in srgb, var(--blue) 11%, transparent); }
@@ -9742,3 +9742,58 @@ dialog[tabindex='-1']:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .lesson-page :is(.opt, input.gap, .cat-opt span, .qstep), .gr-page .gr-ex { transition: none !important; }
 }
+/* Runde 2: Feinschliff */
+:root[data-skin='daje'] .lesson-page .result-banner { text-align: left; justify-items: start; }
+@media (max-width: 560px) { :root[data-skin='daje'] .lesson-page .result-banner { text-align: center; justify-items: center; } }
+.lesson-page .listen-feedback p { font-size: 15px; line-height: 1.5; }
+.lesson-page .listen-feedback small { font-size: 13.5px; color: var(--label-2); }
+:root[data-skin='daje'] .lesson-page .listen-feedback.correct > b:first-child { color: color-mix(in srgb, var(--ex-ok) 80%, var(--label)); }
+:root[data-skin='daje'] .lesson-page .listen-feedback.wrong > b:first-child { color: color-mix(in srgb, var(--ex-bad) 80%, var(--label)); }
+/* Fokus-Modus: die aktuelle Aufgabe trägt die Icon-Farben */
+:root[data-skin='daje'] #listening-form.focus .q.is-current:not(.is-kept) .q-num { background: var(--ex-grad); color: #fff; box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--ex-magenta) 80%, transparent); }
+/* Ordnen am Handy: Pfeile übereinander, damit der Satz Platz hat */
+@media (max-width: 560px) {
+  .lesson-page .ord-item { grid-template-columns: 30px 20px minmax(0, 1fr) auto; gap: 2px; padding: 4px 4px 4px 0; }
+  .lesson-page .ord-btns { flex-direction: column; }
+  .lesson-page .ord-text { font-size: 16.5px; line-height: 1.35; padding: 10px 6px; }
+}
+:root[data-skin='daje'] .lesson-page .ord-btns button { border-radius: 10px; }
+/* Grammatikthema: volle Breite; am großen Bildschirm zwei Spalten kurzer Karten */
+.gr-page .rule-card.is-page { max-width: none; }
+@media (min-width: 1100px) { .gr-page .gr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gr-page .gr-lvl h2 { margin-bottom: 12px; }
+/* Auswahl-Lücke nach dem Setzen: das gewählte Wort selbst trägt die Farbe, kein Rahmen im Rahmen */
+:root[data-skin='daje'] .lesson-page .gc:is(.is-set, .is-correct, .is-wrong) { background: transparent; padding: 0; }
+:root[data-skin='daje'] .lesson-page .gc.is-set .gc-pick { background: color-mix(in srgb, var(--blue) 11%, transparent); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--blue) 55%, transparent); border-radius: 10px 10px 6px 6px; }
+:root[data-skin='daje'] .lesson-page .gc.is-correct .gc-pick { background: color-mix(in srgb, var(--ex-ok) 13%, transparent); color: color-mix(in srgb, var(--ex-ok) 85%, var(--label)); box-shadow: inset 0 -2px 0 var(--ex-ok); }
+:root[data-skin='daje'] .lesson-page .gc.is-wrong .gc-pick { background: color-mix(in srgb, var(--ex-bad) 11%, transparent); color: color-mix(in srgb, var(--ex-bad) 85%, var(--label)); box-shadow: inset 0 -2px 0 var(--ex-bad); }
+/* Richtig gewählt: Grün hat Vorrang vor der Auswahlfarbe */
+:root[data-skin='daje'] .lesson-page .opt.is-correct:has(input:checked) { border-color: color-mix(in srgb, var(--ex-ok) 70%, transparent); background: color-mix(in srgb, var(--ex-ok) 9%, var(--glass-solid)); box-shadow: none; }
+:root[data-skin='daje'] .lesson-page .opt.is-wrong:has(input:checked) { border-color: color-mix(in srgb, var(--ex-bad) 65%, transparent); background: color-mix(in srgb, var(--ex-bad) 7%, var(--glass-solid)); box-shadow: none; }
+/* Zeilen mit Rückmeldung (Gruppen, Zuordnen, Sätze, Reihenfolge): kleines ✓ / ✕ oben rechts */
+.lesson-page :is(.cat-row, .mt-row, .sc-row, .ord-item):is(.is-correct, .is-wrong) { position: relative; }
+.lesson-page :is(.cat-row, .mt-row, .sc-row, .ord-item):is(.is-correct, .is-wrong)::after {
+  content: '✓';
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--ex-ok);
+  box-shadow: 0 0 0 2px var(--glass-solid);
+  pointer-events: none;
+}
+.lesson-page :is(.cat-row, .mt-row, .sc-row, .ord-item).is-wrong::after { content: '✕'; font-size: 10px; background: var(--ex-bad); }
+:root[data-theme='dark'] .lesson-page :is(.cat-row, .mt-row, .sc-row, .ord-item):is(.is-correct, .is-wrong)::after { color: #111; }
+/* Notiz und Weiterdenken im selben ruhigen Kartenstil */
+:root[data-skin='daje'] .lesson-page :is(.note-card, .learn-note) { border-radius: var(--ex-r); border: 1px solid var(--hairline); background: var(--glass-solid); box-shadow: var(--ex-card-shadow); }
+:root[data-skin='daje'] .lesson-page .note-card textarea { border-radius: 14px; border: 1.5px solid var(--hairline); background: var(--fill); font-size: 16px; }
+:root[data-skin='daje'] .lesson-page .note-card textarea:focus { outline: none; border-color: var(--blue); background: var(--glass-solid); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 22%, transparent); }
+.lesson-page .opt.is-correct:has(input:checked) { border-color: var(--ex-ok); }
+.lesson-page .opt.is-wrong:has(input:checked) { border-color: var(--ex-bad); }
