@@ -10079,106 +10079,6 @@ dialog[tabindex='-1']:focus { outline: none; }
   color: var(--label-2);
 }
 .next-card .eyebrow::before {
-/* ===== Gestaltung: Trainer (22.12.2026) ===== */
-/* Wortschatz, Lernkarten, Schreiben, Zuordnen, Rundenergebnis, Merkliste, Verben, Zahlen, Neu würfeln,
-   Fortschritt, CILS. Farbklang nach dem App-Icon: Violett → Magenta → Koralle, Goldpunkt als Akzent.
-   Alles hier überschreibt frühere Regeln; Lernlogik und Inhalte bleiben unberührt. */
-:root {
-  --tr-sun: linear-gradient(100deg, var(--blue), color-mix(in srgb, var(--blue) 55%, var(--accent2, var(--blue))));
-  --tr-sun-soft: linear-gradient(135deg, color-mix(in srgb, #7b4dff 10%, transparent), color-mix(in srgb, #ec5f62 8%, transparent));
-  --tr-gold: #f2a33a;
-  --tr-ok: var(--green);
-  --tr-card: var(--glass-solid);
-  --tr-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-:root[data-skin='daje'] { --tr-sun: linear-gradient(100deg, #5b34d6 0%, #a8329c 55%, #ec5f62 100%); }
-:root[data-theme='dark'] { --tr-gold: #ffc163; }
-:root[data-skin='daje'][data-theme='dark'] { --tr-sun: linear-gradient(100deg, #a99bff 0%, #f07ac4 55%, #ff9a7e 100%); }
-
-/* ---- Lernkarte als Hauptobjekt: Kartenstapel, ruhiger Glanz, Umdrehen ---- */
-.session {
-  gap: 22px;
-}
-.session-top {
-  margin: 6px 0 22px;
-  gap: 12px;
-}
-.session-top .progress-track {
-  height: 6px;
-  border-radius: 99px;
-  background: var(--track);
-  overflow: hidden;
-}
-.session-top .progress-fill,
-.session-header + .progress-track .progress-fill {
-  background: var(--tr-sun);
-  border-radius: 99px;
-  transition: width 0.5s var(--tr-ease);
-}
-.session-count {
-  min-width: 0;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: var(--fill);
-  color: var(--label);
-  font-size: 14px;
-  letter-spacing: 0.02em;
-}
-.close-btn {
-  width: 44px;
-  height: 44px;
-  transition: background 0.2s, transform 0.2s var(--tr-ease);
-}
-.close-btn:hover { background: var(--fill-2); }
-.close-btn:active { transform: scale(0.94); }
-
-:root[data-skin='daje'] body.in-session .session .flashcard,
-:root[data-skin='daje'] .session .flashcard {
-  position: relative;
-  border-radius: 30px !important;
-  border: 1px solid var(--hairline) !important;
-  background-color: var(--tr-card);
-  background-image:
-    radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, #ec5f62 7%, transparent), transparent 60%),
-    radial-gradient(90% 60% at 0% 100%, color-mix(in srgb, #6d4dff 7%, transparent), transparent 65%) !important;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 2px 4px rgba(48, 30, 110, 0.05),
-    0 30px 60px -30px rgba(60, 30, 130, 0.38),
-    0 12px 0 -6px color-mix(in srgb, var(--tr-card) 92%, #8a6cff),
-    0 12px 0 -5px var(--hairline),
-    0 24px 0 -12px color-mix(in srgb, var(--tr-card) 80%, #8a6cff),
-    0 24px 0 -11px var(--hairline) !important;
-  margin-bottom: 18px;
-}
-:root[data-skin='daje'][data-theme='dark'] body.in-session .session .flashcard,
-:root[data-skin='daje'][data-theme='dark'] .session .flashcard {
-  background-color: #1f1b2e;
-  background-image:
-    radial-gradient(120% 70% at 100% 0%, rgba(255, 122, 120, 0.1), transparent 60%),
-    radial-gradient(90% 60% at 0% 100%, rgba(140, 110, 255, 0.14), transparent 65%) !important;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.07) inset,
-    0 30px 60px -28px rgba(0, 0, 0, 0.9),
-    0 12px 0 -6px #241f36,
-    0 12px 0 -5px rgba(235, 225, 255, 0.08),
-    0 24px 0 -12px #1b1729,
-    0 24px 0 -11px rgba(235, 225, 255, 0.06) !important;
-}
-.session .flashcard.photo-card { margin-bottom: 0; }
-.session .flashcard .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: var(--fill);
-  color: var(--label-2);
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
-}
-:root[data-skin='daje'] .session .flashcard .eyebrow { color: var(--accent2); background: color-mix(in srgb, var(--accent2) 9%, transparent); }
-.session .flashcard .eyebrow::before {
   content: '';
   width: 6px;
   height: 6px;
@@ -11015,6 +10915,111 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
 :root[data-theme='dark'] .auth-tabs { background: rgba(255, 255, 255, 0.06); }
 :root[data-theme='dark'] .auth-tabs button { color: var(--label-2); }
 :root[data-theme='dark'] .auth-tabs button[aria-selected='true'] { background: rgba(255, 255, 255, 0.14); color: var(--label); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+
+/* ===== Gestaltung: Trainer (22.12.2026) ===== */
+/* Wortschatz, Lernkarten, Schreiben, Zuordnen, Rundenergebnis, Merkliste, Verben, Zahlen, Neu würfeln,
+   Fortschritt, CILS. Farbklang nach dem App-Icon: Violett → Magenta → Koralle, Goldpunkt als Akzent.
+   Alles hier überschreibt frühere Regeln; Lernlogik und Inhalte bleiben unberührt. */
+:root {
+  --tr-sun: linear-gradient(100deg, var(--blue), color-mix(in srgb, var(--blue) 55%, var(--accent2, var(--blue))));
+  --tr-sun-soft: linear-gradient(135deg, color-mix(in srgb, #7b4dff 10%, transparent), color-mix(in srgb, #ec5f62 8%, transparent));
+  --tr-gold: #f2a33a;
+  --tr-ok: var(--green);
+  --tr-card: var(--glass-solid);
+  --tr-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-skin='daje'] { --tr-sun: linear-gradient(100deg, #5b34d6 0%, #a8329c 55%, #ec5f62 100%); }
+:root[data-theme='dark'] { --tr-gold: #ffc163; }
+:root[data-skin='daje'][data-theme='dark'] { --tr-sun: linear-gradient(100deg, #a99bff 0%, #f07ac4 55%, #ff9a7e 100%); }
+
+/* ---- Lernkarte als Hauptobjekt: Kartenstapel, ruhiger Glanz, Umdrehen ---- */
+.session {
+  gap: 22px;
+}
+.session-top {
+  margin: 6px 0 22px;
+  gap: 12px;
+}
+.session-top .progress-track {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--track);
+  overflow: hidden;
+}
+.session-top .progress-fill,
+.session-header + .progress-track .progress-fill {
+  background: var(--tr-sun);
+  border-radius: 99px;
+  transition: width 0.5s var(--tr-ease);
+}
+.session-count {
+  min-width: 0;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--fill);
+  color: var(--label);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.close-btn {
+  width: 44px;
+  height: 44px;
+  transition: background 0.2s, transform 0.2s var(--tr-ease);
+}
+.close-btn:hover { background: var(--fill-2); }
+.close-btn:active { transform: scale(0.94); }
+
+:root[data-skin='daje'] body.in-session .session .flashcard,
+:root[data-skin='daje'] .session .flashcard {
+  position: relative;
+  border-radius: 30px !important;
+  border: 1px solid var(--hairline) !important;
+  background-color: var(--tr-card);
+  background-image:
+    radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, #ec5f62 7%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 0% 100%, color-mix(in srgb, #6d4dff 7%, transparent), transparent 65%) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 2px 4px rgba(48, 30, 110, 0.05),
+    0 30px 60px -30px rgba(60, 30, 130, 0.38),
+    0 12px 0 -6px color-mix(in srgb, var(--tr-card) 92%, #8a6cff),
+    0 12px 0 -5px var(--hairline),
+    0 24px 0 -12px color-mix(in srgb, var(--tr-card) 80%, #8a6cff),
+    0 24px 0 -11px var(--hairline) !important;
+  margin-bottom: 18px;
+}
+:root[data-skin='daje'][data-theme='dark'] body.in-session .session .flashcard,
+:root[data-skin='daje'][data-theme='dark'] .session .flashcard {
+  background-color: #1f1b2e;
+  background-image:
+    radial-gradient(120% 70% at 100% 0%, rgba(255, 122, 120, 0.1), transparent 60%),
+    radial-gradient(90% 60% at 0% 100%, rgba(140, 110, 255, 0.14), transparent 65%) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 30px 60px -28px rgba(0, 0, 0, 0.9),
+    0 12px 0 -6px #241f36,
+    0 12px 0 -5px rgba(235, 225, 255, 0.08),
+    0 24px 0 -12px #1b1729,
+    0 24px 0 -11px rgba(235, 225, 255, 0.06) !important;
+}
+.session .flashcard.photo-card { margin-bottom: 0; }
+.session .flashcard .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--fill);
+  color: var(--label-2);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+}
+:root[data-skin='daje'] .session .flashcard .eyebrow { color: var(--accent2); background: color-mix(in srgb, var(--accent2) 9%, transparent); }
+.session .flashcard .eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: var(--tr-gold);
 }
 .session .word-display {
