@@ -331,6 +331,8 @@ async function klSessionsPage() {
 const KL_VIEW_KEY = 'daje-klasse-ansicht-v1';
 const klView = () => ({ mode: 'kacheln', sort: 'name', ...read(KL_VIEW_KEY, {}) });
 let klDashData = null;
+// Symbol vor dem Text einer Schaltfläche (Linien-Symbole aus shell.js)
+const klIco = name => icon(name).replace('class="ico"', 'class="ico ico-inl"');
 async function klDashPage() {
   clearTimeout(klTimer);
   const code = klTeach;
@@ -409,22 +411,22 @@ async function klDashPage() {
   };
   $('main').innerHTML = `<div class="page kl-page kl-live${hide ? ' is-anon' : ''}">
     <button class="quiet back-link" data-nav="klassen">Alle Sitzungen</button>
-    <header class="kl-head"><div><div class="eyebrow">Klassensitzung · Code ${esc(l.code)}${off ? ' · beendet' : l.locked ? ' · angehalten' : ' · läuft'}</div><h1>${esc(l.title || 'Sitzung')}</h1><button class="quiet" data-kl-ctl="rename">✎ Umbenennen</button>
+    <header class="kl-head"><div><div class="eyebrow">Klassensitzung · Code ${esc(l.code)}${off ? ' · beendet' : l.locked ? ' · angehalten' : ' · läuft'}</div><h1>${esc(l.title || 'Sitzung')}</h1><button class="quiet" data-kl-ctl="rename">${klIco('stift')}Umbenennen</button>
       <p class="kl-summary"><b>${active.length}</b> ${active.length === 1 ? 'Person' : 'Personen'} · <b>${people.filter(online).length}</b> gerade aktiv · <b>${pcAll} %</b> erledigt${hands.length ? ` · <b class="kl-hands-n">✋ ${hands.length}</b>` : ''}</p></div>
       <div class="kl-bar-wrap"><div class="tlive-bar"><i style="width:${pcAll}%"></i></div></div></header>
     ${
       off
         ? '<p class="muted">Die Sitzung ist beendet. Die Ergebnisse bleiben sichtbar.</p>'
         : `<section class="kl-controls glass">
-      <button class="pill${l.locked ? ' is-strong' : ''}" data-kl-ctl="lock" aria-pressed="${l.locked}">${l.locked ? '▶ Weiterarbeiten lassen' : '⏸ Alle anhalten'}</button>
-      <button class="pill" data-kl-ctl="message">💬 ${l.message ? 'Nachricht ändern' : 'Nachricht an alle'}</button>${l.message ? '<button class="pill" data-kl-ctl="message-clear">Nachricht weg</button>' : ''}
-      <span class="kl-ctl-group">⏱ ${[3, 5, 10, 15].map(m => `<button class="pill" data-kl-ctl="timer" data-min="${m}">${m}′</button>`).join('')}${timerLeft > 0 ? `<button class="pill is-strong" data-kl-ctl="timer-stop">${Math.floor(timerLeft / 60)}:${String(timerLeft % 60).padStart(2, '0')} · stopp</button>` : ''}</span>
-      <button class="pill" data-kl-ctl="add">＋ Übung nachschieben</button>
+      <button class="pill${l.locked ? ' is-strong' : ''}" data-kl-ctl="lock" aria-pressed="${l.locked}">${l.locked ? klIco('play') + 'Weiterarbeiten lassen' : klIco('pause') + 'Alle anhalten'}</button>
+      <button class="pill" data-kl-ctl="message">${klIco('nachricht')}${l.message ? 'Nachricht ändern' : 'Nachricht an alle'}</button>${l.message ? '<button class="pill" data-kl-ctl="message-clear">Nachricht weg</button>' : ''}
+      <span class="kl-ctl-group">${klIco('timer')}${[3, 5, 10, 15].map(m => `<button class="pill" data-kl-ctl="timer" data-min="${m}">${m}′</button>`).join('')}${timerLeft > 0 ? `<button class="pill is-strong" data-kl-ctl="timer-stop">${Math.floor(timerLeft / 60)}:${String(timerLeft % 60).padStart(2, '0')} · stopp</button>` : ''}</span>
+      <button class="pill" data-kl-ctl="add">${klIco('plus')}Übung nachschieben</button>
       <button class="pill${hide ? ' is-strong' : ''}" data-kl-ctl="names" aria-pressed="${hide}">${hide ? 'Namen zeigen' : 'Namen ausblenden'}</button>
       <button class="pill" data-kl-beamer="${esc(l.code)}">QR groß</button>
     </section>`
     }
-    ${l.message && !off ? `<p class="kl-note">💬 Gerade angezeigt: „${esc(l.message)}“</p>` : ''}
+    ${l.message && !off ? `<p class="kl-note">${klIco('nachricht')}Gerade angezeigt: „${esc(l.message)}“</p>` : ''}
     ${hands.length ? `<section class="kl-hands"><h2>✋ Meldungen</h2><ul>${hands.map(p => `<li><b>${esc(hide ? 'Person' : p.name)}</b><small>seit ${ago(p.hand_at)}</small><button class="pill" data-kl-p="hand" data-id="${p.id}">erledigt</button></li>`).join('')}</ul></section>` : ''}
     ${off ? '' : `<details class="kl-joinbox glass" ${people.length ? '' : 'open'}><summary>So treten Lernende bei</summary><div class="kl-joinbox-in"><div class="kl-joinqr">${qrSVG(klLink(l.code), 'QR-Code zur Klassensitzung')}</div><div><p>QR-Code mit dem iPad scannen oder Adresse eingeben:</p><p class="kl-url"><b>${esc(klLink(l.code).replace(/^https?:\/\//, ''))}</b></p><div class="kl-row-act"><button class="button primary" data-kl-beamer="${esc(l.code)}">Groß zeigen (Beamer)</button><button class="button secondary" data-qr-copy="${esc(klLink(l.code))}">Link kopieren</button></div></div></div></details>`}
     ${
@@ -852,7 +854,7 @@ function klLiveBar() {
     document.body.append(bar);
   }
   const left = klLive.timer ? Math.max(0, Math.round((new Date(klLive.timer).getTime() - Date.now()) / 1000)) : null;
-  bar.innerHTML = `${klLive.message ? `<span class="kl-msg">💬 ${esc(klLive.message)}</span>` : ''}${left !== null ? `<span class="kl-timer${left <= 60 ? ' is-low' : ''}">⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}</span>` : ''}<button class="kl-hand${klLive.hand ? ' is-up' : ''}" data-kl-hand aria-pressed="${klLive.hand}">✋ ${klLive.hand ? 'Gemeldet' : 'Melden'}</button>`;
+  bar.innerHTML = `${klLive.message ? `<span class="kl-msg">${klIco('nachricht')}${esc(klLive.message)}</span>` : ''}${left !== null ? `<span class="kl-timer${left <= 60 ? ' is-low' : ''}">${klIco('timer')}${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}</span>` : ''}<button class="kl-hand${klLive.hand ? ' is-up' : ''}" data-kl-hand aria-pressed="${klLive.hand}">✋ ${klLive.hand ? 'Gemeldet' : 'Melden'}</button>`;
 }
 setInterval(() => klLive.timer && klLiveBar(), 1000);
 async function klCheckOpen() {
