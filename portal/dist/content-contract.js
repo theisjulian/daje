@@ -557,6 +557,15 @@
       .replace(/[.!?]+$/g, '')
       .trim()
       .replace(/\s+/g, ' ');
+  /* Akzent am Wortende als Apostroph getippt (e' für è, perche' für perché, E' für È): übliche Ersatzschreibung
+     ohne Akzenttaste, zählt als richtig. Umgekehrt nicht: „pò“ bleibt falsch für „po'“. */
+  const APOS = { à: 'a', è: 'e', é: 'e', ì: 'i', í: 'i', ò: 'o', ó: 'o', ù: 'u', ú: 'u' };
+  const accentApos = x => x.replace(/[àèéìíòóùú](?!\p{L})/gu, c => APOS[c] + "'");
+  // Lösung a und Eingabe v gleich (nach normAnswer, Apostroph-Ersatz für Akzente erlaubt)
+  const sameText = (a, v) => {
+    const A = normAnswer(a), V = normAnswer(v);
+    return A === V || (V.includes("'") && accentApos(A) === V);
+  };
   /* Satzergänzung: Der Schlüssel muss als ganze Wörter in der Antwort stehen („si va“ steckt nicht in „si vanno“,
      „parli“ nicht in „parliamo“). Satzzeichen zählen nicht. */
   // Außerdem: nicht verneint („non mi piace“ ≠ „mi piace“) und keine andere Uhrzeit („alle nove e mezza“ ≠ „alle nove“).
@@ -564,6 +573,10 @@
   const looseText = x => normAnswer(x).replace(/[.,!?;:…«»"]+/g, ' ').replace(/\s+/g, ' ').trim();
   // start: der vorgegebene Satzanfang; endet er mit „non …“, ist die Verneinung schon gegeben.
   function containsKey(given, key, start) {
+    if (/[àèéìíòóùú]/.test(normAnswer(key)) && /'/.test(String(given)) && keyAt(given, accentApos(normAnswer(key)), start)) return true;
+    return keyAt(given, key, start);
+  }
+  function keyAt(given, key, start) {
     const negGiven = /(^|\s)non(\s|$)/.test(looseText(start || ''));
     const g = looseText(given), k = looseText(key);
     if (!k) return false;
@@ -581,7 +594,9 @@
   const exactAnswer = x => String(x ?? '').normalize('NFC').replace(/[’‘ʼ´`]/g, "'").trim().replace(/[.!?]+$/g, '').trim().replace(/\s+/g, ' ');
   const fixedError = (g, val) =>
     !!normAnswer(val) &&
-    g.acceptedAnswers.some(a => (normAnswer(a) === normAnswer(g.wrong) ? exactAnswer(a) === exactAnswer(val) : normAnswer(a) === normAnswer(val)));
+    g.acceptedAnswers.some(a =>
+      normAnswer(a) === normAnswer(g.wrong) ? exactAnswer(a) === exactAnswer(val) : normAnswer(val) !== normAnswer(g.wrong) && sameText(a, val)
+    );
   function assessAnswer(q, raw) {
     const norm = normAnswer;
     if (q.type === 'single_choice') return raw === q.correctOptionId;
@@ -625,7 +640,7 @@
     if (q.type === 'gap_fill' || q.type === 'note_fill') {
       const v = parts();
       return q.gaps.every(
-        g => has(v, g.id) && g.acceptedAnswers.some(a => norm(a) === norm(v[g.id]))
+        g => has(v, g.id) && g.acceptedAnswers.some(a => sameText(a, v[g.id]))
       );
     }
     if (q.type === 'true_false_ng') return raw === q.answer;
@@ -644,7 +659,7 @@
     }
     if (q.type === 'table_fill') {
       const v = parts();
-      return q.rows.flat().filter(c => typeof c === 'object').every(g => has(v, g.id) && g.acceptedAnswers.some(a => norm(a) === norm(v[g.id])));
+      return q.rows.flat().filter(c => typeof c === 'object').every(g => has(v, g.id) && g.acceptedAnswers.some(a => sameText(a, v[g.id])));
     }
     if (q.type === 'categorize' || q.type === 'speaker_match') {
       const v = parts();
@@ -660,7 +675,7 @@
     }
     // Offene Antwort: keine automatische Bewertung; zählt als erledigt, sobald etwas geschrieben ist.
     if (q.type === 'open_answer') return String(raw ?? '').trim().length > 0;
-    return q.acceptedAnswers.some(a => norm(a) === norm(raw));
+    return q.acceptedAnswers.some(a => sameText(a, raw));
   }
   /* Teilpunkte: je Lücke, Paar, Satz oder Zuordnung ein Punkt; Auswahl-, Kurzantwort- und Ordnungsaufgaben zählen als ein Punkt.
      Ergebnis { got, max, units: { id: true|false } }; offene Antworten haben max 0 (keine automatische Bewertung). */
@@ -672,7 +687,7 @@
       if (j && typeof j === 'object' && !Array.isArray(j)) v = j;
     } catch {}
     const has = k => Object.prototype.hasOwnProperty.call(v, k);
-    const some = (g, k) => has(k) && g.acceptedAnswers.some(a => norm(a) === norm(v[k]));
+    const some = (g, k) => has(k) && g.acceptedAnswers.some(a => sameText(a, v[k]));
     let list = null;
     if (q.type === 'gap_fill' || q.type === 'note_fill') list = q.gaps.map(g => [g.id, some(g, g.id)]);
     else if (q.type === 'gap_choice') list = q.gaps.map(g => [g.id, has(g.id) && v[g.id] === g.answer]);
@@ -706,7 +721,7 @@
     const t = x.media && x.media.type;
     return !(t === 'youtube' || t === 'film' || t === 'link');
   }
-  const api = { validatePackage, transcriptVisible, assessAnswer, scoreAnswer, containsKey, phraseHas: containsKey, sameFix: fixedError, normAnswer, LANGUAGES, QUESTION_TYPES };
+  const api = { validatePackage, transcriptVisible, assessAnswer, scoreAnswer, containsKey, phraseHas: containsKey, sameFix: fixedError, normAnswer, sameText, LANGUAGES, QUESTION_TYPES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TheisContent = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

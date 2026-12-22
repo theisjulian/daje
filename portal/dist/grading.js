@@ -9,6 +9,9 @@
       .replace(/\s+/g, ' ')
       .trim();
   const plain = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Akzent am Wortende als Apostroph getippt (caffe', perche', E'): übliche Ersatzschreibung ohne Akzenttaste.
+  const APOS = { à: 'a', è: 'e', é: 'e', ì: 'i', í: 'i', ò: 'o', ó: 'o', ù: 'u', ú: 'u' };
+  const accentApos = x => x.replace(/[àèéìíòóùú](?!\p{L})/gu, c => APOS[c] + "'");
   function stripArticle(x, lang) {
     const patterns = {
       it: /^(?:il |lo |la |i |gli |le |un |uno |una |un'|l')/,
@@ -68,6 +71,7 @@
       answers = [...new Set(base.flatMap(variantsOf).map(norm))].filter(Boolean),
       lang = reverse ? 'de' : word.language || 'it';
     if (answers.includes(value)) return { status: 'correct', kind: 'exact' };
+    if (value.includes("'") && answers.some(a => accentApos(a) === value)) return { status: 'correct', kind: 'apostrophe' };
     if (reverse) {
       const g = x => x.replace(/^(?:der |die |das |ein |eine )/, '');
       if (answers.some(a => g(a) === g(value))) return { status: 'correct', kind: 'exact' };
@@ -149,7 +153,7 @@
     const n = Math.min(sol.length, Math.max(1, level + 1));
     return 'Hinweis: ' + parts.join(', ') + '. Beginnt mit „' + sol.slice(0, n) + '…“.';
   }
-  const api = { compare, hint, norm, oneEdit, variantsOf };
+  const api = { compare, hint, norm, oneEdit, variantsOf, accentApos };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TheisGrading = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -92,6 +92,7 @@ function chooseMatch(side, id) {
     m = s?.match;
   if (!m || m.solved.includes(id) || !m.words.some(w => w.id === id)) return;
   m[side === 'left' ? 'selectedLeft' : 'selectedRight'] = id;
+  m.last = [side, id];
   if (m.selectedLeft && m.selectedRight) {
     const l = m.selectedLeft,
       r = m.selectedRight,
@@ -125,6 +126,12 @@ function renderMatching() {
   $('breadcrumb').textContent = 'Zuordnen · Wörter verbinden';
   $('main').innerHTML =
     `<div class="session-header"><div><div class="eyebrow">WÖRTER VERBINDEN</div><h2>Was gehört zusammen?</h2><p>${s.index + m.solved.length} von ${s.words.length} Paaren verbunden</p></div><button class="button secondary" data-action="end">Runde beenden</button></div><div class="progress-track" role="progressbar" aria-label="Verbundene Paare" aria-valuemin="0" aria-valuemax="${s.words.length}" aria-valuenow="${s.index + m.solved.length}"><div class="progress-fill" style="width:${((s.index + m.solved.length) / s.words.length) * 100}%"></div></div><section class="matching-panel glass"><div class="matching-head"><span>${portalLang(config.language)}</span><span>Deutsch</span></div><div class="matching-grid"><div>${m.left.map(w => cell(w, 'left')).join('')}</div><div>${m.right.map(w => cell(w, 'right')).join('')}</div></div><p class="match-feedback" role="status">${complete ? 'Alle Paare gefunden. Pronto!' : esc(m.feedback)}</p>${complete ? '<button class="button primary large" data-extra="match-next">Weiter</button>' : ''}<p class="small muted">Zum Einstieg: Hier erkennst du Wörter wieder. Dieser Modus verändert deine Wiederholungsstufen und dein Tagesziel nicht. Übe danach ohne Auswahl mit Karten oder Schreiben.</p></section>`;
+  // Tastatur: Fokus bleibt nach dem Neuzeichnen beim angetippten Feld (oder dem nächsten offenen), am Ende auf „Weiter“.
+  if (complete) return document.querySelector('[data-extra="match-next"]')?.focus({ preventScroll: true });
+  if (!m.last) return;
+  const tiles = side => [...document.querySelectorAll(`.match-tile[data-match-side="${side}"]:not(:disabled)`)];
+  const same = tiles(m.last[0]).find(b => b.dataset.matchId === m.last[1]);
+  (same || tiles(m.last[0])[0] || tiles(m.last[0] === 'left' ? 'right' : 'left')[0])?.focus({ preventScroll: true });
 }
 let profileState = null,
   tipFilter = 'Alle';

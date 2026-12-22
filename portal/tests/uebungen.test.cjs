@@ -115,3 +115,17 @@ for (const raw of all) {
 }
 assert.deepEqual(errors, [], errors.join('\n'));
 console.log(`Übungen: ${all.length} Pakete, ${n} Aufgaben – Lösungen richtig, Fehler abgelehnt.`);
+// Akzent als Apostroph (Werkzeug-Prüfung 12/2026): in Lücken, Tabellen, Kurzantworten, Fehlerkorrektur und Satzergänzung
+{
+  const gap = { type: 'gap_fill', gaps: [{ id: 'a', acceptedAnswers: ['è'] }, { id: 'b', acceptedAnswers: ['perché'] }] };
+  assert.equal(assessAnswer(gap, JSON.stringify({ a: "E'", b: 'perche’' })), true);
+  assert.equal(assessAnswer(gap, JSON.stringify({ a: 'e', b: 'perché' })), false);
+  assert.equal(assessAnswer({ type: 'gap_fill', gaps: [{ id: 'a', acceptedAnswers: ["po'"] }] }, JSON.stringify({ a: 'pò' })), false);
+  assert.equal(scoreAnswer(gap, JSON.stringify({ a: "e'", b: 'perche' })).got, 1);
+  const ec = { type: 'error_correction', errors: [{ id: 'e', wrong: 'citta', acceptedAnswers: ['città'] }] };
+  assert.equal(assessAnswer(ec, JSON.stringify({ e: "citta'" })), true);
+  assert.equal(assessAnswer(ec, JSON.stringify({ e: 'citta' })), false);
+  const sc = { type: 'sentence_completion', items: [{ id: 's', start: 'Domani', acceptedAnswers: ['andrò al mare'] }] };
+  assert.equal(assessAnswer(sc, JSON.stringify({ s: "domani andro' al mare." })), true);
+  console.log('Übungen: Akzent als Apostroph passed.');
+}

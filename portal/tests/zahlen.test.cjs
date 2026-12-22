@@ -63,3 +63,10 @@ assert.equal(nuJudge(date(8, 0), "Oggi è l’otto gennaio"), 'ok');
 assert.equal(nuJudge(date(1, 2), 'oggi è il primo marzo'), 'ok');
 assert.equal(nuJudge({ answers: numVariants(5) }, 'oggi è cinque'), 'wrong');
 console.log('Zahlen passed.');
+// Akzent als Apostroph und Tausender-Leerzeichen (Werkzeug-Prüfung 12/2026)
+assert.equal(nuJudge({ answers: numVariants(23) }, "ventitre'"), 'apos');
+assert.equal(nuJudge({ answers: numVariants(23) }, 'ventitre'), 'accent');
+assert.equal(nuJudge({ answers: ['lunedì'] }, "Lunedi’"), 'apos');
+assert.equal(nuJudge({ answers: ['1000'], digits: true }, '1 000'), 'ok');
+assert.equal(nuJudge({ answers: ['1000'], digits: true }, '1.000'), 'ok');
+console.log('Zahlen (Apostroph) passed.');

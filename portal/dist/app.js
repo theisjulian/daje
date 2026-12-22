@@ -168,6 +168,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => apply
 function nav(next) {
   stopListening();
   view = next;
+  if (session) forgetRound(); // Runde verlassen (beim Start der App bleibt eine gespeicherte Runde für verlauf.js stehen)
   session = null;
   markNav(next);
   $('breadcrumb').textContent =
@@ -455,6 +456,52 @@ function renderSession() {
       : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>';
   $('main').innerHTML =
     `<div class="session-top"><button class="close-btn" data-action="end" aria-label="Runde beenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="progress-track" role="progressbar" aria-label="${modeNames[s.mode]}: bearbeitete Karten" aria-valuemin="0" aria-valuemax="${s.words.length}" aria-valuenow="${s.index}"><div class="progress-fill" style="width:${(100 * s.index) / s.words.length}%"></div></div><span class="session-count">${s.index + 1} / ${s.words.length}</span></div><section class="session">${content}<div class="session-actions">${actions}</div></section>`;
+  saveRound();
+  sessionFocus(s);
+}
+/* Laufende Wortschatz-Runde übersteht Neuladen (iPhone/iPad laden Seiten im Hintergrund neu).
+   Nur Wort-Verweise, nur in sessionStorage dieses Tabs; Bewertungen sind schon gespeichert und werden nicht wiederholt. */
+const ROUND_KEY = 'daje-runde-v1';
+function saveRound() {
+  try {
+    const s = session;
+    if (!s || s.mode === 'match' || s.index >= s.words.length) return sessionStorage.removeItem(ROUND_KEY);
+    const ids = l => (l || []).map(w => w.id);
+    sessionStorage.setItem(
+      ROUND_KEY,
+      JSON.stringify({ w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction })
+    );
+  } catch {}
+}
+function forgetRound() {
+  try {
+    sessionStorage.removeItem(ROUND_KEY);
+  } catch {}
+}
+function restoreRound() {
+  let r = null;
+  try {
+    r = JSON.parse(sessionStorage.getItem(ROUND_KEY) || 'null');
+  } catch {}
+  if (!r || !Array.isArray(r.w) || !r.w.length) return false;
+  const byId = new Map(allTrainingWords().map(w => [w.id, w]));
+  const get = l => (l || []).map(id => byId.get(id));
+  const words = get(r.w);
+  if (words.some(w => !w) || !(r.i < words.length)) return forgetRound(), false;
+  const pool = r.p ? get(r.p).filter(Boolean) : words;
+  if (r.dir === 'de-it' || r.dir === 'it-de') config.direction = r.dir;
+  session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean) };
+  renderSession();
+  return true;
+}
+/* Tastatur: Eingabefeld bereit (am Computer, oder wenn gerade getippt wurde); nach dem Prüfen führt die Eingabetaste mit „Weiter“ weiter. */
+function sessionFocus(s) {
+  if (s.checked) return document.querySelector('.session-actions [data-action="next"]')?.focus({ preventScroll: true });
+  if (s.mode === 'cards' || !autoFocusOK()) return;
+  const inp = $('answer');
+  if (!inp) return;
+  inp.focus({ preventScroll: true });
+  inp.setSelectionRange(inp.value.length, inp.value.length);
 }
 function speakHTML(w) {
   if (!w.ipa && !w.audio && !('speechSynthesis' in window)) return '';
@@ -562,6 +609,7 @@ function checkAnswer() {
     s.feedback = 'Das Wort stimmt. In dieser Liste ist der Artikel optional.';
   if (result.kind === 'article_indef') s.feedback = 'Richtig. Im Buch steht: ' + w.target;
   if (result.kind === 'synonym') s.feedback = 'Auch richtig! Im Buch steht: ' + w.target;
+  if (result.kind === 'apostrophe') s.feedback = 'Richtig. Mit Akzent: ' + w.target;
   s.checked = true;
   s.hint = '';
   s.hintLevel = 0;
@@ -604,6 +652,7 @@ function rateWord(w, good, method) {
 }
 function finish() {
   const s = session;
+  forgetRound();
   $('main').innerHTML =
     `<section class="round-result glass" style="border-radius:26px"><div class="eyebrow">RUNDE ABGESCHLOSSEN</div><div class="result-number">${s.good} / ${s.words.length}</div><h1>Un passo avanti.</h1><p class="muted">${s.mode === 'cards' ? 'So viele Antworten hast du als gekonnt eingeschätzt.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden. Zuordnen trainiert das Wiedererkennen und verändert deine Wiederholungsstufen nicht.' : 'So viele Antworten hast du richtig eingegeben.'}${s.mode === 'match' ? ' Probiere danach Schreiben: Findest du die Wörter auch ohne Auswahl?' : ''}</p>${s.assisted ? `<p class="small muted">${s.assisted} Antworten mit Hilfestellung. Dafür steigt die Wiederholungsstufe nicht.</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${s.missed.length ? '<button class="button primary" data-action="retry">Schwierige Wörter noch einmal</button>' : ''}${s.pool?.length && s.mode !== 'match' ? `<button class="button ${s.missed.length ? 'secondary' : 'primary'}" data-action="again">Noch eine Runde</button>` : ''}${s.mode === 'match' ? '<button class="button primary" data-extra="match-write">Diese Wörter schreiben</button>' : ''}<button class="button secondary" data-nav="lernen">Zur Auswahl</button><button class="button secondary" data-nav="fortschritt">Mein Fortschritt</button></div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
 }
@@ -695,6 +744,7 @@ document.addEventListener('click', e => {
     return renderSession();
   }
   if (a === 'end') {
+    forgetRound();
     session = null;
     return nav('lernen');
   }
@@ -799,7 +849,10 @@ document.addEventListener('change', e => {
   if (el.id === 'verb-select') verbs();
 });
 document.addEventListener('input', e => {
-  if (e.target.id === 'answer' && session) session.draft = e.target.value;
+  if (e.target.id === 'answer' && session) {
+    session.draft = e.target.value;
+    saveRound();
+  }
   if (e.target.id === 'word-search') collection(e.target.value);
 });
 document.addEventListener('submit', e => {
