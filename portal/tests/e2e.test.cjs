@@ -918,6 +918,7 @@ async function step(name, fn) {
     assert.equal(await pp.evaluate(() => edItem().payload.sources[0].rights), 'cleared');
     assert.match(await pp.textContent('#ed-status'), /bereit zum Teilen/);
     await pp.evaluate(() => (document.getElementById('live-box').open = true));
+    await pp.evaluate(() => (document.querySelector('#live-box .live-access').open = true));
     await pp.fill('#live-token', 'github_pat_TEST');
     await pp.click('[data-live="push"]');
     await pp.waitForFunction(() => /Übertragen/.test(document.getElementById('live-msg').textContent));
