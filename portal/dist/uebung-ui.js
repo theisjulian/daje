@@ -181,7 +181,9 @@ document.addEventListener('click', e => {
     const box = li.parentElement;
     const sib = Number(step.dataset.ixStep) < 0 ? li.previousElementSibling : li.nextElementSibling;
     if (!sib) return;
+    const had = document.activeElement === step;
     Number(step.dataset.ixStep) < 0 ? box.insertBefore(li, sib) : box.insertBefore(sib, li);
+    if (had) step.focus({ preventScroll: true }); // Tastatur: Fokus bleibt auf dem Pfeil
     ixUnpick();
     ixOrderSave(box);
     return;
@@ -191,18 +193,24 @@ document.addEventListener('click', e => {
     const box = item.closest('[data-ix-order]');
     if (box.dataset.mode === 'chips') {
       const inLine = item.parentElement.dataset.ixZone === 'line';
+      // Tastatur: Fokus nicht verlieren, sondern zum Nachbarn im selben Bereich (so lässt sich mit Enter weiterbauen)
+      const had = document.activeElement === item;
+      const near = [item.nextElementSibling, item.previousElementSibling].find(n => n?.matches('[data-ix-item]'));
       box.querySelector(inLine ? '[data-ix-zone="pool"]' : '[data-ix-zone="line"]').append(item);
+      if (had) (near || item).focus({ preventScroll: true });
       ixOrderSave(box);
       return;
     }
     // Liste: zwei Einträge nacheinander antippen tauscht sie
     if (ixPicked && ixPicked.box === box && ixPicked.el !== item) {
       const a = ixPicked.el, b = item;
+      const had = document.activeElement;
       const mark = document.createElement('li');
       box.insertBefore(mark, a);
       box.insertBefore(a, b);
       box.insertBefore(b, mark);
       mark.remove();
+      if (had && had !== document.activeElement && b.contains(had)) had.focus({ preventScroll: true });
       ixUnpick();
       ixOrderSave(box);
       return;
@@ -217,10 +225,15 @@ document.addEventListener('click', e => {
   // Zuordnen
   const right = e.target.closest('[data-ix-right]');
   const slot = e.target.closest('[data-ix-slot]');
+  // Behaltenes richtiges Paar („Nur die falschen noch einmal“): auch per Tastatur (Enter auf dem Feld) nicht überschreiben
+  if (slot && slot.closest('[data-kept]')) return;
   if (right && right.closest('[data-ix-slot]')) {
     // Karte im Feld antippen: zurück zu den Karten
     const box = right.closest('[data-ix-match]');
+    const home = right.closest('[data-ix-slot]');
+    const had = document.activeElement === right;
     box.querySelector('.mt-pool').append(right);
+    if (had) home.focus({ preventScroll: true }); // Tastatur: Fokus bleibt beim Feld
     ixUnpick();
     ixMatchSave(box);
     return;
@@ -259,7 +272,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   const slot = e.target.closest?.('[data-ix-slot]');
-  if (slot && (e.key === 'Enter' || e.key === ' ')) {
+  // Nur das Feld selbst; eine darin liegende Karte ist ein Knopf und geht per Enter/Leertaste zurück zu den Karten.
+  if (slot && e.target === slot && (e.key === 'Enter' || e.key === ' ')) {
     e.preventDefault();
     slot.click();
   }

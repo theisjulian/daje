@@ -3,7 +3,8 @@
 
 Aufruf im Repo-Wurzelverzeichnis:
   python3 pruefen.py            Syntax, Node-Tests (wie `npm test`), Inventar
-  python3 pruefen.py --browser  zusätzlich Playwright-Ende-zu-Ende-Test (portal/tests/e2e.test.cjs)
+  python3 pruefen.py --browser  zusätzlich Playwright-Ende-zu-Ende-Tests (portal/tests/e2e.test.cjs und
+                                aufgabentypen.e2e.cjs: alle Aufgabentypen, Bedienwege und Pakete)
 Für den Browser-Test einen vorhandenen Chromium über CHROMIUM_PATH angeben, falls die
 Playwright-Version nicht zum installierten Browser passt.
 """
@@ -29,6 +30,7 @@ if '--browser' in sys.argv:
     if 'CHROMIUM_PATH' not in env and fallback.exists():
         env['CHROMIUM_PATH'] = str(fallback)
     subprocess.run(['node', 'tests/e2e.test.cjs'], cwd=src, check=True, env=env)
+    subprocess.run(['node', 'tests/aufgabentypen.e2e.cjs'], cwd=src, check=True, env=env)
 else:
     print('Browser-Test übersprungen (mit  python3 pruefen.py --browser  einschalten; braucht Playwright).')
 print('Quellstand, JavaScript-Syntax, Tests und Inhaltsinventar erfolgreich geprüft.')
