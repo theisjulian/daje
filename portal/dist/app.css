@@ -11634,7 +11634,7 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
 :root[data-skin][data-theme='dark'] .lesson-page input.gap.is-wrong { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23ff7b7b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
 
 /* ---------- Merkkasten-Tabellen: bis vier Spalten umbrechen statt abschneiden ---------- */
-.rule-scroll .rule-table:not(:has(tr > :nth-child(5))) { min-width: 0; width: 100%; }
+.rule-scroll .rule-table:not(:has(tr > :nth-child(5))) { min-width: 0; }
 .rule-table:not(:has(tr > :nth-child(5))) td { overflow-wrap: anywhere; }
 .rule-card .rule-table:not(:has(tr > :nth-child(5))) td:first-child { overflow-wrap: normal; }
 /* Breite Tabellen (ab fünf Spalten) wischen weiter, mit sanftem Schatten als Hinweis am Rand */
@@ -11707,3 +11707,36 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
+
+/* ---------- Runde 2: Typo-Skala und Rhythmus ---------- */
+/* Seitentitel überall gleich (Merkliste, Fortschritt hatten eine eigene, kleinere Stufe) */
+.page-title h1 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 10px; }
+.page-title p { font-size: 17px; line-height: 1.5; color: var(--label-2); max-width: 60ch; margin: 0; }
+@media (max-width: 599px) { .page-title p, .page-head p { font-size: 16px; } }
+/* Abschnittsüberschriften (h2) in Übung, Hören, Wortschatzrunde: eine Stufe */
+.lesson-page .tasks-head h2,
+.session-header h2 { font-size: clamp(20px, 1.7vw, 24px); font-weight: 650; letter-spacing: -0.025em; line-height: 1.2; }
+/* Titel in Karten (h2) auf eine ruhige Stufe statt 16–26 px */
+:root[data-skin='daje'] :is(.panel:not(.today-panel), .week-panel, .backup-panel, .recommendation, .feature-card) > h2,
+:root[data-skin='daje'] .section-head h2 {
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+:root[data-skin='daje'] .panel h3 { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+/* Grammatik: Abstand zwischen Kapitelüberschrift und Themenkarten */
+.gr-unit { margin-top: 28px; }
+.gr-unit > .sec-head { margin-bottom: 12px; }
+/* Einzelner Hauptknopf direkt in der Seite: am Tablet/Desktop nicht über die ganze Breite */
+@media (min-width: 600px) {
+  .page > .button { justify-self: start; min-width: 220px; }
+}
+/* Mindestgrößen: keine Schrift unter 11 px, kleine Textlinks mit Tippfläche */
+.recommendation .eyebrow { font-size: 11px; }
+.learn-help, .selection-note, .load-note { font-size: 12.5px; line-height: 1.45; }
+.day-bar small { font-size: 11px; }
+.theme-choice { font-size: 12px; }
+.session-header .button.secondary { font-size: 13.5px; padding-inline: 16px; }
+.session-header p { font-size: 13px; }
+.sec-head > .quiet { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 4px; }
