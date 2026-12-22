@@ -116,7 +116,7 @@ function setupShell() {
   const bottom = document.querySelector('.sidebar-bottom');
   bottom.innerHTML =
     '<div class="privacy-note">Dein Lernstand bleibt auf diesem Gerät.</div>' +
-    `<button class="quiet" data-nav="quellen">Quellen und Bildnachweise</button>` +
+    `<span class="legal-links"><a href="${LEGAL.impressum}" target="_blank" rel="noopener">Impressum</a><button class="quiet" data-legal="recht-datenschutz">Datenschutz</button><button class="quiet" data-nav="quellen">Quellen</button></span>` +
     '<a class="brandmark" href="https://theisapps.de" target="_blank" rel="noopener" aria-label="© 2026 theisapps · theisapps.de"><span>© 2026</span><span id="brand-logo"></span></a>';
 
   // Kopfzeile: Logo (Handy), Titel, Umschalter, Aktionen
@@ -147,7 +147,7 @@ function setupShell() {
   // Fußzeile: Redaktion nur hier
   const foot = document.querySelector('.foot');
   foot.innerHTML =
-    '<a class="brandmark" href="https://theisapps.de" target="_blank" rel="noopener" aria-label="© 2026 theisapps · theisapps.de"><span>© 2026</span><span id="brand-logo-m"></span></a><span class="foot-links"><button class="quiet" data-nav="quellen">Quellen</button></span>';
+    '<a class="brandmark" href="https://theisapps.de" target="_blank" rel="noopener" aria-label="© 2026 theisapps · theisapps.de"><span>© 2026</span><span id="brand-logo-m"></span></a><span class="foot-links"><a href="' + LEGAL.impressum + '" target="_blank" rel="noopener">Impressum</a><button class="quiet" data-legal="recht-datenschutz">Datenschutz</button><button class="quiet" data-nav="quellen">Quellen</button></span>';
 
   // Handy: Tab-Leiste und „Mehr“-Blatt
   const tabs = document.createElement('nav');
@@ -164,7 +164,7 @@ function setupShell() {
   sheet.className = 'sheet';
   sheet.setAttribute('aria-label', 'Weitere Bereiche');
   sheet.innerHTML = `<div class="sheet-grip" aria-hidden="true"></div>
-    <div class="sheet-grid">${navButton(['pruefung', 'Prüfungs&shy;training'])}${navButton(['sammlung', 'Merkliste'])}${SECONDARY_NAV.map(navButton).join('')}<button data-nav="verlauf">${icon('verlauf')}<span class="nav-label">Verlauf</span></button><button data-nav="quellen">${icon('quellen')}<span class="nav-label">Quellen</span></button></div>
+    <div class="sheet-grid">${navButton(['pruefung', 'Prüfungs&shy;training'])}${navButton(['sammlung', 'Merkliste'])}${SECONDARY_NAV.map(navButton).join('')}<button data-nav="verlauf">${icon('verlauf')}<span class="nav-label">Verlauf</span></button><button data-nav="quellen">${icon('quellen')}<span class="nav-label">Rechtliches</span></button></div>
     <div class="sheet-grid actions">
       <button data-sheet-click="look-open">${icon('look')}<span>Darstellung</span></button>
       <button data-acc-open>${icon('account')}<span>Konto und Lernprofil</span></button>
