@@ -354,7 +354,9 @@ async function importProgress(file) {
     const p = validateProgressBackup(JSON.parse(await file.text()));
     if (profileState.profiles.length >= 30)
       throw new Error('Auf diesem Gerät sind bereits 30 Profile vorhanden.');
-    p.name = p.name + ' · importiert';
+    // Zusatz nur einmal und höchstens 40 Zeichen: sonst lässt sich die Sicherung eines zweimal importierten Profils nicht mehr öffnen.
+    const SUFFIX = ' · importiert';
+    p.name = p.name.replace(/( · importiert)+$/, '').slice(0, 40 - SUFFIX.length).trim() + SUFFIX;
     profileState.profiles.push(p);
     profileState.activeId = p.id;
     records = p.records;

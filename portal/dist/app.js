@@ -436,7 +436,7 @@ function renderSession() {
     answer = photo || def || !reverse ? w.target : w.translations.join(' / ');
   $('breadcrumb').textContent = `${modeNames[s.mode]} · ${w.label}`;
   const feedback = s.checked
-    ? `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status">${esc(s.feedback)}${!s.correct ? `<br><b>${esc(answer)}</b>` : ''}</div>`
+    ? `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status">${esc(s.feedback)}${!s.correct || s.showAnswer ? `<br><b ${photo || def || !reverse ? `lang="${config.language}"` : ''}>${esc(answer)}</b>` : ''}</div>`
     : s.hint
       ? `<div class="feedback hint" role="status">${esc(s.hint)}</div>`
       : '';
@@ -609,7 +609,8 @@ function checkAnswer() {
     s.feedback = 'Das Wort stimmt. In dieser Liste ist der Artikel optional.';
   if (result.kind === 'article_indef') s.feedback = 'Richtig. Im Buch steht: ' + w.target;
   if (result.kind === 'synonym') s.feedback = 'Auch richtig! Im Buch steht: ' + w.target;
-  if (result.kind === 'apostrophe') s.feedback = 'Richtig. Mit Akzent: ' + w.target;
+  s.showAnswer = result.kind === 'apostrophe';
+  if (s.showAnswer) s.feedback = 'Richtig. Mit Akzent:';
   s.checked = true;
   s.hint = '';
   s.hintLevel = 0;
@@ -752,6 +753,7 @@ document.addEventListener('click', e => {
     session.index++;
     session.flipped = false;
     session.checked = false;
+    session.showAnswer = false;
     session.usedHint = false;
     session.hint = '';
     session.draft = '';

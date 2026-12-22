@@ -590,7 +590,11 @@ const vbHint = f => {
 };
 const VB_ACCENTS = ['à', 'è', 'é', 'ì', 'ò', 'ù', "'"];
 const vbKeys = () => `<div class="vb-keys" aria-label="Akzente einfügen">${VB_ACCENTS.map(a => `<button type="button" class="vb-key" data-vb-key="${a}" tabindex="-1">${a}</button>`).join('')}</div>`;
-const vbFeedback = (st, forms) => (st === 'ok' ? 'Richtig' : st === 'apos' ? 'Richtig. Mit Akzent: ' + forms[0] : st === 'accent' ? 'Fast: Prüfe den Akzent. ' + forms[0] : 'Lösung: ' + forms.join(' / '));
+/* Rückmeldung als HTML: fester Text und italienische Form getrennt (übersetzbar, richtige Aussprache beim Vorlesen). */
+const vbFeedback = (st, forms) => {
+  const f = x => ` <b lang="it">${esc(x)}</b>`;
+  return st === 'ok' ? 'Richtig' : st === 'apos' ? 'Richtig. Mit Akzent:' + f(forms[0]) : st === 'accent' ? 'Fast: Prüfe den Akzent.' + f(forms[0]) : 'Lösung:' + f(forms.join(' / '));
+};
 /* CSS-Klasse der Rückmeldung (Apostroph statt Akzent zählt als richtig). */
 const vbCls = st => (st === 'apos' ? 'ok' : st);
 
@@ -626,7 +630,7 @@ function vbTable() {
   const rows = persons.map((p, i) => {
     const st = VB_STATE.checked ? vbJudge(forms[i], VB_STATE.answers[i] || '') : '';
     const msg = !VB_STATE.checked ? '' : vbFeedback(st, forms[i]);
-    return `<tr class="vb-r ${vbCls(st)}"><th scope="row">${p}</th><td><input class="vb-in" data-vb-in="${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(VB_STATE.answers[i] || '')}" ${VB_STATE.checked ? 'readonly' : ''} aria-label="${p}"></td><td class="vb-fb" role="status">${esc(msg)}</td></tr>`;
+    return `<tr class="vb-r ${vbCls(st)}"><th scope="row">${p}</th><td><input class="vb-in" data-vb-in="${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(VB_STATE.answers[i] || '')}" ${VB_STATE.checked ? 'readonly' : ''} aria-label="${p}"></td><td class="vb-fb" role="status">${msg}</td></tr>`;
   }).join('');
   const ok = VB_STATE.checked ? persons.filter((_, i) => vbOk(vbJudge(forms[i], VB_STATE.answers[i] || ''))).length : 0;
   const auxNote = ['pp', 'trap', 'congp', 'congt', 'condp'].includes(VB_STATE.tense) ? ` · mit ${v.aux}${v.auxAlt ? ' oder ' + v.auxAlt : ''}` : '';
@@ -699,7 +703,7 @@ function vbRound() {
   const bar = `<div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${(100 * q.i) / q.total}%"></div></div>`;
   const label = `${vbTenseName(c.tense)} · ${q.i + 1} / ${q.total}`;
   const next = `<button type="button" class="button primary" data-vb="quiz-next">${q.i + 1 === q.total ? 'Ergebnis' : 'Weiter'}</button>`;
-  const fb = q.checked ? `<div class="vb-fb ${vbCls(st)}" role="status">${esc(vbFeedback(st, c.forms))}</div>` : '';
+  const fb = q.checked ? `<div class="vb-fb ${vbCls(st)}" role="status">${vbFeedback(st, c.forms)}</div>` : '';
   const hint = !q.checked && !q.hint ? '<button type="button" class="quiet" data-vb="hint">Tipp</button>' : q.hint && !q.checked ? `<span class="vb-hint" lang="it">${esc(vbHint(c.forms[0]))}</span>` : '';
   if (m === 'aux') {
     const auxPick = q.aux

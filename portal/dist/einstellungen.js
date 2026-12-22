@@ -43,7 +43,7 @@
       <h3 class="set-h">Üben</h3>
       <section class="set-card">
         ${row('Aufgaben', pills('data-set-focus', [['1', 'einzeln'], ['0', 'alle']], focusMode() ? '1' : '0'), 'eine nach der anderen oder alle auf einmal')}
-        ${row('Tagesziel', pills('data-set-goal', [['5', '5'], ['10', '10'], ['20', '20']], goal), 'Übungen oder Wörter pro Tag')}
+        ${row('Tagesziel', pills('data-set-goal', [['5', '5'], ['10', '10'], ['20', '20']], goal), 'verschiedene Wörter pro Tag')}
         ${row('Ansicht', pills('data-audience', [['learn', 'Lernende'], ['teach', 'Lehrkräfte']], isTeacher() ? 'teach' : 'learn'))}
         ${typeof window.dajeAppSettingsHTML === 'function' ? window.dajeAppSettingsHTML(row, pills) : '' /* nur iOS-App: tägliche Erinnerung */}
       </section>

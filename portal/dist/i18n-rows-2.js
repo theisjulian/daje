@@ -754,5 +754,12 @@ UI_ROWS_EXTRA.push(
 ["Löschen hat nicht geklappt. Bitte später noch einmal versuchen.", "La cancellazione non è riuscita. Riprova più tardi.", "Deletion did not work. Please try again later.", "La suppression n’a pas fonctionné. Réessaie plus tard.", "Non è riuscito. Riprova dopo."],
 ["Konto gelöscht", "Account cancellato", "Account deleted", "Compte supprimé", "Account cancellato"],
 ["Dein daje-Konto und alle Daten darin sind gelöscht.", "Il tuo account daje e tutti i dati sono stati cancellati.", "Your daje account and all its data have been deleted.", "Ton compte daje et toutes ses données ont été supprimés.", "Account e dati cancellati."],
-["Deine Anmeldedaten bleiben bestehen, weil du sie auch für eine andere App von theis nutzt.", "I tuoi dati di accesso restano, perché li usi anche per un’altra app di theis.", "Your sign-in details remain because you also use them for another app by theis.", "Tes identifiants restent, car tu les utilises aussi pour une autre app de theis.", "L’accesso resta per un’altra app di theis."]
+["Deine Anmeldedaten bleiben bestehen, weil du sie auch für eine andere App von theis nutzt.", "I tuoi dati di accesso restano, perché li usi anche per un’altra app di theis.", "Your sign-in details remain because you also use them for another app by theis.", "Tes identifiants restent, car tu les utilises aussi pour une autre app de theis.", "L’accesso resta per un’altra app di theis."],
+["Fehler wiederholen ({n})", "Ripeti gli errori ({n})", "Repeat mistakes ({n})", "Revoir les erreurs ({n})", "Ripeti gli errori ({n})"],
+["Noch üben:", "Da ripassare:", "Still to practise:", "À retravailler :", "Da ripassare:"],
+["Richtig. Mit Akzent:", "Giusto. Con l’accento:", "Correct. With the accent:", "Correct. Avec l’accent :", "Giusto. Con l’accento:"],
+["Lösung:", "Soluzione:", "Answer:", "Solution :", "Soluzione:"],
+["Fast: Prüfe den Akzent.", "Quasi: controlla l’accento.", "Almost: check the accent.", "Presque : vérifie l’accent.", "Quasi: guarda l’accento."],
+["verschiedene Wörter pro Tag", "parole diverse al giorno", "different words per day", "mots différents par jour", "parole al giorno"],
+["Füge zuerst die Antwort der KI in das Feld ein.", "Prima incolla nel campo la risposta dell’IA.", "First paste the AI’s answer into the field.", "Colle d’abord la réponse de l’IA dans le champ.", "Prima incolla la risposta dell’IA."]
 );
