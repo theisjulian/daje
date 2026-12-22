@@ -99,7 +99,7 @@ function wsqGroups() {
   const inBand = base.filter(x => x.kind !== 'grammar' || !wsQuick.band || grBand(x) === wsQuick.band);
   const terms = wsqTerms();
   if (!terms.length) return [inBand];
-  return terms.map(t => inBand.filter(x => wsqHay(x).includes(t))).filter(g => g.length);
+  return terms.map(t => inBand.filter(x => (typeof dajeSuche !== 'undefined' ? dajeSuche.match(wsqHay(x), t) : wsqHay(x).includes(t)))).filter(g => g.length);
 }
 function wsqPool() {
   return [...new Set(wsqGroups().flat())];
@@ -142,7 +142,7 @@ function wsQuickHTML(open) {
       ${
         bis
           ? untilSel + (nUntil ? `<p class="small muted">Gemischt aus ${plural(nUntil, 'Thema', 'Themen')}, je Thema höchstens eine Übung, solange es reicht.</p>` : '')
-          : `<label class="field">Thema oder Stichwort <small class="muted">(mehrere mit Komma)</small><input id="wsq-query" list="wsq-topics" value="${esc(wsQuick.query)}" placeholder="z. B. articolo, passato prossimo, possessivi"></label>
+          : `<label class="field">Thema oder Stichwort <small class="muted">(mehrere mit Komma)</small><input id="wsq-query" list="wsq-topics" value="${esc(wsQuick.query)}" placeholder="z. B. Perfekt, articolo, possessivi"></label>
       <datalist id="wsq-topics">${topics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>`
       }
     </div>

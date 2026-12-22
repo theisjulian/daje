@@ -51,6 +51,7 @@
       <section class="set-card">
         <div class="set-skins">${themeList.map(([k, n, bg, ac]) => `<button type="button" class="skin-pill" data-skin="${k}" aria-pressed="${skin === k}"><i style="--sb:${bg};--sa:${ac}"></i><span><b>${esc(n)}</b><small>${SKIN_NOTE[k] || ''}</small></span></button>`).join('')}</div>
         ${skin === 'tag' ? row('Tageszeit', pills('data-set-phase', [['auto', 'automatisch'], ['morgen', 'Morgen'], ['mittag', 'Mittag'], ['abend', 'Abend'], ['nacht', 'Nacht']], prefs.phase)) : row('Helligkeit', pills('data-set-appearance', [['system', 'automatisch'], ['light', 'hell'], ['dark', 'dunkel']], prefs.appearance))}
+        ${row('Textgröße', pills('data-set-textsize', [['normal', 'normal'], ['gross', 'größer'], ['sehrgross', 'groß']], document.documentElement.dataset.textsize || 'normal'))}
         ${row('Schrift', pills('data-font', fontList.map(([k, n]) => [k, n.split(' · ')[0]]), document.documentElement.dataset.font || 'standard'))}
       </section>
       <h3 class="set-h">Rechtliches</h3>
@@ -129,6 +130,11 @@
       }
       if (b.dataset.setAppearance) {
         prefs.appearance = b.dataset.setAppearance;
+        look();
+        return reopen();
+      }
+      if (b.dataset.setTextsize) {
+        prefs.textSize = b.dataset.setTextsize;
         look();
         return reopen();
       }

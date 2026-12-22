@@ -612,7 +612,7 @@ function vbErrLine() {
 }
 function vbCtrl() {
   const m = VB_STATE.mode;
-  const bands = `<div class="ws-seg vb-band" role="tablist" aria-label="Lernjahr">${VB_BANDS.map(([b, l]) => `<button role="tab" aria-selected="${VB_STATE.band === b}" data-vb="band" data-v="${b}">${l}</button>`).join('')}</div>`;
+  const bands = `<div class="ws-seg vb-band" role="tablist" aria-label="Lernjahr">${VB_BANDS.map(([b, l]) => `<button role="tab" aria-selected="${VB_STATE.band === b}" data-vb="band" data-v="${b}">${l}<small class="band-grade">Klasse ${b + 7}</small></button>`).join('')}</div>`;
   const modes = `<div class="vb-modes" role="tablist" aria-label="Übung">${VB_MODES.map(([k, l, d]) => `<button role="tab" class="vb-mode-btn ${m === k ? 'on' : ''}" aria-selected="${m === k}" data-vb="mode" data-v="${k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>`;
   const showGroup = ['table', 'quiz', 'aux'].includes(m);
   const showTense = ['table', 'quiz', 'sent', 'choice'].includes(m);
@@ -727,7 +727,7 @@ function verbsPage() {
   if (VB_STATE.tense !== 'mix' && !vbTensesFor(VB_STATE.band).some(t => t[0] === VB_STATE.tense)) VB_STATE.tense = 'pres';
   if (VB_STATE.mode === 'table' && VB_STATE.tense === 'mix') VB_STATE.tense = 'pres';
   if (VB_STATE.mode === 'table' && !vbList().length) VB_STATE.group = 'all';
-  $('main').innerHTML = `<div class="page vb-page"><header class="page-head"><div class="eyebrow">VERBEN</div><h1>Verbi.</h1><p>Wähle dein Lernjahr, dann eine Übungsart. Zeiten und Verben kommen Schritt für Schritt dazu.</p></header>
+  $('main').innerHTML = `<div class="page vb-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button><header class="page-head"><div class="eyebrow">VERBEN</div><h1>Verbi.</h1><p>Wähle dein Lernjahr, dann eine Übungsart. Zeiten und Verben kommen Schritt für Schritt dazu.</p></header>
   ${vbCtrl()}
   ${VB_STATE.mode === 'table' ? vbTable() : vbRound()}</div>`;
   if (!autoFocusOK()) return;

@@ -109,7 +109,7 @@
                 return xs.length ? `<section class="pt-part"><h2>${esc(p.de)} <small>${esc(p.label)}</small></h2><div class="pt-grid">${xs.map(x => ptCard(x, own.has(x.id))).join('')}</div></section>` : '';
               })
               .join('')
-          : `<div class="pt-empty glass"><h2>Auf ${esc(DajeCILS.EXAM[st.level])} gibt es noch keine Übungen.</h2><p class="muted">${teach ? 'Erstelle die ersten mit dem CILS-Generator.' : 'Deine Lehrkraft kann Übungen für dieses Niveau freigeben.'}</p></div>`
+          : `<div class="pt-empty glass"><h2>Auf ${esc(DajeCILS.EXAM[st.level])} gibt es noch keine Übungen.</h2><p class="muted">${teach ? 'Erstelle die ersten mit dem CILS-Generator.' : 'Deine Lehrkraft kann Übungen für dieses Niveau freigeben.'}</p>${teach ? '' : '<div class="pt-empty-go"><button class="button secondary" data-nav="grammatik">Grammatik üben</button><button class="button secondary" data-nav="hoeren">Hörverstehen</button></div>'}</div>`
       }
     </div>`;
   }

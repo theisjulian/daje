@@ -123,6 +123,8 @@ function applyLook() {
   const root = document.documentElement;
   root.dataset.skin = prefs.skin;
   root.dataset.font = fontList.some(f => f[0] === prefs.font) ? prefs.font : 'standard';
+  // Textgröße des Inhalts (Einstellungen → Darstellung); in der App ist das Zoomen gesperrt.
+  root.dataset.textsize = ['gross', 'sehrgross'].includes(prefs.textSize) ? prefs.textSize : 'normal';
   root.dataset.theme =
     prefs.appearance === 'system'
       ? matchMedia('(prefers-color-scheme:dark)').matches
@@ -232,7 +234,7 @@ function home() {
   const total = pool().length,
     eligible = available().length;
   $('main').innerHTML =
-    `<header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Heute üben</h1></header>
+    `<button class="quiet back-link" data-nav="vokabeln">Wortschatz</button><header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Heute üben</h1></header>
  ${recommendationHTML()}<div class="training-layout"><section class="panel glass"><h3>Dein Lernstoff</h3><label class="field language-picker">Sprache<select id="target-language" aria-label="Zielsprache"><option value="it">Italienisch · Material verfügbar</option value="fr" disabled>Französisch · in Vorbereitung</option><option value="en" disabled>Englisch · in Vorbereitung</option><option value="es" disabled>Spanisch · in Vorbereitung</option></select></label><div class="book-row" aria-label="Band"><button aria-pressed="true">Primo anno</button><button disabled>Secondo anno</button><button disabled>Terzo anno</button></div><button class="chapter-choice chapter-row ${config.chapter === 'ciao' ? 'selected' : ''}" data-chapter="ciao" aria-pressed="${config.chapter === 'ciao'}"><span class="chapter-num">Ciao</span><span><b>Die ersten Worte</b><small>Ciao! · ${WORDS.filter(w => w.group === 'ciao').length} Einträge</small></span><span class="chapter-check" aria-hidden="true"></span></button><button class="chapter-choice chapter-row ${config.chapter !== 'ciao' ? 'selected' : ''}" data-chapter="1" aria-pressed="${config.chapter !== 'ciao'}"><span class="chapter-num">1</span><span><b>Benvenuti a Torino</b><small>Unità 1 · ${WORDS.filter(w => w.order > 0).length} Einträge</small></span><span class="chapter-check" aria-hidden="true"></span></button><div class="subchapters" aria-label="Teilkapitel">${[
    ['1', 'Gesamt'],
    ['approccio', 'Approccio'],
@@ -288,7 +290,7 @@ function collection(query = '') {
     $('word-results').innerHTML = results;
     return;
   }
-  $('main').innerHTML = `<div class="page"><header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter nachschlagen</h1><p>${total} Einträge aus ${lists.length} Listen.</p></header><div class="collection-tools"><input class="search" id="word-search" type="search" aria-label="Wortschatz durchsuchen" placeholder="z. B. stazione oder Bahnhof" value="${esc(query)}" autocomplete="off" autocapitalize="none" spellcheck="false"></div><div class="word-list" id="word-results">${results}</div></div>`;
+  $('main').innerHTML = `<div class="page"><button class="quiet back-link" data-nav="vokabeln">Wortschatz</button><header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter nachschlagen</h1><p>${total} Einträge aus ${lists.length} Listen.</p></header><div class="collection-tools"><input class="search" id="word-search" type="search" aria-label="Wortschatz durchsuchen" placeholder="z. B. stazione oder Bahnhof" value="${esc(query)}" autocomplete="off" autocapitalize="none" spellcheck="false"></div><div class="word-list" id="word-results">${results}</div></div>`;
 }
 function progress() {
   progressV2();

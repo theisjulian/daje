@@ -22,7 +22,8 @@
     'quellen',
     'wortschatz',
     'lernen',
-    'redaktion'
+    'redaktion',
+    'suche'
   ];
   let restoring = false;
 
