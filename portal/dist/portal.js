@@ -152,7 +152,7 @@ function isFavorite(kind, id) {
   return portalProfile().favorites.includes(favoriteKey(kind, id));
 }
 function favoriteButton(kind, id) {
-  return `<button class="save-content ${isFavorite(kind, id) ? 'saved' : ''}" data-favorite-kind="${kind}" data-favorite-id="${esc(id)}" aria-label="${isFavorite(kind, id) ? 'Aus Merkliste entfernen' : 'In Merkliste speichern'}" aria-pressed="${isFavorite(kind, id)}">${isFavorite(kind, id) ? 'Gemerkt' : 'Merken'}</button>`;
+  return `<button class="save-content ${isFavorite(kind, id) ? 'saved' : ''}" data-favorite-kind="${kind}" data-favorite-id="${esc(id)}" aria-pressed="${isFavorite(kind, id)}">${isFavorite(kind, id) ? 'Gemerkt' : 'Merken'}</button>`;
 }
 function waveHTML() {
   return (
@@ -517,7 +517,7 @@ function applyAudienceLabels() {
     const label = b.querySelector('.nav-label');
     if (label && tabTitles[b.dataset.nav]) label.textContent = tabTitles[b.dataset.nav];
   });
-  document.querySelectorAll('[data-audience]').forEach(b => {
+  document.querySelectorAll('button[data-audience]').forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset.audience === portalAudience));
   });
   document.documentElement.dataset.audience = portalAudience;
