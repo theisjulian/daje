@@ -44,7 +44,8 @@ Object.assign(ICONS, {
   nachricht: '<path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5v-3.5H5.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/>',
   timer: '<circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.3 1.6M10 3h4M12 3v3.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  stift: ICONS.redaktion
+  stift: ICONS.redaktion,
+  beamer: '<rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M12 16v4M8.5 20.5h7"/>'
 });
 const DAJE_MARK = '<img class="daje-mark" src="assets/daje-icon.svg" alt="" width="20" height="20">';
 const icon = name =>
@@ -152,6 +153,12 @@ function setupShell() {
   const profile = $('profile-open');
   if (profile) iconButton(profile, 'profile', 'Lernprofil');
   [profile, $('share'), $('look-open')].filter(Boolean).forEach(b => actions.append(b));
+  // Beamer-Ansicht (nur Lehrkräfte, ab Tablet-Breite; per CSS ein- und ausgeblendet)
+  const beam = document.createElement('button');
+  beam.id = 'beamer-open';
+  beam.type = 'button';
+  iconButton(beam, 'beamer', 'Beamer-Ansicht');
+  actions.prepend(beam);
 
   // Fußzeile: Redaktion nur hier
   const foot = document.querySelector('.foot');
@@ -266,4 +273,149 @@ function mirrorLanguageSelect() {
       }
     }).observe(document.body, { childList: true, subtree: true });
   });
+})();
+
+/* ===== Geräte: Leiste beim Lesen einklappen, Tastenkürzel, Beamer-Ansicht (22.12.2026) ===== */
+
+/* Handy und schmales iPad (Tab-Leiste sichtbar): beim Herunterscrollen weicht die Tab-Leiste nach unten aus
+   (wie die Leisten in iOS), beim Hochscrollen oder am Seitenende kommt sie zurück. Die Korrekturleiste rückt
+   dann an den unteren Rand, in Daumenreichweite. Nur eine Klasse am body, keine gespeicherten Daten. */
+(() => {
+  let lastY = 0,
+    acc = 0,
+    ticking = false;
+  const mq = matchMedia('(max-width: 860px)');
+  const set = on => document.body && document.body.classList.toggle('tb-min', on);
+  const step = () => {
+    ticking = false;
+    const y = Math.max(0, scrollY);
+    const dy = y - lastY;
+    lastY = y;
+    if (!mq.matches) return set(false);
+    const nearEnd = innerHeight + y >= document.documentElement.scrollHeight - 48;
+    if (y < 80 || nearEnd) return (acc = 0), set(false);
+    acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
+    if (acc > 24) set(true);
+    else if (acc < -24) set(false);
+  };
+  addEventListener('scroll', () => {
+    if (!ticking) (ticking = true), requestAnimationFrame(step);
+  }, { passive: true });
+  // Neue Ansicht: Leiste wieder zeigen.
+  addEventListener('DOMContentLoaded', () => {
+    const main = document.getElementById('main');
+    if (main) new MutationObserver(() => window.scrollY < 80 && set(false)).observe(main, { childList: true });
+  });
+})();
+
+/* Tastatur (Computer, iPad mit Tastatur): Strg/⌘ + Eingabe korrigiert die geöffnete Übung. */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !(e.metaKey || e.ctrlKey) || e.isComposing) return;
+  const form = document.getElementById('listening-form');
+  if (!form || document.querySelector('dialog[open]')) return;
+  const btn = form.querySelector('.checkbar [type=submit], .checkbar .button.primary');
+  if (!btn || btn.disabled || !btn.offsetParent) return;
+  e.preventDefault();
+  btn.click();
+});
+
+/* Beamer-Ansicht für Lehrkräfte: Navigation, Kopf- und Fußzeile weg, Inhalt groß und ruhig, auf Wunsch Vollbild.
+   Schriftgröße in drei Stufen (eigener Schlüssel daje-beamer-v1); Esc oder „Beenden“ schließt. */
+(() => {
+  const KEY = 'daje-beamer-v1';
+  const ZOOM = [1.2, 1.4, 1.65];
+  let level = 1;
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY));
+    if (v && Number.isInteger(v.level) && ZOOM[v.level]) level = v.level;
+  } catch {}
+  const root = document.documentElement;
+  let bar = null,
+    viaFullscreen = false;
+  const apply = () => root.style.setProperty('--beamer-zoom', ZOOM[level]);
+  const store = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ level }));
+    } catch {}
+  };
+  let watch = null;
+  function makeBar() {
+    bar = document.createElement('div');
+    bar.className = 'beamer-bar';
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', 'Beamer-Ansicht');
+    bar.innerHTML =
+      '<button type="button" data-beamer="minus" aria-label="Schrift kleiner" title="Schrift kleiner">A−</button>' +
+      '<button type="button" data-beamer="plus" aria-label="Schrift größer" title="Schrift größer">A+</button>' +
+      '<button type="button" data-portal="toggle-key" class="is-key" hidden>Lösungen einblenden</button>' +
+      '<button type="button" data-beamer="end" class="is-end">Beamer beenden</button>';
+    document.body.append(bar);
+    watch = new MutationObserver(() => root.classList.contains('is-beamer') && sync());
+    watch.observe(document.getElementById('main'), { childList: true });
+  }
+  const sync = () => {
+    if (!bar) return;
+    // „Lösungen einblenden“ der Übung (Lehrkräfte-Leiste ist in der Beamer-Ansicht ausgeblendet)
+    const key = bar.querySelector('.is-key');
+    const has = !!document.querySelector('#main [data-portal="toggle-key"]');
+    key.hidden = !has;
+    if (has) {
+      const on = typeof teacherKeyVisible !== 'undefined' && teacherKeyVisible;
+      key.setAttribute('aria-pressed', String(on));
+      key.textContent = on ? 'Lösungen ausblenden' : 'Lösungen einblenden';
+    }
+    bar.querySelector('[data-beamer="minus"]').disabled = level === 0;
+    bar.querySelector('[data-beamer="plus"]').disabled = level === ZOOM.length - 1;
+  };
+  const wide = matchMedia('(min-width: 861px)');
+  function enter() {
+    if (root.classList.contains('is-beamer') || !wide.matches) return;
+    apply();
+    root.classList.add('is-beamer');
+    if (!bar) makeBar();
+    sync();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    viaFullscreen = false;
+    const el = root;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req && !document.fullscreenElement && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      try {
+        const r = req.call(el);
+        viaFullscreen = true;
+        if (r && r.catch) r.catch(() => (viaFullscreen = false));
+      } catch {
+        viaFullscreen = false;
+      }
+    }
+  }
+  function leave() {
+    if (!root.classList.contains('is-beamer')) return;
+    root.classList.remove('is-beamer');
+    const fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
+    viaFullscreen = false;
+    document.getElementById('beamer-open')?.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('#beamer-open, [data-beamer]');
+    if (!b) return;
+    if (b.id === 'beamer-open') return root.classList.contains('is-beamer') ? leave() : enter();
+    const a = b.dataset.beamer;
+    if (a === 'end') return leave();
+    level = Math.max(0, Math.min(ZOOM.length - 1, level + (a === 'plus' ? 1 : -1)));
+    apply();
+    store();
+    sync();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && root.classList.contains('is-beamer') && !document.querySelector('dialog[open]')) leave();
+  });
+  const onFs = () => {
+    if (viaFullscreen && !(document.fullscreenElement || document.webkitFullscreenElement)) leave();
+  };
+  wide.addEventListener?.('change', () => !wide.matches && leave());
+  document.addEventListener('fullscreenchange', onFs);
+  document.addEventListener('webkitfullscreenchange', onFs);
+  // Wechsel zur Ansicht für Lernende beendet die Beamer-Ansicht.
+  new MutationObserver(() => root.dataset.audience !== 'teach' && leave()).observe(root, { attributes: true, attributeFilter: ['data-audience'] });
 })();

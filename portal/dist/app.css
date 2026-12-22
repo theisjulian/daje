@@ -12090,3 +12090,209 @@ body { font-optical-sizing: auto; text-rendering: optimizeLegibility; }
 @media (prefers-reduced-motion: reduce) {
   :is(.ws-quick, .kl-joinbox) > summary::after { transition: none; }
 }
+
+/* ===== Geräte: iPhone, iPad, Computer und Beamer (22.12.2026) =====
+ * Eigener Block (Geräte-Anpassung). Inhalt:
+ *  1. App (html.native-app): Statusleiste mit Glasgrund, damit Text beim Scrollen nicht unter Uhr/Dynamic Island läuft.
+ *  2. Handy/iPad hochkant: Tab-Leiste weicht beim Herunterscrollen aus (body.tb-min, shell.js), Korrekturleiste rückt nach unten.
+ *  3. iPhone quer (Safari) und kleine Höhen: kompakte Tab-Leiste, Lernkarte passt in die Höhe.
+ *  4. Grammatikübung ohne Merkkasten/Text: eine ruhige Spalte statt leerer linker Spalte (views.js .is-solo).
+ *  5. Beamer-Ansicht für Lehrkräfte (html.is-beamer, shell.js).
+ *  6. Kleinkram: Split View 320 px, Zeiger-Hover, Fokusringe.
+ */
+
+/* 1. Statusleiste in der App: Glasstreifen in Höhe des sicheren Bereichs oben */
+html.native-app body::after {
+  content: '';
+  position: fixed;
+  z-index: 65;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--canvas) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  pointer-events: none;
+}
+html.native-app.is-beamer body::after { display: none; }
+/* Inhalt beginnt unter der Statusleiste (contentInset „never“: die Webansicht reicht bis zum oberen Rand).
+   Handy: Kopfzeile läuft mit, der Arbeitsbereich rückt ein. iPad: Kopfzeile und Seitenleiste kleben oben und
+   reichen wie eine iOS-Navigationsleiste unter die Statusleiste; mitlaufende Spalten rücken entsprechend nach. */
+@media (max-width: 860px) {
+  html.native-app .workspace { padding-top: env(safe-area-inset-top) !important; }
+}
+@media (min-width: 861px) {
+  html.native-app .topbar { padding-top: calc(16px + env(safe-area-inset-top)); }
+  html.native-app .sidebar { padding-top: calc(30px + env(safe-area-inset-top)); }
+  html.native-app .l-side { top: calc(84px + env(safe-area-inset-top)); max-height: calc(100vh - 100px - env(safe-area-inset-top)); }
+  html.native-app body.in-session .workspace { padding-top: env(safe-area-inset-top); }
+}
+
+/* 2. Tab-Leiste weicht beim Lesen aus */
+@media (max-width: 860px) {
+  .tabbar,
+  :root[data-skin] .tabbar {
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+  }
+  body.tb-min .tabbar,
+  body.tb-min:root[data-skin] .tabbar {
+    transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom)));
+    opacity: 0;
+    pointer-events: none;
+  }
+  body.tb-min .checkbar {
+    bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+  }
+  .checkbar { transition: bottom 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  body.tb-min .kl-livebar { bottom: calc(14px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .tabbar, :root[data-skin] .tabbar, .checkbar { transition: none; }
+}
+
+/* 3. Geringe Höhe (iPhone quer im Browser, Slide Over): Leiste flach, Symbol neben der Beschriftung */
+@media (max-width: 860px) and (max-height: 500px) {
+  .tabbar,
+  :root[data-skin] .tabbar {
+    left: 50%;
+    right: auto;
+    width: min(560px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    transform: translateX(-50%);
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    padding: 4px;
+    border-radius: 20px;
+  }
+  body.tb-min .tabbar,
+  body.tb-min:root[data-skin] .tabbar {
+    transform: translate(-50%, calc(100% + 16px + env(safe-area-inset-bottom)));
+  }
+  .tabbar button,
+  :root[data-skin] .tabbar button {
+    min-height: 40px;
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 6px;
+    font-size: 12px;
+    border-radius: 16px;
+  }
+  .tabbar .ico { width: 19px; height: 19px; }
+  .workspace { padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+  .checkbar { bottom: calc(58px + env(safe-area-inset-bottom)) !important; }
+  .checkbar .button { min-height: 42px; }
+  /* Lernkarte: Aufgabe passt in die Höhe, „Weiß ich nicht“ bleibt erreichbar */
+  .session .flashcard,
+  .session .write-card,
+  .session .card { min-height: 0; }
+  .session :is(.word-display, .card-word, .prompt-word, h2) { font-size: clamp(1.6rem, 9vh, 2.6rem) !important; line-height: 1.1; }
+  .session .flashcard { padding: 16px 20px !important; gap: 8px; }
+  .session .session-actions { position: static; margin-top: 8px; }
+  .session .session-actions .button { min-height: 48px; }
+}
+
+/* 4. Grammatikübung ohne Merkkasten und ohne Text: eine Spalte, Quelle unten */
+@media (min-width: 861px) {
+  .listening-layout.is-solo {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 880px;
+  }
+  .listening-layout.is-solo .l-side {
+    order: 2;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+.listening-layout.is-solo .l-tasks { order: 1; }
+
+/* Lesbare Zeilenlänge für Fließtext auf großen Bildschirmen */
+@media (min-width: 1200px) {
+  .page-head > p,
+  .lesson-head p,
+  .rule-card.is-page .rule-body > p { max-width: 72ch; }
+}
+
+/* 5. Beamer-Ansicht (Lehrkräfte, ab 861 px) */
+#beamer-open { display: none; }
+@media (min-width: 861px) {
+  html[data-audience='teach'] #beamer-open { display: inline-flex; }
+}
+html.is-beamer .sidebar,
+html.is-beamer .topbar,
+html.is-beamer .tabbar,
+html.is-beamer .teacher-bar,
+html.is-beamer .teacher-notes,
+html.is-beamer .l-tools,
+html.is-beamer .lesson-head .save-content,
+html.is-beamer .foot-links,
+html.is-beamer .kl-livebar,
+html.is-beamer #hw-pill,
+html.is-beamer #ws-pill { display: none !important; }
+html.is-beamer .app-shell { display: block; }
+html.is-beamer .workspace {
+  padding: clamp(18px, 3vh, 40px) clamp(20px, 4vw, 64px) 96px !important;
+  max-width: none;
+}
+html.is-beamer #main {
+  zoom: var(--beamer-zoom, 1.4);
+  max-width: calc(1500px / var(--beamer-zoom, 1.4));
+  margin-inline: auto;
+}
+html.is-beamer .l-side { top: 12px; max-height: calc(100vh / var(--beamer-zoom, 1.4) - 24px); }
+html.is-beamer body { background-attachment: fixed; }
+html.is-beamer .listening-layout { gap: 28px; }
+html.is-beamer :is(.lesson-head h1, .page-head h1) { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
+html.is-beamer .lesson-head p { font-size: 1rem; }
+html.is-beamer :is(.q, .rule-card, .reading-card) { box-shadow: none; }
+html.is-beamer .checkbar { bottom: 12px !important; }
+.beamer-bar { display: none; }
+html.is-beamer .beamer-bar {
+  display: flex;
+  position: fixed;
+  z-index: 80;
+  right: calc(16px + env(safe-area-inset-right));
+  top: calc(14px + env(safe-area-inset-top));
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--glass-solid);
+  border: 0.5px solid var(--hairline);
+  box-shadow: var(--lift, 0 10px 30px -12px rgba(0, 0, 0, 0.35));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+html.is-beamer .beamer-bar:is(:hover, :focus-within) { opacity: 1; }
+.beamer-bar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill, rgba(127, 127, 127, 0.12));
+  color: var(--label);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.beamer-bar button:disabled { opacity: 0.4; cursor: default; }
+.beamer-bar button.is-end { background: var(--label); color: var(--canvas); }
+.beamer-bar button.is-key[aria-pressed='true'] { background: var(--blue); color: #fff; }
+.beamer-bar button[hidden] { display: none; }
+html.is-beamer .rule-card .rule-table { width: 100%; }
+.beamer-bar button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media print { .beamer-bar, #beamer-open { display: none !important; } }
+
+/* 6. Kleinkram */
+/* Split View 1/3 (320 px): Lernjahr-Reiter scrollen statt abzuschneiden */
+@media (max-width: 360px) {
+  .ws-seg.vb-band button { padding-inline: 6px; font-size: 14px; white-space: nowrap; }
+}
+/* Lehrkräfte am Handy: Werkzeuge der Übung zweispaltig statt sieben Zeilen untereinander */
+@media (max-width: 640px) {
+  .teacher-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .teacher-actions .button { min-height: 44px; padding-inline: 8px; font-size: 14px; line-height: 1.2; white-space: normal; }
+}
