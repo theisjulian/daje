@@ -123,7 +123,7 @@ async function klOpen(code) {
     if (mine) lesson = { title: mine.title, items: mine.items, language: mine.language, offline: true };
   }
   if (!lesson) {
-    $('main').innerHTML = `<div class="page"><header class="page-head"><div class="eyebrow">Klassensitzung</div><h1>Sitzung nicht gefunden.</h1><p>Der Link ist abgelaufen, beendet oder es gibt gerade keine Internetverbindung. Frag deine Lehrkraft nach einem neuen Link.</p></header><button class="button secondary" data-nav="start">Zur Startseite</button></div>`;
+    $('main').innerHTML = `<div class="page"><header class="page-head"><div class="eyebrow">Klassensitzung</div><h1>Sitzung nicht gefunden.</h1><p>Prüfe den Klassencode auf Tippfehler. Vielleicht ist die Sitzung auch schon beendet oder das Internet weg. Sonst frag deine Lehrkraft nach einem neuen Code.</p></header><button class="button secondary" data-nav="start">Zur Startseite</button></div>`;
     return;
   }
   klStorePackages(lesson.packages);

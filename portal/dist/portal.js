@@ -394,6 +394,9 @@ function checkListening() {
   focusIndex = 0; // im Fokus-Modus die Rückmeldung von vorn durchgehen
   const ok = persistPortal();
   renderListening();
+  // Ergebnis mit „Nur die falschen noch einmal“ und „Nächste Übung“ in den Blick holen (sonst bleibt es oberhalb verborgen).
+  const banner = document.querySelector('.result-banner');
+  if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - 16), behavior: 'instant' });
   toast(
     ok
       ? !graded.length
@@ -407,25 +410,29 @@ function checkListening() {
 function favoritePage() {
   const p = portalProfile(),
     items = contentList('listening').filter(x => isFavorite('listening', x.id)),
+    // Grammatikübungen werden mit demselben Merken-Knopf gemerkt und erscheinen hier ebenfalls.
+    gram = contentList('grammar').filter(x => isFavorite('listening', x.id)),
     vocab = contentList('vocabulary').filter(x => isFavorite('vocabulary', x.id));
   $('main').innerHTML =
-    `<div class="page-title"><div class="eyebrow">DEINE SAMMLUNG</div><h1>${portalAudience === 'teach' ? 'Gutes Material wiederfinden.' : 'Für später. Für dich.'}</h1><p>Deine gemerkten Hörübungen und Wortschatzlisten an einem Ort. Aktuell im lokalen Lernprofil.</p></div>${!p.favorites.length ? emptyPortal('Hier beginnt deine Sammlung.', 'Merke dir eine Hörübung oder Vokabelliste. Du findest sie dann hier wieder.') : `<div class="lesson-grid">${items.map(lessonCard).join('')}${isFavorite('vocabulary', 'ecco-piu-1') ? baseVocabCard() : ''}${vocab.map(vocabCard).join('')}</div>${!items.length && !vocab.length && !isFavorite('vocabulary', 'ecco-piu-1') ? '<p class="muted">Gemerkte Inhalte sind in diesem Browser nicht mehr verfügbar. Importierte Inhalte müssen hier ebenfalls vorhanden sein.</p>' : ''}`}`;
+    `<div class="page-title"><div class="eyebrow">MERKLISTE</div><h1>${portalAudience === 'teach' ? 'Gutes Material wiederfinden.' : 'Für später. Für dich.'}</h1><p>Alles, was du mit „Merken“ markiert hast.</p></div>${!p.favorites.length ? emptyPortal('Deine Merkliste ist noch leer.', 'Tippe bei einer Übung oder Wortliste auf „Merken“. Du findest sie dann hier wieder.', 'start', 'Etwas zum Üben finden') : `${gram.length ? `<div class="next-grid">${gram.map(x => `<button class="next-card" data-lesson="${esc(x.id)}"><span class="eyebrow">Grammatik · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small lang="${x.language}">${esc(x.title)}</small></button>`).join('')}</div>` : ''}<div class="lesson-grid">${items.map(lessonCard).join('')}${isFavorite('vocabulary', 'ecco-piu-1') ? baseVocabCard() : ''}${vocab.map(vocabCard).join('')}</div>${!items.length && !gram.length && !vocab.length && !isFavorite('vocabulary', 'ecco-piu-1') ? '<p class="muted">Gemerkte Inhalte sind in diesem Browser nicht mehr verfügbar. Importierte Inhalte müssen hier ebenfalls vorhanden sein.</p>' : ''}`}`;
 }
 function historyPage() {
   const p = portalProfile(),
-    list = contentList('listening');
+    list = [...contentList('listening'), ...contentList('grammar')];
   $('main').innerHTML =
-    `<div class="page-title"><div class="eyebrow">DEIN VERLAUF</div><h1>Hier warst du zuletzt.</h1><p>Geöffnete Hörübungen, nach dem letzten Besuch sortiert. Öffnen bedeutet noch nicht: bearbeitet oder verstanden.</p></div><label class="history-toggle glass"><input id="record-history" type="checkbox" ${p.recordHistory ? 'checked' : ''}> Besuche in diesem Lernprofil merken</label><div class="history-list">${
+    `<div class="page-title"><div class="eyebrow">DEIN VERLAUF</div><h1>Hier warst du zuletzt.</h1><p>Geöffnete Übungen, die zuletzt geöffnete zuerst.</p></div><label class="history-toggle glass"><input id="record-history" type="checkbox" ${p.recordHistory ? 'checked' : ''}> Besuche in diesem Lernprofil merken</label><div class="history-list">${
       p.history
         .map(h => {
           const x = list.find(x => x.id === h.id);
           if (!x) return '';
-          return `<article class="history-row glass"><div><span class="eyebrow">${portalLang(x.language)} · ${x.level}</span><h3>${esc(x.title)}</h3><small>${new Date(h.at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</small></div><button class="button secondary" data-lesson="${x.id}">Öffnen</button></article>`;
+          return `<article class="history-row glass"><div><span class="eyebrow">${x.kind === 'grammar' ? 'Grammatik · ' + esc(x.grammar.topicTitle) : 'Hörverstehen · ' + x.level}</span><h3>${esc(x.title)}</h3><small>${new Date(h.at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</small></div><button class="button secondary" data-lesson="${x.id}">Öffnen</button></article>`;
         })
         .join('') ||
       emptyPortal(
-        'Noch keine besuchten Hörübungen.',
-        'Dein Verlauf füllt sich, sobald du eine Hörübung öffnest.'
+        'Noch nichts geöffnet.',
+        'Dein Verlauf füllt sich, sobald du eine Übung öffnest.',
+        'start',
+        'Etwas zum Üben finden'
       )
     }</div>${p.history.length ? '<button class="quiet small" data-portal="clear-history">Verlauf leeren</button>' : ''}`;
 }
@@ -960,7 +967,7 @@ function showVocabularySet(id) {
     )
     .join(
       ''
-    )}</div><p class="small muted">Runden enthalten bis zu ${config.count} Einträge. Bildkarten sind nur bei redaktionell zugeordneten Bildern verfügbar.</p>`;
+    )}</div><p class="small muted">Eine Runde hat bis zu ${config.count} Wörter.</p>`;
   dialog.showModal();
 }
 

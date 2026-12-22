@@ -230,7 +230,7 @@ function learnerHome(list, p) {
         ${lernSwitch()}
       </div>
       <div class="today-side">
-        <button class="today-ring" data-nav="fortschritt" style="--p:${percent}" aria-label="${doneToday} von ${goal} Wörtern (Tagesziel)"><b>${doneToday}</b> <small>von ${goal}</small></button>
+        <button class="today-ring" data-nav="fortschritt" style="--p:${percent}" aria-label="${doneToday} von ${goal} Wörtern (Tagesziel)"><b>${doneToday}</b> <small>von ${goal} Wörtern</small></button>
         ${streak.n ? `<span class="streak" title="Lernserie"><b>${streak.n}</b> ${streak.n === 1 ? 'Tag' : 'Tage'} in Folge</span>` : ''}
       </div>
     </section>
@@ -253,7 +253,7 @@ function learnerHome(list, p) {
     ${gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
     ${more.length ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail">${more.map(lessonCard).join('')}</div>` : ''}
     <div class="stat-row" aria-label="Dein Lernstand">
-      <button data-nav="fortschritt"><b>Stärken und Schwächen</b><span>Dein Überblick${typeof ACC !== 'undefined' && ACC.user ? ' · im Konto gespeichert' : ''}</span></button>
+      <button data-nav="fortschritt"><b>Mein Fortschritt</b><span>Stärken und Schwächen${typeof ACC !== 'undefined' && ACC.user ? ' · im Konto gespeichert' : ''}</span></button>
       <button data-nav="sammlung"><b>${p.favorites.length}</b><span>in der Merkliste</span></button>
     </div>`;
 }
@@ -410,8 +410,8 @@ function listeningCatalog() {
   refreshCatalog();
 }
 
-function emptyPortal(title, text) {
-  return `<section class="empty"><h2>${title}</h2><p>${text}</p><button class="button secondary" data-nav="hoeren">Hörverstehen entdecken</button></section>`;
+function emptyPortal(title, text, to = 'hoeren', label = 'Hörverstehen entdecken') {
+  return `<section class="empty"><h2>${title}</h2><p>${text}</p><button class="button secondary" data-nav="${to}">${label}</button></section>`;
 }
 
 /* ---------- Übungsseite ---------- */
@@ -882,12 +882,20 @@ const autoFocusOK = () => matchMedia('(hover: hover) and (pointer: fine)').match
   );
 }
 
+/* Nächste Übung im selben Grammatikthema (Reihenfolge wie auf der Themenseite), damit es nach der Korrektur weitergeht. */
+function nextInTopic(x) {
+  if (x.kind !== 'grammar' || EMBED || typeof grTopics !== 'function') return null;
+  const items = grTopics().find(t => t.id === x.grammar?.topic)?.items || [];
+  const i = items.findIndex(y => y.id === x.id);
+  return i >= 0 ? items[i + 1] || null : null;
+}
 function resultBanner(x, state) {
   if (!state.checked || !state.lastResult) return '';
   const r = state.lastResult;
+  const nx = nextInTopic(x);
   if (!r.total)
     return `<section class="result-banner" role="status"><div class="result-score"><b>✓</b><span>abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p></div></section>`;
-  return `<section class="result-banner" role="status"><div class="result-score"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${x.kind === 'grammar' ? (r.correct === r.total ? 'Alles richtig.' : r.correct >= r.total / 2 ? 'Gut gemacht.' : 'Schau dir den Merkkasten noch einmal an.') : r.correct === r.total ? 'Alles erkannt.' : r.correct >= r.total / 2 ? 'Gut gehört.' : 'Hör noch einmal hin.'}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}Prüfe die Erklärungen unter den ${x.kind === 'grammar' ? 'Aufgaben' : 'Fragen'} und versuche es bei Bedarf in einer neuen Runde.</p>${r.correct < r.total ? '<p class="retry-row"><button type="button" class="button secondary" data-portal="retry-wrong">Nur die falschen noch einmal</button></p>' : ''}</div></section>`;
+  return `<section class="result-banner" role="status"><div class="result-score"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${x.kind === 'grammar' ? (r.correct === r.total ? 'Alles richtig.' : r.correct >= r.total / 2 ? 'Gut gemacht.' : 'Schau dir den Merkkasten noch einmal an.') : r.correct === r.total ? 'Alles erkannt.' : r.correct >= r.total / 2 ? 'Gut gehört.' : 'Hör noch einmal hin.'}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${r.correct < r.total ? `Unter ${x.kind === 'grammar' ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.` : ''}</p>${r.correct < r.total || nx ? `<p class="retry-row">${r.correct < r.total ? '<button type="button" class="button secondary" data-portal="retry-wrong">Nur die falschen noch einmal</button>' : ''}${nx ? `<button type="button" class="button ${r.correct < r.total ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
 }
 
 /* „Nur die falschen noch einmal“: falsche Antworten (bei Lückentexten usw. nur die falschen Lücken) leeren,
@@ -1106,7 +1114,7 @@ function renderListening(preview = false) {
       <div>
         <div class="lesson-chips"><span class="chip-solid">${esc(portalLang(x.language))}</span>${levelPill(x.level)}${gram ? `<span class="chip-plain gr-level gr-${x.grammar.difficulty}">${GRAMMAR_LEVELS[x.grammar.difficulty]}</span>${cils ? `<span class="chip-plain">${esc(x.catalog.textbook.unit || 'CILS')}</span>` : x.catalog?.textbook?.series ? `<span class="chip-plain">${esc((isCourseSeries(x.catalog.textbook.series) && ANNO_NAMES[x.catalog.textbook.volume] ? ANNO_NAMES[x.catalog.textbook.volume] : x.catalog.textbook.series + ' ' + (x.catalog.textbook.volume || '')) + ' · ' + (x.catalog.textbook.unit || ''))}</span>` : ''}` : `<span class="chip-plain">${MEDIA_LABELS[mediaKind(x)]}</span>`}</div>
         <h1>${esc(plainRich(x.title))}</h1>
-        <p>${esc(plainRich(visibleText(x.description)))}</p>
+        ${gram && /·\s*livello (facile|medio|difficile)\.?$/.test(x.description || '') ? '' : `<p>${esc(plainRich(visibleText(x.description)))}</p>`}
       </div>
       ${favoriteButton('listening', x.id)}
     </header>

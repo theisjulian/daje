@@ -315,6 +315,7 @@ function start(custom, mode) {
   }
   session = {
     words: shuffle(words).slice(0, Math.min(config.count, words.length)),
+    pool: words, // Auswahl, aus der „Noch eine Runde“ neu zieht
     index: 0,
     mode: mode || config.mode,
     flipped: false,
@@ -331,6 +332,8 @@ function start(custom, mode) {
   renderSession();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
+/* „mit Artikel“ nur, wenn die Lösung selbst mit einem Artikel beginnt (nicht bei Verben, Präpositionen usw.). */
+const WITH_ARTICLE = /^(il|lo|la|i|gli|le|un|uno|una|the|a|an|le|la|les|une|des)\s|^(l|un)['’]/i;
 function renderSession() {
   const s = session;
   document.body.classList.toggle('in-session', !!s);
@@ -353,7 +356,7 @@ function renderSession() {
       : '';
   const form =
     !cards && !s.checked
-      ? `<form class="answer-form" id="answer-form"><label class="small muted" for="answer">${photo || def || !reverse ? 'Auf ' + portalLang(config.language) + ', mit Artikel' : 'Auf Deutsch'}</label><input class="answer-input" id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" lang="${photo || def || !reverse ? config.language : 'de'}" placeholder="Deine Antwort" enterkeyhint="done" value="${esc(s.draft || '')}" required><button class="button primary" type="submit">Prüfen</button><button class="button secondary" type="button" data-action="word-hint">Tipp</button></form>`
+      ? `<form class="answer-form" id="answer-form"><label class="small muted" for="answer">${photo || def || !reverse ? 'Auf ' + portalLang(config.language) + (WITH_ARTICLE.test(w.target) ? ', mit Artikel' : '') : 'Auf Deutsch'}</label><input class="answer-input" id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" lang="${photo || def || !reverse ? config.language : 'de'}" placeholder="Deine Antwort" enterkeyhint="done" value="${esc(s.draft || '')}" required><button class="button primary" type="submit">Prüfen</button><button class="button secondary" type="button" data-action="word-hint">Tipp</button></form>`
       : '';
   const content = photo
     ? `<div class="flashcard photo-card"><img src="${PHOTOS[w.photo].file}" alt="${PHOTOS[w.photo].alt}"><div class="photo-content"><div class="eyebrow">Auf Italienisch?</div>${s.checked ? `<div class="word-display" lang="${config.language}">${esc(answer)}</div>${speakHTML(w)}` : ''}${form}${feedback}</div></div>`
@@ -516,7 +519,7 @@ function rateWord(w, good, method) {
 function finish() {
   const s = session;
   $('main').innerHTML =
-    `<section class="round-result glass" style="border-radius:26px"><div class="eyebrow">RUNDE ABGESCHLOSSEN</div><div class="result-number">${s.good} / ${s.words.length}</div><h1>Un passo avanti.</h1><p class="muted">${s.mode === 'cards' ? 'So viele Antworten hast du als gekonnt eingeschätzt.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden. Zuordnen trainiert das Wiedererkennen und verändert deine Wiederholungsstufen nicht.' : 'So viele Antworten hast du richtig eingegeben.'} ${s.mode === 'match' ? 'Probiere danach Schreiben: Findest du die Wörter auch ohne Auswahl?' : 'Dein Lernprofil wird in diesem Browser gespeichert. Sichere es für den Gerätewechsel.'}</p>${s.assisted ? `<p class="small muted">${s.assisted} Antworten mit Hilfestellung. Dafür steigt die Wiederholungsstufe nicht.</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${s.missed.length ? '<button class="button primary" data-action="retry">Schwierige Wörter noch einmal</button>' : ''}${s.mode === 'match' ? '<button class="button primary" data-extra="match-write">Diese Wörter schreiben</button>' : ''}<button class="button secondary" data-nav="lernen">Zur Auswahl</button><button class="button secondary" data-nav="fortschritt">Mein Fortschritt</button></div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result glass" style="border-radius:26px"><div class="eyebrow">RUNDE ABGESCHLOSSEN</div><div class="result-number">${s.good} / ${s.words.length}</div><h1>Un passo avanti.</h1><p class="muted">${s.mode === 'cards' ? 'So viele Antworten hast du als gekonnt eingeschätzt.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden. Zuordnen trainiert das Wiedererkennen und verändert deine Wiederholungsstufen nicht.' : 'So viele Antworten hast du richtig eingegeben.'}${s.mode === 'match' ? ' Probiere danach Schreiben: Findest du die Wörter auch ohne Auswahl?' : ''}</p>${s.assisted ? `<p class="small muted">${s.assisted} Antworten mit Hilfestellung. Dafür steigt die Wiederholungsstufe nicht.</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${s.missed.length ? '<button class="button primary" data-action="retry">Schwierige Wörter noch einmal</button>' : ''}${s.pool?.length && s.mode !== 'match' ? `<button class="button ${s.missed.length ? 'secondary' : 'primary'}" data-action="again">Noch eine Runde</button>` : ''}${s.mode === 'match' ? '<button class="button primary" data-extra="match-write">Diese Wörter schreiben</button>' : ''}<button class="button secondary" data-nav="lernen">Zur Auswahl</button><button class="button secondary" data-nav="fortschritt">Mein Fortschritt</button></div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-nav],[data-action=flip]');
@@ -626,7 +629,13 @@ document.addEventListener('click', e => {
     session.missed.push(w);
     return renderSession();
   }
-  if (a === 'retry') return start(session.missed, session.mode);
+  if (a === 'retry') {
+    const pool = session.pool;
+    start(session.missed, session.mode);
+    if (session) session.pool = pool;
+    return;
+  }
+  if (a === 'again') return start(session.pool, session.mode);
   if (a === 'due')
     return start(
       allTrainingWords().filter(w => records[w.id]?.due <= nowDate()),

@@ -11512,3 +11512,10 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
    im Cover also nur die Art zeigen, damit nichts mit „Video abspielen“ kollidiert. */
 .player-poster .hcover .hc-title,
 .player-poster .hcover .hc-sub { display: none; }
+
+/* ===== Bedienung (UX-Runde) ===== */
+/* Auswahlleiste im Wortschatz sitzt über der schwebenden Tab-Leiste, nicht halb dahinter. */
+@media (max-width: 899px) {
+  .ws-action { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  body.kb-open .ws-action { bottom: 0; }
+}

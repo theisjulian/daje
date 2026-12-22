@@ -93,16 +93,16 @@ let wsBook = { get: () => null, set() {} };
       const cs = all.filter(c => kinds.includes(c.kind));
       if (kinds[0] === 'Lehrwerk' && cs.length) return `${sectionHead('', title)}${books(cs)}`;
       return cs.length
-        ? `${sectionHead('', title)}<div class="cards-grid ws-colls">${cs.map(c => `<button class="ws-coll ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}">${c.img ? `<span class="ws-img"><img src="${esc(c.img)}" alt="" loading="lazy"></span>` : ''}<span class="ws-kind">${esc(c.kind)}${c.sub ? ' · ' + esc(c.sub) : ''}</span><b>${esc(c.title)}</b><span class="ws-meta">${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')}</span>${bar(c.n, c.seen)}<span class="ws-state">${c.seen} von ${c.n} schon geübt</span></button>`).join('')}</div>`
+        ? `${sectionHead('', title)}<div class="cards-grid ws-colls">${cs.map(c => `<button class="ws-coll ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}">${c.img ? `<span class="ws-img"><img src="${esc(c.img)}" alt="" loading="lazy"></span>` : ''}<span class="ws-kind">${esc([c.kind === 'Automatisch' ? '' : c.kind, c.sub].filter(Boolean).join(' · '))}</span><b>${esc(c.title)}</b><span class="ws-meta">${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')}</span>${bar(c.n, c.seen)}<span class="ws-state">${c.seen} von ${c.n} schon geübt</span></button>`).join('')}</div>`
         : '';
     };
     $('main').innerHTML = `<div class="page">
       <header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter, die bleiben.</h1><p>Wähle ein Lernjahr oder eine Liste. Dort suchst du dir Lektionen aus und übst.</p></header>
       ${lead}
-      ${group('Lernjahre', ['Lehrwerk'])}${group('Themenlisten', ['Themenliste'])}${group('Automatisch erzeugt', ['Automatisch'])}
+      ${group('Lernjahre', ['Lehrwerk'])}${group('Themenlisten', ['Themenliste'])}${group('Aus den Hörübungen', ['Automatisch'])}
       <section class="lookup-grid">
         <article class="lookup-card"><div><h3>Wörter nachschlagen</h3><p class="muted">In allen Listen suchen, auf Italienisch, Englisch oder Deutsch.</p></div><button class="button secondary" data-nav="wortschatz">Öffnen</button></article>
-        <article class="lookup-card"><div><h3>Verben im Presente</h3><p class="muted">Formen üben und überprüfen.</p></div><button class="button secondary" data-nav="verben">Öffnen</button></article>
+        <article class="lookup-card"><div><h3>Verben</h3><p class="muted">Formen aller Zeiten üben und überprüfen.</p></div><button class="button secondary" data-nav="verben">Öffnen</button></article>
       </section>
     </div>`;
   }
@@ -143,7 +143,7 @@ let wsBook = { get: () => null, set() {} };
       u.items.push(s);
     });
     const row = s => `<div class="ws-row"><label class="ws-pick"><input type="checkbox" data-ws="pick" data-key="${esc(s.key)}" ${ws.sel.has(s.key) ? 'checked' : ''}><span><b>${esc(s.title)}</b><small>${[pagesText(s.pages), plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span></label>${bar(s.n, s.seen)}${s.id && typeof hwButton === 'function' ? hwButton('v:' + s.id) : ''}${s.id && isTeacher() ? (editorState.items.some(i => edId(i) === s.id) ? `<button class="quiet" data-ed-edit="${esc(s.id)}" title="Eigene Liste auf diesem Gerät">Eigene Liste · bearbeiten</button>` : typeof liveEditButton === 'function' ? liveEditButton(s.id, 'quiet') : '') : ''}<button class="button secondary" data-ws="one" data-key="${esc(s.key)}">Üben</button></div>`;
-    const lessonView = `<div class="ws-tools"><label>Alles bis einschließlich <select data-ws="upto"><option value="">–</option>${c.secs.map(s => `<option value="${esc(s.key)}">${esc((s.unit ? s.unit + ' · ' : '') + s.title)}</option>`).join('')}</select></label><button class="quiet" data-ws="all">Alle</button><button class="quiet" data-ws="none">Keine</button></div>${units.map(u => `<section class="ws-unit">${u.name ? `<h3>${esc(u.name)}</h3>` : ''}${u.items.map(row).join('')}</section>`).join('')}`;
+    const lessonView = `<div class="ws-tools"><label>Alles bis einschließlich auswählen <select data-ws="upto"><option value="">–</option>${c.secs.map(s => `<option value="${esc(s.key)}">${esc((s.unit ? s.unit + ' · ' : '') + s.title)}</option>`).join('')}</select></label><button class="quiet" data-ws="all">Alle</button><button class="quiet" data-ws="none">Keine</button></div>${units.map(u => `<section class="ws-unit">${u.name ? `<h3>${esc(u.name)}</h3>` : ''}${u.items.map(row).join('')}</section>`).join('')}`;
     const inRange = chosen(c);
     const pageView = `<div class="ws-tools"><label>von Seite <input type="number" inputmode="numeric" data-ws="from" min="${pMin}" max="${pMax}" value="${esc(String(ws.from))}"></label><label>bis einschließlich Seite <input type="number" inputmode="numeric" data-ws="to" min="${pMin}" max="${pMax}" value="${esc(String(ws.to))}"></label><button class="quiet" data-ws="allpages">Ganzes Buch</button></div><p class="muted small">Abschnitte, die den Seitenbereich berühren, sind enthalten.</p>${inRange.map(s => `<div class="ws-row"><span class="ws-pick"><span><b>${esc(s.title)}</b><small>${[s.unit, pagesText(s.pages), plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span></span></div>`).join('') || '<p class="muted">In diesem Bereich liegt noch kein Abschnitt.</p>'}`;
     const prior = earlierVolumes(c);

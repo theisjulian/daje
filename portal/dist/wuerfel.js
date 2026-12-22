@@ -376,7 +376,7 @@ function wfPage() {
   };
   $('main').innerHTML = `<div class="page gr-page wf-page">
     <header class="page-head"><div class="eyebrow">Grammatik</div><h1>Neu würfeln.</h1><p>Jede Runde zieht neue Wörter aus deinem Wortschatz. So übst du Artikel, Endungen und Verbformen, so oft du willst.</p></header>
-    <div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3].map(b => `<button role="tab" aria-selected="${WF.band === b}" data-wf-band="${b}">${ANNO_NAMES[b]}</button>`).join('')}</div>
+    <div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3].map(b => `<button role="tab" aria-selected="${WF.band === b}" data-wf-band="${b}">${b}. Lernjahr</button>`).join('')}</div>
     <label class="field wf-upto">Wörter bis einschließlich<select data-wf-upto><option value="">alle Lektionen</option>${units.map(u => `<option value="${esc(u)}" ${u === WF.upto ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
     <p class="small muted">${plural(nouns, 'Nomen', 'Nomen')} in der Auswahl.</p>
     <div class="wf-grid">${WF_DRILLS.map(card).join('')}</div>
