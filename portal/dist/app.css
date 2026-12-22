@@ -10117,3 +10117,52 @@ dialog[tabindex='-1']:focus { outline: none; }
     conic-gradient(var(--blue), var(--sh-ink) calc(var(--p) * 0.6%), var(--sh-gold) calc(var(--p) * 1%), var(--track) 0);
   box-shadow: 0 1px 2px rgba(48, 30, 110, 0.06), 0 12px 30px -16px rgba(72, 34, 120, 0.45);
 }
+
+/* Runde 3: Lichthof hinter dem Tagesziel, Feinschliff Blatt und dunkle Flächen */
+.today-side {
+  position: relative;
+  isolation: isolate;
+}
+:root[data-skin='daje'] .today-side::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 58px;
+  width: 210px;
+  height: 210px;
+  margin: -105px 0 0 -105px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(123, 43, 142, 0.16), rgba(234, 90, 108, 0.08) 55%, transparent);
+  filter: blur(6px);
+  pointer-events: none;
+}
+:root[data-skin='daje'][data-theme='dark'] .today-side::before {
+  background: radial-gradient(closest-side, rgba(170, 80, 200, 0.26), rgba(234, 90, 108, 0.1) 55%, transparent);
+}
+:root[data-skin='daje'][data-theme='dark'] .today-ring {
+  background:
+    radial-gradient(closest-side, #1f1b2d 87%, transparent 88.5%),
+    conic-gradient(var(--blue), var(--sh-ink) calc(var(--p) * 0.6%), var(--sh-gold) calc(var(--p) * 1%), rgba(235, 225, 255, 0.13) 0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px -18px rgba(0, 0, 0, 0.9);
+}
+@media (max-width: 860px) {
+  :root[data-skin='daje'] .today-side::before {
+    top: 42px;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+  }
+}
+:root .sheet-grid.actions .ico {
+  color: var(--label-2);
+}
+.sheet .button.full {
+  min-height: 48px;
+  border-radius: 999px;
+}
+.area:focus-visible,
+.next-card:focus-visible,
+.stat-row button:focus-visible {
+  border-color: transparent;
+}
