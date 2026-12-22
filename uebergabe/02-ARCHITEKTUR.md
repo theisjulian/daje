@@ -10,7 +10,7 @@ Buildlose statische Anwendung mit klassischen Browser-Scripts und gemeinsamem gl
 
 index.html lädt per defer: data.js → learning-tips.js → features.js → grading.js → content-contract.js → listening-data.js → thumbnail-data.js → review-data.js → studio.js → portal.js → i18n.js → app.js. Die Funktionen früherer Dateien greifen erst bei Aufruf auf später initialisierte Globals zu. Die Reihenfolge nicht beliebig ändern. app.js startet setupExtras(), setupPortal() und setupI18n(). Anschließend wird ein Listening-Direktlink oder die Startansicht geöffnet.
 
-CSS-Reihenfolge: themes.css → style.css → lessico.css → portal.css. Themenvariablen und spätere Überschreibungen beachten. Für neue Komponenten bestehende Variablen verwenden; nicht nur die Standardfarbwelt gestalten.
+CSS-Reihenfolge im Quellstand: themes.css → style.css → lessico.css → portal.css. Heute (seit 26.10.2026, Commit 9919b41) lädt index.html nur noch app.css: Darin sind die früheren Stildateien in dieser Ladereihenfolge zusammengeführt, gefolgt von design.css → skins.css → docs.css → wortschatz.css → verbs.css → mobile.css; Abschnittsköpfe nennen die Herkunft, spätere Abschnitte überschreiben frühere. Themenvariablen und spätere Überschreibungen beachten. Für neue Komponenten bestehende Variablen verwenden; nicht nur die Standardfarbwelt gestalten.
 
 ## Zuständigkeiten
 
