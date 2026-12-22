@@ -196,8 +196,13 @@ function generatedCoverHTML(x) {
   const [main, ...rest] = String(x.title).split(' · ');
   return `<span class="hcover" style="--hc:${hue};--hc-l:${38 + (seed % 3) * 4}%;--hc-x:${55 + (seed % 4) * 12}%" aria-hidden="true"><span class="hc-kind">${esc(coverKind(x))}</span><span class="hc-title">${esc(main)}</span>${rest.length ? `<span class="hc-sub">${esc(rest.join(' · '))}</span>` : ''}</span>`;
 }
-/* Bildquelle des Video-Titelbilds; Ersatz-Adresse für den Fall, dass die große Fassung fehlt. */
+/* Bildquelle des Video-Titelbilds; Ersatz-Adresse für den Fall, dass die große Fassung fehlt.
+   Abgeschaltet (Urheberrecht/Datenschutz): Titelbilder fremder Videos werden weder als Kopie mitgeliefert
+   noch vorab von i.ytimg.com geladen; Videos zeigen das gestaltete Cover, YouTube erst beim Abspielen.
+   Zum Wiedereinschalten VIDEO_THUMBS auf true setzen (nur mit geklärten Bildrechten). */
+const VIDEO_THUMBS = false;
 function youtubeThumb(x) {
+  if (!VIDEO_THUMBS) return null;
   const id = x.media?.type === 'youtube' && /^[A-Za-z0-9_-]{11}$/.test(x.media.videoId || '') ? x.media.videoId : '';
   if (!id) return null;
   const built = (typeof YT_THUMBS === 'object' && YT_THUMBS[id]) || null;
