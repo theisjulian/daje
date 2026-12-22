@@ -499,7 +499,9 @@ function restoreRound() {
 /* Tastatur: Eingabefeld bereit (am Computer, oder wenn gerade getippt wurde); nach dem Prüfen führt die Eingabetaste mit „Weiter“ weiter. */
 function sessionFocus(s) {
   if (s.checked) return document.querySelector('.session-actions [data-action="next"]')?.focus({ preventScroll: true });
-  if (s.mode === 'cards' || !autoFocusOK()) return;
+  if (!autoFocusOK()) return;
+  // Karten: erster Knopf („Lösung zeigen“, danach „Nochmal“) – Leertaste/Eingabetaste ohne Maus
+  if (s.mode === 'cards') return document.querySelector('.session-actions button')?.focus({ preventScroll: true });
   const inp = $('answer');
   if (!inp) return;
   inp.focus({ preventScroll: true });

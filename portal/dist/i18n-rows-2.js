@@ -756,7 +756,6 @@ UI_ROWS_EXTRA.push(
 ["Dein daje-Konto und alle Daten darin sind gelöscht.", "Il tuo account daje e tutti i dati sono stati cancellati.", "Your daje account and all its data have been deleted.", "Ton compte daje et toutes ses données ont été supprimés.", "Account e dati cancellati."],
 ["Deine Anmeldedaten bleiben bestehen, weil du sie auch für eine andere App von theis nutzt.", "I tuoi dati di accesso restano, perché li usi anche per un’altra app di theis.", "Your sign-in details remain because you also use them for another app by theis.", "Tes identifiants restent, car tu les utilises aussi pour une autre app de theis.", "L’accesso resta per un’altra app di theis."],
 ["Fehler wiederholen ({n})", "Ripeti gli errori ({n})", "Repeat mistakes ({n})", "Revoir les erreurs ({n})", "Ripeti gli errori ({n})"],
-["Noch üben:", "Da ripassare:", "Still to practise:", "À retravailler :", "Da ripassare:"],
 ["Richtig. Mit Akzent:", "Giusto. Con l’accento:", "Correct. With the accent:", "Correct. Avec l’accent :", "Giusto. Con l’accento:"],
 ["Lösung:", "Soluzione:", "Answer:", "Solution :", "Soluzione:"],
 ["Fast: Prüfe den Akzent.", "Quasi: controlla l’accento.", "Almost: check the accent.", "Presque : vérifie l’accent.", "Quasi: guarda l’accento."],

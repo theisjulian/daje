@@ -694,9 +694,8 @@ function vbRound() {
   if (!q || q.done || q.mode !== m) {
     const r = q && q.done && q.mode === m ? `<p class="vb-final" role="status"><b>${q.good} von ${q.total}</b> richtig${q.good === q.total ? ' · perfekt!' : ''}</p>` : '';
     const miss = r && q.missed?.length ? q.missed : [];
-    const list = miss.length ? `<p class="small muted vb-missed">Noch üben: <span lang="it">${[...new Set(miss.map(c => c.verb.inf))].map(esc).join(', ')}</span></p>` : '';
     const retry = miss.length ? `<button type="button" class="button primary large" data-vb="quiz-retry">Fehler wiederholen (${miss.length})</button>` : '';
-    return `<section class="vb-card glass vb-quiz"><div class="eyebrow">${intro[0]}</div><h2>${intro[1]}</h2><p class="muted">${intro[2]}</p>${r}${list}<div class="vb-actions">${retry}<button type="button" class="button ${retry ? 'secondary' : 'primary'} large" data-vb="quiz-start">${r ? 'Neue Runde' : 'Runde starten'}</button></div></section>`;
+    return `<section class="vb-card glass vb-quiz"><div class="eyebrow">${intro[0]}</div><h2>${intro[1]}</h2><p class="muted">${intro[2]}</p>${r}<div class="vb-actions">${retry}<button type="button" class="button ${retry ? 'secondary' : 'primary'} large" data-vb="quiz-start">${r ? 'Neue Runde' : 'Runde starten'}</button></div></section>`;
   }
   const c = q.items[q.i];
   const st = q.checked ? q.res : '';
