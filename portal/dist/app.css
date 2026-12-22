@@ -9452,7 +9452,7 @@ dialog[tabindex='-1']:focus { outline: none; }
   --ex-grad: linear-gradient(135deg, var(--ex-violet) 0%, var(--ex-magenta) 62%, var(--ex-coral) 100%);
   --ex-medal: linear-gradient(160deg, #6a45f0 0%, #8f2fc0 48%, #c02a86 100%);
   --ex-card-shadow: 0 1px 1px rgba(48, 30, 110, 0.04), 0 10px 30px -18px rgba(48, 30, 110, 0.28);
-  --ex-btn: linear-gradient(135deg, #5b3de6 0%, #a72a9c 60%, #d9465a 100%);
+  --ex-btn: linear-gradient(135deg, #5b3de6 0%, #a72a9c 60%, #c43a55 100%);
   --ex-r: 22px;
 }
 :root[data-skin='daje'][data-theme='dark'] {
@@ -9725,7 +9725,7 @@ dialog[tabindex='-1']:focus { outline: none; }
   padding: 20px 22px 18px;
 }
 :root[data-skin='daje'] .rule-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--ex-grad); }
-.rule-card .rule-body { font-size: 16.5px; line-height: 1.6; }
+.rule-card .rule-body { font-size: 16.5px; line-height: 1.6; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .rule-card .rule-table td:first-child { font-weight: 650; white-space: nowrap; }
 .rule-card .rule-table th, .rule-card .rule-table td { padding: 8px 14px 8px 0; }
 .gr-page .gr-lvl { margin-top: 28px; }
@@ -9763,7 +9763,8 @@ dialog[tabindex='-1']:focus { outline: none; }
 @media (min-width: 1100px) { .gr-page .gr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .gr-page .gr-lvl h2 { margin-bottom: 12px; }
 /* Auswahl-Lücke nach dem Setzen: das gewählte Wort selbst trägt die Farbe, kein Rahmen im Rahmen */
-:root[data-skin='daje'] .lesson-page .gc:is(.is-set, .is-correct, .is-wrong) { background: transparent; padding: 0; }
+:root[data-skin='daje'] .lesson-page .gc.is-set { background: transparent; padding: 0; }
+:root[data-skin='daje'] .lesson-page .gc.is-wrong:not(.is-set) { background: color-mix(in srgb, var(--ex-bad) 12%, transparent); box-shadow: inset 0 -2px 0 var(--ex-bad); }
 :root[data-skin='daje'] .lesson-page .gc.is-set .gc-pick { background: color-mix(in srgb, var(--blue) 11%, transparent); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--blue) 55%, transparent); border-radius: 10px 10px 6px 6px; }
 :root[data-skin='daje'] .lesson-page .gc.is-correct .gc-pick { background: color-mix(in srgb, var(--ex-ok) 13%, transparent); color: color-mix(in srgb, var(--ex-ok) 85%, var(--label)); box-shadow: inset 0 -2px 0 var(--ex-ok); }
 :root[data-skin='daje'] .lesson-page .gc.is-wrong .gc-pick { background: color-mix(in srgb, var(--ex-bad) 11%, transparent); color: color-mix(in srgb, var(--ex-bad) 85%, var(--label)); box-shadow: inset 0 -2px 0 var(--ex-bad); }
