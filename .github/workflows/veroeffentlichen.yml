@@ -56,8 +56,7 @@ jobs:
           node-version: 22
       - name: Grundstock bündeln
         run: node werkzeuge/bundle_stock.cjs
-      - name: YouTube-Titelbilder in guter Auflösung laden
-        run: node werkzeuge/yt_titelbilder.cjs
+      # YouTube-Titelbilder werden nicht mehr mitveröffentlicht (Bildrechte der Kanäle); siehe VIDEO_THUMBS in portal.js.
       # Muss der letzte Schritt sein, der portal/dist verändert: Prüfsummen für den Service Worker (sw.js).
       - name: Verzeichnis der Fassung (versionen.json) für schnellen Wiederaufruf und Offline-Betrieb
         run: node werkzeuge/versionen.cjs

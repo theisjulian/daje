@@ -254,7 +254,7 @@ Dovevamo prenotare i biglietti una settimana fa. → I biglietti … | andavano 
 ! va fatto = deve essere fatto (obbligo); viene fatto = è fatto (nessun obbligo). || va fatto = muss gemacht werden; viene fatto = wird gemacht.
 
 @thema si | Lehrplan · Sprachliche Mittel |  | Si impersonale e si passivante | 3
-#lehrplan Jgst. 11 · si impersonale und si passivante
+#lehrplan Jgst. 11 · si impersonale mit Prädikativ (quando si è stanchi); rezeptiv: si in zusammengesetzten Zeiten
 #regel
 **si** = «la gente, tutti» (tedesco: _man_).
 - **si impersonale** (senza oggetto): si + 3ª persona **singolare**: _In Italia **si cena** tardi._

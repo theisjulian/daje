@@ -129,7 +129,7 @@ ROWS = [
 ["Übungen anlegen","Crea gli esercizi","Create exercises","Créer les exercices","Crea"],
 ["Wortliste anlegen","Crea la lista","Create word list","Créer la liste","Crea la lista"],
 ["Formular leeren","Svuota il modulo","Clear form","Vider le formulaire","Svuota"],
-["Fertiges Paket importieren (JSON, für Fortgeschrittene)","Importa un pacchetto pronto (JSON, per esperti)","Import a finished package (JSON, advanced)","Importer un paquet prêt (JSON, avancé)","Importa JSON"],
+["Fertige Übung importieren (JSON, für Fortgeschrittene)","Importa un esercizio pronto (JSON, per esperti)","Import a finished exercise (JSON, advanced)","Importer un exercice prêt (JSON, avancé)","Importa JSON"],
 ["Datei auswählen","Scegli file","Choose file","Choisir un fichier","Scegli file"],
 ["JSON einfügen","Incolla JSON","Paste JSON","Coller du JSON","Incolla JSON"],
 ["Prüfen","Controlla","Check","Vérifier","Controlla"],

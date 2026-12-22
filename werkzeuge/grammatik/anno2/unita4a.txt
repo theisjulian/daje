@@ -164,7 +164,7 @@ Marco chiede come sto. Dice che ha trovato un tirocinio in una pizzeria. Dice ch
 Zeilen: 5
 
 @thema condizionale-ripasso | 4 · Lavoro e futuro | Parte A | Il condizionale semplice: ripasso | 2
-#lehrplan Jgst. 9 · condizionale presente (Formen und Gebrauch)
+#lehrplan Jgst. 8 · condizionale semplice: Formen und Gebrauch (Wiederholung in Jgst. 9)
 #regel
 Il **condizionale** si forma dall’infinito senza **-e**. Attenzione: nei verbi in **-are** la **a** diventa **e**.
 | | lavor**are** | prend**ere** | dorm**ire** |

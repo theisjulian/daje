@@ -160,10 +160,10 @@ Zeilen: 5
 #regel
 In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte della frase.
 **1. È … che …**
-- _**È** Giulia **che** ha vinto._ · _**È** a Napoli **che** abita mia zia._
-- Con i pronomi il verbo cambia: _**Sono io** che cucin**o**._ · _**Sei tu** che scegl**i**._ · _**Siete voi** che offr**ite**._
+- _**È** Giulia **che** ha telefonato._ · _**È** a Napoli **che** abita mia zia._
+- Con i pronomi il verbo cambia: _**Sono io** che lav**o** i piatti._ · _**Sei tu** che scegl**i**._ · _**Siete voi** che offr**ite**._
 **2. L’oggetto all’inizio + pronome**
-| _Il film, **l’**ho già visto._ | lo, la, li, le |
+| _La torta, **l’**ho fatta io._ | lo, la, li, le |
 | _A Sara, **le** ho telefonato ieri._ | gli, le |
 | _Della festa, **ne** parliamo dopo._ | ne |
 | _A Napoli, **ci** vado domani._ | ci |
@@ -171,8 +171,8 @@ In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte dell
 **4. Il soggetto dopo il verbo:** _Offro **io**!_ · _Stasera cucina **Luca**._
 #regel-de
 So hebt man im Italienischen etwas hervor:
-**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha vinto._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che cucino. Siete voi che offrite._
-**2. Linksversetzung:** Das Objekt steht vorn und wird durch ein Pronomen wieder aufgenommen: _Il film, l’ho già visto._ (Den Film, den habe ich schon gesehen.) _A Sara, le ho telefonato._ · _Della festa, ne parliamo dopo._
+**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha telefonato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che lavo i piatti. Siete voi che offrite._
+**2. Linksversetzung:** Das Objekt steht vorn und wird durch ein Pronomen wieder aufgenommen: _La torta, l’ho fatta io._ (Die Torte, die habe ich gemacht.) _A Sara, le ho telefonato._ · _Della festa, ne parliamo dopo._
 **3. Betonte Pronomen:** _A me piacciono …, a lei no._ **4. Subjekt nach dem Verb:** _Offro io!_ (Ich lade ein!)
 Im Deutschen betont man meist nur mit der Stimme; im Italienischen ändert man die Wortstellung.
 
@@ -313,7 +313,7 @@ La musica, la sceglie Luca. Le bibite, le compro io. È Giulia che prepara la to
 Zeilen: 5
 
 @thema gerundio-ripasso | 6 · Città e creatività | Parte A | Stare + gerundio: ripasso | 3
-#lehrplan Jgst. 9 · stare + Gerundium (Präsens und Imperfekt), Stellung der Pronomen
+#lehrplan Jgst. 8 · stare + Gerund (Wiederholung in Jgst. 9, auch im imperfetto; Stellung der Pronomen)
 #regel
 Con **stare + gerundio** diciamo che un’azione è **in corso** (= succede proprio in quel momento).
 | -are → **-ando** | -ere → **-endo** | -ire → **-endo** |

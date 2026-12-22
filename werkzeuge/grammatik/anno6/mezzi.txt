@@ -2,7 +2,7 @@
 ## Sesto anno · Lehrplan Jgst. 13 · Sprachliche Mittel: Abiturvorbereitung Grammatik, passato remoto beim Erzählen, Wortschatz für Analyse und Kommentar. Eigene Übungen.
 
 @thema grammatica | Lehrplan · Sprachliche Mittel |  | Grammatica per comprendere e scrivere | 1
-#lehrplan Jgst. 13 · Abiturvorbereitung: Konjunktiv nach Konnektoren, Zeitenfolge, Bedingungssätze, Satzverknüpfung, typische Fehler
+#lehrplan Jgst. 12/13 · Abiturvorbereitung: Konjunktiv nach Konnektoren, Zeitenfolge, Bedingungssätze, Satzverknüpfung, typische Fehler
 #regel
 **Connettivi + congiuntivo:** benché / sebbene / nonostante (obwohl) · affinché (damit) · a meno che (non) (es sei denn) · qualora (falls) · purché / a condizione che (vorausgesetzt) · prima che (bevor).
 Ma: **anche se, dopo che, siccome, poiché, mentre** + indicativo.
@@ -148,7 +148,7 @@ A presto, Sofia
 ! Irrealtà nel passato: se + congiuntivo trapassato → condizionale passato; conseguenza oggi → condizionale presente (tipo misto). avevo paura che / vorrei che + congiuntivo imperfetto; sebbene + trapassato per un’azione precedente; qualunque cosa + congiuntivo. || Irreal in der Vergangenheit: se + congiuntivo trapassato → condizionale passato; Folge heute → condizionale presente (gemischter Typ). avevo paura che / vorrei che + congiuntivo imperfetto; sebbene + trapassato bei Vorzeitigkeit; qualunque cosa + Konjunktiv.
 
 @thema remoto-prod | Lehrplan · Sprachliche Mittel |  | Passato remoto: uso produttivo | 2
-#lehrplan Jgst. 13 · passato remoto beim literarischen und historischen Erzählen; Abgrenzung zu imperfetto und trapassato prossimo
+#lehrplan Jgst. 12/13 (eA) · passato remoto beim Erzählen; Abgrenzung zu imperfetto und trapassato prossimo
 #regel
 Nei racconti letterari e storici i tempi del passato lavorano insieme:
 | **passato remoto** | azioni concluse, una dopo l’altra (la storia va avanti) | _**Aprì** la porta, **entrò** e **vide** una stanza vuota._ |
@@ -286,7 +286,7 @@ Non [tornai=>tornò] mai a vivere in Calabria, ma la portò sempre nel cuore.
 ! Forme irregolari: nacque, disse, vollero, prese, fece, vissero. Azione conclusa in una serie → passato remoto (lasciò); azione precedente (due anni prima) → trapassato prossimo; mentre + imperfetto. || Unregelmäßige Formen: nacque, disse, vollero, prese, fece, vissero. Abgeschlossene Handlung in einer Reihe → passato remoto (lasciò); Vorzeitigkeit (due anni prima) → trapassato prossimo; mentre + imperfetto.
 
 @thema lessico | Lehrplan · Sprachliche Mittel |  | Lessico tematico e registro | 3
-#lehrplan Jgst. 13 · Wortfelder der Abiturthemen, Nominalstil, Redemittel für Analyse und Kommentar, Redewendungen, Verben des Sagens
+#lehrplan Jgst. 12/13 · Wortfelder der Abiturthemen, Nominalstil, Redemittel für Analyse und Kommentar, Redewendungen, Verben des Sagens
 #regel
 **Per l’analisi del testo:** _Il testo **tratta di** … · L’autore **sostiene che** … · **mette in evidenza** … · Nella prima parte … / Nella seconda parte …_
 **Per il commento:** _**A mio avviso** … · **Da un lato** …, **dall’altro** … · Inoltre … · Tuttavia … · **Per quanto riguarda** … · Bisogna **prendere in considerazione** … · **In conclusione** …_
@@ -428,3 +428,97 @@ Solo così si potrà {raggiungere*|arrivare|toccare} l’obiettivo di fermare l�
 A mio {avviso*|opinione|pensiero}, la situazione può ancora cambiare.
 {In conclusione*|In confronto|In cambio}, ritengo che investire nei giovani convenga a tutti.
 ! affrontare un problema · la fuga dei cervelli · sottolineare che · un gioco da ragazzi = una cosa facilissima · tenere conto di · prendere provvedimenti · raggiungere un obiettivo · a mio avviso · in conclusione. || ein Problem behandeln/angehen = affrontare · „Braindrain“ = la fuga dei cervelli · betonen = sottolineare · ein Kinderspiel = un gioco da ragazzi · berücksichtigen = tenere conto di · Maßnahmen ergreifen = prendere provvedimenti · ein Ziel erreichen = raggiungere un obiettivo.
+
+@thema indefiniti-congiuntivo | Lehrplan · Sprachliche Mittel |  | Chiunque, qualunque, dovunque: il congiuntivo dopo gli indefiniti | 4
+#lehrplan Jgst. 12/13 (eA) · congiuntivo nach indefiniten Adjektiven und Pronomen (chiunque, qualunque, qualsiasi, dovunque, comunque)
+#regel
+Quando un **indefinito** introduce una frase con un verbo, questa frase vuole il **congiuntivo**:
+| **chiunque** + verbo | _**Chiunque** ti **chieda** aiuto, ascoltalo._ |
+| **qualunque / qualsiasi** + nome (+ **che**) | _**Qualunque** scelta tu **faccia**, ti sosterrò._ · _**Qualsiasi** cosa **succeda**, chiamami._ |
+| **dovunque / ovunque** | _**Dovunque** tu **vada**, scrivimi._ |
+| **comunque** + verbo | _**Comunque** **vadano** le cose, resteremo amici._ |
+Con un tempo passato nella principale: congiuntivo imperfetto o trapassato: _Qualunque cosa **dicesse**, nessuno lo ascoltava._
+
+**Attenzione – indicativo** quando l’indefinito **non introduce** una frase:
+- _chiunque_ soggetto della principale: _**Chiunque può** partecipare._
+- _qualsiasi / qualunque_ dopo il nome (= „beliebig“): _Prendi un libro **qualsiasi**: **vanno** bene tutti._
+- _comunque_ avverbio (= „trotzdem, jedenfalls“): _Piove, ma **comunque** **esco**._
+#regel-de
+Leitet ein **Indefinitum** einen eigenen Satz ein, steht dort der **Konjunktiv**: _chiunque_ (wer auch immer), _qualunque / qualsiasi_ + Nomen (welche/r … auch immer), _dovunque / ovunque_ (wo/wohin auch immer), _comunque_ + Verb (wie auch immer): _Chiunque ti chieda aiuto … · Qualunque scelta tu faccia … · Dovunque tu vada … · Comunque vadano le cose …_ Nach einem Hauptsatz in der Vergangenheit: congiuntivo imperfetto/trapassato.
+**Indikativ** dagegen, wenn das Wort keinen eigenen Satz einleitet: _Chiunque può partecipare._ (Jeder kann teilnehmen.) · _un libro qualsiasi_ (irgendein beliebiges Buch) · _comunque_ als Adverb = trotzdem, jedenfalls (_Piove, ma comunque esco._).
+#einstieg
+- Wie sagt ihr auf Deutsch „wer auch immer“, „was auch immer“, „wo auch immer“? Sammelt die italienischen Entsprechungen.
+
+%übung leicht | Che cosa significa?
+?zuordnen | Abbina l’espressione italiana al significato tedesco. || Verbinde den italienischen Ausdruck mit der deutschen Bedeutung.
+chiunque venga = wer auch immer kommt
+qualunque cosa tu dica = was auch immer du sagst
+dovunque tu vada = wohin auch immer du gehst
+comunque vada = wie es auch ausgeht
+un giorno qualsiasi = ein beliebiger Tag
+qualunque decisione prendiate = welche Entscheidung ihr auch trefft
+ovunque si guardi = wohin man auch schaut
+Chiunque può farlo. = Jeder kann es machen.
++ wann auch immer du willst
+! chiunque, qualunque cosa, dovunque, comunque + verbo introducono una frase (congiuntivo). «Un giorno qualsiasi» e «Chiunque può farlo» non introducono una frase con un verbo proprio. || chiunque, qualunque cosa, dovunque, comunque + Verb leiten einen Satz ein (Konjunktiv); „un giorno qualsiasi“ und „Chiunque può farlo“ nicht.
+
+%übung leicht | Congiuntivo o indicativo?
+?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
+Chiunque {voglia*|vuole} iscriversi, deve farlo entro venerdì.
+Qualunque decisione {prendiate*|prendete}, vi aiuterò.
+Dovunque {vadano*|vanno} in vacanza, i miei nonni portano il cane.
+Comunque {finisca*|finisce} la partita, festeggeremo lo stesso.
+Qualsiasi cosa {succeda*|succede}, non perdere la calma.
+Chiunque {può*|possa} partecipare al concorso: non ci sono limiti di età.
+Prendi una sedia qualsiasi: {sono*|siano} tutte libere.
+È tardi, ma comunque {passo*|passi} da te un momento.
+! Congiuntivo dopo chiunque, qualunque, dovunque, comunque, qualsiasi quando introducono una frase. Indicativo quando chiunque è soggetto della principale, quando qualsiasi segue il nome e quando comunque è un avverbio (= trotzdem). || Konjunktiv, wenn das Indefinitum einen Satz einleitet; Indikativ, wenn chiunque Subjekt des Hauptsatzes ist, qualsiasi nach dem Nomen steht oder comunque „trotzdem“ bedeutet.
+
+%übung mittel | Coniuga il verbo
+?luecke | Completa con il congiuntivo (presente, imperfetto o passato). || Ergänze mit dem Konjunktiv (Präsens, Imperfekt oder Perfekt).
+Chiunque (bussare) [bussi], non aprire la porta.
+Qualunque libro tu (scegliere) [scelga], ti piacerà.
+Dovunque (andare, lei) [vada], la riconoscono.
+Comunque (andare) [vada] l’esame, domani ci riposiamo.
+Qualsiasi cosa lui (dire) [dicesse], nessuno gli credeva.
+Dovunque (andare, loro) [andassero], trovavano amici.
+Chiunque (scrivere) [abbia scritto] questo messaggio, conosce bene la nostra scuola.
+Qualunque problema tu (avere) [abbia], puoi parlarne con me.
+! Principale al presente o al futuro → congiuntivo presente (o passato per un fatto anteriore: abbia scritto). Principale al passato → congiuntivo imperfetto (dicesse, andassero). || Hauptsatz im Präsens/Futur → congiuntivo presente (vorzeitig: passato); Hauptsatz in der Vergangenheit → congiuntivo imperfetto.
+
+%übung mittel | Frase o no?
+?sortieren | Il verbo tra parentesi va al congiuntivo o all’indicativo? || Steht das Verb in Klammern im Konjunktiv oder im Indikativ?
+Kategorien: c=congiuntivo; i=indicativo
+Chiunque … (volere) partecipare, si presenti alle otto. > c
+Chiunque … (potere) usare la biblioteca della scuola. > i
+Qualsiasi libro tu … (leggere), impari qualcosa. > c
+Leggi un libro qualsiasi: … (andare) bene tutti. > i
+Comunque … (andare), ci vediamo stasera. > c
+Domani piove, ma comunque … (venire) anch’io. > i
+Dovunque si … (guardare), si vedono negozi di souvenir. > c
+In centro ci … (essere) negozi di souvenir dappertutto. > i
+! Congiuntivo quando l’indefinito introduce la frase (chiunque voglia, qualsiasi libro tu legga, comunque vada, dovunque si guardi). Indicativo quando «chiunque» è soggetto della principale, quando «qualsiasi» segue il nome e quando «comunque» vuol dire «trotzdem». || Konjunktiv, wenn das Indefinitum den Satz einleitet; sonst Indikativ.
+
+%übung schwer | Trova gli errori
+?fehler | Correggi gli otto errori (scritto curato). || Korrigiere die acht Fehler (sorgfältiges Schriftitalienisch).
+Chiunque [ha=>abbia] dubbi sul compito, può scrivere alla prof.
+Qualunque cosa tu [fai=>faccia], pensaci bene.
+Dovunque [vado=>vada], porto sempre un libro con me.
+Comunque [va=>vada] a finire, avremo imparato qualcosa.
+Qualsiasi decisione [prendevano=>prendessero], i genitori li appoggiavano.
+Dovunque tu [sei=>sia] adesso, spero che tu stia bene.
+Chiunque [arriva=>arrivi] per ultimo, chiuda la porta.
+Ci [siano=>sono] posti liberi ovunque in sala.
+! Congiuntivo dopo chiunque / qualunque / dovunque / comunque / qualsiasi che introducono una frase; dopo un passato → congiuntivo imperfetto (prendessero). «Ovunque» alla fine della frase non introduce una frase: è un semplice avverbio (= dappertutto), quindi indicativo (ci sono). || Leitet das Indefinitum einen Satz ein → Konjunktiv; nach Vergangenheit → Imperfekt. „ovunque“ am Satzende ist ein einfaches Adverb (überall).
+
+%übung schwer | Riformula
+?ergaenzen | Riformula la frase con l’indefinito indicato. || Formuliere den Satz mit dem angegebenen Indefinitum um.
+Non so chi telefonerà, ma io non ci sono per nessuno. → Chiunque … | telefoni | Chiunque telefoni, io non ci sono.
+Voi decidete e noi saremo d’accordo con ogni vostra decisione. → Qualunque cosa … | decidiate | Qualunque cosa decidiate, noi saremo d’accordo.
+Abiterai lontano o vicino? Non importa: ti verrò a trovare. → Dovunque tu … | abiti | Dovunque tu abiti, ti verrò a trovare.
+L’esame andrà bene o male? Non importa: ci abbiamo provato. → Comunque … | vada | Comunque vada, ci abbiamo provato.
+Provava a fare di tutto, ma sbagliava sempre. → Qualsiasi cosa … | facesse | Qualsiasi cosa facesse, sbagliava sempre.
+Siamo andati in tre città diverse, ma pioveva sempre. → Dovunque … | andassimo | Dovunque andassimo, pioveva sempre.
+Non so chi sei, ma ti ringrazio. → Chiunque tu … | sia | Chiunque tu sia, ti ringrazio.
+Prendi la decisione che vuoi: ti appoggerò in ogni caso. → Qualunque decisione tu … | prenda | Qualunque decisione tu prenda, ti appoggerò.
+! chiunque / qualunque cosa / dovunque / comunque introducono una frase → congiuntivo (telefoni, decidiate, abiti, vada). Se la principale è al passato → congiuntivo imperfetto (facesse, andassimo). || Leitet das Indefinitum einen Satz ein → Konjunktiv; bei Vergangenheit im Hauptsatz → congiuntivo imperfetto.

@@ -1,5 +1,5 @@
 """Erweiterung der bestehenden Hörverstehens-Pakete (inhalte/*.json) um Aufgabenblöcke.
-Nur Aufgaben, die sich aus dem vorhandenen Transkript belegen lassen. Ausgabe: portal/dist/listening-extra.js"""
+Nur Aufgaben, die sich am Video belegen lassen (die Mitschriften fremder Videos werden nicht ausgeliefert). Ausgabe: portal/dist/listening-extra.js"""
 import json, pathlib, re
 from lib import Q
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -94,7 +94,7 @@ post.gf(T['L'] + 'Completa le frasi del testo.', '[[a]] chiamo Diamante, tutti m
 post.sc(T['L'] + 'La domanda “Da quanto tempo sei in Italia?” chiede…', ['la durata', 'il luogo', 'il nome', 'l’età'], 0, 'Durata.')
 post.sc(T['L'] + 'Che cosa significa “casalinga”?', ['donna che si occupa della casa e della famiglia', 'infermiera', 'insegnante', 'cuoca'], 0, 'La casalinga lavora in casa, per la famiglia.')
 post.sc(T['A'] + 'Come ti presenti? Scegli la frase corretta.', ['Mi chiamo Anna, ho 15 anni e vivo a Monaco.', 'Io chiamare Anna, 15 anni Monaco.', 'Chiamo Anna sono 15.', 'Mi chiamare Anna, ho 15.'], 0, 'Presentazione.')
-done('it-a2-vita-italia', pre, post, notes(['Domanda: Che cosa significa trasferirsi in un altro paese?'], STEPS_IT, ['Alcune parti del video sono poco comprensibili: contrassegnate nel trascritto come “Wortlaut unsicher”; evitare domande su quelle parti.'], ['Intervista in classe: Come ti chiami? Da dove vieni? Da quanto tempo abiti qui?']), 'Livello A2 · Presentarsi')
+done('it-a2-vita-italia', pre, post, notes(['Domanda: Che cosa significa trasferirsi in un altro paese?'], STEPS_IT, ['Alcune parti del video sono poco comprensibili: su quelle parti non ci sono domande.'], ['Intervista in classe: Come ti chiami? Da dove vieni? Da quanto tempo abiti qui?']), 'Livello A2 · Presentarsi')
 
 # ---- cinema
 pre = Q(); pre.n = 5
@@ -163,7 +163,7 @@ post.sa(T['D'] + 'Quale lago viene nominato? (una parola)', ['Trasimeno', 'lago 
 post.gf(T['L'] + 'Completa con le parole del testo.', 'Io, che sono una che [[a]] parecchio all’[[b]], …', [['gira'], ['estero']], '“Girare” qui = viaggiare; all’estero = in altri paesi.')
 post.sc(T['L'] + '“Prendere piede” significa…', ['diventare sempre più diffuso', 'camminare', 'scappare', 'finire'], 0, 'Espressione figurata.')
 post.sc(T['A'] + 'Quale città o regione consiglieresti a un amico? Scegli la frase corretta.', ['Consiglio la Toscana perché si mangia bene.', 'Io consiglio Toscana mangia.', 'Toscana perché bene io.', 'Consigliare la Toscana.'], 0, 'Transfer.')
-done('it-a2-conoscere-italia', pre, post, notes(['Domanda: Quali luoghi italiani sono famosi nel tuo paese?'], STEPS_IT, ['Il trascritto contiene passaggi poco chiari (“Wortlaut unsicher”): non usare per domande.'], ['Poster: la mia regione italiana preferita.', 'Presenta una città italiana in 5 frasi.']), 'Livello B1 · Città e regioni')
+done('it-a2-conoscere-italia', pre, post, notes(['Domanda: Quali luoghi italiani sono famosi nel tuo paese?'], STEPS_IT, ['Alcuni passaggi del video sono poco chiari: su di essi non ci sono domande.'], ['Poster: la mia regione italiana preferita.', 'Presenta una città italiana in 5 frasi.']), 'Livello B1 · Città e regioni')
 
 # ---- VOA
 q, T = start('x', 'en', 3)
@@ -181,46 +181,9 @@ post.sc(T['L'] + 'Anna says “Hi there!” What is it?', ['A friendly, informal
 post.sc(T['A'] + 'How would you introduce yourself?', ['Hi, I’m Max. Nice to meet you.', 'Me Max name.', 'Hello, you Max.', 'Nice meet me.'], 0, 'Transfer.')
 done('en-voa-welcome', pre, post, notes(['Question: What do you say when you meet someone for the first time?'], STEPS_EN, ['Very short audio (about 29 seconds): listen several times, then role-play.'], ['Role-play: introduce yourself and spell your name.', 'Write a short dialogue: meeting a new neighbour.']), 'Level A1 · Introductions')
 
-# ---- carbon
-pre = Q(); pre.n = 8
-pre.sc(T['P'] + 'Which of these is a greenhouse gas?', ['Carbon dioxide', 'Oxygen', 'Nitrogen', 'Helium'], 0, 'The video mentions “greenhouse gases like carbon dioxide”.')
-pre.mt(T['P'] + 'Match the words and their meanings.', [('emissions', 'gases released into the air'), ('insulated', 'protected against heat loss'), ('sustainable', 'not using up resources'), ('to graze', 'to feed on grass')], 'Key vocabulary.')
-post = Q(); post.n = 10
-post.tf(T['D'] + 'According to the video, a carbon footprint is easy to measure precisely.', False, '“It’s a difficult thing to measure precisely.”')
-post.mc(T['D'] + 'Which actions reduce a carbon footprint, according to the video? (more than one)', ['Using solar or wind power', 'Insulating the home well', 'Recycling', 'Switching from a petrol car to a diesel car', 'Buying more new things'], [0, 1, 2], 'Sustainable energy, a well-insulated home and recycling help (recycling less than travel and heating). Petrol and diesel cars should both be used less, and consuming more makes the footprint bigger.')
-post.sc(T['D'] + 'Why does red meat increase the carbon footprint?', ['Cows produce methane, and trees are cut down for pastures', 'It is transported by plane', 'It is expensive', 'It needs a lot of plastic'], 0, 'Methane and deforestation.')
-post.sa(T['D'] + 'How many tonnes per person per year does the UK produce? (number)', ['5.5', '5,5'], '5.5', 'About 5.5 tonnes.')
-post.sc(T['D'] + 'How many tonnes per person per year in the United States?', ['16.1', '7.1', '0.03', '38.6'], 0, '16.1 tonnes.')
-post.tf(T['D'] + 'China has more emissions per person than the UK.', True, '7.1 vs 5.5 tonnes.')
-post.sc(T['D'] + 'Why is Qatar’s figure so high?', ['It produces a lot of oil and gas with a small population', 'It has many cars', 'It has many farms', 'It has no trees'], 0, 'Qatar has a really small population but produces so much oil and gas: 38.6 tonnes per person.')
-post.gf(T['L'] + 'Complete with words from the video.', 'Greenhouse gases [[a]] heat inside the atmosphere, and that’s [[b]] the planet.', [['trap'], ['overheating']], 'Cause and effect.')
-post.sc(T['L'] + '“Roughly speaking” means…', ['approximately', 'exactly', 'rudely', 'loudly'], 0, '“Roughly speaking” = approximately, without exact details.')
-post.sc(T['A'] + 'Which change would reduce your own footprint most?', ['Flying less and heating more efficiently', 'Buying more plastic', 'Leaving lights on', 'Using more petrol'], 0, 'Transport and heating matter most.')
-done('en-b1-carbon-footprint', pre, post, notes(['Question: What do you already do to protect the environment?'], STEPS_EN, ['Numbers (tonnes per person) are good for a second listening with a table.'], ['Calculate your own footprint with an online calculator and compare.', 'Write a short text: three changes I could make.']), 'Level B1 · Environment')
-
-# ---- Ted
-pre = Q(); pre.n = 10
-pre.sc(T['P'] + 'What is a polyglot?', ['A person who speaks many languages', 'A kind of dictionary', 'A language teacher', 'A translator app'], 0, 'Core vocabulary.')
-pre.mt(T['P'] + 'Match the words and their meanings.', [('fluency', 'speaking easily and correctly'), ('flashcard', 'a card for memorising words'), ('feedback', 'comments about your performance'), ('ingenious', 'very clever')], 'Key vocabulary from the talk.')
-post = Q(); post.n = 12
-post.sa(T['D'] + 'How often does she start a new language? (every … years)', ['two', 'every two years', '2', 'every 2 years', '2 years', 'two years'], 'two', '“Every two years.”')
-post.tf(T['D'] + 'Benny starts speaking to native speakers from day one.', True, 'He doesn’t mind making 200 mistakes a day.')
-post.sa(T['D'] + 'How many Russian speakers did Lucas add on Skype? (number)', ['100', 'a hundred', 'hundred', 'one hundred'], '100', 'A hundred random speakers.')
-post.mt(T['D'] + 'Match the number and what it refers to.', [('200', 'mistakes a day Benny doesn’t mind making'), ('500', 'most frequent words some polyglots learn first'), ('21', 'Benny’s age when he still thought he had no talent for languages'), ('20', 'minutes of speaking practice with a friend on Tuesdays and Thursdays')], 'Numbers in the talk.', ['years Lucas studied English at school'])
-post.tf(T['D'] + 'After understanding her first German joke, she stopped watching for that day.', False, 'She was so happy and motivated that she watched two more episodes that day.')
-post.mc(T['D'] + 'Which principles does she name? (more than one)', ['Enjoying the process', 'Effective methods', 'A system', 'Patience', 'Natural talent', 'Living abroad'], [0, 1, 2, 3], 'Enjoyment, methods, system, patience.')
-post.sc(T['D'] + 'Which app based on spaced repetition does she mention?', ['Anki', 'Duolingo', 'Netflix', 'Skype'], 0, 'Anki (and Memrise).')
-post.sa(T['D'] + 'How many minutes earlier could you wake up? (number)', ['15', 'fifteen'], '15', '“Wake up 15 minutes earlier.”')
-post.tf(T['D'] + 'She says it is possible to learn a language in two months.', False, 'A visible improvement is possible, not full fluency.')
-post.sa(T['D'] + 'How many languages can Lucas speak fluently? (number)', ['11', 'eleven'], '11', 'After 10 years: 11 languages.')
-post.sc(T['L'] + '“Take learning into your own hands” means…', ['take control of your own learning', 'write by hand', 'use a pen', 'give up'], 0, 'Idiom.')
-post.sc(T['A'] + 'Which advice would you try first?', ['Pick a method I enjoy and plan a small daily routine', 'Wait for talent', 'Memorise a list the night before the test', 'Avoid speaking'], 0, 'Applies the talk’s principles.')
-done('en-b2-secrets-learning-language', pre, post, notes(['Question: What is the best way to learn a language?'], STEPS_EN, ['Long talk (about 10 minutes): split into 3–4 segments.', 'Use the discussion after listening.'], ['Make a weekly learning plan with three methods you enjoy.', 'Interview a classmate about how they learn languages.']), 'Level B2 · Language learning')
-
 # Meinungs-/Selbstauskunftsfragen mit einer „richtigen“ Antwort entfernen (Review 25.10.2026)
 DROPX = {'it-a2-ordine-al-bar': [], 'it-a2-weekend-scena-tre': ['q4', 'q12'], 'it-a2-hobby-interviste': ['q6', 'q15'],
          'it-a2-roma-citta': ['q7', 'q18', 'q16', 'q15'], 'it-a2-conoscere-italia': ['q6', 'q17'], 'en-voa-welcome': ['q13', 'q7'],
-         'en-b1-carbon-footprint': ['q20', 'q13'], 'en-b2-secrets-learning-language': ['q24', 'q14'],
          # Doppelungen (26.10.2026): fragen dasselbe wie eine Kernaufgabe oder verraten deren Lösung
          'it-a2-cucina-tiramisu': ['q16'],
          # Prüfung 22.12.2026: Reihenfolge ergibt sich vollständig aus anderen Aufgaben (strada q2; roma q4 und q13)

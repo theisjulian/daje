@@ -2,7 +2,7 @@
 ## Secondo anno · Unità 2 · Vita online. Eigene Übungen.
 
 @thema negazione-ripasso | 2 · Vita online | Per cominciare | La doppia negazione: ripasso | 1
-#lehrplan Jgst. 9 · Verneinung (Wiederholung und Erweiterung: ancora, neanche, né … né)
+#lehrplan Jgst. 9 · weitere Möglichkeiten der Negation (neanche, né … né, non … ancora); Wiederholung doppia negazione (Jgst. 8)
 #regel
 In italiano la negazione è **doppia**: **non** prima del verbo, la seconda parola dopo il verbo.
 | non … **mai** | nie | _Non gioco mai online._ |
@@ -408,7 +408,7 @@ Signore, [scrivalo=>lo scriva] qui, per favore.
 ! Con Lei non si usano le forme del tu, e il pronome sta prima del verbo: ci faccia, lo scriva, si accomodi. || Bei Lei keine tu-Formen, und das Pronomen steht vor dem Verb.
 
 @thema imperativo-raddoppiamento | 2 · Vita online | Parte B | Dimmi, dammi, fallo | 4
-#lehrplan Jgst. 9 · Imperativ (tu) der Verben dare, dire, fare, stare, andare mit Pronomen
+#lehrplan Jgst. 8 · Stellung der unbetonten Pronomen beim Imperativ; Vertiefung in Jgst. 9: dare, dire, fare, stare, andare (dimmi, dammi, fallo)
 #regel
 Gli imperativi corti **da’, di’, fa’, sta’, va’** + pronome: la consonante del pronome **raddoppia**.
 | da’ + mi | **dammi** | _Dammi il telefono!_ |

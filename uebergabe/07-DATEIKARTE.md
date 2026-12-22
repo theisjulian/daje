@@ -28,10 +28,10 @@ Alle Originaldateien unter portal. Dateigrößen und SHA-256 in SOURCE-SNAPSHOT.
 | dist/assets/youtube-DRzHA4LuFC0.jpg | 12971 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-FaS5AIuXw_E.jpg | 17384 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-G9sK8oyPGUM.jpg | 30307 | Bild Schrift oder Audioasset |
-| dist/assets/youtube-a9yO-K8mwL0.jpg | 23977 | Bild Schrift oder Audioasset |
+| dist/assets/youtube-a9yO-K8mwL0.jpg | 23977 | Bild Schrift oder Audioasset; heute entfernt (BBC-Paket en-b1-carbon-footprint gelöscht, 12/2026) |
 | dist/assets/youtube-dK9KAT5BDBM.jpg | 28078 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-oLfYx4cgTMg.jpg | 22921 | Bild Schrift oder Audioasset |
-| dist/assets/youtube-o_XVt5rdpFY.jpg | 23044 | Bild Schrift oder Audioasset |
+| dist/assets/youtube-o_XVt5rdpFY.jpg | 23044 | Bild Schrift oder Audioasset; heute entfernt (TED-Paket en-b2-secrets-learning-language gelöscht, 12/2026) |
 | dist/assets/youtube-pW8Fuo1Oh-g.jpg | 43810 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-vSCE4ml9ti8.jpg | 22335 | Bild Schrift oder Audioasset |
 | dist/assets/youtube-wPkbySTrndI.jpg | 18817 | Bild Schrift oder Audioasset |
@@ -81,6 +81,13 @@ Heutige Nachfolgedateien (Stand 22.12.2026; app.css wächst mit jeder Gestaltung
 | dist/assets/daje-icon.png | 57823 | Bild Schrift oder Audioasset |
 | dist/assets/daje-icon.svg | 1934 | Bild Schrift oder Audioasset |
 | dist/imports/KI-Kommandodatei.md | 17304 | Daten Stil Vorlage oder Dokumentation |
+
+Startanimation (22.12.2026, eigene Dateien neben app.css; Beschreibung und Übergabe an die native App in `uebergabe/START-ANIMATION.md`):
+
+| Datei | Bytes | Funktionen oder Daten |
+| --- | ---: | --- |
+| dist/intro.js | 11927 | Startanimation „Was heißt daje?“: decide (wann sie kommt, Schlüssel daje-intro-v1), findTarget, flyTo, leave, finish, start; läuft synchron gleich nach `<body>` |
+| dist/intro.css | 16650 | Gestaltung und Zeitleiste der Startanimation (Web, nativ nach dem Splash, weniger Bewegung, Druck) |
 
 Neue Dateien für Ladezeit und Offline-Betrieb (22.12.2026):
 

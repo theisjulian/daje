@@ -1,7 +1,7 @@
 {
   "baseWordCount": 133,
   "baseListeningCount": 1,
-  "reviewListeningCount": 14,
+  "reviewListeningCount": 12,
   "activities": [
     {
       "id": "en-voa-welcome",
@@ -64,7 +64,7 @@
         "single_choice",
         "true_false"
       ],
-      "transcriptCharacters": 844,
+      "transcriptCharacters": 0,
       "vocabularyEntries": 0
     },
     {
@@ -97,7 +97,7 @@
         "single_choice",
         "true_false"
       ],
-      "transcriptCharacters": 364,
+      "transcriptCharacters": 0,
       "vocabularyEntries": 0
     },
     {
@@ -130,7 +130,7 @@
         "single_choice",
         "true_false"
       ],
-      "transcriptCharacters": 817,
+      "transcriptCharacters": 0,
       "vocabularyEntries": 0
     },
     {
@@ -162,7 +162,7 @@
         "single_choice",
         "true_false"
       ],
-      "transcriptCharacters": 244,
+      "transcriptCharacters": 0,
       "vocabularyEntries": 0
     },
     {
@@ -195,7 +195,7 @@
         "single_choice",
         "true_false"
       ],
-      "transcriptCharacters": 1189,
+      "transcriptCharacters": 0,
       "vocabularyEntries": 0
     },
     {
@@ -228,7 +228,7 @@
         "single_choice",
         "true_false"
       ],
-      "transcriptCharacters": 1224,
+      "transcriptCharacters": 0,
       "vocabularyEntries": 0
     },
     {
@@ -262,7 +262,7 @@
         "single_choice",
         "true_false"
       ],
-      "transcriptCharacters": 757,
+      "transcriptCharacters": 0,
       "vocabularyEntries": 0
     },
     {
@@ -295,7 +295,7 @@
         "single_choice",
         "true_false"
       ],
-      "transcriptCharacters": 771,
+      "transcriptCharacters": 0,
       "vocabularyEntries": 0
     },
     {
@@ -326,70 +326,7 @@
         "single_choice",
         "true_false"
       ],
-      "transcriptCharacters": 108,
-      "vocabularyEntries": 0
-    },
-    {
-      "id": "en-b1-carbon-footprint",
-      "title": "Your Carbon Footprint Explained",
-      "schemaVersion": "1.0",
-      "language": "en",
-      "level": "B1",
-      "media": {
-        "type": "youtube",
-        "videoId": "a9yO-K8mwL0"
-      },
-      "reviewNotes": [
-        "In die private Arbeitsvorschau aufgenommen. Nicht unabhängig am Audio geprüft; Lösungen, Niveau, Zeitmarken, Quelle und Einbettbarkeit noch zu prüfen.",
-        "Nutzungsrechte von Video und Transkript offen. Keine fachliche Freigabe. Die Quellen- und Prüfbehauptungen der Gemini-Ausgabe sind nicht unabhängig bestätigt."
-      ],
-      "sources": [
-        {
-          "kind": "external",
-          "citation": "BBC News - Climate Change: Your carbon footprint explained · Quellenangabe aus Gemini, ungeprüft.",
-          "url": "https://www.youtube.com/watch?v=a9yO-K8mwL0",
-          "rights": "needs_review"
-        }
-      ],
-      "questions": 8,
-      "questionTypes": [
-        "short_answer",
-        "single_choice",
-        "true_false"
-      ],
-      "transcriptCharacters": 2984,
-      "vocabularyEntries": 0
-    },
-    {
-      "id": "en-b2-secrets-learning-language",
-      "title": "The Secrets of Learning a New Language",
-      "schemaVersion": "1.0",
-      "language": "en",
-      "level": "B2",
-      "media": {
-        "type": "youtube",
-        "videoId": "o_XVt5rdpFY"
-      },
-      "reviewNotes": [
-        "In die private Arbeitsvorschau aufgenommen. Nicht unabhängig am Audio geprüft; Lösungen, Niveau, Zeitmarken, Quelle und Einbettbarkeit noch zu prüfen.",
-        "Nutzungsrechte von Video und Transkript offen. Keine fachliche Freigabe. Die Quellen- und Prüfbehauptungen der Gemini-Ausgabe sind nicht unabhängig bestätigt.",
-        "Gemini nennt 10:46 Minuten Videolänge; Übungszeit vorläufig auf 20 Minuten gesetzt. Rohtext mit mutmaßlichen Erkennungsfehlern: travel facebook/phrasebook; france/Friends; now/no geniuses; space/spaced repetition; memorize/Memrise. Nicht stillschweigend als geprüft korrigiert."
-      ],
-      "sources": [
-        {
-          "kind": "external",
-          "citation": "TED - The secrets of learning a new language | Lýdia Machová · Quellenangabe aus Gemini, ungeprüft.",
-          "url": "https://www.youtube.com/watch?v=o_XVt5rdpFY",
-          "rights": "needs_review"
-        }
-      ],
-      "questions": 10,
-      "questionTypes": [
-        "short_answer",
-        "single_choice",
-        "true_false"
-      ],
-      "transcriptCharacters": 11158,
+      "transcriptCharacters": 0,
       "vocabularyEntries": 0
     },
     {

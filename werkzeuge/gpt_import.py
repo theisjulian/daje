@@ -206,8 +206,12 @@ def source_entry(qid):
     if not q:
         return None
     who = q.get('institution') or q.get('publisher') or ''
-    cit = f"Sachinformationen: {who + ' – ' if who else ''}{q['title']} (abgerufen {q.get('accessed', '')}). Eigene Formulierung; Rahmenhandlung frei erfunden."
-    return {'kind': 'external', 'citation': cit.replace(' (abgerufen )', ''), 'url': q.get('url', ''), 'rights': 'cleared'}
+    # Einheitliches Format (alle Pakete): „Sachangaben nach: Herausgeber: Titel. Abgerufen am TT.MM.JJJJ. Eigener Text, …“
+    acc = q.get('accessed', '')
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', acc):
+        acc = '.'.join(reversed(acc.split('-')))
+    cit = f"Sachangaben nach: {who + ': ' if who else ''}{q['title']}.{' Abgerufen am ' + acc + '.' if acc else ''} Eigener Text, Rahmenhandlung frei erfunden."
+    return {'kind': 'external', 'citation': cit, 'url': q.get('url', ''), 'rights': 'cleared'}
 
 
 def clean_sources(srcs, extra_ids=()):
@@ -225,6 +229,9 @@ def clean_sources(srcs, extra_ids=()):
         e = source_entry(i)
         if e:
             out.append(e)
+    # Dieselbe Webseite nur einmal nennen (die einheitliche externe Angabe hat Vorrang).
+    ext = {e['url'] for e in out if e.get('kind') == 'external' and e.get('url')}
+    out = [e for e in out if e.get('kind') == 'external' or e.get('url') not in ext]
     return [{'kind': 'own', 'citation': 'Eigene Übung (daje).', 'rights': 'own'}] + out
 
 

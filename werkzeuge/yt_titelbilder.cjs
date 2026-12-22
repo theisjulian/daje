@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /* YouTube-Titelbilder für alle Katalogvideos in guter Auflösung herunterladen (läuft im build-Schritt der
    GitHub Action, dort ist YouTube erreichbar). Ergebnis: portal/dist/assets/yt/<ID>.jpg und
-   portal/dist/yt-thumbs.js mit der Liste. Fehlt das Netz, bleibt alles beim Alten. */
+   portal/dist/yt-thumbs.js mit der Liste. Fehlt das Netz, bleibt alles beim Alten.
+   STILLGELEGT (22.12.2026): nicht mehr im Veröffentlichungs-Workflow, weil die Bildrechte bei den Kanälen liegen.
+   Nur für Videos mit geklärten Bildrechten wieder verwenden (und VIDEO_THUMBS in portal.js einschalten). */
 'use strict';
 const fs = require('fs');
 const path = require('path');

@@ -53,7 +53,7 @@
      "id": "g1",
      "options": [
       "accenderle",
-      "comprarle",
+      "ripararle",
       "spegnerle"
      ],
      "answer": "spegnerle"
@@ -70,8 +70,8 @@
     {
      "id": "g3",
      "options": [
-      "palestra",
-      "finestra",
+      "aula",
+      "lezione",
       "classe"
      ],
      "answer": "classe"
@@ -79,8 +79,8 @@
     {
      "id": "g4",
      "options": [
-      "torta",
-      "merenda",
+      "multa",
+      "promessa",
       "proposta"
      ],
      "answer": "proposta"
@@ -89,8 +89,8 @@
      "id": "g5",
      "options": [
       "previsti",
-      "rotti",
-      "stanchi"
+      "vietati",
+      "pagati"
      ],
      "answer": "previsti"
     },
@@ -116,8 +116,8 @@
      "id": "g8",
      "options": [
       "utile",
-      "stanco",
-      "felice"
+      "acceso",
+      "rotto"
      ],
      "answer": "utile"
     },
@@ -133,8 +133,8 @@
     {
      "id": "g10",
      "options": [
-      "sorrisi",
-      "pensieri",
+      "lezioni",
+      "voti",
       "impianti"
      ],
      "answer": "impianti"
@@ -151,8 +151,8 @@
     {
      "id": "g12",
      "options": [
-      "dormito",
-      "pianto",
+      "spento",
+      "acceso",
       "visto"
      ],
      "answer": "visto"
