@@ -37,6 +37,15 @@ const ICONS = {
 };
 // Markenzeichen in der Kopfzeile: das App-Icon (Ohr) unverändert, klein neben dem Namen.
 ICONS.pruefung = ICONS.cils;
+// Kleine Symbole in Schaltflächen (Klassensitzung): gleiche Linienführung wie die Navigation.
+Object.assign(ICONS, {
+  pause: '<path d="M9 5.5v13M15 5.5v13"/>',
+  play: '<path d="M8 5.5v13l10-6.5z"/>',
+  nachricht: '<path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5v-3.5H5.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/>',
+  timer: '<circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.3 1.6M10 3h4M12 3v3.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  stift: ICONS.redaktion
+});
 const DAJE_MARK = '<img class="daje-mark" src="assets/daje-icon.svg" alt="" width="20" height="20">';
 const icon = name =>
   `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
