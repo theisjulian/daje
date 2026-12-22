@@ -52,7 +52,7 @@
    "explanation": "Tempo: prima → congiuntivo passato, adesso / dopo → congiuntivo presente. Modo: so che, secondo me, anche se + indicativo. Stesso soggetto: di + infinito.",
    "explanationHelp": "Zeit: vorher → congiuntivo passato, jetzt / später → congiuntivo presente. Modus: so che, secondo me, anche se + Indikativ. Gleiches Subjekt: di + Infinitiv.",
    "type": "error_correction",
-   "text": "So che il concerto [[g1]] alle nove.\nPenso che ieri Sara [[g2]] in ritardo.\nBenché [[g3]] tardi, restiamo ancora un po’.\nSpero che domani [[g4]] bel tempo.\nSecondo me la band [[g5]] bravissima.\nPenso [[g6]] sbagliato la prima nota.\nTi scrivo il testo affinché tu lo [[g7]] imparare.\nAnche se [[g8]] stanco, Luca viene alle prove.\nTorniamo a casa prima che [[g9]] a piovere.\nCredo che l’anno scorso il festival [[g10]] tre giorni.",
+   "text": "So che la prova [[g1]] alle quattro.\nPenso che ieri Sara [[g2]] in ritardo.\nBenché [[g3]] tardi, restiamo ancora un po’.\nSpero che domani [[g4]] la chitarra nuova.\nSecondo me la band [[g5]] bravissima.\nPenso [[g6]] sbagliato la prima nota.\nTi scrivo il testo affinché tu lo [[g7]] imparare.\nAnche se [[g8]] stanco, Luca viene alle prove.\nTorniamo a casa prima che [[g9]] a piovere.\nCredo che l’anno scorso il festival [[g10]] tre giorni.",
    "errors": [
     {
      "id": "g1",
@@ -77,9 +77,9 @@
     },
     {
      "id": "g4",
-     "wrong": "abbia fatto",
+     "wrong": "sia arrivata",
      "acceptedAnswers": [
-      "faccia"
+      "arrivi"
      ]
     },
     {

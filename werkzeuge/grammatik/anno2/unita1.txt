@@ -149,12 +149,12 @@ Zeilen: 6
 - **cento** non cambia: _duecento, trecento_. **mille** ha il plurale **-mila**: _duemila, tremila_.
 - I numeri si scrivono in una sola parola: _millenovecentonovanta_.
 - **milione** è un nome: _un milione **di** abitanti, due milioni **di** euro_.
-- Gli anni: _**nel** 1492_ (nel millequattrocentonovantadue), _nel 2006_ (nel duemilasei).
+- Gli anni: _**nel** 1815_ (nel milleottocentoquindici), _nel 2008_ (nel duemilaotto).
 - I prezzi: _3,50 € = tre euro e cinquanta_. **euro** non cambia: _duecento euro_.
 #regel-de
 **cento** bleibt unverändert (duecento, trecento). **mille** hat den Plural **-mila** (duemila, diecimila). Zahlen schreibt man in einem Wort.
 **milione** ist ein Nomen: _un milione **di** abitanti_, Plural _due milioni_.
-Jahreszahlen: Anders als im Deutschen („neunzehnhundertneunzig“) sagt man **mille**novecentonovanta, und das Jahr steht mit **nel**: _nel 1990_.
+Jahreszahlen: Anders als im Deutschen („neunzehnhundertsiebzig“) sagt man **mille**novecentosettanta, und das Jahr steht mit **nel**: _nel 1970_.
 Preise: _tre euro e cinquanta_; **euro** hat keine Pluralform.
 
 %übung leicht | Cifre e parole
@@ -234,11 +234,11 @@ centomila
 un milione
 due milioni
 ?ordnen | Metti gli anni in ordine: comincia con l’anno più lontano da oggi. || Ordne die Jahre: Beginne mit dem Jahr, das am weitesten zurückliegt.
-millequattrocentonovantadue
-milleottocentosessantuno
-millenovecentoquarantasei
-millenovecentonovanta
-duemilasei
+milleduecentosessantacinque
+millecinquecentotrentadue
+milleottocentoquindici
+millenovecentosessantotto
+duemilaventi
 
 %übung schwer | Dieci errori con i numeri
 ?fehler | Correggi l’errore in ogni frase. || Korrigiere den Fehler in jedem Satz.
@@ -273,7 +273,7 @@ Un biglietto per il concerto costa cinquanta euro. Quanto costano quattro biglie
 Il paese ha novecento abitanti. Arrivano cento persone nuove. Quanti abitanti ha adesso? | mille | mille abitanti
 Il motorino costa mille euro. Marta ha già settecento euro. Quanti euro mancano? | trecento | trecento euro
 Lo stadio ha diecimila posti. Oggi ci sono ottomila persone. Quanti posti sono liberi? | duemila | duemila posti
-Una città ha cinquecentomila abitanti e un’altra città anche. Quanti abitanti hanno insieme? | un milione | un milione di abitanti
+Due città hanno cinquecentomila abitanti ciascuna. Quanti abitanti hanno insieme? | un milione | un milione di abitanti
 La nonna è nata nel millenovecentocinquanta. In che anno ha compiuto cinquant’anni? Nel … | duemila | Nel duemila.
 Un telefono costa trecento euro. Quanto costano tre telefoni? … euro | novecento | novecento euro
 Il viaggio è lungo milleduecento chilometri. Abbiamo già fatto settecento chilometri. Quanti chilometri mancano? | cinquecento | cinquecento chilometri
@@ -499,7 +499,7 @@ E oggi? Anche oggi, per fortuna, la domenica (mangiare) [si mangiano] le lasagne
 %übung schwer | Regole e abitudini
 ?ergaenzen | Rispondi con si + verbo al presente. || Antworte mit si + Verb im Präsens.
 I biglietti del treno? … alla stazione. (comprare) | si comprano | Si comprano alla stazione.
-Il tiramisù? … con il mascarpone. (fare) | si fa con | Si fa con il mascarpone.
+Il tiramisù? … con il mascarpone. (fare) | si fa | Si fa con il mascarpone.
 Le lasagne? … calde. (mangiare) | si mangiano | Si mangiano calde.
 La parola «perché»? … con l’accento. (scrivere) | si scrive | Si scrive con l’accento.
 ?frei | Un ragazzo italiano arriva nella tua scuola. Spiega 5 regole o abitudini con si. || Ein italienischer Junge kommt an deine Schule. Erkläre 5 Regeln oder Gewohnheiten mit si.
@@ -734,12 +734,12 @@ Quel giorno noi quattro (divertirsi) [ci siamo divertiti] come una volta.
 ! Sara e sua cugina → -e (preparate); con Leo e Dario → -i (divertiti). || Sara und ihre Cousine → -e (preparate); mit Leo und Dario → -i (divertiti).
 
 %übung schwer | Una giornata speciale
-?ordnen | Metti le parole in ordine: „Gestern Abend bin ich nicht sofort eingeschlafen.“ || Bringe die Wörter in die richtige Reihenfolge.
-Ieri sera
+?ordnen | Metti le parole in ordine: „Leute, warum habt ihr euch nicht amüsiert?“ || Bringe die Wörter in die richtige Reihenfolge.
+Ragazzi,
+perché
 non
-mi sono
-addormentato
-subito.
+vi siete
+divertiti?
 ?frei | Racconta una giornata speciale (una gita, una festa, il primo giorno di scuola). Usa almeno 5 verbi riflessivi al passato prossimo. || Erzähle von einem besonderen Tag (Ausflug, Fest, erster Schultag). Verwende mindestens 5 reflexive Verben im passato prossimo.
 Sabato scorso mi sono svegliata presto perché c’era la gita della classe. Mi sono preparata in fretta e mi sono messa le scarpe da ginnastica. Alla stazione mi sono incontrata con le mie amiche. In treno ci siamo sedute vicino alla finestra. A Verona ci siamo divertite molto e non ci siamo annoiate mai.
 Zeilen: 6

@@ -147,7 +147,7 @@ La mamma a me: «Telefona subito in ufficio!» → La mamma mi dice … | di tel
 Matteo a me: «Quando cominci a lavorare?» → Matteo mi chiede … | quando comincio a lavorare | Matteo mi chiede quando comincio a lavorare.
 Giulia: «Mi piace lavorare con i bambini.» → Giulia dice … | che le piace lavorare con i bambini | Giulia dice che le piace lavorare con i bambini.
 Il capo a noi: «Non usate il cellulare!» → Il capo ci dice … | di non usare il cellulare | Il capo ci dice di non usare il cellulare.
-Chiara e Anna: «Cerchiamo un lavoro per l’estate.» → Chiara e Anna dicono … | che cercano un lavoro per l’estate | Chiara e Anna dicono che cercano un lavoro per l’estate.
+Chiara e Anna: «Facciamo un corso di cucina.» → Chiara e Anna dicono … | che fanno un corso di cucina | Chiara e Anna dicono che fanno un corso di cucina.
 Davide a me: «Puoi aiutarmi con la lettera?» → Davide mi chiede … | se posso aiutarlo con la lettera/se lo posso aiutare con la lettera | Davide mi chiede se posso aiutarlo con la lettera.
 La nonna a me: «Perché non mi scrivi mai?» → La nonna mi chiede … | perché non le scrivo mai | La nonna mi chiede perché non le scrivo mai.
 
@@ -429,7 +429,7 @@ La sua pizza è davvero {buona*|bene|buono}.
 #lehrplan Jgst. 9 · Steigerung des Adverbs
 #regel
 Anche gli **avverbi** hanno il comparativo: **più / meno** + avverbio + **di**.
-- _Luca corre **più velocemente di** Marco._
+- _Il treno va **più velocemente della** macchina._
 - _Oggi lavoro **meno attentamente di** ieri._
 **Forme irregolari:**
 | bene | **meglio** | benissimo |
@@ -440,7 +440,7 @@ _Sara canta **meglio di** me. · Devi studiare **di più**. · Studio **più di*
 **Il più … possibile:** _Rispondi **il più presto possibile**!_
 **Attenzione:** **migliore / peggiore** sono aggettivi (con un nome), **meglio / peggio** sono avverbi (con un verbo): _Cerco un lavoro **migliore**. · Adesso lavoro **meglio**._
 #regel-de
-Auch **Adverbien** werden gesteigert: **più / meno** + Adverb + **di** (als): _più velocemente di Marco_.
+Auch **Adverbien** werden gesteigert: **più / meno** + Adverb + **di** (als): _più velocemente della macchina_.
 Unregelmäßig: _bene → **meglio**_ (besser), _male → **peggio**_ (schlechter), _molto → **di più**_ (mehr), _poco → **di meno**_ (weniger). Sehr gut / sehr schlecht: _benissimo, malissimo_. Vor dem Vergleichswort ohne _di_: _Studio più di te._
 „So … wie möglich“: **il più** + Adverb + **possibile**.
 Achtung: Das Deutsche sagt beide Male „besser“ – das Italienische trennt: **migliore** (Adjektiv, beim Nomen: _un lavoro migliore_) und **meglio** (Adverb, beim Verb: _lavoro meglio_).
@@ -492,7 +492,7 @@ Ho dormito {malissimo*|benissimo|meglio}: sono stanchissimo.
 - Dovresti studiare più molto.
 - Dovresti studiare il più.
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
-Luca corre più velocemente {di*|che|come} Marco.
+Mia sorella nuota più velocemente {di*|che|come} me.
 Hai risposto {benissimo*|buonissimo|molto benissimo}.
 Parla {più lentamente*|più lentamento|lentamente più}, per favore.
 ! meglio / peggio con un verbo, migliore / peggiore con un nome; «als» = di. || meglio / peggio beim Verb, migliore / peggiore beim Nomen; „als“ = di.
@@ -552,7 +552,7 @@ Chiara canta [migliore=>meglio] di me.
 Sara ha voti [meglio=>migliori] dei miei.
 Oggi la squadra ha giocato [peggiore=>peggio] di ieri.
 Marco nuota [più bene=>meglio] di Luca.
-Luca corre più velocemente [che=>di] Marco.
+Il treno arriva più rapidamente [che l’autobus=>dell’autobus].
 Rispondi il più presto [possibilmente=>possibile]!
 Per l’esame devo studiare [più molto=>di più].
 Il nuovo capo spiega le regole [più chiaro=>più chiaramente] del vecchio.

@@ -52,7 +52,7 @@
    "explanation": "Mai molto + -issimo; ottimo e pessimo sono già superlativi; dopo un verbo come mangiare o dormire serve l’avverbio (benissimo, pochissimo).",
    "explanationHelp": "Nie molto + -issimo; ottimo und pessimo sind schon Superlative; nach einem Verb wie mangiare oder dormire steht das Adverb (benissimo, pochissimo).",
    "type": "error_correction",
-   "text": "La Fontana di Trevi è [[g1]].\nLe strade sono [[g2]].\nIl Foro Romano è [[g3]].\nIl gelato è [[g4]].\nI miei compagni sono [[g5]].\nA Roma abbiamo mangiato [[g6]].\nLe ragazze sono [[g7]].\nIeri ho dormito [[g8]].\nIeri il tempo era [[g9]].",
+   "text": "La Basilica di San Pietro è [[g1]].\nLe strade sono [[g2]].\nIl Foro Romano è [[g3]].\nIl gelato è [[g4]].\nI miei compagni sono [[g5]].\nIn quella trattoria si mangia [[g6]].\nLe ragazze sono [[g7]].\nIeri ho dormito [[g8]].\nIeri il tempo era [[g9]].",
    "errors": [
     {
      "id": "g1",

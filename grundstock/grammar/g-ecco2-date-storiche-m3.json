@@ -41,8 +41,8 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 43,
-  "rule": "**Gli anni** si leggono come numeri normali e si scrivono in una sola parola: _1492 = millequattrocentonovantadue_, _1861 = milleottocentosessantuno_, _2002 = duemiladue_. Attenzione all’accento: _settecentocinquanta**tré**_.\n| **nel** + anno | _**Nel** 1989 è caduto il Muro di Berlino._ (**nell’**80 d.C., **nell’**Ottocento) |\n| **il** + giorno + mese + anno | _**il** 2 giugno 1946_ (ma: _il **primo** maggio_) |\n| **dal** … **al** … | _**dal** 1939 **al** 1945_ |\n| … anni **fa** | _più di cinquecento anni **fa**_ |\n| **a.C.** / **d.C.** | avanti Cristo / dopo Cristo: _nel 753 a.C._ |\n**I secoli** hanno due nomi:\n| il Duecento = il XIII (tredicesimo) secolo | il Trecento = il XIV (quattordicesimo) secolo |\n| il Quattrocento = il XV (quindicesimo) secolo | il Cinquecento = il XVI (sedicesimo) secolo |\n| il Seicento = il XVII (diciassettesimo) secolo | il Settecento = il XVIII (diciottesimo) secolo |\n| l’Ottocento = il XIX (diciannovesimo) secolo | il Novecento = il XX (ventesimo) secolo |\n_Il 1492 è un anno del Quattrocento, cioè del quindicesimo secolo. Oggi siamo nel ventunesimo (XXI) secolo._\n**Numeri romani:** I = 1, V = 5, X = 10: XIII = 13, XIV = 14, XV = 15, XIX = 19, XX = 20, XXI = 21.",
-  "ruleHelp": "**Jahreszahlen** liest man wie normale Zahlen und schreibt sie in einem Wort: 1492 = _millequattrocentonovantadue_ (nicht wie im Deutschen „vierzehnhundert…“).\n„Im Jahr 1989“ = **nel** 1989 (nell’80, nell’Ottocento); Datum mit **il**: _il 2 giugno 1946_ (ohne Präposition, nicht „al“); „von … bis“ = **dal … al**; „vor 500 Jahren“ = _cinquecento anni **fa**_ (fa steht hinten!). a.C. = v. Chr., d.C. = n. Chr.\n**Jahrhunderte:** _il Quattrocento_ = die 1400er-Jahre = _il quindicesimo secolo_ (15. Jahrhundert), _il Novecento_ = _il ventesimo secolo_ (20. Jahrhundert). Jahrhunderte schreibt man oft mit römischen Zahlen: _il XX secolo_."
+  "rule": "**Gli anni** si leggono come numeri normali e si scrivono in una sola parola: _1527 = millecinquecentoventisette_, _1848 = milleottocentoquarantotto_, _2010 = duemiladieci_. Attenzione all’accento: _milleduecentotrenta**tré**_.\n| **nel** + anno | _**Nel** 1969 l’uomo è arrivato sulla Luna._ (davanti a vocale: **nell’**8 d.C., **nell’**Ottocento) |\n| **il** + giorno + mese + anno | _**il** 25 aprile 1945_ (ma: _il **primo** maggio_) |\n| **dal** … **al** … | _**dal** 1915 **al** 1918_ |\n| … anni **fa** | _duecento anni **fa**_ |\n| **a.C.** / **d.C.** | avanti Cristo / dopo Cristo: _nel 44 a.C._ |\n**I secoli** hanno due nomi:\n| il Duecento = il XIII (tredicesimo) secolo | il Trecento = il XIV (quattordicesimo) secolo |\n| il Quattrocento = il XV (quindicesimo) secolo | il Cinquecento = il XVI (sedicesimo) secolo |\n| il Seicento = il XVII (diciassettesimo) secolo | il Settecento = il XVIII (diciottesimo) secolo |\n| l’Ottocento = il XIX (diciannovesimo) secolo | il Novecento = il XX (ventesimo) secolo |\n_Il 1478 è un anno del Quattrocento, cioè del quindicesimo secolo. Oggi siamo nel ventunesimo (XXI) secolo._\n**Numeri romani:** I = 1, V = 5, X = 10: XIII = 13, XIV = 14, XV = 15, XIX = 19, XX = 20, XXI = 21.",
+  "ruleHelp": "**Jahreszahlen** liest man wie normale Zahlen und schreibt sie in einem Wort: 1527 = _millecinquecentoventisette_ (nicht wie im Deutschen „fünfzehnhundert…“).\n„Im Jahr 1969“ = **nel** 1969 (vor Vokal: nell’8 d.C., nell’Ottocento); Datum mit **il**: _il 25 aprile 1945_ (ohne Präposition, nicht „al“); „von … bis“ = **dal … al**; „vor 200 Jahren“ = _duecento anni **fa**_ (fa steht hinten!). a.C. = v. Chr., d.C. = n. Chr.\n**Jahrhunderte:** _il Quattrocento_ = die 1400er-Jahre = _il quindicesimo secolo_ (15. Jahrhundert), _il Novecento_ = _il ventesimo secolo_ (20. Jahrhundert). Jahrhunderte schreibt man oft mit römischen Zahlen: _il XX secolo_."
  },
  "questions": [
   {
@@ -53,59 +53,59 @@
    "items": [
     {
      "id": "s1",
-     "start": "Quando è arrivato Colombo in America? (1492)",
+     "start": "Quando è nato Dante Alighieri? (1265)",
      "acceptedAnswers": [
-      "nel 1492"
+      "nel 1265"
      ],
-     "modelAnswer": "Colombo è arrivato in America nel 1492."
+     "modelAnswer": "Dante Alighieri è nato nel 1265."
     },
     {
      "id": "s2",
-     "start": "Quando è caduto il Muro di Berlino? (1989)",
+     "start": "Quando è arrivato l’uomo sulla Luna? (1969)",
      "acceptedAnswers": [
-      "nel 1989"
+      "nel 1969"
      ],
-     "modelAnswer": "Il Muro di Berlino è caduto nel 1989."
+     "modelAnswer": "L’uomo è arrivato sulla Luna nel 1969."
     },
     {
      "id": "s3",
-     "start": "Quando hanno scelto la repubblica gli italiani? (2 giugno 1946)",
+     "start": "Quando è morto Giulio Cesare? (15 marzo 44 a.C.)",
      "acceptedAnswers": [
-      "il 2 giugno 1946"
+      "il 15 marzo"
      ],
-     "modelAnswer": "Gli italiani hanno scelto la repubblica il 2 giugno 1946."
+     "modelAnswer": "Giulio Cesare è morto il 15 marzo del 44 a.C."
     },
     {
      "id": "s4",
-     "start": "Da quando a quando è durata la seconda guerra mondiale? (1939 → 1945)",
+     "start": "Da quando a quando è vissuto Leonardo da Vinci? (1452 → 1519)",
      "acceptedAnswers": [
-      "dal 1939 al 1945"
+      "dal 1452 al 1519"
      ],
-     "modelAnswer": "La seconda guerra mondiale è durata dal 1939 al 1945."
+     "modelAnswer": "Leonardo da Vinci è vissuto dal 1452 al 1519."
     },
     {
      "id": "s5",
-     "start": "Quando hanno inaugurato il Colosseo i Romani? (80 d.C.)",
+     "start": "Quando è diventato imperatore Carlo Magno? (800)",
      "acceptedAnswers": [
-      "nell’80"
+      "nell’800"
      ],
-     "modelAnswer": "I Romani hanno inaugurato il Colosseo nell’80 d.C."
+     "modelAnswer": "Carlo Magno è diventato imperatore nell’800."
     },
     {
      "id": "s6",
-     "start": "Da quando si paga con l’euro in Italia? (2002 → oggi)",
+     "start": "Da quando Roma è la capitale d’Italia? (1871 → oggi)",
      "acceptedAnswers": [
-      "dal 2002"
+      "dal 1871"
      ],
-     "modelAnswer": "In Italia si paga con l’euro dal 2002."
+     "modelAnswer": "Roma è la capitale d’Italia dal 1871."
     },
     {
      "id": "s7",
-     "start": "Quando hanno firmato i Trattati di Roma? (1957)",
+     "start": "Quando ci sono state le Olimpiadi a Roma? (1960)",
      "acceptedAnswers": [
-      "nel 1957"
+      "nel 1960"
      ],
-     "modelAnswer": "Hanno firmato i Trattati di Roma nel 1957."
+     "modelAnswer": "Le Olimpiadi a Roma ci sono state nel 1960."
     },
     {
      "id": "s8",

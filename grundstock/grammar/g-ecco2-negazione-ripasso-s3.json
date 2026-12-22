@@ -58,7 +58,7 @@
    "prompt": "Controlla: quale parola è giusta?",
    "promptHelp": "Prüfe: Welches Wort ist richtig?",
    "type": "gap_choice",
-   "text": "Non ho [[g1]] passato una giornata così tranquilla.\n[[g2]] mi ha cercato.\nNon avevo né il telefono [[g3]] il computer.\nAlle dieci di sera non ero [[g4]] stanco.",
+   "text": "Non ho [[g1]] chattato così poco.\n[[g2]] mi ha telefonato.\nNon usavo né il tablet [[g3]] la TV.\nA mezzanotte non dormivo [[g4]].",
    "gaps": [
     {
      "id": "g1",

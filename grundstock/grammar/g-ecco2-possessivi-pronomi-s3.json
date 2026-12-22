@@ -60,7 +60,7 @@
    "explanation": "Come soggetto il pronome ha sempre l’articolo: il suo, i suoi, la sua.",
    "explanationHelp": "Als Subjekt hat das Pronomen immer den Artikel: il suo, i suoi, la sua.",
    "type": "gap_choice",
-   "text": "Mio fratello è piccolo, [[g1]] è già grande.\nI miei genitori lavorano in ufficio, [[g2]] hanno un negozio.\nLa mia scuola comincia alle otto, [[g3]] alle otto e mezza.\n[[g4]] sorella studia a Pisa.\nLe mie materie preferite sono inglese e arte, [[g5]] sono matematica e fisica.",
+   "text": "Mio padre lavora in banca, [[g1]] in un ristorante.\nI miei nonni abitano a Roma, [[g2]] a Bari.\nLa mia camera è piccola, [[g3]] è grande.\n[[g4]] sorella studia a Pisa.\nLe mie vacanze cominciano a luglio, [[g5]] a giugno.",
    "gaps": [
     {
      "id": "g1",

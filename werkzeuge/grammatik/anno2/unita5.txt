@@ -403,8 +403,8 @@ Zeilen: 6
 **Ne** sostituisce una **quantità** o **di + cosa**:
 - _– Quanti fratelli hai? – **Ne** ho due. Non **ne** ho._
 - parlare **di**, avere bisogno **di**: _– Parlate **della scuola**? – Sì, **ne** parliamo spesso._
-| c’è + ne → **ce n’è** | _– C’è una farmacia? – Sì, **ce n’è** una._ |
-| ci sono + ne → **ce ne sono** | _– Ci sono biscotti? – Sì, **ce ne sono** tre._ |
+| c’è + ne → **ce n’è** | _– C’è un supermercato? – Sì, **ce n’è** uno._ |
+| ci sono + ne → **ce ne sono** | _– Ci sono panini? – Sì, **ce ne sono** tre._ |
 | **ci vuole** + singolare | _**Ci vuole** un’ora._ |
 | **ci vogliono** + plurale | _**Ci vogliono** due ore._ |
 **Posizione:** prima del verbo (_Non **ci** vado. **Ne** prendo due._) o attaccati all’infinito (_Voglio andar**ci**. Voglio comprar**ne** due._).
@@ -417,12 +417,12 @@ Stellung: vor dem konjugierten Verb oder an den Infinitiv angehängt: _Voglio an
 %übung leicht | Ci o ne?
 ?auswahl | Scegli: ci o ne? || Wähle: ci oder ne?
 – Vai spesso dai nonni? – Sì, {ci*|ne} vado ogni domenica.
-– Quanti fratelli hai? – {Ne*|Ci} ho due.
+– Quanti cugini hai? – {Ne*|Ci} ho cinque.
 – Vuoi un po’ di pane? – Sì, {ne*|ci} prendo un pezzo.
 – Sei mai stato a Roma? – No, non {ci*|ne} sono mai stato.
 – Hai francobolli? – No, non {ne*|ci} ho.
-– Pensi al futuro? – Sì, {ci*|ne} penso spesso.
-– Parlate della scuola? – Sì, {ne*|ci} parliamo sempre.
+– Pensi all’esame di domani? – Sì, {ci*|ne} penso tutto il tempo.
+– Parlate spesso del vostro viaggio? – Sì, {ne*|ci} parliamo sempre.
 – Credi all’oroscopo? – No, non {ci*|ne} credo.
 – Quando andate in biblioteca? – {Ci*|Ne} andiamo domani.
 – Hai bisogno del computer? – Sì, {ne*|ci} ho bisogno adesso.
@@ -444,8 +444,8 @@ Parli spesso del tuo lavoro? = No, non ne parlo mai.
 %übung leicht | Ci vuole o ci vogliono?
 ?sortieren | Che cosa va bene: ci vuole o ci vogliono? || Was passt: ci vuole oder ci vogliono?
 Kategorien: a=Ci vuole …; b=Ci vogliono …
-un’ora > a
-due ore > b
+mezz’ora > a
+tre ore > b
 molta pazienza > a
 tre uova > b
 un computer > a
@@ -463,7 +463,7 @@ gli occhiali > b
 – Ci sono studenti nuovi? – Sì, {ce ne sono*|ce n’è} due.
 – C’è ancora pizza? – Sì, {ce n’è*|ce ne sono} ancora un po’.
 – Quanti telefoni ci sono a casa tua? – {Ce ne sono*|Ce n’è} cinque.
-– C’è una farmacia qui vicino? – Sì, {ce n’è*|ce ne sono} una in piazza.
+– C’è una fermata dell’autobus qui vicino? – Sì, {ce n’è*|ce ne sono} una in piazza.
 – Ci sono errori nel testo? – No, non {ce ne sono*|ce n’è}.
 – C’è ancora succo? – No, non {ce n’è*|ce ne sono} più.
 ! c’è + ne → **ce n’è** (singolare). ci sono + ne → **ce ne sono** (plurale). || c’è + ne → **ce n’è** (Singular). ci sono + ne → **ce ne sono** (Plural).
@@ -488,7 +488,7 @@ gli occhiali > b
 – Quanti messaggi scrivi al giorno? (cinquanta) – … | ne scrivo cinquanta | Ne scrivo cinquanta.
 – Sei mai stata a Venezia? – No, … | non ci sono mai stata/non ci sono stata | No, non ci sono mai stata.
 – Hai fratelli? – No, … | non ne ho | No, non ne ho.
-– Pensi spesso al futuro? – Sì, … | ci penso | Sì, ci penso spesso.
+– Pensi spesso agli esami? – Sì, … | ci penso | Sì, ci penso spesso.
 – Parlate mai di politica? – No, … | non ne parliamo | No, non ne parliamo mai.
 – Quanto tempo ci vuole per andare a scuola? (dieci minuti) – … | ci vogliono dieci minuti | Ci vogliono dieci minuti.
 – Quante lingue parli? (tre) – … | ne parlo tre | Ne parlo tre.
@@ -529,10 +529,10 @@ Per imparare bene una lingua [ci vogliono] molti anni.
 
 %übung schwer | Dieci errori
 ?fehler | In ogni riga c’è un errore con ci o ne. Correggi. || In jeder Zeile steckt ein Fehler bei ci oder ne. Korrigiere.
-– Vai a Roma? – Sì, [ne=>ci] vado domani.
+– Vai a Napoli quest’estate? – Sì, [ne=>ci] vado a luglio.
 – Io ho tre gatti. – Io [ci=>ne] ho due.
 Per fare i compiti ci [vuole=>vogliono] due ore.
-– Credi all’oroscopo? – No, non [ne=>ci] credo.
+– Credi ai fantasmi? – No, non [ne=>ci] credo.
 – Ci sono ancora mele? – Sì, [ci ne=>ce ne] sono tre.
 Il concerto è a Bologna e voglio [ci andare=>andarci] con Sara.
 – Quanti anni hai? – [Ho=>Ne ho] quindici.
