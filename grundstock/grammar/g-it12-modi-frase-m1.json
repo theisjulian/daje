@@ -57,20 +57,25 @@
      "id": "g1",
      "acceptedAnswers": [
       "pensassimo",
-      "avessimo pensato"
+      "avessimo pensato",
+      "non pensassimo",
+      "non avessimo pensato"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
       "temessi",
-      "avessi temuto"
+      "avessi temuto",
+      "non temessi",
+      "non avessi temuto"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "valga"
+      "valga",
+      "non valga"
      ]
     },
     {
@@ -97,7 +102,8 @@
      "id": "g7",
      "acceptedAnswers": [
       "conosca",
-      "abbia mai conosciuto"
+      "abbia mai conosciuto",
+      "abbia conosciuto"
      ]
     },
     {
@@ -118,7 +124,9 @@
      "id": "g10",
      "acceptedAnswers": [
       "prevedessero",
-      "avessero previsto"
+      "avessero previsto",
+      "non prevedessero",
+      "non avessero previsto"
      ]
     }
    ]

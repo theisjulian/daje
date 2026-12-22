@@ -378,16 +378,16 @@ Che abbia ragione lui? = Forse ha ragione lui: ci sto pensando.
 
 %übung mittel | Più di quanto pensassi
 ?luecke | Completa con la forma giusta del verbo (scritto curato). || Ergänze die richtige Verbform (sorgfältiges Schriftitalienisch).
-Il viaggio è stato più lungo di quanto (pensare, noi) [pensassimo/avessimo pensato].
-L’esame era meno difficile di quanto (temere, io) [temessi/avessi temuto].
-Questo telefono costa più di quanto (valere) [valga].
+Il viaggio è stato più lungo di quanto (pensare, noi) [pensassimo/avessimo pensato/non pensassimo/non avessimo pensato].
+L’esame era meno difficile di quanto (temere, io) [temessi/avessi temuto/non temessi/non avessi temuto].
+Questo telefono costa più di quanto (valere) [valga/non valga].
 La situazione è più complessa di quanto (sembrare) [sembri/non sembri].
 È andata proprio come (immaginare, io) [immaginavo/avevo immaginato].
 Cerco un’app che mi (aiutare) [aiuti] a organizzare lo studio.
-È la persona più generosa che io (conoscere) [conosca/abbia mai conosciuto].
+È la persona più generosa che io (conoscere) [conosca/abbia mai conosciuto/abbia conosciuto].
 Non conosco nessuno che (avere) [abbia] il coraggio di dirglielo.
 Ho letto un articolo che (spiegare) [spiega/spiegava/ha spiegato] bene il problema.
-Il concerto è stato meno affollato di quanto (prevedere, gli organizzatori) [prevedessero/avessero previsto].
+Il concerto è stato meno affollato di quanto (prevedere, gli organizzatori) [prevedessero/avessero previsto/non prevedessero/non avessero previsto].
 ! di quanto + congiuntivo (con la concordanza dei tempi: è stato … pensassimo); come + indicativo. Relative: congiuntivo per una caratteristica cercata, dopo il superlativo e dopo «nessuno che»; indicativo per un fatto reale (l’articolo che ho letto). || di quanto + Konjunktiv (Zeitenfolge beachten); come + Indikativ. Relativsatz: Konjunktiv bei gesuchter Eigenschaft, nach Superlativ und Verneinung; Indikativ bei realem Bezug.
 
 %übung mittel | Desideri, dubbi, permessi
@@ -412,7 +412,7 @@ Magari [ho=>avessi] più tempo libero!
 Luca non risponde ai messaggi: che [ha=>abbia] perso il telefono?
 Abbiamo trovato una guida che [parli=>parla] tedesco.
 Cerco qualcuno che mi [presta=>presti] una bicicletta per domani.
-Il nuovo prof è severo come ci [avessero detto=>avevano detto].
+Il nuovo prof è severo come ci [avessero detto=>avevano detto/hanno detto].
 ! Indicativo per ciò che esiste ed è noto (un ristorante, la guida trovata) e dopo «come». Congiuntivo dopo il superlativo, dopo «nessuno che», per una caratteristica cercata, dopo «di quanto», nei desideri e nei dubbi. || Indikativ bei Bekanntem/Realem und nach „come“; Konjunktiv nach Superlativ, Verneinung, bei gesuchter Eigenschaft, nach „di quanto“, in Wünschen und Zweifeln.
 
 %übung schwer | Riformula
@@ -424,5 +424,5 @@ Vorrei tanto che i miei amici venissero con me. → Magari … | venissero | Mag
 Forse Giulia ha dimenticato l’appuntamento? Me lo chiedo. → Che Giulia … | abbia dimenticato | Che Giulia abbia dimenticato l’appuntamento?
 Non mi importa se vanno via: possono andare. → Che … | vadano/se ne vadano | Che se ne vadano pure!
 Ci serve una persona; deve conoscere bene l’inglese. → Ci serve una persona che … | conosca | Ci serve una persona che conosca bene l’inglese.
-Credevo che la riunione durasse meno. → La riunione è durata più di quanto … | credessi/pensassi/avessi creduto/avessi pensato | La riunione è durata più di quanto credessi.
+Credevo che la riunione durasse meno. → La riunione è durata più di quanto … | credessi/pensassi/avessi creduto/avessi pensato/immaginassi/mi aspettassi | La riunione è durata più di quanto credessi.
 ! di quanto + congiuntivo imperfetto o trapassato dopo un tempo passato; nessuno che / il più … che / una persona che (cercata) + congiuntivo; magari + congiuntivo imperfetto; che + congiuntivo per il dubbio e il permesso. || di quanto + Konjunktiv (Vergangenheit: imperfetto/trapassato); nach Verneinung, Superlativ, gesuchter Eigenschaft Konjunktiv; magari + congiuntivo imperfetto; che + Konjunktiv für Zweifel und Erlaubnis.

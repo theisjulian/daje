@@ -1,0 +1,129 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-numeri-collettivi-s1",
+ "title": "Trova gli errori",
+ "language": "it",
+ "level": "A2",
+ "description": "Una decina, un centinaio, un paio: i numeri collettivi · Trova gli errori · livello difficile.",
+ "topics": [
+  "Una decina, un centinaio, un paio: i numeri collettivi",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Wortschatz: Kollektivzahlen (z. B. decina, centinaio, migliaia; dazu paio, dozzina, ventina …)"
+ },
+ "grammar": {
+  "topic": "ecco2-numeri-collettivi",
+  "topicTitle": "Una decina, un centinaio, un paio: i numeri collettivi",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 31,
+  "rule": "I **numeri collettivi** indicano una **quantità** (spesso **circa**). Dopo il numero collettivo c’è **di**:\n| **un paio di** | due (o pochi) | _un paio di scarpe · un paio di giorni_ |\n| **una decina di** | circa dieci | _una decina di studenti_ |\n| **una dozzina di** | dodici | _una dozzina di uova_ |\n| **una ventina, una trentina … di** | circa 20, 30 … | _una ventina di minuti · una cinquantina d’anni_ |\n| **un centinaio di** | circa cento | _un centinaio di persone_ |\n| **un migliaio di** | circa mille | _un migliaio di turisti_ |\n**Attenzione al plurale (femminile!):** un paio → due **paia** · un centinaio → **centinaia** · un migliaio → **migliaia**: _due paia di jeans · centinaia di libri · migliaia di persone_.\nDavanti a vocale: _un’ottantina d’anni_.",
+  "ruleHelp": "**Sammelzahlen** geben eine (meist ungefähre) Menge an; danach steht **di**: _un paio di_ (ein paar, ein Paar), _una decina di_ (etwa zehn), _una dozzina di_ (ein Dutzend), _una ventina di_ (etwa zwanzig), _un centinaio di_ (etwa hundert), _un migliaio di_ (etwa tausend).\n**Achtung:** Der Plural ist unregelmäßig und **weiblich**: _due paia_, _centinaia_, _migliaia_ (Hunderte, Tausende). Vor Vokal mit Apostroph: _un’ottantina d’anni_ (etwa 80 Jahre)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Correggi gli otto errori.",
+   "promptHelp": "Korrigiere die acht Fehler.",
+   "explanation": "paia, migliaia, centinaia al plurale · una decina, una dozzina (femminile) · un’ottantina (apostrofo) · un paio di + nome · un centinaio (singolare, maschile).",
+   "explanationHelp": "Plural: paia, migliaia, centinaia; una decina, una dozzina; un’ottantina mit Apostroph; un paio di + Nomen; un centinaio (Singular).",
+   "type": "error_correction",
+   "text": "Ho due [[g1]] di occhiali da sole.\nAl festival c’erano [[g2]] di fan.\nTorno tra [[g3]] di minuti.\nAbbiamo comprato [[g4]] di uova.\nLa nonna ha [[g5]] d’anni.\nHo letto [[g6]] quest’estate.\nAllo stadio c’erano [[g7]] di tifosi.\nIn biblioteca ci sono [[g8]] di libri nuovi.",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "paio",
+     "acceptedAnswers": [
+      "paia"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "migliaie",
+     "acceptedAnswers": [
+      "migliaia"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "un decina",
+     "acceptedAnswers": [
+      "una decina"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "un dozzina",
+     "acceptedAnswers": [
+      "una dozzina"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "un ottantina",
+     "acceptedAnswers": [
+      "un’ottantina"
+     ]
+    },
+    {
+     "id": "g6",
+     "wrong": "un paio libri",
+     "acceptedAnswers": [
+      "un paio di libri"
+     ]
+    },
+    {
+     "id": "g7",
+     "wrong": "centinaio",
+     "acceptedAnswers": [
+      "centinaia"
+     ]
+    },
+    {
+     "id": "g8",
+     "wrong": "una centinaia",
+     "acceptedAnswers": [
+      "un centinaio",
+      "centinaia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Descrivi la tua scuola o il tuo paese con quattro o cinque numeri collettivi.",
+   "promptHelp": "Beschreibe deine Schule oder deinen Ort mit vier oder fünf Sammelzahlen.",
+   "type": "open_answer",
+   "modelAnswer": "La mia scuola è grande: ci sono un migliaio di studenti e un centinaio di professori. Nella mia classe siamo una ventina. Il mio paese è piccolo: ci abitano un paio di migliaia di persone. In centro ci sono una decina di negozi e un paio di bar.",
+   "lines": 5
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Wie viele Personen sind ungefähr in eurer Schule, eurer Klasse, eurem Ort? Antwortet mit _una ventina, un centinaio, un migliaio …_"
+  ]
+ }
+}

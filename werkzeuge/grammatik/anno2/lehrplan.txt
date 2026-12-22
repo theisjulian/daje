@@ -5,17 +5,17 @@
 #lehrplan Jgst. 9 · Infinitivanschluss nach Verben und unpersönlichen Ausdrücken (cominciare a, cercare di, bisogna …)
 #regel
 Dopo molti verbi segue un **infinito**. Ma attenzione alla **preposizione**:
-| **a** + infinito | cominciare **a**, continuare **a**, imparare **a**, provare **a**, riuscire **a**, aiutare qualcuno **a** | _Ho cominciato **a** studiare._ |
-| **di** + infinito | finire **di**, smettere **di**, cercare **di**, decidere **di**, dimenticare **di**, sperare **di**, avere voglia / paura **di** | _Ho smesso **di** fumare._ |
+| **a** + infinito | cominciare **a**, continuare **a**, imparare **a**, provare **a**, riuscire **a**, aiutare qualcuno **a** | _Ho cominciato **a** leggere un libro._ |
+| **di** + infinito | finire **di**, smettere **di**, cercare **di**, decidere **di**, dimenticare **di**, sperare **di**, avere voglia / paura **di** | _Ho deciso **di** restare a casa._ |
 | **senza preposizione** | dovere, potere, volere, sapere, preferire; **bisogna**, **è importante**, **è meglio**, **è necessario** | _Bisogna studiare._ · _È importante dormire._ |
 Davanti a una vocale spesso si scrive **ad**: _Comincio **ad** andare in palestra._
 **provare a** = fare un tentativo (ausprobieren) · **cercare di** = fare uno sforzo (sich bemühen). In tedesco tutti e due: „versuchen“.
 #regel-de
 Nach vielen Verben folgt ein **Infinitiv** – aber mit unterschiedlicher Präposition:
-- **a**: cominciare, continuare, imparare, provare, riuscire, aiutare qualcuno → _Ho cominciato a studiare._
-- **di**: finire, smettere, cercare, decidere, dimenticare, sperare, avere voglia / paura → _Ho smesso di fumare._
+- **a**: cominciare, continuare, imparare, provare, riuscire, aiutare qualcuno → _Ho cominciato a leggere un libro._
+- **di**: finire, smettere, cercare, decidere, dimenticare, sperare, avere voglia / paura → _Ho deciso di restare a casa._
 - **ohne Präposition**: dovere, potere, volere, sapere, preferire und unpersönliche Ausdrücke wie **bisogna**, **è importante**, **è meglio**, **è necessario** → _Bisogna studiare._ _È importante dormire._
-Anders als im Deutschen („Es ist wichtig, **zu** schlafen“) steht nach _è importante_ **kein** di. Vor Vokal oft **ad**: _ad andare_.
+Anders als im Deutschen („Es ist wichtig, genug **zu** schlafen.“) steht nach _è importante_ **kein** di. Vor Vokal oft **ad**: _ad andare_.
 #einstieg
 - Was hast du dieses Jahr angefangen, was hast du aufgehört? _Ho cominciato a … / Ho smesso di …_
 - Sammelt Verben auf drei Kärtchen: **a** – **di** – **ohne**.
@@ -102,3 +102,153 @@ Secondo lei bisogna {avere*|di avere|ad avere} pazienza: le abitudini non cambia
 ?frei | Scrivi quattro o cinque frasi sui tuoi propositi per il prossimo anno scolastico. Usa almeno tre di queste espressioni: ho deciso di, voglio, cercherò di, comincerò a, bisogna, è importante. || Schreibe vier oder fünf Sätze über deine Vorsätze für das nächste Schuljahr. Verwende mindestens drei der Ausdrücke.
 Zeilen: 5
 Quest’anno ho deciso di organizzarmi meglio. Voglio fare i compiti subito dopo pranzo e cercherò di non lasciare tutto all’ultimo momento. Comincerò a leggere un libro italiano al mese. Secondo me è importante dormire abbastanza, quindi bisogna spegnere il telefono alle dieci.
+
+@thema alterati-prefissi | Lehrplan · Sprachliche Mittel |  | Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s- | 2
+#lehrplan Jgst. 9 · Wortschatz: Wortbildungsmuster zur Modifizierung der Aussage (-etto, -one, -accio, s-)
+#regel
+Con un **suffisso** cambiamo il significato di un nome (o di un aggettivo):
+| **-etto / -etta** | piccolo, carino | _la camera → la camer**etta** · il giro → il gir**etto**_ |
+| **-one / -ona** | grande | _il ragazzo → il ragazz**one** · il bicchiere → il bicchier**one**_ |
+| **-accio / -accia** | brutto, cattivo | _il tempo → il temp**accio** · la parola → la parol**accia**_ |
+Spesso un nome femminile con **-one** diventa maschile: _la macchina → il macchin**one**_.
+Il prefisso **s-** davanti a un aggettivo o a un verbo spesso dà il **contrario**: _contento → **s**contento · caricare → **s**caricare_.
+**Attenzione:** non tutte le parole in -etto, -one, -accio sono alterate: _il rubinetto, il mattone, il burrone_ sono parole normali. E non ogni parola con s- è un contrario: _la scuola, lo sport, studiare_.
+#regel-de
+Mit einer Nachsilbe veränderst du die Bedeutung: **-etto / -etta** = klein, niedlich (_la cameretta_ = das Kinderzimmer, kleine Zimmer) · **-one / -ona** = groß (_il ragazzone_ = großer, kräftiger Junge) · **-accio / -accia** = schlecht, hässlich (_il tempaccio_ = Mistwetter, _la parolaccia_ = Schimpfwort). Weibliche Nomen werden mit -one oft männlich: _la macchina → il macchinone_.
+Die Vorsilbe **s-** drückt oft das **Gegenteil** aus (wie deutsch „un-“ oder „ent-“): _scontento_ (unzufrieden), _scaricare_ (entladen).
+**Achtung:** _il rubinetto_ (Wasserhahn), _il mattone_ (Ziegelstein), _il burrone_ (Schlucht) sind eigene Wörter, keine Verkleinerungen oder Vergrößerungen.
+#einstieg
+- Wie heißt auf Deutsch ein „Mistwetter“, ein „Riesenbuch“, ein „Häuschen“? Welche italienischen Nachsilben passen?
+- Kennt ihr italienische Wörter auf -one, die gar nicht „groß“ bedeuten?
+
+%übung leicht | Piccolo, grande o brutto?
+?sortieren | Che cosa esprime la parola? || Was drückt das Wort aus?
+Kategorien: p=piccolo (-etto/-etta); g=grande (-one/-ona); b=brutto, cattivo (-accio/-accia); c=il contrario (s-)
+la casetta > p
+la borsetta > p
+il pezzetto > p
+il librone > g
+il nasone > g
+il vocione > g
+la giornataccia > b
+il lavoraccio > b
+il postaccio > b
+sfortunato > c
+scomodo > c
+spiacevole > c
+! -etto/-etta = piccolo · -one/-ona = grande · -accio/-accia = brutto o cattivo · s- = il contrario (fortunato → sfortunato). || -etto/-etta = klein · -one/-ona = groß · -accio/-accia = schlecht · s- = Gegenteil.
+
+%übung leicht | Forma la parola
+?luecke | Scrivi una parola sola con -etto/-etta, -one, -accio/-accia oppure s-. || Schreibe ein einziges Wort mit -etto/-etta, -one, -accio/-accia oder s-.
+una piccola chiesa → una [chiesetta]
+una piccola piazza → una [piazzetta]
+un grande gatto → un [gattone]
+due grandi occhi → due [occhioni]
+un grande bacio → un [bacione]
+un brutto voto → un [votaccio]
+un brutto film → un [filmaccio]
+una persona non conosciuta → una persona [sconosciuta]
+il contrario di montare (un mobile) → [smontare]
+! chiesa → chiesetta, piazza → piazzetta · gatto → gattone, occhio → occhioni, bacio → bacione · voto → votaccio, film → filmaccio · conosciuto → sconosciuto, montare → smontare. || Letzten Vokal weglassen und Nachsilbe anhängen; s- vor das Wort.
+
+%übung mittel | Quale parola va bene?
+?auswahl | Leggi bene la frase e scegli la parola giusta. || Lies den Satz genau und wähle das passende Wort.
+Il mio zaino di scuola è piccolo, ma per la gita in montagna prendo lo {zainone*|zainetto|zainaccio} di mio padre: ci entra tutto.
+Per il compleanno della nonna facciamo una {cenetta*|cenaccia|cenona} tranquilla, solo noi quattro.
+Che {sorrisone*|sorrisetto|sorrisaccio}! Oggi sei proprio felice!
+Il cane dei vicini è cattivo e morde tutti: che {cagnaccio*|cagnolino|cagnone}!
+Ho solo un {problemino*|problemone|problemaccio}, niente di grave: ho dimenticato la penna.
+Quel signore è alto due metri e molto forte: è proprio un {omone*|ometto|omaccio}!
+Abbiamo fatto un {giretto*|girone|giraccio} veloce in centro e dopo mezz’ora eravamo già a casa.
+Abbiamo perso la partita all’ultimo minuto: che {sfortuna*|fortuna|fortunetta}!
+! zainone (grande: ci entra tutto) · cenetta (piccola e tranquilla) · sorrisone (grande sorriso felice) · cagnaccio (cane cattivo) · problemino (piccolo, niente di grave) · omone (uomo grande) · giretto (giro breve) · sfortuna (il contrario di fortuna). || Achte auf die Hinweise im Satz: groß, klein oder schlecht?
+
+%übung schwer | Alterato o no?
+?sortieren | Attenzione ai «falsi alterati»! La parola viene da un’altra parola (alterato) o è una parola indipendente? || Achtung, falsche Freunde! Ist das Wort von einem anderen abgeleitet oder ein eigenes Wort?
+Kategorien: a=alterato (stanza → stanzetta); b=parola indipendente
+la stanzetta > a
+il fratellone > a
+la sorellona > a
+la boccaccia > a
+il rossetto > b
+il limone > b
+il bottone > b
+il biglietto > b
+! stanzetta (piccola stanza), fratellone e sorellona (fratello e sorella più grandi), boccaccia (fare le boccacce = Grimassen) sono alterati. Il rossetto (per le labbra), il limone, il bottone e il biglietto sono parole indipendenti. || rossetto, limone, bottone, biglietto sind eigene Wörter, keine Ableitungen.
+?frei | Racconta una giornataccia (vera o inventata) in quattro o cinque frasi. Usa almeno tre parole con -etto, -one, -accio o s-. || Erzähle von einem richtig schlechten Tag (echt oder erfunden) in vier oder fünf Sätzen. Verwende mindestens drei Wörter mit -etto, -one, -accio oder s-.
+Zeilen: 5
+Ieri è stata una vera giornataccia! La mattina c’era un tempaccio e ho perso l’autobus. A scuola ho preso un votaccio in matematica e sono tornato a casa scontento. Per fortuna la sera la mia sorellona mi ha preparato una cenetta buonissima.
+
+@thema numeri-collettivi | Lehrplan · Sprachliche Mittel |  | Una decina, un centinaio, un paio: i numeri collettivi | 3
+#lehrplan Jgst. 9 · Wortschatz: Kollektivzahlen (z. B. decina, centinaio, migliaia; dazu paio, dozzina, ventina …)
+#regel
+I **numeri collettivi** indicano una **quantità** (spesso **circa**). Dopo il numero collettivo c’è **di**:
+| **un paio di** | due (o pochi) | _un paio di scarpe · un paio di giorni_ |
+| **una decina di** | circa dieci | _una decina di studenti_ |
+| **una dozzina di** | dodici | _una dozzina di uova_ |
+| **una ventina, una trentina … di** | circa 20, 30 … | _una ventina di minuti · una cinquantina d’anni_ |
+| **un centinaio di** | circa cento | _un centinaio di persone_ |
+| **un migliaio di** | circa mille | _un migliaio di turisti_ |
+**Attenzione al plurale (femminile!):** un paio → due **paia** · un centinaio → **centinaia** · un migliaio → **migliaia**: _due paia di jeans · centinaia di libri · migliaia di persone_.
+Davanti a vocale: _un’ottantina d’anni_.
+#regel-de
+**Sammelzahlen** geben eine (meist ungefähre) Menge an; danach steht **di**: _un paio di_ (ein paar, ein Paar), _una decina di_ (etwa zehn), _una dozzina di_ (ein Dutzend), _una ventina di_ (etwa zwanzig), _un centinaio di_ (etwa hundert), _un migliaio di_ (etwa tausend).
+**Achtung:** Der Plural ist unregelmäßig und **weiblich**: _due paia_, _centinaia_, _migliaia_ (Hunderte, Tausende). Vor Vokal mit Apostroph: _un’ottantina d’anni_ (etwa 80 Jahre).
+#einstieg
+- Wie viele Personen sind ungefähr in eurer Schule, eurer Klasse, eurem Ort? Antwortet mit _una ventina, un centinaio, un migliaio …_
+
+%übung leicht | Quanti sono?
+?zuordnen | Abbina il numero collettivo alla quantità. || Verbinde die Sammelzahl mit der Menge.
+un paio di = due (o pochi)
+una decina di = circa 10
+una dozzina di = 12
+una ventina di = circa 20
+una quarantina di = circa 40
+un centinaio di = circa 100
+un migliaio di = circa 1000
+centinaia di = più di 200
+migliaia di = più di 2000
++ circa 50
+! -ina = circa (decina, ventina, quarantina) · dozzina = 12 · centinaio = circa 100, migliaio = circa 1000 · al plurale: centinaia, migliaia. || -ina = etwa; dozzina = 12; centinaio ≈ 100, migliaio ≈ 1000; Plural: centinaia, migliaia.
+
+%übung leicht | La forma giusta
+?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
+Al concerto c’erano {migliaia*|migliai|migliaio} di persone.
+Ho comprato due {paia*|paii|paio} di scarpe.
+Per la torta servono una {dozzina*|dodicina|dozzena} di uova.
+Ci vediamo tra una {ventina*|ventena|ventesima} di minuti.
+In questo paesino vivono {un centinaio*|una centinaia|un centinaia} di persone.
+Il museo riceve {centinaia*|centinai|centinaie} di visitatori al giorno.
+Mia nonna ha una {settantina*|settantena|settantesima} d’anni.
+Prendo {un paio*|una paia|un paia} di giorni di vacanza.
+In biblioteca ci sono {un migliaio*|una migliaia|un migliaia} di libri.
+! Singolare: un paio, un centinaio, un migliaio (maschile); una decina, una dozzina, una ventina (femminile). Plurale: due paia, centinaia, migliaia (femminile). || Singular: un paio, un centinaio, un migliaio; una decina, una dozzina … Plural: paia, centinaia, migliaia (weiblich).
+
+%übung mittel | Più o meno
+?luecke | Scrivi il numero collettivo al posto del numero tra parentesi. || Schreibe die Sammelzahl statt der Zahl in Klammern.
+In piazza ci sono (circa 10) [una decina] di ragazzi.
+La scuola è a (circa 20) [una ventina] di chilometri da casa mia.
+Allo stadio c’erano (circa 1000) [un migliaio] di tifosi.
+(circa 100) [Un centinaio] di studenti partecipano alla gita.
+Ho bisogno di (2 o 3) [un paio] di ore per finire il progetto.
+Al mercato compro (12) [una dozzina] di rose per la mamma.
+In città abitano (molte migliaia) [migliaia] di persone.
+Mio zio ha (circa 50) [una cinquantina] d’anni.
+In questo negozio ci sono (molte centinaia) [centinaia] di magliette.
+Ho comprato (due volte un paio) [due paia] di jeans.
+! una decina, una ventina, una cinquantina (circa) · un migliaio, un centinaio · un paio · una dozzina (12) · plurale: migliaia, centinaia, due paia. || etwa 10/20/50 → una decina/ventina/cinquantina · etwa 100/1000 → un centinaio/migliaio · Plural: centinaia, migliaia, paia.
+
+%übung schwer | Trova gli errori
+?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
+Ho due [paio=>paia] di occhiali da sole.
+Al festival c’erano [migliaie=>migliaia] di fan.
+Torno tra [un decina=>una decina] di minuti.
+Abbiamo comprato [un dozzina=>una dozzina] di uova.
+La nonna ha [un ottantina=>un’ottantina] d’anni.
+Ho letto [un paio libri=>un paio di libri] quest’estate.
+Allo stadio c’erano [centinaio=>centinaia] di tifosi.
+In biblioteca ci sono [una centinaia=>un centinaio/centinaia] di libri nuovi.
+! paia, migliaia, centinaia al plurale · una decina, una dozzina (femminile) · un’ottantina (apostrofo) · un paio di + nome · un centinaio (singolare, maschile). || Plural: paia, migliaia, centinaia; una decina, una dozzina; un’ottantina mit Apostroph; un paio di + Nomen; un centinaio (Singular).
+?frei | Descrivi la tua scuola o il tuo paese con quattro o cinque numeri collettivi. || Beschreibe deine Schule oder deinen Ort mit vier oder fünf Sammelzahlen.
+Zeilen: 5
+La mia scuola è grande: ci sono un migliaio di studenti e un centinaio di professori. Nella mia classe siamo una ventina. Il mio paese è piccolo: ci abitano un paio di migliaia di persone. In centro ci sono una decina di negozi e un paio di bar.

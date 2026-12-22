@@ -1,0 +1,122 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-alterati-prefissi-s1",
+ "title": "Alterato o no?",
+ "language": "it",
+ "level": "A2",
+ "description": "Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s- · Alterato o no? · livello difficile.",
+ "topics": [
+  "Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s-",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Wortschatz: Wortbildungsmuster zur Modifizierung der Aussage (-etto, -one, -accio, s-)"
+ },
+ "grammar": {
+  "topic": "ecco2-alterati-prefissi",
+  "topicTitle": "Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s-",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 21,
+  "rule": "Con un **suffisso** cambiamo il significato di un nome (o di un aggettivo):\n| **-etto / -etta** | piccolo, carino | _la camera → la camer**etta** · il giro → il gir**etto**_ |\n| **-one / -ona** | grande | _il ragazzo → il ragazz**one** · il bicchiere → il bicchier**one**_ |\n| **-accio / -accia** | brutto, cattivo | _il tempo → il temp**accio** · la parola → la parol**accia**_ |\nSpesso un nome femminile con **-one** diventa maschile: _la macchina → il macchin**one**_.\nIl prefisso **s-** davanti a un aggettivo o a un verbo spesso dà il **contrario**: _contento → **s**contento · caricare → **s**caricare_.\n**Attenzione:** non tutte le parole in -etto, -one, -accio sono alterate: _il rubinetto, il mattone, il burrone_ sono parole normali. E non ogni parola con s- è un contrario: _la scuola, lo sport, studiare_.",
+  "ruleHelp": "Mit einer Nachsilbe veränderst du die Bedeutung: **-etto / -etta** = klein, niedlich (_la cameretta_ = das Kinderzimmer, kleine Zimmer) · **-one / -ona** = groß (_il ragazzone_ = großer, kräftiger Junge) · **-accio / -accia** = schlecht, hässlich (_il tempaccio_ = Mistwetter, _la parolaccia_ = Schimpfwort). Weibliche Nomen werden mit -one oft männlich: _la macchina → il macchinone_.\nDie Vorsilbe **s-** drückt oft das **Gegenteil** aus (wie deutsch „un-“ oder „ent-“): _scontento_ (unzufrieden), _scaricare_ (entladen).\n**Achtung:** _il rubinetto_ (Wasserhahn), _il mattone_ (Ziegelstein), _il burrone_ (Schlucht) sind eigene Wörter, keine Verkleinerungen oder Vergrößerungen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Attenzione ai «falsi alterati»! La parola viene da un’altra parola (alterato) o è una parola indipendente?",
+   "promptHelp": "Achtung, falsche Freunde! Ist das Wort von einem anderen abgeleitet oder ein eigenes Wort?",
+   "explanation": "stanzetta (piccola stanza), fratellone e sorellona (fratello e sorella più grandi), boccaccia (fare le boccacce = Grimassen) sono alterati. Il rossetto (per le labbra), il limone, il bottone e il biglietto sono parole indipendenti.",
+   "explanationHelp": "rossetto, limone, bottone, biglietto sind eigene Wörter, keine Ableitungen.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "a",
+     "label": "alterato (stanza → stanzetta)"
+    },
+    {
+     "id": "b",
+     "label": "parola indipendente"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "la stanzetta",
+     "category": "a"
+    },
+    {
+     "id": "i2",
+     "text": "il fratellone",
+     "category": "a"
+    },
+    {
+     "id": "i3",
+     "text": "la sorellona",
+     "category": "a"
+    },
+    {
+     "id": "i4",
+     "text": "la boccaccia",
+     "category": "a"
+    },
+    {
+     "id": "i5",
+     "text": "il rossetto",
+     "category": "b"
+    },
+    {
+     "id": "i6",
+     "text": "il limone",
+     "category": "b"
+    },
+    {
+     "id": "i7",
+     "text": "il bottone",
+     "category": "b"
+    },
+    {
+     "id": "i8",
+     "text": "il biglietto",
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Racconta una giornataccia (vera o inventata) in quattro o cinque frasi. Usa almeno tre parole con -etto, -one, -accio o s-.",
+   "promptHelp": "Erzähle von einem richtig schlechten Tag (echt oder erfunden) in vier oder fünf Sätzen. Verwende mindestens drei Wörter mit -etto, -one, -accio oder s-.",
+   "type": "open_answer",
+   "modelAnswer": "Ieri è stata una vera giornataccia! La mattina c’era un tempaccio e ho perso l’autobus. A scuola ho preso un votaccio in matematica e sono tornato a casa scontento. Per fortuna la sera la mia sorellona mi ha preparato una cenetta buonissima.",
+   "lines": 5
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Wie heißt auf Deutsch ein „Mistwetter“, ein „Riesenbuch“, ein „Häuschen“? Welche italienischen Nachsilben passen?",
+   "Kennt ihr italienische Wörter auf -one, die gar nicht „groß“ bedeuten?"
+  ]
+ }
+}

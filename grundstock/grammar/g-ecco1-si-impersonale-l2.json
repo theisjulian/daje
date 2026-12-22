@@ -1,0 +1,129 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-si-impersonale-l2",
+ "title": "Singolare o plurale?",
+ "language": "it",
+ "level": "A1",
+ "description": "Qui si mangia bene: il si impersonale · Singolare o plurale? · livello facile.",
+ "topics": [
+  "Qui si mangia bene: il si impersonale",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 7,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · verallgemeinernde Aussagen: si impersonale / si passivante in einfachen Zeiten (Einführung; Wiederholung in Lernjahr 2)"
+ },
+ "grammar": {
+  "topic": "ecco1-si-impersonale",
+  "topicTitle": "Qui si mangia bene: il si impersonale",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 22,
+  "rule": "Con **si** + verbo parliamo di **tutti**, della **gente**. In tedesco si dice **man**.\n- **si** + verbo alla **3ª persona singolare**: _In Italia **si mangia** bene._ · _Come **si arriva** alla stazione?_\n- C’è un **nome plurale**? Allora il verbo va al **plurale**: _Al mercato **si vende** la frutta._ · _Al mercato **si vendono** le mele._\n- **non** va prima di **si**: _Al cinema **non si** parla._\n- Con **potere** e **dovere** + infinito: _Qui **si può** giocare._ · _A scuola **si deve** arrivare in orario._",
+  "ruleHelp": "**si** + Verb = deutsch **man**: _In Italia si mangia bene._ – In Italien isst man gut.\nDas Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabei, steht das Verb im **Plural**: _si vende la frutta_, aber _si vendono le mele_ (wörtlich: „die Äpfel werden verkauft“).\n**non** steht vor si: _Al cinema non si parla._ Mit potere / dovere: _si può_ (man darf / kann), _si deve_ (man muss) + Infinitiv."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scegli la forma giusta del verbo.",
+   "promptHelp": "Wähle die richtige Verbform.",
+   "explanation": "Nome plurale (vestiti, pomodori, le Alpi) → verbo al plurale. Nome singolare (la merenda, la prof) o nessun nome → verbo al singolare. Attenzione: «a calcio» non è un oggetto.",
+   "explanationHelp": "Nomen im Plural → Verb im Plural. Nomen im Singular oder kein Nomen → Verb im Singular. „a calcio“ ist kein Objekt.",
+   "type": "gap_choice",
+   "text": "In questo negozio si [[g1]] vestiti alla moda.\nAl bar della scuola si [[g2]] la merenda.\nIn classe si [[g3]] la prof.\nAl mercato si [[g4]] i pomodori.\nD’inverno in montagna si [[g5]].\nDa qui si [[g6]] le Alpi.\nIl sabato si [[g7]] a calcio nel parco.\nIn questa pizzeria si [[g8]] sempre molto.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "vendono",
+      "vende"
+     ],
+     "answer": "vendono"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "compra",
+      "comprano"
+     ],
+     "answer": "compra"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "ascolta",
+      "ascoltano"
+     ],
+     "answer": "ascolta"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "comprano",
+      "compra"
+     ],
+     "answer": "comprano"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "scia",
+      "sciano"
+     ],
+     "answer": "scia"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "vedono",
+      "vede"
+     ],
+     "answer": "vedono"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "gioca",
+      "giocano"
+     ],
+     "answer": "gioca"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "aspetta",
+      "aspettano"
+     ],
+     "answer": "aspetta"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Was macht man in deiner Schule, was macht man nicht? Sammelt Sätze mit „man“ und sagt sie auf Italienisch mit _si_.",
+   "Schaut euch Schilder an: _Vietato entrare_ – wie sagt man das mit _non si può_?"
+  ]
+ }
+}

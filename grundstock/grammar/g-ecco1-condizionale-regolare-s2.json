@@ -1,0 +1,131 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-condizionale-regolare-s2",
+ "title": "Desideri e consigli",
+ "language": "it",
+ "level": "A1",
+ "description": "Parlerei, prenderei, finirei: il condizionale dei verbi regolari · Desideri e consigli · livello difficile.",
+ "topics": [
+  "Parlerei, prenderei, finirei: il condizionale dei verbi regolari",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · condizionale semplice: Formen und Gebrauch (regelmäßige Verben; Wünsche, Ratschläge, gedachte Situationen)"
+ },
+ "grammar": {
+  "topic": "ecco1-condizionale-regolare",
+  "topicTitle": "Parlerei, prenderei, finirei: il condizionale dei verbi regolari",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 32,
+  "rule": "Con il **condizionale** esprimiamo un **desiderio**, un **consiglio** o una situazione **immaginata**: _Mi **piacerebbe** visitare Roma._ · _Al posto tuo **studierei** di più._\nSi forma dall’**infinito** senza la **-e** finale + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**. Nei verbi in **-are** la **a** diventa **e**:\n| | parl**are** | prend**ere** | fin**ire** |\n| io | parl**erei** | prend**erei** | fin**irei** |\n| tu | parl**eresti** | prend**eresti** | fin**iresti** |\n| lui / lei / Lei | parl**erebbe** | prend**erebbe** | fin**irebbe** |\n| noi | parl**eremmo** | prend**eremmo** | fin**iremmo** |\n| voi | parl**ereste** | prend**ereste** | fin**ireste** |\n| loro | parl**erebbero** | prend**erebbero** | fin**irebbero** |\nAttenzione all’ortografia: cer**ch**erei, pa**gh**erei · comin**c**erei, man**g**erei.\nAlcuni verbi frequenti sono irregolari: essere → **sarei**, avere → **avrei**, fare → **farei**, andare → **andrei**. Conosci già: **vorrei, potrei, dovrei**.",
+  "ruleHelp": "Mit dem **Konditional** drückst du Wünsche, Ratschläge und gedachte Situationen aus – im Deutschen meist mit „würde“: _Mi piacerebbe visitare Roma._ (Ich würde gern Rom besuchen.) _Al posto tuo studierei di più._ (An deiner Stelle würde ich mehr lernen.)\nBildung: Infinitiv ohne **-e** + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**; bei Verben auf **-are** wird das **a** zu **e**: _parlare → parlerei_.\nSchreibung: _cercherei, pagherei_ (mit h, damit der Laut gleich bleibt) · _comincerei, mangerei_ (ohne i).\nUnregelmäßig: _sarei, avrei, farei, andrei_ (und schon bekannt: _vorrei, potrei, dovrei_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Che cosa esprime il condizionale in queste frasi?",
+   "promptHelp": "Was drückt das Konditional in diesen Sätzen aus?",
+   "explanation": "Desiderio: mi piacerebbe, comprerei volentieri. Consiglio: al posto tuo …, dovresti … Richiesta gentile: una domanda (potresti …? mi presteresti …? mi spiegherebbe …?).",
+   "explanationHelp": "Wunsch: mi piacerebbe …; Rat: al posto tuo …, dovresti …; höfliche Bitte: eine Frage mit Konditional.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "d",
+     "label": "un desiderio"
+    },
+    {
+     "id": "c",
+     "label": "un consiglio"
+    },
+    {
+     "id": "r",
+     "label": "una richiesta gentile"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Mi piacerebbe vivere a Roma.",
+     "category": "d"
+    },
+    {
+     "id": "i2",
+     "text": "Comprerei volentieri quella giacca.",
+     "category": "d"
+    },
+    {
+     "id": "i3",
+     "text": "Che bello, partirei subito per il mare!",
+     "category": "d"
+    },
+    {
+     "id": "i4",
+     "text": "Al posto tuo dormirei di più.",
+     "category": "c"
+    },
+    {
+     "id": "i5",
+     "text": "Dovresti telefonare alla nonna.",
+     "category": "c"
+    },
+    {
+     "id": "i6",
+     "text": "Al posto tuo non mangerei tutte quelle patatine.",
+     "category": "c"
+    },
+    {
+     "id": "i7",
+     "text": "Potresti aiutarmi con i compiti?",
+     "category": "r"
+    },
+    {
+     "id": "i8",
+     "text": "Mi presteresti la tua bicicletta?",
+     "category": "r"
+    },
+    {
+     "id": "i9",
+     "text": "Scusi, mi spiegherebbe la strada per la stazione?",
+     "category": "r"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Immagina: hai un giorno libero a Roma con i tuoi amici. Che cosa fareste? Scrivi quattro o cinque frasi con il condizionale.",
+   "promptHelp": "Stell dir vor: Du hast einen freien Tag in Rom mit deinen Freunden. Was würdet ihr machen? Schreibe vier oder fünf Sätze mit dem Konditional.",
+   "type": "open_answer",
+   "modelAnswer": "La mattina visiteremmo il Colosseo. A pranzo mangeremmo una pizza in una piazza. Io comprerei una maglietta della Roma per mio fratello. Il pomeriggio prenderemmo il sole al parco. La sera passeggeremmo in centro e prenderemmo un gelato.",
+   "lines": 5
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Was würdest du mit einem freien Tag machen? Sammelt Ideen auf Deutsch und sucht die italienischen Verben.",
+   "Ein Freund hat ein Problem. Was würdest du an seiner Stelle tun? _Al posto tuo …_"
+  ]
+ }
+}

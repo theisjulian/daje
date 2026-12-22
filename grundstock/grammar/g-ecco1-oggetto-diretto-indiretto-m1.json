@@ -1,0 +1,114 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-oggetto-diretto-indiretto-m1",
+ "title": "Scrivi il pronome",
+ "language": "it",
+ "level": "A1",
+ "description": "Lo aiuto, gli telefono: oggetto diretto o indiretto? · Scrivi il pronome · livello medio.",
+ "topics": [
+  "Lo aiuto, gli telefono: oggetto diretto o indiretto?",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · direktes und indirektes Objekt, auch bei Verben wie domandare, telefonare, aiutare"
+ },
+ "grammar": {
+  "topic": "ecco1-oggetto-diretto-indiretto",
+  "topicTitle": "Lo aiuto, gli telefono: oggetto diretto o indiretto?",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 61,
+  "rule": "Alcuni verbi italiani hanno un oggetto **diverso dal tedesco**. Fai attenzione!\n**Oggetto diretto** (senza _a_) → pronomi **lo, la, li, le**:\n- **aiutare** qualcuno: _Aiuto la nonna. → **La** aiuto._ (anche: _L’aiuto._)\n- **ascoltare** qualcuno: _Ascolto il prof. → **Lo** ascolto._ (anche: _L’ascolto._)\n- **chiamare** qualcuno: _Chiamo Luca. → **Lo** chiamo._\n**Oggetto indiretto** (con _a_) → pronomi **gli, le**:\n- **telefonare a** qualcuno: _Telefono a Sara. → **Le** telefono._\n- **chiedere / domandare** qualcosa **a** qualcuno: _Chiedo l’ora a Marco. → **Gli** chiedo l’ora._\n**chiamare** e **telefonare** vogliono dire quasi la stessa cosa, ma: _**lo** chiamo_ – _**gli** telefono_.",
+  "ruleHelp": "Bei manchen Verben ist das Objekt im Italienischen anders als im Deutschen:\n- **aiutare** (helfen + Dativ) und **ascoltare** (zuhören + Dativ) haben ein **direktes** Objekt: _La aiuto._ (Ich helfe **ihr**.) _Lo ascolto._ (Ich höre **ihm** zu.)\n- **telefonare a** (anrufen + Akkusativ) und **chiedere / domandare a** (fragen + Akkusativ) haben ein **indirektes** Objekt: _Le telefono._ (Ich rufe **sie** an.) _Gli chiedo l’ora._ (Ich frage **ihn** nach der Uhrzeit.)\n- Vergleiche: _chiamare qualcuno_ → _lo chiamo_, aber _telefonare a qualcuno_ → _gli telefono_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi il pronome giusto: lo, la, li, le o gli?",
+   "promptHelp": "Schreibe das richtige Pronomen: lo, la, li, le oder gli?",
+   "explanation": "diretto: lo aiuto (l’aiuto), la ascoltiamo (l’ascoltiamo), lo chiamo, le aiuto (le amiche). indiretto: le telefono (a Giulia), gli chiedo (al ragazzo), gli telefoniamo (ai nonni), le domando (alla mamma).",
+   "explanationHelp": "direkt: lo, la, le (aiuto, ascoltiamo, chiamo); indirekt: le, gli (telefono, chiedo, domando).",
+   "type": "gap_fill",
+   "text": "Il mio fratellino non trova le scarpe: [[g1]] aiuto io.\nDomani è il compleanno di Giulia: [[g2]] telefono stasera.\nQuando la prof spiega, noi [[g3]] ascoltiamo.\nNon so dov’è la stazione. Ecco un ragazzo: [[g4]] chiedo la strada.\nI nonni abitano a Roma: [[g5]] telefoniamo ogni domenica.\nLuca è al parco: adesso [[g6]] chiamo.\nLe mie amiche hanno molti compiti: [[g7]] aiuto io.\nMia madre sa tutto sui computer: [[g8]] domando sempre aiuto.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "lo",
+      "l’"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "le"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "la",
+      "l’"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "gli"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "gli"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "lo"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "le"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "le"
+     ]
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Übersetzt wörtlich: „Ich helfe ihm.“ – „Ich rufe sie an.“ Was fällt euch beim Vergleich mit dem Italienischen auf?"
+  ]
+ }
+}

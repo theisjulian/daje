@@ -1,15 +1,15 @@
-#!buch series=Corso_daje volume=1 grade=8 cefr=A2 prefix=ecco1
+#!buch series=Corso_daje volume=1 grade=8 cefr=A1 prefix=ecco1
 ## Primo anno · Lehrplan Jgst. 8 · Sprachliche Mittel, die im Lehrwerk-Teil der App fehlten. Eigene Übungen (daje), kein Lehrwerkbezug.
+## Wortschatz bewusst auf den Lernwortschatz von Lernjahr 1 begrenzt (grundstock/vocabulary/it-ecco1-*); neue Wörter stehen mit Übersetzung im Merkkasten.
 
 @thema verbi-con-essere | Lehrplan · Sprachliche Mittel |  | È costato, è durato: altri verbi con essere | 1
-#lehrplan Jgst. 8 · passato prossimo: Verben mit anderem Hilfsverb als im Deutschen (costare, bastare, piacere, cominciare, finire)
+#lehrplan Jgst. 8 · passato prossimo: Verben mit anderem Hilfsverb als im Deutschen (piacere, costare, cominciare, finire, bastare; durare)
 #regel
 Alcuni verbi fanno il passato prossimo con **essere**, anche se in tedesco si usa „haben“:
 | **costare** | _Il biglietto **è costato** dieci euro._ |
 | **durare** | _Il concerto **è durato** due ore._ |
 | **bastare** | _Un panino non mi **è bastato**._ |
 | **piacere** | _La gita mi **è piaciuta**._ |
-| **sembrare** | _Il test mi **è sembrato** facile._ |
 Con essere il participio **concorda con il soggetto**: _la pizza è costat**a**, i biglietti sono costat**i**, le vacanze sono durat**e**_.
 Anche **succedere** va con essere: _Che cosa **è successo**?_
 
@@ -17,7 +17,7 @@ Anche **succedere** va con essere: _Che cosa **è successo**?_
 - **senza oggetto** → **essere**: _La lezione **è cominciata** alle otto._ · _Il film **è finito** tardi._
 - **con un oggetto** → **avere**: _**Ho cominciato** un libro nuovo._ · _Luca **ha finito** i compiti._
 #regel-de
-Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen „haben“ sagt: **costare** (hat gekostet), **durare** (hat gedauert), **bastare** (hat gereicht), **piacere** (hat gefallen), **sembrare** (hat … gewirkt / kam mir … vor). Das Partizip richtet sich dann nach dem **Subjekt**: _la pizza è costata, le vacanze sono durate_.
+Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen „haben“ sagt: **costare** (hat gekostet), **durare** (hat gedauert), **bastare** (hat gereicht), **piacere** (hat gefallen). Das Partizip richtet sich dann nach dem **Subjekt**: _la pizza è costata, le vacanze sono durate_.
 **succedere** (passieren) geht wie im Deutschen mit „sein“: _Che cosa è successo?_ – Was ist passiert?
 **cominciare / finire:** Fängt **etwas** an oder hört **etwas** auf (kein Objekt), dann **essere**: _La lezione è cominciata._ Fängt **jemand etwas** an (mit Objekt), dann **avere**: _Ho cominciato un libro._
 #einstieg
@@ -27,41 +27,41 @@ Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen
 %übung leicht | Avere o essere?
 ?sortieren | Quale ausiliare manca: avere o essere? || Welches Hilfsverb fehlt: avere oder essere?
 Kategorien: es=essere; av=avere
-Il concerto … durato tre ore. > es
-Il biglietto … costato dieci euro. > es
-Il film … finito a mezzanotte. > es
+Il viaggio in autobus … durato tre ore. > es
+Lo zaino … costato quaranta euro. > es
+Il film … finito alle undici. > es
 Luca … finito i compiti alle sei. > av
 Il corso di chitarra … cominciato a settembre. > es
 Paolo … cominciato un libro nuovo. > av
 Il panino mi … piaciuto molto. > es
 Marco … pagato il biglietto. > av
 Un caffè non mi … bastato. > es
-Il nonno … preparato il pranzo. > av
+Il nonno … preparato la cena. > av
 ! costare, durare, piacere, bastare → essere. cominciare / finire: senza oggetto → essere (il film è finito), con oggetto → avere (Luca ha finito i compiti). || costare, durare, piacere, bastare → essere. cominciare / finire ohne Objekt → essere, mit Objekt → avere.
 
 %übung leicht | Il participio giusto
 ?auswahl | Scegli il participio giusto. || Wähle das richtige Partizip.
 La maglietta è {costata*|costato|costati} solo quindici euro.
 Le vacanze sono {durate*|durato|durata} due settimane.
-I biscotti ti sono {piaciuti*|piaciuto|piaciute}?
+Le patatine ti sono {piaciute*|piaciuto|piaciuti}?
 La lezione è {finita*|finito|finite} all’una.
-Le scarpe sono {costate*|costato|costati} troppo.
+Gli stivali sono {costati*|costato|costate} troppo.
 Due ore non sono {bastate*|bastato|bastata} per visitare il museo.
 La festa è {cominciata*|cominciato|cominciate} alle otto.
-Il film mi è {sembrato*|sembrata|sembrati} un po’ noioso.
-! Con essere il participio concorda con il soggetto: la maglietta → costata, le vacanze → durate, i biscotti → piaciuti. || Mit essere passt sich das Partizip an das Subjekt an.
+Il tempo non è {bastato*|bastata|bastati} per finire il test.
+! Con essere il participio concorda con il soggetto: la maglietta → costata, le vacanze → durate, gli stivali → costati. || Mit essere passt sich das Partizip an das Subjekt an.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Il film è durato due ore.
 - Il film ha durato due ore.
 - Il film è durata due ore.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Che cosa è successo ieri?
-- Che cosa ha successo ieri?
+- Che cosa ha succeduto ieri?
 - Che cosa è successa ieri?
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
-* Ho cominciato un corso di teatro.
-- Sono cominciato un corso di teatro.
-- Ho cominciati un corso di teatro.
+* Ho cominciato un corso di danza.
+- Sono cominciato un corso di danza.
+- Ho cominciati un corso di danza.
 ! durare e succedere → essere; cominciare + oggetto (un corso) → avere, il participio non cambia. || durare und succedere → essere; cominciare mit Objekt → avere, das Partizip bleibt unverändert.
 
 %übung mittel | La gita al lago
@@ -71,24 +71,24 @@ Il viaggio in treno (durare) [è durato] un’ora e mezza.
 Noi (cominciare) [abbiamo cominciato] la giornata con una passeggiata.
 A pranzo i panini non (bastare) [sono bastati] e abbiamo comprato una pizza.
 La pizza (costare) [è costata] dodici euro.
-Il giro in barca mi (piacere) [è piaciuto] tantissimo.
+Il giro in bicicletta (costare) [è costato] cinque euro a persona.
 Il prof (finire) [ha finito] la visita con una foto di gruppo.
 La gita (finire) [è finita] alle sei.
 Al ritorno Giulia ha chiesto: «Che cosa (succedere) [è successo]?» Il treno è arrivato con quaranta minuti di ritardo.
-Ma la giornata ci (sembrare) [è sembrata] bellissima lo stesso.
-! Soggetto + essere: la gita è cominciata/finita, il viaggio è durato, i panini sono bastati, la pizza è costata. Con oggetto: abbiamo cominciato la giornata, il prof ha finito la visita. || Mit essere passt sich das Partizip an das Subjekt an; mit Objekt (la giornata, la visita) → avere.
+Ma la giornata ci (piacere) [è piaciuta] lo stesso: che bella gita!
+! Soggetto + essere: la gita è cominciata/finita, il viaggio è durato, i panini sono bastati, la pizza è costata, la giornata ci è piaciuta. Con oggetto: abbiamo cominciato la giornata, il prof ha finito la visita. || Mit essere passt sich das Partizip an das Subjekt an; mit Objekt (la giornata, la visita) → avere.
 
 %übung mittel | Cominciare e finire
 ?luecke | Completa con il passato prossimo. C’è un oggetto o no? || Ergänze das passato prossimo. Gibt es ein Objekt oder nicht?
 La scuola (cominciare) [è cominciata] lunedì.
-Gli studenti (cominciare) [hanno cominciato] un progetto sull’ambiente.
+Gli studenti (cominciare) [hanno cominciato] un nuovo capitolo.
 La partita di ieri (finire) [è finita] due a uno.
 Io (finire) [ho finito] il libro in due giorni.
-Quando (cominciare) [è cominciato] lo spettacolo?
+Quando (cominciare) [è cominciato] il concerto?
 Noi (finire) [abbiamo finito] la torta in cinque minuti.
 Le vacanze di Natale (finire) [sono finite] ieri.
-Tu (cominciare) [hai cominciato] il corso di nuoto?
-! Senza oggetto (la scuola, la partita, lo spettacolo, le vacanze) → essere + participio concordato. Con oggetto (un progetto, il libro, la torta, il corso) → avere. || Ohne Objekt → essere, mit Objekt → avere.
+Tu (cominciare) [hai cominciato] i compiti di matematica?
+! Senza oggetto (la scuola, la partita, il concerto, le vacanze) → essere + participio concordato. Con oggetto (un capitolo, il libro, la torta, i compiti) → avere. || Ohne Objekt → essere, mit Objekt → avere.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
@@ -99,17 +99,415 @@ Anna [è finita=>ha finito] i compiti presto.
 Le vacanze [sono durato=>sono durate] troppo poco.
 Il libro non mi [ha piaciuto=>è piaciuto].
 Due pizze non [hanno bastato=>sono bastate] per sei persone.
-Il test mi [ha sembrato=>è sembrato] difficile.
-! costare, durare, piacere, bastare, sembrare → essere, e il participio concorda con il soggetto. finire + oggetto (i compiti) → avere. || Diese Verben → essere, Partizip passt sich an. finire mit Objekt → avere.
+Le canzoni del concerto mi [sono piaciuto=>sono piaciute] molto.
+! costare, durare, piacere, bastare → essere, e il participio concorda con il soggetto (le canzoni → piaciute). finire + oggetto (i compiti) → avere. || Diese Verben → essere, Partizip passt sich an. finire mit Objekt → avere.
 
 %übung schwer | Oggi e ieri
 ?ergaenzen | Racconta la giornata di ieri: completa la frase con il passato prossimo. || Erzähle vom gestrigen Tag: Ergänze den Satz mit dem passato prossimo.
 Oggi il film comincia alle otto. → Ieri il film … | è cominciato | Ieri il film è cominciato alle otto.
 Oggi la scuola finisce alle due. → Ieri la scuola … | è finita | Ieri la scuola è finita alle due.
 Oggi Sara finisce il progetto. → Ieri Sara … | ha finito | Ieri Sara ha finito il progetto.
-Oggi la riunione dura tre ore. → Ieri la riunione … | è durata | Ieri la riunione è durata tre ore.
-Oggi le fragole costano poco. → Ieri le fragole … | sono costate | Ieri le fragole sono costate poco.
-Oggi i ragazzi cominciano il torneo. → Ieri i ragazzi … | hanno cominciato | Ieri i ragazzi hanno cominciato il torneo.
+Oggi la lezione di danza dura un’ora. → Ieri la lezione di danza … | è durata | Ieri la lezione di danza è durata un’ora.
+Oggi le mele costano poco. → Ieri le mele … | sono costate | Ieri le mele sono costate poco.
+Oggi i ragazzi cominciano un nuovo videogioco. → Ieri i ragazzi … | hanno cominciato | Ieri i ragazzi hanno cominciato un nuovo videogioco.
 Oggi mi piacciono le canzoni del concerto. → Ieri mi … | sono piaciute | Ieri mi sono piaciute le canzoni del concerto.
-Oggi un caffè non basta. → Ieri un caffè non … | è bastato | Ieri un caffè non è bastato.
-! Senza oggetto: è cominciato, è finita, è durata, sono costate, sono piaciute, è bastato. Con oggetto: ha finito il progetto, hanno cominciato il torneo. || Ohne Objekt → essere (Partizip angeglichen), mit Objekt → avere.
+Oggi un’ora non basta per finire i compiti. → Ieri un’ora non … | è bastata | Ieri un’ora non è bastata per finire i compiti.
+! Senza oggetto: è cominciato, è finita, è durata, sono costate, sono piaciute, è bastata. Con oggetto: ha finito il progetto, hanno cominciato un videogioco. || Ohne Objekt → essere (Partizip angeglichen), mit Objekt → avere.
+
+@thema si-impersonale | Lehrplan · Sprachliche Mittel |  | Qui si mangia bene: il si impersonale | 2
+#lehrplan Jgst. 8 · verallgemeinernde Aussagen: si impersonale / si passivante in einfachen Zeiten (Einführung; Wiederholung in Lernjahr 2)
+#regel
+Con **si** + verbo parliamo di **tutti**, della **gente**. In tedesco si dice **man**.
+- **si** + verbo alla **3ª persona singolare**: _In Italia **si mangia** bene._ · _Come **si arriva** alla stazione?_
+- C’è un **nome plurale**? Allora il verbo va al **plurale**: _Al mercato **si vende** la frutta._ · _Al mercato **si vendono** le mele._
+- **non** va prima di **si**: _Al cinema **non si** parla._
+- Con **potere** e **dovere** + infinito: _Qui **si può** giocare._ · _A scuola **si deve** arrivare in orario._
+#regel-de
+**si** + Verb = deutsch **man**: _In Italia si mangia bene._ – In Italien isst man gut.
+Das Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabei, steht das Verb im **Plural**: _si vende la frutta_, aber _si vendono le mele_ (wörtlich: „die Äpfel werden verkauft“).
+**non** steht vor si: _Al cinema non si parla._ Mit potere / dovere: _si può_ (man darf / kann), _si deve_ (man muss) + Infinitiv.
+#einstieg
+- Was macht man in deiner Schule, was macht man nicht? Sammelt Sätze mit „man“ und sagt sie auf Italienisch mit _si_.
+- Schaut euch Schilder an: _Vietato entrare_ – wie sagt man das mit _non si può_?
+
+%übung leicht | Che cosa vuol dire?
+?zuordnen | Abbina la frase italiana alla frase tedesca. || Verbinde den italienischen Satz mit dem deutschen.
+A scuola si studia molto. = In der Schule lernt man viel.
+In classe non si mangia. = Im Klassenzimmer isst man nicht.
+In piazza si incontrano gli amici. = Auf dem Platz trifft man die Freunde.
+Dallo stadio si vede tutta la città. = Vom Stadion aus sieht man die ganze Stadt.
+Come si dice „Fahrrad“ in italiano? = Wie sagt man „Fahrrad“ auf Italienisch?
+In questo parco non si può giocare a calcio. = In diesem Park darf man nicht Fußball spielen.
+Al mercato si comprano le mele. = Auf dem Markt kauft man Äpfel.
+In montagna si deve fare attenzione. = In den Bergen muss man aufpassen.
++ Man muss nicht kommen.
+! si + verbo = man + Verb. si può = man darf / kann, si deve = man muss. || si + Verb = man + Verb. si può = man darf / kann, si deve = man muss.
+
+%übung leicht | Singolare o plurale?
+?auswahl | Scegli la forma giusta del verbo. || Wähle die richtige Verbform.
+In questo negozio si {vendono*|vende} vestiti alla moda.
+Al bar della scuola si {compra*|comprano} la merenda.
+In classe si {ascolta*|ascoltano} la prof.
+Al mercato si {comprano*|compra} i pomodori.
+D’inverno in montagna si {scia*|sciano}.
+Da qui si {vedono*|vede} le Alpi.
+Il sabato si {gioca*|giocano} a calcio nel parco.
+In questa pizzeria si {aspetta*|aspettano} sempre molto.
+! Nome plurale (vestiti, pomodori, le Alpi) → verbo al plurale. Nome singolare (la merenda, la prof) o nessun nome → verbo al singolare. Attenzione: «a calcio» non è un oggetto. || Nomen im Plural → Verb im Plural. Nomen im Singular oder kein Nomen → Verb im Singular. „a calcio“ ist kein Objekt.
+
+%übung mittel | La mia scuola
+?luecke | Giulia racconta la sua scuola. Scrivi si + verbo al presente. Attenzione: singolare o plurale? || Giulia erzählt von ihrer Schule. Schreibe si + Verb im Präsens. Achtung: Singular oder Plural?
+Nella mia scuola (cominciare) [si comincia] alle otto.
+Prima della lezione (mettere) [si mettono] i cellulari nello zaino.
+Durante l’intervallo (mangiare) [si mangia] la merenda nel corridoio.
+Nell’ora di educazione fisica (giocare) [si gioca] a pallavolo.
+Nell’ora di arte (fare) [si fanno] molti disegni.
+Nell’ora di musica (cantare) [si cantano] canzoni italiane.
+Dopo le lezioni (prendere) [si prende] l’autobus per tornare a casa.
+A casa (studiare) [si studiano] i capitoli per l’interrogazione.
+! Senza nome o con un nome singolare → verbo al singolare (si comincia, si mangia la merenda, si prende l’autobus). Con un nome plurale → verbo al plurale (si mettono i cellulari, si fanno molti disegni). || Ohne Nomen oder mit Nomen im Singular → Verb im Singular; mit Nomen im Plural → Verb im Plural.
+
+%übung mittel | Le regole del campeggio
+?luecke | Completa le regole del campeggio con si + potere o dovere. || Ergänze die Regeln des Campingplatzes mit si + potere oder dovere.
+In spiaggia (potere) [si può] giocare a beach volley.
+In tenda non (potere) [si può] cucinare.
+Dopo le undici non (potere) [si può] fare chiasso.
+Le biciclette (dovere) [si devono] lasciare nel parcheggio.
+Al bar del campeggio (potere) [si possono] comprare panini e patatine.
+Alla cassa (dovere) [si deve] pagare all’arrivo.
+Nella tenda degli altri non (potere) [si può] entrare senza chiedere.
+Le tende non (potere) [si possono] mettere sulla spiaggia.
+! si può / si deve + infinito. C’è un nome plurale (le biciclette, panini e patatine, le tende)? → si possono / si devono. || si può / si deve + Infinitiv. Mit einem Nomen im Plural → si possono / si devono.
+
+%übung schwer | Trova gli errori
+?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
+In questo bar si [mangiano=>mangia] bene.
+In questa città si [parla=>parlano] due lingue.
+Qui [si non=>non si] può entrare con lo zaino.
+Al mercato si [vende=>vendono] i pomodori migliori della città.
+Come [si scrivono=>si scrive] il tuo cognome?
+Dalla torre si [vede=>vedono] tutte le piazze della città.
+In classe si [devono=>deve] fare attenzione.
+A merenda si [mangia=>mangiano] due panini.
+! Nessun nome o un nome singolare → verbo al singolare (si mangia, si scrive il cognome, si deve fare attenzione). Nome plurale → verbo al plurale (si parlano due lingue, si vendono i pomodori). non va prima di si. || Kein Nomen oder Nomen im Singular → Verb im Singular; Nomen im Plural → Verb im Plural; non steht vor si.
+?frei | Un ragazzo italiano viene nella tua scuola per una settimana. Spiegagli quattro o cinque regole con si (si può, non si può, si deve …). || Ein italienischer Junge kommt für eine Woche an deine Schule. Erkläre ihm vier oder fünf Regeln mit si.
+Zeilen: 5
+Nella mia scuola si comincia alle otto. In classe non si può usare il cellulare. Durante l’intervallo si mangia la merenda. Si devono fare i compiti ogni giorno. Il venerdì pomeriggio non si va a scuola.
+
+@thema condizionale-regolare | Lehrplan · Sprachliche Mittel |  | Parlerei, prenderei, finirei: il condizionale dei verbi regolari | 3
+#lehrplan Jgst. 8 · condizionale semplice: Formen und Gebrauch (regelmäßige Verben; Wünsche, Ratschläge, gedachte Situationen)
+#regel
+Con il **condizionale** esprimiamo un **desiderio**, un **consiglio** o una situazione **immaginata**: _Mi **piacerebbe** visitare Roma._ · _Al posto tuo **studierei** di più._
+Si forma dall’**infinito** senza la **-e** finale + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**. Nei verbi in **-are** la **a** diventa **e**:
+| | parl**are** | prend**ere** | fin**ire** |
+| io | parl**erei** | prend**erei** | fin**irei** |
+| tu | parl**eresti** | prend**eresti** | fin**iresti** |
+| lui / lei / Lei | parl**erebbe** | prend**erebbe** | fin**irebbe** |
+| noi | parl**eremmo** | prend**eremmo** | fin**iremmo** |
+| voi | parl**ereste** | prend**ereste** | fin**ireste** |
+| loro | parl**erebbero** | prend**erebbero** | fin**irebbero** |
+Attenzione all’ortografia: cer**ch**erei, pa**gh**erei · comin**c**erei, man**g**erei.
+Alcuni verbi frequenti sono irregolari: essere → **sarei**, avere → **avrei**, fare → **farei**, andare → **andrei**. Conosci già: **vorrei, potrei, dovrei**.
+#regel-de
+Mit dem **Konditional** drückst du Wünsche, Ratschläge und gedachte Situationen aus – im Deutschen meist mit „würde“: _Mi piacerebbe visitare Roma._ (Ich würde gern Rom besuchen.) _Al posto tuo studierei di più._ (An deiner Stelle würde ich mehr lernen.)
+Bildung: Infinitiv ohne **-e** + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**; bei Verben auf **-are** wird das **a** zu **e**: _parlare → parlerei_.
+Schreibung: _cercherei, pagherei_ (mit h, damit der Laut gleich bleibt) · _comincerei, mangerei_ (ohne i).
+Unregelmäßig: _sarei, avrei, farei, andrei_ (und schon bekannt: _vorrei, potrei, dovrei_).
+#einstieg
+- Was würdest du mit einem freien Tag machen? Sammelt Ideen auf Deutsch und sucht die italienischen Verben.
+- Ein Freund hat ein Problem. Was würdest du an seiner Stelle tun? _Al posto tuo …_
+
+%übung leicht | Le forme
+?tabelle | Completa la tabella con il condizionale. || Ergänze die Tabelle mit dem Konditional.
+Spalten: persona | guardare | leggere | partire
+io | [guarderei] | [leggerei] | [partirei]
+tu | guarderesti | [leggeresti] | [partiresti]
+lui / lei | [guarderebbe] | leggerebbe | [partirebbe]
+noi | [guarderemmo] | [leggeremmo] | partiremmo
+voi | guardereste | [leggereste] | [partireste]
+loro | [guarderebbero] | [leggerebbero] | partirebbero
+! guardare → guard-er- (la a diventa e) · leggere → legg-er- · partire → part-ir- + -ei, -esti, -ebbe, -emmo, -este, -ebbero. || guardare → guarder-, leggere → legger-, partire → partir- + Endungen.
+
+%übung leicht | Chi lo farebbe?
+?auswahl | Scegli la forma giusta del condizionale. || Wähle die richtige Form des Konditionals.
+Io {comprerei*|comprerebbe|compreresti} una bicicletta nuova.
+Tu {prenderesti*|prenderei|prenderebbero} il treno o l’autobus?
+Mia sorella {dormirebbe*|dormirei|dormiremmo} tutto il giorno.
+Noi {mangeremmo*|mangiaremmo|mangeresti} volentieri una pizza.
+Ragazzi, {partireste*|partirebbe|partiremmo} con noi?
+I miei amici {giocherebbero*|giocerebbero|giocheremmo} a calcio ogni giorno.
+Signora, {preferirebbe*|preferiresti|preferirei} un tavolo fuori?
+Al posto tuo io {cercherei*|cercerei|cercheresti} un’altra giacca.
+! Attenzione alla persona (io -ei, tu -esti, lui/lei/Lei -ebbe, noi -emmo, voi -este, loro -ebbero) e all’ortografia: mangeremmo (senza i), giocherebbero e cercherei (con h). || Achte auf die Person und auf die Schreibung: mangeremmo (ohne i), giocherebbero, cercherei (mit h).
+
+%übung mittel | Un giorno libero
+?luecke | Domani non c’è scuola. Completa il dialogo con il condizionale. || Morgen ist schulfrei. Ergänze den Dialog mit dem Konditional.
+– Domani non c’è scuola! Che cosa (fare, tu) [faresti]?
+– Io (dormire) [dormirei] fino a mezzogiorno.
+– Io invece (passeggiare) [passeggerei] in centro con le mie amiche.
+– Noi (giocare) [giocheremmo] a pallavolo nel parco.
+– Mio fratello (guardare) [guarderebbe] tre film uno dopo l’altro.
+– E i tuoi genitori? – Loro (preferire) [preferirebbero] riposarsi.
+– E voi? (prendere) [Prendereste] il treno per andare al mare?
+– Sì, e poi (mangiare, noi) [mangeremmo] una pizza in spiaggia.
+– Che bello! Anche a me (piacere) [piacerebbe] tanto!
+! faresti (fare è irregolare) · dormirei, passeggerei, giocheremmo, guarderebbe, preferirebbero, prendereste, mangeremmo, piacerebbe: infinito senza -e + desinenza. || faresti ist unregelmäßig; die anderen: Infinitiv ohne -e (-are → -er-) + Endung.
+
+%übung mittel | Al posto tuo …
+?ergaenzen | Dai un consiglio con «Al posto tuo» + condizionale del verbo tra parentesi. || Gib einen Rat mit „Al posto tuo“ + Konditional des Verbs in Klammern.
+Ho sempre fame a scuola. (portare una merenda) → Al posto tuo … | porterei | Al posto tuo porterei una merenda.
+Non capisco l’esercizio. (chiedere aiuto alla prof) → Al posto tuo … | chiederei | Al posto tuo chiederei aiuto alla prof.
+Il mio cellulare è sempre scarico. (usare il cellulare di meno) → Al posto tuo … | userei | Al posto tuo userei il cellulare di meno.
+Sono sempre stanco. (dormire di più) → Al posto tuo … | dormirei | Al posto tuo dormirei di più.
+Domani c’è il compito di matematica. (studiare stasera) → Al posto tuo … | studierei | Al posto tuo studierei stasera.
+Non trovo la mia penna. (cercare nello zaino) → Al posto tuo … | cercherei | Al posto tuo cercherei nello zaino.
+Il treno è in ritardo. (prendere l’autobus) → Al posto tuo … | prenderei | Al posto tuo prenderei l’autobus.
+Il sabato mi annoio. (cominciare un corso di chitarra) → Al posto tuo … | comincerei | Al posto tuo comincerei un corso di chitarra.
+! Al posto tuo + condizionale (io): porterei, chiederei, userei, dormirei, studierei, cercherei (con h), prenderei, comincerei (senza i). || Al posto tuo + Konditional (ich-Form); achte auf cercherei (mit h) und comincerei (ohne i).
+
+%übung schwer | Trova gli errori
+?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
+Io [mangiarei=>mangerei] volentieri una pizza.
+Tu [parlerebbe=>parleresti] con la prof al posto mio?
+Noi [cercaremmo=>cercheremmo] un albergo vicino al mare.
+Al posto tuo io [prenderebbe=>prenderei] il treno.
+Marco [giocarebbe=>giocherebbe] a calcio tutto il giorno.
+Ragazzi, [preferirebbero=>preferireste] la pizza o la pasta?
+I miei genitori [comprerebbe=>comprerebbero] una casa al mare.
+Mi [piacerei=>piacerebbe] tanto visitare Venezia.
+! -are → -er- (mangerei, cercheremmo, giocherebbe; con h dopo c/g). Desinenze: io -ei, tu -esti, lui -ebbe, voi -este, loro -ebbero. Mi piace → mi piacerebbe. || -are → -er- (mit h nach c/g); auf die Endung der Person achten; mi piace → mi piacerebbe.
+
+%übung schwer | Desideri e consigli
+?sortieren | Che cosa esprime il condizionale in queste frasi? || Was drückt das Konditional in diesen Sätzen aus?
+Kategorien: d=un desiderio; c=un consiglio; r=una richiesta gentile
+Mi piacerebbe vivere a Roma. > d
+Comprerei volentieri quella giacca. > d
+Che bello, partirei subito per il mare! > d
+Al posto tuo dormirei di più. > c
+Dovresti telefonare alla nonna. > c
+Al posto tuo non mangerei tutte quelle patatine. > c
+Potresti aiutarmi con i compiti? > r
+Mi presteresti la tua bicicletta? > r
+Scusi, mi spiegherebbe la strada per la stazione? > r
+! Desiderio: mi piacerebbe, comprerei volentieri. Consiglio: al posto tuo …, dovresti … Richiesta gentile: una domanda (potresti …? mi presteresti …? mi spiegherebbe …?). || Wunsch: mi piacerebbe …; Rat: al posto tuo …, dovresti …; höfliche Bitte: eine Frage mit Konditional.
+?frei | Immagina: hai un giorno libero a Roma con i tuoi amici. Che cosa fareste? Scrivi quattro o cinque frasi con il condizionale. || Stell dir vor: Du hast einen freien Tag in Rom mit deinen Freunden. Was würdet ihr machen? Schreibe vier oder fünf Sätze mit dem Konditional.
+Zeilen: 5
+La mattina visiteremmo il Colosseo. A pranzo mangeremmo una pizza in una piazza. Io comprerei una maglietta della Roma per mio fratello. Il pomeriggio prenderemmo il sole al parco. La sera passeggeremmo in centro e prenderemmo un gelato.
+
+@thema alterati-ino | Lehrplan · Sprachliche Mittel |  | Un gattino, una casina: il suffisso -ino | 4
+#lehrplan Jgst. 8 · Wortschatz: einfache Wortbildungsmuster zur Modifizierung der Aussage (-ino; zu -issimo s. „Bellissimo!“)
+#regel
+Con **-ino / -ina** una cosa diventa **piccola** o **carina** (si chiama **diminutivo**):
+| il gatt**o** → il gatt**ino** | la cas**a** → la cas**ina** | il ragazz**o** → il ragazz**ino** |
+Si toglie l’ultima vocale e si aggiunge **-ino** (maschile) o **-ina** (femminile). Il plurale è regolare: _i gattini, le casine_.
+Funziona anche con alcuni aggettivi e avverbi: _piccolo → piccol**ino**_ (molto piccolo e carino).
+**Attenzione:** non tutte le parole in -ino sono piccole! _il vicino, il cugino, il giardino, lo zaino, il vino_ sono parole normali.
+#regel-de
+Mit **-ino / -ina** wird etwas **klein** oder **niedlich** (Verkleinerungsform, ähnlich wie deutsch **-chen / -lein**): _il gatto → il gattino_ (Kätzchen), _la casa → la casina_ (Häuschen).
+Letzten Vokal weglassen, **-ino** (männlich) bzw. **-ina** (weiblich) anhängen; Plural regelmäßig: _i gattini, le casine_.
+**Achtung:** Nicht jedes Wort auf -ino ist eine Verkleinerung: _il vicino_ (Nachbar), _il cugino_ (Cousin), _il giardino_ (Garten), _lo zaino_ (Rucksack), _il vino_ (Wein).
+#einstieg
+- Welche deutschen Wörter auf -chen oder -lein kennst du? Wie könnte man sie auf Italienisch sagen?
+- Wie nennen italienische Familien kleine Geschwister? _il fratellino, la sorellina_
+
+%übung leicht | Piccolo piccolo
+?luecke | Forma il diminutivo con -ino o -ina. || Bilde die Verkleinerungsform mit -ino oder -ina.
+la sorella → la [sorellina]
+il tavolo → il [tavolino]
+il piede → il [piedino]
+la mamma → la [mammina]
+il treno → il [trenino]
+il pomodoro → il [pomodorino]
+il vestito → il [vestitino]
+un poco → un [pochino]
+! Ultima vocale via + -ino / -ina: sorell-a → sorellina, tavol-o → tavolino, pied-e → piedino. Attenzione: poco → pochino (con h, come pochi). || Letzten Vokal weglassen + -ino / -ina; poco → pochino (mit h).
+
+%übung leicht | Piccolo o no?
+?sortieren | In quali parole -ino / -ina vuol dire «piccolo»? || In welchen Wörtern bedeutet -ino / -ina „klein“?
+Kategorien: a=diminutivo (piccolo o carino); b=parola normale (non è un diminutivo)
+la sorellina > a
+il fratellino > a
+il nonnino > a
+il piedino > a
+il pomodorino > a
+il vicino > b
+il cugino > b
+il giardino > b
+lo zaino > b
+il vino > b
+! sorellina, fratellino, nonnino, piedino, pomodorino vengono da sorella, fratello, nonno, piede, pomodoro. Vicino, cugino, giardino, zaino e vino sono parole normali: non vengono da un’altra parola. || Diese Verkleinerungen kommen von sorella, fratello …; vicino, cugino, giardino, zaino, vino sind eigene Wörter.
+
+%übung mittel | La famiglia di Lucia
+?luecke | Completa con il diminutivo della parola tra parentesi. || Ergänze die Verkleinerungsform des Wortes in Klammern.
+Lucia abita in un (paese) [paesino] in Toscana: ci sono solo mille persone.
+Ha un (fratello) [fratellino] di quattro anni, Leo.
+La sera Leo dorme nel suo (letto) [lettino] con il gatto.
+La nonna di Lucia è molto dolce: tutti la chiamano «(nonna) [nonnina]».
+Il giardino della nonna è (piccolo) [piccolino], ma è molto bello.
+Domenica Lucia prepara una (torta) [tortina] per il compleanno di Leo.
+! paese → paesino, fratello → fratellino, letto → lettino, nonna → nonnina, piccolo → piccolino, torta → tortina. || Letzten Vokal weg, -ino / -ina dazu.
+?mc | Leo dice: «Mamma, posso avere ancora un pochino di torta?» Che cosa vuol dire «un pochino»? || Was bedeutet „un pochino“?
+* ein kleines bisschen
+- sehr viel
+- ein kleines Stück Papier
+?mc | Quale parola NON è un diminutivo? || Welches Wort ist KEINE Verkleinerungsform?
+* il cugino
+- il gattino
+- la sorellina
+! un pochino = un po’, ma ancora meno. Il cugino è il figlio dello zio: è una parola normale, non un diminutivo. || un pochino = ein kleines bisschen. il cugino (Cousin) ist ein eigenes Wort.
+
+@thema ci-ne-espressioni | Lehrplan · Sprachliche Mittel |  | Non ci credo! Che ne pensi? Espressioni con ci e ne | 5
+#lehrplan Jgst. 8 · Wortschatz: ci, ne in häufigen idiomatischen Wendungen (non ci credo, non c’entra, che ne pensi?, ce l’ho …)
+#regel
+Alcune espressioni con **ci** e **ne** si usano moltissimo. Impara a memoria tutta l’espressione:
+| **Non ci credo!** | per una notizia incredibile |
+| **Ci sto!** | per dire di sì a una proposta |
+| **Che ne pensi?** | per chiedere un’opinione |
+| **Ce l’ho.** / **Non ce l’ho.** | _Hai la penna? – Sì, ce l’ho._ |
+| **Non c’entra.** | non ha niente a che fare con questo |
+| **Ne ho abbastanza!** | basta, non ne voglio più |
+| **Non ne ho voglia.** | non ho voglia di farlo |
+| **Quanti ne abbiamo oggi?** | per chiedere la data |
+#regel-de
+Manche Wendungen mit **ci** und **ne** sind so häufig, dass du sie am besten **als Ganzes** lernst:
+_Non ci credo!_ (Das glaube ich nicht! / Unglaublich!) · _Ci sto!_ (Ich bin dabei!) · _Che ne pensi?_ (Was hältst du davon?) · _Ce l’ho._ (Ich habe es.) / _Non ce l’ho._ (Ich habe es nicht.) · _Non c’entra._ (Das hat nichts damit zu tun.) · _Ne ho abbastanza!_ (Mir reicht’s! / Ich habe genug davon!) · _Non ne ho voglia._ (Ich habe keine Lust dazu.) · _Quanti ne abbiamo oggi?_ (Den Wievielten haben wir heute?)
+Die genauen Regeln für ci und ne lernst du im zweiten Lernjahr.
+#einstieg
+- Welche dieser Wendungen hast du schon in Serien, Liedern oder im Urlaub gehört?
+- Spielt kurze Mini-Dialoge: Eine Person erzählt etwas Unglaubliches, die andere reagiert.
+
+%übung leicht | Che cosa vuol dire?
+?zuordnen | Abbina l’espressione alla traduzione. || Verbinde die Wendung mit der Übersetzung.
+Non ci credo! = Das glaube ich nicht!
+Ci sto! = Ich bin dabei!
+Che ne pensi? = Was hältst du davon?
+Sì, ce l’ho. = Ja, ich habe es.
+Non c’entra. = Das hat nichts damit zu tun.
+Ne ho abbastanza! = Mir reicht’s!
+Non ne ho voglia. = Ich habe keine Lust dazu.
+Quanti ne abbiamo oggi? = Den Wievielten haben wir heute?
++ Wir sehen uns morgen.
+
+%übung leicht | Che cosa rispondi?
+?auswahl | Scegli l’espressione giusta. || Wähle die passende Wendung.
+– Ho vinto due biglietti per il concerto di Laura Pausini! – {Non ci credo!*|Non ce l’ho.|Ne ho abbastanza!}
+– Andiamo al cinema stasera? – Sì, {ci sto!*|non c’entra.|che ne pensi?}
+– Hai una penna per me? – Sì, {ce l’ho*|ci sto|ci credo}: eccola.
+– Ecco la mia giacca nuova: {che ne pensi?*|non ci credo?|ce l’hai?}
+– È la quinta interrogazione della settimana! {Ne ho abbastanza!*|Ci sto!|Ce l’ho!}
+– Ma perché parli di calcio? Il calcio adesso {non c’entra*|non ci credo|ce l’ho}!
+– Studiamo insieme oggi pomeriggio? – No, scusa, oggi {non ne ho voglia*|non c’entra|ce l’ho}.
+– {Quanti ne abbiamo*|Che ne pensi|Ci stai} oggi? – Oggi è il dodici maggio.
+! Notizia incredibile → Non ci credo! · Proposta → Ci sto! · Opinione → Che ne pensi? · Hai …? → Ce l’ho. · Data → Quanti ne abbiamo oggi? || Unglaubliche Nachricht → Non ci credo! · Vorschlag → Ci sto! · Meinung → Che ne pensi? · Hast du …? → Ce l’ho. · Datum → Quanti ne abbiamo oggi?
+
+%übung mittel | La festa di Sara
+?luecke wortkasten | Completa il dialogo con le espressioni del riquadro. Due espressioni non servono. || Ergänze den Dialog mit den Wendungen aus dem Kasten. Zwei Wendungen brauchst du nicht.
+Giulia: Sabato c’è la festa di Sara. Vieni anche tu? – Marco: Certo, [ci sto]!
+Giulia: Hai già la musica per la festa? – Marco: Sì, [ce l’ho] sul cellulare.
+Giulia: Ho un’idea: prepariamo una torta per Sara. [che ne pensi]?
+Marco: Buona idea! Ma tu sai cucinare? – Giulia: Io? Ho vinto un premio di cucina! – Marco: Davvero? [non ci credo]!
+Giulia: E Luca? Lui come sta? – Marco: Luca? Che cosa [c’entra] Luca adesso? Parliamo della festa!
+Giulia: E domani studiamo insieme per il compito di storia? – Marco: No, scusa, domani [non ne ho voglia].
+Giulia: Ma il compito è il quindici! Scusa, [quanti ne abbiamo] oggi? – Marco: Il tredici… Oh no, mancano solo due giorni!
+Marco: Uff, quante domande! [ne ho abbastanza]! Ci vediamo sabato.
++ ce l’hai, che ne pensate
+! ci sto (sì alla proposta) · ce l’ho (ho la musica) · che ne pensi? (opinione) · non ci credo (notizia incredibile) · c’entra (ha a che fare con) · non ne ho voglia · quanti ne abbiamo? (la data) · ne ho abbastanza (basta!). || ci sto = ich bin dabei · ce l’ho = ich habe es · che ne pensi? = was hältst du davon? · non ci credo = unglaublich · c’entra = hat damit zu tun · non ne ho voglia = keine Lust · quanti ne abbiamo? = welches Datum? · ne ho abbastanza = mir reicht’s.
+
+%übung schwer | Trova gli errori
+?fehler | Correggi gli otto errori nelle espressioni. || Korrigiere die acht Fehler in den Wendungen.
+Hai la bicicletta? – No, non [c’è l’ho=>ce l’ho].
+Hai preso dieci in matematica? Non [ce credo=>ci credo]!
+Ecco il mio disegno. Che [ci=>ne] pensi?
+Andiamo al mare domenica? – Sì, [ne sto=>ci sto]!
+Fare i compiti adesso? No, non [ci=>ne] ho voglia.
+Scusa, quanti [ci=>ne] abbiamo oggi?
+Questo non [centra=>c’entra] niente con il nostro problema.
+Basta con questa musica! [Ci=>Ne] ho abbastanza!
+! ce l’ho (senza è) · non ci credo · che ne pensi? · ci sto · non ne ho voglia · quanti ne abbiamo · c’entra (con l’apostrofo) · ne ho abbastanza. || ce l’ho (ohne è) · ci credo · ne pensi · ci sto · ne ho voglia · ne abbiamo · c’entra mit Apostroph · ne ho abbastanza.
+?frei | Scrivi un breve dialogo (quattro-sei battute) fra due amici. Usa almeno tre espressioni con ci o ne. || Schreibe einen kurzen Dialog (vier bis sechs Äußerungen) zwischen zwei Freunden. Verwende mindestens drei Wendungen mit ci oder ne.
+Zeilen: 6
+– Sai una cosa? Il prof di matematica ha cancellato il compito in classe! – Non ci credo! – È vero! Allora oggi pomeriggio andiamo al parco? – Ci sto! Hai il pallone? – Sì, ce l’ho. – Perfetto, ci vediamo alle tre!
+
+@thema oggetto-diretto-indiretto | Lehrplan · Sprachliche Mittel |  | Lo aiuto, gli telefono: oggetto diretto o indiretto? | 6
+#lehrplan Jgst. 8 · direktes und indirektes Objekt, auch bei Verben wie domandare, telefonare, aiutare
+#regel
+Alcuni verbi italiani hanno un oggetto **diverso dal tedesco**. Fai attenzione!
+**Oggetto diretto** (senza _a_) → pronomi **lo, la, li, le**:
+- **aiutare** qualcuno: _Aiuto la nonna. → **La** aiuto._ (anche: _L’aiuto._)
+- **ascoltare** qualcuno: _Ascolto il prof. → **Lo** ascolto._ (anche: _L’ascolto._)
+- **chiamare** qualcuno: _Chiamo Luca. → **Lo** chiamo._
+**Oggetto indiretto** (con _a_) → pronomi **gli, le**:
+- **telefonare a** qualcuno: _Telefono a Sara. → **Le** telefono._
+- **chiedere / domandare** qualcosa **a** qualcuno: _Chiedo l’ora a Marco. → **Gli** chiedo l’ora._
+**chiamare** e **telefonare** vogliono dire quasi la stessa cosa, ma: _**lo** chiamo_ – _**gli** telefono_.
+#regel-de
+Bei manchen Verben ist das Objekt im Italienischen anders als im Deutschen:
+- **aiutare** (helfen + Dativ) und **ascoltare** (zuhören + Dativ) haben ein **direktes** Objekt: _La aiuto._ (Ich helfe **ihr**.) _Lo ascolto._ (Ich höre **ihm** zu.)
+- **telefonare a** (anrufen + Akkusativ) und **chiedere / domandare a** (fragen + Akkusativ) haben ein **indirektes** Objekt: _Le telefono._ (Ich rufe **sie** an.) _Gli chiedo l’ora._ (Ich frage **ihn** nach der Uhrzeit.)
+- Vergleiche: _chiamare qualcuno_ → _lo chiamo_, aber _telefonare a qualcuno_ → _gli telefono_.
+#einstieg
+- Übersetzt wörtlich: „Ich helfe ihm.“ – „Ich rufe sie an.“ Was fällt euch beim Vergleich mit dem Italienischen auf?
+
+%übung leicht | Con a o senza a?
+?sortieren | Il verbo vuole un oggetto diretto (senza a) o indiretto (con a)? || Hat das Verb ein direktes Objekt (ohne a) oder ein indirektes (mit a)?
+Kategorien: d=oggetto diretto (aiuto la mamma); i=oggetto indiretto (telefono alla mamma)
+aiutare + la mamma > d
+ascoltare + la prof > d
+chiamare + Luca > d
+aiutare + i compagni > d
+ascoltare + i genitori > d
+telefonare + i nonni > i
+chiedere un consiglio + il prof > i
+domandare l’ora + una signora > i
+telefonare + Giulia > i
+! aiutare, ascoltare, chiamare + oggetto diretto (aiuto la mamma, ascolto la prof, chiamo Luca). telefonare, chiedere, domandare + a (telefono ai nonni, chiedo un consiglio al prof, domando l’ora a una signora). || aiutare, ascoltare, chiamare: direktes Objekt; telefonare, chiedere, domandare: mit a.
+
+%übung leicht | Quale pronome?
+?auswahl | Scegli il pronome giusto. || Wähle das richtige Pronomen.
+Marco ha un problema con i compiti: {lo*|gli|le} aiuto io.
+Sara è in vacanza: {le*|la|gli} telefono stasera.
+Il prof parla e tutti {lo*|gli|le} ascoltano.
+Ecco un signore: {gli*|lo|la} chiedo l’ora.
+La nonna è sola: {la*|le|gli} chiamo ogni domenica.
+La nonna non sente bene: quando {le*|la|gli} telefono, parlo forte.
+Giulia non capisce l’esercizio: {la*|le|gli} aiutiamo noi.
+La prof spiega la regola e io {le*|la|lo} domando un esempio.
+I miei cugini abitano in Germania: {gli*|li|le} telefono spesso.
+I miei genitori parlano e io {li*|gli|le} ascolto.
+! aiutare, ascoltare, chiamare → lo, la, li, le. telefonare, chiedere, domandare → gli (a lui, a loro), le (a lei). || aiutare, ascoltare, chiamare → lo, la, li, le; telefonare, chiedere, domandare → gli, le.
+
+%übung mittel | Scrivi il pronome
+?luecke | Scrivi il pronome giusto: lo, la, li, le o gli? || Schreibe das richtige Pronomen: lo, la, li, le oder gli?
+Il mio fratellino non trova le scarpe: [lo/l’] aiuto io.
+Domani è il compleanno di Giulia: [le] telefono stasera.
+Quando la prof spiega, noi [la/l’] ascoltiamo.
+Non so dov’è la stazione. Ecco un ragazzo: [gli] chiedo la strada.
+I nonni abitano a Roma: [gli] telefoniamo ogni domenica.
+Luca è al parco: adesso [lo] chiamo.
+Le mie amiche hanno molti compiti: [le] aiuto io.
+Mia madre sa tutto sui computer: [le] domando sempre aiuto.
+! diretto: lo aiuto (l’aiuto), la ascoltiamo (l’ascoltiamo), lo chiamo, le aiuto (le amiche). indiretto: le telefono (a Giulia), gli chiedo (al ragazzo), gli telefoniamo (ai nonni), le domando (alla mamma). || direkt: lo, la, le (aiuto, ascoltiamo, chiamo); indirekt: le, gli (telefono, chiedo, domando).
+
+%übung mittel | Con il pronome
+?ergaenzen | Riscrivi la frase con un pronome. || Schreibe den Satz mit einem Pronomen neu.
+Aiuto Paolo. → … | Lo aiuto/L’aiuto | Lo aiuto.
+Telefono a Marta. → … | Le telefono | Le telefono.
+Chiedo l’ora a un ragazzo. → … | Gli chiedo l’ora | Gli chiedo l’ora.
+Ascoltiamo i nonni. → … | Li ascoltiamo | Li ascoltiamo.
+Telefonate ai vostri amici? → … | Gli telefonate/Telefonate loro | Gli telefonate?
+Chiami la tua amica? → … | La chiami | La chiami?
+Domando alla prof. → … | Le domando | Le domando.
+Aiutate la mamma? → … | La aiutate/L’aiutate | La aiutate?
+! Senza a → lo, la, li, le (Lo aiuto, Li ascoltiamo, La chiami, La aiutate). Con a → gli, le (Le telefono, Gli chiedo, Gli telefonate, Le domando). || Ohne a → lo, la, li, le; mit a → gli, le.
+
+%übung schwer | Trova gli errori
+?fehler | Correggi gli otto errori. Attenzione: in tedesco è diverso! || Korrigiere die acht Fehler. Achtung: Im Deutschen ist es anders!
+Telefono [Sara=>a Sara] stasera.
+Marco ha un problema: [gli=>lo] aiuto io.
+Ascolto [alla prof=>la prof] con attenzione.
+Chiedo [Luca=>a Luca] il suo numero.
+La nonna è sola: [la=>le] telefono ogni giorno.
+Aiuto [a mia sorella=>mia sorella] con l’inglese.
+Ecco Paolo: [lo=>gli] domando che ore sono.
+I miei cugini sono simpatici: [gli=>li] chiamo spesso.
+! telefonare a, chiedere a, domandare a → con a / gli, le. aiutare, ascoltare, chiamare → senza a / lo, la, li, le. || telefonare, chiedere, domandare → mit a (gli, le); aiutare, ascoltare, chiamare → ohne a (lo, la, li, le).

@@ -1,0 +1,113 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-si-impersonale-m2",
+ "title": "Le regole del campeggio",
+ "language": "it",
+ "level": "A1",
+ "description": "Qui si mangia bene: il si impersonale · Le regole del campeggio · livello medio.",
+ "topics": [
+  "Qui si mangia bene: il si impersonale",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · verallgemeinernde Aussagen: si impersonale / si passivante in einfachen Zeiten (Einführung; Wiederholung in Lernjahr 2)"
+ },
+ "grammar": {
+  "topic": "ecco1-si-impersonale",
+  "topicTitle": "Qui si mangia bene: il si impersonale",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 22,
+  "rule": "Con **si** + verbo parliamo di **tutti**, della **gente**. In tedesco si dice **man**.\n- **si** + verbo alla **3ª persona singolare**: _In Italia **si mangia** bene._ · _Come **si arriva** alla stazione?_\n- C’è un **nome plurale**? Allora il verbo va al **plurale**: _Al mercato **si vende** la frutta._ · _Al mercato **si vendono** le mele._\n- **non** va prima di **si**: _Al cinema **non si** parla._\n- Con **potere** e **dovere** + infinito: _Qui **si può** giocare._ · _A scuola **si deve** arrivare in orario._",
+  "ruleHelp": "**si** + Verb = deutsch **man**: _In Italia si mangia bene._ – In Italien isst man gut.\nDas Verb steht in der **3. Person Singular**. Steht ein **Nomen im Plural** dabei, steht das Verb im **Plural**: _si vende la frutta_, aber _si vendono le mele_ (wörtlich: „die Äpfel werden verkauft“).\n**non** steht vor si: _Al cinema non si parla._ Mit potere / dovere: _si può_ (man darf / kann), _si deve_ (man muss) + Infinitiv."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Completa le regole del campeggio con si + potere o dovere.",
+   "promptHelp": "Ergänze die Regeln des Campingplatzes mit si + potere oder dovere.",
+   "explanation": "si può / si deve + infinito. C’è un nome plurale (le biciclette, panini e patatine, le tende)? → si possono / si devono.",
+   "explanationHelp": "si può / si deve + Infinitiv. Mit einem Nomen im Plural → si possono / si devono.",
+   "type": "gap_fill",
+   "text": "In spiaggia (potere) [[g1]] giocare a beach volley.\nIn tenda non (potere) [[g2]] cucinare.\nDopo le undici non (potere) [[g3]] fare chiasso.\nLe biciclette (dovere) [[g4]] lasciare nel parcheggio.\nAl bar del campeggio (potere) [[g5]] comprare panini e patatine.\nAlla cassa (dovere) [[g6]] pagare all’arrivo.\nNella tenda degli altri non (potere) [[g7]] entrare senza chiedere.\nLe tende non (potere) [[g8]] mettere sulla spiaggia.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "si può"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "si può"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "si può"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "si devono"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "si possono"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "si deve"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "si può"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "si possono"
+     ]
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Was macht man in deiner Schule, was macht man nicht? Sammelt Sätze mit „man“ und sagt sie auf Italienisch mit _si_.",
+   "Schaut euch Schilder an: _Vietato entrare_ – wie sagt man das mit _non si può_?"
+  ]
+ }
+}

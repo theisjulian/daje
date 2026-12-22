@@ -1,0 +1,145 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-alterati-ino-m1",
+ "title": "La famiglia di Lucia",
+ "language": "it",
+ "level": "A1",
+ "description": "Un gattino, una casina: il suffisso -ino · La famiglia di Lucia · livello medio.",
+ "topics": [
+  "Un gattino, una casina: il suffisso -ino",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Wortschatz: einfache Wortbildungsmuster zur Modifizierung der Aussage (-ino; zu -issimo s. „Bellissimo!“)"
+ },
+ "grammar": {
+  "topic": "ecco1-alterati-ino",
+  "topicTitle": "Un gattino, una casina: il suffisso -ino",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 41,
+  "rule": "Con **-ino / -ina** una cosa diventa **piccola** o **carina** (si chiama **diminutivo**):\n| il gatt**o** → il gatt**ino** | la cas**a** → la cas**ina** | il ragazz**o** → il ragazz**ino** |\nSi toglie l’ultima vocale e si aggiunge **-ino** (maschile) o **-ina** (femminile). Il plurale è regolare: _i gattini, le casine_.\nFunziona anche con alcuni aggettivi e avverbi: _piccolo → piccol**ino**_ (molto piccolo e carino).\n**Attenzione:** non tutte le parole in -ino sono piccole! _il vicino, il cugino, il giardino, lo zaino, il vino_ sono parole normali.",
+  "ruleHelp": "Mit **-ino / -ina** wird etwas **klein** oder **niedlich** (Verkleinerungsform, ähnlich wie deutsch **-chen / -lein**): _il gatto → il gattino_ (Kätzchen), _la casa → la casina_ (Häuschen).\nLetzten Vokal weglassen, **-ino** (männlich) bzw. **-ina** (weiblich) anhängen; Plural regelmäßig: _i gattini, le casine_.\n**Achtung:** Nicht jedes Wort auf -ino ist eine Verkleinerung: _il vicino_ (Nachbar), _il cugino_ (Cousin), _il giardino_ (Garten), _lo zaino_ (Rucksack), _il vino_ (Wein)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Completa con il diminutivo della parola tra parentesi.",
+   "promptHelp": "Ergänze die Verkleinerungsform des Wortes in Klammern.",
+   "explanation": "paese → paesino, fratello → fratellino, letto → lettino, nonna → nonnina, piccolo → piccolino, torta → tortina.",
+   "explanationHelp": "Letzten Vokal weg, -ino / -ina dazu.",
+   "type": "gap_fill",
+   "text": "Lucia abita in un (paese) [[g1]] in Toscana: ci sono solo mille persone.\nHa un (fratello) [[g2]] di quattro anni, Leo.\nLa sera Leo dorme nel suo (letto) [[g3]] con il gatto.\nLa nonna di Lucia è molto dolce: tutti la chiamano «(nonna) [[g4]]».\nIl giardino della nonna è (piccolo) [[g5]], ma è molto bello.\nDomenica Lucia prepara una (torta) [[g6]] per il compleanno di Leo.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "paesino"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "fratellino"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "lettino"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "nonnina"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "piccolino"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "tortina"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Leo dice: «Mamma, posso avere ancora un pochino di torta?» Che cosa vuol dire «un pochino»?",
+   "promptHelp": "Was bedeutet „un pochino“?",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "ein kleines bisschen"
+    },
+    {
+     "id": "o2",
+     "text": "sehr viel"
+    },
+    {
+     "id": "o3",
+     "text": "ein kleines Stück Papier"
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q3",
+   "prompt": "Quale parola NON è un diminutivo?",
+   "promptHelp": "Welches Wort ist KEINE Verkleinerungsform?",
+   "explanation": "un pochino = un po’, ma ancora meno. Il cugino è il figlio dello zio: è una parola normale, non un diminutivo.",
+   "explanationHelp": "un pochino = ein kleines bisschen. il cugino (Cousin) ist ein eigenes Wort.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "il cugino"
+    },
+    {
+     "id": "o2",
+     "text": "il gattino"
+    },
+    {
+     "id": "o3",
+     "text": "la sorellina"
+    }
+   ],
+   "correctOptionId": "o1"
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Welche deutschen Wörter auf -chen oder -lein kennst du? Wie könnte man sie auf Italienisch sagen?",
+   "Wie nennen italienische Familien kleine Geschwister? _il fratellino, la sorellina_"
+  ]
+ }
+}

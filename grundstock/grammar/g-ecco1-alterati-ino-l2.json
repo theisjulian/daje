@@ -1,0 +1,124 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-alterati-ino-l2",
+ "title": "Piccolo o no?",
+ "language": "it",
+ "level": "A1",
+ "description": "Un gattino, una casina: il suffisso -ino · Piccolo o no? · livello facile.",
+ "topics": [
+  "Un gattino, una casina: il suffisso -ino",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Wortschatz: einfache Wortbildungsmuster zur Modifizierung der Aussage (-ino; zu -issimo s. „Bellissimo!“)"
+ },
+ "grammar": {
+  "topic": "ecco1-alterati-ino",
+  "topicTitle": "Un gattino, una casina: il suffisso -ino",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 42,
+  "rule": "Con **-ino / -ina** una cosa diventa **piccola** o **carina** (si chiama **diminutivo**):\n| il gatt**o** → il gatt**ino** | la cas**a** → la cas**ina** | il ragazz**o** → il ragazz**ino** |\nSi toglie l’ultima vocale e si aggiunge **-ino** (maschile) o **-ina** (femminile). Il plurale è regolare: _i gattini, le casine_.\nFunziona anche con alcuni aggettivi e avverbi: _piccolo → piccol**ino**_ (molto piccolo e carino).\n**Attenzione:** non tutte le parole in -ino sono piccole! _il vicino, il cugino, il giardino, lo zaino, il vino_ sono parole normali.",
+  "ruleHelp": "Mit **-ino / -ina** wird etwas **klein** oder **niedlich** (Verkleinerungsform, ähnlich wie deutsch **-chen / -lein**): _il gatto → il gattino_ (Kätzchen), _la casa → la casina_ (Häuschen).\nLetzten Vokal weglassen, **-ino** (männlich) bzw. **-ina** (weiblich) anhängen; Plural regelmäßig: _i gattini, le casine_.\n**Achtung:** Nicht jedes Wort auf -ino ist eine Verkleinerung: _il vicino_ (Nachbar), _il cugino_ (Cousin), _il giardino_ (Garten), _lo zaino_ (Rucksack), _il vino_ (Wein)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "In quali parole -ino / -ina vuol dire «piccolo»?",
+   "promptHelp": "In welchen Wörtern bedeutet -ino / -ina „klein“?",
+   "explanation": "sorellina, fratellino, nonnino, piedino, pomodorino vengono da sorella, fratello, nonno, piede, pomodoro. Vicino, cugino, giardino, zaino e vino sono parole normali: non vengono da un’altra parola.",
+   "explanationHelp": "Diese Verkleinerungen kommen von sorella, fratello …; vicino, cugino, giardino, zaino, vino sind eigene Wörter.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "a",
+     "label": "diminutivo (piccolo o carino)"
+    },
+    {
+     "id": "b",
+     "label": "parola normale (non è un diminutivo)"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "la sorellina",
+     "category": "a"
+    },
+    {
+     "id": "i2",
+     "text": "il fratellino",
+     "category": "a"
+    },
+    {
+     "id": "i3",
+     "text": "il nonnino",
+     "category": "a"
+    },
+    {
+     "id": "i4",
+     "text": "il piedino",
+     "category": "a"
+    },
+    {
+     "id": "i5",
+     "text": "il pomodorino",
+     "category": "a"
+    },
+    {
+     "id": "i6",
+     "text": "il vicino",
+     "category": "b"
+    },
+    {
+     "id": "i7",
+     "text": "il cugino",
+     "category": "b"
+    },
+    {
+     "id": "i8",
+     "text": "il giardino",
+     "category": "b"
+    },
+    {
+     "id": "i9",
+     "text": "lo zaino",
+     "category": "b"
+    },
+    {
+     "id": "i10",
+     "text": "il vino",
+     "category": "b"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Welche deutschen Wörter auf -chen oder -lein kennst du? Wie könnte man sie auf Italienisch sagen?",
+   "Wie nennen italienische Familien kleine Geschwister? _il fratellino, la sorellina_"
+  ]
+ }
+}

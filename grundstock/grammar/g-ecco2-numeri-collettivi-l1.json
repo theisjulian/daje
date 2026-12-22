@@ -1,0 +1,111 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-numeri-collettivi-l1",
+ "title": "Quanti sono?",
+ "language": "it",
+ "level": "A2",
+ "description": "Una decina, un centinaio, un paio: i numeri collettivi · Quanti sono? · livello facile.",
+ "topics": [
+  "Una decina, un centinaio, un paio: i numeri collettivi",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 7,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Wortschatz: Kollektivzahlen (z. B. decina, centinaio, migliaia; dazu paio, dozzina, ventina …)"
+ },
+ "grammar": {
+  "topic": "ecco2-numeri-collettivi",
+  "topicTitle": "Una decina, un centinaio, un paio: i numeri collettivi",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 31,
+  "rule": "I **numeri collettivi** indicano una **quantità** (spesso **circa**). Dopo il numero collettivo c’è **di**:\n| **un paio di** | due (o pochi) | _un paio di scarpe · un paio di giorni_ |\n| **una decina di** | circa dieci | _una decina di studenti_ |\n| **una dozzina di** | dodici | _una dozzina di uova_ |\n| **una ventina, una trentina … di** | circa 20, 30 … | _una ventina di minuti · una cinquantina d’anni_ |\n| **un centinaio di** | circa cento | _un centinaio di persone_ |\n| **un migliaio di** | circa mille | _un migliaio di turisti_ |\n**Attenzione al plurale (femminile!):** un paio → due **paia** · un centinaio → **centinaia** · un migliaio → **migliaia**: _due paia di jeans · centinaia di libri · migliaia di persone_.\nDavanti a vocale: _un’ottantina d’anni_.",
+  "ruleHelp": "**Sammelzahlen** geben eine (meist ungefähre) Menge an; danach steht **di**: _un paio di_ (ein paar, ein Paar), _una decina di_ (etwa zehn), _una dozzina di_ (ein Dutzend), _una ventina di_ (etwa zwanzig), _un centinaio di_ (etwa hundert), _un migliaio di_ (etwa tausend).\n**Achtung:** Der Plural ist unregelmäßig und **weiblich**: _due paia_, _centinaia_, _migliaia_ (Hunderte, Tausende). Vor Vokal mit Apostroph: _un’ottantina d’anni_ (etwa 80 Jahre)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Abbina il numero collettivo alla quantità.",
+   "promptHelp": "Verbinde die Sammelzahl mit der Menge.",
+   "explanation": "-ina = circa (decina, ventina, quarantina) · dozzina = 12 · centinaio = circa 100, migliaio = circa 1000 · al plurale: centinaia, migliaia.",
+   "explanationHelp": "-ina = etwa; dozzina = 12; centinaio ≈ 100, migliaio ≈ 1000; Plural: centinaia, migliaia.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "un paio di",
+     "right": "due (o pochi)"
+    },
+    {
+     "id": "p2",
+     "left": "una decina di",
+     "right": "circa 10"
+    },
+    {
+     "id": "p3",
+     "left": "una dozzina di",
+     "right": "12"
+    },
+    {
+     "id": "p4",
+     "left": "una ventina di",
+     "right": "circa 20"
+    },
+    {
+     "id": "p5",
+     "left": "una quarantina di",
+     "right": "circa 40"
+    },
+    {
+     "id": "p6",
+     "left": "un centinaio di",
+     "right": "circa 100"
+    },
+    {
+     "id": "p7",
+     "left": "un migliaio di",
+     "right": "circa 1000"
+    },
+    {
+     "id": "p8",
+     "left": "centinaia di",
+     "right": "più di 200"
+    },
+    {
+     "id": "p9",
+     "left": "migliaia di",
+     "right": "più di 2000"
+    }
+   ],
+   "distractors": [
+    "circa 50"
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Wie viele Personen sind ungefähr in eurer Schule, eurer Klasse, eurem Ort? Antwortet mit _una ventina, un centinaio, un migliaio …_"
+  ]
+ }
+}

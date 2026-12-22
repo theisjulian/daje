@@ -1,0 +1,113 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-alterati-ino-l1",
+ "title": "Piccolo piccolo",
+ "language": "it",
+ "level": "A1",
+ "description": "Un gattino, una casina: il suffisso -ino · Piccolo piccolo · livello facile.",
+ "topics": [
+  "Un gattino, una casina: il suffisso -ino",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 7,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Wortschatz: einfache Wortbildungsmuster zur Modifizierung der Aussage (-ino; zu -issimo s. „Bellissimo!“)"
+ },
+ "grammar": {
+  "topic": "ecco1-alterati-ino",
+  "topicTitle": "Un gattino, una casina: il suffisso -ino",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 41,
+  "rule": "Con **-ino / -ina** una cosa diventa **piccola** o **carina** (si chiama **diminutivo**):\n| il gatt**o** → il gatt**ino** | la cas**a** → la cas**ina** | il ragazz**o** → il ragazz**ino** |\nSi toglie l’ultima vocale e si aggiunge **-ino** (maschile) o **-ina** (femminile). Il plurale è regolare: _i gattini, le casine_.\nFunziona anche con alcuni aggettivi e avverbi: _piccolo → piccol**ino**_ (molto piccolo e carino).\n**Attenzione:** non tutte le parole in -ino sono piccole! _il vicino, il cugino, il giardino, lo zaino, il vino_ sono parole normali.",
+  "ruleHelp": "Mit **-ino / -ina** wird etwas **klein** oder **niedlich** (Verkleinerungsform, ähnlich wie deutsch **-chen / -lein**): _il gatto → il gattino_ (Kätzchen), _la casa → la casina_ (Häuschen).\nLetzten Vokal weglassen, **-ino** (männlich) bzw. **-ina** (weiblich) anhängen; Plural regelmäßig: _i gattini, le casine_.\n**Achtung:** Nicht jedes Wort auf -ino ist eine Verkleinerung: _il vicino_ (Nachbar), _il cugino_ (Cousin), _il giardino_ (Garten), _lo zaino_ (Rucksack), _il vino_ (Wein)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Forma il diminutivo con -ino o -ina.",
+   "promptHelp": "Bilde die Verkleinerungsform mit -ino oder -ina.",
+   "explanation": "Ultima vocale via + -ino / -ina: sorell-a → sorellina, tavol-o → tavolino, pied-e → piedino. Attenzione: poco → pochino (con h, come pochi).",
+   "explanationHelp": "Letzten Vokal weglassen + -ino / -ina; poco → pochino (mit h).",
+   "type": "gap_fill",
+   "text": "la sorella → la [[g1]]\nil tavolo → il [[g2]]\nil piede → il [[g3]]\nla mamma → la [[g4]]\nil treno → il [[g5]]\nil pomodoro → il [[g6]]\nil vestito → il [[g7]]\nun poco → un [[g8]]",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "sorellina"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "tavolino"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "piedino"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "mammina"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "trenino"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "pomodorino"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "vestitino"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "pochino"
+     ]
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Welche deutschen Wörter auf -chen oder -lein kennst du? Wie könnte man sie auf Italienisch sagen?",
+   "Wie nennen italienische Familien kleine Geschwister? _il fratellino, la sorellina_"
+  ]
+ }
+}

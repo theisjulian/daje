@@ -5,7 +5,7 @@
  "id": "g-ecco1-verbi-con-essere-l2",
  "title": "Il participio giusto",
  "language": "it",
- "level": "A2",
+ "level": "A1",
  "description": "È costato, è durato: altri verbi con essere · Il participio giusto · livello facile.",
  "topics": [
   "È costato, è durato: altri verbi con essere",
@@ -28,11 +28,11 @@
   },
   "grade": 8,
   "foreignLanguageNo": 3,
-  "cefr": "A2",
+  "cefr": "A1",
   "tags": [
    "grammatik"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · passato prossimo: Verben mit anderem Hilfsverb als im Deutschen (costare, bastare, piacere, cominciare, finire)"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · passato prossimo: Verben mit anderem Hilfsverb als im Deutschen (piacere, costare, cominciare, finire, bastare; durare)"
  },
  "grammar": {
   "topic": "ecco1-verbi-con-essere",
@@ -40,18 +40,18 @@
   "difficulty": "leicht",
   "origin": "own",
   "order": 12,
-  "rule": "Alcuni verbi fanno il passato prossimo con **essere**, anche se in tedesco si usa „haben“:\n| **costare** | _Il biglietto **è costato** dieci euro._ |\n| **durare** | _Il concerto **è durato** due ore._ |\n| **bastare** | _Un panino non mi **è bastato**._ |\n| **piacere** | _La gita mi **è piaciuta**._ |\n| **sembrare** | _Il test mi **è sembrato** facile._ |\nCon essere il participio **concorda con il soggetto**: _la pizza è costat**a**, i biglietti sono costat**i**, le vacanze sono durat**e**_.\nAnche **succedere** va con essere: _Che cosa **è successo**?_\n\n**cominciare** e **finire** hanno due possibilità:\n- **senza oggetto** → **essere**: _La lezione **è cominciata** alle otto._ · _Il film **è finito** tardi._\n- **con un oggetto** → **avere**: _**Ho cominciato** un libro nuovo._ · _Luca **ha finito** i compiti._",
-  "ruleHelp": "Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen „haben“ sagt: **costare** (hat gekostet), **durare** (hat gedauert), **bastare** (hat gereicht), **piacere** (hat gefallen), **sembrare** (hat … gewirkt / kam mir … vor). Das Partizip richtet sich dann nach dem **Subjekt**: _la pizza è costata, le vacanze sono durate_.\n**succedere** (passieren) geht wie im Deutschen mit „sein“: _Che cosa è successo?_ – Was ist passiert?\n**cominciare / finire:** Fängt **etwas** an oder hört **etwas** auf (kein Objekt), dann **essere**: _La lezione è cominciata._ Fängt **jemand etwas** an (mit Objekt), dann **avere**: _Ho cominciato un libro._"
+  "rule": "Alcuni verbi fanno il passato prossimo con **essere**, anche se in tedesco si usa „haben“:\n| **costare** | _Il biglietto **è costato** dieci euro._ |\n| **durare** | _Il concerto **è durato** due ore._ |\n| **bastare** | _Un panino non mi **è bastato**._ |\n| **piacere** | _La gita mi **è piaciuta**._ |\nCon essere il participio **concorda con il soggetto**: _la pizza è costat**a**, i biglietti sono costat**i**, le vacanze sono durat**e**_.\nAnche **succedere** va con essere: _Che cosa **è successo**?_\n\n**cominciare** e **finire** hanno due possibilità:\n- **senza oggetto** → **essere**: _La lezione **è cominciata** alle otto._ · _Il film **è finito** tardi._\n- **con un oggetto** → **avere**: _**Ho cominciato** un libro nuovo._ · _Luca **ha finito** i compiti._",
+  "ruleHelp": "Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen „haben“ sagt: **costare** (hat gekostet), **durare** (hat gedauert), **bastare** (hat gereicht), **piacere** (hat gefallen). Das Partizip richtet sich dann nach dem **Subjekt**: _la pizza è costata, le vacanze sono durate_.\n**succedere** (passieren) geht wie im Deutschen mit „sein“: _Che cosa è successo?_ – Was ist passiert?\n**cominciare / finire:** Fängt **etwas** an oder hört **etwas** auf (kein Objekt), dann **essere**: _La lezione è cominciata._ Fängt **jemand etwas** an (mit Objekt), dann **avere**: _Ho cominciato un libro._"
  },
  "questions": [
   {
    "id": "q1",
    "prompt": "Scegli il participio giusto.",
    "promptHelp": "Wähle das richtige Partizip.",
-   "explanation": "Con essere il participio concorda con il soggetto: la maglietta → costata, le vacanze → durate, i biscotti → piaciuti.",
+   "explanation": "Con essere il participio concorda con il soggetto: la maglietta → costata, le vacanze → durate, gli stivali → costati.",
    "explanationHelp": "Mit essere passt sich das Partizip an das Subjekt an.",
    "type": "gap_choice",
-   "text": "La maglietta è [[g1]] solo quindici euro.\nLe vacanze sono [[g2]] due settimane.\nI biscotti ti sono [[g3]]?\nLa lezione è [[g4]] all’una.\nLe scarpe sono [[g5]] troppo.\nDue ore non sono [[g6]] per visitare il museo.\nLa festa è [[g7]] alle otto.\nIl film mi è [[g8]] un po’ noioso.",
+   "text": "La maglietta è [[g1]] solo quindici euro.\nLe vacanze sono [[g2]] due settimane.\nLe patatine ti sono [[g3]]?\nLa lezione è [[g4]] all’una.\nGli stivali sono [[g5]] troppo.\nDue ore non sono [[g6]] per visitare il museo.\nLa festa è [[g7]] alle otto.\nIl tempo non è [[g8]] per finire il test.",
    "gaps": [
     {
      "id": "g1",
@@ -74,11 +74,11 @@
     {
      "id": "g3",
      "options": [
-      "piaciuti",
+      "piaciute",
       "piaciuto",
-      "piaciute"
+      "piaciuti"
      ],
-     "answer": "piaciuti"
+     "answer": "piaciute"
     },
     {
      "id": "g4",
@@ -92,11 +92,11 @@
     {
      "id": "g5",
      "options": [
-      "costate",
+      "costati",
       "costato",
-      "costati"
+      "costate"
      ],
-     "answer": "costate"
+     "answer": "costati"
     },
     {
      "id": "g6",
@@ -119,11 +119,11 @@
     {
      "id": "g8",
      "options": [
-      "sembrato",
-      "sembrata",
-      "sembrati"
+      "bastato",
+      "bastata",
+      "bastati"
      ],
-     "answer": "sembrato"
+     "answer": "bastato"
     }
    ]
   },
@@ -160,7 +160,7 @@
     },
     {
      "id": "o2",
-     "text": "Che cosa ha successo ieri?"
+     "text": "Che cosa ha succeduto ieri?"
     },
     {
      "id": "o3",
@@ -179,15 +179,15 @@
    "options": [
     {
      "id": "o1",
-     "text": "Ho cominciato un corso di teatro."
+     "text": "Ho cominciato un corso di danza."
     },
     {
      "id": "o2",
-     "text": "Sono cominciato un corso di teatro."
+     "text": "Sono cominciato un corso di danza."
     },
     {
      "id": "o3",
-     "text": "Ho cominciati un corso di teatro."
+     "text": "Ho cominciati un corso di danza."
     }
    ],
    "correctOptionId": "o1"

@@ -1,0 +1,137 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-ci-ne-espressioni-l2",
+ "title": "Che cosa rispondi?",
+ "language": "it",
+ "level": "A1",
+ "description": "Non ci credo! Che ne pensi? Espressioni con ci e ne · Che cosa rispondi? · livello facile.",
+ "topics": [
+  "Non ci credo! Che ne pensi? Espressioni con ci e ne",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 7,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Wortschatz: ci, ne in häufigen idiomatischen Wendungen (non ci credo, non c’entra, che ne pensi?, ce l’ho …)"
+ },
+ "grammar": {
+  "topic": "ecco1-ci-ne-espressioni",
+  "topicTitle": "Non ci credo! Che ne pensi? Espressioni con ci e ne",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 52,
+  "rule": "Alcune espressioni con **ci** e **ne** si usano moltissimo. Impara a memoria tutta l’espressione:\n| **Non ci credo!** | per una notizia incredibile |\n| **Ci sto!** | per dire di sì a una proposta |\n| **Che ne pensi?** | per chiedere un’opinione |\n| **Ce l’ho.** / **Non ce l’ho.** | _Hai la penna? – Sì, ce l’ho._ |\n| **Non c’entra.** | non ha niente a che fare con questo |\n| **Ne ho abbastanza!** | basta, non ne voglio più |\n| **Non ne ho voglia.** | non ho voglia di farlo |\n| **Quanti ne abbiamo oggi?** | per chiedere la data |",
+  "ruleHelp": "Manche Wendungen mit **ci** und **ne** sind so häufig, dass du sie am besten **als Ganzes** lernst:\n_Non ci credo!_ (Das glaube ich nicht! / Unglaublich!) · _Ci sto!_ (Ich bin dabei!) · _Che ne pensi?_ (Was hältst du davon?) · _Ce l’ho._ (Ich habe es.) / _Non ce l’ho._ (Ich habe es nicht.) · _Non c’entra._ (Das hat nichts damit zu tun.) · _Ne ho abbastanza!_ (Mir reicht’s! / Ich habe genug davon!) · _Non ne ho voglia._ (Ich habe keine Lust dazu.) · _Quanti ne abbiamo oggi?_ (Den Wievielten haben wir heute?)\nDie genauen Regeln für ci und ne lernst du im zweiten Lernjahr."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scegli l’espressione giusta.",
+   "promptHelp": "Wähle die passende Wendung.",
+   "explanation": "Notizia incredibile → Non ci credo! · Proposta → Ci sto! · Opinione → Che ne pensi? · Hai …? → Ce l’ho. · Data → Quanti ne abbiamo oggi?",
+   "explanationHelp": "Unglaubliche Nachricht → Non ci credo! · Vorschlag → Ci sto! · Meinung → Che ne pensi? · Hast du …? → Ce l’ho. · Datum → Quanti ne abbiamo oggi?",
+   "type": "gap_choice",
+   "text": "– Ho vinto due biglietti per il concerto di Laura Pausini! – [[g1]]\n– Andiamo al cinema stasera? – Sì, [[g2]]\n– Hai una penna per me? – Sì, [[g3]]: eccola.\n– Ecco la mia giacca nuova: [[g4]]\n– È la quinta interrogazione della settimana! [[g5]]\n– Ma perché parli di calcio? Il calcio adesso [[g6]]!\n– Studiamo insieme oggi pomeriggio? – No, scusa, oggi [[g7]].\n– [[g8]] oggi? – Oggi è il dodici maggio.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "Non ci credo!",
+      "Non ce l’ho.",
+      "Ne ho abbastanza!"
+     ],
+     "answer": "Non ci credo!"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "ci sto!",
+      "non c’entra.",
+      "che ne pensi?"
+     ],
+     "answer": "ci sto!"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "ce l’ho",
+      "ci sto",
+      "ci credo"
+     ],
+     "answer": "ce l’ho"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "che ne pensi?",
+      "non ci credo?",
+      "ce l’hai?"
+     ],
+     "answer": "che ne pensi?"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "Ne ho abbastanza!",
+      "Ci sto!",
+      "Ce l’ho!"
+     ],
+     "answer": "Ne ho abbastanza!"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "non c’entra",
+      "non ci credo",
+      "ce l’ho"
+     ],
+     "answer": "non c’entra"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "non ne ho voglia",
+      "non c’entra",
+      "ce l’ho"
+     ],
+     "answer": "non ne ho voglia"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "Quanti ne abbiamo",
+      "Che ne pensi",
+      "Ci stai"
+     ],
+     "answer": "Quanti ne abbiamo"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Welche dieser Wendungen hast du schon in Serien, Liedern oder im Urlaub gehört?",
+   "Spielt kurze Mini-Dialoge: Eine Person erzählt etwas Unglaubliches, die andere reagiert."
+  ]
+ }
+}

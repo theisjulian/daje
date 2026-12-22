@@ -1,0 +1,137 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-alterati-prefissi-m1",
+ "title": "Quale parola va bene?",
+ "language": "it",
+ "level": "A2",
+ "description": "Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s- · Quale parola va bene? · livello medio.",
+ "topics": [
+  "Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s-",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Wortschatz: Wortbildungsmuster zur Modifizierung der Aussage (-etto, -one, -accio, s-)"
+ },
+ "grammar": {
+  "topic": "ecco2-alterati-prefissi",
+  "topicTitle": "Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s-",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 21,
+  "rule": "Con un **suffisso** cambiamo il significato di un nome (o di un aggettivo):\n| **-etto / -etta** | piccolo, carino | _la camera → la camer**etta** · il giro → il gir**etto**_ |\n| **-one / -ona** | grande | _il ragazzo → il ragazz**one** · il bicchiere → il bicchier**one**_ |\n| **-accio / -accia** | brutto, cattivo | _il tempo → il temp**accio** · la parola → la parol**accia**_ |\nSpesso un nome femminile con **-one** diventa maschile: _la macchina → il macchin**one**_.\nIl prefisso **s-** davanti a un aggettivo o a un verbo spesso dà il **contrario**: _contento → **s**contento · caricare → **s**caricare_.\n**Attenzione:** non tutte le parole in -etto, -one, -accio sono alterate: _il rubinetto, il mattone, il burrone_ sono parole normali. E non ogni parola con s- è un contrario: _la scuola, lo sport, studiare_.",
+  "ruleHelp": "Mit einer Nachsilbe veränderst du die Bedeutung: **-etto / -etta** = klein, niedlich (_la cameretta_ = das Kinderzimmer, kleine Zimmer) · **-one / -ona** = groß (_il ragazzone_ = großer, kräftiger Junge) · **-accio / -accia** = schlecht, hässlich (_il tempaccio_ = Mistwetter, _la parolaccia_ = Schimpfwort). Weibliche Nomen werden mit -one oft männlich: _la macchina → il macchinone_.\nDie Vorsilbe **s-** drückt oft das **Gegenteil** aus (wie deutsch „un-“ oder „ent-“): _scontento_ (unzufrieden), _scaricare_ (entladen).\n**Achtung:** _il rubinetto_ (Wasserhahn), _il mattone_ (Ziegelstein), _il burrone_ (Schlucht) sind eigene Wörter, keine Verkleinerungen oder Vergrößerungen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Leggi bene la frase e scegli la parola giusta.",
+   "promptHelp": "Lies den Satz genau und wähle das passende Wort.",
+   "explanation": "zainone (grande: ci entra tutto) · cenetta (piccola e tranquilla) · sorrisone (grande sorriso felice) · cagnaccio (cane cattivo) · problemino (piccolo, niente di grave) · omone (uomo grande) · giretto (giro breve) · sfortuna (il contrario di fortuna).",
+   "explanationHelp": "Achte auf die Hinweise im Satz: groß, klein oder schlecht?",
+   "type": "gap_choice",
+   "text": "Il mio zaino di scuola è piccolo, ma per la gita in montagna prendo lo [[g1]] di mio padre: ci entra tutto.\nPer il compleanno della nonna facciamo una [[g2]] tranquilla, solo noi quattro.\nChe [[g3]]! Oggi sei proprio felice!\nIl cane dei vicini è cattivo e morde tutti: che [[g4]]!\nHo solo un [[g5]], niente di grave: ho dimenticato la penna.\nQuel signore è alto due metri e molto forte: è proprio un [[g6]]!\nAbbiamo fatto un [[g7]] veloce in centro e dopo mezz’ora eravamo già a casa.\nAbbiamo perso la partita all’ultimo minuto: che [[g8]]!",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "zainone",
+      "zainetto",
+      "zainaccio"
+     ],
+     "answer": "zainone"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "cenetta",
+      "cenaccia",
+      "cenona"
+     ],
+     "answer": "cenetta"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "sorrisone",
+      "sorrisetto",
+      "sorrisaccio"
+     ],
+     "answer": "sorrisone"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "cagnaccio",
+      "cagnolino",
+      "cagnone"
+     ],
+     "answer": "cagnaccio"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "problemino",
+      "problemone",
+      "problemaccio"
+     ],
+     "answer": "problemino"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "omone",
+      "ometto",
+      "omaccio"
+     ],
+     "answer": "omone"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "giretto",
+      "girone",
+      "giraccio"
+     ],
+     "answer": "giretto"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "sfortuna",
+      "fortuna",
+      "fortunetta"
+     ],
+     "answer": "sfortuna"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Wie heißt auf Deutsch ein „Mistwetter“, ein „Riesenbuch“, ein „Häuschen“? Welche italienischen Nachsilben passen?",
+   "Kennt ihr italienische Wörter auf -one, die gar nicht „groß“ bedeuten?"
+  ]
+ }
+}

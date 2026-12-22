@@ -434,7 +434,7 @@ A mio {avviso*|opinione|pensiero}, la situazione può ancora cambiare.
 #regel
 Quando un **indefinito** introduce una frase con un verbo, questa frase vuole il **congiuntivo**:
 | **chiunque** + verbo | _**Chiunque** ti **chieda** aiuto, ascoltalo._ |
-| **qualunque / qualsiasi** + nome (+ **che**) | _**Qualunque** scelta tu **faccia**, ti sosterrò._ · _**Qualsiasi** cosa **succeda**, chiamami._ |
+| **qualunque / qualsiasi** + nome | _**Qualunque** scelta tu **faccia**, ti sosterrò._ · _**Qualsiasi** cosa **succeda**, chiamami._ |
 | **dovunque / ovunque** | _**Dovunque** tu **vada**, scrivimi._ |
 | **comunque** + verbo | _**Comunque** **vadano** le cose, resteremo amici._ |
 Con un tempo passato nella principale: congiuntivo imperfetto o trapassato: _Qualunque cosa **dicesse**, nessuno lo ascoltava._
@@ -465,7 +465,7 @@ Chiunque può farlo. = Jeder kann es machen.
 %übung leicht | Congiuntivo o indicativo?
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
 Chiunque {voglia*|vuole} iscriversi, deve farlo entro venerdì.
-Qualunque decisione {prendiate*|prendete}, vi aiuterò.
+Qualunque strada {scegliate*|scegliete}, vi aiuterò.
 Dovunque {vadano*|vanno} in vacanza, i miei nonni portano il cane.
 Comunque {finisca*|finisce} la partita, festeggeremo lo stesso.
 Qualsiasi cosa {succeda*|succede}, non perdere la calma.
@@ -479,7 +479,7 @@ Prendi una sedia qualsiasi: {sono*|siano} tutte libere.
 Chiunque (bussare) [bussi], non aprire la porta.
 Qualunque libro tu (scegliere) [scelga], ti piacerà.
 Dovunque (andare, lei) [vada], la riconoscono.
-Comunque (andare) [vada] l’esame, domani ci riposiamo.
+Comunque (andare) [vada/sia andato] l’esame, domani ci riposiamo.
 Qualsiasi cosa lui (dire) [dicesse], nessuno gli credeva.
 Dovunque (andare, loro) [andassero], trovavano amici.
 Chiunque (scrivere) [abbia scritto] questo messaggio, conosce bene la nostra scuola.
@@ -509,13 +509,13 @@ Qualsiasi decisione [prendevano=>prendessero], i genitori li appoggiavano.
 Dovunque tu [sei=>sia] adesso, spero che tu stia bene.
 Chiunque [arriva=>arrivi] per ultimo, chiuda la porta.
 Ci [siano=>sono] posti liberi ovunque in sala.
-! Congiuntivo dopo chiunque / qualunque / dovunque / comunque / qualsiasi che introducono una frase; dopo un passato → congiuntivo imperfetto (prendessero). «Ovunque» alla fine della frase non introduce una frase: è un semplice avverbio (= dappertutto), quindi indicativo (ci sono). || Leitet das Indefinitum einen Satz ein → Konjunktiv; nach Vergangenheit → Imperfekt. „ovunque“ am Satzende ist ein einfaches Adverb (überall).
+! Congiuntivo dopo chiunque / qualunque / dovunque / comunque / qualsiasi che introducono una frase; dopo un passato → congiuntivo imperfetto (prendessero). Qui «ovunque» non introduce una frase: è un semplice avverbio (= dappertutto), quindi indicativo (ci sono). || Leitet das Indefinitum einen Satz ein → Konjunktiv; nach Vergangenheit → Imperfekt. „ovunque“ ist hier ein einfaches Adverb (überall) und leitet keinen Satz ein.
 
 %übung schwer | Riformula
 ?ergaenzen | Riformula la frase con l’indefinito indicato. || Formuliere den Satz mit dem angegebenen Indefinitum um.
-Non so chi telefonerà, ma io non ci sono per nessuno. → Chiunque … | telefoni | Chiunque telefoni, io non ci sono.
+Non so chi telefonerà, ma io non ci sono per nessuno. → Chiunque … | telefoni/chiami | Chiunque telefoni, io non ci sono.
 Voi decidete e noi saremo d’accordo con ogni vostra decisione. → Qualunque cosa … | decidiate | Qualunque cosa decidiate, noi saremo d’accordo.
-Abiterai lontano o vicino? Non importa: ti verrò a trovare. → Dovunque tu … | abiti | Dovunque tu abiti, ti verrò a trovare.
+Abiterai lontano o vicino? Non importa: ti verrò a trovare. → Dovunque tu … | abiti/viva/vada ad abitare/vada a vivere | Dovunque tu abiti, ti verrò a trovare.
 L’esame andrà bene o male? Non importa: ci abbiamo provato. → Comunque … | vada | Comunque vada, ci abbiamo provato.
 Provava a fare di tutto, ma sbagliava sempre. → Qualsiasi cosa … | facesse | Qualsiasi cosa facesse, sbagliava sempre.
 Siamo andati in tre città diverse, ma pioveva sempre. → Dovunque … | andassimo | Dovunque andassimo, pioveva sempre.

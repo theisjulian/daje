@@ -6,9 +6,9 @@
  "title": "Una visita che comincia con una domanda (2)",
  "language": "it",
  "level": "B1",
- "description": "Riconoscere la formazione delle parole · Una visita che comincia con una domanda (2) · livello medio.",
+ "description": "Ripasso delle strutture in testi B1 · Una visita che comincia con una domanda (2) · livello medio.",
  "topics": [
-  "Riconoscere la formazione delle parole",
+  "Ripasso delle strutture in testi B1",
   "Grammatik"
  ],
  "sources": [
@@ -35,14 +35,14 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "3",
-   "unit": "4 · Nord e Sud",
-   "section": "Parte B"
+   "unit": "Extra · Approfondire",
+   "section": "Laboratorio"
   },
   "curriculum": "It8/It9 1.2 Grammatik (Adjektive, futuro, condizionale), Wiederholung in It10"
  },
  "grammar": {
-  "topic": "ecco3-formazione-parole",
-  "topicTitle": "Riconoscere la formazione delle parole",
+  "topic": "daje3-ripasso-strutture",
+  "topicTitle": "Ripasso delle strutture in testi B1",
   "difficulty": "mittel",
   "origin": "own",
   "order": 3096

@@ -1,0 +1,119 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-alterati-prefissi-l2",
+ "title": "Forma la parola",
+ "language": "it",
+ "level": "A2",
+ "description": "Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s- · Forma la parola · livello facile.",
+ "topics": [
+  "Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s-",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 7,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Wortschatz: Wortbildungsmuster zur Modifizierung der Aussage (-etto, -one, -accio, s-)"
+ },
+ "grammar": {
+  "topic": "ecco2-alterati-prefissi",
+  "topicTitle": "Cameretta, ragazzone, tempaccio, scontento: suffissi e prefisso s-",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 22,
+  "rule": "Con un **suffisso** cambiamo il significato di un nome (o di un aggettivo):\n| **-etto / -etta** | piccolo, carino | _la camera → la camer**etta** · il giro → il gir**etto**_ |\n| **-one / -ona** | grande | _il ragazzo → il ragazz**one** · il bicchiere → il bicchier**one**_ |\n| **-accio / -accia** | brutto, cattivo | _il tempo → il temp**accio** · la parola → la parol**accia**_ |\nSpesso un nome femminile con **-one** diventa maschile: _la macchina → il macchin**one**_.\nIl prefisso **s-** davanti a un aggettivo o a un verbo spesso dà il **contrario**: _contento → **s**contento · caricare → **s**caricare_.\n**Attenzione:** non tutte le parole in -etto, -one, -accio sono alterate: _il rubinetto, il mattone, il burrone_ sono parole normali. E non ogni parola con s- è un contrario: _la scuola, lo sport, studiare_.",
+  "ruleHelp": "Mit einer Nachsilbe veränderst du die Bedeutung: **-etto / -etta** = klein, niedlich (_la cameretta_ = das Kinderzimmer, kleine Zimmer) · **-one / -ona** = groß (_il ragazzone_ = großer, kräftiger Junge) · **-accio / -accia** = schlecht, hässlich (_il tempaccio_ = Mistwetter, _la parolaccia_ = Schimpfwort). Weibliche Nomen werden mit -one oft männlich: _la macchina → il macchinone_.\nDie Vorsilbe **s-** drückt oft das **Gegenteil** aus (wie deutsch „un-“ oder „ent-“): _scontento_ (unzufrieden), _scaricare_ (entladen).\n**Achtung:** _il rubinetto_ (Wasserhahn), _il mattone_ (Ziegelstein), _il burrone_ (Schlucht) sind eigene Wörter, keine Verkleinerungen oder Vergrößerungen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi una parola sola con -etto/-etta, -one, -accio/-accia oppure s-.",
+   "promptHelp": "Schreibe ein einziges Wort mit -etto/-etta, -one, -accio/-accia oder s-.",
+   "explanation": "chiesa → chiesetta, piazza → piazzetta · gatto → gattone, occhio → occhioni, bacio → bacione · voto → votaccio, film → filmaccio · conosciuto → sconosciuto, montare → smontare.",
+   "explanationHelp": "Letzten Vokal weglassen und Nachsilbe anhängen; s- vor das Wort.",
+   "type": "gap_fill",
+   "text": "una piccola chiesa → una [[g1]]\nuna piccola piazza → una [[g2]]\nun grande gatto → un [[g3]]\ndue grandi occhi → due [[g4]]\nun grande bacio → un [[g5]]\nun brutto voto → un [[g6]]\nun brutto film → un [[g7]]\nuna persona non conosciuta → una persona [[g8]]\nil contrario di montare (un mobile) → [[g9]]",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "chiesetta"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "piazzetta"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "gattone"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "occhioni"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "bacione"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "votaccio"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "filmaccio"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "sconosciuta"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "smontare"
+     ]
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Wie heißt auf Deutsch ein „Mistwetter“, ein „Riesenbuch“, ein „Häuschen“? Welche italienischen Nachsilben passen?",
+   "Kennt ihr italienische Wörter auf -one, die gar nicht „groß“ bedeuten?"
+  ]
+ }
+}

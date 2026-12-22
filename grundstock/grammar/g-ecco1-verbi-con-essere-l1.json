@@ -5,7 +5,7 @@
  "id": "g-ecco1-verbi-con-essere-l1",
  "title": "Avere o essere?",
  "language": "it",
- "level": "A2",
+ "level": "A1",
  "description": "È costato, è durato: altri verbi con essere · Avere o essere? · livello facile.",
  "topics": [
   "È costato, è durato: altri verbi con essere",
@@ -28,11 +28,11 @@
   },
   "grade": 8,
   "foreignLanguageNo": 3,
-  "cefr": "A2",
+  "cefr": "A1",
   "tags": [
    "grammatik"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · passato prossimo: Verben mit anderem Hilfsverb als im Deutschen (costare, bastare, piacere, cominciare, finire)"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · passato prossimo: Verben mit anderem Hilfsverb als im Deutschen (piacere, costare, cominciare, finire, bastare; durare)"
  },
  "grammar": {
   "topic": "ecco1-verbi-con-essere",
@@ -40,8 +40,8 @@
   "difficulty": "leicht",
   "origin": "own",
   "order": 11,
-  "rule": "Alcuni verbi fanno il passato prossimo con **essere**, anche se in tedesco si usa „haben“:\n| **costare** | _Il biglietto **è costato** dieci euro._ |\n| **durare** | _Il concerto **è durato** due ore._ |\n| **bastare** | _Un panino non mi **è bastato**._ |\n| **piacere** | _La gita mi **è piaciuta**._ |\n| **sembrare** | _Il test mi **è sembrato** facile._ |\nCon essere il participio **concorda con il soggetto**: _la pizza è costat**a**, i biglietti sono costat**i**, le vacanze sono durat**e**_.\nAnche **succedere** va con essere: _Che cosa **è successo**?_\n\n**cominciare** e **finire** hanno due possibilità:\n- **senza oggetto** → **essere**: _La lezione **è cominciata** alle otto._ · _Il film **è finito** tardi._\n- **con un oggetto** → **avere**: _**Ho cominciato** un libro nuovo._ · _Luca **ha finito** i compiti._",
-  "ruleHelp": "Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen „haben“ sagt: **costare** (hat gekostet), **durare** (hat gedauert), **bastare** (hat gereicht), **piacere** (hat gefallen), **sembrare** (hat … gewirkt / kam mir … vor). Das Partizip richtet sich dann nach dem **Subjekt**: _la pizza è costata, le vacanze sono durate_.\n**succedere** (passieren) geht wie im Deutschen mit „sein“: _Che cosa è successo?_ – Was ist passiert?\n**cominciare / finire:** Fängt **etwas** an oder hört **etwas** auf (kein Objekt), dann **essere**: _La lezione è cominciata._ Fängt **jemand etwas** an (mit Objekt), dann **avere**: _Ho cominciato un libro._"
+  "rule": "Alcuni verbi fanno il passato prossimo con **essere**, anche se in tedesco si usa „haben“:\n| **costare** | _Il biglietto **è costato** dieci euro._ |\n| **durare** | _Il concerto **è durato** due ore._ |\n| **bastare** | _Un panino non mi **è bastato**._ |\n| **piacere** | _La gita mi **è piaciuta**._ |\nCon essere il participio **concorda con il soggetto**: _la pizza è costat**a**, i biglietti sono costat**i**, le vacanze sono durat**e**_.\nAnche **succedere** va con essere: _Che cosa **è successo**?_\n\n**cominciare** e **finire** hanno due possibilità:\n- **senza oggetto** → **essere**: _La lezione **è cominciata** alle otto._ · _Il film **è finito** tardi._\n- **con un oggetto** → **avere**: _**Ho cominciato** un libro nuovo._ · _Luca **ha finito** i compiti._",
+  "ruleHelp": "Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen „haben“ sagt: **costare** (hat gekostet), **durare** (hat gedauert), **bastare** (hat gereicht), **piacere** (hat gefallen). Das Partizip richtet sich dann nach dem **Subjekt**: _la pizza è costata, le vacanze sono durate_.\n**succedere** (passieren) geht wie im Deutschen mit „sein“: _Che cosa è successo?_ – Was ist passiert?\n**cominciare / finire:** Fängt **etwas** an oder hört **etwas** auf (kein Objekt), dann **essere**: _La lezione è cominciata._ Fängt **jemand etwas** an (mit Objekt), dann **avere**: _Ho cominciato un libro._"
  },
  "questions": [
   {
@@ -64,17 +64,17 @@
    "items": [
     {
      "id": "i1",
-     "text": "Il concerto … durato tre ore.",
+     "text": "Il viaggio in autobus … durato tre ore.",
      "category": "es"
     },
     {
      "id": "i2",
-     "text": "Il biglietto … costato dieci euro.",
+     "text": "Lo zaino … costato quaranta euro.",
      "category": "es"
     },
     {
      "id": "i3",
-     "text": "Il film … finito a mezzanotte.",
+     "text": "Il film … finito alle undici.",
      "category": "es"
     },
     {
@@ -109,7 +109,7 @@
     },
     {
      "id": "i10",
-     "text": "Il nonno … preparato il pranzo.",
+     "text": "Il nonno … preparato la cena.",
      "category": "av"
     }
    ]

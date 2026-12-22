@@ -1,0 +1,129 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-ci-ne-espressioni-s1",
+ "title": "Trova gli errori",
+ "language": "it",
+ "level": "A1",
+ "description": "Non ci credo! Che ne pensi? Espressioni con ci e ne · Trova gli errori · livello difficile.",
+ "topics": [
+  "Non ci credo! Che ne pensi? Espressioni con ci e ne",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Wortschatz: ci, ne in häufigen idiomatischen Wendungen (non ci credo, non c’entra, che ne pensi?, ce l’ho …)"
+ },
+ "grammar": {
+  "topic": "ecco1-ci-ne-espressioni",
+  "topicTitle": "Non ci credo! Che ne pensi? Espressioni con ci e ne",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 51,
+  "rule": "Alcune espressioni con **ci** e **ne** si usano moltissimo. Impara a memoria tutta l’espressione:\n| **Non ci credo!** | per una notizia incredibile |\n| **Ci sto!** | per dire di sì a una proposta |\n| **Che ne pensi?** | per chiedere un’opinione |\n| **Ce l’ho.** / **Non ce l’ho.** | _Hai la penna? – Sì, ce l’ho._ |\n| **Non c’entra.** | non ha niente a che fare con questo |\n| **Ne ho abbastanza!** | basta, non ne voglio più |\n| **Non ne ho voglia.** | non ho voglia di farlo |\n| **Quanti ne abbiamo oggi?** | per chiedere la data |",
+  "ruleHelp": "Manche Wendungen mit **ci** und **ne** sind so häufig, dass du sie am besten **als Ganzes** lernst:\n_Non ci credo!_ (Das glaube ich nicht! / Unglaublich!) · _Ci sto!_ (Ich bin dabei!) · _Che ne pensi?_ (Was hältst du davon?) · _Ce l’ho._ (Ich habe es.) / _Non ce l’ho._ (Ich habe es nicht.) · _Non c’entra._ (Das hat nichts damit zu tun.) · _Ne ho abbastanza!_ (Mir reicht’s! / Ich habe genug davon!) · _Non ne ho voglia._ (Ich habe keine Lust dazu.) · _Quanti ne abbiamo oggi?_ (Den Wievielten haben wir heute?)\nDie genauen Regeln für ci und ne lernst du im zweiten Lernjahr."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Correggi gli otto errori nelle espressioni.",
+   "promptHelp": "Korrigiere die acht Fehler in den Wendungen.",
+   "explanation": "ce l’ho (senza è) · non ci credo · che ne pensi? · ci sto · non ne ho voglia · quanti ne abbiamo · c’entra (con l’apostrofo) · ne ho abbastanza.",
+   "explanationHelp": "ce l’ho (ohne è) · ci credo · ne pensi · ci sto · ne ho voglia · ne abbiamo · c’entra mit Apostroph · ne ho abbastanza.",
+   "type": "error_correction",
+   "text": "Hai la bicicletta? – No, non [[g1]].\nHai preso dieci in matematica? Non [[g2]]!\nEcco il mio disegno. Che [[g3]] pensi?\nAndiamo al mare domenica? – Sì, [[g4]]!\nFare i compiti adesso? No, non [[g5]] ho voglia.\nScusa, quanti [[g6]] abbiamo oggi?\nQuesto non [[g7]] niente con il nostro problema.\nBasta con questa musica! [[g8]] ho abbastanza!",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "c’è l’ho",
+     "acceptedAnswers": [
+      "ce l’ho"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "ce credo",
+     "acceptedAnswers": [
+      "ci credo"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "ci",
+     "acceptedAnswers": [
+      "ne"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "ne sto",
+     "acceptedAnswers": [
+      "ci sto"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "ci",
+     "acceptedAnswers": [
+      "ne"
+     ]
+    },
+    {
+     "id": "g6",
+     "wrong": "ci",
+     "acceptedAnswers": [
+      "ne"
+     ]
+    },
+    {
+     "id": "g7",
+     "wrong": "centra",
+     "acceptedAnswers": [
+      "c’entra"
+     ]
+    },
+    {
+     "id": "g8",
+     "wrong": "Ci",
+     "acceptedAnswers": [
+      "Ne"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Scrivi un breve dialogo (quattro-sei battute) fra due amici. Usa almeno tre espressioni con ci o ne.",
+   "promptHelp": "Schreibe einen kurzen Dialog (vier bis sechs Äußerungen) zwischen zwei Freunden. Verwende mindestens drei Wendungen mit ci oder ne.",
+   "type": "open_answer",
+   "modelAnswer": "– Sai una cosa? Il prof di matematica ha cancellato il compito in classe! – Non ci credo! – È vero! Allora oggi pomeriggio andiamo al parco? – Ci sto! Hai il pallone? – Sì, ce l’ho. – Perfetto, ci vediamo alle tre!",
+   "lines": 6
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Welche dieser Wendungen hast du schon in Serien, Liedern oder im Urlaub gehört?",
+   "Spielt kurze Mini-Dialoge: Eine Person erzählt etwas Unglaubliches, die andere reagiert."
+  ]
+ }
+}

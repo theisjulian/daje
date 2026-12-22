@@ -1,0 +1,137 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-condizionale-regolare-l2",
+ "title": "Chi lo farebbe?",
+ "language": "it",
+ "level": "A1",
+ "description": "Parlerei, prenderei, finirei: il condizionale dei verbi regolari · Chi lo farebbe? · livello facile.",
+ "topics": [
+  "Parlerei, prenderei, finirei: il condizionale dei verbi regolari",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 7,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · condizionale semplice: Formen und Gebrauch (regelmäßige Verben; Wünsche, Ratschläge, gedachte Situationen)"
+ },
+ "grammar": {
+  "topic": "ecco1-condizionale-regolare",
+  "topicTitle": "Parlerei, prenderei, finirei: il condizionale dei verbi regolari",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 32,
+  "rule": "Con il **condizionale** esprimiamo un **desiderio**, un **consiglio** o una situazione **immaginata**: _Mi **piacerebbe** visitare Roma._ · _Al posto tuo **studierei** di più._\nSi forma dall’**infinito** senza la **-e** finale + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**. Nei verbi in **-are** la **a** diventa **e**:\n| | parl**are** | prend**ere** | fin**ire** |\n| io | parl**erei** | prend**erei** | fin**irei** |\n| tu | parl**eresti** | prend**eresti** | fin**iresti** |\n| lui / lei / Lei | parl**erebbe** | prend**erebbe** | fin**irebbe** |\n| noi | parl**eremmo** | prend**eremmo** | fin**iremmo** |\n| voi | parl**ereste** | prend**ereste** | fin**ireste** |\n| loro | parl**erebbero** | prend**erebbero** | fin**irebbero** |\nAttenzione all’ortografia: cer**ch**erei, pa**gh**erei · comin**c**erei, man**g**erei.\nAlcuni verbi frequenti sono irregolari: essere → **sarei**, avere → **avrei**, fare → **farei**, andare → **andrei**. Conosci già: **vorrei, potrei, dovrei**.",
+  "ruleHelp": "Mit dem **Konditional** drückst du Wünsche, Ratschläge und gedachte Situationen aus – im Deutschen meist mit „würde“: _Mi piacerebbe visitare Roma._ (Ich würde gern Rom besuchen.) _Al posto tuo studierei di più._ (An deiner Stelle würde ich mehr lernen.)\nBildung: Infinitiv ohne **-e** + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**; bei Verben auf **-are** wird das **a** zu **e**: _parlare → parlerei_.\nSchreibung: _cercherei, pagherei_ (mit h, damit der Laut gleich bleibt) · _comincerei, mangerei_ (ohne i).\nUnregelmäßig: _sarei, avrei, farei, andrei_ (und schon bekannt: _vorrei, potrei, dovrei_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scegli la forma giusta del condizionale.",
+   "promptHelp": "Wähle die richtige Form des Konditionals.",
+   "explanation": "Attenzione alla persona (io -ei, tu -esti, lui/lei/Lei -ebbe, noi -emmo, voi -este, loro -ebbero) e all’ortografia: mangeremmo (senza i), giocherebbero e cercherei (con h).",
+   "explanationHelp": "Achte auf die Person und auf die Schreibung: mangeremmo (ohne i), giocherebbero, cercherei (mit h).",
+   "type": "gap_choice",
+   "text": "Io [[g1]] una bicicletta nuova.\nTu [[g2]] il treno o l’autobus?\nMia sorella [[g3]] tutto il giorno.\nNoi [[g4]] volentieri una pizza.\nRagazzi, [[g5]] con noi?\nI miei amici [[g6]] a calcio ogni giorno.\nSignora, [[g7]] un tavolo fuori?\nAl posto tuo io [[g8]] un’altra giacca.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "comprerei",
+      "comprerebbe",
+      "compreresti"
+     ],
+     "answer": "comprerei"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "prenderesti",
+      "prenderei",
+      "prenderebbero"
+     ],
+     "answer": "prenderesti"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "dormirebbe",
+      "dormirei",
+      "dormiremmo"
+     ],
+     "answer": "dormirebbe"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "mangeremmo",
+      "mangiaremmo",
+      "mangeresti"
+     ],
+     "answer": "mangeremmo"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "partireste",
+      "partirebbe",
+      "partiremmo"
+     ],
+     "answer": "partireste"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "giocherebbero",
+      "giocerebbero",
+      "giocheremmo"
+     ],
+     "answer": "giocherebbero"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "preferirebbe",
+      "preferiresti",
+      "preferirei"
+     ],
+     "answer": "preferirebbe"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "cercherei",
+      "cercerei",
+      "cercheresti"
+     ],
+     "answer": "cercherei"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Was würdest du mit einem freien Tag machen? Sammelt Ideen auf Deutsch und sucht die italienischen Verben.",
+   "Ein Freund hat ein Problem. Was würdest du an seiner Stelle tun? _Al posto tuo …_"
+  ]
+ }
+}

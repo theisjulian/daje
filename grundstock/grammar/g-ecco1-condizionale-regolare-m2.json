@@ -1,0 +1,128 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-condizionale-regolare-m2",
+ "title": "Al posto tuo …",
+ "language": "it",
+ "level": "A1",
+ "description": "Parlerei, prenderei, finirei: il condizionale dei verbi regolari · Al posto tuo … · livello medio.",
+ "topics": [
+  "Parlerei, prenderei, finirei: il condizionale dei verbi regolari",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · condizionale semplice: Formen und Gebrauch (regelmäßige Verben; Wünsche, Ratschläge, gedachte Situationen)"
+ },
+ "grammar": {
+  "topic": "ecco1-condizionale-regolare",
+  "topicTitle": "Parlerei, prenderei, finirei: il condizionale dei verbi regolari",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 32,
+  "rule": "Con il **condizionale** esprimiamo un **desiderio**, un **consiglio** o una situazione **immaginata**: _Mi **piacerebbe** visitare Roma._ · _Al posto tuo **studierei** di più._\nSi forma dall’**infinito** senza la **-e** finale + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**. Nei verbi in **-are** la **a** diventa **e**:\n| | parl**are** | prend**ere** | fin**ire** |\n| io | parl**erei** | prend**erei** | fin**irei** |\n| tu | parl**eresti** | prend**eresti** | fin**iresti** |\n| lui / lei / Lei | parl**erebbe** | prend**erebbe** | fin**irebbe** |\n| noi | parl**eremmo** | prend**eremmo** | fin**iremmo** |\n| voi | parl**ereste** | prend**ereste** | fin**ireste** |\n| loro | parl**erebbero** | prend**erebbero** | fin**irebbero** |\nAttenzione all’ortografia: cer**ch**erei, pa**gh**erei · comin**c**erei, man**g**erei.\nAlcuni verbi frequenti sono irregolari: essere → **sarei**, avere → **avrei**, fare → **farei**, andare → **andrei**. Conosci già: **vorrei, potrei, dovrei**.",
+  "ruleHelp": "Mit dem **Konditional** drückst du Wünsche, Ratschläge und gedachte Situationen aus – im Deutschen meist mit „würde“: _Mi piacerebbe visitare Roma._ (Ich würde gern Rom besuchen.) _Al posto tuo studierei di più._ (An deiner Stelle würde ich mehr lernen.)\nBildung: Infinitiv ohne **-e** + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**; bei Verben auf **-are** wird das **a** zu **e**: _parlare → parlerei_.\nSchreibung: _cercherei, pagherei_ (mit h, damit der Laut gleich bleibt) · _comincerei, mangerei_ (ohne i).\nUnregelmäßig: _sarei, avrei, farei, andrei_ (und schon bekannt: _vorrei, potrei, dovrei_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Dai un consiglio con «Al posto tuo» + condizionale del verbo tra parentesi.",
+   "promptHelp": "Gib einen Rat mit „Al posto tuo“ + Konditional des Verbs in Klammern.",
+   "explanation": "Al posto tuo + condizionale (io): porterei, chiederei, userei, dormirei, studierei, cercherei (con h), prenderei, comincerei (senza i).",
+   "explanationHelp": "Al posto tuo + Konditional (ich-Form); achte auf cercherei (mit h) und comincerei (ohne i).",
+   "type": "sentence_completion",
+   "items": [
+    {
+     "id": "s1",
+     "start": "Ho sempre fame a scuola. (portare una merenda) → Al posto tuo …",
+     "acceptedAnswers": [
+      "porterei"
+     ],
+     "modelAnswer": "Al posto tuo porterei una merenda."
+    },
+    {
+     "id": "s2",
+     "start": "Non capisco l’esercizio. (chiedere aiuto alla prof) → Al posto tuo …",
+     "acceptedAnswers": [
+      "chiederei"
+     ],
+     "modelAnswer": "Al posto tuo chiederei aiuto alla prof."
+    },
+    {
+     "id": "s3",
+     "start": "Il mio cellulare è sempre scarico. (usare il cellulare di meno) → Al posto tuo …",
+     "acceptedAnswers": [
+      "userei"
+     ],
+     "modelAnswer": "Al posto tuo userei il cellulare di meno."
+    },
+    {
+     "id": "s4",
+     "start": "Sono sempre stanco. (dormire di più) → Al posto tuo …",
+     "acceptedAnswers": [
+      "dormirei"
+     ],
+     "modelAnswer": "Al posto tuo dormirei di più."
+    },
+    {
+     "id": "s5",
+     "start": "Domani c’è il compito di matematica. (studiare stasera) → Al posto tuo …",
+     "acceptedAnswers": [
+      "studierei"
+     ],
+     "modelAnswer": "Al posto tuo studierei stasera."
+    },
+    {
+     "id": "s6",
+     "start": "Non trovo la mia penna. (cercare nello zaino) → Al posto tuo …",
+     "acceptedAnswers": [
+      "cercherei"
+     ],
+     "modelAnswer": "Al posto tuo cercherei nello zaino."
+    },
+    {
+     "id": "s7",
+     "start": "Il treno è in ritardo. (prendere l’autobus) → Al posto tuo …",
+     "acceptedAnswers": [
+      "prenderei"
+     ],
+     "modelAnswer": "Al posto tuo prenderei l’autobus."
+    },
+    {
+     "id": "s8",
+     "start": "Il sabato mi annoio. (cominciare un corso di chitarra) → Al posto tuo …",
+     "acceptedAnswers": [
+      "comincerei"
+     ],
+     "modelAnswer": "Al posto tuo comincerei un corso di chitarra."
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Was würdest du mit einem freien Tag machen? Sammelt Ideen auf Deutsch und sucht die italienischen Verben.",
+   "Ein Freund hat ein Problem. Was würdest du an seiner Stelle tun? _Al posto tuo …_"
+  ]
+ }
+}
