@@ -189,6 +189,17 @@ function nav(next) {
     }[next] || 'Mein Lernbereich';
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
+  pageIn();
+}
+/* Seitenwechsel: kurzes Einblenden des Inhalts (nur beim Wechsel, nicht bei jedem Neuzeichnen). */
+function pageIn() {
+  const m = $('main');
+  if (!m) return;
+  m.classList.remove('pg-in');
+  void m.offsetWidth;
+  m.classList.add('pg-in');
+  clearTimeout(pageIn.t);
+  pageIn.t = setTimeout(() => m.classList.remove('pg-in'), 260);
 }
 function render() {
   document.body.classList.toggle('in-session', !!session);

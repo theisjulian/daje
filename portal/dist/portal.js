@@ -340,6 +340,7 @@ function openListening(id, preview = false) {
   markPortalNav(x.kind === 'grammar' ? 'grammatik' : 'hoeren');
   renderListening(preview);
   window.scrollTo({ top: 0, behavior: 'instant' });
+  if (typeof pageIn === 'function') pageIn();
 }
 function markPortalNav(route) {
   markNav(route);
@@ -409,6 +410,7 @@ function checkListening() {
   // Ergebnis mit „Nur die falschen noch einmal“ und „Nächste Übung“ in den Blick holen (sonst bleibt es oberhalb verborgen);
   // Abstand oben, damit die Meldung („… richtig“) die Überschrift nicht verdeckt.
   const banner = document.querySelector('.result-banner');
+  banner?.classList.add('is-new'); // Ergebnis-Moment nur direkt nach dem Korrigieren animieren
   if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - 84), behavior: 'instant' });
   toast(
     ok
