@@ -48,7 +48,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo con il passato prossimo o l’imperfetto dei verbi tra parentesi.",
    "promptHelp": "Ergänze den Text mit dem passato prossimo oder dem imperfetto der Verben in Klammern.",
-   "text": "Ieri pomeriggio una classe [[g1]] (visitare) il centro culturale per preparare una mostra. Gli studenti [[g2]] (portare) fotografie, disegni e una scatola di vecchie cartoline. Quando [[g3]] (arrivare) nella sala, [[g4]] (mancare) proprio la scatola. La professoressa [[g5]] (chiedere) a tutti di controllare le borse. Due ragazzi [[g6]] (tornare) all’ingresso, mentre gli altri [[g7]] (cercare) vicino ai tavoli. Una volontaria [[g8]] (ricordare) che un gruppo precedente [[g9]] (usare) una scatola simile. [[g10]] (telefonare) al responsabile e gli [[g11]] (spiegare) il problema. Il responsabile [[g12]] (guardare) nel suo ufficio e [[g13]] (trovare) due scatole sullo scaffale. Una conteneva fogli bianchi; l’altra [[g14]] (essere) quella della classe. Un collega ha detto: «Ho spostato la scatola per liberare il passaggio». La volontaria è scesa nella sala e ha consegnato le cartoline agli studenti. Tutti hanno controllato il contenuto: non mancava nulla. Prima di cominciare il lavoro, una studentessa ha scritto il nome della classe su un’etichetta. Alla fine del pomeriggio la mostra era pronta. La professoressa ha ringraziato i volontari e gli studenti hanno fotografato il loro lavoro.",
+   "text": "Ieri pomeriggio una classe [[g1]] (visitare) il centro culturale per preparare una mostra. Gli studenti [[g2]] (avere) con sé fotografie e disegni; una scatola di vecchie cartoline, invece, li aspettava al centro: l’avevano lasciata lì la settimana prima. Quando [[g3]] (arrivare) nella sala, [[g4]] (mancare) proprio la scatola. La professoressa [[g5]] (chiedere) a tutti di controllare le borse. Due ragazzi [[g6]] (tornare) all’ingresso, mentre gli altri [[g7]] (cercare) vicino ai tavoli. Una volontaria [[g8]] (ricordare) che di solito il gruppo del mattino [[g9]] (usare) una scatola simile. [[g10]] (telefonare) al responsabile e gli [[g11]] (spiegare) il problema. Il responsabile [[g12]] (guardare) nel suo ufficio e [[g13]] (trovare) due scatole sullo scaffale. Una conteneva fogli bianchi; l’altra [[g14]] (essere) quella della classe. Un collega ha detto: «Ho spostato la scatola per liberare il passaggio». La volontaria è scesa nella sala e ha consegnato le cartoline agli studenti. Tutti hanno controllato il contenuto: non mancava nulla. Prima di cominciare il lavoro, una studentessa ha scritto il nome della classe su un’etichetta. Alla fine del pomeriggio la mostra era pronta. La professoressa ha ringraziato i volontari e gli studenti hanno fotografato il loro lavoro.",
    "gaps": [
     {
      "id": "g1",
@@ -59,8 +59,7 @@
     {
      "id": "g2",
      "acceptedAnswers": [
-      "portavano",
-      "hanno portato"
+      "avevano"
      ]
     },
     {
@@ -102,9 +101,7 @@
     {
      "id": "g9",
      "acceptedAnswers": [
-      "usava",
-      "aveva usato",
-      "ha usato"
+      "usava"
      ]
     },
     {

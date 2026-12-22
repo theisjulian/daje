@@ -73,7 +73,7 @@
     {
      "id": "g2",
      "options": [
-      "animali",
+      "viaggi",
       "insediamenti",
       "monumenti"
      ],
@@ -93,7 +93,7 @@
      "options": [
       "comprino",
       "dimentichino",
-      "nascondano"
+      "vendano"
      ],
      "answer": "comprino"
     },
@@ -101,17 +101,17 @@
      "id": "g5",
      "options": [
       "abitanti",
-      "monumenti",
-      "canali"
+      "turisti",
+      "visitatori"
      ],
      "answer": "abitanti"
     },
     {
      "id": "g6",
      "options": [
-      "pioggia",
+      "mercato",
       "scuola",
-      "pizza"
+      "porto"
      ],
      "answer": "scuola"
     },
@@ -127,8 +127,8 @@
     {
      "id": "g8",
      "options": [
-      "dormono",
-      "cucinano",
+      "dimenticano",
+      "pubblicano",
       "cercano"
      ],
      "answer": "cercano"
@@ -137,25 +137,25 @@
      "id": "g9",
      "options": [
       "culturale",
-      "giovane",
-      "veloce"
+      "colta",
+      "coltivata"
      ],
      "answer": "culturale"
     },
     {
      "id": "g10",
      "options": [
-      "spente",
+      "incontrando",
       "incontrate",
-      "dimenticate"
+      "incontrare"
      ],
      "answer": "incontrate"
     },
     {
      "id": "g12",
      "options": [
-      "dimenticherà",
-      "venderà",
+      "aggiornasse",
+      "aggiornata",
       "aggiornerà"
      ],
      "answer": "aggiornerà"
@@ -164,25 +164,25 @@
      "id": "g13",
      "options": [
       "scelto",
-      "dormito",
-      "piovuto"
+      "sceso",
+      "scelta"
      ],
      "answer": "scelto"
     },
     {
      "id": "g15",
      "options": [
-      "stanca",
+      "controllato",
       "controllata",
-      "arrabbiata"
+      "controllando"
      ],
      "answer": "controllata"
     },
     {
      "id": "g16",
      "options": [
-      "automobile",
-      "isola",
+      "impressionante",
+      "impressa",
       "impressione"
      ],
      "answer": "impressione"
@@ -190,9 +190,9 @@
     {
      "id": "g17",
      "options": [
-      "canteranno",
+      "proverebbero",
       "proveranno",
-      "dormiranno"
+      "provino"
      ],
      "answer": "proveranno"
     },

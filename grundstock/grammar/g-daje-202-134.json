@@ -48,7 +48,7 @@
    "type": "gap_choice",
    "prompt": "Scegli la forma corretta del passato prossimo.",
    "promptHelp": "Wähle die richtige Form des passato prossimo.",
-   "text": "Ieri pomeriggio una classe ha visitato il centro culturale per preparare una mostra. Gli studenti portavano fotografie, disegni e una scatola di vecchie cartoline. Quando sono arrivati nella sala, mancava proprio la scatola. La professoressa ha chiesto a tutti di controllare le borse. Due ragazzi sono tornati all’ingresso, mentre gli altri cercavano vicino ai tavoli. Una volontaria ha ricordato che un gruppo precedente usava una scatola simile. Ha telefonato al responsabile e gli ha spiegato il problema. Il responsabile ha guardato nel suo ufficio e [[g1]] (trovare) due scatole sullo scaffale. Una conteneva fogli bianchi; l’altra era quella della classe. Un collega [[g2]] (dire): «[[g3]] (spostare) la scatola per liberare il passaggio». La volontaria [[g4]] (scendere) nella sala e [[g5]] (consegnare) le cartoline agli studenti. Tutti [[g6]] (controllare) il contenuto: non mancava nulla. Prima di cominciare il lavoro, una studentessa [[g7]] (scrivere) il nome della classe su un’etichetta. Alla fine del pomeriggio la mostra era pronta. La professoressa [[g8]] (ringraziare) i volontari e gli studenti [[g9]] (fotografare) il loro lavoro.",
+   "text": "Ieri pomeriggio una classe ha visitato il centro culturale per preparare una mostra. Gli studenti avevano con sé fotografie e disegni; una scatola di vecchie cartoline, invece, li aspettava al centro: l’avevano lasciata lì la settimana prima. Quando sono arrivati nella sala, mancava proprio la scatola. La professoressa ha chiesto a tutti di controllare le borse. Due ragazzi sono tornati all’ingresso, mentre gli altri cercavano vicino ai tavoli. Una volontaria ha ricordato che di solito il gruppo del mattino usava una scatola simile. Ha telefonato al responsabile e gli ha spiegato il problema. Il responsabile ha guardato nel suo ufficio e [[g1]] (trovare) due scatole sullo scaffale. Una conteneva fogli bianchi; l’altra era quella della classe. Un collega [[g2]] (dire): «[[g3]] (spostare) la scatola per liberare il passaggio». La volontaria [[g4]] (scendere) nella sala e [[g5]] (consegnare) le cartoline agli studenti. Tutti [[g6]] (controllare) il contenuto: non mancava nulla. Prima di cominciare il lavoro, una studentessa [[g7]] (scrivere) il nome della classe su un’etichetta. Alla fine del pomeriggio la mostra era pronta. La professoressa [[g8]] (ringraziare) i volontari e gli studenti [[g9]] (fotografare) il loro lavoro.",
    "gaps": [
     {
      "id": "g1",
@@ -73,7 +73,7 @@
      "options": [
       "Sono spostato",
       "Ho spostato",
-      "Ha spostato"
+      "Sono spostata"
      ],
      "answer": "Ho spostato"
     },

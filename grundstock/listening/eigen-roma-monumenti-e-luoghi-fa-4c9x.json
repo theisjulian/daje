@@ -112,7 +112,7 @@
     {
       "id": "q4",
       "type": "single_choice",
-      "prompt": "Primo ascolto: Per ricordare chi è stato costruito il Vittoriano?",
+      "prompt": "Primo ascolto: In ricordo di chi è stato costruito il Vittoriano?",
       "explanation": "Il Vittoriano è un grande monumento costruito per ricordare Vittorio Emanuele II, il primo re d'Italia.",
       "evidence": "è un grande monumento costruito per ricordare Vittorio Emanuele II, il primo re d'Italia",
       "options": [

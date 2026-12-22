@@ -119,7 +119,7 @@
    "id": "q1r10",
    "type": "open_answer",
    "prompt": "Che cosa paga Ayo insieme alla collega?",
-   "promptHelp": "Was bezahlt Ayo zusammen mit seiner Kollegin?",
+   "promptHelp": "Was bezahlt Ayo zusammen mit der Kollegin?",
    "modelAnswer": "L’affitto del locale e gli attrezzi.",
    "lines": 3
   }
