@@ -131,6 +131,17 @@ function ixFill(input, word) {
 /* ---------- Antippen ---------- */
 let ixPicked = null; // { box, el }
 let ixSlotPicked = null;
+// Unterkante des frei sichtbaren Bereichs: Oberkante einer unten fest stehenden Leiste, sonst Fensterhöhe
+function ixFreeBottom() {
+  let top = innerHeight;
+  for (const x of [innerWidth / 2, 24, innerWidth - 24]) {
+    for (let el = document.elementFromPoint(x, innerHeight - 4); el && el !== document.body; el = el.parentElement) {
+      const p = getComputedStyle(el).position;
+      if (p === 'fixed' || p === 'sticky') { top = Math.min(top, el.getBoundingClientRect().top); break; }
+    }
+  }
+  return Math.max(top, innerHeight / 2);
+}
 let ixSuppress = null;
 function ixUnpick() {
   ixPicked?.el.classList.remove('is-picked');
@@ -348,9 +359,10 @@ document.addEventListener('input', e => {
       const tgt = d.el.matches('[data-ix-word]') ? under.closest('input.gap') : under.closest('[data-ix-slot],[data-ix-zone="pool"]');
       if (tgt && d.box.contains(tgt)) tgt.classList.add('is-over');
     }
-    // am Bildschirmrand mitscrollen
+    // am Bildschirmrand mitscrollen – unten oberhalb fest stehender Leisten (Korrektur-/Tab-Leiste)
+    if (d.bottom === undefined) d.bottom = ixFreeBottom();
     if (e.clientY < 60) scrollBy(0, -14);
-    else if (e.clientY > innerHeight - 60) scrollBy(0, 14);
+    else if (e.clientY > d.bottom - 60) scrollBy(0, 14);
   }, { passive: false });
   const end = e => {
     if (!d) return;
