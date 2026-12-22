@@ -887,7 +887,83 @@ function resultBanner(x, state) {
   const r = state.lastResult;
   if (!r.total)
     return `<section class="result-banner" role="status"><div class="result-score"><b>✓</b><span>abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p></div></section>`;
-  return `<section class="result-banner" role="status"><div class="result-score"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${x.kind === 'grammar' ? (r.correct === r.total ? 'Alles richtig.' : r.correct >= r.total / 2 ? 'Gut gemacht.' : 'Schau dir den Merkkasten noch einmal an.') : r.correct === r.total ? 'Alles erkannt.' : r.correct >= r.total / 2 ? 'Gut gehört.' : 'Hör noch einmal hin.'}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}Prüfe die Erklärungen unter den ${x.kind === 'grammar' ? 'Aufgaben' : 'Fragen'} und versuche es bei Bedarf in einer neuen Runde.</p></div></section>`;
+  return `<section class="result-banner" role="status"><div class="result-score"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${x.kind === 'grammar' ? (r.correct === r.total ? 'Alles richtig.' : r.correct >= r.total / 2 ? 'Gut gemacht.' : 'Schau dir den Merkkasten noch einmal an.') : r.correct === r.total ? 'Alles erkannt.' : r.correct >= r.total / 2 ? 'Gut gehört.' : 'Hör noch einmal hin.'}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}Prüfe die Erklärungen unter den ${x.kind === 'grammar' ? 'Aufgaben' : 'Fragen'} und versuche es bei Bedarf in einer neuen Runde.</p>${r.correct < r.total ? '<p class="retry-row"><button type="button" class="button secondary" data-portal="retry-wrong">Nur die falschen noch einmal</button></p>' : ''}</div></section>`;
+}
+
+/* „Nur die falschen noch einmal“: falsche Antworten (bei Lückentexten usw. nur die falschen Lücken) leeren,
+   richtige bleiben stehen, grün und gesperrt. Gemerkt wird nur bis zur nächsten Korrektur, nicht im Lernprofil. */
+let retryKeep = null; // { id, answers: { qid: Antwort beim Leeren }, whole: [qid], parts: { qid: [teil] } }
+function retryWrong() {
+  const x = currentLesson(),
+    s = lessonProgress();
+  if (!x || !s.checked) return;
+  const keep = { id: x.id, answers: {}, whole: [], parts: {} };
+  let first = null;
+  x.questions.filter(GRADED).forEach(q => {
+    const raw = s.answers[q.id];
+    if (TheisContent.assessAnswer(q, raw)) {
+      keep.whole.push(q.id);
+      keep.answers[q.id] = raw;
+      return;
+    }
+    const units = TheisContent.scoreAnswer(q, raw).units;
+    const parts = answerParts(raw ?? '');
+    const good = Object.keys(units).filter(k => units[k] && ownPart(parts, k));
+    s.answers[q.id] = good.length ? JSON.stringify(Object.fromEntries(good.map(k => [k, parts[k]]))) : '';
+    if (good.length) {
+      keep.parts[q.id] = good;
+      keep.answers[q.id] = s.answers[q.id];
+    }
+    if (!first) first = q;
+  });
+  if (!first) return;
+  s.checked = false;
+  retryKeep = keep;
+  focusIndex = x.questions.indexOf(first);
+  if (!persistPortal()) toast('Speichern fehlgeschlagen. Sichere dein Profil.');
+  renderListening();
+  const fs = $('q-' + first.id);
+  if (fs) {
+    fs.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (autoFocusOK()) fs.querySelector('.q-options :is(input,select,textarea,button):not(:disabled)')?.focus({ preventScroll: true });
+  }
+}
+/* Gilt die gemerkte Auswahl noch? Nur solange nicht neu korrigiert und die behaltenen Antworten unverändert sind. */
+function retryKept(x, state) {
+  const k = retryKeep;
+  if (!k || k.id !== x.id || state.checked) return null;
+  return Object.keys(k.answers).every(id => state.answers[id] === k.answers[id]) ? k : null;
+}
+/* Behaltene Antworten markieren und sperren (nach dem Aufbau und nach jeder Eingabe). */
+function applyRetryKeep(x, state) {
+  const k = retryKept(x, state);
+  if (!k) return;
+  const lock = el => {
+    el.dataset.kept = '';
+    el.querySelectorAll('input,select,textarea,button').forEach(i => (i.disabled = true));
+    if (el.matches('input,select,textarea,button')) el.disabled = true;
+  };
+  k.whole.forEach(id => {
+    const fs = $('q-' + id);
+    if (!fs) return;
+    fs.querySelectorAll('.listen-feedback').forEach(f => f.remove());
+    fs.classList.add('is-kept');
+    const opts = fs.querySelector('.q-options');
+    if (opts) lock(opts);
+  });
+  Object.entries(k.parts).forEach(([id, units]) => {
+    const fs = $('q-' + id);
+    if (!fs) return;
+    units.forEach(u =>
+      fs.querySelectorAll(`[data-part="${CSS.escape(u)}"],[data-ix-slot="${CSS.escape(u)}"]`).forEach(el => {
+        const host = el.closest('.cat-row,.sc-row,.mt-row') || el;
+        host.classList.add('is-correct');
+        lock(host);
+      })
+    );
+  });
+  const hint = $('check-hint');
+  if (hint) hint.textContent = 'Deine richtigen Antworten bleiben stehen. Korrigiere die übrigen.';
 }
 
 function stepsHTML(x, state) {
@@ -1021,6 +1097,7 @@ function renderListening(preview = false) {
     focusIndex = 0;
   }
   focusIndex = Math.min(focusIndex, x.questions.length - 1);
+  const kept = retryKept(x, state);
   $('main').innerHTML = `<div class="page lesson-page">
     ${EMBED ? '' : cils ? `<button class="quiet back-link" data-pt-back="${esc(x.level)}">Prüfungstraining · ${esc(x.level)}</button>` : gram ? `<button class="quiet back-link" data-gr-topic="${esc(x.grammar.topic)}">${esc(x.grammar.topicTitle)}</button>` : '<button class="quiet back-link" data-nav="hoeren">Alle Hörübungen</button>'}
     ${working ? `<div class="draftbar"><b>Arbeitsfassung</b><span>${cils ? 'Der Text beruht auf einem Artikel aus dem Netz. Für den eigenen Unterricht in Ordnung; vor „Für alle freigeben“ bitte die Nutzungsrechte prüfen.' : `Aufgaben, Transkript und Nutzungsrechte sind noch nicht abschließend geprüft.${!gram && !x.transcript && !x.series ? ' Das Transkript fehlt noch.' : ''}`}</span>${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>` : ''}</div>` : ''}
@@ -1060,7 +1137,7 @@ function renderListening(preview = false) {
                 const m = q.prompt.match(QUESTION_PHASE);
                 const head = !focus && m && m[1] !== last ? `<h3 class="q-section" lang="${x.language}">${esc(m[1])}</h3>` : '';
                 if (m) last = m[1];
-                return head + questionHTML(x, q, i, state);
+                return head + questionHTML(x, q, i, kept?.whole.includes(q.id) ? { ...state, checked: true } : state);
               })
               .join('');
           })()}
@@ -1074,6 +1151,7 @@ function renderListening(preview = false) {
     </div>
     ${EMBED ? `<footer class="embed-foot"><a class="brandmark" href="${esc(location.origin + location.pathname)}" target="_blank" rel="noopener">daje · © 2026 <span class="embed-logo">theisapps</span></a></footer>` : ''}
   </div>`;
+  applyRetryKeep(x, state);
   const audio = $('listening-audio');
   if (audio) {
     audio.addEventListener('ended', () => {
@@ -1105,10 +1183,11 @@ function updateListeningProgress() {
   document.querySelectorAll('.listen-feedback,.result-banner').forEach(el => el.remove());
   document
     .querySelectorAll('.is-correct,.is-wrong')
-    .forEach(el => el.classList.remove('is-correct', 'is-wrong'));
+    .forEach(el => el.closest('[data-kept]') || el.classList.remove('is-correct', 'is-wrong'));
   if ($('check-hint')) $('check-hint').textContent = 'Lösungen erscheinen nach der Korrektur.';
   const submit = document.querySelector('#listening-form [type=submit]');
   if (submit) submit.textContent = 'Antworten korrigieren';
+  if (retryKept(x, state)) applyRetryKeep(x, state);
 }
 
 /* ---------- Wortschatzbibliothek ---------- */
