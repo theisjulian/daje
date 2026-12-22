@@ -476,8 +476,15 @@ function solutionListHTML(q, score, lang) {
   const bad = id => u[id] === false;
   let rows = null;
   const n = (i, t) => `<li value="${i + 1}"><span lang="${lang}">${rich(t)}</span></li>`;
-  if (q.type === 'gap_fill' || q.type === 'note_fill') rows = q.gaps.map((g, i) => (bad(g.id) ? n(i, g.acceptedAnswers[0]) : ''));
-  else if (q.type === 'gap_choice') rows = q.gaps.map((g, i) => (bad(g.id) ? n(i, g.answer) : ''));
+  // Lücken: Lösung mit dem folgenden Wort („**il** paese“), damit man sie der richtigen Stelle zuordnen kann.
+  const withNext = (g, ans) => {
+    const after = String(q.text || '').split('[[' + g.id + ']]')[1];
+    const word = after && (after.split('\n')[0].match(/^\s*([^\s[]+)/) || [])[1];
+    const w = word && word.replace(/[.,;:!?…»“”"]+$/, '');
+    return '**' + ans + '**' + (w ? (/['’]$/.test(ans) || !/^\s/.test(after) ? '' : ' ') + w : '');
+  };
+  if (q.type === 'gap_fill' || q.type === 'note_fill') rows = q.gaps.map((g, i) => (bad(g.id) ? n(i, withNext(g, g.acceptedAnswers[0])) : ''));
+  else if (q.type === 'gap_choice') rows = q.gaps.map((g, i) => (bad(g.id) ? n(i, withNext(g, g.answer)) : ''));
   else if (q.type === 'error_correction') rows = q.errors.map((g, i) => (bad(g.id) ? n(i, '~~' + g.wrong + '~~ → ' + g.acceptedAnswers[0]) : ''));
   else if (q.type === 'table_fill') rows = q.rows.flat().filter(c => typeof c === 'object').map((g, i) => (bad(g.id) ? n(i, g.acceptedAnswers[0]) : ''));
   else if (q.type === 'sentence_completion') rows = q.items.map((it, i) => (bad(it.id) ? n(i, it.modelAnswer || it.acceptedAnswers[0]) : ''));
@@ -885,6 +892,8 @@ const autoFocusOK = () => matchMedia('(hover: hover) and (pointer: fine)').match
 /* Nächste Übung im selben Grammatikthema (Reihenfolge wie auf der Themenseite), damit es nach der Korrektur weitergeht. */
 function nextInTopic(x) {
   if (x.kind !== 'grammar' || EMBED || typeof grTopics !== 'function') return null;
+  // Ohne Konto oder in einer Klassensitzung/Aufgabe nur das Freigegebene, kein Weiterspringen ins Thema.
+  if ((window.dajeSignedIn && !window.dajeSignedIn()) || (typeof klCur !== 'undefined' && klCur) || (typeof hwCurrent !== 'undefined' && hwCurrent)) return null;
   const items = grTopics().find(t => t.id === x.grammar?.topic)?.items || [];
   const i = items.findIndex(y => y.id === x.id);
   return i >= 0 ? items[i + 1] || null : null;
@@ -1023,13 +1032,19 @@ function teacherNotesHTML(x) {
   if (!t || !(t.steps || t.tips)) return '';
   return `<details class="teacher-notes" open><summary><b>Unterrichtsidee</b><span>Ablauf und Tipps</span></summary>${noteList('Ablauf', t.steps)}${noteList('Tipps', t.tips)}</details>`;
 }
+/* Unterrichtshinweise („Fragen Sie die Lernenden …“, „alla lavagna“, Partnerarbeit) sehen nur Lehrkräfte;
+   Lernende allein zu Hause können damit nichts anfangen. Hinweise an Lernende selbst bleiben sichtbar. */
+const CLASSROOM_NOTE = /\b(Sie die|Sie den|Lernenden|Partnerarbeit|Gruppenarbeit|students|learners|the class|lavagna|in coppia|a coppie|élèves|Lehrkraft)\b/i;
+const learnerNotes = list => (isTeacher() ? list : [].concat(list || []).filter(n => !CLASSROOM_NOTE.test(n)));
 function warmupHTML(x) {
   const t = x.teacherNotes;
-  return t && t.warmup ? `<section class="learn-note"><b>${x.kind === 'grammar' ? 'Zum Einstieg' : 'Vor dem Hören'}</b>${noteList('', t.warmup)}</section>` : '';
+  const notes = t && learnerNotes(t.warmup);
+  return notes && notes.length ? `<section class="learn-note"><b>${x.kind === 'grammar' ? 'Zum Einstieg' : 'Vor dem Hören'}</b>${noteList('', notes)}</section>` : '';
 }
 function followHTML(x) {
   const t = x.teacherNotes;
-  return t && t.followUp ? `<section class="learn-note"><b>Zum Weiterdenken</b>${noteList('', t.followUp)}<small>Mündlich oder schriftlich – ohne automatische Auswertung.</small></section>` : '';
+  const notes = t && learnerNotes(t.followUp);
+  return notes && notes.length ? `<section class="learn-note"><b>Zum Weiterdenken</b>${noteList('', notes)}<small>Mündlich oder schriftlich – ohne automatische Auswertung.</small></section>` : '';
 }
 /* Merkkasten einer Grammatikübung: Absätze, Listen („- “), Tabellen („| a | b |“), **fett**, _kursiv_. */
 function ruleHTML(text, lang) {
