@@ -102,7 +102,7 @@ function lessonCard(x) {
         ? `${st.answered} von ${x.questions.length} beantwortet`
         : 'Noch nicht bearbeitet';
   return `<article class="lcard">
-    <button class="lcard-media" data-lesson="${esc(x.id)}" data-cover aria-label="${esc(x.title)} öffnen">
+    <button class="lcard-media" data-lesson="${esc(x.id)}" data-cover tabindex="-1" aria-hidden="true">
       ${lessonCoverHTML(x)}
       <span class="lcard-chips"><span class="chip-solid">${esc(portalLang(x.language))}</span>${levelPill(x.level)}</span>
       <span class="lcard-kind">${MEDIA_LABELS[mediaKind(x)]}</span>
@@ -230,7 +230,7 @@ function learnerHome(list, p) {
         ${lernSwitch()}
       </div>
       <div class="today-side">
-        <button class="today-ring" data-nav="fortschritt" style="--p:${percent}" aria-label="Tagesziel: ${doneToday} von ${goal} Wörtern"><b>${doneToday}</b><small>von ${goal}</small></button>
+        <button class="today-ring" data-nav="fortschritt" style="--p:${percent}" aria-label="${doneToday} von ${goal} Wörtern (Tagesziel)"><b>${doneToday}</b> <small>von ${goal}</small></button>
         ${streak.n ? `<span class="streak" title="Lernserie"><b>${streak.n}</b> ${streak.n === 1 ? 'Tag' : 'Tage'} in Folge</span>` : ''}
       </div>
     </section>
@@ -1008,7 +1008,7 @@ function seriesSwitcher(x) {
     .join('')}</div></nav>`;
 }
 function noteList(h, a) {
-  return a && a.length ? `<h4>${h}</h4><ul>${a.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
+  return a && a.length ? `${h ? `<h4>${h}</h4>` : ''}<ul>${a.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
 }
 function teacherNotesHTML(x) {
   const t = x.teacherNotes;
@@ -1042,7 +1042,7 @@ function ruleHTML(text, lang) {
     .map(({ lines }) => {
       if (lines.every(l => /^\s*\|/.test(l))) {
         const rows = lines.filter(l => !/^\s*\|[\s:|-]*-[\s:|-]*$/.test(l)).map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
-        return `<div class="rule-scroll"><table class="rule-table"><thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td lang="${lang}">${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        return `<div class="rule-scroll" tabindex="0"><table class="rule-table"><thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td lang="${lang}">${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
       if (lines.every(l => /^\s*- /.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('')}</ul>`;
       return `<p>${lines.map(inline).join('<br>')}</p>`;

@@ -117,7 +117,7 @@ function setupShell() {
   bottom.innerHTML =
     '<div class="privacy-note">Dein Lernstand bleibt auf diesem Gerät.</div>' +
     `<button class="quiet" data-nav="quellen">Quellen und Bildnachweise</button>` +
-    '<a class="brandmark" href="https://theisapps.de" target="_blank" rel="noopener" aria-label="theisapps · theisapps.de"><span>© 2026</span><span id="brand-logo"></span></a>';
+    '<a class="brandmark" href="https://theisapps.de" target="_blank" rel="noopener" aria-label="© 2026 theisapps · theisapps.de"><span>© 2026</span><span id="brand-logo"></span></a>';
 
   // Kopfzeile: Logo (Handy), Titel, Umschalter, Aktionen
   const top = document.querySelector('.topbar');
@@ -147,7 +147,7 @@ function setupShell() {
   // Fußzeile: Redaktion nur hier
   const foot = document.querySelector('.foot');
   foot.innerHTML =
-    '<a class="brandmark" href="https://theisapps.de" target="_blank" rel="noopener" aria-label="theisapps · theisapps.de"><span>© 2026</span><span id="brand-logo-m"></span></a><span class="foot-links"><button class="quiet" data-nav="quellen">Quellen</button></span>';
+    '<a class="brandmark" href="https://theisapps.de" target="_blank" rel="noopener" aria-label="© 2026 theisapps · theisapps.de"><span>© 2026</span><span id="brand-logo-m"></span></a><span class="foot-links"><button class="quiet" data-nav="quellen">Quellen</button></span>';
 
   // Handy: Tab-Leiste und „Mehr“-Blatt
   const tabs = document.createElement('nav');
@@ -218,3 +218,43 @@ function mirrorLanguageSelect() {
   });
   src.addEventListener('change', () => (dst.value = src.value));
 }
+
+/* Barrierefreiheit: Rückmeldungen zu Antworten („Richtig“, „Lösung: …“, Ergebnis) entstehen beim
+   Neuzeichnen als neue Elemente. Neu eingefügte Live-Regionen lesen Screenreader (v. a. VoiceOver
+   auf iPad/iPhone) oft nicht vor; deshalb wird ihr Text in eine dauerhafte, unsichtbare Region kopiert. */
+(() => {
+  const SEL = '.feedback[role="status"], .match-feedback, div.vb-fb, .vb-score, .result-banner';
+  let live, timer;
+  const say = () => {
+    const found = [...document.querySelectorAll(SEL)].filter(el => el.isConnected && el.__srNew);
+    found.forEach(el => delete el.__srNew);
+    const text = found
+      .map(el => (el.matches('.result-banner') ? [...el.querySelectorAll('.result-score, h2')] : [el]).map(x => x.innerText || x.textContent).join(' '))
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!text) return;
+    live.textContent = '';
+    setTimeout(() => (live.textContent = text), 50);
+  };
+  addEventListener('DOMContentLoaded', () => {
+    live = document.createElement('div');
+    live.id = 'sr-live';
+    live.className = 'sr-only';
+    live.setAttribute('aria-live', 'polite');
+    document.body.append(live);
+    new MutationObserver(list => {
+      let hit = false;
+      for (const m of list)
+        for (const n of m.addedNodes) {
+          if (n.nodeType !== 1) continue;
+          const els = n.matches(SEL) ? [n] : n.querySelectorAll(SEL);
+          for (const el of els) (el.__srNew = true), (hit = true);
+        }
+      if (hit) {
+        clearTimeout(timer);
+        timer = setTimeout(say, 120); // nach Übersetzung der Oberfläche vorlesen
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+})();

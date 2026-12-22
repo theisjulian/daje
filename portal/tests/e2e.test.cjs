@@ -305,11 +305,11 @@ async function step(name, fn) {
 
   await step('Umschalter Lernende/Lehrkräfte ändert Ansicht und bleibt gespeichert', async () => {
     await dp.goto(base, { waitUntil: 'networkidle' });
-    assert.equal(await dp.getAttribute('[data-audience="learn"]', 'aria-pressed'), 'true');
+    assert.equal(await dp.getAttribute('button[data-audience="learn"]', 'aria-pressed'), 'true');
     await dp.click('[data-audience="teach"]');
     assert.match(await dp.textContent('main'), /Stunde vorbereiten, Klasse starten/);
     await dp.reload({ waitUntil: 'networkidle' });
-    assert.equal(await dp.getAttribute('[data-audience="teach"]', 'aria-pressed'), 'true');
+    assert.equal(await dp.getAttribute('button[data-audience="teach"]', 'aria-pressed'), 'true');
     await dp.goto(base + '?hoeren=it-torino-demo', { waitUntil: 'networkidle' });
     assert.ok(await dp.locator('[data-portal="toggle-key"]').isVisible());
     await dp.click('[data-portal="toggle-key"]');

@@ -250,7 +250,7 @@
   --fill: rgba(58, 32, 48, 0.07);
   --fill-2: rgba(58, 32, 48, 0.13);
   --track: rgba(58, 32, 48, 0.16);
-  --blue: #d9482a;
+  --blue: #c63f22;
   --on-accent: #fff;
   --accent2: #a33a8f;
   --green: #30b650;
@@ -300,7 +300,7 @@
   --fill: rgba(15, 37, 56, 0.07);
   --fill-2: rgba(15, 37, 56, 0.13);
   --track: rgba(15, 37, 56, 0.16);
-  --blue: #b36f00;
+  --blue: #9e6200;
   --on-accent: #fff;
   --accent2: #145db8;
   --green: #30b650;
@@ -325,7 +325,7 @@
   --fill: rgba(58, 36, 16, 0.07);
   --fill-2: rgba(58, 36, 16, 0.13);
   --track: rgba(58, 36, 16, 0.16);
-  --blue: #c2610b;
+  --blue: #b2560a;
   --on-accent: #fff;
   --accent2: #b8512c;
   --green: #30b650;
@@ -6568,7 +6568,7 @@ html[data-embed] .q {
 .troutine{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:16px 20px;border-radius:var(--r-lg,20px);background:var(--glass);border:1px solid var(--hairline);margin-bottom:20px}
 .troutine ol{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;margin:0;padding:0}
 .troutine li{display:flex;align-items:center;gap:8px;font-weight:600}
-.troutine li i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:.85rem}
+.troutine li i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--on-accent);font-size:.85rem}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
 .tcard{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r-lg,22px);background:var(--glass);border:1px solid var(--hairline);box-shadow:var(--lift);min-width:0}
 .tcard header{display:flex;justify-content:space-between;align-items:center}
@@ -7925,7 +7925,7 @@ body.previewing-teaching #teaching-print.dlg-mode{position:fixed;inset:0;z-index
 .vb-chips{display:flex;flex-wrap:wrap;gap:8px}
 .vb-chip,.vb-verb{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#0002);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .vb-verb{font-style:italic}
-.vb-chip.on,.vb-verb.on{background:var(--blue);border-color:transparent;color:#fff;font-style:normal}
+.vb-chip.on,.vb-verb.on{background:var(--blue);border-color:transparent;color:var(--on-accent);font-style:normal}
 .vb-mode{margin-bottom:16px}
 .vb-card{padding:22px;max-width:640px}
 .vb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -8751,14 +8751,14 @@ body.kb-open .checkbar { position: static !important; }
 .cils-step+.cils-step{border-top:1px solid var(--hairline)}
 .cils-step>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
 .cils-step h2{margin:2px 0 0;font-size:1.15rem}
-.cils-n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.cils-n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:var(--on-accent);font-weight:700}
 .cils-step h2 small{font-size:.8rem;font-weight:500;margin-left:6px}
 .cils-levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .cils-levels button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px;border-radius:14px;border:1px solid var(--hairline);background:var(--fill);color:inherit;font:inherit;cursor:pointer}
 .cils-levels button b{font-size:1.05rem}
 .cils-levels button small{font-size:.7rem;color:var(--label-2);letter-spacing:.04em;text-transform:uppercase}
-.cils-levels button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.cils-levels button[aria-selected="true"] small{color:rgba(255,255,255,.85)}
+.cils-levels button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
+.cils-levels button[aria-selected="true"] small{color:var(--on-accent);opacity:.85}
 .cils-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .cils-row>span{font-size:.85rem;color:var(--label-2);min-width:84px}
 .cils-group h3{margin:4px 0 8px;font-size:.95rem}
