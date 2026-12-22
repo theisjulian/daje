@@ -81,3 +81,12 @@ Heutige Nachfolgedateien (Stand 22.12.2026; app.css wächst mit jeder Gestaltung
 | dist/assets/daje-icon.png | 57823 | Bild Schrift oder Audioasset |
 | dist/assets/daje-icon.svg | 1934 | Bild Schrift oder Audioasset |
 | dist/imports/KI-Kommandodatei.md | 17304 | Daten Stil Vorlage oder Dokumentation |
+
+Neue Dateien für Ladezeit und Offline-Betrieb (22.12.2026):
+
+| Datei | Bytes | Funktionen oder Daten |
+| --- | ---: | --- |
+| dist/sw.js | 12766 | Service Worker: Startseite vom Netz, unveränderte Dateien per Prüfsumme aus dem Speicher, vollständige Fassungen für den Offline-Betrieb |
+| dist/versionen.json | – | entsteht nur bei der Veröffentlichung (werkzeuge/versionen.cjs), nicht im Repository |
+| ../werkzeuge/versionen.cjs | 2917 | Schreibt versionen.json (Prüfsumme je Datei, Fassung); läuft im build-Schritt der Veröffentlichung |
+| tests/offline.e2e.cjs | 10846 | Browsertest Service Worker: Wiederaufruf, ohne Netz, neue Fassung, Rückfall ohne Verzeichnis |

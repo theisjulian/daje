@@ -44,6 +44,7 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           node tests/e2e.test.cjs
+          node tests/offline.e2e.cjs
   build:
     needs: pruefen
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -57,6 +58,9 @@ jobs:
         run: node werkzeuge/bundle_stock.cjs
       - name: YouTube-Titelbilder in guter Auflösung laden
         run: node werkzeuge/yt_titelbilder.cjs
+      # Muss der letzte Schritt sein, der portal/dist verändert: Prüfsummen für den Service Worker (sw.js).
+      - name: Verzeichnis der Fassung (versionen.json) für schnellen Wiederaufruf und Offline-Betrieb
+        run: node werkzeuge/versionen.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
