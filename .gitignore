@@ -15,3 +15,6 @@ werkzeuge/entwuerfe/
 
 # Abschriften aus Lehrwerken und Werkzeuge dazu: nur lokal, nie ins öffentliche Repository
 werkzeuge/privat/
+
+# Arbeitskopien der Agenten (lokal)
+.claude/worktrees/
