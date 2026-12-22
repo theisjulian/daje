@@ -9797,3 +9797,15 @@ dialog[tabindex='-1']:focus { outline: none; }
 :root[data-skin='daje'] .lesson-page .note-card textarea:focus { outline: none; border-color: var(--blue); background: var(--glass-solid); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 22%, transparent); }
 .lesson-page .opt.is-correct:has(input:checked) { border-color: var(--ex-ok); }
 .lesson-page .opt.is-wrong:has(input:checked) { border-color: var(--ex-bad); }
+/* Runde 3: Hörseite und Lesetext */
+.lesson-page .l-tools > details.tool-card { width: 100%; box-sizing: border-box; }
+.lesson-page details.tool-card > summary { position: relative; list-style: none; padding-right: 2em; min-height: 24px; display: flex; align-items: center; }
+.lesson-page details.tool-card > summary::-webkit-details-marker { display: none; }
+.lesson-page details.tool-card > summary::after { content: ''; position: absolute; right: 0.4em; top: 50%; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-70%) rotate(45deg); opacity: 0.5; transition: transform 0.15s; }
+.lesson-page details.tool-card[open] > summary::after { transform: translateY(-30%) rotate(225deg); }
+:root[data-skin='daje'] .lesson-page :is(.tool-card, .media-box, .reading-card) { border-radius: var(--ex-r); border: 1px solid var(--hairline); background: var(--glass-solid); box-shadow: var(--ex-card-shadow); }
+:root[data-skin='daje'] .lesson-page .media-box .player-frame { border-radius: 16px; overflow: hidden; }
+.lesson-page .transcript-text { font-size: 17px; line-height: 1.75; max-width: 68ch; }
+.lesson-page .reading-card { font-size: 17px; line-height: 1.7; }
+:root[data-skin='daje'] .lesson-page .learn-note { padding: 16px 18px; }
+@media (prefers-reduced-motion: reduce) { .lesson-page details.tool-card > summary::after { transition: none; } }
