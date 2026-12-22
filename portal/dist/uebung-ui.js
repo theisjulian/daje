@@ -288,6 +288,45 @@ document.addEventListener('input', e => {
   if (e.target.matches?.('input.gap')) ixBankRefresh(e.target.closest('fieldset'));
 });
 
+/* ---------- Ziehen bei CSS-zoom (Textgröße, Beamer-Ansicht) ----------
+   Textgröße und Beamer vergrößern den Inhalt mit CSS `zoom`. Chromium (ab 128) liefert getBoundingClientRect
+   in Bildschirm-Pixeln wie clientX; ältere WebKit-Fassungen (Safari/iOS) teilen die Werte durch den zoom des
+   Elements. dajeZoom misst das einmal und rechnet Rechtecke immer in Bildschirm-Pixel um (wie clientX/Y).
+   dajeZoom.of(el): wirksamer zoom (Produkt der Vorfahren), z. B. für den Zieh-Schatten außerhalb von #main. */
+const dajeZoom = (() => {
+  let legacy = null;
+  const of = el => {
+    let z = 1;
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      const v = parseFloat(getComputedStyle(n).zoom);
+      if (v > 0 && v !== 1) z *= v;
+    }
+    return z;
+  };
+  const isLegacy = () => {
+    if (legacy !== null) return legacy;
+    const outer = document.createElement('div');
+    outer.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;zoom:2';
+    const inner = document.createElement('div');
+    inner.style.cssText = 'width:50px;height:10px';
+    outer.append(inner);
+    document.body.append(outer);
+    const w = inner.getBoundingClientRect().width;
+    outer.remove();
+    // 100 = Bildschirm-Pixel (Standard), 50 = Pixel im gezoomten Element (älteres WebKit)
+    legacy = w > 0 && w < 75;
+    return legacy;
+  };
+  const rect = el => {
+    const r = el.getBoundingClientRect();
+    const k = isLegacy() ? of(el) : 1;
+    if (k === 1) return r;
+    return { left: r.left * k, top: r.top * k, right: r.right * k, bottom: r.bottom * k, width: r.width * k, height: r.height * k, x: r.left * k, y: r.top * k };
+  };
+  return { of, rect, isLegacy };
+})();
+window.dajeZoom = dajeZoom;
+
 /* ---------- Ziehen (Pointer Events) ---------- */
 {
   let d = null;
@@ -307,19 +346,21 @@ document.addEventListener('input', e => {
       if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
       d.on = true;
       ixUnpick();
-      const r = d.el.getBoundingClientRect();
+      const r = dajeZoom.rect(d.el);
       d.dx = e.clientX - r.left;
       d.dy = e.clientY - r.top;
+      // Der Schatten hängt am body (ohne zoom): gleicher zoom wie das Original, Lage in dessen Einheiten.
+      d.z = dajeZoom.of(d.el);
       d.ghost = d.el.cloneNode(true);
       d.ghost.classList.add('ix-ghost');
-      Object.assign(d.ghost.style, { width: r.width + 'px', left: r.left + 'px', top: r.top + 'px' });
+      Object.assign(d.ghost.style, { zoom: d.z === 1 ? '' : String(d.z), width: r.width / d.z + 'px', left: r.left / d.z + 'px', top: r.top / d.z + 'px' });
       document.body.append(d.ghost);
       d.el.classList.add('ix-dragging');
       d.box = d.el.closest('[data-ix-order],[data-ix-match],fieldset');
     }
     e.preventDefault();
-    d.ghost.style.left = e.clientX - d.dx + 'px';
-    d.ghost.style.top = e.clientY - d.dy + 'px';
+    d.ghost.style.left = (e.clientX - d.dx) / d.z + 'px';
+    d.ghost.style.top = (e.clientY - d.dy) / d.z + 'px';
     d.ghost.hidden = true;
     const under = document.elementFromPoint(e.clientX, e.clientY);
     d.ghost.hidden = false;
@@ -334,13 +375,13 @@ document.addEventListener('input', e => {
         if (!zone || !box.contains(zone)) return;
         const t = under.closest('[data-ix-item]');
         if (t && t !== d.el && zone.contains(t)) {
-          const tr = t.getBoundingClientRect();
+          const tr = dajeZoom.rect(t);
           zone.insertBefore(d.el, e.clientX < tr.left + tr.width / 2 ? t : t.nextSibling);
         } else if (!t) zone.append(d.el);
       } else {
         const t = under.closest('[data-ix-item]');
         if (t && t !== d.el && box.contains(t)) {
-          const tr = t.getBoundingClientRect();
+          const tr = dajeZoom.rect(t);
           box.insertBefore(d.el, e.clientY < tr.top + tr.height / 2 ? t : t.nextSibling);
         }
       }
