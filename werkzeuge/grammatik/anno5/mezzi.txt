@@ -60,12 +60,12 @@ Il giornalista [il cui] articolo ha vinto il premio lavora a Torino.
 La scrittrice [la cui] famiglia viene dalla Sicilia vive a Roma.
 Un’azienda [i cui] dipendenti lavorano da casa risparmia energia.
 È una città [le cui] strade sono sempre piene di turisti.
-Il progetto [del quale] ti ho parlato riguarda l’energia solare.
+Il progetto [del quale/di cui] ti ho parlato riguarda l’energia solare.
 I ragazzi [che] partecipano allo scambio partono domani.
 [Chi] vuole studiare all’estero deve informarsi presto.
-[Ciò che] mi preoccupa di più è il cambiamento climatico.
+[Ciò che/Quello che] mi preoccupa di più è il cambiamento climatico.
 Ho intervistato venti studenti, molti [dei quali] lavorano già.
-La professoressa [alla quale] ho scritto mi ha risposto subito.
+La professoressa [alla quale/a cui] ho scritto mi ha risposto subito.
 + quale, dove
 ! il cui / la cui / i cui / le cui: l’articolo concorda con il nome che segue (il cui articolo, le cui strade). Chi = la persona che; ciò che = la cosa che. || Bei il cui / la cui / i cui / le cui richtet sich der Artikel nach dem folgenden Nomen. Chi = wer, derjenige, der; ciò che = das, was.
 

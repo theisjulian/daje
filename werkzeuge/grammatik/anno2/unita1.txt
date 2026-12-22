@@ -147,9 +147,9 @@ Zeilen: 6
 | 999 | novecentonovantanove | 100.000 | cento**mila** |
 | 1.000.000 | **un milione** | 2.000.000 | due **milioni** |
 - **cento** non cambia: _duecento, trecento_. **mille** ha il plurale **-mila**: _duemila, tremila_.
-- I numeri si scrivono in una sola parola: _millenovecentonovanta_.
+- I numeri si scrivono in una sola parola: _millenovecentosettanta_.
 - **milione** è un nome: _un milione **di** abitanti, due milioni **di** euro_.
-- Gli anni: _**nel** 1815_ (nel milleottocentoquindici), _nel 2008_ (nel duemilaotto).
+- Gli anni: _**nel** 1748_ (nel millesettecentoquarantotto), _nel 2008_ (nel duemilaotto).
 - I prezzi: _3,50 € = tre euro e cinquanta_. **euro** non cambia: _duecento euro_.
 #regel-de
 **cento** bleibt unverändert (duecento, trecento). **mille** hat den Plural **-mila** (duemila, diecimila). Zahlen schreibt man in einem Wort.
