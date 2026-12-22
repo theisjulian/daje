@@ -47,123 +47,82 @@
       "id": "q1",
       "type": "gap_fill",
       "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-      "text": "Dietro la mensa scolastica [[g1]] (esserci) uno spazio che nessuno usava. L’erba [[g2]] (crescere) fra le pietre e il cancello [[g3]] (rimanere) quasi sempre chiuso. Alcuni studenti avevano proposto di trasformarlo in un giardino, ma il progetto era rimasto in un cassetto. Quando la nuova preside lo [[g4]] (leggere), [[g5]] (invitare) gli autori a discuterne.\nLa prima riunione non [[g6]] (essere) semplice. Un gruppo [[g7]] (volere) piantare fiori, un altro [[g8]] (preferire) gli ortaggi. La cuoca aveva chiesto alcune erbe aromatiche; il custode aveva segnalato un problema con l’acqua. Prima di comprare qualcosa, [[g9]] (misurare, noi) lo spazio e [[g10]] (osservare, noi) dove arrivava il sole.\nIl sabato successivo [[g11]] (venire, femminile plurale) anche alcune famiglie. Una madre aveva portato guanti di varie misure, mentre un vicino aveva preparato due cassette di legno. Noi [[g12]] (lavorare) a piccoli gruppi. Chi non [[g13]] (conoscere) gli attrezzi chiedeva aiuto, e nessuno [[g14]] (avere) fretta di finire.\nA giugno il giardino non [[g15]] (essere) perfetto. Alcune piante [[g16]] (crescere), altre no. [[g17]] (capire, noi) che una fotografia del primo giorno non racconta tutto il lavoro necessario dopo. Perciò [[g18]] (organizzare, noi) i turni estivi e [[g19]] (lasciare, noi) un quaderno vicino alla porta. Ogni gruppo scrive quello che osserva, anche quando non succede niente di spettacolare. Il giardino ci insegna soprattutto a tornare.",
+      "text": "Dietro la mensa scolastica c’era uno spazio che nessuno [[g1]] (usare). L’erba cresceva fra le pietre e il cancello rimaneva quasi sempre chiuso. Alcuni studenti [[g2]] (proporre, trapassato prossimo) di trasformarlo in un giardino, ma il progetto [[g3]] (rimanere, trapassato prossimo) in un cassetto. Quando la nuova preside lo ha letto, ha invitato gli autori a discuterne.\nLa prima riunione non è stata semplice. Un gruppo voleva piantare fiori, un altro preferiva gli ortaggi. La cuoca [[g4]] (chiedere) alcune erbe aromatiche; il custode [[g5]] (segnalare) un problema con l’acqua. Prima di comprare qualcosa, abbiamo misurato lo spazio e abbiamo osservato dove [[g6]] (arrivare) il sole.\nIl sabato successivo sono venute anche alcune famiglie. Una madre [[g7]] (portare) guanti di varie misure, mentre un vicino [[g8]] (preparare) due cassette di legno. Noi lavoravamo a piccoli gruppi. Chi non conosceva gli attrezzi [[g9]] (chiedere) aiuto, e nessuno aveva fretta di finire.\nA giugno il giardino non era perfetto. Alcune piante sono cresciute, altre no. Abbiamo capito che una fotografia del primo giorno non racconta tutto il lavoro necessario dopo. Perciò abbiamo organizzato i turni estivi e abbiamo lasciato un quaderno vicino alla porta. Ogni gruppo [[g10]] (scrivere) quello che [[g11]] (osservare), anche quando non succede niente di spettacolare. Il giardino ci [[g12]] (insegnare) soprattutto a tornare.",
       "gaps": [
         {
           "id": "g1",
           "acceptedAnswers": [
-            "c’era"
+            "usava"
           ]
         },
         {
           "id": "g2",
           "acceptedAnswers": [
-            "cresceva"
+            "avevano proposto"
           ]
         },
         {
           "id": "g3",
           "acceptedAnswers": [
-            "rimaneva"
+            "era rimasto"
           ]
         },
         {
           "id": "g4",
           "acceptedAnswers": [
-            "ha letto"
+            "aveva chiesto",
+            "ha chiesto"
           ]
         },
         {
           "id": "g5",
           "acceptedAnswers": [
-            "ha invitato"
+            "aveva segnalato",
+            "ha segnalato"
           ]
         },
         {
           "id": "g6",
           "acceptedAnswers": [
-            "è stata",
-            "era"
+            "arrivava"
           ]
         },
         {
           "id": "g7",
           "acceptedAnswers": [
-            "voleva"
+            "aveva portato",
+            "ha portato"
           ]
         },
         {
           "id": "g8",
           "acceptedAnswers": [
-            "preferiva"
+            "aveva preparato",
+            "ha preparato"
           ]
         },
         {
           "id": "g9",
           "acceptedAnswers": [
-            "abbiamo misurato"
+            "chiedeva"
           ]
         },
         {
           "id": "g10",
           "acceptedAnswers": [
-            "abbiamo osservato"
+            "scrive"
           ]
         },
         {
           "id": "g11",
           "acceptedAnswers": [
-            "sono venute"
+            "osserva"
           ]
         },
         {
           "id": "g12",
           "acceptedAnswers": [
-            "lavoravamo",
-            "abbiamo lavorato"
-          ]
-        },
-        {
-          "id": "g13",
-          "acceptedAnswers": [
-            "conosceva"
-          ]
-        },
-        {
-          "id": "g14",
-          "acceptedAnswers": [
-            "aveva"
-          ]
-        },
-        {
-          "id": "g15",
-          "acceptedAnswers": [
-            "era"
-          ]
-        },
-        {
-          "id": "g16",
-          "acceptedAnswers": [
-            "sono cresciute",
-            "erano cresciute"
-          ]
-        },
-        {
-          "id": "g17",
-          "acceptedAnswers": [
-            "Abbiamo capito"
-          ]
-        },
-        {
-          "id": "g18",
-          "acceptedAnswers": [
-            "abbiamo organizzato"
-          ]
-        },
-        {
-          "id": "g19",
-          "acceptedAnswers": [
-            "abbiamo lasciato"
+            "insegna"
           ]
         }
       ],

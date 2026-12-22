@@ -76,7 +76,7 @@
     },
     {
      "id": "o2",
-     "text": "Di distruggere tutte le copie."
+     "text": "Di distruggere subito tutte le copie stampate."
     },
     {
      "id": "o3",
@@ -97,11 +97,11 @@
     },
     {
      "id": "o2",
-     "text": "Dichiarare il problema."
+     "text": "Dichiarare apertamente il problema."
     },
     {
      "id": "o3",
-     "text": "Attendere un controllo."
+     "text": "Attendere il controllo dell’intervistato."
     }
    ],
    "correctOptionId": "o1"
@@ -135,11 +135,11 @@
    "options": [
     {
      "id": "o1",
-     "text": "Se contiene almeno dieci risposte."
+     "text": "Se l’intervista contiene almeno dieci risposte complete."
     },
     {
      "id": "o2",
-     "text": "Soltanto se la scrive il professore."
+     "text": "Soltanto se la scrive il professore in persona."
     },
     {
      "id": "o3",
@@ -177,7 +177,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "Il testo non descrive alcun confronto."
+     "text": "Il testo non descrive alcun confronto fra i ragazzi delle due classi."
     },
     {
      "id": "o2",
@@ -185,7 +185,7 @@
     },
     {
      "id": "o3",
-     "text": "Sì, tutti la considerano inutile."
+     "text": "Sì, tutti la considerano inutile e da eliminare."
     }
    ],
    "correctOptionId": "o2"
@@ -286,18 +286,18 @@
     },
     {
      "id": "o2",
-     "text": "Teresa elimina la pagina dall’album."
+     "text": "Teresa elimina la pagina bianca dal vecchio fascicolo."
     },
     {
      "id": "o3",
-     "text": "Teresa inventa un finale perfetto."
+     "text": "Teresa inventa un finale perfetto per la nipote."
     }
    ],
    "correctOptionId": "o1"
   }
  ],
  "reading": {
-  "text": "Nel suo ultimo anno di scuola, Teresa partecipò alla redazione di un giornale. Il primo numero uscì con una pagina bianca. Non era una scelta artistica: il gruppo aveva aspettato un’intervista che non arrivò in tempo. Quando il professore vide il fascicolo, non disse subito che cosa ne pensava. Chiese agli studenti di spiegare la decisione.\nTeresa ricordava bene la discussione. Qualcuno voleva inventare alcune risposte plausibili; altri proponevano di copiare un vecchio articolo. Lei aveva suggerito di dichiarare il problema. Avevano quindi scritto una nota: l’intervista non era disponibile e sarebbe stata pubblicata soltanto dopo il controllo della persona interessata. La pagina rimasta vuota mostrava un limite del lavoro, ma evitava di nasconderlo.\nIl professore prese il fascicolo e lo portò in un’altra classe. Chiese se quella pagina fosse inutile. Alcuni ragazzi dissero di sì; altri notarono che insegnava qualcosa sul modo in cui si produce un giornale. Una risposta mancata non autorizza a creare una voce falsa. Il dibattito durò più della lettura degli altri articoli.\nMolti anni dopo Teresa ritrovò il fascicolo. Aveva dimenticato quasi tutti i titoli, ma ricordava la pagina vuota. La mostrò a sua nipote, che stava preparando un blog. La ragazza domandò se avessero poi ricevuto l’intervista. Teresa non lo sapeva più: possedeva soltanto il primo numero. Non trasformò quel vuoto di memoria in un finale perfetto. Disse che avrebbe cercato gli altri fascicoli e, se li avesse trovati, le avrebbe raccontato il seguito. Anche una storia personale può restare incompleta. Il racconto è originale e interamente fittizio.\nLa nipote prese nota di quella distinzione: un ricordo sicuro, un dettaglio incerto e una domanda da controllare. Nel suo blog avrebbe potuto raccontare l’episodio della pagina bianca, ma avrebbe indicato che il seguito non era noto. Non le sembrò una storia meno interessante. Le sembrò una storia in cui il lettore poteva capire meglio il confine fra testimonianza e ricostruzione.",
+  "text": "Nel suo ultimo anno di scuola, Teresa partecipò alla redazione di un giornale. Il primo numero uscì con una pagina bianca. Non era una scelta artistica: il gruppo aveva aspettato un’intervista che non arrivò in tempo. Quando il professore vide il fascicolo, non disse subito che cosa ne pensava. Chiese agli studenti di spiegare la decisione.\nTeresa ricordava bene la discussione. Qualcuno voleva inventare alcune risposte plausibili; altri proponevano di copiare un vecchio articolo. Lei aveva suggerito di dichiarare il problema. Avevano quindi scritto una nota: l’intervista non era disponibile e sarebbe stata pubblicata soltanto dopo il controllo della persona interessata. La pagina rimasta vuota mostrava un limite del lavoro, ma evitava di nasconderlo.\nIl professore prese il fascicolo e lo portò in un’altra classe. Chiese se quella pagina fosse inutile. Alcuni ragazzi dissero di sì; altri notarono che insegnava qualcosa sul modo in cui si produce un giornale. Una risposta mancata non autorizza a creare una voce falsa. Il dibattito durò più della lettura degli altri articoli.\nMolti anni dopo Teresa ritrovò il fascicolo. Aveva dimenticato quasi tutti i titoli, ma ricordava la pagina vuota. La mostrò a sua nipote, che stava preparando un blog. La ragazza domandò se avessero poi ricevuto l’intervista. Teresa non lo sapeva più: possedeva soltanto il primo numero. Non trasformò quel vuoto di memoria in un finale perfetto. Disse che avrebbe cercato gli altri fascicoli e, se li avesse trovati, le avrebbe raccontato il seguito. Anche una storia personale può restare incompleta.\nLa nipote prese nota di quella distinzione: un ricordo sicuro, un dettaglio incerto e una domanda da controllare. Nel suo blog avrebbe potuto raccontare l’episodio della pagina bianca, ma avrebbe indicato che il seguito non era noto. Non le sembrò una storia meno interessante. Le sembrò una storia in cui il lettore poteva capire meglio il confine fra testimonianza e ricostruzione.",
   "title": "La classe e il giornale incompleto"
  }
 }

@@ -104,15 +104,15 @@
    "type": "open_answer",
    "prompt": "Chi pensa che un cartello da solo non basti?",
    "promptHelp": "Wer meint, dass ein Schild allein nicht reicht?",
-   "modelAnswer": "La classe, espressa da noi.",
+   "modelAnswer": "La classe (nel testo: «noi»).",
    "lines": 3
   },
   {
    "id": "q1r9",
    "type": "open_answer",
-   "prompt": "Chi dice che ne discuterà con i colleghi?",
-   "promptHelp": "Wer kündigt an, mit den Kolleginnen und Kollegen darüber zu sprechen?",
-   "modelAnswer": "Il custode.",
+   "prompt": "Secondo la classe, che cosa può succedere se nessuno sa chi deve agire?",
+   "promptHelp": "Was kann nach Meinung der Klasse passieren, wenn niemand weiß, wer handeln muss?",
+   "modelAnswer": "Tutti possono credere che lo farà qualcun altro.",
    "lines": 3
   },
   {
@@ -141,7 +141,7 @@
   }
  ],
  "reading": {
-  "text": "Alla redazione del giornale scolastico: ieri, uscendo dal laboratorio, ho notato che alcune aule vuote avevano ancora le luci accese. Io non so chi dovesse spegnerle e non voglio accusare una persona senza conoscere l’organizzazione. Vorrei però capire se esista una procedura chiara.\nLa nostra classe ha discusso il problema e ha preparato una proposta. I rappresentanti potrebbero incontrare il personale e chiedere quali controlli siano già previsti. Noi pensiamo che un cartello da solo non risolva ogni difficoltà: se nessuno sa chi deve agire, tutti possono credere che lo farà qualcun altro.\nIl custode ci ha spiegato che alcuni locali vengono usati dopo le lezioni. Questo cambia il quadro. Non basta vedere una stanza momentaneamente vuota per concludere che la luce sia stata dimenticata. Gli abbiamo chiesto se fosse utile un calendario visibile. Lui ha risposto che lo avrebbe discusso con i colleghi.\nPer una settimana osserveremo soltanto le aree che siamo autorizzati a controllare. Non toccheremo impianti e non pubblicheremo nomi. Alla fine presenteremo ciò che abbiamo visto, distinguendolo dalle nostre ipotesi. Questa non è una soluzione completa, ma potrebbe essere un primo passo. Una buona iniziativa ambientale comincia anche da una domanda formulata bene, non soltanto da uno slogan. La lettera descrive una situazione immaginaria.",
+  "text": "Alla redazione del giornale scolastico: ieri, uscendo dal laboratorio, ho notato che alcune aule vuote avevano ancora le luci accese. Io non so chi dovesse spegnerle e non voglio accusare una persona senza conoscere l’organizzazione. Vorrei però capire se esista una procedura chiara.\nLa nostra classe ha discusso il problema e ha preparato una proposta. I rappresentanti potrebbero incontrare il personale e chiedere quali controlli siano già previsti. Noi pensiamo che un cartello da solo non risolva ogni difficoltà: se nessuno sa chi deve agire, tutti possono credere che lo farà qualcun altro.\nIl custode ci ha spiegato che alcuni locali vengono usati dopo le lezioni. Questo cambia il quadro. Non basta vedere una stanza momentaneamente vuota per concludere che la luce sia stata dimenticata. Gli abbiamo chiesto se fosse utile un calendario visibile. Lui ha risposto che lo avrebbe discusso con i colleghi.\nPer una settimana osserveremo soltanto le aree che siamo autorizzati a controllare. Non toccheremo impianti e non pubblicheremo nomi. Alla fine presenteremo ciò che abbiamo visto, distinguendolo dalle nostre ipotesi. Questa non è una soluzione completa, ma potrebbe essere un primo passo. Una buona iniziativa ambientale comincia anche da una domanda formulata bene, non soltanto da uno slogan.",
   "title": "Una lettera sulle luci accese"
  }
 }

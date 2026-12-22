@@ -46,8 +46,8 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo.",
-   "text": "Per la festa della scuola non volevamo comprare costumi da usare una sola volta. Abbiamo chiesto alle famiglie di prestare un abito [[g1]] (relativo soggetto) raccontasse qualcosa del loro lavoro. La proposta sembrava semplice, ma le prime risposte [[g2]] (a noi, gli studenti) hanno fatto cambiare idea. Non tutte le professioni hanno una divisa e non tutti vogliono essere riconosciuti attraverso il proprio mestiere.\nUna madre ha portato una giacca [[g3]] (relativo possessivo) tasche erano piene di piccoli strumenti. Un nonno ha scelto un cappello [[g4]] (a + relativo) teneva molto, anche se non lo metteva più. Un’altra persona ha offerto soltanto una fotografia: l’abito [[g5]] (di + relativo) parlava non esisteva più. Abbiamo capito che avremmo dovuto ascoltare le storie, non limitare il progetto agli oggetti.\nLa mostra è stata organizzata in coppie: un oggetto o un’immagine e un breve testo. Gli autori hanno riletto le parole [[g6]] (con + relativo) [[g7]] (le persone raccontate; qui maschile generico) descrivevamo. Alcuni hanno chiesto di togliere il nome dell’azienda, altri hanno aggiunto una spiegazione. Una giacca macchiata di colore non raccontava soltanto fatica: per la proprietaria ricordava il primo lavoro realizzato da sola.\nIl giorno dell’apertura una visitatrice ha domandato quale fosse l’abito più importante. Non abbiamo saputo rispondere, perché il criterio non era il valore economico. Ci interessava il rapporto fra un oggetto e chi lo aveva usato. Una divisa può rendere visibile una funzione, ma non contiene tutta una persona.\nAlla fine abbiamo restituito ogni prestito con un’etichetta nuova, [[g8]] (su + relativo) compariva il titolo scelto dal proprietario. La classe ha conservato soltanto i testi autorizzati. Nessuno ha sfilato travestito da qualcun altro: abbiamo preferito leggere le storie insieme, lasciando agli oggetti il loro contesto. La mostra e tutte le testimonianze sono immaginarie, create per questa attività.\nDopo la restituzione abbiamo riletto i testi senza guardare le immagini. Alcuni sembravano meno chiari: mancavano indicazioni che avevamo dato per scontate. Li abbiamo corretti, mantenendo le parole approvate dai proprietari. Anche questa revisione è entrata nel diario del progetto.\nLa classe ha capito che un oggetto richiede spiegazioni. Questo non riduce il suo valore. Quelli che sembravano più comuni hanno suscitato molte domande. Una persona ha detto che avrebbe preferito aggiungere una registrazione. Gli studenti hanno risposto che ne avrebbero discusso per una futura mostra.",
+   "prompt": "Completa il testo. Nei relativi con preposizione usa la forma con «quale» (al quale, della quale…).",
+   "text": "Per la festa della scuola non volevamo comprare costumi da usare una sola volta. Abbiamo chiesto alle famiglie di prestare un abito [[g1]] (relativo soggetto) raccontasse qualcosa del loro lavoro. La proposta sembrava semplice, ma le prime risposte [[g2]] (a noi, gli studenti) hanno fatto cambiare idea. Non tutte le professioni hanno una divisa e non tutti vogliono essere riconosciuti attraverso il proprio mestiere.\nUna madre ha portato una giacca [[g3]] (relativo possessivo) tasche erano piene di piccoli strumenti. Un nonno ha scelto un cappello [[g4]] (a + quale) teneva molto, anche se non lo metteva più. Un’altra persona ha offerto soltanto una fotografia: l’abito [[g5]] (di + quale) parlava non esisteva più. Abbiamo capito che avremmo dovuto ascoltare le storie, non limitare il progetto agli oggetti.\nLa mostra è stata organizzata in coppie: un oggetto o un’immagine e un breve testo. Gli autori hanno riletto le parole [[g6]] (con + quale) [[g7]] (le persone raccontate; qui maschile generico) descrivevamo. Alcuni hanno chiesto di togliere il nome dell’azienda, altri hanno aggiunto una spiegazione. Una giacca macchiata di colore non raccontava soltanto fatica: per la proprietaria ricordava il primo lavoro realizzato da sola.\nIl giorno dell’apertura una visitatrice ha domandato quale fosse l’abito più importante. Non abbiamo saputo rispondere, perché il criterio non era il valore economico. Ci interessava il rapporto fra un oggetto e chi lo aveva usato. Una divisa può rendere visibile una funzione, ma non contiene tutta una persona.\nAlla fine abbiamo restituito ogni prestito con un’etichetta nuova, [[g8]] (su + quale) compariva il titolo scelto dal proprietario. La classe ha conservato soltanto i testi autorizzati. Nessuno ha sfilato travestito da qualcun altro: abbiamo preferito leggere le storie insieme, lasciando agli oggetti il loro contesto.\nDopo la restituzione abbiamo riletto i testi senza guardare le immagini. Alcuni sembravano meno chiari: mancavano indicazioni che avevamo dato per scontate. Li abbiamo corretti, mantenendo le parole approvate dai proprietari. Anche questa revisione è entrata nel diario del progetto.\nLa classe ha capito che un oggetto richiede spiegazioni. Questo non riduce il suo valore. Quelli che sembravano più comuni hanno suscitato molte domande. Una persona ha detto che avrebbe preferito aggiungere una registrazione. Gli studenti hanno risposto che ne avrebbero discusso per una futura mostra.",
    "gaps": [
     {
      "id": "g1",
@@ -70,22 +70,18 @@
     {
      "id": "g4",
      "acceptedAnswers": [
-      "a cui",
-      "cui",
       "al quale"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "di cui",
       "del quale"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "con cui",
       "con le quali"
      ]
     },
@@ -98,18 +94,17 @@
     {
      "id": "g8",
      "acceptedAnswers": [
-      "sulla quale",
-      "su cui"
+      "sulla quale"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text."
+   "promptHelp": "Ergänze den Text. Verwende bei Relativpronomen mit Präposition die Form mit „quale“ (al quale, della quale …)."
   },
   {
    "id": "q2",
    "type": "open_answer",
-   "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Unisci con in cui: Visitiamo la sala. Nella sala si tiene la mostra.\n2. Unisci con il cui: Conosco un ragazzo. Il padre del ragazzo lavora qui.\n3. Unisci con sulla quale: Guarda la mappa. Sulla mappa abbiamo segnato il percorso.\n4. Unisci con da cui: Questa è la fonte. Abbiamo ricavato il dato dalla fonte.",
-   "modelAnswer": "1. Visitiamo la sala in cui si tiene la mostra.\n2. Conosco un ragazzo il cui padre lavora qui.\n3. Guarda la mappa sulla quale abbiamo segnato il percorso.\n4. Questa è la fonte da cui abbiamo ricavato il dato.",
+   "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Unisci con in cui: Visitiamo la sala. Nella sala si tiene la mostra.\n2. Unisci con il cui: Ringraziamo la sarta. Il grembiule della sarta è in mostra.\n3. Unisci con per la quale: Ecco la ragione. Per questa ragione abbiamo cambiato il titolo.\n4. Unisci con dalla quale: Ecco la famiglia. Abbiamo ricevuto la giacca dalla famiglia.",
+   "modelAnswer": "1. Visitiamo la sala in cui si tiene la mostra.\n2. Ringraziamo la sarta il cui grembiule è in mostra.\n3. Ecco la ragione per la quale abbiamo cambiato il titolo.\n4. Ecco la famiglia dalla quale abbiamo ricevuto la giacca.",
    "lines": 5,
    "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast."
   }

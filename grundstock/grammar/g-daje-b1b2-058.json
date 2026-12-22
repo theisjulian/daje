@@ -46,8 +46,8 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa i pronomi e identifica il referente di ciascuno.",
-   "text": "Quando ho letto l’offerta del laboratorio teatrale, cercavo un lavoro estivo. Il mio curriculum era breve: frequentavo ancora la scuola e non avevo un vero impiego precedente. Avevo però collaborato all’organizzazione di una festa e possedevo alcune competenze utili. Nella candidatura ho spiegato che sapevo montare piccoli video e lavorare in gruppo.\nLa responsabile [[g1]] (me, il narratore) ha invitato a un colloquio. Non [[g2]] (a me, il narratore) ha chiesto soltanto quali programmi conoscessi. Voleva sapere come avrei reagito a un errore durante uno spettacolo. «Chiederei aiuto», ho risposto. «E prima cercherei di capire se il problema riguarda il suono o l’immagine». Lei ha sorriso: non cercava qualcuno che sapesse fare tutto.\nIl contratto indicava l’orario, il compenso e le mansioni. Ho letto tutto con calma. Vorrei imparare, ma preferirei conoscere bene le responsabilità prima di accettare.\nDurante la prima settimana un tutor [[g3]] (me, il narratore) ha seguito nelle prove. Ogni sera prendevo appunti su quello che non capivo. Alla fine dell’estate non ero diventato un tecnico esperto; avevo però imparato a fare domande precise e a rispettare le scadenze. È questa l’esperienza che oggi racconto quando qualcuno mi domanda che cosa so fare.",
+   "prompt": "Completa il testo con i pronomi adatti. Le indicazioni tra parentesi dicono la funzione e il referente.",
+   "text": "Quando ho letto l’offerta del laboratorio teatrale, cercavo un lavoro estivo. Il mio curriculum era breve: frequentavo ancora la scuola e non avevo un vero impiego precedente. Avevo però collaborato all’organizzazione di una festa e possedevo alcune competenze utili. Nella candidatura ho spiegato che sapevo montare piccoli video e lavorare in gruppo.\nLa responsabile [[g1]] (oggetto diretto: il narratore) ha invitato a un colloquio. Non [[g2]] (oggetto indiretto: il narratore) ha chiesto soltanto quali programmi conoscessi. Voleva sapere come avrei reagito a un errore durante uno spettacolo. «Chiederei aiuto», ho risposto. «E prima cercherei di capire se il problema riguarda il suono o l’immagine». Lei ha sorriso: non cercava qualcuno che sapesse fare tutto.\nIl contratto indicava l’orario, il compenso e le mansioni. Ho letto tutto con calma. Vorrei imparare, ma preferirei conoscere bene le responsabilità prima di accettare.\nDurante la prima settimana un tutor [[g3]] (oggetto diretto: il narratore) ha seguito nelle prove. Ogni sera prendevo appunti su quello che non capivo. Alla fine dell’estate non ero diventato un tecnico esperto; avevo però imparato a fare domande precise e a rispettare le scadenze. È questa l’esperienza che oggi racconto quando qualcuno mi domanda che cosa so fare.",
    "gaps": [
     {
      "id": "g1",
@@ -68,53 +68,53 @@
      ]
     }
    ],
-   "promptHelp": "Ergänze die Pronomen und gib an, worauf sie sich beziehen."
+   "promptHelp": "Ergänze den Text mit den passenden Pronomen. Die Angaben in Klammern nennen die Funktion und das Bezugswort."
   },
   {
    "id": "q2",
    "type": "gap_fill",
-   "prompt": "Completa i termini del lavoro usando le definizioni.",
-   "text": "Quando ho letto l’offerta del laboratorio teatrale, cercavo un lavoro estivo. Il mio [[g1]] (documento che riassume formazione ed esperienze) era breve: frequentavo ancora la scuola e non avevo un vero [[g2]] (lavoro retribuito) precedente. Avevo però collaborato all’organizzazione di una festa e possedevo alcune [[g3]] (capacità utilizzabili in un’attività) utili. Nella [[g4]] (proposta di sé per un posto) ho spiegato che sapevo montare piccoli video e lavorare in gruppo.\nLa responsabile mi ha invitato a un [[g5]] (incontro per valutare un candidato). Non mi ha chiesto soltanto quali programmi conoscessi. Voleva sapere come avrei reagito a un errore durante uno spettacolo. «Chiederei aiuto», ho risposto. «E prima cercherei di capire se il problema riguarda il suono o l’immagine». Lei ha sorriso: non cercava qualcuno che sapesse fare tutto.\nIl [[g6]] (accordo che regola un rapporto di lavoro) indicava l’orario, il compenso e le mansioni. Ho letto tutto con calma. Vorrei imparare, ma preferirei conoscere bene le responsabilità prima di accettare.\nDurante la prima settimana un tutor mi ha seguito nelle prove. Ogni sera prendevo appunti su quello che non capivo. Alla fine dell’estate non ero diventato un tecnico esperto; avevo però imparato a fare domande precise e a rispettare le scadenze. È questa l’esperienza che oggi racconto quando qualcuno mi domanda che cosa so fare.",
+   "prompt": "Riscrivi le frasi sostituendo la parte indicata con un pronome.",
+   "text": "Sostituisci l’offerta: Ho letto l’offerta. → [[g1]]\nSostituisci alla responsabile: Ho scritto alla responsabile. → [[g2]]\nSostituisci al colloquio: Sono andato al colloquio. → [[g3]]\nSostituisci appunti: Prendevo molti appunti. → [[g4]]\nSostituisci dell’orario: Abbiamo parlato dell’orario. → [[g5]]\nSostituisci le domande e alla responsabile: Ho fatto le domande alla responsabile. → [[g6]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "curriculum"
+      "L’ho letta.",
+      "La ho letta."
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "impiego"
+      "Le ho scritto."
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "competenze"
+      "Ci sono andato."
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "candidatura"
+      "Ne prendevo molti."
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "colloquio"
+      "Ne abbiamo parlato."
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "contratto"
+      "Gliele ho fatte."
      ]
     }
    ],
-   "wordBank": true,
-   "promptHelp": "Ergänze die Begriffe aus der Arbeitswelt anhand der Erklärungen."
+   "promptHelp": "Schreibe die Sätze neu und ersetze den angegebenen Teil durch ein Pronomen."
   }
  ]
 }

@@ -68,52 +68,52 @@
    "items": [
     {
      "id": "i1",
-     "text": "«Da» — preposizione semplice o articolata",
+     "text": "«Da» (Da quando gestisco…)",
      "category": "c1"
     },
     {
      "id": "i2",
-     "text": "«il» — articolo: scegli genere e numero in base al nome",
+     "text": "«il» (il piccolo banco)",
      "category": "c2"
     },
     {
      "id": "i3",
-     "text": "«di» — preposizione semplice o articolata",
+     "text": "«di» (banco di libri)",
      "category": "c1"
     },
     {
      "id": "i4",
-     "text": "«ho imparato» — imparare, forma composta",
+     "text": "«ho imparato» (ho imparato che…)",
      "category": "c3"
     },
     {
      "id": "i5",
-     "text": "«da» — preposizione semplice o articolata",
+     "text": "«da» (fare tutto da soli)",
      "category": "c1"
     },
     {
      "id": "i6",
-     "text": "«di» — preposizione semplice o articolata",
+     "text": "«di» (pensavo di poter ricordare)",
      "category": "c1"
     },
     {
      "id": "i7",
-     "text": "«ho preparato» — preparare, forma composta",
+     "text": "«ho preparato» (ho preparato un registro)",
      "category": "c3"
     },
     {
      "id": "i8",
-     "text": "«un» — articolo: scegli genere e numero in base al nome",
+     "text": "«un» (un registro)",
      "category": "c2"
     },
     {
      "id": "i9",
-     "text": "«Lo» — diretto, il registro",
+     "text": "«Lo» (Lo aggiorno la sera)",
      "category": "c4"
     },
     {
      "id": "i10",
-     "text": "«ci» — avverbio pronominale, nel registro",
+     "text": "«ci» (ci annoto anche le domande)",
      "category": "c4"
     }
    ],

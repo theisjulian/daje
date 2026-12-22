@@ -46,19 +46,20 @@
     {
       "id": "q1",
       "type": "gap_fill",
-      "prompt": "Completa il testo.",
-      "text": "Quando il nostro gruppo cercava un luogo per una rassegna, il cortile del centro civico sembrava perfetto. Alcuni vicini però temevano il rumore e il custode diceva che mancavano prese adatte. Prima di annunciare il programma, abbiamo organizzato un incontro. Ci sarebbe piaciuto mostrare un film ogni sera, ma una proposta così frequente avrebbe creato troppe difficoltà.\nUna vicina ha suggerito due serate al mese. Un tecnico ha controllato l’impianto e ha spiegato quali attrezzature servivano. Noi prendevamo appunti e confrontavamo le possibilità. «Potremmo cominciare con una prova», «vorremmo ascoltare il parere di tutti»: erano le frasi che ripetevamo più spesso.\nIl primo appuntamento è stato un pomeriggio dedicato a brevi lavori degli studenti. Ogni autore aveva autorizzato la proiezione. Una ragazza [[g1]] (relativo soggetto) studiava suono ha regolato il volume. Il telo [[g2]] (relativo oggetto) avevamo preparato si muoveva al vento, così abbiamo cambiato posizione.\nAlla fine una persona [[g3]] (relativo soggetto) inizialmente era contraria ci ha chiesto la data successiva. Non tutti i problemi erano risolti, ma il confronto aveva prodotto un programma possibile. La rassegna non è diventata enorme: è rimasta abbastanza piccola da poter ascoltare chi abitava vicino. Per noi questo risultato contava più di una fotografia con molte sedie occupate.",
+      "prompt": "Completa il testo con i pronomi relativi adatti.",
+      "text": "Quando il nostro gruppo cercava un luogo per una rassegna, il cortile del centro civico sembrava perfetto. Alcuni vicini però temevano il rumore e il custode diceva che mancavano prese adatte. Prima di annunciare il programma, abbiamo organizzato un incontro. Ci sarebbe piaciuto mostrare un film ogni sera, ma una proposta così frequente avrebbe creato troppe difficoltà.\nUna vicina ha suggerito due serate al mese. Un tecnico ha controllato l’impianto e ha spiegato quali attrezzature servivano. Noi prendevamo appunti e confrontavamo le possibilità. «Potremmo cominciare con una prova», «vorremmo ascoltare il parere di tutti»: erano le frasi che ripetevamo più spesso.\nIl primo appuntamento è stato un pomeriggio [[g1]] abbiamo mostrato brevi lavori degli studenti. Gli autori, [[g2]] nomi comparivano nel programma, avevano autorizzato la proiezione. Una ragazza [[g3]] studiava suono ha regolato il volume. Il telo [[g4]] avevamo preparato si muoveva al vento, così abbiamo cambiato posizione.\nAlla fine una persona [[g5]] inizialmente era contraria ci ha chiesto la data successiva. Non tutti i problemi erano risolti, ma il confronto aveva prodotto un programma possibile. La rassegna non è diventata enorme: è rimasta abbastanza piccola da poter ascoltare [[g6]] abitava vicino. Per noi questo risultato contava più di una fotografia con molte sedie occupate.",
       "gaps": [
         {
           "id": "g1",
           "acceptedAnswers": [
-            "che"
+            "in cui",
+            "nel quale"
           ]
         },
         {
           "id": "g2",
           "acceptedAnswers": [
-            "che"
+            "i cui"
           ]
         },
         {
@@ -66,9 +67,27 @@
           "acceptedAnswers": [
             "che"
           ]
+        },
+        {
+          "id": "g4",
+          "acceptedAnswers": [
+            "che"
+          ]
+        },
+        {
+          "id": "g5",
+          "acceptedAnswers": [
+            "che"
+          ]
+        },
+        {
+          "id": "g6",
+          "acceptedAnswers": [
+            "chi"
+          ]
         }
       ],
-      "promptHelp": "Ergänze den Text."
+      "promptHelp": "Ergänze den Text mit den passenden Relativpronomen."
     },
     {
       "id": "q2",

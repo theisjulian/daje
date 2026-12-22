@@ -50,11 +50,11 @@
    "options": [
     {
      "id": "o1",
-     "text": "Accessibile significa necessariamente costoso."
+     "text": "Accessibile significa necessariamente costoso per il centro."
     },
     {
      "id": "o2",
-     "text": "Un’attività gratuita non può essere utile."
+     "text": "Un’attività gratuita non può essere davvero utile a tutti."
     },
     {
      "id": "o3",
@@ -72,11 +72,11 @@
    "options": [
     {
      "id": "o1",
-     "text": "Un premio per i nuovi iscritti."
+     "text": "Un premio per i nuovi iscritti che partecipano a tutti gli incontri."
     },
     {
      "id": "o2",
-     "text": "Il numero privato di ogni partecipante."
+     "text": "Il numero di telefono privato di ogni partecipante iscritto."
     },
     {
      "id": "o3",
@@ -97,11 +97,11 @@
     },
     {
      "id": "o2",
-     "text": "Solo chi parla durante l’assemblea."
+     "text": "Solo chi prende la parola durante l’assemblea pubblica."
     },
     {
      "id": "o3",
-     "text": "Soltanto chi partecipa da anni."
+     "text": "Soltanto chi partecipa da anni alle attività del centro."
     }
    ],
    "correctOptionId": "o1"
@@ -118,11 +118,11 @@
     },
     {
      "id": "o2",
-     "text": "Leggere informazioni pubbliche."
+     "text": "Leggere le informazioni pubbliche prima di iscriversi a un incontro."
     },
     {
      "id": "o3",
-     "text": "Conoscere l’orario dell’incontro."
+     "text": "Conoscere in anticipo l’orario e il luogo dell’incontro."
     }
    ],
    "correctOptionId": "o1"
@@ -135,7 +135,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "A dimostrare subito che tutto funziona."
+     "text": "A dimostrare subito che tutto funziona perfettamente."
     },
     {
      "id": "o2",
@@ -192,7 +192,7 @@
   }
  ],
  "reading": {
-  "text": "Gentile redazione, il centro culturale ha proposto una serie di incontri gratuiti. È una notizia positiva, ma vorrei discutere che cosa significhi rendere un’attività accessibile. L’assenza di un prezzo non elimina tutte le difficoltà. Una persona può essere libera soltanto la sera, un’altra può avere bisogno di informazioni più chiare sul percorso per raggiungere la sala.\nNella presentazione si legge che l’iniziativa è «per tutti». È un’intenzione che condivido, ma mi sembra più utile descrivere le condizioni concrete. A che ora termina l’incontro? È necessario prenotare? Chi arriva per la prima volta trova qualcuno che spieghi come partecipare? Queste domande non sono obiezioni al progetto; possono aiutarlo a funzionare meglio.\nPropongo di coinvolgere alcuni possibili partecipanti prima di definire ogni dettaglio. Non basterebbe invitare soltanto le persone già abituate a frequentare il centro. Sarebbe interessante ascoltare anche chi non è mai venuto. Naturalmente nessuno dovrebbe essere obbligato a raccontare difficoltà personali per giustificare una richiesta.\nUn periodo di prova potrebbe permettere di correggere gli orari e i materiali informativi. Alla fine non conterei soltanto le presenze. Chiederei se le persone hanno capito la proposta, se si sono sentite accolte e se desiderano tornare. Non tutte le risposte saranno positive, ma un commento critico può essere più utile di un complimento generico.\nScrivo perché vorrei partecipare e aiutare nella preparazione. La cura di questi aspetti richiede lavoro; non intendo presentarla come una soluzione immediata a ogni problema. Credo però che parlare di accessibilità attraverso esempi concreti renda la discussione meno astratta. La lettera è fittizia e non descrive un centro realmente esistente.",
+  "text": "Gentile redazione, il centro culturale ha proposto una serie di incontri gratuiti. È una notizia positiva, ma vorrei discutere che cosa significhi rendere un’attività accessibile. L’assenza di un prezzo non elimina tutte le difficoltà. Una persona può essere libera soltanto la sera, un’altra può avere bisogno di informazioni più chiare sul percorso per raggiungere la sala.\nNella presentazione si legge che l’iniziativa è «per tutti». È un’intenzione che condivido, ma mi sembra più utile descrivere le condizioni concrete. A che ora termina l’incontro? È necessario prenotare? Chi arriva per la prima volta trova qualcuno che spieghi come partecipare? Queste domande non sono obiezioni al progetto; possono aiutarlo a funzionare meglio.\nPropongo di coinvolgere alcuni possibili partecipanti prima di definire ogni dettaglio. Non basterebbe invitare soltanto le persone già abituate a frequentare il centro. Sarebbe interessante ascoltare anche chi non è mai venuto. Naturalmente nessuno dovrebbe essere obbligato a raccontare difficoltà personali per giustificare una richiesta.\nUn periodo di prova potrebbe permettere di correggere gli orari e i materiali informativi. Alla fine non conterei soltanto le presenze. Chiederei se le persone hanno capito la proposta, se si sono sentite accolte e se desiderano tornare. Non tutte le risposte saranno positive, ma un commento critico può essere più utile di un complimento generico.\nScrivo perché vorrei partecipare e aiutare nella preparazione. La cura di questi aspetti richiede lavoro; non intendo presentarla come una soluzione immediata a ogni problema. Credo però che parlare di accessibilità attraverso esempi concreti renda la discussione meno astratta.",
   "title": "Chi può partecipare davvero?"
  }
 }

@@ -46,59 +46,59 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "Quando Nora [[g1]] (essere) piccola, suo nonno raccoglieva le fotografie del quartiere. Non scriveva quasi mai i nomi sul retro, perché riconosceva tutti. Dopo il trasloco, quelle persone [[g2]] (sembrare) sconosciute anche a lui. Un sabato Nora ha trovato una scatola sotto il tavolo della soffitta e ha deciso di portarla alla biblioteca di zona.\nPrima di uscire, [[g3]] (telefonare) alla bibliotecaria e aveva chiesto se qualcuno potesse aiutarla. La signora le aveva suggerito di non separare le immagini dalle buste. Nora aveva preparato anche un quaderno, ma [[g4]] (dimenticare) la matita sul tavolo.\nIn biblioteca c’erano sei persone. Tutte guardavano una fotografia della piazza, che un visitatore [[g5]] (ingrandire). La donna con cui Nora ha parlato per prima abitava proprio lì. Mentre raccontava, un ragazzo ha notato un’insegna quasi invisibile. Nessuno [[g6]] (vedere) prima quel particolare.\nAlla fine il gruppo ha riconosciuto il negozio, ma non tutte le persone. Nora ha scritto soltanto i nomi sicuri; accanto agli altri [[g7]] (mettere) un punto interrogativo. Perciò il quaderno non è diventato un elenco di certezze, ma un invito a continuare la ricerca. Oggi la scatola resta in casa; in biblioteca si consultano le copie, accompagnate dalle domande ancora aperte.\nNei giorni successivi Nora ha organizzato un secondo incontro. Questa volta ha chiesto ai partecipanti di portare un documento o una fotografia che aiutasse a controllare i ricordi. Non tutti ricordavano la stessa data e due persone attribuivano nomi diversi allo stesso negozio. La bibliotecaria ha suggerito di registrare entrambe le versioni, senza scegliere in fretta. Nora [[g8]] (aggiungere, forma composta) una colonna al quaderno: accanto a ogni informazione compariva la persona che l’aveva fornita. Per pubblicare un’immagine sarebbe servito anche verificare i diritti e chiedere le autorizzazioni necessarie. Il gruppo ha quindi deciso di cominciare con una descrizione del lavoro, lasciando le fotografie nell’archivio familiare. Cercare insieme non significava rendere pubblico tutto.",
+   "prompt": "Completa il testo con le forme verbali adatte (congiuntivo, condizionale, participio, gerundio…). Usa le indicazioni tra parentesi.",
+   "text": "Quando Nora era piccola, suo nonno raccoglieva le fotografie del quartiere. Non scriveva quasi mai i nomi sul retro, perché riconosceva tutti. Dopo il trasloco, quelle persone sembravano sconosciute anche a lui. Un sabato Nora ha trovato una scatola sotto il tavolo della soffitta e ha deciso di portarla alla biblioteca di zona.\nPrima di uscire, aveva telefonato alla bibliotecaria e aveva chiesto se qualcuno [[g1]] (potere) aiutarla. La signora le aveva suggerito di non separare le immagini dalle buste. Nora aveva preparato anche un quaderno, ma aveva dimenticato la matita sul tavolo.\nIn biblioteca c’erano sei persone. Tutte guardavano una fotografia della piazza, che un visitatore aveva ingrandito. La donna con cui Nora ha parlato per prima abitava proprio lì. Mentre raccontava, un ragazzo ha notato un’insegna quasi invisibile. Nessuno aveva visto prima quel particolare.\nAlla fine il gruppo ha riconosciuto il negozio, ma non tutte le persone. Nora ha scritto soltanto i nomi sicuri; accanto agli altri ha messo un punto interrogativo. Perciò il quaderno non è diventato un elenco di certezze, ma un invito a continuare la ricerca. Oggi la scatola resta in casa; in biblioteca si [[g2]] (consultare) le copie, [[g3]] (accompagnare, participio passato) dalle domande ancora aperte.\nNei giorni successivi Nora ha organizzato un secondo incontro. Questa volta ha chiesto ai partecipanti di portare un documento o una fotografia che [[g4]] (aiutare) a controllare i ricordi. Non tutti ricordavano la stessa data e due persone attribuivano nomi diversi allo stesso negozio. La bibliotecaria ha suggerito di registrare entrambe le versioni, senza scegliere in fretta. Nora ha aggiunto una colonna al quaderno: accanto a ogni informazione compariva la persona che l’aveva [[g5]] (fornire, participio passato). Per pubblicare un’immagine [[g6]] (servire, condizionale passato) anche verificare i diritti e chiedere le autorizzazioni necessarie. Il gruppo ha quindi deciso di cominciare con una descrizione del lavoro, [[g7]] (lasciare, gerundio) le fotografie nell’archivio familiare. Cercare insieme non [[g8]] (significare) rendere pubblico tutto.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "era"
+      "potesse"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "sembravano"
+      "consultano"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "aveva telefonato"
+      "accompagnate"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "aveva dimenticato"
+      "aiutasse"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "aveva ingrandito"
+      "fornita"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "aveva visto"
+      "sarebbe servito"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "ha messo"
+      "lasciando"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "ha aggiunto"
+      "significava"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+   "promptHelp": "Ergänze den Text mit den passenden Verbformen (congiuntivo, condizionale, Partizip, Gerundium …). Beachte die Angaben in Klammern."
   }
  ]
 }

@@ -47,7 +47,7 @@
       "id": "q1",
       "type": "gap_fill",
       "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-      "text": "Caro Davide, ti scrivo [[g1]] (provenienza) una piccola isola dove mia zia vive da anni. Prima della partenza avevo preparato un programma preciso: visite, passeggiate e fotografie. Adesso [[g2]] (capire, io) che quel foglio mi serve poco. Qui le giornate dipendono anche dal vento e dalle persone che si incontrano.\nIeri [[g3]] (uscire, io femminile) presto. Il porto era quasi vuoto e alcuni pescatori parlavano vicino alle barche. Una signora [[g4]] (chiedere, a me) se conoscevo la strada per la scuola. Lei aveva abitato sull’isola [[g5]] bambina, ma non riconosceva più il quartiere. L’edificio era stato trasformato in una sala per incontri.\nL’ho accompagnata e abbiamo trovato una mostra [[g6]] disegni. Suo padre compariva in una fotografia all’ingresso. La signora [[g7]] (fermarsi) a guardarla a lungo; io aspettavo accanto [[g8]] porta. Poi abbiamo bevuto un caffè e lei mi ha raccontato una storia che nessuna guida avrebbe potuto conoscere.\nOggi [[g9]] (piovere), così resto in casa con i miei appunti. Non [[g10]] (cercare, io) di ricordare tutto: scelgo un dettaglio e lo descrivo. Domani forse andrò alla spiaggia, oppure aiuterò mia zia [[g11]] (in + il) suo negozio. La tua idea di viaggiare senza prenotare ogni minuto comincia a sembrarmi ragionevole. [[g12]] presto, Giada.",
+      "text": "Caro Davide, ti scrivo [[g1]] (provenienza) una piccola isola dove mia zia vive da anni. Prima della partenza avevo preparato un programma preciso: visite, passeggiate e fotografie. Adesso capisco che quel foglio mi [[g2]] (servire) poco. Qui le giornate [[g3]] (dipendere) anche dal vento e dalle persone che si incontrano.\nIeri sono uscita presto. Il porto era quasi vuoto e alcuni pescatori parlavano vicino alle barche. Una signora mi ha chiesto se [[g4]] (conoscere, io) la strada per la scuola. Lei aveva abitato sull’isola [[g5]] bambina, ma non riconosceva più il quartiere. L’edificio era stato trasformato in una sala per incontri.\nL’ho accompagnata e abbiamo trovato una mostra [[g6]] disegni. Suo padre [[g7]] (comparire) in una fotografia all’ingresso. La signora si è fermata a guardarla a lungo; io aspettavo accanto [[g8]] porta. Poi [[g9]] (bere, noi) un caffè e lei mi ha raccontato una storia che nessuna guida avrebbe potuto conoscere.\nOggi piove, così resto in casa con i miei appunti. Non cerco di ricordare tutto: scelgo un dettaglio e lo descrivo. Domani forse andrò alla spiaggia, oppure [[g10]] (aiutare, io) mia zia [[g11]] suo negozio. La tua idea di viaggiare senza prenotare ogni minuto comincia a sembrarmi ragionevole. [[g12]] presto, Giada.",
       "gaps": [
         {
           "id": "g1",
@@ -58,20 +58,19 @@
         {
           "id": "g2",
           "acceptedAnswers": [
-            "capisco",
-            "ho capito"
+            "serve"
           ]
         },
         {
           "id": "g3",
           "acceptedAnswers": [
-            "sono uscita"
+            "dipendono"
           ]
         },
         {
           "id": "g4",
           "acceptedAnswers": [
-            "mi ha chiesto"
+            "conoscevo"
           ]
         },
         {
@@ -89,7 +88,7 @@
         {
           "id": "g7",
           "acceptedAnswers": [
-            "si è fermata"
+            "compariva"
           ]
         },
         {
@@ -101,13 +100,13 @@
         {
           "id": "g9",
           "acceptedAnswers": [
-            "piove"
+            "abbiamo bevuto"
           ]
         },
         {
           "id": "g10",
           "acceptedAnswers": [
-            "cerco"
+            "aiuterò"
           ]
         },
         {

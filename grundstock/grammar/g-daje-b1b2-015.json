@@ -50,23 +50,19 @@
    "items": [
     {
      "id": "p1",
-     "text": "Dialogo A"
+     "text": "Pensavo che"
     },
     {
      "id": "p2",
-     "text": "— In"
+     "text": "il vostro incontro"
     },
     {
      "id": "p3",
-     "text": "una sala"
-    },
-    {
-     "id": "p4",
-     "text": "condivisa."
+     "text": "fosse domani."
     }
    ],
-   "explanation": "Dialogo A — In una sala condivisa.",
-   "explanationHelp": "Dialog A – In einem gemeinsam genutzten Raum.",
+   "explanation": "Pensavo che il vostro incontro fosse domani.",
+   "explanationHelp": "Ich dachte, euer Treffen sei morgen.",
    "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt."
   },
   {
