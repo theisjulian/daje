@@ -41,7 +41,7 @@
    "translations": [
     "mit dem Zug fahren"
    ],
-   "definition": "Viaggiare con il treno.",
+   "definition": "Viaggiare sui binari.",
    "example": "Vado in treno a Milano."
   },
   {
@@ -50,7 +50,7 @@
    "translations": [
     "mit der U-Bahn fahren"
    ],
-   "definition": "Spostarsi con la metro.",
+   "definition": "Spostarsi con il treno sotterraneo della città.",
    "example": "Vado in metropolitana in centro."
   },
   {
@@ -59,7 +59,7 @@
    "translations": [
     "mit der Straßenbahn fahren"
    ],
-   "definition": "Spostarsi con il tram.",
+   "definition": "Spostarsi con il mezzo elettrico che corre sulle rotaie in città.",
    "example": "Vado in tram a scuola."
   },
   {
@@ -68,7 +68,7 @@
    "translations": [
     "mit dem Fahrrad fahren"
    ],
-   "definition": "Spostarsi con la bicicletta.",
+   "definition": "Spostarsi pedalando.",
    "example": "Vado in bici al parco."
   },
   {
@@ -86,7 +86,7 @@
    "translations": [
     "den Bus nehmen"
    ],
-   "definition": "Salire su un autobus.",
+   "definition": "Usare il mezzo pubblico grande che porta molte persone per le strade.",
    "example": "Prendo l’autobus alle sette."
   },
   {
@@ -95,7 +95,7 @@
    "translations": [
     "den Zug nehmen"
    ],
-   "definition": "Salire sul treno.",
+   "definition": "Salire su un mezzo che viaggia sui binari.",
    "example": "Prendo il treno per Roma."
   },
   {
@@ -116,7 +116,7 @@
    "translations": [
     "die Straßenbahn nehmen"
    ],
-   "definition": "Salire sul tram.",
+   "definition": "Salire sul mezzo elettrico che corre sulle rotaie in città.",
    "example": "Prendo il tram numero 5."
   },
   {
@@ -125,7 +125,7 @@
    "translations": [
     "das Flugzeug nehmen"
    ],
-   "definition": "Salire su un aereo.",
+   "definition": "Salire su un mezzo che vola.",
    "example": "Prendo l’aereo domani."
   },
   {
@@ -134,7 +134,7 @@
    "translations": [
     "das Taxi nehmen"
    ],
-   "definition": "Salire su un taxi.",
+   "definition": "Salire su un’auto pubblica con autista.",
    "example": "Prendiamo il taxi per l’aeroporto."
   },
   {
@@ -188,7 +188,7 @@
    "translations": [
     "pünktlich / zu spät kommen"
    ],
-   "definition": "Arrivare all’ora giusta o dopo.",
+   "definition": "Giungere all’ora giusta o dopo.",
    "example": "Il treno arriva puntuale."
   },
   {
@@ -197,7 +197,7 @@
    "translations": [
     "Die U-Bahn fährt alle 10 Minuten."
    ],
-   "definition": "Frase che indica la frequenza della metro.",
+   "definition": "Frase che indica ogni quanto passa il treno sotterraneo.",
    "example": "La metro parte ogni 10 minuti."
   },
   {
@@ -206,7 +206,7 @@
    "translations": [
     "Die U-Bahn ist außer Betrieb."
    ],
-   "definition": "Frase che dice che la metro non funziona.",
+   "definition": "Frase che dice che il treno sotterraneo non funziona.",
    "example": "Oggi la metro è fuori servizio."
   },
   {
@@ -577,7 +577,7 @@
    "translations": [
     "Magst du kosten?"
    ],
-   "definition": "Domanda per offrire un piccolo assaggio.",
+   "definition": "Domanda per offrire un po’ del proprio cibo.",
    "example": "Vuoi assaggiare il mio dolce?"
   },
   {

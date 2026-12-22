@@ -63,7 +63,7 @@
    "translations": [
     "Wie schreibt man …?"
    ],
-   "definition": "Domanda per sapere come si scrivono le lettere di una parola.",
+   "definition": "Domanda per conoscere la grafia di una parola.",
    "example": "Come si scrive “giraffa”?"
   },
   {
@@ -187,7 +187,8 @@
    "id": "u3-3a-014",
    "target": "l’interrogazione",
    "translations": [
-    "die Abfrage"
+    "die Abfrage",
+    "die mündliche Prüfung"
    ],
    "definition": "Verifica orale a scuola.",
    "example": "Leo è nervoso per l’interrogazione.",
@@ -453,7 +454,8 @@
    "id": "u3-3a-032",
    "target": "contento/-a",
    "translations": [
-    "zufrieden"
+    "zufrieden",
+    "froh"
    ],
    "definition": "Soddisfatto e felice.",
    "example": "Khalid non è contento del suo voto.",

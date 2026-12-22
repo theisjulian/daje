@@ -30,8 +30,8 @@
    "id": "u1-1a-001",
    "target": "violento/-a",
    "translations": [
-    "brutal",
-    "grausam"
+    "gewalttätig",
+    "brutal"
    ],
    "definition": "Che usa la forza e fa male agli altri.",
    "example": "Non mi piacciono i film violenti.",
@@ -127,8 +127,8 @@
    "id": "u1-1a-008",
    "target": "innanzitutto",
    "translations": [
-    "insbesondere",
-    "zuallererst"
+    "zuallererst",
+    "vor allem"
    ],
    "definition": "Prima di tutte le altre cose.",
    "example": "Innanzitutto grazie a tutti per essere venuti."
@@ -435,7 +435,7 @@
    "target": "stupirsi",
    "translations": [
     "sich wundern",
-    "erstaunen"
+    "staunen"
    ],
    "definition": "Essere sorpresi.",
    "example": "Mi stupisco che tu non conosca questa canzone.",
@@ -488,7 +488,7 @@
    "translations": [
     "der Tierschutz"
    ],
-   "definition": "L’impegno per difendere gli animali.",
+   "definition": "L’impegno per difendere cani, gatti e altre creature dai maltrattamenti.",
    "example": "Lavoro come volontaria per la protezione animali.",
    "grammar": {
     "partOfSpeech": "noun",

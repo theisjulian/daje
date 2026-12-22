@@ -265,7 +265,7 @@
    "translations": [
     "leicht"
    ],
-   "definition": "Che pesa poco; musica leggera: musica pop, facile da ascoltare.",
+   "definition": "Che pesa poco; si dice anche di una musica facile da ascoltare, come il pop.",
    "example": "La musica pop è musica leggera.",
    "related": "F léger, légère"
   },
@@ -301,7 +301,8 @@
    "id": "u4-approccio-021",
    "target": "pattinare",
    "translations": [
-    "eislaufen"
+    "eislaufen",
+    "Schlittschuh laufen"
    ],
    "definition": "Scivolare sul ghiaccio con scarpe speciali.",
    "example": "D’inverno vado a pattinare.",
@@ -372,6 +373,7 @@
    "id": "u4-approccio-027",
    "target": "soprattutto",
    "translations": [
+    "vor allem",
     "hauptsächlich"
    ],
    "definition": "In modo particolare.",
@@ -420,6 +422,7 @@
    "id": "u4-approccio-030",
    "target": "il gruppo rock",
    "translations": [
+    "die Rockband",
     "die Rock-Gruppe"
    ],
    "definition": "Insieme di musicisti che suonano musica rock.",

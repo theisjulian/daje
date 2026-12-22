@@ -96,7 +96,7 @@
    "translations": [
     "kaputtgehen"
    ],
-   "definition": "Diventare inutilizzabile per una rottura.",
+   "definition": "Diventare inutilizzabile, andare in pezzi.",
    "example": "Il telefono si è rotto.",
    "usage": "p.p. rotto"
   },
@@ -173,7 +173,8 @@
    "id": "u4-4a-012",
    "target": "il lavoretto",
    "translations": [
-    "der Job"
+    "der Job",
+    "der Nebenjob"
    ],
    "definition": "Piccolo lavoro occasionale.",
    "example": "Faccio un lavoretto d’estate.",

@@ -48,10 +48,10 @@
    "id": "u6-6b-002",
    "target": "il teatro lirico",
    "translations": [
-    "das lyrische Theater",
+    "das Opernhaus",
     "die Oper"
    ],
-   "definition": "Teatro dove si fanno le opere.",
+   "definition": "Edificio dove si rappresentano le opere.",
    "example": "Il teatro lirico di Milano è la Scala.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -69,7 +69,7 @@
    "translations": [
     "der/die Opernsänger/in"
    ],
-   "definition": "Cantante d’opera.",
+   "definition": "Persona che si esibisce con la voce nei teatri d’opera.",
    "example": "La cantante lirica ha una voce potente."
   },
   {
@@ -448,7 +448,8 @@
    "id": "u6-6b-032",
    "target": "lo studio",
    "translations": [
-    "hier: Ingenieurbüro"
+    "das Büro (z. B. eines Ingenieurs)",
+    "die Kanzlei"
    ],
    "definition": "Ufficio di un professionista.",
    "example": "Lo studio dell’ingegnere è in centro.",
@@ -509,7 +510,7 @@
    "translations": [
     "der Weltruhm"
    ],
-   "definition": "Notorietà in tutto il mondo.",
+   "definition": "Notorietà in ogni continente.",
    "example": "Ha fama mondiale.",
    "grammar": {
     "partOfSpeech": "noun",

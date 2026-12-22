@@ -395,12 +395,12 @@ const LISTENING_REVIEW_SEEDS = [
           },
           {
             id: 'c',
-            text: 'Esce con le amiche e, se ha tempo, fa sport.'
+            text: 'Esce con le amiche e fa anche un po’ di sport.'
           }
         ],
         correctOptionId: 'c',
         explanation:
-          'Genannt werden Freundinnen und Sport, wenn Zeit ist.'
+          'Genannt werden Treffen mit Freundinnen und etwas Sport.'
       },
       {
         id: 'q2',
@@ -974,7 +974,7 @@ const LISTENING_REVIEW_SEEDS = [
         prompt: 'La risposta indica di andare prima dritto e poi a sinistra.',
         answer: true,
         explanation:
-          'Die Anweisung lautet: „vai dritto e poi gira a sinistra“.'
+          'Die Wegbeschreibung nennt zuerst „dritto“, danach „a sinistra“.'
       }
     ]
   },
@@ -1297,7 +1297,7 @@ const LISTENING_REVIEW_SEEDS = [
         prompt: 'The speaker says enjoyment alone is enough to achieve fluency.',
         answer: false,
         explanation:
-          'Besides enjoyment: effective methods, a system and patience.',
+          'Joy alone is not enough: she names further principles you need for fluency.',
         id: 'q9'
       },
       {

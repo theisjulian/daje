@@ -269,7 +269,7 @@
    "target": "pronto/-a",
    "translations": [
     "fertig",
-    "vorbereitet"
+    "bereit"
    ],
    "definition": "Preparato, già a posto.",
    "example": "Partiamo! Siete pronti?"
@@ -295,7 +295,7 @@
    "translations": [
     "können"
    ],
-   "definition": "Avere la possibilità di fare qualcosa.",
+   "definition": "Essere in grado o avere il permesso di fare qualcosa.",
    "example": "Devo fare i compiti. Non posso venire.",
    "related": "F pouvoir; L posse",
    "acceptedAnswers": [
@@ -316,7 +316,8 @@
    "id": "u4-4a-022",
    "target": "comunque",
    "translations": [
-    "jedenfalls"
+    "jedenfalls",
+    "trotzdem"
    ],
    "definition": "In ogni caso.",
    "example": "Comunque è stata una bella partita.",
@@ -490,7 +491,7 @@
     "töten"
    ],
    "definition": "Togliere la vita a una persona o a un animale.",
-   "example": "Il gatto non può uccidere il leone.",
+   "example": "Il leone uccide una zebra.",
    "related": "L occidere"
   },
   {
@@ -595,7 +596,8 @@
    "id": "u4-4a-044",
    "target": "certo",
    "translations": [
-    "sicher"
+    "sicher",
+    "natürlich"
    ],
    "definition": "Sicuro, senza dubbio.",
    "example": "Vuoi venire anche tu? – Sì, certo!",

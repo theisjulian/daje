@@ -68,7 +68,7 @@
    "translations": [
     "die Sportsendung"
    ],
-   "definition": "Programma televisivo sullo sport.",
+   "definition": "Programma televisivo su partite e gare.",
    "example": "Guardo una trasmissione sportiva ogni lunedì.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -234,7 +234,7 @@
    "translations": [
     "der Film dauert (90 Minuten)"
    ],
-   "definition": "Dice quanto tempo occupa un film.",
+   "definition": "Dice quanto tempo occupa una pellicola al cinema.",
    "example": "Il film dura novanta minuti.",
    "acceptedAnswers": [
     "il film dura 90 minuti"

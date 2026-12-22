@@ -206,7 +206,7 @@
     "zeichnen",
     "entwerfen"
    ],
-   "definition": "Fare un disegno.",
+   "definition": "Tracciare un’immagine con la matita.",
    "example": "Disegno un cavallo.",
    "family": "il disegno",
    "related": "E to design; F dessiner"
@@ -233,9 +233,10 @@
    "id": "u6-6a-016",
    "target": "il bancario, la bancaria, i bancari, le bancarie",
    "translations": [
+    "der/die Bankangestellte",
     "der/die Banker/in"
    ],
-   "definition": "Persona che lavora in banca.",
+   "definition": "Persona che lavora in un istituto di credito.",
    "example": "Mio padre è bancario.",
    "usage": "pl. i bancari, le bancarie",
    "grammar": {
@@ -261,8 +262,9 @@
    "id": "u6-6a-018",
    "target": "economico/-a, economici, economiche",
    "translations": [
-    "Finanz-",
-    "finanziell"
+    "wirtschaftlich",
+    "finanziell",
+    "günstig (preiswert)"
    ],
    "definition": "Che riguarda i soldi; anche a poco prezzo.",
    "example": "È una crisi economica.",
@@ -527,8 +529,7 @@
    "id": "u6-6a-037",
    "target": "il traffico, i traffici",
    "translations": [
-    "der Verkehr",
-    "der Stau"
+    "der Verkehr"
    ],
    "definition": "Insieme dei veicoli che circolano.",
    "example": "C’è molto traffico.",
@@ -567,7 +568,8 @@
    "id": "u6-6a-039",
    "target": "dato che",
    "translations": [
-    "angesichts/aufgrund der Tatsache, dass"
+    "da",
+    "angesichts der Tatsache, dass"
    ],
    "definition": "Poiché.",
    "example": "Dato che piove, resto a casa."

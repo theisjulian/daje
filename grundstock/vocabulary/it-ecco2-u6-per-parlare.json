@@ -41,7 +41,7 @@
    "translations": [
     "der/die Rocksänger/in"
    ],
-   "definition": "Cantante di musica rock.",
+   "definition": "Persona che si esibisce con la voce, accompagnata da chitarre elettriche e batteria.",
    "example": "Il cantante rock urla sul palco."
   },
   {
@@ -50,7 +50,7 @@
    "translations": [
     "der/die Hip-Hop-Sänger/in"
    ],
-   "definition": "Cantante di musica hip hop.",
+   "definition": "Persona che si esibisce rappando su basi ritmiche.",
    "example": "Il cantante hip hop fa rap."
   },
   {
@@ -59,16 +59,16 @@
    "translations": [
     "der/die Pop-Sänger/in"
    ],
-   "definition": "Cantante di musica leggera.",
+   "definition": "Persona che si esibisce con la voce nella musica leggera da classifica.",
    "example": "La cantante pop è famosa."
   },
   {
    "id": "u6-per-parlare-005",
    "target": "il/la cantante lirico/-a",
    "translations": [
-    "Opernsänger"
+    "der/die Opernsänger/in"
    ],
-   "definition": "Cantante d’opera.",
+   "definition": "Persona che si esibisce con la voce nei teatri d’opera.",
    "example": "La cantante lirica ha una voce potente."
   },
   {
@@ -95,7 +95,7 @@
    "translations": [
     "der Fußballer"
    ],
-   "definition": "Giocatore di calcio.",
+   "definition": "Chi gioca a pallone in una squadra.",
    "example": "Il calciatore segna un gol.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -241,7 +241,7 @@
    "translations": [
     "zeichnen"
    ],
-   "definition": "Fare un disegno.",
+   "definition": "Tracciare un’immagine con la matita.",
    "example": "Disegno un cavallo.",
    "family": "il disegno",
    "related": "E to design; F dessiner"
@@ -376,7 +376,8 @@
    "id": "u6-per-parlare-032",
    "target": "il diagramma (a torta)",
    "translations": [
-    "das Kreis-(Diagramm)"
+    "das (Kreis-)Diagramm",
+    "das Tortendiagramm"
    ],
    "definition": "Grafico circolare diviso in spicchi.",
    "example": "Il diagramma a torta è chiaro.",
@@ -407,7 +408,7 @@
    "id": "u6-per-parlare-034",
    "target": "Circa due terzi credono che …",
    "translations": [
-    "Fast zwei Drittel glauben, dass …"
+    "Etwa zwei Drittel glauben, dass …"
    ],
    "definition": "Frase con una percentuale approssimata.",
    "example": "Circa due terzi credono che sia giusto."

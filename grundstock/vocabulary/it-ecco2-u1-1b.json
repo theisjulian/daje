@@ -237,7 +237,8 @@
    "id": "u1-1b-018",
    "target": "togliersi qs (tolgo), tolto",
    "translations": [
-    "sich etw. entfernen"
+    "sich etw. ausziehen",
+    "etw. ablegen"
    ],
    "definition": "Levarsi un indumento.",
    "example": "Mi tolgo la giacca.",
@@ -293,7 +294,7 @@
    "translations": [
     "jdn abholen"
    ],
-   "definition": "Venire a prendere una persona in un luogo.",
+   "definition": "Raggiungere qualcuno in un luogo per portarlo con sé.",
    "example": "Papà arriva a prendermi alle sei.",
    "acceptedAnswers": [
     "arrivare a prendere"

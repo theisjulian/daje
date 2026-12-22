@@ -152,7 +152,7 @@
    "translations": [
     "die Landstraße"
    ],
-   "definition": "Strada piccola che attraversa i campi.",
+   "definition": "Via piccola e tranquilla fuori dai centri abitati, tra prati e coltivazioni.",
    "example": "La strada di campagna è tranquilla.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -280,7 +280,7 @@
    "translations": [
     "(6500) Meter hoch sein"
    ],
-   "definition": "Essere alto un certo numero di metri.",
+   "definition": "Indicare quanto è elevata una montagna.",
    "example": "Questa montagna ha un’altezza di 3000 metri.",
    "acceptedAnswers": [
     "avere un’altezza di 6500 metri"
@@ -392,7 +392,7 @@
     "in der Nähe vom (Meer)",
     "nicht weit vom (Meer)"
    ],
-   "definition": "A poca distanza dal mare.",
+   "definition": "A poca distanza dalla costa.",
    "example": "Casa mia non è lontana dal mare.",
    "acceptedAnswers": [
     "non lontano dal mare"
@@ -415,7 +415,7 @@
    "translations": [
     "die Amtssprache"
    ],
-   "definition": "La lingua riconosciuta dallo Stato.",
+   "definition": "L’idioma riconosciuto dallo Stato.",
    "example": "La lingua ufficiale dell’Italia è l’italiano.",
    "grammar": {
     "partOfSpeech": "noun",

@@ -96,7 +96,8 @@
    "id": "u5-5a-006",
    "target": "fare parte di qs",
    "translations": [
-    "teilnehmen an etw."
+    "zu etw. gehören",
+    "Teil von etw. sein"
    ],
    "definition": "Essere membro di un gruppo.",
    "example": "Faccio parte della squadra di calcio.",
@@ -134,7 +135,7 @@
     "der Hof",
     "der Fürstenhof"
    ],
-   "definition": "Ambiente di un re.",
+   "definition": "Luogo dove vive un re o un principe con i suoi nobili.",
    "example": "Vive alla corte del re.",
    "related": "E court",
    "grammar": {
@@ -305,7 +306,7 @@
     "zukünftig"
    ],
    "definition": "Che verrà.",
-   "example": "Nei giorni futuri.",
+   "example": "Parliamo dei nostri progetti futuri.",
    "related": "E future"
   },
   {
@@ -475,8 +476,7 @@
    "id": "u5-5a-030",
    "target": "la scoperta",
    "translations": [
-    "die Entdeckung",
-    "die Erfindung"
+    "die Entdeckung"
    ],
    "definition": "Cosa nuova che si trova.",
    "example": "È una grande scoperta scientifica.",

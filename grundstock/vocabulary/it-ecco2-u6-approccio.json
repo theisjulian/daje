@@ -102,8 +102,7 @@
    "id": "u6-approccio-005",
    "target": "la borsa",
    "translations": [
-    "die Börse",
-    "Aktien"
+    "die Börse"
    ],
    "definition": "Mercato dove si vendono azioni.",
    "example": "La borsa di Milano è importante.",
@@ -433,6 +432,8 @@
    "id": "u6-approccio-026",
    "target": "includere, incluso",
    "translations": [
+    "einschließen",
+    "enthalten",
     "einbeziehen"
    ],
    "definition": "Comprendere, contenere.",
@@ -478,7 +479,7 @@
    "translations": [
     "die Fischerei"
    ],
-   "definition": "Mestiere di chi prende i pesci.",
+   "definition": "Mestiere di chi cattura animali in mare con reti e ami.",
    "example": "La pesca è un’attività del Sud.",
    "grammar": {
     "partOfSpeech": "noun",

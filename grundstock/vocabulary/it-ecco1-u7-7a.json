@@ -190,7 +190,8 @@
    "id": "u7-7a-014",
    "target": "prima di + inf.",
    "translations": [
-    "vor etw."
+    "bevor",
+    "vor (+ Inf.)"
    ],
    "definition": "Espressione: un’azione avviene in anticipo rispetto a un’altra.",
    "example": "Prima di andare a letto Filippo si fa la doccia."
@@ -312,6 +313,7 @@
    "id": "u7-7a-024",
    "target": "trovarsi bene",
    "translations": [
+    "sich wohlfühlen",
     "sich gut fühlen"
    ],
    "definition": "Sentirsi a proprio agio.",
@@ -360,7 +362,7 @@
    "translations": [
     "Alles in Ordnung!/?"
    ],
-   "definition": "Frase per dire o chiedere che va tutto bene.",
+   "definition": "Frase per dire o chiedere che non ci sono problemi.",
    "example": "Tutto a posto? – Sì, grazie!",
    "synonyms": "va bene"
   },
@@ -448,7 +450,7 @@
    "translations": [
     "Viel Spaß beim Lernen!"
    ],
-   "definition": "Augurio a chi deve studiare.",
+   "definition": "Augurio a chi deve prepararsi per la scuola o per un esame.",
    "example": "Buono studio, ci vediamo domani!"
   },
   {
@@ -457,7 +459,7 @@
    "translations": [
     "das Tretboot"
    ],
-   "definition": "Piccola barca a pedali che si noleggia in spiaggia.",
+   "definition": "Piccola barca che si muove con la forza delle gambe; si noleggia in spiaggia.",
    "example": "In spiaggia abbiamo preso un pedalò.",
    "usage": "pl. i pedalò",
    "grammar": {
@@ -484,7 +486,7 @@
    "id": "u7-7a-036",
    "target": "fare male",
    "translations": [
-    "weh tun"
+    "wehtun"
    ],
    "definition": "Provocare dolore.",
    "example": "Sono caduta. Mi fa male il piede.",
@@ -512,8 +514,8 @@
    "id": "u7-7a-038",
    "target": "fare schifo",
    "translations": [
-    "abscheulich",
-    "eklig sein"
+    "eklig sein",
+    "abscheulich sein"
    ],
    "definition": "Essere disgustoso.",
    "example": "Il caffè non è abbastanza caldo. Così fa schifo!",
@@ -637,7 +639,7 @@
    "translations": [
     "die Kopfschmerzen"
    ],
-   "definition": "Dolore alla testa.",
+   "definition": "Dolore al capo.",
    "example": "Ho studiato troppo: ho mal di testa.",
    "related": "F le mal de tête",
    "grammar": {

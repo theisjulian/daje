@@ -81,8 +81,8 @@
    "id": "u3-3b-005",
    "target": "pesante",
    "translations": [
-    "gewichtig",
-    "schwer"
+    "schwer",
+    "anstrengend"
    ],
    "definition": "Che ha molto peso.",
    "example": "La borsa è pesante.",
@@ -224,13 +224,14 @@
     "ihr (nach Präp.)"
    ],
    "definition": "Pronomi che sostituiscono una persona dopo una preposizione.",
-   "example": "Da lei facciamo sempre attenzione."
+   "example": "Vado al cinema con lei."
   },
   {
    "id": "u3-3b-017",
    "target": "proprio",
    "translations": [
-    "genau"
+    "genau",
+    "wirklich"
    ],
    "definition": "Parola per rafforzare: davvero.",
    "example": "Il rock è proprio la mia musica.",
@@ -472,7 +473,8 @@
    "id": "u3-3b-038",
    "target": "lo studente",
    "translations": [
-    "der Schüler"
+    "der Schüler",
+    "der Student"
    ],
    "definition": "Persona che frequenta la scuola o l’università.",
    "example": "Il prof dà voti agli studenti.",

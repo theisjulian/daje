@@ -78,7 +78,7 @@
    "translations": [
     "sich duzen/siezen"
    ],
-   "definition": "Usare il tu o il Lei parlando.",
+   "definition": "Scegliere la forma confidenziale o quella di cortesia.",
    "example": "Ci diamo del tu.",
    "usage": "ci diamo del tu"
   },
@@ -226,7 +226,8 @@
    "id": "u4-4b-016",
    "target": "complimenti per qs",
    "translations": [
-    "Kompliment (für etw.)"
+    "Kompliment (für etw.)",
+    "Glückwunsch (zu etw.)"
    ],
    "definition": "Parole di lode.",
    "example": "Complimenti per il voto!",
@@ -494,7 +495,7 @@
    "translations": [
     "Osteuropa"
    ],
-   "definition": "Parte orientale dell’Europa.",
+   "definition": "Parte orientale del continente, con paesi come Polonia e Romania.",
    "example": "Viaggio nell’Europa dell’Est."
   },
   {

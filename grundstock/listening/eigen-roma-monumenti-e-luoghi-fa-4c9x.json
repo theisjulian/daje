@@ -51,34 +51,38 @@
     {
       "id": "q1",
       "type": "single_choice",
-      "prompt": "Primo ascolto: Qual è l'argomento principale del video?",
-      "explanation": "Il video presenta le strade, i monumenti e le piazze principali della città di Roma.",
+      "prompt": "Primo ascolto: Con quale luogo comincia il percorso del video?",
+      "explanation": "Dopo la frase su Roma capitale, il video presenta subito via del Corso, una delle strade più importanti.",
       "options": [
         {
           "id": "a",
-          "text": "La vita quotidiana a Milano"
+          "text": "Via del Corso"
         },
         {
           "id": "b",
-          "text": "I monumenti e i luoghi importanti di Roma"
+          "text": "Il Colosseo"
         },
         {
           "id": "c",
-          "text": "La cucina tipica italiana"
+          "text": "Piazza Navona"
         },
         {
           "id": "d",
-          "text": "Le spiagge più belle d'Italia"
+          "text": "Castel Sant'Angelo"
         }
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "a",
+      "evidenceAt": 0,
+      "evidence": "Roma è la capitale d'Italia una delle strade più importanti è via del Corso"
     },
     {
       "id": "q2",
       "type": "true_false",
-      "prompt": "Primo ascolto: Il video parla della capitale d'Italia.",
-      "explanation": "Roma è la capitale d'Italia, come viene detto all'inizio del video.",
-      "answer": true
+      "prompt": "Primo ascolto: Via del Corso arriva fino al Colosseo.",
+      "explanation": "Via del Corso va da Porta del Popolo all'Altare della Patria, chiamato anche Vittoriano.",
+      "answer": false,
+      "evidenceAt": 40,
+      "evidence": "dalla porta del Popolo arriva all'altare della Patria chiamato anche Il Vittoriano"
     },
     {
       "id": "q3",
@@ -110,26 +114,26 @@
     {
       "id": "q4",
       "type": "single_choice",
-      "prompt": "Primo ascolto: Qual è il monumento simbolo dell'Italia menzionato nel video?",
-      "explanation": "Il Colosseo viene descritto come il monumento più famoso e simbolo del paese.",
-      "evidenceAt": 105,
-      "evidence": "il monumento più famoso e simbolo dell'Italia il Colosseo",
+      "prompt": "Primo ascolto: Per ricordare chi è stato costruito il Vittoriano?",
+      "explanation": "Il Vittoriano è un grande monumento costruito per ricordare Vittorio Emanuele II, il primo re d'Italia.",
+      "evidenceAt": 50,
+      "evidence": "è un grande monumento costruito per ricordare Vittorio Emanuele II, il primo re d'Italia",
       "options": [
         {
           "id": "a",
-          "text": "Il Colosseo"
+          "text": "Vittorio Emanuele II, il primo re d'Italia"
         },
         {
           "id": "b",
-          "text": "Castel Sant'Angelo"
+          "text": "Giulio Cesare"
         },
         {
           "id": "c",
-          "text": "L'altare della Patria"
+          "text": "Giuseppe Garibaldi"
         },
         {
           "id": "d",
-          "text": "La Basilica di San Pietro"
+          "text": "Papa Giovanni Paolo II"
         }
       ],
       "correctOptionId": "a"
@@ -247,7 +251,7 @@
       "id": "q9",
       "type": "true_false",
       "prompt": "Secondo ascolto: Da Castel Sant'Angelo è possibile ammirare la città dall'alto.",
-      "explanation": "Il video spiega che da Castel Sant'Angelo si può guardare tutta la città dall'alto, inclusa la Basilica di San Pietro.",
+      "explanation": "Il video spiega che da Castel Sant'Angelo si può guardare tutta la città dall'alto.",
       "evidenceAt": 210,
       "evidence": "guardare tutta la città dall'alto in particolare la stupenda Basilica di San Pietro",
       "answer": true
@@ -255,47 +259,51 @@
     {
       "id": "q10",
       "type": "short_answer",
-      "prompt": "Secondo ascolto: Cosa bisogna lanciare nella fontana di Trevi per tornare a Roma?",
-      "explanation": "La tradizione menzionata nel video prevede il lancio di una moneta nella fontana di Trevi per poter tornare a Roma.",
-      "evidenceAt": 219,
-      "evidence": "ricordate di lanciare una moneta nella fontana di Trevi",
+      "prompt": "Secondo ascolto: Quale basilica si vede in particolare dall'alto di Castel Sant'Angelo?",
+      "explanation": "Da Castel Sant'Angelo si vede tutta la città, «in particolare la stupenda Basilica di San Pietro della Città del Vaticano».",
+      "evidenceAt": 210,
+      "evidence": "guardare tutta la città dall'alto in particolare la stupenda Basilica di San Pietro della Città del Vaticano",
       "acceptedAnswers": [
-        "una moneta",
-        "moneta"
+        "la Basilica di San Pietro",
+        "Basilica di San Pietro",
+        "San Pietro",
+        "la basilica di San Pietro",
+        "San Pietro in Vaticano",
+        "la Basilica di San Pietro in Vaticano"
       ],
-      "modelAnswer": "Una moneta"
+      "modelAnswer": "la Basilica di San Pietro"
     },
     {
       "id": "q11",
       "type": "word_select",
-      "prompt": "Lessico e lingua: Quali tra queste parole compaiono nel testo del video? (Scegli più risposte)",
-      "explanation": "Nel testo vengono citati esplicitamente monumenti, musei e piazze (ma non spiaggia, montagna o aeroporto).",
+      "prompt": "Lessico e lingua: Quali di queste parole compaiono nel testo del video, anche al plurale? (Scegli più risposte)",
+      "explanation": "Nel testo: «musei teatri e piazze» e «luci e colori». Stadio, ponte e stazione non vengono nominati.",
       "evidenceAt": 121,
-      "evidence": "Roma è una città ricca di monumenti musei teatri e piazze",
+      "evidence": "Roma è una città ricca di monumenti musei teatri e piazze [...] il mercatino di Natale che la riempie di luci e colori",
       "options": [
         {
           "id": "a",
-          "text": "monumento"
+          "text": "teatro"
         },
         {
           "id": "b",
-          "text": "spiaggia"
+          "text": "stadio"
         },
         {
           "id": "c",
-          "text": "piazza"
+          "text": "colore"
         },
         {
           "id": "d",
-          "text": "montagna"
+          "text": "ponte"
         },
         {
           "id": "e",
-          "text": "museo"
+          "text": "luce"
         },
         {
           "id": "f",
-          "text": "aeroporto"
+          "text": "stazione"
         }
       ],
       "correctOptionIds": [
