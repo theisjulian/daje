@@ -1,10 +1,14 @@
 import UIKit
+import WebKit
 import Capacitor
 
 /// Startet daje mit dem eigenen Plugin DajeDruck (die Bridge wird hier wie bei Capacitor üblich erzeugt).
 class DajeBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(DajeDruckPlugin())
+        // Wischen vom linken Rand = Zurück (wie in Safari). Die Web-App führt jede Ansicht als Verlaufseintrag
+        // (portal/dist/verlauf.js, pushState/popstate); ohne diese Zeile gäbe es die Geste in der App nicht.
+        bridge?.webView?.allowsBackForwardNavigationGestures = true
     }
 }
 

@@ -1107,9 +1107,18 @@ function readingHTML(x) {
     .join('');
   return `<section class="reading-card" lang="${x.language}"><span class="eyebrow">Testo</span>${r.title ? `<h3>${rich(r.title)}</h3>` : ''}<div class="reading-body">${paras}</div></section>`;
 }
+/* Merkkasten einer Übung; hat die Übung keinen eigenen, gilt der Merkkasten ihres Themas (wie auf der Themenseite). */
+function grammarRuleOf(x) {
+  const g = x.grammar;
+  if (g.rule) return { rule: g.rule, help: g.ruleHelp };
+  if (typeof grTopics !== 'function') return null;
+  const t = grTopics().find(t => t.id === g.topic);
+  return t && t.rule ? { rule: t.rule, help: t.ruleHelp } : null;
+}
 function grammarSideHTML(x) {
   const g = x.grammar;
-  return readingHTML(x) + (g.rule ? `<details class="rule-card rule-fold"${window.innerWidth >= 760 ? ' open' : ''}><summary><span class="eyebrow">Merkkasten</span><b>${esc(g.topicTitle)}</b></summary>${ruleBodyHTML(g.rule, g.ruleHelp, x.language)}</details>` : '');
+  const r = grammarRuleOf(x);
+  return readingHTML(x) + (r ? `<details class="rule-card rule-fold"${window.innerWidth >= 760 ? ' open' : ''}><summary><span class="eyebrow">Merkkasten</span><b>${esc(g.topicTitle)}</b></summary>${ruleBodyHTML(r.rule, r.help, x.language)}</details>` : '');
 }
 function renderListening(preview = false) {
   const x = currentLesson();
@@ -1142,7 +1151,7 @@ function renderListening(preview = false) {
       ${favoriteButton('listening', x.id)}
     </header>
     ${seriesSwitcher(x)}
-    <div class="listening-layout">
+    <div class="listening-layout${gram && !x.reading && !grammarRuleOf(x) && !warmupHTML(x) ? ' is-solo' : ''}">
       <div class="l-side">
         ${gram ? grammarSideHTML(x) : `<section class="media-box">${playerHTML(x)}</section>${readingHTML(x)}`}
         ${warmupHTML(x)}
