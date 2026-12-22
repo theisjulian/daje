@@ -351,6 +351,9 @@ function lernSwitch(langs, mode = 'home') {
   return `<div class="lern-switch" role="group" aria-label="Lernsprache"><span class="lern-label">Ich lerne</span>${list.map(l => btn(l, LERN_NAMES[l])).join('')}${mode === 'filter' ? btn('all', 'Alle Sprachen') : ''}</div>`;
 }
 function chipRow(label, key, options) {
+  // Filter ohne passende Inhalte nicht ausgegraut zeigen, sondern weglassen (keine Knöpfe ohne Funktion);
+  // ein gerade aktiver Filter bleibt sichtbar, damit man ihn wieder lösen kann.
+  options = options.filter(([value, , disabled]) => !disabled || (portalFilters[key] || 'all') === value);
   return `<div class="filter-group"><span class="filter-label" id="fl-${key}">${label}</span><div class="chip-row" role="group" aria-labelledby="fl-${key}">${options
     .map(
       ([value, text, disabled]) =>
