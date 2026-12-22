@@ -535,7 +535,8 @@ async function step(name, fn) {
     await pp.evaluate(() => document.querySelector('.ws-quick').setAttribute('open', ''));
     await pp.fill('#wsq-query', 'articolo, passato prossimo');
     await pp.click('[data-wsq-go]');
-    const picked = await pp.evaluate(() => wsQuick.picks.map(id => findTask(id).grammar.topicTitle.toLowerCase()));
+    // Suche trifft Titel, Beschreibung und Thema (wie die App selbst)
+    const picked = await pp.evaluate(() => wsQuick.picks.map(id => wsqHay(findTask(id))));
     assert.ok(picked.some(t => t.includes('articolo')) && picked.some(t => t.includes('passato prossimo')), picked.join(' | '));
     // Wiederholung bis zu einem Thema: nur Themen bis dorthin, gemischt
     await pp.click('[data-wsq="mode"][data-v="bis"]');
