@@ -257,18 +257,21 @@ function wsComposer() {
     if (!grip) return;
     const li = grip.closest('.ws-item');
     e.preventDefault();
-    const r = li.getBoundingClientRect();
+    // zoom-fest (Textgröße/Beamer, siehe dajeZoom in uebung-ui.js)
+    const Z = window.dajeZoom;
+    const r = Z ? Z.rect(li) : li.getBoundingClientRect();
+    const z = Z ? Z.of(li) : 1;
     const ghost = li.cloneNode(true);
     ghost.classList.add('ws-ghost');
-    Object.assign(ghost.style, { width: r.width + 'px', left: r.left + 'px', top: r.top + 'px' });
+    Object.assign(ghost.style, { zoom: z === 1 ? '' : String(z), width: r.width / z + 'px', left: r.left / z + 'px', top: r.top / z + 'px' });
     document.body.append(ghost);
     li.classList.add('ws-dragging');
-    drag = { li, ghost, dy: e.clientY - r.top, id: li.dataset.id };
+    drag = { li, ghost, z, dy: e.clientY - r.top, id: li.dataset.id };
     grip.setPointerCapture?.(e.pointerId);
   });
   document.addEventListener('pointermove', e => {
     if (!drag) return;
-    drag.ghost.style.top = e.clientY - drag.dy + 'px';
+    drag.ghost.style.top = (e.clientY - drag.dy) / drag.z + 'px';
     drag.ghost.hidden = true;
     const under = document.elementFromPoint(e.clientX, e.clientY);
     drag.ghost.hidden = false;
@@ -277,13 +280,13 @@ function wsComposer() {
     const target = under.closest('.ws-item');
     list.querySelector('.ws-empty')?.remove();
     if (target && target !== drag.li) {
-      const tr = target.getBoundingClientRect();
+      const tr = window.dajeZoom ? dajeZoom.rect(target) : target.getBoundingClientRect();
       list.insertBefore(drag.li, e.clientY < tr.top + tr.height / 2 ? target : target.nextSibling);
     } else if (!target) list.append(drag.li);
     // Am Rand der Liste mitscrollen
     const box = document.querySelector('.ws-sheets');
     if (box) {
-      const b = box.getBoundingClientRect();
+      const b = window.dajeZoom ? dajeZoom.rect(box) : box.getBoundingClientRect();
       if (e.clientY < b.top + 40) box.scrollTop -= 12;
       else if (e.clientY > b.bottom - 40) box.scrollTop += 12;
     }

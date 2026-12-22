@@ -12358,3 +12358,91 @@ html.is-beamer .rule-card .rule-table { width: 100%; }
 
 /* ===== Prüfungstraining nur mit Inhalt (Lernende) ===== */
 html[data-pruefung='leer']:not([data-audience='teach']) [data-nav='pruefung'] { display: none !important; }
+
+/* ===== Design-Runde 4: Feinschliff der neuen Teile (Kopfzeile, Rückmeldungen, Suche, Beamer) ===== */
+/* 1. Kopfzeile (Computer, iPad quer): oben ohne Grund, beim Scrollen deckendes Glas mit Haarlinie statt
+      ausblendender Maske – vorher schimmerten Kacheln und Text halb lesbar durch die Leiste. */
+.topbar::before { transition: opacity 0.22s ease, box-shadow 0.22s ease; }
+body:not(.is-scrolled) .topbar::before { opacity: 0; }
+body.is-scrolled .topbar::before {
+  opacity: 1;
+  background: color-mix(in srgb, var(--canvas) 93%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-mask-image: none;
+  mask-image: none;
+  box-shadow: 0 0.5px 0 var(--hairline);
+}
+:root[data-skin='glas'] body:not(.is-scrolled) .topbar { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* App: Glasstreifen unter der Statusleiste ebenfalls erst, wenn Inhalt darunter läuft (oben kein sichtbares Band). */
+html.native-app body::after { transition: opacity 0.22s ease; }
+html.native-app body:not(.is-scrolled)::after { opacity: 0; }
+/* Beamer-Knopf in der Kopfzeile: Symbol mittig wie die anderen Knöpfe */
+#beamer-open { align-items: center; justify-content: center; }
+
+/* 2. Rückmeldung in Verben und Zahlen: Farben wie in den Übungen (richtig grün, falsch rot, Akzent orange),
+      dazu dasselbe Zeichen ✓/✕ und das Eingabefeld im selben Zustand. */
+.vb-fb.ok { color: var(--ex-ok, var(--green)); }
+.vb-fb.wrong { color: var(--ex-bad, var(--red)); }
+.vb-fb.accent { color: color-mix(in srgb, var(--orange) 80%, var(--label)); }
+.vb-fb :is(b) { color: var(--label); }
+.vb-r.wrong .vb-fb, .vb-table .vb-r.wrong td.vb-fb { color: var(--ex-bad, var(--red)); }
+.vb-r.ok .vb-fb { color: var(--ex-ok, var(--green)); }
+.vb-r.accent .vb-fb { color: color-mix(in srgb, var(--orange) 80%, var(--label)); }
+div.vb-fb:is(.ok, .wrong, .accent) { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0; margin-right: 6px; line-height: 1.35; }
+div.vb-fb:is(.ok, .wrong, .accent)::before {
+  content: '✓';
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--ex-ok, var(--green));
+}
+div.vb-fb.wrong::before { content: '✕'; font-size: 10px; background: var(--ex-bad, var(--red)); }
+div.vb-fb.accent::before { content: '!'; background: var(--orange); }
+:root[data-theme='dark'] div.vb-fb:is(.ok, .wrong, .accent)::before { color: #111; }
+.vb-quiz :is(form, .vb-actions):has(.vb-fb.wrong) .vb-in, .vb-quiz form:has(.vb-fb.wrong) .vb-in { border-color: var(--ex-bad, var(--red)); background: color-mix(in srgb, var(--red) 7%, transparent); }
+.vb-quiz form:has(.vb-fb.ok) .vb-in { border-color: var(--ex-ok, var(--green)); background: color-mix(in srgb, var(--green) 8%, transparent); }
+.vb-quiz form:has(.vb-fb.accent) .vb-in { border-color: var(--orange); }
+.vb-quiz .vb-actions:has(.vb-fb) { align-items: center; }
+
+/* 3. Suche: ruhige Zeilenlänge am Computer, Zustände wie bei den übrigen Karten */
+.su-page { max-width: 860px; }
+html.is-beamer .su-page { max-width: none; }
+.su-item, .su-field { transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease; }
+.su-item:active, .su-field:active { transform: scale(0.99); background: color-mix(in srgb, var(--fill) 60%, var(--glass-solid)); }
+.su-item:focus-visible, .su-field:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.su-go { line-height: 1; transition: transform 0.18s ease; }
+@media (hover: hover) { .su-item:hover .su-go { transform: translateX(2px); color: var(--label); } }
+
+/* 4. Beamer-Leiste: im Ruhezustand lesbar (vorher 55 % Deckkraft, Text wirkte verwaschen) */
+html.is-beamer .beamer-bar { opacity: 0.82; }
+.beamer-bar button { transition: background-color 0.18s ease, transform 0.12s ease; font-variant-numeric: tabular-nums; }
+.beamer-bar button:not(:disabled):hover { background: color-mix(in srgb, var(--label) 12%, transparent); }
+.beamer-bar button.is-end:hover { background: color-mix(in srgb, var(--label) 86%, var(--canvas)); }
+.beamer-bar button:not(:disabled):active { transform: scale(0.96); }
+.beamer-bar [data-beamer] { letter-spacing: -0.01em; }
+
+/* 5. Beamer-Ansicht und Textgröße: beide setzen zoom auf #main; vorher gewann die Textgröße (höhere Spezifität),
+      A−/A+ blieben dann ohne Wirkung. In der Beamer-Ansicht gilt nur die Beamer-Stufe. */
+html.is-beamer[data-textsize] #main { zoom: var(--beamer-zoom, 1.4); }
+
+/* 6. Zeilenumbruch: keine einzelnen Wörter/Zeichen in der letzten Zeile von Merkkasten-Titeln, Suchtreffern,
+      Kacheln und Rückmeldungen (Überschriften und Absätze regelt schon der Block „text-wrap“ weiter oben). */
+:is(.rule-card summary, .su-txt b, .vb-mode-btn b, .gr-trainer b, .back-link, .eyebrow, .lesson-head h1, .page-head h1) { text-wrap: balance; }
+:is(.su-txt small, .vb-fb, .page-head > p, .lesson-head p) { text-wrap: pretty; }
+:root[data-skin='glas'] body.is-scrolled .topbar::before { background: color-mix(in srgb, var(--canvas) 80%, transparent); }
+/* 7. Start ohne Springen: Rahmen erst zeigen, wenn shell.js ihn aufgebaut hat (spätestens nach 2,5 s, falls ein Skript fehlt). */
+html:not(.shell-ready) :is(.sidebar, .topbar, .foot) { visibility: hidden; animation: shell-late 0s 2.5s forwards; }
+@keyframes shell-late { to { visibility: visible; } }
+/* 8. Antippen: dieselbe kurze Rückmeldung auf allen Knöpfen (wie Kacheln und Tab-Leiste), ohne bei reduzierter Bewegung. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button, .chip, .pill, .ws-seg button, .top-btn, .speak-btn, .su-tips .chip):not(:disabled):active { transform: scale(0.97); }
+}
+.back-link { transition: opacity 0.15s ease; }
+.back-link:active { opacity: 0.55; }

@@ -432,3 +432,33 @@ document.addEventListener('keydown', e => {
   // Wechsel zur Ansicht für Lernende beendet die Beamer-Ansicht.
   new MutationObserver(() => root.dataset.audience !== 'teach' && leave()).observe(root, { attributes: true, attributeFilter: ['data-audience'] });
 })();
+
+/* ===== Design-Runde 4: Kopfzeile mit Material erst beim Scrollen (22.12.2026) =====
+   Oben liegt die Kopfzeile ohne Grund auf der Seite; sobald Inhalt darunter läuft, bekommt sie (wie eine
+   iOS-Navigationsleiste) einen deckenden Glasgrund und eine Haarlinie. Nur eine Klasse am body. */
+(() => {
+  let on = null,
+    ticking = false;
+  const step = () => {
+    ticking = false;
+    const v = scrollY > 4;
+    if (v !== on && document.body) document.body.classList.toggle('is-scrolled', (on = v));
+  };
+  addEventListener('scroll', () => {
+    if (!ticking) (ticking = true), requestAnimationFrame(step);
+  }, { passive: true });
+  addEventListener('DOMContentLoaded', step);
+})();
+
+/* Design-Runde 4: Die Seitenleiste, Kopf- und Fußzeile aus index.html werden in setupShell umgebaut. Bis dahin
+   unsichtbar (app.css, „shell-ready“), damit sie beim Start nicht sichtbar springen (Layout-Verschiebung). */
+{
+  const baseSetup = setupShell;
+  setupShell = function () {
+    try {
+      return baseSetup.apply(this, arguments);
+    } finally {
+      document.documentElement.classList.add('shell-ready');
+    }
+  };
+}

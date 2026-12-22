@@ -26,6 +26,13 @@
     'suche'
   ];
   let restoring = false;
+  // Scrollposition je Eintrag: Zurück führt an die vorige Stelle, neue Ansichten beginnen oben.
+  // Der Wert hinkt bewusst einen Bildaufbau nach (scroll-Ereignis), damit er beim Wechsel noch die alte Stelle ist.
+  let curY = 0;
+  try {
+    history.scrollRestoration = 'manual';
+  } catch {}
+  addEventListener('scroll', () => (curY = scrollY), { passive: true });
 
   const snapshot = () => ({
     v: view,
@@ -53,6 +60,7 @@
     if (restoring) return;
     const st = snapshot();
     if (same(history.state, st) && !history.state.d) return;
+    if (history.state && !history.state.d && history.state.y !== curY) history.replaceState({ ...history.state, y: curY }, '', location.href);
     // Ein offener Dialog-Eintrag wird ersetzt, damit Zurück nicht zweimal dieselbe Seite zeigt.
     if (history.state && history.state.d) history.replaceState(st, '', urlOf(st));
     else history.pushState(st, '', urlOf(st));
@@ -134,6 +142,9 @@
     } finally {
       restoring = false;
     }
+    const y = +st.y || 0;
+    curY = y;
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }));
   });
 
   // Einstieg: ?seite= und ?buch= öffnen die Ansicht direkt; der erste Eintrag ersetzt den aktuellen.

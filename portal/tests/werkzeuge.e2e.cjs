@@ -205,6 +205,85 @@ async function step(name, fn) {
   });
 
   // Lernende ohne Konto mit einem Link der Lehrkraft: Neuladen mitten in der Übung bleibt in der Übung
+  await step('Zurück führt an die vorige Scrollposition, neue Ansicht beginnt oben', async () => {
+    const z = await fresh({ viewport: { width: 1280, height: 700 } });
+    await z.page.evaluate(() => nav('grammatik'));
+    await z.page.waitForTimeout(100);
+    await z.page.evaluate(() => window.scrollTo(0, 900));
+    await z.page.waitForTimeout(120);
+    const y0 = await z.page.evaluate(() => scrollY);
+    assert.ok(y0 > 500, 'Grammatik zu kurz zum Scrollen: ' + y0);
+    await z.page.evaluate(() => nav('verben'));
+    await z.page.waitForTimeout(120);
+    assert.equal(await z.page.evaluate(() => scrollY), 0);
+    await z.page.goBack();
+    await z.page.waitForTimeout(250);
+    assert.equal(await z.page.evaluate(() => view), 'grammatik');
+    assert.ok(Math.abs((await z.page.evaluate(() => scrollY)) - y0) < 4, 'nicht an der vorigen Stelle');
+    await z.ctx.close();
+  });
+
+  /* Textgröße „groß“ und Beamer-Ansicht vergrößern #main mit CSS zoom (Design-Runde 4). Ziehen muss trotzdem
+     treffen: Schatten unter dem Zeiger, Einfügen an der Stelle, über der losgelassen wird. */
+  async function zoomDrag(page, label) {
+    const id = await page.evaluate(() => contentList('grammar').find(x => x.questions.length === 1 && x.questions[0].type === 'ordering' && x.questions[0].items.length >= 4).id);
+    await page.evaluate(i => openListening(i), id);
+    await page.waitForTimeout(150);
+    const list = page.locator('#listening-form ol.ord-list[data-ix-order]').first();
+    if (!(await list.count())) throw new Error(label + ': keine Ordnen-Liste');
+    await list.locator('[data-ix-item]').nth(1).evaluate(e => e.scrollIntoView({ block: 'center' }));
+    const before = await list.evaluate(e => [...e.querySelectorAll('[data-ix-item]')].map(x => x.dataset.ixItem));
+    const items = list.locator('[data-ix-item]');
+    const a = await items.nth(0).boundingBox();
+    const t = await items.nth(1).boundingBox();
+    const start = { x: a.x + a.width / 2, y: a.y + a.height / 2 };
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    const end = { x: t.x + t.width / 2, y: t.y + t.height * 0.8 };
+    for (let k = 1; k <= 12; k++) await page.mouse.move(start.x + ((end.x - start.x) * k) / 12, start.y + ((end.y - start.y) * k) / 12);
+    // Schatten liegt unter dem Zeiger (gleiche Lage wie das gegriffene Element)
+    const g = await page.evaluate(() => { const r = (window.__origRect || Element.prototype.getBoundingClientRect).call(document.querySelector('.ix-ghost')); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width }; });
+    assert.ok(end.x > g.l && end.x < g.r && end.y > g.t - 4 && end.y < g.b + 4, label + ': Schatten nicht unter dem Zeiger ' + JSON.stringify({ end, g }));
+    assert.ok(Math.abs(g.w - a.width) < a.width * 0.08, label + ': Schatten hat andere Breite ' + g.w + ' statt ' + a.width);
+    await page.mouse.up();
+    await page.waitForTimeout(80);
+    const after = await list.evaluate(e => [...e.querySelectorAll('[data-ix-item]')].map(x => x.dataset.ixItem));
+    assert.deepEqual(after.slice(0, 3), [before[1], before[0], before[2]], label + ': falsch eingefügt ' + before.join(',') + ' → ' + after.join(','));
+  }
+  {
+    const z = await fresh({ viewport: { width: 1280, height: 860 } });
+    await step('Ziehen bei Textgröße „groß“ (zoom auf #main): Schatten unter dem Zeiger, richtig eingefügt', async () => {
+      await z.page.evaluate(() => (document.documentElement.dataset.textsize = 'sehrgross'));
+      assert.equal(await z.page.evaluate(() => getComputedStyle(document.getElementById('main')).zoom), '1.25');
+      await zoomDrag(z.page, 'Textgröße');
+    });
+    await step('Ziehen in der Beamer-Ansicht (größte Stufe, zusammen mit Textgröße): Schatten und Einfügen stimmen', async () => {
+      await z.page.evaluate(() => { save('daje-lehrkraft-ok', true); setPortalAudience('teach'); refreshAudience(); nav('grammatik'); });
+      await z.page.evaluate(() => document.getElementById('beamer-open').click());
+      await z.page.click('[data-beamer="plus"]');
+      // Beamer-Stufe gilt auch bei gewählter Textgröße
+      assert.equal(await z.page.evaluate(() => getComputedStyle(document.getElementById('main')).zoom), '1.65');
+      await zoomDrag(z.page, 'Beamer');
+    });
+    await step('Ziehen wie im älteren WebKit (getBoundingClientRect geteilt durch zoom, nachgebildet): Schatten und Einfügen stimmen', async () => {
+      const w = await fresh({ viewport: { width: 1280, height: 860 } });
+      await w.page.evaluate(() => {
+        const orig = (window.__origRect = Element.prototype.getBoundingClientRect);
+        Element.prototype.getBoundingClientRect = function () {
+          const r = orig.call(this);
+          let z = 1;
+          for (let n = this; n && n.nodeType === 1; n = n.parentElement) z *= parseFloat(getComputedStyle(n).zoom) || 1;
+          return z === 1 ? r : new DOMRect(r.x / z, r.y / z, r.width / z, r.height / z);
+        };
+        document.documentElement.dataset.textsize = 'sehrgross';
+      });
+      await zoomDrag(w.page, 'WebKit');
+      assert.equal(await w.page.evaluate(() => dajeZoom.isLegacy()), true);
+      await w.ctx.close();
+    });
+    await z.ctx.close();
+  }
+
   const g = await fresh({ guest: true, viewport: { width: 390, height: 844 } });
   await step('Klassenlink ohne Konto: Neuladen in einer Übung zeigt die Übung, nicht die Willkommensseite', async () => {
     const id = await g.page.evaluate(() => contentList('grammar')[40].id);
