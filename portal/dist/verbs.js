@@ -741,6 +741,7 @@ function vbQuizStart(again) {
   // „Fehler wiederholen“: dieselben Aufgaben noch einmal, neu gemischt (Antwortmöglichkeiten werden neu gezogen).
   const items = again ? vbShuffle(again) : vbItems(VB_STATE.mode);
   VB_STATE.quiz = { mode: VB_STATE.mode, items, i: 0, good: 0, total: items.length, checked: false, answer: '', done: !items.length, missed: [] };
+  if (typeof weiterMerken === 'function') weiterMerken({ k: 'verben', band: VB_STATE.band, mode: VB_STATE.mode });
 }
 /* Tabelle: Eingabetaste springt in die nächste Zeile; erst in der letzten Zeile wird geprüft. */
 document.addEventListener('keydown', e => {
@@ -843,6 +844,7 @@ document.addEventListener('submit', e => {
     const forms = vbCurrent().tenses[VB_STATE.tense];
     const allOk = forms.every((f, i) => vbOk(vbJudge(f, VB_STATE.answers[i] || '')));
     vbMark(VB_STATE.verb, allOk);
+    if (typeof weiterMerken === 'function') weiterMerken({ k: 'verben', band: VB_STATE.band, mode: 'table' });
     window.dajeHaptik?.(allOk ? 'richtig' : 'falsch'); // nur iOS-App
     verbsPage();
   }

@@ -225,6 +225,67 @@ async function step(name, fn) {
     assert.equal(await g.page.evaluate(() => view + ':' + (klCur && klCur.code)), 'hoeruebung:abc123');
   });
 
+  // Lernfluss (7k-Lernfluss): „Weitermachen“ kennt Wortschatz-Runden; Lernjahr 5 und 6 sind ein Reiter
+  const w = await fresh({ viewport: { width: 390, height: 844 } });
+  await step('Weitermachen: offene Wortschatz-Runde fortsetzen, danach dieselbe Lektion als neue Runde', async () => {
+    const q = w.page;
+    await q.evaluate(() => nav('vokabeln'));
+    await q.click('[data-ws="open"][data-vol="2"]');
+    const unit = await q.getAttribute('[data-ws="unit"]', 'data-unit');
+    await q.click('[data-ws="unit"]');
+    await q.click('[data-training-mode="cards"]');
+    await q.click('[data-action="flip"]');
+    await q.click('[data-rate="yes"]');
+    await q.evaluate(() => nav('start'));
+    const card = await q.textContent('.resume');
+    assert.match(card, /Weitermachen · Wortschatz · Karten/);
+    assert.ok(card.includes('Lektion ' + unit), card);
+    assert.match(card, /Karte 2 von \d+/);
+    await q.click('.resume .button.primary');
+    assert.equal(await q.evaluate(() => session && session.index), 1);
+    // Schließen führt zurück ins Buch, nicht auf „Heute üben“
+    await q.click('[data-action="end"]');
+    assert.equal(await q.evaluate(() => view + '|' + wsBook.get()), 'vokabeln|tb:Corso daje:2');
+    await q.evaluate(() => nav('start'));
+    assert.match(await q.textContent('.resume .button.primary'), /^Weitermachen$/);
+    await q.click('.resume .button.primary');
+    const s = await q.evaluate(() => session && { mode: session.mode, label: session.meta.label, n: session.pool.length });
+    assert.equal(s.mode, 'cards');
+    assert.equal(s.label, 'Lektion ' + unit);
+    assert.ok(s.n > 20);
+    // Grammatik danach geöffnet: die neueste Aktivität gewinnt
+    await q.click('[data-action="end"]');
+    await q.evaluate(() => openListening(grTopics().find(t => t.band === 2).items[0].id));
+    await q.evaluate(() => nav('start'));
+    assert.match(await q.textContent('.resume .eyebrow'), /Weitermachen · Grammatik/);
+  });
+  await step('Lernjahr 5/6: ein Reiter „5./6. Lernjahr · Klasse 12/13“, gespeichertes Lernjahr 6 wird übernommen', async () => {
+    const q = w.page;
+    await q.evaluate(() => localStorage.setItem('daje-grammatik-v1', JSON.stringify({ band: 6, level: 'alle' })));
+    await q.goto(base + '?seite=grammatik', { waitUntil: 'networkidle' });
+    assert.equal(await q.evaluate(() => GR_STATE.band), 5);
+    const tabs = await q.$$eval('[data-gr-band]', bs => bs.map(b => b.textContent.trim()));
+    assert.ok(!tabs.some(t => /^6\. Lernjahr/.test(t)), tabs.join());
+    assert.ok(tabs.includes('5./6. LernjahrKlasse 12/13'), tabs.join());
+    const titles = await q.$$eval('.gr-topic b', bs => bs.map(b => b.textContent));
+    assert.equal(new Set(titles).size, titles.length, 'doppelte Themen');
+    // Zwilling: Themenseite schaltet zwischen Klasse 12 und 13, IDs bleiben
+    await q.click('.gr-topic');
+    assert.equal(await q.evaluate(() => GR_STATE.topic), 'it12-grammatica');
+    await q.click('.gr-twin [aria-selected="false"]');
+    assert.equal(await q.evaluate(() => GR_STATE.topic), 'it13-grammatica');
+    // Startseite: „Als Nächstes in der Grammatik“ nennt Themen aus Klasse 12/13
+    await q.evaluate(() => nav('start'));
+    const next = await q.evaluate(() => nextGrammar(3).map(x => grYear(grTopics().find(t => t.id === x.grammar.topic).band)));
+    assert.ok(next.length && next.every(b => b === 5), String(next));
+  });
+  await step('Erster Besuch: Klasse wählen stellt Grammatik, Verben und Neu würfeln ein und verschwindet', async () => {
+    const f = await fresh();
+    await f.page.click('[data-jahrgang="13"]');
+    assert.deepEqual(await f.page.evaluate(() => [GR_STATE.band, VB_STATE.band, WF.band, !!document.querySelector('.jg-wahl')]), [5, 3, 3, false]);
+    await f.ctx.close();
+  });
+
   await browser.close();
   server.close();
   if (problems.length) {

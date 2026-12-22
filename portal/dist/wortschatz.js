@@ -176,11 +176,14 @@ let wsBook = { get: () => null, set() {} };
   };
   const allSecs = c => (chosen(c).length ? [...earlierVolumes(c).flatMap(z => z.secs), ...chosen(c)] : []);
 
-  function trainDialog(secs, label) {
+  // „3 · Roma“ → „Lektion 3 · Roma“ (wie auf der Startseite bei „Weitermachen“)
+  const unitName = u => (/^\d/.test(u || '') ? 'Lektion ' + u : u || '');
+  function trainDialog(secs, label, meta) {
     const n = secs.reduce((s, z) => s + z.n, 0);
     let d = $('ws-train-dialog');
     if (!d) { d = document.createElement('dialog'); d.id = 'ws-train-dialog'; document.body.append(d); }
     d._secs = secs;
+    d._meta = meta || { label, sub: '' };
     d.innerHTML = `<div class="dialog-head"><h2>${esc(label)}</h2><button class="button secondary" data-close="ws-train-dialog">Schließen</button></div><p>${plural(n, 'Wort', 'Wörter')} · ${plural(secs.length, 'Abschnitt', 'Abschnitte')}</p><label class="field">Abfragerichtung<select id="ws-direction"><option value="de-it">Deutsch → Italienisch</option><option value="it-de">Italienisch → Deutsch</option></select></label><div class="mode-list">${[['cards', 'Karten', 'Erinnern und selbst einschätzen'], ['write', 'Schreiben', 'Antworten selbst eingeben'], ['match', 'Zuordnen', 'Wörter wiedererkennen'], ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden']].map(([m, t, s]) => `<button class="mode" data-ws="go" data-training-mode="${m}"><b>${t}</b><small>${s}</small></button>`).join('')}</div><p class="small muted">Runden enthalten bis zu ${config.count} Einträge.</p>`;
     d.showModal();
   }
@@ -192,7 +195,8 @@ let wsBook = { get: () => null, set() {} };
     config.direction = $('ws-direction')?.value || 'de-it';
     config.mode = mode;
     d.close();
-    start(mode === 'definition' ? words.filter(w => w.def) : words, mode);
+    const meta = { ...d._meta, src: { secs: d._secs.map(z => z.key), opt: ws.opt } };
+    start(mode === 'definition' ? words.filter(w => w.def) : words, mode, meta);
     view = 'lernen';
     markPortalNav('vokabeln');
   }
@@ -239,6 +243,17 @@ let wsBook = { get: () => null, set() {} };
     const sec = unit && [...document.querySelectorAll('.ws-unit')].find(s => s.dataset.unit === unit);
     if (sec) setTimeout(() => sec.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 30);
   };
+  /* Für „Weitermachen“ (views.js): Wörter gespeicherter Abschnitte, wie beim Üben aus dem Buch. */
+  window.wsWordsFor = (keys, opt) => {
+    const all = sections().flatMap(c => c.secs);
+    const keep = ws.opt;
+    ws.opt = opt !== false;
+    try {
+      return (keys || []).map(k => all.find(z => z.key === k)).filter(Boolean).flatMap(secWords);
+    } finally {
+      ws.opt = keep;
+    }
+  };
   window.wsUnits = () =>
     sections()
       .filter(c => c.kind === 'Lehrwerk')
@@ -263,9 +278,13 @@ let wsBook = { get: () => null, set() {} };
       if (s.base) { return nav('lernen'); }
       return showVocabularySet(s.id);
     }
-    if (a === 'train') return trainDialog(allSecs(c), c.title);
+    if (a === 'train') {
+      const secs = allSecs(c), own = chosen(c), units = [...new Set(own.map(z => z.unit))];
+      const label = own.length === 1 ? [unitName(own[0].unit), own[0].title].filter(Boolean).join(' · ') : units.length === 1 && units[0] ? unitName(units[0]) + ' · ' + plural(own.length, 'Abschnitt', 'Abschnitte') : 'Auswahl · ' + plural(own.length, 'Abschnitt', 'Abschnitte');
+      return trainDialog(secs, c.title, { label, sub: [c.title, c.grade ? 'Klasse ' + c.grade : '', secs.length > own.length ? 'mit früheren Lernjahren' : ''].filter(Boolean).join(' · ') });
+    }
     // Eine ganze Lektion üben: nur ihre Abschnitte, ohne frühere Lernjahre und ohne die Auswahl darüber
-    if (a === 'unit') return trainDialog(c.secs.filter(s => s.unit === b.dataset.unit), c.title + ' · ' + b.dataset.unit);
+    if (a === 'unit') return trainDialog(c.secs.filter(s => s.unit === b.dataset.unit), c.title + ' · ' + b.dataset.unit, { label: unitName(b.dataset.unit), sub: [c.title, c.grade ? 'Klasse ' + c.grade : ''].filter(Boolean).join(' · ') });
     if (a === 'print') return printSel(c);
     if (a === 'go') return go(b.dataset.trainingMode);
   });

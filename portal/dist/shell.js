@@ -80,7 +80,7 @@ const NAV_GROUP = {
   hoeruebung: 'hoeren',
   verlauf: 'sammlung'
 };
-const MORE_ROUTES = ['fortschritt', 'hilfe', 'quellen', 'redaktion', 'sammlung', 'verlauf'];
+const MORE_ROUTES = ['pruefung', 'fortschritt', 'hilfe', 'quellen', 'redaktion', 'sammlung', 'verlauf'];
 
 const navButton = ([route, label]) =>
   `<button data-nav="${route}">${icon(route)}<span class="nav-label">${label}</span></button>`;

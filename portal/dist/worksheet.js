@@ -96,7 +96,7 @@ function wsqGroups() {
     base.filter(x => x.kind === 'grammar' && ids.has(x.grammar.topic)).forEach(x => (by[x.grammar.topic] ||= []).push(x));
     return Object.values(by);
   }
-  const inBand = base.filter(x => x.kind !== 'grammar' || !wsQuick.band || grBand(x) === wsQuick.band);
+  const inBand = base.filter(x => x.kind !== 'grammar' || !wsQuick.band || grYear(grBand(x)) === wsQuick.band);
   const terms = wsqTerms();
   if (!terms.length) return [inBand];
   return terms.map(t => inBand.filter(x => (typeof dajeSuche !== 'undefined' ? dajeSuche.match(wsqHay(x), t) : wsqHay(x).includes(t)))).filter(g => g.length);
@@ -120,7 +120,7 @@ function wsqShuffle(keep = []) {
   wsqSave();
 }
 function wsQuickHTML(open) {
-  const topics = typeof grTopics === 'function' ? [...new Set(grTopics().filter(t => !wsQuick.band || t.band === wsQuick.band).map(t => t.title))] : [];
+  const topics = typeof grTopics === 'function' ? [...new Set(grTopics().filter(t => !wsQuick.band || grYear(t.band) === wsQuick.band).map(t => t.title))] : [];
   const seg = (k, list) => `<div class="chip-row" role="group">${list.map(([v, l]) => `<button type="button" class="chip" data-wsq="${k}" data-v="${v}" aria-pressed="${String(wsQuick[k]) === String(v)}">${l}</button>`).join('')}</div>`;
   const picks = wsQuick.picks.map(id => findTask(id)).filter(Boolean);
   const total = wsqPool().length;
@@ -128,7 +128,7 @@ function wsQuickHTML(open) {
   const bis = wsQuick.mode === 'bis';
   const allTopics = typeof grTopics === 'function' ? grTopics().filter(t => t.lang === wsQuick.lang && t.band) : [];
   const untilSel = `<label class="field">Wiederholung bis einschließlich<select id="wsq-until"><option value="">Thema wählen …</option>${[...new Set(allTopics.map(t => t.band))]
-    .map(bd => `<optgroup label="${esc(ANNO_NAMES[bd] || '')}">${allTopics.filter(t => t.band === bd).map(t => `<option value="${esc(t.id)}" ${wsQuick.until === t.id ? 'selected' : ''}>${esc(t.unit.replace(/ · .*/, ''))} · ${esc(t.title)}</option>`).join('')}</optgroup>`)
+    .map(bd => `<optgroup label="${esc((ANNO_NAMES[bd] || '') + (bd >= 5 ? ' · Klasse ' + (bd + 7) : ''))}">${allTopics.filter(t => t.band === bd).map(t => `<option value="${esc(t.id)}" ${wsQuick.until === t.id ? 'selected' : ''}>${esc(t.unit.replace(/ · .*/, ''))} · ${esc(t.title)}</option>`).join('')}</optgroup>`)
     .join('')}</select></label>`;
   const nUntil = bis ? wsqUntilTopics().length : 0;
   return `<details class="ws-quick" ${open || picks.length || wsQuick.touched ? 'open' : ''}><summary>Übungen schnell zusammenstellen</summary>
@@ -136,7 +136,7 @@ function wsQuickHTML(open) {
       ${langs.length > 1 ? `<div><span class="vb-label">Lernsprache</span>${seg('lang', langs.map(l => [l, LERN_NAMES[l]]))}</div>` : ''}
       <div><span class="vb-label">Auswahl</span>${seg('mode', [['thema', 'nach Thema'], ['bis', 'Wiederholung bis …']])}</div>
       ${bis ? '' : `<div><span class="vb-label">Art</span>${seg('kind', [['grammar', 'Grammatik'], ['listening', 'Hören'], ['both', 'beides']])}</div>`}
-      ${!bis && wsQuick.kind !== 'listening' ? `<div><span class="vb-label">Lernjahr</span>${seg('band', [[1, 'Primo'], [2, 'Secondo'], [3, 'Terzo'], [0, 'alle']])}</div>` : ''}
+      ${!bis && wsQuick.kind !== 'listening' ? `<div><span class="vb-label">Lernjahr</span>${seg('band', [[1, 'Primo'], [2, 'Secondo'], [3, 'Terzo'], [4, 'Quarto'], [5, 'Klasse 12/13'], [0, 'alle']])}</div>` : ''}
       ${wsQuick.kind !== 'listening' || bis ? `<div><span class="vb-label">Stufe</span>${seg('level', [['', 'alle'], ['leicht', 'einfach'], ['mittel', 'mittel'], ['schwer', 'schwer']])}</div>` : ''}
       <div><span class="vb-label">Anzahl</span>${seg('count', [[5, '5'], [8, '8'], [10, '10']])}</div>
       ${

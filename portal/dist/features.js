@@ -9,14 +9,14 @@ function startRecommended() {
   const due = allTrainingWords().filter(
     w => w.language === config.language && records[w.id]?.due <= nowDate()
   );
-  if (due.length) return start(due, 'cards');
+  if (due.length) return start(due, 'cards', { label: 'Fällige Wörter wiederholen', sub: 'Karten mit Wiederholungstermin', src: { rec: 1 } });
   const base = pool(),
     started = new Set(allTrainingWords().filter(w => records[w.id] && w.label).map(w => w.label)),
     extra = allTrainingWords().filter(w => w.language === config.language && w.label && started.has(w.label) && !base.some(b => b.id === w.id)),
     selected = [...base, ...extra],
     fresh = shuffle(selected.filter(w => !records[w.id])),
     known = shuffle(selected.filter(w => records[w.id]));
-  start([...fresh, ...known].slice(0, config.count), 'cards');
+  start([...fresh, ...known].slice(0, config.count), 'cards', { label: 'Für heute üben', sub: 'Neue und bekannte Wörter gemischt', src: { rec: 1 } });
 }
 /* Wortschatz je Lernjahr, wie im Bereich Wortschatz (die alte Grundliste nur, solange die Lernjahrlisten fehlen). */
 function vocabProgressRows() {
@@ -490,6 +490,8 @@ function setupExtras() {
     if (b.dataset.profile) {
       profileState.activeId = b.dataset.profile;
       records = activeProfile().records;
+      forgetRound(); // offene Wortschatz-Runde gehört zum vorigen Lernprofil
+      session = null;
       persistProfiles();
       portalAudience = portalProfile().audience === 'teach' ? 'teach' : 'learn';
       applyAudienceLabels();

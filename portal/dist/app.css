@@ -12346,3 +12346,12 @@ html.is-beamer .rule-card .rule-table { width: 100%; }
 }
 .top-btn[data-su-open][aria-current='page'] { color: var(--blue); }
 .tdash > .su-field { margin: 0; }
+
+/* ===== Lernfluss: Weitermachen, Klasse wählen, Klasse 12/13 ===== */
+.jg-wahl { display: grid; gap: 12px; margin: 18px 0 6px; padding: 18px 20px; border-radius: 22px; }
+.jg-wahl h2 { margin: 0 0 4px; font-size: 19px; }
+.jg-wahl p { margin: 0; }
+.jg-wahl .chip-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.jg-wahl .chip { min-height: 44px; justify-content: center; padding-inline: 6px; }
+@media (min-width: 700px) { .jg-wahl .chip-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.gr-twin { margin: 4px 0 18px; }

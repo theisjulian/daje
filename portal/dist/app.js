@@ -170,7 +170,8 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => apply
 function nav(next) {
   stopListening();
   view = next;
-  if (session) forgetRound(); // Runde verlassen (beim Start der App bleibt eine gespeicherte Runde für verlauf.js stehen)
+  // Eine offene Wortschatz-Runde bleibt in sessionStorage stehen: „Weitermachen“ auf der Startseite setzt sie fort.
+  // Schließen (×), Ende der Runde und „Zur Auswahl“ löschen sie (leaveRound, finish).
   session = null;
   markNav(next);
   $('breadcrumb').textContent =
@@ -396,8 +397,17 @@ function verbs() {
 function help() {
   helpV2();
 }
-function start(custom, mode) {
-  if ((mode || config.mode) === 'match') return startMatching(custom || available());
+/* meta (optional): { label, sub, src } für „Weitermachen“ auf der Startseite (views.js weiterMerken);
+   src: { secs, opt } (Abschnitte im Wortschatz) | { rec: 1 } (Für heute üben) | sonst Wort-IDs. */
+function start(custom, mode, meta) {
+  const prev = session;
+  const info = roundInfo(meta, prev, custom || available());
+  if ((mode || config.mode) === 'match') {
+    startMatching(custom || available());
+    if (session && session !== prev) Object.assign(session, info);
+    if (session && session !== prev) weiterRunde(session, custom || available());
+    return;
+  }
   const words = custom || available();
   if (!words.length) {
     toast('Für diesen Modus ist in der Auswahl noch kein Eintrag vorhanden.');
@@ -417,10 +427,40 @@ function start(custom, mode) {
     usedHint: false,
     assisted: 0,
     good: 0,
-    missed: []
+    missed: [],
+    ...info
   };
+  weiterRunde(session, words);
   renderSession();
   window.scrollTo({ top: 0, behavior: 'instant' });
+}
+/* Woher kam die Runde (Schließen und „Zur Auswahl“ führen dorthin zurück) und wie heißt sie? */
+function roundInfo(meta, prev, words) {
+  const from = prev?.from || { v: view, coll: view === 'vokabeln' && typeof wsBook !== 'undefined' ? wsBook.get() : null, l: view === 'hoeruebung' && typeof openedListening !== 'undefined' ? openedListening : null };
+  const w0 = (words || [])[0];
+  return { from, meta: meta || prev?.meta || { label: w0?.label || 'Wortschatz', sub: '' } };
+}
+/* Für „Weitermachen“: Auswahl und Übungsart der letzten Runde merken (nicht die Bewertungen). */
+function weiterRunde(s, pool) {
+  if (typeof weiterMerken !== 'function') return;
+  const m = s.meta || {};
+  let src = m.src;
+  if (!src) {
+    const ids = (pool || []).map(w => w.id);
+    if (!ids.length || ids.length > 800) return;
+    src = { ids };
+    s.meta = { ...m, src }; // „Fehler wiederholen“ erbt die ganze Auswahl, nicht nur die Fehler
+  }
+  weiterMerken({ k: 'ws', mode: s.mode, dir: config.direction, label: m.label || '', sub: m.sub || '', src });
+}
+/* Runde schließen: zurück dorthin, wo sie begonnen hat (Buch im Wortschatz, Hörübung, Startseite …). */
+function leaveRound() {
+  const f = session?.from || {};
+  forgetRound();
+  session = null;
+  if (f.v === 'vokabeln' && f.coll && typeof wsOpenUnit === 'function') return wsOpenUnit(f.coll);
+  if (f.v === 'hoeruebung' && f.l && typeof openListening === 'function') return openListening(f.l);
+  return nav(['start', 'vokabeln', 'lernen', 'wortschatz', 'fortschritt', 'hilfe', 'sammlung', 'grammatik', 'hoeren', 'suche'].includes(f.v) ? f.v : 'vokabeln');
 }
 /* „mit Artikel“ nur, wenn die Lösung selbst mit einem Artikel beginnt (nicht bei Verben, Präpositionen usw.). */
 const WITH_ARTICLE = /^(il|lo|la|i|gli|le|un|uno|una|the|a|an|le|la|les|une|des)\s|^(l|un)['’]/i;
@@ -473,7 +513,7 @@ function saveRound() {
     const ids = l => (l || []).map(w => w.id);
     sessionStorage.setItem(
       ROUND_KEY,
-      JSON.stringify({ w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction })
+      JSON.stringify({ t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction })
     );
   } catch {}
 }
@@ -494,7 +534,7 @@ function restoreRound() {
   if (words.some(w => !w) || !(r.i < words.length)) return forgetRound(), false;
   const pool = r.p ? get(r.p).filter(Boolean) : words;
   if (r.dir === 'de-it' || r.dir === 'it-de') config.direction = r.dir;
-  session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean) };
+  session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean), from: r.fr || null, meta: r.me || null };
   renderSession();
   return true;
 }
@@ -661,7 +701,7 @@ function finish() {
   const s = session;
   forgetRound();
   $('main').innerHTML =
-    `<section class="round-result glass" style="border-radius:26px"><div class="eyebrow">RUNDE ABGESCHLOSSEN</div><div class="result-number">${s.good} / ${s.words.length}</div><h1>Un passo avanti.</h1><p class="muted">${s.mode === 'cards' ? 'So viele Antworten hast du als gekonnt eingeschätzt.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden. Zuordnen trainiert das Wiedererkennen und verändert deine Wiederholungsstufen nicht.' : 'So viele Antworten hast du richtig eingegeben.'}${s.mode === 'match' ? ' Probiere danach Schreiben: Findest du die Wörter auch ohne Auswahl?' : ''}</p>${s.assisted ? `<p class="small muted">${s.assisted} Antworten mit Hilfestellung. Dafür steigt die Wiederholungsstufe nicht.</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${s.missed.length ? '<button class="button primary" data-action="retry">Schwierige Wörter noch einmal</button>' : ''}${s.pool?.length && s.mode !== 'match' ? `<button class="button ${s.missed.length ? 'secondary' : 'primary'}" data-action="again">Noch eine Runde</button>` : ''}${s.mode === 'match' ? '<button class="button primary" data-extra="match-write">Diese Wörter schreiben</button>' : ''}<button class="button secondary" data-nav="lernen">Zur Auswahl</button><button class="button secondary" data-nav="fortschritt">Mein Fortschritt</button></div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result glass" style="border-radius:26px"><div class="eyebrow">RUNDE ABGESCHLOSSEN</div><div class="result-number">${s.good} / ${s.words.length}</div><h1>Un passo avanti.</h1><p class="muted">${s.mode === 'cards' ? 'So viele Antworten hast du als gekonnt eingeschätzt.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden. Zuordnen trainiert das Wiedererkennen und verändert deine Wiederholungsstufen nicht.' : 'So viele Antworten hast du richtig eingegeben.'}${s.mode === 'match' ? ' Probiere danach Schreiben: Findest du die Wörter auch ohne Auswahl?' : ''}</p>${s.assisted ? `<p class="small muted">${s.assisted} Antworten mit Hilfestellung. Dafür steigt die Wiederholungsstufe nicht.</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${s.missed.length ? '<button class="button primary" data-action="retry">Schwierige Wörter noch einmal</button>' : ''}${s.pool?.length && s.mode !== 'match' ? `<button class="button ${s.missed.length ? 'secondary' : 'primary'}" data-action="again">Noch eine Runde</button>` : ''}${s.mode === 'match' ? '<button class="button primary" data-extra="match-write">Diese Wörter schreiben</button>' : ''}<button class="button secondary" data-action="leave">Zur Auswahl</button><button class="button secondary" data-nav="fortschritt">Mein Fortschritt</button></div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-nav],[data-action=flip]');
@@ -750,11 +790,7 @@ document.addEventListener('click', e => {
     window.dajeHaptik?.('karte');
     return renderSession();
   }
-  if (a === 'end') {
-    forgetRound();
-    session = null;
-    return nav('lernen');
-  }
+  if (a === 'end' || a === 'leave') return leaveRound();
   if (a === 'next') {
     session.index++;
     session.flipped = false;

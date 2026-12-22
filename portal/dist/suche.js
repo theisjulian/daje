@@ -129,7 +129,7 @@ const dajeSuche = (() => {
     { t: 'Klasse starten', s: 'Klassenlink und QR-Code für die Mappe', i: 'qr', a: 'data-ws-link', k: 'klasse starten klassenlink link qr qr-code teilen sitzung klassensitzung', teach: true },
     { t: 'Klassensitzungen', s: 'Wer arbeitet woran?', i: 'klassen', a: 'data-nav="klassen"', k: 'klassensitzungen sitzungen ergebnisse live klasse', teach: true },
     { t: 'Eigene Übungen', s: 'Mit KI oder selbst erstellen', i: 'ki', a: 'data-nav="redaktion"', k: 'eigene ubungen übungen erstellen ki redaktion import', teach: true },
-    { t: 'CILS-Training', s: 'Prüfungsaufgaben erstellen', i: 'cils', a: 'data-nav="cils"', k: 'cils generator prufungsaufgaben prüfungsaufgaben', teach: true }
+    { t: 'CILS-Aufgaben erstellen', s: 'Mit KI, für das Prüfungstraining', i: 'cils', a: 'data-nav="cils"', k: 'cils generator training cils-training prufungsaufgaben prüfungsaufgaben erstellen', teach: true }
   ];
 
   const item = (attrs, ico, title, sub, lang) =>

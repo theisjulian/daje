@@ -182,7 +182,7 @@ function nextGrammar(limit = 3) {
   const band = typeof GR_STATE !== 'undefined' ? GR_STATE.band || 1 : 1;
   const order = { leicht: 0, mittel: 1, schwer: 2 };
   const out = [];
-  for (const t of grTopics().filter(t => t.band === band)) {
+  for (const t of grTopics().filter(t => grYear(t.band) === band)) {
     const open = t.items.filter(x => !lessonStatus(x).done).sort((a, b) => order[a.grammar.difficulty] - order[b.grammar.difficulty]);
     if (open.length) out.push(open[0]);
     if (out.length >= limit) break;
@@ -197,7 +197,7 @@ function areaTiles(teacher) {
   const lang = lernSprache();
   const it = lang === 'it';
   const listen = contentList('listening').filter(x => x.language === lang).length;
-  const topics = it && typeof grTopics === 'function' ? grTopics().length : 0;
+  const topics = it && typeof grMerged === 'function' ? grMerged(grTopics()).length : 0; // Klasse 12/13: gleichnamige Themen einmal
   const due = dueWordCount();
   return `<div class="areas">
     ${it ? areaTile('grammatik', 'Grammatik', `${topics} Themen mit Merkkasten, drei Stufen`) : ''}
@@ -205,14 +205,179 @@ function areaTiles(teacher) {
     ${areaTile('hoeren', 'Hörverstehen', listen ? plural(listen, 'Übung', 'Übungen') + ' mit Video oder Audio' : 'In dieser Sprache noch im Aufbau')}
     ${it ? areaTile('verben', 'Verben', 'Alle Zeiten, gestaffelt nach Lernjahr') : ''}
     ${it ? areaTile('wuerfeln', 'Neu würfeln', 'Artikel, Plural, Endungen: jede Runde neue Wörter') : ''}
-    ${it ? areaTile('zahlen', 'Zahlen und Uhrzeit', 'Hören, lesen, schreiben') : ''}
+    ${it ? areaTile('zahlen', 'Zahlen, Uhrzeit, Datum', 'Hören, lesen, schreiben') : ''}
   </div>${it ? '' : `<p class="small muted">Grammatik, Wortschatz und Verben gibt es zurzeit für Italienisch.</p>`}`;
 }
+/* ---------- „Weitermachen“ auf der Startseite (Lernende) ----------
+   Eine Karte für die zuletzt benutzte Aktivität: offene Wortschatz-Runde (sessionStorage daje-runde-v1, hat Vorrang),
+   sonst das Neueste aus Grammatik/Hörübung (Verlauf im Lernprofil) und Wortschatz/Verben/Zahlen (daje-weiter-v1,
+   je Lernprofil: nur Auswahl und Übungsart, keine Bewertungen). */
+const WEITER_KEY = 'daje-weiter-v1';
+const WEITER_MODES = { cards: 'Karten', write: 'Schreiben', match: 'Zuordnen', definition: 'Erklärungen', photo: 'Bilder' };
+function weiterAlle() {
+  try {
+    const x = JSON.parse(localStorage.getItem(WEITER_KEY) || '{}');
+    return x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  } catch {
+    return {};
+  }
+}
+function weiterMerken(x) {
+  try {
+    const all = weiterAlle();
+    all[activeProfile().id] = { ...x, at: Date.now() };
+    localStorage.setItem(WEITER_KEY, JSON.stringify(all));
+  } catch {}
+}
+function weiterLetzte() {
+  const x = weiterAlle()[activeProfile().id];
+  return x && typeof x.k === 'string' && Number.isFinite(x.at) ? x : null;
+}
+function weiterOffeneRunde() {
+  try {
+    const r = JSON.parse(sessionStorage.getItem('daje-runde-v1') || 'null');
+    return r && Array.isArray(r.w) && r.w.length && r.i < r.w.length ? r : null;
+  } catch {
+    return null;
+  }
+}
+/* Die eine Karte: { kind, title, sub, media, pct, attr, button } oder null. */
+function weiterKarte(p, lang) {
+  if (lang !== 'it') return weiterLektion(p, lang);
+  const r = weiterOffeneRunde();
+  if (r) {
+    const me = r.me || {};
+    return { kind: 'Wortschatz · ' + (WEITER_MODES[r.m] || 'Runde'), title: me.label || 'Wortschatz-Runde', sub: [me.sub, `Karte ${r.i + 1} von ${r.w.length}`].filter(Boolean).join(' · '), media: (me.sub || '').split(' · ')[0] || 'Wortschatz', pct: Math.round((100 * r.i) / r.w.length), attr: 'data-weiter="runde"', button: 'Runde fortsetzen' };
+  }
+  const lesson = weiterLektion(p, lang);
+  const w = weiterLetzte();
+  if (!w || (lesson && lesson.at >= w.at)) return lesson;
+  if (w.k === 'ws' && w.src) return { kind: 'Wortschatz · ' + (WEITER_MODES[w.mode] || 'Runde'), title: w.label || 'Wortschatz', sub: [w.sub, w.dir === 'it-de' ? 'Italienisch → Deutsch' : ''].filter(Boolean).join(' · '), media: (w.sub || '').split(' · ')[0] || 'Wortschatz', attr: 'data-weiter="ws"', button: 'Weitermachen' };
+  if (w.k === 'verben' && typeof VB_MODES !== 'undefined') {
+    const m = VB_MODES.find(z => z[0] === w.mode) || VB_MODES[0];
+    return { kind: 'Verben', title: m[1], sub: `${w.band || 1}. Lernjahr · Klasse ${(w.band || 1) + 7} · ${m[2]}`, media: 'Verben', attr: 'data-weiter="verben"', button: 'Weitermachen' };
+  }
+  if (w.k === 'zahlen' && typeof NU_MODES !== 'undefined') {
+    const m = NU_MODES.find(z => z[0] === w.mode) || NU_MODES[0];
+    const lv = (typeof NU_LEVELS !== 'undefined' && NU_LEVELS.find(z => z[0] === w.level)) || ['', ''];
+    return { kind: 'Zahlen, Uhrzeit, Datum', title: m[1], sub: [m[2], lv[1]].filter(Boolean).join(' · '), media: 'Zahlen', attr: 'data-weiter="zahlen"', button: 'Weitermachen' };
+  }
+  return lesson;
+}
+/* Grammatik oder Hörübung: die zuletzt geöffnete, solange sie nicht fertig ist. */
+function weiterLektion(p, lang) {
+  for (const h of p.history) {
+    const x = findTask(h.id);
+    if (!x || x.language !== lang) continue;
+    const st = lessonStatus(x);
+    if (st.done) continue;
+    return {
+      at: Date.parse(h.at) || 0,
+      kind: x.kind === 'grammar' ? 'Grammatik' : 'Hörverstehen',
+      title: x.title,
+      sub: `${portalLang(x.language)} · ${x.level} · ${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}`,
+      task: x,
+      pct: st.percent || 0,
+      attr: `data-lesson="${esc(x.id)}"`,
+      button: 'Weitermachen'
+    };
+  }
+  return null;
+}
+function weiterHTML(c) {
+  if (!c) return '';
+  const x = c.task;
+  const media = x ? (x.kind === 'grammar' ? `<span class="resume-gram" lang="${x.language}">${esc(x.grammar.topicTitle)}</span>` : lessonCoverHTML(x)) : `<span class="resume-gram"${/ anno$/.test(c.media) ? ' lang="it"' : ''}>${esc(c.media)}</span>`;
+  return `<article class="resume">
+      <button class="resume-media" ${c.attr} tabindex="-1" aria-hidden="true">${media}</button>
+      <div class="resume-body">
+        <div class="eyebrow">Weitermachen · ${esc(c.kind)}</div>
+        <h2>${esc(c.title)}</h2>
+        <p>${esc(c.sub)}</p>
+        ${c.pct ? `<div class="lcard-progress" aria-hidden="true"><i style="width:${c.pct}%"></i></div>` : ''}
+        <button class="button primary large" ${c.attr}>${esc(c.button)}</button>
+      </div>
+    </article>`;
+}
+/* Klick auf „Weitermachen“: Runde fortsetzen bzw. dieselbe Auswahl in derselben Übungsart neu starten. */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-weiter]');
+  if (!b) return;
+  const k = b.dataset.weiter;
+  if (k === 'runde') {
+    if (typeof restoreRound === 'function' && restoreRound()) {
+      view = 'lernen';
+      markPortalNav('vokabeln');
+      return window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    toast('Diese Runde ist nicht mehr verfügbar.');
+    return render();
+  }
+  const w = weiterLetzte();
+  if (!w) return render();
+  if (k === 'verben') {
+    if ([1, 2, 3].includes(w.band)) VB_STATE.band = w.band;
+    if (VB_MODES.some(m => m[0] === w.mode)) VB_STATE.mode = w.mode;
+    VB_STATE.quiz = null;
+    return nav('verben');
+  }
+  if (k === 'zahlen') {
+    if (NU_MODES.some(m => m[0] === w.mode)) NU_STATE.mode = w.mode;
+    if (NU_LEVELS.some(m => m[0] === w.level)) NU_STATE.level = w.level;
+    NU_STATE.quiz = null;
+    return nav('zahlen');
+  }
+  if (k !== 'ws' || !w.src) return;
+  if (w.src.rec) return startRecommended();
+  let words = [];
+  if (Array.isArray(w.src.secs) && typeof wsWordsFor === 'function') words = wsWordsFor(w.src.secs, w.src.opt);
+  else if (Array.isArray(w.src.ids)) {
+    const byId = new Map(allTrainingWords().map(z => [z.id, z]));
+    words = w.src.ids.map(id => byId.get(id)).filter(Boolean);
+  }
+  if (w.mode === 'definition') words = words.filter(z => z.def);
+  if (!words.length) {
+    toast('Diese Wörter sind hier nicht mehr verfügbar. Wähle im Wortschatz eine neue Lektion.');
+    return nav('vokabeln');
+  }
+  config.language = 'it';
+  if (w.dir === 'de-it' || w.dir === 'it-de') config.direction = w.dir;
+  config.mode = WEITER_MODES[w.mode] ? w.mode : 'cards';
+  start(words, config.mode, { label: w.label, sub: w.sub, src: w.src });
+  view = 'lernen';
+  markPortalNav('vokabeln');
+});
+/* Erster Besuch: „In welcher Klasse bist du?“ stellt Grammatik, Verben und Neu würfeln auf das passende Lernjahr
+   (Klasse 8 = 1. Lernjahr … 12/13 = 5./6. Lernjahr). Verschwindet nach der Wahl oder sobald geübt wurde. */
+const JG_KEY = 'daje-jahrgang-v1';
+const jgGewaehlt = () => {
+  try {
+    return !!localStorage.getItem(JG_KEY);
+  } catch {
+    return true;
+  }
+};
+const jgWahlHTML = () => `<section class="jg-wahl glass" aria-labelledby="jg-h"><div><h2 id="jg-h">In welcher Klasse bist du?</h2><p class="small muted">Dann zeigt daje dir Grammatik und Verben für dein Lernjahr. Umstellen kannst du das jederzeit über die Reiter „Lernjahr“.</p></div><div class="chip-row" role="group" aria-label="Klasse">${[8, 9, 10, 11, 12, 13].map(k => `<button type="button" class="chip" data-jahrgang="${k}">Klasse ${k}</button>`).join('')}</div></section>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-jahrgang]');
+  if (!b) return;
+  const k = Number(b.dataset.jahrgang);
+  const band = Math.min(5, Math.max(1, k - 7));
+  try {
+    localStorage.setItem(JG_KEY, JSON.stringify({ klasse: k }));
+  } catch {}
+  if (typeof GR_STATE !== 'undefined') (GR_STATE.band = band), grSave();
+  if (typeof VB_STATE !== 'undefined') (VB_STATE.band = Math.min(3, band)), vbSave();
+  if (typeof WF !== 'undefined') (WF.band = Math.min(3, band)), wfSave();
+  render();
+  toast(`Klasse ${k}: Grammatik zeigt jetzt das ${typeof grYearName === 'function' ? grYearName(band) : band + '. Lernjahr'}.`);
+});
 function learnerHome(list, p) {
   const lang = lernSprache();
   const inLang = list.filter(x => x.language === lang);
-  // Zuletzt geöffnet: Hörübung oder Grammatik, solange noch nicht fertig
-  const recent = p.history.map(h => findTask(h.id)).find(x => x && x.language === lang && !lessonStatus(x).done);
+  // Eine „Weitermachen“-Karte: offene Wortschatz-Runde, sonst das zuletzt Benutzte (siehe weiterKarte)
+  const resume = weiterKarte(p, lang);
+  const recent = resume && resume.task;
   const due = dueWordCount();
   const day = activeProfile().history[nowDate()];
   const goal = activeProfile().goal || 10;
@@ -222,7 +387,6 @@ function learnerHome(list, p) {
   const fresh = !p.history.length && !Object.keys(records).length;
   const gram = nextGrammar(3).filter(x => x !== recent);
   const more = nextLessons(inLang, 6).filter(x => x !== recent).slice(0, 6);
-  const st = recent && lessonStatus(recent);
   const gramCard = x => `<button class="next-card" data-lesson="${esc(x.id)}"><span class="eyebrow">Grammatik · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small lang="${x.language}">${esc(x.title)}</small></button>`;
   return `<section class="today">
       <div class="today-copy">
@@ -237,20 +401,8 @@ function learnerHome(list, p) {
       </div>
     </section>
     ${searchField('Thema, Lektion oder Wort suchen')}
-    ${
-      recent
-        ? `<article class="resume">
-      <button class="resume-media" data-lesson="${esc(recent.id)}" tabindex="-1" aria-hidden="true">${recent.kind === 'grammar' ? `<span class="resume-gram" lang="${recent.language}">${esc(recent.grammar.topicTitle)}</span>` : lessonCoverHTML(recent)}</button>
-      <div class="resume-body">
-        <div class="eyebrow">Weitermachen · ${recent.kind === 'grammar' ? 'Grammatik' : 'Hörverstehen'}</div>
-        <h2>${esc(recent.title)}</h2>
-        <p>${esc(portalLang(recent.language))} · ${esc(recent.level)} · ${plural(recent.questions.length, 'Aufgabe', 'Aufgaben')}</p>
-        ${st.percent ? `<div class="lcard-progress" aria-hidden="true"><i style="width:${st.percent}%"></i></div>` : ''}
-        <button class="button primary large" data-lesson="${esc(recent.id)}">Weitermachen</button>
-      </div>
-    </article>`
-        : ''
-    }
+    ${fresh && lang === 'it' && !jgGewaehlt() ? jgWahlHTML() : ''}
+    ${weiterHTML(resume)}
     ${sectionHead('', 'Was möchtest du üben?')}
     ${areaTiles(false)}
     ${gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
@@ -262,7 +414,7 @@ function learnerHome(list, p) {
 }
 
 /* Lehrkräfte: Dashboard. Oben Begrüßung und Schnellaktionen, dann Kennzahlen und laufende Klassensitzungen
-   (live aus dem Konto, tdashLoad in aufgabe.js), daneben Mappe, CILS-Training, eigene Übungen und Material. */
+   (live aus dem Konto, tdashLoad in aufgabe.js), daneben Mappe, CILS-Aufgaben, eigene Übungen und Material. */
 function teacherHome(list, p) {
   const lang = lernSprache();
   const recent = p.history
@@ -285,7 +437,7 @@ function teacherHome(list, p) {
       <div class="tdash-quick">
         <button class="tq" data-ws-open="1">${icon('mappe')}<span><b>Stunde planen</b><small>Unterrichtsmappe</small></span></button>
         <button class="tq" data-ws-link>${icon('qr')}<span><b>Klasse starten</b><small>QR-Code für die iPads</small></span></button>
-        <button class="tq" data-nav="cils">${icon('cils')}<span><b>CILS-Training</b><small>Aufgabentypen A1 bis C2</small></span></button>
+        <button class="tq" data-nav="cils">${icon('cils')}<span><b>CILS-Aufgaben erstellen</b><small>mit KI, A1 bis C2</small></span></button>
         <button class="tq" data-nav="redaktion">${icon('ki')}<span><b>Übung erstellen</b><small>mit KI oder selbst</small></span></button>
       </div>
     </header>
@@ -299,11 +451,11 @@ function teacherHome(list, p) {
       <article class="tdc tdc-live"><header><span class="tdc-ico">${icon('klassen')}</span><div><h2>Klassensitzungen</h2><small>Wer arbeitet woran?</small></div><button class="quiet" data-nav="klassen">Alle</button></header>
         <div id="tdash-live">${user ? '<p class="muted small">Wird geladen …</p>' : '<p class="muted small">Nach der Anmeldung erscheinen hier deine laufenden Sitzungen mit dem Stand jeder Schülerin und jedes Schülers.</p>'}</div></article>
       ${typeof ACC !== 'undefined' && ACC.admin ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Lehrkräfte freischalten</h2><small id="tdash-admin-n">wird geladen …</small></div></header><div id="tdash-admin"></div></article>` : ''}
-      ${user && !(typeof accIsTeacher === 'function' && accIsTeacher()) ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Freischaltung als Lehrkraft</h2><small>${ACC.teacher === 'pending' ? 'Antrag liegt vor' : 'nötig für Klassensitzungen'}</small></div></header><p class="muted small">${ACC.teacher === 'pending' ? 'Sobald dein Konto freigeschaltet ist, kannst du Klassensitzungen starten. Alles andere funktioniert schon.' : 'Material, Mappe, Arbeitsblätter und CILS-Training kannst du sofort nutzen. Für Klassensitzungen schaltet die Redaktion dich einmal frei.'}</p>${ACC.teacher === 'pending' ? '' : '<div class="tdc-act"><button class="button primary" data-ws-link>Freischaltung beantragen</button></div>'}</article>` : ''}
+      ${user && !(typeof accIsTeacher === 'function' && accIsTeacher()) ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Freischaltung als Lehrkraft</h2><small>${ACC.teacher === 'pending' ? 'Antrag liegt vor' : 'nötig für Klassensitzungen'}</small></div></header><p class="muted small">${ACC.teacher === 'pending' ? 'Sobald dein Konto freigeschaltet ist, kannst du Klassensitzungen starten. Alles andere funktioniert schon.' : 'Material, Mappe, Arbeitsblätter und CILS-Aufgaben kannst du sofort nutzen. Für Klassensitzungen schaltet die Redaktion dich einmal frei.'}</p>${ACC.teacher === 'pending' ? '' : '<div class="tdc-act"><button class="button primary" data-ws-link>Freischaltung beantragen</button></div>'}</article>` : ''}
       <article class="tdc tdc-mappe"><header><span class="tdc-ico">${icon('mappe')}</span><div><h2>Unterrichtsmappe</h2><small>${mappe.length ? plural(mappe.length, 'Übung', 'Übungen') : 'noch leer'}</small></div><button class="quiet" data-ws-open="1">Öffnen</button></header>
         ${mappe.length ? `<ol class="tlist">${mappe.slice(0, 4).map(x => `<li><button class="quiet" data-lesson="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc(portalLang(x.language))} · ${esc(x.level)}${x.kind === 'grammar' ? ' · ' + esc(x.grammar.topicTitle) : ''}</small></button></li>`).join('')}${mappe.length > 4 ? `<li class="muted small">und ${mappe.length - 4} weitere</li>` : ''}</ol>` : '<p class="muted small">Sammle Übungen mit „In die Mappe“ oder lass dir fünf passende zusammenstellen.</p>'}
         <div class="tdc-act">${mappe.length ? '<button class="button primary" data-ws-link>Klassenlink</button><button class="button secondary" data-ws-print="0">Arbeitsblatt</button>' : '<button class="button primary" data-ws-open="1">Fünf Übungen vorschlagen</button>'}</div></article>
-      <article class="tdc tdc-cils"><header><span class="tdc-ico">${icon('cils')}</span><div><h2>CILS-Training</h2><small>Hören, Lesen, Strukturen, Schreiben, Sprechen</small></div><button class="quiet" data-nav="cils">Neu</button></header>
+      <article class="tdc tdc-cils"><header><span class="tdc-ico">${icon('cils')}</span><div><h2>CILS-Aufgaben</h2><small>Für das Prüfungstraining: Hören, Lesen, Strukturen, Schreiben, Sprechen</small></div><button class="quiet" data-nav="cils">Neu</button></header>
         ${cils || '<p class="muted small">Einzelne Aufgabentypen der CILS von A1 bis C2: Typ wählen, Auftrag an die KI kopieren, Antwort einfügen. Hörverstehen mit deiner eigenen Aufnahme.</p><div class="tdc-act"><button class="button primary" data-nav="cils">Übung erstellen</button></div>'}</article>
       <article class="tdc tdc-own"><header><span class="tdc-ico">${icon('ki')}</span><div><h2>Eigene Übungen</h2><small>${own ? plural(own, 'eigene Übung', 'eigene Übungen') : 'aus Text, Buchseite oder Video'}</small></div><button class="quiet" data-nav="redaktion">Alle</button></header>
         <div class="tdc-chips"><button class="chip" data-ed-ki="gk">Grammatik mit KI</button><button class="chip" data-ed-ki="vk">Wortliste mit KI</button><button class="chip" data-ed-ki="ki">Hörübung mit KI</button></div></article>

@@ -1,5 +1,5 @@
 /*
- * CILS-Training: einzelne Aufgabentypen der CILS-Prüfungen A1 bis C2 mit KI erstellen.
+ * CILS-Aufgaben erstellen (nur Lehrkräfte, früher „CILS-Training“): einzelne Aufgabentypen der CILS-Prüfungen A1 bis C2 mit KI erstellen.
  * Ablauf: Lehrkraft wählt Niveau und genau einen Aufgabentyp → Auftrag (imports/cils/KI-CILS.md + Datei des Typs
  * + Vorgaben des Niveaus) kopieren → Antwort der KI einfügen → daje baut daraus Übungen mit Lösungen.
  * Hörverstehen nur mit eigener Aufnahme der Lehrkraft (YouTube, Audiodatei oder Vorlesen des eigenen Transkripts);
@@ -612,10 +612,10 @@ if (typeof document !== 'undefined') {
     CILS = CILS || cilsState();
     const f = CILS.form;
     const t = DajeCILS.typeById(f.type);
-    $('breadcrumb').textContent = 'CILS-Training';
+    $('breadcrumb').textContent = 'CILS-Aufgaben erstellen';
     $('main').innerHTML = `<div class="page cils-page">
       <button class="quiet back-link" data-nav="pruefung">Prüfungstraining</button>
-      <header class="page-head"><div class="eyebrow">Prüfungsvorbereitung</div><h1>CILS-Training</h1><p>Wähle Niveau und einen Aufgabentyp der CILS-Prüfung. Die KI schreibt neue Übungen genau in diesem Format; daje macht daraus Übungen mit Lösungen, Druckfassung und Klassenlink.</p></header>
+      <header class="page-head"><div class="eyebrow">Prüfungstraining · für Lehrkräfte</div><h1>CILS-Aufgaben erstellen</h1><p>Wähle Niveau und einen Aufgabentyp der CILS-Prüfung. Die KI schreibt neue Übungen genau in diesem Format; daje macht daraus Übungen mit Lösungen, Druckfassung und Klassenlink.</p></header>
       <section class="cils-builder glass">
         <div class="cils-step"><span class="cils-n">1</span><div><h2>Niveau</h2>
           <div class="cils-levels" role="tablist" aria-label="Niveau">${DajeCILS.LEVELS.map(l => `<button role="tab" aria-selected="${f.level === l}" data-cils-level="${l}"><b>${l}</b><small>${esc(DajeCILS.EXAM[l].replace('CILS ', '').replace(/-?[ABC]\d$/, '') || 'CILS')}</small></button>`).join('')}</div>

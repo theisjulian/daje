@@ -6,10 +6,18 @@
  * Dazu die Trainer: Verben (verbs.js) und Zahlen, Uhrzeit, Datum (zahlen.js).
  */
 const GR_KEY = 'daje-grammatik-v1';
+/* Lernjahr 5 und 6 (Jgst. 12/13) sind im LehrplanPLUS eine gemeinsame Qualifikationsphase (It12/13): ein Reiter
+   „5./6. Lernjahr · Klasse 12/13“. Die Themen behalten ihre IDs (it12-…, it13-…); gleichnamige Themen beider
+   Jahrgänge erscheinen als eine Karte, die Themenseite schaltet zwischen Klasse 12 und Klasse 13 um.
+   Ein gespeichertes Lernjahr 6 wird als 5 gelesen (gemeinsamer Reiter), nichts geht verloren. */
+const grYear = b => (b === 6 ? 5 : b);
+const GR_YEAR_NAMES = { 5: '5./6. Lernjahr' };
+const grYearName = b => GR_YEAR_NAMES[grYear(b)] || b + '. Lernjahr';
+const grYearGrade = b => (grYear(b) === 5 ? 'Klasse 12/13' : 'Klasse ' + (b + 7));
 const GR_STATE = Object.assign({ band: 1, level: 'alle', topic: null }, (() => {
   try {
     const x = JSON.parse(localStorage.getItem(GR_KEY) || '{}');
-    return { band: [0, 1, 2, 3, 4, 5, 6].includes(x.band) ? x.band : 1, level: ['alle', 'leicht', 'mittel', 'schwer'].includes(x.level) ? x.level : 'alle' };
+    return { band: [0, 1, 2, 3, 4, 5, 6].includes(x.band) ? grYear(x.band) : 1, level: ['alle', 'leicht', 'mittel', 'schwer'].includes(x.level) ? x.level : 'alle' };
   } catch (e) {
     return {};
   }
@@ -69,6 +77,26 @@ function grTopics() {
   return [...map.values()].sort((a, b) => a.band - b.band || (a.unitNo ?? grUnitNo(a.unit)) - (b.unitNo ?? grUnitNo(b.unit)) || a.order - b.order || a.title.localeCompare(b.title));
 }
 const grDone = items => items.filter(x => lessonStatus(x).done).length;
+/* Gleichnamiges Thema des anderen Jahrgangs in Lernjahr 5/6 (Klasse 12 ↔ 13), sonst null. */
+const grTwin = (t, all = grTopics()) => (grYear(t.band) === 5 ? all.find(z => z !== t && grYear(z.band) === 5 && z.band !== t.band && z.lang === t.lang && z.title === t.title) || null : null);
+/* Themen für Übersicht und Zählung: Zwillinge aus Klasse 12/13 zusammengefasst (erstes Thema trägt die Übungen beider). */
+function grMerged(list, all = grTopics()) {
+  const out = [];
+  const seen = new Set();
+  for (const t of list) {
+    if (seen.has(t)) continue;
+    const tw = grTwin(t, all);
+    seen.add(t);
+    if (!tw) {
+      out.push(t);
+      continue;
+    }
+    seen.add(tw);
+    const [a, b] = t.band <= tw.band ? [t, tw] : [tw, t];
+    out.push({ ...a, items: [...a.items, ...b.items], twins: [a, b] });
+  }
+  return out;
+}
 const grBar = (n, d) => `<div class="lcard-progress" aria-hidden="true"><i style="width:${n ? Math.round((100 * d) / n) : 0}%"></i></div>`;
 
 function grTrainers() {
@@ -81,17 +109,17 @@ function grTrainers() {
 
 function grOverview() {
   const all = grTopics();
-  const bands = [...new Set(all.map(t => t.band))];
+  const bands = [...new Set(all.map(t => grYear(t.band)))];
   if (!bands.includes(GR_STATE.band) && bands.length) GR_STATE.band = bands.includes(1) ? 1 : bands[0];
   // Suche: Thema, Lektion, Abschnitt, Lehrplan und Übungstitel, über alle Lernjahre
   const q = (GR_STATE.query || '').trim().toLocaleLowerCase();
   const hay = t => [t.title, t.unit, t.section, t.curriculum || '', ...t.items.map(x => x.title)].join(' ');
   // Deutsche Fachbegriffe finden die italienischen Themen („Perfekt“ → passato prossimo), siehe suche.js
   const hit = t => !q || (typeof dajeSuche !== 'undefined' ? dajeSuche.match(hay(t), q, t.title) : hay(t).toLocaleLowerCase().includes(q));
-  const shown = all.filter(t => (q ? true : t.band === GR_STATE.band) && hit(t));
+  const shown = grMerged(all.filter(t => (q ? true : grYear(t.band) === GR_STATE.band) && hit(t)), all);
   const units = [];
   shown.forEach(t => {
-    const key = q && t.band ? ANNO_NAMES[t.band] + ' · ' + t.unit : t.unit;
+    const key = q && t.band ? (t.twins || grYear(t.band) === 5 ? grYearGrade(t.band) : ANNO_NAMES[t.band]) + ' · ' + t.unit : t.unit;
     let u = units.find(z => z.key === key);
     if (!u) units.push((u = { key, series: t.series, topics: [] }));
     u.topics.push(t);
@@ -102,9 +130,10 @@ function grOverview() {
     if (!items.length) return '';
     const counts = GR_LEVELS.map(([k, l]) => [l, t.items.filter(x => x.grammar.difficulty === k).length, k]).filter(c => c[1]);
     const done = grDone(items);
-    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(t.section || t.unit)}</span><b>${esc(t.title)}</b><span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span></button>`;
+    const sec = t.twins ? 'Klasse 12 und 13' : grYear(t.band) === 5 ? 'Klasse ' + (t.band + 7) : t.section || t.unit;
+    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(sec)}</span><b>${esc(t.title)}</b><span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span></button>`;
   };
-  const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 6, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${GR_STATE.band === b}" data-gr-band="${b}">${b ? b + '. Lernjahr' : 'Weitere'}${b ? `<small class="band-grade">Klasse ${b + 7}</small>` : ''}</button>`).join('')}</div>`;
+  const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${GR_STATE.band === b}" data-gr-band="${b}">${b ? grYearName(b) : 'Weitere'}${b ? `<small class="band-grade">${grYearGrade(b)}</small>` : ''}</button>`).join('')}</div>`;
   const lvlChips = `<div class="chip-row gr-filter" role="group" aria-label="Stufe">${[['alle', 'Alle Stufen'], ...GR_LEVELS].map(([k, l]) => `<button class="chip" data-gr-level="${k}" aria-pressed="${lvl === k}">${l}</button>`).join('')}</div>`;
   const body = units.length
     ? units
@@ -136,6 +165,9 @@ function grTopicPage() {
     return grOverview();
   }
   const teacher = isTeacher();
+  // Lernjahr 5/6: dasselbe Thema in Klasse 12 und Klasse 13 (eigene Übungen und Merkkasten), umschaltbar
+  const tw = grTwin(t);
+  const twinSeg = tw ? `<div class="ws-seg gr-twin" role="tablist" aria-label="Jahrgangsstufe">${[t, tw].sort((a, b) => a.band - b.band).map(z => `<button role="tab" aria-selected="${z === t}" data-gr-topic="${esc(z.id)}">Klasse ${z.band + 7}<small class="band-grade">${esc(ANNO_NAMES[z.band])} · ${plural(z.items.length, 'Übung', 'Übungen')}</small></button>`).join('')}</div>` : '';
   const row = x => {
     const st = lessonStatus(x);
     const state = st.done ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} richtig` : st.answered ? 'Angefangen' : 'Noch nicht geübt';
@@ -147,7 +179,8 @@ function grTopicPage() {
   }).join('');
   $('main').innerHTML = `<div class="page gr-page">
     <button class="quiet back-link" data-gr-home>Grammatik</button>
-    <header class="page-head"><div class="eyebrow">${esc([t.band ? ANNO_NAMES[t.band] : t.series, t.unit, t.section].filter(Boolean).join(' · '))}</div><h1>${esc(t.title)}</h1>${teacher && t.curriculum ? `<p class="small muted gr-lp"><b>Lehrplan:</b> ${esc(t.curriculum)}</p>` : ''}</header>
+    <header class="page-head"><div class="eyebrow">${esc([t.band ? (grYear(t.band) === 5 ? grYearName(t.band) + (tw ? '' : ' · Klasse ' + (t.band + 7)) : ANNO_NAMES[t.band]) : t.series, t.unit, t.section].filter(Boolean).join(' · '))}</div><h1>${esc(t.title)}</h1>${teacher && t.curriculum ? `<p class="small muted gr-lp"><b>Lehrplan:</b> ${esc(t.curriculum)}</p>` : ''}</header>
+    ${twinSeg}
     ${t.rule ? `<section class="rule-card is-page"><div class="eyebrow">Merkkasten</div>${ruleBodyHTML(t.rule, t.ruleHelp, t.lang)}</section>` : ''}
     ${levels}
   </div>`;

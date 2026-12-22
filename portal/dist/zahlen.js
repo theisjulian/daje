@@ -218,6 +218,7 @@ function nuStart(again) {
   // „Fehler wiederholen“: dieselben Aufgaben, neu gemischt (auch die Antwortmöglichkeiten)
   const items = again ? nuShuffle(again).map(it => (it.options ? { ...it, options: nuShuffle(it.options) } : it)) : Array.from({ length: 10 }, () => nuItem(NU_STATE.mode, NU_STATE.level));
   NU_STATE.quiz = { items, i: 0, good: 0, checked: false, answer: '', res: '', missed: [] };
+  if (typeof weiterMerken === 'function') weiterMerken({ k: 'zahlen', mode: NU_STATE.mode, level: NU_STATE.level });
 }
 function numbersPage() {
   const q = NU_STATE.quiz;

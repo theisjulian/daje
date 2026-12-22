@@ -1,7 +1,7 @@
 /*
  * Prüfungstraining (Bibliothek): alle CILS-Übungen nach Niveau und Prüfungsteil.
  * Quelle: Pakete mit catalog.tags „cils“, also für alle freigegebene (Grundstock oder vom Admin über daje_overrides
- * freigegeben) und die eigenen der Lehrkraft. Erstellt werden sie im CILS-Generator (cils.js, Ansicht „cils“).
+ * freigegeben) und die eigenen der Lehrkraft. Erstellt werden sie unter „CILS-Aufgaben erstellen“ (cils.js, Ansicht „cils“).
  * Administratoren geben einen CILS-Satz mit „Für alle freigeben“ frei (ovrSave je Übung).
  */
 (function () {
@@ -58,7 +58,7 @@
         return `${head}<div class="pt-slot${b.pick[sl.key] ? '' : ' is-empty'}"><span class="pt-slot-n">Prova ${sl.prova}</span><span class="pt-slot-t">${esc(sl.type.it)}</span>${
           xs.length
             ? `<select data-pt-pick="${sl.key}" aria-label="Übung für ${esc(sl.type.it)}, Prova ${sl.prova}"><option value="">– leer lassen –</option>${xs.map(x => `<option value="${esc(x.id)}" ${b.pick[sl.key] === x.id ? 'selected' : ''}>${esc(shortName(x))}</option>`).join('')}</select>`
-            : `<button class="quiet" data-pt-create="${sl.type.id}">Noch keine Übung · im Generator erstellen</button>`
+            : `<button class="quiet" data-pt-create="${sl.type.id}">Noch keine Übung · jetzt erstellen</button>`
         }</div>`;
       })
       .join('');
@@ -98,7 +98,7 @@
     $('main').innerHTML = `<div class="page pt-page">
       <header class="page-head"><div class="eyebrow">CILS · Università per Stranieri di Siena</div><h1>Prüfungstraining</h1><p>Übungen im Format der CILS-Prüfung, nach Niveau und Prüfungsteil: Hören, Lesen, Sprachstrukturen, Schreiben und Sprechen. Alle Texte sind neu geschrieben, keine Originalaufgaben.</p></header>
       <div class="cils-levels pt-levels" role="tablist" aria-label="Niveau">${DajeCILS.LEVELS.map(l => `<button role="tab" aria-selected="${st.level === l}" data-pt-level="${l}"><b>${l}</b><small>${count(l) ? plural(count(l), 'Übung', 'Übungen') : '–'}</small></button>`).join('')}</div>
-      ${teach ? `<div class="pt-teach glass"><div><b>Übungen erstellen und zu Prüfungen bündeln</b><small>Im Generator einzelne Prove erstellen, hier daraus eine ganze Übungsprüfung im Aufbau des Hefts zusammenstellen.</small></div><div class="pt-teach-act"><button class="button primary" data-nav="cils">CILS-Generator</button><button class="button secondary" data-pt-build>Prüfung zusammenstellen</button></div></div>` : ''}
+      ${teach ? `<div class="pt-teach glass"><div><b>Übungen erstellen und zu Prüfungen bündeln</b><small>Einzelne Prove mit KI erstellen, hier daraus eine ganze Übungsprüfung im Aufbau des Hefts zusammenstellen.</small></div><div class="pt-teach-act"><button class="button primary" data-nav="cils">CILS-Aufgaben erstellen</button><button class="button secondary" data-pt-build>Prüfung zusammenstellen</button></div></div>` : ''}
       ${teach && ptBuild && ptBuild.level === st.level ? buildHTML() : ''}
       ${teach ? esamiHTML(st.level) : ''}
       ${
@@ -109,7 +109,7 @@
                 return xs.length ? `<section class="pt-part"><h2>${esc(p.de)} <small>${esc(p.label)}</small></h2><div class="pt-grid">${xs.map(x => ptCard(x, own.has(x.id))).join('')}</div></section>` : '';
               })
               .join('')
-          : `<div class="pt-empty glass"><h2>Auf ${esc(DajeCILS.EXAM[st.level])} gibt es noch keine Übungen.</h2><p class="muted">${teach ? 'Erstelle die ersten mit dem CILS-Generator.' : 'Deine Lehrkraft kann Übungen für dieses Niveau freigeben.'}</p>${teach ? '' : '<div class="pt-empty-go"><button class="button secondary" data-nav="grammatik">Grammatik üben</button><button class="button secondary" data-nav="hoeren">Hörverstehen</button></div>'}</div>`
+          : `<div class="pt-empty glass"><h2>Auf ${esc(DajeCILS.EXAM[st.level])} gibt es noch keine Übungen.</h2><p class="muted">${teach ? 'Erstelle die ersten mit „CILS-Aufgaben erstellen“.' : 'Deine Lehrkraft kann Übungen für dieses Niveau freigeben.'}</p>${teach ? '' : '<div class="pt-empty-go"><button class="button secondary" data-nav="grammatik">Grammatik üben</button><button class="button secondary" data-nav="hoeren">Hörverstehen</button></div>'}</div>`
       }
     </div>`;
   }

@@ -481,7 +481,11 @@ function startVocabularySet(id, mode = 'write') {
     image: w.image
   }));
   if ($('vocabulary-set-dialog')?.open) $('vocabulary-set-dialog').close();
-  start(mode === 'definition' ? words.filter(w => w.def) : words, mode);
+  // „Weitermachen“: Abschnitt (Lektion · Teil) und Buch statt des langen Listentitels
+  const tb = x.catalog?.textbook || {};
+  const unit = /^\d/.test(tb.unit || '') ? 'Lektion ' + tb.unit : tb.unit || '';
+  const meta = tb.section ? { label: [unit, tb.section].filter(Boolean).join(' · '), sub: [(isCourseSeries(tb.series) && ANNO_NAMES[Number(tb.volume)]) || [tb.series, tb.volume].filter(Boolean).join(' '), x.catalog?.grade ? 'Klasse ' + x.catalog.grade : ''].filter(Boolean).join(' · ') } : { label: x.title, sub: x.collection || '' };
+  start(mode === 'definition' ? words.filter(w => w.def) : words, mode, meta);
   view = 'lernen';
   markPortalNav('vokabeln');
 }
