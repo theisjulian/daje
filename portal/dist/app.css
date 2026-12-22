@@ -10129,9 +10129,9 @@ dialog[tabindex='-1']:focus { outline: none; }
   z-index: -1;
   left: 50%;
   top: 58px;
-  width: 210px;
-  height: 210px;
-  margin: -105px 0 0 -105px;
+  width: 164px;
+  height: 164px;
+  margin: -82px 0 0 -82px;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(123, 43, 142, 0.16), rgba(234, 90, 108, 0.08) 55%, transparent);
   filter: blur(6px);
@@ -10149,9 +10149,9 @@ dialog[tabindex='-1']:focus { outline: none; }
 @media (max-width: 860px) {
   :root[data-skin='daje'] .today-side::before {
     top: 42px;
-    width: 150px;
-    height: 150px;
-    margin: -75px 0 0 -75px;
+    width: 112px;
+    height: 112px;
+    margin: -56px 0 0 -56px;
   }
 }
 :root .sheet-grid.actions .ico {
