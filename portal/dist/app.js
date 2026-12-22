@@ -738,3 +738,6 @@ else nav(params.has('kapitel') ? 'lernen' : 'start');
 setInterval(() => {
   if (prefs.skin === 'tag' && prefs.phase === 'auto') applyLook();
 }, 60000);
+// Offline-Betrieb: nur über https (GitHub Pages), nicht lokal und nicht in den Tests.
+if ('serviceWorker' in navigator && location.protocol === 'https:')
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

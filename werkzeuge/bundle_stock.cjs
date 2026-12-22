@@ -83,7 +83,7 @@ if (fs.existsSync(fixDir))
 const list = good.filter(x => !removed.has(x.id));
 const out =
   "'use strict';\n// Automatisch erzeugt von werkzeuge/bundle_stock.cjs. Nicht von Hand ändern.\nconst STOCK_PACKAGES = " +
-  JSON.stringify(list, null, 1) +
+  '[\n' + list.map(x => JSON.stringify(x)).join(',\n') + '\n]' +
   ';\nconst STOCK_REMOVED = ' +
   JSON.stringify([...removed]) +
   ';\n';
