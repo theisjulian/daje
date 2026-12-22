@@ -46,15 +46,15 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Rispondi con il pronome quello / quella / quelli / quelle + colore.",
-   "promptHelp": "Antworte mit dem Pronomen + Farbe.",
+   "prompt": "Rispondi con il pronome quello / quella / quelli / quelle + il colore nella forma giusta.",
+   "promptHelp": "Antworte mit dem Pronomen + Farbe in der richtigen Form.",
    "explanation": "Come pronome: quello, quella, quelli, quelle (non quel, quei).",
    "explanationHelp": "Als Pronomen: quello, quella, quelli, quelle.",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "Quale maglietta vuoi? (rot) – …",
+     "start": "Quale maglietta vuoi? (rosso) – …",
      "acceptedAnswers": [
       "Quella rossa"
      ],
@@ -62,7 +62,7 @@
     },
     {
      "id": "s2",
-     "start": "Quali pantaloni prendi? (schwarz) – …",
+     "start": "Quali pantaloni prendi? (nero) – …",
      "acceptedAnswers": [
       "Quelli neri"
      ],
@@ -70,7 +70,7 @@
     },
     {
      "id": "s3",
-     "start": "Quale cappello ti piace? (blau) – …",
+     "start": "Quale cappello ti piace? (blu) – …",
      "acceptedAnswers": [
       "Quello blu"
      ],
@@ -78,7 +78,7 @@
     },
     {
      "id": "s4",
-     "start": "Quali scarpe compri? (weiß) – …",
+     "start": "Quali scarpe compri? (bianco) – …",
      "acceptedAnswers": [
       "Quelle bianche"
      ],
@@ -86,7 +86,7 @@
     },
     {
      "id": "s5",
-     "start": "Quale gonna provi? (grün) – …",
+     "start": "Quale gonna provi? (verde) – …",
      "acceptedAnswers": [
       "Quella verde"
      ],
@@ -94,7 +94,7 @@
     },
     {
      "id": "s6",
-     "start": "Quali calzini vuoi? (gelb) – …",
+     "start": "Quali calzini vuoi? (giallo) – …",
      "acceptedAnswers": [
       "Quelli gialli"
      ],
@@ -102,16 +102,15 @@
     },
     {
      "id": "s7",
-     "start": "Quale vestito porti? (lila) – …",
+     "start": "Quale vestito porti? (viola) – …",
      "acceptedAnswers": [
-      "Quello viola",
-      "Quello lilla"
+      "Quello viola"
      ],
      "modelAnswer": "Quello viola."
     },
     {
      "id": "s8",
-     "start": "Quali felpe ti piacciono? (grau) – …",
+     "start": "Quali felpe ti piacciono? (grigio) – …",
      "acceptedAnswers": [
       "Quelle grigie"
      ],

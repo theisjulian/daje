@@ -41,8 +41,8 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 22,
-  "rule": "Con i **parenti al singolare** non c’è l’articolo: _mia madre, tuo padre, suo fratello, nostra zia._\n**Con l’articolo** il possessivo sta\n- al **plurale**: _i miei fratelli, le sue cugine_\n- con **loro**: _il loro padre_\n- con le parole affettuose e con un aggettivo davanti al nome: _la mia mamma, il mio papà, la mia piccola sorella_\n- con _famiglia_: _la mia famiglia_",
-  "ruleHelp": "Bei **Verwandten im Singular** steht **kein Artikel**: _mia madre, tuo padre, suo fratello._\n**Mit Artikel** im **Plural** (_i miei fratelli_), mit **loro** (_il loro padre_), bei Koseformen und mit Adjektiv (_la mia mamma, la mia piccola sorella_) und bei _famiglia_ (_la mia famiglia_)."
+  "rule": "Con i **parenti al singolare** non c’è l’articolo: _mia madre, tuo padre, suo fratello, nostra zia._\n**Con l’articolo** il possessivo sta\n- al **plurale**: _i miei fratelli, le sue cugine_\n- con **loro**: _il loro padre_\n- con le forme affettuose (diminutivi) e con un aggettivo davanti al nome: _il mio fratellino, la mia sorellina, la mia piccola sorella_\n- con _famiglia_: _la mia famiglia_\n\n_mamma_ e _papà_: si dice **la mia mamma** e anche **mia mamma** (tutte e due vanno bene).",
+  "ruleHelp": "Bei **Verwandten im Singular** steht **kein Artikel**: _mia madre, tuo padre, suo fratello._\n**Mit Artikel** im **Plural** (_i miei fratelli_), mit **loro** (_il loro padre_), bei Verkleinerungsformen und mit Adjektiv vor dem Nomen (_il mio fratellino, la mia piccola sorella_) und bei _famiglia_ (_la mia famiglia_).\nBei _mamma_ und _papà_ geht beides: _la mia mamma_ und _mia mamma_."
  },
  "questions": [
   {
@@ -55,10 +55,10 @@
   },
   {
    "id": "q2",
-   "prompt": "E adesso completa.",
-   "promptHelp": "Und jetzt ergänze.",
+   "prompt": "E adesso completa con i possessivi.",
+   "promptHelp": "Und jetzt ergänze die Possessivbegleiter.",
    "type": "gap_fill",
-   "text": "[[g1]] famiglia abita a Monaco.\n[[g2]] madre lavora in un ospedale.\n[[g3]] nonni abitano in campagna.\n[[g4]] fratello piccolo ha sei anni.",
+   "text": "(io) [[g1]] famiglia abita a Monaco.\n(io) [[g2]] madre lavora in un ospedale.\n(io) [[g3]] nonni abitano in campagna.\n(io) [[g4]] fratello piccolo ha sei anni.",
    "gaps": [
     {
      "id": "g1",

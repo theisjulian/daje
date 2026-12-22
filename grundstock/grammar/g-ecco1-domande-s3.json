@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 3,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -52,6 +52,51 @@
    "type": "open_answer",
    "modelAnswer": "Come stai? Di dove sei? Quanti anni hai? Dove abiti adesso? Quando hai cominciato a cantare? Perché ami la musica? Qual è la tua canzone preferita? Che cosa fai nel tempo libero?",
    "lines": 8
+  },
+  {
+   "id": "q2",
+   "prompt": "Controlla: quale parola interrogativa?",
+   "promptHelp": "Prüfe: welches Fragewort?",
+   "type": "gap_choice",
+   "text": "[[g1]] vai in tour? – Con la mia band.\n[[g2]] canzoni hai scritto? – Più di cento.\n[[g3]] sono i tuoi cantanti preferiti? – Mina e Lucio Dalla.\n[[g4]] canti in italiano? – Perché è la mia lingua.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "Con chi",
+      "Chi",
+      "Che cosa"
+     ],
+     "answer": "Con chi"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "Quante",
+      "Quanti",
+      "Quanto"
+     ],
+     "answer": "Quante"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "Quali",
+      "Quale",
+      "Qual"
+     ],
+     "answer": "Quali"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "Perché",
+      "Quando",
+      "Come"
+     ],
+     "answer": "Perché"
+    }
+   ]
   }
  ]
 }

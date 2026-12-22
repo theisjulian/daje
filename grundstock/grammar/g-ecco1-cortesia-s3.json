@@ -55,21 +55,21 @@
   },
   {
    "id": "q2",
-   "prompt": "E adesso scrivi in forma di cortesia.",
-   "promptHelp": "Und jetzt in der Höflichkeitsform.",
+   "prompt": "E adesso trasforma in forma di cortesia (Lei).",
+   "promptHelp": "Und jetzt in die Höflichkeitsform (Lei).",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "Gib mir zwei Äpfel! → …",
+     "start": "Dammi due mele, per favore! → …",
      "acceptedAnswers": [
       "Mi dia due mele"
      ],
-     "modelAnswer": "Mi dia due mele, per favore."
+     "modelAnswer": "Mi dia due mele, per favore!"
     },
     {
      "id": "s2",
-     "start": "Entschuldigung! (zu einem Herrn) → …",
+     "start": "Scusa! (a un signore) → …",
      "acceptedAnswers": [
       "Scusi"
      ],
@@ -77,25 +77,19 @@
     },
     {
      "id": "s3",
-     "start": "Können Sie mir helfen? → …",
+     "start": "Senti, dov’è la cassa? → …",
      "acceptedAnswers": [
-      "Può aiutarmi",
-      "Potrebbe aiutarmi",
-      "Mi può aiutare",
-      "Mi potrebbe aiutare"
+      "Senta"
      ],
-     "modelAnswer": "Può aiutarmi?"
+     "modelAnswer": "Senta, dov’è la cassa?"
     },
     {
      "id": "s4",
-     "start": "Ich hätte gern ein Wasser. → …",
+     "start": "Voglio un’acqua! (più gentile) → …",
      "acceptedAnswers": [
-      "Vorrei un’acqua",
-      "Vorrei una bottiglia d’acqua",
-      "Vorrei dell’acqua",
-      "Vorrei un bicchiere d’acqua"
+      "Vorrei"
      ],
-     "modelAnswer": "Vorrei un’acqua."
+     "modelAnswer": "Vorrei un’acqua, per favore."
     }
    ]
   }

@@ -47,13 +47,13 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi l’indovinello con che: «È un animale che …».",
-   "promptHelp": "Schreibe das Rätsel mit che.",
+   "prompt": "Scrivi l’indovinello con che e il verbo al presente: «È un animale / una cosa / una persona che …».",
+   "promptHelp": "Schreibe das Rätsel mit che und dem Verb im Präsens.",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "(il gatto: dice «miao»)",
+     "start": "(il gatto: dire «miao»)",
      "acceptedAnswers": [
       "è un animale che dice miao"
      ],
@@ -61,7 +61,7 @@
     },
     {
      "id": "s2",
-     "start": "(il frigorifero: tiene fresco il cibo)",
+     "start": "(il frigorifero: tenere fresco il cibo)",
      "acceptedAnswers": [
       "è una cosa che tiene fresco il cibo",
       "è un oggetto che tiene fresco il cibo",
@@ -71,7 +71,7 @@
     },
     {
      "id": "s3",
-     "start": "(la prof: insegna a scuola)",
+     "start": "(la prof: insegnare a scuola)",
      "acceptedAnswers": [
       "è una persona che insegna a scuola"
      ],
@@ -79,7 +79,7 @@
     },
     {
      "id": "s4",
-     "start": "(la penna: serve per scrivere)",
+     "start": "(la penna: servire per scrivere)",
      "acceptedAnswers": [
       "è una cosa che serve per scrivere",
       "è un oggetto che serve per scrivere"
@@ -88,7 +88,7 @@
     },
     {
      "id": "s5",
-     "start": "(il cane: abbaia)",
+     "start": "(il cane: abbaiare)",
      "acceptedAnswers": [
       "è un animale che abbaia"
      ],
@@ -96,7 +96,7 @@
     },
     {
      "id": "s6",
-     "start": "(il medico: lavora in ospedale)",
+     "start": "(il medico: lavorare in ospedale)",
      "acceptedAnswers": [
       "è una persona che lavora in ospedale"
      ],
@@ -104,7 +104,7 @@
     },
     {
      "id": "s7",
-     "start": "(il letto: usiamo per dormire)",
+     "start": "(il letto: noi / usare per dormire)",
      "acceptedAnswers": [
       "è una cosa che usiamo per dormire",
       "è un mobile che usiamo per dormire",
@@ -114,7 +114,7 @@
     },
     {
      "id": "s8",
-     "start": "(il pesce: vive nell’acqua)",
+     "start": "(il pesce: vivere nell’acqua)",
      "acceptedAnswers": [
       "è un animale che vive nell’acqua"
      ],

@@ -63,7 +63,7 @@
      "id": "s2",
      "start": "(Marco / dormire)",
      "acceptedAnswers": [
-      "Marco sta dormendo"
+      "sta dormendo"
      ],
      "modelAnswer": "Marco sta dormendo."
     },
@@ -87,7 +87,7 @@
      "id": "s5",
      "start": "(le ragazze / fare shopping)",
      "acceptedAnswers": [
-      "Le ragazze stanno facendo shopping"
+      "stanno facendo shopping"
      ],
      "modelAnswer": "Le ragazze stanno facendo shopping."
     },
@@ -103,7 +103,7 @@
      "id": "s7",
      "start": "(la prof / spiegare la regola)",
      "acceptedAnswers": [
-      "La prof sta spiegando la regola"
+      "sta spiegando la regola"
      ],
      "modelAnswer": "La prof sta spiegando la regola."
     },
@@ -111,7 +111,7 @@
      "id": "s8",
      "start": "(i ragazzi / correre al parco)",
      "acceptedAnswers": [
-      "I ragazzi stanno correndo al parco"
+      "stanno correndo al parco"
      ],
      "modelAnswer": "I ragazzi stanno correndo al parco."
     }

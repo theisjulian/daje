@@ -55,13 +55,13 @@
   },
   {
    "id": "q2",
-   "prompt": "E adesso scrivi in italiano.",
-   "promptHelp": "Und jetzt auf Italienisch.",
+   "prompt": "E adesso scrivi la quantità in lettere.",
+   "promptHelp": "Und jetzt die Menge in Worten.",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "(2 Liter Wasser)",
+     "start": "(2 l / acqua)",
      "acceptedAnswers": [
       "due litri d’acqua",
       "due litri di acqua"
@@ -70,7 +70,7 @@
     },
     {
      "id": "s2",
-     "start": "(500 g Nudeln)",
+     "start": "(500 g / pasta)",
      "acceptedAnswers": [
       "mezzo chilo di pasta",
       "cinque etti di pasta",
@@ -81,21 +81,18 @@
     },
     {
      "id": "s3",
-     "start": "(1 Packung Kekse)",
+     "start": "(1 pacco / biscotti)",
      "acceptedAnswers": [
-      "un pacco di biscotti",
-      "una scatola di biscotti",
-      "un pacchetto di biscotti"
+      "un pacco di biscotti"
      ],
      "modelAnswer": "un pacco di biscotti"
     },
     {
      "id": "s4",
-     "start": "(300 g Schinken)",
+     "start": "(300 g / prosciutto)",
      "acceptedAnswers": [
       "tre etti di prosciutto",
-      "trecento grammi di prosciutto",
-      "300 grammi di prosciutto"
+      "trecento grammi di prosciutto"
      ],
      "modelAnswer": "tre etti di prosciutto"
     }

@@ -47,53 +47,53 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Abbina la quantità al prodotto.",
-   "promptHelp": "Was passt zusammen?",
+   "prompt": "Abbina la quantità alla parola italiana.",
+   "promptHelp": "Welche Mengenangabe passt?",
    "type": "matching",
    "pairs": [
     {
      "id": "p1",
-     "left": "un litro di",
-     "right": "latte"
+     "left": "100 g",
+     "right": "un etto"
     },
     {
      "id": "p2",
-     "left": "un chilo di",
-     "right": "mele"
+     "left": "200 g",
+     "right": "due etti"
     },
     {
      "id": "p3",
-     "left": "un etto di",
-     "right": "prosciutto"
+     "left": "250 g",
+     "right": "due etti e mezzo"
     },
     {
      "id": "p4",
-     "left": "una bottiglia di",
-     "right": "acqua"
+     "left": "500 g",
+     "right": "mezzo chilo"
     },
     {
      "id": "p5",
-     "left": "un pacco di",
-     "right": "pasta"
+     "left": "1 kg",
+     "right": "un chilo"
     },
     {
      "id": "p6",
-     "left": "una scatola di",
-     "right": "uova"
+     "left": "1 l",
+     "right": "un litro"
     },
     {
      "id": "p7",
-     "left": "una fetta di",
-     "right": "torta"
+     "left": "2 l",
+     "right": "due litri"
     },
     {
      "id": "p8",
-     "left": "un mazzo di",
-     "right": "basilico"
+     "left": "0,5 l",
+     "right": "mezzo litro"
     }
    ],
    "distractors": [
-    "scarpe"
+    "un etto e mezzo"
    ]
   }
  ]

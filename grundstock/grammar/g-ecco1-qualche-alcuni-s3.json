@@ -61,19 +61,19 @@
    "items": [
     {
      "id": "s1",
-     "start": "alcuni giorni",
+     "start": "alcuni musei",
      "acceptedAnswers": [
-      "qualche giorno"
+      "qualche museo"
      ],
-     "modelAnswer": "qualche giorno"
+     "modelAnswer": "qualche museo"
     },
     {
      "id": "s2",
-     "start": "alcune volte",
+     "start": "alcune sere",
      "acceptedAnswers": [
-      "qualche volta"
+      "qualche sera"
      ],
-     "modelAnswer": "qualche volta"
+     "modelAnswer": "qualche sera"
     },
     {
      "id": "s3",

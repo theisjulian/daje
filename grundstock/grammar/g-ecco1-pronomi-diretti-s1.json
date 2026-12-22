@@ -50,7 +50,7 @@
    "prompt": "Correggi i pronomi sbagliati.",
    "promptHelp": "Korrigiere die falschen Pronomen.",
    "type": "error_correction",
-   "text": "Il formaggio? [[g1]] compro io.\nLe scarpe? [[g2]] provo subito.\nI biscotti? [[g3]] mangiamo tutti.\nLa gonna? Non [[g4]] voglio.\nMarco? [[g5]] vedo domani.\nLe amiche? [[g6]] invito sabato.\nIl latte? Non [[g7]] bevo.\nI pantaloni? [[g8]] prendo blu.",
+   "text": "Il formaggio? [[g1]] compro io.\nLe scarpe? [[g2]] provo subito.\nI biscotti? [[g3]] mangiamo tutti.\nLa gonna? Non [[g4]] voglio.\nMarco? [[g5]] vedo domani.\nLe amiche? [[g6]] invito sabato.\nIl latte? Non [[g7]] bevo.\nI pantaloni? [[g8]] compro domani.",
    "errors": [
     {
      "id": "g1",

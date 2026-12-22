@@ -55,7 +55,7 @@
      "id": "s1",
      "start": "Esci stasera? (sì) – …",
      "acceptedAnswers": [
-      "Sì, esco"
+      "esco"
      ],
      "modelAnswer": "Sì, esco stasera."
     },
@@ -63,7 +63,7 @@
      "id": "s2",
      "start": "Uscite con noi? (sì) – …",
      "acceptedAnswers": [
-      "Sì, usciamo"
+      "usciamo"
      ],
      "modelAnswer": "Sì, usciamo con voi."
     },
@@ -116,7 +116,8 @@
      "id": "s8",
      "start": "Esce spesso tua sorella? (sì) – …",
      "acceptedAnswers": [
-      "Sì, esce spesso"
+      "esce spesso",
+      "esce"
      ],
      "modelAnswer": "Sì, esce spesso."
     }

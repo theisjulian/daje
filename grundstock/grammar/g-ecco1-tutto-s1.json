@@ -50,7 +50,7 @@
    "prompt": "Correggi gli otto errori.",
    "promptHelp": "Korrigiere die acht Fehler.",
    "type": "error_correction",
-   "text": "[[g1]] i ragazzi sono in spiaggia.\n[[g2]] le sere usciamo.\nHo mangiato [[g3]] la pizza.\n[[g4]] il giorno piove.\nViene [[g5]] la classe.\n[[g6]] miei amici sono qui.\nStudio [[g7]] pomeriggio.\n[[g8]] le mie cugine abitano a Napoli.",
+   "text": "[[g1]] i ragazzi sono in spiaggia.\n[[g2]] le domeniche andiamo al mare.\nHo mangiato [[g3]] la pizza.\n[[g4]] il giorno piove.\nViene [[g5]] la classe.\n[[g6]] miei amici sono qui.\nStudio [[g7]] pomeriggio.\n[[g8]] le mie cugine abitano a Napoli.",
    "errors": [
     {
      "id": "g1",

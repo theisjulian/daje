@@ -109,11 +109,11 @@
     },
     {
      "id": "s8",
-     "start": "Ho due cugini. I cugini abitano a Milano. → Ho due cugini …",
+     "start": "Ho due cugini. I cugini abitano a Torino. → Ho due cugini …",
      "acceptedAnswers": [
-      "che abitano a Milano"
+      "che abitano a Torino"
      ],
-     "modelAnswer": "Ho due cugini che abitano a Milano."
+     "modelAnswer": "Ho due cugini che abitano a Torino."
     }
    ]
   }
