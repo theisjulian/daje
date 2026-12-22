@@ -1,0 +1,135 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-modi-frase-s2",
+ "title": "Riformula",
+ "language": "it",
+ "level": "B2",
+ "description": "Indicativo o congiuntivo? Relative, comparative e principali · Riformula · livello difficile.",
+ "topics": [
+  "Indicativo o congiuntivo? Relative, comparative e principali",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quinto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 · indicativo vs. congiuntivo nelle proposizioni relative, comparative e principali"
+ },
+ "grammar": {
+  "topic": "it12-modi-frase",
+  "topicTitle": "Indicativo o congiuntivo? Relative, comparative e principali",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 42,
+  "rule": "**1. Frasi relative**\n- **indicativo**: la persona o la cosa **esiste ed è nota**: _Ho un’amica che **parla** quattro lingue._\n- **congiuntivo**: descriviamo una **caratteristica cercata o desiderata** (non sappiamo se esiste), dopo una **negazione** (_non c’è nessuno che …_), dopo il **superlativo** e dopo **il primo, l’ultimo, l’unico, il solo**:\n_Cerchiamo un volontario che **parli** tedesco._ · _Non c’è nessuno che **sappia** la risposta._ · _È il libro più bello che io **abbia** mai letto._\nNel parlato dopo il superlativo e dopo _l’unico_ si sente anche l’indicativo; nello **scritto curato** si usa il congiuntivo.\n**2. Frasi comparative**\n- **più / meno … di quanto (non)** + **congiuntivo**: _L’esame è stato più facile **di quanto pensassi**._ (il _non_ è facoltativo e non nega niente)\n- **come / proprio come** + **indicativo**: _È andata proprio **come pensavo**._\n**3. Frasi principali** (di solito con l’indicativo). Il congiuntivo esprime:\n| un **desiderio** (spesso con _magari_) | _**Magari fosse** vero!_ · _**Avessi** più tempo!_ |\n| un **permesso** o un’**esortazione** (3ª persona) | _**Che entri** pure!_ · _Chi vuole parlare, **parli**!_ |\n| un **dubbio** (domanda con _che_) | _**Che sia** già partito?_ |",
+  "ruleHelp": "**Relativsätze:** Indikativ, wenn es die Person/Sache wirklich gibt und sie bekannt ist (_Ho un’amica che parla …_). Konjunktiv, wenn eine **gesuchte oder gewünschte Eigenschaft** beschrieben wird (_Cerchiamo un volontario che parli tedesco._), nach Verneinung (_Non c’è nessuno che sappia …_), nach dem **Superlativ** und nach _il primo / l’ultimo / l’unico / il solo_. Im gesprochenen Italienisch hört man dort auch den Indikativ – im sorgfältigen Schriftitalienisch steht der Konjunktiv.\n**Vergleichssätze:** _più / meno … di quanto (non)_ + Konjunktiv (_più facile di quanto pensassi_ – leichter, als ich dachte); _come_ + Indikativ (_come pensavo_ – wie ich dachte).\n**Hauptsätze mit Konjunktiv:** Wunsch (_Magari fosse vero!_ – Wenn es doch wahr wäre!), Erlaubnis/Aufforderung in der 3. Person (_Che entri pure!_ – Soll er/sie ruhig hereinkommen!), Zweifel (_Che sia già partito?_ – Ob er wohl schon weg ist?)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Riformula con la struttura indicata.",
+   "promptHelp": "Formuliere mit der angegebenen Struktur um.",
+   "explanation": "di quanto + congiuntivo imperfetto o trapassato dopo un tempo passato; nessuno che / il più … che / una persona che (cercata) + congiuntivo; magari + congiuntivo imperfetto; che + congiuntivo per il dubbio e il permesso.",
+   "explanationHelp": "di quanto + Konjunktiv (Vergangenheit: imperfetto/trapassato); nach Verneinung, Superlativ, gesuchter Eigenschaft Konjunktiv; magari + congiuntivo imperfetto; che + Konjunktiv für Zweifel und Erlaubnis.",
+   "type": "sentence_completion",
+   "items": [
+    {
+     "id": "s1",
+     "start": "Mi aspettavo una gita noiosa, invece è stata bellissima. → La gita è stata più bella di quanto …",
+     "acceptedAnswers": [
+      "mi aspettassi",
+      "mi fossi aspettato",
+      "mi fossi aspettata"
+     ],
+     "modelAnswer": "La gita è stata più bella di quanto mi aspettassi."
+    },
+    {
+     "id": "s2",
+     "start": "Con questa pioggia nessuno ha voglia di uscire. → Non c’è nessuno che …",
+     "acceptedAnswers": [
+      "abbia"
+     ],
+     "modelAnswer": "Non c’è nessuno che abbia voglia di uscire con questa pioggia."
+    },
+    {
+     "id": "s3",
+     "start": "Non ho mai mangiato una pizza così buona. → È la pizza più buona che io …",
+     "acceptedAnswers": [
+      "abbia mai mangiato",
+      "abbia mangiato"
+     ],
+     "modelAnswer": "È la pizza più buona che io abbia mai mangiato."
+    },
+    {
+     "id": "s4",
+     "start": "Vorrei tanto che i miei amici venissero con me. → Magari …",
+     "acceptedAnswers": [
+      "venissero"
+     ],
+     "modelAnswer": "Magari i miei amici venissero con me!"
+    },
+    {
+     "id": "s5",
+     "start": "Forse Giulia ha dimenticato l’appuntamento? Me lo chiedo. → Che Giulia …",
+     "acceptedAnswers": [
+      "abbia dimenticato"
+     ],
+     "modelAnswer": "Che Giulia abbia dimenticato l’appuntamento?"
+    },
+    {
+     "id": "s6",
+     "start": "Non mi importa se vanno via: possono andare. → Che …",
+     "acceptedAnswers": [
+      "vadano",
+      "se ne vadano"
+     ],
+     "modelAnswer": "Che se ne vadano pure!"
+    },
+    {
+     "id": "s7",
+     "start": "Ci serve una persona; deve conoscere bene l’inglese. → Ci serve una persona che …",
+     "acceptedAnswers": [
+      "conosca"
+     ],
+     "modelAnswer": "Ci serve una persona che conosca bene l’inglese."
+    },
+    {
+     "id": "s8",
+     "start": "Credevo che la riunione durasse meno. → La riunione è durata più di quanto …",
+     "acceptedAnswers": [
+      "credessi",
+      "pensassi",
+      "avessi creduto",
+      "avessi pensato"
+     ],
+     "modelAnswer": "La riunione è durata più di quanto credessi."
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Vergleicht: _Cerco una ragazza che parla cinese._ – _Cerco una ragazza che parli cinese._ Welche Person kennt der Sprecher schon?",
+   "Formuliere einen Wunsch für die Sommerferien mit _Magari …!_"
+  ]
+ }
+}

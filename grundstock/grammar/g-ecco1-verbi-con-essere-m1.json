@@ -1,0 +1,125 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-verbi-con-essere-m1",
+ "title": "La gita al lago",
+ "language": "it",
+ "level": "A2",
+ "description": "È costato, è durato: altri verbi con essere · La gita al lago · livello medio.",
+ "topics": [
+  "È costato, è durato: altri verbi con essere",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · passato prossimo: Verben mit anderem Hilfsverb als im Deutschen (costare, bastare, piacere, cominciare, finire)"
+ },
+ "grammar": {
+  "topic": "ecco1-verbi-con-essere",
+  "topicTitle": "È costato, è durato: altri verbi con essere",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 11,
+  "rule": "Alcuni verbi fanno il passato prossimo con **essere**, anche se in tedesco si usa „haben“:\n| **costare** | _Il biglietto **è costato** dieci euro._ |\n| **durare** | _Il concerto **è durato** due ore._ |\n| **bastare** | _Un panino non mi **è bastato**._ |\n| **piacere** | _La gita mi **è piaciuta**._ |\n| **sembrare** | _Il test mi **è sembrato** facile._ |\nCon essere il participio **concorda con il soggetto**: _la pizza è costat**a**, i biglietti sono costat**i**, le vacanze sono durat**e**_.\nAnche **succedere** va con essere: _Che cosa **è successo**?_\n\n**cominciare** e **finire** hanno due possibilità:\n- **senza oggetto** → **essere**: _La lezione **è cominciata** alle otto._ · _Il film **è finito** tardi._\n- **con un oggetto** → **avere**: _**Ho cominciato** un libro nuovo._ · _Luca **ha finito** i compiti._",
+  "ruleHelp": "Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen „haben“ sagt: **costare** (hat gekostet), **durare** (hat gedauert), **bastare** (hat gereicht), **piacere** (hat gefallen), **sembrare** (hat … gewirkt / kam mir … vor). Das Partizip richtet sich dann nach dem **Subjekt**: _la pizza è costata, le vacanze sono durate_.\n**succedere** (passieren) geht wie im Deutschen mit „sein“: _Che cosa è successo?_ – Was ist passiert?\n**cominciare / finire:** Fängt **etwas** an oder hört **etwas** auf (kein Objekt), dann **essere**: _La lezione è cominciata._ Fängt **jemand etwas** an (mit Objekt), dann **avere**: _Ho cominciato un libro._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Completa il racconto con il passato prossimo.",
+   "promptHelp": "Ergänze die Erzählung mit dem passato prossimo.",
+   "explanation": "Soggetto + essere: la gita è cominciata/finita, il viaggio è durato, i panini sono bastati, la pizza è costata. Con oggetto: abbiamo cominciato la giornata, il prof ha finito la visita.",
+   "explanationHelp": "Mit essere passt sich das Partizip an das Subjekt an; mit Objekt (la giornata, la visita) → avere.",
+   "type": "gap_fill",
+   "text": "Sabato la gita al lago (cominciare) [[g1]] presto, alle sette.\nIl viaggio in treno (durare) [[g2]] un’ora e mezza.\nNoi (cominciare) [[g3]] la giornata con una passeggiata.\nA pranzo i panini non (bastare) [[g4]] e abbiamo comprato una pizza.\nLa pizza (costare) [[g5]] dodici euro.\nIl giro in barca mi (piacere) [[g6]] tantissimo.\nIl prof (finire) [[g7]] la visita con una foto di gruppo.\nLa gita (finire) [[g8]] alle sei.\nAl ritorno Giulia ha chiesto: «Che cosa (succedere) [[g9]]?» Il treno è arrivato con quaranta minuti di ritardo.\nMa la giornata ci (sembrare) [[g10]] bellissima lo stesso.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "è cominciata"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "è durato"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "abbiamo cominciato"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "sono bastati"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "è costata"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "è piaciuto"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "ha finito"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "è finita"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "è successo"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "è sembrata"
+     ]
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Was hat dein letztes Paar Schuhe gekostet? Wie lange hat dein letzter Ausflug gedauert? Sag es auf Italienisch: _Le scarpe sono costate … / La gita è durata …_",
+   "Vergleiche: _Il film è finito._ – _Ho finito il film._ Wer macht hier etwas?"
+  ]
+ }
+}

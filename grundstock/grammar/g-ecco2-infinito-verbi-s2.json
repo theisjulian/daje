@@ -1,0 +1,154 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-infinito-verbi-s2",
+ "title": "I buoni propositi di Marta",
+ "language": "it",
+ "level": "A2",
+ "description": "Cominciare a, cercare di, bisogna: verbo + infinito · I buoni propositi di Marta · livello difficile.",
+ "topics": [
+  "Cominciare a, cercare di, bisogna: verbo + infinito",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Infinitivanschluss nach Verben und unpersönlichen Ausdrücken (cominciare a, cercare di, bisogna …)"
+ },
+ "grammar": {
+  "topic": "ecco2-infinito-verbi",
+  "topicTitle": "Cominciare a, cercare di, bisogna: verbo + infinito",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 12,
+  "rule": "Dopo molti verbi segue un **infinito**. Ma attenzione alla **preposizione**:\n| **a** + infinito | cominciare **a**, continuare **a**, imparare **a**, provare **a**, riuscire **a**, aiutare qualcuno **a** | _Ho cominciato **a** studiare._ |\n| **di** + infinito | finire **di**, smettere **di**, cercare **di**, decidere **di**, dimenticare **di**, sperare **di**, avere voglia / paura **di** | _Ho smesso **di** fumare._ |\n| **senza preposizione** | dovere, potere, volere, sapere, preferire; **bisogna**, **è importante**, **è meglio**, **è necessario** | _Bisogna studiare._ · _È importante dormire._ |\nDavanti a una vocale spesso si scrive **ad**: _Comincio **ad** andare in palestra._\n**provare a** = fare un tentativo (ausprobieren) · **cercare di** = fare uno sforzo (sich bemühen). In tedesco tutti e due: „versuchen“.",
+  "ruleHelp": "Nach vielen Verben folgt ein **Infinitiv** – aber mit unterschiedlicher Präposition:\n- **a**: cominciare, continuare, imparare, provare, riuscire, aiutare qualcuno → _Ho cominciato a studiare._\n- **di**: finire, smettere, cercare, decidere, dimenticare, sperare, avere voglia / paura → _Ho smesso di fumare._\n- **ohne Präposition**: dovere, potere, volere, sapere, preferire und unpersönliche Ausdrücke wie **bisogna**, **è importante**, **è meglio**, **è necessario** → _Bisogna studiare._ _È importante dormire._\nAnders als im Deutschen („Es ist wichtig, **zu** schlafen“) steht nach _è importante_ **kein** di. Vor Vokal oft **ad**: _ad andare_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Leggi il testo e scegli la forma giusta.",
+   "promptHelp": "Lies den Text und wähle die richtige Form.",
+   "explanation": "decidere / avere intenzione / smettere + di; cominciare / riuscire / imparare + a; volere, è importante, bisogna + infinito senza preposizione.",
+   "explanationHelp": "decidere, avere intenzione, smettere + di; cominciare, riuscire, imparare + a; volere, è importante, bisogna ohne Präposition.",
+   "type": "gap_choice",
+   "text": "A gennaio Marta ha deciso [[g1]] alcune abitudini.\nPrima di tutto vuole [[g2]] di più, perché la mattina è sempre stanca.\nPoi ha intenzione [[g3]] [[g4]] il telefono a letto.\nIl medico dice che è importante [[g5]] un po’ di sport ogni giorno.\nCosì Marta ha cominciato [[g6]] a scuola in bicicletta.\nAll’inizio non riusciva [[g7]] sulla collina senza fermarsi, ma adesso ci riesce.\nPer non dimenticare niente, ha imparato [[g8]] una lista ogni sera.\nSecondo lei bisogna [[g9]] pazienza: le abitudini non cambiano in un giorno.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "di cambiare",
+      "a cambiare",
+      "cambiare"
+     ],
+     "answer": "di cambiare"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "dormire",
+      "di dormire",
+      "a dormire"
+     ],
+     "answer": "dormire"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "di smettere",
+      "a smettere",
+      "smettere"
+     ],
+     "answer": "di smettere"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "di guardare",
+      "a guardare",
+      "guardare"
+     ],
+     "answer": "di guardare"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "fare",
+      "di fare",
+      "a fare"
+     ],
+     "answer": "fare"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "ad andare",
+      "di andare",
+      "andare"
+     ],
+     "answer": "ad andare"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "a salire",
+      "di salire",
+      "salire"
+     ],
+     "answer": "a salire"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "a scrivere",
+      "di scrivere",
+      "scrivere"
+     ],
+     "answer": "a scrivere"
+    },
+    {
+     "id": "g9",
+     "options": [
+      "avere",
+      "di avere",
+      "ad avere"
+     ],
+     "answer": "avere"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Scrivi quattro o cinque frasi sui tuoi propositi per il prossimo anno scolastico. Usa almeno tre di queste espressioni: ho deciso di, voglio, cercherò di, comincerò a, bisogna, è importante.",
+   "promptHelp": "Schreibe vier oder fünf Sätze über deine Vorsätze für das nächste Schuljahr. Verwende mindestens drei der Ausdrücke.",
+   "type": "open_answer",
+   "modelAnswer": "Quest’anno ho deciso di organizzarmi meglio. Voglio fare i compiti subito dopo pranzo e cercherò di non lasciare tutto all’ultimo momento. Comincerò a leggere un libro italiano al mese. Secondo me è importante dormire abbastanza, quindi bisogna spegnere il telefono alle dieci.",
+   "lines": 5
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Was hast du dieses Jahr angefangen, was hast du aufgehört? _Ho cominciato a … / Ho smesso di …_",
+   "Sammelt Verben auf drei Kärtchen: **a** – **di** – **ohne**."
+  ]
+ }
+}
