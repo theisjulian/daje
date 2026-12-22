@@ -15,7 +15,7 @@ portal/dist/            Web-App (unverändert die Quelle, auch für die App)
 ios-app/
   package.json          Capacitor und Plugins, exakt gepinnt, mit package-lock.json
   capacitor.config.json appId, Startbildschirm (launchAutoHide: false), Statusleiste
-  scripts/web-kopieren.cjs  portal/dist → ios-app/www (ohne CNAME, robots.txt, sw.js, yt.html),
+  scripts/web-kopieren.cjs  portal/dist → ios-app/www (ohne CNAME, robots.txt, sw.js, yt.html, versionen.json),
                             setzt native.css/native.js in index.html der Kopie
   scripts/icons.cjs     App-Icon und Startbildschirm-Bilder (Playwright aus portal/node_modules)
   web/native.js         alles, was nur in der App gilt (siehe „Native Funktionen“)
@@ -61,6 +61,12 @@ nur für Konto/Klassensitzungen (Supabase), YouTube-Videos, Audiodateien fremder
    (Safari-Ansicht); iPad in allen Ausrichtungen mit Split View und Slide Over; iPhone im Hochformat; Wischen vom linken
    Rand = Zurück (`allowsBackForwardNavigationGestures` in `DajeDruck.swift`); Inhalt beginnt unter der Statusleiste,
    beim Scrollen liegt ein Glasstreifen darüber (Block „Geräte“ am Ende von `app.css`, nur `html.native-app`).
+   Eigene Dateien, die die Web-App in einem neuen Fenster öffnet (Lizenztexte `vendor/…`, CILS-Aufträge
+   `imports/cils/….md`), zeigt die Safari-Ansicht von der Webfassung (WKWebView öffnet `target="_blank"` nicht).
+   Textgröße (Einstellungen → Darstellung: normal / groß / sehr groß) ersetzt das in der App gesperrte Zoomen.
+9. **Beamer-Ansicht nur auf dem iPad** (Lehrkräfte, ab 861 px Breite): mit AirPlay-Bildschirmsynchronisierung oder
+   Adapter am Beamer. Auf dem iPhone blendet `native.css` den Knopf aus (`html.native-phone`, gesetzt in `native.js`
+   nach dem User-Agent). Vollbild gibt es in WKWebView nicht; die Ansicht blendet Navigation und Leisten selbst aus.
 8. **Konto in der App löschbar** (Richtlinie 5.1.1(v)), sobald die Migration aus `KONTO-LOESCHEN.md` eingespielt ist.
 
 ## Startbildschirm und Startanimation
@@ -130,6 +136,10 @@ Zertifikate und Profile bei Apple selbst an. Nichts davon liegt im Repo.
 - Signiertes Archiv nur noch per „Run workflow“ mit `unsigned_archive` aus (sinnvoll erst, wenn ein Gerät registriert ist).
 
 ## Was nur in CI geprüft werden kann (hier ungetestet)
+
+Laufend geprüft: `portal/tests/rundgang.e2e.cjs` (CI und `pruefen.py --browser`) öffnet jede Ansicht auch als
+nachgebildete iPhone-App (native.js/native.css eingebunden, sichere Bereiche 59/34 px) und meldet Seitenfehler,
+Querscrollen, abgeschnittene Knöpfe, Überlappung in der Kopfzeile und einen sichtbaren Beamer-Knopf auf dem iPhone.
 
 Lokal geprüft: `npx cap sync ios`, Info.plist/ExportOptions/Storyboard/Schema als XML bzw. plist, project.pbxproj mit
 dem `xcode`-Parser (Ziel App, Quellen AppDelegate/SceneDelegate/DajeDruck, Team, Version), Workflow mit actionlint,
@@ -246,3 +256,37 @@ Für den Unterricht mit Klassenlinks und QR-Code.
 
 **Neu in dieser Version** (1.0.0): Die erste Ausgabe von daje für iPhone und iPad – mit allen Übungen offline,
 täglicher Erinnerung, Teilen und Drucken von Arbeitsblättern und der Startanimation „Was heißt daje?“.
+
+## TestFlight: „Was ist neu“ für Build 5 (Was testen?)
+
+Text für App Store Connect → TestFlight → Build 5 → „Was testen?“ (Deutsch, ca. 2 600 von 4 000 Zeichen):
+
+> Danke fürs Testen! Build 5 ist die letzte Prüfrunde vor dem Store. Bitte achte besonders auf Folgendes und schreib
+> uns kurz, auf welchem Gerät (iPhone/iPad, iOS-Version) etwas nicht stimmt – am besten mit Bildschirmfoto.
+>
+> 1. Zurück wischen: Vom linken Bildschirmrand nach rechts wischen führt eine Ansicht zurück (wie „Zurück“ in Safari),
+>    auch aus einer Übung oder der Suche. Landest du an der Stelle, an der du vorher warst?
+> 2. Statusleiste: Uhr und Akku oben müssen immer lesbar sein (hell und dunkel, Einstellungen → Darstellung). Beim
+>    Scrollen darf kein Text unter der Uhr oder der Dynamic Island durchlaufen. Startbildschirm → Animation ohne Ruckeln?
+> 3. Textgröße: Einstellungen → Darstellung → Textgröße „groß“ und „sehr groß“. Dann in Grammatikübungen Wörter in
+>    Lücken ziehen, Sätze ordnen und Paare zuordnen: Trifft das Ziehen mit dem Finger die richtige Stelle?
+> 4. Beamer (nur iPad, Ansicht „Lehrkräfte“): Bildschirm-Symbol oben rechts. Mit AirPlay auf einen Fernseher/Beamer
+>    spiegeln oder mit Adapter anschließen. Sind Schrift (A− / A+), „Lösungen einblenden“ und „Beamer beenden“
+>    gut bedienbar? Auf dem iPhone darf es den Knopf nicht geben.
+> 5. Haptik: Nach dem Korrigieren spürst du ein kurzes Feedback (richtig/falsch), beim Umdrehen einer Wortkarte einen
+>    leichten Tipp. Mit „Bewegung reduzieren“ (iOS-Bedienungshilfen) soll es aus sein.
+> 6. Erinnerung: Einstellungen → Üben → Erinnerung „täglich“, Uhrzeit wählen. Kommt die Frage nach Mitteilungen erst
+>    jetzt, und kommt die Mitteilung zur eingestellten Zeit? Ausschalten wieder testen.
+> 7. Teilen: In der Ansicht „Lehrkräfte“ ein Arbeitsblatt als PDF oder Word erstellen, den Lernstand sichern
+>    (Einstellungen) und einen Klassenlink teilen („Teilen …“). Öffnet sich das Teilen-Menü von iOS, klappen
+>    „In Dateien sichern“, AirDrop und Mail?
+> 8. Drucken: Arbeitsblatt → „Drucken“. Erscheint der iOS-Druckdialog mit der richtigen Vorschau?
+> 9. YouTube: Eine Hörübung mit Video öffnen (Hören → z. B. „Roma: monumenti e luoghi famosi“) und abspielen. Läuft
+>    das Video in der App? Wenn nicht: Funktioniert „Originalquelle öffnen“ darunter?
+> 10. Links: Impressum, Datenschutz und Lizenztexte (Rechtliches) öffnen sich in einer Safari-Ansicht innerhalb der
+>     App; „Fertig“ führt zurück.
+> 11. Neu: Suche (Lupe oben oder Feld auf der Startseite, z. B. „Perfekt“ oder „Lektion 3“), „Weitermachen“ auf der
+>     Startseite, Wahl der Klasse beim ersten Start, Lernjahr 5/6 als ein Reiter (Klasse 12/13).
+>
+> Bekannt: Ohne Netz laufen alle Übungen; Videos, Konto und Klassensitzungen brauchen Internet.
+

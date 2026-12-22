@@ -14,6 +14,9 @@
  *  - Haptik: window.dajeHaptik(art) für richtig / falsch / teilweise / Karte umdrehen (Aufrufe in app.js, portal.js,
  *    verbs.js, zahlen.js; im Web ist window.dajeHaptik nicht belegt, die Aufrufe tun dort nichts).
  *  - Tägliche Erinnerung (lokale Mitteilung) mit Uhrzeit, in den Einstellungen unter „Üben“ (window.dajeAppSettingsHTML).
+ *  - Eigene Dateien, die die Web-App in einem neuen Fenster öffnet (Lizenztexte, CILS-Aufträge als .md), zeigt die
+ *    Safari-Ansicht von der Webfassung; WKWebView öffnet target="_blank" sonst nicht.
+ *  - iPhone: Klasse native-phone (Beamer-Ansicht nur auf dem iPad, dort mit AirPlay/Bildschirm am Kabel sinnvoll).
  */
 (function () {
   'use strict';
@@ -24,6 +27,7 @@
   window.DAJE_NATIVE = true;
   window.DAJE_WEB_URL = WEB;
   root.classList.add('native-app');
+  if (/iPhone|iPod/.test(navigator.userAgent)) root.classList.add('native-phone');
 
   // Ohne Bundler gibt es kein @capacitor/core im Web-Code und damit keine fertigen Capacitor.Plugins.*.
   // Die native Brücke (von iOS vor jedem Skript eingespielt) bietet aber nativePromise(plugin, methode, optionen).
@@ -124,6 +128,10 @@
     if ((u.protocol === 'https:' || u.protocol === 'http:') && u.origin !== location.origin) {
       e.preventDefault();
       openExternal(u.href);
+    } else if (u.origin === location.origin && a.target === '_blank') {
+      // eigene Datei in neuem Fenster (z. B. vendor/…LICENSE.txt, imports/cils/….md): aus der Webfassung zeigen
+      e.preventDefault();
+      openExternal(new URL(u.pathname.replace(/^\//, '') + u.search + u.hash, WEB).href);
     }
   });
 

@@ -44,3 +44,7 @@ html.native-app .set-time {
   background: var(--glass-solid, transparent);
   color: inherit;
 }
+/* iPhone: keine Beamer-Ansicht (nur iPad, dort mit AirPlay oder Bildschirm am Kabel). */
+html.native-phone #beamer-open {
+  display: none !important;
+}

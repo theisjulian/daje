@@ -12446,3 +12446,37 @@ html:not(.shell-ready) :is(.sidebar, .topbar, .foot) { visibility: hidden; anima
 }
 .back-link { transition: opacity 0.15s ease; }
 .back-link:active { opacity: 0.55; }
+
+/* ===== Schlussprüfung Build 5: Startseite, Kopfzeile 320 px, Beamer auf kleineren Projektoren (22.12.2026) ===== */
+/* Startseite: Suchfeld und die nächste Karte/Überschrift standen 54–58 px auseinander (Rand 22 + Abstand 14 + Rand 18/22). */
+#main .page > .su-field { margin-bottom: 0; }
+/* iPhone SE (1. Gen.) und Split View 320 px: der Umschalter Lernende/Lehrkräfte brach in zwei Zeilen um.
+   Unter 360 px zeigt die Kopfzeile nur das App-Symbol (ohne Schriftzug), der Umschalter bleibt einzeilig. */
+.topbar .audience-switch { flex-wrap: nowrap; }
+.topbar .audience-switch button { white-space: nowrap; }
+@media (max-width: 359px) {
+  .topbar .top-brand { font-size: 0; letter-spacing: 0; }
+  .topbar .top-brand .daje-mark { margin-right: 0; }
+  .topbar .audience-switch button { padding-inline: 11px; }
+  .top-search-m { width: 40px; margin-left: 2px; }
+}
+/* Beamer-Ansicht: Bei einem Projektor mit 1280 px oder einem iPad quer bleiben nach dem Vergrößern (zoom 1,2–1,65)
+   nur 780–1070 px. Zwei Spalten (Merkkasten/Video | Aufgaben) wurden dort sehr schmal (Ergebnis Wort für Wort,
+   Korrekturleiste gequetscht). Unter 1500 px steht deshalb alles in einer ruhigen Spalte. */
+@media (max-width: 1499px) {
+  html.is-beamer .listening-layout { grid-template-columns: minmax(0, 1fr); max-width: 980px; margin-inline: auto; }
+  html.is-beamer .l-side { position: static; max-height: none; overflow: visible; }
+}
+html.is-beamer .checkbar { flex-wrap: wrap; }
+html.is-beamer .checkbar #check-hint { flex: 1 1 12em; }
+/* Suchfeld der Startseite: Platzhalter einzeilig (320 px: „… Wort suchen“ brach um und wurde unten abgeschnitten). */
+.su-field > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Wortschatz-Auswahlleiste: Wenn die Tab-Leiste beim Scrollen ausweicht (tb-min) oder es keine gibt (861–899 px),
+   rückt die Leiste an den unteren Rand; vorher schwebte sie 118 px hoch und Inhalt lief darunter durch. */
+.ws-action { transition: transform 0.25s, bottom 0.25s; }
+@media (max-width: 860px) {
+  body.tb-min .ws-action { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 861px) and (max-width: 899px) {
+  .ws-action { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}

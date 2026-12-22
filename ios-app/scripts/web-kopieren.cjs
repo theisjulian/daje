@@ -9,8 +9,8 @@ const app = path.join(__dirname, '..');
 const src = path.join(app, '..', 'portal', 'dist');
 const out = path.join(app, 'www');
 // Nur fürs Web: Domain-Datei für GitHub Pages, Suchmaschinen, Service Worker (registriert sich ohnehin nur unter https),
-// Videohülle yt.html (wird in der App von https://daje.theisapps.de geladen, nicht lokal).
-const SKIP = new Set(['CNAME', 'robots.txt', 'sw.js', 'yt.html']);
+// Videohülle yt.html (wird in der App von https://daje.theisapps.de geladen, nicht lokal), versionen.json (nur sw.js).
+const SKIP = new Set(['CNAME', 'robots.txt', 'sw.js', 'yt.html', 'versionen.json']);
 
 if (!fs.existsSync(path.join(src, 'index.html'))) throw new Error('portal/dist/index.html fehlt: ' + src);
 fs.rmSync(out, { recursive: true, force: true });

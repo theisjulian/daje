@@ -401,8 +401,8 @@ function learnerHome(list, p) {
       </div>
     </section>
     ${searchField('Thema, Lektion oder Wort suchen')}
-    ${fresh && lang === 'it' && !jgGewaehlt() ? jgWahlHTML() : ''}
     ${weiterHTML(resume)}
+    ${fresh && lang === 'it' && !jgGewaehlt() ? jgWahlHTML() : ''}
     ${sectionHead('', 'Was möchtest du üben?')}
     ${areaTiles(false)}
     ${gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}

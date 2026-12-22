@@ -6,7 +6,8 @@ Aufruf im Repo-Wurzelverzeichnis:
   python3 pruefen.py --browser  zusätzlich Playwright-Ende-zu-Ende-Tests (portal/tests/e2e.test.cjs,
                                 aufgabentypen.e2e.cjs: alle Aufgabentypen, Bedienwege und Pakete,
                                 offline.e2e.cjs: Service Worker, Wiederaufruf und Offline-Betrieb,
-                                werkzeuge.e2e.cjs: Trainer, Klassenlink, Mappe, Sicherung, Einstellungen)
+                                werkzeuge.e2e.cjs: Trainer, Klassenlink, Mappe, Sicherung, Einstellungen,
+                                rundgang.e2e.cjs: jede Ansicht auf iPhone-App, iPad, Computer, 320 px, hell/dunkel)
 Für den Browser-Test einen vorhandenen Chromium über CHROMIUM_PATH angeben, falls die
 Playwright-Version nicht zum installierten Browser passt.
 """
@@ -35,6 +36,7 @@ if '--browser' in sys.argv:
     subprocess.run(['node', 'tests/aufgabentypen.e2e.cjs'], cwd=src, check=True, env=env)
     subprocess.run(['node', 'tests/offline.e2e.cjs'], cwd=src, check=True, env=env)
     subprocess.run(['node', 'tests/werkzeuge.e2e.cjs'], cwd=src, check=True, env=env)
+    subprocess.run(['node', 'tests/rundgang.e2e.cjs'], cwd=src, check=True, env=env)
 else:
     print('Browser-Test übersprungen (mit  python3 pruefen.py --browser  einschalten; braucht Playwright).')
 print('Quellstand, JavaScript-Syntax, Tests und Inhaltsinventar erfolgreich geprüft.')
