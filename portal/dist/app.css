@@ -11740,3 +11740,25 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
 .session-header .button.secondary { font-size: 13.5px; padding-inline: 16px; }
 .session-header p { font-size: 13px; }
 .sec-head > .quiet { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 4px; }
+
+/* ---------- Runde 3: Mikro-Details ---------- */
+/* Dunkel: Glanz der Hauptknöpfe im neuen Farbklang (vorher Lavendel-Schein aus älterer Regel) */
+:root[data-skin='daje'][data-theme='dark'] .button.primary,
+:root[data-skin='daje'][data-theme='dark'] .session .session-actions .button.primary,
+:root[data-skin='daje'][data-theme='dark'] .session .answer-form .button.primary { box-shadow: var(--rf-btn-glow); }
+:root[data-skin='daje'] .session .session-actions .button.primary,
+:root[data-skin='daje'] .session .answer-form .button.primary { box-shadow: var(--rf-btn-glow); }
+/* Fokusring bleibt im Dunkeln hell-lavendel, auch auf satten Auswahlflächen */
+:root[data-skin='daje'][data-theme='dark'] :is(.chip, .pill, .vb-chip, .vb-verb, .vb-mode-btn, .cils-levels button, .subchapters button, .primary):focus-visible { outline-color: #b9adff; }
+/* Knopf in der Prüfleiste bricht nicht um („Erneut prüfen“, „Antworten korrigieren“ auf dem iPad) */
+.checkbar .button { flex: none; white-space: nowrap; }
+.checkbar #check-hint { min-width: 0; }
+/* Umschalter „Gemerkt / Zuletzt geöffnet“ wie alle Segmente (Radius 12/10, Auswahl in Textfarbe) */
+.tseg { gap: 2px; padding: 3px; border-radius: 12px; }
+.tseg button { border-radius: 10px; color: var(--label-2); transition: background-color 0.18s var(--rf-ease), color 0.18s var(--rf-ease); }
+.tseg button[aria-pressed='true'] { background: var(--glass-solid); color: var(--label); }
+:root[data-theme='dark'] .tseg button[aria-pressed='true'] { background: rgba(255, 255, 255, 0.1); }
+/* Hinweis-Toast verdeckt die Prüfleiste nicht (Tablet quer, Desktop) */
+@media (min-width: 900px) {
+  body:has(.lesson-page .checkbar) #toast { bottom: 104px; }
+}
