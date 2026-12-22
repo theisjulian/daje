@@ -11512,3 +11512,198 @@ html.is-gated .top-brand .daje-mark { width: 26px; height: 26px; border-radius: 
    im Cover also nur die Art zeigen, damit nichts mit „Video abspielen“ kollidiert. */
 .player-poster .hcover .hc-title,
 .player-poster .hcover .hc-sub { display: none; }
+
+/* ===== Gestaltung: Feinschliff gesamt (Runde 2) ===== */
+/* Ein gemeinsames System über Rahmen, Übungen, Willkommen und Trainer: ein Knopfverlauf, eine
+   Radienskala (Karte 22 · Kachel 16 · Feld 14 · Segment 12/10 · Pille), gleiche Tiefe, dunkle
+   Flächen in sattem Violett statt Pastell. Nur Gestaltung; Inhalte und Logik bleiben unverändert. */
+:root {
+  --rf-r-card: 22px;
+  --rf-r-hero: 28px;
+  --rf-r-tile: 16px;
+  --rf-r-ctl: 14px;
+  --rf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-skin='daje'] {
+  /* Ein Verlauf für alle Hauptknöpfe (Icon: Indigo → Pflaume → Magenta), Weiß ≥ 6:1 */
+  --rf-btn: linear-gradient(135deg, #5236d8 0%, #7430b4 58%, #a22d89 100%);
+  --rf-btn-glow: 0 10px 24px -12px rgba(98, 40, 150, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --rf-fill: #5136d6;
+  --rf-card-shadow: 0 1px 2px rgba(48, 30, 110, 0.05), 0 6px 18px -12px rgba(48, 30, 110, 0.2);
+  --rf-card-hover: 0 2px 4px rgba(48, 30, 110, 0.05), 0 18px 36px -16px rgba(72, 34, 120, 0.3);
+  /* Bestehende Verlaufsvariablen der vier Blöcke auf eine Linie */
+  --ex-btn: var(--rf-btn);
+}
+:root[data-skin='daje'][data-theme='dark'] {
+  --rf-btn: linear-gradient(135deg, #6a4cf0 0%, #8a3cc0 58%, #b23a8c 100%);
+  --rf-btn-glow: 0 10px 28px -12px rgba(178, 58, 140, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --rf-fill: #6a4cf0;
+  --rf-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.4);
+  --rf-card-hover: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- Hauptknöpfe: überall derselbe Verlauf ---------- */
+:root[data-skin='daje'] .primary,
+:root[data-skin='daje'] .gate .button.primary,
+:root[data-skin='daje'] .acc-dialog.is-auth .auth-submit,
+:root[data-skin='daje'] .lesson-page .result-banner .retry-row .button {
+  background: var(--rf-btn);
+  color: #fff;
+  box-shadow: var(--rf-btn-glow);
+  transition: filter 0.18s var(--rf-ease), transform 0.12s var(--rf-ease), box-shadow 0.2s var(--rf-ease);
+}
+:root[data-skin='daje'] .primary:hover:not(:disabled) { filter: brightness(1.08) saturate(1.05); }
+:root[data-skin='daje'] .primary:active:not(:disabled) { transform: scale(0.98); filter: brightness(0.96); }
+:root[data-skin='daje'] .primary:disabled { filter: saturate(0.4); opacity: 0.55; box-shadow: none; }
+/* Dunkel: Auswahlflächen (Chips, Stufen, Modi, Nummern) satt statt Pastell, mit weißer Schrift */
+:root[data-skin='daje'][data-theme='dark'] :is(
+  .chip[aria-pressed='true'], .pill[aria-pressed='true'], .pill.is-strong,
+  .vb-chip.on, .vb-verb.on, .vb-mode-btn.on, .cils-n, .cils-levels button[aria-selected='true'],
+  .selected .chapter-num, .subchapters button[aria-pressed='true'], .tip-filters button[aria-pressed='true'],
+  .tip-timeline b, .listening-question legend > span, .studio-tabs [aria-pressed='true'],
+  .teacher-actions [aria-pressed='true'], .troutine li i
+) {
+  --blue: #6a4cf0;
+  --accent2: #b23a8c;
+  --on-accent: #fff;
+  color: #fff;
+}
+:root[data-skin='daje'][data-theme='dark'] .vb-mode-btn.on { background: var(--rf-btn); box-shadow: var(--rf-btn-glow); }
+:root[data-skin='daje'][data-theme='dark'] .vb-mode-btn.on small { color: rgba(255, 255, 255, 0.82); }
+
+/* ---------- Radien und Tiefe einheitlich ---------- */
+:root[data-skin='daje'] :is(
+  .panel.glass, .today-panel, .week-panel, .chapter-progress, .backup-panel, .feature-card, .vb-card,
+  .vb-ctrl, .cils-builder, .matching-panel, .stat-box, .recommendation, .lookup-card, .ws-coll, .lcard,
+  .gr-topic, .gr-trainer, .area, .tool-card, .note-card, .learn-note, .media-box, .rule-card, .set-card
+) {
+  border-radius: var(--rf-r-card);
+}
+:root[data-skin='daje'] :is(.today-panel, .week-panel, .chapter-progress, .backup-panel) { padding: 24px; }
+:root[data-skin='daje'] .vb-card { padding: 26px; }
+@media (max-width: 599px) {
+  :root[data-skin='daje'] :is(.today-panel, .week-panel, .chapter-progress, .backup-panel, .vb-card, .panel.glass) { padding: 20px 18px; }
+}
+:root[data-skin='daje'] :is(.vb-mode-btn, .cils-type, .match-tile, .mt-row, .opt, .mode, .chapter-row, .font-choice) {
+  border-radius: var(--rf-r-tile);
+}
+:root[data-skin='daje'] .flashcard { border-radius: var(--rf-r-hero) !important; }
+
+/* ---------- Grammatik: Trainer-Karten wie die Bereiche auf der Startseite ---------- */
+.gr-trainer {
+  min-height: 84px;
+  transition: transform 0.22s var(--rf-ease), box-shadow 0.22s var(--rf-ease), border-color 0.22s;
+}
+.gr-trainer b { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
+.gr-trainer small { font-size: 13.5px; line-height: 1.35; }
+.gr-trainer .ico {
+  --tint: var(--blue);
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 14px;
+  color: var(--tint);
+  background: color-mix(in srgb, var(--tint) 11%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 10%, transparent);
+  stroke-width: 1.8;
+}
+:root[data-skin='daje'] .gr-trainer[data-nav='verben'] .ico { --tint: #c3336f; }
+:root[data-skin='daje'] .gr-trainer[data-nav='wuerfeln'] .ico { --tint: #d24a4f; }
+:root[data-skin='daje'] .gr-trainer[data-nav='zahlen'] .ico { --tint: #c06a12; }
+:root[data-skin='daje'][data-theme='dark'] .gr-trainer .ico {
+  color: color-mix(in srgb, var(--tint) 55%, #fff);
+  background: color-mix(in srgb, var(--tint) 24%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 30%, transparent);
+}
+@media (hover: hover) {
+  :root[data-skin='daje'] .gr-trainer:hover { transform: translateY(-2px); box-shadow: var(--rf-card-hover); border-color: color-mix(in srgb, var(--blue) 18%, var(--hairline)); }
+}
+.gr-trainer:active { transform: scale(0.985); transition-duration: 0.08s; }
+
+/* ---------- Lücken: Zeichen ✓/✗ einmal rechts (vorher: ohne Zeichen bzw. gekachelt im Dunkeln) ---------- */
+:root[data-skin] .lesson-page input.gap:is(.is-correct, .is-wrong) {
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 13px;
+}
+:root[data-skin] .lesson-page input.gap.gap-short:is(.is-correct, .is-wrong) { background-position: right 5px center; background-size: 11px; }
+:root[data-skin] .lesson-page input.gap.is-correct { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%231f8a55' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root[data-skin] .lesson-page input.gap.is-wrong { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23cc2f3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:root[data-skin][data-theme='dark'] .lesson-page input.gap.is-correct { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%235fd38d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root[data-skin][data-theme='dark'] .lesson-page input.gap.is-wrong { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23ff7b7b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* ---------- Merkkasten-Tabellen: bis vier Spalten umbrechen statt abschneiden ---------- */
+.rule-scroll .rule-table:not(:has(tr > :nth-child(5))) { min-width: 0; width: 100%; }
+.rule-table:not(:has(tr > :nth-child(5))) td { overflow-wrap: anywhere; }
+.rule-card .rule-table:not(:has(tr > :nth-child(5))) td:first-child { overflow-wrap: normal; }
+/* Breite Tabellen (ab fünf Spalten) wischen weiter, mit sanftem Schatten als Hinweis am Rand */
+.rule-scroll:has(tr > :nth-child(5)) {
+  background:
+    linear-gradient(to right, var(--glass-solid) 30%, transparent) left / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--glass-solid) 30%, transparent) right / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--label) 14%, transparent), transparent) left / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--label) 14%, transparent), transparent) right / 10px 100% no-repeat scroll;
+}
+/* Schmale Seitenspalte (Tablet quer, Desktop): Zeilen als kleine Gruppen – Form links,
+   Regel und Beispiel darunter gestapelt (bis vier Spalten); so bricht nichts mitten im Wort. */
+@media (min-width: 900px) {
+  .listening-layout .rule-fold .rule-table { font-size: 0.92rem; }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) thead { display: none; }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) :is(tbody, tr, td) { display: block; }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) tr {
+    display: grid;
+    grid-template-columns: minmax(2.2em, max-content) minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) td { padding: 0; border: 0; grid-column: 2; overflow-wrap: break-word; }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) td:first-child { grid-column: 1; grid-row: 1 / span 3; }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) td:nth-child(n + 3) { color: var(--label-2); font-style: italic; }
+}
+
+/* ---------- Transkript: Zeitmarken leise ---------- */
+.transcript-text .ts {
+  display: inline-block;
+  margin-right: 0.45em;
+  padding: 0 0.4em;
+  border-radius: 6px;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.72em;
+  line-height: 1.6;
+  vertical-align: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--label-2);
+  background: var(--fill);
+}
+
+/* ---------- Wortschatz „Heute üben“: lesbare Auswahl, Tippflächen ≥ 40 px ---------- */
+.subchapters button { min-height: 40px; padding: 8px 14px; font-size: 13.5px; border-radius: 10px; }
+/* Lernjahr als Segment wie überall (vorher: schwarzer Block) */
+.book-row { gap: 2px; padding: 3px; border-radius: 12px; background: var(--fill); }
+.book-row button { min-height: 40px; font-size: 13.5px; background: transparent; color: var(--label-2); border-radius: 10px; }
+.book-row button[aria-pressed='true'] { background: var(--glass-solid); color: var(--label); box-shadow: var(--lift); }
+.book-row button:disabled { color: var(--label-3); }
+:root[data-theme='dark'] .book-row button[aria-pressed='true'] { background: rgba(255, 255, 255, 0.1); }
+.training-layout .seg button { min-height: 40px; font-size: 13.5px; }
+.mode b { font-size: 15px; }
+.mode small { font-size: 12.5px; line-height: 1.35; }
+
+/* ---------- Überlauf beseitigt ---------- */
+@media (max-width: 560px) {
+  .ws-books { margin-inline: -14px; padding-inline: 14px; scroll-padding-inline: 14px; }
+}
+@media (min-width: 900px) {
+  .gate-hero::before { right: 0; }
+}
+
+/* ---------- Hinweis-Toast: im Dunkeln eine dunkle Glasfläche statt Weiß ---------- */
+:root[data-skin='daje'] #toast { border-radius: 14px; font-weight: 550; }
+:root[data-skin='daje'][data-theme='dark'] #toast {
+  background: rgba(40, 34, 60, 0.94);
+  color: var(--label);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 40px -16px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
