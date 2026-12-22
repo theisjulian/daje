@@ -312,7 +312,7 @@ function wfBuild(drillId, level) {
     description: d.de,
     topics: [d.title, 'Grammatik'],
     estimatedMinutes: 5,
-    sources: [{ kind: 'own', citation: 'Automatisch zusammengestellte Übung aus dem Wortschatz (daje).', rights: 'own' }],
+    sources: [{ kind: 'own', citation: 'Übung aus dem Wortschatz von daje, jede Runde neu gemischt.', rights: 'own' }],
     reviewNotes: [],
     grammar: { topic: 'wf-' + d.id, topicTitle: d.title, difficulty: level, origin: 'own', rule: d.rule, ruleHelp: d.ruleHelp, order: 0 },
     questions: d.make(level)

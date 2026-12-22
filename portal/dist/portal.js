@@ -405,7 +405,7 @@ function checkListening() {
         : correct === total
         ? 'Alles richtig. Bravo!'
         : `${correct} von ${total} richtig. Ergebnis gespeichert.`
-      : 'Speichern fehlgeschlagen. Sichere dein Profil.'
+      : 'Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.'
   );
 }
 function favoritePage() {
@@ -479,7 +479,7 @@ function showTheisAccount() {
     document.body.append(dialog);
   }
   dialog.innerHTML =
-    '<div class="dialog-head"><h2 id="theis-account-title">Dein theis-Konto</h2><button class="button secondary" data-close="theis-account-dialog">Schließen</button></div><div class="account-symbol">theis</div><h3>Ein Konto. Deine Lernwege.</h3><p>Geplant sind Lernstände, Merkliste und Notizen auf mehreren Geräten – später auch Online-Backups für weitere Theis-Apps.</p><div class="editor-banner">Noch nicht verbunden</div><p>Diese Vorschau hat keine Registrierung und überträgt keine Lernstände an Supabase. Nutze aktuell dein lokales Lernprofil und sichere es als Datei.</p><button class="button primary" data-extra="export">Lokales Lernprofil sichern</button>';
+    '<div class="dialog-head"><h2 id="theis-account-title">Dein theis-Konto</h2><button class="button secondary" data-close="theis-account-dialog">Schließen</button></div><div class="account-symbol">theis</div><h3>Ein Konto. Deine Lernwege.</h3><p>Geplant sind Lernstände, Merkliste und Notizen auf mehreren Geräten – später auch Online-Sicherungen für weitere theis-Apps.</p><div class="editor-banner">Noch nicht verbunden</div><p>Diese Vorschau hat keine Registrierung und überträgt keine Lernstände. Nutze aktuell dein lokales Lernprofil und sichere es als Datei.</p><button class="button primary" data-extra="export">Lokales Lernprofil sichern</button>';
   dialog.showModal();
 }
 function portalProgressSummary() {
