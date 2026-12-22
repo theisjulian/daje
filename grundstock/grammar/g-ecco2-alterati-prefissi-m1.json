@@ -48,10 +48,10 @@
    "id": "q1",
    "prompt": "Leggi bene la frase e scegli la parola giusta.",
    "promptHelp": "Lies den Satz genau und wähle das passende Wort.",
-   "explanation": "librone (un libro grande: cinquecento pagine) · cenetta (piccola e tranquilla) · sorrisone (grande sorriso felice) · cagnaccio (cane cattivo) · problemino (piccolo, niente di grave) · omone (uomo grande) · giretto (giro breve) · sfortuna (il contrario di fortuna).",
+   "explanation": "librone (un libro grande: cinquecento pagine) · cenetta (piccola e tranquilla; il cenone è una grande cena di festa) · sorrisone (grande sorriso felice) · cagnaccio (cane cattivo) · problemino (piccolo, niente di grave) · omone (uomo grande) · giretto (giro breve) · sfortuna (il contrario di fortuna).",
    "explanationHelp": "Achte auf die Hinweise im Satz: groß, klein oder schlecht?",
    "type": "gap_choice",
-   "text": "Per il compito in classe ho studiato tutto il pomeriggio su un [[g1]] di cinquecento pagine.\nPer il compleanno della nonna facciamo una [[g2]] tranquilla, solo noi quattro.\nChe [[g3]]! Oggi sei proprio felice!\nIl cane dei vicini è cattivo e morde tutti: che [[g4]]!\nHo solo un [[g5]], niente di grave: ho dimenticato la penna.\nQuel signore è alto due metri e molto forte: è proprio un [[g6]]!\nAbbiamo fatto un [[g7]] veloce in centro e dopo mezz’ora eravamo già a casa.\nAbbiamo perso la partita all’ultimo minuto: che [[g8]]!",
+   "text": "Per il compito in classe ho studiato tutto il pomeriggio su un [[g1]] di cinquecento pagine.\nPer il compleanno della nonna facciamo [[g2]]: siamo solo noi quattro e restiamo tranquilli a casa.\nChe [[g3]]! Oggi sei proprio felice!\nIl cane dei vicini è cattivo e morde tutti: che [[g4]]!\nHo solo un [[g5]], niente di grave: ho dimenticato la penna.\nQuel signore è alto due metri e molto forte: è proprio un [[g6]]!\nAbbiamo fatto un [[g7]] veloce in centro e dopo mezz’ora eravamo già a casa.\nAbbiamo perso la partita all’ultimo minuto: che [[g8]]!",
    "gaps": [
     {
      "id": "g1",
@@ -65,11 +65,11 @@
     {
      "id": "g2",
      "options": [
-      "cenetta",
-      "cenaccia",
-      "cenona"
+      "una cenetta",
+      "una cenaccia",
+      "un cenone"
      ],
-     "answer": "cenetta"
+     "answer": "una cenetta"
     },
     {
      "id": "g3",
@@ -121,7 +121,7 @@
      "options": [
       "sfortuna",
       "fortuna",
-      "fortunetta"
+      "fortunato"
      ],
      "answer": "sfortuna"
     }

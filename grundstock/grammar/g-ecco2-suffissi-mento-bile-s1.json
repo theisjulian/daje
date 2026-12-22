@@ -1,0 +1,146 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-suffissi-mento-bile-s1",
+ "title": "Viene da un verbo?",
+ "language": "it",
+ "level": "A2",
+ "description": "Cambiamento, lavabile: i suffissi -mento e -bile · Viene da un verbo? · livello difficile.",
+ "topics": [
+  "Cambiamento, lavabile: i suffissi -mento e -bile",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 14,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Wortschatz: Wortbildung – Nomen auf -mento und Adjektive auf -bile aus Verben"
+ },
+ "grammar": {
+  "topic": "ecco2-suffissi-mento-bile",
+  "topicTitle": "Cambiamento, lavabile: i suffissi -mento e -bile",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 41,
+  "rule": "Con il suffisso **-mento** da un **verbo** nasce un **nome maschile**: l’azione o il suo risultato.\n| -are → **-amento** | _cambiare → il cambi**amento**_ |\n| -ere, -ire → **-imento** | _sentire → il sent**imento**_ |\nAl plurale: **-menti** (_i cambiamenti_).\nCon il suffisso **-bile** da un **verbo** nasce un **aggettivo**: vuol dire «**che si può** + verbo».\n| -are → **-abile** | _lavare → lav**abile**_ (che si può lavare) |\n| -ere, -ire → **-ibile** | _credere → cred**ibile**_ (che si può credere) |\nCon **in-** davanti diventa il contrario: _credibile → **in**credibile_.\n**Attenzione:** non tutte le parole in -mento o -bile vengono da un verbo: _il momento_ non è un’azione, e _possibile_ non si forma da «potere».",
+  "ruleHelp": "**-mento** macht aus einem Verb ein **männliches Nomen** (oft wie deutsch „-ung“): _cambiare → il cambiamento_ (die Veränderung). Verben auf -are → **-amento**, auf -ere / -ire → **-imento**. Plural: **-menti**.\n**-bile** macht aus einem Verb ein **Adjektiv** mit der Bedeutung „kann man …“ (oft wie deutsch „-bar“): _lavabile_ (waschbar), _credibile_ (glaubwürdig). Verben auf -are → **-abile**, auf -ere / -ire → **-ibile**. Mit **in-** das Gegenteil: _incredibile_ (unglaublich).\n**Achtung:** _il momento_ (der Moment) und _possibile_ (möglich) sind keine Ableitungen von einem Verb."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Che parola è? Attenzione: non tutte le parole in -mento e -bile vengono da un verbo!",
+   "promptHelp": "Was für ein Wort ist das? Achtung: Nicht alle Wörter auf -mento und -bile kommen von einem Verb!",
+   "explanation": "insegnare → insegnamento, muovere → movimento, collegare → collegamento, arredare → arredamento · evitare → evitabile, riparare → riparabile, scaricare → scaricabile, raggiungere → raggiungibile. Il monumento e l’elemento non sono azioni; probabile e terribile non vogliono dire «che si può …».",
+   "explanationHelp": "il monumento (Denkmal) und l’elemento (Element) sind keine Handlungen; probabile (wahrscheinlich) und terribile (schrecklich) bedeuten nicht „kann man …“.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "a",
+     "label": "nome che viene da un verbo (cambiare → cambiamento)"
+    },
+    {
+     "id": "b",
+     "label": "aggettivo che viene da un verbo (lavare → lavabile)"
+    },
+    {
+     "id": "c",
+     "label": "parola con un significato tutto suo"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "l’insegnamento",
+     "category": "a"
+    },
+    {
+     "id": "i2",
+     "text": "il movimento",
+     "category": "a"
+    },
+    {
+     "id": "i3",
+     "text": "il collegamento",
+     "category": "a"
+    },
+    {
+     "id": "i4",
+     "text": "l’arredamento",
+     "category": "a"
+    },
+    {
+     "id": "i5",
+     "text": "evitabile",
+     "category": "b"
+    },
+    {
+     "id": "i6",
+     "text": "riparabile",
+     "category": "b"
+    },
+    {
+     "id": "i7",
+     "text": "scaricabile",
+     "category": "b"
+    },
+    {
+     "id": "i8",
+     "text": "raggiungibile",
+     "category": "b"
+    },
+    {
+     "id": "i9",
+     "text": "il monumento",
+     "category": "c"
+    },
+    {
+     "id": "i10",
+     "text": "l’elemento",
+     "category": "c"
+    },
+    {
+     "id": "i11",
+     "text": "probabile",
+     "category": "c"
+    },
+    {
+     "id": "i12",
+     "text": "terribile",
+     "category": "c"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Il tuo sport o il tuo hobby: scrivi quattro o cinque frasi. Usa almeno tre parole in -mento o in -bile.",
+   "promptHelp": "Dein Sport oder dein Hobby: Schreibe vier oder fünf Sätze. Verwende mindestens drei Wörter auf -mento oder -bile.",
+   "type": "open_answer",
+   "modelAnswer": "Io gioco a pallavolo. Ho allenamento due volte alla settimana e per me è un grande divertimento. La palestra è facilmente raggiungibile in bicicletta. Il pagamento dell’iscrizione si fa all’inizio dell’anno. Quest’anno l’allenatore ha visto molti miglioramenti nella squadra.",
+   "lines": 5
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Im Deutschen wird aus „waschen“ das Adjektiv „waschbar“ und aus „verändern“ das Nomen „Veränderung“. Findet ihr weitere Wörter auf „-bar“ und „-ung“?",
+   "Kennt ihr schon italienische Wörter, die auf -mento oder auf -bile enden?"
+  ]
+ }
+}
