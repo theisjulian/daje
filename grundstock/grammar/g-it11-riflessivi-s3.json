@@ -57,34 +57,34 @@
    "prompt": "Controlla: quale forma?",
    "promptHelp": "Prüfe: welche Form?",
    "type": "gap_choice",
-   "text": "I miei genitori [[g1]] all’università.\nMia madre [[g2]] un anno dopo.\nDopo il matrimonio tutto [[g3]].\nLi [[g4]] per tutto quello che fanno per me.",
+   "text": "I miei zii [[g1]] in Sicilia.\nMia sorella [[g2]] l’anno scorso.\nChe cosa [[g3]] alla festa?\nLi [[g4]] per tutto quello che fanno per me.",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "si sono conosciuti",
-      "si hanno conosciuto",
-      "hanno conosciuti"
+      "si sono sposati",
+      "si hanno sposato",
+      "hanno sposati"
      ],
-     "answer": "si sono conosciuti"
+     "answer": "si sono sposati"
     },
     {
      "id": "g2",
      "options": [
-      "si è laureata",
-      "ha laureato",
-      "si è laureato"
+      "si è diplomata",
+      "ha diplomato",
+      "si è diplomato"
      ],
-     "answer": "si è laureata"
+     "answer": "si è diplomata"
     },
     {
      "id": "g3",
      "options": [
-      "è cambiato",
-      "si è cambiato",
-      "si ha cambiato"
+      "è successo",
+      "si è successo",
+      "si ha successo"
      ],
-     "answer": "è cambiato"
+     "answer": "è successo"
     },
     {
      "id": "g4",

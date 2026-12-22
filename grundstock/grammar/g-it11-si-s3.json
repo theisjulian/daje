@@ -57,7 +57,7 @@
    "prompt": "Controlla: quale forma?",
    "promptHelp": "Prüfe: welche Form?",
    "type": "gap_choice",
-   "text": "Nella mia città si [[g1]] bene.\nIn centro si [[g2]] molti negozi.\nIl sabato sera [[g3]] incontra in piazza.\nDurante l’ultima gita si [[g4]] camminato molto.",
+   "text": "In campagna si [[g1]] più tranquilli che in città.\nAl mercato si [[g2]] prodotti locali.\nDopo la scuola [[g3]] ritrova al bar.\nDurante la festa si [[g4]] ballato tutta la sera.",
    "gaps": [
     {
      "id": "g1",

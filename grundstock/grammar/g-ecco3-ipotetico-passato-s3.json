@@ -58,7 +58,7 @@
    "prompt": "Controlla: quale forma è giusta?",
    "promptHelp": "Prüfe: Welche Form ist richtig?",
    "type": "gap_choice",
-   "text": "Se [[g1]] saputo la verità, non avrei detto niente.\nSe fossi nato in Italia, [[g2]] l’italiano da piccolo.\nSe ieri fossi andato a letto presto, adesso non [[g3]] stanco.\nSe non [[g4]] l’autobus, saremmo arrivati in tempo.",
+   "text": "Se [[g1]] saputo la verità, non avrei detto niente.\nSe fossi nato in Italia, [[g2]] una scuola italiana.\nSe ieri fossi andato a letto presto, adesso non [[g3]] stanco.\nSe non [[g4]] l’autobus, saremmo arrivati in tempo.",
    "gaps": [
     {
      "id": "g1",
@@ -71,10 +71,10 @@
     {
      "id": "g2",
      "options": [
-      "avrei imparato",
-      "avessi imparato"
+      "avrei frequentato",
+      "avessi frequentato"
      ],
-     "answer": "avrei imparato"
+     "answer": "avrei frequentato"
     },
     {
      "id": "g3",

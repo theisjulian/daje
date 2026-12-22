@@ -133,13 +133,13 @@ Conclusione: per {più della metà*|meno della metà|un quarto} della 3B il Ferr
 
 %übung schwer | Il nostro sondaggio
 ?frei | Fai un piccolo sondaggio (vero o inventato) nella tua classe su una festa o una tradizione e presenta i risultati in 5–6 frasi. Usa: la metà, un terzo / un quarto, uno su …, il … per cento, rispetto a, in aumento / in calo. || Mach eine kleine (echte oder erfundene) Umfrage in deiner Klasse zu einem Fest oder Brauch und stelle die Ergebnisse in 5–6 Sätzen vor.
-Abbiamo fatto un sondaggio nella nostra classe: «Qual è il tuo dolce di Natale preferito?» Hanno risposto 24 studenti. La metà della classe preferisce il panettone. Un terzo ha scelto il pandoro. Solo uno studente su sei non mangia dolci di Natale. Rispetto all’anno scorso, il pandoro è in aumento.
+Abbiamo fatto un sondaggio nella nostra classe: «Qual è il tuo dolce di Natale preferito?» Hanno risposto 24 studenti. Il 50 per cento preferisce il panettone. Otto studenti, cioè un terzo, hanno scelto il pandoro. Solo uno studente su sei non mangia dolci di Natale. Rispetto all’anno scorso, il pandoro è in aumento.
 Zeilen: 6
 ?auswahl | Controlla: quale espressione è giusta? || Prüfe: Welcher Ausdruck ist richtig?
-{La metà*|La mezza} della classe preferisce il panettone.
-Uno studente {su*|da} sei non mangia dolci di Natale.
-Rispetto {all’*|dell’}anno scorso, il pandoro è in aumento.
-{L’*|Il} 8 per cento non ha risposto.
+{La metà*|La mezza} dei miei compagni va in montagna a Capodanno.
+Una famiglia {su*|da} quattro fa ancora il presepe.
+Rispetto {al*|del} sondaggio di maggio, le risposte sono in calo.
+{L’*|Il} 11 per cento non festeggia il Carnevale.
 
 @thema congiuntivo-passato-ripasso | 1 · Tradizioni | Parte A | Il congiuntivo passato: ripasso | 2
 #lehrplan Jgst. 10 · congiuntivo passato (Wiederholung), Vorzeitigkeit nach Ausdrücken der Meinung, des Gefühls und des Zweifels
@@ -200,6 +200,7 @@ abbiamo visto = che noi abbiamo visto
 siete venuti = che voi siate venuti
 hanno preso = che loro abbiano preso
 sono partite = che loro siano partite
++ che tu abbia uscita, che lei abbia rimasta, che voi abbiate venuti
 
 %übung mittel | Le forme
 ?tabelle | Completa la tabella con il congiuntivo passato. || Ergänze die Tabelle mit dem congiuntivo passato.
@@ -224,13 +225,13 @@ che loro | [abbiano fatto] | [siano andati/siano andate]
 
 %übung mittel | Penso che …
 ?ergaenzen | Non sei sicuro/a: trasforma la frase con il congiuntivo passato. || Du bist nicht sicher: Forme den Satz mit dem congiuntivo passato um.
-Marta è già partita. – Penso che … | Marta sia già partita | Penso che Marta sia già partita.
-I ragazzi hanno visto la sfilata. – Credo che … | i ragazzi abbiano visto la sfilata | Credo che i ragazzi abbiano visto la sfilata.
-Luca ha dimenticato il costume. – Ho paura che … | Luca abbia dimenticato il costume | Ho paura che Luca abbia dimenticato il costume.
-Le zie sono arrivate ieri. – Mi sembra che … | le zie siano arrivate ieri | Mi sembra che le zie siano arrivate ieri.
+Marta è già partita. – Penso che … | Marta sia già partita/sia già partita | Penso che Marta sia già partita.
+I ragazzi hanno visto la sfilata. – Credo che … | i ragazzi abbiano visto la sfilata/abbiano visto la sfilata | Credo che i ragazzi abbiano visto la sfilata.
+Luca ha dimenticato il costume. – Ho paura che … | Luca abbia dimenticato il costume/abbia dimenticato il costume | Ho paura che Luca abbia dimenticato il costume.
+Le zie sono arrivate ieri. – Mi sembra che … | le zie siano arrivate ieri/siano arrivate ieri | Mi sembra che le zie siano arrivate ieri.
 Avete mangiato bene. – Spero che … | abbiate mangiato bene | Spero che abbiate mangiato bene.
 Sei stato al Palio. – È possibile che tu … | sia stato al Palio | È possibile che tu sia stato al Palio.
-La festa è finita tardi. – È probabile che … | la festa sia finita tardi | È probabile che la festa sia finita tardi.
+La festa è finita tardi. – È probabile che … | la festa sia finita tardi/sia finita tardi | È probabile che la festa sia finita tardi.
 Nessuno ha fatto foto. – È strano che … | nessuno abbia fatto foto | È strano che nessuno abbia fatto foto.
 ! ha → abbia, è → sia, hanno → abbiano, sono → siano; il participio non cambia. || ha → abbia, è → sia, hanno → abbiano, sono → siano; das Partizip bleibt gleich.
 
@@ -331,7 +332,7 @@ La guida parla piano {affinché*|anche se|dopo che} tutti capiscano.
 Andiamo al concerto {anche se*|benché|sebbene} i biglietti sono cari.
 {Dopo che*|Prima che|Benché} la nonna ha tagliato il panettone, tutti fanno un brindisi.
 Resto a casa {perché*|affinché|benché} ho la febbre.
-Veniamo alla sagra {a meno che*|anche se|dopo che} non ci sia sciopero dei treni.
+Veniamo alla sagra {a meno che*|anche se|dopo che} non ci sia uno sciopero dei treni.
 Puoi venire con noi {purché*|anche se|dopo che} tu sia puntuale.
 Luca esce di casa {senza che*|anche se|dopo che} i genitori lo sappiano.
 ! faccia, arrivino, capiscano, sia … sono congiuntivi → benché, prima che, affinché …; sono, ha, ho sono indicativi → anche se, dopo che, perché. || faccia, arrivino, capiscano, sia … sind congiuntivo-Formen → benché, prima che, affinché …; sono, ha, ho sind Indikativ → anche se, dopo che, perché.
@@ -564,10 +565,10 @@ Mi piacerebbe che {ci vedessimo*|ci vediamo|ci vedremo} presto. Un abbraccio, Sa
 Da piccola credevo che Babbo Natale abitasse al Polo Nord. Pensavo che le renne volassero davvero. Volevo che i miei genitori mi lasciassero sveglia fino a mezzanotte. Avevo paura che la Befana non trovasse la nostra casa. Oggi vorrei che le feste durassero di più. Magari nevicasse a Natale!
 Zeilen: 6
 ?auswahl | Controlla: quale forma è giusta? || Prüfe: Welche Form ist richtig?
-Credevo che Babbo Natale {abitasse*|abiti} al Polo Nord.
-Pensavo che le renne {volassero*|volano} davvero.
-Vorrei che le feste {durassero*|durano} di più.
-Magari {nevicasse*|nevicherebbe} a Natale!
+Da piccolo pensavo che la Befana {fosse*|sia} la moglie di Babbo Natale.
+Credevo che i regali {arrivassero*|arrivano} dal camino.
+Vorrei che a Natale tutta la famiglia {stesse*|sta} insieme.
+Magari {avessi*|avrei} ancora otto anni!
 
 @thema pronomi-combinati | 1 · Tradizioni | Parte B | I pronomi combinati | 5
 #lehrplan Jgst. 10 · kombinierte Objektpronomen (me lo, te la, glielo, ce ne …)
@@ -643,7 +644,7 @@ Dai il carbone dolce ai bambini? – Sì, {glielo*|gliela|ce lo} do.
 ?auswahl | E queste frasi? Scegli la parola che va bene. || Und diese Sätze? Wähle das passende Wort.
 «Gliene regalo tre.» = Regalo tre maschere {ai bambini*|a voi|a te}.
 «Te la racconto stasera.» = Stasera racconto {la storia*|il film|le storie} a te.
-«Ce li porta Luca.» = Luca porta {i biglietti*|le pizze|il libro} a noi.
+«Ce li porta Luca.» = Luca porta {i cornetti*|le pizze|il dolce} a noi.
 
 %übung mittel | Sì, certo!
 ?ergaenzen | Rispondi con un pronome combinato. || Antworte mit einem kombinierten Pronomen.

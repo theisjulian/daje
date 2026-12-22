@@ -23,15 +23,15 @@ Partizip Perfekt: _Finita la lezione, …_ (Nachdem die Stunde zu Ende war, …)
 Pronomen werden angehängt: _vedendolo, avendolo letto_. Das participio presente (_divertente, cantante_) musst du nur erkennen.
 
 %übung leicht | Due modi per dire la stessa cosa
-?zuordnen | Abbina le frasi che hanno lo stesso significato. || Verbinde die Sätze mit gleicher Bedeutung.
-Tornando a casa, ho incontrato Sara. = Mentre tornavo a casa, ho incontrato Sara.
-Essendo malato, Luca non è venuto a scuola. = Siccome era malato, Luca non è venuto a scuola.
-Prendendo il treno delle sette, arrivate in tempo. = Se prendete il treno delle sette, arrivate in tempo.
-Pur avendo studiato molto, ho preso un brutto voto. = Anche se avevo studiato molto, ho preso un brutto voto.
-Avendo finito i compiti, Chiara è uscita. = Dopo aver finito i compiti, Chiara è uscita.
-Finita la partita, i tifosi sono tornati a casa. = Quando la partita è finita, i tifosi sono tornati a casa.
-Non avendo soldi, non compro il biglietto. = Poiché non ho soldi, non compro il biglietto.
-Leggendo molto, si impara meglio una lingua. = Se si legge molto, si impara meglio una lingua.
+?zuordnen | Abbina ogni frase alla frase secondaria esplicita con lo stesso significato. || Verbinde jeden Satz mit dem ausformulierten Nebensatz, der dasselbe bedeutet.
+Tornando a casa, ho incontrato Sara. = Mentre tornavo a casa, …
+Tornato a casa, ho chiamato Sara. = Dopo che ero tornato a casa, …
+Essendo malato, Luca non è venuto a scuola. = Siccome era malato, …
+Pur essendo malato, Luca è venuto a scuola. = Anche se era malato, …
+Prendendo il treno delle sette, arrivate in tempo. = Se prendete il treno delle sette, …
+Avendo preso il treno delle sette, siete arrivati in tempo. = Siccome avete preso il treno delle sette, …
+Pur avendo studiato molto, ho preso un brutto voto. = Anche se avevo studiato molto, …
+Avendo studiato molto, ho preso un bel voto. = Siccome avevo studiato molto, …
 ! Il gerundio può esprimere tempo, causa, condizione; pur + gerundio = anche se. || Das Gerundium kann Zeit, Grund oder Bedingung ausdrücken; pur + Gerundium = obwohl.
 
 %übung leicht | Che forma è?
@@ -68,7 +68,7 @@ Matteo si rilassa {facendo*|fando|facciando} sport.
 %übung leicht | Sei mesi a Bologna
 ?luecke wortkasten | Chiara racconta il suo scambio. Completa con i gerundi. || Chiara erzählt von ihrem Austausch. Ergänze die Gerundien.
 [Abitando] a Bologna per sei mesi, ho scoperto una città vivace e piena di studenti.
-La mattina andavo a scuola [prendendo] l’autobus numero 20.
+La mattina leggevo un libro [aspettando] l’autobus numero 20.
 [Conoscendo] poche persone, all’inizio ero un po’ timida.
 Poi ho trovato nuovi amici [giocando] a pallavolo nella squadra della scuola.
 [Parlando] ogni giorno con loro, ho perso la paura di sbagliare.
@@ -344,7 +344,7 @@ Ho mandato le foto a Luca. (d: le foto) | Le foto le ho mandate a Luca | Le foto
 – Certo. Quello [che] conta [è] il contenuto, non le immagini.
 – È per [questo/ciò] che ti voglio sempre nel mio gruppo!
 ?frei | Che cosa ti piace e che cosa non ti piace della tua città o della tua scuola? Scrivi 5 frasi con la messa in rilievo (Quello che … è …, È … che …, È per questo che …, dislocazione). || Was gefällt dir an deiner Stadt oder Schule, was nicht? Schreibe 5 Sätze mit Hervorhebung.
-Quello che mi piace della mia città è il fiume. È lì che incontro i miei amici in estate. I negozi del centro, invece, non li amo molto: sono troppo cari. Sono soprattutto i giovani che chiedono più piste ciclabili. È per questo che vado spesso alle riunioni del consiglio dei giovani.
+Quello che mi piace della mia città è il fiume. È lì che incontro i miei amici in estate. I negozi del centro, invece, non li amo molto: sono troppo cari. Sono soprattutto i giovani che chiedono più piste ciclabili. Ed è in piazza che ci incontriamo il sabato sera.
 Zeilen: 6
 
 @thema relativi | Lehrplan · Sprachliche Mittel |  | Relativi, il/la cui e il che | 3

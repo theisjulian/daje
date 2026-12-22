@@ -58,7 +58,7 @@
    "prompt": "Controlla: quale forma è giusta?",
    "promptHelp": "Prüfe: Welche Form ist richtig?",
    "type": "gap_choice",
-   "text": "L’anno scorso [[g1]] studiare di più.\nMi [[g2]] fare uno scambio.\nLena dice: «[[g3]] volentieri in Italia con la classe.»\nSapevo che [[g4]] un anno difficile.",
+   "text": "L’anno scorso [[g1]] leggere più libri.\nMi [[g2]] imparare a suonare il pianoforte.\nLena dice: «[[g3]] volentieri più a lungo in Italia.»\nSapevo che [[g4]] un anno difficile.",
    "gaps": [
     {
      "id": "g1",
@@ -79,10 +79,10 @@
     {
      "id": "g3",
      "options": [
-      "Sarei andata",
-      "Avrei andata"
+      "Sarei rimasta",
+      "Avrei rimasta"
      ],
-     "answer": "Sarei andata"
+     "answer": "Sarei rimasta"
     },
     {
      "id": "g4",

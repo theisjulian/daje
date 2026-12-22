@@ -52,7 +52,7 @@
    "explanation": "faccia, arrivino, capiscano, sia … sono congiuntivi → benché, prima che, affinché …; sono, ha, ho sono indicativi → anche se, dopo che, perché.",
    "explanationHelp": "faccia, arrivino, capiscano, sia … sind congiuntivo-Formen → benché, prima che, affinché …; sono, ha, ho sind Indikativ → anche se, dopo che, perché.",
    "type": "gap_choice",
-   "text": "Usciamo [[g1]] faccia freddo.\nLa nonna prepara tutto [[g2]] arrivino gli ospiti.\nPresto la maschera a Luca [[g3]] la riporti domani.\nLa guida parla piano [[g4]] tutti capiscano.\nAndiamo al concerto [[g5]] i biglietti sono cari.\n[[g6]] la nonna ha tagliato il panettone, tutti fanno un brindisi.\nResto a casa [[g7]] ho la febbre.\nVeniamo alla sagra [[g8]] non ci sia sciopero dei treni.\nPuoi venire con noi [[g9]] tu sia puntuale.\nLuca esce di casa [[g10]] i genitori lo sappiano.",
+   "text": "Usciamo [[g1]] faccia freddo.\nLa nonna prepara tutto [[g2]] arrivino gli ospiti.\nPresto la maschera a Luca [[g3]] la riporti domani.\nLa guida parla piano [[g4]] tutti capiscano.\nAndiamo al concerto [[g5]] i biglietti sono cari.\n[[g6]] la nonna ha tagliato il panettone, tutti fanno un brindisi.\nResto a casa [[g7]] ho la febbre.\nVeniamo alla sagra [[g8]] non ci sia uno sciopero dei treni.\nPuoi venire con noi [[g9]] tu sia puntuale.\nLuca esce di casa [[g10]] i genitori lo sappiano.",
    "gaps": [
     {
      "id": "g1",

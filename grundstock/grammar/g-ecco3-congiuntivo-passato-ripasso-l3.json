@@ -91,6 +91,9 @@
      "left": "sono partite",
      "right": "che loro siano partite"
     }
+   ],
+   "distractors": [
+    "che tu abbia uscita, che lei abbia rimasta, che voi abbiate venuti"
    ]
   }
  ]

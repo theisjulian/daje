@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-it11-passivo-andare-l1",
- "title": "Stesso significato",
+ "title": "Va o viene?",
  "language": "it",
  "level": "B1",
- "description": "Il passivo con andare · Stesso significato · livello facile.",
+ "description": "Il passivo con andare · Va o viene? · livello facile.",
  "topics": [
   "Il passivo con andare",
   "Grammatik"
@@ -46,49 +46,51 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Abbina le frasi con lo stesso significato.",
-   "promptHelp": "Verbinde die Sätze mit gleicher Bedeutung.",
+   "prompt": "Abbina la frase alla traduzione. Attenzione: andare o venire?",
+   "promptHelp": "Verbinde den Satz mit der Übersetzung. Achtung: andare oder venire?",
+   "explanation": "andare + participio = „muss … werden“ (obbligo); venire + participio = „wird …“ (passivo normale).",
+   "explanationHelp": "andare + Partizip = „muss … werden“; venire + Partizip = „wird …“.",
    "type": "matching",
    "pairs": [
     {
      "id": "p1",
      "left": "Il modulo va compilato.",
-     "right": "Il modulo deve essere compilato."
+     "right": "Das Formular muss ausgefüllt werden."
     },
     {
      "id": "p2",
-     "left": "Le regole vanno rispettate.",
-     "right": "Le regole devono essere rispettate."
+     "left": "Il modulo viene compilato.",
+     "right": "Das Formular wird ausgefüllt."
     },
     {
      "id": "p3",
-     "left": "I compiti vanno fatti subito.",
-     "right": "I compiti devono essere fatti subito."
+     "left": "Le regole vanno rispettate.",
+     "right": "Die Regeln müssen eingehalten werden."
     },
     {
      "id": "p4",
-     "left": "La domanda va presentata entro maggio.",
-     "right": "La domanda deve essere presentata entro maggio."
+     "left": "Le regole vengono rispettate.",
+     "right": "Die Regeln werden eingehalten."
     },
     {
      "id": "p5",
-     "left": "Il telefono va spento.",
-     "right": "Il telefono deve essere spento."
+     "left": "I rifiuti vanno separati.",
+     "right": "Der Müll muss getrennt werden."
     },
     {
      "id": "p6",
-     "left": "Le finestre vanno chiuse.",
-     "right": "Le finestre devono essere chiuse."
+     "left": "I rifiuti vengono separati.",
+     "right": "Der Müll wird getrennt."
     },
     {
      "id": "p7",
-     "left": "I rifiuti vanno separati.",
-     "right": "I rifiuti devono essere separati."
+     "left": "La domanda andava presentata entro maggio.",
+     "right": "Der Antrag musste bis Mai eingereicht werden."
     },
     {
      "id": "p8",
-     "left": "La password va cambiata.",
-     "right": "La password deve essere cambiata."
+     "left": "La domanda veniva presentata entro maggio.",
+     "right": "Der Antrag wurde bis Mai eingereicht."
     }
    ]
   }
