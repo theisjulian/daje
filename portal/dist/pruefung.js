@@ -10,6 +10,14 @@
   const ownIds = () => new Set((typeof editorState !== 'undefined' ? editorState.items : []).map(i => i.payload?.id).filter(Boolean));
   const cilsItems = () => [...contentList('grammar'), ...contentList('listening')].filter(x => x.catalog?.tags?.includes('cils'));
   const typeOf = x => DajeCILS.TYPES.find(t => x.catalog.tags.includes(t.id));
+  // Für Lernende gibt es den Menüpunkt nur, wenn es freigegebene Übungen gibt (keine Knöpfe ins Leere).
+  window.dajeMarkPruefung = () => {
+    try {
+      document.documentElement.dataset.pruefung = cilsItems().length ? '' : 'leer';
+    } catch (e) {}
+  };
+  window.dajeMarkPruefung();
+  setTimeout(window.dajeMarkPruefung, 2500);
 
   /*
    * Übungsprüfung (Simulazione): je Prova des Hefts eine Übung, in der Reihenfolge des Hefts.

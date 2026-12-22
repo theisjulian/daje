@@ -192,6 +192,7 @@ function nav(next) {
       hilfe: 'Lerntipps'
     }[next] || 'Mein Lernbereich';
   render();
+  window.dajeMarkPruefung?.();
   window.scrollTo({ top: 0, behavior: 'instant' });
   pageIn();
 }

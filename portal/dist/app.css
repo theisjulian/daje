@@ -12355,3 +12355,6 @@ html.is-beamer .rule-card .rule-table { width: 100%; }
 .jg-wahl .chip { min-height: 44px; justify-content: center; padding-inline: 6px; }
 @media (min-width: 700px) { .jg-wahl .chip-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .gr-twin { margin: 4px 0 18px; }
+
+/* ===== Prüfungstraining nur mit Inhalt (Lernende) ===== */
+html[data-pruefung='leer']:not([data-audience='teach']) [data-nav='pruefung'] { display: none !important; }
