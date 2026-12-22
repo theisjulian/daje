@@ -47,13 +47,13 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi le forme di andare e di dormire.",
-   "promptHelp": "Ergänze die Formen von andare und dormire.",
+   "prompt": "Scrivi le forme di andare e di aprire.",
+   "promptHelp": "Ergänze die Formen von andare und aprire.",
    "type": "table_fill",
    "columns": [
     "persona",
     "andare",
-    "dormire"
+    "aprire"
    ],
    "rows": [
     [
@@ -67,7 +67,7 @@
      {
       "id": "c2",
       "acceptedAnswers": [
-       "dormo"
+       "apro"
       ]
      }
     ],
@@ -82,7 +82,7 @@
      {
       "id": "c4",
       "acceptedAnswers": [
-       "dormi"
+       "apri"
       ]
      }
     ],
@@ -97,7 +97,7 @@
      {
       "id": "c6",
       "acceptedAnswers": [
-       "dorme"
+       "apre"
       ]
      }
     ],
@@ -112,7 +112,7 @@
      {
       "id": "c8",
       "acceptedAnswers": [
-       "dormiamo"
+       "apriamo"
       ]
      }
     ],
@@ -127,7 +127,7 @@
      {
       "id": "c10",
       "acceptedAnswers": [
-       "dormite"
+       "aprite"
       ]
      }
     ],
@@ -142,7 +142,7 @@
      {
       "id": "c12",
       "acceptedAnswers": [
-       "dormono"
+       "aprono"
       ]
      }
     ]

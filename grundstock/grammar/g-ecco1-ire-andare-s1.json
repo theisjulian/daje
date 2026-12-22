@@ -50,7 +50,7 @@
    "prompt": "Correggi le forme dei verbi.",
    "promptHelp": "Korrigiere die Verbformen.",
    "type": "error_correction",
-   "text": "Voi [[g1]] tanto!\nIo [[g2]] a scuola a piedi.\nNoi [[g3]] al cinema.\nLuca [[g4]] la musica.\nTu [[g5]] al concerto?\nI ragazzi [[g6]] in tenda.\nIo [[g7]] la porta.\nVoi [[g8]] in centro?",
+   "text": "Voi [[g1]] tanto!\nIo [[g2]] in palestra.\nNoi [[g3]] al cinema.\nLuca [[g4]] la musica.\nTu [[g5]] al concerto?\nI ragazzi [[g6]] in tenda.\nIo [[g7]] la porta.\nVoi [[g8]] in centro?",
    "errors": [
     {
      "id": "g1",

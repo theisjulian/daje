@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-ecco1-isc-fare-s1",
- "title": "fare e finire",
+ "title": "fare e pulire",
  "language": "it",
  "level": "A1",
- "description": "I verbi in -isc- e fare · fare e finire · livello difficile.",
+ "description": "I verbi in -isc- e fare · fare e pulire · livello difficile.",
  "topics": [
   "I verbi in -isc- e fare",
   "Grammatik"
@@ -53,7 +53,7 @@
    "columns": [
     "persona",
     "fare",
-    "finire"
+    "pulire"
    ],
    "rows": [
     [
@@ -67,7 +67,7 @@
      {
       "id": "c2",
       "acceptedAnswers": [
-       "finisco"
+       "pulisco"
       ]
      }
     ],
@@ -82,7 +82,7 @@
      {
       "id": "c4",
       "acceptedAnswers": [
-       "finisci"
+       "pulisci"
       ]
      }
     ],
@@ -97,7 +97,7 @@
      {
       "id": "c6",
       "acceptedAnswers": [
-       "finisce"
+       "pulisce"
       ]
      }
     ],
@@ -112,7 +112,7 @@
      {
       "id": "c8",
       "acceptedAnswers": [
-       "finiamo"
+       "puliamo"
       ]
      }
     ],
@@ -127,7 +127,7 @@
      {
       "id": "c10",
       "acceptedAnswers": [
-       "finite"
+       "pulite"
       ]
      }
     ],
@@ -142,7 +142,7 @@
      {
       "id": "c12",
       "acceptedAnswers": [
-       "finiscono"
+       "puliscono"
       ]
      }
     ]

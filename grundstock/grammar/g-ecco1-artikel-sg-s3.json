@@ -47,15 +47,15 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Completa le frasi con articolo e nome.",
-   "promptHelp": "Ergänze die Sätze mit Artikel und Nomen.",
+   "prompt": "Completa le frasi: scrivi il nome tra parentesi con l’articolo determinativo.",
+   "promptHelp": "Ergänze die Sätze: Schreibe das Nomen in Klammern mit dem bestimmten Artikel.",
    "explanation": "Scrivi sempre il nome con l’articolo.",
    "explanationHelp": "Schreibe das Nomen immer mit Artikel.",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "Il mio posto preferito è … (Park)",
+     "start": "Il mio posto preferito è … (parco)",
      "acceptedAnswers": [
       "il parco"
      ],
@@ -63,31 +63,31 @@
     },
     {
      "id": "s2",
-     "start": "In centro c’è … (Platz)",
+     "start": "… in centro è molto bella. (piazza)",
      "acceptedAnswers": [
       "la piazza"
      ],
-     "modelAnswer": "In centro c’è la piazza."
+     "modelAnswer": "La piazza in centro è molto bella."
     },
     {
      "id": "s3",
-     "start": "Vicino a casa mia c’è … (Fluss)",
+     "start": "… passa vicino a casa mia. (fiume)",
      "acceptedAnswers": [
       "il fiume"
      ],
-     "modelAnswer": "Vicino a casa mia c’è il fiume."
+     "modelAnswer": "Il fiume passa vicino a casa mia."
     },
     {
      "id": "s4",
-     "start": "Nella mia città c’è … (Krankenhaus)",
+     "start": "… della mia città è nuovo. (ospedale)",
      "acceptedAnswers": [
       "l’ospedale"
      ],
-     "modelAnswer": "Nella mia città c’è l’ospedale."
+     "modelAnswer": "L’ospedale della mia città è nuovo."
     },
     {
      "id": "s5",
-     "start": "Mio fratello cerca … (Stadion)",
+     "start": "Mio fratello cerca … (stadio)",
      "acceptedAnswers": [
       "lo stadio"
      ],
@@ -95,27 +95,27 @@
     },
     {
      "id": "s6",
-     "start": "Davanti alla scuola c’è … (Baum)",
+     "start": "… davanti alla scuola è molto vecchio. (albero)",
      "acceptedAnswers": [
       "l’albero"
      ],
-     "modelAnswer": "Davanti alla scuola c’è l’albero."
+     "modelAnswer": "L’albero davanti alla scuola è molto vecchio."
     },
     {
      "id": "s7",
-     "start": "In via Roma c’è … (Eisdiele)",
+     "start": "… in via Roma è aperta anche la domenica. (gelateria)",
      "acceptedAnswers": [
       "la gelateria"
      ],
-     "modelAnswer": "In via Roma c’è la gelateria."
+     "modelAnswer": "La gelateria in via Roma è aperta anche la domenica."
     },
     {
      "id": "s8",
-     "start": "Prendo sempre … (Rucksack)",
+     "start": "Per la gita prendo … (zaino)",
      "acceptedAnswers": [
       "lo zaino"
      ],
-     "modelAnswer": "Prendo sempre lo zaino."
+     "modelAnswer": "Per la gita prendo lo zaino."
     }
    ]
   }

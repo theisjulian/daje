@@ -58,12 +58,12 @@
    "prompt": "E adesso completa.",
    "promptHelp": "Und jetzt ergänze.",
    "type": "gap_fill",
-   "text": "Il sabato io (dormire) [[g1]] fino a tardi.\nPoi (andare) [[g2]] al parco.\nI miei genitori (andare) [[g3]] al mercato.\nNoi (partire) [[g4]] alle dieci per la gita.",
+   "text": "La domenica mio padre (dormire) [[g1]] fino a tardi.\nIo (andare) [[g2]] al parco.\nI miei genitori (andare) [[g3]] al mercato.\nNoi (partire) [[g4]] alle dieci per la gita.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "dormo"
+      "dorme"
      ]
     },
     {

@@ -52,7 +52,7 @@
    "explanation": "Anna → il suo zaino (zaino è maschile) · Marco → la sua chitarra (chitarra è femminile).",
    "explanationHelp": "Anna → il suo zaino (zaino ist männlich) · Marco → la sua chitarra (chitarra ist weiblich).",
    "type": "gap_fill",
-   "text": "(io) Ecco [[g1]] camera e [[g2]] letto.\n(tu) Dove sono [[g3]] vestiti?\n(Marco) [[g4]] chitarra è nell’armadio.\n(Anna) [[g5]] zaino è in corridoio.\n(noi) [[g6]] poster sono sulla parete.\n(voi) [[g7]] scarpe sono sotto il letto!\n(Luca e Sara) [[g8]] casa è vicino al parco.\n(io) [[g9]] foto sono sulla scrivania.",
+   "text": "(io) Ecco [[g1]] camera e [[g2]] letto.\n(tu) Dove sono [[g3]] vestiti?\n(Marco) [[g4]] chitarra è nell’armadio.\n(Anna) [[g5]] zaino è in corridoio.\n(noi) [[g6]] biciclette sono in garage.\n(voi) [[g7]] scarpe sono sotto il letto!\n(Luca e Sara) [[g8]] casa è vicino al parco.\n(io) [[g9]] foto sono sulla scrivania.",
    "gaps": [
     {
      "id": "g1",
@@ -87,7 +87,7 @@
     {
      "id": "g6",
      "acceptedAnswers": [
-      "I nostri"
+      "Le nostre"
      ]
     },
     {

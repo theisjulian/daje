@@ -52,7 +52,7 @@
    "explanation": "su + il = sul, su + la = sulla, in + il = nel, in + l’ = nell’, su + lo = sullo, su + gli = sugli.",
    "explanationHelp": "su + il = sul, su + la = sulla, in + il = nel, in + l’ = nell’, su + lo = sullo, su + gli = sugli.",
    "type": "gap_choice",
-   "text": "Il libro è [[g1]] tavolo.\nI vestiti sono [[g2]] armadio.\nLa borsa è [[g3]] sedia.\nLo zaino è [[g4]] corridoio.\nIl fon è [[g5]] vasca da bagno.\nLe riviste sono [[g6]] scaffale.\nLe scarpe sono [[g7]] letto.\nIl gatto dorme [[g8]] divano.\nIl pallone è [[g9]] armadio.\nI libri sono [[g10]] scaffali.",
+   "text": "Il libro è [[g1]] tavolo.\nI vestiti sono [[g2]] armadio.\nLa borsa è [[g3]] sedia.\nLo zaino è [[g4]] corridoio.\nIl sapone è [[g5]] doccia.\nLe riviste sono [[g6]] scaffale.\nLe scarpe sono [[g7]] letto.\nIl gatto dorme [[g8]] divano.\nIl pallone è [[g9]] angolo.\nI libri sono [[g10]] scaffali.",
    "gaps": [
     {
      "id": "g1",

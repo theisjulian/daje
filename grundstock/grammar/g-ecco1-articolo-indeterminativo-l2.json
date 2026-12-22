@@ -52,7 +52,7 @@
    "explanation": "un astuccio (maschile + vocale, senza apostrofo) · un’agenda (femminile + vocale, con apostrofo).",
    "explanationHelp": "un astuccio (m, vor Vokal ohne Apostroph) · un’agenda (f, vor Vokal mit Apostroph) · uno spuntino (s + Konsonant).",
    "type": "gap_choice",
-   "text": "Nello zaino c’è [[g1]] libro.\nC’è anche [[g2]] penna.\nC’è [[g3]] quaderno.\nC’è [[g4]] spuntino.\nC’è [[g5]] agenda.\nC’è [[g6]] astuccio.\nC’è [[g7]] bottiglia d’acqua.\nC’è [[g8]] zaino piccolo per la palestra.",
+   "text": "Nello zaino c’è [[g1]] libro.\nC’è anche [[g2]] penna.\nC’è [[g3]] quaderno.\nC’è [[g4]] spuntino.\nC’è [[g5]] agenda.\nC’è [[g6]] astuccio.\nC’è [[g7]] bottiglia d’acqua.\nC’è anche [[g8]] smartphone.",
    "gaps": [
     {
      "id": "g1",

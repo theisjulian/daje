@@ -52,7 +52,7 @@
    "explanation": "loro per più persone; non dimenticare l’articolo.",
    "explanationHelp": "loro für mehrere Besitzer; Artikel vor dem Possessiv nicht vergessen.",
    "type": "error_correction",
-   "text": "Giulia cerca [[g1]] zaino.\n[[g2]] libro è in cucina.\nRagazzi, dov’è [[g3]] classe?\n[[g4]] vestiti sono per terra.\nPaolo ama [[g5]] bici.\nSara mette in ordine [[g6]] armadio.\nLuca e Anna? [[g7]] genitori lavorano molto.\nEcco [[g8]] casa.",
+   "text": "Giulia prende [[g1]] quaderno.\n[[g2]] libro è in cucina.\nRagazzi, dov’è [[g3]] classe?\n[[g4]] vestiti sono per terra.\nPaolo ama [[g5]] bici.\nSara mette in ordine [[g6]] armadio.\nLuca e Anna? [[g7]] genitori lavorano molto.\nEcco [[g8]] casa.",
    "errors": [
     {
      "id": "g1",

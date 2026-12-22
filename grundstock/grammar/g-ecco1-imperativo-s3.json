@@ -58,12 +58,12 @@
    "prompt": "E adesso completa.",
    "promptHelp": "Und jetzt ergänze.",
    "type": "gap_fill",
-   "text": "(arrivare) [[g1]] puntuali!\n(portare) [[g2]] il libro!\nNon (usare) [[g3]] il cellulare!\nNon (copiare) [[g4]] i compiti!",
+   "text": "(alzare) [[g1]] la mano!\n(portare) [[g2]] il libro!\nNon (gridare) [[g3]] in classe!\nNon (copiare) [[g4]] i compiti!",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "Arrivate"
+      "Alzate"
      ]
     },
     {
@@ -75,7 +75,7 @@
     {
      "id": "g3",
      "acceptedAnswers": [
-      "usate"
+      "gridate"
      ]
     },
     {

@@ -50,7 +50,7 @@
    "prompt": "Correggi le forme segnate.",
    "promptHelp": "Korrigiere die markierten Formen.",
    "type": "error_correction",
-   "text": "Io non [[g1]] venire.\nTu [[g2]] un gelato?\nNoi [[g3]] fare i compiti.\nLoro [[g4]] alle otto.\nMia madre [[g5]] aiutarti.\nVoi [[g6]] la risposta?\nIo [[g7]] con te.\nLoro [[g8]] uscire.",
+   "text": "Io non [[g1]] venire.\nTu [[g2]] un gelato?\nNoi [[g3]] fare i compiti.\nLoro [[g4]] con il treno.\nMio padre [[g5]] venire domani.\nVoi [[g6]] la risposta?\nIo [[g7]] con te.\nLoro [[g8]] uscire.",
    "errors": [
     {
      "id": "g1",

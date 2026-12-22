@@ -58,18 +58,18 @@
    "prompt": "E adesso completa.",
    "promptHelp": "Und jetzt ergänze.",
    "type": "gap_fill",
-   "text": "Sabato io (dormire) [[g1]] fino alle nove.\nPoi (giocare, io) [[g2]] ai videogiochi.\nI miei genitori (lavorare) [[g3]] in giardino.\nLa sera noi (mangiare) [[g4]] insieme.",
+   "text": "Domenica io (pulire) [[g1]] la mia camera.\nPoi (aiutare, io) [[g2]] la mamma in cucina.\nI miei genitori (lavorare) [[g3]] in giardino.\nLa sera noi (mangiare) [[g4]] insieme.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "ho dormito"
+      "ho pulito"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "ho giocato"
+      "ho aiutato"
      ]
     },
     {

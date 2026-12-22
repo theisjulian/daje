@@ -127,7 +127,7 @@ A che ora vai a letto? (10.00) – … | alle dieci | Vado a letto alle dieci.
 {La domenica*|Domenica} pranziamo sempre dai nonni.
 Ciao, ci vediamo {venerdì*|il venerdì} alle sei!
 {Il giovedì*|Giovedì} ho sempre educazione fisica.
-Questo {mercoledì*|il mercoledì} non c’è scuola: è festa!
+{Mercoledì*|Il mercoledì} non c’è scuola: è festa!
 {Il venerdì*|Venerdì} di solito mangiamo la pizza.
 {Lunedì*|Il lunedì} prossimo comincia la gita.
 ! il lunedì = ogni lunedì (sempre, di solito) · lunedì = un lunedì preciso. || il lunedì = jeden Montag (immer, sempre) · lunedì = an einem bestimmten Montag.
@@ -249,15 +249,15 @@ Voi (finire) [finite] il compito a casa?
 I ragazzi (pulire) [puliscono] la lavagna.
 ! noi e voi senza -isc-: capiamo, finite. || noi und voi ohne -isc-: capiamo, finite.
 
-%übung schwer | fare e finire
+%übung schwer | fare e pulire
 ?tabelle | Completa le forme. || Ergänze die Formen.
-Spalten: persona | fare | finire
-io | [faccio] | [finisco]
-tu | [fai] | [finisci]
-lui / lei | [fa] | [finisce]
-noi | [facciamo] | [finiamo]
-voi | [fate] | [finite]
-loro | [fanno] | [finiscono]
+Spalten: persona | fare | pulire
+io | [faccio] | [pulisco]
+tu | [fai] | [pulisci]
+lui / lei | [fa] | [pulisce]
+noi | [facciamo] | [puliamo]
+voi | [fate] | [pulite]
+loro | [fanno] | [puliscono]
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi le forme segnate. || Korrigiere die markierten Formen.
@@ -272,13 +272,14 @@ Voi [finiscete=>finite] alle tre?
 
 %übung schwer | Tabella con -isc-
 ?tabelle | Completa le forme. || Ergänze die Formen.
-Spalten: persona | capire | preferire | pulire
-io | [capisco] | [preferisco] | [pulisco]
-tu | [capisci] | [preferisci] | [pulisci]
-lui / lei | [capisce] | [preferisce] | [pulisce]
-noi | [capiamo] | [preferiamo] | [puliamo]
-voi | [capite] | [preferite] | [pulite]
-loro | [capiscono] | [preferiscono] | [puliscono]
+Spalten: persona | preferire | restituire | spedire
+io | [preferisco] | [restituisco] | [spedisco]
+tu | [preferisci] | [restituisci] | [spedisci]
+lui / lei | [preferisce] | [restituisce] | [spedisce]
+noi | [preferiamo] | [restituiamo] | [spediamo]
+voi | [preferite] | [restituite] | [spedite]
+loro | [preferiscono] | [restituiscono] | [spediscono]
+! noi e voi senza -isc-: preferiamo, restituite, spedite. || noi und voi ohne -isc-: preferiamo, restituite, spedite.
 
 %übung schwer | Una mail da scuola
 ?luecke | Scrivi i verbi (fare, capire, finire, preferire, dormire). || Ergänze die Verben.
@@ -366,7 +367,7 @@ Ragazzi, (aprire) [aprite] il libro!
 Sara, (scrivere) [scrivi] la soluzione alla LIM!
 Luca, non (parlare) [parlare]!
 Ragazzi, non (gridare) [gridate]!
-Giulia, (fare) [fa’/fai/fa] l’esercizio, per favore!
+Giulia, (fare) [fa’/fai] l’esercizio, per favore!
 Ragazzi, (ascoltare) [ascoltate] il dialogo!
 Paolo, (chiudere) [chiudi] la porta!
 
@@ -396,8 +397,8 @@ Non (correre) [correte] tra gli scaffali!
 %übung schwer | Regole per la classe
 ?ergaenzen | Scrivi regole negative per un compagno (tu). || Schreibe verneinte Regeln für einen Mitschüler (tu).
 (usare il cellulare) → … | Non usare il cellulare | Non usare il cellulare!
-(mangiare in classe) → … | Non mangiare in classe | Non mangiare in classe!
-(correre nel corridoio) → … | Non correre nel corridoio | Non correre nel corridoio!
+(parlare durante la lezione) → … | Non parlare durante la lezione | Non parlare durante la lezione!
+(correre sulle scale) → … | Non correre sulle scale | Non correre sulle scale!
 (dimenticare i compiti) → … | Non dimenticare i compiti | Non dimenticare i compiti!
 (arrivare tardi) → … | Non arrivare tardi | Non arrivare tardi!
 (gridare) → … | Non gridare | Non gridare!
@@ -411,7 +412,7 @@ Sara, non (dimenticare) [dimenticare] il quaderno!
 Ragazzi, (ascoltare) [ascoltate] bene!
 Marco, (finire) [finisci] l’esercizio!
 Ragazzi, non (correre) [correte]!
-Giulia, (andare) [va’/vai/va] alla lavagna!
+Giulia, (andare) [va’/vai] alla lavagna!
 Paolo, non (fare) [fare] rumore!
 Ragazzi, (fare) [fate] silenzio!
 ! tu: -are → -a (ascolta), -ere/-ire → -i (chiudi, finisci). || tu-Imperativ der Verben auf -are endet auf -a, der auf -ere/-ire auf -i.
@@ -421,9 +422,9 @@ Ragazzi, (fare) [fate] silenzio!
 Arrivate puntuali! Ascoltate la prof! Fate i compiti! Non usate il cellulare in classe! Non mangiate durante la lezione!
 Zeilen: 5
 ?luecke | E adesso completa. || Und jetzt ergänze.
-(arrivare) [Arrivate] puntuali!
+(alzare) [Alzate] la mano!
 (portare) [Portate] il libro!
-Non (usare) [usate] il cellulare!
+Non (gridare) [gridate] in classe!
 Non (copiare) [copiate] i compiti!
 
 @thema dare-dire-indiretto | 3 · La scuola | Parte B | Dare, dire e i pronomi indiretti | 4
@@ -488,17 +489,17 @@ Sara mi telefona. → Io {le*|gli|ti} rispondo.
 Ragazzi, {vi*|ci|gli} do un consiglio.
 Mamma, {ti*|mi|le} dico una cosa.
 La prof {ci*|vi|gli} restituisce le relazioni. (a noi)
-Signora, {Le*|gli|ti} do il mio posto.
+Signora, {Le*|gli|ti} porto un caffè?
 Marco non capisce: la prof {gli*|le|ci} spiega la regola.
 Anna è triste: {le*|gli|vi} racconto una storia.
 ! gli = a lui (e a loro), le = a lei, Le = a Lei (formale). || gli = ihm (und ihnen), le = ihr, Le = Ihnen (höflich).
 
 %übung mittel | Pronomi al posto giusto
 ?luecke wortkasten | Scrivi mi, ti, gli, le, ci o vi. || Ergänze mi, ti, gli, le, ci oder vi.
-Marco, [ti] do il mio numero.
+Marco, [ti] presto la mia penna.
 La prof è contenta: [ci] dà un bel voto. (a noi)
-Giulia è triste, io [le] racconto una storia.
-Paolo non capisce, la prof [gli] spiega la regola.
+Giulia è stanca, io [le] preparo un tè.
+Paolo ha fame, io [gli] do un panino.
 Ragazzi, [vi] dico una cosa importante!
 Mamma, [mi/ci] dai dieci euro?
 Sara? Domani [le] scrivo una mail.
@@ -534,8 +535,8 @@ Sara non sta bene, io [gli=>le] porto i compiti.
 Noi [dicono=>diciamo] la verità.
 A Luca? Io [le=>gli] do il pallone.
 Voi [dicete=>dite] sempre di sì.
-Ragazzi, [ci=>vi] do un consiglio.
-Signora, [ti=>Le] do il mio posto.
+Ragazzi, [ci=>vi] spiego la regola.
+Professore, [ti=>Le] do il mio compito.
 Loro [dano=>danno] i biglietti.
 
 %übung schwer | Un litigio
@@ -545,7 +546,7 @@ Sara: Ti (dire, io) [dico] la verità: non mi (dare, tu) [dai] mai i tuoi appunt
 Luca: Ma io [ti] do sempre tutto!
 Sara: Non è vero! E Marco è arrabbiato: non [gli] dai mai niente.
 Luca: Va bene, scusa. Oggi (dare, io) [do] i miei appunti a te e anche a Marco.
-Sara: Grazie! Allora noi [ti] (dare, noi) [diamo] un gelato!
+Sara: Grazie! Allora noi [ti] (dare) [diamo] un gelato!
 
 %übung schwer | Che cosa regali?
 ?ergaenzen | Rispondi con il pronome indiretto. || Antworte mit dem indirekten Pronomen.

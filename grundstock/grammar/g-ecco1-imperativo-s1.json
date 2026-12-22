@@ -61,19 +61,19 @@
     },
     {
      "id": "s2",
-     "start": "(mangiare in classe) → …",
+     "start": "(parlare durante la lezione) → …",
      "acceptedAnswers": [
-      "Non mangiare in classe"
+      "Non parlare durante la lezione"
      ],
-     "modelAnswer": "Non mangiare in classe!"
+     "modelAnswer": "Non parlare durante la lezione!"
     },
     {
      "id": "s3",
-     "start": "(correre nel corridoio) → …",
+     "start": "(correre sulle scale) → …",
      "acceptedAnswers": [
-      "Non correre nel corridoio"
+      "Non correre sulle scale"
      ],
-     "modelAnswer": "Non correre nel corridoio!"
+     "modelAnswer": "Non correre sulle scale!"
     },
     {
      "id": "s4",

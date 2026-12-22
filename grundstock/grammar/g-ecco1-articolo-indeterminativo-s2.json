@@ -52,7 +52,7 @@
    "explanation": "Maschile + vocale: un amico (senza apostrofo). Femminile + vocale: un’amica.",
    "explanationHelp": "Männlich vor Vokal: un amico (kein Apostroph). Weiblich vor Vokal: un’amica.",
    "type": "error_correction",
-   "text": "Ho [[g1]] amico a Roma.\nLei è [[g2]] amica di Sara.\nC’è [[g3]] zaino sotto il banco.\nPaolo è [[g4]] studente di Torino.\nHo [[g5]] gatto e [[g6]] tartaruga.\nAbitiamo in [[g7]] appartamento piccolo.\nVicino c’è [[g8]] edicola.\nÈ [[g9]] albero molto vecchio.",
+   "text": "Ho [[g1]] amico a Roma.\nLei è [[g2]] amica di Sara.\nC’è [[g3]] zaino sotto il banco.\nLuca è [[g4]] studente di Torino.\nHo [[g5]] gatto e [[g6]] tartaruga.\nAbitiamo in [[g7]] appartamento piccolo.\nVicino c’è [[g8]] edicola.\nÈ [[g9]] albero molto vecchio.",
    "errors": [
     {
      "id": "g1",

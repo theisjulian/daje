@@ -52,12 +52,12 @@ Perché ascolti musica? – {Perché mi rilassa.*|Perché rilassa mi.|Quando mus
 %übung mittel | Unire le frasi
 ?zuordnen | Abbina le parti della frase. || Was passt zusammen?
 Suono la chitarra = perché amo la musica rock.
-Vado in montagna = perché mi piace sciare.
-Prendo l’ombrello = perché piove.
+Vado in biblioteca = perché lì c’è silenzio.
+Metto la giacca = perché fa freddo.
 Vado a letto = quando sono stanca.
 Non vado alla festa = perché non mi piace ballare.
 Mangio un gelato = quando fa caldo.
-Studio molto = perché domani ho un test.
+Studio molto = perché voglio un bel voto.
 Telefono a Sara = quando voglio parlare con lei.
 
 %übung mittel | Il mio tempo libero
@@ -125,8 +125,8 @@ Perché vai in montagna? (amo la neve) | perché amo la neve | Perché amo la ne
 Perché sei stanco? (ho giocato a calcio) | perché ho giocato a calcio | Perché ho giocato a calcio.
 Perché non vieni alla festa? (sono malato) | perché sono malato | Perché sono malato.
 Perché ti piace l’estate? (non c’è scuola) | perché non c’è scuola | Perché non c’è scuola.
-Perché prendi l’autobus? (piove) | perché piove | Perché piove.
-Perché sei contento? (ho un bel voto) | perché ho un bel voto | Perché ho un bel voto.
+Perché prendi l’autobus? (la mia bici è rotta) | perché la mia bici è rotta | Perché la mia bici è rotta.
+Perché sei contento? (oggi è il mio compleanno) | perché oggi è il mio compleanno | Perché oggi è il mio compleanno.
 ! La risposta comincia con perché. || Die Antwort beginnt mit perché.
 
 @thema modali | 4 · Tempo libero | Parte A | Venire, sapere e i verbi modali | 2
@@ -242,8 +242,8 @@ loro | [vogliono] | [possono] | [devono]
 Io non [poto=>posso] venire.
 Tu [vole=>vuoi] un gelato?
 Noi [dovemo=>dobbiamo] fare i compiti.
-Loro [venono=>vengono] alle otto.
-Mia madre [puo=>può] aiutarti.
+Loro [venono=>vengono] con il treno.
+Mio padre [puo=>può] venire domani.
 Voi [sapiete=>sapete] la risposta?
 Io [vieno=>vengo] con te.
 Loro [vuolono=>vogliono] uscire.
@@ -387,8 +387,8 @@ Ha finito i compiti Sara? (sì) – … | ha finito | Sì, Sara ha finito i comp
 Sabato ho dormito fino alle dieci. Poi ho giocato a calcio. Ho mangiato una pizza con i miei amici. Domenica ho studiato. La sera ho guardato un film.
 Zeilen: 5
 ?luecke | E adesso completa. || Und jetzt ergänze.
-Sabato io (dormire) [ho dormito] fino alle nove.
-Poi (giocare, io) [ho giocato] ai videogiochi.
+Domenica io (pulire) [ho pulito] la mia camera.
+Poi (aiutare, io) [ho aiutato] la mamma in cucina.
 I miei genitori (lavorare) [hanno lavorato] in giardino.
 La sera noi (mangiare) [abbiamo mangiato] insieme.
 
@@ -524,13 +524,13 @@ Tu (Giulia) sei rimast[a] a casa?
 ?luecke | Scrivi i verbi al passato prossimo (essere o avere). || Setze die Verben ins passato prossimo (essere oder avere).
 Domenica io (Giulia) e mia sorella (andare) [siamo andate] a Milano.
 (Prendere, noi) [Abbiamo preso] il treno alle otto.
-(Arrivare, noi) [Siamo arrivate/Siamo arrivati] alle nove e mezza.
+(Arrivare, noi) [Siamo arrivate] alle nove e mezza.
 Prima (vedere, noi) [abbiamo visto] il Duomo.
 Poi (fare, noi) [abbiamo fatto] shopping in Galleria.
 Mia sorella (perdere) [ha perso] il biglietto del treno!
-Per fortuna (rimanere, noi) [siamo rimaste/siamo rimasti] calme.
-La sera (tornare, noi) [siamo tornate/siamo tornati] a casa stanche ma felici.
-! io e mia sorella = noi: se parla una ragazza → siamo andate, se parla un ragazzo → siamo andati. || io e mia sorella = noi: spricht ein Mädchen → siamo andate, spricht ein Junge → siamo andati.
+Per fortuna (rimanere, noi) [siamo rimaste] calme.
+La sera (tornare, noi) [siamo tornate] a casa stanche ma felici.
+! Giulia e sua sorella = noi, due ragazze → siamo andate, arrivate, rimaste, tornate (-e). Con prendere, vedere, fare, perdere → avere. || Giulia und ihre Schwester = noi, zwei Mädchen → siamo andate, arrivate, rimaste, tornate (-e). prendere, vedere, fare, perdere → avere.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi le forme segnate. || Korrigiere die markierten Formen.
@@ -723,9 +723,9 @@ Non hai [già=>ancora] telefonato? Telefona adesso!
 ?ordnen | Metti le parole in ordine: „Ich habe das Buch noch nicht gelesen.“ || Bringe die Wörter in die richtige Reihenfolge.
 Non
 ho ancora
-fatto
-i
-compiti.
+letto
+il
+libro.
 ?ordnen | Metti le parole in ordine: „Hast du schon gegessen?“ || Bringe die Wörter in die richtige Reihenfolge.
 Hai
 già

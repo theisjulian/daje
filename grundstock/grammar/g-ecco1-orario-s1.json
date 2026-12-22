@@ -52,7 +52,7 @@
    "explanation": "il lunedì = ogni lunedì (sempre, di solito) · lunedì = un lunedì preciso.",
    "explanationHelp": "il lunedì = jeden Montag (immer, sempre) · lunedì = an einem bestimmten Montag.",
    "type": "gap_choice",
-   "text": "[[g1]] dormo sempre fino alle dieci.\n[[g2]] prossimo ho un’interrogazione.\n[[g3]] pranziamo sempre dai nonni.\nCiao, ci vediamo [[g4]] alle sei!\n[[g5]] ho sempre educazione fisica.\nQuesto [[g6]] non c’è scuola: è festa!\n[[g7]] di solito mangiamo la pizza.\n[[g8]] prossimo comincia la gita.",
+   "text": "[[g1]] dormo sempre fino alle dieci.\n[[g2]] prossimo ho un’interrogazione.\n[[g3]] pranziamo sempre dai nonni.\nCiao, ci vediamo [[g4]] alle sei!\n[[g5]] ho sempre educazione fisica.\n[[g6]] non c’è scuola: è festa!\n[[g7]] di solito mangiamo la pizza.\n[[g8]] prossimo comincia la gita.",
    "gaps": [
     {
      "id": "g1",
@@ -97,10 +97,10 @@
     {
      "id": "g6",
      "options": [
-      "mercoledì",
-      "il mercoledì"
+      "Mercoledì",
+      "Il mercoledì"
      ],
-     "answer": "mercoledì"
+     "answer": "Mercoledì"
     },
     {
      "id": "g7",

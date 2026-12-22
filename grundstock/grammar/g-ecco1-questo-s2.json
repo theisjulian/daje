@@ -50,7 +50,7 @@
    "prompt": "Correggi le otto forme sbagliate.",
    "promptHelp": "Korrigiere die acht falschen Formen.",
    "type": "error_correction",
-   "text": "[[g1]] zaino è di Luca.\n[[g2]] scarpe sono nuove.\n[[g3]] libri sono sul tavolo.\n[[g4]] sedia è rotta.\n[[g5]] magliette sono sporche.\n[[g6]] poster sono belli.\n[[g7]] camera è grande.\n[[g8]] armadio è vecchio.",
+   "text": "[[g1]] zaino è di Luca.\n[[g2]] scarpe sono di Marta.\n[[g3]] libri sono sul tavolo.\n[[g4]] sedia è rotta.\n[[g5]] magliette sono sporche.\n[[g6]] poster sono belli.\n[[g7]] camera è grande.\n[[g8]] armadio è vecchio.",
    "errors": [
     {
      "id": "g1",
