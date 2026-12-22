@@ -1,0 +1,23 @@
+{
+  "appId": "de.theisapps.daje",
+  "appName": "daje",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile",
+    "appendUserAgent": "daje-ios"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 3000,
+      "launchFadeInDuration": 0,
+      "backgroundColor": "#2a1d6a",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK"
+    }
+  }
+}

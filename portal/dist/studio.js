@@ -319,9 +319,7 @@ async function edShare() {
   if (!v.ok) return toast('Bitte zuerst die offenen Punkte ergänzen.');
   if (item.payload.sources.some(s => s.rights === 'needs_review'))
     return edShowRights('Vor dem Teilen bitte kurz Quelle und Rechte bestätigen.');
-  const u = new URL(location.href);
-  u.search = '';
-  u.hash = '';
+  const u = dajeLinkBase();
   u.searchParams.set('eigene', await edPack(item.payload));
   const url = u.href;
   let d = $('ed-share-dialog');
@@ -396,9 +394,7 @@ async function edSubmitSend(how) {
     downloadJSON(p, fileName);
     return (status.textContent = `Datei „${fileName}“ gespeichert. Häng sie an eine E-Mail an ${DAJE_MAIL}.`);
   }
-  const u = new URL(location.href);
-  u.search = '';
-  u.hash = '';
+  const u = dajeLinkBase();
   u.searchParams.set('einreichung', await edPack(p));
   let body = intro + 'Übung öffnen (der Link enthält die ganze Übung):\n' + u.href + '\n\nViele Grüße';
   let mail = `mailto:${DAJE_MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

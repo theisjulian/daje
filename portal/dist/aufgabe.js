@@ -31,9 +31,7 @@ function hwDecode(code) {
   }
 }
 function hwURL(a) {
-  const u = new URL(location.href);
-  u.search = '';
-  u.hash = '';
+  const u = dajeLinkBase();
   u.searchParams.set('aufgabe', hwEncode({ t: a.title || a.t, i: a.items || a.i }));
   return u.href;
 }
@@ -277,7 +275,7 @@ async function klCreate() {
   klTeach = data.code;
   nav('sitzung');
 }
-const klLink = code => location.origin + location.pathname + '?k=' + code;
+const klLink = code => dajeLinkBase().href + '?k=' + code;
 function klShowCode(code, title, n) {
   const d = klDialog();
   const url = klLink(code);
@@ -296,7 +294,7 @@ function klBeamer(code) {
     d.className = 'hw-beamer';
     document.body.append(d);
   }
-  d.innerHTML = `<div class="hw-beamer-in"><h2>Aufgaben für heute</h2><p>QR-Code mit dem iPad scannen · oder <b>${esc(location.host + location.pathname)}?k=${esc(code)}</b></p><div class="hw-beamer-qr">${qrSVG(url, 'QR-Code zur Klassensitzung')}</div><button class="button secondary" data-close="hw-beamer">Schließen</button></div>`;
+  d.innerHTML = `<div class="hw-beamer-in"><h2>Aufgaben für heute</h2><p>QR-Code mit dem iPad scannen · oder <b>${esc(dajeLinkBase().host + dajeLinkBase().pathname)}?k=${esc(code)}</b></p><div class="hw-beamer-qr">${qrSVG(url, 'QR-Code zur Klassensitzung')}</div><button class="button secondary" data-close="hw-beamer">Schließen</button></div>`;
   document.querySelectorAll('dialog[open]').forEach(x => x !== d && x.close());
   d.showModal();
 }

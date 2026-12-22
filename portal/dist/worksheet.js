@@ -412,7 +412,7 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
             // Nur eine Übung: deren Titel steht schon als Überschrift oben, kein zweiter Abschnittstitel
             const sec = all.length === 1 ? '' : `<li class="hb-phase hb-ex-title"><span class="hb-exn">${exN}</span>${esc(plainRich(x.title))}${x.grammar ? `<small>${esc(x.grammar.topicTitle)}</small>` : ''}</li>`;
             const r = rule && x.grammar?.rule && sol !== 2 && !ruleShown.has(x.grammar.topic) && ruleShown.add(x.grammar.topic) ? `<li class="hb-rule"><b>${esc(w[4])}</b>${ruleHTML(x.grammar.rule, x.language)}</li>` : '';
-            const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note"><b>${esc(w[3])}:</b> ${esc(location.origin + location.pathname + '?hoeren=' + encodeURIComponent(x.id))}</li>` : '';
+            const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note"><b>${esc(w[3])}:</b> ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}</li>` : '';
             const reading = sol === 2 ? '' : hbReading(x);
             const qs = x.questions
               .map((q, qi) => {

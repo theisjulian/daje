@@ -1180,7 +1180,7 @@ function renderListening(preview = false) {
         <div class="session-actions"><button class="button secondary" data-portal="reset-listening">Neue Runde beginnen</button></div>
       </section>
     </div>
-    ${EMBED ? `<footer class="embed-foot"><a class="brandmark" href="${esc(location.origin + location.pathname)}" target="_blank" rel="noopener">daje · © 2026 <span class="embed-logo">theisapps</span></a></footer>` : ''}
+    ${EMBED ? `<footer class="embed-foot"><a class="brandmark" href="${esc(dajeLinkBase().href)}" target="_blank" rel="noopener">daje · © 2026 <span class="embed-logo">theisapps</span></a></footer>` : ''}
   </div>`;
   applyRetryKeep(x, state);
   const audio = $('listening-audio');

@@ -801,6 +801,7 @@ document.addEventListener('click', e => {
     vbMark(c.verb.inf, q.res === 'ok');
     if (q.res === 'ok') q.good++;
     q.checked = true;
+    window.dajeHaptik?.(q.res === 'ok' ? 'richtig' : 'falsch'); // nur iOS-App
     return verbsPage();
   }
   if (a === 'quiz-next') {
@@ -822,7 +823,9 @@ document.addEventListener('submit', e => {
     VB_STATE.verb = vbCurrent().inf;
     VB_STATE.checked = true;
     const forms = vbCurrent().tenses[VB_STATE.tense];
-    vbMark(VB_STATE.verb, forms.every((f, i) => vbJudge(f, VB_STATE.answers[i] || '') === 'ok'));
+    const allOk = forms.every((f, i) => vbJudge(f, VB_STATE.answers[i] || '') === 'ok');
+    vbMark(VB_STATE.verb, allOk);
+    window.dajeHaptik?.(allOk ? 'richtig' : 'falsch'); // nur iOS-App
     verbsPage();
   }
   if (e.target.id === 'vb-qform') {
@@ -836,6 +839,7 @@ document.addEventListener('submit', e => {
     vbMark(c.verb.inf, q.res === 'ok');
     if (q.res === 'ok') q.good++;
     q.checked = true;
+    window.dajeHaptik?.(q.res === 'ok' ? 'richtig' : 'falsch'); // nur iOS-App
     verbsPage();
   }
 });

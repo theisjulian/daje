@@ -319,6 +319,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/yt.html')) return; // Videohülle der iOS-App, nie speichern
   // Alle Seitenaufrufe der App (auch ?klasse=…, ?hoeren=…) teilen sich dieselbe index.html. Andere Seiten
   // (z. B. eine Vorlage aus examples/ im eigenen Tab) laufen wie jede andere Datei über „Netz zuerst“.
   if (req.mode === 'navigate' && relPath(req.url) === 'index.html')

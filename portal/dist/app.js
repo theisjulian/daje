@@ -552,6 +552,7 @@ function checkAnswer() {
     return;
   }
   s.correct = result.status === 'correct';
+  window.dajeHaptik?.(s.correct ? 'richtig' : 'falsch'); // nur in der iOS-App belegt (ios-app/web/native.js)
   s.feedback = s.correct
     ? s.usedHint
       ? 'Richtig – mit Hilfestellung.'
@@ -690,6 +691,7 @@ document.addEventListener('click', e => {
   if (a === 'speak') speakWord();
   if (a === 'flip') {
     session.flipped = true;
+    window.dajeHaptik?.('karte');
     return renderSession();
   }
   if (a === 'end') {
@@ -747,9 +749,7 @@ document.addEventListener('click', e => {
   if (b.id === 'look-open') $('look-dialog').showModal();
   if (b.id === 'share') {
     if (view === 'hoeruebung') {
-      const u = new URL(location.href);
-      u.search = '';
-      u.hash = '';
+      const u = dajeLinkBase();
       u.searchParams.set('hoeren', openedListening);
       $('share-url').value = u.href;
       $('copy-result').textContent =
@@ -760,9 +760,7 @@ document.addEventListener('click', e => {
       $('share-dialog').showModal();
       return;
     }
-    const u = new URL(location.href);
-    u.search = '';
-    u.hash = '';
+    const u = dajeLinkBase();
     u.searchParams.set('kapitel', config.chapter);
     u.searchParams.set('umfang', config.scope);
     u.searchParams.set('modus', config.mode);

@@ -404,6 +404,7 @@ function checkListening() {
     assisted: !!s.usedTranscript
   };
   s.attempts = (s.attempts || 0) + 1;
+  if (graded.length) window.dajeHaptik?.(correct === total ? 'richtig' : correct ? 'teilweise' : 'falsch'); // nur iOS-App
   focusIndex = 0; // im Fokus-Modus die Rückmeldung von vorn durchgehen
   const ok = persistPortal();
   renderListening();
@@ -804,7 +805,7 @@ function portalClick(e) {
   if (a === 'copy-embed') {
     const x = currentLesson();
     const url =
-      location.origin + location.pathname + '?hoeren=' + encodeURIComponent(x.id) + '&embed=1';
+      dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id) + '&embed=1';
     const code = `<iframe src="${url}" title="${esc(x.title)}" width="100%" height="1000" style="border:0" allow="fullscreen" loading="lazy"></iframe>`;
     (navigator.clipboard?.writeText(code) || Promise.reject())
       .then(() => toast('Einbett-Code kopiert. Direktlink: ' + url))
@@ -818,8 +819,14 @@ function portalClick(e) {
   }
   if (a === 'load-youtube') {
     const x = currentLesson();
+    const range = `${x.media.start ? '&start=' + x.media.start : ''}${x.media.end ? '&end=' + x.media.end : ''}`;
+    // In der iPhone-/iPad-App (capacitor://) schickt WKWebView YouTube keinen Referer, YouTube meldet dann Fehler 153.
+    // Dort bettet yt.html auf der https-Adresse der Webfassung das Video ein (window.DAJE_WEB_URL aus ios-app/web/native.js).
+    const src = window.DAJE_WEB_URL
+      ? `${window.DAJE_WEB_URL}yt.html?v=${x.media.videoId}${range}`
+      : `https://www.youtube-nocookie.com/embed/${x.media.videoId}?rel=0&playsinline=1${range}`;
     $('youtube-container').innerHTML =
-      `<iframe title="${esc(x.title)}" src="https://www.youtube-nocookie.com/embed/${x.media.videoId}?rel=0&playsinline=1${x.media.start ? '&start=' + x.media.start : ''}${x.media.end ? '&end=' + x.media.end : ''}" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      `<iframe title="${esc(x.title)}" src="${src}" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   }
   if (a === 'retry-wrong') retryWrong();
   if (a === 'reset-listening') {

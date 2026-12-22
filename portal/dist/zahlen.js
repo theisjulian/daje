@@ -260,6 +260,7 @@ document.addEventListener('click', e => {
     q.res = it.answers.includes(v) ? 'ok' : 'wrong';
     if (q.res === 'ok') q.good++;
     q.checked = true;
+    window.dajeHaptik?.(q.res === 'ok' ? 'richtig' : 'falsch'); // nur iOS-App
     if (!it.digits) nuSpeak(it.say);
     return numbersPage();
   }
@@ -282,6 +283,7 @@ document.addEventListener('submit', e => {
   if (q.res === 'empty') return;
   if (q.res === 'ok') q.good++;
   q.checked = true;
+  window.dajeHaptik?.(q.res === 'ok' ? 'richtig' : 'falsch'); // nur iOS-App
   if (!it.digits) nuSpeak(it.say);
   numbersPage();
 });

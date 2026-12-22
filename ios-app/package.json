@@ -1,0 +1,25 @@
+{
+  "name": "daje-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "daje als iPhone-/iPad-App (Capacitor). Die Web-App kommt unverändert aus portal/dist.",
+  "scripts": {
+    "web": "node scripts/web-kopieren.cjs",
+    "sync": "node scripts/web-kopieren.cjs && cap sync ios",
+    "icons": "node scripts/icons.cjs"
+  },
+  "dependencies": {
+    "@capacitor/browser": "8.0.6",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "8.1.7",
+    "@capacitor/haptics": "8.0.3",
+    "@capacitor/ios": "8.7.1",
+    "@capacitor/local-notifications": "8.3.2",
+    "@capacitor/share": "8.0.4",
+    "@capacitor/splash-screen": "8.0.3",
+    "@capacitor/status-bar": "8.0.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1"
+  }
+}

@@ -1,0 +1,191 @@
+# daje als iPhone-/iPad-App: baut ios-app/ (Capacitor) auf einem macOS-Runner und lädt den Build direkt zu
+# App Store Connect hoch (danach erscheint er in TestFlight). Anleitung: uebergabe/IOS-APP.md
+#
+# Auslöser: Tag „ios-vX.Y.Z“ pushen (Version = X.Y.Z) oder „Run workflow“ (Version frei wählbar, sonst 1.0.0).
+# Build-Nummer = Laufnummer dieses Workflows (github.run_number), steigt also immer.
+# Signieren automatisch über den App-Store-Connect-API-Schlüssel (Secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY);
+# keine Zertifikate oder Profile im Repo. Der Schlüssel liegt nur während des Laufs in $RUNNER_TEMP.
+name: iOS-App
+on:
+  push:
+    tags:
+      - 'ios-v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versionsnummer (z. B. 1.0.1). Leer = 1.0.0'
+        required: false
+        default: ''
+      unsigned_archive:
+        description: 'Ausweg: Archiv unsigniert bauen und erst beim Export (Cloud-Signatur) signieren'
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ios-app
+  cancel-in-progress: false
+jobs:
+  testflight:
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      TEAM_ID: 5NSD3PHHGV
+      PROJECT: ios-app/ios/App/App.xcodeproj
+      SCHEME: App
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ios-app/package-lock.json
+
+      - name: Secrets vorhanden
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          missing=""
+          [ -n "$ASC_KEY_ID" ] || missing="$missing ASC_KEY_ID"
+          [ -n "$ASC_ISSUER_ID" ] || missing="$missing ASC_ISSUER_ID"
+          [ -n "$ASC_PRIVATE_KEY" ] || missing="$missing ASC_PRIVATE_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Fehlende Repository-Secrets:$missing (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+
+      - name: Version und Build-Nummer
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/ios-v* ]]; then
+            V="${GITHUB_REF#refs/tags/ios-v}"
+          elif [ -n "$INPUT_VERSION" ]; then
+            V="$INPUT_VERSION"
+          else
+            V="1.0.0"
+          fi
+          if ! [[ "$V" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error::Ungültige Version „$V“ (erwartet z. B. 1.0.0)"
+            exit 1
+          fi
+          echo "APP_VERSION=$V" >> "$GITHUB_ENV"
+          echo "APP_BUILD=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          echo "daje $V (Build $GITHUB_RUN_NUMBER)"
+
+      - name: Xcode wählen (neueste stabile Fassung auf dem Runner)
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -viE 'beta|_rc|release.candidate' | sort -V | tail -1)
+          if [ -z "$XC" ]; then XC=/Applications/Xcode.app; fi
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+
+      - name: Web-App bündeln wie für GitHub Pages
+        run: node werkzeuge/bundle_stock.cjs
+
+      - name: Abhängigkeiten der App
+        working-directory: ios-app
+        run: npm ci --no-audit --no-fund
+
+      - name: Web-App kopieren und in das Xcode-Projekt übernehmen
+        working-directory: ios-app
+        run: |
+          node scripts/web-kopieren.cjs
+          npx cap sync ios
+
+      - name: API-Schlüssel bereitstellen
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          KEY_PATH="$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+          mkdir -p "$RUNNER_TEMP/asc"
+          chmod 700 "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+          if ! grep -q 'BEGIN PRIVATE KEY' "$KEY_PATH"; then
+            echo "::error::ASC_PRIVATE_KEY sieht nicht wie der Inhalt einer .p8-Datei aus (-----BEGIN PRIVATE KEY----- fehlt)"
+            exit 1
+          fi
+          echo "ASC_KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/logs"
+
+      - name: Archivieren (Release, generic iOS)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          UNSIGNED: ${{ inputs.unsigned_archive && 'ja' || 'nein' }}
+        run: |
+          set -o pipefail
+          SIGN=(-allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" CODE_SIGN_STYLE=Automatic)
+          if [ "$UNSIGNED" = "ja" ]; then
+            SIGN=(CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=)
+          fi
+          PRETTY=cat
+          if command -v xcbeautify >/dev/null; then PRETTY="xcbeautify --renderer github-actions"; fi
+          xcodebuild archive \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/daje.xcarchive" \
+            "${SIGN[@]}" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            MARKETING_VERSION="$APP_VERSION" \
+            CURRENT_PROJECT_VERSION="$APP_BUILD" \
+            2>&1 | tee "$RUNNER_TEMP/logs/archive.log" | $PRETTY
+
+      - name: Signieren und zu App Store Connect hochladen
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/daje.xcarchive" \
+            -exportOptionsPlist ios-app/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            2>&1 | tee "$RUNNER_TEMP/logs/export.log"
+          {
+            echo "### daje $APP_VERSION (Build $APP_BUILD) hochgeladen"
+            echo "Der Build erscheint nach der Verarbeitung durch Apple (meist 5–30 Minuten) in App Store Connect → TestFlight."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: API-Schlüssel entfernen
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
+
+      - name: Protokolle ohne Kennungen vorbereiten
+        if: failure()
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          # Protokolle von xcodebuild -exportArchive (IDEDistribution*) mitnehmen, falls vorhanden
+          find "$RUNNER_TEMP/export" "${TMPDIR:-/tmp}" -maxdepth 2 -name 'IDEDistribution*.log' -exec cp {} "$RUNNER_TEMP/logs/" \; 2>/dev/null || true
+          for f in "$RUNNER_TEMP"/logs/*; do
+            [ -f "$f" ] || continue
+            if [ -n "$ASC_KEY_ID" ]; then sed -i '' "s/$ASC_KEY_ID/***/g" "$f"; fi
+            if [ -n "$ASC_ISSUER_ID" ]; then sed -i '' "s/$ASC_ISSUER_ID/***/g" "$f"; fi
+          done
+          ls -la "$RUNNER_TEMP/logs"
+
+      - name: Archiv und Protokolle sichern (nur bei Fehler)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-fehler-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/logs
+            ${{ runner.temp }}/daje.xcarchive
+          if-no-files-found: ignore
+          retention-days: 7
