@@ -116,8 +116,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Nel testo: «… e **gli** chiede aiuto». A chi chiede aiuto Giulia?",
-   "promptHelp": "Im Text: „… e gli chiede aiuto“. Wen bittet Giulia um Hilfe?",
+   "prompt": "Nel testo Giulia chiede aiuto. A chi?",
+   "promptHelp": "Im Text bittet Giulia um Hilfe. Wen?",
    "type": "single_choice",
    "options": [
     {
@@ -137,8 +137,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Nel testo: «**ci** resta un’ora». Dove resta Giulia?",
-   "promptHelp": "Im Text: „ci resta un’ora“. Wo bleibt Giulia?",
+   "prompt": "Nel testo Giulia resta un’ora con gli amici. Dove?",
+   "promptHelp": "Im Text bleibt Giulia eine Stunde mit den Freunden. Wo?",
    "explanation": "gli = a lui, ma anche a loro (agli amici) · le = a lei (alla signora) oppure plurale femminile (le foto).",
    "explanationHelp": "gli = ihm, aber auch ihnen · le = ihr oder sie (weiblich Plural).",
    "type": "single_choice",

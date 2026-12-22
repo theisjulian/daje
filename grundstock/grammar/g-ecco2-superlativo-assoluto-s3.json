@@ -58,15 +58,15 @@
    "prompt": "Controlla: quale forma è giusta?",
    "promptHelp": "Prüfe: Welche Form ist richtig?",
    "type": "gap_choice",
-   "text": "Il centro è [[g1]].\nI parchi sono [[g2]].\nQui si mangia [[g3]].\nI miei amici sono [[g4]].",
+   "text": "Le chiese sono [[g1]].\nI giardini sono [[g2]].\nIn quel ristorante si mangia [[g3]].\nLe mie compagne sono [[g4]].",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "antichissimo",
-      "anticissimo"
+      "antichissime",
+      "anticissime"
      ],
-     "answer": "antichissimo"
+     "answer": "antichissime"
     },
     {
      "id": "g2",
@@ -87,10 +87,10 @@
     {
      "id": "g4",
      "options": [
-      "simpaticissimi",
-      "simpatichissimi"
+      "simpaticissime",
+      "simpatichissime"
      ],
-     "answer": "simpaticissimi"
+     "answer": "simpaticissime"
     }
    ]
   }

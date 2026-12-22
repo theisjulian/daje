@@ -81,7 +81,7 @@
      "id": "s4",
      "start": "Secondo me, dovete cambiare password. → Penso che …",
      "acceptedAnswers": [
-      "dobbiate cambiare password"
+      "dobbiate cambiare"
      ],
      "modelAnswer": "Penso che dobbiate cambiare password."
     },
@@ -105,8 +105,8 @@
      "id": "s7",
      "start": "Secondo me, puoi fidarti di lei. → Credo che …",
      "acceptedAnswers": [
-      "possa fidarti di lei",
-      "ti possa fidare di lei"
+      "possa fidarti",
+      "ti possa fidare"
      ],
      "modelAnswer": "Credo che tu possa fidarti di lei."
     },

@@ -160,20 +160,20 @@ Zeilen: 5
 #regel
 In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte della frase.
 **1. È … che …**
-- _**È** Marco **che** ha chiamato._ · _**È** a Milano **che** voglio andare._
-- Con i pronomi il verbo cambia: _**Sono io** che pag**o**._ · _**Sei tu** che decid**i**._ · _**Siete voi** che decid**ete**._
+- _**È** Giulia **che** ha vinto._ · _**È** a Napoli **che** abita mia zia._
+- Con i pronomi il verbo cambia: _**Sono io** che cucin**o**._ · _**Sei tu** che scegl**i**._ · _**Siete voi** che offr**ite**._
 **2. L’oggetto all’inizio + pronome**
-| _Il libro, **l’**ho già letto._ | lo, la, li, le |
-| _A Maria, **le** ho scritto ieri._ | gli, le |
-| _Di questo, **ne** parliamo dopo._ | ne |
-| _A Roma, **ci** vado domani._ | ci |
-**3. I pronomi tonici:** _**A me** piace il rock, **a lui** no._
-**4. Il soggetto dopo il verbo:** _Pago **io**!_ · _Stasera cucina **Luca**._
+| _Il film, **l’**ho già visto._ | lo, la, li, le |
+| _A Sara, **le** ho telefonato ieri._ | gli, le |
+| _Della festa, **ne** parliamo dopo._ | ne |
+| _A Napoli, **ci** vado domani._ | ci |
+**3. I pronomi tonici:** _**A me** piacciono i gialli, **a lei** no._
+**4. Il soggetto dopo il verbo:** _Offro **io**!_ · _Stasera cucina **Luca**._
 #regel-de
 So hebt man im Italienischen etwas hervor:
-**1. È … che …** („Es ist …, der / das …“): _È Marco che ha chiamato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che pago. Siete voi che decidete._
-**2. Linksversetzung:** Das Objekt steht vorn und wird durch ein Pronomen wieder aufgenommen: _Il libro, l’ho già letto._ (Das Buch, das habe ich schon gelesen.) _A Maria, le ho scritto._ · _Di questo, ne parliamo dopo._
-**3. Betonte Pronomen:** _A me piace …, a lui no._ **4. Subjekt nach dem Verb:** _Pago io!_ (Ich zahle!)
+**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha vinto._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che cucino. Siete voi che offrite._
+**2. Linksversetzung:** Das Objekt steht vorn und wird durch ein Pronomen wieder aufgenommen: _Il film, l’ho già visto._ (Den Film, den habe ich schon gesehen.) _A Sara, le ho telefonato._ · _Della festa, ne parliamo dopo._
+**3. Betonte Pronomen:** _A me piacciono …, a lei no._ **4. Subjekt nach dem Verb:** _Offro io!_ (Ich lade ein!)
 Im Deutschen betont man meist nur mit der Stimme; im Italienischen ändert man die Wortstellung.
 
 %übung leicht | Qual è il pronome giusto?
@@ -231,10 +231,10 @@ Questa canzone, la conosco bene. > b
 
 %übung mittel | È … che …
 ?ergaenzen | Metti in rilievo la parte tra parentesi con «È … che …». || Hebe den Teil in Klammern mit „È … che …“ hervor.
-Marco ha chiamato. (Marco) | È Marco che ha chiamato | È Marco che ha chiamato.
-Voglio andare a Milano. (a Milano) | È a Milano che voglio andare | È a Milano che voglio andare.
-Io pago. (io) | Sono io che pago | Sono io che pago.
-Voi decidete. (voi) | Siete voi che decidete | Siete voi che decidete.
+Marco ha rotto la finestra. (Marco) | È Marco che ha rotto la finestra | È Marco che ha rotto la finestra.
+Voglio vivere a Bologna. (a Bologna) | È a Bologna che voglio vivere | È a Bologna che voglio vivere.
+Io cucino stasera. (io) | Sono io che cucino stasera | Sono io che cucino stasera.
+Voi portate le bibite. (voi) | Siete voi che portate le bibite | Siete voi che portate le bibite.
 Sara ha scritto questa canzone. (Sara) | È Sara che ha scritto questa canzone | È Sara che ha scritto questa canzone.
 Il concerto comincia domani. (domani) | È domani che comincia il concerto/È domani che il concerto comincia | È domani che comincia il concerto.
 Noi abbiamo dipinto il muro. (noi) | Siamo noi che abbiamo dipinto il muro | Siamo noi che abbiamo dipinto il muro.
@@ -272,15 +272,15 @@ il gelato.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi i dieci errori. || Korrigiere die zehn Fehler.
-[È=>Sono] io che pago.
-Siete voi che [decide=>decidete].
-Il libro, [ho=>l’ho] già letto.
-A Maria, [la=>le] ho scritto ieri.
-Di questo, [lo=>ne] parliamo dopo.
-È Marco [chi=>che] ha chiamato.
+[È=>Sono] io che porto le bibite.
+Siete voi che [sceglie=>scegliete] il film.
+Il romanzo, [ho=>l’ho] già finito.
+A mia zia, [la=>le] ho mandato una cartolina.
+Del viaggio, [lo=>ne] parliamo stasera.
+È Paolo [chi=>che] ha vinto la gara.
 [Me=>A me] piace il jazz, a lei no.
 Le foto, le ho [mandato=>mandate] a tutti.
-A Roma, [ne=>ci] vado domani.
+In palestra, [ne=>ci] vado il martedì.
 I biglietti, [lo=>li] compro io.
 ! Con lo, la, li, le prima di avere il participio concorda: le ho mandate. || Stehen lo, la, li, le vor avere, wird das Partizip angeglichen: le ho mandate.
 
@@ -469,11 +469,11 @@ Zeilen: 5
 #lehrplan Jgst. 9 · Infinitivkonstruktionen (per, senza, prima di, invece di + Infinitiv; dopo + infinito passato)
 #regel
 Se il **soggetto è lo stesso**, dopo queste parole usiamo l’**infinito**:
-| **per** + infinito | scopo | _Vado in centro **per comprare** i colori._ |
-| **senza** + infinito | | _È uscito **senza salutare**._ |
+| **per** + infinito | scopo | _Risparmio **per comprare** una chitarra._ |
+| **senza** + infinito | | _Ha risposto **senza pensare**._ |
 | **prima di** + infinito | | _**Prima di uscire** spengo la luce._ |
-| **invece di** + infinito | | _**Invece di studiare** guarda video._ |
-| **dopo** + infinito passato | | _**Dopo aver mangiato** usciamo._ |
+| **invece di** + infinito | | _**Invece di guardare** la TV, legge._ |
+| **dopo** + infinito passato | | _**Dopo aver pranzato** facciamo una passeggiata._ |
 **L’infinito passato:** **aver(e)** + participio oppure **essere** + participio. Con essere il participio **concorda**:
 - _Dopo **aver visto** il film, siamo tornati a casa._
 - _Dopo **essere arrivata**, Sara ha telefonato._ · _Dopo **essere arrivati**, i ragazzi hanno telefonato._
@@ -555,11 +555,11 @@ Ha comprato il biglietto. Non ha guardato il prezzo. (senza) → Ha comprato il 
 ! I pronomi vanno attaccati all’infinito: per invitarla, senza dirmi niente. || Pronomen werden an den Infinitiv angehängt: per invitarla, senza dirmi niente.
 
 %übung mittel | Costruisci le frasi
-?ordnen | Metti in ordine: „Bevor ich hinausgehe, mache ich das Licht aus.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Metti in ordine: „Bevor ich schlafen gehe, lese ich ein bisschen.“ || Bringe die Teile in die richtige Reihenfolge.
 Prima di
-uscire
-spengo
-la luce.
+andare a letto
+leggo
+un po’.
 ?ordnen | Metti in ordine: „Ich bin hinausgegangen, ohne den Regenschirm mitzunehmen.“ || Bringe die Teile in die richtige Reihenfolge.
 Sono uscito
 senza

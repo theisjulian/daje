@@ -58,7 +58,7 @@
    "prompt": "Controlla: quale forma è giusta?",
    "promptHelp": "Prüfe: Welche Form ist richtig?",
    "type": "gap_choice",
-   "text": "Penso che i social [[g1]] utili.\nSecondo me, i social [[g2]] utili.\nSpero di [[g3]] nuovi amici online.\nÈ importante che tutti [[g4]] gli altri.",
+   "text": "Credo che le chat di classe [[g1]] utili.\nSecondo me, le chat di classe [[g2]] utili.\nSpero di [[g3]] tanti «mi piace».\nÈ importante che tutti [[g4]] le regole.",
    "gaps": [
     {
      "id": "g1",
@@ -79,18 +79,18 @@
     {
      "id": "g3",
      "options": [
-      "trovare",
-      "trovi"
+      "ricevere",
+      "riceva"
      ],
-     "answer": "trovare"
+     "answer": "ricevere"
     },
     {
      "id": "g4",
      "options": [
-      "rispettino",
-      "rispettano"
+      "leggano",
+      "leggono"
      ],
-     "answer": "rispettino"
+     "answer": "leggano"
     }
    ]
   }

@@ -77,7 +77,7 @@ Hai visto qualcuno in chat? (nessuno) – No, … | non ho visto nessuno | No, n
 Hai comprato qualcosa online? (niente) – No, … | non ho comprato niente/non ho comprato nulla | No, non ho comprato niente.
 Hai mai giocato a questo gioco? (mai) – No, … | non ho mai giocato | No, non ho mai giocato a questo gioco.
 Usi ancora il vecchio telefono? (più) – No, … | non uso più/non lo uso più | No, non uso più il vecchio telefono.
-Ti ha scritto anche Sara? (neanche) – No, … | non mi ha scritto neanche Sara/neanche Sara mi ha scritto | No, non mi ha scritto neanche Sara. (Anche: Neanche Sara mi ha scritto.)
+Ti ha scritto anche Sara? (neanche) – No, … | non mi ha scritto neanche Sara/neanche Sara mi ha scritto/non mi ha scritto nemmeno Sara/nemmeno Sara mi ha scritto | No, non mi ha scritto neanche Sara. (Anche: Neanche Sara mi ha scritto.)
 Parli francese o spagnolo? (né … né) – No, … | non parlo né francese né spagnolo/non parlo né il francese né lo spagnolo | No, non parlo né francese né spagnolo. (Anche: Non parlo né il francese né lo spagnolo.)
 C’è qualcosa di nuovo sul sito? (niente) – No, … | non c’è niente di nuovo/non c’è nulla di nuovo | No, non c’è niente di nuovo.
 ! Passato prossimo: non ho **ancora / mai** finito, ma: non ho visto **niente / nessuno**. || Im passato prossimo: ancora / mai vor dem Partizip, niente / nessuno danach.
@@ -118,7 +118,7 @@ Qualcuno ha commentato la foto. → … | Nessuno ha commentato la foto | Nessun
 Nessuno [non ha=>ha] risposto al mio messaggio.
 Non ho [niente capito=>capito niente/capito nulla] del video.
 Non [ancora ho=>ho ancora] scaricato l’app.
-Non ho né il tablet [o=>né] il computer.
+Non uso né la chat [o=>né] le mail.
 [Neanche io non ho=>Neanche io ho/Neanch’io ho] un profilo su quel social.
 Da un anno non [più uso=>uso più] quella chat.
 [Niente non è=>Niente è] cambiato dopo l’aggiornamento.
@@ -142,10 +142,10 @@ Forse un giorno senza Internet non è [niente/nulla] di grave!
 Ieri non avevo né il telefono né il computer. Non ho scritto a nessuno e nessuno mi ha cercato. Non ho guardato niente online. Alle dieci di sera non ero ancora stanco. Non ho mai passato una giornata così tranquilla!
 Zeilen: 6
 ?auswahl | Controlla: quale parola è giusta? || Prüfe: Welches Wort ist richtig?
-Non ho {mai*|niente} passato una giornata così tranquilla.
-{Nessuno*|Niente} mi ha cercato.
-Non avevo né il telefono {né*|non} il computer.
-Alle dieci di sera non ero {ancora*|nessuno} stanco.
+Non ho {mai*|niente} chattato così poco.
+{Nessuno*|Niente} mi ha telefonato.
+Non usavo né il tablet {né*|non} la TV.
+A mezzanotte non dormivo {ancora*|nessuno}.
 
 @thema congiuntivo-presente | 2 · Vita online | Parte A | Il congiuntivo presente | 2
 #lehrplan Jgst. 9 · congiuntivo presente (Formen und Gebrauch nach Ausdrücken der Meinung, des Wunsches, der Notwendigkeit)
@@ -247,10 +247,10 @@ Chiara: Giusto! Voglio che i prof (sapere) [sappiano] che cosa pensiamo.
 Secondo me, questo gioco è troppo violento. → Penso che … | questo gioco sia troppo violento | Penso che questo gioco sia troppo violento.
 Secondo me, i ragazzi passano troppe ore online. → Credo che … | i ragazzi passino troppe ore online | Credo che i ragazzi passino troppe ore online.
 Secondo me, Sara ha troppe app. → Mi sembra che … | Sara abbia troppe app | Mi sembra che Sara abbia troppe app.
-Secondo me, dovete cambiare password. → Penso che … | dobbiate cambiare password | Penso che dobbiate cambiare password.
+Secondo me, dovete cambiare password. → Penso che … | dobbiate cambiare | Penso che dobbiate cambiare password.
 Secondo me, Luca sa usare bene il computer. → Credo che … | Luca sappia usare bene il computer | Credo che Luca sappia usare bene il computer.
 Secondo me, i social fanno perdere tempo. → Penso che … | i social facciano perdere tempo | Penso che i social facciano perdere tempo.
-Secondo me, puoi fidarti di lei. → Credo che … | possa fidarti di lei/ti possa fidare di lei | Credo che tu possa fidarti di lei.
+Secondo me, puoi fidarti di lei. → Credo che … | possa fidarti/ti possa fidare | Credo che tu possa fidarti di lei.
 Secondo me, questa app non serve a niente. → Mi sembra che … | questa app non serva a niente | Mi sembra che questa app non serva a niente.
 ! secondo me + indicativo → penso / credo / mi sembra che + congiuntivo. || secondo me + Indikativ → penso / credo / mi sembra che + congiuntivo.
 
@@ -314,10 +314,10 @@ E voi? Pensate di (essere) [essere] al sicuro?
 Penso che i social siano utili per parlare con gli amici. Credo che molti ragazzi passino troppo tempo online. Spero che i miei amici non pubblichino foto brutte di me. È importante che tutti rispettino gli altri. Secondo me, un giorno senza telefono fa bene.
 Zeilen: 6
 ?auswahl | Controlla: quale forma è giusta? || Prüfe: Welche Form ist richtig?
-Penso che i social {siano*|sono} utili.
-Secondo me, i social {sono*|siano} utili.
-Spero di {trovare*|trovi} nuovi amici online.
-È importante che tutti {rispettino*|rispettano} gli altri.
+Credo che le chat di classe {siano*|sono} utili.
+Secondo me, le chat di classe {sono*|siano} utili.
+Spero di {ricevere*|riceva} tanti «mi piace».
+È importante che tutti {leggano*|leggono} le regole.
 
 @thema cortesia | 2 · Vita online | Parte B | La cortesia e l’imperativo formale | 3
 #lehrplan Jgst. 9 · Imperativ der Höflichkeitsform (Lei), Stellung der Pronomen
@@ -652,11 +652,11 @@ Alla fine arriva una signora con il telefono in mano. Giulia [le] dice «grazie 
 Il telefono è un po’ sporco: Giulia [lo] pulisce con cura.
 La sera racconta tutto alla mamma. La mamma [la] guarda e sorride:
 «Le tue foto sono salvate online? Allora non [le] perdi mai!»
-?mc | Nel testo: «… e **gli** chiede aiuto». A chi chiede aiuto Giulia? || Im Text: „… e gli chiede aiuto“. Wen bittet Giulia um Hilfe?
+?mc | Nel testo Giulia chiede aiuto. A chi? || Im Text bittet Giulia um Hilfe. Wen?
 * agli amici
 - a Sara
 - alla signora
-?mc | Nel testo: «**ci** resta un’ora». Dove resta Giulia? || Im Text: „ci resta un’ora“. Wo bleibt Giulia?
+?mc | Nel testo Giulia resta un’ora con gli amici. Dove? || Im Text bleibt Giulia eine Stunde mit den Freunden. Wo?
 * al parco
 - a casa
 - a scuola

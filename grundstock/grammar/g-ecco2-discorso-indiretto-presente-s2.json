@@ -109,11 +109,11 @@
     },
     {
      "id": "s8",
-     "start": "Chiara e Anna: «Cerchiamo un lavoro per l’estate.» → Chiara e Anna dicono …",
+     "start": "Chiara e Anna: «Facciamo un corso di cucina.» → Chiara e Anna dicono …",
      "acceptedAnswers": [
-      "che cercano un lavoro per l’estate"
+      "che fanno un corso di cucina"
      ],
-     "modelAnswer": "Chiara e Anna dicono che cercano un lavoro per l’estate."
+     "modelAnswer": "Chiara e Anna dicono che fanno un corso di cucina."
     },
     {
      "id": "s9",

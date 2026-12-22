@@ -52,7 +52,7 @@
    "explanation": "Nessuno / niente / neanche all’inizio: senza non. Dopo il verbo: sempre con non.",
    "explanationHelp": "Nessuno / niente / neanche am Satzanfang: ohne non. Nach dem Verb: immer mit non.",
    "type": "error_correction",
-   "text": "[[g1]] nessuno alla festa.\nNessuno [[g2]] risposto al mio messaggio.\nNon ho [[g3]] del video.\nNon [[g4]] scaricato l’app.\nNon ho né il tablet [[g5]] il computer.\n[[g6]] un profilo su quel social.\nDa un anno non [[g7]] quella chat.\n[[g8]] cambiato dopo l’aggiornamento.\nNon conosco [[g9]] dei tuoi amici online.",
+   "text": "[[g1]] nessuno alla festa.\nNessuno [[g2]] risposto al mio messaggio.\nNon ho [[g3]] del video.\nNon [[g4]] scaricato l’app.\nNon uso né la chat [[g5]] le mail.\n[[g6]] un profilo su quel social.\nDa un anno non [[g7]] quella chat.\n[[g8]] cambiato dopo l’aggiornamento.\nNon conosco [[g9]] dei tuoi amici online.",
    "errors": [
     {
      "id": "g1",

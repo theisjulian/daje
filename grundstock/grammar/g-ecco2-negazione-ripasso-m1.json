@@ -101,7 +101,9 @@
      "start": "Ti ha scritto anche Sara? (neanche) – No, …",
      "acceptedAnswers": [
       "non mi ha scritto neanche Sara",
-      "neanche Sara mi ha scritto"
+      "neanche Sara mi ha scritto",
+      "non mi ha scritto nemmeno Sara",
+      "nemmeno Sara mi ha scritto"
      ],
      "modelAnswer": "No, non mi ha scritto neanche Sara. (Anche: Neanche Sara mi ha scritto.)"
     },

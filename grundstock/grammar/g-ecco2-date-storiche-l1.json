@@ -41,8 +41,8 @@
   "difficulty": "leicht",
   "origin": "own",
   "order": 41,
-  "rule": "**Gli anni** si leggono come numeri normali e si scrivono in una sola parola: _1492 = millequattrocentonovantadue_, _1861 = milleottocentosessantuno_, _2002 = duemiladue_. Attenzione all’accento: _settecentocinquanta**tré**_.\n| **nel** + anno | _**Nel** 1989 è caduto il Muro di Berlino._ (**nell’**80 d.C., **nell’**Ottocento) |\n| **il** + giorno + mese + anno | _**il** 2 giugno 1946_ (ma: _il **primo** maggio_) |\n| **dal** … **al** … | _**dal** 1939 **al** 1945_ |\n| … anni **fa** | _più di cinquecento anni **fa**_ |\n| **a.C.** / **d.C.** | avanti Cristo / dopo Cristo: _nel 753 a.C._ |\n**I secoli** hanno due nomi:\n| il Duecento = il XIII (tredicesimo) secolo | il Trecento = il XIV (quattordicesimo) secolo |\n| il Quattrocento = il XV (quindicesimo) secolo | il Cinquecento = il XVI (sedicesimo) secolo |\n| il Seicento = il XVII (diciassettesimo) secolo | il Settecento = il XVIII (diciottesimo) secolo |\n| l’Ottocento = il XIX (diciannovesimo) secolo | il Novecento = il XX (ventesimo) secolo |\n_Il 1492 è un anno del Quattrocento, cioè del quindicesimo secolo. Oggi siamo nel ventunesimo (XXI) secolo._\n**Numeri romani:** I = 1, V = 5, X = 10: XIII = 13, XIV = 14, XV = 15, XIX = 19, XX = 20, XXI = 21.",
-  "ruleHelp": "**Jahreszahlen** liest man wie normale Zahlen und schreibt sie in einem Wort: 1492 = _millequattrocentonovantadue_ (nicht wie im Deutschen „vierzehnhundert…“).\n„Im Jahr 1989“ = **nel** 1989 (nell’80, nell’Ottocento); Datum mit **il**: _il 2 giugno 1946_ (ohne Präposition, nicht „al“); „von … bis“ = **dal … al**; „vor 500 Jahren“ = _cinquecento anni **fa**_ (fa steht hinten!). a.C. = v. Chr., d.C. = n. Chr.\n**Jahrhunderte:** _il Quattrocento_ = die 1400er-Jahre = _il quindicesimo secolo_ (15. Jahrhundert), _il Novecento_ = _il ventesimo secolo_ (20. Jahrhundert). Jahrhunderte schreibt man oft mit römischen Zahlen: _il XX secolo_."
+  "rule": "**Gli anni** si leggono come numeri normali e si scrivono in una sola parola: _1527 = millecinquecentoventisette_, _1848 = milleottocentoquarantotto_, _2010 = duemiladieci_. Attenzione all’accento: _milleduecentotrenta**tré**_.\n| **nel** + anno | _**Nel** 1969 l’uomo è arrivato sulla Luna._ (davanti a vocale: **nell’**8 d.C., **nell’**Ottocento) |\n| **il** + giorno + mese + anno | _**il** 25 aprile 1945_ (ma: _il **primo** maggio_) |\n| **dal** … **al** … | _**dal** 1915 **al** 1918_ |\n| … anni **fa** | _duecento anni **fa**_ |\n| **a.C.** / **d.C.** | avanti Cristo / dopo Cristo: _nel 44 a.C._ |\n**I secoli** hanno due nomi:\n| il Duecento = il XIII (tredicesimo) secolo | il Trecento = il XIV (quattordicesimo) secolo |\n| il Quattrocento = il XV (quindicesimo) secolo | il Cinquecento = il XVI (sedicesimo) secolo |\n| il Seicento = il XVII (diciassettesimo) secolo | il Settecento = il XVIII (diciottesimo) secolo |\n| l’Ottocento = il XIX (diciannovesimo) secolo | il Novecento = il XX (ventesimo) secolo |\n_Il 1478 è un anno del Quattrocento, cioè del quindicesimo secolo. Oggi siamo nel ventunesimo (XXI) secolo._\n**Numeri romani:** I = 1, V = 5, X = 10: XIII = 13, XIV = 14, XV = 15, XIX = 19, XX = 20, XXI = 21.",
+  "ruleHelp": "**Jahreszahlen** liest man wie normale Zahlen und schreibt sie in einem Wort: 1527 = _millecinquecentoventisette_ (nicht wie im Deutschen „fünfzehnhundert…“).\n„Im Jahr 1969“ = **nel** 1969 (vor Vokal: nell’8 d.C., nell’Ottocento); Datum mit **il**: _il 25 aprile 1945_ (ohne Präposition, nicht „al“); „von … bis“ = **dal … al**; „vor 200 Jahren“ = _duecento anni **fa**_ (fa steht hinten!). a.C. = v. Chr., d.C. = n. Chr.\n**Jahrhunderte:** _il Quattrocento_ = die 1400er-Jahre = _il quindicesimo secolo_ (15. Jahrhundert), _il Novecento_ = _il ventesimo secolo_ (20. Jahrhundert). Jahrhunderte schreibt man oft mit römischen Zahlen: _il XX secolo_."
  },
  "questions": [
   {
@@ -53,58 +53,58 @@
    "pairs": [
     {
      "id": "p1",
-     "left": "1492",
-     "right": "millequattrocentonovantadue"
+     "left": "313",
+     "right": "trecentotredici"
     },
     {
      "id": "p2",
-     "left": "1861",
-     "right": "milleottocentosessantuno"
+     "left": "410",
+     "right": "quattrocentodieci"
     },
     {
      "id": "p3",
-     "left": "1946",
-     "right": "millenovecentoquarantasei"
+     "left": "1527",
+     "right": "millecinquecentoventisette"
     },
     {
      "id": "p4",
-     "left": "1957",
-     "right": "millenovecentocinquantasette"
+     "left": "1848",
+     "right": "milleottocentoquarantotto"
     },
     {
      "id": "p5",
-     "left": "1989",
-     "right": "millenovecentottantanove"
+     "left": "1863",
+     "right": "milleottocentosessantatré"
     },
     {
      "id": "p6",
-     "left": "2002",
-     "right": "duemiladue"
+     "left": "1918",
+     "right": "millenovecentodiciotto"
     },
     {
      "id": "p7",
-     "left": "753",
-     "right": "settecentocinquantatré"
+     "left": "1969",
+     "right": "millenovecentosessantanove"
     },
     {
      "id": "p8",
-     "left": "476",
-     "right": "quattrocentosettantasei"
+     "left": "1999",
+     "right": "millenovecentonovantanove"
     },
     {
      "id": "p9",
-     "left": "2020",
-     "right": "duemilaventi"
+     "left": "2006",
+     "right": "duemilasei"
     },
     {
      "id": "p10",
-     "left": "1999",
-     "right": "millenovecentonovantanove"
+     "left": "2020",
+     "right": "duemilaventi"
     }
    ],
    "distractors": [
-    "duemilledue",
-    "millequattrocentoventinove"
+    "milleottocentoquarantaotto",
+    "duemillesei"
    ]
   }
  ]
