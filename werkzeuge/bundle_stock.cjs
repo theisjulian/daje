@@ -47,6 +47,11 @@ for (const kind of ['listening', 'vocabulary', 'grammar']) {
       if (r.value.kind !== kind) throw new Error('Paketart passt nicht zum Ordner');
       // Genau übernommene Buchübungen bleiben privat und kommen nie in den öffentlichen Katalog.
       if (r.value.grammar && r.value.grammar.origin === 'original') throw new Error('Originalübung aus einem Buch: nur privat, nicht im Grundstock');
+      // Rechte (Runde 10): Vermerke wie „nicht zur Veröffentlichung“ und fremde Quellen ohne Fundstelle kommen nie in den öffentlichen Katalog.
+      for (const s of r.value.sources || []) {
+        if (/nicht (zur|für die) Veröffentlichung|nur für den eigenen Unterricht|nur privat/i.test(s.citation || '')) throw new Error('Quelle nur für den eigenen Unterricht: nicht im öffentlichen Grundstock');
+        if (s.kind === 'external' && s.rights === 'cleared' && !s.url && !/\b[a-z0-9-]+\.(?:[a-z0-9-]+\.)*[a-z]{2,}\b/i.test(s.citation || '')) throw new Error('Fremde Quelle als geklärt markiert, aber ohne Fundstelle (url oder Adresse im Zitat)');
+      }
       if (seen.has(r.value.id)) throw new Error('ID doppelt: ' + r.value.id);
       seen.add(r.value.id);
       good.push(r.value);
