@@ -156,7 +156,7 @@ function klPage() {
         <label class="field">Dein Name<input id="kl-first" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" required placeholder="z. B. Mia G." aria-describedby="kl-name-hint"></label>
         <p class="small muted" id="kl-name-hint">Vorname oder Spitzname genügt, z. B. mit dem ersten Buchstaben des Nachnamens.</p>
         <button class="button primary large" type="submit">Los geht’s</button>
-        <p class="small muted">Gespeichert werden dein Name, deine Antworten (auch geschriebene Sätze) und deine Ergebnisse in dieser Sitzung. Sehen kann sie nur deine Lehrkraft. Die Sitzung läuft 30 Tage; deine Lehrkraft kann sie jederzeit löschen.</p>
+        <p class="small muted">Gespeichert werden dein Name, deine Antworten (auch geschriebene Sätze) und deine Ergebnisse in dieser Sitzung. Sehen kann sie nur deine Lehrkraft. Die Sitzung läuft 30 Tage und wird danach mit allen Antworten automatisch gelöscht; deine Lehrkraft kann sie auch früher löschen.</p>
         <p class="small" id="kl-msg" role="status"></p>
       </form></div>`;
     return;
@@ -288,7 +288,7 @@ function klLinkDialog(ids, title0) {
   } else if (typeof ACC !== 'undefined' && ACC.user && sb) {
     d.innerHTML =
       head +
-      `<p class="muted small">Lernende öffnen den Link oder scannen den QR-Code am iPad, tragen ihren Namen ein und arbeiten die Aufgaben ab. Du siehst in der Übersicht, wer wie weit ist. Die Sitzung läuft 30 Tage.</p>
+      `<p class="muted small">Lernende öffnen den Link oder scannen den QR-Code am iPad, tragen ihren Namen ein und arbeiten die Aufgaben ab. Du siehst in der Übersicht, wer wie weit ist. Die Sitzung läuft 30 Tage; danach werden sie und alle Antworten automatisch gelöscht.</p>
       <div class="kl-actions"><button class="button primary large" data-kl="create">Sitzung starten</button></div><p class="small" id="kl-msg" role="status"></p>`;
   } else {
     d.innerHTML =
