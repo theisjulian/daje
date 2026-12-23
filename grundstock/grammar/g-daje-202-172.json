@@ -59,7 +59,8 @@
     {
      "id": "g2",
      "acceptedAnswers": [
-      "ho attraversato"
+      "ho attraversato",
+      "abbiamo attraversato"
      ]
     },
     {
@@ -83,13 +84,15 @@
     {
      "id": "g6",
      "acceptedAnswers": [
-      "controllavamo"
+      "controllavamo",
+      "controllavo"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "riempivamo"
+      "riempivamo",
+      "riempivo"
      ]
     },
     {
@@ -101,13 +104,15 @@
     {
      "id": "g9",
      "acceptedAnswers": [
-      "Partivamo"
+      "Partivamo",
+      "Partivo"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "seguivamo"
+      "seguivamo",
+      "seguivo"
      ]
     },
     {
@@ -149,7 +154,8 @@
     {
      "id": "g17",
      "acceptedAnswers": [
-      "siamo rimasti"
+      "siamo rimasti",
+      "sono rimasta"
      ]
     },
     {
@@ -161,13 +167,15 @@
     {
      "id": "g19",
      "acceptedAnswers": [
-      "Abbiamo lasciato"
+      "Abbiamo lasciato",
+      "Ho lasciato"
      ]
     },
     {
      "id": "g20",
      "acceptedAnswers": [
-      "abbiamo preso"
+      "abbiamo preso",
+      "ho preso"
      ]
     }
    ]

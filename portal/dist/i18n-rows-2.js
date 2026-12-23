@@ -806,6 +806,7 @@ UI_ROWS_EXTRA.push(
 ["Zuletzt nicht gewusst", "Non sapute l’ultima volta", "Not known last time", "Pas sus la dernière fois", "Non sapute l’ultima volta"],
 ["{n} fälliges Wort", "{n} parola da ripassare", "{n} word due", "{n} mot à revoir", "{n} parola da ripassare"],
 ["{n} schwieriges Wort", "{n} parola difficile", "{n} difficult word", "{n} mot difficile", "{n} parola difficile"],
+["Achte auf:", "Fai attenzione a:", "Pay attention to:", "Fais attention à :", "Attenzione a:"],
 ["sehr groß", "molto grande", "very large", "très grand", "molto grande"],
 ["Gemischt", "Misto", "Mixed", "Mélangé", "Misto"],
 ["Erkennen, erinnern, schreiben im Wechsel", "Riconoscere, ricordare, scrivere a turno", "Recognise, recall and write in turn", "Reconnaître, se rappeler, écrire à tour de rôle", "Riconosci, ricorda, scrivi"],

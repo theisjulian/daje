@@ -762,10 +762,10 @@ Beim **Infinitiv** wird das Pronomen angehängt: _È bello vederti!_
 * Vi possiamo aiutare.
 - Possiamo vi aiutare.
 - Possiamo aiutare vi.
-?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
-* Devo prenderle.
-- Devo le prendere.
-- Devo prendere le.
+?mc | «Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.» Chi vede Marco? || Wen sieht Marco?
+* Giulia
+- il cane
+- tutti e due
 
 %übung leicht | Due possibilità
 ?zuordnen | Abbina le frasi che vogliono dire la stessa cosa. || Verbinde gleichbedeutende Sätze.

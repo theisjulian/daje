@@ -13374,3 +13374,13 @@ html.is-beamer .listening-layout .rule-fold .rule-table td:nth-child(n + 3) { fo
   background: color-mix(in srgb, var(--red, #cc2f3f) 12%, transparent);
 }
 .listen-feedback .sol-list .sol-next { font-weight: 400; color: var(--label-2); }
+
+/* 6. Umbruch (UI9-17): ausgewogene Überschriften, keine Einzelwörter am Absatzende; Silbentrennung nur, wo die
+   Sprache ausgezeichnet ist (lang), und nie in Antworten, Lücken und Optionen (LRS: getrennte Wörter stören dort). */
+.lesson-page :is(.q-prompt, .listen-feedback p, .listen-feedback li, .q-help, .rule-body p, .rule-body li, .result-banner p),
+.gr-page :is(.page-head p, .gr-ex-text small) { text-wrap: pretty; }
+.lesson-page :is(.result-banner h2, .rule-fold summary b), .gr-page .gr-ex-text b { text-wrap: balance; }
+.lesson-page .rule-body[lang] :is(p, li),
+.lesson-page .q-help[lang],
+.lesson-page .listen-feedback p[lang] { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+.lesson-page :is(.gap-text, .q-options, .opt-text, .sol-list, .rule-table) { hyphens: manual; -webkit-hyphens: manual; }

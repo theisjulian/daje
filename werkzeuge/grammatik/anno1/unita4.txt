@@ -614,10 +614,10 @@ Im passato prossimo stehen **già** (schon) und **ancora** (noch) **zwischen Hil
 * Ho già letto il libro.
 - Già ho letto il libro.
 - Ho letto il già libro.
-?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
-* Non hai ancora telefonato alla nonna?
-- Non ancora hai telefonato alla nonna?
-- Hai non ancora telefonato alla nonna?
+?mc | «Luca non ha ancora mangiato.» Che cosa vuol dire? || Was bedeutet der Satz?
+* Luca deve ancora mangiare.
+- Luca ha appena mangiato.
+- Luca non mangia mai.
 
 %übung leicht | Già o non … ancora?
 ?zuordnen | Che cosa vuol dire? || Was bedeutet das?

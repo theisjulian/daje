@@ -131,21 +131,21 @@
   },
   {
    "id": "q5",
-   "prompt": "Qual è la frase giusta?",
-   "promptHelp": "Welcher Satz ist richtig?",
+   "prompt": "«Da bambino andavo al mare con i nonni.» Che cosa vuol dire?",
+   "promptHelp": "Was bedeutet der Satz?",
    "type": "single_choice",
    "options": [
     {
      "id": "o1",
-     "text": "Di solito pranzavamo a casa, ma quel giorno abbiamo mangiato fuori."
+     "text": "Ci andavo spesso, era un’abitudine."
     },
     {
      "id": "o2",
-     "text": "Di solito abbiamo pranzato a casa, ma quel giorno mangiavamo fuori."
+     "text": "Ci sono andato una volta sola."
     },
     {
      "id": "o3",
-     "text": "Di solito pranzavamo a casa, ma quel giorno mangiavamo fuori."
+     "text": "Ci andrò l’estate prossima."
     }
    ],
    "correctOptionId": "o1"

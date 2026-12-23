@@ -361,10 +361,10 @@ Quando uno è giovane, vuole cambiare il mondo. → Quando …, si vuole cambiar
 * In Italia si beve molto caffè.
 - In Italia si bevono molto caffè.
 - In Italia uomo beve molto caffè.
-?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Hier amüsiert man sich sehr.“)
-* Qui ci si diverte molto.
-- Qui si si diverte molto.
-- Qui si divertirsi molto.
+?mc | «In Italia si cena tardi.» Chi cena tardi? || Wer isst spät zu Abend?
+* le persone in generale
+- una persona precisa
+- solo io
 ?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Man hat viele Museen gesehen.“)
 * Si sono visti molti musei.
 - Si è visto molti musei.

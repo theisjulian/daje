@@ -564,6 +564,51 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  await step('Inhalte: typografische Apostrophe, beide Genera bei essere, Person offen → beide Formen, sta’, Bedeutungs-Items, „Achte auf“ (UI9-18, FD-2, FD-4, FD-6, FD-11, FD-14)', async () => {
+    const { ctx, page } = await fresh();
+    const r = await page.evaluate(() => {
+      const skip = new Set(['id', 'url', 'src', 'videoId', 'youtubeId', 'citation', 'format', 'kind', 'type']);
+      const straight = [];
+      const walk = (o, k, id) => {
+        if (Array.isArray(o)) return o.forEach(v => walk(v, k, id));
+        if (o && typeof o === 'object') return Object.entries(o).forEach(([kk, v]) => walk(v, kk, id));
+        if (typeof o === 'string' && !skip.has(k) && !/^https?:/.test(o) && /[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/.test(o)) straight.push(id + ' ' + k + ': ' + o.slice(0, 40));
+      };
+      for (const x of [...contentList('grammar'), ...contentList('listening')]) walk(x, '', x.id);
+      const gap = (id, g, qi = 0) => findTask(id).questions[qi].gaps.find(v => v.id === g).acceptedAnswers;
+      const masc = contentList('grammar').filter(x => x.questions.some(q => /usa la forma maschile|soggetto maschile|passato prossimo \(maschile\)|— (noi|io) \(maschile\)/.test(q.prompt + ' ' + (q.text || '')))).map(x => x.id);
+      const meaningTopics = ['ecco2-passati-contrasto', 'ecco1-posizione-pronomi', 'ecco1-gia-ancora', 'ecco1-negazione-doppia', 'ecco2-cui', 'ecco2-chi-relativo', 'it11-si'];
+      const meaning = meaningTopics.filter(t => !contentList('grammar').some(x => x.grammar.topic === t && x.questions.some(q => q.type === 'single_choice' && /^«.+»/.test(q.prompt))));
+      return {
+        straight: straight.slice(0, 5),
+        g172: gap('g-daje-202-172', 'g2'),
+        g101: gap('g-daje-202-101', 'g2'),
+        g161: gap('g-daje-202-161', 'g17', 1),
+        masc,
+        sta: /sta’\/stai/.test(findTask('g-ecco1-imperativo-l1').grammar.rule),
+        meaning
+      };
+    });
+    assert.deepEqual(r.straight, [], 'gerade Apostrophe');
+    assert.ok(r.g172.includes('abbiamo attraversato') && r.g172.includes('ho attraversato'));
+    assert.ok(r.g101.includes('sono stata') && r.g101.includes('sono stato'));
+    assert.deepEqual(r.g161, ['è morto', 'è morta']);
+    assert.deepEqual(r.masc, [], 'nur männliche Form verlangt');
+    assert.equal(r.sta, true, 'sta’ fehlt im Merkkasten');
+    assert.deepEqual(r.meaning, [], 'ohne Bedeutungs-Item');
+    // Offene Aufgabe einer Grammatikübung: Prüfpunkt nach dem Abgeben
+    const id = await page.evaluate(() => contentList('grammar').find(x => x.questions.length === 1 && x.questions[0].type === 'open_answer').id);
+    await page.evaluate(id => {
+      openListening(id);
+      const s = lessonProgress();
+      s.answers = { [currentLesson().questions[0].id]: 'Una frase.' };
+      s.checked = false;
+      checkListening();
+    }, id);
+    assert.match(await page.textContent('.listen-feedback.open .oa-focus'), /^Achte auf: \S/);
+    await ctx.close();
+  });
+
   await step('Keine Seiten- oder Konsolenfehler', async () => {
     assert.deepEqual(problems, []);
   });

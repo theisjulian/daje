@@ -110,24 +110,24 @@
   },
   {
    "id": "q4",
-   "prompt": "Quale frase è corretta?",
-   "promptHelp": "Welcher Satz ist richtig?",
+   "prompt": "«Ecco l’amica con cui studio ogni pomeriggio.» Che cosa vuol dire?",
+   "promptHelp": "Was bedeutet der Satz?",
    "type": "single_choice",
    "options": [
     {
      "id": "o1",
-     "text": "Non capisco il modo in che parla."
+     "text": "Studio insieme a questa amica."
     },
     {
      "id": "o2",
-     "text": "Non capisco il modo in cui parla."
+     "text": "Questa amica studia da sola."
     },
     {
      "id": "o3",
-     "text": "Non capisco il modo cui parla."
+     "text": "Studio per questa amica."
     }
    ],
-   "correctOptionId": "o2"
+   "correctOptionId": "o1"
   },
   {
    "id": "q5",

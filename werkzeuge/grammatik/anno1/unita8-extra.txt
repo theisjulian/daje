@@ -181,10 +181,10 @@ Non gioco {più*|mai|nessuno} a tennis, ora faccio nuoto.
 * Non mangio mai la carne.
 - Mangio mai la carne.
 - Non mai mangio la carne.
-?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
-* Non conosco nessuno qui.
-- Conosco nessuno qui.
-- Nessuno conosco qui.
+?mc | «Non ho visto nessuno in cortile.» Che cosa vuol dire? || Was bedeutet der Satz?
+* Il cortile era vuoto.
+- Ho visto una persona in cortile.
+- Ho visto tutti in cortile.
 
 %übung mittel | Rispondi di no
 ?ergaenzen | Rispondi con la doppia negazione. || Antworte mit doppelter Verneinung.
