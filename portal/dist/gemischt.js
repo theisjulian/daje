@@ -13,6 +13,8 @@
  */
 const MIX_INFO = {
   cards: ['Karten', 'Erinnern, umdrehen, selbst einschätzen'],
+  // neue Wörter: Karte Italienisch → Deutsch, „Gewusst“ zählt wie Erkennen (Stufe bleibt, Build 8 LP-3)
+  kennen: ['Karten', 'Wort ansehen, Bedeutung erinnern, umdrehen'],
   write: ['Schreiben', 'Gib die Antwort selbst ein'],
   choice: ['Auswählen', 'Tippe die passende Bedeutung an'],
   match: ['Zuordnen', 'Verbinde jedes Wort mit seiner Bedeutung']
@@ -77,7 +79,7 @@ function mixPlan(sel, pool) {
     rest = rest.filter(w => !blk.includes(w));
   }
   let alt = 0;
-  const recog = w => push(w, alt++ % 2 === 0 && canChoose(w) ? 'choice' : 'cards');
+  const recog = w => push(w, alt++ % 2 === 0 && canChoose(w) ? 'choice' : 'kennen');
   const half = Math.ceil(rest.length / 2);
   blocks[0]?.forEach(w => push(w, 'match', 0));
   rest.slice(0, half).forEach(recog);
@@ -87,7 +89,7 @@ function mixPlan(sel, pool) {
   L[1].forEach(w => push(w, 'cards'));
   L[2].forEach(w => push(w, 'write'));
   // Nur eine Übungsart (z. B. lauter sichere Wörter)? Dann mit der nächstliegenden abwechseln.
-  if (n >= 3 && new Set(items.map(x => x.k)).size === 1) {
+  if (n >= 3 && new Set(items.map(x => x.k)).size === 1 && items[0].k !== 'kennen') {
     const k = items[0].k;
     const known = k === 'write' && n >= 8 && matchingPool(items.map(x => x.w)).length >= 4;
     if (known) {
@@ -113,9 +115,9 @@ function mixKindHTML(s, kind) {
 /* Ankündigung, wenn nach dieser Karte die Übungsart wechselt (erst nach der Antwort sichtbar). */
 function mixNextHTML(s, kind) {
   const i = kind === 'match' && s.match ? s.match.start + s.match.words.length : s.index + 1;
-  const done = kind === 'match' ? s.match && s.match.solved.length === s.match.words.length : kind === 'cards' ? s.flipped : s.checked;
+  const done = kind === 'match' ? s.match && s.match.solved.length === s.match.words.length : kind === 'cards' || kind === 'kennen' ? s.flipped : s.checked;
   const next = s.kinds?.[i];
-  if (!done || !next || (next === kind && !(kind === 'match' && s.blk[i] !== s.blk[i - 1]))) return '';
+  if (!done || !next || (MIX_INFO[next][0] === MIX_INFO[kind][0] && !(kind === 'match' && s.blk[i] !== s.blk[i - 1]))) return '';
   return `<p class="mix-next"><span>Als Nächstes:</span> <b>${MIX_INFO[next][0]}</b></p>`;
 }
 /* Auswählen: italienisches Wort, vier deutsche Bedeutungen. */
@@ -125,8 +127,10 @@ function mixChoiceHTML(s, w) {
     lang = w.language || config.language;
   const opt = (o, i) =>
     `<button type="button" class="vb-opt ${s.checked ? (o.id === w.id ? 'ok' : o.id === c.pick ? 'wrong' : '') : ''}" data-mix-pick="${esc(o.id)}" ${s.checked ? 'disabled' : ''} aria-keyshortcuts="${i + 1}">${esc(o.translations[0])}</button>`;
+  // Falsch gewählt: auch zeigen, was die gewählte Bedeutung auf Italienisch heißt (Unterschied bemerken), dazu der Beispielsatz
+  const picked = s.checked && !s.correct && c.pick ? c.opts.find(o => o.id === c.pick) : null;
   const feedback = s.checked
-    ? `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status">${esc(s.feedback)}${s.correct ? '' : `<br><b>${esc(w.translations.join(' / '))}</b>`}</div>`
+    ? `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status"><p class="fb-head">${esc(s.feedback)}</p>${s.correct ? '' : `<p class="fb-sol"><b>${esc(w.translations.join(' / '))}</b></p>`}${picked ? `<p class="fb-yours"><span>Gewählt:</span> <s>${esc(picked.translations[0])}</s> = <span lang="${lang}">${esc(picked.target)}</span></p>` : ''}${typeof exampleHTML === 'function' ? exampleHTML(w, lang) : ''}${typeof againHTML === 'function' ? againHTML(s) : ''}</div>`
     : '';
   return {
     content: `<div class="flashcard mix-choice"><div class="eyebrow">${portalLang(lang)}</div>${w.image ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display" lang="${lang}">${esc(w.target).replace(/\//g, '/<wbr>')}</div>${s.checked ? speakHTML(w) : ''}<p class="small muted mix-ask" id="mix-ask">Was bedeutet das?</p><div class="vb-opts" role="group" aria-labelledby="mix-ask">${c.opts.map(opt).join('')}</div>${feedback}</div>`,
@@ -170,14 +174,15 @@ function mixMatchDone() {
   if (!s?.match) return renderSession();
   s.index = s.match.start + s.match.words.length;
   s.match = null;
-  Object.assign(s, { flipped: false, checked: false, showAnswer: false, usedHint: false, hint: '', draft: '' });
+  Object.assign(s, { flipped: false, checked: false, showAnswer: false, usedHint: false, hint: '', draft: '', wrongInput: '', againNow: false });
   renderSession();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 /* Rundenende: wie viele Wörter in welcher Übungsart geübt wurden */
 function mixSummaryHTML(s) {
   const n = {};
-  (s.kinds || []).forEach(k => (n[k] = (n[k] || 0) + 1));
+  (s.kinds || []).forEach((k, i) => !(s.rep && s.rep[i]) && (n[k] = (n[k] || 0) + 1)); // Wiederholungen nicht doppelt zählen
+  if (n.kennen) n.cards = (n.cards || 0) + n.kennen;
   const parts = ['match', 'choice', 'cards', 'write'].filter(k => n[k]).map(k => `<span><span>${MIX_INFO[k][0]}</span> <b>${n[k]}</b></span>`);
   return parts.length ? `<p class="mix-summary small muted">${parts.join('')}</p>` : '';
 }
@@ -218,14 +223,15 @@ function mixPick(id) {
   s.correct = id === w.id;
   s.checked = true;
   window.dajeHaptik?.(s.correct ? 'richtig' : 'falsch'); // nur in der iOS-App belegt
-  if (s.correct) {
+  s.feedback = s.correct ? 'Richtig erkannt!' : 'Noch nicht. Gemeint ist:';
+  if (typeof isRepeat === 'function' && isRepeat(s)) secondTry(s, w, s.correct, 'checked');
+  else if (s.correct) {
     s.good++;
-    s.feedback = 'Richtig erkannt!';
     mixRecognized(w);
   } else {
-    s.feedback = 'Noch nicht. Gemeint ist:';
     rateWord(w, false, 'checked');
     s.missed.push(w);
+    s.againNow = requeueWord(s, w, 'choice');
   }
   renderSession();
 }

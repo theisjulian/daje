@@ -261,21 +261,43 @@
       return 10;
     }
   }
+  // Build 8: statt einer täglich wiederholten Mitteilung einzelne Mitteilungen für die nächsten 14 Tage
+  // (kalendergenau über „on“ mit Jahr/Monat/Tag). Ist das Tagesziel heute schon erreicht, entfällt die heutige
+  // (keine Erinnerung nach getaner Arbeit). Neu geplant beim Start, beim Zurückkehren in die App und beim Erreichen des Ziels.
+  const REMIND_DAYS = 14,
+    REMIND_FIRST = 7310;
+  function goalReachedToday() {
+    try {
+      const p = typeof window.activeProfile === 'function' && window.activeProfile();
+      const d = new Date(),
+        key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const h = p && p.history && p.history[key];
+      return !!(h && Array.isArray(h.ids) && h.ids.length >= goal());
+    } catch {
+      return false;
+    }
+  }
   async function planRemind() {
     const r = remindPrefs();
-    await call('LocalNotifications', 'cancel', { notifications: [{ id: REMIND_ID }] }).catch(() => {});
+    const ids = [REMIND_ID]; // alte, täglich wiederholte Mitteilung (bis Build 7) immer entfernen
+    for (let i = 0; i < REMIND_DAYS; i++) ids.push(REMIND_FIRST + i);
+    await call('LocalNotifications', 'cancel', { notifications: ids.map(id => ({ id })) }).catch(() => {});
     if (!r.on) return;
     const [hour, minute] = r.time.split(':').map(Number);
-    await call('LocalNotifications', 'schedule', {
-      notifications: [
-        {
-          id: REMIND_ID,
-          title: 'Daje!',
-          body: goal() + ' Wörter für heute. Eine kleine Runde reicht.',
-          schedule: { on: { hour, minute }, allowWhileIdle: true }
-        }
-      ]
-    });
+    const now = new Date(),
+      done = goalReachedToday(),
+      notifications = [];
+    for (let i = 0; i < REMIND_DAYS; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, hour, minute);
+      if (i === 0 && (done || d <= now)) continue;
+      notifications.push({
+        id: REMIND_FIRST + i,
+        title: 'Daje!',
+        body: goal() + ' Wörter für heute. Eine kleine Runde reicht.',
+        schedule: { on: { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour, minute }, allowWhileIdle: true }
+      });
+    }
+    if (notifications.length) await call('LocalNotifications', 'schedule', { notifications });
   }
   async function remindOn() {
     let perm = await call('LocalNotifications', 'checkPermissions').catch(() => ({}));
@@ -317,6 +339,11 @@
     });
     // Beim Start neu planen: Text folgt dem aktuellen Tagesziel.
     addEventListener('load', () => setTimeout(() => planRemind().catch(() => {}), 1500));
+    // Tagesziel erreicht (features.js addActivity): heutige Erinnerung streichen; zurück in der App: 14 Tage nachplanen
+    addEventListener('daje:tagesziel', () => planRemind().catch(() => {}));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') planRemind().catch(() => {});
+    });
   }
 
   /* ---------- Drucken ---------- */

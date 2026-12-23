@@ -12632,3 +12632,40 @@ html.native-app :is(a, button, [role='button'], [role='tab'], summary, label, .p
 .today-ring small { max-width: 74px; line-height: 1.2; text-align: center; }
 /* Startseite: Vorschläge füllen die Breite (zwei Karten nicht in drei Spalten) */
 .page:has(> .today) > .next-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* ===== Build 8 · Wortschatz: Rückmeldung, Wiederholung in der Runde, Fortschritt „sicher“ ===== */
+/* Rückmeldung: eigene Antwort durchgestrichen neben der Lösung, Beispielsatz, „Kommt gleich noch einmal“ */
+.session .feedback p { margin: 0; }
+.session .feedback .fb-head { font-weight: 600; }
+.session .feedback .fb-yours { margin-top: 8px; font-size: 15px; color: var(--label-2); }
+.session .feedback .fb-yours > span:first-child,
+.session .feedback .fb-sol > span:first-child { font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--label-2); margin-right: 4px; }
+.session .feedback .fb-yours s { text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, #ec5f62 75%, transparent); color: var(--label); overflow-wrap: anywhere; }
+.session .feedback .fb-sol { margin-top: 6px; }
+.session .feedback .fb-sol b { margin-top: 2px; overflow-wrap: anywhere; }
+.session .feedback .fb-sol > span:first-child + b { display: inline; }
+.session .feedback .fb-example { margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--hairline); font-size: 15px; color: var(--label-2); }
+.session .feedback .fb-again { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--blue); }
+.session .feedback .fb-again::before { content: '↻'; font-size: 15px; line-height: 1; }
+/* Karte umgedreht: die Frage bleibt klein über der Lösung */
+.session .flashcard .card-question { margin: 2px 0 -4px; font-size: 15px; line-height: 1.35; color: var(--label-2); max-width: 36ch; overflow-wrap: anywhere; }
+/* Akzent-Tasten unter dem Schreibfeld (wie bei den Verben) */
+.session .answer-form .vb-keys { margin: 0; justify-content: center; }
+/* Ergebnis: neue Wörter kennengelernt (ohne Bewertung), Zeile „brauchen noch Übung“ */
+.round-result .erg-new {
+  width: 84px; height: 84px; margin: 18px auto 12px; border-radius: 50%;
+  display: grid; place-content: center;
+  font-family: var(--display); font-size: 38px; font-weight: 750; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, var(--glass-solid, #fff));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--blue) 26%, transparent);
+}
+.round-result .erg-need { margin: 10px auto 0; max-width: 34ch; font-size: 15px; font-weight: 600; color: var(--label); }
+/* Fortschritt je Lernjahr: dunklerer Teil = sicher */
+.cp-track { position: relative; }
+.cp-track .progress-sure {
+  position: absolute; inset: 0 auto 0 0; border-radius: inherit;
+  background: color-mix(in srgb, var(--blue) 78%, #000);
+}
+:root[data-theme='dark'] .cp-track .progress-sure { background: color-mix(in srgb, var(--blue) 70%, #fff); }
+.stat-box b small { font-size: 0.5em; font-weight: 600; color: var(--label-2); letter-spacing: 0; }

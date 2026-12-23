@@ -357,12 +357,12 @@ async function step(name, fn) {
       config.count = 10;
     });
     await q.click('[data-training-mode="mix"]');
-    const plan = await q.evaluate(() => ({ mode: session.mode, kinds: session.kinds, n: session.words.length }));
+    const plan = await q.evaluate(() => ({ mode: session.mode, kinds: session.kinds, n: session.words.length, known: session.words.filter(w => records[w.id]).length }));
     assert.equal(plan.mode, 'mix');
     assert.equal(plan.kinds.length, plan.n);
     assert.ok(new Set(plan.kinds).size >= 2, plan.kinds.join());
     // erste Karte: Etikett nennt die Übungsart, Zähler „1 / 10“
-    const kindLabel = { cards: 'Karten', write: 'Schreiben', choice: 'Auswählen', match: 'Zuordnen' };
+    const kindLabel = { cards: 'Karten', kennen: 'Karten', write: 'Schreiben', choice: 'Auswählen', match: 'Zuordnen' };
     assert.equal(await q.textContent('.mix-kind b'), kindLabel[plan.kinds[0]]);
     assert.equal((await q.textContent('.session-count')).trim(), '1 / ' + plan.n);
     const seen = new Set();
@@ -383,7 +383,7 @@ async function step(name, fn) {
         await q.click(`[data-mix-pick="${right}"]`);
         assert.equal(await active(q), 'next');
         await q.keyboard.press('Enter');
-      } else if (k === 'cards') {
+      } else if (k === 'cards' || k === 'kennen') {
         await q.click('[data-action="flip"]');
         await q.click('[data-rate="yes"]');
       } else {
@@ -411,7 +411,9 @@ async function step(name, fn) {
     let guard = 0;
     while (await q.evaluate(() => !document.querySelector('.round-result')) && guard++ < 30) await solve();
     assert.ok(seen.size >= 2, [...seen].join());
-    assert.equal(await q.getAttribute('.round-result .erg-medal', 'aria-label'), plan.n + ' von ' + plan.n + ' richtig');
+    // Build 8: neue Wörter werden gezählt („n neue Wörter kennengelernt“), die Medaille gilt nur für schon Geübtes
+    assert.equal(await q.getAttribute('.round-result .erg-medal', 'aria-label'), plan.known + ' von ' + plan.known + ' richtig');
+    assert.equal(await q.textContent('.round-result h1'), plan.n - plan.known + ' neue Wörter kennengelernt');
     assert.ok(await q.isVisible('.mix-summary'));
     // „Weitermachen“ nennt Lektion und Übungsart und startet wieder gemischt
     await q.click('[data-action="leave"]');
@@ -447,7 +449,7 @@ async function step(name, fn) {
         wrong.push(id);
         assert.equal(await q.evaluate(() => records[session.words[session.index].id].difficult), true);
         await q.keyboard.press('Enter');
-      } else if (k === 'cards') {
+      } else if (k === 'cards' || k === 'kennen') {
         await q.click('[data-action="flip"]');
         await q.click('[data-rate="yes"]');
       } else {
@@ -459,7 +461,7 @@ async function step(name, fn) {
     await q.click('[data-action="retry"]');
     const again = await q.evaluate(() => ({ mode: session.mode, ids: session.words.map(w => w.id).sort() }));
     assert.equal(again.mode, 'mix');
-    assert.deepEqual(again.ids, wrong.sort());
+    assert.deepEqual(again.ids, [...new Set(wrong)].sort());
     await g.ctx.close();
   });
   await step('Lernjahr 5/6: ein Reiter „5./6. Lernjahr · Klasse 12/13“, gespeichertes Lernjahr 6 wird übernommen', async () => {
@@ -540,13 +542,14 @@ async function step(name, fn) {
     assert.match(await q.textContent('.result-banner h2'), /^(Bleib dran|Gut gemacht|Sehr gut|Alles richtig)!$/);
     assert.match(await q.textContent('.result-banner [data-portal="retry-wrong"]'), /^Fehler wiederholen$/);
     // Wortschatz-Runde: alles „Nochmal“
-    await q.evaluate(() => { config.count = 5; start(WORDS.filter(w => w.group === '1a').slice(0, 3), 'cards'); });
-    for (let i = 0; i < 3; i++) {
+    // (schon geübte Wörter; jedes falsche kommt einmal wieder, Build 8)
+    await q.evaluate(() => { config.count = 5; const ws = WORDS.filter(w => w.group === '1a').slice(0, 3); ws.forEach(w => (records[w.id] = { step: 1, difficult: false, due: '2000-01-01', lastDay: '2000-01-01', method: 'checked', attempts: 1 })); start(ws, 'cards'); });
+    for (let i = 0; i < 12 && !(await q.locator('.round-result').count()); i++) {
       await q.click('[data-action="flip"]');
       await q.click('[data-rate="no"]');
     }
     assert.equal(await q.getAttribute('.round-result .erg-medal', 'aria-label'), '0 von 3 richtig');
-    assert.equal(await q.textContent('.round-result h1'), 'Bleib dran!');
+    assert.equal(await q.textContent('.round-result h1'), '3 Wörter brauchen noch Übung.');
     assert.deepEqual(await q.$$eval('.round-result .session-actions .button', bs => bs.map(b => b.textContent)), ['Fehler wiederholen (3)', 'Noch eine Runde', 'Fertig']);
     // Zahlen: zehn Aufgaben richtig
     await q.evaluate(() => nav('zahlen'));
@@ -607,6 +610,185 @@ async function step(name, fn) {
       assert.match(await q.textContent('.resume .eyebrow'), /Weitermachen · Wortschatz · Gemischt/);
       await f.ctx.close();
     }
+  });
+
+  // ---------- Build 8 · Wortschatz (UEBERGABE-OPUS.md 7k-b8-wortschatz) ----------
+  await step('Build 8: Falsches Wort kommt in der Runde einmal wieder (Karten, Schreiben), Neuladen behält es, Ergebnis zählt erste Versuche', async () => {
+    const f = await fresh({ viewport: { width: 390, height: 844 } });
+    const q = f.page;
+    await q.evaluate(() => {
+      config.count = 10;
+      config.direction = 'de-it';
+      const ws = courseLessons(1)[1].words.filter(w => !/\//.test(w.target)).slice(0, 6);
+      ws.forEach(w => (records[w.id] = { step: 1, difficult: false, due: '2000-01-01', lastDay: '2000-01-01', method: 'checked', attempts: 1 }));
+      persistProfiles();
+      start(ws, 'write');
+    });
+    // erstes Wort falsch: eigene Eingabe bleibt durchgestrichen sichtbar, Lösung daneben, Hinweis „Kommt gleich noch einmal“
+    const first = await q.evaluate(() => session.words[0].id);
+    await q.fill('#answer', 'qwertz');
+    await q.keyboard.press('Enter');
+    assert.equal(await q.textContent('.feedback .fb-yours s'), 'qwertz');
+    assert.match(await q.textContent('.feedback .fb-head'), /Noch nicht richtig/);
+    assert.ok(await q.locator('.feedback .fb-sol b').count());
+    assert.ok(await q.locator('.feedback .fb-again').count());
+    assert.equal((await q.textContent('.session-count')).trim(), '1 / 7');
+    const st = await q.evaluate(() => ({ ids: session.words.map(w => w.id), rep: session.rep }));
+    assert.equal(st.ids[4], first, 'Wiederholung 3–4 Karten später');
+    assert.deepEqual(st.rep, [0, 0, 0, 0, 1, 0, 0]);
+    // Neuladen: Wiederholung bleibt eingeplant
+    await q.reload({ waitUntil: 'networkidle' });
+    assert.deepEqual(await q.evaluate(() => session.rep), st.rep);
+    // Rest richtig; die Wiederholung richtig, aber ohne neue Stufe und ohne „auf Anhieb“
+    let guard = 0;
+    while (!(await q.locator('.round-result').count()) && guard++ < 20) {
+      if (await q.locator('[data-action="next"]').count()) {
+        await q.click('[data-action="next"]');
+        continue;
+      }
+      const t = await q.evaluate(() => session.words[session.index].target);
+      await q.fill('#answer', t);
+      await q.keyboard.press('Enter');
+      assert.equal(await q.locator('.feedback .fb-again').count(), 0);
+    }
+    assert.equal(await q.evaluate(id => records[id].step, first), 0);
+    assert.equal(await q.getAttribute('.round-result .erg-medal', 'aria-label'), '5 von 6 richtig');
+    assert.match(await q.textContent('.round-result'), /1 Wort beim zweiten Versuch gewusst/);
+    assert.match(await q.textContent('.round-result .erg-need'), /1 Wort braucht noch Übung/);
+    // Karten: „Nochmal“ reiht ein, höchstens einmal je Wort
+    await q.evaluate(() => start(courseLessons(1)[1].words.slice(0, 2), 'cards'));
+    for (let i = 0; i < 8 && !(await q.locator('.round-result').count()); i++) {
+      await q.click('[data-action="flip"]');
+      await q.click('[data-rate="no"]');
+    }
+    assert.equal(await q.evaluate(() => document.querySelector('.round-result') && session.words.length), 4);
+    await f.ctx.close();
+  });
+
+  await step('Build 8: Für heute üben nimmt die Lektion der gewählten Klasse; alter Lernstand der Grundliste wird übernommen', async () => {
+    for (const [klasse, prefix] of [[8, 'it-ecco1-'], [9, 'it-ecco2-'], [10, 'it-ecco3-'], [12, 'it-ecco3-']]) {
+      const f = await fresh();
+      const q = f.page;
+      const ids = await q.evaluate(k => {
+        localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: k }));
+        startRecommended();
+        return session.words.map(w => w.id);
+      }, klasse);
+      assert.equal(ids.length, 10);
+      assert.ok(ids.every(id => id.startsWith(prefix)), klasse + ': ' + ids.join());
+      // eine Lektion: alle aus derselben Lektion, neue Wörter zuerst
+      assert.equal(new Set(await q.evaluate(() => session.words.map(w => w.label.split(' · ').slice(0, 2).join(' · ')))).size, 1);
+      await f.ctx.close();
+    }
+    // Lektion ganz geübt → nächste Lektion; alte Grundliste: Stand wird auf das gleiche Wort übertragen, nichts gelöscht
+    const f = await fresh();
+    const q = f.page;
+    const r = await q.evaluate(() => {
+      localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: 8 }));
+      const les = courseLessons(1);
+      les[0].words.forEach(w => (records[w.id] = { step: 1, difficult: false, due: '2999-01-01', lastDay: '2026-01-01', method: 'checked', attempts: 1 }));
+      const old = WORDS.find(w => legacyTwins().has(w.id));
+      records[old.id] = { step: 2, difficult: false, due: '2999-01-01', lastDay: '2026-02-02', method: 'checked', attempts: 3 };
+      persistProfiles();
+      startRecommended();
+      const neu = legacyTwins().get(old.id);
+      return { unit: les[1].unit, labels: [...new Set(session.words.map(w => w.label))], old: records[old.id], neu: records[neu], dueOld: lernWoerter().some(w => w.id === old.id) };
+    });
+    assert.ok(r.labels.every(l => l.includes(r.unit)), r.unit + ' / ' + r.labels.join());
+    assert.equal(r.old.step, 2, 'alter Lernstand bleibt');
+    assert.deepEqual(r.neu, r.old, 'übernommen');
+    assert.equal(r.dueOld, false, 'alte Doppel zählen nicht doppelt');
+    // fällige Wörter: älteste zuerst
+    const order = await q.evaluate(() => {
+      config.count = 3;
+      const ws = courseLessons(1)[2].words.slice(0, 6);
+      ws.forEach((w, i) => (records[w.id] = { step: 1, difficult: false, due: '2000-01-0' + (6 - i), lastDay: '2000-01-01', method: 'checked', attempts: 1 }));
+      startRecommended();
+      return { got: session.words.map(w => w.id).sort(), want: ws.slice(3).map(w => w.id).sort() };
+    });
+    assert.deepEqual(order.got, order.want);
+    await f.ctx.close();
+  });
+
+  await step('Build 8: Gemischt – neue Wörter als Karte Italienisch → Deutsch ohne Stufe; falsches Paar wird gespeichert; Gewusst höchstens Stufe 2', async () => {
+    const f = await fresh({ viewport: { width: 390, height: 844 } });
+    const q = f.page;
+    await q.evaluate(() => {
+      config.count = 10;
+      config.direction = 'de-it';
+      start(courseLessons(1)[1].words.slice(0, 10), 'mix');
+    });
+    const kinds = await q.evaluate(() => session.kinds);
+    assert.ok(kinds.includes('match') && kinds.includes('kennen'), kinds.join());
+    // Zuordnen: erstes Wort falsch verbinden
+    const bad = await q.evaluate(() => {
+      const m = mixBlock(session);
+      chooseMatch('left', m.words[0].id);
+      chooseMatch('right', m.words[1].id);
+      for (const w of m.words) {
+        chooseMatch('left', w.id);
+        chooseMatch('right', w.id);
+      }
+      return m.words[0].id;
+    });
+    const saved = await q.evaluate(id => ({ r: records[id], missed: session.missed.map(w => w.id), again: session.words.filter((w, i) => session.rep[i] && w.id === id).length, day: activeProfile().history[nowDate()].ids.includes(id) }), bad);
+    assert.equal(saved.r.difficult, true);
+    assert.equal(saved.r.step, 0);
+    assert.deepEqual(saved.missed, [bad]);
+    assert.equal(saved.again, 1, 'kommt nach dem Block noch einmal');
+    assert.ok(saved.day, 'zählt fürs Tagesziel');
+    await q.click('[data-extra="match-next"]');
+    // Kennenlernen-Karte: Italienisch vorn, nach dem Umdrehen Frage klein und Lösung; „Gewusst“ hebt die Stufe nicht
+    await q.evaluate(() => {
+      while (sessionKind(session) !== 'kennen') session.index++;
+      renderSession();
+    });
+    const w = await q.evaluate(() => session.words[session.index]);
+    assert.equal(await q.textContent('.flashcard .word-display'), w.target);
+    assert.equal(await q.getAttribute('.flashcard .word-display', 'lang'), 'it');
+    await q.click('[data-action="flip"]');
+    assert.equal(await q.textContent('.flashcard .card-question'), w.target);
+    assert.equal(await q.textContent('.flashcard .word-display'), w.translations.join(' / '));
+    await q.click('[data-rate="yes"]');
+    const rec = await q.evaluate(id => records[id], w.id);
+    assert.equal(rec.step, 0);
+    assert.equal(rec.method, 'assisted');
+    // Selbsteinschätzung: an fünf Tagen „Gewusst“ → höchstens Stufe 2; ein geprüfter Abruf hebt weiter
+    const steps = await q.evaluate(() => {
+      const x = courseLessons(1)[3].words[0];
+      const out = [];
+      for (let i = 0; i < 5; i++) {
+        if (records[x.id]) records[x.id].lastDay = '2000-01-0' + (i + 1);
+        rateWord(x, true, 'self');
+        out.push(records[x.id].step);
+      }
+      records[x.id].lastDay = '2000-02-01';
+      rateWord(x, true, 'checked');
+      out.push(records[x.id].step);
+      return out;
+    });
+    assert.deepEqual(steps, [1, 2, 2, 2, 2, 3]);
+    await f.ctx.close();
+  });
+
+  await step('Build 8: Mein Fortschritt – Woche statt Serie, „sicher“ im Balken, fällige Wörter starten gemischt', async () => {
+    const f = await fresh();
+    const q = f.page;
+    await q.evaluate(() => {
+      const ws = courseLessons(1)[1].words.slice(0, 5);
+      ws.forEach((w, i) => (records[w.id] = { step: i < 2 ? 3 : 1, difficult: false, due: '2000-01-01', lastDay: '2000-01-01', method: 'checked', attempts: 3 }));
+      rateWord(courseLessons(1)[2].words[0], true, 'checked');
+      persistProfiles();
+      nav('fortschritt');
+    });
+    const txt = await q.textContent('.stat-grid');
+    assert.match(txt, /1 \/ 7\s*Tag in dieser Woche geübt/);
+    assert.doesNotMatch(txt, /in Folge/);
+    assert.match(await q.textContent('.chapter-progress'), /2 sicher · 6 \/ \d+/);
+    assert.ok(await q.locator('.chapter-progress .progress-sure').count());
+    await q.click('[data-action="due"]');
+    assert.equal(await q.evaluate(() => session.mode), 'mix');
+    await f.ctx.close();
   });
 
   await browser.close();
