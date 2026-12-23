@@ -680,7 +680,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
-  await step('Lückentext dichter (AL-01): Zeilenhöhe ≤ 1,9, Trefferfläche der Lücken 44 px, langer Text ≥ 25 % kürzer als mit 2,55 – 375×667 und 393×852', async () => {
+  // Build 12 (UI12-01): Zeilenhöhe 2,0 statt 1,8, damit übereinanderstehende Lücken (sichtbar 30 px) sich nicht mehr überlappen
+  await step('Lückentext dichter (AL-01, UI12-01): Zeilenhöhe ≤ 2,0, Trefferfläche der Lücken 44 px, langer Text ≥ 18 % kürzer als mit 2,55 – 375×667 und 393×852', async () => {
     for (const vp of [{ width: 375, height: 667 }, { width: 393, height: 852 }]) {
       const { ctx, page } = await fresh({ viewport: vp, touch: true });
       for (const id of ['g-daje-b1b2-069', 'g-daje-b1b2-074']) {
@@ -704,8 +705,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
           st.remove();
           return { h, old, lh, hits };
         });
-        assert.ok(r.lh <= 1.9, id + ': Zeilenhöhe ' + r.lh);
-        assert.ok(r.h <= r.old * 0.75, `${id} ${vp.width}: ${Math.round(r.h)} statt ${Math.round(r.old)} px`);
+        assert.ok(r.lh <= 2, id + ': Zeilenhöhe ' + r.lh);
+        assert.ok(r.h <= r.old * 0.82, `${id} ${vp.width}: ${Math.round(r.h)} statt ${Math.round(r.old)} px`);
         r.hits.forEach(v => assert.ok(v >= 44, id + ': Trefferfläche ' + v));
       }
       await ctx.close();
@@ -788,6 +789,138 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.ok(td.length >= 10, 'Affix-Zellen markiert');
     const one = await page.$eval('.fill-table td.tf-affix', e => e.getClientRects().length && e.firstChild && (() => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects().length; })());
     assert.equal(one, 1, '„-zione“ in einer Zeile');
+    await ctx.close();
+  });
+
+  /* ---------- Build 12 · Aufgabentypen (7k-b12-aufgaben) ---------- */
+  const look = (skin, dark) => ({ 'ecco-look-v1': JSON.stringify({ skin, appearance: dark ? 'dark' : 'light', phase: 'auto' }) });
+  const gapGeo = () =>
+    [...document.querySelectorAll('#listening-form input.gap:not(.cell)')].map(i => {
+      const r = i.getBoundingClientRect(), c = getComputedStyle(i);
+      return { t: r.top + 5, b: r.bottom - 5, l: r.left + 5, r: r.right - 5, bw: [c.borderTopWidth, c.borderRightWidth, c.borderBottomWidth, c.borderLeftWidth].join(' '), w: r.width };
+    });
+  const overlaps = g => { let n = 0; for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const a = g[i], b = g[j]; if (Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0 && Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0) n++; } return n; };
+  for (const [skin, dark] of [['daje', false], ['pop', false], ['glas', true], ['heft', true]])
+    await step(`Lücken ${skin}${dark ? ' dunkel' : ''} (393 px): keine Überlappung, Fokus oben, vier gleiche Ränder (UI12-01, S12-06)`, async () => {
+      const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: look(skin, dark) });
+      for (const id of ['g-daje-202-015', 'g-daje-202-012']) {
+        await page.evaluate(id => openListening(id, false), id);
+        await page.waitForTimeout(250);
+        const g = await page.evaluate(gapGeo);
+        assert.ok(g.length >= 8, id + ': Lücken da');
+        assert.equal(overlaps(g), 0, id + ': sichtbare Lücken überlappen nicht');
+        assert.ok(g.every(x => new Set(x.bw.split(' ')).size === 1), id + ': alle vier Ränder gleich breit ' + g[0].bw);
+        if (id === 'g-daje-202-012') assert.ok(Math.max(...g.map(x => x.w)) <= 0.5 * 393, id + ': Wortkasten-Lücke höchstens halbe Zeile (' + Math.round(Math.max(...g.map(x => x.w))) + ' px)');
+        const top = await page.evaluate(() => {
+          const i = document.querySelectorAll('#listening-form input.gap')[2];
+          i.scrollIntoView({ block: 'center' });
+          i.focus({ preventScroll: true });
+          const r = i.getBoundingClientRect();
+          // Unterkante (Fokusring) gehört der fokussierten Lücke, nicht der nächsten
+          return document.elementFromPoint(r.left + r.width / 2, r.bottom - 6) === i && getComputedStyle(i).zIndex === '2';
+        });
+        assert.ok(top, id + ': Fokusring nicht verdeckt');
+      }
+      await ctx.close();
+    });
+
+  await step('Ordnen: ein Tausch gibt 6 von 8, „Fehler wiederholen“ lässt 6 Teile fest stehen, 2 Antipper genügen (S12-03)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => openListening('g-daje-202-032', false));
+    await page.waitForTimeout(200);
+    const q = await page.evaluate(() => currentLesson().questions[0]);
+    const ids = q.items.map(i => i.id);
+    [ids[2], ids[3]] = [ids[3], ids[2]];
+    for (const id of ids) await page.click(`[data-ix-zone="pool"] [data-ix-item="${id}"]`);
+    await page.evaluate(() => document.getElementById('listening-form').requestSubmit());
+    await page.waitForTimeout(300);
+    assert.equal(await page.$eval('.result-score', e => e.innerText.replace(/\s+/g, ' ')), '6 von 8');
+    assert.match(await page.$eval('.listen-feedback', e => e.innerText), /6 \/ 8/);
+    await page.click('[data-portal="retry-wrong"]');
+    await page.waitForTimeout(300);
+    assert.equal(await page.$$eval('.sb-slots .ix-chip.is-kept[disabled]', l => l.length), 6, '6 Teile fest');
+    const frei = await page.$$eval('[data-ix-zone="pool"] [data-ix-item]', l => l.map(e => e.dataset.ixItem));
+    assert.equal(frei.length, 2);
+    for (const id of q.items.map(i => i.id).filter(i => frei.includes(i))) await page.click(`[data-ix-zone="pool"] [data-ix-item="${id}"]`);
+    assert.equal(await page.evaluate(id => TheisContent.scoreAnswer(currentLesson().questions[0], lessonProgress().answers[id]).got, q.id), 8);
+    await page.evaluate(() => document.getElementById('listening-form').requestSubmit());
+    await page.waitForTimeout(300);
+    assert.equal(await page.$eval('.result-score', e => e.innerText.replace(/\s+/g, ' ')), '8 von 8');
+    await ctx.close();
+  });
+
+  await step('Lesetext ohne Leerzeichen bricht um, keine seitliche Verschiebung (S12-04)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => openListening('g-daje-202-009', false));
+    await page.waitForTimeout(250);
+    assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= 393);
+    await ctx.close();
+  });
+
+  await step('Wortkasten klein (Großschreibung verrät nichts), am Satzanfang groß eingesetzt, „più volte“ blasst nicht aus (FD-01, FD-11)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 1194, height: 834 }, touch: true });
+    await page.evaluate(() => openListening('g-ecco1-domande-m1', false));
+    await page.waitForTimeout(250);
+    const bank = await page.$$eval('[data-ix-word]', l => l.map(e => e.textContent));
+    assert.ok(bank.length >= 10 && bank.every(w => w === w.toLocaleLowerCase()), 'alle klein: ' + bank.join('|'));
+    await page.click('#listening-form input[data-part="g1"]');
+    await page.click('[data-ix-word="come"]');
+    assert.equal(await page.$eval('input[data-part="g1"]', e => e.value), 'Come');
+    // Eigennamen bleiben groß
+    await page.evaluate(() => openListening('g-daje-b1b2-081', false));
+    await page.waitForTimeout(200);
+    assert.ok((await page.$$eval('[data-ix-word]', l => l.map(e => e.textContent))).includes('Europeana'), 'Europeana bleibt groß');
+    await page.evaluate(() => openListening('g-daje-202-053', false));
+    await page.waitForTimeout(200);
+    const w = await page.$eval('[data-ix-word]', e => e.dataset.ixWord);
+    await page.click('#listening-form input.gap');
+    await page.click(`[data-ix-word="${w}"]`);
+    assert.equal(await page.$eval(`[data-ix-word="${w}"]`, e => e.classList.contains('is-used')), false);
+    await ctx.close();
+  });
+
+  await step('Satzbau: erste Kachel klein, Schlusspunkt fest am Zeilenende, Bewertung unverändert (FD-04)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => openListening('g-ecco1-gia-ancora-s1', false));
+    await page.waitForTimeout(250);
+    const q = await page.evaluate(() => currentLesson().questions[0]);
+    const tiles = await page.$$eval('#q-' + q.id + ' [data-ix-item]', l => Object.fromEntries(l.map(e => [e.dataset.ixItem, e.textContent])));
+    assert.equal(tiles[q.items[0].id], q.items[0].text.charAt(0).toLowerCase() + q.items[0].text.slice(1));
+    assert.ok(Object.values(tiles).every(t => !/[.!?]$/.test(t)), 'kein Satzzeichen auf einer Kachel');
+    assert.equal(await page.$eval('#q-' + q.id + ' .sb-line', e => e.dataset.end), '.');
+    for (const it of q.items) await page.click(`#q-${q.id} [data-ix-zone="pool"] [data-ix-item="${it.id}"]`);
+    assert.equal(await page.evaluate(id => TheisContent.assessAnswer(currentLesson().questions[0], lessonProgress().answers[id]), q.id), true);
+    await ctx.close();
+  });
+
+  await step('Körbe iPad quer: Korbspalte rechts neben den Wörtern, mitlaufend, Wort landet sichtbar, × legt zurück (S12-10, UI12-13, L5)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 1194, height: 834 }, touch: true });
+    await page.evaluate(() => openListening('g-daje-202-006', false));
+    await page.waitForTimeout(300);
+    const g = await page.evaluate(() => {
+      const o = document.querySelector('.cat-offen').getBoundingClientRect(), k = document.querySelector('.cat-korb-spalte').getBoundingClientRect();
+      return { modus: document.querySelector('[data-cat-modus]').dataset.catModus, rechts: k.left >= o.right, pos: getComputedStyle(document.querySelector('.cat-korb-spalte')).position };
+    });
+    assert.deepEqual(g, { modus: 'koerbe', rechts: true, pos: 'sticky' });
+    await page.evaluate(() => { const r = [...document.querySelectorAll('.cat-offen .cat-row')].at(-1); r.scrollIntoView({ block: 'center' }); });
+    await page.locator('.cat-offen .cat-row').last().locator('.cat-opt').first().click();
+    await page.waitForTimeout(400);
+    const sicht = await page.evaluate(() => { const k = document.querySelector('.cat-korb'); const r = k.querySelector('.cat-row').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(k.querySelector('.cat-opts')).display === 'none'; });
+    assert.ok(sicht, 'Wort im Korb sichtbar, ohne Auswahlleiste');
+    await page.click('.cat-korb .cat-weg');
+    await page.waitForTimeout(150);
+    assert.equal(await page.$$eval('.cat-korb .cat-row', l => l.length), 0);
+    assert.equal(await page.evaluate(() => lessonProgress().answers.q1 || ''), '');
+    await ctx.close();
+  });
+
+  await step('Zuordnen Laptop: Spalten 1:1, keine Silbentrennung auf den Karten (S12-13)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 1440, height: 900 } });
+    await page.evaluate(() => openListening('g-daje-202-022', false));
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => ({ h: getComputedStyle(document.querySelector('.mt-pool .ix-chip')).hyphens, rows: document.querySelector('.mt-rows').getBoundingClientRect().width, pool: document.querySelector('.mt-pool').getBoundingClientRect().width }));
+    assert.equal(r.h, 'manual');
+    assert.ok(Math.abs(r.rows - r.pool) < 30, JSON.stringify(r));
     await ctx.close();
   });
 

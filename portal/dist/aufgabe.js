@@ -483,6 +483,11 @@ function klUnitInfo(q, id) {
     const i = q.items.findIndex(it => it.id === id);
     return i < 0 ? null : { no: i + 1, kind: 'Satz', ctx: cut(q.items[i].start + ' …'), sol: q.items[i].acceptedAnswers[0], show: a => a };
   }
+  // Build 12 (S12-03): Ordnen zählt je Teil an der richtigen Stelle; Antwort = gewählter Platz
+  if (q.type === 'ordering') {
+    const i = q.items.findIndex(it => it.id === id);
+    return i < 0 ? null : { no: i + 1, kind: 'Teil', ctx: cut(q.items[i].text), sol: 'Platz ' + (i + 1), show: a => (/^\d+$/.test(String(a)) ? 'Platz ' + a : '') };
+  }
   return null;
 }
 // Antwort einer Frage ohne Teile lesbar machen (Auswahl → Text der Möglichkeit); JSON und Leeres nie zeigen.

@@ -98,7 +98,7 @@ const IN_PAGE = () => {
         return;
       }
       case 'ordering': {
-        const want = (W ? [...q.items].reverse() : q.items).map(i => i.id);
+        const want = (W ? [...q.items.slice(1), q.items[0]] : q.items).map(i => i.id); // falsch: um eins verschoben (Build 12: Punkte je Platz)
         if (fs.querySelector('.sb')) return want.forEach(id => one('.sb-pool [data-ix-item]', c => c.dataset.ixItem === id).click());
         for (let i = 0; i < want.length; i++) {
           const cur = $$('[data-ix-item]').map(e => e.dataset.ixItem);
@@ -163,7 +163,7 @@ const units = q =>
     : q.type === 'error_correction' ? q.errors
       : q.type === 'table_fill' ? q.rows.flat().filter(c => typeof c === 'object')
         : q.type === 'matching' ? q.pairs
-          : ['categorize', 'speaker_match', 'sentence_completion'].includes(q.type) ? q.items
+          : ['categorize', 'speaker_match', 'sentence_completion', 'ordering'].includes(q.type) ? q.items
             : q.type === 'open_answer' ? [] : [q];
 const MULTI = q => !['single_choice', 'true_false', 'true_false_ng', 'multiple_choice', 'word_select', 'ordering', 'short_answer', 'open_answer'].includes(q.type);
 
@@ -291,7 +291,7 @@ async function solveReal1(page, q, how, mode) {
       return;
     }
     case 'ordering': {
-      const want = (bad(0) ? [...q.items].reverse() : q.items).map(i => i.id);
+      const want = (bad(0) ? [...q.items.slice(1), q.items[0]] : q.items).map(i => i.id); // falsch: um eins verschoben, kein Teil an seinem Platz
       if (await page.locator(`${F} .sb`).count()) {
         if (await page.locator(`${F} .sb-line [data-ix-item]`).count()) return; // behalten
         for (const id of want) {
