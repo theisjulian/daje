@@ -90,6 +90,13 @@ const VIEWS = [
   ['redaktion', () => nav('redaktion')],
   ['einstellungen', () => { nav('start'); openSettings(); }, false, false, 'dialog'],
   ['mehr-blatt', () => { nav('start'); document.querySelector('.tabbar [data-sheet="more"]')?.click(); }, false, false, 'phone'],
+  // Fenster (App-Build 6): Lernstand-Frage direkt nach der Anmeldung (Klasse is-auth stand noch), Konto, Teilen, QR, Wortschatz
+  ['lernstand-frage', () => { nav('start'); accDialog().classList.add('is-auth'); syncChoose({ updated_at: '2026-11-27T09:54:00Z', data: {} }); }, false, false, 'dialog'],
+  ['konto', () => { nav('start'); showTheisAccountSb(); }, false, false, 'dialog'],
+  ['teilen', () => { nav('start'); document.getElementById('share')?.click(); }, false, false, 'dialog'],
+  ['qr', () => { nav('start'); showQR(contentList('listening')[0].id); }, false, false, 'dialog'],
+  ['wortschatz-ueben', () => { nav('vokabeln'); document.querySelector('[data-vol]')?.click(); document.querySelector('[data-ws="unit"]')?.click(); }, false, false, 'dialog'],
+  ['vokabelset', () => { nav('start'); showVocabularySet(contentList('vocabulary')[0].id); }, false, false, 'dialog'],
   // Lehrkräfte
   ['L-start', () => nav('start'), true],
   ['L-hoeren', () => nav('hoeren'), true],
@@ -99,6 +106,8 @@ const VIEWS = [
   ['L-cils', () => nav('cils'), true],
   ['L-redaktion', () => nav('redaktion'), true],
   ['L-mappe', () => { nav('start'); document.querySelector('[data-ws-open]')?.click(); }, true, false, 'dialog'],
+  ['L-klassenlink', () => { nav('start'); klLinkDialog([contentList('listening')[0].id], 'Rundgang'); }, true, false, 'dialog'],
+  ['L-unterricht-fenster', () => showTeaching(contentList('listening')[0].id), true, false, 'dialog'],
   ['L-beamer', () => { openListening('g-ecco1-artikel-sg-l1'); document.getElementById('beamer-open')?.click(); }, true, true],
   ['L-beamer-textgross', () => { prefs.textSize = 'sehrgross'; applyLook(); openListening(contentList('listening')[0].id); document.getElementById('beamer-open')?.click(); document.querySelector('[data-beamer="plus"]')?.click(); }, true, true]
 ];
@@ -175,6 +184,39 @@ function inspect() {
   return out;
 }
 
+/* Im Browser: oberstes offenes Fenster/Blatt. Liegt es zwischen Statusleiste und Home-Balken, hat es Innenabstand,
+   und ist nach dem Scrollen ans Ende jeder Inhalt sichtbar (nichts unten abgeschnitten, nichts am Rand)? */
+function inspectDialog([safeTop, safeBottom]) {
+  const out = [];
+  const d = [...document.querySelectorAll('dialog[open]')].pop();
+  if (!d) return ['kein Fenster offen'];
+  const W = innerWidth, H = innerHeight;
+  const r = d.getBoundingClientRect();
+  const toBottom = r.bottom >= H - 1; // Blatt von unten: Home-Balken liegt im Blatt, Inhalt muss darüber enden
+  const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + ' „' + (el.innerText || el.value || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30) + '“';
+  if (r.top < safeTop - 0.5) out.push(`Fenster unter der Statusleiste (oben ${Math.round(r.top)} < ${safeTop})`);
+  if (!toBottom && r.bottom > H - safeBottom + 0.5) out.push(`Fenster im Home-Balken (unten ${Math.round(r.bottom)} > ${H - safeBottom})`);
+  if (r.left < -0.5 || r.right > W + 0.5) out.push(`Fenster breiter als der Bildschirm`);
+  const scrollers = [d, ...d.querySelectorAll('*')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1);
+  scrollers.forEach(e => (e.scrollTop = e.scrollHeight));
+  const vis = el => { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return false; const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+  const els = [...d.querySelectorAll('h2, h3, p, small, button, a, label, input, select, textarea, li')].filter(vis);
+  let edge = 0, cut = 0;
+  for (const el of els) {
+    const b = el.getBoundingClientRect();
+    let hx = false;
+    for (let p = el.parentElement; p && p !== d; p = p.parentElement) { const cs = getComputedStyle(p); if (/auto|scroll/.test(cs.overflowX) && p.scrollWidth > p.clientWidth + 1) { hx = true; break; } }
+    if (!hx && !el.matches('.set-x, .auth-x, [data-close]') && (b.left < r.left + 14 || b.right > r.right - 14)) {
+      if (edge++ < 2) out.push(`Inhalt am Fensterrand: ${name(el)} (${Math.round(b.left - r.left)} px / ${Math.round(r.right - b.right)} px)`);
+    }
+    let clipB = Math.min(H - (toBottom ? safeBottom : 0), r.bottom);
+    for (let p = el.parentElement; p; p = p.parentElement) { if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)) clipB = Math.min(clipB, p.getBoundingClientRect().bottom); if (p === d) break; }
+    if (b.bottom > clipB + 1 && b.top < clipB + 400) { if (cut++ < 2) out.push(`unten nicht erreichbar: ${name(el)} (${Math.round(b.bottom)} > ${Math.round(clipB)})`); }
+  }
+  scrollers.forEach(e => (e.scrollTop = 0));
+  return out;
+}
+
 (async () => {
   const t0 = Date.now();
   const server = await serve();
@@ -247,6 +289,7 @@ function inspect() {
           }
           if (FOTOS) await page.screenshot({ path: path.join(FOTOS, `${dev.name}-${theme}-${vname}.png`) });
           const f = await page.evaluate(inspect);
+          if (kind === 'dialog' || kind === 'phone') f.push(...(await page.evaluate(inspectDialog, dev.app ? [59, 34] : [0, 0])));
           f.forEach(x => findings.push(`${label}: ${x}`));
         } catch (e) {
           findings.push(`${label}: Ablauf: ${String(e.message).split('\n')[0]}`);

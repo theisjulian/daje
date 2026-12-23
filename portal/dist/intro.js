@@ -58,7 +58,7 @@
   let tone = 'light';
   try {
     const look = JSON.parse(localStorage.getItem('ecco-look-v1') || '{}') || {};
-    const ap = look.skin === 'tag' ? 'system' : look.appearance;
+    const ap = look.appearance;
     tone = ap === 'dark' || ap === 'light' ? ap : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   } catch {
     tone = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

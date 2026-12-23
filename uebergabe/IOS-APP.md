@@ -290,3 +290,17 @@ Text für App Store Connect → TestFlight → Build 5 → „Was testen?“ (De
 >
 > Bekannt: Ohne Netz laufen alle Übungen; Videos, Konto und Klassensitzungen brauchen Internet.
 
+
+## TestFlight: „Was testen?“ für den nächsten Build (nach Build 5, 12/2026)
+
+> Neu gegenüber Build 5: Einstellungen als Blatt von unten (bis zum Ende scrollbar, „Rechtliches“ ganz sichtbar),
+> Auswahl als Segmente, Farbwelten nur noch daje, Pop, Glas und Heft (Graphit, Wald, Tageslicht → daje).
+> Die Frage „Welchen Lernstand behalten?“ nach dem Anmelden hat wieder Innenabstand.
+>
+> 1. Einstellungen öffnen (Zahnrad bzw. Mehr → Einstellungen) und bis ganz nach unten scrollen: Ist „Quellen und
+>    Bildnachweise“ vollständig über dem Home-Balken? Oben darf nichts unter Uhr/Dynamic Island liegen.
+> 2. Mit Konto auf zwei Geräten anmelden, auf beiden üben, dann neu anmelden: Fenster „Welchen Lernstand behalten?“ –
+>    Text und Knöpfe mit Abstand zum Rand?
+> 3. Jede Fläche einmal antippen (Tab-Leiste, Mehr, Pillen in den Einstellungen, Farbwelten): reagiert alles beim
+>    ersten Tippen?
+> 4. iPad quer und hoch, iPhone quer: Fenster (Anmelden, Teilen, QR-Code) vollständig sichtbar und scrollbar?

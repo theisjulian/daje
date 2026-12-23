@@ -1,5 +1,5 @@
 /* daje · Gestaltung (zusammengeführt aus themes.css, style.css, lessico.css, portal.css, design.css, skins.css, docs.css, wortschatz.css, verbs.css, mobile.css).
-   Reihenfolge zählt: spätere Abschnitte überschreiben frühere. Farbwelten: daje, heft, graphit, wald, tag. */
+   Reihenfolge zählt: spätere Abschnitte überschreiben frühere. Farbwelten: daje, pop, glas, heft (graphit, wald, tag 12/2026 entfernt). */
 
 /* ===================== themes.css ===================== */
 :root {
@@ -123,269 +123,6 @@
   --lift: 0 1px 2px rgba(0, 0, 0, 0.45);
   --lift-2: 0 20px 50px -20px rgba(0, 0, 0, 0.75);
   color-scheme: dark;
-}
-:root[data-skin='graphit'] {
-  --canvas: #ffffff;
-  --wash-a: transparent;
-  --wash-b: transparent;
-  --wash-c: transparent;
-  --glass: #ffffff;
-  --glass-solid: #ffffff;
-  --sheet: #f3f3f3;
-  --glass-hi: transparent;
-  --hairline: rgba(0, 0, 0, 0.42);
-  --tile: #ffffff;
-  --label: #000000;
-  --label-2: rgba(0, 0, 0, 0.8);
-  --label-3: rgba(0, 0, 0, 0.56);
-  --fill: rgba(0, 0, 0, 0.07);
-  --fill-2: rgba(0, 0, 0, 0.14);
-  --track: rgba(0, 0, 0, 0.25);
-  --blue: #0040d0;
-  --on-accent: #fff;
-  --green: #007a33;
-  --orange: #b05a00;
-  --red: #c4001a;
-  --accent2: #0040d0;
-  --lift: 0 0 0 1px rgba(0, 0, 0, 0.18);
-  --lift-2: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 18px 40px -16px rgba(0, 0, 0, 0.35);
-  color-scheme: light;
-  --blur: none;
-}
-:root[data-skin='graphit'][data-theme='dark'] {
-  --canvas: #000000;
-  --wash-a: transparent;
-  --wash-b: transparent;
-  --wash-c: transparent;
-  --glass: #0b0b0b;
-  --glass-solid: #121212;
-  --sheet: #161616;
-  --glass-hi: transparent;
-  --hairline: rgba(255, 255, 255, 0.5);
-  --tile: #0b0b0b;
-  --label: #ffffff;
-  --label-2: rgba(255, 255, 255, 0.84);
-  --label-3: rgba(255, 255, 255, 0.6);
-  --fill: rgba(255, 255, 255, 0.1);
-  --fill-2: rgba(255, 255, 255, 0.18);
-  --track: rgba(255, 255, 255, 0.3);
-  --blue: #6aa8ff;
-  --on-accent: #000;
-  --green: #3bd16f;
-  --orange: #ffad42;
-  --red: #ff6b5e;
-  --accent2: #6aa8ff;
-  --lift: 0 0 0 1px rgba(255, 255, 255, 0.22);
-  --lift-2: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 18px 40px -16px rgba(0, 0, 0, 0.9);
-  color-scheme: dark;
-  --blur: none;
-}
-:root[data-skin='wald'] {
-  --canvas: #f1f8f3;
-  --wash-a: rgba(95, 214, 138, 0.28);
-  --wash-b: rgba(170, 220, 150, 0.22);
-  --wash-c: rgba(60, 170, 140, 0.18);
-  --glass: rgba(255, 255, 255, 0.66);
-  --glass-solid: rgba(255, 255, 255, 0.93);
-  --sheet: #e4f2e9;
-  --glass-hi: rgba(255, 255, 255, 0.88);
-  --hairline: #cfe3d6;
-  --tile: rgba(255, 255, 255, 0.6);
-  --label: #0f2a1a;
-  --label-2: rgba(15, 42, 26, 0.66);
-  --label-3: rgba(15, 42, 26, 0.36);
-  --fill: rgba(15, 42, 26, 0.07);
-  --fill-2: rgba(15, 42, 26, 0.13);
-  --track: rgba(15, 42, 26, 0.16);
-  --blue: #166534;
-  --on-accent: #fff;
-  --accent2: #0e7490;
-  --green: #30b650;
-  --orange: #f07800;
-  --red: #e0342b;
-  color-scheme: light;
-}
-:root[data-skin='wald'][data-theme='dark'] {
-  --canvas: #07130d;
-  --wash-a: rgba(95, 214, 138, 0.22);
-  --wash-b: rgba(60, 150, 90, 0.16);
-  --wash-c: rgba(40, 140, 130, 0.16);
-  --glass: rgba(17, 39, 26, 0.62);
-  --glass-solid: rgba(17, 39, 26, 0.95);
-  --sheet: #183323;
-  --glass-hi: rgba(255, 255, 255, 0.1);
-  --hairline: #234230;
-  --tile: rgba(17, 39, 26, 0.55);
-  --label: #e8f6ec;
-  --label-2: rgba(232, 246, 236, 0.66);
-  --label-3: rgba(232, 246, 236, 0.36);
-  --fill: rgba(232, 246, 236, 0.08);
-  --fill-2: rgba(232, 246, 236, 0.15);
-  --track: rgba(232, 246, 236, 0.18);
-  --blue: #5fd68a;
-  --on-accent: #04210f;
-  --accent2: #7fe0c0;
-  --green: #32d74b;
-  --orange: #ff9f0a;
-  --red: #ff453a;
-  color-scheme: dark;
-  --lift: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --lift-2: 0 20px 50px -20px rgba(0, 0, 0, 0.85);
-}
-
-:root[data-skin='tag'][data-phase='morgen'] {
-  --canvas: #fff1e6;
-  --wash-a: rgba(255, 150, 100, 0.4);
-  --wash-b: rgba(232, 80, 138, 0.2);
-  --wash-c: rgba(255, 210, 160, 0.3);
-  --glass: rgba(255, 255, 255, 0.66);
-  --glass-solid: rgba(255, 255, 255, 0.93);
-  --sheet: #ffe9da;
-  --glass-hi: rgba(255, 255, 255, 0.88);
-  --hairline: #f1cdb7;
-  --tile: rgba(255, 255, 255, 0.6);
-  --label: #3a2030;
-  --label-2: rgba(58, 32, 48, 0.66);
-  --label-3: rgba(58, 32, 48, 0.36);
-  --fill: rgba(58, 32, 48, 0.07);
-  --fill-2: rgba(58, 32, 48, 0.13);
-  --track: rgba(58, 32, 48, 0.16);
-  --blue: #c63f22;
-  --on-accent: #fff;
-  --accent2: #a33a8f;
-  --green: #30b650;
-  --orange: #f07800;
-  --red: #e0342b;
-  color-scheme: light;
-}
-:root[data-skin='tag'][data-phase='vormittag'] {
-  --canvas: #eef8ff;
-  --wash-a: rgba(60, 184, 245, 0.34);
-  --wash-b: rgba(29, 111, 214, 0.16);
-  --wash-c: rgba(150, 220, 255, 0.3);
-  --glass: rgba(255, 255, 255, 0.66);
-  --glass-solid: rgba(255, 255, 255, 0.93);
-  --sheet: #e2f2fc;
-  --glass-hi: rgba(255, 255, 255, 0.88);
-  --hairline: #c6e0f2;
-  --tile: rgba(255, 255, 255, 0.6);
-  --label: #10283a;
-  --label-2: rgba(16, 40, 58, 0.66);
-  --label-3: rgba(16, 40, 58, 0.36);
-  --fill: rgba(16, 40, 58, 0.07);
-  --fill-2: rgba(16, 40, 58, 0.13);
-  --track: rgba(16, 40, 58, 0.16);
-  --blue: #0a6fb3;
-  --on-accent: #fff;
-  --accent2: #1760c4;
-  --green: #30b650;
-  --orange: #f07800;
-  --red: #e0342b;
-  color-scheme: light;
-}
-:root[data-skin='tag'][data-phase='mittag'] {
-  --canvas: #f4faff;
-  --wash-a: rgba(43, 156, 242, 0.3);
-  --wash-b: rgba(255, 200, 60, 0.22);
-  --wash-c: rgba(170, 220, 255, 0.3);
-  --glass: rgba(255, 255, 255, 0.66);
-  --glass-solid: rgba(255, 255, 255, 0.93);
-  --sheet: #e9f4fd;
-  --glass-hi: rgba(255, 255, 255, 0.88);
-  --hairline: #cfe3f2;
-  --tile: rgba(255, 255, 255, 0.6);
-  --label: #0f2538;
-  --label-2: rgba(15, 37, 56, 0.66);
-  --label-3: rgba(15, 37, 56, 0.36);
-  --fill: rgba(15, 37, 56, 0.07);
-  --fill-2: rgba(15, 37, 56, 0.13);
-  --track: rgba(15, 37, 56, 0.16);
-  --blue: #9e6200;
-  --on-accent: #fff;
-  --accent2: #145db8;
-  --green: #30b650;
-  --orange: #f07800;
-  --red: #e0342b;
-  color-scheme: light;
-}
-:root[data-skin='tag'][data-phase='nachmittag'] {
-  --canvas: #fff6e8;
-  --wash-a: rgba(255, 178, 90, 0.38);
-  --wash-b: rgba(232, 98, 42, 0.18);
-  --wash-c: rgba(255, 220, 168, 0.3);
-  --glass: rgba(255, 255, 255, 0.66);
-  --glass-solid: rgba(255, 255, 255, 0.93);
-  --sheet: #ffeed6;
-  --glass-hi: rgba(255, 255, 255, 0.88);
-  --hairline: #efd6b6;
-  --tile: rgba(255, 255, 255, 0.6);
-  --label: #3a2410;
-  --label-2: rgba(58, 36, 16, 0.66);
-  --label-3: rgba(58, 36, 16, 0.36);
-  --fill: rgba(58, 36, 16, 0.07);
-  --fill-2: rgba(58, 36, 16, 0.13);
-  --track: rgba(58, 36, 16, 0.16);
-  --blue: #b2560a;
-  --on-accent: #fff;
-  --accent2: #b8512c;
-  --green: #30b650;
-  --orange: #f07800;
-  --red: #e0342b;
-  color-scheme: light;
-}
-:root[data-skin='tag'][data-phase='abend'] {
-  --canvas: #1a1030;
-  --wash-a: rgba(255, 122, 74, 0.34);
-  --wash-b: rgba(200, 48, 122, 0.24);
-  --wash-c: rgba(106, 53, 200, 0.22);
-  --glass: rgba(43, 29, 77, 0.62);
-  --glass-solid: rgba(43, 29, 77, 0.95);
-  --sheet: #36265e;
-  --glass-hi: rgba(255, 255, 255, 0.1);
-  --hairline: #45326f;
-  --tile: rgba(43, 29, 77, 0.55);
-  --label: #f6eaff;
-  --label-2: rgba(246, 234, 255, 0.66);
-  --label-3: rgba(246, 234, 255, 0.36);
-  --fill: rgba(246, 234, 255, 0.08);
-  --fill-2: rgba(246, 234, 255, 0.15);
-  --track: rgba(246, 234, 255, 0.18);
-  --blue: #ff7a9a;
-  --on-accent: #2c0614;
-  --accent2: #ff8a4a;
-  --green: #32d74b;
-  --orange: #ff9f0a;
-  --red: #ff453a;
-  color-scheme: dark;
-  --lift: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --lift-2: 0 20px 50px -20px rgba(0, 0, 0, 0.85);
-}
-:root[data-skin='tag'][data-phase='nacht'] {
-  --canvas: #060a18;
-  --wash-a: rgba(60, 90, 200, 0.24);
-  --wash-b: rgba(58, 47, 184, 0.18);
-  --wash-c: rgba(20, 40, 110, 0.22);
-  --glass: rgba(17, 26, 56, 0.62);
-  --glass-solid: rgba(17, 26, 56, 0.95);
-  --sheet: #18234a;
-  --glass-hi: rgba(255, 255, 255, 0.1);
-  --hairline: #223060;
-  --tile: rgba(17, 26, 56, 0.55);
-  --label: #e6ecff;
-  --label-2: rgba(230, 236, 255, 0.66);
-  --label-3: rgba(230, 236, 255, 0.36);
-  --fill: rgba(230, 236, 255, 0.08);
-  --fill-2: rgba(230, 236, 255, 0.15);
-  --track: rgba(230, 236, 255, 0.18);
-  --blue: #8fb4ff;
-  --on-accent: #06122e;
-  --accent2: #6a8cff;
-  --green: #32d74b;
-  --orange: #ff9f0a;
-  --red: #ff453a;
-  color-scheme: dark;
-  --lift: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --lift-2: 0 20px 50px -20px rgba(0, 0, 0, 0.85);
 }
 
 /* daje: eigene Farbwelt (Standard). Porzellanweiß mit sanften Farbschleiern in Fuchsia (Icon), Violett
@@ -1567,28 +1304,7 @@ html[data-skin='heft'] :is(h1, h2, .word-display) {
 html[data-skin='heft'] :is(.button, .mode) {
   border-radius: 6px;
 }
-html[data-skin='graphit'] {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--label) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--label) 4%, transparent) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-html[data-skin='graphit']
-  :is(.glass, .hero, .flashcard, .button, .mode, .seg, .seg button, .image-sample, .chapter-row) {
-  border-radius: 2px;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-html[data-skin='graphit'] :is(.glass, .hero, .flashcard) {
-  border: 1px solid var(--hairline);
-  background: var(--glass-solid);
-}
-html[data-skin='graphit'] .eyebrow {
-  letter-spacing: 0.17em;
-}
-html:is([data-skin='wald']) :is(.glass, .hero, .flashcard) {
-  border-radius: 29px;
-}
+
 @media (min-width: 1400px) {
   .workspace {
     padding: 0 50px;
@@ -2389,10 +2105,7 @@ html:is([data-skin='wald']) :is(.glass, .hero, .flashcard) {
   font-size: 12px;
   color: var(--label);
 }
-html[data-skin='graphit']
-  :is(.tip-card, .tip-visual, .routine-strip, .today-panel, .week-panel, .backup-panel) {
-  border-radius: 2px;
-}
+
 html[data-skin='heft']
   :is(.tip-card, .tip-visual, .routine-strip, .today-panel, .week-panel, .backup-panel) {
   border-radius: 8px;
@@ -2720,10 +2433,7 @@ html[data-skin='heft']
   color: var(--label-2);
   font-size: 12px;
 }
-html[data-skin='graphit']
-  :is(.recommendation, .chapter-progress, .matching-panel, .match-tile, .round-review) {
-  border-radius: 2px;
-}
+
 html[data-skin='heft']
   :is(.recommendation, .chapter-progress, .matching-panel, .match-tile, .round-review) {
   border-radius: 8px;
@@ -3675,10 +3385,7 @@ html[data-skin='heft']
   padding: 10px 12px;
   font-size: 12px;
 }
-html[data-skin='graphit']
-  :is(.portal-hero, .path-card, .lesson-card, .vocabulary-card, .history-row, .catalog-controls, .media-box, .listen-companion, .listening-question, .listen-checkbar, .listen-note, .studio-import, .studio-editor, .studio-inventory) {
-  border-radius: 2px;
-}
+
 html[data-skin='heft']
   :is(.portal-hero, .path-card, .lesson-card, .vocabulary-card, .history-row, .catalog-controls, .media-box, .listen-companion, .listening-question, .studio-import, .studio-editor, .studio-inventory) {
   border-radius: 8px;
@@ -4173,9 +3880,7 @@ html[data-skin='heft']
 #teaching-print {
   display: none;
 }
-html[data-skin='graphit'] :is(.teacher-welcome, .teaching-toolbar) {
-  border-radius: 2px;
-}
+
 @media (max-width: 760px) {
   .teacher-welcome {
     align-items: start;
@@ -7410,44 +7115,11 @@ h1,
 
 /* terrakotta: Stempel-Optik mit hartem Versatzschatten */
 
-/* graphit: technisch, scharfkantig, Punktraster, keine Schatten */
-:root[data-skin='graphit'] {
-  --sk-r: 3px;
-  --sk-border: 1px solid color-mix(in srgb, var(--label) 28%, transparent);
-  --sk-shadow: none;
-  --sk-img: radial-gradient(color-mix(in srgb, var(--label) 12%, transparent) 1px, transparent 1.2px);
-  --btn-r: 3px;
-  --opt-r: 3px;
-  --nav-r: 3px;
-  --eyebrow-ff: ui-monospace, 'SF Mono', Menlo, monospace;
-  --eyebrow-ls: 0.14em;
-  --nav-active-bg: transparent;
-  --nav-active-color: var(--label);
-}
-:root[data-skin='graphit'] .lcard,
-:root[data-skin='graphit'] .flashcard,
-:root[data-skin='graphit'] .q {
-  background-size: 14px 14px;
-}
-:root[data-skin='graphit'] .nav-list button[aria-current='page'] {
-  box-shadow: inset 0 0 0 1px var(--label);
-}
-
 /* laguna: Blasen, sehr rund, Lichtreflex */
 
 /* klar: nur Inhalt, Trennlinien statt Karten */
 
 /* glut: kräftig, dicke Ränder, harter Schatten, große Schrift */
-
-/* wald: ruhig, erdig, doppelte Innenlinie */
-:root[data-skin='wald'] {
-  --sk-r: 22px;
-  --sk-border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
-  --sk-shadow: inset 0 0 0 5px color-mix(in srgb, var(--glass-solid, #fff) 70%, transparent), 0 14px 30px -20px color-mix(in srgb, var(--blue) 60%, transparent);
-  --sk-img: linear-gradient(160deg, color-mix(in srgb, var(--blue) 7%, transparent), transparent 55%);
-  --btn-r: 14px;
-  --eyebrow-ls: 0.16em;
-}
 
 /* apple: klares, helles System-Design */
 
@@ -7464,10 +7136,6 @@ body.in-session .flashcard {
 }
 :root[data-skin='heft'] body.in-session .flashcard .word-display {
   font-style: italic;
-}
-:root[data-skin='graphit'] body.in-session .flashcard .word-display {
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  letter-spacing: -0.02em;
 }
 
 /* daje: weiche Karten auf Farbschleiern, runde Knöpfe, Fuchsia für Marke, Fortschritt und Hervorhebung */
@@ -12479,4 +12147,258 @@ html.is-beamer .checkbar #check-hint { flex: 1 1 12em; }
 }
 @media (min-width: 861px) and (max-width: 899px) {
   .ws-action { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+
+/* ===== Fenster und Blätter: sichere Bereiche, Innenabstand, erreichbares Ende (App-Build 6, 12/2026) =====
+   Befund auf dem iPhone (Build 5): Einstellungen ragten oben unter die Statusleiste (90vh, mittig) und der
+   Inhalt war unten abgeschnitten (Scrollbereich 100dvh − 120 px in einem 90vh-Fenster mit overflow hidden).
+   Lernstand-Frage nach der Anmeldung ohne Innenabstand (Klasse is-auth blieb stehen, behoben in konto.js).
+   Regel jetzt für jedes Fenster: zwischen Statusleiste und Home-Balken mittig, höchstens so hoch wie der
+   sichtbare Bereich, eigener Scrollbereich; die Einstellungen sind auf dem Handy ein Blatt von unten. */
+:root {
+  --sa-t: env(safe-area-inset-top, 0px);
+  --sa-b: env(safe-area-inset-bottom, 0px);
+  --dlg-max: calc(100dvh - var(--sa-t) - var(--sa-b) - 24px);
+}
+dialog[open]:not(.sheet) {
+  top: var(--sa-t) !important;
+  bottom: var(--sa-b) !important;
+  max-height: var(--dlg-max) !important;
+  max-width: calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+}
+.sheet[open] { max-height: calc(100dvh - var(--sa-t) - 12px); overflow: auto; }
+/* Anmelde-Fenster: Spalte rechts scrollt innen, nie höher als das Fenster */
+@media (min-width: 721px) {
+  .acc-dialog.is-auth .auth-main { max-height: min(90vh, var(--dlg-max)); }
+}
+/* Einstellungen: Kopf fest, nur der Inhalt scrollt; das Ende ist immer erreichbar */
+#look-dialog.settings-dialog[open] { display: flex; flex-direction: column; }
+#look-dialog.settings-dialog .dialog-head { flex: none; position: relative; }
+#look-dialog.settings-dialog .set-top {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  padding-bottom: calc(28px + var(--sa-b));
+  scroll-padding-bottom: calc(28px + var(--sa-b));
+}
+@media (min-width: 641px) {
+  #look-dialog.settings-dialog .set-top { padding-bottom: 26px; }
+}
+@media (max-width: 640px) {
+  #look-dialog.settings-dialog[open] {
+    top: calc(var(--sa-t) + 10px) !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    max-height: none !important;
+    border-radius: 28px 28px 0 0;
+    border-bottom: 0;
+  }
+}
+/* Benachrichtigung (toast) in der App: unter der Statusleiste und über offenen Fenstern lesbar */
+html.native-app #toast { top: calc(var(--sa-t) + 8px); }
+/* iPhone quer und kleine Fenster: das Anmelde-Fenster scrollt als Ganzes (Spalte links passte nicht) */
+@media (max-height: 560px) {
+  .acc-dialog.is-auth { overflow: auto; }
+  .acc-dialog.is-auth .auth-main { max-height: none; overflow: visible; }
+}
+/* Touch-Geräte: das Abspiel-Symbol auf Hör-Karten erschien nur bei :hover (opacity 0 → 1). Auf iOS wertet
+   WebKit das als „Inhalt erscheint beim Darüberfahren“ und schluckt den ersten Tipp. Auf Touch immer sichtbar. */
+@media (hover: none) {
+  .lcard-play { opacity: 1; transform: none; transition: none; }
+}
+html.native-app :is(a, button, [role='button'], [role='tab'], summary, label, .pill, .chip) { touch-action: manipulation; }
+
+/* ===== daje-Farbwelt, Feinschliff 5: Fenster, Einstellungen, Auswahl, Tab-Leiste (App-Build 6, 12/2026) =====
+   Farben aus dem App-Symbol: Indigo #2a1d6a → Pflaume #7b2b8e → Koralle #ea5a6c, goldener Punkt.
+   Gewählte Pillen/Chips nicht mehr als harter violetter Block, sondern wie ein iOS-Segment: helle Fläche,
+   feiner Schatten, Schrift in Akzentfarbe. Einstellungen als gruppierte Liste wie in den iOS-Einstellungen. */
+:root {
+  --grp-bg: var(--glass-solid);
+  --grp-card: color-mix(in srgb, var(--label) 4%, var(--glass-solid));
+  --grp-shadow: none;
+  --seg-track: var(--fill);
+  --seg-thumb: var(--glass-solid);
+  --seg-ink: var(--blue);
+  --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --sel-bg: color-mix(in srgb, var(--blue) 12%, var(--glass-solid));
+  --sel-line: color-mix(in srgb, var(--blue) 34%, transparent);
+  --sel-ink: var(--blue);
+}
+:root[data-skin='daje'] {
+  --grp-bg: #f3f1f9;
+  --grp-card: #ffffff;
+  --grp-shadow: 0 0 0 0.5px rgba(40, 24, 96, 0.07), 0 1px 2px rgba(40, 24, 96, 0.04);
+  --seg-track: rgba(64, 40, 150, 0.075);
+  --seg-thumb: #ffffff;
+  --seg-ink: #4128c0;
+  --seg-shadow: 0 0 0 0.5px rgba(40, 24, 96, 0.08), 0 1px 1px rgba(40, 24, 96, 0.06), 0 3px 8px -2px rgba(40, 24, 96, 0.16);
+  --sel-bg: linear-gradient(180deg, #f1edff, #ebe5ff);
+  --sel-line: rgba(81, 54, 214, 0.32);
+  --sel-ink: #3f25b8;
+  --dlg-shadow: 0 0 0 0.5px rgba(40, 24, 96, 0.08), 0 8px 20px -12px rgba(40, 24, 96, 0.22), 0 30px 70px -24px rgba(40, 24, 96, 0.42);
+}
+:root[data-skin='daje'][data-theme='dark'] {
+  --grp-bg: #14121c;
+  --grp-card: #211e2d;
+  --grp-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.06);
+  --seg-track: rgba(235, 225, 255, 0.08);
+  --seg-thumb: #463c6e;
+  --seg-ink: #ffffff;
+  --seg-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.12), 0 1px 3px rgba(0, 0, 0, 0.45);
+  --sel-bg: linear-gradient(180deg, rgba(169, 155, 255, 0.24), rgba(169, 155, 255, 0.16));
+  --sel-line: rgba(190, 178, 255, 0.42);
+  --sel-ink: #e4deff;
+  --dlg-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.07), 0 30px 80px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* Fenster (daje): feine Kante, Schatten in Schichten, ruhiger Hintergrund */
+:root[data-skin='daje'] dialog:not(.sheet):not(.is-auth) {
+  border: 0;
+  border-radius: 28px;
+  box-shadow: var(--dlg-shadow);
+}
+:root[data-skin='daje'] dialog::backdrop {
+  background: rgba(24, 14, 52, 0.34);
+  -webkit-backdrop-filter: blur(6px) saturate(115%);
+  backdrop-filter: blur(6px) saturate(115%);
+}
+:root[data-skin='daje'][data-theme='dark'] dialog::backdrop { background: rgba(4, 2, 12, 0.6); }
+:root[data-skin='daje'] .dialog-head h2 { font-weight: 720; letter-spacing: -0.02em; }
+
+/* Lernstand-Frage: zwei klare Wege, Hinweis mittig darunter */
+#acc-dialog:not(.is-auth) { padding: 26px 24px 22px; width: min(440px, calc(100vw - 32px)); }
+#acc-dialog:not(.is-auth) .dialog-head { margin-bottom: 8px; }
+#acc-dialog:not(.is-auth) .dialog-head h2 { font-size: 1.35rem; line-height: 1.2; text-wrap: balance; }
+#acc-dialog:not(.is-auth) > p { font-size: 15px; line-height: 1.5; color: var(--label-2); margin: 0 0 18px; text-wrap: pretty; }
+#acc-dialog .acc-choice { gap: 7px; margin: 0 0 14px; }
+#acc-dialog .acc-choice:last-child { margin-bottom: 0; }
+#acc-dialog .acc-choice .button { width: 100%; min-height: 50px; justify-content: center; text-wrap: balance; }
+#acc-dialog .acc-choice small { text-align: center; font-size: 13px; color: var(--label-2); }
+
+/* ---------- Einstellungen: gruppierte Liste ---------- */
+#look-dialog.settings-dialog { background: var(--grp-bg); }
+#look-dialog.settings-dialog .dialog-head { background: var(--grp-bg); padding: 20px 20px 12px; }
+#look-dialog.settings-dialog .dialog-head h2 { font-size: 1.55rem; font-weight: 740; letter-spacing: -0.025em; }
+.settings-dialog .set-x { width: 32px; height: 32px; font-size: 19px; font-weight: 500; background: var(--seg-track); color: var(--label-2); display: grid; place-items: center; }
+@media (pointer: coarse) { .settings-dialog .set-x { width: 36px; height: 36px; } }
+.settings-dialog .set-h { margin: 26px 16px 8px; font-size: 0.72rem; font-weight: 650; letter-spacing: 0.055em; color: var(--label-2); }
+.settings-dialog .set-card { background: var(--grp-card); border: 0; border-radius: 18px; box-shadow: var(--grp-shadow); padding: 2px 16px; }
+.settings-dialog .set-card.set-account { padding: 14px 16px; }
+.settings-dialog .set-row { padding: 14px 0; gap: 10px 16px; }
+.settings-dialog .set-row + .set-row { border-top: 0.5px solid var(--hairline); }
+.settings-dialog .set-label b { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.006em; }
+.settings-dialog .set-label small { font-size: 0.8rem; line-height: 1.35; margin-top: 2px; }
+/* Auswahl als Segment */
+.settings-dialog .pills { gap: 2px; padding: 3px; border-radius: 13px; background: var(--seg-track); }
+.settings-dialog .pills .pill {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 560;
+  color: var(--label);
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+}
+.settings-dialog .pills .pill:hover { border-color: transparent; background: color-mix(in srgb, var(--label) 5%, transparent); }
+.settings-dialog .pills .pill[aria-pressed='true'] { background: var(--seg-thumb); color: var(--seg-ink); font-weight: 680; box-shadow: var(--seg-shadow); }
+@media (pointer: coarse) { .settings-dialog .pills .pill { min-height: 38px; } }
+@media (max-width: 480px) {
+  .settings-dialog .set-row .pills { width: 100%; flex-wrap: nowrap; }
+  .settings-dialog .set-row .pills .pill { flex: 1 1 0; min-width: 0; padding: 0 6px; white-space: nowrap; }
+}
+/* Farbwelten: zwei Spalten, kleine Vorschau oben, Text ohne Silbentrennung */
+.settings-dialog .set-skins { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px 0 8px; }
+.settings-dialog .skin-pill {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  padding: 7px 7px 11px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--grp-card);
+  box-shadow: 0 0 0 1px var(--hairline);
+  transition: box-shadow 0.18s, transform 0.15s;
+}
+.settings-dialog .skin-pill i { width: 100%; height: 52px; border-radius: 11px; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1); }
+.settings-dialog .skin-pill i::after { left: 10px; right: auto; bottom: 10px; width: 40%; height: 8px; border-radius: 4px; border: 0; background: var(--sa); opacity: 0.95; }
+.settings-dialog .skin-pill i::before { content: ''; position: absolute; left: 10px; top: 10px; width: 24%; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--sa) 35%, transparent); }
+.settings-dialog .skin-pill span { padding: 0 5px; gap: 1px; }
+.settings-dialog .skin-pill b { font-size: 0.92rem; font-weight: 650; letter-spacing: -0.008em; }
+.settings-dialog .skin-pill small { font-size: 0.76rem; line-height: 1.3; white-space: normal; overflow: visible; -webkit-hyphens: manual; hyphens: manual; text-wrap: balance; }
+.settings-dialog .skin-pill[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--blue), 0 6px 16px -10px color-mix(in srgb, var(--blue) 70%, transparent); }
+.settings-dialog .skin-pill[aria-pressed='true'] i::before {
+  content: '✓';
+  left: auto;
+  right: 8px;
+  top: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 11px/1 system-ui, sans-serif;
+  color: #fff;
+  background: var(--blue);
+  box-shadow: 0 0 0 2px #fff;
+}
+:root[data-theme='dark'] .settings-dialog .skin-pill[aria-pressed='true'] i::before { color: var(--on-accent, #fff); box-shadow: 0 0 0 2px var(--grp-card); }
+@media (max-width: 360px) { .settings-dialog .set-skins { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+/* Rechtliches: Zeilen wie in iOS */
+.settings-dialog .set-link { min-height: 50px; font-size: 0.97rem; }
+.settings-dialog .set-link + .set-link { border-top: 0.5px solid var(--hairline); }
+.settings-dialog .set-link-go { color: var(--label-3); font-size: 19px; }
+.settings-dialog .set-link:active { opacity: 0.6; }
+
+/* Gewählte Chips und Pillen außerhalb der Einstellungen (daje): getönt statt Vollfläche */
+:root[data-skin='daje'] :is(.chip, .pill)[aria-pressed='true']:not(.settings-dialog .pills .pill) {
+  background: var(--sel-bg);
+  border-color: var(--sel-line);
+  color: var(--sel-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(40, 24, 96, 0.06);
+  font-weight: 650;
+}
+:root[data-skin='daje'][data-theme='dark'] :is(.chip, .pill)[aria-pressed='true']:not(.settings-dialog .pills .pill) { box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.12); }
+
+/* Tab-Leiste (daje, Handy): Glas mit feiner Kante, aktiver Bereich als getönte Pille */
+@media (max-width: 860px) {
+  :root[data-skin='daje'] .tabbar {
+    box-shadow: 0 0 0 0.5px rgba(40, 24, 96, 0.07), 0 2px 6px rgba(40, 24, 96, 0.06), 0 16px 36px -14px rgba(40, 24, 96, 0.34);
+    border-color: transparent;
+  }
+  :root[data-skin='daje'][data-theme='dark'] .tabbar { box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.1), 0 18px 40px -14px rgba(0, 0, 0, 0.9); }
+  :root[data-skin='daje'] .tabbar button { color: var(--label-2); }
+  :root[data-skin='daje'] .tabbar button[aria-current='page'] {
+    background: linear-gradient(180deg, rgba(81, 54, 214, 0.1), rgba(194, 38, 138, 0.08)) !important;
+    color: var(--seg-ink);
+  }
+  :root[data-skin='daje'][data-theme='dark'] .tabbar button[aria-current='page'] { background: linear-gradient(180deg, rgba(169, 155, 255, 0.2), rgba(255, 122, 200, 0.12)) !important; color: #fff; }
+}
+#look-dialog.settings-dialog .dialog-head { box-shadow: 0 0.5px 0 transparent; transition: box-shadow 0.2s; z-index: 2; }
+#look-dialog.settings-dialog.is-scrolled .dialog-head { box-shadow: 0 0.5px 0 var(--hairline); }
+/* „Mehr“-Blatt (daje): gruppierter Grund, Kacheln als weiße Karten, Symbole in getönten Kreisen */
+:root[data-skin='daje'] .sheet { background: var(--grp-bg); border: 0; box-shadow: 0 -10px 40px -16px rgba(40, 24, 96, 0.35); }
+:root[data-skin='daje'][data-theme='dark'] .sheet { box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.08), 0 -10px 40px -10px rgba(0, 0, 0, 0.8); }
+:root[data-skin='daje'] .sheet-grip { background: var(--label-3); opacity: 0.55; }
+:root[data-skin='daje'] .sheet-grid button { background: var(--grp-card); box-shadow: var(--grp-shadow); font-weight: 600; letter-spacing: -0.005em; }
+:root[data-skin='daje'] .sheet-grid .ico { width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: color-mix(in srgb, var(--sh-ink) 10%, transparent); box-sizing: border-box; }
+:root[data-skin='daje'] .sheet-grid.actions { border-top: 0; padding-top: 4px; }
+:root[data-skin='daje'] .sheet-grid.actions button { background: var(--grp-card); box-shadow: var(--grp-shadow); }
+:root[data-skin='daje'] .sheet-grid.actions .ico { background: var(--seg-track); color: var(--label-2); }
+:root[data-skin='daje'] .sheet .button.full { background: var(--grp-card); box-shadow: var(--grp-shadow); border: 0; }
+/* Tab-Leiste (daje): dichteres Glas – Inhalt darunter schimmerte lesbar durch die Beschriftungen */
+@media (max-width: 860px) {
+  :root[data-skin='daje'] .tabbar {
+    background: color-mix(in srgb, var(--glass-solid) 86%, transparent) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(28px);
+    backdrop-filter: saturate(180%) blur(28px);
+  }
 }

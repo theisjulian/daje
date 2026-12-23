@@ -54,13 +54,17 @@ const themeList = [
   ['daje', 'daje', 'linear-gradient(135deg, #f8e3f0, #f6f5fb 55%, #e6e2ff)', '#5136d6'],
   ['pop', 'Pop', 'linear-gradient(135deg, #ff9fd0, #b9a2ff 50%, #8ff0c4)', '#ff2e93'],
   ['glas', 'Glas', 'radial-gradient(circle at 32% 28%, #fff 0 14%, transparent 34%), conic-gradient(from 200deg, #7d96ff, #c08bff, #ff9ccc, #7fe3d4, #7d96ff)', '#3d5cff'],
-  ['heft', 'Heft', '#f4efe2', '#2c4a9a'],
-  ['graphit', 'Graphit', '#ffffff', '#0040d0'],
-  ['wald', 'Wald', '#e8f3e9', '#2c8851'],
-  ['tag', 'Tageslicht', '#fbe6cd', '#a45c3b']
+  ['heft', 'Heft', '#f4efe2', '#2c4a9a']
 ];
-const RETIRED_SKINS = { salbei: 'wald', laguna: 'wald', apple: 'graphit', klar: 'graphit' };
-if (!themeList.some(t => t[0] === prefs.skin)) prefs.skin = RETIRED_SKINS[prefs.skin] || 'daje';
+// Graphit, Wald und Tageslicht (tag) gibt es seit 12/2026 nicht mehr; frühere Wahl (auch salbei, laguna, apple, klar) → daje.
+// Der Schlüssel ecco-look-v1 bleibt, nur der Wert wird ersetzt und gleich gespeichert.
+if (!themeList.some(t => t[0] === prefs.skin)) {
+  prefs.skin = 'daje';
+  if (prefs.phase !== 'auto') prefs.phase = 'auto';
+  try {
+    save('ecco-look-v1', prefs);
+  } catch {}
+}
 if (!fontList.some(f => f[0] === prefs.font)) prefs.font = 'standard';
 const modeNames = {
   cards: 'Vokabelkarten',
@@ -149,9 +153,9 @@ function applyLook() {
                   : 'nacht'
       : prefs.phase;
   $('appearance').value = prefs.appearance;
-  $('appearance').disabled = prefs.skin === 'tag';
+  $('appearance').disabled = false;
   $('phase').value = prefs.phase;
-  $('phase-field').hidden = prefs.skin !== 'tag';
+  $('phase-field').hidden = true;
   $('theme-grid').innerHTML = themeList
     .map(
       ([key, name, bg, accent]) =>
@@ -925,9 +929,6 @@ applyLook();
 if (params.get('hoeren') && !/^wf-/.test(params.get('hoeren'))) openListening(params.get('hoeren'));
 else if (params.get('reihe')) openSeries(params.get('reihe'));
 else nav(params.has('kapitel') ? 'lernen' : 'start');
-setInterval(() => {
-  if (prefs.skin === 'tag' && prefs.phase === 'auto') applyLook();
-}, 60000);
 // Offline-Betrieb: nur über https (GitHub Pages), nicht lokal und nicht in den Tests.
 if ('serviceWorker' in navigator && location.protocol === 'https:')
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

@@ -198,18 +198,15 @@ async function step(name, fn) {
     assert.deepEqual(r, ['hint', 'hint', 'correct']);
   });
 
-  await step('Alle 7 Farbwelten, Hell/Dunkel und Tageslicht ohne Fehler', async () => {
+  await step('Alle 4 Farbwelten, Hell/Dunkel, entfernte Farbwelten → daje', async () => {
     await dp.goto(base, { waitUntil: 'networkidle' });
     await dp.click('#look-open');
     const skins = await dp.$$eval('.set-skins button', b => b.map(x => x.dataset.skin));
-    assert.deepEqual(skins, ['daje', 'pop', 'glas', 'heft', 'graphit', 'wald', 'tag']);
-    assert.ok(skins.includes('tag'));
-    // Tageslicht bestimmt Hell/Dunkel selbst und wird deshalb getrennt geprüft.
-    const fixed = skins.filter(s => s !== 'tag');
+    assert.deepEqual(skins, ['daje', 'pop', 'glas', 'heft']);
     for (const mode of ['light', 'dark']) {
       await dp.click('.set-skins button[data-skin="daje"]');
       await dp.click('[data-set-appearance="' + mode + '"]');
-      for (const skin of fixed) {
+      for (const skin of skins) {
         await dp.click('.set-skins button[data-skin="' + skin + '"]');
         assert.equal(await dp.getAttribute('html', 'data-skin'), skin);
         assert.equal(await dp.getAttribute('html', 'data-theme'), mode);
@@ -220,9 +217,19 @@ async function step(name, fn) {
         }
       }
     }
-    await dp.click('.set-skins button[data-skin="tag"]');
-    assert.equal(await dp.getAttribute('html', 'data-skin'), 'tag');
     await dp.evaluate(() => document.getElementById('look-dialog').close());
+    // Graphit, Wald, Tageslicht (12/2026 entfernt): gespeicherte Wahl wird daje, Schlüssel bleibt, Rest bleibt
+    for (const old of ['graphit', 'wald', 'tag']) {
+      await dp.evaluate(o => localStorage.setItem('ecco-look-v1', JSON.stringify({ skin: o, appearance: 'dark', phase: 'abend', font: 'lora' })), old);
+      await dp.reload({ waitUntil: 'networkidle' });
+      assert.equal(await dp.getAttribute('html', 'data-skin'), 'daje');
+      const st = await dp.evaluate(() => JSON.parse(localStorage.getItem('ecco-look-v1')));
+      assert.equal(st.skin, 'daje');
+      assert.equal(st.appearance, 'dark');
+      assert.equal(st.font, 'lora');
+    }
+    await dp.evaluate(() => localStorage.setItem('ecco-look-v1', JSON.stringify({ skin: 'daje', appearance: 'light', phase: 'auto' })));
+    await dp.reload({ waitUntil: 'networkidle' });
   });
 
   await step('Profil: Backup exportieren und separat importieren', async () => {

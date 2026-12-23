@@ -128,6 +128,8 @@ async function syncPull({ interactive = false } = {}) {
 }
 function syncChoose(row) {
   const d = accDialog();
+  // Nach der Anmeldung steht der Dialog noch im Anmelde-Aussehen (is-auth: ohne Innenabstand) – hier ein normales Fenster.
+  d.classList.remove('is-auth');
   d.innerHTML = `<div class="dialog-head"><h2 id="acc-title">Welchen Lernstand behalten?</h2></div>
     <p>In deinem Konto liegt ein Lernstand von ${new Date(row.updated_at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}. Auf diesem Gerät gibt es auch einen.</p>
     <div class="acc-choice"><button class="button primary" data-acc="take-cloud">Lernstand aus dem Konto laden</button><small>ersetzt den Stand auf diesem Gerät</small></div>

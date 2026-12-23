@@ -8,10 +8,7 @@
     daje: 'Verlauf und Neon',
     pop: 'bunt und verspielt',
     glas: 'Liquid Glass, durchscheinend',
-    heft: 'liniert, mit Textmarker',
-    graphit: 'klar, schwarz-weiß',
-    wald: 'ruhiges Grün',
-    tag: 'Farben nach Tageszeit'
+    heft: 'liniert, mit Textmarker'
   };
   const UI_LANGS = [['de', 'Deutsch'], ['it', 'Italiano'], ['en', 'English'], ['fr', 'Français']];
   const pill = (attr, v, label, on, extra = '') => `<button type="button" class="pill" ${attr}="${v}" aria-pressed="${on}">${extra}${label}</button>`;
@@ -50,7 +47,7 @@
       <h3 class="set-h">Darstellung</h3>
       <section class="set-card">
         <div class="set-skins">${themeList.map(([k, n, bg, ac]) => `<button type="button" class="skin-pill" data-skin="${k}" aria-pressed="${skin === k}"><i style="--sb:${bg};--sa:${ac}"></i><span><b>${esc(n)}</b><small>${SKIN_NOTE[k] || ''}</small></span></button>`).join('')}</div>
-        ${skin === 'tag' ? row('Tageszeit', pills('data-set-phase', [['auto', 'automatisch'], ['morgen', 'Morgen'], ['mittag', 'Mittag'], ['abend', 'Abend'], ['nacht', 'Nacht']], prefs.phase)) : row('Helligkeit', pills('data-set-appearance', [['system', 'automatisch'], ['light', 'hell'], ['dark', 'dunkel']], prefs.appearance))}
+        ${row('Helligkeit', pills('data-set-appearance', [['system', 'automatisch'], ['light', 'hell'], ['dark', 'dunkel']], prefs.appearance))}
         ${row('Textgröße', pills('data-set-textsize', [['normal', 'normal'], ['gross', 'groß'], ['sehrgross', 'sehr groß']], document.documentElement.dataset.textsize || 'normal'))}
         ${row('Schrift', pills('data-font', fontList.map(([k, n]) => [k, n.split(' · ')[0]]), document.documentElement.dataset.font || 'standard'))}
       </section>
@@ -71,6 +68,8 @@
       box = document.createElement('div');
       box.className = 'set-top';
       d.querySelector('.dialog-head').after(box);
+      // Haarlinie unter dem Titel erst, wenn Inhalt darunter durchscrollt (wie in iOS)
+      box.addEventListener('scroll', () => d.classList.toggle('is-scrolled', box.scrollTop > 4), { passive: true });
       d.querySelector('.dialog-head h2').textContent = 'Einstellungen';
       const close = d.querySelector('.dialog-head [data-close]');
       if (close) (close.className = 'set-x'), (close.innerHTML = '×'), close.setAttribute('aria-label', 'Schließen');
@@ -79,6 +78,7 @@
     box.innerHTML = settingsHTML();
     box.scrollTop = y;
     d.classList.add('settings-dialog');
+    d.classList.toggle('is-scrolled', box.scrollTop > 4);
     if (!d.open) d.showModal();
   }
   window.openSettings = open;
