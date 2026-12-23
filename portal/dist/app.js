@@ -255,13 +255,15 @@ function nav(next) {
 /* Seitenwechsel: kurzes Einblenden des Inhalts (nur beim Wechsel, nicht bei jedem Neuzeichnen).
    Build 9 (UI9-14): mit Richtung wie in iOS – tiefer hinein (Bereich → Unterseite → Übung) kommt von rechts,
    zurück von links, Wechsel zwischen Tabs nur Überblenden. Ohne Bewegung bei „Bewegung reduzieren“ (CSS). */
-const PAGE_DEPTH = { verben: 1, zahlen: 1, wuerfeln: 1, lernen: 1, wortschatz: 1, cils: 1, sitzung: 1, klasse: 1, hoeruebung: 2 };
-function pageIn() {
+// 'vokabeln:buch' = Lernjahr/Liste im Wortschatz geöffnet (wortschatz.js, Build 10 R10-16)
+const PAGE_DEPTH = { verben: 1, zahlen: 1, wuerfeln: 1, lernen: 1, wortschatz: 1, cils: 1, sitzung: 1, klasse: 1, hoeruebung: 2, 'vokabeln:buch': 1 };
+function pageIn(key) {
   const m = $('main');
   if (!m) return;
-  const d = PAGE_DEPTH[view] || 0;
+  const cur = key || view;
+  const d = PAGE_DEPTH[cur] || 0;
   const p = pageIn.prev === undefined ? d : PAGE_DEPTH[pageIn.prev] || 0;
-  pageIn.prev = view;
+  pageIn.prev = cur;
   // Feste Leisten im Inhalt (Korrigieren, Klassensitzung) würden beim Schieben mitwandern: dort nur Überblenden.
   const fixed = [...m.querySelectorAll('[class*="bar"], [id$="pill"]')].some(el => getComputedStyle(el).position === 'fixed');
   m.dataset.pgDir = fixed || d === p ? '' : d > p ? 'vor' : 'zurueck';
@@ -501,9 +503,9 @@ function start(custom, mode, meta) {
   };
   // Neue Wörter dieser Runde (Ergebnis: „n neue Wörter kennengelernt“)
   session.fresh = session.words.filter(w => !records[w.id]).map(w => w.id);
-  // Gemischt (gemischt.js): Reihenfolge und Übungsart je Wort festlegen
-  if (session.mode === 'mix') Object.assign(session, mixPlan(session.words, words));
-  session.rep = session.words.map(() => 0);
+  // Gemischt (gemischt.js): Reihenfolge und Übungsart je Wort festlegen; „Ganze Lektion abfragen“ schreibt jedes Wort (R10-04)
+  if (session.mode === 'mix') Object.assign(session, mixPlan(session.words, words, { ganz: !!session.meta?.src?.ganz }));
+  if (!(Array.isArray(session.rep) && session.rep.length === session.words.length)) session.rep = session.words.map(() => 0);
   weiterRunde(session, words);
   renderSession();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -572,7 +574,7 @@ function renderSession() {
     ? choice.content
     : photo
     ? `<div class="flashcard photo-card"><img src="${PHOTOS[w.photo].file}" alt="${PHOTOS[w.photo].alt}"><div class="photo-content"><div class="eyebrow">Auf Italienisch?</div>${s.checked ? `<div class="word-display" lang="${config.language}">${esc(answer)}</div>${speakHTML(w)}` : ''}${form}${feedback}</div></div>`
-    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? 'Lösung' : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}${cards && s.flipped ? `<p class="card-question" ${reverse ? `lang="${config.language}"` : ''}>${esc(prompt)}</p>` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${(s.flipped ? !reverse : reverse) || def ? `lang="${config.language}"` : ''}>${wordHTML(cards && s.flipped ? answer : prompt)}</div>${cards && s.flipped ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
+    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? (kind === 'kennen' ? 'Bedeutung' : 'Lösung') : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}${cards && s.flipped ? `<p class="card-question" ${reverse ? `lang="${config.language}"` : ''}>${esc(prompt)}</p>` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${(s.flipped ? !reverse : reverse) || def ? `lang="${config.language}"` : ''}>${wordHTML(cards && s.flipped ? answer : prompt)}</div>${cards && s.flipped ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
   const actions = choice
     ? choice.actions
     : cards
@@ -643,7 +645,8 @@ const againHTML = s => (s.againNow ? '<p class="fb-again">Kommt gleich noch einm
    Höchstens einmal je Wort; die Wiederholung ändert die Stufe nicht und zählt nicht ins Ergebnis „auf Anhieb“. */
 function requeueWord(s, w, kind, from) {
   if (!s || s.mode === 'match' || !Array.isArray(s.rep)) return false;
-  if (s.rep[s.index] || s.words.some((x, i) => s.rep[i] && x.id === w.id)) return false;
+  // rep 2 = Vorschau eines neuen Worts in „Ganze Lektion abfragen“: zählt nicht als Wiederholung
+  if (s.rep[s.index] || s.words.some((x, i) => s.rep[i] === 1 && x.id === w.id)) return false;
   let p = Math.min(Math.max(from ?? s.index + 1, s.index + 1) + 3, s.words.length);
   // nicht mitten in einen Zuordnen-Block (Gemischt)
   if (s.kinds) while (p < s.words.length && p > 0 && s.kinds[p] === 'match' && s.kinds[p - 1] === 'match' && s.blk[p] === s.blk[p - 1]) p++;
@@ -655,10 +658,15 @@ function requeueWord(s, w, kind, from) {
   }
   return true;
 }
-/* Zweiter Versuch (Wiederholung in der Runde): nur Aktivität, keine neue Stufe. */
+/* Zweiter Versuch (Wiederholung in der Runde): nur Aktivität, keine neue Stufe.
+   „beim zweiten Versuch richtig“ zählt nur Wörter, die vorher nicht gewusst waren – nicht die Wiederholung eines
+   neuen Worts nach „Neu für mich“ (Build 10, R10-05: sonst „4 nicht gewusst, 6 davon beim zweiten Versuch“). */
 function secondTry(s, w, good, method) {
   addActivity(w, good, method);
-  if (good) s.second = (s.second || 0) + 1;
+  if (good && (s.missed || []).some(x => x.id === w.id) && !(s.secondIds || []).includes(w.id)) {
+    (s.secondIds = s.secondIds || []).push(w.id);
+    s.second = (s.second || 0) + 1;
+  }
 }
 const isRepeat = s => !!(s.rep && s.rep[s.index]);
 /* Kopfzeile einer Runde: Schließen, Fortschrittsbalken (done bearbeitet), Zähler „n / gesamt“. */
@@ -686,7 +694,7 @@ function saveRound() {
     const ids = l => (l || []).map(w => w.id);
     sessionStorage.setItem(
       ROUND_KEY,
-      JSON.stringify({ t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction, rp: s.rep, sc: s.second || 0, nw: s.fresh || [], wi: s.wrongInput || '', an: !!s.againNow, ...(s.mode === 'mix' ? mixSaveFields(s) : {}) })
+      JSON.stringify({ t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction, rp: s.rep, sc: s.second || 0, si: s.secondIds || [], hi: s.hinted || [], nw: s.fresh || [], wi: s.wrongInput || '', an: !!s.againNow, ...(s.mode === 'mix' ? mixSaveFields(s) : {}) })
     );
   } catch {}
 }
@@ -707,7 +715,7 @@ function restoreRound() {
   if (words.some(w => !w) || !(r.i < words.length)) return forgetRound(), false;
   const pool = r.p ? get(r.p).filter(Boolean) : words;
   if (r.dir === 'de-it' || r.dir === 'it-de') config.direction = r.dir;
-  session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean), from: r.fr || null, meta: r.me || null, rep: Array.isArray(r.rp) && r.rp.length === words.length ? r.rp : words.map(() => 0), second: r.sc || 0, fresh: Array.isArray(r.nw) ? r.nw : [], wrongInput: r.wi || '', againNow: !!r.an };
+  session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean), from: r.fr || null, meta: r.me || null, rep: Array.isArray(r.rp) && r.rp.length === words.length ? r.rp : words.map(() => 0), second: r.sc || 0, secondIds: Array.isArray(r.si) ? r.si : [], hinted: Array.isArray(r.hi) ? r.hi : [], fresh: Array.isArray(r.nw) ? r.nw : [], wrongInput: r.wi || '', againNow: !!r.an };
   if (r.m === 'mix' && !mixRestore(session, r, byId)) return (session = null), forgetRound(), false;
   renderSession();
   return true;
@@ -843,6 +851,7 @@ function checkAnswer() {
     if (s.correct && s.usedHint) {
       rateAssistedWord(w);
       s.assisted++;
+      (s.hinted = s.hinted || []).push(w.id); // „Ganze Lektion abfragen“: mit Tipp zählt nicht als „einmal richtig“
     } else rateWord(w, s.correct, 'checked');
     if (s.correct) s.good++;
     else {
@@ -936,7 +945,9 @@ function finish() {
   const acts = [];
   if (ganzRun) {
     if (typeof ganzOffen === 'function' && ganzOffen(s)) acts.push(['data-ws="ganz-weiter"', 'Weiter in der Lektion']);
-  } else if (s.missed.length) acts.push(['data-action="retry"', `Fehler wiederholen (${needN})`]);
+  } else if (s.missed.length)
+    // Nach dem ersten Kennenlernen ist „Fehler“ das falsche Wort (Build 10, R10-15)
+    acts.push(['data-action="retry"', newN && !written ? (needN === 1 ? 'Dieses Wort nochmal' : `Diese ${needN} nochmal`) : `Fehler wiederholen (${needN})`]);
   if (!ganzRun && s.mode === 'match') acts.push(['data-extra="match-write"', 'Diese Wörter schreiben']);
   else if (!ganzRun && s.pool?.length) acts.push(['data-action="again"', 'Noch eine Runde']);
   acts.push(['data-action="leave"', 'Fertig']);
@@ -1086,13 +1097,13 @@ document.addEventListener('click', e => {
   // „Mein Fortschritt“: fällige (älteste zuerst) bzw. schwierige Wörter – gemischt wie „Für heute üben“ (LP-4, LP-14)
   if (a === 'due') {
     const due = dueByDate(lernWoerter().filter(w => records[w.id]?.due <= nowDate()));
-    start(due.slice(0, config.count), 'mix', { label: 'Wörter wiederholen', sub: 'Die ältesten zuerst' });
+    start(due.slice(0, Math.min(20, config.count)), 'mix', { label: 'Wörter wiederholen', sub: 'Die von früher zuerst' });
     if (session) session.pool = due;
     return;
   }
   if (a === 'difficult') {
     const hard = dueByDate(lernWoerter().filter(w => records[w.id]?.difficult));
-    start(hard.slice(0, config.count), 'mix', { label: 'Schwierige Wörter', sub: 'Zuletzt nicht gewusst' });
+    start(hard.slice(0, config.count), 'mix', { label: 'Wörter zum Festigen', sub: 'Zuletzt nicht gewusst' });
     if (session) session.pool = hard;
     return;
   }

@@ -150,7 +150,7 @@ let wsBook = { get: () => null, set() {} };
     const tools = multi
       ? `<div class="ws-tools"><label>Bis Abschnitt … alles <select data-ws="upto"><option value="">–</option>${c.secs.map(s => `<option value="${esc(s.key)}">${esc((s.unit ? s.unit + ' · ' : '') + s.title)}</option>`).join('')}</select></label><button class="quiet" data-ws="all">Alle</button><button class="quiet" data-ws="none">Keine</button><button class="quiet" data-ws="multi-off">Fertig mit Auswählen</button></div>`
       : `<div class="ws-tools"><button class="quiet ws-multi-on" data-ws="multi-on">Mehrere Abschnitte wählen …</button></div>`;
-    const lessonView = `${jump}${tools}${units.map(u => `<section class="ws-unit" data-unit="${esc(u.name || '')}">${u.name ? `<div class="ws-unit-head"><h3>${esc(u.name)}</h3>${u.items.length > 1 ? `<button class="quiet ws-unit-go" data-ws="unit" data-unit="${esc(u.name)}">${/^\d/.test(u.name) ? 'Ganze Lektion üben' : 'Alle üben'}</button>` : ''}</div>` : ''}${u.items.map(row).join('')}</section>`).join('')}`;
+    const lessonView = `${jump}${tools}${units.map(u => `<section class="ws-unit" data-unit="${esc(u.name || '')}">${u.name ? `<div class="ws-unit-head"><h3>${esc(u.name)}</h3>${u.items.length > 1 ? `<button class="quiet ws-unit-go" data-ws="unit" data-unit="${esc(u.name)}">${/^\d/.test(u.name) ? 'Lektion üben' : 'Alle üben'}</button>` : ''}</div>` : ''}${u.items.map(row).join('')}</section>`).join('')}`;
     const inRange = chosen(c);
     const pageView = `<div class="ws-tools"><label>von Seite <input type="number" inputmode="numeric" data-ws="from" min="${pMin}" max="${pMax}" value="${esc(String(ws.from))}"></label><label>bis einschließlich Seite <input type="number" inputmode="numeric" data-ws="to" min="${pMin}" max="${pMax}" value="${esc(String(ws.to))}"></label><button class="quiet" data-ws="allpages">Ganzes Buch</button></div><p class="muted small">Abschnitte, die den Seitenbereich berühren, sind enthalten.</p>${inRange.map(s => `<div class="ws-row"><span class="ws-pick"><span><b>${esc(s.title)}</b><small>${[s.unit, pagesText(s.pages), plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span></span></div>`).join('') || '<p class="muted">In diesem Bereich liegt noch kein Abschnitt.</p>'}`;
     // Frühere Lernjahre zählen nur mit, wenn in diesem Buch etwas gewählt ist (sonst stünde „1026 Wörter ausgewählt“ ohne Auswahl).
@@ -163,6 +163,8 @@ let wsBook = { get: () => null, set() {} };
     const rightsNotes = [...new Set(c.secs.flatMap(z => (z.id ? (vocabAll.find(x => x.id === z.id) || {}).sources || [] : []).filter(q => q.rights === 'needs_review').map(q => q.citation)))];
     const rightsBox = rightsNotes.length ? `<p class="ws-rights-note"><span class="flag">Rechte offen</span> ${rightsNotes.map(t => `<span>${esc(t)}</span>`).join(' ')}</p>` : '';
     const optBox = c.secs.some(z => z.id && (contentList('vocabulary').find(x => x.id === z.id) || { entries: [] }).entries.some(w => (w.tags || []).includes('fakultativ'))) ? `<label class="ws-cum"><input type="checkbox" data-ws="opt" ${ws.opt ? 'checked' : ''}> Extra-Wörter mitüben</label>` : '';
+    // Build 10 (R10-17): ohne Auswahl keine Leiste (sie schaute sonst leer unter der Tab-Leiste hervor)
+    const actionBar = words ? `<div class="ws-action on"><span><b>${plural(words, 'Wort', 'Wörter')}</b> · ${plural(sel.length + prior.reduce((n, z) => n + z.secs.length, 0), 'Abschnitt', 'Abschnitte')} ausgewählt</span><span class="ws-btns"><button class="button primary" data-ws="train">Auswahl üben</button>${isTeacher() ? `<button class="button secondary" data-ws="print">Drucken / Word</button>` : ''}</span></div>` : '';
     $('main').innerHTML = `<div class="page ws-page">
       <button class="quiet back-link" data-ws="home">Wortschatz</button>
       <header class="page-head"><div class="eyebrow">${esc(c.label ? 'Italienisch' : c.kind)}${c.sub ? ' · ' + esc(c.sub) : ''}</div><h1${c.label ? ' lang="it"' : ''}>${esc(c.title)}</h1><p>${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')} · ${c.seen} geübt</p></header>
@@ -171,7 +173,7 @@ let wsBook = { get: () => null, set() {} };
       ${multi ? cumBox : ''}
       ${multi ? optBox : ''}
       ${ws.mode === 'page' ? pageView : lessonView}
-      <div class="ws-action ${words ? 'on' : ''}"><span><b>${plural(words, 'Wort', 'Wörter')}</b> · ${plural(sel.length + prior.reduce((n, z) => n + z.secs.length, 0), 'Abschnitt', 'Abschnitte')} ausgewählt</span><span class="ws-btns"><button class="button primary" data-ws="train" ${words ? '' : 'disabled'}>Auswahl üben</button>${isTeacher() ? `<button class="button secondary" data-ws="print" ${words ? '' : 'disabled'}>Drucken / Word</button>` : ''}</span></div>
+      ${actionBar}
     </div>`;
   }
 
@@ -200,37 +202,82 @@ let wsBook = { get: () => null, set() {} };
     d._meta = meta || { label, sub: '' };
     const lesson = /^Lektion /.test(d._meta.label || '');
     const fast = schnellWords(secs).length;
+    const runden = Math.max(1, Math.ceil(n / (config.count || 10)));
+    // offene „Ganze Lektion abfragen“ derselben Auswahl (auch nach Neustart der App, R10-12)
+    const g = ganzGleich(secs);
     const mode = ([m, t, s]) => `<button class="mode" data-ws="go" data-training-mode="${m}"><b>${t}</b><small>${s}</small></button>`;
-    d.innerHTML = `<div class="dialog-head"><h2>${esc(label).replace(/ · /g, '&nbsp;· ')}</h2><button class="button secondary" data-close="ws-train-dialog">Schließen</button></div><p>${plural(n, 'Wort', 'Wörter')} · ${plural(secs.length, 'Abschnitt', 'Abschnitte')} · eine Runde hat bis zu ${config.count} Wörter</p>
+    // Build 10 (R10-14/R10-15): keine weitere Übungsart (Stopp); kurze Zeile; „Richtung“ gilt fürs Schreiben, auch in „Ganze Lektion abfragen“
+    d.innerHTML = `<div class="dialog-head"><h2>${esc(label).replace(/ · /g, '&nbsp;· ')}</h2><button class="button secondary" data-close="ws-train-dialog">Schließen</button></div><p>${plural(n, 'Wort', 'Wörter')} · ${runden === 1 ? 'eine Runde' : 'etwa ' + runden + ' Runden'}</p>
       <button class="mode mode-main" data-ws="go" data-training-mode="mix"><span class="mode-tag">Empfohlen</span><b>Gemischt</b><small>Erkennen, erinnern, schreiben im Wechsel – passend zu deinem Lernstand</small></button>
-      <div class="mode-list mode-extra"><button class="mode" data-ws="ganz" data-training-mode="ganz"><b>${lesson ? 'Ganze Lektion abfragen' : 'Ganze Auswahl abfragen'}</b><small>Vor einem Test: jedes Wort einmal, Fehler kommen wieder, bis alles sitzt</small></button>${fast >= SCHNELL_MIN ? `<button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen (1 Minute)</b><small>${plural(fast, 'sicheres Wort', 'sichere Wörter')}, zwei Bedeutungen zur Wahl · ändert keine Stufe</small></button>` : ''}</div>
-      <label class="field">Richtung<select id="ws-direction"><option value="de-it">Deutsch → Italienisch</option><option value="it-de">Italienisch → Deutsch</option></select></label>
+      <div class="mode-list mode-extra"><button class="mode" data-ws="ganz" data-training-mode="ganz"><b>${lesson ? 'Ganze Lektion abfragen' : 'Alles abfragen'}</b><small>${g ? `${g.right.length} / ${g.total} schon richtig – weiter, wo du aufgehört hast` : 'Vor einem Test: jedes Wort selbst schreiben, Fehler kommen wieder, bis alles sitzt'}</small></button>${fast >= SCHNELL_MIN ? `<button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · ${plural(fast, 'bekanntes Wort', 'bekannte Wörter')}, zwei Bedeutungen zur Wahl · nur zum Spaß</small></button>` : ''}</div>
+      <label class="field">Richtung beim Schreiben<select id="ws-direction"><option value="de-it">Deutsch → Italienisch</option><option value="it-de">Italienisch → Deutsch</option></select></label>
       <h3 class="mode-sub">Einzelne Übungsarten</h3>
       <div class="mode-list">${[['cards', 'Karten', 'Erinnern und selbst einschätzen'], ['write', 'Schreiben', 'Antworten selbst eingeben'], ['match', 'Zuordnen', 'Wörter wiedererkennen'], ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden']].map(mode).join('')}</div>`;
     d.showModal();
   }
 
   /* ---------- Ganze Lektion abfragen (S9-12): alle Wörter in Runden zu config.count, ohne Wiederholung, falsche kommen ans Ende,
-     bis jedes Wort einmal richtig war. Nur Rundenlogik und Zähler; geübt wird „Gemischt“ (Stufen wie sonst). ---------- */
-  const GANZ_KEY = 'daje-ganz-v1';
+     bis jedes Wort einmal richtig war. Geübt wird „Gemischt“ mit Schreiben (gemischt.js mixPlan ganz, R10-04): ein Wort ist
+     „einmal richtig“ erst nach einem selbst geschriebenen richtigen Abruf ohne Tipp; neue Wörter vorher einmal als „Neues Wort“.
+     Stand je Lernprofil auch in localStorage (daje-ganz-lokal-v1, R10-12): übersteht das Schließen der App, verfällt nach 2 Tagen.
+     Der alte Schlüssel daje-ganz-v1 (sessionStorage) bleibt und wird weiter geschrieben. ---------- */
+  const GANZ_KEY = 'daje-ganz-v1', GANZ_LOKAL = 'daje-ganz-lokal-v1', GANZ_TAGE = 2;
+  const tageSeit = d => Math.round((Date.parse(nowDate()) - Date.parse(d || '1970-01-01')) / 864e5);
+  function ganzLesen() {
+    let x = null;
+    try { x = JSON.parse(localStorage.getItem(GANZ_LOKAL) || '{}')[activeProfile().id] || null; } catch {}
+    if (!x) try { x = JSON.parse(sessionStorage.getItem(GANZ_KEY) || 'null'); } catch {}
+    if (!x || !Array.isArray(x.queue) || !Array.isArray(x.right)) return null;
+    if (!x.day) x.day = nowDate();
+    return tageSeit(x.day) > GANZ_TAGE ? null : x;
+  }
   let ganz = null;
-  try { ganz = JSON.parse(sessionStorage.getItem(GANZ_KEY) || 'null'); } catch {}
-  const ganzSave = () => { try { sessionStorage.setItem(GANZ_KEY, JSON.stringify(ganz)); } catch {} };
+  try { ganz = ganzLesen(); } catch {}
+  const ganzSave = () => {
+    try { sessionStorage.setItem(GANZ_KEY, JSON.stringify(ganz)); } catch {}
+    try {
+      const all = JSON.parse(localStorage.getItem(GANZ_LOKAL) || '{}');
+      if (ganz) all[activeProfile().id] = ganz; else delete all[activeProfile().id];
+      localStorage.setItem(GANZ_LOKAL, JSON.stringify(all));
+    } catch {}
+  };
+  const ganzAktuell = () => {
+    if (ganz && (!ganz.pid || ganz.pid === activeProfile().id) && tageSeit(ganz.day) <= GANZ_TAGE) return ganz;
+    ganz = ganzLesen();
+    return ganz;
+  };
+  const ganzOffenStand = g => !!(g && (g.queue.length || (g.cur || []).length));
+  // gleiche Auswahl, noch offen → dort weitermachen statt neu anfangen
+  function ganzGleich(secs) {
+    const g = ganzAktuell();
+    const keys = secs.map(z => z.key).join('|');
+    return g && ganzOffenStand(g) && (g.secs || []).join('|') === keys && g.opt === ws.opt ? g : null;
+  }
   function ganzStart(secs, meta) {
+    if (ganzGleich(secs)) {
+      ganz.dir = config.direction;
+      return ganzNext();
+    }
     const words = [...new Map(secs.flatMap(secWords).map(w => [w.id, w])).values()];
     if (!words.length) return;
-    ganz = { secs: secs.map(z => z.key), opt: ws.opt, label: meta.label || '', sub: meta.sub || '', total: words.length, right: [], queue: shuffle(words.map(w => w.id)) };
+    ganz = { pid: activeProfile().id, day: nowDate(), dir: config.direction, secs: secs.map(z => z.key), opt: ws.opt, label: meta.label || '', sub: meta.sub || '', total: words.length, right: [], queue: shuffle(words.map(w => w.id)), cur: [] };
     ganzNext();
   }
   function ganzNext() {
-    if (!ganz || !ganz.queue.length) return;
+    if (!ganzAktuell()) return;
+    // Runde, die nicht zu Ende gespielt wurde (App geschlossen): ihre Wörter kommen zuerst wieder
+    if ((ganz.cur || []).length) ganz.queue = [...ganz.cur.filter(id => !ganz.queue.includes(id) && !ganz.right.includes(id)), ...ganz.queue];
+    if (!ganz.queue.length) return;
     const all = new Map(wsWordsFor(ganz.secs, ganz.opt).map(w => [w.id, w]));
     ganz.queue = ganz.queue.filter(id => all.has(id));
     const ids = ganz.queue.slice(0, config.count);
     ganz.queue = ganz.queue.slice(ids.length);
+    ganz.cur = ids;
+    ganz.day = nowDate();
     ganzSave();
     config.language = 'it';
     config.mode = 'mix';
+    if (ganz.dir === 'de-it' || ganz.dir === 'it-de') config.direction = ganz.dir;
     start(ids.map(id => all.get(id)), 'mix', { label: ganz.label, sub: 'Ganze Lektion abfragen', src: { secs: ganz.secs, opt: ganz.opt, ganz: 1 } });
     if (session) session.pool = [...all.values()];
     view = 'lernen';
@@ -238,11 +285,13 @@ let wsBook = { get: () => null, set() {} };
   }
   // Rundenende (app.js finish): Stand nachtragen und anzeigen. Gilt nur für Runden aus „Ganze Lektion abfragen“.
   window.ganzStandHTML = s => {
-    if (!s?.meta?.src?.ganz || !ganz) return '';
+    if (!s?.meta?.src?.ganz || !ganzAktuell()) return '';
     if (!s.ganzCounted) {
       s.ganzCounted = true;
-      const missed = new Set([...s.missed, ...(s.seenOnly || [])].map(w => w.id || w)),
-        right = new Set(ganz.right);
+      const missed = new Set([...s.missed, ...(s.seenOnly || []), ...(s.hinted || [])].map(w => w.id || w)),
+        right = new Set(ganz.right),
+        fresh = new Set(s.fresh || []);
+      let k = 0;
       s.words.forEach((w, i) => {
         if (s.rep && s.rep[i]) return;
         if (missed.has(w.id)) {
@@ -251,28 +300,47 @@ let wsBook = { get: () => null, set() {} };
           right.add(w.id);
           ganz.right.push(w.id);
           ganz.queue = ganz.queue.filter(id => id !== w.id);
+          // R10-09: neue Wörter nicht alle am selben Tag wieder fällig, sondern über 1–3 Tage verteilt
+          const r = records[w.id];
+          if (fresh.has(w.id) && r && r.due === afterDays(1)) r.due = afterDays(1 + (k++ % 3));
         }
       });
+      if (k) persistProfiles();
+      ganz.cur = [];
       ganzSave();
     }
     const r = ganz.right.length,
       t = ganz.total;
-    return `<div class="ganz-stand"><p><b>${r} / ${t}</b> Wörter einmal richtig</p><div class="progress-track" role="progressbar" aria-label="Ganze Lektion abfragen" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${r}"><div class="progress-fill" style="width:${t ? (100 * r) / t : 0}%"></div></div>${ganz.queue.length ? '' : `<p class="small muted">Alles einmal richtig. Morgen kurz wiederholen hilft beim Behalten am meisten.</p>`}</div>`;
+    return `<div class="ganz-stand"><p><b>${r} / ${t}</b> Wörter einmal richtig geschrieben</p><div class="progress-track" role="progressbar" aria-label="Ganze Lektion abfragen" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${r}"><div class="progress-fill" style="width:${t ? (100 * r) / t : 0}%"></div></div>${ganz.queue.length ? '' : `<p class="small muted">Alles einmal richtig. Morgen kurz wiederholen hilft beim Behalten am meisten.</p>`}</div>`;
   };
-  window.ganzOffen = s => !!(s?.meta?.src?.ganz && ganz && ganz.queue.length);
+  window.ganzOffen = s => !!(s?.meta?.src?.ganz && ganzAktuell() && ganz.queue.length);
+  /* Startseite (views.js): offene „Ganze Lektion abfragen“ von heute als Weitermachen-Karte (R10-03: nur am selben Tag) */
+  window.ganzHeute = () => {
+    const g = ganzAktuell();
+    return g && ganzOffenStand(g) && g.day === nowDate() ? { label: g.label, sub: g.sub, right: g.right.length, total: g.total } : null;
+  };
+  window.ganzWeiter = () => (ganzAktuell() && ganzOffenStand(ganz) ? (ganzNext(), true) : false);
 
   /* ---------- Schnell erkennen (FD-5, Flüssigkeit nach Nation 2007/2013): 1 Minute, nur sichere Wörter (Stufe ≥ 3),
      italienisches Wort und zwei Bedeutungen. Kein Einfluss auf Stufen oder Tagesziel; Vergleich nur mit dem eigenen letzten Mal. ---------- */
   const SCHNELL_MIN = 6, SCHNELL_MS = 60000, SCHNELL_KEY = 'daje-schnell-v1';
-  const schnellWords = secs => [...new Map(secs.flatMap(secWords).filter(w => (records[w.id]?.step || 0) >= 3).map(w => [w.id, w])).values()];
+  // Build 10 (R10-13): ab Stufe 2 (an zwei Tagen gewusst); reicht die Auswahl nicht, alle so gut bekannten Wörter
+  const schnellBekannt = w => (records[w.id]?.step || 0) >= 2 && !records[w.id]?.difficult;
+  const schnellAlle = () => (typeof lernWoerter === 'function' ? lernWoerter() : allTrainingWords()).filter(w => w.language === 'it' && schnellBekannt(w));
+  const schnellWords = secs => {
+    const own = [...new Map(secs.flatMap(secWords).filter(schnellBekannt).map(w => [w.id, w])).values()];
+    return own.length >= SCHNELL_MIN ? own : [...new Map([...own, ...schnellAlle()].map(w => [w.id, w])).values()];
+  };
+  window.schnellBereit = () => schnellAlle().length >= SCHNELL_MIN;
   let fastRun = null;
   function schnellLast() {
     try { return JSON.parse(localStorage.getItem(SCHNELL_KEY) || '{}')[activeProfile().id] || null; } catch { return null; }
   }
   function schnellStart(secs) {
-    const words = schnellWords(secs);
+    const words = secs ? schnellWords(secs) : schnellAlle();
     if (words.length < SCHNELL_MIN) return;
-    fastRun = { secs: secs.map(z => z.key), words, pool: [...new Map(secs.flatMap(secWords).map(w => [w.id, w])).values()], queue: [], n: 0, tries: 0, t0: 0, item: null, last: schnellLast() };
+    const pool = secs ? [...new Map(secs.flatMap(secWords).map(w => [w.id, w])).values()] : words;
+    fastRun = { secs: secs ? secs.map(z => z.key) : null, words, pool: pool.length >= 2 ? pool : words, queue: [], n: 0, tries: 0, t0: 0, item: null, last: schnellLast() };
     document.body.classList.add('in-session');
     schnellItem();
     view = 'lernen';
@@ -291,16 +359,27 @@ let wsBook = { get: () => null, set() {} };
       left = f.t0 ? Math.max(0, SCHNELL_MS - (Date.now() - f.t0)) : SCHNELL_MS;
     $('main').innerHTML = `<h1 class="sr-only">Schnell erkennen</h1><section class="session schnell"><div class="session-top"><button class="close-btn" data-ws="schnell-end" aria-label="Beenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="progress-track" aria-hidden="true"><div class="progress-fill schnell-time" style="width:${(100 * left) / SCHNELL_MS}%"></div></div><span class="session-count" aria-label="Richtig erkannt">${f.n}</span></div><p class="mix-kind"><b>Schnell erkennen</b><span>${f.t0 ? 'Tippe die Bedeutung an' : 'Die Minute läuft ab dem ersten Antippen'}</span></p><div class="flashcard"><div class="eyebrow">Italienisch</div><div class="word-display" lang="it">${wordHTML(f.item.w.target)}</div><div class="vb-opts schnell-opts">${f.item.opts.map((o, i) => `<button type="button" class="vb-opt" data-ws="schnell-pick" data-id="${esc(o.id)}" aria-keyshortcuts="${i + 1}">${esc(o.translations[0])}</button>`).join('')}</div></div></section>`;
   }
+  // Build 10 (R10-13): kurz zeigen, was richtig war – falsch 600 ms rot (richtige Bedeutung grün), richtig kurz grün
   function schnellPick(id) {
     const f = fastRun;
-    if (!f || f.done) return;
+    if (!f || f.done || f.wait) return;
     if (!f.t0) {
       f.t0 = Date.now();
       f.timer = setInterval(schnellTick, 250);
     }
     f.tries++;
-    if (id === f.item.w.id) f.n++;
-    schnellItem();
+    const ok = id === f.item.w.id;
+    if (ok) f.n++;
+    document.querySelectorAll('.schnell-opts [data-id]').forEach(b => {
+      if (b.dataset.id === f.item.w.id) b.classList.add('ok');
+      else if (b.dataset.id === id) b.classList.add('wrong');
+      b.setAttribute('aria-disabled', 'true');
+    });
+    f.wait = true;
+    setTimeout(() => {
+      f.wait = false;
+      if (fastRun === f && !f.done) schnellItem();
+    }, ok ? 180 : 600);
   }
   function schnellTick() {
     const f = fastRun;
@@ -324,7 +403,7 @@ let wsBook = { get: () => null, set() {} };
       localStorage.setItem(SCHNELL_KEY, JSON.stringify(all));
     } catch {}
     const last = f.last;
-    $('main').innerHTML = `<section class="round-result erg glass" style="border-radius:26px"><div class="eyebrow">Wortschatz · Schnell erkennen</div><div class="erg-new" aria-hidden="true">${f.n}</div><h1>${f.n === 1 ? '1 Wort in einer Minute erkannt' : f.n + ' Wörter in einer Minute erkannt'}</h1><p class="muted">${last ? `Letztes Mal: ${last.n}.` : 'Beim nächsten Mal siehst du hier dein letztes Ergebnis.'} Das ändert keine Wiederholungsstufe.</p><div class="session-actions"><button class="button primary" data-ws="schnell-again">Noch eine Minute</button><button class="button secondary" data-ws="schnell-end">Fertig</button></div></section>`;
+    $('main').innerHTML = `<section class="round-result erg glass" style="border-radius:26px"><div class="eyebrow">Wortschatz · Schnell erkennen</div><div class="erg-new" aria-hidden="true">${f.n}</div><h1>${f.n === 1 ? '1 Wort in einer Minute erkannt' : f.n + ' Wörter in einer Minute erkannt'}</h1><p class="muted">${last ? `Letztes Mal: ${last.n}.` : 'Beim nächsten Mal siehst du hier dein letztes Ergebnis.'} Nur zum Spaß, zählt nicht fürs Wiederholen.</p><div class="session-actions"><button class="button primary" data-ws="schnell-again">Noch eine Minute</button><button class="button secondary" data-ws="schnell-end">Fertig</button></div></section>`;
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   window.schnellZustand = () => fastRun; // für Tests
@@ -413,8 +492,9 @@ let wsBook = { get: () => null, set() {} };
     const b = e.target.closest('[data-ws]');
     if (!b || b.tagName === 'INPUT' || b.tagName === 'SELECT') return;
     const a = b.dataset.ws;
-    if (a === 'open') { ws.coll = b.dataset.coll; ws.mode = 'lesson'; ws.sel = new Set(); ws.multi = false; ws.from = ws.to = ''; return render(); }
-    if (a === 'home') { ws.coll = null; return render(); }
+    // Build 10 (R10-16): Buch öffnen gleitet wie eine Unterseite von rechts herein, zurück von links
+    if (a === 'open') { ws.coll = b.dataset.coll; ws.mode = 'lesson'; ws.sel = new Set(); ws.multi = false; ws.from = ws.to = ''; render(); return typeof pageIn === 'function' && pageIn('vokabeln:buch'); }
+    if (a === 'home') { ws.coll = null; render(); return typeof pageIn === 'function' && pageIn('vokabeln'); }
     if (a === 'mode') { ws.mode = b.dataset.wsmode; return render(); }
     if (a === 'all') { current().secs.forEach(s => ws.sel.add(s.key)); return render(); }
     if (a === 'none') { ws.sel = new Set(); return render(); }
@@ -426,7 +506,8 @@ let wsBook = { get: () => null, set() {} };
     }
     if (a === 'allpages') { ws.from = ws.to = ''; return render(); }
     if (a === 'schnell-pick') return schnellPick(b.dataset.id);
-    if (a === 'schnell-again') return fastRun && schnellStart(sections().flatMap(z => z.secs).filter(z => fastRun.secs.includes(z.key)));
+    if (a === 'schnell-again') return fastRun && schnellStart(fastRun.secs ? sections().flatMap(z => z.secs).filter(z => fastRun.secs.includes(z.key)) : null);
+    if (a === 'schnell-alle') return schnellStart(null);
     if (a === 'schnell-end') {
       schnellStop();
       fastRun = null;

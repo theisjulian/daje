@@ -13816,3 +13816,13 @@ svg.ico { stroke-width: 1.8; }
 .ws-rights-note .flag { margin-right: 6px; }
 .gr-norule { margin: 4px 0 18px; font-size: 14px; color: var(--label-2); max-width: 70ch; }
 .gr-norule b { color: var(--label); font-weight: 600; }
+
+/* ===== Build 10 · Wortschatz (7k-b10-wortschatz): Tagesring nach dem Ziel, Lektion auf „Mein Fortschritt“, Schnell erkennen ===== */
+.today-ring.is-done b { display: inline-flex; align-items: baseline; gap: 2px; }
+.today-ring .ring-ok { font-size: .55em; font-weight: 700; color: var(--green, #1f8a5b); }
+.chapter-progress .cp-lektion { display: grid; gap: 8px; margin: 4px 0 18px; padding: 14px 16px; border-radius: 18px; background: color-mix(in srgb, var(--blue, #4f46e5) 7%, transparent); }
+.chapter-progress .cp-lektion small { color: var(--label-2); font-size: .9rem; }
+.chapter-progress .cp-lektion .chapter-progress-label span { font-weight: 600; }
+.schnell-opts .vb-opt[aria-disabled='true'] { pointer-events: none; }
+.chapter-progress .cp-lektion .progress-track { margin: 0; width: 100%; max-width: none; }
+.chapter-progress .cp-lektion .chapter-progress-label { margin-bottom: 0; font-size: 15px; }

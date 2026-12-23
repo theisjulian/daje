@@ -193,18 +193,26 @@ function stepCard({ kicker, title, text, action, media, progress }) {
   </article>`;
 }
 
-/* Nächste Grammatikübungen: erstes Thema des gewählten Lernjahrs mit offenen Übungen, einfach zuerst. */
+/* Nächste Grammatikübungen: Themen des gewählten Lernjahrs mit offenen Übungen, einfach zuerst.
+   Build 10 (R10-18): Themen, in denen schon 3 Übungen gemacht sind, rücken nach hinten (das nächste Thema kommt dran);
+   die ersten offenen Themen wechseln sich täglich vorne ab, damit nicht drei Wochen dieselbe Karte oben steht. */
 function nextGrammar(limit = 3) {
   if (typeof grTopics !== 'function' || lernSprache() !== 'it') return [];
   const band = typeof GR_STATE !== 'undefined' ? GR_STATE.band || 1 : 1;
   const order = { leicht: 0, mittel: 1, schwer: 2 };
-  const out = [];
+  const L = portalProfile().listening || {};
+  const fresh = [],
+    later = [];
   for (const t of grTopics().filter(t => grYear(t.band) === band)) {
     const open = t.items.filter(x => !lessonStatus(x).done).sort((a, b) => order[a.grammar.difficulty] - order[b.grammar.difficulty]);
-    if (open.length) out.push(open[0]);
-    if (out.length >= limit) break;
+    if (!open.length) continue;
+    const tried = t.items.filter(x => L[x.id]?.lastResult?.total || lessonStatus(x).done).length;
+    (tried >= 3 ? later : fresh).push(open[0]);
   }
-  return out;
+  const front = fresh.slice(0, Math.min(3, fresh.length));
+  const day = Math.floor(Date.parse(nowDate()) / 864e5);
+  const turn = front.length ? day % front.length : 0;
+  return [...front.slice(turn), ...front.slice(0, turn), ...fresh.slice(front.length), ...later].slice(0, limit);
 }
 /* Wiederholung (LP-8, verteiltes Üben): ein Grammatikthema, das vor 7–28 Tagen zuletzt geübt wurde, bevorzugt mit
    dem schwächsten Ergebnis. Geöffnet wird eine noch nicht gelöste Übung des Themas, sonst die schwächste. */
@@ -239,7 +247,7 @@ function areaTiles(teacher) {
   const due = dueWordCount();
   return `<div class="areas">
     ${it ? areaTile('grammatik', 'Grammatik', `${topics} Themen mit Merkkasten`) : ''}
-    ${it ? areaTile('vokabeln', 'Wortschatz', teacher ? 'Wortlisten nach Lernjahr, zum Üben und Drucken' : due ? plural(due, 'Wort wartet', 'Wörter warten') + ' auf dich' : 'Karten, Schreiben, Zuordnen') : ''}
+    ${it ? areaTile('vokabeln', 'Wortschatz', teacher ? 'Wortlisten nach Lernjahr, zum Üben und Drucken' : due ? (typeof HEUTE_MAX !== 'undefined' && due > HEUTE_MAX ? 'Für heute: ' + Math.min(20, config.count || 10) + ' Wörter' : plural(due, 'Wort wartet', 'Wörter warten') + ' auf dich') : 'Karten, Schreiben, Zuordnen') : ''}
     ${areaTile('hoeren', 'Hörverstehen', listen ? plural(listen, 'Übung', 'Übungen') + ' mit Video und Audio' : 'In dieser Sprache noch im Aufbau')}
     ${it ? areaTile('verben', 'Verben', 'Alle Zeiten, nach Lernjahr') : ''}
     ${it ? areaTile('wuerfeln', 'Neu würfeln', 'Artikel, Plural, Endungen') : ''}
@@ -279,7 +287,12 @@ function weiterOffeneRunde() {
     return null;
   }
 }
-/* Die eine Karte: { kind, title, sub, media, pct, attr, button } oder null. */
+/* Die eine Karte: { kind, title, sub, media, pct, attr, button } oder null.
+   Build 10 (R10-03/R10-06/R10-07): „Weitermachen“ nur, wenn wirklich etwas offen ist – eine offene Runde, eine heute
+   angefangene „Ganze Lektion abfragen“, sonst nur Einträge von heute. Abgeschlossene „Für heute“-Runden erzeugen keine
+   Weitermachen-Karte; an späteren Tagen gilt wieder „Für heute“ (heuteKarte). Eine angefangene Grammatikübung ist
+   nur am selben und am nächsten Tag die Hauptkarte, danach steht sie unter „Als Nächstes in der Grammatik“. */
+const weiterHeute = at => Number.isFinite(at) && dateKey(new Date(at)) === nowDate();
 function weiterKarte(p, lang) {
   if (lang !== 'it') return weiterLektion(p, lang);
   const r = weiterOffeneRunde();
@@ -287,10 +300,13 @@ function weiterKarte(p, lang) {
     const me = r.me || {};
     return { kind: 'Wortschatz · ' + (WEITER_MODES[r.m] || 'Runde'), title: me.label || 'Wortschatz-Runde', sub: [me.sub, `Karte ${r.i + 1} von ${r.w.length}`].filter(Boolean).join(' · '), media: (me.sub || '').split(' · ')[0] || 'Wortschatz', pct: Math.round((100 * r.i) / r.w.length), attr: 'data-weiter="runde"', button: 'Runde fortsetzen' };
   }
-  const lesson = weiterLektion(p, lang);
+  const g = typeof ganzHeute === 'function' ? ganzHeute() : null;
+  if (g) return { kind: 'Wortschatz · Ganze Lektion abfragen', title: g.label || 'Ganze Lektion abfragen', sub: `${g.right} / ${g.total} Wörter einmal richtig geschrieben`, media: 'Wortschatz', pct: g.total ? Math.round((100 * g.right) / g.total) : 0, attr: 'data-weiter="ganz"', button: 'Weiter in der Lektion' };
+  const lesson = weiterLektion(p, lang, true);
   const w = weiterLetzte();
-  if (!w || (lesson && lesson.at >= w.at)) return lesson;
-  if (w.k === 'ws' && w.src) return { kind: 'Wortschatz · ' + (WEITER_MODES[w.mode] || 'Runde'), title: w.label || 'Wortschatz', sub: [w.sub, w.dir === 'it-de' ? 'Italienisch → Deutsch' : ''].filter(Boolean).join(' · '), media: (w.sub || '').split(' · ')[0] || 'Wortschatz', attr: 'data-weiter="ws"', button: 'Weitermachen' };
+  const wOk = w && weiterHeute(w.at) && !(w.k === 'ws' && (!w.src || w.src.rec || w.src.ganz));
+  if (!wOk || (lesson && lesson.at >= w.at)) return lesson;
+  if (w.k === 'ws') return { kind: 'Wortschatz · ' + (WEITER_MODES[w.mode] || 'Runde'), title: w.label || 'Wortschatz', sub: [w.sub, w.dir === 'it-de' ? 'Italienisch → Deutsch' : ''].filter(Boolean).join(' · '), media: (w.sub || '').split(' · ')[0] || 'Wortschatz', attr: 'data-weiter="ws"', button: 'Weitermachen' };
   if (w.k === 'verben' && typeof VB_MODES !== 'undefined') {
     const m = VB_MODES.find(z => z[0] === w.mode) || VB_MODES[0];
     return { kind: 'Verben', title: m[1], sub: `${w.band || 1}. Lernjahr · Klasse ${(w.band || 1) + 7} · ${m[2]}`, media: 'Verben', attr: 'data-weiter="verben"', button: 'Weitermachen' };
@@ -302,18 +318,22 @@ function weiterKarte(p, lang) {
   }
   return lesson;
 }
-/* Grammatik oder Hörübung: die zuletzt geöffnete, solange sie nicht fertig ist. */
-function weiterLektion(p, lang) {
+/* Grammatik oder Hörübung: die zuletzt geöffnete, solange sie nicht fertig ist. frisch: nur von heute oder gestern (R10-07). */
+function weiterLektion(p, lang, frisch) {
   for (const h of p.history) {
     const x = findTask(h.id);
     if (!x || x.language !== lang) continue;
     const st = lessonStatus(x);
     if (st.done) continue;
+    const at = Date.parse(h.at) || 0;
+    if (frisch && dateKey(new Date(at)) < afterDays(-1)) return null;
+    // Übungstitel gleich dem Thema: nur „Thema · Stufe“ (R10-07)
+    const same = x.kind === 'grammar' && String(x.title).trim() === String(x.grammar.topicTitle || '').trim();
     return {
-      at: Date.parse(h.at) || 0,
+      at,
       kind: x.kind === 'grammar' ? 'Grammatik' : 'Hörverstehen',
       title: x.title,
-      sub: x.kind === 'grammar' ? [x.grammar.topicTitle, GRAMMAR_LEVELS[x.grammar.difficulty]].filter(Boolean).join(' · ') : `${x.level} · ${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}`,
+      sub: x.kind === 'grammar' ? (same ? [GRAMMAR_LEVELS[x.grammar.difficulty]] : [x.grammar.topicTitle, GRAMMAR_LEVELS[x.grammar.difficulty]]).filter(Boolean).join(' · ') : `${x.level} · ${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}`,
       task: x,
       pct: st.percent || 0,
       attr: `data-lesson="${esc(x.id)}"`,
@@ -321,6 +341,11 @@ function weiterLektion(p, lang) {
     };
   }
   return null;
+}
+/* Angefangene Grammatikübung, die nicht mehr Hauptkarte ist (älter als gestern): als erste Karte unter „Als Nächstes“. */
+function weiterAngefangen(p, lang) {
+  const x = weiterLektion(p, lang);
+  return x && x.task && x.task.kind === 'grammar' && !weiterLektion(p, lang, true) ? x.task : null;
 }
 /* Eine ruhige Karte mit genau einer Hauptaktion: Symbol des Bereichs, was es ist, wo du stehst, „Weitermachen“. */
 const WEITER_ICONS = { Grammatik: 'grammatik', Hörverstehen: 'hoeren', Verben: 'verben', 'Zahlen, Uhrzeit, Datum': 'zahlen' };
@@ -354,12 +379,17 @@ document.addEventListener('click', e => {
     return render();
   }
   // Hauptkarte „Für heute üben“ / „Erste Runde starten“ (Build 9, S9-03): gemischte Runde der Empfehlung
-  if (k === 'heute' && typeof startRecommended === 'function') {
+  if ((k === 'heute' || k === 'heute-extra') && typeof startRecommended === 'function') {
     config.language = 'it';
-    startRecommended();
+    startRecommended(k === 'heute-extra');
     view = 'lernen';
     markPortalNav('vokabeln');
     return window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  // „Ganze Lektion abfragen“ von heute: nächste Runde mit dem gespeicherten Stand (R10-03/R10-12)
+  if (k === 'ganz') {
+    if (typeof ganzWeiter === 'function' && ganzWeiter()) return window.scrollTo({ top: 0, behavior: 'instant' });
+    return render();
   }
   const w = weiterLetzte();
   if (!w) return render();
@@ -377,6 +407,7 @@ document.addEventListener('click', e => {
   }
   if (k !== 'ws' || !w.src) return;
   if (w.src.rec) return startRecommended();
+  if (w.src.ganz && typeof ganzWeiter === 'function' && ganzWeiter()) return;
   let words = [];
   if (Array.isArray(w.src.secs) && typeof wsWordsFor === 'function') words = wsWordsFor(w.src.secs, w.src.opt);
   else if (Array.isArray(w.src.ids)) {
@@ -440,8 +471,11 @@ function learnerHome(list, p) {
   // Grammatik-Wiederholung (mit Grund), sonst die erste/nächste Wortschatz-Runde der empfohlenen Lektion.
   const main = !resume && lang === 'it' && !(fresh && !jgGewaehlt()) && typeof heuteKarte === 'function' ? heuteKarte(due, review) : null;
   const reviewUp = review && review !== recent && !(main && main.review);
-  const gram = (reviewUp ? [review] : [])
-    .concat(nextGrammar(3).filter(x => x !== recent && (!review || x.grammar.topic !== review.grammar.topic)))
+  // R10-07: eine ältere angefangene Grammatikübung steht als erste Karte hier statt als Hauptkarte
+  const begun = lang === 'it' && !recent ? weiterAngefangen(p, lang) : null;
+  const gram = (begun ? [begun] : [])
+    .concat(reviewUp && review !== begun ? [review] : [])
+    .concat(nextGrammar(3).filter(x => x !== recent && x !== begun && (!review || x.grammar.topic !== review.grammar.topic) && (!begun || x.grammar.topic !== begun.grammar.topic)))
     .slice(0, 2);
   const exToday = typeof uebDay === 'function' ? uebDay(nowDate()) : 0;
   // Klasse 8 (1. Lernjahr): nur Hörübungen auf A1 vorschlagen (S9-23); alle bleiben unter „Hörverstehen“ erreichbar
@@ -449,14 +483,16 @@ function learnerHome(list, p) {
   const more = nextLessons(inLang.filter(x => !(lang === 'it' && lj === 1 && x.kind !== 'grammar' && x.level && x.level !== 'A1')), 4)
     .filter(x => x !== recent)
     .slice(0, 3);
-  const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
+  const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === begun ? 'Angefangen' : x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
   const line = fresh
     ? 'Grammatik, Wortschatz, Verben und Hörverstehen. In deinem Tempo.'
-    : due
-      ? plural(due, 'Wort wartet', 'Wörter warten') + ' auf ein Wiedersehen.'
-      : doneToday >= goal
-        ? 'Tagesziel geschafft. Bravo!'
-        : '';
+    : doneToday >= goal
+      ? 'Tagesziel geschafft. Bravo!'
+      : due
+      ? due > HEUTE_MAX
+        ? 'Für heute: ' + Math.min(20, config.count || 10) + ' Wörter. Der Rest kommt in den nächsten Tagen.' // R10-09: nie den ganzen Berg
+        : plural(due, 'Wort wartet', 'Wörter warten') + ' auf ein Wiedersehen.'
+      : '';
   return `<section class="today${fresh ? ' is-fresh' : ''}">
       <div class="today-copy">
         <div class="eyebrow">Mein Lernbereich</div>
@@ -468,7 +504,7 @@ function learnerHome(list, p) {
         fresh
           ? ''
           : `<div class="today-side">
-        <button class="today-ring" data-nav="fortschritt" style="--p:${percent}" aria-label="Tagesziel: ${doneToday} von ${goal} Wörtern"><b>${doneToday}</b> <small>von ${goal} Wörtern</small></button>
+        <button class="today-ring${doneToday >= goal ? ' is-done' : ''}" data-nav="fortschritt" style="--p:${percent}" aria-label="Tagesziel: ${doneToday} von ${goal} Wörtern"><b>${doneToday >= goal ? '<span class="ring-ok" aria-hidden="true">✓</span>' : ''}${doneToday}</b> <small>${doneToday >= goal ? 'heute' : `von ${goal} Wörtern`}</small></button>
         ${exToday ? `<span class="today-ex">heute ${plural(exToday, 'Übung', 'Übungen')}</span>` : ''}
         ${typeof wocheHTML === 'function' ? wocheHTML() : ''}
       </div>`

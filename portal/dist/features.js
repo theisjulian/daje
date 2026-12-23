@@ -3,7 +3,7 @@ function recommendationHTML() {
   const due = lernWoerter().filter(w => records[w.id]?.due <= nowDate()).length,
     p = activeProfile(),
     done = p.history[nowDate()]?.ids.length || 0;
-  return `<section class="recommendation glass"><div class="recommend-symbol" aria-hidden="true">↻</div><div><div class="eyebrow">Heute</div><h2>${due ? `${due} Wörter warten auf ein Wiedersehen.` : 'Eine kleine Runde passt immer.'}</h2><p>${done} von ${p.goal || 10} Wörtern heute geübt</p></div><button class="button primary" data-extra="recommend">${due ? 'Wiederholen' : 'Für heute üben'}</button></section>`;
+  return `<section class="recommendation glass"><div class="recommend-symbol" aria-hidden="true">↻</div><div><div class="eyebrow">Heute</div><h2>${due ? (due > HEUTE_MAX ? `Für heute: ${Math.min(20, config.count || 10)} Wörter. Der Rest kommt in den nächsten Tagen.` : `${due} Wörter warten auf ein Wiedersehen.`) : 'Eine kleine Runde passt immer.'}</h2><p>${done} von ${p.goal || 10} Wörtern heute geübt</p></div><button class="button primary" data-extra="recommend">${due ? 'Wiederholen' : 'Für heute üben'}</button></section>`;
 }
 /* Alte Grundliste (data.js WORDS, Primo anno Ciao! und Unità 1) und Lernjahrliste führen 113 Wörter doppelt (andere IDs).
    Zuordnung über die gleiche Schreibweise; der alte Lernstand wird übernommen, wenn er neuer ist – nie gelöscht (Build 8, LP-1). */
@@ -103,31 +103,52 @@ function recommendedLesson() {
   const pick = (cur >= 0 && open(lessons[cur]) && lessons[cur]) || lessons.slice(cur + 1).find(open) || lessons.find(open) || lessons[Math.max(0, cur)];
   return { vol, ...pick };
 }
-/* Empfehlung für heute (Startseite, Wortschatz, Weitermachen): immer „Gemischt“ (gemischt.js), Übungsart je Wort nach Lernstand.
-   Fällige Wörter (aus allen Listen, älteste zuerst) haben Vorrang; sonst neue Wörter der passenden Lektion. */
-function startRecommended() {
+/* Plan für „Für heute“ (Build 10, R10-02/R10-09): fällige Wörter (zuletzt falsch zuerst, dann die von früher) und – solange
+   die empfohlene Lektion neue Wörter hat – mindestens 3 neue. Bei mehr als 30 fälligen keine neuen. Am Tag höchstens
+   HEUTE_MAX fällige über „Für heute“ (gezählt: heute geübte Wörter); der Rest wartet bis morgen. extra: „Noch eine Runde“
+   über die Grenze hinaus (freiwillig). */
+const HEUTE_MAX = 20,
+  HEUTE_KEINE_NEUEN = 30;
+function heutePlan(extra) {
+  const count = Math.min(20, config.count || 10);
   const due = dueByDate(lernWoerter().filter(w => w.language === config.language && records[w.id]?.due <= nowDate()));
-  if (due.length) {
-    start(due.slice(0, config.count), 'mix', { label: 'Wörter wiederholen', sub: 'Die ältesten zuerst', src: { rec: 1 } });
-    if (session) session.pool = due;
-    return;
-  }
+  const dueSorted = [...due.filter(w => records[w.id]?.difficult), ...due.filter(w => !records[w.id]?.difficult)];
+  const done = activeProfile().history[nowDate()]?.ids.length || 0;
+  const budget = extra ? due.length : Math.max(0, HEUTE_MAX - done);
   const les = recommendedLesson();
-  if (!les) {
+  const opt = w => !!les?.opt.has(w.id);
+  const freshAll = les ? les.words.filter(w => !records[w.id]) : [];
+  const fresh = [...freshAll.filter(w => !opt(w)), ...freshAll.filter(opt)];
+  const dueCap = Math.min(due.length, budget);
+  // mindestens 3 neue (bei sehr kleinen Runden weniger: höchstens ein Drittel der Runde), sonst mit neuen auffüllen
+  const minNew = Math.min(3, Math.floor(count / 3));
+  let nNew = due.length > HEUTE_KEINE_NEUEN ? 0 : Math.min(fresh.length, Math.max(due.length ? minNew : count, count - dueCap));
+  // „Für heute“ geschafft (Grenze erreicht): ohne „Noch eine Runde“ keine neuen Wörter dazu
+  if (!extra && due.length && !dueCap) nNew = 0;
+  const nDue = Math.min(dueCap, count - nNew);
+  const known = les && !due.length ? les.words.filter(w => records[w.id] && !(records[w.id].due <= nowDate())).sort((a, b) => (records[a.id].step || 0) - (records[b.id].step || 0)) : [];
+  const fill = nDue + nNew < count && !due.length ? known.slice(0, count - nDue - nNew) : [];
+  return { due: dueSorted, take: dueSorted.slice(0, nDue), neu: fresh.slice(0, nNew), fill, les, rest: due.length - nDue, done: due.length > 0 && !dueCap, budget };
+}
+/* Empfehlung für heute (Startseite, Wortschatz, Weitermachen): immer „Gemischt“ (gemischt.js), Übungsart je Wort nach Lernstand. */
+function startRecommended(extra) {
+  const plan = heutePlan(extra),
+    les = plan.les;
+  const sel = [...plan.take, ...plan.neu, ...plan.fill];
+  if (!les && !sel.length) {
     // keine Lernjahrlisten: alte Grundliste wie bisher
     const base = pool(),
       fresh = shuffle(base.filter(w => !records[w.id])),
       known = shuffle(base.filter(w => records[w.id]));
     return start([...fresh, ...known].slice(0, config.count), 'mix', { label: 'Für heute üben', sub: 'Neue und bekannte Wörter', src: { rec: 1 } });
   }
-  const opt = w => les.opt.has(w.id);
-  const fresh = les.words.filter(w => !records[w.id]);
-  const known = les.words.filter(w => records[w.id]).sort((a, b) => (records[a.id].step || 0) - (records[b.id].step || 0));
-  // neue Wörter in Buchreihenfolge (Pflichtwörter vor Zusatzwörtern), aufgefüllt mit schon geübten der Lektion
-  const sel = [...fresh.filter(w => !opt(w)), ...fresh.filter(opt), ...known].slice(0, config.count);
-  const unit = String(les.unit).replace(/^(\d+) · /, 'Lektion $1 · ');
-  start(sel, 'mix', { label: 'Für heute üben', sub: (ANNO_NAMES[les.vol] || '') + ' · ' + unit, src: { rec: 1 } });
-  if (session) session.pool = les.words;
+  if (!sel.length) return start(plan.due.slice(0, config.count), 'mix', { label: 'Wörter wiederholen', sub: 'Die von früher zuerst', src: { rec: 1 } });
+  const unit = les ? String(les.unit).replace(/^(\d+) · /, 'Lektion $1 · ') : '';
+  const label = plan.take.length ? (plan.neu.length ? 'Wiederholen und neue Wörter' : 'Wörter wiederholen') : 'Für heute üben';
+  const sub = plan.take.length ? (plan.neu.length ? 'Neue aus ' + unit : 'Die von früher zuerst') : (les ? (ANNO_NAMES[les.vol] || '') + ' · ' + unit : '');
+  start(sel, 'mix', { label, sub, src: { rec: 1 } });
+  // falsche Bedeutungen fürs Auswählen: aus den fälligen und der Lektion
+  if (session) session.pool = [...new Map([...plan.due, ...(les ? les.words : [])].map(w => [w.id, w])).values()];
 }
 /* Wortschatz je Lernjahr, wie im Bereich Wortschatz (die alte Grundliste nur, solange die Lernjahrlisten fehlen). */
 function vocabProgressRows() {
@@ -144,16 +165,28 @@ function vocabProgressRows() {
   return [...years].sort((a, b) => a[0] - b[0]).map(([vol, ids]) => [vol + '. Lernjahr · ' + ANNO_NAMES[vol], ids]);
 }
 function chapterProgressHTML() {
-  return `<section class="chapter-progress glass"><div class="section-head"><div><div class="eyebrow">DEIN WORTSCHATZ WÄCHST</div><h2>Lernjahr für Lernjahr.</h2></div></div><p class="small muted">Heller Teil: schon geübt. Dunkler Teil: sicher, also an mehreren Tagen hintereinander richtig geschrieben.</p><div class="chapter-progress-grid">${vocabProgressRows().map(
+  return `<section class="chapter-progress glass"><div class="section-head"><div><div class="eyebrow">DEIN WORTSCHATZ WÄCHST</div><h2>Lektion für Lektion.</h2></div></div>${lektionFortschrittHTML()}<p class="small muted">Heller Teil: schon geübt. Dunkler Teil: sicher, also an mehreren Tagen hintereinander richtig geschrieben.</p><div class="chapter-progress-grid">${vocabProgressRows().map(
     ([label, ids]) => {
       const g = [, , label];
       const all = ids,
         seen = all.filter(id => records[id]).length,
         sure = all.filter(id => records[id]?.step >= 3).length,
         due = all.filter(id => records[id]?.due <= nowDate()).length;
-      return `<article><div class="chapter-progress-label"><b>${esc(g[2])}</b><span>${sure ? `${sure} sicher · ` : ''}${seen} / ${all.length}</span></div><div class="progress-track cp-track" role="progressbar" aria-label="${esc(g[2])}: geübte Einträge" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${seen}" ${sure ? `aria-valuetext="${seen} von ${all.length} geübt, ${sure} sicher"` : ''}><div class="progress-fill" style="width:${all.length ? (seen / all.length) * 100 : 0}%"></div>${sure ? `<div class="progress-sure" style="width:${(sure / all.length) * 100}%"></div>` : ''}</div><small>${due ? `${due} jetzt wiederholen` : 'Keine Wiederholung fällig'}</small></article>`;
+      return `<article class="cp-year"><div class="chapter-progress-label"><b>${esc(g[2])}</b><span>${sure ? `${sure} sicher · ` : ''}${seen} / ${all.length}</span></div><div class="progress-track cp-track" role="progressbar" aria-label="${esc(g[2])}: geübte Einträge" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${seen}" ${sure ? `aria-valuetext="${seen} von ${all.length} geübt, ${sure} sicher"` : ''}><div class="progress-fill" style="width:${all.length ? (seen / all.length) * 100 : 0}%"></div>${sure ? `<div class="progress-sure" style="width:${(sure / all.length) * 100}%"></div>` : ''}</div><small>${due ? `${due} heute wiederholen` : 'Keine Wiederholung fällig'}</small></article>`;
     }
   ).join('')}</div></section>`;
+}
+/* Build 10 (R10-08): oben die Lektion, an der du gerade bist – ein erreichbares Ziel statt „20 / 1026“. */
+function lektionFortschrittHTML() {
+  const les = typeof recommendedLesson === 'function' ? recommendedLesson() : null;
+  if (!les || !les.words.length) return '';
+  const ws = les.words.filter(w => !les.opt.has(w.id)),
+    all = ws.length ? ws : les.words,
+    n = all.length,
+    seen = all.filter(w => records[w.id]).length,
+    sure = all.filter(w => records[w.id]?.step >= 3).length,
+    unit = String(les.unit).replace(/^(\d+) · /, 'Lektion $1 · ');
+  return `<article class="cp-lektion"><div class="chapter-progress-label"><b>${esc(unit)}</b><span>${sure} von ${n} sicher</span></div><div class="progress-track cp-track" role="progressbar" aria-label="${esc(unit)}: sichere Wörter" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${sure}" aria-valuetext="${seen} von ${n} geübt, ${sure} sicher"><div class="progress-fill" style="width:${n ? (seen / n) * 100 : 0}%"></div>${sure ? `<div class="progress-sure" style="width:${(sure / n) * 100}%"></div>` : ''}</div><small>${seen} von ${n} geübt${seen < n ? ' · neue kommen mit „Für heute“' : ''}</small></article>`;
 }
 function roundReviewHTML(s) {
   if (!s.missed.length) return '';
@@ -531,7 +564,7 @@ function progressV2() {
     max = Math.max(1, ...days.map(d => d.count)),
     week = days.filter(d => act.has(d.date)).length;
   $('main').innerHTML =
-    `<div class="page-title place-head"><h1>Mein Fortschritt</h1><p>${esc(p.name)} · Du siehst, was du geübt hast und was als Nächstes dran ist.</p></div><div class="progress-layout"><section class="today-panel glass"><div class="eyebrow">HEUTE</div><div class="today-count">${today.ids.length}<span> / ${goal}</span></div><h2>verschiedene Wörter geübt</h2><div class="progress-track" role="progressbar" aria-label="Heutiges Wortziel" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(today.ids.length, goal)}"><div class="progress-fill" style="width:${percent}%"></div></div><p class="small muted">${today.ids.length >= goal ? 'Dein selbst gewähltes Tagesziel ist erreicht.' : 'Ein kleines Ziel, das zu deinem Tag passt.'}</p><label class="goal-picker">Mein Tagesziel<select id="daily-goal">${[5, 10, 20].map(n => `<option value="${n}" ${goal === n ? 'selected' : ''}>${n} Wörter</option>`).join('')}</select></label><button class="button primary" data-nav="lernen">Eine Runde üben</button></section><section class="week-panel glass"><h2>Deine letzten sieben Tage</h2><p class="small muted">Bearbeitete Karten und Eingaben, auch Wiederholungen.</p><div class="week-bars" aria-label="Übungsaktivität der letzten sieben Tage">${days.map(day => `<div class="day-bar"><b>${day.count}</b><div class="bar-space"><span style="height:${(day.count / max) * 100}%"></span></div><small>${day.label}</small></div>`).join('')}</div></section></div><div class="stat-grid"><div class="stat-box glass"><b>${week}<small> / 7</small></b><span>${week === 1 ? 'Tag in dieser Woche geübt' : 'Tage in dieser Woche geübt'}</span></div><div class="stat-box glass"><b>${items.length}</b><span>verschiedene Wörter geübt</span></div><div class="stat-box glass"><b>${due.length}</b><span>jetzt zur Wiederholung</span></div></div><section class="panel glass"><h2>Was ist als Nächstes dran?</h2><div class="session-actions" style="justify-content:flex-start"><button class="button primary" data-action="due" ${due.length ? '' : 'disabled'}>${due.length === 1 ? '1 Wort zum Wiederholen' : due.length + ' Wörter zum Wiederholen'}</button><button class="button secondary" data-action="difficult" ${hard.length ? '' : 'disabled'}>${hard.length === 1 ? '1 schwieriges Wort' : hard.length + ' schwierige Wörter'}</button></div>${Object.keys(p.history).length === 0 && items.length ? '<p class="small muted">Deine bisherigen Einträge wurden übernommen. Der Tagesverlauf wird ab jetzt aufgezeichnet.</p>' : ''}<p class="small muted">Karten schätzt du selbst ein, Schreibantworten werden automatisch verglichen. Das ist keine Note.</p></section>${chapterProgressHTML()}${portalProgressSummary()}<section class="backup-panel glass"><div><div class="eyebrow">DEIN FORTSCHRITT GEHÖRT DIR</div><h2>Mitnehmen statt neu anfangen.</h2><p>${typeof ACC !== 'undefined' && ACC.user ? 'Dein Lernstand ist in deinem Konto gespeichert. Zusätzlich kannst du ihn als Datei sichern.' : 'Dein Lernstand liegt nur in diesem Browser. Sichere ihn als Datei und importiere ihn auf einem anderen Gerät.'}</p></div><div class="backup-actions"><button class="button primary" data-extra="export">Lernstand sichern</button><button class="button secondary" data-extra="import">Datei importieren</button><button class="quiet small" data-extra="profiles">Profile verwalten</button><button class="quiet small" data-action="reset-progress">Dieses Profil zurücksetzen</button></div></section>`;
+    `<div class="page-title place-head"><h1>Mein Fortschritt</h1><p>${esc(p.name)} · Du siehst, was du geübt hast und was als Nächstes dran ist.</p></div><div class="progress-layout"><section class="today-panel glass"><div class="eyebrow">HEUTE</div><div class="today-count">${today.ids.length}<span> / ${goal}</span></div><h2>verschiedene Wörter geübt</h2><div class="progress-track" role="progressbar" aria-label="Heutiges Wortziel" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(today.ids.length, goal)}"><div class="progress-fill" style="width:${percent}%"></div></div><p class="small muted">${today.ids.length >= goal ? 'Dein selbst gewähltes Tagesziel ist erreicht.' : 'Ein kleines Ziel, das zu deinem Tag passt.'}</p><label class="goal-picker">Mein Tagesziel<select id="daily-goal">${[5, 10, 20].map(n => `<option value="${n}" ${goal === n ? 'selected' : ''}>${n} Wörter</option>`).join('')}</select></label><button class="button primary" data-nav="lernen">Eine Runde üben</button></section><section class="week-panel glass"><h2>Deine letzten sieben Tage</h2><p class="small muted">Bearbeitete Karten und Eingaben, auch Wiederholungen.</p><div class="week-bars" aria-label="Übungsaktivität der letzten sieben Tage">${days.map(day => `<div class="day-bar"><b>${day.count}</b><div class="bar-space"><span style="height:${(day.count / max) * 100}%"></span></div><small>${day.label}</small></div>`).join('')}</div></section></div><div class="stat-grid"><div class="stat-box glass"><b>${week}<small> / 7</small></b><span>${week === 1 ? 'Tag in dieser Woche geübt' : 'Tage in dieser Woche geübt'}</span></div><div class="stat-box glass"><b>${items.length}</b><span>verschiedene Wörter geübt</span></div><div class="stat-box glass"><b>${due.length}</b><span>heute wiederholen</span></div></div><section class="panel glass"><h2>Was ist als Nächstes dran?</h2><div class="session-actions" style="justify-content:flex-start"><button class="button primary" data-action="due" ${due.length ? '' : 'disabled'}>${due.length === 1 ? '1 Wort zum Wiederholen' : due.length > HEUTE_MAX ? `${Math.min(20, config.count || 10)} von ${due.length} wiederholen` : due.length + ' Wörter zum Wiederholen'}</button><button class="button secondary" data-action="difficult" ${hard.length ? '' : 'disabled'}>${hard.length === 1 ? '1 Wort zum Festigen' : hard.length + ' Wörter zum Festigen'}</button>${typeof schnellBereit === 'function' && schnellBereit() ? '<button class="button secondary" data-ws="schnell-alle">Schnell erkennen · 1 Minute</button>' : ''}</div>${Object.keys(p.history).length === 0 && items.length ? '<p class="small muted">Deine bisherigen Einträge wurden übernommen. Der Tagesverlauf wird ab jetzt aufgezeichnet.</p>' : ''}<p class="small muted">Karten schätzt du selbst ein, Schreibantworten werden automatisch verglichen. Das ist keine Note.</p></section>${chapterProgressHTML()}${portalProgressSummary()}<section class="backup-panel glass"><div><div class="eyebrow">DEIN FORTSCHRITT GEHÖRT DIR</div><h2>Mitnehmen statt neu anfangen.</h2><p>${typeof ACC !== 'undefined' && ACC.user ? 'Dein Lernstand ist in deinem Konto gespeichert. Zusätzlich kannst du ihn als Datei sichern.' : 'Dein Lernstand liegt nur in diesem Browser. Sichere ihn als Datei und importiere ihn auf einem anderen Gerät.'}</p></div><div class="backup-actions"><button class="button primary" data-extra="export">Lernstand sichern</button><button class="button secondary" data-extra="import">Datei importieren</button><button class="quiet small" data-extra="profiles">Profile verwalten</button><button class="quiet small" data-action="reset-progress">Dieses Profil zurücksetzen</button></div></section>`;
 }
 function tipVisual(t) {
   switch (t.visual) {
@@ -798,25 +831,25 @@ function validatePortalBackup(raw) {
 
 /* ---------- Build 9 · Startseite (S9-03, S9-13, S9-21) ---------- */
 /* Hauptkarte ohne „Weitermachen“: fällige Wörter → fällige Grammatik-Wiederholung → erste/nächste Runde der empfohlenen Lektion. */
+/* Hauptkarte „Für heute“ (Build 9 S9-03, Build 10 R10-02/R10-06/R10-09): Titel und Text je nach Lage – fällig und neu,
+   nur fällig, nur neu, für heute geschafft. Nie die ganze Rückstandszahl, sondern was diese Runde bringt. */
 function heuteKarte(due, review) {
-  if (due)
-    return { eyebrow: 'Für heute · Wortschatz', kind: 'Wortschatz', title: due === 1 ? '1 Wort wiederholen' : due + ' Wörter wiederholen', sub: 'Die ältesten zuerst, gemischt geübt', attr: 'data-weiter="heute"', button: 'Für heute üben' };
+  const plan = heutePlan();
+  const nDue = plan.take.length,
+    nNew = plan.neu.length;
+  const unit = plan.les ? String(plan.les.unit).replace(/^(\d+) · /, 'Lektion $1 · ') : '';
+  const card = (title, sub, button, extra) => ({ eyebrow: 'Für heute · Wortschatz', kind: 'Wortschatz', title, sub, attr: extra ? 'data-weiter="heute-extra"' : 'data-weiter="heute"', button });
+  const restText = plan.rest > 0 && nDue >= plan.budget ? (plan.rest === 1 ? ' · 1 weiteres wartet bis morgen' : ` · weitere ${plan.rest} warten bis morgen`) : '';
+  if (due && plan.done) return card('Für heute geschafft', plan.rest === 1 ? '1 weiteres Wort wartet – morgen geht’s weiter.' : `Weitere ${plan.rest} warten – morgen geht’s weiter.`, 'Noch eine Runde', true);
+  if (nDue && nNew) return card(`${nDue} wiederholen, ${nNew} neue`, `Die von früher zuerst · neue aus ${unit}${restText}`, 'Für heute üben');
+  if (nDue) return card(nDue === 1 ? '1 Wort wiederholen' : nDue + ' Wörter wiederholen', 'Die von früher zuerst, gemischt geübt' + restText, 'Für heute üben');
   if (review)
     return { eyebrow: 'Wiederholen · Grammatik', kind: 'Grammatik', title: review.grammar.topicTitle, sub: reviewGrund(review), task: review, subDe: true, review: true, attr: `data-lesson="${esc(review.id)}"`, button: 'Wiederholen' };
-  const les = recommendedLesson();
+  const les = plan.les;
   if (!les) return null;
   const first = !Object.keys(records).length,
-    open = les.words.filter(w => !records[w.id]).length,
-    n = Math.min(config.count || 10, open || les.words.length),
-    unit = String(les.unit).replace(/^(\d+) · /, 'Lektion $1 · ');
-  return {
-    eyebrow: 'Für heute · Wortschatz',
-    kind: 'Wortschatz',
-    title: first ? 'Deine erste Runde' : open ? 'Neue Wörter' : 'Wörter wiederholen',
-    sub: `${n} Wörter · ${ANNO_NAMES[les.vol] || ''} · ${unit}`,
-    attr: 'data-weiter="heute"',
-    button: first ? 'Erste Runde starten' : 'Für heute üben'
-  };
+    n = nNew + plan.fill.length || Math.min(config.count || 10, les.words.length);
+  return card(first ? 'Deine erste Runde' : nNew ? (nNew === 1 ? '1 neues Wort' : nNew + ' neue Wörter') : 'Wörter wiederholen', `${n} Wörter · ${ANNO_NAMES[les.vol] || ''} · ${unit}`, first ? 'Erste Runde starten' : 'Für heute üben');
 }
 /* Grund für eine Grammatik-Wiederholung: wann zuletzt geübt, wie viel richtig (alle Übungen des Themas). */
 function reviewGrund(x) {
