@@ -549,6 +549,37 @@ function vbJudge(forms, raw) {
   if (forms.some(f => vbPlain(f) === vbPlain(v))) return 'accent';
   return 'wrong';
 }
+/* Woran lag es? (Build 9, S9-09) Nur für falsche Eingaben: fehlendes oder falsches Hilfsverb, Form einer anderen Person,
+   ein Buchstabe falsch/vertauscht, falsche Endung. ctx = { verb, tense, p } (optional). Gibt { kind, msg } oder null. */
+function vbNear(a, b) {
+  if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 4 || a === b) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+function vbDiagnose(forms, raw, ctx) {
+  const v = vbNorm(raw);
+  if (!v) return null;
+  const fs = forms.map(vbNorm);
+  if (fs.includes(v)) return null;
+  const last = x => x.split(' ').pop(),
+    head = x => x.split(' ').slice(0, -1).join(' ');
+  const compound = fs.some(f => f.includes(' '));
+  if (compound && !v.includes(' ') && fs.some(f => f.includes(' ') && (last(f) === v || vbPlain(last(f)) === vbPlain(v) || vbNear(last(f), v))))
+    return { kind: 'aux', msg: 'Hier fehlt das Hilfsverb (avere oder essere) vor dem Partizip.' };
+  if (compound && v.includes(' ') && fs.some(f => f.includes(' ') && last(f) === last(v) && head(f) !== head(v)))
+    return { kind: 'auxwrong', msg: 'Das Partizip stimmt. Prüfe das Hilfsverb.' };
+  if (ctx && ctx.verb && ctx.verb.tenses?.[ctx.tense]) {
+    const persons = vbPersons(ctx.tense);
+    const other = ctx.verb.tenses[ctx.tense].findIndex((f, i) => i !== ctx.p && f.some(x => vbNorm(x) === v));
+    if (other >= 0 && !fs.includes(v)) return { kind: 'person', msg: `Das ist die Form für „${persons[other]}“. Gesucht ist „${persons[ctx.p]}“.` };
+  }
+  if (fs.some(f => vbNear(f, v))) return { kind: 'typo', msg: 'Fast: Ein Buchstabe ist falsch, fehlt oder ist vertauscht.' };
+  if (fs.some(f => { let i = 0; while (i < f.length && f[i] === v[i]) i++; return i >= 3 && i >= f.length - 3 && Math.abs(f.length - v.length) <= 2; }))
+    return { kind: 'ending', msg: 'Der Stamm stimmt. Prüfe die Endung.' };
+  return null;
+}
 const vbTenseName = k => (VB_TENSES.find(t => t[0] === k) || [k, k])[1];
 const vbTensesFor = band => VB_TENSES.filter(t => t[2] <= band);
 const vbList = () => VB_VERBS.filter(v => v.band <= VB_STATE.band && (VB_STATE.group === 'all' || v.group === VB_STATE.group) && v.tenses[VB_STATE.tense]);
@@ -591,9 +622,12 @@ const vbHint = f => {
 const VB_ACCENTS = ['à', 'è', 'é', 'ì', 'ò', 'ù', "'"];
 const vbKeys = () => `<div class="vb-keys" aria-label="Akzente einfügen">${VB_ACCENTS.map(a => `<button type="button" class="vb-key" data-vb-key="${a}" tabindex="-1">${a}</button>`).join('')}</div>`;
 /* Rückmeldung als HTML: fester Text und italienische Form getrennt (übersetzbar, richtige Aussprache beim Vorlesen). */
-const vbFeedback = (st, forms) => {
+const vbFeedback = (st, forms, raw, ctx) => {
   const f = x => ` <b lang="it">${esc(x)}</b>`;
-  return st === 'ok' ? 'Richtig' : st === 'apos' ? 'Richtig. Mit Akzent:' + f(forms[0]) : st === 'accent' ? 'Fast: Prüfe den Akzent.' + f(forms[0]) : 'Lösung:' + f(forms.join(' / '));
+  if (st === 'ok' || st === 'apos' || st === 'accent' || raw === undefined || !vbNorm(raw)) return st === 'ok' ? 'Richtig' : st === 'apos' ? 'Richtig. Mit Akzent:' + f(forms[0]) : st === 'accent' ? 'Fast: Prüfe den Akzent.' + f(forms[0]) : 'Lösung:' + f(forms.join(' / '));
+  // Falsch (Build 9, S9-09): eigene Antwort, Lösung und – wenn erkennbar – woran es lag, wie im Wortschatz
+  const d = vbDiagnose(forms, raw, ctx);
+  return `<span class="vb-fb-sol">Lösung:${f(forms.join(' / '))}</span> <span class="vb-fb-yours">Deine Antwort: <s lang="it">${esc(raw)}</s></span>${d ? ` <span class="vb-fb-why">${esc(d.msg)}</span>` : ''}`;
 };
 /* CSS-Klasse der Rückmeldung (Apostroph statt Akzent zählt als richtig). */
 const vbCls = st => (st === 'apos' ? 'ok' : st);
@@ -629,7 +663,7 @@ function vbTable() {
     persons = vbPersons(VB_STATE.tense);
   const rows = persons.map((p, i) => {
     const st = VB_STATE.checked ? vbJudge(forms[i], VB_STATE.answers[i] || '') : '';
-    const msg = !VB_STATE.checked ? '' : vbFeedback(st, forms[i]);
+    const msg = !VB_STATE.checked ? '' : vbFeedback(st, forms[i], VB_STATE.answers[i] || '', { verb: v, tense: VB_STATE.tense, p: i });
     return `<tr class="vb-r ${vbCls(st)}"><th scope="row">${p}</th><td><input class="vb-in" data-vb-in="${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(VB_STATE.answers[i] || '')}" ${VB_STATE.checked ? 'readonly' : ''} aria-label="${p}"></td><td class="vb-fb" role="status">${msg}</td></tr>`;
   }).join('');
   const ok = VB_STATE.checked ? persons.filter((_, i) => vbOk(vbJudge(forms[i], VB_STATE.answers[i] || ''))).length : 0;
@@ -704,13 +738,13 @@ function vbRound() {
   const bar = `<div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${(100 * q.i) / q.total}%"></div></div>`;
   const label = `${vbTenseName(c.tense)} · ${q.i + 1} / ${q.total}`;
   const next = `<button type="button" class="button primary" data-vb="quiz-next">${q.i + 1 === q.total ? 'Ergebnis' : 'Weiter'}</button>`;
-  const fb = q.checked ? `<div class="vb-fb ${vbCls(st)}" role="status">${vbFeedback(st, c.forms)}</div>` : '';
+  const fb = q.checked ? `<div class="vb-fb ${vbCls(st)}" role="status">${q.tried && vbOk(st) ? 'Richtig – mit Tipp.' : vbFeedback(st, c.forms, q.mode === 'choice' ? undefined : q.answer, { verb: c.verb, tense: c.tense, p: c.p })}</div>` : q.tryMsg ? `<div class="vb-fb hint" role="status">${esc(q.tryMsg)} Versuch es noch einmal.</div>` : '';
   const hint = !q.checked && !q.hint ? '<button type="button" class="quiet" data-vb="hint">Tipp</button>' : q.hint && !q.checked ? `<span class="vb-hint" lang="it">${esc(vbHint(c.forms[0]))}</span>` : '';
   if (m === 'aux') {
     const auxPick = q.aux
       ? `<p class="vb-auxres ${vbAuxOk(c.verb, q.aux) ? 'ok' : 'wrong'}">${vbAuxOk(c.verb, q.aux) ? 'Richtig: ' : 'Nein, '}<b lang="it">${c.verb.auxAlt ? esc(q.aux) : c.verb.aux}</b>${c.verb.auxAlt ? ` (auch <span lang="it">${q.aux === c.verb.aux ? c.verb.auxAlt : c.verb.aux}</span> ist möglich)` : vbAuxOk(c.verb, q.aux) ? '' : ' ist richtig.'}</p>`
       : `<div class="vb-two"><button type="button" class="button secondary large" data-vb="aux-pick" data-v="avere">avere</button><button type="button" class="button secondary large" data-vb="aux-pick" data-v="essere">essere</button></div>`;
-    return `<section class="vb-card glass vb-quiz">${bar}<div class="eyebrow">Passato prossimo · ${q.i + 1} / ${q.total}</div><h2 lang="it">${c.verb.inf}</h2><p class="muted">${esc(c.verb.de)}</p>${auxPick}${q.aux ? `<form id="vb-qform" novalidate><label class="vb-plabel">Partizip<input class="vb-in vb-big" id="vb-q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer || '')}" ${q.checked ? 'readonly' : ''}></label>${q.checked ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : '<button class="button primary" type="submit">Prüfen</button>' + hint}</div></form>` : ''}</section>`;
+    return `<section class="vb-card glass vb-quiz">${bar}<div class="eyebrow">Passato prossimo · ${q.i + 1} / ${q.total}</div><h2 lang="it">${c.verb.inf}</h2><p class="muted">${esc(c.verb.de)}</p>${auxPick}${q.aux ? `<form id="vb-qform" novalidate><label class="vb-plabel">Partizip<input class="vb-in vb-big" id="vb-q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer || '')}" ${q.checked ? 'readonly' : ''}></label>${q.checked ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : fb + '<button class="button primary" type="submit">Prüfen</button>' + hint}</div></form>` : ''}</section>`;
   }
   if (m === 'choice') {
     const opts = q.opts || (q.opts = vbOptions(c));
@@ -720,9 +754,9 @@ function vbRound() {
   }
   if (m === 'sent') {
     const parts = c.text.split('___');
-    return `<section class="vb-card glass vb-quiz">${bar}<div class="eyebrow">${label}</div><form id="vb-qform" novalidate><p class="vb-sentence" lang="it">${esc(parts[0])}<input class="vb-in vb-inline" id="vb-q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer || '')}" ${q.checked ? 'readonly' : ''} aria-label="Verbform" size="${Math.max(8, c.forms[0].length + 2)}">${esc(parts[1] || '')}</p><p class="muted">(<span lang="it">${c.verb.inf}</span>${c.tense === 'imp' ? ', ' + VB_IMP_PERSONS[c.p] : ''})</p>${q.checked ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : '<button class="button primary" type="submit">Prüfen</button>' + hint}</div></form></section>`;
+    return `<section class="vb-card glass vb-quiz">${bar}<div class="eyebrow">${label}</div><form id="vb-qform" novalidate><p class="vb-sentence" lang="it">${esc(parts[0])}<input class="vb-in vb-inline" id="vb-q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer || '')}" ${q.checked ? 'readonly' : ''} aria-label="Verbform" size="${Math.max(8, c.forms[0].length + 2)}">${esc(parts[1] || '')}</p><p class="muted">(<span lang="it">${c.verb.inf}</span>${c.tense === 'imp' ? ', ' + VB_IMP_PERSONS[c.p] : ''})</p>${q.checked ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : fb + '<button class="button primary" type="submit">Prüfen</button>' + hint}</div></form></section>`;
   }
-  return `<section class="vb-card glass vb-quiz">${bar}<div class="eyebrow">${label}</div><h2 lang="it">${c.verb.inf}</h2><p class="muted">${esc(c.verb.de)}</p><div class="vb-person">${vbPersons(c.tense)[c.p]}</div><form id="vb-qform" novalidate><input class="vb-in vb-big" id="vb-q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer || '')}" ${q.checked ? 'readonly' : ''} aria-label="Form">${q.checked ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : '<button class="button primary" type="submit">Prüfen</button>' + hint}</div></form></section>`;
+  return `<section class="vb-card glass vb-quiz">${bar}<div class="eyebrow">${label}</div><h2 lang="it">${c.verb.inf}</h2><p class="muted">${esc(c.verb.de)}</p><div class="vb-person">${vbPersons(c.tense)[c.p]}</div><form id="vb-qform" novalidate><input class="vb-in vb-big" id="vb-q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer || '')}" ${q.checked ? 'readonly' : ''} aria-label="Form">${q.checked ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : fb + '<button class="button primary" type="submit">Prüfen</button>' + hint}</div></form></section>`;
 }
 function verbsPage() {
   VB_STATE.answers = VB_STATE.answers || [];
@@ -828,7 +862,7 @@ document.addEventListener('click', e => {
     return verbsPage();
   }
   if (a === 'quiz-next') {
-    q.i++; q.checked = false; q.answer = ''; q.hint = false; q.aux = null; q.opts = null;
+    q.i++; q.checked = false; q.answer = ''; q.hint = false; q.aux = null; q.opts = null; q.tried = false; q.tryMsg = '';
     if (q.i >= q.total) q.done = true;
     verbsPage();
     return toCard();
@@ -861,6 +895,16 @@ document.addEventListener('submit', e => {
     if (q.res === 'empty') return document.getElementById('vb-q')?.focus();
     // Hilfsverb-Übung: nur richtig, wenn auch das Hilfsverb stimmt
     if (q.mode === 'aux' && !vbAuxOk(c.verb, q.aux) && vbOk(q.res)) q.res = 'wrong';
+    // Erst ein Hinweis, dann die Lösung (Build 9, S9-09; wie Wortschatz und Lücken): Akzent, Hilfsverb, Person, Tippfehler, Endung
+    if (!vbOk(q.res) && !q.tried) {
+      const d = q.res === 'accent' ? { msg: 'Fast: Prüfe den Akzent.' } : q.mode === 'aux' && !vbAuxOk(c.verb, q.aux) ? null : vbDiagnose(c.forms, q.answer, { verb: c.verb, tense: c.tense, p: c.p });
+      if (d) {
+        q.tried = true;
+        q.tryMsg = d.msg;
+        verbsPage();
+        return document.getElementById('vb-q')?.focus({ preventScroll: true });
+      }
+    }
     vbMark(c.verb.inf, vbOk(q.res));
     if (vbOk(q.res)) q.good++;
     else q.missed.push(c);
@@ -870,4 +914,4 @@ document.addEventListener('submit', e => {
     verbsPage();
   }
 });
-if (typeof module !== 'undefined') module.exports = { VB_VERBS, VB_SENT, VB_STATE, vbJudge, vbOptions, vbItems, vbGenderForms, vbAuxOk };
+if (typeof module !== 'undefined') module.exports = { VB_VERBS, VB_SENT, VB_STATE, vbJudge, vbOptions, vbItems, vbGenderForms, vbAuxOk, vbDiagnose, vbFeedback };

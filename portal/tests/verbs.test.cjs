@@ -145,3 +145,19 @@ assert.equal(vbJudge(['sarà'], 'sara'), 'accent');
 assert.equal(vbJudge(["va'", 'vai'], "va'"), 'ok');
 assert.equal(vbJudge(['è'], "E'"), 'apos');
 console.log('Verben (Apostroph) passed.');
+{
+  // Build 9 · S9-09: woran lag es? (Hilfsverb fehlt/falsch, andere Person, Tippfehler, Endung) – nur Hinweis, nie „richtig“
+  const { vbDiagnose } = require('../dist/verbs.js');
+  const V = n => VB_VERBS.find(v => v.inf === n);
+  const k = (f, r, c) => (vbDiagnose(f, r, c) || {}).kind;
+  assert.equal(k(['abbiamo venduto'], 'venduto'), 'aux');
+  assert.equal(k(['sono andato', 'sono andata'], 'ho andato'), 'auxwrong');
+  assert.equal(k(V('vedere').tenses.pp[0], 'ho vitso'), 'typo');
+  assert.equal(k(['cucinano'], 'cucinnao'), 'typo');
+  assert.equal(k(V('parlare').tenses.pres[0], 'parli', { verb: V('parlare'), tense: 'pres', p: 0 }), 'person');
+  assert.equal(k(['parlerebbero'], 'parlerebbe'), 'ending');
+  assert.equal(k(['vado'], 'xyz'), undefined);
+  assert.equal(vbDiagnose(['parlo'], 'parlo'), null);
+  assert.equal(vbJudge(['abbiamo venduto'], 'venduto'), 'wrong', 'Hinweis ändert die Bewertung nicht');
+  console.log('Verben (Hinweise bei Fehlern) passed.');
+}

@@ -311,11 +311,11 @@ const WEITER_ICONS = { Grammatik: 'grammatik', Hörverstehen: 'hoeren', Verben: 
 function weiterHTML(c) {
   if (!c) return '';
   const ico = WEITER_ICONS[c.kind] || (/^Wortschatz/.test(c.kind) ? 'vokabeln' : 'start');
-  const lang = c.task && c.task.kind === 'grammar' ? ` lang="${c.task.language}"` : '';
+  const lang = c.task && c.task.kind === 'grammar' && !c.subDe ? ` lang="${c.task.language}"` : '';
   return `<article class="resume resume-b7">
       <span class="resume-ico" aria-hidden="true">${icon(ico)}</span>
       <div class="resume-body">
-        <div class="eyebrow">Weitermachen · ${esc(c.kind)}</div>
+        <div class="eyebrow">${c.eyebrow ? esc(c.eyebrow) : 'Weitermachen · ' + esc(c.kind)}</div>
         <h2${c.task ? ` lang="${c.task.language}"` : ''}>${esc(c.title)}</h2>
         <p${lang}>${esc(c.sub)}</p>
         ${c.pct ? `<div class="lcard-progress" aria-hidden="true"><i style="width:${c.pct}%"></i></div>` : ''}
@@ -336,6 +336,14 @@ document.addEventListener('click', e => {
     }
     toast('Diese Runde ist nicht mehr verfügbar.');
     return render();
+  }
+  // Hauptkarte „Für heute üben“ / „Erste Runde starten“ (Build 9, S9-03): gemischte Runde der Empfehlung
+  if (k === 'heute' && typeof startRecommended === 'function') {
+    config.language = 'it';
+    startRecommended();
+    view = 'lernen';
+    markPortalNav('vokabeln');
+    return window.scrollTo({ top: 0, behavior: 'instant' });
   }
   const w = weiterLetzte();
   if (!w) return render();
@@ -409,16 +417,23 @@ function learnerHome(list, p) {
   const goal = activeProfile().goal || 10;
   const doneToday = day?.ids.length || 0;
   const percent = Math.min(100, Math.round((100 * doneToday) / goal));
-  const streak = learningStreak();
   const fresh = !p.history.length && !Object.keys(records).length;
   // Zwei Vorschläge: das nächste neue Thema und – wenn fällig – eine Wiederholung eines früheren Themas
   const review = reviewGrammar();
-  const gram = (review && review !== recent ? [review] : [])
+  // Build 9 (S9-03, S9-21): ohne „Weitermachen“ immer genau eine Hauptaktion – fällige Wörter, sonst eine fällige
+  // Grammatik-Wiederholung (mit Grund), sonst die erste/nächste Wortschatz-Runde der empfohlenen Lektion.
+  const main = !resume && lang === 'it' && !(fresh && !jgGewaehlt()) && typeof heuteKarte === 'function' ? heuteKarte(due, review) : null;
+  const reviewUp = review && review !== recent && !(main && main.review);
+  const gram = (reviewUp ? [review] : [])
     .concat(nextGrammar(3).filter(x => x !== recent && (!review || x.grammar.topic !== review.grammar.topic)))
     .slice(0, 2);
   const exToday = typeof uebDay === 'function' ? uebDay(nowDate()) : 0;
-  const more = nextLessons(inLang, 4).filter(x => x !== recent).slice(0, 3);
-  const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small lang="${x.language}">${esc(x.title)}</small></button>`;
+  // Klasse 8 (1. Lernjahr): nur Hörübungen auf A1 vorschlagen (S9-23); alle bleiben unter „Hörverstehen“ erreichbar
+  const lj = typeof klassenLernjahr === 'function' ? klassenLernjahr() : 0;
+  const more = nextLessons(inLang.filter(x => !(lang === 'it' && lj === 1 && x.kind !== 'grammar' && x.level && x.level !== 'A1')), 4)
+    .filter(x => x !== recent)
+    .slice(0, 3);
+  const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
   const line = fresh
     ? 'Grammatik, Wortschatz, Verben und Hörverstehen. In deinem Tempo.'
     : due
@@ -439,16 +454,17 @@ function learnerHome(list, p) {
           : `<div class="today-side">
         <button class="today-ring" data-nav="fortschritt" style="--p:${percent}" aria-label="Tagesziel: ${doneToday} von ${goal} Wörtern"><b>${doneToday}</b> <small>von ${goal} Wörtern</small></button>
         ${exToday ? `<span class="today-ex">heute ${plural(exToday, 'Übung', 'Übungen')}</span>` : ''}
-        ${streak.n ? `<span class="streak" title="Lernserie"><b>${streak.n}</b> ${streak.n === 1 ? 'Tag' : 'Tage'} in Folge</span>` : ''}
+        ${typeof wocheHTML === 'function' ? wocheHTML() : ''}
       </div>`
       }
     </section>
-    ${weiterHTML(resume)}
+    ${weiterHTML(resume || main)}
     ${fresh && lang === 'it' && !jgGewaehlt() ? jgWahlHTML() : ''}
     ${searchField('Thema, Lektion oder Wort suchen')}
+    ${reviewUp && gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
     ${sectionHead('', 'Was möchtest du üben?')}
     ${areaTiles(false)}
-    ${gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
+    ${!reviewUp && gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
     ${more.length ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail">${more.map(lessonCard).join('')}</div>` : ''}
     <div class="stat-row" aria-label="Dein Lernstand">
       <button data-nav="fortschritt"><b>Mein Fortschritt</b><span>Stärken und Schwächen${typeof ACC !== 'undefined' && ACC.user ? ' · im Konto gespeichert' : ''}</span></button>

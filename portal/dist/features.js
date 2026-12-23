@@ -791,3 +791,50 @@ function validatePortalBackup(raw) {
   }
   return out;
 }
+
+/* ---------- Build 9 · Startseite (S9-03, S9-13, S9-21) ---------- */
+/* Hauptkarte ohne „Weitermachen“: fällige Wörter → fällige Grammatik-Wiederholung → erste/nächste Runde der empfohlenen Lektion. */
+function heuteKarte(due, review) {
+  if (due)
+    return { eyebrow: 'Für heute · Wortschatz', kind: 'Wortschatz', title: due === 1 ? '1 Wort wiederholen' : due + ' Wörter wiederholen', sub: 'Die ältesten zuerst, gemischt geübt', attr: 'data-weiter="heute"', button: 'Für heute üben' };
+  if (review)
+    return { eyebrow: 'Wiederholen · Grammatik', kind: 'Grammatik', title: review.grammar.topicTitle, sub: reviewGrund(review), task: review, subDe: true, review: true, attr: `data-lesson="${esc(review.id)}"`, button: 'Wiederholen' };
+  const les = recommendedLesson();
+  if (!les) return null;
+  const first = !Object.keys(records).length,
+    open = les.words.filter(w => !records[w.id]).length,
+    n = Math.min(config.count || 10, open || les.words.length),
+    unit = String(les.unit).replace(/^(\d+) · /, 'Lektion $1 · ');
+  return {
+    eyebrow: 'Für heute · Wortschatz',
+    kind: 'Wortschatz',
+    title: first ? 'Deine erste Runde' : open ? 'Neue Wörter' : 'Wörter wiederholen',
+    sub: `${n} Wörter · ${ANNO_NAMES[les.vol] || ''} · ${unit}`,
+    attr: 'data-weiter="heute"',
+    button: first ? 'Erste Runde starten' : 'Für heute üben'
+  };
+}
+/* Grund für eine Grammatik-Wiederholung: wann zuletzt geübt, wie viel richtig (alle Übungen des Themas). */
+function reviewGrund(x) {
+  const L = portalProfile().listening || {};
+  const items = typeof grTopics === 'function' ? (grTopics().find(t => t.items.includes(x))?.items || [x]) : [x];
+  const done = items.filter(y => L[y.id]?.lastResult?.total);
+  if (!done.length) return '';
+  const last = Math.max(...done.map(y => Date.parse(L[y.id].lastResult.at) || 0)),
+    d = Math.max(1, Math.floor((Date.now() - last) / 864e5)),
+    c = done.reduce((n, y) => n + L[y.id].lastResult.correct, 0),
+    t = done.reduce((n, y) => n + L[y.id].lastResult.total, 0);
+  return `vor ${d} ${d === 1 ? 'Tag' : 'Tagen'} geübt · ${c} von ${t} richtig`;
+}
+/* Woche statt Serie: an wie vielen der letzten 7 Tage geübt wurde, mit 7 Punkten (wie „Mein Fortschritt“, EMPIRIE W8). */
+function wocheHTML() {
+  const act = activeDays(),
+    days = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - 6 + i);
+      return act.has(dateKey(d));
+    }),
+    n = days.filter(Boolean).length;
+  if (!n) return '';
+  return `<button class="streak woche" data-nav="fortschritt" aria-label="An ${n} von 7 Tagen geübt"><span class="w7" aria-hidden="true">${days.map(x => `<i${x ? ' class="on"' : ''}></i>`).join('')}</span><span aria-hidden="true">an <b>${n}</b> von 7 Tagen</span></button>`;
+}

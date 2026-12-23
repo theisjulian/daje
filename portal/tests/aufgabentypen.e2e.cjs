@@ -750,6 +750,7 @@ const submit = async (page, how) => {
       for (let b = 0; b < Math.min(books, 3); b++) {
         await page.goto(base + '?seite=vokabeln', { waitUntil: 'networkidle' });
         await page.locator('.ws-cover').nth(b).click();
+        if (await page.locator('[data-ws="multi-on"]').count()) await page.click('[data-ws="multi-on"]'); // Build 9: Mehrfachauswahl eingeklappt
         await page.click('[data-ws="all"]');
         for (const [mode, dir] of [['cards', 'de-it'], ['write', 'de-it'], ['write', 'it-de'], ['match', 'de-it'], ['definition', 'de-it']]) {
           await page.click('[data-ws="train"]');
@@ -772,6 +773,7 @@ const submit = async (page, how) => {
           if (!(await page.locator('[data-ws="train"]').count())) {
             await page.goto(base + '?seite=vokabeln', { waitUntil: 'networkidle' });
             await page.locator('.ws-cover').nth(b).click();
+            if (await page.locator('[data-ws="multi-on"]').count()) await page.click('[data-ws="multi-on"]');
             await page.click('[data-ws="all"]');
           }
         }

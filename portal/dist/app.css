@@ -13231,4 +13231,44 @@ html.is-beamer .listening-layout .rule-fold .rule-table td:nth-child(n + 3) { fo
 .session-count .session-rep { font-size: 0.78em; font-weight: 600; color: var(--label-2); }
 /* S9-04: eine Fehler-Zeile, die die Wörter aufklappt */
 .round-result .erg-need-list summary { font-weight: 500; line-height: 1.35; padding-block: 6px; text-align: left; }
-.round-result .eyebrow .erg-goal { color: var(--good, #1f7a4d); }
+.round-result .erg-goal { display: inline-flex; align-self: center; margin: 2px auto 6px; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 650; color: var(--good-ink, #1d6b45); background: color-mix(in srgb, #2fa36b 14%, transparent); }
+:root[data-theme='dark'] .round-result .erg-goal { color: #8fe0b5; }
+/* S9-13: Woche statt Serie auf der Startseite */
+.streak.woche { border: 0; font: inherit; font-size: 12px; color: var(--label-2); cursor: pointer; gap: 7px; }
+.streak.woche::before { display: none; }
+.streak.woche .w7 { display: inline-flex; gap: 3px; }
+.streak.woche .w7 i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--label) 18%, transparent); }
+.streak.woche .w7 i.on { background: var(--accent, #5b3fd9); }
+.streak.woche b { font-variant-numeric: tabular-nums; }
+/* S9-08: Übungsart-Blatt – Gemischt als breite Empfehlung, dann Abfragen/Schnell, darunter die einzelnen Arten */
+#ws-train-dialog .mode.mode-main { width: 100%; min-height: 84px; margin: 4px 0 10px; text-align: left; border: 1.5px solid color-mix(in srgb, var(--blue) 45%, transparent); background: color-mix(in srgb, var(--blue) 7%, var(--sh-card, transparent)); }
+#ws-train-dialog .mode.mode-main b { font-size: var(--fs-md, 17px); }
+#ws-train-dialog .mode .mode-tag { align-self: flex-start; margin-bottom: 4px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: #fff; background: var(--blue); }
+#ws-train-dialog .mode-extra { margin-bottom: 14px; }
+#ws-train-dialog .mode-sub { margin: 16px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--label-2); }
+#ws-train-dialog .mode[data-training-mode='ganz'] { --tr-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Cpath d='M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17'/%3E%3C/svg%3E"); }
+#ws-train-dialog .mode[data-training-mode='schnell'] { --tr-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13.5' r='7'/%3E%3Cpath d='M12 9.5v4l2.5 2M10 3.5h4'/%3E%3C/svg%3E"); }
+@media (max-width: 420px) { #ws-train-dialog .mode.mode-main { padding-top: 14px; padding-left: 66px; justify-content: center; } #ws-train-dialog .mode.mode-main::before { top: 50%; margin-top: -19px; } #ws-train-dialog .mode.mode-main::after { top: 50%; margin-top: -10px; } }
+/* S9-12: Stand „23 / 58“ im Ergebnis */
+.round-result .ganz-stand { margin: 6px auto 4px; max-width: 360px; width: 100%; }
+.round-result .ganz-stand p { margin: 0 0 6px; }
+.round-result .ganz-stand b { font-variant-numeric: tabular-nums; }
+/* FD-5: Schnell erkennen – zwei große Antworten, Zeitbalken ohne Bewegung bei reduzierter Bewegung */
+.schnell .schnell-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.schnell .schnell-opts .vb-opt { min-height: 64px; width: 100%; font-size: var(--fs-md, 17px); }
+.schnell .schnell-time { transition: width 0.25s linear; }
+@media (prefers-reduced-motion: reduce) { .schnell .schnell-time { transition: none; } }
+/* S9-07: Lernjahr-Seite – Auswahlliste nie breiter als der Bildschirm, Sprung-Chips zu den Lektionen */
+.ws-tools label { min-width: 0; max-width: 100%; }
+.ws-tools select { max-width: 100%; min-width: 0; width: 100%; }
+.ws-jump { display: flex; flex-wrap: nowrap; gap: 8px; margin: 4px -16px 6px; padding: 2px 16px 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ws-jump::-webkit-scrollbar { display: none; }
+.ws-jump .chip { flex: none; min-height: 40px; white-space: nowrap; }
+.ws-cum { display: flex; gap: 10px; align-items: flex-start; }
+.ws-cum > span { flex: 1; min-width: 0; }
+/* S9-09: Verben – Lösung, eigene Antwort und Grund untereinander, ruhiger als alles in Rot */
+.vb-fb :is(.vb-fb-sol, .vb-fb-yours, .vb-fb-why) { display: block; }
+.vb-fb .vb-fb-yours { color: var(--label-2); font-weight: 500; }
+.vb-fb .vb-fb-why { color: var(--label); font-weight: 500; }
+.vb-fb.hint { color: var(--label); background: color-mix(in srgb, var(--tr-gold, #e0a100) 14%, transparent); border-radius: 12px; padding: 10px 12px; flex-basis: 100%; }
+.vb-r .vb-fb .vb-fb-yours, .vb-r .vb-fb .vb-fb-why { font-size: 0.9em; }

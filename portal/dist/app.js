@@ -882,16 +882,20 @@ function finish() {
   const need = needN ? `<details class="round-review erg-need-list"><summary>${needText}</summary><div>${[...new Map(s.missed.map(w => [w.id, w])).values()].map(w => `<div><b lang="${w.language}">${esc(w.target)}</b><span>${esc(w.translations.join(' / '))}</span></div>`).join('')}</div></details>` : '';
   const second = s.second && !needN ? `<p class="small muted">${s.second === 1 ? '1 Wort beim zweiten Versuch gewusst.' : s.second + ' Wörter beim zweiten Versuch gewusst.'}</p>` : '';
   // Ein klarer nächster Schritt: Fehler wiederholen, sonst noch eine Runde (Zuordnen: dieselben Wörter schreiben); „Fertig“ führt zurück.
+  // „Ganze Lektion abfragen“ (wortschatz.js): Fehler kommen dort ohnehin wieder, nächster Schritt ist die nächste Runde
+  const ganzHTML = typeof ganzStandHTML === 'function' ? ganzStandHTML(s) : '',
+    ganzRun = !!s.meta?.src?.ganz;
   const acts = [];
-  if (s.missed.length) acts.push(['data-action="retry"', `Fehler wiederholen (${needN})`]);
-  if (s.mode === 'match') acts.push(['data-extra="match-write"', 'Diese Wörter schreiben']);
-  else if (s.meta?.src?.ganz) acts.push(['data-action="ganz-weiter"', 'Weiter in der Lektion']);
-  else if (s.pool?.length) acts.push(['data-action="again"', 'Noch eine Runde']);
+  if (ganzRun) {
+    if (typeof ganzOffen === 'function' && ganzOffen(s)) acts.push(['data-ws="ganz-weiter"', 'Weiter in der Lektion']);
+  } else if (s.missed.length) acts.push(['data-action="retry"', `Fehler wiederholen (${needN})`]);
+  if (!ganzRun && s.mode === 'match') acts.push(['data-extra="match-write"', 'Diese Wörter schreiben']);
+  else if (!ganzRun && s.pool?.length) acts.push(['data-action="again"', 'Noch eine Runde']);
   acts.push(['data-action="leave"', 'Fertig']);
   // Tagesziel in dieser Runde erreicht: als Teil der Ergebnis-Karte statt als Meldung über den Knöpfen (S9-06)
-  const goal = s.goalHit ? ` <span class="erg-goal">· Tagesziel geschafft</span>` : '';
+  const goal = s.goalHit ? `<p class="erg-goal">Tagesziel geschafft</p>` : '';
   $('main').innerHTML =
-    `<section class="round-result erg glass" style="border-radius:26px" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}${goal}</div>${head}${sub ? `<p class="muted">${sub}</p>` : ''}${typeof ganzStandHTML === 'function' ? ganzStandHTML(s) : ''}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Tipp: Es kommt bald wieder.' : s.assisted + ' Wörter mit Tipp: Sie kommen bald wieder.'}</p>` : ''}${need}<div class="session-actions">${acts.map(([a, t], i) => `<button class="button ${i ? 'secondary' : 'primary'}" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result erg glass" style="border-radius:26px" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${goal}${head}${sub ? `<p class="muted">${sub}</p>` : ''}${ganzHTML}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Tipp: Es kommt bald wieder.' : s.assisted + ' Wörter mit Tipp: Sie kommen bald wieder.'}</p>` : ''}${need}<div class="session-actions">${acts.map(([a, t], i) => `<button class="button ${i ? 'secondary' : 'primary'}" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 document.addEventListener('click', e => {
@@ -949,6 +953,7 @@ document.addEventListener('click', e => {
       // Neues Wort, „Neu für mich“: kein Fehler (Build 9, S9-05). Gilt als gesehen (Stufe 0) und kommt in der Runde
       // einmal zum Auswählen wieder.
       mixSeen(w);
+      (session.seenOnly = session.seenOnly || []).push(w.id);
       requeueWord(session, w, typeof mixDistractors === 'function' && mixDistractors(w, session.pool, 3).length === 3 ? 'choice' : 'cards');
     } else {
       // Kennenlernen (neues Wort in Gemischt): „Gewusst“ zählt wie Erkennen, die Stufe bleibt (LP-3)
