@@ -33,7 +33,11 @@ function instrApply(html, lang) {
   const baseQ = questionHTML;
   questionHTML = function (x, q, i, st) {
     instrCtx = x.language;
-    return instrApply(baseQ(x, q, i, st), x.language).replace(/placeholder="Kurz antworten"/, 'placeholder="' + (instrFor(x.language) === 'de' ? 'Kurz antworten' : INSTR[instrFor(x.language)]['Kurz antworten']) + '"');
+    // Build 9 (S9-16): Die Rückmeldung nach dem Prüfen (richtig/teilweise, Hinweise, „Lösung zeigen“) folgt der
+    // Oberfläche wie die Ergebniskarte darüber; Anweisung, Optionen, Merkkasten und Erklärung bleiben in der Zielsprache.
+    const full = baseQ(x, q, i, st), cut = full.indexOf('<div class="listen-feedback');
+    const html = cut < 0 ? instrApply(full, x.language) : instrApply(full.slice(0, cut), x.language) + full.slice(cut);
+    return html.replace(/placeholder="Kurz antworten"/, 'placeholder="' + (instrFor(x.language) === 'de' ? 'Kurz antworten' : INSTR[instrFor(x.language)]['Kurz antworten']) + '"');
   };
   const baseS = solutionText;
   solutionText = function (q) {

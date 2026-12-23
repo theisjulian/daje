@@ -13221,3 +13221,156 @@ html.is-beamer .listening-layout .rule-fold .rule-table td:nth-child(n + 3) { fo
 .today-side .today-ex { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--label-2); text-align: center; }
 .next-card.is-review .eyebrow { color: var(--green, #2e8b57); }
 .listen-level-note { margin: 4px 0 0; }
+
+/* ===== Build 9 · Übung: Merkkasten-Tabellen, Übungskopf, Querformat (7k-b9-uebung) ===== */
+/* 1. Merkkasten-Tabellen (S9-02, N1). Ursache war „td:first-child { white-space: nowrap }“ zusammen mit
+   „overflow-wrap: anywhere“: Lange erste Zellen nahmen die ganze Breite, die zweite Spalte fiel auf 0 px
+   und brach Buchstabe für Buchstabe. Jetzt: nowrap nur bei kurzer erster Spalte (rt-key, in views.js
+   gesetzt), Umbruch nur zwischen Wörtern, Fließtext-Tabellen (rt-long) stapeln sich in schmalen Rahmen
+   zu Karten (Etikett: Inhalt). Gemessen über alle Merkkästen bei 375/393/834/1194/1440 (tests/uebung.e2e.cjs). */
+.rule-card .rule-body { container-type: inline-size; container-name: rulebody; }
+.rule-card .rule-table td:first-child { white-space: normal; }
+.rule-card .rule-table.rt-key td:first-child { white-space: nowrap; }
+.rule-card .rule-table:not(:has(tr > :nth-child(5))) td,
+.rule-card .rule-table:not(:has(tr > :nth-child(5))) td:first-child { overflow-wrap: break-word; hyphens: manual; }
+.rule-card .rule-table td { vertical-align: top; }
+/* Zwei gleichwertige Spalten (Kontrast imperfetto | passato prossimo): auf breiten Flächen 50/50 */
+.rule-card .rule-table.rt-pair.rt-long { width: 100%; table-layout: fixed; }
+.rule-card .rule-table.rt-pair td:first-child { font-weight: inherit; }
+.rule-card .rule-table tr.rt-headrow td { font-weight: 700; color: var(--label); }
+@container rulebody (max-width: 560px) {
+  .rule-card .rule-table.rt-key:is(.rt-c2, .rt-c3) td:first-child { white-space: normal; }
+  .rule-card .rule-table:not(:has(tr > :nth-child(5))) :is(td, th) { padding-right: 10px; }
+  .rule-card .rule-table.rt-long,
+  .rule-card .rule-table.rt-long :is(thead, tbody, tr, td, th) { display: block; width: auto; }
+  .rule-card .rule-table.rt-long { table-layout: auto; min-width: 0; }
+  .rule-card .rule-table.rt-long thead,
+  .rule-card .rule-table.rt-long tr.rt-headrow { display: none; }
+  .rule-card .rule-table.rt-long tr { padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+  .rule-card .rule-table.rt-long tr:last-child { border-bottom: 0; }
+  .rule-card .rule-table.rt-long td,
+  .rule-card .rule-table.rt-long td:first-child { padding: 1px 0; border: 0; white-space: normal; overflow-wrap: break-word; }
+  .rule-card .rule-table.rt-long:not(.rt-labelled) td:first-child { font-weight: 650; }
+  .rule-card .rule-table.rt-long.rt-labelled td { font-weight: 400; }
+  .rule-card .rule-table.rt-long.rt-labelled td + td { margin-top: 6px; }
+  .rule-card .rule-table.rt-long td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.74em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--label-2);
+  }
+  .rule-card .rule-table.rt-long:not(.rt-labelled) td:nth-child(n + 3) { color: var(--label-2); }
+}
+/* Seitenspalte (ab 900 px): das Raster aus 7k-b8 nur noch für kurze Tabellen; erste Spalte höchstens 45 %. */
+@media (min-width: 900px) {
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) tr { grid-template-columns: minmax(2.2em, fit-content(45%)) minmax(0, 1fr); }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) td:first-child { white-space: normal; overflow-wrap: break-word; }
+  .listening-layout .rule-fold .rule-table.rt-long:not(:has(tr > :nth-child(5))) tr { display: block; padding: 10px 0; }
+  .listening-layout .rule-fold .rule-table.rt-long:not(:has(tr > :nth-child(5))) td { grid-column: auto; grid-row: auto; }
+  .listening-layout .rule-fold .rule-table.rt-long:not(:has(tr > :nth-child(5))) td:nth-child(n + 3) { font-style: normal; }
+  .listening-layout .rule-fold .rule-table.rt-long.rt-labelled:not(:has(tr > :nth-child(5))) :is(thead, tr.rt-headrow) { display: none; }
+}
+/* Breite Tabellen (ab fünf Spalten) wischen weiter: Rand-Schatten als Hinweis bleibt (11336) */
+.rule-card .rule-scroll:not(:has(tr > :nth-child(5))) {
+  background:
+    linear-gradient(to right, var(--glass-solid) 30%, transparent) left / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--glass-solid) 30%, transparent) right / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--label) 14%, transparent), transparent) left / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--label) 14%, transparent), transparent) right / 10px 100% no-repeat scroll;
+}
+/* 2. Themenseite (N2): Übungstitel nie zerdrückt. 8336 hatte „flex: 1; min-width: 0“ und überschrieb die Basis
+   220 px; bei 1350–1800 px schrumpfte der Titel auf 7 px, statt dass die Knöpfe umbrechen. */
+.gr-page .gr-ex-text { flex: 1 1 240px; min-width: min(15em, 100%); }
+.gr-page .gr-ex-actions { flex: 0 1 auto; max-width: 100%; }
+.gr-page .gr-ex-text :is(b, small) { overflow-wrap: break-word; }
+
+/* 3. Übungskopf (UI9-04, S9-19): „Merken“ als Lesezeichen-Symbolknopf 44 × 44, gefüllt wenn gemerkt;
+   Etiketten brechen um statt ausgeblendet zu werden (das Lektions-Etikett war abgeschnitten). */
+.lesson-head .save-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: -6px -6px 0 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--glass-solid) 80%, transparent);
+  color: var(--label-2);
+}
+.lesson-head .save-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linejoin: round; }
+.lesson-head .save-icon.saved { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 35%, var(--hairline)); background: color-mix(in srgb, var(--blue) 10%, var(--glass-solid)); }
+.lesson-head .save-icon.saved svg { fill: currentColor; }
+.lesson-head .save-icon:active { transform: scale(0.94); }
+.lesson-head .save-icon:focus-visible { outline: 3px solid var(--focus, var(--blue)); outline-offset: 2px; }
+@media (max-width: 640px) {
+  body.in-uebung .lesson-chips { flex-wrap: wrap; overflow: visible; mask-image: none; -webkit-mask-image: none; row-gap: 5px; }
+  body.in-uebung .lesson-chips > * { flex: 0 1 auto; min-width: 0; }
+  body.in-uebung .lesson-head .save-icon { margin: -4px -4px 0 0; }
+}
+
+/* 4. Querformat mit wenig Höhe (UI9-02 Übungsseite, UI9-03): iPhone quer 852×393 / 932×430, Stage Manager.
+   Erste Aufgabe im ersten Bild, Korrigieren-Leiste als Kapsel rechts unten (≤ 56 px), nichts im sicheren Rand. */
+@media (max-height: 640px) and (max-width: 1100px) and (orientation: landscape) {
+  body.in-uebung-lern .topbar { display: none; }
+  body.in-uebung .lesson-page { row-gap: 8px; }
+  body.in-uebung .lesson-page > .back-link { margin: 4px 0 0; }
+  body.in-uebung .lesson-head { margin: 0 0 4px; align-items: center; }
+  body.in-uebung .lesson-head .lesson-chips { display: none; }
+  body.in-uebung .lesson-head h1 { font-size: 21px; line-height: 1.15; margin: 0; }
+  body.in-uebung .lesson-head p { display: none; }
+  body.in-uebung .lesson-head .save-icon { margin: 0; }
+  body.in-uebung .rule-fold:not([open]) > summary { display: flex; align-items: baseline; gap: 10px; min-height: 40px; align-content: center; }
+  body.in-uebung .rule-fold:not([open]) > summary .eyebrow { flex: none; margin: 0; }
+  body.in-uebung .rule-fold:not([open]) > summary b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+  body.in-uebung .rule-fold:not([open]) > summary::after { top: 50%; }
+  body.in-uebung .rule-fold:not([open]) { padding-block: 6px; }
+  /* „Aufgaben · n / m beantwortet“ nur für Vorleseprogramme; der Balken darunter zeigt den Stand */
+  body.in-uebung .l-tasks > .tasks-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+  body.in-uebung #listening-form fieldset.q { padding-top: 12px; }
+  body.in-uebung .lesson-page .qsteps { margin: 0 0 4px; }
+  body.in-uebung .listening-layout { gap: 12px; }
+  body.in-uebung .lesson-page .checkbar,
+  :root[data-skin] body.in-uebung .lesson-page .checkbar {
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    padding: 3px;
+    gap: 0;
+    border-radius: 999px;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+  body.in-uebung .lesson-page .checkbar #check-hint { display: none; }
+  body.in-uebung .lesson-page .checkbar .button { width: auto; min-height: 44px; padding-inline: 20px; font-size: 15px; border-radius: 999px; }
+  body.in-uebung .workspace { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+}
+/* Seitenleiste neben der Sensorinsel (Pro Max quer, 861–1100 px): Inhalt aus dem linken sicheren Rand */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .app-shell { grid-template-columns: calc(212px + env(safe-area-inset-left, 0px)) minmax(0, 1fr); }
+  .sidebar { padding-left: calc(14px + env(safe-area-inset-left, 0px)); }
+  .workspace { padding-right: max(25px, env(safe-area-inset-right, 0px)); }
+}
+
+/* 5. Lösungsliste ↔ Lücken (S9-15): falsche Lücken tragen nach dem Prüfen ihre Nummer, das Folgewort ist grau */
+.lesson-page .gap-text sup.gap-n,
+.lesson-page .note-lines sup.gap-n {
+  display: inline-block;
+  min-width: 1.35em;
+  margin: 0 2px 0 4px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: 0.68em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: 0.9em;
+  font-variant-numeric: tabular-nums;
+  color: var(--red, #cc2f3f);
+  background: color-mix(in srgb, var(--red, #cc2f3f) 12%, transparent);
+}
+.listen-feedback .sol-list .sol-next { font-weight: 400; color: var(--label-2); }
