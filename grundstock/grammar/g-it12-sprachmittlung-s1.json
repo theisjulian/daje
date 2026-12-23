@@ -46,7 +46,7 @@
    "grammatik",
    "sprachmittlung"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Inhalte eines längeren Sachtextes zweckgerecht auswählen, ordnen und auf Deutsch wiedergeben"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Deutsch → Italienisch wie im Abitur, Italienisch → Deutsch als Vorübung"
  },
  "grammar": {
   "topic": "it12-sprachmittlung",
@@ -64,7 +64,8 @@
    "explanation": "Prüfe selbst: (1) **Inhalt:** Gründung (um 582 v. Chr., Siedler aus Gela und Rhodos), Blütezeit mit den dorischen Tempeln, Ende der griechischen Stadt (406 zerstört, 210 römisch), heutiger Zustand (Welterbe). Phalaris, die Stadtmauer, Timoleon und die arabische Zeit gehören nicht zu den Fragen. (2) **Zweck und Textsorte:** sachliche Ausstellungstafel mit Überschrift, für Laien verständlich, in zeitlicher Reihenfolge. (3) **Eigene Worte:** deutsche Namensformen (Agrigent, Theron, Empedokles, Karthager) und „v. Chr.“ statt „a.C.“; Fachwörter wie „colonia“ oder „tirannide“ nicht einfach übernommen. (4) **Sprache:** korrektes Deutsch, Sätze nicht wie eine Übersetzung gebaut. In der Abiturprüfung zählt bei der Sprachmittlung der Inhalt 40 % und die sprachliche Leistung 60 % (dort aus dem Deutschen ins Italienische).",
    "type": "open_answer",
    "modelAnswer": "Akragas – eine griechische Stadt auf Sizilien\nAkragas, das heutige Agrigent, wurde um 582 v. Chr. von Siedlern aus dem nahen Gela und von der Insel Rhodos gegründet. Es wurde eine der wichtigsten griechischen Kolonien Siziliens.\nSeine Blütezeit erlebte Akragas unter dem Tyrannen Theron (488–471 v. Chr.), der die Karthager 480 v. Chr. bei Himera besiegte, und vor allem in der Zeit der Demokratie (471–406 v. Chr.), die der Philosoph Empedokles einführte. Damals entstand die Reihe dorischer Tempel auf dem südlichen Hügel.\nNach einem zweiten Krieg gegen Karthago wurde die Stadt 406 v. Chr. zerstört. Ihre alte Macht erreichte sie nie wieder; 210 v. Chr. eroberten sie die Römer und nannten sie Agrigentum.\nHeute ist das Tal der Tempel einer der größten archäologischen Komplexe des Mittelmeerraums und seit 1997 UNESCO-Welterbe.",
-   "lines": 12
+   "lines": 12,
+   "answerLanguage": "de"
   }
  ],
  "reading": {

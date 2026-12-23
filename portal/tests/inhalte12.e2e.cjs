@@ -193,6 +193,46 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  await step('Sprachmittlung IT→DE: Eingabefeld und Musterlösung tragen lang="de", Text lang="it" (echtetexte)', async () => {
+    const { ctx, page } = await fresh();
+    await reset(page, 'g-it11-sprachmittlung-m1');
+    assert.equal(await page.getAttribute('.reading-card', 'lang'), 'it');
+    assert.equal(await page.getAttribute('#listening-form textarea', 'lang'), 'de');
+    await page.fill('#listening-form textarea', 'Die Burg liegt in Apulien bei Andria und ist achteckig gebaut.');
+    await page.click('#listening-form button[type="submit"]');
+    await page.waitForTimeout(200);
+    const langs = await page.$$eval('#listening-form [lang]', els => els.map(e => e.getAttribute('lang')));
+    assert.ok(langs.filter(l => l === 'de').length >= 2, 'Musterlösung mit lang="de": ' + langs.join(','));
+    await ctx.close();
+  });
+
+  await step('Sprachmittlung DE→IT: deutscher Text mit lang="de" und Kopf „Text“, Antwort auf Italienisch (echtetexte)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await reset(page, 'g-it13-sprachmittlung-s2');
+    assert.equal(await page.getAttribute('.reading-card', 'lang'), 'de');
+    assert.match(await page.textContent('.reading-card .eyebrow'), /^Text$/);
+    assert.match(await page.textContent('.reading-card'), /Gastarbeiter/);
+    assert.equal(await page.getAttribute('#listening-form textarea', 'lang'), 'it');
+    assert.match(await page.textContent('#listening-form'), /non tradurre parola per parola/);
+    const w = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(w <= 393, 'waagrechter Überlauf: ' + w);
+    await ctx.close();
+  });
+
+  await step('Leseverstehen mit echtem Text: Richtig/Falsch mit Beleg aus dem Text (echtetexte)', async () => {
+    const { ctx, page } = await fresh();
+    await reset(page, 'g-ecco3-leseverstehen-m1');
+    assert.match(await page.textContent('.reading-card'), /Palio di Siena/);
+    assert.ok((await page.locator('#listening-form fieldset.q').count()) >= 5);
+    // alles beantworten (Auswahl: jeweils die erste Option), sonst wertet „Prüfen“ nicht
+    await page.$$eval('#listening-form fieldset.q', fs => fs.forEach(f => { const r = f.querySelector('input[type=radio]'); if (r) r.click(); }));
+    for (const t of await page.locator('#listening-form textarea').all()) await t.fill('Risposta di prova con parole mie.');
+    await page.click('#listening-form button[type="submit"]');
+    await page.waitForTimeout(200);
+    assert.match(await page.textContent('#listening-form'), /Nel testo: «/);
+    await ctx.close();
+  });
+
   await browser.close();
   server.close();
   if (problems.length) {

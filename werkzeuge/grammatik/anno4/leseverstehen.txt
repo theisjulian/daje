@@ -1,0 +1,67 @@
+#!buch series=Corso_daje volume=4 grade=11 cefr=B1 prefix=it11
+## Build 12-echtetexte · Leseverstehen mit echten Texten (it.wikipedia, CC BY-SA 4.0). Nur wörtliche Auszüge, Kürzungen mit […] markiert.
+@thema leseverstehen | Lehrplan · Leseverstehen |  | Leseverstehen (testi autentici) | 7
+#lehrplan Jgst. 11 · Leseverstehen: authentische Sachtexte global und im Detail verstehen (Commedia dell’arte)
+#regel
+**Leggere un testo autentico:** non devi capire ogni parola.
+- Leggi prima il titolo e le domande: che cosa devi cercare?
+- Leggi il testo una volta per capire il senso generale.
+- Poi cerca nel testo i passaggi che rispondono alle domande.
+- Vero o falso: trova la frase del testo che lo dimostra.
+- Domande aperte: rispondi con parole tue, in frasi complete.
+#regel-de
+**Echte Texte lesen:** Du musst nicht jedes Wort verstehen.
+- Lies zuerst Überschrift und Aufgaben: Was sollst du herausfinden?
+- Lies den Text einmal, um den Gesamtsinn zu erfassen.
+- Such dann gezielt die Stellen, die die Fragen beantworten.
+- Richtig oder falsch: Finde den Satz im Text, der es belegt.
+- Offene Fragen: Antworte in eigenen Worten und in ganzen Sätzen.
+
+%übung mittel | La commedia dell’arte
+#text La commedia dell’arte (Wikipedia, gekürzt)
+La commedia dell'arte è una forma di spettacolo nata in Italia nel XVI secolo, che si distingue da altre forme di teatro del tempo per il professionismo degli attori. È rimasta popolare fino alla metà del XVIII secolo, anni della riforma goldoniana della commedia. Non si trattava di un genere teatrale, bensì di una diversa modalità di produzione degli spettacoli. Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci, detti anche scenari, che fornivano unicamente indicazioni sull'azione e sui lazzi (interventi comici slegati dal resto della commedia, inseriti con il solo scopo di far ridere), mentre il resto dello spettacolo era affidato all'improvvisazione. Un altro elemento caratteristico della commedia dell'arte è la presenza di caratteri fissi, ovvero personaggi con le medesime caratteristiche che si ripetono nelle diverse rappresentazioni. In origine, le rappresentazioni erano tenute all'aperto con una scenografia fatta di pochi oggetti.
+
+All'estero era conosciuta come "Commedia italiana". Nella loro formula spettacolare, i comici della Commedia dell'Arte introdussero un elemento nuovo di portata dirompente e rivoluzionaria: la presenza delle donne sul palcoscenico. In un contratto stipulato con un notaio di Roma il 10 ottobre 1564, si ha la prima apparizione documentata di una donna: la "signora Lucrezia Di Siena" ingaggiata da una compagnia che si proponeva di far commedie nel periodo di carnevale, probabilmente un personaggio di elevata cultura in grado di comporre versi e di suonare strumenti. Solo alla fine del secolo le donne avrebbero preso posto a pieno titolo nelle compagnie teatrali.
+
+La denominazione usata era commedia all'improvviso (o improvvisa), commedia a braccio o commedia degli Zanni.
+
+La commedia dell'arte affonda le sue radici nella tradizione dei giullari e dei saltimbanchi medievali che, in occasione di ricorrenze festive o del carnevale, allietavano corti e piazze con farse, mariazzi (grottesche scenette di vita matrimoniale), "barcellette" (da cui la moderna barzelletta), raccontate e mimate da attori solisti, e con il loro "ridicoloso" modo di parlare, muoversi e vestirsi.
+
+La prima volta che s'incontra la definizione di commedia dell'arte è nel 1750 nella commedia Il teatro comico di Carlo Goldoni. L'autore veneziano parla di quegli attori che recitano "le commedie dell'arte" usando maschere e improvvisando le loro parti. Goldoni usa la parola "arte" nell'accezione di mestiere, professione. Commedia dell'arte dunque come "commedia della professione" o "dei professionisti". […]
+#quelle https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Commedia dell'arte | Wikipedia (it.wikipedia.org) | 2026-11-16 | Text: Voce „Commedia dell'arte“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. November 2026, Version 153400491: https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Che cosa distingueva la commedia dell’arte dalle altre forme di teatro del suo tempo? || Was unterschied die Commedia dell’arte von anderen Theaterformen ihrer Zeit?
+- Gli spettacoli recitati solo in latino.
+- I testi in versi scritti da autori famosi.
+* Il professionismo degli attori.
+>> si distingue da altre forme di teatro del tempo per il professionismo degli attori
+! Gli attori facevano teatro come mestiere. || Die Schauspieler machten Theater als Beruf.
+
+?vf | Gli attori recitavano un copione scritto parola per parola. || Richtig oder falsch? Die Schauspieler spielten ein Wort für Wort ausgeschriebenes Drehbuch.
+falso
+>> Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci
+! Falso. Nel testo: «Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci». Il canovaccio dava solo indicazioni sull’azione; il resto era improvvisato. || Falsch. Der „canovaccio“ gab nur die Handlung vor; der Rest war improvisiert.
+
+?vf | Da uno spettacolo all’altro tornavano gli stessi personaggi con le stesse caratteristiche. || Richtig oder falsch? Von Aufführung zu Aufführung kehrten dieselben Figuren mit denselben Eigenschaften wieder.
+vero
+>> personaggi con le medesime caratteristiche che si ripetono nelle diverse rappresentazioni
+! Vero. Nel testo: «personaggi con le medesime caratteristiche che si ripetono nelle diverse rappresentazioni». Si chiamano «caratteri fissi». || Richtig. Man nennt sie „caratteri fissi“ (feste Typen).
+
+?mc | Che cosa documenta il contratto firmato a Roma il 10 ottobre 1564? || Was belegt der am 10. Oktober 1564 in Rom unterzeichnete Vertrag?
+* La prima donna documentata in una compagnia di attori.
+- Il primo canovaccio scritto.
+- La fondazione del primo teatro coperto.
+>> si ha la prima apparizione documentata di una donna
+! Si tratta della «signora Lucrezia Di Siena». || Es geht um „signora Lucrezia Di Siena“.
+
+?mc | Secondo Goldoni, che cosa significa la parola «arte» in «commedia dell’arte»? || Was bedeutet laut Goldoni das Wort „arte“ in „commedia dell’arte“?
+- Improvvisazione.
+* Mestiere, professione.
+- Pittura e scultura.
+>> Goldoni usa la parola "arte" nell'accezione di mestiere, professione.
+! Quindi «commedia dei professionisti». || Also „Komödie der Berufsschauspieler“.
+
+?frei | Spiega con parole tue come nasceva uno spettacolo della commedia dell’arte. Usa le parole «canovaccio», «lazzi» e «improvvisazione». || Erkläre mit eigenen Worten (auf Italienisch), wie eine Aufführung der Commedia dell’arte entstand. Verwende „canovaccio“, „lazzi“ und „improvvisazione“.
+Gli attori non imparavano un testo a memoria. Avevano un canovaccio, cioè uno schema che diceva solo che cosa succedeva nella storia. Sul palco inventavano le battute, quindi lo spettacolo era in gran parte improvvisazione. In più inserivano i lazzi, piccole scene comiche fuori dalla trama, solo per far ridere il pubblico.
+Zeilen: 5
+! Controlla: hai spiegato tutte e tre le parole, non solo nominate? || Prüfe: Hast du alle drei Begriffe erklärt, nicht nur genannt?

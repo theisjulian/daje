@@ -19,7 +19,7 @@ const hbLetters = 'ABCDEFGHIJKLMNOP';
 // Zielsprache: keine deutsche Klammer. Deutsch: die deutsche Fassung ersetzt die zielsprachige.
 // Lesetext auf dem Blatt: vor den Aufgaben, als eigener Kasten (wird beim Seitenumbruch nicht geteilt, wenn möglich)
 const hbReading = x =>
-  x.reading ? `<li class="hb-reading">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</li>` : '';
+  x.reading ? `<li class="hb-reading"${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</li>` : '';
 const HB_PAPER_HINT = new Set(['matching', 'ordering', 'categorize', 'error_correction', 'speaker_match']);
 /* Build 10 (L8): Offene Aufgabe mit nummerierter Liste im Auftrag („1. prendili … 10. scegli“): Auf Papier steht hinter
    jedem Eintrag die eigene Schreiblinie (wie bei Satzergänzungen), statt Einträge oben und lose Linien darunter. */
@@ -140,7 +140,7 @@ function hbBody(q, t, sol) {
         return `<div class="hb-sc hb-entries">${L.items.map(it => `<div class="hb-sc-row"><b>${esc(it.n)}</b><span>${rich(it.text)} →</span><span class="gp ${sol ? 'filled' : ''}">${sol ? esc(L.model[it.n] || '') : ''}</span></div>`).join('')}</div>`;
       }
       return sol
-        ? `<div class="hb-sol hb-model"><span>${esc(t.model)}</span> ${esc(q.modelAnswer || '–')}</div>`
+        ? `<div class="hb-sol hb-model"><span>${esc(t.model)}</span> ${q.answerLanguage ? `<div lang="${esc(q.answerLanguage)}">${esc(q.modelAnswer || '–')}</div>` : esc(q.modelAnswer || '–')}</div>`
         : '<div class="hb-line"></div>'.repeat(Math.min(12, Math.max(2, q.lines || 4)));
     default:
       return sol

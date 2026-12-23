@@ -331,12 +331,82 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
       assert.ok(s.meta && s.meta.author && s.meta.title && s.meta.site, x.id + ': Quellenangaben unvollständig');
     }
     assert.equal(x.reviewStatus, 'unchecked', x.id + ': noch nicht fachlich geprüft');
+    const deIt = x.reading.language === 'de';
     for (const q of x.questions) {
       assert.equal(q.type, 'open_answer', x.id);
-      assert.match(q.prompt, /nicht Wort für Wort/, x.id + ': Hinweis „sinngemäß“ fehlt');
-      assert.ok(q.modelAnswer.length > 200 && q.explanation.includes('Prüfe selbst'), x.id + ': Musterlösung oder Checkliste fehlt');
+      assert.match(q.prompt, deIt ? /non tradurre parola per parola/ : /nicht Wort für Wort/, x.id + ': Hinweis „sinngemäß“ fehlt');
+      assert.ok(q.modelAnswer.length > 200, x.id + ': Musterlösung fehlt');
+      if (deIt) {
+        // DE→IT wie im Abitur: Aufgabe und Musterlösung auf Italienisch, Checkliste auch auf Deutsch
+        assert.equal(q.answerLanguage, undefined, x.id + ': Antwort auf Italienisch');
+        assert.ok(q.explanation.startsWith('Controlla') && q.explanationHelp.includes('Prüfe selbst') && /40 %.*60 %/.test(q.explanationHelp), x.id + ': Checkliste fehlt');
+        assert.ok(q.promptHelp, x.id + ': deutsche Hilfe zur Aufgabe fehlt');
+      } else {
+        // IT→DE: Antwort und Musterlösung auf Deutsch – Eingabefeld und Lösung tragen lang="de"
+        assert.equal(q.answerLanguage, 'de', x.id + ': answerLanguage „de“ fehlt');
+        assert.ok(q.explanation.includes('Prüfe selbst'), x.id + ': Checkliste fehlt');
+      }
     }
     assert.ok(x.reading.text.includes('[…]'), x.id + ': Auslassungen nicht markiert');
   }
-  console.log('Sprachmittlung (' + sm.length + '): echte Quellen, Lizenz, Kürzung, Prüfstand passed.');
+  const deIt = sm.filter(x => x.reading.language === 'de');
+  assert.ok(deIt.length >= 4, 'Sprachmittlung DE→IT: ' + deIt.length);
+  for (const x of deIt) {
+    assert.ok(x.catalog.grade >= 11, x.id + ': DE→IT ab Jgst. 11');
+    assert.match(x.sources[1].citation, /CC BY-SA 4\.0/, x.id);
+    assert.match(x.sources[1].url, /^https:\/\/de\.wikipedia\.org\/w\/index\.php\?title=.+&oldid=\d+$/, x.id + ': feste Version verlinken');
+  }
+  console.log('Sprachmittlung (' + sm.length + ', davon ' + deIt.length + ' DE→IT): echte Quellen, Lizenz, Kürzung, Sprache, Prüfstand passed.');
+}
+
+// Build 12-echtetexte: Leseverstehen mit echten italienischen Texten, Belegstellen wörtlich im Text
+{
+  const gdir = '../grundstock/grammar';
+  const lv = fs.readdirSync(gdir).filter(f => /-leseverstehen-/.test(f)).map(f => JSON.parse(fs.readFileSync(gdir + '/' + f, 'utf8')));
+  assert.ok(lv.length >= 4, 'Leseverstehen-Pakete: ' + lv.length);
+  const flat = s => s.replace(/\s+/g, ' ');
+  for (const x of lv) {
+    assert.equal(validatePackage(JSON.parse(JSON.stringify(x))).ok, true, x.id);
+    assert.ok(x.catalog.grade >= 10 && x.catalog.grade <= 13, x.id);
+    assert.equal(x.reading.language, undefined, x.id + ': Text auf Italienisch');
+    assert.ok(x.reading.text.split(/\s+/).length >= 250 && x.reading.text.includes('[…]'), x.id + ': echter, gekürzter Text');
+    const ext = x.sources.filter(s => s.kind === 'external');
+    assert.equal(ext.length, 1, x.id);
+    assert.match(ext[0].url, /^https:\/\/it\.wikipedia\.org\/w\/index\.php\?title=.+&oldid=\d+$/, x.id);
+    assert.match(ext[0].citation, /gekürzt.*CC BY-SA 4\.0.*abgerufen am|abgerufen am.*gekürzt.*CC BY-SA 4\.0/, x.id);
+    assert.equal(ext[0].rights, 'cleared', x.id);
+    assert.equal(x.reviewStatus, 'unchecked', x.id);
+    const types = new Set(x.questions.map(q => q.type));
+    for (const t of types) assert.ok(['single_choice', 'true_false', 'open_answer'].includes(t), x.id + ': ' + t);
+    assert.ok(types.has('true_false') && types.has('open_answer'), x.id + ': ISB-Formate');
+    for (const q of x.questions) {
+      if (q.type === 'true_false') {
+        assert.ok(q.evidence, x.id + '/' + q.id + ': Begründung (Belegstelle) fehlt');
+        assert.ok(q.explanation.includes('Nel testo: «'), x.id + '/' + q.id + ': Beleg in der Erklärung fehlt');
+      }
+      if (q.evidence) assert.ok(flat(x.reading.text).includes(flat(q.evidence)), x.id + '/' + q.id + ': Belegstelle nicht wörtlich im Text');
+      if (q.type === 'open_answer') assert.ok(q.modelAnswer && q.modelAnswer.length > 40, x.id + '/' + q.id);
+    }
+  }
+  console.log('Leseverstehen mit echten Texten (' + lv.length + '): Quelle, Lizenz, Belegstellen passed.');
+}
+
+// Sprache einzelner Texte: reading.language und answerLanguage (nur Sprachen der App oder Deutsch)
+{
+  const base = () => JSON.parse(JSON.stringify(fs.readdirSync('../grundstock/grammar').filter(f => /-sprachmittlung-/.test(f)).map(f => JSON.parse(fs.readFileSync('../grundstock/grammar/' + f, 'utf8')))[0]));
+  const a = base(); a.reading.language = 'de'; a.questions[0].answerLanguage = 'de';
+  const ra = validatePackage(a);
+  assert.equal(ra.ok, true);
+  assert.equal(ra.value.reading.language, 'de');
+  assert.equal(ra.value.questions[0].answerLanguage, 'de');
+  const b = base(); b.reading.language = 'xx';
+  assert.equal(validatePackage(b).ok, false, 'unbekannte Textsprache abgelehnt');
+  const c = base(); c.questions[0].answerLanguage = 'klingon';
+  assert.equal(validatePackage(c).ok, false, 'unbekannte Antwortsprache abgelehnt');
+  const d = base(); d.reading.language = d.language; d.questions[0].answerLanguage = d.language;
+  const rd = validatePackage(d);
+  assert.equal(rd.ok, true);
+  assert.equal(rd.value.reading.language, undefined, 'Paketsprache wird nicht doppelt gespeichert');
+  assert.equal(rd.value.questions[0].answerLanguage, undefined);
+  console.log('Textsprache und Antwortsprache im Vertrag passed.');
 }

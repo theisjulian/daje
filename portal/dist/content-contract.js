@@ -2,6 +2,8 @@
 (function (root) {
   'use strict';
   const LANGUAGES = { it: 'Italienisch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' };
+  // Sprachen einzelner Texte (Lesetext, Antwort) – zusätzlich Deutsch für die Sprachmittlung
+  const TEXT_LANGUAGES = [...Object.keys(LANGUAGES), 'de'];
   const QUESTION_TYPES = ['single_choice', 'multiple_choice', 'true_false', 'true_false_ng', 'word_select', 'short_answer', 'gap_fill', 'gap_choice', 'note_fill', 'table_fill', 'error_correction', 'matching', 'speaker_match', 'categorize', 'ordering', 'open_answer', 'sentence_completion'];
   const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
   function validatePackage(input) {
@@ -169,6 +171,11 @@
         const r = obj(a.reading, 'reading');
         out.reading = { text: str(r.text, 'reading.text', 8000) };
         if (r.title !== undefined && r.title !== '') out.reading.title = str(r.title, 'reading.title', 160);
+        // Build 12 (Sprachmittlung DE→IT): Lesetext in einer anderen Sprache als das Paket (z. B. deutscher Ausgangstext).
+        if (r.language !== undefined && r.language !== a.language) {
+          if (!TEXT_LANGUAGES.includes(r.language)) fail('reading.language', TEXT_LANGUAGES.join(', ') + ' erwartet');
+          else out.reading.language = r.language;
+        }
       }
       if (a.kind === 'grammar') {
         // Grammatik: Thema (für den Katalog), Stufe, Merkkasten. origin „original“ = genau aus einem Buch übernommen:
@@ -439,6 +446,11 @@
           });
         } else if (q.type === 'open_answer') {
           z.modelAnswer = str(q.modelAnswer, path + '.modelAnswer', 2000, true);
+          // Build 12 (Sprachmittlung IT→DE): Antwort und Musterlösung in einer anderen Sprache als das Paket.
+          if (q.answerLanguage !== undefined && q.answerLanguage !== a.language) {
+            if (!TEXT_LANGUAGES.includes(q.answerLanguage)) fail(path + '.answerLanguage', TEXT_LANGUAGES.join(', ') + ' erwartet');
+            else z.answerLanguage = q.answerLanguage;
+          }
           if (q.lines !== undefined) {
             if (!Number.isInteger(q.lines) || q.lines < 1 || q.lines > 15) fail(path + '.lines', '1 bis 15 Zeilen erwartet');
             else z.lines = q.lines;

@@ -1,0 +1,155 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-leseverstehen-m1",
+ "title": "Il Palio di Siena",
+ "language": "it",
+ "level": "B1",
+ "description": "Leseverstehen (testi autentici) · Il Palio di Siena · livello medio.",
+ "topics": [
+  "Leseverstehen (testi autentici)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Voce „Palio di Siena“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 4. Dezember 2026, Version 153671572: https://it.wikipedia.org/w/index.php?title=Palio_di_Siena&oldid=153671572, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Palio_di_Siena&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert; drei Punkte einer Aufzählung mit Gedankenstrich gesetzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Palio_di_Siena&oldid=153671572",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Palio_di_Siena&oldid=153671572",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Palio di Siena",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-04"
+   }
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Lehrplan · Leseverstehen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "leseverstehen"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Leseverstehen: authentische Sachtexte global und im Detail verstehen (Tradizioni: Palio di Siena)"
+ },
+ "grammar": {
+  "topic": "ecco3-leseverstehen",
+  "topicTitle": "Leseverstehen (testi autentici)",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 71,
+  "rule": "**Leggere un testo autentico:** non devi capire ogni parola.\n- Leggi prima il titolo e le domande: che cosa devi cercare?\n- Leggi il testo una volta per capire il senso generale.\n- Poi cerca nel testo i passaggi che rispondono alle domande.\n- Vero o falso: trova la frase del testo che lo dimostra.\n- Domande aperte: rispondi con parole tue, in frasi complete.",
+  "ruleHelp": "**Echte Texte lesen:** Du musst nicht jedes Wort verstehen.\n- Lies zuerst Überschrift und Aufgaben: Was sollst du herausfinden?\n- Lies den Text einmal, um den Gesamtsinn zu erfassen.\n- Such dann gezielt die Stellen, die die Fragen beantworten.\n- Richtig oder falsch: Finde den Satz im Text, der es belegt.\n- Offene Fragen: Antworte in eigenen Worten und in ganzen Sätzen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Quante contrade partecipano a ogni Palio?",
+   "evidence": "a ogni Palio partecipano 10 contrade tra le 17 totali",
+   "promptHelp": "Wie viele Contrade (Stadtviertel) nehmen an jedem Palio teil?",
+   "explanation": "Le contrade sono 17, ma a ogni corsa ne partecipano solo 10, scelte in modo che ruotino.",
+   "explanationHelp": "Es gibt 17 Contrade, aber an jedem Rennen nehmen nur 10 teil, so ausgewählt, dass sie sich abwechseln.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Dieci contrade, sempre le stesse."
+    },
+    {
+     "id": "o2",
+     "text": "Dieci delle diciassette contrade, scelte a sorte e secondo un regolamento."
+    },
+    {
+     "id": "o3",
+     "text": "Tutte le diciassette contrade."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q2",
+   "prompt": "Il Palio si corre due volte all’anno, in luglio e in agosto.",
+   "evidence": "il 2 luglio si corre il Palio in onore della Madonna di Provenzano",
+   "promptHelp": "Richtig oder falsch? Der Palio wird zweimal im Jahr gelaufen, im Juli und im August.",
+   "explanation": "Vero. Nel testo: «il 2 luglio si corre il Palio in onore della Madonna di Provenzano». La seconda corsa è il 16 agosto.",
+   "explanationHelp": "Richtig. Das erste Rennen ist am 2. Juli, das zweite am 16. August.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q3",
+   "prompt": "Vince la contrada il cui fantino arriva per primo al traguardo.",
+   "evidence": "Il Palio viene vinto dal cavallo, con o senza fantino",
+   "promptHelp": "Richtig oder falsch? Es gewinnt die Contrada, deren Reiter als Erster ins Ziel kommt.",
+   "explanation": "Falso. Nel testo: «Il Palio viene vinto dal cavallo, con o senza fantino». Conta il cavallo: può vincere anche senza fantino («cavallo scosso»).",
+   "explanationHelp": "Falsch. Es zählt das Pferd: Es kann auch ohne Reiter gewinnen („cavallo scosso“).",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q4",
+   "prompt": "Per quale motivo le associazioni animaliste criticano il Palio?",
+   "evidence": "Tali proteste riguardano soprattutto gli incidenti di gara",
+   "promptHelp": "Warum kritisieren Tierschutzverbände den Palio?",
+   "explanation": "Le proteste riguardano soprattutto gli incidenti e le cadute.",
+   "explanationHelp": "Die Proteste betreffen vor allem Unfälle und Stürze.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Per le cadute durante la corsa, che in alcuni casi hanno causato la morte del cavallo."
+    },
+    {
+     "id": "o2",
+     "text": "Perché la corsa si svolge in piena estate."
+    },
+    {
+     "id": "o3",
+     "text": "Perché i cavalli corrono con i colori delle contrade."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q5",
+   "prompt": "Elenca tre misure che il Comune di Siena ha adottato per proteggere i cavalli. Usa parole tue.",
+   "promptHelp": "Nenne drei Maßnahmen, die die Stadt Siena zum Schutz der Pferde ergriffen hat. Verwende eigene Worte (auf Italienisch).",
+   "explanation": "Bastano tre misure, scritte in frasi brevi.",
+   "explanationHelp": "Drei Maßnahmen in kurzen Sätzen genügen.",
+   "type": "open_answer",
+   "modelAnswer": "1. Prima della corsa una commissione con due veterinari controlla la salute dei cavalli.\n2. A Mociano c’è una pista uguale a Piazza del Campo, dove i cavalli possono allenarsi.\n3. I cavalli troppo vecchi o feriti per correre vengono ospitati in un centro ippico a Radicondoli.",
+   "lines": 4
+  },
+  {
+   "id": "q6",
+   "prompt": "Le associazioni animaliste sono soddisfatte di queste misure? Rispondi in una o due frasi.",
+   "promptHelp": "Sind die Tierschutzverbände mit diesen Maßnahmen zufrieden? Antworte in ein bis zwei Sätzen (auf Italienisch).",
+   "explanation": "Nel testo: «Tali misure vengono giudicate comunque insufficienti».",
+   "explanationHelp": "Im Text steht, dass die Maßnahmen als „unzureichend“ gelten.",
+   "type": "open_answer",
+   "modelAnswer": "No. Alcune associazioni le considerano insufficienti e chiedono ancora che la corsa venga abolita.",
+   "lines": 3
+  }
+ ],
+ "reading": {
+  "title": "Il Palio di Siena (Wikipedia, gekürzt)",
+  "text": "Il Palio di Siena è una competizione fra le diciassette Contrade di Siena nella forma di una giostra equestre di origine medievale.\n\nLa \"carriera\", come viene tradizionalmente chiamata la corsa, si svolge normalmente due volte l'anno: il 2 luglio si corre il Palio in onore della Madonna di Provenzano (festa della Visitazione nel calendario antico) e il 16 agosto quello in onore della Madonna Assunta.\n\nLa corsa si svolge nella piazza centrale Piazza del Campo: a ogni Palio partecipano 10 contrade tra le 17 totali, scelte a sorte e secondo un particolare regolamento che consente la costante rotazione delle partecipanti. […]\n\n[…] Il Palio viene vinto dal cavallo, con o senza fantino, che per primo abbia compiuto tre giri della piazza in senso orario; […] In caso di arrivo di cavallo senza fantino, si parla di cavallo scosso. I fantini e i cavalli corrono con addosso rispettivamente il giubbetto e la \"spennacchiera\" con i colori della contrada.\n\nDa diversi anni, il Palio è oggetto di alcune polemiche da parte delle associazioni animaliste. Tali proteste riguardano soprattutto gli incidenti di gara che provocano rovinose cadute e che, in alcuni casi, hanno portato alla morte del cavallo.\n\n[…] Secondo la Lega Anti Vivisezione, dal 1970 al 2007 sono morti complessivamente 48 cavalli, pari - secondo la LAV - alla media di un cavallo morto all'anno. […]\n\n[…] Negli ultimi decenni il Comune di Siena ha adottato una serie di misure per garantire la salvaguardia dei cavalli prima, durante e dopo la corsa. Tra i provvedimenti presi vi sono:\n\n– una previsita sanitaria obbligatoria, tenuta da una commissione nominata dalla Giunta comunale e formata da due veterinari (tra cui quello comunale), […]\n\n– costruzione di una pista in località Mociano, identica per forma e pendenza a Piazza del Campo. […]\n\n– mantenimento dei cavalli non più in condizioni di correre il Palio (per l'età avanzata o per infortunio) presso il Centro ippico del Corpo Forestale dello Stato \"Il Caggio\" del comune di Radicondoli;\n\nTali misure vengono giudicate comunque insufficienti da alcune associazioni animaliste, che continuano a chiedere l'abolizione della gara. […]"
+ },
+ "reviewStatus": "unchecked"
+}

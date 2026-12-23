@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text: Ministero della Cultura, „Siti italiani del Patrimonio Mondiale UNESCO“, cultura.gov.it (Seite zuletzt aktualisiert 04.01.2023, Listen mit Einträgen bis 2026), abgerufen am 23.12.2026. Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht; aus den beiden Listen nur einzelne Einträge. Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/deed.it), laut Note legali von cultura.gov.it.",
+   "citation": "Text: Ministero della Cultura, „Siti italiani del Patrimonio Mondiale UNESCO“, cultura.gov.it (Seite zuletzt aktualisiert 04.01.2023, Listen mit Einträgen bis 2026), abgerufen am 23.12.2026. Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht; aus den beiden Listen nur einzelne Einträge, mit „·“ aneinandergereiht, Steuerzeichen entfernt, beim Eintrag 2017 der Zusatz „-MIPAAF“ weggelassen. Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/deed.it), laut Note legali von cultura.gov.it.",
    "url": "https://cultura.gov.it/sitiunesco",
    "rights": "cleared",
    "meta": {
@@ -46,7 +46,7 @@
    "grammatik",
    "sprachmittlung"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprachmittlung (Abiturvorbereitung): Kernaussagen eines Sachtextes adressaten- und zweckgerecht auf Deutsch wiedergeben"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprachmittlung (Abitur): Deutsch → Italienisch, Italienisch → Deutsch als Vorübung"
  },
  "grammar": {
   "topic": "it13-sprachmittlung",
@@ -64,7 +64,8 @@
    "explanation": "Prüfe selbst: (1) **Inhalt:** beide Listen mit Jahr und Inhalt erklärt, der Unterschied klar (Orte und Landschaften gegenüber lebendigen Traditionen), Italiens Rolle (die meisten Welterbestätten, 21 immaterielle Einträge), je zwei Beispiele, Zahlen mit Stand. Die lange Aufzählung aller Einträge gehört nicht hinein. (2) **Zweck und Textsorte:** informierender Beitrag für Gleichaltrige mit Überschrift, gegliedert nach den beiden Listen. (3) **Eigene Worte:** Begriffe erklärt statt übersetzt (z. B. „patrimonio immateriale“: Traditionen, die man nicht anfassen kann), Namen deutsch (Ätna, Venedig). (4) **Sprache:** korrektes, flüssiges Deutsch. In der Abiturprüfung zählt bei der Sprachmittlung der Inhalt 40 % und die sprachliche Leistung 60 % (dort aus dem Deutschen ins Italienische).",
    "type": "open_answer",
    "modelAnswer": "Kulturerbe – mehr als Bauwerke\nDie UNESCO führt zwei verschiedene Listen. Das Welterbe geht auf ein Übereinkommen von 1972 zurück. Es schützt Kultur- und Naturstätten von „außergewöhnlichem universellem Wert“: archäologische Stätten, Bauwerke, Altstädte und Kulturlandschaften, aber auch Vulkane, Gebirge und alte Wälder. Kein Land hat so viele Welterbestätten wie Italien, nämlich 62, zum Beispiel Venedig mit seiner Lagune oder den Ätna.\nZum Kulturerbe gehören aber auch lebendige Traditionen, die von Generation zu Generation weitergegeben werden: mündliche Überlieferungen, Sprache, darstellende Künste, Rituale und Feste. Für dieses „immaterielle“ Erbe gibt es seit 2003 ein eigenes Übereinkommen, das Italien 2007 ratifiziert hat. Auf dieser Liste stehen 21 italienische Einträge, etwa die Kunst der neapolitanischen Pizzabäcker und seit 2025 die italienische Küche.\n(Zahlen nach dem Kulturministerium, Stand Dezember 2026)",
-   "lines": 14
+   "lines": 14,
+   "answerLanguage": "de"
   }
  ],
  "reading": {
