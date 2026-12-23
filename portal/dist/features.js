@@ -71,6 +71,7 @@ function startMatching(words) {
 }
 function nextMatchBatch() {
   const s = session;
+  if (s?.mode === 'mix') return mixMatchDone(); // Zuordnen-Block einer gemischten Runde (gemischt.js)
   if (!s || s.mode !== 'match') return;
   if (s.match) s.index += s.match.words.length;
   if (s.index >= s.words.length) return finish();
@@ -99,30 +100,38 @@ function chooseMatch(side, id) {
       w = m.words.find(w => w.id === l);
     if (l === r) {
       m.solved.push(l);
-      if (!m.failed.includes(l)) s.good++;
+      if (!m.failed.includes(l)) {
+        s.good++;
+        if (s.mode === 'mix') mixRecognized(w); // gemischte Runde: zählt fürs Tagesziel (gemischt.js)
+      }
       m.feedback = 'Passt zusammen. Gut verbunden!';
+      window.dajeHaptik?.('richtig'); // nur in der iOS-App belegt
     } else {
       if (!m.failed.includes(l)) {
         m.failed.push(l);
         s.missed.push(w);
       }
       m.feedback = 'Diese beiden passen noch nicht. Wähle ein neues Paar.';
+      window.dajeHaptik?.('falsch');
     }
     m.selectedLeft = null;
     m.selectedRight = null;
   }
+  if (s.mode === 'mix') return renderSession();
   renderMatching();
+}
+/* Ein Feld beim Zuordnen (auch im Zuordnen-Block einer gemischten Runde, gemischt.js) */
+function matchTileHTML(m, w, side) {
+  const solved = m.solved.includes(w.id),
+    selected = m[side === 'left' ? 'selectedLeft' : 'selectedRight'] === w.id;
+  return `<button class="match-tile ${solved ? 'solved' : ''}" data-match-side="${side}" data-match-id="${w.id}" aria-pressed="${selected}" ${solved ? 'disabled' : ''} ${side === 'left' ? `lang="${w.language}"` : ''}>${esc(side === 'left' ? w.target : w.translations[0])}${solved ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
 }
 function renderMatching() {
   const s = session,
     m = s.match;
   if (!m) return;
   const complete = m.solved.length === m.words.length;
-  const cell = (w, side) => {
-    const solved = m.solved.includes(w.id),
-      selected = m[side === 'left' ? 'selectedLeft' : 'selectedRight'] === w.id;
-    return `<button class="match-tile ${solved ? 'solved' : ''}" data-match-side="${side}" data-match-id="${w.id}" aria-pressed="${selected}" ${solved ? 'disabled' : ''} ${side === 'left' ? `lang="${w.language}"` : ''}>${esc(side === 'left' ? w.target : w.translations[0])}${solved ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
-  };
+  const cell = (w, side) => matchTileHTML(m, w, side);
   $('breadcrumb').textContent = 'Zuordnen · Wörter verbinden';
   $('main').innerHTML =
     `<div class="session-header"><div><div class="eyebrow">WÖRTER VERBINDEN</div><h2>Was gehört zusammen?</h2><p>${s.index + m.solved.length} von ${s.words.length} Paaren verbunden</p></div><button class="button secondary" data-action="end">Runde beenden</button></div><div class="progress-track" role="progressbar" aria-label="Verbundene Paare" aria-valuemin="0" aria-valuemax="${s.words.length}" aria-valuenow="${s.index + m.solved.length}"><div class="progress-fill" style="width:${((s.index + m.solved.length) / s.words.length) * 100}%"></div></div><section class="matching-panel glass"><div class="matching-head"><span>${portalLang(config.language)}</span><span>Deutsch</span></div><div class="matching-grid"><div>${m.left.map(w => cell(w, 'left')).join('')}</div><div>${m.right.map(w => cell(w, 'right')).join('')}</div></div><p class="match-feedback" role="status">${complete ? 'Alle Paare gefunden. Pronto!' : esc(m.feedback)}</p>${complete ? '<button class="button primary large" data-extra="match-next">Weiter</button>' : ''}<p class="small muted">Zum Einstieg: Hier erkennst du Wörter wieder. Dieser Modus verändert deine Wiederholungsstufen und dein Tagesziel nicht. Übe danach ohne Auswahl mit Karten oder Schreiben.</p></section>`;

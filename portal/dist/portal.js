@@ -986,7 +986,8 @@ function showVocabularySet(id) {
     ['cards', 'Karten', 'Erinnern und selbst einschätzen'],
     ['write', 'Schreiben', 'Antworten selbst eingeben'],
     ['match', 'Zuordnen', 'Wörter wiedererkennen'],
-    ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden']
+    ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden'],
+    ['mix', 'Gemischt', 'Erkennen, erinnern, schreiben im Wechsel']
   ]
     .map(
       ([mode, title, desc]) =>

@@ -31,7 +31,7 @@ let config = {
     ? params.get('kapitel')
     : '1',
   scope: params.get('umfang') === 'bis' ? 'bis' : 'nur',
-  mode: ['cards', 'write', 'photo', 'definition', 'match'].includes(params.get('modus'))
+  mode: ['cards', 'write', 'photo', 'definition', 'match', 'mix'].includes(params.get('modus'))
     ? params.get('modus')
     : 'cards',
   direction: params.get('richtung') === 'it-de' ? 'it-de' : 'de-it',
@@ -71,7 +71,8 @@ const modeNames = {
   write: 'Schreiben',
   photo: 'Bildimpulse',
   definition: 'Erklärungen',
-  match: 'Zuordnen'
+  match: 'Zuordnen',
+  mix: 'Gemischt'
 };
 const chapterName = () =>
   config.chapter === '1' ? 'Unità 1' : GROUPS.find(g => g[0] === config.chapter)?.[2] || 'Unità 1';
@@ -258,7 +259,8 @@ function home() {
    ['write', 'Schreiben', 'Aus dem Gedächtnis eingeben'],
    ['photo', 'Mit Bildern', 'Das passende Wort finden'],
    ['definition', 'Auf Italienisch', 'Erklärungen verstehen'],
-   ['match', 'Zuordnen', 'Wörter und Bedeutungen verbinden']
+   ['match', 'Zuordnen', 'Wörter und Bedeutungen verbinden'],
+   ['mix', 'Gemischt', 'Erkennen, erinnern, schreiben im Wechsel']
  ]
    .map(
      ([v, l, t]) =>
@@ -266,7 +268,7 @@ function home() {
    )
    .join(
      ''
-   )}</div><div class="settings-row"><label class="field">Runde<select id="round-count">${[5, 10, 20].map(n => `<option value="${n}" ${config.count === n ? 'selected' : ''}>${n} Wörter</option>`).join('')}</select></label><label class="field">Richtung<select id="direction" ${['photo', 'definition', 'match'].includes(config.mode) ? 'disabled' : ''}><option value="de-it" ${config.direction === 'de-it' ? 'selected' : ''}>Deutsch → Italienisch</option><option value="it-de" ${config.direction === 'it-de' ? 'selected' : ''}>Italienisch → Deutsch</option></select></label></div><button class="button primary full large" data-action="start" ${eligible ? '' : 'disabled'}>Runde starten · ${Math.min(config.count, eligible)} Wörter</button><p class="learn-help">${config.mode === 'match' ? 'Paare verbinden, dann ohne Auswahl erinnern. Dieser Modus verändert deine Wiederholungsstufen nicht.' : config.mode === 'photo' ? `${eligible} passende Bildkarten in dieser Auswahl.` : config.mode === 'definition' ? `${eligible} eigene italienische Erklärungen in dieser Auswahl.` : 'Ohne Anmeldung. Dein Fortschritt bleibt auf diesem Gerät.'}</p></section></div>
+   )}</div><div class="settings-row"><label class="field">Runde<select id="round-count">${[5, 10, 20].map(n => `<option value="${n}" ${config.count === n ? 'selected' : ''}>${n} Wörter</option>`).join('')}</select></label><label class="field">Richtung<select id="direction" ${['photo', 'definition', 'match'].includes(config.mode) ? 'disabled' : ''}><option value="de-it" ${config.direction === 'de-it' ? 'selected' : ''}>Deutsch → Italienisch</option><option value="it-de" ${config.direction === 'it-de' ? 'selected' : ''}>Italienisch → Deutsch</option></select></label></div><button class="button primary full large" data-action="start" ${eligible ? '' : 'disabled'}>Runde starten · ${Math.min(config.count, eligible)} Wörter</button><p class="learn-help">${config.mode === 'mix' ? 'Neue Wörter erkennst du zuerst wieder, bekannte schreibst du selbst. Über jeder Karte steht, was als Nächstes kommt.' : config.mode === 'match' ? 'Paare verbinden, dann ohne Auswahl erinnern. Dieser Modus verändert deine Wiederholungsstufen nicht.' : config.mode === 'photo' ? `${eligible} passende Bildkarten in dieser Auswahl.` : config.mode === 'definition' ? `${eligible} eigene italienische Erklärungen in dieser Auswahl.` : 'Ohne Anmeldung. Dein Fortschritt bleibt auf diesem Gerät.'}</p></section></div>
 <p class="load-note">Wortschatz des ersten Lernjahres. <button class="quiet" data-nav="hilfe">Wie lerne ich sinnvoll?</button></p>`;
 }
 /* Wörter nachschlagen: Suche über alle Wortlisten (Lehrwerke, Themenlisten, eigene). */
@@ -435,6 +437,8 @@ function start(custom, mode, meta) {
     missed: [],
     ...info
   };
+  // Gemischt (gemischt.js): Reihenfolge und Übungsart je Wort festlegen
+  if (session.mode === 'mix') Object.assign(session, mixPlan(session.words, words));
   weiterRunde(session, words);
   renderSession();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -477,10 +481,13 @@ function renderSession() {
   if (s.index >= s.words.length) return finish();
   const w = s.words[s.index];
   config.language = w.language || config.language;
+  // Übungsart dieser Karte: in gemischten Runden je Wort (gemischt.js), sonst die der Runde
+  const kind = sessionKind(s);
+  if (kind === 'match') return renderMixMatch();
   const reverse = config.direction === 'it-de',
-    photo = s.mode === 'photo',
-    def = s.mode === 'definition',
-    cards = s.mode === 'cards',
+    photo = kind === 'photo',
+    def = kind === 'definition',
+    cards = kind === 'cards',
     prompt = def ? w.def : reverse ? w.target : w.translations[0],
     answer = photo || def || !reverse ? w.target : w.translations.join(' / ');
   $('breadcrumb').textContent = `${modeNames[s.mode]} · ${w.label}`;
@@ -493,10 +500,15 @@ function renderSession() {
     !cards && !s.checked
       ? `<form class="answer-form" id="answer-form"><label class="small muted" for="answer">${photo || def || !reverse ? 'Auf ' + portalLang(config.language) + (WITH_ARTICLE.test(w.target) ? ', mit Artikel' : '') : 'Auf Deutsch'}</label><input class="answer-input" id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" lang="${photo || def || !reverse ? config.language : 'de'}" placeholder="Deine Antwort" enterkeyhint="done" value="${esc(s.draft || '')}" required><button class="button primary" type="submit">Prüfen</button><button class="button secondary" type="button" data-action="word-hint">Tipp</button></form>`
       : '';
-  const content = photo
+  const choice = kind === 'choice' ? mixChoiceHTML(s, w) : null;
+  const content = choice
+    ? choice.content
+    : photo
     ? `<div class="flashcard photo-card"><img src="${PHOTOS[w.photo].file}" alt="${PHOTOS[w.photo].alt}"><div class="photo-content"><div class="eyebrow">Auf Italienisch?</div>${s.checked ? `<div class="word-display" lang="${config.language}">${esc(answer)}</div>${speakHTML(w)}` : ''}${form}${feedback}</div></div>`
     : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? 'Lösung' : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${s.flipped || reverse || def ? `lang="${config.language}"` : ''}>${esc(cards && s.flipped ? answer : prompt).replace(/\//g, '/<wbr>')}</div>${cards && s.flipped ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
-  const actions = cards
+  const actions = choice
+    ? choice.actions
+    : cards
     ? s.flipped
       ? '<button class="button secondary large" data-rate="no">Nochmal</button><button class="button primary large" data-rate="yes">Gewusst</button>'
       : '<button class="button primary large" data-action="flip">Lösung zeigen</button>'
@@ -504,10 +516,16 @@ function renderSession() {
       ? '<button class="button primary large" data-action="next">Weiter</button>'
       : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>';
   $('main').innerHTML =
-    `<div class="session-top"><button class="close-btn" data-action="end" aria-label="Runde beenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="progress-track" role="progressbar" aria-label="${modeNames[s.mode]}: bearbeitete Karten" aria-valuemin="0" aria-valuemax="${s.words.length}" aria-valuenow="${s.index}"><div class="progress-fill" style="width:${(100 * s.index) / s.words.length}%"></div></div><span class="session-count">${s.index + 1} / ${s.words.length}</span></div><section class="session">${content}<div class="session-actions">${actions}</div></section>`;
+    `${sessionTopHTML(s, s.index, s.index + 1)}<section class="session">${s.mode === 'mix' ? mixKindHTML(s, kind) : ''}${content}<div class="session-actions">${actions}</div>${s.mode === 'mix' ? mixNextHTML(s, kind) : ''}</section>`;
   saveRound();
   sessionFocus(s);
 }
+/* Kopfzeile einer Runde: Schließen, Fortschrittsbalken (done bearbeitet), Zähler „n / gesamt“. */
+function sessionTopHTML(s, done, n) {
+  const total = s.words.length;
+  return `<div class="session-top"><button class="close-btn" data-action="end" aria-label="Runde beenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="progress-track" role="progressbar" aria-label="${modeNames[s.mode]}: bearbeitete Karten" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><div class="progress-fill" style="width:${(100 * done) / total}%"></div></div><span class="session-count">${Math.min(n, total)} / ${total}</span></div>`;
+}
+const sessionKind = s => (s.mode === 'mix' ? s.kinds?.[s.index] || 'cards' : s.mode);
 /* Laufende Wortschatz-Runde übersteht Neuladen (iPhone/iPad laden Seiten im Hintergrund neu).
    Nur Wort-Verweise, nur in sessionStorage dieses Tabs; Bewertungen sind schon gespeichert und werden nicht wiederholt. */
 const ROUND_KEY = 'daje-runde-v1';
@@ -518,7 +536,7 @@ function saveRound() {
     const ids = l => (l || []).map(w => w.id);
     sessionStorage.setItem(
       ROUND_KEY,
-      JSON.stringify({ t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction })
+      JSON.stringify({ t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction, ...(s.mode === 'mix' ? mixSaveFields(s) : {}) })
     );
   } catch {}
 }
@@ -540,6 +558,7 @@ function restoreRound() {
   const pool = r.p ? get(r.p).filter(Boolean) : words;
   if (r.dir === 'de-it' || r.dir === 'it-de') config.direction = r.dir;
   session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean), from: r.fr || null, meta: r.me || null };
+  if (r.m === 'mix' && !mixRestore(session, r, byId)) return (session = null), forgetRound(), false;
   renderSession();
   return true;
 }
@@ -548,7 +567,9 @@ function sessionFocus(s) {
   if (s.checked) return document.querySelector('.session-actions [data-action="next"]')?.focus({ preventScroll: true });
   if (!autoFocusOK()) return;
   // Karten: erster Knopf („Lösung zeigen“, danach „Nochmal“) – Leertaste/Eingabetaste ohne Maus
-  if (s.mode === 'cards') return document.querySelector('.session-actions button')?.focus({ preventScroll: true });
+  const kind = sessionKind(s);
+  if (kind === 'cards') return document.querySelector('.session-actions button')?.focus({ preventScroll: true });
+  if (kind === 'choice') return document.querySelector('.vb-opts .vb-opt')?.focus({ preventScroll: true });
   const inp = $('answer');
   if (!inp) return;
   inp.focus({ preventScroll: true });
@@ -641,11 +662,12 @@ function checkAnswer() {
     raw = $('answer').value.trim();
   if (!raw) return;
   s.draft = raw;
-  const rev = !(s.mode === 'photo' || s.mode === 'definition' || config.direction === 'de-it');
+  const kind = sessionKind(s);
+  const rev = !(kind === 'photo' || kind === 'definition' || config.direction === 'de-it');
   const result = TheisGrading.compare(w, raw, rev, rev ? [] : siblingsOf(w));
   if (result.status === 'hint') {
     s.usedHint = true;
-    s.hint = TheisGrading.hint(w, result.kind, !(s.mode === 'photo' || s.mode === 'definition' || config.direction === 'de-it'));
+    s.hint = TheisGrading.hint(w, result.kind, rev);
     renderSession();
     return;
   }
@@ -706,7 +728,7 @@ function finish() {
   const s = session;
   forgetRound();
   $('main').innerHTML =
-    `<section class="round-result glass" style="border-radius:26px"><div class="eyebrow">RUNDE ABGESCHLOSSEN</div><div class="result-number">${s.good} / ${s.words.length}</div><h1>Un passo avanti.</h1><p class="muted">${s.mode === 'cards' ? 'So viele Antworten hast du als gekonnt eingeschätzt.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden. Zuordnen trainiert das Wiedererkennen und verändert deine Wiederholungsstufen nicht.' : 'So viele Antworten hast du richtig eingegeben.'}${s.mode === 'match' ? ' Probiere danach Schreiben: Findest du die Wörter auch ohne Auswahl?' : ''}</p>${s.assisted ? `<p class="small muted">${s.assisted} Antworten mit Hilfestellung. Dafür steigt die Wiederholungsstufe nicht.</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${s.missed.length ? '<button class="button primary" data-action="retry">Schwierige Wörter noch einmal</button>' : ''}${s.pool?.length && s.mode !== 'match' ? `<button class="button ${s.missed.length ? 'secondary' : 'primary'}" data-action="again">Noch eine Runde</button>` : ''}${s.mode === 'match' ? '<button class="button primary" data-extra="match-write">Diese Wörter schreiben</button>' : ''}<button class="button secondary" data-action="leave">Zur Auswahl</button><button class="button secondary" data-nav="fortschritt">Mein Fortschritt</button></div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result glass" style="border-radius:26px"><div class="eyebrow">RUNDE ABGESCHLOSSEN</div><div class="result-number">${s.good} / ${s.words.length}</div><h1>Un passo avanti.</h1><p class="muted">${s.mode === 'mix' ? 'So viele Wörter hast du auf Anhieb gewusst.' : s.mode === 'cards' ? 'So viele Antworten hast du als gekonnt eingeschätzt.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden. Zuordnen trainiert das Wiedererkennen und verändert deine Wiederholungsstufen nicht.' : 'So viele Antworten hast du richtig eingegeben.'}${s.mode === 'match' ? ' Probiere danach Schreiben: Findest du die Wörter auch ohne Auswahl?' : ''}</p>${s.mode === 'mix' ? mixSummaryHTML(s) : ''}${s.assisted ? `<p class="small muted">${s.assisted} Antworten mit Hilfestellung. Dafür steigt die Wiederholungsstufe nicht.</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${s.missed.length ? '<button class="button primary" data-action="retry">Schwierige Wörter noch einmal</button>' : ''}${s.pool?.length && s.mode !== 'match' ? `<button class="button ${s.missed.length ? 'secondary' : 'primary'}" data-action="again">Noch eine Runde</button>` : ''}${s.mode === 'match' ? '<button class="button primary" data-extra="match-write">Diese Wörter schreiben</button>' : ''}<button class="button secondary" data-action="leave">Zur Auswahl</button><button class="button secondary" data-nav="fortschritt">Mein Fortschritt</button></div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-nav],[data-action=flip]');
@@ -775,7 +797,7 @@ document.addEventListener('click', e => {
     session.hint = TheisGrading.hint(
       session.words[session.index],
       undefined,
-      !(session.mode === 'photo' || session.mode === 'definition' || config.direction === 'de-it'),
+      !(['photo', 'definition'].includes(sessionKind(session)) || config.direction === 'de-it'),
       session.hintLevel
     );
     return renderSession();
