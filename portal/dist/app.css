@@ -13384,3 +13384,16 @@ html.is-beamer .listening-layout .rule-fold .rule-table td:nth-child(n + 3) { fo
 .lesson-page .q-help[lang],
 .lesson-page .listen-feedback p[lang] { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
 .lesson-page :is(.gap-text, .q-options, .opt-text, .sol-list, .rule-table) { hyphens: manual; -webkit-hyphens: manual; }
+
+/* 7. Zuordnen in Gruppen (beim Prüfen gefunden, iPad hoch 834 und Seitenspalte): Die Knopfgruppe nahm als
+   „auto“-Spalte ihre ganze Breite, der Satz fiel auf 0 px (ein Wort je Zeile, Knöpfe darüber). Jetzt richtet
+   sich die Zeile nach ihrem Rahmen: unter 900 px Satz oben, Knöpfe als volle Leiste darunter. */
+.lesson-page .q-options:has(> .cat-row) { container-type: inline-size; container-name: catq; }
+@container catq (max-width: 899px) {
+  .lesson-page .cat-row { grid-template-columns: minmax(0, 1fr); }
+  .lesson-page .cat-opts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; justify-content: stretch; }
+  .lesson-page .cat-opt span { width: 100%; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; min-height: 44px; padding: 6px 8px; box-sizing: border-box; }
+}
+@container catq (min-width: 900px) {
+  .lesson-page .cat-row { grid-template-columns: minmax(14em, 1fr) minmax(0, auto); }
+}

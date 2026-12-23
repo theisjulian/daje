@@ -609,6 +609,30 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  await step('Zuordnen in Gruppen: Satz nie zusammengedrückt, Knöpfe nie über dem Satz – 375/834/1194/1440 (Build 9, beim Prüfen gefunden)', async () => {
+    for (const vp of [{ width: 375, height: 667 }, { width: 834, height: 1194 }, { width: 1194, height: 834 }, { width: 1440, height: 900 }]) {
+      const { ctx, page } = await fresh({ viewport: vp, touch: vp.width < 1300 });
+      const bad = await page.evaluate(async () => {
+        const ids = contentList('grammar').filter(x => x.questions.some(q => q.type === 'categorize')).slice(0, 6).map(x => x.id);
+        const out = [];
+        for (const id of ids) {
+          openListening(id);
+          setFocusMode(false);
+          await new Promise(r => setTimeout(r, 30));
+          for (const row of document.querySelectorAll('.cat-row')) {
+            if (!row.offsetHeight) continue; // Aufgabe im Fokus-Modus gerade nicht sichtbar
+            const t = row.querySelector('.cat-text').getBoundingClientRect();
+            const o = row.querySelector('.cat-opts').getBoundingClientRect();
+            if (t.width < 150 || (o.top < t.bottom - 1 && o.left < t.right - 1)) out.push(`${id}: Satz ${Math.round(t.width)} px`);
+          }
+        }
+        return [...new Set(out)].slice(0, 4);
+      });
+      assert.deepEqual(bad, [], vp.width + ' px');
+      await ctx.close();
+    }
+  });
+
   await step('Keine Seiten- oder Konsolenfehler', async () => {
     assert.deepEqual(problems, []);
   });
