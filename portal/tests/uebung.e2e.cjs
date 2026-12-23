@@ -679,6 +679,117 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  await step('Lückentext dichter (AL-01): Zeilenhöhe ≤ 1,9, Trefferfläche der Lücken 44 px, langer Text ≥ 25 % kürzer als mit 2,55 – 375×667 und 393×852', async () => {
+    for (const vp of [{ width: 375, height: 667 }, { width: 393, height: 852 }]) {
+      const { ctx, page } = await fresh({ viewport: vp, touch: true });
+      for (const id of ['g-daje-b1b2-069', 'g-daje-b1b2-074']) {
+        await page.evaluate(id => openListening(id, false), id);
+        await page.waitForTimeout(150);
+        const r = await page.evaluate(() => {
+          const f = document.querySelector('#listening-form fieldset.q');
+          const t = f.querySelector('.gap-text');
+          const h = f.getBoundingClientRect().height;
+          const lh = parseFloat(getComputedStyle(t).lineHeight) / parseFloat(getComputedStyle(t).fontSize);
+          const hits = [...f.querySelectorAll('input.gap, .gc-o')].slice(0, 6).map(el => {
+            if (el.tagName === 'INPUT') return el.getBoundingClientRect().height;
+            const a = getComputedStyle(el, '::after');
+            return el.getBoundingClientRect().height - parseFloat(a.top) - parseFloat(a.bottom);
+          });
+          // Gegenprobe: alte Zeilenhöhe 2,55 mit 38-px-Lücken (Stand Build 10)
+          const st = document.createElement('style');
+          st.textContent = '.lesson-page .gap-text{line-height:2.55!important} :root .lesson-page .q input.gap:not(.cell){height:38px!important;border-width:0!important;margin-block:0!important;vertical-align:1px!important} :root[data-skin] .lesson-page .gap-text .gc{margin-block:3px!important;padding:3px!important} .lesson-page .gap-text :is(.gc-o,.gc-pick){min-height:40px!important}';
+          document.head.append(st);
+          const old = f.getBoundingClientRect().height;
+          st.remove();
+          return { h, old, lh, hits };
+        });
+        assert.ok(r.lh <= 1.9, id + ': Zeilenhöhe ' + r.lh);
+        assert.ok(r.h <= r.old * 0.75, `${id} ${vp.width}: ${Math.round(r.h)} statt ${Math.round(r.old)} px`);
+        r.hits.forEach(v => assert.ok(v >= 44, id + ': Trefferfläche ' + v));
+      }
+      await ctx.close();
+    }
+  });
+
+  await step('Lücken-Leiste über der Tastatur (AL-04): Lücke 3 / n, Akzente, ‹ ›, Fertig; Lücke bei ~30 % der sichtbaren Höhe – 375×667 und 393×852', async () => {
+    for (const [vp, kb] of [[{ width: 375, height: 667 }, 260], [{ width: 393, height: 852 }, 336]]) {
+      const { ctx, page } = await fresh({ viewport: vp, touch: true });
+      await page.evaluate(() => openListening('g-daje-b1b2-069', false));
+      await page.waitForTimeout(200);
+      const g = page.locator('#listening-form input[data-part="g5"]');
+      await g.scrollIntoViewIfNeeded();
+      await g.tap();
+      // Bildschirmtastatur nachgebildet: sichtbare Höhe kleiner (wie App mit resize = native bzw. visualViewport)
+      await page.setViewportSize({ width: vp.width, height: vp.height - kb });
+      await page.waitForTimeout(400);
+      const m = () =>
+        page.evaluate(() => {
+          const a = document.activeElement.getBoundingClientRect();
+          const b = document.getElementById('ll-bar');
+          const br = b.getBoundingClientRect();
+          return { part: document.activeElement.dataset.part, rel: a.top / (innerHeight - br.height), barTop: br.top, barBottom: br.bottom, vh: innerHeight, hidden: b.hidden, pos: b.querySelector('.ll-short').textContent, wide: document.documentElement.scrollWidth };
+        });
+      let r = await m();
+      assert.equal(r.hidden, false, 'Leiste sichtbar');
+      assert.equal(r.pos, '5 / 19');
+      assert.ok(Math.abs(r.barBottom - r.vh) <= 1, 'Leiste an der Tastaturkante: ' + r.barBottom + '/' + r.vh);
+      assert.ok(r.rel > 0.15 && r.rel < 0.45, 'Lücke bei ' + r.rel.toFixed(2));
+      assert.ok(r.wide <= vp.width, 'kein waagerechtes Scrollen');
+      await page.keyboard.type('x');
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(250);
+      r = await m();
+      assert.equal(r.part, 'g6');
+      assert.ok(r.rel > 0.15 && r.rel < 0.45, 'nach Enter bei ' + r.rel.toFixed(2));
+      await page.locator('#ll-bar [data-vb-key="è"]').tap();
+      assert.equal(await page.evaluate(() => [document.activeElement.dataset.part, document.activeElement.value].join(':')), 'g6:è');
+      assert.match(await page.evaluate(() => lessonProgress().answers.q1), /"g6":"è"/);
+      await page.locator('#ll-bar [data-ll="next"]').tap();
+      await page.waitForTimeout(150);
+      assert.equal((await m()).part, 'g7');
+      await page.locator('#ll-bar [data-ll="prev"]').tap();
+      await page.waitForTimeout(150);
+      assert.equal((await m()).pos, '6 / 19');
+      await page.locator('#ll-bar [data-ll="done"]').tap();
+      await page.waitForTimeout(200);
+      assert.deepEqual(await page.evaluate(() => [document.activeElement.tagName, document.getElementById('ll-bar').hidden]), ['BODY', true]);
+      await ctx.close();
+    }
+    // Maus und Trackpad: keine Leiste
+    const { ctx, page } = await fresh();
+    await page.evaluate(() => openListening('g-daje-b1b2-069', false));
+    await page.click('#listening-form input[data-part="g2"]');
+    await page.waitForTimeout(150);
+    assert.equal(await page.evaluate(() => !document.getElementById('ll-bar') || document.getElementById('ll-bar').hidden), true);
+    await ctx.close();
+  });
+
+  await step('Fortschritt in der Korrigieren-Leiste (AL-08): „n / m ausgefüllt“, „Lücke k von m“ im Fokus, Tipp → nächste leere Lücke; Tabelle „-zione“ ohne Umbruch (AL-19)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => openListening('g-daje-b1b2-069', false));
+    await page.waitForTimeout(200);
+    const s = () => page.$eval('#listening-form .checkbar .cb-prog-s', e => e.textContent);
+    assert.equal(await s(), '0 / 19 ausgefüllt');
+    assert.equal(await page.$eval('#listening-form .checkbar', e => e.classList.contains('is-early')), true);
+    await page.evaluate(() => ['g1', 'g2'].forEach(k => { const el = document.querySelector(`[data-part="${k}"]`); el.value = 'x'; el.dispatchEvent(new Event('input', { bubbles: true })); }));
+    await page.waitForTimeout(100);
+    assert.equal(await s(), '2 / 19 ausgefüllt');
+    const box = await page.$eval('#listening-form .checkbar', e => { const r = e.getBoundingClientRect(); return [r.bottom, innerHeight]; });
+    assert.ok(box[0] <= box[1], 'Leiste im Bild');
+    await page.tap('#listening-form .cb-prog');
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.part), 'g3');
+    assert.equal(await page.$eval('#listening-form .cb-prog-t', e => e.textContent), 'Lücke 3 von 19');
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.evaluate(() => openListening('g-ecco2-avverbi-formazione-m2', false));
+    await page.waitForTimeout(200);
+    const td = await page.$$eval('.fill-table td.tf-affix', l => l.map(e => e.getBoundingClientRect().height));
+    assert.ok(td.length >= 10, 'Affix-Zellen markiert');
+    const one = await page.$eval('.fill-table td.tf-affix', e => e.getClientRects().length && e.firstChild && (() => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects().length; })());
+    assert.equal(one, 1, '„-zione“ in einer Zeile');
+    await ctx.close();
+  });
+
   await step('Keine Seiten- oder Konsolenfehler', async () => {
     assert.deepEqual(problems, []);
   });

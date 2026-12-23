@@ -1011,7 +1011,7 @@ function questionHTML(x, q, index, state) {
         r =>
           `<tr>${r
             .map((c, k) => {
-              if (typeof c === 'string') return `<td>${esc(c)}</td>`;
+              if (typeof c === 'string') return `<td${/^-\S{1,12}$|^\S{1,12}-$/.test(c.trim()) ? ' class="tf-affix"' : ''}>${esc(c)}</td>`; // „-zione“, „in-“: nie am Bindestrich umbrechen (AL-19)
               const val = ownPart(parts, c.id) ? parts[c.id] : '';
               return `<td><input class="gap cell${mark(sameAnswer(c.acceptedAnswers, val))}${nearCls(c.id)}" data-listen-part="${q.id}" data-part="${c.id}" value="${esc(val)}" maxlength="80" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="${esc(q.columns[k])}"></td>`;
             })
