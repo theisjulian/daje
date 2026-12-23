@@ -14550,3 +14550,289 @@ body.ll-on #toast { display: none; }
 /* Hintergrund beim Blatt nur leicht abdunkeln, nicht weichzeichnen: Feld bzw. Lücke bleibt darüber lesbar */
 .ix-blatt::backdrop { background: rgba(20, 16, 40, 0.16) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .ix-blatt[open] { box-shadow: 0 -12px 40px -12px rgba(40, 24, 96, 0.35); }
+
+/* ===== Build 12 · Leisten (7k-b12-leisten): eine untere Werkzeugleiste, eine Blatt-Familie, eine Stapelreihenfolge =====
+ * layout.js, luecken-leiste.js, blatt.js (dajeBlatt). Stapelreihenfolge (UI12-03), von unten nach oben – nie zwei
+ * schwebende Teile übereinander:
+ *   Inhalt → Korrigieren-/Werkzeugleiste (sticky z 4; offene Tastatur: im Fluss, body.kb-open)
+ *   → Mini-Player (fixed z 43; offene Tastatur: klein) → Text-/Merkkasten-Blatt (z 45; offene Tastatur: endet an der
+ *   Lücken-Leiste) → Lücken-Leiste (z 90, nur mit Fokus in einer Lücke) → modale Blätter (Top-Layer; Lücken-Leiste aus).
+ * Inhalt: 1. Werkzeuge in der Leiste  2. Blatt-Familie  3. Lücken-Leiste  4. iPhone quer  5. Mini-Player
+ *         6. ein Zähler  7. Sortierstapel im Fokus-Modus  8. Popover am Feld (iPad)  9. Fragen vorab lesen  10. große Schrift
+ */
+
+/* 1. Werkzeuge (Text · Merkkasten) in der Korrigieren-Leiste; im Fokus-Modus eigene mitlaufende Gruppe (UI12-05) */
+.ex-werkzeuge { display: flex; flex: none; gap: 4px; order: -1; }
+.ex-wz[hidden] { display: none; }
+.ex-wz {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--label, #000) 6%, transparent);
+  color: var(--label, #1d1d1f);
+  font: 600 14px/1 var(--font, inherit);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ex-wz svg { flex: none; }
+.ex-wz[aria-expanded='true'] { background: var(--blue); color: var(--on-accent, #fff); }
+.ex-wz:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 60%, transparent); outline-offset: 1px; }
+.ex-wz-t { display: none; }
+@media (min-width: 700px) {
+  /* Beschriftung nur in der eigenen Gruppe (Fokus-Modus); in der Korrigieren-Leiste reicht das Symbol mit Namen,
+     sonst wird die Kapsel rechts zu breit und deckt im Querformat Antworten ab (UI9-03/UI12-04) */
+  .ex-werkzeuge.is-frei .ex-wz { padding: 0 14px 0 11px; }
+  .ex-werkzeuge.is-frei .ex-wz-t { display: inline; }
+}
+@media (max-width: 699px) {
+  /* iPhone: eine Leiste über die volle Breite: [≡] [💡] · 3 / 10 ▬ · [Antworten korrigieren] */
+  :root[data-skin] body.in-uebung .lesson-page .checkbar.has-wz,
+  body.in-uebung .lesson-page .checkbar.has-wz {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-left: 0;
+    gap: 4px;
+    padding: 3px;
+  }
+  body.in-uebung .lesson-page .checkbar.has-wz .ex-wz { padding: 0; width: 44px; }
+  body.in-uebung .lesson-page .checkbar.has-wz .ex-werkzeuge { gap: 2px; }
+  :root body.in-uebung .lesson-page .checkbar.has-wz > .button { padding-inline: 12px; }
+  /* Passt „Antworten korrigieren“ nicht mehr daneben (große Schrift), rutscht der Knopf in eine eigene Zeile */
+  body.in-uebung .lesson-page .checkbar.has-wz .cb-prog { flex: 1 1 0; min-width: 38px; padding-inline: 4px 2px; }
+  body.in-uebung .lesson-page .checkbar.has-wz > .button { flex: 1 0 auto; margin-left: auto; }
+}
+.ex-werkzeuge.is-frei {
+  position: sticky;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  width: fit-content;
+  margin: 0 0 8px auto;
+  padding: 3px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline, #0002);
+  background: var(--glass-solid, #fff);
+  box-shadow: 0 6px 22px rgb(20 20 40 / 0.16), 0 1px 2px rgb(20 20 40 / 0.08);
+}
+.ex-werkzeuge.is-frei .ex-wz { background: transparent; }
+.ex-werkzeuge.is-frei .ex-wz[aria-expanded='true'] { background: var(--blue); }
+body.ex-blatt-unten .ex-werkzeuge.is-frei { visibility: hidden; }
+/* Schmale Leiste bzw. große Schrift: nur die Zahl „3 / 10“ über dem Balken, nichts abgeschnitten (UI12-12/S12-15) */
+.checkbar .cb-prog-n { display: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  /* Mit Werkzeugen: „ausgefüllt“ zeigt der Balken, die Zahl reicht (VoiceOver liest den ganzen Satz aus .cb-prog-t);
+     die Kapsel bleibt so im Querformat/Stage Manager in der rechten Hälfte (UI9-03) */
+  body.in-uebung .lesson-page .checkbar.has-wz .cb-prog-s { display: none !important; }
+  body.in-uebung .lesson-page .checkbar.has-wz .cb-prog-n { display: block; }
+  body.in-uebung .lesson-page .checkbar.has-wz .cb-prog-bar { min-width: 28px; }
+}
+/* Sortierstapel: eine Karte mit großen Knöpfen – die Leiste läuft dort nicht mit (sie lag bei großer Schrift auf
+   den Kategorie-Knöpfen), sie steht nach dem Stapel (UI12-12) */
+@media (max-width: 699px) {
+  body.in-uebung .lesson-page #listening-form:has(.cat-stapel:not(.is-alle)) > .checkbar { position: relative; bottom: auto !important; }
+}
+
+/* 2. Eine Blatt-Familie (UI12-06): Text-/Merkkasten-Blatt sieht aus wie dajeBlatt – Ecken 28 px, Griff, Augenbraue
+   + Titel, runder ×-Knopf, deckender Hintergrund (kein Text schimmert durch), gleiche Einblendung. Zwei Stufen. */
+.ex-blatt {
+  --ex-blatt-h: min(50vh, 520px);
+  --ex-blatt-h: min(50dvh, 520px);
+  height: var(--ex-blatt-h);
+  background: var(--grp-bg, var(--glass-solid, #fff));
+  border-top: 0.5px solid var(--hairline, #0002);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -12px 40px -12px rgba(40, 24, 96, 0.35);
+}
+.ex-blatt.is-gross { --ex-blatt-h: calc(100vh - max(env(safe-area-inset-top, 0px), 20px) - 40px); --ex-blatt-h: calc(100dvh - max(env(safe-area-inset-top, 0px), 20px) - 40px); }
+.ex-blatt-griff {
+  position: relative;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ex-blatt-griff::before { content: ''; position: absolute; left: 50%; top: -6px; width: 120px; height: 40px; transform: translateX(-50%); }
+.ex-blatt-griff .sheet-grip { margin: 6px auto 0; }
+.ex-blatt-griff:focus-visible { outline: none; }
+.ex-blatt-griff:focus-visible .sheet-grip { outline: 3px solid color-mix(in srgb, var(--blue) 60%, transparent); outline-offset: 3px; }
+.ex-blatt .blatt-kopf { display: flex; align-items: flex-start; gap: 12px; padding: 6px 16px 10px 22px; }
+.ex-blatt .blatt-titel { flex: 1; min-width: 0; }
+.ex-blatt h2 { margin: 0; font-size: 13px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--label-2); outline: none; }
+.ex-blatt .blatt-unter { margin: 3px 0 0; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--label); }
+.ex-blatt .blatt-unter[hidden] { display: none; }
+.ex-blatt .dlg-x { margin: -4px -6px 0 auto; }
+.ex-blatt .ex-blatt-inhalt { padding-top: 0; }
+.ex-blatt.is-seite { border-radius: 28px 0 0 28px; border-top: 0; box-shadow: -12px 0 40px -12px rgba(40, 24, 96, 0.35); }
+.ex-blatt.is-seite .ex-blatt-griff { visibility: hidden; height: 12px; }
+:root[data-textsize] .ex-blatt > :not(.ex-blatt-griff) { zoom: var(--text-zoom, 1); }
+body.ex-blatt-unten .lesson-page { padding-bottom: calc(min(50dvh, 520px) + 24px) !important; }
+.ex-blatt-dim { position: fixed; inset: 0; z-index: 44; background: rgba(20, 16, 40, 0.16); }
+.ex-blatt-dim[hidden] { display: none; }
+/* iPad ab 900 px: Merkkasten schiebt die Aufgabe zur Seite statt sie zu verdecken (Inspektor, UI12-08b) */
+@media (min-width: 900px) {
+  body.ex-blatt-schiebt .lesson-page { padding-right: calc(min(400px, 50vw) + 8px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ex-blatt { transition: height 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .ex-blatt.is-rein { animation: ix-blatt-rein 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .ex-blatt.is-seite.is-rein { animation-name: ex-seite-rein; }
+  .ex-blatt-dim:not([hidden]) { animation: ix-blatt-dunkel 0.24s ease-out both; }
+}
+@keyframes ex-seite-rein { from { transform: translateX(40px); opacity: 0.4; } }
+/* Offene Tastatur: Blatt zwischen Lücke und Lücken-Leiste (luecken-leiste.js setzt --ll-blatt-top/-h) */
+body.ll-on .ex-blatt:not(.is-seite) {
+  top: var(--ll-blatt-top, auto);
+  bottom: auto;
+  height: var(--ll-blatt-h, 40vh);
+  border-radius: 22px 22px 0 0;
+  padding-bottom: 0;
+  transition: none;
+}
+body.ll-on .ex-blatt:not(.is-seite) .ex-blatt-griff { visibility: hidden; height: 10px; }
+
+/* 3. Lücken-Leiste: Ziele 44 px ohne tote Lücken (UI12-10), Position für VoiceOver (UI12-09), Taste „Text“ */
+.ll-bar { gap: 0; padding-block: 2px; font-size: calc(16px * min(var(--text-zoom, 1), 1.2)); }
+.ll-bar .ll-text { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--blue); cursor: pointer; }
+.ll-bar .ll-text[hidden] { display: none; }
+.ll-bar .ll-text[aria-expanded='true'] { background: color-mix(in srgb, var(--blue) 14%, transparent); }
+.ll-bar .ll-step { width: 44px; height: 44px; font-size: 1.75em; }
+.ll-bar .ll-pos { font-size: 0.875em; }
+.ll-bar .ll-keys { gap: 0; }
+.ll-bar .ll-key {
+  position: relative;
+  z-index: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 52px;
+  height: 44px;
+  min-height: 44px;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 1.15em;
+}
+.ll-bar .ll-key::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px 2px;
+  border-radius: 8px;
+  background: var(--glass-solid, #fff);
+  border: 0.5px solid var(--hairline, #0002);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.12);
+}
+.ll-bar .ll-key:active::before { background: color-mix(in srgb, var(--blue) 16%, var(--glass-solid, #fff)); }
+.ll-bar .ll-done { min-width: 44px; height: 44px; font-size: 1em; display: grid; place-items: center; }
+.ll-done-i { display: none; }
+@media (max-width: 429px) {
+  /* iPhone: Zahl nur für VoiceOver (die Lücke ist ohnehin markiert), „Fertig“ als ✓ – Platz für die Akzente */
+  .ll-bar .ll-long { display: inline; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ll-bar .ll-short { display: none; }
+  .ll-bar .ll-pos { min-width: 0; }
+  .ll-bar .ll-done { padding: 0; width: 44px; }
+  .ll-done-t { display: none; }
+  .ll-done-i { display: block; }
+}
+body:has(dialog[open]) .ll-bar { display: none; }
+
+/* 4. iPhone quer (UI12-04): Korrigieren-Leiste beim Scrollen nach unten weg, nach oben bzw. am Ende wieder da */
+@media (max-height: 500px) and (min-width: 700px) and (pointer: coarse) {
+  body.in-uebung .lesson-page #listening-form > .checkbar { transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s; }
+  body.in-uebung.cb-weg .lesson-page #listening-form > .checkbar { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px))); opacity: 0; pointer-events: none; }
+  html:has(body.in-uebung) { scroll-padding-bottom: 76px; }
+}
+@media (max-height: 500px) and (min-width: 700px) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
+  body.in-uebung .lesson-page #listening-form > .checkbar { transition: none; }
+}
+
+/* iPhone Pro Max quer 932×430 (Build 11 gefunden): Kapsel mit „width: fit-content“ und Größen-Container (ab 900 px)
+   schrumpfte auf 8 px, „Antworten korrigieren“ lag außerhalb des Bilds. Hier keine Container-Abfrage. */
+@media (min-width: 900px) and (max-height: 640px) and (max-width: 1100px) and (orientation: landscape) {
+  .lesson-page .checkbar.has-prog { container-type: normal; }
+}
+
+/* 5. Mini-Player: × 44 × 44 (UI12-10); bei offener Tastatur klein, damit die Zeile der Lücke frei bleibt (UI12-03) */
+:root { --mini-b: min(46vw, 320px); }
+body.ll-on { --mini-b: 136px; }
+#youtube-container.ex-mini-video { width: var(--mini-b); }
+.ex-mini-video-zu { width: 44px; height: 44px; top: calc(max(var(--ex-top, 0px), calc(env(safe-area-inset-top) + 10px)) + var(--mini-b) * 9 / 16 + 6px); }
+.ex-mini { font-size: calc(14px * min(var(--text-zoom, 1), 1.2)); }
+
+/* 6. Ein Zähler je Ansicht (UI12-11/S12-16): Steht unten die Zählung (Korrigieren-Leiste) oder die Aufgaben-Navigation,
+   zeigt der Kopf nur noch den Balken; „n / m beantwortet“ bleibt für Vorleseprogramme. */
+.lesson-page .l-tasks:has(#listening-form .checkbar.has-prog, #listening-form > .focus-nav, #listening-form .cat-stapel) > .tasks-head #listen-answer-count {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* 7. Sortierstapel im Fokus-Modus (S12-08): Pfeile statt „Zurück/Weiter“; „Weiter“ (nächste Aufgabe) erst kräftig,
+   wenn alle Wörter zugeordnet sind */
+.lesson-page .cat-nav .cat-zurueck,
+.lesson-page .cat-nav .cat-weiter { min-width: 44px; min-height: 44px; padding: 0 12px; font-size: 26px; line-height: 1; }
+:root[data-skin] #listening-form.focus:has(fieldset.q.is-current .cat-stapel:not(.is-alle)) .focus-nav [data-focus='next'] {
+  background: transparent !important;
+  color: var(--blue) !important;
+  box-shadow: inset 0 0 0 1px var(--hairline) !important;
+}
+
+/* 8. Popover am Feld ab 700 px (UI12-08a) */
+.ix-blatt.is-popover[open] {
+  position: fixed;
+  margin: 0;
+  max-width: none;
+  border-radius: 18px;
+  padding: 12px 14px 14px;
+  overflow: visible;
+  box-shadow: 0 14px 44px -10px rgba(40, 24, 96, 0.38), 0 0 0 0.5px var(--hairline);
+}
+.ix-blatt.is-popover .sheet-grip { display: none; }
+.ix-blatt.is-popover .blatt-griff { cursor: default; }
+.ix-blatt.is-popover::backdrop { background: rgba(20, 16, 40, 0.06) !important; }
+.ix-blatt.is-popover::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: var(--pfeil, 50%);
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-radius: 3px 0 0 0;
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: -0.5px -0.5px 0 var(--hairline);
+}
+.ix-blatt.is-popover.is-drueber::before { top: auto; bottom: -7px; border-radius: 0 0 3px 0; box-shadow: 0.5px 0.5px 0 var(--hairline); }
+@media (prefers-reduced-motion: no-preference) {
+  .ix-blatt.is-popover.is-rein { animation: ex-pop-rein 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+@keyframes ex-pop-rein { from { transform: scale(0.96); opacity: 0; } }
+
+/* 9. Hören im Fokus-Modus: Fragen eines Durchgangs vorab lesen (S12-09) */
+.lesson-page .ex-vorschau { margin: 10px 0 0; padding: 0 14px; border-radius: 14px; border: 0.5px solid var(--hairline, #0002); background: var(--glass-solid, #fff); }
+.lesson-page .ex-vorschau > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-height: 44px; cursor: pointer; list-style: none; font-weight: 600; }
+.lesson-page .ex-vorschau > summary::-webkit-details-marker { display: none; }
+.lesson-page .ex-vorschau > summary::after { content: ''; width: 8px; height: 8px; margin-left: auto; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: 0.6; }
+.lesson-page .ex-vorschau[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.lesson-page .ex-vorschau-n { color: var(--label-2); font-weight: 500; }
+.lesson-page .ex-vorschau ol { margin: 0 0 10px; padding-left: 1.4em; display: grid; gap: 2px; }
+.lesson-page .ex-vorschau-q { display: block; width: 100%; min-height: 44px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.35; text-align: left; cursor: pointer; }
+.lesson-page .ex-vorschau-q:hover { color: var(--blue); }
+
+/* 10. Große Schrift: Stapel-Knöpfe nie hinter der mitlaufenden Leiste (UI12-12) */
+html:has(body.in-uebung) { scroll-padding-bottom: 72px; }
+.vb-page .vb-card:has(#vb-form) { scroll-margin-top: calc(env(safe-area-inset-top) + 84px); }

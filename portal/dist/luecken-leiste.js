@@ -19,17 +19,22 @@
   const TXT = 'input[data-part]:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([readonly])';
   const GAP = TXT + ', .gc';
   const ACCENTS = ['à', 'è', 'é', 'ì', 'ò', 'ù'];
+  const ACCENT_NAMES = { à: 'a mit Gravis', è: 'e mit Gravis', é: 'e mit Akut', ì: 'i mit Gravis', ò: 'o mit Gravis', ù: 'u mit Gravis' };
   const coarse = () => matchMedia('(pointer: coarse)').matches;
+  // Build 12 (S12-11): auch die Verben-Tabelle („Feld 2 von 6“), gleiche Bedienung wie die Grammatik-Tabelle.
+  const VB = '#vb-form input.vb-in[data-vb-in]:not([readonly])';
   const form = () => document.getElementById('listening-form');
-  const isGap = el => !!(el && el.matches && el.matches(TXT) && el.closest('#listening-form'));
+  const scopeOf = el => (el && el.closest && el.closest('#listening-form, #vb-form')) || form();
+  const inputsOf = f => (f ? [...f.querySelectorAll(f.id === 'vb-form' ? VB : TXT)] : []);
+  const isGap = el => !!(el && el.matches && ((el.matches(TXT) && el.closest('#listening-form')) || el.matches(VB)));
   const visible = el => !el.closest('[hidden]') && el.getClientRects().length > 0;
 
   /* Name einer Lücke je Aufgabentyp: Tabelle „Feld“, Satzergänzung „Satz“, sonst „Lücke“. */
-  const kindOf = el => (el.classList.contains('cell') ? 'Feld' : el.classList.contains('sc-input') ? 'Satz' : 'Lücke');
+  const kindOf = el => (el.classList.contains('cell') || el.classList.contains('vb-in') ? 'Feld' : el.classList.contains('sc-input') ? 'Satz' : 'Lücke');
   /* Nummer innerhalb der eigenen Aufgabe (wie aria-label „Lücke 4“ und die Nummern nach dem Prüfen). */
   function posOf(el) {
-    const fs = el.closest('fieldset.q') || form();
-    const list = [...fs.querySelectorAll(GAP)];
+    const fs = el.closest('fieldset.q') || scopeOf(el);
+    const list = fs.id === 'vb-form' ? inputsOf(fs) : [...fs.querySelectorAll(GAP)];
     const gc = el.closest('.gc');
     return { n: list.indexOf(gc || el) + 1, m: list.length, kind: kindOf(el) };
   }
@@ -46,18 +51,22 @@
     bar.setAttribute('role', 'toolbar');
     bar.setAttribute('aria-label', 'Lücken');
     bar.hidden = true;
+    // Build 12: Trefferflächen 44 px hoch und ohne tote Lücke dazwischen (wie die iOS-Tastatur, UI12-10); die Position
+    // („Lücke 3 von 10“) für VoiceOver immer lesbar (UI12-09); links „Text“ öffnet das Halbblatt über der Tastatur (UI12-03).
     bar.innerHTML =
+      `<button type="button" class="ll-text" data-ex-blatt="text" tabindex="-1" aria-label="Text ansehen" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14M5 9.5h14M5 14h14M5 18.5h9"/></svg></button>` +
       '<div class="ll-nav"><button type="button" class="ll-step" data-ll="prev" tabindex="-1" aria-label="Vorige Lücke">‹</button>' +
       '<span class="ll-pos"><span class="ll-long"></span><span class="ll-short" aria-hidden="true"></span></span>' +
       '<button type="button" class="ll-step" data-ll="next" tabindex="-1" aria-label="Nächste Lücke">›</button></div>' +
-      `<div class="ll-keys vb-keys" aria-label="Akzente einfügen">${ACCENTS.map(a => `<button type="button" class="vb-key ll-key" data-vb-key="${a}" tabindex="-1">${a}</button>`).join('')}</div>` +
-      '<button type="button" class="ll-done" data-ll="done" tabindex="-1">Fertig</button>';
+      `<div class="ll-keys vb-keys" role="group" aria-label="Akzente einfügen">${ACCENTS.map(a => `<button type="button" class="vb-key ll-key" data-vb-key="${a}" tabindex="-1" aria-label="${ACCENT_NAMES[a]}">${a}</button>`).join('')}</div>` +
+      '<button type="button" class="ll-done" data-ll="done" tabindex="-1" aria-label="Fertig"><span class="ll-done-t" aria-hidden="true">Fertig</span><svg class="ll-done-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>';
     // Fokus bleibt in der Lücke (sonst schließt iOS die Tastatur beim Antippen der Leiste).
     bar.addEventListener('mousedown', e => e.preventDefault());
     bar.addEventListener('click', e => {
       const b = e.target.closest('[data-ll]');
       if (!b) return;
       const a = document.activeElement;
+      window.dajeHaptik?.('auswahl');
       if (b.dataset.ll === 'done') {
         if (a && a.blur) a.blur();
         hide();
@@ -70,9 +79,9 @@
   }
   /* Vorige/nächste Lücke im ganzen Formular, auch in die nächste Aufgabe (Fokus-Modus wie die Eingabetaste). */
   function step(from, dir) {
-    const f = form();
+    const f = scopeOf(from);
     if (!f || !isGap(from)) return;
-    const all = [...f.querySelectorAll(TXT)];
+    const all = inputsOf(f);
     const next = all[all.indexOf(from) + dir];
     if (!next) return;
     const fs = next.closest('fieldset.q');
@@ -84,13 +93,16 @@
   }
   function fill(el) {
     const p = posOf(el);
-    const f = form();
-    const all = f ? [...f.querySelectorAll(TXT)] : [];
+    const all = inputsOf(scopeOf(el));
     const i = all.indexOf(el);
     bar.querySelector('.ll-long').textContent = `${p.kind} ${p.n} von ${p.m}`;
     bar.querySelector('.ll-short').textContent = `${p.n} / ${p.m}`;
     bar.querySelector('[data-ll="prev"]').disabled = i <= 0;
     bar.querySelector('[data-ll="next"]').disabled = i < 0 || i >= all.length - 1;
+    // „Text“ nur, wo es einen Lesetext gibt und das Halbblatt gilt (iPhone hochkant)
+    const t = bar.querySelector('.ll-text');
+    const mitText = !!el.closest('#listening-form') && !!document.querySelector('.lesson-page .reading-card') && matchMedia('(max-width: 699px)').matches;
+    if (t.hidden === mitText) t.hidden = !mitText;
   }
   function hide() {
     if (!bar || bar.hidden) return;
@@ -103,8 +115,16 @@
     const vv = window.visualViewport;
     const h = bar.offsetHeight;
     const bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
-    bar.style.transform = `translate3d(${vv ? vv.offsetLeft : 0}px, ${Math.round(bottom - h)}px, 0)`;
-    if (vv) bar.style.width = vv.width + 'px';
+    const top = Math.round(bottom - h);
+    const tf = `translate3d(${vv ? vv.offsetLeft : 0}px, ${top}px, 0)`;
+    if (bar.style.transform !== tf) bar.style.transform = tf;
+    if (vv && bar.style.width !== vv.width + 'px') bar.style.width = vv.width + 'px';
+    // Halbblatt bei offener Tastatur: endet an der Leiste, halbe sichtbare Höhe (CSS-Block „Build 12 · Leisten“)
+    const sicht = top - (vv ? vv.offsetTop : 0);
+    const root = document.documentElement.style;
+    const setv = (k, v) => root.getPropertyValue(k) !== v && root.setProperty(k, v);
+    setv('--ll-blatt-h', Math.round(sicht * 0.5) + 'px');
+    setv('--ll-blatt-top', top - Math.round(sicht * 0.5) + 'px');
   }
   /* Aktive Lücke auf etwa 30 % der sichtbaren Höhe (über der Leiste), wenn sie außerhalb von 12–50 % liegt. */
   /* Tastatur offen? App: Plugin-Ereignis. Sonst: sichtbare Höhe deutlich kleiner als die größte bisher gesehene
@@ -136,8 +156,15 @@
     const a = document.activeElement;
     if (!isGap(a) || !bar || bar.hidden || !kbOpen() || pressed > 0 || document.querySelector('.ix-ghost')) return;
     const vv = window.visualViewport;
-    const top = vv ? vv.offsetTop : 0;
-    const room = (vv ? vv.height : window.innerHeight) - bar.offsetHeight;
+    let top = vv ? vv.offsetTop : 0;
+    let room = (vv ? vv.height : window.innerHeight) - bar.offsetHeight;
+    // Oben: unter dem angedockten Mini-Video bzw. der Audio-Leiste (UI12-03.2); unten: über dem offenen Halbblatt.
+    for (const n of document.querySelectorAll('#youtube-container.ex-mini-video, #ex-mini:not([hidden])')) {
+      const b = n.getBoundingClientRect().bottom + 8;
+      if (b > top) (room -= b - top), (top = b);
+    }
+    const blatt = document.body.classList.contains('ex-blatt-unten') && document.getElementById('ex-blatt');
+    if (blatt && !blatt.hidden) room = Math.max(60, blatt.getBoundingClientRect().top - top);
     const r = a.getBoundingClientRect();
     const rel = (r.top - top) / room;
     if (!force && rel >= 0.12 && rel + r.height / room <= 0.5) return;
@@ -148,7 +175,9 @@
      Öffnen der Tastatur selbst, unsere Position soll danach gelten). */
   function place(force) {
     const a = document.activeElement;
-    if (!coarse() || !isGap(a)) return hide();
+    // S12-01: Wortkasten-Lücken ohne Tastatur (inputmode=none, Wort kommt aus dem Blatt) brauchen weder Akzente noch
+    // Leiste. Sonst schob sich die Leiste beim ersten Antippen einer Lücke am unteren Rand unter den Finger.
+    if (!coarse() || !isGap(a) || a.inputMode === 'none' || document.querySelector('dialog[open]')) return hide();
     build();
     fill(a);
     if (bar.hidden) {
@@ -189,7 +218,7 @@
   /* ---------- 2. Fortschritt in der Korrigieren-Leiste ---------- */
   function progressHTML() {
     // Lang („7 von 19 ausgefüllt“) ab 430 px Breite, auf dem iPhone kurz („7 / 19 ausgefüllt“) neben „Antworten korrigieren“.
-    return '<button type="button" class="cb-prog" data-cb-prog><span class="cb-prog-t"></span><span class="cb-prog-s" aria-hidden="true"></span><span class="sr-only">Zur nächsten leeren Lücke</span><span class="cb-prog-bar" aria-hidden="true"><i></i></span></button>';
+    return '<button type="button" class="cb-prog" data-cb-prog><span class="cb-prog-t"></span><span class="cb-prog-s" aria-hidden="true"></span><span class="cb-prog-n" aria-hidden="true"></span><span class="sr-only">Zur nächsten leeren Lücke</span><span class="cb-prog-bar" aria-hidden="true"><i></i></span></button>';
   }
   function refresh() {
     const f = form();
@@ -219,6 +248,7 @@
       t.dataset.src = text;
       t.textContent = text;
       el.querySelector('.cb-prog-s').textContent = p ? `${p.kind} ${short}` : `${short} ausgefüllt`;
+      el.querySelector('.cb-prog-n').textContent = short.replace(/ \/ /, '\u202f/\u202f'); // nur die Zahl: iPhone-Leiste, große Schrift (UI12-12)
     }
     el.querySelector('i').style.width = (u.total ? Math.round((100 * u.done) / u.total) : 0) + '%';
     const open = gaps.some(isEmpty);
