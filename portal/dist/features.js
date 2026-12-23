@@ -331,15 +331,10 @@ function addActivity(w, good, method) {
     try {
       dispatchEvent(new CustomEvent('daje:tagesziel'));
     } catch {}
-    const st = learningStreak();
-    setTimeout(
-      () =>
-        toast(
-          'Tagesziel erreicht. Bravo!' +
-            (st.n > 1 ? ' ' + st.n + ' Tage in Folge.' : '')
-        ),
-      400
-    );
+    // In einer Runde: keine Meldung über den Knöpfen, die Ergebnis-Karte sagt es (Build 9, S9-06).
+    // Ohne „Tage in Folge“: eine Serie soll beim Abreißen nicht als Verlust erscheinen (EMPIRIE W8, S9-13).
+    if (typeof session !== 'undefined' && session) session.goalHit = true;
+    else setTimeout(() => toast('Tagesziel erreicht. Bravo!'), 400);
   }
 }
 

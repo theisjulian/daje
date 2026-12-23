@@ -152,13 +152,40 @@
     }
     return toks.join(' ');
   }
+  // Angehängte Klammer: „nie(mals)“ -> nie, niemals; „das Kilo(-gramm)“ -> Kilo, Kilogramm; „dein(e/r/s)“ -> dein, deine, deiner, deines
+  const GLUED = /(\p{L})\((-?\p{L}+(?:\s*[\/,]\s*\p{L}+)*)\)/u;
+  function gluedAlts(t) {
+    const m = t.match(GLUED);
+    if (!m) return [];
+    const head = t.slice(0, m.index + 1),
+      tail = t.slice(m.index + m[0].length);
+    return ['', ...m[2].replace(/^-/, '').split(/\s*[\/,]\s*/)].map(s => head + s + tail);
+  }
   function variantsOf(text, lang = 'it') {
     const out = new Set([String(text)]);
-    for (const t of [...out]) {
-      const noParen = t.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ');
-      if (noParen.trim()) out.add(noParen.trim());
+    if (lang === 'de') {
+      // „hier: ein Tor schießen“ -> „ein Tor schießen“; „bei + Pers.“ -> „bei“; „jdn/etw. + Adj. machen“ -> „jdn/etw. machen“
+      for (const t of [...out]) {
+        const h = t.replace(/^hier:\s*/i, '');
+        if (h !== t && h.trim()) out.add(h.trim());
+      }
+      for (const t of [...out]) {
+        const p = t.replace(/\s*\(?\+\s*[^\s)]+\)?/g, ' ').replace(/\s+/g, ' ').trim();
+        if (p !== t && /\p{L}/u.test(p)) out.add(p);
+      }
     }
+    for (let k = 0; k < 3; k++) for (const t of [...out]) gluedAlts(t).forEach(v => out.add(v));
+    const dropParen = () => {
+      for (const t of [...out]) {
+        const noParen = t.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ');
+        if (noParen.trim() && !/^\s*\/|\/\s*$/.test(noParen.trim())) out.add(noParen.trim());
+      }
+    };
+    dropParen();
     for (const t of [...out]) if (/ \/ |;/.test(t)) t.split(/ \/ |;/).forEach(p => p.trim() && out.add(p.trim()));
+    dropParen();
+    // „Schul-“, „Auto(mobil)-“: Bindestrich am Ende (Wortteil) darf fehlen
+    if (lang === 'de') for (const t of [...out]) if (/\p{L}-$/u.test(t)) out.add(t.slice(0, -1));
     // „antico/-a, antichi/-e“, „il/la musicista, i musicisti“: die Grundform vor dem ersten Komma zählt
     const heads = new Set();
     for (const t of [...out]) if (t.includes('/') && t.includes(', ')) heads.add(t), out.add(t.slice(0, t.indexOf(', ')).trim());

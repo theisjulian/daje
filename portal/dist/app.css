@@ -13221,3 +13221,14 @@ html.is-beamer .listening-layout .rule-fold .rule-table td:nth-child(n + 3) { fo
 .today-side .today-ex { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--label-2); text-align: center; }
 .next-card.is-review .eyebrow { color: var(--green, #2e8b57); }
 .listen-level-note { margin: 4px 0 0; }
+
+/* ===== Build 9 · Wortschatz: Rückmeldung über „Weiter“, Kennenlernen, Ergebnis, Startseite, Lernjahr-Seite (7k-b8-wortschatz-9) ===== */
+/* S9-10: „Weiß ich nicht“ allein fließt mit (nicht klebend über Hinweis und Akzent-Tasten) */
+.session .session-actions:has(> .quiet:only-child) { position: static; margin-top: 4px; }
+.session .answer-form > .feedback.hint { margin: 2px 0 0; }
+/* S9-17: Wiederholungen klein neben dem Zähler */
+.session-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.session-count .session-rep { font-size: 0.78em; font-weight: 600; color: var(--label-2); }
+/* S9-04: eine Fehler-Zeile, die die Wörter aufklappt */
+.round-result .erg-need-list summary { font-weight: 500; line-height: 1.35; padding-block: 6px; text-align: left; }
+.round-result .eyebrow .erg-goal { color: var(--good, #1f7a4d); }

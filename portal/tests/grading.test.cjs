@@ -120,3 +120,48 @@ console.log('Toleranz und Hinweise passed.');
   assert.notEqual(G.compare(de('er/sie/es möchte'), 'eres möchte', true).status, 'correct');
   console.log('Artikelform und Schrägstrich-Varianten passed.');
 }
+{
+  // Build 9 · FD-1: gedruckte Bedeutungen mit „hier:“, „+ Pers.“, Wortteil „Schul-“, angehängter Klammer
+  const G = require('../' + dir + '/grading.js');
+  const de = t => ({ target: 'x', language: 'it', translations: [t] });
+  const ok = (t, a) => assert.equal(G.compare(de(t), a, true).status, 'correct', t + ' ← ' + a);
+  const no = (t, a) => assert.notEqual(G.compare(de(t), a, true).status, 'correct', t + ' ← ' + a);
+  ok('hier: ein Tor schießen', 'ein Tor schießen');
+  ok('hier: der Pater (Kirche)', 'der Pater');
+  ok('hier: meine Eltern', 'meine Eltern');
+  ok('bei + Pers.', 'bei');
+  ok('spielen + Instrument', 'spielen');
+  ok('Welche/r + Subst.?', 'welcher');
+  ok('jdn/etw. + Adj. machen', 'machen');
+  ok('da/dort ist + Sg.', 'dort ist');
+  ok('Lust haben (auf etw./jmd) / (etw. zu tun)', 'Lust haben');
+  ok('Auto(mobil)-', 'Auto-');
+  ok('Auto(mobil)-', 'Automobil');
+  ok('Schul-', 'Schul');
+  ok('nie(mals)', 'niemals');
+  ok('das Kilo(-gramm)', 'das Kilogramm');
+  ok('elfte(r)', 'elfter');
+  ok('Mathe(matik) (Schulfach)', 'Mathematik');
+  no('hier: ein Tor schießen', 'hier');
+  no('bei + Pers.', 'Pers.');
+  no('spielen + Instrument', 'Instrument');
+  no('Auto(mobil)-', 'mobil');
+  no('nie(mals)', 'mals');
+  // Gesamtlauf über alle gedruckten Bedeutungen: jede wörtliche Eingabe ohne „hier:“, Klammer, „+ …“ gilt
+  const vdir = require('node:path').join(__dirname, '..', '..', 'grundstock', 'vocabulary');
+  if (fs.existsSync(vdir)) {
+    let n = 0;
+    const bad = [];
+    for (const f of fs.readdirSync(vdir).filter(f => f.endsWith('.json')))
+      for (const w of JSON.parse(fs.readFileSync(require('node:path').join(vdir, f), 'utf8')).entries || [])
+        for (const t of w.translations || []) {
+          const i = t.replace(/^hier:\s*/i, '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s*\+\s*\S+/g, ' ').replace(/\s+/g, ' ').trim();
+          if (!/\p{L}{2}/u.test(i) || /[\/…]/.test(i)) continue;
+          n++;
+          if (G.compare(w, i, true).status !== 'correct') bad.push(w.target + ': ' + t + ' ← ' + i);
+        }
+    assert.deepEqual(bad, [], 'abgelehnte gedruckte Bedeutungen');
+    assert.ok(n > 2500, 'zu wenige Bedeutungen geprüft: ' + n);
+  }
+  console.log('Bedeutungen mit „hier:“, „+“ und Wortteilen passed.');
+}

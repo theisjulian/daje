@@ -529,12 +529,13 @@ function renderSession() {
   $('breadcrumb').textContent = `${modeNames[s.mode]} · ${w.label}`;
   const feedback = s.checked
     ? wordFeedbackHTML(s, w, answer, photo || def || !reverse ? config.language : 'de')
-    : s.hint
-      ? `<div class="feedback hint" role="status">${esc(s.hint)}</div>`
-      : '';
+    : '';
+  // Tipp/Tippfehler-Hinweis direkt unter dem Eingabefeld, über den Akzent-Tasten: bleibt bei offener Tastatur sichtbar
+  // und liegt nicht unter „Weiß ich nicht“ (Build 9, S9-10)
+  const hintBox = s.hint && !s.checked ? `<div class="feedback hint" role="status">${esc(s.hint)}</div>` : '';
   const form =
     !cards && !s.checked
-      ? `<form class="answer-form" id="answer-form"><label class="small muted" for="answer">${photo || def || !reverse ? 'Auf ' + portalLang(config.language) + (WITH_ARTICLE.test(w.target) ? ', mit Artikel' : '') : 'Auf Deutsch'}</label><input class="answer-input" id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${photo || def || !reverse ? config.language : 'de'}" placeholder="Deine Antwort" enterkeyhint="go" value="${esc(s.draft || '')}" required>${(photo || def || !reverse) && config.language === 'it' && typeof vbKeys === 'function' ? vbKeys() : ''}<button class="button primary" type="submit">Prüfen</button><button class="button secondary" type="button" data-action="word-hint">Tipp</button></form>`
+      ? `<form class="answer-form" id="answer-form"><label class="small muted" for="answer">${photo || def || !reverse ? 'Auf ' + portalLang(config.language) + (WITH_ARTICLE.test(w.target) ? ', mit Artikel' : '') : 'Auf Deutsch'}</label><input class="answer-input" id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${photo || def || !reverse ? config.language : 'de'}" placeholder="Deine Antwort" enterkeyhint="go" value="${esc(s.draft || '')}" required>${hintBox}${(photo || def || !reverse) && config.language === 'it' && typeof vbKeys === 'function' ? vbKeys() : ''}<button class="button primary" type="submit">Prüfen</button><button class="button secondary" type="button" data-action="word-hint">Tipp</button></form>`
       : '';
   const choice = kind === 'choice' ? mixChoiceHTML(s, w) : null;
   const content = choice
@@ -546,8 +547,10 @@ function renderSession() {
     ? choice.actions
     : cards
     ? s.flipped
-      ? '<button class="button secondary large" data-rate="no">Nochmal</button><button class="button primary large" data-rate="yes">Gewusst</button>'
-      : '<button class="button primary large" data-action="flip">Lösung zeigen</button>'
+      ? kind === 'kennen'
+        ? '<button class="button secondary large" data-rate="no">Neu für mich</button><button class="button primary large" data-rate="yes">Kannte ich schon</button>'
+        : '<button class="button secondary large" data-rate="no">Nochmal</button><button class="button primary large" data-rate="yes">Gewusst</button>'
+      : `<button class="button primary large" data-action="flip">${kind === 'kennen' ? 'Bedeutung zeigen' : 'Lösung zeigen'}</button>`
     : s.checked
       ? '<button class="button primary large" data-action="next">Weiter</button>'
       : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>';
@@ -556,6 +559,26 @@ function renderSession() {
   if ($('answer') && typeof vbLastInput !== 'undefined') vbLastInput = $('answer');
   saveRound();
   sessionFocus(s);
+  if (s.checked || s.hint || (cards && s.flipped)) sessionReveal();
+}
+/* Rückmeldung, Tipp und Kartenrückseite ganz über der klebenden Tastenleiste zeigen (Build 9, S9-01):
+   Auf kleinen Geräten und mit großer Schrift lag die Rückmeldung sonst unter „Weiter“. Scrollt nur so weit wie nötig,
+   und nie so weit, dass der Anfang der Rückmeldung oben verschwindet. */
+function sessionReveal() {
+  const go = () => {
+    const box = document.querySelector('.session .feedback') || (session && sessionKind(session) !== 'choice' && session.flipped ? document.querySelector('.session .flashcard') : null);
+    if (!box) return;
+    const bar = document.querySelector('.session .session-actions'),
+      r = box.getBoundingClientRect(),
+      cs = bar ? getComputedStyle(bar) : null,
+      sticky = cs && cs.position === 'sticky' && bar.offsetHeight,
+      limit = sticky ? bar.getBoundingClientRect().top - 12 : innerHeight - 12,
+      top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sa-t')) || 0) + 8;
+    const need = Math.min(r.bottom - limit, r.top - top);
+    if (need > 1) window.scrollBy({ top: need, behavior: 'instant' });
+  };
+  go();
+  requestAnimationFrame(go);
 }
 /* Rückmeldung nach Schreiben/„Weiß ich nicht“ (Build 8): eigene Antwort durchgestrichen neben der Lösung,
    Beispielsatz aus der Wortliste, Hinweis, wenn das Wort in dieser Runde noch einmal kommt. */
@@ -593,7 +616,16 @@ const isRepeat = s => !!(s.rep && s.rep[s.index]);
 /* Kopfzeile einer Runde: Schließen, Fortschrittsbalken (done bearbeitet), Zähler „n / gesamt“. */
 function sessionTopHTML(s, done, n) {
   const total = s.words.length;
-  return `<h1 class="sr-only">${modeNames[s.mode]}</h1><div class="session-top"><button class="close-btn" data-action="end" aria-label="Runde beenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="progress-track" role="progressbar" aria-label="${modeNames[s.mode]}: bearbeitete Karten" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><div class="progress-fill" style="width:${(100 * done) / total}%"></div></div><span class="session-count">${Math.min(n, total)} / ${total}</span></div>`;
+  return `<h1 class="sr-only">${modeNames[s.mode]}</h1><div class="session-top"><button class="close-btn" data-action="end" aria-label="Runde beenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="progress-track" role="progressbar" aria-label="${modeNames[s.mode]}: bearbeitete Karten" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><div class="progress-fill" style="width:${(100 * done) / total}%"></div></div><span class="session-count">${sessionCountHTML(s, n)}</span></div>`;
+}
+/* Zähler „5 / 10“: das Ziel bleibt bei der Rundengröße; Wiederholungen in der Runde stehen klein als „+2“ daneben (Build 9, S9-17). */
+function sessionCountHTML(s, n) {
+  const rep = s.rep || [],
+    total = s.words.length,
+    base = s.words.filter((w, i) => !rep[i]).length,
+    extra = total - base,
+    pos = s.words.slice(0, Math.min(n, total)).filter((w, i) => !rep[i]).length;
+  return `${Math.max(1, pos)} / ${base}${extra ? `<small class="session-rep" title="Wiederholungen in dieser Runde"> +${extra}</small>` : ''}`;
 }
 const sessionKind = s => (s.mode === 'mix' ? s.kinds?.[s.index] || 'cards' : s.mode);
 /* Laufende Wortschatz-Runde übersteht Neuladen (iPhone/iPad laden Seiten im Hintergrund neu).
@@ -746,7 +778,7 @@ function checkAnswer() {
   s.wrongInput = s.correct ? '' : raw;
   s.feedback = s.correct
     ? s.usedHint
-      ? 'Richtig – mit Hilfestellung.'
+      ? 'Richtig – mit Tipp.'
       : 'Richtig. Gut erinnert!'
     : 'Noch nicht richtig.';
   if (result.kind === 'article_optional')
@@ -818,30 +850,49 @@ function finish() {
     needN = missedIds.size;
   const lead = s.mode === 'mix' ? 'So viele Wörter hast du auf Anhieb gewusst.' : s.mode === 'cards' ? 'So viele Wörter hast du gewusst.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden.' : 'So viele Antworten hast du richtig eingegeben.';
   const kind = typeof WEITER_MODES !== 'undefined' && WEITER_MODES[s.mode] ? 'Wortschatz · ' + WEITER_MODES[s.mode] : 'Wortschatz';
-  const need = needN ? `<p class="erg-need">${needN === 1 ? '1 Wort braucht noch Übung – es kommt bald wieder.' : needN + ' Wörter brauchen noch Übung – sie kommen bald wieder.'}</p>` : '';
-  const needNew = needN ? `<p class="erg-need">${needN === 1 ? 'Davon braucht 1 Wort noch Übung.' : 'Davon brauchen ' + needN + ' Wörter noch Übung.'}</p>` : '';
-  const second = s.second ? `<p class="small muted">${s.second === 1 ? '1 Wort beim zweiten Versuch gewusst.' : s.second + ' Wörter beim zweiten Versuch gewusst.'}</p>` : '';
-  let head;
-  if (newN) {
+  // Build 9 (S9-04): höchstens Überschrift + eine Zeile; die Fehler-Zeile klappt die Wörter auf. Schreiben zeigt immer die Trefferzahl.
+  const written = !['mix', 'cards', 'match'].includes(s.mode);
+  const when = s.mode === 'match' ? 'bald' : 'morgen';
+  const needText = needN
+    ? (needN === 1 ? '1 Wort noch nicht gewusst' : needN + ' Wörter noch nicht gewusst') +
+      (s.second ? (needN === 1 ? ', beim zweiten Versuch richtig' : `, ${s.second} davon beim zweiten Versuch richtig`) : '') +
+      (needN === 1 ? ` – es kommt ${when} wieder.` : ` – sie kommen ${when} wieder.`)
+    : '';
+  let head, sub;
+  if (newN && !written) {
     // Erste Begegnung mit neuen Wörtern: sachlich zählen statt „auf Anhieb“ bewerten (LP-7); Medaille nur für Wiederholtes
     const h = newN === 1 ? '1 neues Wort kennengelernt' : newN + ' neue Wörter kennengelernt';
-    head = knownWords.length
-      ? `${ergebnisMedaille(knownGood, knownWords.length)}<h1>${h}</h1><p class="muted">${knownWords.length === 1 ? (knownGood ? '1 Wort wiederholt und gewusst.' : '1 Wort wiederholt, noch nicht gewusst.') : `${knownWords.length} Wörter wiederholt, davon ${knownGood} gewusst.`}</p>`
-      : `<div class="erg-new" aria-hidden="true">${newN}</div><h1>${h}</h1><p class="muted">${newN === 1 ? 'Ab morgen kommt es zum Wiederholen.' : 'Ab morgen kommen sie zum Wiederholen.'}</p>`;
+    head = knownWords.length ? `${ergebnisMedaille(knownGood, knownWords.length)}<h1>${h}</h1>` : `<div class="erg-new" aria-hidden="true">${newN}</div><h1>${h}</h1>`;
+    sub = knownWords.length
+      ? knownWords.length === 1
+        ? knownGood
+          ? '1 Wort wiederholt und gewusst.'
+          : '1 Wort wiederholt, noch nicht gewusst.'
+        : `${knownWords.length} Wörter wiederholt, davon ${knownGood} gewusst.`
+      : needN
+        ? ''
+        : newN === 1
+          ? 'Ab morgen kommt es zum Wiederholen.'
+          : 'Ab morgen kommen sie zum Wiederholen.';
   } else {
     // „Bleib dran!“ ersetzt durch eine Zeile, die etwas sagt (EMPIRIE, Empfehlung 10)
-    const lob = ergebnisLob(s.good, n);
-    head = `${ergebnisMedaille(s.good, n)}<h1>${lob === 'Das braucht noch Übung.' && needN ? (needN === 1 ? '1 Wort braucht noch Übung.' : needN + ' Wörter brauchen noch Übung.') : lob}</h1><p class="muted">${lead}</p>`;
+    head = `${ergebnisMedaille(s.good, n)}<h1>${ergebnisLob(s.good, n)}</h1>`;
+    sub = needN ? '' : newN ? (newN === 1 ? '1 neues Wort war dabei.' : newN + ' neue Wörter waren dabei.') : lead;
   }
+  const need = needN ? `<details class="round-review erg-need-list"><summary>${needText}</summary><div>${[...new Map(s.missed.map(w => [w.id, w])).values()].map(w => `<div><b lang="${w.language}">${esc(w.target)}</b><span>${esc(w.translations.join(' / '))}</span></div>`).join('')}</div></details>` : '';
+  const second = s.second && !needN ? `<p class="small muted">${s.second === 1 ? '1 Wort beim zweiten Versuch gewusst.' : s.second + ' Wörter beim zweiten Versuch gewusst.'}</p>` : '';
   // Ein klarer nächster Schritt: Fehler wiederholen, sonst noch eine Runde (Zuordnen: dieselben Wörter schreiben); „Fertig“ führt zurück.
   const acts = [];
   if (s.missed.length) acts.push(['data-action="retry"', `Fehler wiederholen (${needN})`]);
   if (s.mode === 'match') acts.push(['data-extra="match-write"', 'Diese Wörter schreiben']);
+  else if (s.meta?.src?.ganz) acts.push(['data-action="ganz-weiter"', 'Weiter in der Lektion']);
   else if (s.pool?.length) acts.push(['data-action="again"', 'Noch eine Runde']);
   acts.push(['data-action="leave"', 'Fertig']);
-  const headNeed = newN ? (knownWords.length ? need : needNew) : ergebnisLob(s.good, n) === 'Das braucht noch Übung.' ? '' : need;
+  // Tagesziel in dieser Runde erreicht: als Teil der Ergebnis-Karte statt als Meldung über den Knöpfen (S9-06)
+  const goal = s.goalHit ? ` <span class="erg-goal">· Tagesziel geschafft</span>` : '';
   $('main').innerHTML =
-    `<section class="round-result erg glass" style="border-radius:26px" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${head}${s.mode === 'mix' ? mixSummaryHTML(s) : ''}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Hilfe: Es kommt bald wieder.' : s.assisted + ' Wörter mit Hilfe: Sie kommen bald wieder.'}</p>` : ''}${headNeed}${roundReviewHTML(s)}<div class="session-actions">${acts.map(([a, t], i) => `<button class="button ${i ? 'secondary' : 'primary'}" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result erg glass" style="border-radius:26px" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}${goal}</div>${head}${sub ? `<p class="muted">${sub}</p>` : ''}${typeof ganzStandHTML === 'function' ? ganzStandHTML(s) : ''}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Tipp: Es kommt bald wieder.' : s.assisted + ' Wörter mit Tipp: Sie kommen bald wieder.'}</p>` : ''}${need}<div class="session-actions">${acts.map(([a, t], i) => `<button class="button ${i ? 'secondary' : 'primary'}" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-nav],[data-action=flip]');
@@ -894,7 +945,12 @@ document.addEventListener('click', e => {
       w = session.words[session.index],
       kind = sessionKind(session);
     if (isRepeat(session)) secondTry(session, w, good, 'self');
-    else {
+    else if (kind === 'kennen' && !good) {
+      // Neues Wort, „Neu für mich“: kein Fehler (Build 9, S9-05). Gilt als gesehen (Stufe 0) und kommt in der Runde
+      // einmal zum Auswählen wieder.
+      mixSeen(w);
+      requeueWord(session, w, typeof mixDistractors === 'function' && mixDistractors(w, session.pool, 3).length === 3 ? 'choice' : 'cards');
+    } else {
       // Kennenlernen (neues Wort in Gemischt): „Gewusst“ zählt wie Erkennen, die Stufe bleibt (LP-3)
       if (kind === 'kennen' && good) mixRecognized(w);
       else rateWord(w, good, 'self');

@@ -362,7 +362,7 @@ async function step(name, fn) {
     assert.equal(plan.kinds.length, plan.n);
     assert.ok(new Set(plan.kinds).size >= 2, plan.kinds.join());
     // erste Karte: Etikett nennt die Übungsart, Zähler „1 / 10“
-    const kindLabel = { cards: 'Karten', kennen: 'Karten', write: 'Schreiben', choice: 'Auswählen', match: 'Zuordnen' };
+    const kindLabel = { cards: 'Karten', kennen: 'Neues Wort', write: 'Schreiben', choice: 'Auswählen', match: 'Zuordnen' };
     assert.equal(await q.textContent('.mix-kind b'), kindLabel[plan.kinds[0]]);
     assert.equal((await q.textContent('.session-count')).trim(), '1 / ' + plan.n);
     const seen = new Set();
@@ -708,7 +708,7 @@ async function step(name, fn) {
     assert.match(await q.textContent('.feedback .fb-head'), /Noch nicht richtig/);
     assert.ok(await q.locator('.feedback .fb-sol b').count());
     assert.ok(await q.locator('.feedback .fb-again').count());
-    assert.equal((await q.textContent('.session-count')).trim(), '1 / 7');
+    assert.equal((await q.textContent('.session-count')).trim(), '1 / 6 +1', 'Zähler bleibt bei der Rundengröße, Wiederholung als +1 (Build 9, S9-17)');
     const st = await q.evaluate(() => ({ ids: session.words.map(w => w.id), rep: session.rep }));
     assert.equal(st.ids[4], first, 'Wiederholung 3–4 Karten später');
     assert.deepEqual(st.rep, [0, 0, 0, 0, 1, 0, 0]);

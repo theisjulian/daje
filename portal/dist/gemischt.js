@@ -14,7 +14,8 @@
 const MIX_INFO = {
   cards: ['Karten', 'Erinnern, umdrehen, selbst einschätzen'],
   // neue Wörter: Karte Italienisch → Deutsch, „Gewusst“ zählt wie Erkennen (Stufe bleibt, Build 8 LP-3)
-  kennen: ['Karten', 'Wort ansehen, Bedeutung erinnern, umdrehen'],
+  // Build 9 (S9-05): kein „Erinnern“ bei einem nie gesehenen Wort; raten vor dem Umdrehen hilft beim Behalten (Kornell, Hays & Bjork 2009)
+  kennen: ['Neues Wort', 'Ansehen, Bedeutung raten, umdrehen'],
   write: ['Schreiben', 'Gib die Antwort selbst ein'],
   choice: ['Auswählen', 'Tippe die passende Bedeutung an'],
   match: ['Zuordnen', 'Verbinde jedes Wort mit seiner Bedeutung']
@@ -120,7 +121,8 @@ function mixNextHTML(s, kind) {
   if (!done || !next || (MIX_INFO[next][0] === MIX_INFO[kind][0] && !(kind === 'match' && s.blk[i] !== s.blk[i - 1]))) return '';
   return `<p class="mix-next"><span>Als Nächstes:</span> <b>${MIX_INFO[next][0]}</b></p>`;
 }
-/* Auswählen: italienisches Wort, vier deutsche Bedeutungen. */
+/* Auswählen: italienisches Wort, vier deutsche Bedeutungen. Nach der Antwort bleiben nur die gewählte und die richtige stehen,
+   damit die Rückmeldung auch auf kleinen Geräten über „Weiter“ Platz hat (Build 9, S9-01). */
 function mixChoiceHTML(s, w) {
   if (!s.choice || s.choice.i !== s.index) s.choice = { i: s.index, opts: shuffle([w, ...mixDistractors(w, s.pool, 3)]), pick: null };
   const c = s.choice,
@@ -133,7 +135,7 @@ function mixChoiceHTML(s, w) {
     ? `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status"><p class="fb-head">${esc(s.feedback)}</p>${s.correct ? '' : `<p class="fb-sol"><b>${esc(w.translations.join(' / '))}</b></p>`}${picked ? `<p class="fb-yours"><span>Gewählt:</span> <s>${esc(picked.translations[0])}</s> = <span lang="${lang}">${esc(picked.target)}</span></p>` : ''}${typeof exampleHTML === 'function' ? exampleHTML(w, lang) : ''}${typeof againHTML === 'function' ? againHTML(s) : ''}</div>`
     : '';
   return {
-    content: `<div class="flashcard mix-choice"><div class="eyebrow">${portalLang(lang)}</div>${w.image ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display" lang="${lang}">${esc(w.target).replace(/\//g, '/<wbr>')}</div>${s.checked ? speakHTML(w) : ''}<p class="small muted mix-ask" id="mix-ask">Was bedeutet das?</p><div class="vb-opts" role="group" aria-labelledby="mix-ask">${c.opts.map(opt).join('')}</div>${feedback}</div>`,
+    content: `<div class="flashcard mix-choice"><div class="eyebrow">${portalLang(lang)}</div>${w.image ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display" lang="${lang}">${esc(w.target).replace(/\//g, '/<wbr>')}</div>${s.checked ? speakHTML(w) : ''}<p class="small muted mix-ask" id="mix-ask">Was bedeutet das?</p><div class="vb-opts" role="group" aria-labelledby="mix-ask">${(s.checked ? c.opts.filter(o => o.id === w.id || o.id === c.pick) : c.opts).map(opt).join('')}</div>${feedback}</div>`,
     actions: s.checked ? '<button class="button primary large" data-action="next">Weiter</button>' : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>'
   };
 }
@@ -142,6 +144,12 @@ function mixRecognized(w) {
   const r = records[w.id];
   if (!r || !(r.step >= 1)) rateAssistedWord(w);
   else addActivity(w, true, 'checked');
+}
+/* Neues Wort als „Neu für mich“ markiert: gesehen, Stufe 0, morgen wieder; kein Fehler, nicht „schwierig“ (Build 9, S9-05). */
+function mixSeen(w) {
+  const old = records[w.id] || { step: 0 };
+  records[w.id] = { step: old.step || 0, difficult: !!old.difficult, due: afterDays(1), lastDay: nowDate(), method: 'self', attempts: (old.attempts || 0) + 1 };
+  addActivity(w, false, 'self');
 }
 /* Zuordnen-Block ab der aktuellen Karte (aufeinanderfolgende Wörter desselben Blocks). */
 function mixBlock(s) {
