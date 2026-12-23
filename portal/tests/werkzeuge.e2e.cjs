@@ -413,7 +413,7 @@ async function step(name, fn) {
     assert.ok(seen.size >= 2, [...seen].join());
     // Build 8: neue Wörter werden gezählt („n neue Wörter kennengelernt“), die Medaille gilt nur für schon Geübtes
     assert.equal(await q.getAttribute('.round-result .erg-medal', 'aria-label'), plan.known + ' von ' + plan.known + ' richtig');
-    assert.equal(await q.textContent('.round-result h1'), plan.n - plan.known + ' neue Wörter kennengelernt');
+    { const neu = plan.n - plan.known; assert.equal(await q.textContent('.round-result h1'), neu === 1 ? '1 neues Wort kennengelernt' : neu + ' neue Wörter kennengelernt'); }
     assert.ok(await q.isVisible('.mix-summary'));
     // „Weitermachen“ nennt Lektion und Übungsart und startet wieder gemischt
     await q.click('[data-action="leave"]');
