@@ -101,7 +101,9 @@
   /* ---------- 1. Blatt ---------- */
   let offen = null;
   let n = 0;
-  /* dajeBlatt({ titel, klasse, lang, onClose }) → { el, inhalt, fuss, unter(html), close() } */
+  /* dajeBlatt({ titel, klasse, lang, onClose, anker }) → { el, inhalt, fuss, unter(html), anker(el), close() }
+     Build 12 (UI12-08a): Ab 700 px Fensterbreite und mit Anker (angetipptes Feld) erscheint das Blatt als Popover am
+     Feld statt unten in der Bildschirmmitte (iPadOS: Auswahl am Auslöser). Gleicher Inhalt, ≤ 360 px breit. */
   window.dajeBlatt = function (o) {
     offen?.close();
     const id = 'blatt-' + ++n;
@@ -116,6 +118,7 @@
       inhalt: d.querySelector('.blatt-inhalt'),
       fuss: d.querySelector('.blatt-fuss'),
       unter: html => (d.querySelector('.blatt-unter').innerHTML = html),
+      anker: n => pop(d, n),
       close: () => {
         if (d.open) d.close();
         ende(); // sofort aufräumen (das close-Ereignis kommt erst danach)
@@ -155,23 +158,50 @@
       const dy = e.clientY - w.y, v = dy / Math.max(1, Date.now() - w.t);
       w = null;
       d.style.transform = '';
-      if (e.type === 'pointerup' && (dy > 80 || (dy > 24 && v > 0.6))) api.close();
+      if (e.type === 'pointerup' && (dy > 80 || (dy > 24 && v > 0.6))) {
+        window.dajeHaptik?.('karte');
+        api.close();
+      }
     };
     griff.addEventListener('pointerup', los);
     griff.addEventListener('pointercancel', los);
     offen = api;
     d.showModal();
+    if (o.anker) pop(d, o.anker);
     if (!ruhig()) d.classList.add('is-rein');
     return api;
   };
+  const popover = () => innerWidth >= 700;
+  /* Popover neben das Feld setzen: darunter, wenn dort Platz ist, sonst darüber; Pfeil zeigt aufs Feld. */
+  function pop(d, n) {
+    if (!n || !popover()) return d.classList.remove('is-popover');
+    d.classList.add('is-popover');
+    const r = n.getBoundingClientRect();
+    const w = Math.min(360, innerWidth - 24);
+    const left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+    const o = oben() + 8;
+    const unten = innerHeight - r.bottom - 22;
+    const drueber = r.top - o - 22;
+    const unterhalb = unten >= 260 || unten >= drueber;
+    Object.assign(d.style, {
+      left: left + 'px',
+      width: w + 'px',
+      top: unterhalb ? r.bottom + 12 + 'px' : 'auto',
+      bottom: unterhalb ? 'auto' : innerHeight - r.top + 12 + 'px',
+      maxHeight: Math.max(200, unterhalb ? unten : drueber) + 'px'
+    });
+    d.classList.toggle('is-drueber', !unterhalb);
+    d.style.setProperty('--pfeil', Math.max(20, Math.min(w - 20, r.left + r.width / 2 - left)) + 'px');
+  }
 
   /* Zeile/Feld oberhalb des Blatts zeigen: in den oberen Teil des sichtbaren Bereichs scrollen. */
   function zeige(el, blatt) {
     const r = el.getBoundingClientRect();
-    const frei = (blatt ? blatt.el.getBoundingClientRect().top : innerHeight) - 12;
+    const pop = blatt && popover();
+    const frei = (blatt && !pop ? blatt.el.getBoundingClientRect().top : innerHeight) - 12;
     const o = oben() + 12;
-    if (r.top >= o && r.bottom <= frei) return;
-    scrollTo({ top: Math.max(0, scrollY + r.top - o - Math.max(0, Math.min(80, (frei - o - r.height) / 3))), behavior: ruhig() ? 'auto' : 'smooth' });
+    if (r.top < o || r.bottom > frei) scrollTo({ top: Math.max(0, scrollY + r.top - o - Math.max(0, Math.min(80, (frei - o - r.height) / 3))), behavior: ruhig() || pop ? 'auto' : 'smooth' });
+    if (pop) blatt.anker(el);
   }
   const perTaste = e => e && e.detail === 0; // Klick per Tastatur (Enter/Leertaste) hat detail 0
 
@@ -201,6 +231,7 @@
       titel: t('Karte wählen'),
       klasse: 'blatt-karten',
       lang: box.getAttribute('lang'),
+      anker: slot,
       onClose: () => {
         box.querySelectorAll('.mt-slot.is-target').forEach(s => s.classList.remove('is-target'));
         if (taste && fs.contains(cur)) cur.focus({ preventScroll: true });
@@ -224,6 +255,7 @@
       if (!chip) return;
       ixPlace(box, cur, chip);
       ixMatchSave(box);
+      window.dajeHaptik?.('auswahl'); // UI12-14
       const slots = [...box.querySelectorAll('[data-ix-slot]')].filter(s => !s.closest('[data-kept]'));
       const i = slots.indexOf(cur);
       const next = [...slots.slice(i + 1), ...slots.slice(0, i)].find(s => !s.querySelector('[data-ix-right]'));
@@ -275,6 +307,7 @@
       titel: t('Wort wählen'),
       klasse: 'blatt-woerter',
       lang: bank.getAttribute('lang'),
+      anker: inp,
       onClose: () => fs.querySelectorAll('input.gap.is-target').forEach(i => i.classList.remove('is-target'))
     });
     b.fuss.innerHTML = `<button type="button" class="button secondary blatt-selbst" data-blatt-selbst>${esc(t('Selbst schreiben'))} <span aria-hidden="true">⌨︎</span></button>`;
@@ -292,6 +325,7 @@
       const w = ev.target.closest('[data-blatt-wort]');
       if (!w) return;
       ixFill(cur, w.dataset.blattWort);
+      window.dajeHaptik?.('auswahl'); // UI12-14
       const all = [...fs.querySelectorAll('input.gap:not(:disabled)')];
       const i = all.indexOf(cur);
       const next = [...all.slice(i + 1), ...all.slice(0, i)].find(x => !x.value.trim());
@@ -359,7 +393,8 @@
     opts.classList.add('cat-stapel');
     opts.insertAdjacentHTML(
       'afterbegin',
-      `<div class="cat-nav"><button type="button" class="quiet cat-zurueck" data-cat-schritt="-1">‹ Zurück</button><span class="cat-zahl" aria-live="polite"></span><button type="button" class="quiet cat-weiter" data-cat-schritt="1">Weiter ›</button></div>`
+      // S12-08: Pfeile ohne „Zurück/Weiter“ – die Wörter gehören im Fokus-Modus der Aufgaben-Navigation darunter.
+      `<div class="cat-nav"><button type="button" class="quiet cat-zurueck" data-cat-schritt="-1" aria-label="Vorige Karte"><span aria-hidden="true">‹</span></button><span class="cat-zahl" aria-live="polite"></span><button type="button" class="quiet cat-weiter" data-cat-schritt="1" aria-label="Nächste Karte"><span aria-hidden="true">›</span></button></div>`
     );
     opts.insertAdjacentHTML('beforeend', `<div class="cat-fertig"><span>${esc(t('Alles zugeordnet. Du kannst noch ändern.'))}</span><button type="button" class="quiet" data-cat-einzeln>${esc(t('Einzeln ansehen'))}</button></div>`);
     const rows = catRows(opts);
@@ -487,6 +522,7 @@
     if (!inp.matches?.('.cat-opt input[type=radio]')) return;
     const opts = inp.closest('.q-options');
     if (!opts) return;
+    window.dajeHaptik?.('auswahl'); // UI12-14: Kategorie im Stapel, Korb (auch nach dem Ziehen), Liste
     if (opts.dataset.catModus === 'koerbe') return koerbeOrdnen(opts, inp.closest('.cat-row'));
     if (opts.dataset.catModus === 'stapel' && !opts.classList.contains('is-alle') && Date.now() - zeiger < 1500) {
       const row = inp.closest('.cat-row');

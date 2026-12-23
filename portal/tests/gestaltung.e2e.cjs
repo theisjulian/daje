@@ -637,11 +637,12 @@ async function step(name, fn) {
     const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
     await oeffne(page, LESE);
     assert.ok((await page.locator('.reading-card .reading-body > p').count()) > 3, 'Lesetext ohne Absätze');
-    assert.equal(await page.locator('[data-ex-blatt="text"]').isVisible(), false, 'Kapsel schon sichtbar, obwohl der Text im Bild ist');
+    // Build 12: keine schwebende Kapsel mehr; „Text“ steht in der unteren Leiste (Fokus-Modus: eigene Gruppe vor Zurück/Weiter)
+    assert.equal(await page.locator('#ex-kapseln').count(), 0, 'alte Kapsel noch da');
     await page.evaluate(() => document.querySelector('#listening-form fieldset.q').scrollIntoView({ block: 'start' }));
     await page.waitForTimeout(300);
-    const k = await page.evaluate(() => { const k = document.querySelector('[data-ex-blatt="text"]').getBoundingClientRect(); const c = document.querySelector('#listening-form .checkbar, #listening-form .focus-nav').getBoundingClientRect(); return { k: !document.querySelector('[data-ex-blatt="text"]').hidden, kb: k.bottom, kh: k.height, ct: c.top }; });
-    assert.ok(k.k && k.kh >= 44, 'Kapsel fehlt: ' + JSON.stringify(k));
+    const k = await page.evaluate(() => { const b = document.querySelector('[data-ex-blatt="text"]'); const k = b.getBoundingClientRect(); return { k: !b.hidden, kh: k.height, kw: k.width, in: !!b.closest('#listening-form .checkbar, #listening-form > .ex-werkzeuge.is-frei') }; });
+    assert.ok(k.k && k.kh >= 44 && k.kw >= 44 && k.in, 'Werkzeug „Text“ fehlt: ' + JSON.stringify(k));
     await page.click('[data-ex-blatt="text"]');
     await page.waitForTimeout(200);
     const r = await page.evaluate(() => {
@@ -737,6 +738,231 @@ async function step(name, fn) {
       assert.equal(await page.evaluate(() => document.querySelector('.vb-pick').open), true, 'Liste öffnet nicht');
       await page.evaluate(() => document.querySelectorAll('[data-vb="verb"]')[2].click());
       assert.equal(await page.evaluate(() => document.querySelector('.vb-pick').open), false, 'Liste bleibt nach der Wahl offen');
+      await ctx.close();
+    }
+  });
+
+  // ---------- Build 12 · Leisten (7k-b12-leisten): eine untere Leiste, eine Blatt-Familie, eine Stapelreihenfolge ----------
+  const LUECKE = 'g-daje-202-015'; // Lesetext + Merkkasten + 10 Lücken, eine Aufgabe
+  const STAPEL = 'g-daje-b1b2-056'; // „Chi lo dice?“ mit Text, Sortierstapel, zwei Aufgaben
+  const ZUORD = 'g-daje-202-022'; // Zuordnen mit Text
+  const NUR_REGEL = 'g-daje-202-014'; // nur Merkkasten
+  const rect = (page, sel) => page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { t: r.top, b: r.bottom, l: r.left, r: r.right, w: r.width, h: r.height }; }, sel);
+  const tippeLuecke = async (page, i) => {
+    const g = page.locator('#listening-form input.gap').nth(i);
+    await g.scrollIntoViewIfNeeded();
+    await g.tap();
+  };
+
+  await step('Leisten B12: eine untere Leiste – „Text“/„Merkkasten“ in der Korrigieren-Leiste, ≥ 44 px, keine Layoutverschiebung beim Scrollen (UI12-05/07/09/10) – 375×667, 393×852', async () => {
+    for (const vp of [{ width: 375, height: 667 }, { width: 393, height: 852 }]) {
+      const { ctx, page } = await open({ app: 'hoch', viewport: vp });
+      await page.evaluate(() => { window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: false }); });
+      await oeffne(page, LUECKE);
+      const r = await page.evaluate(() => {
+        const wz = document.getElementById('ex-werkzeuge');
+        const bar = document.querySelector('#listening-form .checkbar');
+        const bs = [...wz.querySelectorAll('.ex-wz:not([hidden])')].map(b => { const r = b.getBoundingClientRect(); return { w: r.width, h: r.height, ctl: b.getAttribute('aria-controls'), name: b.getAttribute('aria-label') }; });
+        const fokusReihe = [...document.querySelectorAll('button, a[href], input, [tabindex="0"]')].filter(e => e.checkVisibility());
+        return { inBar: bar.contains(wz), bs, kapseln: !!document.getElementById('ex-kapseln'), vorFuss: fokusReihe.indexOf(wz.querySelector('.ex-wz')) < fokusReihe.findIndex(e => e.closest('footer, .site-foot, .app-foot')) || fokusReihe.findIndex(e => e.closest('footer, .site-foot, .app-foot')) < 0 };
+      });
+      assert.ok(r.inBar && !r.kapseln, 'Werkzeuge nicht in der Leiste: ' + JSON.stringify(r));
+      assert.equal(r.bs.length, 2, 'Text und Merkkasten erwartet');
+      r.bs.forEach(b => assert.ok(b.w >= 44 && b.h >= 44 && b.ctl === 'ex-blatt' && b.name, 'Knopf: ' + JSON.stringify(b)));
+      assert.ok(r.vorFuss, 'Werkzeuge erst nach der Fußzeile in der Fokusreihenfolge');
+      // Leiste einzeilig, nichts abgeschnitten
+      const l = await page.evaluate(() => { const bar = document.querySelector('#listening-form .checkbar'); const k = bar.querySelector('.button').getBoundingClientRect(); const b = bar.getBoundingClientRect(); const n = bar.querySelector('.cb-prog-n'); return { h: b.height, kr: k.right, br: b.right, nOk: n.scrollWidth <= n.clientWidth + 1 && n.checkVisibility() }; });
+      assert.ok(l.h < 60 && l.kr <= l.br + 0.5 && l.nOk, `${vp.width}: Leiste ${JSON.stringify(l)}`);
+      await page.waitForTimeout(300);
+      await page.evaluate(() => (window.__cls = 0)); // nur das Scrollen zählt
+      for (let i = 0; i <= 30; i++) await page.evaluate(y => window.scrollTo(0, y), i * 60);
+      await page.waitForTimeout(150);
+      const cls = await page.evaluate(() => window.__cls);
+      assert.ok(cls < 0.005, `${vp.width}: Layoutverschiebung beim Scrollen ${cls}`);
+      await ctx.close();
+    }
+  });
+
+  await step('Leisten B12: Halbblatt holt die berührte Stelle über die Blattkante, beim Schließen zurück (UI12-02); Stapelkarte bleibt darüber (S12-05) – 375×667, 393×852', async () => {
+    for (const vp of [{ width: 375, height: 667 }, { width: 393, height: 852 }]) {
+      const { ctx, page } = await open({ app: 'hoch', viewport: vp });
+      await oeffne(page, LUECKE);
+      await tippeLuecke(page, 8);
+      await page.evaluate(() => document.activeElement.blur());
+      await page.waitForTimeout(150);
+      const y0 = await page.evaluate(() => window.scrollY);
+      await page.locator('#listening-form [data-ex-blatt="text"]').tap();
+      await page.waitForTimeout(250);
+      const g = await rect(page, '#listening-form input.gap:nth-of-type(9)');
+      const gap = await page.evaluate(() => { const r = document.querySelectorAll('#listening-form input.gap')[8].getBoundingClientRect(); return { t: r.top, b: r.bottom }; });
+      const b = await rect(page, '#ex-blatt');
+      assert.ok(gap.t >= 0 && gap.b <= b.t, `${vp.width}: berührte Lücke nicht über dem Blatt ${JSON.stringify({ gap, b: b.t })}`);
+      assert.ok(b.h <= vp.height * 0.52 + 1, 'Blatt zu hoch: ' + b.h);
+      await page.locator('#ex-blatt [data-ex-blatt-zu]').tap();
+      await page.waitForTimeout(150);
+      assert.equal(await page.evaluate(() => window.scrollY), y0, 'Stelle beim Schließen nicht zurück');
+      void g;
+      // Sortierstapel im Fokus-Modus: aktuelle Karte samt Knöpfen über dem Blatt
+      await oeffne(page, STAPEL);
+      await page.evaluate(() => document.querySelector('#listening-form fieldset.q.is-current .cat-row.is-jetzt').scrollIntoView({ block: 'end' }));
+      await page.waitForTimeout(150);
+      await page.locator('[data-ex-blatt="text"]:visible').first().tap();
+      await page.waitForTimeout(250);
+      const k = await rect(page, '#listening-form fieldset.q.is-current .cat-row.is-jetzt');
+      const b2 = await rect(page, '#ex-blatt');
+      assert.ok(k.t >= 0 && k.b <= b2.t + 1, `${vp.width}: Stapelkarte unter dem Blatt ${JSON.stringify({ k, bt: b2.t })}`);
+      await ctx.close();
+    }
+  });
+
+  await step('Leisten B12: offene Tastatur – „Text“ in der Lücken-Leiste, Blatt zwischen Lücke und Leiste, Fokus bleibt in der Lücke, nichts überlappt (UI12-03) – 375×667, 393×852', async () => {
+    for (const [vp, kb] of [[{ width: 375, height: 667 }, 260], [{ width: 393, height: 852 }, 336]]) {
+      const { ctx, page } = await open({ app: 'hoch', viewport: vp });
+      await oeffne(page, LUECKE);
+      await tippeLuecke(page, 5);
+      await page.setViewportSize({ width: vp.width, height: vp.height - kb });
+      await page.waitForTimeout(400);
+      const sicht = s => page.evaluate(s => { const e = document.querySelector(s); return !!e && e.checkVisibility() && (() => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })(); }, s);
+      assert.equal(await sicht('#ll-bar .ll-text'), true, 'Taste „Text“ fehlt in der Lücken-Leiste');
+      // Korrigieren-/Werkzeugleiste schwebt mit offener Tastatur nicht mehr (steht im Fluss); keine Kapsel, kein Mini-Teil darüber
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('#listening-form .checkbar')).position), 'static', 'Leiste schwebt über der Lücken-Leiste');
+      assert.equal(await page.evaluate(() => document.querySelectorAll('.ex-kapseln, .ex-werkzeuge.is-frei').length), 0);
+      await page.locator('#ll-bar .ll-text').tap();
+      await page.waitForTimeout(500);
+      const r = await page.evaluate(() => {
+        const a = document.activeElement.getBoundingClientRect();
+        const b = document.getElementById('ex-blatt').getBoundingClientRect();
+        const l = document.getElementById('ll-bar').getBoundingClientRect();
+        return { gap: document.activeElement.matches('input.gap'), at: a.top, ab: a.bottom, bt: b.top, bb: b.bottom, lt: l.top, exp: document.querySelector('#ll-bar .ll-text').getAttribute('aria-expanded') };
+      });
+      assert.ok(r.gap, 'Fokus hat die Lücke verlassen (Tastatur ginge zu)');
+      assert.ok(r.at >= 0 && r.ab <= r.bt + 1, `${vp.width}: Lücke nicht über dem Blatt ${JSON.stringify(r)}`);
+      assert.ok(Math.abs(r.bb - r.lt) <= 1, `${vp.width}: Blatt endet nicht an der Lücken-Leiste ${JSON.stringify(r)}`);
+      assert.equal(r.exp, 'true');
+      await page.locator('#ex-blatt [data-ex-blatt-zu]').tap();
+      await page.waitForTimeout(150);
+      assert.equal(await page.evaluate(() => document.activeElement.matches('input.gap') && document.getElementById('ex-blatt').hidden), true, '× nimmt den Fokus aus der Lücke');
+      await ctx.close();
+    }
+  });
+
+  await step('Leisten B12: iPhone quer 852×393 – Korrigieren-Leiste weicht beim Scrollen nach unten, kommt nach oben und am Ende zurück (UI12-04)', async () => {
+    const { ctx, page } = await open({ app: 'quer', viewport: { width: 852, height: 393 } });
+    await oeffne(page, LUECKE);
+    const zu = () => page.evaluate(() => { const c = document.querySelector('#listening-form .checkbar'); return document.body.classList.contains('cb-weg') && getComputedStyle(c).pointerEvents === 'none'; });
+    await page.evaluate(() => window.scrollTo(0, 300));
+    await page.waitForTimeout(100);
+    await page.evaluate(() => window.scrollTo(0, 520));
+    await page.waitForTimeout(350);
+    assert.equal(await zu(), true, 'Leiste bleibt beim Scrollen nach unten über den Lücken');
+    await page.evaluate(() => window.scrollTo(0, 420));
+    await page.waitForTimeout(350);
+    assert.equal(await zu(), false, 'Leiste kommt beim Scrollen nach oben nicht zurück');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(350);
+    assert.equal(await zu(), false, 'Leiste am Ende nicht da');
+    await ctx.close();
+    // Pro Max quer 932×430: Kapsel schrumpfte auf 8 px, „Antworten korrigieren“ lag außerhalb des Bilds (Build 11)
+    const q = await open({ app: 'quer', viewport: { width: 932, height: 430 } });
+    await oeffne(q.page, 'g-ecco1-artikel-sg-l1');
+    const k = await q.page.evaluate(() => { const b = document.querySelector('#listening-form .checkbar .button').getBoundingClientRect(); const c = document.querySelector('#listening-form .checkbar').getBoundingClientRect(); return { w: c.width, l: b.left, r: b.right, vw: innerWidth }; });
+    assert.ok(k.w > 200 && k.l >= 0 && k.r <= k.vw, '932×430: Korrigieren-Knopf außerhalb ' + JSON.stringify(k));
+    await q.ctx.close();
+  });
+
+  await step('Leisten B12: eine Blatt-Familie – Text-Blatt wie dajeBlatt (28 px, Griff, Augenbraue, runder ×, deckend), zwei Stufen (UI12-06)', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    await oeffne(page, ZUORD);
+    await page.evaluate(() => document.querySelector('#listening-form fieldset.q').scrollIntoView({ block: 'start' }));
+    await page.locator('[data-ex-blatt="text"]:visible').first().tap();
+    await page.waitForTimeout(250);
+    const a = await page.evaluate(() => { const b = document.getElementById('ex-blatt'); const cs = getComputedStyle(b); return { rad: cs.borderTopLeftRadius, bg: cs.backgroundColor, grip: !!b.querySelector('.ex-blatt-griff .sheet-grip'), x: !!b.querySelector('.dlg-x'), h2: getComputedStyle(b.querySelector('h2')).textTransform, h: b.getBoundingClientRect().height }; });
+    assert.ok(a.rad === '28px' && a.grip && a.x && a.h2 === 'uppercase', 'Blatt: ' + JSON.stringify(a));
+    assert.ok(!/rgba\(.*,\s*0\.\d+\)$/.test(a.bg), 'Blatt durchscheinend: ' + a.bg);
+    await page.locator('#ex-blatt .ex-blatt-griff').tap();
+    await page.waitForTimeout(350);
+    const h2 = await page.evaluate(() => document.getElementById('ex-blatt').getBoundingClientRect().height);
+    assert.ok(h2 > a.h * 1.4, `Stufe „groß“ wirkt nicht: ${a.h} → ${h2}`);
+    assert.equal(await page.getAttribute('#ex-blatt .ex-blatt-griff', 'aria-label'), 'Blatt kleiner');
+    await page.locator('#ex-blatt [data-ex-blatt-zu]').tap();
+    // Auswahlblatt: gleiche Ecken
+    await page.locator('[data-ix-slot]:visible').first().tap({ force: true });
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('dialog.ix-blatt[open]')).borderTopLeftRadius), '28px');
+    await ctx.close();
+  });
+
+  await step('Leisten B12: iPad – Auswahl als Popover am Feld (834×1194, 1194×834), Merkkasten-Seitenblatt dunkelt ab bzw. schiebt ab 900 px (UI12-08)', async () => {
+    for (const vp of [{ width: 834, height: 1194 }, { width: 1194, height: 834 }]) {
+      const { ctx, page } = await open({ viewport: vp, touch: true });
+      await page.evaluate(() => Object.defineProperty(window, 'matchMedia', { value: (q => m => (/pointer:\s*coarse/.test(m) ? { matches: true, media: m, addEventListener() {}, removeEventListener() {} } : q(m)))(window.matchMedia.bind(window)) }));
+      await oeffne(page, ZUORD);
+      await page.evaluate(() => window.ixAufbau?.());
+      const slot = page.locator('[data-ix-slot]:visible').first();
+      const streifen = await page.evaluate(() => !!document.querySelector('.mt.is-streifen'));
+      if (vp.width === 834) assert.ok(streifen, '834: Zuordnen nicht im Streifen-Modus (Testannahme)');
+      if (!streifen) { await ctx.close(); continue; } // nebeneinander: kein Blatt
+      await slot.click({ force: true });
+      await page.waitForTimeout(250);
+      const r = await page.evaluate(() => { const d = document.querySelector('dialog.ix-blatt[open]'); const s = document.querySelector('.mt-slot.is-target').getBoundingClientRect(); const b = d.getBoundingClientRect(); return { pop: d.classList.contains('is-popover'), w: b.width, d: Math.min(Math.abs(b.top - s.bottom), Math.abs(s.top - b.bottom)) }; });
+      assert.ok(r.pop && r.w <= 361 && r.d <= 24, `${vp.width}: kein Popover am Feld ${JSON.stringify(r)}`);
+      await page.keyboard.press('Escape');
+      await ctx.close();
+    }
+    let { ctx, page } = await open({ viewport: { width: 834, height: 1194 } });
+    await oeffne(page, NUR_REGEL);
+    await page.click('[data-ex-blatt="regel"]');
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => !document.getElementById('ex-blatt-dim').hidden), true, '834: Seitenblatt ohne Abdunkelung');
+    await page.click('#ex-blatt-dim', { position: { x: 40, y: 400 } });
+    assert.equal(await page.evaluate(() => document.getElementById('ex-blatt').hidden), true, 'Antippen daneben schließt nicht');
+    await ctx.close();
+    ({ ctx, page } = await open({ viewport: { width: 960, height: 1100 } }));
+    await oeffne(page, NUR_REGEL);
+    const w0 = await page.evaluate(() => document.querySelector('#listening-form fieldset.q').getBoundingClientRect().right);
+    await page.click('[data-ex-blatt="regel"]');
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => ({ dim: !document.getElementById('ex-blatt-dim').hidden, q: document.querySelector('#listening-form fieldset.q').getBoundingClientRect().right, b: document.getElementById('ex-blatt').getBoundingClientRect().left }));
+    assert.ok(!r.dim && r.q <= r.b + 1 && r.q < w0, '960: Merkkasten schiebt die Aufgabe nicht ' + JSON.stringify(r));
+    await ctx.close();
+  });
+
+  await step('Leisten B12: ein Zähler je Ansicht – Kopfzahl „beantwortet“ nur für Vorleseprogramme, wenn unten gezählt wird (UI12-11, S12-16) – 834×1194, 1440×900', async () => {
+    for (const vp of [{ width: 834, height: 1194 }, { width: 1440, height: 900 }]) {
+      const { ctx, page } = await open({ viewport: vp });
+      await oeffne(page, LUECKE);
+      const r = await page.evaluate(() => { const c = document.getElementById('listen-answer-count'); const p = document.querySelector('#listening-form .cb-prog'); return { kopf: c.getBoundingClientRect().width > 2, text: c.textContent, unten: !!p && p.checkVisibility() }; });
+      assert.ok(!r.kopf && r.unten && /beantwortet/.test(r.text), `${vp.width}: ${JSON.stringify(r)}`);
+      await ctx.close();
+    }
+  });
+
+  await step('Leisten B12: Laptop 1440×900 – keine Werkzeug-Knöpfe, kein Halbblatt, Leiste rechts unverändert', async () => {
+    const { ctx, page } = await open({ viewport: { width: 1440, height: 900 } });
+    await oeffne(page, LUECKE);
+    assert.equal(await page.evaluate(() => !document.getElementById('ex-werkzeuge')?.isConnected), true, 'Werkzeuge am Laptop');
+    await ctx.close();
+  });
+
+  await step('Leisten B12: große Schrift („sehr groß“) – Leiste wächst mit, nichts abgeschnitten; Stapel-Knöpfe nicht unter der Leiste (UI12-12, S12-15) – 375×667, 393×852', async () => {
+    for (const vp of [{ width: 375, height: 667 }, { width: 393, height: 852 }]) {
+      const { ctx, page } = await open({ app: 'hoch', viewport: vp });
+      await page.evaluate(() => (document.documentElement.dataset.textsize = 'sehrgross'));
+      await oeffne(page, LUECKE);
+      await page.evaluate(() => document.querySelector('#listening-form fieldset.q').scrollIntoView({ block: 'start' }));
+      await page.waitForTimeout(150);
+      const r = await page.evaluate(() => {
+        const bar = document.querySelector('#listening-form .checkbar');
+        const b = bar.getBoundingClientRect();
+        const out = [...bar.querySelectorAll('.button, .ex-wz:not([hidden]), .cb-prog-n')].filter(e => e.checkVisibility()).map(e => { const r = e.getBoundingClientRect(); return { c: e.className, l: r.left, r: r.right, clip: e.scrollWidth > e.clientWidth + 1 }; });
+        return { bl: b.left, br: b.right, vw: innerWidth, out };
+      });
+      r.out.forEach(o => assert.ok(o.l >= r.bl - 0.5 && o.r <= r.br + 0.5 && o.r <= r.vw && !o.clip, `${vp.width}: abgeschnitten ${JSON.stringify(o)}`));
+      await oeffne(page, 'g-daje-202-006');
+      await page.evaluate(() => document.querySelector('#listening-form .cat-row.is-jetzt').scrollIntoView({ block: 'end' }));
+      await page.waitForTimeout(150);
+      const s = await page.evaluate(() => { const c = document.querySelector('#listening-form .checkbar').getBoundingClientRect(); return [...document.querySelectorAll('#listening-form .cat-row.is-jetzt .cat-opt')].map(o => { const r = o.getBoundingClientRect(); return r.bottom <= c.top + 1 || r.top >= c.bottom - 1; }); });
+      assert.ok(s.length >= 2 && s.every(Boolean), `${vp.width}: Kategorie-Knopf unter der Leiste`);
       await ctx.close();
     }
   });

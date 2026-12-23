@@ -930,6 +930,145 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     const r = await page.evaluate(() => ({ h: getComputedStyle(document.querySelector('.mt-pool .ix-chip')).hyphens, rows: document.querySelector('.mt-rows').getBoundingClientRect().width, pool: document.querySelector('.mt-pool').getBoundingClientRect().width }));
     assert.equal(r.h, 'manual');
     assert.ok(Math.abs(r.rows - r.pool) < 30, JSON.stringify(r));
+
+  // ---------- Build 12 · Leisten (7k-b12-leisten) ----------
+  await step('S12-01: iPhone SE – Wortkasten-Lücke am unteren Rand öffnet beim ersten Antippen das Wortblatt, keine Lücken-Leiste ohne Tastatur', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 375, height: 667 }, touch: true });
+    await page.evaluate(() => openListening('g-daje-202-012', false));
+    await page.waitForTimeout(300);
+    // Lücke 1 an den unteren Rand (wie beim Öffnen auf dem SE, dort unter der Korrigieren-Leiste im sicheren Bereich);
+    // hier ohne sicheren Bereich die Leiste aus dem Weg nehmen, geprüft wird nur die Lücken-Leiste.
+    // Auf dem Gerät schieben Statusleiste/sicherer Rand die erste Lücke an den unteren Rand – hier per Abstand nachgestellt.
+    await page.addStyleTag({ content: '#listening-form .checkbar{position:static!important}' });
+    await page.evaluate(() => { const g = document.querySelector('#listening-form input.gap'); const d = innerHeight - 26 - g.getBoundingClientRect().top; if (d > 0) document.getElementById('listening-form').style.marginTop = d + 'px'; else window.scrollBy(0, -d); });
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => { const el = document.querySelector('#listening-form input.gap'); const g = el.getBoundingClientRect(); const y = (g.top + Math.min(g.bottom, innerHeight)) / 2; const x = g.left + g.width / 2; return { t: g.top, x, y, im: el.inputMode, hit: document.elementFromPoint(x, y) === el }; });
+    assert.equal(r.im, 'none', 'Testannahme: Wortkasten im Streifen-Modus');
+    assert.ok(r.t > 667 - 60 && r.hit, 'Testannahme: Lücke am unteren Rand und antippbar ' + JSON.stringify(r));
+    await page.touchscreen.tap(r.x, r.y);
+    await page.waitForTimeout(400);
+    const z = await page.evaluate(() => ({ blatt: !!document.querySelector('dialog.ix-blatt.blatt-woerter[open]'), leiste: !!document.getElementById('ll-bar') && !document.getElementById('ll-bar').hidden }));
+    assert.deepEqual(z, { blatt: true, leiste: false });
+    await ctx.close();
+  });
+
+  await step('S12-08: Fokus-Modus + Sortierstapel – Pfeile ‹ › mit Namen statt zweitem „Zurück/Weiter“-Paar; „Weiter“ erst kräftig, wenn der Stapel fertig ist', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => openListening('g-daje-b1b2-056', false));
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => {
+      const nav = document.querySelector('#listening-form fieldset.q.is-current .cat-nav');
+      const bs = [...nav.querySelectorAll('button')].map(b => ({ t: b.textContent.trim(), n: b.getAttribute('aria-label'), h: b.getBoundingClientRect().height, w: b.getBoundingClientRect().width }));
+      const weiter = getComputedStyle(document.querySelector('.focus-nav [data-focus="next"]')).backgroundColor;
+      return { bs, weiter };
+    });
+    assert.deepEqual(r.bs.map(b => b.t), ['‹', '›']);
+    assert.deepEqual(r.bs.map(b => b.n), ['Vorige Karte', 'Nächste Karte']);
+    r.bs.forEach(b => assert.ok(b.h >= 44 && b.w >= 44, 'Pfeil zu klein ' + JSON.stringify(b)));
+    assert.match(r.weiter, /rgba\(0, 0, 0, 0\)|transparent/, '„Weiter“ kräftig, obwohl Wörter offen sind: ' + r.weiter);
+    await ctx.close();
+  });
+
+  await step('S12-09: Hören im Fokus-Modus – Fragen zum Hördurchgang vorab lesen (Liste unter dem Player, Antippen springt zur Frage)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => openListening('it-a2-conoscere-italia', false));
+    await page.waitForTimeout(400);
+    // erste Frage eines Durchgangs mit mehreren Fragen (z. B. „Primo ascolto“)
+    const start = await page.evaluate(() => { const ph = currentLesson().questions.map(q => (q.prompt.match(QUESTION_PHASE) || [])[1]); return ph.findIndex((p, i) => p && ph.filter(x => x === p).length > 1 && ph.indexOf(p) === i); });
+    assert.ok(start >= 0, 'Testannahme: Durchgang mit mehreren Fragen');
+    await page.evaluate(i => showFocus(i), start);
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(start => {
+      const v = document.querySelector('.ex-vorschau');
+      const box = document.querySelector('.media-box');
+      const x = currentLesson();
+      const phase = x.questions[start].prompt.match(QUESTION_PHASE)[1];
+      const n = x.questions.filter(q => (q.prompt.match(QUESTION_PHASE) || [])[1] === phase).length;
+      return { da: !!v, nach: !!v && box.nextElementSibling === v, n: v ? v.querySelectorAll('[data-focus-go]').length : 0, soll: n, sum: v?.querySelector('summary').textContent };
+    }, start);
+    assert.ok(r.da && r.nach && r.n === r.soll && r.n > 1, JSON.stringify(r));
+    await page.locator('.ex-vorschau summary').tap();
+    await page.locator('.ex-vorschau [data-focus-go]').nth(1).tap();
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => document.querySelector('#listening-form fieldset.q.is-current').dataset.index), String(start + 1));
+    // Alle auf einmal: keine Vorschau (die Fragen stehen ohnehin da)
+    await page.click('[data-focus="off"]');
+    await page.waitForTimeout(250);
+    assert.equal(await page.locator('.ex-vorschau').count(), 0);
+    await page.click('[data-focus="on"]');
+    await ctx.close();
+  });
+
+  await step('S12-11: Verben-Tabelle (SE) – Tabelle nach der Wahl im Bild, Lücken-Leiste „Feld 2 von 6“, Akzent und › über der Tastatur', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 375, height: 667 }, touch: true });
+    await page.evaluate(() => nav('verben'));
+    await page.waitForTimeout(300);
+    await page.click('[data-vb="mode"][data-v="quiz"]');
+    await page.click('[data-vb="mode"][data-v="table"]');
+    await page.waitForTimeout(500);
+    const t = await page.evaluate(() => ({ t: document.querySelector('[data-vb-in="0"]').getBoundingClientRect().top, b: document.querySelector('[data-vb-in="5"]').getBoundingClientRect().bottom }));
+    assert.ok(t.t > 0 && t.b <= 667, 'Tabelle nicht im Bild: ' + JSON.stringify(t));
+    await page.locator('[data-vb-in="1"]').tap();
+    await page.setViewportSize({ width: 375, height: 667 - 260 });
+    await page.waitForTimeout(400);
+    assert.equal(await page.evaluate(() => !document.getElementById('ll-bar').hidden && document.querySelector('#ll-bar .ll-long').textContent), 'Feld 2 von 6');
+    await page.locator('#ll-bar [data-vb-key="ò"]').tap();
+    await page.locator('#ll-bar [data-ll="next"]').tap();
+    await page.waitForTimeout(150);
+    assert.deepEqual(await page.evaluate(() => [document.querySelector('[data-vb-in="1"]').value, document.activeElement.dataset.vbIn]), ['ò', '2']);
+    await ctx.close();
+  });
+
+  await step('UI12-09/10: Lücken-Leiste – Position für VoiceOver lesbar, Akzente mit Namen, alle Ziele 44 px hoch ohne tote Lücke; Mini-Player-× 44 × 44', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 375, height: 667 }, touch: true });
+    await page.evaluate(() => openListening('g-daje-b1b2-069', false));
+    await page.waitForTimeout(200);
+    const g = page.locator('#listening-form input[data-part="g3"]');
+    await g.scrollIntoViewIfNeeded();
+    await g.tap();
+    await page.waitForTimeout(250);
+    const r = await page.evaluate(() => {
+      const bar = document.getElementById('ll-bar');
+      const long = bar.querySelector('.ll-long');
+      const keys = [...bar.querySelectorAll('.ll-key')];
+      const all = [...bar.querySelectorAll('button')].filter(b => b.checkVisibility()).map(b => Math.round(b.getBoundingClientRect().height));
+      const gaps = keys.slice(1).map((k, i) => Math.round(k.getBoundingClientRect().left - keys[i].getBoundingClientRect().right));
+      return { long: getComputedStyle(long).display !== 'none' && long.textContent, labels: keys.map(k => k.getAttribute('aria-label')), all, gaps, kw: Math.min(...keys.map(k => k.getBoundingClientRect().width)), wide: document.documentElement.scrollWidth };
+    });
+    assert.equal(r.long, 'Lücke 3 von 19');
+    assert.deepEqual(r.labels, ['a mit Gravis', 'e mit Gravis', 'e mit Akut', 'i mit Gravis', 'o mit Gravis', 'u mit Gravis']);
+    r.all.forEach(h => assert.ok(h >= 44, 'Ziel ' + h + ' px hoch'));
+    r.gaps.forEach(x => assert.ok(x <= 0.5, 'tote Lücke zwischen Akzenten: ' + x));
+    assert.ok(r.kw >= 30 && r.wide <= 375, 'Akzent ' + r.kw + ' px breit / Seite ' + r.wide);
+    await page.evaluate(() => { document.activeElement.blur(); document.getElementById('ex-mini-video-zu')?.remove(); });
+    await page.evaluate(() => openListening('it-a2-conoscere-italia', false));
+    await page.waitForTimeout(300);
+    await page.evaluate(() => { document.getElementById('youtube-container').innerHTML = '<iframe src="about:blank" title="x"></iframe>'; window.scrollTo(0, 1500); });
+    await page.waitForTimeout(400);
+    const x = await page.evaluate(() => { const b = document.getElementById('ex-mini-video-zu'); const r = b.getBoundingClientRect(); return [!b.hidden, Math.round(r.width), Math.round(r.height)]; });
+    assert.deepEqual(x, [true, 44, 44]);
+    await ctx.close();
+  });
+
+  await step('UI12-14: Haptik bei Karte aus dem Blatt, Wort aus dem Wortblatt, Kategorie im Stapel (nur App: window.dajeHaptik)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => { window.__h = []; window.dajeHaptik = a => window.__h.push(a); });
+    await page.evaluate(() => openListening('g-daje-202-022', false));
+    await page.waitForTimeout(300);
+    await page.locator('[data-ix-slot]:visible').first().tap({ force: true });
+    await page.locator('dialog.ix-blatt[open] [data-blatt-karte]').first().tap();
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => openListening('g-daje-202-012', false));
+    await page.waitForTimeout(300);
+    await page.locator('#listening-form input.gap').first().tap();
+    await page.locator('dialog.ix-blatt[open] [data-blatt-wort]').first().tap();
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => openListening('g-daje-202-006', false));
+    await page.waitForTimeout(300);
+    await page.locator('#listening-form .cat-row.is-jetzt .cat-opt').first().tap();
+    await page.waitForTimeout(250);
+    const h = await page.evaluate(() => window.__h);
+    assert.ok(h.filter(a => a === 'auswahl').length >= 3, 'Haptik: ' + JSON.stringify(h));
     await ctx.close();
   });
 

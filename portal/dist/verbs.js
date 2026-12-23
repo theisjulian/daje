@@ -833,8 +833,11 @@ document.addEventListener('click', e => {
   if (a === 'mode') {
     VB_STATE.mode = v; VB_STATE.quiz = null; vbSave(); redraw();
     // Build 11 (AL-11): Nach der Wahl der Übungsart steht die Übung (Zeit, Verb, Tabelle) oben im Bild, nicht der Seitenkopf.
+    // Build 12 (S12-11): Passt die Tabelle darunter nicht mehr ins Bild (iPhone SE), steht die Tabellenkarte oben.
     const c = document.querySelector('.vb-page .vb-ctrl');
-    if (c && c.getBoundingClientRect().top > innerHeight * 0.4) c.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const t = v === 'table' ? document.querySelector('.vb-page #vb-form')?.closest('.vb-card') : null;
+    const ziel = t && c && t.getBoundingClientRect().bottom - c.getBoundingClientRect().top > innerHeight - 24 ? t : c;
+    if (ziel && (ziel !== c || c.getBoundingClientRect().top > innerHeight * 0.4)) ziel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return;
   }
   if (a === 'speak') {
