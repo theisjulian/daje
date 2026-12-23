@@ -513,6 +513,8 @@ function setupExtras() {
     }
     if (b.dataset.tipAction) {
       const t = LEARNING_TIPS.find(t => t.id === b.dataset.tipAction);
+      // Hör- und Wortschatz-Tipps (LISTEN_TIPS, WORD_TIPS) übernimmt extras2.js; hier warf das einen Fehler.
+      if (!t) return;
       if (t.nav) nav(t.nav);
       else if (t.special === 'pictures') {
         config.chapter = '1';
