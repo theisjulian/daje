@@ -70,3 +70,10 @@ assert.equal(nuJudge({ answers: ['lunedì'] }, "Lunedi’"), 'apos');
 assert.equal(nuJudge({ answers: ['1000'], digits: true }, '1 000'), 'ok');
 assert.equal(nuJudge({ answers: ['1000'], digits: true }, '1.000'), 'ok');
 console.log('Zahlen (Apostroph) passed.');
+// Build 9 · FD-13: „mille e uno“, „un milione e uno“ als Nebenform; sonst kein „e“
+assert.equal(nuJudge({ answers: numVariants(1001) }, 'mille e uno'), 'ok');
+assert.equal(nuJudge({ answers: numVariants(1001) }, 'milleuno'), 'ok');
+assert.equal(nuJudge({ answers: numVariants(1000001) }, 'un milione e uno'), 'ok');
+assert.notEqual(nuJudge({ answers: numVariants(1002) }, 'mille e due'), 'ok');
+assert.notEqual(nuJudge({ answers: numVariants(101) }, 'cento e uno'), 'ok');
+console.log('Zahlen (mille e uno) passed.');

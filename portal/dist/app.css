@@ -13272,3 +13272,19 @@ html.is-beamer .listening-layout .rule-fold .rule-table td:nth-child(n + 3) { fo
 .vb-fb .vb-fb-why { color: var(--label); font-weight: 500; }
 .vb-fb.hint { color: var(--label); background: color-mix(in srgb, var(--tr-gold, #e0a100) 14%, transparent); border-radius: 12px; padding: 10px 12px; flex-basis: 100%; }
 .vb-r .vb-fb .vb-fb-yours, .vb-r .vb-fb .vb-fb-why { font-size: 0.9em; }
+/* S9-14/S9-22: Zuordnen – kein Umbruch mitten im Wort; lange Wörter etwas kleiner; Endungen („/-a“) bleiben am Wort */
+.match-tile { overflow-wrap: break-word; word-break: normal; -webkit-hyphens: auto; hyphens: auto; }
+.match-tile .mt-text { min-width: 0; }
+.match-tile.tile-long { font-size: 14.5px; }
+.match-tile.tile-xlong { font-size: 13px; letter-spacing: -0.01em; }
+.nobr { white-space: nowrap; }
+.matching-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.matching-grid > div, .match-tile { min-width: 0; }
+/* UI9-05: Gedrückt-Zustand für die meistgetippten Elemente im Wortschatz/Verben-Bereich (Listenzeilen: Fläche statt Skalierung) */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.vb-verb, .vb-chip, .ws-unit-go, button.mode, .ws-jump .chip, .streak.woche):not(:disabled):active { transform: scale(0.97); }
+}
+:is(label.ws-pick, .ws-tools .quiet, .round-review summary):active { background: var(--fill); border-radius: 12px; }
+.ws-unit-go:active, .ws-multi-on:active { opacity: 0.6; }
+/* UI9-16: Tabellenziffern in Zählern und Ergebnissen */
+:is(.today-ring b, .today-ring small, .today-count, .erg-medal b, .erg-medal span, .erg-new, .result-score b, .chapter-progress-label span, .stat-box b, .ws-action b, .vb-score b, .day-bar b, .ws-state) { font-variant-numeric: tabular-nums; }

@@ -135,7 +135,7 @@ function mixChoiceHTML(s, w) {
     ? `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status"><p class="fb-head">${esc(s.feedback)}</p>${s.correct ? '' : `<p class="fb-sol"><b>${esc(w.translations.join(' / '))}</b></p>`}${picked ? `<p class="fb-yours"><span>Gewählt:</span> <s>${esc(picked.translations[0])}</s> = <span lang="${lang}">${esc(picked.target)}</span></p>` : ''}${typeof exampleHTML === 'function' ? exampleHTML(w, lang) : ''}${typeof againHTML === 'function' ? againHTML(s) : ''}</div>`
     : '';
   return {
-    content: `<div class="flashcard mix-choice"><div class="eyebrow">${portalLang(lang)}</div>${w.image ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display" lang="${lang}">${esc(w.target).replace(/\//g, '/<wbr>')}</div>${s.checked ? speakHTML(w) : ''}<p class="small muted mix-ask" id="mix-ask">Was bedeutet das?</p><div class="vb-opts" role="group" aria-labelledby="mix-ask">${(s.checked ? c.opts.filter(o => o.id === w.id || o.id === c.pick) : c.opts).map(opt).join('')}</div>${feedback}</div>`,
+    content: `<div class="flashcard mix-choice"><div class="eyebrow">${portalLang(lang)}</div>${w.image ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display" lang="${lang}">${wordHTML(w.target)}</div>${s.checked ? speakHTML(w) : ''}<p class="small muted mix-ask" id="mix-ask">Was bedeutet das?</p><div class="vb-opts" role="group" aria-labelledby="mix-ask">${(s.checked ? c.opts.filter(o => o.id === w.id || o.id === c.pick) : c.opts).map(opt).join('')}</div>${feedback}</div>`,
     actions: s.checked ? '<button class="button primary large" data-action="next">Weiter</button>' : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>'
   };
 }

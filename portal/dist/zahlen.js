@@ -47,6 +47,8 @@ function numVariants(n) {
   v.add(main.replace(/centotto/g, 'centootto').replace(/centottanta/g, 'centoottanta'));
   if (n % 100 === 1 && n > 100) v.add(main.replace(/centouno$/, 'centuno'));
   v.add(main.replace(/ /g, ''));
+  // „mille e uno“, „un milione e uno“: belegte Nebenform mit „e“ (FD-13, Build 9)
+  if (n > 1000 && n % 1000 === 1) [...v].forEach(x => /uno$/.test(x) && v.add(x.replace(/\s*uno$/, ' e uno').replace(/(\S)( e uno)$/, '$1$2')));
   return [...v];
 }
 function ordIt(n, fem = false) {

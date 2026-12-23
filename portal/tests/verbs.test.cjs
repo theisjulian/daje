@@ -161,3 +161,12 @@ console.log('Verben (Apostroph) passed.');
   assert.equal(vbJudge(['abbiamo venduto'], 'venduto'), 'wrong', 'Hinweis ändert die Bewertung nicht');
   console.log('Verben (Hinweise bei Fehlern) passed.');
 }
+{
+  // Build 9 · FD-7: „Luca ha detto che ___ alle otto.“ nur männlich
+  const s = VB_SENT.find(x => /^Luca ha detto che/.test(x[4]));
+  assert.equal(s[5], 'm');
+  const it = vbGenderForms(VB_VERBS.find(v => v.inf === 'arrivare'), VB_VERBS.find(v => v.inf === 'arrivare').tenses.condp[2], 'm');
+  assert.equal(vbJudge(it, 'sarebbe arrivato'), 'ok');
+  assert.equal(vbJudge(it, 'sarebbe arrivata'), 'wrong');
+  console.log('Verben (Genusmarke) passed.');
+}

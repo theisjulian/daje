@@ -136,7 +136,10 @@
    "answerPolicy": {
     "article": "required",
     "typo": "hint"
-   }
+   },
+   "acceptedAnswers": [
+    "il per cento"
+   ]
   },
   {
    "id": "u4-approccio-008",

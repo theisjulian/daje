@@ -542,7 +542,7 @@ function renderSession() {
     ? choice.content
     : photo
     ? `<div class="flashcard photo-card"><img src="${PHOTOS[w.photo].file}" alt="${PHOTOS[w.photo].alt}"><div class="photo-content"><div class="eyebrow">Auf Italienisch?</div>${s.checked ? `<div class="word-display" lang="${config.language}">${esc(answer)}</div>${speakHTML(w)}` : ''}${form}${feedback}</div></div>`
-    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? 'Lösung' : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}${cards && s.flipped ? `<p class="card-question" ${reverse ? `lang="${config.language}"` : ''}>${esc(prompt)}</p>` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${(s.flipped ? !reverse : reverse) || def ? `lang="${config.language}"` : ''}>${esc(cards && s.flipped ? answer : prompt).replace(/\//g, '/<wbr>')}</div>${cards && s.flipped ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
+    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? 'Lösung' : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}${cards && s.flipped ? `<p class="card-question" ${reverse ? `lang="${config.language}"` : ''}>${esc(prompt)}</p>` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${(s.flipped ? !reverse : reverse) || def ? `lang="${config.language}"` : ''}>${wordHTML(cards && s.flipped ? answer : prompt)}</div>${cards && s.flipped ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
   const actions = choice
     ? choice.actions
     : cards
@@ -580,6 +580,24 @@ function sessionReveal() {
   go();
   requestAnimationFrame(go);
 }
+/* Wort mit Schrägstrichen anzeigen (Build 9, S9-14/S9-22): Endungen wie „biondo/-a“, „-essa“ bleiben am Wort (kein Umbruch
+   zwischen „/“ und „-a“), sonst darf nach „/“ umbrochen werden („il/la“, „tra/fra“). textContent bleibt unverändert. */
+function wordHTML(t) {
+  return String(t ?? '')
+    .split(/(\s+)/)
+    .map(tok => {
+      if (/^\s+$/.test(tok)) return tok;
+      if (/^-\p{L}{1,5}\W*$/u.test(tok)) return `<span class="nobr">${esc(tok)}</span>`;
+      // „/-a“, „/-essa“: umbrechen höchstens vor dem Schrägstrich; „(Körper-)Behinderte“: nach „)“ bzw. „-“
+      return esc(tok)
+        .split(/(\/-\p{L}+)/u)
+        .map((part, i) => (i % 2 ? `<wbr><span class="nobr">${part}</span>` : part.replace(/\//g, '/<wbr>').replace(/([)\-])(?=\p{L})/gu, '$1<wbr>')))
+        .join('');
+    })
+    .join('');
+}
+/* Längster Teil, der nicht umbrochen wird (für kleinere Schrift in engen Kacheln) */
+const wordChunk = t => Math.max(0, ...String(t ?? '').split(/\s+|\/(?!-)|(?<=[)\-])(?=\p{L})/u).map(x => x.length));
 /* Rückmeldung nach Schreiben/„Weiß ich nicht“ (Build 8): eigene Antwort durchgestrichen neben der Lösung,
    Beispielsatz aus der Wortliste, Hinweis, wenn das Wort in dieser Runde noch einmal kommt. */
 function wordFeedbackHTML(s, w, answer, ansLang) {
@@ -1038,7 +1056,7 @@ document.addEventListener('click', e => {
   // „Mein Fortschritt“: fällige (älteste zuerst) bzw. schwierige Wörter – gemischt wie „Für heute üben“ (LP-4, LP-14)
   if (a === 'due') {
     const due = dueByDate(lernWoerter().filter(w => records[w.id]?.due <= nowDate()));
-    start(due.slice(0, config.count), 'mix', { label: 'Fällige Wörter wiederholen', sub: 'Wörter mit Wiederholungstermin' });
+    start(due.slice(0, config.count), 'mix', { label: 'Wörter wiederholen', sub: 'Die ältesten zuerst' });
     if (session) session.pool = due;
     return;
   }

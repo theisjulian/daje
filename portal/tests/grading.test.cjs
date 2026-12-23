@@ -163,5 +163,13 @@ console.log('Toleranz und Hinweise passed.');
     assert.deepEqual(bad, [], 'abgelehnte gedruckte Bedeutungen');
     assert.ok(n > 2500, 'zu wenige Bedeutungen geprüft: ' + n);
   }
+  // FD P3 (Build 9): Schulaufgabe, „il per cento“, un’app, Mi lavo le mani
+  if (fs.existsSync(vdir)) {
+    const get = (f, t) => JSON.parse(fs.readFileSync(require('node:path').join(vdir, f), 'utf8')).entries.find(e => e.target === t);
+    assert.equal(G.compare(get('it-ecco1-u2-approccio.json', 'il compito in classe'), 'die Schulaufgabe', true).status, 'correct');
+    assert.equal(G.compare(get('it-ecco2-u4-approccio.json', 'il percento'), 'il per cento').status, 'correct');
+    assert.equal(get('it-ecco1-u5-5a.json', 'lavare').example, 'Mi lavo le mani prima di mangiare.');
+    assert.match(get('it-ecco3-u1-1b.json', 'l’account').definition, /un’app/);
+  }
   console.log('Bedeutungen mit „hier:“, „+“ und Wortteilen passed.');
 }

@@ -512,7 +512,7 @@ const VB_SENT = [
   [3, 'congt', 'partire', 3, 'Se (noi) ___ prima, saremmo arrivati in tempo.', 'm'],
   [3, 'condp', 'accettare', 0, 'Al posto tuo (io) ___ l’invito.'],
   [3, 'condp', 'vedere', 3, 'Con più tempo (noi) ___ anche Napoli.'],
-  [3, 'condp', 'arrivare', 2, 'Luca ha detto che ___ alle otto.'],
+  [3, 'condp', 'arrivare', 2, 'Luca ha detto che ___ alle otto.', 'm'],
   [3, 'condp', 'dovere', 5, 'I miei amici ___ chiamare prima.'],
   [3, 'pp', 'risolvere', 3, 'Finalmente (noi) ___ il problema.'],
   [3, 'pp', 'travolgere', 2, 'La valanga ___ due sciatori.'],
@@ -573,7 +573,7 @@ function vbDiagnose(forms, raw, ctx) {
   if (ctx && ctx.verb && ctx.verb.tenses?.[ctx.tense]) {
     const persons = vbPersons(ctx.tense);
     const other = ctx.verb.tenses[ctx.tense].findIndex((f, i) => i !== ctx.p && f.some(x => vbNorm(x) === v));
-    if (other >= 0 && !fs.includes(v)) return { kind: 'person', msg: `Das ist die Form für „${persons[other]}“. Gesucht ist „${persons[ctx.p]}“.` };
+    if (other >= 0) return { kind: 'person', msg: `Das ist die Form für „${persons[other]}“ – gesucht: „${persons[ctx.p]}“.`, html: `Das ist die Form für<i lang="it"> ${persons[other]}</i> – gesucht:<i lang="it"> ${persons[ctx.p]}</i>` };
   }
   if (fs.some(f => vbNear(f, v))) return { kind: 'typo', msg: 'Fast: Ein Buchstabe ist falsch, fehlt oder ist vertauscht.' };
   if (fs.some(f => { let i = 0; while (i < f.length && f[i] === v[i]) i++; return i >= 3 && i >= f.length - 3 && Math.abs(f.length - v.length) <= 2; }))
@@ -627,7 +627,7 @@ const vbFeedback = (st, forms, raw, ctx) => {
   if (st === 'ok' || st === 'apos' || st === 'accent' || raw === undefined || !vbNorm(raw)) return st === 'ok' ? 'Richtig' : st === 'apos' ? 'Richtig. Mit Akzent:' + f(forms[0]) : st === 'accent' ? 'Fast: Prüfe den Akzent.' + f(forms[0]) : 'Lösung:' + f(forms.join(' / '));
   // Falsch (Build 9, S9-09): eigene Antwort, Lösung und – wenn erkennbar – woran es lag, wie im Wortschatz
   const d = vbDiagnose(forms, raw, ctx);
-  return `<span class="vb-fb-sol">Lösung:${f(forms.join(' / '))}</span> <span class="vb-fb-yours">Deine Antwort: <s lang="it">${esc(raw)}</s></span>${d ? ` <span class="vb-fb-why">${esc(d.msg)}</span>` : ''}`;
+  return `<span class="vb-fb-sol">Lösung:${f(forms.join(' / '))}</span> <span class="vb-fb-yours">Deine Antwort: <s lang="it">${esc(raw)}</s></span>${d ? ` <span class="vb-fb-why">${d.html || esc(d.msg)}</span>` : ''}`;
 };
 /* CSS-Klasse der Rückmeldung (Apostroph statt Akzent zählt als richtig). */
 const vbCls = st => (st === 'apos' ? 'ok' : st);
@@ -738,7 +738,7 @@ function vbRound() {
   const bar = `<div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${(100 * q.i) / q.total}%"></div></div>`;
   const label = `${vbTenseName(c.tense)} · ${q.i + 1} / ${q.total}`;
   const next = `<button type="button" class="button primary" data-vb="quiz-next">${q.i + 1 === q.total ? 'Ergebnis' : 'Weiter'}</button>`;
-  const fb = q.checked ? `<div class="vb-fb ${vbCls(st)}" role="status">${q.tried && vbOk(st) ? 'Richtig – mit Tipp.' : vbFeedback(st, c.forms, q.mode === 'choice' ? undefined : q.answer, { verb: c.verb, tense: c.tense, p: c.p })}</div>` : q.tryMsg ? `<div class="vb-fb hint" role="status">${esc(q.tryMsg)} Versuch es noch einmal.</div>` : '';
+  const fb = q.checked ? `<div class="vb-fb ${vbCls(st)}" role="status">${q.tried && vbOk(st) ? 'Richtig – mit Tipp.' : vbFeedback(st, c.forms, q.mode === 'choice' ? undefined : q.answer, { verb: c.verb, tense: c.tense, p: c.p })}</div>` : q.tryMsg ? `<div class="vb-fb hint" role="status"><span>${q.tryHTML || esc(q.tryMsg)}</span> <span>Versuch es noch einmal.</span></div>` : '';
   const hint = !q.checked && !q.hint ? '<button type="button" class="quiet" data-vb="hint">Tipp</button>' : q.hint && !q.checked ? `<span class="vb-hint" lang="it">${esc(vbHint(c.forms[0]))}</span>` : '';
   if (m === 'aux') {
     const auxPick = q.aux
@@ -862,7 +862,7 @@ document.addEventListener('click', e => {
     return verbsPage();
   }
   if (a === 'quiz-next') {
-    q.i++; q.checked = false; q.answer = ''; q.hint = false; q.aux = null; q.opts = null; q.tried = false; q.tryMsg = '';
+    q.i++; q.checked = false; q.answer = ''; q.hint = false; q.aux = null; q.opts = null; q.tried = false; q.tryMsg = ''; q.tryHTML = '';
     if (q.i >= q.total) q.done = true;
     verbsPage();
     return toCard();
@@ -901,6 +901,7 @@ document.addEventListener('submit', e => {
       if (d) {
         q.tried = true;
         q.tryMsg = d.msg;
+        q.tryHTML = d.html || '';
         verbsPage();
         return document.getElementById('vb-q')?.focus({ preventScroll: true });
       }
