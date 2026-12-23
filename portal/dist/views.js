@@ -812,6 +812,16 @@ const gapSize = answers => {
   const n = Math.max(...answers.map(a => a.length));
   return n <= 3 ? 3 : Math.max(8, Math.min(24, n + 3));
 };
+/* Build 12 (UI12-01/S12-06): sichtbare Lückenbreite in Zeichen (CSS --gap-ch), gedeckelt, damit ein Satz mit
+   mehreren Lücken auf dem Handy nicht in Einzelzeilen zerfällt. */
+const gapCh = answers => Math.max(4, Math.min(16, Math.max(...answers.map(a => String(a).length)) + 1));
+/* Lücke am Satzanfang (Text davor endet mit Satzende, Zeilenanfang, Gedankenstrich oder Anführungszeichen) */
+const SATZ_ANFANG = /(^|[.!?…:]["»”)]?\s*|\n\s*|^\s*[-–—]\s*|\n\s*[-–—]\s*|[-–—]\s+|["«“„]\s*)$/;
+/* Listenform: mindestens drei Zeilen und die meisten enden mit einer Lücke („sono → ___“) – dort mehr Zeilenabstand. */
+function gapListe(text) {
+  const lines = String(text).split('\n').filter(l => l.trim());
+  return lines.length >= 3 && lines.filter(l => /\[\[[a-z0-9-]+\]\][\s.,;:!?…)]*$/.test(l)).length >= 0.6 * lines.length;
+}
 function gapHTML(text, fn) {
   // Lücken erst durch Platzhalter ersetzen, damit Auszeichnungen auch über eine Lücke hinweg reichen dürfen
   const parts = [];
@@ -948,29 +958,38 @@ function questionHTML(x, q, index, state) {
   } else if (q.type === 'matching') field = ixMatchingHTML(x, q, parts, state);
   else if (q.type === 'ordering') field = ixOrderingHTML(x, q, parts, state);
   else if (q.type === 'gap_fill') {
-    const gap = (id, n) => {
+    // Wortkasten: alle Lösungen (erste Schreibweise) und Zusatzwörter, alphabetisch.
+    // Groß-/Kleinschreibung zählt nicht: „Hai“ und „hai“ sind ein Wort im Kasten (die kleingeschriebene Form bleibt).
+    // Build 12 (FD-01): Wörter am Satzanfang stehen im Kasten klein (sonst verraten Großbuchstaben Lösung und Ablenker);
+    // Eigennamen und Abkürzungen bleiben groß (ixKlein). Bewertung unverändert (ohne Groß-/Kleinschreibung).
+    const bankMap = new Map();
+    if (q.wordBank)
+      [...q.gaps.map(g => g.acceptedAnswers[0]), ...(q.extraWords || [])].forEach(w0 => {
+        const w = ixKlein(w0, x);
+        const k = w.toLocaleLowerCase();
+        if (!bankMap.has(k) || (bankMap.get(k) !== k && w === k)) bankMap.set(k, w);
+      });
+    const bank = [...bankMap.values()].sort((a, b) => a.localeCompare(b));
+    // Build 12 (S12-06): Lückenbreite im Wortkasten nach dem längsten Wort des Kastens (gleich für alle Lücken, verrät nichts)
+    const bankCh = bank.length ? gapCh(bank) : 0;
+    const gap = (id, n, satz) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
       const ok = sameAnswer(g.acceptedAnswers, val);
-      return `${gapNo(n, ok)}<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `${gapNo(n, ok)}<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}"${satz ? ' data-satz' : ''} value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" style="--gap-ch:${bankCh || gapCh(g.acceptedAnswers)}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
     };
     let n = 0;
     let html = '';
     let last = 0;
     for (const m of q.text.matchAll(GAP_MARK)) {
-      html += esc(q.text.slice(last, m.index)) + gap(m[1], ++n);
+      const before = q.text.slice(0, m.index).replace(GAP_MARK, 'x');
+      html += esc(q.text.slice(last, m.index)) + gap(m[1], ++n, SATZ_ANFANG.test(before));
       last = m.index + m[0].length;
     }
-    // Wortkasten: alle Lösungen (erste Schreibweise) und Zusatzwörter, alphabetisch.
-    // Groß-/Kleinschreibung zählt nicht: „Hai“ und „hai“ sind ein Wort im Kasten (die kleingeschriebene Form bleibt).
-    const bankMap = new Map();
-    if (q.wordBank)
-      [...q.gaps.map(g => g.acceptedAnswers[0]), ...(q.extraWords || [])].forEach(w => {
-        const k = w.toLocaleLowerCase();
-        if (!bankMap.has(k) || (bankMap.get(k) !== k && w === k)) bankMap.set(k, w);
-      });
-    const bank = [...bankMap.values()].sort((a, b) => a.localeCompare(b));
-    field = `${bank.length ? `<p class="q-hint ix-hint-breit">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><p class="q-hint ix-hint-schmal">Tippe auf eine Lücke und wähle das Wort. Du kannst auch selbst schreiben.</p><div class="word-bank" lang="${x.language}">${bank.map(w => `<button type="button" class="wb-chip" data-ix-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}<p class="gap-text" lang="${x.language}">${html}${esc(q.text.slice(last))}</p>`;
+    const liste = gapListe(q.text);
+    // Build 12 (FD-11): „Alcune parole si usano più volte“ – benutzte Wörter nicht ausgrauen
+    const reuse = q.reuse === true || /più volte|mehrmals|mehrfach|more than once|plusieurs fois/i.test(`${q.prompt} ${q.promptHelp || ''}`);
+    field = `${bank.length ? `<p class="q-hint ix-hint-breit">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><p class="q-hint ix-hint-schmal">Tippe auf eine Lücke und wähle das Wort. Du kannst auch selbst schreiben.</p><div class="word-bank"${reuse ? ' data-reuse' : ''} lang="${x.language}">${bank.map(w => `<button type="button" class="wb-chip" data-ix-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}<p class="gap-text${liste ? ' is-liste' : ''}" lang="${x.language}">${html}${esc(q.text.slice(last))}</p>`;
   } else if (q.type === 'true_false_ng')
     field = option('true', 'Richtig') + option('false', 'Falsch') + option('not_given', 'Nicht im Text');
   else if (q.type === 'word_select') {
@@ -994,7 +1013,7 @@ function questionHTML(x, q, index, state) {
     const html = gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
-      return `${gapNo(n, sameAnswer(g.acceptedAnswers, val))}<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `${gapNo(n, sameAnswer(g.acceptedAnswers, val))}<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" style="--gap-ch:${gapCh(g.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
     });
     field = `<ul class="note-lines" lang="${x.language}">${html.split('\n').filter(l => l.trim()).map(l => `<li>${l}</li>`).join('')}</ul>`;
   } else if (q.type === 'error_correction')
@@ -1003,7 +1022,7 @@ function questionHTML(x, q, index, state) {
       `<p class="gap-text ec-text" lang="${x.language}">${gapHTML(q.text, (id, n) => {
         const e = q.errors.find(v => v.id === id);
         const val = ownPart(parts, id) ? parts[id] : '';
-        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(e.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(e.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
+        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(e.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(e.acceptedAnswers)}" style="--gap-ch:${gapCh(e.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
       })}</p>`;
   else if (q.type === 'table_fill')
     field = `<div class="tbl-wrap"><table class="fill-table" lang="${x.language}"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
@@ -1314,18 +1333,19 @@ function resultBanner(x, state) {
   const nx = nextInTopic(x);
   if (!r.total)
     return `<section class="result-banner" role="status"><div class="result-score"><b>✓</b><span>abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p></div></section>`;
-  // S12-02 (4): „Merkkasten“ nur, wenn es einen gibt
-  const gram = x.kind === 'grammar' && !!grammarRuleOf(x);
+  const gram = x.kind === 'grammar';
+  // Build 12 (S12-03): „Schau dir den Merkkasten an“ nur, wenn es zu dieser Übung einen Merkkasten gibt
+  const merk = gram ? (x.grammar && grammarRuleOf(x) ? 'Schau dir den Merkkasten noch einmal an. ' : '') : 'Hör noch einmal hin. ';
   const perfect = r.correct === r.total;
   const open = solutionOpen(state);
   // Erstes Prüfen (Lernende): erst selbst verbessern, die Lösung liegt unter der Aufgabe (LP-5)
   const text = perfect
     ? gram ? 'Alles richtig.' : 'Alles erkannt.'
     : !open
-      ? (r.correct < r.total / 2 ? (gram ? 'Schau dir den Merkkasten noch einmal an. ' : x.kind === 'grammar' ? '' : 'Hör noch einmal hin. ') : '') + 'Mit „Fehler wiederholen“ verbesserst du die roten Stellen. Die Lösung kannst du unter jeder Aufgabe aufdecken.'
-      : r.correct < r.total / 2 && (gram || x.kind !== 'grammar')
-        ? gram ? 'Schau dir den Merkkasten noch einmal an.' : 'Hör noch einmal hin.'
-        : `Unter ${x.kind === 'grammar' ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.`;
+      ? (r.correct < r.total / 2 ? merk : '') + 'Mit „Fehler wiederholen“ verbesserst du die roten Stellen. Die Lösung kannst du unter jeder Aufgabe aufdecken.'
+      : r.correct < r.total / 2 && merk
+        ? merk.trim()
+        : `Unter ${gram ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.`;
   // Eine Hauptaktion: bei Fehlern „Fehler wiederholen“, sonst „Nächste Übung“ (UI8-04)
   return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>${!perfect || nx ? `<p class="retry-row">${!perfect ? '<button type="button" class="button primary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${nx ? `<button type="button" class="button ${!perfect ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
 }

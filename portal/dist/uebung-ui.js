@@ -26,45 +26,116 @@ function ixStore(qid, obj) {
 const ixQ = id => currentLesson()?.questions.find(q => q.id === id);
 
 /* ---------- Ordnen ---------- */
+/* Build 12 (S12-03): Nach „Fehler wiederholen“ bleiben die Teile an der richtigen Stelle fest (🔒 grün) stehen,
+   nur die übrigen liegen wieder im Stapel. Die Satzzeile hat dann feste Plätze; Antippen füllt den nächsten freien. */
+function ixOrderKept(x, q, parts, state) {
+  const k = typeof retryKeep !== 'undefined' ? retryKeep : null;
+  if (!k || k.id !== x.id || state.checked || !k.parts[q.id]) return null;
+  const was = answerParts(k.answers[q.id] || '');
+  const ids = k.parts[q.id].filter(id => ownPart(parts, id) && String(parts[id]) === String(was[id]));
+  return ids.length ? new Set(ids) : null;
+}
+/* Build 12 (FD-04): Satzbau-Kacheln verraten die Ränder nicht mehr – die erste Kachel klein (außer Eigennamen),
+   das Satzzeichen am Ende steht fest am Zeilenende statt auf der letzten Kachel. Nur Anzeige; gespeichert und
+   bewertet wird über die IDs der Teile, Druck und Lösung zeigen den Originaltext. */
+function ixSatzbau(x, q) {
+  const n = q.items.length;
+  const show = Object.fromEntries(q.items.map(it => [it.id, it.text]));
+  let end = '';
+  const last = q.items[n - 1];
+  const m = /^(.*\S)\s*([.!?…]+)$/u.exec(last.text);
+  if (m && n >= 3 && q.items.slice(0, -1).every(it => !/[.!?…]$/u.test(it.text.trim()))) {
+    show[last.id] = m[1];
+    end = m[2];
+  }
+  const first = q.items[0];
+  show[first.id] = ixKlein(show[first.id], x);
+  return { show, end };
+}
+/* Großbuchstabe am Satzanfang → klein, wenn das Wort kein Eigenname ist (Eigenname: kommt im Paket mitten im Satz
+   großgeschrieben vor, z. B. „Paolo“, „Europeana“) und keine Abkürzung (UE, DOP). „Io“ wird zu „io“. */
+const ixNamen = new WeakMap();
+function ixKlein(text, x) {
+  const t = String(text ?? '');
+  const w = (t.match(/^\p{Lu}[\p{L}’']*/u) || [])[0];
+  if (!w || /\p{Lu}/u.test(w.slice(1))) return t;
+  let s = x && ixNamen.get(x);
+  if (x && s === undefined) {
+    // alle Wörter, die irgendwo im Paket nach einem Wort (nicht nach Satzende) großgeschrieben stehen
+    s = new Set();
+    const all = JSON.stringify(x).replace(/\[\[[a-z0-9-]+\]\]/g, ' ');
+    for (const m of all.matchAll(/[\p{L},;]\s+(\p{Lu}[\p{Ll}’']+)/gu)) s.add(m[1]);
+    ixNamen.set(x, s);
+  }
+  if (s && s.has(w)) return t;
+  return t.charAt(0).toLocaleLowerCase('it') + t.slice(1);
+}
 function ixOrderingHTML(x, q, parts, state) {
   const pos = it => (ownPart(parts, it.id) ? Number(parts[it.id]) : 0);
   const mark = it => (state.checked ? (ixOrderOk(q, it, pos(it)) ? ' is-correct' : ' is-wrong') : '');
-  if (ixChips(q)) {
-    const placed = q.items.filter(it => pos(it) > 0).sort((a, b) => pos(a) - pos(b));
-    const pool = seededOrder(q.items, q.id).filter(it => !placed.includes(it));
-    const chip = it => `<button type="button" class="ix-chip${mark(it)}" data-ix-item="${esc(it.id)}">${esc(it.text)}</button>`;
-    return `<p class="q-hint">Tippe die Teile der Reihe nach an. Zum Umstellen ziehen, zum Zurücklegen antippen.</p>
-      <div class="sb" data-ix-order="${esc(q.id)}" data-mode="chips" lang="${x.language}">
-        <div class="sb-line${state.checked ? (q.items.every(it => ixOrderOk(q, it, pos(it))) ? ' is-correct' : ' is-wrong') : ''}" data-ix-zone="line" aria-label="Deine Reihenfolge"><span class="sb-ph">Hier entsteht deine Lösung.</span>${placed.map(chip).join('')}</div>
-        <div class="sb-pool" data-ix-zone="pool" aria-label="Noch übrig">${pool.map(chip).join('')}</div>
+  const kept = ixOrderKept(x, q, parts, state);
+  const lock = it => (kept?.has(it.id) ? ' is-correct is-kept" disabled aria-disabled="true' : '');
+  const chips = ixChips(q);
+  const sb = chips ? ixSatzbau(x, q) : { show: {}, end: '' };
+  const txt = it => esc(sb.show[it.id] ?? it.text);
+  const lineCls = state.checked ? (q.items.every(it => ixOrderOk(q, it, pos(it))) ? ' is-correct' : ' is-wrong') : '';
+  if (chips || ixSeq()) {
+    const seq = !chips;
+    const card = it =>
+      seq
+        ? `<button type="button" class="ix-chip sq-item${mark(it)}${lock(it)}" data-ix-item="${esc(it.id)}"><span class="ord-grip" aria-hidden="true">${kept?.has(it.id) ? '🔒' : '⠿'}</span><span class="sq-text">${txt(it)}</span></button>`
+        : `<button type="button" class="ix-chip${mark(it)}${lock(it)}" data-ix-item="${esc(it.id)}">${txt(it)}</button>`;
+    const end = sb.end ? ` data-end="${esc(sb.end)}"` : '';
+    const hint = seq
+      ? '<p class="q-hint">Tippe die Sätze in der richtigen Reihenfolge an. Zum Zurücklegen antippen, zum Umstellen am Griff ⠿ ziehen.</p>'
+      : '<p class="q-hint">Tippe die Teile der Reihe nach an. Zum Umstellen ziehen, zum Zurücklegen antippen.</p>';
+    if (kept) {
+      // feste Plätze: richtige Teile bleiben stehen, die freien Plätze füllen sich der Reihe nach
+      const at = [];
+      q.items.forEach(it => pos(it) > 0 && (at[pos(it) - 1] = it));
+      const slots = q.items.map((_, k) => `<span class="sb-slot${at[k] ? '' : ' is-leer'}" data-ix-pos="${k + 1}"><span class="sb-slot-n" aria-hidden="true">${k + 1}</span>${at[k] ? card(at[k]) : ''}</span>`).join('');
+      const pool = seededOrder(q.items, q.id).filter(it => !(pos(it) > 0));
+      return `<p class="q-hint">Die grünen Teile stehen schon richtig. Tippe die übrigen der Reihe nach an, sie füllen die freien Plätze.</p>
+      <div class="sb${seq ? ' sq' : ''} sb-slots" data-ix-order="${esc(q.id)}" data-mode="chips" data-slots${seq ? ' data-axis="y"' : ''} lang="${x.language}">
+        <div class="sb-line${seq ? ' sq-line' : ''}${lineCls}" data-ix-zone="line"${end} aria-label="Deine Reihenfolge">${slots}</div>
+        <div class="sb-pool${seq ? ' sq-pool' : ''}" data-ix-zone="pool" aria-label="Noch übrig">${pool.map(card).join('')}</div>
       </div>`;
-  }
-  // Build 11 (AL-12): Lange Sätze auf dem Handy der Reihe nach antippen (nummerierte Reihenfolge oben, Stapel darunter)
-  // statt über zwei Bildschirme zu tauschen. Gleiche Speicherung wie der Satzbaukasten (nur gelegte Teile zählen).
-  if (ixSeq()) {
+    }
     const placed = q.items.filter(it => pos(it) > 0).sort((a, b) => pos(a) - pos(b));
     const pool = seededOrder(q.items, q.id).filter(it => !placed.includes(it));
-    const card = it => `<button type="button" class="ix-chip sq-item${mark(it)}" data-ix-item="${esc(it.id)}"><span class="ord-grip" aria-hidden="true">⠿</span><span class="sq-text">${esc(it.text)}</span></button>`;
-    return `<p class="q-hint">Tippe die Sätze in der richtigen Reihenfolge an. Zum Zurücklegen antippen, zum Umstellen am Griff ⠿ ziehen.</p>
-      <div class="sb sq" data-ix-order="${esc(q.id)}" data-mode="chips" data-axis="y" lang="${x.language}">
-        <div class="sb-line sq-line${state.checked ? (q.items.every(it => ixOrderOk(q, it, pos(it))) ? ' is-correct' : ' is-wrong') : ''}" data-ix-zone="line" aria-label="Deine Reihenfolge">${placed.map(card).join('')}<span class="sb-ph sq-ph">Hier entsteht deine Lösung.</span></div>
-        <div class="sb-pool sq-pool" data-ix-zone="pool" aria-label="Noch übrig">${pool.map(card).join('')}</div>
+    // Build 11 (AL-12): Lange Sätze auf dem Handy der Reihe nach antippen (nummerierte Reihenfolge oben, Stapel darunter).
+    return `${hint}
+      <div class="sb${seq ? ' sq' : ''}" data-ix-order="${esc(q.id)}" data-mode="chips"${seq ? ' data-axis="y"' : ''} lang="${x.language}">
+        <div class="sb-line${seq ? ' sq-line' : ''}${lineCls}" data-ix-zone="line"${end} aria-label="Deine Reihenfolge">${seq ? '' : '<span class="sb-ph">Hier entsteht deine Lösung.</span>'}${placed.map(card).join('')}${seq ? '<span class="sb-ph sq-ph">Hier entsteht deine Lösung.</span>' : ''}</div>
+        <div class="sb-pool${seq ? ' sq-pool' : ''}" data-ix-zone="pool" aria-label="Noch übrig">${pool.map(card).join('')}</div>
       </div>`;
   }
   const all = q.items.every(it => pos(it) > 0);
-  const list = all ? [...q.items].sort((a, b) => pos(a) - pos(b)) : seededOrder(q.items, q.id);
-  return `<p class="q-hint">Ziehe am Griff ⠿, nutze die Pfeile oder tippe zwei Einträge nacheinander an, um sie zu tauschen.</p>
-    <ol class="ord-list" data-ix-order="${esc(q.id)}" data-mode="list" lang="${x.language}">${list
-      .map(
-        (it, i) =>
-          `<li class="ord-item${all ? mark(it) : ''}" data-ix-item="${esc(it.id)}"><span class="ord-grip" aria-hidden="true">⠿</span><span class="ord-n">${i + 1}</span><button type="button" class="ord-text" data-ix-pick>${esc(it.text)}</button><span class="ord-btns"><button type="button" class="quiet" data-ix-step="-1" aria-label="Nach oben">↑</button><button type="button" class="quiet" data-ix-step="1" aria-label="Nach unten">↓</button></span></li>`
-      )
-      .join('')}</ol>`;
+  let list;
+  if (kept) {
+    // richtige Teile an ihrem Platz, die übrigen gemischt auf die freien Plätze
+    const rest = seededOrder(q.items.filter(it => !kept.has(it.id)), q.id + '-r');
+    list = q.items.map((_, k) => q.items.find(it => kept.has(it.id) && pos(it) === k + 1) || rest.shift());
+  } else list = all ? [...q.items].sort((a, b) => pos(a) - pos(b)) : seededOrder(q.items, q.id);
+  const row = (it, i) =>
+    kept?.has(it.id)
+      ? `<li class="ord-item is-correct is-kept" data-ix-item="${esc(it.id)}" data-kept><span class="ord-grip" aria-hidden="true">🔒</span><span class="ord-n">${i + 1}</span><span class="ord-text">${esc(it.text)}</span></li>`
+      : `<li class="ord-item${all && !kept ? mark(it) : ''}" data-ix-item="${esc(it.id)}"><span class="ord-grip" aria-hidden="true">⠿</span><span class="ord-n">${i + 1}</span><button type="button" class="ord-text" data-ix-pick>${esc(it.text)}</button><span class="ord-btns"><button type="button" class="quiet" data-ix-step="-1" aria-label="Nach oben">↑</button><button type="button" class="quiet" data-ix-step="1" aria-label="Nach unten">↓</button></span></li>`;
+  return `<p class="q-hint">${kept ? 'Die grünen Teile stehen schon richtig. Tausche die übrigen: Pfeile nutzen oder zwei Einträge nacheinander antippen.' : 'Ziehe am Griff ⠿, nutze die Pfeile oder tippe zwei Einträge nacheinander an, um sie zu tauschen.'}</p>
+    <ol class="ord-list" data-ix-order="${esc(q.id)}" data-mode="list"${kept ? ' data-slots' : ''} lang="${x.language}">${list.map(row).join('')}</ol>`;
 }
 function ixOrderSave(box) {
-  const ids = [...box.querySelectorAll(box.dataset.mode === 'chips' ? '[data-ix-zone="line"] [data-ix-item]' : '[data-ix-item]')].map(el => el.dataset.ixItem);
   const obj = {};
-  ids.forEach((id, i) => (obj[id] = String(i + 1)));
+  if (box.dataset.mode === 'chips' && box.hasAttribute('data-slots')) {
+    box.querySelectorAll('[data-ix-pos]').forEach(sl => {
+      const it = sl.querySelector('[data-ix-item]');
+      sl.classList.toggle('is-leer', !it);
+      if (it) obj[it.dataset.ixItem] = sl.dataset.ixPos;
+    });
+  } else {
+    const ids = [...box.querySelectorAll(box.dataset.mode === 'chips' ? '[data-ix-zone="line"] [data-ix-item]' : '[data-ix-item]')].map(el => el.dataset.ixItem);
+    ids.forEach((id, i) => (obj[id] = String(i + 1)));
+  }
   if (box.dataset.mode === 'list') box.querySelectorAll('.ord-n').forEach((n, i) => (n.textContent = i + 1));
   ixStore(box.dataset.ixOrder, obj);
 }
@@ -137,11 +208,14 @@ function ixChoiceOpen(span, current) {
 const ixLastGap = {};
 function ixBankRefresh(fs) {
   if (!fs) return;
+  // Build 12 (FD-11): Darf ein Wort mehrmals vorkommen, sieht es nach dem Einsetzen nicht „verbraucht“ aus.
+  const reuse = !!fs.querySelector('.word-bank[data-reuse]');
   const vals = [...fs.querySelectorAll('input.gap')].map(i => ixNorm(i.value)).filter(Boolean);
-  fs.querySelectorAll('[data-ix-word]').forEach(c => c.classList.toggle('is-used', vals.includes(ixNorm(c.dataset.ixWord))));
+  fs.querySelectorAll('[data-ix-word]').forEach(c => c.classList.toggle('is-used', !reuse && vals.includes(ixNorm(c.dataset.ixWord))));
 }
 function ixFill(input, word) {
-  input.value = word;
+  // Build 12 (FD-01): Im Kasten steht das Wort klein; am Satzanfang wird es beim Einsetzen großgeschrieben.
+  input.value = input.hasAttribute('data-satz') ? String(word).charAt(0).toLocaleUpperCase('it') + String(word).slice(1) : word;
   input.dispatchEvent(new Event('input', { bubbles: true }));
   ixBankRefresh(input.closest('fieldset'));
 }
@@ -204,10 +278,19 @@ document.addEventListener('click', e => {
   if (step) {
     const li = step.closest('[data-ix-item]');
     const box = li.parentElement;
-    const sib = Number(step.dataset.ixStep) < 0 ? li.previousElementSibling : li.nextElementSibling;
+    const up = Number(step.dataset.ixStep) < 0;
+    let sib = up ? li.previousElementSibling : li.nextElementSibling;
+    // Build 12: feste (richtige) Einträge überspringen; mit ihnen getauscht wird nie
+    while (sib && sib.hasAttribute('data-kept')) sib = up ? sib.previousElementSibling : sib.nextElementSibling;
     if (!sib) return;
     const had = document.activeElement === step;
-    Number(step.dataset.ixStep) < 0 ? box.insertBefore(li, sib) : box.insertBefore(sib, li);
+    if (box.hasAttribute('data-slots')) {
+      const mk = document.createElement('li');
+      box.insertBefore(mk, li);
+      box.insertBefore(li, sib);
+      box.insertBefore(sib, mk);
+      mk.remove();
+    } else up ? box.insertBefore(li, sib) : box.insertBefore(sib, li);
     if (had) step.focus({ preventScroll: true }); // Tastatur: Fokus bleibt auf dem Pfeil
     ixUnpick();
     ixOrderSave(box);
@@ -216,6 +299,21 @@ document.addEventListener('click', e => {
   const item = e.target.closest('[data-ix-item]');
   if (item) {
     const box = item.closest('[data-ix-order]');
+    if (item.disabled || item.hasAttribute('data-kept')) return;
+    if (box.dataset.mode === 'chips' && box.hasAttribute('data-slots')) {
+      // feste Plätze: aus dem Stapel in den ersten freien Platz, aus einem Platz zurück in den Stapel
+      const had = document.activeElement === item;
+      const near = [item.nextElementSibling, item.previousElementSibling].find(n => n?.matches('[data-ix-item]'));
+      if (item.closest('[data-ix-pos]')) box.querySelector('[data-ix-zone="pool"]').append(item);
+      else {
+        const free = [...box.querySelectorAll('[data-ix-pos]')].find(sl => !sl.querySelector('[data-ix-item]'));
+        if (!free) return;
+        free.append(item);
+      }
+      if (had) (near || item).focus({ preventScroll: true });
+      ixOrderSave(box);
+      return;
+    }
     if (box.dataset.mode === 'chips') {
       const inLine = item.parentElement.dataset.ixZone === 'line';
       // Tastatur: Fokus nicht verlieren, sondern zum Nachbarn im selben Bereich (so lässt sich mit Enter weiterbauen)
@@ -362,6 +460,8 @@ window.dajeZoom = dajeZoom;
     if (e.button > 0) return;
     const el = e.target.closest(DRAG);
     if (!el || !el.closest('#listening-form')) return;
+    // Build 12: feste Plätze nach „Fehler wiederholen“ nur antippen (Ziehen würde die richtigen Teile verschieben)
+    if (el.matches('[data-ix-item]') && (el.disabled || el.closest('[data-slots]'))) return;
     // Lange Listeneinträge mit dem Finger nur am Griff ziehen, damit die Seite scrollbar bleibt.
     if (el.matches('.ord-item, .sq-item') && e.pointerType === 'touch' && !e.target.closest('.ord-grip')) return;
     if (e.target.closest('[data-ix-step]')) return;

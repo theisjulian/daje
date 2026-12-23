@@ -28,6 +28,9 @@
       'Noch zuordnen': 'Da abbinare',
       'Alles zugeordnet. Du kannst noch ändern.': 'Tutto abbinato. Puoi ancora cambiare.',
       'Einzeln ansehen': 'Una alla volta',
+      'Zurücklegen': 'Rimetti',
+      'Die grünen Teile stehen schon richtig. Tippe die übrigen der Reihe nach an, sie füllen die freien Plätze.': 'Le parti verdi sono già al posto giusto. Tocca le altre nell’ordine giusto: riempiono i posti liberi.',
+      'Die grünen Teile stehen schon richtig. Tausche die übrigen: Pfeile nutzen oder zwei Einträge nacheinander antippen.': 'Le parti verdi sono già al posto giusto. Scambia le altre: usa le frecce o tocca due righe una dopo l’altra.',
       'Schließen': 'Chiudi'
     },
     en: {
@@ -41,6 +44,9 @@
       'Noch zuordnen': 'Still to sort',
       'Alles zugeordnet. Du kannst noch ändern.': 'All sorted. You can still change things.',
       'Einzeln ansehen': 'One at a time',
+      'Zurücklegen': 'Put back',
+      'Die grünen Teile stehen schon richtig. Tippe die übrigen der Reihe nach an, sie füllen die freien Plätze.': 'The green parts are already in the right place. Tap the others in order; they fill the free places.',
+      'Die grünen Teile stehen schon richtig. Tausche die übrigen: Pfeile nutzen oder zwei Einträge nacheinander antippen.': 'The green parts are already in the right place. Swap the others: use the arrows or tap two entries one after the other.',
       'Schließen': 'Close'
     },
     fr: {
@@ -54,6 +60,9 @@
       'Noch zuordnen': 'À classer',
       'Alles zugeordnet. Du kannst noch ändern.': 'Tout est classé. Tu peux encore changer.',
       'Einzeln ansehen': 'Un par un',
+      'Zurücklegen': 'Remettre',
+      'Die grünen Teile stehen schon richtig. Tippe die übrigen der Reihe nach an, sie füllen die freien Plätze.': 'Les parties vertes sont déjà à la bonne place. Touche les autres dans l’ordre : elles remplissent les places libres.',
+      'Die grünen Teile stehen schon richtig. Tausche die übrigen: Pfeile nutzen oder zwei Einträge nacheinander antippen.': 'Les parties vertes sont déjà à la bonne place. Échange les autres : utilise les flèches ou touche deux lignes l’une après l’autre.',
       'Schließen': 'Fermer'
     },
     es: {
@@ -67,6 +76,9 @@
       'Noch zuordnen': 'Por clasificar',
       'Alles zugeordnet. Du kannst noch ändern.': 'Todo clasificado. Aún puedes cambiar.',
       'Einzeln ansehen': 'Una a una',
+      'Zurücklegen': 'Devolver',
+      'Die grünen Teile stehen schon richtig. Tippe die übrigen der Reihe nach an, sie füllen die freien Plätze.': 'Las partes verdes ya están en su sitio. Toca las demás en orden: llenan los huecos libres.',
+      'Die grünen Teile stehen schon richtig. Tausche die übrigen: Pfeile nutzen oder zwei Einträge nacheinander antippen.': 'Las partes verdes ya están en su sitio. Intercambia las demás: usa las flechas o toca dos filas una tras otra.',
       'Schließen': 'Cerrar'
     }
   };
@@ -314,7 +326,11 @@
     const cats = opts.querySelector('.cat-row').querySelectorAll('.cat-opt').length;
     const w = breite(fs);
     if (w < 420 && fingerSchmal(fs)) return lessonProgress().checked ? 'liste' : 'stapel';
-    return cats >= 2 && cats <= 4 && (w - 24) / cats >= 150 ? 'koerbe' : 'liste';
+    // Build 12: lange Sätze („Chi lo dice?“) brauchen breitere Körbe, sonst bricht jedes Wort einzeln um → dann Liste
+    const texte = [...opts.querySelectorAll('.cat-text')].map(t => t.textContent.length);
+    const lang = texte.length && texte.reduce((a, b) => a + b, 0) / texte.length > 28;
+    const korbBreite = w >= 600 ? (w - 24) * 0.45 : (w - 24) / cats; // ab 600 px: Körbe in einer Spalte rechts
+    return cats >= 2 && cats <= 4 && korbBreite >= (lang ? 230 : 150) ? 'koerbe' : 'liste';
   }
   function catZurueck(opts) {
     // alles in die ursprüngliche Reihenfolge direkt in .q-options zurück
@@ -389,18 +405,24 @@
     const wrap = document.createElement('div');
     wrap.className = 'cat-koerbe';
     wrap.style.setProperty('--n', cats.length);
+    // Build 12 (S12-10, UI12-13, L5): Körbe in einer eigenen Spalte. Ab etwa 600 px Aufgabenbreite steht sie rechts
+    // neben den offenen Wörtern und läuft beim Scrollen mit, so sieht man, wohin ein Wort geht. Im Korb steht das Wort
+    // ohne Auswahlleiste, nur mit „Zurücklegen“ (×).
     wrap.innerHTML =
       `<div class="cat-offen" data-cat-korb=""><div class="cat-korb-k">${esc(t('Noch zuordnen'))}</div><div class="cat-korb-l"></div></div>` +
-      cats.map(c => `<div class="cat-korb" data-cat-korb="${esc(c.id)}"><div class="cat-korb-k" lang="${esc(fs.querySelector('.cat-text')?.getAttribute('lang') || '')}">${esc(c.label)}</div><div class="cat-korb-l"></div></div>`).join('');
+      `<div class="cat-korb-spalte">${cats.map(c => `<div class="cat-korb" data-cat-korb="${esc(c.id)}"><div class="cat-korb-k" lang="${esc(fs.querySelector('.cat-text')?.getAttribute('lang') || '')}">${esc(c.label)}<span class="cat-korb-n" aria-hidden="true"></span></div><div class="cat-korb-l"></div></div>`).join('')}</div>`;
     opts.append(wrap);
     catRows(opts).forEach(r => {
       if (!r.querySelector('.cat-grip')) r.insertAdjacentHTML('afterbegin', '<span class="cat-grip" aria-hidden="true">⠿</span>');
+      if (!r.querySelector('.cat-weg')) r.insertAdjacentHTML('beforeend', `<button type="button" class="cat-weg" data-cat-weg aria-label="${esc(t('Zurücklegen'))}: ${esc(r.querySelector('.cat-text')?.textContent || '')}"><span aria-hidden="true">×</span></button>`);
     });
   }
-  function koerbeOrdnen(opts) {
+  function koerbeOrdnen(opts, bewegt) {
     const wrap = opts.querySelector('.cat-koerbe');
     if (!wrap) return;
     const korb = id => [...wrap.querySelectorAll('[data-cat-korb]')].find(k => k.dataset.catKorb === id) || wrap.querySelector('.cat-offen');
+    // Bewegung zum Korb (FLIP): vorher merken, wo das Wort stand (nur beim Antippen/Ziehen, nicht beim Aufbau)
+    const vorher = bewegt && !ruhig() ? bewegt.getBoundingClientRect() : null;
     catRows(opts).forEach(r => {
       const l = korb(gewaehlt(r)).querySelector('.cat-korb-l');
       if (r.parentElement !== l) {
@@ -410,7 +432,53 @@
       }
     });
     wrap.classList.toggle('is-alle', !wrap.querySelector('.cat-offen .cat-row'));
+    // schmale Aufgabe (Körbe über den Wörtern): mitlaufen nur, solange die Körbe höchstens ein Drittel des Bildes einnehmen
+    const spalte = wrap.querySelector('.cat-korb-spalte');
+    if (spalte) {
+      const klein = spalte.offsetHeight > 0 && spalte.offsetHeight < innerHeight * 0.34;
+      if (spalte.classList.contains('is-sticky') !== klein) spalte.classList.toggle('is-sticky', klein);
+    }
+    wrap.querySelectorAll('.cat-korb').forEach(k => {
+      const n = k.querySelectorAll('.cat-row').length;
+      const z = k.querySelector('.cat-korb-n');
+      const txt = n ? ' · ' + n : '';
+      if (z && z.textContent !== txt) z.textContent = txt; // nur bei Änderung (MutationObserver baut sonst endlos neu auf)
+    });
+    if (!bewegt) return;
+    const ziel = bewegt.closest('.cat-korb');
+    if (ziel) {
+      ziel.classList.remove('is-neu');
+      void ziel.offsetWidth;
+      ziel.classList.add('is-neu');
+      setTimeout(() => ziel.classList.remove('is-neu'), 700);
+    }
+    if (vorher && bewegt.animate) {
+      const nachher = bewegt.getBoundingClientRect();
+      const dx = vorher.left - nachher.left, dy = vorher.top - nachher.top;
+      if (Math.abs(dx) + Math.abs(dy) > 4)
+        bewegt.animate([{ transform: `translate(${dx}px, ${dy}px)`, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
   }
+  // Zurücklegen aus einem Korb: Auswahl löschen, das Wort steht wieder bei „Noch zuordnen“
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('[data-cat-weg]');
+    if (!b || b.disabled) return;
+    const row = b.closest('.cat-row');
+    const opts = row?.closest('.q-options');
+    const inp = row?.querySelector('input[type=radio]:checked');
+    if (!opts || !inp) return;
+    const st = lessonProgress();
+    const cur = Object.assign(Object.create(null), answerParts(st.answers[inp.dataset.listenPart] || ''));
+    delete cur[inp.dataset.part];
+    st.answers[inp.dataset.listenPart] = Object.keys(cur).length ? JSON.stringify(cur) : '';
+    st.checked = false;
+    if (!persistPortal()) toast('Antwort konnte nicht dauerhaft gespeichert werden.');
+    row.querySelectorAll('input[type=radio]').forEach(i => (i.checked = false));
+    row.classList.remove('is-correct', 'is-wrong');
+    updateListeningProgress();
+    koerbeOrdnen(opts, row);
+    if (perTaste(e)) row.querySelector('input[type=radio]')?.focus({ preventScroll: true });
+  });
   // Antippen einer Kategorie: Stapel geht weiter (nur mit Finger/Maus), Körbe sortieren neu
   let zeiger = 0;
   addEventListener('pointerdown', () => (zeiger = Date.now()), true);
@@ -419,7 +487,7 @@
     if (!inp.matches?.('.cat-opt input[type=radio]')) return;
     const opts = inp.closest('.q-options');
     if (!opts) return;
-    if (opts.dataset.catModus === 'koerbe') return koerbeOrdnen(opts);
+    if (opts.dataset.catModus === 'koerbe') return koerbeOrdnen(opts, inp.closest('.cat-row'));
     if (opts.dataset.catModus === 'stapel' && !opts.classList.contains('is-alle') && Date.now() - zeiger < 1500) {
       const row = inp.closest('.cat-row');
       setTimeout(() => row.classList.contains('is-jetzt') && stapelWeiter(opts, row), ruhig() ? 0 : 180);

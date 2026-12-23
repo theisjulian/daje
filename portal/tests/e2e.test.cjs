@@ -388,10 +388,11 @@ async function step(name, fn) {
     await dp.fill('#q-q6 input[data-part="g1"]', 'quattro');
     await dp.fill('#q-q6 input[data-part="g2"]', 'castello');
     await dp.fill('#q-q7 input', 'alle sei');
-    assert.match(await dp.textContent('#listen-answer-count'), /^9 \/ 9 beantwortet$/);
+    // Build 12 (S12-03): Ordnen zählt je Teil an seinem Platz (3 Teile) → 11 statt 9
+    assert.match(await dp.textContent('#listen-answer-count'), /^11 \/ 11 beantwortet$/);
     await dp.getByRole('button', { name: 'Antworten korrigieren' }).click();
-    // Teilpunkte: jede Lücke und jedes Paar zählt einzeln
-    assert.match(await dp.textContent('.result-score'), /^\s*9\s*von 9\s*$/);
+    // Teilpunkte: jede Lücke, jedes Paar und jeder Ordnen-Teil zählt einzeln
+    assert.match(await dp.textContent('.result-score'), /^\s*11\s*von 11\s*$/);
     await shot(dp, 'desk-alle-typen');
     await dp.reload({ waitUntil: 'networkidle' });
   });

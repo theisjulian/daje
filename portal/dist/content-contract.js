@@ -709,7 +709,7 @@
     if (q.type === 'open_answer') return String(raw ?? '').trim().length > 0;
     return q.acceptedAnswers.some(a => sameText(a, raw));
   }
-  /* Teilpunkte: je Lücke, Paar, Satz oder Zuordnung ein Punkt; Auswahl-, Kurzantwort- und Ordnungsaufgaben zählen als ein Punkt.
+  /* Teilpunkte: je Lücke, Paar, Satz, Zuordnung oder Teil an der richtigen Stelle (Ordnen, seit Build 12) ein Punkt; Auswahl- und Kurzantwortaufgaben zählen als ein Punkt.
      Ergebnis { got, max, units: { id: true|false } }; offene Antworten haben max 0 (keine automatische Bewertung). */
   function scoreAnswer(q, raw) {
     const norm = normAnswer;
@@ -736,6 +736,14 @@
       list = q.pairs.map(p => [p.id, has(p.id) && textOf(v[p.id]) !== undefined && norm(textOf(v[p.id])) === norm(p.right)]);
     } else if (q.type === 'sentence_completion') {
       list = q.items.map(it => [it.id, has(it.id) && it.acceptedAnswers.some(a => containsKey(v[it.id], a, it.start))]);
+    } else if (q.type === 'ordering') {
+      // Build 12 (S12-03): ein Punkt je Teil an der richtigen Stelle, wie die grüne/rote Markierung nach dem Prüfen.
+      // Vorher zählte die ganze Reihenfolge als ein Punkt („0 von 1“ bei nur einem Tausch). Gleich lautende Teile
+      // (zweimal „a“) dürfen die Plätze tauschen. Ganz richtig bleibt die Aufgabe nur mit allen Teilen an ihrer Stelle.
+      list = q.items.map(it => {
+        const n = has(it.id) ? Number(v[it.id]) : 0;
+        return [it.id, Number.isInteger(n) && n >= 1 && n <= q.items.length && norm(q.items[n - 1].text) === norm(it.text)];
+      });
     }
     if (q.type === 'open_answer') return { got: 0, max: 0, units: {} };
     if (!list) {

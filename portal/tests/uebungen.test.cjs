@@ -145,3 +145,26 @@ console.log(`Übungen: ${all.length} Pakete, ${n} Aufgaben – Lösungen richtig
   assert.equal(assessAnswer(gap, JSON.stringify({ a: 'e' })), false); // Hinweis ändert die Wertung nicht
   console.log('Übungen: Hinweis „fast richtig“ passed.');
 }
+// Build 12 (S12-03): Ordnen mit Teilpunkten – ein Punkt je Teil an der richtigen Stelle, ein Tausch kostet zwei Punkte
+{
+  const q = { type: 'ordering', items: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((t, i) => ({ id: 'i' + i, text: 'Satz ' + t })) };
+  const pos = arr => JSON.stringify(Object.fromEntries(arr.map((id, k) => [id, String(k + 1)])));
+  const right = q.items.map(i => i.id);
+  assert.deepEqual(scoreAnswer(q, pos(right)), { got: 8, max: 8, units: Object.fromEntries(right.map(id => [id, true])) });
+  const swap = [...right];
+  [swap[3], swap[4]] = [swap[4], swap[3]];
+  const s = scoreAnswer(q, pos(swap));
+  assert.equal(s.got, 6);
+  assert.equal(s.max, 8);
+  assert.equal(s.units.i3, false);
+  assert.equal(s.units.i4, false);
+  assert.equal(assessAnswer(q, pos(swap)), false);
+  assert.equal(scoreAnswer(q, '').got, 0);
+  assert.equal(scoreAnswer(q, '').max, 8);
+  // gleich lautende Teile dürfen tauschen
+  const dup = { type: 'ordering', items: [{ id: 'x', text: 'a' }, { id: 'y', text: 'b' }, { id: 'z', text: 'a' }] };
+  assert.equal(scoreAnswer(dup, JSON.stringify({ z: '1', y: '2', x: '3' })).got, 3);
+  // nur ein Teil gelegt (Teilantwort): nur dieser zählt
+  assert.equal(scoreAnswer(q, JSON.stringify({ i0: '1' })).got, 1);
+  console.log('Übungen: Ordnen mit Teilpunkten passed.');
+}

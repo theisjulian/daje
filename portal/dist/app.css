@@ -14641,3 +14641,130 @@ html.is-beamer .bm-soltag { display: inline-block; margin-left: 6px; padding: 0 
 /* P12 / S12-14: Hinweis „über mehrere Tage verteilen“ */
 .mode small.ganz-verteilen { display: block; margin-top: 4px; font-style: italic; }
 .ganz-stand .ganz-verteilen { margin-top: 8px; }
+
+/* ===== Build 12 · Aufgabentypen: Lücken, Ordnen, Satzbau, Körbe, Zuordnen, Lesetext (7k-b12-aufgaben) ===== */
+/* UI12-01 / S12-06: Lücken überlappen nicht mehr, der Fokusring liegt oben, alle vier Ränder gleich in jeder Farbwelt.
+   Sichtbar 30 px, Trefferfläche 44 px (7 px durchsichtiger Rand ringsum, Fläche nur innen). Der Rahmen ist ein
+   Innenring (box-shadow) plus Unterlinie, so sehen Pop und Heft nicht mehr wie „[ ]“ aus. Zeilenabstand so, dass
+   übereinander stehende Lücken 6 px Luft haben (Fließtext 2,0; AL-01 bleibt dicht) bzw. sich auch die Trefferflächen nicht
+   überlappen (Listenform „sono → ___“, 2,65). Breite nach der erwarteten Antwort (--gap-ch, views.js), höchstens
+   eine Zeile. */
+.lesson-page .gap-text { line-height: 2; }
+.lesson-page .gap-text.is-liste { line-height: 2.65; }
+:root[data-skin] .lesson-page .q input.gap:not(.cell) {
+  --gap-rand: color-mix(in srgb, var(--blue) 22%, transparent);
+  --gap-linie: color-mix(in srgb, var(--blue) 55%, transparent);
+  --gap-d: 1px;
+  --gap-u: 2px;
+  box-sizing: border-box;
+  width: calc(var(--gap-ch, 10) * 0.88ch + 26px);
+  max-width: 100%;
+  height: 44px;
+  line-height: 30px;
+  padding: 0 8px;
+  border: 7px solid transparent !important;
+  border-radius: 15px 15px 11px 11px;
+  background-clip: padding-box;
+  margin: -8px 0;
+  vertical-align: baseline;
+  position: relative;
+  box-shadow: inset 0 0 0 var(--gap-d) var(--gap-rand), inset 0 calc(-1 * var(--gap-u)) 0 var(--gap-linie);
+}
+:root[data-skin] .lesson-page .q input.gap.gap-short:not(.cell) { width: calc(3ch + 22px); padding: 0 6px; }
+:root[data-skin='pop'] .lesson-page .q input.gap:not(.cell) { --gap-rand: var(--ink); --gap-linie: var(--ink); --gap-d: 2px; --gap-u: 4px; }
+:root[data-skin='glas'] .lesson-page .q input.gap:not(.cell),
+:root[data-skin='heft'] .lesson-page .q input.gap:not(.cell) { --gap-rand: var(--hairline); --gap-linie: var(--blue); }
+:root[data-skin] .lesson-page .q input.gap.is-correct:not(.cell) { --gap-rand: color-mix(in srgb, var(--ex-ok, var(--green)) 45%, transparent); --gap-linie: var(--ex-ok, var(--green)); }
+:root[data-skin] .lesson-page .q input.gap.is-wrong:not(.cell) { --gap-rand: color-mix(in srgb, var(--ex-bad, var(--red)) 45%, transparent); --gap-linie: var(--ex-bad, var(--red)); }
+:root[data-skin] .lesson-page .q input.gap.is-correct:not(.cell),
+:root[data-skin] .lesson-page .q input.gap.is-wrong:not(.cell) { padding-right: 26px; }
+:root[data-skin] .lesson-page .q input.gap.gap-short:is(.is-correct, .is-wrong):not(.cell) { width: calc(3ch + 36px); padding-right: 20px; }
+:root[data-skin] .lesson-page .q input.gap:not(.cell):is(:focus, .is-target) { z-index: 2; outline: none; --gap-rand: var(--blue); --gap-linie: var(--blue); --gap-d: 2px; }
+:root[data-skin] .lesson-page .q input.gap:not(.cell):focus-visible { outline: 2px solid var(--blue); outline-offset: -3px; }
+/* Auswahl-Lücken (gap_choice) passend: sichtbar 30 px, Trefferfläche je Option weiter 44 px */
+:root[data-skin] .lesson-page .gap-text .gc { margin-block: -6px; padding: 1px; }
+.lesson-page .gap-text :is(.gc-o, .gc-pick) { min-height: 28px; }
+.lesson-page .gap-text :is(.gc-o, .gc-pick)::after { inset: -8px -4px; }
+html.is-beamer .lesson-page .q input.gap.bm-sol:not(.cell):placeholder-shown { --gap-rand: var(--green); --gap-linie: var(--green); }
+
+/* S12-04: Text ohne Leerzeichen (und sehr lange Wörter) bricht um, statt die Seite seitlich zu verschieben */
+.lesson-page .reading-card,
+.lesson-page .reading-body,
+.lesson-page .q-prompt,
+.lesson-page .gap-text { overflow-wrap: anywhere; }
+.lesson-page .listening-layout > *,
+.lesson-page .l-side { min-width: 0; }
+
+/* FD-04: Satzzeichen am Ende steht fest am Zeilenende (nicht auf einer Kachel) */
+.lesson-page .sb-line[data-end]::after { content: attr(data-end); align-self: flex-end; margin-left: -4px; padding: 0 2px 6px; font-size: 20px; font-weight: 700; color: var(--label-2); order: 99; }
+.lesson-page .sb-line[data-end]:not(:has([data-ix-item]))::after { display: none; }
+.lesson-page .sq .sq-line[data-end]::after { justify-self: end; padding: 0 6px; }
+
+/* S12-03: „Fehler wiederholen“ beim Ordnen – richtige Teile stehen fest (🔒), freie Plätze sind nummeriert */
+.lesson-page .sb-slots .sb-line { align-items: stretch; }
+.lesson-page .sb-slot { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 64px; padding: 0 0 0 8px; border-radius: 12px; }
+.lesson-page .sb-slot-n { font-size: 13px; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; }
+.lesson-page .sb-slot.is-leer { padding-right: 18px; border: 1.5px dashed color-mix(in srgb, var(--blue) 35%, var(--hairline)); }
+.lesson-page .sb-slots .ix-chip.is-kept,
+.lesson-page .ord-item.is-kept { cursor: default; opacity: 1; }
+.lesson-page .sb-slots .ix-chip.is-kept { border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 10%, var(--glass-solid)); color: var(--label); }
+.lesson-page .sq.sb-slots .sq-line { counter-reset: none; }
+.lesson-page .sq.sb-slots .sb-slot { display: grid; grid-template-columns: 22px minmax(0, 1fr); padding: 0 0 0 6px; }
+.lesson-page .sq.sb-slots .sb-slot.is-leer { min-height: 44px; }
+.lesson-page .sq.sb-slots .sq-line .sq-item { grid-template-columns: 28px minmax(0, 1fr); }
+.lesson-page .sq.sb-slots .sq-line .sq-item::before { content: none; }
+.lesson-page .sq.sb-slots .sq-line .sq-text { grid-column: 2; }
+.lesson-page .ord-item.is-kept .ord-text { padding: 10px 4px; }
+.lesson-page .ord-item.is-kept .ord-grip { font-size: 14px; }
+
+/* S12-10 / UI12-13 / L5: Körbe neben den offenen Wörtern, mitlaufend; im Korb das Wort ohne Auswahlleiste */
+.lesson-page .q-options.cat-ist-koerbe { container-type: inline-size; container-name: korb; }
+.lesson-page .cat-koerbe { grid-template-columns: minmax(0, 1fr); }
+.lesson-page .cat-korb-spalte { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 10px; align-items: start; }
+.lesson-page .cat-offen .cat-korb-l { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.lesson-page .cat-row .cat-weg { display: none; }
+.lesson-page .cat-korb .cat-row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 4px 4px 4px 2px; }
+:root[data-skin] .lesson-page .cat-koerbe .cat-korb .cat-opts { display: none; }
+.lesson-page .cat-korb .cat-row .cat-weg { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -4px -6px 0; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--label-2); font-size: 22px; line-height: 1; cursor: pointer; }
+.lesson-page .cat-korb .cat-row .cat-weg:hover { background: var(--fill); color: var(--label); }
+.lesson-page .cat-korb .cat-row .cat-weg:disabled { display: none; }
+.lesson-page .cat-korb-n { font-weight: 600; color: var(--label-2); font-variant-numeric: tabular-nums; }
+.lesson-page .cat-korb.is-neu { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, var(--fill)); }
+@container korb (min-width: 600px) {
+  .lesson-page .cat-koerbe { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; }
+  .lesson-page .cat-offen { grid-column: 1; grid-row: 1; }
+  .lesson-page .cat-offen .cat-korb-l { grid-template-columns: minmax(0, 1fr); }
+  .lesson-page .cat-korb-spalte { grid-column: 2; grid-row: 1; grid-template-columns: minmax(0, 1fr); position: sticky; top: calc(var(--ix-oben, 0px) + 12px); max-height: calc(100dvh - var(--ix-oben, 0px) - 150px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: 2px; }
+  .lesson-page .cat-korb { min-height: 96px; }
+  .lesson-page .cat-koerbe.is-alle { grid-template-columns: minmax(0, 1fr); }
+  .lesson-page .cat-koerbe.is-alle .cat-korb-spalte { grid-column: 1; position: static; max-height: none; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+}
+/* schmaler (Körbe unter den Wörtern wären außer Sicht): Körbe über den Wörtern; laufen mit, solange sie klein sind */
+@container korb (max-width: 599px) {
+  .lesson-page .cat-korb-spalte { order: -1; }
+  .lesson-page .cat-koerbe { display: flex; flex-direction: column; gap: 10px; }
+  .lesson-page .cat-korb { min-height: 72px; }
+  .lesson-page .cat-korb-spalte.is-sticky { position: sticky; top: calc(var(--ix-oben, 0px) + 6px); z-index: 3; padding: 6px; margin: -6px; border-radius: 20px; background: color-mix(in srgb, var(--glass-solid) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+}
+/* Im Korb: Wort kompakt (keine Leiste), lange Sätze kleiner */
+.lesson-page .cat-korb .cat-text { font-size: 15px; line-height: 1.3; font-weight: 600; }
+.lesson-page .cat-korb .cat-grip { padding: 0 2px; }
+
+/* iPad quer / Laptop ohne Textspalte: Körbe-Übungen dürfen breiter werden als das Lesemaß */
+@media (min-width: 1101px) {
+  html:not(.is-beamer) body.in-uebung .lesson-page .listening-layout.is-solo:has(.cat-ist-koerbe) { max-width: 62rem; }
+}
+@media (min-width: 1400px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo:has(.cat-ist-koerbe) { max-width: calc(62rem + 300px); }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo:has(.cat-ist-koerbe) #listening-form { grid-template-columns: minmax(0, 62rem) 260px; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo:has(.cat-ist-koerbe) > .l-tasks > :not(#listening-form) { max-width: 62rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lesson-page .cat-korb { transition: none; } }
+
+/* S12-13: Zuordnen auf dem Laptop – Karten- und Feldspalte gleich breit, keine Silbentrennung in der Fremdsprache;
+   Felder halten beim Ansteuern Abstand zur Korrigieren-Leiste */
+.lesson-page .mt.is-seite:not(.mt--kurz) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.lesson-page .mt.mt > :is(.mt-pool, .mt-rows) :is(.ix-chip, .mt-left) { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
+.lesson-page .mt-slot,
+.lesson-page .cat-row,
+.lesson-page .sb-line { scroll-margin-bottom: 170px; }

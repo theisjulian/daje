@@ -1,0 +1,6 @@
+# Build 12: Aufgabentypen – Ordnen nach „Fehler wiederholen“, Körbe (7k-b12-aufgaben). Spalten: de, it, en, fr, it-simple.
+ROWS = [
+["Die grünen Teile stehen schon richtig. Tippe die übrigen der Reihe nach an, sie füllen die freien Plätze.", "Le parti verdi sono già al posto giusto. Tocca le altre nell’ordine giusto: riempiono i posti liberi.", "The green parts are already in the right place. Tap the others in order; they fill the free places.", "Les parties vertes sont déjà à la bonne place. Touche les autres dans l’ordre : elles remplissent les places libres.", "Le parti verdi sono giuste. Tocca le altre in ordine."],
+["Die grünen Teile stehen schon richtig. Tausche die übrigen: Pfeile nutzen oder zwei Einträge nacheinander antippen.", "Le parti verdi sono già al posto giusto. Scambia le altre: usa le frecce o tocca due righe una dopo l’altra.", "The green parts are already in the right place. Swap the others: use the arrows or tap two entries one after the other.", "Les parties vertes sont déjà à la bonne place. Échange les autres : utilise les flèches ou touche deux lignes l’une après l’autre.", "Le parti verdi sono giuste. Scambia le altre con le frecce."],
+["Zurücklegen", "Rimetti", "Put back", "Remettre", "Rimetti"],
+]
