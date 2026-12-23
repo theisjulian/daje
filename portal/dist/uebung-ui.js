@@ -107,7 +107,9 @@ function ixChoiceGap(q, id, n, val, ok, checked) {
 function ixChoiceOpen(span, current) {
   const q = ixQ(span.dataset.ixGc);
   const g = q.gaps.find(v => v.id === span.dataset.part);
+  const lbl = span.dataset.gapName || (span.querySelector('.gc-pick')?.getAttribute('aria-label') || '').replace(/:.*$/, '');
   span.className = 'gc is-open';
+  if (lbl) span.setAttribute('role', 'group'), span.setAttribute('aria-label', lbl), (span.dataset.gapName = lbl);
   span.innerHTML = [...g.options]
     .sort((a, b) => a.localeCompare(b))
     .map(o => `<button type="button" class="gc-o" data-ix-opt="${esc(o)}" aria-pressed="${o === current}">${esc(o)}</button>`)
@@ -150,11 +152,18 @@ document.addEventListener('click', e => {
     const st = lessonProgress();
     const cur = Object.assign(Object.create(null), answerParts(st.answers[span.dataset.ixGc] || ''));
     cur[span.dataset.part] = opt.dataset.ixOpt;
+    const had = span.contains(document.activeElement);
+    const gapName = span.getAttribute('aria-label') || span.dataset.gapName || '';
+    if (gapName) span.dataset.gapName = gapName;
     span.className = 'gc is-set';
-    span.innerHTML = `<button type="button" class="gc-pick" data-ix-open>${esc(opt.dataset.ixOpt)}</button>`;
+    span.removeAttribute('role');
+    span.removeAttribute('aria-label');
+    span.innerHTML = `<button type="button" class="gc-pick" data-ix-open${gapName ? ` aria-label="${esc(gapName)}: ${esc(opt.dataset.ixOpt)} (ändern)"` : ''}>${esc(opt.dataset.ixOpt)}</button>`;
     ixStore(span.dataset.ixGc, cur);
-    // weiter zur nächsten offenen Lücke derselben Aufgabe
-    span.closest('fieldset')?.querySelector('.gc:not(.is-set) .gc-o')?.focus({ preventScroll: true });
+    // weiter zur nächsten offenen Lücke derselben Aufgabe; sonst bleibt der Fokus auf der gewählten Antwort (Tastatur)
+    const nextGap = span.closest('fieldset')?.querySelector('.gc:not(.is-set) .gc-o');
+    if (nextGap) nextGap.focus({ preventScroll: true });
+    else if (had) span.querySelector('.gc-pick')?.focus({ preventScroll: true });
     return;
   }
   const reopen = e.target.closest('[data-ix-open]');

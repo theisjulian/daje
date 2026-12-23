@@ -523,7 +523,7 @@ function renderSession() {
 /* Kopfzeile einer Runde: Schließen, Fortschrittsbalken (done bearbeitet), Zähler „n / gesamt“. */
 function sessionTopHTML(s, done, n) {
   const total = s.words.length;
-  return `<div class="session-top"><button class="close-btn" data-action="end" aria-label="Runde beenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="progress-track" role="progressbar" aria-label="${modeNames[s.mode]}: bearbeitete Karten" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><div class="progress-fill" style="width:${(100 * done) / total}%"></div></div><span class="session-count">${Math.min(n, total)} / ${total}</span></div>`;
+  return `<h1 class="sr-only">${modeNames[s.mode]}</h1><div class="session-top"><button class="close-btn" data-action="end" aria-label="Runde beenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="progress-track" role="progressbar" aria-label="${modeNames[s.mode]}: bearbeitete Karten" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><div class="progress-fill" style="width:${(100 * done) / total}%"></div></div><span class="session-count">${Math.min(n, total)} / ${total}</span></div>`;
 }
 const sessionKind = s => (s.mode === 'mix' ? s.kinds?.[s.index] || 'cards' : s.mode);
 /* Laufende Wortschatz-Runde übersteht Neuladen (iPhone/iPad laden Seiten im Hintergrund neu).

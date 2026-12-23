@@ -304,3 +304,16 @@ Text für App Store Connect → TestFlight → Build 5 → „Was testen?“ (De
 > 3. Jede Fläche einmal antippen (Tab-Leiste, Mehr, Pillen in den Einstellungen, Farbwelten): reagiert alles beim
 >    ersten Tippen?
 > 4. iPad quer und hoch, iPhone quer: Fenster (Anmelden, Teilen, QR-Code) vollständig sichtbar und scrollbar?
+
+## TestFlight: „Was testen?“ für Build 7 (Bedienung, VoiceOver, Tastatur; 12/2026)
+
+> Neu gegenüber Build 6: Tippflächen mindestens 44 pt, Hinweise oben blockieren keine Knöpfe mehr, Verben-Chips
+> getönt wie die übrigen Chips, Akzent-Tasten in einer Reihe, Anmelden mit eingeblendeter Tastatur kompakter.
+> VoiceOver: nach jedem Seitenwechsel steht der Fokus auf der Überschrift; italienische Titel und Aufgaben sind als
+> Italienisch ausgezeichnet.
+>
+> 1. VoiceOver an (Einstellungen → Bedienungshilfen): Grammatik → Thema → Übung öffnen. Wird die Überschrift
+>    vorgelesen, und zwar mit italienischer Stimme? Nach „Antworten korrigieren“ wird das Ergebnis angesagt?
+> 2. Verben → Blitzrunde: ins Feld tippen. Bleiben Feld, Akzent-Tasten und „Prüfen“ über der Tastatur sichtbar?
+> 3. Anmelden mit Tastatur: E-Mail und Passwort sichtbar, ohne dass man scrollen muss?
+> 4. iPad mit Tastatur: Tab und Pfeiltasten in einer Lückenübung (il / la / lo), Esc schließt Fenster.

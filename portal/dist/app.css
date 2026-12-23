@@ -12422,3 +12422,61 @@ html.native-app :is(a, button, [role='button'], [role='tab'], summary, label, .p
 .pill[data-font='standard'] { font-family: Inter, system-ui, sans-serif !important; }
 .pill[data-font='lora'] { font-family: Lora, Georgia, serif !important; }
 .pill[data-font='atkinson'] { font-family: Atkinson, system-ui, sans-serif !important; }
+
+/* ===== App-Build 7: iPhone, iPad und Barrierefreiheit (Tippflächen 44 px, Fokus, Kontrast, Tastatur) =====
+   Fokus-Ziel nach Seitenwechsel ohne Rahmen; Tippflächen auf Touch mindestens 44 px (unsichtbar vergrößert, Aussehen bleibt);
+   Akzent-Tasten in einer Reihe; Phasen-Etikett mit AA-Kontrast. */
+.focus-target:focus { outline: none; }
+/* Hinweis oben (4 s) fing auf dem iPhone Tipps auf Umschalter und Suche ab: reiner Text, nicht antippbar */
+#toast { pointer-events: none; }
+:root[data-theme='light'] .q-phase { color: color-mix(in srgb, var(--accent2, var(--blue)) 80%, #000); }
+@media (pointer: coarse) {
+  .quiet:not(.button)::after,
+  .q-help-btn::after,
+  .top-brand::after,
+  .brandmark::after { inset: -11px -4px; }
+  .pill,
+  .topbar .audience-switch button,
+  .save-content,
+  .view-switch button,
+  .set-x { position: relative; }
+  .pill::after,
+  .topbar .audience-switch button::after,
+  .save-content::after,
+  .view-switch button::after,
+  .set-x::after,
+  .auth-x::after,
+  .auth-eye::after { content: ''; position: absolute; inset: -4px -2px; }
+  .foot a, .foot button { position: relative; }
+  .foot a::after, .foot .quiet:not(.button)::after, .foot button::after { content: ''; position: absolute; inset: -13px -4px; }
+  .button, .book-row button { min-height: 44px !important; }
+  .set-x::after, .auth-x::after { inset: -4px; }
+  .quiet:not(.button)::after { inset: -11px -6px; }
+  [role='tab'], .vb-chip, .vb-verb, .gc-o, .gc-pick { position: relative; }
+  [role='tab']::after, .vb-chip::after, .vb-verb::after { content: ''; position: absolute; inset: -2px 0; }
+  .gc-o { min-width: 36px; }
+  .gc-o::after, .gc-pick::after { content: ''; position: absolute; inset: -2px -4px; }
+  .lesson-page .qstep::after { inset: -20px 0; }
+  .listen-sources > summary, #vocabulary-set-dialog summary { padding-block: 12px; margin-block: -12px; }
+}
+@media (max-width: 480px) {
+  .vb-keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .vb-key { min-width: 0; }
+}
+/* Verben: gewählte Gruppe/Zeit/Verb wie die übrigen Chips (daje: getönt mit Akzentschrift, nicht als Vollfläche) */
+:root[data-skin='daje'] :is(.vb-chip, .vb-verb).on {
+  background: var(--sel-bg);
+  border-color: var(--sel-line);
+  color: var(--sel-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(40, 24, 96, 0.06);
+  font-weight: 650;
+}
+:root[data-skin='daje'][data-theme='dark'] :is(.vb-chip, .vb-verb).on { --blue: var(--sel-ink); box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.12); }
+/* Textgröße „sehr groß“: Lernjahr-Bücher wachsen mit (vorher „Klasse 8“ unten abgeschnitten) */
+:root[data-textsize='sehrgross'] .ws-cover { aspect-ratio: auto; min-height: 0; }
+:root[data-textsize='sehrgross'] .ws-cover .wc-num { font-size: 64px; }
+/* Anmelden auf dem Handy mit Bildschirmtastatur: Kopfbild schmal (nur Marke), damit E-Mail und Passwort über der Tastatur bleiben */
+@media (max-width: 640px) {
+  body.kb-open #acc-dialog .auth-side { padding-block: 12px; min-height: 0; }
+  body.kb-open #acc-dialog .auth-side > :not(.auth-brand):not(.auth-x) { display: none; }
+}

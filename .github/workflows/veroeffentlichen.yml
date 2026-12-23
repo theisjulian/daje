@@ -47,6 +47,7 @@ jobs:
           node tests/offline.e2e.cjs
           node tests/werkzeuge.e2e.cjs
           node tests/rundgang.e2e.cjs
+          node tests/a11y.e2e.cjs
   build:
     needs: pruefen
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

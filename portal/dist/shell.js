@@ -462,3 +462,119 @@ document.addEventListener('keydown', e => {
     }
   };
 }
+
+/* ===== Barrierefreiheit und Tastatur, App-Build 7 (23.12.2026) ===== */
+
+/* Seitenwechsel: Fokus auf die Hauptüberschrift der neuen Ansicht (VoiceOver liest sie vor, Tab geht von dort weiter).
+   Nur nach einer Eingabe (Tippen, Klicken, Taste), nicht beim Laden; nicht, wenn die Ansicht selbst ein Feld fokussiert hat
+   oder ein Fenster offen ist. Programmatischer Fokus ohne sichtbaren Rahmen (.focus-target in app.css). */
+(() => {
+  let armed = false;
+  const arm = () => (armed = true);
+  addEventListener('pointerdown', arm, { capture: true, once: true });
+  addEventListener('keydown', arm, { capture: true, once: true });
+  const focusHead = () =>
+    requestAnimationFrame(() => {
+      const main = document.getElementById('main');
+      if (!main || document.querySelector('dialog[open]')) return;
+      const a = document.activeElement;
+      if (a && a !== document.body && main.contains(a)) return;
+      const h = main.querySelector('h1');
+      if (!h) return;
+      if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+      h.classList.add('focus-target');
+      h.focus({ preventScroll: true });
+    });
+  const inSession = () => {
+    try {
+      return !!session;
+    } catch {
+      return false;
+    }
+  };
+  addEventListener('DOMContentLoaded', () => {
+    ['nav', 'openListening', 'hwShow', 'klOpen'].forEach(name => {
+      const f = window[name];
+      if (typeof f !== 'function') return;
+      window[name] = function () {
+        const r = f.apply(this, arguments);
+        if (armed) focusHead();
+        return r;
+      };
+    });
+    const rs = window.renderSession;
+    if (typeof rs === 'function') {
+      let was = false;
+      window.renderSession = function () {
+        const had = was;
+        const r = rs.apply(this, arguments);
+        was = inSession();
+        if (!had && was && armed) focusHead();
+        return r;
+      };
+    }
+  });
+})();
+
+/* Fenster (iPad mit Tastatur, Computer): Tab bleibt im offenen Fenster (von der letzten Schaltfläche zurück zur ersten). */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const d = [...document.querySelectorAll('dialog[open]')].pop();
+  if (!d) return;
+  const shown = el =>
+    !el.disabled &&
+    !el.closest('[hidden], [inert]') &&
+    (el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0);
+  const items = [...d.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter(
+    el => shown(el) && !(el.matches('input[type=radio]') && !el.checked)
+  );
+  if (!items.length) return;
+  const first = items[0],
+    last = items[items.length - 1],
+    a = document.activeElement;
+  if (e.shiftKey && (a === first || a === d || !d.contains(a))) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (a === last || !d.contains(a))) {
+    e.preventDefault();
+    first.focus();
+  }
+});
+
+/* Pfeiltasten in Auswahlgruppen (Lücken-Auswahl, Reiter, Segmente, Antwortknöpfe): Fokus zum Nachbarn, Auswahl erst mit Eingabe/Leertaste. */
+document.addEventListener('keydown', e => {
+  if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const b = e.target;
+  if (!b || !b.matches || !b.matches('button')) return;
+  const GROUP = '[role=group], [role=radiogroup], [role=tablist], [role=toolbar], .vb-opts, .vb-chips, .seg';
+  const g = b.parentElement && b.parentElement.closest(GROUP);
+  if (!g || g.matches('dialog')) return;
+  const items = [...g.querySelectorAll('button')].filter(x => !x.disabled && x.getClientRects().length && x.parentElement.closest(GROUP) === g);
+  const i = items.indexOf(b);
+  if (items.length < 2 || i < 0) return;
+  const dir = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
+  e.preventDefault();
+  items[(i + dir + items.length) % items.length].focus();
+});
+
+/* Bildschirmtastatur (iPhone): bei einer Frage mit einem Feld (Verben, Zahlen, Wortschatz schreiben) auch „Prüfen“ sichtbar halten,
+   wenn Feld und Knopf zusammen in die sichtbare Höhe passen. */
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  let t;
+  const keep = () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const a = document.activeElement;
+      if (!document.body.classList.contains('kb-open') || !a || !a.matches || !a.matches('#vb-q, #nu-in, #answer')) return;
+      const btn = a.form && a.form.querySelector('[type=submit]');
+      if (!btn || !btn.getClientRects().length) return;
+      const ir = a.getBoundingClientRect(),
+        br = btn.getBoundingClientRect();
+      const need = br.bottom - vv.height + 12;
+      if (need > 0 && br.bottom - ir.top < vv.height - 24) window.scrollBy({ top: need, behavior: 'smooth' });
+    }, 380);
+  };
+  vv.addEventListener('resize', keep);
+  document.addEventListener('focusin', keep);
+}

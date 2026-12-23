@@ -727,7 +727,7 @@ function verbsPage() {
   if (VB_STATE.tense !== 'mix' && !vbTensesFor(VB_STATE.band).some(t => t[0] === VB_STATE.tense)) VB_STATE.tense = 'pres';
   if (VB_STATE.mode === 'table' && VB_STATE.tense === 'mix') VB_STATE.tense = 'pres';
   if (VB_STATE.mode === 'table' && !vbList().length) VB_STATE.group = 'all';
-  $('main').innerHTML = `<div class="page vb-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button><header class="page-head"><div class="eyebrow">VERBEN</div><h1>Verbi.</h1><p>Wähle dein Lernjahr, dann eine Übungsart. Zeiten und Verben kommen Schritt für Schritt dazu.</p></header>
+  $('main').innerHTML = `<div class="page vb-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button><header class="page-head"><div class="eyebrow">VERBEN</div><h1 lang="it">Verbi.</h1><p>Wähle dein Lernjahr, dann eine Übungsart. Zeiten und Verben kommen Schritt für Schritt dazu.</p></header>
   ${vbCtrl()}
   ${VB_STATE.mode === 'table' ? vbTable() : vbRound()}</div>`;
   if (!autoFocusOK()) return;

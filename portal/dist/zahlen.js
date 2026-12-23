@@ -237,7 +237,7 @@ function numbersPage() {
       : `<form id="nu-form" novalidate><input class="vb-in vb-big" id="nu-in" ${it.digits ? 'inputmode="numeric"' : ''} autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer)}" ${q.checked ? 'readonly' : ''} aria-label="Antwort">${q.checked || it.digits ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : '<button class="button primary" type="submit">Prüfen</button>'}</div></form>`;
     card = `<section class="vb-card glass vb-quiz nu-card"><div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${(100 * q.i) / q.items.length}%"></div></div><div class="nu-head"><div class="eyebrow">${NU_MODES.find(m => m[0] === NU_STATE.mode)[1]} · ${q.i + 1} / ${q.items.length}</div>${speak}</div><div class="nu-q" lang="it">${it.q}</div>${answer}</section>`;
   }
-  $('main').innerHTML = `<div class="page nu-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button><header class="page-head"><div class="eyebrow">Zahlen, Uhrzeit, Datum</div><h1>Numeri e ore.</h1><p>Zahlen lesen und hören, Uhrzeiten und Daten sagen. Wähle eine Übung und eine Stufe.</p></header>${modes}${levels}${card}</div>`;
+  $('main').innerHTML = `<div class="page nu-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button><header class="page-head"><div class="eyebrow">Zahlen, Uhrzeit, Datum</div><h1 lang="it">Numeri e ore.</h1><p>Zahlen lesen und hören, Uhrzeiten und Daten sagen. Wähle eine Übung und eine Stufe.</p></header>${modes}${levels}${card}</div>`;
   const cur = q && !q.done ? q.items[q.i] : null;
   if (cur && !q.checked) {
     if (cur.auto && !q.spoken) {

@@ -110,7 +110,7 @@ function lessonCard(x) {
     </button>
     <div class="lcard-body">
       <div class="lcard-meta"><span>${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}</span>${working ? '<span class="flag">Arbeitsfassung</span>' : ''}</div>
-      <h3 ${hasPhotoCover(x) ? '' : 'class="sr-only"'}><button data-lesson="${esc(x.id)}">${esc(x.title)}</button></h3>
+      <h3 ${hasPhotoCover(x) ? '' : 'class="sr-only"'} lang="${esc(x.language)}"><button data-lesson="${esc(x.id)}">${esc(x.title)}</button></h3>
       <p>${esc(visibleText(x.description))}</p>
       ${teacher ? '' : `<div class="lcard-progress" aria-hidden="true"><i style="width:${st.percent}%"></i></div>`}
       <div class="lcard-state">${esc(state)}</div>
@@ -585,7 +585,7 @@ function playerHTML(x) {
   }
   if (x.media.type === 'youtube') {
     return `<div class="player-frame" id="youtube-container" data-cover>
-        <button class="player-poster" data-portal="load-youtube" aria-label="Video laden und abspielen">
+        <button class="player-poster" data-portal="load-youtube">
           ${lessonCoverHTML(x)}<span class="player-play" aria-hidden="true"></span><span class="player-hint">Video abspielen</span>
         </button>
       </div>
@@ -873,7 +873,7 @@ function questionHTML(x, q, index, state) {
     : '';
   const phase = q.prompt.match(QUESTION_PHASE);
   const prompt = phase ? q.prompt.slice(phase[0].length) : q.prompt;
-  return `<fieldset class="q${index === focusIndex ? ' is-current' : ''}" id="q-${esc(q.id)}" data-index="${index}"><legend class="sr-only">Frage ${index + 1}: ${esc(plainRich(q.prompt))}</legend>
+  return `<fieldset class="q${index === focusIndex ? ' is-current' : ''}" id="q-${esc(q.id)}" data-index="${index}"><legend class="sr-only">Frage ${index + 1}: <span lang="${esc(x.language)}">${esc(plainRich(q.prompt))}</span></legend>
     <div class="q-head" aria-hidden="true"><span class="q-num">${index + 1}</span><div><div class="q-type">${phase ? `<span class="q-phase">${esc(phase[1])}</span>` : ''}${LISTENING_FORMAT_LABELS[q.type]}</div><div class="q-prompt">${rich(prompt)}</div></div></div>
     ${q.promptHelp ? helpToggleHTML(q.promptHelp) : ''}<div class="q-options">${field}</div>${key}${feedback}</fieldset>`;
 }
@@ -1301,7 +1301,7 @@ function renderListening(preview = false) {
     <header class="lesson-head">
       <div>
         <div class="lesson-chips"><span class="chip-solid">${esc(portalLang(x.language))}</span>${levelPill(x.level)}${gram ? `<span class="chip-plain gr-level gr-${x.grammar.difficulty}">${GRAMMAR_LEVELS[x.grammar.difficulty]}</span>${cils ? `<span class="chip-plain">${esc(x.catalog.textbook.unit || 'CILS')}</span>` : x.catalog?.textbook?.series ? `<span class="chip-plain">${esc((isCourseSeries(x.catalog.textbook.series) && ANNO_NAMES[x.catalog.textbook.volume] ? ANNO_NAMES[x.catalog.textbook.volume] : x.catalog.textbook.series + ' ' + (x.catalog.textbook.volume || '')) + ' · ' + (x.catalog.textbook.unit || ''))}</span>` : ''}` : `<span class="chip-plain">${MEDIA_LABELS[mediaKind(x)]}</span>`}</div>
-        <h1>${esc(plainRich(x.title))}</h1>
+        <h1 lang="${esc(x.language)}">${esc(plainRich(x.title))}</h1>
         ${gram && /·\s*livello (facile|medio|difficile)\.?$/.test(x.description || '') ? '' : `<p>${esc(plainRich(visibleText(x.description)))}</p>`}
       </div>
       ${favoriteButton('listening', x.id)}
