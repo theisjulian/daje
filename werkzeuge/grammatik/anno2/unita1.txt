@@ -566,10 +566,10 @@ Chiara racconta: «L’anno scorso {sono stata*|ero} tre volte a Roma.»
 * Parlavamo tutti, ma all’improvviso è entrato il preside.
 - Abbiamo parlato tutti, ma all’improvviso entrava il preside.
 - Parlavamo tutti, ma all’improvviso entrava il preside.
-?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
-* Di solito pranzavamo a casa, ma quel giorno abbiamo mangiato fuori.
-- Di solito abbiamo pranzato a casa, ma quel giorno mangiavamo fuori.
-- Di solito pranzavamo a casa, ma quel giorno mangiavamo fuori.
+?mc | «Da bambino andavo al mare con i nonni.» Che cosa vuol dire? || Was bedeutet der Satz?
+* Ci andavo spesso, era un’abitudine.
+- Ci sono andato una volta sola.
+- Ci andrò l’estate prossima.
 ?auswahl | Scegli il tempo giusto. || Wähle die richtige Zeit.
 Quando avevo cinque anni, {abitavo*|ho abitato} a Bari.
 Da piccola Marta {aveva*|ha avuto} i capelli lunghi.

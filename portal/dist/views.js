@@ -706,16 +706,17 @@ function solutionListHTML(q, score, lang) {
   const u = score.units || {};
   const bad = id => u[id] === false;
   let rows = null;
-  const n = (i, t) => `<li value="${i + 1}"><span lang="${lang}">${rich(t)}</span></li>`;
+  const n = (i, t, html) => `<li value="${i + 1}"><span lang="${lang}">${html ?? rich(t)}</span></li>`;
   // Lücken: Lösung mit dem folgenden Wort („**il** paese“), damit man sie der richtigen Stelle zuordnen kann.
+  // Build 9 (S9-15): Das Folgewort steht grau und normal, damit es nicht als Teil der Lösung gelesen wird.
   const withNext = (g, ans) => {
     const after = String(q.text || '').split('[[' + g.id + ']]')[1];
     const word = after && (after.split('\n')[0].match(/^\s*([^\s[]+)/) || [])[1];
     const w = word && word.replace(/[.,;:!?…»“”"]+$/, '');
-    return '**' + ans + '**' + (w ? (/['’]$/.test(ans) || !/^\s/.test(after) ? '' : ' ') + w : '');
+    return `<b>${rich(ans)}</b>` + (w ? (/['’]$/.test(ans) || !/^\s/.test(after) ? '' : ' ') + `<span class="sol-next">${rich(w)}</span>` : '');
   };
-  if (q.type === 'gap_fill' || q.type === 'note_fill') rows = q.gaps.map((g, i) => (bad(g.id) ? n(i, withNext(g, g.acceptedAnswers[0])) : ''));
-  else if (q.type === 'gap_choice') rows = q.gaps.map((g, i) => (bad(g.id) ? n(i, withNext(g, g.answer)) : ''));
+  if (q.type === 'gap_fill' || q.type === 'note_fill') rows = q.gaps.map((g, i) => (bad(g.id) ? n(i, '', withNext(g, g.acceptedAnswers[0])) : ''));
+  else if (q.type === 'gap_choice') rows = q.gaps.map((g, i) => (bad(g.id) ? n(i, '', withNext(g, g.answer)) : ''));
   else if (q.type === 'error_correction') rows = q.errors.map((g, i) => (bad(g.id) ? n(i, '~~' + g.wrong + '~~ → ' + g.acceptedAnswers[0]) : ''));
   else if (q.type === 'table_fill') rows = q.rows.flat().filter(c => typeof c === 'object').map((g, i) => (bad(g.id) ? n(i, g.acceptedAnswers[0]) : ''));
   else if (q.type === 'sentence_completion') rows = q.items.map((it, i) => (bad(it.id) ? n(i, it.modelAnswer || it.acceptedAnswers[0]) : ''));
@@ -846,9 +847,8 @@ document.addEventListener('click', e => {
   if (box.hidden) solShown.delete(b.dataset.solShow);
   else solShown.add(b.dataset.solShow);
   b.setAttribute('aria-expanded', String(!box.hidden));
-  const k = box.hidden ? 'Lösung zeigen' : 'Lösung ausblenden';
-  const L = typeof instrFor === 'function' ? INSTR[instrFor(currentLesson()?.language || 'de')] || {} : {};
-  b.textContent = L[k] || k;
+  // Build 9 (S9-16): wie die übrige Rückmeldung in der Sprache der Oberfläche
+  b.textContent = box.hidden ? 'Lösung zeigen' : 'Lösung ausblenden';
 });
 /* Hören ohne Transkript (LP-9): Hat eine Aufgabe eine Belegstelle (evidenceAt, Sekunden), lässt sich die Stelle
    nach dem Korrigieren gezielt noch einmal hören – ab 3 Sekunden davor. Nur die Zeitmarke aus dem Paket, kein Text. */
@@ -883,6 +883,8 @@ function questionHTML(x, q, index, state) {
   // Fast richtig (Akzent, ein Buchstabe): Hinweis an der Lücke, zählt weiter als falsch (S4: erst Hinweis, dann Lösung)
   const near = state.checked ? nearMap(q, parts, value) : {};
   const nearCls = id => (near[id] ? ' is-near' : '');
+  // Build 9 (S9-15): nach dem Prüfen tragen falsche Lücken ihre Nummer; Lösungsliste und Hinweise („Lücke 4“) zeigen darauf.
+  const gapNo = (n, ok) => (state.checked && !ok ? `<sup class="gap-n" aria-hidden="true">${n}</sup>` : '');
   let field;
   if (q.type === 'single_choice') field = optOrder(q).map(o => option(o.id, o.text)).join('');
   else if (q.type === 'true_false') field = option('true', 'Richtig') + option('false', 'Falsch');
@@ -909,7 +911,7 @@ function questionHTML(x, q, index, state) {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
       const ok = sameAnswer(g.acceptedAnswers, val);
-      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `${gapNo(n, ok)}<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
     };
     let n = 0;
     let html = '';
@@ -945,13 +947,13 @@ function questionHTML(x, q, index, state) {
     field = `<p class="gap-text" lang="${x.language}">${gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
-      return ixChoiceGap(q, id, n, val, val === g.answer, state.checked);
+      return gapNo(n, val === g.answer) + ixChoiceGap(q, id, n, val, val === g.answer, state.checked);
     })}</p>`;
   else if (q.type === 'note_fill') {
     const html = gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
-      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `${gapNo(n, sameAnswer(g.acceptedAnswers, val))}<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
     });
     field = `<ul class="note-lines" lang="${x.language}">${html.split('\n').filter(l => l.trim()).map(l => `<li>${l}</li>`).join('')}</ul>`;
   } else if (q.type === 'error_correction')
@@ -1004,7 +1006,7 @@ function questionHTML(x, q, index, state) {
   const explHTML = !String(visibleText(q.explanation) || '').trim() && !q.explanationHelp ? '' : `<p${q.explanationHelp ? ` lang="${x.language}"` : ''}>${timeLinks(rich(visibleText(q.explanation)))}</p>${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}`;
   const hideExpl = state.checked && !correct && x.kind !== 'grammar' && !solutionOpen(state);
   const feedback = state.checked && q.type === 'open_answer'
-    ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${x.language}">${rich(q.modelAnswer)}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}</div>`
+    ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${x.language}">${rich(q.modelAnswer)}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${x.kind === 'grammar' && x.grammar?.topicTitle ? `<p class="oa-focus"><b>Achte auf:</b> <span lang="${x.language}">${esc(x.grammar.topicTitle)}</span></p>` : '' /* Build 9 (FD-14): ein Prüfpunkt für den Selbstvergleich */}${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}</div>`
     : state.checked
     ? `<div class="listen-feedback ${correct ? 'correct' : score.got ? 'partial' : 'wrong'}"><b>${correct ? 'Richtig erkannt' : score.got ? 'Teilweise richtig' : value ? 'Noch nicht erkannt' : 'Noch keine Antwort'}</b>${score.max > 1 ? ` <span class="fb-score">${score.got} / ${score.max}</span>` : ''}${correct ? '' : nearListHTML(q, near)}${correct || !solutionOpen(state) ? '' : solutionListHTML(q, score, x.language)}${hideExpl ? '' : explHTML}${correct || solutionOpen(state) ? '' : solutionRevealHTML(q, score, x.language, hideExpl ? explHTML : '')}${correct ? '' : evidenceHTML(x, q)}${q.type === 'short_answer' && !correct ? '<small>Andere passende Formulierungen sind möglich. Vergleiche selbst mit der Musterlösung.</small>' : ''}</div>`
     : '';
@@ -1025,7 +1027,16 @@ function ruleLangPref() {
     const v = localStorage.getItem(RULE_LANG_KEY);
     if (v === 'de' || v === 'it') return v;
   } catch {}
-  return typeof instrPref !== 'undefined' && instrPref === 'de' ? 'de' : 'it';
+  if (typeof instrPref !== 'undefined' && instrPref === 'de') return 'de';
+  // Build 9 (S9-11): Lernende in Klasse 8 und 9 (1./2. Lernjahr) sehen ohne eigene Wahl zuerst Deutsch
+  // (Hilfe für Novizen, EMPIRIE 1.6). Wer „Arbeitsanweisungen: Zielsprache“ ausdrücklich gewählt hat, bleibt bei Italienisch.
+  try {
+    if (localStorage.getItem('daje-instr-v1') === null && (typeof portalAudience === 'undefined' || portalAudience !== 'teach')) {
+      const k = Number(JSON.parse(localStorage.getItem('daje-jahrgang-v1') || 'null')?.klasse) || 0;
+      if (k === 8 || k === 9) return 'de';
+    }
+  } catch {}
+  return 'it';
 }
 function ruleBodyHTML(rule, ruleHelp, lang) {
   const de = ruleLangPref() === 'de';
@@ -1411,6 +1422,12 @@ function followHTML(x) {
   const notes = t && learnerNotes(t.followUp);
   return notes && notes.length ? `<section class="learn-note"><b>Zum Weiterdenken</b>${noteList('', notes)}<small>Mündlich oder schriftlich – ohne automatische Auswertung.</small></section>` : '';
 }
+/* Build 9 (UI9-04, S9-19): „Merken“ im Übungskopf als Lesezeichen-Symbolknopf (44 × 44), gefüllt wenn gemerkt.
+   Gleiche Daten und gleicher Klick wie favoriteButton (portal.js); der Name bleibt „Merken“, der Zustand steckt in aria-pressed. */
+function lessonSaveButton(id) {
+  const on = isFavorite('listening', id);
+  return `<button type="button" class="save-content save-icon${on ? ' saved' : ''}" data-favorite-kind="listening" data-favorite-id="${esc(id)}" aria-pressed="${on}" aria-label="Merken" title="${on ? 'Gemerkt' : 'Merken'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4.2L5.5 21V4.5a1 1 0 0 1 1-1Z"/></svg></button>`;
+}
 /* Merkkasten einer Grammatikübung: Absätze, Listen („- “), Tabellen („| a | b |“), **fett**, _kursiv_. */
 function ruleHTML(text, lang) {
   const inline = rich; // gleiche Auszeichnungen wie in den Übungen
@@ -1435,7 +1452,19 @@ function ruleHTML(text, lang) {
         const head = lines.length > 1 && SEP.test(lines[1]);
         const rows = lines.filter(l => !SEP.test(l)).map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
         const body = head ? rows.slice(1) : rows;
-        return `<div class="rule-scroll" tabindex="0"><table class="rule-table">${head ? `<thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${body.map(r => `<tr>${r.map(c => `<td lang="${lang}">${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        // Build 9 (S9-02, N1): Art der Tabelle für das Layout. rt-long = Zellen mit Fließtext (stapeln sich in
+        // schmalen Rahmen zu Karten), rt-key = kurze erste Spalte (darf ohne Umbruch stehen), rt-pair = zwei
+        // gleichwertige Spalten (Kontrast, auf breiten Flächen 50/50). Eine erste Zeile nur aus **fett** gilt als
+        // Spaltenname: Beim Stapeln steht er als kleines Etikett über jeder Zelle (data-label).
+        const plain = c => plainRich(c).trim();
+        const cols = Math.max(...rows.map(r => r.length));
+        const long = rows.some(r => r.some(c => plain(c).length > 24));
+        const key = rows.every(r => plain(r[0]).length <= 18);
+        const boldHead = !head && cols <= 4 && body.length > 2 && rows[0].every(c => /^\*\*[^*]+\*\*$/.test(c.trim()));
+        const labels = head || boldHead ? rows[0].map(plain) : null;
+        const cls = ['rule-table', 'rt-c' + Math.min(cols, 5), long ? 'rt-long' : '', key ? 'rt-key' : '', cols === 2 && !key ? 'rt-pair' : '', labels ? 'rt-labelled' : ''].filter(Boolean).join(' ');
+        const td = (c, i) => `<td lang="${lang}"${labels && labels[i] ? ` data-label="${esc(labels[i])}"` : ''}>${inline(c)}</td>`;
+        return `<div class="rule-scroll" tabindex="0"><table class="${cls}">${head ? `<thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${body.map((r, ri) => `<tr${boldHead && ri === 0 ? ' class="rt-headrow"' : ''}>${r.map(td).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
       if (lines.every(l => /^\s*- /.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('')}</ul>`;
       return `<p>${lines.map(inline).join('<br>')}</p>`;
@@ -1505,11 +1534,11 @@ function renderListening(preview = false) {
     ${preview ? '<div class="draftbar"><b>Entwurf</b><span>Lokaler Redaktionsentwurf, nicht freigegeben.</span></div>' : ''}
     <header class="lesson-head">
       <div>
-        <div class="lesson-chips"><span class="chip-solid">${esc(portalLang(x.language))}</span>${levelPill(x.level)}${gram ? `<span class="chip-plain gr-level gr-${x.grammar.difficulty}">${GRAMMAR_LEVELS[x.grammar.difficulty]}</span>${cils ? `<span class="chip-plain">${esc(x.catalog.textbook.unit || 'CILS')}</span>` : x.catalog?.textbook?.series ? `<span class="chip-plain">${esc((isCourseSeries(x.catalog.textbook.series) && ANNO_NAMES[x.catalog.textbook.volume] ? ANNO_NAMES[x.catalog.textbook.volume] : x.catalog.textbook.series + ' ' + (x.catalog.textbook.volume || '')) + ' · ' + (x.catalog.textbook.unit || ''))}</span>` : ''}` : `<span class="chip-plain">${MEDIA_LABELS[mediaKind(x)]}</span>`}</div>
+        <div class="lesson-chips">${x.language === 'it' ? '' : `<span class="chip-solid">${esc(portalLang(x.language))}</span>`}${levelPill(x.level)}${gram ? `<span class="chip-plain gr-level gr-${x.grammar.difficulty}">${GRAMMAR_LEVELS[x.grammar.difficulty]}</span>${cils ? `<span class="chip-plain">${esc(x.catalog.textbook.unit || 'CILS')}</span>` : x.catalog?.textbook?.series ? `<span class="chip-plain">${esc((isCourseSeries(x.catalog.textbook.series) && ANNO_NAMES[x.catalog.textbook.volume] ? ANNO_NAMES[x.catalog.textbook.volume] : x.catalog.textbook.series + ' ' + (x.catalog.textbook.volume || '')) + ' · ' + (x.catalog.textbook.unit || ''))}</span>` : ''}` : `<span class="chip-plain">${MEDIA_LABELS[mediaKind(x)]}</span>`}</div>
         <h1 lang="${esc(x.language)}">${esc(plainRich(x.title))}</h1>
         ${gram && /·\s*livello (facile|medio|difficile)\.?$/.test(x.description || '') ? '' : `<p>${esc(plainRich(visibleText(x.description)))}</p>`}
       </div>
-      ${favoriteButton('listening', x.id)}
+      ${lessonSaveButton(x.id)}
     </header>
     ${seriesSwitcher(x)}
     <div class="listening-layout${gram && !x.reading && !grammarRuleOf(x) && !warmupHTML(x) ? ' is-solo' : ''}">

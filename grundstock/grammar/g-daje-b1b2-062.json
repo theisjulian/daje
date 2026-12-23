@@ -112,7 +112,7 @@
       "id": "q2",
       "type": "gap_fill",
       "prompt": "Completa le forme o le trasformazioni indicate.",
-      "text": "1. vedere — passato prossimo — lui/lei → [[g1]]\n2. partire — passato prossimo — noi (maschile) → [[g2]]\n3. partire — trapassato prossimo — io (maschile) → [[g3]]\n4. scrivere — passato prossimo — io → [[g4]]\n5. lavorare — passato prossimo — noi → [[g5]]\n6. leggere — passato prossimo — tu → [[g6]]\n7. dormire — trapassato prossimo — lui/lei → [[g7]]\n8. telefonare — trapassato prossimo — noi → [[g8]]\n9. partire — trapassato prossimo — noi (maschile) → [[g9]]\n10. avere — imperfetto — tu → [[g10]]\n11. fare — passato prossimo — io → [[g11]]\n12. visitare — trapassato prossimo — noi → [[g12]]\n13. ascoltare — trapassato prossimo — lui/lei → [[g13]]",
+      "text": "1. vedere — passato prossimo — lui/lei → [[g1]]\n2. partire — passato prossimo — noi → [[g2]]\n3. partire — trapassato prossimo — io → [[g3]]\n4. scrivere — passato prossimo — io → [[g4]]\n5. lavorare — passato prossimo — noi → [[g5]]\n6. leggere — passato prossimo — tu → [[g6]]\n7. dormire — trapassato prossimo — lui/lei → [[g7]]\n8. telefonare — trapassato prossimo — noi → [[g8]]\n9. partire — trapassato prossimo — noi → [[g9]]\n10. avere — imperfetto — tu → [[g10]]\n11. fare — passato prossimo — io → [[g11]]\n12. visitare — trapassato prossimo — noi → [[g12]]\n13. ascoltare — trapassato prossimo — lui/lei → [[g13]]",
       "gaps": [
         {
           "id": "g1",
@@ -123,13 +123,15 @@
         {
           "id": "g2",
           "acceptedAnswers": [
-            "siamo partiti"
+            "siamo partiti",
+            "siamo partite"
           ]
         },
         {
           "id": "g3",
           "acceptedAnswers": [
-            "ero partito"
+            "ero partito",
+            "ero partita"
           ]
         },
         {
@@ -165,7 +167,8 @@
         {
           "id": "g9",
           "acceptedAnswers": [
-            "eravamo partiti"
+            "eravamo partiti",
+            "eravamo partite"
           ]
         },
         {

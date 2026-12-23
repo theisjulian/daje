@@ -172,21 +172,21 @@
   },
   {
    "id": "q7",
-   "prompt": "Quale frase è corretta?",
-   "promptHelp": "Welcher Satz ist richtig? (Bedeutung: „Hier amüsiert man sich sehr.“)",
+   "prompt": "«In Italia si cena tardi.» Chi cena tardi?",
+   "promptHelp": "Wer isst spät zu Abend?",
    "type": "single_choice",
    "options": [
     {
      "id": "o1",
-     "text": "Qui ci si diverte molto."
+     "text": "le persone in generale"
     },
     {
      "id": "o2",
-     "text": "Qui si si diverte molto."
+     "text": "una persona precisa"
     },
     {
      "id": "o3",
-     "text": "Qui si divertirsi molto."
+     "text": "solo io"
     }
    ],
    "correctOptionId": "o1"

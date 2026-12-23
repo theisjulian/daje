@@ -194,21 +194,21 @@
   },
   {
    "id": "q8",
-   "prompt": "Qual è la frase giusta?",
-   "promptHelp": "Welcher Satz ist richtig?",
+   "prompt": "«Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.» Chi vede Marco?",
+   "promptHelp": "Wen sieht Marco?",
    "type": "single_choice",
    "options": [
     {
      "id": "o1",
-     "text": "Devo prenderle."
+     "text": "Giulia"
     },
     {
      "id": "o2",
-     "text": "Devo le prendere."
+     "text": "il cane"
     },
     {
      "id": "o3",
-     "text": "Devo prendere le."
+     "text": "tutti e due"
     }
    ],
    "correctOptionId": "o1"

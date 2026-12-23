@@ -300,7 +300,7 @@ I miei compagni (preferire) [preferiscono] il basket.
 | tu | parl**a**! | prend**i**! | sent**i**! / fin**isci**! |
 | voi | parl**ate**! | prend**ete**! | sent**ite**! |
 
-Irregolari (tu): _fa’/fai!_ · _da’/dai!_ · _di’!_ · _va’/vai!_
+Irregolari (tu): _fa’/fai!_ · _da’/dai!_ · _di’!_ · _sta’/stai!_ · _va’/vai!_
 
 **Negativo:**
 - tu: **non** + infinito: _**Non parlare!** · **Non prendere** il libro!_
@@ -308,7 +308,7 @@ Irregolari (tu): _fa’/fai!_ · _da’/dai!_ · _di’!_ · _va’/vai!_
 
 Con gli adulti (Lei): _Scusi! Senta!_
 #regel-de
-**Bejaht:** tu: -are → -a (parla!), -ere/-ire → -i (prendi!, senti!, finisci!) · voi: wie Präsens (parlate!, prendete!, sentite!). Unregelmäßig: fa’/fai, da’/dai, di’, va’/vai.
+**Bejaht:** tu: -are → -a (parla!), -ere/-ire → -i (prendi!, senti!, finisci!) · voi: wie Präsens (parlate!, prendete!, sentite!). Unregelmäßig: fa’/fai, da’/dai, di’, sta’/stai, va’/vai.
 **Verneint:** tu: non + Infinitiv (_Non parlare!_) · voi: non + Imperativ (_Non parlate!_). Höflich (Lei): _Scusi! Senta!_
 
 %übung leicht | Imperativo tu

@@ -194,21 +194,21 @@
   },
   {
    "id": "q8",
-   "prompt": "Qual è la frase giusta?",
-   "promptHelp": "Welcher Satz ist richtig?",
+   "prompt": "«Luca non ha ancora mangiato.» Che cosa vuol dire?",
+   "promptHelp": "Was bedeutet der Satz?",
    "type": "single_choice",
    "options": [
     {
      "id": "o1",
-     "text": "Non hai ancora telefonato alla nonna?"
+     "text": "Luca deve ancora mangiare."
     },
     {
      "id": "o2",
-     "text": "Non ancora hai telefonato alla nonna?"
+     "text": "Luca ha appena mangiato."
     },
     {
      "id": "o3",
-     "text": "Hai non ancora telefonato alla nonna?"
+     "text": "Luca non mangia mai."
     }
    ],
    "correctOptionId": "o1"

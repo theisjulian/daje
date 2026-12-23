@@ -749,7 +749,7 @@ const LISTENING_REVIEW_SEEDS = [
           },
           {
             id: 'c',
-            text: "La storia dell'arte antica a Roma."
+            text: "La storia dell’arte antica a Roma."
           }
         ],
         correctOptionId: 'a',
@@ -940,11 +940,11 @@ const LISTENING_REVIEW_SEEDS = [
       {
         id: 'q1',
         type: 'single_choice',
-        prompt: "Che cosa chiede la persona all'inizio del video?",
+        prompt: "Che cosa chiede la persona all’inizio del video?",
         options: [
           {
             id: 'a',
-            text: "Dov'è la stazione."
+            text: "Dov’è la stazione."
           },
           {
             id: 'b',
@@ -957,7 +957,7 @@ const LISTENING_REVIEW_SEEDS = [
         ],
         correctOptionId: 'a',
         explanation:
-          "Die Person fragt nach dem Weg zum Bahnhof („dov'è la stazione“)."
+          "Die Person fragt nach dem Weg zum Bahnhof („dov’è la stazione“)."
       },
       {
         id: 'q2',

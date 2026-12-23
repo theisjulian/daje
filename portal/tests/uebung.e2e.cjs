@@ -1,4 +1,4 @@
-/* Browsertest Übungsseite, Grammatik und Hören (Build 8, UEBERGABE-OPUS.md 7k-b8-uebung).
+/* Browsertest Übungsseite, Grammatik und Hören (Build 8 und 9, UEBERGABE-OPUS.md 7k-b8-uebung, 7k-b9-uebung).
  *
  * Start (im Ordner portal):  CHROMIUM_PATH=/opt/pw-browsers/chromium node tests/uebung.e2e.cjs
  * Eigener Server auf dist, frische Browserprofile, kein Netz nach außen.
@@ -88,7 +88,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
           blocks.forEach((b, i) => {
             tables++;
             const want = b.filter(l => !/^\s*\|[\s:|-]*-[\s:|-]*$/.test(l)).length;
-            const vis = [...tbs[i].querySelectorAll('tr')].filter(tr => tr.offsetHeight > 0 && getComputedStyle(tr.parentElement).display !== 'none').length;
+            // Build 9: Eine fette erste Zeile (Spaltennamen) darf beim Stapeln verschwinden, wenn ihr Text als Etikett an den Zellen steht.
+            const vis = [...tbs[i].querySelectorAll('tr')].filter(tr => (tr.offsetHeight > 0 && getComputedStyle(tr.parentElement).display !== 'none') || (tr.classList.contains('rt-headrow') && tbs[i].querySelector('td[data-label]'))).length;
             if (vis !== want) bad.push(x.id);
           });
         }
@@ -332,6 +333,305 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.tabbar')).visibility), 'visible');
       await ctx.close();
     });
+
+  /* ---------- Build 9 (UEBERGABE-OPUS.md 7k-b9-uebung) ---------- */
+  // Misst alle Merkkasten-Tabellen im echten Rahmen (Übung: Seitenspalte bzw. Spalte; Thema: Karte).
+  // Zu schmal = Zelle schmaler als ihr längstes Wort oder schmaler als ~4 Zeichen, obwohl der Inhalt breiter ist.
+  const measureTables = (page, where) =>
+    page.evaluate(async where => {
+      if (where === 'uebung') openListening('g-ecco2-passati-contrasto-m1');
+      else grGo('ecco2-passati-contrasto');
+      await new Promise(r => setTimeout(r, 80));
+      const card = document.querySelector('.rule-card');
+      if (card.tagName === 'DETAILS') card.open = true;
+      const body = card.querySelector('.rule-body:not([hidden])');
+      const seen = new Set();
+      const bad = [];
+      let tables = 0;
+      const probe = (td, css) => {
+        const sp = document.createElement('span');
+        sp.style.cssText = 'position:absolute;visibility:hidden;font:inherit;' + css;
+        sp.innerHTML = td.innerHTML;
+        td.append(sp);
+        const w = sp.getBoundingClientRect().width;
+        sp.remove();
+        return w;
+      };
+      for (const x of contentList('grammar'))
+        for (const src of [x.grammar.rule, x.grammar.ruleHelp].filter(Boolean)) {
+          if (!/^\s*\|/m.test(src) || seen.has(src)) continue;
+          seen.add(src);
+          body.innerHTML = ruleHTML(src, 'it');
+          const cw = body.getBoundingClientRect().width;
+          for (const t of body.querySelectorAll('table')) {
+            tables++;
+            const sc = t.closest('.rule-scroll');
+            const scrolls = sc.scrollWidth > sc.clientWidth + 1;
+            if (!scrolls && t.getBoundingClientRect().width > cw + 2) bad.push(x.grammar.topic + ': breiter als die Karte');
+            for (const tr of t.querySelectorAll('tr')) {
+              if (!tr.offsetHeight) continue;
+              if (tr.offsetHeight > 400) bad.push(x.grammar.topic + ': Zeile ' + tr.offsetHeight + ' px hoch');
+              for (const td of tr.children) {
+                if (!td.textContent.trim()) continue;
+                const cs = getComputedStyle(td);
+                const w = td.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+                const minc = probe(td, 'display:inline-block;width:min-content');
+                const nat = probe(td, 'white-space:nowrap');
+                if (w < minc - 1 || w < Math.min(nat, 36) - 1) bad.push(`${x.grammar.topic}: Zelle ${Math.round(w)} px („${td.textContent.trim().slice(0, 20)}“)`);
+              }
+            }
+          }
+        }
+      return { tables, bad: [...new Set(bad)].slice(0, 6) };
+    }, where);
+  for (const [name, vp, touch, size] of [
+    ['375 groß', { width: 375, height: 667 }, true, 'gross'],
+    ['393', { width: 393, height: 852 }, true],
+    ['834', { width: 834, height: 1194 }, true],
+    ['1194 (Seitenspalte)', { width: 1194, height: 834 }, true],
+    ['1440 (Seitenspalte)', { width: 1440, height: 900 }, false]
+  ])
+    await step(`Merkkasten-Tabellen ${name}: keine 0-px-Spalten, kein Buchstabe je Zeile, keine Zeile über 400 px (S9-02, N1)`, async () => {
+      const { ctx, page } = await fresh({ viewport: vp, touch, storage: { 'daje-jahrgang-v1': '{"klasse":9}' } });
+      if (size) await page.evaluate(s => (document.documentElement.dataset.textsize = s), size);
+      for (const where of ['uebung', 'thema']) {
+        const r = await measureTables(page, where);
+        assert.ok(r.tables > 120, 'zu wenige Tabellen: ' + r.tables);
+        assert.deepEqual(r.bad, [], where + ': ' + r.bad.join(' | '));
+      }
+      await ctx.close();
+    });
+
+  await step('Merkkasten: Kontrasttabelle auf iPhone als Karten mit Etikett, auf der Themenseite 50/50 (S9-02, N1)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => grGo('ecco2-passati-contrasto'));
+    const m = await page.evaluate(() => {
+      const t = document.querySelector('.rule-card .rule-body:not([hidden]) table');
+      const td = t.querySelector('tr:not(.rt-headrow) td');
+      return { cls: t.className, display: getComputedStyle(td).display, label: getComputedStyle(td, '::before').content };
+    });
+    assert.match(m.cls, /rt-long/);
+    assert.equal(m.display, 'block');
+    assert.equal(m.label, '"imperfetto"');
+    await ctx.close();
+    const { ctx: c2, page: p2 } = await fresh({ viewport: { width: 1440, height: 900 } });
+    await p2.evaluate(() => grGo('ecco2-passati-contrasto'));
+    const w = await p2.$$eval('.rule-card .rule-body:not([hidden]) table tr:nth-child(2) td', l => l.map(td => Math.round(td.getBoundingClientRect().width)));
+    assert.ok(Math.abs(w[0] - w[1]) <= 2, 'Spalten nicht gleich breit: ' + w);
+    await c2.close();
+  });
+
+  await step('Themenseite (Lehrkraft) 1280–1800 px: Übungstitel nie zerdrückt, Text nie unter den Knöpfen (N2)', async () => {
+    for (const width of [1280, 1350, 1500, 1800]) {
+      const { ctx, page } = await fresh({ viewport: { width, height: 900 } });
+      const r = await page.evaluate(async () => {
+        setPortalAudience('teach');
+        grGo('ecco2-passati-contrasto');
+        await new Promise(r => setTimeout(r, 80));
+        let minT = 1e9, overlap = 0;
+        for (const e of document.querySelectorAll('.gr-ex')) {
+          const t = e.querySelector('.gr-ex-text').getBoundingClientRect();
+          const a = e.querySelector('.gr-ex-actions').getBoundingClientRect();
+          minT = Math.min(minT, t.width);
+          for (const el of e.querySelectorAll('.gr-ex-text b, .gr-ex-text small')) {
+            const s = el.getBoundingClientRect();
+            if (a.width && s.right > a.left + 1 && s.left < a.right - 1 && s.bottom > a.top + 1 && s.top < a.bottom - 1) overlap++;
+          }
+        }
+        return { minT: Math.round(minT), overlap };
+      });
+      assert.ok(r.minT >= 200, `${width}: Titelblock ${r.minT} px`);
+      assert.equal(r.overlap, 0, `${width}: Text unter den Knöpfen`);
+      await ctx.close();
+    }
+  });
+
+  for (const [name, vp] of [
+    ['iPhone quer 852×393', { width: 852, height: 393 }],
+    ['iPhone Pro Max quer 932×430', { width: 932, height: 430 }],
+    ['Stage Manager 700×600', { width: 700, height: 600 }]
+  ])
+    await step(`${name}: erste Aufgabe im ersten Bild, Korrigieren-Kapsel ≤ 56 px und im Bild (UI9-02, UI9-03)`, async () => {
+      const { ctx, page } = await fresh({ viewport: vp, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":8}' } });
+      await page.evaluate(id => openListening(id), G);
+      await page.waitForTimeout(150);
+      const m = await page.evaluate(() => {
+        const r = s => document.querySelector(s).getBoundingClientRect();
+        const c = r('#listening-form .checkbar');
+        return { head: r('#listening-form fieldset.q .q-head').bottom, opt: r('#listening-form fieldset.q .q-options').top, cTop: c.top, cH: c.height, cBottom: c.bottom, cLeft: c.left, vh: innerHeight, vw: innerWidth };
+      });
+      assert.ok(m.head < m.cTop, 'Aufgabenkopf unter der Leiste');
+      assert.ok(m.opt < m.vh - 40, 'erste Antwort nicht im Bild: ' + m.opt);
+      assert.ok(m.cH <= 56, 'Leiste zu hoch: ' + m.cH);
+      assert.ok(m.cBottom <= m.vh, 'Leiste ragt aus dem Bild');
+      assert.ok(m.cLeft > m.vw / 2, 'Leiste nicht rechts');
+      await ctx.close();
+    });
+
+  await step('Pro Max quer: Seitenleiste rückt um den sicheren Rand ein (UI9-02)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 932, height: 430 }, touch: true });
+    const found = await page.evaluate(() => {
+      const hits = [];
+      const walk = rules => {
+        for (const r of rules) {
+          if (r.cssRules) walk(r.cssRules);
+          if (r.selectorText === '.sidebar' && /safe-area-inset-left/.test(r.style.paddingLeft)) hits.push('sidebar');
+          if (r.selectorText === '.app-shell' && /safe-area-inset-left/.test(r.style.gridTemplateColumns)) hits.push('shell');
+        }
+      };
+      for (const s of document.styleSheets) walk(s.cssRules);
+      return hits;
+    });
+    assert.ok(found.includes('sidebar') && found.includes('shell'), 'Regel fehlt: ' + found);
+    await ctx.close();
+  });
+
+  await step('Übungskopf: „Merken“ als Lesezeichen-Knopf 44 × 44 mit aria-pressed; Lektions-Etikett ganz sichtbar; kein „Italienisch“ (UI9-04, S9-19)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 375, height: 667 }, touch: true });
+    await page.evaluate(() => (document.documentElement.dataset.textsize = 'gross'));
+    await page.evaluate(id => openListening(id), 'g-ecco2-passati-contrasto-m1');
+    const b = page.locator('.lesson-head .save-icon');
+    const box = await b.boundingBox();
+    assert.ok(box.width >= 44 && box.height >= 44, 'Knopf zu klein');
+    assert.equal(await b.getAttribute('aria-pressed'), 'false');
+    assert.equal(await b.getAttribute('aria-label'), 'Merken');
+    await b.click();
+    assert.equal(await page.getAttribute('.lesson-head .save-icon', 'aria-pressed'), 'true');
+    assert.equal(await page.evaluate(() => portalProfile().favorites.includes('listening:g-ecco2-passati-contrasto-m1')), true);
+    const chips = await page.evaluate(() => {
+      const head = document.querySelector('.lesson-head').getBoundingClientRect();
+      return [...document.querySelectorAll('.lesson-chips > *')].map(c => ({ t: c.textContent, cut: c.getBoundingClientRect().right > head.right || c.scrollWidth > c.clientWidth + 1 }));
+    });
+    assert.ok(!chips.some(c => c.t === 'Italienisch'), 'Etikett „Italienisch“');
+    assert.deepEqual(chips.filter(c => c.cut), [], 'abgeschnitten');
+    assert.ok(chips.some(c => /Secondo anno · 1 · Ricordi/.test(c.t)));
+    await ctx.close();
+  });
+
+  await step('Merkkasten-Sprache: Klasse 8/9 ohne eigene Wahl Deutsch; „Zielsprache“ ausdrücklich gewählt oder Lehrkraft → Italienisch (S9-11)', async () => {
+    const shown = pg => pg.$eval('.rule-card [data-rule-body]:not([hidden])', e => e.dataset.ruleBody);
+    for (const [st, want, teach] of [
+      [{ 'daje-jahrgang-v1': '{"klasse":8}' }, 'de'],
+      [{ 'daje-jahrgang-v1': '{"klasse":9}' }, 'de'],
+      [{ 'daje-jahrgang-v1': '{"klasse":11}' }, 'it'],
+      [{ 'daje-jahrgang-v1': '{"klasse":8}', 'daje-instr-v1': 'target' }, 'it'],
+      [{ 'daje-jahrgang-v1': '{"klasse":8}' }, 'it', true]
+    ]) {
+      const { ctx, page } = await fresh({ storage: st });
+      if (teach) await page.evaluate(() => setPortalAudience('teach'));
+      await page.evaluate(id => openListening(id), G);
+      assert.equal(await shown(page), want, JSON.stringify(st) + (teach ? ' Lehrkraft' : ''));
+      if (want === 'de' && !teach) {
+        await page.click('.rule-card [data-rule-lang="it"]');
+        await page.evaluate(id => openListening(id), 'g-ecco1-artikel-sg-l2');
+        assert.equal(await shown(page), 'it', 'Wahl nicht gemerkt');
+      }
+      await ctx.close();
+    }
+  });
+
+  await step('Lösungsliste: falsche Lücken nummeriert wie die Liste, Folgewort grau und nicht fett; Rückmeldung in der Sprache der Oberfläche (S9-15, S9-16)', async () => {
+    const { ctx, page } = await fresh();
+    await page.evaluate(() => setInstrPref('target'));
+    await page.evaluate(id => {
+      openListening(id);
+      setFocusMode(false);
+      const s = lessonProgress();
+      s.answers = {};
+      s.checked = false;
+      s.tries = 0;
+      renderListening();
+    }, G);
+    const wrong = [...RIGHT];
+    wrong[3] = 'la';
+    wrong[6] = 'lo';
+    await pick(page, wrong);
+    await page.click('#listening-form .checkbar [type=submit]');
+    const fb = page.locator('.listen-feedback').first();
+    assert.match(await fb.locator('b').first().textContent(), /^Teilweise richtig$/, 'Rückmeldung nicht in der Sprache der Oberfläche');
+    assert.equal(await fb.locator('[data-sol-show]').textContent(), 'Lösung zeigen');
+    await fb.locator('[data-sol-show]').click();
+    assert.equal(await fb.locator('[data-sol-show]').textContent(), 'Lösung ausblenden');
+    const nums = await page.$$eval('#listening-form fieldset.q sup.gap-n', l => l.map(e => e.textContent));
+    const vals = await fb.locator('.sol-list li').evaluateAll(l => l.map(e => e.getAttribute('value')));
+    assert.deepEqual(nums, ['4', '7']);
+    assert.deepEqual(vals, nums);
+    const next = await fb.locator('.sol-list .sol-next').first().evaluate(e => ({ w: getComputedStyle(e).fontWeight, t: e.textContent }));
+    assert.ok(Number(next.w) < 600, 'Folgewort fett');
+    assert.ok(next.t.length > 0);
+    // Anweisung bleibt in der Zielsprache
+    assert.match(await page.textContent('#listening-form fieldset.q .q-prompt'), /Scegli/);
+    await ctx.close();
+  });
+
+  await step('Inhalte: typografische Apostrophe, beide Genera bei essere, Person offen → beide Formen, sta’, Bedeutungs-Items, „Achte auf“ (UI9-18, FD-2, FD-4, FD-6, FD-11, FD-14)', async () => {
+    const { ctx, page } = await fresh();
+    const r = await page.evaluate(() => {
+      const skip = new Set(['id', 'url', 'src', 'videoId', 'youtubeId', 'citation', 'format', 'kind', 'type']);
+      const straight = [];
+      const walk = (o, k, id) => {
+        if (Array.isArray(o)) return o.forEach(v => walk(v, k, id));
+        if (o && typeof o === 'object') return Object.entries(o).forEach(([kk, v]) => walk(v, kk, id));
+        if (typeof o === 'string' && !skip.has(k) && !/^https?:/.test(o) && /[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/.test(o)) straight.push(id + ' ' + k + ': ' + o.slice(0, 40));
+      };
+      for (const x of [...contentList('grammar'), ...contentList('listening')]) walk(x, '', x.id);
+      const gap = (id, g, qi = 0) => findTask(id).questions[qi].gaps.find(v => v.id === g).acceptedAnswers;
+      const masc = contentList('grammar').filter(x => x.questions.some(q => /usa la forma maschile|soggetto maschile|passato prossimo \(maschile\)|— (noi|io) \(maschile\)/.test(q.prompt + ' ' + (q.text || '')))).map(x => x.id);
+      const meaningTopics = ['ecco2-passati-contrasto', 'ecco1-posizione-pronomi', 'ecco1-gia-ancora', 'ecco1-negazione-doppia', 'ecco2-cui', 'ecco2-chi-relativo', 'it11-si'];
+      const meaning = meaningTopics.filter(t => !contentList('grammar').some(x => x.grammar.topic === t && x.questions.some(q => q.type === 'single_choice' && /^«.+»/.test(q.prompt))));
+      return {
+        straight: straight.slice(0, 5),
+        g172: gap('g-daje-202-172', 'g2'),
+        g101: gap('g-daje-202-101', 'g2'),
+        g161: gap('g-daje-202-161', 'g17', 1),
+        masc,
+        sta: /sta’\/stai/.test(findTask('g-ecco1-imperativo-l1').grammar.rule),
+        meaning
+      };
+    });
+    assert.deepEqual(r.straight, [], 'gerade Apostrophe');
+    assert.ok(r.g172.includes('abbiamo attraversato') && r.g172.includes('ho attraversato'));
+    assert.ok(r.g101.includes('sono stata') && r.g101.includes('sono stato'));
+    assert.deepEqual(r.g161, ['è morto', 'è morta']);
+    assert.deepEqual(r.masc, [], 'nur männliche Form verlangt');
+    assert.equal(r.sta, true, 'sta’ fehlt im Merkkasten');
+    assert.deepEqual(r.meaning, [], 'ohne Bedeutungs-Item');
+    // Offene Aufgabe einer Grammatikübung: Prüfpunkt nach dem Abgeben
+    const id = await page.evaluate(() => contentList('grammar').find(x => x.questions.length === 1 && x.questions[0].type === 'open_answer').id);
+    await page.evaluate(id => {
+      openListening(id);
+      const s = lessonProgress();
+      s.answers = { [currentLesson().questions[0].id]: 'Una frase.' };
+      s.checked = false;
+      checkListening();
+    }, id);
+    assert.match(await page.textContent('.listen-feedback.open .oa-focus'), /^Achte auf: \S/);
+    await ctx.close();
+  });
+
+  await step('Zuordnen in Gruppen: Satz nie zusammengedrückt, Knöpfe nie über dem Satz – 375/834/1194/1440 (Build 9, beim Prüfen gefunden)', async () => {
+    for (const vp of [{ width: 375, height: 667 }, { width: 834, height: 1194 }, { width: 1194, height: 834 }, { width: 1440, height: 900 }]) {
+      const { ctx, page } = await fresh({ viewport: vp, touch: vp.width < 1300 });
+      const bad = await page.evaluate(async () => {
+        const ids = contentList('grammar').filter(x => x.questions.some(q => q.type === 'categorize')).slice(0, 6).map(x => x.id);
+        const out = [];
+        for (const id of ids) {
+          openListening(id);
+          setFocusMode(false);
+          await new Promise(r => setTimeout(r, 30));
+          for (const row of document.querySelectorAll('.cat-row')) {
+            if (!row.offsetHeight) continue; // Aufgabe im Fokus-Modus gerade nicht sichtbar
+            const t = row.querySelector('.cat-text').getBoundingClientRect();
+            const o = row.querySelector('.cat-opts').getBoundingClientRect();
+            if (t.width < 150 || (o.top < t.bottom - 1 && o.left < t.right - 1)) out.push(`${id}: Satz ${Math.round(t.width)} px`);
+          }
+        }
+        return [...new Set(out)].slice(0, 4);
+      });
+      assert.deepEqual(bad, [], vp.width + ' px');
+      await ctx.close();
+    }
+  });
 
   await step('Keine Seiten- oder Konsolenfehler', async () => {
     assert.deepEqual(problems, []);

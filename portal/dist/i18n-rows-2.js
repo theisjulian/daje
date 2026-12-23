@@ -809,6 +809,7 @@ UI_ROWS_EXTRA.push(
 ["Versuch ein anderes Wort, auf Deutsch oder Italienisch. Zum Beispiel:", "Prova un’altra parola, in tedesco o in italiano. Per esempio:", "Try another word, in German or Italian. For example:", "Essaie un autre mot, en allemand ou en italien. Par exemple :", "Prova un’altra parola. Per esempio:"],
 ["Offline – gespeicherte Inhalte", "Offline – contenuti salvati", "Offline – saved content", "Hors ligne – contenus enregistrés", "Offline – contenuti salvati"],
 ["Video braucht Internet", "Il video ha bisogno di internet", "Video needs internet", "La vidéo a besoin d’internet", "Il video ha bisogno di internet"],
+["Achte auf:", "Fai attenzione a:", "Pay attention to:", "Fais attention à :", "Attenzione a:"],
 ["Neues Wort", "Parola nuova", "New word", "Nouveau mot", "Parola nuova"],
 ["Ansehen, Bedeutung raten, umdrehen", "Guarda, indovina il significato, gira la carta", "Look, guess the meaning, flip", "Regarde, devine le sens, retourne", "Guarda, indovina, gira"],
 ["Bedeutung zeigen", "Mostra il significato", "Show meaning", "Montrer le sens", "Mostra il significato"],

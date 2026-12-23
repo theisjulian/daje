@@ -335,10 +335,10 @@ Questa è la ditta {che*|chi} cerca stagisti.
 * Aiuto chi ha bisogno.
 - Aiuto che ha bisogno.
 - Aiuto chi hanno bisogno.
-?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
-* Chi non studia non impara.
-- Chi non studiano non imparano.
-- Che non studia non impara.
+?mc | «Chi arriva tardi aspetta fuori.» Che cosa vuol dire? || Was bedeutet der Satz?
+* Ogni persona che arriva tardi aspetta fuori.
+- Una persona precisa arriva tardi.
+- Nessuno arriva tardi.
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
 Chi arriva per primo {sceglie*|scelgono|scegli} il posto.
 Chi fa sport {sta*|stanno|stai} meglio.

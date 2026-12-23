@@ -108,13 +108,15 @@
         {
           "id": "g10",
           "acceptedAnswers": [
-            "ci muoviamo"
+            "ci muoviamo",
+            "mi muovo"
           ]
         },
         {
           "id": "g11",
           "acceptedAnswers": [
-            "ci fermiamo"
+            "ci fermiamo",
+            "mi fermo"
           ]
         },
         {

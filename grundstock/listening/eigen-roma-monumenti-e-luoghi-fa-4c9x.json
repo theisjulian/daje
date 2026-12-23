@@ -67,7 +67,7 @@
         },
         {
           "id": "d",
-          "text": "Castel Sant'Angelo"
+          "text": "Castel Sant’Angelo"
         }
       ],
       "correctOptionId": "a",
@@ -77,9 +77,9 @@
       "id": "q2",
       "type": "true_false",
       "prompt": "Primo ascolto: Via del Corso arriva fino al Colosseo.",
-      "explanation": "Via del Corso va da Porta del Popolo all'Altare della Patria, chiamato anche Vittoriano.",
+      "explanation": "Via del Corso va da Porta del Popolo all’Altare della Patria, chiamato anche Vittoriano.",
       "answer": false,
-      "evidence": "dalla porta del Popolo arriva all'altare della Patria"
+      "evidence": "dalla porta del Popolo arriva all’altare della Patria"
     },
     {
       "id": "q3",
@@ -112,12 +112,12 @@
       "id": "q4",
       "type": "single_choice",
       "prompt": "Primo ascolto: In ricordo di chi è stato costruito il Vittoriano?",
-      "explanation": "Il Vittoriano è un grande monumento costruito per ricordare Vittorio Emanuele II, il primo re d'Italia.",
-      "evidence": "per ricordare Vittorio Emanuele II, il primo re d'Italia",
+      "explanation": "Il Vittoriano è un grande monumento costruito per ricordare Vittorio Emanuele II, il primo re d’Italia.",
+      "evidence": "per ricordare Vittorio Emanuele II, il primo re d’Italia",
       "options": [
         {
           "id": "a",
-          "text": "Vittorio Emanuele II, il primo re d'Italia"
+          "text": "Vittorio Emanuele II, il primo re d’Italia"
         },
         {
           "id": "b",
@@ -175,16 +175,16 @@
     {
       "id": "q6",
       "type": "short_answer",
-      "prompt": "Secondo ascolto: Come si chiama l'arco che si trova dietro al Colosseo?",
-      "explanation": "Il narratore indica la presenza dell'Arco di trionfo di Costantino subito dietro il Colosseo.",
+      "prompt": "Secondo ascolto: Come si chiama l’arco che si trova dietro al Colosseo?",
+      "explanation": "Il narratore indica la presenza dell’Arco di trionfo di Costantino subito dietro il Colosseo.",
       "evidenceAt": 121,
       "evidence": "Ecco il grande Arco di trionfo di Costantino",
       "acceptedAnswers": [
         "Arco di trionfo di Costantino",
         "Costantino",
         "Arco di Costantino",
-        "l'Arco di Costantino",
-        "l'Arco di trionfo di Costantino",
+        "l’Arco di Costantino",
+        "l’Arco di trionfo di Costantino",
         "il grande Arco di trionfo di Costantino",
         "grande Arco di trionfo di Costantino"
       ],
@@ -246,17 +246,17 @@
     {
       "id": "q9",
       "type": "true_false",
-      "prompt": "Secondo ascolto: Da Castel Sant'Angelo è possibile ammirare la città dall'alto.",
-      "explanation": "Il video spiega che da Castel Sant'Angelo si può guardare tutta la città dall'alto.",
+      "prompt": "Secondo ascolto: Da Castel Sant’Angelo è possibile ammirare la città dall’alto.",
+      "explanation": "Il video spiega che da Castel Sant’Angelo si può guardare tutta la città dall’alto.",
       "evidenceAt": 210,
-      "evidence": "guardare tutta la città dall'alto",
+      "evidence": "guardare tutta la città dall’alto",
       "answer": true
     },
     {
       "id": "q10",
       "type": "short_answer",
-      "prompt": "Secondo ascolto: Quale basilica si vede in particolare dall'alto di Castel Sant'Angelo?",
-      "explanation": "Da Castel Sant'Angelo si vede tutta la città, «in particolare la stupenda Basilica di San Pietro della Città del Vaticano».",
+      "prompt": "Secondo ascolto: Quale basilica si vede in particolare dall’alto di Castel Sant’Angelo?",
+      "explanation": "Da Castel Sant’Angelo si vede tutta la città, «in particolare la stupenda Basilica di San Pietro della Città del Vaticano».",
       "evidence": "la stupenda Basilica di San Pietro",
       "acceptedAnswers": [
         "la Basilica di San Pietro",
@@ -309,7 +309,7 @@
     {
       "id": "q12",
       "type": "open_answer",
-      "prompt": "Dopo l'ascolto: Quale tra i luoghi menzionati nel video ti piacerebbe visitare di più e perché? Scrivi 2-3 frasi.",
+      "prompt": "Dopo l’ascolto: Quale tra i luoghi menzionati nel video ti piacerebbe visitare di più e perché? Scrivi 2-3 frasi.",
       "explanation": "Gli studenti esprimono una preferenza personale motivandola in lingua italiana, senza valutazione automatica.",
       "modelAnswer": "Mi piacerebbe visitare il Colosseo perché è il simbolo di Roma ed è un monumento antico molto affascinante. Vorrei anche vedere la fontana di Trevi per lanciare una moneta.",
       "lines": 4,
@@ -324,7 +324,7 @@
         "die Hauptstadt"
       ],
       "acceptedAnswers": [],
-      "example": "Roma è la capitale d'Italia.",
+      "example": "Roma è la capitale d’Italia.",
       "definition": "La città principale di uno stato."
     },
     {
@@ -346,7 +346,7 @@
       ],
       "acceptedAnswers": [],
       "example": "Il Colosseo è un famoso monumento.",
-      "definition": "Un'opera o edificio storico importante."
+      "definition": "Un’opera o edificio storico importante."
     },
     {
       "id": "w4",
@@ -385,8 +385,8 @@
         "das Museum"
       ],
       "acceptedAnswers": [],
-      "example": "A Castel Sant'Angelo si visita il museo.",
-      "definition": "Luogo dove si conservano ed espongono oggetti d'arte o storici."
+      "example": "A Castel Sant’Angelo si visita il museo.",
+      "definition": "Luogo dove si conservano ed espongono oggetti d’arte o storici."
     },
     {
       "id": "w8",

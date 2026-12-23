@@ -77,7 +77,8 @@
     {
      "id": "g5",
      "acceptedAnswers": [
-      "restavamo"
+      "restavamo",
+      "restavo"
      ]
     },
     {
@@ -101,13 +102,15 @@
     {
      "id": "g9",
      "acceptedAnswers": [
-      "Abbiamo guardato"
+      "Abbiamo guardato",
+      "Ho guardato"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "abbiamo riconosciuto"
+      "abbiamo riconosciuto",
+      "ho riconosciuto"
      ]
     },
     {
@@ -126,7 +129,8 @@
     {
      "id": "g13",
      "acceptedAnswers": [
-      "ho cominciato"
+      "ho cominciato",
+      "abbiamo cominciato"
      ]
     }
    ]

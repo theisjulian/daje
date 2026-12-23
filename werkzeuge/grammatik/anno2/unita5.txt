@@ -151,10 +151,10 @@ E tu, cara Giulia, sei la nipote [su cui] posso sempre contare!
 - Il telefono cui ho comprato è nuovo.
 - Il telefono di cui ho comprato è nuovo.
 * Il telefono che ho comprato è nuovo.
-?mc | Quale frase è corretta? || Welcher Satz ist richtig?
-- Non capisco il modo in che parla.
-* Non capisco il modo in cui parla.
-- Non capisco il modo cui parla.
+?mc | «Ecco l’amica con cui studio ogni pomeriggio.» Che cosa vuol dire? || Was bedeutet der Satz?
+* Studio insieme a questa amica.
+- Questa amica studia da sola.
+- Studio per questa amica.
 ?mc | Quale frase è corretta? || Welcher Satz ist richtig?
 * Sono i cugini da cui vado ogni estate.
 - Sono i cugini a cui vado ogni estate.

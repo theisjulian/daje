@@ -194,21 +194,21 @@
   },
   {
    "id": "q8",
-   "prompt": "Qual è la frase giusta?",
-   "promptHelp": "Welcher Satz ist richtig?",
+   "prompt": "«Non ho visto nessuno in cortile.» Che cosa vuol dire?",
+   "promptHelp": "Was bedeutet der Satz?",
    "type": "single_choice",
    "options": [
     {
      "id": "o1",
-     "text": "Non conosco nessuno qui."
+     "text": "Il cortile era vuoto."
     },
     {
      "id": "o2",
-     "text": "Conosco nessuno qui."
+     "text": "Ho visto una persona in cortile."
     },
     {
      "id": "o3",
-     "text": "Nessuno conosco qui."
+     "text": "Ho visto tutti in cortile."
     }
    ],
    "correctOptionId": "o1"

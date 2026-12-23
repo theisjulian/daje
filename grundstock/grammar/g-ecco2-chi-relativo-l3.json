@@ -131,21 +131,21 @@
   },
   {
    "id": "q5",
-   "prompt": "Qual è la frase giusta?",
-   "promptHelp": "Welcher Satz ist richtig?",
+   "prompt": "«Chi arriva tardi aspetta fuori.» Che cosa vuol dire?",
+   "promptHelp": "Was bedeutet der Satz?",
    "type": "single_choice",
    "options": [
     {
      "id": "o1",
-     "text": "Chi non studia non impara."
+     "text": "Ogni persona che arriva tardi aspetta fuori."
     },
     {
      "id": "o2",
-     "text": "Chi non studiano non imparano."
+     "text": "Una persona precisa arriva tardi."
     },
     {
      "id": "o3",
-     "text": "Che non studia non impara."
+     "text": "Nessuno arriva tardi."
     }
    ],
    "correctOptionId": "o1"
