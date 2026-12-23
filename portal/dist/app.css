@@ -13113,3 +13113,111 @@ html.is-beamer .listening-layout .rule-fold .rule-table td:nth-child(n + 3) { fo
 }
 :root[data-theme='dark'] .cp-track .progress-sure { background: color-mix(in srgb, var(--blue) 70%, #fff); }
 .stat-box b small { font-size: 0.5em; font-weight: 600; color: var(--label-2); letter-spacing: 0; }
+
+/* ===== Build 8 · Übungsseite, Grammatik und Hören (7k-b8-uebung) =====
+ * Eigener Block. Inhalt:
+ *  1. Merkkasten-Tabellen: Kopf nur bei Trennzeile; in der Seitenspalte nichts mehr ausblenden.
+ *  2. Fortschritt bei nur einer Aufgabe: echte Füllung (Anteil gefüllter Lücken) statt eines vollen Segments.
+ *  3. Übungsseite auf Handy/iPad hochkant (body.in-uebung, uebung-ui.js): ohne Tab-Leiste, Lernende ohne App-Kopf,
+ *     Kopf verdichtet, Quelle/Wörter unter die Aufgaben, Korrigieren-Leiste über dem Home-Balken.
+ *  4. Rückmeldung: Hinweise „fast richtig“, „Lösung zeigen“, „Stelle noch einmal hören“.
+ *  5. Startseite: „heute n Übungen“ am Ring, Wiederholen-Karte; Hören: Hinweis zum Niveau.
+ */
+
+/* 1. Merkkasten-Tabellen */
+@media (min-width: 900px) {
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) thead { display: block; }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) thead tr { color: var(--label-2); }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) th { display: block; padding: 0; border: 0; grid-column: 2; }
+  .listening-layout .rule-fold .rule-table:not(:has(tr > :nth-child(5))) th:first-child { grid-column: 1; grid-row: 1 / span 3; }
+}
+
+/* 2. Fortschritt bei einer Aufgabe */
+.lesson-page .qsteps.is-single,
+:root[data-skin] .lesson-page .qsteps.is-single {
+  display: block;
+  position: relative;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--track, color-mix(in srgb, var(--label) 10%, transparent));
+  overflow: hidden;
+}
+.lesson-page .qsteps.is-single .qprog-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ex-grad, var(--accent, var(--blue)));
+  transition: width 0.25s ease;
+}
+:root[data-skin='heft'] .lesson-page .qsteps.is-single .qprog-fill { background: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .lesson-page .qsteps.is-single .qprog-fill { transition: none; } }
+
+/* 3. Übungsseite: erste Aufgabe im ersten Bild */
+@media (max-width: 860px) {
+  body.in-uebung .tabbar,
+  body.in-uebung:root[data-skin] .tabbar,
+  :root[data-skin] body.in-uebung .tabbar {
+    transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom)));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  body.in-uebung .checkbar,
+  body.in-uebung.tb-min .checkbar { bottom: calc(10px + env(safe-area-inset-bottom)) !important; }
+  body.in-uebung .workspace { padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important; }
+  body.in-uebung .lesson-page { padding-bottom: 24px; }
+  body.in-uebung .kl-livebar { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  body.in-uebung-lern .topbar { display: none; }
+  body.in-uebung-lern .lesson-page > .back-link { margin-top: 6px; }
+}
+@media (max-width: 899px) {
+  /* Quelle und „Wörter zu dieser Übung“ unter die Aufgaben; Merkkasten, Text und Medium bleiben davor */
+  .lesson-page .listening-layout { display: flex; flex-direction: column; }
+  .lesson-page .listening-layout > .l-side { display: contents; }
+  .lesson-page .listening-layout > .l-side > * { order: 1; }
+  .lesson-page .listening-layout > .l-tasks { order: 2; }
+  .lesson-page .listening-layout > .l-side > .l-tools { order: 3; display: grid; gap: 10px; }
+}
+@media (max-width: 640px) {
+  body.in-uebung .lesson-head { margin: 0 0 8px; }
+  body.in-uebung .lesson-head h1 { font-size: 25px; margin: 6px 0 2px; }
+  body.in-uebung .lesson-chips { flex-wrap: nowrap; overflow: hidden; mask-image: linear-gradient(to right, #000 88%, transparent); -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); }
+  body.in-uebung .lesson-chips > * { flex: none; font-size: 11.5px; padding: 3px 9px; }
+  /* einzeilige Chips dürfen den Kopf nicht verbreitern (320 px: „Merken“ blieb sonst außen) */
+  body.in-uebung .lesson-head > * { min-width: 0; }
+  body.in-uebung .lesson-head > .save-content { flex: none; }
+  /* Merkkasten zu: eine Zeile mit Etikett und Thema */
+  body.in-uebung .rule-fold:not([open]) > summary { display: flex; align-items: baseline; gap: 10px; min-height: 44px; align-content: center; }
+  body.in-uebung .rule-fold:not([open]) > summary .eyebrow { flex: none; margin: 0; }
+  body.in-uebung .rule-fold:not([open]) > summary b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+  body.in-uebung .rule-fold:not([open]) { padding-block: 10px; }
+  body.in-uebung .media-box .player-note, body.in-uebung .media-box > p { font-size: 13px; }
+  body.in-uebung .tasks-head { margin-top: 4px; }
+  /* Abstände dichter: Rückweg, Kopf, Medium und Aufgaben rücken zusammen */
+  body.in-uebung .lesson-page { row-gap: 12px; }
+  body.in-uebung .lesson-page > .back-link { margin-top: 0; }
+  body.in-uebung .l-tasks { row-gap: 10px; }
+  body.in-uebung .lesson-page .qsteps { margin: 0 0 6px; }
+  body.in-uebung .lesson-page .view-switch { margin: 0; }
+  body.in-uebung .lesson-page .view-switch button { min-height: 38px; font-size: 14px; }
+  body.in-uebung .media-box .player-note { font-size: 12.5px; line-height: 1.35; }
+  body.in-uebung .rule-fold:not([open]) > summary::after { top: 50%; }
+}
+
+/* 4. Rückmeldung nach dem Korrigieren */
+.listen-feedback .near-hint { margin: 6px 0 2px; padding: 0; list-style: none; color: color-mix(in srgb, var(--orange, #b45309) 62%, var(--label)); font-weight: 600; font-size: 0.95em; }
+.listen-feedback .near-hint li + li { margin-top: 2px; }
+.listen-feedback .near-hint span { font-variant-numeric: tabular-nums; }
+.lesson-page input.gap.is-near,
+.lesson-page input.is-near { border-color: var(--orange, #b45309) !important; background-color: color-mix(in srgb, var(--orange, #b45309) 14%, var(--glass-solid, #fff)) !important; box-shadow: inset 0 -2px 0 var(--orange, #b45309) !important; }
+.listen-feedback .sol-reveal { margin-top: 8px; }
+.listen-feedback .sol-reveal .sol-box { margin-top: 6px; }
+.listen-feedback .sol-btn,
+.listen-feedback .evid-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.listen-feedback .evid-btn { margin-top: 4px; }
+.listen-feedback .evid-btn small { text-decoration: none; display: inline-block; color: var(--label-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* 5. Startseite und Hören */
+.today-side .today-ex { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--label-2); text-align: center; }
+.next-card.is-review .eyebrow { color: var(--green, #2e8b57); }
+.listen-level-note { margin: 4px 0 0; }

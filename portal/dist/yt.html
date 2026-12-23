@@ -15,10 +15,10 @@
   }
   var f = document.createElement('iframe');
   f.title = 'YouTube-Video';
-  f.allow = 'fullscreen; encrypted-media; picture-in-picture';
+  f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
   f.allowFullscreen = true;
   f.referrerPolicy = 'strict-origin-when-cross-origin';
-  f.src = 'https://www.youtube-nocookie.com/embed/' + v + '?rel=0&playsinline=1' + num('start') + num('end') + '&origin=' + encodeURIComponent(location.origin);
+  f.src = 'https://www.youtube-nocookie.com/embed/' + v + '?rel=0&playsinline=1' + num('start') + num('end') + (q.get('autoplay') === '1' ? '&autoplay=1' : '') + '&origin=' + encodeURIComponent(location.origin);
   document.body.appendChild(f);
 })();
 </script></body></html>

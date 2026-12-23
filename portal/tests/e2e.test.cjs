@@ -377,7 +377,7 @@ async function step(name, fn) {
     await dp.fill('#q-q6 input[data-part="g1"]', 'quattro');
     await dp.fill('#q-q6 input[data-part="g2"]', 'castello');
     await dp.fill('#q-q7 input', 'alle sei');
-    assert.match(await dp.textContent('#listen-answer-count'), /7 \/ 7/);
+    assert.match(await dp.textContent('#listen-answer-count'), /^9 \/ 9 beantwortet$/);
     await dp.getByRole('button', { name: 'Antworten korrigieren' }).click();
     // Teilpunkte: jede Lücke und jedes Paar zählt einzeln
     assert.match(await dp.textContent('.result-score'), /^\s*9\s*von 9\s*$/);
@@ -413,7 +413,7 @@ async function step(name, fn) {
     for (const [k, v] of [['z1', 'in Piazza Castello'], ['z2', 'al parco'], ['z3', 'alle sei']]) await dp.fill(`#q-n12 input[data-part="${k}"]`, v);
     assert.equal(await dp.locator('#q-n11 .word-bank .wb-chip').count(), 6);
     assert.deepEqual(await dp.locator('.q-section').allTextContents(), ['Primo ascolto', 'Secondo ascolto', 'Terzo ascolto', 'Lessico e lingua', 'Dopo l’ascolto']);
-    assert.match(await dp.textContent('#listen-answer-count'), /12 \/ 12/);
+    assert.match(await dp.textContent('#listen-answer-count'), /^31 \/ 31 beantwortet$/);
     await dp.getByRole('button', { name: 'Antworten korrigieren' }).click();
     assert.match(await dp.textContent('.result-score'), /^\s*30\s*von 30\s*$/);
     assert.match(await dp.textContent('#q-n10 .listen-feedback'), /Possibile soluzione|Mögliche Lösung/);
@@ -462,6 +462,10 @@ async function step(name, fn) {
     await shot(pp, 'phone-katalog');
     await pp.goto(base + '?hoeren=it-torino-demo', { waitUntil: 'networkidle' });
     await shot(pp, 'phone-uebung');
+    // Übungsseite ohne Tab-Leiste (Build 8): zurück über den Rückweg oben, dort ist „Mehr“ wieder da
+    assert.equal(await pp.locator('.tabbar [data-sheet="more"]').isVisible(), false, 'Tab-Leiste in der Übung');
+    await pp.click('.lesson-page > .back-link');
+    await pp.waitForTimeout(300);
     await pp.click('.tabbar [data-sheet="more"]');
     assert.ok(await pp.locator('#more-sheet').isVisible());
     await pp.click('#more-sheet [data-close]');

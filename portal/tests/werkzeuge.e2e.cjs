@@ -539,7 +539,7 @@ async function step(name, fn) {
     const q = f.page;
     // Grammatikübung ohne Antworten korrigieren
     await q.evaluate(() => { openListening('g-ecco1-artikel-sg-l1'); document.querySelector('#listening-form .checkbar [type=submit]').click(); });
-    assert.match(await q.textContent('.result-banner h2'), /^(Bleib dran|Gut gemacht|Sehr gut|Alles richtig)!$/);
+    assert.match(await q.textContent('.result-banner h2'), /^(Das braucht noch Übung\.|Gut gemacht!|Sehr gut!|Alles richtig!)$/);
     assert.match(await q.textContent('.result-banner [data-portal="retry-wrong"]'), /^Fehler wiederholen$/);
     // Wortschatz-Runde: alles „Nochmal“
     // (schon geübte Wörter; jedes falsche kommt einmal wieder, Build 8)

@@ -597,6 +597,32 @@
     g.acceptedAnswers.some(a =>
       normAnswer(a) === normAnswer(g.wrong) ? exactAnswer(a) === exactAnswer(val) : normAnswer(val) !== normAnswer(g.wrong) && sameText(a, val)
     );
+  /* Fast richtig (nur für den Hinweis, zählt weiter als falsch): Akzent fehlt bzw. falsch, oder genau ein Buchstabe
+     anders (fehlt, zu viel, vertauscht). Kurze Wörter (unter 4 Zeichen) nur beim Akzent, sonst rät man zu viel.
+     Ergebnis: 'accent' | 'typo' | ''. Die Lösung selbst wird dabei nicht verraten. */
+  const plainAnswer = x => normAnswer(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+  function oneEditOff(a, b) {
+    if (a === b || Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 4) return false;
+    let i = 0, j = 0, edits = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++edits > 1) return false;
+      if (a.length > b.length) i++;
+      else if (a.length < b.length) j++;
+      else if (a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; }
+      else { i++; j++; }
+    }
+    return edits + (a.length - i) + (b.length - j) <= 1;
+  }
+  function nearMiss(accepted, val) {
+    const V = normAnswer(val);
+    if (!V) return '';
+    const list = [].concat(accepted || []).filter(a => normAnswer(a));
+    if (list.some(a => sameText(a, val))) return '';
+    if (list.some(a => plainAnswer(a) === plainAnswer(val))) return 'accent';
+    if (list.some(a => oneEditOff(normAnswer(a), V) || oneEditOff(plainAnswer(a), plainAnswer(val)))) return 'typo';
+    return '';
+  }
   function assessAnswer(q, raw) {
     const norm = normAnswer;
     if (q.type === 'single_choice') return raw === q.correctOptionId;
@@ -721,7 +747,7 @@
     const t = x.media && x.media.type;
     return !(t === 'youtube' || t === 'film' || t === 'link');
   }
-  const api = { validatePackage, transcriptVisible, assessAnswer, scoreAnswer, containsKey, phraseHas: containsKey, sameFix: fixedError, normAnswer, sameText, LANGUAGES, QUESTION_TYPES };
+  const api = { validatePackage, transcriptVisible, assessAnswer, scoreAnswer, nearMiss, containsKey, phraseHas: containsKey, sameFix: fixedError, normAnswer, sameText, LANGUAGES, QUESTION_TYPES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TheisContent = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

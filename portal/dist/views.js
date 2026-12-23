@@ -190,6 +190,27 @@ function nextGrammar(limit = 3) {
   }
   return out;
 }
+/* Wiederholung (LP-8, verteiltes Üben): ein Grammatikthema, das vor 7–28 Tagen zuletzt geübt wurde, bevorzugt mit
+   dem schwächsten Ergebnis. Geöffnet wird eine noch nicht gelöste Übung des Themas, sonst die schwächste. */
+function reviewGrammar() {
+  if (typeof grTopics !== 'function' || lernSprache() !== 'it') return null;
+  const L = portalProfile().listening || {};
+  const now = Date.now();
+  let best = null;
+  for (const t of grTopics()) {
+    const done = t.items.filter(x => L[x.id]?.lastResult?.total);
+    if (!done.length) continue;
+    const last = Math.max(...done.map(x => Date.parse(L[x.id].lastResult.at) || 0));
+    const age = (now - last) / 864e5;
+    if (age < 7 || age > 28) continue;
+    const pc = done.reduce((n, x) => n + L[x.id].lastResult.correct / L[x.id].lastResult.total, 0) / done.length;
+    if (!best || pc < best.pc) best = { t, pc, done };
+  }
+  if (!best) return null;
+  const open = best.t.items.find(x => !L[x.id]?.lastResult);
+  const weakest = [...best.done].sort((a, b) => L[a.id].lastResult.correct / L[a.id].lastResult.total - L[b.id].lastResult.correct / L[b.id].lastResult.total)[0];
+  return open || weakest;
+}
 /* Suchfeld der Startseite: öffnet die Suche (suche.js) mit Tastatur. */
 const searchField = label => `<button type="button" class="su-field" data-su-open>${icon('suche')}<span>${label}</span></button>`;
 /* Kachel für einen Lernbereich */
@@ -390,9 +411,14 @@ function learnerHome(list, p) {
   const percent = Math.min(100, Math.round((100 * doneToday) / goal));
   const streak = learningStreak();
   const fresh = !p.history.length && !Object.keys(records).length;
-  const gram = nextGrammar(3).filter(x => x !== recent).slice(0, 2);
+  // Zwei Vorschläge: das nächste neue Thema und – wenn fällig – eine Wiederholung eines früheren Themas
+  const review = reviewGrammar();
+  const gram = (review && review !== recent ? [review] : [])
+    .concat(nextGrammar(3).filter(x => x !== recent && (!review || x.grammar.topic !== review.grammar.topic)))
+    .slice(0, 2);
+  const exToday = typeof uebDay === 'function' ? uebDay(nowDate()) : 0;
   const more = nextLessons(inLang, 4).filter(x => x !== recent).slice(0, 3);
-  const gramCard = x => `<button class="next-card" data-lesson="${esc(x.id)}"><span class="eyebrow">Grammatik · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small lang="${x.language}">${esc(x.title)}</small></button>`;
+  const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small lang="${x.language}">${esc(x.title)}</small></button>`;
   const line = fresh
     ? 'Grammatik, Wortschatz, Verben und Hörverstehen. In deinem Tempo.'
     : due
@@ -412,6 +438,7 @@ function learnerHome(list, p) {
           ? ''
           : `<div class="today-side">
         <button class="today-ring" data-nav="fortschritt" style="--p:${percent}" aria-label="Tagesziel: ${doneToday} von ${goal} Wörtern"><b>${doneToday}</b> <small>von ${goal} Wörtern</small></button>
+        ${exToday ? `<span class="today-ex">heute ${plural(exToday, 'Übung', 'Übungen')}</span>` : ''}
         ${streak.n ? `<span class="streak" title="Lernserie"><b>${streak.n}</b> ${streak.n === 1 ? 'Tag' : 'Tage'} in Folge</span>` : ''}
       </div>`
       }
@@ -555,6 +582,16 @@ function refreshCatalog() {
   });
 }
 
+/* Ab Klasse 11 (Ziel B1/B2): ehrlich sagen, wenn es auf B2 und höher noch keine italienischen Hörübungen gibt. */
+function listenLevelNote(all) {
+  if (isTeacher() || lernSprache() !== 'it') return '';
+  let k = 0;
+  try {
+    k = Number(JSON.parse(localStorage.getItem(JG_KEY))?.klasse) || 0;
+  } catch {}
+  const high = all.some(x => x.language === 'it' && ['B2', 'C1', 'C2'].includes(x.level));
+  return k >= 11 && !high ? '<p class="small muted listen-level-note">Hörübungen auf B2 gibt es noch nicht. Bis dahin passen die B1-Übungen.</p>' : '';
+}
 function listeningCatalog() {
   const all = contentList('listening');
   const teacher = isTeacher();
@@ -579,6 +616,7 @@ function listeningCatalog() {
       ])}
       ${working ? `<label class="switch"><input id="hide-working" type="checkbox" ${portalFilters.hideWorking ? 'checked' : ''}><span>Arbeitsfassungen ausblenden (${working})</span></label>` : ''}
     </section>
+    ${listenLevelNote(all)}
     <div class="catalog-count" id="catalog-count" aria-live="polite"></div>
     <div class="cards-grid" id="catalog-grid"></div>
   </div>`;
@@ -746,6 +784,64 @@ function printBody(q) {
   }
 }
 
+/* ---------- Rückmeldung nach dem Korrigieren (Lernende): erst Hinweis, dann Lösung (LP-5, S4) ----------
+   Beim ersten Prüfen: richtig/falsch je Lücke, Hinweise (Akzent, ein Buchstabe) und die Erklärung; die Lösung liegt
+   hinter „Lösung zeigen“. Ab dem zweiten Prüfen (z. B. nach „Fehler wiederholen“) steht sie gleich da.
+   Lehrkräfte und Beamer sehen die Lösung wie bisher sofort. */
+const solutionOpen = state => isTeacher() || document.documentElement.classList.contains('is-beamer') || (state.tries || 1) >= 2;
+const checkHint = state => (solutionOpen({ ...state, tries: (state.tries || 0) + 1 }) ? 'Lösungen erscheinen nach der Korrektur.' : 'Nach der Korrektur siehst du, was schon stimmt.');
+const solShown = new Set(); // aufgedeckte Lösungen (Aufgaben-ID) bis zum nächsten Prüfen, nicht gespeichert
+function nearMap(q, parts, value) {
+  const out = {};
+  if (typeof TheisContent.nearMiss !== 'function') return out;
+  const add = (id, accepted, val) => {
+    const k = TheisContent.nearMiss(accepted, val);
+    if (k) out[id] = k;
+  };
+  if (q.type === 'gap_fill' || q.type === 'note_fill') q.gaps.forEach(g => ownPart(parts, g.id) && add(g.id, g.acceptedAnswers, parts[g.id]));
+  else if (q.type === 'table_fill') q.rows.flat().filter(c => typeof c === 'object').forEach(g => ownPart(parts, g.id) && add(g.id, g.acceptedAnswers, parts[g.id]));
+  else if (q.type === 'error_correction') q.errors.forEach(g => ownPart(parts, g.id) && !TheisContent.sameFix(g, parts[g.id]) && add(g.id, g.acceptedAnswers, parts[g.id]));
+  else if (q.type === 'short_answer') add('_', q.acceptedAnswers, value);
+  return out;
+}
+const NEAR_TEXT = { accent: 'Prüfe den Akzent.', typo: 'Ein Buchstabe stimmt noch nicht.' };
+function nearListHTML(q, near) {
+  const ids = Object.keys(near);
+  if (!ids.length) return '';
+  if (ids[0] === '_') return `<p class="near-hint">${NEAR_TEXT[near._]}</p>`;
+  const order = q.type === 'table_fill' ? q.rows.flat().filter(c => typeof c === 'object').map(c => c.id) : (q.gaps || q.errors || []).map(g => g.id);
+  const label = q.type === 'error_correction' ? 'Korrektur' : 'Lücke';
+  return `<ul class="near-hint">${ids
+    .sort((a, b) => order.indexOf(a) - order.indexOf(b))
+    .map(id => `<li><span>${label} ${order.indexOf(id) + 1}</span>: ${NEAR_TEXT[near[id]]}</li>`)
+    .join('')}</ul>`;
+}
+function solutionRevealHTML(q, score, lang, extra = '') {
+  const open = solShown.has(q.id);
+  return `<div class="sol-reveal"><button type="button" class="q-help-btn sol-btn" data-sol-show="${esc(q.id)}" aria-expanded="${open}">${open ? 'Lösung ausblenden' : 'Lösung zeigen'}</button><div class="sol-box"${open ? '' : ' hidden'}>${solutionListHTML(q, score, lang)}${extra}</div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sol-show]');
+  if (!b) return;
+  const box = b.nextElementSibling;
+  box.hidden = !box.hidden;
+  if (box.hidden) solShown.delete(b.dataset.solShow);
+  else solShown.add(b.dataset.solShow);
+  b.setAttribute('aria-expanded', String(!box.hidden));
+  const k = box.hidden ? 'Lösung zeigen' : 'Lösung ausblenden';
+  const L = typeof instrFor === 'function' ? INSTR[instrFor(currentLesson()?.language || 'de')] || {} : {};
+  b.textContent = L[k] || k;
+});
+/* Hören ohne Transkript (LP-9): Hat eine Aufgabe eine Belegstelle (evidenceAt, Sekunden), lässt sich die Stelle
+   nach dem Korrigieren gezielt noch einmal hören – ab 3 Sekunden davor. Nur die Zeitmarke aus dem Paket, kein Text. */
+function evidenceHTML(x, q) {
+  const at = Number(q.evidenceAt);
+  if (x.kind === 'grammar' || q.evidenceAt === undefined || !Number.isFinite(at) || at < 0) return '';
+  if (!['youtube', 'audio'].includes(x.media?.type)) return '';
+  const from = Math.max(0, Math.floor(at) - 3);
+  const mmss = Math.floor(from / 60) + ':' + String(from % 60).padStart(2, '0');
+  return `<button type="button" class="q-help-btn evid-btn" data-evidence-at="${from}"><span>▶ Stelle noch einmal hören</span> <small>(${mmss})</small></button>`;
+}
 function questionHTML(x, q, index, state) {
   const value = state.answers[q.id] ?? '';
   const correct = state.checked && TheisContent.assessAnswer(q, value);
@@ -758,13 +854,17 @@ function questionHTML(x, q, index, state) {
         : q.type === 'true_false_ng'
           ? id === q.answer
           : id === (q.answer ? 'true' : 'false');
-    if (right) return 'is-correct';
+    // Erstes Prüfen (Lernende): nur die eigene Wahl markieren; die richtige Antwort erst mit der Lösung
+    if (right) return value === id || solutionOpen(state) ? 'is-correct' : '';
     return value === id ? 'is-wrong' : '';
   };
   const option = (id, text) =>
     `<label class="opt ${optionState(id)}"><input type="radio" name="${q.id}" value="${id}" data-listen-answer="${q.id}" ${value === id ? 'checked' : ''}><span class="opt-mark" aria-hidden="true"></span><span class="opt-text">${rich(text)}</span></label>`;
   const parts = answerParts(value);
   const mark = ok => (state.checked ? (ok ? ' is-correct' : ' is-wrong') : '');
+  // Fast richtig (Akzent, ein Buchstabe): Hinweis an der Lücke, zählt weiter als falsch (S4: erst Hinweis, dann Lösung)
+  const near = state.checked ? nearMap(q, parts, value) : {};
+  const nearCls = id => (near[id] ? ' is-near' : '');
   let field;
   if (q.type === 'single_choice') field = optOrder(q).map(o => option(o.id, o.text)).join('');
   else if (q.type === 'true_false') field = option('true', 'Richtig') + option('false', 'Falsch');
@@ -776,7 +876,7 @@ function questionHTML(x, q, index, state) {
         .map(o => {
           const st = state.checked
             ? q.correctOptionIds.includes(o.id)
-              ? ' is-correct'
+              ? chosen.includes(o.id) || solutionOpen(state) ? ' is-correct' : ''
               : chosen.includes(o.id)
                 ? ' is-wrong'
                 : ''
@@ -791,7 +891,7 @@ function questionHTML(x, q, index, state) {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
       const ok = sameAnswer(g.acceptedAnswers, val);
-      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(ok)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" lang="${x.language}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
     };
     let n = 0;
     let html = '';
@@ -818,7 +918,7 @@ function questionHTML(x, q, index, state) {
       '<p class="q-hint">Wähle alle Wörter, die du hörst.</p><div class="word-chips">' +
       q.options
         .map(o => {
-          const st = state.checked ? (q.correctOptionIds.includes(o.id) ? ' is-correct' : chosen.includes(o.id) ? ' is-wrong' : '') : '';
+          const st = state.checked ? (q.correctOptionIds.includes(o.id) ? (chosen.includes(o.id) || solutionOpen(state) ? ' is-correct' : '') : chosen.includes(o.id) ? ' is-wrong' : '') : '';
           return `<label class="chip-opt${st}"><input type="checkbox" name="${q.id}" value="${o.id}" data-listen-multi="${q.id}" ${chosen.includes(o.id) ? 'checked' : ''}><span lang="${x.language}">${rich(o.text)}</span></label>`;
         })
         .join('') +
@@ -833,7 +933,7 @@ function questionHTML(x, q, index, state) {
     const html = gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
-      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
     });
     field = `<ul class="note-lines" lang="${x.language}">${html.split('\n').filter(l => l.trim()).map(l => `<li>${l}</li>`).join('')}</ul>`;
   } else if (q.type === 'error_correction')
@@ -842,7 +942,7 @@ function questionHTML(x, q, index, state) {
       `<p class="gap-text ec-text" lang="${x.language}">${gapHTML(q.text, (id, n) => {
         const e = q.errors.find(v => v.id === id);
         const val = ownPart(parts, id) ? parts[id] : '';
-        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(e.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(e.acceptedAnswers)}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
+        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(e.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(e.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
       })}</p>`;
   else if (q.type === 'table_fill')
     field = `<div class="tbl-wrap"><table class="fill-table" lang="${x.language}"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
@@ -852,7 +952,7 @@ function questionHTML(x, q, index, state) {
             .map((c, k) => {
               if (typeof c === 'string') return `<td>${esc(c)}</td>`;
               const val = ownPart(parts, c.id) ? parts[c.id] : '';
-              return `<td><input class="gap cell${mark(sameAnswer(c.acceptedAnswers, val))}" data-listen-part="${q.id}" data-part="${c.id}" value="${esc(val)}" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="${esc(q.columns[k])}"></td>`;
+              return `<td><input class="gap cell${mark(sameAnswer(c.acceptedAnswers, val))}${nearCls(c.id)}" data-listen-part="${q.id}" data-part="${c.id}" value="${esc(val)}" maxlength="80" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="${esc(q.columns[k])}"></td>`;
             })
             .join('')}</tr>`
       )
@@ -871,21 +971,24 @@ function questionHTML(x, q, index, state) {
       .map((it, n) => {
         const val = ownPart(parts, it.id) ? parts[it.id] : '';
         const ok = it.acceptedAnswers.some(a => TheisContent.containsKey(val, a, it.start));
-        return `<label class="sc-row${mark(ok)}"><span class="sc-start" lang="${x.language}">${esc(it.start)}</span><input class="sc-input" data-listen-part="${q.id}" data-part="${it.id}" value="${esc(val)}" maxlength="200" lang="${x.language}" autocomplete="off" aria-label="Satz ${n + 1} ergänzen"></label>`;
+        return `<label class="sc-row${mark(ok)}"><span class="sc-start" lang="${x.language}">${esc(it.start)}</span><input class="sc-input" data-listen-part="${q.id}" data-part="${it.id}" value="${esc(val)}" maxlength="200" lang="${x.language}" autocomplete="off" autocorrect="off" aria-label="Satz ${n + 1} ergänzen"></label>`;
       })
       .join('');
   else if (q.type === 'open_answer')
     field = `<label class="field answer-field"><span>Deine Antwort</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${x.language}" autocorrect="off" spellcheck="false">${esc(value)}</textarea></label>`;
   else
-    field = `<label class="field answer-field"><span>Deine Antwort</span><input data-listen-answer="${q.id}" value="${esc(value)}" maxlength="1000" lang="${x.language}" autocomplete="off" placeholder="Kurz antworten"></label>`;
+    field = `<label class="field answer-field"><span>Deine Antwort</span><input class="${near._ ? 'is-near' : ''}" data-listen-answer="${q.id}" value="${esc(value)}" maxlength="1000" lang="${x.language}" autocomplete="off" autocorrect="off" placeholder="Kurz antworten"></label>`;
   const key =
     isTeacher() && teacherKeyVisible
       ? `<div class="q-key"><b>Lösung:</b> ${esc(solutionText(q))}${q.type === 'short_answer' ? `<br><span class="muted">Weitere Varianten: ${esc(q.acceptedAnswers.join(' / '))}</span>` : ''}</div>`
       : '';
+  // Hören: Die Erklärung nennt meist die Belegstelle, also die Lösung – beim ersten Prüfen mit hinter „Lösung zeigen“.
+  const explHTML = !String(visibleText(q.explanation) || '').trim() && !q.explanationHelp ? '' : `<p${q.explanationHelp ? ` lang="${x.language}"` : ''}>${timeLinks(rich(visibleText(q.explanation)))}</p>${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}`;
+  const hideExpl = state.checked && !correct && x.kind !== 'grammar' && !solutionOpen(state);
   const feedback = state.checked && q.type === 'open_answer'
     ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${x.language}">${rich(q.modelAnswer)}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}</div>`
     : state.checked
-    ? `<div class="listen-feedback ${correct ? 'correct' : score.got ? 'partial' : 'wrong'}"><b>${correct ? 'Richtig erkannt' : score.got ? 'Teilweise richtig' : value ? 'Noch nicht erkannt' : 'Noch keine Antwort'}</b>${score.max > 1 ? ` <span class="fb-score">${score.got} / ${score.max}</span>` : ''}${correct ? '' : solutionListHTML(q, score, x.language)}<p${q.explanationHelp ? ` lang="${x.language}"` : ''}>${timeLinks(rich(visibleText(q.explanation)))}</p>${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}${q.type === 'short_answer' && !correct ? '<small>Andere passende Formulierungen sind möglich. Vergleiche selbst mit der Musterlösung.</small>' : ''}</div>`
+    ? `<div class="listen-feedback ${correct ? 'correct' : score.got ? 'partial' : 'wrong'}"><b>${correct ? 'Richtig erkannt' : score.got ? 'Teilweise richtig' : value ? 'Noch nicht erkannt' : 'Noch keine Antwort'}</b>${score.max > 1 ? ` <span class="fb-score">${score.got} / ${score.max}</span>` : ''}${correct ? '' : nearListHTML(q, near)}${correct || !solutionOpen(state) ? '' : solutionListHTML(q, score, x.language)}${hideExpl ? '' : explHTML}${correct || solutionOpen(state) ? '' : solutionRevealHTML(q, score, x.language, hideExpl ? explHTML : '')}${correct ? '' : evidenceHTML(x, q)}${q.type === 'short_answer' && !correct ? '<small>Andere passende Formulierungen sind möglich. Vergleiche selbst mit der Musterlösung.</small>' : ''}</div>`
     : '';
   const phase = q.prompt.match(QUESTION_PHASE);
   const prompt = phase ? q.prompt.slice(phase[0].length) : q.prompt;
@@ -897,9 +1000,19 @@ function questionHTML(x, q, index, state) {
 function helpToggleHTML(text) {
   return `<div class="q-help-row"><button type="button" class="q-help-btn" data-help-toggle aria-expanded="false">Auf Deutsch</button><p class="q-help" lang="de" hidden>${esc(text)}</p></div>`;
 }
+/* Sprache des Merkkastens: zuletzt gewählte (gemerkt), sonst nach „Arbeitsanweisungen“ in den Einstellungen. */
+const RULE_LANG_KEY = 'daje-merkkasten-sprache-v1';
+function ruleLangPref() {
+  try {
+    const v = localStorage.getItem(RULE_LANG_KEY);
+    if (v === 'de' || v === 'it') return v;
+  } catch {}
+  return typeof instrPref !== 'undefined' && instrPref === 'de' ? 'de' : 'it';
+}
 function ruleBodyHTML(rule, ruleHelp, lang) {
+  const de = ruleLangPref() === 'de';
   return ruleHelp
-    ? `<div class="rule-langs" role="group" aria-label="Sprache des Merkkastens"><button type="button" class="chip" data-rule-lang="it" aria-pressed="true">Italiano</button><button type="button" class="chip" data-rule-lang="de" aria-pressed="false">Deutsch</button></div><div class="rule-body" data-rule-body="it" lang="${lang}">${ruleHTML(rule, lang)}</div><div class="rule-body" data-rule-body="de" lang="de" hidden>${ruleHTML(ruleHelp, lang)}</div>`
+    ? `<div class="rule-langs" role="group" aria-label="Sprache des Merkkastens"><button type="button" class="chip" data-rule-lang="it" aria-pressed="${!de}">Italiano</button><button type="button" class="chip" data-rule-lang="de" aria-pressed="${de}">Deutsch</button></div><div class="rule-body" data-rule-body="it" lang="${lang}"${de ? ' hidden' : ''}>${ruleHTML(rule, lang)}</div><div class="rule-body" data-rule-body="de" lang="de"${de ? '' : ' hidden'}>${ruleHTML(ruleHelp, lang)}</div>`
     : `<div class="rule-body">${ruleHTML(rule, lang)}</div>`;
 }
 document.addEventListener('click', e => {
@@ -913,6 +1026,9 @@ document.addEventListener('click', e => {
     return;
   }
   const box = b.closest('.rule-card');
+  try {
+    localStorage.setItem(RULE_LANG_KEY, b.dataset.ruleLang);
+  } catch {}
   box.querySelectorAll('[data-rule-lang]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   box.querySelectorAll('[data-rule-body]').forEach(x => (x.hidden = x.dataset.ruleBody !== b.dataset.ruleLang));
 });
@@ -1077,7 +1193,8 @@ function nextInTopic(x) {
    Medaille mit dem Anteil als Ring, ein kurzes Lob passend zum Ergebnis, Fehler, ein klarer nächster Schritt. */
 function ergebnisLob(good, total) {
   const r = total ? good / total : 1;
-  return r >= 1 ? 'Alles richtig!' : r >= 0.8 ? 'Sehr gut!' : r >= 0.5 ? 'Gut gemacht!' : 'Bleib dran!';
+  // Unter der Hälfte: sachlich statt Floskel (EMPIRIE Empfehlung 10)
+  return r >= 1 ? 'Alles richtig!' : r >= 0.8 ? 'Sehr gut!' : r >= 0.5 ? 'Gut gemacht!' : 'Das braucht noch Übung.';
 }
 function ergebnisMedaille(good, total) {
   const p = total ? Math.round((100 * good) / total) : 100;
@@ -1091,8 +1208,17 @@ function resultBanner(x, state) {
     return `<section class="result-banner" role="status"><div class="result-score"><b>✓</b><span>abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p></div></section>`;
   const gram = x.kind === 'grammar';
   const perfect = r.correct === r.total;
-  const text = perfect ? (gram ? 'Alles richtig.' : 'Alles erkannt.') : r.correct < r.total / 2 ? (gram ? 'Schau dir den Merkkasten noch einmal an.' : 'Hör noch einmal hin.') : `Unter ${gram ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.`;
-  return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>${!perfect || nx ? `<p class="retry-row">${!perfect ? '<button type="button" class="button secondary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${nx ? `<button type="button" class="button ${!perfect ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
+  const open = solutionOpen(state);
+  // Erstes Prüfen (Lernende): erst selbst verbessern, die Lösung liegt unter der Aufgabe (LP-5)
+  const text = perfect
+    ? gram ? 'Alles richtig.' : 'Alles erkannt.'
+    : !open
+      ? (r.correct < r.total / 2 ? (gram ? 'Schau dir den Merkkasten noch einmal an. ' : 'Hör noch einmal hin. ') : '') + 'Mit „Fehler wiederholen“ verbesserst du die roten Stellen. Die Lösung kannst du unter jeder Aufgabe aufdecken.'
+      : r.correct < r.total / 2
+        ? gram ? 'Schau dir den Merkkasten noch einmal an.' : 'Hör noch einmal hin.'
+        : `Unter ${gram ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.`;
+  // Eine Hauptaktion: bei Fehlern „Fehler wiederholen“, sonst „Nächste Übung“ (UI8-04)
+  return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>${!perfect || nx ? `<p class="retry-row">${!perfect ? '<button type="button" class="button primary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${nx ? `<button type="button" class="button ${!perfect ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
 }
 
 /* „Fehler wiederholen“: falsche Antworten (bei Lückentexten usw. nur die falschen Lücken) leeren,
@@ -1171,7 +1297,35 @@ function applyRetryKeep(x, state) {
   if (hint) hint.textContent = 'Deine richtigen Antworten bleiben stehen. Korrigiere die übrigen.';
 }
 
+/* Fortschritt einer Übung in Teilantworten (Lücken, Paare, Sätze), nicht in Aufgaben:
+   „5 / 10 beantwortet“ statt „1 / 1“, sobald die erste von zehn Lücken gefüllt ist. */
+function answerUnits(x, state) {
+  let done = 0,
+    total = 0;
+  x.questions.forEach(q => {
+    const raw = state.answers[q.id] ?? '';
+    const keys = q.type === 'open_answer' ? [] : Object.keys(TheisContent.scoreAnswer(q, '').units || {});
+    if (keys.length) {
+      const parts = answerParts(raw);
+      total += keys.length;
+      done += keys.filter(k => ownPart(parts, k) && String(parts[k] ?? '').trim()).length;
+    } else {
+      total++;
+      if (String(raw).trim()) done++;
+    }
+  });
+  return { done, total };
+}
+const answerCountText = (x, state) => {
+  const u = answerUnits(x, state);
+  return u.done + ' / ' + u.total + ' beantwortet';
+};
 function stepsHTML(x, state) {
+  // Eine Aufgabe: kein einzelnes „Schritt“-Segment (sah aus wie 100 %), sondern der echte Anteil gefüllter Lücken.
+  if (x.questions.length < 2) {
+    const u = answerUnits(x, state);
+    return `<span class="qprog-fill" style="width:${u.total ? Math.round((100 * u.done) / u.total) : 0}%"></span>`;
+  }
   return x.questions
     .map(
       (q, i) =>
@@ -1257,8 +1411,13 @@ function ruleHTML(text, lang) {
     .filter(Boolean)
     .map(({ lines }) => {
       if (lines.every(l => /^\s*\|/.test(l))) {
-        const rows = lines.filter(l => !/^\s*\|[\s:|-]*-[\s:|-]*$/.test(l)).map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
-        return `<div class="rule-scroll" tabindex="0"><table class="rule-table"><thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td lang="${lang}">${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        // Kopfzeile nur, wenn die Quelle eine Trennzeile „|---|“ hat (Markdown); sonst sind alle Zeilen Daten.
+        // Vorher wurde immer die erste Zeile zum Kopf und in der Seitenspalte ausgeblendet (Daten fehlten).
+        const SEP = /^\s*\|[\s:|-]*-[\s:|-]*$/;
+        const head = lines.length > 1 && SEP.test(lines[1]);
+        const rows = lines.filter(l => !SEP.test(l)).map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+        const body = head ? rows.slice(1) : rows;
+        return `<div class="rule-scroll" tabindex="0"><table class="rule-table">${head ? `<thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${body.map(r => `<tr>${r.map(c => `<td lang="${lang}">${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
       if (lines.every(l => /^\s*- /.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('')}</ul>`;
       return `<p>${lines.map(inline).join('<br>')}</p>`;
@@ -1311,7 +1470,6 @@ function renderListening(preview = false) {
   preview = preview || !findTask(x.id);
   const state = lessonProgress();
   const teacher = isTeacher();
-  const count = x.questions.filter(q => String(state.answers[q.id] ?? '').trim()).length;
   const gram = x.kind === 'grammar';
   const cils = !!x.catalog?.tags?.includes('cils');
   $('breadcrumb').textContent = (cils ? 'Prüfungstraining · ' : gram ? 'Grammatik · ' : 'Hörverstehen · ') + x.title;
@@ -1349,9 +1507,9 @@ function renderListening(preview = false) {
             : ''
         }
         ${teacher && !preview ? teacherNotesHTML(x) : ''}
-        <div class="tasks-head"><h2>${teacher || gram ? 'Aufgaben' : 'Was hast du verstanden?'}</h2><span id="listen-answer-count">${count} / ${x.questions.length} beantwortet</span></div>
+        <div class="tasks-head"><h2>${teacher || gram ? 'Aufgaben' : 'Was hast du verstanden?'}</h2><span id="listen-answer-count">${answerCountText(x, state)}</span></div>
         ${!teacher && x.questions.length > 1 ? `<div class="view-switch" role="group" aria-label="Darstellung der Aufgaben"><button type="button" data-focus="on" aria-pressed="${focus}">Eine nach der anderen</button><button type="button" data-focus="off" aria-pressed="${!focus}">Alle auf einmal</button></div>` : ''}
-        <div class="qsteps" id="qsteps" role="navigation" aria-label="Zu einer Aufgabe springen">${stepsHTML(x, state)}</div>
+        <div class="qsteps${x.questions.length < 2 ? ' is-single' : ''}" id="qsteps" ${x.questions.length < 2 ? 'aria-hidden="true"' : 'role="navigation" aria-label="Zu einer Aufgabe springen"'}>${stepsHTML(x, state)}</div>
         ${resultBanner(x, state)}
         <form id="listening-form" class="${focus ? 'focus' : ''}${focus && focusIndex === x.questions.length - 1 ? ' at-end' : ''}" novalidate>
           ${(() => {
@@ -1367,7 +1525,7 @@ function renderListening(preview = false) {
               .join('');
           })()}
           ${focus ? focusNavHTML(x) : ''}
-          <div class="checkbar"><span id="check-hint">${state.checked ? 'Du kannst Antworten ändern und erneut prüfen.' : 'Lösungen erscheinen nach der Korrektur.'}</span><button class="button primary large" type="submit">${state.checked ? 'Erneut prüfen' : 'Antworten korrigieren'}</button></div>
+          <div class="checkbar"><span id="check-hint">${state.checked ? 'Du kannst Antworten ändern und erneut prüfen.' : checkHint(state)}</span><button class="button primary large" type="submit">${state.checked || state.tries > 0 ? 'Erneut prüfen' : 'Antworten korrigieren'}</button></div>
         </form>
         ${followHTML(x)}
         <section class="note-card"><label class="field"><span>${teacher ? 'Notiz zur Unterrichtsplanung' : 'Deine Notiz zu dieser Übung'}</span><textarea id="listening-note" maxlength="2000" placeholder="Was möchtest du dir merken?">${esc(portalProfile().notes[x.id] || '')}</textarea></label><small id="note-status" role="status">Wird beim Tippen gespeichert.</small></section>
@@ -1377,6 +1535,7 @@ function renderListening(preview = false) {
     ${EMBED ? `<footer class="embed-foot"><a class="brandmark" href="${esc(dajeLinkBase().href)}" target="_blank" rel="noopener">daje · © 2026 <span class="embed-logo">theisapps</span></a></footer>` : ''}
   </div>`;
   applyRetryKeep(x, state);
+  afterCheckBar(state);
   const audio = $('listening-audio');
   if (audio) {
     audio.addEventListener('ended', () => {
@@ -1395,13 +1554,18 @@ function renderListening(preview = false) {
   });
 }
 
+/* Nach dem Korrigieren (UI8-04): Die Leiste verschwindet, die Hauptaktion steht im Ergebnis („Fehler wiederholen“
+   bzw. „Nächste Übung“). Wer danach eine Antwort ändert, bekommt sie wieder (updateListeningProgress). */
+function afterCheckBar(state) {
+  const bar = document.querySelector('#listening-form .checkbar');
+  if (bar) bar.hidden = !!state.checked;
+}
 /* Antwort geändert: Zähler und Markierungen aktualisieren, ohne die Seite neu aufzubauen. */
 function updateListeningProgress() {
   const x = currentLesson();
   if (!x) return;
   const state = lessonProgress();
-  const count = x.questions.filter(q => String(state.answers[q.id] ?? '').trim()).length;
-  $('listen-answer-count').textContent = count + ' / ' + x.questions.length + ' beantwortet';
+  $('listen-answer-count').textContent = answerCountText(x, state);
   const steps = $('qsteps');
   if (steps) steps.innerHTML = stepsHTML(x, state);
   refreshFocusNav(x);
@@ -1409,9 +1573,12 @@ function updateListeningProgress() {
   document
     .querySelectorAll('.is-correct,.is-wrong')
     .forEach(el => el.closest('[data-kept]') || el.classList.remove('is-correct', 'is-wrong'));
-  if ($('check-hint')) $('check-hint').textContent = 'Lösungen erscheinen nach der Korrektur.';
+  if ($('check-hint')) $('check-hint').textContent = checkHint(state);
   const submit = document.querySelector('#listening-form [type=submit]');
-  if (submit) submit.textContent = 'Antworten korrigieren';
+  if (submit) {
+    submit.textContent = state.tries > 0 ? 'Erneut prüfen' : 'Antworten korrigieren';
+    submit.closest('.checkbar')?.removeAttribute('hidden');
+  }
   if (retryKept(x, state)) applyRetryKeep(x, state);
 }
 

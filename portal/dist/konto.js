@@ -805,7 +805,12 @@ function skillsData() {
       if (!rs.length) return null;
       const pc = Math.round((100 * rs.reduce((s, r) => s + r.correct / r.total, 0)) / rs.length);
       const open = t.items.filter(x => !L[x.id]?.lastResult);
-      return { t, pc, n: rs.length, total: t.items.length, next: open[0] || t.items[0] };
+      // „Sitzt schon“ erst, wenn das Ergebnis mindestens 7 Tage nach dem ersten Üben des Themas noch stimmt (LP-8):
+      // Leistung direkt nach dem Üben ist noch kein Behalten (Soderstrom & Bjork 2015).
+      const lastAt = rs.map(r => r.at).sort().pop() || '';
+      const firstAt = t.items.map(x => (typeof uebFirst === 'function' ? uebFirst(x.id) : L[x.id]?.lastResult?.at) || '').filter(Boolean).sort()[0] || lastAt;
+      const settled = !!lastAt && Date.parse(lastAt) - Date.parse(firstAt) >= 7 * 864e5;
+      return { t, pc, n: rs.length, total: t.items.length, next: open[0] || t.items[0], settled };
     })
     .filter(Boolean);
   const listen = contentList('listening')
@@ -814,9 +819,9 @@ function skillsData() {
   const lpc = listen.length ? Math.round((100 * listen.reduce((s, r) => s + r.correct / r.total, 0)) / listen.length) : null;
   const verbs = typeof vbErr !== 'undefined' ? Object.entries(vbErr).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([v]) => v) : [];
   return {
-    strong: gram.filter(g => g.pc >= 80).sort((a, b) => b.pc - a.pc),
+    strong: gram.filter(g => g.pc >= 80 && g.settled).sort((a, b) => b.pc - a.pc),
     weak: gram.filter(g => g.pc < 60).sort((a, b) => a.pc - b.pc),
-    middle: gram.filter(g => g.pc >= 60 && g.pc < 80),
+    middle: gram.filter(g => (g.pc >= 60 && g.pc < 80) || (g.pc >= 80 && !g.settled)),
     gram,
     lpc,
     lcount: listen.length,
@@ -825,7 +830,7 @@ function skillsData() {
 }
 function skillsHTML() {
   const d = skillsData();
-  const row = g => `<li><span><b lang="it">${esc(g.t.title)}</b><small>${g.t.band >= 5 ? 'Klasse ' + (g.t.band + 7) + ' · ' : ''}${g.n} von ${g.total} Übungen geprüft · ${g.pc} % richtig</small></span><div class="skill-bar" aria-hidden="true"><i style="width:${g.pc}%"></i></div><button class="button secondary" data-lesson="${esc(g.next.id)}">Üben</button></li>`;
+  const row = g => `<li><span><b lang="it">${esc(g.t.title)}</b><small>${g.t.band >= 5 ? 'Klasse ' + (g.t.band + 7) + ' · ' : ''}${g.n} von ${g.total} Übungen geprüft · ${g.pc}&nbsp;% richtig${g.pc >= 80 && !g.settled ? ' · in ein paar Tagen wiederholen' : ''}</small></span><div class="skill-bar" aria-hidden="true"><i style="width:${g.pc}%"></i></div><button class="button secondary" data-lesson="${esc(g.next.id)}">Üben</button></li>`;
   const empty = !d.gram.length && !d.lcount && !d.verbs.length;
   return `<section class="panel glass skills"><div class="eyebrow">STÄRKEN UND SCHWÄCHEN</div><h2>${empty ? 'Dein Überblick wächst mit jeder Übung.' : 'Das kannst du schon, hier lohnt sich Üben.'}</h2>
     ${typeof ACC !== 'undefined' && ACC.user ? '<p class="small muted">Gespeichert in deinem Konto, auf allen Geräten gleich.</p>' : '<p class="small muted">Gespeichert auf diesem Gerät. Mit einem Konto (optional) auf allen Geräten: <button class="quiet" data-acc-open>Anmelden</button></p>'}
@@ -833,7 +838,7 @@ function skillsHTML() {
     ${d.weak.length ? `<h3>Noch üben</h3><ul class="skill-list weak">${d.weak.slice(0, 6).map(row).join('')}</ul>` : ''}
     ${d.middle.length ? `<h3>Auf gutem Weg</h3><ul class="skill-list mid">${d.middle.slice(0, 6).map(row).join('')}</ul>` : ''}
     ${d.strong.length ? `<h3>Sitzt schon</h3><ul class="skill-list strong">${d.strong.slice(0, 8).map(row).join('')}</ul>` : ''}
-    ${d.lcount ? `<h3>Hörverstehen</h3><p>${plural(d.lcount, 'Hörübung', 'Hörübungen')} geprüft · im Schnitt ${d.lpc} % richtig erkannt.</p>` : ''}
+    ${d.lcount ? `<h3>Hörverstehen</h3><p>${plural(d.lcount, 'Hörübung', 'Hörübungen')} geprüft · im Schnitt ${d.lpc}&nbsp;% richtig erkannt.</p>` : ''}
     ${d.verbs.length ? `<h3>Verben, die noch haken</h3><p lang="it">${d.verbs.map(esc).join(', ')}</p><button class="button secondary" data-nav="verben">Verben üben</button>` : ''}
     <p class="small muted">Grundlage sind deine letzten Ergebnisse, keine Note.</p>
   </section>`;
