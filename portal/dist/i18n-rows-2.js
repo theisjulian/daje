@@ -691,6 +691,7 @@ UI_ROWS_EXTRA.push(
 ["Dein Verlauf füllt sich, sobald du eine Übung öffnest.", "La cronologia si riempie quando apri un esercizio.", "Your history fills up as soon as you open an exercise.", "Ton historique se remplit dès que tu ouvres un exercice.", "Apri un esercizio e lo trovi qui."],
 ["Wird beim Tippen gespeichert.", "Si salva mentre scrivi.", "Saved as you type.", "Enregistré pendant la saisie.", "Si salva da solo."],
 ["Notiz gespeichert.", "Nota salvata.", "Note saved.", "Note enregistrée.", "Nota salvata."],
+["Zum Wiedererkennen: zählt nicht für Tagesziel und Wiederholung.", "Per riconoscere: non conta per l’obiettivo del giorno né per il ripasso.", "For recognition: does not count towards your daily goal or reviews.", "Pour reconnaître : ne compte ni pour l’objectif du jour ni pour la révision.", "Per riconoscere: non conta per l’obiettivo e il ripasso."],
 ["Link für die Klasse", "Link per la classe", "Link for the class", "Lien pour la classe", "Link per la classe"],
 ["Zur Übung", "All’esercizio", "To the exercise", "Vers l’exercice", "All’esercizio"],
 ["Lösungen sind eingeblendet.", "Le soluzioni sono visibili.", "Solutions are shown.", "Les solutions sont affichées.", "Vedi le soluzioni."],

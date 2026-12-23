@@ -49,7 +49,7 @@
         <div class="set-skins">${themeList.map(([k, n, bg, ac]) => `<button type="button" class="skin-pill" data-skin="${k}" aria-pressed="${skin === k}"><i style="--sb:${bg};--sa:${ac}"></i><span><b>${esc(n)}</b><small>${SKIN_NOTE[k] || ''}</small></span></button>`).join('')}</div>
         ${row('Helligkeit', pills('data-set-appearance', [['system', 'automatisch'], ['light', 'hell'], ['dark', 'dunkel']], prefs.appearance))}
         ${row('Textgröße', pills('data-set-textsize', [['normal', 'normal'], ['gross', 'groß'], ['sehrgross', 'sehr groß']], document.documentElement.dataset.textsize || 'normal'))}
-        ${row('Schrift', pills('data-font', fontList.map(([k, n]) => [k, n.split(' · ')[0]]), document.documentElement.dataset.font || 'standard'))}
+        ${row('Schrift', pills('data-font', fontList.map(([k, n]) => [k, n.split(/ · | /)[0]]), document.documentElement.dataset.font || 'standard'))}
       </section>
       <h3 class="set-h">Rechtliches</h3>
       <section class="set-card set-legal">

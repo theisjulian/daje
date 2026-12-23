@@ -201,7 +201,7 @@ function tipCard(t) {
 }
 function helpV2() {
   const list = tipView === 'hoeren' ? LISTEN_TIPS : WORD_TIPS;
-  $('main').innerHTML = `<div class="page-title"><div class="eyebrow">LERNTIPPS · AUS DER FORSCHUNG</div><h1>${portalAudience === 'teach' ? 'Was im Unterricht wirkt.' : 'Besser lernen in kleinen Schritten.'}</h1><p>Kurz und praktisch. Zu jedem Tipp gibt es die Studie und ihre Grenzen.</p></div>
+  $('main').innerHTML = `<div class="page-title place-head"><h1>Lerntipps</h1><p>Kurz und praktisch. Zu jedem Tipp gibt es die Studie und ihre Grenzen.</p></div>
   <div class="tseg" role="group" aria-label="Bereich wählen"><button data-tip-view="hoeren" aria-pressed="${tipView === 'hoeren'}">Hören</button><button data-tip-view="wortschatz" aria-pressed="${tipView === 'wortschatz'}">Wortschatz</button></div>
   <section class="troutine" aria-label="Kurzroutine"><b>3-Minuten-Routine</b><ol>${(tipView === 'hoeren'
     ? ['Vorhersagen', 'Hören und antworten', 'Prüfen und noch einmal hören']

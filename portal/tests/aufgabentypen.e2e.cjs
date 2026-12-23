@@ -940,7 +940,7 @@ const submit = async (page, how) => {
       await page.goto(base + '?hoeren=' + id, { waitUntil: 'networkidle' });
       await page.click('main [data-favorite-id]');
       await page.goto(base + '?seite=sammlung', { waitUntil: 'networkidle' });
-      assert.match(await page.textContent('main'), /Hier beginnt deine Sammlung|Für später/);
+      assert.match(await page.textContent('main'), /Hier beginnt deine Sammlung|Merkliste/);
       // Fortschritt und Verlauf zeigen die Übung bzw. Zahlen
       for (const s of ['fortschritt', 'verlauf', 'start']) {
         await page.goto(base + (s === 'start' ? '' : '?seite=' + s), { waitUntil: 'networkidle' });

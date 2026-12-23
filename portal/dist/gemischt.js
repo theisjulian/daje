@@ -146,7 +146,7 @@ function mixBlock(s) {
   let end = start;
   while (end < s.words.length && s.kinds[end] === 'match' && s.blk[end] === s.blk[start]) end++;
   const words = s.words.slice(start, end);
-  s.match = { start, words, left: shuffle(words), right: shuffle(words), selectedLeft: null, selectedRight: null, solved: [], failed: [], feedback: 'Wähle links ein Wort und rechts seine Bedeutung.' };
+  s.match = { start, words, left: shuffle(words), right: shuffle(words), selectedLeft: null, selectedRight: null, solved: [], failed: [], feedback: '' };
   return s.match;
 }
 function renderMixMatch() {
