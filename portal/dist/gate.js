@@ -9,6 +9,10 @@
  * Wird als letztes Skript geladen und umschließt render() und openListening().
  */
 (function () {
+  /* Gastmodus (Entscheidung der Inhaberin, Runde 10, App-Store-Richtlinie 5.1.1(v)): Alle Lerninhalte sind ohne Konto nutzbar,
+     der Lernstand bleibt auf dem Gerät. Ein Konto dient nur der Synchronisierung und den Klassensitzungen der Lehrkräfte.
+     Die Willkommensseite bleibt im Code, wird aber nicht mehr als Sperre gezeigt. */
+  const GASTMODUS = true;
   const SAMPLES = ['g-ecco1-articolo-indeterminativo-l2', 'g-daje-202-005', 'eigen-roma-monumenti-e-luoghi-fa-4c9x'];
   const GUEST_VIEWS = new Set(['klasse', 'aufgabe', 'quellen']);
   // Eine gespeicherte Supabase-Sitzung zählt sofort als angemeldet (kein Aufblitzen der Willkommensseite beim Laden).
@@ -31,14 +35,15 @@
     return ids;
   };
   const guestAllowed = () => {
-    if (signedIn()) return true;
+    if (GASTMODUS || signedIn()) return true;
     if (GUEST_VIEWS.has(view)) return true;
     if (view === 'hoeruebung' && assignedIds().has(openedListening)) return true;
     // Wortschatz-Runde aus einer Klassensitzung oder einem Aufgabenlink
     if (session && ((typeof klCur !== 'undefined' && klCur) || (typeof hwCurrent !== 'undefined' && hwCurrent))) return true;
     return false;
   };
-  window.dajeSignedIn = signedIn;
+  window.dajeSignedIn = () => GASTMODUS || signedIn(); // „darf Inhalte nutzen“ (im Gastmodus immer)
+  window.dajeAngemeldet = signedIn;
 
   const KIND = { grammar: ['Grammatik', 'grammatik'], listening: ['Hörverstehen', 'hoeren'] };
   function sampleCard(id, i) {
@@ -105,7 +110,7 @@
   const baseRender = render;
   render = function () {
     if (view === 'gate') {
-      if (!signedIn()) return gatePage();
+      if (!GASTMODUS && !signedIn()) return gatePage();
       view = 'start';
     }
     if (!guestAllowed()) {
@@ -116,16 +121,16 @@
       }
       return gatePage();
     }
-    document.documentElement.classList.toggle('is-gated', !signedIn());
+    document.documentElement.classList.toggle('is-gated', !GASTMODUS && !signedIn());
     return baseRender.apply(this, arguments);
   };
   const baseOpen = openListening;
   openListening = function (id) {
-    if (!signedIn() && !assignedIds().has(id)) {
+    if (!GASTMODUS && !signedIn() && !assignedIds().has(id)) {
       gatePage();
       return toast('Diese Übung gibt es mit einem kostenlosen Konto.');
     }
-    document.documentElement.classList.toggle('is-gated', !signedIn());
+    document.documentElement.classList.toggle('is-gated', !GASTMODUS && !signedIn());
     return baseOpen.apply(this, arguments);
   };
 

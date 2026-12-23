@@ -1002,19 +1002,18 @@ async function step(name, fn) {
     await pt.ctx.close();
   });
 
-  await step('Ohne Konto: Willkommensseite, Probeübung erlaubt, übrige Inhalte gesperrt', async () => {
+  await step('Ohne Konto (Gastmodus, App-Store 5.1.1): Start statt Willkommensseite, alle Inhalte nutzbar, Lernstand lokal', async () => {
     const g = await fresh({ width: 390, height: 844 }, { guest: true });
     const gp = g.page;
     await gp.goto(base, { waitUntil: 'networkidle' });
-    await gp.locator('.gate-hero h1').waitFor();
-    assert.ok(!(await gp.locator('.tabbar').isVisible()), 'Leiste ohne Konto ausgeblendet');
-    assert.equal(await gp.locator('.gate-sample').count(), 3, 'drei Probeübungen');
-    await gp.locator('.gate-sample').first().click();
-    await gp.locator('.q').first().waitFor();
+    await gp.waitForFunction(() => typeof view !== 'undefined' && view === 'start');
+    assert.equal(await gp.locator('.gate-hero').count(), 0, 'keine Anmeldewand');
+    assert.ok(await gp.locator('.tabbar').isVisible(), 'Leiste sichtbar');
     await gp.evaluate(() => nav('grammatik'));
-    await gp.locator('.gate-hero').waitFor();
+    assert.equal(await gp.evaluate(() => view), 'grammatik');
     await gp.evaluate(() => openListening('g-daje-202-001'));
-    assert.ok(await gp.locator('.gate-hero').isVisible(), 'nicht freigegebene Übung bleibt gesperrt');
+    await gp.locator('#listening-form .q').first().waitFor();
+    assert.equal(await gp.evaluate(() => document.documentElement.classList.contains('is-gated')), false);
     assert.ok((await overflow(gp)) <= 1, 'kein seitlicher Überlauf');
     await g.ctx.close();
   });

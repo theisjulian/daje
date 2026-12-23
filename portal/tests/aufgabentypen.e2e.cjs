@@ -1059,9 +1059,9 @@ const submit = async (page, how) => {
     await page.goto(base + '?aufgabe=' + code, { waitUntil: 'networkidle' });
     await page.click(`.hw-tasks [data-lesson="${pick.l}"]`);
     assert.ok(await page.locator('#listening-form .q').count(), 'Hörübung gesperrt');
-    // Nicht zugewiesene Übung: Willkommensseite statt Inhalt
+    // Gastmodus (Runde 10): auch nicht zugewiesene Übungen sind ohne Konto nutzbar
     await page.goto(base + '?hoeren=' + pick.other, { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('#listening-form').count(), 0, 'fremde Übung ohne Konto sichtbar');
+    assert.ok(await page.locator('#listening-form').count(), 'Übung im Gastmodus nicht sichtbar');
     await ctx.close();
   });
 
