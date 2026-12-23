@@ -27,6 +27,25 @@ const grSave = () => {
     localStorage.setItem(GR_KEY, JSON.stringify({ band: GR_STATE.band, level: GR_STATE.level }));
   } catch (e) {}
 };
+/* Build 10 (L12): zuletzt geöffnete Themen der Lehrkraft (neuer Schlüssel, höchstens 6 gemerkt, 3 gezeigt).
+   Fehlt der Eintrag noch, helfen die zuletzt geöffneten Grammatikübungen aus dem Verlauf. */
+const GR_RECENT_KEY = 'daje-lehrkraft-zuletzt-v1';
+function grRemember(id) {
+  if (!id || typeof isTeacher !== 'function' || !isTeacher()) return;
+  try {
+    const list = (JSON.parse(localStorage.getItem(GR_RECENT_KEY) || '[]') || []).filter(t => t && t !== id);
+    localStorage.setItem(GR_RECENT_KEY, JSON.stringify([id, ...list].slice(0, 6)));
+  } catch (e) {}
+}
+function grRecent(n = 3) {
+  let ids = [];
+  try {
+    ids = JSON.parse(localStorage.getItem(GR_RECENT_KEY) || '[]') || [];
+  } catch (e) {}
+  const hist = (typeof portalProfile === 'function' ? portalProfile().history || [] : []).map(h => findTask(h.id)?.grammar?.topic).filter(Boolean);
+  const all = grTopics();
+  return [...new Set([...ids, ...hist])].map(id => all.find(t => t.id === id)).filter(t => t && t.band).slice(0, n);
+}
 /* Für verlauf.js: geöffnetes Thema lesen und beim Zurückgehen wiederherstellen. */
 const grRoute = { keep: false, get: () => GR_STATE.topic, set: t => (GR_STATE.topic = t || null) };
 /* Thema öffnen bzw. zur Übersicht: über nav, damit Verlauf (Zurück-Taste) und Markierung stimmen. */
@@ -131,7 +150,7 @@ function grOverview() {
     const counts = GR_LEVELS.map(([k, l]) => [l, t.items.filter(x => x.grammar.difficulty === k).length, k]).filter(c => c[1]);
     const done = grDone(items);
     const sec = t.twins ? 'Klasse 12 und 13' : grYear(t.band) === 5 ? 'Klasse ' + (t.band + 7) : t.section || t.unit;
-    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(sec)}</span><b>${esc(t.title)}</b><span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span></button>`;
+    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(sec)}</span><b>${esc(t.title)}</b><span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>${isTeacher() ? `<span class="gr-state">${plural(items.length, 'Übung', 'Übungen')}</span>` : `${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span>`}</button>`;
   };
   const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${GR_STATE.band === b}" data-gr-band="${b}">${b ? grYearName(b) : 'Weitere'}${b ? `<small class="band-grade">${grYearGrade(b)}</small>` : ''}</button>`).join('')}</div>`;
   const lvlChips = `<div class="chip-row gr-filter" role="group" aria-label="Stufe">${[['alle', 'Alle Stufen'], ...GR_LEVELS].map(([k, l]) => `<button class="chip" data-gr-level="${k}" aria-pressed="${lvl === k}">${l}</button>`).join('')}</div>`;
@@ -145,7 +164,7 @@ function grOverview() {
         .join('') || '<p class="muted">In dieser Stufe gibt es hier noch keine Übungen.</p>'
     : `<p class="muted">${GR_STATE.band === 2 || GR_STATE.band === 3 ? 'Für dieses Lernjahr kommen die Grammatikübungen als Nächstes. Verben und Zahlen kannst du schon üben.' : 'Noch keine Übungen.'}</p>`;
   $('main').innerHTML = `<div class="page gr-page">
-    <header class="page-head place-head"><h1>Grammatik</h1><p>Wähle dein Lernjahr und ein Thema. Fang mit „einfach“ an.</p></header>
+    <header class="page-head place-head"><h1>Grammatik</h1><p>${isTeacher() ? 'Wähle Lernjahr und Thema.' : 'Wähle dein Lernjahr und ein Thema. Fang mit „einfach“ an.'}</p></header>
     ${grTrainers()}
     <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen, z. B. Perfekt, congiuntivo, Artikel" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
     ${q ? `<p class="small muted"><span>${plural(shown.length, 'Thema gefunden', 'Themen gefunden')}, in allen Lernjahren.</span> <button class="quiet" data-gr-clear>Suche löschen</button></p>` : bandSeg}${lvlChips}
@@ -165,13 +184,14 @@ function grTopicPage() {
     return grOverview();
   }
   const teacher = isTeacher();
+  grRemember(t.id);
   // Lernjahr 5/6: dasselbe Thema in Klasse 12 und Klasse 13 (eigene Übungen und Merkkasten), umschaltbar
   const tw = grTwin(t);
   const twinSeg = tw ? `<div class="ws-seg gr-twin" role="tablist" aria-label="Jahrgangsstufe">${[t, tw].sort((a, b) => a.band - b.band).map(z => `<button role="tab" aria-selected="${z === t}" data-gr-topic="${esc(z.id)}">Klasse ${z.band + 7}<small class="band-grade">${esc(ANNO_NAMES[z.band])} · ${plural(z.items.length, 'Übung', 'Übungen')}</small></button>`).join('')}</div>` : '';
   const row = x => {
     const st = lessonStatus(x);
     const state = st.done ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} richtig` : st.answered ? 'Angefangen' : 'Noch nicht geübt';
-    return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}</small></button><span class="gr-ex-actions">${teacher && typeof hwButton === 'function' ? hwButton('g:' + x.id) : ''}${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
+    return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
   };
   const levels = GR_LEVELS.map(([k, l]) => {
     const items = t.items.filter(x => x.grammar.difficulty === k);
@@ -182,6 +202,7 @@ function grTopicPage() {
     <header class="page-head"><div class="eyebrow">${esc([t.band ? (grYear(t.band) === 5 ? grYearName(t.band) + (tw ? '' : ' · Klasse ' + (t.band + 7)) : ANNO_NAMES[t.band] + ' · Kl. ' + (t.band + 7)) : t.series, t.unit, t.section].filter(Boolean).join(' · '))}</div><h1 lang="${esc(t.lang || 'it')}">${esc(t.title)}</h1>${teacher && t.curriculum ? `<p class="small muted gr-lp"><b>Lehrplan:</b> ${esc(t.curriculum)}</p>` : ''}</header>
     ${twinSeg}
     ${t.rule ? `<section class="rule-card is-page"><div class="eyebrow">Merkkasten</div>${ruleBodyHTML(t.rule, t.ruleHelp, t.lang)}</section>` : ''}
+    ${teacher ? '<p class="small muted gr-teach-hint">Übung antippen zum Ansehen. Link für die Klasse und Beamer-Ansicht stehen in der geöffneten Übung.</p>' : ''}
     ${levels}
   </div>`;
 }

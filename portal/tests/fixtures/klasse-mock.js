@@ -19,9 +19,13 @@ window.__mockSb = function (nPeople = 24) {
   });
   const lesson = { id: 'L1', code: 'AB12CD34EF', title: 'Passato prossimo mit essere', items, packages: [], expires_at: new Date(now + 864e5).toISOString(), closed: false, locked: false, message: null, timer_end: null, hide_names: false, created_at: new Date(now - 9e5).toISOString(), daje_participants: ps };
   window.__rpcCalls = [];
+  window.__inserts = [];
   const chain = table => {
     const q = {};
-    ['select', 'eq', 'gt', 'order', 'limit', 'update', 'insert', 'delete', 'upsert'].forEach(m => (q[m] = () => q));
+    ['select', 'eq', 'gt', 'order', 'limit', 'update', 'delete', 'upsert'].forEach(m => (q[m] = () => q));
+    // Build 10: Anlegen einer Sitzung (klCreate) – Nutzlast merken, Code zurückgeben
+    q.insert = row => (window.__inserts.push([table, row]), q);
+    q.single = async () => ({ data: { code: lesson.code }, error: null });
     q.maybeSingle = async () => ({ data: lesson, error: null });
     q.then = (res, rej) => Promise.resolve({ data: table === 'daje_lessons' ? [lesson] : table === 'daje_participants' ? ps : null, error: null }).then(res, rej);
     return q;

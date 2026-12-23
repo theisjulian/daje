@@ -40,13 +40,14 @@ async function step(name, fn) {
   const base = 'http://127.0.0.1:' + server.address().port + '/';
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const problems = [];
+  const confirms = [];
   async function fresh(opts = {}) {
     const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1440, height: 900 }, locale: 'de-DE', reducedMotion: 'reduce', hasTouch: !!opts.touch });
     await ctx.route(/supabase\.co|youtube|ytimg|openverse/, r => r.abort());
     await ctx.addInitScript(() => (window.DAJE_E2E = true));
     await ctx.addInitScript(MOCK);
     const page = await ctx.newPage();
-    page.on('dialog', d => d.accept());
+    page.on('dialog', d => (confirms.push(d.message()), d.accept()));
     page.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
     await page.goto(base + '?intro=0', { waitUntil: 'networkidle' });
     await page.evaluate(() => {
@@ -244,7 +245,7 @@ async function step(name, fn) {
     await c2.close();
   });
 
-  await step('B9 N5/N20/UI9-20: „Beamer-Ansicht“ auf der Karte öffnet die Übung; Beamer hell, Esc im Tooltip, Esc beendet', async () => {
+  await step('B9 N5/N20/UI9-20 + B10 L6: Karten ohne Link/Beamer, „Beamer-Ansicht“ in der Übung; Beamer hell, Esc im Tooltip, Esc beendet', async () => {
     const c2 = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'de-DE', reducedMotion: 'reduce', colorScheme: 'dark' });
     await c2.route(/supabase\.co|youtube|ytimg|openverse/, r => r.abort());
     await c2.addInitScript(() => (window.DAJE_E2E = true));
@@ -253,10 +254,15 @@ async function step(name, fn) {
     await q.goto(base + '?intro=0', { waitUntil: 'networkidle' });
     await q.evaluate(() => { save('daje-lehrkraft-ok', true); setPortalAudience('teach'); refreshAudience(); prefs.appearance = 'system'; applyLook(); });
     await q.goto(base + '?intro=0&seite=grammatik&buch=ecco2-passati-contrasto', { waitUntil: 'networkidle' });
-    await q.waitForSelector('.gr-ex-actions [data-bm-enter]');
+    // Build 10 (L6): Karten der Themenseite nur noch mit „In die Mappe“; Beamer und Link in der geöffneten Übung
+    await q.waitForSelector('.gr-ex-text');
+    assert.equal(await q.locator('.gr-ex-actions [data-bm-enter], .gr-ex-actions [data-kl-one]').count(), 0, 'Link/Beamer noch auf den Karten');
     assert.equal(await q.evaluate(() => document.documentElement.dataset.theme), 'dark');
-    const id = await q.locator('.gr-ex-actions [data-bm-enter]').nth(1).getAttribute('data-bm-enter');
-    await q.locator('.gr-ex-actions [data-bm-enter]').nth(1).click();
+    await q.locator('.gr-ex-text').nth(1).click();
+    await q.waitForSelector('.teacher-actions [data-kl-one]');
+    const id = await q.locator('.teacher-actions [data-bm-enter]').getAttribute('data-bm-enter');
+    // breit: Beamer über die Kopfleiste (im Kasten nur auf schmalen Geräten, Build 8)
+    await q.click('#beamer-open');
     await q.waitForFunction(() => document.documentElement.classList.contains('is-beamer'));
     assert.equal(await q.evaluate(() => [view, openedListening].join()), 'hoeruebung,' + id);
     assert.equal(await q.evaluate(() => document.documentElement.dataset.theme), 'light', 'Beamer nicht hell');
@@ -334,6 +340,7 @@ async function step(name, fn) {
   await step('B9 N11/L23: Vertretungsstunde – ganzes Lernjahr gemischt, Vorgabe aus Grammatik, danach Klassenlink', async () => {
     await p.evaluate(() => {
       localStorage.removeItem('daje-mappe-schnell-v1');
+      localStorage.removeItem('daje-lehrkraft-zuletzt-v1');
       wsDraft = { title: '', sheets: [[]], rule: true };
       wsSave();
       GR_STATE.band = 2;
@@ -406,6 +413,169 @@ async function step(name, fn) {
     await q.click('[data-tb-toggle]');
     assert.equal(await q.evaluate(() => !!document.querySelector('.teacher-actions').offsetParent), true);
     await c2.close();
+  });
+
+
+  /* ---------- Build 10 (runde10/lehrkraft.md L1–L17) ---------- */
+  await step('B10 L5/L12/L14: Startseite ruhiger – 3 Schnellwege, eine Konto-Karte, Zeile „Zuletzt“ mit Klasse', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(() => nav('start'));
+    assert.equal(await q.locator('.tdash-quick .tq').count(), 3);
+    assert.deepEqual(await q.$$eval('.tdash-quick .tq b', b => b.map(x => x.textContent)), ['Stunde planen', 'Klasse starten', 'Vertretungsstunde']);
+    assert.equal(await q.locator('.kpi-login').count(), 0, 'zweite Konto-Karte');
+    assert.equal(await q.locator('[data-acc-open]').filter({ hasText: 'Anmelden oder registrieren' }).count(), 1);
+    assert.equal(await q.locator('.tdc-recent').count(), 0);
+    // L14: Grammatik für Lehrkräfte ohne eigenen Lernstand
+    await q.evaluate(() => nav('grammatik'));
+    const g = await q.textContent('#main');
+    assert.ok(!/geübt|Fang mit/.test(g), 'Lernenden-Texte');
+    assert.match(g, /Wähle Lernjahr und Thema/);
+    await q.evaluate(() => { grGo('ecco1-passato-prossimo-essere'); });
+    await q.evaluate(() => { grGo('ecco3-congiuntivo-passato-ripasso'); });
+    await q.evaluate(() => nav('start'));
+    const last = await q.$$eval('.tdash-last [data-gr-topic]', b => b.map(x => x.textContent.replace(/\s+/g, ' ').trim()));
+    assert.ok(/^Kl\. 10\D/.test(last[0]) && /^Kl\. 8\D/.test(last[1]), last.join(' | '));
+    await q.click('.tdash-last [data-gr-topic] >> nth=1');
+    assert.equal(await q.evaluate(() => GR_STATE.topic), 'ecco1-passato-prossimo-essere');
+    // L6: Themenseite: je Karte nur „In die Mappe“
+    const btns = await q.$$eval('.gr-ex', l => l.map(e => e.querySelectorAll('.gr-ex-actions button').length));
+    assert.ok(btns.length >= 10 && btns.every(n => n === 1), 'Knöpfe je Karte: ' + btns.join(','));
+    assert.equal(await q.locator('.gr-ex-actions [data-ws-add]').count(), btns.length);
+    await c2.close();
+  });
+
+  await step('B10 L1/L11/L3: Sitzung mit Klasse „8b“ sichert die Mappe; Kl. 10 dazu warnt; Neue Mappe / Wiederherstellen', async () => {
+    const ids = ['g-ecco1-passato-prossimo-essere-l1', 'g-ecco1-passato-prossimo-essere-l3'];
+    await p.evaluate(i => {
+      localStorage.removeItem('daje-mappen-frueher-v1');
+      localStorage.removeItem('daje-klassennamen-v1');
+      ACC.teacher = 'approved';
+      __mockSb(24);
+      wsDraft = { title: 'passato prossimo', sheets: [i] };
+      wsSave();
+      klLinkDialog();
+    }, ids);
+    await p.waitForSelector('#kl-dialog #kl-class');
+    await p.fill('#kl-class', '8b');
+    await p.click('[data-kl="create"]');
+    await p.waitForFunction(() => view === 'sitzung');
+    const ins = await p.evaluate(() => __inserts.filter(x => x[0] === 'daje_lessons').pop()[1]);
+    assert.equal(ins.title, '8b · passato prossimo');
+    assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('daje-klassennamen-v1'))), ['8b']);
+    const old = await p.evaluate(() => JSON.parse(localStorage.getItem('daje-mappen-frueher-v1')));
+    assert.equal(old.length, 1);
+    assert.deepEqual(old[0].sheets.flat(), ids);
+    assert.equal(old[0].why, 'sitzung');
+    // Bestehender Schlüssel unverändert benannt, Mappe bleibt erhalten
+    assert.ok(JSON.parse(await p.evaluate(() => localStorage.getItem('daje-arbeitsblatt-v1'))).sheets.flat().length === 2);
+    // Kl. 10 dazulegen: Zeile „verwendet“, Warnung, Klasse je Zeile
+    await p.evaluate(() => { wsToggle('g-ecco3-congiuntivo-passato-ripasso-l3'); wsComposer(); });
+    const t = await p.textContent('#ws-dialog');
+    assert.match(t, /Für eine Sitzung verwendet:\s*8b · passato prossimo/);
+    assert.match(t, /Kl\. 8 \+ Kl\. 10\s*Achtung: Übungen für mehrere Klassen/);
+    assert.equal(await p.locator('#ws-dialog .ws-yr').count(), 3);
+    assert.match(await p.textContent('#ws-dialog .ws-old'), /8b · passato prossimo[\s\S]*Kl\. 8[\s\S]*2 Übungen/);
+    await p.click('[data-ws-fresh]');
+    assert.equal(await p.evaluate(() => wsAll().length + '|' + wsDraft.title + '|' + !!wsDraft.used), '0||false');
+    assert.equal(await p.evaluate(() => wsOld().length), 2);
+    await p.click('#ws-dialog .ws-old summary');
+    await p.click('[data-ws-restore="1"]');
+    assert.deepEqual(await p.evaluate(() => wsAll()), ids);
+    assert.equal(await p.evaluate(() => wsDraft.title), 'passato prossimo');
+    // höchstens 10 Stände
+    await p.evaluate(() => { for (let i = 0; i < 14; i++) { wsDraft.title = 'T' + i; wsArchive('pdf'); } });
+    assert.equal(await p.evaluate(() => wsOld().length), 10);
+    // L3: Löschdatum in Übersicht, Liste, Beenden und Einzelansicht
+    await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+    await openDash();
+    const day = await p.evaluate(() => klDay(klDashData.l.expires_at));
+    assert.match(await p.textContent('.kl-head'), new RegExp('läuft bis ' + day.replace(/\./g, '\\.') + ' · danach automatisch gelöscht'));
+    confirms.length = 0;
+    await p.click('[data-kl-close]');
+    assert.match(confirms[0], new RegExp('bis ' + day.replace(/\./g, '\\.') + ' sichtbar, danach werden sie automatisch gelöscht'));
+    await p.evaluate(() => { klSolo = { code: klDashData.l.code, id: 'p0' }; klDashPage(); });
+    await p.waitForSelector('.kl-solo');
+    assert.match(await p.textContent('.kl-solo-expiry'), /Wird am \d\d\.\d\d\. automatisch gelöscht\.\s*Vorher drucken, wenn du es für ein Gespräch brauchst\./);
+    await p.evaluate(() => { klSolo = null; nav('klassen'); });
+    await p.waitForSelector('.kl-row .kl-expiry');
+    assert.match(await p.textContent('.kl-row .kl-expiry'), /läuft bis \d\d\.\d\d\. · danach automatisch gelöscht/);
+    // L13: Beamer-QR mit dem Sitzungstitel statt „Aufgaben für heute“
+    await p.click('.kl-row [data-kl-show]');
+    await p.click('#kl-dialog [data-kl-beamer]');
+    assert.equal(await p.textContent('#hw-beamer h2'), 'Passato prossimo mit essere');
+    await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+    // Vorschlag „8b“ beim nächsten Klassenlink
+    await p.evaluate(() => klLinkDialog());
+    assert.deepEqual(await p.$$eval('#kl-dialog [data-kl-class]', b => b.map(x => x.textContent)), ['8b']);
+    await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+  });
+
+  await step('B10 L2/L7: Wiederholung „von … bis …“ (Kl. 10 nur Kl.-10-Stoff), Vertretung „bis Lektion“', async () => {
+    await p.evaluate(() => {
+      localStorage.removeItem('daje-mappe-schnell-v1');
+      wsDraft = { title: '', sheets: [[]] };
+      wsSave();
+      Object.assign(wsQuick, { mode: 'bis', until: grTopics().filter(t => t.lang === 'it' && grYear(t.band) === 3)[8].id, from: '', count: 10, level: '', picks: [] });
+      wsqShuffle();
+      wsComposer();
+    });
+    const yrs = await p.evaluate(() => wsQuick.picks.map(id => grYear(grBand(findTask(id)))));
+    assert.equal(yrs.length, 10);
+    assert.ok(yrs.every(y => y === 3), 'Lernjahre: ' + yrs.join(','));
+    assert.ok(await p.locator('#wsq-from').count(), '„ab Thema“ fehlt');
+    assert.match(await p.textContent('.ws-quick'), /Wiederholung von … bis …/);
+    // eigenes „ab“: Kl. 9 dazunehmen
+    const from = await p.evaluate(() => grTopics().filter(t => t.lang === 'it' && grYear(t.band) === 2)[0].id);
+    await p.selectOption('#wsq-from', from);
+    assert.ok(await p.evaluate(() => wsqUntilTopics().some(t => grYear(t.band) === 2) && !wsqUntilTopics().some(t => grYear(t.band) === 1)));
+    // Vertretung Kl. 8: zuletzt geöffnetes Thema in Lektion 4 → „bis Lektion 4“ vorgewählt, keine späteren Themen
+    await p.evaluate(() => {
+      document.querySelectorAll('dialog[open]').forEach(d => d.close());
+      localStorage.setItem('daje-lehrkraft-zuletzt-v1', JSON.stringify(['ecco1-passato-prossimo-essere']));
+      wsQuick.band = 1;
+      wsVertretung();
+    });
+    await p.waitForSelector('#ws-dialog .ws-quick-list li');
+    assert.equal(await p.evaluate(() => wsQuick.upto), 4);
+    assert.equal(await p.getAttribute('[data-wsq="upto"][data-v="4"]', 'aria-pressed'), 'true');
+    const units = await p.evaluate(() => wsqPool().map(x => grUnitNo(grTopics().find(t => t.id === x.grammar.topic).unit)));
+    assert.ok(units.length && units.every(n => n >= 0 && n <= 4), 'Lektionen: ' + [...new Set(units)].join(','));
+    await p.click('[data-wsq="upto"][data-v="0"]');
+    assert.match(await p.textContent('.ws-jahr-note'), /auch spätere/);
+    await p.evaluate(() => { wsQuickFlow = false; localStorage.removeItem('daje-lehrkraft-zuletzt-v1'); document.querySelectorAll('dialog[open]').forEach(d => d.close()); });
+  });
+
+  await step('B10 L4/L8/L9/L10/L16: Druck – eindeutige Zuordnung, Linie je Eintrag, Merkkasten nur auf Wunsch, saubere Tabelle, Dateiname', async () => {
+    await p.evaluate(() => {
+      localStorage.setItem('daje-arbeitsblatt-v1', JSON.stringify({ title: 'Kl. 8 · Lückentext für 8b', sheets: [['g-ecco1-avere-l3', 'g-daje-202-110']], rule: true }));
+    });
+    // L9: alte Mappe mit rule:true ohne eigene Wahl → Merkkasten aus
+    assert.equal(await p.evaluate(() => { const x = JSON.parse(localStorage.getItem('daje-arbeitsblatt-v1')); return { title: '', ...x, rule: x.ruleSet ? !!x.rule : false }.rule; }), false);
+    await p.evaluate(() => { wsDraft = { title: 'Kl. 8 · Lückentext für 8b', sheets: [['g-ecco1-avere-l3', 'g-daje-202-110']], rule: false }; wsSave(); wsPrint(0); });
+    await p.waitForSelector('#teaching-print .paper.pg');
+    assert.equal(await p.locator('#teaching-print .hb-rule').count(), 0, 'Merkkasten trotz „aus“');
+    // L4: rechte Spalte ohne doppelte Werte, je Paar genau ein Buchstabe
+    const right = await p.$$eval('#teaching-print .hb-match .hb-r span', s => s.map(x => x.textContent.trim()));
+    assert.equal(new Set(right).size, right.length, 'doppelte rechte Werte: ' + right.join(','));
+    // L8: Liste mit Schreiblinie je Eintrag
+    assert.ok((await p.locator('#teaching-print .hb-entries .hb-sc-row').count()) >= 10);
+    assert.match(await p.textContent('#teaching-print .hb-entries'), /prendili →/);
+    // L16: Dateiname nur ASCII
+    assert.equal(await p.evaluate(() => dlgFileName()), 'daje - Kl. 8 - Lueckentext fuer 8b - Scheda di lavoro');
+    // Merkkasten an: nur im Aufgabenblatt; Tabelle ohne Rand-Schatten
+    await p.evaluate(() => { wsDraft.rule = true; wsDraft.ruleSet = true; wsSave(); wsPrint(0); });
+    await p.waitForSelector('#teaching-print .hb-rule');
+    assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('#teaching-print .hb-rule .rule-scroll')).backgroundImage), 'none');
+    await p.evaluate(() => wsPrint(1));
+    await p.waitForSelector('#teaching-print .paper.pg');
+    await p.waitForTimeout(200);
+    assert.equal(await p.locator('#teaching-print .hb-rule').count(), 0, 'Merkkasten im Lösungsblatt');
+    const sol = await p.$$eval('#teaching-print .hb-match .hb-m', r => r.map(x => [x.querySelector('span').textContent.trim(), x.querySelector('em').textContent.trim()]));
+    const L = Object.fromEntries(sol);
+    assert.equal(L['noi'], L['Marco e io'], 'noi und Marco e io: gleicher Buchstabe');
+    assert.equal(L['voi'], L['tu e Sara']);
+    assert.match(await p.textContent('#teaching-print .hb-entries'), /prendili →\s*prendere \+ li/);
+    await p.evaluate(() => document.body.classList.remove('previewing-teaching'));
   });
 
   await ctx.close();

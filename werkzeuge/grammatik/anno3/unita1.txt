@@ -200,7 +200,9 @@ abbiamo visto = che noi abbiamo visto
 siete venuti = che voi siate venuti
 hanno preso = che loro abbiano preso
 sono partite = che loro siano partite
-+ che tu abbia uscita, che lei abbia rimasta, che voi abbiate venuti
++ che tu abbia uscita
++ che lei abbia rimasta
++ che voi abbiate venuti
 
 %übung mittel | Le forme
 ?tabelle | Completa la tabella con il congiuntivo passato. || Ergänze die Tabelle mit dem congiuntivo passato.
