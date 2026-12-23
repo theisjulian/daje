@@ -194,8 +194,8 @@
   },
   {
    "id": "q8",
-   "prompt": "«Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.» Chi vede Marco?",
-   "promptHelp": "Wen sieht Marco?",
+   "prompt": "«Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.» Chi è «la» nella seconda frase?",
+   "promptHelp": "Wen meint „la“ im zweiten Satz?",
    "type": "single_choice",
    "options": [
     {
@@ -208,7 +208,7 @@
     },
     {
      "id": "o3",
-     "text": "tutti e due"
+     "text": "Marco"
     }
    ],
    "correctOptionId": "o1"

@@ -182,7 +182,7 @@ Non gioco {più*|mai|nessuno} a tennis, ora faccio nuoto.
 - Mangio mai la carne.
 - Non mai mangio la carne.
 ?mc | «Non ho visto nessuno in cortile.» Che cosa vuol dire? || Was bedeutet der Satz?
-* Il cortile era vuoto.
+* In cortile non ho visto neanche una persona.
 - Ho visto una persona in cortile.
 - Ho visto tutti in cortile.
 

@@ -17,8 +17,8 @@
  "section": "5 · Famiglia e gite · Parte A",
  "sources": [
   {
-   "kind": "own",
-   "citation": "Wortschatz Primo anno · daje",
+   "kind": "external",
+   "citation": "Wortauswahl, Reihenfolge, deutsche Entsprechungen und Verweise auf verwandte Wörter nach dem Lehrwerk „Ecco più 1“ (Cornelsen), Vokabelverzeichnis; Erklärungen und Beispielsätze: eigene Formulierungen (daje). Anfrage beim Verlag läuft.",
    "rights": "needs_review"
   }
  ],
@@ -418,8 +418,7 @@
    "id": "u5-5a-028",
    "target": "lavare",
    "translations": [
-    "(ab)waschen",
-    "hier: nass spritzen"
+    "(ab)waschen"
    ],
    "definition": "Pulire con l’acqua.",
    "example": "Mi lavo le mani prima di mangiare.",

@@ -633,6 +633,41 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     }
   });
 
+  await step('Prüfstand und Rechte getrennt: Hinweis für Lernende, Etiketten für Lehrkräfte, Wortlisten-Herkunft, Thema ohne Merkkasten, Quellenseite (Runde 10: IN-2, IN-3, IN-5, IN-8, IN-11)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => { setPortalAudience('learn'); openListening('it-a2-cucina-tiramisu'); });
+    assert.match(await page.$eval('.unchecked-note', e => e.textContent), /Noch nicht am Audio geprüft/);
+    assert.equal(await page.$('.draftbar'), null, 'Lernende sehen keine Arbeitsfassung-Leiste');
+    assert.doesNotMatch(await page.$eval('#main', e => e.textContent), /Arbeitsfassung|Rechte offen/);
+    await page.evaluate(() => openListening('eigen-roma-monumenti-e-luoghi-fa-4c9x'));
+    assert.equal(await page.$('.unchecked-note'), null, 'nur Rechte offen → kein Hinweis für Lernende');
+    await page.evaluate(() => nav('hoeren'));
+    assert.ok((await page.$$('.lcard .flag-unchecked')).length >= 9, 'Karten der ungeprüften Hörübungen gekennzeichnet');
+    await page.evaluate(() => { setPortalAudience('teach'); openListening('it-a2-cucina-tiramisu'); });
+    const bar = await page.$eval('.draftbar', e => e.textContent);
+    assert.match(bar, /noch nicht am Audio geprüft/);
+    assert.match(bar, /Nutzungsrechte noch nicht geklärt/);
+    await page.evaluate(() => openListening('eigen-roma-monumenti-e-luoghi-fa-4c9x'));
+    assert.doesNotMatch(await page.$eval('.draftbar', e => e.textContent), /Audio/);
+    await page.evaluate(() => nav('vokabeln'));
+    await page.click('[data-ws="open"][data-vol="2"]');
+    assert.match(await page.$eval('.ws-rights-note', e => e.textContent), /Rechte offen.*„Ecco più 2“ \(Cornelsen\).*Anfrage beim Verlag läuft/);
+    await page.evaluate(() => setPortalAudience('learn'));
+    await page.evaluate(() => nav('vokabeln'));
+    await page.click('[data-ws="open"][data-vol="2"]');
+    assert.equal(await page.$('.ws-rights-note'), null, 'Lernende sehen den Rechtehinweis nicht');
+    await page.evaluate(() => grGo('it11-ripasso'));
+    assert.match(await page.$eval('.gr-norule', e => e.textContent), /Ohne Merkkasten/);
+    await page.evaluate(() => grGo('ecco2-messa-rilievo'));
+    assert.equal(await page.$('.gr-norule'), null, 'Thema mit Merkkasten ohne Hinweis');
+    await page.evaluate(() => nav('quellen'));
+    const q = await page.$eval('#quellen-wortschatz', e => e.textContent) + (await page.$eval('#quellen-hoeren-ki', e => e.textContent));
+    assert.match(q, /Lehrwerk „Ecco più“ 1–3 \(Cornelsen\)/);
+    assert.match(q, /KI-Unterstützung/);
+    assert.doesNotMatch(q, /Erklärungen, Beispielsätze und Übungen sind eigene Formulierungen/);
+    await ctx.close();
+  });
+
   await step('Keine Seiten- oder Konsolenfehler', async () => {
     assert.deepEqual(problems, []);
   });

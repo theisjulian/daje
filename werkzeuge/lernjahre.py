@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Wortlisten und Grammatik auf die eigene Gliederung umstellen: Primo/Secondo/Terzo anno, eigene Lektionstitel,
-keine Seitenangaben, keine Verlags- oder Buchnamen. Wirkt auf grundstock/vocabulary/*.json (IDs bleiben gleich,
+keine Seitenangaben, keine Verlags- oder Buchnamen in Titeln und Gliederung (die Quellenangabe nennt seit Runde 10 das
+Lehrwerk, aus dem Wortauswahl und Reihenfolge stammen). Wirkt auf grundstock/vocabulary/*.json (IDs bleiben gleich,
 damit Lernstände erhalten bleiben). Mehrfach ausführbar.  Aufruf:  python3 werkzeuge/lernjahre.py"""
 import json, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SERIES = 'Corso daje'
+BOOK_CITATION = ('Wortauswahl, Reihenfolge, deutsche Entsprechungen und Verweise auf verwandte Wörter nach dem Lehrwerk '
+                 '„Ecco più {vol}“ (Cornelsen), Vokabelverzeichnis; Erklärungen und Beispielsätze: eigene Formulierungen (daje). '
+                 'Anfrage beim Verlag läuft.')
 ANNO = {'1': 'Primo anno', '2': 'Secondo anno', '3': 'Terzo anno'}
 # Lektionstitel je Lernjahr (eigene Themenbezeichnungen)
 UNITS = {
@@ -59,7 +63,8 @@ def main():
         p['section'] = f"{unit} · {sect}"
         p['collection'] = ANNO[vol]
         p['description'] = f"Wortschatz {ANNO[vol]} ({vol}. Lernjahr), {unit}, {sect}."
-        p['sources'] = [{'kind': 'own', 'citation': f'Wortschatz {ANNO[vol]} · daje', 'rights': p['sources'][0].get('rights', 'needs_review')}]
+        # Herkunft ehrlich (Runde 10, IN-2): Wortauswahl, Reihenfolge und Entsprechungen stammen aus dem Lehrwerk.
+        p['sources'] = [{'kind': 'external', 'citation': BOOK_CITATION.format(vol=vol), 'rights': 'needs_review'}]
         p['reviewNotes'] = [r for r in p.get('reviewNotes', []) if not re.search(r'Scan|Buch|Lehrwerk|Ausgabe', r)]
         for e in p['entries']:
             e.pop('page', None)

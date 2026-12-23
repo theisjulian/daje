@@ -6,9 +6,9 @@
  "title": "Due accordi da chiarire (2)",
  "language": "it",
  "level": "B1",
- "description": "Coesione, connettivi e segnali discorsivi · Due accordi da chiarire (2) · livello difficile.",
+ "description": "Strutture di base: ripasso e applicazione · Due accordi da chiarire (2) · livello difficile.",
  "topics": [
-  "Coesione, connettivi e segnali discorsivi",
+  "Strutture di base: ripasso e applicazione",
   "Grammatik"
  ],
  "sources": [
@@ -35,8 +35,8 @@
   "curriculum": "It11 1.2"
  },
  "grammar": {
-  "topic": "it11-coesione",
-  "topicTitle": "Coesione, connettivi e segnali discorsivi",
+  "topic": "it11-ripasso",
+  "topicTitle": "Strutture di base: ripasso e applicazione",
   "difficulty": "schwer",
   "origin": "own",
   "order": 3140

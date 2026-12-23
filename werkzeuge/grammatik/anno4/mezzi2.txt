@@ -207,11 +207,12 @@ Con il soggetto anche: essere + soggetto + **a + infinito**: _**È stato** Marco
 **2. La dislocazione** (con il pronome!):
 | a sinistra | _Il vino, **lo** porto io._ · _Le lettere, **le** ho scritt**e** io._ · _Di dolci, **ne** mangio pochi._ |
 | a destra | _**Lo** porto io, il vino._ |
+Con **a** + persona il pronome (_A Sara, **le** ho regalato un libro._) è tipico del parlato; nello scritto spesso senza pronome: _A Sara ho regalato un libro._
 **3. Quello che / Ciò che … è …:** _**Quello che** mi piace di Roma **è** la luce._
 #regel-de
 Im Deutschen hebt man meist durch **Betonung** oder Wortstellung hervor, das Italienische nutzt eigene Satzbaumuster:
 **Frase scissa (Spaltsatz):** _È Marco che ha telefonato._ (MARCO hat angerufen. / Es war Marco, der …) – essere richtet sich nach dem hervorgehobenen Teil (_Sono le mie sorelle che …_), das Verb nach che nach der Person (_Sono io che cucino_). Mit Subjekt auch **a + Infinitiv**: _È stato Marco a vincere._ (stato/-a/-i/-e wird angeglichen). _È per questo che …_ = Deshalb …
-**Dislocazione:** Das Satzglied steht vorn (oder hinten) und wird durch ein **Pronomen** wieder aufgenommen: _Il vino, lo porto io._ (Den Wein bringe ICH mit.) Im passato prossimo wird das Partizip angeglichen: _Le lettere, le ho scritte io._
+**Dislocazione:** Das Satzglied steht vorn (oder hinten) und wird durch ein **Pronomen** wieder aufgenommen: _Il vino, lo porto io._ (Den Wein bringe ICH mit.) Im passato prossimo wird das Partizip angeglichen: _Le lettere, le ho scritte io._ Bei **a** + Person ist das Pronomen (_A Sara, le ho regalato un libro._) typisch für die gesprochene Sprache; geschrieben steht oft keins: _A Sara ho regalato un libro._
 **Quello che mi piace è …** = Was mir gefällt, ist …
 
 %übung leicht | Chi è che …?

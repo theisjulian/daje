@@ -17,8 +17,8 @@
  "section": "1 · Tradizioni · Parte B",
  "sources": [
   {
-   "kind": "own",
-   "citation": "Wortschatz Terzo anno · daje",
+   "kind": "external",
+   "citation": "Wortauswahl, Reihenfolge, deutsche Entsprechungen und Verweise auf verwandte Wörter nach dem Lehrwerk „Ecco più 3“ (Cornelsen), Vokabelverzeichnis; Erklärungen und Beispielsätze: eigene Formulierungen (daje). Anfrage beim Verlag läuft.",
    "rights": "needs_review"
   }
  ],
@@ -589,7 +589,8 @@
    "id": "u1-1b-045",
    "target": "la fama",
    "translations": [
-    "der Ruf"
+    "der Ruf",
+    "der Ruhm"
    ],
    "definition": "Il fatto di essere conosciuti da molte persone.",
    "example": "La fama di Venezia è enorme.",

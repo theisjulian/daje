@@ -119,10 +119,21 @@ function activityVocabularyPackage(x) {
     entries: x.vocabulary || []
   };
 }
+/* Runde 10 (IN-5): zwei getrennte Angaben.
+   - Prüfstand (reviewStatus „unchecked“): Aufgaben und Lösungen noch nicht an der Quelle geprüft → Lernende sehen einen Hinweis.
+   - Rechte (sources[].rights „needs_review“): nur für Lehrkräfte sichtbar, sperrt „Für alle freigeben“.
+   isWorkingLesson („Arbeitsfassung“) umfasst beides und bleibt für Filter und Sperren. */
+function isUncheckedLesson(x) {
+  return !!x && x.reviewStatus === 'unchecked';
+}
+function lessonRightsOpen(x) {
+  return !!x && (x.sources || []).some(source => source.rights === 'needs_review');
+}
 function isWorkingLesson(x) {
   return (
     LISTENING_REVIEW_SEEDS.some(item => item.id === x.id) ||
-    x.sources.some(source => source.rights === 'needs_review')
+    isUncheckedLesson(x) ||
+    lessonRightsOpen(x)
   );
 }
 function workingLessonNotice(x) {

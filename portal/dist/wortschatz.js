@@ -158,10 +158,15 @@ let wsBook = { get: () => null, set() {} };
     const cumBox = c.volume > 1 && priorVolumes(c).length ? `<label class="ws-cum"><input type="checkbox" data-ws="cum" ${ws.cum ? 'checked' : ''}> <span>Wörter aus<b> ${esc(priorVolumes(c).map(z => z.title).join(', '))}</b> mit abfragen</span></label>` : '';
     const sel = chosen(c);
     const words = [...prior.flatMap(z => z.secs), ...sel].reduce((s, z) => s + secWords(z).length, 0);
+    // Runde 10 (IN-5, IN-2): Herkunft und offene Rechte der Liste – nur für Lehrkräfte, kein Knopf.
+    const vocabAll = isTeacher() ? contentList('vocabulary') : [];
+    const rightsNotes = [...new Set(c.secs.flatMap(z => (z.id ? (vocabAll.find(x => x.id === z.id) || {}).sources || [] : []).filter(q => q.rights === 'needs_review').map(q => q.citation)))];
+    const rightsBox = rightsNotes.length ? `<p class="ws-rights-note"><span class="flag">Rechte offen</span> ${rightsNotes.map(t => `<span>${esc(t)}</span>`).join(' ')}</p>` : '';
     const optBox = c.secs.some(z => z.id && (contentList('vocabulary').find(x => x.id === z.id) || { entries: [] }).entries.some(w => (w.tags || []).includes('fakultativ'))) ? `<label class="ws-cum"><input type="checkbox" data-ws="opt" ${ws.opt ? 'checked' : ''}> Extra-Wörter mitüben</label>` : '';
     $('main').innerHTML = `<div class="page ws-page">
       <button class="quiet back-link" data-ws="home">Wortschatz</button>
       <header class="page-head"><div class="eyebrow">${esc(c.label ? 'Italienisch' : c.kind)}${c.sub ? ' · ' + esc(c.sub) : ''}</div><h1${c.label ? ' lang="it"' : ''}>${esc(c.title)}</h1><p>${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')} · ${c.seen} geübt</p></header>
+      ${rightsBox}
       ${hasPages ? `<div class="ws-seg" role="tablist"><button role="tab" aria-selected="${ws.mode === 'lesson'}" data-ws="mode" data-wsmode="lesson">Nach Lektion</button><button role="tab" aria-selected="${ws.mode === 'page'}" data-ws="mode" data-wsmode="page">Nach Seiten</button></div>` : ''}
       ${multi ? cumBox : ''}
       ${multi ? optBox : ''}
