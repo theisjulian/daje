@@ -1,23 +1,133 @@
 'use strict';
 function recommendationHTML() {
-  const due = allTrainingWords().filter(w => records[w.id]?.due <= nowDate()).length,
+  const due = lernWoerter().filter(w => records[w.id]?.due <= nowDate()).length,
     p = activeProfile(),
     done = p.history[nowDate()]?.ids.length || 0;
   return `<section class="recommendation glass"><div class="recommend-symbol" aria-hidden="true">↻</div><div><div class="eyebrow">Heute</div><h2>${due ? `${due} Wörter warten auf ein Wiedersehen.` : 'Eine kleine Runde passt immer.'}</h2><p>${done} von ${p.goal || 10} Wörtern heute geübt</p></div><button class="button primary" data-extra="recommend">${due ? 'Wiederholen' : 'Für heute üben'}</button></section>`;
 }
-/* Empfehlung für heute (Startseite, Wortschatz, Weitermachen): immer „Gemischt“ (gemischt.js), Übungsart je Wort nach Lernstand. */
+/* Alte Grundliste (data.js WORDS, Primo anno Ciao! und Unità 1) und Lernjahrliste führen 113 Wörter doppelt (andere IDs).
+   Zuordnung über die gleiche Schreibweise; der alte Lernstand wird übernommen, wenn er neuer ist – nie gelöscht (Build 8, LP-1). */
+let legacyCache = { sig: '', map: new Map() };
+function legacyTwins() {
+  const lists = typeof contentList === 'function' ? contentList('vocabulary').filter(x => /^it-ecco1-/.test(x.id)) : [];
+  const sig = lists.length + ':' + lists.reduce((n, x) => n + x.entries.length, 0);
+  if (legacyCache.sig === sig) return legacyCache.map;
+  const byTarget = new Map();
+  lists.forEach(x => x.entries.forEach(w => {
+    const k = normalize(String(w.target || ''));
+    if (k && !byTarget.has(k)) byTarget.set(k, x.id + '-' + w.id);
+  }));
+  const map = new Map();
+  if (typeof WORDS !== 'undefined') WORDS.forEach(w => {
+    const id = byTarget.get(normalize(String(w.target || '')));
+    if (id) map.set(w.id, id);
+  });
+  legacyCache = { sig, map };
+  return map;
+}
+function legacySync() {
+  let changed = false;
+  legacyTwins().forEach((neu, alt) => {
+    const ro = records[alt],
+      rn = records[neu];
+    if (ro && (!rn || String(ro.lastDay) > String(rn.lastDay))) {
+      records[neu] = { ...ro };
+      changed = true;
+    }
+  });
+  if (changed) persistProfiles();
+}
+/* Wörter zum Üben und Zählen ohne die alten Doppel (fällige, schwierige, Fortschritt) */
+function lernWoerter() {
+  legacySync();
+  const tw = legacyTwins();
+  return allTrainingWords().filter(w => !tw.has(w.id));
+}
+/* Fällige zuerst nach Termin (älteste zuerst), bei gleichem Termin schwierige vor anderen (LP-14) */
+function dueByDate(words) {
+  const r = w => records[w.id] || {};
+  return shuffle(words).sort((a, b) => String(r(a).due || '').localeCompare(String(r(b).due || '')) || (r(b).difficult ? 1 : 0) - (r(a).difficult ? 1 : 0));
+}
+/* Lernjahr aus der gewählten Klasse (daje-jahrgang-v1): Klasse 8 → 1, 9 → 2, ab 10 → 3 (höhere Lernjahre haben noch keine Wortlisten) */
+function klassenLernjahr() {
+  let k = 0;
+  try {
+    k = Number(JSON.parse(localStorage.getItem('daje-jahrgang-v1') || 'null')?.klasse) || 0;
+  } catch {}
+  return k ? Math.max(1, k - 7) : 0;
+}
+const lessonRank = u => (/^extra/i.test(u || '') ? 100 + (Number((String(u).match(/\d+/) || [0])[0]) || 0) : /^\d/.test(u || '') ? Number(String(u).match(/^\d+/)[0]) : 50);
+/* Lektionen eines Lernjahrs in Buchreihenfolge: [{ unit, words }] */
+function courseLessons(vol) {
+  const units = new Map();
+  (typeof contentList === 'function' ? contentList('vocabulary') : []).forEach(x => {
+    const t = x.catalog?.textbook || {};
+    if (!isCourseSeries(t.series) || Number(t.volume) !== vol || x.language !== config.language) return;
+    const u = t.unit || x.title;
+    if (!units.has(u)) units.set(u, []);
+    units.get(u).push(x);
+  });
+  const all = new Map(allTrainingWords().map(w => [w.id, w]));
+  return [...units]
+    .sort((a, b) => lessonRank(a[0]) - lessonRank(b[0]))
+    .map(([unit, lists]) => ({
+      unit,
+      words: lists.flatMap(x => x.entries.map(e => all.get(x.id + '-' + e.id)).filter(Boolean)),
+      opt: new Set(lists.flatMap(x => x.entries.filter(e => (e.tags || []).includes('fakultativ')).map(e => x.id + '-' + e.id)))
+    }));
+}
+/* Empfehlung ohne fällige Wörter: Lektion des Lernjahrs der Klasse – die zuletzt geübte, solange sie neue Wörter hat, sonst die nächste. */
+function recommendedLesson() {
+  const vols = [...new Set((typeof contentList === 'function' ? contentList('vocabulary') : []).filter(x => isCourseSeries(x.catalog?.textbook?.series)).map(x => Number(x.catalog.textbook.volume)).filter(Boolean))].sort((a, b) => a - b);
+  if (!vols.length) return null;
+  let vol = klassenLernjahr();
+  // ohne gewählte Klasse: Lernjahr, in dem zuletzt geübt wurde, sonst das erste
+  if (!vol) {
+    let best = '';
+    vols.forEach(v => courseLessons(v).forEach(l => l.words.forEach(w => {
+      const d = records[w.id]?.lastDay || '';
+      if (d > best) (best = d), (vol = v);
+    })));
+  }
+  vol = vols.includes(vol) ? vol : vol > vols[vols.length - 1] ? vols[vols.length - 1] : vols[0];
+  const lessons = courseLessons(vol).filter(l => l.words.length);
+  if (!lessons.length) return null;
+  const last = l => l.words.reduce((m, w) => (records[w.id]?.lastDay > m ? records[w.id].lastDay : m), '');
+  const open = l => l.words.some(w => !records[w.id]);
+  let cur = -1,
+    best = '';
+  lessons.forEach((l, i) => {
+    const d = last(l);
+    if (d && d >= best) (best = d), (cur = i);
+  });
+  const pick = (cur >= 0 && open(lessons[cur]) && lessons[cur]) || lessons.slice(cur + 1).find(open) || lessons.find(open) || lessons[Math.max(0, cur)];
+  return { vol, ...pick };
+}
+/* Empfehlung für heute (Startseite, Wortschatz, Weitermachen): immer „Gemischt“ (gemischt.js), Übungsart je Wort nach Lernstand.
+   Fällige Wörter (aus allen Listen, älteste zuerst) haben Vorrang; sonst neue Wörter der passenden Lektion. */
 function startRecommended() {
-  const due = allTrainingWords().filter(
-    w => w.language === config.language && records[w.id]?.due <= nowDate()
-  );
-  if (due.length) return start(due, 'mix', { label: 'Fällige Wörter wiederholen', sub: 'Wörter mit Wiederholungstermin', src: { rec: 1 } });
-  const base = pool(),
-    started = new Set(allTrainingWords().filter(w => records[w.id] && w.label).map(w => w.label)),
-    extra = allTrainingWords().filter(w => w.language === config.language && w.label && started.has(w.label) && !base.some(b => b.id === w.id)),
-    selected = [...base, ...extra],
-    fresh = shuffle(selected.filter(w => !records[w.id])),
-    known = shuffle(selected.filter(w => records[w.id]));
-  start([...fresh, ...known].slice(0, config.count), 'mix', { label: 'Für heute üben', sub: 'Neue und bekannte Wörter', src: { rec: 1 } });
+  const due = dueByDate(lernWoerter().filter(w => w.language === config.language && records[w.id]?.due <= nowDate()));
+  if (due.length) {
+    start(due.slice(0, config.count), 'mix', { label: 'Fällige Wörter wiederholen', sub: 'Wörter mit Wiederholungstermin', src: { rec: 1 } });
+    if (session) session.pool = due;
+    return;
+  }
+  const les = recommendedLesson();
+  if (!les) {
+    // keine Lernjahrlisten: alte Grundliste wie bisher
+    const base = pool(),
+      fresh = shuffle(base.filter(w => !records[w.id])),
+      known = shuffle(base.filter(w => records[w.id]));
+    return start([...fresh, ...known].slice(0, config.count), 'mix', { label: 'Für heute üben', sub: 'Neue und bekannte Wörter', src: { rec: 1 } });
+  }
+  const opt = w => les.opt.has(w.id);
+  const fresh = les.words.filter(w => !records[w.id]);
+  const known = les.words.filter(w => records[w.id]).sort((a, b) => (records[a.id].step || 0) - (records[b.id].step || 0));
+  // neue Wörter in Buchreihenfolge (Pflichtwörter vor Zusatzwörtern), aufgefüllt mit schon geübten der Lektion
+  const sel = [...fresh.filter(w => !opt(w)), ...fresh.filter(opt), ...known].slice(0, config.count);
+  const unit = String(les.unit).replace(/^(\d+) · /, 'Lektion $1 · ');
+  start(sel, 'mix', { label: 'Für heute üben', sub: (ANNO_NAMES[les.vol] || '') + ' · ' + unit, src: { rec: 1 } });
+  if (session) session.pool = les.words;
 }
 /* Wortschatz je Lernjahr, wie im Bereich Wortschatz (die alte Grundliste nur, solange die Lernjahrlisten fehlen). */
 function vocabProgressRows() {
@@ -34,13 +144,14 @@ function vocabProgressRows() {
   return [...years].sort((a, b) => a[0] - b[0]).map(([vol, ids]) => [vol + '. Lernjahr · ' + ANNO_NAMES[vol], ids]);
 }
 function chapterProgressHTML() {
-  return `<section class="chapter-progress glass"><div class="section-head"><div><div class="eyebrow">DEIN WORTSCHATZ WÄCHST</div><h2>Lernjahr für Lernjahr.</h2></div></div><p class="small muted">Ein voller Balken bedeutet: alle Wörter einmal geübt.</p><div class="chapter-progress-grid">${vocabProgressRows().map(
+  return `<section class="chapter-progress glass"><div class="section-head"><div><div class="eyebrow">DEIN WORTSCHATZ WÄCHST</div><h2>Lernjahr für Lernjahr.</h2></div></div><p class="small muted">Heller Teil: schon geübt. Dunkler Teil: sicher, also an mehreren Tagen hintereinander richtig geschrieben.</p><div class="chapter-progress-grid">${vocabProgressRows().map(
     ([label, ids]) => {
       const g = [, , label];
       const all = ids,
         seen = all.filter(id => records[id]).length,
+        sure = all.filter(id => records[id]?.step >= 3).length,
         due = all.filter(id => records[id]?.due <= nowDate()).length;
-      return `<article><div class="chapter-progress-label"><b>${esc(g[2])}</b><span>${seen} / ${all.length}</span></div><div class="progress-track" role="progressbar" aria-label="${esc(g[2])}: geübte Einträge" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${seen}"><div class="progress-fill" style="width:${all.length ? (seen / all.length) * 100 : 0}%"></div></div><small>${due ? `${due} jetzt wiederholen` : 'Keine Wiederholung fällig'}</small></article>`;
+      return `<article><div class="chapter-progress-label"><b>${esc(g[2])}</b><span>${sure ? `${sure} sicher · ` : ''}${seen} / ${all.length}</span></div><div class="progress-track cp-track" role="progressbar" aria-label="${esc(g[2])}: geübte Einträge" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${seen}" ${sure ? `aria-valuetext="${seen} von ${all.length} geübt, ${sure} sicher"` : ''}><div class="progress-fill" style="width:${all.length ? (seen / all.length) * 100 : 0}%"></div>${sure ? `<div class="progress-sure" style="width:${(sure / all.length) * 100}%"></div>` : ''}</div><small>${due ? `${due} jetzt wiederholen` : 'Keine Wiederholung fällig'}</small></article>`;
     }
   ).join('')}</div></section>`;
 }
@@ -112,6 +223,11 @@ function chooseMatch(side, id) {
       if (!m.failed.includes(l)) {
         m.failed.push(l);
         s.missed.push(w);
+        // Gemischt: falsches Paar = nicht gewusst (Lernstand, Tagesziel) und kommt nach dem Block noch einmal (Build 8)
+        if (s.mode === 'mix') {
+          rateWord(w, false, 'checked');
+          requeueWord(s, w, mixDistractors(w, s.pool, 3).length === 3 ? 'choice' : 'kennen', m.start + m.words.length);
+        }
       }
       m.feedback = 'Diese beiden passen noch nicht. Wähle ein neues Paar.';
       m.wrong = [l, r];
@@ -139,7 +255,7 @@ function renderMatching() {
   $('breadcrumb').textContent = 'Zuordnen · Wörter verbinden';
   document.body.classList.add('in-session'); // wie Karten/Schreiben: ohne Kopf und Tab-Leiste
   $('main').innerHTML =
-    `${sessionTopHTML(s, s.index + m.solved.length, Math.min(s.index + m.solved.length + (complete ? 0 : 1), s.words.length))}<section class="session mix-match match-round"><p class="mix-kind" data-kind="match"><b>Zuordnen</b><span>Verbinde jedes Wort mit seiner Bedeutung</span></p><section class="matching-panel glass"><div class="matching-head"><span>${portalLang(config.language)}</span><span>Deutsch</span></div><div class="matching-grid"><div>${m.left.map(w => cell(w, 'left')).join('')}</div><div>${m.right.map(w => cell(w, 'right')).join('')}</div></div><p class="match-feedback" role="status">${complete ? 'Alle Paare gefunden. Pronto!' : esc(m.feedback)}</p></section>${complete ? '<div class="session-actions"><button class="button primary large" data-extra="match-next">Weiter</button></div>' : ''}<p class="small muted match-note">Zum Wiedererkennen: zählt nicht für Tagesziel und Wiederholung.</p></section>`;
+    `${sessionTopHTML(s, s.index + m.solved.length, Math.min(s.index + m.solved.length + (complete ? 0 : 1), s.words.length))}<section class="session mix-match match-round"><p class="mix-kind" data-kind="match"><b>Zuordnen</b><span>Verbinde jedes Wort mit seiner Bedeutung</span></p><section class="matching-panel glass"><div class="matching-head"><span>${portalLang(config.language)}</span><span>Deutsch</span></div><div class="matching-grid"><div>${m.left.map(w => cell(w, 'left')).join('')}</div><div>${m.right.map(w => cell(w, 'right')).join('')}</div></div><p class="match-feedback" role="status">${complete ? 'Alle Paare gefunden. Pronto!' : esc(m.feedback)}</p></section>${complete ? '<div class="session-actions"><button class="button primary large" data-extra="match-next">Weiter</button></div>' : ''}${s.mode === 'mix' ? '' : '<p class="small muted match-note">Zum Wiedererkennen: zählt nicht für Tagesziel und Wiederholung.</p>'}</section>`;
   // Tastatur: Fokus bleibt nach dem Neuzeichnen beim angetippten Feld (oder dem nächsten offenen), am Ende auf „Weiter“.
   if (complete) return document.querySelector('[data-extra="match-next"]')?.focus({ preventScroll: true });
   if (!m.last) return;
@@ -211,6 +327,10 @@ function addActivity(w, good, method) {
   persistProfiles();
   const goal = p.goal || 10;
   if (before < goal && h.ids.length >= goal) {
+    // iOS-App (native.js): heutige Erinnerung entfällt, wenn das Ziel erreicht ist
+    try {
+      dispatchEvent(new CustomEvent('daje:tagesziel'));
+    } catch {}
     const st = learningStreak();
     setTimeout(
       () =>
@@ -390,12 +510,15 @@ function showProfiles() {
 }
 function progressV2() {
   const p = activeProfile(),
-    items = Object.values(records),
+    lw = lernWoerter(),
+    tw = legacyTwins(),
+    items = Object.keys(records).filter(id => !(tw.has(id) && records[tw.get(id)])), // alte Doppel nicht zweimal zählen
     today = p.history[nowDate()] || { attempts: 0, correct: 0, ids: [] },
     goal = p.goal || 10,
     percent = Math.min(100, (today.ids.length / goal) * 100),
-    due = allTrainingWords().filter(w => records[w.id]?.due <= nowDate()),
-    hard = allTrainingWords().filter(w => records[w.id]?.difficult),
+    due = lw.filter(w => records[w.id]?.due <= nowDate()),
+    hard = lw.filter(w => records[w.id]?.difficult),
+    act = activeDays(),
     days = Array.from({ length: 7 }, (_, i) => {
       const d = new Date();
       d.setDate(d.getDate() - 6 + i);
@@ -406,9 +529,10 @@ function progressV2() {
         count: p.history[key]?.attempts || 0
       };
     }),
-    max = Math.max(1, ...days.map(d => d.count));
+    max = Math.max(1, ...days.map(d => d.count)),
+    week = days.filter(d => act.has(d.date)).length;
   $('main').innerHTML =
-    `<div class="page-title place-head"><h1>Mein Fortschritt</h1><p>${esc(p.name)} · Du siehst, was du geübt hast und was als Nächstes dran ist.</p></div><div class="progress-layout"><section class="today-panel glass"><div class="eyebrow">HEUTE</div><div class="today-count">${today.ids.length}<span> / ${goal}</span></div><h2>verschiedene Wörter geübt</h2><div class="progress-track" role="progressbar" aria-label="Heutiges Wortziel" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(today.ids.length, goal)}"><div class="progress-fill" style="width:${percent}%"></div></div><p class="small muted">${today.ids.length >= goal ? 'Dein selbst gewähltes Tagesziel ist erreicht.' : 'Ein kleines Ziel, das zu deinem Tag passt.'}</p><label class="goal-picker">Mein Tagesziel<select id="daily-goal">${[5, 10, 20].map(n => `<option value="${n}" ${goal === n ? 'selected' : ''}>${n} Wörter</option>`).join('')}</select></label><button class="button primary" data-nav="lernen">Eine Runde üben</button></section><section class="week-panel glass"><h2>Deine letzten sieben Tage</h2><p class="small muted">Bearbeitete Karten und Eingaben, auch Wiederholungen.</p><div class="week-bars" aria-label="Übungsaktivität der letzten sieben Tage">${days.map(day => `<div class="day-bar"><b>${day.count}</b><div class="bar-space"><span style="height:${(day.count / max) * 100}%"></span></div><small>${day.label}</small></div>`).join('')}</div></section></div><div class="stat-grid"><div class="stat-box glass"><b>${learningStreak().n}</b><span>Tage in Folge geübt</span></div><div class="stat-box glass"><b>${items.length}</b><span>verschiedene Einträge geübt</span></div><div class="stat-box glass"><b>${due.length}</b><span>jetzt zur Wiederholung</span></div></div><section class="panel glass"><h2>Was ist als Nächstes dran?</h2><div class="session-actions" style="justify-content:flex-start"><button class="button primary" data-action="due" ${due.length ? '' : 'disabled'}>${due.length} fällige Wörter</button><button class="button secondary" data-action="difficult" ${hard.length ? '' : 'disabled'}>${hard.length} schwierige Wörter</button></div>${Object.keys(p.history).length === 0 && items.length ? '<p class="small muted">Deine bisherigen Einträge wurden übernommen. Der Tagesverlauf wird ab jetzt aufgezeichnet.</p>' : ''}<p class="small muted">Karten schätzt du selbst ein, Schreibantworten werden automatisch verglichen. Das ist keine Note.</p></section>${chapterProgressHTML()}${portalProgressSummary()}<section class="backup-panel glass"><div><div class="eyebrow">DEIN FORTSCHRITT GEHÖRT DIR</div><h2>Mitnehmen statt neu anfangen.</h2><p>${typeof ACC !== 'undefined' && ACC.user ? 'Dein Lernstand ist in deinem Konto gespeichert. Zusätzlich kannst du ihn als Datei sichern.' : 'Dein Lernstand liegt nur in diesem Browser. Sichere ihn als Datei und importiere ihn auf einem anderen Gerät.'}</p></div><div class="backup-actions"><button class="button primary" data-extra="export">Lernstand sichern</button><button class="button secondary" data-extra="import">Datei importieren</button><button class="quiet small" data-extra="profiles">Profile verwalten</button><button class="quiet small" data-action="reset-progress">Dieses Profil zurücksetzen</button></div></section>`;
+    `<div class="page-title place-head"><h1>Mein Fortschritt</h1><p>${esc(p.name)} · Du siehst, was du geübt hast und was als Nächstes dran ist.</p></div><div class="progress-layout"><section class="today-panel glass"><div class="eyebrow">HEUTE</div><div class="today-count">${today.ids.length}<span> / ${goal}</span></div><h2>verschiedene Wörter geübt</h2><div class="progress-track" role="progressbar" aria-label="Heutiges Wortziel" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(today.ids.length, goal)}"><div class="progress-fill" style="width:${percent}%"></div></div><p class="small muted">${today.ids.length >= goal ? 'Dein selbst gewähltes Tagesziel ist erreicht.' : 'Ein kleines Ziel, das zu deinem Tag passt.'}</p><label class="goal-picker">Mein Tagesziel<select id="daily-goal">${[5, 10, 20].map(n => `<option value="${n}" ${goal === n ? 'selected' : ''}>${n} Wörter</option>`).join('')}</select></label><button class="button primary" data-nav="lernen">Eine Runde üben</button></section><section class="week-panel glass"><h2>Deine letzten sieben Tage</h2><p class="small muted">Bearbeitete Karten und Eingaben, auch Wiederholungen.</p><div class="week-bars" aria-label="Übungsaktivität der letzten sieben Tage">${days.map(day => `<div class="day-bar"><b>${day.count}</b><div class="bar-space"><span style="height:${(day.count / max) * 100}%"></span></div><small>${day.label}</small></div>`).join('')}</div></section></div><div class="stat-grid"><div class="stat-box glass"><b>${week}<small> / 7</small></b><span>${week === 1 ? 'Tag in dieser Woche geübt' : 'Tage in dieser Woche geübt'}</span></div><div class="stat-box glass"><b>${items.length}</b><span>verschiedene Einträge geübt</span></div><div class="stat-box glass"><b>${due.length}</b><span>jetzt zur Wiederholung</span></div></div><section class="panel glass"><h2>Was ist als Nächstes dran?</h2><div class="session-actions" style="justify-content:flex-start"><button class="button primary" data-action="due" ${due.length ? '' : 'disabled'}>${due.length === 1 ? '1 fälliges Wort' : due.length + ' fällige Wörter'}</button><button class="button secondary" data-action="difficult" ${hard.length ? '' : 'disabled'}>${hard.length === 1 ? '1 schwieriges Wort' : hard.length + ' schwierige Wörter'}</button></div>${Object.keys(p.history).length === 0 && items.length ? '<p class="small muted">Deine bisherigen Einträge wurden übernommen. Der Tagesverlauf wird ab jetzt aufgezeichnet.</p>' : ''}<p class="small muted">Karten schätzt du selbst ein, Schreibantworten werden automatisch verglichen. Das ist keine Note.</p></section>${chapterProgressHTML()}${portalProgressSummary()}<section class="backup-panel glass"><div><div class="eyebrow">DEIN FORTSCHRITT GEHÖRT DIR</div><h2>Mitnehmen statt neu anfangen.</h2><p>${typeof ACC !== 'undefined' && ACC.user ? 'Dein Lernstand ist in deinem Konto gespeichert. Zusätzlich kannst du ihn als Datei sichern.' : 'Dein Lernstand liegt nur in diesem Browser. Sichere ihn als Datei und importiere ihn auf einem anderen Gerät.'}</p></div><div class="backup-actions"><button class="button primary" data-extra="export">Lernstand sichern</button><button class="button secondary" data-extra="import">Datei importieren</button><button class="quiet small" data-extra="profiles">Profile verwalten</button><button class="quiet small" data-action="reset-progress">Dieses Profil zurücksetzen</button></div></section>`;
 }
 function tipVisual(t) {
   switch (t.visual) {

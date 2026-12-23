@@ -429,7 +429,7 @@ function verbs() {
       .map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`)
       .join(
         ''
-      )}</select></label><label class="field">Zeit<select disabled><option>Presente</option></select></label></div><form id="verb-form"><table class="verb-table" aria-label="Verbformen eingeben"><tbody>${['io', 'tu', 'lui / lei', 'noi', 'voi', 'loro'].map((person, i) => `<tr><td><label for="verb-${i}">${person}</label></td><td><input id="verb-${i}" name="verb-${i}" autocomplete="off" autocapitalize="none" spellcheck="false" lang="${config.language}" aria-label="${person} ${v}"><span class="verb-result" id="verb-result-${i}" aria-live="polite"></span></td></tr>`).join('')}</tbody></table><button class="button primary" type="submit">Formen prüfen</button><button class="button secondary" type="reset">Noch einmal</button></form></section>`;
+      )}</select></label><label class="field">Zeit<select disabled><option>Presente</option></select></label></div><form id="verb-form"><table class="verb-table" aria-label="Verbformen eingeben"><tbody>${['io', 'tu', 'lui / lei', 'noi', 'voi', 'loro'].map((person, i) => `<tr><td><label for="verb-${i}">${person}</label></td><td><input id="verb-${i}" name="verb-${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="${config.language}" aria-label="${person} ${v}"><span class="verb-result" id="verb-result-${i}" aria-live="polite"></span></td></tr>`).join('')}</tbody></table><button class="button primary" type="submit">Formen prüfen</button><button class="button secondary" type="reset">Noch einmal</button></form></section>`;
 }
 function help() {
   helpV2();
@@ -465,10 +465,15 @@ function start(custom, mode, meta) {
     assisted: 0,
     good: 0,
     missed: [],
+    rep: [], // Wiederholung in derselben Runde (1 = zweiter Versuch, Build 8)
+    second: 0,
     ...info
   };
+  // Neue Wörter dieser Runde (Ergebnis: „n neue Wörter kennengelernt“)
+  session.fresh = session.words.filter(w => !records[w.id]).map(w => w.id);
   // Gemischt (gemischt.js): Reihenfolge und Übungsart je Wort festlegen
   if (session.mode === 'mix') Object.assign(session, mixPlan(session.words, words));
+  session.rep = session.words.map(() => 0);
   weiterRunde(session, words);
   renderSession();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -514,28 +519,29 @@ function renderSession() {
   // Übungsart dieser Karte: in gemischten Runden je Wort (gemischt.js), sonst die der Runde
   const kind = sessionKind(s);
   if (kind === 'match') return renderMixMatch();
-  const reverse = config.direction === 'it-de',
+  // Kennenlernen (neue Wörter in Gemischt): immer Italienisch → Deutsch
+  const reverse = kind === 'kennen' || config.direction === 'it-de',
     photo = kind === 'photo',
     def = kind === 'definition',
-    cards = kind === 'cards',
+    cards = kind === 'cards' || kind === 'kennen',
     prompt = def ? w.def : reverse ? w.target : w.translations[0],
     answer = photo || def || !reverse ? w.target : w.translations.join(' / ');
   $('breadcrumb').textContent = `${modeNames[s.mode]} · ${w.label}`;
   const feedback = s.checked
-    ? `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status">${esc(s.feedback)}${!s.correct || s.showAnswer ? `<br><b ${photo || def || !reverse ? `lang="${config.language}"` : ''}>${esc(answer)}</b>` : ''}</div>`
+    ? wordFeedbackHTML(s, w, answer, photo || def || !reverse ? config.language : 'de')
     : s.hint
       ? `<div class="feedback hint" role="status">${esc(s.hint)}</div>`
       : '';
   const form =
     !cards && !s.checked
-      ? `<form class="answer-form" id="answer-form"><label class="small muted" for="answer">${photo || def || !reverse ? 'Auf ' + portalLang(config.language) + (WITH_ARTICLE.test(w.target) ? ', mit Artikel' : '') : 'Auf Deutsch'}</label><input class="answer-input" id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" lang="${photo || def || !reverse ? config.language : 'de'}" placeholder="Deine Antwort" enterkeyhint="done" value="${esc(s.draft || '')}" required><button class="button primary" type="submit">Prüfen</button><button class="button secondary" type="button" data-action="word-hint">Tipp</button></form>`
+      ? `<form class="answer-form" id="answer-form"><label class="small muted" for="answer">${photo || def || !reverse ? 'Auf ' + portalLang(config.language) + (WITH_ARTICLE.test(w.target) ? ', mit Artikel' : '') : 'Auf Deutsch'}</label><input class="answer-input" id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${photo || def || !reverse ? config.language : 'de'}" placeholder="Deine Antwort" enterkeyhint="go" value="${esc(s.draft || '')}" required>${(photo || def || !reverse) && config.language === 'it' && typeof vbKeys === 'function' ? vbKeys() : ''}<button class="button primary" type="submit">Prüfen</button><button class="button secondary" type="button" data-action="word-hint">Tipp</button></form>`
       : '';
   const choice = kind === 'choice' ? mixChoiceHTML(s, w) : null;
   const content = choice
     ? choice.content
     : photo
     ? `<div class="flashcard photo-card"><img src="${PHOTOS[w.photo].file}" alt="${PHOTOS[w.photo].alt}"><div class="photo-content"><div class="eyebrow">Auf Italienisch?</div>${s.checked ? `<div class="word-display" lang="${config.language}">${esc(answer)}</div>${speakHTML(w)}` : ''}${form}${feedback}</div></div>`
-    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? 'Lösung' : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${s.flipped || reverse || def ? `lang="${config.language}"` : ''}>${esc(cards && s.flipped ? answer : prompt).replace(/\//g, '/<wbr>')}</div>${cards && s.flipped ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
+    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? 'Lösung' : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}${cards && s.flipped ? `<p class="card-question" ${reverse ? `lang="${config.language}"` : ''}>${esc(prompt)}</p>` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${(s.flipped ? !reverse : reverse) || def ? `lang="${config.language}"` : ''}>${esc(cards && s.flipped ? answer : prompt).replace(/\//g, '/<wbr>')}</div>${cards && s.flipped ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
   const actions = choice
     ? choice.actions
     : cards
@@ -547,9 +553,43 @@ function renderSession() {
       : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>';
   $('main').innerHTML =
     `${sessionTopHTML(s, s.index, s.index + 1)}<section class="session">${s.mode === 'mix' ? mixKindHTML(s, kind) : ''}${content}<div class="session-actions">${actions}</div>${s.mode === 'mix' ? mixNextHTML(s, kind) : ''}</section>`;
+  if ($('answer') && typeof vbLastInput !== 'undefined') vbLastInput = $('answer');
   saveRound();
   sessionFocus(s);
 }
+/* Rückmeldung nach Schreiben/„Weiß ich nicht“ (Build 8): eigene Antwort durchgestrichen neben der Lösung,
+   Beispielsatz aus der Wortliste, Hinweis, wenn das Wort in dieser Runde noch einmal kommt. */
+function wordFeedbackHTML(s, w, answer, ansLang) {
+  const lang = w.language || config.language;
+  const sol = !s.correct || s.showAnswer;
+  const yours = !s.correct && s.wrongInput ? `<p class="fb-yours"><span>Deine Antwort:</span> <s lang="${ansLang}">${esc(s.wrongInput)}</s></p>` : '';
+  const solHTML = sol ? `<p class="fb-sol">${s.wrongInput && !s.correct ? '<span>Richtig:</span> ' : ''}<b lang="${ansLang}">${esc(answer)}</b></p>` : '';
+  return `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status"><p class="fb-head">${esc(s.feedback)}</p>${yours}${solHTML}${exampleHTML(w, lang)}${againHTML(s)}</div>`;
+}
+const exampleHTML = (w, lang) => (w.example ? `<p class="fb-example" lang="${lang}">${esc(w.example)}</p>` : '');
+const againHTML = s => (s.againNow ? '<p class="fb-again">Kommt gleich noch einmal.</p>' : '');
+/* Falsch oder „Weiß ich nicht“: Das Wort kommt in dieser Runde einmal wieder, etwa 3–4 Karten später (Build 8, LP-2).
+   Höchstens einmal je Wort; die Wiederholung ändert die Stufe nicht und zählt nicht ins Ergebnis „auf Anhieb“. */
+function requeueWord(s, w, kind, from) {
+  if (!s || s.mode === 'match' || !Array.isArray(s.rep)) return false;
+  if (s.rep[s.index] || s.words.some((x, i) => s.rep[i] && x.id === w.id)) return false;
+  let p = Math.min(Math.max(from ?? s.index + 1, s.index + 1) + 3, s.words.length);
+  // nicht mitten in einen Zuordnen-Block (Gemischt)
+  if (s.kinds) while (p < s.words.length && p > 0 && s.kinds[p] === 'match' && s.kinds[p - 1] === 'match' && s.blk[p] === s.blk[p - 1]) p++;
+  s.words.splice(p, 0, w);
+  s.rep.splice(p, 0, 1);
+  if (s.kinds) {
+    s.kinds.splice(p, 0, kind || 'cards');
+    s.blk.splice(p, 0, -1);
+  }
+  return true;
+}
+/* Zweiter Versuch (Wiederholung in der Runde): nur Aktivität, keine neue Stufe. */
+function secondTry(s, w, good, method) {
+  addActivity(w, good, method);
+  if (good) s.second = (s.second || 0) + 1;
+}
+const isRepeat = s => !!(s.rep && s.rep[s.index]);
 /* Kopfzeile einer Runde: Schließen, Fortschrittsbalken (done bearbeitet), Zähler „n / gesamt“. */
 function sessionTopHTML(s, done, n) {
   const total = s.words.length;
@@ -566,7 +606,7 @@ function saveRound() {
     const ids = l => (l || []).map(w => w.id);
     sessionStorage.setItem(
       ROUND_KEY,
-      JSON.stringify({ t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction, ...(s.mode === 'mix' ? mixSaveFields(s) : {}) })
+      JSON.stringify({ t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction, rp: s.rep, sc: s.second || 0, nw: s.fresh || [], wi: s.wrongInput || '', an: !!s.againNow, ...(s.mode === 'mix' ? mixSaveFields(s) : {}) })
     );
   } catch {}
 }
@@ -587,7 +627,7 @@ function restoreRound() {
   if (words.some(w => !w) || !(r.i < words.length)) return forgetRound(), false;
   const pool = r.p ? get(r.p).filter(Boolean) : words;
   if (r.dir === 'de-it' || r.dir === 'it-de') config.direction = r.dir;
-  session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean), from: r.fr || null, meta: r.me || null };
+  session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean), from: r.fr || null, meta: r.me || null, rep: Array.isArray(r.rp) && r.rp.length === words.length ? r.rp : words.map(() => 0), second: r.sc || 0, fresh: Array.isArray(r.nw) ? r.nw : [], wrongInput: r.wi || '', againNow: !!r.an };
   if (r.m === 'mix' && !mixRestore(session, r, byId)) return (session = null), forgetRound(), false;
   renderSession();
   return true;
@@ -598,7 +638,7 @@ function sessionFocus(s) {
   if (!autoFocusOK()) return;
   // Karten: erster Knopf („Lösung zeigen“, danach „Nochmal“) – Leertaste/Eingabetaste ohne Maus
   const kind = sessionKind(s);
-  if (kind === 'cards') return document.querySelector('.session-actions button')?.focus({ preventScroll: true });
+  if (kind === 'cards' || kind === 'kennen') return document.querySelector('.session-actions button')?.focus({ preventScroll: true });
   if (kind === 'choice') return document.querySelector('.vb-opts .vb-opt')?.focus({ preventScroll: true });
   const inp = $('answer');
   if (!inp) return;
@@ -703,11 +743,12 @@ function checkAnswer() {
   }
   s.correct = result.status === 'correct';
   window.dajeHaptik?.(s.correct ? 'richtig' : 'falsch'); // nur in der iOS-App belegt (ios-app/web/native.js)
+  s.wrongInput = s.correct ? '' : raw;
   s.feedback = s.correct
     ? s.usedHint
       ? 'Richtig – mit Hilfestellung.'
       : 'Richtig. Gut erinnert!'
-    : 'Noch nicht erkannt. Vergleiche mit der Lösung.';
+    : 'Noch nicht richtig.';
   if (result.kind === 'article_optional')
     s.feedback = 'Das Wort stimmt. In dieser Liste ist der Artikel optional.';
   if (result.kind === 'article_indef') s.feedback = 'Richtig. Im Buch steht: ' + w.target;
@@ -717,12 +758,18 @@ function checkAnswer() {
   s.checked = true;
   s.hint = '';
   s.hintLevel = 0;
-  if (s.correct && s.usedHint) {
-    rateAssistedWord(w);
-    s.assisted++;
-  } else rateWord(w, s.correct, 'checked');
-  if (s.correct) s.good++;
-  else s.missed.push(w);
+  if (isRepeat(s)) secondTry(s, w, s.correct, 'checked');
+  else {
+    if (s.correct && s.usedHint) {
+      rateAssistedWord(w);
+      s.assisted++;
+    } else rateWord(w, s.correct, 'checked');
+    if (s.correct) s.good++;
+    else {
+      s.missed.push(w);
+      s.againNow = requeueWord(s, w, kind);
+    }
+  }
   renderSession();
 }
 function rateAssistedWord(w) {
@@ -739,11 +786,13 @@ function rateAssistedWord(w) {
 }
 function rateWord(w, good, method) {
   const old = records[w.id] || { step: 0 };
-  const step = good
+  let step = good
     ? old.lastDay === nowDate()
       ? Math.max(1, old.step)
       : Math.min(4, old.step + 1)
     : 0;
+  // Selbsteinschätzung („Gewusst“ auf Karten) hebt höchstens bis Stufe 2; höher nur nach geprüftem Abruf (Build 8, LP-4)
+  if (good && method === 'self') step = Math.min(step, Math.max(2, old.step || 0));
   records[w.id] = {
     step,
     difficult: !good,
@@ -757,17 +806,42 @@ function rateWord(w, good, method) {
 function finish() {
   const s = session;
   forgetRound();
-  const n = s.words.length;
+  // Ergebnis zählt nur die ersten Versuche; Wiederholungen in der Runde stehen extra (Build 8)
+  const rep = s.rep || [],
+    first = s.words.filter((w, i) => !rep[i]),
+    n = first.length,
+    fresh = new Set(s.mode === 'match' ? [] : s.fresh || []),
+    newN = first.filter(w => fresh.has(w.id)).length,
+    missedIds = new Set(s.missed.map(w => w.id)),
+    knownWords = first.filter(w => !fresh.has(w.id)),
+    knownGood = knownWords.filter(w => !missedIds.has(w.id)).length,
+    needN = missedIds.size;
   const lead = s.mode === 'mix' ? 'So viele Wörter hast du auf Anhieb gewusst.' : s.mode === 'cards' ? 'So viele Wörter hast du gewusst.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden.' : 'So viele Antworten hast du richtig eingegeben.';
   const kind = typeof WEITER_MODES !== 'undefined' && WEITER_MODES[s.mode] ? 'Wortschatz · ' + WEITER_MODES[s.mode] : 'Wortschatz';
+  const need = needN ? `<p class="erg-need">${needN === 1 ? '1 Wort braucht noch Übung – es kommt bald wieder.' : needN + ' Wörter brauchen noch Übung – sie kommen bald wieder.'}</p>` : '';
+  const needNew = needN ? `<p class="erg-need">${needN === 1 ? 'Davon braucht 1 Wort noch Übung.' : 'Davon brauchen ' + needN + ' Wörter noch Übung.'}</p>` : '';
+  const second = s.second ? `<p class="small muted">${s.second === 1 ? '1 Wort beim zweiten Versuch gewusst.' : s.second + ' Wörter beim zweiten Versuch gewusst.'}</p>` : '';
+  let head;
+  if (newN) {
+    // Erste Begegnung mit neuen Wörtern: sachlich zählen statt „auf Anhieb“ bewerten (LP-7); Medaille nur für Wiederholtes
+    const h = newN === 1 ? '1 neues Wort kennengelernt' : newN + ' neue Wörter kennengelernt';
+    head = knownWords.length
+      ? `${ergebnisMedaille(knownGood, knownWords.length)}<h1>${h}</h1><p class="muted">${knownWords.length === 1 ? (knownGood ? '1 Wort wiederholt und gewusst.' : '1 Wort wiederholt, noch nicht gewusst.') : `${knownWords.length} Wörter wiederholt, davon ${knownGood} gewusst.`}</p>`
+      : `<div class="erg-new" aria-hidden="true">${newN}</div><h1>${h}</h1><p class="muted">${newN === 1 ? 'Ab morgen kommt es zum Wiederholen.' : 'Ab morgen kommen sie zum Wiederholen.'}</p>`;
+  } else {
+    // „Bleib dran!“ ersetzt durch eine Zeile, die etwas sagt (EMPIRIE, Empfehlung 10)
+    const lob = ergebnisLob(s.good, n);
+    head = `${ergebnisMedaille(s.good, n)}<h1>${lob === 'Bleib dran!' && needN ? (needN === 1 ? '1 Wort braucht noch Übung.' : needN + ' Wörter brauchen noch Übung.') : lob}</h1><p class="muted">${lead}</p>`;
+  }
   // Ein klarer nächster Schritt: Fehler wiederholen, sonst noch eine Runde (Zuordnen: dieselben Wörter schreiben); „Fertig“ führt zurück.
   const acts = [];
-  if (s.missed.length) acts.push(['data-action="retry"', `Fehler wiederholen (${s.missed.length})`]);
+  if (s.missed.length) acts.push(['data-action="retry"', `Fehler wiederholen (${needN})`]);
   if (s.mode === 'match') acts.push(['data-extra="match-write"', 'Diese Wörter schreiben']);
   else if (s.pool?.length) acts.push(['data-action="again"', 'Noch eine Runde']);
   acts.push(['data-action="leave"', 'Fertig']);
+  const headNeed = newN ? (knownWords.length ? need : needNew) : ergebnisLob(s.good, n) === 'Bleib dran!' ? '' : need;
   $('main').innerHTML =
-    `<section class="round-result erg glass" style="border-radius:26px"><div class="eyebrow">${esc(kind)}</div>${ergebnisMedaille(s.good, n)}<h1>${ergebnisLob(s.good, n)}</h1><p class="muted">${lead}</p>${s.mode === 'mix' ? mixSummaryHTML(s) : ''}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Hilfe: Es kommt bald wieder.' : s.assisted + ' Wörter mit Hilfe: Sie kommen bald wieder.'}</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${acts.map(([a, t], i) => `<button class="button ${i ? 'secondary' : 'primary'}" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result erg glass" style="border-radius:26px" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${head}${s.mode === 'mix' ? mixSummaryHTML(s) : ''}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Hilfe: Es kommt bald wieder.' : s.assisted + ' Wörter mit Hilfe: Sie kommen bald wieder.'}</p>` : ''}${headNeed}${roundReviewHTML(s)}<div class="session-actions">${acts.map(([a, t], i) => `<button class="button ${i ? 'secondary' : 'primary'}" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-nav],[data-action=flip]');
@@ -817,10 +891,19 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.rate) {
     const good = b.dataset.rate === 'yes',
-      w = session.words[session.index];
-    rateWord(w, good, 'self');
-    if (good) session.good++;
-    else session.missed.push(w);
+      w = session.words[session.index],
+      kind = sessionKind(session);
+    if (isRepeat(session)) secondTry(session, w, good, 'self');
+    else {
+      // Kennenlernen (neues Wort in Gemischt): „Gewusst“ zählt wie Erkennen, die Stufe bleibt (LP-3)
+      if (kind === 'kennen' && good) mixRecognized(w);
+      else rateWord(w, good, 'self');
+      if (good) session.good++;
+      else {
+        session.missed.push(w);
+        requeueWord(session, w, kind);
+      }
+    }
     session.index++;
     session.flipped = false;
     return renderSession();
@@ -865,34 +948,45 @@ document.addEventListener('click', e => {
     session.usedHint = false;
     session.hint = '';
     session.draft = '';
+    session.wrongInput = '';
+    session.againNow = false;
     return renderSession();
   }
   if (a === 'reveal') {
     const w = session.words[session.index];
     session.checked = true;
     session.correct = false;
+    session.wrongInput = '';
     session.feedback = 'Das übst du noch. Die Lösung lautet:';
-    rateWord(w, false, 'checked');
-    session.missed.push(w);
+    if (isRepeat(session)) secondTry(session, w, false, 'checked');
+    else {
+      rateWord(w, false, 'checked');
+      session.missed.push(w);
+      session.againNow = requeueWord(session, w, sessionKind(session));
+    }
     return renderSession();
   }
   if (a === 'retry') {
     const pool = session.pool;
-    start(session.missed, session.mode);
+    start([...new Map(session.missed.map(w => [w.id, w])).values()], session.mode);
     if (session) session.pool = pool;
     return;
   }
-  if (a === 'again') return start(session.pool, session.mode);
-  if (a === 'due')
-    return start(
-      allTrainingWords().filter(w => records[w.id]?.due <= nowDate()),
-      'cards'
-    );
-  if (a === 'difficult')
-    return start(
-      allTrainingWords().filter(w => records[w.id]?.difficult),
-      'cards'
-    );
+  // „Noch eine Runde“ nach „Für heute üben“: neue Empfehlung (fällige zuerst, sonst Lektion der Klasse)
+  if (a === 'again') return session.meta?.src?.rec && typeof startRecommended === 'function' ? startRecommended() : start(session.pool, session.mode);
+  // „Mein Fortschritt“: fällige (älteste zuerst) bzw. schwierige Wörter – gemischt wie „Für heute üben“ (LP-4, LP-14)
+  if (a === 'due') {
+    const due = dueByDate(lernWoerter().filter(w => records[w.id]?.due <= nowDate()));
+    start(due.slice(0, config.count), 'mix', { label: 'Fällige Wörter wiederholen', sub: 'Wörter mit Wiederholungstermin' });
+    if (session) session.pool = due;
+    return;
+  }
+  if (a === 'difficult') {
+    const hard = dueByDate(lernWoerter().filter(w => records[w.id]?.difficult));
+    start(hard.slice(0, config.count), 'mix', { label: 'Schwierige Wörter', sub: 'Zuletzt nicht gewusst' });
+    if (session) session.pool = hard;
+    return;
+  }
   if (a === 'reset-progress') {
     if (
       confirm('Den Lernstand im aktuellen Profil zurücksetzen? Andere Profile bleiben erhalten.')
@@ -962,6 +1056,10 @@ document.addEventListener('change', e => {
     save('ecco-look-v1', prefs);
   }
   if (el.id === 'verb-select') verbs();
+});
+// Akzent-Tasten (verbs.js vbKeys) schreiben ins Wortschatz-Feld
+document.addEventListener('focusin', e => {
+  if (e.target.id === 'answer' && typeof vbLastInput !== 'undefined') vbLastInput = e.target;
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'answer' && session) {

@@ -707,7 +707,7 @@ const submit = async (page, how) => {
     /* Wortschatz-Runde bis zum Ergebnis; wrongFirst: erste Antwort falsch (für „Schwierige Wörter noch einmal“). */
     async function vocabRound(mode, wrongFirst) {
       for (let k = 0; k < 200; k++) {
-        if (await page.locator('.round-result').count()) return (await page.getAttribute('.round-result .erg-medal', 'aria-label')).replace(/^(\d+) von (\d+) richtig$/, '$1 / $2');
+        if (await page.locator('.round-result').count()) return (await page.getAttribute('.round-result', 'data-erg')).replace(/^(\d+)\/(\d+)$/, '$1 / $2'); // Build 8: erste Versuche (Medaille nur bei schon geübten Wörtern)
         if (mode === 'match') {
           const m = await page.evaluate(() => ({ ids: session.match.words.map(w => w.id), solved: session.match.solved }));
           if (m.solved.length === m.ids.length) {

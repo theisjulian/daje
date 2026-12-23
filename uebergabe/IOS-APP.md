@@ -44,6 +44,11 @@ nur für Konto/Klassensitzungen (Supabase), YouTube-Videos, Audiodateien fremder
 2. **Tägliche Erinnerung** (lokale Mitteilung, `@capacitor/local-notifications`): Einstellungen → Üben → Erinnerung
    „täglich“ mit Uhrzeit (iOS-Zeitrad). Die Erlaubnis fragt iOS erst beim Einschalten. Text: „Daje! 10 Wörter für heute.“
    (Zahl = eigenes Tagesziel). Keine Server-Pushs. Nur in der App sichtbar.
+   Ab Build 8: keine täglich wiederholte Mitteilung mehr, sondern einzelne Mitteilungen für die nächsten 14 Tage
+   (IDs 7310–7323, `schedule.on` mit Jahr/Monat/Tag/Uhrzeit; die alte ID 7301 wird immer gelöscht). Ist das Tagesziel
+   heute schon erreicht, entfällt die heutige (Ereignis `daje:tagesziel` aus `features.js addActivity` → `planRemind`).
+   Neu geplant beim Start, beim Zurückkehren in die App (`visibilitychange`) und beim Erreichen des Ziels. Wer die App
+   14 Tage nicht öffnet, bekommt danach keine Erinnerung mehr (bewusst: kein Drängeln). **Nur auf dem Gerät prüfbar.**
 3. **Haptik** (`@capacitor/haptics`): leichtes Erfolgs- bzw. Hinweis-Feedback nach dem Korrigieren (Vokabeln, Hör- und
    Grammatikübungen, Verben, Zahlen), ein leichter Tipp beim Umdrehen einer Karteikarte. Aus bei „Bewegung reduzieren“.
 4. **Teilen-Menü** statt Downloads: PDF-Arbeitsblätter, Word-Arbeitsblätter, Sicherungsdatei des Lernstands,

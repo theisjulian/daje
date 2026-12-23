@@ -175,9 +175,10 @@ function check(phone) {
     // 3b. Ergebnis einer Wortschatz-Runde: Medaille mit Namen, Ergebnis in der Live-Region
     await page.evaluate(() => { nav('lernen'); config.mode = 'cards'; document.querySelector('[data-action="start"]')?.click(); session.index = session.words.length; renderSession(); });
     await page.waitForTimeout(700);
-    const erg = await page.evaluate(() => ({ medal: document.querySelector('.erg-medal')?.getAttribute('aria-label') || '', said: document.getElementById('sr-live')?.textContent || '', h1: document.querySelectorAll('#main h1').length }));
-    ok(/von \d+ richtig/.test(erg.medal), `${D}: Ergebnis-Medaille ohne Namen („${erg.medal}“)`);
-    ok(erg.said.includes(erg.medal), `${D}: Rundenergebnis nicht in der Live-Region („${erg.said}“)`);
+    const erg = await page.evaluate(() => ({ medal: document.querySelector('.erg-medal')?.getAttribute('aria-label') || '', head: document.querySelector('.round-result h1')?.textContent || '', said: document.getElementById('sr-live')?.textContent || '', h1: document.querySelectorAll('#main h1').length }));
+    // Build 8: Runde nur mit neuen Wörtern zeigt „n neue Wörter kennengelernt“ ohne Medaille; sonst Medaille mit Namen
+    ok(erg.medal ? /von \d+ richtig/.test(erg.medal) : /neue(s)? W(ö|o)rt(er)? kennengelernt/.test(erg.head), `${D}: Ergebnis-Medaille ohne Namen („${erg.medal}“)`);
+    ok(erg.said.includes(erg.medal || erg.head), `${D}: Rundenergebnis nicht in der Live-Region („${erg.said}“)`);
     ok(erg.h1 === 1, `${D}: Rundenergebnis mit ${erg.h1} h1`);
 
     // 4. Fokus nach dem Seitenwechsel: h1 der neuen Ansicht

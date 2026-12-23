@@ -27,6 +27,22 @@
     const m = x.match(/^(il|lo|la|i|gli|le|un|uno|una)\s+(.+)$/) || x.match(/^(l'|un')\s*(.+)$/);
     return m ? { art: m[1], def: IT_ART[m[1]][0], g: IT_ART[m[1]][1], n: IT_ART[m[1]][2], body: m[2] } : { art: '', body: x };
   }
+  // Form des Artikels nach dem Anlaut: lo/uno/gli vor s + Konsonant, z, gn, ps, pn, x, y; l’ (Mehrzahl gli) vor Vokal; un’ vor Vokal (weiblich).
+  const LO_START = /^(?:s[^aeiouàèéìòù\s]|z|gn|ps|pn|x|y[aeiou]|i[aeiou])/;
+  const VOWEL_START = /^(?:[aeiouàèéìòù]|h[aeiou])/;
+  function articleFor(def, g, n, body) {
+    const lo = LO_START.test(body),
+      v = VOWEL_START.test(body) && !/^i[aeiou]/.test(body);
+    if (g === 'm') {
+      if (def === 'd') return n === 'p' ? (lo || v ? 'gli' : 'i') : lo ? 'lo' : v ? "l'" : 'il';
+      return n === 'p' ? null : lo ? 'uno' : 'un';
+    }
+    if (g === 'f') {
+      if (def === 'd') return n === 'p' ? 'le' : v ? "l'" : 'la';
+      return n === 'p' ? null : v ? "un'" : 'una';
+    }
+    return null;
+  }
   function oneEdit(a, b) {
     if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false;
     if (a === b) return false;
@@ -55,21 +71,109 @@
     return edits + (a.length - i) + (b.length - j) <= 1;
   }
   // Aus einer gedruckten Angabe alle zulässigen Schreibweisen ableiten:
-  // "la signora / il signore" -> beide Teile, "die (Bade-)Wanne" -> mit und ohne Klammer.
-  function variantsOf(text) {
+  // "la signora / il signore" -> beide Teile, "die (Bade-)Wanne" -> mit und ohne Klammer,
+  // "biondo/-a" -> biondo, bionda; "il/la ragazzo/-a" -> il ragazzo, la ragazza (Artikel und Endung gepaart, nicht „la ragazzo“);
+  // "tra/fra", "lui/lei" -> jede Form; "der/die Lehrer/in" -> der Lehrer, die Lehrerin; Platzhalter (qn/qs, jdn/etw.) dürfen fehlen.
+  const ART_PAIRS = /^(il|lo|la|l['’]|i|gli|le|un|uno|una|un['’]|der|die|das|ein|eine)$/i;
+  function suffixed(base, suf, lang) {
+    const m = base.match(/^(.*?)([^\p{L}]*)$/u),
+      core = m[1],
+      tail = m[2];
+    if (!core) return null;
+    if (lang === 'de' && /^(in|innen)$/.test(suf)) return core.replace(/e$/, '') + suf + tail;
+    if (lang === 'de' && /^(r|s|n|e|en|er|es)$/.test(suf)) return core + suf + tail;
+    if (suf.length > 4) return null; // „weggehen/-fahren“ u. Ä.: nicht raten
+    return (/[aeiouàèéìòù]$/i.test(core) ? core.slice(0, -1) : core) + suf + tail;
+  }
+  function slashAlts(tok, lang) {
+    const parts = tok.split('/');
+    if (parts.length < 2 || parts.some(p => !p)) return [tok];
+    const base = parts.find(p => !/-$/.test(p)) || parts[0],
+      out = [];
+    const full = p => {
+      // „boy-/girl-scout“: Vorsilbe mit Bindestrich wird mit dem Rest des letzten Teils ergänzt
+      const last = parts[parts.length - 1];
+      if (/-$/.test(p)) return last.includes('-') && !last.startsWith('-') ? p + last.slice(last.indexOf('-') + 1) : null;
+      return p;
+    };
+    const b0 = full(parts[0]);
+    if (b0) out.push(b0);
+    for (const p of parts.slice(1)) {
+      if (!/\p{L}/u.test(p)) continue; // „posto!/?“: nur Satzzeichen
+      const suf = p.match(/^-(\p{L}+)([^\p{L}]*)$/u);
+      if (suf) {
+        const v = suffixed(base, suf[1], lang);
+        if (v) out.push(v + suf[2]);
+        continue;
+      }
+      if (lang === 'de' && /^(in|innen)$/.test(p) && base.length >= 4) {
+        out.push(suffixed(base, p, lang));
+        continue;
+      }
+      if (lang === 'de' && /^(r|s)$/.test(p) && /e$/.test(base)) {
+        out.push(base + p);
+        continue;
+      }
+      const f = full(p);
+      if (f) out.push(f);
+    }
+    return out.length ? [...new Set(out)] : [tok];
+  }
+  function expandSlashes(text, lang) {
+    const toks = text.split(/\s+/);
+    const idx = toks.map((t, i) => (/\p{L}[^\s]*\/|\/[^\s]*\p{L}/u.test(t) ? i : -1)).filter(i => i >= 0);
+    if (!idx.length) return [text];
+    const alts = toks.map((t, i) => (idx.includes(i) ? slashAlts(t, lang) : [t]));
+    // Artikelpaar (il/la, der/die …) und ein Nomen mit ebenso vielen Formen: paarweise, nicht über Kreuz
+    const art = idx.find(i => alts[i].length > 1 && alts[i].every(a => ART_PAIRS.test(a)));
+    const zip = art === undefined ? [] : idx.filter(i => i !== art && alts[i].length === alts[art].length);
+    if (zip.length) zip.unshift(art);
+    let out = [[]];
+    const zipN = zip.length ? alts[zip[0]].length : 0;
+    if (zip.length) out = Array.from({ length: zipN }, () => []);
+    toks.forEach((t, i) => {
+      if (zip.includes(i)) out.forEach((o, k) => o.push(alts[i][k]));
+      else out = out.flatMap(o => alts[i].map(a => [...o, a]));
+      if (out.length > 64) out = out.slice(0, 64);
+    });
+    return out.map(o => o.join(' '));
+  }
+  // Platzhalter: „avere bisogno di qn/qs“ -> „avere bisogno di“, „jdn/etw. schätzen“ -> „schätzen“
+  const PLACEHOLDER = /^(?:qn|qs|qc|qd|q\.?c\.|jd|jdn|jdm|jds|jmd|jmdn|jmdm|jdm\.|jdn\.|etw\.?)$/i;
+  function stripPlaceholders(t) {
+    const toks = t.split(/\s+/),
+      ph = x => PLACEHOLDER.test((x || '').replace(/[,;]$/, ''));
+    // nur am Anfang oder am Ende („jdn/etw. schätzen“, „pieno di qs“), nicht mitten im Satz („auf jdn verzichten“)
+    while (toks.length && ph(toks[0])) toks.shift();
+    for (;;) {
+      if (toks.length && ph(toks[toks.length - 1])) toks.pop();
+      else if (toks.length > 1 && toks[toks.length - 2] === '+' && /^(?:inf|sg|pl|agg|sost)\.?$/i.test(toks[toks.length - 1])) toks.length -= 2;
+      else break;
+    }
+    return toks.join(' ');
+  }
+  function variantsOf(text, lang = 'it') {
     const out = new Set([String(text)]);
     for (const t of [...out]) {
       const noParen = t.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ');
       if (noParen.trim()) out.add(noParen.trim());
     }
     for (const t of [...out]) if (/ \/ |;/.test(t)) t.split(/ \/ |;/).forEach(p => p.trim() && out.add(p.trim()));
-    return [...out];
+    // „antico/-a, antichi/-e“, „il/la musicista, i musicisti“: die Grundform vor dem ersten Komma zählt
+    const heads = new Set();
+    for (const t of [...out]) if (t.includes('/') && t.includes(', ')) heads.add(t), out.add(t.slice(0, t.indexOf(', ')).trim());
+    for (const t of [...out]) if (t.includes('/') && !heads.has(t) && !t.includes('(')) expandSlashes(t, lang).forEach(v => v.trim() && out.add(v.trim()));
+    for (const t of [...out]) {
+      const s = stripPlaceholders(t);
+      if (s && s !== t && /\p{L}{2}/u.test(s)) out.add(s);
+    }
+    return [...out].filter(v => !/^\+/.test(v));
   }
   function compare(word, raw, reverse = false, siblings = []) {
     const value = norm(raw),
+      lang = reverse ? 'de' : word.language || 'it',
       base = reverse ? word.translations : [word.target, ...(word.acceptedAnswers || [])],
-      answers = [...new Set(base.flatMap(variantsOf).map(norm))].filter(Boolean),
-      lang = reverse ? 'de' : word.language || 'it';
+      answers = [...new Set(base.flatMap(t => variantsOf(t, lang)).map(norm))].filter(Boolean);
     if (answers.includes(value)) return { status: 'correct', kind: 'exact' };
     if (value.includes("'") && answers.some(a => accentApos(a) === value)) return { status: 'correct', kind: 'apostrophe' };
     if (reverse) {
@@ -87,7 +191,16 @@
             const gA = A.g || wg,
               gV = V.g || gA;
             if ((gA && gV && gA !== gV) || A.n !== V.n) return { status: 'hint', kind: 'article_wrong' };
-            return V.def === A.def ? { status: 'correct', kind: 'exact' } : { status: 'correct', kind: 'article_indef' };
+            // il zaino, la amica, i studenti: Geschlecht und Zahl stimmen, die Form des Artikels nicht (lo/l’/gli/uno/un’)
+            if (V.def === A.def) {
+              if (V.art !== A.art) return { status: 'hint', kind: 'article_form' };
+              return { status: 'correct', kind: 'exact' };
+            }
+            const want = articleFor(V.def, gA, V.n, V.body),
+              wantA = articleFor(A.def, gA, A.n, A.body);
+            // Regel nur anwenden, wenn sie zur gedruckten Form passt (Ausnahmen wie „il whisky“ bleiben unberührt)
+            if (want && wantA === A.art && V.art !== want) return { status: 'hint', kind: 'article_form' };
+            return { status: 'correct', kind: 'article_indef' };
           }
         }
       }
@@ -136,6 +249,13 @@
     if (kind === 'article') return 'Das Wort stimmt. Welcher Artikel gehört dazu?';
     if (kind === 'article_wrong')
       return 'Das Wort stimmt, aber der Artikel passt nicht. Prüfe Geschlecht (männlich/weiblich) und Zahl (Einzahl/Mehrzahl).';
+    if (kind === 'article_form') {
+      const g = splitIt(norm(String(word.target || '')));
+      const f = g.g === 'f' || (!g.g && word.grammar?.gender === 'feminine');
+      return f
+        ? 'Fast: Das Wort stimmt, aber die Form des Artikels nicht. Vor Vokal steht l’ (unbestimmt un’).'
+        : 'Fast: Das Wort stimmt, aber die Form des Artikels nicht. Vor s + Konsonant, z, gn, ps, x und y steht lo (unbestimmt uno, Mehrzahl gli), vor Vokal l’ (Mehrzahl gli).';
+    }
     if (kind === 'gender')
       return 'Fast: Prüfe die Endung. Ist das Wort männlich oder weiblich?';
     if (kind === 'accent') return 'Fast: Prüfe die Akzente. Sie können die Bedeutung verändern.';

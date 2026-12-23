@@ -85,3 +85,38 @@ console.log('Toleranz und Hinweise passed.');
   assert.notEqual(compare({ target: "un po'", language: 'it', translations: ['ein bisschen'] }, 'un pò').status, 'correct');
   console.log('Akzent als Apostroph passed.');
 }
+// Build 8 (Wortschatz): Artikelform (lo/l’/gli/uno/un’) und Einträge mit „/“ (biondo/-a, tra/fra, il/la ragazzo/-a).
+{
+  const G = require('../dist/grading.js');
+  const n = (t, g) => ({ target: t, language: 'it', translations: ['x'], grammar: { partOfSpeech: 'noun', gender: g }, answerPolicy: { article: 'required', typo: 'hint' } });
+  const kind = (w, a) => G.compare(w, a).kind;
+  const st = (w, a) => G.compare(w, a).status;
+  // falsche Artikelform bei richtigem Geschlecht: Hinweis, nicht richtig
+  for (const [t, g, a] of [['lo zaino', 'masculine', 'il zaino'], ['lo studente', 'masculine', 'il studente'], ['lo sport', 'masculine', 'il sport'], ['lo zio', 'masculine', 'il zio'], ['l’amica', 'feminine', 'la amica'], ['l’amico', 'masculine', 'lo amico'], ['l’amico', 'masculine', 'il amico'], ['gli studenti', 'masculine', 'i studenti'], ['il negozio', 'masculine', 'lo negozio'], ['lo zaino', 'masculine', 'un zaino'], ['l’amica', 'feminine', 'una amica'], ['il negozio', 'masculine', 'uno negozio']]) {
+    assert.equal(st(n(t, g), a), 'hint', t + ' ← ' + a);
+    assert.equal(kind(n(t, g), a), 'article_form', t + ' ← ' + a);
+  }
+  // richtige Formen bleiben richtig
+  for (const [t, g, a] of [['lo zaino', 'masculine', 'lo zaino'], ['lo zaino', 'masculine', 'uno zaino'], ['l’amica', 'feminine', "un'amica"], ['l’amico', 'masculine', 'un amico'], ['lo yogurt', 'masculine', 'uno yogurt'], ['l’hotel', 'masculine', 'un hotel'], ['gli studenti', 'masculine', 'gli studenti']]) assert.equal(st(n(t, g), a), 'correct', t + ' ← ' + a);
+  assert.equal(kind(n('le amiche', 'feminine'), 'la amiche'), 'article_wrong'); // Zahl falsch: wie bisher
+  assert.match(G.hint(n('lo zaino', 'masculine'), 'article_form'), /lo.*z.*l’/);
+  assert.match(G.hint(n('l’amica', 'feminine'), 'article_form'), /Vokal.*l’/);
+  // Schrägstrich: jede Form richtig
+  const adj = t => ({ target: t, language: 'it', translations: ['x'] });
+  for (const [t, ok] of [['biondo/-a', ['biondo', 'bionda', 'biondo/-a']], ['carino/-a', ['carino', 'carina']], ['fra/tra', ['fra', 'tra']], ['tra/fra', ['tra', 'fra']], ['siciliano/-a', ['siciliano', 'siciliana']], ['il/la letterato/-a', ['il letterato', 'la letterata']], ['il/la secchione/-a', ['il secchione', 'la secchiona']], ['l’avvocato/-essa', ["l'avvocato", "l'avvocatessa"]], ['antico/-a, antichi/-e', ['antico', 'antica']], ['il/la campione/campionessa', ['il campione', 'la campionessa']], ['lui/lei', ['lui', 'lei']], ['avere bisogno di qn/qs', ['avere bisogno di']], ['È molto/troppo salato/-a.', ['è molto salato', 'è troppo salata']], ['il/la cantante lirico/-a', ['la cantante lirica']]])
+    for (const a of ok) assert.equal(st(adj(t), a), 'correct', t + ' ← ' + a);
+  // keine falschen Paare: Artikel und Endung gehören zusammen; nichts Beliebiges
+  assert.notEqual(st(adj('il/la ragazzo/-a'), 'la ragazzo'), 'correct');
+  assert.notEqual(st(adj('il/la ragazzo/-a'), 'il ragazza'), 'correct');
+  assert.notEqual(st(adj('biondo/-a'), 'biondi'), 'correct');
+  assert.notEqual(st(adj('biondo/-a'), 'a'), 'correct');
+  assert.notEqual(st(adj('fra/tra'), 'fratra'), 'correct');
+  assert.notEqual(st(adj('lui/lei'), 'lui lei'), 'correct');
+  assert.notEqual(st(adj('avere bisogno di qn/qs'), 'avere'), 'correct');
+  // Deutsch (Richtung Italienisch → Deutsch)
+  const de = t => ({ target: 'x', language: 'it', translations: [t] });
+  for (const [t, ok] of [['der/die Lehrer/in', ['der Lehrer', 'die Lehrerin', 'Lehrerin']], ['der/die Nachbar/-in', ['die Nachbarin']], ['jede/r/s', ['jeder', 'jedes', 'jede']], ['er/sie/es möchte', ['sie möchte', 'es möchte']], ['jdn/etw. schätzen', ['schätzen']]])
+    for (const a of ok) assert.equal(G.compare(de(t), a, true).status, 'correct', t + ' ← ' + a);
+  assert.notEqual(G.compare(de('er/sie/es möchte'), 'eres möchte', true).status, 'correct');
+  console.log('Artikelform und Schrägstrich-Varianten passed.');
+}

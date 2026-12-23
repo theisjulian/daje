@@ -155,7 +155,8 @@ function sectionHead(eyebrow, title, linkNav, linkText) {
 /* ---------- Startseite ---------- */
 
 function dueWordCount() {
-  return allTrainingWords().filter(w => records[w.id]?.due <= nowDate()).length;
+  // ohne die alten Doppel der Grundliste (features.js lernWoerter, Build 8)
+  return (typeof lernWoerter === 'function' ? lernWoerter() : allTrainingWords()).filter(w => records[w.id]?.due <= nowDate()).length;
 }
 
 function nextLessons(list, limit) {
@@ -790,7 +791,7 @@ function questionHTML(x, q, index, state) {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
       const ok = sameAnswer(g.acceptedAnswers, val);
-      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(ok)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" lang="${x.language}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(ok)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" lang="${x.language}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Lücke ${n}">`;
     };
     let n = 0;
     let html = '';
@@ -832,7 +833,7 @@ function questionHTML(x, q, index, state) {
     const html = gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
-      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Lücke ${n}">`;
     });
     field = `<ul class="note-lines" lang="${x.language}">${html.split('\n').filter(l => l.trim()).map(l => `<li>${l}</li>`).join('')}</ul>`;
   } else if (q.type === 'error_correction')
@@ -841,7 +842,7 @@ function questionHTML(x, q, index, state) {
       `<p class="gap-text ec-text" lang="${x.language}">${gapHTML(q.text, (id, n) => {
         const e = q.errors.find(v => v.id === id);
         const val = ownPart(parts, id) ? parts[id] : '';
-        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(e.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(e.acceptedAnswers)}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
+        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(e.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(e.acceptedAnswers)}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
       })}</p>`;
   else if (q.type === 'table_fill')
     field = `<div class="tbl-wrap"><table class="fill-table" lang="${x.language}"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
@@ -851,7 +852,7 @@ function questionHTML(x, q, index, state) {
             .map((c, k) => {
               if (typeof c === 'string') return `<td>${esc(c)}</td>`;
               const val = ownPart(parts, c.id) ? parts[c.id] : '';
-              return `<td><input class="gap cell${mark(sameAnswer(c.acceptedAnswers, val))}" data-listen-part="${q.id}" data-part="${c.id}" value="${esc(val)}" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${esc(q.columns[k])}"></td>`;
+              return `<td><input class="gap cell${mark(sameAnswer(c.acceptedAnswers, val))}" data-listen-part="${q.id}" data-part="${c.id}" value="${esc(val)}" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="${esc(q.columns[k])}"></td>`;
             })
             .join('')}</tr>`
       )
@@ -874,7 +875,7 @@ function questionHTML(x, q, index, state) {
       })
       .join('');
   else if (q.type === 'open_answer')
-    field = `<label class="field answer-field"><span>Deine Antwort</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${x.language}">${esc(value)}</textarea></label>`;
+    field = `<label class="field answer-field"><span>Deine Antwort</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${x.language}" autocorrect="off" spellcheck="false">${esc(value)}</textarea></label>`;
   else
     field = `<label class="field answer-field"><span>Deine Antwort</span><input data-listen-answer="${q.id}" value="${esc(value)}" maxlength="1000" lang="${x.language}" autocomplete="off" placeholder="Kurz antworten"></label>`;
   const key =
