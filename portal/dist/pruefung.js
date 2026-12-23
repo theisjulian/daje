@@ -168,11 +168,14 @@
       return x && typeof klLinkDialog === 'function' && klLinkDialog(x.ids.filter(id => findTask(id)), x.title);
     }
     if (b.dataset.esDel) {
-      if (!confirm('Diese Übungsprüfung löschen? Die einzelnen Übungen bleiben erhalten.')) return;
-      const d = esState();
-      d.esami = d.esami.filter(x => x.id !== b.dataset.esDel);
-      save(ES_KEY, d);
-      return pruefungPage();
+      const del = b.dataset.esDel;
+      return dajeFrage({ titel: 'Übungsprüfung löschen?', text: 'Die einzelnen Übungen bleiben erhalten.', ok: 'Löschen', destruktiv: true }).then(ja => {
+        if (!ja) return;
+        const d = esState();
+        d.esami = d.esami.filter(x => x.id !== del);
+        save(ES_KEY, d);
+        return pruefungPage();
+      });
     }
     if (b.dataset.ptLevel) {
       save(PT_KEY, { ...ptState(), level: b.dataset.ptLevel });
@@ -184,12 +187,14 @@
       if (!set || typeof ovrSave !== 'function') return;
       const pkgs = set.ids.map(id => editorState.items.find(i => i.payload?.id === id)?.payload).filter(Boolean);
       if (!pkgs.length) return toast('In diesem Satz ist keine fertige Übung.');
-      if (!confirm(`${plural(pkgs.length, 'Übung', 'Übungen')} im Prüfungstraining für alle freigeben?`)) return;
-      b.disabled = true;
-      Promise.all(pkgs.map(p => ovrSave(p)))
-        .then(() => toast('Freigegeben: im Prüfungstraining für alle sichtbar.'))
-        .catch(err => toast('Freigabe hat nicht geklappt: ' + err.message))
-        .finally(() => (b.disabled = false));
+      return dajeFrage({ titel: 'Für alle freigeben?', text: `${plural(pkgs.length, 'Übung', 'Übungen')} im Prüfungstraining für alle freigeben?`, ok: 'Freigeben' }).then(ja => {
+        if (!ja) return;
+        b.disabled = true;
+        Promise.all(pkgs.map(p => ovrSave(p)))
+          .then(() => toast('Freigegeben: im Prüfungstraining für alle sichtbar.'))
+          .catch(err => toast('Freigabe hat nicht geklappt: ' + err.message))
+          .finally(() => (b.disabled = false));
+      });
     }
   });
 

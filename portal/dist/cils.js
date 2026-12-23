@@ -833,13 +833,15 @@ if (typeof document !== 'undefined') {
       if (typeof klLinkDialog === 'function') return klLinkDialog(cilsLive(s), 'CILS ' + s.level + (t ? ' · ' + t.it : '') + (s.tema ? ' · ' + s.tema : ''));
     }
     if (b.dataset.cilsDel) {
-      if (!confirm('Diese CILS-Übungen löschen?')) return;
       const s = st(b.dataset.cilsDel);
-      editorState.items = editorState.items.filter(i => !s.ids.includes(edId(i)));
-      saveEditorState();
-      CILS.sets = CILS.sets.filter(x => x !== s);
-      cilsSave();
-      return view === 'cils' ? cilsPage() : render();
+      return dajeFrage({ titel: 'CILS-Übungen löschen?', text: 'Diese CILS-Übungen werden auf diesem Gerät gelöscht.', ok: 'Löschen', destruktiv: true }).then(ja => {
+        if (!ja) return;
+        editorState.items = editorState.items.filter(i => !s.ids.includes(edId(i)));
+        saveEditorState();
+        CILS.sets = CILS.sets.filter(x => x !== s);
+        cilsSave();
+        return view === 'cils' ? cilsPage() : render();
+      });
     }
   });
   document.addEventListener('change', e => {

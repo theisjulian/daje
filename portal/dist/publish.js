@@ -146,7 +146,7 @@ async function liveError(r, step) {
     if (!item) return;
     const x = item.payload || item.draft;
     if (!c.token) return (msg.textContent = 'Bitte zuerst den GitHub-Zugang einrichten (Token einfügen).');
-    if (!confirm('„' + x.title + '“ aus dem öffentlichen Katalog entfernen? Deine Fassung hier in der Redaktion bleibt erhalten.')) return;
+    if (!(await dajeFrage({ titel: 'Aus dem öffentlichen Katalog entfernen?', text: '„' + x.title + '“ wird aus dem öffentlichen Katalog entfernt. Deine Fassung hier in der Redaktion bleibt erhalten.', ok: 'Entfernen', destruktiv: true }))) return;
     msg.textContent = 'Wird entfernt …';
     try {
       await checkAccess(c);

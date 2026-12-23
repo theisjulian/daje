@@ -1208,10 +1208,13 @@ document.addEventListener('click', e => {
     return renderStudio();
   }
   if (b.dataset.edQdel !== undefined) {
-    if (!confirm('Diese Aufgabe löschen?')) return;
-    x.questions.splice(Number(b.dataset.edQdel), 1);
-    edCommit();
-    return renderStudio();
+    const qi = Number(b.dataset.edQdel);
+    return dajeFrage({ titel: 'Aufgabe löschen?', text: 'Diese Aufgabe wird aus der Übung entfernt.', ok: 'Löschen', destruktiv: true }).then(ja => {
+      if (!ja) return;
+      x.questions.splice(qi, 1);
+      edCommit();
+      return renderStudio();
+    });
   }
   if (b.dataset.edOpt !== undefined) {
     const q = x.questions[Number(b.dataset.edOpt)];
@@ -1230,16 +1233,15 @@ document.addEventListener('click', e => {
   if (a === 'submit') return edSubmit();
   if (a === 'catalog') return edToggleCatalog();
   if (a === 'export' && edCommit().ok) return downloadJSON(item.payload, item.payload.id + '.json');
-  if (
-    a === 'delete' &&
-    confirm('„' + x.title + '“ endgültig löschen? Das lässt sich nicht rückgängig machen.')
-  ) {
-    editorState.items = editorState.items.filter(y => y !== item);
-    saveEditorState();
-    studioSelection = null;
-    edWork = null;
-    renderStudio();
-  }
+  if (a === 'delete')
+    dajeFrage({ titel: 'Endgültig löschen?', text: '„' + x.title + '“ wird gelöscht. Das lässt sich nicht rückgängig machen.', ok: 'Löschen', destruktiv: true }).then(ja => {
+      if (!ja) return;
+      editorState.items = editorState.items.filter(y => y !== item);
+      saveEditorState();
+      studioSelection = null;
+      edWork = null;
+      renderStudio();
+    });
 });
 function edPreviewWords(p) {
   let d = $('ed-preview-dialog');
@@ -1463,11 +1465,13 @@ document.addEventListener('click', e => {
     if (kiOpen) document.querySelector('.ed-ki')?.scrollIntoView({ block: 'start' });
   } else if (b.hasAttribute('data-ki-copy')) kiCopy();
   else if (b.hasAttribute('data-ki-build')) kiBuild();
-  else if (confirm('Alle Eingaben im Formular löschen?')) {
-    kiForm = { ...kiForm, url: '', start: '', end: '', transcript: '', wishes: '', answer: '' };
-    save(KI_KEY, kiForm);
-    renderStudio();
-  }
+  else
+    dajeFrage({ titel: 'Formular leeren?', text: 'Alle Eingaben im Formular werden gelöscht.', ok: 'Leeren', destruktiv: true }).then(ja => {
+      if (!ja) return;
+      kiForm = { ...kiForm, url: '', start: '', end: '', transcript: '', wishes: '', answer: '' };
+      save(KI_KEY, kiForm);
+      renderStudio();
+    });
 });
 
 /* ---------- Schnellweg: Wortliste mit KI ----------
@@ -1582,11 +1586,13 @@ document.addEventListener('click', e => {
     if (vkOpen) document.querySelector('.ed-ki')?.scrollIntoView({ block: 'start' });
   } else if (b.hasAttribute('data-vk-copy')) vkCopy();
   else if (b.hasAttribute('data-vk-build')) vkBuild();
-  else if (confirm('Alle Eingaben im Formular löschen?')) {
-    vkForm = { ...vkForm, unit: '', section: '', pages: '', text: '', wishes: '', answer: '' };
-    save(VK_KEY, vkForm);
-    renderStudio();
-  }
+  else
+    dajeFrage({ titel: 'Formular leeren?', text: 'Alle Eingaben im Formular werden gelöscht.', ok: 'Leeren', destruktiv: true }).then(ja => {
+      if (!ja) return;
+      vkForm = { ...vkForm, unit: '', section: '', pages: '', text: '', wishes: '', answer: '' };
+      save(VK_KEY, vkForm);
+      renderStudio();
+    });
 });
 
 document.addEventListener('click', e => {
@@ -1836,11 +1842,13 @@ document.addEventListener('click', e => {
     b.setAttribute('aria-pressed', set.has(b.dataset.gkLevel));
   } else if (b.hasAttribute('data-gk-copy')) gkCopy();
   else if (b.hasAttribute('data-gk-build')) gkBuild();
-  else if (confirm('Alle Eingaben im Formular löschen?')) {
-    gkForm = { ...gkForm, topicTitle: '', unit: '', section: '', pages: '', wishes: '', answer: '' };
-    save(GK_KEY, gkForm);
-    renderStudio();
-  }
+  else
+    dajeFrage({ titel: 'Formular leeren?', text: 'Alle Eingaben im Formular werden gelöscht.', ok: 'Leeren', destruktiv: true }).then(ja => {
+      if (!ja) return;
+      gkForm = { ...gkForm, topicTitle: '', unit: '', section: '', pages: '', wishes: '', answer: '' };
+      save(GK_KEY, gkForm);
+      renderStudio();
+    });
 });
 /* Direkt zum passenden KI-Formular (Startseite der Lehrkräfte: „Grammatik mit KI“, „Wortliste mit KI“, „Hörübung mit KI“). */
 document.addEventListener('click', e => {

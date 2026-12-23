@@ -18,6 +18,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium, devices } = require('playwright');
+// Eigene Rückfragen (dajeFrage, Build 10) wie früher confirm() automatisch bestätigen;
+// abschalten mit window.DAJE_FRAGE_MANUELL = true (für Tests der Rückfrage selbst).
+const FRAGE_JA = () =>
+  new MutationObserver(() => {
+    if (window.DAJE_FRAGE_MANUELL) return;
+    document.querySelectorAll('dialog.daje-frage[open]:not([data-auto])').forEach(d => {
+      d.dataset.auto = '1';
+      d.querySelector('[data-frage="ok"]').click();
+    });
+  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
 
 const DIST = path.resolve(path.join(__dirname, '..', 'dist'));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
@@ -400,6 +410,7 @@ const submit = async (page, how) => {
     if (!guest) await ctx.addInitScript(() => (window.DAJE_E2E = true));
     await ctx.addInitScript(IN_PAGE);
     const page = await ctx.newPage();
+    await page.addInitScript(FRAGE_JA);
     page.on('dialog', d => d.accept());
     page.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
     page.on('console', m => {

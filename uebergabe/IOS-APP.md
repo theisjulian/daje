@@ -64,8 +64,9 @@ nur für Konto/Klassensitzungen (Supabase), YouTube-Videos, Audiodateien fremder
    Italienisch → z. B. „Alice (Premium)“ laden. Wiedergabe auch bei stummgeschaltetem Gerät (Audio-Kategorie Playback).
 7. **Natives Gefühl**: nativer Startbildschirm, der nahtlos in die Startanimation übergeht; Statusleiste passt sich
    Hell/Dunkel an; kein Zoomen und kein Nachschwingen der ganzen Seite; kein Tipp-Schleier, keine Textauswahl und kein
-   Link-Kontextmenü auf Bedienelementen; sichere Bereiche (Notch, Home-Indikator); externe Links im In-App-Browser
-   (Safari-Ansicht); iPad in allen Ausrichtungen mit Split View und Slide Over; iPhone im Hochformat; Wischen vom linken
+   Link-Kontextmenü auf Bedienelementen; sichere Bereiche (Notch, Home-Indikator); fremde Links öffnen seit Build 10
+   (R10-09) in Safari außerhalb der App (`window.open` → Capacitors `createWebViewWith` → `UIApplication.shared.open`);
+   iPad in allen Ausrichtungen mit Split View und Slide Over; iPhone im Hochformat; Wischen vom linken
    Rand = Zurück (`allowsBackForwardNavigationGestures` in `DajeDruck.swift`); Inhalt beginnt unter der Statusleiste,
    beim Scrollen liegt ein Glasstreifen darüber (Block „Geräte“ am Ende von `app.css`, nur `html.native-app`).
    Eigene Dateien, die die Web-App in einem neuen Fenster öffnet (Lizenztexte `vendor/…`, CILS-Aufträge
@@ -183,8 +184,8 @@ Nicht geprüft (kein macOS hier):
   (Hörübungen mit fremden Texten sind entfernt), URL Datenschutz `https://theisapps.de/datenschutz.html`,
   Support-URL `https://theisapps.de` (bzw. Kontaktseite), Marketing-URL `https://daje.theisapps.de`.
 - **Altersfreigabe** (neuer Fragebogen): überall „Nein/Keine“; keine nutzergenerierten Inhalte, die andere Nutzer sehen
-  (Klassenergebnisse sieht nur die Lehrkraft), kein Chat; „Uneingeschränkter Webzugang“: Nein (Links öffnen feste
-  Adressen in der Safari-Ansicht, keine Adresseingabe). Erwartet: 4+.
+  (Klassenergebnisse sieht nur die Lehrkraft), kein Chat; „Uneingeschränkter Webzugang“: Nein (fremde Links öffnen
+  seit Build 10 in Safari außerhalb der App, in der App gibt es keinen Browser und keine Adresseingabe). Erwartet: 4+.
 - **Exportkonformität**: `ITSAppUsesNonExemptEncryption = NO` steht in der Info.plist (nur HTTPS über iOS) → keine
   Rückfrage pro Build.
 - **Preis**: kostenlos, alle Länder bzw. DACH. Keine In-App-Käufe.
@@ -245,7 +246,7 @@ Für den Unterricht mit Klassenlinks und QR-Code.
 > Schreiben.
 >
 > HÖRVERSTEHEN
-> Hörübungen mit Videos und Aufnahmen, Fragen in verschiedenen Formaten und Transkript zum Nachlesen.
+> Hörübungen mit Videos und Aufnahmen und Fragen in verschiedenen Formaten.
 >
 > FÜR LEHRKRÄFTE
 > Aufgaben zusammenstellen, als Klassenlink oder QR-Code teilen und Ergebnisse der Klasse sehen. Arbeitsblätter als PDF
@@ -260,6 +261,11 @@ Für den Unterricht mit Klassenlinks und QR-Code.
 > der EU, damit er auf allen Geräten gleich ist.
 >
 > Von theisapps.
+
+**Hinweis Build 10 (R10-04):** „Transkript zum Nachlesen“ gestrichen – nach 7i haben nur noch einzelne Hörübungen
+(2 Einträge in `stock-data.js`) ein Transkript. Die Sätze „Ohne Anmeldung bleibt alles auf deinem Gerät“ und der
+Umfang ohne Konto (derzeit 3 Probeübungen) hängen an der offenen Entscheidung zu R10-01 (Gastmodus) und müssen danach
+angepasst werden, sonst Risiko 2.3.1.
 
 **Neu in dieser Version** (1.0.0): Die erste Ausgabe von daje für iPhone und iPad – mit allen Übungen offline,
 täglicher Erinnerung, Teilen und Drucken von Arbeitsblättern und der Startanimation „Was heißt daje?“.
@@ -290,8 +296,8 @@ Text für App Store Connect → TestFlight → Build 5 → „Was testen?“ (De
 > 8. Drucken: Arbeitsblatt → „Drucken“. Erscheint der iOS-Druckdialog mit der richtigen Vorschau?
 > 9. YouTube: Eine Hörübung mit Video öffnen (Hören → z. B. „Roma: monumenti e luoghi famosi“) und abspielen. Läuft
 >    das Video in der App? Wenn nicht: Funktioniert „Originalquelle öffnen“ darunter?
-> 10. Links: Impressum, Datenschutz und Lizenztexte (Rechtliches) öffnen sich in einer Safari-Ansicht innerhalb der
->     App; „Fertig“ führt zurück.
+> 10. Links: Fremde Seiten (z. B. Impressum, Datenschutz auf theisapps.de) öffnen sich in Safari außerhalb der App;
+>     eigene Lizenztexte (Rechtliches) in einer Safari-Ansicht innerhalb der App, „Fertig“ führt zurück.
 > 11. Neu: Suche (Lupe oben oder Feld auf der Startseite, z. B. „Perfekt“ oder „Lektion 3“), „Weitermachen“ auf der
 >     Startseite, Wahl der Klasse beim ersten Start, Lernjahr 5/6 als ein Reiter (Klasse 12/13).
 >
@@ -324,3 +330,17 @@ Text für App Store Connect → TestFlight → Build 5 → „Was testen?“ (De
 > 2. Verben → Blitzrunde: ins Feld tippen. Bleiben Feld, Akzent-Tasten und „Prüfen“ über der Tastatur sichtbar?
 > 3. Anmelden mit Tastatur: E-Mail und Passwort sichtbar, ohne dass man scrollen muss?
 > 4. iPad mit Tastatur: Tab und Pfeiltasten in einer Lückenübung (il / la / lo), Esc schließt Fenster.
+
+## Build 10 · App & System (12/2026)
+
+- **Tastatur** (`@capacitor/keyboard` 8.0.7, R10-06): `capacitor.config.json` → `plugins.Keyboard.resize = "native"`
+  (die Web-Ansicht wird verkleinert statt verschoben; feste Leisten bleiben über der Tastatur), `native.js` blendet die
+  Formular-Zubehörleiste (Pfeile/„Fertig“) aus. `ios/App/CapApp-SPM/Package.swift` ist mit `npx cap sync ios`
+  neu erzeugt (Paket `CapacitorKeyboard`); `package-lock.json` passt zu `npm ci` im Workflow `ios.yml`.
+- **Rückfragen** (R10-05): alle `confirm/alert/prompt` sind durch `dajeFrage()` (portal/dist/dialogs.js) ersetzt –
+  deutscher Titel, klare Verben, destruktive Aktion rot. Capacitors `UIAlertController` mit „Cancel/Ok“ erscheint nicht mehr.
+- **Fremde Links** (R10-09) in Safari außerhalb der App, eigene Dateien weiter in der Safari-Ansicht.
+- **Auf dem Gerät prüfen** (nicht im Simulator/Browser prüfbar): Tastatur ohne Zubehörleiste, Leisten über der
+  Tastatur (Verben-Blitzrunde, Anmelden), Gummiband in Listen (R10-21: senkrecht wieder an, nicht in Fenstern),
+  kein „hängender Hover“ nach dem Antippen von Karten, Links zu theisapps.de öffnen Safari.
+

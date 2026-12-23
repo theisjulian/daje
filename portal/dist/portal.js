@@ -836,8 +836,12 @@ function portalClick(e) {
   if (b.dataset.audience) {
     // Die Lehrkräfte-Ansicht zeigt Lösungen. Einmal pro Gerät nachfragen, damit Lernende nicht versehentlich wechseln.
     if (b.dataset.audience === 'teach' && portalAudience !== 'teach' && !read('daje-lehrkraft-ok', false)) {
-      if (!confirm('Die Ansicht für Lehrkräfte zeigt Lösungen und Unterrichtsmaterial. Bist du Lehrkraft?')) return;
-      save('daje-lehrkraft-ok', true);
+      return dajeFrage({ titel: 'Bist du Lehrkraft?', text: 'Die Ansicht für Lehrkräfte zeigt Lösungen und Unterrichtsmaterial.', ok: 'Ja, ich bin Lehrkraft', abbrechen: 'Nein' }).then(ja => {
+        if (!ja) return;
+        save('daje-lehrkraft-ok', true);
+        setPortalAudience('teach');
+        refreshAudience();
+      });
     }
     setPortalAudience(b.dataset.audience);
     return refreshAudience();
@@ -944,7 +948,7 @@ function portalClick(e) {
     const code = `<iframe src="${url}" title="${esc(x.title)}" width="100%" height="1000" style="border:0" allow="fullscreen" loading="lazy"></iframe>`;
     (navigator.clipboard?.writeText(code) || Promise.reject())
       .then(() => toast('Einbett-Code kopiert. Direktlink: ' + url))
-      .catch(() => prompt('Einbett-Code zum Kopieren:', code));
+      .catch(() => dajeFrage({ titel: 'Einbett-Code', text: 'Zum Kopieren markieren:', eingabe: { wert: code, nurLesen: true, mehrzeilig: true, label: 'Einbett-Code' }, ok: 'Fertig', abbrechen: null }));
   }
   if (a === 'account') showTheisAccount();
   if (a === 'play-speech') playSpeech();
@@ -955,11 +959,8 @@ function portalClick(e) {
   if (a === 'load-youtube') loadYouTube(currentLesson());
   if (a === 'retry-wrong') retryWrong();
   if (a === 'reset-listening') {
-    if (
-      confirm(
-        'Eine neue Runde beginnen? Das letzte Ergebnis bleibt gespeichert; die aktuellen Antworten werden geleert.'
-      )
-    ) {
+    dajeFrage({ titel: 'Neue Runde beginnen?', text: 'Das letzte Ergebnis bleibt gespeichert; die aktuellen Antworten werden geleert.', ok: 'Neue Runde' }).then(ja => {
+      if (!ja) return;
       const s = lessonProgress();
       s.answers = {};
       s.checked = false;
@@ -969,7 +970,7 @@ function portalClick(e) {
       retryKeep = null;
       persistPortal();
       renderListening();
-    }
+    });
   }
   if (a === 'related-words') {
     const x = currentLesson();
@@ -1000,11 +1001,13 @@ function portalClick(e) {
       toast('Noch keine passende Liste verknüpft. Hier findest du den verfügbaren Wortschatz.');
     }
   }
-  if (a === 'clear-history' && confirm('Den Verlauf in diesem lokalen Lernprofil leeren?')) {
-    portalProfile().history = [];
-    persistPortal();
-    historyPage();
-  }
+  if (a === 'clear-history')
+    dajeFrage({ titel: 'Verlauf leeren?', text: 'Der Verlauf in diesem lokalen Lernprofil wird gelöscht.', ok: 'Leeren', destruktiv: true }).then(ja => {
+      if (!ja) return;
+      portalProfile().history = [];
+      persistPortal();
+      historyPage();
+    });
   if (a === 'studio-load') {
     $('studio-file').value = '';
     $('studio-file').click();
