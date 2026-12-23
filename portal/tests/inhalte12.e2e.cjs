@@ -233,6 +233,24 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  await step('Lehrkraft-Ansicht: jedes Paket mit Quellen-Meta öffnet ohne Fehler, Sammelurheber bleibt ganz (R13-01)', async () => {
+    const { ctx, page } = await fresh();
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    const ids = await page.evaluate(() => { portalAudience = 'teach'; return contentList('grammar').filter(x => (x.sources || []).some(s => s.meta)).map(x => x.id); });
+    assert.ok(ids.length >= 14, 'Pakete mit Quellen-Meta: ' + ids.length);
+    for (const id of ids) {
+      await page.evaluate(i => openListening(i, false), id);
+      await page.waitForTimeout(60);
+    }
+    assert.deepEqual(errs, []);
+    await page.evaluate(() => openListening('g-it13-sprachmittlung-s2', false));
+    await page.waitForTimeout(150);
+    assert.match(await page.evaluate(() => document.body.textContent), /Autorinnen und Autoren: siehe Versionsgeschichte/);
+    assert.match(await page.evaluate(() => DajeKI.apaCite({ author: 'Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)', title: 'T', date: '2026-12-13', site: 'Wikipedia', url: 'https://x' }).text), /^Wikipedia-Autorinnen und -Autoren \(Versionsgeschichte\)/);
+    await ctx.close();
+  });
+
   await browser.close();
   server.close();
   if (problems.length) {

@@ -483,7 +483,7 @@
       .trim()
       .split(/\s+/)
       .filter(Boolean)
-      .map(p => p.split('-').map(x => x[0].toUpperCase() + '.').join('-'))
+      .map(p => p.split('-').filter(Boolean).map(x => x[0].toUpperCase() + '.').join('-'))
       .join(' ');
   function apaAuthor(name) {
     const n = name.trim();
@@ -510,10 +510,14 @@
   function apaCite(meta) {
     const missing = [];
     if (meta.manual) return { text: meta.manual, missing };
-    const authors = String(meta.author || '')
-      .split(/\s*;\s*|\s+(?:und|and|e|&)\s+/)
-      .map(apaAuthor)
-      .filter(Boolean);
+    // Sammelurheber (z. B. „Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)“, Ministerium, Redaktion) nicht zerlegen
+    const rawAuthor = String(meta.author || '');
+    const authors = /\(|Wikipedia|Ministero|Ministerium|Redaktion|Autorinnen|contributors/i.test(rawAuthor)
+      ? [rawAuthor.trim()].filter(Boolean)
+      : rawAuthor
+          .split(/\s*;\s*|\s+(?:und|and|e|&)\s+/)
+          .map(apaAuthor)
+          .filter(Boolean);
     const who = authors.length > 1 ? authors.slice(0, -1).join(', ') + ', & ' + authors[authors.length - 1] : authors[0] || '';
     const date = apaDate(meta.date);
     const title = (meta.title || '').replace(/[.]+$/, '');
