@@ -497,6 +497,7 @@ function teacherHome(list, p) {
       <div class="tdash-quick">
         <button class="tq" data-ws-open="1">${icon('mappe')}<span><b>Stunde planen</b><small>Unterrichtsmappe</small></span></button>
         <button class="tq" data-ws-link>${icon('qr')}<span><b>Klasse starten</b><small>QR-Code für die iPads</small></span></button>
+        <button class="tq" data-ws-vertretung>${icon('verlauf')}<span><b>Vertretungsstunde</b><small>Wiederholung eines Lernjahrs</small></span></button>
         <button class="tq" data-nav="cils">${icon('cils')}<span><b>CILS-Aufgaben erstellen</b><small>mit KI, A1 bis C2</small></span></button>
         <button class="tq" data-nav="redaktion">${icon('ki')}<span><b>Übung erstellen</b><small>mit KI oder selbst</small></span></button>
       </div>
@@ -511,12 +512,12 @@ function teacherHome(list, p) {
       <article class="tdc tdc-live"><header><span class="tdc-ico">${icon('klassen')}</span><div><h2>Klassensitzungen</h2><small>Wer arbeitet woran?</small></div><button class="quiet" data-nav="klassen">Alle</button></header>
         <div id="tdash-live">${user ? '<p class="muted small">Wird geladen …</p>' : '<p class="muted small">Nach der Anmeldung erscheinen hier deine laufenden Sitzungen mit dem Stand jeder Schülerin und jedes Schülers.</p>'}</div></article>
       ${typeof ACC !== 'undefined' && ACC.admin ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Lehrkräfte freischalten</h2><small id="tdash-admin-n">wird geladen …</small></div></header><div id="tdash-admin"></div></article>` : ''}
-      ${user && !(typeof accIsTeacher === 'function' && accIsTeacher()) ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Freischaltung als Lehrkraft</h2><small>${ACC.teacher === 'pending' ? 'Antrag liegt vor' : 'nötig für Klassensitzungen'}</small></div></header><p class="muted small">${ACC.teacher === 'pending' ? 'Sobald dein Konto freigeschaltet ist, kannst du Klassensitzungen starten. Alles andere funktioniert schon.' : 'Material, Mappe, Arbeitsblätter und CILS-Aufgaben kannst du sofort nutzen. Für Klassensitzungen schaltet die Redaktion dich einmal frei.'}</p>${ACC.teacher === 'pending' ? '' : '<div class="tdc-act"><button class="button primary" data-ws-link>Freischaltung beantragen</button></div>'}</article>` : ''}
+      ${user && !(typeof accIsTeacher === 'function' && accIsTeacher()) ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Freischaltung als Lehrkraft</h2><small>${ACC.teacher === 'pending' ? 'Antrag liegt vor' : 'nötig für Klassensitzungen'}</small></div></header><p class="muted small">${ACC.teacher === 'pending' ? 'Die Redaktion prüft jeden Antrag von Hand; eine feste Frist und eine E-Mail dazu gibt es nicht. Sobald du freigeschaltet bist, kannst du hier Klassensitzungen starten. Alles andere funktioniert schon.' : 'Material, Mappe, Arbeitsblätter und CILS-Aufgaben kannst du sofort nutzen. Für Klassensitzungen schaltet die Redaktion dich einmal frei.'}</p>${ACC.teacher === 'pending' ? '' : '<div class="tdc-act"><button class="button primary" data-ws-link>Freischaltung beantragen</button></div>'}</article>` : ''}
       <article class="tdc tdc-mappe"><header><span class="tdc-ico">${icon('mappe')}</span><div><h2>Unterrichtsmappe</h2><small>${mappe.length ? plural(mappe.length, 'Übung', 'Übungen') : 'noch leer'}</small></div><button class="quiet" data-ws-open="1">Öffnen</button></header>
         ${mappe.length ? `<ol class="tlist">${mappe.slice(0, 4).map(x => `<li><button class="quiet" data-lesson="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc(portalLang(x.language))} · ${esc(x.level)}${x.kind === 'grammar' ? ' · ' + esc(x.grammar.topicTitle) : ''}</small></button></li>`).join('')}${mappe.length > 4 ? `<li class="muted small">und ${mappe.length - 4} weitere</li>` : ''}</ol>` : '<p class="muted small">Sammle Übungen mit „In die Mappe“ oder lass dir fünf passende zusammenstellen.</p>'}
         <div class="tdc-act">${mappe.length ? '<button class="button primary" data-ws-link>Klassenlink</button><button class="button secondary" data-ws-print="0">Arbeitsblatt</button>' : '<button class="button primary" data-ws-open="1">Fünf Übungen vorschlagen</button>'}</div></article>
       <article class="tdc tdc-cils"><header><span class="tdc-ico">${icon('cils')}</span><div><h2>CILS-Aufgaben</h2><small>A1 bis C2, für das Prüfungstraining</small></div><button class="quiet" data-nav="cils">Neu</button></header>
-        ${cils || '<p class="muted small">Typ wählen, Auftrag an die KI kopieren, Antwort einfügen.</p><div class="tdc-act"><button class="button primary" data-nav="cils">Übung erstellen</button></div>'}</article>
+        ${cils || '<p class="muted small">Typ wählen, Auftrag an die KI kopieren, Antwort einfügen.</p><div class="tdc-act"><button class="button primary" data-nav="cils">CILS-Aufgabe erstellen</button></div>'}</article>
       <article class="tdc tdc-own"><header><span class="tdc-ico">${icon('ki')}</span><div><h2>Eigene Übungen</h2><small>${own ? plural(own, 'eigene Übung', 'eigene Übungen') : 'aus Text, Buchseite oder Video'}</small></div><button class="quiet" data-nav="redaktion">Alle</button></header>
         <div class="tdc-chips"><button class="chip" data-ed-ki="gk">Grammatik mit KI</button><button class="chip" data-ed-ki="vk">Wortliste mit KI</button><button class="chip" data-ed-ki="ki">Hörübung mit KI</button></div></article>
       <article class="tdc tdc-material"><header><span class="tdc-ico">${icon('grammatik')}</span><div><h2>Material</h2><small>mit Lösungen und Druckfassung</small></div></header>
@@ -1472,6 +1473,29 @@ function ruleHTML(text, lang) {
     .join('');
 }
 const GRAMMAR_LEVELS = { leicht: 'einfach', mittel: 'mittel', schwer: 'schwer' };
+/* Build 9 (N14): Kasten „Für den Unterricht“ auf schmalen Ansichten (iPad Split View, unter 700 px) einklappbar, damit
+   die Aufgabe im ersten Bild beginnt. Standard dort: eingeklappt; Zustand gemerkt (daje-unterricht-kasten-v1).
+   Breiter als 700 px ist der Kasten immer offen (CSS), der Knopf dann unsichtbar. */
+const TB_KEY = 'daje-unterricht-kasten-v1';
+const tbCollapsed = () => {
+  try {
+    return localStorage.getItem(TB_KEY) !== 'offen';
+  } catch {
+    return true;
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-tb-toggle]');
+  if (!b) return;
+  const bar = b.closest('.teacher-bar');
+  const open = bar.classList.contains('is-collapsed');
+  try {
+    localStorage.setItem(TB_KEY, open ? 'offen' : 'zu');
+  } catch {}
+  bar.classList.toggle('is-collapsed', !open);
+  b.setAttribute('aria-expanded', String(open));
+  b.textContent = open ? 'Werkzeuge ausblenden' : 'Werkzeuge zeigen';
+});
 /* Auszeichnungen in Übungstexten (Lesetext, Aufgabenstellung, Antworten, Lücken, Erklärungen, Druck):
    **fett**, *kursiv* oder _kursiv_, __unterstrichen__, ~~durchgestrichen~~, ==markiert==. Alles andere bleibt reiner Text.
    Ohne Lookbehind, damit auch ältere iPads (Safari vor 16.4) die Datei laden. */
@@ -1550,7 +1574,7 @@ function renderListening(preview = false) {
       <section class="l-tasks">
         ${
           teacher && !preview
-            ? `<section class="teacher-bar"><div><b>Für den Unterricht</b><span>Aufgabenblatt, Lösungsschlüssel und Link</span></div><div class="teacher-actions"><button class="button secondary" data-teaching="${esc(x.id)}">Material und Druck</button><button class="button secondary" data-qr-show="${esc(x.id)}">QR-Code zeigen</button>${typeof hwButton === 'function' ? hwButton((gram ? 'g:' : 'l:') + x.id) : ''}${typeof wsButton === 'function' ? wsButton(x.id) : ''}${editorState.items.some(i => edId(i) === x.id) ? `<button class="button secondary" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>` : `<button class="button secondary" data-ed-copy="${esc(x.id)}">Als eigene Übung bearbeiten</button>`}${typeof liveEditButton === 'function' ? liveEditButton(x.id) : ''}<button class="button secondary" data-portal="copy-embed">Einbett-Code kopieren</button><button class="button secondary" data-portal="toggle-key" aria-pressed="${teacherKeyVisible}">${teacherKeyVisible ? 'Lösungen ausblenden' : 'Lösungen einblenden'}</button></div></section>`
+            ? `<section class="teacher-bar${tbCollapsed() ? ' is-collapsed' : ''}"><div><b>Für den Unterricht</b><span>Aufgabenblatt, Lösungsschlüssel und Link</span><button type="button" class="quiet tb-toggle" data-tb-toggle aria-expanded="${!tbCollapsed()}">${tbCollapsed() ? 'Werkzeuge zeigen' : 'Werkzeuge ausblenden'}</button></div><div class="teacher-actions"><button class="button secondary" data-teaching="${esc(x.id)}">Material und Druck</button><button class="button secondary" data-qr-show="${esc(x.id)}">QR-Code zeigen</button>${typeof hwButton === 'function' ? hwButton((gram ? 'g:' : 'l:') + x.id) : ''}${typeof wsButton === 'function' ? wsButton(x.id) : ''}${editorState.items.some(i => edId(i) === x.id) ? `<button class="button secondary" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>` : `<button class="button secondary" data-ed-copy="${esc(x.id)}">Als eigene Übung bearbeiten</button>`}${typeof liveEditButton === 'function' ? liveEditButton(x.id) : ''}<button class="button secondary" data-portal="copy-embed">Einbett-Code kopieren</button><button class="button secondary" data-portal="toggle-key" aria-pressed="${teacherKeyVisible}">${teacherKeyVisible ? 'Lösungen ausblenden' : 'Lösungen einblenden'}</button></div></section>`
             : ''
         }
         ${teacher && !preview ? teacherNotesHTML(x) : ''}

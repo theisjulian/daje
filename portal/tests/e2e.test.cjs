@@ -761,6 +761,8 @@ async function step(name, fn) {
     await pp.click('[data-portal="close-print"]');
     // Einzelne Grammatikübung drucken
     await pp.evaluate(() => openListening('g-ecco1-artikel-sg-m1'));
+    // Build 9 (N14): auf schmalen Ansichten ist der Kasten „Für den Unterricht“ zuerst eingeklappt
+    if (await pp.locator('.teacher-bar.is-collapsed [data-tb-toggle]').isVisible()) await pp.click('[data-tb-toggle]');
     await pp.click('[data-teaching]');
     await pp.click('[data-portal="print-questions"]');
     await pp.waitForSelector('#teaching-print .hb-rule');

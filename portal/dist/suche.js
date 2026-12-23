@@ -135,7 +135,7 @@ const dajeSuche = (() => {
   const item = (attrs, ico, title, sub, lang) =>
     `<li><button class="su-item" ${attrs}><span class="su-ico">${icon(ico)}</span><span class="su-txt"><b${lang ? ` lang="${lang}"` : ''}>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="su-go" aria-hidden="true">›</span></button></li>`;
   const group = (title, rows, more = '') => (rows.length ? `<section class="su-group"><h2>${title}</h2><ul class="su-list">${rows.join('')}</ul>${more}</section>` : '');
-  const gradeOf = b => (b ? b + '. Lernjahr · Klasse ' + (b + 7) : '');
+  const gradeOf = b => (b ? 'Kl. ' + (b + 7) + ' · ' + b + '. Lernjahr' : ''); // L23: überall „Kl. 8 · 1. Lernjahr“
 
   let query = '';
   function results(q) {

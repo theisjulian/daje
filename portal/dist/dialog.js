@@ -26,7 +26,7 @@ function dlgShow({ title, side, paper }) {
   sheet.dataset.title = title;
   dlgStyle(sheet);
   const keepScroll = sheet.querySelector('.dlg-prev')?.scrollTop || 0;
-  sheet.innerHTML = `<div class="dlg-head"><button class="dlg-link" data-portal="close-print">Abbrechen</button><b>${esc(title)}</b><span class="dlg-acts"><button class="dlg-link dlg-tune" data-dlg-side aria-expanded="false">Anpassen</button><button class="dlg-link" data-doc="word">Word<span class="hide-m">-Datei</span></button><button class="dlg-link" data-portal="do-print">Drucken</button><button class="dlg-link strong" data-dlg-pdf>PDF<span class="hide-m"> speichern</span></button></span></div>
+  sheet.innerHTML = `<div class="dlg-head"><button class="dlg-link" data-portal="close-print">Abbrechen</button><b>${esc(title)}</b><span class="dlg-acts"><button class="dlg-link dlg-tune" data-dlg-side aria-expanded="false">Anpassen</button><button class="dlg-link" data-doc="word">Word<span class="hide-m">-Datei</span></button><button class="dlg-link" data-portal="do-print" title="Drucken oder im Druckdialog als PDF mit markierbarem Text sichern">Drucken</button><button class="dlg-link strong" data-dlg-pdf title="PDF als Bild mit festem Dateinamen. Für markierbaren Text: „Drucken“, dann „Als PDF sichern“.">PDF<span class="hide-m"> speichern</span></button></span></div>
   <div class="dlg-grid"><aside class="dlg-side">${side}</aside><div class="dlg-prev"><div class="pages"><div class="paper">${paper}</div></div></div>`;
   document.body.classList.add('previewing-teaching');
   dlgPaginate();
@@ -219,10 +219,16 @@ function hbPaginate() {
     }
     if (src) u.push({ box: 'flow', node: src, h: (foot ? y(foot) : src.getBoundingClientRect().bottom + 8) - y(src), stick: true });
     // Zusammengehöriges zu Blöcken: Titel mit Folgeelement, Quellenzeile/Tabellenfuß mit Vorgänger.
+    // Build 9 (N12): Teilaufgaben a, b, c … einer kurzen Übung der Mappe (data-exg, zusammen höchstens 45 % einer Seite)
+    // bleiben beieinander, statt nach Teil a umzubrechen.
+    const exg = x => (x.box === 'list' && x.node.dataset ? x.node.dataset.exg : '') || '';
+    const exH = {};
+    u.forEach(x => exg(x) && (exH[exg(x)] = (exH[exg(x)] || 0) + x.h));
+    const exShort = g => g && exH[g] <= (INNER - footH - runH) * 0.45;
     const blocks = [];
     u.forEach((x, i) => {
       const prev = u[i - 1];
-      if (blocks.length && (x.stick || (prev && prev.glue))) blocks[blocks.length - 1].push(x);
+      if (blocks.length && (x.stick || (prev && prev.glue) || (prev && exShort(exg(x)) && exg(prev) === exg(x)))) blocks[blocks.length - 1].push(x);
       else blocks.push([x]);
     });
     return { headH: y(body) - y(hb), blocks };
@@ -447,8 +453,47 @@ async function dlgSavePdf(btn) {
       first = false;
       pdf.addImage(c.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
     };
+    // Build 9 (N4): Im geklonten Dokument von html2canvas fehlte gelegentlich das Stylesheet (erste Seite des zweiten PDFs
+    // unformatiert, ohne Lösungskreuze). Deshalb die Regeln der eigenen Stylesheets direkt als <style> in den Klon legen
+    // und prüfen, ob die Seite gestaltet ankommt; sonst einmal neu zeichnen.
+    const cssText = (() => {
+      try {
+        return [...document.styleSheets]
+          .filter(s => !s.href || new URL(s.href, location.href).origin === location.origin)
+          .map(s => [...s.cssRules].map(r => r.cssText).join('\n'))
+          .join('\n');
+      } catch {
+        return '';
+      }
+    })();
+    const shoot = async p => {
+      let styled = true;
+      const c = await window.html2canvas(p, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        useCORS: true,
+        logging: false,
+        onclone: doc => {
+          if (cssText) {
+            const st = doc.createElement('style');
+            st.textContent = cssText;
+            doc.head.append(st);
+          }
+          // Gestaltet? app.css setzt den Seitenrand des body auf 0 (Browser-Standard: 8 px) und die A4-Seite als Flexbox.
+          const view = doc.defaultView;
+          const cp = doc.querySelectorAll('#teaching-print .pages > .paper')[papers.indexOf(p)];
+          if (view) styled = view.getComputedStyle(doc.body).marginTop === '0px' && (!cp || !cp.classList.contains('pg') || view.getComputedStyle(cp).display === 'flex');
+        }
+      });
+      return { c, styled };
+    };
     for (const p of papers) {
-      const c = await window.html2canvas(p, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+      let { c, styled } = await shoot(p);
+      if (!styled) {
+        await new Promise(r => setTimeout(r, 300));
+        ({ c, styled } = await shoot(p));
+      }
+      if (!styled) throw new Error('Seite ohne Gestaltung');
       if (paged) addCanvas(c);
       else {
         // Ohne Seitenaufteilung: in A4-hohe Abschnitte schneiden

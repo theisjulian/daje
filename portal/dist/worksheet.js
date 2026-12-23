@@ -30,6 +30,27 @@ const wsAll = () => wsDraft.sheets.flat();
 /* Nur Übungen, die es (noch) gibt: gelöschte Pakete bleiben gespeichert, zählen und drucken aber nicht mit. */
 const wsKnown = () => wsAll().filter(id => findTask(id));
 
+/* Build 9 (N13): Umfang einer Übung in Einheiten, wie sie bearbeitet werden („8 Lücken“, „10 Zuordnungen“), statt „1 Aufgabe“.
+   Zählt nur, was die Bewertung als Teil zählt; offene Antworten und Auswahlfragen zählen je als eine Aufgabe. Keine Minuten. */
+const WS_UNIT = { gap_fill: ['Lücke', 'Lücken'], gap_choice: ['Lücke', 'Lücken'], note_fill: ['Lücke', 'Lücken'], table_fill: ['Lücke', 'Lücken'], error_correction: ['Fehler', 'Fehler'], matching: ['Paar', 'Paare'], categorize: ['Zuordnung', 'Zuordnungen'], speaker_match: ['Zuordnung', 'Zuordnungen'], sentence_completion: ['Satz', 'Sätze'] };
+function wsUnits(x) {
+  const by = new Map();
+  (x?.questions || []).forEach(q => {
+    const u = WS_UNIT[q.type];
+    const n = u ? Math.max(1, TheisContent.scoreAnswer(q, '').max) : 1;
+    const k = u ? u.join('|') : 'Aufgabe|Aufgaben';
+    by.set(k, (by.get(k) || 0) + n);
+  });
+  return [...by.entries()].map(([k, n]) => ({ n, sg: k.split('|')[0], pl: k.split('|')[1] }));
+}
+const wsUnitCount = x => wsUnits(x).reduce((s, u) => s + u.n, 0);
+// „8 Lücken“, „10 Zuordnungen + 1 Aufgabe“; jede Angabe ein eigener Textknoten (Übersetzung mit {n})
+function wsSize(x) {
+  const list = wsUnits(x);
+  if (!list.length) return '';
+  if (list.length > 2) return `<span>${plural(wsUnitCount(x), 'Teil', 'Teile')}</span>`;
+  return list.map(u => `<span>${plural(u.n, u.sg, u.pl)}</span>`).join(' + ');
+}
 function wsButton(id) {
   if (!isTeacher() || EMBED) return '';
   const on = wsAll().includes(id);
@@ -67,8 +88,22 @@ function wsRefresh() {
 
 /* ---------- Schnell zusammenstellen: fünf passende Übungen zufällig ---------- */
 const WSQ_KEY = 'daje-mappe-schnell-v1';
-let wsQuick = Object.assign({ lang: 'it', kind: 'grammar', band: 1, level: '', query: '', picks: [], mode: 'thema', until: '', count: 5 }, read(WSQ_KEY, {}));
+// Build 9 (N11): Ohne eigene Wahl im Zusammensteller gilt das Lernjahr, das die Lehrkraft in Grammatik gewählt hat (nicht fest Kl. 8).
+const wsqBand0 = () => (typeof GR_STATE !== 'undefined' && GR_STATE.band >= 1 && GR_STATE.band <= 5 ? GR_STATE.band : 1);
+let wsQuick = Object.assign({ lang: 'it', kind: 'grammar', band: wsqBand0(), level: '', query: '', picks: [], mode: 'thema', until: '', count: 5 }, read(WSQ_KEY, {}));
+/* L23: Klasse und Lernjahr überall gleich benannt: „Kl. 8 · 1. Lernjahr“ (Lernjahr 5/6 = Kl. 12/13). */
+const wsYear = b => (b >= 5 ? 'Kl. 12/13 · 5./6. Lernjahr' : `Kl. ${b + 7} · ${b}. Lernjahr`);
 const wsqSave = () => save(WSQ_KEY, wsQuick);
+let wsQuickFlow = false; // nach „In die Mappe übernehmen“ gleich den Klassenlink öffnen (Klasse starten, Vertretung)
+/* Vertretungsstunde (Build 9, N11): ein Weg ohne Themenwissen – Lernjahr wählen, fünf gemischte Übungen, Klassenlink. */
+function wsVertretung() {
+  Object.assign(wsQuick, { mode: 'jahr', kind: 'grammar', band: wsQuick.band >= 1 && wsQuick.band <= 5 ? wsQuick.band : wsqBand0(), picks: [], touched: true });
+  wsqSave();
+  wsQuickFlow = true;
+  wsqShuffle();
+  wsComposer();
+}
+document.addEventListener('click', e => e.target.closest?.('[data-ws-vertretung]') && wsVertretung());
 // Mehrere Themen: durch Komma oder Semikolon getrennt
 const wsqTerms = () => wsQuick.query.split(/[,;]+/).map(t => t.trim().toLocaleLowerCase()).filter(Boolean);
 const wsqHay = x => [x.title, x.description, x.grammar?.topicTitle, x.catalog?.textbook?.unit, ...(x.topics || [])].join(' ').toLocaleLowerCase();
@@ -90,6 +125,14 @@ function wsqBase() {
 // Gruppen, aus denen gleichmäßig gezogen wird: je Thema (Komma-Liste) bzw. je Grammatikthema (Wiederholung)
 function wsqGroups() {
   const base = wsqBase();
+  // Vertretungsstunde (N11): alle Themen eines Lernjahrs gemischt, reihum je Thema eine Übung
+  if (wsQuick.mode === 'jahr') {
+    const band = wsQuick.band || 1;
+    const ids = new Set((typeof grTopics === 'function' ? grTopics() : []).filter(t => t.lang === wsQuick.lang && t.band && grYear(t.band) === band).map(t => t.id));
+    const by = {};
+    base.filter(x => x.kind === 'grammar' && ids.has(x.grammar.topic)).forEach(x => (by[x.grammar.topic] ||= []).push(x));
+    return Object.values(by);
+  }
   if (wsQuick.mode === 'bis') {
     const ids = new Set(wsqUntilTopics().map(t => t.id));
     const by = {};
@@ -126,22 +169,25 @@ function wsQuickHTML(open) {
   const total = wsqPool().length;
   const langs = Object.keys(LERN_NAMES);
   const bis = wsQuick.mode === 'bis';
+  const jahr = wsQuick.mode === 'jahr';
   const allTopics = typeof grTopics === 'function' ? grTopics().filter(t => t.lang === wsQuick.lang && t.band) : [];
   const untilSel = `<label class="field">Wiederholung bis einschließlich<select id="wsq-until"><option value="">Thema wählen …</option>${[...new Set(allTopics.map(t => t.band))]
-    .map(bd => `<optgroup label="${esc((ANNO_NAMES[bd] || '') + (bd >= 5 ? ' · Klasse ' + (bd + 7) : ''))}">${allTopics.filter(t => t.band === bd).map(t => `<option value="${esc(t.id)}" ${wsQuick.until === t.id ? 'selected' : ''}>${esc(t.unit.replace(/ · .*/, ''))} · ${esc(t.title)}</option>`).join('')}</optgroup>`)
+    .map(bd => `<optgroup label="${esc((ANNO_NAMES[bd] || '') + ' · ' + (bd >= 5 ? 'Kl. ' + (bd + 7) + ' · ' + bd + '. Lernjahr' : wsYear(bd)))}">${allTopics.filter(t => t.band === bd).map(t => `<option value="${esc(t.id)}" ${wsQuick.until === t.id ? 'selected' : ''}>Kl. ${bd + 7} · ${esc(t.unit.replace(/ · .*/, ''))} · ${esc(t.title)}</option>`).join('')}</optgroup>`)
     .join('')}</select></label>`;
   const nUntil = bis ? wsqUntilTopics().length : 0;
   return `<details class="ws-quick" ${open || picks.length || wsQuick.touched ? 'open' : ''}><summary>Übungen schnell zusammenstellen</summary>
     <div class="ws-quick-grid">
       ${langs.length > 1 ? `<div><span class="vb-label">Lernsprache</span>${seg('lang', langs.map(l => [l, LERN_NAMES[l]]))}</div>` : ''}
-      <div><span class="vb-label">Auswahl</span>${seg('mode', [['thema', 'nach Thema'], ['bis', 'Wiederholung bis …']])}</div>
-      ${bis ? '' : `<div><span class="vb-label">Art</span>${seg('kind', [['grammar', 'Grammatik'], ['listening', 'Hören'], ['both', 'beides']])}</div>`}
-      ${!bis && wsQuick.kind !== 'listening' ? `<div><span class="vb-label">Lernjahr</span>${seg('band', [[1, 'Kl. 8'], [2, 'Kl. 9'], [3, 'Kl. 10'], [4, 'Kl. 11'], [5, 'Kl. 12/13'], [0, 'alle']])}</div>` : ''}
-      ${wsQuick.kind !== 'listening' || bis ? `<div><span class="vb-label">Stufe</span>${seg('level', [['', 'alle'], ['leicht', 'einfach'], ['mittel', 'mittel'], ['schwer', 'schwer']])}</div>` : ''}
+      <div><span class="vb-label">Auswahl</span>${seg('mode', [['thema', 'nach Thema'], ['bis', 'Wiederholung bis …'], ['jahr', 'ganzes Lernjahr']])}</div>
+      ${bis || jahr ? '' : `<div><span class="vb-label">Art</span>${seg('kind', [['grammar', 'Grammatik'], ['listening', 'Hören'], ['both', 'beides']])}</div>`}
+      ${!bis && (jahr || wsQuick.kind !== 'listening') ? `<div><span class="vb-label">Lernjahr</span>${seg('band', [1, 2, 3, 4, 5].map(b => [b, wsYear(b)]).concat(jahr ? [] : [[0, 'alle']]))}<p class="small muted ws-band-note">Klasse bei Beginn in Klasse 8. Später begonnen? Nach dem Lernjahr wählen.</p></div>` : ''}
+      ${wsQuick.kind !== 'listening' || bis || jahr ? `<div><span class="vb-label">Stufe</span>${seg('level', [['', 'alle'], ['leicht', 'Stufe 1 · einfach'], ['mittel', 'Stufe 2 · mittel'], ['schwer', 'Stufe 3 · schwer']])}</div>` : ''}
       <div><span class="vb-label">Anzahl</span>${seg('count', [[5, '5'], [8, '8'], [10, '10']])}</div>
       ${
         bis
           ? untilSel + (nUntil ? `<p class="small muted">Gemischt aus ${plural(nUntil, 'Thema', 'Themen')}, je Thema höchstens eine Übung, solange es reicht.</p>` : '')
+          : jahr
+          ? '<p class="small muted ws-jahr-note">Alle Themen des Lernjahrs gemischt, je Thema höchstens eine Übung. Gut für Vertretungsstunden: Kein Wissen über das aktuelle Thema nötig.</p>'
           : `<label class="field">Thema oder Stichwort <small class="muted">(mehrere mit Komma)</small><input id="wsq-query" list="wsq-topics" value="${esc(wsQuick.query)}" placeholder="z. B. Perfekt, articolo, possessivi"></label>
       <datalist id="wsq-topics">${topics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>`
       }
@@ -150,8 +196,8 @@ function wsQuickHTML(open) {
     ${
       picks.length
         ? `<ol class="ws-quick-list">${picks
-            .map(x => `<li><span><b>${esc(x.title)}</b><small>${x.kind === 'grammar' ? 'Grammatik · ' + esc(x.grammar.topicTitle) + ' · ' + ({ leicht: 'einfach', mittel: 'mittel', schwer: 'schwer' }[x.grammar.difficulty] || '') : 'Hörübung'} · ${esc(portalLang(x.language))} · ${esc(x.level)}</small></span><span class="ws-acts"><button type="button" class="quiet" data-wsq-swap="${esc(x.id)}" aria-label="Austauschen" title="Austauschen">↻</button><button type="button" class="quiet" data-wsq-drop="${esc(x.id)}" aria-label="Entfernen">✕</button></span></li>`)
-            .join('')}</ol><div class="ws-quick-act"><button type="button" class="button primary" data-wsq-take>In die Mappe übernehmen</button></div>`
+            .map(x => `<li><span><b>${esc(x.title)}</b><small>${x.kind === 'grammar' ? `<span>Grammatik</span>${typeof grBand === 'function' && grBand(x) ? ' · <span>' + esc(wsYear(grYear(grBand(x)))) + '</span>' : ''} · ${esc(x.grammar.topicTitle)} · <span>${esc({ leicht: 'Stufe 1', mittel: 'Stufe 2', schwer: 'Stufe 3' }[x.grammar.difficulty] || '')}</span>` : 'Hörübung'} · ${esc(portalLang(x.language))} · ${esc(x.level)}</small></span><span class="ws-acts"><button type="button" class="quiet" data-wsq-swap="${esc(x.id)}" aria-label="Austauschen" title="Austauschen">↻</button><button type="button" class="quiet" data-wsq-drop="${esc(x.id)}" aria-label="Entfernen">✕</button></span></li>`)
+            .join('')}</ol><div class="ws-quick-act"><button type="button" class="button primary" data-wsq-take>${wsQuickFlow ? 'In die Mappe und weiter zum Klassenlink' : 'In die Mappe übernehmen'}</button></div>`
         : ''
     }
   </details>`;
@@ -169,6 +215,7 @@ document.addEventListener('click', e => {
   }
   if (t.hasAttribute('data-wsq-go')) {
     if ($('wsq-query')) wsQuick.query = $('wsq-query').value || '';
+    if (wsQuick.mode === 'jahr' && !wsQuick.band) wsQuick.band = wsqBand0();
     if (wsQuick.mode === 'bis' && !wsQuick.until) return toast('Bitte zuerst das Thema wählen, bis zu dem wiederholt wird.');
     wsqShuffle();
     if (!wsQuick.picks.length) toast('Keine passenden Übungen. Bitte Thema oder Filter ändern.');
@@ -191,12 +238,19 @@ document.addEventListener('click', e => {
     const add = wsQuick.picks.filter(id => !wsAll().includes(id)).slice(0, room);
     wsDraft.sheets[wsDraft.sheets.length - 1].push(...add);
     if (!wsDraft.title && wsQuick.mode === 'bis' && wsQuick.until) wsDraft.title = 'Wiederholung bis ' + (grTopics().find(t => t.id === wsQuick.until)?.title || '');
+    else if (!wsDraft.title && wsQuick.mode === 'jahr') wsDraft.title = 'Wiederholung ' + wsYear(wsQuick.band || 1);
     else if (!wsDraft.title && wsQuick.query) wsDraft.title = wsQuick.query;
     wsQuick.picks = [];
     wsQuick.touched = false;
     wsqSave();
     wsSave();
     toast(plural(add.length, 'Übung', 'Übungen') + ' in die Mappe gelegt.');
+    // „Klasse starten“ bzw. „Vertretungsstunde“: nach dem Zusammenstellen direkt zum Klassenlink (nur die neuen Übungen)
+    if (wsQuickFlow && add.length && typeof klLinkDialog === 'function') {
+      wsQuickFlow = false;
+      $('ws-dialog')?.close();
+      return klLinkDialog(add, wsDraft.title || undefined);
+    }
     return wsComposer();
   }
 });
@@ -215,8 +269,30 @@ document.addEventListener('input', e => {
   }
 });
 
+/* ---------- Differenzierung nach Stufe (Build 9, N7) ---------- */
+const WS_STUFE = { leicht: 1, mittel: 2, schwer: 3 };
+const wsStufeOf = id => WS_STUFE[findTask(id)?.grammar?.difficulty] || 0;
+// „Stufe 2 · mittel“, wenn alle Grammatikübungen eines Blatts dieselbe Stufe haben (Hörübungen zählen nicht mit)
+function wsSheetStufe(ids) {
+  const st = [...new Set(ids.filter(id => findTask(id)).map(wsStufeOf).filter(Boolean))];
+  return st.length === 1 ? `Stufe ${st[0]} · ${['', 'einfach', 'mittel', 'schwer'][st[0]]}` : '';
+}
+// Mappe nach Stufe auf Blätter verteilen: Stufe 1, 2, 3; Übungen ohne Stufe (Hören) auf ein eigenes Blatt dahinter
+function wsSplitByStufe() {
+  const ids = wsAll().filter(id => findTask(id));
+  const groups = [1, 2, 3, 0].map(st => ids.filter(id => wsStufeOf(id) === st)).filter(g => g.length);
+  // Nicht mehr vorhandene Übungen bleiben gespeichert (kein Datenverlust), auf dem letzten Blatt
+  const gone = wsAll().filter(id => !findTask(id));
+  if (gone.length) (groups[groups.length - 1] || (groups[0] = [])).push(...gone);
+  wsUndo = JSON.parse(JSON.stringify(wsDraft));
+  wsDraft.sheets = groups.length ? groups : [[]];
+  wsSave();
+}
+const wsStufen = () => new Set(wsAll().map(wsStufeOf).filter(Boolean)).size;
+
 /* ---------- Zusammenstellen ---------- */
-let wsUndo = null; // Stand vor „Alles leeren“ (nur solange das Fenster offen ist)
+let wsUndo = null; // Stand vor „Alles leeren“ bzw. „Nach Stufe verteilen“ (nur solange das Fenster offen ist)
+let wsUndoSplit = false;
 function wsComposer() {
   let d = $('ws-dialog');
   if (!d) {
@@ -230,26 +306,33 @@ function wsComposer() {
   const item = (id, k, i, len) => {
     const x = findTask(id);
     if (!x) return '';
-    const kind = x.kind === 'grammar' ? 'Grammatik · ' + ({ leicht: 'einfach', mittel: 'mittel', schwer: 'schwer' }[x.grammar.difficulty] || '') : 'Hörübung';
+    const kind = x.kind === 'grammar' ? (wsStufeOf(id) ? `Grammatik · Stufe ${wsStufeOf(id)} · ${GRAMMAR_LEVELS[x.grammar.difficulty]}` : 'Grammatik') : 'Hörübung';
     const move = wsDraft.sheets.length > 1 ? `<select class="ws-to" data-ws-to="${esc(id)}" aria-label="Auf Blatt verschieben">${wsDraft.sheets.map((_, j) => `<option value="${j}" ${j === k ? 'selected' : ''}>Blatt ${j + 1}</option>`).join('')}</select>` : '';
-    return `<li class="ws-item" data-id="${esc(id)}"><span class="ws-grip" aria-hidden="true" title="Ziehen zum Verschieben">⠿</span><span class="ws-text"><b>${esc(x.title)}</b><small>${esc(kind)} · ${esc(portalLang(x.language))} · ${esc(x.level)} · ${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}${x.grammar ? ' · ' + esc(x.grammar.topicTitle) : ''}</small></span><span class="ws-acts">${move}<button class="quiet" data-ws-move="${esc(id)}" data-dir="-1" aria-label="Nach oben" ${i === 0 ? 'disabled' : ''}>↑</button><button class="quiet" data-ws-move="${esc(id)}" data-dir="1" aria-label="Nach unten" ${i === len - 1 ? 'disabled' : ''}>↓</button><button class="quiet" data-ws-add="${esc(id)}" aria-label="Entfernen">✕</button></span></li>`;
+    return `<li class="ws-item" data-id="${esc(id)}"><span class="ws-grip" aria-hidden="true" title="Ziehen zum Verschieben">⠿</span><span class="ws-text"><b>${esc(x.title)}</b><small><span>${esc(kind)}</span> · ${esc(portalLang(x.language))} · ${esc(x.level)} · <span class="ws-size">${wsSize(x)}</span>${x.grammar ? ' · ' + esc(x.grammar.topicTitle) : ''}</small></span><span class="ws-acts">${move}<button class="quiet" data-ws-move="${esc(id)}" data-dir="-1" aria-label="Nach oben" ${i === 0 ? 'disabled' : ''}>↑</button><button class="quiet" data-ws-move="${esc(id)}" data-dir="1" aria-label="Nach unten" ${i === len - 1 ? 'disabled' : ''}>↓</button><button class="quiet" data-ws-add="${esc(id)}" aria-label="Entfernen">✕</button></span></li>`;
   };
+  // Build 9 (N7): mehrere Blätter = Differenzierung. Jedes Blatt hat einen eigenen Klassenlink; ein Blatt mit nur einer
+  // Schwierigkeit heißt „Stufe 1 · einfach“ usw. (gleiche drei Stufen wie in den Themen).
   const sheets = wsDraft.sheets
-    .map((s, k) => `<section class="ws-sheet"><div class="ws-sheet-h"><h3>Blatt ${k + 1}</h3><small>${plural(s.filter(id => findTask(id)).length, 'Übung', 'Übungen')}</small>${wsDraft.sheets.length > 1 && !s.length ? `<button class="quiet" data-ws-del="${k}">Blatt entfernen</button>` : ''}</div><ol class="ws-items" data-sheet="${k}">${s.filter(id => findTask(id)).map((id, i, vis) => item(id, k, i, vis.length)).join('') || '<li class="ws-empty">Leer. Ziehe Übungen hierher, lege sie mit „In die Mappe“ ab oder stelle oben fünf zusammen.</li>'}</ol></section>`)
+    .map((s, k) => {
+      const st = wsSheetStufe(s);
+      const vis = s.filter(id => findTask(id)).length;
+      return `<section class="ws-sheet"><div class="ws-sheet-h"><h3>Blatt ${k + 1}</h3>${st ? `<span class="ws-stufe">${st}</span>` : ''}<small>${plural(vis, 'Übung', 'Übungen')}</small>${wsDraft.sheets.length > 1 && vis ? `<button class="quiet ws-sheetlink" data-ws-sheetlink="${k}">Link für dieses Blatt</button>` : ''}${wsDraft.sheets.length > 1 && !s.length ? `<button class="quiet" data-ws-del="${k}">Blatt entfernen</button>` : ''}</div><ol class="ws-items" data-sheet="${k}">${s.filter(id => findTask(id)).map((id, i, vis) => item(id, k, i, vis.length)).join('') || '<li class="ws-empty">Leer. Ziehe Übungen hierher, lege sie mit „In die Mappe“ ab oder stelle oben fünf zusammen.</li>'}</ol></section>`;
+    })
     .join('');
   const n = wsKnown().length;
   const langs = [...new Set(wsAll().map(id => findTask(id)?.language).filter(Boolean))];
   d.innerHTML = `<div class="dialog-head"><h2 id="ws-title">Unterrichtsmappe</h2><button class="button secondary" data-close="ws-dialog">Schließen</button></div>
     <p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder ein Klassenlink.</p>
-    ${n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · ${langs.map(l => esc(portalLang(l))).join(', ')}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : ''}</p>` : ''}
+    ${n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · <span>${plural(wsKnown().reduce((t, id) => t + wsUnitCount(findTask(id)), 0), 'Teilaufgabe', 'Teilaufgaben')}</span> · ${langs.map(l => esc(portalLang(l))).join(', ')}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : ''}</p>` : ''}
+    ${n && wsDraft.sheets.length === 1 && wsStufen() > 1 ? '<p class="ws-diff"><button class="button secondary" data-ws-stufen>Nach Stufe auf Blätter verteilen</button><span class="small muted">Je Stufe ein Blatt mit eigenem Klassenlink, z. B. für Basis und Plus.</span></p>' : ''}
     ${wsQuickHTML(!n)}
     <div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken</span></label></div>
-    ${wsUndo && !n ? `<p class="ws-undo" role="status"><span>Die Mappe ist geleert.</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : ''}
+    ${wsUndo && (!n || wsUndoSplit) ? `<p class="ws-undo" role="status"><span>${wsUndoSplit ? 'Nach Stufe auf Blätter verteilt.' : 'Die Mappe ist geleert.'}</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : ''}
     <div class="ws-sheets">${sheets}</div>
-    <div class="ws-bar"><button class="button secondary" data-ws-new>+ Neues Blatt</button><span class="ws-sp"></span>${n ? '<button class="quiet danger" data-ws-clear>Alles leeren</button><button class="button secondary" data-ws-link>Klassenlink</button><button class="button secondary" data-ws-print="1">Lösungsblatt</button><button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>' : ''}</div>`;
+    <div class="ws-bar"><button class="button secondary" data-ws-new>+ Neues Blatt</button><span class="ws-sp"></span>${n ? '<button class="quiet danger" data-ws-clear>Alles leeren</button><button class="button secondary" data-ws-link>' + (wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 ? 'Klassenlink (alle Blätter)' : 'Klassenlink') + '</button><button class="button secondary" data-ws-print="1">Lösungsblatt</button><button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>' : ''}</div>`;
   if (!d.open) {
     d.showModal();
-    d.addEventListener('close', () => (wsUndo = null), { once: true });
+    d.addEventListener('close', () => ((wsUndo = null), (wsUndoSplit = false), (wsQuickFlow = false)), { once: true });
   }
   d.querySelector('.ws-sheets').scrollTop = keepScroll;
 }
@@ -310,7 +393,7 @@ function wsComposer() {
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-ws-add],[data-ws-open],[data-ws-move],[data-ws-new],[data-ws-del],[data-ws-clear],[data-ws-undo],[data-ws-print]');
+  const t = e.target.closest('[data-ws-add],[data-ws-open],[data-ws-move],[data-ws-new],[data-ws-del],[data-ws-clear],[data-ws-undo],[data-ws-print],[data-ws-stufen],[data-ws-sheetlink]');
   if (!t) return;
   if (t.dataset.wsAdd) {
     wsToggle(t.dataset.wsAdd);
@@ -345,8 +428,20 @@ document.addEventListener('click', e => {
     wsSave();
     return wsComposer();
   }
+  if (t.hasAttribute('data-ws-stufen')) {
+    wsSplitByStufe();
+    wsUndoSplit = true;
+    return wsComposer();
+  }
+  if (t.dataset.wsSheetlink && typeof klLinkDialog === 'function') {
+    const k = Number(t.dataset.wsSheetlink);
+    const ids = (wsDraft.sheets[k] || []).filter(id => findTask(id));
+    const st = wsSheetStufe(ids);
+    return klLinkDialog(ids, [wsDraft.title || 'Aufgaben für die Stunde', st ? st.replace(/ · .*/, '') : 'Blatt ' + (k + 1)].join(' · '));
+  }
   if (t.hasAttribute('data-ws-clear')) {
     // Ohne Rückfrage, dafür mit „Rückgängig“ im Fenster (Fehler vermeiden statt nachfragen)
+    wsUndoSplit = false;
     wsUndo = JSON.parse(JSON.stringify(wsDraft));
     wsDraft = { title: wsDraft.title, sheets: [[]], rule: wsDraft.rule };
     wsSave();
@@ -355,6 +450,7 @@ document.addEventListener('click', e => {
   if (t.hasAttribute('data-ws-undo')) {
     if (wsUndo) wsDraft = wsUndo;
     wsUndo = null;
+    wsUndoSplit = false;
     wsSave();
     return wsComposer();
   }
@@ -448,7 +544,7 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
                 if (sol === 2) keyRows.push({ no: multi ? exN + sub : no, q });
                 const m = q.prompt.match(QUESTION_PHASE);
                 const prompt = m ? q.prompt.slice(m[0].length) : q.prompt;
-                return `<li class="hb-q${multi && !sub ? ' hb-q-solo' : ''}">${hbHead(x, q, sub, t, prompt)}${hbBody(q, t, !!sol)}${sol && q.explanation ? `<p class="hb-ex">${esc(visibleText(q.explanation))}</p>` : ''}</li>`;
+                return `<li class="hb-q${multi && !sub ? ' hb-q-solo' : ''}"${multi && x.questions.length > 1 ? ` data-exg="${k}-${exN}"` : ''}>${hbHead(x, q, sub, t, prompt)}${hbBody(q, t, !!sol)}${sol && q.explanation ? `<p class="hb-ex">${esc(visibleText(q.explanation))}</p>` : ''}</li>`;
               })
               .join('');
             return sol === 2 ? '' : sec + r + link + reading + qs;
