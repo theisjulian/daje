@@ -240,7 +240,8 @@ async function solveReal1(page, q, how, mode) {
       if (v) await page.keyboard.type(v);
       else await page.keyboard.press('Backspace');
     } else {
-      if (how === 'tap' || how === 'touch') await loc.tap();
+      // Wortkasten auf dem Handy (Build 11): Antippen öffnet das Wortblatt; geschrieben wird hier direkt
+      if ((how === 'tap' || how === 'touch') && (await loc.getAttribute('inputmode')) !== 'none') await loc.tap();
       await loc.fill(v);
     }
   };
@@ -295,7 +296,9 @@ async function solveReal1(page, q, how, mode) {
         if (await page.locator(`${F} .sb-line [data-ix-item]`).count()) return; // behalten
         for (const id of want) {
           const chip = page.locator(`${F} .sb-pool [data-ix-item="${id}"]`);
-          if (how === 'drag' || how === 'touch') await drag(page, how, chip, page.locator(`${F} .sb-line`), [0.97, 0.85]);
+          // Antipp-Folge langer Sätze (Handy, Build 11): mit dem Finger am Griff ⠿ ziehen
+          const grip = chip.locator('.ord-grip');
+          if (how === 'drag' || how === 'touch') await drag(page, how, (await grip.count()) ? grip : chip, page.locator(`${F} .sb-line`), [0.97, 0.85]);
           else await press(chip);
         }
         return;
@@ -360,6 +363,24 @@ async function solveReal1(page, q, how, mode) {
       return;
     case 'categorize':
     case 'speaker_match':
+      // Sortierstapel (Handy, Build 11): immer das gerade gezeigte Wort; Übersprungenes mit „Weiter“
+      if (await page.locator(`${F} .cat-stapel:not(.is-alle)`).count()) {
+        const seen = new Set();
+        while (seen.size < q.items.length) {
+          const row = page.locator(`${F} .cat-row.is-jetzt`);
+          if (!(await page.locator(`${F} .cat-stapel:not(.is-alle)`).count()) || !(await row.count())) break;
+          const id = await row.getAttribute('data-cat-item');
+          if (seen.has(id)) break;
+          seen.add(id);
+          const i = q.items.findIndex(it => it.id === id), it = q.items[i];
+          const cat = mode === 'wrong' ? q.categories.find(c => c.id !== it.category).id : it.category;
+          const inp = page.locator(`${F} input[data-part="${it.id}"][value="${cat}"]`);
+          if ((mode === 'partial' && i % 2) || (await inp.isDisabled()) || (await inp.isChecked())) await press(page.locator(`${F} [data-cat-schritt="1"]`));
+          else await press(page.locator(`${F} label.cat-opt:has(> input[data-part="${it.id}"][value="${cat}"])`));
+          await page.waitForTimeout(40);
+        }
+        return;
+      }
       for (let i = 0; i < q.items.length; i++) {
         const it = q.items[i];
         if (mode === 'partial' && i % 2) continue;
@@ -709,6 +730,207 @@ const submit = async (page, how) => {
       assert.equal(await score(page), `${n} von ${n}`);
     });
     await ctx.close();
+  }
+
+  /* ---------- Build 11: Zuordnen je Bildschirm (Blatt, Streifen, Stapel, Körbe, Antipp-Folge) ---------- */
+  if (!process.env.NUR_BEREICHE) {
+    const pick = page =>
+      page.evaluate(() => {
+        const g = contentList('grammar');
+        const one = f => g.find(x => x.questions.length === 1 && f(x.questions[0]))?.id;
+        const kurz = q => [...q.pairs.flatMap(p => [p.left, p.right]), ...(q.distractors || [])].every(t => plainRich(t).length <= 28);
+        return {
+          mtLang: one(q => q.type === 'matching' && q.pairs.length >= 6 && !kurz(q)),
+          mtKurz: one(q => q.type === 'matching' && q.pairs.length >= 6 && kurz(q)),
+          bank: one(q => q.type === 'gap_fill' && q.wordBank && q.gaps.length >= 4),
+          cat: one(q => q.type === 'categorize' && q.items.length >= 6 && q.categories.length === 2),
+          ord: one(q => q.type === 'ordering' && !q.items.every(i => i.text.length <= 30))
+        };
+      });
+    const oeffne = async (page, id) => {
+      const url = base + '?hoeren=' + encodeURIComponent(id);
+      await page.goto(url, { waitUntil: 'networkidle' }).catch(async e => {
+        if (!/ERR_ABORTED/.test(e.message)) throw e;
+        await page.waitForTimeout(300); // die Seite hat sich selbst neu geladen: noch einmal
+        await page.goto(url, { waitUntil: 'networkidle' });
+      });
+      await page.evaluate(() => {
+        const s = lessonProgress();
+        s.answers = {};
+        s.checked = false;
+        renderListening();
+      });
+      await page.waitForTimeout(120);
+      return page.evaluate(id => findTask(id), id);
+    };
+    const voll = async (page, x, how = 'tap') => {
+      const [, max] = expected(x, 'right');
+      await submit(page, how);
+      assert.equal(await score(page), fmt(max, max));
+    };
+    const bis = async (loc, n, msg) => {
+      for (let i = 0; i < 60 && (await loc.count()) !== n; i++) await page0(loc).waitForTimeout(50);
+      assert.equal(await loc.count(), n, msg);
+    };
+    const page0 = loc => loc.page();
+    const box = (page, sel) => page.locator(sel).first().evaluate(e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom, pos: getComputedStyle(e).position }; });
+
+    { // iPhone 16 Pro hochkant
+      const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, serviceWorkers: 'block' });
+      await page.goto(base, { waitUntil: 'networkidle' });
+      const ids = await pick(page);
+      await step('393×852 Zuordnen (lange Paare): Feld antippen → Blatt mit den freien Karten, weiter zum nächsten Feld, kein Scrollweg; Esc schließt', async () => {
+        const x = await oeffne(page, ids.mtLang), q = x.questions[0], F = `#q-${q.id}`;
+        assert.equal(await page.locator(`${F} .mt.is-streifen`).count(), 1, 'kein Kartenstreifen');
+        assert.equal((await box(page, `${F} .mt-pool`)).pos, 'sticky', 'Streifen läuft nicht mit');
+        assert.ok(await page.locator(`${F} .ix-hint-schmal`).isVisible(), 'Hinweis fürs Handy fehlt');
+        await page.locator(`${F} [data-ix-slot]`).first().tap();
+        const sheet = page.locator('dialog.ix-blatt[open]');
+        await sheet.waitFor();
+        assert.equal(await sheet.locator('.blatt-karte').count(), await page.locator(`${F} .mt-pool [data-ix-right]`).count(), 'Blatt zeigt nicht die freien Karten');
+        for (let k = 0; k < q.pairs.length; k++) {
+          const target = await page.locator(`${F} .mt-slot.is-target`).getAttribute('data-ix-slot');
+          // Ziel bleibt über dem Blatt sichtbar: Antippen ohne Scrollen
+          const row = await page.locator(`${F} .mt-slot.is-target`).evaluate(e => e.closest('.mt-row').getBoundingClientRect().bottom);
+          await page.waitForTimeout(30);
+          const top = await sheet.evaluate(d => d.getBoundingClientRect().top);
+          assert.ok(row <= top + 1, `Feld ${k + 1} liegt unter dem Blatt (${Math.round(row)} > ${Math.round(top)})`);
+          await sheet.locator(`[data-blatt-karte="${target}"]`).tap();
+          await page.waitForTimeout(40);
+        }
+        assert.equal(await page.locator('dialog.ix-blatt[open]').count(), 0, 'Blatt bleibt nach der letzten Karte offen');
+        await voll(page, x);
+        // Esc schließt, Fokus zurück
+        await page.click('[data-portal="reset-listening"]');
+        await page.locator(`${F} [data-ix-slot]`).nth(1).focus();
+        await page.keyboard.press('Enter');
+        await sheet.waitFor();
+        assert.equal(await page.evaluate(() => document.activeElement.className), 'blatt-karte', 'mit der Tastatur geöffnet: Fokus nicht auf der ersten Karte');
+        await page.keyboard.press('Enter');
+        assert.equal(await page.locator(`${F} [data-ix-slot]`).nth(1).locator('[data-ix-right]').count(), 1, 'Enter setzt die Karte nicht ein');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('dialog.ix-blatt[open]').count(), 0, 'Esc schließt nicht');
+        assert.ok(await page.evaluate(() => !!document.activeElement.closest('[data-ix-slot]')), 'Fokus nicht zurück beim Feld');
+      });
+      await step('393×852 Zuordnen (kurze Paare): Felder und Karten nebeneinander, Antippen und Ziehen', async () => {
+        const x = await oeffne(page, ids.mtKurz), q = x.questions[0], F = `#q-${q.id}`;
+        assert.equal(await page.locator(`${F} .mt.is-seite`).count(), 1);
+        const rows = await box(page, `${F} .mt-rows`), pool = await box(page, `${F} .mt-pool`);
+        assert.ok(pool.x >= rows.r - 1 && pool.y < rows.b, 'Karten nicht neben den Feldern');
+        await solveReal(page, q, 'tap', 'right');
+        await voll(page, x);
+        await page.click('[data-portal="reset-listening"]');
+        await solveReal(page, q, 'touch', 'right');
+        await voll(page, x);
+      });
+      await step('393×852 Wortkasten: Streifen oben, Lücke antippen → Blatt (ohne Tastatur), „Selbst schreiben“', async () => {
+        const x = await oeffne(page, ids.bank), q = x.questions[0], F = `#q-${q.id}`;
+        assert.equal(await page.locator(`${F} .word-bank.is-streifen`).count(), 1);
+        assert.equal(await page.locator(`${F} input.gap`).first().getAttribute('inputmode'), 'none', 'Tastatur würde aufgehen');
+        await page.locator(`${F} input.gap`).first().tap();
+        const sheet = page.locator('dialog.ix-blatt.blatt-woerter[open]');
+        await sheet.waitFor();
+        for (let k = 0; k < q.gaps.length; k++) {
+          const part = await page.locator(`${F} input.gap.is-target`).getAttribute('data-part');
+          const want = q.gaps.find(g => g.id === part).acceptedAnswers[0].toLocaleLowerCase();
+          const b = sheet.locator('[data-blatt-wort]').filter({ hasText: new RegExp('^' + want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i') }).first();
+          await b.tap();
+          await page.waitForTimeout(30);
+          if (!(await sheet.count())) break;
+        }
+        assert.equal(await page.locator('dialog.ix-blatt[open]').count(), 0);
+        await voll(page, x);
+        await page.click('[data-portal="reset-listening"]');
+        await page.locator(`${F} input.gap`).nth(1).tap();
+        await sheet.locator('[data-blatt-selbst]').tap();
+        assert.equal(await page.locator('dialog.ix-blatt[open]').count(), 0);
+        assert.equal(await page.locator(`${F} input.gap`).nth(1).getAttribute('inputmode'), null, 'Tippen nicht freigeschaltet');
+        assert.equal(await page.evaluate(() => document.activeElement.dataset.part), q.gaps[1].id, 'Lücke nicht fokussiert');
+      });
+      await step('393×852 Kategorisieren: Sortierstapel (ein Wort, Zurück, Übersicht am Ende)', async () => {
+        const x = await oeffne(page, ids.cat), q = x.questions[0], F = `#q-${q.id}`;
+        assert.equal(await page.locator(`${F} .cat-row:visible`).count(), 1, 'mehr als ein Wort sichtbar');
+        assert.match(await page.textContent(`${F} .cat-zahl`), /^1 \/ \d+$/);
+        await page.locator(`${F} .cat-row.is-jetzt label.cat-opt`).first().tap();
+        await page.waitForTimeout(60);
+        assert.match(await page.textContent(`${F} .cat-zahl`), /^2 \//, 'nicht weiter zum nächsten Wort');
+        await page.locator(`${F} [data-cat-schritt="-1"]`).tap();
+        assert.match(await page.textContent(`${F} .cat-zahl`), /^1 \//, 'Zurück geht nicht');
+        assert.equal(await page.locator(`${F} .cat-row.is-jetzt input:checked`).count(), 1, 'Wahl beim Zurückgehen verloren');
+        await page.click('[data-portal="reset-listening"]');
+        await solveReal(page, q, 'tap', 'right');
+        assert.equal(await page.locator(`${F} .cat-stapel.is-alle`).count(), 1, 'keine Übersicht am Ende');
+        assert.equal(await page.locator(`${F} .cat-row:visible`).count(), q.items.length);
+        await voll(page, x);
+      });
+      await step('393×852 Ordnen langer Sätze: der Reihe nach antippen (nummeriert), Ziehen am Griff', async () => {
+        const x = await oeffne(page, ids.ord), q = x.questions[0], F = `#q-${q.id}`;
+        assert.equal(await page.locator(`${F} .sq`).count(), 1, 'keine Antipp-Folge');
+        await solveReal(page, q, 'tap', 'right');
+        assert.equal(await page.locator(`${F} .sq-line [data-ix-item]`).count(), q.items.length);
+        await voll(page, x);
+        await page.click('[data-portal="reset-listening"]');
+        await solveReal(page, q, 'touch', 'right');
+        await voll(page, x);
+      });
+      await ctx.close();
+    }
+    { // iPad 11″ hochkant
+      const { ctx, page } = await fresh({ viewport: { width: 834, height: 1194 }, hasTouch: true, serviceWorkers: 'block' });
+      await page.goto(base, { waitUntil: 'networkidle' });
+      const ids = await pick(page);
+      await step('834×1194 Zuordnen: Felder links, Kartenstapel rechts mitlaufend; Antippen → volle Punktzahl', async () => {
+        const x = await oeffne(page, ids.mtLang), q = x.questions[0], F = `#q-${q.id}`;
+        assert.equal(await page.locator(`${F} .mt.is-seite`).count(), 1);
+        const rows = await box(page, `${F} .mt-rows`), pool = await box(page, `${F} .mt-pool`);
+        assert.ok(pool.x >= rows.r - 1 && pool.pos === 'sticky', 'Kartenstapel nicht rechts mitlaufend');
+        await page.locator(`${F} .mt-row`).last().scrollIntoViewIfNeeded();
+        const p2 = await box(page, `${F} .mt-pool`);
+        assert.ok(p2.y >= 0 && p2.y < 852, 'Kartenstapel beim letzten Feld nicht sichtbar');
+        await solveReal(page, q, 'tap', 'right');
+        await voll(page, x);
+      });
+      await step('834×1194 Kategorisieren: Körbe je Kategorie, Antippen sortiert ein', async () => {
+        const x = await oeffne(page, ids.cat), q = x.questions[0], F = `#q-${q.id}`;
+        await bis(page.locator(`${F} .cat-koerbe .cat-korb`), q.categories.length, 'keine Körbe');
+        const it = q.items[0];
+        await page.locator(`${F} label.cat-opt:has(> input[data-part="${it.id}"][value="${it.category}"])`).tap();
+        await page.waitForTimeout(60);
+        await bis(page.locator(`${F} [data-cat-korb="${it.category}"] .cat-row[data-cat-item="${it.id}"]`), 1, 'Wort nicht im Korb');
+        await solveReal(page, q, 'tap', 'right');
+        assert.equal(await page.locator(`${F} .cat-koerbe.is-alle`).count(), 1);
+        await voll(page, x);
+      });
+      await step('834×1194 Wortkasten läuft über dem Text mit, Tippen bleibt normal', async () => {
+        const x = await oeffne(page, ids.bank), q = x.questions[0], F = `#q-${q.id}`;
+        assert.equal(await page.locator(`${F} .word-bank.is-mit`).count(), 1);
+        assert.equal((await box(page, `${F} .word-bank`)).pos, 'sticky');
+        assert.equal(await page.locator(`${F} input.gap[inputmode="none"]`).count(), 0);
+        await solveReal(page, q, 'tap', 'right');
+        await voll(page, x);
+      });
+      await ctx.close();
+    }
+    { // Laptop
+      const { ctx, page } = await fresh({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+      await page.goto(base, { waitUntil: 'networkidle' });
+      const ids = await pick(page);
+      await step('1440×900 Kategorisieren: Wort mit der Maus in den Korb ziehen; Tastatur; Zuordnen nebeneinander', async () => {
+        const x = await oeffne(page, ids.cat), q = x.questions[0], F = `#q-${q.id}`;
+        const it = q.items[1];
+        await drag(page, 'drag', page.locator(`${F} .cat-row[data-cat-item="${it.id}"] .cat-text`), page.locator(`${F} [data-cat-korb="${it.category}"]`));
+        await page.waitForTimeout(80);
+        await bis(page.locator(`${F} [data-cat-korb="${it.category}"] .cat-row[data-cat-item="${it.id}"]`), 1, 'Ziehen in den Korb');
+        assert.equal(JSON.parse(await page.evaluate(id => lessonProgress().answers[id], q.id))[it.id], it.category, 'Ziehen nicht gespeichert');
+        await solveReal(page, q, 'keys', 'right');
+        await voll(page, x, 'keys');
+        const y = await oeffne(page, ids.mtLang);
+        assert.equal(await page.locator(`#q-${y.questions[0].id} .mt.is-seite`).count(), 1);
+        await solveReal(page, y.questions[0], 'drag', 'right');
+        await voll(page, y, 'click');
+      });
+      await ctx.close();
+    }
   }
 
   /* ---------- 3. Weitere Bereiche ---------- */
