@@ -213,7 +213,7 @@ function areaTiles(teacher) {
    sonst das Neueste aus Grammatik/Hörübung (Verlauf im Lernprofil) und Wortschatz/Verben/Zahlen (daje-weiter-v1,
    je Lernprofil: nur Auswahl und Übungsart, keine Bewertungen). */
 const WEITER_KEY = 'daje-weiter-v1';
-const WEITER_MODES = { cards: 'Karten', write: 'Schreiben', match: 'Zuordnen', definition: 'Erklärungen', photo: 'Bilder' };
+const WEITER_MODES = { cards: 'Karten', write: 'Schreiben', match: 'Zuordnen', definition: 'Erklärungen', photo: 'Bilder', mix: 'Gemischt' };
 function weiterAlle() {
   try {
     const x = JSON.parse(localStorage.getItem(WEITER_KEY) || '{}');
@@ -1399,7 +1399,7 @@ function vocabularyLibrary() {
     ? `<section class="feature-card"><div><div class="eyebrow">Für den Unterricht</div><h2>Wortlisten zum Üben und Teilen</h2><p>Wähle eine Liste und teile den Link über „Teilen“ oben. Lernende üben ohne Anmeldung.</p></div></section>`
     : `<section class="feature-card"><div><div class="eyebrow">Heute</div><h2>${due ? plural(due, 'Wort wartet', 'Wörter warten') + ' auf ein Wiedersehen.' : 'Eine kleine Runde passt immer.'}</h2><p>${done} von ${goal} Wörtern heute geübt.</p><div class="lcard-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round((100 * done) / goal))}%"></i></div></div><button class="button primary large" data-extra="recommend">${due ? 'Jetzt wiederholen' : 'Runde starten'}</button></section>`;
   $('main').innerHTML = `<div class="page">
-    <header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter, die bleiben.</h1><p>Wähle eine Liste. Danach entscheidest du, wie du übst: Karten, Schreiben, Zuordnen oder Erklärungen.</p></header>
+    <header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter, die bleiben.</h1><p>Wähle eine Liste. Danach entscheidest du, wie du übst: Karten, Schreiben, Zuordnen, Erklärungen oder alles gemischt.</p></header>
     ${lead}
     ${sectionHead('', 'Wortlisten')}
     <div class="cards-grid sets">${baseVocabCard()}${extras.map(x => setCard(x, 'activity')).join('')}</div>
