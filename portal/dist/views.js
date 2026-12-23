@@ -200,11 +200,11 @@ function areaTiles(teacher) {
   const topics = it && typeof grMerged === 'function' ? grMerged(grTopics()).length : 0; // Klasse 12/13: gleichnamige Themen einmal
   const due = dueWordCount();
   return `<div class="areas">
-    ${it ? areaTile('grammatik', 'Grammatik', `${topics} Themen mit Merkkasten, drei Stufen`) : ''}
+    ${it ? areaTile('grammatik', 'Grammatik', `${topics} Themen mit Merkkasten`) : ''}
     ${it ? areaTile('vokabeln', 'Wortschatz', teacher ? 'Wortlisten nach Lernjahr, zum Üben und Drucken' : due ? plural(due, 'Wort wartet', 'Wörter warten') + ' auf dich' : 'Karten, Schreiben, Zuordnen') : ''}
-    ${areaTile('hoeren', 'Hörverstehen', listen ? plural(listen, 'Übung', 'Übungen') + ' mit Video oder Audio' : 'In dieser Sprache noch im Aufbau')}
-    ${it ? areaTile('verben', 'Verben', 'Alle Zeiten, gestaffelt nach Lernjahr') : ''}
-    ${it ? areaTile('wuerfeln', 'Neu würfeln', 'Artikel, Plural, Endungen: jede Runde neue Wörter') : ''}
+    ${areaTile('hoeren', 'Hörverstehen', listen ? plural(listen, 'Übung', 'Übungen') + ' mit Video und Audio' : 'In dieser Sprache noch im Aufbau')}
+    ${it ? areaTile('verben', 'Verben', 'Alle Zeiten, nach Lernjahr') : ''}
+    ${it ? areaTile('wuerfeln', 'Neu würfeln', 'Artikel, Plural, Endungen') : ''}
     ${it ? areaTile('zahlen', 'Zahlen, Uhrzeit, Datum', 'Hören, lesen, schreiben') : ''}
   </div>${it ? '' : `<p class="small muted">Grammatik, Wortschatz und Verben gibt es zurzeit für Italienisch.</p>`}`;
 }
@@ -275,7 +275,7 @@ function weiterLektion(p, lang) {
       at: Date.parse(h.at) || 0,
       kind: x.kind === 'grammar' ? 'Grammatik' : 'Hörverstehen',
       title: x.title,
-      sub: `${portalLang(x.language)} · ${x.level} · ${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}`,
+      sub: x.kind === 'grammar' ? [x.grammar.topicTitle, GRAMMAR_LEVELS[x.grammar.difficulty]].filter(Boolean).join(' · ') : `${x.level} · ${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}`,
       task: x,
       pct: st.percent || 0,
       attr: `data-lesson="${esc(x.id)}"`,
@@ -284,19 +284,21 @@ function weiterLektion(p, lang) {
   }
   return null;
 }
+/* Eine ruhige Karte mit genau einer Hauptaktion: Symbol des Bereichs, was es ist, wo du stehst, „Weitermachen“. */
+const WEITER_ICONS = { Grammatik: 'grammatik', Hörverstehen: 'hoeren', Verben: 'verben', 'Zahlen, Uhrzeit, Datum': 'zahlen' };
 function weiterHTML(c) {
   if (!c) return '';
-  const x = c.task;
-  const media = x ? (x.kind === 'grammar' ? `<span class="resume-gram" lang="${x.language}">${esc(x.grammar.topicTitle)}</span>` : lessonCoverHTML(x)) : `<span class="resume-gram"${/ anno$/.test(c.media) ? ' lang="it"' : ''}>${esc(c.media)}</span>`;
-  return `<article class="resume">
-      <button class="resume-media" ${c.attr} tabindex="-1" aria-hidden="true">${media}</button>
+  const ico = WEITER_ICONS[c.kind] || (/^Wortschatz/.test(c.kind) ? 'vokabeln' : 'start');
+  const lang = c.task && c.task.kind === 'grammar' ? ` lang="${c.task.language}"` : '';
+  return `<article class="resume resume-b7">
+      <span class="resume-ico" aria-hidden="true">${icon(ico)}</span>
       <div class="resume-body">
         <div class="eyebrow">Weitermachen · ${esc(c.kind)}</div>
-        <h2>${esc(c.title)}</h2>
-        <p>${esc(c.sub)}</p>
+        <h2${c.task ? ` lang="${c.task.language}"` : ''}>${esc(c.title)}</h2>
+        <p${lang}>${esc(c.sub)}</p>
         ${c.pct ? `<div class="lcard-progress" aria-hidden="true"><i style="width:${c.pct}%"></i></div>` : ''}
-        <button class="button primary large" ${c.attr}>${esc(c.button)}</button>
       </div>
+      <button class="button primary large" ${c.attr}>${esc(c.button)}</button>
     </article>`;
 }
 /* Klick auf „Weitermachen“: Runde fortsetzen bzw. dieselbe Auswahl in derselben Übungsart neu starten. */
@@ -357,7 +359,7 @@ const jgGewaehlt = () => {
     return true;
   }
 };
-const jgWahlHTML = () => `<section class="jg-wahl glass" aria-labelledby="jg-h"><div><h2 id="jg-h">In welcher Klasse bist du?</h2><p class="small muted">Dann zeigt daje dir Grammatik und Verben für dein Lernjahr. Umstellen kannst du das jederzeit über die Reiter „Lernjahr“.</p></div><div class="chip-row" role="group" aria-label="Klasse">${[8, 9, 10, 11, 12, 13].map(k => `<button type="button" class="chip" data-jahrgang="${k}">Klasse ${k}</button>`).join('')}</div></section>`;
+const jgWahlHTML = () => `<section class="jg-wahl glass" aria-labelledby="jg-h"><div><h2 id="jg-h">In welcher Klasse bist du?</h2><p class="small muted">Dann passen Grammatik und Verben zu deinem Lernjahr. Ändern kannst du das jederzeit.</p></div><div class="chip-row" role="group" aria-label="Klasse">${[8, 9, 10, 11, 12, 13].map(k => `<button type="button" class="chip" data-jahrgang="${k}">Klasse ${k}</button>`).join('')}</div></section>`;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-jahrgang]');
   if (!b) return;
@@ -370,8 +372,10 @@ document.addEventListener('click', e => {
   if (typeof VB_STATE !== 'undefined') (VB_STATE.band = Math.min(3, band)), vbSave();
   if (typeof WF !== 'undefined') (WF.band = Math.min(3, band)), wfSave();
   render();
-  toast(`Klasse ${k}: Grammatik zeigt jetzt das ${typeof grYearName === 'function' ? grYearName(band) : band + '. Lernjahr'}.`);
+  toast(`Klasse ${k} ist eingestellt.`);
 });
+/* Startseite Lernende (Build 7): oben Begrüßung mit Tagesziel-Ring (Zahl nur dort), darunter genau eine Hauptaktion
+   (Weitermachen, beim ersten Besuch die Klassenwahl), dann Suche, Bereiche, Vorschläge. Wenig Text, keine Doppelungen. */
 function learnerHome(list, p) {
   const lang = lernSprache();
   const inLang = list.filter(x => x.language === lang);
@@ -385,24 +389,35 @@ function learnerHome(list, p) {
   const percent = Math.min(100, Math.round((100 * doneToday) / goal));
   const streak = learningStreak();
   const fresh = !p.history.length && !Object.keys(records).length;
-  const gram = nextGrammar(3).filter(x => x !== recent);
-  const more = nextLessons(inLang, 6).filter(x => x !== recent).slice(0, 6);
+  const gram = nextGrammar(3).filter(x => x !== recent).slice(0, 2);
+  const more = nextLessons(inLang, 4).filter(x => x !== recent).slice(0, 3);
   const gramCard = x => `<button class="next-card" data-lesson="${esc(x.id)}"><span class="eyebrow">Grammatik · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small lang="${x.language}">${esc(x.title)}</small></button>`;
-  return `<section class="today">
+  const line = fresh
+    ? 'Grammatik, Wortschatz, Verben und Hörverstehen. In deinem Tempo.'
+    : due
+      ? plural(due, 'Wort wartet', 'Wörter warten') + ' auf ein Wiedersehen.'
+      : doneToday >= goal
+        ? 'Tagesziel geschafft. Bravo!'
+        : '';
+  return `<section class="today${fresh ? ' is-fresh' : ''}">
       <div class="today-copy">
         <div class="eyebrow">Mein Lernbereich</div>
         <h1>${fresh ? 'Sprachen lernen,<br><em>Schritt für Schritt.</em>' : 'Weiter geht’s.'}</h1>
-        <p>${fresh ? 'Grammatik mit Merkkasten, Wortschatz, Verben und Hörverstehen. Mit Rückmeldung und in deinem Tempo.' : `<span>${doneToday} von ${goal} Wörtern heute geübt.</span>${due ? ` <span>${plural(due, 'Wort wartet', 'Wörter warten')} auf ein Wiedersehen.</span>` : ''}`}</p>
+        ${line ? `<p>${line}</p>` : ''}
         ${lernSwitch()}
       </div>
-      <div class="today-side">
-        <button class="today-ring" data-nav="fortschritt" style="--p:${percent}" aria-label="${doneToday} von ${goal} Wörtern (Tagesziel)"><b>${doneToday}</b> <small>von ${goal} Wörtern</small></button>
+      ${
+        fresh
+          ? ''
+          : `<div class="today-side">
+        <button class="today-ring" data-nav="fortschritt" style="--p:${percent}" aria-label="Tagesziel: ${doneToday} von ${goal} Wörtern"><b>${doneToday}</b> <small>von ${goal} Wörtern</small></button>
         ${streak.n ? `<span class="streak" title="Lernserie"><b>${streak.n}</b> ${streak.n === 1 ? 'Tag' : 'Tage'} in Folge</span>` : ''}
-      </div>
+      </div>`
+      }
     </section>
-    ${searchField('Thema, Lektion oder Wort suchen')}
     ${weiterHTML(resume)}
     ${fresh && lang === 'it' && !jgGewaehlt() ? jgWahlHTML() : ''}
+    ${searchField('Thema, Lektion oder Wort suchen')}
     ${sectionHead('', 'Was möchtest du üben?')}
     ${areaTiles(false)}
     ${gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
@@ -455,8 +470,8 @@ function teacherHome(list, p) {
       <article class="tdc tdc-mappe"><header><span class="tdc-ico">${icon('mappe')}</span><div><h2>Unterrichtsmappe</h2><small>${mappe.length ? plural(mappe.length, 'Übung', 'Übungen') : 'noch leer'}</small></div><button class="quiet" data-ws-open="1">Öffnen</button></header>
         ${mappe.length ? `<ol class="tlist">${mappe.slice(0, 4).map(x => `<li><button class="quiet" data-lesson="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc(portalLang(x.language))} · ${esc(x.level)}${x.kind === 'grammar' ? ' · ' + esc(x.grammar.topicTitle) : ''}</small></button></li>`).join('')}${mappe.length > 4 ? `<li class="muted small">und ${mappe.length - 4} weitere</li>` : ''}</ol>` : '<p class="muted small">Sammle Übungen mit „In die Mappe“ oder lass dir fünf passende zusammenstellen.</p>'}
         <div class="tdc-act">${mappe.length ? '<button class="button primary" data-ws-link>Klassenlink</button><button class="button secondary" data-ws-print="0">Arbeitsblatt</button>' : '<button class="button primary" data-ws-open="1">Fünf Übungen vorschlagen</button>'}</div></article>
-      <article class="tdc tdc-cils"><header><span class="tdc-ico">${icon('cils')}</span><div><h2>CILS-Aufgaben</h2><small>Für das Prüfungstraining: Hören, Lesen, Strukturen, Schreiben, Sprechen</small></div><button class="quiet" data-nav="cils">Neu</button></header>
-        ${cils || '<p class="muted small">Einzelne Aufgabentypen der CILS von A1 bis C2: Typ wählen, Auftrag an die KI kopieren, Antwort einfügen. Hörverstehen mit deiner eigenen Aufnahme.</p><div class="tdc-act"><button class="button primary" data-nav="cils">Übung erstellen</button></div>'}</article>
+      <article class="tdc tdc-cils"><header><span class="tdc-ico">${icon('cils')}</span><div><h2>CILS-Aufgaben</h2><small>A1 bis C2, für das Prüfungstraining</small></div><button class="quiet" data-nav="cils">Neu</button></header>
+        ${cils || '<p class="muted small">Typ wählen, Auftrag an die KI kopieren, Antwort einfügen.</p><div class="tdc-act"><button class="button primary" data-nav="cils">Übung erstellen</button></div>'}</article>
       <article class="tdc tdc-own"><header><span class="tdc-ico">${icon('ki')}</span><div><h2>Eigene Übungen</h2><small>${own ? plural(own, 'eigene Übung', 'eigene Übungen') : 'aus Text, Buchseite oder Video'}</small></div><button class="quiet" data-nav="redaktion">Alle</button></header>
         <div class="tdc-chips"><button class="chip" data-ed-ki="gk">Grammatik mit KI</button><button class="chip" data-ed-ki="vk">Wortliste mit KI</button><button class="chip" data-ed-ki="ki">Hörübung mit KI</button></div></article>
       <article class="tdc tdc-material"><header><span class="tdc-ico">${icon('grammatik')}</span><div><h2>Material</h2><small>mit Lösungen und Druckfassung</small></div></header>
@@ -1057,16 +1072,29 @@ function nextInTopic(x) {
   const i = items.findIndex(y => y.id === x.id);
   return i >= 0 ? items[i + 1] || null : null;
 }
+/* ---------- Ergebnis, überall gleich aufgebaut (Übung, Wortschatz-Runde, Verben, Zahlen) ----------
+   Medaille mit dem Anteil als Ring, ein kurzes Lob passend zum Ergebnis, Fehler, ein klarer nächster Schritt. */
+function ergebnisLob(good, total) {
+  const r = total ? good / total : 1;
+  return r >= 1 ? 'Alles richtig!' : r >= 0.8 ? 'Sehr gut!' : r >= 0.5 ? 'Gut gemacht!' : 'Bleib dran!';
+}
+function ergebnisMedaille(good, total) {
+  const p = total ? Math.round((100 * good) / total) : 100;
+  return `<div class="erg-medal${good >= total ? ' is-perfect' : ''}" style="--p:${p}" role="img" aria-label="${good} von ${total} richtig"><b aria-hidden="true">${good}</b><span aria-hidden="true">von ${total}</span></div>`;
+}
 function resultBanner(x, state) {
   if (!state.checked || !state.lastResult) return '';
   const r = state.lastResult;
   const nx = nextInTopic(x);
   if (!r.total)
     return `<section class="result-banner" role="status"><div class="result-score"><b>✓</b><span>abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p></div></section>`;
-  return `<section class="result-banner${r.correct === r.total ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${x.kind === 'grammar' ? (r.correct === r.total ? 'Alles richtig.' : r.correct >= r.total / 2 ? 'Gut gemacht.' : 'Schau dir den Merkkasten noch einmal an.') : r.correct === r.total ? 'Alles erkannt.' : r.correct >= r.total / 2 ? 'Gut gehört.' : 'Hör noch einmal hin.'}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${r.correct < r.total ? `Unter ${x.kind === 'grammar' ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.` : ''}</p>${r.correct < r.total || nx ? `<p class="retry-row">${r.correct < r.total ? '<button type="button" class="button secondary" data-portal="retry-wrong">Nur die falschen noch einmal</button>' : ''}${nx ? `<button type="button" class="button ${r.correct < r.total ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
+  const gram = x.kind === 'grammar';
+  const perfect = r.correct === r.total;
+  const text = perfect ? (gram ? 'Alles richtig.' : 'Alles erkannt.') : r.correct < r.total / 2 ? (gram ? 'Schau dir den Merkkasten noch einmal an.' : 'Hör noch einmal hin.') : `Unter ${gram ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.`;
+  return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>${!perfect || nx ? `<p class="retry-row">${!perfect ? '<button type="button" class="button secondary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${nx ? `<button type="button" class="button ${!perfect ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
 }
 
-/* „Nur die falschen noch einmal“: falsche Antworten (bei Lückentexten usw. nur die falschen Lücken) leeren,
+/* „Fehler wiederholen“: falsche Antworten (bei Lückentexten usw. nur die falschen Lücken) leeren,
    richtige bleiben stehen, grün und gesperrt. Gemerkt wird nur bis zur nächsten Korrektur, nicht im Lernprofil. */
 let retryKeep = null; // { id, answers: { qid: Antwort beim Leeren }, whole: [qid], parts: { qid: [teil] } }
 function retryWrong() {

@@ -707,7 +707,7 @@ const submit = async (page, how) => {
     /* Wortschatz-Runde bis zum Ergebnis; wrongFirst: erste Antwort falsch (für „Schwierige Wörter noch einmal“). */
     async function vocabRound(mode, wrongFirst) {
       for (let k = 0; k < 200; k++) {
-        if (await page.locator('.round-result').count()) return (await page.textContent('.result-number')).trim();
+        if (await page.locator('.round-result').count()) return (await page.getAttribute('.round-result .erg-medal', 'aria-label')).replace(/^(\d+) von (\d+) richtig$/, '$1 / $2');
         if (mode === 'match') {
           const m = await page.evaluate(() => ({ ids: session.match.words.map(w => w.id), solved: session.match.solved }));
           if (m.solved.length === m.ids.length) {
@@ -823,7 +823,7 @@ const submit = async (page, how) => {
             assert.match(await page.getAttribute('.vb-fb', 'class'), /\bok\b/, `${band} ${mode}: ${q.c.verb.inf} ${q.c.forms[0]} → ${await page.textContent('.vb-fb')}`);
             await page.click('[data-vb="quiz-next"]');
           }
-          const fin = await page.textContent('.vb-final');
+          const fin = await page.getAttribute('.vb-quiz .erg-medal', 'aria-label');
           const [, a, b] = fin.match(/(\d+) von (\d+)/);
           assert.equal(a, b, `${band} ${mode}: ${fin}`);
         }
@@ -860,7 +860,7 @@ const submit = async (page, how) => {
             assert.match(await page.getAttribute('.vb-fb', 'class'), /\bok\b/, `${mode} ${level}: ${it.q} → ${it.answers[0]}: ${await page.textContent('.vb-fb')}`);
             await page.click('[data-nu="next"]');
           }
-          assert.match(await page.textContent('.vb-final'), /10 von 10/, `${mode} ${level}`);
+          assert.match(await page.getAttribute('.nu-card .erg-medal', 'aria-label'), /10 von 10/, `${mode} ${level}`);
         }
     });
 

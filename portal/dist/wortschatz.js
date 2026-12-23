@@ -31,7 +31,7 @@ let wsBook = { get: () => null, set() {} };
     }
     const name = x.collection || 'Weitere Listen';
     return name === 'Hörverstehen'
-      ? { id: 'c:hoeren', title: 'Aus Hörübungen', kind: 'Automatisch', sub: 'Wörter aus den Hörübungen', volume: 0 }
+      ? { id: 'c:hoeren', title: 'Wörter aus den Hörübungen', kind: 'Automatisch', sub: '', volume: 0 }
       : { id: 'c:' + name, title: name, kind: 'Themenliste', sub: '', volume: 0 };
   }
 
@@ -99,7 +99,7 @@ let wsBook = { get: () => null, set() {} };
     $('main').innerHTML = `<div class="page">
       <header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter, die bleiben.</h1><p>Wähle ein Lernjahr oder eine Liste. Dort suchst du dir Lektionen aus und übst.</p></header>
       ${lead}
-      ${group('Lernjahre', ['Lehrwerk'])}${group('Themenlisten', ['Themenliste'])}${group('Aus den Hörübungen', ['Automatisch'])}
+      ${group('Lernjahre', ['Lehrwerk'])}${group('Themenlisten', ['Themenliste'])}${group('Hörverstehen', ['Automatisch'])}
       <section class="lookup-grid">
         <article class="lookup-card"><div><h3>Wörter nachschlagen</h3><p class="muted">In allen Listen suchen, auf Italienisch, Englisch oder Deutsch.</p></div><button class="button secondary" data-nav="wortschatz">Öffnen</button></article>
         <article class="lookup-card"><div><h3>Verben</h3><p class="muted">Formen aller Zeiten üben und überprüfen.</p></div><button class="button secondary" data-nav="verben">Öffnen</button></article>

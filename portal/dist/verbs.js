@@ -692,10 +692,12 @@ function vbRound() {
     aux: ['Hilfsverb und Partizip', 'avere oder essere?', 'Wähle zuerst das Hilfsverb, dann schreibst du das Partizip.']
   }[m];
   if (!q || q.done || q.mode !== m) {
-    const r = q && q.done && q.mode === m ? `<p class="vb-final" role="status"><b>${q.good} von ${q.total}</b> richtig${q.good === q.total ? ' · perfekt!' : ''}</p>` : '';
-    const miss = r && q.missed?.length ? q.missed : [];
-    const retry = miss.length ? `<button type="button" class="button primary large" data-vb="quiz-retry">Fehler wiederholen (${miss.length})</button>` : '';
-    return `<section class="vb-card glass vb-quiz"><div class="eyebrow">${intro[0]}</div><h2>${intro[1]}</h2><p class="muted">${intro[2]}</p>${r}<div class="vb-actions">${retry}<button type="button" class="button ${retry ? 'secondary' : 'primary'} large" data-vb="quiz-start">${r ? 'Neue Runde' : 'Runde starten'}</button></div></section>`;
+    // Ergebnis wie überall (views.js ergebnisMedaille/ergebnisLob): Medaille, Lob, „Fehler wiederholen“, „Neue Runde“
+    if (q && q.done && q.mode === m) {
+      const miss = q.missed?.length || 0;
+      return `<section class="vb-card glass vb-quiz erg" role="status"><div class="eyebrow">${intro[0]}</div>${ergebnisMedaille(q.good, q.total)}<h2>${ergebnisLob(q.good, q.total)}</h2><div class="vb-actions">${miss ? `<button type="button" class="button primary large" data-vb="quiz-retry">Fehler wiederholen (${miss})</button>` : ''}<button type="button" class="button ${miss ? 'secondary' : 'primary'} large" data-vb="quiz-start">Neue Runde</button></div></section>`;
+    }
+    return `<section class="vb-card glass vb-quiz"><div class="eyebrow">${intro[0]}</div><h2>${intro[1]}</h2><p class="muted">${intro[2]}</p><div class="vb-actions"><button type="button" class="button primary large" data-vb="quiz-start">Runde starten</button></div></section>`;
   }
   const c = q.items[q.i];
   const st = q.checked ? q.res : '';

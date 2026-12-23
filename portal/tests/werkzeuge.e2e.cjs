@@ -411,7 +411,7 @@ async function step(name, fn) {
     let guard = 0;
     while (await q.evaluate(() => !document.querySelector('.round-result')) && guard++ < 30) await solve();
     assert.ok(seen.size >= 2, [...seen].join());
-    assert.match(await q.textContent('.result-number'), new RegExp('^' + plan.n + ' / ' + plan.n + '$'));
+    assert.equal(await q.getAttribute('.round-result .erg-medal', 'aria-label'), plan.n + ' von ' + plan.n + ' richtig');
     assert.ok(await q.isVisible('.mix-summary'));
     // „Weitermachen“ nennt Lektion und Übungsart und startet wieder gemischt
     await q.click('[data-action="leave"]');
@@ -487,6 +487,126 @@ async function step(name, fn) {
     await f.page.click('[data-jahrgang="13"]');
     assert.deepEqual(await f.page.evaluate(() => [GR_STATE.band, VB_STATE.band, WF.band, !!document.querySelector('.jg-wahl')]), [5, 3, 3, false]);
     await f.ctx.close();
+  });
+
+  await step('Startseite (wiederkehrend): Tagesziel nur einmal genannt, eine Hauptaktion „Weitermachen“', async () => {
+    const f = await fresh({ viewport: { width: 393, height: 852 } });
+    const q = f.page;
+    await q.evaluate(() => {
+      allTrainingWords().slice(0, 3).forEach(w => rateWord(w, true, 'checked'));
+      openListening('g-ecco1-artikel-sg-l1');
+      nav('start');
+    });
+    const t = await q.evaluate(() => document.getElementById('main').innerText);
+    assert.equal((t.match(/von 10\s+Wörtern/g) || []).length, 1, 'Tagesziel doppelt: ' + t.slice(0, 300));
+    assert.ok(!/Wörtern heute geübt/.test(t), 'Satz zum Tagesziel neben dem Ring');
+    assert.equal(await q.locator('#main .resume .button.primary').count(), 1);
+    assert.match(await q.textContent('#main .resume .eyebrow'), /Weitermachen · Grammatik/);
+    // erster Besuch: kein leerer Ring „0 von 10“
+    const g = await fresh({ viewport: { width: 393, height: 852 } });
+    assert.equal(await g.page.locator('#main .today-ring').count(), 0);
+    assert.equal(await g.page.locator('#main .jg-wahl').count(), 1);
+    await f.ctx.close();
+    await g.ctx.close();
+  });
+  await step('Meldung (toast): kleine Kapsel über der Tab-Leiste, verdeckt weder Kopfzeile noch Korrigieren-Leiste', async () => {
+    const f = await fresh({ viewport: { width: 393, height: 852 } });
+    const q = f.page;
+    const box = sel => q.evaluate(s => { const r = document.querySelector(s)?.getBoundingClientRect(); return r && r.height ? { top: r.top, bottom: r.bottom } : null; }, sel);
+    await q.evaluate(() => toast('Klasse 9 ist eingestellt.'));
+    const t = await box('#toast');
+    const head = await box('.topbar');
+    const tab = await box('.tabbar');
+    assert.ok(t && head && tab, 'Elemente fehlen');
+    assert.ok(t.top >= head.bottom, `Meldung über der Kopfzeile: ${t.top} < ${head.bottom}`);
+    assert.ok(t.bottom <= tab.top, `Meldung über der Tab-Leiste: ${t.bottom} > ${tab.top}`);
+    assert.ok(t.bottom - t.top < 70, 'Meldung zu hoch');
+    // in einer Übung: über der Korrigieren-Leiste
+    await q.evaluate(() => openListening('g-ecco1-artikel-sg-l1'));
+    await q.evaluate(() => toast('Test'));
+    const t2 = await box('#toast');
+    const bar = await box('#listening-form .checkbar');
+    if (bar && bar.top > 426) assert.ok(t2.bottom <= bar.top, `Meldung über der Korrigieren-Leiste: ${t2.bottom} > ${bar.top}`);
+    // über einem offenen Fenster sichtbar (oberste Ebene)
+    await q.evaluate(() => { openSettings(); toast('Über dem Fenster'); });
+    assert.ok(await q.evaluate(() => document.getElementById('toast').matches(':popover-open')), 'Meldung nicht in der obersten Ebene');
+    await f.ctx.close();
+  });
+  await step('Ergebnis überall gleich: Medaille, Lob, „Fehler wiederholen“ (Übung, Wortschatz, Zahlen)', async () => {
+    const f = await fresh();
+    const q = f.page;
+    // Grammatikübung ohne Antworten korrigieren
+    await q.evaluate(() => { openListening('g-ecco1-artikel-sg-l1'); document.querySelector('#listening-form .checkbar [type=submit]').click(); });
+    assert.match(await q.textContent('.result-banner h2'), /^(Bleib dran|Gut gemacht|Sehr gut|Alles richtig)!$/);
+    assert.match(await q.textContent('.result-banner [data-portal="retry-wrong"]'), /^Fehler wiederholen$/);
+    // Wortschatz-Runde: alles „Nochmal“
+    await q.evaluate(() => { config.count = 5; start(WORDS.filter(w => w.group === '1a').slice(0, 3), 'cards'); });
+    for (let i = 0; i < 3; i++) {
+      await q.click('[data-action="flip"]');
+      await q.click('[data-rate="no"]');
+    }
+    assert.equal(await q.getAttribute('.round-result .erg-medal', 'aria-label'), '0 von 3 richtig');
+    assert.equal(await q.textContent('.round-result h1'), 'Bleib dran!');
+    assert.deepEqual(await q.$$eval('.round-result .session-actions .button', bs => bs.map(b => b.textContent)), ['Fehler wiederholen (3)', 'Noch eine Runde', 'Fertig']);
+    // Zahlen: zehn Aufgaben richtig
+    await q.evaluate(() => nav('zahlen'));
+    await q.click('[data-nu="start"]');
+    for (let k = 0; k < 10; k++) {
+      const it = await q.evaluate(() => NU_STATE.quiz.items[NU_STATE.quiz.i]);
+      await q.click(`.vb-opt[data-v="${it.answers[0].replace(/"/g, '\\"')}"]`);
+      await q.click('[data-nu="next"]');
+    }
+    assert.equal(await q.textContent('.nu-card.erg h2'), 'Alles richtig!');
+    assert.ok(await q.locator('.nu-card.erg .erg-medal.is-perfect').count());
+    await f.ctx.close();
+  });
+
+  await step('Für heute üben startet „Gemischt“, auch mit nur 1–3 fälligen Wörtern; Weitermachen nennt „Gemischt“', async () => {
+    for (const n of [1, 2, 3]) {
+      const f = await fresh();
+      const q = f.page;
+      await q.evaluate(n => {
+        const ws = WORDS.filter(w => w.group === '1a').slice(0, n);
+        ws.forEach(w => rateWord(w, true, 'checked'));
+        ws.forEach(w => (records[w.id].due = '2000-01-01'));
+        persistProfiles();
+        nav('vokabeln');
+      }, n);
+      await q.click('[data-extra="recommend"]');
+      assert.deepEqual(await q.evaluate(() => [session.mode, session.words.length]), ['mix', n]);
+      let guard = 0;
+      while (await q.evaluate(() => !document.querySelector('.round-result')) && guard++ < 40) {
+        await q.evaluate(() => {
+          const k = sessionKind(session);
+          const w = session.words[session.index];
+          if (k === 'cards') {
+            document.querySelector('[data-action="flip"]')?.click();
+            document.querySelector('[data-rate="yes"]')?.click();
+          } else if (k === 'choice') {
+            document.querySelector(`[data-mix-pick="${w.id}"]`)?.click();
+            document.querySelector('[data-action="next"]')?.click();
+          } else if (k === 'write') {
+            const a = document.getElementById('answer');
+            if (a && !a.readOnly) {
+              a.value = w.target;
+              a.form.requestSubmit();
+            } else document.querySelector('[data-action="next"]')?.click();
+          } else if (session.match) {
+            const m = session.match;
+            const id = m.words.map(x => x.id).find(i => !m.solved.includes(i));
+            if (id) {
+              document.querySelector(`[data-match-side="left"][data-match-id="${id}"]`)?.click();
+              document.querySelector(`[data-match-side="right"][data-match-id="${id}"]`)?.click();
+            } else document.querySelector('[data-extra="match-next"]')?.click();
+          }
+        });
+      }
+      assert.ok(guard < 40, 'Runde endet nicht (' + n + ' Wörter)');
+      await q.click('[data-action="leave"]');
+      await q.evaluate(() => nav('start'));
+      assert.match(await q.textContent('.resume .eyebrow'), /Weitermachen · Wortschatz · Gemischt/);
+      await f.ctx.close();
+    }
   });
 
   await browser.close();
