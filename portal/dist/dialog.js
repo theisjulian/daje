@@ -30,6 +30,7 @@ function dlgShow({ title, side, paper }) {
   <div class="dlg-grid"><aside class="dlg-side">${side}</aside><div class="dlg-prev"><div class="pages"><div class="paper">${paper}</div></div></div>`;
   document.body.classList.add('previewing-teaching');
   dlgPaginate();
+  hbPageMM = 265;
   hbPaginate();
   dlgFit();
   // Schriften laden nach: danach neu messen, sonst stimmt die Seitenaufteilung nicht.
@@ -190,14 +191,39 @@ function hbSplitter(li) {
     }
   };
 }
+/* Build 12 (L3): Vorschau, „PDF speichern“ (Bild der Vorschau) und Word nutzen die ganze A4-Fläche der Vorschau
+   (297 mm − 28 mm Rand = 269 mm; 265 mm mit Reserve). Nur „Drucken“ im Browser braucht wegen der Safari-Druckränder
+   240 mm: Dafür wird vor dem Druck neu aufgeteilt und danach zurück. */
+let hbPageMM = 265;
+function hbRepaginate(mm) {
+  const pages = document.querySelector('#teaching-print .pages');
+  if (!pages || !pages.querySelector('.hbp') || !hbFlatHTML || hbPageMM === mm) return;
+  hbPageMM = mm;
+  pages.innerHTML = '<div class="paper">' + hbFlatHTML + '</div>';
+  hbPaginate();
+  dlgFit();
+}
+document.addEventListener(
+  'click',
+  e => {
+    if (!e.target.closest?.('#teaching-print [data-portal="do-print"]')) return;
+    hbRepaginate(240);
+    const back = () => {
+      window.removeEventListener('afterprint', back);
+      setTimeout(() => document.body.classList.contains('printing-teaching') ? setTimeout(back, 800) : hbRepaginate(265), 200);
+    };
+    window.addEventListener('afterprint', back);
+  },
+  true
+);
 function hbPaginate() {
   const sheet = $('teaching-print'), pages = sheet && sheet.querySelector('.pages');
   const paper = pages && pages.querySelector(':scope > .paper'), hb = paper && paper.querySelector(':scope > .hb');
   if (!hb) return;
   hbFlatHTML = paper.innerHTML;
   pages.style.zoom = 1;
-  // Druckseite: 240 mm Inhalt (siehe app.css): passt auch bei den größeren Druckrändern von Safari; 6 px Reserve.
-  const INNER = Math.floor((240 * 96) / 25.4) - 6;
+  // Seitenhöhe: 265 mm in Vorschau/PDF, 240 mm beim Browser-Druck (Safari-Ränder), je 6 px Reserve.
+  const INNER = Math.floor((hbPageMM * 96) / 25.4) - 6;
   const y = el => el.getBoundingClientRect().top;
   const list = hb.querySelector(':scope > .hb-list'), key = hb.querySelector(':scope > .hb-key');
   const tr = hb.querySelector(':scope > .hb-tr'), src = hb.querySelector(':scope > .hb-src'), foot = hb.querySelector(':scope > .doc-foot');
@@ -394,7 +420,7 @@ printTeaching = function (solutions) {
     dlgBlock('Ausgabe', dlgSeg('data-hb="mode"', 'hb-mode', [[0, 'Aufgabenblatt'], [1, 'Lösungen'], [2, 'Kurzer Schlüssel']], solutions === 2 ? 2 : solutions ? 1 : 0)) +
     dlgBlock('Sprache der Anweisungen', dlgSeg('data-instr="pref"', 'instr', [['target', 'Zielsprache'], ['de', 'Deutsch']], instrPref)) +
     dlgBlock('Design', dlgDesigns()) + dlgBlock('Schrift', dlgFonts()) + dlgBlock('Farbe', dlgAccents()) +
-    dlgBlock('Zusätze', x.kind === 'grammar' ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="rule" ${hbOpt.rule !== false ? 'checked' : ''}><span>Merkkasten mitdrucken</span></label>` : `<label class="dlg-check"><input type="checkbox" data-hb-opt="link" ${hbOpt.link ? 'checked' : ''}><span>Link zum Anhören aufdrucken</span></label>${transcriptShown(x) ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="transcript" ${hbOpt.transcript ? 'checked' : ''}><span>Transkript bei den Lösungen</span></label>` : ''}`);
+    dlgBlock('Zusätze', x.kind === 'grammar' ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="rule" ${(typeof hbRuleOn === 'function' ? hbRuleOn(x) : hbOpt.rule !== false) ? 'checked' : ''}><span>Merkkasten mitdrucken</span></label>` : `<label class="dlg-check"><input type="checkbox" data-hb-opt="link" ${hbOpt.link ? 'checked' : ''}><span>Link zum Anhören aufdrucken</span></label>${transcriptShown(x) ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="transcript" ${hbOpt.transcript ? 'checked' : ''}><span>Transkript bei den Lösungen</span></label>` : ''}`);
   if ($('teaching-dialog')?.open) $('teaching-dialog').close();
   dlgShow({ title: x.title, side, paper: hbHTML(x, !!solutions) });
 };

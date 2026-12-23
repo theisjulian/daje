@@ -494,6 +494,23 @@ document.addEventListener('keydown', e => {
   if (!main) return;
   const keyOn = () => typeof teacherKeyVisible !== 'undefined' && teacherKeyVisible && typeof isTeacher === 'function' && isTeacher();
   const HINT_ON = 'Lösungen sind eingeblendet.';
+  const ruleUser = {};
+  const openedKey = () => (typeof openedListening !== 'undefined' && openedListening) || '';
+  // Beim Einschalten des Beamers: offenen Merkkasten der aktuellen Übung einklappen (unter 1500 px)
+  new MutationObserver(() => {
+    const beam = root.classList.contains('is-beamer');
+    main.querySelectorAll('details.rule-fold').forEach(d => {
+      if (beam && innerWidth < 1500 && d.open && !ruleUser[openedKey()] && !d.hasAttribute('data-bm-was-open')) {
+        d.setAttribute('data-bm-was-open', '');
+        busy = true;
+        d.open = false;
+        busy = false;
+      } else if (!beam && d.hasAttribute('data-bm-was-open')) {
+        d.removeAttribute('data-bm-was-open');
+        d.open = true;
+      }
+    });
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
   let busy = false;
   function sync() {
     if (busy) return;
@@ -507,8 +524,7 @@ document.addEventListener('keydown', e => {
         const n = (/(\d+)/.exec(inp.getAttribute('aria-label') || '') || [])[1];
         if (beam && n && !(inp.previousElementSibling && inp.previousElementSibling.classList.contains('bm-gapno'))) inp.insertAdjacentHTML('beforebegin', `<span class="bm-gapno" aria-hidden="true">${n}</span>`);
         const q = x && x.questions.find(z => z.id === inp.dataset.listenPart);
-        const g = q && q.gaps && q.gaps.find(z => z.id === inp.dataset.part);
-        const sol = g ? (g.acceptedAnswers ? g.acceptedAnswers[0] : g.answer) : '';
+        const sol = q ? bmPartSol(q, inp.dataset.part) : '';
         if (beam && on && sol) {
           if (!inp.hasAttribute('data-bm-ph')) inp.setAttribute('data-bm-ph', inp.getAttribute('placeholder') || '');
           inp.setAttribute('placeholder', sol);
@@ -520,6 +536,18 @@ document.addEventListener('keydown', e => {
           inp.classList.remove('bm-sol');
         }
       });
+      // Build 12 (L4): Am Beamer unter 1500 px (iPad quer gespiegelt, 1280er-Projektor) steht alles in einer Spalte;
+      // der Merkkasten ist dann zunächst eine Zeile über den Aufgaben, damit die Aufgabe im ersten Bild steht.
+      main.querySelectorAll('details.rule-fold').forEach(d => {
+        if (d.hasAttribute('data-bm-seen')) return;
+        d.setAttribute('data-bm-seen', '');
+        if (beam && innerWidth < 1500 && d.open && !ruleUser[openedKey()]) d.open = false;
+        d.addEventListener('toggle', () => {
+          if (root.classList.contains('is-beamer') && !busy) ruleUser[openedKey()] = d.open;
+        });
+      });
+      // Build 12 (L1): auch Auswahl, Zuordnen, Kategorisieren und Auswahl-Lücken zeigen die Lösung in der Aufgabe
+      if (x) bmShowInline(x, beam && on);
       // Kein widersprüchlicher Hinweis, solange die Lösungen eingeblendet sind
       const hint = document.getElementById('check-hint');
       if (hint) {
@@ -544,6 +572,83 @@ document.addEventListener('keydown', e => {
     } finally {
       busy = false;
     }
+  }
+  // Lösung einer Lücke (Lückentext, Fehlerkorrektur, Tabelle)
+  function bmPartSol(q, id) {
+    const g = (q.gaps || []).find(z => z.id === id) || (q.errors || []).find(z => z.id === id) || (q.rows || []).flat().find(c => c && typeof c === 'object' && c.id === id);
+    return g ? (g.acceptedAnswers ? g.acceptedAnswers[0] : g.answer) || '' : '';
+  }
+  // Richtige Wahl je Typ (Werte der Eingaben); null = Typ ohne Auswahl
+  function bmRight(q) {
+    if (q.type === 'single_choice') return [q.correctOptionId];
+    if (q.type === 'true_false') return [String(q.answer)];
+    if (q.type === 'true_false_ng') return [q.answer];
+    if (q.type === 'multiple_choice' || q.type === 'word_select') return q.correctOptionIds || [];
+    return null;
+  }
+  const INLINE = new Set(['single_choice', 'true_false', 'true_false_ng', 'multiple_choice', 'word_select', 'categorize', 'speaker_match', 'matching', 'gap_choice', 'gap_fill', 'note_fill', 'error_correction', 'table_fill']);
+  const esc2 = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const tag = (el, txt, where) => {
+    // kleiner grüner Hinweis „→ richtig“ hinter einer falsch gesetzten Antwort (nur einmal)
+    const nx = where === 'after' ? el.nextElementSibling : el.lastElementChild;
+    if (nx && nx.classList.contains('bm-soltag')) return nx.textContent !== txt && (nx.textContent = txt);
+    el.insertAdjacentHTML(where === 'after' ? 'afterend' : 'beforeend', `<span class="bm-soltag" aria-hidden="true">${esc2(txt)}</span>`);
+  };
+  function bmShowInline(x, show) {
+    const form = main.querySelector('#listening-form');
+    if (!form) return;
+    if (!show) {
+      form.querySelectorAll('.bm-ok').forEach(e => e.classList.remove('bm-ok'));
+      form.querySelectorAll('.bm-inline').forEach(e => e.classList.remove('bm-inline'));
+      form.querySelectorAll('.bm-soltag').forEach(e => e.remove());
+      form.querySelectorAll('.mt-ph[data-bm-was]').forEach(ph => {
+        ph.textContent = ph.getAttribute('data-bm-was');
+        ph.removeAttribute('data-bm-was');
+        ph.classList.remove('bm-sol-ph');
+      });
+      return;
+    }
+    x.questions.forEach(q => {
+      const fs = form.querySelector(`#q-${CSS.escape(q.id)}`);
+      if (!fs) return;
+      if (INLINE.has(q.type)) fs.classList.add('bm-inline');
+      const right = bmRight(q);
+      if (right) fs.querySelectorAll('label.opt input, label.chip-opt input').forEach(i => i.closest('label').classList.toggle('bm-ok', right.includes(i.value)));
+      if (q.type === 'categorize' || q.type === 'speaker_match')
+        fs.querySelectorAll('[data-cat-item]').forEach(row => {
+          const it = q.items.find(z => z.id === row.dataset.catItem);
+          row.querySelectorAll('.cat-opt input').forEach(i => i.closest('.cat-opt').classList.toggle('bm-ok', !!it && i.value === it.category));
+        });
+      if (q.type === 'matching') {
+        // Karten-Texte nach id (Paare + Ablenker)
+        fs.querySelectorAll('.mt-slot[data-ix-slot]').forEach(slot => {
+          const p = q.pairs.find(z => z.id === slot.dataset.ixSlot);
+          if (!p) return;
+          const ph = slot.querySelector('.mt-ph');
+          const chip = slot.querySelector('[data-ix-right]');
+          if (ph && !ph.hasAttribute('data-bm-was')) {
+            ph.setAttribute('data-bm-was', ph.textContent);
+            ph.textContent = p.right.replace(/\*\*/g, '');
+            ph.classList.add('bm-sol-ph');
+          }
+          const row = slot.closest('.mt-row');
+          const wrong = chip && chip.textContent.trim().toLowerCase() !== p.right.replace(/\*\*/g, '').trim().toLowerCase();
+          if (wrong) tag(slot, '→ ' + p.right.replace(/\*\*/g, ''), 'after');
+          else if (slot.nextElementSibling?.classList.contains('bm-soltag')) slot.nextElementSibling.remove();
+          row && row.classList.toggle('bm-ok', !!chip && !wrong);
+        });
+      }
+      if (q.type === 'gap_choice')
+        fs.querySelectorAll('.gc[data-part]').forEach(gc => {
+          const g = q.gaps.find(z => z.id === gc.dataset.part);
+          if (!g) return;
+          gc.querySelectorAll('.gc-o').forEach(o => o.classList.toggle('bm-ok', o.dataset.ixOpt === g.answer));
+          const pick = gc.querySelector('.gc-pick');
+          if (pick && pick.textContent.trim() !== g.answer) tag(gc, '→ ' + g.answer, 'after');
+          else if (gc.nextElementSibling?.classList.contains('bm-soltag')) gc.nextElementSibling.remove();
+          gc.classList.toggle('bm-ok', !!pick && pick.textContent.trim() === g.answer);
+        });
+    });
   }
   new MutationObserver(sync).observe(main, { childList: true, subtree: true });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });

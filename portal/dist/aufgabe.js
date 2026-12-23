@@ -663,6 +663,7 @@ async function klDashPage() {
   klDashData = { l, ps: ps || [] };
   const opt = klView();
   const beam = klBeam();
+  const narrow = !beam && innerWidth < 600;
   const tasks = l.items.map(k => ({ key: k, id: k.slice(2), x: findTask(k.slice(2)) }));
   const people = (ps || []).slice();
   // Feste Nummer je Person nach Beitritt (für „Person 3“, unabhängig von der Sortierung)
@@ -723,16 +724,30 @@ async function klDashPage() {
   if (klSolo && !beam) klSolo = null;
   const part = (k, inner, tag = 'div', cls = '', extra = '') => `<${tag} class="${cls}" data-kl-part="${k}"${extra}${inner ? '' : ' hidden'}>${inner}</${tag}>`;
   const legendKey = `<p class="kl-key" data-kl-part="key"><span><i class="good"></i>ab 80 % richtig</span><span><i class="mid"></i>50–79 %</span><span><i class="low"></i>unter 50 %</span><span><i class="started"></i>begonnen</span><span><i></i>noch nicht</span></p>`;
-  const html = `<div class="page kl-page kl-live${hide ? ' is-anon' : ''}${beam ? ' is-beam' : ''}" data-code="${esc(l.code)}">
-    <button class="quiet back-link" data-nav="klassen" data-kl-part="back">Alle Sitzungen</button>
-    <header class="kl-head" data-kl-part="head"><div><div class="eyebrow">Klassensitzung · Code ${esc(l.code)}${off ? ' · beendet' : l.locked ? ' · angehalten' : ' · läuft'}</div><h1>${esc(l.title || 'Sitzung')}</h1>${beam ? '' : `<button class="quiet" data-kl-ctl="rename">${klIco('stift')}Umbenennen</button><p class="small muted kl-expiry">${klExpiry(l, off)}</p>`}
-      <p class="kl-summary"><b>${active.length}</b> ${active.length === 1 ? 'Person' : 'Personen'} · <b>${finished}</b> fertig · <b>${people.filter(online).length}</b> gerade aktiv · <b>${pcAll} %</b> erledigt${hands.length ? ` · <b class="kl-hands-n">✋ ${hands.length}</b>` : ''}</p></div>
-      <div class="kl-bar-wrap"><div class="tlive-bar" role="img" aria-label="${pcAll} Prozent erledigt"><i style="width:${pcAll}%"></i></div></div></header>
-    ${part('beam', beam ? `<span>${klIco('beamer')}Beamer-Ansicht: ${hide ? 'Namen ausgeblendet' : 'Namen sichtbar'}, Reihenfolge nach Beitritt, keine Prozentwerte je Person.</span>` : '', 'p', 'kl-beamnote')}
-    ${
-      off
-        ? `<p class="muted" data-kl-part="controls">Die Sitzung ist beendet. Die Ergebnisse bleiben bis ${klDay(l.expires_at)} sichtbar, danach werden sie automatisch gelöscht.</p>`
-        : `<section class="kl-controls glass" data-kl-part="controls">
+  // Build 12 (L2, L9): Übersicht je Übung (nur Klassenwerte) – am Beamer und auf dem Handy zuerst
+  const nAll = people.filter(p => !p.blocked).length;
+  const overview = part(
+    'tasks',
+    tasks.length && people.length
+      ? `<h2>Je Übung</h2><ol class="kl-ov">${tasks
+          .map((t, i) => {
+            const s = sum[i];
+            const w = nAll ? Math.min(100, Math.round((100 * s.done) / nAll)) : 0;
+            return `<li><span class="kl-ov-n">${i + 1}</span><div class="kl-ov-t"><b>${esc(t.x?.title || t.id)}</b><div class="kl-ov-bar" role="img" aria-label="${s.done} von ${nAll} erledigt"><i style="width:${w}%"></i></div><small><span>${s.done} von ${nAll} erledigt</span>${s.avg !== null ? ` · <span>${s.avg} % richtig</span>` : ''}</small></div></li>`;
+          })
+          .join('')}</ol>`
+      : '',
+    'section',
+    'kl-ov-box'
+  );
+  const hardHTML = `<section class="kl-hard" data-kl-part="hard"><h2>Hier gab es die meisten Fehler</h2>${
+    hard.length
+      ? `<ul class="kl-hard-list">${klHardGroups(hard)}</ul>`
+      : '<p class="muted small">Noch keine auffälligen Fehler (gezeigt ab zwei Antworten, wenn weniger als 60 % richtig sind).</p>'
+  }<p class="muted small">Beobachtete Antworten dieser Sitzung, keine Note und keine Leistungsdiagnose.</p></section>`;
+  const controlsHTML = off
+    ? `<p class="muted" data-kl-part="controls">Die Sitzung ist beendet. Die Ergebnisse bleiben bis ${klDay(l.expires_at)} sichtbar, danach werden sie automatisch gelöscht.</p>`
+    : `<section class="kl-controls glass" data-kl-part="controls">
       <button class="pill${l.locked ? ' is-strong' : ''}" data-kl-ctl="lock" aria-pressed="${l.locked}">${l.locked ? klIco('play') + 'Weiterarbeiten lassen' : klIco('pause') + 'Alle anhalten'}</button>
       <button class="pill" data-kl-ctl="message">${klIco('nachricht')}${l.message ? 'Nachricht ändern' : 'Nachricht an alle'}</button>${l.message ? '<button class="pill" data-kl-ctl="message-clear">Nachricht weg</button>' : ''}
       <span class="kl-ctl-group">${klIco('timer')}${[3, 5, 10, 15].map(m => `<button class="pill" data-kl-ctl="timer" data-min="${m}">${m}′</button>`).join('')}${timerLeft > 0 ? `<button class="pill is-strong" data-kl-ctl="timer-stop">${Math.floor(timerLeft / 60)}:${String(timerLeft % 60).padStart(2, '0')} · stopp</button>` : ''}</span>
@@ -740,33 +755,51 @@ async function klDashPage() {
       <button class="pill${l.hide_names ? ' is-strong' : ''}" data-kl-ctl="names" aria-pressed="${!!l.hide_names}">${l.hide_names ? 'Namen zeigen' : 'Namen ausblenden'}</button>
       <button class="pill" data-kl-bnames aria-pressed="${!!opt.beamerNames}" title="Gilt nur für die Beamer-Ansicht dieses Geräts">${opt.beamerNames ? 'Namen auch am Beamer: an' : 'Namen auch am Beamer: aus'}</button>`}
       <button class="pill" data-kl-beamer="${esc(l.code)}">QR groß</button>
-    </section>`
-    }
-    ${part('note', l.message && !off ? `${klIco('nachricht')}Gerade angezeigt: „${esc(l.message)}“` : '', 'p', 'kl-note')}
-    ${part('hands', hands.length ? (hide ? `<h2>✋ Meldungen</h2><p>${plural(hands.length, 'Person meldet sich', 'Personen melden sich')}.</p>` : `<h2>✋ Meldungen</h2><ul>${hands.map(p => `<li><b>${esc(p.name)}</b><small>seit ${ago(p.hand_at)}</small><button class="pill" data-kl-p="hand" data-id="${p.id}">erledigt</button></li>`).join('')}</ul>`) : '', 'section', 'kl-hands')}
-    ${off ? '<span data-kl-part="join" hidden></span>' : `<details class="kl-joinbox glass" data-kl-part="join" data-kl-keep="join" ${people.length ? '' : 'open'}><summary>So treten Lernende bei</summary><div class="kl-joinbox-in"><div class="kl-joinqr">${qrSVG(klLink(l.code), 'QR-Code zur Klassensitzung')}</div><div><p>QR-Code mit dem iPad scannen oder Adresse eingeben:</p><p class="kl-url"><b>${esc(klLink(l.code).replace(/^https?:\/\//, ''))}</b></p><div class="kl-row-act"><button class="button primary" data-kl-beamer="${esc(l.code)}">Groß zeigen (Beamer)</button><button class="button secondary" data-qr-copy="${esc(klLink(l.code))}">Link kopieren</button></div></div></div></details>`}
-    ${
-      people.length
-        ? `<div class="kl-viewbar" data-kl-part="viewbar"><div class="pills">${[['kacheln', 'Kacheln'], ['tabelle', 'Tabelle']].map(([k, t]) => `<button class="pill" data-kl-view="${k}" aria-pressed="${opt.mode === k}">${t}</button>`).join('')}</div>${beam ? '' : `<div class="pills"><span class="kl-sortlabel">Sortieren:</span>${[['name', 'Name'], ['beitritt', 'Beitritt'], ['fortschritt', 'Fortschritt'], ['aktiv', 'Zuletzt aktiv']].map(([k, t]) => `<button class="pill" data-kl-sort="${k}" aria-pressed="${opt.sort === k}">${t}</button>`).join('')}</div>`}</div>
+    </section>`;
+  const noteHTML = part('note', l.message && !off ? `${klIco('nachricht')}Gerade angezeigt: „${esc(l.message)}“` : '', 'p', 'kl-note');
+  const headHTML = `<header class="kl-head" data-kl-part="head"><div><div class="eyebrow">Klassensitzung · Code ${esc(l.code)}${off ? ' · beendet' : l.locked ? ' · angehalten' : ' · läuft'}</div><h1>${esc(l.title || 'Sitzung')}</h1>${beam ? '' : `<button class="quiet" data-kl-ctl="rename">${klIco('stift')}Umbenennen</button><p class="small muted kl-expiry">${klExpiry(l, off)}</p>`}
+      <p class="kl-summary"><b>${active.length}</b> ${active.length === 1 ? 'Person' : 'Personen'} · <b>${finished}</b> fertig · ${beam ? '' : `<b>${people.filter(online).length}</b> gerade aktiv · `}<b>${pcAll} %</b> erledigt${hands.length && !beam ? ` · <b class="kl-hands-n">✋ ${hands.length}</b>` : ''}</p>${narrow && people.length ? `<p class="kl-jump"><button type="button" class="pill" data-kl-jump="hard">Fehler ↓</button><button type="button" class="pill" data-kl-jump="people">Personen ↓</button></p>` : ''}</div>
+      <div class="kl-bar-wrap"><div class="tlive-bar" role="img" aria-label="${pcAll} Prozent erledigt"><i style="width:${pcAll}%"></i></div></div></header>`;
+  // Am Beamer: ruhiges Layout nur mit Klassenwerten (keine Kacheln je Person, keine Meldungen, keine Bedienung im ersten Bild)
+  if (beam) {
+    const joinCard = off ? '' : `<aside class="kl-beam-join glass"><div class="kl-joinqr">${qrSVG(klLink(l.code), 'QR-Code zur Klassensitzung')}</div><p>QR-Code scannen oder eingeben:</p><p class="kl-url"><b>${esc(klLink(l.code).replace(/^https?:\/\//, ''))}</b></p></aside>`;
+    const timer = !off && timerLeft > 0 ? `<p class="kl-beam-timer">${klIco('timer')}<span>noch ${Math.max(1, Math.ceil(timerLeft / 60))} Min.</span></p>` : '';
+    const beamHTML = `<div class="page kl-page kl-live is-beam${hide ? ' is-anon' : ''}${people.length ? '' : ' is-leer'}" data-code="${esc(l.code)}">
+    ${headHTML}
+    ${noteHTML}
+    ${part('timer', timer, 'div')}
+    <div class="kl-beam-grid" data-kl-part="beamgrid">${people.length ? overview : `<p class="kl-beam-leer">Noch niemand beigetreten.</p>`}${joinCard}</div>
+    ${people.length ? hardHTML : '<span data-kl-part="hard" hidden></span>'}
+    <details class="kl-beam-ctl" data-kl-part="ctl" data-kl-keep="ctl"><summary>Steuerung</summary>${controlsHTML}<div class="kl-row-act"><button class="button secondary" data-kl-refresh>Aktualisieren</button></div></details>
+  </div>`;
+    klApply(beamHTML);
+  } else {
+  const peopleHTML = people.length
+    ? `<div class="kl-viewbar" data-kl-part="viewbar"><div class="pills">${[['kacheln', 'Kacheln'], ['tabelle', 'Tabelle']].map(([k, t]) => `<button class="pill" data-kl-view="${k}" aria-pressed="${opt.mode === k}">${t}</button>`).join('')}</div><div class="pills"><span class="kl-sortlabel">Sortieren:</span>${[['name', 'Name'], ['beitritt', 'Beitritt'], ['fortschritt', 'Fortschritt'], ['aktiv', 'Zuletzt aktiv']].map(([k, t]) => `<button class="pill" data-kl-sort="${k}" aria-pressed="${opt.sort === k}">${t}</button>`).join('')}</div></div>
       ${legendKey}
       ${
         opt.mode === 'tabelle'
-          ? `<div class="kl-table-wrap" data-kl-part="people"><table class="kl-table"><thead><tr><th>Name</th>${tasks.map((t, i) => `<th title="${esc(t.x?.title || t.id)}">${i + 1}</th>`).join('')}<th>Zuletzt aktiv</th>${beam ? '' : '<th></th>'}</tr></thead><tbody>${people
-              .map(p => `<tr class="${p.blocked ? 'is-blocked' : ''}"><th><span class="kl-dot${online(p) ? ' on' : ''}"></span>${nm(p)}${p.hand_at ? ' ✋' : ''}<small>${p.blocked ? 'gesperrt' : doneOf(p) + ' von ' + tasks.length + ' erledigt'}</small></th>${tasks.map(t => cell(p, t)).join('')}<td class="kl-seen">${ago(p.last_seen)}</td>${beam ? '' : `<td>${menu(p)}</td>`}</tr>`)
-              .join('')}</tbody><tfoot><tr><th>Klasse</th>${sum.map(x => `<td class="kl-c">${x.done}${x.avg !== null ? `<small>${x.avg} %</small>` : ''}</td>`).join('')}<td></td>${beam ? '' : '<td></td>'}</tr></tfoot></table></div>`
+          ? `<div class="kl-table-wrap" data-kl-part="people"><table class="kl-table"><thead><tr><th>Name</th>${tasks.map((t, i) => `<th title="${esc(t.x?.title || t.id)}">${i + 1}</th>`).join('')}<th>Zuletzt aktiv</th><th></th></tr></thead><tbody>${people
+              .map(p => `<tr class="${p.blocked ? 'is-blocked' : ''}"><th><span class="kl-dot${online(p) ? ' on' : ''}"></span>${nm(p)}${p.hand_at ? ' ✋' : ''}<small>${p.blocked ? 'gesperrt' : doneOf(p) + ' von ' + tasks.length + ' erledigt'}</small></th>${tasks.map(t => cell(p, t)).join('')}<td class="kl-seen">${ago(p.last_seen)}</td><td>${menu(p)}</td></tr>`)
+              .join('')}</tbody><tfoot><tr><th>Klasse</th>${sum.map(x => `<td class="kl-c">${x.done}${x.avg !== null ? `<small>${x.avg} %</small>` : ''}</td>`).join('')}<td></td><td></td></tr></tfoot></table></div>`
           : `<div class="kl-tiles" data-kl-part="people">${people.map(tile).join('')}</div>`
-      }
-      <ol class="kl-legend" data-kl-part="legend">${tasks.map((t, i) => `<li><b>${i + 1}</b> ${esc(t.x?.title || t.id)}${t.x?.grammar ? ` <span class="muted small">· ${esc(t.x.grammar.topicTitle)}</span>` : ''} <span class="muted small">· ${sum[i].done} erledigt${sum[i].avg !== null ? ' · ' + sum[i].avg + ' % richtig' : ''}</span></li>`).join('')}</ol>
-      <section class="kl-hard" data-kl-part="hard"><h2>Hier gab es die meisten Fehler</h2>${
-        hard.length
-          ? `<ul class="kl-hard-list">${klHardGroups(hard)}</ul>`
-          : '<p class="muted small">Noch keine auffälligen Fehler (gezeigt ab zwei Antworten, wenn weniger als 60 % richtig sind).</p>'
-      }<p class="muted small">Beobachtete Antworten dieser Sitzung, keine Note und keine Leistungsdiagnose.</p></section>`
-        : `<p class="muted" data-kl-part="empty">Noch niemand beigetreten. Zeig den QR-Code oder teile den Link: <b>${esc(klLink(l.code))}</b></p>`
-    }
-    <div class="kl-row-act kl-end" data-kl-part="end"><button class="button secondary" data-kl-refresh>Aktualisieren</button>${off || beam ? '' : '<button class="button secondary" data-kl-close>Sitzung beenden</button>'}${beam ? '' : '<button class="quiet danger" data-kl-delete>Sitzung und Ergebnisse löschen</button>'}</div>
+      }`
+    : '';
+  const legendHTML = people.length && !narrow ? `<ol class="kl-legend" data-kl-part="legend">${tasks.map((t, i) => `<li><b>${i + 1}</b> ${esc(t.x?.title || t.id)}${t.x?.grammar ? ` <span class="muted small">· ${esc(t.x.grammar.topicTitle)}</span>` : ''} <span class="muted small">· ${sum[i].done} erledigt${sum[i].avg !== null ? ' · ' + sum[i].avg + ' % richtig' : ''}</span></li>`).join('')}</ol>` : '';
+  const emptyHTML = people.length ? '' : `<p class="muted" data-kl-part="empty">Noch niemand beigetreten. Zeig den QR-Code oder teile den Link: <b>${esc(klLink(l.code))}</b></p>`;
+  const handsHTML = part('hands', hands.length ? (hide ? `<h2>✋ Meldungen</h2><p>${plural(hands.length, 'Person meldet sich', 'Personen melden sich')}.</p>` : `<h2>✋ Meldungen</h2><ul>${hands.map(p => `<li><b>${esc(p.name)}</b><small>seit ${ago(p.hand_at)}</small><button class="pill" data-kl-p="hand" data-id="${p.id}">erledigt</button></li>`).join('')}</ul>`) : '', 'section', 'kl-hands');
+  const joinHTML = off ? '<span data-kl-part="join" hidden></span>' : `<details class="kl-joinbox glass" data-kl-part="join" data-kl-keep="join" ${people.length ? '' : 'open'}><summary>So treten Lernende bei</summary><div class="kl-joinbox-in"><div class="kl-joinqr">${qrSVG(klLink(l.code), 'QR-Code zur Klassensitzung')}</div><div><p>QR-Code mit dem iPad scannen oder Adresse eingeben:</p><p class="kl-url"><b>${esc(klLink(l.code).replace(/^https?:\/\//, ''))}</b></p><div class="kl-row-act"><button class="button primary" data-kl-beamer="${esc(l.code)}">Groß zeigen (Beamer)</button><button class="button secondary" data-qr-copy="${esc(klLink(l.code))}">Link kopieren</button></div></div></div></details>`;
+  const endHTML = `<div class="kl-row-act kl-end" data-kl-part="end"><button class="button secondary" data-kl-refresh>Aktualisieren</button>${off ? '' : '<button class="button secondary" data-kl-close>Sitzung beenden</button>'}<button class="quiet danger" data-kl-delete>Sitzung und Ergebnisse löschen</button></div>`;
+  // Handy (L9): erst die Klassenübersicht und die Fehler, dann Bedienung und Personen (Kacheln zu zweit)
+  const order = narrow
+    ? [headHTML, noteHTML, handsHTML, overview, people.length ? hardHTML : '', controlsHTML, joinHTML, peopleHTML, emptyHTML, endHTML]
+    : [headHTML, controlsHTML, noteHTML, handsHTML, joinHTML, peopleHTML, legendHTML, people.length ? hardHTML : '', emptyHTML, endHTML];
+  const html = `<div class="page kl-page kl-live${hide ? ' is-anon' : ''}${narrow ? ' is-narrow' : ''}" data-code="${esc(l.code)}">
+    <button class="quiet back-link" data-nav="klassen" data-kl-part="back">Alle Sitzungen</button>
+    ${order.join('\n    ')}
   </div>`;
   klApply(html);
+  }
   // Im Unterricht häufiger auffrischen (nicht, während ein Menü offen ist)
   klTimer = setTimeout(function again() {
     if (view !== 'sitzung' || klTeach !== code) return;
@@ -774,6 +807,14 @@ async function klDashPage() {
     klDashPage();
   }, 8000);
 }
+// Build 12 (L9): Sprung zu den Fehlern bzw. Personen (Handy); Wechsel über 600 px zeichnet die Reihenfolge neu
+document.addEventListener('click', e => {
+  const j = e.target.closest?.('[data-kl-jump]');
+  if (!j) return;
+  const t = document.querySelector(j.dataset.klJump === 'hard' ? '.kl-live [data-kl-part="hard"]' : '.kl-live [data-kl-part="viewbar"]');
+  t && t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+});
+matchMedia('(max-width: 599px)').addEventListener?.('change', () => view === 'sitzung' && klTeach && klDashPage());
 // Beamer an/aus: Übersicht und Startseite sofort passend zeichnen (Namen, Reihenfolge)
 new MutationObserver(() => {
   const b = klBeam();

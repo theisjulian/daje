@@ -547,7 +547,7 @@ function teacherHome(list, p) {
       <div class="tdash-quick">
         <button class="tq" data-ws-open="1">${icon('mappe')}<span><b>Stunde planen</b><small>Unterrichtsmappe</small></span></button>
         <button class="tq" data-ws-link>${icon('qr')}<span><b>Klasse starten</b><small>QR-Code für die iPads</small></span></button>
-        <button class="tq" data-ws-vertretung>${icon('verlauf')}<span><b>Vertretungsstunde</b><small>Wiederholung eines Lernjahrs</small></span></button>
+        <button class="tq" data-ws-vertretung>${icon('verlauf')}<span><b>Vertretungsstunde</b><small>Blatt, Lösung und QR-Code</small></span></button>
       </div>
       ${last.length ? `<p class="tdash-last"><span>Zuletzt:</span>${last.map(t => `<button class="chip" data-gr-topic="${esc(t.id)}"><small>Kl. ${grYear(t.band) === 5 ? '12/13' : t.band + 7}</small><span>${esc(t.title)}</span></button>`).join('')}</p>` : ''}
     </header>
@@ -561,8 +561,8 @@ function teacherHome(list, p) {
       <article class="tdc tdc-mappe"><header><span class="tdc-ico">${icon('mappe')}</span><div><h2>Unterrichtsmappe</h2><small>${mappe.length ? plural(mappe.length, 'Übung', 'Übungen') : 'noch leer'}</small></div><button class="quiet" data-ws-open="1">Öffnen</button></header>
         ${mappe.length ? `<ol class="tlist">${mappe.slice(0, 4).map(x => `<li><button class="quiet" data-lesson="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc(portalLang(x.language))} · ${esc(x.level)}${x.kind === 'grammar' ? ' · ' + esc(x.grammar.topicTitle) : ''}</small></button></li>`).join('')}${mappe.length > 4 ? `<li class="muted small">und ${mappe.length - 4} weitere</li>` : ''}</ol>` : '<p class="muted small">Sammle Übungen mit „In die Mappe“ oder lass dir fünf passende zusammenstellen.</p>'}
         <div class="tdc-act">${mappe.length ? '<button class="button primary" data-ws-link>Klassenlink</button><button class="button secondary" data-ws-print="0">Arbeitsblatt</button>' : '<button class="button primary" data-ws-open="1">Fünf Übungen vorschlagen</button>'}</div></article>
-      <article class="tdc tdc-cils"><header><span class="tdc-ico">${icon('cils')}</span><div><h2>CILS-Aufgaben</h2><small>A1 bis C2, für das Prüfungstraining</small></div><button class="quiet" data-nav="cils">Neu</button></header>
-        ${cils || '<p class="muted small">Typ wählen, Auftrag an die KI kopieren, Antwort einfügen.</p><div class="tdc-act"><button class="button primary" data-nav="cils">CILS-Aufgabe erstellen</button></div>'}</article>
+      ${/* Build 12 (L8): ehrlich benennen – ohne vorhandene CILS-Aufgaben kein „Neu“, das nach fertigem Material klingt */ ''}<article class="tdc tdc-cils"><header><span class="tdc-ico">${icon('cils')}</span><div><h2>${cils ? 'CILS-Aufgaben' : 'CILS-Aufgaben selbst erstellen'}</h2><small>${cils ? 'A1 bis C2, für das Prüfungstraining' : 'Noch keine fertigen Aufgaben in daje'}</small></div>${cils ? '<button class="quiet" data-nav="cils">Erstellen</button>' : ''}</header>
+        ${cils || '<p class="muted small">Für A1 bis C2 im Format der Prüfung: Aufgabentyp wählen, Auftrag an eine KI kopieren, Antwort einfügen. daje macht daraus eine Übung mit Lösungen und Druckfassung.</p><div class="tdc-act"><button class="button primary" data-nav="cils">CILS-Aufgabe erstellen</button></div>'}</article>
       <article class="tdc tdc-own"><header><span class="tdc-ico">${icon('ki')}</span><div><h2>Eigene Übungen</h2><small>${own ? plural(own, 'eigene Übung', 'eigene Übungen') : 'aus Text, Buchseite oder Video'}</small></div><button class="quiet" data-nav="redaktion">Alle</button></header>
         <div class="tdc-chips"><button class="chip" data-ed-ki="gk">Grammatik mit KI</button><button class="chip" data-ed-ki="vk">Wortliste mit KI</button><button class="chip" data-ed-ki="ki">Hörübung mit KI</button></div></article>
       <article class="tdc tdc-material"><header><span class="tdc-ico">${icon('grammatik')}</span><div><h2>Material</h2><small>mit Lösungen und Druckfassung</small></div></header>
@@ -1581,10 +1581,30 @@ function grammarRuleOf(x) {
   const t = grTopics().find(t => t.id === g.topic);
   return t && t.rule ? { rule: t.rule, help: t.ruleHelp } : null;
 }
+/* Build 12 (L6): Verrät der Merkkasten die Lösungen? Bei Zuordnungen stehen dann ≥ 50 % der Paare (links und rechts) wörtlich
+   im Merkkasten, bei Tabellen ≥ 50 % der (mind. 4) Antworten mit ≥ 4 Buchstaben. Dann ist der Merkkasten zunächst zu
+   (erst selbst versuchen, dann nachschlagen) und wird beim Einzeldruck nicht von selbst mitgedruckt. Daten bleiben unverändert. */
+function ruleReveals(x) {
+  if (!x || x.kind !== 'grammar' || !Array.isArray(x.questions)) return false;
+  const r = grammarRuleOf(x);
+  if (!r || !r.rule) return false;
+  const norm = t => ' ' + String(t || '').replace(/\*\*|__|[*_`]/g, '').toLowerCase().replace(/[^\p{L}\p{N}']+/gu, ' ').trim() + ' ';
+  const txt = norm(r.rule);
+  const has = t => { const n = norm(t); return n.trim().length > 0 && txt.includes(n); };
+  return x.questions.some(q => {
+    if (q.type === 'matching' && q.pairs && q.pairs.length >= 3) return q.pairs.filter(p => has(p.left) && has(p.right)).length / q.pairs.length >= 0.5;
+    if (q.type === 'table_fill' && q.rows) {
+      const a = q.rows.flat().filter(c => c && typeof c === 'object').map(c => (c.acceptedAnswers || [])[0] || '').filter(t => t.length >= 4);
+      return a.length >= 4 && a.filter(has).length / a.length >= 0.5;
+    }
+    return false;
+  });
+}
 function grammarSideHTML(x) {
   const g = x.grammar;
   const r = grammarRuleOf(x);
-  return readingHTML(x) + (r ? `<details class="rule-card rule-fold"${window.innerWidth > 860 ? ' open' : ''}><summary><span class="eyebrow">Merkkasten</span><b>${esc(g.topicTitle)}</b></summary>${ruleBodyHTML(r.rule, r.help, x.language)}</details>` : '');
+  const verraet = r && ruleReveals(x);
+  return readingHTML(x) + (r ? `<details class="rule-card rule-fold${verraet ? ' rule-verraet' : ''}"${window.innerWidth > 860 && !verraet ? ' open' : ''}><summary><span class="eyebrow">Merkkasten</span><b>${esc(g.topicTitle)}</b>${verraet ? '<small class="rule-erst">Enthält die Lösungen: erst selbst versuchen, dann aufklappen.</small>' : ''}</summary>${ruleBodyHTML(r.rule, r.help, x.language)}</details>` : '');
 }
 function renderListening(preview = false) {
   const x = currentLesson();

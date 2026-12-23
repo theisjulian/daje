@@ -14550,3 +14550,80 @@ body.ll-on #toast { display: none; }
 /* Hintergrund beim Blatt nur leicht abdunkeln, nicht weichzeichnen: Feld bzw. Lücke bleibt darüber lesbar */
 .ix-blatt::backdrop { background: rgba(20, 16, 40, 0.16) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .ix-blatt[open] { box-shadow: 0 -12px 40px -12px rgba(40, 24, 96, 0.35); }
+
+/* ===== Build 12 · Lehrkraft (Beamer-Lösungen, Sitzung am Beamer/iPhone, Merkkasten, Vertretung) ===== */
+/* L1: „Lösungen einblenden“ am Beamer zeigt die Lösung in der Aufgabe selbst; der Fließtext-Schlüssel entfällt dort */
+html.is-beamer fieldset.bm-inline .q-key { display: none; }
+html.is-beamer :is(.cat-opt, label.opt, label.chip-opt).bm-ok > span:last-of-type,
+html.is-beamer .cat-opt.bm-ok span { border-color: var(--green) !important; box-shadow: inset 0 0 0 2px var(--green); background: color-mix(in srgb, var(--green) 14%, var(--fill)) !important; font-weight: 700; }
+html.is-beamer label.opt.bm-ok { border-color: var(--green) !important; box-shadow: inset 0 0 0 2px var(--green); background: color-mix(in srgb, var(--green) 10%, transparent); }
+html.is-beamer label.opt.bm-ok > span:last-of-type { border: 0; box-shadow: none; background: none !important; }
+html.is-beamer :is(.cat-opt, label.opt, label.chip-opt).bm-ok span:last-of-type::after { content: ' ✓'; color: var(--green); font-weight: 800; }
+html.is-beamer .gc-o.bm-ok { background: color-mix(in srgb, var(--green) 18%, var(--fill)) !important; box-shadow: inset 0 0 0 2px var(--green); font-weight: 700; }
+html.is-beamer .gc.bm-ok .gc-pick { box-shadow: inset 0 0 0 2px var(--green); }
+html.is-beamer .mt-ph.bm-sol-ph { color: color-mix(in srgb, var(--green) 72%, var(--label)); font-weight: 700; }
+html.is-beamer .mt-slot:has(.bm-sol-ph) { border-color: var(--green) !important; background: color-mix(in srgb, var(--green) 9%, transparent) !important; }
+html.is-beamer .mt-row.bm-ok .mt-slot { border-color: var(--green) !important; }
+html.is-beamer .bm-soltag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 8px; color: color-mix(in srgb, var(--green) 72%, var(--label)); background: color-mix(in srgb, var(--green) 12%, transparent); font-weight: 700; white-space: nowrap; }
+.bm-soltag { display: none; }
+/* L6: Merkkasten, der die Lösungen enthält, ist zunächst zu */
+.rule-fold .rule-erst { display: block; margin-top: 4px; font-size: 0.86em; font-weight: 400; color: var(--label-2); }
+.rule-fold.rule-verraet[open] .rule-erst { display: none; }
+.ws-rule-warn { margin: 4px 0 0; color: var(--orange-ink, #8a4b00); }
+/* L2/L9: Übersicht je Übung (nur Klassenwerte) */
+.kl-ov-box h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.kl-ov { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.kl-ov li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; }
+.kl-ov-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--fill); font-weight: 700; font-size: 14px; }
+.kl-ov-t b { display: block; font-weight: 600; line-height: 1.3; }
+.kl-ov-bar { height: 10px; margin: 6px 0 4px; border-radius: 99px; background: var(--track, var(--fill-2)); overflow: hidden; }
+.kl-ov-bar i { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+.kl-ov-t small { color: var(--label-2); font-size: 0.82rem; }
+.kl-jump { display: flex; gap: 8px; margin: 8px 0 0; }
+.kl-jump .pill { min-height: 36px; }
+/* Handy: Klassenübersicht zuerst, Kacheln zu zweit */
+.kl-live.is-narrow > * + * { margin-top: 14px; }
+.kl-live.is-narrow .kl-ov-box { padding: 14px; border-radius: 18px; background: var(--glass-solid); border: 1px solid var(--hairline); }
+.kl-live.is-narrow .kl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kl-live.is-narrow .kl-tile { padding: 10px; gap: 6px; border-radius: 14px; }
+.kl-live.is-narrow .kl-tile small { font-size: 0.72rem; }
+.kl-live.is-narrow .kl-steps li { min-width: 0; }
+/* Beamer: ruhiges Layout, nur Klassenwerte */
+.kl-live.is-beam .kl-beam-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: start; margin-top: 18px; }
+.kl-live.is-beam .kl-ov-box { padding: 20px 24px; border-radius: 20px; background: var(--glass-solid); border: 1px solid var(--hairline); }
+.kl-live.is-beam .kl-ov { gap: 16px; }
+.kl-live.is-beam .kl-ov-t b { font-size: 1.1rem; }
+.kl-live.is-beam .kl-ov-t small { font-size: 0.95rem; }
+.kl-live.is-beam .kl-ov-bar { height: 14px; }
+.kl-beam-join { padding: 16px; border-radius: 20px; text-align: center; max-width: 230px; }
+.kl-beam-join .kl-joinqr { width: 190px; margin: 0 auto 8px; }
+.kl-beam-join p { margin: 0; font-size: 0.9rem; }
+.kl-beam-join .kl-url { word-break: break-all; }
+.kl-live.is-beam.is-leer .kl-beam-grid { grid-template-columns: 1fr; justify-items: center; }
+.kl-live.is-beam.is-leer .kl-beam-join { max-width: 420px; }
+.kl-live.is-beam.is-leer .kl-beam-join .kl-joinqr { width: 340px; }
+.kl-beam-leer { font-size: 1.2rem; color: var(--label-2); }
+.kl-beam-timer { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 6px 14px; border-radius: 99px; background: var(--fill); font-weight: 700; font-size: 1.1rem; }
+.kl-live.is-beam .kl-hard { margin-top: 24px; }
+.kl-beam-ctl { margin-top: 28px; }
+.kl-beam-ctl > summary { cursor: pointer; color: var(--label-2); font-size: 0.9rem; }
+.kl-beam-ctl[open] > summary { margin-bottom: 10px; }
+@media (max-width: 1100px) { .kl-live.is-beam .kl-beam-grid { grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; } .kl-beam-join .kl-joinqr { width: 160px; } }
+/* L7: Vertretung in 1 Minute */
+.vt-dialog { width: min(720px, calc(100vw - 24px)); }
+.vt-dialog .vt-step { margin-top: 14px; }
+.vt-dialog .vt-step .chip-row { margin-top: 6px; flex-wrap: wrap; }
+.vt-dialog .vt-src { margin: 6px 0 0; }
+.vt-dialog .vt-act { margin-top: 18px; }
+.vt-result { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+.vt-result h3 { margin: 0 0 8px; font-size: 1rem; }
+.vt-list { margin: 0 0 12px; padding-left: 1.4em; display: grid; gap: 6px; }
+.vt-list li small { display: block; color: var(--label-2); }
+.vt-out { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vt-say, .vt-back { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: var(--fill); }
+.vt-say ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.vt-back p { margin: 0; }
+.vt-custom { margin: 14px 0 0; }
+/* L15: Kartenkopf der Startseite – langer Titel („Unterrichtsmappe“) stößt nicht an „Öffnen“ */
+.tdc header > div h2 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.tdc header > button { flex: none; }

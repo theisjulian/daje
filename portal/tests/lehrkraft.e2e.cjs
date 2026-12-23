@@ -109,13 +109,12 @@ async function step(name, fn) {
     await p.click('[data-kl-sort="fortschritt"]');
     await p.click('#beamer-open');
     await p.waitForFunction(() => document.querySelector('.kl-live.is-beam'));
-    const names = await p.$$eval('.kl-tile header b', b => b.map(x => x.textContent));
-    assert.deepEqual(names.slice(0, 3), ['Person 1', 'Person 2', 'Person 3']);
-    assert.ok(!names.some(n => /Anna|Ben/.test(n)));
+    // Build 12 (L2): am Beamer keine Kacheln je Person mehr, nur Klassenwerte je Übung
+    assert.equal(await p.locator('.kl-tile').count(), 0, 'Kacheln je Person am Beamer');
+    assert.ok(!/Anna|Ben|Hannes/.test(await p.textContent('#main')), 'Namen am Beamer');
     assert.equal(await p.locator('[data-kl-sort]').count(), 0);
-    assert.ok(!/% richtig/.test((await p.$$eval('.kl-tile small', s => s.map(x => x.textContent))).join(' ')));
     assert.equal(await p.locator('.kl-pmenu').count(), 0);
-    assert.ok(!/Hannes/.test(await p.textContent('.kl-hands')));
+    assert.equal(await p.locator('.kl-hands').count(), 0, 'Meldungen am Beamer');
     await p.keyboard.press('Escape');
     await p.waitForFunction(() => !document.querySelector('.kl-live.is-beam'));
     assert.ok((await p.$$eval('.kl-tile header b', b => b.map(x => x.textContent))).some(n => /Anna|Ben/.test(n)));
@@ -359,7 +358,8 @@ async function step(name, fn) {
       wsQuick.band = wsqBand0();
       nav('start');
     });
-    await p.click('[data-ws-vertretung]');
+    // Build 12 (L7): Der Schnellweg öffnet „Vertretung in 1 Minute“; die Mappe-Variante bleibt über „Selbst anpassen“
+    await p.evaluate(() => wsVertretung());
     await p.waitForSelector('#ws-dialog .ws-quick-list li');
     const t = await p.textContent('#ws-dialog');
     assert.match(t, /Kl\. 9 · 2\. Lernjahr/);
@@ -385,10 +385,14 @@ async function step(name, fn) {
     const cm = 96 / 2.54;
     assert.ok(Math.min(...w) >= 2.7 * cm, 'Lücke zu kurz: ' + Math.min(...w) / cm);
     assert.ok(Math.max(...w) >= 3.5 * cm);
-    // Übung 4 (Reihenfolge, Teile a–d) steht auf einer Seite
+    // Übung 4 (Reihenfolge, Teile a–d): Regel N12 – zusammen, wenn ≤ 45 % einer Seite; sonst nur zwischen den Teilen
+    // getrennt, nie innerhalb eines Teils. (Build 12, L3: Mit 265 mm Seitenhöhe ist die Gruppe hier ≈ 69 % einer Seite,
+    // also nicht „kurz“; vorher stand sie nur zufällig auf einer Seite.)
     const pages = await p.$$eval('#teaching-print .paper.pg', ps => ps.map(pg => [...pg.querySelectorAll('[data-exg]')].map(q => q.dataset.exg)));
     const at = g => pages.map((l, i) => (l.includes(g) ? i : -1)).filter(i => i >= 0);
-    assert.equal(at('0-4').length, 1, 'kurze Übung über Seiten geteilt: ' + JSON.stringify(pages));
+    const share = await p.evaluate(() => [...document.querySelectorAll('#teaching-print [data-exg="0-4"]')].reduce((s, q) => s + q.getBoundingClientRect().height, 0) / (265 * 96 / 25.4));
+    if (share <= 0.45) assert.equal(at('0-4').length, 1, 'kurze Übung über Seiten geteilt: ' + JSON.stringify(pages));
+    assert.equal(await p.locator('#teaching-print [data-exg="0-4"].hb-q-cont').count(), 0, 'Teilaufgabe in sich geteilt');
     await p.evaluate(() => document.body.classList.remove('previewing-teaching'));
   });
 
@@ -589,6 +593,234 @@ async function step(name, fn) {
     assert.equal(L['voi'], L['tu e Sara']);
     assert.match(await p.textContent('#teaching-print .hb-entries'), /prendili →\s*prendere \+ li/);
     await p.evaluate(() => document.body.classList.remove('previewing-teaching'));
+  });
+
+  /* ---------- Build 12 (runde12/lehrkraft.md L1–L9) ---------- */
+  await step('B12 L1: Beamer „Lösungen einblenden“ zeigt die Lösung in der Aufgabe (Kategorisieren, Zuordnen, Auswahl-Lücken, Auswahl)', async () => {
+    for (const vp of [{ width: 1920, height: 1080 }, { width: 1194, height: 834 }]) {
+      const { ctx: c2, page: q } = await fresh({ viewport: vp, touch: vp.width < 1300 });
+      const cases = [
+        ['g-ecco1-passato-prossimo-essere-l1', '.cat-opt.bm-ok', x => x.questions[0].items.length],
+        ['g-ecco1-passato-prossimo-essere-l2', '.mt-ph.bm-sol-ph', x => x.questions[0].pairs.length],
+        ['g-ecco1-passato-prossimo-essere-l3', '.gc-o.bm-ok', x => x.questions[0].gaps.length]
+      ];
+      for (const [id, sel] of cases) {
+        await q.evaluate(i => openListening(i), id);
+        await q.click('#beamer-open');
+        await q.click('.beamer-bar .is-key');
+        await q.waitForTimeout(200);
+        const r = await q.evaluate(([i, sel]) => {
+          const x = findTask(i), q0 = x.questions[0];
+          const n = q0.items ? q0.items.length : q0.pairs ? q0.pairs.length : q0.gaps.length;
+          const els = [...document.querySelectorAll('#listening-form ' + sel)];
+          // jede markierte Lösung ist die richtige
+          const ok = els.every(e => {
+            if (e.classList.contains('cat-opt')) return q0.items.find(it => it.id === e.closest('[data-cat-item]').dataset.catItem).category === e.querySelector('input').value;
+            if (e.classList.contains('mt-ph')) return q0.pairs.find(pp => pp.id === e.closest('[data-ix-slot]').dataset.ixSlot).right === e.textContent;
+            return q0.gaps.find(g => g.id === e.closest('[data-part]').dataset.part).answer === e.dataset.ixOpt;
+          });
+          const fs = document.querySelector('#listening-form fieldset.q');
+          fs.scrollIntoView({ block: 'start' });
+          const first = els[0].getBoundingClientRect();
+          return { n, marked: els.length, ok, keyShown: !!document.querySelector('.q-key')?.offsetParent, firstVisible: first.top >= 0 && first.bottom <= innerHeight };
+        }, [id, sel]);
+        assert.equal(r.marked, r.n, id + ': markiert ' + r.marked + ' von ' + r.n);
+        assert.ok(r.ok, id + ': falsche Lösung markiert');
+        assert.equal(r.keyShown, false, id + ': Fließtext-Schlüssel am Beamer');
+        assert.ok(r.firstVisible, id + ': Lösung nicht im ersten Bild der Aufgabe');
+        // Ausblenden nimmt alles zurück
+        await q.click('.beamer-bar .is-key');
+        await q.waitForTimeout(150);
+        assert.equal(await q.locator('#listening-form .bm-ok, #listening-form .bm-sol-ph, #listening-form .bm-soltag').count(), 0, id + ': Lösung bleibt nach Ausblenden');
+        await q.keyboard.press('Escape');
+      }
+      // Zuordnen: falsch gesetzte Karte bekommt „→ richtig“, leere Felder zeigen die Lösung
+      await q.evaluate(() => openListening('g-ecco1-passato-prossimo-essere-l2'));
+      await q.click('#beamer-open');
+      await q.evaluate(() => {
+        const box = document.querySelector('[data-ix-match]');
+        const slot = box.querySelector('[data-ix-slot]');
+        const p0 = findTask('g-ecco1-passato-prossimo-essere-l2').questions[0].pairs.find(pp => pp.id === slot.dataset.ixSlot);
+        const wrong = [...box.querySelectorAll('.mt-pool [data-ix-right]')].find(c => c.textContent.trim() !== p0.right);
+        ixPlace(box, slot, wrong);
+        ixMatchSave(box);
+      });
+      await q.click('.beamer-bar .is-key');
+      await q.waitForTimeout(200);
+      assert.equal(await q.locator('#listening-form .mt-row .bm-soltag').count(), 1, 'falsche Karte ohne Hinweis');
+      await q.click('.beamer-bar .is-key');
+      await q.keyboard.press('Escape');
+      await c2.close();
+    }
+  });
+
+  await step('B12 L2: Sitzung am Beamer – erstes Bild zeigt Klassenstand je Übung, keine Bedienung, keine Personen', async () => {
+    for (const vp of [{ width: 1920, height: 1080 }, { width: 1194, height: 834 }]) {
+      const { ctx: c2, page: q } = await fresh({ viewport: vp });
+      await q.evaluate(() => { const c = __mockSb(24); ACC.teacher = 'approved'; klTeach = c; view = 'sitzung'; render(); });
+      await q.waitForSelector('.kl-live .kl-tile');
+      await q.click('#beamer-open');
+      await q.waitForSelector('.kl-live.is-beam .kl-ov li');
+      const r = await q.evaluate(() => ({
+        rows: document.querySelectorAll('.kl-ov li').length,
+        ovTop: document.querySelector('.kl-ov li').getBoundingClientRect().top,
+        tiles: document.querySelectorAll('.kl-tile, .kl-table').length,
+        ctlVisible: [...document.querySelectorAll('[data-kl-ctl]')].some(b => b.offsetParent && b.getBoundingClientRect().top < innerHeight),
+        note: !!document.querySelector('.kl-beamnote'),
+        hand: /✋/.test(document.querySelector('#main').innerText),
+        qr: !!document.querySelector('.kl-beam-join svg')
+      }));
+      assert.equal(r.rows, 3);
+      assert.ok(r.ovTop < vp.height - 80, 'Übersicht nicht im ersten Bild: ' + r.ovTop);
+      assert.equal(r.tiles, 0, 'Kacheln/Tabelle je Person');
+      assert.equal(r.ctlVisible, false, 'Bedienung im ersten Bild');
+      assert.equal(r.note, false, 'Hinweissatz für die Lehrkraft');
+      assert.equal(r.hand, false, 'Meldung am Beamer');
+      assert.ok(r.qr, 'QR zum Beitreten fehlt');
+      assert.match(await q.textContent('.kl-ov'), /18 von 24 erledigt · 63 % richtig/);
+      assert.ok(await q.locator('.kl-hard-list li').count(), 'Fehlerliste fehlt');
+      // Bedienung bleibt erreichbar (eingeklappt)
+      await q.click('.kl-beam-ctl > summary');
+      assert.ok(await q.locator('.kl-beam-ctl [data-kl-ctl="lock"]').isVisible());
+      await c2.close();
+    }
+  });
+
+  await step('B12 L9: Sitzung auf dem iPhone – Übersicht und Fehler zuerst, Kacheln zu zweit, Sprung „Personen ↓“', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await q.evaluate(() => { const c = __mockSb(24); ACC.teacher = 'approved'; klTeach = c; view = 'sitzung'; render(); });
+    await q.waitForSelector('.kl-live.is-narrow .kl-hard');
+    const r = await q.evaluate(() => {
+      const top = s => document.querySelector(s).getBoundingClientRect().top + scrollY;
+      const tiles = [...document.querySelectorAll('.kl-tile')].slice(0, 2).map(t => t.getBoundingClientRect());
+      return { hard: top('.kl-hard'), ov: top('.kl-ov'), ctl: top('.kl-controls'), people: top('.kl-tiles'), sameRow: Math.abs(tiles[0].top - tiles[1].top) < 2 };
+    });
+    assert.ok(r.ov < 852, 'Übersicht nicht im ersten Bild: ' + r.ov);
+    assert.ok(r.hard < 2 * 852, 'Fehler erst bei ' + r.hard);
+    assert.ok(r.hard < r.ctl && r.ctl < r.people, 'Reihenfolge');
+    assert.ok(r.sameRow, 'Kacheln nicht zu zweit');
+    await q.click('[data-kl-jump="people"]');
+    await q.waitForTimeout(300);
+    assert.ok(await q.evaluate(() => Math.abs(document.querySelector('[data-kl-part="viewbar"]').getBoundingClientRect().top) < 120));
+    await c2.close();
+  });
+
+  await step('B12 L4/L6: iPad quer am Beamer – Merkkasten eingeklappt, Aufgabe im ersten Bild; verratender Merkkasten zu, Druck ohne', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 1194, height: 834 }, touch: true });
+    await q.evaluate(() => openListening('g-ecco1-passato-prossimo-essere-l1'));
+    assert.equal(await q.evaluate(() => document.querySelector('details.rule-fold').open), true, 'Merkkasten ohne Beamer offen');
+    await q.click('#beamer-open');
+    await q.waitForTimeout(200);
+    const r = await q.evaluate(() => ({ open: document.querySelector('details.rule-fold').open, form: document.querySelector('#listening-form fieldset.q').getBoundingClientRect().top }));
+    assert.equal(r.open, false, 'Merkkasten am Beamer offen');
+    assert.ok(r.form < 834, 'Aufgabe erst bei ' + r.form);
+    // selbst aufgeklappt bleibt aufgeklappt, auch nach Neuzeichnen
+    await q.click('details.rule-fold > summary');
+    await q.waitForTimeout(100);
+    await q.evaluate(() => renderListening());
+    await q.waitForTimeout(100);
+    assert.equal(await q.evaluate(() => document.querySelector('details.rule-fold').open), true, 'eigene Wahl überschrieben');
+    await q.keyboard.press('Escape');
+    // L6: Zuordnung, deren Paare im Merkkasten stehen
+    assert.equal(await q.evaluate(() => ruleReveals(findTask('g-ecco1-passato-prossimo-essere-l2'))), true);
+    assert.equal(await q.evaluate(() => ruleReveals(findTask('g-ecco1-passato-prossimo-essere-l1'))), false);
+    await q.evaluate(() => openListening('g-ecco1-passato-prossimo-essere-l2'));
+    assert.equal(await q.evaluate(() => document.querySelector('details.rule-fold').open), false, 'verratender Merkkasten offen');
+    assert.match(await q.textContent('details.rule-fold summary'), /erst selbst versuchen/);
+    assert.equal(await q.evaluate(() => { hbOpt.rule = undefined; return hbRuleOn(findTask('g-ecco1-passato-prossimo-essere-l2')) + '/' + hbRuleOn(findTask('g-ecco1-passato-prossimo-essere-l1')); }), 'false/true');
+    // Mappe: Hinweis erst, wenn Merkkästen mitgedruckt werden
+    await q.evaluate(() => { wsDraft = { title: '', sheets: [['g-ecco1-passato-prossimo-essere-l1', 'g-ecco1-passato-prossimo-essere-l2']], rule: false, ruleSet: true }; wsSave(); wsComposer(); });
+    assert.equal(await q.isVisible('#ws-rule-warn'), false);
+    await q.check('#ws-rule');
+    assert.equal(await q.isVisible('#ws-rule-warn'), true);
+    assert.match(await q.textContent('#ws-rule-warn'), /Il participio irregolare/);
+    assert.ok(!/Avere o essere/.test(await q.textContent('#ws-rule-warn')));
+    await c2.close();
+  });
+
+  await step('B12 L3: Mappe mit 4 kurzen Übungen auf 2 Seiten (Vorschau/PDF 265 mm); Drucken teilt für 240 mm neu und zurück', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(() => {
+      wsDraft = { title: 'Test', sheets: [['l1', 'l2', 'l3', 'm1'].map(i => 'g-ecco1-passato-prossimo-essere-' + i)], rule: false, ruleSet: true };
+      wsSave();
+      wsPrint(0);
+    });
+    await q.waitForSelector('#teaching-print .paper.pg');
+    await q.waitForTimeout(300);
+    const n265 = await q.locator('#teaching-print .paper.pg').count();
+    assert.ok(n265 <= 2, 'Seiten: ' + n265);
+    await q.evaluate(() => { window.print = () => { window.__printed = document.querySelectorAll('#teaching-print .paper.pg').length; }; });
+    await q.click('#teaching-print [data-portal="do-print"]');
+    await q.waitForFunction(() => window.__printed);
+    const n240 = await q.evaluate(() => window.__printed);
+    assert.ok(n240 >= n265, 'Druck-Aufteilung ' + n240 + ' < ' + n265);
+    await q.evaluate(() => { document.body.classList.remove('printing-teaching'); dispatchEvent(new Event('afterprint')); });
+    await q.waitForFunction(n => document.querySelectorAll('#teaching-print .paper.pg').length === n, n265);
+    await c2.close();
+  });
+
+  await step('B12 L7: Vertretung in 1 Minute – zwei Fragen mit Vorschlag, nur selbstkorrigierende Übungen, Blatt/Lösung/QR, Mappe gesichert', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 1194, height: 834 }, touch: true });
+    await q.evaluate(() => {
+      localStorage.removeItem('daje-lehrkraft-zuletzt-v1');
+      wsDraft = { title: 'Meine Stunde', sheets: [['g-ecco1-passato-prossimo-essere-l1']], rule: false };
+      wsSave();
+      nav('start');
+    });
+    await q.click('[data-ws-vertretung]');
+    await q.waitForSelector('#vt-dialog[open]');
+    // Lektionen mit Namen; eine ist vorgewählt (nach Datum), mit ehrlichem Satz
+    assert.match(await q.textContent('#vt-dialog [data-vt="upto"][data-v="4"]'), /^4 · Tempo libero$/);
+    assert.equal(await q.locator('#vt-dialog [data-vt="upto"][aria-pressed="true"]').count(), 1);
+    assert.match(await q.textContent('#vt-dialog'), /Vorgeschlagen nach dem Datum/);
+    await q.click('#vt-dialog [data-vt="upto"][data-v="3"]');
+    await q.click('#vt-dialog [data-vt-go]');
+    await q.waitForSelector('#vt-dialog .vt-list li');
+    const ok = await q.evaluate(() => vt.picks.length === 5 && vt.picks.every(id => {
+      const x = findTask(id);
+      const t = grTopics().find(z => z.id === x.grammar.topic);
+      return x.grammar.difficulty !== 'schwer' && !x.questions.some(qq => qq.type === 'open_answer') && grYear(t.band) === 1 && grUnitNo(t.unit) <= 3;
+    }));
+    assert.ok(ok, 'Auswahl: ' + (await q.evaluate(() => vt.picks.join(','))));
+    assert.match(await q.textContent('#vt-dialog .vt-say'), /Scannt den QR-Code/);
+    assert.match(await q.textContent('#vt-dialog .vt-back'), /Ohne Anmeldung kommen die Ergebnisse nicht zurück/);
+    await q.click('#vt-dialog [data-vt-print="1"]');
+    await q.waitForSelector('#teaching-print .paper.pg');
+    assert.deepEqual(await q.evaluate(() => wsAll()), await q.evaluate(() => vt.picks));
+    assert.match(await q.evaluate(() => wsDraft.title), /^Vertretung · Kl\. 8 · bis Lektion 3$/);
+    assert.ok(await q.evaluate(() => wsOld().some(m => m.title === 'Meine Stunde')), 'bisherige Mappe nicht gesichert');
+    await q.evaluate(() => document.body.classList.remove('previewing-teaching'));
+    // QR-Code: Klassenlink nur mit diesen Übungen
+    await q.evaluate(() => vtDialog());
+    await q.click('#vt-dialog [data-vt-link]');
+    await q.waitForFunction(() => document.getElementById('kl-dialog')?.open);
+    assert.match(await q.textContent('#kl-dialog'), /Vertretung · Kl\. 8 · bis Lektion 3 · 5 Aufgaben/);
+    await c2.close();
+  });
+
+  await step('B12 L8: CILS-Karte ohne fertige Aufgaben ehrlich benannt, kein „Neu“', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(() => nav('start'));
+    const t = await q.textContent('.tdc-cils');
+    assert.match(t, /CILS-Aufgaben selbst erstellen/);
+    assert.match(t, /Noch keine fertigen Aufgaben/);
+    assert.equal(await q.locator('.tdc-cils header button').count(), 0, '„Neu“ im Kartenkopf');
+    await c2.close();
+  });
+
+  await step('B12 L12/L13: Mappentitel aus dem Thema, eigener Titel bleibt; „Vorschlagen“ erst mit Lektion', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(() => { wsDraft = { title: '', sheets: [[]], rule: false }; wsSave(); wsToggle('g-ecco1-passato-prossimo-essere-l1'); });
+    const t1 = await q.evaluate(() => wsDraft.title);
+    assert.equal(t1, await q.evaluate(() => findTask('g-ecco1-passato-prossimo-essere-l1').grammar.topicTitle));
+    await q.evaluate(() => wsToggle('g-ecco2-passati-contrasto-l1'));
+    assert.match(await q.evaluate(() => wsDraft.title), /^Wiederholung: /);
+    await q.evaluate(() => { wsDraft.title = 'Meine Stunde'; wsDraft.autoTitle = false; wsToggle('g-ecco1-passato-prossimo-essere-l3'); });
+    assert.equal(await q.evaluate(() => wsDraft.title), 'Meine Stunde');
+    await q.evaluate(() => { wsQuick.mode = 'bis'; wsQuick.until = ''; wsQuickFlow = false; wsComposer(); });
+    const go = q.locator('#ws-dialog [data-wsq-go]');
+    if (await go.count()) assert.equal(await go.isDisabled(), true, '„Vorschlagen“ ohne Lektion');
+    await c2.close();
   });
 
   await ctx.close();

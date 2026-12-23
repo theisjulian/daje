@@ -83,8 +83,17 @@ function wsToggle(id) {
     if (wsAll().length >= 40) return toast('Höchstens 40 Übungen pro Mappe.');
     wsDraft.sheets[wsDraft.sheets.length - 1].push(id);
   }
+  wsAutoTitle();
   wsSave();
   toast(at >= 0 ? 'Aus der Unterrichtsmappe genommen.' : 'In die Unterrichtsmappe gelegt.');
+}
+/* Build 12 (L12): Titel aus dem Thema vorbelegen („passato prossimo con essere“, bei mehreren „Wiederholung: A, B“),
+   solange die Lehrkraft keinen eigenen eingegeben hat (autoTitle). PDF-Name und Sitzung sind so später unterscheidbar. */
+function wsAutoTitle() {
+  if (wsDraft.title && !wsDraft.autoTitle) return;
+  const names = [...new Set(wsKnown().map(findTask).map(x => (x.kind === 'grammar' ? x.grammar.topicTitle : x.title)).filter(Boolean))];
+  wsDraft.title = !names.length ? '' : names.length === 1 ? names[0] : 'Wiederholung: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ' …' : '');
+  wsDraft.autoTitle = !!wsDraft.title;
 }
 function wsRefresh() {
   document.querySelectorAll('[data-ws-add]').forEach(b => {
@@ -124,7 +133,8 @@ function wsVertretung() {
   wsqShuffle();
   wsComposer();
 }
-document.addEventListener('click', e => e.target.closest?.('[data-ws-vertretung]') && wsVertretung());
+// Build 12 (L7): Der Schnellweg auf der Startseite öffnet „Vertretung in 1 Minute“ (vtDialog, unten); die volle Mappe bleibt über „Selbst anpassen“.
+document.addEventListener('click', e => e.target.closest?.('[data-ws-vertretung]') && vtDialog());
 // Mehrere Themen: durch Komma oder Semikolon getrennt
 const wsqTerms = () => wsQuick.query.split(/[,;]+/).map(t => t.trim().toLocaleLowerCase()).filter(Boolean);
 const wsqHay = x => [x.title, x.description, x.grammar?.topicTitle, x.catalog?.textbook?.unit, ...(x.topics || [])].join(' ').toLocaleLowerCase();
@@ -148,6 +158,12 @@ function wsqUntilTopics() {
 const wsqUnitNo = t => (typeof grUnitNo === 'function' ? grUnitNo(t.unit) : 99);
 function wsqUnits(band) {
   return [...new Set(wsqAllTopics().filter(t => grYear(t.band) === band).map(wsqUnitNo).filter(n => n >= 1 && n < 99))].sort((a, b) => a - b);
+}
+// Build 12 (L7): Lektion mit Namen („4 · Tempo libero“), wie im Lehrwerk – wer die Klasse nicht kennt, erkennt sie im Klassenbuch.
+function wsqUnitLabel(band, u) {
+  const t = wsqAllTopics().find(z => grYear(z.band) === band && wsqUnitNo(z) === u);
+  const name = t ? String(t.unit).replace(/^\s*\d+\s*·\s*/, '').trim() : '';
+  return name ? u + ' · ' + name : String(u);
 }
 function wsqUptoDefault(band) {
   let ids = [];
@@ -233,7 +249,7 @@ function wsQuickHTML(open) {
       <div><span class="vb-label">Auswahl</span>${seg('mode', [['thema', 'nach Thema'], ['bis', 'Wiederholung von … bis …'], ['jahr', 'ganzes Lernjahr']])}</div>
       ${bis || jahr ? '' : `<div><span class="vb-label">Art</span>${seg('kind', [['grammar', 'Grammatik'], ['listening', 'Hören'], ['both', 'beides']])}</div>`}
       ${!bis && (jahr || wsQuick.kind !== 'listening') ? `<div><span class="vb-label">Lernjahr</span>${seg('band', [1, 2, 3, 4, 5].map(b => [b, wsYear(b)]).concat(jahr ? [] : [[0, 'alle']]))}<p class="small muted ws-band-note">Klasse bei Beginn in Klasse 8. Später begonnen? Nach dem Lernjahr wählen.</p></div>` : ''}
-      ${jahr && units.length > 1 ? `<div class="ws-upto"><span class="vb-label">Stoff bis Lektion</span>${seg('upto', units.map(u => [u, String(u)]).concat([[0, 'ganzes Jahr']]))}</div>` : ''}
+      ${jahr && units.length > 1 ? `<div class="ws-upto"><span class="vb-label">Stoff bis Lektion</span>${seg('upto', units.map(u => [u, esc(wsqUnitLabel(wsQuick.band || 1, u))]).concat([[0, 'ganzes Jahr']]))}</div>` : ''}
       ${wsQuick.kind !== 'listening' || bis || jahr ? `<div><span class="vb-label">Stufe</span>${seg('level', [['', 'alle'], ['leicht', 'Stufe 1 · einfach'], ['mittel', 'Stufe 2 · mittel'], ['schwer', 'Stufe 3 · schwer']])}</div>` : ''}
       <div><span class="vb-label">Anzahl</span>${seg('count', [[5, '5'], [8, '8'], [10, '10']])}</div>
       ${
@@ -247,7 +263,7 @@ function wsQuickHTML(open) {
       <datalist id="wsq-topics">${topics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>`
       }
     </div>
-    <div class="ws-quick-act"><button type="button" class="button primary" data-wsq-go>${picks.length ? 'Neu mischen' : (Number(wsQuick.count) || 5) + ' Übungen zusammenstellen'}</button><span class="small muted">${plural(total, 'passende Übung', 'passende Übungen')}</span></div>
+    <div class="ws-quick-act"><button type="button" class="button primary" data-wsq-go${bis && !wsQuick.until ? ' disabled' : ''}>${picks.length ? 'Neu mischen' : (Number(wsQuick.count) || 5) + ' Übungen zusammenstellen'}</button><span class="small muted">${plural(total, 'passende Übung', 'passende Übungen')}</span></div>
     ${
       picks.length
         ? `<ol class="ws-quick-list">${picks
@@ -293,12 +309,16 @@ document.addEventListener('click', e => {
     const room = 40 - wsAll().length;
     const add = wsQuick.picks.filter(id => !wsAll().includes(id)).slice(0, room);
     wsDraft.sheets[wsDraft.sheets.length - 1].push(...add);
+    const auto0 = !wsDraft.title || wsDraft.autoTitle;
+    if (auto0) wsDraft.title = '';
     if (!wsDraft.title && wsQuick.mode === 'bis' && wsQuick.until) {
       const r = wsqUntilTopics();
       wsDraft.title = 'Wiederholung ' + (r.length > 1 ? r[0].title + ' bis ' : 'bis ') + (r[r.length - 1]?.title || '');
     }
     else if (!wsDraft.title && wsQuick.mode === 'jahr') wsDraft.title = 'Wiederholung ' + wsYear(wsQuick.band || 1);
     else if (!wsDraft.title && wsQuick.query) wsDraft.title = wsQuick.query;
+    if (auto0 && !wsDraft.title) wsAutoTitle();
+    else if (auto0) wsDraft.autoTitle = false;
     wsQuick.picks = [];
     wsQuick.touched = false;
     wsqSave();
@@ -404,7 +424,7 @@ function wsComposer() {
     ${n && wsDraft.sheets.length === 1 && wsStufen() > 1 ? '<p class="ws-diff"><button class="button secondary" data-ws-stufen>Nach Stufe auf Blätter verteilen</button><span class="small muted">Je Stufe ein Blatt mit eigenem Klassenlink, z. B. für Basis und Plus.</span></p>' : ''}
     ${wsQuickHTML(!n)}
     ${oldHTML}
-    <div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label></div>
+    <div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsRuleWarnHTML()}</div>
     ${wsUndo && (!n || wsUndoSplit) ? `<p class="ws-undo" role="status"><span>${wsUndoSplit ? 'Nach Stufe auf Blätter verteilt.' : 'Die Mappe ist geleert.'}</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : ''}
     <div class="ws-sheets">${sheets}</div>
     <div class="ws-bar"><button class="button secondary" data-ws-new>+ Neues Blatt</button><span class="ws-sp"></span>${n ? '<button class="quiet danger" data-ws-clear>Alles leeren</button><button class="button secondary" data-ws-link>' + (wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 ? 'Klassenlink (alle Blätter)' : 'Klassenlink') + '</button><button class="button secondary" data-ws-print="1">Lösungsblatt</button><button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>' : ''}</div>`;
@@ -571,6 +591,8 @@ document.addEventListener('change', e => {
     wsDraft.rule = t.checked;
     wsDraft.ruleSet = true;
     wsSave();
+    const w = document.getElementById('ws-rule-warn');
+    if (w) w.hidden = !t.checked;
   }
   if (t.matches?.('input[data-ws-mode]')) wsPrint(Number(t.value));
   if (t.matches?.('input[data-ws-opt="rule"]')) {
@@ -583,6 +605,7 @@ document.addEventListener('change', e => {
 document.addEventListener('input', e => {
   if (e.target.id === 'ws-name') {
     wsDraft.title = e.target.value;
+    wsDraft.autoTitle = false;
     try {
       localStorage.setItem(WS_KEY, JSON.stringify(wsDraft));
     } catch (err) {}
@@ -684,7 +707,8 @@ function wsPrint(sol) {
 {
   const base = hbHTML;
   hbHTML = function (x, sol) {
-    return x.kind === 'grammar' ? wsSheetHTML([[x]], hbOpt.compact ? 2 : sol ? 1 : 0, { title: x.title, rule: hbOpt.rule !== false }) : base(x, sol);
+    // Build 12 (L6): Verrät der Merkkasten die Lösungen, wird er nur auf eigenen Wunsch mitgedruckt.
+    return x.kind === 'grammar' ? wsSheetHTML([[x]], hbOpt.compact ? 2 : sol ? 1 : 0, { title: x.title, rule: hbRuleOn(x) }) : base(x, sol);
   };
   const relayout = dlgRelayout;
   dlgRelayout = function () {
@@ -711,3 +735,150 @@ document.addEventListener('change', e => {
   };
 }
 wsRefresh();
+
+/* Build 12 (L6): Merkkasten, der Lösungen verrät – Hinweis in der Mappe (nur wenn „Merkkästen mitdrucken“ an ist) und
+   Vorgabe „nicht mitdrucken“ beim Einzeldruck. Eine eigene Wahl im Druckfenster gilt (hbOpt.rule true/false). */
+function hbRuleOn(x) {
+  if (hbOpt.rule === true || hbOpt.rule === false) return hbOpt.rule;
+  return !(typeof ruleReveals === 'function' && ruleReveals(x));
+}
+function wsRuleWarnHTML() {
+  if (typeof ruleReveals !== 'function') return '';
+  const t = wsKnown()
+    .map(findTask)
+    .filter(ruleReveals);
+  if (!t.length) return '';
+  return `<p class="ws-rule-warn small" id="ws-rule-warn"${wsDraft.rule ? '' : ' hidden'}><span>Der Merkkasten verrät hier die Lösungen:</span> ${t.map(x => `<span lang="${esc(x.language)}">„${esc(x.title)}“</span>`).join(', ')}</p>`;
+}
+
+/* ---------- Build 12 (L7): Vertretung in 1 Minute ----------
+   Für fachfremde Vertretungen: nur zwei Fragen, die man aus dem Vertretungsplan bzw. Klassenbuch beantworten kann
+   (Klasse, Stoff bis Lektion – vorgeschlagen nach dem zuletzt geöffneten Thema oder nach dem Datum im Schuljahr).
+   Gezogen werden nur Übungen, die sich selbst korrigieren (keine offenen Antworten) und nicht „schwer“ sind.
+   Danach: Arbeitsblatt, Lösungsblatt, QR-Code, drei Sätze für die Klasse und ein ehrlicher Satz zur Rückmeldung.
+   Bestehende Wege (Mappe, Druck, Klassenlink); keine Datenbankänderung. */
+let vt = null; // { band, upto, src, picks }
+function vtDateUnit(units) {
+  const real = units.filter(u => u >= 1);
+  if (!real.length) return 0;
+  const d = new Date();
+  const y = d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1;
+  const start = new Date(y, 8, 12), end = new Date(y + 1, 6, 20);
+  const f = Math.min(1, Math.max(0, (d - start) / (end - start)));
+  return real[Math.max(1, Math.min(real.length, Math.round(f * real.length))) - 1];
+}
+function vtDefaults(band) {
+  const units = wsqUnits(band);
+  const last = wsqUptoDefault(band);
+  if (last) return { upto: last, src: 'zuletzt' };
+  const u = vtDateUnit(units);
+  return u ? { upto: u, src: 'datum' } : { upto: 0, src: '' };
+}
+const vtSelfCheck = x => x && x.kind === 'grammar' && x.grammar?.difficulty !== 'schwer' && !(x.questions || []).some(q => q.type === 'open_answer');
+function vtPool() {
+  const ids = new Set(wsqAllTopics().filter(t => grYear(t.band) === vt.band && (!vt.upto || (wsqUnitNo(t) >= 0 && wsqUnitNo(t) <= vt.upto))).map(t => t.id));
+  const by = {};
+  contentList('grammar')
+    .filter(x => x.language === wsQuick.lang && ids.has(x.grammar.topic) && vtSelfCheck(x))
+    .forEach(x => (by[x.grammar.topic] ||= []).push(x));
+  return Object.values(by);
+}
+function vtShuffle() {
+  const rnd = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(z => z[1]);
+  const groups = rnd(vtPool().map(rnd));
+  const out = [];
+  for (let round = 0; out.length < 5 && groups.some(g => g.length > round); round++)
+    for (const g of groups) {
+      if (out.length >= 5) break;
+      if (g[round]) out.push(g[round].id);
+    }
+  vt.picks = out;
+}
+function vtTitle() {
+  return 'Vertretung · ' + wsYear(vt.band).replace(/ · .*/, '') + (vt.upto ? ' · bis Lektion ' + vt.upto : '');
+}
+function vtDialog(fresh) {
+  if (!vt || fresh) {
+    const band = wsQuick.band >= 1 && wsQuick.band <= 5 ? wsQuick.band : wsqBand0();
+    vt = { band, ...vtDefaults(band), picks: [] };
+  }
+  let d = $('vt-dialog');
+  if (!d) {
+    d = document.createElement('dialog');
+    d.id = 'vt-dialog';
+    d.className = 'vt-dialog';
+    d.setAttribute('aria-labelledby', 'vt-title');
+    document.body.append(d);
+  }
+  const units = wsqUnits(vt.band);
+  const chip = (k, v, label, on) => `<button type="button" class="chip" data-vt="${k}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+  const src = !vt.upto ? '' : vt.src === 'zuletzt' ? 'Vorgeschlagen nach dem Thema, das auf diesem Gerät zuletzt geöffnet wurde.' : 'Vorgeschlagen nach dem Datum im Schuljahr. Steht im Klassenbuch etwas anderes, tippe die Lektion an.';
+  const picks = vt.picks.map(findTask).filter(Boolean);
+  const acc = typeof ACC !== 'undefined' && ACC.user && typeof accIsTeacher === 'function' && accIsTeacher();
+  const result = picks.length
+    ? `<section class="vt-result" aria-labelledby="vt-res-h"><h3 id="vt-res-h">${plural(picks.length, 'Übung', 'Übungen')} für die Stunde</h3>
+      <ol class="vt-list">${picks.map(x => `<li><b lang="${esc(x.language)}">${esc(x.title)}</b><small><span lang="${esc(x.language)}">${esc(x.grammar.topicTitle)}</span> · <span>${esc({ leicht: 'Stufe 1', mittel: 'Stufe 2' }[x.grammar.difficulty] || '')}</span> · <span class="ws-size">${wsSize(x)}</span></small></li>`).join('')}</ol>
+      <div class="vt-out"><button type="button" class="button primary" data-vt-print="0">Arbeitsblatt (PDF)</button><button type="button" class="button secondary" data-vt-print="1">Lösungsblatt (PDF)</button><button type="button" class="button secondary" data-vt-link>QR-Code für die Klasse</button><button type="button" class="quiet" data-vt-go>Andere Übungen</button></div>
+      <div class="vt-say"><h3>Das sagst du der Klasse</h3><ol><li>„Scannt den QR-Code mit dem iPad oder nehmt das Arbeitsblatt.“</li><li>„Bearbeitet die Übungen der Reihe nach. Nach ‚Antworten korrigieren‘ seht ihr, was richtig ist.“</li><li>„Wer fertig ist, vergleicht mit dem Lösungsblatt und schreibt auf, was noch unklar ist.“</li></ol></div>
+      <div class="vt-back"><h3>Rückmeldung an die Fachlehrkraft</h3><p class="small">${
+        acc
+          ? 'Mit „QR-Code für die Klasse“ startest du eine Sitzung in deinem Konto. Nach der Stunde siehst du unter „Klassensitzungen“ → „Übersicht“, wer wie weit ist und wo es die meisten Fehler gab. Die Ergebnisse sieht nur das Konto, das die Sitzung gestartet hat: Soll die Fachlehrkraft sie direkt sehen, startet sie die Sitzung vorher selbst und gibt dir die Adresse aus dem Klassenlink.'
+          : 'Ohne Anmeldung kommen die Ergebnisse nicht zurück, sie bleiben auf den Geräten der Lernenden. Lass am Ende alle auf dem Arbeitsblatt notieren, was die Korrektur angezeigt hat, und sammle die Blätter für die Fachlehrkraft ein.'
+      }</p></div></section>`
+    : '';
+  d.innerHTML = `<div class="dialog-head"><h2 id="vt-title">Vertretungsstunde</h2><button class="button secondary" data-close="vt-dialog">Schließen</button></div>
+    <p class="muted small vt-lead">Du musst kein Italienisch können: Die Klasse arbeitet selbstständig, die Übungen korrigieren sich selbst.</p>
+    <div class="vt-step"><span class="vb-label">1 · Klasse</span><div class="chip-row" role="group" aria-label="Klasse">${[1, 2, 3, 4, 5].map(b => chip('band', b, esc(wsYear(b)), vt.band === b)).join('')}</div></div>
+    ${units.length > 1 ? `<div class="vt-step"><span class="vb-label">2 · Stoff bis Lektion</span><div class="chip-row" role="group" aria-label="Stoff bis Lektion">${units.map(u => chip('upto', u, esc(wsqUnitLabel(vt.band, u)), vt.upto === u)).concat([chip('upto', 0, 'ganzes Jahr', !vt.upto)]).join('')}</div>${src ? `<p class="small muted vt-src">${src}</p>` : ''}</div>` : ''}
+    ${picks.length ? '' : `<div class="vt-act"><button type="button" class="button primary large" data-vt-go>Stunde zusammenstellen</button></div>`}
+    ${result}
+    <p class="vt-custom"><button type="button" class="quiet" data-vt-custom>Selbst anpassen (Unterrichtsmappe)</button></p>`;
+  if (!d.open) d.showModal();
+}
+// Übungen der Vertretung in die Mappe (die bisherige Mappe wird unter „Frühere Mappen“ gesichert)
+function vtToMappe() {
+  const same = wsAll().length === vt.picks.length && vt.picks.every(id => wsAll().includes(id));
+  if (!same) {
+    wsArchive('ersetzt');
+    wsDraft = { title: vtTitle(), sheets: [vt.picks.slice()], rule: false, ruleSet: wsDraft.ruleSet };
+    wsSave();
+  }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest?.('#vt-dialog [data-vt], #vt-dialog [data-vt-go], #vt-dialog [data-vt-print], #vt-dialog [data-vt-link], #vt-dialog [data-vt-custom]');
+  if (!t || !vt) return;
+  if (t.dataset.vt === 'band') {
+    vt = { band: Number(t.dataset.v), ...vtDefaults(Number(t.dataset.v)), picks: [] };
+    return vtDialog();
+  }
+  if (t.dataset.vt === 'upto') {
+    vt.upto = Number(t.dataset.v);
+    vt.src = '';
+    vt.picks = [];
+    return vtDialog();
+  }
+  if (t.hasAttribute('data-vt-go')) {
+    vtShuffle();
+    if (!vt.picks.length) toast('Keine passenden Übungen. Bitte „ganzes Jahr“ wählen.');
+    vtDialog();
+    $('vt-res-h')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    return;
+  }
+  if (t.hasAttribute('data-vt-print')) {
+    vtToMappe();
+    $('vt-dialog').close();
+    return wsPrint(Number(t.dataset.vtPrint));
+  }
+  if (t.hasAttribute('data-vt-link')) {
+    vtToMappe();
+    $('vt-dialog').close();
+    return typeof klLinkDialog === 'function' && klLinkDialog(vt.picks.slice(), wsDraft.title || vtTitle());
+  }
+  if (t.hasAttribute('data-vt-custom')) {
+    $('vt-dialog').close();
+    Object.assign(wsQuick, { mode: 'jahr', kind: 'grammar', band: vt.band, upto: vt.upto, picks: [], touched: true });
+    wsQuickFlow = true;
+    wsqShuffle();
+    return wsComposer();
+  }
+});
