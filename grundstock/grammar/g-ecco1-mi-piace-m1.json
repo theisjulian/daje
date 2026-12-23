@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Completa con piace o piacciono.",
-   "promptHelp": "Ergänze mit piace oder piacciono.",
+   "prompt": "Completa con piace o piacciono. Due forme del riquadro non servono.",
+   "promptHelp": "Ergänze mit piace oder piacciono. Zwei Formen im Kasten brauchst du nicht.",
    "explanation": "Il basket (singolare) → piace, le partite (plurale) → piacciono.",
    "explanationHelp": "il basket (Singular) → piace, le partite (Plural) → piacciono.",
    "type": "gap_fill",
@@ -115,7 +115,11 @@
      ]
     }
    ],
-   "wordBank": true
+   "wordBank": true,
+   "extraWords": [
+    "piaccio",
+    "piacete"
+   ]
   }
  ]
 }

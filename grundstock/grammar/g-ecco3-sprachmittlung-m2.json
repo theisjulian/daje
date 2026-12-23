@@ -1,0 +1,75 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-sprachmittlung-m2",
+ "title": "Il Castello scaligero di Sirmione",
+ "language": "it",
+ "level": "B1",
+ "description": "Sprachmittlung · Il Castello scaligero di Sirmione · livello medio.",
+ "topics": [
+  "Sprachmittlung",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Ministero della Cultura, „Castello scaligero di Sirmione“, cultura.gov.it (zuletzt aktualisiert 04.11.2026), abgerufen am 23.12.2026. Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht. Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/deed.it), laut Note legali von cultura.gov.it.",
+   "url": "https://cultura.gov.it/luogo/castello-scaligero-di-sirmione",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://cultura.gov.it/luogo/castello-scaligero-di-sirmione",
+    "author": "Ministero della Cultura",
+    "title": "Castello scaligero di Sirmione",
+    "site": "cultura.gov.it",
+    "date": "2026-11-04"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Sprachmittlung"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "sprachmittlung"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Sprachmittlung: Inhalte eines italienischen Sachtextes situations- und adressatengerecht sinngemäß auf Deutsch wiedergeben"
+ },
+ "grammar": {
+  "topic": "ecco3-sprachmittlung",
+  "topicTitle": "Sprachmittlung",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 62,
+  "rule": "**Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.\n- Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?\n- Nel testo cerca solo le informazioni utili per il destinatario. Il resto lo lasci fuori.\n- Spiega le parole difficili, i nomi e le date che il destinatario non conosce.\n- Scrivi in breve: di solito il tuo testo è molto più corto dell’originale (circa un terzo).",
+  "ruleHelp": "**Sprachmittlung:** Gib die Inhalte **sinngemäß in eigenen Worten** weiter, nicht Wort für Wort übersetzen.\n- Lies zuerst die Aufgabe: Wer liest deinen Text? Was will die Person wissen? Welche Textsorte schreibst du (Nachricht, E-Mail, Blogbeitrag, Infotext)?\n- Such im Text nur, was für diese Person wichtig ist. Alles andere lässt du weg.\n- Erkläre Begriffe, Namen und Zeitangaben, die die Person nicht kennt, statt sie nur zu übersetzen.\n- Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Eure Klasse fährt an den Gardasee. Für das deutsche Programmheft schreibst du einen kurzen Infotext zur Burg von Sirmione (etwa 70–100 Wörter). Deine Mitschülerinnen und Mitschüler sollen erfahren: Wer hat die Burg wann gebaut? Wozu diente der Hafen? Was ist daran heute besonders? **Sprachmittlung:** Gib die Inhalte sinngemäß in eigenen Worten weiter, nicht Wort für Wort übersetzen.",
+   "explanation": "Prüfe selbst: (1) **Inhalt:** Bauherren und Bauzeit, Zweck des Hafens, das Besondere heute (Hafen mit Seewasser, seit 2018 offen). Die spätere Nutzung als Waffenlager, Post oder Gefängnis kannst du weglassen. (2) **Zweck und Textsorte:** sachlicher Infotext mit Überschrift für Gleichaltrige. (3) **Eigene Worte:** „darsena“ erklärt (befestigter Hafen) statt übernommen; Jahrhundertangaben wie „Trecento“ oder „XIV secolo“ in Jahreszahlen oder deutsche Angaben umgesetzt. (4) **Sprache:** verständliches, korrektes Deutsch.",
+   "type": "open_answer",
+   "modelAnswer": "Die Scaligerburg von Sirmione\nDie Burg ist nach der Familie della Scala benannt, die von 1259 bis 1387 über Verona herrschte. Gebaut wurde sie etwa zwischen 1360 und 1380, nach einem einheitlichen Plan und zusammen mit einem befestigten Hafen für die Flotte.\nDieser Hafen ist das Besondere: Er umschließt bis heute ein kleines Stück des Sees. Über die Jahrhunderte füllte er sich mit Ablagerungen, im 19. Jahrhundert konnte man ihn sogar zu Fuß betreten. Erst durch die Restaurierungen ab 1919 kam das Wasser zurück. Seit März 2018 ist der Hafen für Besucher geöffnet.",
+   "lines": 10
+  }
+ ],
+ "reading": {
+  "title": "Castello scaligero di Sirmione (gekürzt)",
+  "text": "Il Castello scaligero di Sirmione è uno straordinario esempio di fortificazione lacustre e una delle più spettacolari e meglio conservate rocche scaligere del Garda. Edificato dopo oltre la metà del Trecento, prende il nome dalla famiglia della Scala che dominò su Verona e il suo territorio tra XIII e XIV secolo. Appartiene al castello una darsena che ancora oggi racchiude una piccola porzione del lago.\n\nLa famiglia Della Scala governò su Verona e il suo territorio dal 1259 al 1387: le caratteristiche architettoniche del castello sono riconducibili al periodo di Cansignorio e di Antonio II Della Scala, ossia al 1360-1380 circa, e la rocca fu presumibilmente costruita nell’arco di alcuni anni, ma secondo un progetto unitario, che la dotava anche di un porto fortificato, la darsena, dove accogliere la flotta.\n\nDal XVI secolo l’importanza di Sirmione come postazione difensiva diminuì a favore della fortezza di Peschiera del Garda. Nei secoli successivi, in epoca napoleonica e poi sotto la dominazione austriaca, il castello fu utilizzato come deposito di armi e vettovaglie e alloggio per le truppe. Successivamente, ospitò gli uffici comunali, l’ufficio postale, l’alloggio dei Carabinieri e un piccolo carcere. L’aspetto attuale fu definito nel corso dei restauri eseguiti dopo il 1919. […]\n\nIl bacino interno fu interrato dall’accumulo di detriti nel corso dei secoli, per diventare completamente calpestabile nell’Ottocento. Solo in seguito agli interventi di restauro iniziati nel 1919 tornò ad accogliere l’acqua del lago al suo interno, per essere aperta ufficialmente al pubblico nel marzo 2018 […]."
+ },
+ "reviewStatus": "unchecked"
+}

@@ -551,8 +551,14 @@ async function step(name, fn) {
   await step('Ergebnis überall gleich: Medaille, Lob, „Fehler wiederholen“ (Übung, Wortschatz, Zahlen)', async () => {
     const f = await fresh();
     const q = f.page;
-    // Grammatikübung ohne Antworten korrigieren
-    await q.evaluate(() => { openListening('g-ecco1-artikel-sg-l1'); document.querySelector('#listening-form .checkbar [type=submit]').click(); });
+    // Grammatikübung mit lauter falschen Antworten korrigieren (Build 12, S12-02: leer prüfen speichert kein Ergebnis mehr)
+    await q.evaluate(() => {
+      openListening('g-ecco1-artikel-sg-l1');
+      const t = currentLesson().questions[0];
+      lessonProgress().answers[t.id] = JSON.stringify(Object.fromEntries(t.gaps.map(g => [g.id, g.options.find(o => o !== g.answer)])));
+      renderListening();
+      document.querySelector('#listening-form .checkbar [type=submit]').click();
+    });
     assert.match(await q.textContent('.result-banner h2'), /^(Das braucht noch Übung\.|Gut gemacht!|Sehr gut!|Alles richtig!)$/);
     assert.match(await q.textContent('.result-banner [data-portal="retry-wrong"]'), /^Fehler wiederholen$/);
     // Wortschatz-Runde: alles „Nochmal“

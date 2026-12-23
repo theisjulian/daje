@@ -495,7 +495,7 @@ Anna è triste: {le*|gli|vi} racconto una storia.
 ! gli = a lui (e a loro), le = a lei, Le = a Lei (formale). || gli = ihm (und ihnen), le = ihr, Le = Ihnen (höflich).
 
 %übung mittel | Pronomi al posto giusto
-?luecke wortkasten | Scrivi mi, ti, gli, le, ci o vi. || Ergänze mi, ti, gli, le, ci oder vi.
+?luecke wortkasten | Scrivi mi, ti, gli, le, ci o vi. Due parole del riquadro non servono. || Ergänze mi, ti, gli, le, ci oder vi. Zwei Wörter im Kasten brauchst du nicht.
 Marco, [ti] presto la mia penna.
 La prof è contenta: [ci] dà un bel voto. (a noi)
 Giulia è stanca, io [le] preparo un tè.
@@ -504,6 +504,7 @@ Ragazzi, [vi] dico una cosa importante!
 Mamma, [mi/ci] dai dieci euro?
 Sara? Domani [le] scrivo una mail.
 Leo? [Gli] telefono stasera.
++ lo, la
 
 %übung mittel | Le forme di dare e dire
 ?tabelle | Completa le forme. || Ergänze die Formen.
@@ -566,18 +567,21 @@ Che cosa porti al tuo amico? (i compiti) | Gli porto i compiti | Gli porto i com
 Chiudi
 la finestra,
 per favore!
+! Imperativo (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Negativo (tu): non + infinito (non andare). Voi: come il presente (non parlate). || Imperativ (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Verneint (tu): non + Infinitiv (non andare). Voi: wie das Präsens (non parlate).
 ?ordnen | Metti le parole in ordine: „Geh nicht ins Kino, lern Mathe!“ || Bringe die Wörter in die richtige Reihenfolge.
 Non
 andare
 al cinema,
 studia
 matematica!
+! Imperativo (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Negativo (tu): non + infinito (non andare). Voi: come il presente (non parlate). || Imperativ (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Verneint (tu): non + Infinitiv (non andare). Voi: wie das Präsens (non parlate).
 ?ordnen | Metti le parole in ordine: „Kinder, sprecht nicht so laut!“ || Bringe die Wörter in die richtige Reihenfolge.
 Ragazzi,
 non
 parlate
 così
 forte!
+! Imperativo (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Negativo (tu): non + infinito (non andare). Voi: come il presente (non parlate). || Imperativ (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Verneint (tu): non + Infinitiv (non andare). Voi: wie das Präsens (non parlate).
 ?ordnen | Metti le parole in ordine: „Ruf heute Abend die Oma an!“ || Bringe die Wörter in die richtige Reihenfolge.
 Telefona
 alla nonna

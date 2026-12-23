@@ -102,7 +102,11 @@
      ]
     }
    ],
-   "wordBank": true
+   "wordBank": true,
+   "extraWords": [
+    "sostengono",
+    "conto"
+   ]
   }
  ]
 }

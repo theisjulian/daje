@@ -168,10 +168,17 @@ function check(phone) {
     ok(lang.legend === 'it', `${D}: Aufgabenstellung (legend) ohne lang="it" (${lang.legend})`);
     ok(lang.gap === 'it', `${D}: Lückentext ohne lang="it" (${lang.gap})`);
     ok(lang.live === 'polite', `${D}: Live-Region #sr-live fehlt oder nicht polite`);
+    // Build 12 (S12-02): leer prüfen ergibt kein Ergebnis mehr → erst alle Lücken auswählen
+    await page.evaluate(() => {
+      const q = currentLesson().questions[0];
+      lessonProgress().answers[q.id] = JSON.stringify(Object.fromEntries(q.gaps.map(g => [g.id, g.options[0]])));
+      renderListening();
+    });
     await page.click('#listening-form .checkbar [type=submit]');
     await page.waitForTimeout(700);
     const said = await page.evaluate(() => document.getElementById('sr-live')?.textContent || '');
     ok(/von/.test(said), `${D}: Ergebnis nach dem Korrigieren nicht in der Live-Region („${said}“)`);
+    await page.evaluate(() => { const s = lessonProgress(); s.answers = {}; s.checked = false; delete s.lastResult; renderListening(); }); // für Schritt 6 wieder offen
     for (const v of ['verben', 'zahlen']) {
       await page.evaluate(v => nav(v), v);
       ok((await page.evaluate(() => document.querySelector('#main h1')?.closest('[lang]')?.lang)) === 'it', `${D}: Titel von ${v} ohne lang="it"`);

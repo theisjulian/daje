@@ -12,7 +12,7 @@ const TIP_SOURCES = {
     citation:
       'Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. Psychological Science, 19(11), 1095–1102.',
     url: 'https://doi.org/10.1111/j.1467-9280.2008.02209.x',
-    note: 'Experiment zum Faktenlernen: Günstige Abstände hängen vom späteren Abrufzeitpunkt ab. Die Abstände 1, 3, 7 und 14 Tage sind hier eine einfache Produktregel, kein universell optimaler oder für diesen Trainer validierter Plan.'
+    note: 'Experiment zum Faktenlernen: Günstige Abstände hängen vom späteren Abrufzeitpunkt ab. Die Abstände 1, 3, 7, 14, 30, 60 und 120 Tage sind hier eine einfache Produktregel, kein universell optimaler oder für diesen Trainer validierter Plan.'
   },
   writing: {
     label: 'Ye & Shi, 2025 · online 2022',

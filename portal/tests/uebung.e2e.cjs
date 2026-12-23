@@ -197,7 +197,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       setFocusMode(false);
       const s = lessonProgress();
       const q = currentLesson().questions[0];
-      s.answers = { [q.id]: JSON.stringify({ g1: 'sona', g3: 'e' }) };
+      // Build 12 (S12-02): alle Lücken ausfüllen (unter der Hälfte wäre „noch nicht fertig“), übrige falsch
+      s.answers = { [q.id]: JSON.stringify({ ...Object.fromEntries(q.gaps.map(g => [g.id, 'qqq'])), g1: 'sona', g3: 'e' }) };
       s.checked = false;
       s.tries = 0;
       checkListening();
@@ -233,6 +234,14 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
   });
 
   await step('Geprüfte Grammatik zählt: Wochenbalken, „heute n Übungen“ auf der Startseite, eigener Abschnitt mit Plural (S8-04)', async () => {
+    // Build 12 (S12-02): Die Hörübung oben wird leer geprüft und zählt nicht mehr → eine weitere Grammatikübung vollständig prüfen
+    await p.evaluate(() => {
+      openListening(contentList('grammar').find(x => x.id !== 'g-ecco1-artikel-sg-l1' && x.questions.every(q => q.type === 'gap_choice')).id);
+      const s = lessonProgress();
+      for (const q of currentLesson().questions) if (q.gaps) s.answers[q.id] = JSON.stringify(Object.fromEntries(q.gaps.map(g => [g.id, g.options ? g.options[0] : g.acceptedAnswers[0]])));
+      s.checked = false;
+      checkListening();
+    });
     await p.evaluate(() => nav('fortschritt'));
     const today = await p.evaluate(() => Number([...document.querySelectorAll('.week-bars .day-bar b')].at(-1).textContent));
     assert.ok(today >= 3, 'heute im Wochenbalken: ' + today);

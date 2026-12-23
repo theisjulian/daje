@@ -775,34 +775,42 @@ Antwort auf eine Frage: _Sei di Roma? – No, non sono di Roma._ (no = nein, non
 * Non abito a Roma.
 - Abito non a Roma.
 - Abito a Roma non.
+! non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non … || non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Marco non è a scuola.
 - Non Marco è a scuola.
 - Marco è non a scuola.
+! non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non … || non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …
 ?mc | Sei di Torino? – … || Bist du aus Turin? – …
 * No, non sono di Torino.
 - Non, no sono di Torino.
 - No, sono non di Torino.
+! non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non … || non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Non parliamo francese.
 - Parliamo non francese.
 - Parliamo francese non.
+! non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non … || non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Anna non sta bene.
 - Anna sta non bene.
 - Non Anna sta bene.
+! non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non … || non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * I ragazzi non guardano la partita.
 - I ragazzi guardano non la partita.
 - Non i ragazzi guardano la partita.
+! non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non … || non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …
 ?mc | Abiti qui? – … || Wohnst du hier? – …
 * No, non abito qui.
 - Non, abito qui.
 - No, abito non qui.
+! non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non … || non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Tu non prendi il tram?
 - Tu prendi non il tram?
 - Non tu prendi il tram?
+! non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non … || non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …
 
 %übung leicht | No o non?
 ?auswahl | Scegli no o non. || Wähle no oder non.

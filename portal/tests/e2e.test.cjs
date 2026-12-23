@@ -1033,11 +1033,12 @@ async function step(name, fn) {
     const r = await fresh({ width: 390, height: 844 });
     const rp = r.page;
     await rp.goto(base, { waitUntil: 'networkidle' });
-    const id = await rp.evaluate(() => contentList('grammar').find(x => x.questions[0].type === 'gap_fill' && x.questions[0].gaps.length >= 2 && !x.questions[0].wordBank).id);
+    // Build 12 (S12-02): Weniger als die Hälfte ausgefüllt ist „noch nicht fertig“ → hier alle Lücken der einzigen Aufgabe füllen.
+    const id = await rp.evaluate(() => contentList('grammar').find(x => x.questions.length === 1 && x.questions[0].type === 'gap_fill' && x.questions[0].gaps.length >= 2 && !x.questions[0].wordBank).id);
     await rp.evaluate(i => (setFocusMode(false), openListening(i)), id);
     const q = await rp.evaluate(i => findTask(i).questions[0], id);
     await rp.fill(`#q-${q.id} input.gap[data-part="${q.gaps[0].id}"]`, 'xyzxyz');
-    await rp.fill(`#q-${q.id} input.gap[data-part="${q.gaps[1].id}"]`, q.gaps[1].acceptedAnswers[0]);
+    for (const g of q.gaps.slice(1)) await rp.fill(`#q-${q.id} input.gap[data-part="${g.id}"]`, g.acceptedAnswers[0]);
     await rp.click('#listening-form [type=submit]');
     const before = await rp.evaluate(() => lessonProgress().lastResult);
     await rp.click('.result-banner [data-portal="retry-wrong"]');

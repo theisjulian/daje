@@ -1,0 +1,75 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-sprachmittlung-s1",
+ "title": "Akragas e la Valle dei Templi",
+ "language": "it",
+ "level": "B2",
+ "description": "Sprachmittlung · Akragas e la Valle dei Templi · livello difficile.",
+ "topics": [
+  "Sprachmittlung",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Quinto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Ministero della Cultura, „Parco archeologico e paesaggistico della Valle dei templi“, cultura.gov.it (zuletzt aktualisiert 29.12.2022), abgerufen am 23.12.2026. Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht. Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/deed.it), laut Note legali von cultura.gov.it.",
+   "url": "https://cultura.gov.it/luogo/parco-archeologico-e-paesaggistico-della-valle-dei-templi",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://cultura.gov.it/luogo/parco-archeologico-e-paesaggistico-della-valle-dei-templi",
+    "author": "Ministero della Cultura",
+    "title": "Parco archeologico e paesaggistico della Valle dei templi",
+    "site": "cultura.gov.it",
+    "date": "2022-12-29"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Sprachmittlung"
+  },
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "sprachmittlung"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Inhalte eines längeren Sachtextes zweckgerecht auswählen, ordnen und auf Deutsch wiedergeben"
+ },
+ "grammar": {
+  "topic": "it12-sprachmittlung",
+  "topicTitle": "Sprachmittlung",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 61,
+  "rule": "**Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.\n- Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?\n- Nel testo cerca solo le informazioni utili per il destinatario. Il resto lo lasci fuori.\n- Spiega le parole difficili, i nomi e le date che il destinatario non conosce.\n- Scrivi in breve: di solito il tuo testo è molto più corto dell’originale (circa un terzo).",
+  "ruleHelp": "**Sprachmittlung:** Gib die Inhalte **sinngemäß in eigenen Worten** weiter, nicht Wort für Wort übersetzen.\n- Lies zuerst die Aufgabe: Wer liest deinen Text? Was will die Person wissen? Welche Textsorte schreibst du (Nachricht, E-Mail, Blogbeitrag, Infotext)?\n- Such im Text nur, was für diese Person wichtig ist. Alles andere lässt du weg.\n- Erkläre Begriffe, Namen und Zeitangaben, die die Person nicht kennt, statt sie nur zu übersetzen.\n- Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Eure Schule zeigt eine Ausstellung zum Thema „Die Griechen in Italien“. Du schreibst die deutsche Texttafel zu Akragas (etwa 100–130 Wörter) für Besucherinnen und Besucher, die kein Italienisch können. Sie sollen erfahren: Wann und von wem wurde die Stadt gegründet? Wann war ihre Blütezeit und was entstand damals? Wie endete die griechische Stadt? Was ist heute davon zu sehen? **Sprachmittlung:** Gib die Inhalte sinngemäß in eigenen Worten weiter, nicht Wort für Wort übersetzen.",
+   "explanation": "Prüfe selbst: (1) **Inhalt:** Gründung (um 582 v. Chr., Siedler aus Gela und Rhodos), Blütezeit mit den dorischen Tempeln, Ende der griechischen Stadt (406 zerstört, 210 römisch), heutiger Zustand (Welterbe). Phalaris, die Stadtmauer, Timoleon und die arabische Zeit gehören nicht zu den Fragen. (2) **Zweck und Textsorte:** sachliche Ausstellungstafel mit Überschrift, für Laien verständlich, in zeitlicher Reihenfolge. (3) **Eigene Worte:** deutsche Namensformen (Agrigent, Theron, Empedokles, Karthager) und „v. Chr.“ statt „a.C.“; Fachwörter wie „colonia“ oder „tirannide“ nicht einfach übernommen. (4) **Sprache:** korrektes Deutsch, Sätze nicht wie eine Übersetzung gebaut. In der Abiturprüfung zählt bei der Sprachmittlung der Inhalt 40 % und die sprachliche Leistung 60 % (dort aus dem Deutschen ins Italienische).",
+   "type": "open_answer",
+   "modelAnswer": "Akragas – eine griechische Stadt auf Sizilien\nAkragas, das heutige Agrigent, wurde um 582 v. Chr. von Siedlern aus dem nahen Gela und von der Insel Rhodos gegründet. Es wurde eine der wichtigsten griechischen Kolonien Siziliens.\nSeine Blütezeit erlebte Akragas unter dem Tyrannen Theron (488–471 v. Chr.), der die Karthager 480 v. Chr. bei Himera besiegte, und vor allem in der Zeit der Demokratie (471–406 v. Chr.), die der Philosoph Empedokles einführte. Damals entstand die Reihe dorischer Tempel auf dem südlichen Hügel.\nNach einem zweiten Krieg gegen Karthago wurde die Stadt 406 v. Chr. zerstört. Ihre alte Macht erreichte sie nie wieder; 210 v. Chr. eroberten sie die Römer und nannten sie Agrigentum.\nHeute ist das Tal der Tempel einer der größten archäologischen Komplexe des Mittelmeerraums und seit 1997 UNESCO-Welterbe.",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Parco archeologico e paesaggistico della Valle dei Templi (gekürzt)",
+  "text": "Il Parco, ampio circa 1300 ettari, conserva uno straordinario patrimonio monumentale e paesaggistico che comprende i resti dell’antica città di Akragas e il territorio ad essa circostante sino al mare. Nella Valle dei Templi, dichiarata nel 1997 dall’Unesco \"patrimonio mondiale dell’umanità\", si trova uno dei maggiori complessi archeologici del Mediterraneo, immerso in un paesaggio agricolo di rara bellezza prevalentemente costituito da ulivi centenari e mandorli. Akragas fu una delle più importanti colonie greche della Sicilia, estesa circa 450 ettari, fondata circa il 582 a.C. da coloni provenienti dalla vicina Gela e da Rodi. […]\n\nFin dall’inizio - sotto la tirannide di Falaride (570-554 a.C.) celebre per la sua crudeltà - la città articolata per terrazzi fu caratterizzata da un impianto urbanistico regolare. La Rupe Atenea era sede dell’acropoli con funzione sacra e difensiva; la Collina dei Templi ospitava i santuari monumentali; la zona centrale l’abitato e gli edifici pubblici, mentre i defunti venivano sepolti nelle necropoli fuori della città. Negli ultimi decenni del VI sec. a.C., Akragas fu circondata da una poderosa cinta muraria lunga 12 chilometri e dotata di nove porte. La colonia raggiunse fama e potenza sotto il tiranno Terone (488-471 a.C.), vincitore sui Cartaginesi a Himera nel 480 a.C. e, soprattutto, durante gli anni della democrazia (471-406 a.C.) instaurata dal filosofo akragantino Empedocle. In questo periodo fu costruita la straordinaria serie di templi di stile dorico della collina meridionale.\n\nUn secondo conflitto contro i Cartaginesi segnò la fine di un’epoca di benessere e nel 406 a.C. Akragas fu distrutta. Successivamente la città visse una nuova fase di sviluppo con l’arrivo (tra il 338 e il 334 a.C.) di coloni greci guidati dal condottiero Timoleonte, ma non raggiunse più la potenza di un tempo e il suo destino fu legato all’esito della lotta tra Roma e Cartagine per il possesso del Mediterraneo. Durante le guerre puniche Akragas fu base dei Cartaginesi contro i Romani che nel 210 a.C. la conquistarono e ne mutarono il nome in Agrigentum. Sotto la dominazione romana la città visse una ulteriore fase di prosperità legata anche al commercio dello zolfo (II-IV sec. d.C.). In epoca cristiana sulla Collina dei Templi sorsero chiese e cimiteri.\n\nQuando nell’829 la città fu conquistata dagli Arabi i quartieri abitativi si erano già arroccati sul Colle di Girgenti, cosiddetto dal nome medievale della città (dall’arabo Gergent o Kerkent), dove si estende l’odierno abitato di Agrigento."
+ },
+ "reviewStatus": "unchecked"
+}

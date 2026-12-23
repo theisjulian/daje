@@ -49,6 +49,8 @@
    "id": "q1",
    "prompt": "Metti le parole in ordine: „Ich sehe nichts.“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "ordering",
    "items": [
     {
@@ -69,6 +71,8 @@
    "id": "q2",
    "prompt": "Metti le parole in ordine: „Heute ist niemand im Park.“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "ordering",
    "items": [
     {
@@ -97,6 +101,8 @@
    "id": "q3",
    "prompt": "Metti le parole in ordine: „Marco trinkt nie Kaffee.“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "ordering",
    "items": [
     {
@@ -125,6 +131,8 @@
    "id": "q4",
    "prompt": "Metti le parole in ordine: „Wir wohnen nicht mehr in Mailand.“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "ordering",
    "items": [
     {

@@ -289,3 +289,54 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   assert.ok(n > 100, 'Zuordnungen gefunden: ' + n);
   console.log('Zuordnungen im Grundstock (' + n + '): keine mehrdeutigen Ablenker passed.');
 }
+// Build 12 (FD-05/FD-06): Wortkästen ohne Zusatzwörter lassen sich per Ausschluss lösen.
+// Jeder Wortkasten (außer Buchstaben-Kästen beim Ordnen) braucht ≥ 2 Zusatzwörter,
+// und kein Zusatzwort darf eine richtige Antwort sein. Kein Wort doppelt im Kasten.
+{
+  const gdir = '../grundstock/grammar';
+  let n = 0;
+  for (const f of fs.readdirSync(gdir).filter(f => f.endsWith('.json'))) {
+    const p = JSON.parse(fs.readFileSync(gdir + '/' + f, 'utf8'));
+    for (const q of p.questions || []) {
+      if (q.type !== 'gap_fill' || !q.wordBank) continue;
+      const answers = q.gaps.flatMap(g => g.acceptedAnswers.map(a => a.toLowerCase()));
+      if (answers.every(a => /^[a-z]$/i.test(a))) continue; // Buchstaben-Kasten (Blöcke ordnen)
+      const extra = q.extraWords || [];
+      assert.ok(extra.length >= 2, f + ' ' + q.id + ': Wortkasten braucht ≥ 2 Zusatzwörter');
+      for (const w of extra)
+        assert.ok(!answers.includes(w.toLowerCase()), f + ' ' + q.id + ': Zusatzwort „' + w + '“ ist eine Antwort');
+      assert.equal(new Set(extra.map(w => w.toLowerCase())).size, extra.length, f + ' ' + q.id + ': doppeltes Zusatzwort');
+      n++;
+    }
+  }
+  assert.ok(n >= 80, "Wortkästen gefunden: " + n);
+  console.log("Wortkästen im Grundstock (" + n + "): je ≥ 2 Zusatzwörter passed.");
+}
+// Build 12 (Sprachmittlung): nur echte Texte mit eindeutig offener Lizenz, korrekt zitiert und als gekürzt markiert.
+{
+  const gdir = '../grundstock/grammar';
+  const sm = fs.readdirSync(gdir).filter(f => /-sprachmittlung-/.test(f)).map(f => JSON.parse(fs.readFileSync(gdir + '/' + f, 'utf8')));
+  assert.ok(sm.length >= 5, 'Sprachmittlungspakete: ' + sm.length);
+  for (const x of sm) {
+    assert.equal(validatePackage(JSON.parse(JSON.stringify(x))).ok, true, x.id);
+    assert.ok(x.reading && x.reading.text.length > 400, x.id + ': echter Lesetext fehlt');
+    const ext = x.sources.filter(s => s.kind === 'external');
+    assert.ok(ext.length >= 1, x.id + ': externe Quelle fehlt');
+    for (const s of ext) {
+      assert.equal(s.rights, 'cleared', x.id);
+      assert.match(s.url, /^https:\/\//, x.id + ': URL');
+      assert.match(s.citation, /gekürzt/, x.id + ': Kürzung nicht markiert');
+      assert.match(s.citation, /CC BY(-SA)? \d/, x.id + ': Lizenz nicht genannt');
+      assert.match(s.citation, /abgerufen am \d/, x.id + ': Abrufdatum fehlt');
+      assert.ok(s.meta && s.meta.author && s.meta.title && s.meta.site, x.id + ': Quellenangaben unvollständig');
+    }
+    assert.equal(x.reviewStatus, 'unchecked', x.id + ': noch nicht fachlich geprüft');
+    for (const q of x.questions) {
+      assert.equal(q.type, 'open_answer', x.id);
+      assert.match(q.prompt, /nicht Wort für Wort/, x.id + ': Hinweis „sinngemäß“ fehlt');
+      assert.ok(q.modelAnswer.length > 200 && q.explanation.includes('Prüfe selbst'), x.id + ': Musterlösung oder Checkliste fehlt');
+    }
+    assert.ok(x.reading.text.includes('[…]'), x.id + ': Auslassungen nicht markiert');
+  }
+  console.log('Sprachmittlung (' + sm.length + '): echte Quellen, Lizenz, Kürzung, Prüfstand passed.');
+}

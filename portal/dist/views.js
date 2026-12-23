@@ -125,7 +125,7 @@ function lessonCard(x) {
       <span class="lcard-play" aria-hidden="true"></span>
     </button>
     <div class="lcard-body">
-      <div class="lcard-meta"><span>${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}</span>${working ? workingFlagsHTML(x) : !teacher && isUncheckedLesson(x) ? '<span class="flag flag-unchecked">Noch nicht am Audio geprüft</span>' : ''}</div>
+      <div class="lcard-meta"><span>${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}</span>${working ? workingFlagsHTML(x) : !teacher && isUncheckedLesson(x) ? `<span class="flag flag-unchecked">${x.kind === 'grammar' ? 'Noch nicht fachlich geprüft' : 'Noch nicht am Audio geprüft'}</span>` : ''}</div>
       <h3 ${hasPhotoCover(x) ? '' : 'class="sr-only"'} lang="${esc(x.language)}"><button data-lesson="${esc(x.id)}">${esc(x.title)}</button></h3>
       <p>${esc(visibleText(x.description))}</p>
       ${teacher ? '' : `<div class="lcard-progress" aria-hidden="true"><i style="width:${st.percent}%"></i></div>`}
@@ -1049,14 +1049,45 @@ function questionHTML(x, q, index, state) {
   const feedback = state.checked && q.type === 'open_answer'
     ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${x.language}">${rich(q.modelAnswer)}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${x.kind === 'grammar' && x.grammar?.topicTitle ? `<p class="oa-focus"><b>Achte auf:</b> <span lang="${x.language}">${esc(x.grammar.topicTitle)}</span></p>` : '' /* Build 9 (FD-14): ein Prüfpunkt für den Selbstvergleich */}${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}</div>`
     : state.checked
-    ? `<div class="listen-feedback ${correct ? 'correct' : score.got ? 'partial' : 'wrong'}"><b>${correct ? 'Richtig erkannt' : score.got ? 'Teilweise richtig' : value ? 'Noch nicht erkannt' : 'Noch keine Antwort'}</b>${score.max > 1 ? ` <span class="fb-score">${score.got} / ${score.max}</span>` : ''}${correct ? '' : nearListHTML(q, near)}${correct || !solutionOpen(state) ? '' : solutionListHTML(q, score, x.language)}${hideExpl ? '' : explHTML}${correct || solutionOpen(state) ? '' : solutionRevealHTML(q, score, x.language, hideExpl ? explHTML : '')}${correct ? '' : evidenceHTML(x, q)}${q.type === 'short_answer' && !correct ? '<small>Andere passende Formulierungen sind möglich. Vergleiche selbst mit der Musterlösung.</small>' : ''}</div>`
+    ? `<div class="listen-feedback ${correct ? 'correct' : score.got ? 'partial' : 'wrong'}"><b>${correct ? 'Richtig erkannt' : score.got ? 'Teilweise richtig' : value ? 'Noch nicht erkannt' : 'Noch keine Antwort'}</b>${score.max > 1 ? ` <span class="fb-score">${score.got} / ${score.max}</span>` : ''}${correct ? '' : nearListHTML(q, near)}${correct || !solutionOpen(state) ? '' : solutionListHTML(q, score, x.language)}${hideExpl ? '' : explHTML}${correct || explHTML ? '' : ruleLineHTML(x)}${correct || solutionOpen(state) ? '' : solutionRevealHTML(q, score, x.language, hideExpl ? explHTML : '')}${correct ? '' : evidenceHTML(x, q)}${q.type === 'short_answer' && !correct ? '<small>Andere passende Formulierungen sind möglich. Vergleiche selbst mit der Musterlösung.</small>' : ''}</div>`
     : '';
   const phase = q.prompt.match(QUESTION_PHASE);
   const prompt = phase ? q.prompt.slice(phase[0].length) : q.prompt;
-  return `<fieldset class="q${index === focusIndex ? ' is-current' : ''}" id="q-${esc(q.id)}" data-index="${index}"><legend class="sr-only">Frage ${index + 1}: <span lang="${esc(x.language)}">${esc(plainRich(q.prompt))}</span></legend>
-    <div class="q-head" aria-hidden="true"><span class="q-num">${index + 1}</span><div><div class="q-type">${phase ? `<span class="q-phase">${esc(phase[1])}</span>` : ''}${LISTENING_FORMAT_LABELS[q.type]}</div><div class="q-prompt">${rich(prompt)}</div></div></div>
-    ${q.promptHelp ? helpToggleHTML(q.promptHelp) : ''}<div class="q-options">${field}</div>${key}${feedback}</fieldset>`;
+  // Build 12 (S12-07): „Arbeitsanweisungen: Deutsch“ gilt auch für die Anweisung selbst. Die deutsche Fassung steht
+  // als Hauptanweisung da, die italienische klein darunter (kein „Auf Deutsch“-Knopf mehr nötig).
+  const deFirst = !!q.promptHelp && typeof instrPref !== 'undefined' && instrPref === 'de';
+  const promptHTML = deFirst
+    ? `<div class="q-prompt" lang="de">${esc(q.promptHelp)}</div><div class="q-prompt-ziel" lang="${esc(x.language)}">${rich(prompt)}</div>`
+    : `<div class="q-prompt">${rich(prompt)}</div>`;
+  return `<fieldset class="q${index === focusIndex ? ' is-current' : ''}" id="q-${esc(q.id)}" data-index="${index}"><legend class="sr-only">Frage ${index + 1}: ${deFirst ? `<span lang="de">${esc(q.promptHelp)}</span>` : `<span lang="${esc(x.language)}">${esc(plainRich(q.prompt))}</span>`}</legend>
+    <div class="q-head" aria-hidden="true"><span class="q-num">${index + 1}</span><div><div class="q-type">${phase ? `<span class="q-phase">${esc(phase[1])}</span>` : ''}${LISTENING_FORMAT_LABELS[q.type]}</div>${promptHTML}</div></div>
+    ${q.promptHelp && !deFirst ? helpToggleHTML(q.promptHelp) : ''}<div class="q-options">${field}</div>${key}${feedback}</fieldset>`;
 }
+/* Build 12 (FD-03 a): Grammatikaufgabe ohne eigene Erklärung, falsch oder teilweise richtig → Verweis auf den Merkkasten
+   des Themas als Hinweis vor der Lösung. Öffnet auf dem Handy das Halbblatt, mittel das Seitenblatt, breit die linke Spalte. */
+function ruleLineHTML(x) {
+  if (x.kind !== 'grammar' || !x.grammar?.topicTitle || !grammarRuleOf(x)) return '';
+  return `<p class="fb-rule"><button type="button" class="fb-rule-btn" data-rule-jump>Regel: Merkkasten · <span lang="${esc(x.language)}">${esc(x.grammar.topicTitle)}</span></button></p>`;
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('[data-rule-jump]')) return;
+  const wide = typeof EX_KOMPAKT === 'undefined' || (!EX_KOMPAKT.matches && !EX_SEITENBLATT.matches);
+  const fold = document.querySelector('.lesson-page .rule-fold');
+  if (wide && fold && fold.getClientRects().length) {
+    fold.open = true;
+    fold.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    fold.querySelector('summary')?.focus({ preventScroll: true });
+    return;
+  }
+  const kapsel = document.querySelector('.ex-kapsel[data-ex-blatt="regel"]');
+  if (kapsel) {
+    if (document.body.classList.contains('ex-blatt-offen') && document.getElementById('ex-blatt')?.dataset.art === 'regel') return;
+    kapsel.click();
+  } else if (fold) {
+    fold.open = true;
+    fold.scrollIntoView({ block: 'start' });
+  }
+});
 /* Hilfe in der Muttersprache: Anweisung bzw. Merkkasten bleiben in der Zielsprache, ein Tipp zeigt die deutsche Fassung. */
 function helpToggleHTML(text) {
   return `<div class="q-help-row"><button type="button" class="q-help-btn" data-help-toggle aria-expanded="false">Auf Deutsch</button><p class="q-help" lang="de" hidden>${esc(text)}</p></div>`;
@@ -1271,22 +1302,30 @@ function ergebnisMedaille(good, total) {
   return `<div class="erg-medal${good >= total ? ' is-perfect' : ''}" style="--p:${p}" role="img" aria-label="${good} von ${total} richtig"><b aria-hidden="true">${good}</b><span aria-hidden="true">von ${total}</span></div>`;
 }
 function resultBanner(x, state) {
-  if (!state.checked || !state.lastResult) return '';
+  if (!state.checked || !(state.openResult || state.lastResult)) return '';
+  // Build 12 (S12-02): Weniger als die Hälfte ausgefüllt → „Noch nicht fertig“, gezählt wird nur das Ausgefüllte.
+  // Dieses Zwischenergebnis steht nicht im Lernstand (kein „0 von 10“ auf der Startseite oder in „Mein Fortschritt“).
+  if (state.openResult) {
+    const o = state.openResult,
+      offen = o.total - o.answered;
+    return `<section class="result-banner is-unfinished" role="status"><div class="result-score" style="--p:${o.answered ? Math.round((100 * o.correct) / o.answered) : 0}"><b>${o.correct}</b><span>von ${o.answered}</span></div><div><h2>Noch nicht fertig</h2><p>${o.correct} von ${o.answered} ausgefüllten Stellen sind richtig. ${offen === 1 ? 'Eine Stelle ist noch leer.' : offen + ' Stellen sind noch leer.'} Ein Ergebnis speichert daje erst, wenn mindestens die Hälfte ausgefüllt ist.</p><p class="retry-row"><button type="button" class="button primary" data-portal="continue-fill">Weiter ausfüllen</button></p></div></section>`;
+  }
   const r = state.lastResult;
   const nx = nextInTopic(x);
   if (!r.total)
     return `<section class="result-banner" role="status"><div class="result-score"><b>✓</b><span>abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p></div></section>`;
-  const gram = x.kind === 'grammar';
+  // S12-02 (4): „Merkkasten“ nur, wenn es einen gibt
+  const gram = x.kind === 'grammar' && !!grammarRuleOf(x);
   const perfect = r.correct === r.total;
   const open = solutionOpen(state);
   // Erstes Prüfen (Lernende): erst selbst verbessern, die Lösung liegt unter der Aufgabe (LP-5)
   const text = perfect
     ? gram ? 'Alles richtig.' : 'Alles erkannt.'
     : !open
-      ? (r.correct < r.total / 2 ? (gram ? 'Schau dir den Merkkasten noch einmal an. ' : 'Hör noch einmal hin. ') : '') + 'Mit „Fehler wiederholen“ verbesserst du die roten Stellen. Die Lösung kannst du unter jeder Aufgabe aufdecken.'
-      : r.correct < r.total / 2
+      ? (r.correct < r.total / 2 ? (gram ? 'Schau dir den Merkkasten noch einmal an. ' : x.kind === 'grammar' ? '' : 'Hör noch einmal hin. ') : '') + 'Mit „Fehler wiederholen“ verbesserst du die roten Stellen. Die Lösung kannst du unter jeder Aufgabe aufdecken.'
+      : r.correct < r.total / 2 && (gram || x.kind !== 'grammar')
         ? gram ? 'Schau dir den Merkkasten noch einmal an.' : 'Hör noch einmal hin.'
-        : `Unter ${gram ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.`;
+        : `Unter ${x.kind === 'grammar' ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.`;
   // Eine Hauptaktion: bei Fehlern „Fehler wiederholen“, sonst „Nächste Übung“ (UI8-04)
   return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>${!perfect || nx ? `<p class="retry-row">${!perfect ? '<button type="button" class="button primary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${nx ? `<button type="button" class="button ${!perfect ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
 }
@@ -1385,6 +1424,10 @@ function answerUnits(x, state) {
     }
   });
   return { done, total };
+}
+/* Build 12 (S12-02): Ausfüllstand nur der automatisch bewerteten Aufgaben (offene Antworten zählen nicht mit). */
+function gradedFill(x, state) {
+  return answerUnits({ questions: x.questions.filter(GRADED) }, state);
 }
 const answerCountText = (x, state) => {
   const u = answerUnits(x, state);
@@ -1635,7 +1678,7 @@ function renderListening(preview = false) {
       </div>
       ${lessonSaveButton(x.id)}
     </header>
-    ${!teacher && isUncheckedLesson(x) ? '<p class="unchecked-note" role="note"><b>Noch nicht am Audio geprüft.</b> <span>Kommt dir eine Lösung falsch vor? Frag deine Lehrkraft.</span></p>' : ''}
+    ${!teacher && isUncheckedLesson(x) ? `<p class="unchecked-note" role="note"><b>${x.kind === 'grammar' ? 'Noch nicht fachlich geprüft.' : 'Noch nicht am Audio geprüft.'}</b> <span>Kommt dir eine Lösung falsch vor? Frag deine Lehrkraft.</span></p>` /* Build 12: Lesetexte (Sprachmittlung) haben kein Audio */ : ''}
     ${seriesSwitcher(x)}
     <div class="listening-layout${gram && !x.reading && !grammarRuleOf(x) && !warmupHTML(x) ? ' is-solo' : ''}${x.reading || !gram ? ' lay-text' : grammarRuleOf(x) ? ' lay-regel' : ''}">
       <div class="l-side">

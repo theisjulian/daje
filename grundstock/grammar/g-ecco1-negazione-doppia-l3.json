@@ -49,6 +49,8 @@
    "id": "q1",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "single_choice",
    "options": [
     {
@@ -70,6 +72,8 @@
    "id": "q2",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "single_choice",
    "options": [
     {
@@ -91,6 +95,8 @@
    "id": "q3",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "single_choice",
    "options": [
     {
@@ -112,6 +118,8 @@
    "id": "q4",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "single_choice",
    "options": [
     {
@@ -133,6 +141,8 @@
    "id": "q5",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "single_choice",
    "options": [
     {
@@ -154,6 +164,8 @@
    "id": "q6",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "single_choice",
    "options": [
     {
@@ -175,6 +187,8 @@
    "id": "q7",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla.",
+   "explanationHelp": "Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.",
    "type": "single_choice",
    "options": [
     {
@@ -196,6 +210,8 @@
    "id": "q8",
    "prompt": "«Non ho visto nessuno in cortile.» Che cosa vuol dire?",
    "promptHelp": "Was bedeutet der Satz?",
+   "explanation": "non … nessuno = niemand: In cortile non c’era neanche una persona.",
+   "explanationHelp": "non … nessuno = niemand: Im Hof war keine einzige Person.",
    "type": "single_choice",
    "options": [
     {

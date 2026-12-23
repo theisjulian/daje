@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
    "text": "Io e Sami lavoriamo allo stesso giornale, ma affrontiamo i compiti in modo diverso. Io preparo [[g1]] prima di cominciare; lui preferisce discutere le idee [[g2]]. Quando mi siedo davanti al computer, voglio sapere [[g3]] scriverò. Sami, invece, apre molte pagine, prende appunti e trova collegamenti inattesi. [[g4]] mi sorprende con una proposta molto semplice che risolve un problema. Io gli ricordo [[g5]] e lui mi aiuta a non fermarmi al primo errore.\nDurante le interviste, io mi occupo [[g6]] e lui registra. Mi preoccupo se una risposta è troppo breve; Sami mi suggerisce [[g7]] e ascoltare. Spesso l’intervistato continua da solo. Quando rileggo il testo, mi accorgo di nuovi dettagli. A lui interessa soprattutto il ritmo del racconto, a me la chiarezza delle informazioni. Non siamo sempre d’accordo. Se una frase non funziona, la leggiamo a [[g8]] e chiediamo che cosa capisce. Così la discussione non diventa una gara tra noi.\nFuori dalla redazione abbiamo interessi diversi, ma questo rende il lavoro più ricco. Sami conosce molti musicisti; io seguo le attività della biblioteca. Ci scambiamo notizie e scegliamo insieme che cosa raccontare. Non devo diventare come lui e lui non deve diventare come me. Dobbiamo soltanto imparare a usare bene le nostre differenze.",
    "gaps": [
     {
@@ -99,7 +99,11 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal."
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "extraWords": [
+    "aspettare",
+    "qualche volte"
+   ]
   }
  ]
 }

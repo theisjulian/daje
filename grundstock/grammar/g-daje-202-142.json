@@ -1,124 +1,128 @@
 {
-  "format": "theis-learning-package",
-  "schemaVersion": "1.2",
-  "kind": "grammar",
-  "id": "g-daje-202-142",
-  "title": "Il messaggio della responsabile (3)",
-  "language": "it",
-  "level": "A2",
-  "description": "I pronomi diretti (lo, la, li, le …) · Il messaggio della responsabile (3) · livello medio.",
-  "topics": [
-    "I pronomi diretti (lo, la, li, le …)",
-    "Grammatik"
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-202-142",
+ "title": "Il messaggio della responsabile (3)",
+ "language": "it",
+ "level": "A2",
+ "description": "I pronomi diretti (lo, la, li, le …) · Il messaggio della responsabile (3) · livello medio.",
+ "topics": [
+  "I pronomi diretti (lo, la, li, le …)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 15,
+ "catalog": {
+  "origin": "own",
+  "cefr": "A2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "6 · Vestiti e cibo",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "tags": [
+   "grammatik"
   ],
-  "sources": [
+  "curriculum": "It8 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco1-pronomi-diretti",
+  "topicTitle": "I pronomi diretti (lo, la, li, le …)",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 1142
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_fill",
+   "prompt": "Il giorno dopo Silvia telefona a Rocco. Completa il dialogo con i pronomi dati. Alcune parole si usano più volte. Due parole non servono.",
+   "text": "Silvia: Pronto, Rocco? Sono Silvia. Com’è andato il laboratorio ieri?\nRocco: Bene, grazie! I cartelloni [[g1]] ho trovati subito sul tavolo.\nSilvia: E la colla? [[g2]] usi anche oggi?\nRocco: No, oggi non serve: dopo la pausa [[g3]] rimetto nell’armadio.\nSilvia: Hai visto Emma?\nRocco: Sì, [[g4]]ho vista alle tre e [[g5]] ho detto dove lavora il suo gruppo.\nSilvia: Perfetto. E le forbici nuove?\nRocco: [[g6]] ho controllate prima della lezione: funzionano tutte.\nSilvia: I libri con le immagini grandi sono piaciuti?\nRocco: Moltissimo. [[g7]] ho portati al gruppo dei più piccoli e adesso [[g8]] leggono ogni giorno.\nSilvia: E la pianta? È ancora vicino alla finestra?\nRocco: Sì, tranquilla, non [[g9]]ho toccata.\nSilvia: Grazie. Domani [[g10]] chiamo prima delle due.\nRocco: Va bene, [[g11]] aspetto in sala.",
+   "gaps": [
     {
-      "kind": "own",
-      "citation": "Eigene Übung (daje).",
-      "rights": "own"
-    }
-  ],
-  "estimatedMinutes": 15,
-  "catalog": {
-    "origin": "own",
-    "cefr": "A2",
-    "foreignLanguageNo": 3,
-    "textbook": {
-      "series": "Corso daje",
-      "volume": "1",
-      "unit": "6 · Vestiti e cibo",
-      "section": "Parte A"
+     "id": "g1",
+     "acceptedAnswers": [
+      "li"
+     ]
     },
-    "grade": 8,
-    "tags": [
-      "grammatik"
-    ],
-    "curriculum": "It8 1.2 Grammatik"
-  },
-  "grammar": {
-    "topic": "ecco1-pronomi-diretti",
-    "topicTitle": "I pronomi diretti (lo, la, li, le …)",
-    "difficulty": "mittel",
-    "origin": "own",
-    "order": 1142
-  },
-  "questions": [
     {
-      "id": "q1",
-      "type": "gap_fill",
-      "prompt": "Il giorno dopo Silvia telefona a Rocco. Completa il dialogo con i pronomi dati. Alcune parole si usano più volte.",
-      "text": "Silvia: Pronto, Rocco? Sono Silvia. Com’è andato il laboratorio ieri?\nRocco: Bene, grazie! I cartelloni [[g1]] ho trovati subito sul tavolo.\nSilvia: E la colla? [[g2]] usi anche oggi?\nRocco: No, oggi non serve: dopo la pausa [[g3]] rimetto nell’armadio.\nSilvia: Hai visto Emma?\nRocco: Sì, [[g4]]ho vista alle tre e [[g5]] ho detto dove lavora il suo gruppo.\nSilvia: Perfetto. E le forbici nuove?\nRocco: [[g6]] ho controllate prima della lezione: funzionano tutte.\nSilvia: I libri con le immagini grandi sono piaciuti?\nRocco: Moltissimo. [[g7]] ho portati al gruppo dei più piccoli e adesso [[g8]] leggono ogni giorno.\nSilvia: E la pianta? È ancora vicino alla finestra?\nRocco: Sì, tranquilla, non [[g9]]ho toccata.\nSilvia: Grazie. Domani [[g10]] chiamo prima delle due.\nRocco: Va bene, [[g11]] aspetto in sala.",
-      "gaps": [
-        {
-          "id": "g1",
-          "acceptedAnswers": [
-            "li"
-          ]
-        },
-        {
-          "id": "g2",
-          "acceptedAnswers": [
-            "La",
-            "L’"
-          ]
-        },
-        {
-          "id": "g3",
-          "acceptedAnswers": [
-            "la"
-          ]
-        },
-        {
-          "id": "g4",
-          "acceptedAnswers": [
-            "l’"
-          ]
-        },
-        {
-          "id": "g5",
-          "acceptedAnswers": [
-            "le"
-          ]
-        },
-        {
-          "id": "g6",
-          "acceptedAnswers": [
-            "Le"
-          ]
-        },
-        {
-          "id": "g7",
-          "acceptedAnswers": [
-            "Li"
-          ]
-        },
-        {
-          "id": "g8",
-          "acceptedAnswers": [
-            "li"
-          ]
-        },
-        {
-          "id": "g9",
-          "acceptedAnswers": [
-            "l’"
-          ]
-        },
-        {
-          "id": "g10",
-          "acceptedAnswers": [
-            "ti"
-          ]
-        },
-        {
-          "id": "g11",
-          "acceptedAnswers": [
-            "ti"
-          ]
-        }
-      ],
-      "wordBank": true,
-      "promptHelp": "Am nächsten Tag ruft Silvia Rocco an. Ergänze den Dialog mit den vorgegebenen Pronomen. Manche Wörter brauchst du mehrmals."
+     "id": "g2",
+     "acceptedAnswers": [
+      "La",
+      "L’"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "la"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "l’"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "le"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "Le"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "Li"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "li"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "l’"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "ti"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "ti"
+     ]
     }
-  ]
+   ],
+   "wordBank": true,
+   "promptHelp": "Am nächsten Tag ruft Silvia Rocco an. Ergänze den Dialog mit den vorgegebenen Pronomen. Manche Wörter brauchst du mehrmals. Zwei Wörter brauchst du nicht.",
+   "extraWords": [
+    "lo",
+    "gli"
+   ]
+  }
+ ]
 }

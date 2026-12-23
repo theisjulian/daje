@@ -46,25 +46,38 @@
   {
    "id": "q1a",
    "type": "gap_fill",
-   "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente). (parte 1/2)",
-   "text": "era → [[g1]]\nEravamo → [[g2]]\nconoscevano → [[g3]]\ncontrollavamo → [[g4]]\nriempivamo → [[g5]]\nleggevamo → [[g6]]\nPartivamo → [[g7]]\nseguivamo → [[g8]]\nera → [[g9]]\nfermavamo → [[g10]]",
+   "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Attenzione: non tutte le forme sono all’imperfetto. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente). (parte 1/2)",
+   "text": "sono tornata → [[g1]]\nho attraversato → [[g2]]\nera → [[g3]]\nprevedeva → [[g4]]\nEravamo → [[g5]]\nconoscevano → [[g6]]\ncontrollavamo → [[g7]]\nriempivamo → [[g8]]\nPartivamo → [[g9]]\nfermavamo → [[g10]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "essere; imperfetto",
-      "essere, imperfetto",
-      "essere imperfetto",
-      "essere - imperfetto",
-      "essere: imperfetto",
-      "essere;imperfetto",
-      "essere,imperfetto",
-      "essere / imperfetto"
+      "tornare; passato prossimo",
+      "tornare, passato prossimo",
+      "tornare passato prossimo",
+      "tornare - passato prossimo",
+      "tornare: passato prossimo",
+      "tornare;passato prossimo",
+      "tornare,passato prossimo",
+      "tornare / passato prossimo"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
+      "attraversare; passato prossimo",
+      "attraversare, passato prossimo",
+      "attraversare passato prossimo",
+      "attraversare - passato prossimo",
+      "attraversare: passato prossimo",
+      "attraversare;passato prossimo",
+      "attraversare,passato prossimo",
+      "attraversare / passato prossimo"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
       "essere; imperfetto",
       "essere, imperfetto",
       "essere imperfetto",
@@ -76,7 +89,33 @@
      ]
     },
     {
-     "id": "g3",
+     "id": "g4",
+     "acceptedAnswers": [
+      "prevedere; imperfetto",
+      "prevedere, imperfetto",
+      "prevedere imperfetto",
+      "prevedere - imperfetto",
+      "prevedere: imperfetto",
+      "prevedere;imperfetto",
+      "prevedere,imperfetto",
+      "prevedere / imperfetto"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "essere; imperfetto",
+      "essere, imperfetto",
+      "essere imperfetto",
+      "essere - imperfetto",
+      "essere: imperfetto",
+      "essere;imperfetto",
+      "essere,imperfetto",
+      "essere / imperfetto"
+     ]
+    },
+    {
+     "id": "g6",
      "acceptedAnswers": [
       "conoscere; imperfetto",
       "conoscere, imperfetto",
@@ -89,7 +128,7 @@
      ]
     },
     {
-     "id": "g4",
+     "id": "g7",
      "acceptedAnswers": [
       "controllare; imperfetto",
       "controllare, imperfetto",
@@ -102,7 +141,7 @@
      ]
     },
     {
-     "id": "g5",
+     "id": "g8",
      "acceptedAnswers": [
       "riempire; imperfetto",
       "riempire, imperfetto",
@@ -115,20 +154,7 @@
      ]
     },
     {
-     "id": "g6",
-     "acceptedAnswers": [
-      "leggere; imperfetto",
-      "leggere, imperfetto",
-      "leggere imperfetto",
-      "leggere - imperfetto",
-      "leggere: imperfetto",
-      "leggere;imperfetto",
-      "leggere,imperfetto",
-      "leggere / imperfetto"
-     ]
-    },
-    {
-     "id": "g7",
+     "id": "g9",
      "acceptedAnswers": [
       "partire; imperfetto",
       "partire, imperfetto",
@@ -138,32 +164,6 @@
       "partire;imperfetto",
       "partire,imperfetto",
       "partire / imperfetto"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "seguire; imperfetto",
-      "seguire, imperfetto",
-      "seguire imperfetto",
-      "seguire - imperfetto",
-      "seguire: imperfetto",
-      "seguire;imperfetto",
-      "seguire,imperfetto",
-      "seguire / imperfetto"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "essere; imperfetto",
-      "essere, imperfetto",
-      "essere imperfetto",
-      "essere - imperfetto",
-      "essere: imperfetto",
-      "essere;imperfetto",
-      "essere,imperfetto",
-      "essere / imperfetto"
      ]
     },
     {
@@ -188,14 +188,16 @@
      ]
     }
    ],
-   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente). (Teil 1/2)"
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achtung: Nicht alle Formen stehen im imperfetto. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente). (Teil 1/2)",
+   "explanation": "Imperfetto per le abitudini e le descrizioni nel passato (ogni mattina, quando qualcuno era stanco …); passato prossimo per i fatti singoli e conclusi (una mattina è arrivata la pioggia, l’ultimo giorno …); presente e futuro per l’oggi e i progetti.",
+   "explanationHelp": "Imperfetto für Gewohnheiten und Beschreibungen in der Vergangenheit (jeden Morgen, wenn jemand müde war …); passato prossimo für einzelne, abgeschlossene Ereignisse (eines Morgens kam der Regen, am letzten Tag …); presente und futuro für heute und für Pläne."
   },
   {
    "id": "q1b",
    "type": "gap_fill",
-   "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente). (parte 2/2)",
-   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente). (Teil 2/2)",
-   "text": "avevo → [[g1]]\naspettavano → [[g2]]\ndavano → [[g3]]\nsentivo → [[g4]]\ncompravamo → [[g5]]\ncercavamo → [[g6]]\nvisitavamo → [[g7]]\nparlavamo → [[g8]]\nlavorava → [[g9]]\nDormivamo → [[g10]]",
+   "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Attenzione: non tutte le forme sono all’imperfetto. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente). (parte 2/2)",
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achtung: Nicht alle Formen stehen im imperfetto. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente). (Teil 2/2)",
+   "text": "avevo → [[g1]]\naspettavano → [[g2]]\nsentivo → [[g3]]\ncompravamo → [[g4]]\nsiamo rimasti → [[g5]]\nè arrivata → [[g6]]\nabbiamo preso → [[g7]]\nabbiamo percorso → [[g8]]\npiace → [[g9]]\nfaremo → [[g10]]",
    "gaps": [
     {
      "id": "g1",
@@ -226,19 +228,6 @@
     {
      "id": "g3",
      "acceptedAnswers": [
-      "dare; imperfetto",
-      "dare, imperfetto",
-      "dare imperfetto",
-      "dare - imperfetto",
-      "dare: imperfetto",
-      "dare;imperfetto",
-      "dare,imperfetto",
-      "dare / imperfetto"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
       "sentire; imperfetto",
       "sentire, imperfetto",
       "sentire imperfetto",
@@ -258,7 +247,7 @@
      ]
     },
     {
-     "id": "g5",
+     "id": "g4",
      "acceptedAnswers": [
       "comprare; imperfetto",
       "comprare, imperfetto",
@@ -271,71 +260,86 @@
      ]
     },
     {
+     "id": "g5",
+     "acceptedAnswers": [
+      "rimanere; passato prossimo",
+      "rimanere, passato prossimo",
+      "rimanere passato prossimo",
+      "rimanere - passato prossimo",
+      "rimanere: passato prossimo",
+      "rimanere;passato prossimo",
+      "rimanere,passato prossimo",
+      "rimanere / passato prossimo"
+     ]
+    },
+    {
      "id": "g6",
      "acceptedAnswers": [
-      "cercare; imperfetto",
-      "cercare, imperfetto",
-      "cercare imperfetto",
-      "cercare - imperfetto",
-      "cercare: imperfetto",
-      "cercare;imperfetto",
-      "cercare,imperfetto",
-      "cercare / imperfetto"
+      "arrivare; passato prossimo",
+      "arrivare, passato prossimo",
+      "arrivare passato prossimo",
+      "arrivare - passato prossimo",
+      "arrivare: passato prossimo",
+      "arrivare;passato prossimo",
+      "arrivare,passato prossimo",
+      "arrivare / passato prossimo"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "visitare; imperfetto",
-      "visitare, imperfetto",
-      "visitare imperfetto",
-      "visitare - imperfetto",
-      "visitare: imperfetto",
-      "visitare;imperfetto",
-      "visitare,imperfetto",
-      "visitare / imperfetto"
+      "prendere; passato prossimo",
+      "prendere, passato prossimo",
+      "prendere passato prossimo",
+      "prendere - passato prossimo",
+      "prendere: passato prossimo",
+      "prendere;passato prossimo",
+      "prendere,passato prossimo",
+      "prendere / passato prossimo"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "parlare; imperfetto",
-      "parlare, imperfetto",
-      "parlare imperfetto",
-      "parlare - imperfetto",
-      "parlare: imperfetto",
-      "parlare;imperfetto",
-      "parlare,imperfetto",
-      "parlare / imperfetto"
+      "percorrere; passato prossimo",
+      "percorrere, passato prossimo",
+      "percorrere passato prossimo",
+      "percorrere - passato prossimo",
+      "percorrere: passato prossimo",
+      "percorrere;passato prossimo",
+      "percorrere,passato prossimo",
+      "percorrere / passato prossimo"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "lavorare; imperfetto",
-      "lavorare, imperfetto",
-      "lavorare imperfetto",
-      "lavorare - imperfetto",
-      "lavorare: imperfetto",
-      "lavorare;imperfetto",
-      "lavorare,imperfetto",
-      "lavorare / imperfetto"
+      "piacere; presente",
+      "piacere, presente",
+      "piacere presente",
+      "piacere - presente",
+      "piacere: presente",
+      "piacere;presente",
+      "piacere,presente",
+      "piacere / presente"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "dormire; imperfetto",
-      "dormire, imperfetto",
-      "dormire imperfetto",
-      "dormire - imperfetto",
-      "dormire: imperfetto",
-      "dormire;imperfetto",
-      "dormire,imperfetto",
-      "dormire / imperfetto"
+      "fare; futuro",
+      "fare, futuro",
+      "fare futuro",
+      "fare - futuro",
+      "fare: futuro",
+      "fare;futuro",
+      "fare,futuro",
+      "fare / futuro"
      ]
     }
-   ]
+   ],
+   "explanation": "Imperfetto per le abitudini e le descrizioni nel passato (ogni mattina, quando qualcuno era stanco …); passato prossimo per i fatti singoli e conclusi (una mattina è arrivata la pioggia, l’ultimo giorno …); presente e futuro per l’oggi e i progetti.",
+   "explanationHelp": "Imperfetto für Gewohnheiten und Beschreibungen in der Vergangenheit (jeden Morgen, wenn jemand müde war …); passato prossimo für einzelne, abgeschlossene Ereignisse (eines Morgens kam der Regen, am letzten Tag …); presente und futuro für heute und für Pläne."
   }
  ],
  "reading": {

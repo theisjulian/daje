@@ -1,111 +1,115 @@
 {
-  "format": "theis-learning-package",
-  "schemaVersion": "1.2",
-  "kind": "grammar",
-  "id": "g-daje-202-111",
-  "title": "Il messaggio della responsabile (2)",
-  "language": "it",
-  "level": "A2",
-  "description": "I pronomi diretti (lo, la, li, le …) · Il messaggio della responsabile (2) · livello medio.",
-  "topics": [
-    "I pronomi diretti (lo, la, li, le …)",
-    "Grammatik"
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-202-111",
+ "title": "Il messaggio della responsabile (2)",
+ "language": "it",
+ "level": "A2",
+ "description": "I pronomi diretti (lo, la, li, le …) · Il messaggio della responsabile (2) · livello medio.",
+ "topics": [
+  "I pronomi diretti (lo, la, li, le …)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 15,
+ "catalog": {
+  "origin": "own",
+  "cefr": "A2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "6 · Vestiti e cibo",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "tags": [
+   "grammatik"
   ],
-  "sources": [
+  "curriculum": "It8 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco1-pronomi-diretti",
+  "topicTitle": "I pronomi diretti (lo, la, li, le …)",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 1111
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_fill",
+   "prompt": "Completa il testo con i pronomi dati. Alcune parole si usano più volte. Due parole non servono.",
+   "text": "Ciao Rocco, sono uscita prima del previsto perché [[g1]] hanno chiamata dalla scuola. [[g2]] lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: prendili e mettili vicino alla parete, ma non appenderli ancora. La colla è nell’armadio; usala soltanto sui fogli di prova. Ho comprato nuove forbici: [[g3]] trovi nella scatola blu. Controllale prima di distribuirle. Se arriva Emma, dille che il suo gruppo lavorerà vicino alla finestra. Ho già telefonato a suo padre e [[g4]] ho spiegato l’orario.\nPer favore, prepara i tavoli e lascia libero il passaggio. Non spostare la pianta: ieri [[g5]]ho sistemata lì perché riceve più luce. I libri [[g6]] ho messi sullo scaffale; scegli quelli con le immagini grandi e portali al gruppo. Se qualcuno [[g7]] chiede un foglio, dagli quelli nel primo cassetto. Ricordati di fare una pausa e non preoccuparti se non finite tutto. [[g8]] interessa che tutti partecipino. Scrivimi soltanto se c’è un problema urgente; altrimenti [[g9]] sentiamo quando torno. Alla fine raccogli gli strumenti, contali e riponili nella scatola. Chiudi le finestre, spegni le luci e lascia la chiave alla reception. Grazie per il tuo aiuto, Silvia.",
+   "gaps": [
     {
-      "kind": "own",
-      "citation": "Eigene Übung (daje).",
-      "rights": "own"
-    }
-  ],
-  "estimatedMinutes": 15,
-  "catalog": {
-    "origin": "own",
-    "cefr": "A2",
-    "foreignLanguageNo": 3,
-    "textbook": {
-      "series": "Corso daje",
-      "volume": "1",
-      "unit": "6 · Vestiti e cibo",
-      "section": "Parte A"
+     "id": "g1",
+     "acceptedAnswers": [
+      "mi"
+     ]
     },
-    "grade": 8,
-    "tags": [
-      "grammatik"
-    ],
-    "curriculum": "It8 1.2 Grammatik"
-  },
-  "grammar": {
-    "topic": "ecco1-pronomi-diretti",
-    "topicTitle": "I pronomi diretti (lo, la, li, le …)",
-    "difficulty": "mittel",
-    "origin": "own",
-    "order": 1111
-  },
-  "questions": [
     {
-      "id": "q1",
-      "type": "gap_fill",
-      "prompt": "Completa il testo con i pronomi dati. Alcune parole si usano più volte.",
-      "text": "Ciao Rocco, sono uscita prima del previsto perché [[g1]] hanno chiamata dalla scuola. [[g2]] lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: prendili e mettili vicino alla parete, ma non appenderli ancora. La colla è nell’armadio; usala soltanto sui fogli di prova. Ho comprato nuove forbici: [[g3]] trovi nella scatola blu. Controllale prima di distribuirle. Se arriva Emma, dille che il suo gruppo lavorerà vicino alla finestra. Ho già telefonato a suo padre e [[g4]] ho spiegato l’orario.\nPer favore, prepara i tavoli e lascia libero il passaggio. Non spostare la pianta: ieri [[g5]]ho sistemata lì perché riceve più luce. I libri [[g6]] ho messi sullo scaffale; scegli quelli con le immagini grandi e portali al gruppo. Se qualcuno [[g7]] chiede un foglio, dagli quelli nel primo cassetto. Ricordati di fare una pausa e non preoccuparti se non finite tutto. [[g8]] interessa che tutti partecipino. Scrivimi soltanto se c’è un problema urgente; altrimenti [[g9]] sentiamo quando torno. Alla fine raccogli gli strumenti, contali e riponili nella scatola. Chiudi le finestre, spegni le luci e lascia la chiave alla reception. Grazie per il tuo aiuto, Silvia.",
-      "gaps": [
-        {
-          "id": "g1",
-          "acceptedAnswers": [
-            "mi"
-          ]
-        },
-        {
-          "id": "g2",
-          "acceptedAnswers": [
-            "Ti"
-          ]
-        },
-        {
-          "id": "g3",
-          "acceptedAnswers": [
-            "le"
-          ]
-        },
-        {
-          "id": "g4",
-          "acceptedAnswers": [
-            "gli"
-          ]
-        },
-        {
-          "id": "g5",
-          "acceptedAnswers": [
-            "l’"
-          ]
-        },
-        {
-          "id": "g6",
-          "acceptedAnswers": [
-            "li"
-          ]
-        },
-        {
-          "id": "g7",
-          "acceptedAnswers": [
-            "ti"
-          ]
-        },
-        {
-          "id": "g8",
-          "acceptedAnswers": [
-            "Mi"
-          ]
-        },
-        {
-          "id": "g9",
-          "acceptedAnswers": [
-            "ci"
-          ]
-        }
-      ],
-      "wordBank": true,
-      "promptHelp": "Ergänze den Text mit den vorgegebenen Pronomen. Manche Wörter brauchst du mehrmals."
+     "id": "g2",
+     "acceptedAnswers": [
+      "Ti"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "le"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "gli"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "l’"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "li"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "ti"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "Mi"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "ci"
+     ]
     }
-  ]
+   ],
+   "wordBank": true,
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Pronomen. Manche Wörter brauchst du mehrmals. Zwei Wörter brauchst du nicht.",
+   "extraWords": [
+    "lo",
+    "la"
+   ]
+  }
+ ]
 }

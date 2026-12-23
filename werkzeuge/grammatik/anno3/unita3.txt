@@ -546,7 +546,7 @@ Sei mai stato a Palermo? – No, non {ci*|ne|lo} sono mai stato.
 – Le torte, chi [le] porta? – Mia nonna: [ne] ha fatte quattro!
 – Andiamo al mercato insieme? – Sì, [ci] andiamo in bici.
 – E il tavolo? – Non preoccuparti, [lo] chiede Luca al bidello.
-+ si
++ si, lui
 ! Diretto: lo, la, li, le. Indiretto: gli (a lui), le (a lei). Quantità: ne. Luogo: ci. || Direkt: lo, la, li, le. Indirekt: gli (ihm), le (ihr). Menge: ne. Ort: ci.
 
 %übung schwer | Trova gli errori

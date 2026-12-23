@@ -1,0 +1,37 @@
+#!buch series=Corso_daje volume=6 grade=13 cefr=B2 prefix=it13
+## Build 12 · Sprachmittlung mit echten Texten (cultura.gov.it, CC BY 3.0). Nur wörtliche Auszüge, Kürzungen mit […] markiert.
+@thema sprachmittlung | Lehrplan · Sprachmittlung |  | Sprachmittlung | 6
+#lehrplan Jgst. 13 · Sprachmittlung (Abiturvorbereitung): Kernaussagen eines Sachtextes adressaten- und zweckgerecht auf Deutsch wiedergeben
+#regel
+**Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.
+- Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?
+- Nel testo cerca solo le informazioni utili per il destinatario. Il resto lo lasci fuori.
+- Spiega le parole difficili, i nomi e le date che il destinatario non conosce.
+- Scrivi in breve: di solito il tuo testo è molto più corto dell’originale (circa un terzo).
+#regel-de
+**Sprachmittlung:** Gib die Inhalte **sinngemäß in eigenen Worten** weiter, nicht Wort für Wort übersetzen.
+- Lies zuerst die Aufgabe: Wer liest deinen Text? Was will die Person wissen? Welche Textsorte schreibst du (Nachricht, E-Mail, Blogbeitrag, Infotext)?
+- Such im Text nur, was für diese Person wichtig ist. Alles andere lässt du weg.
+- Erkläre Begriffe, Namen und Zeitangaben, die die Person nicht kennt, statt sie nur zu übersetzen.
+- Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel).
+
+%übung schwer | Patrimonio mondiale e patrimonio immateriale
+#text Siti italiani del Patrimonio Mondiale UNESCO (gekürzt)
+L’Italia è lo Stato che detiene il maggior numero di siti iscritti nella Lista del patrimonio mondiale UNESCO. Sono 62 quelli riconosciuti “patrimonio dell’umanità”.
+
+La definizione di "patrimonio mondiale" nasce nel 1972, quando l’Organizzazione delle Nazioni Unite per l’Educazione, la Scienza e la Cultura adotta la Convenzione per la protezione del patrimonio culturale e naturale per salvaguardare i siti di "eccezionale valore universale.” La famosa lista, strumento principe della convenzione comprende siti culturali e naturali, tra i quali si annoverano beni archeologici riferibili a diverse civiltà, complessi monumentali, ville e dimore storiche, centri storici grandi e piccoli, paesaggi culturali, oltre a vulcani, sistemi montuosi e antiche foreste.
+
+Il patrimonio culturale di una nazione comprende però anche le tradizioni orali, il linguaggio, le arti dello spettacolo, le pratiche religiose, i riti e feste trasmesse da una generazione all’altra; per salvaguardare questo patrimonio “intangibile” l’Unesco ha adottato nel 2003 la Convenzione per la Salvaguardia del patrimonio culturale immateriale, ratificata dall’Italia nel 2007. Nella lista rappresentativa del patrimonio culturale immateriale sono già presenti 21 elementi italiani.
+
+[…] [Estratto dagli elenchi]
+5. 1987 Venezia e la sua Laguna · 14. 1996 Castel del Monte · 25. 1997 Area Archeologica di Agrigento · 49. 2013 Monte Etna
+1. 2008 Il teatro delle marionette siciliane e dell’Opera dei Pupi · 8. 2017 L’arte tradizionale dei pizzaiuoli napoletani · 16. 2023 L’arte del canto lirico italiano · 21. 2025 La cucina italiana, tra sostenibilità e diversità bioculturale
+#quelle https://cultura.gov.it/sitiunesco | Ministero della Cultura | Siti italiani del Patrimonio Mondiale UNESCO | cultura.gov.it | 2023-01-04 | Text: Ministero della Cultura, „Siti italiani del Patrimonio Mondiale UNESCO“, cultura.gov.it (Seite zuletzt aktualisiert 04.01.2023, Listen mit Einträgen bis 2026), abgerufen am 23.12.2026. Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht; aus den beiden Listen nur einzelne Einträge. Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/deed.it), laut Note legali von cultura.gov.it.
+#pruefstand unchecked
+?frei | Für ein deutsch-italienisches Schulprojekt „Kulturerbe teilen“ schreibst du einen Beitrag für die deutsche Projektseite (etwa 120–150 Wörter). Die deutschen Teilnehmenden sollen verstehen: Was ist der Unterschied zwischen dem UNESCO-Welterbe und dem immateriellen Kulturerbe? Welche Rolle spielt Italien dabei? Nenne je zwei Beispiele und gib bei Zahlen an, dass sie dem Stand der Quelle entsprechen. **Sprachmittlung:** Gib die Inhalte sinngemäß in eigenen Worten weiter, nicht Wort für Wort übersetzen.
+Kulturerbe – mehr als Bauwerke
+Die UNESCO führt zwei verschiedene Listen. Das Welterbe geht auf ein Übereinkommen von 1972 zurück. Es schützt Kultur- und Naturstätten von „außergewöhnlichem universellem Wert“: archäologische Stätten, Bauwerke, Altstädte und Kulturlandschaften, aber auch Vulkane, Gebirge und alte Wälder. Kein Land hat so viele Welterbestätten wie Italien, nämlich 62, zum Beispiel Venedig mit seiner Lagune oder den Ätna.
+Zum Kulturerbe gehören aber auch lebendige Traditionen, die von Generation zu Generation weitergegeben werden: mündliche Überlieferungen, Sprache, darstellende Künste, Rituale und Feste. Für dieses „immaterielle“ Erbe gibt es seit 2003 ein eigenes Übereinkommen, das Italien 2007 ratifiziert hat. Auf dieser Liste stehen 21 italienische Einträge, etwa die Kunst der neapolitanischen Pizzabäcker und seit 2025 die italienische Küche.
+(Zahlen nach dem Kulturministerium, Stand Dezember 2026)
+Zeilen: 14
+! Prüfe selbst: (1) **Inhalt:** beide Listen mit Jahr und Inhalt erklärt, der Unterschied klar (Orte und Landschaften gegenüber lebendigen Traditionen), Italiens Rolle (die meisten Welterbestätten, 21 immaterielle Einträge), je zwei Beispiele, Zahlen mit Stand. Die lange Aufzählung aller Einträge gehört nicht hinein. (2) **Zweck und Textsorte:** informierender Beitrag für Gleichaltrige mit Überschrift, gegliedert nach den beiden Listen. (3) **Eigene Worte:** Begriffe erklärt statt übersetzt (z. B. „patrimonio immateriale“: Traditionen, die man nicht anfassen kann), Namen deutsch (Ätna, Venedig). (4) **Sprache:** korrektes, flüssiges Deutsch. In der Abiturprüfung zählt bei der Sprachmittlung der Inhalt 40 % und die sprachliche Leistung 60 % (dort aus dem Deutschen ins Italienische).

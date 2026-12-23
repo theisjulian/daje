@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
+   "prompt": "Ricostruisci il testo: metti ogni blocco (A–G) al suo posto. Pronomi, connettivi e tempi verbali ti aiutano. Ogni blocco ha un solo posto.",
    "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]]",
    "gaps": [
     {
@@ -92,7 +92,10 @@
      ]
     }
    ],
-   "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle."
+   "promptHelp": "Bringe den Text in die richtige Reihenfolge: Setze jeden Abschnitt (A–G) an seinen Platz. Pronomen, Verbindungswörter und Zeitformen helfen dir. Jeder Abschnitt hat genau einen Platz.",
+   "wordBank": true,
+   "explanation": "Ordine: E – G – D – A – F – C – B. Controlla i collegamenti tra la fine di un blocco e l’inizio del successivo.",
+   "explanationHelp": "Reihenfolge: E – G – D – A – F – C – B. Prüfe die Übergänge zwischen dem Ende eines Abschnitts und dem Anfang des nächsten."
   }
  ],
  "reading": {

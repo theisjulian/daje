@@ -58,7 +58,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
    "text": "Quando arriviamo in una città nuova, spesso cerchiamo subito i [[g1]] più famosi. Una [[g2]] o un [[g3]] possono però aiutarci a capire anche come una città conserva e racconta la propria [[g4]]. A Bologna, la Biblioteca Salaborsa si trova dentro Palazzo d’Accursio. La sua Piazza Coperta permette di osservare, attraverso il [[g5]] di vetro, [[g6]] del passato. La biblioteca raccoglie libri, giornali, riviste e altri [[g7]] della cultura contemporanea. Le [[g8]] su luogo e funzione provengono dalla pagina ufficiale della biblioteca.\nA Firenze, il Museo Galileo conserva [[g9]] legati alla storia della [[g10]]. Tra questi ci sono due [[g11]] costruiti da Galileo e arrivati fino a noi. Il museo presenta anche strumenti di calcolo e modelli che aiutano a comprendere le [[g12]] dello scienziato. Non è necessario capire ogni dettaglio tecnico per cominciare una visita: possiamo osservare un [[g13]], leggere la [[g14]] e formulare una [[g15]]. Le informazioni sugli strumenti sono ricavate dal sito ufficiale del museo.\nPer il nostro [[g16]] didattico immaginiamo di preparare una piccola guida. Ogni gruppo sceglie uno spazio culturale e controlla le informazioni sul sito dell’istituzione. Poi distingue i [[g17]] dalle proprie [[g18]]. Una frase come «Il museo conserva due cannocchiali» comunica un dato; «Questo oggetto mi sorprende» esprime una reazione personale. Entrambe possono essere utili, ma hanno funzioni diverse. Nel testo finale indichiamo le fonti, usiamo parole nostre e non copiamo fotografie senza verificare se possiamo pubblicarle. Infine leggiamo la guida a un compagno che non conosce il luogo. Le sue domande ci mostrano quali informazioni mancano e quali parole dobbiamo spiegare meglio.",
    "gaps": [
     {
@@ -171,7 +171,11 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal."
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "extraWords": [
+    "biblioteche",
+    "scienze"
+   ]
   }
  ]
 }

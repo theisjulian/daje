@@ -454,7 +454,7 @@ function validateLegacyProgressBackup(data) {
       !r ||
       !Number.isInteger(r.step) ||
       r.step < 0 ||
-      r.step > 4 ||
+      r.step > 7 || // Build 12 (FD-02): Stufen 0–7
       typeof r.difficult !== 'boolean' ||
       !dateOk(r.due) ||
       !dateOk(r.lastDay) ||

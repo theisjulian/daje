@@ -49,6 +49,8 @@
    "id": "q1",
    "prompt": "Metti le parole in ordine: „Ich habe die Hausaufgaben für morgen noch nicht gemacht.“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "ordering",
    "items": [
     {
@@ -81,6 +83,8 @@
    "id": "q2",
    "prompt": "Metti le parole in ordine: „Wir haben den Film schon gesehen.“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "ordering",
    "items": [
     {
@@ -105,6 +109,8 @@
    "id": "q3",
    "prompt": "Metti le parole in ordine: „Ist Giulia schon angekommen?“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "ordering",
    "items": [
     {

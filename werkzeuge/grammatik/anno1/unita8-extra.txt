@@ -157,34 +157,42 @@ Non gioco {più*|mai|nessuno} a tennis, ora faccio nuoto.
 * Non vedo niente.
 - Vedo niente.
 - Niente non vedo.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Non c’è nessuno.
 - C’è nessuno.
 - Nessuno non c’è.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Non vado mai al mare.
 - Vado mai al mare.
 - Mai non vado al mare.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Nessuno parla.
 - Nessuno non parla.
 - Non nessuno parla.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Non abito più a Roma.
 - Abito più a Roma.
 - Non più abito a Roma.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Niente è facile.
 - Niente non è facile.
 - Non niente è facile.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Non mangio mai la carne.
 - Mangio mai la carne.
 - Non mai mangio la carne.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?mc | «Non ho visto nessuno in cortile.» Che cosa vuol dire? || Was bedeutet der Satz?
 * In cortile non ho visto neanche una persona.
 - Ho visto una persona in cortile.
 - Ho visto tutti in cortile.
+! non … nessuno = niemand: In cortile non c’era neanche una persona. || non … nessuno = niemand: Im Hof war keine einzige Person.
 
 %übung mittel | Rispondi di no
 ?ergaenzen | Rispondi con la doppia negazione. || Antworte mit doppelter Verneinung.
@@ -292,27 +300,35 @@ Mamma, {potresti*|potrebbe|potrei} darmi due euro?
 ?mc | Qual è la frase più gentile? || Welcher Satz ist höflicher?
 * Vorrei un panino, per favore.
 - Voglio un panino.
+! Il condizionale (vorrei, potresti, potrebbe) e per favore rendono la richiesta più gentile dell’imperativo o di voglio. || Konditional (vorrei, potresti, potrebbe) und per favore machen eine Bitte höflicher als Imperativ oder voglio.
 ?mc | Qual è la frase più gentile? || Welcher Satz ist höflicher?
 * Potrebbe ripetere, per favore?
 - Ripeta!
+! Il condizionale (vorrei, potresti, potrebbe) e per favore rendono la richiesta più gentile dell’imperativo o di voglio. || Konditional (vorrei, potresti, potrebbe) und per favore machen eine Bitte höflicher als Imperativ oder voglio.
 ?mc | Qual è la frase più gentile? || Welcher Satz ist höflicher?
 * Potresti aprire la finestra?
 - Apri la finestra!
+! Il condizionale (vorrei, potresti, potrebbe) e per favore rendono la richiesta più gentile dell’imperativo o di voglio. || Konditional (vorrei, potresti, potrebbe) und per favore machen eine Bitte höflicher als Imperativ oder voglio.
 ?mc | Qual è la frase più gentile? || Welcher Satz ist höflicher?
 * Vorremmo prenotare un tavolo.
 - Vogliamo un tavolo.
+! Il condizionale (vorrei, potresti, potrebbe) e per favore rendono la richiesta più gentile dell’imperativo o di voglio. || Konditional (vorrei, potresti, potrebbe) und per favore machen eine Bitte höflicher als Imperativ oder voglio.
 ?mc | Qual è la frase più gentile? || Welcher Satz ist höflicher?
 * Scusi, potrebbe dirmi dov’è la stazione?
 - Dov’è la stazione?
+! Il condizionale (vorrei, potresti, potrebbe) e per favore rendono la richiesta più gentile dell’imperativo o di voglio. || Konditional (vorrei, potresti, potrebbe) und per favore machen eine Bitte höflicher als Imperativ oder voglio.
 ?mc | Qual è la frase più gentile? || Welcher Satz ist höflicher?
 * Potreste fare silenzio, per favore?
 - Silenzio!
+! Il condizionale (vorrei, potresti, potrebbe) e per favore rendono la richiesta più gentile dell’imperativo o di voglio. || Konditional (vorrei, potresti, potrebbe) und per favore machen eine Bitte höflicher als Imperativ oder voglio.
 ?mc | Qual è la frase più gentile? || Welcher Satz ist höflicher?
 * Vorrei provare questa maglietta.
 - Voglio provare questa maglietta.
+! Il condizionale (vorrei, potresti, potrebbe) e per favore rendono la richiesta più gentile dell’imperativo o di voglio. || Konditional (vorrei, potresti, potrebbe) und per favore machen eine Bitte höflicher als Imperativ oder voglio.
 ?mc | Qual è la frase più gentile? || Welcher Satz ist höflicher?
 * Mi potresti prestare la penna?
 - Dammi la penna!
+! Il condizionale (vorrei, potresti, potrebbe) e per favore rendono la richiesta più gentile dell’imperativo o di voglio. || Konditional (vorrei, potresti, potrebbe) und per favore machen eine Bitte höflicher als Imperativ oder voglio.
 
 %übung mittel | In gelateria
 ?luecke | Completa con il condizionale (volere / potere). || Ergänze das Konditional von volere / potere.
@@ -954,23 +970,27 @@ Porto qualcosa {da*|di} bere.
 Non
 vedo
 niente.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?ordnen | Metti le parole in ordine: „Heute ist niemand im Park.“ || Bringe die Wörter in die richtige Reihenfolge.
 Oggi
 non
 c’è
 nessuno
 al parco.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?ordnen | Metti le parole in ordine: „Marco trinkt nie Kaffee.“ || Bringe die Wörter in die richtige Reihenfolge.
 Marco
 non
 beve
 mai
 il caffè.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 ?ordnen | Metti le parole in ordine: „Wir wohnen nicht mehr in Mailand.“ || Bringe die Wörter in die richtige Reihenfolge.
 Non
 abitiamo
 più
 a Milano.
+! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
 
 @mehr imperativo-pronomi
 %übung mittel | Fallo!
@@ -978,20 +998,24 @@ a Milano.
 La pizza?
 Mangiala
 subito!
+! All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo. || Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.
 ?ordnen | Metti le parole in ordine: „Den Film? Schau ihn dir nicht an!“ || Bringe die Wörter in die richtige Reihenfolge.
 Il film?
 Non
 guardarlo!
+! All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo. || Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.
 ?ordnen | Metti le parole in ordine: „Bitte sag mir die Wahrheit!“ || Bringe die Wörter in die richtige Reihenfolge.
 Per favore,
 dimmi
 la
 verità!
+! All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo. || Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.
 ?ordnen | Metti le parole in ordine: „Die Fotos? Schickt sie heute Abend an Sara!“ || Bringe die Wörter in die richtige Reihenfolge.
 Le foto?
 Mandatele
 stasera
 a Sara!
+! All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo. || Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.
 
 @mehr domande
 %übung mittel | Fai la domanda
@@ -999,16 +1023,20 @@ a Sara!
 A che ora
 comincia
 il film?
+! La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film? || Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?
 ?ordnen | Metti le parole in ordine: „Woher kommt dein Freund?“ || Bringe die Wörter in die richtige Reihenfolge.
 Di dove
 è
 il tuo amico?
+! La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film? || Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?
 ?ordnen | Metti le parole in ordine: „Warum lernst du Italienisch?“ || Bringe die Wörter in die richtige Reihenfolge.
 Perché
 studi
 l’italiano?
+! La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film? || Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?
 ?ordnen | Metti le parole in ordine: „Wie viele Geschwister hat Anna?“ || Bringe die Wörter in die richtige Reihenfolge.
 Quanti
 fratelli
 ha
 Anna?
+! La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film? || Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?

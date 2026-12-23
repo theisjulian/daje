@@ -45,108 +45,13 @@
  "questions": [
   {
    "id": "q1",
-   "type": "gap_fill",
-   "prompt": "Ricostruisci il testo dai blocchi. Il modello propone un ordine; eventuali alternative coerenti vanno discusse con l’insegnante. Scrivi la lettera di ogni blocco nella posizione giusta.",
-   "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]] · 11. [[g11]] · 12. [[g12]] · 13. [[g13]] · 14. [[g14]] · 15. [[g15]] · 16. [[g16]]",
-   "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "I"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "D"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "E"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "K"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "M"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "F"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "L"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "O"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "B"
-     ]
-    },
-    {
-     "id": "g10",
-     "acceptedAnswers": [
-      "G"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "A"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "P"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "C"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "J"
-     ]
-    },
-    {
-     "id": "g15",
-     "acceptedAnswers": [
-      "N"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "H"
-     ]
-    }
-   ],
-   "promptHelp": "Setze den Text aus den Blöcken zusammen. Die Lösung schlägt eine Reihenfolge vor; andere sinnvolle Möglichkeiten besprichst du mit deiner Lehrkraft. Schreibe den Buchstaben jedes Blocks an die richtige Stelle."
+   "type": "open_answer",
+   "prompt": "Ricostruisci la mail di Pietro dai blocchi A–P: scrivi l’ordine delle lettere, per esempio «I – D – …». Alcune indicazioni possono stare anche in un altro punto: confronta poi con la proposta e controlla i collegamenti.",
+   "promptHelp": "Bringe Pietros Mail aus den Abschnitten A–P in eine Reihenfolge: Schreibe die Buchstaben der Reihe nach auf, z. B. „I – D – …“. Manche Hinweise passen auch an eine andere Stelle: Vergleiche danach mit dem Vorschlag und prüfe die Übergänge.",
+   "modelAnswer": "Proposta: I – D – E – K – M – F – L – O – B – G – A – P – C – J – N – H",
+   "explanation": "Fissi sono l’inizio (I, D) e la fine (N, H). M → F: «Chiedigli» si riferisce ai partecipanti. L → O: «I loro genitori … prenderle» si riferisce alle due ragazze nuove. P → C: «a tutte» sono le domande nella busta. Altre posizioni (per es. K, A, G) possono variare, se il testo resta logico.",
+   "explanationHelp": "Fest stehen der Anfang (I, D) und der Schluss (N, H). M → F: „Chiedigli“ meint die Teilnehmenden. L → O: „I loro genitori … prenderle“ meint die zwei neuen Mädchen. P → C: „a tutte“ sind die Fragen im Umschlag. Andere Stellen (z. B. K, A, G) können wechseln, wenn der Text logisch bleibt.",
+   "lines": 3
   }
  ],
  "reading": {

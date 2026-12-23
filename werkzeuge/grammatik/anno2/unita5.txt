@@ -60,7 +60,7 @@ La persona [a cui] il nonno scriveva molte lettere era la nonna.
 Ecco il tavolo [su cui] la nonna preparava la pasta.
 Non c’era Internet: ecco il motivo [per cui] i ragazzi stavano sempre fuori.
 Mi piacciono molto le storie [che] racconta il nonno.
-+ chi
++ chi, quale
 ! nascere **in**, giocare **con**, orgoglioso **di**, venire **da**, scrivere **a**, preparare **su**, il motivo **per** cui. || Die Präposition hängt vom Verb oder Ausdruck ab: nascere in, giocare con, orgoglioso di, venire da, scrivere a …
 
 %übung mittel | Amici e tecnologia
