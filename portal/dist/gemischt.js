@@ -2,13 +2,15 @@
 /* Gemischte Wortschatz-Runde (Übungsart „Gemischt“, mode 'mix', Abschnitt 7k-gemischt in UEBERGABE-OPUS.md).
  *
  * Jedes Wort bekommt beim Start eine Übungsart, abgestuft nach dem Lernstand (records, Lernprofil):
- *   neu oder als schwierig markiert → erkennen: Zuordnen (Block aus 4–5 Paaren, je 8 solcher Wörter ein Block, höchstens 2)
- *                                    und Auswählen / Karten im Wechsel
+ *   ohne Lernstand (nie gesehen)   → „Neues Wort“: ansehen, raten, umdrehen (Build 10, R10-10: kein Raten beim Zuordnen)
+ *   zuletzt falsch („schwierig“)    → erkennen: Zuordnen (Block aus 4–5 Paaren, ab 8 solcher Wörter) oder Auswählen
  *   einmal geübt, Stufe 0          → erinnern: Karten
  *   ab Stufe 1                     → selbst schreiben: Schreiben
- * Reihenfolge: erst erkennen, dann erinnern, dann schreiben. Über jeder Karte steht die Übungsart.
+ * Reihenfolge: erst erkennen und neue Wörter, dann erinnern, dann schreiben. Über jeder Karte steht die Übungsart.
  * Bewertung: Karten und Schreiben wie in den einzelnen Übungsarten. Erkennen (Auswählen, Zuordnen) zählt fürs Tagesziel;
- * die Wiederholungsstufe steigt dabei nicht (wie bei Antworten mit Hilfestellung), falsch Ausgewähltes gilt als nicht gewusst.
+ * die Wiederholungsstufe steigt dabei nicht, falsch Ausgewähltes gilt als nicht gewusst. Richtiges Erkennen an einem
+ * späteren Tag nimmt „schwierig“ weg (Build 10, R10-01): am nächsten Tag kommt die Karte, danach Schreiben.
+ * „Ganze Lektion abfragen“ (Build 10, R10-04): jedes Wort wird geschrieben; neue Wörter vorher einmal als „Neues Wort“.
  * Laufende Runden übersteht Neuladen (app.js saveRound/restoreRound mit mixSaveFields/mixRestore).
  */
 const MIX_INFO = {
@@ -21,10 +23,11 @@ const MIX_INFO = {
   match: ['Zuordnen', 'Verbinde jedes Wort mit seiner Bedeutung']
 };
 const mixNorm = t => normalize(String(t || ''));
-/* 0 = neu oder schwierig, 1 = einmal geübt (Stufe 0), 2 = ab Stufe 1 */
+/* 0 = schwierig (zuletzt falsch), 1 = einmal geübt (Stufe 0), 2 = ab Stufe 1, 3 = ohne Lernstand (neu) */
 function mixLevel(w) {
   const r = records[w.id];
-  if (!r || r.difficult) return 0;
+  if (!r) return 3;
+  if (r.difficult) return 0;
   return r.step >= 1 ? 2 : 1;
 }
 /* Grobe Form eines Eintrags: Satz/Ausruf, Nomen mit Artikel, Verb im Infinitiv, sonst ein Wort. */
@@ -59,18 +62,24 @@ function mixDistractors(w, pool, n = 3) {
   }
   return out;
 }
-/* Reihenfolge und Übungsart je Wort. sel: Wörter der Runde, pool: ganze Auswahl (für falsche Bedeutungen). */
-function mixPlan(sel, pool) {
+/* Reihenfolge und Übungsart je Wort. sel: Wörter der Runde, pool: ganze Auswahl (für falsche Bedeutungen).
+   opts.ganz („Ganze Lektion abfragen“): alle Wörter schreiben, neue vorher einmal als „Neues Wort“ (zählt nicht als Abfrage). */
+function mixPlan(sel, pool, opts = {}) {
   const n = sel.length,
-    L = [[], [], []];
+    L = [[], [], [], []];
   sel.forEach(w => L[mixLevel(w)].push(w));
   const items = [];
-  const push = (w, k, b = -1) => items.push({ w, k, b });
+  const push = (w, k, b = -1, r = 0) => items.push({ w, k, b, r });
+  if (opts.ganz) {
+    L[3].forEach(w => push(w, 'kennen', -1, 2)); // Vorschau: wie eine Wiederholung in der Runde (keine Wertung)
+    [...L[0], ...L[1], ...L[2], ...L[3]].forEach(w => push(w, 'write'));
+    return { words: items.map(x => x.w), kinds: items.map(x => x.k), blk: items.map(x => x.b), rep: items.map(x => x.r), choice: null, match: null };
+  }
   const canChoose = w => mixDistractors(w, pool, 3).length === 3;
-  // Erkennen: Zuordnen-Blöcke (ab 8 Wörtern; Wörter und Bedeutungen im Block eindeutig), dazwischen Auswählen und Karten im Wechsel
+  // Erkennen (zuletzt falsch): Zuordnen-Blöcke (ab 8 Wörtern; Wörter und Bedeutungen im Block eindeutig), sonst Auswählen
   const blocks = [];
   let rest = L[0];
-  // je Block mindestens 8 neue Wörter in der Runde, damit daneben noch Auswählen und Karten vorkommen
+  // je Block mindestens 8 solche Wörter in der Runde, damit daneben noch Auswählen vorkommt
   const nBlocks = Math.min(n >= 16 ? 2 : 1, Math.floor(rest.length / 8)),
     size = rest.length >= 10 ? 5 : 4;
   for (let i = 0; i < nBlocks; i++) {
@@ -79,13 +88,18 @@ function mixPlan(sel, pool) {
     blocks.push(blk);
     rest = rest.filter(w => !blk.includes(w));
   }
-  let alt = 0;
-  const recog = w => push(w, alt++ % 2 === 0 && canChoose(w) ? 'choice' : 'kennen');
-  const half = Math.ceil(rest.length / 2);
+  // Auswählen für Schwieriges und „Neues Wort“ für Neues im Wechsel (R10-11: „Neues Wort“ nur ohne Lernstand)
+  const recog = [],
+    fresh = L[3];
+  for (let i = 0; i < Math.max(rest.length, fresh.length); i++) {
+    if (fresh[i]) recog.push([fresh[i], 'kennen']);
+    if (rest[i]) recog.push([rest[i], canChoose(rest[i]) ? 'choice' : 'cards']);
+  }
+  const half = Math.ceil(recog.length / 2);
   blocks[0]?.forEach(w => push(w, 'match', 0));
-  rest.slice(0, half).forEach(recog);
+  recog.slice(0, half).forEach(([w, k]) => push(w, k));
   blocks[1]?.forEach(w => push(w, 'match', 1));
-  rest.slice(half).forEach(recog);
+  recog.slice(half).forEach(([w, k]) => push(w, k));
   // Erinnern, dann Schreiben
   L[1].forEach(w => push(w, 'cards'));
   L[2].forEach(w => push(w, 'write'));
@@ -106,7 +120,7 @@ function mixPlan(sel, pool) {
       });
     }
   }
-  return { words: items.map(x => x.w), kinds: items.map(x => x.k), blk: items.map(x => x.b), choice: null, match: null };
+  return { words: items.map(x => x.w), kinds: items.map(x => x.k), blk: items.map(x => x.b), rep: items.map(x => x.r), choice: null, match: null };
 }
 /* Kleines Etikett über der Karte: welche Übungsart gerade dran ist. */
 function mixKindHTML(s, kind) {
@@ -139,11 +153,18 @@ function mixChoiceHTML(s, w) {
     actions: s.checked ? '<button class="button primary large" data-action="next">Weiter</button>' : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>'
   };
 }
-/* Erkannt (Auswählen oder Zuordnen beim ersten Versuch): zählt fürs Tagesziel, Stufe bleibt. */
+/* Erkannt (Auswählen oder Zuordnen beim ersten Versuch): zählt fürs Tagesziel, Stufe bleibt.
+   Build 10 (R10-01): Richtig erkannt an einem späteren Tag als der Fehler → nicht mehr „schwierig“ (Stufe 0):
+   am nächsten Tag kommt das Wort als Karte (erinnern), danach zum Schreiben. Am selben Tag bleibt es schwierig. */
 function mixRecognized(w) {
   const r = records[w.id];
+  const later = !!(r && r.difficult && r.lastDay && r.lastDay < nowDate());
   if (!r || !(r.step >= 1)) rateAssistedWord(w);
   else addActivity(w, true, 'checked');
+  if (later && records[w.id]) {
+    records[w.id].difficult = false;
+    persistProfiles();
+  }
 }
 /* Neues Wort als „Neu für mich“ markiert: gesehen, Stufe 0, morgen wieder; kein Fehler, nicht „schwierig“ (Build 9, S9-05). */
 function mixSeen(w) {

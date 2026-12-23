@@ -25,6 +25,7 @@ function serve() {
 }
 const results = [];
 async function step(name, fn) {
+  if (process.env.NUR && !name.includes(process.env.NUR)) return; // nur einzelne Prüfungen: NUR="Build 10"
   try {
     await fn();
     results.push(['ok', name]);
@@ -431,6 +432,8 @@ async function step(name, fn) {
     await q.evaluate(() => {
       config.count = 5;
       const ws = WORDS.filter(w => w.group === '1a').slice(0, 5);
+      // Build 10 (R10-10): Auswählen nur für schon geübte Wörter, die zuletzt falsch waren; neue kommen als „Neues Wort“
+      ws.forEach(w => rateWord(w, false, 'checked'));
       start(ws, 'mix');
     });
     const plan = await q.evaluate(() => session.kinds);
@@ -566,7 +569,7 @@ async function step(name, fn) {
     await f.ctx.close();
   });
 
-  await step('Für heute üben startet „Gemischt“, auch mit nur 1–3 fälligen Wörtern; Weitermachen nennt „Gemischt“', async () => {
+  await step('Für heute üben startet „Gemischt“, auch mit nur 1–3 fälligen Wörtern (dazu neue); danach wieder „Für heute“ statt „Weitermachen“', async () => {
     for (const n of [1, 2, 3]) {
       const f = await fresh();
       const q = f.page;
@@ -578,13 +581,17 @@ async function step(name, fn) {
         nav('vokabeln');
       }, n);
       await q.click('[data-extra="recommend"]');
-      assert.deepEqual(await q.evaluate(() => [session.mode, session.words.length]), ['mix', n]);
+      // Build 10 (R10-02): die fälligen Wörter und dazu neue der empfohlenen Lektion
+      const got = await q.evaluate(() => ({ mode: session.mode, due: session.words.filter((w, i) => !session.rep[i] && !session.fresh.includes(w.id)).length, neu: session.words.filter((w, i) => !session.rep[i] && session.fresh.includes(w.id)).length }));
+      assert.equal(got.mode, 'mix');
+      assert.equal(got.due, n);
+      assert.ok(got.neu >= 3, 'neue Wörter dabei: ' + got.neu);
       let guard = 0;
       while (await q.evaluate(() => !document.querySelector('.round-result')) && guard++ < 40) {
         await q.evaluate(() => {
           const k = sessionKind(session);
           const w = session.words[session.index];
-          if (k === 'cards') {
+          if (k === 'cards' || k === 'kennen') {
             document.querySelector('[data-action="flip"]')?.click();
             document.querySelector('[data-rate="yes"]')?.click();
           } else if (k === 'choice') {
@@ -609,7 +616,8 @@ async function step(name, fn) {
       assert.ok(guard < 40, 'Runde endet nicht (' + n + ' Wörter)');
       await q.click('[data-action="leave"]');
       await q.evaluate(() => nav('start'));
-      assert.match(await q.textContent('.resume .eyebrow'), /Weitermachen · Wortschatz · Gemischt/);
+      // R10-06: eine abgeschlossene „Für heute“-Runde erzeugt keine Weitermachen-Karte
+      assert.match(await q.textContent('.resume .eyebrow'), /Für heute · Wortschatz/);
       await f.ctx.close();
     }
   });
@@ -782,8 +790,11 @@ async function step(name, fn) {
       const ws = courseLessons(1)[2].words.slice(0, 6);
       ws.forEach((w, i) => (records[w.id] = { step: 1, difficult: false, due: '2000-01-0' + (6 - i), lastDay: '2000-01-01', method: 'checked', attempts: 1 }));
       startRecommended();
-      return { got: session.words.map(w => w.id).sort(), want: ws.slice(3).map(w => w.id).sort() };
+      // Build 10: dazu ein neues Wort (höchstens ein Drittel der Runde); die fälligen sind die ältesten
+      const due = session.words.filter(w => !session.fresh.includes(w.id));
+      return { got: due.map(w => w.id).sort(), want: ws.slice(6 - due.length).map(w => w.id).sort(), n: due.length };
     });
+    assert.equal(order.n, 2);
     assert.deepEqual(order.got, order.want);
     await f.ctx.close();
   });
@@ -794,7 +805,10 @@ async function step(name, fn) {
     await q.evaluate(() => {
       config.count = 10;
       config.direction = 'de-it';
-      start(courseLessons(1)[1].words.slice(0, 10), 'mix');
+      // Build 10: Zuordnen nur für zuletzt falsche Wörter (8 davon), „Neues Wort“ für Wörter ohne Lernstand (2)
+      const ws = courseLessons(1)[1].words.slice(0, 10);
+      ws.slice(0, 8).forEach(w => rateWord(w, false, 'checked'));
+      start(ws, 'mix');
     });
     const kinds = await q.evaluate(() => session.kinds);
     assert.ok(kinds.includes('match') && kinds.includes('kennen'), kinds.join());
@@ -984,9 +998,12 @@ async function step(name, fn) {
     assert.match(await q.textContent('.schnell .mix-kind'), /Die Minute läuft ab dem ersten Antippen/);
     assert.equal(await q.locator('.schnell-opts .vb-opt').count(), 2);
     for (let i = 0; i < 3; i++) {
+      // Build 10 (R10-13): nach jeder Wahl kurz grün/rot, dann das nächste Wort
+      await q.waitForFunction(() => !schnellZustand().wait);
       const id = await q.evaluate(() => schnellZustand().item.w.id);
       await q.click(`.schnell-opts [data-id="${id}"]`);
     }
+    await q.waitForFunction(() => !schnellZustand().wait);
     await q.evaluate(() => (schnellZustand().t0 = Date.now() - 61000));
     await q.waitForSelector('.round-result');
     assert.equal(await q.textContent('.round-result h1'), '3 Wörter in einer Minute erkannt');
@@ -1009,6 +1026,252 @@ async function step(name, fn) {
     assert.ok((await q.evaluate(() => document.documentElement.scrollWidth)) <= 375);
     assert.equal(await q.evaluate(() => wordHTML('biondo/-a')), 'biondo<wbr><span class="nobr">/-a</span>');
     assert.equal(await q.evaluate(() => wordHTML('il/la')), 'il/<wbr>la');
+    await f.ctx.close();
+  });
+
+  // ---------- Build 10 · Wortschatz (7k-b10-wortschatz): Langzeitnutzung über mehrere Tage (page.clock) ----------
+  // Tag weiterschalten wie in der echten App: Speicher bleibt, Seite lädt neu
+  async function tag(q, iso) {
+    await q.clock.setSystemTime(new Date(iso));
+    await q.reload({ waitUntil: 'networkidle' });
+  }
+  async function mitUhr(iso, viewport) {
+    const f = await fresh({ viewport: viewport || { width: 393, height: 852 } });
+    await f.page.clock.install({ time: new Date(iso) });
+    await f.page.reload({ waitUntil: 'networkidle' });
+    return f;
+  }
+
+  await step('Build 10: „schwierig“ bleibt nicht hängen – erkannt an einem späteren Tag → Karte → Schreiben (R10-01); „Neues Wort“ nur ohne Lernstand (R10-10/11)', async () => {
+    const f = await mitUhr('2027-01-11T16:00:00+01:00');
+    const q = f.page;
+    const id = await q.evaluate(() => {
+      const w = courseLessons(1)[1].words[0];
+      rateWord(w, false, 'checked');
+      return w.id;
+    });
+    const runde = () =>
+      q.evaluate(id => {
+        const w = allTrainingWords().find(x => x.id === id);
+        const pool = courseLessons(1)[1].words;
+        start([w, ...pool.filter(x => !records[x.id]).slice(0, 2)], 'mix');
+        session.pool = pool;
+        return { kind: session.kinds[session.words.findIndex(x => x.id === id)], kinds: session.kinds.slice() };
+      }, id);
+    // Tag 1: zuletzt falsch → Auswählen; neue Wörter → „Neues Wort“; richtig erkannt am selben Tag bleibt schwierig
+    let r = await runde();
+    assert.equal(r.kind, 'choice');
+    assert.deepEqual(r.kinds.filter(k => k === 'kennen').length, 2, r.kinds.join());
+    await q.evaluate(id => mixRecognized(allTrainingWords().find(x => x.id === id)), id);
+    assert.equal(await q.evaluate(id => records[id].difficult, id), true, 'am selben Tag noch schwierig');
+    // Tag 2: richtig erkannt → nicht mehr schwierig, Stufe 0
+    await tag(q, '2027-01-12T16:00:00+01:00');
+    r = await runde();
+    assert.equal(r.kind, 'choice');
+    await q.evaluate(id => {
+      session.index = session.words.findIndex(x => x.id === id);
+      renderSession();
+      mixPick(id);
+    }, id);
+    assert.deepEqual(await q.evaluate(id => [records[id].difficult, records[id].step], id), [false, 0]);
+    // Tag 3: als Karte (erinnern), „Gewusst“ → Stufe 1; Tag 4: Schreiben
+    await tag(q, '2027-01-13T16:00:00+01:00');
+    r = await runde();
+    assert.equal(r.kind, 'cards');
+    await q.evaluate(id => rateWord(allTrainingWords().find(x => x.id === id), true, 'self'), id);
+    await tag(q, '2027-01-14T16:00:00+01:00');
+    r = await runde();
+    assert.equal(r.kind, 'write');
+    // Rückseite von „Neues Wort“ heißt „Bedeutung“, nicht „Lösung“
+    await q.evaluate(() => {
+      while (sessionKind(session) !== 'kennen') session.index++;
+      renderSession();
+    });
+    await q.click('[data-action="flip"]');
+    assert.equal(await q.textContent('.flashcard .eyebrow'), 'Bedeutung');
+    await f.ctx.close();
+  });
+
+  await step('Build 10: Ergebnis zählt „beim zweiten Versuch“ nur vorher falsche Wörter (R10-05)', async () => {
+    const f = await fresh({ viewport: { width: 393, height: 852 } });
+    const q = f.page;
+    const r = await q.evaluate(() => {
+      const ws = courseLessons(1)[1].words.slice(0, 4);
+      rateWord(ws[0], false, 'checked'); // zuletzt falsch → Auswählen
+      records[ws[0].id].lastDay = '2000-01-01';
+      start(ws, 'mix');
+      session.pool = courseLessons(1)[1].words;
+      let guard = 0;
+      while (session && session.index < session.words.length && guard++ < 30) {
+        const k = sessionKind(session),
+          w = session.words[session.index];
+        if (k === 'kennen') {
+          document.querySelector('[data-action="flip"]').click();
+          document.querySelector('[data-rate="no"]').click(); // „Neu für mich“: kommt als Auswählen wieder
+        } else if (k === 'choice') {
+          // erstes Mal beim schwierigen Wort falsch, sonst richtig
+          const wrong = w.id === ws[0].id && !session.rep[session.index];
+          mixPick(wrong ? session.choice.opts.find(o => o.id !== w.id).id : w.id);
+          document.querySelector('[data-action="next"]').click();
+        } else break;
+      }
+      return { second: session.second, need: document.querySelector('.erg-need-list summary')?.textContent || '' };
+    });
+    assert.equal(r.second, 1, 'nur das vorher falsche Wort');
+    assert.match(r.need, /^1 Wort noch nicht gewusst, beim zweiten Versuch richtig/);
+    assert.match(await q.textContent('.round-result [data-action="retry"]'), /^Dieses Wort nochmal$/);
+    await f.ctx.close();
+  });
+
+  await step('Build 10: „Für heute“ über Tage – fällig und neu gemischt, nie der ganze Berg, Grenze 20 am Tag, Karte je nach Lage (R10-02/06/09)', async () => {
+    const f = await mitUhr('2027-01-11T16:00:00+01:00');
+    const q = f.page;
+    await q.evaluate(() => localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: 8 })));
+    // 12 fällige Wörter der ersten Lektion: 7 wiederholen, 3 neue
+    await q.evaluate(() => {
+      courseLessons(1)[0].words.slice(0, 12).forEach(w => (records[w.id] = { step: 1, difficult: false, due: '2027-01-10', lastDay: '2027-01-09', method: 'checked', attempts: 2 }));
+      persistProfiles();
+      nav('start');
+    });
+    assert.match(await q.textContent('#main .resume h2'), /^7 wiederholen, 3 neue$/);
+    assert.match(await q.textContent('#main .resume .eyebrow'), /^Für heute · Wortschatz$/);
+    await q.click('#main .resume [data-weiter="heute"]');
+    const plan = await q.evaluate(() => ({ n: session.words.length, neu: session.fresh.length, kinds: session.kinds.filter((k, i) => !session.rep[i]) }));
+    assert.equal(plan.n, 10);
+    assert.equal(plan.neu, 3);
+    assert.ok(plan.kinds.includes('kennen') && plan.kinds.includes('write'), plan.kinds.join());
+    // Berg: 115 fällige → Startseite nennt nicht 115, Runde ohne neue Wörter (über 30 fällig), höchstens 20 je Runde
+    await q.evaluate(() => {
+      session = null;
+      forgetRound();
+      lernWoerter().filter(w => w.language === 'it').slice(0, 115).forEach(w => (records[w.id] = { step: 1, difficult: false, due: '2027-01-10', lastDay: '2027-01-09', method: 'checked', attempts: 2 }));
+      persistProfiles();
+      nav('start');
+    });
+    const t = await q.textContent('#main');
+    assert.doesNotMatch(t, /\b115\b/, t.match(/.{0,40}115.{0,40}/)?.[0]);
+    assert.match(t, /Für heute: 10 Wörter/);
+    assert.match(await q.textContent('#main .resume h2'), /^10 Wörter wiederholen$/);
+    // 20 Wörter heute geübt → „Für heute geschafft“, der Rest wartet bis morgen; „Noch eine Runde“ geht trotzdem
+    await q.evaluate(() => {
+      const h = (activeProfile().history[nowDate()] = { attempts: 20, correct: 20, self: 0, checked: 20, ids: [] });
+      lernWoerter().slice(0, 20).forEach(w => h.ids.push(w.id));
+      persistProfiles();
+      nav('start');
+    });
+    assert.equal(await q.textContent('#main .resume h2'), 'Für heute geschafft');
+    assert.match(await q.textContent('#main .resume p'), /Weitere \d+ warten – morgen geht’s weiter\./);
+    await q.click('#main .resume [data-weiter="heute-extra"]');
+    assert.equal(await q.evaluate(() => session.words.length), 10);
+    await q.evaluate(() => leaveRound());
+    // nächster Tag: wieder eine Runde für heute, keine „Weitermachen“-Karte vom Vortag
+    await tag(q, '2027-01-12T16:00:00+01:00');
+    await q.evaluate(() => nav('start'));
+    assert.match(await q.textContent('#main .resume .eyebrow'), /^Für heute · Wortschatz$/);
+    assert.match(await q.textContent('#main .resume h2'), /^10 Wörter wiederholen$/);
+    await f.ctx.close();
+  });
+
+  await step('Build 10: Ganze Lektion abfragen – jedes Wort schreiben, Stand übersteht Schließen der App, am Folgetag wieder „Für heute“ (R10-03/04/12)', async () => {
+    const f = await mitUhr('2027-01-20T19:30:00+01:00');
+    const q = f.page;
+    await q.evaluate(() => {
+      localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: 8 }));
+      courseLessons(1)[1].words.slice(0, 3).forEach(w => rateWord(w, true, 'checked'));
+      nav('vokabeln');
+    });
+    await q.locator('.ws-cover').first().click();
+    assert.equal(await q.locator('.ws-action').count(), 0, 'ohne Auswahl keine Leiste (R10-17)');
+    assert.equal(await q.evaluate(() => document.getElementById('main').dataset.pgDir), 'vor', 'Buch gleitet von rechts herein (R10-16)');
+    const btn = q.locator('[data-ws="unit"]').nth(1);
+    assert.equal(await btn.textContent(), 'Lektion üben');
+    await btn.click();
+    await q.waitForSelector('#ws-train-dialog[open]');
+    assert.match(await q.textContent('#ws-train-dialog > p'), /^\d+ Wörter · etwa \d+ Runden$/);
+    await q.selectOption('#ws-direction', 'de-it');
+    await q.click('#ws-train-dialog [data-ws="ganz"]');
+    const r = await q.evaluate(() => {
+      const kinds = session.kinds.filter((k, i) => !session.rep[i]);
+      const preview = session.kinds.filter((k, i) => session.rep[i] === 2);
+      let i = 0,
+        wrong = null;
+      while (session && session.index < session.words.length && i++ < 60) {
+        const k = sessionKind(session),
+          w = session.words[session.index];
+        if (k === 'kennen') {
+          document.querySelector('[data-action="flip"]').click();
+          document.querySelector('[data-rate="no"]').click();
+          continue;
+        }
+        const first = !wrong && !session.rep[session.index];
+        if (first) wrong = w.id;
+        document.getElementById('answer').value = first ? 'xyz' : config.direction === 'de-it' ? w.target : w.translations[0];
+        document.querySelector('#answer-form button[type=submit]').click();
+        document.querySelector('[data-action="next"]').click();
+      }
+      return { kinds, preview, n: kinds.length, stand: document.querySelector('.ganz-stand p').textContent };
+    });
+    assert.ok(r.kinds.every(k => k === 'write'), 'alle Wörter geschrieben: ' + r.kinds.join());
+    assert.ok(r.preview.length >= 1 && r.preview.every(k => k === 'kennen'), 'neue Wörter vorher als „Neues Wort“');
+    assert.equal(r.stand, `${r.n - 1} / ${await q.evaluate(() => JSON.parse(localStorage.getItem('daje-ganz-lokal-v1'))[activeProfile().id].total)} Wörter einmal richtig geschrieben`);
+    // nächste Runde anfangen, dann App schließen (sessionStorage weg) und neu öffnen
+    await q.click('[data-ws="ganz-weiter"]');
+    const cur = (await q.evaluate(() => session.words.filter((w, i) => !session.rep[i]).map(w => w.id))).sort();
+    const q2 = await f.ctx.newPage();
+    await q.close();
+    await q2.goto(base, { waitUntil: 'networkidle' });
+    assert.match(await q2.textContent('#main .resume .eyebrow'), /Ganze Lektion abfragen/);
+    assert.equal(await q2.textContent('#main .resume .button.primary'), 'Weiter in der Lektion');
+    await q2.click('#main .resume .button.primary');
+    assert.deepEqual((await q2.evaluate(() => session.words.filter((w, i) => !session.rep[i]).map(w => w.id))).sort(), cur, 'dieselben Wörter wie vor dem Schließen');
+    assert.equal(await q2.evaluate(() => session.meta.src.ganz), 1);
+    await q2.evaluate(() => leaveRound());
+    // Folgetag: „Für heute“ statt „Ganze Lektion abfragen“; neue Wörter aus der Abfrage nicht alle am selben Tag fällig
+    await q2.clock.setSystemTime(new Date('2027-01-21T07:10:00+01:00'));
+    await q2.reload({ waitUntil: 'networkidle' });
+    assert.match(await q2.textContent('#main .resume .eyebrow'), /^Für heute · Wortschatz$/);
+    const dues = await q2.evaluate(() => new Set(Object.values(records).filter(r => r.step === 1 && r.attempts === 1).map(r => r.due)).size);
+    assert.ok(dues >= 2, 'Fälligkeiten verteilt');
+    await f.ctx.close();
+  });
+
+  await step('Build 10: Grammatik – angefangene Übung nach 2 Tagen nicht mehr Hauptkarte, Vorschläge wechseln (R10-07/R10-18); Fortschritt je Lektion, Schnell erkennen (R10-08/R10-13)', async () => {
+    const f = await mitUhr('2027-01-11T16:00:00+01:00');
+    const q = f.page;
+    await q.evaluate(() => {
+      localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: 8 }));
+      openListening('g-ecco1-artikel-sg-l1');
+      nav('start');
+    });
+    assert.match(await q.textContent('#main .resume .eyebrow'), /Weitermachen · Grammatik/);
+    const first = await q.evaluate(() => nextGrammar(3).map(x => x.grammar.topic));
+    await tag(q, '2027-01-12T16:00:00+01:00');
+    assert.match(await q.textContent('#main .resume .eyebrow'), /Weitermachen · Grammatik/, 'am nächsten Tag noch Hauptkarte');
+    const second = await q.evaluate(() => nextGrammar(3).map(x => x.grammar.topic));
+    assert.notEqual(first[0], second[0], 'Vorschlag oben wechselt täglich');
+    assert.deepEqual([...first].sort(), [...second].sort(), 'aus denselben nächsten Themen');
+    await tag(q, '2027-01-14T16:00:00+01:00');
+    assert.match(await q.textContent('#main .resume .eyebrow'), /^Für heute · Wortschatz$/);
+    assert.match(await q.textContent('#main .next-grid'), /Angefangen/);
+    // Mein Fortschritt: aktuelle Lektion oben, „Wörter zum Festigen“, Schnell erkennen ab 6 bekannten Wörtern
+    await q.evaluate(() => {
+      courseLessons(1)[0].words.slice(0, 7).forEach((w, i) => (records[w.id] = { step: i < 6 ? 2 : 0, difficult: i === 6, due: '2999-01-01', lastDay: '2027-01-13', method: 'checked', attempts: 3 }));
+      persistProfiles();
+      nav('fortschritt');
+    });
+    assert.match(await q.textContent('.cp-lektion'), /^Lektion 0 · .+0 von \d+ sicher/);
+    assert.match(await q.textContent('[data-action="difficult"]'), /^1 Wort zum Festigen$/);
+    await q.click('[data-ws="schnell-alle"]');
+    assert.equal(await q.locator('.schnell-opts .vb-opt').count(), 2);
+    // falsche Wahl: kurz rot, richtige grün, dann das nächste Wort
+    const ids = await q.evaluate(() => [schnellZustand().item.w.id, schnellZustand().item.opts.find(o => o.id !== schnellZustand().item.w.id).id]);
+    await q.click(`.schnell-opts [data-id="${ids[1]}"]`);
+    assert.deepEqual(await q.evaluate(ids => [document.querySelector(`.schnell-opts [data-id="${ids[0]}"]`).classList.contains('ok'), document.querySelector(`.schnell-opts [data-id="${ids[1]}"]`).classList.contains('wrong')], ids), [true, true]);
+    await q.waitForFunction(() => !schnellZustand().wait);
+    await q.evaluate(() => (schnellZustand().t0 = Date.now() - 61000));
+    await q.waitForSelector('.round-result');
+    assert.match(await q.textContent('.round-result'), /Nur zum Spaß, zählt nicht fürs Wiederholen\./);
+    assert.doesNotMatch(await q.textContent('.round-result'), /Stufe/);
     await f.ctx.close();
   });
 
