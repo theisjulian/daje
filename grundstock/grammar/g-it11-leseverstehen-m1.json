@@ -1,0 +1,169 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-leseverstehen-m1",
+ "title": "La commedia dell’arte",
+ "language": "it",
+ "level": "B1",
+ "description": "Leseverstehen (testi autentici) · La commedia dell’arte · livello medio.",
+ "topics": [
+  "Leseverstehen (testi autentici)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Voce „Commedia dell'arte“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. November 2026, Version 153400491: https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Commedia dell'arte",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-16"
+   }
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Leseverstehen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "leseverstehen"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Leseverstehen: authentische Sachtexte global und im Detail verstehen (Commedia dell’arte)"
+ },
+ "grammar": {
+  "topic": "it11-leseverstehen",
+  "topicTitle": "Leseverstehen (testi autentici)",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 71,
+  "rule": "**Leggere un testo autentico:** non devi capire ogni parola.\n- Leggi prima il titolo e le domande: che cosa devi cercare?\n- Leggi il testo una volta per capire il senso generale.\n- Poi cerca nel testo i passaggi che rispondono alle domande.\n- Vero o falso: trova la frase del testo che lo dimostra.\n- Domande aperte: rispondi con parole tue, in frasi complete.",
+  "ruleHelp": "**Echte Texte lesen:** Du musst nicht jedes Wort verstehen.\n- Lies zuerst Überschrift und Aufgaben: Was sollst du herausfinden?\n- Lies den Text einmal, um den Gesamtsinn zu erfassen.\n- Such dann gezielt die Stellen, die die Fragen beantworten.\n- Richtig oder falsch: Finde den Satz im Text, der es belegt.\n- Offene Fragen: Antworte in eigenen Worten und in ganzen Sätzen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Che cosa distingueva la commedia dell’arte dalle altre forme di teatro del suo tempo?",
+   "evidence": "si distingue da altre forme di teatro del tempo per il professionismo degli attori",
+   "promptHelp": "Was unterschied die Commedia dell’arte von anderen Theaterformen ihrer Zeit?",
+   "explanation": "Gli attori facevano teatro come mestiere.",
+   "explanationHelp": "Die Schauspieler machten Theater als Beruf.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Gli spettacoli recitati solo in latino."
+    },
+    {
+     "id": "o2",
+     "text": "I testi in versi scritti da autori famosi."
+    },
+    {
+     "id": "o3",
+     "text": "Il professionismo degli attori."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q2",
+   "prompt": "Gli attori recitavano un copione scritto parola per parola.",
+   "evidence": "Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci",
+   "promptHelp": "Richtig oder falsch? Die Schauspieler spielten ein Wort für Wort ausgeschriebenes Drehbuch.",
+   "explanation": "Falso. Nel testo: «Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci». Il canovaccio dava solo indicazioni sull’azione; il resto era improvvisato.",
+   "explanationHelp": "Falsch. Der „canovaccio“ gab nur die Handlung vor; der Rest war improvisiert.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q3",
+   "prompt": "Da uno spettacolo all’altro tornavano gli stessi personaggi con le stesse caratteristiche.",
+   "evidence": "personaggi con le medesime caratteristiche che si ripetono nelle diverse rappresentazioni",
+   "promptHelp": "Richtig oder falsch? Von Aufführung zu Aufführung kehrten dieselben Figuren mit denselben Eigenschaften wieder.",
+   "explanation": "Vero. Nel testo: «personaggi con le medesime caratteristiche che si ripetono nelle diverse rappresentazioni». Si chiamano «caratteri fissi».",
+   "explanationHelp": "Richtig. Man nennt sie „caratteri fissi“ (feste Typen).",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q4",
+   "prompt": "Che cosa documenta il contratto firmato a Roma il 10 ottobre 1564?",
+   "evidence": "si ha la prima apparizione documentata di una donna",
+   "promptHelp": "Was belegt der am 10. Oktober 1564 in Rom unterzeichnete Vertrag?",
+   "explanation": "Si tratta della «signora Lucrezia Di Siena».",
+   "explanationHelp": "Es geht um „signora Lucrezia Di Siena“.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "La prima donna documentata in una compagnia di attori."
+    },
+    {
+     "id": "o2",
+     "text": "Il primo canovaccio scritto."
+    },
+    {
+     "id": "o3",
+     "text": "La fondazione del primo teatro coperto."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q5",
+   "prompt": "Secondo Goldoni, che cosa significa la parola «arte» in «commedia dell’arte»?",
+   "evidence": "Goldoni usa la parola \"arte\" nell'accezione di mestiere, professione.",
+   "promptHelp": "Was bedeutet laut Goldoni das Wort „arte“ in „commedia dell’arte“?",
+   "explanation": "Quindi «commedia dei professionisti».",
+   "explanationHelp": "Also „Komödie der Berufsschauspieler“.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Improvvisazione."
+    },
+    {
+     "id": "o2",
+     "text": "Mestiere, professione."
+    },
+    {
+     "id": "o3",
+     "text": "Pittura e scultura."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q6",
+   "prompt": "Spiega con parole tue come nasceva uno spettacolo della commedia dell’arte. Usa le parole «canovaccio», «lazzi» e «improvvisazione».",
+   "promptHelp": "Erkläre mit eigenen Worten (auf Italienisch), wie eine Aufführung der Commedia dell’arte entstand. Verwende „canovaccio“, „lazzi“ und „improvvisazione“.",
+   "explanation": "Controlla: hai spiegato tutte e tre le parole, non solo nominate?",
+   "explanationHelp": "Prüfe: Hast du alle drei Begriffe erklärt, nicht nur genannt?",
+   "type": "open_answer",
+   "modelAnswer": "Gli attori non imparavano un testo a memoria. Avevano un canovaccio, cioè uno schema che diceva solo che cosa succedeva nella storia. Sul palco inventavano le battute, quindi lo spettacolo era in gran parte improvvisazione. In più inserivano i lazzi, piccole scene comiche fuori dalla trama, solo per far ridere il pubblico.",
+   "lines": 5
+  }
+ ],
+ "reading": {
+  "title": "La commedia dell’arte (Wikipedia, gekürzt)",
+  "text": "La commedia dell'arte è una forma di spettacolo nata in Italia nel XVI secolo, che si distingue da altre forme di teatro del tempo per il professionismo degli attori. È rimasta popolare fino alla metà del XVIII secolo, anni della riforma goldoniana della commedia. Non si trattava di un genere teatrale, bensì di una diversa modalità di produzione degli spettacoli. Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci, detti anche scenari, che fornivano unicamente indicazioni sull'azione e sui lazzi (interventi comici slegati dal resto della commedia, inseriti con il solo scopo di far ridere), mentre il resto dello spettacolo era affidato all'improvvisazione. Un altro elemento caratteristico della commedia dell'arte è la presenza di caratteri fissi, ovvero personaggi con le medesime caratteristiche che si ripetono nelle diverse rappresentazioni. In origine, le rappresentazioni erano tenute all'aperto con una scenografia fatta di pochi oggetti.\n\nAll'estero era conosciuta come \"Commedia italiana\". Nella loro formula spettacolare, i comici della Commedia dell'Arte introdussero un elemento nuovo di portata dirompente e rivoluzionaria: la presenza delle donne sul palcoscenico. In un contratto stipulato con un notaio di Roma il 10 ottobre 1564, si ha la prima apparizione documentata di una donna: la \"signora Lucrezia Di Siena\" ingaggiata da una compagnia che si proponeva di far commedie nel periodo di carnevale, probabilmente un personaggio di elevata cultura in grado di comporre versi e di suonare strumenti. Solo alla fine del secolo le donne avrebbero preso posto a pieno titolo nelle compagnie teatrali.\n\nLa denominazione usata era commedia all'improvviso (o improvvisa), commedia a braccio o commedia degli Zanni.\n\nLa commedia dell'arte affonda le sue radici nella tradizione dei giullari e dei saltimbanchi medievali che, in occasione di ricorrenze festive o del carnevale, allietavano corti e piazze con farse, mariazzi (grottesche scenette di vita matrimoniale), \"barcellette\" (da cui la moderna barzelletta), raccontate e mimate da attori solisti, e con il loro \"ridicoloso\" modo di parlare, muoversi e vestirsi.\n\nLa prima volta che s'incontra la definizione di commedia dell'arte è nel 1750 nella commedia Il teatro comico di Carlo Goldoni. L'autore veneziano parla di quegli attori che recitano \"le commedie dell'arte\" usando maschere e improvvisando le loro parti. Goldoni usa la parola \"arte\" nell'accezione di mestiere, professione. Commedia dell'arte dunque come \"commedia della professione\" o \"dei professionisti\". […]"
+ },
+ "reviewStatus": "unchecked"
+}

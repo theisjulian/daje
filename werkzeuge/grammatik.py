@@ -17,6 +17,7 @@ Format (eine Datei je Unità, mehrere Themen):
 
 Nur innerhalb einer %übung (Build 12, Sprachmittlung / Leseverstehen mit echtem Text):
   #text <Titel>     danach der Lesetext (Absätze durch Leerzeilen) bis zur nächsten ?-, #- oder %-Zeile → reading
+  #text-de <Titel>  dasselbe für einen deutschen Ausgangstext (Sprachmittlung DE→IT) → reading.language „de“
   #quelle <URL> | <Urheber> | <Titel> | <Website> | <Datum> | <Zitierzeile mit Lizenz und „gekürzt“>
                     → sources[] kind „external“, rights „cleared“ (nur für eindeutig offene Lizenzen verwenden!)
   #pruefstand unchecked   → reviewStatus „unchecked“ (Lernende sehen den Hinweis „noch nicht geprüft“)
@@ -32,6 +33,9 @@ Typen:
   ergaenzen  Satzanfang | Lösung/Variante (optional: | Musterlösung)                        → sentence_completion
   tabelle    „Spalten: a | b | c“, dann Zeilen „x | [y] | [z/z2]“                           → table_fill
   frei       Musterlösung (mehrere Zeilen), optional „Zeilen: 4“                            → open_answer
+             „?frei de | …“: Antwort und Musterlösung auf Deutsch (Sprachmittlung IT→DE) → answerLanguage „de“
+  vf         Aussage in der Anweisung; eine Zeile „vero“ oder „falso“                       → true_false
+  In jeder Aufgabe: „>> wörtliches Zitat“ = Belegstelle aus dem Lesetext (→ evidence; wird gegen den Text geprüft)
 """
 import json, re, sys, pathlib
 
@@ -57,11 +61,14 @@ class Q:
     def __init__(self, typ, flags, prompt):
         prompt, _, help_ = prompt.partition('||')
         self.typ, self.flags, self.prompt, self.help, self.lines, self.expl = typ, flags, prompt.strip(), help_.strip(), [], ''
+        self.evidence = ''
 
 
 def build_question(q, qid):
     t, L = q.typ, [l for l in q.lines if l.strip()]
     z = {'id': qid, 'prompt': q.prompt}
+    if q.evidence:
+        z['evidence'] = q.evidence
     if q.help:
         z['promptHelp'] = q.help
     if q.expl:
@@ -181,6 +188,13 @@ def build_question(q, qid):
             else:
                 model.append(l)
         z.update(type='open_answer', modelAnswer='\n'.join(model), lines=lines)
+        if 'de' in q.flags:
+            z['answerLanguage'] = 'de'
+    elif t == 'vf':
+        val = [l.strip().lower() for l in L]
+        if val not in (['vero'], ['falso']):
+            raise ValueError(f'{qid}: vf braucht genau eine Zeile „vero“ oder „falso“')
+        z.update(type='true_false', answer=val[0] == 'vero')
     else:
         raise ValueError(f'{qid}: unbekannter Typ {t}')
     return z
@@ -225,7 +239,8 @@ def parse(path):
             mode = 'warm'
             continue
         if ex is not None and mode in ('ex', 'text') and line.startswith('#text'):
-            ex['reading'] = {'title': line[5:].strip(), 'lines': []}
+            de = line.startswith('#text-de')
+            ex['reading'] = {'title': line[8 if de else 5:].strip(), 'lines': [], **({'language': 'de'} if de else {})}
             mode = 'text'
             continue
         if ex is not None and mode in ('ex', 'text') and line.startswith('#quelle'):
@@ -266,6 +281,8 @@ def parse(path):
         elif mode == 'ex' and q is not None:
             if line.startswith('! '):
                 q.expl = (q.expl + ' ' + line[2:].strip()).strip()
+            elif line.startswith('>> '):
+                q.evidence = line[3:].strip()
             elif line.strip():
                 q.lines.append(line.strip())
     return book, topics
@@ -300,11 +317,18 @@ def packages(book, topics):
             }
             if e['sources']:
                 # Echter Fremdtext: Aufgabe/Musterlösung sind eigene, der Text stammt aus der genannten Quelle.
-                p['sources'] = [{'kind': 'own', 'citation': f"Aufgabe, Situation und Musterlösung: eigene (daje), {ANNO[vol]}. Text: siehe nächste Quelle.", 'rights': 'own'}] + e['sources']
+                eigen = 'Aufgabe, Situation und Musterlösung' if t['id'] == 'sprachmittlung' else 'Fragen, Lösungen und Erklärungen'
+                p['sources'] = [{'kind': 'own', 'citation': f"{eigen}: eigene (daje), {ANNO[vol]}. Text: siehe nächste Quelle.", 'rights': 'own'}] + e['sources']
                 p['catalog']['tags'] = ['grammatik', slug(t['id'])]
             if e.get('reading'):
                 text = re.sub(r'\n{3,}', '\n\n', '\n'.join(e['reading']['lines']).strip())
-                p['reading'] = {**({'title': e['reading']['title']} if e['reading']['title'] else {}), 'text': text}
+                p['reading'] = {**({'title': e['reading']['title']} if e['reading']['title'] else {}), 'text': text,
+                                **({'language': e['reading']['language']} if e['reading'].get('language') else {})}
+                # Belegstellen (>>) müssen wörtlich im Lesetext stehen
+                flat = ' '.join(text.split())
+                for q in p['questions']:
+                    if q.get('evidence') and ' '.join(q['evidence'].split()) not in flat:
+                        raise ValueError(f"{pid}/{q['id']}: Belegstelle steht nicht wörtlich im Text: {q['evidence'][:60]}")
             if e.get('review'):
                 p['reviewStatus'] = e['review']
             if t['warmup']:

@@ -1,8 +1,8 @@
 #!buch series=Corso_daje volume=3 grade=10 cefr=B1 prefix=ecco3
-## Build 12 · Sprachmittlung mit echten Texten (cultura.gov.it, CC BY 3.0). Nur wörtliche Auszüge, Kürzungen mit […] markiert.
+## Build 12 · Sprachmittlung mit echten Texten (cultura.gov.it, CC BY 3.0; ab Build 12-echtetexte auch Deutsch → Italienisch aus de.wikipedia, CC BY-SA 4.0). Nur wörtliche Auszüge, Kürzungen mit […] markiert.
 ## Aufgabenform angelehnt an das ISB-Format (Situation, Adressat, Zweck), aber keine ISB-Texte.
 @thema sprachmittlung | Extra · Sprachmittlung |  | Sprachmittlung | 6
-#lehrplan Jgst. 10 · Sprachmittlung: Inhalte eines italienischen Sachtextes situations- und adressatengerecht sinngemäß auf Deutsch wiedergeben
+#lehrplan Jgst. 10 · Sprachmittlung: Inhalte eines italienischen Sachtextes adressatengerecht auf Deutsch wiedergeben
 #regel
 **Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.
 - Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?
@@ -29,7 +29,7 @@ La villa che possiamo oggi visitare copre un’area complessiva di oltre due ett
 Dopo l’ abbandono dell’edificio nel III secolo d. C., nella seconda metà del IV-inizi del V il sito ormai in rovina accolse una necropoli; più tardi fu inserito nella cinta fortificata diventando parte della struttura difensiva che circondò la penisola.
 #quelle https://cultura.gov.it/luogo/grotte-di-catullo-e-museo-archeologico-di-sirmione | Ministero della Cultura | Grotte di Catullo e Museo archeologico di Sirmione | cultura.gov.it | 2026-11-04 | Text: Ministero della Cultura, „Grotte di Catullo e Museo archeologico di Sirmione“, cultura.gov.it (zuletzt aktualisiert 04.11.2026), abgerufen am 23.12.2026. Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht. Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/deed.it), laut Note legali von cultura.gov.it.
 #pruefstand unchecked
-?frei | Du machst mit deiner Familie Urlaub am Gardasee. Deine Oma kann kein Italienisch. Sie hat das Schild „Grotte di Catullo“ gesehen und fragt dich: „Sind das echte Höhlen? Und was hat dieser Catull damit zu tun?“ Schreib ihr eine kurze Nachricht auf Deutsch (etwa 70–100 Wörter). Gib nur weiter, was sie wissen will: was die „Grotten“ wirklich sind, wie alt sie sind und woher der Name kommt. **Sprachmittlung:** Gib die Inhalte sinngemäß in eigenen Worten weiter, nicht Wort für Wort übersetzen.
+?frei de | Du machst mit deiner Familie Urlaub am Gardasee. Deine Oma kann kein Italienisch. Sie hat das Schild „Grotte di Catullo“ gesehen und fragt dich: „Sind das echte Höhlen? Und was hat dieser Catull damit zu tun?“ Schreib ihr eine kurze Nachricht auf Deutsch (etwa 70–100 Wörter). Gib nur weiter, was sie wissen will: was die „Grotten“ wirklich sind, wie alt sie sind und woher der Name kommt. **Sprachmittlung:** Gib die Inhalte sinngemäß in eigenen Worten weiter, nicht Wort für Wort übersetzen.
 Liebe Oma, nein, echte Höhlen sind das nicht! Es sind die Ruinen einer riesigen römischen Villa, der größten und prächtigsten Privatvilla in ganz Norditalien.
 Gebaut wurde sie um die Zeitenwende, zur Zeit von Kaiser Augustus. Im 3. Jahrhundert nach Christus wurde sie verlassen.
 „Grotten“ heißen die Ruinen seit der Renaissance, weil man in die eingestürzten, zugewachsenen Räume wie in Höhlen hineingehen konnte.
@@ -48,7 +48,7 @@ Dal XVI secolo l’importanza di Sirmione come postazione difensiva diminuì a f
 Il bacino interno fu interrato dall’accumulo di detriti nel corso dei secoli, per diventare completamente calpestabile nell’Ottocento. Solo in seguito agli interventi di restauro iniziati nel 1919 tornò ad accogliere l’acqua del lago al suo interno, per essere aperta ufficialmente al pubblico nel marzo 2018 […].
 #quelle https://cultura.gov.it/luogo/castello-scaligero-di-sirmione | Ministero della Cultura | Castello scaligero di Sirmione | cultura.gov.it | 2026-11-04 | Text: Ministero della Cultura, „Castello scaligero di Sirmione“, cultura.gov.it (zuletzt aktualisiert 04.11.2026), abgerufen am 23.12.2026. Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht. Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/deed.it), laut Note legali von cultura.gov.it.
 #pruefstand unchecked
-?frei | Eure Klasse fährt an den Gardasee. Für das deutsche Programmheft schreibst du einen kurzen Infotext zur Burg von Sirmione (etwa 70–100 Wörter). Deine Mitschülerinnen und Mitschüler sollen erfahren: Wer hat die Burg wann gebaut? Wozu diente der Hafen? Was ist daran heute besonders? **Sprachmittlung:** Gib die Inhalte sinngemäß in eigenen Worten weiter, nicht Wort für Wort übersetzen.
+?frei de | Eure Klasse fährt an den Gardasee. Für das deutsche Programmheft schreibst du einen kurzen Infotext zur Burg von Sirmione (etwa 70–100 Wörter). Deine Mitschülerinnen und Mitschüler sollen erfahren: Wer hat die Burg wann gebaut? Wozu diente der Hafen? Was ist daran heute besonders? **Sprachmittlung:** Gib die Inhalte sinngemäß in eigenen Worten weiter, nicht Wort für Wort übersetzen.
 Die Scaligerburg von Sirmione
 Die Burg ist nach der Familie della Scala benannt, die von 1259 bis 1387 über Verona herrschte. Gebaut wurde sie etwa zwischen 1360 und 1380, nach einem einheitlichen Plan und zusammen mit einem befestigten Hafen für die Flotte.
 Dieser Hafen ist das Besondere: Er umschließt bis heute ein kleines Stück des Sees. Über die Jahrhunderte füllte er sich mit Ablagerungen, im 19. Jahrhundert konnte man ihn sogar zu Fuß betreten. Erst durch die Restaurierungen ab 1919 kam das Wasser zurück. Seit März 2018 ist der Hafen für Besucher geöffnet.

@@ -1,0 +1,67 @@
+#!buch series=Corso_daje volume=5 grade=12 cefr=B2 prefix=it12
+## Build 12-echtetexte · Leseverstehen mit echten Texten (it.wikipedia, CC BY-SA 4.0). Nur wörtliche Auszüge, Kürzungen mit […] markiert.
+@thema leseverstehen | Lehrplan · Leseverstehen |  | Leseverstehen (testi autentici) | 7
+#lehrplan Jgst. 12 · Leseverstehen: authentische Sachtexte zu Geschichte und Institutionen (Autonomie Südtirols)
+#regel
+**Leggere un testo autentico:** non devi capire ogni parola.
+- Leggi prima il titolo e le domande: che cosa devi cercare?
+- Leggi il testo una volta per capire il senso generale.
+- Poi cerca nel testo i passaggi che rispondono alle domande.
+- Vero o falso: trova la frase del testo che lo dimostra.
+- Domande aperte: rispondi con parole tue, in frasi complete.
+#regel-de
+**Echte Texte lesen:** Du musst nicht jedes Wort verstehen.
+- Lies zuerst Überschrift und Aufgaben: Was sollst du herausfinden?
+- Lies den Text einmal, um den Gesamtsinn zu erfassen.
+- Such dann gezielt die Stellen, die die Fragen beantworten.
+- Richtig oder falsch: Finde den Satz im Text, der es belegt.
+- Offene Fragen: Antworte in eigenen Worten und in ganzen Sätzen.
+
+%übung schwer | Lo Statuto speciale del Trentino-Alto Adige
+#text Lo Statuto speciale per il Trentino-Alto Adige (Wikipedia, gekürzt)
+Lo Statuto speciale per il Trentino-Alto Adige è la legge fondamentale dell'autonomia regionale del Trentino-Alto Adige. […]
+
+Lo Statuto è stato approvato con legge costituzionale 26 febbraio 1948, n. 5 ed è entrato in vigore nel 1948. Esso regola unitariamente tre ordinamenti autonomi, collegati fra loro: la Regione autonoma Trentino-Alto Adige/Südtirol, la Provincia autonoma di Trento e la Provincia autonoma di Bolzano.
+
+Alla fine della seconda guerra mondiale, il 5 settembre 1946, viene firmato da Italia e Austria l'accordo De Gasperi-Gruber con lo scopo di garantire una maggior tutela alla minoranza tedesca attraverso la concessione di forme particolari di autonomia. Il quadro entro cui l'accordo deve realizzarsi non è precisato, troverà una prima attuazione con lo statuto speciale per il Trentino-Alto Adige del 1948.
+
+L'applicazione dello statuto, che attribuisce un ruolo preponderante alla regione, fa sorgere problemi soprattutto in relazione alla reale capacità di autonomia e di autogoverno della provincia di Bolzano, la cui popolazione di lingua tedesca è minoranza in ambito regionale: la questione altoatesina si sviluppa infatti in una controversia internazionale fra Italia e Austria che viene affrontata e discussa anche dall'Assemblea generale delle Nazioni Unite (con l'approvazione di due risoluzioni: la 1497 nel 1960 e la 1661 nel 1961). Negli anni cinquanta e sessanta essa segna momenti di contrapposizione e di forte tensione, e trova una via di soluzione solo alla fine del decennio con l'approvazione di un Pacchetto per l'Alto Adige contenente 137 misure normative o amministrative (corredato da un calendario operativo).
+
+L'approvazione del Pacchetto apre la strada per una revisione dello statuto speciale, che viene approvata dal Parlamento con la legge costituzionale 10 novembre 1971, n. 1 con la maggioranza qualificata dei due terzi. […]
+
+L'attuazione completa del Pacchetto risale al giugno del 1992, dopo uno scambio di note fra Italia e Austria, con il rilascio da parte di quest'ultima della quietanza liberatoria e la notifica della chiusura della controversia altoatesina alle Nazioni unite.
+#quelle https://it.wikipedia.org/w/index.php?title=Statuto_speciale_per_il_Trentino-Alto_Adige&oldid=151338089 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Statuto speciale per il Trentino-Alto Adige | Wikipedia (it.wikipedia.org) | 2026-06-29 | Text: Voce „Statuto speciale per il Trentino-Alto Adige“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. Juni 2026, Version 151338089: https://it.wikipedia.org/w/index.php?title=Statuto_speciale_per_il_Trentino-Alto_Adige&oldid=151338089, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Statuto_speciale_per_il_Trentino-Alto_Adige&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Che cosa regola lo Statuto speciale? || Was regelt das Sonderstatut?
+* Tre ordinamenti autonomi: la Regione e le Province autonome di Trento e di Bolzano.
+- Soltanto la Provincia autonoma di Bolzano.
+- I rapporti commerciali tra Italia e Austria.
+>> Esso regola unitariamente tre ordinamenti autonomi
+! Regione, Provincia di Trento e Provincia di Bolzano. || Region, Provinz Trient und Provinz Bozen.
+
+?vf | L’accordo De Gasperi-Gruber voleva tutelare meglio la minoranza di lingua tedesca. || Richtig oder falsch? Das De-Gasperi-Gruber-Abkommen sollte die deutschsprachige Minderheit besser schützen.
+vero
+>> con lo scopo di garantire una maggior tutela alla minoranza tedesca
+! Vero. Nel testo: «con lo scopo di garantire una maggior tutela alla minoranza tedesca». L’accordo fu firmato da Italia e Austria nel 1946. || Richtig. Italien und Österreich unterzeichneten das Abkommen 1946.
+
+?vf | Lo Statuto del 1948 ha risolto subito i problemi della provincia di Bolzano. || Richtig oder falsch? Das Statut von 1948 löste die Probleme der Provinz Bozen sofort.
+falso
+>> fa sorgere problemi soprattutto in relazione alla reale capacità di autonomia e di autogoverno della provincia di Bolzano
+! Falso. Nel testo: «fa sorgere problemi soprattutto in relazione alla reale capacità di autonomia e di autogoverno della provincia di Bolzano». Ne nacque una controversia internazionale fra Italia e Austria. || Falsch. Es entstand sogar ein internationaler Streit zwischen Italien und Österreich.
+
+?frei | Spiega perché con il primo Statuto la popolazione di lingua tedesca si sentiva poco tutelata. || Erkläre (auf Italienisch), warum sich die deutschsprachige Bevölkerung mit dem ersten Statut wenig geschützt fühlte.
+Lo Statuto del 1948 dava il ruolo più importante alla Regione. Nella Regione intera, però, i cittadini di lingua tedesca erano una minoranza, perché vivevano soprattutto nella provincia di Bolzano. Così questa provincia aveva poca autonomia reale e poche possibilità di governarsi da sola.
+Zeilen: 5
+! Il punto chiave: la regione aveva più potere della provincia, e nella regione i germanofoni erano minoranza. || Kern: Die Region hatte mehr Gewicht als die Provinz, und in der Region waren die Deutschsprachigen in der Minderheit.
+
+?mc | Che cosa succede nel 1992? || Was geschieht 1992?
+- Il Parlamento italiano approva il primo Statuto speciale.
+* Dopo l’attuazione del Pacchetto, alle Nazioni Unite viene notificata la chiusura della controversia.
+- L’Assemblea generale dell’ONU approva la prima risoluzione sull’Alto Adige.
+>> la notifica della chiusura della controversia altoatesina alle Nazioni unite
+! Le risoluzioni ONU sono del 1960 e del 1961, il primo Statuto del 1948. || Die UN-Resolutionen stammen von 1960 und 1961, das erste Statut von 1948.
+
+?frei | Riassumi in tre o quattro frasi come si è arrivati all’autonomia attuale (dal 1946 al 1992). || Fasse in drei bis vier Sätzen zusammen (auf Italienisch), wie es zur heutigen Autonomie kam (1946 bis 1992).
+Nel 1946 Italia e Austria firmano l’accordo De Gasperi-Gruber per tutelare la minoranza tedesca; nel 1948 nasce il primo Statuto speciale. Poiché la provincia di Bolzano ha poca autonomia, nasce una controversia internazionale, discussa anche all’ONU. Alla fine degli anni sessanta si approva il «Pacchetto» con 137 misure e nel 1971 lo Statuto viene riformato. Nel 1992, dopo l’attuazione completa del Pacchetto, la controversia viene dichiarata chiusa.
+Zeilen: 6
+! Controlla l’ordine cronologico e i connettivi (poiché, alla fine, dopo). || Prüfe die zeitliche Reihenfolge und die Konnektoren (poiché, alla fine, dopo).

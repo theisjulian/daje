@@ -1,0 +1,67 @@
+#!buch series=Corso_daje volume=6 grade=13 cefr=B2 prefix=it13
+## Build 12-echtetexte · Leseverstehen mit echten Texten (it.wikipedia, CC BY-SA 4.0). Nur wörtliche Auszüge, Kürzungen mit […] markiert.
+@thema leseverstehen | Lehrplan · Leseverstehen |  | Leseverstehen (testi autentici) | 7
+#lehrplan Jgst. 13 · Leseverstehen (Abitur): authentische Sachtexte zur Migration verstehen, Aussagen belegen
+#regel
+**Leggere un testo autentico:** non devi capire ogni parola.
+- Leggi prima il titolo e le domande: che cosa devi cercare?
+- Leggi il testo una volta per capire il senso generale.
+- Poi cerca nel testo i passaggi che rispondono alle domande.
+- Vero o falso: trova la frase del testo che lo dimostra.
+- Domande aperte: rispondi con parole tue, in frasi complete.
+#regel-de
+**Echte Texte lesen:** Du musst nicht jedes Wort verstehen.
+- Lies zuerst Überschrift und Aufgaben: Was sollst du herausfinden?
+- Lies den Text einmal, um den Gesamtsinn zu erfassen.
+- Such dann gezielt die Stellen, die die Fragen beantworten.
+- Richtig oder falsch: Finde den Satz im Text, der es belegt.
+- Offene Fragen: Antworte in eigenen Worten und in ganzen Sätzen.
+
+%übung schwer | L’emigrazione italiana nel secondo Novecento e oggi
+#text Emigrazione italiana (Wikipedia, gekürzt)
+L'emigrazione italiana della seconda metà del XX secolo ebbe invece come destinazione soprattutto le nazioni europee in crescita economica. A partire dagli anni quaranta il flusso emigratorio italiano si diresse principalmente in Svizzera e in Belgio, mentre dal decennio successivo, tra le mete predilette, si aggiunsero la Francia e la Germania. Questi Paesi erano considerati da molti, al momento della partenza, come una meta temporanea – spesso solo per alcuni mesi – nella quale lavorare e guadagnare per costruire poi un futuro migliore in Italia. Questo fenomeno si verificò soprattutto a partire dagli anni settanta del Novecento, periodo che fu contraddistinto dal ritorno in patria di molti emigrati italiani.
+
+Lo Stato italiano firmò nel 1955 un patto di emigrazione con la Germania con il quale si garantiva il reciproco impegno in materia di movimenti migratori e che portò quasi tre milioni di italiani a varcare la frontiera in cerca di lavoro. […]
+
+Tra la fine del XX secolo e l'inizio del successivo si è molto attenuato il flusso di emigrati italiani nel mondo. Tuttavia, in seguito agli effetti della grave crisi economica che ha avuto inizio nel 2007, dalla fine degli anni duemiladieci è ripartito un flusso continuo di espatri, numericamente inferiore ai due precedenti, che interessa principalmente i giovani, spesso laureati, tant'è che viene definito come una "fuga di cervelli".
+
+In particolare tale flusso è principalmente diretto verso la Germania, dove sono giunti, solo nel 2012, oltre 35.000 italiani, ma anche verso altri Paesi come il Regno Unito, la Francia, la Svizzera, il Canada, l'Australia, gli Stati Uniti d'America e i Paesi sudamericani. […]
+
+Il fenomeno della cosiddetta "nuova emigrazione" causata dalla grave crisi economica riguarda peraltro tutti i Paesi del sud Europa come Spagna, Portogallo e Grecia (oltre all'Irlanda e alla Francia) che registrano analoghe, se non maggiori, tendenze emigratorie. È opinione diffusa che i luoghi dove non si registrino mutamenti strutturali nelle politiche economico-sociali siano quelli più soggetti all'aumento di questo flusso emigratorio. Per quanto riguarda l'Italia è anche significativo il fatto che tali flussi non riguardino più soltanto le regioni del meridione italiano, ma anche quelle del nord, come Lombardia ed Emilia-Romagna.
+
+Si tratta di nuovo tipo di emigrazione, molto diversa da quella storica. Non è quindi riconducibile, per tipologia, ai flussi migratori dei secoli scorsi. […]
+#quelle https://it.wikipedia.org/w/index.php?title=Emigrazione_italiana&oldid=153337259 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Emigrazione italiana | Wikipedia (it.wikipedia.org) | 2026-11-12 | Text: Voce „Emigrazione italiana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 12. November 2026, Version 153337259: https://it.wikipedia.org/w/index.php?title=Emigrazione_italiana&oldid=153337259, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Emigrazione_italiana&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Verso quali paesi andavano soprattutto gli emigrati italiani nella seconda metà del Novecento? || In welche Länder gingen italienische Auswanderer in der zweiten Hälfte des 20. Jahrhunderts vor allem?
+- Soprattutto verso le Americhe e l’Australia.
+- Soprattutto verso il Regno Unito e l’Irlanda.
+* Verso i paesi europei in crescita economica, come Svizzera, Belgio, Francia e Germania.
+>> ebbe invece come destinazione soprattutto le nazioni europee in crescita economica
+! Prima Svizzera e Belgio, dagli anni cinquanta anche Francia e Germania. || Zuerst in die Schweiz und nach Belgien, ab den 1950er Jahren auch nach Frankreich und Deutschland.
+
+?vf | Molti emigrati pensavano di restare all’estero per sempre. || Richtig oder falsch? Viele Auswanderer wollten für immer im Ausland bleiben.
+falso
+>> come una meta temporanea
+! Falso. Nel testo: «come una meta temporanea». Molti volevano guadagnare e poi costruirsi un futuro in Italia; dagli anni settanta molti tornarono. || Falsch. Viele wollten Geld verdienen und sich dann eine Zukunft in Italien aufbauen; ab den 1970er Jahren kehrten viele zurück.
+
+?vf | L’accordo del 1955 con la Germania portò quasi tre milioni di italiani a passare la frontiera. || Richtig oder falsch? Das Abkommen von 1955 mit Deutschland brachte fast drei Millionen Italiener über die Grenze.
+vero
+>> portò quasi tre milioni di italiani a varcare la frontiera in cerca di lavoro
+! Vero. Nel testo: «portò quasi tre milioni di italiani a varcare la frontiera in cerca di lavoro». || Richtig. Sie gingen auf Arbeitssuche.
+
+?mc | Chi emigra soprattutto oggi? || Wer wandert heute vor allem aus?
+- Soprattutto pensionati.
+- Soprattutto lavoratori senza formazione del Sud.
+* Giovani, spesso laureati.
+>> interessa principalmente i giovani, spesso laureati
+! Per questo si parla di «fuga di cervelli». || Deshalb spricht man von „Abwanderung der Klügsten“ („fuga di cervelli“, Braindrain).
+
+?vf | La «nuova emigrazione» riguarda solo le regioni del Sud. || Richtig oder falsch? Die „neue Auswanderung“ betrifft nur die Regionen im Süden.
+falso
+>> non riguardino più soltanto le regioni del meridione italiano, ma anche quelle del nord
+! Falso. Nel testo: «non riguardino più soltanto le regioni del meridione italiano, ma anche quelle del nord». Il testo cita Lombardia ed Emilia-Romagna. || Falsch. Der Text nennt auch die Lombardei und die Emilia-Romagna.
+
+?frei | Confronta l’emigrazione degli anni cinquanta e sessanta con la «nuova emigrazione»: indica almeno tre differenze. || Vergleiche die Auswanderung der 1950er/60er Jahre mit der „neuen Auswanderung“ (auf Italienisch): Nenne mindestens drei Unterschiede.
+Negli anni cinquanta e sessanta gli italiani partivano per lavorare nei paesi europei in crescita, soprattutto Svizzera, Belgio, Francia e Germania, spesso grazie ad accordi tra Stati come quello del 1955. Molti volevano restare solo per un periodo e poi tornare. Oggi, invece, il flusso è nato dalla crisi economica iniziata nel 2007, è numericamente più piccolo e riguarda soprattutto giovani laureati («fuga di cervelli»). Inoltre non parte più solo il Sud, ma anche il Nord, e le mete sono più varie, anche fuori dall’Europa.
+Zeilen: 7
+! Differenze possibili: causa (boom / crisi), chi parte (lavoratori / giovani laureati), da dove (Sud / anche Nord), numeri, mete. || Mögliche Unterschiede: Ursache (Boom / Krise), wer geht (Arbeiter / junge Akademiker), woher (Süden / auch Norden), Zahl, Ziele.

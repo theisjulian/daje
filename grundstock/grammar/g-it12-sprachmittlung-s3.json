@@ -1,0 +1,78 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-sprachmittlung-s3",
+ "title": "Il programma Erasmus",
+ "language": "it",
+ "level": "B2",
+ "description": "Sprachmittlung · Il programma Erasmus · livello difficile.",
+ "topics": [
+  "Sprachmittlung",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Quinto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Artikel „Erasmus-Programm“. In: Wikipedia – Die freie Enzyklopädie (de.wikipedia.org), Bearbeitungsstand 29. November 2026, Version 272602038: https://de.wikipedia.org/w/index.php?title=Erasmus-Programm&oldid=272602038, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://de.wikipedia.org/w/index.php?title=Erasmus-Programm&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://de.wikipedia.org/w/index.php?title=Erasmus-Programm&oldid=272602038",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://de.wikipedia.org/w/index.php?title=Erasmus-Programm&oldid=272602038",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Erasmus-Programm",
+    "site": "Wikipedia (de.wikipedia.org)",
+    "date": "2026-11-29"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Sprachmittlung"
+  },
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "sprachmittlung"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Deutsch → Italienisch wie im Abitur, Italienisch → Deutsch als Vorübung"
+ },
+ "grammar": {
+  "topic": "it12-sprachmittlung",
+  "topicTitle": "Sprachmittlung",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 63,
+  "rule": "**Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.\n- Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?\n- Nel testo cerca solo le informazioni utili per il destinatario. Il resto lo lasci fuori.\n- Spiega le parole difficili, i nomi e le date che il destinatario non conosce.\n- Scrivi in breve: di solito il tuo testo è molto più corto dell’originale (circa un terzo).",
+  "ruleHelp": "**Sprachmittlung:** Gib die Inhalte **sinngemäß in eigenen Worten** weiter, nicht Wort für Wort übersetzen.\n- Lies zuerst die Aufgabe: Wer liest deinen Text? Was will die Person wissen? Welche Textsorte schreibst du (Nachricht, E-Mail, Blogbeitrag, Infotext)?\n- Such im Text nur, was für diese Person wichtig ist. Alles andere lässt du weg.\n- Erkläre Begriffe, Namen und Zeitangaben, die die Person nicht kennt, statt sie nur zu übersetzen.\n- Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Il giornalino della scuola partner di Torino prepara un numero speciale su «I giovani e l’Europa». La redazione ti chiede un breve articolo sul programma Erasmus, visto da una fonte tedesca. Basandoti sulle informazioni del testo tedesco, scrivi l’articolo (circa 100 parole). Presenta l’origine del programma, come funzionava e quali effetti ha avuto sulla vita degli studenti. **Mediazione:** riferisci il contenuto con parole tue, non tradurre parola per parola. (Testo tedesco: circa 257 parole.)",
+   "promptHelp": "Die Schülerzeitung der Partnerschule in Turin bereitet eine Sonderausgabe „Jugend und Europa“ vor. Die Redaktion bittet dich um einen kurzen Artikel über das Erasmus-Programm aus Sicht einer deutschen Quelle. Schreib den Artikel auf der Grundlage des deutschen Textes auf Italienisch (etwa 100 Wörter). Stelle dar, wie das Programm entstanden ist, wie es funktionierte und welche Folgen es für das Leben der Studierenden hatte. Sinngemäß, nicht Wort für Wort (Text: etwa 257 Wörter).",
+   "explanation": "Controlla: (1) **Contenuto:** anno e origine del nome, il ruolo di Sofia Corradi, riconoscimento degli esami e borsa, i risultati dello studio del 2014, Erasmus+. (2) **Tipo di testo e destinatario:** articolo per un giornalino: titolo e testo breve; per lettori italiani è interessante il ruolo di Sofia Corradi. (3) **Parole tue:** spieghi che cosa sono i crediti ECTS solo quanto serve; riassumi le cifre (un terzo, più bassa) invece di copiarle tutte. (4) **Lingua:** imperfetto per descrivere come funzionava, passato prossimo per i fatti; «secondo» per citare lo studio.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Jahr und Namensherkunft, Rolle von Sofia Corradi, Anerkennung der Leistungen und Zuschuss, Ergebnisse der Studie von 2014, Erasmus+. (2) **Textsorte, Situation, Adressat:** Artikel für eine Schülerzeitung: Überschrift und kurzer Text; für italienische Leser ist die Rolle Sofia Corradis interessant. (3) **Eigene Worte und Erklärungen:** ECTS nur so weit erklärt, wie nötig; Zahlen zusammengefasst (ein Drittel, niedriger) statt alle abgeschrieben. (4) **Sprache:** imperfetto für „wie es funktionierte“, passato prossimo für Ereignisse; „secondo“ zum Zitieren der Studie. Im Abitur zählt die Sprachmittlung zu 40 % nach Inhalt und zu 60 % nach Sprache.",
+   "type": "open_answer",
+   "modelAnswer": "Erasmus: più di una borsa di studio\nIl programma Erasmus dell’Unione europea è nato nel 1987. Il nome ricorda l’umanista Erasmo da Rotterdam ed è anche una sigla inglese. Tra le persone che l’hanno sostenuto c’era una pedagogista italiana, Sofia Corradi.\nGli studenti di un’università partecipante potevano passare un periodo all’estero; gli esami sostenuti lì venivano riconosciuti grazie ai crediti ECTS. In Germania la borsa era di circa 200 euro al mese.\nGli effetti? Secondo uno studio del 2014, un ex studente Erasmus su tre ha un partner di un altro paese, e cinque anni dopo la laurea la disoccupazione è più bassa. Dal 2014 il programma si chiama Erasmus+.",
+   "lines": 10
+  }
+ ],
+ "reading": {
+  "title": "Erasmus-Programm (Wikipedia, gekürzt)",
+  "text": "Das Erasmus-Programm war ein Förderprogramm der Europäischen Union. Sein Name erinnert an Erasmus von Rotterdam, einen europäisch gebildeten Humanisten der Renaissance. Es wurde zum weltweit größten Förderprogramm für Auslandsaufenthalte an Universitäten und finanzierte in seinen ersten rund 15 Jahren etwa 1 Million Stipendien. […]\n\nDer Name des Programms entstand als Abkürzung von EuRopean Community Action Scheme for the Mobility of University Students. Zu den Personen, die sich für das Programm einsetzten, gehörte die italienische Erziehungswissenschaftlerin Sofia Corradi. Der Rat der Europäischen Union beschloss es am 15. Juni 1987 mit dem Beschluss 87/327/EWG.\n\nZentrale Bestandteile waren die Anerkennung von Studienleistungen im Ausland anhand des European Credit Transfer Systems (ECTS) und die finanzielle Unterstützung von Austauschstudenten. Gefördert werden konnten Studienaufenthalte, Auslandspraktika im Rahmen des Studiums, Lehraufenthalte sowie Fortbildungen für sonstige Hochschulbeschäftigte. Das Erasmus-Programm stand allen Studierenden offen, die an einer teilnehmenden Hochschule regulär studierten. Entsprechendes galt für das Lehr- und Verwaltungspersonal. Voraussetzung war allerdings, dass die entsendende und die aufnehmende Hochschule eine entsprechende Vereinbarung hatten. […]\n\n[…] Für Deutschland betrug der übliche Zuschuss für einen Auslandsaufenthalt zuletzt etwa 200 Euro pro Person und Monat. […]\n\nEiner 2014 veröffentlichten Untersuchung zufolge hatten 33 % der ehemaligen Erasmus-Studierenden einen Partner oder eine Partnerin anderer Staatsangehörigkeit. Unter Studierenden ohne Auslandsaufenthalt waren es 13 %. 27 % der Erasmus-Studierenden lernten ihre spätere Partnerin oder ihren späteren Partner während des Auslandsaufenthalts kennen. Fünf Jahre nach dem Studienabschluss lag die Arbeitslosenquote ehemaliger Erasmus-Studierender in der Untersuchung um 23 % niedriger als bei Studierenden ohne Auslandsaufenthalt.\n\n2014 wurden mehrere EU-Bildungs- und Jugendprogramme im gemeinsamen Programm Erasmus+ (gesprochen: Erasmus Plus) zusammengeführt.",
+  "language": "de"
+ },
+ "reviewStatus": "unchecked"
+}

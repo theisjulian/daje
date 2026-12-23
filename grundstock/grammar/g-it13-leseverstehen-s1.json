@@ -1,0 +1,155 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-leseverstehen-s1",
+ "title": "L’emigrazione italiana nel secondo Novecento e oggi",
+ "language": "it",
+ "level": "B2",
+ "description": "Leseverstehen (testi autentici) · L’emigrazione italiana nel secondo Novecento e oggi · livello difficile.",
+ "topics": [
+  "Leseverstehen (testi autentici)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Voce „Emigrazione italiana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 12. November 2026, Version 153337259: https://it.wikipedia.org/w/index.php?title=Emigrazione_italiana&oldid=153337259, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Emigrazione_italiana&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Emigrazione_italiana&oldid=153337259",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Emigrazione_italiana&oldid=153337259",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Emigrazione italiana",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-12"
+   }
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Leseverstehen"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "leseverstehen"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Leseverstehen (Abitur): authentische Sachtexte zur Migration verstehen, Aussagen belegen"
+ },
+ "grammar": {
+  "topic": "it13-leseverstehen",
+  "topicTitle": "Leseverstehen (testi autentici)",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 71,
+  "rule": "**Leggere un testo autentico:** non devi capire ogni parola.\n- Leggi prima il titolo e le domande: che cosa devi cercare?\n- Leggi il testo una volta per capire il senso generale.\n- Poi cerca nel testo i passaggi che rispondono alle domande.\n- Vero o falso: trova la frase del testo che lo dimostra.\n- Domande aperte: rispondi con parole tue, in frasi complete.",
+  "ruleHelp": "**Echte Texte lesen:** Du musst nicht jedes Wort verstehen.\n- Lies zuerst Überschrift und Aufgaben: Was sollst du herausfinden?\n- Lies den Text einmal, um den Gesamtsinn zu erfassen.\n- Such dann gezielt die Stellen, die die Fragen beantworten.\n- Richtig oder falsch: Finde den Satz im Text, der es belegt.\n- Offene Fragen: Antworte in eigenen Worten und in ganzen Sätzen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Verso quali paesi andavano soprattutto gli emigrati italiani nella seconda metà del Novecento?",
+   "evidence": "ebbe invece come destinazione soprattutto le nazioni europee in crescita economica",
+   "promptHelp": "In welche Länder gingen italienische Auswanderer in der zweiten Hälfte des 20. Jahrhunderts vor allem?",
+   "explanation": "Prima Svizzera e Belgio, dagli anni cinquanta anche Francia e Germania.",
+   "explanationHelp": "Zuerst in die Schweiz und nach Belgien, ab den 1950er Jahren auch nach Frankreich und Deutschland.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Soprattutto verso le Americhe e l’Australia."
+    },
+    {
+     "id": "o2",
+     "text": "Soprattutto verso il Regno Unito e l’Irlanda."
+    },
+    {
+     "id": "o3",
+     "text": "Verso i paesi europei in crescita economica, come Svizzera, Belgio, Francia e Germania."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q2",
+   "prompt": "Molti emigrati pensavano di restare all’estero per sempre.",
+   "evidence": "come una meta temporanea",
+   "promptHelp": "Richtig oder falsch? Viele Auswanderer wollten für immer im Ausland bleiben.",
+   "explanation": "Falso. Nel testo: «come una meta temporanea». Molti volevano guadagnare e poi costruirsi un futuro in Italia; dagli anni settanta molti tornarono.",
+   "explanationHelp": "Falsch. Viele wollten Geld verdienen und sich dann eine Zukunft in Italien aufbauen; ab den 1970er Jahren kehrten viele zurück.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q3",
+   "prompt": "L’accordo del 1955 con la Germania portò quasi tre milioni di italiani a passare la frontiera.",
+   "evidence": "portò quasi tre milioni di italiani a varcare la frontiera in cerca di lavoro",
+   "promptHelp": "Richtig oder falsch? Das Abkommen von 1955 mit Deutschland brachte fast drei Millionen Italiener über die Grenze.",
+   "explanation": "Vero. Nel testo: «portò quasi tre milioni di italiani a varcare la frontiera in cerca di lavoro».",
+   "explanationHelp": "Richtig. Sie gingen auf Arbeitssuche.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q4",
+   "prompt": "Chi emigra soprattutto oggi?",
+   "evidence": "interessa principalmente i giovani, spesso laureati",
+   "promptHelp": "Wer wandert heute vor allem aus?",
+   "explanation": "Per questo si parla di «fuga di cervelli».",
+   "explanationHelp": "Deshalb spricht man von „Abwanderung der Klügsten“ („fuga di cervelli“, Braindrain).",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Soprattutto pensionati."
+    },
+    {
+     "id": "o2",
+     "text": "Soprattutto lavoratori senza formazione del Sud."
+    },
+    {
+     "id": "o3",
+     "text": "Giovani, spesso laureati."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q5",
+   "prompt": "La «nuova emigrazione» riguarda solo le regioni del Sud.",
+   "evidence": "non riguardino più soltanto le regioni del meridione italiano, ma anche quelle del nord",
+   "promptHelp": "Richtig oder falsch? Die „neue Auswanderung“ betrifft nur die Regionen im Süden.",
+   "explanation": "Falso. Nel testo: «non riguardino più soltanto le regioni del meridione italiano, ma anche quelle del nord». Il testo cita Lombardia ed Emilia-Romagna.",
+   "explanationHelp": "Falsch. Der Text nennt auch die Lombardei und die Emilia-Romagna.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q6",
+   "prompt": "Confronta l’emigrazione degli anni cinquanta e sessanta con la «nuova emigrazione»: indica almeno tre differenze.",
+   "promptHelp": "Vergleiche die Auswanderung der 1950er/60er Jahre mit der „neuen Auswanderung“ (auf Italienisch): Nenne mindestens drei Unterschiede.",
+   "explanation": "Differenze possibili: causa (boom / crisi), chi parte (lavoratori / giovani laureati), da dove (Sud / anche Nord), numeri, mete.",
+   "explanationHelp": "Mögliche Unterschiede: Ursache (Boom / Krise), wer geht (Arbeiter / junge Akademiker), woher (Süden / auch Norden), Zahl, Ziele.",
+   "type": "open_answer",
+   "modelAnswer": "Negli anni cinquanta e sessanta gli italiani partivano per lavorare nei paesi europei in crescita, soprattutto Svizzera, Belgio, Francia e Germania, spesso grazie ad accordi tra Stati come quello del 1955. Molti volevano restare solo per un periodo e poi tornare. Oggi, invece, il flusso è nato dalla crisi economica iniziata nel 2007, è numericamente più piccolo e riguarda soprattutto giovani laureati («fuga di cervelli»). Inoltre non parte più solo il Sud, ma anche il Nord, e le mete sono più varie, anche fuori dall’Europa.",
+   "lines": 7
+  }
+ ],
+ "reading": {
+  "title": "Emigrazione italiana (Wikipedia, gekürzt)",
+  "text": "L'emigrazione italiana della seconda metà del XX secolo ebbe invece come destinazione soprattutto le nazioni europee in crescita economica. A partire dagli anni quaranta il flusso emigratorio italiano si diresse principalmente in Svizzera e in Belgio, mentre dal decennio successivo, tra le mete predilette, si aggiunsero la Francia e la Germania. Questi Paesi erano considerati da molti, al momento della partenza, come una meta temporanea – spesso solo per alcuni mesi – nella quale lavorare e guadagnare per costruire poi un futuro migliore in Italia. Questo fenomeno si verificò soprattutto a partire dagli anni settanta del Novecento, periodo che fu contraddistinto dal ritorno in patria di molti emigrati italiani.\n\nLo Stato italiano firmò nel 1955 un patto di emigrazione con la Germania con il quale si garantiva il reciproco impegno in materia di movimenti migratori e che portò quasi tre milioni di italiani a varcare la frontiera in cerca di lavoro. […]\n\nTra la fine del XX secolo e l'inizio del successivo si è molto attenuato il flusso di emigrati italiani nel mondo. Tuttavia, in seguito agli effetti della grave crisi economica che ha avuto inizio nel 2007, dalla fine degli anni duemiladieci è ripartito un flusso continuo di espatri, numericamente inferiore ai due precedenti, che interessa principalmente i giovani, spesso laureati, tant'è che viene definito come una \"fuga di cervelli\".\n\nIn particolare tale flusso è principalmente diretto verso la Germania, dove sono giunti, solo nel 2012, oltre 35.000 italiani, ma anche verso altri Paesi come il Regno Unito, la Francia, la Svizzera, il Canada, l'Australia, gli Stati Uniti d'America e i Paesi sudamericani. […]\n\nIl fenomeno della cosiddetta \"nuova emigrazione\" causata dalla grave crisi economica riguarda peraltro tutti i Paesi del sud Europa come Spagna, Portogallo e Grecia (oltre all'Irlanda e alla Francia) che registrano analoghe, se non maggiori, tendenze emigratorie. È opinione diffusa che i luoghi dove non si registrino mutamenti strutturali nelle politiche economico-sociali siano quelli più soggetti all'aumento di questo flusso emigratorio. Per quanto riguarda l'Italia è anche significativo il fatto che tali flussi non riguardino più soltanto le regioni del meridione italiano, ma anche quelle del nord, come Lombardia ed Emilia-Romagna.\n\nSi tratta di nuovo tipo di emigrazione, molto diversa da quella storica. Non è quindi riconducibile, per tipologia, ai flussi migratori dei secoli scorsi. […]"
+ },
+ "reviewStatus": "unchecked"
+}

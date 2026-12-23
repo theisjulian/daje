@@ -46,7 +46,7 @@
    "grammatik",
    "sprachmittlung"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Sprachmittlung: Informationen aus einem italienischen Sachtext gezielt auswählen und adressatengerecht auf Deutsch weitergeben"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Sprachmittlung (meist Deutsch → Italienisch, auch umgekehrt): Informationen adressatengerecht weitergeben"
  },
  "grammar": {
   "topic": "it11-sprachmittlung",
@@ -64,7 +64,8 @@
    "explanation": "Prüfe selbst: (1) **Inhalt:** alle drei Fragen beantwortet (Lage, Besonderheit der Bauweise, umstrittener Zweck), dazu Friedrich II. als Bauherr. Farben der Steine, Schlusssteine oder Skulpturenreste braucht Jonas nicht. (2) **Adressat und Zweck:** E-Mail an einen Freund, nach seinen Fragen gegliedert, damit er sie fürs Referat nutzen kann. (3) **Eigene Worte:** Fachwörter erklärt statt übernommen (z. B. „castrum“ = befestigte Burg, „cisterna“ = Zisterne für Regenwasser), „XIII secolo“ als „13. Jahrhundert“. (4) **Sprache:** verständliches, korrektes Deutsch.",
    "type": "open_answer",
    "modelAnswer": "Hallo Jonas,\nhier das Wichtigste zu Castel del Monte:\nLage: Die Burg steht in Apulien, etwa 18 km von der Stadt Andria entfernt, auf der Hochebene der Murgia. Heute wirkt sie abgelegen. Damals lag sie aber nahe an einer wichtigen Verbindung zwischen Andria und Garagnone (bei Gravina) und war ein Knotenpunkt in Friedrichs Netz von Burgen und Verbindungen.\nBauweise: Gebaut wurde sie im 13. Jahrhundert (erstes Dokument von 1240) im Auftrag von Friedrich II. Alles ist achteckig: der Grundriss, der Innenhof und auch die acht Türme an den Ecken. Auf zwei Stockwerken liegen 16 Säle. In manchen Türmen gab es Zisternen für Regenwasser, in anderen Toiletten mit Waschbecken.\nZweck: Das ist bis heute umstritten. „Castrum“ spricht für eine Verteidigungsburg, die aufwendige Ausstattung eher für einen Wohnsitz und einen Ort zum Repräsentieren.\nSeit 1996 gehört die Burg zum UNESCO-Welterbe.\nViel Erfolg beim Referat!",
-   "lines": 12
+   "lines": 12,
+   "answerLanguage": "de"
   }
  ],
  "reading": {

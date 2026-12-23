@@ -1,0 +1,78 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-sprachmittlung-s2",
+ "title": "La formazione duale",
+ "language": "it",
+ "level": "B2",
+ "description": "Sprachmittlung · La formazione duale · livello difficile.",
+ "topics": [
+  "Sprachmittlung",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Quinto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Artikel „Duale Ausbildung“. In: Wikipedia – Die freie Enzyklopädie (de.wikipedia.org), Bearbeitungsstand 3. Dezember 2026, Version 272707978: https://de.wikipedia.org/w/index.php?title=Duale_Ausbildung&oldid=272707978, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://de.wikipedia.org/w/index.php?title=Duale_Ausbildung&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://de.wikipedia.org/w/index.php?title=Duale_Ausbildung&oldid=272707978",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://de.wikipedia.org/w/index.php?title=Duale_Ausbildung&oldid=272707978",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Duale Ausbildung",
+    "site": "Wikipedia (de.wikipedia.org)",
+    "date": "2026-12-03"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Sprachmittlung"
+  },
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "sprachmittlung"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Deutsch → Italienisch wie im Abitur, Italienisch → Deutsch als Vorübung"
+ },
+ "grammar": {
+  "topic": "it12-sprachmittlung",
+  "topicTitle": "Sprachmittlung",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 62,
+  "rule": "**Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.\n- Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?\n- Nel testo cerca solo le informazioni utili per il destinatario. Il resto lo lasci fuori.\n- Spiega le parole difficili, i nomi e le date che il destinatario non conosce.\n- Scrivi in breve: di solito il tuo testo è molto più corto dell’originale (circa un terzo).",
+  "ruleHelp": "**Sprachmittlung:** Gib die Inhalte **sinngemäß in eigenen Worten** weiter, nicht Wort für Wort übersetzen.\n- Lies zuerst die Aufgabe: Wer liest deinen Text? Was will die Person wissen? Welche Textsorte schreibst du (Nachricht, E-Mail, Blogbeitrag, Infotext)?\n- Such im Text nur, was für diese Person wichtig ist. Alles andere lässt du weg.\n- Erkläre Begriffe, Namen und Zeitangaben, die die Person nicht kennt, statt sie nur zu übersetzen.\n- Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Una classe del liceo partner di Verona sta preparando un dibattito sul tema «Scuola e lavoro». Gli studenti ti chiedono come funziona la formazione professionale in Germania. Basandoti sulle informazioni del testo tedesco, scrivi un’e-mail alla classe (circa 130 parole). Spiega come è organizzata la „duale Ausbildung“, come si conclude e quali vantaggi e svantaggi presenta. **Mediazione:** riferisci il contenuto con parole tue, non tradurre parola per parola. (Testo tedesco: circa 360 parole.)",
+   "promptHelp": "Eine Klasse der Partnerschule in Verona bereitet eine Debatte zum Thema „Schule und Arbeit“ vor. Die Schülerinnen und Schüler fragen dich, wie die Berufsausbildung in Deutschland funktioniert. Schreib der Klasse auf der Grundlage des deutschen Textes eine E-Mail auf Italienisch (etwa 130 Wörter). Erkläre, wie die duale Ausbildung organisiert ist, wie sie abgeschlossen wird und welche Vor- und Nachteile sie hat. Sinngemäß, nicht Wort für Wort (Text: etwa 360 Wörter).",
+   "explanation": "Controlla: (1) **Contenuto:** i due luoghi di formazione, il contratto, la divisione della settimana, gli esami, almeno due vantaggi e la critica. Dettagli come il Blockunterricht o i nomi in Austria e Svizzera non servono. (2) **Tipo di testo e destinatario:** e-mail a una classe (voi), con saluto e congedo; le informazioni servono per un dibattito. (3) **Parole tue:** spieghi „duale Ausbildung“ e „Berufsschule“ invece di tradurle parola per parola; strutturi in vantaggi e svantaggi. (4) **Lingua:** connettivi (prima, alla fine, invece, secondo), lessico del lavoro (apprendista, retribuzione, assumere).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** zwei Lernorte, Vertrag, Aufteilung der Woche, Prüfungen, mindestens zwei Vorteile und die Kritik. Blockunterricht oder die Namen in Österreich und der Schweiz sind nicht nötig. (2) **Textsorte, Situation, Adressat:** E-Mail an eine Klasse (voi) mit Anrede und Gruß; die Infos sollen für eine Debatte taugen. (3) **Eigene Worte und Erklärungen:** „duale Ausbildung“ und „Berufsschule“ erklärt statt wörtlich übersetzt; nach Vor- und Nachteilen gegliedert. (4) **Sprache:** Konnektoren (prima, alla fine, invece, secondo), Wortschatz Arbeitswelt (apprendista, retribuzione, assumere). Im Abitur zählt die Sprachmittlung zu 40 % nach Inhalt und zu 60 % nach Sprache.",
+   "type": "open_answer",
+   "modelAnswer": "Cari ragazzi,\nin Germania si può imparare un mestiere con la „duale Ausbildung“, una formazione professionale in due luoghi: un’azienda e una scuola professionale (Berufsschule).\nPrima bisogna firmare un contratto con un’azienda. Lì gli apprendisti lavorano tre o quattro giorni alla settimana e imparano la pratica; uno o due giorni vanno a scuola per la teoria. A metà percorso c’è un esame intermedio, alla fine un esame finale. Il sistema è regolato da una legge nazionale dal 1969.\nI vantaggi: si impara in modo pratico, si conoscono le tecnologie più recenti, si riceve una retribuzione e spesso l’azienda assume l’apprendista. Secondo l’istituto Ifo, per questo la disoccupazione giovanile tedesca è relativamente bassa.\nLo svantaggio: alcune aziende sfruttano gli apprendisti come manodopera a basso costo e insegnano solo una parte del mestiere.\nBuon dibattito!",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Duale Ausbildung (Wikipedia, gekürzt)",
+  "text": "Die duale Ausbildung ist ein System der Berufsausbildung. Die Ausbildung im dualen System erfolgt an zwei Lernorten, dem Betrieb und der Berufsschule, und zeichnet sich durch lernortübergreifende Lernprozesse (Duales Lernen) aus. Personen in der dualen Ausbildung werden als Auszubildende (kurz Azubi in Deutschland) oder als Lehrlinge in Österreich, der Schweiz und Südtirol bezeichnet.\n\nVoraussetzung für eine Berufsausbildung im dualen System ist in Deutschland ein Berufsausbildungsvertrag und in Österreich, der Schweiz und Südtirol (Italien) ein Lehrvertrag mit einem Betrieb. Die folglich zu besuchende Berufsschule ist abhängig vom Ort bzw. von der regionalen Zugehörigkeit des Betriebes. Der größte praktische Teil der Ausbildung wird den Auszubildenden in den Betrieben vermittelt, den theoretischen Teil übernimmt überwiegend die Berufsschule. […]\n\nDie duale Ausbildung wurde in Deutschland 1969 bundesweit einheitlich und unabhängig von der jeweiligen Branche im Berufsbildungsgesetz verankert. […]\n\nDie Ausbildung in den Betrieben findet an drei bis vier Tagen pro Woche statt, an ein bis zwei Tagen (Länderrechtliche Regelungen: je nach Ausbildungsberuf und Ausbildungsjahr) werden Berufsschultage angeboten. Alternativ wird auch Blockunterricht durchgeführt. Das bedeutet, dass der Auszubildende bzw. Lehrling für bis zu acht Wochen am Stück vollständig nur in der Schule ist. […]\n\nWährend der Berufsausbildung ist eine Zwischenprüfung abzulegen, die den Erfolg der bisherigen Ausbildung aufzeigen soll. Diese findet in etwa in der Mitte der Ausbildung statt. Am Ende der Ausbildung steht die Abschlussprüfung, in der die zu Prüfenden ihre berufliche Handlungskompetenz nachweisen müssen. Im Handwerk heißt die Abschlussprüfung traditionell Gesellenprüfung. […]\n\nAls Vorteil gilt, dass durch die Bildung im Betrieb eine Praxisnähe garantiert wird. Die Auszubildenden werden mit neuesten technischen Entwicklungen vertraut gemacht. Sie können sich in den Betrieben einen Ruf erarbeiten, was eine Übernahme nach der Ausbildung positiv beeinflusst. Die Anlernphase ist durch die Erfahrungen als Auszubildender auch verkürzt. Den Lehrlingen wird durch die Ausbildungsvergütung ermöglicht, sich auf die Ausbildung zu konzentrieren.\n\nIn einem Teil der Betriebe werden Auszubildende als billige Arbeitskräfte ohne Mindestlohn betrachtet und nicht umfassend ausgebildet, sondern es werden nur Teilbereiche vermittelt. […]\n\nDas Ifo Institut für Wirtschaftsforschung erklärte 2013 die anhaltend im europäischen Vergleich relativ niedrige Jugendarbeitslosigkeit in Deutschland damit, dass sich hier das duale Berufsbildungssystem seit Jahrzehnten etabliert habe. Dieses sei mithin ein „Erfolgsmodell“, das zu kopieren sich anderen Staaten empfehle. […]",
+  "language": "de"
+ },
+ "reviewStatus": "unchecked"
+}

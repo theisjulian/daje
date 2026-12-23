@@ -1,0 +1,78 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-sprachmittlung-s2",
+ "title": "Italiani in Germania",
+ "language": "it",
+ "level": "B2",
+ "description": "Sprachmittlung · Italiani in Germania · livello difficile.",
+ "topics": [
+  "Sprachmittlung",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Artikel „Italiener in Deutschland“. In: Wikipedia – Die freie Enzyklopädie (de.wikipedia.org), Bearbeitungsstand 13. Dezember 2026, Version 273031143: https://de.wikipedia.org/w/index.php?title=Italiener_in_Deutschland&oldid=273031143, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://de.wikipedia.org/w/index.php?title=Italiener_in_Deutschland&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://de.wikipedia.org/w/index.php?title=Italiener_in_Deutschland&oldid=273031143",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://de.wikipedia.org/w/index.php?title=Italiener_in_Deutschland&oldid=273031143",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Italiener in Deutschland",
+    "site": "Wikipedia (de.wikipedia.org)",
+    "date": "2026-12-13"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Sprachmittlung"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "sprachmittlung"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprachmittlung (Abitur): Deutsch → Italienisch, Italienisch → Deutsch als Vorübung"
+ },
+ "grammar": {
+  "topic": "it13-sprachmittlung",
+  "topicTitle": "Sprachmittlung",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 62,
+  "rule": "**Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.\n- Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?\n- Nel testo cerca solo le informazioni utili per il destinatario. Il resto lo lasci fuori.\n- Spiega le parole difficili, i nomi e le date che il destinatario non conosce.\n- Scrivi in breve: di solito il tuo testo è molto più corto dell’originale (circa un terzo).",
+  "ruleHelp": "**Sprachmittlung:** Gib die Inhalte **sinngemäß in eigenen Worten** weiter, nicht Wort für Wort übersetzen.\n- Lies zuerst die Aufgabe: Wer liest deinen Text? Was will die Person wissen? Welche Textsorte schreibst du (Nachricht, E-Mail, Blogbeitrag, Infotext)?\n- Such im Text nur, was für diese Person wichtig ist. Alles andere lässt du weg.\n- Erkläre Begriffe, Namen und Zeitangaben, die die Person nicht kennt, statt sie nur zu übersetzen.\n- Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Il tuo amico Luca di Palermo sta facendo una ricerca per la scuola sull’emigrazione italiana. Ti scrive: «Mio nonno ha lavorato in Germania negli anni sessanta. Come vivevano là gli italiani? E com’è la situazione oggi?» Basandoti sulle informazioni del testo tedesco, scrivi un’e-mail a Luca (circa 150 parole). Spiega quando e perché molti italiani sono arrivati in Germania, in quali condizioni vivevano i primi „Gastarbeiter“ e qual è la situazione attuale. **Mediazione:** riferisci il contenuto con parole tue, non tradurre parola per parola. (Testo tedesco: circa 336 parole.)",
+   "promptHelp": "Dein Freund Luca aus Palermo schreibt eine Schularbeit über italienische Auswanderung. Er schreibt dir: „Mein Opa hat in den Sechzigern in Deutschland gearbeitet. Wie haben die Italiener dort gelebt? Und wie ist es heute?“ Schreib Luca auf der Grundlage des deutschen Textes eine E-Mail auf Italienisch (etwa 150 Wörter). Erkläre, wann und warum viele Italiener kamen, wie die ersten „Gastarbeiter“ lebten und wie es heute ist. Sinngemäß, nicht Wort für Wort (Text: etwa 336 Wörter).",
+   "explanation": "Controlla: (1) **Contenuto:** perché e quando (boom economico, accordo del 1955, libera circolazione), quanti, dove lavoravano, le condizioni difficili (controlli, baracche, discriminazione), la situazione di oggi (numero, cucina, cittadinanza). (2) **Tipo di testo e destinatario:** e-mail personale che risponde alle domande di Luca; il riferimento al nonno rende il testo più personale. (3) **Parole tue:** spieghi „Gastarbeiter“ e „Wirtschaftswunder“; riassumi le cifre in modo arrotondato (circa, quasi). (4) **Lingua:** alternanza di passato prossimo e imperfetto; connettivi (ma, con, mentre, però); registro informale ma corretto.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** warum und wann (Wirtschaftswunder, Abkommen 1955, Freizügigkeit), wie viele, wo sie arbeiteten, schwierige Bedingungen (Prüfungen, Baracken, Diskriminierung), Lage heute (Zahl, Küche, Staatsbürgerschaft). (2) **Textsorte, Situation, Adressat:** persönliche E-Mail, die Lucas Fragen beantwortet; der Bezug auf den Opa macht sie persönlich. (3) **Eigene Worte und Erklärungen:** „Gastarbeiter“ und „Wirtschaftswunder“ erklärt; Zahlen gerundet zusammengefasst (circa, quasi). (4) **Sprache:** Wechsel von passato prossimo und imperfetto; Konnektoren (ma, con, mentre, però); informell, aber korrekt. Im Abitur zählt die Sprachmittlung zu 40 % nach Inhalt und zu 60 % nach Sprache.",
+   "type": "open_answer",
+   "modelAnswer": "Caro Luca,\necco qualche informazione per la tua ricerca.\nArtigiani e commercianti italiani vivevano in Germania già nel Medioevo, ma la grande ondata è cominciata dopo la guerra, con il boom economico tedesco. Nel 1955 i due paesi hanno firmato un accordo per reclutare lavoratori italiani; dal 1962, con la libera circolazione nella CEE, bastava la carta d’identità. Tra il 1956 e il 1972 sono arrivati circa due milioni di italiani, molti nelle miniere e nelle acciaierie della Ruhr.\nPer questi „Gastarbeiter“ (così si chiamavano i lavoratori stranieri) la vita era dura: controlli umilianti prima della partenza, baracche strette – quattro persone in 13 metri quadrati – e cartelli come «Vietato l’ingresso a cani e italiani».\nOggi in Germania vivono circa 590.000 italiani, più che in qualsiasi altro paese tranne l’Argentina. Hanno cambiato la cucina tedesca: molti piatti italiani sono ormai di tutti i giorni. Pochi, però, hanno preso la cittadinanza tedesca.\nUn abbraccio, e salutami tuo nonno!",
+   "lines": 14
+  }
+ ],
+ "reading": {
+  "title": "Italiener in Deutschland (Wikipedia, gekürzt)",
+  "text": "Die meisten Italiener, die sich im Laufe der Zeit in Deutschland niederließen, verließen ihre Heimat aus Gründen der Arbeitssuche. In Deutschland leben 587.167 (2020) italienische Staatsangehörige, damit ist Deutschland nach Argentinien das Land mit den meisten italienischen Staatsangehörigen außerhalb Italiens. […]\n\nEine große Zahl von Italienern, vor allem Handwerker und Kaufleute haben den Wohnsitz in Deutschland bereits seit dem frühen Mittelalter gefunden. […] Während der Renaissance zog es viele italienische Bankiers, Architekten und Künstler nach Deutschland. […]\n\nErst mit dem wirtschaftlichen Aufschwung (Wirtschaftswunder) im Nachkriegsdeutschland begann eine große Einwanderungswelle aus Italien nach Deutschland. Viele fanden im Ruhrgebiet in der Kohle- und Stahlindustrie Arbeit.\n\nItalien und Deutschland waren Gründungsmitglieder der 1951 gemeinsamen errichteten Europäischen Gemeinschaft für Kohle und Stahl (später die Europäische Wirtschaftsgemeinschaft). Auf Basis des 1955 geschlossenen deutsch-italienischen Anwerbeabkommens, welches das erste einer Serie von Anwerbeabkommen der BRD darstellte und zugleich das letzte einer langen Reihe bilateraler Arbeitnehmerabkommen Italiens, nahmen zahlreiche Italiener die Arbeit in Deutschland auf. […] Auf Basis der Einführung der Arbeitnehmerfreizügigkeit innerhalb der EWG im Jahr 1961 benötigten EWG-Arbeitnehmer ab dem 1. Januar 1962 keinen Sichtvermerk mehr zur Einreise, sondern es reichte ein Personalausweis. […]\n\nAllein zwischen 1956 und 1972 kamen laut Bundesagentur für Arbeit zwei Millionen Italiener als Arbeiter in die BRD, mit einem Höhepunkt im Jahre 1965 mit über 204.000 neu Angekommenen. […]\n\nItalienische Gastarbeiter waren in den 1950er und 1960er Jahren oftmals starken Diskriminierungen ausgesetzt. Vor der Einreise mussten sie in italienischen Emigrationszentren, wo sie auf ihre Arbeitsfähigkeit geprüft wurden, teilweise entwürdigende Prozeduren über sich ergehen lassen. In Deutschland wurden die Arbeiter isoliert von der einheimischen Bevölkerung in engen Baracken untergebracht, bei denen sich etwa vier Personen ein 13 Quadratmeter großes Zimmer teilen mussten. Vor deutschen Gaststätten standen teilweise Schilder mit der Aufschrift „Zutritt für Hunde und Italiener verboten“.\n\n[…] Seit Ende der 1950er Jahre haben Italiener auch einen sehr großen Einfluss auf die deutsche Gastronomie und Esskultur ausgeübt; so sind viele italienische Gerichte inzwischen alltägliche Gerichte in Deutschland. […]\n\nIm Gegensatz zu anderen großen Einwanderer-Gruppen in Deutschland haben jedoch nur relativ wenige Italiener die deutsche Staatsbürgerschaft angenommen.",
+  "language": "de"
+ },
+ "reviewStatus": "unchecked"
+}

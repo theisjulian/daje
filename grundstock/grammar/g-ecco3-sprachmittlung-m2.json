@@ -46,7 +46,7 @@
    "grammatik",
    "sprachmittlung"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Sprachmittlung: Inhalte eines italienischen Sachtextes situations- und adressatengerecht sinngemäß auf Deutsch wiedergeben"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Sprachmittlung: Inhalte eines italienischen Sachtextes adressatengerecht auf Deutsch wiedergeben"
  },
  "grammar": {
   "topic": "ecco3-sprachmittlung",
@@ -64,7 +64,8 @@
    "explanation": "Prüfe selbst: (1) **Inhalt:** Bauherren und Bauzeit, Zweck des Hafens, das Besondere heute (Hafen mit Seewasser, seit 2018 offen). Die spätere Nutzung als Waffenlager, Post oder Gefängnis kannst du weglassen. (2) **Zweck und Textsorte:** sachlicher Infotext mit Überschrift für Gleichaltrige. (3) **Eigene Worte:** „darsena“ erklärt (befestigter Hafen) statt übernommen; Jahrhundertangaben wie „Trecento“ oder „XIV secolo“ in Jahreszahlen oder deutsche Angaben umgesetzt. (4) **Sprache:** verständliches, korrektes Deutsch.",
    "type": "open_answer",
    "modelAnswer": "Die Scaligerburg von Sirmione\nDie Burg ist nach der Familie della Scala benannt, die von 1259 bis 1387 über Verona herrschte. Gebaut wurde sie etwa zwischen 1360 und 1380, nach einem einheitlichen Plan und zusammen mit einem befestigten Hafen für die Flotte.\nDieser Hafen ist das Besondere: Er umschließt bis heute ein kleines Stück des Sees. Über die Jahrhunderte füllte er sich mit Ablagerungen, im 19. Jahrhundert konnte man ihn sogar zu Fuß betreten. Erst durch die Restaurierungen ab 1919 kam das Wasser zurück. Seit März 2018 ist der Hafen für Besucher geöffnet.",
-   "lines": 10
+   "lines": 10,
+   "answerLanguage": "de"
   }
  ],
  "reading": {
