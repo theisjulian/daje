@@ -248,7 +248,8 @@ document.addEventListener('keydown', e => {
     k.querySelector('[data-ex-blatt="regel"]').hidden = !regelK;
     k.querySelectorAll('[data-ex-blatt]').forEach(b => b.setAttribute('aria-expanded', String(blattOffen && b.dataset.exBlatt === art)));
     k.classList.toggle('is-oben', !!blattOffen);
-    k.hidden = !(textK || regelK);
+    // Offenes Halbblatt (kompakt): Kapsel ausblenden, sie würde Antworten verdecken; das Blatt hat ×.
+    k.hidden = !(textK || regelK) || (blattOffen && EX_KOMPAKT.matches);
     // Blatt passt nicht mehr zur Fenstergröße (Drehen): schließen.
     if (blattOffen && ((art === 'text' && !EX_KOMPAKT.matches) || (art === 'regel' && !EX_KOMPAKT.matches && !EX_SEITENBLATT.matches))) schliessen(false);
     else if (blattOffen) document.getElementById('ex-blatt').classList.toggle('is-seite', !EX_KOMPAKT.matches);
