@@ -874,7 +874,6 @@ UI_ROWS_EXTRA.push(
 ["Einzeln ansehen", "Una alla volta", "One at a time", "Un par un", "Una alla volta"],
 ["‹ Zurück", "‹ Indietro", "‹ Back", "‹ Retour", "‹ Indietro"],
 ["Weiter ›", "Avanti ›", "Next ›", "Suivant ›", "Avanti ›"],
-<<<<<<< HEAD
 ["Die grünen Teile stehen schon richtig. Tippe die übrigen der Reihe nach an, sie füllen die freien Plätze.", "Le parti verdi sono già al posto giusto. Tocca le altre nell’ordine giusto: riempiono i posti liberi.", "The green parts are already in the right place. Tap the others in order; they fill the free places.", "Les parties vertes sont déjà à la bonne place. Touche les autres dans l’ordre : elles remplissent les places libres.", "Le parti verdi sono giuste. Tocca le altre in ordine."],
 ["Die grünen Teile stehen schon richtig. Tausche die übrigen: Pfeile nutzen oder zwei Einträge nacheinander antippen.", "Le parti verdi sono già al posto giusto. Scambia le altre: usa le frecce o tocca due righe una dopo l’altra.", "The green parts are already in the right place. Swap the others: use the arrows or tap two entries one after the other.", "Les parties vertes sont déjà à la bonne place. Échange les autres : utilise les flèches ou touche deux lignes l’une après l’autre.", "Le parti verdi sono giuste. Scambia le altre con le frecce."],
 ["Zurücklegen", "Rimetti", "Put back", "Remettre", "Rimetti"],
@@ -928,7 +927,6 @@ UI_ROWS_EXTRA.push(
 ["Stufe 1", "Livello 1", "Level 1", "Niveau 1", "Livello 1"],
 ["Stufe 2", "Livello 2", "Level 2", "Niveau 2", "Livello 2"],
 ["Blatt, Lösung und QR-Code", "Scheda, soluzioni e codice QR", "Sheet, answers and QR code", "Fiche, corrigé et code QR", "Scheda, soluzioni e QR"],
-=======
 ["Text und Merkkasten", "Testo e schema", "Text and rule box", "Texte et encadré", "Testo e regola"],
 ["Blatt größer", "Foglio più grande", "Larger sheet", "Feuille plus grande", "Più grande"],
 ["Blatt kleiner", "Foglio più piccolo", "Smaller sheet", "Feuille plus petite", "Più piccolo"],
@@ -941,7 +939,6 @@ UI_ROWS_EXTRA.push(
 ["i mit Gravis", "i con accento grave", "i with grave accent", "i accent grave", "i con accento grave"],
 ["o mit Gravis", "o con accento grave", "o with grave accent", "o accent grave", "o con accento grave"],
 ["u mit Gravis", "u con accento grave", "u with grave accent", "u accent grave", "u con accento grave"],
->>>>>>> worktree-agent-aed51b17a55ea337a
 ["Zum Wiedererkennen: zählt nicht für Tagesziel und Wiederholung.", "Per riconoscere: non conta per l’obiettivo del giorno né per il ripasso.", "For recognition: does not count towards your daily goal or reviews.", "Pour reconnaître : ne compte ni pour l’objectif du jour ni pour la révision.", "Per riconoscere: non conta per l’obiettivo e il ripasso."],
 ["Link für die Klasse", "Link per la classe", "Link for the class", "Lien pour la classe", "Link per la classe"],
 ["Zur Übung", "All’esercizio", "To the exercise", "Vers l’exercice", "All’esercizio"],

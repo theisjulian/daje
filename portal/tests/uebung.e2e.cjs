@@ -930,6 +930,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     const r = await page.evaluate(() => ({ h: getComputedStyle(document.querySelector('.mt-pool .ix-chip')).hyphens, rows: document.querySelector('.mt-rows').getBoundingClientRect().width, pool: document.querySelector('.mt-pool').getBoundingClientRect().width }));
     assert.equal(r.h, 'manual');
     assert.ok(Math.abs(r.rows - r.pool) < 30, JSON.stringify(r));
+    await ctx.close();
+  });
 
   // ---------- Build 12 · Leisten (7k-b12-leisten) ----------
   await step('S12-01: iPhone SE – Wortkasten-Lücke am unteren Rand öffnet beim ersten Antippen das Wortblatt, keine Lücken-Leiste ohne Tastatur', async () => {
