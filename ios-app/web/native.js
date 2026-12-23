@@ -6,7 +6,10 @@
  *    Passwort zurücksetzen) zeigen dorthin, nicht auf capacitor://localhost. YouTube läuft über yt.html dort.
  *  - Nativer Startbildschirm: intro.js blendet ihn aus, wenn die Startanimation läuft; sonst diese Datei.
  *  - Statusleiste (Uhr, Akku) hell oder dunkel passend zur Darstellung der App.
- *  - Fremde Links öffnen im In-App-Browser (Safari-Ansicht) statt die App zu verlassen.
+ *  - Fremde Links (YouTube, Quellen, theisapps.de) öffnen in Safari außerhalb der App (Build 10, R10-09): kein Web-Browser
+ *    in der App, mit dem man von YouTube aus beliebig weitersurfen kann (Altersfreigabe „Unrestricted Web Access“).
+ *  - Tastatur (Build 10, R10-06, Plugin @capacitor/keyboard): ohne Leiste „∧ ∨ Fertig“ über der Tastatur; die Ansicht
+ *    wird nativ verkleinert statt verschoben (capacitor.config.json: Keyboard.resize = native).
  *  - Dateien (PDF, Arbeitsblatt, Sicherung, Übungsdatei) gehen über das Teilen-Menü von iOS
  *    („In Dateien sichern“, AirDrop, Mail, Drucken), denn WKWebView lädt keine Dateien herunter.
  *  - Drucken: window.print() ruft den iOS-Druckdialog (eigenes Plugin DajeDruck in ios/App/App/DajeDruck.swift).
@@ -49,6 +52,7 @@
     Share: ['share', 'canShare'],
     Haptics: ['impact', 'notification', 'selectionStart', 'selectionChanged'],
     LocalNotifications: ['schedule', 'cancel', 'getPending', 'checkPermissions', 'requestPermissions'],
+    Keyboard: ['setAccessoryBarVisible', 'setResizeMode', 'hide'],
     DajeDruck: ['drucken']
   };
   const plugins = (cap.Plugins = cap.Plugins || {});
@@ -110,8 +114,18 @@
     barNow();
   }, 4000);
 
+  /* ---------- Tastatur ---------- */
+  // Das Plugin blendet die Zubehörleiste schon beim Laden aus (hideFormAccessoryBar = YES); hier zur Sicherheit noch einmal.
+  if ((cap.PluginHeaders || []).some(h => h && h.name === 'Keyboard')) call('Keyboard', 'setAccessoryBarVisible', { isVisible: false }).catch(() => {});
+
   /* ---------- Fremde Links ---------- */
+  // Build 10 (R10-09): fremde Seiten in Safari außerhalb der App. window.open landet in Capacitors
+  // WebViewDelegationHandler (createWebViewWith → UIApplication.shared.open), also im Standardbrowser.
   function openExternal(href) {
+    window.open(href, '_blank');
+  }
+  // Eigene Dateien der Webfassung (Lizenztexte, CILS-Aufträge) ohne weiterführende Links: weiter in der Safari-Ansicht.
+  function openOwnFile(href) {
     call('Browser', 'open', { url: href }).catch(() => window.open(href, '_blank'));
   }
   // Auf window (nach allen document-Handlern der App), damit eigene Klick-Logik der App Vorrang hat.
@@ -131,7 +145,7 @@
     } else if (u.origin === location.origin && a.target === '_blank') {
       // eigene Datei in neuem Fenster (z. B. vendor/…LICENSE.txt, imports/cils/….md): aus der Webfassung zeigen
       e.preventDefault();
-      openExternal(new URL(u.pathname.replace(/^\//, '') + u.search + u.hash, WEB).href);
+      openOwnFile(new URL(u.pathname.replace(/^\//, '') + u.search + u.hash, WEB).href);
     }
   });
 

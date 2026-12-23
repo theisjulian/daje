@@ -225,12 +225,12 @@ async function sbLive(action) {
   if (!item || !ACC.admin) return;
   try {
     if (action === 'reset') {
-      if (!confirm('Die bearbeitete Fassung verwerfen und wieder die ursprüngliche zeigen?')) return;
+      if (!(await dajeFrage({ titel: 'Bearbeitung verwerfen?', text: 'Die bearbeitete Fassung wird verworfen; alle sehen wieder die ursprüngliche.', ok: 'Verwerfen', destruktiv: true }))) return;
       return ovrReset(edId(item));
     }
     if (action === 'remove') {
       const x = item.payload || item.draft;
-      if (!confirm('„' + x.title + '“ für alle aus dem Katalog nehmen? Deine Fassung in der Redaktion bleibt.')) return;
+      if (!(await dajeFrage({ titel: 'Aus dem Katalog nehmen?', text: '„' + x.title + '“ verschwindet für alle aus dem Katalog. Deine Fassung in der Redaktion bleibt.', ok: 'Entfernen', destruktiv: true }))) return;
       msg.textContent = 'Wird entfernt …';
       await ovrSave(x, true);
       msg.textContent = 'Entfernt ✓ Die Übung ist für alle aus dem Katalog verschwunden.';
@@ -330,7 +330,7 @@ function showTheisAccountSb() {
       <h3 class="acc-gh">Konto</h3>
       <div class="acc-group">
         <details class="acc-det"><summary><span>Name</span><span class="acc-val">${esc(accFullName() || '–')}${chev}</span></summary>
-          <form id="acc-name-form" class="auth-grid2" novalidate><label class="field">Vorname<input id="acc-first" autocomplete="given-name" maxlength="40" value="${esc(md.first_name || '')}" required></label><label class="field">Nachname<input id="acc-last" autocomplete="family-name" maxlength="60" value="${esc(md.last_name || '')}" required></label><button class="button secondary" type="submit">Speichern</button></form>
+          <form id="acc-name-form" class="auth-grid2" novalidate><label class="field">Vorname<input id="acc-first" autocomplete="given-name" maxlength="40" value="${esc(md.first_name || '')}" required></label><label class="field">Nachname <span class="muted">(freiwillig)</span><input id="acc-last" autocomplete="family-name" maxlength="60" value="${esc(md.last_name || '')}"></label><button class="button secondary" type="submit">Speichern</button></form>
         </details>
         <details class="acc-det"><summary><span>Sprache der E-Mails</span><span class="acc-val">${esc(langName)}${chev}</span></summary>
           <div class="pills" role="radiogroup" aria-label="Sprache der E-Mails">${AUTH_LANGS.map(([v, l]) => `<button type="button" class="pill" data-acc-setlang="${v}" aria-pressed="${(md.lang || 'de') === v}">${l}</button>`).join('')}</div>
@@ -375,7 +375,7 @@ function showTheisAccountSb() {
         ${newpw || reset ? '' : `<div class="auth-tabs" role="tablist"><button role="tab" aria-selected="${!reg}" data-acc-mode="login">Anmelden</button><button role="tab" aria-selected="${reg}" data-acc-mode="register">Registrieren</button></div>`}
         <h2 id="acc-title">${title}</h2><p class="auth-sub">${sub}</p>
         <form id="acc-form" class="acc-form" novalidate>
-          ${reg ? '<div class="auth-grid2"><label class="field">Vorname<input id="acc-first" autocomplete="given-name" maxlength="40" required></label><label class="field">Nachname<input id="acc-last" autocomplete="family-name" maxlength="60" required></label></div>' : ''}
+          ${reg ? '<div class="auth-grid2"><label class="field">Vorname<input id="acc-first" autocomplete="given-name" maxlength="40" required></label><label class="field">Nachname <span class="muted">(freiwillig)</span><input id="acc-last" autocomplete="family-name" maxlength="60"></label></div>' : ''}
           ${newpw ? '' : '<label class="field">E-Mail-Adresse<input id="acc-mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>'}
           ${reset ? '' : `<div class="field auth-pwf"><label for="acc-pw">${newpw ? 'Neues Passwort' : 'Passwort'}</label><span class="auth-pw"><input id="acc-pw" type="password" autocomplete="${reg || newpw ? 'new-password' : 'current-password'}" minlength="8" required><button type="button" class="auth-eye" data-acc="eye" aria-label="Passwort zeigen" aria-pressed="false">${AUTH_EYE}</button></span>
             ${reg || newpw ? '<div class="auth-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="small muted auth-hint" id="acc-pw-hint">Mindestens 8 Zeichen. Länger ist sicherer.</p>' : ''}</div>`}
@@ -383,7 +383,7 @@ function showTheisAccountSb() {
           ${reg ? `<div class="auth-row"><span>Sprache der E-Mails</span><div class="pills" role="radiogroup" aria-label="Sprache der E-Mails">${AUTH_LANGS.map(([v, l]) => `<button type="button" class="pill" data-acc-lang="${v}" aria-pressed="${accLang === v}">${l}</button>`).join('')}</div></div>` : ''}
           ${!reg && !reset && !newpw ? `<label class="dlg-check auth-stay"><input type="checkbox" id="acc-stay" ${accStay() ? 'checked' : ''}><span>Angemeldet bleiben</span></label>` : ''}
           ${reg ? `<fieldset class="auth-role"><legend>Ich nutze daje als</legend><label><input type="radio" name="acc-role" value="learn" checked><span>Lernende*r</span></label><label><input type="radio" name="acc-role" value="teach"><span>Lehrkraft</span></label><p class="small muted auth-role-note">Lehrkräfte: Material, Mappe und Arbeitsblätter gehen sofort. Klassensitzungen schaltet die Redaktion von Hand frei, ohne feste Frist und ohne E-Mail; bis dahin geht der Klassenlink ohne Anmeldung.</p></fieldset>
-            <label class="dlg-check auth-consent"><input type="checkbox" id="acc-consent"><span>Ich bin einverstanden, dass daje Name, E-Mail-Adresse und Lernstand speichert, damit ich auf allen Geräten weiterüben kann. Löschen ist jederzeit möglich.</span></label>` : ''}
+            <label class="dlg-check auth-consent"><input type="checkbox" id="acc-consent"><span>Ich bin einverstanden, dass daje Name, E-Mail-Adresse und Lernstand speichert, damit ich auf allen Geräten weiterüben kann. Löschen ist jederzeit möglich.</span></label><p class="small muted auth-age">Unter 16: nur mit Einverständnis deiner Eltern.</p>` : ''}
           <button class="button primary large auth-submit" type="submit">${newpw ? 'Passwort speichern' : reset ? 'Link senden' : reg ? 'Konto erstellen' : 'Anmelden'}</button>
           <p class="small" id="acc-msg" role="status"></p>
         </form>
@@ -472,7 +472,8 @@ async function accSubmit() {
   try {
     if (accMode === 'register') {
       const first = $('acc-first').value.trim(), last = $('acc-last').value.trim();
-      if (!first || !last) throw accFieldError(first ? 'acc-last' : 'acc-first', 'Bitte Vor- und Nachnamen eintragen.');
+      // Build 10 (R10-08): Nachname freiwillig (Datensparsamkeit, Lernende ab 12); der Vorname reicht als Anzeigename.
+      if (!first) throw accFieldError('acc-first', 'Bitte deinen Vornamen eintragen.');
     }
     if (accMode !== 'newpw' && !/^\S+@\S+\.\S+$/.test(mail || '')) throw accFieldError('acc-mail', 'Bitte eine gültige E-Mail-Adresse eingeben.');
     if (accMode !== 'reset' && pw.length < 8) throw accFieldError('acc-pw', 'Das Passwort braucht mindestens 8 Zeichen.');
@@ -486,7 +487,7 @@ async function accSubmit() {
       const { data, error } = await sb.auth.signUp({
         email: mail,
         password: pw,
-        options: { emailRedirectTo: redirectTo, data: { first_name: first, last_name: last, full_name: first + ' ' + last, role, lang } }
+        options: { emailRedirectTo: redirectTo, data: { first_name: first, last_name: last, full_name: [first, last].filter(Boolean).join(' '), role, lang } }
       });
       if (error) throw error;
       // Supabase meldet bei schon registrierter Adresse keinen Fehler, aber ohne Identitäten
@@ -610,8 +611,8 @@ document.addEventListener('submit', async e => {
   if (e.target.id !== 'acc-name-form') return;
   e.preventDefault();
   const first = $('acc-first').value.trim(), last = $('acc-last').value.trim();
-  if (!first || !last) return toast('Bitte Vor- und Nachnamen eintragen.');
-  const { data, error } = await sb.auth.updateUser({ data: { first_name: first, last_name: last, full_name: first + ' ' + last } });
+  if (!first) return toast('Bitte deinen Vornamen eintragen.');
+  const { data, error } = await sb.auth.updateUser({ data: { first_name: first, last_name: last, full_name: [first, last].filter(Boolean).join(' ') } });
   if (error) return toast('Nicht gespeichert: ' + error.message);
   ACC.user = data.user;
   accRefresh();
@@ -740,7 +741,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if (a === 'delete-progress') {
-    if (!confirm('Den im Konto gespeicherten Lernstand löschen? Der Stand auf diesem Gerät bleibt.')) return;
+    if (!(await dajeFrage({ titel: 'Lernstand im Konto löschen?', text: 'Der im Konto gespeicherte Lernstand wird gelöscht. Der Stand auf diesem Gerät bleibt.', ok: 'Löschen', destruktiv: true }))) return;
     await sb.from('daje_progress').delete().eq('user_id', ACC.user.id);
     syncMetaSave({});
     toast('Gespeicherter Lernstand im Konto gelöscht.');

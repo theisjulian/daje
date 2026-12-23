@@ -810,12 +810,12 @@ document.addEventListener('click', async e => {
   const c = b.dataset.klCtl;
   if (c === 'lock') return klUpdateLesson({ locked: !l.locked });
   if (c === 'rename') {
-    const t = prompt('Neuer Name der Sitzung:', l.title || '');
+    const t = await dajeFrage({ titel: 'Sitzung umbenennen', eingabe: { wert: l.title || '', label: 'Neuer Name der Sitzung' }, ok: 'Umbenennen' });
     if (t === null || !t.trim()) return;
     return klUpdateLesson({ title: t.trim().slice(0, 120) });
   }
   if (c === 'message') {
-    const m = prompt('Nachricht an alle (erscheint auf allen Geräten):', l.message || '');
+    const m = await dajeFrage({ titel: 'Nachricht an alle', text: 'Erscheint auf allen Geräten.', eingabe: { wert: l.message || '', label: 'Nachricht an alle' }, ok: 'Senden' });
     if (m === null) return;
     return klUpdateLesson({ message: m.trim().slice(0, 200) || null });
   }
@@ -832,19 +832,19 @@ document.addEventListener('click', async e => {
     return klDashPage();
   }
   if (p === 'block') {
-    const why = prompt('Sperren: Grund für die Person (wird ihr angezeigt, optional):', 'Bitte einen richtigen Namen verwenden.');
+    const why = await dajeFrage({ titel: 'Person sperren', text: 'Grund für die Person (wird ihr angezeigt, optional):', eingabe: { wert: 'Bitte einen richtigen Namen verwenden.', label: 'Grund', markieren: true }, ok: 'Sperren', destruktiv: true });
     if (why === null) return;
     return klUpdatePerson(id, { blocked: true, block_reason: why.trim().slice(0, 200) || null, hand_at: null });
   }
   if (p === 'unblock') return klUpdatePerson(id, { blocked: false, block_reason: null });
   if (p === 'hand') return klUpdatePerson(id, { hand_at: null });
   if (p === 'rename') {
-    const n = prompt('Neuer Name:', b.dataset.name || '');
+    const n = await dajeFrage({ titel: 'Person umbenennen', eingabe: { wert: b.dataset.name || '', label: 'Neuer Name' }, ok: 'Umbenennen' });
     if (!n || !n.trim()) return;
     return klUpdatePerson(id, { name: n.trim().slice(0, 50) });
   }
   if (p === 'remove') {
-    if (!confirm('Diese Person mit ihren Ergebnissen aus der Sitzung entfernen? Sie kann mit einem neuen Namen wieder beitreten.')) return;
+    if (!(await dajeFrage({ titel: 'Person entfernen?', text: 'Die Person wird mit ihren Ergebnissen aus der Sitzung entfernt. Sie kann mit einem neuen Namen wieder beitreten.', ok: 'Entfernen', destruktiv: true }))) return;
     const { error } = await sb.from('daje_participants').delete().eq('id', id);
     if (error) toast('Nicht möglich: ' + error.message);
     return klDashPage();
@@ -1113,7 +1113,12 @@ document.addEventListener('click', async e => {
   }
   if (b.hasAttribute('data-kl-close') || b.hasAttribute('data-kl-delete')) {
     const del = b.hasAttribute('data-kl-delete');
-    if (!confirm(del ? 'Sitzung mit allen Namen und Ergebnissen endgültig löschen?' : 'Sitzung beenden? Lernende können danach nichts mehr eintragen; die Ergebnisse bleiben sichtbar.')) return;
+    const ja = await dajeFrage(
+      del
+        ? { titel: 'Sitzung löschen?', text: 'Die Sitzung wird mit allen Namen und Ergebnissen endgültig gelöscht.', ok: 'Löschen', destruktiv: true }
+        : { titel: 'Sitzung beenden?', text: 'Lernende können danach nichts mehr eintragen; die Ergebnisse bleiben sichtbar.', ok: 'Beenden' }
+    );
+    if (!ja) return;
     const q = sb.from('daje_lessons');
     const { error } = del ? await q.delete().eq('code', klTeach) : await q.update({ closed: true }).eq('code', klTeach);
     if (error) return toast('Nicht möglich: ' + error.message);

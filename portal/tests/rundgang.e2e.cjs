@@ -14,6 +14,16 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
+// Eigene Rückfragen (dajeFrage, Build 10) wie früher confirm() automatisch bestätigen;
+// abschalten mit window.DAJE_FRAGE_MANUELL = true (für Tests der Rückfrage selbst).
+const FRAGE_JA = () =>
+  new MutationObserver(() => {
+    if (window.DAJE_FRAGE_MANUELL) return;
+    document.querySelectorAll('dialog.daje-frage[open]:not([data-auto])').forEach(d => {
+      d.dataset.auto = '1';
+      d.querySelector('[data-frage="ok"]').click();
+    });
+  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
 
 const DIST = path.resolve(path.join(__dirname, '..', 'dist'));
 const NATIVE = path.resolve(path.join(__dirname, '..', '..', 'ios-app', 'web'));
@@ -243,6 +253,7 @@ function inspectDialog([safeTop, safeBottom]) {
     }, !!dev.app);
     const page = await ctx.newPage();
     let errs = [];
+    await page.addInitScript(FRAGE_JA);
     page.on('dialog', d => d.accept());
     page.on('pageerror', e => errs.push('Seitenfehler: ' + e.message));
     page.on('console', m => {

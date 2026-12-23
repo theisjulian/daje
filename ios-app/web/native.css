@@ -1,12 +1,17 @@
 /*
  * daje · Feinschliff nur in der iPhone-/iPad-App (Klasse .native-app setzt native.js; die Webfassung lädt diese Datei nie).
- *  - Kein Gummiband-Nachschwingen der ganzen Seite (innere Bereiche scrollen normal weiter).
+ *  - Gummiband (Build 10, R10-21): senkrecht wie in iOS-Listen erlaubt, waagerecht und bei offenem Fenster aus.
  *  - Kein grauer Tipp-Schleier, kein Kontextmenü „Link öffnen/teilen“ und keine Textauswahl auf Bedienelementen.
  *    Texte, Eingabefelder und Lösungen bleiben auswählbar.
  *  - Uhrzeitfeld der täglichen Erinnerung (Einstellungen → Üben).
  */
 html.native-app,
 html.native-app body {
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
+}
+html.native-app.dlg-lock,
+html.native-app.dlg-lock body {
   overscroll-behavior: none;
 }
 html.native-app {
@@ -29,9 +34,21 @@ html.native-app [role='button'],
 html.native-app [role='tab'],
 html.native-app .pill,
 html.native-app summary,
-html.native-app nav {
+html.native-app nav,
+html.native-app label.opt,
+html.native-app label.dlg-check,
+html.native-app .gc-o,
+html.native-app a.top-brand,
+html.native-app a.brandmark {
   -webkit-user-select: none;
   user-select: none;
+}
+/* Build 10 (R10-19): Hilfe-Aktionen und Quellen-Links wie iOS-Textknöpfe – Akzentfarbe, ohne Unterstrich. */
+html.native-app .q-help-btn,
+html.native-app #main a:not(.button, .qstep, .brandmark, .top-brand),
+html.native-app .source-links :is(a, .quiet) {
+  text-decoration: none;
+  font-weight: 600;
 }
 html.native-app .set-time {
   font: inherit;

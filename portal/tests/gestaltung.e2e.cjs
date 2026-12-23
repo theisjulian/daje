@@ -9,6 +9,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+// Eigene Rückfragen (dajeFrage, Build 10) wie früher confirm() automatisch bestätigen;
+// abschalten mit window.DAJE_FRAGE_MANUELL = true (für Tests der Rückfrage selbst).
+const FRAGE_JA = () =>
+  new MutationObserver(() => {
+    if (window.DAJE_FRAGE_MANUELL) return;
+    document.querySelectorAll('dialog.daje-frage[open]:not([data-auto])').forEach(d => {
+      d.dataset.auto = '1';
+      d.querySelector('[data-frage="ok"]').click();
+    });
+  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
 
 const DIST = path.resolve(path.join(__dirname, '..', 'dist'));
 const NATIVE = path.resolve(path.join(__dirname, '..', '..', 'ios-app', 'web'));
@@ -83,7 +93,7 @@ async function step(name, fn) {
           window.Capacitor = {
             isNativePlatform: () => true,
             getPlatform: () => 'ios',
-            PluginHeaders: [{ name: 'Haptics' }],
+            PluginHeaders: [{ name: 'Haptics' }, { name: 'Keyboard' }],
             nativePromise: (p, m, a) => (window.__nativeCalls.push(p + '.' + m + (a && a.type ? ':' + a.type : '')), Promise.resolve({}))
           };
         }
@@ -91,6 +101,7 @@ async function step(name, fn) {
       [!!opts.app, opts.skin || '', !!opts.noE2E, opts.intro === undefined ? null : opts.intro]
     );
     const page = await ctx.newPage();
+    await page.addInitScript(FRAGE_JA);
     page.on('dialog', d => d.accept());
     page.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
     const q = opts.app ? '?intro=0&app=' + opts.app : opts.noE2E ? '' : '?intro=0';
@@ -240,7 +251,7 @@ async function step(name, fn) {
     await p.waitForTimeout(50);
     const calls = await p.evaluate(() => window.__nativeCalls.slice());
     // selectionStart kommt nur einmal je Sitzung (evtl. schon bei einem früheren Chip), selectionChanged genau einmal
-    assert.deepEqual(calls.filter(c => c !== 'Haptics.selectionStart'), ['Haptics.selectionChanged'], 'Aufrufe: ' + calls.join(','));
+    assert.deepEqual(calls.filter(c => c.startsWith('Haptics.') && c !== 'Haptics.selectionStart'), ['Haptics.selectionChanged'], 'Aufrufe: ' + calls.join(','));
     // Kontext läuft mit reducedMotion: 'reduce' – Erfolgs-Haptik muss trotzdem kommen
     const ok = await p.evaluate(async () => {
       window.__nativeCalls.length = 0;
@@ -248,7 +259,7 @@ async function step(name, fn) {
       await new Promise(r => setTimeout(r, 20));
       return window.__nativeCalls.slice();
     });
-    assert.deepEqual(ok, ['Haptics.notification:SUCCESS']);
+    assert.deepEqual(ok.filter(c => c.startsWith('Haptics.')), ['Haptics.notification:SUCCESS']);
   });
 
   await step('Gestaltung B9: Textgröße „sehr groß“ wirkt auch in Fenstern/Blättern; Tab-Leiste bleibt', async () => {
@@ -357,6 +368,208 @@ async function step(name, fn) {
     const alpha = c => (c.match(/[\d.]+/g).length > 3 ? +c.match(/[\d.]+/g)[3] : 1);
     assert.ok(alpha(seg[0]) > alpha(seg[1]), 'Glas dunkel: gewählte Option nicht heller: ' + seg.join(' | '));
     await c1.close();
+  });
+
+  // ---------- Build 10 · App & System (7k-b10-app) ----------
+  await step('Gestaltung B10: Willkommensseite ohne Lupe (R10-03)', async () => {
+    const { ctx, page } = await open({ app: 'hoch', noE2E: true });
+    await page.waitForFunction(() => document.documentElement.classList.contains('is-gated'));
+    const vis = await page.evaluate(() =>
+      [...document.querySelectorAll('.top-search-m, .top-actions [data-su-open]')].filter(b => b.getBoundingClientRect().width > 0).length
+    );
+    assert.equal(vis, 0, 'Suchknopf auf der Willkommensseite sichtbar');
+    await ctx.close();
+  });
+
+  await step('Gestaltung B10: Eigene Rückfrage statt confirm() – Abbrechen behält, Zurücksetzen löscht, Esc bricht ab (R10-05)', async () => {
+    const { ctx, page } = await open({ app: 'hoch' });
+    await page.evaluate(() => {
+      window.DAJE_FRAGE_MANUELL = true;
+      records = { probe: { box: 3 } };
+      activeProfile().records = records;
+      persistProfiles();
+      nav('fortschritt');
+    });
+    await page.click('[data-action="reset-progress"]');
+    await page.waitForSelector('dialog.daje-frage[open]');
+    const d = await page.evaluate(() => {
+      const d = document.querySelector('dialog.daje-frage[open]');
+      const bs = [...d.querySelectorAll('button')].map(b => ({ t: b.textContent, h: b.getBoundingClientRect().height }));
+      return { role: d.getAttribute('role'), destr: d.classList.contains('is-destruktiv'), titel: d.querySelector('.df-titel').textContent, bs, rot: getComputedStyle(d.querySelector('.df-yes')).backgroundColor };
+    });
+    assert.equal(d.role, 'alertdialog');
+    assert.ok(d.destr, 'nicht als destruktiv markiert');
+    assert.equal(d.titel, 'Lernstand zurücksetzen?');
+    assert.deepEqual(d.bs.map(b => b.t), ['Abbrechen', 'Zurücksetzen']);
+    assert.ok(d.bs.every(b => b.h >= 44), 'Knöpfe unter 44 pt: ' + JSON.stringify(d.bs));
+    assert.equal(d.rot, 'rgb(200, 48, 63)', 'destruktiver Knopf nicht rot');
+    await page.click('dialog.daje-frage[open] [data-frage="abbrechen"]');
+    await page.waitForTimeout(100);
+    assert.equal(await page.evaluate(() => !!records.probe && !document.querySelector('dialog.daje-frage')), true, 'Abbrechen hat gelöscht');
+    await page.click('[data-action="reset-progress"]');
+    await page.waitForSelector('dialog.daje-frage[open]');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(100);
+    assert.equal(await page.evaluate(() => !!records.probe), true, 'Esc hat gelöscht');
+    await page.click('[data-action="reset-progress"]');
+    await page.click('dialog.daje-frage[open] [data-frage="ok"]');
+    await page.waitForTimeout(100);
+    assert.equal(await page.evaluate(() => !records.probe), true, 'Zurücksetzen ohne Wirkung');
+    // Eingabe (früher prompt()): Wert zurück, Abbrechen → null
+    const r = await page.evaluate(async () => {
+      const a = dajeFrage({ titel: 'Sitzung umbenennen', eingabe: { wert: 'Alt', label: 'Neuer Name' }, ok: 'Umbenennen' });
+      await new Promise(r => setTimeout(r, 50));
+      const i = document.querySelector('dialog.daje-frage[open] .df-input');
+      const fokus = document.activeElement === i;
+      i.value = 'Neu';
+      document.querySelector('dialog.daje-frage[open] [data-frage="ok"]').click();
+      const b = dajeFrage({ titel: 'x', eingabe: { wert: 'y' } });
+      await new Promise(r => setTimeout(r, 50));
+      document.querySelector('dialog.daje-frage[open] [data-frage="abbrechen"]').click();
+      return [fokus, await a, await b];
+    });
+    assert.deepEqual(r, [true, 'Neu', null]);
+    assert.equal(
+      await page.evaluate(() => [...document.querySelectorAll('script:not([src])')].length >= 0 && typeof window.confirm === 'function'),
+      true
+    );
+    await ctx.close();
+  });
+
+  await step('Gestaltung B10: Hover-Zustände bleiben auf Touch nicht hängen (R10-07)', async () => {
+    const hoverRules = page =>
+      page.evaluate(() => {
+        let n = 0;
+        const walk = rules => {
+          for (const r of rules) {
+            if (r.media && /hover:\s*hover|any-hover:\s*hover/.test(r.media.mediaText)) continue;
+            if (r.cssRules && !r.selectorText) walk(r.cssRules);
+            else if (r.selectorText && /:hover/.test(r.selectorText.replace(/:not\(:hover\)/g, ''))) n++;
+          }
+        };
+        for (const sh of document.styleSheets) {
+          try {
+            walk(sh.cssRules);
+          } catch {}
+        }
+        return n;
+      });
+    let { ctx, page } = await open({ app: 'hoch' });
+    assert.equal(await hoverRules(page), 0, 'Touch: noch :hover-Regeln aktiv');
+    // Karte nach Antippen nicht angehoben
+    await page.evaluate(() => nav('start'));
+    const card = page.locator('#main .area, #main .next-card, #main [data-gr-topic]').first();
+    const vor = await card.evaluate(e => getComputedStyle(e).transform);
+    await card.hover();
+    assert.equal(await card.evaluate(e => getComputedStyle(e).transform), vor, 'Karte bleibt nach Antippen angehoben');
+    await ctx.close();
+    ({ ctx, page } = await open({}));
+    assert.ok((await hoverRules(page)) > 20, 'Maus: Hover-Regeln fehlen');
+    await ctx.close();
+  });
+
+  await step('Gestaltung B10: Tastatur-Zubehörleiste aus, fremde Links in Safari (R10-06, R10-09)', async () => {
+    const { ctx, page } = await open({ app: 'hoch' });
+    const r = await page.evaluate(() => {
+      const opened = [];
+      window.open = (u, t) => (opened.push(u + ' ' + t), null);
+      const a = document.createElement('a');
+      a.href = 'https://example.org/pfad';
+      a.textContent = 'x';
+      document.getElementById('main').append(a);
+      a.click();
+      a.remove();
+      return { calls: window.__nativeCalls, opened };
+    });
+    assert.ok(r.calls.includes('Keyboard.setAccessoryBarVisible'), 'Zubehörleiste nicht ausgeblendet: ' + r.calls.join(','));
+    assert.deepEqual(r.opened, ['https://example.org/pfad _blank'], 'fremder Link nicht über window.open (Safari)');
+    assert.ok(!r.calls.some(c => /^Browser\.open/.test(c)), 'fremder Link noch in der Safari-Ansicht in der App');
+    await ctx.close();
+  });
+
+  await step('Gestaltung B10: Registrierung – Nachname freiwillig, Hinweis unter 16 (R10-08)', async () => {
+    const { ctx, page } = await open({ app: 'hoch' });
+    await page.evaluate(() => {
+      const b = document.createElement('button');
+      b.dataset.accOpen = '';
+      document.getElementById('main').append(b);
+      b.click();
+    });
+    await page.click('[data-acc-mode="register"]');
+    const r = await page.evaluate(() => ({
+      req: document.getElementById('acc-last').required,
+      lab: document.getElementById('acc-last').closest('label').textContent.trim(),
+      first: document.getElementById('acc-first').required,
+      age: document.querySelector('#acc-form .auth-age')?.textContent
+    }));
+    assert.deepEqual(r, { req: false, lab: 'Nachname (freiwillig)', first: true, age: 'Unter 16: nur mit Einverständnis deiner Eltern.' });
+    await ctx.close();
+  });
+
+  await step('Gestaltung B10: Beamer-Leiste verdeckt den Zurück-Link nicht (R10-11), große Knöpfe einheitlich 50 pt, Chips ≥ 36 pt', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 1032, height: 1376 } });
+    const r = await page.evaluate(async () => {
+      save('daje-lehrkraft-ok', true);
+      setPortalAudience('teach');
+      refreshAudience();
+      openListening('g-ecco1-artikel-sg-l1');
+      document.getElementById('beamer-open').click();
+      await new Promise(r => setTimeout(r, 300));
+      const bar = document.querySelector('.beamer-bar').getBoundingClientRect();
+      const back = document.querySelector('#main .back, #main [data-portal="back"], #main .crumb, #main a, #main button').getBoundingClientRect();
+      return { bar: bar.bottom, back: back.top };
+    });
+    assert.ok(r.back >= r.bar, `Zurück-Link (${r.back}) unter der Beamer-Leiste (${r.bar})`);
+    await ctx.close();
+    const { ctx: c2, page: p2 } = await open({ app: 'hoch' });
+    const m = await p2.evaluate(async () => {
+      openListening('g-ecco1-artikel-sg-l1');
+      await new Promise(r => setTimeout(r, 200));
+      const big = [...document.querySelectorAll('#main .button.large')].filter(b => b.offsetWidth).map(b => Math.round(b.getBoundingClientRect().height));
+      const chips = [...document.querySelectorAll('#main .rule-langs .chip')].filter(b => b.offsetWidth).map(b => Math.round(b.getBoundingClientRect().height));
+      return { big, chips };
+    });
+    assert.ok(m.big.length && m.big.every(h => h === 50), 'große Knöpfe: ' + m.big.join(','));
+    assert.ok(m.chips.length && m.chips.every(h => h >= 36), 'Chips: ' + m.chips.join(','));
+    await c2.close();
+  });
+
+  await step('Gestaltung B10: Schienen beginnen bündig mit dem Text, nicht am Bildschirmrand (R10-25)', async () => {
+    const { ctx, page } = await open({ app: 'hoch' });
+    const r = await page.evaluate(async () => {
+      nav('start');
+      await new Promise(r => setTimeout(r, 200));
+      const rail = document.querySelector('#main .cards-grid.rail');
+      return { first: Math.round(rail.firstElementChild.getBoundingClientRect().left), text: Math.round(document.querySelector('#main h1').getBoundingClientRect().left) };
+    });
+    assert.equal(r.first, r.text, `erste Karte bei ${r.first} px, Text bei ${r.text} px`);
+    await ctx.close();
+  });
+
+  await step('Gestaltung B10: Merkkasten-Tabelle – Kopfzeile erkannt, iPad als echte Tabelle (R10-10)', async () => {
+    for (const [vp, tabelle] of [[{ width: 393, height: 852 }, false], [{ width: 1032, height: 1376 }, true]]) {
+      const { ctx, page } = await open({ app: 'hoch', viewport: vp });
+      const r = await page.evaluate(async () => {
+        openListening('g-ecco1-artikel-sg-l1');
+        await new Promise(r => setTimeout(r, 200));
+        const t = [...document.querySelectorAll('#main .rule-table')].find(x => x.offsetWidth);
+        const body = t.closest('.rule-body');
+        return {
+          cls: t.className,
+          disp: getComputedStyle(t).display,
+          anteil: t.getBoundingClientRect().width / body.clientWidth,
+          label: t.querySelector('tbody td + td')?.dataset.label || '',
+          kopf: [...t.querySelectorAll('tr')].some(tr => /articolo/i.test(tr.textContent) && tr.classList.contains('rt-headrow'))
+        };
+      });
+      assert.ok(/rt-labelled/.test(r.cls), 'Kopfzeile nicht als Etiketten erkannt: ' + r.cls);
+      assert.equal(r.label.toLowerCase(), 'quando?');
+      if (tabelle) {
+        assert.equal(r.disp, 'table', 'iPad: keine echte Tabelle');
+        assert.ok(r.anteil > 0.9, 'iPad: Tabelle nutzt nur ' + Math.round(r.anteil * 100) + ' % der Breite');
+      }
+      await ctx.close();
+    }
   });
 
   await browser.close();

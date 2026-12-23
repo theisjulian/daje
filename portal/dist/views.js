@@ -1514,10 +1514,17 @@ function ruleHTML(text, lang) {
         const long = rows.some(r => r.some(c => plain(c).length > 24));
         const key = rows.every(r => plain(r[0]).length <= 18);
         const boldHead = !head && cols <= 4 && body.length > 2 && rows[0].every(c => /^\*\*[^*]+\*\*$/.test(c.trim()));
-        const labels = head || boldHead ? rows[0].map(plain) : null;
+        // Build 10 (R10-10): Auch eine erste Zeile ohne Fettdruck ist Spaltenname, wenn sie nur aus kurzen Wörtern besteht
+        // und mindestens eins ein typischer Spaltenname ist („articolo | quando? | esempio“, „Artikel | wann? | Beispiel“).
+        // Sonst stand sie beim Stapeln als verwaiste erste „Karte“ über den Daten.
+        const HEADWORD = /^(articolo|artikel|quando\??|wann\??|esempio|esempi|beispiel|beispiele|persona|person|tipo|typ|forma|form|uso|gebrauch|regola|regel|significato|bedeutung|infinito|infinitiv|participio|partizip|singolare|plurale|singular|plural)$/i;
+        const wordHead =
+          !head && !boldHead && cols <= 4 && body.length > 2 && rows[0].length === cols &&
+          rows[0].every(c => !/[*_]/.test(c) && plain(c).length <= 20) && rows[0].some(c => HEADWORD.test(plain(c)));
+        const labels = head || boldHead || wordHead ? rows[0].map(plain) : null;
         const cls = ['rule-table', 'rt-c' + Math.min(cols, 5), long ? 'rt-long' : '', key ? 'rt-key' : '', cols === 2 && !key ? 'rt-pair' : '', labels ? 'rt-labelled' : ''].filter(Boolean).join(' ');
         const td = (c, i) => `<td lang="${lang}"${labels && labels[i] ? ` data-label="${esc(labels[i])}"` : ''}>${inline(c)}</td>`;
-        return `<div class="rule-scroll" tabindex="0"><table class="${cls}">${head ? `<thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${body.map((r, ri) => `<tr${boldHead && ri === 0 ? ' class="rt-headrow"' : ''}>${r.map(td).join('')}</tr>`).join('')}</tbody></table></div>`;
+        return `<div class="rule-scroll" tabindex="0"><table class="${cls}">${head ? `<thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${body.map((r, ri) => `<tr${(boldHead || wordHead) && ri === 0 ? ' class="rt-headrow"' : ''}>${r.map(td).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
       if (lines.every(l => /^\s*- /.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('')}</ul>`;
       return `<p>${lines.map(inline).join('<br>')}</p>`;

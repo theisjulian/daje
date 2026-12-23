@@ -13,6 +13,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+// Eigene Rückfragen (dajeFrage, Build 10) wie früher confirm() automatisch bestätigen;
+// abschalten mit window.DAJE_FRAGE_MANUELL = true (für Tests der Rückfrage selbst).
+const FRAGE_JA = () =>
+  new MutationObserver(() => {
+    if (window.DAJE_FRAGE_MANUELL) return;
+    document.querySelectorAll('dialog.daje-frage[open]:not([data-auto])').forEach(d => {
+      d.dataset.auto = '1';
+      d.querySelector('[data-frage="ok"]').click();
+    });
+  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
 
 const DIST = path.resolve(process.env.DIST_DIR || path.join(__dirname, '..', 'dist'));
 const SNAP = process.env.SNAPSHOT_DIR;
@@ -99,7 +109,8 @@ async function step(name, fn) {
     // Die Inhalte sind nur für Angemeldete; die Tests laufen ohne Server-Konto, außer im eigenen Gast-Test.
     if (!opts.guest) await ctx.addInitScript(() => (window.DAJE_E2E = true));
     const page = await ctx.newPage();
-    page.on('dialog', d => d.accept()); // Rückfrage beim Wechsel zur Lehrkräfte-Ansicht
+    await page.addInitScript(FRAGE_JA);
+    page.on('dialog', d => d.accept());
     page.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
     page.on('console', m => {
       if (m.type() === 'error' && !/youtube|ytimg|net::ERR/.test(m.text()))

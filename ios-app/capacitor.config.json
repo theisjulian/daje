@@ -18,6 +18,10 @@
     },
     "StatusBar": {
       "style": "DARK"
+    },
+    "Keyboard": {
+      "resize": "native",
+      "resizeOnFullScreen": true
     }
   }
 }

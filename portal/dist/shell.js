@@ -4,6 +4,51 @@
  * kompakte Kopfzeile, Tab-Leiste und „Mehr“-Blatt auf dem Handy.
  */
 
+/* Build 10 (R10-07): Kein „hängender Hover“ auf Touch-Geräten.
+ * WebKit auf iPhone/iPad setzt :hover beim Antippen und hält ihn, bis woanders getippt wird: angehobene Karten,
+ * getönte Antwortoptionen und blaue Ränder blieben nach dem Tippen stehen (wirkt wie „gewählt“). Von 86 Hover-Regeln
+ * in app.css standen nur 7 in @media (hover: hover). Statt jede Regel mit festen Ruhewerten zu überschreiben (die
+ * je Farbwelt anders sind), nimmt diese Funktion auf Geräten ohne Hover-Zeiger die :hover-Teile aus den Regeln:
+ * Regeln nur für :hover fallen weg, gemischte Listen („a:hover, a:focus-visible“) behalten den Rest. Regeln in
+ * @media (hover: hover) und :not(:hover) bleiben unberührt. Rückmeldung beim Drücken kommt weiter über :active.
+ * Mit Maus oder Trackpad als Haupteingabe (Computer) bleibt alles wie bisher. */
+function stripTouchHover(doc) {
+  if (!window.matchMedia || !matchMedia('(hover: none)').matches) return 0;
+  let n = 0;
+  // „:hover“ als eigene Bedingung, nicht innerhalb von :not(…)
+  const hasHover = sel => /:hover/.test(sel.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, ''));
+  const walk = list => {
+    for (let i = list.length - 1; i >= 0; i--) {
+      const r = list[i];
+      if (r.cssRules && r.media) {
+        if (/hover\s*:\s*hover/.test(r.media.mediaText)) continue; // schon nur für Maus
+        walk(r.cssRules);
+        continue;
+      }
+      if (r.cssRules && !r.selectorText) {
+        walk(r.cssRules); // @supports, @layer, @container
+        continue;
+      }
+      if (!r.selectorText || !hasHover(r.selectorText)) continue;
+      // :is(:hover, :focus-within) → :is(:focus-within)
+      const sel = r.selectorText.replace(/\(\s*:hover\s*,\s*/g, '(').replace(/\s*,\s*:hover\s*\)/g, ')');
+      const parts = sel.split(/,(?![^()]*\))/).map(x => x.trim()).filter(x => x && !hasHover(x));
+      try {
+        if (!parts.length) list === r.parentRule?.cssRules ? r.parentRule.deleteRule(i) : r.parentStyleSheet.deleteRule(i);
+        else r.selectorText = parts.join(', ');
+        n++;
+      } catch (e) {}
+    }
+  };
+  for (const sheet of (doc || document).styleSheets) {
+    try {
+      walk(sheet.cssRules);
+    } catch (e) {} // fremde Stylesheets ohne Lesezugriff
+  }
+  return n;
+}
+stripTouchHover();
+
 const ICONS = {
   start: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
   hoeren:

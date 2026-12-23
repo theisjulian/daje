@@ -80,7 +80,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.qrCopy)
     (navigator.clipboard?.writeText(b.dataset.qrCopy) || Promise.reject())
       .then(() => toast('Link kopiert.'))
-      .catch(() => prompt('Link zum Kopieren:', b.dataset.qrCopy));
+      .catch(() => dajeFrage({ titel: 'Link', text: 'Zum Kopieren markieren:', eingabe: { wert: b.dataset.qrCopy, nurLesen: true, label: 'Link' }, ok: 'Fertig', abbrechen: null }));
 });
 /* ?reihe=<id>: Auswahlseite mit allen Stufen eines Liedes oder Films */
 function openSeries(series) {

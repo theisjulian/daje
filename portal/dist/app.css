@@ -13826,3 +13826,171 @@ svg.ico { stroke-width: 1.8; }
 .schnell-opts .vb-opt[aria-disabled='true'] { pointer-events: none; }
 .chapter-progress .cp-lektion .progress-track { margin: 0; width: 100%; max-width: none; }
 .chapter-progress .cp-lektion .chapter-progress-label { margin-bottom: 0; font-size: 15px; }
+
+/* ===== Build 10 · App & System: Rückfragen, Hover auf Touch, Kartenstufen, Knöpfe, Chips, Merkkasten, Beamer (7k-b10-app) =====
+   Aus der App-Store-Prüfung Runde 10 (runde10/ui.md). Nur dieser Block; ältere Blöcke unverändert.
+   1. R10-03 Willkommensseite: keine Suche (Gäste finden dort nichts)        6. R10-14 Kartenstufen (nur Farbwelt daje)
+   2. R10-05 Rückfrage dajeFrage (dialogs.js)                               7. R10-15/16 Chips, Segmente, Pop/Heft dunkel
+   3. R10-07 Hover nur mit Maus: auf Touch kein „hängender“ Zustand         8. R10-10 Merkkasten-Tabellen in breiten Rahmen
+   4. R10-11 Beamer: Leiste deckt den Seitenanfang nicht mehr               9. R10-18/22 Schrift-Ausreißer, Willkommensseite
+   5. R10-13 Hauptknopf: zwei Größen (44 / 50 px), eine Form */
+
+/* 1. Suche auf der Willkommensseite ausblenden (Knopf ohne Funktion für Gäste) */
+html.is-gated :is(.top-search-m, .top-actions [data-su-open]) { display: none !important; }
+
+/* 2. Rückfrage im Stil eines iOS-Hinweises: schmal, mittig, Titel + Text, zwei gleich breite Knöpfe, destruktiv rot */
+dialog.daje-frage {
+  width: min(340px, calc(100vw - 48px));
+  padding: 22px 20px 18px;
+  border-radius: var(--r-lg);
+  text-align: center;
+  overflow: visible;
+}
+dialog.daje-frage .df-form { display: grid; gap: 8px; margin: 0; }
+dialog.daje-frage .df-titel { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--label); text-wrap: balance; }
+dialog.daje-frage .df-text { margin: 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--label-2); text-wrap: pretty; overflow-wrap: break-word; }
+dialog.daje-frage .df-input {
+  width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px;
+  font: inherit; font-size: 16px; /* 16 px: kein Fokus-Zoom in iOS */
+  color: var(--label); background: var(--fill); border: 1px solid var(--hairline); border-radius: var(--r-sm);
+  text-align: left; resize: vertical;
+}
+dialog.daje-frage .df-input:focus { outline: 2px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 1px; }
+dialog.daje-frage textarea.df-input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+dialog.daje-frage .df-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+dialog.daje-frage .df-acts.is-single { grid-template-columns: 1fr; }
+dialog.daje-frage .df-acts .button { width: 100%; min-height: 44px; margin: 0; padding: 0 12px; font-size: 16px; border-radius: var(--btn-r, 999px); white-space: normal; line-height: 1.2; }
+dialog.daje-frage .df-acts .df-danger { background: #c8303f; color: #fff; border: 0; box-shadow: none; font-weight: 650; }
+dialog.daje-frage .df-acts .df-danger:active { filter: brightness(0.92); }
+@media (max-width: 380px) { dialog.daje-frage .df-acts { grid-template-columns: 1fr; } dialog.daje-frage .df-acts .df-no { order: 2; } }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.daje-frage[open] { animation: df-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes df-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+}
+
+/* 3. Hover nur mit Maus (R10-07). WebKit auf iPhone/iPad hält :hover nach dem Antippen fest, bis woanders getippt wird:
+   angehobene Karten, getönte Antwortoptionen, blaue Ränder blieben stehen. Hauptweg: shell.js (stripTouchHover) nimmt
+   auf Geräten ohne Hover-Zeiger alle :hover-Teile aus den Regeln (Ruhewerte je Farbwelt bleiben so exakt erhalten).
+   Hier nur das Sicherheitsnetz ohne JavaScript: keine angehobenen oder vergrößerten Karten nach dem Tippen. */
+@media (hover: none) {
+  :is(.area, .next-card, .stat-row button, .lcard, .ws-coll, .ws-cover, .tq, .today-ring, .gate-sample, .legal-card):hover { transform: none; }
+  :is(.lcard:hover .lcard-media img, .lcard:hover .hcover, .lesson-cover:hover > img) { transform: none; }
+  :is(.button, .primary, .top-btn):hover:not(:disabled), :root[data-skin] .primary:hover:not(:disabled) { filter: none; }
+}
+
+/* 4. Beamer (R10-11): Die Leiste oben rechts (44 px Knöpfe + 6 px Rand, 14 px vom Rand) lag auf iPad 13″ hoch über
+   dem Zurück-Link und dem Titel. Der Seitenanfang beginnt jetzt unter der Leiste. */
+html.is-beamer .workspace { padding-top: calc(env(safe-area-inset-top, 0px) + 82px) !important; }
+
+/* 5. Hauptknopf (R10-13): zwei Größen, eine Form. Normal 44 px, groß 50 px; immer die Knopfform der Farbwelt
+   (daje/Pop/Glas: Kapsel). Vorher 44/47/48/51/53 px und in der Karten-Runde Radius 18 px. */
+.button.large,
+.session .session-actions .button,
+.session .answer-form .button.large { min-height: 50px; padding-block: 12px; font-size: 16px; border-radius: var(--btn-r, 999px); }
+/* !important nötig gegen die Mindesthöhe 44 px !important aus Build 8 (.button, .book-row button). */
+:root .button.large,
+:root .checkbar .button.large { min-height: 50px !important; }
+/* Kompakte Kapsel-Leiste im Querformat (Build 9) bleibt bei 44 px. */
+@media (max-height: 640px) and (max-width: 1100px) and (orientation: landscape) {
+  :root body.in-uebung .lesson-page .checkbar .button.large { min-height: 44px !important; }
+}
+.session-actions .button:not(.large) { font-size: var(--fs-sm); }
+
+/* 6. Kartenstufen (R10-14), Farbwelt daje: alle Flächenkarten Radius --r-lg (20 px), die große Lernkarte --r-xl (28 px),
+   Kacheln in Karten --r-md (14 px). Zwei Schatten: --sh-card-shadow (Ruhe) und --sh-raised (angehoben, nur mit Maus).
+   Innenabstand 16 (kompakt: Kachel, Filter, Aufgabe) oder 20 (Karte). */
+:root[data-skin='daje'] {
+  --rf-r-card: var(--r-lg);
+  --ex-r: var(--r-lg);
+  --sk-r: var(--r-lg);
+  --sk-shadow: var(--r3-depth);
+  --sh-raised: var(--r3-lift);
+}
+:root[data-skin='daje'] :is(.area, .next-card, .gr-topic, .gr-trainer, .rule-card, .panel, .today-panel, .week-panel, .backup-panel, .jg-wahl, .resume, .result-banner, .vb-ctrl, .vb-card, .feature-card, .filters, .media-box, .lcard, #listening-form .q) { border-radius: var(--r-lg); }
+:root[data-skin='daje'] :is(.ws-row, .su-field, .vb-mode-btn, .lesson-page label.opt) { border-radius: var(--r-md); }
+:root[data-skin='daje'] .session .flashcard { border-radius: var(--r-xl); }
+:root[data-skin='daje'] :is(.jg-wahl, .today-panel, .week-panel, .backup-panel, .resume, .vb-ctrl, .vb-card, .feature-card, .filters, .gr-topic, .gr-trainer) { box-shadow: var(--sh-card-shadow); }
+@media (hover: hover) {
+  :root[data-skin='daje'] :is(.gr-topic, .gr-trainer):hover { box-shadow: var(--sh-raised); }
+}
+:root[data-skin='daje'] :is(.gr-topic, .panel, .today-panel, .week-panel, .vb-card, .lesson-page .result-banner) { padding: 20px; }
+:root[data-skin='daje'] .filters { padding: 16px; }
+:root[data-skin='daje'] .rule-card { padding-inline: 20px; }
+
+/* 7. Chips und Segmente (R10-15): Filter- und Auswahl-Chips sichtbar 36 px (Trefferfläche über ::after ≥ 44 px auf
+   Touch, siehe Block „Touch: Tippflächen“). Segmente: außen --r-md, innen --r-sm (Lernjahr-Leiste, Einstellungen,
+   Lernende/Lehrkräfte). */
+:root :is(button.chip, .rule-langs .chip, .jg-wahl .chip) { min-height: 36px; padding-block: 6px; }
+.rule-langs .chip { padding-inline: 14px; font-size: 14px; }
+@media (pointer: coarse) {
+  .rule-langs { gap: 8px; margin-bottom: 14px; }
+  :root .settings-dialog .pills .pill { min-height: 40px; }
+}
+:root[data-skin='daje'] :is(.ws-seg, .settings-dialog .pills, .topbar .audience-switch) { border-radius: var(--r-md); }
+:root[data-skin='daje'] :is(.ws-seg button, .settings-dialog .pills .pill, .topbar .audience-switch button) { border-radius: var(--r-sm); }
+/* R10-16: Pop und Heft dunkel wie Glas dunkel – die gewählte Option ist die hellste Fläche, nicht die dunkelste */
+:root:is([data-skin='pop'], [data-skin='heft'])[data-theme='dark'] {
+  --seg-track: rgba(255, 255, 255, 0.07);
+  --seg-thumb: rgba(255, 255, 255, 0.2);
+  --seg-ink: #ffffff;
+  --seg-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.28), 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+}
+:root:is([data-skin='pop'], [data-skin='heft'])[data-theme='dark'] .settings-dialog .pills .pill:not([aria-pressed='true']) { background: transparent; border-color: transparent; box-shadow: none; }
+:root:is([data-skin='pop'], [data-skin='heft'])[data-theme='dark'] .settings-dialog .pills .pill[aria-pressed='true'] { background: var(--seg-thumb); color: var(--seg-ink); border-color: transparent; box-shadow: var(--seg-shadow); }
+
+/* 8. Merkkasten-Tabellen (R10-10): Die Seitenspalten-Regel (ab 900 px) stapelte Tabellen auch dann zu Karten, wenn der
+   Merkkasten über den Aufgaben die ganze Breite hat (iPad 13″ hoch, Beamer). Die Tabelle schrumpfte dabei auf ihren
+   Inhalt (Karten und Trennlinien endeten bei ca. 55 % der Breite). Ab 500 px Rahmenbreite (auch Beamer auf iPad hoch) wieder als echte Tabelle,
+   volle Breite, Spaltennamen als Kopfzeile. Schmale Rahmen (Seitenspalte, iPhone) stapeln weiter, mit Etikett je Zelle. */
+@container rulebody (min-width: 500px) {
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) { display: table; width: 100%; table-layout: auto; }
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) thead { display: table-header-group; }
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) tbody { display: table-row-group; }
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) tr,
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) tr.rt-headrow { display: table-row; padding: 0; border: 0; }
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) :is(td, th) { display: table-cell; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--hairline); margin: 0; font-style: normal; }
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) td:first-child { font-weight: 650; }
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) tr.rt-headrow td { font-weight: 700; color: var(--label); }
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) td[data-label]::before { content: none; }
+  .listening-layout .rule-fold .rule-body .rule-table.rule-table.rule-table:not(:has(tr > :nth-child(5))) tr:last-child :is(td, th) { border-bottom: 0; }
+}
+
+/* Gestapelt (schmaler Rahmen): bei kurzer Schlüsselspalte (rt-key, z. B. il/lo/la) ist die erste Zelle der Titel der Karte (fett, ohne Etikett), die übrigen tragen ihr Etikett. Gleichrangige Spalten (Kontrasttabellen) behalten alle Etiketten. */
+@container rulebody (max-width: 560px) {
+  .rule-card .rule-body .rule-table.rt-long.rt-key.rt-labelled td:first-child[data-label]::before { content: none; }
+  .rule-card .rule-body .rule-table.rt-long.rt-key.rt-labelled td:first-child { font-weight: 700; font-size: 1.05em; }
+  .rule-card .rule-body .rule-table.rt-long.rt-key.rt-labelled td + td { margin-top: 4px; }
+}
+@media (min-width: 900px) {
+  .listening-layout .rule-fold .rule-body .rule-table.rt-long.rt-key.rt-labelled td:first-child[data-label]::before { content: none; }
+  .listening-layout .rule-fold .rule-body .rule-table.rt-long.rt-key.rt-labelled td:first-child { font-weight: 700; }
+}
+
+/* 9. Schrift-Ausreißer (R10-18) und Willkommensseite (R10-22) */
+:is(.area, .next-card) b, .gr-page .gr-ex-text b, .gr-topic > b { font-size: 17px; }
+:is(.area, .next-card) small, .gr-page .gr-ex-text small { font-size: var(--fs-xs); }
+.rule-card .rule-table { font-size: var(--fs-sm); }
+:is(.lesson-chips .lvl, .lesson-chips .chip-plain, .q-type, .q-phase, .next-card .eyebrow, .resume .eyebrow, .session .flashcard .eyebrow) { font-size: var(--fs-2xs); }
+.panel.skills h3 { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: 0.08em; margin-top: 18px; }
+@media (max-width: 640px) { body.in-uebung .lesson-head h1 { font-size: var(--fs-xl); } }
+/* Inhalts-Liste ohne Knopf-Optik (keine Funktion): Symbol + Wort, kein Rand, keine Fläche */
+.gate-feats { gap: 6px 16px; }
+.gate-feats li, .gate-feats li:hover { padding: 2px 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
+/* Kopfbild: die Optionen der Beispielaufgabe als Text, nicht als Knöpfe */
+.gd-opts { gap: 10px; align-items: baseline; }
+.gd-opts i, :root[data-theme='dark'] .gd-opts i { padding: 0; background: none; color: color-mix(in srgb, currentColor 55%, transparent); font-weight: 600; }
+.gd-opts i.on, :root[data-theme='dark'] .gd-opts i.on { background: none; color: var(--accent2, #8a2d95); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* R10-08: Hinweis zur Einwilligung unter 16 direkt unter der Zustimmung */
+.auth-age { margin: -4px 0 4px; font-size: var(--fs-xs); }
+/* R10-19: „Weiß ich nicht“ als Sekundärknopf wie „Tipp“ (vorher grauer Text neben Kapselknöpfen) */
+.session .quiet[data-action='reveal'] {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+  border-radius: var(--btn-r, 999px); background: var(--fill); color: var(--label); font-weight: 600; font-size: var(--fs-sm); text-decoration: none;
+}
+
+/* R10-25: Schienen rasten nicht mehr am Bildschirmrand ein. Die Karten-Schiene stand nach dem Laden um 14 px
+   verschoben (scroll-snap ohne scroll-padding), die erste Karte klebte am linken Rand – genau in der Zone der
+   Zurück-Wischgeste. Jetzt beginnt sie wie die übrigen Schienen (Filter, Bücher, Lektionen) bündig mit dem Text. */
+@media (max-width: 860px) {
+  #main :is(.cards-grid.rail, .ws-books) { scroll-padding-inline: calc(14px / var(--text-zoom, 1)); }
+}

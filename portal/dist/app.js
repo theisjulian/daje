@@ -1108,16 +1108,15 @@ document.addEventListener('click', e => {
     return;
   }
   if (a === 'reset-progress') {
-    if (
-      confirm('Den Lernstand im aktuellen Profil zurücksetzen? Andere Profile bleiben erhalten.')
-    ) {
+    dajeFrage({ titel: 'Lernstand zurücksetzen?', text: 'Der Lernstand im aktuellen Profil wird gelöscht. Andere Profile bleiben erhalten.', ok: 'Zurücksetzen', destruktiv: true }).then(ja => {
+      if (!ja) return;
       records = {};
       activeProfile().records = records;
       activeProfile().history = {};
       persistProfiles();
       progress();
       toast('Dieses Lernprofil wurde zurückgesetzt.');
-    }
+    });
     return;
   }
   if (b.id === 'look-open') $('look-dialog').showModal();
