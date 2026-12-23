@@ -11,8 +11,8 @@
  *    („In Dateien sichern“, AirDrop, Mail, Drucken), denn WKWebView lädt keine Dateien herunter.
  *  - Drucken: window.print() ruft den iOS-Druckdialog (eigenes Plugin DajeDruck in ios/App/App/DajeDruck.swift).
  *  - Links teilen: neben „Link kopieren“ ein Knopf „Teilen …“ (Teilen-Menü von iOS: Nachrichten, Mail, AirDrop …).
- *  - Haptik: window.dajeHaptik(art) für richtig / falsch / teilweise / Karte umdrehen (Aufrufe in app.js, portal.js,
- *    verbs.js, zahlen.js; im Web ist window.dajeHaptik nicht belegt, die Aufrufe tun dort nichts).
+ *  - Haptik: window.dajeHaptik(art) für richtig / falsch / teilweise / Karte umdrehen / auswahl (Aufrufe in app.js,
+ *    portal.js, verbs.js, zahlen.js, shell.js; im Web ist window.dajeHaptik nicht belegt, die Aufrufe tun dort nichts).
  *  - Tägliche Erinnerung (lokale Mitteilung) mit Uhrzeit, in den Einstellungen unter „Üben“ (window.dajeAppSettingsHTML).
  *  - Eigene Dateien, die die Web-App in einem neuen Fenster öffnet (Lizenztexte, CILS-Aufträge als .md), zeigt die
  *    Safari-Ansicht von der Webfassung; WKWebView öffnet target="_blank" sonst nicht.
@@ -47,7 +47,7 @@
     Browser: ['open', 'close'],
     Filesystem: ['writeFile', 'deleteFile', 'getUri'],
     Share: ['share', 'canShare'],
-    Haptics: ['impact', 'notification', 'selectionChanged'],
+    Haptics: ['impact', 'notification', 'selectionStart', 'selectionChanged'],
     LocalNotifications: ['schedule', 'cancel', 'getPending', 'checkPermissions', 'requestPermissions'],
     DajeDruck: ['drucken']
   };
@@ -222,10 +222,16 @@
   });
 
   /* ---------- Haptik ---------- */
-  // Leicht und sparsam; bei „Bewegung reduzieren“ (iOS) ganz aus.
-  const calm = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Leicht und sparsam. Build 9 (UI9-15): nicht mehr an „Bewegung reduzieren“ gekoppelt – Haptik folgt der
+  // iOS-Einstellung „Systemhaptik“ (iOS schaltet sie dort selbst ab) und ist für viele gerade der Ersatz für Animation.
+  // 'auswahl' = Auswahl geändert (Tab, Segment, Chip): UISelectionFeedbackGenerator (selectionStart einmal vorab).
+  let selReady = null;
   window.dajeHaptik = function (art) {
-    if (calm()) return;
+    if (art === 'auswahl') {
+      if (!selReady) selReady = call('Haptics', 'selectionStart').catch(() => {});
+      selReady.then(() => call('Haptics', 'selectionChanged')).catch(() => {});
+      return;
+    }
     const p =
       art === 'richtig'
         ? call('Haptics', 'notification', { type: 'SUCCESS' })

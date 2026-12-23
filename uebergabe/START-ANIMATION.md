@@ -31,7 +31,7 @@ Weniger Bewegung (`prefers-reduced-motion`): nur ruhiges Einblenden des fertigen
 
 ## Wann sie kommt
 
-- Beim ersten Start, nach einer neuen Fassung (`VERSION` in `intro.js` erhöhen) und nach mehr als 7 Tagen ohne Besuch. Nicht bei jedem Laden oder Seitenwechsel.
+- Beim ersten Start und nach einer neuen Fassung (`VERSION` in `intro.js` erhöhen). Nicht nach Pausen (bis Build 8: nach mehr als 7 Tagen ohne Besuch), nicht bei jedem Laden oder Seitenwechsel.
 - Schlüssel `daje-intro-v1` = `{ v: Fassung, t: letzte Vorführung, l: letzter Besuch }` (Millisekunden). Andere Schlüssel werden nie geschrieben.
 - Nie bei `?k=`, `?aufgabe=`, `?klasse=`, `?embed=`, `?druck`/`?print`, einem Aufgaben-Hash (`#aufgaben=…`), beim Drucken, in Tests (`window.DAJE_E2E` oder automatisierter Browser, `navigator.webdriver`) und nie ohne nutzbaren localStorage.
 - Vorschau: `?intro=1` erzwingt die Web-Fassung, `?intro=native` die App-Fassung, `?intro=0` unterdrückt sie.
@@ -44,6 +44,6 @@ Ziel: Der native Splash geht ohne sichtbaren Schnitt in die Web-Animation über.
 2. **Konfiguration** in `capacitor.config`: `SplashScreen: { launchAutoHide: false, backgroundColor: '#2a1d6a' }`. Den Splash nicht selbst ausblenden: `intro.js` ruft `Capacitor.Plugins.SplashScreen.hide({ fadeOutDuration: 0 })` genau in dem Frame auf, in dem die Web-Animation beginnt.
 3. **Erkennung**: `intro.js` erkennt die App an `window.Capacitor.isNativePlatform()` und spielt die App-Fassung: Die Web-Ebene beginnt mit demselben Bild (Verlaufsfläche `.intro-splash`, Icon mit fertigem „d“ in der Mitte). Die Verlaufsfläche zieht sich in 560 ms zurück, sodass nur das Icon auf dem hellen bzw. dunklen Grund bleibt; der Punkt macht einen kleinen Federhüpfer, dann hebt sich der Stapel und Schrift, Lautschrift und Bedeutung erscheinen wie im Web. Abgang ab 1980 ms, Gesamtdauer ≈ 2,5 s.
 4. **Fallback**: Lädt die App sehr langsam, startet die Animation spätestens nach 1,8 s; bis dahin bleibt der native Splash stehen. Bei `prefers-reduced-motion` (iOS: „Bewegung reduzieren“) blendet nur die Verlaufsfläche ruhig aus.
-5. **Haltung bei neuen App-Versionen**: In der App-Store-Fassung bei jedem Update mit spürbaren Neuerungen `VERSION` erhöhen; sonst sehen Nutzer die Animation nur beim ersten Start und nach 7 Tagen Pause.
+5. **Haltung bei neuen App-Versionen**: In der App-Store-Fassung bei jedem Update mit spürbaren Neuerungen `VERSION` erhöhen; sonst sehen Nutzer die Animation nur beim ersten Start.
 
 Prüfen: `cd portal/dist && python3 -m http.server 8931`, dann `http://localhost:8931/?intro=1` bzw. `?intro=native` öffnen (Safari-Entwicklermodus mit iPhone-/iPad-Simulator oder Chrome-Geräteemulation).

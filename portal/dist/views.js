@@ -623,8 +623,10 @@ function listeningCatalog() {
   refreshCatalog();
 }
 
-function emptyPortal(title, text, to = 'hoeren', label = 'Hörverstehen entdecken') {
-  return `<section class="empty"><h2>${title}</h2><p>${text}</p><button class="button secondary" data-nav="${to}">${label}</button></section>`;
+/* Leerer Zustand (Build 9, UI9-12): eine Komponente für Merkliste, Verlauf, Suche – Symbol, Titel, Satz, eine Aktion. */
+function emptyPortal(title, text, to = 'hoeren', label = 'Hörverstehen entdecken', sym = '') {
+  const ico = sym && typeof icon === 'function' ? `<span class="empty-ico" aria-hidden="true">${icon(sym)}</span>` : '';
+  return `<section class="empty${sym ? ' has-ico' : ''}">${ico}<h2>${title}</h2><p>${text}</p><button class="button secondary" data-nav="${to}">${label}</button></section>`;
 }
 
 /* ---------- Übungsseite ---------- */

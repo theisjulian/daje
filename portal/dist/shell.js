@@ -50,7 +50,7 @@ Object.assign(ICONS, {
 });
 const DAJE_MARK = '<img class="daje-mark" src="assets/daje-icon.svg" alt="" width="20" height="20">';
 const icon = name =>
-  `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+  `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
 const PRIMARY_NAV = [
   ['start', 'Mein Lernbereich'],
@@ -660,3 +660,60 @@ if (window.visualViewport) {
   vv.addEventListener('resize', keep);
   document.addEventListener('focusin', keep);
 }
+
+/* ===== Build 9 · Gestaltung: Offline-Hinweis und Auswahl-Haptik (7k-b9-gestaltung) ===== */
+
+/* UI9-12: Ohne Netz eine schmale Kapsel unter der Kopfzeile („Offline – gespeicherte Inhalte“); Video-Kacheln sagen,
+   dass sie Internet brauchen. Übungen, Wortschatz, Verben laufen offline weiter (sw.js). Nur Anzeige, nichts gespeichert. */
+(() => {
+  const root = document.documentElement;
+  let pill = null;
+  const mark = () => {
+    const off = navigator.onLine === false;
+    root.classList.toggle('is-offline', off);
+    if (pill) pill.hidden = !off;
+    document.querySelectorAll('#youtube-container .player-poster').forEach(b => {
+      let n = b.querySelector('.player-offline');
+      if (off && !n) {
+        n = document.createElement('span');
+        n.className = 'player-offline';
+        n.textContent = 'Video braucht Internet';
+        b.append(n);
+      } else if (!off && n) n.remove();
+    });
+  };
+  addEventListener('online', mark);
+  addEventListener('offline', mark);
+  addEventListener('DOMContentLoaded', () => {
+    pill = document.createElement('div');
+    pill.id = 'offline-pill';
+    pill.className = 'offline-pill';
+    pill.setAttribute('role', 'status');
+    pill.hidden = true;
+    pill.innerHTML = '<span class="op-dot" aria-hidden="true"></span><span>Offline – gespeicherte Inhalte</span>';
+    const top = document.querySelector('.topbar');
+    if (top) top.after(pill);
+    else document.body.prepend(pill);
+    const main = document.getElementById('main');
+    if (main) new MutationObserver(() => root.classList.contains('is-offline') && mark()).observe(main, { childList: true, subtree: true });
+    mark();
+  });
+})();
+
+/* UI9-15: kurze Auswahl-Haptik (nur iOS-App, window.dajeHaptik aus native.js), wenn sich eine Auswahl ändert:
+   Tab, Segment, Chip, Stufe. Nicht beim erneuten Tippen auf das schon Gewählte. */
+document.addEventListener(
+  'click',
+  e => {
+    if (!window.dajeHaptik) return;
+    const b = e.target.closest?.(
+      '.tabbar button, .ws-seg button, .seg button, .pills .pill, .skin-pill, .audience-switch button, [role="tab"], .chip, .vb-chip, .subchapters button, .cils-levels button, .pt-levels button, .font-choice'
+    );
+    if (!b || b.disabled) return;
+    if (b.getAttribute('aria-current') === 'page' || b.getAttribute('aria-selected') === 'true') return;
+    // Segmente/Pillen sind Einzelauswahl: das schon Gewählte ändert nichts. Chips schalten um (beides zählt).
+    if (b.getAttribute('aria-pressed') === 'true' && !b.matches('.chip, .vb-chip')) return;
+    window.dajeHaptik('auswahl');
+  },
+  true
+);

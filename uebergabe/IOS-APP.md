@@ -50,7 +50,9 @@ nur für Konto/Klassensitzungen (Supabase), YouTube-Videos, Audiodateien fremder
    Neu geplant beim Start, beim Zurückkehren in die App (`visibilitychange`) und beim Erreichen des Ziels. Wer die App
    14 Tage nicht öffnet, bekommt danach keine Erinnerung mehr (bewusst: kein Drängeln). **Nur auf dem Gerät prüfbar.**
 3. **Haptik** (`@capacitor/haptics`): leichtes Erfolgs- bzw. Hinweis-Feedback nach dem Korrigieren (Vokabeln, Hör- und
-   Grammatikübungen, Verben, Zahlen), ein leichter Tipp beim Umdrehen einer Karteikarte. Aus bei „Bewegung reduzieren“.
+   Grammatikübungen, Verben, Zahlen), ein leichter Tipp beim Umdrehen einer Karteikarte, Auswahl-Rückmeldung
+   (`selectionChanged`) beim Wechsel von Tab, Segment oder Chip (Build 9, shell.js). Folgt der iOS-Einstellung
+   „Systemhaptik“, nicht mehr „Bewegung reduzieren“ (HIG Playing Haptics). **Auf dem Gerät prüfen.**
 4. **Teilen-Menü** statt Downloads: PDF-Arbeitsblätter, Word-Arbeitsblätter, Sicherungsdatei des Lernstands,
    Übungsdateien → Teilen-Menü („In Dateien sichern“, AirDrop, Mail, Drucken). Neben jedem „Link kopieren“
    (Klassenlink, QR-Dialog, Übungslink) ein Knopf „Teilen …“.

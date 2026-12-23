@@ -13221,3 +13221,289 @@ html.is-beamer .listening-layout .rule-fold .rule-table td:nth-child(n + 3) { fo
 .today-side .today-ex { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--label-2); text-align: center; }
 .next-card.is-review .eyebrow { color: var(--green, #2e8b57); }
 .listen-level-note { margin: 4px 0 0; }
+
+/* ===== Build 9 · Gestaltung: Querformat, Drücken, Titelstufen, Farbwelten, Textgröße, Leerzustand, Offline, Bewegung =====
+   7k-b9-gestaltung, Befunde UI9-02 … UI9-21 aus runde9/ui.md. Neue Regeln nur mit den Stufen aus :root (--fs-*, --sp-*, --r-*). */
+:root { --fs-3xs: 11px; /* Tab-Beschriftung (iOS: 10 pt) – kleinste Stufe, nur dort */ }
+
+/* --- 1. Querformat mit Seitenleiste (UI9-02): iPhone Pro Max quer (932×430) hat wie in iOS die „reguläre Breite“
+       und behält die Seitenleiste (Größenklassen der HIG) – aber nichts mehr unter der Sensorinsel/Kamera:
+       Seitenleiste links und Inhalt rechts rücken um den sicheren Bereich ein (iPad/Computer: 0 px, also unverändert). --- */
+@media (min-width: 861px) {
+  .app-shell { grid-template-columns: calc(212px + env(safe-area-inset-left, 0px)) minmax(0, 1fr); }
+  .sidebar { padding-left: max(14px, env(safe-area-inset-left, 0px)); }
+  .workspace { padding-right: max(clamp(20px, 3.4vw, 64px), env(safe-area-inset-right, 0px)); }
+}
+@media (min-width: 1101px) {
+  .app-shell { grid-template-columns: calc(252px + env(safe-area-inset-left, 0px)) minmax(0, 1fr); }
+  .sidebar { padding-left: max(18px, env(safe-area-inset-left, 0px)); }
+}
+/* Geringe Höhe (Telefon quer): Seitenleiste kompakter, damit alle Bereiche ohne Scrollen erreichbar sind */
+@media (min-width: 861px) and (max-height: 500px) {
+  .sidebar { padding-top: max(14px, env(safe-area-inset-top, 0px)); padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+  .sidebar .appname { margin: 4px 8px 10px; }
+  .sidebar .appname small, .sidebar .privacy-note { display: none; }
+  .nav-list button { padding-block: 8px; min-height: 40px; }
+  .nav-list .nav-sep { margin-block: 4px; }
+  html.native-app .sidebar { padding-top: max(14px, env(safe-area-inset-top, 0px)); }
+  html.native-app .topbar { padding-top: 10px; }
+  /* Kopfzeile in einer Zeile: der Ortsname steht schon markiert in der Seitenleiste */
+  .topbar #breadcrumb { display: none; }
+}
+/* Telefon quer mit Tab-Leiste (bis 860 px): Kopf und Inhalt ebenfalls aus den sicheren Bereichen */
+@media (max-width: 860px) {
+  .topbar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+}
+
+/* --- 2. Drücken (UI9-05): jedes antippbare Element gibt sofort Rückmeldung (< 100 ms).
+       Basis ohne eigene Regel: kurz gedimmt (keine Bewegung, gilt also auch bei „Bewegung reduzieren“).
+       Elemente mit eigener Rückmeldung (Skalieren in älteren Blöcken) sind ausgenommen, damit nichts doppelt wirkt. --- */
+:where(button, [role='button'], a[href], summary, label.ws-pick, label.ws-cum, label.searchbox):where(:not(:disabled, [aria-disabled='true'], .button, .chip, .pill, .top-btn, .speak-btn, .area, .next-card, .opt, .close-btn, .flashcard, .match-tile, .mode, .ws-cover, .vb-mode-btn, .vb-opt, .gr-trainer, .gr-topic, .tq, .chapter-row, .su-item, .su-field, .back-link, .set-link, .dlg-x, .set-x, .ix-chip, .wb-chip, .gate-sample, .gc-o, .skin-pill, .lcard, .tabbar button, .ws-seg button, .sheet-grid button, .pt-levels button, .cils-levels button, .beamer-bar button, dialog .dialog-head > [data-close], dialog .qr-head > [data-close])) {
+  transition: opacity 0.2s ease;
+}
+:where(button, [role='button'], a[href], summary, label.ws-pick, label.ws-cum, label.searchbox):where(:not(:disabled, [aria-disabled='true'], .button, .chip, .pill, .top-btn, .speak-btn, .area, .next-card, .opt, .close-btn, .flashcard, .match-tile, .mode, .ws-cover, .vb-mode-btn, .vb-opt, .gr-trainer, .gr-topic, .tq, .chapter-row, .su-item, .su-field, .back-link, .set-link, .dlg-x, .set-x, .ix-chip, .wb-chip, .gate-sample, .gc-o, .skin-pill, .lcard, .tabbar button, .ws-seg button, .sheet-grid button, .pt-levels button, .cils-levels button, .beamer-bar button, dialog .dialog-head > [data-close], dialog .qr-head > [data-close])):active {
+  opacity: 0.6;
+  transition-duration: 0s;
+}
+/* Antwortfelder der Grammatik und Farbwelt-Pillen: getönt + kleine Skalierung wie die übrigen Auswahlknöpfe */
+.gc-o:not(:disabled):active, .skin-pill:active,
+:root[data-skin] .lesson-page .gc-o:not(:disabled):active { background-color: color-mix(in srgb, var(--blue) 18%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .gc-o, .skin-pill { transition: transform 0.12s ease, background-color 0.12s ease; }
+  .gc-o:not(:disabled):active, .skin-pill:active { transform: scale(0.97); }
+}
+
+/* --- 3. Titelstufen (UI9-06): eine Größe je Ebene. Seitentitel 34/40 px · 700, Abschnitt 22 px · 700, Kartentitel 19 px · 650 --- */
+#main :is(.page-head, .place-head, .today-copy) > h1,
+#main .today-copy h1 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.028em;
+}
+@media (min-width: 861px) { #main :is(.page-head, .place-head, .today-copy) > h1, #main .today-copy h1 { font-size: 40px; } }
+@media (max-width: 360px) { #main :is(.page-head, .place-head, .today-copy) > h1, #main .today-copy h1 { font-size: var(--fs-xl); } }
+#main :is(.sec-head, .section-head) h2 { font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.02em; line-height: var(--lh-snug); }
+#main :is(.jg-wahl, .recommendation, .panel, .week-panel, .backup-panel, .feature-card, .tcard) h2 {
+  font-size: var(--fs-md);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: var(--lh-snug);
+}
+#main .feature-card h2 { font-size: var(--fs-lg); font-weight: 700; }
+
+/* --- 4. Stufen erzwingen (UI9-07): die sichtbarsten Ausreißer auf Schrift- und Rundungsstufen --- */
+.tabbar .nav-label, .tabbar button > span:not(.ico) { font-size: var(--fs-3xs) !important; letter-spacing: 0.005em; }
+@media (max-width: 860px) { nav.tabbar, :root[data-skin] nav.tabbar { border-radius: var(--r-xl); } }
+a.top-brand { font-size: var(--fs-lg); }
+.topbar .audience-switch, .topbar .audience-switch button { border-radius: var(--r-pill); }
+.back-link, .quiet:not(.small) { font-size: var(--fs-sm); }
+#main .today-copy > p, #main .today-copy p:not(.eyebrow) { font-size: var(--fs-base); }
+.chip, button.chip { font-size: var(--fs-sm); }
+:is(.vb-mode-btn, .nu-modes .vb-mode-btn) small, .vb-label { font-size: var(--fs-xs); }
+.settings-dialog :is(.set-who small, .set-row small, .set-card > small), .set-sub { font-size: var(--fs-xs); }
+.settings-dialog .pill.is-strong { font-size: var(--fs-sm); }
+:is(.panel, .set-card, .today-panel, .week-panel) .eyebrow { font-size: var(--fs-2xs); }
+:root[data-skin='daje'] { --sk-r: var(--r-lg); }
+:root[data-skin='daje'] :is(.area, .gr-topic, .gr-trainer, .lcard, .jg-wahl, .panel, .today-panel, .week-panel, .feature-card, .set-card, .vb-ctrl, article.resume) { border-radius: var(--r-lg); }
+:is(.su-field, .vb-mode-btn, .match-tile) { border-radius: var(--r-md); }
+.ws-row { border-radius: var(--r-md); }
+.vb-key { border-radius: var(--r-sm); }
+
+/* --- 5. Verben-Übungsart (UI9-08): gewählt wie jede Auswahlkarte in daje (Tönung + 2-px-Kontur + Akzentschrift),
+       nicht als vollflächiger Verlauf, der wie der Startknopf aussieht. Alle Farbwelten. --- */
+html:root[data-skin][data-theme] :is(.vb-modes, .nu-modes) .vb-mode-btn.on {
+  background: var(--sel-bg, color-mix(in srgb, var(--blue) 12%, var(--glass-solid)));
+  color: var(--label);
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--sel-ink, var(--blue));
+}
+html:root[data-skin][data-theme] :is(.vb-modes, .nu-modes) .vb-mode-btn.on b { color: var(--sel-ink, var(--blue)); }
+html:root[data-skin][data-theme] :is(.vb-modes, .nu-modes) .vb-mode-btn.on small { color: var(--label-2); opacity: 1; }
+html:root[data-skin='pop'][data-theme] :is(.vb-modes, .nu-modes) .vb-mode-btn.on { box-shadow: 0 0 0 2px var(--ink, var(--label)), 3px 3px 0 2px var(--ink, var(--label)); background: color-mix(in srgb, var(--blue) 14%, var(--glass-solid)); }
+
+/* --- 6. Kontrast in Pop und Glas (UI9-09, WCAG 1.4.3 ≥ 4,5 : 1 bei kleiner Schrift) --- */
+:root[data-skin='pop']:not([data-theme='dark']) .eyebrow { color: #c4126c; }
+:root[data-skin='pop']:not([data-theme='dark']) .gr-level.gr-leicht { color: #03644a; }
+:root[data-skin='pop']:not([data-theme='dark']) .gr-level.gr-mittel { color: #8f4300; }
+:root[data-skin='pop']:not([data-theme='dark']) .gr-level.gr-schwer { color: #a01d3d; }
+/* Pop dunkel: Weiß auf Neonpink nur 3,5 : 1 → dunkle Schrift auf Pink (≈ 6 : 1), wie Gelb mit dunkler Schrift im Hellen */
+:root[data-skin='pop'][data-theme='dark'] :is(.tabbar [aria-current='page'], .chip[aria-pressed='true'], .nav-list [aria-current='page']) { color: #10082a !important; }
+:root[data-skin='pop'][data-theme='dark'] :is(.tabbar [aria-current='page'], .nav-list [aria-current='page']) .ico { color: inherit !important; stroke: currentColor; }
+:root[data-skin='glas']:not([data-theme='dark']) .tabbar button:not([aria-current='page']) { color: rgba(16, 19, 28, 0.76); }
+:root[data-skin='glas']:not([data-theme='dark']) .gr-level.gr-leicht,
+:root[data-skin='heft']:not([data-theme='dark']) .gr-level.gr-leicht { color: #0b6640; }
+:root[data-skin='glas']:not([data-theme='dark']) { --sel-ink: #2a45e0; }
+:root[data-skin='glas']:not([data-theme='dark']) .tabbar button[aria-current='page'] { color: #2a45e0; }
+:root[data-skin='pop'][data-theme='dark'] { --sel-ink: #c9b8ff; }
+
+/* --- 7. Farbwelten ohne Fremdkörper (UI9-10) --- */
+/* a) Konto-Karte: Anmelden und Schloss in der Akzentfarbe der Farbwelt (daje behält seinen Verlauf) */
+:root[data-skin]:not([data-skin='daje']) .settings-dialog :is(.set-account .pill.is-strong, .set-avatar.is-guest) {
+  background: var(--blue);
+  color: var(--on-accent, #fff);
+  box-shadow: none;
+}
+:root[data-skin='pop'] .settings-dialog .set-account .pill.is-strong { border: 2px solid var(--ink, var(--label)); box-shadow: 2px 2px 0 var(--ink, var(--label)); }
+/* b) Glas dunkel: die gewählte Option ist die hellste Fläche (vorher dunkler als die übrigen) */
+:root[data-skin='glas'][data-theme='dark'] {
+  --seg-track: rgba(255, 255, 255, 0.07);
+  --seg-thumb: rgba(255, 255, 255, 0.22);
+  --seg-ink: #ffffff;
+  --seg-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.3), 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+}
+:root[data-skin='glas'][data-theme='dark'] .settings-dialog .pills .pill:not([aria-pressed='true']) { background: transparent; border-color: transparent; box-shadow: none; }
+:root[data-skin='glas'][data-theme='dark'] .settings-dialog .pills .pill[aria-pressed='true'] { background: var(--seg-thumb); color: var(--seg-ink); box-shadow: var(--seg-shadow); }
+/* c) Heft: keine harten Pop-Versatzschatten in den Einstellungsgruppen */
+html[data-skin='heft'] .settings-dialog .set-card { box-shadow: none; border: 1px solid var(--hairline); }
+/* d) Pop: „Fehler wiederholen“ neben „Nächste Übung“ in derselben Pop-Handschrift (Rand + Versatz) */
+:root[data-skin='pop'] :is(.round-result .session-actions, .vb-quiz.erg .vb-actions, .lesson-page .result-banner .retry-row) .button.secondary:not(:first-child),
+:root[data-skin='pop'] .round-result .session-actions .button.secondary {
+  background: var(--glass-solid);
+  color: var(--label);
+  border: 2px solid var(--ink, var(--label));
+  box-shadow: 3px 3px 0 var(--ink, var(--label));
+}
+
+/* --- 8. Textgröße (UI9-11): Faktor --text-zoom für Inhalt, Fenster und Blätter; „normal“ folgt der iOS-Textgröße
+       (--sys-zoom aus app.js, -apple-system-body / 17 px, höchstens 1,35). Eigene Wahl „groß“/„sehr groß“ gilt fest.
+       Die Tab-Leiste wächst wie in iOS nicht mit (HIG: Tab-Beschriftungen folgen Dynamic Type nicht). --- */
+:root { --text-zoom: var(--sys-zoom, 1); }
+:root[data-textsize='gross'] { --text-zoom: 1.12; }
+:root[data-textsize='sehrgross'] { --text-zoom: 1.25; }
+:root[data-textsize] #main { zoom: var(--text-zoom, 1); }
+:root[data-textsize] :is(dialog:not(.sheet):not(.is-auth), dialog.sheet) > *:not(.sheet-grip) { zoom: var(--text-zoom, 1); }
+@media print { :root[data-textsize] #main, :root[data-textsize] dialog > * { zoom: 1; } }
+/* Reflow bei 320 px (WCAG 1.4.10): Klassen-Wahl als Raster ohne Umbruch in den Knöpfen */
+.jg-wahl .chip { white-space: nowrap; }
+@media (max-width: 699px) { :root[data-textsize='sehrgross'] .jg-wahl .chip-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Raster mit festen Mindestbreiten dürfen nie breiter als der Platz werden (sonst waagerechtes Scrollen bei 320 px × 1,25) */
+.gr-topics { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
+.next-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.page:has(> .today) > .next-grid { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.lookup-grid { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.sec-head { flex-wrap: wrap; row-gap: var(--sp-1); }
+.stat-box :is(b, span) { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 400px) {
+  :root:not([data-textsize='normal']) .ws-seg > button { white-space: normal; min-width: 0; flex: 1 1 0; }
+}
+@media (max-width: 860px) { #main :is(.cards-grid.rail, .ws-books) { margin-inline: calc(-14px / var(--text-zoom, 1)); } }
+.vb-mode-btn { min-width: 0; }
+.vb-mode-btn :is(b, small) { overflow-wrap: anywhere; hyphens: auto; }
+.ws-tools { flex-wrap: wrap; }
+.ws-tools > label { min-width: 0; max-width: 100%; }
+.tv-days { flex-wrap: wrap; }
+@media (max-width: 400px) { :root:not([data-textsize='normal']) .focus-nav .button { min-width: 0; } }
+/* Einstellungen bei großer Schrift: Konto-Karte und Segmente brechen um statt zu quetschen */
+:root:not([data-textsize='normal']) .settings-dialog .set-account { flex-wrap: wrap; }
+:root:not([data-textsize='normal']) .settings-dialog .set-account .set-who { flex: 1 1 140px; }
+:root:not([data-textsize='normal']) .settings-dialog .set-account .pill.is-strong { margin-left: auto; }
+:root:not([data-textsize='normal']) .settings-dialog .pills { flex-wrap: wrap; height: auto; }
+:root:not([data-textsize='normal']) .settings-dialog .pills .pill { flex: 1 1 auto; }
+
+/* --- 9. Leerer Zustand (UI9-12): eine Komponente – Symbol, Titel, Satz, eine Aktion --- */
+#main .empty.has-ico {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  text-align: center;
+  padding: var(--sp-8) var(--sp-6) var(--sp-7);
+  border-radius: var(--r-lg);
+  border: 1px dashed color-mix(in srgb, var(--blue) 26%, var(--hairline));
+  background: var(--glass-solid);
+}
+#main .empty.has-ico::before { content: none; display: none; }
+#main .empty.has-ico .empty-ico {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--sp-1);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  color: var(--blue);
+}
+#main .empty.has-ico .empty-ico .ico { width: 28px; height: 28px; }
+#main .empty.has-ico h2 { margin: 0; font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.015em; }
+#main .empty.has-ico p { margin: 0 0 var(--sp-2); max-width: 36ch; font-size: var(--fs-sm); color: var(--label-2); text-wrap: pretty; }
+#main .empty.has-ico .su-tips { justify-content: center; margin: 0; padding: 0; overflow: visible; }
+
+/* Offline-Kapsel unter der Kopfzeile und Hinweis auf Video-Kacheln */
+.offline-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: fit-content;
+  margin: 0 0 var(--sp-3);
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--fill);
+  color: var(--label-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.offline-pill[hidden] { display: none; }
+.offline-pill .op-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange, #d0670f); flex: none; }
+html.is-offline #youtube-container .player-poster { filter: saturate(0.3); }
+html.is-offline #youtube-container .player-hint,
+html.is-offline #youtube-container .player-play { display: none; }
+.player-offline {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(0, 0, 0, 0.66);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* --- 10. Bewegung mit Richtung (UI9-14): hinein von rechts, zurück von links, Tabs nur Überblenden; reduziert: nichts --- */
+:root { --dur-1: 0.15s; --dur-2: 0.22s; --dur-3: 0.4s; --ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes b9-vor { from { opacity: 0; transform: translateX(28px); } }
+@keyframes b9-zurueck { from { opacity: 0; transform: translateX(-28px); } }
+@media (prefers-reduced-motion: no-preference) {
+  main.pg-in[data-pg-dir='vor'] { animation: b9-vor var(--dur-2) var(--ease) both; }
+  main.pg-in[data-pg-dir='zurueck'] { animation: b9-zurueck var(--dur-2) var(--ease) both; }
+}
+
+/* --- 11. Symbole und Schließen (UI9-19, UI9-21): eine Linienstärke; Konto-Fenster mit demselben 44-px-× --- */
+svg.ico { stroke-width: 1.8; }
+.auth-x {
+  width: var(--tap);
+  height: var(--tap);
+  top: 8px;
+  right: 10px;
+  padding: 0;
+  font-size: 0 !important;
+  background: transparent !important;
+  color: var(--label-2);
+}
+.auth-x::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--seg-track, var(--fill));
+  transition: background-color 0.15s;
+}
+.auth-x::after {
+  content: '' !important;
+  position: absolute;
+  inset: 0 !important;
+  margin: auto;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5 5 19' stroke='black' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5 5 19' stroke='black' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.auth-x:active::before { background: var(--fill-2); }
+@media (max-width: 720px) {
+  .auth-x { color: #fff; }
+  .auth-x::before { background: rgba(255, 255, 255, 0.22); }
+}

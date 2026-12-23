@@ -154,12 +154,33 @@ function toastPlace(el) {
   if (bottom) el.style.setProperty('--toast-bottom', Math.round(bottom + 10) + 'px');
   else el.style.removeProperty('--toast-bottom');
 }
+/* iOS/iPadOS: Systemtextgröße (Einstellungen → Anzeige & Helligkeit → Textgröße) über die Systemschrift
+   -apple-system-body messen (Standard 17 px). Größer eingestellt → Inhalt wächst mit, höchstens um 35 %.
+   Andere Systeme kennen die Schrift nicht: Faktor 1. */
+function systemTextZoom() {
+  if (systemTextZoom.v !== undefined) return systemTextZoom.v;
+  let v = 1;
+  try {
+    if (window.CSS && CSS.supports('font', '-apple-system-body') && document.body) {
+      const probe = document.createElement('span');
+      probe.style.cssText = 'font: -apple-system-body; position: absolute; visibility: hidden';
+      probe.textContent = 'x';
+      document.body.append(probe);
+      const px = parseFloat(getComputedStyle(probe).fontSize) || 17;
+      probe.remove();
+      v = Math.min(1.35, Math.max(1, px / 17));
+    } else if (!document.body) return 1;
+  } catch {}
+  return (systemTextZoom.v = v);
+}
 function applyLook() {
   const root = document.documentElement;
   root.dataset.skin = prefs.skin;
   root.dataset.font = fontList.some(f => f[0] === prefs.font) ? prefs.font : 'standard';
   // Textgröße des Inhalts (Einstellungen → Darstellung); in der App ist das Zoomen gesperrt.
   root.dataset.textsize = ['gross', 'sehrgross'].includes(prefs.textSize) ? prefs.textSize : 'normal';
+  // Build 9 (UI9-11): „normal“ folgt der iOS-Textgröße (Dynamic Type) über --sys-zoom (app.css, Block Build 9).
+  root.style.setProperty('--sys-zoom', String(Math.round(systemTextZoom() * 100) / 100));
   root.dataset.theme =
     prefs.appearance === 'system'
       ? matchMedia('(prefers-color-scheme:dark)').matches
@@ -231,10 +252,19 @@ function nav(next) {
   window.scrollTo({ top: 0, behavior: 'instant' });
   pageIn();
 }
-/* Seitenwechsel: kurzes Einblenden des Inhalts (nur beim Wechsel, nicht bei jedem Neuzeichnen). */
+/* Seitenwechsel: kurzes Einblenden des Inhalts (nur beim Wechsel, nicht bei jedem Neuzeichnen).
+   Build 9 (UI9-14): mit Richtung wie in iOS – tiefer hinein (Bereich → Unterseite → Übung) kommt von rechts,
+   zurück von links, Wechsel zwischen Tabs nur Überblenden. Ohne Bewegung bei „Bewegung reduzieren“ (CSS). */
+const PAGE_DEPTH = { verben: 1, zahlen: 1, wuerfeln: 1, lernen: 1, wortschatz: 1, cils: 1, sitzung: 1, klasse: 1, hoeruebung: 2 };
 function pageIn() {
   const m = $('main');
   if (!m) return;
+  const d = PAGE_DEPTH[view] || 0;
+  const p = pageIn.prev === undefined ? d : PAGE_DEPTH[pageIn.prev] || 0;
+  pageIn.prev = view;
+  // Feste Leisten im Inhalt (Korrigieren, Klassensitzung) würden beim Schieben mitwandern: dort nur Überblenden.
+  const fixed = [...m.querySelectorAll('[class*="bar"], [id$="pill"]')].some(el => getComputedStyle(el).position === 'fixed');
+  m.dataset.pgDir = fixed || d === p ? '' : d > p ? 'vor' : 'zurueck';
   m.classList.remove('pg-in');
   void m.offsetWidth;
   m.classList.add('pg-in');
@@ -365,7 +395,7 @@ const LEGAL_ICON = {
   datenschutz: '<path d="M12 3.2 19 6v5.6c0 4.4-3 7.8-7 9.2-4-1.4-7-4.8-7-9.2V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
   lizenzen: '<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M15 3.5V7h3.5"/><path d="M9 12h6M9 15.5h6"/>'
 };
-const legalIcon = k => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LEGAL_ICON[k]}</svg>`;
+const legalIcon = k => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LEGAL_ICON[k]}</svg>`;
 let legalJump = '';
 function legalOpen(target) {
   legalJump = target || '';

@@ -7,8 +7,8 @@
  * (kein Aufblitzen). Es legt nur eine Ebene über die Seite; die App lädt dahinter ungestört weiter. Die
  * Bewegung beginnt erst, wenn die App-Skripte gelaufen sind (DOMContentLoaded), damit nichts ruckelt.
  *
- * Wann sie kommt: beim ersten Start, nach einer neuen Fassung (VERSION erhöhen) oder nach mehr als 7 Tagen
- * Pause. Nie in Klassensitzungen, Aufgabenlinks, eingebetteten Ansichten, beim Drucken, in Tests
+ * Wann sie kommt: beim ersten Start und nach einer neuen Fassung (VERSION erhöhen), sonst nie – auch nicht nach
+ * langer Pause (UI9-22, Build 9: Lernende, die nur vor Schulaufgaben üben, sahen sie sonst fast jedes Mal). Nie in Klassensitzungen, Aufgabenlinks, eingebetteten Ansichten, beim Drucken, in Tests
  * (window.DAJE_E2E oder automatisierter Browser) und nie ohne nutzbaren localStorage (sonst käme sie bei jedem
  * Laden). Vorschau: ?intro=1 erzwingt sie, ?intro=native zeigt die Fassung nach dem nativen Splash (iOS/iPadOS).
  * Eigener Schlüssel daje-intro-v1: { v: Fassung, t: letzte Vorführung, l: letzter Besuch } (beides ms).
@@ -18,7 +18,6 @@
   'use strict';
   const KEY = 'daje-intro-v1';
   const VERSION = 1; // bei einer neuen App-Fassung erhöhen, dann sehen alle die Animation genau einmal
-  const PAUSE = 7 * 24 * 60 * 60 * 1000;
   const q = new URLSearchParams(location.search);
   const force = q.get('intro');
   const cap = window.Capacitor;
@@ -44,7 +43,7 @@
     } catch {
       return false; // ohne Speicher lieber nie als bei jedem Laden
     }
-    const show = !rec || rec.v !== VERSION || !(now - rec.l <= PAUSE);
+    const show = !rec || rec.v !== VERSION;
     if (show) {
       try {
         localStorage.setItem(KEY, JSON.stringify({ v: VERSION, t: now, l: now }));
