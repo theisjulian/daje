@@ -13008,7 +13008,7 @@ dialog .qr-head > .button.secondary[data-close],
 @media (prefers-reduced-motion: reduce) { .match-tile.is-wrong { animation: none; } }
 
 /* --- 8. iPad hochkant (UI8-06): keine gestreckte Telefon-Ansicht – Inhalt 720 px mittig, Tab-Leiste als schwebende Kapsel --- */
-@media (min-width: 744px) and (max-width: 860px) {
+@media (min-width: 744px) and (max-width: 860px) and (min-height: 501px) {
   html:not(.is-beamer) .workspace > :is(.topbar, #main, .foot) { max-width: 720px; margin-inline: auto; width: 100%; }
   .tabbar,
   :root[data-skin] .tabbar { left: max(12px, calc(50% - 280px)) !important; right: max(12px, calc(50% - 280px)) !important; }
