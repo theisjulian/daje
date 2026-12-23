@@ -14278,3 +14278,140 @@ body.ex-blatt-unten #listening-form .checkbar { visibility: hidden; }
    rechten Innenabstand (25 px) hinaus, die ganze App ließ sich waagerecht verschieben. */
 @media (min-width: 861px) { .workspace { overflow-x: clip; } }
 .vb-page .vb-ctrl { scroll-margin-top: calc(env(safe-area-inset-top) + 84px); }
+
+/* ===== Build 11 · Lückentexte (luecken): dichter Satz, Lücken-Leiste über der Tastatur, Fortschritt ===== */
+/* AL-01: Zeilenhöhe nur so groß wie nötig (vorher 2,55 = 46 px für jede Zeile). Die Lücken ragen in den
+   Zeilenabstand (negativer Rand), ihre Trefferfläche bleibt 44 px hoch: sichtbar 36 px, oben und unten je 4 px
+   durchsichtiger Rand (Hintergrund nur in der Innenfläche). */
+.lesson-page .gap-text { line-height: 1.8; }
+:root .lesson-page .q input.gap:not(.cell) {
+  box-sizing: border-box;
+  height: 44px;
+  line-height: 36px;
+  border-top: 4px solid transparent !important;
+  border-bottom: 4px solid transparent !important;
+  background-clip: padding-box;
+  margin-block: -9px;
+  vertical-align: baseline;
+}
+:root .lesson-page .q input.gap.is-near:not(.cell) { border-top-color: transparent !important; border-bottom-color: transparent !important; }
+:root[data-skin] .lesson-page .q input.gap:not(.cell):focus { outline: none; box-shadow: inset 0 -2px 0 var(--blue), inset 0 0 0 2px color-mix(in srgb, var(--blue) 30%, transparent); }
+:root[data-skin] .lesson-page .q input.gap:not(.cell):focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+/* Auswahl-Lücke: sichtbar 38 px, Trefferfläche je Option 44 px hoch und mindestens 44 px breit */
+:root[data-skin] .lesson-page .gap-text .gc { margin-block: -8px; vertical-align: baseline; padding: 2px; }
+:root[data-skin] .lesson-page .gap-text .gc.is-set { padding: 0; }
+.lesson-page .gap-text :is(.gc-o, .gc-pick) { min-height: 34px; position: relative; }
+.lesson-page .gap-text :is(.gc-o, .gc-pick)::after { content: ''; position: absolute; inset: -5px -4px; }
+.lesson-page .gap-text .gc-o { min-width: 36px; }
+/* Nummer falscher Lücken nach dem Prüfen: hebt die Zeile nicht an */
+.lesson-page .gap-text sup.gap-n { line-height: 1; vertical-align: 0.55em; }
+/* AL-19: Affix-Zellen („-zione“, „in-“) ohne Umbruch am Bindestrich */
+.fill-table td.tf-affix { white-space: nowrap; }
+
+/* AL-04: Lücken-Leiste über der Bildschirmtastatur (luecken-leiste.js setzt sie per transform an die Unterkante
+   des sichtbaren Bereichs). Eine Zeile, 52 px: ‹ 3 / 12 › · à è é ì ò ù · Fertig */
+.ll-bar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px max(6px, env(safe-area-inset-right, 0px)) 4px max(6px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--glass-solid, #fff) 94%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  backdrop-filter: saturate(160%) blur(18px);
+  border-top: 0.5px solid var(--hairline);
+  box-shadow: 0 -6px 18px -12px rgba(48, 30, 110, 0.35);
+  will-change: transform;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.ll-bar[hidden] { display: none; }
+.ll-nav { display: flex; align-items: center; flex: none; }
+.ll-step { width: 36px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--blue); font: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
+.ll-step:disabled { opacity: 0.3; }
+.ll-pos { min-width: 3.4em; text-align: center; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--label-2); white-space: nowrap; }
+.ll-long { display: none; }
+.ll-bar .ll-keys { display: flex; flex: 1 1 auto; gap: 4px; min-width: 0; margin: 0; }
+.ll-bar .ll-key { flex: 1 1 0; min-width: 0; max-width: 48px; min-height: 40px; height: 40px; padding: 0; border-radius: 9px; font-size: 18px; }
+.ll-bar .ll-keys { justify-content: center; }
+.ll-done { flex: none; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--blue); font: inherit; font-size: 16px; font-weight: 650; cursor: pointer; }
+@media (min-width: 430px) {
+  .ll-long { display: inline; }
+  .ll-short { display: none; }
+  .ll-pos { min-width: 7.5em; }
+}
+/* Bei offener Leiste: Korrigieren-Leiste und Hinweis-Toast nicht über der Leiste */
+body.ll-on #toast { display: none; }
+
+/* AL-08 / Top-10 #7: Fortschritt links in der Korrigieren-Leiste („7 von 19 ausgefüllt“, Antippen → nächste leere Lücke) */
+.checkbar .cb-prog {
+  display: inline-grid;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  align-content: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--label);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.checkbar .cb-prog-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.checkbar .cb-prog-bar { display: block; width: 100%; min-width: 72px; height: 4px; border-radius: 2px; background: var(--fill); overflow: hidden; }
+.checkbar .cb-prog-bar i { display: block; height: 100%; border-radius: inherit; background: var(--blue); transition: width 0.2s ease; }
+.checkbar .cb-prog[aria-disabled='true'] { cursor: default; }
+.checkbar.has-prog #check-hint { flex: 1 1 auto; }
+@media (max-width: 899px) {
+  :root[data-skin] .lesson-page .checkbar.has-prog,
+  .lesson-page .checkbar.has-prog { display: flex; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; }
+  .lesson-page .checkbar.has-prog .button { width: auto; flex: none; }
+}
+@media (max-width: 860px) {
+  /* Übungsseite ohne Tab-Leiste: Kapsel rechts wie bisher (UI9-03), mit kurzer Zählung; hochkant am iPhone volle Breite */
+  :root[data-skin] body.in-uebung .lesson-page .checkbar.has-prog { gap: 6px; padding: 3px 3px 3px 6px; }
+  body.in-uebung .checkbar .cb-prog-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body.in-uebung .checkbar .cb-prog-s { display: block; }
+  body.in-uebung .checkbar .cb-prog-bar { min-width: 56px; }
+}
+@media (max-width: 429px) {
+  :root[data-skin] body.in-uebung .lesson-page .checkbar.has-prog { width: 100%; margin-left: 0; }
+}
+/* Weniger als die Hälfte ausgefüllt: „Korrigieren“ tritt zurück (gleicher Knopf, ruhigere Fläche) */
+:root[data-skin] .lesson-page .checkbar.is-early .button.primary { background: color-mix(in srgb, var(--blue) 14%, var(--glass-solid)); color: var(--blue); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .checkbar .cb-prog-bar i { transition: none; } }
+.checkbar .cb-prog-s { display: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 429px) {
+  .checkbar .cb-prog-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .checkbar .cb-prog-s { display: block; }
+  .checkbar .cb-prog-bar { min-width: 56px; }
+}
+@media (max-width: 860px) {
+  :root body.in-uebung .lesson-page .checkbar.has-prog .button { padding-inline: 16px; }
+  :root[data-skin] body.in-uebung .lesson-page .checkbar.has-prog { gap: 2px; }
+  body.in-uebung .checkbar .cb-prog { padding-inline: 8px 4px; font-size: 13.5px; }
+}
+@media (min-width: 430px) {
+  .checkbar .cb-prog { flex: none; }
+  .checkbar.has-prog #check-hint { flex: 1 1 0; min-width: 0; }
+}
+/* Schmale Korrigieren-Leiste am Laptop (Aufgabenspalte ≤ 600 px): Zählung statt Hinweistext, Leiste bleibt einzeilig
+   (sonst bricht der Hinweis in 3–6 Zeilen und die Leiste verdeckt Antworten) */
+@media (min-width: 900px) {
+  .lesson-page .checkbar.has-prog { container-type: inline-size; }
+  .lesson-page .checkbar.has-prog #check-hint { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @container (max-width: 600px) {
+    .lesson-page .checkbar.has-prog #check-hint { display: none; }
+  }
+}

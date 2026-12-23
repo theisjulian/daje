@@ -460,7 +460,8 @@ if (window.visualViewport) {
   const upd = () => {
     document.documentElement.style.setProperty('--vvh', vv.height + 'px');
     const a = document.activeElement;
-    if (document.body.classList.contains('kb-open') && a && a.matches?.('input,textarea')) {
+    // Lücken mit Lücken-Leiste (luecken-leiste.js) setzt die Leiste selbst auf etwa 30 % der sichtbaren Höhe.
+    if (document.body.classList.contains('kb-open') && !document.body.classList.contains('ll-on') && a && a.matches?.('input,textarea')) {
       const r = a.getBoundingClientRect();
       if (r.bottom > vv.height - 12 || r.top < 8) a.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
