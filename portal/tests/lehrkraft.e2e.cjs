@@ -230,6 +230,184 @@ async function step(name, fn) {
     assert.ok(!/aus dem Netz|in Ordnung/.test(t), 'Netz-Text wird noch angeboten');
   });
 
+  /* ---------- Build 9 (7k-b9-lehrkraft) ---------- */
+  await step('B9 N6: Direktaufruf/Neuladen einer Übung – Klassenlink, Beamer und Mappe sind da', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.goto(base + '?intro=0&hoeren=g-ecco2-passati-contrasto-m1', { waitUntil: 'networkidle' });
+    await q.waitForSelector('.teacher-actions');
+    const t = await q.$$eval('.teacher-actions button', b => b.map(x => x.textContent).join('|'));
+    assert.match(t, /Link für die Klasse/);
+    assert.match(t, /Beamer-Ansicht/);
+    assert.match(t, /In die Mappe/);
+    await q.reload({ waitUntil: 'networkidle' });
+    assert.equal(await q.locator('.teacher-actions [data-kl-one]').count(), 1, 'nach Neuladen fehlt „Link für die Klasse“');
+    await c2.close();
+  });
+
+  await step('B9 N5/N20/UI9-20: „Beamer-Ansicht“ auf der Karte öffnet die Übung; Beamer hell, Esc im Tooltip, Esc beendet', async () => {
+    const c2 = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'de-DE', reducedMotion: 'reduce', colorScheme: 'dark' });
+    await c2.route(/supabase\.co|youtube|ytimg|openverse/, r => r.abort());
+    await c2.addInitScript(() => (window.DAJE_E2E = true));
+    const q = await c2.newPage();
+    q.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
+    await q.goto(base + '?intro=0', { waitUntil: 'networkidle' });
+    await q.evaluate(() => { save('daje-lehrkraft-ok', true); setPortalAudience('teach'); refreshAudience(); prefs.appearance = 'system'; applyLook(); });
+    await q.goto(base + '?intro=0&seite=grammatik&buch=ecco2-passati-contrasto', { waitUntil: 'networkidle' });
+    await q.waitForSelector('.gr-ex-actions [data-bm-enter]');
+    assert.equal(await q.evaluate(() => document.documentElement.dataset.theme), 'dark');
+    const id = await q.locator('.gr-ex-actions [data-bm-enter]').nth(1).getAttribute('data-bm-enter');
+    await q.locator('.gr-ex-actions [data-bm-enter]').nth(1).click();
+    await q.waitForFunction(() => document.documentElement.classList.contains('is-beamer'));
+    assert.equal(await q.evaluate(() => [view, openedListening].join()), 'hoeruebung,' + id);
+    assert.equal(await q.evaluate(() => document.documentElement.dataset.theme), 'light', 'Beamer nicht hell');
+    assert.equal(await q.getAttribute('.beamer-bar [data-beamer="end"]', 'aria-keyshortcuts'), 'Escape');
+    assert.match(await q.getAttribute('.beamer-bar [data-beamer="end"]', 'title'), /Esc/);
+    await q.click('[data-bm-dark]');
+    assert.equal(await q.evaluate(() => document.documentElement.dataset.theme), 'dark');
+    await q.click('[data-bm-dark]');
+    await q.keyboard.press('Escape');
+    await q.waitForFunction(() => !document.documentElement.classList.contains('is-beamer'));
+    assert.equal(await q.evaluate(() => document.documentElement.dataset.theme), 'dark', 'Gerätedarstellung nicht zurück');
+    await c2.close();
+  });
+
+  await step('B9 N13: Umfang statt „1 Aufgabe“ in Mappe und auf den Karten', async () => {
+    await p.evaluate(() => {
+      wsDraft = { title: 'Umfang', sheets: [['g-ecco2-passati-contrasto-l1', 'g-ecco2-passati-contrasto-m1']], rule: true };
+      wsSave();
+      wsComposer();
+    });
+    const t = await p.textContent('#ws-dialog .ws-sheets');
+    assert.match(t, /10 Zuordnungen/);
+    assert.match(t, /11 Lücken/);
+    assert.ok(!/1 Aufgabe\b/.test(t), 'noch „1 Aufgabe“: ' + t);
+    assert.match(await p.textContent('#ws-dialog .ws-sum'), /21 Teilaufgaben/);
+    await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+    await p.evaluate(() => grGo('ecco2-passati-contrasto'));
+    await p.waitForSelector('.gr-ex-text small');
+    assert.match((await p.$$eval('.gr-ex-text small', s => s.map(x => x.textContent))).join('|'), /11 Lücken/);
+  });
+
+  await step('B9 N7: Mappe nach Stufe auf Blätter verteilen, Link je Blatt, Stufe für Lernende sichtbar', async () => {
+    await p.evaluate(() => {
+      wsDraft = { title: 'Gemischt', sheets: [['g-ecco2-passati-contrasto-l1', 'g-ecco2-passati-contrasto-m1', 'g-ecco2-passati-contrasto-l2', 'gone-id']], rule: true };
+      wsSave();
+      wsComposer();
+    });
+    await p.click('[data-ws-stufen]');
+    const sheets = await p.evaluate(() => wsDraft.sheets);
+    assert.deepEqual(sheets[0], ['g-ecco2-passati-contrasto-l1', 'g-ecco2-passati-contrasto-l2']);
+    assert.ok(sheets.flat().includes('gone-id'), 'unbekannte Übung verloren');
+    const heads = await p.$$eval('#ws-dialog .ws-sheet-h', h => h.map(x => x.textContent));
+    assert.match(heads[0], /Stufe 1 · einfach/);
+    assert.match(heads[1], /Stufe 2 · mittel/);
+    assert.equal(await p.locator('[data-ws-sheetlink]').count(), 2);
+    await p.click('[data-ws-sheetlink="1"]');
+    assert.match(await p.textContent('#kl-dialog'), /Gemischt · Stufe 2 · 1 Aufgabe/);
+    assert.equal(await p.evaluate(() => klKeysFromSheet().join()), 'g:g-ecco2-passati-contrasto-m1');
+    await p.evaluate(() => document.getElementById('kl-dialog').close());
+    await p.click('[data-ws-undo]');
+    assert.equal(await p.evaluate(() => wsDraft.sheets.length), 1);
+    await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+    const html = await p.evaluate(() => taskListHTML(['g:g-ecco2-passati-contrasto-l1', 'g:g-ecco2-passati-contrasto-m1'].map(hwResolve), { title: 'T' }));
+    assert.match(html, /Stufe 1[\s\S]*Stufe 2/);
+    assert.ok(!/einfach/.test(html), 'Lernende sehen „einfach“');
+  });
+
+  await step('B9 N8: „Nur diese Person zeigen“ – keine anderen Namen, keine Klassenwerte, Drucken; zurück zur Klasse', async () => {
+    await openDash();
+    await p.locator('.kl-tile .kl-pmenu summary').first().click();
+    const who = await p.locator('.kl-tile header b').first().textContent();
+    await p.locator('.kl-tile [data-kl-p="solo"]').first().click();
+    await p.waitForSelector('.kl-solo');
+    const t = await p.textContent('#main');
+    assert.match(t, new RegExp(who.replace('.', '\\.')));
+    const others = ['Anna B.', 'Ben K.', 'Carla M.', 'Zoe Q.'].filter(n => n !== who);
+    assert.ok(!others.some(n => t.includes(n)), 'andere Namen sichtbar');
+    assert.ok(!/% erledigt|fertig|Hier gab es die meisten Fehler|Klasse<\/th>/.test(t), 'Klassenwerte sichtbar');
+    assert.equal(await p.locator('.kl-solo [data-kl-solo-print]').count(), 1);
+    assert.equal(await p.locator('.kl-solo .kl-tiles, .kl-solo .kl-table').count(), 0);
+    await p.locator('.kl-solo-act [data-kl-solo-off]').click();
+    await p.waitForSelector('.kl-live .kl-tiles');
+  });
+
+  await step('B9 N11/L23: Vertretungsstunde – ganzes Lernjahr gemischt, Vorgabe aus Grammatik, danach Klassenlink', async () => {
+    await p.evaluate(() => {
+      localStorage.removeItem('daje-mappe-schnell-v1');
+      wsDraft = { title: '', sheets: [[]], rule: true };
+      wsSave();
+      GR_STATE.band = 2;
+      wsQuick.band = wsqBand0();
+      nav('start');
+    });
+    await p.click('[data-ws-vertretung]');
+    await p.waitForSelector('#ws-dialog .ws-quick-list li');
+    const t = await p.textContent('#ws-dialog');
+    assert.match(t, /Kl\. 9 · 2\. Lernjahr/);
+    assert.ok(!/Kl\. 8 · 1\. Lernjahr · /.test(await p.textContent('.ws-quick-list')), 'falsches Lernjahr gezogen');
+    const topics = await p.evaluate(() => wsQuick.picks.map(id => findTask(id).grammar.topic));
+    assert.equal(new Set(topics).size, topics.length, 'ein Thema doppelt');
+    assert.ok(await p.evaluate(tps => tps.every(tp => grTopics().find(z => z.id === tp && grYear(z.band) === 2)), topics), 'Thema aus anderem Lernjahr');
+    await p.click('[data-wsq-take]');
+    await p.waitForFunction(() => document.getElementById('kl-dialog')?.open);
+    assert.match(await p.textContent('#kl-dialog'), /Wiederholung Kl\. 9 · 2\. Lernjahr · 5 Aufgaben/);
+    await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+  });
+
+  await step('B9 N12: Schreiblinien nach Antwortlänge (≥ 3,5 cm bei zusammengesetzten Formen), kurze Übung a–d nicht geteilt', async () => {
+    await p.evaluate(() => {
+      wsDraft = { title: 'Druck', sheets: [['g-ecco2-passati-contrasto-l1', 'g-ecco2-passati-contrasto-l2', 'g-ecco2-passati-contrasto-m1', 'g-ecco2-passati-contrasto-m2']], rule: true };
+      wsSave();
+      wsPrint(0);
+    });
+    await p.waitForFunction(() => document.querySelectorAll('#teaching-print .paper.pg').length > 0);
+    await p.waitForTimeout(300);
+    const w = await p.$$eval('#teaching-print .gp', g => g.map(x => x.getBoundingClientRect().width));
+    const cm = 96 / 2.54;
+    assert.ok(Math.min(...w) >= 2.7 * cm, 'Lücke zu kurz: ' + Math.min(...w) / cm);
+    assert.ok(Math.max(...w) >= 3.5 * cm);
+    // Übung 4 (Reihenfolge, Teile a–d) steht auf einer Seite
+    const pages = await p.$$eval('#teaching-print .paper.pg', ps => ps.map(pg => [...pg.querySelectorAll('[data-exg]')].map(q => q.dataset.exg)));
+    const at = g => pages.map((l, i) => (l.includes(g) ? i : -1)).filter(i => i >= 0);
+    assert.equal(at('0-4').length, 1, 'kurze Übung über Seiten geteilt: ' + JSON.stringify(pages));
+    await p.evaluate(() => document.body.classList.remove('previewing-teaching'));
+  });
+
+  await step('B9 N4: PDF der Mappe – Lösungsblatt nach Arbeitsblatt immer gestaltet (Stylesheet im Klon)', async () => {
+    const pdfBytes = [];
+    for (const sol of [0, 1, 1]) {
+      await p.evaluate(s => wsPrint(s), sol);
+      await p.waitForFunction(() => document.querySelectorAll('#teaching-print .paper.pg').length > 0);
+      const styled = await p.evaluate(async () => {
+        await dlgLoad('vendor/html2canvas-pro-2.4.5.min.js');
+        let ok = null;
+        const pg = document.querySelector('#teaching-print .pages > .paper');
+        await window.html2canvas(pg, { scale: 0.3, logging: false, onclone: d => (ok = d.defaultView.getComputedStyle(d.querySelector('#teaching-print .pages > .paper')).display) });
+        return ok;
+      });
+      assert.equal(styled, 'flex');
+      pdfBytes.push(sol);
+      await p.evaluate(() => document.body.classList.remove('previewing-teaching'));
+    }
+    assert.match(await p.evaluate(() => { wsPrint(1); const b = document.querySelector('[data-dlg-pdf]').title; document.body.classList.remove('previewing-teaching'); return b; }), /markierbaren Text/);
+  });
+
+  await step('B9 N10/N18/N14: Freischaltung ehrlich (ohne Frist/E-Mail), CILS-Knopf eindeutig, Kasten einklappbar', async () => {
+    const src = require('node:fs').readFileSync(path.join(DIST, 'konto.js'), 'utf8');
+    assert.match(src, /auth-role-note[^<]*Klassensitzungen schaltet die Redaktion von Hand frei, ohne feste Frist und ohne E-Mail/);
+    await p.evaluate(() => nav('start'));
+    assert.ok(!/>Übung erstellen<\/button>/.test(await p.innerHTML('.tdc-cils')), 'CILS-Karte: „Übung erstellen“');
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 597, height: 834 }, touch: true });
+    await q.goto(base + '?intro=0&hoeren=g-ecco2-passati-contrasto-m1', { waitUntil: 'networkidle' });
+    await q.waitForSelector('.teacher-bar');
+    assert.equal(await q.evaluate(() => !!document.querySelector('.teacher-actions').offsetParent), false, 'Kasten offen');
+    const h = await q.evaluate(() => document.querySelector('.teacher-bar').getBoundingClientRect().height);
+    assert.ok(h < 90, 'Kasten zu hoch: ' + h);
+    await q.click('[data-tb-toggle]');
+    assert.equal(await q.evaluate(() => !!document.querySelector('.teacher-actions').offsetParent), true);
+    await c2.close();
+  });
+
   await ctx.close();
   await browser.close();
   server.close();

@@ -43,10 +43,18 @@ function hbPoints(q) {
   if (q.type === 'sentence_completion') return q.items.length;
   return 1;
 }
+/* Build 9 (N12): Schreiblinie nach der erwarteten Antwort. Handschrift braucht deutlich mehr Platz als Druckschrift:
+   ab 3,5 cm bei Antworten mit Leerzeichen oder mehr als 6 Zeichen (z. B. „abbiamo mangiato“ ≈ 5 cm), sonst 2,8 cm;
+   höchstens 9 cm. Lösungsblatt mit derselben Breite (gleiches Seitenbild zum Vergleichen). */
+const hbGapW = ans => {
+  const a = String(ans || '').trim();
+  const cm = Math.min(9, Math.max(/\s/.test(a) || a.length > 6 ? 3.5 : 2.8, a.length * 0.32));
+  return ` style="min-width:${cm.toFixed(1)}cm"`;
+};
 const hbGaps = (q, sol, list) =>
   gapHTML(q.text, id => {
     const g = list.find(v => v.id === id);
-    return `<span class="gp ${sol ? 'filled' : ''}">${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
+    return `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(g?.acceptedAnswers[0])}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
   });
 function hbBody(q, t, sol) {
   const o = txt => `<div class="hb-o"><i class="bx"></i><span>${esc(txt)}</span></div>`;
@@ -68,7 +76,7 @@ function hbBody(q, t, sol) {
       let html = '', last = 0, n = 0;
       for (const m of q.text.matchAll(GAP_MARK)) {
         const g = q.gaps.find(v => v.id === m[1]);
-        html += esc(q.text.slice(last, m.index)) + `<span class="gp ${sol ? 'filled' : ''}">${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
+        html += esc(q.text.slice(last, m.index)) + `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(g.acceptedAnswers[0])}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
         last = m.index + m[0].length;
         n++;
       }
@@ -90,7 +98,7 @@ function hbBody(q, t, sol) {
     case 'error_correction':
       return `<p class="hb-gap hb-ec">${gapHTML(q.text, id => {
         const e = q.errors.find(v => v.id === id);
-        return `<u>${esc(e.wrong)}</u> <span class="gp ${sol ? 'filled' : ''}">${sol ? esc(e.acceptedAnswers[0]) : ''}</span>`;
+        return `<u>${esc(e.wrong)}</u> <span class="gp ${sol ? 'filled' : ''}"${hbGapW(e.acceptedAnswers[0])}>${sol ? esc(e.acceptedAnswers[0]) : ''}</span>`;
       })}</p>`;
     case 'table_fill':
       return `<table class="hb-tbl"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows

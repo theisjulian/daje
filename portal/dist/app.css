@@ -13221,3 +13221,59 @@ html.is-beamer .listening-layout .rule-fold .rule-table td:nth-child(n + 3) { fo
 .today-side .today-ex { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--label-2); text-align: center; }
 .next-card.is-review .eyebrow { color: var(--green, #2e8b57); }
 .listen-level-note { margin: 4px 0 0; }
+
+/* ===== Build 9 · Lehrkraft (7k-b9-lehrkraft) ===== */
+/* UI9-20: Beamer-Leiste „Dunkel“ gedrückt wie „Lösungen einblenden“ */
+.beamer-bar button[data-bm-dark][aria-pressed='true'] { background: var(--label); color: var(--canvas); }
+/* N17: Kopfleiste – alle Beschriftungen gleich groß, gleich fett, Symbol und Text auf einer Linie */
+.topbar .top-actions > .top-btn { display: inline-flex; align-items: center; gap: 6px; }
+.topbar .top-actions > .top-btn :is(.btn-text, .acc-label) { font-size: 13px; font-weight: 600; line-height: 1.2; }
+/* N19: Datenschutz und Quellen sehen aus wie Impressum (Links) */
+:is(.legal-links, .foot-links) :is(a, button) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+:is(.legal-links, .foot-links) button { background: none; border: 0; padding: 0; min-height: 0; font: inherit; cursor: pointer; }
+:is(.legal-links, .foot-links) :is(a, button):hover { text-decoration-color: currentColor; }
+/* N11: fünf Schnellwege auf der Startseite der Lehrkraft (Vertretungsstunde) */
+@media (min-width: 1300px) { .tdash-quick { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1101px) and (max-width: 1299px) { .tdash-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .tdash-quick > .tq:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.ws-band-note, .ws-jahr-note { margin: 6px 0 0; }
+/* N14: Kasten „Für den Unterricht“ auf schmalen Ansichten einklappbar */
+.teacher-bar .tb-toggle { display: none; }
+@media (max-width: 699px) {
+  .teacher-bar .tb-toggle { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: 0 2px; font-weight: 600; color: var(--blue); }
+  .teacher-bar.is-collapsed { padding-block: 6px; }
+  .teacher-bar.is-collapsed .teacher-actions { display: none; }
+  .teacher-bar.is-collapsed > div:first-child { grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; }
+  .teacher-bar.is-collapsed > div:first-child > span { display: none; }
+}
+/* N7: Blätter nach Stufe, Link je Blatt */
+.ws-sheet-h { flex-wrap: wrap; }
+.ws-stufe { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--label); }
+.ws-sheetlink { margin-left: auto; font-weight: 600; }
+.ws-diff { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; }
+.hw-stufe { font-weight: 700; }
+.ws-size span { white-space: nowrap; }
+/* N10: Hinweis zur Freischaltung im Registrieren-Fenster */
+.auth-role-note { flex-basis: 100%; margin: 6px 0 0; }
+/* N8: Einzelansicht einer Person */
+.kl-solo-note { margin: -8px 0 0; }
+.kl-solo-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.kl-solo-task { padding: 14px 18px; border-radius: var(--r-lg, 16px); border: 1px solid var(--separator, rgba(0, 0, 0, 0.12)); background: var(--glass-solid, #fff); }
+.kl-solo-task h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 4px; font-size: 17px; }
+.kl-solo-task h3 small { font-weight: 500; color: var(--label-2); font-size: 13px; }
+.kl-solo-no { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 999px; background: var(--fill, rgba(0, 0, 0, 0.06)); font-size: 13px; font-variant-numeric: tabular-nums; }
+.kl-solo-state { margin: 0 0 6px; font-weight: 600; }
+.kl-solo-wrong { margin: 6px 0 0; }
+.kl-solo-ans { margin: 2px 0 0; font-size: 14px; color: var(--label-2); }
+@media print {
+  body:has(#main .kl-solo) :is(.sidebar, .topbar, .tabbar, .foot, #ws-pill, #hw-pill, .beamer-bar, .skip) { display: none !important; }
+  body:has(#main .kl-solo) .app-shell, body:has(#main .kl-solo) .workspace { display: block !important; margin: 0 !important; padding: 0 !important; }
+  #main .kl-solo :is(.back-link, .kl-solo-act) { display: none !important; }
+  #main .kl-solo { color: #111; }
+  #main .kl-solo .kl-solo-task { break-inside: avoid; border-color: #bbb; background: #fff; }
+}
+.kl-solo-wrong { list-style: none; padding: 0; display: grid; gap: 10px; }
+.kl-solo-wrong li { display: grid; gap: 2px; padding-left: 12px; border-left: 3px solid color-mix(in srgb, var(--orange, #b45309) 55%, transparent); }
+.kl-solo-wrong li p { margin: 0; }
+.kl-solo-task h3 small { font-family: inherit; }
+.tdash-quick .tq b { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }

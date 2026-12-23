@@ -21,7 +21,7 @@ window.__mockSb = function (nPeople = 24) {
   window.__rpcCalls = [];
   const chain = table => {
     const q = {};
-    ['select', 'eq', 'gt', 'order', 'limit', 'update', 'insert', 'delete'].forEach(m => (q[m] = () => q));
+    ['select', 'eq', 'gt', 'order', 'limit', 'update', 'insert', 'delete', 'upsert'].forEach(m => (q[m] = () => q));
     q.maybeSingle = async () => ({ data: lesson, error: null });
     q.then = (res, rej) => Promise.resolve({ data: table === 'daje_lessons' ? [lesson] : table === 'daje_participants' ? ps : null, error: null }).then(res, rej);
     return q;
