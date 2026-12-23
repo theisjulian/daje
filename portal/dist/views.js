@@ -1563,10 +1563,14 @@ const readingInline = rich;
 function readingHTML(x) {
   const r = x.reading;
   if (!r) return '';
-  const paras = String(r.text)
-    .split(/\n{2,}/)
-    .map(p => `<p>${readingInline(p)}</p>`)
-    .join('');
+  // Build 11 (AL-14): Absätze mit Abstand. Viele Lesetexte trennen Absätze nur mit einem Zeilenumbruch; sind die Zeilen
+  // lang (Prosa, im Mittel über 100 Zeichen), gilt jede Zeile als Absatz. Kurze Zeilen (Dialog, Gedicht) bleiben Zeilen.
+  let blocks = String(r.text).split(/\n\s*\n/);
+  if (blocks.length === 1) {
+    const lines = blocks[0].split('\n').filter(l => l.trim());
+    if (lines.length > 1 && lines.join('').length / lines.length > 100) blocks = lines;
+  }
+  const paras = blocks.map(p => `<p>${readingInline(p.trim())}</p>`).join('');
   return `<section class="reading-card" lang="${x.language}"><span class="eyebrow">Testo</span>${r.title ? `<h3>${rich(r.title)}</h3>` : ''}<div class="reading-body">${paras}</div></section>`;
 }
 /* Merkkasten einer Übung; hat die Übung keinen eigenen, gilt der Merkkasten ihres Themas (wie auf der Themenseite). */
@@ -1613,7 +1617,7 @@ function renderListening(preview = false) {
     </header>
     ${!teacher && isUncheckedLesson(x) ? '<p class="unchecked-note" role="note"><b>Noch nicht am Audio geprüft.</b> <span>Kommt dir eine Lösung falsch vor? Frag deine Lehrkraft.</span></p>' : ''}
     ${seriesSwitcher(x)}
-    <div class="listening-layout${gram && !x.reading && !grammarRuleOf(x) && !warmupHTML(x) ? ' is-solo' : ''}">
+    <div class="listening-layout${gram && !x.reading && !grammarRuleOf(x) && !warmupHTML(x) ? ' is-solo' : ''}${x.reading || !gram ? ' lay-text' : grammarRuleOf(x) ? ' lay-regel' : ''}">
       <div class="l-side">
         ${gram ? grammarSideHTML(x) : `<section class="media-box">${playerHTML(x)}</section>${readingHTML(x)}`}
         ${warmupHTML(x)}
@@ -1644,7 +1648,7 @@ function renderListening(preview = false) {
               .join('');
           })()}
           ${focus ? focusNavHTML(x) : ''}
-          <div class="checkbar"><span id="check-hint">${state.checked ? 'Du kannst Antworten ändern und erneut prüfen.' : checkHint(state)}</span><button class="button primary large" type="submit">${state.checked || state.tries > 0 ? 'Erneut prüfen' : 'Antworten korrigieren'}</button></div>
+          <div class="checkbar"><span id="check-hint">${state.checked ? 'Du kannst Antworten ändern und erneut prüfen.' : checkHint(state)}</span><button class="button primary large" type="submit" aria-keyshortcuts="Meta+Enter Control+Enter">${state.checked || state.tries > 0 ? 'Erneut prüfen' : 'Antworten korrigieren'}</button>${typeof exKuerzelHTML === 'function' ? exKuerzelHTML(x) : ''}</div>
         </form>
         ${followHTML(x)}
         <section class="note-card"><label class="field"><span>${teacher ? 'Notiz zur Unterrichtsplanung' : 'Deine Notiz zu dieser Übung'}</span><textarea id="listening-note" maxlength="2000" placeholder="Was möchtest du dir merken?">${esc(portalProfile().notes[x.id] || '')}</textarea></label><small id="note-status" role="status">Wird beim Tippen gespeichert.</small></section>

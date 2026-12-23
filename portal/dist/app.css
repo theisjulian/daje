@@ -14030,3 +14030,251 @@ html.is-beamer .workspace { padding-top: calc(env(safe-area-inset-top, 0px) + 82
 /* L11: Klasse im Klassenlink-Fenster */
 .kl-class { display: grid; gap: 6px; margin: 6px 0 10px; }
 .kl-class input { max-width: 10em; }
+
+/* ===== Build 11 · Layout (7k-b11-layout) =====
+ * Übungsseite je Fenstergröße; dazu layout.js. Inhalt:
+ *  1. iPad (861–1279 px): Seitenleiste in der Übung aus, wie die Tab-Leiste auf iPhone/iPad hoch (AL-06).
+ *  2. Ab 700 px: Text bzw. Video links mitlaufend, Aufgaben rechts (lay-text, AL-03/AL-07); Merkkasten ab 1000 px
+ *     als zweite Spalte, darunter als Seitenblatt von rechts (lay-regel). Mitlaufende Spalte unter der Kopfzeile (AL-17).
+ *  3. Kompakt (< 700 px): Kapseln „Text ansehen“/„Merkkasten“ öffnen ein Halbblatt (AL-03).
+ *  4. Mini-Player beim Hören (AL-05).
+ *  5. Lesetext: Absatzabstand, Lesebreite (AL-14); Laptop: Breite begrenzt, Korrigieren-Leiste rechts, Kürzel (AL-13).
+ *  6. Fokus-Modus: Notiz und „Neue Runde“ erst bei der letzten Aufgabe (AL-15).
+ *  7. Verben „Tabelle“: Verbwahl eingeklappt, Tabelle zuerst (AL-11).
+ */
+
+/* 1. Seitenleiste in der Übung (iPad hoch 1032, iPad quer 1194) */
+@media (min-width: 861px) and (max-width: 1279px) {
+  html:not(.is-beamer) body.in-uebung .app-shell { grid-template-columns: minmax(0, 1fr); }
+  html:not(.is-beamer) body.in-uebung .sidebar { display: none; }
+}
+
+/* 2. Zwei Spalten */
+@media (min-width: 700px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    gap: 20px;
+    align-items: start;
+  }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout:is(.lay-text, .lay-regel) > .l-side {
+    position: sticky;
+    top: max(var(--ex-top, 12px), calc(env(safe-area-inset-top) + 12px));
+    max-height: calc(100vh - max(var(--ex-top, 12px), calc(env(safe-area-inset-top) + 12px)) - 16px);
+    max-height: calc(100dvh - max(var(--ex-top, 12px), calc(env(safe-area-inset-top) + 12px)) - 16px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text > .l-side { display: grid; gap: 12px; order: 0; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text > .l-side > * { order: 0; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text > .l-tasks { order: 1; min-width: 0; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text .l-side .reading-card { max-height: none; overflow: visible; margin: 0; }
+  /* Ohne Text, nur Merkkasten (iPad 11″ hoch): eine breite Spalte für die Aufgaben; Merkkasten über die Kapsel */
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-regel .rule-fold { display: none; }
+}
+@media (min-width: 1000px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-regel .rule-fold { display: block; }
+}
+@media (min-width: 1000px) and (max-width: 1279px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-regel {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: 24px;
+    align-items: start;
+  }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-regel > .l-side { display: grid; gap: 12px; order: 0; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-regel > .l-side > * { order: 0; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-regel > .l-tasks { order: 1; min-width: 0; }
+}
+/* Groß: beide Spalten zusammen höchstens 1440 px; mitlaufende Spalte bündig unter der Kopfzeile (AL-17) */
+@media (min-width: 1280px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout:not(.is-solo) { max-width: 1440px; }
+  html:not(.is-beamer):not([data-embed]) .lesson-page .listening-layout:not(.is-solo) > .l-side {
+    top: max(var(--ex-top, 92px), calc(env(safe-area-inset-top) + 12px));
+    max-height: calc(100vh - max(var(--ex-top, 92px), calc(env(safe-area-inset-top) + 12px)) - 16px);
+  }
+}
+
+/* 3. Kapseln und Blatt */
+.ex-kapseln {
+  position: fixed;
+  z-index: 44;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(calc(var(--ex-unten, 0px) + 10px), calc(env(safe-area-inset-bottom) + 14px));
+  display: flex;
+  gap: 8px;
+}
+.ex-kapseln[hidden], .ex-kapsel[hidden], .ex-blatt[hidden], .ex-mini[hidden], .ex-mini-video-zu[hidden] { display: none; }
+.ex-kapseln.is-oben { bottom: calc(min(56vh, 540px) + 10px); }
+.ex-kapsel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 16px 0 13px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline, #0002);
+  background: var(--glass-solid, #fff);
+  color: var(--label, #1d1d1f);
+  font: 600 15px/1 var(--font, inherit);
+  box-shadow: 0 6px 22px rgb(20 20 40 / 0.16), 0 1px 2px rgb(20 20 40 / 0.08);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ex-kapsel[aria-expanded='true'] { background: var(--blue); color: var(--on-accent, #fff); border-color: transparent; }
+.ex-kapsel svg { flex: none; }
+.ex-blatt {
+  position: fixed;
+  z-index: 45;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(56vh, 540px);
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-solid, #fff);
+  color: var(--label, #1d1d1f);
+  border-top: 0.5px solid var(--hairline, #0002);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -14px 44px rgb(20 20 40 / 0.2);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.ex-blatt.is-seite {
+  left: auto;
+  top: 0;
+  height: auto;
+  width: min(400px, 50vw);
+  border-top: 0;
+  border-left: 0.5px solid var(--hairline, #0002);
+  border-radius: 22px 0 0 22px;
+  box-shadow: -14px 0 44px rgb(20 20 40 / 0.18);
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+}
+.ex-blatt-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 4px 22px; }
+.ex-blatt-kopf h2 { margin: 0; font-size: 17px; font-weight: 700; outline: none; }
+.ex-blatt-zu { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--label-2, #555); cursor: pointer; }
+.ex-blatt-zu:hover { background: color-mix(in srgb, var(--label, #000) 7%, transparent); }
+.ex-blatt-inhalt { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 2px 22px 22px; -webkit-overflow-scrolling: touch; }
+.ex-blatt-inhalt[hidden] { display: none; }
+.ex-blatt-inhalt h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.ex-blatt-inhalt .reading-body p { font-size: 17px; line-height: 1.65; margin: 0 0 0.75em; }
+.ex-blatt-thema { margin: 0 0 10px; font-weight: 700; }
+.ex-blatt .ex-regel { border: 0; box-shadow: none; background: none; padding: 0; margin: 0; }
+/* Halbblatt offen: Platz, damit auch die letzte Aufgabe über das Blatt geschoben werden kann */
+body.ex-blatt-unten .lesson-page { padding-bottom: calc(min(56vh, 540px) + 24px) !important; }
+body.ex-blatt-unten #listening-form .checkbar { visibility: hidden; }
+
+/* 4. Mini-Player */
+#youtube-container.ex-mini-video {
+  position: fixed;
+  z-index: 43;
+  top: max(var(--ex-top, 0px), calc(env(safe-area-inset-top) + 10px));
+  right: max(10px, env(safe-area-inset-right));
+  width: min(46vw, 320px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
+}
+.ex-mini-video-zu {
+  position: fixed;
+  z-index: 44;
+  top: calc(max(var(--ex-top, 0px), calc(env(safe-area-inset-top) + 10px)) + min(46vw, 320px) * 9 / 16 + 6px);
+  right: max(10px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 32px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline, #0002);
+  background: var(--glass-solid, #fff);
+  color: var(--label-2, #555);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+  cursor: pointer;
+}
+.ex-mini {
+  position: fixed;
+  z-index: 43;
+  top: max(var(--ex-top, 0px), calc(env(safe-area-inset-top) + 8px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline, #0002);
+  background: var(--glass-solid, #fff);
+  color: var(--label, #1d1d1f);
+  box-shadow: 0 8px 26px rgb(20 20 40 / 0.18);
+}
+.ex-mini button { display: grid; place-items: center; min-width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: inherit; font: 600 14px/1 var(--font, inherit); font-variant-numeric: tabular-nums; cursor: pointer; }
+.ex-mini .ex-mini-play { background: var(--blue); color: var(--on-accent, #fff); }
+.ex-mini .i-play, .ex-mini.is-paused .i-pause { display: none; }
+.ex-mini.is-paused .i-play { display: inline; }
+.ex-mini-zeit { flex: 1; text-align: center; font-size: 13px; color: var(--label-2, #555); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ex-mini .ex-mini-zu { color: var(--label-2, #555); }
+
+/* 5. Lesetext und Lesebreite */
+.lesson-page .reading-body > p { margin: 0 0 0.75em; }
+.lesson-page .reading-body > p:last-child { margin-bottom: 0; }
+.lesson-page .reading-body { max-width: 68ch; }
+/* Übung ohne Seitenspalte: Textmaß ≈ 70 Zeichen; ab 1400 px steht die Korrigieren-Leiste rechts daneben */
+@media (min-width: 1101px) {
+  html:not(.is-beamer) body.in-uebung .lesson-page .listening-layout.is-solo { max-width: 46rem; }
+}
+@media (min-width: 1400px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo { max-width: calc(46rem + 300px); }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo #listening-form {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) 260px;
+    column-gap: 40px;
+    row-gap: 0;
+    align-items: start;
+  }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo #listening-form > * { grid-column: 1; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo #listening-form > .checkbar {
+    grid-column: 2;
+    grid-row: 1 / span 60;
+    position: sticky;
+    top: max(var(--ex-top, 92px), 12px);
+    bottom: auto;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    margin: 0;
+  }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo #listening-form > .checkbar .button { width: 100%; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo > .l-side,
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo > .l-tasks > :not(#listening-form) { max-width: 46rem; }
+}
+.ex-kuerzel { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .lesson-page .checkbar:has(.ex-kuerzel) { flex-wrap: wrap; }
+  .lesson-page .checkbar .ex-kuerzel { display: flex; flex-wrap: wrap; gap: 2px 6px; flex-basis: 100%; order: 3; font-size: 12.5px; color: var(--label-2, #555); line-height: 1.5; }
+  .ex-kuerzel kbd { display: inline-block; min-width: 1.6em; padding: 0 5px; border-radius: 5px; border: 0.5px solid var(--hairline, #0003); background: color-mix(in srgb, var(--label, #000) 5%, transparent); font: 600 11.5px/1.5 var(--font, inherit); text-align: center; }
+}
+
+/* 6. Fokus-Modus: Notiz und „Neue Runde“ erst bei der letzten Aufgabe; Quelle/Wörter mit Abstand */
+.lesson-page .l-tasks:has(> #listening-form.focus:not(.at-end)) > :is(.note-card, .session-actions, .learn-note) { display: none; }
+@media (max-width: 899px) {
+  .lesson-page .listening-layout:has(#listening-form.focus) > .l-side > .l-tools { margin-top: 20px; }
+}
+
+/* 7. Verben „Tabelle“: Verbwahl eingeklappt */
+.vb-pick { border-top: 0.5px solid var(--hairline, #0002); padding-top: 10px; }
+.vb-pick > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; }
+.vb-pick > summary::-webkit-details-marker { display: none; }
+.vb-pick > summary .vb-label { flex: none; }
+.vb-pick > summary b { font-style: italic; }
+.vb-pick > summary::after { content: ''; width: 8px; height: 8px; margin-left: auto; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: 0.6; }
+.vb-pick[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.vb-pick > summary .vb-pick-hint { color: var(--label-2, #555); font-size: 14px; }
+.vb-pick > .vb-chips { margin-top: 8px; }
+/* iPad 13″ hoch (1032 px): Der Hintergrund der Kopfzeile (::before, 3,4 vw breit nach außen) ragte 10 px über den
+   rechten Innenabstand (25 px) hinaus, die ganze App ließ sich waagerecht verschieben. */
+@media (min-width: 861px) { .workspace { overflow-x: clip; } }
+.vb-page .vb-ctrl { scroll-margin-top: calc(env(safe-area-inset-top) + 84px); }

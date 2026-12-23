@@ -549,7 +549,9 @@ async function step(name, fn) {
   });
 
   await step('Gestaltung B10: Merkkasten-Tabelle – Kopfzeile erkannt, iPad als echte Tabelle (R10-10)', async () => {
-    for (const [vp, tabelle] of [[{ width: 393, height: 852 }, false], [{ width: 1032, height: 1376 }, true]]) {
+    // Build 11: Auf dem iPad 13″ hoch steht der Merkkasten jetzt in der linken Spalte (7k-b11-layout), also gestapelt wie
+    // in jeder Seitenspalte (volle Tabelle nur in Rahmen ab 500 px, z. B. Beamer). Geprüft bleibt: volle Breite, Etiketten.
+    for (const [vp, tabelle] of [[{ width: 393, height: 852 }, false], [{ width: 1032, height: 1376 }, false]]) {
       const { ctx, page } = await open({ app: 'hoch', viewport: vp });
       const r = await page.evaluate(async () => {
         openListening('g-ecco1-artikel-sg-l1');
@@ -566,10 +568,175 @@ async function step(name, fn) {
       });
       assert.ok(/rt-labelled/.test(r.cls), 'Kopfzeile nicht als Etiketten erkannt: ' + r.cls);
       assert.equal(r.label.toLowerCase(), 'quando?');
+      assert.ok(r.anteil > 0.9, vp.width + ': Tabelle nutzt nur ' + Math.round(r.anteil * 100) + ' % der Breite');
       if (tabelle) {
         assert.equal(r.disp, 'table', 'iPad: keine echte Tabelle');
         assert.ok(r.anteil > 0.9, 'iPad: Tabelle nutzt nur ' + Math.round(r.anteil * 100) + ' % der Breite');
       }
+      await ctx.close();
+    }
+  });
+
+  // ---------- Build 11 · Layout der Übungsseite je Fenstergröße (7k-b11-layout) ----------
+  const LESE = 'g-daje-b1b2-014'; // Lesetext + 8 Fragen
+  const LANG = 'g-daje-b1b2-069'; // langer Lückentext, Merkkasten, ohne Text
+  const SOLO = 'g-daje-b1b2-074'; // Auswahl-Lücken ohne Text und Merkkasten
+  const HOER = 'it-a2-conoscere-italia'; // YouTube, „Durante l’ascolto“
+  const oeffne = (page, id) => page.evaluate(async id => { openListening(id); await new Promise(r => setTimeout(r, 350)); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 150)); }, id);
+  const GROESSEN = [[393, 852, 'hoch'], [834, 1194], [1194, 834], [1032, 1376], [1440, 900], [1920, 1080]];
+
+  await step('Layout B11: kein waagerechtes Scrollen in der Übung (6 Fenstergrößen × Lesetext, Lückentext, Hören)', async () => {
+    for (const [w, h, app] of GROESSEN) {
+      const { ctx, page } = await open({ app, viewport: { width: w, height: h } });
+      for (const id of [LESE, LANG, SOLO, HOER]) {
+        await oeffne(page, id);
+        const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        assert.ok(o <= 0, `${w}×${h} ${id}: ${o} px waagerecht zu breit`);
+      }
+      await ctx.close();
+    }
+  });
+
+  await step('Layout B11: iPad hoch und quer – Seitenleiste in der Übung aus, Text und erste Frage im ersten Bild nebeneinander (AL-03/06/07)', async () => {
+    for (const [w, h] of [[834, 1194], [1032, 1376], [1194, 834]]) {
+      const { ctx, page } = await open({ viewport: { width: w, height: h } });
+      await oeffne(page, LESE);
+      const r = await page.evaluate(() => {
+        const vis = e => { const r = e.getBoundingClientRect(); return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); };
+        const t = document.querySelector('.reading-card'), q = document.querySelector('#listening-form fieldset.q'), sb = document.querySelector('.sidebar');
+        return { tv: vis(t), qv: vis(q), tl: t.getBoundingClientRect().right, ql: q.getBoundingClientRect().left, qw: q.getBoundingClientRect().width, sb: !!sb && getComputedStyle(sb).display !== 'none' };
+      });
+      assert.ok(r.tv > 150 && r.qv > 150, `${w}×${h}: Text ${r.tv} px, Frage ${r.qv} px sichtbar`);
+      assert.ok(r.ql > r.tl, `${w}×${h}: Text und Frage nicht nebeneinander`);
+      assert.ok(r.qw >= 380, `${w}×${h}: Aufgabenspalte nur ${r.qw} px`);
+      assert.ok(!r.sb, `${w}×${h}: Seitenleiste sichtbar`);
+      // Spalte läuft mit: nach dem Scrollen (alle Aufgaben auf einmal) steht der Text noch oben im Bild
+      if (await page.locator('[data-focus="off"]').count()) await page.click('[data-focus="off"]');
+      await page.evaluate(() => window.scrollBy(0, 700));
+      await page.waitForTimeout(150);
+      const top = await page.evaluate(() => document.querySelector('.l-side').getBoundingClientRect().top);
+      assert.ok(top >= 0 && top < 140, `${w}×${h}: Textspalte läuft nicht mit (top ${top})`);
+      await ctx.close();
+    }
+  });
+
+  await step('Layout B11: iPad 11″ hoch – Merkkasten als Seitenblatt von rechts, Aufgaben in voller Breite (AL-07)', async () => {
+    const { ctx, page } = await open({ viewport: { width: 834, height: 1194 } });
+    await oeffne(page, LANG);
+    const w = await page.evaluate(() => document.querySelector('#listening-form fieldset.q').getBoundingClientRect().width);
+    assert.ok(w >= 680, 'Aufgabe nur ' + w + ' px breit');
+    await page.click('[data-ex-blatt="regel"]');
+    const r = await page.evaluate(() => { const b = document.getElementById('ex-blatt').getBoundingClientRect(); return { l: b.left, r: b.right, h: b.height, txt: document.querySelector('#ex-blatt [data-ex-inhalt="regel"]').innerText.length, vis: !document.getElementById('ex-blatt').hidden }; });
+    assert.ok(r.vis && r.l > 400 && r.r >= 833 && r.h > 1000 && r.txt > 50, 'Seitenblatt: ' + JSON.stringify(r));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.getElementById('ex-blatt').hidden), true, 'Esc schließt nicht');
+    await ctx.close();
+  });
+
+  await step('Layout B11: iPhone – „Text ansehen“ öffnet ein Halbblatt, die Frage bleibt darüber sichtbar; Absätze getrennt (AL-03/14)', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    await oeffne(page, LESE);
+    assert.ok((await page.locator('.reading-card .reading-body > p').count()) > 3, 'Lesetext ohne Absätze');
+    assert.equal(await page.locator('[data-ex-blatt="text"]').isVisible(), false, 'Kapsel schon sichtbar, obwohl der Text im Bild ist');
+    await page.evaluate(() => document.querySelector('#listening-form fieldset.q').scrollIntoView({ block: 'start' }));
+    await page.waitForTimeout(300);
+    const k = await page.evaluate(() => { const k = document.querySelector('[data-ex-blatt="text"]').getBoundingClientRect(); const c = document.querySelector('#listening-form .checkbar, #listening-form .focus-nav').getBoundingClientRect(); return { k: !document.querySelector('[data-ex-blatt="text"]').hidden, kb: k.bottom, kh: k.height, ct: c.top }; });
+    assert.ok(k.k && k.kh >= 44, 'Kapsel fehlt: ' + JSON.stringify(k));
+    await page.click('[data-ex-blatt="text"]');
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => {
+      const b = document.getElementById('ex-blatt').getBoundingClientRect();
+      const q = document.querySelector('#listening-form fieldset.q.is-current .q-prompt, #listening-form fieldset.q .q-prompt').getBoundingClientRect();
+      return { bt: b.top, qt: q.top, qb: q.bottom, paras: document.querySelectorAll('#ex-blatt .reading-body p').length, fokus: document.activeElement.id };
+    });
+    assert.ok(r.paras > 3, 'Text im Blatt fehlt');
+    assert.ok(r.qt >= 0 && r.qb < r.bt, 'Frage nicht über dem Blatt: ' + JSON.stringify(r));
+    assert.equal(r.fokus, 'ex-blatt-titel');
+    await page.click('[data-ex-blatt-zu]');
+    assert.equal(await page.evaluate(() => document.getElementById('ex-blatt').hidden), true);
+    await ctx.close();
+  });
+
+  await step('Layout B11: Hören – Mini-Player läuft auf dem iPhone mit; auf dem iPad hoch steht das Video neben „Durante l’ascolto“ (AL-05)', async () => {
+    let { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    await oeffne(page, HOER);
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => document.getElementById('youtube-container').classList.contains('ex-mini-video')), false, 'Mini-Player vor dem Start');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.click('[data-portal="load-youtube"]');
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await page.waitForTimeout(350);
+    const m = await page.evaluate(() => { const f = document.getElementById('youtube-container'); const r = f.getBoundingClientRect(); return { mini: f.classList.contains('ex-mini-video'), pos: getComputedStyle(f).position, top: r.top, w: r.width, iframe: !!f.querySelector('iframe') }; });
+    assert.ok(m.mini && m.pos === 'fixed' && m.top >= 0 && m.top < 120 && m.w > 150 && m.iframe, 'Mini-Player: ' + JSON.stringify(m));
+    await page.click('#ex-mini-video-zu');
+    assert.equal(await page.evaluate(() => document.getElementById('youtube-container').classList.contains('ex-mini-video')), false, 'Ausblenden wirkt nicht');
+    await ctx.close();
+    ({ ctx, page } = await open({ viewport: { width: 834, height: 1194 } }));
+    await oeffne(page, HOER);
+    await page.evaluate(() => { const x = currentLesson(); const i = x.questions.findIndex(q => /^Durante/i.test(q.prompt)); showFocus(i < 0 ? 6 : i); window.scrollTo(0, 400); });
+    await page.waitForTimeout(250);
+    const r = await page.evaluate(() => { const v = document.querySelector('.media-box').getBoundingClientRect(); const q = document.querySelector('#listening-form fieldset.q.is-current').getBoundingClientRect(); return { vt: v.top, vb: v.bottom, ql: q.left, vr: v.right, qt: q.top }; });
+    assert.ok(r.vt >= 0 && r.vb < 1194 && r.ql > r.vr && r.qt < 1194, 'iPad hoch: Video nicht neben der Frage ' + JSON.stringify(r));
+    await ctx.close();
+  });
+
+  await step('Layout B11: Laptop/1920 – Textmaß begrenzt, Korrigieren-Leiste rechts mit Kürzeln, Ziffern wählen, Spalte unter der Kopfzeile (AL-13/17)', async () => {
+    for (const [w, h] of [[1440, 900], [1920, 1080]]) {
+      const { ctx, page } = await open({ viewport: { width: w, height: h } });
+      await oeffne(page, SOLO);
+      const r = await page.evaluate(() => {
+        const q = document.querySelector('#listening-form fieldset.q').getBoundingClientRect();
+        const c = document.querySelector('#listening-form .checkbar').getBoundingClientRect();
+        const k = document.querySelector('.ex-kuerzel');
+        return { qw: q.width, ql: q.right, cl: c.left, ct: c.top, qt: q.top, k: k && getComputedStyle(k).display !== 'none' ? k.innerText : '' };
+      });
+      assert.ok(r.qw <= 760, `${w}: Aufgabe ${r.qw} px breit (Textmaß)`);
+      assert.ok(r.cl > r.ql && Math.abs(r.ct - r.qt) < 40, `${w}: Korrigieren-Leiste nicht rechts neben der Aufgabe ` + JSON.stringify(r));
+      assert.match(r.k, /korrigieren/);
+      await page.evaluate(() => window.scrollBy(0, 900));
+      await page.waitForTimeout(150);
+      const ct = await page.evaluate(() => document.querySelector('#listening-form .checkbar').getBoundingClientRect().top);
+      assert.ok(ct >= 0 && ct < 200, `${w}: Korrigieren-Leiste läuft nicht mit (${ct})`);
+      // Lesetext: mitlaufende Spalte nicht unter der Kopfzeile; Ziffer 2 wählt die zweite Antwort
+      await oeffne(page, LESE);
+      await page.click('[data-focus="off"]').catch(() => {});
+      await page.evaluate(() => window.scrollBy(0, 600));
+      await page.waitForTimeout(200);
+      const s = await page.evaluate(() => ({ side: document.querySelector('.l-side').getBoundingClientRect().top, bar: document.querySelector('.topbar').getBoundingClientRect().bottom }));
+      assert.ok(s.side >= s.bar - 1, `${w}: Seitenspalte ${Math.round(s.bar - s.side)} px unter der Kopfzeile`);
+      await page.focus('#listening-form fieldset.q label.opt input');
+      await page.keyboard.press('2');
+      const sel = await page.evaluate(() => [...document.querySelectorAll('#listening-form fieldset.q')][0].querySelectorAll('label.opt input')[1].checked);
+      assert.ok(sel, `${w}: Taste 2 wählt nicht die zweite Antwort`);
+      await ctx.close();
+    }
+  });
+
+  await step('Layout B11: Fokus-Modus – Notiz und „Neue Runde“ erst bei der letzten Aufgabe (AL-15)', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    await oeffne(page, LESE);
+    assert.equal(await page.locator('.note-card').isVisible(), false, 'Notiz schon bei Aufgabe 1');
+    await page.evaluate(() => showFocus(currentLesson().questions.length - 1));
+    assert.equal(await page.locator('.note-card').isVisible(), true, 'Notiz bei der letzten Aufgabe fehlt');
+    await ctx.close();
+  });
+
+  await step('Layout B11: Verben „Tabelle“ – Verbliste eingeklappt, Tabelle nach der Wahl im ersten Bild (AL-11)', async () => {
+    for (const [w, h, app] of [[393, 852, 'hoch'], [834, 1194], [1440, 900]]) {
+      const { ctx, page } = await open({ app, viewport: { width: w, height: h } });
+      await page.evaluate(() => nav('verben'));
+      await page.waitForTimeout(250);
+      await page.click('[data-vb="mode"][data-v="quiz"]');
+      await page.click('[data-vb="mode"][data-v="table"]');
+      await page.waitForTimeout(400);
+      const r = await page.evaluate(() => ({ open: document.querySelector('.vb-pick').open, chips: [...document.querySelectorAll('[data-vb="verb"]')].filter(b => b.checkVisibility()).length, top: document.querySelector('[data-vb-in="0"]').getBoundingClientRect().top }));
+      assert.ok(!r.open && r.chips === 0, `${w}: Verbliste offen (${r.chips} Chips)`);
+      assert.ok(r.top > 0 && r.top < h - 60, `${w}: erste Tabellenzeile bei ${Math.round(r.top)} px`);
+      await page.click('.vb-pick > summary');
+      assert.equal(await page.evaluate(() => document.querySelector('.vb-pick').open), true, 'Liste öffnet nicht');
+      await page.evaluate(() => document.querySelectorAll('[data-vb="verb"]')[2].click());
+      assert.equal(await page.evaluate(() => document.querySelector('.vb-pick').open), false, 'Liste bleibt nach der Wahl offen');
       await ctx.close();
     }
   });
