@@ -970,7 +970,7 @@ function questionHTML(x, q, index, state) {
         if (!bankMap.has(k) || (bankMap.get(k) !== k && w === k)) bankMap.set(k, w);
       });
     const bank = [...bankMap.values()].sort((a, b) => a.localeCompare(b));
-    field = `${bank.length ? `<p class="q-hint">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><div class="word-bank" lang="${x.language}">${bank.map(w => `<button type="button" class="wb-chip" data-ix-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}<p class="gap-text" lang="${x.language}">${html}${esc(q.text.slice(last))}</p>`;
+    field = `${bank.length ? `<p class="q-hint ix-hint-breit">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><p class="q-hint ix-hint-schmal">Tippe auf eine Lücke und wähle das Wort. Du kannst auch selbst schreiben.</p><div class="word-bank" lang="${x.language}">${bank.map(w => `<button type="button" class="wb-chip" data-ix-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}<p class="gap-text" lang="${x.language}">${html}${esc(q.text.slice(last))}</p>`;
   } else if (q.type === 'true_false_ng')
     field = option('true', 'Richtig') + option('false', 'Falsch') + option('not_given', 'Nicht im Text');
   else if (q.type === 'word_select') {
@@ -1022,7 +1022,7 @@ function questionHTML(x, q, index, state) {
     field = (q.type === 'categorize' ? seededOrder(q.items, q.id) : q.items)
       .map(it => {
         const val = ownPart(parts, it.id) ? parts[it.id] : '';
-        return `<div class="cat-row${mark(val === it.category)}"><span class="cat-text" lang="${x.language}">${rich(it.text)}</span><span class="cat-opts">${q.categories
+        return `<div class="cat-row${mark(val === it.category)}" data-cat-item="${esc(it.id)}"><span class="cat-text" lang="${x.language}">${rich(it.text)}</span><span class="cat-opts">${q.categories
           .map(c => `<label class="cat-opt"><input type="radio" name="${q.id}-${it.id}" value="${c.id}" data-listen-part="${q.id}" data-part="${it.id}" ${val === c.id ? 'checked' : ''}><span>${esc(c.label)}</span></label>`)
           .join('')}</span></div>`;
       })

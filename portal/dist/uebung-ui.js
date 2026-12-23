@@ -12,6 +12,8 @@ const ixNorm = s => String(s ?? '').normalize('NFC').toLocaleLowerCase().replace
 /* Satzbaukasten, wenn alle Teile kurz sind (Wörter, Wortgruppen); sonst Liste. */
 const ixChips = q => q.items.every(it => it.text.length <= 30) && q.items.reduce((s, it) => s + it.text.length, 0) <= 160;
 /* Teil an Position n richtig? Gleich lautende Teile (zweimal „a“) dürfen die Plätze tauschen. */
+/* Handy hochkant: lange Ordnen-Teile als Antipp-Folge (Build 11). Entschieden beim Aufbau der Übung. */
+const ixSeq = () => innerWidth < 600 && !document.documentElement.classList.contains('is-beamer');
 const ixOrderOk = (q, it, n) => n >= 1 && n <= q.items.length && ixNorm(q.items[n - 1].text) === ixNorm(it.text);
 
 function ixStore(qid, obj) {
@@ -37,6 +39,18 @@ function ixOrderingHTML(x, q, parts, state) {
         <div class="sb-pool" data-ix-zone="pool" aria-label="Noch übrig">${pool.map(chip).join('')}</div>
       </div>`;
   }
+  // Build 11 (AL-12): Lange Sätze auf dem Handy der Reihe nach antippen (nummerierte Reihenfolge oben, Stapel darunter)
+  // statt über zwei Bildschirme zu tauschen. Gleiche Speicherung wie der Satzbaukasten (nur gelegte Teile zählen).
+  if (ixSeq()) {
+    const placed = q.items.filter(it => pos(it) > 0).sort((a, b) => pos(a) - pos(b));
+    const pool = seededOrder(q.items, q.id).filter(it => !placed.includes(it));
+    const card = it => `<button type="button" class="ix-chip sq-item${mark(it)}" data-ix-item="${esc(it.id)}"><span class="ord-grip" aria-hidden="true">⠿</span><span class="sq-text">${esc(it.text)}</span></button>`;
+    return `<p class="q-hint">Tippe die Sätze in der richtigen Reihenfolge an. Zum Zurücklegen antippen, zum Umstellen am Griff ⠿ ziehen.</p>
+      <div class="sb sq" data-ix-order="${esc(q.id)}" data-mode="chips" data-axis="y" lang="${x.language}">
+        <div class="sb-line sq-line${state.checked ? (q.items.every(it => ixOrderOk(q, it, pos(it))) ? ' is-correct' : ' is-wrong') : ''}" data-ix-zone="line" aria-label="Deine Reihenfolge">${placed.map(card).join('')}<span class="sb-ph sq-ph">Hier entsteht deine Lösung.</span></div>
+        <div class="sb-pool sq-pool" data-ix-zone="pool" aria-label="Noch übrig">${pool.map(card).join('')}</div>
+      </div>`;
+  }
   const all = q.items.every(it => pos(it) > 0);
   const list = all ? [...q.items].sort((a, b) => pos(a) - pos(b)) : seededOrder(q.items, q.id);
   return `<p class="q-hint">Ziehe am Griff ⠿, nutze die Pfeile oder tippe zwei Einträge nacheinander an, um sie zu tauschen.</p>
@@ -60,8 +74,10 @@ function ixMatchingHTML(x, q, parts, state) {
   const rights = seededOrder([...q.pairs.map(p => ({ id: p.id, text: p.right })), ...(q.distractors || []).map((t, i) => ({ id: 'x' + i, text: t }))], q.id);
   const used = new Set(q.pairs.map(p => (ownPart(parts, p.id) ? parts[p.id] : '')).filter(Boolean));
   const chip = r => `<button type="button" class="ix-chip" data-ix-right="${esc(r.id)}">${rich(r.text)}</button>`;
-  return `<p class="q-hint">Tippe eine Karte an und dann das passende Feld. Du kannst die Karten auch ziehen.</p>
-    <div class="mt" data-ix-match="${esc(q.id)}" lang="${x.language}">
+  // Build 11 (AL-02): kurze Paare stehen auch auf dem Handy nebeneinander (Felder | Karten), lange über ein Blatt (blatt.js).
+  const kurz = [...q.pairs.flatMap(p => [p.left, p.right]), ...(q.distractors || [])].every(t => plainRich(t).length <= 28);
+  return `<p class="q-hint ix-hint-breit">Tippe eine Karte an und dann das passende Feld. Du kannst die Karten auch ziehen.</p><p class="q-hint ix-hint-schmal">Tippe auf ein Feld und wähle die passende Karte. Du kannst die Karten auch ziehen.</p>
+    <div class="mt${kurz ? ' mt--kurz' : ''}" data-ix-match="${esc(q.id)}" lang="${x.language}">
       <div class="mt-pool" data-ix-zone="pool" aria-label="Karten">${rights.filter(r => !used.has(r.id)).map(chip).join('')}</div>
       <div class="mt-rows">${q.pairs
         .map(p => {
@@ -205,7 +221,8 @@ document.addEventListener('click', e => {
       // Tastatur: Fokus nicht verlieren, sondern zum Nachbarn im selben Bereich (so lässt sich mit Enter weiterbauen)
       const had = document.activeElement === item;
       const near = [item.nextElementSibling, item.previousElementSibling].find(n => n?.matches('[data-ix-item]'));
-      box.querySelector(inLine ? '[data-ix-zone="pool"]' : '[data-ix-zone="line"]').append(item);
+      const to = box.querySelector(inLine ? '[data-ix-zone="pool"]' : '[data-ix-zone="line"]');
+      to.insertBefore(item, to.querySelector(':scope > .sq-ph'));
       if (had) (near || item).focus({ preventScroll: true });
       ixOrderSave(box);
       return;
@@ -273,6 +290,7 @@ document.addEventListener('click', e => {
       ixMatchSave(box);
       return;
     }
+    if (window.ixMtBlatt?.(box, slot, e)) return ixUnpick(); // Handy: Karten als Blatt (blatt.js)
     ixUnpick();
     ixSlotPicked = slot;
     slot.classList.add('is-target');
@@ -345,14 +363,25 @@ window.dajeZoom = dajeZoom;
     const el = e.target.closest(DRAG);
     if (!el || !el.closest('#listening-form')) return;
     // Lange Listeneinträge mit dem Finger nur am Griff ziehen, damit die Seite scrollbar bleibt.
-    if (el.matches('.ord-item') && e.pointerType === 'touch' && !e.target.closest('.ord-grip')) return;
+    if (el.matches('.ord-item, .sq-item') && e.pointerType === 'touch' && !e.target.closest('.ord-grip')) return;
     if (e.target.closest('[data-ix-step]')) return;
     d = { el, x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
   });
   document.addEventListener('pointermove', e => {
     if (!d || e.pointerId !== d.id) return;
+    // Build 11: Im Kartenstreifen (Handy) schiebt eine waagerechte Bewegung den Streifen, statt die Karte zu ziehen.
+    if (d.pan) {
+      e.preventDefault();
+      d.pan.strip.scrollLeft = d.pan.left - (e.clientX - d.pan.x);
+      return;
+    }
     if (!d.on) {
       if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
+      const strip = d.el.closest('.is-streifen');
+      if (strip && Math.abs(e.clientX - d.x) > 2 * Math.abs(e.clientY - d.y)) {
+        d.pan = { strip, x: d.x, left: strip.scrollLeft };
+        return;
+      }
       d.on = true;
       ixUnpick();
       const r = dajeZoom.rect(d.el);
@@ -383,10 +412,12 @@ window.dajeZoom = dajeZoom;
         const zone = under.closest('[data-ix-zone]');
         if (!zone || !box.contains(zone)) return;
         const t = under.closest('[data-ix-item]');
+        const ph = zone.querySelector(':scope > .sq-ph'); // Platzhalter der Antipp-Folge bleibt am Ende
         if (t && t !== d.el && zone.contains(t)) {
           const tr = dajeZoom.rect(t);
-          zone.insertBefore(d.el, e.clientX < tr.left + tr.width / 2 ? t : t.nextSibling);
-        } else if (!t) zone.append(d.el);
+          const before = box.dataset.axis === 'y' ? e.clientY < tr.top + tr.height / 2 : e.clientX < tr.left + tr.width / 2;
+          zone.insertBefore(d.el, before ? t : t.nextSibling);
+        } else if (!t) zone.insertBefore(d.el, ph);
       } else {
         const t = under.closest('[data-ix-item]');
         if (t && t !== d.el && box.contains(t)) {
@@ -406,6 +437,11 @@ window.dajeZoom = dajeZoom;
     if (!d) return;
     const was = d;
     d = null;
+    if (was.pan) {
+      ixSuppress = was.el; // kein Antippen nach dem Wischen
+      setTimeout(() => (ixSuppress = null), 0);
+      return;
+    }
     if (!was.on) return;
     ixSuppress = was.el;
     setTimeout(() => (ixSuppress = null), 0);
