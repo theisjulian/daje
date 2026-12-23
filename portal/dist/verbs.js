@@ -617,10 +617,10 @@ function vbCtrl() {
   const showGroup = ['table', 'quiz', 'aux'].includes(m);
   const showTense = ['table', 'quiz', 'sent', 'choice'].includes(m);
   const tenses = vbTensesFor(VB_STATE.band);
-  const tAll = m === 'table' ? '' : `<button type="button" class="vb-chip ${VB_STATE.tense === 'mix' ? 'on' : ''}" data-vb="tense" data-v="mix">Gemischt</button>`;
-  const g = VB_GROUPS.map(([k, l]) => `<button type="button" class="vb-chip ${VB_STATE.group === k ? 'on' : ''}" data-vb="group" data-v="${k}">${l}</button>`).join('');
-  const t = tAll + tenses.map(([k, l, b]) => `<button type="button" class="vb-chip ${VB_STATE.tense === k ? 'on' : ''} ${b === VB_STATE.band && b > 1 ? 'new' : ''}" data-vb="tense" data-v="${k}">${l}</button>`).join('');
-  const v = m === 'table' ? vbList().map(x => `<button type="button" class="vb-verb ${vbCurrent().inf === x.inf ? 'on' : ''} ${x.band === VB_STATE.band && x.band > 1 ? 'new' : ''}" data-vb="verb" data-v="${x.inf}">${x.inf}</button>`).join('') : '';
+  const tAll = m === 'table' ? '' : `<button type="button" class="vb-chip ${VB_STATE.tense === 'mix' ? 'on' : ''}" aria-pressed="${VB_STATE.tense === 'mix'}" data-vb="tense" data-v="mix">Gemischt</button>`;
+  const g = VB_GROUPS.map(([k, l]) => `<button type="button" class="vb-chip ${VB_STATE.group === k ? 'on' : ''}" aria-pressed="${VB_STATE.group === k}" data-vb="group" data-v="${k}">${l}</button>`).join('');
+  const t = tAll + tenses.map(([k, l, b]) => `<button type="button" class="vb-chip ${VB_STATE.tense === k ? 'on' : ''} ${b === VB_STATE.band && b > 1 ? 'new' : ''}" aria-pressed="${VB_STATE.tense === k}" data-vb="tense" data-v="${k}">${l}</button>`).join('');
+  const v = m === 'table' ? vbList().map(x => `<button type="button" class="vb-verb ${vbCurrent().inf === x.inf ? 'on' : ''} ${x.band === VB_STATE.band && x.band > 1 ? 'new' : ''}" aria-pressed="${vbCurrent().inf === x.inf}" data-vb="verb" data-v="${x.inf}">${x.inf}</button>`).join('') : '';
   return `${bands}${modes}<section class="vb-ctrl glass">${showGroup ? `<div class="vb-row"><span class="vb-label">Verben</span><div class="vb-chips">${g}</div></div>` : ''}${showTense ? `<div class="vb-row"><span class="vb-label">Zeit</span><div class="vb-chips">${t}</div></div>` : ''}${v ? `<div class="vb-row"><span class="vb-label">Verb</span><div class="vb-chips vb-verbs">${v}</div></div>` : ''}<p class="small muted vb-legend">${VB_STATE.band > 1 ? '<span>Markiert: neu in diesem Lernjahr.</span> ' : ''}<span>Die Auswahl enthält alles bis einschließlich:</span> <b>${VB_BANDS[VB_STATE.band - 1][1]}</b></p>${vbErrLine()}</section>`;
 }
 function vbTable() {
