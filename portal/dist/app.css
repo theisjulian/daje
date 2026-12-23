@@ -12397,7 +12397,7 @@ html.native-app :is(a, button, [role='button'], [role='tab'], summary, label, .p
 /* Tab-Leiste (daje): dichteres Glas – Inhalt darunter schimmerte lesbar durch die Beschriftungen */
 @media (max-width: 860px) {
   :root[data-skin='daje'] .tabbar {
-    background: color-mix(in srgb, var(--glass-solid) 86%, transparent) !important;
+    background: color-mix(in srgb, var(--glass-solid) 92%, transparent) !important;
     -webkit-backdrop-filter: saturate(180%) blur(28px);
     backdrop-filter: saturate(180%) blur(28px);
   }
