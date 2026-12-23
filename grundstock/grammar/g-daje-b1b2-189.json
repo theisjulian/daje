@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-189",
- "title": "Guardare una città dall’alto (2)",
+ "title": "Guardare la Terra da lontano",
  "language": "it",
  "level": "B2",
- "description": "Scienza e tecnologia · Guardare una città dall’alto (2) · livello difficile.",
+ "description": "Scienza e tecnologia · Guardare la Terra da lontano · livello difficile.",
  "topics": [
   "Scienza e tecnologia",
   "Grammatik"
@@ -14,13 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: European Space Agency (ESA), ESA Kids: Osservazione della terra (Stand 21.07.2010). Abgerufen am 29.10.2026 unter esa.int/kids/it; dort am 22.12.2026 nicht mehr verfügbar. Eigener Text, Rahmenhandlung frei erfunden.",
-   "rights": "cleared"
+   "citation": "Text nach: Voce „Telerilevamento“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 7. Januar 2026, Version 148813852: https://it.wikipedia.org/w/index.php?title=Telerilevamento&oldid=148813852, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Telerilevamento&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Etimologia“, „Storia“, „Descrizione“ und „Vantaggi“, gekürzt, Fachsprache vereinfacht. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Telerilevamento&oldid=148813852",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Telerilevamento&oldid=148813852",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Telerilevamento",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-01-07"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -51,132 +59,151 @@
   {
    "id": "q1r1",
    "type": "single_choice",
-   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nChe cosa può mostrare il confronto delle immagini?",
+   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nSu che cosa si basa il telerilevamento?",
+   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Worauf beruht die Fernerkundung?",
    "options": [
     {
      "id": "o1",
-     "text": "Le intenzioni personali degli abitanti del quartiere."
+     "text": "Sulle interviste agli abitanti di un territorio."
     },
     {
      "id": "o2",
-     "text": "Una trasformazione visibile del territorio."
+     "text": "Sulla misura della radiazione elettromagnetica emessa o riflessa."
     },
     {
      "id": "o3",
-     "text": "Tutte le ragioni delle decisioni urbanistiche."
+     "text": "Soltanto su fotografie scattate da terra."
     }
    ],
    "correctOptionId": "o2",
-   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Was kann der Vergleich der Bilder zeigen?"
+   "evidence": "misurando la radiazione elettromagnetica che essi emettono o riflettono",
+   "explanation": "Nel testo: «misurando la radiazione elettromagnetica che essi emettono o riflettono»",
+   "explanationHelp": "Sie misst elektromagnetische Strahlung, die Objekte aussenden oder zurückwerfen."
   },
   {
    "id": "q1r2",
    "type": "single_choice",
-   "prompt": "Perché una compagna contesta la prima conclusione?",
-   "promptHelp": "Warum widerspricht eine Mitschülerin der ersten Schlussfolgerung?",
+   "prompt": "Che cosa significa «tele» nella parola telerilevamento?",
+   "promptHelp": "Was bedeutet „tele“ im Wort telerilevamento?",
    "options": [
     {
      "id": "o1",
-     "text": "Nessuna immagine satellitare può contenere informazioni utili."
+     "text": "Da lontano."
     },
     {
      "id": "o2",
-     "text": "L’immagine da sola non basta a giudicare tutte le conseguenze."
+     "text": "Televisione."
     },
     {
      "id": "o3",
-     "text": "Conosce già tutte le risposte grazie ai giornali locali."
+     "text": "Velocemente."
     }
    ],
-   "correctOptionId": "o2"
+   "correctOptionId": "o1",
+   "evidence": "«tele», che dal greco significa «da lontano»",
+   "explanation": "Nel testo: ««tele», che dal greco significa «da lontano»»",
+   "explanationHelp": "„tele“ kommt aus dem Griechischen und heißt „aus der Ferne“."
   },
   {
    "id": "q1r3",
    "type": "single_choice",
-   "prompt": "Quali colonne prepara il gruppo?",
-   "promptHelp": "Welche Spalten legt die Gruppe an?",
+   "prompt": "Quale fu la prima piattaforma del telerilevamento?",
+   "promptHelp": "Was war die erste Plattform der Fernerkundung?",
    "options": [
     {
      "id": "o1",
-     "text": "Osserviamo e vorremmo sapere."
+     "text": "Un satellite meteorologico."
     },
     {
      "id": "o2",
-     "text": "Vincitori e perdenti."
+     "text": "Un piccione con una macchina fotografica."
     },
     {
      "id": "o3",
-     "text": "Vero e falso senza spiegazioni."
+     "text": "Una mongolfiera con una macchina fotografica."
     }
    ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o3",
+   "evidence": "nel 1840 la prima piattaforma fu una mongolfiera con a bordo una macchina fotografica",
+   "explanation": "Nel testo: «nel 1840 la prima piattaforma fu una mongolfiera con a bordo una macchina fotografica»",
+   "explanationHelp": "1840 ein Heißluftballon mit Kamera; die Brieftauben kamen erst 1909."
   },
   {
    "id": "q1r4",
    "type": "single_choice",
-   "prompt": "Quale fattore può influire sul confronto?",
-   "promptHelp": "Welcher Faktor kann den Vergleich beeinflussen?",
+   "prompt": "In quale ordine si svolge uno studio di telerilevamento?",
+   "promptHelp": "In welcher Reihenfolge läuft eine Fernerkundungsstudie ab?",
    "options": [
     {
      "id": "o1",
-     "text": "La stagione in cui sono state riprese le immagini."
+     "text": "Interpretazione, acquisizione, elaborazione."
     },
     {
      "id": "o2",
-     "text": "Il nome della persona che stampa il cartellone finale."
+     "text": "Acquisizione, elaborazione, interpretazione."
     },
     {
      "id": "o3",
-     "text": "Il colore delle cartelle usate dagli studenti del gruppo."
+     "text": "Elaborazione, interpretazione, acquisizione."
     }
    ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o2",
+   "evidence": "prima l’acquisizione dei dati, poi la loro elaborazione",
+   "explanation": "Nel testo: «prima l’acquisizione dei dati, poi la loro elaborazione»",
+   "explanationHelp": "Erst Daten erfassen, dann verarbeiten, zuletzt auswerten."
   },
   {
    "id": "q1r5",
    "type": "single_choice",
-   "prompt": "Perché si aggiungono altre fonti?",
-   "promptHelp": "Warum werden weitere Quellen hinzugezogen?",
+   "prompt": "Quale vantaggio del telerilevamento nomina il testo?",
+   "promptHelp": "Welchen Vorteil der Fernerkundung nennt der Text?",
    "options": [
     {
      "id": "o1",
-     "text": "Devono confermare tutte la stessa conclusione iniziale."
+     "text": "Informazioni rapide su aree molto grandi, ripetibili nel tempo."
     },
     {
      "id": "o2",
-     "text": "Offrono prospettive e informazioni diverse."
+     "text": "Non servono più dati raccolti sul territorio."
     },
     {
      "id": "o3",
-     "text": "Servono a evitare la passeggiata nel quartiere."
+     "text": "Le immagini mostrano tutte le cause dei fenomeni."
     }
    ],
-   "correctOptionId": "o2"
+   "correctOptionId": "o1",
+   "evidence": "le informazioni si ottengono in breve tempo, a distanza, su aree molto grandi e possono essere ripetute nel tempo",
+   "explanation": "Nel testo: «le informazioni si ottengono in breve tempo, a distanza, su aree molto grandi e possono essere ripetute nel tempo»",
+   "explanationHelp": "Schnell, aus der Ferne, großflächig und wiederholbar."
   },
   {
    "id": "q1r6",
    "type": "single_choice",
-   "prompt": "Come si conclude il lavoro?",
-   "promptHelp": "Wie endet die Arbeit?",
+   "prompt": "Perché a volte si usano anche i droni?",
+   "promptHelp": "Warum setzt man manchmal zusätzlich Drohnen ein?",
    "options": [
     {
      "id": "o1",
-     "text": "Con fatti documentati, possibili conseguenze e domande aperte."
+     "text": "Perché i satelliti non funzionano più."
     },
     {
      "id": "o2",
-     "text": "Con una classifica dei quartieri migliori e peggiori della città."
+     "text": "Perché costano più dei satelliti."
     },
     {
      "id": "o3",
-     "text": "Con un verdetto definitivo su ogni problema del quartiere."
+     "text": "Perché servono dati precisi raccolti sul territorio."
     }
    ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o3",
+   "evidence": "servono anche dati precisi raccolti sul territorio, da incrociare con quelli a scala maggiore",
+   "explanation": "Nel testo: «servono anche dati precisi raccolti sul territorio, da incrociare con quelli a scala maggiore»",
+   "explanationHelp": "Man braucht genaue Daten vor Ort, um sie mit den großräumigen Daten abzugleichen."
   }
  ],
  "reading": {
-  "text": "Secondo la spiegazione divulgativa dell’ESA, i satelliti di osservazione della Terra aiutano a studiare fenomeni come l’espansione urbana, gli incendi e le variazioni dei ghiacci. Le immagini dallo spazio offrono quindi un punto di osservazione utile per confrontare luoghi e momenti diversi.\nImmaginiamo ora una classe che confronta due immagini della stessa città. Nella prima si vede un grande terreno libero; nella seconda quel terreno ospita edifici e strade. Un ragazzo conclude subito che la città è peggiorata. Una compagna gli chiede quali informazioni permettano di sostenerlo. L’immagine mostra una trasformazione, ma non racconta da sola chi abita nei nuovi edifici, quali servizi siano disponibili o quali decisioni abbiano preceduto i lavori.\nIl gruppo prepara allora due colonne: «osserviamo» e «vorremmo sapere». Nella prima scrive soltanto ciò che riesce a distinguere; nella seconda raccoglie le domande. Alcune zone sembrano più scure, ma questo basta per dire che contengano alberi? Le immagini sono state riprese nella stessa stagione? L’ombra di un edificio potrebbe essere scambiata per un oggetto diverso? Prima di discutere le conseguenze, occorre capire quanto sia affidabile il confronto.\nGli studenti decidono di aggiungere una passeggiata nel quartiere. Portano una mappa, annotano i luoghi accessibili e osservano come le persone usano gli spazi. Non fotografano i passanti per identificarli. Parlano con un bibliotecario, che suggerisce di cercare vecchi giornali locali. Le fonti non offrono tutte la stessa prospettiva: una mappa aiuta a orientarsi, un articolo riporta una discussione, un’immagine mostra una configurazione visibile in un certo momento.\nAlla fine il cartellone non contiene un verdetto definitivo. Presenta una trasformazione documentata, alcune possibili conseguenze e domande ancora aperte. Una studentessa propone il titolo «Vedere di più non significa sapere tutto». Il titolo riassume il lavoro senza svalutare gli strumenti: una nuova prospettiva diventa utile quando sappiamo quali domande può aiutare a risolvere.\nPrima di esporre il cartellone, ogni gruppo rilegge le conclusioni di un altro. Deve distinguere un fatto osservabile da una spiegazione possibile e suggerire quale documento potrebbe aiutare a controllarla. Il confronto rende alcune frasi meno sicure, ma più precise.",
-  "title": "Guardare una città dall’alto"
- }
+  "title": "Il telerilevamento (nach Wikipedia, bearbeitet)",
+  "text": "Il telerilevamento (in inglese remote sensing) è la disciplina che permette di ricavare informazioni sull’ambiente e su oggetti lontani da un sensore, misurando la radiazione elettromagnetica che essi emettono o riflettono. Il termine unisce due parole: «tele», che dal greco significa «da lontano», e «rilevamento», cioè osservazione.\n\nPer raccogliere i dati si usano foto o misure riprese da aerei, satelliti, droni o sonde spaziali. La storia di questa tecnica è curiosa: nel 1840 la prima piattaforma fu una mongolfiera con a bordo una macchina fotografica; nel 1909 si usarono perfino dei piccioni, ai quali venivano allacciate macchine fotografiche leggere, di 70 grammi. Nel 1972 arrivò Landsat, il primo satellite per il telerilevamento della Terra, e nel 1999 Ikonos, il primo satellite commerciale ad alta risoluzione.\n\nUno studio di telerilevamento prevede tre fasi distinte: prima l’acquisizione dei dati, poi la loro elaborazione, con la creazione di immagini digitali, e infine l’interpretazione e l’uso dei dati nell’analisi.\n\nI vantaggi sono notevoli: le informazioni si ottengono in breve tempo, a distanza, su aree molto grandi e possono essere ripetute nel tempo. Per questo il telerilevamento rappresenta una vera rivoluzione nel monitoraggio ambientale. In molte situazioni, però, i dati registrati da un satellite o da un aereo non bastano: servono anche dati precisi raccolti sul territorio, da incrociare con quelli a scala maggiore. In questi casi si possono usare i droni, che volano a bassa quota e possono ripetere lo stesso percorso nel tempo."
+ },
+ "reviewStatus": "unchecked"
 }

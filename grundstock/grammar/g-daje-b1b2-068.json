@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-068",
- "title": "La biblioteca dopo il temporale",
+ "title": "Gli Angeli del fango (1)",
  "language": "it",
  "level": "B1",
- "description": "Raccontare esperienze interculturali · La biblioteca dopo il temporale · livello medio.",
+ "description": "Raccontare esperienze interculturali · Gli Angeli del fango (1) · livello medio.",
  "topics": [
   "Raccontare esperienze interculturali",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Angeli del fango“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 14. März 2026, Version 149805635: https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&oldid=149805635, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl, Kürzung, einfachere Sätze, Erzählung im passato prossimo. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&oldid=149805635",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&oldid=149805635",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Angeli del fango",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-03-14"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,14 +59,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Riscrivi «La biblioteca dopo il temporale» sostituendo il volontario con le volontarie. Conserva gli altri personaggi e controlla participi, aggettivi e pronomi.",
-   "modelAnswer": "Dopo un temporale, una piccola biblioteca ha trovato acqua vicino alla finestra della sala ragazzi. La responsabile ha chiuso la zona e ha chiesto un controllo dell’edificio. Alcuni lettori hanno offerto aiuto, ma prima di accettarlo era necessario capire quali attività potessero essere svolte senza rischi e senza danneggiare i materiali.\nLe volontarie incaricate della comunicazione sono arrivate nel pomeriggio. Erano stanche dopo il lavoro, ma hanno ascoltato con attenzione le indicazioni. Hanno preparato un elenco dei compiti autorizzati: spostare le sedie asciutte, aggiornare gli avvisi e rispondere alle domande dei visitatori. Non hanno toccato i libri bagnati, che richiedevano indicazioni competenti. Poi sono uscite a comprare alcune cartelline.\nQuando sono tornate, hanno trovato una coda all’ingresso. Hanno spiegato che parte della biblioteca rimaneva aperta e hanno accompagnato i lettori al banco provvisorio. Un bambino cercava un libro prenotato; le volontarie hanno controllato il numero e lo hanno consegnato alla collega, che ha completato il prestito. Il bambino è andato via soddisfatto.\nAlla fine della giornata le volontarie hanno scritto un breve rapporto. Erano contente di essere state utili, ma non volevano trasformare il proprio intervento in una storia eroica. Il risultato dipendeva dal lavoro di molte persone e da istruzioni chiare. La settimana seguente sono tornate per aiutare con gli avvisi aggiornati. La continuità, hanno pensato, conta anche quando l’emergenza non fa più notizia.",
+   "prompt": "Riscrivi il testo come se parlasse di un gruppo di sole ragazze: sostituisci «i volontari» con «le volontarie». Cambia participi, aggettivi e pronomi che si riferiscono a loro; non cambiare le altre parole (le famiglie, i libri, i treni…).",
+   "promptHelp": "Schreibe den Text so um, als ginge es um eine Gruppe aus lauter jungen Frauen: Ersetze „i volontari“ durch „le volontarie“. Ändere Partizipien, Adjektive und Pronomen, die sich auf sie beziehen; die anderen Wörter (le famiglie, i libri, i treni …) bleiben gleich.",
+   "modelAnswer": "Dopo l’alluvione di Firenze del 4 novembre 1966 molte giovani volontarie sono arrivate in città da molte parti d’Italia e dall’estero. Nei primi giorni le volontarie hanno dormito anche sui treni messi a disposizione dalle Ferrovie e nell’ostello; poi sono state accolte in strutture provvisorie. Anche molte famiglie fiorentine le hanno ospitate in casa.\n\nAlla Biblioteca Nazionale Centrale le volontarie sono scese nei depositi pieni di fango. All’inizio erano prive di stivali e guanti di gomma, e di solito non erano esperte di libri. La biblioteca ha organizzato per loro i pasti, i turni di lavoro e le vaccinazioni. Una sessantina di loro sono state ospitate a Villa Fabbricotti.\n\nNelle settimane seguenti le volontarie si sono messe al lavoro anche nelle case, nelle cantine e nei negozi. Hanno pulito, hanno portato fuori il fango e hanno salvato libri, dipinti e statue. Venivano da paesi diversi; molte di loro erano studentesse, arrivate con le scuole, le università o gli scout.\n\nLa notte di Capodanno le volontarie della «prima ondata» si sono ritrovate per una fiaccolata dalla basilica di San Miniato fino a piazza Santa Croce. Dal gennaio 1967 molte di loro sono tornate per continuare il lavoro.",
    "lines": 15,
-   "promptHelp": "Schreibe „La biblioteca dopo il temporale“ neu und ersetze „il volontario“ durch „le volontarie“. Die anderen Personen bleiben gleich; überprüfe Partizipien, Adjektive und Pronomen."
+   "explanation": "Cambiano: sono arrivate, sono state accolte, le hanno ospitate, sono scese, prive, esperte, sono state ospitate, si sono messe, molte di loro erano studentesse arrivate, si sono ritrovate, molte di loro sono tornate. Con avere il participio resta invariato («hanno dormito», «hanno pulito»), tranne con il pronome «le» davanti («le hanno ospitate»).",
+   "explanationHelp": "Es ändern sich: sono arrivate, sono state accolte, le hanno ospitate, sono scese, prive, esperte, sono state ospitate, si sono messe, molte di loro erano studentesse arrivate, si sono ritrovate, molte di loro sono tornate. Mit avere bleibt das Partizip unverändert („hanno dormito“, „hanno pulito“), außer wenn das Pronomen „le“ davorsteht („le hanno ospitate“)."
   }
  ],
  "reading": {
-  "text": "Dopo un temporale, una piccola biblioteca ha trovato acqua vicino alla finestra della sala ragazzi. La responsabile ha chiuso la zona e ha chiesto un controllo dell’edificio. Alcuni lettori hanno offerto aiuto, ma prima di accettarlo era necessario capire quali attività potessero essere svolte senza rischi e senza danneggiare i materiali.\nIl volontario incaricato della comunicazione è arrivato nel pomeriggio. Era stanco dopo il lavoro, ma ha ascoltato con attenzione le indicazioni. Ha preparato un elenco dei compiti autorizzati: spostare le sedie asciutte, aggiornare gli avvisi e rispondere alle domande dei visitatori. Non ha toccato i libri bagnati, che richiedevano indicazioni competenti. Poi è uscito a comprare alcune cartelline.\nQuando è tornato, ha trovato una coda all’ingresso. Ha spiegato che parte della biblioteca rimaneva aperta e ha accompagnato i lettori al banco provvisorio. Un bambino cercava un libro prenotato; il volontario ha controllato il numero e lo ha consegnato alla collega, che ha completato il prestito. Il bambino è andato via soddisfatto.\nAlla fine della giornata il volontario ha scritto un breve rapporto. Era contento di essere stato utile, ma non voleva trasformare il proprio intervento in una storia eroica. Il risultato dipendeva dal lavoro di molte persone e da istruzioni chiare. La settimana seguente è tornato per aiutare con gli avvisi aggiornati. La continuità, ha pensato, conta anche quando l’emergenza non fa più notizia.",
-  "title": "La biblioteca dopo il temporale"
- }
+  "title": "Gli Angeli del fango (nach Wikipedia, bearbeitet)",
+  "text": "Dopo l’alluvione di Firenze del 4 novembre 1966 molti giovani volontari sono arrivati in città da molte parti d’Italia e dall’estero. Nei primi giorni i volontari hanno dormito anche sui treni messi a disposizione dalle Ferrovie e nell’ostello; poi sono stati accolti in strutture provvisorie. Anche molte famiglie fiorentine li hanno ospitati in casa.\n\nAlla Biblioteca Nazionale Centrale i volontari sono scesi nei depositi pieni di fango. All’inizio erano privi di stivali e guanti di gomma, e di solito non erano esperti di libri. La biblioteca ha organizzato per loro i pasti, i turni di lavoro e le vaccinazioni. Una sessantina di loro sono stati ospitati a Villa Fabbricotti.\n\nNelle settimane seguenti i volontari si sono messi al lavoro anche nelle case, nelle cantine e nei negozi. Hanno pulito, hanno portato fuori il fango e hanno salvato libri, dipinti e statue. Venivano da paesi diversi; molti di loro erano studenti, arrivati con le scuole, le università o gli scout.\n\nLa notte di Capodanno i volontari della «prima ondata» si sono ritrovati per una fiaccolata dalla basilica di San Miniato fino a piazza Santa Croce. Dal gennaio 1967 molti di loro sono tornati per continuare il lavoro."
+ },
+ "reviewStatus": "unchecked"
 }

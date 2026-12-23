@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-127",
- "title": "La classe e il giornale incompleto",
+ "title": "Il Corriere dei Piccoli",
  "language": "it",
  "level": "B1",
- "description": "Passato remoto: riconoscere e comprendere · La classe e il giornale incompleto · livello difficile.",
+ "description": "Passato remoto: riconoscere e comprendere · Il Corriere dei Piccoli · livello difficile.",
  "topics": [
   "Passato remoto: riconoscere e comprendere",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Corriere dei Piccoli“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. September 2026, Version 152489479: https://it.wikipedia.org/w/index.php?title=Corriere_dei_Piccoli&oldid=152489479, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Corriere_dei_Piccoli&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Ideazione e sviluppo del progetto“ und „Dagli esordi …“, gekürzt, Sätze vereinfacht, Formen (congiuntivo, condizionale passato) für die Übung eingebaut. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Corriere_dei_Piccoli&oldid=152489479",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Corriere_dei_Piccoli&oldid=152489479",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Corriere dei Piccoli",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-09-16"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,14 +59,15 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Indica modo e tempo delle forme verbali nel loro contesto.\n1. «uscì» — uscire\n2. «aveva aspettato» — aspettare\n3. «arrivò» — arrivare\n4. «pensava» — pensare\n5. «fosse» — essere\n6. «sarebbe stata pubblicata» — pubblicare\n7. «dissero» — dire\n8. «si produce» — produrre\n9. «avessero (poi) ricevuto» — ricevere\n10. «avrebbe raccontato» — raccontare",
-   "modelAnswer": "1. indicativo passato remoto\n2. indicativo trapassato prossimo\n3. indicativo passato remoto\n4. indicativo imperfetto\n5. congiuntivo imperfetto\n6. condizionale passato (forma passiva)\n7. indicativo passato remoto\n8. indicativo presente (si passivante)\n9. congiuntivo trapassato\n10. condizionale passato",
-   "lines": 11,
-   "promptHelp": "Bestimme Modus und Zeitform der Verbformen in ihrem Zusammenhang."
+   "prompt": "Indica modo e tempo delle forme verbali nel loro contesto.\n1. «fu» — essere\n2. «aveva studiato» — studiare\n3. «educasse» — educare\n4. «fosse» — essere\n5. «rifiutò» — rifiutare\n6. «avrebbe dovuto» — dovere\n7. «avesse ideato» — ideare\n8. «se ne stamparono» — stampare\n9. «giudicava» — giudicare\n10. «avrebbero abituato» — abituare",
+   "promptHelp": "Bestimme Modus und Zeitform der Verbformen in ihrem Zusammenhang.",
+   "modelAnswer": "1. indicativo passato remoto\n2. indicativo trapassato prossimo\n3. congiuntivo imperfetto (dopo «un giornale che», desiderio)\n4. congiuntivo imperfetto (dopo «Pensava che»)\n5. indicativo passato remoto\n6. condizionale passato (futuro nel passato)\n7. congiuntivo trapassato (dopo «Benché»)\n8. indicativo passato remoto (si passivante)\n9. indicativo imperfetto\n10. condizionale passato (conseguenza immaginata nel passato)",
+   "lines": 11
   }
  ],
  "reading": {
-  "text": "Nel suo ultimo anno di scuola, Teresa partecipò alla redazione di un giornale. Il primo numero uscì con una pagina bianca. Non era una scelta artistica: il gruppo aveva aspettato un’intervista che non arrivò in tempo. Quando il professore vide il fascicolo, non disse subito che cosa ne pensava. Chiese agli studenti di spiegare la decisione.\nTeresa ricordava bene la discussione. Qualcuno voleva inventare alcune risposte plausibili; altri proponevano di copiare un vecchio articolo. Lei aveva suggerito di dichiarare il problema. Avevano quindi scritto una nota: l’intervista non era disponibile e sarebbe stata pubblicata soltanto dopo il controllo della persona interessata. La pagina rimasta vuota mostrava un limite del lavoro, ma evitava di nasconderlo.\nIl professore prese il fascicolo e lo portò in un’altra classe. Chiese se quella pagina fosse inutile. Alcuni ragazzi dissero di sì; altri notarono che insegnava qualcosa sul modo in cui si produce un giornale. Una risposta mancata non autorizza a creare una voce falsa. Il dibattito durò più della lettura degli altri articoli.\nMolti anni dopo Teresa ritrovò il fascicolo. Aveva dimenticato quasi tutti i titoli, ma ricordava la pagina vuota. La mostrò a sua nipote, che stava preparando un blog. La ragazza domandò se avessero poi ricevuto l’intervista. Teresa non lo sapeva più: possedeva soltanto il primo numero. Non trasformò quel vuoto di memoria in un finale perfetto. Disse che avrebbe cercato gli altri fascicoli e, se li avesse trovati, le avrebbe raccontato il seguito. Anche una storia personale può restare incompleta.\nLa nipote prese nota di quella distinzione: un ricordo sicuro, un dettaglio incerto e una domanda da controllare. Nel suo blog avrebbe potuto raccontare l’episodio della pagina bianca, ma avrebbe indicato che il seguito non era noto. Non le sembrò una storia meno interessante. Le sembrò una storia in cui il lettore poteva capire meglio il confine fra testimonianza e ricostruzione.",
-  "title": "La classe e il giornale incompleto"
- }
+  "title": "Il Corriere dei Piccoli (nach Wikipedia, bearbeitet)",
+  "text": "Il Corriere dei Piccoli fu la prima rivista settimanale di fumetti italiana. Uscì dal 1908 al 1995, per oltre 4.500 numeri.\n\nL’idea venne alla giornalista Paola Lombroso, che dal 1906 aveva studiato le riviste europee per ragazzi, ricche di immagini. Voleva un giornale che educasse i bambini divertendoli. Pensava però che, per avere prezzi bassi e una buona diffusione, fosse necessario appoggiarsi a un grande quotidiano. Propose il progetto prima al Secolo, che lo rifiutò; poi si rivolse al Corriere della Sera. Il direttore Luigi Albertini si mostrò interessato: la nuova rivista avrebbe dovuto avere la forma di un quotidiano per adulti, ma con storie illustrate a colori. Benché la Lombroso avesse ideato il progetto, Albertini affidò la direzione a Silvio Spaventa Filippi. A lei lasciò soltanto la rubrica delle lettere dei lettori, che firmò con lo pseudonimo «Zia Mariù».\n\nIl primo numero uscì il 27 dicembre 1908 e costava 10 centesimi; se ne stamparono 80.000 copie. Molte storie a fumetti arrivavano dall’estero, ma la redazione tolse le nuvolette. Le giudicava diseducative: secondo lei, avrebbero abituato i bambini a leggere meno. Sotto ogni vignetta mise invece due distici, cioè coppie di versi in rima.\n\nNegli anni Sessanta il «Corrierino», come fu soprannominato, arrivò a 700.000 copie. Nel 1972, dopo un referendum tra i lettori, la rivista cambiò nome e diventò il Corriere dei Ragazzi: la parola «Piccoli», infatti, metteva in imbarazzo i lettori adolescenti."
+ },
+ "reviewStatus": "unchecked"
 }

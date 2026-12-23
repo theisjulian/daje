@@ -176,6 +176,12 @@
           if (!TEXT_LANGUAGES.includes(r.language)) fail('reading.language', TEXT_LANGUAGES.join(', ') + ' erwartet');
           else out.reading.language = r.language;
         }
+        // Build 13 (echte Texte): „own“ = für die Übung selbst geschriebener Text (kein Originalartikel). Lernende und
+        // Lehrkräfte sehen dazu „Übungstext (eigener Text)“. Echte, offen lizenzierte Texte tragen ihre Quelle in sources[].
+        if (r.origin !== undefined) {
+          if (r.origin !== 'own') fail('reading.origin', 'own erwartet');
+          else out.reading.origin = 'own';
+        }
       }
       if (a.kind === 'grammar') {
         // Grammatik: Thema (für den Katalog), Stufe, Merkkasten. origin „original“ = genau aus einem Buch übernommen:

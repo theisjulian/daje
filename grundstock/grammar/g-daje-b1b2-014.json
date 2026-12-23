@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-014",
- "title": "Il vestito che racconta un mestiere",
+ "title": "La tuta: un abito per tutti",
  "language": "it",
  "level": "B1",
- "description": "Leggere, argomentare e verificare le fonti · Il vestito che racconta un mestiere · livello medio.",
+ "description": "Leggere, argomentare e verificare le fonti · La tuta: un abito per tutti · livello medio.",
  "topics": [
   "Leggere, argomentare e verificare le fonti",
   "Grammatik"
@@ -14,8 +14,34 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Tuta“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 2. Januar 2026, Version 148739928: https://it.wikipedia.org/w/index.php?title=Tuta&oldid=148739928, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Tuta&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „La Tuta di Thayaht“, gekürzt, Sätze vereinfacht, Relativsätze für die Übung eingebaut; «ha appunto la forma della t» wörtlich wie im Artikel zitiert. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Tuta&oldid=148739928",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Tuta&oldid=148739928",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Tuta",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-01-02"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Thayaht“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 6. Dezember 2026, Version 153702791: https://it.wikipedia.org/w/index.php?title=Thayaht&oldid=153702791, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Thayaht&action=history). Bearbeitet für die Übung (daje): eine Angabe (Mitarbeit des Bruders RAM) in eigenen Worten. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Thayaht&oldid=153702791",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Thayaht&oldid=153702791",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Thayaht",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-06"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,174 +72,151 @@
   {
    "id": "q1r1",
    "type": "single_choice",
-   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nPerché la classe avvia il progetto?",
+   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nPerché nel 1920 serviva un abito economico?",
+   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Warum brauchte man 1920 ein günstiges Kleidungsstück?",
    "options": [
     {
      "id": "o1",
-     "text": "Per vendere divise nuove alle famiglie della scuola."
+     "text": "Perché i prezzi delle stoffe e il costo dei sarti erano molto alti."
     },
     {
      "id": "o2",
-     "text": "Per scegliere insieme il mestiere più interessante."
+     "text": "Perché i giovani non volevano più vestirsi eleganti."
     },
     {
      "id": "o3",
-     "text": "Per evitare costumi da usare una sola volta."
+     "text": "Perché i meccanici non avevano abiti da lavoro."
     }
    ],
-   "correctOptionId": "o3",
-   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Warum startet die Klasse das Projekt?"
+   "correctOptionId": "o1",
+   "evidence": "i prezzi delle stoffe e il costo dei sarti erano molto alti",
+   "explanation": "Nel testo: «i prezzi delle stoffe e il costo dei sarti erano molto alti»",
+   "explanationHelp": "Stoffe und Schneider waren sehr teuer."
   },
   {
    "id": "q1r2",
    "type": "single_choice",
-   "prompt": "Che cosa cambia dopo le prime risposte?",
-   "promptHelp": "Was ändert sich nach den ersten Antworten?",
+   "prompt": "Chi aveva lanciato l’idea di un abito universale?",
+   "promptHelp": "Wer hatte die Idee eines Kleidungsstücks für alle verbreitet?",
    "options": [
     {
      "id": "o1",
-     "text": "La mostra viene prima rinviata e poi annullata del tutto dalla scuola."
+     "text": "La stilista Madeleine Vionnet."
     },
     {
      "id": "o2",
-     "text": "Gli studenti capiscono che devono ascoltare anche le storie."
+     "text": "Il quotidiano fiorentino La Nazione."
     },
     {
      "id": "o3",
-     "text": "Si decide di accettare soltanto divise professionali."
+     "text": "Un gruppo di vigili del fuoco."
     }
    ],
-   "correctOptionId": "o2"
+   "correctOptionId": "o2",
+   "evidence": "aveva lanciato l’idea di un abito universale",
+   "explanation": "Nel testo: «aveva lanciato l’idea di un abito universale»",
+   "explanationHelp": "Die Florentiner Tageszeitung La Nazione."
   },
   {
    "id": "q1r3",
    "type": "single_choice",
-   "prompt": "Perché una persona offre una fotografia?",
-   "promptHelp": "Warum bietet eine Person ein Foto an?",
+   "prompt": "A che cosa si ispirò Thayaht?",
+   "promptHelp": "Wovon ließ sich Thayaht anregen?",
    "options": [
     {
      "id": "o1",
-     "text": "L’abito di cui parla non esiste più."
+     "text": "Agli abiti dei meccanici."
     },
     {
      "id": "o2",
-     "text": "Non vuole raccontare nulla del proprio lavoro."
+     "text": "Alle divise dei militari."
     },
     {
      "id": "o3",
-     "text": "Il regolamento vieta gli oggetti."
+     "text": "Agli abiti da sera di Parigi."
     }
    ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o1",
+   "evidence": "si ispirò agli abiti dei meccanici",
+   "explanation": "Nel testo: «si ispirò agli abiti dei meccanici»",
+   "explanationHelp": "Von der Arbeitskleidung der Mechaniker."
   },
   {
    "id": "q1r4",
    "type": "single_choice",
-   "prompt": "Chi rilegge i testi prima della mostra?",
-   "promptHelp": "Wer liest die Texte vor der Ausstellung noch einmal durch?",
+   "prompt": "Che cosa sappiamo con certezza del nome «tuta»?",
+   "promptHelp": "Was wissen wir sicher über den Namen „tuta“?",
    "options": [
     {
      "id": "o1",
-     "text": "Soltanto un fotografo esterno alla scuola."
+     "text": "Viene da una parola inglese."
     },
     {
      "id": "o2",
-     "text": "Nessuno, per non perdere tempo prima dell’apertura."
+     "text": "Thayaht lo inventò, ma non lo spiegò mai."
     },
     {
      "id": "o3",
-     "text": "Le persone di cui si racconta la storia."
+     "text": "Lo scelsero i lettori della Nazione."
     }
    ],
-   "correctOptionId": "o3"
+   "correctOptionId": "o2",
+   "evidence": "Thayaht ne inventò anche il nome, di cui però non diede mai una spiegazione",
+   "explanation": "Nel testo: «Thayaht ne inventò anche il nome, di cui però non diede mai una spiegazione»",
+   "explanationHelp": "Thayaht erfand ihn, erklärte ihn aber nie; der Flugblatt-Satz zur Form des „t“ ist nur ein Hinweis."
   },
   {
    "id": "q1r5",
    "type": "single_choice",
-   "prompt": "Perché non scelgono l’abito più importante?",
-   "promptHelp": "Warum wählen sie nicht das wichtigste Kleidungsstück aus?",
+   "prompt": "Come fu accolta la tuta a Firenze?",
+   "promptHelp": "Wie wurde der Overall in Florenz aufgenommen?",
    "options": [
     {
      "id": "o1",
-     "text": "Nessun visitatore fa domande sugli abiti esposti."
+     "text": "Nessuno la volle indossare."
     },
     {
      "id": "o2",
-     "text": "Il valore economico non è il criterio del progetto."
+     "text": "La indossarono soltanto gli operai."
     },
     {
      "id": "o3",
-     "text": "Gli abiti esposti hanno tutti lo stesso prezzo di mercato."
+     "text": "In pochi giorni molti giovani la indossarono."
     }
    ],
-   "correctOptionId": "o2"
+   "correctOptionId": "o3",
+   "evidence": "in pochi giorni Firenze si riempì di giovani uomini e donne vestiti con il nuovo abito",
+   "explanation": "Nel testo: «in pochi giorni Firenze si riempì di giovani uomini e donne vestiti con il nuovo abito»",
+   "explanationHelp": "Innerhalb weniger Tage trugen ihn viele junge Leute."
   },
   {
    "id": "q1r6",
    "type": "single_choice",
-   "prompt": "Come vengono restituiti i prestiti?",
-   "promptHelp": "Wie werden die Leihgaben zurückgegeben?",
+   "prompt": "La tuta diventò l’abito quotidiano degli italiani?",
+   "promptHelp": "Wurde der Overall zur Alltagskleidung?",
    "options": [
     {
      "id": "o1",
-     "text": "Soltanto dopo una vendita pubblica di tutti gli oggetti raccolti."
+     "text": "Sì, dal 1920 la usarono tutti."
     },
     {
      "id": "o2",
-     "text": "Con un’etichetta dal titolo scelto dal proprietario."
+     "text": "No, destò curiosità, ma il successo non durò."
     },
     {
      "id": "o3",
-     "text": "Senza alcuna indicazione, così come erano arrivati."
+     "text": "Il testo non dice niente sul successo."
     }
    ],
-   "correctOptionId": "o2"
-  },
-  {
-   "id": "q1r7",
-   "type": "single_choice",
-   "prompt": "Che cosa conserva la classe?",
-   "promptHelp": "Was bewahrt die Klasse auf?",
-   "options": [
-    {
-     "id": "o1",
-     "text": "Tutti gli abiti prestati."
-    },
-    {
-     "id": "o2",
-     "text": "Documenti personali delle famiglie."
-    },
-    {
-     "id": "o3",
-     "text": "Soltanto i testi autorizzati."
-    }
-   ],
-   "correctOptionId": "o3"
-  },
-  {
-   "id": "q1r8",
-   "type": "single_choice",
-   "prompt": "Che cosa emerge dalla rilettura senza immagini?",
-   "promptHelp": "Was zeigt sich, wenn man die Texte ohne Bilder noch einmal liest?",
-   "options": [
-    {
-     "id": "o1",
-     "text": "Ogni spiegazione aggiunta risulta superflua."
-    },
-    {
-     "id": "o2",
-     "text": "Alcuni testi richiedono chiarimenti."
-    },
-    {
-     "id": "o3",
-     "text": "Le autorizzazioni dei proprietari non servono più."
-    }
-   ],
-   "correctOptionId": "o2"
+   "correctOptionId": "o2",
+   "evidence": "Il successo, tuttavia, non durò",
+   "explanation": "Nel testo: «Il successo, tuttavia, non durò»",
+   "explanationHelp": "Nein: großes Interesse im Sommer 1920, aber kein dauerhafter Erfolg."
   }
  ],
  "reading": {
-  "text": "Per la festa della scuola non volevamo comprare costumi da usare una sola volta. Abbiamo chiesto alle famiglie di prestare un abito che raccontasse qualcosa del loro lavoro. La proposta sembrava semplice, ma le prime risposte ci hanno fatto cambiare idea. Non tutte le professioni hanno una divisa e non tutti vogliono essere riconosciuti attraverso il proprio mestiere.\nUna madre ha portato una giacca le cui tasche erano piene di piccoli strumenti. Un nonno ha scelto un cappello a cui teneva molto, anche se non lo metteva più. Un’altra persona ha offerto soltanto una fotografia: l’abito di cui parlava non esisteva più. Abbiamo capito che avremmo dovuto ascoltare le storie, non limitare il progetto agli oggetti.\nLa mostra è stata organizzata in coppie: un oggetto o un’immagine e un breve testo. Gli autori hanno riletto le parole con cui li descrivevamo. Alcuni hanno chiesto di togliere il nome dell’azienda, altri hanno aggiunto una spiegazione. Una giacca macchiata di colore non raccontava soltanto fatica: per la proprietaria ricordava il primo lavoro realizzato da sola.\nIl giorno dell’apertura una visitatrice ha domandato quale fosse l’abito più importante. Non abbiamo saputo rispondere, perché il criterio non era il valore economico. Ci interessava il rapporto fra un oggetto e chi lo aveva usato. Una divisa può rendere visibile una funzione, ma non contiene tutta una persona.\nAlla fine abbiamo restituito ogni prestito con un’etichetta nuova, sulla quale compariva il titolo scelto dal proprietario. La classe ha conservato soltanto i testi autorizzati. Nessuno ha sfilato travestito da qualcun altro: abbiamo preferito leggere le storie insieme, lasciando agli oggetti il loro contesto.\nDopo la restituzione abbiamo riletto i testi senza guardare le immagini. Alcuni sembravano meno chiari: mancavano indicazioni che avevamo dato per scontate. Li abbiamo corretti, mantenendo le parole approvate dai proprietari. Anche questa revisione è entrata nel diario del progetto.\nLa classe ha capito che un oggetto richiede spiegazioni. Questo non riduce il suo valore. Quelli che sembravano più comuni hanno suscitato molte domande. Una persona ha detto che avrebbe preferito aggiungere una registrazione. Gli studenti hanno risposto che ne avrebbero discusso per una futura mostra.",
-  "title": "Il vestito che racconta un mestiere"
- }
+  "title": "La tuta di Thayaht (nach Wikipedia, bearbeitet)",
+  "text": "La tuta è un capo di vestiario che copre tutto il corpo, di solito in un solo pezzo. La usano motociclisti, vigili del fuoco, operai e aviatori, per proteggere gli abiti e la persona. Oggi la parola indica anche l’abbigliamento sportivo formato da blusa e pantaloni.\n\nLa tuta come abito di tutti i giorni nacque a Firenze nel 1920. La ideò il pittore e scultore futurista Ernesto Michahelles, il cui nome d’arte era Thayaht, insieme al fratello Ruggero, detto RAM. Erano anni in cui i prezzi delle stoffe e il costo dei sarti erano molto alti. Il quotidiano fiorentino La Nazione, che conduceva una campagna contro l’alto costo della vita, aveva lanciato l’idea di un abito universale, semplice da realizzare anche in casa.\n\nThayaht, che aveva lavorato a Parigi per la stilista Madeleine Vionnet, diede seguito a questa idea. Disegnò un vestito dal taglio semplicissimo, per il quale si ispirò agli abiti dei meccanici: un unico pezzo con sette bottoni, tasche e cintura. Thayaht ne inventò anche il nome, di cui però non diede mai una spiegazione. In un volantino firmato da lui si legge soltanto che la tuta «ha appunto la forma della t».\n\nLa Nazione pubblicò i modelli e il successo fu grande: in pochi giorni Firenze si riempì di giovani uomini e donne vestiti con il nuovo abito, che furono chiamati «tutisti». Il successo, tuttavia, non durò: la tuta destò grande curiosità nell’estate del 1920, ma non diventò l’abito quotidiano che il suo creatore sperava."
+ },
+ "reviewStatus": "unchecked"
 }

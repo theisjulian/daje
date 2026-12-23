@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Barriera architettonica“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 20. Februar 2026, Version 149512698: https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&oldid=149512698, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Descrizione“ und „Il quadro legislativo“, gekürzt, Sätze vereinfacht und umgestellt. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&oldid=149512698",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&oldid=149512698",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Barriera architettonica",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-02-20"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,153 +59,175 @@
   {
    "id": "q1r1",
    "type": "single_choice",
-   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nQuale distinzione propone la lettera?",
+   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nPerché il concetto di barriera è diverso per ogni persona?",
+   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Warum ist „Barriere“ für jede Person etwas anderes?",
    "options": [
     {
      "id": "o1",
-     "text": "Accessibile significa necessariamente costoso per il centro."
+     "text": "Perché ogni città ha leggi diverse."
     },
     {
      "id": "o2",
-     "text": "Un’attività gratuita non può essere davvero utile a tutti."
+     "text": "Perché un elemento può ostacolare una persona e non un’altra."
     },
     {
      "id": "o3",
-     "text": "Gratuito non significa automaticamente accessibile."
+     "text": "Perché le barriere cambiano ogni anno."
     }
    ],
-   "correctOptionId": "o3",
-   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Welche Unterscheidung schlägt der Brief vor?"
+   "correctOptionId": "o2",
+   "evidence": "un elemento che non è un ostacolo per una persona può esserlo per un’altra",
+   "explanation": "Nel testo: «un elemento che non è un ostacolo per una persona può esserlo per un’altra»",
+   "explanationHelp": "Was die eine Person nicht behindert, kann eine andere behindern."
   },
   {
    "id": "q1r2",
    "type": "single_choice",
-   "prompt": "Che cosa chiede sugli incontri?",
-   "promptHelp": "Was wird im Brief zu den Treffen gefragt oder gefordert?",
+   "prompt": "Quale di questi esempi è una barriera «meno evidente»?",
+   "promptHelp": "Welches Beispiel ist eine „weniger offensichtliche“ Barriere?",
    "options": [
     {
      "id": "o1",
-     "text": "Un premio per i nuovi iscritti che partecipano a tutti gli incontri."
+     "text": "Un bancone del bar troppo alto."
     },
     {
      "id": "o2",
-     "text": "Il numero di telefono privato di ogni partecipante iscritto."
+     "text": "Uno scalino all’ingresso."
     },
     {
      "id": "o3",
-     "text": "Informazioni concrete su orari, prenotazioni e accoglienza."
+     "text": "Una porta stretta."
     }
    ],
-   "correctOptionId": "o3"
+   "correctOptionId": "o1",
+   "evidence": "un bancone del bar troppo alto",
+   "explanation": "Nel testo: «un bancone del bar troppo alto»",
+   "explanationHelp": "Die anderen beiden nennt der Text als bekannte Barrieren."
   },
   {
    "id": "q1r3",
    "type": "single_choice",
-   "prompt": "Chi dovrebbe essere ascoltato?",
-   "promptHelp": "Wer sollte angehört werden?",
+   "prompt": "Che cosa può essere una barriera per una persona non vedente?",
+   "promptHelp": "Was kann für eine blinde Person eine Barriere sein?",
    "options": [
     {
      "id": "o1",
-     "text": "Anche chi non frequenta abitualmente il centro."
+     "text": "Un sentiero di ghiaia."
     },
     {
      "id": "o2",
-     "text": "Solo chi prende la parola durante l’assemblea pubblica."
+     "text": "Un semaforo senza segnale acustico."
     },
     {
      "id": "o3",
-     "text": "Soltanto chi partecipa da anni alle attività del centro."
+     "text": "Un ascensore troppo piccolo."
     }
    ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o2",
+   "evidence": "un semaforo senza segnale acustico o un oggetto sporgente",
+   "explanation": "Nel testo: «un semaforo senza segnale acustico o un oggetto sporgente»",
+   "explanationHelp": "Eine Ampel ohne Tonsignal oder ein vorstehender Gegenstand."
   },
   {
    "id": "q1r4",
    "type": "single_choice",
-   "prompt": "Che cosa non dovrebbe essere obbligatorio?",
-   "promptHelp": "Was sollte nicht verpflichtend sein?",
+   "prompt": "Che cos’è una barriera virtuale?",
+   "promptHelp": "Was ist eine virtuelle Barriere?",
    "options": [
     {
      "id": "o1",
-     "text": "Raccontare difficoltà personali per motivare una richiesta."
+     "text": "Un sito internet non conforme agli standard di accessibilità."
     },
     {
      "id": "o2",
-     "text": "Leggere le informazioni pubbliche prima di iscriversi a un incontro."
+     "text": "Un disegno di un edificio non ancora costruito."
     },
     {
      "id": "o3",
-     "text": "Conoscere in anticipo l’orario e il luogo dell’incontro."
+     "text": "Un ostacolo che esiste soltanto di notte."
     }
    ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o1",
+   "evidence": "come i siti internet non conformi agli standard di accessibilità",
+   "explanation": "Nel testo: «come i siti internet non conformi agli standard di accessibilità»",
+   "explanationHelp": "Eine Website, die die Barrierefreiheits-Standards nicht erfüllt."
   },
   {
    "id": "q1r5",
    "type": "single_choice",
-   "prompt": "A che cosa servirebbe un periodo di prova?",
-   "promptHelp": "Wozu würde eine Probezeit dienen?",
+   "prompt": "Qual è la differenza tra accessibilità e visitabilità?",
+   "promptHelp": "Was unterscheidet accessibilità und visitabilità?",
    "options": [
     {
      "id": "o1",
-     "text": "A dimostrare subito che tutto funziona perfettamente."
+     "text": "Nessuna: sono due nomi per la stessa cosa."
     },
     {
      "id": "o2",
-     "text": "A correggere orari e materiali informativi."
+     "text": "La visitabilità riguarda soltanto gli edifici nuovi."
     },
     {
      "id": "o3",
-     "text": "A evitare qualsiasi commento critico."
+     "text": "L’accessibilità riguarda tutto l’edificio, la visitabilità almeno gli spazi di relazione e un bagno."
     }
    ],
-   "correctOptionId": "o2"
+   "correctOptionId": "o3",
+   "evidence": "La visitabilità è la possibilità di accedere almeno agli spazi di relazione e a un servizio igienico",
+   "explanation": "Nel testo: «La visitabilità è la possibilità di accedere almeno agli spazi di relazione e a un servizio igienico»",
+   "explanationHelp": "Accessibilità = das ganze Gebäude; visitabilità = mindestens die Aufenthaltsräume und ein WC."
   },
   {
    "id": "q1r6",
    "type": "single_choice",
-   "prompt": "Quale criterio non basta da solo?",
-   "promptHelp": "Welches Kriterium reicht allein nicht aus?",
+   "prompt": "Che cosa devono fare i vecchi edifici?",
+   "promptHelp": "Was gilt für alte Gebäude?",
    "options": [
     {
      "id": "o1",
-     "text": "La chiarezza delle informazioni."
+     "text": "Devono essere demoliti."
     },
     {
      "id": "o2",
-     "text": "Il numero delle presenze."
+     "text": "Devono essere adeguati quando vengono ristrutturati."
     },
     {
      "id": "o3",
-     "text": "L’ascolto delle osservazioni."
+     "text": "Non devono rispettare nessuna norma."
     }
    ],
-   "correctOptionId": "o2"
+   "correctOptionId": "o2",
+   "evidence": "i vecchi edifici devono essere adeguati quando vengono ristrutturati",
+   "explanation": "Nel testo: «i vecchi edifici devono essere adeguati quando vengono ristrutturati»",
+   "explanationHelp": "Sie müssen bei einer Renovierung angepasst werden."
   },
   {
    "id": "q1r7",
    "type": "single_choice",
-   "prompt": "Qual è il tono della lettera?",
-   "promptHelp": "Welchen Ton hat der Brief?",
+   "prompt": "Quale posizione esprime il testo alla fine?",
+   "promptHelp": "Welche Haltung vertritt der Text am Ende?",
    "options": [
     {
      "id": "o1",
-     "text": "Indifferente al progetto."
+     "text": "L’accessibilità è un tema che riguarda solo gli architetti."
     },
     {
      "id": "o2",
-     "text": "Offensivo e minaccioso."
+     "text": "L’accessibilità è essenziale per l’inclusione di tutte le persone."
     },
     {
      "id": "o3",
-     "text": "Critico ma propositivo."
+     "text": "Le norme sull’accessibilità sono troppo severe."
     }
    ],
-   "correctOptionId": "o3"
+   "correctOptionId": "o2",
+   "evidence": "Promuovere l’accessibilità nelle città è essenziale per garantire un’effettiva inclusione di tutte le persone",
+   "explanation": "Nel testo: «Promuovere l’accessibilità nelle città è essenziale per garantire un’effettiva inclusione di tutte le persone»",
+   "explanationHelp": "Barrierefreiheit ist wesentlich, damit alle Menschen wirklich dazugehören."
   }
  ],
  "reading": {
-  "text": "Gentile redazione, il centro culturale ha proposto una serie di incontri gratuiti. È una notizia positiva, ma vorrei discutere che cosa significhi rendere un’attività accessibile. L’assenza di un prezzo non elimina tutte le difficoltà. Una persona può essere libera soltanto la sera, un’altra può avere bisogno di informazioni più chiare sul percorso per raggiungere la sala.\nNella presentazione si legge che l’iniziativa è «per tutti». È un’intenzione che condivido, ma mi sembra più utile descrivere le condizioni concrete. A che ora termina l’incontro? È necessario prenotare? Chi arriva per la prima volta trova qualcuno che spieghi come partecipare? Queste domande non sono obiezioni al progetto; possono aiutarlo a funzionare meglio.\nPropongo di coinvolgere alcuni possibili partecipanti prima di definire ogni dettaglio. Non basterebbe invitare soltanto le persone già abituate a frequentare il centro. Sarebbe interessante ascoltare anche chi non è mai venuto. Naturalmente nessuno dovrebbe essere obbligato a raccontare difficoltà personali per giustificare una richiesta.\nUn periodo di prova potrebbe permettere di correggere gli orari e i materiali informativi. Alla fine non conterei soltanto le presenze. Chiederei se le persone hanno capito la proposta, se si sono sentite accolte e se desiderano tornare. Non tutte le risposte saranno positive, ma un commento critico può essere più utile di un complimento generico.\nScrivo perché vorrei partecipare e aiutare nella preparazione. La cura di questi aspetti richiede lavoro; non intendo presentarla come una soluzione immediata a ogni problema. Credo però che parlare di accessibilità attraverso esempi concreti renda la discussione meno astratta.",
-  "title": "Chi può partecipare davvero?"
- }
+  "title": "Barriere e accessibilità (nach Wikipedia, bearbeitet)",
+  "text": "Una barriera architettonica è qualunque elemento costruttivo che impedisca, limiti o renda difficili gli spostamenti o l’uso di servizi, specialmente per le persone con disabilità o con limitata capacità motoria. Ne consegue che un elemento che non è un ostacolo per una persona può esserlo per un’altra: il concetto di barriera viene percepito in modo diverso da ogni individuo.\n\nLe barriere più note sono scalini, porte strette, pendenze eccessive e spazi ridotti. Ce ne sono però molte meno evidenti: un parapetto «pieno», che impedisce la vista a chi è in carrozzina o è di bassa statura; un bancone del bar troppo alto; un sentiero di ghiaia. Per le persone non vedenti possono essere barriere anche un semaforo senza segnale acustico o un oggetto sporgente. Accanto alle barriere fisiche esistono poi le barriere comunicative, cioè i segnali dell’ambiente che non tutti riescono a percepire, e quelle virtuali, come i siti internet non conformi agli standard di accessibilità.\n\nIn Italia la legge n. 13 del 1989 stabilisce come deve essere garantita l’accessibilità, con particolare attenzione ai luoghi pubblici. Il decreto che la attua distingue tre livelli. L’accessibilità è la possibilità di raggiungere un edificio, di entrarvi agevolmente e di usarne spazi e attrezzature in sicurezza e autonomia. La visitabilità è la possibilità di accedere almeno agli spazi di relazione e a un servizio igienico. L’adattabilità, infine, è la possibilità di modificare lo spazio nel tempo, a costi limitati, per renderlo completamente fruibile.\n\nOgni nuova costruzione deve rispettare queste norme, e i vecchi edifici devono essere adeguati quando vengono ristrutturati. Promuovere l’accessibilità nelle città è essenziale per garantire un’effettiva inclusione di tutte le persone."
+ },
+ "reviewStatus": "unchecked"
 }

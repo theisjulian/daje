@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-122",
- "title": "La classe e il giornale incompleto",
+ "title": "Il Corriere dei Piccoli",
  "language": "it",
  "level": "B1",
- "description": "Leggere, analizzare e riassumere · La classe e il giornale incompleto · livello difficile.",
+ "description": "Leggere, analizzare e riassumere · Il Corriere dei Piccoli · livello difficile.",
  "topics": [
   "Leggere, analizzare e riassumere",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Corriere dei Piccoli“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. September 2026, Version 152489479: https://it.wikipedia.org/w/index.php?title=Corriere_dei_Piccoli&oldid=152489479, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Corriere_dei_Piccoli&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Ideazione e sviluppo del progetto“ und „Dagli esordi …“, gekürzt, Sätze vereinfacht. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Corriere_dei_Piccoli&oldid=152489479",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Corriere_dei_Piccoli&oldid=152489479",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Corriere dei Piccoli",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-09-16"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,258 +59,175 @@
   {
    "id": "q1r1",
    "type": "single_choice",
-   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nPerché il giornale contiene una pagina bianca?",
+   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nChe cos’era il Corriere dei Piccoli?",
+   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Was war der Corriere dei Piccoli?",
    "options": [
     {
      "id": "o1",
-     "text": "L’intervista attesa non arriva in tempo."
+     "text": "Un quotidiano per adulti con pagine per bambini."
     },
     {
      "id": "o2",
-     "text": "Il professore impone una scelta artistica."
+     "text": "La prima rivista settimanale di fumetti italiana."
     },
     {
      "id": "o3",
-     "text": "Manca la carta per stampare."
+     "text": "Un libro di scuola con esercizi illustrati."
     }
    ],
-   "correctOptionId": "o1",
-   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Warum enthält die Zeitung eine leere Seite?"
+   "correctOptionId": "o2",
+   "evidence": "fu la prima rivista settimanale di fumetti italiana",
+   "explanation": "Nel testo: «fu la prima rivista settimanale di fumetti italiana»",
+   "explanationHelp": "Die erste italienische Comic-Wochenzeitschrift."
   },
   {
    "id": "q1r2",
    "type": "single_choice",
-   "prompt": "Che cosa chiede inizialmente il professore?",
-   "promptHelp": "Worum bittet der Lehrer zu Beginn?",
+   "prompt": "Chi ebbe l’idea della rivista?",
+   "promptHelp": "Wer hatte die Idee zur Zeitschrift?",
    "options": [
     {
      "id": "o1",
-     "text": "Il nome dell’intervistato."
+     "text": "Il direttore Luigi Albertini."
     },
     {
      "id": "o2",
-     "text": "Di distruggere subito tutte le copie stampate."
+     "text": "Silvio Spaventa Filippi."
     },
     {
      "id": "o3",
-     "text": "Una spiegazione della decisione."
+     "text": "La giornalista Paola Lombroso."
     }
    ],
-   "correctOptionId": "o3"
+   "correctOptionId": "o3",
+   "evidence": "L’idea venne alla giornalista Paola Lombroso",
+   "explanation": "Nel testo: «L’idea venne alla giornalista Paola Lombroso»",
+   "explanationHelp": "Die Journalistin Paola Lombroso."
   },
   {
    "id": "q1r3",
    "type": "single_choice",
-   "prompt": "Quale proposta viene scartata?",
-   "promptHelp": "Welcher Vorschlag wird verworfen?",
+   "prompt": "Perché la Lombroso cercò un grande quotidiano?",
+   "promptHelp": "Warum suchte Lombroso eine große Tageszeitung?",
    "options": [
     {
      "id": "o1",
-     "text": "Inventare risposte plausibili."
+     "text": "Per avere prezzi bassi e una buona diffusione."
     },
     {
      "id": "o2",
-     "text": "Dichiarare apertamente il problema."
+     "text": "Perché voleva dirigere anche il quotidiano."
     },
     {
      "id": "o3",
-     "text": "Attendere il controllo dell’intervistato."
+     "text": "Perché le riviste europee non avevano immagini."
     }
    ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o1",
+   "evidence": "per avere prezzi bassi e una buona diffusione, fosse necessario appoggiarsi a un grande quotidiano",
+   "explanation": "Nel testo: «per avere prezzi bassi e una buona diffusione, fosse necessario appoggiarsi a un grande quotidiano»",
+   "explanationHelp": "Niedrige Preise und gute Verbreitung."
   },
   {
    "id": "q1r4",
    "type": "single_choice",
-   "prompt": "Che cosa suggerisce Teresa?",
-   "promptHelp": "Was schlägt Teresa vor?",
+   "prompt": "Che cosa ottenne la Lombroso nella nuova rivista?",
+   "promptHelp": "Was bekam Lombroso in der neuen Zeitschrift?",
    "options": [
     {
      "id": "o1",
-     "text": "Scrivere una nota trasparente."
+     "text": "La direzione della rivista."
     },
     {
      "id": "o2",
-     "text": "Copiare un articolo senza dirlo."
+     "text": "Soltanto la rubrica delle lettere dei lettori."
     },
     {
      "id": "o3",
-     "text": "Nascondere il fascicolo."
+     "text": "Nessun incarico."
     }
    ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o2",
+   "evidence": "A lei lasciò soltanto la rubrica delle lettere dei lettori",
+   "explanation": "Nel testo: «A lei lasciò soltanto la rubrica delle lettere dei lettori»",
+   "explanationHelp": "Nur die Rubrik mit den Leserbriefen (als „Zia Mariù“)."
   },
   {
    "id": "q1r5",
    "type": "single_choice",
-   "prompt": "A quale condizione si pubblicherà l’intervista?",
-   "promptHelp": "Unter welcher Bedingung wird das Interview veröffentlicht?",
+   "prompt": "Che cosa fece la redazione con le nuvolette dei fumetti?",
+   "promptHelp": "Was machte die Redaktion mit den Sprechblasen?",
    "options": [
     {
      "id": "o1",
-     "text": "Se l’intervista contiene almeno dieci risposte complete."
+     "text": "Le tolse e mise due distici in rima sotto ogni vignetta."
     },
     {
      "id": "o2",
-     "text": "Soltanto se la scrive il professore in persona."
+     "text": "Le tradusse dall’inglese in italiano."
     },
     {
      "id": "o3",
-     "text": "Dopo il controllo della persona interessata."
+     "text": "Le colorò per renderle più visibili."
     }
    ],
-   "correctOptionId": "o3"
+   "correctOptionId": "o1",
+   "evidence": "la redazione tolse le nuvolette",
+   "explanation": "Nel testo: «la redazione tolse le nuvolette»",
+   "explanationHelp": "Sie entfernte sie und setzte unter jedes Bild zwei gereimte Verspaare."
   },
   {
    "id": "q1r6",
    "type": "single_choice",
-   "prompt": "Dove porta il fascicolo il professore?",
-   "promptHelp": "Wohin bringt der Lehrer das Heft?",
+   "prompt": "Perché la redazione giudicava diseducative le nuvolette?",
+   "promptHelp": "Warum hielt die Redaktion die Sprechblasen für schädlich?",
    "options": [
     {
      "id": "o1",
-     "text": "In un’altra classe."
+     "text": "Perché erano scritte in una lingua straniera."
     },
     {
      "id": "o2",
-     "text": "A casa della nipote di Teresa."
+     "text": "Perché costavano troppo da stampare."
     },
     {
      "id": "o3",
-     "text": "A una tipografia lontana."
+     "text": "Perché avrebbero abituato i bambini a leggere meno."
     }
    ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o3",
+   "evidence": "avrebbero abituato i bambini a leggere meno",
+   "explanation": "Nel testo: «avrebbero abituato i bambini a leggere meno»",
+   "explanationHelp": "Kinder hätten sich angewöhnt, weniger zu lesen."
   },
   {
    "id": "q1r7",
    "type": "single_choice",
-   "prompt": "Sono tutti d’accordo sul valore della pagina?",
-   "promptHelp": "Sind sich alle über den Wert der Seite einig?",
+   "prompt": "Perché nel 1972 la rivista cambiò nome?",
+   "promptHelp": "Warum änderte die Zeitschrift 1972 ihren Namen?",
    "options": [
     {
      "id": "o1",
-     "text": "Il testo non descrive alcun confronto fra i ragazzi delle due classi."
+     "text": "Perché il direttore voleva un nome più breve."
     },
     {
      "id": "o2",
-     "text": "No, alcuni la giudicano inutile e altri significativa."
+     "text": "Perché la parola «Piccoli» metteva in imbarazzo i lettori adolescenti."
     },
     {
      "id": "o3",
-     "text": "Sì, tutti la considerano inutile e da eliminare."
+     "text": "Perché la rivista non pubblicava più fumetti."
     }
    ],
-   "correctOptionId": "o2"
-  },
-  {
-   "id": "q1r8",
-   "type": "single_choice",
-   "prompt": "Che cosa dura più della lettura degli altri articoli?",
-   "promptHelp": "Was dauert länger als das Lesen der anderen Artikel?",
-   "options": [
-    {
-     "id": "o1",
-     "text": "La stampa del secondo numero."
-    },
-    {
-     "id": "o2",
-     "text": "Il dibattito sulla pagina vuota."
-    },
-    {
-     "id": "o3",
-     "text": "La telefonata con l’intervistato."
-    }
-   ],
-   "correctOptionId": "o2"
-  },
-  {
-   "id": "q1r9",
-   "type": "single_choice",
-   "prompt": "Che cosa ritrova Teresa molti anni dopo?",
-   "promptHelp": "Was findet Teresa viele Jahre später wieder?",
-   "options": [
-    {
-     "id": "o1",
-     "text": "Tutti i numeri del giornale."
-    },
-    {
-     "id": "o2",
-     "text": "L’intervista originale firmata."
-    },
-    {
-     "id": "o3",
-     "text": "Il primo fascicolo."
-    }
-   ],
-   "correctOptionId": "o3"
-  },
-  {
-   "id": "q1r10",
-   "type": "single_choice",
-   "prompt": "Che cosa sta preparando la nipote?",
-   "promptHelp": "Was bereitet Teresas nipote (Enkelin oder Nichte) gerade vor?",
-   "options": [
-    {
-     "id": "o1",
-     "text": "Un album di famiglia."
-    },
-    {
-     "id": "o2",
-     "text": "Una mostra di quadri."
-    },
-    {
-     "id": "o3",
-     "text": "Un blog."
-    }
-   ],
-   "correctOptionId": "o3"
-  },
-  {
-   "id": "q1r11",
-   "type": "single_choice",
-   "prompt": "Teresa sa se l’intervista sia arrivata?",
-   "promptHelp": "Weiß Teresa, ob das Interview angekommen ist?",
-   "options": [
-    {
-     "id": "o1",
-     "text": "No, non lo ricorda più."
-    },
-    {
-     "id": "o2",
-     "text": "Sì, ricorda ogni dettaglio."
-    },
-    {
-     "id": "o3",
-     "text": "Sì, l’ha scritta lei stessa."
-    }
-   ],
-   "correctOptionId": "o1"
-  },
-  {
-   "id": "q1r12",
-   "type": "single_choice",
-   "prompt": "Quale comportamento conclude il racconto?",
-   "promptHelp": "Mit welchem Verhalten endet die Erzählung?",
-   "options": [
-    {
-     "id": "o1",
-     "text": "Teresa ammette un limite della propria memoria."
-    },
-    {
-     "id": "o2",
-     "text": "Teresa elimina la pagina bianca dal vecchio fascicolo."
-    },
-    {
-     "id": "o3",
-     "text": "Teresa inventa un finale perfetto per la nipote."
-    }
-   ],
-   "correctOptionId": "o1"
+   "correctOptionId": "o2",
+   "evidence": "la parola «Piccoli», infatti, metteva in imbarazzo i lettori adolescenti",
+   "explanation": "Nel testo: «la parola «Piccoli», infatti, metteva in imbarazzo i lettori adolescenti»",
+   "explanationHelp": "Jugendliche Leser fanden „Piccoli“ peinlich; das zeigte ein Referendum."
   }
  ],
  "reading": {
-  "text": "Nel suo ultimo anno di scuola, Teresa partecipò alla redazione di un giornale. Il primo numero uscì con una pagina bianca. Non era una scelta artistica: il gruppo aveva aspettato un’intervista che non arrivò in tempo. Quando il professore vide il fascicolo, non disse subito che cosa ne pensava. Chiese agli studenti di spiegare la decisione.\nTeresa ricordava bene la discussione. Qualcuno voleva inventare alcune risposte plausibili; altri proponevano di copiare un vecchio articolo. Lei aveva suggerito di dichiarare il problema. Avevano quindi scritto una nota: l’intervista non era disponibile e sarebbe stata pubblicata soltanto dopo il controllo della persona interessata. La pagina rimasta vuota mostrava un limite del lavoro, ma evitava di nasconderlo.\nIl professore prese il fascicolo e lo portò in un’altra classe. Chiese se quella pagina fosse inutile. Alcuni ragazzi dissero di sì; altri notarono che insegnava qualcosa sul modo in cui si produce un giornale. Una risposta mancata non autorizza a creare una voce falsa. Il dibattito durò più della lettura degli altri articoli.\nMolti anni dopo Teresa ritrovò il fascicolo. Aveva dimenticato quasi tutti i titoli, ma ricordava la pagina vuota. La mostrò a sua nipote, che stava preparando un blog. La ragazza domandò se avessero poi ricevuto l’intervista. Teresa non lo sapeva più: possedeva soltanto il primo numero. Non trasformò quel vuoto di memoria in un finale perfetto. Disse che avrebbe cercato gli altri fascicoli e, se li avesse trovati, le avrebbe raccontato il seguito. Anche una storia personale può restare incompleta.\nLa nipote prese nota di quella distinzione: un ricordo sicuro, un dettaglio incerto e una domanda da controllare. Nel suo blog avrebbe potuto raccontare l’episodio della pagina bianca, ma avrebbe indicato che il seguito non era noto. Non le sembrò una storia meno interessante. Le sembrò una storia in cui il lettore poteva capire meglio il confine fra testimonianza e ricostruzione.",
-  "title": "La classe e il giornale incompleto"
- }
+  "title": "Il Corriere dei Piccoli (nach Wikipedia, bearbeitet)",
+  "text": "Il Corriere dei Piccoli fu la prima rivista settimanale di fumetti italiana. Uscì dal 1908 al 1995, per oltre 4.500 numeri.\n\nL’idea venne alla giornalista Paola Lombroso, che dal 1906 aveva studiato le riviste europee per ragazzi, ricche di immagini. Voleva un giornale che educasse i bambini divertendoli. Pensava però che, per avere prezzi bassi e una buona diffusione, fosse necessario appoggiarsi a un grande quotidiano. Propose il progetto prima al Secolo, che lo rifiutò; poi si rivolse al Corriere della Sera. Il direttore Luigi Albertini si mostrò interessato: la nuova rivista avrebbe dovuto avere la forma di un quotidiano per adulti, ma con storie illustrate a colori. Benché la Lombroso avesse ideato il progetto, Albertini affidò la direzione a Silvio Spaventa Filippi. A lei lasciò soltanto la rubrica delle lettere dei lettori, che firmò con lo pseudonimo «Zia Mariù».\n\nIl primo numero uscì il 27 dicembre 1908 e costava 10 centesimi; se ne stamparono 80.000 copie. Molte storie a fumetti arrivavano dall’estero, ma la redazione tolse le nuvolette. Le giudicava diseducative: secondo lei, avrebbero abituato i bambini a leggere meno. Sotto ogni vignetta mise invece due distici, cioè coppie di versi in rima.\n\nNegli anni Sessanta il «Corrierino», come fu soprannominato, arrivò a 700.000 copie. Nel 1972, dopo un referendum tra i lettori, la rivista cambiò nome e diventò il Corriere dei Ragazzi: la parola «Piccoli», infatti, metteva in imbarazzo i lettori adolescenti."
+ },
+ "reviewStatus": "unchecked"
 }

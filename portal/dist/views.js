@@ -1624,6 +1624,10 @@ function rich(t) {
 // Für Vorlesen, Bildschirmleser und Vergleiche: Auszeichnungszeichen entfernen
 const plainRich = t => String(t ?? '').replace(/\*\*|__|~~|==/g, '').replace(/(^|[\s(])[*_]([^\s*_](?:[^*_\n]*[^\s*_])?)[*_]/g, '$1$2');
 const readingInline = rich;
+// Build 13 (echte Texte): ehrlicher, ruhiger Hinweis bei selbst geschriebenen Übungstexten (reading.origin „own“).
+function textHerkunftHTML() {
+  return '<small class="text-herkunft">Übungstext (eigener Text)</small>';
+}
 function readingHTML(x) {
   const r = x.reading;
   if (!r) return '';
@@ -1636,7 +1640,7 @@ function readingHTML(x) {
   }
   const paras = blocks.map(p => `<p>${readingInline(p.trim())}</p>`).join('');
   // Build 12 (Sprachmittlung DE→IT): deutscher Ausgangstext trägt lang="de" (Silbentrennung, Vorlesen, Bildschirmleser).
-  return `<section class="reading-card" lang="${esc(r.language || x.language)}"><span class="eyebrow">${r.language === 'de' ? 'Text' : 'Testo'}</span>${r.title ? `<h3>${rich(r.title)}</h3>` : ''}<div class="reading-body">${paras}</div></section>`;
+  return `<section class="reading-card" lang="${esc(r.language || x.language)}"><span class="eyebrow">${r.language === 'de' ? 'Text' : 'Testo'}</span>${r.origin === 'own' ? textHerkunftHTML() : ''}${r.title ? `<h3>${rich(r.title)}</h3>` : ''}<div class="reading-body">${paras}</div></section>`;
 }
 /* Merkkasten einer Übung; hat die Übung keinen eigenen, gilt der Merkkasten ihres Themas (wie auf der Themenseite). */
 function grammarRuleOf(x) {

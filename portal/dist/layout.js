@@ -124,7 +124,8 @@ document.addEventListener('keydown', e => {
       box.setAttribute('lang', card?.getAttribute('lang') || 'it');
       const t = card?.querySelector('h3');
       box.dataset.titel = t ? t.textContent.trim() : '';
-      box.innerHTML = `<div class="reading-body">${card?.querySelector('.reading-body')?.innerHTML || ''}</div>`;
+      const herkunft = card?.querySelector('.text-herkunft'); // Build 13: „Übungstext (eigener Text)“ auch im Text-Blatt
+      box.innerHTML = `${herkunft ? `<p class="text-herkunft">${herkunft.innerHTML}</p>` : ''}<div class="reading-body">${card?.querySelector('.reading-body')?.innerHTML || ''}</div>`;
     } else {
       const fold = document.querySelector('.lesson-page .rule-fold');
       const c = fold ? fold.cloneNode(true) : null;

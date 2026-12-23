@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-187",
- "title": "Imparare a restaurare: un’intervista",
+ "title": "L’Opificio delle pietre dure",
  "language": "it",
  "level": "B1",
- "description": "Coesione, connettivi e segnali discorsivi · Imparare a restaurare: un’intervista · livello difficile.",
+ "description": "Coesione, connettivi e segnali discorsivi · L’Opificio delle pietre dure · livello difficile.",
  "topics": [
   "Coesione, connettivi e segnali discorsivi",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Opificio delle pietre dure“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 25. August 2026, Version 152182576: https://it.wikipedia.org/w/index.php?title=Opificio_delle_pietre_dure&oldid=152182576, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Opificio_delle_pietre_dure&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „Storia“, gekürzt, Sätze vereinfacht, in Abschnitte A–H zerlegt und gemischt. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Opificio_delle_pietre_dure&oldid=152182576",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Opificio_delle_pietre_dure&oldid=152182576",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Opificio delle pietre dure",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-08-25"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -52,59 +65,61 @@
     {
      "id": "g1",
      "acceptedAnswers": [
-      "B"
+      "E"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "D"
+      "B"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "C"
+      "G"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "F"
+      "D"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "E"
+      "H"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "H"
+      "A"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "G"
+      "F"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "A"
+      "C"
      ]
     }
    ],
    "promptHelp": "Bringe den Text in die richtige Reihenfolge: Setze jeden Abschnitt (A–H) an seinen Platz. Pronomen, Verbindungswörter und Zeitformen helfen dir. Jeder Abschnitt hat genau einen Platz.",
    "wordBank": true,
-   "explanation": "Ordine: B – D – C – F – E – H – G – A. Controlla i collegamenti tra la fine di un blocco e l’inizio del successivo.",
-   "explanationHelp": "Reihenfolge: B – D – C – F – E – H – G – A. Prüfe die Übergänge zwischen dem Ende eines Abschnitts und dem Anfang des nächsten."
+   "explanation": "Ordine: E – B – G – D – H – A – F – C. Indizi: «Il suo nome» rinvia all’Opificio; «infatti» spiega perché il granduca fondò la manifattura; «Questi artigiani» riprende gli artigiani; «Una seconda istituzione» introduce il laboratorio, ripreso da «questo laboratorio»; «Infine» chiude con la fusione del 1975.",
+   "explanationHelp": "Reihenfolge: E – B – G – D – H – A – F – C. Hinweise: „Il suo nome“ verweist auf das Opificio; „infatti“ begründet die Gründung; „Questi artigiani“ nimmt die Handwerker wieder auf; „Una seconda istituzione“ führt die Werkstatt ein, die „questo laboratorio“ wieder aufnimmt; „Infine“ schließt mit der Zusammenlegung 1975."
   }
  ],
  "reading": {
-  "text": "A — Restauratrice: Ne parliamo prima. Non tutto può essere accelerato senza conseguenze. Preferisco chiarire un limite e concordare un lavoro più circoscritto, invece di promettere un risultato che non posso motivare. Anche imparare a dire «questo richiede un altro controllo» fa parte del mestiere.\n\nB — Intervistatrice: Come hai scelto il tuo percorso? Restauratrice: Da ragazza disegnavo molto, ma non pensavo al restauro. Un giorno ho visitato un laboratorio e ho visto quanto tempo richiedeva osservare un oggetto prima di toccarlo. Mi ha colpito soprattutto quella pazienza.\n\nC — Per questo documento ogni fase. Intervistatrice: Hai mai cambiato idea durante un intervento? Restauratrice: Certo.\n\nD — Intervistatrice: Che cosa fai all’inizio di un lavoro? Restauratrice: Esamino il materiale e raccolgo le informazioni disponibili. Non decido soltanto in base all’aspetto. Una crepa può avere una storia importante e un colore apparentemente sporco può appartenere all’oggetto.\n\nE — Restauratrice: Di osservare, fare domande e scrivere quello che non sa. Le mani sono importanti, ma lo sono anche la lettura e il confronto. Nessuno dovrebbe promettere risultati prima di conoscere il problema. Alla fine non cerchiamo di far sembrare nuovo ogni oggetto: cerchiamo una soluzione motivata, che possa essere spiegata anche a chi lavorerà dopo di noi.\n\nF — Una volta avevo preparato un progetto molto dettagliato, poi un’analisi ha rivelato un materiale diverso da quello previsto. Abbiamo fermato il lavoro e discusso altre possibilità. Non è piacevole modificare un piano, ma sarebbe peggio continuare per orgoglio. Intervistatrice: Quale consiglio daresti a chi vuole imparare?\n\nG — Indico che cosa ho osservato, quali possibilità abbiamo valutato e perché ne abbiamo scelta una. Se un dettaglio resta incerto, lo scrivo. Il destinatario non deve fidarsi soltanto di una formula difficile da capire. Intervistatrice: E quando il tempo disponibile è poco?\n\nH — Intervistatrice: Come spieghi una scelta a chi ti ha affidato un oggetto? Restauratrice: Preparo una relazione con fotografie e descrizioni, quando le immagini sono autorizzate."
- }
+  "title": "L’Opificio delle pietre dure (nach Wikipedia, bearbeitet)",
+  "text": "A — Una seconda istituzione ha un’origine più recente: nel 1932 Ugo Procacci fondò a Firenze il primo laboratorio di restauro moderno d’Italia. Lì le indagini scientifiche, a cominciare dalla radiografia, precedevano ogni restauro.\n\nB — Il suo nome però è molto antico. Risale al 1588, quando il granduca Ferdinando I de’ Medici fondò una manifattura di opere in pietre dure.\n\nC — Infine, nel 1975, i laboratori fiorentini furono riuniti in un solo istituto, con il nome più antico: Opificio delle pietre dure.\n\nD — Questi artigiani lavoravano con la tecnica del «commesso fiorentino». A differenza del mosaico, che usa piccole tessere geometriche, il commesso taglia pezzi più grandi di pietra, scelti per il colore e le venature, e li unisce in un disegno.\n\nE — L’Opificio delle pietre dure di Firenze è oggi uno degli istituti più importanti nel campo del restauro, non solo in Italia ma anche a livello internazionale. Restaura e cura opere d’arte e insegna il restauro: il suo diploma vale come una laurea magistrale.\n\nF — Dopo l’alluvione del 1966 questo laboratorio dovette restaurare un numero immenso di opere, tra cui la grande Croce dipinta di Cimabue. Per questo fu trasferito nella Fortezza da Basso e, anche grazie a restauratori arrivati da tutto il mondo, diventò un centro all’avanguardia.\n\nG — Il granduca aveva infatti bisogno di artigiani esperti per realizzare la grande cappella dei Principi in San Lorenzo, coperta di marmi intarsiati.\n\nH — Alla fine del XIX secolo, però, nessuno chiedeva più mobili e oggetti in pietre dure. L’Opificio passò allora dalla produzione al restauro delle opere realizzate in passato."
+ },
+ "reviewStatus": "unchecked"
 }

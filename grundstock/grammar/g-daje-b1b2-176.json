@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-176",
- "title": "Due opinioni sul giornale di classe (2)",
+ "title": "I compiti a casa: due posizioni (2)",
  "language": "it",
  "level": "B2",
- "description": "Confrontare posizioni e argomentare · Due opinioni sul giornale di classe (2) · livello difficile.",
+ "description": "Confrontare posizioni e argomentare · I compiti a casa: due posizioni (2) · livello difficile.",
  "topics": [
   "Confrontare posizioni e argomentare",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Compiti a casa“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 1. September 2026, Version 152287971: https://it.wikipedia.org/w/index.php?title=Compiti_a_casa&oldid=152287971, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Compiti_a_casa&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Effetti“, „Abitudine allo studio“, „Altre competenze“, „Effetti sulla salute“ und „Conflitti familiari“, gekürzt, nach Pro und Contra in zwei Abschnitte geordnet, Konditionalformen für die Übung eingebaut. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Compiti_a_casa&oldid=152287971",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Compiti_a_casa&oldid=152287971",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Compiti a casa",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-09-01"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,14 +59,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Analizza il condizionale e distingui desiderio, proposta, possibilità e futuro nel passato.\n1. «Vorrei» — indica modo e valore nel contesto.\n2. «potrebbe arrivare» — indica modo e valore nel contesto.\n3. «rischieremmo» — indica modo e valore nel contesto.\n4. «sarebbe» — indica modo e valore nel contesto.\n5. «avrebbe» — indica modo e valore nel contesto.\n6. «conserverebbe» — indica modo e valore nel contesto.\n7. «vorrei» — indica modo e valore nel contesto.\n8. «potremmo» — indica modo e valore nel contesto.\n9. «Creerei» — indica modo e valore nel contesto.\n10. «conserverei» — indica modo e valore nel contesto.",
-   "modelAnswer": "1. volere, condizionale presente: desiderio (Vorrei che ciascuno potesse…).\n2. potere, condizionale presente: possibilità.\n3. rischiare, condizionale presente: conseguenza ipotetica (Se ogni giorno dovessimo pubblicare qualcosa…).\n4. essere, condizionale presente: conseguenza ipotetica della proposta (sarebbe dedicato).\n5. avere, condizionale presente: valutazione ipotetica della proposta (avrebbe un limite).\n6. conservare, condizionale presente: conseguenza ipotetica della proposta.\n7. volere, condizionale presente: desiderio (vorrei che il giornale potesse…).\n8. potere, condizionale presente: possibilità, proposta attenuata.\n9. creare, condizionale presente: proposta (ciò che farebbe chi parla).\n10. conservare, condizionale presente: proposta (ciò che farebbe chi parla).\nNota: in questi due interventi non compare il futuro nel passato, che richiederebbe il condizionale passato.",
-   "lines": 11,
-   "promptHelp": "Bestimme den condizionale und unterscheide Wunsch, Vorschlag, Möglichkeit und Zukunft aus Sicht der Vergangenheit."
+   "prompt": "Analizza il condizionale e indica il suo valore nel contesto: opinione riportata (non verificata), possibilità o proposta/consiglio.\n1. «renderebbero» (A)\n2. «potrebbero essere utili» (A)\n3. «insegnerebbero» (B)\n4. «sarebbero necessari» (B)",
+   "promptHelp": "Bestimme den condizionale und seine Funktion im Zusammenhang: wiedergegebene (nicht geprüfte) Meinung, Möglichkeit oder Vorschlag/Rat.",
+   "modelAnswer": "1. rendere, condizionale presente: opinione riportata – è ciò che dicono gli educatori («Secondo loro»), il testo non lo garantisce.\n2. potere, condizionale presente: possibilità – una conclusione prudente tratta dai dati.\n3. insegnare, condizionale presente: opinione riportata dei sostenitori, che il testo subito dopo mette in dubbio («nessuna ricerca ha mai verificato»).\n4. essere, condizionale presente: proposta/consiglio dei ricercatori (servono altri studi).",
+   "lines": 8,
+   "explanation": "Nei testi informativi il condizionale segnala spesso un’informazione riportata, di cui chi scrive non si fa garante (condizionale di dissociazione).",
+   "explanationHelp": "In Sachtexten zeigt der condizionale oft eine wiedergegebene Information an, für die die schreibende Person nicht bürgt (wie der deutsche Konjunktiv der indirekten Rede: „sollen“)."
   }
  ],
  "reading": {
-  "text": "A — Una pubblicazione lenta, di Irene. Preferirei un giornale che esce poche volte all’anno, ma che abbia il tempo di scegliere e verificare i contenuti. Se ogni giorno dovessimo pubblicare qualcosa, rischieremmo di scambiare la quantità per partecipazione. Vorrei che ciascuno potesse lavorare su una domanda vera, anche quando la risposta richiede più di una settimana. Un’intervista preparata con cura mi interesserebbe più di dieci messaggi che ripetono un annuncio.\nNon sono contraria agli strumenti digitali. Li userei per raccogliere proposte e correggere bozze, purché fosse chiaro quale versione stiamo leggendo. Mi preoccupa invece l’idea che tutto debba essere visibile immediatamente. Un testo non ancora controllato può contenere un nome sbagliato o una frase attribuita alla persona sbagliata. Se lo condividessimo troppo presto, la correzione potrebbe arrivare soltanto a una parte dei lettori.\nIo terrei un archivio delle versioni pubblicate e spiegherei gli eventuali cambiamenti. Non cancellerei un errore fingendo che non sia mai esistito. Inoltre sceglierei un formato stampabile: alcune persone leggono meglio su carta, altre preferiscono uno schermo. Un numero breve potrebbe circolare in entrambi i modi. Il tempo risparmiato evitando aggiornamenti continui sarebbe dedicato all’ascolto e alla revisione.\nLa mia proposta avrebbe un limite: certe notizie arriverebbero tardi. Per gli avvisi urgenti userei quindi un canale separato, con poche informazioni essenziali. Il giornale conserverebbe un altro scopo: raccontare, discutere e lasciare una traccia leggibile anche dopo qualche mese. Se tutto fosse costruito intorno all’urgenza, perderemmo questa possibilità.\n\nB — Un dialogo che continua, di Samuele. Capisco la proposta di Irene, ma vorrei che il giornale potesse ricevere risposte durante il lavoro. Un numero pubblicato soltanto alla fine rischia di sembrare concluso, mentre alcune domande cambiano grazie ai lettori. Creerei una sezione di progetti in corso, chiaramente distinta dagli articoli verificati. Non vi inserirei informazioni personali né citazioni non autorizzate: presenterei il tema e chiederei suggerimenti.\nPer esempio, se stessimo studiando l’uso del cortile, potremmo pubblicare le domande prima delle conclusioni. Un compagno che non partecipa alla redazione potrebbe indicarci un problema trascurato. Questo non significherebbe trattare ogni commento come un dato affidabile. La redazione dovrebbe controllare, confrontare e spiegare le proprie scelte. Nessuno strumento elimina quella responsabilità.\nAnch’io conserverei le versioni e segnalerei le correzioni. Aggiungerei però una data di aggiornamento e un modo semplice per contattarci. Mi piacerebbe che chi trova un errore sapesse a chi scrivere, senza doverlo trasformare in una discussione pubblica. Non chiederei ai redattori di rispondere a qualsiasi ora: definirei turni e tempi ragionevoli.\nIl mio progetto richiederebbe più organizzazione e potrebbe diventare dispersivo. Per questo lo proverei con un solo argomento. Se i commenti non aiutassero il lavoro, cambierei il sistema. Concordo con Irene sul punto principale: pubblicare non significa soltanto premere un pulsante. Divergiamo sul momento in cui coinvolgere i lettori. Forse potremmo combinare un’edizione stabile con uno spazio limitato di confronto.",
-  "title": "Due opinioni sul giornale di classe"
- }
+  "title": "I compiti a casa: due posizioni (nach Wikipedia, bearbeitet)",
+  "text": "A — Le ragioni dei sostenitori. Alcuni educatori affermano che i compiti a casa migliorano l’apprendimento, sviluppano le abilità apprese in classe e permettono agli insegnanti di verificare se gli studenti hanno capito le lezioni. Secondo loro, i compiti renderebbero anche più probabile che gli studenti sviluppino buone abitudini di studio, utili per tutta la carriera scolastica. Secondo Bempechat (2004), i compiti sviluppano la motivazione. Inoltre i compiti offrono ai genitori l’occasione di partecipare all’istruzione dei figli.\nPer gli adolescenti i dati danno ai sostenitori almeno in parte ragione: chi dedica più tempo ai compiti ha in genere voti un po’ più alti. Per questo i compiti potrebbero essere utili soprattutto agli studenti con risultati scarsi, che ne traggono i maggiori vantaggi. Proprio a loro, però, gli insegnanti assegnano spesso meno compiti.\n\nB — Le ragioni dei critici. I critici ricordano che i compiti creano stress agli studenti e ai loro genitori e riducono il tempo per stare all’aperto, giocare, fare sport, lavorare e dormire. In uno studio del 2007 sugli studenti americani, l’89% si sentiva stressato dai compiti. Troppi compiti, inoltre, peggiorano i risultati: alle superiori chi ne svolge più di due ore al giorno ottiene risultati peggiori. Alle elementari i compiti non sembrano migliorare il rendimento.\nI sostenitori dicono che per i bambini piccoli i compiti insegnerebbero buone abitudini di studio, ma nessuna ricerca ha mai verificato questa affermazione. Secondo Kohn (2006), i compiti possono creare conflitti in famiglia e ridurre la qualità della vita degli studenti. Poiché studenti e genitori giudicano questo aspetto in modo diverso, secondo alcuni ricercatori sarebbero necessari altri studi."
+ },
+ "reviewStatus": "unchecked"
 }

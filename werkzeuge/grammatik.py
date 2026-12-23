@@ -323,7 +323,9 @@ def packages(book, topics):
             if e.get('reading'):
                 text = re.sub(r'\n{3,}', '\n\n', '\n'.join(e['reading']['lines']).strip())
                 p['reading'] = {**({'title': e['reading']['title']} if e['reading']['title'] else {}), 'text': text,
-                                **({'language': e['reading']['language']} if e['reading'].get('language') else {})}
+                                **({'language': e['reading']['language']} if e['reading'].get('language') else {}),
+                                # Build 13: Lesetext ohne #quelle = selbst geschrieben → sichtbar „Übungstext (eigener Text)“
+                                **({} if e['sources'] else {'origin': 'own'})}
                 # Belegstellen (>>) müssen wörtlich im Lesetext stehen
                 flat = ' '.join(text.split())
                 for q in p['questions']:

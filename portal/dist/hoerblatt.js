@@ -19,7 +19,7 @@ const hbLetters = 'ABCDEFGHIJKLMNOP';
 // Zielsprache: keine deutsche Klammer. Deutsch: die deutsche Fassung ersetzt die zielsprachige.
 // Lesetext auf dem Blatt: vor den Aufgaben, als eigener Kasten (wird beim Seitenumbruch nicht geteilt, wenn möglich)
 const hbReading = x =>
-  x.reading ? `<li class="hb-reading"${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</li>` : '';
+  x.reading ? `<li class="hb-reading"${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${x.reading.origin === 'own' ? '<p class="text-herkunft">Übungstext (eigener Text)</p>' : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</li>` : '';
 const HB_PAPER_HINT = new Set(['matching', 'ordering', 'categorize', 'error_correction', 'speaker_match']);
 /* Build 10 (L8): Offene Aufgabe mit nummerierter Liste im Auftrag („1. prendili … 10. scegli“): Auf Papier steht hinter
    jedem Eintrag die eigene Schreiblinie (wie bei Satzergänzungen), statt Einträge oben und lose Linien darunter. */
