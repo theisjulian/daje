@@ -831,7 +831,7 @@ function finish() {
   } else {
     // „Bleib dran!“ ersetzt durch eine Zeile, die etwas sagt (EMPIRIE, Empfehlung 10)
     const lob = ergebnisLob(s.good, n);
-    head = `${ergebnisMedaille(s.good, n)}<h1>${lob === 'Bleib dran!' && needN ? (needN === 1 ? '1 Wort braucht noch Übung.' : needN + ' Wörter brauchen noch Übung.') : lob}</h1><p class="muted">${lead}</p>`;
+    head = `${ergebnisMedaille(s.good, n)}<h1>${lob === 'Das braucht noch Übung.' && needN ? (needN === 1 ? '1 Wort braucht noch Übung.' : needN + ' Wörter brauchen noch Übung.') : lob}</h1><p class="muted">${lead}</p>`;
   }
   // Ein klarer nächster Schritt: Fehler wiederholen, sonst noch eine Runde (Zuordnen: dieselben Wörter schreiben); „Fertig“ führt zurück.
   const acts = [];
@@ -839,7 +839,7 @@ function finish() {
   if (s.mode === 'match') acts.push(['data-extra="match-write"', 'Diese Wörter schreiben']);
   else if (s.pool?.length) acts.push(['data-action="again"', 'Noch eine Runde']);
   acts.push(['data-action="leave"', 'Fertig']);
-  const headNeed = newN ? (knownWords.length ? need : needNew) : ergebnisLob(s.good, n) === 'Bleib dran!' ? '' : need;
+  const headNeed = newN ? (knownWords.length ? need : needNew) : ergebnisLob(s.good, n) === 'Das braucht noch Übung.' ? '' : need;
   $('main').innerHTML =
     `<section class="round-result erg glass" style="border-radius:26px" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${head}${s.mode === 'mix' ? mixSummaryHTML(s) : ''}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Hilfe: Es kommt bald wieder.' : s.assisted + ' Wörter mit Hilfe: Sie kommen bald wieder.'}</p>` : ''}${headNeed}${roundReviewHTML(s)}<div class="session-actions">${acts.map(([a, t], i) => `<button class="button ${i ? 'secondary' : 'primary'}" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
 }

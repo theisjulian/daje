@@ -38,7 +38,9 @@ const accName = () => ACC.user?.user_metadata?.first_name || (ACC.user?.email ||
 
 /* ---------- Lernstand abgleichen ---------- */
 // Diese Einträge im Browser bilden den Lernstand (Profile, Karteikarten, eigene Übungen, Mappe, Trainer).
-const SYNC_KEYS = ['sprachtrainer-profiles-v2', 'ecco-progress-v1', 'ripassa-editor-v1', 'daje-arbeitsblatt-v1', 'daje-geteilt-v1', 'daje-verben-fehler-v1', 'daje-zahlen-v1', 'daje-wuerfel-v1', 'daje-klasse-v1', 'daje-cils-v1', 'daje-pruefung-v1', 'daje-esami-v1'];
+const SYNC_KEYS = ['sprachtrainer-profiles-v2', 'ecco-progress-v1', 'ripassa-editor-v1', 'daje-arbeitsblatt-v1', 'daje-geteilt-v1', 'daje-verben-fehler-v1', 'daje-zahlen-v1', 'daje-wuerfel-v1', 'daje-klasse-v1', 'daje-cils-v1', 'daje-pruefung-v1', 'daje-esami-v1', 'daje-uebtage-v1'];
+/* Später hinzugekommene Schlüssel: fehlen sie in einem älteren Kontostand, bleibt der Gerätestand erhalten (Build 8). */
+const SYNC_KEYS_NEU = ['daje-uebtage-v1'];
 const SYNC_META = 'daje-sync-v1';
 const syncMeta = () => {
   try {
@@ -97,7 +99,7 @@ function syncApply(data) {
   const set = Storage.prototype.setItem;
   SYNC_KEYS.forEach(k => {
     if (typeof data[k] === 'string') set.call(localStorage, k, data[k]);
-    else localStorage.removeItem(k);
+    else if (!SYNC_KEYS_NEU.includes(k)) localStorage.removeItem(k);
   });
 }
 /* Nach dem Anmelden: Konto und Gerät zusammenführen, ohne etwas ungefragt zu überschreiben. */
