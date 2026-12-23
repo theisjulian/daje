@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Ricostruisci l’ordine dei blocchi. Fai attenzione agli indicatori temporali (prima, poi, quando …). Scrivi la lettera di ogni blocco nella posizione giusta.",
+   "prompt": "Ricostruisci il testo: metti ogni blocco (A–L) al suo posto. Pronomi, connettivi e tempi verbali ti aiutano. I blocchi A e C possono scambiarsi di posto.",
    "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]] · 11. [[g11]] · 12. [[g12]]",
    "gaps": [
     {
@@ -124,7 +124,10 @@
      ]
     }
    ],
-   "promptHelp": "Stelle die Reihenfolge der Blöcke her. Achte auf Zeitangaben und Verbindungswörter (prima, poi, quando …). Schreibe den Buchstaben jedes Blocks an die richtige Stelle."
+   "promptHelp": "Bringe den Text in die richtige Reihenfolge: Setze jeden Abschnitt (A–L) an seinen Platz. Pronomen, Verbindungswörter und Zeitformen helfen dir. Die Abschnitte A und C dürfen die Plätze tauschen.",
+   "wordBank": true,
+   "explanation": "Ordine: J – B – G – K – F – A – C – L – I – E – H – D. Controlla i collegamenti tra la fine di un blocco e l’inizio del successivo.",
+   "explanationHelp": "Reihenfolge: J – B – G – K – F – A – C – L – I – E – H – D. Prüfe die Übergänge zwischen dem Ende eines Abschnitts und dem Anfang des nächsten."
   }
  ],
  "reading": {

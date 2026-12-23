@@ -1,0 +1,75 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-sprachmittlung-m1",
+ "title": "Le Grotte di Catullo",
+ "language": "it",
+ "level": "B1",
+ "description": "Sprachmittlung · Le Grotte di Catullo · livello medio.",
+ "topics": [
+  "Sprachmittlung",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Ministero della Cultura, „Grotte di Catullo e Museo archeologico di Sirmione“, cultura.gov.it (zuletzt aktualisiert 04.11.2026), abgerufen am 23.12.2026. Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht. Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/deed.it), laut Note legali von cultura.gov.it.",
+   "url": "https://cultura.gov.it/luogo/grotte-di-catullo-e-museo-archeologico-di-sirmione",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://cultura.gov.it/luogo/grotte-di-catullo-e-museo-archeologico-di-sirmione",
+    "author": "Ministero della Cultura",
+    "title": "Grotte di Catullo e Museo archeologico di Sirmione",
+    "site": "cultura.gov.it",
+    "date": "2026-11-04"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Sprachmittlung"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "sprachmittlung"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Sprachmittlung: Inhalte eines italienischen Sachtextes situations- und adressatengerecht sinngemäß auf Deutsch wiedergeben"
+ },
+ "grammar": {
+  "topic": "ecco3-sprachmittlung",
+  "topicTitle": "Sprachmittlung",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 61,
+  "rule": "**Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.\n- Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?\n- Nel testo cerca solo le informazioni utili per il destinatario. Il resto lo lasci fuori.\n- Spiega le parole difficili, i nomi e le date che il destinatario non conosce.\n- Scrivi in breve: di solito il tuo testo è molto più corto dell’originale (circa un terzo).",
+  "ruleHelp": "**Sprachmittlung:** Gib die Inhalte **sinngemäß in eigenen Worten** weiter, nicht Wort für Wort übersetzen.\n- Lies zuerst die Aufgabe: Wer liest deinen Text? Was will die Person wissen? Welche Textsorte schreibst du (Nachricht, E-Mail, Blogbeitrag, Infotext)?\n- Such im Text nur, was für diese Person wichtig ist. Alles andere lässt du weg.\n- Erkläre Begriffe, Namen und Zeitangaben, die die Person nicht kennt, statt sie nur zu übersetzen.\n- Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Du machst mit deiner Familie Urlaub am Gardasee. Deine Oma kann kein Italienisch. Sie hat das Schild „Grotte di Catullo“ gesehen und fragt dich: „Sind das echte Höhlen? Und was hat dieser Catull damit zu tun?“ Schreib ihr eine kurze Nachricht auf Deutsch (etwa 70–100 Wörter). Gib nur weiter, was sie wissen will: was die „Grotten“ wirklich sind, wie alt sie sind und woher der Name kommt. **Sprachmittlung:** Gib die Inhalte sinngemäß in eigenen Worten weiter, nicht Wort für Wort übersetzen.",
+   "explanation": "Prüfe selbst: (1) **Inhalt:** Hast du alle drei Fragen beantwortet: Was sind die „Grotten“ wirklich, wie alt sind sie, woher kommt der Name? Maße, Stockwerke und das spätere Gräberfeld braucht deine Oma nicht. (2) **Adressatin und Zweck:** eine persönliche Nachricht mit Anrede und Gruß, kurze und einfache Sätze. (3) **Eigene Worte:** „età augustea“ erklärt statt übersetzt (z. B. „zur Zeit von Kaiser Augustus“), keine Satz-für-Satz-Übersetzung. (4) **Sprache:** verständliches, korrektes Deutsch.",
+   "type": "open_answer",
+   "modelAnswer": "Liebe Oma, nein, echte Höhlen sind das nicht! Es sind die Ruinen einer riesigen römischen Villa, der größten und prächtigsten Privatvilla in ganz Norditalien.\nGebaut wurde sie um die Zeitenwende, zur Zeit von Kaiser Augustus. Im 3. Jahrhundert nach Christus wurde sie verlassen.\n„Grotten“ heißen die Ruinen seit der Renaissance, weil man in die eingestürzten, zugewachsenen Räume wie in Höhlen hineingehen konnte.\nUnd Catull? Das war ein römischer Dichter, der in seinen Gedichten Sirmione als Juwel unter allen Halbinseln besungen hat. Er starb 54 vor Christus, also bevor die Villa gebaut wurde. Liebe Grüße!",
+   "lines": 10
+  }
+ ],
+ "reading": {
+  "title": "Grotte di Catullo e Museo archeologico di Sirmione (gekürzt)",
+  "text": "All’estremità della penisola di Sirmione, in un’eccezionale posizione panoramica, si conservano i resti della più grande e lussuosa residenza privata dell’Italia settentrionale.\n\nDal Rinascimento le strutture sono state chiamate \"Grotte di Catullo\" ad indicare i vani crollati, coperti dalla vegetazione, entro i quali si poteva entrare come in cavità naturali. Il riferimento a Catullo deriva dai versi del poeta latino, morto nel 54 a.C., che canta Sirmione, gioiello tra tutte le isole e penisole dei mari e dei laghi. […]\n\nLe indagini più recenti hanno permesso di precisare la cronologia della villa, costruita in età augustea (ultimi decenni del I secolo a.C.- inizio I secolo d.C) ed abbandonata nel corso del III secolo d. C. […]\n\nLa villa che possiamo oggi visitare copre un’area complessiva di oltre due ettari; ha pianta di forma rettangolare (m 167 x 105) con due avancorpi sui lati brevi e si sviluppa su tre piani […]. Il settore centrale della residenza era invece occupato da un grande spazio aperto rettangolare di ca. 4000 mq che si ritiene essere stato il vero e proprio giardino […].\n\nDopo l’ abbandono dell’edificio nel III secolo d. C., nella seconda metà del IV-inizi del V il sito ormai in rovina accolse una necropoli; più tardi fu inserito nella cinta fortificata diventando parte della struttura difensiva che circondò la penisola."
+ },
+ "reviewStatus": "unchecked"
+}

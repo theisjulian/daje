@@ -1,0 +1,38 @@
+#!buch series=Corso_daje volume=4 grade=11 cefr=B1 prefix=it11
+## Build 12 · Sprachmittlung mit echten Texten (cultura.gov.it, CC BY 3.0). Nur wörtliche Auszüge, Kürzungen mit […] markiert.
+@thema sprachmittlung | Lehrplan · Sprachmittlung |  | Sprachmittlung | 6
+#lehrplan Jgst. 11 · Sprachmittlung: Informationen aus einem italienischen Sachtext gezielt auswählen und adressatengerecht auf Deutsch weitergeben
+#regel
+**Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.
+- Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?
+- Nel testo cerca solo le informazioni utili per il destinatario. Il resto lo lasci fuori.
+- Spiega le parole difficili, i nomi e le date che il destinatario non conosce.
+- Scrivi in breve: di solito il tuo testo è molto più corto dell’originale (circa un terzo).
+#regel-de
+**Sprachmittlung:** Gib die Inhalte **sinngemäß in eigenen Worten** weiter, nicht Wort für Wort übersetzen.
+- Lies zuerst die Aufgabe: Wer liest deinen Text? Was will die Person wissen? Welche Textsorte schreibst du (Nachricht, E-Mail, Blogbeitrag, Infotext)?
+- Such im Text nur, was für diese Person wichtig ist. Alles andere lässt du weg.
+- Erkläre Begriffe, Namen und Zeitangaben, die die Person nicht kennt, statt sie nur zu übersetzen.
+- Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel).
+
+%übung mittel | Castel del Monte
+#text Castel del Monte (gekürzt)
+Posto a 18 km dalla città di Andria, nel cuore della Murgia, Castel del Monte, universalmente noto per la sua peculiare forma ottagonale, costituisce un capolavoro unico dell’architettura medievale e dal 1996 è nella Lista del Patrimonio Mondiale UNESCO. L’edificio, risalente al XIII secolo (il primo documento utile alla datazione data al 1240), è indissolubilmente legato al nome di Federico II di Svevia, sovrano del Sacro Romano Impero e committente dell’opera.
+
+Sugli spigoli del nucleo principale di forma ottagonale, impostato direttamente su un banco roccioso affiorante, si innestano otto torri in pietra calcarea locale. Il cortile, anch’esso di forma ottagonale, è caratterizzato, come tutto l’edificio, dal contrasto cromatico ottenuto grazie all’uso di breccia corallina, pietra calcarea e marmi. […] Nelle sedici sale di forma trapezoidale, otto per ciascun piano, sono caratteristiche le chiavi di volta delle crociere, ognuna decorata da elementi antropomorfi, zoomorfi e fitomorfi. Alcune torri accolgono cisterne per la raccolta delle acque piovane, in parte convogliate anche verso la cisterna al di sotto del cortile centrale. In altre, invece, sono ubicati i bagni, dotati di latrina e lavabo. […]
+
+A lungo si è discusso sulla sua destinazione d’uso dell’edificio: il termine castrum, infatti, rimanda direttamente a una funzione difensiva, ma la presenza di alcune strutture “accessorie” e la ricercatezza del repertorio scultoreo hanno fatto ipotizzare anche una realtà residenziale e di rappresentanza.
+
+Se oggi la struttura appare periferica, all’epoca della sua costruzione sorgeva poco lontano dall’asse che collegava i due importanti insediamenti di Andria e del Garagnone, presso Gravina. Proprio la sua posizione ha reso il castello un elemento essenziale nel sistema di comunicazione all’interno della rete voluta da Federico II.
+#quelle https://cultura.gov.it/luogo/castel-del-monte | Ministero della Cultura | Castel del Monte | cultura.gov.it | 2026-06-24 | Text: Ministero della Cultura, „Castel del Monte“, cultura.gov.it (zuletzt aktualisiert 24.06.2026), abgerufen am 23.12.2026. Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht. Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/deed.it), laut Note legali von cultura.gov.it.
+#pruefstand unchecked
+?frei | Dein Freund Jonas hält in Geschichte ein Referat über Kaiser Friedrich II. Er kann kein Italienisch und schreibt dir: „Kannst du mir aus der italienischen Seite das Wichtigste zu Castel del Monte rausschreiben? Ich brauche: Wo liegt die Burg? Was ist an der Bauweise besonders? Und wozu war sie eigentlich da?“ Schreib Jonas eine E-Mail auf Deutsch (etwa 100–150 Wörter). **Sprachmittlung:** Gib die Inhalte sinngemäß in eigenen Worten weiter, nicht Wort für Wort übersetzen.
+Hallo Jonas,
+hier das Wichtigste zu Castel del Monte:
+Lage: Die Burg steht in Apulien, etwa 18 km von der Stadt Andria entfernt, auf der Hochebene der Murgia. Heute wirkt sie abgelegen. Damals lag sie aber nahe an einer wichtigen Verbindung zwischen Andria und Garagnone (bei Gravina) und war ein Knotenpunkt in Friedrichs Netz von Burgen und Verbindungen.
+Bauweise: Gebaut wurde sie im 13. Jahrhundert (erstes Dokument von 1240) im Auftrag von Friedrich II. Alles ist achteckig: der Grundriss, der Innenhof und auch die acht Türme an den Ecken. Auf zwei Stockwerken liegen 16 Säle. In manchen Türmen gab es Zisternen für Regenwasser, in anderen Toiletten mit Waschbecken.
+Zweck: Das ist bis heute umstritten. „Castrum“ spricht für eine Verteidigungsburg, die aufwendige Ausstattung eher für einen Wohnsitz und einen Ort zum Repräsentieren.
+Seit 1996 gehört die Burg zum UNESCO-Welterbe.
+Viel Erfolg beim Referat!
+Zeilen: 12
+! Prüfe selbst: (1) **Inhalt:** alle drei Fragen beantwortet (Lage, Besonderheit der Bauweise, umstrittener Zweck), dazu Friedrich II. als Bauherr. Farben der Steine, Schlusssteine oder Skulpturenreste braucht Jonas nicht. (2) **Adressat und Zweck:** E-Mail an einen Freund, nach seinen Fragen gegliedert, damit er sie fürs Referat nutzen kann. (3) **Eigene Worte:** Fachwörter erklärt statt übernommen (z. B. „castrum“ = befestigte Burg, „cisterna“ = Zisterne für Regenwasser), „XIII secolo“ als „13. Jahrhundert“. (4) **Sprache:** verständliches, korrektes Deutsch.

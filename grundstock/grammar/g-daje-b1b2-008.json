@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
    "text": "La nostra officina scolastica occupa un locale [[g1]] vicino alla palestra. All’inizio volevamo costruire soltanto oggetti piccoli, facili da trasportare. Poi una vicina ci ha chiesto una mensola per i suoi libri e il progetto è cambiato.\nSul banco ci sono pezzi di legno, fogli di cartone e vecchie scatole di metallo. Per le decorazioni usiamo ritagli di stoffa; evitiamo invece il vetro, perché non abbiamo strumenti adatti per lavorarlo. Ogni materiale richiede una scelta [[g2]].\nLuca procede lentamente, ma le sue misure sono [[g3]]. Sara disegna rapidamente e propone soluzioni [[g4]]. Nessuno lavora completamente da solo: prima di tagliare, controlliamo il disegno insieme. Un bordo irregolare può essere corretto; una mensola [[g5]] non deve essere consegnata.\nI primi risultati erano modesti, però la vicina li ha osservati [[g6]]. Ci ha spiegato che preferiva una superficie naturale, senza colori [[g7]]. Abbiamo modificato il progetto e conservato gli avanzi in contenitori separati. Il lavoro più [[g8]] non è stato usare gli attrezzi, ma ascoltare una richiesta senza pensare di averla già capita. La prossima volta inviteremo il destinatario prima di cominciare, non soltanto quando l’oggetto sarà pronto.",
    "gaps": [
     {
@@ -99,7 +99,11 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal."
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "extraWords": [
+    "originalmente",
+    "stabile"
+   ]
   },
   {
    "id": "q2",

@@ -15,6 +15,12 @@ Format (eine Datei je Unità, mehrere Themen):
   … Zeilen je Typ …
   ! Erklärung in der Zielsprache || dieselbe Erklärung auf Deutsch (erscheint nach der Korrektur)
 
+Nur innerhalb einer %übung (Build 12, Sprachmittlung / Leseverstehen mit echtem Text):
+  #text <Titel>     danach der Lesetext (Absätze durch Leerzeilen) bis zur nächsten ?-, #- oder %-Zeile → reading
+  #quelle <URL> | <Urheber> | <Titel> | <Website> | <Datum> | <Zitierzeile mit Lizenz und „gekürzt“>
+                    → sources[] kind „external“, rights „cleared“ (nur für eindeutig offene Lizenzen verwenden!)
+  #pruefstand unchecked   → reviewStatus „unchecked“ (Lernende sehen den Hinweis „noch nicht geprüft“)
+
 Typen:
   auswahl    Satz mit {richtig*|falsch|falsch}; mehrere Lücken je Zeile möglich             → gap_choice
   luecke     Satz mit [Lösung/Variante]; „+ wort, wort“ = Zusatzwörter im Wortkasten       → gap_fill
@@ -218,9 +224,28 @@ def parse(path):
         if line.startswith('#einstieg'):
             mode = 'warm'
             continue
+        if ex is not None and mode in ('ex', 'text') and line.startswith('#text'):
+            ex['reading'] = {'title': line[5:].strip(), 'lines': []}
+            mode = 'text'
+            continue
+        if ex is not None and mode in ('ex', 'text') and line.startswith('#quelle'):
+            url, autor, titel, site, datum, zitat = [x.strip() for x in line[7:].split('|')]
+            if not url.startswith('https://'):
+                raise ValueError(f'{path.name}: #quelle braucht eine https-URL')
+            ex['sources'].append({'kind': 'external', 'citation': zitat, 'url': url, 'rights': 'cleared',
+                                  'meta': {'url': url, 'author': autor, 'title': titel, 'site': site, 'date': datum}})
+            mode = 'ex'
+            continue
+        if ex is not None and mode in ('ex', 'text') and line.startswith('#pruefstand'):
+            ex['review'] = line[11:].strip()
+            mode = 'ex'
+            continue
+        if mode == 'text' and not line.startswith(('?', '%', '@')):
+            ex['reading']['lines'].append(line)
+            continue
         if line.startswith('%übung'):
             lvl, title = [x.strip() for x in line[6:].split('|', 1)]
-            ex = {'level': lvl, 'title': title, 'q': []}
+            ex = {'level': lvl, 'title': title, 'q': [], 'sources': []}
             cur['ex'].append(ex)
             mode, q = 'ex', None
             continue
@@ -229,6 +254,7 @@ def parse(path):
             parts = head.split()
             q = Q(parts[0], parts[1:], prompt.strip())
             ex['q'].append(q)
+            mode = 'ex'
             continue
         if mode == 'rule':
             cur['rule'].append(line)
@@ -272,6 +298,15 @@ def packages(book, topics):
                 'grammar': {'topic': f"{book['prefix']}-{t['id']}", 'topicTitle': t['title'], 'difficulty': e['level'], 'origin': 'own', 'order': t['order'] * 10 + n, **({'rule': rule} if rule else {}), **({'ruleHelp': rule_de} if rule_de else {})},
                 'questions': qs,
             }
+            if e['sources']:
+                # Echter Fremdtext: Aufgabe/Musterlösung sind eigene, der Text stammt aus der genannten Quelle.
+                p['sources'] = [{'kind': 'own', 'citation': f"Aufgabe, Situation und Musterlösung: eigene (daje), {ANNO[vol]}. Text: siehe nächste Quelle.", 'rights': 'own'}] + e['sources']
+                p['catalog']['tags'] = ['grammatik', slug(t['id'])]
+            if e.get('reading'):
+                text = re.sub(r'\n{3,}', '\n\n', '\n'.join(e['reading']['lines']).strip())
+                p['reading'] = {**({'title': e['reading']['title']} if e['reading']['title'] else {}), 'text': text}
+            if e.get('review'):
+                p['reviewStatus'] = e['review']
             if t['warmup']:
                 p['teacherNotes'] = {'warmup': t['warmup']}
             yield pid, p

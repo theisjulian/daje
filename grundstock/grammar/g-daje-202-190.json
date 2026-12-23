@@ -46,8 +46,8 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta.",
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
    "text": "Siamo [[g1]] di studenti e vorremmo migliorare il cortile della scuola. Non chiediamo [[g2]]: ci basta un luogo dove incontrarci, leggere e parlare senza disturbare chi studia. Adesso ci sono soltanto [[g3]] e [[g4]] restano in piedi. [[g5]] hanno proposto nuovi tavoli; altri preferiscono [[g6]]. Noi vogliamo ascoltare [[g7]] prima di scegliere.\nLa rappresentante ci ha chiesto di preparare una proposta concreta. Le abbiamo mostrato una mappa e lei ci ha suggerito di indicare i passaggi che devono rimanere liberi. Un insegnante si è offerto di aiutarci a raccogliere le idee. Gli abbiamo spiegato che non vogliamo organizzare [[g8]] da soli: desideriamo coinvolgere anche le altre classi. Per questo vi invitiamo a lasciare un commento nella scatola vicino alla biblioteca. Scriveteci che cosa usate già, che cosa manca e quale piccolo cambiamento considerate più utile.\n[[g9]] saranno lette. Non possiamo promettere che tutto verrà realizzato, perché servono tempo, spazio e risorse. Possiamo però discutere in modo chiaro e rispettoso. Se una proposta non è possibile, cercheremo un’alternativa. Il nostro obiettivo è un cortile [[g10]] per tutti, non un luogo riservato a [[g11]]. Ci incontriamo venerdì dopo le lezioni: portate [[g12]] e ascoltate quelle degli altri.",
    "gaps": [
     {
@@ -123,7 +123,11 @@
      ]
     }
    ],
-   "wordBank": true
+   "wordBank": true,
+   "extraWords": [
+    "molti persone",
+    "tutti le proposte"
+   ]
   }
  ]
 }

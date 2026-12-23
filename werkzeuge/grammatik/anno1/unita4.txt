@@ -590,34 +590,42 @@ Im passato prossimo stehen **già** (schon) und **ancora** (noch) **zwischen Hil
 * Ho già visto il film.
 - Già ho visto il film.
 - Ho visto il già film.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Non ho ancora finito.
 - Non ancora ho finito.
 - Ho non ancora finito.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Marco è già partito.
 - Marco già è partito.
 - Marco già partito è.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Non abbiamo ancora mangiato.
 - Abbiamo non ancora mangiato.
 - Non ancora abbiamo mangiato.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Hai già fatto i compiti?
 - Hai fatto i già compiti?
 - Già hai fatto i compiti?
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Le ragazze non sono ancora arrivate.
 - Le ragazze non ancora sono arrivate.
 - Le ragazze sono non ancora arrivate.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Ho già letto il libro.
 - Già ho letto il libro.
 - Ho letto il già libro.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?mc | «Luca non ha ancora mangiato.» Che cosa vuol dire? || Was bedeutet der Satz?
 * Luca deve ancora mangiare.
 - Luca ha appena mangiato.
 - Luca non mangia mai.
+! non … ancora = noch nicht: Luca deve ancora mangiare. || non … ancora = noch nicht: Luca muss noch essen.
 
 %übung leicht | Già o non … ancora?
 ?zuordnen | Che cosa vuol dire? || Was bedeutet das?
@@ -685,16 +693,19 @@ fatto
 i compiti
 per
 domani.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | Metti le parole in ordine: „Wir haben den Film schon gesehen.“ || Bringe die Wörter in die richtige Reihenfolge.
 Abbiamo già
 visto
 il
 film.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | Metti le parole in ordine: „Ist Giulia schon angekommen?“ || Bringe die Wörter in die richtige Reihenfolge.
 Giulia
 è
 già
 arrivata?
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi l’ordine o la parola sbagliata. || Korrigiere die Wortstellung bzw. das falsche Wort.
@@ -726,16 +737,19 @@ ho ancora
 letto
 il
 libro.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | Metti le parole in ordine: „Hast du schon gegessen?“ || Bringe die Wörter in die richtige Reihenfolge.
 Hai
 già
 mangiato?
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | Metti le parole in ordine: „Luca ist schon nach Hause zurückgekommen.“ || Bringe die Wörter in die richtige Reihenfolge.
 Luca
 è già
 tornato
 a
 casa.
+! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | Metti le parole in ordine: „Die Mädchen sind noch nicht angekommen.“ || Bringe die Wörter in die richtige Reihenfolge.
 Le ragazze
 non

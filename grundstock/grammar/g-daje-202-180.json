@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il dialogo con i pronomi dati. Usa ogni parola una volta.",
+   "prompt": "Completa il dialogo con i pronomi dati. Usa ogni parola una volta. Due parole non servono.",
    "text": "A: Hai visto il programma del festival?\nB: Sì, [[g1]]ho letto stamattina. Ci sono due incontri interessanti.\nA: Il primo comincia alle cinque. [[g2]] prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? Le porti tu?\nA: Le porto io. I cartelloni invece li ha Sara.\nB: Allora le telefono e le chiedo di arrivare un po’ prima.\nA: Bene. Ti va di mangiare qualcosa dopo?\nB: Volentieri, ma non voglio tornare tardi. Domani mi alzo presto.\nA: Possiamo prendere una pizza e dividerla. Tu preferisci quella con le verdure?\nB: Sì. Se il locale è pieno, compriamo due panini e [[g3]] mangiamo nel parco.\nA: D’accordo. [[g4]] vediamo davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora sono ancora sul bus. Facciamo alle quattro e quarantacinque?\nA: Va bene. [[g5]] mando un messaggio quando arrivo.\nB: Perfetto. Se incontri Sara, [[g6]] che ho trovato il suo quaderno. [[g7]] restituisco domani.",
    "gaps": [
     {
@@ -93,7 +93,11 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Dialog mit den vorgegebenen Pronomen. Verwende jedes Wort einmal."
+   "promptHelp": "Ergänze den Dialog mit den vorgegebenen Pronomen. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "extraWords": [
+    "la",
+    "digli"
+   ]
   },
   {
    "id": "q2",

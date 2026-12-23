@@ -54,7 +54,7 @@ assert.equal(
 for (const mutate of [
   x => (x.app = 'another-app'),
   x => (x.schemaVersion = 999),
-  x => (x.profile.records['e1-1a-1'].step = 5),
+  x => (x.profile.records['e1-1a-1'].step = 8), // Build 12 (FD-02): Stufen 0–7 gültig
   x => (x.profile.records['e1-1a-1'].due = '2026-02-30'),
   x => (x.profile.records['e1-1a-1'].attempts = -1),
   x => (x.profile.history['2026-10-24'].ids = ['unknown-id']),
@@ -128,3 +128,14 @@ for (const change of [
 console.log(
   'Portal backups preserve favourites, notes and answers while rejecting invalid records.'
 );
+// Build 12 (FD-02): Wortschatz-Stufen 0–7 (Abstände bis 120 Tage) sind in Sicherungen gültig, Stufe 8 nicht.
+{
+  const backup = step => ({
+    app: 'sprachtrainer',
+    schemaVersion: 2,
+    profile: { name: 'Test', records: { 'e1-1a-1': { ...oldRecord, step } }, history: {} }
+  });
+  assert.doesNotThrow(() => context.validateLegacyProgressBackup(backup(7)));
+  assert.throws(() => context.validateLegacyProgressBackup(backup(8)));
+  console.log('Wortschatz-Stufen bis 7 (120 Tage) in Sicherungen gültig.');
+}

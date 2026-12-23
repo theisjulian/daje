@@ -49,6 +49,8 @@
    "id": "q1",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità).",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).",
    "type": "single_choice",
    "options": [
     {
@@ -70,6 +72,8 @@
    "id": "q2",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz klingt richtig?",
+   "explanation": "L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità).",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).",
    "type": "single_choice",
    "options": [
     {
@@ -91,6 +95,8 @@
    "id": "q3",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità).",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).",
    "type": "single_choice",
    "options": [
     {
@@ -112,6 +118,8 @@
    "id": "q4",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità).",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).",
    "type": "single_choice",
    "options": [
     {
@@ -133,6 +141,8 @@
    "id": "q5",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità).",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).",
    "type": "single_choice",
    "options": [
     {
@@ -154,6 +164,8 @@
    "id": "q6",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità).",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).",
    "type": "single_choice",
    "options": [
     {
@@ -175,6 +187,8 @@
    "id": "q7",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità).",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).",
    "type": "single_choice",
    "options": [
     {
@@ -196,6 +210,8 @@
    "id": "q8",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità).",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).",
    "type": "single_choice",
    "options": [
     {

@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
    "text": "Ciao Lara, finalmente abbiamo trovato una [[g1]] per il nostro periodo di studio! È al secondo [[g2]] di un [[g3]] piccolo. Non è elegante, ma è luminosa e tranquilla. All’ingresso c’è uno [[g4]]; sotto lo specchio c’è una [[g5]]. Nel [[g6]] ci sono due [[g7]] e uno [[g8]] per le scarpe. La [[g9]] è grande: ci sono un [[g10]], un [[g11]], una [[g12]], un [[g13]] e quattro [[g14]]. I [[g15]] sono bianchi, i [[g16]] sono trasparenti e le tazze sono tutte diverse. Nella credenza troviamo anche pentole, posate e una tovaglia azzurra. Il soggiorno ha un divano comodo, due poltrone e una libreria. Il tappeto è vecchio, però è pulito. Le camere sono piccole. In ogni camera ci sono un letto, un armadio, una scrivania e una sedia. Le finestre danno su un cortile silenzioso. Nel bagno c’è una lavatrice nuova; gli asciugamani sono nell’armadietto. Sul balcone ci sono tre vasi vuoti: vogliamo comprare alcune piante. I vicini sono gentili e ci salutano sempre. Non c’è un televisore, ma per noi non è un problema. La sera cuciniamo, leggiamo e parliamo dei nostri corsi. Vieni a trovarci quando vuoi!",
    "gaps": [
     {
@@ -153,7 +153,11 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal."
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "extraWords": [
+    "specchi",
+    "cucine"
+   ]
   }
  ]
 }

@@ -14550,3 +14550,16 @@ body.ll-on #toast { display: none; }
 /* Hintergrund beim Blatt nur leicht abdunkeln, nicht weichzeichnen: Feld bzw. Lücke bleibt darüber lesbar */
 .ix-blatt::backdrop { background: rgba(20, 16, 40, 0.16) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .ix-blatt[open] { box-shadow: 0 -12px 40px -12px rgba(40, 24, 96, 0.35); }
+/* ===== Build 12 · Inhalte ===== */
+/* S12-07: Bei „Arbeitsanweisungen: Deutsch“ steht die italienische Anweisung klein unter der deutschen. */
+.q-prompt-ziel { margin-top: 4px; font-size: 0.86em; line-height: 1.4; color: var(--muted); }
+/* FD-03 a: Verweis auf den Merkkasten im Feedback, sieht aus wie ein Link, ist ein Knopf (Tastatur, Vorleser). */
+.fb-rule { margin: 8px 0 0; }
+.fb-rule-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--blue); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fb-rule-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+/* S12-02: halb ausgefüllt → „Noch nicht fertig“, deutlich anders als ein Ergebnis */
+.result-banner.is-unfinished { border-style: dashed; }
+.result-banner.is-unfinished .result-score { opacity: 0.75; }
+/* P12 / S12-14: Hinweis „über mehrere Tage verteilen“ */
+.mode small.ganz-verteilen { display: block; margin-top: 4px; font-style: italic; }
+.ganz-stand .ganz-verteilen { margin-top: 8px; }

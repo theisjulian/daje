@@ -430,14 +430,38 @@ document.addEventListener('click', e => {
 function checkListening() {
   const x = currentLesson(),
     s = lessonProgress();
-  s.checked = true;
-  retryKeep = null;
   // Offene Antworten zählen nicht in die Punktzahl (keine automatische Bewertung).
   const graded = x.questions.filter(GRADED);
+  // Build 12 (S12-02): Eine leere Abgabe ist kein Ergebnis (kein „0 von 10“, kein „geübt“). Weniger als die Hälfte
+  // ausgefüllt → „Noch nicht fertig“: Rückmeldung zu den ausgefüllten Stellen, aber kein gespeichertes Ergebnis.
+  // In einer Klassensitzung bzw. Aufgabe der Lehrkraft zählt weiter jede Korrektur (die Lehrkraft sieht den Stand).
+  // Klassen-/Hausaufgaben-Sitzung und Lehrkraft-Ansicht (Lösung sofort, LP-5) bleiben wie bisher.
+  const lehrkraft = (typeof klCur !== 'undefined' && klCur) || (typeof hwCurrent !== 'undefined' && hwCurrent) || (typeof isTeacher === 'function' && isTeacher());
+  const fill = graded.length && !lehrkraft && typeof gradedFill === 'function' ? gradedFill(x, s) : null;
+  if (fill && fill.total && !fill.done) {
+    toast('Noch nichts ausgefüllt. Fülle zuerst etwas aus, dann zeigt daje dir, was schon stimmt.');
+    return;
+  }
+  const unfertig = !!fill && fill.total > 3 && fill.done < fill.total / 2;
+  s.checked = true;
+  retryKeep = null;
   // Teilpunkte: jede Lücke, jedes Paar, jeder Satz zählt einzeln (eine falsche Lücke macht nicht die ganze Aufgabe falsch).
   const scores = graded.map(q => TheisContent.scoreAnswer(q, s.answers[q.id]));
   const correct = scores.reduce((n, r) => n + r.got, 0),
     total = scores.reduce((n, r) => n + r.max, 0);
+  if (unfertig) {
+    s.openResult = { correct, total, answered: fill.done, at: new Date().toISOString() };
+    s.tries = (s.tries || 0) + 1;
+    solShown.clear();
+    focusIndex = 0;
+    const ok = persistPortal();
+    renderListening();
+    const banner = document.querySelector('.result-banner');
+    if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - 84), behavior: 'instant' });
+    if (!ok) toast('Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.');
+    return;
+  }
+  delete s.openResult;
   s.lastResult = {
     correct,
     total,
@@ -969,12 +993,24 @@ function portalClick(e) {
   }
   if (a === 'load-youtube') loadYouTube(currentLesson());
   if (a === 'retry-wrong') retryWrong();
+  if (a === 'continue-fill') {
+    // Build 12 (S12-02): nach „Noch nicht fertig“ weiter ausfüllen, alle Antworten bleiben stehen
+    const s = lessonProgress(),
+      x = currentLesson();
+    s.checked = false;
+    delete s.openResult;
+    persistPortal();
+    renderListening();
+    const first = x && [...document.querySelectorAll('#listening-form fieldset.q')].find(f => [...f.querySelectorAll('input:not([type=radio]):not([type=checkbox]):not([type=hidden]),select,textarea')].some(i => !String(i.value || '').trim()));
+    first?.scrollIntoView({ block: 'start' });
+  }
   if (a === 'reset-listening') {
     dajeFrage({ titel: 'Neue Runde beginnen?', text: 'Das letzte Ergebnis bleibt gespeichert; die aktuellen Antworten werden geleert.', ok: 'Neue Runde' }).then(ja => {
       if (!ja) return;
       const s = lessonProgress();
       s.answers = {};
       s.checked = false;
+      delete s.openResult;
       s.transcriptOpened = false;
       s.usedTranscript = false;
       s.tries = 0;

@@ -873,19 +873,22 @@ function rateAssistedWord(w) {
   };
   addActivity(w, true, 'checked');
 }
+// Abstände in Tagen je Stufe (Build 12, FD-02): über 14 Tage hinaus wachsend bis 120 Tage, damit über ein Schuljahr
+// neue Wörter dazukommen (vorher endete die Leiter bei 14 Tagen). „Sicher“ bleibt Stufe ≥ 3; alte Stände (höchstens 4) laufen weiter.
+const WORD_INTERVALS = [1, 1, 3, 7, 14, 30, 60, 120];
 function rateWord(w, good, method) {
   const old = records[w.id] || { step: 0 };
   let step = good
     ? old.lastDay === nowDate()
       ? Math.max(1, old.step)
-      : Math.min(4, old.step + 1)
+      : Math.min(WORD_INTERVALS.length - 1, old.step + 1)
     : 0;
   // Selbsteinschätzung („Gewusst“ auf Karten) hebt höchstens bis Stufe 2; höher nur nach geprüftem Abruf (Build 8, LP-4)
   if (good && method === 'self') step = Math.min(step, Math.max(2, old.step || 0));
   records[w.id] = {
     step,
     difficult: !good,
-    due: afterDays([1, 1, 3, 7, 14][step]),
+    due: afterDays(WORD_INTERVALS[step]),
     lastDay: nowDate(),
     method,
     attempts: (old.attempts || 0) + 1

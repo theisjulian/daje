@@ -49,6 +49,8 @@
    "id": "q1",
    "prompt": "Metti le parole in ordine: „Um wie viel Uhr beginnt der Film?“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film?",
+   "explanationHelp": "Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?",
    "type": "ordering",
    "items": [
     {
@@ -69,6 +71,8 @@
    "id": "q2",
    "prompt": "Metti le parole in ordine: „Woher kommt dein Freund?“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film?",
+   "explanationHelp": "Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?",
    "type": "ordering",
    "items": [
     {
@@ -89,6 +93,8 @@
    "id": "q3",
    "prompt": "Metti le parole in ordine: „Warum lernst du Italienisch?“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film?",
+   "explanationHelp": "Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?",
    "type": "ordering",
    "items": [
     {
@@ -109,6 +115,8 @@
    "id": "q4",
    "prompt": "Metti le parole in ordine: „Wie viele Geschwister hat Anna?“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film?",
+   "explanationHelp": "Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?",
    "type": "ordering",
    "items": [
     {

@@ -209,7 +209,7 @@ let wsBook = { get: () => null, set() {} };
     // Build 10 (R10-14/R10-15): keine weitere Übungsart (Stopp); kurze Zeile; „Richtung“ gilt fürs Schreiben, auch in „Ganze Lektion abfragen“
     d.innerHTML = `<div class="dialog-head"><h2>${esc(label).replace(/ · /g, '&nbsp;· ')}</h2><button class="button secondary" data-close="ws-train-dialog">Schließen</button></div><p>${plural(n, 'Wort', 'Wörter')} · ${runden === 1 ? 'eine Runde' : 'etwa ' + runden + ' Runden'}</p>
       <button class="mode mode-main" data-ws="go" data-training-mode="mix"><span class="mode-tag">Empfohlen</span><b>Gemischt</b><small>Erkennen, erinnern, schreiben im Wechsel – passend zu deinem Lernstand</small></button>
-      <div class="mode-list mode-extra"><button class="mode" data-ws="ganz" data-training-mode="ganz"><b>${lesson ? 'Ganze Lektion abfragen' : 'Alles abfragen'}</b><small>${g ? `${g.right.length} / ${g.total} schon richtig – weiter, wo du aufgehört hast` : 'Vor einem Test: jedes Wort selbst schreiben, Fehler kommen wieder, bis alles sitzt'}</small></button>${fast >= SCHNELL_MIN ? `<button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · ${plural(fast, 'bekanntes Wort', 'bekannte Wörter')}, zwei Bedeutungen zur Wahl · nur zum Spaß</small></button>` : ''}</div>
+      <div class="mode-list mode-extra"><button class="mode" data-ws="ganz" data-training-mode="ganz"><b>${lesson ? 'Ganze Lektion abfragen' : 'Alles abfragen'}</b><small>${g ? `${g.right.length} / ${g.total} schon richtig – weiter, wo du aufgehört hast` : 'Vor einem Test: jedes Wort selbst schreiben, Fehler kommen wieder, bis alles sitzt'}</small>${runden >= 3 ? '<small class="ganz-verteilen">Am besten 1–2 Wochen vor dem Test beginnen: 2–3 Runden pro Tag. Dein Stand bleibt 14 Tage gespeichert.</small>' : ''}</button>${fast >= SCHNELL_MIN ? `<button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · ${plural(fast, 'bekanntes Wort', 'bekannte Wörter')}, zwei Bedeutungen zur Wahl · nur zum Spaß</small></button>` : ''}</div>
       <label class="field">Richtung beim Schreiben<select id="ws-direction"><option value="de-it">Deutsch → Italienisch</option><option value="it-de">Italienisch → Deutsch</option></select></label>
       <h3 class="mode-sub">Einzelne Übungsarten</h3>
       <div class="mode-list">${[['cards', 'Karten', 'Erinnern und selbst einschätzen'], ['write', 'Schreiben', 'Antworten selbst eingeben'], ['match', 'Zuordnen', 'Wörter wiedererkennen'], ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden']].map(mode).join('')}</div>`;
@@ -221,7 +221,8 @@ let wsBook = { get: () => null, set() {} };
      „einmal richtig“ erst nach einem selbst geschriebenen richtigen Abruf ohne Tipp; neue Wörter vorher einmal als „Neues Wort“.
      Stand je Lernprofil auch in localStorage (daje-ganz-lokal-v1, R10-12): übersteht das Schließen der App, verfällt nach 2 Tagen.
      Der alte Schlüssel daje-ganz-v1 (sessionStorage) bleibt und wird weiter geschrieben. ---------- */
-  const GANZ_KEY = 'daje-ganz-v1', GANZ_LOKAL = 'daje-ganz-lokal-v1', GANZ_TAGE = 2;
+  // Build 12 (P12/S12-14): Stand 14 Tage statt 2 behalten, damit man die Lektion vor einem Test über Tage verteilen kann
+  const GANZ_KEY = 'daje-ganz-v1', GANZ_LOKAL = 'daje-ganz-lokal-v1', GANZ_TAGE = 14;
   const tageSeit = d => Math.round((Date.parse(nowDate()) - Date.parse(d || '1970-01-01')) / 864e5);
   function ganzLesen() {
     let x = null;
@@ -307,11 +308,14 @@ let wsBook = { get: () => null, set() {} };
       });
       if (k) persistProfiles();
       ganz.cur = [];
+      // Runden heute zählen (S12-14): ab der dritten Runde am selben Tag ein Hinweis aufs Verteilen
+      ganz.heute = ganz.heute?.day === nowDate() ? { day: nowDate(), n: (ganz.heute.n || 0) + 1 } : { day: nowDate(), n: 1 };
       ganzSave();
     }
     const r = ganz.right.length,
       t = ganz.total;
-    return `<div class="ganz-stand"><p><b>${r} / ${t}</b> Wörter einmal richtig geschrieben</p><div class="progress-track" role="progressbar" aria-label="Ganze Lektion abfragen" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${r}"><div class="progress-fill" style="width:${t ? (100 * r) / t : 0}%"></div></div>${ganz.queue.length ? '' : `<p class="small muted">Alles einmal richtig. Morgen kurz wiederholen hilft beim Behalten am meisten.</p>`}</div>`;
+    const genug = ganz.queue.length && (ganz.heute?.n || 0) >= 3;
+    return `<div class="ganz-stand"><p><b>${r} / ${t}</b> Wörter einmal richtig geschrieben</p><div class="progress-track" role="progressbar" aria-label="Ganze Lektion abfragen" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${r}"><div class="progress-fill" style="width:${t ? (100 * r) / t : 0}%"></div></div>${ganz.queue.length ? (genug ? '<p class="small muted ganz-verteilen">Für heute reicht es. Verteilt auf mehrere Tage behältst du mehr als an einem Abend. Morgen geht es hier weiter.</p>' : '') : `<p class="small muted">Alles einmal richtig. Morgen kurz wiederholen hilft beim Behalten am meisten.</p>`}</div>`;
   };
   window.ganzOffen = s => !!(s?.meta?.src?.ganz && ganzAktuell() && ganz.queue.length);
   /* Startseite (views.js): offene „Ganze Lektion abfragen“ von heute als Weitermachen-Karte (R10-03: nur am selben Tag) */

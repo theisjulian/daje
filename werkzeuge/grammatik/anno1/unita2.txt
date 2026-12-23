@@ -214,7 +214,7 @@ Ti {piace*|piacciono} nuotare?
 ! Anche con un verbo (nuotare, alzarmi) → piace. || Auch nach Verben (nuotare, alzarmi) → piace.
 
 %übung mittel | Un’intervista
-?luecke wortkasten | Completa con piace o piacciono. || Ergänze mit piace oder piacciono.
+?luecke wortkasten | Completa con piace o piacciono. Due forme del riquadro non servono. || Ergänze mit piace oder piacciono. Zwei Formen im Kasten brauchst du nicht.
 – Ti [piace] la scuola?
 – Sì, mi [piace] molto. Mi [piacciono] soprattutto le lezioni di storia.
 – E la filosofia?
@@ -223,6 +223,7 @@ Ti {piace*|piacciono} nuotare?
 – Sì, mi [piace] il basket e mi [piacciono] le partite di pallavolo.
 – E ti [piace] cantare?
 – No, ma mi [piace] ascoltare musica.
++ piaccio, piacete
 ! Il basket (singolare) → piace, le partite (plurale) → piacciono. || il basket (Singular) → piace, le partite (Plural) → piacciono.
 
 %übung mittel | Che cosa piace?
@@ -880,34 +881,42 @@ vecchio | [vecchia] | [vecchi] | [vecchie]
 * Ho un computer nuovo.
 - Ho un nuovo computer nuovo.
 - Ho computer un nuovo.
+! L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità). || Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).
 ?mc | Qual è la frase giusta? || Welcher Satz klingt richtig?
 * Sara ha una camera grande.
 - Sara ha una grande camera grandi.
 - Sara ha grande una camera.
+! L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità). || Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Ho tanti libri interessanti.
 - Ho tanti interessante libri.
 - Ho tanti libri interessante.
+! L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità). || Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Ecco un bel posto!
 - Ecco un bello posto!
 - Ecco un posto bel!
+! L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità). || Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Sente le ultime novità.
 - Sente le novità ultime.
 - Sente le ultima novità.
+! L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità). || Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Abbiamo una casa moderna.
 - Abbiamo una moderno casa.
 - Abbiamo una casa moderno.
+! L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità). || Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * Ci sono due poster grandi.
 - Ci sono due grandi poster grande.
 - Ci sono due poster grande.
+! L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità). || Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).
 ?mc | Qual è la frase giusta? || Welcher Satz ist richtig?
 * È una ragazza simpatica.
 - È una simpatico ragazza.
 - È una ragazza simpatico.
+! L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità). || Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).
 
 %übung schwer | Metti in ordine
 ?ordnen | Metti le parole in ordine: „Filippo hat einen schwarzen Computer.“ || Bringe die Wörter in die richtige Reihenfolge.
@@ -916,22 +925,26 @@ ha
 un
 computer
 nero
+! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
 ?ordnen | Metti le parole in ordine: „Die Mädchen haben rote Schuhe.“ || Bringe die Wörter in die richtige Reihenfolge.
 Le ragazze
 hanno
 scarpe
 rosse
+! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
 ?ordnen | Metti le parole in ordine: „Das ist ein schöner Ort.“ || Bringe die Wörter in die richtige Reihenfolge.
 Questo
 è
 un
 bel
 posto
+! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
 ?ordnen | Metti le parole in ordine: „Wir haben ein großes und helles Zimmer.“ || Bringe die Wörter in die richtige Reihenfolge.
 Abbiamo
 una camera
 grande
 e luminosa
+! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
 
 %übung schwer | Descrivi la tua camera
 ?frei | Descrivi la tua camera con almeno cinque aggettivi (grande, piccolo, nuovo, vecchio, bello, moderno …). || Beschreibe dein Zimmer mit mindestens fünf Adjektiven.
@@ -971,18 +984,21 @@ una
 bella
 bici
 rossa.
+! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
 ?ordnen | Metti le parole in ordine: „Giulia ist ein sehr nettes Mädchen.“ || Bringe die Wörter in die richtige Reihenfolge.
 Giulia
 è
 una ragazza
 molto
 simpatica.
+! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
 ?ordnen | Metti le parole in ordine: „Die italienischen Schuhe sind schön.“ || Bringe die Wörter in die richtige Reihenfolge.
 Le
 scarpe
 italiane
 sono
 belle.
+! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
 ?ordnen | Metti le parole in ordine: „Wir wohnen in einem gelben Haus.“ || Bringe die Wörter in die richtige Reihenfolge.
 Abitiamo
 in

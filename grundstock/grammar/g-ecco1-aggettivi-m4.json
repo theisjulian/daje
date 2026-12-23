@@ -49,6 +49,8 @@
    "id": "q1",
    "prompt": "Metti le parole in ordine: „Ich habe ein schönes rotes Fahrrad.“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica.",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.",
    "type": "ordering",
    "items": [
     {
@@ -77,6 +79,8 @@
    "id": "q2",
    "prompt": "Metti le parole in ordine: „Giulia ist ein sehr nettes Mädchen.“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica.",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.",
    "type": "ordering",
    "items": [
     {
@@ -105,6 +109,8 @@
    "id": "q3",
    "prompt": "Metti le parole in ordine: „Die italienischen Schuhe sind schön.“",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "explanation": "L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica.",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.",
    "type": "ordering",
    "items": [
     {

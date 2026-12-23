@@ -46,8 +46,8 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta.",
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
    "text": "Nel nostro [[g1]] apre un [[g2]] di riparazione. Il locale è vicino alla biblioteca, ma l’[[g3]] si trova in una [[g4]] tranquilla. Dentro ci sono [[g5]] grandi, [[g6]] leggere, [[g7]] alti e [[g8]] nuove. Una [[g9]] dà sul [[g10]]. I volontari aiutano gli abitanti a riparare oggetti semplici: una borsa, un giocattolo, una cornice o una piccola sedia. Non riparano apparecchi elettrici. Ogni persona porta il proprio materiale e lavora insieme agli altri. Una sarta prepara le stoffe; un falegname controlla gli attrezzi. Le famiglie trovano anche uno spazio per disegnare. Sul tavolo dei bambini ci sono matite, fogli, colori e scatole vuote. Il sabato mattina il laboratorio ospita un incontro per nuovi partecipanti. La responsabile presenta il progetto e risponde alle domande. Non serve esperienza: servono curiosità, pazienza e voglia di collaborare. Prima di uscire, tutti puliscono i tavoli e mettono gli strumenti al loro posto. Così la stanza è pronta per il gruppo successivo.",
    "gaps": [
     {
@@ -115,7 +115,11 @@
      ]
     }
    ],
-   "wordBank": true
+   "wordBank": true,
+   "extraWords": [
+    "sedia",
+    "scaffale"
+   ]
   }
  ]
 }

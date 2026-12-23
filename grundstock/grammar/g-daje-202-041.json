@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
    "text": "La [[g1]] si chiama Miriam Riva e costruisce piccoli [[g2]] di legno. È nata in una [[g3]] di pianura, dove i suoi [[g4]] avevano un [[g5]]. Da bambina osservava le persone che lavoravano con le mani. Dopo la scuola ha seguito un [[g6]] di [[g7]] e ha cercato un impiego in un laboratorio. Ha cominciato preparando scatole e cornici; poi ha imparato a riparare mobili. Nel suo primo anno ha fatto molti errori, ma ha chiesto consigli e ha continuato a esercitarsi. Alcuni anni dopo ha aperto una bottega con due colleghi. Oggi il gruppo progetta oggetti per biblioteche e scuole. Miriam dice che un buon prodotto deve essere utile, resistente e facile da riparare. Non vuole produrre grandi quantità: preferisce conoscere chi userà gli oggetti. La bottega organizza anche incontri per ragazzi. Durante gli incontri, Miriam mostra come nasce un progetto e spiega perché sceglie un materiale invece di un altro. Ha ricevuto inviti da diverse scuole e ha raccontato il suo percorso agli studenti. Adesso prepara un nuovo laboratorio dedicato agli oggetti che durano nel tempo.",
    "gaps": [
     {
@@ -93,7 +93,11 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal."
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "extraWords": [
+    "corsi",
+    "genitore"
+   ]
   }
  ]
 }

@@ -49,6 +49,8 @@
    "id": "q1",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non …",
+   "explanationHelp": "non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …",
    "type": "single_choice",
    "options": [
     {
@@ -70,6 +72,8 @@
    "id": "q2",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non …",
+   "explanationHelp": "non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …",
    "type": "single_choice",
    "options": [
     {
@@ -91,6 +95,8 @@
    "id": "q3",
    "prompt": "Sei di Torino? – …",
    "promptHelp": "Bist du aus Turin? – …",
+   "explanation": "non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non …",
+   "explanationHelp": "non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …",
    "type": "single_choice",
    "options": [
     {
@@ -112,6 +118,8 @@
    "id": "q4",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non …",
+   "explanationHelp": "non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …",
    "type": "single_choice",
    "options": [
     {
@@ -133,6 +141,8 @@
    "id": "q5",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non …",
+   "explanationHelp": "non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …",
    "type": "single_choice",
    "options": [
     {
@@ -154,6 +164,8 @@
    "id": "q6",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non …",
+   "explanationHelp": "non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …",
    "type": "single_choice",
    "options": [
     {
@@ -175,6 +187,8 @@
    "id": "q7",
    "prompt": "Abiti qui? – …",
    "promptHelp": "Wohnst du hier? – …",
+   "explanation": "non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non …",
+   "explanationHelp": "non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …",
    "type": "single_choice",
    "options": [
     {
@@ -196,6 +210,8 @@
    "id": "q8",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "non sta subito prima del verbo: Marco non è a scuola. Nella risposta: No, non …",
+   "explanationHelp": "non steht direkt vor dem Verb: Marco non è a scuola. In der Antwort: No, non …",
    "type": "single_choice",
    "options": [
     {

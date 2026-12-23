@@ -410,6 +410,12 @@ function expected(x, mode) {
 }
 const fmt = (got, max) => (max ? `${got} von ${max}` : '✓ abgegeben');
 const score = page => page.evaluate(() => [...document.querySelectorAll('.result-score > *')].map(e => e.textContent.trim()).join(' '));
+// „Neue Runde“: Die Rückfrage wird asynchron bestätigt (dialog „close“) – erst weiter, wenn die Antworten geleert sind,
+// sonst leert sie mitten im Ausfüllen (zeitabhängig, Build 12 beim Prüfen gefunden).
+const neueRunde = async page => {
+  await page.click('[data-portal="reset-listening"]');
+  await page.waitForFunction(() => !Object.values(lessonProgress().answers).filter(Boolean).length && !lessonProgress().checked, null, { timeout: 5000 });
+};
 const submit = async (page, how) => {
   const b = page.locator('#listening-form [type=submit]');
   if (how === 'keys') {
@@ -583,7 +589,7 @@ const submit = async (page, how) => {
           assert.equal(await page.locator('#listening-form .is-wrong, .listen-feedback.wrong, .listen-feedback.partial').count(), 0, w + ': rot markiert');
         }
         // Neue Runde: leert die Antworten, Ergebnis verschwindet
-        await page.click('[data-portal="reset-listening"]');
+        await neueRunde(page);
         assert.match(await page.textContent('#listen-answer-count'), /^0 \/ \d+ beantwortet$/);
         assert.equal(await page.locator('.result-banner').count(), 0);
         assert.equal(await page.evaluate(() => Object.values(lessonProgress().answers).filter(Boolean).length), 0);
@@ -595,7 +601,7 @@ const submit = async (page, how) => {
           assert.equal(await page.locator(`#q-${q.id} .listen-feedback.wrong`).count(), 1, q.id + ': nicht als falsch markiert');
         // Teilweise richtig → Teilpunkte, dann nur die falschen noch einmal
         const [pgot] = expected(x, 'partial');
-        await page.click('[data-portal="reset-listening"]');
+        await neueRunde(page);
         for (const q of x.questions) await solveReal(page, q, 'click', 'partial');
         await submit(page, 'click');
         assert.equal(await score(page), fmt(pgot, max), 'Teilpunkte');
@@ -613,7 +619,7 @@ const submit = async (page, how) => {
         }
         // Neuladen mitten in der Übung: Antworten bleiben erhalten und ergeben die volle Punktzahl
         if (!pv) {
-          await page.click('[data-portal="reset-listening"]');
+          await neueRunde(page);
           for (const q of x.questions) await solveReal(page, q, 'click', 'right');
           await page.reload({ waitUntil: 'networkidle' });
           assert.equal(await page.evaluate(() => openedListening), id, 'nach Neuladen andere Seite');
@@ -643,6 +649,14 @@ const submit = async (page, how) => {
       await page.keyboard.press('Enter');
       await page.focus(`${F} [data-ix-slot="${p.id}"]`);
       await page.keyboard.press('Enter');
+      // Build 12 (S12-02): unter der Hälfte ausgefüllt ist „noch nicht fertig“ → übrige Felder vertauscht (falsch) belegen
+      await page.evaluate(([qid, first]) => {
+        const s = lessonProgress(), q = currentLesson().questions.find(z => z.id === qid);
+        const v = JSON.parse(s.answers[qid] || '{}'), rest = q.pairs.filter(z => z.id !== first);
+        rest.forEach((z, i) => (v[z.id] = rest[(i + 1) % rest.length].id));
+        s.answers[qid] = JSON.stringify(v);
+        renderListening();
+      }, [q.id, p.id]);
       await submit(page, 'click');
       await page.click('.result-banner [data-portal="retry-wrong"]');
       const other = q.pairs.find(z => z.right !== p.right).id;
@@ -801,7 +815,7 @@ const submit = async (page, how) => {
         assert.equal(await page.locator('dialog.ix-blatt[open]').count(), 0, 'Blatt bleibt nach der letzten Karte offen');
         await voll(page, x);
         // Esc schließt, Fokus zurück
-        await page.click('[data-portal="reset-listening"]');
+        await neueRunde(page);
         await page.locator(`${F} [data-ix-slot]`).nth(1).focus();
         await page.keyboard.press('Enter');
         await sheet.waitFor();
@@ -819,7 +833,7 @@ const submit = async (page, how) => {
         assert.ok(pool.x >= rows.r - 1 && pool.y < rows.b, 'Karten nicht neben den Feldern');
         await solveReal(page, q, 'tap', 'right');
         await voll(page, x);
-        await page.click('[data-portal="reset-listening"]');
+        await neueRunde(page);
         await solveReal(page, q, 'touch', 'right');
         await voll(page, x);
       });
@@ -840,7 +854,7 @@ const submit = async (page, how) => {
         }
         assert.equal(await page.locator('dialog.ix-blatt[open]').count(), 0);
         await voll(page, x);
-        await page.click('[data-portal="reset-listening"]');
+        await neueRunde(page);
         await page.locator(`${F} input.gap`).nth(1).tap();
         await sheet.locator('[data-blatt-selbst]').tap();
         assert.equal(await page.locator('dialog.ix-blatt[open]').count(), 0);
@@ -857,7 +871,7 @@ const submit = async (page, how) => {
         await page.locator(`${F} [data-cat-schritt="-1"]`).tap();
         assert.match(await page.textContent(`${F} .cat-zahl`), /^1 \//, 'Zurück geht nicht');
         assert.equal(await page.locator(`${F} .cat-row.is-jetzt input:checked`).count(), 1, 'Wahl beim Zurückgehen verloren');
-        await page.click('[data-portal="reset-listening"]');
+        await neueRunde(page);
         await solveReal(page, q, 'tap', 'right');
         assert.equal(await page.locator(`${F} .cat-stapel.is-alle`).count(), 1, 'keine Übersicht am Ende');
         assert.equal(await page.locator(`${F} .cat-row:visible`).count(), q.items.length);
@@ -869,7 +883,7 @@ const submit = async (page, how) => {
         await solveReal(page, q, 'tap', 'right');
         assert.equal(await page.locator(`${F} .sq-line [data-ix-item]`).count(), q.items.length);
         await voll(page, x);
-        await page.click('[data-portal="reset-listening"]');
+        await neueRunde(page);
         await solveReal(page, q, 'touch', 'right');
         await voll(page, x);
       });
@@ -1141,6 +1155,8 @@ const submit = async (page, how) => {
       // „Neu würfeln“ im Ergebnis
       await page.goto(base + '?seite=wuerfeln', { waitUntil: 'networkidle' });
       await page.click('[data-wf-go="plurale"][data-level="leicht"]');
+      // Build 12 (S12-02): leer prüfen ergibt kein Ergebnis → erst (falsch) ausfüllen
+      await page.evaluate(() => { currentLesson().questions.forEach(q => __solve(q, 'wrong')); });
       await page.click('#listening-form [type=submit]');
       await page.click('.result-banner [data-wf-roll]');
       assert.equal(await page.locator('.result-banner').count(), 0);

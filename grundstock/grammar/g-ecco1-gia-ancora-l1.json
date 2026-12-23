@@ -49,6 +49,8 @@
    "id": "q1",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "single_choice",
    "options": [
     {
@@ -70,6 +72,8 @@
    "id": "q2",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "single_choice",
    "options": [
     {
@@ -91,6 +95,8 @@
    "id": "q3",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "single_choice",
    "options": [
     {
@@ -112,6 +118,8 @@
    "id": "q4",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "single_choice",
    "options": [
     {
@@ -133,6 +141,8 @@
    "id": "q5",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "single_choice",
    "options": [
     {
@@ -154,6 +164,8 @@
    "id": "q6",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "single_choice",
    "options": [
     {
@@ -175,6 +187,8 @@
    "id": "q7",
    "prompt": "Qual è la frase giusta?",
    "promptHelp": "Welcher Satz ist richtig?",
+   "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
+   "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "single_choice",
    "options": [
     {
@@ -196,6 +210,8 @@
    "id": "q8",
    "prompt": "«Luca non ha ancora mangiato.» Che cosa vuol dire?",
    "promptHelp": "Was bedeutet der Satz?",
+   "explanation": "non … ancora = noch nicht: Luca deve ancora mangiare.",
+   "explanationHelp": "non … ancora = noch nicht: Luca muss noch essen.",
    "type": "single_choice",
    "options": [
     {
