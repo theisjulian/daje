@@ -47,7 +47,7 @@ let prefs = {
 // Bewusst wenige Möglichkeiten (Oktober 2026). Frühere Auswahl wird auf die nächste passende abgebildet.
 const fontList = [
   ['standard', 'Standard'],
-  ['atkinson', 'Atkinson · leicht lesbar'],
+  ['atkinson', 'Atkinson Hyperlegible'],
   ['lora', 'Lora · wie im Buch']
 ];
 const themeList = [

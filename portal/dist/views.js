@@ -561,9 +561,8 @@ function listeningCatalog() {
   );
   const working = isTeacher() ? all.filter(isWorkingLesson).length : 0;
   $('main').innerHTML = `<div class="page">
-    <header class="page-head">
-      <div class="eyebrow">${teacher ? 'Hörmaterial für den Unterricht' : 'Hörverstehen'}</div>
-      <h1>${teacher ? 'Material finden.' : 'Was möchtest du hören?'}</h1>
+    <header class="page-head place-head">
+      <h1>${teacher ? 'Hörmaterial' : 'Hören'}</h1>
       <p>${teacher ? 'Aufgaben, Lösungen und Transkripte. Filtern, ansehen, drucken oder als Link teilen.' : 'Wähle Sprache und Niveau und starte mit einer Übung.'}</p>
     </header>
     <section class="filters">
@@ -1427,7 +1426,7 @@ function vocabularyLibrary() {
     ? `<section class="feature-card"><div><div class="eyebrow">Für den Unterricht</div><h2>Wortlisten zum Üben und Teilen</h2><p>Wähle eine Liste und teile den Link über „Teilen“ oben. Lernende üben ohne Anmeldung.</p></div></section>`
     : `<section class="feature-card"><div><div class="eyebrow">Heute</div><h2>${due ? plural(due, 'Wort wartet', 'Wörter warten') + ' auf ein Wiedersehen.' : 'Eine kleine Runde passt immer.'}</h2><p>${done} von ${goal} Wörtern heute geübt.</p><div class="lcard-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round((100 * done) / goal))}%"></i></div></div><button class="button primary large" data-extra="recommend">${due ? 'Jetzt wiederholen' : 'Runde starten'}</button></section>`;
   $('main').innerHTML = `<div class="page">
-    <header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter, die bleiben.</h1><p>Wähle eine Liste. Danach entscheidest du, wie du übst: Karten, Schreiben, Zuordnen, Erklärungen oder alles gemischt.</p></header>
+    <header class="page-head place-head"><h1>Wortschatz</h1><p>Wähle eine Liste. Danach entscheidest du, wie du übst: Karten, Schreiben, Zuordnen, Erklärungen oder alles gemischt.</p></header>
     ${lead}
     ${sectionHead('', 'Wortlisten')}
     <div class="cards-grid sets">${baseVocabCard()}${extras.map(x => setCard(x, 'activity')).join('')}</div>

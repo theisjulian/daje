@@ -193,14 +193,14 @@ function setupShell() {
   sheet.className = 'sheet';
   sheet.setAttribute('aria-label', 'Weitere Bereiche');
   sheet.innerHTML = `<div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head"><h2>Mehr</h2><button type="button" class="dlg-x" data-close="more-sheet" aria-label="Schließen"></button></div>
     <div class="sheet-grid">${navButton(['pruefung', 'Prüfungs&shy;training'])}${navButton(['sammlung', 'Merkliste'])}${SECONDARY_NAV.map(navButton).join('')}<button data-nav="verlauf">${icon('verlauf')}<span class="nav-label">Verlauf</span></button><button data-nav="quellen">${icon('quellen')}<span class="nav-label">Rechtliches</span></button></div>
     <div class="sheet-grid actions">
       <button data-sheet-click="look-open">${icon('look')}<span>Darstellung</span></button>
       <button data-acc-open>${icon('account')}<span>Konto und Lernprofil</span></button>
       <button data-sheet-click="share">${icon('share')}<span>Teilen</span></button>
     </div>
-    <label class="field sheet-lang">Sprache der Oberfläche<select id="ui-language-m"></select></label>
-    <button class="button secondary full" data-close="more-sheet">Schließen</button>`;
+    <label class="field sheet-lang">Sprache der Oberfläche<select id="ui-language-m"></select></label>`;
   document.body.append(sheet);
 
   document.addEventListener('click', e => {

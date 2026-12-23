@@ -691,6 +691,7 @@ UI_ROWS_EXTRA.push(
 ["Dein Verlauf füllt sich, sobald du eine Übung öffnest.", "La cronologia si riempie quando apri un esercizio.", "Your history fills up as soon as you open an exercise.", "Ton historique se remplit dès que tu ouvres un exercice.", "Apri un esercizio e lo trovi qui."],
 ["Wird beim Tippen gespeichert.", "Si salva mentre scrivi.", "Saved as you type.", "Enregistré pendant la saisie.", "Si salva da solo."],
 ["Notiz gespeichert.", "Nota salvata.", "Note saved.", "Note enregistrée.", "Nota salvata."],
+["Zum Wiedererkennen: zählt nicht für Tagesziel und Wiederholung.", "Per riconoscere: non conta per l’obiettivo del giorno né per il ripasso.", "For recognition: does not count towards your daily goal or reviews.", "Pour reconnaître : ne compte ni pour l’objectif du jour ni pour la révision.", "Per riconoscere: non conta per l’obiettivo e il ripasso."],
 ["sehr groß", "molto grande", "very large", "très grand", "molto grande"],
 ["Gemischt", "Misto", "Mixed", "Mélangé", "Misto"],
 ["Erkennen, erinnern, schreiben im Wechsel", "Riconoscere, ricordare, scrivere a turno", "Recognise, recall and write in turn", "Reconnaître, se rappeler, écrire à tour de rôle", "Riconosci, ricorda, scrivi"],

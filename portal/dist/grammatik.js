@@ -145,7 +145,7 @@ function grOverview() {
         .join('') || '<p class="muted">In dieser Stufe gibt es hier noch keine Übungen.</p>'
     : `<p class="muted">${GR_STATE.band === 2 || GR_STATE.band === 3 ? 'Für dieses Lernjahr kommen die Grammatikübungen als Nächstes. Verben und Zahlen kannst du schon üben.' : 'Noch keine Übungen.'}</p>`;
   $('main').innerHTML = `<div class="page gr-page">
-    <header class="page-head"><div class="eyebrow">Grammatik</div><h1>Regeln verstehen, Formen sicher anwenden.</h1><p>Wähle dein Lernjahr und ein Thema. Fang mit „einfach“ an.</p></header>
+    <header class="page-head place-head"><h1>Grammatik</h1><p>Wähle dein Lernjahr und ein Thema. Fang mit „einfach“ an.</p></header>
     ${grTrainers()}
     <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen, z. B. Perfekt, congiuntivo, Artikel" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
     ${q ? `<p class="small muted"><span>${plural(shown.length, 'Thema gefunden', 'Themen gefunden')}, in allen Lernjahren.</span> <button class="quiet" data-gr-clear>Suche löschen</button></p>` : bandSeg}${lvlChips}

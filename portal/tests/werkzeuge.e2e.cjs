@@ -609,6 +609,82 @@ async function step(name, fn) {
     }
   });
 
+  // Build 8 (7k-b8-gestaltung): Ortstitel, Schließen, Mehr-Blatt, Zuordnen immersiv, iPad hoch, Rechtliches einmal, Heft, Beamer
+  {
+    const t = await fresh({ viewport: { width: 393, height: 852 } });
+    const q = t.page;
+    await step('Gestaltung: Ortstitel = Name des Bereichs, Kopf auf dem iPhone höchstens 130 px', async () => {
+      for (const [v, name] of [['grammatik', 'Grammatik'], ['vokabeln', 'Wortschatz'], ['hoeren', 'Hören'], ['fortschritt', 'Mein Fortschritt']]) {
+        await q.evaluate(v => nav(v), v);
+        const r = await q.evaluate(() => { const h = document.querySelector('.place-head'); return { t: h.querySelector('h1').textContent.trim(), hgt: h.getBoundingClientRect().height, eb: !!h.querySelector('.eyebrow') }; });
+        assert.equal(r.t, name);
+        assert.ok(!r.eb, v + ': Überzeile doppelt');
+        assert.ok(r.hgt <= 130, v + ': Kopf ' + r.hgt + ' px');
+      }
+    });
+    await step('Gestaltung: Mehr-Blatt als Liste ohne leere Zelle, oben ×, kein zweites „Schließen“', async () => {
+      await q.evaluate(() => nav('start'));
+      await q.click('.tabbar [data-sheet="more"]');
+      const r = await q.evaluate(() => {
+        const d = document.getElementById('more-sheet');
+        const rows = [...d.querySelectorAll('.sheet-grid button')].filter(b => b.offsetParent);
+        const hs = rows.map(b => Math.round(b.getBoundingClientRect().height));
+        const xs = new Set(rows.map(b => Math.round(b.getBoundingClientRect().left)));
+        return { closes: d.querySelectorAll('[data-close]').length, x: d.querySelector('.sheet-head [data-close]')?.getAttribute('aria-label'), hs, xs: xs.size };
+      });
+      assert.equal(r.closes, 1);
+      assert.equal(r.x, 'Schließen');
+      assert.equal(new Set(r.hs).size, 1, 'Zeilenhöhen ' + r.hs);
+      assert.equal(r.xs, 1, 'Zeilen nicht bündig');
+      await q.click('#more-sheet [data-close]');
+      assert.ok(!(await q.evaluate(() => document.getElementById('more-sheet').open)));
+    });
+    await step('Gestaltung: Fenster schließen mit rundem × (44 px), Name „Schließen“ bleibt', async () => {
+      await q.evaluate(() => { setPortalAudience('teach'); refreshAudience(); showTeaching(contentList('listening')[0].id); });
+      const r = await q.evaluate(() => { const b = document.querySelector('#teaching-dialog .dialog-head [data-close]'); const x = b.getBoundingClientRect(); const h2 = parseFloat(getComputedStyle(document.querySelector('#teaching-dialog h2')).fontSize); const h3 = Math.max(...[...document.querySelectorAll('#teaching-dialog h3')].map(e => parseFloat(getComputedStyle(e).fontSize))); const p = Math.min(...[...document.querySelectorAll('#teaching-dialog p, #teaching-dialog .teaching-facts span')].map(e => parseFloat(getComputedStyle(e).fontSize))); return { w: x.width, h: x.height, name: b.textContent.trim(), h2, h3, p }; });
+      assert.ok(r.w >= 44 && r.h >= 44 && Math.abs(r.w - r.h) < 1, 'Größe ' + r.w + '×' + r.h);
+      assert.equal(r.name, 'Schließen');
+      assert.ok(r.h2 > r.h3, 'Fenstertitel ' + r.h2 + ' ≤ Abschnitt ' + r.h3);
+      assert.ok(r.p >= 13, 'Text ' + r.p + ' px');
+      await q.click('#teaching-dialog [data-close]');
+      await q.evaluate(() => { setPortalAudience('learn'); refreshAudience(); });
+    });
+    await step('Gestaltung: Zuordnen läuft immersiv wie Karten (×, Zähler, ohne Tab-Leiste), falsches Paar an den Feldern markiert', async () => {
+      await q.evaluate(() => { nav('lernen'); config.mode = 'match'; document.querySelector('[data-action="start"]').click(); });
+      const r = await q.evaluate(() => ({ imm: document.body.classList.contains('in-session'), x: !!document.querySelector('.session-top .close-btn'), tab: getComputedStyle(document.querySelector('.tabbar')).display, end: [...document.querySelectorAll('main .button')].some(b => /Runde beenden/.test(b.textContent)) }));
+      assert.ok(r.imm && r.x && !r.end, JSON.stringify(r));
+      assert.equal(r.tab, 'none');
+      const wrong = await q.evaluate(() => { const m = session.match; const [a, b] = m.words; document.querySelector(`[data-match-side="left"][data-match-id="${a.id}"]`).click(); document.querySelector(`[data-match-side="right"][data-match-id="${b.id}"]`).click(); return document.querySelectorAll('.match-tile.is-wrong').length; });
+      assert.equal(wrong, 2);
+      await q.click('.session-top .close-btn');
+    });
+    await step('Gestaltung: Rechtliches und theis-Logo am Computer nur einmal (Fußzeile)', async () => {
+      await q.setViewportSize({ width: 1280, height: 860 });
+      await q.evaluate(() => nav('start'));
+      const n = await q.evaluate(() => [...document.querySelectorAll('.brandmark')].filter(e => e.offsetParent).length);
+      assert.equal(n, 1);
+    });
+    await step('Gestaltung: iPad hochkant – Inhalt höchstens 720 px, Tab-Leiste als Kapsel höchstens 560 px, mittig', async () => {
+      await q.setViewportSize({ width: 834, height: 1194 });
+      await q.evaluate(() => nav('grammatik'));
+      const r = await q.evaluate(() => { const m = document.getElementById('main').getBoundingClientRect(), t = document.querySelector('.tabbar').getBoundingClientRect(); return { mw: m.width, ml: m.left, mr: innerWidth - m.right, tw: t.width, tl: t.left, tr: innerWidth - t.right }; });
+      assert.ok(r.mw <= 720 && Math.abs(r.ml - r.mr) < 2, JSON.stringify(r));
+      assert.ok(r.tw <= 560 && Math.abs(r.tl - r.tr) < 2, JSON.stringify(r));
+    });
+    await step('Gestaltung: Heft-Karten ohne Linien, Beamer-Fließtext ≥ 24 px (Stufe 1), Schrift ohne Wirkungsversprechen', async () => {
+      await q.setViewportSize({ width: 1440, height: 900 });
+      await q.evaluate(() => { document.documentElement.dataset.skin = 'heft'; openListening('g-ecco1-artikel-sg-l1'); });
+      const img = await q.evaluate(() => getComputedStyle(document.querySelector('.listen-sources, .tool-card')).backgroundImage);
+      assert.equal(img, 'none');
+      await q.evaluate(() => { document.documentElement.dataset.skin = 'daje'; document.getElementById('beamer-open').click(); });
+      const px = await q.evaluate(() => { const e = document.querySelector('.rule-card p'); return parseFloat(getComputedStyle(e).fontSize) * parseFloat(getComputedStyle(document.getElementById('main')).zoom || 1); });
+      assert.ok(px >= 24, 'Beamer-Text ' + px + ' px');
+      await q.evaluate(() => document.querySelector('[data-beamer="end"]')?.click());
+      assert.ok(!(await q.evaluate(() => fontList.some(f => /leicht lesbar/.test(f[1])))));
+    });
+    await t.ctx.close();
+  }
+
   await browser.close();
   server.close();
   if (problems.length) {

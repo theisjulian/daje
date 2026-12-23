@@ -97,7 +97,7 @@ let wsBook = { get: () => null, set() {} };
         : '';
     };
     $('main').innerHTML = `<div class="page">
-      <header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter, die bleiben.</h1><p>Wähle ein Lernjahr oder eine Liste. Dort suchst du dir Lektionen aus und übst.</p></header>
+      <header class="page-head place-head"><h1>Wortschatz</h1><p>Wähle ein Lernjahr oder eine Liste. Dort suchst du dir Lektionen aus und übst.</p></header>
       ${lead}
       ${group('Lernjahre', ['Lehrwerk'])}${group('Themenlisten', ['Themenliste'])}${group('Hörverstehen', ['Automatisch'])}
       <section class="lookup-grid">
