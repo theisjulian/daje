@@ -113,11 +113,13 @@
     t.levels = LEVELS.filter(l => t.cfg[l]);
     t.spec = l => ({ ...t.cfg[l] });
   });
-  // Typen mit Lese- bzw. Lückentext, für die ein echter Ausgangstext aus dem Netz taugt
+  // Typen mit Lese- bzw. Lückentext: Text neu geschrieben oder aus einem eigenen bzw. frei lizenzierten Text adaptiert
   const TEXTO = ['let-scelta', 'let-info', 'let-ricostruisci', 'str-articoli', 'str-aggettivi', 'str-pronomi', 'str-parola', 'str-verbi', 'str-scelta', 'str-trasforma'];
   // Prova-Nummer als kurzer Text („2“, bei B2-Hören „1/2“)
   const provaNo = (t, l) => String(t.cfg[l]?.prova ?? '').replace(/ \(.*$/, '').replace(' o ', '/');
   const typeById = id => TYPES.find(t => t.id === id);
+  // Freie Lizenzen, die Bearbeitung erlauben (mit Namensnennung); „eigen“ = selbst geschriebener Text der Lehrkraft
+  const LICENSES = { eigen: 'eigener Text der Lehrkraft', cc0: 'CC0', 'cc-by': 'CC BY', 'cc-by-sa': 'CC BY-SA' };
   const typesFor = level => TYPES.filter(t => t.levels.includes(level));
 
   const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
@@ -386,8 +388,20 @@
     // Adaptierter Text aus dem Netz: Quelle festhalten, Rechte gelten als ungeprüft
     const f = ai.fonte && typeof ai.fonte === 'object' ? ai.fonte : null;
     const furl = f && /^https:\/\/\S+$/.test(String(f.url || '').trim()) ? String(f.url).trim().slice(0, 500) : '';
-    const fonte =
-      f && (f.testata || f.titolo || furl)
+    // Text der Lehrkraft mit angegebener freier Lizenz: Quelle aus ihren Angaben, mit Namensnennung und Lizenz
+    const ownLic = inp.textSource === 'eigen' && LICENSES[inp.sourceLicense] && inp.sourceLicense !== 'eigen' ? LICENSES[inp.sourceLicense] : '';
+    const ourl = /^https:\/\/\S+$/.test(String(inp.sourceUrl || '').trim()) ? String(inp.sourceUrl).trim().slice(0, 500) : '';
+    const fonte = ownLic
+      ? {
+          kind: 'external',
+          citation: s(`Testo di base: ${[s(inp.sourceAuthor, 200), ourl || (f && s(f.testata, 200))].filter(Boolean).join(', ') || 'fonte indicata dall’insegnante'} · licenza ${ownLic}; ridotto e adattato per daje.`, 1000),
+          ...(ourl ? { url: ourl } : {}),
+          rights: 'cleared',
+          meta: Object.fromEntries([['url', ourl], ['author', s(inp.sourceAuthor, 300)], ['license', ownLic]].filter(([, v]) => v))
+        }
+      : inp.textSource === 'eigen' && inp.sourceLicense === 'eigen'
+        ? null
+        : f && (f.testata || f.titolo || furl)
         ? {
             kind: 'external',
             citation: s(`Testo tratto da: ${[f.autore, f.titolo ? '«' + f.titolo + '»' : '', f.testata, f.data].map(v => s(v, 200)).filter(Boolean).join(', ')}; ridotto e adattato per daje.`, 1000),
@@ -457,7 +471,9 @@
     const own = String(inp.theme || '').trim() && !inp.themeAuto;
     const theme = String(inp.theme || '').trim() || pool[Math.floor((inp.random ?? Math.random()) * pool.length)] || TEMI[0];
     const reading = !type.media && TEXTO.includes(type.id);
-    const src = reading ? inp.textSource || 'web' : null;
+    // Keine Texte aus dem Netz suchen lassen (Urheberrecht): neu geschrieben oder Text der Lehrkraft (eigen bzw. freie Lizenz).
+    const src = reading ? (inp.textSource === 'eigen' ? 'eigen' : 'frei') : null;
+    const lic = LICENSES[inp.sourceLicense] || '';
     return [
       String(command).trim(),
       '',
@@ -476,22 +492,27 @@
         .join('\n'),
       many ? `- Anzahl Übungen in „esercizi“: ${Math.min(3, Math.max(1, Number(inp.count) || 1))}` : null,
       type.media ? null : '- Thema: ' + theme + (own ? '' : ' (zufällig gewählt; nicht Schule, außer es passt ausdrücklich)'),
-      src === 'web'
-        ? '- Textgrundlage: Suche im Internet einen echten, aktuellen italienischen Text zum Thema (Zeitung, Zeitschrift, Institution, Kulturportal) und adaptiere ihn wie die CILS-Autoren: kürzen, vereinfachen, auf Niveau und Länge bringen, Aufgaben dazu schreiben. Gib die Quelle in „fonte“ an (Abschnitt 2). Findest du keinen passenden Text, schreib einen eigenen und lass „fonte“ weg.'
-        : src === 'eigen'
-          ? '- Textgrundlage: der Text unten von der Lehrkraft. Kürze und adaptiere ihn auf Niveau und Länge; gib in „fonte“ die Quelle an, soweit bekannt.'
-          : src === 'frei'
-            ? '- Textgrundlage: eigener, neu geschriebener Text (kein „fonte“).'
-            : null,
+      src === 'eigen'
+        ? '- Textgrundlage: der Text unten von der Lehrkraft (' + (lic ? lic : 'Rechte nicht angegeben') + '). Kürze und adaptiere ihn auf Niveau und Länge; gib in „fonte“ die Quelle an, soweit bekannt. Suche keine weiteren Texte im Internet.'
+        : src === 'frei'
+          ? '- Textgrundlage: eigener, neu geschriebener Text (kein „fonte“). Übernimm keine Texte aus dem Internet.'
+          : null,
       inp.note ? '- Hinweise der Lehrkraft: ' + String(inp.note).trim() : null,
-      src === 'eigen' ? '\n## Text der Lehrkraft (Grundlage)\n\n' + (inp.sourceUrl ? 'Quelle: ' + String(inp.sourceUrl).trim() + '\n\n' : '') + String(inp.sourceText || '').trim() : null,
+      src === 'eigen'
+        ? '\n## Text der Lehrkraft (Grundlage)\n\n' +
+          (inp.sourceUrl ? 'Quelle: ' + String(inp.sourceUrl).trim() + '\n' : '') +
+          (inp.sourceAuthor ? 'Urheber: ' + String(inp.sourceAuthor).trim() + '\n' : '') +
+          (lic ? 'Lizenz: ' + lic + '\n' : '') +
+          '\n' +
+          String(inp.sourceText || '').trim()
+        : null,
       type.media ? '\n## Transkript der Aufnahme (von der Lehrkraft, nicht verändern)\n\n' + String((inp.media && inp.media.transcript) || '').trim() : null
     ]
       .filter(x => x !== null)
       .join('\n');
   }
 
-  const api = { LEVELS, EXAM, PARTS, SHORT, TYPES, HEFT, SCRITTA_HEFT, TEMI, TEXTO, provaNo, typeById, typesFor, build, promptFor, gaps, spoken, mediaFrom };
+  const api = { LICENSES, LEVELS, EXAM, PARTS, SHORT, TYPES, HEFT, SCRITTA_HEFT, TEMI, TEXTO, provaNo, typeById, typesFor, build, promptFor, gaps, spoken, mediaFrom };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DajeCILS = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -499,7 +520,7 @@
 /* ---------- Oberfläche (nur im Browser) ---------- */
 if (typeof document !== 'undefined') {
   const CILS_KEY = 'daje-cils-v1';
-  const FORM0 = { level: 'B1', type: 'let-scelta', audience: 'adolescenti', count: 1, theme: '', note: '', answer: '', source: 'youtube', url: '', transcript: '', textSource: 'web', sourceText: '', sourceUrl: '' };
+  const FORM0 = { level: 'B1', type: 'let-scelta', audience: 'adolescenti', count: 1, theme: '', note: '', answer: '', source: 'youtube', url: '', transcript: '', textSource: 'frei', sourceText: '', sourceUrl: '', sourceAuthor: '', sourceLicense: '' };
   const cilsState = () => {
     const d = read(CILS_KEY, null);
     const st = d && Array.isArray(d.sets) ? d : { sets: [] };
@@ -507,6 +528,8 @@ if (typeof document !== 'undefined') {
     if (!DajeCILS.LEVELS.includes(st.form.level)) st.form.level = FORM0.level;
     if (!DajeCILS.typesFor(st.form.level).some(t => t.id === st.form.type)) st.form.type = DajeCILS.typesFor(st.form.level)[0].id;
     delete st.form.parts;
+    // Früher voreingestellt: „Echter Text aus dem Netz“ (entfernt, Urheberrecht) → neu geschrieben
+    if (st.form.textSource !== 'eigen') st.form.textSource = 'frei';
     return st;
   };
   let CILS = null;
@@ -583,16 +606,15 @@ if (typeof document !== 'undefined') {
         .map(([k, v]) => `<li><b>${esc(LBL[k] || k)}</b> ${esc(String(v))}</li>`)
         .join('') +
       (t.part === 'scrittura' && !DajeCILS.SCRITTA_HEFT.includes(f.level) ? '<li><b>Hinweis</b> Wortzahl als Richtwert (Schreibbogen dieses Niveaus lag nicht vor)</li>' : '');
+    const LIC = [['', 'Bitte wählen …'], ['eigen', 'Selbst geschrieben'], ['cc0', 'CC0 (gemeinfrei)'], ['cc-by', 'CC BY'], ['cc-by-sa', 'CC BY-SA']];
     const textSrc = DajeCILS.TEXTO.includes(t.id)
-      ? `<div class="cils-row"><span>Text</span><div class="pills">${[['web', 'Echter Text aus dem Netz'], ['eigen', 'Eigener Text oder Link'], ['frei', 'Frei geschrieben']].map(([v, l]) => `<button type="button" class="pill" data-cils-tsrc="${v}" aria-pressed="${f.textSource === v}">${l}</button>`).join('')}</div></div>
+      ? `<div class="cils-row"><span>Text</span><div class="pills">${[['frei', 'Neu geschrieben'], ['eigen', 'Eigener oder frei lizenzierter Text']].map(([v, l]) => `<button type="button" class="pill" data-cils-tsrc="${v}" aria-pressed="${f.textSource === v}">${l}</button>`).join('')}</div></div>
         <p class="small muted cils-tsrc-hint">${
-          f.textSource === 'web'
-            ? 'Wie bei den CILS-Autoren: Die KI sucht einen echten Artikel zum Thema, kürzt und adaptiert ihn und nennt die Quelle. Das klappt nur mit Websuche (z. B. ChatGPT mit Suche, Gemini, Claude mit Websuche). Für den Unterricht in Ordnung; vor „Für alle freigeben“ Rechte prüfen.'
-            : f.textSource === 'eigen'
-              ? 'Füge einen Text oder Ausschnitt ein, den die KI kürzt und auf Niveau bringt.'
-              : 'Die KI schreibt einen eigenen, neuen Text.'
+          f.textSource === 'eigen'
+            ? 'Nur Texte, die du selbst geschrieben hast oder die unter einer freien Lizenz stehen (CC0, CC BY, CC BY-SA). Die KI kürzt den Text und bringt ihn auf Niveau; Urheber, Quelle und Lizenz stehen dann auf dem Blatt. Zeitungsartikel und andere Texte ohne freie Lizenz bitte nicht verwenden.'
+            : 'Die KI schreibt einen eigenen, neuen Text zum Thema. So sind die Rechte am Text klar.'
         }</p>
-        ${f.textSource === 'eigen' ? `<label class="field">Ausgangstext<textarea data-cils-f="sourceText" rows="5" placeholder="Artikel oder Ausschnitt hier einfügen">${esc(f.sourceText)}</textarea></label><label class="field">Quelle (Link, optional)<input data-cils-f="sourceUrl" value="${esc(f.sourceUrl)}" placeholder="https://…" inputmode="url"></label>` : ''}`
+        ${f.textSource === 'eigen' ? `<label class="field">Ausgangstext<textarea data-cils-f="sourceText" rows="5" placeholder="Eigenen oder frei lizenzierten Text hier einfügen">${esc(f.sourceText)}</textarea></label><div class="cils-lic"><label class="field">Rechte am Text<select data-cils-f="sourceLicense">${LIC.map(([v, l]) => `<option value="${v}" ${f.sourceLicense === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>${f.sourceLicense && f.sourceLicense !== 'eigen' ? `<label class="field">Urheber·in (Namensnennung)<input data-cils-f="sourceAuthor" value="${esc(f.sourceAuthor)}" placeholder="z. B. Name, Wikipedia-Autor·innen"></label><label class="field">Quelle (Link)<input data-cils-f="sourceUrl" value="${esc(f.sourceUrl)}" placeholder="https://…" inputmode="url"></label>` : ''}</div>` : ''}`
       : '';
     const many = !t.media && !['scrittura', 'orale'].includes(t.part);
     if (t.media)
@@ -636,7 +658,7 @@ if (typeof document !== 'undefined') {
 
   const cilsInput = () => {
     const f = CILS.form;
-    return { level: f.level, type: f.type, audience: f.audience, count: f.count, theme: f.theme, note: f.note, textSource: f.textSource, sourceText: f.sourceText, sourceUrl: f.sourceUrl, media: { source: f.source, url: f.url, transcript: f.transcript } };
+    return { level: f.level, type: f.type, audience: f.audience, count: f.count, theme: f.theme, note: f.note, textSource: f.textSource, sourceText: f.sourceText, sourceUrl: f.sourceUrl, sourceAuthor: f.sourceAuthor, sourceLicense: f.sourceLicense, media: { source: f.source, url: f.url, transcript: f.transcript } };
   };
 
   async function cilsCopy() {
@@ -831,6 +853,8 @@ if (typeof document !== 'undefined') {
     if (!k || !CILS) return;
     CILS.form[k] = e.target.value;
     cilsSave();
+    // Lizenz gewählt: Felder für Namensnennung und Quelle ein- bzw. ausblenden
+    if (k === 'sourceLicense') cilsPage();
   });
 
   {

@@ -104,7 +104,7 @@
     const list = all.filter(x => x.level === st.level);
     $('breadcrumb').textContent = 'Prüfungstraining';
     $('main').innerHTML = `<div class="page pt-page">
-      <header class="page-head"><div class="eyebrow">CILS · Università per Stranieri di Siena</div><h1>Prüfungstraining</h1><p>Übungen im Format der CILS-Prüfung, nach Niveau und Prüfungsteil: Hören, Lesen, Sprachstrukturen, Schreiben und Sprechen. Alle Texte sind neu geschrieben, keine Originalaufgaben.</p></header>
+      <header class="page-head"><div class="eyebrow">CILS · Università per Stranieri di Siena</div><h1>Prüfungstraining</h1><p>Übungen im Format der CILS-Prüfung, nach Niveau und Prüfungsteil: Hören, Lesen, Sprachstrukturen, Schreiben und Sprechen. Die Texte sind neu geschrieben oder aus eigenen bzw. frei lizenzierten Texten adaptiert (Quelle auf dem Blatt). Keine Originalaufgaben.</p></header>
       <div class="cils-levels pt-levels" role="tablist" aria-label="Niveau">${DajeCILS.LEVELS.map(l => `<button role="tab" aria-selected="${st.level === l}" data-pt-level="${l}"><b>${l}</b><small>${count(l) ? plural(count(l), 'Übung', 'Übungen') : '–'}</small></button>`).join('')}</div>
       ${teach ? `<div class="pt-teach glass"><div><b>Übungen erstellen und zu Prüfungen bündeln</b><small>Einzelne Prove mit KI erstellen, hier daraus eine ganze Übungsprüfung im Aufbau des Hefts zusammenstellen.</small></div><div class="pt-teach-act"><button class="button primary" data-nav="cils">CILS-Aufgaben erstellen</button><button class="button secondary" data-pt-build>Prüfung zusammenstellen</button></div></div>` : ''}
       ${teach && ptBuild && ptBuild.level === st.level ? buildHTML() : ''}

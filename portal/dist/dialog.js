@@ -270,7 +270,9 @@ function hbPaginate() {
       if (list && used + bh > cap && last.box === 'list' && (last.node.classList?.contains('hb-q') || last.node.classList?.contains('hb-reading')) && !b[0].brk) {
         const pre = b.slice(0, -1).reduce((s, x) => s + x.h, 0);
         const room = cap - used - pre;
-        if (room > Math.max(90, cap * 0.18) || bh > cap * 0.9) {
+        // Kurze Übungen (bis knapp die Hälfte einer Seite) bleiben zusammen: lieber auf die nächste Seite als zerteilt.
+        const short = last.h <= (INNER - footH - runH) * 0.45;
+        if ((room > Math.max(90, cap * 0.18) && !short) || bh > cap * 0.9) {
           const parts = splitQ(last, cur.length || used ? room : cap - pre);
           if (parts) {
             b = [...b.slice(0, -1), parts[0]];
@@ -313,7 +315,8 @@ function hbPaginate() {
     return { out, fill: used / cap };
   };
   let plan = split(measure());
-  if (plan.out.length > 1 && plan.fill < 0.35) {
+  // Verdichtet probieren, sobald es mehr als eine Seite ist; nur übernehmen, wenn es Seiten spart (Kopierkosten).
+  if (plan.out.length > 1) {
     hb.classList.add('dense');
     const dense = split(measure());
     if (dense.out.length < plan.out.length) plan = dense;

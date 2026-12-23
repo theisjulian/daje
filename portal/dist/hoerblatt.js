@@ -82,7 +82,8 @@ function hbBody(q, t, sol) {
     case 'gap_choice':
       return `<p class="hb-gap">${gapHTML(q.text, id => {
         const g = q.gaps.find(v => v.id === id);
-        return `<span class="hb-gc">${[...g.options].sort((a, b) => a.localeCompare(b)).map(o => `<span class="${sol && o === g.answer ? 'ok' : ''}">${esc(o)}</span>`).join('<i>/</i>')}</span>`;
+        // Klammern als echter Text (nicht ::before/::after): Die PDF-Ausgabe zeigte sonst „()“ vor den Möglichkeiten.
+        return `<span class="hb-gc hb-gc-t"><i class="hb-gc-p">(</i>${[...g.options].sort((a, b) => a.localeCompare(b)).map(o => `<span class="${sol && o === g.answer ? 'ok' : ''}">${esc(o)}</span>`).join('<i>/</i>')}<i class="hb-gc-p">)</i></span>`;
       })}</p>`;
     case 'note_fill':
       return `<ul class="hb-notes">${hbGaps(q, sol, q.gaps).split('\n').filter(l => l.trim()).map(l => `<li>${l}</li>`).join('')}</ul>`;

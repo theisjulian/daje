@@ -168,9 +168,21 @@ const p = C.promptFor('# Grundregeln', '# Typ', { level: 'B2', type: 'str-verbi'
 assert.ok(p.includes('CILS DUE-B2') && p.includes('congiuntivo') && p.includes('Anzahl Übungen in „esercizi“: 2') && p.includes('Thema: sport') && p.includes('Erwachsene') && p.includes('Prova n. 2'));
 const themes = new Set([0, 0.2, 0.4, 0.6, 0.8, 0.99].map(r => C.promptFor('', '', { level: 'B1', type: 'let-scelta', random: r }).match(/- Thema: ([^(\n]+)/)[1].trim()));
 assert.ok(themes.size >= 5, 'Themen wechseln');
-assert.ok(C.promptFor('', '', { level: 'B1', type: 'let-scelta' }).includes('Suche im Internet'));
+// Keine Texte aus dem Netz (Urheberrecht): Vorgabe ist ein neu geschriebener Text, auch für alte Einstellungen „web“
+assert.ok(!C.promptFor('', '', { level: 'B1', type: 'let-scelta' }).includes('Suche im Internet'));
+assert.ok(C.promptFor('', '', { level: 'B1', type: 'let-scelta' }).includes('neu geschriebener Text'));
+assert.ok(C.promptFor('', '', { level: 'B1', type: 'let-scelta', textSource: 'web' }).includes('neu geschriebener Text'));
 const pe = C.promptFor('', '', { level: 'B1', type: 'let-scelta', textSource: 'eigen', sourceText: 'Il mio testo.', sourceUrl: 'https://example.org' });
 assert.ok(pe.includes('Il mio testo.') && pe.includes('Quelle: https://example.org'));
+// Frei lizenzierter Text: Urheber und Lizenz im Auftrag und als Quelle auf dem Blatt (Namensnennung)
+const pl = C.promptFor('', '', { level: 'B1', type: 'let-scelta', textSource: 'eigen', sourceText: 'Testo libero.', sourceUrl: 'https://example.org/t', sourceAuthor: 'Anna Rossi', sourceLicense: 'cc-by' });
+assert.ok(pl.includes('Lizenz: CC BY') && pl.includes('Urheber: Anna Rossi'));
+const lic = make('let-scelta', 'B1', null, {});
+const licB = C.build({ esercizi: [sample(C.typeById('let-scelta'), 'B1')] }, { level: 'B1', type: 'let-scelta', id, textSource: 'eigen', sourceLicense: 'cc-by', sourceAuthor: 'Anna Rossi', sourceUrl: 'https://example.org/t' });
+const ls = licB.items[0].pkg.sources.find(z => z.kind === 'external');
+assert.ok(ls && ls.rights === 'cleared' && ls.citation.includes('Anna Rossi') && ls.citation.includes('CC BY') && ls.url === 'https://example.org/t');
+assert.ok(validatePackage(licB.items[0].pkg).ok);
+assert.ok(lic.items.length);
 const pa = C.promptFor('# Grundregeln', '# Typ', { level: 'A2', type: 'asc-completa', media: { transcript } });
 assert.ok(pa.includes('lacune: 14') && pa.includes('Giulia: Va bene') && !pa.includes('- Thema:'));
 console.log('CILS passed.');

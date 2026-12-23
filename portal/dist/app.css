@@ -12632,3 +12632,108 @@ html.native-app :is(a, button, [role='button'], [role='tab'], summary, label, .p
 .today-ring small { max-width: 74px; line-height: 1.2; text-align: center; }
 /* Startseite: Vorschläge füllen die Breite (zwei Karten nicht in drei Spalten) */
 .page:has(> .today) > .next-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* ===== Build 8 · Lehrkraft: Beamer, Live-Übersicht, Mappe, Klassenlink (7k-b8-lehrkraft) ===== */
+/* Beamer: Lücken nummeriert, Lösungen groß und grün in den Lücken, Lösungskasten in Textgröße */
+.bm-gapno { display: none; }
+html.is-beamer .bm-gapno {
+  display: inline-block; box-sizing: border-box; min-width: 1.5em; height: 1.5em; line-height: 1.5em; margin: 0 0.3em 0 0.1em; padding: 0 0.25em; overflow: visible;
+  border-radius: 0.45em; background: var(--label); color: var(--canvas, #fff); font-size: 0.72em; font-weight: 750; text-align: center; vertical-align: 0.2em; font-variant-numeric: tabular-nums;
+}
+html.is-beamer input.gap.bm-sol::placeholder { color: color-mix(in srgb, var(--green) 72%, var(--label)); opacity: 1; font-weight: 700; }
+html.is-beamer input.gap.bm-sol:placeholder-shown { border-color: var(--green); background: color-mix(in srgb, var(--green) 10%, transparent); }
+html.is-beamer .q-key { font-size: 1.05em; line-height: 1.6; padding: 14px 18px; color: var(--label); }
+/* Private Notiz und „Neue Runde“ nie am Beamer */
+html.is-beamer .note-card,
+html.is-beamer .session-actions:has([data-portal='reset-listening']) { display: none !important; }
+/* Kontrast am Beamer ≥ 7:1 (helle Klassenzimmer): Hilfsfarben auf Textfarbe, Chips mit Rand statt Pastell */
+html.is-beamer #main { --label-2: color-mix(in srgb, var(--label) 86%, transparent); }
+html.is-beamer :is(.chip-plain, .gr-level) { background: transparent !important; color: var(--label) !important; box-shadow: inset 0 0 0 1.5px currentColor; }
+html.is-beamer :is(.back-link, .eyebrow, .q-type, .q-num, #check-hint, #listen-answer-count) { color: var(--label) !important; }
+/* Gedrückter Lösungsknopf bleibt beim Überfahren blau */
+html.is-beamer .beamer-bar button.is-key[aria-pressed='true'],
+html.is-beamer .beamer-bar button.is-key[aria-pressed='true']:hover { background: var(--blue); color: #fff; }
+html.is-beamer .beamer-bar button.is-key[aria-pressed='true']:hover { background: color-mix(in srgb, var(--blue) 86%, #000); }
+/* Leiste nach einem Mausklick wieder zurückhaltend (nur Tastaturfokus hält sie deckend); oben Platz für die Leiste */
+html.is-beamer .beamer-bar:focus-within:not(:has(:focus-visible)):not(:hover) { opacity: 0.55; }
+html.is-beamer .workspace { padding-top: clamp(64px, 9vh, 84px) !important; }
+/* iPad hochkant: Beamer-Knopf ab 768 px */
+@media (min-width: 768px) { html[data-audience='teach'] #beamer-open { display: inline-flex; } }
+
+/* Live-Übersicht: nummerierte Schritte mit Legende (nicht nur Farbe), Fehler je Lücke lesbar */
+.kl-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.kl-steps li { flex: 1 1 22px; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; background: var(--fill-2, var(--fill)); color: var(--label-2); font-size: 11px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.kl-steps li.good { background: color-mix(in srgb, var(--green) 26%, transparent); color: var(--label); box-shadow: inset 0 -3px 0 var(--green); }
+.kl-steps li.mid { background: color-mix(in srgb, var(--orange) 26%, transparent); color: var(--label); box-shadow: inset 0 -3px 0 var(--orange); }
+.kl-steps li.low { background: color-mix(in srgb, var(--red) 22%, transparent); color: var(--label); box-shadow: inset 0 -3px 0 var(--red); }
+.kl-steps li.started { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--blue) 22%, transparent) 0 4px, transparent 4px 8px); color: var(--label); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent); }
+.kl-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: 13px; color: var(--label-2); }
+.kl-key span { display: inline-flex; align-items: center; gap: 6px; }
+.kl-key i { width: 18px; height: 12px; border-radius: 4px; background: var(--fill-2, var(--fill)); }
+.kl-key i.good { background: color-mix(in srgb, var(--green) 26%, transparent); box-shadow: inset 0 -3px 0 var(--green); }
+.kl-key i.mid { background: color-mix(in srgb, var(--orange) 26%, transparent); box-shadow: inset 0 -3px 0 var(--orange); }
+.kl-key i.low { background: color-mix(in srgb, var(--red) 22%, transparent); box-shadow: inset 0 -3px 0 var(--red); }
+.kl-key i.started { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--blue) 22%, transparent) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent); }
+.kl-sortlabel { align-self: center; font-size: 13px; color: var(--label-2); margin-right: 2px; }
+.kl-hard .kl-hard-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 14px; }
+.kl-hard-task h3 { margin: 0 0 6px; font-size: 1rem; }
+.kl-hard-task h3 small { font-weight: 500; color: var(--label-2); font-size: 0.85em; margin-left: 4px; }
+.kl-hard-task ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.kl-hard-task ol > li { padding: 10px 12px; border-radius: 12px; background: var(--fill); border-left: 3px solid var(--red); }
+.kl-hard-task p { margin: 0; }
+.kl-hard-where { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--label-2); }
+.kl-hard-ctx { margin: 2px 0 4px !important; font-size: 1rem; line-height: 1.45; }
+.kl-hard-sol b { color: color-mix(in srgb, var(--green) 70%, var(--label)); }
+.kl-hard-n { font-size: 14px; color: var(--label-2); }
+.kl-hard-n q { color: var(--label); font-weight: 650; quotes: '«' '»'; }
+.kl-hard-bad { color: var(--label); font-weight: 700; }
+.kl-beamnote { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--fill); font-size: 14px; color: var(--label); }
+html.is-beamer .kl-live .kl-tile small,
+html.is-beamer .kl-live .kl-key,
+html.is-beamer .kl-live .kl-summary { color: var(--label); }
+
+/* Unterrichtsmappe: Tippflächen ≥ 44 px (Touch) bzw. 36 px (Maus), Aktionsleiste unten fest, Rückgängig */
+#ws-dialog .ws-items .ws-acts button { min-width: 36px; min-height: 36px; padding: 0; display: inline-grid; place-items: center; border-radius: 10px; font-size: 17px; }
+#ws-dialog .ws-items .ws-acts button:not(:disabled):hover { background: var(--fill); }
+@media (pointer: coarse) { #ws-dialog .ws-items .ws-acts button { min-width: 44px; min-height: 44px; } }
+#ws-dialog .ws-bar { position: sticky; bottom: -27px; z-index: 2; margin: 14px -27px -27px; padding: 12px 27px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--glass-solid, var(--canvas)); border-top: 1px solid var(--hairline); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+#ws-dialog .ws-bar [data-ws-clear] { order: -1; }
+.ws-undo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--fill); }
+.ws-undo span { margin-right: auto; }
+
+/* Aufgabenliste der Lernenden: Thema bei Grammatik, Wortfortschritt bei Wortlisten */
+.hw-text .hw-topic { color: var(--label); font-size: 13.5px; }
+.hw-words { display: grid; gap: 4px; margin-top: 6px; }
+.hw-wbar { display: block; height: 6px; border-radius: 99px; background: var(--fill-2, var(--fill)); overflow: hidden; max-width: 260px; }
+.hw-wbar i { display: block; height: 100%; border-radius: inherit; background: var(--green); }
+.hw-next-words { justify-content: center; text-align: center; margin: 10px 0 0; border-top: 0; padding-top: 0; }
+.hw-next-words > span { margin: 0; }
+
+/* Startseite Lehrkräfte: Hinweis zur Freischaltung, Raster ohne Lücke */
+.kpi-login .kpi-note { display: block; margin-top: 4px; font-size: 13px; color: var(--label-2); }
+@media (min-width: 1101px) {
+  .tdash-grid .tdc-material { grid-column: span 4; }
+  .tdash-grid .tdc-material .tdc-body { grid-template-columns: minmax(0, 1fr); }
+  .tdash-grid .tdc-recent { grid-column: 1 / -1; }
+}
+/* CILS: Felder für Lizenz und Namensnennung */
+.cils-lic { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+/* Arbeitsblatt der Mappe (mehrere Übungen): kompakter Fließsatz, Übungstitel und Thema in einer Zeile */
+#teaching-print .hb.hb-flow .hb-phase.hb-ex-title { margin: 12px 0 5px; padding-bottom: 3px; flex-wrap: nowrap; align-items: center; gap: 8px; }
+#teaching-print .hb.hb-flow .hb-list > .hb-phase.hb-ex-title:first-child { margin-top: 2px; }
+#teaching-print .hb.hb-flow .hb-ex-title small { flex: 1 1 auto; flex-basis: auto; margin-left: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+#teaching-print .hb.hb-flow .hb-exn { min-width: 22px; height: 22px; font-size: 10pt; border-radius: 6px; }
+#teaching-print .hb.hb-flow .hb-q { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 0; }
+#teaching-print .hb.hb-flow .hb-qh { margin-bottom: 2px; }
+#teaching-print .hb.hb-flow .hb-gap { line-height: 1.85; }
+#teaching-print .hb.hb-flow .hb-rule { padding: 6px 10px 4px; }
+/* Auswahl-Lücken im Druck: Klammern als Text, gut lesbar (PDF zeigte „()“ vor den Möglichkeiten) */
+#teaching-print .hb-gc.hb-gc-t::before,
+#teaching-print .hb-gc.hb-gc-t::after { content: none; }
+#teaching-print .hb-gc.hb-gc-t i { color: #555; }
+/* Dunkel: helleres Blau braucht eine dunklere Fläche für weiße Schrift (≥ 4,5:1, auch beim Überfahren) */
+:root[data-theme='dark'].is-beamer .beamer-bar button.is-key[aria-pressed='true'],
+:root[data-theme='dark'].is-beamer .beamer-bar button.is-key[aria-pressed='true']:hover { background: color-mix(in srgb, var(--blue) 58%, #000); }
+/* Beamer-Knopf im Kasten „Für den Unterricht“ nur dort, wo die Kopfzeile keinen hat (iPad hochkant) */
+.teacher-actions .bm-enter { display: none; }
+@media (min-width: 768px) and (max-width: 860px) { html[data-audience='teach'] .teacher-actions .bm-enter { display: inline-flex; } }

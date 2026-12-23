@@ -644,7 +644,9 @@ async function step(name, fn) {
     assert.equal(await pp.locator('.kl-table tbody tr').count(), 2);
     assert.match(await pp.textContent('.kl-table'), /Lena K\./);
     assert.match(await pp.textContent('.kl-table tbody tr >> nth=0'), /6\/12/);
-    assert.match(await pp.textContent('.kl-hard'), /häufig falsch/);
+    // Build 8: Fehler je Lücke, lesbar statt Roh-JSON („Lücke 1 … 2 von 2 falsch · häufig: lo“)
+    assert.match(await pp.textContent('.kl-hard'), /Lücke \d[\s\S]*\d+ von \d+ falsch · häufig:/);
+    assert.ok(!/[{}]/.test(await pp.textContent('.kl-hard')));
     await pp.evaluate(() => { clearTimeout(klTimer); ACC.user = null; sb = null; setPortalAudience('learn'); refreshAudience(); });
   });
 

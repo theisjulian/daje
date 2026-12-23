@@ -385,7 +385,8 @@ document.addEventListener('keydown', e => {
     bar.querySelector('[data-beamer="minus"]').disabled = level === 0;
     bar.querySelector('[data-beamer="plus"]').disabled = level === ZOOM.length - 1;
   };
-  const wide = matchMedia('(min-width: 861px)');
+  // ab 768 px: auch iPad hochkant (AirPlay-Spiegelung am Ständer)
+  const wide = matchMedia('(min-width: 768px)');
   function enter() {
     if (root.classList.contains('is-beamer') || !wide.matches) return;
     apply();
@@ -436,6 +437,82 @@ document.addEventListener('keydown', e => {
   document.addEventListener('webkitfullscreenchange', onFs);
   // Wechsel zur Ansicht für Lernende beendet die Beamer-Ansicht.
   new MutationObserver(() => root.dataset.audience !== 'teach' && leave()).observe(root, { attributes: true, attributeFilter: ['data-audience'] });
+})();
+
+/* ===== Beamer · Lösungen für die Klasse (Build 8, Lehrkraft) =====
+   Mit „Lösungen einblenden“ stehen die Lösungen am Beamer direkt in den (nummerierten) Lücken, groß und grün;
+   der Hinweis „Lösungen erscheinen nach der Korrektur“ wird dann ersetzt. Dazu „Zur Übung“ in der Beamer-Leiste
+   (Merkkasten füllt sonst den ersten Bildschirm) und Fokus nach einem Klick in der Leiste zurück auf die Seite. */
+(() => {
+  const root = document.documentElement;
+  const main = document.getElementById('main');
+  if (!main) return;
+  const keyOn = () => typeof teacherKeyVisible !== 'undefined' && teacherKeyVisible && typeof isTeacher === 'function' && isTeacher();
+  const HINT_ON = 'Lösungen sind eingeblendet.';
+  let busy = false;
+  function sync() {
+    if (busy) return;
+    busy = true;
+    try {
+      const beam = root.classList.contains('is-beamer');
+      const on = keyOn();
+      const x = typeof openedListening !== 'undefined' && typeof findTask === 'function' && view === 'hoeruebung' ? findTask(openedListening) : null;
+      main.querySelectorAll('#listening-form input.gap[data-listen-part][data-part]').forEach(inp => {
+        // Nummer vor der Lücke (wie „1: …“ im Lösungskasten), nur am Beamer sichtbar (CSS)
+        const n = (/(\d+)/.exec(inp.getAttribute('aria-label') || '') || [])[1];
+        if (beam && n && !(inp.previousElementSibling && inp.previousElementSibling.classList.contains('bm-gapno'))) inp.insertAdjacentHTML('beforebegin', `<span class="bm-gapno" aria-hidden="true">${n}</span>`);
+        const q = x && x.questions.find(z => z.id === inp.dataset.listenPart);
+        const g = q && q.gaps && q.gaps.find(z => z.id === inp.dataset.part);
+        const sol = g ? (g.acceptedAnswers ? g.acceptedAnswers[0] : g.answer) : '';
+        if (beam && on && sol) {
+          if (!inp.hasAttribute('data-bm-ph')) inp.setAttribute('data-bm-ph', inp.getAttribute('placeholder') || '');
+          inp.setAttribute('placeholder', sol);
+          inp.classList.add('bm-sol');
+        } else if (inp.hasAttribute('data-bm-ph')) {
+          const ph = inp.getAttribute('data-bm-ph');
+          ph ? inp.setAttribute('placeholder', ph) : inp.removeAttribute('placeholder');
+          inp.removeAttribute('data-bm-ph');
+          inp.classList.remove('bm-sol');
+        }
+      });
+      // Kein widersprüchlicher Hinweis, solange die Lösungen eingeblendet sind
+      const hint = document.getElementById('check-hint');
+      if (hint) {
+        if (on && hint.textContent !== HINT_ON && !hint.hasAttribute('data-bm-was')) {
+          hint.setAttribute('data-bm-was', hint.textContent);
+          hint.textContent = HINT_ON;
+        } else if (!on && hint.hasAttribute('data-bm-was')) {
+          hint.textContent = hint.getAttribute('data-bm-was');
+          hint.removeAttribute('data-bm-was');
+        }
+      }
+      // „Zur Übung“ in der Beamer-Leiste, wenn es eine Übung unter dem Merkkasten gibt
+      const bar = document.querySelector('.beamer-bar');
+      if (bar) {
+        let j = bar.querySelector('[data-bm-jump]');
+        if (!j) {
+          bar.insertAdjacentHTML('afterbegin', '<button type="button" data-bm-jump hidden>Zur Übung</button>');
+          j = bar.querySelector('[data-bm-jump]');
+        }
+        j.hidden = !main.querySelector('.l-tasks #listening-form');
+      }
+    } finally {
+      busy = false;
+    }
+  }
+  new MutationObserver(sync).observe(main, { childList: true, subtree: true });
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('.beamer-bar button');
+    if (!b) return;
+    if (b.hasAttribute('data-bm-jump')) {
+      const t = main.querySelector('.l-tasks .tasks-head') || main.querySelector('.l-tasks');
+      t && t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    }
+    // Maus-Klick: Leiste nicht dauerhaft deckend lassen (sie verdeckt sonst Text oben rechts)
+    if (e.detail > 0) setTimeout(() => b.blur(), 0);
+    setTimeout(sync, 0);
+  });
 })();
 
 /* ===== Design-Runde 4: Kopfzeile mit Material erst beim Scrollen (22.12.2026) =====

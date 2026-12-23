@@ -41,10 +41,19 @@ function hwResolve(key) {
   return x ? { key, kind, x } : null;
 }
 const HW_KIND = { listening: 'Hörübung', grammar: 'Grammatik', vocabulary: 'Wortliste' };
+/* Wortliste: erledigt, wenn 80 % der Wörter geprüft geübt sind (Schreiben, Auswählen, Zuordnen, Gemischt).
+   Karten mit „Gewusst“ sind Selbsteinschätzung und zählen hier nicht (EMPIRIE: Selbsteinschätzung überschätzt). */
+function hwWords(x) {
+  const seen = x.entries.filter(w => {
+    const r = records[x.id + '-' + w.id];
+    return r && r.method !== 'self';
+  }).length;
+  return { seen, need: Math.ceil(x.entries.length * 0.8), total: x.entries.length };
+}
 function hwDone(r) {
   if (r.kind === 'listening' || r.kind === 'grammar') return lessonStatus(r.x).done;
-  const seen = r.x.entries.filter(w => records[r.x.id + '-' + w.id]).length;
-  return seen >= Math.ceil(r.x.entries.length * 0.8);
+  const w = hwWords(r.x);
+  return w.seen >= w.need;
 }
 /* Eigene Übungen, die mit einem Link oder einer Sitzung kommen, wie „Mit Klasse teilen“ speichern. */
 function klStorePackages(list) {
@@ -74,8 +83,11 @@ function hwShow(code) {
   klRememberCtx();
   nav('aufgabe');
 }
-/* Kompatibilität: Knöpfe „Zur Hausaufgabe“ gibt es nicht mehr; gesammelt wird in der Unterrichtsmappe. */
-const hwButton = () => '';
+/* „Link für die Klasse“ im Kasten „Für den Unterricht“ einer Übung (Hausaufgabe oder Stunde): öffnet das
+   Klassenlink-Fenster nur für diese Übung; die Unterrichtsmappe bleibt unberührt. */
+const hwButton = key => (typeof isTeacher === 'function' && isTeacher() && !(typeof EMBED !== 'undefined' && EMBED) && /^[lg]:/.test(key || '') ? `<button class="button primary kl-one" data-kl-one="${esc(key.slice(2))}">Link für die Klasse</button><button class="button secondary bm-enter" data-bm-enter>Beamer-Ansicht</button>` : '');
+// iPad hochkant (768–860 px): Kopfzeile ohne Beamer-Knopf, daher hier im Kasten „Für den Unterricht“
+document.addEventListener('click', e => e.target.closest?.('[data-bm-enter]') && document.getElementById('beamer-open')?.click());
 
 /* ---------- Aufgabenliste (Lernende) ---------- */
 function taskListHTML(rows, { title, name, extra = '' }) {
@@ -91,7 +103,10 @@ function taskListHTML(rows, { title, name, extra = '' }) {
           r.kind !== 'vocabulary'
             ? `<button class="button ${ok ? 'secondary' : 'primary'}" data-lesson="${esc(r.x.id)}">${ok ? 'Noch einmal' : r.kind === 'grammar' ? 'Üben' : 'Anhören'}</button>`
             : `<button class="button ${ok ? 'secondary' : 'primary'}" data-vocab-set="${esc(r.x.id)}">${ok ? 'Wiederholen' : 'Üben'}</button>`;
-        return `<li class="${ok ? 'is-done' : ''}"><span class="hw-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="hw-text"><b>${esc(r.x.title)}</b><small><span>${HW_KIND[r.kind]}</span> · ${esc(portalLang(r.x.language))} · ${esc(r.x.level)}${ok ? ' · <span>erledigt</span>' : ''}</small></span>${action}</li>`;
+        const sub = r.kind === 'grammar' && r.x.grammar ? `<small class="hw-topic" lang="${esc(r.x.language)}">${esc(r.x.grammar.topicTitle)}</small>` : '';
+        const words = r.kind === 'vocabulary' ? hwWords(r.x) : null;
+        const wbar = words ? `<span class="hw-words"><span class="hw-wbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round((100 * words.seen) / (words.need || 1)))}%"></i></span><small>${words.seen} von ${words.total} Wörtern geübt · erledigt ab ${words.need}</small></span>` : '';
+        return `<li class="${ok ? 'is-done' : ''}"><span class="hw-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="hw-text"><b>${esc(r.x.title)}</b>${sub}<small><span>${HW_KIND[r.kind]}</span> · ${esc(portalLang(r.x.language))} · ${esc(r.x.level)}${ok ? ' · <span>erledigt</span>' : ''}</small>${wbar}</span>${action}</li>`;
       })
       .join('')}</ol>
   </div>`;
@@ -138,9 +153,10 @@ function klPage() {
   if (!klCur.participant) {
     $('main').innerHTML = `<div class="page kl-join"><header class="page-head"><div class="eyebrow">Klassensitzung</div><h1>${esc(klCur.title || 'Aufgaben für die Stunde')}</h1><p><span>${plural(klCur.items.length, 'Aufgabe', 'Aufgaben')}${klCur.language ? ' · ' + esc(portalLang(klCur.language)) : ''}</span><br><span>Trag deinen Namen ein, damit deine Lehrkraft sieht, wie weit du bist.</span></p></header>
       <form id="kl-join" class="kl-form glass" novalidate>
-        <label class="field">Dein Name<input id="kl-first" autocomplete="name" maxlength="40" required></label>
+        <label class="field">Dein Name<input id="kl-first" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" required placeholder="z. B. Mia G." aria-describedby="kl-name-hint"></label>
+        <p class="small muted" id="kl-name-hint">Vorname oder Spitzname genügt, z. B. mit dem ersten Buchstaben des Nachnamens.</p>
         <button class="button primary large" type="submit">Los geht’s</button>
-        <p class="small muted">Gespeichert werden nur dein Name und deine Ergebnisse in dieser Sitzung, für deine Lehrkraft. Nach 30 Tagen ist die Sitzung abgelaufen.</p>
+        <p class="small muted">Gespeichert werden dein Name, deine Antworten (auch geschriebene Sätze) und deine Ergebnisse in dieser Sitzung. Sehen kann sie nur deine Lehrkraft. Die Sitzung läuft 30 Tage; deine Lehrkraft kann sie jederzeit löschen.</p>
         <p class="small" id="kl-msg" role="status"></p>
       </form></div>`;
     return;
@@ -175,8 +191,21 @@ async function klReport(taskId, done) {
   const st = portalProfile().listening[taskId] || {};
   const graded = x.questions.filter(GRADED);
   const per = {};
+  // Je Frage: richtig/falsch, Rohantwort (gekürzt) und bei Lückentexten u. Ä. je Teil `u` ({Lücke: 1 | falsche Eingabe | 0}),
+  // damit die Übersicht der Lehrkraft Fehler je Lücke zeigt (bleibt im bisherigen JSON-Feld answers, keine neue Spalte).
   graded.forEach(q => {
-    per[q.id] = { ok: !!TheisContent.assessAnswer(q, st.answers?.[q.id]), a: String(st.answers?.[q.id] ?? '').slice(0, 300) };
+    const raw = st.answers?.[q.id];
+    const o = { ok: !!TheisContent.assessAnswer(q, raw), a: String(raw ?? '').slice(0, 300) };
+    const units = TheisContent.scoreAnswer(q, raw).units;
+    if (Object.keys(units).length) {
+      let v = {};
+      try {
+        const j = JSON.parse(raw);
+        if (j && typeof j === 'object' && !Array.isArray(j)) v = j;
+      } catch {}
+      o.u = Object.fromEntries(Object.keys(units).slice(0, 40).map(id => [id, units[id] ? 1 : String(v[id] ?? '').trim().slice(0, 40) || 0]));
+    }
+    per[q.id] = o;
   });
   const body = {
     p_participant: klCur.participant,
@@ -242,25 +271,30 @@ function klLinkDialog(ids, title0) {
   const title = klOverride?.title || wsDraft.title || 'Aufgaben für die Stunde';
   const head = `<div class="dialog-head"><h2 id="kl-title">Klassenlink</h2><button class="button secondary" data-close="kl-dialog">Schließen</button></div>
     <p><b>${esc(title)}</b> · ${plural(keys.length, 'Aufgabe', 'Aufgaben')} · ${langs.map(l => esc(portalLang(l))).join(', ')}${langs.length > 1 ? ' <span class="kl-warn">(mehrere Sprachen)</span>' : ''}</p>`;
+  // Link ohne Anmeldung (ohne Namen und Übersicht): auch als Ausweg, solange die Freischaltung fehlt
+  const noAccount = () => {
+    const url = hwURL({ title, items: keys });
+    const own = klOwnPackages(keys).length;
+    return `<h3>Ohne Anmeldung</h3><p class="muted small">Link ohne Namen und ohne Übersicht: Lernende sehen ihre Korrektur nur auf dem eigenen Gerät, die Ergebnisse kommen nicht zu dir zurück.${own ? ' Eigene Übungen sind darin nicht enthalten.' : ''}</p>
+      ${url.length <= 1800 ? `<div class="qr-card hw-qr">${qrSVG(url, 'QR-Code zu den Aufgaben')}</div>` : '<p class="hw-long">Der Link ist für einen QR-Code zu lang. Melde dich an (kurzer QR-Code) oder teile den Link per AirDrop, E-Mail oder Lernplattform.</p>'}
+      <div class="hw-actions">${url.length <= 1800 ? `<button class="button primary" data-hw-beamer="${esc(url)}">Groß zeigen (Beamer)</button>` : ''}<button class="button secondary" data-qr-copy="${esc(url)}">Link kopieren</button></div>`;
+  };
   if (typeof ACC !== 'undefined' && ACC.user && sb && !accIsTeacher()) {
     d.innerHTML =
       head +
       `<div class="kl-login"><b>Klassensitzungen sind für freigeschaltete Lehrkräfte.</b> ${ACC.teacher === 'pending' ? 'Dein Antrag liegt vor und wird geprüft; du bekommst die Funktion, sobald er freigeschaltet ist.' : 'Damit Schülerinnen und Schüler keine Sitzungen anlegen, schaltet die Redaktion Lehrkräfte einmalig frei.'}</div>
-      ${ACC.teacher === 'pending' ? '' : '<label class="field">Schule (hilft bei der Freischaltung)<input id="kl-school" maxlength="120" autocomplete="organization"></label><div class="kl-actions"><button class="button primary" data-kl="request">Als Lehrkraft freischalten lassen</button></div>'}<p class="small" id="kl-msg" role="status"></p>`;
+      ${ACC.teacher === 'pending' ? '' : '<label class="field">Schule (hilft bei der Freischaltung)<input id="kl-school" maxlength="120" autocomplete="organization"></label><div class="kl-actions"><button class="button primary" data-kl="request">Als Lehrkraft freischalten lassen</button></div>'}<p class="small" id="kl-msg" role="status"></p>` +
+      noAccount();
   } else if (typeof ACC !== 'undefined' && ACC.user && sb) {
     d.innerHTML =
       head +
       `<p class="muted small">Lernende öffnen den Link oder scannen den QR-Code am iPad, tragen ihren Namen ein und arbeiten die Aufgaben ab. Du siehst in der Übersicht, wer wie weit ist. Die Sitzung läuft 30 Tage.</p>
       <div class="kl-actions"><button class="button primary large" data-kl="create">Sitzung starten</button></div><p class="small" id="kl-msg" role="status"></p>`;
   } else {
-    const url = hwURL({ title, items: keys });
-    const own = klOwnPackages(keys).length;
     d.innerHTML =
       head +
-      `<div class="kl-login"><b>Mit Anmeldung:</b> kurzer QR-Code (auch mit vielen und eigenen Übungen), Namenseingabe und Übersicht, wer wie weit ist. <button class="button primary" data-acc-open>Anmelden</button></div>
-      <h3>Ohne Anmeldung</h3><p class="muted small">Link ohne Namen und ohne Übersicht.${own ? ' Eigene Übungen sind darin nicht enthalten.' : ''}</p>
-      ${url.length <= 1800 ? `<div class="qr-card hw-qr">${qrSVG(url, 'QR-Code zu den Aufgaben')}</div>` : '<p class="hw-long">Der Link ist für einen QR-Code zu lang. Melde dich an (kurzer QR-Code) oder teile den Link per AirDrop, E-Mail oder Lernplattform.</p>'}
-      <div class="hw-actions"><button class="button secondary" data-qr-copy="${esc(url)}">Link kopieren</button></div>`;
+      `<div class="kl-login"><b>Mit Anmeldung:</b> kurzer QR-Code (auch mit vielen und eigenen Übungen), Namenseingabe und Übersicht, wer wie weit ist. <button class="button primary" data-acc-open>Anmelden</button></div>` +
+      noAccount();
   }
   if (!d.open) d.showModal();
 }
@@ -291,8 +325,8 @@ function klShowCode(code, title, n) {
     <div class="hw-actions"><button class="button primary" data-kl-beamer="${esc(code)}">Groß zeigen (Beamer)</button><button class="button secondary" data-qr-copy="${esc(url)}">Link kopieren</button><button class="button secondary" data-kl-dash="${esc(code)}">Übersicht öffnen</button></div>`;
   if (!d.open) d.showModal();
 }
-function klBeamer(code) {
-  const url = klLink(code);
+function klBeamer(code, linkUrl) {
+  const url = linkUrl || klLink(code);
   let d = $('hw-beamer');
   if (!d) {
     d = document.createElement('dialog');
@@ -300,7 +334,8 @@ function klBeamer(code) {
     d.className = 'hw-beamer';
     document.body.append(d);
   }
-  d.innerHTML = `<div class="hw-beamer-in"><h2>Aufgaben für heute</h2><p>QR-Code mit dem iPad scannen · oder <b>${esc(dajeLinkBase().host + dajeLinkBase().pathname)}?k=${esc(code)}</b></p><div class="hw-beamer-qr">${qrSVG(url, 'QR-Code zur Klassensitzung')}</div><button class="button secondary" data-close="hw-beamer">Schließen</button></div>`;
+  const addr = linkUrl ? '' : ` · oder <b>${esc(dajeLinkBase().host + dajeLinkBase().pathname)}?k=${esc(code)}</b>`;
+  d.innerHTML = `<div class="hw-beamer-in"><h2>Aufgaben für heute</h2><p>QR-Code mit dem iPad scannen${addr}</p><div class="hw-beamer-qr">${qrSVG(url, linkUrl ? 'QR-Code zu den Aufgaben' : 'QR-Code zur Klassensitzung')}</div><button class="button secondary" data-close="hw-beamer">Schließen</button></div>`;
   document.querySelectorAll('dialog[open]').forEach(x => x !== d && x.close());
   d.showModal();
 }
@@ -333,10 +368,180 @@ async function klSessionsPage() {
     }</div></div>`;
 }
 const KL_VIEW_KEY = 'daje-klasse-ansicht-v1';
-const klView = () => ({ mode: 'kacheln', sort: 'name', ...read(KL_VIEW_KEY, {}) });
+const klView = () => ({ mode: 'kacheln', sort: 'name', beamerNames: false, ...read(KL_VIEW_KEY, {}) });
 let klDashData = null;
 // Symbol vor dem Text einer Schaltfläche (Linien-Symbole aus shell.js)
 const klIco = name => icon(name).replace('class="ico"', 'class="ico ico-inl"');
+const klBeam = () => document.documentElement.classList.contains('is-beamer');
+
+/* Fehleranalyse je Lücke (bzw. Paar, Satz, Feld): Lernende senden je Frage `u` ({Lücke: 1 | falsche Eingabe});
+   ältere Ergebnisse haben nur die Rohantwort `a` (JSON), daraus wird dieselbe Auswertung berechnet. Nie Roh-JSON zeigen. */
+const KL_GAP = /\[\[([a-z0-9-]+)\]\]/g;
+function klUnitsOf(q, v) {
+  if (!q || !v || typeof v !== 'object') return null;
+  let units = null, given = {};
+  if (v.u && typeof v.u === 'object' && !Array.isArray(v.u)) {
+    units = {};
+    Object.entries(v.u).forEach(([id, x]) => {
+      units[id] = x === 1 || x === true;
+      given[id] = typeof x === 'string' ? x : '';
+    });
+  } else if (typeof v.a === 'string' && /^\s*\{/.test(v.a)) {
+    try {
+      const j = JSON.parse(v.a);
+      if (j && typeof j === 'object' && !Array.isArray(j)) (given = j), (units = TheisContent.scoreAnswer(q, v.a).units);
+    } catch {}
+  }
+  if (!units || !Object.keys(units).length) return null;
+  return Object.keys(units).map(id => ({ id, ok: !!units[id], ans: String(given[id] ?? '').trim() }));
+}
+function klUnitInfo(q, id) {
+  const cut = (s, n = 90) => (s.length > n ? s.slice(0, n - 1).trim() + ' …' : s);
+  if (['gap_fill', 'note_fill', 'gap_choice'].includes(q.type)) {
+    const i = q.gaps.findIndex(g => g.id === id);
+    if (i < 0) return null;
+    const g = q.gaps[i];
+    const mark = '[[' + id + ']]';
+    const line = String(q.text).split('\n').find(s => s.includes(mark)) || '';
+    // lange Zeile: nur den Satz mit der Lücke
+    const sent = (line.match(/[^.!?]+[.!?]*/g) || [line]).find(s => s.includes(mark)) || line;
+    return { no: i + 1, kind: 'Lücke', ctx: cut(sent.replace(mark, '___').replace(KL_GAP, '…').trim()), sol: q.type === 'gap_choice' ? g.answer : g.acceptedAnswers[0], show: a => a };
+  }
+  if (q.type === 'error_correction') {
+    const i = q.errors.findIndex(g => g.id === id);
+    return i < 0 ? null : { no: i + 1, kind: 'Fehler', ctx: q.errors[i].wrong, sol: q.errors[i].acceptedAnswers[0], show: a => a };
+  }
+  if (q.type === 'table_fill') {
+    const cells = q.rows.flat().filter(c => typeof c === 'object');
+    const i = cells.findIndex(c => c.id === id);
+    const row = q.rows.find(r => r.some(c => typeof c === 'object' && c.id === id)) || [];
+    return i < 0 ? null : { no: i + 1, kind: 'Feld', ctx: cut(row.map(c => (typeof c === 'string' ? c : c.id === id ? '___' : '…')).join(' · ')), sol: cells[i].acceptedAnswers[0], show: a => a };
+  }
+  if (q.type === 'matching') {
+    const i = q.pairs.findIndex(p => p.id === id);
+    const textOf = v => q.pairs.find(z => z.id === v)?.right ?? (/^x(\d+)$/.test(v) && q.distractors ? q.distractors[Number(v.slice(1))] : '') ?? '';
+    return i < 0 ? null : { no: i + 1, kind: 'Paar', ctx: cut(q.pairs[i].left), sol: q.pairs[i].right, show: textOf };
+  }
+  if (q.type === 'categorize' || q.type === 'speaker_match') {
+    const i = q.items.findIndex(it => it.id === id);
+    const lab = c => q.categories.find(z => z.id === c)?.label || '';
+    return i < 0 ? null : { no: i + 1, kind: 'Zuordnung', ctx: cut(q.items[i].text), sol: lab(q.items[i].category), show: lab };
+  }
+  if (q.type === 'sentence_completion') {
+    const i = q.items.findIndex(it => it.id === id);
+    return i < 0 ? null : { no: i + 1, kind: 'Satz', ctx: cut(q.items[i].start + ' …'), sol: q.items[i].acceptedAnswers[0], show: a => a };
+  }
+  return null;
+}
+// Antwort einer Frage ohne Teile lesbar machen (Auswahl → Text der Möglichkeit); JSON und Leeres nie zeigen.
+function klAnswerText(q, a) {
+  a = String(a ?? '').trim();
+  if (!a || /^[{[]/.test(a)) return '';
+  const opt = id => q.options?.find(o => o.id === id)?.text || '';
+  if (q.type === 'single_choice') return opt(a);
+  if (q.type === 'multiple_choice' || q.type === 'word_select') return a.split(',').map(opt).filter(Boolean).join(', ');
+  if (q.type === 'true_false') return a === 'true' ? 'Richtig' : a === 'false' ? 'Falsch' : '';
+  if (q.type === 'true_false_ng') return { true: 'Richtig', false: 'Falsch', not_given: 'Nicht im Text' }[a] || '';
+  if (q.type === 'ordering') return '';
+  return a.length > 60 ? a.slice(0, 59) + '…' : a;
+}
+/* Fehlerstellen einer Sitzung: je Teil (Lücke …) bzw. je Frage ohne Teile; schwierig ab 2 Antworten und < 60 % richtig. */
+function klHardSpots(tasks, results) {
+  const spots = {};
+  tasks.forEach(t => {
+    if (!t.x) return;
+    (results[t.id] || []).forEach(r =>
+      Object.entries(r.answers || {}).forEach(([qid, v]) => {
+        const q = t.x.questions.find(z => z.id === qid);
+        if (!q || !v || typeof v !== 'object') return;
+        const units = klUnitsOf(q, v);
+        const add = (key, info, ok, ans) => {
+          const o = (spots[key] ||= { t, q, info, n: 0, ok: 0, wrong: {} });
+          o.n++;
+          if (ok) o.ok++;
+          else if (ans) o.wrong[ans] = (o.wrong[ans] || 0) + 1;
+        };
+        if (units) {
+          units.forEach(u => {
+            const info = klUnitInfo(q, u.id);
+            if (info) add(t.id + '|' + qid + '|' + u.id, info, u.ok, u.ok ? '' : info.show(u.ans));
+          });
+        } else if (TheisContent.scoreAnswer(q, '').max === 1 && !Object.keys(TheisContent.scoreAnswer(q, '').units).length) {
+          add(t.id + '|' + qid, null, !!v.ok, v.ok ? '' : klAnswerText(q, v.a));
+        }
+        // Fragen mit Teilen, aber ohne lesbare Teildaten (abgeschnittene Altdaten): weglassen statt „0 %“
+      })
+    );
+  });
+  return Object.values(spots)
+    .filter(o => o.n >= 2 && o.ok / o.n < 0.6)
+    .sort((a, b) => a.ok / a.n - b.ok / b.n || b.n - b.ok - (a.n - a.ok));
+}
+function klHardHTML(o) {
+  const lang = esc(o.t.x.language);
+  const qi = o.t.x.questions.indexOf(o.q);
+  const multi = o.t.x.questions.length > 1;
+  const where = o.info ? `<span>${o.info.kind} ${o.info.no}</span>${multi ? ` <span class="muted">(Aufgabe ${qi + 1})</span>` : ''}` : `<span>Aufgabe ${qi + 1}</span>`;
+  const ctx = o.info ? o.info.ctx : String(plainRich(o.q.prompt)).slice(0, 90);
+  const sol = o.info ? o.info.sol : typeof solutionText === 'function' ? solutionText(o.q) : '';
+  const wrong = Object.entries(o.wrong)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([a, n]) => `<q lang="${lang}">${esc(a)}</q>${n > 1 ? ' ×' + n : ''}`)
+    .join(', ');
+  const empty = o.n - o.ok - Object.values(o.wrong).reduce((s, n) => s + n, 0);
+  return `<li><p class="kl-hard-where">${where}</p>
+    <p class="kl-hard-ctx"><span lang="${lang}">${esc(ctx)}</span>${sol ? ` <span class="kl-hard-sol">→ <b lang="${lang}">${esc(sol)}</b></span>` : ''}</p>
+    <p class="kl-hard-n"><span class="kl-hard-bad">${o.n - o.ok} von ${o.n} falsch</span>${wrong ? ` · <span>häufig:</span> ${wrong}` : ''}${empty > 0 ? ` · <span>${empty} ohne Antwort</span>` : ''}</p></li>`;
+}
+// Gruppiert je Übung (schwierigste zuerst), je Übung höchstens drei Stellen
+function klHardGroups(hard) {
+  const by = new Map();
+  hard.forEach(o => (by.get(o.t) || by.set(o.t, []).get(o.t)).push(o));
+  return [...by.entries()]
+    .slice(0, 5)
+    .map(([t, list]) => `<li class="kl-hard-task"><h3>${esc(t.x?.title || t.id)}${t.x?.grammar ? ` <small>${esc(t.x.grammar.topicTitle)}</small>` : ''}</h3><ol>${list.slice(0, 3).map(klHardHTML).join('')}</ol>${list.length > 3 ? `<p class="muted small">und ${list.length - 3} weitere Stellen</p>` : ''}</li>`)
+    .join('');
+}
+/* Übersicht neu zeichnen, ohne den Faden zu verlieren: Nur geänderte Bereiche (data-kl-part) ersetzen;
+   aufgeklappte Kästen, Scrollposition und Tastaturfokus bleiben. */
+function klSel(el) {
+  if (!el || el === document.body) return null;
+  const attrs = [...el.attributes].filter(a => a.name.startsWith('data-') || a.name === 'id');
+  return attrs.length ? el.tagName.toLowerCase() + attrs.map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('') : null;
+}
+function klApply(html) {
+  const main = $('main');
+  const cur = main.querySelector(':scope > .kl-live');
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html.trim();
+  const next = tpl.content.firstElementChild;
+  const parts = el => [...el.children].map(c => c.dataset.klPart || '').join(',');
+  const y = scrollY;
+  if (!cur || cur.dataset.code !== next.dataset.code || parts(cur) !== parts(next)) {
+    const same = cur && cur.dataset.code === next.dataset.code;
+    const open = same ? [...cur.querySelectorAll('details[data-kl-keep]')].filter(d => d.open).map(d => d.dataset.klKeep) : [];
+    main.replaceChildren(next);
+    open.forEach(k => next.querySelector(`details[data-kl-keep="${k}"]`)?.setAttribute('open', ''));
+    if (same) scrollTo(0, y);
+    return;
+  }
+  const act = document.activeElement;
+  const actSel = act && cur.contains(act) ? klSel(act) : null;
+  const sig = el => el.outerHTML.replace(/ open=""/g, '');
+  cur.className = next.className;
+  const olds = [...cur.children], news = [...next.children];
+  news.forEach((n, i) => {
+    const o = olds[i];
+    if (sig(o) === sig(n)) return;
+    // Aufgeklappt bleibt aufgeklappt (eigener Zustand der Lehrkraft)
+    o.querySelectorAll('details[data-kl-keep]').forEach(d => n.querySelector(`details[data-kl-keep="${d.dataset.klKeep}"]`)?.toggleAttribute('open', d.open));
+    if (o.matches('details[data-kl-keep]') && n.matches('details')) n.toggleAttribute('open', o.open);
+    o.replaceWith(n);
+  });
+  if (actSel && !cur.contains(document.activeElement)) cur.querySelector(actSel)?.focus({ preventScroll: true });
+  if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
+}
 async function klDashPage() {
   clearTimeout(klTimer);
   const code = klTeach;
@@ -353,8 +558,11 @@ async function klDashPage() {
   if (view !== 'sitzung' || klTeach !== code) return;
   klDashData = { l, ps: ps || [] };
   const opt = klView();
+  const beam = klBeam();
   const tasks = l.items.map(k => ({ key: k, id: k.slice(2), x: findTask(k.slice(2)) }));
   const people = (ps || []).slice();
+  // Feste Nummer je Person nach Beitritt (für „Person 3“, unabhängig von der Sortierung)
+  const joinNo = new Map(people.slice().sort((a, b) => new Date(a.joined_at) - new Date(b.joined_at) || String(a.id).localeCompare(String(b.id))).map((p, i) => [p.id, i + 1]));
   const res = (p, t) => (p.daje_results || []).find(z => z.task_id === t.id);
   const doneOf = p => tasks.filter(t => res(p, t)?.done).length;
   const pcOf = p => {
@@ -362,11 +570,15 @@ async function klDashPage() {
     return rs.length ? Math.round((100 * rs.reduce((s, r) => s + r.correct / r.total, 0)) / rs.length) : null;
   };
   const online = p => Date.now() - new Date(p.last_seen).getTime() < 40000;
-  if (opt.sort === 'fortschritt') people.sort((a, b) => doneOf(b) - doneOf(a) || (pcOf(b) ?? -1) - (pcOf(a) ?? -1));
-  else if (opt.sort === 'aktiv') people.sort((a, b) => new Date(b.last_seen) - new Date(a.last_seen));
+  // Am Beamer keine Rangfolge: Reihenfolge des Beitritts
+  const sort = beam ? 'beitritt' : opt.sort;
+  if (sort === 'fortschritt') people.sort((a, b) => doneOf(b) - doneOf(a) || (pcOf(b) ?? -1) - (pcOf(a) ?? -1));
+  else if (sort === 'aktiv') people.sort((a, b) => new Date(b.last_seen) - new Date(a.last_seen));
+  else if (sort === 'beitritt') people.sort((a, b) => joinNo.get(a.id) - joinNo.get(b.id));
   else people.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-  const hide = !!l.hide_names;
-  const nm = (p, i) => (hide ? 'Person ' + (i + 1) : esc(p.name));
+  // Namen: von der Lehrkraft ausgeblendet oder am Beamer (außer ausdrücklich „Namen auch am Beamer“)
+  const hide = !!l.hide_names || (beam && !opt.beamerNames);
+  const nm = p => (hide ? 'Person ' + joinNo.get(p.id) : esc(p.name));
   const cell = (p, t) => {
     const r = res(p, t);
     if (!r) return '<td class="kl-c none">–</td>';
@@ -378,81 +590,75 @@ async function klDashPage() {
     const m = Math.round((Date.now() - new Date(t).getTime()) / 60000);
     return m < 1 ? 'gerade eben' : m < 60 ? `vor ${m} Min.` : new Date(t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
   };
-  // Je Aufgabe: erledigt, Durchschnitt und die schwierigsten Teilaufgaben mit häufigen falschen Antworten
+  // Je Aufgabe: erledigt und Durchschnitt (aus correct/total)
+  const results = {};
   const sum = tasks.map(t => {
     const rs = people.map(p => res(p, t)).filter(r => r && r.done);
+    results[t.id] = rs;
     const avg = rs.length ? Math.round((100 * rs.reduce((s, r) => s + (r.total ? r.correct / r.total : 0), 0)) / rs.length) : null;
-    const qs = {};
-    rs.forEach(r =>
-      Object.entries(r.answers || {}).forEach(([q, v]) => {
-        const o = (qs[q] ||= { n: 0, ok: 0, wrong: {} });
-        o.n++;
-        if (v.ok) o.ok++;
-        else if (v.a) o.wrong[v.a] = (o.wrong[v.a] || 0) + 1;
-      })
-    );
-    return { t, done: rs.length, avg, qs };
+    return { t, done: rs.length, avg };
   });
-  const hard = [];
-  sum.forEach(sm => Object.entries(sm.qs).forEach(([q, o]) => o.n >= 2 && o.ok / o.n < 0.6 && hard.push({ s: sm, q, rate: o.ok / o.n, o })));
-  hard.sort((a, b) => a.rate - b.rate);
-  const qLabel = (t, qid) => {
-    const i = t.x ? t.x.questions.findIndex(q => q.id === qid) : -1;
-    return i >= 0 ? `Aufgabe ${i + 1}: ${esc(String(t.x.questions[i].prompt).slice(0, 80))}` : esc(qid);
-  };
-  const wrongList = o => Object.entries(o.wrong).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([a, n]) => `<code>${esc(a.length > 60 ? a.slice(0, 60) + '…' : a)}</code>${n > 1 ? ' ×' + n : ''}`).join(' · ');
+  const hard = klHardSpots(tasks, results);
   const off = l.closed || new Date(l.expires_at).getTime() < Date.now();
   const active = people.filter(p => !p.blocked);
   const hands = active.filter(p => p.hand_at).sort((a, b) => new Date(a.hand_at) - new Date(b.hand_at));
   const totalDone = active.reduce((s, p) => s + doneOf(p), 0);
   const pcAll = active.length && tasks.length ? Math.round((100 * totalDone) / (active.length * tasks.length)) : 0;
+  const finished = active.filter(p => tasks.length && doneOf(p) >= tasks.length).length;
   const timerLeft = l.timer_end ? Math.round((new Date(l.timer_end).getTime() - Date.now()) / 1000) : 0;
-  const menu = (p, i) => `<details class="kl-pmenu"><summary aria-label="Aktionen für ${esc(p.name)}">⋯</summary><div class="kl-pmenu-in">${p.blocked ? `<button data-kl-p="unblock" data-id="${p.id}">Wieder zulassen</button>` : `<button data-kl-p="block" data-id="${p.id}">Sperren …</button>`}<button data-kl-p="rename" data-id="${p.id}" data-name="${esc(p.name)}">Umbenennen …</button>${p.hand_at ? `<button data-kl-p="hand" data-id="${p.id}">Meldung erledigt</button>` : ''}<button class="danger" data-kl-p="remove" data-id="${p.id}">Entfernen</button></div></details>`;
-  const tile = (p, i) => {
+  const menu = p => (beam ? '' : `<details class="kl-pmenu"><summary aria-label="Aktionen für ${esc(p.name)}">⋯</summary><div class="kl-pmenu-in">${p.blocked ? `<button data-kl-p="unblock" data-id="${p.id}">Wieder zulassen</button>` : `<button data-kl-p="block" data-id="${p.id}">Sperren …</button>`}<button data-kl-p="rename" data-id="${p.id}" data-name="${esc(p.name)}">Umbenennen …</button>${p.hand_at ? `<button data-kl-p="hand" data-id="${p.id}">Meldung erledigt</button>` : ''}<button class="danger" data-kl-p="remove" data-id="${p.id}">Entfernen</button></div></details>`);
+  const stepClass = r => (!r ? '' : !r.done ? 'started' : r.total && r.correct / r.total >= 0.8 ? 'good' : r.total && r.correct / r.total >= 0.5 ? 'mid' : 'low');
+  const tile = p => {
     const d = doneOf(p), pc = pcOf(p);
-    return `<article class="kl-tile${p.blocked ? ' is-blocked' : ''}${p.hand_at ? ' has-hand' : ''}"><header><span class="kl-dot${online(p) ? ' on' : ''}" title="${online(p) ? 'gerade aktiv' : 'zuletzt ' + ago(p.last_seen)}"></span><b>${nm(p, i)}</b>${p.hand_at ? '<span class="kl-handicon" title="meldet sich">✋</span>' : ''}${menu(p, i)}</header>
-      ${p.blocked ? `<p class="kl-blocked">Gesperrt${p.block_reason ? ': ' + esc(p.block_reason) : ''}</p>` : `<div class="kl-steps">${tasks.map(t => { const r = res(p, t); const c = !r ? '' : !r.done ? 'started' : r.total && r.correct / r.total >= 0.8 ? 'good' : r.total && r.correct / r.total >= 0.5 ? 'mid' : 'low'; return `<i class="${c}" title="${esc(t.x?.title || t.id)}"></i>`; }).join('')}</div><small>${d} von ${tasks.length} erledigt${pc !== null ? ' · ' + pc + ' % richtig' : ''}</small>`}</article>`;
+    return `<article class="kl-tile${p.blocked ? ' is-blocked' : ''}${p.hand_at ? ' has-hand' : ''}"><header><span class="kl-dot${online(p) ? ' on' : ''}" title="${online(p) ? 'gerade aktiv' : 'zuletzt ' + ago(p.last_seen)}"></span><b>${nm(p)}</b>${p.hand_at ? '<span class="kl-handicon" title="meldet sich">✋</span>' : ''}${menu(p)}</header>
+      ${p.blocked ? `<p class="kl-blocked">${beam ? 'Gesperrt' : `Gesperrt${p.block_reason ? ': ' + esc(p.block_reason) : ''}`}</p>` : `<ol class="kl-steps">${tasks.map((t, i) => `<li class="${stepClass(res(p, t))}" title="${esc(t.x?.title || t.id)}"><span>${i + 1}</span></li>`).join('')}</ol><small>${d} von ${tasks.length} erledigt${pc !== null && !beam ? ' · ' + pc + ' % richtig' : ''}</small>`}</article>`;
   };
-  $('main').innerHTML = `<div class="page kl-page kl-live${hide ? ' is-anon' : ''}">
-    <button class="quiet back-link" data-nav="klassen">Alle Sitzungen</button>
-    <header class="kl-head"><div><div class="eyebrow">Klassensitzung · Code ${esc(l.code)}${off ? ' · beendet' : l.locked ? ' · angehalten' : ' · läuft'}</div><h1>${esc(l.title || 'Sitzung')}</h1><button class="quiet" data-kl-ctl="rename">${klIco('stift')}Umbenennen</button>
-      <p class="kl-summary"><b>${active.length}</b> ${active.length === 1 ? 'Person' : 'Personen'} · <b>${people.filter(online).length}</b> gerade aktiv · <b>${pcAll} %</b> erledigt${hands.length ? ` · <b class="kl-hands-n">✋ ${hands.length}</b>` : ''}</p></div>
-      <div class="kl-bar-wrap"><div class="tlive-bar"><i style="width:${pcAll}%"></i></div></div></header>
+  const part = (k, inner, tag = 'div', cls = '', extra = '') => `<${tag} class="${cls}" data-kl-part="${k}"${extra}${inner ? '' : ' hidden'}>${inner}</${tag}>`;
+  const legendKey = `<p class="kl-key" data-kl-part="key"><span><i class="good"></i>ab 80 % richtig</span><span><i class="mid"></i>50–79 %</span><span><i class="low"></i>unter 50 %</span><span><i class="started"></i>begonnen</span><span><i></i>noch nicht</span></p>`;
+  const html = `<div class="page kl-page kl-live${hide ? ' is-anon' : ''}${beam ? ' is-beam' : ''}" data-code="${esc(l.code)}">
+    <button class="quiet back-link" data-nav="klassen" data-kl-part="back">Alle Sitzungen</button>
+    <header class="kl-head" data-kl-part="head"><div><div class="eyebrow">Klassensitzung · Code ${esc(l.code)}${off ? ' · beendet' : l.locked ? ' · angehalten' : ' · läuft'}</div><h1>${esc(l.title || 'Sitzung')}</h1>${beam ? '' : `<button class="quiet" data-kl-ctl="rename">${klIco('stift')}Umbenennen</button>`}
+      <p class="kl-summary"><b>${active.length}</b> ${active.length === 1 ? 'Person' : 'Personen'} · <b>${finished}</b> fertig · <b>${people.filter(online).length}</b> gerade aktiv · <b>${pcAll} %</b> erledigt${hands.length ? ` · <b class="kl-hands-n">✋ ${hands.length}</b>` : ''}</p></div>
+      <div class="kl-bar-wrap"><div class="tlive-bar" role="img" aria-label="${pcAll} Prozent erledigt"><i style="width:${pcAll}%"></i></div></div></header>
+    ${part('beam', beam ? `<span>${klIco('beamer')}Beamer-Ansicht: ${hide ? 'Namen ausgeblendet' : 'Namen sichtbar'}, Reihenfolge nach Beitritt, keine Prozentwerte je Person.</span>` : '', 'p', 'kl-beamnote')}
     ${
       off
-        ? '<p class="muted">Die Sitzung ist beendet. Die Ergebnisse bleiben sichtbar.</p>'
-        : `<section class="kl-controls glass">
+        ? '<p class="muted" data-kl-part="controls">Die Sitzung ist beendet. Die Ergebnisse bleiben sichtbar.</p>'
+        : `<section class="kl-controls glass" data-kl-part="controls">
       <button class="pill${l.locked ? ' is-strong' : ''}" data-kl-ctl="lock" aria-pressed="${l.locked}">${l.locked ? klIco('play') + 'Weiterarbeiten lassen' : klIco('pause') + 'Alle anhalten'}</button>
       <button class="pill" data-kl-ctl="message">${klIco('nachricht')}${l.message ? 'Nachricht ändern' : 'Nachricht an alle'}</button>${l.message ? '<button class="pill" data-kl-ctl="message-clear">Nachricht weg</button>' : ''}
       <span class="kl-ctl-group">${klIco('timer')}${[3, 5, 10, 15].map(m => `<button class="pill" data-kl-ctl="timer" data-min="${m}">${m}′</button>`).join('')}${timerLeft > 0 ? `<button class="pill is-strong" data-kl-ctl="timer-stop">${Math.floor(timerLeft / 60)}:${String(timerLeft % 60).padStart(2, '0')} · stopp</button>` : ''}</span>
-      <button class="pill" data-kl-ctl="add">${klIco('plus')}Übung nachschieben</button>
-      <button class="pill${hide ? ' is-strong' : ''}" data-kl-ctl="names" aria-pressed="${hide}">${hide ? 'Namen zeigen' : 'Namen ausblenden'}</button>
+      ${beam ? '' : `<button class="pill" data-kl-ctl="add">${klIco('plus')}Übung nachschieben</button>
+      <button class="pill${l.hide_names ? ' is-strong' : ''}" data-kl-ctl="names" aria-pressed="${!!l.hide_names}">${l.hide_names ? 'Namen zeigen' : 'Namen ausblenden'}</button>
+      <button class="pill" data-kl-bnames aria-pressed="${!!opt.beamerNames}" title="Gilt nur für die Beamer-Ansicht dieses Geräts">${opt.beamerNames ? 'Namen auch am Beamer: an' : 'Namen auch am Beamer: aus'}</button>`}
       <button class="pill" data-kl-beamer="${esc(l.code)}">QR groß</button>
     </section>`
     }
-    ${l.message && !off ? `<p class="kl-note">${klIco('nachricht')}Gerade angezeigt: „${esc(l.message)}“</p>` : ''}
-    ${hands.length ? `<section class="kl-hands"><h2>✋ Meldungen</h2><ul>${hands.map(p => `<li><b>${esc(hide ? 'Person' : p.name)}</b><small>seit ${ago(p.hand_at)}</small><button class="pill" data-kl-p="hand" data-id="${p.id}">erledigt</button></li>`).join('')}</ul></section>` : ''}
-    ${off ? '' : `<details class="kl-joinbox glass" ${people.length ? '' : 'open'}><summary>So treten Lernende bei</summary><div class="kl-joinbox-in"><div class="kl-joinqr">${qrSVG(klLink(l.code), 'QR-Code zur Klassensitzung')}</div><div><p>QR-Code mit dem iPad scannen oder Adresse eingeben:</p><p class="kl-url"><b>${esc(klLink(l.code).replace(/^https?:\/\//, ''))}</b></p><div class="kl-row-act"><button class="button primary" data-kl-beamer="${esc(l.code)}">Groß zeigen (Beamer)</button><button class="button secondary" data-qr-copy="${esc(klLink(l.code))}">Link kopieren</button></div></div></div></details>`}
+    ${part('note', l.message && !off ? `${klIco('nachricht')}Gerade angezeigt: „${esc(l.message)}“` : '', 'p', 'kl-note')}
+    ${part('hands', hands.length ? (hide ? `<h2>✋ Meldungen</h2><p>${plural(hands.length, 'Person meldet sich', 'Personen melden sich')}.</p>` : `<h2>✋ Meldungen</h2><ul>${hands.map(p => `<li><b>${esc(p.name)}</b><small>seit ${ago(p.hand_at)}</small><button class="pill" data-kl-p="hand" data-id="${p.id}">erledigt</button></li>`).join('')}</ul>`) : '', 'section', 'kl-hands')}
+    ${off ? '<span data-kl-part="join" hidden></span>' : `<details class="kl-joinbox glass" data-kl-part="join" data-kl-keep="join" ${people.length ? '' : 'open'}><summary>So treten Lernende bei</summary><div class="kl-joinbox-in"><div class="kl-joinqr">${qrSVG(klLink(l.code), 'QR-Code zur Klassensitzung')}</div><div><p>QR-Code mit dem iPad scannen oder Adresse eingeben:</p><p class="kl-url"><b>${esc(klLink(l.code).replace(/^https?:\/\//, ''))}</b></p><div class="kl-row-act"><button class="button primary" data-kl-beamer="${esc(l.code)}">Groß zeigen (Beamer)</button><button class="button secondary" data-qr-copy="${esc(klLink(l.code))}">Link kopieren</button></div></div></div></details>`}
     ${
       people.length
-        ? `<div class="kl-viewbar"><div class="pills">${[['kacheln', 'Kacheln'], ['tabelle', 'Tabelle']].map(([k, t]) => `<button class="pill" data-kl-view="${k}" aria-pressed="${opt.mode === k}">${t}</button>`).join('')}</div><div class="pills">${[['name', 'Name'], ['fortschritt', 'Fortschritt'], ['aktiv', 'Zuletzt aktiv']].map(([k, t]) => `<button class="pill" data-kl-sort="${k}" aria-pressed="${opt.sort === k}">${t}</button>`).join('')}</div></div>
+        ? `<div class="kl-viewbar" data-kl-part="viewbar"><div class="pills">${[['kacheln', 'Kacheln'], ['tabelle', 'Tabelle']].map(([k, t]) => `<button class="pill" data-kl-view="${k}" aria-pressed="${opt.mode === k}">${t}</button>`).join('')}</div>${beam ? '' : `<div class="pills"><span class="kl-sortlabel">Sortieren:</span>${[['name', 'Name'], ['beitritt', 'Beitritt'], ['fortschritt', 'Fortschritt'], ['aktiv', 'Zuletzt aktiv']].map(([k, t]) => `<button class="pill" data-kl-sort="${k}" aria-pressed="${opt.sort === k}">${t}</button>`).join('')}</div>`}</div>
+      ${legendKey}
       ${
         opt.mode === 'tabelle'
-          ? `<div class="kl-table-wrap"><table class="kl-table"><thead><tr><th>Name</th>${tasks.map((t, i) => `<th title="${esc(t.x?.title || t.id)}">${i + 1}</th>`).join('')}<th>Zuletzt aktiv</th><th></th></tr></thead><tbody>${people
-              .map((p, i) => `<tr class="${p.blocked ? 'is-blocked' : ''}"><th><span class="kl-dot${online(p) ? ' on' : ''}"></span>${nm(p, i)}${p.hand_at ? ' ✋' : ''}<small>${p.blocked ? 'gesperrt' : doneOf(p) + ' von ' + tasks.length + ' erledigt'}</small></th>${tasks.map(t => cell(p, t)).join('')}<td class="kl-seen">${ago(p.last_seen)}</td><td>${menu(p, i)}</td></tr>`)
-              .join('')}</tbody><tfoot><tr><th>Klasse</th>${sum.map(x => `<td class="kl-c">${x.done}${x.avg !== null ? `<small>${x.avg} %</small>` : ''}</td>`).join('')}<td></td><td></td></tr></tfoot></table></div>`
-          : `<div class="kl-tiles">${people.map(tile).join('')}</div>`
+          ? `<div class="kl-table-wrap" data-kl-part="people"><table class="kl-table"><thead><tr><th>Name</th>${tasks.map((t, i) => `<th title="${esc(t.x?.title || t.id)}">${i + 1}</th>`).join('')}<th>Zuletzt aktiv</th>${beam ? '' : '<th></th>'}</tr></thead><tbody>${people
+              .map(p => `<tr class="${p.blocked ? 'is-blocked' : ''}"><th><span class="kl-dot${online(p) ? ' on' : ''}"></span>${nm(p)}${p.hand_at ? ' ✋' : ''}<small>${p.blocked ? 'gesperrt' : doneOf(p) + ' von ' + tasks.length + ' erledigt'}</small></th>${tasks.map(t => cell(p, t)).join('')}<td class="kl-seen">${ago(p.last_seen)}</td>${beam ? '' : `<td>${menu(p)}</td>`}</tr>`)
+              .join('')}</tbody><tfoot><tr><th>Klasse</th>${sum.map(x => `<td class="kl-c">${x.done}${x.avg !== null ? `<small>${x.avg} %</small>` : ''}</td>`).join('')}<td></td>${beam ? '' : '<td></td>'}</tr></tfoot></table></div>`
+          : `<div class="kl-tiles" data-kl-part="people">${people.map(tile).join('')}</div>`
       }
-      <ol class="kl-legend">${tasks.map((t, i) => `<li><b>${i + 1}</b> ${esc(t.x?.title || t.id)} <span class="muted small">· ${sum[i].done} erledigt${sum[i].avg !== null ? ' · ' + sum[i].avg + ' %' : ''}</span></li>`).join('')}</ol>
-      <section class="kl-hard"><h2>Hier gab es die meisten Fehler</h2>${
+      <ol class="kl-legend" data-kl-part="legend">${tasks.map((t, i) => `<li><b>${i + 1}</b> ${esc(t.x?.title || t.id)}${t.x?.grammar ? ` <span class="muted small">· ${esc(t.x.grammar.topicTitle)}</span>` : ''} <span class="muted small">· ${sum[i].done} erledigt${sum[i].avg !== null ? ' · ' + sum[i].avg + ' % richtig' : ''}</span></li>`).join('')}</ol>
+      <section class="kl-hard" data-kl-part="hard"><h2>Hier gab es die meisten Fehler</h2>${
         hard.length
-          ? `<ul>${hard.slice(0, 8).map(h => `<li><b>${esc(h.s.t.x?.title || h.s.t.id)}</b> · ${qLabel(h.s.t, h.q)}<br><span class="muted small">${Math.round(h.rate * 100)} % richtig (${h.o.n} Antworten)${Object.keys(h.o.wrong).length ? ' · häufig falsch: ' + wrongList(h.o) : ''}</span></li>`).join('')}</ul>`
+          ? `<ul class="kl-hard-list">${klHardGroups(hard)}</ul>`
           : '<p class="muted small">Noch keine auffälligen Fehler (gezeigt ab zwei Antworten, wenn weniger als 60 % richtig sind).</p>'
       }<p class="muted small">Beobachtete Antworten dieser Sitzung, keine Note und keine Leistungsdiagnose.</p></section>`
-        : `<p class="muted">Noch niemand beigetreten. Zeig den QR-Code oder teile den Link: <b>${esc(klLink(l.code))}</b></p>`
+        : `<p class="muted" data-kl-part="empty">Noch niemand beigetreten. Zeig den QR-Code oder teile den Link: <b>${esc(klLink(l.code))}</b></p>`
     }
-    <div class="kl-row-act kl-end"><button class="button secondary" data-kl-refresh>Aktualisieren</button>${off ? '' : '<button class="button secondary" data-kl-close>Sitzung beenden</button>'}<button class="quiet danger" data-kl-delete>Sitzung und Ergebnisse löschen</button></div>
+    <div class="kl-row-act kl-end" data-kl-part="end"><button class="button secondary" data-kl-refresh>Aktualisieren</button>${off || beam ? '' : '<button class="button secondary" data-kl-close>Sitzung beenden</button>'}${beam ? '' : '<button class="quiet danger" data-kl-delete>Sitzung und Ergebnisse löschen</button>'}</div>
   </div>`;
+  klApply(html);
   // Im Unterricht häufiger auffrischen (nicht, während ein Menü offen ist)
   klTimer = setTimeout(function again() {
     if (view !== 'sitzung' || klTeach !== code) return;
@@ -460,6 +666,15 @@ async function klDashPage() {
     klDashPage();
   }, 8000);
 }
+// Beamer an/aus: Übersicht und Startseite sofort passend zeichnen (Namen, Reihenfolge)
+new MutationObserver(() => {
+  const b = klBeam();
+  if (b === klBeamWas) return;
+  klBeamWas = b;
+  if (view === 'sitzung' && klTeach) klDashPage();
+  else if (view === 'start' && typeof isTeacher === 'function' && isTeacher() && $('tdash-live')) tdashLoad();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+var klBeamWas = false;
 async function klUpdateLesson(patch) {
   const { error } = await sb.from('daje_lessons').update({ ...patch, updated_at: new Date().toISOString() }).eq('code', klTeach);
   if (error) toast('Nicht möglich: ' + error.message);
@@ -692,6 +907,38 @@ async function tdashLoad() {
     const btn = next ? (next.kind === 'vocabulary' ? `<button class="button primary" data-vocab-set="${esc(next.x.id)}">Nächste Aufgabe</button>` : `<button class="button primary" data-lesson="${esc(next.x.id)}">Nächste Aufgabe</button>`) : '';
     return html.replace('</section>', `<div class="hw-next"><span>${rows.filter(hwDone).length} von ${rows.length} erledigt</span>${btn}<button class="button secondary" data-kl-list>Zur Aufgabenliste</button></div></section>`);
   };
+  // Wortschatzrunde aus der Aufgabenliste: Stand der Wortliste und „Zur Aufgabenliste“ statt Wortschatz-Übersicht
+  const fromList = () => {
+    const f = session?.from?.v;
+    return (f === 'klasse' && klCur) || (f === 'aufgabe' && hwCurrent) ? f : null;
+  };
+  const baseFinish = finish;
+  finish = function () {
+    const f = fromList();
+    const setId = f && String(session.words[0]?.id || '').replace(/-[^-]+$/, '');
+    const r = baseFinish.apply(this, arguments);
+    if (!f) return r;
+    const list = f === 'klasse' ? klCur.items : hwCurrent.i;
+    const rows = list.map(hwResolve).filter(Boolean);
+    const me = rows.find(z => z.kind === 'vocabulary' && (z.x.id === setId || z.x.entries.some(w => session?.words?.[0]?.id === z.x.id + '-' + w.id)));
+    const box = document.querySelector('.round-result .session-actions');
+    if (!box) return r;
+    const leave = box.querySelector('[data-action="leave"]');
+    if (leave) leave.textContent = 'Zur Aufgabenliste';
+    if (me) {
+      const w = hwWords(me.x);
+      box.insertAdjacentHTML('beforebegin', `<div class="hw-next hw-next-words"><span>${esc(me.x.title)}: ${w.seen} von ${w.total} Wörtern geübt${w.seen >= w.need ? ' · erledigt' : ' · erledigt ab ' + w.need}</span><span>${rows.filter(hwDone).length} von ${rows.length} Aufgaben erledigt</span></div>`);
+    }
+    return r;
+  };
+  const baseLeave = leaveRound;
+  leaveRound = function () {
+    const f = fromList();
+    if (!f) return baseLeave.apply(this, arguments);
+    forgetRound();
+    session = null;
+    return nav(f);
+  };
   // Rückweg aus einer Übung der Klassensitzung: zur Aufgabenliste statt zum Katalog
   const baseListen = renderListening;
   renderListening = function () {
@@ -734,9 +981,19 @@ document.addEventListener(
   true
 );
 document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-kl-approve],[data-kl-reject],[data-hw-show],[data-kl],[data-kl-dash],[data-kl-show],[data-kl-beamer],[data-kl-refresh],[data-kl-close],[data-kl-delete],[data-kl-list],[data-kl-go],[data-ws-link]');
+  const b = e.target.closest('[data-kl-approve],[data-kl-reject],[data-hw-show],[data-kl],[data-kl-dash],[data-kl-show],[data-kl-beamer],[data-hw-beamer],[data-kl-one],[data-kl-bnames],[data-kl-refresh],[data-kl-close],[data-kl-delete],[data-kl-list],[data-kl-go],[data-ws-link]');
   if (!b) return;
   if (b.dataset.hwShow) return hwShow(b.dataset.hwShow);
+  if (b.dataset.hwBeamer) return klBeamer('', b.dataset.hwBeamer);
+  if (b.dataset.klOne) {
+    $('teaching-dialog')?.close();
+    const x = findTask(b.dataset.klOne);
+    return x && klLinkDialog([x.id], x.title);
+  }
+  if (b.hasAttribute('data-kl-bnames')) {
+    save(KL_VIEW_KEY, { ...klView(), beamerNames: !klView().beamerNames });
+    return klDashPage();
+  }
   if (b.hasAttribute('data-ws-link')) return klLinkDialog();
   if (b.dataset.kl === 'create') return klCreate();
   if (b.dataset.kl === 'request') {

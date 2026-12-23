@@ -136,7 +136,7 @@ function wsQuickHTML(open) {
       ${langs.length > 1 ? `<div><span class="vb-label">Lernsprache</span>${seg('lang', langs.map(l => [l, LERN_NAMES[l]]))}</div>` : ''}
       <div><span class="vb-label">Auswahl</span>${seg('mode', [['thema', 'nach Thema'], ['bis', 'Wiederholung bis …']])}</div>
       ${bis ? '' : `<div><span class="vb-label">Art</span>${seg('kind', [['grammar', 'Grammatik'], ['listening', 'Hören'], ['both', 'beides']])}</div>`}
-      ${!bis && wsQuick.kind !== 'listening' ? `<div><span class="vb-label">Lernjahr</span>${seg('band', [[1, 'Primo'], [2, 'Secondo'], [3, 'Terzo'], [4, 'Quarto'], [5, 'Klasse 12/13'], [0, 'alle']])}</div>` : ''}
+      ${!bis && wsQuick.kind !== 'listening' ? `<div><span class="vb-label">Lernjahr</span>${seg('band', [[1, 'Kl. 8'], [2, 'Kl. 9'], [3, 'Kl. 10'], [4, 'Kl. 11'], [5, 'Kl. 12/13'], [0, 'alle']])}</div>` : ''}
       ${wsQuick.kind !== 'listening' || bis ? `<div><span class="vb-label">Stufe</span>${seg('level', [['', 'alle'], ['leicht', 'einfach'], ['mittel', 'mittel'], ['schwer', 'schwer']])}</div>` : ''}
       <div><span class="vb-label">Anzahl</span>${seg('count', [[5, '5'], [8, '8'], [10, '10']])}</div>
       ${
@@ -216,6 +216,7 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- Zusammenstellen ---------- */
+let wsUndo = null; // Stand vor „Alles leeren“ (nur solange das Fenster offen ist)
 function wsComposer() {
   let d = $('ws-dialog');
   if (!d) {
@@ -243,9 +244,13 @@ function wsComposer() {
     ${n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · ${langs.map(l => esc(portalLang(l))).join(', ')}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : ''}</p>` : ''}
     ${wsQuickHTML(!n)}
     <div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken</span></label></div>
+    ${wsUndo && !n ? `<p class="ws-undo" role="status"><span>Die Mappe ist geleert.</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : ''}
     <div class="ws-sheets">${sheets}</div>
     <div class="ws-bar"><button class="button secondary" data-ws-new>+ Neues Blatt</button><span class="ws-sp"></span>${n ? '<button class="quiet danger" data-ws-clear>Alles leeren</button><button class="button secondary" data-ws-link>Klassenlink</button><button class="button secondary" data-ws-print="1">Lösungsblatt</button><button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>' : ''}</div>`;
-  if (!d.open) d.showModal();
+  if (!d.open) {
+    d.showModal();
+    d.addEventListener('close', () => (wsUndo = null), { once: true });
+  }
   d.querySelector('.ws-sheets').scrollTop = keepScroll;
 }
 
@@ -305,7 +310,7 @@ function wsComposer() {
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-ws-add],[data-ws-open],[data-ws-move],[data-ws-new],[data-ws-del],[data-ws-clear],[data-ws-print]');
+  const t = e.target.closest('[data-ws-add],[data-ws-open],[data-ws-move],[data-ws-new],[data-ws-del],[data-ws-clear],[data-ws-undo],[data-ws-print]');
   if (!t) return;
   if (t.dataset.wsAdd) {
     wsToggle(t.dataset.wsAdd);
@@ -341,8 +346,15 @@ document.addEventListener('click', e => {
     return wsComposer();
   }
   if (t.hasAttribute('data-ws-clear')) {
-    if (!confirm('Alle Übungen aus der Unterrichtsmappe nehmen?')) return;
+    // Ohne Rückfrage, dafür mit „Rückgängig“ im Fenster (Fehler vermeiden statt nachfragen)
+    wsUndo = JSON.parse(JSON.stringify(wsDraft));
     wsDraft = { title: wsDraft.title, sheets: [[]], rule: wsDraft.rule };
+    wsSave();
+    return wsComposer();
+  }
+  if (t.hasAttribute('data-ws-undo')) {
+    if (wsUndo) wsDraft = wsUndo;
+    wsUndo = null;
     wsSave();
     return wsComposer();
   }
@@ -386,7 +398,9 @@ document.addEventListener('input', e => {
 const SRC_IT = [
   [/Übung im Format (CILS [^,]+), mit KI-Unterstützung für daje erstellt\. Keine Originalaufgabe der Università per Stranieri di Siena\./, 'Esercizio nel formato $1, realizzato per daje con il supporto dell’IA. Non è una prova originale dell’Università per Stranieri di Siena.'],
   [/Aufnahme und Transkript von der Lehrkraft; Aufgaben im Format (CILS \S+) mit KI-Unterstützung für daje erstellt\. Keine Originalaufgabe der Università per Stranieri di Siena\./, 'Registrazione e trascrizione dell’insegnante; esercizi nel formato $1 realizzati per daje con il supporto dell’IA. Non è una prova originale dell’Università per Stranieri di Siena.'],
-  [/\. Kürzung und Bearbeitung für daje\./, '; ridotto e adattato per daje.']
+  [/\. Kürzung und Bearbeitung für daje\./, '; ridotto e adattato per daje.'],
+  // Grundstock: kein „Eigene Übung“ (wirkt wie die eigene Übung der Lehrkraft), sondern eine Übung von daje
+  [/^Eigene Übung \(daje\)\.?/, 'Esercizio originale daje']
 ];
 function printSources(x, L) {
   let list = x.sources || [];
@@ -394,7 +408,7 @@ function printSources(x, L) {
   return list
     .map(s => visibleText(s.citation))
     .filter(Boolean)
-    .map(c => (L === 'it' ? SRC_IT.reduce((t, [re, to]) => t.replace(re, to), c) : c));
+    .map(c => (L === 'it' ? SRC_IT.reduce((t, [re, to]) => t.replace(re, to), c) : c.replace(/^Eigene Übung \(daje\)\.?/, 'Übung von daje')));
 }
 function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
   const lists = sheets.map(s => s.map(id => (typeof id === 'string' ? findTask(id) : id)).filter(Boolean)).filter(s => s.length);
@@ -449,7 +463,8 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
       : '';
   const levels = [...new Set(all.map(x => x.level))].join(', ');
   const sources = [...new Set(all.flatMap(x => printSources(x, L)))];
-  return `<div class="hb${sol === 2 ? ' hb-compact' : ''}"><header class="hb-top"><b>theisapps · ${DOC_BRAND}</b><span>${esc(sol ? w[1] : w[0])}</span></header>
+  // Mehrere Übungen: kompakter Fließsatz (Kopierkosten), kurze Übungen bleiben beim Seitenumbruch zusammen (dialog.js)
+  return `<div class="hb${sol === 2 ? ' hb-compact' : ''}${all.length > 1 ? ' hb-flow' : ''}"><header class="hb-top"><b>theisapps · ${DOC_BRAND}</b><span>${esc(sol ? w[1] : w[0])}</span></header>
   <h1>${esc(plainRich(title || (all.length === 1 ? all[0].title : w[0])))}</h1>
   <div class="hb-meta"><span>${esc(L === 'de' ? portalLang(lang) : { it: 'Italiano', en: 'English', fr: 'Français', es: 'Español' }[lang] || portalLang(lang))}</span><span>${esc(levels)}</span></div>
   ${sol ? '' : `<table class="hb-id"><tr><td>${esc(t.name)}</td><td>${esc(t.cls)}</td><td>${esc(t.date)}</td></tr></table>`}

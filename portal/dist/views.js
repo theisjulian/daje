@@ -438,7 +438,8 @@ function teacherHome(list, p) {
     .slice(0, 4);
   const ids = typeof wsAll === 'function' ? wsAll() : [];
   const mappe = ids.map(id => findTask(id)).filter(Boolean);
-  const own = typeof editorState !== 'undefined' ? editorState.items.length : 0;
+  // Nur echte eigene Übungen zählen, nicht die Katalog-Arbeitsfassungen der Redaktion (wie in studio.js)
+  const own = typeof editorState !== 'undefined' ? editorState.items.filter(x => !(typeof edReviewIds === 'function' && edReviewIds().has(edId(x)))).length : 0;
   const user = typeof ACC !== 'undefined' ? ACC.user : null;
   const first = user?.user_metadata?.first_name || '';
   const h = new Date().getHours();
@@ -460,7 +461,7 @@ function teacherHome(list, p) {
     <div class="tdash-kpis" id="tdash-kpis">${
       user
         ? ['Laufende Sitzungen', 'Heute aktiv', 'Heute erledigt', 'Richtig im Schnitt'].map(l => `<div class="kpi is-loading"><b>–</b><span>${l}</span></div>`).join('')
-        : `<div class="kpi kpi-login"><div><b>Klasse live verfolgen</b><span>Mit einem kostenlosen daje-Konto siehst du hier, wer gerade arbeitet, was erledigt ist und wo es hakt.</span></div><button class="button primary" data-acc-open>Anmelden oder registrieren</button></div>`
+        : `<div class="kpi kpi-login"><div><b>Klasse live verfolgen</b><span>Mit einem kostenlosen daje-Konto siehst du hier, wer gerade arbeitet, was erledigt ist und wo es hakt.</span><span class="kpi-note">Klassensitzungen schaltet die Redaktion für Lehrkräfte einmal frei. Bis dahin geht der Klassenlink ohne Anmeldung.</span></div><button class="button primary" data-acc-open>Anmelden oder registrieren</button></div>`
     }</div>
     <div class="tdash-grid">
       <article class="tdc tdc-live"><header><span class="tdc-ico">${icon('klassen')}</span><div><h2>Klassensitzungen</h2><small>Wer arbeitet woran?</small></div><button class="quiet" data-nav="klassen">Alle</button></header>

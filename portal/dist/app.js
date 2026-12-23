@@ -912,10 +912,13 @@ document.addEventListener('click', e => {
       const u = dajeLinkBase();
       u.searchParams.set('hoeren', openedListening);
       $('share-url').value = u.href;
-      $('copy-result').textContent =
-        'Der Link öffnet diese Hörübung. Persönliche Antworten und Notizen werden nicht geteilt.';
+      // Bezeichnung nach Art der Übung (nicht jede Übung ist eine Hörübung)
+      const gram = typeof findTask === 'function' && findTask(openedListening)?.kind === 'grammar';
+      if ($('share-title')) $('share-title').textContent = 'Übung teilen';
+      if ($('share-lead')) $('share-lead').textContent = gram ? 'Der Link öffnet diese Grammatikübung. Antworten und Notizen werden nicht übertragen.' : 'Der Link öffnet diese Hörübung. Antworten und Notizen werden nicht übertragen.';
+      $('copy-result').textContent = typeof isTeacher === 'function' && isTeacher() ? 'Für die Klasse mit Übersicht, wer fertig ist: „Link für die Klasse“ in der Übung.' : '';
       const sq = $('share-qr');
-      sq.innerHTML = typeof qrSVG === 'function' ? qrSVG(u.href, 'QR-Code zur Hörübung') : '';
+      sq.innerHTML = typeof qrSVG === 'function' ? qrSVG(u.href, gram ? 'QR-Code zur Grammatikübung' : 'QR-Code zur Hörübung') : '';
       sq.hidden = !sq.innerHTML;
       $('share-dialog').showModal();
       return;
@@ -928,6 +931,8 @@ document.addEventListener('click', e => {
     u.searchParams.set('anzahl', config.count);
     $('share-url').value = u.href;
     $('copy-result').textContent = '';
+    if ($('share-title')) $('share-title').textContent = 'Diese Auswahl teilen';
+    if ($('share-lead')) $('share-lead').textContent = 'Der Link übernimmt Kapitel, Umfang und Trainingsmodus. Dein Lernstand wird nicht übertragen.';
     if ($('share-qr')) $('share-qr').hidden = true;
     $('share-dialog').showModal();
   }
