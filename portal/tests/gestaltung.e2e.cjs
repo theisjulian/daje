@@ -372,8 +372,10 @@ async function step(name, fn) {
 
   // ---------- Build 10 · App & System (7k-b10-app) ----------
   await step('Gestaltung B10: Willkommensseite ohne Lupe (R10-03)', async () => {
+    // Gastmodus (Runde 10): Die Willkommensseite ist keine Sperre mehr; die Regel für html.is-gated wird künstlich geprüft.
     const { ctx, page } = await open({ app: 'hoch', noE2E: true });
-    await page.waitForFunction(() => document.documentElement.classList.contains('is-gated'));
+    await page.waitForFunction(() => typeof view !== 'undefined' && view === 'start');
+    await page.evaluate(() => document.documentElement.classList.add('is-gated'));
     const vis = await page.evaluate(() =>
       [...document.querySelectorAll('.top-search-m, .top-actions [data-su-open]')].filter(b => b.getBoundingClientRect().width > 0).length
     );
