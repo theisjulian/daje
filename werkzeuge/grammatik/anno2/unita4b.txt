@@ -337,7 +337,7 @@ Questa è la ditta {che*|chi} cerca stagisti.
 - Aiuto chi hanno bisogno.
 ?mc | «Chi arriva tardi aspetta fuori.» Che cosa vuol dire? || Was bedeutet der Satz?
 * Ogni persona che arriva tardi aspetta fuori.
-- Una persona precisa arriva tardi.
+- Una persona in particolare arriva tardi.
 - Nessuno arriva tardi.
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
 Chi arriva per primo {sceglie*|scelgono|scegli} il posto.

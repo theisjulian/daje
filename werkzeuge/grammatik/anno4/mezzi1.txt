@@ -363,7 +363,7 @@ Quando uno è giovane, vuole cambiare il mondo. → Quando …, si vuole cambiar
 - In Italia uomo beve molto caffè.
 ?mc | «In Italia si cena tardi.» Chi cena tardi? || Wer isst spät zu Abend?
 * le persone in generale
-- una persona precisa
+- una persona in particolare
 - solo io
 ?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Man hat viele Museen gesehen.“)
 * Si sono visti molti musei.

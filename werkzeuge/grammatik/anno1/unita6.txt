@@ -762,10 +762,10 @@ Beim **Infinitiv** wird das Pronomen angehängt: _È bello vederti!_
 * Vi possiamo aiutare.
 - Possiamo vi aiutare.
 - Possiamo aiutare vi.
-?mc | «Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.» Chi vede Marco? || Wen sieht Marco?
+?mc | «Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.» Chi è «la» nella seconda frase? || Wen meint „la“ im zweiten Satz?
 * Giulia
 - il cane
-- tutti e due
+- Marco
 
 %übung leicht | Due possibilità
 ?zuordnen | Abbina le frasi che vogliono dire la stessa cosa. || Verbinde gleichbedeutende Sätze.
@@ -844,7 +844,7 @@ La pasta? Non [la] trovo! Puoi cercar[la] tu?
 Il formaggio? Voglio grattugiar[lo] adesso.
 I nonni? [Li] devo chiamare: arrivano alle otto.
 Le candele? Possiamo metter[le] sul tavolo.
-Marco? Non [lo] invito, è in vacanza.
+Marco? Non [lo/l’] invito, è in vacanza.
 Le mie amiche? Voglio invitar[le] tutte!
 ! Prima del verbo coniugato o attaccato all’infinito. || Vor dem konjugierten Verb oder an den Infinitiv angehängt.
 

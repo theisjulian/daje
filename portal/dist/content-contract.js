@@ -100,6 +100,12 @@
         : arr(a.reviewNotes, 'reviewNotes', 0, 20).map((s, i) =>
             str(s, 'reviewNotes[' + i + ']', 1000)
           );
+    // Prüfstand (Runde 10, IN-5) getrennt von den Rechten: „unchecked“ = Aufgaben/Lösungen noch nicht an der Quelle
+    // (Audio, Text) geprüft → Lernende sehen einen Hinweis. Die Rechte stehen weiter in sources[].rights.
+    if (a.reviewStatus !== undefined) {
+      if (!['unchecked', 'checked'].includes(a.reviewStatus)) fail('reviewStatus', 'unchecked oder checked erwartet');
+      else out.reviewStatus = a.reviewStatus;
+    }
     out.cover = ['torino', 'gelato', 'gatto'].includes(a.cover) ? a.cover : 'wave';
     if (a.catalog !== undefined) {
       const c = obj(a.catalog, 'catalog'),

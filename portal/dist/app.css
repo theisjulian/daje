@@ -13806,3 +13806,13 @@ svg.ico { stroke-width: 1.8; }
 .kl-solo-wrong li p { margin: 0; }
 .kl-solo-task h3 small { font-family: inherit; }
 .tdash-quick .tq b { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+
+/* ===== Build 10 · Inhalte: Prüfstand, Rechte, Themen ohne Merkkasten (7k-b10-inhalte) ===== */
+.unchecked-note { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--label-2); background: color-mix(in srgb, var(--orange) 9%, transparent); border: 1px solid color-mix(in srgb, var(--orange) 22%, transparent); max-width: 70ch; }
+.unchecked-note b { color: var(--label); font-weight: 600; }
+.lcard-meta .flag-unchecked { font-weight: 500; }
+.lcard-meta .flag + .flag { margin-left: 4px; }
+.ws-rights-note { margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.45; color: var(--label-2); background: color-mix(in srgb, var(--orange) 7%, transparent); max-width: 80ch; }
+.ws-rights-note .flag { margin-right: 6px; }
+.gr-norule { margin: 4px 0 18px; font-size: 14px; color: var(--label-2); max-width: 70ch; }
+.gr-norule b { color: var(--label); font-weight: 600; }

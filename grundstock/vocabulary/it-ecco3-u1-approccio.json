@@ -17,8 +17,8 @@
  "section": "1 · Tradizioni · Per cominciare",
  "sources": [
   {
-   "kind": "own",
-   "citation": "Wortschatz Terzo anno · daje",
+   "kind": "external",
+   "citation": "Wortauswahl, Reihenfolge, deutsche Entsprechungen und Verweise auf verwandte Wörter nach dem Lehrwerk „Ecco più 3“ (Cornelsen), Vokabelverzeichnis; Erklärungen und Beispielsätze: eigene Formulierungen (daje). Anfrage beim Verlag läuft.",
    "rights": "needs_review"
   }
  ],
@@ -338,7 +338,9 @@
    "target": "la cifra",
    "translations": [
     "die Zahl",
-    "die Ziffer"
+    "die Ziffer",
+    "der Betrag",
+    "die Summe"
    ],
    "definition": "Un numero, anche una somma di soldi.",
    "example": "Ha pagato una cifra alta per il telefono.",

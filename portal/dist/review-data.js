@@ -18,11 +18,12 @@ const LISTENING_REVIEW_SEEDS = [
       videoId: 'DRzHA4LuFC0'
     },
     transcriptPublic: false,
+    reviewStatus: 'unchecked',
     sources: [
       {
         kind: 'external',
         citation:
-          'Video auf YouTube',
+          'Video auf YouTube (Kanal und Originaltitel noch nicht ermittelt).',
         url: 'https://www.youtube.com/watch?v=DRzHA4LuFC0',
         rights: 'needs_review'
       }
@@ -135,11 +136,12 @@ const LISTENING_REVIEW_SEEDS = [
       videoId: 'wPkbySTrndI'
     },
     transcriptPublic: false,
+    reviewStatus: 'unchecked',
     sources: [
       {
         kind: 'external',
         citation:
-          'Video auf YouTube',
+          'Video auf YouTube (Kanal und Originaltitel noch nicht ermittelt).',
         url: 'https://www.youtube.com/watch?v=wPkbySTrndI',
         rights: 'needs_review'
       }
@@ -236,11 +238,12 @@ const LISTENING_REVIEW_SEEDS = [
       videoId: 'DFo5qBbF_TU'
     },
     transcriptPublic: false,
+    reviewStatus: 'unchecked',
     sources: [
       {
         kind: 'external',
         citation:
-          'Video auf YouTube',
+          'Video auf YouTube (Kanal und Originaltitel noch nicht ermittelt).',
         url: 'https://www.youtube.com/watch?v=DFo5qBbF_TU',
         rights: 'needs_review'
       }
@@ -360,11 +363,12 @@ const LISTENING_REVIEW_SEEDS = [
       end: 80
     },
     transcriptPublic: false,
+    reviewStatus: 'unchecked',
     sources: [
       {
         kind: 'external',
         citation:
-          'Video auf YouTube',
+          'Video auf YouTube (Kanal und Originaltitel noch nicht ermittelt).',
         url: 'https://www.youtube.com/watch?v=oLfYx4cgTMg',
         rights: 'needs_review'
       }
@@ -448,6 +452,7 @@ const LISTENING_REVIEW_SEEDS = [
       videoId: 'pW8Fuo1Oh-g'
     },
     transcriptPublic: false,
+    reviewStatus: 'unchecked',
     sources: [
       {
         kind: 'external',
@@ -590,6 +595,7 @@ const LISTENING_REVIEW_SEEDS = [
       videoId: 'dK9KAT5BDBM', start: 0, end: 90
     },
     transcriptPublic: false,
+    reviewStatus: 'unchecked',
     sources: [
       {
         kind: 'external',
@@ -717,6 +723,7 @@ const LISTENING_REVIEW_SEEDS = [
       videoId: '91fi6egFsyA', start: 30, end: 88
     },
     transcriptPublic: false,
+    reviewStatus: 'unchecked',
     sources: [
       {
         kind: 'external',
@@ -824,6 +831,7 @@ const LISTENING_REVIEW_SEEDS = [
       videoId: 'FaS5AIuXw_E', start: 0, end: 105
     },
     transcriptPublic: false,
+    reviewStatus: 'unchecked',
     sources: [
       {
         kind: 'external',
@@ -922,6 +930,7 @@ const LISTENING_REVIEW_SEEDS = [
       videoId: '-DpfIOInJfY'
     },
     transcriptPublic: false,
+    reviewStatus: 'unchecked',
     sources: [
       {
         kind: 'external',

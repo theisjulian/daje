@@ -616,7 +616,7 @@ Quanti fratelli hai? = Ne ho due.
 
 %übung mittel | La chat della classe
 ?luecke | Completa il testo con i pronomi: lo, la, li, le, gli, ci, ne. || Ergänze den Text mit den Pronomen: lo, la, li, le, gli, ci, ne.
-La nostra classe ha una chat: [la] usiamo per i compiti.
+La nostra classe ha una chat: [la/l’] usiamo per i compiti.
 Il prof di italiano non [la] legge, perché a scuola non ha il telefono.
 Quando Davide è malato, [gli] mandiamo le foto della lavagna.
 Lui [le] guarda a casa e fa gli esercizi.

@@ -6,9 +6,9 @@
  "title": "La fotografia tagliata",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · La fotografia tagliata · livello difficile.",
+ "description": "Grammatica per comprendere e scrivere · La fotografia tagliata · livello difficile.",
  "topics": [
-  "Passato remoto: uso produttivo",
+  "Grammatica per comprendere e scrivere",
   "Grammatik"
  ],
  "sources": [
@@ -36,8 +36,8 @@
   "curriculum": "It12/13 eA 1.2"
  },
  "grammar": {
-  "topic": "it12-remoto-prod",
-  "topicTitle": "Passato remoto: uso produttivo",
+  "topic": "it12-grammatica",
+  "topicTitle": "Grammatica per comprendere e scrivere",
   "difficulty": "schwer",
   "origin": "own",
   "order": 3198
@@ -72,7 +72,7 @@
    "type": "open_answer",
    "prompt": "Analizza il condizionale presente e passato. Nelle forme composte considera l’intero gruppo verbale. (parte 2/2)\n1. io: «avrei letto»\n2. tu: «avresti scritto»\n3. lui: «avrebbe visto»\n4. noi: «avremmo scelto»\n5. voi: «avreste preso»\n6. loro: «avrebbero detto»\n7. io: «avrei fatto»\n8. noi: «avremmo letto»\n9. loro: «avrebbero scritto»",
    "promptHelp": "Bestimme die Formen des condizionale presente und passato. Betrachte bei zusammengesetzten Formen die ganze Verbgruppe. (Teil 2/2)",
-   "modelAnswer": "1. leggere — condizionale passato — io\n2. scrivere — condizionale passato — tu\n3. vedere — condizionale passato — lui\n4. scegliere — condizionale passato — noi\n5. prendere — condizionale passato — voi\n6. dire — condizionale passato — loro\n7. fare — condizionale passato — io\n8. leggere — condizionale passato — noi\n9. scrivere — condizionale passato — loro",
+   "modelAnswer": "1. leggere — condizionale — passato — io\n2. scrivere — condizionale — passato — tu\n3. vedere — condizionale — passato — lui\n4. scegliere — condizionale — passato — noi\n5. prendere — condizionale — passato — voi\n6. dire — condizionale — passato — loro\n7. fare — condizionale — passato — io\n8. leggere — condizionale — passato — noi\n9. scrivere — condizionale — passato — loro",
    "lines": 10
   }
  ],

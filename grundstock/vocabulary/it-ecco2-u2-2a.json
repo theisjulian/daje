@@ -17,8 +17,8 @@
  "section": "2 · Vita online · Parte A",
  "sources": [
   {
-   "kind": "own",
-   "citation": "Wortschatz Secondo anno · daje",
+   "kind": "external",
+   "citation": "Wortauswahl, Reihenfolge, deutsche Entsprechungen und Verweise auf verwandte Wörter nach dem Lehrwerk „Ecco più 2“ (Cornelsen), Vokabelverzeichnis; Erklärungen und Beispielsätze: eigene Formulierungen (daje). Anfrage beim Verlag läuft.",
    "rights": "needs_review"
   }
  ],
@@ -170,7 +170,7 @@
    "target": "la sospensione",
    "translations": [
     "die Suspendierung",
-    "der Schulverweis"
+    "der (zeitweilige) Ausschluss vom Unterricht"
    ],
    "definition": "Punizione scolastica: si resta a casa.",
    "example": "Ha preso tre giorni di sospensione.",
@@ -535,7 +535,7 @@
     "hier: konfrontieren"
    ],
    "definition": "Mettere qualcuno di fronte a un fatto o a un’altra persona.",
-   "example": "Il preside confronta il ragazzo con i fatti.",
+   "example": "Il giudice confronta i due testimoni.",
    "related": "E to confront"
   },
   {

@@ -83,6 +83,22 @@ function lessonStatus(x) {
 
 /* ---------- Karten ---------- */
 
+/* Runde 10 (IN-5): Prüfstand und Rechte getrennt benennen (nur Lehrkräfte). Je Satz ein eigenes Element (Übersetzung je Textknoten). */
+function workingFlagsHTML(x) {
+  const f = [];
+  if (isUncheckedLesson(x)) f.push('<span class="flag">Nicht am Audio geprüft</span>');
+  if (lessonRightsOpen(x)) f.push('<span class="flag">Rechte offen</span>');
+  return f.join('') || '<span class="flag">Arbeitsfassung</span>';
+}
+function workingStatusHTML(x, gram) {
+  const p = [];
+  if (isUncheckedLesson(x)) p.push('Aufgaben und Lösungen sind noch nicht am Audio geprüft. Lernende sehen dazu einen kurzen Hinweis.');
+  if (lessonRightsOpen(x)) p.push('Nutzungsrechte noch nicht geklärt: vor „Für alle freigeben“ prüfen.');
+  if (!p.length) p.push('Aufgaben, Transkript und Nutzungsrechte sind noch nicht abschließend geprüft.');
+  if (!gram && !x.transcript && !x.series && x.transcriptPublic !== false && !['youtube', 'film', 'link'].includes(x.media?.type)) p.push('Das Transkript fehlt noch.');
+  return p.map(t => `<span>${t}</span>`).join(' ');
+}
+
 function lessonCard(x) {
   const st = lessonStatus(x);
   const teacher = isTeacher();
@@ -109,7 +125,7 @@ function lessonCard(x) {
       <span class="lcard-play" aria-hidden="true"></span>
     </button>
     <div class="lcard-body">
-      <div class="lcard-meta"><span>${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}</span>${working ? '<span class="flag">Arbeitsfassung</span>' : ''}</div>
+      <div class="lcard-meta"><span>${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}</span>${working ? workingFlagsHTML(x) : !teacher && isUncheckedLesson(x) ? '<span class="flag flag-unchecked">Noch nicht am Audio geprüft</span>' : ''}</div>
       <h3 ${hasPhotoCover(x) ? '' : 'class="sr-only"'} lang="${esc(x.language)}"><button data-lesson="${esc(x.id)}">${esc(x.title)}</button></h3>
       <p>${esc(visibleText(x.description))}</p>
       ${teacher ? '' : `<div class="lcard-progress" aria-hidden="true"><i style="width:${st.percent}%"></i></div>`}
@@ -1382,7 +1398,7 @@ function toolsHTML(x, state, preview) {
   const shown = x.kind !== 'grammar' ? transcriptShown(x) : '';
   const transcript = shown
     ? `<details class="tool-card listen-transcript" ${state.transcriptOpened || teacher ? 'open' : ''}><summary>Transkript</summary>
-    ${label ? `<div class="origin-line"><span class="flag">${esc(label)}</span>${teacher && isWorkingLesson(x) ? '<span class="flag">Nicht am Audio geprüft</span>' : ''}</div>` : ''}
+    ${label ? `<div class="origin-line"><span class="flag">${esc(label)}</span>${teacher && isUncheckedLesson(x) ? '<span class="flag">Nicht am Audio geprüft</span>' : ''}</div>` : ''}
     <p class="transcript-text" lang="${x.language}">${esc(shown).replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, '<span class="ts">$1</span>')}</p></details>`
     : '';
   const noTranscript =
@@ -1554,7 +1570,7 @@ function renderListening(preview = false) {
   const kept = retryKept(x, state);
   $('main').innerHTML = `<div class="page lesson-page">
     ${EMBED ? '' : cils ? `<button class="quiet back-link" data-pt-back="${esc(x.level)}">Prüfungstraining · ${esc(x.level)}</button>` : gram ? `<button class="quiet back-link" data-gr-topic="${esc(x.grammar.topic)}">${esc(x.grammar.topicTitle)}</button>` : '<button class="quiet back-link" data-nav="hoeren">Alle Hörübungen</button>'}
-    ${working ? `<div class="draftbar"><b>Arbeitsfassung</b><span>${cils ? 'Der Text beruht auf einem Artikel aus dem Netz. Für den eigenen Unterricht in Ordnung; vor „Für alle freigeben“ bitte die Nutzungsrechte prüfen.' : `Aufgaben, Transkript und Nutzungsrechte sind noch nicht abschließend geprüft.${!gram && !x.transcript && !x.series ? ' Das Transkript fehlt noch.' : ''}`}</span>${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>` : ''}</div>` : ''}
+    ${working ? `<div class="draftbar"><b>Arbeitsfassung</b><span>${cils ? 'Der Text beruht auf einem Artikel aus dem Netz. Für den eigenen Unterricht in Ordnung; vor „Für alle freigeben“ bitte die Nutzungsrechte prüfen.' : workingStatusHTML(x, gram)}</span>${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>` : ''}</div>` : ''}
     ${preview ? '<div class="draftbar"><b>Entwurf</b><span>Lokaler Redaktionsentwurf, nicht freigegeben.</span></div>' : ''}
     <header class="lesson-head">
       <div>
@@ -1564,6 +1580,7 @@ function renderListening(preview = false) {
       </div>
       ${lessonSaveButton(x.id)}
     </header>
+    ${!teacher && isUncheckedLesson(x) ? '<p class="unchecked-note" role="note"><b>Noch nicht am Audio geprüft.</b> <span>Kommt dir eine Lösung falsch vor? Frag deine Lehrkraft.</span></p>' : ''}
     ${seriesSwitcher(x)}
     <div class="listening-layout${gram && !x.reading && !grammarRuleOf(x) && !warmupHTML(x) ? ' is-solo' : ''}">
       <div class="l-side">
