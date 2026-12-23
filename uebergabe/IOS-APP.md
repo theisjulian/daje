@@ -263,9 +263,8 @@ Für den Unterricht mit Klassenlinks und QR-Code.
 > Von theisapps.
 
 **Hinweis Build 10 (R10-04):** „Transkript zum Nachlesen“ gestrichen – nach 7i haben nur noch einzelne Hörübungen
-(2 Einträge in `stock-data.js`) ein Transkript. Die Sätze „Ohne Anmeldung bleibt alles auf deinem Gerät“ und der
-Umfang ohne Konto (derzeit 3 Probeübungen) hängen an der offenen Entscheidung zu R10-01 (Gastmodus) und müssen danach
-angepasst werden, sonst Risiko 2.3.1.
+(2 Einträge in `stock-data.js`) ein Transkript. R10-01 entschieden (Inhaberin, 23.12.2026): Gastmodus überall –
+alle Inhalte ohne Konto, Lernstand nur auf dem Gerät; damit stimmt „Ohne Anmeldung bleibt alles auf deinem Gerät“ (2.3.1 erfüllt).
 
 **Neu in dieser Version** (1.0.0): Die erste Ausgabe von daje für iPhone und iPad – mit allen Übungen offline,
 täglicher Erinnerung, Teilen und Drucken von Arbeitsblättern und der Startanimation „Was heißt daje?“.
