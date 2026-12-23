@@ -644,6 +644,15 @@ function vbErrLine() {
   const list = Object.keys(vbErr).filter(inf => vbVerb(inf) && vbVerb(inf).band <= VB_STATE.band).sort((a, b) => vbErr[b] - vbErr[a]).slice(0, 8);
   return list.length ? `<p class="small muted vb-err"><span>Kommen öfter dran, bis sie sitzen:</span> <span lang="it">${list.map(esc).join(', ')}</span></p>` : '';
 }
+/* Build 11 (AL-11): In der Tabelle ist die Verbliste (bis zu 70 Verben) eingeklappt; die Tabelle steht sofort darunter.
+   Nach der Wahl eines Verbs klappt die Liste wieder zu. */
+let vbPickOpen = false;
+document.addEventListener('toggle', e => {
+  if (!e.target.classList?.contains('vb-pick')) return;
+  vbPickOpen = e.target.open;
+  const h = e.target.querySelector('.vb-pick-hint');
+  if (h) h.textContent = vbPickOpen ? 'Liste schließen' : 'anderes wählen';
+}, true);
 function vbCtrl() {
   const m = VB_STATE.mode;
   const bands = `<div class="ws-seg vb-band" role="tablist" aria-label="Lernjahr">${VB_BANDS.map(([b, l]) => `<button role="tab" aria-selected="${VB_STATE.band === b}" data-vb="band" data-v="${b}">${l}<small class="band-grade">Klasse ${b + 7}</small></button>`).join('')}</div>`;
@@ -655,7 +664,7 @@ function vbCtrl() {
   const g = VB_GROUPS.map(([k, l]) => `<button type="button" class="vb-chip ${VB_STATE.group === k ? 'on' : ''}" aria-pressed="${VB_STATE.group === k}" data-vb="group" data-v="${k}">${l}</button>`).join('');
   const t = tAll + tenses.map(([k, l, b]) => `<button type="button" class="vb-chip ${VB_STATE.tense === k ? 'on' : ''} ${b === VB_STATE.band && b > 1 ? 'new' : ''}" aria-pressed="${VB_STATE.tense === k}" data-vb="tense" data-v="${k}">${l}</button>`).join('');
   const v = m === 'table' ? vbList().map(x => `<button type="button" class="vb-verb ${vbCurrent().inf === x.inf ? 'on' : ''} ${x.band === VB_STATE.band && x.band > 1 ? 'new' : ''}" aria-pressed="${vbCurrent().inf === x.inf}" data-vb="verb" data-v="${x.inf}">${x.inf}</button>`).join('') : '';
-  return `${bands}${modes}<section class="vb-ctrl glass">${showGroup ? `<div class="vb-row"><span class="vb-label">Verben</span><div class="vb-chips">${g}</div></div>` : ''}${showTense ? `<div class="vb-row"><span class="vb-label">Zeit</span><div class="vb-chips">${t}</div></div>` : ''}${v ? `<div class="vb-row"><span class="vb-label">Verb</span><div class="vb-chips vb-verbs">${v}</div></div>` : ''}<p class="small muted vb-legend">${VB_STATE.band > 1 ? '<span>Markiert: neu in diesem Lernjahr.</span> ' : ''}<span>Die Auswahl enthält alles bis einschließlich:</span> <b>${VB_BANDS[VB_STATE.band - 1][1]}</b></p>${vbErrLine()}</section>`;
+  return `${bands}${modes}<section class="vb-ctrl glass">${showGroup ? `<div class="vb-row"><span class="vb-label">Verben</span><div class="vb-chips">${g}</div></div>` : ''}${showTense ? `<div class="vb-row"><span class="vb-label">Zeit</span><div class="vb-chips">${t}</div></div>` : ''}${v ? `<details class="vb-row vb-pick"${vbPickOpen ? ' open' : ''}><summary><span class="vb-label">Verb</span><b lang="it">${vbCurrent().inf}</b><span class="vb-pick-hint">${vbPickOpen ? 'Liste schließen' : 'anderes wählen'}</span></summary><div class="vb-chips vb-verbs">${v}</div></details>` : ''}<p class="small muted vb-legend">${VB_STATE.band > 1 ? '<span>Markiert: neu in diesem Lernjahr.</span> ' : ''}<span>Die Auswahl enthält alles bis einschließlich:</span> <b>${VB_BANDS[VB_STATE.band - 1][1]}</b></p>${vbErrLine()}</section>`;
 }
 function vbTable() {
   const v = vbCurrent(),
@@ -820,8 +829,14 @@ document.addEventListener('click', e => {
   if (a === 'band') { VB_STATE.band = Number(v); VB_STATE.quiz = null; vbSave(); return redraw(); }
   if (a === 'group') { VB_STATE.group = v; VB_STATE.quiz = null; return redraw(); }
   if (a === 'tense') { VB_STATE.tense = v; VB_STATE.quiz = null; return redraw(); }
-  if (a === 'verb') { VB_STATE.verb = v; return redraw(); }
-  if (a === 'mode') { VB_STATE.mode = v; VB_STATE.quiz = null; vbSave(); return redraw(); }
+  if (a === 'verb') { VB_STATE.verb = v; vbPickOpen = false; return redraw(); }
+  if (a === 'mode') {
+    VB_STATE.mode = v; VB_STATE.quiz = null; vbSave(); redraw();
+    // Build 11 (AL-11): Nach der Wahl der Übungsart steht die Übung (Zeit, Verb, Tabelle) oben im Bild, nicht der Seitenkopf.
+    const c = document.querySelector('.vb-page .vb-ctrl');
+    if (c && c.getBoundingClientRect().top > innerHeight * 0.4) c.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    return;
+  }
   if (a === 'speak') {
     if (!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
