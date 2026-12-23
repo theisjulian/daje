@@ -544,14 +544,15 @@ const submit = async (page, how) => {
         for (const w of ways) {
           await open(id, pv);
           for (const q of x.questions) await solveReal(page, q, w, 'right');
-          assert.match(await page.textContent('#listen-answer-count'), new RegExp(`${x.questions.length} / ${x.questions.length}`), w + ': nicht alle beantwortet');
+          // Zähler in Teilantworten (Lücken, Paare …): alle gefüllt = n / n
+          assert.match(await page.textContent('#listen-answer-count'), /^(\d+) \/ \1 beantwortet$/, w + ': nicht alle beantwortet');
           await submit(page, w);
           assert.equal(await score(page), fmt(max, max), w + ': volle Punktzahl');
           assert.equal(await page.locator('#listening-form .is-wrong, .listen-feedback.wrong, .listen-feedback.partial').count(), 0, w + ': rot markiert');
         }
         // Neue Runde: leert die Antworten, Ergebnis verschwindet
         await page.click('[data-portal="reset-listening"]');
-        assert.match(await page.textContent('#listen-answer-count'), new RegExp(`^0 / ${x.questions.length}`));
+        assert.match(await page.textContent('#listen-answer-count'), /^0 \/ \d+ beantwortet$/);
         assert.equal(await page.locator('.result-banner').count(), 0);
         assert.equal(await page.evaluate(() => Object.values(lessonProgress().answers).filter(Boolean).length), 0);
         // Alles falsch
@@ -584,7 +585,7 @@ const submit = async (page, how) => {
           for (const q of x.questions) await solveReal(page, q, 'click', 'right');
           await page.reload({ waitUntil: 'networkidle' });
           assert.equal(await page.evaluate(() => openedListening), id, 'nach Neuladen andere Seite');
-          assert.match(await page.textContent('#listen-answer-count'), new RegExp(`^${x.questions.length} / `), 'Antworten nach Neuladen weg');
+          assert.match(await page.textContent('#listen-answer-count'), /^(\d+) \/ \1 beantwortet$/, 'Antworten nach Neuladen weg');
           await submit(page, 'click');
           assert.equal(await score(page), fmt(max, max), 'nach Neuladen');
         }
@@ -1003,12 +1004,22 @@ const submit = async (page, how) => {
     await step('Prüfungstraining: alle Niveaus öffnen ohne Fehler', async () => {
       await page.goto(base + '?seite=cils', { waitUntil: 'networkidle' });
       await page.evaluate(() => nav('pruefung'));
+      // Lernende ohne freigegebene Übungen: ehrlicher Hinweis statt Niveaus voller „–“ (Build 8, S8-06)
+      if (await page.evaluate(() => !isTeacher() && document.documentElement.dataset.pruefung === 'leer')) {
+        assert.equal(await page.locator('[data-pt-level]').count(), 0, 'leere Niveaus für Lernende');
+        assert.match(await page.textContent('main'), /noch keine Übungen/);
+        await page.evaluate(() => {
+          setPortalAudience('teach');
+          nav('pruefung');
+        });
+      }
       const levels = await page.$$eval('[data-pt-level]', l => l.map(b => b.dataset.ptLevel));
       assert.ok(levels.length >= 4, 'Niveaus: ' + levels);
       for (const l of levels) {
         await page.click(`[data-pt-level="${l}"]`);
         assert.ok((await page.textContent('main')).includes(l));
       }
+      await page.evaluate(() => setPortalAudience('learn'));
     });
     await ctx.close();
   }

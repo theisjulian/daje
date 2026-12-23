@@ -129,3 +129,19 @@ console.log(`Übungen: ${all.length} Pakete, ${n} Aufgaben – Lösungen richtig
   assert.equal(assessAnswer(sc, JSON.stringify({ s: "domani andro' al mare." })), true);
   console.log('Übungen: Akzent als Apostroph passed.');
 }
+// Build 8 (S8-10/UI8-16): Hinweis „fast richtig“ in Grammatik-Lücken – zählt weiter als falsch, verrät nichts
+{
+  const { nearMiss } = require(path.join(D, 'content-contract.js'));
+  assert.equal(nearMiss(['è'], 'e'), 'accent');
+  assert.equal(nearMiss(['città'], 'citta'), 'accent');
+  assert.equal(nearMiss(['portasse'], 'portase'), 'typo');
+  assert.equal(nearMiss(['parlavano'], 'parlavamo'), 'typo');
+  assert.equal(nearMiss(['è'], 'è'), '');
+  assert.equal(nearMiss(['è'], "e'"), ''); // Apostroph-Ersatz ist richtig, kein Hinweis
+  assert.equal(nearMiss(['il'], 'lo'), ''); // kurze Wörter: kein Tippfehler-Raten
+  assert.equal(nearMiss(['parlano'], 'mangiano'), '');
+  assert.equal(nearMiss(['sono'], ''), '');
+  const gap = { type: 'gap_fill', gaps: [{ id: 'a', acceptedAnswers: ['è'] }] };
+  assert.equal(assessAnswer(gap, JSON.stringify({ a: 'e' })), false); // Hinweis ändert die Wertung nicht
+  console.log('Übungen: Hinweis „fast richtig“ passed.');
+}

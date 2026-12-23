@@ -468,3 +468,21 @@ if (window.visualViewport) {
   vv.addEventListener('resize', upd);
   upd();
 }
+
+/* Übungsseite auf Handy und iPad hochkant (Build 8, UI8-01): wie die Wortschatz-Runden ohne Tab-Leiste und – für
+   Lernende – ohne App-Kopf; zurück geht es über „‹ Thema“ oben. So steht die erste Aufgabe im ersten Bild und die
+   Korrigieren-Leiste liegt frei über dem Home-Balken. Lehrkräfte behalten den Kopf (Umschalter, Suche). */
+{
+  const sync = () => {
+    const on = !!document.querySelector('#main > .lesson-page') && typeof view !== 'undefined' && view === 'hoeruebung';
+    document.body.classList.toggle('in-uebung', on);
+    document.body.classList.toggle('in-uebung-lern', on && !(typeof isTeacher === 'function' && isTeacher()));
+  };
+  const start = () => {
+    const main = document.getElementById('main');
+    if (main) new MutationObserver(sync).observe(main, { childList: true });
+    sync();
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start);
+  else start();
+}

@@ -98,6 +98,12 @@
   function pruefungPage() {
     const st = ptState();
     const all = cilsItems();
+    // Lernende ohne freigegebene Übungen (z. B. alter Link, Verlauf): keine Seite voller „–“, sondern ein ehrlicher Hinweis
+    if (!isTeacher() && !all.length) {
+      $('breadcrumb').textContent = 'Prüfungstraining';
+      $('main').innerHTML = `<div class="page pt-page"><header class="page-head"><div class="eyebrow">CILS</div><h1>Prüfungstraining</h1></header><div class="pt-empty glass"><h2>Hier gibt es noch keine Übungen.</h2><p class="muted">Deine Lehrkraft kann Prüfungsübungen freigeben. Bis dahin passen Grammatik und Hörverstehen.</p><div class="pt-empty-go"><button class="button secondary" data-nav="grammatik">Grammatik üben</button><button class="button secondary" data-nav="hoeren">Hörverstehen</button></div></div></div>`;
+      return;
+    }
     const own = ownIds();
     const teach = isTeacher();
     const count = l => all.filter(x => x.level === l).length;

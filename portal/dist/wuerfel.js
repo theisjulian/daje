@@ -360,6 +360,7 @@ function wfStart(drillId, level) {
   s.answers = {};
   s.checked = false;
   delete s.lastResult;
+  s.tries = 0; // neue Runde: erst Hinweis, dann Lösung (views.js solutionOpen)
   persistPortal();
   renderListening();
 }

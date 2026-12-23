@@ -148,7 +148,9 @@ const dajeSuche = (() => {
     const it = lernSprache() === 'it';
     // Bereiche: Stichwort beginnt mit dem Suchwort (oder umgekehrt)
     const tokens = nq.split(' ');
-    const areas = AREAS.filter(a => (teacher || !a.teach) && tokens.every(t => norm(a.t + ' ' + a.k).split(/[\s,]+/).some(k => k.startsWith(t) || (t.length >= 5 && t.startsWith(k)))))
+    // Prüfungstraining ohne freigegebene Übungen: für Lernende nicht anbieten (wie im Menü, pruefung.js dajeMarkPruefung)
+    const ptLeer = document.documentElement.dataset.pruefung === 'leer';
+    const areas = AREAS.filter(a => (teacher || !a.teach) && (teacher || !ptLeer || a.i !== 'pruefung') && tokens.every(t => norm(a.t + ' ' + a.k).split(/[\s,]+/).some(k => k.startsWith(t) || (t.length >= 5 && t.startsWith(k)))))
       .slice(0, 4)
       .map(a => item(a.a, a.i, a.t, a.s));
     // Grammatik

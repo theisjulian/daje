@@ -386,6 +386,36 @@ function playSpeech() {
   $('audio-status').textContent = 'Sprachausgabe wird gestartet …';
   window.speechSynthesis.speak(u);
 }
+/* YouTube einbetten; from: Startsekunde (Belegstelle noch einmal hören, LP-9), dann mit Autoplay nach dem Tippen. */
+function loadYouTube(x, from) {
+  if (!x || !$('youtube-container')) return;
+  const start = from !== undefined ? from : x.media.start;
+  const end = x.media.end && (!start || x.media.end > start) ? x.media.end : 0;
+  const range = `${start ? '&start=' + start : ''}${end ? '&end=' + end : ''}${from !== undefined ? '&autoplay=1' : ''}`;
+  // In der iPhone-/iPad-App (capacitor://) schickt WKWebView YouTube keinen Referer, YouTube meldet dann Fehler 153.
+  // Dort bettet yt.html auf der https-Adresse der Webfassung das Video ein (window.DAJE_WEB_URL aus ios-app/web/native.js).
+  const src = window.DAJE_WEB_URL
+    ? `${window.DAJE_WEB_URL}yt.html?v=${x.media.videoId}${range}`
+    : `https://www.youtube-nocookie.com/embed/${x.media.videoId}?rel=0&playsinline=1${range}`;
+  $('youtube-container').innerHTML =
+    `<iframe title="${esc(x.title)}" src="${src}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+}
+/* „▶ Stelle noch einmal hören“: Video bzw. Aufnahme ab der Belegstelle (3 s davor) abspielen und in den Blick holen. */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-evidence-at]');
+  if (!b) return;
+  const x = currentLesson();
+  const from = Number(b.dataset.evidenceAt) || 0;
+  if (!x) return;
+  const audio = $('listening-audio');
+  if (x.media?.type === 'audio' && audio) {
+    try {
+      audio.currentTime = from;
+      audio.play()?.catch?.(() => {});
+    } catch {}
+  } else if (x.media?.type === 'youtube') loadYouTube(x, from);
+  document.querySelector('.media-box')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 function checkListening() {
   const x = currentLesson(),
     s = lessonProgress();
@@ -404,6 +434,10 @@ function checkListening() {
     assisted: !!s.usedTranscript
   };
   s.attempts = (s.attempts || 0) + 1;
+  // Prüfdurchgänge dieser Runde: ab dem zweiten steht die Lösung gleich da (views.js solutionOpen)
+  s.tries = (s.tries || 0) + 1;
+  solShown.clear();
+  uebLogCheck(x);
   if (graded.length) window.dajeHaptik?.(correct === total ? 'richtig' : correct ? 'teilweise' : 'falsch'); // nur iOS-App
   focusIndex = 0; // im Fokus-Modus die Rückmeldung von vorn durchgehen
   const ok = persistPortal();
@@ -494,20 +528,122 @@ function showTheisAccount() {
     '<div class="dialog-head"><h2 id="theis-account-title">Dein theis-Konto</h2><button class="button secondary" data-close="theis-account-dialog">Schließen</button></div><div class="account-symbol">theis</div><h3>Ein Konto. Deine Lernwege.</h3><p>Geplant sind Lernstände, Merkliste und Notizen auf mehreren Geräten – später auch Online-Sicherungen für weitere theis-Apps.</p><div class="editor-banner">Noch nicht verbunden</div><p>Diese Vorschau hat keine Registrierung und überträgt keine Lernstände. Nutze aktuell dein lokales Lernprofil und sichere es als Datei.</p><button class="button primary" data-extra="export">Lokales Lernprofil sichern</button>';
   dialog.showModal();
 }
+/* Geprüfte Übungen getrennt nach Art: Grammatik (auch Neu würfeln), Prüfungstraining, Hörverstehen.
+   Vorher stand alles unter „HÖRVERSTEHEN · n Hörübungen geprüft“ (auch Grammatik). */
 function portalProgressSummary() {
-  const p = portalProfile(),
-    checked = Object.entries(p.listening).filter(([, s]) => s.lastResult);
-  return `<section class="panel glass portal-spacing"><div class="eyebrow">HÖRVERSTEHEN</div><h2>${checked.length} Hörübungen geprüft.</h2><p class="small muted">Ergebnisse zeigen erkannte Antworten dieser Aufgaben. Sie messen keine GER-Stufe. Ein geöffnetes Transkript wird als Hilfestellung vermerkt.</p><div class="listening-results">${
-    checked
-      .map(([id, s]) => {
-        const x = findTask(id);
-        return x
-          ? `<div><button class="quiet" data-lesson="${id}">${esc(x.title)}</button><span>${s.lastResult.correct} / ${s.lastResult.total}${s.lastResult.assisted ? ' · mit Transkript' : ''}</span></div>`
-          : '';
-      })
-      .join('') ||
-    '<p class="small muted">Deine erste Rückmeldung wartet nach einer Hörübung auf dich.</p>'
-  }</div></section>`;
+  const p = portalProfile();
+  const groups = { grammar: [], cils: [], listening: [] };
+  Object.entries(p.listening).forEach(([id, s]) => {
+    if (!s.lastResult) return;
+    const x = findTask(id);
+    if (!x) return;
+    const k = x.catalog?.tags?.includes('cils') ? 'cils' : x.kind === 'grammar' ? 'grammar' : 'listening';
+    groups[k].push([x, s]);
+  });
+  const row = ([x, s]) =>
+    `<div><button class="quiet" data-lesson="${esc(x.id)}" lang="${esc(x.language)}">${esc(plainRich(x.title))}</button><span>${s.lastResult.correct} / ${s.lastResult.total}${s.lastResult.assisted ? ' · mit Transkript' : ''}</span></div>`;
+  const sec = (eyebrow, one, many, note, list) =>
+    `<section class="panel glass portal-spacing"><div class="eyebrow">${eyebrow}</div><h2>${plural(list.length, one, many)} geprüft.</h2>${note ? `<p class="small muted">${note}</p>` : ''}<div class="listening-results">${list
+      .sort((a, b) => String(b[1].lastResult.at).localeCompare(String(a[1].lastResult.at)))
+      .map(row)
+      .join('')}</div></section>`;
+  const out = [];
+  if (groups.grammar.length) out.push(sec('GRAMMATIK', 'Grammatikübung', 'Grammatikübungen', '', groups.grammar));
+  if (groups.cils.length) out.push(sec('PRÜFUNGSTRAINING', 'Prüfungsübung', 'Prüfungsübungen', '', groups.cils));
+  out.push(
+    groups.listening.length
+      ? sec('HÖRVERSTEHEN', 'Hörübung', 'Hörübungen', 'Ergebnisse zeigen erkannte Antworten dieser Aufgaben. Sie messen keine GER-Stufe. Ein geöffnetes Transkript wird als Hilfestellung vermerkt.', groups.listening)
+      : '<section class="panel glass portal-spacing"><div class="eyebrow">HÖRVERSTEHEN</div><p class="small muted">Deine erste Rückmeldung wartet nach einer Hörübung auf dich.</p></section>'
+  );
+  return out.join('');
+}
+
+/* ---------- Geübt ist geübt: Übungen zählen als Lernaktivität (Build 8) ----------
+   Je Profil und Tag die geprüften Übungen (Grammatik, Hören, Prüfung, Verben, Zahlen; IDs ohne Doppelte) und je
+   Übung das erste Prüfdatum. Eigener Schlüssel, damit Lernprofil, Sicherung und Konto-Format unverändert bleiben.
+   Wochenbalken und Serie zählen damit auch Grammatik; das Tagesziel bleibt bei Wörtern. */
+const UEB_KEY = 'daje-uebtage-v1';
+function uebLogAll() {
+  try {
+    const v = JSON.parse(localStorage.getItem(UEB_KEY));
+    return v && typeof v === 'object' ? v : {};
+  } catch {
+    return {};
+  }
+}
+function uebLog() {
+  const l = uebLogAll()[activeProfile()?.id || '_'] || {};
+  return { days: l.days && typeof l.days === 'object' ? l.days : {}, first: l.first && typeof l.first === 'object' ? l.first : {} };
+}
+function uebLogMark(id) {
+  if (!id) return;
+  const all = uebLogAll();
+  const pid = activeProfile()?.id || '_';
+  const l = uebLog();
+  const d = nowDate();
+  const list = Array.isArray(l.days[d]) ? l.days[d] : [];
+  if (!list.includes(id)) list.push(id);
+  l.days[d] = list.slice(-200);
+  if (!l.first[id]) l.first[id] = new Date().toISOString();
+  // nur die letzten 120 Tage behalten
+  const keep = Object.keys(l.days).sort().slice(-120);
+  l.days = Object.fromEntries(keep.map(k => [k, l.days[k]]));
+  all[pid] = l;
+  try {
+    localStorage.setItem(UEB_KEY, JSON.stringify(all));
+  } catch {}
+}
+function uebLogCheck(x) {
+  if (x && x.questions.some(GRADED)) uebLogMark(x.id);
+}
+window.dajeUebung = uebLogMark; // Verben (verben), Zahlen (zahlen)
+/* Übungen an einem Tag: aus dem Protokoll, für ältere Stände ergänzt um das letzte Prüfdatum je Übung. */
+function uebDay(date) {
+  const ids = new Set(uebLog().days[date] || []);
+  Object.entries(portalProfile().listening || {}).forEach(([id, s]) => {
+    if (s.lastResult?.at && dateKey(new Date(s.lastResult.at)) === date) ids.add(id);
+  });
+  return ids.size;
+}
+/* Erstes Prüfdatum einer Übung (für „Sitzt schon“ erst nach mindestens 7 Tagen, LP-8). */
+function uebFirst(id) {
+  const f = uebLog().first[id];
+  const last = portalProfile().listening?.[id]?.lastResult?.at;
+  return f && (!last || f < last) ? f : last || '';
+}
+{
+  // Serie (features.js): auch Tage mit Verben oder Zahlen
+  const baseDays = activeDays;
+  activeDays = function () {
+    const d = baseDays.apply(this, arguments);
+    Object.entries(uebLog().days).forEach(([k, v]) => Array.isArray(v) && v.length && d.add(k));
+    return d;
+  };
+  // Wochenbalken (Mein Fortschritt): Karten, Eingaben und Übungen
+  const baseProgress = progressV2;
+  progressV2 = function () {
+    const r = baseProgress.apply(this, arguments);
+    const bars = [...document.querySelectorAll('.week-bars .day-bar')];
+    if (bars.length === 7) {
+      const hist = activeProfile().history || {};
+      const counts = bars.map((bar, i) => {
+        const d = new Date();
+        d.setDate(d.getDate() - 6 + i);
+        const key = dateKey(d);
+        return { bar, words: hist[key]?.attempts || 0, ex: uebDay(key) };
+      });
+      const max = Math.max(1, ...counts.map(c => c.words + c.ex));
+      counts.forEach(({ bar, words, ex }) => {
+        bar.querySelector('b').textContent = words + ex;
+        const sp = bar.querySelector('.bar-space span');
+        if (sp) sp.style.height = ((words + ex) / max) * 100 + '%';
+        if (ex) bar.title = plural(ex, 'Übung', 'Übungen');
+      });
+      const legend = document.querySelector('.week-panel > p');
+      if (legend) legend.textContent = 'Karten, Eingaben und geprüfte Übungen, auch Wiederholungen.';
+    }
+    return r;
+  };
 }
 function setPortalAudience(value) {
   portalAudience = value === 'teach' ? 'teach' : 'learn';
@@ -815,17 +951,7 @@ function portalClick(e) {
     stopListening();
     if ($('audio-status')) $('audio-status').textContent = 'Gestoppt. Du kannst von vorn beginnen.';
   }
-  if (a === 'load-youtube') {
-    const x = currentLesson();
-    const range = `${x.media.start ? '&start=' + x.media.start : ''}${x.media.end ? '&end=' + x.media.end : ''}`;
-    // In der iPhone-/iPad-App (capacitor://) schickt WKWebView YouTube keinen Referer, YouTube meldet dann Fehler 153.
-    // Dort bettet yt.html auf der https-Adresse der Webfassung das Video ein (window.DAJE_WEB_URL aus ios-app/web/native.js).
-    const src = window.DAJE_WEB_URL
-      ? `${window.DAJE_WEB_URL}yt.html?v=${x.media.videoId}${range}`
-      : `https://www.youtube-nocookie.com/embed/${x.media.videoId}?rel=0&playsinline=1${range}`;
-    $('youtube-container').innerHTML =
-      `<iframe title="${esc(x.title)}" src="${src}" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-  }
+  if (a === 'load-youtube') loadYouTube(currentLesson());
   if (a === 'retry-wrong') retryWrong();
   if (a === 'reset-listening') {
     if (
@@ -838,6 +964,7 @@ function portalClick(e) {
       s.checked = false;
       s.transcriptOpened = false;
       s.usedTranscript = false;
+      s.tries = 0;
       retryKeep = null;
       persistPortal();
       renderListening();

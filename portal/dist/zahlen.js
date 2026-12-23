@@ -278,6 +278,7 @@ document.addEventListener('click', e => {
     if (q.res === 'ok') q.good++;
     else q.missed.push(it);
     q.checked = true;
+    window.dajeUebung?.("zahlen"); // zählt als Lernaktivität (Wochenbalken, Serie)
     window.dajeHaptik?.(q.res === 'ok' ? 'richtig' : 'falsch'); // nur iOS-App
     if (!it.digits) nuSpeak(it.say);
     return numbersPage();
@@ -302,6 +303,7 @@ document.addEventListener('submit', e => {
   if (nuOk(q.res)) q.good++;
   else q.missed.push(it);
   q.checked = true;
+  window.dajeUebung?.("zahlen"); // zählt als Lernaktivität (Wochenbalken, Serie)
   window.dajeHaptik?.(nuOk(q.res) ? 'richtig' : 'falsch'); // nur iOS-App
   if (!it.digits) nuSpeak(it.say);
   numbersPage();

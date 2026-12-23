@@ -805,6 +805,7 @@ document.addEventListener('click', e => {
     VB_STATE.verb = vbCurrent().inf;
     VB_STATE.answers = vbCurrent().tenses[VB_STATE.tense].map(f => f[0]);
     VB_STATE.checked = true;
+    window.dajeUebung?.("verben"); // zählt als Lernaktivität (Wochenbalken, Serie)
     return verbsPage();
   }
   const q = VB_STATE.quiz;
@@ -822,6 +823,7 @@ document.addEventListener('click', e => {
     if (q.res === 'ok') q.good++;
     else q.missed.push(c);
     q.checked = true;
+    window.dajeUebung?.("verben"); // zählt als Lernaktivität (Wochenbalken, Serie)
     window.dajeHaptik?.(q.res === 'ok' ? 'richtig' : 'falsch'); // nur iOS-App
     return verbsPage();
   }
@@ -843,6 +845,7 @@ document.addEventListener('submit', e => {
     document.querySelectorAll('[data-vb-in]').forEach(i => (VB_STATE.answers[Number(i.dataset.vbIn)] = i.value));
     VB_STATE.verb = vbCurrent().inf;
     VB_STATE.checked = true;
+    window.dajeUebung?.("verben"); // zählt als Lernaktivität (Wochenbalken, Serie)
     const forms = vbCurrent().tenses[VB_STATE.tense];
     const allOk = forms.every((f, i) => vbOk(vbJudge(f, VB_STATE.answers[i] || '')));
     vbMark(VB_STATE.verb, allOk);
@@ -862,6 +865,7 @@ document.addEventListener('submit', e => {
     if (vbOk(q.res)) q.good++;
     else q.missed.push(c);
     q.checked = true;
+    window.dajeUebung?.("verben"); // zählt als Lernaktivität (Wochenbalken, Serie)
     window.dajeHaptik?.(vbOk(q.res) ? 'richtig' : 'falsch'); // nur iOS-App
     verbsPage();
   }

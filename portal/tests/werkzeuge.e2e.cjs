@@ -537,7 +537,7 @@ async function step(name, fn) {
     const q = f.page;
     // Grammatikübung ohne Antworten korrigieren
     await q.evaluate(() => { openListening('g-ecco1-artikel-sg-l1'); document.querySelector('#listening-form .checkbar [type=submit]').click(); });
-    assert.match(await q.textContent('.result-banner h2'), /^(Bleib dran|Gut gemacht|Sehr gut|Alles richtig)!$/);
+    assert.match(await q.textContent('.result-banner h2'), /^(Das braucht noch Übung\.|Gut gemacht!|Sehr gut!|Alles richtig!)$/);
     assert.match(await q.textContent('.result-banner [data-portal="retry-wrong"]'), /^Fehler wiederholen$/);
     // Wortschatz-Runde: alles „Nochmal“
     await q.evaluate(() => { config.count = 5; start(WORDS.filter(w => w.group === '1a').slice(0, 3), 'cards'); });
@@ -546,7 +546,7 @@ async function step(name, fn) {
       await q.click('[data-rate="no"]');
     }
     assert.equal(await q.getAttribute('.round-result .erg-medal', 'aria-label'), '0 von 3 richtig');
-    assert.equal(await q.textContent('.round-result h1'), 'Bleib dran!');
+    assert.equal(await q.textContent('.round-result h1'), 'Das braucht noch Übung.'); // sachlich statt Floskel (Build 8)
     assert.deepEqual(await q.$$eval('.round-result .session-actions .button', bs => bs.map(b => b.textContent)), ['Fehler wiederholen (3)', 'Noch eine Runde', 'Fertig']);
     // Zahlen: zehn Aufgaben richtig
     await q.evaluate(() => nav('zahlen'));
