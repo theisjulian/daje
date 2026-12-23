@@ -28,14 +28,14 @@ for (const x of vocab) {
   const s = x.sources[0];
   ok(s.kind === 'external', x.id + ': Quelle muss external sein');
   ok(s.rights === 'needs_review', x.id + ': Rechte offen');
-  ok(s.citation.includes('„Ecco più ' + vol + '“ (Cornelsen)') && /Wortauswahl, Reihenfolge, deutsche Entsprechungen/.test(s.citation), x.id + ': Lehrwerk nennen');
+  ok(s.citation.includes('eingeführten Lehrwerk') && !/Ecco|Cornelsen/.test(s.citation) && /Wortauswahl, Reihenfolge, deutsche Entsprechungen/.test(s.citation), x.id + ': Lehrwerk neutral nennen (ohne Namen, Entscheidung der Inhaberin)');
   ok(/Erklärungen und Beispielsätze: eigene Formulierungen/.test(s.citation) && /Anfrage beim Verlag läuft/.test(s.citation), x.id + ': eigener Anteil und Anfrage');
 }
 ok(!stock.some(x => x.sources.some(s => s.kind === 'own' && /^Wortschatz .* · daje$/.test(s.citation))), 'keine „Wortschatz … · daje“-Angabe mehr');
 // Quellenseite: kein „eigene Formulierungen“ für Wortauswahl, KI-Hinweis, Hörquellen
 const app = fs.readFileSync(path.join(dist, 'app.js'), 'utf8');
 ok(!app.includes('Erklärungen, Beispielsätze und Übungen sind eigene Formulierungen für daje.'), 'alter Satz der Quellenseite entfernt');
-ok(app.includes('Wortauswahl, Reihenfolge und deutsche Entsprechungen folgen dem Lehrwerk „Ecco più“ 1–3 (Cornelsen)'), 'Quellenseite nennt das Lehrwerk');
+ok(app.includes('Wortauswahl, Reihenfolge und deutsche Entsprechungen folgen dem Vokabelverzeichnis des eingeführten Lehrwerks') && !/Cornelsen/.test(app), 'Quellenseite: Lehrwerk neutral, ohne Namen');
 ok(app.includes('mit KI-Unterstützung entworfen'), 'Quellenseite: KI-Hinweis');
 ok(app.includes('Mitschriften zeigen wir nur bei freien Rechten.'), 'Quellenseite: Hörquellen');
 
