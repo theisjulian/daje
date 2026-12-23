@@ -177,7 +177,9 @@ const dajeSuche = (() => {
     const html = group('Bereiche', areas) + group('Grammatik', gram, gramMore) + group('Wortschatz', vocab) + group('Hörverstehen', listen);
     return (
       html ||
-      `<section class="empty su-empty"><h2>Nichts gefunden.</h2><p>Versuch ein anderes Wort, auf Deutsch oder Italienisch, zum Beispiel „Perfekt“ oder „congiuntivo“.</p></section>`
+      `<section class="empty su-empty has-ico"><span class="empty-ico" aria-hidden="true">${typeof icon === 'function' ? icon('suche') : ''}</span><h2>Nichts gefunden.</h2><p>Versuch ein anderes Wort, auf Deutsch oder Italienisch. Zum Beispiel:</p><div class="chip-row su-tips">${['Perfekt', 'congiuntivo', 'Artikel', 'Lektion 3']
+        .map(t => `<button class="chip" data-su-q="${t}">${t}</button>`)
+        .join('')}</div></section>`
     );
   }
   function page() {

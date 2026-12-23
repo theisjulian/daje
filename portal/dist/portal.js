@@ -457,7 +457,7 @@ function favoritePage() {
     gram = contentList('grammar').filter(x => isFavorite('listening', x.id)),
     vocab = contentList('vocabulary').filter(x => isFavorite('vocabulary', x.id));
   $('main').innerHTML =
-    `<div class="page-title place-head"><h1>${portalAudience === 'teach' ? 'Meine Sammlung' : 'Merkliste'}</h1><p>Alles, was du mit „Merken“ markiert hast.</p></div>${!p.favorites.length ? emptyPortal('Deine Merkliste ist noch leer.', 'Tippe bei einer Übung oder Wortliste auf „Merken“. Du findest sie dann hier wieder.', 'start', 'Etwas zum Üben finden') : `${gram.length ? `<div class="next-grid">${gram.map(x => `<button class="next-card" data-lesson="${esc(x.id)}"><span class="eyebrow">Grammatik · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small lang="${x.language}">${esc(x.title)}</small></button>`).join('')}</div>` : ''}<div class="lesson-grid">${items.map(lessonCard).join('')}${isFavorite('vocabulary', 'ecco-piu-1') ? baseVocabCard() : ''}${vocab.map(vocabCard).join('')}</div>${!items.length && !gram.length && !vocab.length && !isFavorite('vocabulary', 'ecco-piu-1') ? '<p class="muted">Gemerkte Inhalte sind in diesem Browser nicht mehr verfügbar. Importierte Inhalte müssen hier ebenfalls vorhanden sein.</p>' : ''}`}`;
+    `<div class="page-title place-head"><h1>${portalAudience === 'teach' ? 'Meine Sammlung' : 'Merkliste'}</h1><p>Alles, was du mit „Merken“ markiert hast.</p></div>${!p.favorites.length ? emptyPortal('Deine Merkliste ist noch leer.', 'Tippe bei einer Übung oder Wortliste auf „Merken“. Du findest sie dann hier wieder.', 'start', 'Etwas zum Üben finden', 'sammlung') : `${gram.length ? `<div class="next-grid">${gram.map(x => `<button class="next-card" data-lesson="${esc(x.id)}"><span class="eyebrow">Grammatik · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small lang="${x.language}">${esc(x.title)}</small></button>`).join('')}</div>` : ''}<div class="lesson-grid">${items.map(lessonCard).join('')}${isFavorite('vocabulary', 'ecco-piu-1') ? baseVocabCard() : ''}${vocab.map(vocabCard).join('')}</div>${!items.length && !gram.length && !vocab.length && !isFavorite('vocabulary', 'ecco-piu-1') ? '<p class="muted">Gemerkte Inhalte sind in diesem Browser nicht mehr verfügbar. Importierte Inhalte müssen hier ebenfalls vorhanden sein.</p>' : ''}`}`;
 }
 function historyPage() {
   const p = portalProfile(),
@@ -475,7 +475,8 @@ function historyPage() {
         'Noch nichts geöffnet.',
         'Dein Verlauf füllt sich, sobald du eine Übung öffnest.',
         'start',
-        'Etwas zum Üben finden'
+        'Etwas zum Üben finden',
+        'verlauf'
       )
     }</div>${p.history.length ? '<button class="quiet small" data-portal="clear-history">Verlauf leeren</button>' : ''}`;
 }
