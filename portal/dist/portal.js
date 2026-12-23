@@ -408,20 +408,13 @@ function checkListening() {
   focusIndex = 0; // im Fokus-Modus die Rückmeldung von vorn durchgehen
   const ok = persistPortal();
   renderListening();
-  // Ergebnis mit „Nur die falschen noch einmal“ und „Nächste Übung“ in den Blick holen (sonst bleibt es oberhalb verborgen);
+  // Ergebnis mit „Fehler wiederholen“ und „Nächste Übung“ in den Blick holen (sonst bleibt es oberhalb verborgen);
   // Abstand oben, damit die Meldung („… richtig“) die Überschrift nicht verdeckt.
   const banner = document.querySelector('.result-banner');
   banner?.classList.add('is-new'); // Ergebnis-Moment nur direkt nach dem Korrigieren animieren
   if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - 84), behavior: 'instant' });
-  toast(
-    ok
-      ? !graded.length
-        ? 'Gespeichert. Vergleiche jetzt mit der möglichen Lösung.'
-        : correct === total
-        ? 'Alles richtig. Bravo!'
-        : `${correct} von ${total} richtig. Ergebnis gespeichert.`
-      : 'Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.'
-  );
+  // Das Ergebnis steht im Kasten oben (Medaille, Lob, nächster Schritt); eine Meldung nur, wenn Speichern scheitert.
+  if (!ok) toast('Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.');
 }
 function favoritePage() {
   const p = portalProfile(),

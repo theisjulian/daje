@@ -252,13 +252,18 @@ function mirrorLanguageSelect() {
    Neuzeichnen als neue Elemente. Neu eingefügte Live-Regionen lesen Screenreader (v. a. VoiceOver
    auf iPad/iPhone) oft nicht vor; deshalb wird ihr Text in eine dauerhafte, unsichtbare Region kopiert. */
 (() => {
-  const SEL = '.feedback[role="status"], .match-feedback, div.vb-fb, .vb-score, .result-banner';
+  // .erg: einheitliche Ergebnisse (Verben, Zahlen, Wortschatz-Runde): Medaille (aria-label „x von y richtig“) und Lob
+  const SEL = '.feedback[role="status"], .match-feedback, div.vb-fb, .vb-score, .result-banner, .erg';
   let live, timer;
   const say = () => {
     const found = [...document.querySelectorAll(SEL)].filter(el => el.isConnected && el.__srNew);
     found.forEach(el => delete el.__srNew);
     const text = found
-      .map(el => (el.matches('.result-banner') ? [...el.querySelectorAll('.result-score, h2')] : [el]).map(x => x.innerText || x.textContent).join(' '))
+      .map(el =>
+        (el.matches('.result-banner') ? [...el.querySelectorAll('.result-score, h2')] : el.matches('.erg') ? [...el.querySelectorAll('.erg-medal, h1, h2')] : [el])
+          .map(x => (x.matches('.erg-medal') && x.getAttribute('aria-label')) || x.innerText || x.textContent)
+          .join(' ')
+      )
       .join(' ')
       .replace(/\s+/g, ' ')
       .trim();

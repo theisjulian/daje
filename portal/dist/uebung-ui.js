@@ -234,7 +234,7 @@ document.addEventListener('click', e => {
   // Zuordnen
   const right = e.target.closest('[data-ix-right]');
   const slot = e.target.closest('[data-ix-slot]');
-  // Behaltenes richtiges Paar („Nur die falschen noch einmal“): auch per Tastatur (Enter auf dem Feld) nicht überschreiben
+  // Behaltenes richtiges Paar („Fehler wiederholen“): auch per Tastatur (Enter auf dem Feld) nicht überschreiben
   if (slot && slot.closest('[data-kept]')) return;
   if (right && right.closest('[data-ix-slot]')) {
     // Karte im Feld antippen: zurück zu den Karten

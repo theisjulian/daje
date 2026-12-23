@@ -119,10 +119,40 @@ function toast(s) {
     const m = String(s).match(/^(Einbett-Code kopiert\. Direktlink:) (.*)$/);
     s = m ? uiTranslateText(m[1]) + ' ' + m[2] : uiTranslateText(String(s));
   }
-  $('toast').textContent = s;
-  $('toast').hidden = false;
+  const el = $('toast');
+  el.textContent = s;
+  toastPlace(el);
+  el.hidden = false;
+  // Popover (oberste Ebene): bleibt auch über einem gerade geöffneten Fenster sichtbar. Ohne Popover-Unterstützung wie bisher.
+  if (el.showPopover) {
+    try {
+      if (el.matches(':popover-open')) el.hidePopover();
+      el.showPopover();
+    } catch {}
+  }
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => ($('toast').hidden = true), 4000);
+  toastTimer = setTimeout(() => {
+    el.hidden = true;
+    try {
+      if (el.matches(':popover-open')) el.hidePopover();
+    } catch {}
+  }, 4000);
+}
+/* Meldung als kleine Kapsel am unteren Rand, immer über den Leisten dort (Tab-Leiste, Korrigieren-Leiste,
+   Wortschatz-Auswahl, Klassen- und Beamer-Leiste): misst sie beim Zeigen, verdeckt so nie Kopfzeile oder Logo. */
+function toastPlace(el) {
+  const H = innerHeight;
+  let bottom = 0;
+  if (!document.querySelector('dialog[open]'))
+    document.querySelectorAll('.tabbar, .checkbar, .listen-checkbar, .kl-livebar, .beamer-bar, .ws-bar, .wc-bar, .teacher-bar, .session-actions').forEach(b => {
+      const cs = getComputedStyle(b);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0 || !/fixed|sticky/.test(cs.position)) return;
+      const r = b.getBoundingClientRect();
+      if (!r.width || !r.height || r.top < H * 0.5 || r.top >= H) return;
+      bottom = Math.max(bottom, H - r.top);
+    });
+  if (bottom) el.style.setProperty('--toast-bottom', Math.round(bottom + 10) + 'px');
+  else el.style.removeProperty('--toast-bottom');
 }
 function applyLook() {
   const root = document.documentElement;
@@ -727,8 +757,17 @@ function rateWord(w, good, method) {
 function finish() {
   const s = session;
   forgetRound();
+  const n = s.words.length;
+  const lead = s.mode === 'mix' ? 'So viele Wörter hast du auf Anhieb gewusst.' : s.mode === 'cards' ? 'So viele Wörter hast du gewusst.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden.' : 'So viele Antworten hast du richtig eingegeben.';
+  const kind = typeof WEITER_MODES !== 'undefined' && WEITER_MODES[s.mode] ? 'Wortschatz · ' + WEITER_MODES[s.mode] : 'Wortschatz';
+  // Ein klarer nächster Schritt: Fehler wiederholen, sonst noch eine Runde (Zuordnen: dieselben Wörter schreiben); „Fertig“ führt zurück.
+  const acts = [];
+  if (s.missed.length) acts.push(['data-action="retry"', `Fehler wiederholen (${s.missed.length})`]);
+  if (s.mode === 'match') acts.push(['data-extra="match-write"', 'Diese Wörter schreiben']);
+  else if (s.pool?.length) acts.push(['data-action="again"', 'Noch eine Runde']);
+  acts.push(['data-action="leave"', 'Fertig']);
   $('main').innerHTML =
-    `<section class="round-result glass" style="border-radius:26px"><div class="eyebrow">RUNDE ABGESCHLOSSEN</div><div class="result-number">${s.good} / ${s.words.length}</div><h1>Un passo avanti.</h1><p class="muted">${s.mode === 'mix' ? 'So viele Wörter hast du auf Anhieb gewusst.' : s.mode === 'cards' ? 'So viele Antworten hast du als gekonnt eingeschätzt.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden. Zuordnen trainiert das Wiedererkennen und verändert deine Wiederholungsstufen nicht.' : 'So viele Antworten hast du richtig eingegeben.'}${s.mode === 'match' ? ' Probiere danach Schreiben: Findest du die Wörter auch ohne Auswahl?' : ''}</p>${s.mode === 'mix' ? mixSummaryHTML(s) : ''}${s.assisted ? `<p class="small muted">${s.assisted} Antworten mit Hilfestellung. Dafür steigt die Wiederholungsstufe nicht.</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${s.missed.length ? '<button class="button primary" data-action="retry">Schwierige Wörter noch einmal</button>' : ''}${s.pool?.length && s.mode !== 'match' ? `<button class="button ${s.missed.length ? 'secondary' : 'primary'}" data-action="again">Noch eine Runde</button>` : ''}${s.mode === 'match' ? '<button class="button primary" data-extra="match-write">Diese Wörter schreiben</button>' : ''}<button class="button secondary" data-action="leave">Zur Auswahl</button><button class="button secondary" data-nav="fortschritt">Mein Fortschritt</button></div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result erg glass" style="border-radius:26px"><div class="eyebrow">${esc(kind)}</div>${ergebnisMedaille(s.good, n)}<h1>${ergebnisLob(s.good, n)}</h1><p class="muted">${lead}</p>${s.mode === 'mix' ? mixSummaryHTML(s) : ''}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Hilfe: Es kommt bald wieder.' : s.assisted + ' Wörter mit Hilfe: Sie kommen bald wieder.'}</p>` : ''}${roundReviewHTML(s)}<div class="session-actions">${acts.map(([a, t], i) => `<button class="button ${i ? 'secondary' : 'primary'}" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-nav],[data-action=flip]');

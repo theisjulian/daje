@@ -225,8 +225,13 @@ function numbersPage() {
   const modes = `<div class="vb-modes nu-modes" role="tablist" aria-label="Übung">${NU_MODES.map(([k, l, d]) => `<button role="tab" class="vb-mode-btn ${NU_STATE.mode === k ? 'on' : ''}" aria-selected="${NU_STATE.mode === k}" data-nu="mode" data-v="${k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>`;
   const levels = `<div class="ws-seg nu-level" role="tablist" aria-label="Stufe">${NU_LEVELS.map(([k, l]) => `<button role="tab" aria-selected="${NU_STATE.level === k}" data-nu="level" data-v="${k}">${l}</button>`).join('')}</div>`;
   let card;
-  if (!q || q.done) {
-    card = `<section class="vb-card glass vb-quiz nu-card"><div class="eyebrow">${NU_MODES.find(m => m[0] === NU_STATE.mode)[1]}</div><h2>Zehn Aufgaben.</h2><p class="muted">${NU_STATE.level === 'leicht' ? 'Du tippst die richtige Antwort an.' : 'Du schreibst die Antwort. Akzente kannst du mit den Tasten einfügen.'}</p>${q && q.done ? `<p class="vb-final" role="status"><b>${q.good} von ${q.items.length}</b> richtig${q.good === q.items.length ? ' · perfetto!' : ''}</p>` : ''}<div class="vb-actions">${q && q.done && q.missed?.length ? `<button class="button primary large" data-nu="retry">Fehler wiederholen (${q.missed.length})</button>` : ''}<button class="button ${q && q.done && q.missed?.length ? 'secondary' : 'primary'} large" data-nu="start">${q ? 'Neue Runde' : 'Los geht’s'}</button></div></section>`;
+  const modeName = NU_MODES.find(m => m[0] === NU_STATE.mode)[1];
+  if (q && q.done) {
+    // Ergebnis wie überall (views.js ergebnisMedaille/ergebnisLob)
+    const miss = q.missed?.length || 0;
+    card = `<section class="vb-card glass vb-quiz nu-card erg" role="status"><div class="eyebrow">${modeName}</div>${ergebnisMedaille(q.good, q.items.length)}<h2>${ergebnisLob(q.good, q.items.length)}</h2><div class="vb-actions">${miss ? `<button class="button primary large" data-nu="retry">Fehler wiederholen (${miss})</button>` : ''}<button class="button ${miss ? 'secondary' : 'primary'} large" data-nu="start">Neue Runde</button></div></section>`;
+  } else if (!q) {
+    card = `<section class="vb-card glass vb-quiz nu-card"><div class="eyebrow">${modeName}</div><h2>Zehn Aufgaben.</h2><p class="muted">${NU_STATE.level === 'leicht' ? 'Du tippst die richtige Antwort an.' : 'Du schreibst die Antwort. Akzente kannst du mit den Tasten einfügen.'}</p><div class="vb-actions"><button class="button primary large" data-nu="start">Los geht’s</button></div></section>`;
   } else {
     const it = q.items[q.i];
     const fb = q.checked ? `<div class="vb-fb ${nuOk(q.res) ? 'ok' : q.res}" role="status">${q.res === 'ok' ? 'Richtig' : `${q.res === 'apos' ? 'Richtig. Mit Akzent:' : q.res === 'accent' ? 'Fast: Prüfe den Akzent.' : 'Lösung:'} <b lang="${it.digits ? 'de' : 'it'}">${esc(it.answers[0])}</b>`}</div>` : '';

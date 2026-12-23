@@ -5,18 +5,19 @@ function recommendationHTML() {
     done = p.history[nowDate()]?.ids.length || 0;
   return `<section class="recommendation glass"><div class="recommend-symbol" aria-hidden="true">↻</div><div><div class="eyebrow">Heute</div><h2>${due ? `${due} Wörter warten auf ein Wiedersehen.` : 'Eine kleine Runde passt immer.'}</h2><p>${done} von ${p.goal || 10} Wörtern heute geübt</p></div><button class="button primary" data-extra="recommend">${due ? 'Wiederholen' : 'Für heute üben'}</button></section>`;
 }
+/* Empfehlung für heute (Startseite, Wortschatz, Weitermachen): immer „Gemischt“ (gemischt.js), Übungsart je Wort nach Lernstand. */
 function startRecommended() {
   const due = allTrainingWords().filter(
     w => w.language === config.language && records[w.id]?.due <= nowDate()
   );
-  if (due.length) return start(due, 'cards', { label: 'Fällige Wörter wiederholen', sub: 'Karten mit Wiederholungstermin', src: { rec: 1 } });
+  if (due.length) return start(due, 'mix', { label: 'Fällige Wörter wiederholen', sub: 'Wörter mit Wiederholungstermin', src: { rec: 1 } });
   const base = pool(),
     started = new Set(allTrainingWords().filter(w => records[w.id] && w.label).map(w => w.label)),
     extra = allTrainingWords().filter(w => w.language === config.language && w.label && started.has(w.label) && !base.some(b => b.id === w.id)),
     selected = [...base, ...extra],
     fresh = shuffle(selected.filter(w => !records[w.id])),
     known = shuffle(selected.filter(w => records[w.id]));
-  start([...fresh, ...known].slice(0, config.count), 'cards', { label: 'Für heute üben', sub: 'Neue und bekannte Wörter gemischt', src: { rec: 1 } });
+  start([...fresh, ...known].slice(0, config.count), 'mix', { label: 'Für heute üben', sub: 'Neue und bekannte Wörter', src: { rec: 1 } });
 }
 /* Wortschatz je Lernjahr, wie im Bereich Wortschatz (die alte Grundliste nur, solange die Lernjahrlisten fehlen). */
 function vocabProgressRows() {
@@ -45,7 +46,7 @@ function chapterProgressHTML() {
 }
 function roundReviewHTML(s) {
   if (!s.missed.length) return '';
-  return `<details class="round-review"><summary>${s.missed.length === 1 ? 'Diesen Eintrag' : `Diese ${s.missed.length} Einträge`} noch einmal ansehen</summary><div>${s.missed.map(w => `<div><b lang="${w.language}">${esc(w.target)}</b><span>${esc(w.translations.join(' / '))}</span></div>`).join('')}</div></details>`;
+  return `<details class="round-review"><summary>${s.missed.length === 1 ? 'Dieses Wort' : `Diese ${s.missed.length} Wörter`} noch einmal ansehen</summary><div>${s.missed.map(w => `<div><b lang="${w.language}">${esc(w.target)}</b><span>${esc(w.translations.join(' / '))}</span></div>`).join('')}</div></details>`;
 }
 function matchingPool(words) {
   const targets = new Set(),

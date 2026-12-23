@@ -12480,3 +12480,155 @@ html.native-app :is(a, button, [role='button'], [role='tab'], summary, label, .p
   body.kb-open #acc-dialog .auth-side { padding-block: 12px; min-height: 0; }
   body.kb-open #acc-dialog .auth-side > :not(.auth-brand):not(.auth-x) { display: none; }
 }
+
+/* ===== Build 7: Startseite, Meldungen, Ergebnisse ===== */
+/* 1. Meldung (toast) als kleine Kapsel unten über den Leisten (app.js toastPlace misst sie): verdeckt nie Kopfzeile
+   oder Logo. Als Popover in der obersten Ebene, also auch über offenen Fenstern. Nimmt keine Tipps an. */
+:root #toast#toast {
+  position: fixed;
+  inset: auto auto var(--toast-bottom, calc(22px + env(safe-area-inset-bottom))) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  z-index: 1000;
+  width: max-content;
+  max-width: min(460px, calc(100vw - 32px));
+  height: auto;
+  overflow: visible;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff;
+  background: rgba(26, 22, 42, 0.9);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 32px -14px rgba(16, 10, 40, 0.55);
+  pointer-events: none;
+}
+:root[data-theme='dark'] #toast#toast {
+  background: rgba(62, 56, 86, 0.9);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 14px 34px -14px rgba(0, 0, 0, 0.8);
+}
+:root #toast#toast[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root #toast#toast:not([hidden]) { animation: b7-toast-in 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; }
+}
+@keyframes b7-toast-in {
+  from { opacity: 0; transform: translate(-50%, 10px) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* 2. Startseite Lernende: eine Hauptaktion („Weitermachen“) als ruhige Karte mit Symbol statt großem Titelbild */
+.resume.resume-b7 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px 18px 18px;
+  overflow: hidden;
+}
+.resume-b7 .resume-ico {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  color: #fff;
+  background: var(--ex-medal, linear-gradient(160deg, var(--blue), var(--purple, var(--blue))));
+  box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--blue) 80%, transparent);
+}
+.resume-b7 .resume-ico svg { width: 27px; height: 27px; }
+.resume-b7 .resume-body { padding: 0; gap: 0; min-width: 0; display: block; }
+.resume-b7 .resume-body .eyebrow { margin: 0 0 4px; font-size: 11.5px; }
+.resume-b7 .resume-body h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.resume-b7 .resume-body p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--label-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.resume-b7 .resume-body .lcard-progress { margin: 10px 0 0; max-width: 320px; }
+.resume-b7 > .button { margin: 0; white-space: nowrap; }
+@media (max-width: 640px) {
+  .resume.resume-b7 { grid-template-columns: auto minmax(0, 1fr); gap: 14px 14px; padding: 16px; }
+  .resume-b7 .resume-ico { width: 48px; height: 48px; border-radius: 15px; align-self: start; }
+  .resume-b7 .resume-ico svg { width: 24px; height: 24px; }
+  .resume-b7 .resume-body h2 { font-size: 18px; }
+  .resume-b7 > .button { grid-column: 1 / -1; width: 100%; }
+}
+/* Erster Besuch: ohne Tagesziel-Ring (noch nichts geübt), Text über die ganze Breite */
+.today.is-fresh { grid-template-columns: minmax(0, 1fr); }
+/* Suchfeld: Abstand zur Hauptaktion wie zu den Abschnitten */
+.page:has(> .today) > .su-field { margin-top: 6px; }
+.page:has(> .today) > .resume-b7 { margin-top: 10px; }
+/* Hörverstehen für dich: eine Reihe (drei Karten) statt zwei */
+@media (min-width: 861px) {
+  .page:has(> .today) > .cards-grid.rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 3. Ergebnis überall gleich: Medaille mit Anteil als Ring (wie in den Übungen), Lob, nächster Schritt */
+.erg-medal {
+  position: relative;
+  box-sizing: content-box;
+  width: 84px;
+  height: 84px;
+  margin: 6px auto 12px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1;
+  font-family: var(--display);
+  color: #fff;
+  border: 7px solid transparent;
+  background:
+    var(--ex-medal, linear-gradient(160deg, var(--blue), var(--purple, var(--blue)))) padding-box,
+    conic-gradient(var(--ex-gold, #f4b740) 0, var(--ex-coral, #ff7a59) calc(var(--p) * 0.5%), var(--ex-magenta, var(--blue)) calc(var(--p) * 1%), color-mix(in srgb, var(--blue) 14%, transparent) 0) border-box;
+  box-shadow: inset 0 0 0 3px var(--glass-solid, #fff), 0 14px 28px -14px color-mix(in srgb, var(--blue) 70%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.erg-medal b { font-size: 38px; font-weight: 750; letter-spacing: -0.03em; }
+.erg-medal span { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.92); }
+.erg-medal.is-perfect::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ex-gold, #f4b740);
+  box-shadow: 0 0 0 3px var(--glass-solid, #fff);
+}
+.vb-quiz.erg { text-align: center; }
+.vb-quiz.erg h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+.vb-quiz.erg .vb-actions { justify-content: center; margin-top: 18px; }
+.round-result.erg h1 { font-size: clamp(26px, 5vw, 34px); margin: 0 0 8px; }
+.round-result.erg .erg-medal { margin-top: 12px; }
+@media (max-width: 560px) {
+  .vb-quiz.erg .vb-actions { display: grid; }
+  .vb-quiz.erg .vb-actions .button { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .erg-medal { animation: r3-medal 0.24s var(--r3-spring, ease-out) 0.04s both; }
+}
+/* Tagesziel-Ring: „von 10 Wörtern“ bricht im Ring um statt den Rand zu berühren */
+.today-ring small { max-width: 74px; line-height: 1.2; text-align: center; }
+/* Startseite: Vorschläge füllen die Breite (zwei Karten nicht in drei Spalten) */
+.page:has(> .today) > .next-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
