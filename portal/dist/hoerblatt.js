@@ -21,8 +21,29 @@ const hbLetters = 'ABCDEFGHIJKLMNOP';
 const hbReading = x =>
   x.reading ? `<li class="hb-reading">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</li>` : '';
 const HB_PAPER_HINT = new Set(['matching', 'ordering', 'categorize', 'error_correction', 'speaker_match']);
+/* Build 10 (L8): Offene Aufgabe mit nummerierter Liste im Auftrag („1. prendili … 10. scegli“): Auf Papier steht hinter
+   jedem Eintrag die eigene Schreiblinie (wie bei Satzergänzungen), statt Einträge oben und lose Linien darunter. */
+function hbList(q) {
+  if (q.type !== 'open_answer') return null;
+  const lines = String(q.prompt || '').split('\n');
+  const items = [];
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const m = /^\s*(\d+)[.)]\s+(.+)$/.exec(lines[i]);
+    if (!m) break;
+    items.unshift({ n: m[1], text: m[2].trim() });
+  }
+  if (items.length < 3) return null;
+  const model = {};
+  String(q.modelAnswer || '').split('\n').forEach(l => {
+    const m = /^\s*(\d+)[.)]\s+(.+)$/.exec(l);
+    if (m) model[m[1]] = m[2].trim();
+  });
+  return { head: lines.slice(0, lines.length - items.length).join('\n').trim(), items, model };
+}
 function hbHead(x, q, no, t, prompt) {
   const de = instrFor(x.language) === 'de';
+  const list = hbList(q);
+  if (list) prompt = prompt.split('\n').slice(0, -list.items.length).join('\n').trim();
   const p = de && q.promptHelp ? q.promptHelp : prompt;
   const ins = (t.ins[q.type] || '').replace('{n}', q.items ? q.items.length : '');
   if (x.kind === 'grammar') {
@@ -66,8 +87,8 @@ function hbBody(q, t, sol) {
     case 'true_false':
       return `<div class="hb-tf"><div class="hb-o ${sol && q.answer ? 'ok' : ''}"><i class="bx"></i><span>${esc(t.T)}</span></div><div class="hb-o ${sol && !q.answer ? 'ok' : ''}"><i class="bx"></i><span>${esc(t.F)}</span></div></div>`;
     case 'matching': {
-      const right = seededOrder([...q.pairs.map(p => ({ id: p.id, text: p.right })), ...q.distractors.map((d, i) => ({ id: 'x' + i, text: d }))], q.id);
-      const letter = id => hbLetters[right.findIndex(r => r.id === id)];
+      const right = hbMatchRight(q);
+      const letter = id => hbLetters[right.findIndex(r => r.ids.includes(id))];
       return `<div class="hb-match"><div>${q.pairs.map((p, i) => `<div class="hb-m"><b>${i + 1}</b><span>${rich(p.left)}</span><em class="${sol ? 'filled' : ''}">${sol ? letter(p.id) : ''}</em></div>`).join('')}</div><div>${right.map((r, i) => `<div class="hb-r"><b>${hbLetters[i]}</b><span>${rich(r.text)}</span></div>`).join('')}</div></div>`;
     }
     case 'ordering':
@@ -114,6 +135,10 @@ function hbBody(q, t, sol) {
     case 'sentence_completion':
       return `<div class="hb-sc">${q.items.map((it, i) => `<div class="hb-sc-row"><b>${i + 1}</b><span>${esc(it.start)}</span><span class="gp ${sol ? 'filled' : ''}">${sol ? esc(it.modelAnswer || it.acceptedAnswers[0]) : ''}</span></div>`).join('')}</div>`;
     case 'open_answer':
+      if (hbList(q)) {
+        const L = hbList(q);
+        return `<div class="hb-sc hb-entries">${L.items.map(it => `<div class="hb-sc-row"><b>${esc(it.n)}</b><span>${rich(it.text)} →</span><span class="gp ${sol ? 'filled' : ''}">${sol ? esc(L.model[it.n] || '') : ''}</span></div>`).join('')}</div>`;
+      }
       return sol
         ? `<div class="hb-sol hb-model"><span>${esc(t.model)}</span> ${esc(q.modelAnswer || '–')}</div>`
         : '<div class="hb-line"></div>'.repeat(Math.min(12, Math.max(2, q.lines || 4)));
@@ -122,6 +147,18 @@ function hbBody(q, t, sol) {
         ? `<div class="hb-sol"><b>${esc(q.modelAnswer || q.acceptedAnswers?.[0] || '')}</b>${(q.acceptedAnswers || []).filter(a => a !== q.modelAnswer).length ? ` <span>· ${esc(t.kAlso)}: ${esc(q.acceptedAnswers.filter(a => a !== q.modelAnswer).join(' / '))}</span>` : ''}</div>`
         : '<div class="hb-line"></div>';
   }
+}
+/* Build 10 (L4): Rechte Spalte einer Zuordnung auf Papier. Gleich lautende Werte (z. B. „noi“ und „Marco e io“ → abbiamo)
+   stehen nur einmal da, mit einem Buchstaben: So ist der Schlüssel eindeutig. Digital zählt ohnehin der Text. */
+function hbMatchRight(q) {
+  const key = t => String(t).toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+  const out = [];
+  for (const r of seededOrder([...q.pairs.map(p => ({ id: p.id, text: p.right })), ...(q.distractors || []).map((d, i) => ({ id: 'x' + i, text: d }))], q.id)) {
+    const same = out.find(o => key(o.text) === key(r.text));
+    if (same) same.ids.push(r.id);
+    else out.push({ text: r.text, ids: [r.id] });
+  }
+  return out;
 }
 /* Kurzer Lösungsschlüssel: eine Zeile pro Aufgabe, so wie Lehrkräfte ihn zum Korrigieren neben das Blatt legen. */
 function hbAnswer(q, t) {
@@ -134,8 +171,8 @@ function hbAnswer(q, t) {
     case 'true_false':
       return `<b>${esc(q.answer ? t.T : t.F)}</b>`;
     case 'matching': {
-      const right = seededOrder([...q.pairs.map(p => ({ id: p.id })), ...q.distractors.map((d, i) => ({ id: 'x' + i }))], q.id);
-      return q.pairs.map((p, i) => `${i + 1} <b>${hbLetters[right.findIndex(r => r.id === p.id)]}</b>`).join(' · ');
+      const right = hbMatchRight(q);
+      return q.pairs.map((p, i) => `${i + 1} <b>${hbLetters[right.findIndex(r => r.ids.includes(p.id))]}</b>`).join(' · ');
     }
     case 'ordering':
       return `${esc(t.kDown)}: <b>${seededOrder(q.items, q.id).map(it => q.items.findIndex(z => z.id === it.id) + 1).join(' · ')}</b>`;
@@ -160,6 +197,7 @@ function hbAnswer(q, t) {
     case 'sentence_completion':
       return q.items.map((it, i) => `(${i + 1}) <b>${esc(it.modelAnswer || it.acceptedAnswers[0])}</b>`).join(' · ');
     case 'open_answer':
+      if (hbList(q) && Object.keys(hbList(q).model).length) return hbList(q).items.map(it => `(${esc(it.n)}) <b>${esc(hbList(q).model[it.n] || '–')}</b>`).join(' · ');
       return `<span class="hb-also">${esc(t.model)}:</span> ${esc(q.modelAnswer || '–')}`;
     default: {
       const more = (q.acceptedAnswers || []).filter(a => a !== q.modelAnswer);

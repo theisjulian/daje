@@ -528,10 +528,8 @@ function learnerHome(list, p) {
    (live aus dem Konto, tdashLoad in aufgabe.js), daneben Mappe, CILS-Aufgaben, eigene Übungen und Material. */
 function teacherHome(list, p) {
   const lang = lernSprache();
-  const recent = p.history
-    .map(h => findTask(h.id))
-    .filter(x => x && x.language === lang)
-    .slice(0, 4);
+  // Build 10 (L12): statt der Karte „Zuletzt angesehen“ eine Zeile mit den zuletzt geöffneten Themen (mit Klasse)
+  const last = typeof grRecent === 'function' ? grRecent(3).filter(t => (t.lang || 'it') === lang) : [];
   const ids = typeof wsAll === 'function' ? wsAll() : [];
   const mappe = ids.map(id => findTask(id)).filter(Boolean);
   // Nur echte eigene Übungen zählen, nicht die Katalog-Arbeitsfassungen der Redaktion (wie in studio.js)
@@ -550,19 +548,14 @@ function teacherHome(list, p) {
         <button class="tq" data-ws-open="1">${icon('mappe')}<span><b>Stunde planen</b><small>Unterrichtsmappe</small></span></button>
         <button class="tq" data-ws-link>${icon('qr')}<span><b>Klasse starten</b><small>QR-Code für die iPads</small></span></button>
         <button class="tq" data-ws-vertretung>${icon('verlauf')}<span><b>Vertretungsstunde</b><small>Wiederholung eines Lernjahrs</small></span></button>
-        <button class="tq" data-nav="cils">${icon('cils')}<span><b>CILS-Aufgaben erstellen</b><small>mit KI, A1 bis C2</small></span></button>
-        <button class="tq" data-nav="redaktion">${icon('ki')}<span><b>Übung erstellen</b><small>mit KI oder selbst</small></span></button>
       </div>
+      ${last.length ? `<p class="tdash-last"><span>Zuletzt:</span>${last.map(t => `<button class="chip" data-gr-topic="${esc(t.id)}"><small>Kl. ${grYear(t.band) === 5 ? '12/13' : t.band + 7}</small><span>${esc(t.title)}</span></button>`).join('')}</p>` : ''}
     </header>
     ${searchField('Material suchen: Thema, Lektion, Übung')}
-    <div class="tdash-kpis" id="tdash-kpis">${
-      user
-        ? ['Laufende Sitzungen', 'Heute aktiv', 'Heute erledigt', 'Richtig im Schnitt'].map(l => `<div class="kpi is-loading"><b>–</b><span>${l}</span></div>`).join('')
-        : `<div class="kpi kpi-login"><div><b>Klasse live verfolgen</b><span>Mit einem kostenlosen daje-Konto siehst du hier, wer gerade arbeitet, was erledigt ist und wo es hakt.</span><span class="kpi-note">Klassensitzungen schaltet die Redaktion für Lehrkräfte einmal frei. Bis dahin geht der Klassenlink ohne Anmeldung.</span></div><button class="button primary" data-acc-open>Anmelden oder registrieren</button></div>`
-    }</div>
+    ${user ? `<div class="tdash-kpis" id="tdash-kpis">${['Laufende Sitzungen', 'Heute aktiv', 'Heute erledigt', 'Richtig im Schnitt'].map(l => `<div class="kpi is-loading"><b>–</b><span>${l}</span></div>`).join('')}</div>` : ''}
     <div class="tdash-grid">
       <article class="tdc tdc-live"><header><span class="tdc-ico">${icon('klassen')}</span><div><h2>Klassensitzungen</h2><small>Wer arbeitet woran?</small></div><button class="quiet" data-nav="klassen">Alle</button></header>
-        <div id="tdash-live">${user ? '<p class="muted small">Wird geladen …</p>' : '<p class="muted small">Nach der Anmeldung erscheinen hier deine laufenden Sitzungen mit dem Stand jeder Schülerin und jedes Schülers.</p>'}</div></article>
+        <div id="tdash-live">${user ? '<p class="muted small">Wird geladen …</p>' : '<p class="muted small">Mit einem kostenlosen daje-Konto siehst du hier, wer gerade arbeitet, was erledigt ist und wo es hakt.</p><p class="muted small">Klassensitzungen schaltet die Redaktion für Lehrkräfte einmal frei. Bis dahin geht der Klassenlink ohne Anmeldung.</p><div class="tdc-act"><button class="button primary" data-acc-open>Anmelden oder registrieren</button></div>'}</div></article>
       ${typeof ACC !== 'undefined' && ACC.admin ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Lehrkräfte freischalten</h2><small id="tdash-admin-n">wird geladen …</small></div></header><div id="tdash-admin"></div></article>` : ''}
       ${user && !(typeof accIsTeacher === 'function' && accIsTeacher()) ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Freischaltung als Lehrkraft</h2><small>${ACC.teacher === 'pending' ? 'Antrag liegt vor' : 'nötig für Klassensitzungen'}</small></div></header><p class="muted small">${ACC.teacher === 'pending' ? 'Die Redaktion prüft jeden Antrag von Hand; eine feste Frist und eine E-Mail dazu gibt es nicht. Sobald du freigeschaltet bist, kannst du hier Klassensitzungen starten. Alles andere funktioniert schon.' : 'Material, Mappe, Arbeitsblätter und CILS-Aufgaben kannst du sofort nutzen. Für Klassensitzungen schaltet die Redaktion dich einmal frei.'}</p>${ACC.teacher === 'pending' ? '' : '<div class="tdc-act"><button class="button primary" data-ws-link>Freischaltung beantragen</button></div>'}</article>` : ''}
       <article class="tdc tdc-mappe"><header><span class="tdc-ico">${icon('mappe')}</span><div><h2>Unterrichtsmappe</h2><small>${mappe.length ? plural(mappe.length, 'Übung', 'Übungen') : 'noch leer'}</small></div><button class="quiet" data-ws-open="1">Öffnen</button></header>
@@ -576,11 +569,6 @@ function teacherHome(list, p) {
         <div class="tdc-body">${lernSwitch()}
 </div>
         <div class="tdc-chips"><button class="chip" data-nav="grammatik">Grammatik</button><button class="chip" data-nav="vokabeln">Wortschatz</button><button class="chip" data-nav="hoeren">Hörverstehen</button><button class="chip" data-nav="verben">Verben</button><button class="chip" data-nav="wuerfeln">Neu würfeln</button></div></article>
-      ${
-        recent.length
-          ? `<article class="tdc tdc-recent"><header><span class="tdc-ico">${icon('verlauf')}</span><div><h2>Zuletzt angesehen</h2></div><button class="quiet" data-nav="verlauf">Verlauf</button></header><ol class="tlist">${recent.map(x => `<li><button class="quiet" data-lesson="${esc(x.id)}"><b>${esc(x.kind === 'grammar' ? x.grammar.topicTitle : x.title)}</b><small>${x.kind === 'grammar' ? esc(x.title) + ' · ' : ''}${esc(x.level)}</small></button></li>`).join('')}</ol></article>`
-          : ''
-      }
     </div>
   </section>`;
 }

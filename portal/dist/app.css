@@ -13994,3 +13994,39 @@ html.is-beamer .workspace { padding-top: calc(env(safe-area-inset-top, 0px) + 82
 @media (max-width: 860px) {
   #main :is(.cards-grid.rail, .ws-books) { scroll-padding-inline: calc(14px / var(--text-zoom, 1)); }
 }
+
+/* ===== Build 10 · Lehrkraft ===== */
+/* L10: Merkkasten-Tabellen auf Papier/PDF ohne Rand-Schatten der Bildschirmfassung, gleichmäßige Spalten */
+#teaching-print .rule-scroll, .hb .rule-scroll { background: none !important; box-shadow: none !important; overflow: visible !important; }
+#teaching-print .hb-rule .rule-table, .hb .hb-rule .rule-table { min-width: 0 !important; }
+#teaching-print .hb-rule .rule-table :is(th, td), .hb .hb-rule .rule-table :is(th, td) { padding: 2px 14px 2px 0; min-width: 2.4em; overflow-wrap: normal; }
+/* L8: Liste mit Schreiblinie je Eintrag */
+#teaching-print .hb-entries .hb-sc-row .gp { max-width: 9cm; }
+/* L5/L12: Startseite ruhiger – drei Schnellwege, Zeile „Zuletzt“ */
+.tdash-quick:has(> .tq:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 599px) { .tdash-quick:has(> .tq:nth-child(3):last-child) { grid-template-columns: 1fr; } }
+.tdash-last { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 14px 0 0; font-size: 14px; }
+.tdash-last > span { font-weight: 600; opacity: 0.85; }
+.tdash-last .chip { display: inline-flex !important; align-items: center; gap: 6px; max-width: 100%; min-height: 36px; padding-block: 4px; white-space: nowrap; background: rgba(255, 255, 255, 0.16); color: inherit; border-color: rgba(255, 255, 255, 0.35); }
+.tdash-last .chip > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tdash-last .chip small { display: inline !important; flex: none; opacity: 0.85; font-weight: 600; }
+.tdc-live #tdash-live .tdc-act { margin-top: 10px; }
+/* L6: Hinweis auf der Themenseite */
+.gr-teach-hint { margin: 4px 0 -4px; }
+/* L1: Mappe – verwendet, frühere Mappen, Klasse je Zeile */
+.ws-used { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--orange, #b45309) 10%, transparent); }
+.ws-used .button { margin-left: auto; }
+.ws-old { margin: 0; }
+.ws-old summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; gap: 6px; }
+.ws-old ol { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 6px; }
+.ws-old li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--hairline, rgba(0, 0, 0, 0.1)); }
+.ws-old li > span { flex: 1; min-width: 0; display: grid; }
+.ws-old li small { color: var(--label-2); }
+.ws-yr { font-weight: 650; }
+.ws-range { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 12px; }
+/* L3: Löschdatum */
+.kl-expiry { display: block; margin: 2px 0 0; color: var(--label-2); }
+.kl-solo-expiry { margin: 0; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--orange, #b45309) 10%, transparent); font-size: 14px; }
+/* L11: Klasse im Klassenlink-Fenster */
+.kl-class { display: grid; gap: 6px; margin: 6px 0 10px; }
+.kl-class input { max-width: 10em; }

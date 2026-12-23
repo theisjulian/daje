@@ -416,7 +416,17 @@ function dlgFileName() {
   const title = (sheet?.dataset.title || 'Arbeitsblatt').trim();
   const kind = (sheet?.querySelector('.hb-top span, .doc-head span')?.textContent || '').trim();
   const name = ['daje', title, kind && !title.includes(kind) ? kind : ''].filter(Boolean).join(' - ');
-  return name.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+  // Build 10 (L16): nur ASCII im Dateinamen – mit „·“ oder Umlauten hieß die Datei in Chromium sonst „download“ ohne Endung
+  const ascii = name
+    .replace(/\s*·\s*/g, ' - ')
+    .replace(/[ÄäÖöÜü]/g, c => ({ Ä: 'Ae', ä: 'ae', Ö: 'Oe', ö: 'oe', Ü: 'Ue', ü: 'ue' })[c])
+    .replace(/ß/g, 'ss')
+    .replace(/[’‘]/g, "'")
+    .replace(/[–—]/g, '-')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\x20-\x7e]/g, '');
+  return ascii.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').replace(/(?: - )+/g, ' - ').trim().slice(0, 140) || 'daje';
 }
 const dlgLoad = src =>
   new Promise((ok, fail) => {

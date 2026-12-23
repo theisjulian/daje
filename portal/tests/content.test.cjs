@@ -263,3 +263,29 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   assert.ok(sameFix(ec, 'dicembre'));
   console.log('Satzergänzung, Zuordnung und Fehlerkorrektur: Mehrfachlösungen passed.');
 }
+{
+  // Build 10 (L4/L17): Zuordnungen im Grundstock. Gleich lautende rechte Werte zweier Paare sind erlaubt (Druck fasst sie zu
+  // einem Buchstaben zusammen, digital zählt der Text). Ein Ablenker darf aber nie einer richtigen Antwort gleichen,
+  // und er ist eine einzelne Form, keine Sammelliste („che tu abbia uscita, che lei …“).
+  const all = {};
+  vm.createContext(all);
+  vm.runInContext(fs.readFileSync(dir + '/stock-data.js', 'utf8').replace(/^'use strict';/, '').replace(/^const /gm, 'var '), all);
+  const norm = s => String(s).toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+  let n = 0;
+  for (const x of all.STOCK_PACKAGES)
+    for (const q of x.questions || [])
+      if (q.type === 'matching') {
+        n++;
+        const right = new Set(q.pairs.map(p => norm(p.right)));
+        for (const d of q.distractors || []) {
+          assert.ok(!right.has(norm(d)), `${x.id}/${q.id}: Ablenker „${d}“ ist zugleich richtige Antwort`);
+          assert.ok((d.match(/,/g) || []).length < 2, `${x.id}/${q.id}: Sammel-Ablenker „${d}“`);
+        }
+        // gleich lautende Paare werden digital beide als richtig gewertet
+        const a = q.pairs.find(p => q.pairs.some(o => o !== p && norm(o.right) === norm(p.right)));
+        const b = a && q.pairs.find(o => o !== a && norm(o.right) === norm(a.right));
+        if (a) assert.ok(assessAnswer(q, JSON.stringify(Object.fromEntries(q.pairs.map(p => [p.id, p === a ? b.id : p === b ? a.id : p.id])))), `${x.id}: getauschte gleiche Karten`);
+      }
+  assert.ok(n > 100, 'Zuordnungen gefunden: ' + n);
+  console.log('Zuordnungen im Grundstock (' + n + '): keine mehrdeutigen Ablenker passed.');
+}
