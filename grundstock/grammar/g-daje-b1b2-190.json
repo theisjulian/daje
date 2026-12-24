@@ -72,8 +72,8 @@
      "id": "g3",
      "options": [
       "significherebbe",
-      "significhi",
-      "significasse"
+      "significasse",
+      "significava"
      ],
      "answer": "significherebbe"
     },
@@ -132,8 +132,8 @@
      "answer": "potremmo"
     }
    ],
-   "explanation": "Ipotesi e proposte: se + congiuntivo imperfetto, nella principale il condizionale (se tutto fosse …, perderemmo; se i commenti non aiutassero …, cambierei). Dopo vorrei che / mi piacerebbe che: congiuntivo imperfetto. Dopo purché: congiuntivo. Nelle frasi principali che fanno una proposta: condizionale.",
-   "explanationHelp": "Hypothesen und Vorschläge: se + congiuntivo imperfetto, im Hauptsatz Konditional. Nach vorrei che / mi piacerebbe che: congiuntivo imperfetto. Nach purché: congiuntivo. Hauptsätze mit Vorschlag: Konditional."
+   "explanation": "Ipotesi e proposte: se + congiuntivo imperfetto, nella principale il condizionale (se i commenti non aiutassero …, cambierei). Dopo vorrei che / mi piacerebbe che: congiuntivo imperfetto (potesse, sapesse). Nelle frasi principali che fanno una proposta: condizionale (potrebbe, dovrebbe, conserverei, potremmo).",
+   "explanationHelp": "Hypothesen und Vorschläge: se + congiuntivo imperfetto, im Hauptsatz Konditional (se i commenti non aiutassero …, cambierei). Nach vorrei che / mi piacerebbe che: congiuntivo imperfetto (potesse, sapesse). Hauptsätze mit Vorschlag: Konditional (potrebbe, dovrebbe, conserverei, potremmo)."
   }
  ],
  "reviewStatus": "unchecked"

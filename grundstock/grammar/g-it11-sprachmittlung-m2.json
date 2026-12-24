@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-it11-sprachmittlung-m2",
- "title": "Il „Pfand“: bottiglie e lattine",
+ "title": "Il «Pfand»: bottiglie e lattine",
  "language": "it",
  "level": "B1",
- "description": "Sprachmittlung · Il „Pfand“: bottiglie e lattine · livello medio.",
+ "description": "Sprachmittlung · Il «Pfand»: bottiglie e lattine · livello medio.",
  "topics": [
   "Sprachmittlung",
   "Grammatik"
@@ -60,12 +60,12 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "La tua amica Giulia di Verona passa un mese in Germania. Ti scrive: «Perché qui tutti riportano bottiglie e lattine al supermercato? E quanto ti ridanno?» Basandoti sulle informazioni del testo tedesco, scrivile un’e-mail (circa 100 parole). Spiega che cos’è il „Pfand“, che differenza c’è tra bottiglie „usa e getta“ e bottiglie riutilizzabili e dove si possono restituire. **Mediazione:** riferisci il contenuto con parole tue, non tradurre parola per parola. (Testo tedesco: circa 281 parole.)",
+   "prompt": "La tua amica Giulia di Verona passa un mese in Germania. Ti scrive: «Perché qui tutti riportano bottiglie e lattine al supermercato? E quanto ti ridanno?» Basandoti sulle informazioni del testo tedesco, scrivile un’e-mail (circa 100 parole). Spiega che cos’è il «Pfand», che differenza c’è tra bottiglie «usa e getta» e bottiglie riutilizzabili e dove si possono restituire. **Mediazione:** riferisci il contenuto con parole tue, non tradurre parola per parola. (Testo tedesco: circa 281 parole.)",
    "promptHelp": "Deine Freundin Giulia aus Verona verbringt einen Monat in Deutschland. Sie schreibt dir: „Warum bringen hier alle Flaschen und Dosen in den Supermarkt zurück? Und wie viel bekommt man dafür?“ Schreib ihr auf der Grundlage des deutschen Textes eine E-Mail auf Italienisch (etwa 100 Wörter). Erkläre, was „Pfand“ ist, was der Unterschied zwischen Einweg- und Mehrwegflaschen ist und wo man sie zurückgeben kann. Sinngemäß, nicht Wort für Wort (Text: etwa 281 Wörter).",
-   "explanation": "Controlla: (1) **Contenuto:** che cos’è il Pfand (si paga e poi si riprende), la differenza usa e getta / riutilizzabile con gli importi, dove restituirle. Date come il 2003 o la legge non servono a Giulia. (2) **Tipo di testo e destinatario:** e-mail informale a un’amica, con saluto e congedo, risponde alle sue domande. (3) **Parole tue:** spieghi la parola „Pfand“ (cauzione) e „Leergutautomat“ (macchinetta) invece di lasciarle in tedesco. (4) **Lingua:** frasi semplici e chiare, passivo con «vengono» o «si» dove serve.",
+   "explanation": "Controlla: (1) **Contenuto:** che cos’è il Pfand (si paga e poi si riprende), la differenza usa e getta / riutilizzabile con gli importi, dove restituirle. Date come il 2003 o la legge non servono a Giulia. (2) **Tipo di testo e destinatario:** e-mail informale a un’amica, con saluto e congedo, risponde alle sue domande. (3) **Parole tue:** spieghi la parola «Pfand» (cauzione) e «Leergutautomat» (macchinetta) invece di lasciarle in tedesco. (4) **Lingua:** frasi semplici e chiare, passivo con «vengono» o «si» dove serve.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Was Pfand ist (man zahlt drauf und bekommt es zurück), Unterschied Einweg/Mehrweg mit Beträgen, wo man zurückgibt. Jahreszahlen, Gesetz und Recyclingquoten braucht Giulia nicht. (2) **Textsorte, Situation, Adressat:** informelle E-Mail an eine Freundin mit Anrede und Gruß, beantwortet ihre Fragen. (3) **Eigene Worte und Erklärungen:** „Pfand“ und „Leergutautomat“ erklärt (cauzione, macchinetta), nicht einfach auf Deutsch stehen gelassen. (4) **Sprache:** einfache, klare Sätze; Passiv mit „vengono“ oder „si“, wo es passt. Im Abitur zählt die Sprachmittlung zu 40 % nach Inhalt und zu 60 % nach Sprache.",
    "type": "open_answer",
-   "modelAnswer": "Ciao Giulia,\nin Germania quando compri una bibita paghi qualche centesimo in più per la bottiglia o la lattina: è il „Pfand“, una specie di cauzione. Quando riporti il contenitore, ti restituiscono i soldi.\nCi sono due tipi di contenitori. Quelli „usa e getta“ (bottiglie di plastica, lattine) hanno un logo speciale e valgono 25 centesimi: dopo la restituzione vengono distrutti e riciclati. Le bottiglie riutilizzabili, di vetro o di plastica dura, vengono riempite di nuovo e valgono meno: 8 centesimi per la birra, di solito 15 per le altre.\nPuoi riportarle nei negozi che vendono bevande, spesso a una macchinetta. Quasi tutte le bottiglie tornano indietro!\nUn abbraccio",
+   "modelAnswer": "Ciao Giulia,\nin Germania quando compri una bibita paghi qualche centesimo in più per la bottiglia o la lattina: è il «Pfand», una specie di cauzione. Quando riporti il contenitore, ti restituiscono i soldi.\nCi sono due tipi di contenitori. Quelli «usa e getta» (bottiglie di plastica, lattine) hanno un logo speciale e valgono 25 centesimi: dopo la restituzione vengono distrutti e riciclati. Le bottiglie riutilizzabili, di vetro o di plastica dura, vengono riempite di nuovo e valgono meno: 8 centesimi per la birra, di solito 15 per le altre.\nPuoi riportarle nei negozi che vendono bevande, spesso a una macchinetta. Quasi tutte le bottiglie tornano indietro!\nUn abbraccio",
    "lines": 10
   }
  ],

@@ -202,7 +202,7 @@
   }
  ],
  "reading": {
-  "title": "Il telerilevamento (nach Wikipedia, bearbeitet)",
+  "title": "Il telerilevamento (da Wikipedia, adattato)",
   "text": "Il telerilevamento (in inglese remote sensing) è la disciplina che permette di ricavare informazioni sull’ambiente e su oggetti lontani da un sensore, misurando la radiazione elettromagnetica che essi emettono o riflettono. Il termine unisce due parole: «tele», che dal greco significa «da lontano», e «rilevamento», cioè osservazione.\n\nPer raccogliere i dati si usano foto o misure riprese da aerei, satelliti, droni o sonde spaziali. La storia di questa tecnica è curiosa: nel 1840 la prima piattaforma fu una mongolfiera con a bordo una macchina fotografica; nel 1909 si usarono perfino dei piccioni, ai quali venivano allacciate macchine fotografiche leggere, di 70 grammi. Nel 1972 arrivò Landsat, il primo satellite per il telerilevamento della Terra, e nel 1999 Ikonos, il primo satellite commerciale ad alta risoluzione.\n\nUno studio di telerilevamento prevede tre fasi distinte: prima l’acquisizione dei dati, poi la loro elaborazione, con la creazione di immagini digitali, e infine l’interpretazione e l’uso dei dati nell’analisi.\n\nI vantaggi sono notevoli: le informazioni si ottengono in breve tempo, a distanza, su aree molto grandi e possono essere ripetute nel tempo. Per questo il telerilevamento rappresenta una vera rivoluzione nel monitoraggio ambientale. In molte situazioni, però, i dati registrati da un satellite o da un aereo non bastano: servono anche dati precisi raccolti sul territorio, da incrociare con quelli a scala maggiore. In questi casi si possono usare i droni, che volano a bassa quota e possono ripetere lo stesso percorso nel tempo."
  },
  "reviewStatus": "unchecked"

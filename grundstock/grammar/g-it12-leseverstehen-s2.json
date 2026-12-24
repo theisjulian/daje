@@ -59,7 +59,7 @@
    "grammatik",
    "leseverstehen"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Leseverstehen: authentische Sachtexte zu Geschichte und Institutionen (Autonomie Südtirols)",
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Leseverstehen: Sachtexte vergleichen, Quellenkritik (zwei Wikipedia-Artikel)",
   "niveau": "beide"
  },
  "grammar": {
@@ -156,9 +156,9 @@
   },
   {
    "id": "q5",
-   "prompt": "Che cosa dà la fonte B per ogni misura e la fonte A no?",
+   "prompt": "Che cosa dà la fonte B per quasi ogni misura della vetta, e la fonte A no?",
    "evidence": "nel 2021 4.807 m",
-   "promptHelp": "Was nennt Quelle B zu jeder Messung, Quelle A aber nicht?",
+   "promptHelp": "Was nennt Quelle B zu fast jeder Messung des Gipfels, Quelle A aber nicht?",
    "explanation": "Un dato senza data non si può confrontare: per un numero che cambia bisogna dire quando è stato misurato.",
    "explanationHelp": "Eine Zahl ohne Datum kann man nicht vergleichen: Bei einer Zahl, die sich ändert, muss man sagen, wann gemessen wurde.",
    "type": "single_choice",
@@ -182,15 +182,15 @@
    "id": "q6",
    "prompt": "Due fonti, due numeri. In una presentazione un compagno di classe ha scritto: «Il Monte Bianco è alto 4.810 metri.» Scrivigli un breve messaggio (60–100 parole): spiega perché le due fonti danno numeri diversi e proponi una frase migliore per la presentazione, con la data della misura e la fonte. Non inventare numeri.",
    "promptHelp": "Zwei Quellen, zwei Zahlen. Ein Mitschüler hat in seiner Präsentation geschrieben: „Il Monte Bianco è alto 4.810 metri.“ Schreib ihm eine kurze Nachricht auf Italienisch (60–100 Wörter): Erkläre, warum die beiden Quellen verschiedene Zahlen nennen, und schlage einen besseren Satz für die Präsentation vor – mit Datum der Messung und Quelle. Erfinde keine Zahlen.",
-   "explanation": "Controlla: (1) **Contenuto:** perché 4.810 m non è sbagliato ma vecchio (2001, 2007, 2009), perché l’altezza cambia (vento, neve sulla cima), la misura più recente con la data, una frase migliore per la presentazione. (2) **Fonti:** nomina la fonte e l’anno della misura; usa solo numeri del testo. (3) **Lingua:** secondo …, era / è stata misurata, perché, invece; tono amichevole ma chiaro. (4) **Lunghezza:** 60–100 parole.",
+   "explanation": "Controlla: (1) **Contenuto:** perché 4.810 m non è sbagliato ma vecchio (2001, 2007, 2009), perché l’altezza cambia (vento, neve sulla cima), il dato più recente con la data, una frase migliore per la presentazione. (2) **Fonti:** nomina la fonte e l’anno della misura; usa solo numeri del testo. (3) **Lingua:** secondo …, era / è stata misurata, perché, invece; tono amichevole ma chiaro. (4) **Lunghezza:** 60–100 parole.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** warum 4.810 m nicht falsch, sondern alt ist (2001, 2007, 2009), warum sich die Höhe ändert (Wind, Schnee auf dem Gipfel), die neueste Messung mit Datum, ein besserer Satz für die Präsentation. (2) **Quellen:** Quelle und Jahr der Messung nennen; nur Zahlen aus dem Text. (3) **Sprache:** secondo …, era / è stata misurata, perché, invece; freundlicher, aber klarer Ton. (4) **Länge:** 60–100 Wörter.",
    "type": "open_answer",
-   "modelAnswer": "Ciao! Ho controllato il numero sul Monte Bianco. Non è inventato, ma è vecchio: 4.810 metri era l’altezza ufficiale nel 2001, nel 2007 e nel 2009. L’altezza della vetta cambia, perché il vento accumula più o meno neve sulla cima; la roccia sotto il ghiaccio arriva a 4.792 metri. Secondo la voce «Monte Bianco» di Wikipedia, l’ultima misura è di dicembre 2025: 4.807,3 metri. Io scriverei: «Secondo Wikipedia (voce Monte Bianco), nel dicembre 2025 la vetta misurava 4.807,3 metri; l’altezza cambia di qualche metro a causa della neve.» A domani!",
+   "modelAnswer": "Ciao! Ho controllato il numero sul Monte Bianco. Non è inventato, ma è vecchio: 4.810 metri era l’altezza ufficiale nel 2001, nel 2007 e nel 2009. L’altezza della vetta cambia, perché il vento accumula più o meno neve sulla cima; la roccia sotto il ghiaccio arriva a 4.792 metri. Secondo la voce «Monte Bianco» di Wikipedia, il dato più recente (dicembre 2025) è 4.807,3 metri. Io scriverei: «Secondo Wikipedia (voce Monte Bianco), nel dicembre 2025 la vetta misurava 4.807,3 metri; l’altezza cambia di qualche metro a causa della neve.» A domani!",
    "lines": 8
   }
  ],
  "reading": {
-  "title": "Due fonti sul Monte Bianco (Wikipedia, gekürzt)",
+  "title": "Due fonti sul Monte Bianco (da Wikipedia, ridotto)",
   "text": "**Fonte A** – dalla voce «Alpi italiane»\n\nLa vetta più alta delle Alpi italiane, confinante con la Francia, è il Monte Bianco (4.810 m); è nel settore delle Alpi Graie, nelle Alpi occidentali. Il Monte Bianco, con i suoi 4.810 m d’altezza, è anche la montagna più alta di tutte le Alpi e d’Europa.\n\n**Fonte B** – dalla voce «Monte Bianco», paragrafo «Altezza»\n\nAl di sotto della calotta sommitale, sotto una coltre di ghiaccio e di neve spessa dai 16 ai 23 m, a quota 4.792 m si trova la cima rocciosa, spostata di 40 m circa più a ovest rispetto alla vetta stessa. […]\n\nNell’agosto del 1986 la misurazione ortometrica rilevata tramite satellite risultava di 4.804 m. Successivamente l’altezza ufficiale è stata per lungo tempo 4.807 m, per poi passare nel 2001 a 4.810 m; nel 2003 a 4.808 m; nel 2005 fu di 4.808 m; nel 2007 a 4.810 m; nel 2009 4.810 m; nel 2015 4.808 m; nel 2021 4.807 m, nel 2023 venne registrato il record minimo (dovuto alla grande siccità dei precedenti 18 mesi) di 4.805,59 m per tornare a 4.807,3 m misurati nel dicembre 2025. Queste variazioni sono dovute ai venti che accumulano la neve sulla cima, determinandone conseguentemente l’altezza. Se durante l’anno si registrano meno giorni ventosi rispetto all’anno precedente, di conseguenza si accumulerà meno neve condizionandone l’altezza. A causa delle continue variazioni della calotta ghiacciata a partire dal 2001 ogni due anni viene fatto un rilevamento ufficiale. Le misurazioni vengono effettuate a cura della Camera provinciale dei geometri dell’Alta Savoia in collaborazione con una società specializzata in rilevamenti tramite GPS."
  },
  "reviewStatus": "unchecked"

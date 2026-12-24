@@ -60,14 +60,15 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il racconto della missione Vostok 1 (da un testo enciclopedico) con le forme dei verbi tra parentesi. Decidi tu: passato remoto per i fatti in successione, imperfetto per lo sfondo e le azioni in corso, trapassato prossimo per ciò che era già concluso. Dove il testo permette due tempi, valgono tutti e due.",
-   "promptHelp": "Ergänze den Bericht über die Mission Vostok 1 (aus einem Lexikonartikel) mit den Formen der Verben in Klammern. Du entscheidest: passato remoto für aufeinanderfolgende Ereignisse, imperfetto für Hintergrund und laufende Handlungen, trapassato prossimo für bereits Abgeschlossenes. Wo der Text zwei Zeiten zulässt, zählen beide.",
+   "prompt": "Completa il racconto della missione Vostok 1 (da un testo enciclopedico) con le forme dei verbi tra parentesi. Decidi tu: passato remoto per i fatti in successione, imperfetto per lo sfondo e le azioni in corso, trapassato prossimo per ciò che era già concluso. Dove il testo permette due tempi, valgono tutti e due. Se scrivi anche il «si» davanti alla forma, vale lo stesso.",
+   "promptHelp": "Ergänze den Bericht über die Mission Vostok 1 (aus einem Lexikonartikel) mit den Formen der Verben in Klammern. Du entscheidest: passato remoto für aufeinanderfolgende Ereignisse, imperfetto für Hintergrund und laufende Handlungen, trapassato prossimo für bereits Abgeschlossenes. Wo der Text zwei Zeiten zulässt, zählen beide. Wenn du das „si“ vor der Form mitschreibst, zählt es auch.",
    "text": "Il lanciatore Vostok si [[g1]] (levare) da terra il 12 aprile 1961 alle ore 9:07 (ora di Mosca) dal cosmodromo di Bajkonur. I tre stadi del lanciatore, un missile intercontinentale R-7 modificato, [[g2]] (funzionare) alla perfezione. Solo pochi minuti dopo, la capsula spaziale [[g3]] (raggiungere) la programmata traiettoria d’orbita terrestre (un’orbita ellittica) con un perigeo di 169 km e un apogeo di 315 km. […] Gagarin si trovava nello spazio.\nIl cosmonauta si trovava in continuo contatto via radio con il centro di controllo di volo. […] Un’apposita telecamera inviò le prime immagini televisive verso il centro di controllo. […]\nAnche se Gagarin [[g4]] (essere) un esperto pilota, il volo si [[g5]] (svolgere) per la maggior parte mediante l’ausilio dell’autopilota. […]\nDopo aver eseguito un’orbita terrestre completa, Gagarin [[g6]] (accendere) i retrorazzi frenanti. […] Durante il rientro in atmosfera, il modulo orbitale (cioè la parte della navicella contenente la maggior parte degli strumenti e sistemi necessari per il volo e che non avrebbe dovuto ritornare a terra) non si [[g7]] (staccare) dalla capsula sferica di ritorno del cosmonauta. Ciò fece sì che la capsula cominciasse a oscillare violentemente, proprio mentre Vostok 1 si [[g8]] (avvicinare) agli strati superiori dell’atmosfera. Quando finalmente tutti i collegamenti si furono staccati, a causa della forza d’attrito, il posizionamento della capsula si [[g9]] (stabilizzare) e il paracadute principale della capsula poté essere aperto, frenando ulteriormente l’atterraggio della capsula. Come previsto, una volta raggiunta la quota di 7000 m, Gagarin poté dunque catapultarsi dalla stessa con l’apposito seggiolino eiettabile, atterrando appeso al suo paracadute a 26 km a sudovest della città di Ėngel’s.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "levò"
+      "levò",
+      "si levò"
      ]
     },
     {
@@ -94,7 +95,9 @@
      "id": "g5",
      "acceptedAnswers": [
       "svolse",
-      "svolgeva"
+      "svolgeva",
+      "si svolse",
+      "si svolgeva"
      ]
     },
     {
@@ -106,20 +109,24 @@
     {
      "id": "g7",
      "acceptedAnswers": [
-      "staccò"
+      "staccò",
+      "si staccò"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
       "stava avvicinando",
-      "avvicinava"
+      "avvicinava",
+      "si stava avvicinando",
+      "si avvicinava"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "stabilizzò"
+      "stabilizzò",
+      "si stabilizzò"
      ]
     }
    ],

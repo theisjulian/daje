@@ -26,6 +26,7 @@ Nur innerhalb einer %übung (Build 12, Sprachmittlung / Leseverstehen mit echtem
                     → Übung gehört fachlich in ein anderes Thema/Lernjahr (Build 16, F16-02: Sprachmittlung IT → DE aus
                       dem Abitur-Training nach Kl. 11). Die ID bleibt (Lernstände!), nur Thema, Band, Klasse und Niveau wechseln.
   #kern aus         → grammar.kern = false: Übung steht nie im Kern des Themas, nur unter „Mehr Übung“ (Build 16)
+  #lehrplan-übung <Text>  → eigener Lehrplanbezug nur für diese Übung (Build 22, N22-15), statt des #lehrplan des Themas
 
 Typen:
   auswahl    Satz mit {richtig*|falsch|falsch}; mehrere Lücken je Zeile möglich             → gap_choice
@@ -242,6 +243,10 @@ def parse(path):
                 raise ValueError(f'{path.name}: @mehr {tid}: Thema nicht gefunden')
             mode, ex, q = None, None, None
             continue
+        if ex is not None and mode in ('ex', 'text') and line.startswith('#lehrplan-übung'):
+            ex['lehrplan'] = line[15:].strip()
+            mode = 'ex'
+            continue
         if line.startswith('#lehrplan'):
             cur['lehrplan'] = line[9:].strip()
             mode = None
@@ -361,6 +366,8 @@ def packages(book, topics):
                 for q in p['questions']:
                     if q.get('evidence') and ' '.join(q['evidence'].split()) not in flat:
                         raise ValueError(f"{pid}/{q['id']}: Belegstelle steht nicht wörtlich im Text: {q['evidence'][:60]}")
+            if e.get('lehrplan'):
+                p['catalog']['curriculum'] = 'LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), ' + e['lehrplan']
             if e.get('review'):
                 p['reviewStatus'] = e['review']
             if e.get('niveau'):

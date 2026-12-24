@@ -48,7 +48,7 @@
    "id": "q1",
    "prompt": "Scegli la forma giusta.",
    "promptHelp": "Wähle die richtige Form.",
-   "explanation": "alzarsi, chiamarsi, laurearsi, addormentarsi, dimenticarsi, fermarsi: riflessivi (con essere). ringraziare, succedere, cambiare („sich ändern“): senza pronome riflessivo.",
+   "explanation": "alzarsi, chiamarsi, laurearsi, addormentarsi, dimenticarsi, fermarsi: riflessivi (con essere). ringraziare, succedere, cambiare («sich ändern»): senza pronome riflessivo.",
    "explanationHelp": "Reflexiv (mit essere): alzarsi, chiamarsi, laurearsi … Ohne Reflexivpronomen: ringraziare, succedere, cambiare („sich ändern“).",
    "type": "gap_choice",
    "text": "La mattina [[g1]] alle sette.\nMia sorella [[g2]] Elena.\nL’anno scorso mio cugino [[g3]] in medicina.\nTi [[g4]] per il regalo!\nChe cosa [[g5]] ieri a scuola?\nCon gli anni la città [[g6]] molto.\nIeri sera [[g7]] sul divano.\nScusa, [[g8]] del tuo compleanno!\nL’autobus [[g9]] davanti alla scuola.",

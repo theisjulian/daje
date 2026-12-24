@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-it11-causativi-l2",
- "title": "„Lassen“: fare o lasciare?",
+ "title": "«Lassen»: fare o lasciare?",
  "language": "it",
  "level": "B1",
- "description": "Fare e lasciare + infinito · „Lassen“: fare o lasciare? · livello facile.",
+ "description": "Fare e lasciare + infinito · «Lassen»: fare o lasciare? · livello facile.",
  "topics": [
   "Fare e lasciare + infinito",
   "Grammatik"
@@ -46,7 +46,7 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Il tedesco dice sempre „lassen“. E l’italiano?",
+   "prompt": "Il tedesco dice sempre «lassen». E l’italiano?",
    "promptHelp": "Im Deutschen heißt es immer „lassen“. Und auf Italienisch?",
    "type": "categorize",
    "categories": [

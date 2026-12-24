@@ -94,9 +94,10 @@ for (const x of teilB) {
   ok(['gA', 'eA', 'beide'].includes(x.catalog.niveau), x.id + ': Niveau gA/eA (F16-19)');
   // Build 21: eine zweite Quelle nur für Sachangaben der Premessa (Matteotti: Daten nach Wikipedia), auch mit Version
   const ext = x.sources.filter(s => s.kind === 'external' && !/^Sachangaben/.test(s.citation));
-  ok(ext.length === 1 && /oldid=\d+/.test(ext[0].url), x.id + ': Quelle mit Version');
+  ok(ext.length === 1 && (/oldid=\d+/.test(ext[0].url) || /^https:\/\/storia\.camera\.it\/regno\/lavori\/leg\d+\/sed\d+\.pdf$/.test(ext[0].url)), x.id + ': Quelle mit Version (oder amtliches Protokoll als PDF)');
   ok(x.sources.filter(s => /^Sachangaben/.test(s.citation)).every(s => /oldid=\d+/.test(s.url) && /CC BY-SA 4\.0/.test(s.citation)), x.id + ': Sachquelle mit Version');
-  if (/wikisource/.test(ext[0].url)) ok(/Gemeinfrei: .* ist \d{4} gestorben \(mehr als 70 Jahre\)/.test(ext[0].citation), x.id + ': gemeinfrei begründet');
+  if (/storia\.camera\.it/.test(ext[0].url)) ok(/Gemeinfrei: amtliches Werk/.test(ext[0].citation) && /ist \d{4} gestorben \(mehr als 70 Jahre\)/.test(ext[0].citation) && /Atti parlamentari/.test(ext[0].citation), x.id + ': amtliches Protokoll, gemeinfrei begründet');
+  else if (/wikisource/.test(ext[0].url)) ok(/Gemeinfrei: .* ist \d{4} gestorben \(mehr als 70 Jahre\)/.test(ext[0].citation), x.id + ': gemeinfrei begründet');
   else ok(/CC BY-SA 4\.0/.test(ext[0].citation) && /gekürzt/.test(ext[0].citation), x.id + ': Lizenz und „gekürzt“');
   const w = x.reading.text.split(/\*\*Annotazioni\*\*/)[0].match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu).length;
   ok(w >= 380 && w <= 720, x.id + ': Textlänge wie im Abitur (gA 400–500, eA 600–700): ' + w);

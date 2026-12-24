@@ -82,10 +82,12 @@ for (const id of ['g-daje-b1b2-102', 'g-daje-b1b2-128', 'g-daje-b1b2-169', 'g-da
 // Gleichwertige richtige Antworten zählen
 {
   const q102 = Q('g-daje-b1b2-102', 'q1');
-  for (const [g, v] of [['g1', 'è'], ['g1', 'sia'], ['g6', 'registra'], ['g6', 'registri'], ['g12', 'adottino']]) ok(units(q102, { [g]: v })[g] === true, '102: ' + g + ' = ' + v);
+  // Build 22 (N22-01): 102 hat einen neuen echten Text (Itanglese, „Dibattito“) – Lücken neu
+  for (const [g, v] of [['g1', 'è'], ['g1', 'sia'], ['g2', 'stia'], ['g2', 'sta'], ['g5', 'affidino']]) ok(units(q102, { [g]: v })[g] === true, '102: ' + g + ' = ' + v);
   const q128 = Q('g-daje-b1b2-128', 'q1');
-  const g = q128.gaps.find(x => x.acceptedAnswers.includes('s’imbattè'));
-  for (const v of ['s’imbattè', 's’imbatté', 'si imbattè', 'si imbatté']) ok(units(q128, { [g.id]: v })[g.id] === true, '128: ' + v);
+  // Build 22 (N22-06): 128 = Fortsetzung der Novelle; Verga-Imperfetto und gleichwertiges passato remoto zählen
+  const g = q128.gaps.find(x => x.acceptedAnswers.includes('rispondeva'));
+  for (const v of ['rispondeva', 'rispose']) ok(units(q128, { [g.id]: v })[g.id] === true, '128: ' + v);
   const q169 = Q('g-daje-b1b2-169', 'q1');
   for (const [a, b] of [['aveva raggiunto', 'raggiunse'], ['svolse', 'svolgeva'], ['stava avvicinando', 'avvicinava']]) {
     const gg = q169.gaps.find(x => x.acceptedAnswers.includes(a));
@@ -136,7 +138,8 @@ for (const id of ['g-daje-b1b2-184', 'g-daje-b1b2-190']) {
 {
   const x = byId('g-it13-scrittura-s4');
   const t = flat(x.reading.text.split('**Annotazioni**')[0]).replace(/\*/g, '');
-  ok(x.sources.some(s => /it\.wikisource\.org.*oldid=3710903/.test(s.url || '') && /Gemeinfrei: Giacomo Matteotti ist 1924 gestorben/.test(s.citation) && /50 %/.test(s.citation)), 'Matteotti: Quelle, gemeinfrei, Qualitätsstufe genannt');
+  // Build 22 (N22-08): maßgeblich ist das amtliche Protokoll (Atti parlamentari), Wikisource nur zum Vergleich
+  ok(x.sources.some(s => /storia\.camera\.it\/regno\/lavori\/leg27\/sed004\.pdf/.test(s.url || '') && /Giacomo Matteotti ist 1924 gestorben/.test(s.citation) && /oldid=3710903/.test(s.citation) && /50 %/.test(s.citation)), 'Matteotti: Protokoll, gemeinfrei, Wikisource zweitrangig');
   ok(x.catalog.niveau === 'eA', 'Matteotti: eA');
   for (const q of x.questions) for (const m of (q.modelAnswer || '').matchAll(/«([^»]+)»/g)) {
     const z = m[1].replace(/[!.]$/, '');
@@ -145,18 +148,18 @@ for (const id of ['g-daje-b1b2-184', 'g-daje-b1b2-190']) {
   ok(/31 maggio/.test(x.questions[2].prompt) && /3\.1/.test(x.questions[2].explanation), 'Matteotti: B.3 Zeitungsartikel vom Folgetag');
 }
 
-// F16-17: Im Italienischen «…» – keine deutschen „…“ und keine geraden "…" in italienischen Feldern der Kl. 12/13
+// F16-17: Im Italienischen «…» – keine deutschen „…“ und keine geraden "…" in italienischen Feldern der Kl. 11–13 (Kl. 11 seit Build 22)
 {
   const DEUTSCH = /(Help|^citation|^curriculum|^teacherNotes|^meta|^url|^description|^sources)$/;
   const treffer = [];
   const walk = (o, pfad, de, id) => {
     if (Array.isArray(o)) o.forEach((v, i) => walk(v, pfad + '.' + i, de, id));
     else if (o && typeof o === 'object') {
-      const d = de || o.language === 'de';
+      const d = de || o.language === 'de' || o.answerLanguage === 'de'; // Build 22: Sprachmittlung IT → DE (Aufgabe/Muster deutsch)
       for (const [k, v] of Object.entries(o)) walk(v, pfad + '.' + k, d || DEUTSCH.test(k), id);
     } else if (typeof o === 'string' && !de && /[„"]/.test(o)) treffer.push(id + pfad);
   };
-  for (const x of gram.filter(x => [12, 13].includes(x.catalog.grade))) walk(x, '', false, x.id);
+  for (const x of gram.filter(x => [11, 12, 13].includes(x.catalog.grade))) walk(x, '', false, x.id); // Build 22: auch Kl. 11
   ok(!treffer.length, '„…“ oder "…" im italienischen Text: ' + treffer.join(', '));
   ok(/ted\. \*beliebig\*/.test(byId('g-it13-indefiniti-congiuntivo-l1').grammar.rule || JSON.stringify(byId('g-it13-indefiniti-congiuntivo-l1'))), 'indefiniti: Glosse ohne „…“');
 }

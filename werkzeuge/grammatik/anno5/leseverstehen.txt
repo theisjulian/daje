@@ -18,7 +18,7 @@
 - Offene Fragen: Antworte in eigenen Worten und in ganzen Sätzen.
 
 %übung schwer | Lo Statuto speciale del Trentino-Alto Adige
-#text Lo Statuto speciale per il Trentino-Alto Adige (Wikipedia, gekürzt)
+#text Lo Statuto speciale per il Trentino-Alto Adige (da Wikipedia, ridotto)
 Lo Statuto speciale per il Trentino-Alto Adige è la legge fondamentale dell’autonomia regionale del Trentino-Alto Adige. […]
 
 Lo Statuto è stato approvato con legge costituzionale 26 febbraio 1948, n. 5 ed è entrato in vigore nel 1948. Esso regola unitariamente tre ordinamenti autonomi, collegati fra loro: la Regione autonoma Trentino-Alto Adige/Südtirol, la Provincia autonoma di Trento e la Provincia autonoma di Bolzano.
@@ -68,7 +68,8 @@ Zeilen: 6
 ! Controlla l’ordine cronologico e i connettivi (poiché, alla fine, dopo). || Prüfe die zeitliche Reihenfolge und die Konnektoren (poiché, alla fine, dopo).
 
 %übung schwer | Due fonti, due numeri: quanto è alto il Monte Bianco?
-#text Due fonti sul Monte Bianco (Wikipedia, gekürzt)
+#lehrplan-übung Jgst. 12 · Leseverstehen: Sachtexte vergleichen, Quellenkritik (zwei Wikipedia-Artikel)
+#text Due fonti sul Monte Bianco (da Wikipedia, ridotto)
 **Fonte A** – dalla voce «Alpi italiane»
 
 La vetta più alta delle Alpi italiane, confinante con la Francia, è il Monte Bianco (4.810 m); è nel settore delle Alpi Graie, nelle Alpi occidentali. Il Monte Bianco, con i suoi 4.810 m d’altezza, è anche la montagna più alta di tutte le Alpi e d’Europa.
@@ -108,7 +109,7 @@ falso
 >> nel 2007 a 4.810 m; nel 2009 4.810 m
 ! Falso. Nel testo: «nel 2007 a 4.810 m; nel 2009 4.810 m». Secondo la fonte B, 4.810 m era l’altezza ufficiale nel 2001, nel 2007 e nel 2009. Il numero della fonte A non è inventato: è una misura più vecchia. || Laut Quelle B war 4.810 m die amtliche Höhe 2001, 2007 und 2009. Die Zahl in Quelle A ist nicht erfunden, sondern eine ältere Messung.
 
-?mc | Che cosa dà la fonte B per ogni misura e la fonte A no? || Was nennt Quelle B zu jeder Messung, Quelle A aber nicht?
+?mc | Che cosa dà la fonte B per quasi ogni misura della vetta, e la fonte A no? || Was nennt Quelle B zu fast jeder Messung des Gipfels, Quelle A aber nicht?
 * L’anno (o il mese) della misurazione.
 - L’unità di misura.
 - Il Paese in cui si trova la montagna.
@@ -116,6 +117,6 @@ falso
 ! Un dato senza data non si può confrontare: per un numero che cambia bisogna dire quando è stato misurato. || Eine Zahl ohne Datum kann man nicht vergleichen: Bei einer Zahl, die sich ändert, muss man sagen, wann gemessen wurde.
 
 ?frei | Due fonti, due numeri. In una presentazione un compagno di classe ha scritto: «Il Monte Bianco è alto 4.810 metri.» Scrivigli un breve messaggio (60–100 parole): spiega perché le due fonti danno numeri diversi e proponi una frase migliore per la presentazione, con la data della misura e la fonte. Non inventare numeri. || Zwei Quellen, zwei Zahlen. Ein Mitschüler hat in seiner Präsentation geschrieben: „Il Monte Bianco è alto 4.810 metri.“ Schreib ihm eine kurze Nachricht auf Italienisch (60–100 Wörter): Erkläre, warum die beiden Quellen verschiedene Zahlen nennen, und schlage einen besseren Satz für die Präsentation vor – mit Datum der Messung und Quelle. Erfinde keine Zahlen.
-Ciao! Ho controllato il numero sul Monte Bianco. Non è inventato, ma è vecchio: 4.810 metri era l’altezza ufficiale nel 2001, nel 2007 e nel 2009. L’altezza della vetta cambia, perché il vento accumula più o meno neve sulla cima; la roccia sotto il ghiaccio arriva a 4.792 metri. Secondo la voce «Monte Bianco» di Wikipedia, l’ultima misura è di dicembre 2025: 4.807,3 metri. Io scriverei: «Secondo Wikipedia (voce Monte Bianco), nel dicembre 2025 la vetta misurava 4.807,3 metri; l’altezza cambia di qualche metro a causa della neve.» A domani!
+Ciao! Ho controllato il numero sul Monte Bianco. Non è inventato, ma è vecchio: 4.810 metri era l’altezza ufficiale nel 2001, nel 2007 e nel 2009. L’altezza della vetta cambia, perché il vento accumula più o meno neve sulla cima; la roccia sotto il ghiaccio arriva a 4.792 metri. Secondo la voce «Monte Bianco» di Wikipedia, il dato più recente (dicembre 2025) è 4.807,3 metri. Io scriverei: «Secondo Wikipedia (voce Monte Bianco), nel dicembre 2025 la vetta misurava 4.807,3 metri; l’altezza cambia di qualche metro a causa della neve.» A domani!
 Zeilen: 8
-! Controlla: (1) **Contenuto:** perché 4.810 m non è sbagliato ma vecchio (2001, 2007, 2009), perché l’altezza cambia (vento, neve sulla cima), la misura più recente con la data, una frase migliore per la presentazione. (2) **Fonti:** nomina la fonte e l’anno della misura; usa solo numeri del testo. (3) **Lingua:** secondo …, era / è stata misurata, perché, invece; tono amichevole ma chiaro. (4) **Lunghezza:** 60–100 parole. || Prüfe selbst: (1) **Inhalt:** warum 4.810 m nicht falsch, sondern alt ist (2001, 2007, 2009), warum sich die Höhe ändert (Wind, Schnee auf dem Gipfel), die neueste Messung mit Datum, ein besserer Satz für die Präsentation. (2) **Quellen:** Quelle und Jahr der Messung nennen; nur Zahlen aus dem Text. (3) **Sprache:** secondo …, era / è stata misurata, perché, invece; freundlicher, aber klarer Ton. (4) **Länge:** 60–100 Wörter.
+! Controlla: (1) **Contenuto:** perché 4.810 m non è sbagliato ma vecchio (2001, 2007, 2009), perché l’altezza cambia (vento, neve sulla cima), il dato più recente con la data, una frase migliore per la presentazione. (2) **Fonti:** nomina la fonte e l’anno della misura; usa solo numeri del testo. (3) **Lingua:** secondo …, era / è stata misurata, perché, invece; tono amichevole ma chiaro. (4) **Lunghezza:** 60–100 parole. || Prüfe selbst: (1) **Inhalt:** warum 4.810 m nicht falsch, sondern alt ist (2001, 2007, 2009), warum sich die Höhe ändert (Wind, Schnee auf dem Gipfel), die neueste Messung mit Datum, ein besserer Satz für die Präsentation. (2) **Quellen:** Quelle und Jahr der Messung nennen; nur Zahlen aus dem Text. (3) **Sprache:** secondo …, era / è stata misurata, perché, invece; freundlicher, aber klarer Ton. (4) **Länge:** 60–100 Wörter.
