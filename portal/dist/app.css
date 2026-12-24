@@ -15616,6 +15616,8 @@ body:has(#ws-pill:not([hidden])) .workspace { padding-bottom: 104px; }
     transform: none;
     container-type: inline-size;
   }
+  /* Fokus-Modus: unten steht die Fokus-Leiste, die Korrigieren-Leiste erst bei der letzten Aufgabe */
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock.focus:not(.at-end) > .checkbar { display: none !important; }
   /* iPhone quer (UI12-04): Leiste weicht beim Scrollen nach unten weiter aus */
   body.in-uebung.cb-weg .lesson-page #listening-form.ex-dock > .checkbar { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px))) !important; }
   /* Hauptaktion rechts, eine Zeile */
@@ -15736,7 +15738,7 @@ body:has(#ws-pill:not([hidden])) .workspace { padding-bottom: 104px; }
   opacity: 1;
   color: var(--label);
   background:
-    var(--glass-solid, #fff) padding-box,
+    linear-gradient(var(--glass-solid, #fff), var(--glass-solid, #fff)) padding-box,
     conic-gradient(var(--blue) calc(var(--p) * 1%), color-mix(in srgb, var(--label) 12%, transparent) 0) border-box;
   box-shadow: inset 0 0 0 3px var(--glass-solid, #fff);
 }
@@ -15750,3 +15752,11 @@ body:has(#ws-pill:not([hidden])) .workspace { padding-bottom: 104px; }
   #listening-form .ex-ziel { animation: ex-ziel-puls 0.9s ease-out 2; }
 }
 @keyframes ex-ziel-puls { 50% { outline-offset: 6px; outline-color: color-mix(in srgb, var(--blue) 45%, transparent); } }
+/* 4. L15-14: Mit offener Tastatur zählt nur die Schreibleiste („12 / 70–100 Wörter“); der Zähler unter dem Feld bleibt
+      für VoiceOver (Live-Region), ist aber nicht doppelt zu sehen. */
+body:has(.ll-bar.is-schreib:not([hidden])) #listening-form .oa-zaehler { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+/* 5. Klassen-Sitzung: die Sitzungsleiste (rechts unten, fest) steht über der angedockten Leiste statt auf
+      „Antworten korrigieren“ (nur Lage; Inhalt und Gestaltung der Sitzungsleiste unverändert) */
+@media (min-width: 700px) {
+  body.in-uebung:has(#listening-form.ex-dock > :is(.checkbar:not([hidden]), .focus-nav)) .kl-livebar { bottom: calc(var(--ex-leiste-h, 64px) + 10px); }
+}

@@ -461,7 +461,7 @@ function checkListening() {
     const ok = persistPortal();
     renderListening();
     const banner = document.querySelector('.result-banner');
-    if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - 84), behavior: 'instant' });
+    if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - Math.max(84, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex-top')) || 0)), behavior: 'instant' }); // Build 15 (L15-18): unter der stehenden Kopfzeile am Laptop
     if (!ok) toast('Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.');
     return;
   }
@@ -485,7 +485,7 @@ function checkListening() {
   // Abstand oben, damit die Meldung („… richtig“) die Überschrift nicht verdeckt.
   const banner = document.querySelector('.result-banner');
   banner?.classList.add('is-new'); // Ergebnis-Moment nur direkt nach dem Korrigieren animieren
-  if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - 84), behavior: 'instant' });
+  if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - Math.max(84, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex-top')) || 0)), behavior: 'instant' }); // Build 15 (L15-18): unter der stehenden Kopfzeile am Laptop
   // Das Ergebnis steht im Kasten oben (Medaille, Lob, nächster Schritt); eine Meldung nur, wenn Speichern scheitert.
   if (!ok) toast('Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.');
 }

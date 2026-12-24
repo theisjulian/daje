@@ -40,8 +40,12 @@ function instrApply(html, lang) {
     instrCtx = x.language;
     // Build 9 (S9-16): Die Rückmeldung nach dem Prüfen (richtig/teilweise, Hinweise, „Lösung zeigen“) folgt der
     // Oberfläche wie die Ergebniskarte darüber; Anweisung, Optionen, Merkkasten und Erklärung bleiben in der Zielsprache.
-    const full = baseQ(x, q, i, st), cut = full.indexOf('<div class="listen-feedback');
-    const html = cut < 0 ? instrApply(full, x.language) : instrApply(full.slice(0, cut), x.language) + full.slice(cut);
+    // Build 15 (L15-14): Der Wortzähler ist Oberfläche (er wird beim Tippen auf Deutsch neu geschrieben) – nicht
+    // übersetzen, sonst stand dort erst „Ziel circa 130“, nach dem ersten Wort „Ziel ca. 130“.
+    const zaehler = [];
+    const full = baseQ(x, q, i, st).replace(/<p [^>]*class="oa-zaehler[^>]*>[^<]*<\/p>/g, m => (zaehler.push(m), '\u0000' + (zaehler.length - 1) + '\u0000')),
+      cut = full.indexOf('<div class="listen-feedback');
+    const html = (cut < 0 ? instrApply(full, x.language) : instrApply(full.slice(0, cut), x.language) + full.slice(cut)).replace(/\u0000(\d+)\u0000/g, (_, k) => zaehler[k]);
     return html.replace(/placeholder="Kurz antworten"/, 'placeholder="' + (instrFor(x.language) === 'de' ? 'Kurz antworten' : INSTR[instrFor(x.language)]['Kurz antworten']) + '"');
   };
   const baseS = solutionText;

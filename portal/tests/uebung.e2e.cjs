@@ -1468,6 +1468,23 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       await ctx.close();
     });
 
+  await step('B15 L15-08 Fokus-Modus iPad hoch: die Fokus-Leiste ist die angedockte Leiste, Korrigieren erst bei der letzten Aufgabe', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 834, height: 1194 }, touch: true });
+    await page.evaluate(() => { setFocusMode(true); openListening('g-daje-202-014', false); });
+    await page.waitForTimeout(300);
+    const m = await page.evaluate(() => {
+      const f = document.getElementById('listening-form');
+      const nav = f.querySelector(':scope > .focus-nav'), bar = f.querySelector(':scope > .checkbar');
+      const r = nav.getBoundingClientRect();
+      return { focus: f.classList.contains('focus'), dock: f.classList.contains('ex-dock'), barVis: !!bar && bar.getClientRects().length > 0, navBottom: Math.round(r.bottom), navW: Math.round(r.width), vw: innerWidth, vh: innerHeight, fb: Math.round(f.getBoundingClientRect().bottom) };
+    });
+    assert.ok(m.focus && m.dock, JSON.stringify(m));
+    assert.equal(m.barVis, false, 'Korrigieren-Leiste zusätzlich sichtbar');
+    assert.ok(m.navW >= m.vw - 2, 'Fokus-Leiste nicht über die ganze Breite ' + JSON.stringify(m));
+    assert.ok(Math.abs(m.navBottom - m.vh) <= 1 || Math.abs(m.navBottom - m.fb) <= 2, JSON.stringify(m));
+    await ctx.close();
+  });
+
   await step('B15 R13-19: Werkzeuge mit Namen – iPad hoch „Merkkasten“ neben dem Symbol, iPhone Name unter dem Symbol; sehr groß nur Symbole + einmalige Sprechblase', async () => {
     const { ctx, page } = await fresh({ viewport: { width: 834, height: 1194 }, touch: true });
     await page.evaluate(() => openListening('g-daje-b1b2-069', false));

@@ -1906,7 +1906,7 @@ function stepsHTML(x, state) {
   return x.questions
     .map(
       (q, i) =>
-        `<a class="qstep ${String(state.answers[q.id] ?? '').trim() ? 'is-done' : ''}${i === focusIndex ? ' is-current' : ''}" href="#q-${esc(q.id)}" aria-label="Frage ${i + 1}"></a>`
+        `<a class="qstep ${String(state.answers[q.id] ?? '').trim() ? 'is-done' : ''}${i === focusIndex ? ' is-current' : ''}" href="#q-${esc(q.id)}" aria-label="Aufgabe ${i + 1}"></a>` /* Build 15 (L15-17): „Aufgabe“ wie in der Leiste */
     )
     .join('');
 }

@@ -698,10 +698,27 @@ if (window.visualViewport) {
       if (!ids.includes(h.id)) feld.setAttribute('aria-describedby', ids.concat(h.id).join(' '));
     });
   };
+  /* L15-17: Die Fortschritts-Segmente über den Aufgaben sind auf Touch-Geräten 5 px hohe Ziele – dort nur Anzeige
+     (VoiceOver liest sonst n zusätzliche Links); gewechselt wird über ‹ › bzw. die Aufgaben selbst. Mit Maus und
+     Tastatur bleiben sie Sprungziele. */
+  const segmente = () => {
+    const nurAnzeige = matchMedia('(pointer: coarse)').matches;
+    const box = document.getElementById('qsteps');
+    if (!box || box.classList.contains('is-single')) return;
+    if (nurAnzeige) {
+      if (box.getAttribute('aria-hidden') !== 'true') box.setAttribute('aria-hidden', 'true');
+      box.querySelectorAll('a.qstep:not([tabindex])').forEach(a => a.setAttribute('tabindex', '-1'));
+    }
+  };
   const start = () => {
     const main = document.getElementById('main');
-    if (main) new MutationObserver(verbinden).observe(main, { childList: true, subtree: true });
+    if (main)
+      new MutationObserver(() => {
+        verbinden();
+        segmente();
+      }).observe(main, { childList: true, subtree: true });
     verbinden();
+    segmente();
   };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start);
   else start();
