@@ -665,7 +665,8 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   const gdir = '../grundstock/grammar';
   // bekannt, außerhalb von Kl. 10/11: Inhaltsrunde Kl. 12 (Text aus b1b2-200 ergänzen)
   const bekannt = new Set(['g-daje-b1b2-097']);
-  const verweis = /(?:\b(?:usa|riassumi|continua|dopo|leggi)\b[^.?!]{0,60}«[^»]{3,}»)|\btesto su [A-ZÀ-Ù]|\b(?:nel|dal|del) testo\b|Mantieni i fatti del testo/i;
+  // Titel in «…» beginnen groß („Continua «Il cartografo…»“); «dopo»/«invece di» sind Wörter zum Einbauen, kein Text
+  const verweis = /(?:\b(?:[Uu]sa|[Rr]iassumi|[Cc]ontinua|[Dd]opo|[Ll]eggi)\b[^.?!]{0,60}«[A-ZÀ-Ù][^»]{2,}»)|\btesto su [A-ZÀ-Ù]|\b(?:[Nn]el|[Dd]al|[Dd]el) testo\b|Mantieni i fatti del testo/;
   const typen = new Set(['open_answer', 'single_choice', 'true_false', 'ordering']);
   const treffer = [];
   for (const f of fs.readdirSync(gdir)) {

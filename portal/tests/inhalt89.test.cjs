@@ -210,7 +210,7 @@ for (const [id, grade] of [
 }
 // Abitur-Gewichtung erst ab Klasse 10
 const views = fs.readFileSync(path.join(dist, 'views.js'), 'utf8');
-ok(/schreibArt\(x\) === 'sprachmittlung' && !\(Number\(x\.catalog\?\.grade\) > 0 && Number\(x\.catalog\?\.grade\) < 10\)/.test(views), 'Abitur-Prozente nur ab Kl. 10');
+ok(/abiGewichtet\(x\) && !\(Number\(x\.catalog\?\.grade\) > 0 && Number\(x\.catalog\?\.grade\) < 10\)/.test(views), 'Abitur-Prozente nur ab Kl. 10');
 
 // ---------- K-03: Wortschatzprofil der Lesetexte ----------
 // Schwelle 12 % „unbekannte“ Wörter im Kern (nach Glossen „Parole utili“, ohne Eigennamen und Internationalismen).

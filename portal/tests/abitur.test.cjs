@@ -27,7 +27,12 @@ const BEZUG = /(?:^|[.!?:]\s+)Leggi|\b(?:nel|il|del|dal) (?:testo|racconto|bran
 const ohneText = [];
 for (const x of gram) {
   const hatText = !!x.reading || (x.questions || []).some(q => q.text || q.items);
-  for (const q of opens(x)) if (BEZUG.test(String(q.prompt || '').split('\n')[0]) && !hatText && !OFFEN_AUSSERHALB.has(x.id)) ohneText.push(x.id + '/' + q.id);
+  for (const q of opens(x)) {
+    const kopf = String(q.prompt || '').split('\n')[0];
+    // „Scrivi un piccolo testo … Leggi il testo a una compagna“: gemeint ist der eigene Text der Schülerin (Build 16, Kl. 8/9)
+    const eigen = /\b(?:Scrivi|Fai)\b[^.]*\btesto\b/.test(kopf) && !/«|lettera|opinioni|racconto|brano/.test(kopf);
+    if (BEZUG.test(kopf) && !eigen && !hatText && !OFFEN_AUSSERHALB.has(x.id)) ohneText.push(x.id + '/' + q.id);
+  }
 }
 ok(!ohneText.length, 'Schreibaufgabe verweist auf einen Text, der im Paket fehlt: ' + ohneText.join(', '));
 for (const id of ['g-daje-b1b2-097', 'g-daje-b1b2-144', 'g-daje-b1b2-177']) {
