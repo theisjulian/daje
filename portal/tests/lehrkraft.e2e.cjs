@@ -814,7 +814,9 @@ async function step(name, fn) {
     await q.evaluate(() => openListening('g-daje-202-015', false));
     await q.click('#beamer-open');
     await q.mouse.move(10, 700);
-    await q.evaluate(() => scrollTo(0, 400));
+    // erst den Sprung zur Aufgabe (bmZurAufgabe, Build 14) abwarten, dann von dort aus nach unten lesen
+    await q.waitForTimeout(300);
+    await q.evaluate(() => scrollTo(0, scrollY + 400));
     await q.waitForTimeout(300);
     const st = await q.evaluate(() => [scrollY, document.querySelector('.beamer-bar').className, document.documentElement.classList.contains('is-beamer')]);
     assert.ok(/bm-ruhig/.test(st[1]), 'Leiste tritt nicht zurück: ' + JSON.stringify(st));
