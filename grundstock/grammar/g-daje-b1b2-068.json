@@ -58,11 +58,108 @@
  "questions": [
   {
    "id": "q1",
-   "type": "open_answer",
-   "prompt": "Riscrivi il testo come se parlasse di un gruppo di sole ragazze: sostituisci «i volontari» con «le volontarie». Cambia participi, aggettivi e pronomi che si riferiscono a loro; non cambiare le altre parole (le famiglie, i libri, i treni…).",
-   "promptHelp": "Schreibe den Text so um, als ginge es um eine Gruppe aus lauter jungen Frauen: Ersetze „i volontari“ durch „le volontarie“. Ändere Partizipien, Adjektive und Pronomen, die sich auf sie beziehen; die anderen Wörter (le famiglie, i libri, i treni …) bleiben gleich.",
-   "modelAnswer": "Dopo l’alluvione di Firenze del 4 novembre 1966 molte giovani volontarie sono arrivate in città da molte parti d’Italia e dall’estero. Nei primi giorni le volontarie hanno dormito anche sui treni messi a disposizione dalle Ferrovie e nell’ostello; poi sono state accolte in strutture provvisorie. Anche molte famiglie fiorentine le hanno ospitate in casa.\n\nAlla Biblioteca Nazionale Centrale le volontarie sono scese nei depositi pieni di fango. All’inizio erano prive di stivali e guanti di gomma, e di solito non erano esperte di libri. La biblioteca ha organizzato per loro i pasti, i turni di lavoro e le vaccinazioni. Una sessantina di loro sono state ospitate a Villa Fabbricotti.\n\nNelle settimane seguenti le volontarie si sono messe al lavoro anche nelle case, nelle cantine e nei negozi. Hanno pulito, hanno portato fuori il fango e hanno salvato libri, dipinti e statue. Venivano da paesi diversi; molte di loro erano studentesse, arrivate con le scuole, le università o gli scout.\n\nLa notte di Capodanno le volontarie della «prima ondata» si sono ritrovate per una fiaccolata dalla basilica di San Miniato fino a piazza Santa Croce. Dal gennaio 1967 molte di loro sono tornate per continuare il lavoro.",
-   "lines": 15,
+   "type": "gap_fill",
+   "prompt": "Il testo parla di «le volontarie» invece che di «i volontari». Completa con le forme che cambiano (participi, aggettivi, pronomi). Tra parentesi c’è la forma del testo originale. Le altre parole (le famiglie, i libri, i treni …) restano uguali.",
+   "promptHelp": "Im Text steht jetzt „le volontarie“ statt „i volontari“. Ergänze die Formen, die sich ändern (Partizipien, Adjektive, Pronomen). In Klammern steht die Form aus dem Originaltext. Die anderen Wörter (le famiglie, i libri, i treni …) bleiben gleich.",
+   "text": "Dopo l’alluvione di Firenze del 4 novembre 1966 [[g1]] (molti) giovani volontarie sono [[g2]] (arrivati) in città da molte parti d’Italia e dall’estero. Nei primi giorni le volontarie hanno dormito anche sui treni messi a disposizione dalle Ferrovie e nell’ostello; poi sono [[g3]] (stati accolti) in strutture provvisorie. Anche molte famiglie fiorentine [[g4]] (li) hanno [[g5]] (ospitati) in casa.\n\nAlla Biblioteca Nazionale Centrale le volontarie sono [[g6]] (scesi) nei depositi pieni di fango. All’inizio erano [[g7]] (privi) di stivali e guanti di gomma, e di solito non erano [[g8]] (esperti) di libri. La biblioteca ha organizzato per loro i pasti, i turni di lavoro e le vaccinazioni. Una sessantina di loro sono [[g9]] (stati ospitati) a Villa Fabbricotti.\n\nNelle settimane seguenti le volontarie si sono [[g10]] (messi) al lavoro anche nelle case, nelle cantine e nei negozi. Hanno pulito, hanno portato fuori il fango e hanno salvato libri, dipinti e statue. Venivano da paesi diversi; [[g11]] (molti) di loro erano [[g12]] (studenti), [[g13]] (arrivati) con le scuole, le università o gli scout.\n\nLa notte di Capodanno le volontarie della «prima ondata» si sono [[g14]] (ritrovati) per una fiaccolata dalla basilica di San Miniato fino a piazza Santa Croce. Dal gennaio 1967 [[g15]] (molti) di loro sono [[g16]] (tornati) per continuare il lavoro.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "molte"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "arrivate"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "state accolte"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "le"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "ospitate"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "scese"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "prive"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "esperte"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "state ospitate"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "messe"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "molte"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "studentesse"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "arrivate"
+     ]
+    },
+    {
+     "id": "g14",
+     "acceptedAnswers": [
+      "ritrovate"
+     ]
+    },
+    {
+     "id": "g15",
+     "acceptedAnswers": [
+      "molte"
+     ]
+    },
+    {
+     "id": "g16",
+     "acceptedAnswers": [
+      "tornate"
+     ]
+    }
+   ],
    "explanation": "Cambiano: sono arrivate, sono state accolte, le hanno ospitate, sono scese, prive, esperte, sono state ospitate, si sono messe, molte di loro erano studentesse arrivate, si sono ritrovate, molte di loro sono tornate. Con avere il participio resta invariato («hanno dormito», «hanno pulito»), tranne con il pronome «le» davanti («le hanno ospitate»).",
    "explanationHelp": "Es ändern sich: sono arrivate, sono state accolte, le hanno ospitate, sono scese, prive, esperte, sono state ospitate, si sono messe, molte di loro erano studentesse arrivate, si sono ritrovate, molte di loro sono tornate. Mit avere bleibt das Partizip unverändert („hanno dormito“, „hanno pulito“), außer wenn das Pronomen „le“ davorsteht („le hanno ospitate“)."
   }

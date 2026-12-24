@@ -58,11 +58,60 @@
  "questions": [
   {
    "id": "q1",
-   "type": "open_answer",
-   "prompt": "Riscrivi il testo con «gli escursionisti» al posto di «l’escursionista». Cambia verbi, aggettivi e articoli che dipendono da questo soggetto. Non cambiare «Chi cammina», «il cammino» e le frasi su Lorenzo Franco Santin ed Emilio Pizzocolo.",
-   "promptHelp": "Schreibe den Text neu mit „gli escursionisti“ statt „l’escursionista“. Ändere Verben, Adjektive und Artikel, die von diesem Subjekt abhängen. „Chi cammina“, „il cammino“ und die Sätze über Lorenzo Franco Santin und Emilio Pizzocolo bleiben unverändert.",
-   "modelAnswer": "Il Sentiero Italia è un sentiero escursionistico lungo 7960 chilometri: attraversa le due grandi catene montuose della penisola, gli Appennini e le Alpi. L’idea è nata nel 1983 da un gruppo di giornalisti e scrittori. Dal 2018 il Club Alpino Italiano lo cura con il nome di Sentiero Italia CAI.\n\nGli escursionisti che vogliono percorrerlo tutto partono da Santa Teresa di Gallura, in Sardegna. Proseguono poi in Sicilia e lungo tutta la dorsale appenninica fino alle Alpi; arrivano infine a Muggia, in provincia di Trieste. Il cammino è diviso in 527 tappe e attraversa 20 regioni, 360 comuni e sei siti naturali UNESCO.\n\nChi cammina così a lungo deve essere preparato. Gli escursionisti, se sono esperti e ben organizzati, sanno che a volte devono fare una deviazione, per esempio quando un terreno è privato o un tratto è rovinato. Lorenzo Franco Santin nel 2016 è stato costretto a interrompere il cammino in Val Masino per il maltempo, dopo 4705 chilometri; nel 2017 è ripartito e ha completato tutto il percorso, a piedi e da solo. Il primo a percorrere il sentiero da solo, Emilio Pizzocolo, l’ha definito «un’avventura infinita».",
-   "lines": 15,
+   "type": "gap_fill",
+   "prompt": "Il testo parla di «gli escursionisti» invece che di «l’escursionista». Completa con le forme che cambiano. Tra parentesi c’è la forma del testo originale. «Chi cammina», «il cammino» e le frasi su Santin e Pizzocolo restano uguali.",
+   "promptHelp": "Im Text steht jetzt „gli escursionisti“ statt „l’escursionista“. Ergänze die Formen, die sich ändern. In Klammern steht die Form aus dem Originaltext. „Chi cammina“, „il cammino“ und die Sätze über Santin und Pizzocolo bleiben gleich.",
+   "text": "Il Sentiero Italia è un sentiero escursionistico lungo 7960 chilometri: attraversa le due grandi catene montuose della penisola, gli Appennini e le Alpi. L’idea è nata nel 1983 da un gruppo di giornalisti e scrittori. Dal 2018 il Club Alpino Italiano lo cura con il nome di Sentiero Italia CAI.\n\nGli escursionisti che [[g1]] (vuole) percorrerlo tutto [[g2]] (parte) da Santa Teresa di Gallura, in Sardegna. [[g3]] (Prosegue) poi in Sicilia e lungo tutta la dorsale appenninica fino alle Alpi; [[g4]] (arriva) infine a Muggia, in provincia di Trieste. Il cammino è diviso in 527 tappe e attraversa 20 regioni, 360 comuni e sei siti naturali UNESCO.\n\nChi cammina così a lungo deve essere preparato. Gli escursionisti, se [[g5]] (è esperto) e ben [[g6]] (organizzato), [[g7]] (sa) che a volte [[g8]] (deve) fare una deviazione, per esempio quando un terreno è privato o un tratto è rovinato. Lorenzo Franco Santin nel 2016 è stato costretto a interrompere il cammino in Val Masino per il maltempo, dopo 4705 chilometri; nel 2017 è ripartito e ha completato tutto il percorso, a piedi e da solo. Il primo a percorrere il sentiero da solo, Emilio Pizzocolo, l’ha definito «un’avventura infinita».",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "vogliono"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "partono"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "Proseguono"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "arrivano"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "sono esperti"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "organizzati"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "sanno"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "devono"
+     ]
+    }
+   ],
    "explanation": "Cambiano: Gli escursionisti che vogliono … partono, Proseguono, arrivano; se sono esperti e ben organizzati, sanno … devono. «Chi» vuole sempre il singolare; le frasi su Santin e Pizzocolo parlano di persone reali.",
    "explanationHelp": "Es ändern sich: Gli escursionisti che vogliono … partono, Proseguono, arrivano; se sono esperti e ben organizzati, sanno … devono. „Chi“ steht immer mit Singular; die Sätze über Santin und Pizzocolo handeln von echten Personen."
   }

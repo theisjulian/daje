@@ -553,3 +553,27 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   assert.ok(sa >= 45 && tf >= 12, 'umgewandelt: ' + sa + ' Kurzantworten, ' + tf + ' richtig/falsch');
   console.log('D14-09 Leseverstehen: ' + sa + ' Kurzantworten mit Varianten, ' + tf + ' Richtig/Falsch mit Beleg geprüft passed.');
 }
+// Build 14 (D14-10): Umschreibe-Aufgaben als Lücken nur über die Formen, die sich ändern (kein Abschreiben ganzer Texte).
+{
+  const { scoreAnswer } = require('../' + dir + '/content-contract.js');
+  const g = id => JSON.parse(fs.readFileSync('../grundstock/grammar/' + id + '.json', 'utf8'));
+  const soll = { 'g-daje-b1b2-113': 8, 'g-daje-b1b2-061': 18, 'g-daje-b1b2-068': 16 };
+  for (const [id, n] of Object.entries(soll)) {
+    const raw = g(id);
+    const v = validatePackage(raw);
+    assert.ok(v.ok, id + ': ' + v.errors);
+    const q = v.value.questions[0];
+    assert.equal(q.type, 'gap_fill', id);
+    assert.equal(q.gaps.length, n, id + ' Lücken');
+    // Lösung eingesetzt ergibt wieder einen vollständigen Text, der sich vom Original unterscheidet; der Lesetext bleibt mit Quelle
+    const voll = q.text.replace(/\[\[(g\d+)\]\] \([^)]*\)/g, (m, k) => q.gaps.find(x => x.id === k).acceptedAnswers[0]);
+    assert.ok(!/\[\[/.test(voll) && voll !== raw.reading.text && voll.length > 600, id + ' Volltext');
+    assert.ok(raw.reading?.text && raw.sources.length, id + ' Lesetext mit Quelle');
+    const alle = Object.fromEntries(q.gaps.map(x => [x.id, x.acceptedAnswers[0]]));
+    assert.equal(scoreAnswer(q, JSON.stringify(alle)).got, n, id + ' volle Punktzahl');
+    // die Form des Originals ist falsch
+    const orig = Object.fromEntries(q.gaps.map(x => [x.id, q.text.match(new RegExp('\\[\\[' + x.id + '\\]\\] \\(([^)]*)\\)'))[1]]));
+    assert.equal(scoreAnswer(q, JSON.stringify(orig)).got, 0, id + ' Originalform zählt nicht');
+  }
+  console.log('D14-10 Umschreiben: 3 Texte als Lücken über die geänderten Formen (42 Formen statt 3 × ~200 Wörter) passed.');
+}
