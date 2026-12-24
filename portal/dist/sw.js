@@ -12,13 +12,18 @@
  *     zusammenpassenden index.html und denselben Skripten und Daten, nie alte App mit neuen Daten gemischt.
  * Fehlt versionen.json (lokal, in den Tests) oder passt sie nicht (z. B. während einer Veröffentlichung),
  * arbeitet der Service Worker wie bisher: Netz zuerst, gespeicherte Fassung nur ohne Netz.
+ * Audio der App (assets/…mp3, assets/…m4a): Safari/iOS lädt Ton nur in Teilen (Anfrage mit „Range“-Kopf). Solche
+ * Anfragen beantwortet der Service Worker aus der vollständig gespeicherten Datei (206 Partial Content); fehlt sie,
+ * lädt er sie einmal ganz und speichert sie. Nach jeder vollständig abgelegten Fassung werden die Audiodateien des
+ * Verzeichnisses zusätzlich vorab gespeichert (nebenbei, ohne die Fassung davon abhängig zu machen).
  * Fremde Adressen (Supabase, YouTube, Schriften) werden nicht angefasst. Lernstände liegen im Browser
  * (localStorage) und werden hier nie berührt.
  */
-const CACHE = 'daje-offline-v1'; // Laufzeit-Ablage (Netz zuerst), wie bisher
+const CACHE = 'daje-offline-v2'; // Laufzeit-Ablage (Netz zuerst), wie bisher; v2: Audio mit Range (Build 21)
 const SNAP = 'daje-app-'; // vollständige, geprüfte Fassungen der App
 const MANIFEST = 'versionen.json';
 const HASH = 'x-daje-hash';
+const AUDIO = /^assets\/(?:[^/]+\/)*[^/]+\.(?:mp3|m4a)$/i; // eigene Audiodateien (auch assets/hoeren/…)
 
 const at = p => new URL(p, self.registration.scope).href;
 const START = () => at('./');
@@ -128,11 +133,28 @@ function remember(key, want, snap, resPromise) {
 }
 const fetchFresh = key => fetch(key, { cache: 'no-cache', credentials: 'same-origin' });
 
+/* Audio der Fassung vorab speichern (Build 21): ohne Netz spielt es dann auch, wenn es vorher nie abgespielt wurde.
+   Nebenbei und ohne Einfluss darauf, ob die Fassung als vollständig gilt. */
+async function precacheAudio(v, name) {
+  await Promise.all(
+    Object.keys(v.files)
+      .filter(p => AUDIO.test(p))
+      .map(async p => {
+        const key = at(p),
+          want = v.files[p];
+        if (!(await findStamped(key, want, name)))
+          await remember(key, want, name, fetch(key, { credentials: 'same-origin' }));
+      })
+  ).catch(() => {});
+}
 /* Fassung vollständig ablegen; erst danach ersetzt sie die vorige für den Offline-Betrieb. */
 async function buildSnapshot(v, indexRes, delay) {
   const name = SNAP + v.id;
   const c = await caches.open(name);
-  if (await c.match(DONE_KEY())) return true;
+  if (await c.match(DONE_KEY())) {
+    await precacheAudio(v, name); // auch für Fassungen, die schon vor Build 21 vollständig waren
+    return true;
+  }
   // Die Seite fordert ihre Dateien gleich selbst an; diese Anfragen zuerst laufen lassen und dann mitnutzen.
   if (delay) await new Promise(r => setTimeout(r, delay));
   const buf = await indexRes.arrayBuffer();
@@ -189,6 +211,7 @@ async function buildSnapshot(v, indexRes, delay) {
   const rt = await caches.open(CACHE);
   await Promise.all(need.map(p => rt.delete(at(p))));
   await rt.delete(START());
+  await precacheAudio(v, name);
   return true;
 }
 /* Neueste vollständige Fassung (für den Start ohne Netz). */
@@ -314,11 +337,76 @@ function networkFirst(req) {
     .catch(async () => (await caches.match(req, { ignoreSearch: true })) || Response.error());
 }
 
+/* Teil-Anfrage („Range: bytes=a-b“) aus der vollständigen Datei beantworten: 206 mit Content-Range,
+   unerfüllbarer Bereich 416. Nur ein Bereich je Anfrage (so fragen Safari und Chromium bei Audio). */
+async function sliceRange(full, header) {
+  const buf = await full.arrayBuffer();
+  const size = buf.byteLength;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(String(header).trim());
+  let start, end;
+  if (m && m[1] !== '') {
+    start = +m[1];
+    end = m[2] === '' ? size - 1 : Math.min(+m[2], size - 1);
+  } else if (m && m[2] !== '') {
+    start = Math.max(0, size - +m[2]); // „bytes=-500“: die letzten 500 Bytes
+    end = size - 1;
+  }
+  const type = full.headers.get('content-type') || 'application/octet-stream';
+  if (start === undefined || start >= size || end < start)
+    return new Response('', {
+      status: 416,
+      statusText: 'Range Not Satisfiable',
+      headers: { 'content-range': 'bytes */' + size, 'accept-ranges': 'bytes' }
+    });
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'content-type': type,
+      'content-length': String(end - start + 1),
+      'content-range': `bytes ${start}-${end}/${size}`,
+      'accept-ranges': 'bytes'
+    }
+  });
+}
+/* Audio der App mit Range-Kopf: gespeicherte Datei (geprüfte Fassung, sonst Laufzeit-Ablage); fehlt sie, einmal
+   vollständig laden, speichern und daraus den Teil liefern. Ohne Netz und ohne Ablage: Fehler wie bisher. */
+async function audioRange(e, p) {
+  const req = e.request;
+  const key = at(p);
+  const v = await getLive();
+  const want = v && v.files[p];
+  let full = want ? await findStamped(key, want, SNAP + v.id) : null;
+  if (!full && !want) full = await caches.match(key, { ignoreSearch: true });
+  if (!full) {
+    try {
+      const res = await fetch(key, { credentials: 'same-origin' });
+      if (res.status === 200 && res.type === 'basic') {
+        const buf = await res.arrayBuffer();
+        if (want) {
+          if ((await hashOf(buf)) === want)
+            await (await caches.open(SNAP + v.id)).put(key, stamp(buf, res, want));
+        } else await (await caches.open(CACHE)).put(key, stamp(buf, res, ''));
+        full = new Response(buf, { status: 200, headers: res.headers });
+      } else return res;
+    } catch (err) {
+      full = await caches.match(key, { ignoreSearch: true }); // ältere Fassung der Datei, falls vorhanden
+    }
+  }
+  return full ? sliceRange(full, req.headers.get('range')) : Response.error();
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || req.headers.has('range')) return;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (req.headers.has('range')) {
+    // Teil-Anfragen nur für eigenes Audio selbst beantworten; alles andere wie bisher direkt ans Netz.
+    const p = relPath(req.url);
+    if (p && AUDIO.test(p)) return e.respondWith(audioRange(e, p));
+    return;
+  }
   if (url.pathname.endsWith('/yt.html')) return; // Videohülle der iOS-App, nie speichern
   // Alle Seitenaufrufe der App (auch ?klasse=…, ?hoeren=…) teilen sich dieselbe index.html. Andere Seiten
   // (z. B. eine Vorlage aus examples/ im eigenen Tab) laufen wie jede andere Datei über „Netz zuerst“.
