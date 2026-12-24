@@ -140,7 +140,7 @@ function hbBody(q, t, sol) {
         return `<div class="hb-sc hb-entries">${L.items.map(it => `<div class="hb-sc-row"><b>${esc(it.n)}</b><span>${rich(it.text)} →</span><span class="gp ${sol ? 'filled' : ''}">${sol ? esc(L.model[it.n] || '') : ''}</span></div>`).join('')}</div>`;
       }
       return sol
-        ? `<div class="hb-sol hb-model"><span>${esc(t.model)}</span> ${q.answerLanguage ? `<div lang="${esc(q.answerLanguage)}">${esc(q.modelAnswer || '–')}</div>` : esc(q.modelAnswer || '–')}</div>`
+        ? `<div class="hb-sol hb-model"><span>${esc(t.model)}</span> ${q.answerLanguage ? `<div lang="${esc(q.answerLanguage)}">${rich(q.modelAnswer || '–')}</div>` : rich(q.modelAnswer || '–')}</div>` /* Build 13: Absätze und Auszeichnung wie in der App */
         : '<div class="hb-line"></div>'.repeat(Math.min(12, Math.max(2, q.lines || 4)));
     default:
       return sol

@@ -294,6 +294,11 @@ document.addEventListener('keydown', e => {
     }
     if (e.target.closest?.('[data-ex-blatt-zu], #ex-blatt-dim')) schliessen();
   });
+  // Build 13 (R13-09): „Text“ in der Werkzeugleiste nimmt dem Schreibfeld bzw. der Lücke nicht den Fokus (sonst
+  // schließt iOS die Tastatur); gilt auch für Knöpfe, die das Blatt öffnen („Im Text zeigen“).
+  document.addEventListener('mousedown', e => {
+    if (e.target.closest?.('#ex-werkzeuge [data-ex-blatt]') && istLuecke(document.activeElement)) e.preventDefault();
+  });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.body.classList.contains('ex-blatt-offen') && !document.querySelector('dialog[open]')) schliessen();
   });

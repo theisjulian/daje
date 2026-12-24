@@ -15114,3 +15114,156 @@ html.is-beamer #listening-form .checkbar .cb-prog-bar { width: 120px; flex: 0 0 
 .beamer-bar button.is-hilfe[aria-expanded='true'] { background: var(--label); color: var(--canvas); }
 /* Beim Lesen nach unten tritt die Leiste zurück; Maus, Tastatur und Hochscrollen holen sie (shell.js). */
 html.is-beamer .beamer-bar.bm-ruhig:not(:hover):not(:focus-within) { opacity: 0.3; }
+
+/* ===== Build 13 · Schreiben (7k-b13-schreiben): Auftrag vor dem Text, Wortzähler, Schreibleiste, Abhakliste,
+ * Vergleich „Meine Antwort | Mögliche Lösung“, „Im Text zeigen“, Abitur-Karte, Lösungsblatt =====
+ *  1. Auftragskarte (R13-06): nur in einer Spalte (iPhone, Beamer, Einbettung); zwei Spalten zeigen Text und Auftrag nebeneinander.
+ *  2. Schreibfeld: Auftrag normal gesetzt (R13-20), Feld wächst mit, Leiste verdeckt nicht beim Schreiben (UI13-03), Zähler.
+ *  3. Rückmeldung: Vergleich als Umschalter (Container < 400 px) bzw. zwei Spalten; Abhakliste 40/60.
+ *  4. Schreibleiste über der Tastatur (ll-bar.is-schreib) und einzeiliger Blattkopf mit Tastatur (UI13-04/21).
+ *  5. Belegstelle im Text, Übungstext-Hinweis, Abitur-Karte, Grammatik-Abschnitt, Druck.
+ */
+/* 1. Auftrag zuerst */
+.lesson-page .auftrag-card {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--blue) 7%, var(--glass-solid, #fff));
+  border: 1px solid color-mix(in srgb, var(--blue) 22%, transparent);
+}
+.lesson-page .auftrag-card .eyebrow { margin: 0 0 6px; font-size: 12px; }
+.lesson-page .auftrag-p { font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.lesson-page .auftrag-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 0; font-size: 14px; color: var(--label-2); }
+.lesson-page .auftrag-go { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; font-weight: 650; color: var(--blue); text-decoration: none; }
+.lesson-page .auftrag-go::after { content: ' ↓'; white-space: pre; }
+.lesson-page .auftrag-fragen summary { display: flex; align-items: baseline; gap: 8px; min-height: 32px; cursor: pointer; list-style: none; }
+.lesson-page .auftrag-fragen summary::-webkit-details-marker { display: none; }
+.lesson-page .auftrag-fragen summary .eyebrow { margin: 0; }
+.lesson-page .auftrag-fragen summary::after { content: '⌄'; margin-left: auto; color: var(--label-2); }
+.lesson-page .auftrag-fragen[open] summary::after { transform: rotate(180deg); }
+.lesson-page .auftrag-n { font-size: 13px; color: var(--label-2); }
+.lesson-page .auftrag-fragen ol { margin: 6px 0 0; padding-left: 1.4em; }
+.lesson-page .auftrag-fragen li { margin: 0; }
+.lesson-page .auftrag-q { display: block; width: 100%; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--label); font: inherit; font-size: 15px; line-height: 1.35; text-align: left; cursor: pointer; }
+.lesson-page .auftrag-q > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.lesson-page .auftrag-fragen li + li .auftrag-q { border-top: 0.5px solid var(--hairline); }
+@media (min-width: 700px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text .auftrag-card { display: none; }
+}
+/* 2. Schreibfeld */
+.lesson-page fieldset.q:has(.oa-schreib) .q-prompt { font-weight: 450; }
+.lesson-page fieldset.q:has(.oa-schreib) .q-prompt b { font-weight: 700; }
+.lesson-page .answer-field.oa-schreib > span small { font-weight: 500; color: var(--label-2); }
+.lesson-page .oa-schreib textarea { field-sizing: content; min-height: 7lh; max-height: none; resize: vertical; scroll-margin-bottom: 140px; hyphens: manual; }
+.lesson-page .oa-zaehler { margin: 6px 2px 0; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--label-2); }
+.lesson-page .oa-zaehler.is-ok { color: var(--ex-ok); }
+.lesson-page .oa-zaehler.is-ok::before { content: '✓ '; }
+.lesson-page .oa-zaehler.is-lang { color: var(--ex-part); }
+.lesson-page .oa-kurz { margin: 10px 0 0; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--ex-part) 10%, var(--glass-solid, #fff)); border: 1px solid color-mix(in srgb, var(--ex-part) 32%, transparent); }
+.lesson-page .oa-kurz p { margin: 0; }
+.lesson-page .oa-kurz .retry-row { margin-top: 8px; }
+/* Schreiben am Computer/iPad: die mitlaufende Korrigieren-Leiste bleibt am Formularende, verdeckt Feld und Schreibmarke nicht */
+.lesson-page #listening-form:is(:has(.oa-schreib textarea:focus), :has(.oa-kurz)) > .checkbar { position: static !important; }
+.lesson-page .oa-kurz { scroll-margin: 90px 0 24px; }
+/* 3. Rückmeldung */
+.lesson-page .listen-feedback.oa-fb { container-type: inline-size; display: block; }
+.lesson-page .oa-fb > b { display: block; }
+.lesson-page .oa-fb > small { display: block; margin: 2px 0 10px; color: var(--label-2); }
+.oa-vergleich { display: grid; gap: 10px; margin: 0 0 12px; }
+.oa-vergleich section { min-width: 0; padding: 12px 14px; border-radius: 14px; background: var(--glass-solid, #fff); border: 0.5px solid var(--hairline); }
+.oa-vergleich h4, .oa-check h4 { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--label-2); }
+.oa-vergleich h4 small, .oa-check h4 small { margin-left: 6px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.oa-vergleich p { margin: 0; font-size: 16px; line-height: 1.5; hyphens: manual; overflow-wrap: break-word; }
+.oa-seg { display: flex; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--label) 7%, transparent); }
+.oa-seg button { flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: none; color: var(--label); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.oa-seg button[aria-pressed='true'] { background: var(--glass-solid, #fff); box-shadow: 0 1px 3px rgb(0 0 0 / 0.14); }
+.oa-vergleich[data-oa-zeigt='loes'] .oa-mein, .oa-vergleich[data-oa-zeigt='mein'] .oa-loes { display: none; }
+@container (min-width: 400px) {
+  .oa-vergleich { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .oa-vergleich section { padding: 10px 12px; }
+  .lesson-page .listen-feedback.oa-fb .oa-vergleich p { font-size: 15px; }
+  .oa-vergleich .oa-seg { display: none; }
+  .oa-vergleich[data-oa-zeigt] .oa-mein, .oa-vergleich[data-oa-zeigt] .oa-loes { display: block; }
+}
+/* Laptop mit Seitenleiste und Textspalte (Container 400–479 px): Spalten etwas dichter */
+@container (min-width: 400px) and (max-width: 479px) {
+  .oa-vergleich section { padding: 8px 10px; }
+  .lesson-page .listen-feedback.oa-fb .oa-vergleich p { font-size: 14px; line-height: 1.45; }
+}
+.oa-check { margin: 4px 0 0; }
+.oa-check ul { margin: 0; padding: 0; list-style: none; }
+.oa-grp + .oa-grp { margin-top: 10px; }
+.oa-grp-h { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font-size: 14px; }
+.oa-grp-h span { padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 650; background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue); }
+.oa-item { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 4px; font-size: 15px; line-height: 1.4; cursor: pointer; }
+.oa-check li + li .oa-item { border-top: 0.5px solid var(--hairline); }
+.oa-item input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ex-ok); }
+.oa-item:has(input:checked) > span { color: var(--label-2); }
+.oa-check.is-lesen li { list-style: disc; margin-left: 1.2em; padding: 3px 0; line-height: 1.45; }
+.oa-note, .oa-stand { margin: 8px 0 0; font-size: 13px; color: var(--label-2); }
+.oa-stand { font-weight: 650; font-variant-numeric: tabular-nums; }
+.q-key.oa-key > div { margin: 4px 0 10px; line-height: 1.5; }
+.q-key.oa-key .oa-check h4 { margin-top: 6px; }
+html.is-beamer .q-key.oa-key { font-size: 1.1em; }
+/* 4. Schreibleiste über der Tastatur */
+.ll-wc { display: none; }
+.ll-bar.is-schreib .ll-nav { display: none; }
+.ll-bar.is-schreib .ll-wc { display: block; flex: none; padding: 0 8px; font-size: 0.8125em; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--label-2); }
+.ll-bar.is-schreib .ll-wc.is-ok { color: var(--ex-ok); }
+.ll-bar.is-schreib .ll-wc.is-lang { color: var(--ex-part); }
+.ll-bar.is-schreib .ll-keys[hidden] { display: none; }
+.ll-bar.is-schreib .ll-keys[hidden] ~ .ll-done { margin-left: auto; }
+.ll-bar.is-schreib .ll-key { max-width: 40px; }
+@media (max-width: 429px) {
+  .ll-bar.is-schreib .ll-wc { padding: 0 4px; font-size: 0.75em; }
+}
+/* Blatt mit Tastatur: Kopf einzeilig („TEXT · Titel  ×“), damit mehr Text sichtbar bleibt (UI13-21) */
+body.ll-on .ex-blatt:not(.is-seite) .ex-blatt-griff { height: 6px; }
+body.ll-on .ex-blatt:not(.is-seite) .blatt-kopf { align-items: center; gap: 8px; padding: 0 8px 4px 16px; }
+body.ll-on .ex-blatt:not(.is-seite) .blatt-titel { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+body.ll-on .ex-blatt:not(.is-seite) .blatt-titel h2 { flex: none; font-size: 12px; }
+body.ll-on .ex-blatt:not(.is-seite) .blatt-unter { margin: 0; min-width: 0; overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
+body.ll-on .ex-blatt:not(.is-seite) .dlg-x { margin: 0; }
+/* 5. Belegstelle, Übungstext, Abitur-Karte, Grammatik-Abschnitt */
+mark.evid-mark { padding: 0 1px; border-radius: 3px; background: color-mix(in srgb, #ffd54a 62%, transparent); color: inherit; box-shadow: 0 0 0 2px color-mix(in srgb, #ffd54a 62%, transparent); }
+:root[data-theme='dark'] mark.evid-mark { background: color-mix(in srgb, #e0a800 48%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, #e0a800 48%, transparent); }
+.lesson-page .evid-row { margin: 8px 0 0; }
+.lesson-page .evid-text::before { content: '↖ '; }
+.reading-card .reading-eigen { display: inline-block; margin: 0 0 0 8px; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--label-2); background: color-mix(in srgb, var(--label) 7%, transparent); vertical-align: 1px; }
+.abi-karte { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 22px; padding: 16px 18px; border-radius: 22px; }
+.abi-karte .abi-kopf { flex: 1 1 220px; min-width: 0; }
+.abi-karte .eyebrow { margin: 0 0 2px; }
+.abi-karte h2 { margin: 0; font-size: 20px; }
+.abi-karte p { margin: 4px 0 0; }
+.abi-wege { display: flex; flex: 1 1 260px; gap: 10px; }
+.abi-weg { flex: 1 1 0; display: grid; gap: 2px; min-height: 56px; padding: 10px 14px; border: 0.5px solid var(--hairline); border-radius: 16px; background: var(--glass-solid, #fff); color: var(--label); font: inherit; text-align: left; cursor: pointer; }
+.abi-weg b { font-size: 16px; }
+.abi-weg small { color: var(--label-2); font-size: 13px; }
+.abi-weg:hover { border-color: color-mix(in srgb, var(--blue) 40%, transparent); }
+/* Druck: Prüfpunkte als Liste, Lösungsblatt ohne Ausgangstext */
+#teaching-print .hb-sc-list .oa-check { margin: 0; }
+#teaching-print .hb-sc-list h4 { margin: 4px 0 2px; font-size: 9pt; font-weight: 700; color: #333; letter-spacing: 0; text-transform: none; }
+#teaching-print .hb-sc-list .oa-grp-h { margin: 3px 0 1px; font-size: 9pt; }
+#teaching-print .hb-sc-list .oa-grp-h span { padding: 0; background: none; color: #555; font-weight: 400; font-size: 8.5pt; }
+#teaching-print .hb-sc-list ul { margin: 0; padding-left: 1.1em; }
+#teaching-print .hb-sc-list li { margin: 0 0 1px; list-style: disc; }
+#teaching-print .hb-sc-list li { padding: 0; font-size: 9pt; }
+#teaching-print .hb-sc-list .oa-note { margin: 2px 0 0; font-size: 8.5pt; color: #555; }
+#teaching-print .hb-textref { font-style: italic; }
+#teaching-print .hb-auftrag { break-inside: avoid; break-after: avoid; margin: 0 0 4px; list-style: none; }
+#teaching-print .hb-auftrag + .hb-reading { margin-top: 4px; }
+#teaching-print .hb-q.hb-schreiblinien .hb-qh { display: none; }
+/* Rückmeldung Schreiben: volle Breite (kein Einzug für das Symbol), Lesegröße, ohne Silbentrennung (UI13-09 a) */
+.lesson-page .listen-feedback.oa-fb { padding: 14px; }
+.lesson-page .listen-feedback.oa-fb::before { position: static; display: inline-grid; margin: 0 8px 0 0; vertical-align: -6px; }
+.lesson-page .listen-feedback.oa-fb > b:first-of-type { display: inline; }
+.lesson-page .listen-feedback.oa-fb .oa-vergleich p { font-size: 16px; color: var(--label); hyphens: manual; -webkit-hyphens: manual; }
+.lesson-page .listen-feedback.oa-fb :is(h4 small, .oa-grp-h span) { display: inline; white-space: nowrap; }
+.lesson-page .listen-feedback.oa-fb .oa-seg button { white-space: nowrap; font-size: 14.5px; }
+.lesson-page .listen-feedback.oa-fb .oa-item span { color: var(--label); }
+.lesson-page .listen-feedback.oa-fb .oa-item:has(input:checked) > span { color: var(--label-2); }
+.lesson-page .listen-feedback.oa-fb .oa-check h4 small { display: block; margin: 2px 0 6px; white-space: normal; }
+.lesson-page .listen-feedback.oa-fb { scroll-margin-top: 90px; }
+/* Mit Tastatur (iPhone): Feld nicht künstlich hoch – das Geschriebene steht direkt über Blatt bzw. Leiste */
+body.kb-open .lesson-page .oa-schreib textarea { min-height: 4lh; }
+#teaching-print .hb-sc-list li { display: list-item; }

@@ -489,7 +489,8 @@ async function step(name, fn) {
     const titles = await q.$$eval('.gr-topic b', bs => bs.map(b => b.textContent));
     assert.equal(new Set(titles).size, titles.length, 'doppelte Themen');
     // Zwilling: Themenseite schaltet zwischen Klasse 12 und 13, IDs bleiben
-    await q.click('.gr-topic');
+    // B13: Abschnitt „Abitur-Training“ steht oben – das erste Grammatikthema liegt danach
+    await q.click('.gr-unit:not(.gr-abi) .gr-topic');
     assert.equal(await q.evaluate(() => GR_STATE.topic), 'it12-grammatica');
     await q.click('.gr-twin [aria-selected="false"]');
     assert.equal(await q.evaluate(() => GR_STATE.topic), 'it13-grammatica');

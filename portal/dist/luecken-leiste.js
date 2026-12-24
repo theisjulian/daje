@@ -27,6 +27,9 @@
   const scopeOf = el => (el && el.closest && el.closest('#listening-form, #vb-form')) || form();
   const inputsOf = f => (f ? [...f.querySelectorAll(f.id === 'vb-form' ? VB : TXT)] : []);
   const isGap = el => !!(el && el.matches && ((el.matches(TXT) && el.closest('#listening-form')) || el.matches(VB)));
+  // Build 13 (R13-09, UI13-04): Schreibmodus – dieselbe Leiste über der Tastatur für das Schreibfeld der Sprachmittlung
+  // und des Leseverstehens: [Text] · 54 Wörter · Ziel ca. 100 · Akzente · [Fertig]. Fokus bleibt im Feld.
+  const isSchreib = el => !!(el && el.matches && el.matches('textarea[data-listen-answer]') && el.closest('#listening-form .oa-schreib'));
   const visible = el => !el.closest('[hidden]') && el.getClientRects().length > 0;
 
   /* Name einer Lücke je Aufgabentyp: Tabelle „Feld“, Satzergänzung „Satz“, sonst „Lücke“. */
@@ -55,7 +58,7 @@
     // („Lücke 3 von 10“) für VoiceOver immer lesbar (UI12-09); links „Text“ öffnet das Halbblatt über der Tastatur (UI12-03).
     bar.innerHTML =
       `<button type="button" class="ll-text" data-ex-blatt="text" tabindex="-1" aria-label="Text ansehen" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14M5 9.5h14M5 14h14M5 18.5h9"/></svg></button>` +
-      '<div class="ll-nav"><button type="button" class="ll-step" data-ll="prev" tabindex="-1" aria-label="Vorige Lücke">‹</button>' +
+      '<span class="ll-wc" aria-hidden="true"></span><div class="ll-nav"><button type="button" class="ll-step" data-ll="prev" tabindex="-1" aria-label="Vorige Lücke">‹</button>' +
       '<span class="ll-pos"><span class="ll-long"></span><span class="ll-short" aria-hidden="true"></span></span>' +
       '<button type="button" class="ll-step" data-ll="next" tabindex="-1" aria-label="Nächste Lücke">›</button></div>' +
       `<div class="ll-keys vb-keys" role="group" aria-label="Akzente einfügen">${ACCENTS.map(a => `<button type="button" class="vb-key ll-key" data-vb-key="${a}" tabindex="-1" aria-label="${ACCENT_NAMES[a]}">${a}</button>`).join('')}</div>` +
@@ -92,6 +95,22 @@
     place(true);
   }
   function fill(el) {
+    const schreib = isSchreib(el);
+    bar.classList.toggle('is-schreib', schreib);
+    bar.setAttribute('aria-label', schreib ? 'Schreiben' : 'Lücken');
+    if (schreib) {
+      wc(el);
+      // Akzente nur, wenn auf Italienisch geschrieben wird (Sprachmittlung IT→DE: Antwort auf Deutsch)
+      const keys = bar.querySelector('.ll-keys');
+      const it = (el.getAttribute('lang') || 'it') === 'it';
+      if (keys.hidden === it) keys.hidden = !it;
+    } else bar.querySelector('.ll-keys').hidden = false;
+    const t0 = bar.querySelector('.ll-text');
+    if (schreib) {
+      const mitText0 = !!document.querySelector('.lesson-page .reading-card') && matchMedia('(max-width: 699px)').matches;
+      if (t0.hidden === mitText0) t0.hidden = !mitText0;
+      return;
+    }
     const p = posOf(el);
     const all = inputsOf(scopeOf(el));
     const i = all.indexOf(el);
@@ -104,6 +123,22 @@
     const mitText = !!el.closest('#listening-form') && !!document.querySelector('.lesson-page .reading-card') && matchMedia('(max-width: 699px)').matches;
     if (t.hidden === mitText) t.hidden = !mitText;
   }
+  /* Wortzähler in der Leiste (kurz: „54 · ca. 100“, voll für VoiceOver steht unter dem Feld) */
+  function wc(el) {
+    const w = bar && bar.querySelector('.ll-wc');
+    if (!w || typeof wortZahl !== 'function') return;
+    const x = typeof currentLesson === 'function' ? currentLesson() : null;
+    const q = x && x.questions.find(z => z.id === el.dataset.listenAnswer);
+    const z = typeof wortZiel === 'function' ? wortZiel(q) : null;
+    const n = wortZahl(el.value);
+    const t = z ? `${n} / ${z.min === z.max ? 'ca. ' + z.min : z.min + '–' + z.max} Wörter` : n === 1 ? '1 Wort' : n + ' Wörter';
+    if (w.textContent !== t) w.textContent = t;
+    const st = typeof wortStand === 'function' ? wortStand(n, z) : '';
+    ['kurz', 'ok', 'lang'].forEach(k => w.classList.toggle('is-' + k, st === k));
+  }
+  document.addEventListener('input', e => {
+    if (bar && !bar.hidden && isSchreib(e.target)) wc(e.target);
+  });
   function hide() {
     if (!bar || bar.hidden) return;
     bar.hidden = true;
@@ -154,7 +189,7 @@
   ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => (pressed = Math.max(0, pressed - 1)), true));
   function keepInView(force) {
     const a = document.activeElement;
-    if (!isGap(a) || !bar || bar.hidden || !kbOpen() || pressed > 0 || document.querySelector('.ix-ghost')) return;
+    if (!(isGap(a) || isSchreib(a)) || !bar || bar.hidden || !kbOpen() || pressed > 0 || document.querySelector('.ix-ghost')) return;
     const vv = window.visualViewport;
     let top = vv ? vv.offsetTop : 0;
     let room = (vv ? vv.height : window.innerHeight) - bar.offsetHeight;
@@ -166,6 +201,14 @@
     const blatt = document.body.classList.contains('ex-blatt-unten') && document.getElementById('ex-blatt');
     if (blatt && !blatt.hidden) room = Math.max(60, blatt.getBoundingClientRect().top - top);
     const r = a.getBoundingClientRect();
+    // Schreibfeld: das Ende (dort wird meist geschrieben) über Blatt bzw. Leiste halten
+    if (isSchreib(a)) {
+      if (r.bottom > top + room - 8 || (force && r.bottom < top + 40)) {
+        const d = r.height > room ? r.bottom - (top + room) + 12 : r.top - top - Math.max(8, (room - r.height) * 0.3);
+        if (Math.abs(d) > 8) window.scrollBy(0, d);
+      }
+      return;
+    }
     const rel = (r.top - top) / room;
     if (!force && rel >= 0.12 && rel + r.height / room <= 0.5) return;
     const delta = r.top - (top + room * 0.3);
@@ -177,7 +220,7 @@
     const a = document.activeElement;
     // S12-01: Wortkasten-Lücken ohne Tastatur (inputmode=none, Wort kommt aus dem Blatt) brauchen weder Akzente noch
     // Leiste. Sonst schob sich die Leiste beim ersten Antippen einer Lücke am unteren Rand unter den Finger.
-    if (!coarse() || !isGap(a) || a.inputMode === 'none' || document.querySelector('dialog[open]')) return hide();
+    if (!coarse() || !(isGap(a) || isSchreib(a)) || a.inputMode === 'none' || document.querySelector('dialog[open]')) return hide();
     build();
     fill(a);
     if (bar.hidden) {
@@ -192,13 +235,13 @@
     }, 90);
   }
   document.addEventListener('focusin', e => {
-    if (!isGap(e.target)) return;
+    if (!isGap(e.target) && !isSchreib(e.target)) return;
     if (typeof vbLastInput !== 'undefined') vbLastInput = e.target;
     place(false);
   });
   document.addEventListener('focusout', () =>
     setTimeout(() => {
-      if (!isGap(document.activeElement)) hide();
+      if (!isGap(document.activeElement) && !isSchreib(document.activeElement)) hide();
     }, 120)
   );
   if (window.visualViewport) {
