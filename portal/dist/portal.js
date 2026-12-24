@@ -97,7 +97,21 @@ function contentList(kind) {
   const overridden = new Set([...local, ...shared].map(x => x.id));
   // Eigene Übungen bleiben in jeder Sprache sichtbar; mitgelieferte nur in den aktiven Lernsprachen
   const ownIds = new Set(editorState.items.filter(x => x.updatedAt !== SEED_STAMP).map(x => x.payload?.id).filter(Boolean));
-  return [...seeds.filter(x => !overridden.has(x.id)), ...shared.filter(x => !local.some(l => l.id === x.id)), ...local].filter(x => !x.language || LERN_ACTIVE.includes(x.language) || ownIds.has(x.id));
+  const all = [...seeds.filter(x => !overridden.has(x.id)), ...shared.filter(x => !local.some(l => l.id === x.id)), ...local].filter(x => !x.language || LERN_ACTIVE.includes(x.language) || ownIds.has(x.id));
+  // Build 24 (L23-03, Inhaberregel 7k-b21-hoeren): Lernende sehen nur Hörpakete, die wir verwenden dürfen –
+  // keine mit offenen Rechten, keine Redaktionsentwürfe, keine mit unbekanntem Kanal oder KI-gestützten Aufgaben.
+  // Lehrkräfte sehen sie weiter mit Hinweis. Daten bleiben unverändert.
+  return kind === 'listening' && !(typeof isTeacher === 'function' && isTeacher()) ? all.filter(x => ownIds.has(x.id) || !listeningHiddenForLearners(x)) : all;
+}
+function listeningHiddenForLearners(x) {
+  // Nur für Browsertests der Lernenden-Ansicht von YouTube-Übungen (Player, Fokus-Modus): wie ein freigegebenes Paket
+  if (typeof window !== 'undefined' && window.DAJE_E2E && window.DAJE_E2E_ALLE_HOEREN) return false;
+  return (
+    !!x &&
+    (lessonRightsOpen(x) ||
+      LISTENING_REVIEW_SEEDS.some(item => item.id === x.id) ||
+      /Keine Freigabe|KI-Unterstützung|noch nicht ermittelt/.test(JSON.stringify([x.sources || [], x.reviewNotes || [], x.media?.channel || ''])))
+  );
 }
 function activityVocabularyPackage(x) {
   return {
@@ -137,13 +151,13 @@ function isWorkingLesson(x) {
   );
 }
 function workingLessonNotice(x) {
+  // Build 24 (L23-04): derselbe genaue Satz wie im Übungskopf (workingStatusHTML) – „Nutzungsrechte“ nur bei offenen
+  // Rechten, „Transkript“ nur bei Hörübungen; Lese- und Schreibaufgaben: „noch nicht fachlich geprüft“.
   return isWorkingLesson(x)
-    ? '<div class="editor-banner"><b>Arbeitsfassung · Prüfung offen.</b> Aufgaben, Transkript, Zeitmarken und Nutzungsrechte sind noch nicht abschließend geprüft. ' +
-        (!x.transcript && !x.series && x.transcriptPublic !== false && !['youtube', 'film', 'link'].includes(x.media?.type)
-          ? 'Das vollständige Transkript fehlt noch. '
-          : '') +
+    ? '<div class="editor-banner"><b>Arbeitsfassung · Prüfung offen.</b> ' +
+        workingStatusHTML(x, x.kind === 'grammar') +
         (editorState.items.some(i => edId(i) === x.id)
-          ? `<button class="quiet" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>`
+          ? ` <button class="quiet" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>`
           : '') +
         '</div>'
     : '';

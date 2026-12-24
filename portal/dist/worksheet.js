@@ -92,7 +92,11 @@ function wsToggle(id) {
 function wsAutoTitle() {
   if (wsDraft.title && !wsDraft.autoTitle) return;
   const names = [...new Set(wsKnown().map(findTask).map(x => (x.kind === 'grammar' ? x.grammar.topicTitle : x.title)).filter(Boolean))];
-  wsDraft.title = !names.length ? '' : names.length === 1 ? names[0] : 'Wiederholung: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ' …' : '');
+  // Build 24 (L23-17): Abitur-Formate (Teil B, Sprachmittlung, Leseverstehen, Kolloquium, ab Kl. 11) sind keine Wiederholung
+  const xs = wsKnown().map(findTask).filter(Boolean);
+  const abi = x => +x.catalog?.grade >= 11 && (x.catalog?.tags || []).some(t => ['scrittura', 'sprachmittlung', 'leseverstehen', 'kolloquium'].includes(t));
+  const pre = xs.some(abi) && xs.every(x => abi(x) || (x.kind === 'listening' && /^[BC]/.test(x.level || ''))) ? 'Abitur-Training: ' : 'Wiederholung: ';
+  wsDraft.title = !names.length ? '' : names.length === 1 ? names[0] : pre + names.slice(0, 3).join(', ') + (names.length > 3 ? ' …' : '');
   wsDraft.autoTitle = !!wsDraft.title;
 }
 function wsRefresh() {
@@ -763,10 +767,11 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
         items
           .map(x => {
             exN++;
+            hbBelegCtx = x;
             // Nur eine Übung: deren Titel steht schon als Überschrift oben, kein zweiter Abschnittstitel
             const sec = all.length === 1 ? '' : `<li class="hb-phase hb-ex-title"><span class="hb-exn">${exN}</span>${esc(plainRich(x.title))}${x.grammar ? `<small>${esc(x.grammar.topicTitle)}</small>` : ''}</li>`;
             const r = rule && x.grammar?.rule && !sol && !ruleShown.has(x.grammar.topic) && ruleShown.add(x.grammar.topic) ? `<li class="hb-rule"><b>${esc(w[4])}</b>${ruleHTML(x.grammar.rule, x.language)}</li>` : '';
-            const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note"><b>${esc(w[3])}:</b> ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}</li>` : '';
+            const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note${hbWeb(x) && !sol && typeof qrSVG === 'function' ? ' hb-note-qr' : ''}">${hbWeb(x) && !sol && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(hbWeb(x), 'QR')}</i>` : ''}<span><b>${esc(w[3])}:</b> ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}${hbWeb(x) ? `<br><b>${esc(hbWebLabel(L))}:</b> ${esc(hbWeb(x))}` : ''}</span></li>` : '';
             // Build 13 (R13-14): Das Lösungsblatt wiederholt den Ausgangstext nicht (Papier), es verweist aufs Arbeitsblatt.
             const reading = sol === 2 ? '' : sol && x.reading ? `<li class="hb-note hb-textref">${esc(WS_TEXTREF[L] || WS_TEXTREF.de)}${multi ? ` (${exN})` : ''}</li>` : hbReading(x);
             // Build 13 (R13-06): Sprachmittlung (ein Schreibauftrag zu einem Lesetext): erst der Auftrag, dann der Text,
@@ -997,3 +1002,70 @@ document.addEventListener('click', e => {
     return wsComposer();
   }
 });
+
+/* Build 24 (L23-02): Zeilennummern auf dem Druckblatt. Nach dem Seitenumbruch je Lesetext (auch über Seiten geteilt,
+   gleiche data-zn) die gesetzten Zeilen messen und jede 5. Zeile am Rand zählen; neu bei Design, Schrift, Druck. */
+{
+  const base = hbPaginate;
+  hbPaginate = function () {
+    const r = base.apply(this, arguments);
+    hbZeilen();
+    return r;
+  };
+}
+function hbZeilen() {
+  const sheet = $('teaching-print');
+  if (!sheet) return;
+  const groups = {};
+  sheet.querySelectorAll('.hb-reading[data-zn]').forEach(li => (groups[li.dataset.zn] = groups[li.dataset.zn] || []).push(li));
+  Object.values(groups).forEach(lis => zeilenNummern(lis));
+}
+/* Build 24 (L23-08): Umfang langer Aufgaben belegbar statt in Minuten: Länge des Lesetexts und, wenn der Auftrag sie
+   nennt, die Zielwörter („Text ≈ 620 Wörter → 100–130 Wörter“). Keine Bearbeitungszeiten ohne Quelle. */
+{
+  const base = wsSize;
+  wsSize = function (x) {
+    const h = base(x);
+    if (!x?.reading) return h;
+    const w = lesetextTeile(x).worte;
+    if (w < 150) return h;
+    const z = (x.questions || []).map(wortZiel).find(Boolean);
+    const ziel = z ? ` → <span>${z.min === 0 ? `höchstens ${z.max} Wörter` : z.min === z.max ? `ca. ${z.min} Wörter` : `${z.min}–${z.max} Wörter`}</span>` : '';
+    return `<span class="ws-umfang"><span>Text ≈ ${Math.round(w / 10) * 10} Wörter</span>${ziel}</span> · ${h}`;
+  };
+}
+/* Build 24 (L23-11): Überblick für Lehrkräfte „Noch nicht fachlich geprüft“ – eingeklappt auf der Grammatikseite:
+   Zahl je Klasse, Liste nach Klasse → Thema → Übung mit Grund (fachlich, am Audio, Rechte offen) und Prüfhinweisen
+   (reviewNotes), jede Übung direkt zu öffnen. Hörübungen stehen unter „Hören“. */
+function pruefOffenListe() {
+  const out = [];
+  contentList('grammar').filter(isWorkingLesson).forEach(x => out.push({ x, g: +x.catalog?.grade || (x.grammar?.topic && grTopics().find(t => t.id === x.grammar.topic)?.band + 7) || 0, thema: x.grammar?.topicTitle || '' }));
+  contentList('listening').filter(isWorkingLesson).forEach(x => out.push({ x, g: 'hoeren', thema: x.level || '' }));
+  return out;
+}
+function pruefOffenGrund(x) {
+  const r = [];
+  if (isUncheckedLesson(x)) r.push(x.kind === 'grammar' || !x.media ? 'fachlich' : 'am Audio');
+  if (lessonRightsOpen(x)) r.push('Rechte offen');
+  if (x.kind === 'listening' && typeof listeningHiddenForLearners === 'function' && listeningHiddenForLearners(x)) r.push('für Lernende ausgeblendet');
+  return r;
+}
+function pruefOffenHTML() {
+  const list = pruefOffenListe();
+  if (!list.length) return '';
+  const byG = new Map();
+  list.forEach(e => (byG.has(e.g) || byG.set(e.g, []), byG.get(e.g).push(e)));
+  const keys = [...byG.keys()].sort((a, b) => (a === 'hoeren') - (b === 'hoeren') || a - b);
+  const name = g => (g === 'hoeren' ? 'Hören' : g ? 'Kl. ' + g : 'ohne Klasse');
+  const counts = keys.map(g => `<span><b>${name(g)}</b> ${byG.get(g).length}</span>`).join(' · ');
+  const groups = keys
+    .map(g => {
+      const byT = new Map();
+      byG.get(g).forEach(e => (byT.has(e.thema) || byT.set(e.thema, []), byT.get(e.thema).push(e)));
+      return `<details class="po-g"><summary><b>${name(g)}</b> <small>${plural(byG.get(g).length, 'Übung', 'Übungen')}</small></summary>${[...byT.entries()]
+        .map(([th, es]) => `<div class="po-t"><b>${esc(th)}</b><ul>${es.map(({ x }) => `<li><button class="quiet po-open" data-lesson="${esc(x.id)}">${esc(plainRich(x.title))}</button> <small class="po-why">${pruefOffenGrund(x).map(t => `<span>${esc(t)}</span>`).join(' · ')}</small>${(x.reviewNotes || []).length ? `<small class="po-notes">${x.reviewNotes.map(n => esc(n)).join(' ')}</small>` : ''}</li>`).join('')}</ul></div>`)
+        .join('')}</details>`;
+    })
+    .join('');
+  return `<details class="pruef-offen"><summary>Noch nicht fachlich geprüft: ${plural(list.length, 'Übung', 'Übungen')}</summary><p class="po-counts">${counts}</p><p class="small muted">Lernende sehen bei diesen Übungen einen kurzen Hinweis. Hörübungen mit offenen Rechten oder ohne Freigabe sind für Lernende ausgeblendet.</p>${groups}</details>`;
+}
