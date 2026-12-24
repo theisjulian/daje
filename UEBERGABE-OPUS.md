@@ -1344,3 +1344,29 @@ Quellen: `uebergabe/QUELLEN-LIZENZEN.md` (Build 23). Test: `portal/tests/rest23.
 - **Kleinere:** Material und Druck nennt bei Lese-/Schreibaufgaben nur noch „noch nicht fachlich geprüft“ (L23-04, `workingStatusHTML`); Umfang auf Übungskarten „Text ≈ 490 Wörter → 100–130 Wörter“ (L23-08, keine Minuten ohne Quelle); Hörblatt/Mappe mit offizieller Adresse + QR (L23-09); Beamer-Weblink flach, Knopf im Bild, `scroll-padding-top` gegen die Leiste (L23-10/L23-15); eingeklappter Überblick „Noch nicht fachlich geprüft“ auf der Grammatikseite der Lehrkräfte (Zahl je Klasse, Liste je Klasse → Thema → Übung mit Grund und reviewNotes; L23-11); Niveau-Chip gA / eA / gA + eA aus `catalog.niveau` (L23-12); Medium-Filter nur mit vorhandenen Medien, kein „Stimme“ (L23-13); Teilen-Fenster „1 Übung“ + Hinweis zu freien Texten (L23-14); Mappentitel „Abitur-Training: …“ (L23-17).
 - **Nicht umgesetzt:** L23-05 (Wortzahl/Häkchen an die Lehrkraft) – ob `daje_lesson_report` zusätzliche Schlüssel in `p_answers` speichert, ist ohne DB-Zugriff nicht prüfbar; scheitert der Bericht, käme „abgegeben“ nicht mehr an, außerdem müsste der Datenschutztext geändert werden → Inhaber. L23-16/18/19/21 offen (P3, Inhalt/Entscheidung). L23-07, L23-20 beim Lernenden-Agenten.
 - Tests: `tests/lehrkraft.e2e.cjs` Schritte „B24 …“; angepasst: e2e (Hörkatalog ≥ 5 für Lernende, Druck als Lehrkraft, Fokus-Modus mit governo-Paket), uebung (Prüfstand mit governo-Paket, YouTube-Schritte mit Testschalter).
+
+### 7k-b24-doppelt · Build 24: Texte nur in einer Klasse – OFFEN-Liste von 58 auf 14 Paare (24.12.2026)
+
+- **Ziel:** Schülerinnen und Schüler treffen denselben eigenen Übungstext nicht in zwei Jahrgängen, und kein Paket verrät die
+  Lösungen eines anderen. Je Paar wurde eine Seite durch einen **echten, offen lizenzierten Text** ersetzt (it.wikipedia,
+  it.wikivoyage, it.wikinews mit fester Version/oldid; De Amicis, «Cuore», über it.wikisource, gemeinfrei, † 1908). Paket-ID,
+  Aufgabentyp, Thema und Grammatikschwerpunkt bleiben; `reviewStatus` „unchecked“; Lösungen sind die Formen des Originals,
+  Ablenker, Fehlerstellen, Klammerangaben und Anwendungssätze sind eigene (in der Quellenangabe so benannt).
+- **Neu gebaut (20):** Kl. 12: b1b2-163 Sondaggio d’opinione, 195 Ponte di Rialto. Kl. 11: 202 Podcasting, 111 Licenze Creative
+  Commons, 185 Modellismo ferroviario, 161 Dizionario, 160 Museo Egizio, 136 Raccolta differenziata, 120 Orto botanico di Padova,
+  146 Matera (Wikivoyage), 112 Bebe Vio, 106 Pane di Altamura, 192 Imposta di soggiorno, 143/149 «Cuore»: Il mio compagno Coretti.
+  Kl. 10: 081 Europeana, 099 Grembiule, 083 «Cuore»: Una disgrazia (Ordnen A–J), 038 «Cuore»: Una palla di neve (Ordnen A–J).
+  Kl. 9: 202-148 Wikinews „Auguri dallo spazio“ (futuro). Quellen und Bearbeitung: `uebergabe/QUELLEN-LIZENZEN.md`, Abschnitt Build 24.
+- **Test:** `portal/tests/rest23.test.cjs` Abschnitt 6 prüft gegen `portal/tests/fixtures/rest24-quellen.json` (Wortlaut der
+  Quelle): Lücken mit Kontext wörtlich in der Quelle, richtige Antworten zählen, Ablenker/Zusatzwörter zählen nicht, Korrekturen
+  ergeben den Originaltext, Ordnungsblöcke in Quellreihenfolge, «Zitate» in Erklärungen stammen aus Text oder Aufgabe, oldid,
+  Lizenz, Eintrag in QUELLEN-LIZENZEN.md. Prüfung der Gemeinfreiheit für Wikisource jetzt im Format „Gemeinfrei: … gestorben“
+  (content.test).
+- **Bleibt offen (14 Paare, nur Kl. 8 ↔ 9, Begründung je Zeile in OFFEN):** 202-018|164, 041|192, 081|166, 084|134, 084|177,
+  109|110, 109|111, 109|116, 121|177, 137|167, 145|167, 166|187, 167|168, 181|189. Echte Texte, die den Grammatikstand
+  (inhalt89: Kl. 8 ohne imperfetto/futuro, Kl. 9 ohne congiuntivo imperfetto, keine pronomi doppi) und das Wortschatzprofil
+  Kl. 8 einhalten und zugleich die geübte Form oft genug enthalten (bello/quello, passato prossimo + imperfetto, -mente,
+  Dialoge mit modali/cortesia), wurden in diesem Build nicht gefunden. Möglich: Wikinews-Meldungen (CC BY 4.0) für die
+  passati-Pakete der Kl. 9 (134, 177, 192) – Suche begonnen, kein passender Text.
+- **Offen außerdem:** fachliche Freigabe der 20 Pakete; `werkzeuge/gpt_import.py` würde direkte JSON-Änderungen an b1b2/202 bei
+  einem Neuimport überschreiben.

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-192",
- "title": "Una mostra fatta di voci",
+ "title": "L’imposta di soggiorno: una storia a tappe",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: passivo, congiuntivo e accordo nel testo · Una mostra fatta di voci · livello difficile.",
+ "description": "Ripasso: passivo, congiuntivo e accordo nel testo · L’imposta di soggiorno: una storia a tappe · livello difficile.",
  "topics": [
   "Ripasso: passivo, congiuntivo e accordo nel testo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikipedia.org/w/index.php?title=Imposta_di_soggiorno&oldid=153947316",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Imposta di soggiorno“ (Einleitung, Abschnitte „Storia“ und Anfang von „Disciplina normativa“). Wikipedia (it.wikipedia.org), Version 153947316 vom 23.12.2026: https://it.wikipedia.org/w/index.php?title=Imposta_di_soggiorno&oldid=153947316, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Korrekturübung: an sechs Stellen eigene Fehler beim Partizip eingesetzt, die Lösungen sind die Formen des Originals. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Imposta_di_soggiorno&oldid=153947316",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Imposta di soggiorno",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-23"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,48 +59,56 @@
   {
    "id": "q1",
    "type": "error_correction",
-   "prompt": "Correggi gli accordi delle forme passive nel testo della mostra. Il testo contiene 5 interventi da correggere.",
-   "text": "Nel nostro museo di quartiere una vecchia sala [[e1]] come deposito. Le finestre [[e2]] da tende pesanti e gli oggetti [[e3]] in scatole chiuse. L’anno scorso la sala [[e4]] per un progetto scolastico.\nLa prima scelta è stata discussa con gli abitanti: esporre oggetti preziosi oppure raccontare lavori quotidiani? Alla fine sono stati scelti oggetti comuni: un grembiule, un biglietto del tram, una radio rotta. Ogni oggetto veniva accompagnato da una breve intervista registrata. Le fotografie [[e5]] dai ragazzi insieme ai proprietari.\nLa radio apparteneva a una donna che l’aveva ricevuta da suo padre. Il biglietto era di un signore il cui primo lavoro era lontano da casa. Una sarta ha prestato il grembiule con cui aveva imparato il mestiere. Nessuno di questi racconti pretendeva di rappresentare l’intero quartiere.\nPrima dell’apertura, le didascalie sono state rilette dalle persone intervistate. Alcune date sono state corrette; un nome non è stato pubblicato, su richiesta della famiglia. La mostra ora invita i visitatori a lasciare una domanda, non soltanto un commento. Il personale raccoglie le domande e le usa per preparare nuovi incontri. Anche un piccolo museo può cambiare quando ascolta chi gli sta intorno.",
+   "prompt": "Correggi gli accordi delle forme passive nel testo dell’enciclopedia. Il testo contiene 6 interventi da correggere.",
+   "promptHelp": "Korrigiere die Angleichung der Passivformen im Lexikontext. Im Text sind 6 Stellen zu korrigieren.",
+   "explanation": "Il soggetto di «Fu istituita», «estesa», «Fu abolita», «era stata soppressa» e «Fu reintrodotta» è sempre «L’imposta di soggiorno» (femminile singolare): il participio va al femminile singolare. In «il settore turistico è stato subito interessato» il soggetto è maschile singolare.",
+   "explanationHelp": "Subjekt ist „l’imposta di soggiorno“ (weiblich Singular): istituita, estesa, abolita, soppressa, reintrodotta. Bei „il settore turistico“ (männlich Singular): interessato.",
+   "text": "L’imposta di soggiorno, detta impropriamente tassa di soggiorno, in Italia, è un’imposta locale a carico delle persone che alloggiano nelle strutture ricettive in luoghi classificati come località turistiche o città d’arte.\nFu [[e1]] nel 1910 per le stazioni termali, climatiche e balneari ed [[e2]] nel 1938 alle località di interesse turistico. Fu [[e3]] il 1º gennaio 1989. […]\nFra le motivazioni per le quali in Italia era stata [[e4]] (art. 10, decreto-legge 2 marzo 1989, n. 66), si è considerata anche l’occasione dei campionati mondiali di calcio del 1990. In quell’occasione si considerò che l’abolizione dell’imposta avrebbe consentito prezzi più bassi da parte degli alberghi e degli altri esercizi ricettivi durante l’evento e che vi sarebbe stata una maggiore competitività. Fu [[e5]] nel 2009, quindi 20 anni dopo.\nLa legge n. 42/2009 sul federalismo fiscale ha aperto in Italia nuovi scenari di autonomia per gli enti locali; in questo contesto il settore turistico è stato subito [[e6]] al mutamento in atto. […]",
    "errors": [
     {
      "id": "e1",
-     "wrong": "venivano usata",
+     "wrong": "istituito",
      "acceptedAnswers": [
-      "veniva usata"
+      "istituita"
      ]
     },
     {
      "id": "e2",
-     "wrong": "era coperte",
+     "wrong": "esteso",
      "acceptedAnswers": [
-      "erano coperte"
+      "estesa"
      ]
     },
     {
      "id": "e3",
-     "wrong": "venivano conservate",
+     "wrong": "abolite",
      "acceptedAnswers": [
-      "venivano conservati"
+      "abolita"
      ]
     },
     {
      "id": "e4",
-     "wrong": "è stato riaperto",
+     "wrong": "soppresso",
      "acceptedAnswers": [
-      "è stata riaperta"
+      "soppressa"
      ]
     },
     {
      "id": "e5",
-     "wrong": "sono stati selezionati",
+     "wrong": "reintrodotto",
      "acceptedAnswers": [
-      "sono state selezionate"
+      "reintrodotta"
+     ]
+    },
+    {
+     "id": "e6",
+     "wrong": "interessata",
+     "acceptedAnswers": [
+      "interessato"
      ]
     }
-   ],
-   "explanation": "venivano usata → veniva usata: Sala: soggetto singolare. · era coperte → erano coperte: Finestre: soggetto plurale. · venivano conservate → venivano conservati: Oggetti: maschile plurale. · è stato riaperto → è stata riaperta: Sala: femminile singolare. · sono stati selezionati → sono state selezionate: Fotografie: femminile plurale.",
-   "explanationHelp": "venivano usata → veniva usata: „sala“ ist Subjekt im Singular. · era coperte → erano coperte: „finestre“ ist Subjekt im Plural. · venivano conservate → venivano conservati: „oggetti“ ist maskulin Plural. · è stato riaperto → è stata riaperta: „sala“ ist feminin Singular. · sono stati selezionati → sono state selezionate: „fotografie“ ist feminin Plural.",
-   "promptHelp": "Korrigiere die Angleichung der Passivformen im Ausstellungstext. Im Text sind 5 Stellen zu korrigieren."
+   ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

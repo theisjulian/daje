@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-148",
- "title": "Organizzare una visita al Pantheon",
+ "title": "Auguri dallo spazio",
  "language": "it",
  "level": "A2",
- "description": "Il futuro semplice · Organizzare una visita al Pantheon · livello medio.",
+ "description": "Il futuro semplice · Auguri dallo spazio · livello medio.",
  "topics": [
   "Il futuro semplice",
   "Grammatik"
@@ -14,14 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Ministero della Cultura: Pantheon e Basilica di Santa Maria ad Martyres. cultura.gov.it, abgerufen am 22.12.2026. Besuchsbedingungen können sich ändern. Eigener Text, Rahmenhandlung frei erfunden.",
-   "url": "https://cultura.gov.it/luogo/pantheon",
-   "rights": "cleared"
+   "url": "https://it.wikinews.org/w/index.php?title=Auguri_dallo_spazio&oldid=908837",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Auguri dallo spazio“ (Nachricht vom 31.12.2010). Wikinotizie (it.wikinews.org), Version 908837 vom 31.12.2010: https://it.wikinews.org/w/index.php?title=Auguri_dallo_spazio&oldid=908837, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Futurformen des Originals, die Angaben in Klammern sind eigene. Umformungen in Aufgabe 2 eigene nach dem Text. Lizenz: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikinews.org/w/index.php?title=Auguri_dallo_spazio&oldid=908837",
+    "author": "Autorinnen und Autoren (Versionsgeschichte)",
+    "title": "Auguri dallo spazio",
+    "site": "Wikinotizie (it.wikinews.org)",
+    "date": "2010-12-31"
+   }
   }
  ],
  "estimatedMinutes": 10,
@@ -52,77 +59,40 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Il Pantheon si trova a Roma ed è anche una basilica. Per una visita, il Ministero della Cultura indica l’acquisto dei biglietti ufficiali sul portale Musei Italiani, nell’app oppure presso le casse e i distributori automatici sul posto. Non sono previsti biglietti ufficiali per saltare la fila. Le visite seguono l’ordine di arrivo. Prima della visita conviene verificare le condizioni aggiornate.\nUna classe prepara una visita. Gli studenti [[g1]] (dividere, futuro) il lavoro in piccoli gruppi. Il primo gruppo [[g2]] (cercare, futuro) le informazioni ufficiali, il secondo [[g3]] (preparare, futuro) una mappa e il terzo [[g4]] (raccogliere, futuro) le domande. Ogni gruppo [[g5]] (avere, futuro) un portavoce. Prima della partenza, tutti confronteranno i risultati e [[g6]] (controllare, futuro) le fonti. La classe non [[g7]] (usare, futuro) messaggi pubblicitari come prova delle condizioni di ingresso. Durante la visita, gli studenti [[g8]] (osservare, futuro) l’edificio e prenderanno appunti. Dopo il ritorno, [[g9]] (scrivere, futuro) un breve resoconto e distingueranno ciò che hanno visto dalle informazioni lette. Chi non [[g10]] (partecipare, futuro) [[g11]] (potere, futuro) lavorare sulle immagini autorizzate e sui materiali ufficiali disponibili online.",
+   "prompt": "Leggi la notizia del 2010 e completa con il futuro semplice dei verbi tra parentesi.",
+   "promptHelp": "Lies die Nachricht von 2010 und ergänze das futuro semplice der Verben in Klammern.",
+   "explanation": "Il futuro racconta che cosa succederà durante la missione: «Paolo Nespoli svolgerà» (svolgere → svolger- + -à), «esperimenti che riguarderanno» (riguardare: -are diventa -er-), «i compiti che dovranno svolgere» (dovere ha il futuro irregolare dovr-). Gli altri verbi della notizia sono al passato prossimo: «hanno effettuato», «è stata denominata», «è stata data».",
+   "explanationHelp": "Das Futur beschreibt, was während der Mission passieren wird: svolgerà, riguarderanno (-are wird zu -er-), dovranno (unregelmäßiger Stamm dovr-). Die übrigen Verben der Nachricht stehen im passato prossimo.",
+   "text": "Di fronte ad un pubblico attento e meravigliato, i membri del volo astronautico Sojuz TMA-20 hanno effettuato il loro primo collegamento A/V in diretta dalla ISS: la Stazione Spaziale Internazionale in orbita attorno al nostro pianeta a 350 km di altezza. […]\nLa missione dell’astronauta italiano è stata denominata MagISStra, nome che combina la parola latina «magistra»(maestra) e l’acronimo anglosassone ISS (International Space Station). Durante questa missione il nostro connazionale Paolo Nespoli [[g1]] (svolgere, futuro) un intenso programma di esperimenti che [[g2]] (riguardare, futuro) il monitoraggio delle radiazioni ed una serie di studi sulle percezioni visive.\nOltre alla numerosa lista dei compiti che [[g3]] (dovere, futuro) svolgere i tre astronauti, in questa missione è stata data molta importanza alle comunicazioni con la Terra e in special modo attraverso le nuove piattaforme di Social Networking tra cui Twitter e il canale multimediale YouTube. […]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "divideranno"
+      "svolgerà"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "cercherà"
+      "riguarderanno"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "preparerà"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "raccoglierà"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "avrà"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "controlleranno"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "userà"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "osserveranno"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "scriveranno"
-     ]
-    },
-    {
-     "id": "g10",
-     "acceptedAnswers": [
-      "parteciperà"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "potrà"
+      "dovranno"
      ]
     }
    ]
+  },
+  {
+   "id": "q2",
+   "type": "open_answer",
+   "prompt": "Applicazione: Nespoli parla dei prossimi giorni. Trasforma le frasi della notizia al futuro semplice.\n1. Nespoli ha indossato un cappellino natalizio.\n2. Nespoli ha inviato i suoi auguri a tutti gli abitanti della Terra.\n3. I giornalisti hanno risposto alle domande del pubblico.",
+   "promptHelp": "Anwendung: Forme die Sätze aus der Nachricht ins futuro semplice um.",
+   "modelAnswer": "1. Nespoli indosserà un cappellino natalizio.\n2. Nespoli invierà i suoi auguri a tutti gli abitanti della Terra.\n3. I giornalisti risponderanno alle domande del pubblico.",
+   "lines": 4
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

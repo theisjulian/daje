@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-146",
- "title": "Una settimana senza programma",
+ "title": "Matera: una città antichissima",
  "language": "it",
  "level": "A2",
- "description": "Ripasso: articoli e preposizioni · Una settimana senza programma · livello medio.",
+ "description": "Ripasso: articoli e preposizioni · Matera: una città antichissima · livello medio.",
  "topics": [
   "Ripasso: articoli e preposizioni",
   "Grammatik"
@@ -14,8 +14,20 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikivoyage.org/w/index.php?title=Matera&oldid=922917",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Matera“ (Einleitung und Abschnitt „Cenni storici“). Wikivoyage (it.wikivoyage.org), Version 922917: https://it.wikivoyage.org/w/index.php?title=Matera&oldid=922917, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links entfernt, Apostrophe und Anführungszeichen («…») typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Artikel und Präpositionen des Originals, die Angaben in Klammern sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikivoyage.org/w/index.php?title=Matera&oldid=922917",
+    "author": "Autorinnen und Autoren (Versionsgeschichte)",
+    "title": "Matera",
+    "site": "Wikivoyage (it.wikivoyage.org)"
+   }
   }
  ],
  "catalog": {
@@ -46,83 +58,87 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con articoli e preposizioni (semplici o articolate). Dove ci sono, usa le indicazioni tra parentesi.",
-   "text": "Caro Davide, ti scrivo [[g1]] (provenienza) una piccola isola dove mia zia vive da anni. Prima [[g2]] partenza avevo preparato un programma preciso: visite, passeggiate e fotografie. Adesso capisco che quel foglio mi serve poco. Qui le giornate dipendono anche dal vento e [[g3]] persone che si incontrano.\nIeri sono uscita presto. Il porto era quasi vuoto e alcuni pescatori parlavano vicino alle barche. [[g4]] signora mi ha chiesto se conoscevo la strada per la scuola. Lei aveva abitato sull’isola da bambina, ma non riconosceva più [[g5]] quartiere. L’edificio era stato trasformato in una sala [[g6]] incontri.\nL’ho accompagnata e abbiamo trovato una mostra di disegni. Suo padre compariva [[g7]] una fotografia all’ingresso. La signora si è fermata a guardarla [[g8]] lungo; io aspettavo accanto alla porta. Poi abbiamo bevuto un caffè e lei mi ha raccontato [[g9]] storia che nessuna guida avrebbe potuto conoscere.\nOggi piove, così resto in casa con i miei appunti. Non cerco [[g10]] ricordare tutto: scelgo un dettaglio e lo descrivo. Domani forse andrò alla spiaggia, oppure aiuterò mia zia [[g11]] suo negozio. La tua idea di viaggiare senza prenotare ogni minuto comincia a sembrarmi ragionevole. [[g12]] presto, Giada.",
+   "prompt": "Completa il testo della guida con articoli e preposizioni (semplici o articolate). Dove ci sono, usa le indicazioni tra parentesi.",
+   "promptHelp": "Ergänze den Text aus dem Reiseführer mit Artikeln und Präpositionen (einfach oder mit Artikel verschmolzen). Beachte die Angaben in Klammern, wo es welche gibt.",
+   "explanation": "«La storia di Matera»: di per l’appartenenza. «nel Paleolitico», «fino al 1806»: articolo con le epoche e le date (in + il, a + il). «con le colonie della Magna Grecia». «contesa … dagli stessi Longobardi»: chi fa l’azione nel passivo (da + gli). «trasferita dalla terra d’Otranto alla Provincia di Basilicata»: da = provenienza, a = destinazione; con le città senza articolo: «a Potenza». «una legge dello Stato»: una legge non ancora nominata. «obbligò … ad abbandonare»: obbligare a + infinito (ad davanti a vocale).",
+   "explanationHelp": "di = Zugehörigkeit; nel / al bei Epochen und Jahreszahlen; Urheber im Passiv mit da (dagli); da = Herkunft, a = Ziel, vor Städten ohne Artikel (a Potenza); obbligare a + Infinitiv (ad vor Vokal, auch a zählt).",
+   "text": "Matera è una città della Basilicata, nota per i suoi Sassi. […]\nLa storia [[g1]] Matera ha origini [[g2]] Paleolitico, è perciò una città antichissima. Si pensa che la città sia entrata a contatto con [[g3]] colonie [[g4]] Magna Grecia. Nel periodo romano, viene ricostruita e fortificata, formando [[g5]] Civita. Nell’Alto Medioevo, dopo la caduta dell’Impero Romano d’Occidente e l’arrivo dei Longobardi, Matera assume le caratteristiche di città, venendo contesa più volte [[g6]] (da chi?) stessi Longobardi, dai Bizantini e dai Saraceni. […] Nel 1663 Matera fu trasferita [[g7]] (provenienza) terra d’Otranto [[g8]] (destinazione) Provincia di Basilicata e ne diventò capoluogo fino [[g9]] 1806, quando il capoluogo fu trasferito [[g10]] Potenza. […]\nFino al 1952 nei «Sassi» […] vivevano 15.000 persone, ma [[g11]] legge dello Stato obbligò tutti gli abitanti [[g12]] abbandonare queste abitazioni per motivi igienico-sanitari. Nel 1993 l’UNESCO dichiarò i Sassi di Matera Patrimonio dell’Umanità.",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "da"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "della"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "dalle"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "Una"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "il"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "per"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "in"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "a"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "una"
-     ]
-    },
-    {
-     "id": "g10",
      "acceptedAnswers": [
       "di"
      ]
     },
     {
-     "id": "g11",
+     "id": "g2",
      "acceptedAnswers": [
       "nel"
      ]
     },
     {
+     "id": "g3",
+     "acceptedAnswers": [
+      "le"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "della"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "la"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "dagli"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "dalla"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "alla"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "al"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "a"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "una"
+     ]
+    },
+    {
      "id": "g12",
      "acceptedAnswers": [
-      "A"
+      "ad",
+      "a"
      ]
     }
-   ],
-   "promptHelp": "Ergänze den Text mit Artikeln und Präpositionen (einfach oder mit Artikel verschmolzen). Beachte die Angaben in Klammern, wo es welche gibt."
+   ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-163",
- "title": "Leggere una percentuale",
+ "title": "Il sondaggio d’opinione: leggere un campione",
  "language": "it",
  "level": "B2",
- "description": "Grammatica per comprendere e scrivere · Leggere una percentuale · livello difficile.",
+ "description": "Grammatica per comprendere e scrivere · Il sondaggio d’opinione: leggere un campione · livello difficile.",
  "topics": [
   "Grammatica per comprendere e scrivere",
   "Grammatik"
@@ -14,14 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Istat: Il volontariato in Italia – Anno 2023 (Pressemitteilung, 29.07.2025). istat.it, abgerufen am 22.12.2026. Eigener Text, Rahmenhandlung frei erfunden.",
-   "url": "https://www.istat.it/comunicato-stampa/il-volontariato-in-italia-anno-2023/",
-   "rights": "cleared"
+   "url": "https://it.wikipedia.org/w/index.php?title=Sondaggio_d%27opinione&oldid=146925412",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Sondaggio d’opinione“ (Einleitung, Abschnitte „Teoria“, „Il campione“ und „La presentazione delle domande“). Wikipedia (it.wikipedia.org), Version 146925412 vom 26.9.2025: https://it.wikipedia.org/w/index.php?title=Sondaggio_d%27opinione&oldid=146925412, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Formeln, Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext mit Wortkasten: in den Lücken stehen die Wörter des Originals, die beiden Zusatzwörter sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Sondaggio_d%27opinione&oldid=146925412",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Sondaggio d’opinione",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2025-09-26"
+   }
   }
  ],
  "catalog": {
@@ -52,87 +59,77 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "Nel comunicato sul volontariato riferito al 2023, pubblicato nel luglio 2025, l’Istat stima che il 9,1% delle persone di almeno quindici anni abbia svolto attività gratuite di volontariato nelle quattro settimane precedenti l’intervista: circa 4,7 milioni di persone. Il dato comprende attività organizzate e aiuti diretti. Alcune persone partecipano a entrambe le forme; perciò i due gruppi non vanno semplicemente sommati. Il periodo [[g1]] non [[g2]] con un intero anno.\nDa questi dati nasce un’attività della redazione scolastica. Una studentessa [[g3]] il titolo «Quasi cinque milioni di volontari ogni settimana». Il compagno che controlla la [[g4]] osserva che il titolo cambia il periodo di [[g5]]. Un’altra proposta dice che «tutti aiutano attraverso associazioni», ma neppure questa frase corrisponde alla definizione utilizzata. Il gruppo decide di riportare prima la popolazione osservata, poi il periodo e infine la percentuale.\nLa [[g6]] continua quando qualcuno vuole trasformare il dato in una classifica fra classi. Un’insegnante ricorda che il comunicato nazionale non descrive la loro scuola. Per conoscere la situazione locale servirebbero domande adatte e una raccolta di [[g7]] rispettosa delle persone. Inoltre, non tutti [[g8]] lo stesso tempo disponibile; un numero non permette di giudicare quanto una persona sia generosa.\nLa redazione prepara dunque un articolo breve e una pagina di domande. Che cosa viene contato? Chi resta fuori dalla definizione? Il confronto riguarda periodi equivalenti? [[g9]] differenza c’è fra un’esperienza raccontata e una stima ottenuta da un’indagine? Le risposte non rendono il testo meno [[g10]]: gli danno un significato più preciso.\nPer accompagnare l’articolo, gli studenti inventano due esempi dichiaratamente fittizi: un ragazzo che aiuta in un’[[g11]] e una ragazza che porta la spesa a una vicina. Gli esempi illustrano forme diverse di attività, ma non aggiungono risultati all’indagine. Separare dati e racconti permette al [[g12]] di capire da dove viene ogni affermazione.",
+   "prompt": "Completa il testo dell’enciclopedia con le parole date. Usa ogni parola una volta. Due parole non servono.",
+   "promptHelp": "Ergänze den Lexikontext mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "wordBank": true,
+   "extraWords": [
+    "fossero",
+    "distorti"
+   ],
+   "explanation": "«Vengono svolti»: passivo con venire (i sondaggi sono svolti da qualcuno). «Estrapolando»: gerundio, come «rivolgendo» nella stessa frase. «A patto che» vuole il congiuntivo presente: «siano rappresentate» («fossero» non va con «si stima», che è al presente). «Significherebbe»: condizionale, perché descrive una possibilità (se si volesse scendere sotto il 3%). «Un campione distorto»: maschile singolare, non «distorti». «È indubbio che … influenzi»: qui il testo usa il congiuntivo.",
+   "explanationHelp": "vengono svolti = Passiv mit venire; estrapolando = Gerundium; a patto che + congiuntivo presente (siano, nicht fossero, weil der Hauptsatz im Präsens steht); significherebbe = Konditional (eine Möglichkeit); un campione distorto (m. Sg.); È indubbio che … influenzi: Konjunktiv wie im Original.",
+   "text": "Il sondaggio d’opinione è una ricerca ed elaborazione di dati statistica con lo scopo di conoscere l’opinione di un gruppo di persone relativo ad un dato argomento.\nI sondaggi d’opinione, di solito, [[g1]] svolti rivolgendo ad un campione di riferimento (un piccolo numero di persone) una serie di domande ed [[g2]] le risposte di un gruppo più ampio in un intervallo di confidenza secondo tecniche di tipo statistico.\n[…] Un campione [[g3]] darà un pessimo risultato anche se il campione contiene diverse migliaia di persone. […]\nL’accuratezza nella composizione del campione è fondamentale per la [[g4]] dei risultati. Si [[g5]] che una base campionaria di 1000 soggetti sia un campione ragionevolmente rappresentativo delle intenzioni di voto di un intero Paese, a patto che al suo interno [[g6]] rappresentate:\n- la diversità di genere\n- le diverse fasce d’età\n- la diversa appartenenza geografica\n[…]\n- il diverso grado di istruzione\nAumentare la base campionaria oltre 1000 soggetti [[g7]] possibile ma spesso, oltre ad essere oggettivamente [[g8]], presenta benefici marginali poco importanti. Infatti abbattere significativamente la percentuale d’errore sotto il 3% in un normale campionamento [[g9]] avvicinare progressivamente la dimensione del campione a quella di tutta la popolazione.\n[…] È indubbio che il modo nel quale una domanda è posta agli intervistati [[g10]] la scelta della risposta […].",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "osservato"
+      "vengono"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "coincide"
+      "estrapolando"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "propone"
+      "distorto"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "fonte"
+      "rappresentatività"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "riferimento"
+      "stima"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "discussione"
+      "siano"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "informazioni"
+      "rimane"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "hanno"
+      "dispendioso"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "Quale"
+      "significherebbe"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "leggibile"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "associazione"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "lettore"
+      "influenzi"
      ]
     }
-   ],
-   "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
-   "extraWords": [
-    "coincidono",
-    "propongono"
    ]
   }
  ],

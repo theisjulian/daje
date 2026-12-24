@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-106",
- "title": "Il forno nelle fotografie",
+ "title": "Il pane di Altamura",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: passivo, congiuntivo e accordo nel testo · Il forno nelle fotografie · livello medio.",
+ "description": "Ripasso: passivo, congiuntivo e accordo nel testo · Il pane di Altamura · livello medio.",
  "topics": [
   "Ripasso: passivo, congiuntivo e accordo nel testo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikipedia.org/w/index.php?title=Pane_di_Altamura&oldid=151100564",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Pane di Altamura“ (Einleitung und Abschnitt „Storia“). Wikipedia (it.wikipedia.org), Version 151100564 vom 12.6.2026: https://it.wikipedia.org/w/index.php?title=Pane_di_Altamura&oldid=151100564, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Verbformen des Originals, die Angaben in Klammern sind eigene. Anwendungssätze (Aufgabe 2): eigene Umformungen nach dem Text. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Pane_di_Altamura&oldid=151100564",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Pane di Altamura",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-06-12"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,70 +59,76 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo.",
-   "text": "Nel nostro laboratorio di storia locale abbiamo osservato una serie di fotografie di un vecchio forno. Non conoscevamo tutte le persone ritratte e non volevamo inventare dettagli per completare il racconto. Perciò abbiamo separato le informazioni scritte sul retro dalle nostre ipotesi. Una data [[g1]] (essere, imperfetto) leggibile, mentre un nome [[g2]] (essere, imperfetto) quasi cancellato.\nNelle immagini il pane [[g3]] (disporre, passivo imperfetto, pane) su lunghi ripiani. Le ceste [[g4]] (trasportare, passivo imperfetto, ceste) a mano e i sacchi [[g5]] (conservare, passivo imperfetto, sacchi) vicino alla parete. Tuttavia una fotografia non permette di ricostruire ogni fase del lavoro. Abbiamo cercato altri documenti, perché non bastava descrivere ciò che sembrava evidente.\nUn abitante ci [[g6]] (prestare, passato prossimo) un quaderno. Alcune pagine [[g7]] (fotografare, passivo passato prossimo, pagine) con il suo consenso e poi [[g8]] (confrontare, passivo passato prossimo, pagine) con le immagini. Il quaderno conteneva quantità e nomi, ma non spiegava tutte le abbreviazioni. Quindi abbiamo lasciato alcuni punti aperti.\nIl risultato è un pannello con tre sezioni: osservazioni, documenti e domande. Prima abbiamo mostrato le fonti; poi abbiamo proposto una possibile ricostruzione. Infine abbiamo invitato i visitatori a segnalarci altri materiali. L’obiettivo del pannello è mostrare un metodo: un racconto del passato diventa più affidabile quando rende visibile anche quello che ancora non sappiamo.",
+   "prompt": "Completa il testo dell’enciclopedia con le forme passive o con il participio passato. Usa le indicazioni tra parentesi.",
+   "promptHelp": "Ergänze den Lexikontext mit den Passivformen oder dem Partizip Perfekt. Beachte die Angaben in Klammern.",
+   "explanation": "Il participio si accorda con il soggetto o con il nome a cui si riferisce: «Il pane … È ottenuto», «grano duro coltivato», «il marchio … è stato riconosciuto», «Il pane … era impastato … e portato», «i cui articoli … sono stati trascritti», «l’antica ricetta tramandata», «La qualità … è garantita». Con venire il passivo si forma solo nei tempi semplici: «viene prodotto».",
+   "explanationHelp": "Das Partizip richtet sich nach dem Subjekt bzw. Bezugswort (il pane → ottenuto, impastato, portato; il marchio → riconosciuto; gli articoli → trascritti; la ricetta → tramandata; la qualità → garantita). Passiv mit venire nur in einfachen Zeiten (viene prodotto).",
+   "text": "Il pane di Altamura è un prodotto di panetteria tradizionale di Altamura, nella città metropolitana di Bari.\n[[g1]] (ottenere, passivo presente con essere) dall’impiego di semole (molto ricche di glutine) rimacinate di varietà di grano duro [[g2]] (coltivare, participio passato) nei territori dei comuni della Murgia.\nNel luglio 2003, a livello europeo, al pane di Altamura [[g3]] (riconoscere, passivo passato prossimo) il marchio denominazione di origine protetta (DOP). […]\nIl pane, come elemento base del regime alimentare delle popolazioni dell’Alta Murgia, prodotto tradizionalmente in grandi pezzature, […] [[g4]] (impastare, passivo imperfetto con essere) prevalentemente dalle donne tra le mura domestiche, e [[g5]] (portare, participio passato) a cuocere in forni pubblici. […]\nLa tradizionale attività di panificazione di Altamura trova conferma ne «Gli Statuti Municipali della Città fatti nell’anno 1527», i cui articoli relativi al dazio del forno [[g6]] (trascrivere, passivo passato prossimo), a cura di G. De Gemmis, nel Bollettino dell’Archivio-Biblioteca-Museo Civico, nell’anno 1954 (pag. 5-49). […]\nIl pane di Altamura [[g7]] (produrre, passivo presente con venire) ancora oggi seguendo l’antica ricetta [[g8]] (tramandare, participio passato) di generazione in generazione da contadini e pastori, sin dal Medioevo. […]\nLa qualità del Pane di Altamura D.O.P. [[g9]] (garantire, passivo presente con essere) dal Consorzio di Tutela, investito delle funzioni di controllo, promozione e valorizzazione della DOP, nonché di vigilanza contro qualsiasi forma di contraffazione.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "era"
+      "È ottenuto"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "era"
+      "coltivato"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "veniva disposto",
-      "era disposto"
+      "è stato riconosciuto"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "erano trasportate",
-      "venivano trasportate"
+      "era impastato"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "venivano conservati",
-      "erano conservati"
+      "portato"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "ha prestato"
+      "sono stati trascritti"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "sono state fotografate"
+      "viene prodotto"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "sono state confrontate"
+      "tramandata"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "è garantita"
      ]
     }
-   ],
-   "promptHelp": "Ergänze den Text."
+   ]
   },
   {
    "id": "q2",
    "type": "open_answer",
-   "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Presente passivo con venire: Gli abitanti conservano le ricette.\n2. Passivo: Il fornaio aveva preparato il pane.\n3. Attivo: Il quaderno è stato prestato da un abitante.\n4. Passivo: Abbiamo fotografato alcune pagine.",
-   "modelAnswer": "1. Le ricette vengono conservate dagli abitanti.\n2. Il pane era stato preparato dal fornaio.\n3. Un abitante ha prestato il quaderno.\n4. Alcune pagine sono state fotografate (da noi).",
-   "lines": 5,
-   "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast."
+   "prompt": "Applicazione: trasforma le frasi come indicato.\n1. Passivo con venire (imperfetto): Il fornaio marchiava le pagnotte.\n2. Passivo con essere (imperfetto): Le donne impastavano il pane.\n3. Attivo: La qualità è garantita dal Consorzio di Tutela.\n4. Passivo (passato prossimo): G. De Gemmis ha trascritto gli articoli dello statuto.",
+   "promptHelp": "Anwendung: Forme die Sätze wie angegeben um.",
+   "modelAnswer": "1. Le pagnotte venivano marchiate dal fornaio.\n2. Il pane era impastato dalle donne.\n3. Il Consorzio di Tutela garantisce la qualità.\n4. Gli articoli dello statuto sono stati trascritti da G. De Gemmis.",
+   "lines": 5
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

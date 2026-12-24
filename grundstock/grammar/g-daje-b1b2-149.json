@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-149",
- "title": "Due modi di abitare",
+ "title": "Il mio compagno Coretti (2): il caffè per la mamma",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: pronomi diretti, indiretti e combinati · Due modi di abitare · livello medio.",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · Il mio compagno Coretti (2): il caffè per la mamma · livello medio.",
  "topics": [
   "Ripasso: pronomi diretti, indiretti e combinati",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Novembre/Il_mio_compagno_Coretti&oldid=3681323",
+   "rights": "cleared",
+   "citation": "Text nach: Edmondo De Amicis (1846–1908), «Cuore», Novembre, „Il mio compagno Coretti“ (Mitte). In: Wikisource (it.wikisource.org), Version 3681323: https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Novembre/Il_mio_compagno_Coretti&oldid=3681323, abgerufen am 24.12.2026. Gemeinfrei: Edmondo De Amicis ist 1908 gestorben (mehr als 70 Jahre); Transkription auf Wikisource unter CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Bearbeitet für die Übung (daje): wörtliche Auszüge ohne sprachliche Änderungen, gekürzt ([…]); Apostrophe typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Pronomen des Originals, die Angaben in Klammern sind eigene. Anwendungssätze (Aufgabe 2): eigene Umformungen nach dem Text. Build 24: ersetzt den eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Novembre/Il_mio_compagno_Coretti&oldid=3681323",
+    "author": "Edmondo De Amicis",
+    "title": "Cuore – Novembre, „Il mio compagno Coretti“ (Mitte)",
+    "site": "Wikisource (it.wikisource.org)",
+    "date": "1886"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,61 +59,70 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con i pronomi adatti. Usa le indicazioni tra parentesi.",
-   "text": "A — Lettera di Livia. Vivo in un paese e raggiungo la scuola in autobus. Mi piace conoscere i vicini: quando ho perso le chiavi, una signora mi ha fatto aspettare in casa sua. Però non vorrei che questo diventasse un’immagine troppo semplice della vita fuori città. La sera non passa nessun autobus e dipendo spesso dai miei genitori. Una biblioteca più vicina mi sarebbe utile quanto un giardino. Non sogno di [[g1]] (andarsene, infinito, io) per sempre; vorrei poter scegliere dove trascorrere un pomeriggio senza organizzar[[g2]] (diretto: un pomeriggio) tre giorni prima.\nB — Risposta di Omar. Abito in città, sopra un negozio. Ho una fermata sotto casa e posso andare a piedi al cinema. La comodità, però, non rende automaticamente facile incontrare gli altri. Nel mio palazzo molte persone si salutano senza sapere come [[g3]] (riflessivo) chiamano. Da qualche mese abbiamo cominciato a scambiar[[g4]] (reciproco: noi) libri nell’ingresso. Non è una grande iniziativa, ma ora ho un motivo per fermar[[g5]] (riflessivo: io) a parlare. Il traffico [[g6]] (diretto: io) disturba soprattutto quando studio. Se potessi cambiare una cosa, chiederei una strada meno rumorosa, non un centro commerciale nuovo.\nC — Messaggio di Renata. Ho vissuto in entrambi i luoghi. In campagna avevo spazio, ma lavoravo lontano; in città ho ridotto il viaggio e aumentato l’affitto. Le differenze dipendono anche dall’età e dalle esigenze. Mia madre ha bisogno di servizi raggiungibili, mio figlio cerca un campo dove giocare. Per questo diffido dei confronti che stabiliscono un vincitore assoluto. Prima di scegliere una casa, guarderei una settimana normale, non soltanto una bella domenica.\nD — Commento di Elia. Il nostro gruppo ha disegnato una mappa dei luoghi gratuiti dove stare insieme. Abbiamo scoperto che alcuni erano poco conosciuti e altri chiudevano proprio quando uscivamo da scuola. Chiederemo orari diversi, ma dobbiamo anche spiegare come useremmo gli spazi. Dire che non c’è niente è più facile che descrivere una proposta concreta. Mi interessa il confronto fra Livia e Omar perché mostra bisogni simili in ambienti diversi: autonomia, tranquillità e occasioni per incontrar[[g7]] (reciproco).\nElia aggiunge: «Le proposte le presenteremo insieme. Il questionario lo prepareremo domani e ai vicini gli chiederemo un parere. La mappa può aiutarci; ne faremo alcune copie. Chi vuole partecipare può scrivermi. Non si deve sentire obbligato a raccontare esperienze private».",
+   "prompt": "Completa il racconto con i pronomi adatti. Usa le indicazioni tra parentesi. Attenzione: nel 1886 un figlio poteva dare del «voi» alla madre («Vi occorre altro, mamma?»).",
+   "promptHelp": "Ergänze die Erzählung mit den passenden Pronomen. Beachte die Angaben in Klammern. Achtung: 1886 konnte ein Sohn seine Mutter mit „voi“ ansprechen.",
+   "explanation": "«così ti vedrà»: ti = te, pronome diretto. «le farà piacere», «le darò quegli otto soldi»: le = a lei (indiretto femminile). «mi disse la donna»: a me. «Vi occorre altro»: a voi (Coretti dà del voi alla madre). «Li avete presi i due cucchiaini»: li anticipa «i due cucchiaini», per questo il participio è «presi». «non ce ne sarà più»: ce (ci) + ne = di siroppo. «non vi date pensiero»: verbo riflessivo darsi pensiero, con il voi.",
+   "explanationHelp": "ti = dich (direkt); le = ihr (indirekt, weiblich); mi = mir; Vi/vi = euch/Ihnen (Höflichkeitsform voi); Li nimmt „i due cucchiaini“ vorweg, darum presi; ce ne = ci + ne (davon); darsi pensiero = sich Sorgen machen.",
+   "text": "— È il caffè per la mamma, — disse; — bisognò bene che imparassi a farlo. […] così [[g1]] (diretto: il narratore) vedrà, [[g2]] (indiretto: alla mamma) farà piacere. Son sette giorni che è a letto.... […]\n— Ecco il caffè, mamma, — disse Coretti porgendo la tazza; — questo è un mio compagno di scuola.\n— Ah! bravo il signorino, — [[g3]] (indiretto: al narratore) disse la donna; — viene a far visita ai malati, non è vero?\nIntanto Coretti accomodava i guanciali dietro alle spalle di sua madre, raggiustava le coperte del letto, riattizzava il fuoco, cacciava il gatto dal cassettone. — [[g4]] (indiretto: alla mamma, con il voi) occorre altro, mamma? — domandò poi, ripigliando la tazza. — [[g5]] (diretto: i due cucchiaini) avete presi i due cucchiaini di siroppo? Quando non [[g6]] (ci + ne: di siroppo) sarà più darò una scappata dallo speziale. Le legna sono scaricate. Alle quattro metterò la carne al fuoco, come avete detto, e quando passerà la donna del burro [[g7]] (indiretto: alla donna del burro) darò quegli otto soldi. Tutto andrà bene, non [[g8]] (riflessivo, con il voi) date pensiero.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "andarmene"
+      "ti"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "lo"
+      "le"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "si"
+      "mi"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "ci"
+      "Vi"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "mi"
+      "Li"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "mi"
+      "ce ne"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "si"
+      "le"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "vi"
      ]
     }
-   ],
-   "promptHelp": "Ergänze den Text mit den passenden Pronomen. Beachte die Angaben in Klammern."
+   ]
   },
   {
    "id": "q2",
    "type": "open_answer",
-   "prompt": "Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.\n1. Sostituisci i libri: Ci scambiamo i libri nell’ingresso.\n2. Sostituisci ai miei genitori: Chiedo un passaggio ai miei genitori.\n3. Sostituisci al cinema: Vado al cinema a piedi.",
-   "modelAnswer": "1. Ce li scambiamo nell’ingresso.\n2. Chiedo loro un passaggio. / Gli chiedo un passaggio.\n3. Ci vado a piedi.",
-   "lines": 4,
-   "promptHelp": "Anwendung: Ergänze die angegebenen Formen oder Umformungen, nachdem du mit dem Text gearbeitet hast."
+   "prompt": "Applicazione: sostituisci le parti indicate con i pronomi (anche combinati).\n1. Sostituisci il caffè e alla mamma: Coretti porta il caffè alla mamma.\n2. Sostituisci gli otto soldi e alla donna del burro: Coretti darà gli otto soldi alla donna del burro.\n3. Sostituisci il ritratto del padre e a Enrico: Coretti mostra il ritratto del padre a Enrico.",
+   "promptHelp": "Anwendung: Ersetze die angegebenen Satzteile durch Pronomen (auch kombinierte).",
+   "modelAnswer": "1. Coretti glielo porta.\n2. Coretti glieli darà.\n3. Coretti glielo mostra.",
+   "lines": 4
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

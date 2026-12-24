@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-099",
- "title": "Il vestito che racconta un mestiere",
+ "title": "Il grembiule: un indumento da lavoro",
  "language": "it",
  "level": "A2",
- "description": "Ripasso: preposizioni semplici e articolate · Il vestito che racconta un mestiere · livello facile.",
+ "description": "Ripasso: preposizioni semplici e articolate · Il grembiule: un indumento da lavoro · livello facile.",
  "topics": [
   "Ripasso: preposizioni semplici e articolate",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikipedia.org/w/index.php?title=Grembiule&oldid=152670069",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Grembiule“ (Einleitung und Anfang von „Storia › Europa e civiltà vicine“). Wikipedia (it.wikipedia.org), Version 152670069 vom 29.9.2026: https://it.wikipedia.org/w/index.php?title=Grembiule&oldid=152670069, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Präpositionen des Originals. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Grembiule&oldid=152670069",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Grembiule",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-09-29"
+   }
   }
  ],
  "catalog": {
@@ -46,31 +59,34 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le preposizioni (semplici o articolate).",
-   "text": "[[g1]] la festa della scuola non volevamo comprare costumi [[g2]] usare una sola volta. Abbiamo chiesto alle famiglie [[g3]] prestare un abito che raccontasse qualcosa del loro lavoro. La proposta sembrava semplice, ma le prime risposte ci hanno fatto cambiare idea. Non tutte le professioni hanno una divisa e non tutti vogliono essere riconosciuti attraverso il proprio mestiere.\nUna madre ha portato una giacca le cui tasche erano piene di piccoli strumenti. Un nonno ha scelto un cappello a cui teneva molto, anche se non lo metteva più. Un’altra persona ha offerto soltanto una fotografia: l’abito di cui parlava non esisteva più. Abbiamo capito che avremmo dovuto ascoltare le storie, non limitare il progetto [[g4]] oggetti.\nLa mostra è stata organizzata in coppie: un oggetto o un’immagine e un breve testo. Gli autori hanno riletto le parole con cui li descrivevamo. Alcuni hanno chiesto [[g5]] togliere il nome dell’azienda, altri hanno aggiunto una spiegazione. Una giacca macchiata di colore non raccontava soltanto fatica: [[g6]] la proprietaria ricordava il primo lavoro realizzato da sola.\nIl giorno dell’apertura una visitatrice ha domandato quale fosse l’abito più importante. Non abbiamo saputo rispondere, perché il criterio non era il valore economico. Ci interessava il rapporto [[g7]] un oggetto e chi lo aveva usato. Una divisa può rendere visibile una funzione, ma non contiene tutta una persona.\nAlla fine abbiamo restituito ogni prestito [[g8]] un’etichetta nuova, sulla quale compariva il titolo scelto dal proprietario. La classe ha conservato soltanto i testi autorizzati. Nessuno ha sfilato travestito [[g9]] qualcun altro: abbiamo preferito leggere le storie insieme, lasciando agli oggetti il loro contesto.\nDopo la restituzione abbiamo riletto i testi senza guardare le immagini. Alcuni sembravano meno chiari: mancavano indicazioni che avevamo dato [[g10]] scontate. Li abbiamo corretti, mantenendo le parole approvate dai proprietari. Anche questa revisione è entrata [[g11]] diario del progetto.\nLa classe ha capito che un oggetto richiede spiegazioni. Questo non riduce il suo valore. Quelli che sembravano più comuni hanno suscitato molte domande. Una persona ha detto che avrebbe preferito aggiungere una registrazione. Gli studenti hanno risposto che ne avrebbero discusso [[g12]] una futura mostra.",
+   "prompt": "Completa il testo dell’enciclopedia con le preposizioni (semplici o articolate).",
+   "promptHelp": "Ergänze den Lexikontext mit den Präpositionen (einfach oder mit Artikel verschmolzen).",
+   "explanation": "«utilizzato per ricoprire»: scopo (per + infinito). «la parte anteriore del corpo»: di + il. «proteggere i vestiti da usura»: proteggere da qualcosa. «dell’uniforme»: di + l’ davanti a vocale. «grembiuli di gomma»: materiale (anche «in lino»). «usati dalle persone», «usati dai carpentieri»: chi fa l’azione nel passivo (da + articolo). «lavorano con prodotti chimici». «risale alle prime civiltà»: risalire a. «Nell’antico Egitto»: in + l’.",
+   "explanationHelp": "per + Infinitiv = Zweck; di + il = del; proteggere da = schützen vor; di + l’ = dell’; Material mit di oder in; Urheber im Passiv mit da (dalle, dai); risalire a = zurückgehen auf; in + l’ = nell’.",
+   "text": "Il grembiule è un indumento protettivo esterno utilizzato [[g1]] ricoprire soprattutto la parte anteriore [[g2]] corpo. Può essere indossato per motivi igienici o anche per proteggere i vestiti [[g3]] usura e strappi. Il grembiule fa parte comunemente [[g4]]uniforme [[g5]] parecchie categorie di lavoro, tra cui camerieri, cuochi, infermiere, personale domestico […].\nOltre che di stoffa, i grembiuli possono essere composti da una varietà di materiali e di diversa forma e dimensione. I più comuni sono:\n- i grembiuli [[g6]] gomma sono usati comunemente [[g7]] persone che lavorano [[g8]] prodotti chimici pericolosi o con liquidi ad alte temperature;\n- i grembiuli, come quelli usati [[g9]] carpentieri, con molte tasche per tenere all’interno gli utensili e i vari attrezzi da lavoro;\n[…]\nL’uso del grembiule risale [[g10]] prime civiltà organizzate. [[g11]]antico Egitto, forme primitive di grembiule erano indossate da lavoratori e artigiani, spesso realizzate [[g12]] lino. […]\nDurante il Medioevo europeo, il grembiule divenne parte integrante dell’abbigliamento di artigiani, contadini e mercanti.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "Per"
+      "per"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "da"
+      "del"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "di"
+      "da"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "agli"
+      "dell’"
      ]
     },
     {
@@ -82,15 +98,13 @@
     {
      "id": "g6",
      "acceptedAnswers": [
-      "per",
-      "alla"
+      "di"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "fra",
-      "tra"
+      "dalle"
      ]
     },
     {
@@ -102,29 +116,30 @@
     {
      "id": "g9",
      "acceptedAnswers": [
-      "da"
+      "dai"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "per"
+      "alle"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "nel"
+      "Nell’"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "per"
+      "in",
+      "di"
      ]
     }
-   ],
-   "promptHelp": "Ergänze den Text mit den Präpositionen (einfach oder mit Artikel verschmolzen)."
+   ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

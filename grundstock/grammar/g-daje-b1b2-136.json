@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-136",
- "title": "Se potessimo scegliere: sei proposte",
+ "title": "La raccolta differenziata: perché separare i rifiuti",
  "language": "it",
  "level": "B1",
- "description": "Coesione, connettivi e segnali discorsivi · Se potessimo scegliere: sei proposte · livello difficile.",
+ "description": "Coesione, connettivi e segnali discorsivi · La raccolta differenziata: perché separare i rifiuti · livello difficile.",
  "topics": [
   "Coesione, connettivi e segnali discorsivi",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikipedia.org/w/index.php?title=Raccolta_differenziata&oldid=152670092",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Raccolta differenziata“ (Einleitung, Abschnitte „Necessità della raccolta differenziata“ und „I colori dei cassonetti“). Wikipedia (it.wikipedia.org), Version 152670092 vom 29.9.2026: https://it.wikipedia.org/w/index.php?title=Raccolta_differenziata&oldid=152670092, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext mit Wortkasten: in den Lücken stehen die Verbindungswörter des Originals, die beiden Zusatzwörter sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Raccolta_differenziata&oldid=152670092",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Raccolta differenziata",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-09-29"
+   }
   }
  ],
  "catalog": {
@@ -46,88 +59,83 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "Sei studenti immaginano come usare una stanza libera della scuola.\nA — Amina: «Io aprirei una piccola sala di registrazione. Non credo che tutti [[g1]] voglia di esibirsi davanti a un pubblico. Se avessimo un posto tranquillo, potremmo registrare racconti in varie lingue. Ogni classe sceglierebbe un tema e qualcuno curerebbe il montaggio. Non comprerei subito strumenti [[g2]]: prima chiederei in prestito quelli disponibili. Sarebbe necessario stabilire chi conserva le [[g3]] e per quanto tempo. Una bella voce non basta; mi interessa che il progetto rispetti anche chi preferisce [[g4]] fuori».\nB — Bruno: «A me piacerebbe un luogo dove riparare gli oggetti. Se una sedia fosse rotta, non la butteremmo immediatamente. Un esperto verrebbe una volta al mese e noi impareremmo osservandolo. Temo però che la stanza diventi presto un deposito. Per evitarlo, ogni oggetto dovrebbe avere un proprietario e una data di ritiro. Chi porta qualcosa non dovrebbe sparire: parteciperebbe al lavoro, anche solo preparando i materiali o pulendo il tavolo. Il risultato non sarebbe soltanto l’oggetto riparato, ma una capacità condivisa».\nC — Chiara: «Preferirei una stanza silenziosa. La biblioteca è piena e in corridoio si parla sempre. Se ciascuno portasse le proprie cuffie, il problema non sarebbe risolto: non tutti riescono a concentrarsi nello stesso modo. Io metterei pochi tavoli e una luce [[g5]] alla [[g6]]. Credo che sia [[g7]] non riempire ogni spazio di attività. Naturalmente servirebbero regole semplici, altrimenti le discussioni sul silenzio farebbero più rumore del resto. Non chiederei prenotazioni lunghe; [[g8]] l’uso nei giorni in cui molte persone vogliono studiare».\nD — Diego: «La mia proposta è una stanza delle domande. Chi non capisce un [[g9]] potrebbe lasciare un biglietto e chi sa rispondere fisserebbe un incontro. Vorrei che gli studenti si aiutassero senza sentirsi giudicati. Non penso che questo [[g10]] il lavoro degli insegnanti. Al contrario, le domande raccolte mostrerebbero dove abbiamo bisogno di spiegazioni migliori. Io inizierei con una sola materia e dopo un mese valuterei i risultati. Se il sistema funzionasse, lo estenderemmo gradualmente. Chi offre aiuto dovrebbe anche poter dire: non lo so».\nE — Emma: «Io organizzerei uno scambio di vestiti e materiali scolastici. Alcune cose sono ancora utili, ma a casa occupano spazio. Prima di accettarle, controllerei che siano [[g11]] e complete. Sarebbe ingiusto trasformare lo scambio in una gara a chi porta l’oggetto più bello. Perciò non userei prezzi e non pubblicherei classifiche. Mi auguro che tutti possano scegliere senza dover raccontare la propria situazione [[g12]]. La stanza aprirebbe soltanto due pomeriggi al mese. Negli altri giorni potrebbe essere usata da altri gruppi, purché gli scaffali restassero in ordine».\nF — Farid: «Non sceglierei subito una sola proposta. Se la scuola accettasse, proveremmo ogni idea per due settimane. Poi raccoglieremmo osservazioni concrete: quante persone sono venute, che cosa ha funzionato, quali difficoltà sono rimaste. Non basterebbe contare i partecipanti; una stanza tranquilla può aiutare poche persone ma essere molto necessaria. Spero che la decisione finale tenga conto anche di chi parla poco nelle assemblee. Io scriverei un questionario breve e lascerei spazio a una proposta nuova. Scegliere insieme richiede tempo, ma lo userei volentieri».",
+   "prompt": "Completa il testo dell’enciclopedia con i connettivi dati. Usa ogni parola una volta. Due parole non servono.",
+   "promptHelp": "Ergänze den Lexikontext mit den vorgegebenen Verbindungswörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "wordBank": true,
+   "extraWords": [
+    "affinché",
+    "nonostante"
+   ],
+   "explanation": "Conclusione: «Il fine ultimo è dunque», «Per quanto detto». Contrasto: «ma perde di senso», «mentre nel 2013», «Tuttavia, non tutti i comuni». Causa: «poiché può essere utilizzato», «in quanto varia», «anche a causa della presenza». Aggiunta: «oltre a risolvere», «nonché con la produzione industriale». «affinché» e «nonostante» non vanno: dopo di loro servirebbe il congiuntivo (o un nome) e il senso non sarebbe quello del testo.",
+   "explanationHelp": "Folgerung: dunque, per quanto detto. Gegensatz: ma, mentre, tuttavia. Grund: poiché, in quanto, a causa di. Ergänzung: oltre a, nonché. Gleichwertig gezählt: ma/mentre und poiché/in quanto.",
+   "text": "Nella gestione dei rifiuti, per raccolta differenziata si intende un sistema di suddivisione di rifiuti che prevede come primo passaggio una loro differenziazione da parte dei cittadini in base alla natura del singolo elemento o delle sue parti costitutive (es. vetro, carta, plastica, organico).\nIl fine ultimo è [[g1]] la separazione dei rifiuti in modo tale da reindirizzare ciascun tipo di rifiuto differenziato verso il rispettivo trattamento di smaltimento o recupero. […]\n[[g2]] la raccolta differenziata è propedeutica alla corretta e più avanzata gestione dei rifiuti costituendone di fatto la prima fase dell’intero processo, [[g3]] perde di senso in assenza di infrastrutture di recupero e riciclo post raccolta differenziata. […]\nIl riciclaggio dei rifiuti, [[g4]] risolvere il problema delle discariche, consente dunque importanti risparmi di energia e di materie prime […]. Anche il conferimento in discarica tradizionale dell’umido risulta uno spreco, [[g5]] può essere utilizzato per produrre compost.\nLa composizione media dei rifiuti è un dato difficile da stabilire [[g6]] varia con la zona, la ricchezza e la cultura del cittadino, [[g7]] con la produzione industriale del luogo. […]\nFino a tempi recenti non è esistita una standardizzazione del colore per la raccolta differenziata, [[g8]] nel 2013 è stata emessa la norma UNI 840:2013 che affronta il tema della codifica dei colori nei rifiuti. […] [[g9]], non tutti i comuni seguono lo schema di cui sopra, [[g10]] della presenza di vecchi contenitori ancora in uso.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "abbiano"
+      "dunque"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "costosi"
+      "Per quanto detto"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "registrazioni"
+      "ma",
+      "mentre"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "restare"
+      "oltre a"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "adatta"
+      "poiché",
+      "in quanto"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "lettura"
+      "in quanto",
+      "poiché"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "importante"
+      "nonché"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "limiterei"
+      "mentre",
+      "ma"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "argomento"
+      "Tuttavia"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "sostituisca"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "pulite"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "economica"
+      "anche a causa"
      ]
     }
-   ],
-   "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
-   "extraWords": [
-    "hanno",
-    "costose"
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }
