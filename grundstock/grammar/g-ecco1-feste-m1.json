@@ -1,0 +1,234 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-feste-m1",
+ "title": "Befana e Ferragosto: leggi e rispondi",
+ "language": "it",
+ "level": "A1",
+ "description": "Feste italiane: la Befana e Ferragosto · Befana e Ferragosto: leggi e rispondi · livello medio.",
+ "topics": [
+  "Feste italiane: la Befana e Ferragosto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Primo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Befana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 18. Dezember 2026, Version 153873742: https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Befana&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Storia“, gekürzt, einfachere Sätze im Präsens; zusammengeführt mit der Voce „Ferragosto“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Befana",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-18"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Ferragosto“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. November 2026, Version 153600305: https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Ferragosto&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Il falso mito della dedica ad Augusto“, gekürzt, einfachere Sätze im Präsens. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Ferragosto",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-29"
+   }
+  }
+ ],
+ "estimatedMinutes": 14,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik",
+   "feste"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Themengebiete: Feste (Befana, Ferragosto); Reaktionen (hai ragione, (non) sono d’accordo)"
+ },
+ "grammar": {
+  "topic": "ecco1-feste",
+  "topicTitle": "Feste italiane: la Befana e Ferragosto",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 11,
+  "rule": "**Parlare di una festa:**\n- quando: _il 6 gennaio, il 15 agosto, nella notte tra il 5 e il 6 gennaio_\n- che cosa si fa: _si mangia …, si fa una gita, i bambini ricevono …_\n- che cosa ho fatto io: _a Ferragosto **sono andato/andata** al mare, **ho mangiato** …_\n**Reagire:** _Hai ragione!_ (ja, das stimmt) · _Sono d’accordo._ · _Non sono d’accordo._ · _Anch’io!_ (ich auch) · _Io no._",
+  "ruleHelp": "**Über ein Fest sprechen:** wann (_il 6 gennaio, il 15 agosto_), was man macht (_si mangia …, si fa una gita_), was du gemacht hast (passato prossimo: _sono andato/andata, ho mangiato_).\n**Reagieren:** _Hai ragione!_ – Du hast recht. · _(Non) sono d’accordo._ – Ich bin (nicht) einverstanden. · _Anch’io!_ – Ich auch! · _Io no._ – Ich nicht."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Quando arriva la Befana?",
+   "evidence": "Nella notte tra il 5 e il 6 gennaio la Befana visita tutti i bambini d’Italia.",
+   "promptHelp": "Wann kommt die Befana?",
+   "explanation": "Il 6 gennaio è la festa dell’Epifania.",
+   "explanationHelp": "Der 6. Januar ist Dreikönigstag (Epifania).",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Nella notte tra il 5 e il 6 gennaio."
+    },
+    {
+     "id": "o2",
+     "text": "La sera di Natale."
+    },
+    {
+     "id": "o3",
+     "text": "Il 15 agosto."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q2",
+   "prompt": "La Befana porta il carbone ai bambini che si sono comportati bene.",
+   "evidence": "Chi si è comportato male, invece, trova nella calza il carbone.",
+   "promptHelp": "Richtig oder falsch? Die Befana bringt den Kindern Kohle, die brav waren.",
+   "explanation": "Falso. Il carbone è per chi si è comportato male; chi si è comportato bene trova caramelle, cioccolatini e giocattoli.",
+   "explanationHelp": "Falsch. Kohle bekommt, wer nicht brav war.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q3",
+   "prompt": "Da dove viene il nome «Befana»?",
+   "evidence": "il nome «Befana» viene proprio dalla parola «Epifania»",
+   "promptHelp": "Woher kommt der Name „Befana“?",
+   "explanation": "«Feriae Augusti» è l’origine del nome «Ferragosto».",
+   "explanationHelp": "„Feriae Augusti“ gehört zu Ferragosto.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Dal latino «feriae Augusti»."
+    },
+    {
+     "id": "o2",
+     "text": "Dalla parola «Epifania»."
+    },
+    {
+     "id": "o3",
+     "text": "Dal nome di una strega famosa."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q4",
+   "prompt": "Che cos’è Ferragosto?",
+   "evidence": "Ma Ferragosto è anche il periodo delle vacanze estive intorno a questo giorno.",
+   "promptHelp": "Was ist Ferragosto?",
+   "explanation": "Il 15 agosto è la festa dell’Assunzione di Maria.",
+   "explanationHelp": "Am 15. August ist Mariä Himmelfahrt.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Una festa religiosa del 15 agosto e il periodo delle vacanze intorno a questo giorno."
+    },
+    {
+     "id": "o2",
+     "text": "L’ultimo giorno delle feste di Natale."
+    },
+    {
+     "id": "o3",
+     "text": "Una festa solo per i bambini, con dolci e regali."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q5",
+   "prompt": "A Ferragosto alcune persone vanno in montagna, perché lì fa meno caldo.",
+   "evidence": "Altre vanno in montagna o in collina, dove fa meno caldo.",
+   "promptHelp": "Richtig oder falsch? An Ferragosto fahren manche in die Berge, weil es dort nicht so heiß ist.",
+   "explanation": "Vero. Molti vanno al mare, al lago o in piscina, altri in montagna o in collina.",
+   "explanationHelp": "Richtig. Viele fahren ans Meer, andere in die Berge.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q6",
+   "prompt": "Chatti con Giulia, una ragazza di Bologna. Scegli la reazione giusta secondo il testo.",
+   "promptHelp": "Du chattest mit Giulia aus Bologna. Wähle die passende Reaktion – nach dem Text.",
+   "explanation": "Hai ragione / sono d’accordo = l’altra persona dice una cosa giusta. Non sono d’accordo = dice una cosa sbagliata. Anch’io / Io no = rispondi a una frase con «io»: anch’io = faccio la stessa cosa, io no = non la faccio.",
+   "explanationHelp": "Hai ragione / sono d’accordo: Die andere Person hat recht. Non sono d’accordo: Sie sagt etwas Falsches. Anch’io / Io no: Antwort auf einen Satz mit „io“ (ich auch / ich nicht).",
+   "type": "gap_choice",
+   "text": "Giulia: «La Befana è una ragazza giovane e bella.» – Tu: «[[g1]]: è una donna molto vecchia.»\nGiulia: «Con l’Epifania finiscono le feste di Natale.» – Tu: «[[g2]]: “Epifania, tutte le feste porta via”.»\nGiulia: «Io a Ferragosto vado sempre al mare.» – Tu: «[[g3]]! Il mare mi piace tanto.»\nGiulia: «Il nome “Ferragosto” viene dal tedesco.» – Tu: «[[g4]]: secondo molti viene dal latino.»\nGiulia: «Io a Capodanno guardo sempre i fuochi d’artificio.» – Tu: «[[g5]]: io vado a letto presto.»",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "Non sono d’accordo",
+      "Hai ragione",
+      "Anch’io"
+     ],
+     "answer": "Non sono d’accordo"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "Hai ragione",
+      "Non sono d’accordo",
+      "Io no"
+     ],
+     "answer": "Hai ragione"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "Anch’io",
+      "Hai ragione",
+      "Non sono d’accordo"
+     ],
+     "answer": "Anch’io"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "Non sono d’accordo",
+      "Hai ragione",
+      "Anch’io"
+     ],
+     "answer": "Non sono d’accordo"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "Io no",
+      "Hai ragione",
+      "Non sono d’accordo"
+     ],
+     "answer": "Io no"
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Due feste italiane: la Befana e Ferragosto (nach Wikipedia, bearbeitet)",
+  "text": "**La Befana**\n\nNella notte tra il 5 e il 6 gennaio la Befana visita tutti i bambini d’Italia. È una donna molto vecchia, simile a una strega, e vola su una scopa. Sulla schiena porta un sacco pieno di dolci e regali.\n\nI bambini preparano una calza. Se si sono comportati bene, la Befana la riempie di caramelle, cioccolatini e piccoli giocattoli. Chi si è comportato male, invece, trova nella calza il carbone.\n\nIl 6 gennaio è la festa dell’Epifania, e il nome «Befana» viene proprio dalla parola «Epifania». Con questo giorno finiscono le feste di Natale. Per questo si dice: «Epifania, tutte le feste porta via».\n\n**Ferragosto**\n\nIl 15 agosto è Ferragosto. È il nome popolare di una festa religiosa, l’Assunzione di Maria. Ma Ferragosto è anche il periodo delle vacanze estive intorno a questo giorno.\n\nA Ferragosto molti italiani fanno una gita fuori città, un picnic o un barbecue. Fa molto caldo: tante persone vanno al mare, al lago, al fiume o in piscina. Altre vanno in montagna o in collina, dove fa meno caldo. La sera in molti posti ci sono falò e fuochi d’artificio.\n\nSecondo molti, il nome «Ferragosto» viene dal latino «feriae Augusti», cioè «feste di Augusto», l’imperatore romano.\n\n**Parole utili:** la strega = die Hexe · la scopa = der Besen · la schiena = der Rücken · il sacco = der Sack · i regali = die Geschenke · la calza = der Strumpf · si sono comportati / si è comportato bene = waren brav · riempie = füllt · le caramelle = die Bonbons · i cioccolatini = die Pralinen · i giocattoli = die Spielsachen · il carbone = die Kohle · l’Epifania = Dreikönigstag · popolare = volkstümlich · religiosa = religiös · l’Assunzione di Maria = Mariä Himmelfahrt · estive = Sommer- · intorno a = um … herum · la collina = der Hügel · il falò = das Lagerfeuer · i fuochi d’artificio = das Feuerwerk · l’imperatore = der Kaiser"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Welche Feste feiert ihr im Winter und im Sommer? Was bekommt man, was isst man, wohin fährt man?",
+   "Bild einer Befana (Besen, Sack, Strumpf) zeigen: Wer ist das? Wann kommt sie?"
+  ]
+ }
+}

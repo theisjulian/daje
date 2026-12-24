@@ -1,0 +1,314 @@
+#!buch series=Corso_daje volume=1 grade=8 cefr=A1 prefix=ecco1
+## Build 18 · Lehrplanthemen Jgst. 8 (LehrplanPLUS It8, Lernbereich 5 „Themengebiete“, 2 „Interkulturelle Kompetenzen“) mit echten, offen lizenzierten Texten (it.wikipedia, CC BY-SA 4.0, feste Version). Texte für die Übung vereinfacht (nur presente und passato prossimo) und so gekennzeichnet; unbekannte Wörter unter „Parole utili“.
+@thema feste | Extra · Lehrplanthemen |  | Feste italiane: la Befana e Ferragosto | 1
+#lehrplan Jgst. 8 · Themengebiete: Feste (Befana, Ferragosto); Reaktionen (hai ragione, (non) sono d’accordo)
+#regel
+**Parlare di una festa:**
+- quando: _il 6 gennaio, il 15 agosto, nella notte tra il 5 e il 6 gennaio_
+- che cosa si fa: _si mangia …, si fa una gita, i bambini ricevono …_
+- che cosa ho fatto io: _a Ferragosto **sono andato/andata** al mare, **ho mangiato** …_
+**Reagire:** _Hai ragione!_ (ja, das stimmt) · _Sono d’accordo._ · _Non sono d’accordo._ · _Anch’io!_ (ich auch) · _Io no._
+#regel-de
+**Über ein Fest sprechen:** wann (_il 6 gennaio, il 15 agosto_), was man macht (_si mangia …, si fa una gita_), was du gemacht hast (passato prossimo: _sono andato/andata, ho mangiato_).
+**Reagieren:** _Hai ragione!_ – Du hast recht. · _(Non) sono d’accordo._ – Ich bin (nicht) einverstanden. · _Anch’io!_ – Ich auch! · _Io no._ – Ich nicht.
+#einstieg
+- Welche Feste feiert ihr im Winter und im Sommer? Was bekommt man, was isst man, wohin fährt man?
+- Bild einer Befana (Besen, Sack, Strumpf) zeigen: Wer ist das? Wann kommt sie?
+
+%übung mittel | Befana e Ferragosto: leggi e rispondi
+#text Due feste italiane: la Befana e Ferragosto (nach Wikipedia, bearbeitet)
+**La Befana**
+
+Nella notte tra il 5 e il 6 gennaio la Befana visita tutti i bambini d’Italia. È una donna molto vecchia, simile a una strega, e vola su una scopa. Sulla schiena porta un sacco pieno di dolci e regali.
+
+I bambini preparano una calza. Se si sono comportati bene, la Befana la riempie di caramelle, cioccolatini e piccoli giocattoli. Chi si è comportato male, invece, trova nella calza il carbone.
+
+Il 6 gennaio è la festa dell’Epifania, e il nome «Befana» viene proprio dalla parola «Epifania». Con questo giorno finiscono le feste di Natale. Per questo si dice: «Epifania, tutte le feste porta via».
+
+**Ferragosto**
+
+Il 15 agosto è Ferragosto. È il nome popolare di una festa religiosa, l’Assunzione di Maria. Ma Ferragosto è anche il periodo delle vacanze estive intorno a questo giorno.
+
+A Ferragosto molti italiani fanno una gita fuori città, un picnic o un barbecue. Fa molto caldo: tante persone vanno al mare, al lago, al fiume o in piscina. Altre vanno in montagna o in collina, dove fa meno caldo. La sera in molti posti ci sono falò e fuochi d’artificio.
+
+Secondo molti, il nome «Ferragosto» viene dal latino «feriae Augusti», cioè «feste di Augusto», l’imperatore romano.
+
+**Parole utili:** la strega = die Hexe · la scopa = der Besen · la schiena = der Rücken · il sacco = der Sack · i regali = die Geschenke · la calza = der Strumpf · si sono comportati / si è comportato bene = waren brav · riempie = füllt · le caramelle = die Bonbons · i cioccolatini = die Pralinen · i giocattoli = die Spielsachen · il carbone = die Kohle · l’Epifania = Dreikönigstag · popolare = volkstümlich · religiosa = religiös · l’Assunzione di Maria = Mariä Himmelfahrt · estive = Sommer- · intorno a = um … herum · la collina = der Hügel · il falò = das Lagerfeuer · i fuochi d’artificio = das Feuerwerk · l’imperatore = der Kaiser
+#quelle https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Befana | Wikipedia (it.wikipedia.org) | 2026-12-18 | Text nach: Voce „Befana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 18. Dezember 2026, Version 153873742: https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Befana&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Storia“, gekürzt, einfachere Sätze im Präsens; zusammengeführt mit der Voce „Ferragosto“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Ferragosto | Wikipedia (it.wikipedia.org) | 2026-11-29 | Text nach: Voce „Ferragosto“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. November 2026, Version 153600305: https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Ferragosto&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Il falso mito della dedica ad Augusto“, gekürzt, einfachere Sätze im Präsens. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Quando arriva la Befana? || Wann kommt die Befana?
+* Nella notte tra il 5 e il 6 gennaio.
+- La sera di Natale.
+- Il 15 agosto.
+>> Nella notte tra il 5 e il 6 gennaio la Befana visita tutti i bambini d’Italia.
+! Il 6 gennaio è la festa dell’Epifania. || Der 6. Januar ist Dreikönigstag (Epifania).
+
+?vf | La Befana porta il carbone ai bambini che si sono comportati bene. || Richtig oder falsch? Die Befana bringt den Kindern Kohle, die brav waren.
+falso
+>> Chi si è comportato male, invece, trova nella calza il carbone.
+! Falso. Il carbone è per chi si è comportato male; chi si è comportato bene trova caramelle, cioccolatini e giocattoli. || Falsch. Kohle bekommt, wer nicht brav war.
+
+?mc | Da dove viene il nome «Befana»? || Woher kommt der Name „Befana“?
+- Dal latino «feriae Augusti».
+* Dalla parola «Epifania».
+- Dal nome di una strega famosa.
+>> il nome «Befana» viene proprio dalla parola «Epifania»
+! «Feriae Augusti» è l’origine del nome «Ferragosto». || „Feriae Augusti“ gehört zu Ferragosto.
+
+?mc | Che cos’è Ferragosto? || Was ist Ferragosto?
+* Una festa religiosa del 15 agosto e il periodo delle vacanze intorno a questo giorno.
+- L’ultimo giorno delle feste di Natale.
+- Una festa solo per i bambini, con dolci e regali.
+>> Ma Ferragosto è anche il periodo delle vacanze estive intorno a questo giorno.
+! Il 15 agosto è la festa dell’Assunzione di Maria. || Am 15. August ist Mariä Himmelfahrt.
+
+?vf | A Ferragosto alcune persone vanno in montagna, perché lì fa meno caldo. || Richtig oder falsch? An Ferragosto fahren manche in die Berge, weil es dort nicht so heiß ist.
+vero
+>> Altre vanno in montagna o in collina, dove fa meno caldo.
+! Vero. Molti vanno al mare, al lago o in piscina, altri in montagna o in collina. || Richtig. Viele fahren ans Meer, andere in die Berge.
+
+?auswahl | Chatti con Giulia, una ragazza di Bologna. Scegli la reazione giusta secondo il testo. || Du chattest mit Giulia aus Bologna. Wähle die passende Reaktion – nach dem Text.
+Giulia: «La Befana è una ragazza giovane e bella.» – Tu: «{Non sono d’accordo*|Hai ragione|Anch’io}: è una donna molto vecchia.»
+Giulia: «Con l’Epifania finiscono le feste di Natale.» – Tu: «{Hai ragione*|Non sono d’accordo|Io no}: “Epifania, tutte le feste porta via”.»
+Giulia: «Io a Ferragosto vado sempre al mare.» – Tu: «{Anch’io*|Hai ragione|Non sono d’accordo}! Il mare mi piace tanto.»
+Giulia: «Il nome “Ferragosto” viene dal tedesco.» – Tu: «{Non sono d’accordo*|Hai ragione|Anch’io}: secondo molti viene dal latino.»
+Giulia: «Io a Capodanno guardo sempre i fuochi d’artificio.» – Tu: «{Io no*|Hai ragione|Non sono d’accordo}: io vado a letto presto.»
+! Hai ragione / sono d’accordo = l’altra persona dice una cosa giusta. Non sono d’accordo = dice una cosa sbagliata. Anch’io / Io no = rispondi a una frase con «io»: anch’io = faccio la stessa cosa, io no = non la faccio. || Hai ragione / sono d’accordo: Die andere Person hat recht. Non sono d’accordo: Sie sagt etwas Falsches. Anch’io / Io no: Antwort auf einen Satz mit „io“ (ich auch / ich nicht).
+
+%übung schwer | Una festa da noi
+#text Due feste italiane: la Befana e Ferragosto (nach Wikipedia, bearbeitet)
+**La Befana**
+
+Nella notte tra il 5 e il 6 gennaio la Befana visita tutti i bambini d’Italia. È una donna molto vecchia, simile a una strega, e vola su una scopa. Sulla schiena porta un sacco pieno di dolci e regali.
+
+I bambini preparano una calza. Se si sono comportati bene, la Befana la riempie di caramelle, cioccolatini e piccoli giocattoli. Chi si è comportato male, invece, trova nella calza il carbone.
+
+Il 6 gennaio è la festa dell’Epifania, e il nome «Befana» viene proprio dalla parola «Epifania». Con questo giorno finiscono le feste di Natale. Per questo si dice: «Epifania, tutte le feste porta via».
+
+**Ferragosto**
+
+Il 15 agosto è Ferragosto. È il nome popolare di una festa religiosa, l’Assunzione di Maria. Ma Ferragosto è anche il periodo delle vacanze estive intorno a questo giorno.
+
+A Ferragosto molti italiani fanno una gita fuori città, un picnic o un barbecue. Fa molto caldo: tante persone vanno al mare, al lago, al fiume o in piscina. Altre vanno in montagna o in collina, dove fa meno caldo. La sera in molti posti ci sono falò e fuochi d’artificio.
+
+Secondo molti, il nome «Ferragosto» viene dal latino «feriae Augusti», cioè «feste di Augusto», l’imperatore romano.
+
+**Parole utili:** la strega = die Hexe · la scopa = der Besen · la schiena = der Rücken · il sacco = der Sack · i regali = die Geschenke · la calza = der Strumpf · si sono comportati / si è comportato bene = waren brav · riempie = füllt · le caramelle = die Bonbons · i cioccolatini = die Pralinen · i giocattoli = die Spielsachen · il carbone = die Kohle · l’Epifania = Dreikönigstag · popolare = volkstümlich · religiosa = religiös · l’Assunzione di Maria = Mariä Himmelfahrt · estive = Sommer- · intorno a = um … herum · la collina = der Hügel · il falò = das Lagerfeuer · i fuochi d’artificio = das Feuerwerk · l’imperatore = der Kaiser
+#quelle https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Befana | Wikipedia (it.wikipedia.org) | 2026-12-18 | Text nach: Voce „Befana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 18. Dezember 2026, Version 153873742: https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Befana&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Storia“, gekürzt, einfachere Sätze im Präsens; zusammengeführt mit der Voce „Ferragosto“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Ferragosto | Wikipedia (it.wikipedia.org) | 2026-11-29 | Text nach: Voce „Ferragosto“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. November 2026, Version 153600305: https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Ferragosto&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Il falso mito della dedica ad Augusto“, gekürzt, einfachere Sätze im Präsens. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | La classe partner di Bologna chiede: «Come festeggiate da voi?» Scrivi un messaggio (50–70 parole) su una festa che hai festeggiato quest’anno (per esempio San Nicola, Capodanno, Carnevale o il tuo compleanno). Racconta che cosa hai fatto, confronta con la Befana o con Ferragosto e alla fine fai una domanda alla classe. || Die Partnerklasse aus Bologna fragt: „Wie feiert ihr bei euch?“ Schreib eine Nachricht (50–70 Wörter, auf Italienisch) über ein Fest, das du dieses Jahr gefeiert hast (z. B. Nikolaus, Silvester, Fasching, Geburtstag). Erzähle, was du gemacht hast, vergleiche mit der Befana oder Ferragosto und stell am Ende der Klasse eine Frage.
+Ciao a tutti! Da noi in Baviera il 6 dicembre arriva San Nicola. Quest’anno la sera prima ho messo le scarpe davanti alla porta e la mattina ho trovato mandarini, noci e cioccolatini. Mio fratello ha ricevuto anche un libro. È un po’ come la Befana: anche San Nicola porta dolci ai bambini, ma non vola su una scopa! E voi, che cosa avete trovato nella calza?
+Zeilen: 6
+! Controlla: (1) **Festa:** il nome della festa e quando è (il 6 dicembre, il 31 dicembre …). (2) **Passato prossimo:** almeno tre cose che hai fatto, con l’ausiliare giusto (ho messo, ho trovato, sono andato/andata). (3) **Confronto:** una frase con la Befana o Ferragosto (anche …, ma …). (4) **Domanda finale:** una domanda alla classe partner. || Prüfe selbst: (1) **Fest:** Name und Datum des Festes. (2) **Passato prossimo:** mindestens drei Dinge, die du gemacht hast, mit dem richtigen Hilfsverb (ho messo, sono andato/andata). (3) **Vergleich:** ein Satz mit der Befana oder Ferragosto (anche …, ma …). (4) **Schlussfrage:** eine Frage an die Partnerklasse.
+
+@thema geografia | Extra · Lehrplanthemen |  | L’Italia: montagne, fiumi e isole | 2
+#lehrplan Jgst. 8 · Themengebiete: Geografie Italiens (Alpen, Apennin, Inseln, Flüsse); a/in, c’è/ci sono; Postkarte
+#regel
+**Dove?**
+- città → **a**: _a Roma, a Palermo_ (davanti a vocale anche **ad**: _ad Ancona_)
+- regione, paese, isola grande → **in**: _in Campania, in Francia, in Sicilia_
+- con articolo → **nel, nella, nell’**: _nel Mare Adriatico, nella Pianura Padana_
+- confinare **con**: _L’Italia confina con la Francia._
+**C’è / ci sono:** _In Campania **c’è** un vulcano. Al nord **ci sono** le Alpi._
+#regel-de
+**Wo?** Stadt → **a** (_a Roma_; vor Vokal oft _ad_), Region, Land, große Insel → **in** (_in Campania, in Francia, in Sicilia_), mit Artikel → **nel, nella, nell’** (_nel Mare Adriatico_). Grenzen an: _confinare **con**_.
+**C’è / ci sono** = es gibt (Einzahl / Mehrzahl).
+#einstieg
+- Italienkarte zeigen: Wo sind die Alpen, die Apenninen, der Po, Sizilien und Sardinien? Welche Länder grenzen an Italien?
+- Wer war schon in Italien? Wo genau?
+
+%übung mittel | L’Italia: leggi e rispondi
+#text L’Italia: montagne, fiumi e isole (nach Wikipedia, bearbeitet)
+L’Italia è al centro del Mar Mediterraneo. Ha tre parti: l’Italia continentale al nord, con le Alpi; l’Italia peninsulare, cioè la penisola lunga e stretta; e l’Italia insulare, con la Sicilia e la Sardegna, le due isole più grandi del Mediterraneo.
+
+L’Italia confina a ovest con la Francia, a nord con la Svizzera e l’Austria, a est con la Slovenia. Dentro l’Italia ci sono anche due piccoli stati: San Marino e la Città del Vaticano.
+
+Al nord ci sono le Alpi. Qui c’è il punto più alto d’Italia: il Monte Bianco, alto circa 4810 metri. Gli Appennini sono lunghi circa 1200 chilometri e vanno da nord a sud: per questo si chiamano anche «la spina dorsale» della penisola. La cima più alta degli Appennini è il Corno Grande, nel Gran Sasso, in Abruzzo (2912 metri). In Campania c’è un vulcano ancora attivo: il Vesuvio.
+
+Il fiume più lungo d’Italia è il Po (652 chilometri). Nasce dal Monviso, attraversa la Pianura Padana da ovest a est e arriva nel Mare Adriatico. Il lago più grande è il Lago di Garda.
+
+Le coste dell’Italia sono lunghe circa 8000 chilometri. Nessun paese italiano è lontano dal mare più di 294 chilometri.
+
+**Parole utili:** al centro = in der Mitte · continentale = Festland- · peninsulare = Halbinsel- · la penisola = die Halbinsel · stretta = schmal · insulare = Insel- · le isole = die Inseln · più grande / più alto / più lungo = größte / höchste / längste · confina con = grenzt an · ovest / est / nord / sud = Westen / Osten / Norden / Süden · dentro = innerhalb · gli stati = die Staaten · il punto = der Punkt · i chilometri = die Kilometer · la spina dorsale = das Rückgrat · la cima = der Gipfel · il vulcano = der Vulkan · attivo = aktiv · nasce = entspringt · attraversa = durchquert · la pianura = die Ebene · le coste = die Küsten · nessun = kein · lontano = weit entfernt
+#quelle https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&oldid=153304491 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Geografia dell’Italia | Wikipedia (it.wikipedia.org) | 2026-11-10 | Text nach: Voce „Geografia dell’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 10. November 2026, Version 153304491: https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&oldid=153304491, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung, „Caratteri generali“, „Fiumi“ und „Laghi“, gekürzt, einfachere Sätze im Präsens; Höhe des Monte Bianco gerundet (4810,90 m → circa 4810 metri); zusammengeführt mit der Voce „Appennini“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Appennini&oldid=153602173 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Appennini | Wikipedia (it.wikipedia.org) | 2026-11-29 | Text nach: Voce „Appennini“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. November 2026, Version 153602173: https://it.wikipedia.org/w/index.php?title=Appennini&oldid=153602173, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Appennini&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Descrizione“ (Länge, „spina dorsale“, Corno Grande, Vesuvio), gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Quali sono le tre parti dell’Italia? || Welche drei Teile hat Italien?
+* L’Italia continentale, l’Italia peninsulare e l’Italia insulare.
+- Le Alpi, gli Appennini e la Pianura Padana.
+- La Sicilia, la Sardegna e San Marino.
+>> Ha tre parti: l’Italia continentale al nord, con le Alpi; l’Italia peninsulare, cioè la penisola lunga e stretta; e l’Italia insulare
+! Insulare viene da «isola»: l’Italia insulare sono la Sicilia e la Sardegna. || „Insulare“ kommt von „isola“ (Insel).
+
+?mc | Perché gli Appennini si chiamano «la spina dorsale» della penisola? || Warum heißen die Apenninen „Rückgrat“ der Halbinsel?
+* Perché vanno da nord a sud, per tutta la penisola.
+- Perché sono le montagne più alte d’Italia.
+- Perché sono vicino alla Svizzera e all’Austria.
+>> Gli Appennini sono lunghi circa 1200 chilometri e vanno da nord a sud: per questo si chiamano anche «la spina dorsale» della penisola.
+! Il punto più alto d’Italia, il Monte Bianco, è nelle Alpi, non negli Appennini. || Der höchste Punkt Italiens liegt in den Alpen.
+
+?vf | Il Vesuvio è un vulcano che non è più attivo. || Richtig oder falsch? Der Vesuv ist nicht mehr aktiv.
+falso
+>> In Campania c’è un vulcano ancora attivo: il Vesuvio.
+! Falso. Nel testo: «un vulcano ancora attivo». || Falsch. Der Vesuv ist noch aktiv.
+
+?zuordnen | Abbina. || Ordne zu.
+il Po = il fiume più lungo d’Italia
+il Monte Bianco = il punto più alto d’Italia
+il Lago di Garda = il lago più grande d’Italia
+il Corno Grande = la cima più alta degli Appennini
+la Sardegna = una delle due isole più grandi del Mediterraneo
++ il vulcano più alto d’Europa
+>> Il fiume più lungo d’Italia è il Po (652 chilometri).
+! Il Po nasce dal Monviso e arriva nel Mare Adriatico. Del vulcano più alto d’Europa il testo non parla. || Der Po entspringt am Monviso. Über den höchsten Vulkan Europas sagt der Text nichts.
+
+?vf | In Italia ci sono paesi a più di 300 chilometri dal mare. || Richtig oder falsch? In Italien gibt es Orte, die mehr als 300 km vom Meer entfernt sind.
+falso
+>> Nessun paese italiano è lontano dal mare più di 294 chilometri.
+! Falso. Il paese più lontano dal mare è a 294 chilometri. || Falsch. Kein Ort ist mehr als 294 km vom Meer entfernt.
+
+?auswahl | Completa con la preposizione giusta o con c’è / ci sono. || Ergänze die richtige Präposition oder c’è / ci sono.
+L’Italia confina {con*|a|in} la Francia e la Svizzera.
+Il Vesuvio è {in*|a|ad} Campania.
+Il Po arriva {nel*|in|a} Mare Adriatico.
+Il Gran Sasso è {in*|a|ad} Abruzzo.
+Dante è morto {a*|in|nel} Ravenna.
+La mia amica Sara abita {a*|in|ad} Palermo, {in*|a|ad} Sicilia.
+Al nord {ci sono*|c’è|ci è} le Alpi.
+In Campania {c’è*|ci sono|ci è} un vulcano ancora attivo.
+Dentro l’Italia {ci sono*|c’è|ci è} due piccoli stati.
+! Città → a (a Ravenna, a Palermo); regione, paese, isola grande → in (in Campania, in Abruzzo, in Sicilia); con articolo → nel (nel Mare Adriatico); confinare con. Una cosa → c’è, più cose → ci sono. || Stadt → a; Region, Land, große Insel → in; mit Artikel → nel; grenzen an → confinare con. Eine Sache → c’è, mehrere → ci sono.
+
+%übung schwer | Cartolina dall’Italia
+#text L’Italia: montagne, fiumi e isole (nach Wikipedia, bearbeitet)
+L’Italia è al centro del Mar Mediterraneo. Ha tre parti: l’Italia continentale al nord, con le Alpi; l’Italia peninsulare, cioè la penisola lunga e stretta; e l’Italia insulare, con la Sicilia e la Sardegna, le due isole più grandi del Mediterraneo.
+
+L’Italia confina a ovest con la Francia, a nord con la Svizzera e l’Austria, a est con la Slovenia. Dentro l’Italia ci sono anche due piccoli stati: San Marino e la Città del Vaticano.
+
+Al nord ci sono le Alpi. Qui c’è il punto più alto d’Italia: il Monte Bianco, alto circa 4810 metri. Gli Appennini sono lunghi circa 1200 chilometri e vanno da nord a sud: per questo si chiamano anche «la spina dorsale» della penisola. La cima più alta degli Appennini è il Corno Grande, nel Gran Sasso, in Abruzzo (2912 metri). In Campania c’è un vulcano ancora attivo: il Vesuvio.
+
+Il fiume più lungo d’Italia è il Po (652 chilometri). Nasce dal Monviso, attraversa la Pianura Padana da ovest a est e arriva nel Mare Adriatico. Il lago più grande è il Lago di Garda.
+
+Le coste dell’Italia sono lunghe circa 8000 chilometri. Nessun paese italiano è lontano dal mare più di 294 chilometri.
+
+**Parole utili:** al centro = in der Mitte · continentale = Festland- · peninsulare = Halbinsel- · la penisola = die Halbinsel · stretta = schmal · insulare = Insel- · le isole = die Inseln · più grande / più alto / più lungo = größte / höchste / längste · confina con = grenzt an · ovest / est / nord / sud = Westen / Osten / Norden / Süden · dentro = innerhalb · gli stati = die Staaten · il punto = der Punkt · i chilometri = die Kilometer · la spina dorsale = das Rückgrat · la cima = der Gipfel · il vulcano = der Vulkan · attivo = aktiv · nasce = entspringt · attraversa = durchquert · la pianura = die Ebene · le coste = die Küsten · nessun = kein · lontano = weit entfernt
+#quelle https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&oldid=153304491 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Geografia dell’Italia | Wikipedia (it.wikipedia.org) | 2026-11-10 | Text nach: Voce „Geografia dell’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 10. November 2026, Version 153304491: https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&oldid=153304491, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung, „Caratteri generali“, „Fiumi“ und „Laghi“, gekürzt, einfachere Sätze im Präsens; Höhe des Monte Bianco gerundet (4810,90 m → circa 4810 metri); zusammengeführt mit der Voce „Appennini“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Appennini&oldid=153602173 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Appennini | Wikipedia (it.wikipedia.org) | 2026-11-29 | Text nach: Voce „Appennini“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. November 2026, Version 153602173: https://it.wikipedia.org/w/index.php?title=Appennini&oldid=153602173, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Appennini&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Descrizione“ (Länge, „spina dorsale“, Corno Grande, Vesuvio), gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Immagina di essere in vacanza in un posto del testo (il Lago di Garda, il Gran Sasso, il Vesuvio, la Sicilia, la Sardegna …). Scrivi una cartolina a un’amica o a un amico (50–70 parole): dove sei, tre cose che hai fatto, com’è il posto, saluto. || Stell dir vor, du machst Urlaub an einem Ort aus dem Text (Gardasee, Gran Sasso, Vesuv, Sizilien, Sardinien …). Schreib eine Postkarte an eine Freundin oder einen Freund (50–70 Wörter, auf Italienisch): wo du bist, drei Dinge, die du gemacht hast, wie es dort ist, Gruß.
+Cara Lena,
+sono in vacanza in Campania con la mia famiglia. Ieri siamo andati sul Vesuvio: è un vulcano ancora attivo! Abbiamo camminato per un’ora e dall’alto abbiamo visto il mare. Poi siamo tornati in albergo e abbiamo mangiato una pizza buonissima. Oggi fa molto caldo e andiamo in spiaggia. A presto!
+Un abbraccio,
+Tim
+Zeilen: 7
+! Controlla: (1) **Saluto:** Cara … / Caro … all’inizio, un saluto alla fine. (2) **Dove:** il posto con la preposizione giusta (in Campania, a Palermo, sul Lago di Garda). (3) **Passato prossimo:** tre cose fatte, con essere o avere (siamo andati, abbiamo visto). (4) **Il posto:** una frase con un’informazione vera del testo. || Prüfe selbst: (1) **Anrede und Gruß:** Cara … / Caro … am Anfang, Gruß am Ende. (2) **Wo:** Ort mit der richtigen Präposition. (3) **Passato prossimo:** drei Erlebnisse mit essere oder avere. (4) **Der Ort:** ein Satz mit einer richtigen Information aus dem Text.
+
+@thema personaggi | Extra · Lehrplanthemen |  | Dante, Leonardo, Galileo, Verdi: quattro grandi italiani | 3
+#lehrplan Jgst. 8 · Themengebiete: Kunst, Kultur, Wissenschaft (Dante, Leonardo, Galileo, Verdi); passato prossimo
+#regel
+**Presentare una persona famosa:**
+- _è nato/nata a … nel …, è morto/morta a … nel …_
+- _è stato un poeta / un pittore / uno scienziato; è stata una scienziata_
+- _ha scritto, ha dipinto, ha scoperto, ha avuto successo_
+**Participi irregolari:** _nascere → nato, morire → morto, scrivere → scritto, dipingere → dipinto, scoprire → scoperto, difendere → difeso_
+#regel-de
+**Eine berühmte Person vorstellen:** _è nato/nata a … nel …_ (wurde geboren), _è morto/morta_ (ist gestorben), _è stato un poeta_ (war ein Dichter), _ha scritto, ha dipinto, ha scoperto_ (hat geschrieben, gemalt, entdeckt).
+**Unregelmäßige Partizipien:** nascere → nato, morire → morto, scrivere → scritto, dipingere → dipinto, scoprire → scoperto, difendere → difeso.
+#einstieg
+- Kennst du die Mona Lisa? Wer hat sie gemalt? In welchem Land ist sie heute?
+- Welche berühmten Deutschen kennst du (Musik, Wissenschaft, Literatur)?
+
+%übung mittel | Quattro grandi italiani: leggi e rispondi
+#text Quattro grandi italiani (nach Wikipedia, bearbeitet)
+**Dante Alighieri** è nato a Firenze nel 1265 ed è morto a Ravenna nel 1321. È stato un poeta. Ha scritto la «Commedia», che poi tutti hanno chiamato «Divina Commedia»: per molti è la più grande opera in lingua italiana. Per questo Dante è considerato il padre della lingua italiana. Nel 1302 la città di Firenze lo ha condannato all’esilio, e Dante non è più tornato a casa. La sua tomba è a Ravenna.
+
+**Leonardo da Vinci** è nato ad Anchiano, un piccolo paese vicino a Vinci, nel 1452 ed è morto ad Amboise, in Francia, nel 1519. È stato un artista, uno scienziato e un inventore: pittore, architetto, ingegnere, musicista e molto altro. A Milano ha dipinto l’«Ultima Cena». Il suo quadro più famoso è la «Gioconda»: per molti è il ritratto più famoso del mondo.
+
+**Galileo Galilei** è nato a Pisa nel 1564 ed è morto ad Arcetri, vicino a Firenze, nel 1642. È stato un fisico e un astronomo. Nel 1609 ha guardato per la prima volta il cielo con il cannocchiale e poi ha scoperto, per esempio, i satelliti di Giove. Galileo ha difeso l’idea di Copernico: la Terra gira intorno al Sole. Per questo nel 1633 un tribunale della Chiesa lo ha condannato. Solo nel 1992 il papa Giovanni Paolo II ha riconosciuto gli errori della Chiesa.
+
+**Giuseppe Verdi** è nato a Busseto nel 1813 ed è morto a Milano nel 1901. È stato un compositore di opere liriche. Nel 1842 il suo «Nabucco» ha avuto un grande successo al Teatro alla Scala di Milano. Altre sue opere famose sono «Rigoletto», «La traviata» e «Aida». Ancora oggi i teatri di tutto il mondo presentano le sue opere.
+
+**Parole utili:** il poeta = der Dichter · divina = göttlich · l’opera = das Werk; die Oper · è considerato = gilt als · condannato = verurteilt · l’esilio = die Verbannung · la tomba = das Grab · lo scienziato = der Wissenschaftler · l’inventore = der Erfinder · il pittore = der Maler · l’architetto = der Architekt · l’ingegnere = der Ingenieur · il musicista = der Musiker · ha dipinto = hat gemalt · il quadro = das Bild · il ritratto = das Porträt · il fisico = der Physiker · l’astronomo = der Astronom · il cielo = der Himmel · il cannocchiale = das Fernrohr · ha scoperto = hat entdeckt · i satelliti = die Monde · ha difeso = hat verteidigt · gira intorno al = dreht sich um · il tribunale = das Gericht · il papa = der Papst · ha riconosciuto = hat anerkannt · gli errori = die Fehler · il compositore = der Komponist · le opere liriche = die Opern · presentano = führen auf
+#quelle https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=153961096 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Dante Alighieri | Wikipedia (it.wikipedia.org) | 2026-12-24 | Text nach: Voce „Dante Alighieri“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 24. Dezember 2026, Version 153961096: https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=153961096, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung und Verbannung 1302 („Libro del chiodo“), gekürzt, einfachere Sätze im passato prossimo; zusammengeführt mit den Voci „Leonardo da Vinci“, „Galileo Galilei“ und „Giuseppe Verdi“ (folgende Quellen). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&oldid=153861852 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Leonardo da Vinci | Wikipedia (it.wikipedia.org) | 2026-12-17 | Text nach: Voce „Leonardo da Vinci“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 17. Dezember 2026, Version 153861852: https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&oldid=153861852, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, Abschnitte zum „Cenacolo“ und zur „Gioconda“, gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&oldid=153723213 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Galileo Galilei | Wikipedia (it.wikipedia.org) | 2026-12-07 | Text nach: Voce „Galileo Galilei“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 7. Dezember 2026, Version 153723213: https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&oldid=153723213, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung (Prozess 1633, Rehabilitierung 1992), Fernrohr 1609 und Jupitermonde, gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Giuseppe Verdi | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Giuseppe Verdi“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153926241: https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, „Nabucco“ an der Scala (9. März 1842), gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?zuordnen | Chi ha fatto che cosa? Abbina. || Wer hat was gemacht? Ordne zu.
+Dante Alighieri = ha scritto la «Divina Commedia»
+Leonardo da Vinci = ha dipinto la «Gioconda»
+Galileo Galilei = ha scoperto i satelliti di Giove
+Giuseppe Verdi = ha scritto la musica del «Nabucco»
++ ha inventato il cannocchiale
+>> poi ha scoperto, per esempio, i satelliti di Giove
+! Galileo ha usato il cannocchiale per guardare il cielo; il testo non dice che l’ha inventato. || Galileo hat mit dem Fernrohr den Himmel beobachtet – dass er es erfunden hat, steht nicht im Text.
+
+?mc | Perché Dante è considerato il padre della lingua italiana? || Warum gilt Dante als Vater der italienischen Sprache?
+* Perché ha scritto la «Commedia», per molti la più grande opera in lingua italiana.
+- Perché è nato a Firenze ed è morto a Ravenna.
+- Perché Firenze lo ha condannato all’esilio.
+>> per molti è la più grande opera in lingua italiana. Per questo Dante è considerato il padre della lingua italiana.
+! «Per questo» collega le due frasi. || „Per questo“ (deshalb) verbindet die beiden Sätze.
+
+?vf | Leonardo da Vinci è morto in Italia. || Richtig oder falsch? Leonardo da Vinci ist in Italien gestorben.
+falso
+>> è morto ad Amboise, in Francia, nel 1519
+! Falso. È morto ad Amboise, in Francia. || Falsch. Er ist in Amboise in Frankreich gestorben.
+
+?vf | Galileo ha difeso l’idea che la Terra gira intorno al Sole. || Richtig oder falsch? Galileo hat die Idee verteidigt, dass sich die Erde um die Sonne dreht.
+vero
+>> Galileo ha difeso l’idea di Copernico: la Terra gira intorno al Sole.
+! Vero. Per questo un tribunale della Chiesa lo ha condannato nel 1633. || Richtig. Deshalb wurde er 1633 von einem kirchlichen Gericht verurteilt.
+
+?mc | Dove ha avuto un grande successo il «Nabucco» di Verdi? || Wo hatte Verdis „Nabucco“ großen Erfolg?
+- A Busseto, il paese di Verdi.
+* Al Teatro alla Scala di Milano.
+- In un teatro di Ravenna.
+>> Nel 1842 il suo «Nabucco» ha avuto un grande successo al Teatro alla Scala di Milano.
+! Busseto è il paese dove è nato Verdi. || In Busseto wurde Verdi geboren.
+
+%übung mittel | Intervista impossibile: parlano loro
+#text Quattro grandi italiani (nach Wikipedia, bearbeitet)
+**Dante Alighieri** è nato a Firenze nel 1265 ed è morto a Ravenna nel 1321. È stato un poeta. Ha scritto la «Commedia», che poi tutti hanno chiamato «Divina Commedia»: per molti è la più grande opera in lingua italiana. Per questo Dante è considerato il padre della lingua italiana. Nel 1302 la città di Firenze lo ha condannato all’esilio, e Dante non è più tornato a casa. La sua tomba è a Ravenna.
+
+**Leonardo da Vinci** è nato ad Anchiano, un piccolo paese vicino a Vinci, nel 1452 ed è morto ad Amboise, in Francia, nel 1519. È stato un artista, uno scienziato e un inventore: pittore, architetto, ingegnere, musicista e molto altro. A Milano ha dipinto l’«Ultima Cena». Il suo quadro più famoso è la «Gioconda»: per molti è il ritratto più famoso del mondo.
+
+**Galileo Galilei** è nato a Pisa nel 1564 ed è morto ad Arcetri, vicino a Firenze, nel 1642. È stato un fisico e un astronomo. Nel 1609 ha guardato per la prima volta il cielo con il cannocchiale e poi ha scoperto, per esempio, i satelliti di Giove. Galileo ha difeso l’idea di Copernico: la Terra gira intorno al Sole. Per questo nel 1633 un tribunale della Chiesa lo ha condannato. Solo nel 1992 il papa Giovanni Paolo II ha riconosciuto gli errori della Chiesa.
+
+**Giuseppe Verdi** è nato a Busseto nel 1813 ed è morto a Milano nel 1901. È stato un compositore di opere liriche. Nel 1842 il suo «Nabucco» ha avuto un grande successo al Teatro alla Scala di Milano. Altre sue opere famose sono «Rigoletto», «La traviata» e «Aida». Ancora oggi i teatri di tutto il mondo presentano le sue opere.
+
+**Parole utili:** il poeta = der Dichter · divina = göttlich · l’opera = das Werk; die Oper · è considerato = gilt als · condannato = verurteilt · l’esilio = die Verbannung · la tomba = das Grab · lo scienziato = der Wissenschaftler · l’inventore = der Erfinder · il pittore = der Maler · l’architetto = der Architekt · l’ingegnere = der Ingenieur · il musicista = der Musiker · ha dipinto = hat gemalt · il quadro = das Bild · il ritratto = das Porträt · il fisico = der Physiker · l’astronomo = der Astronom · il cielo = der Himmel · il cannocchiale = das Fernrohr · ha scoperto = hat entdeckt · i satelliti = die Monde · ha difeso = hat verteidigt · gira intorno al = dreht sich um · il tribunale = das Gericht · il papa = der Papst · ha riconosciuto = hat anerkannt · gli errori = die Fehler · il compositore = der Komponist · le opere liriche = die Opern · presentano = führen auf
+#quelle https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=153961096 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Dante Alighieri | Wikipedia (it.wikipedia.org) | 2026-12-24 | Text nach: Voce „Dante Alighieri“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 24. Dezember 2026, Version 153961096: https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=153961096, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung und Verbannung 1302 („Libro del chiodo“), gekürzt, einfachere Sätze im passato prossimo; zusammengeführt mit den Voci „Leonardo da Vinci“, „Galileo Galilei“ und „Giuseppe Verdi“ (folgende Quellen). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&oldid=153861852 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Leonardo da Vinci | Wikipedia (it.wikipedia.org) | 2026-12-17 | Text nach: Voce „Leonardo da Vinci“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 17. Dezember 2026, Version 153861852: https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&oldid=153861852, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, Abschnitte zum „Cenacolo“ und zur „Gioconda“, gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&oldid=153723213 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Galileo Galilei | Wikipedia (it.wikipedia.org) | 2026-12-07 | Text nach: Voce „Galileo Galilei“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 7. Dezember 2026, Version 153723213: https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&oldid=153723213, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung (Prozess 1633, Rehabilitierung 1992), Fernrohr 1609 und Jupitermonde, gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Giuseppe Verdi | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Giuseppe Verdi“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153926241: https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, „Nabucco“ an der Scala (9. März 1842), gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?luecke | In un’intervista immaginaria i quattro parlano di sé. Completa con il passato prossimo del verbo tra parentesi. || In einem erfundenen Interview sprechen die vier über sich. Ergänze das passato prossimo des Verbs in Klammern.
+Leonardo: «Io [sono nato] (nascere) ad Anchiano nel 1452. A Milano [ho dipinto] (dipingere) l’Ultima Cena. Alla fine [sono andato] (andare) in Francia.»
+Galileo: «Nel 1609 [ho guardato] (guardare) il cielo con il cannocchiale. Poi [ho scoperto] (scoprire) i satelliti di Giove.»
+Dante: «Io [ho scritto] (scrivere) la Commedia. Nel 1302 Firenze mi [ha condannato] (condannare) all’esilio.»
+Verdi: «Nel 1842 il mio Nabucco [ha avuto] (avere) un grande successo alla Scala.»
+! Movimento e nascita con essere (sono nato, sono andato); gli altri verbi con avere. Participi irregolari: dipinto, scoperto, scritto. «Firenze mi ha condannato»: il soggetto è Firenze. || Bewegung und Geburt mit essere (sono nato, sono andato), die anderen mit avere. Unregelmäßig: dipinto, scoperto, scritto. Bei „Firenze mi ha condannato“ ist Florenz das Subjekt.
+
+%übung schwer | Indovina chi sono!
+#text Quattro grandi italiani (nach Wikipedia, bearbeitet)
+**Dante Alighieri** è nato a Firenze nel 1265 ed è morto a Ravenna nel 1321. È stato un poeta. Ha scritto la «Commedia», che poi tutti hanno chiamato «Divina Commedia»: per molti è la più grande opera in lingua italiana. Per questo Dante è considerato il padre della lingua italiana. Nel 1302 la città di Firenze lo ha condannato all’esilio, e Dante non è più tornato a casa. La sua tomba è a Ravenna.
+
+**Leonardo da Vinci** è nato ad Anchiano, un piccolo paese vicino a Vinci, nel 1452 ed è morto ad Amboise, in Francia, nel 1519. È stato un artista, uno scienziato e un inventore: pittore, architetto, ingegnere, musicista e molto altro. A Milano ha dipinto l’«Ultima Cena». Il suo quadro più famoso è la «Gioconda»: per molti è il ritratto più famoso del mondo.
+
+**Galileo Galilei** è nato a Pisa nel 1564 ed è morto ad Arcetri, vicino a Firenze, nel 1642. È stato un fisico e un astronomo. Nel 1609 ha guardato per la prima volta il cielo con il cannocchiale e poi ha scoperto, per esempio, i satelliti di Giove. Galileo ha difeso l’idea di Copernico: la Terra gira intorno al Sole. Per questo nel 1633 un tribunale della Chiesa lo ha condannato. Solo nel 1992 il papa Giovanni Paolo II ha riconosciuto gli errori della Chiesa.
+
+**Giuseppe Verdi** è nato a Busseto nel 1813 ed è morto a Milano nel 1901. È stato un compositore di opere liriche. Nel 1842 il suo «Nabucco» ha avuto un grande successo al Teatro alla Scala di Milano. Altre sue opere famose sono «Rigoletto», «La traviata» e «Aida». Ancora oggi i teatri di tutto il mondo presentano le sue opere.
+
+**Parole utili:** il poeta = der Dichter · divina = göttlich · l’opera = das Werk; die Oper · è considerato = gilt als · condannato = verurteilt · l’esilio = die Verbannung · la tomba = das Grab · lo scienziato = der Wissenschaftler · l’inventore = der Erfinder · il pittore = der Maler · l’architetto = der Architekt · l’ingegnere = der Ingenieur · il musicista = der Musiker · ha dipinto = hat gemalt · il quadro = das Bild · il ritratto = das Porträt · il fisico = der Physiker · l’astronomo = der Astronom · il cielo = der Himmel · il cannocchiale = das Fernrohr · ha scoperto = hat entdeckt · i satelliti = die Monde · ha difeso = hat verteidigt · gira intorno al = dreht sich um · il tribunale = das Gericht · il papa = der Papst · ha riconosciuto = hat anerkannt · gli errori = die Fehler · il compositore = der Komponist · le opere liriche = die Opern · presentano = führen auf
+#quelle https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=153961096 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Dante Alighieri | Wikipedia (it.wikipedia.org) | 2026-12-24 | Text nach: Voce „Dante Alighieri“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 24. Dezember 2026, Version 153961096: https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=153961096, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung und Verbannung 1302 („Libro del chiodo“), gekürzt, einfachere Sätze im passato prossimo; zusammengeführt mit den Voci „Leonardo da Vinci“, „Galileo Galilei“ und „Giuseppe Verdi“ (folgende Quellen). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&oldid=153861852 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Leonardo da Vinci | Wikipedia (it.wikipedia.org) | 2026-12-17 | Text nach: Voce „Leonardo da Vinci“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 17. Dezember 2026, Version 153861852: https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&oldid=153861852, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, Abschnitte zum „Cenacolo“ und zur „Gioconda“, gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&oldid=153723213 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Galileo Galilei | Wikipedia (it.wikipedia.org) | 2026-12-07 | Text nach: Voce „Galileo Galilei“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 7. Dezember 2026, Version 153723213: https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&oldid=153723213, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung (Prozess 1633, Rehabilitierung 1992), Fernrohr 1609 und Jupitermonde, gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Giuseppe Verdi | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Giuseppe Verdi“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153926241: https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, „Nabucco“ an der Scala (9. März 1842), gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Scrivi un indovinello (40–60 parole) su una persona famosa: italiana o di un altro paese. Parla in prima persona («io»), usa il passato prossimo e non scrivere il nome. Alla fine chiedi: «Chi sono?» Poi leggilo alla classe. || Schreib ein Rätsel (40–60 Wörter, auf Italienisch) über eine berühmte Person – aus Italien oder einem anderen Land. Sprich in der Ich-Form, verwende das passato prossimo und nenne den Namen nicht. Frag am Ende: „Chi sono?“ Lies es dann der Klasse vor.
+Sono nato a Busseto nel 1813. Da giovane ho studiato musica a Milano. Ho scritto molte opere liriche: nel 1842 una mia opera ha avuto un grande successo alla Scala. Altre mie opere famose sono «Rigoletto» e «Aida». Ancora oggi i teatri di tutto il mondo presentano la mia musica. Chi sono?
+Zeilen: 6
+! Controlla: (1) **Prima persona:** sono nato/nata, ho scritto … (io). (2) **Passato prossimo:** almeno quattro verbi, con l’ausiliare e il participio giusti (nato o nata!). (3) **Fatti veri:** solo informazioni che hai controllato (nel testo, nel libro di scuola). (4) **Indovinello:** il nome non c’è; alla fine «Chi sono?». || Prüfe selbst: (1) **Ich-Form:** sono nato/nata, ho scritto … (2) **Passato prossimo:** mindestens vier Verben mit richtigem Hilfsverb und Partizip (nato oder nata!). (3) **Echte Fakten:** nur Informationen, die du überprüft hast (Text, Schulbuch). (4) **Rätsel:** Der Name fehlt; am Ende „Chi sono?“.

@@ -1,0 +1,96 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-geografia-s1",
+ "title": "Cartolina dall’Italia",
+ "language": "it",
+ "level": "A1",
+ "description": "L’Italia: montagne, fiumi e isole · Cartolina dall’Italia · livello difficile.",
+ "topics": [
+  "L’Italia: montagne, fiumi e isole",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Primo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Geografia dell’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 10. November 2026, Version 153304491: https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&oldid=153304491, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung, „Caratteri generali“, „Fiumi“ und „Laghi“, gekürzt, einfachere Sätze im Präsens; Höhe des Monte Bianco gerundet (4810,90 m → circa 4810 metri); zusammengeführt mit der Voce „Appennini“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&oldid=153304491",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Geografia_dell%27Italia&oldid=153304491",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Geografia dell’Italia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-10"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Appennini“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. November 2026, Version 153602173: https://it.wikipedia.org/w/index.php?title=Appennini&oldid=153602173, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Appennini&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Descrizione“ (Länge, „spina dorsale“, Corno Grande, Vesuvio), gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Appennini&oldid=153602173",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Appennini&oldid=153602173",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Appennini",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-29"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik",
+   "geografia"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Themengebiete: Geografie Italiens (Alpen, Apennin, Inseln, Flüsse); a/in, c’è/ci sono; Postkarte"
+ },
+ "grammar": {
+  "topic": "ecco1-geografia",
+  "topicTitle": "L’Italia: montagne, fiumi e isole",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 21,
+  "rule": "**Dove?**\n- città → **a**: _a Roma, a Palermo_ (davanti a vocale anche **ad**: _ad Ancona_)\n- regione, paese, isola grande → **in**: _in Campania, in Francia, in Sicilia_\n- con articolo → **nel, nella, nell’**: _nel Mare Adriatico, nella Pianura Padana_\n- confinare **con**: _L’Italia confina con la Francia._\n**C’è / ci sono:** _In Campania **c’è** un vulcano. Al nord **ci sono** le Alpi._",
+  "ruleHelp": "**Wo?** Stadt → **a** (_a Roma_; vor Vokal oft _ad_), Region, Land, große Insel → **in** (_in Campania, in Francia, in Sicilia_), mit Artikel → **nel, nella, nell’** (_nel Mare Adriatico_). Grenzen an: _confinare **con**_.\n**C’è / ci sono** = es gibt (Einzahl / Mehrzahl)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Immagina di essere in vacanza in un posto del testo (il Lago di Garda, il Gran Sasso, il Vesuvio, la Sicilia, la Sardegna …). Scrivi una cartolina a un’amica o a un amico (50–70 parole): dove sei, tre cose che hai fatto, com’è il posto, saluto.",
+   "promptHelp": "Stell dir vor, du machst Urlaub an einem Ort aus dem Text (Gardasee, Gran Sasso, Vesuv, Sizilien, Sardinien …). Schreib eine Postkarte an eine Freundin oder einen Freund (50–70 Wörter, auf Italienisch): wo du bist, drei Dinge, die du gemacht hast, wie es dort ist, Gruß.",
+   "explanation": "Controlla: (1) **Saluto:** Cara … / Caro … all’inizio, un saluto alla fine. (2) **Dove:** il posto con la preposizione giusta (in Campania, a Palermo, sul Lago di Garda). (3) **Passato prossimo:** tre cose fatte, con essere o avere (siamo andati, abbiamo visto). (4) **Il posto:** una frase con un’informazione vera del testo.",
+   "explanationHelp": "Prüfe selbst: (1) **Anrede und Gruß:** Cara … / Caro … am Anfang, Gruß am Ende. (2) **Wo:** Ort mit der richtigen Präposition. (3) **Passato prossimo:** drei Erlebnisse mit essere oder avere. (4) **Der Ort:** ein Satz mit einer richtigen Information aus dem Text.",
+   "type": "open_answer",
+   "modelAnswer": "Cara Lena,\nsono in vacanza in Campania con la mia famiglia. Ieri siamo andati sul Vesuvio: è un vulcano ancora attivo! Abbiamo camminato per un’ora e dall’alto abbiamo visto il mare. Poi siamo tornati in albergo e abbiamo mangiato una pizza buonissima. Oggi fa molto caldo e andiamo in spiaggia. A presto!\nUn abbraccio,\nTim",
+   "lines": 7
+  }
+ ],
+ "reading": {
+  "title": "L’Italia: montagne, fiumi e isole (nach Wikipedia, bearbeitet)",
+  "text": "L’Italia è al centro del Mar Mediterraneo. Ha tre parti: l’Italia continentale al nord, con le Alpi; l’Italia peninsulare, cioè la penisola lunga e stretta; e l’Italia insulare, con la Sicilia e la Sardegna, le due isole più grandi del Mediterraneo.\n\nL’Italia confina a ovest con la Francia, a nord con la Svizzera e l’Austria, a est con la Slovenia. Dentro l’Italia ci sono anche due piccoli stati: San Marino e la Città del Vaticano.\n\nAl nord ci sono le Alpi. Qui c’è il punto più alto d’Italia: il Monte Bianco, alto circa 4810 metri. Gli Appennini sono lunghi circa 1200 chilometri e vanno da nord a sud: per questo si chiamano anche «la spina dorsale» della penisola. La cima più alta degli Appennini è il Corno Grande, nel Gran Sasso, in Abruzzo (2912 metri). In Campania c’è un vulcano ancora attivo: il Vesuvio.\n\nIl fiume più lungo d’Italia è il Po (652 chilometri). Nasce dal Monviso, attraversa la Pianura Padana da ovest a est e arriva nel Mare Adriatico. Il lago più grande è il Lago di Garda.\n\nLe coste dell’Italia sono lunghe circa 8000 chilometri. Nessun paese italiano è lontano dal mare più di 294 chilometri.\n\n**Parole utili:** al centro = in der Mitte · continentale = Festland- · peninsulare = Halbinsel- · la penisola = die Halbinsel · stretta = schmal · insulare = Insel- · le isole = die Inseln · più grande / più alto / più lungo = größte / höchste / längste · confina con = grenzt an · ovest / est / nord / sud = Westen / Osten / Norden / Süden · dentro = innerhalb · gli stati = die Staaten · il punto = der Punkt · i chilometri = die Kilometer · la spina dorsale = das Rückgrat · la cima = der Gipfel · il vulcano = der Vulkan · attivo = aktiv · nasce = entspringt · attraversa = durchquert · la pianura = die Ebene · le coste = die Küsten · nessun = kein · lontano = weit entfernt"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Italienkarte zeigen: Wo sind die Alpen, die Apenninen, der Po, Sizilien und Sardinien? Welche Länder grenzen an Italien?",
+   "Wer war schon in Italien? Wo genau?"
+  ]
+ }
+}

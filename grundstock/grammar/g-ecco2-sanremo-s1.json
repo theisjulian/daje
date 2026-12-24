@@ -1,0 +1,83 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-sanremo-s1",
+ "title": "La classifica della nostra classe",
+ "language": "it",
+ "level": "A2",
+ "description": "Il Festival di Sanremo · La classifica della nostra classe · livello difficile.",
+ "topics": [
+  "Il Festival di Sanremo",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Festival di Sanremo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927233: https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Nascita e primi anni (1951-1959)“, gekürzt, einfachere Sätze; nur Fakten zum Festival, keine Liedtexte (nur Titel). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Festival di Sanremo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "sanremo"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Festival di Sanremo (Geschichte, Abstimmung, ohne Liedtexte); Ordnungszahlen, Superlativ"
+ },
+ "grammar": {
+  "topic": "ecco2-sanremo",
+  "topicTitle": "Il Festival di Sanremo",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 41,
+  "rule": "**Classifiche:**\n- numeri ordinali: _primo, secondo, terzo, quarto, quinto … decimo, undicesimo, dodicesimo_ (concordano: _la prima edizione, il secondo posto_)\n- _è arrivata **prima** / si è classificato **al terzo posto**_\n- superlativo relativo: _la canzone **più** allegra **della** classe, il testo **meno** difficile_",
+  "ruleHelp": "**Ranglisten:** Ordnungszahlen (_primo, secondo, terzo … undicesimo_) richten sich nach dem Nomen (_la prima edizione_). _È arrivata prima_ = wurde Erste, _al terzo posto_ = auf dem dritten Platz. Superlativ: _la canzone più allegra della classe_ (das fröhlichste Lied der Klasse)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Organizzate in classe un piccolo «Festival»: ognuno porta una canzone italiana (solo il titolo e il nome di chi canta, niente testo). Poi votate. Scrivi un breve articolo per il giornalino della scuola (70–90 parole): come avete votato e la classifica dei primi tre posti. Per ogni canzone scrivi una frase con il superlativo (la più …, la meno …) e perché.",
+   "promptHelp": "Veranstaltet in der Klasse ein kleines „Festival“: Alle bringen ein italienisches Lied mit (nur Titel und Name der Person, die singt, kein Liedtext). Dann stimmt ihr ab. Schreib einen kurzen Artikel für die Schülerzeitung (70–90 Wörter, auf Italienisch): wie ihr abgestimmt habt und die ersten drei Plätze. Schreib zu jedem Lied einen Satz mit Superlativ (la più …, la meno …) und warum.",
+   "explanation": "Controlla: (1) **Votazione:** spieghi come avete votato (giuria, punti, «televoto» in classe). (2) **Classifica:** primo, secondo e terzo posto con gli ordinali giusti (al terzo posto, è arrivata prima). (3) **Superlativo:** per ogni canzone una frase con «la più … / la meno …» e un perché. (4) **Niente testi:** solo titoli e nomi, nessuna parte del testo della canzone.",
+   "explanationHelp": "Prüfe selbst: (1) **Abstimmung:** erklärt, wie ihr abgestimmt habt. (2) **Rangliste:** erster, zweiter und dritter Platz mit den richtigen Ordnungszahlen. (3) **Superlativ:** zu jedem Lied ein Satz mit „la più … / la meno …“ und ein Grund. (4) **Keine Liedtexte:** nur Titel und Namen.",
+   "type": "open_answer",
+   "modelAnswer": "Il «Festival della 9B»\nVenerdì abbiamo organizzato il nostro Festival in classe. Ognuno ha portato una canzone italiana; poi abbiamo votato come al televoto: ognuno poteva dare tre punti. Al terzo posto è arrivata «Grazie dei fiori» di Nilla Pizzi: è la canzone più vecchia della classifica, ma è piaciuta anche ai ragazzi. Al secondo posto c’è la canzone che ha portato Mia: è la più allegra di tutte. Al primo posto, con 41 punti, c’è la canzone di Tommaso: per noi è la più bella, perché la musica è molto originale!",
+   "lines": 9
+  }
+ ],
+ "reading": {
+  "title": "Il Festival di Sanremo (nach Wikipedia, bearbeitet)",
+  "text": "Il Festival di Sanremo, chiamato anche Festival della canzone italiana, è un festival di musica che si svolge ogni anno nella città di Sanremo dal 1951. È uno degli eventi musicali più importanti e più vecchi d’Italia, e molte persone lo seguono in televisione e alla radio.\n\nLa prima edizione si è svolta il 29 gennaio 1951 nel salone delle feste del Casinò. C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare. Ha vinto Nilla Pizzi con «Grazie dei fiori». L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza. Nella storia del Festival non è mai più successo.\n\nDal 1977 il Festival si svolge al teatro Ariston (solo nel 1990 in un altro posto). Da più di quarant’anni va in onda tra l’inizio di febbraio e i primi giorni di marzo.\n\nAl Festival si presentano solo canzoni nuove, quasi sempre in italiano. Chi vota? Ci sono giurie di esperti, giurie del pubblico e il televoto: anche le persone a casa possono votare con il telefono. C’è una gara per gli artisti famosi («Big» o «Campioni») e una per i giovani («Nuove proposte»). Oltre al primo premio ci sono premi speciali, per esempio il Premio della critica.\n\nDal 1956, con alcune eccezioni, chi vince il Festival può rappresentare l’Italia all’Eurovision Song Contest. Anche l’Eurovision Song Contest è nato nel 1956, e proprio il Festival di Sanremo è stato il suo modello.\n\n**Parole utili:** si svolge = findet statt · l’evento = das Ereignis · l’edizione = die Ausgabe (eines Festivals) · il salone delle feste = der Festsaal · i cantanti = die Sängerinnen und Sänger · entusiasti = begeistert · in sala = im Saal · cenare = zu Abend essen · chiacchierare = plaudern · va in onda = wird gesendet · la giuria = die Jury · gli esperti = die Fachleute · il televoto = die Telefonabstimmung · la gara = der Wettbewerb · il premio = der Preis · la critica = die Kritik · le eccezioni = die Ausnahmen · rappresentare = vertreten · il modello = das Vorbild"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Wer kennt einen italienischen Song? Wo habt ihr ihn gehört?",
+   "Wie wird beim Eurovision Song Contest abgestimmt? Wie könnte man in der Klasse abstimmen?"
+  ]
+ }
+}

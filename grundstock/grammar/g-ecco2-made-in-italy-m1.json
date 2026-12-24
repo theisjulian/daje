@@ -1,0 +1,249 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-made-in-italy-m1",
+ "title": "Made in Italy: leggi e rispondi",
+ "language": "it",
+ "level": "A2",
+ "description": "Made in Italy · Made in Italy: leggi e rispondi · livello medio.",
+ "topics": [
+  "Made in Italy",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Made in Italy“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 20. Dezember 2026, Version 153912327: https://it.wikipedia.org/w/index.php?title=Made_in_Italy&oldid=153912327, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Made_in_Italy&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Storia“ (Bedeutung, „quattro A“, Ruf im Ausland, Gesetz von 2003 und Herkunftsregel, Export, erste Giornata nazionale 2024), gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Made_in_Italy&oldid=153912327",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Made_in_Italy&oldid=153912327",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Made in Italy",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-20"
+   }
+  }
+ ],
+ "estimatedMinutes": 17,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "made-in-italy"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Made in Italy; Konnektoren (perciò, comunque, non solo … ma anche, tutto sommato)"
+ },
+ "grammar": {
+  "topic": "ecco2-made-in-italy",
+  "topicTitle": "Made in Italy",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 21,
+  "rule": "**Collegare le idee:**\n| **non solo** … **ma anche** | _Il Made in Italy è **non solo** moda, **ma anche** cibo._ |\n| **perciò** | _Costa molto, **perciò** non lo compro._ |\n| **comunque** | _Non è italiano, **comunque** mi piace._ |\n| **da una parte** … **dall’altra** | _**Da una parte** è bello, **dall’altra** è caro._ |\n| **tutto sommato** | _**Tutto sommato** è una buona idea._ |",
+  "ruleHelp": "**Gedanken verbinden:** _non solo … ma anche_ (nicht nur … sondern auch), _perciò_ (deshalb), _comunque_ (trotzdem, jedenfalls), _da una parte … dall’altra_ (einerseits … andererseits), _tutto sommato_ (alles in allem)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Che cosa vuol dire «Made in Italy»?",
+   "evidence": "in italiano vuol dire «fatto in Italia»",
+   "promptHelp": "Was bedeutet „Made in Italy“?",
+   "explanation": "Solo disegnato in Italia non basta per la scritta.",
+   "explanationHelp": "Nur in Italien entworfen reicht für die Aufschrift nicht.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Fatto in Italia."
+    },
+    {
+     "id": "o2",
+     "text": "Disegnato in Italia."
+    },
+    {
+     "id": "o3",
+     "text": "Venduto in Italia."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q2",
+   "prompt": "Perché i produttori italiani usano la scritta «Made in Italy»?",
+   "evidence": "Soprattutto dagli anni Ottanta i produttori italiani la usano per difendere i loro prodotti dalle falsificazioni.",
+   "promptHelp": "Warum verwenden italienische Hersteller die Aufschrift?",
+   "explanation": "La legge del 2003 dice quando la scritta è permessa, non che è obbligatoria.",
+   "explanationHelp": "Das Gesetz von 2003 regelt, wann die Aufschrift erlaubt ist – nicht, dass sie Pflicht ist.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Per difendere i loro prodotti dalle falsificazioni."
+    },
+    {
+     "id": "o2",
+     "text": "Perché una legge del 2003 la vuole su ogni prodotto."
+    },
+    {
+     "id": "o3",
+     "text": "Per vendere i prodotti solo in Italia."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q3",
+   "prompt": "Le «quattro A»: abbina.",
+   "evidence": "Per questo si parla anche delle «quattro A»: Abbigliamento, Agroalimentare, Arredamento e Automobili.",
+   "promptHelp": "Die „vier A“: Ordne zu.",
+   "explanation": "Moda, cibo, arredamento e meccanica sono i quattro settori tradizionali. L’arte non è nell’elenco.",
+   "explanationHelp": "Mode, Essen, Einrichtung und Maschinenbau sind die vier traditionellen Bereiche; Kunst gehört nicht dazu.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "Abbigliamento",
+     "right": "la moda"
+    },
+    {
+     "id": "p2",
+     "left": "Agroalimentare",
+     "right": "il cibo"
+    },
+    {
+     "id": "p3",
+     "left": "Arredamento",
+     "right": "mobili e oggetti per la casa"
+    },
+    {
+     "id": "p4",
+     "left": "Automobili",
+     "right": "la meccanica"
+    }
+   ],
+   "distractors": [
+    "l’arte"
+   ]
+  },
+  {
+   "id": "q4",
+   "prompt": "Un prodotto disegnato in Italia e prodotto in un altro paese può avere la scritta «Made in Italy».",
+   "evidence": "Se un prodotto è solo pensato o disegnato in Italia e poi lo producono in un altro paese, la scritta non è permessa.",
+   "promptHelp": "Richtig oder falsch? Ein in Italien entworfenes, aber anderswo hergestelltes Produkt darf „Made in Italy“ tragen.",
+   "explanation": "Falso. Il prodotto deve essere fatto tutto in Italia, o l’ultima lavorazione importante deve essere in Italia.",
+   "explanationHelp": "Falsch. Das Produkt muss ganz in Italien hergestellt sein oder der letzte wichtige Verarbeitungsschritt muss dort stattfinden.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q5",
+   "prompt": "Chi scrive «Made in Italy» su un prodotto che non è fatto in Italia rischia la prigione.",
+   "evidence": "rischia fino a un anno di prigione",
+   "promptHelp": "Richtig oder falsch? Wer „Made in Italy“ auf ein nicht in Italien hergestelltes Produkt schreibt, riskiert Gefängnis.",
+   "explanation": "Vero. Lo dice una legge del 2003: fino a un anno di prigione.",
+   "explanationHelp": "Richtig. Laut einem Gesetz von 2003 bis zu einem Jahr Gefängnis.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q6",
+   "prompt": "In un forum per ragazzi Jonas scrive la sua opinione sul Made in Italy. Scegli il connettivo giusto.",
+   "promptHelp": "In einem Jugendforum schreibt Jonas seine Meinung zum Made in Italy. Wähle den passenden Konnektor.",
+   "explanation": "non solo … ma anche aggiunge; perciò dà la conseguenza; comunque = anche se è così; da una parte … dall’altra confronta due lati; tutto sommato chiude con un giudizio finale.",
+   "explanationHelp": "non solo … ma anche ergänzt; perciò nennt die Folge; comunque = trotzdem; da una parte … dall’altra stellt zwei Seiten gegenüber; tutto sommato fasst am Ende zusammen.",
+   "type": "gap_choice",
+   "text": "Per me il Made in Italy è importante [[g1]] per la moda, [[g2]] per il cibo.\nI prodotti italiani mi piacciono, ma spesso sono cari, [[g3]] non li compro sempre.\n[[g4]] sono di buona qualità, [[g5]] costano molto.\nIl mio zaino non è Made in Italy, [[g6]] mi piace molto.\n[[g7]], per me il Made in Italy è una buona scelta.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "non solo",
+      "perciò",
+      "tutto sommato"
+     ],
+     "answer": "non solo"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "ma anche",
+      "perciò",
+      "dall’altra"
+     ],
+     "answer": "ma anche"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "perciò",
+      "non solo",
+      "da una parte"
+     ],
+     "answer": "perciò"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "Da una parte",
+      "Perciò",
+      "Tutto sommato"
+     ],
+     "answer": "Da una parte"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "dall’altra",
+      "perciò",
+      "comunque"
+     ],
+     "answer": "dall’altra"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "comunque",
+      "perciò",
+      "non solo"
+     ],
+     "answer": "comunque"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "Tutto sommato",
+      "Non solo",
+      "Dall’altra"
+     ],
+     "answer": "Tutto sommato"
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Made in Italy (nach Wikipedia, bearbeitet)",
+  "text": "«Made in Italy» è un’espressione inglese: in italiano vuol dire «fatto in Italia». Questa scritta indica che un prodotto viene dall’Italia. Soprattutto dagli anni Ottanta i produttori italiani la usano per difendere i loro prodotti dalle falsificazioni.\n\nI settori tradizionali del Made in Italy sono quattro: la moda, il cibo, l’arredamento e la meccanica (automobili, macchine, navi). Per questo si parla anche delle «quattro A»: Abbigliamento, Agroalimentare, Arredamento e Automobili.\n\nAll’estero i prodotti italiani erano già famosi da tempo. Da un prodotto italiano molte persone si aspettavano una buona qualità, cura dei dettagli, fantasia nelle forme e una lunga durata.\n\nMa non tutti possono scrivere «Made in Italy» su un prodotto. Una legge del 2003 dice: chi scrive «Made in Italy» su un prodotto che non è fatto in Italia rischia fino a un anno di prigione. La scritta è permessa solo se il prodotto è fatto tutto in Italia, o se l’ultima lavorazione importante è avvenuta in Italia. Se un prodotto è solo pensato o disegnato in Italia e poi lo producono in un altro paese, la scritta non è permessa.\n\nOggi il Made in Italy è molto importante per le esportazioni italiane. Il 15 aprile 2024 c’è stata la prima giornata nazionale del Made in Italy.\n\n**Parole utili:** l’espressione = der Ausdruck · indica = zeigt an · i produttori = die Hersteller · difendere = schützen · le falsificazioni = die Fälschungen · il settore = der Bereich · l’arredamento = die Einrichtung, Möbel · la meccanica = der Maschinenbau · le navi = die Schiffe · l’abbigliamento = die Kleidung · agroalimentare = Lebensmittel- · all’estero = im Ausland · si aspettavano = erwarteten · la cura dei dettagli = die Liebe zum Detail · la durata = die Haltbarkeit · la legge = das Gesetz · rischia = riskiert · la prigione = das Gefängnis · permessa = erlaubt · la lavorazione = die Verarbeitung · è avvenuta = hat stattgefunden · le esportazioni = die Exporte · la giornata nazionale = der nationale Tag"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Welche italienischen Marken oder Produkte kennt ihr? Woran erkennt ihr, wo etwas hergestellt wurde?",
+   "Etiketten mitbringen: Wo steht „Made in …“?"
+  ]
+ }
+}

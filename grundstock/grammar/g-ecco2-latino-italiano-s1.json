@@ -1,0 +1,83 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-latino-italiano-s1",
+ "title": "Il latino mi aiuta?",
+ "language": "it",
+ "level": "A2",
+ "description": "Dal latino all’italiano · Il latino mi aiuta? · livello difficile.",
+ "topics": [
+  "Dal latino all’italiano",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Lingua italiana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 11. November 2026, Version 153320436: https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lingua_italiana&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung, „Dal latino volgare ai volgari italiani“ und „Latinismi“, gekürzt, einfachere Sätze; Placito capuano und Inschrift der Commodilla-Katakombe wie in der Voce zitiert (gemeinfrei). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Lingua italiana",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-11"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "latino-italiano"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Sprachreflexion: vom Lateinischen zum Italienischen (latino volgare, erste Zeugnisse, causa → cosa / causa)"
+ },
+ "grammar": {
+  "topic": "ecco2-latino-italiano",
+  "topicTitle": "Dal latino all’italiano",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 51,
+  "rule": "**Il latino aiuta:**\n- l’italiano viene dal **latino volgare**, il latino parlato;\n- molte parole si riconoscono: _causa → cosa, vitium → vezzo_;\n- a volte una parola latina dà **due** parole italiane: una «popolare», cambiata piano piano (_cosa, vezzo_), e una «dotta», presa più tardi dai libri (_causa, vizio_).",
+  "ruleHelp": "**Latein hilft:** Italienisch stammt vom **Vulgärlatein** ab, dem gesprochenen Latein. Viele Wörter erkennst du wieder (_causa → cosa_). Manchmal ergibt ein lateinisches Wort **zwei** italienische: ein „volkstümliches“, das sich langsam verändert hat (_cosa, vezzo_), und ein „gelehrtes“, später aus Büchern übernommenes (_causa, vizio_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Un compagno di classe non studia il latino e ti chiede: «Il latino ti aiuta con l’italiano?» Rispondi in 50–70 parole. Spiega da dove viene l’italiano e porta almeno due esempi del testo. Alla fine scrivi se per te il latino è utile e perché.",
+   "promptHelp": "Ein Mitschüler lernt kein Latein und fragt dich: „Hilft dir Latein beim Italienischen?“ Antworte in 50–70 Wörtern (auf Italienisch). Erkläre, woher das Italienische kommt, und nenne mindestens zwei Beispiele aus dem Text. Schreib am Ende, ob Latein für dich nützlich ist und warum.",
+   "explanation": "Controlla: (1) **Origine:** dici che l’italiano viene dal latino volgare (parlato). (2) **Esempi:** almeno due esempi veri del testo (causa → cosa, sao → so …). (3) **Opinione:** la tua risposta con un perché (perché, perciò, tutto sommato). (4) **Destinatario:** rispondi al compagno in modo semplice e chiaro.",
+   "explanationHelp": "Prüfe selbst: (1) **Herkunft:** Italienisch kommt vom Vulgärlatein. (2) **Beispiele:** mindestens zwei richtige Beispiele aus dem Text. (3) **Meinung:** deine Antwort mit Begründung. (4) **Adressat:** einfach und klar für den Mitschüler.",
+   "type": "open_answer",
+   "modelAnswer": "Sì, abbastanza! L’italiano viene dal latino volgare, il latino che le persone parlavano al tempo dei Romani. Per questo tante parole si riconoscono: nell’iscrizione di Commodilla «dicere» è «dire» e «secrita» è «segrete». Dal latino «causa» vengono addirittura due parole, «cosa» e «causa». Tutto sommato per me il latino è utile, perché spesso capisco una parola nuova senza il dizionario.",
+   "lines": 6
+  }
+ ],
+ "reading": {
+  "title": "Dal latino all’italiano (nach Wikipedia, bearbeitet)",
+  "text": "L’italiano è una lingua neolatina: viene dal latino volgare, cioè dal latino che le persone parlavano in Italia al tempo dei Romani. Con i secoli questa lingua è cambiata molto. Ma tra le lingue romanze l’italiano è, insieme al sardo, la lingua meno diversa dal latino.\n\nDopo la fine dell’Impero romano il latino scritto è rimasto la lingua della scuola e dell’amministrazione. Il latino parlato, invece, si è mescolato con le lingue dei popoli che vivevano in quelle zone: così sono nate le lingue neolatine, tra cui l’italiano. Nel Medioevo in Italia non c’era ancora una lingua comune: le persone parlavano tanti «volgari», molto diversi da una zona all’altra.\n\nUno dei primi documenti in volgare è il Placito capuano, del 960. È una sola frase: «Sao ko kelle terre per kelle fini que ki contene trenta anni le possette parte Sancti Benedicti.» Vuol dire: «So che quelle terre, nei confini qui descritti, per trent’anni sono state dei monaci di San Benedetto.» Qui ci sono già parole del volgare: «sao» (so), «ko» (che), «kelle» (quelle). Studi recenti vedono la prima frase in italiano in un’iscrizione a Roma, nella catacomba di Commodilla, degli anni 800–850: «NON DICERE ILLE SECRITA ABOCE», cioè «Non dire le cose segrete a voce alta».\n\nQuasi tutte le parole italiane vengono dal latino volgare. A volte dalla stessa parola latina sono nate due parole italiane: una è cambiata piano piano nella lingua parlata, l’altra è tornata più tardi dal latino dei libri. Così dal latino «causa» vengono sia «cosa» sia «causa», e dal latino «vitium» vengono sia «vezzo» sia «vizio».\n\n**Parole utili:** neolatina = romanisch · il latino volgare = das Vulgärlatein · i secoli = die Jahrhunderte · romanze = romanisch · il sardo = das Sardische · l’Impero romano = das Römische Reich · l’amministrazione = die Verwaltung · si è mescolato = hat sich vermischt · i popoli = die Völker · il Medioevo = das Mittelalter · comune = gemeinsam · il volgare = die Volkssprache · il documento = die Urkunde · i confini = die Grenzen · i monaci = die Mönche · l’iscrizione = die Inschrift · la catacomba = die Katakombe · segrete = geheim · il vezzo = die Angewohnheit · il vizio = das Laster"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Wer lernt Latein? Welche italienischen Wörter erkennt ihr aus dem Lateinunterricht?",
+   "Wie heißt „Wasser, Nacht, Auge“ auf Latein und auf Italienisch? (Im Wörterbuch nachschlagen.)"
+  ]
+ }
+}
