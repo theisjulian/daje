@@ -119,3 +119,15 @@ bearbeitet für die Übung (vereinfacht, daje)“; Lesetexte unter derselben Liz
 
 Nicht verwendet: it.wiktionary (vom Netz der Arbeitsumgebung nicht erreichbar) – deshalb keine weiteren Wortpaare wie *aqua → acqua*;
 Liedtexte (Inhaberregel); sanremo.rai.it (Rechte unklar).
+
+## Build 20 · Hörverstehen aus offen lizenzierten Quellen – Machbarkeit (24.12.2026, **nicht umgesetzt**)
+
+Geprüft am 24.12.2026 (nur Hosts, die im Netz der Arbeitsumgebung erlaubt sind; nichts umgangen):
+
+| Quelle | Lizenzaussage (wörtlich, URL) | Medien | Ergebnis |
+|---|---|---|---|
+| www.governo.it | https://www.governo.it/it/note-legali: „Salvo ove diversamente indicato, i contenuti pubblicati sul presente sito (testi, immagini, fotografie, video, ecc.) sono messi a disposizione con licenza CC-BY 3.0, il cui testo integrale è disponibile al seguente indirizzo: http://creativecommons.org/licenses/by/3.0/it/legalcode“ | **Videos** (Pressekonferenzen, Reden, Comunicazioni im Parlament): nur als YouTube-Einbettung (`youtube-nocookie.com`, im Netz gesperrt; App-seitig Drittanbieter-Anfrage). Auf diesen Medienseiten steht abweichend: „Immagini messe a disposizione con licenza CC-BY-NC-SA 3.0 IT“ (= „diversamente indicato“). **Audio**: nur Radiospots der „Campagne di comunicazione“ als MP3 auf www.governo.it (`/sites/governo.it/files/…mp3`, rund 60 Stück, je ≈ 30 s). | Nicht verwendbar: Videos nicht erreichbar und NC-SA; Radiospots ohne veröffentlichten Spot-Text (Seite beschreibt nur die Kampagne), mit durchgehendem Musikbett (ffmpeg silencedetect: keine Pause > 0,4 s unter −40 dB), teils mit Schauspielern/Moderatoren (z. B. Nancy Brilli, Carlo Conti), produziert von den jeweiligen Ministerien/Agenturen – Rechte an Musik und Stimmen nicht ausdrücklich geklärt; 30 s sind für Abitur Teil A (mehrminütige Texte) zu kurz. |
+| www.senato.it | https://www.senato.it/guida-al-sito/avviso-legale: CC-BY 3.0 IT, aber „garantendo l'integrità degli elementi riprodotti“ und „È fatto divieto di modificare le informazioni testuali, come anche gli elementi multimediali“ | Video auf webtv.senato.it (im Netz nicht erlaubt) | Nicht verwendbar: Kürzen verboten, Medien nicht erreichbar. |
+| www.camera.it | Avviso legale liegt auf comunicazione.camera.it (im Netz gesperrt) – Lizenz nicht prüfbar | Video auf webtv.camera.it (gesperrt) | Nicht verwendbar. |
+
+Folge: keine Hörpakete gebaut, keine Medien ins Repo aufgenommen.

@@ -1178,3 +1178,10 @@ IDs unverändert, alle geänderten Pakete `reviewStatus: unchecked`. Neuer Test 
   eine Aufgabe zur indirekten Rede II (Sätze aus dem Text) die frühere q4.
 - **Offen:** fachliche Freigabe der `unchecked`-Pakete; die übrigen breiten Konjugationstabellen scrollen auf dem iPhone weiterhin waagrecht
   (bewusst nicht angefasst).
+
+### 7k-b20-hoeren · Build 20: Hörverstehen Kl. 10–13 aus offen lizenzierten Quellen – Machbarkeit, nicht gebaut (24.12.2026)
+- **Ergebnis Phase 1:** nicht sauber machbar → nichts gebaut (Inhaberregel: keine Aufgaben ohne belegbaren Hörtext, vgl. 6f/Entfernung der Pakete ohne Transkript). Lizenzen und Belege: `uebergabe/QUELLEN-LIZENZEN.md`, Abschnitt Build 20.
+- **Technik wäre da:** Lokales Audio spielt die App schon (`views.js` `<audio>` mit `localMedia`, Tempo 0,8×/1×, Mini-Leiste ±5 s, „Stelle noch einmal hören“ über `evidenceAt`). Achtung für später: `sw.js` lässt Anfragen mit `Range`-Kopf durch (`req.headers.has('range')` → kein Cache) – Safari/iOS lädt Audio per Range, offline spielt eine MP3 deshalb nur, wenn der Service Worker Range-Antworten aus dem Cache bildet (eigener Umbau + Offline-Test).
+- **Blocker:** governo.it-Videos nur über YouTube (gesperrt, Drittanbieter, auf den Medienseiten CC-BY-NC-SA); direkt gehostet sind nur ≈ 30-s-Radiospots ohne veröffentlichten Text, mit Musikbett und teils Prominenten-Stimmen; senato.it verbietet Veränderung (kein Kürzen), camera.it nicht erreichbar.
+- **Was der Inhaber tun könnte:** (1) eine Quelle mit amtlichem Wortlaut UND direkt herunterladbarem Audio freigeben/erlauben (z. B. Host der Senats-/Kammer-Webtv, wenn deren Lizenz Ausschnitte erlaubt; oder RaiPlay Sound nur mit ausdrücklicher Erlaubnis); (2) eigene Aufnahmen: Lehrkraft liest einen offen lizenzierten Text (z. B. governo.it-Pressemitteilung, CC BY 3.0) ein – Transkript = Quelltext, Weg existiert schon (CILS-Hören, `transcriptPublic: true`); (3) Radiospots nur nach Rückfrage bei notelegali@governo.it zu Musik/Stimmen und mit Spot-Text durch die Lehrkraft am Audio geprüft.
+- Startseiten-Hinweis „Hörverstehen im Abiturformat ist noch im Aufbau“ bleibt bewusst stehen.
