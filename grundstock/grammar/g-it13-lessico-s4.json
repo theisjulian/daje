@@ -1,0 +1,137 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-lessico-s4",
+ "title": "Rendi più scorrevole",
+ "language": "it",
+ "level": "B2",
+ "description": "Lessico tematico e registro · Rendi più scorrevole · livello difficile.",
+ "topics": [
+  "Lessico tematico e registro",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Sesto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 · Wortfelder der Abiturthemen, Nominalstil, Redemittel für Analyse und Kommentar, Redewendungen, Verben des Sagens"
+ },
+ "grammar": {
+  "topic": "it13-lessico",
+  "topicTitle": "Lessico tematico e registro",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 34,
+  "rule": "**Per l’analisi del testo:** _Il testo **tratta di** … · L’autore **sostiene che** … · **mette in evidenza** … · Nella prima parte … / Nella seconda parte …_\n**Per il commento:** _**A mio avviso** … · **Da un lato** …, **dall’altro** … · Inoltre … · Tuttavia … · **Per quanto riguarda** … · Bisogna **prendere in considerazione** … · **In conclusione** …_\n**Invece di «dire»:**\n| affermare, sostenere | dire con convinzione (una tesi) |\n| dichiarare | dire in modo ufficiale |\n| ammettere | riconoscere una cosa spiacevole |\n| negare | dire che una cosa non è vera |\n| promettere | dire che si farà qualcosa |\n| aggiungere | dire ancora una cosa |\n| spiegare | dire come o perché |\n**Stile nominale** (tipico dei testi scritti): _perché i negozi chiudono_ → _a causa della **chiusura** dei negozi_ · _dopo che è stato eletto il sindaco_ → _dopo l’**elezione** del sindaco_ · _per migliorare i trasporti_ → _per il **miglioramento** dei trasporti_.\n**Stile nominale o stile verbale?** Lo stile nominale è adatto a titoli, scalette, testi informativi brevi. Nel riassunto, nel commento e nel colloquio troppi sostantivi rendono il testo pesante: lì si preferisce lo **stile verbale** (_a causa dell’aumento dei prezzi_ → _perché i prezzi aumentano_).\n**Modi di dire:** _In bocca al lupo!_ (si dice prima di un esame; si risponde: _Crepi!_) · _Non vedo l’ora._ · _Costa un occhio della testa._ · _È un gioco da ragazzi._ · _Acqua in bocca!_",
+  "ruleHelp": "**Textanalyse:** _Il testo tratta di …_ (handelt von), _L’autore sostiene che …_ (vertritt die Auffassung), _mette in evidenza …_ (hebt hervor). Achtung: _il testo **tratta di**_, aber _**si tratta di** un articolo_ (es handelt sich um) – nie „il testo si tratta di“.\n**Kommentar:** _A mio avviso_ (meiner Meinung nach), _Da un lato … dall’altro_ (einerseits … andererseits), _Per quanto riguarda_ (was … betrifft), _In conclusione_ (abschließend). „Laut dem Autor“ = **secondo** l’autore (nicht „dopo“).\n**Statt immer „dire“:** affermare / sostenere (behaupten, die These vertreten), dichiarare (offiziell erklären), ammettere (zugeben), negare (bestreiten), promettere (versprechen), aggiungere (hinzufügen), spiegare (erklären).\n**Nominalstil** macht Texte sachlicher: Verb → Nomen (_chiudere → la chiusura, eleggere → l’elezione, migliorare → il miglioramento, uscire → l’uscita, vendere → la vendita_).\n**Nominal- oder Verbalstil?** Nominalstil passt zu Überschriften, Stichwortzetteln und kurzen Sachtexten. In Zusammenfassung, Kommentar und Kolloquium wirken zu viele Nomen schwerfällig – dort ist der **Verbalstil** besser (_a causa dell’aumento dei prezzi_ → _perché i prezzi aumentano_).\n**Redewendungen** nicht wörtlich übersetzen: _In bocca al lupo!_ = Viel Glück! · _Costa un occhio della testa._ = Das kostet ein Vermögen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Stile verbale: queste frasi di un riassunto sono troppo «nominali». Riscrivi la parte tra virgolette («…») con un verbo. Comincia con le parole tra parentesi.",
+   "promptHelp": "Verbalstil: Diese Sätze aus einer Zusammenfassung sind zu „nominal“. Schreibe den Teil in Anführungszeichen («…») mit einem Verb um. Beginne mit den Wörtern in Klammern.",
+   "explanation": "Stile verbale: preposizione + sostantivo → congiunzione + verbo (dopo l’approvazione → dopo che è stata approvata; a causa dell’aumento → poiché aumentano; per la riduzione → per ridurre; nonostante la crescita → anche se è cresciuto). Il testo diventa più chiaro e più vicino al parlato: utile nel riassunto e nel colloquio.",
+   "explanationHelp": "Verbalstil: Präposition + Nomen → Konjunktion + Verb (dopo l’approvazione → dopo che è stata approvata; a causa dell’aumento → poiché aumentano; per la riduzione → per ridurre; nonostante la crescita → anche se è cresciuto). Der Text wird klarer und mündlicher – gut für Zusammenfassung und Kolloquium.",
+   "type": "sentence_completion",
+   "items": [
+    {
+     "id": "s1",
+     "start": "«Dopo l’approvazione della legge» molte scuole hanno cambiato le regole. (dopo che …)",
+     "acceptedAnswers": [
+      "dopo che la legge è stata approvata",
+      "dopo che hanno approvato la legge",
+      "dopo che è stata approvata la legge"
+     ],
+     "modelAnswer": "Dopo che la legge è stata approvata, molte scuole hanno cambiato le regole."
+    },
+    {
+     "id": "s2",
+     "start": "«A causa dell’aumento degli affitti» molti abitanti lasciano il centro. (poiché …)",
+     "acceptedAnswers": [
+      "poiché gli affitti aumentano",
+      "poiché gli affitti sono aumentati",
+      "poiché aumentano gli affitti"
+     ],
+     "modelAnswer": "Poiché gli affitti aumentano, molti abitanti lasciano il centro."
+    },
+    {
+     "id": "s3",
+     "start": "«Per la riduzione del traffico» il comune ha chiuso il centro alle auto. (per …)",
+     "acceptedAnswers": [
+      "per ridurre il traffico"
+     ],
+     "modelAnswer": "Per ridurre il traffico il comune ha chiuso il centro alle auto."
+    },
+    {
+     "id": "s4",
+     "start": "«Al momento della partenza» molti emigrati pensavano di tornare presto. (quando …)",
+     "acceptedAnswers": [
+      "quando partivano",
+      "quando sono partiti",
+      "quando partirono"
+     ],
+     "modelAnswer": "Quando partivano, molti emigrati pensavano di tornare presto."
+    },
+    {
+     "id": "s5",
+     "start": "«Nonostante la crescita del numero dei turisti» i servizi non sono migliorati. (anche se …)",
+     "acceptedAnswers": [
+      "anche se il numero dei turisti è cresciuto",
+      "anche se il numero dei turisti cresce",
+      "anche se i turisti sono aumentati"
+     ],
+     "modelAnswer": "Anche se il numero dei turisti è cresciuto, i servizi non sono migliorati."
+    },
+    {
+     "id": "s6",
+     "start": "«In seguito alla chiusura della miniera» il paese si è svuotato. (dopo che …)",
+     "acceptedAnswers": [
+      "dopo che la miniera ha chiuso",
+      "dopo che la miniera è stata chiusa",
+      "dopo che hanno chiuso la miniera"
+     ],
+     "modelAnswer": "Dopo che la miniera è stata chiusa, il paese si è svuotato."
+    },
+    {
+     "id": "s7",
+     "start": "«Con l’introduzione del biglietto unico» viaggiare in treno è diventato più semplice. (da quando …)",
+     "acceptedAnswers": [
+      "da quando è stato introdotto il biglietto unico",
+      "da quando hanno introdotto il biglietto unico",
+      "da quando c’è il biglietto unico"
+     ],
+     "modelAnswer": "Da quando è stato introdotto il biglietto unico, viaggiare in treno è diventato più semplice."
+    },
+    {
+     "id": "s8",
+     "start": "«Per la mancanza di insegnanti» alcune classi non hanno lezione. (perché …)",
+     "acceptedAnswers": [
+      "perché mancano insegnanti",
+      "perché mancano gli insegnanti",
+      "perché non ci sono abbastanza insegnanti"
+     ],
+     "modelAnswer": "Perché mancano insegnanti, alcune classi non hanno lezione."
+    }
+   ]
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

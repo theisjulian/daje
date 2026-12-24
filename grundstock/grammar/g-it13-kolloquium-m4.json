@@ -1,0 +1,87 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-kolloquium-m4",
+ "title": "Turismo responsabile (Themenfeld Il turismo)",
+ "language": "it",
+ "level": "B2",
+ "description": "Colloquio: preparare la relazione breve · Turismo responsabile (Themenfeld Il turismo) · livello medio.",
+ "topics": [
+  "Colloquio: preparare la relazione breve",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben, Gliederungshilfe und Checkliste: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Voce „Iperturismo“, Abschnitt „Proposta della UNWTO“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Oktober 2026, Version 153000686: https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Iperturismo&action=history). Wörtlich, Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Iperturismo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 4,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Sprechen"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "kolloquium"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprechen (Kolloquiumsprüfung): Kurzreferat zu einem Themenfeld vorbereiten, frei vortragen und auf Nachfragen reagieren; Themenfelder Abitur 2027"
+ },
+ "grammar": {
+  "topic": "it13-kolloquium",
+  "topicTitle": "Colloquio: preparare la relazione breve",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 94,
+  "rule": "**Il colloquio all’esame:** circa 30 minuti di preparazione, poi una relazione breve (circa 10 minuti) e un colloquio con la commissione.\n- **Scaletta:** solo parole chiave, non frasi intere. Non si legge: si parla.\n- **Struttura:** introduzione (tema e materiale) – presentazione del materiale – collegamenti con il Themenfeld e con l’Italia di oggi – la vostra opinione – conclusione.\n- **Segnali per chi ascolta:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Domande della commissione:** ascoltate bene, rispondete in modo diretto e poi motivate con un esempio.\n- Nel colloquio contano circa 60 % lingua e capacità di dialogo, 40 % contenuto.",
+  "ruleHelp": "**Das Kolloquium im Abitur:** etwa 30 Minuten Vorbereitung, dann ein Kurzreferat (etwa 10 Minuten) und ein Gespräch mit dem Prüfungsausschuss.\n- **Stichwortzettel:** nur Schlüsselwörter, keine ganzen Sätze. Nicht ablesen, sondern frei sprechen.\n- **Aufbau:** Einleitung (Thema und Material) – Material vorstellen – Bezüge zum Themenfeld und zum heutigen Italien – eigene Meinung – Schluss.\n- **Signale für die Zuhörer:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Nachfragen:** genau zuhören, direkt antworten, dann mit einem Beispiel begründen.\n- Im Kolloquium zählen etwa 60 % Sprache und Gesprächsfähigkeit, 40 % Inhalt."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Il tema della vostra relazione è: «Turismo sì, ma come? Sfide e soluzioni». Come spunto ricevete un elenco di strategie dell’Organizzazione Mondiale del Turismo contro il sovraffollamento. Preparate la scaletta della relazione (circa 10 minuti): scegliete tre strategie, spiegatele con esempi e valutatele.",
+   "promptHelp": "Thema eures Kurzreferats: „Tourismus ja, aber wie? Herausforderungen und Lösungen“. Als Impuls bekommt ihr eine Liste von Strategien der Welttourismusorganisation gegen Übertourismus. Erstellt den Stichwortzettel (etwa 10 Minuten): Wählt drei Strategien, erklärt sie mit Beispielen und bewertet sie.",
+   "explanation": "Controlla: (1) **Contenuto:** tre strategie spiegate con parole vostre ed esempi (anche da altri testi che conoscete, come Bruges o Amsterdam); vantaggi e limiti; opinione; ruolo del turista. Non inventate dati. (2) **Scaletta:** parole chiave, numerate, niente frasi da leggere. (3) **Lingua:** passaggi preparati; lessico del turismo (bassa stagione, flussi turistici, residenti, affitti brevi, sostenibile). Allenatevi a voce alta con il timer.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** drei Strategien in eigenen Worten mit Beispielen (auch aus anderen Texten, z. B. Brügge oder Amsterdam); Vor- und Nachteile; Meinung; Rolle der Reisenden. Keine Zahlen erfinden. (2) **Stichwortzettel:** Schlüsselwörter, nummeriert, keine Sätze zum Ablesen. (3) **Sprache:** Überleitungen vorbereitet; Tourismuswortschatz (bassa stagione, flussi turistici, residenti, affitti brevi, sostenibile). Laut mit Stoppuhr üben.",
+   "type": "open_answer",
+   "modelAnswer": "1. Introduzione: tema – sovraffollamento turistico (iperturismo); materiale – 11 strategie UNWTO\n2. Problema in breve: troppi turisti → affitti alti, abitanti via, negozi per turisti (es. Venezia)\n3. Strategia 1 – dispersione nello spazio: altri quartieri, borghi vicini; es. Amsterdam: zone meno conosciute\n4. Strategia 2 – dispersione nel tempo: bassa stagione, orari diversi; vantaggio: meno code / limite: scuole, ferie\n5. Strategia 3 – benefici per le comunità locali: negozi e guide del posto, case per residenti; es. Bruges: limiti agli affitti brevi\n6. Opinione: strategia 3 la più importante → turismo utile a chi ci vive; anche noi turisti: viaggiare fuori stagione, treno, rispetto\n7. Conclusione: turismo = risorsa, se gestito; domanda: avete mai visitato un luogo troppo affollato?",
+   "lines": 12
+  },
+  {
+   "id": "q2",
+   "prompt": "La commissione vi chiede: «Alcune città fanno pagare un biglietto d’ingresso ai turisti giornalieri. Che cosa ne pensate?» Preparate una risposta di quattro o cinque frasi.",
+   "promptHelp": "Der Ausschuss fragt: „Manche Städte verlangen von Tagestouristen Eintritt. Was haltet ihr davon?“ Bereitet eine Antwort aus vier oder fünf Sätzen vor (auf Italienisch).",
+   "explanation": "Controlla: (1) **Contenuto:** argomenti a favore e contro, una posizione finale, collegamento con le strategie del materiale (dispersione temporale, benefici per le comunità locali). Non serve conoscere cifre o nomi di città: se li citate, siano sicuri. (2) **Lingua del dialogo:** Da un lato… dall’altro…, temo che + congiuntivo, Secondo me… solo se…, passivo (vengono usati).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Argumente dafür und dagegen, eine Position am Ende, Bezug zu den Strategien im Material (zeitliche Verteilung, Nutzen für die Bewohner). Zahlen oder Städtenamen sind nicht nötig; wenn, dann nur sichere. (2) **Gesprächssprache:** Da un lato… dall’altro…, temo che + Konjunktiv, Secondo me… solo se…, Passiv (vengono usati).",
+   "type": "open_answer",
+   "modelAnswer": "Da un lato capisco questa misura: chi visita una città per poche ore usa strade, servizi e trasporti, ma spende poco, e i costi restano agli abitanti. Un biglietto può anche aiutare a distribuire meglio i visitatori nei giorni meno affollati. Dall’altro lato temo che una città diventi così ancora di più un museo o un parco a pagamento. Secondo me il biglietto può funzionare solo se i soldi vengono usati davvero per chi ci vive, per esempio per le case o i trasporti dei residenti.",
+   "lines": 6
+  }
+ ],
+ "reading": {
+  "title": "Iperturismo (Wikipedia, estratto): la proposta della UNWTO",
+  "text": "Come soluzione per gestire e limitare il sovraffollamento turistico nelle città, l’organizzazione Mondiale del Turismo (UNWTO) ha elaborato 11 possibili strategie:\n\npromuovere la dispersione dei visitatori all’interno della città e oltre\n\npromuovere la dispersione temporale dei visitatori\n\nstimolare nuovi itinerari e attrazioni\n\nrivedere e adattare la regolamentazione\n\nmigliorare la segmentazione dei visitatori\n\ngarantire alle comunità locali benefici dal turismo\n\ncreare esperienze in città sia per residenti che per visitatori\n\nmigliorare le infrastrutture e le strutture della città\n\ncomunicare con e coinvolgere gli stakeholder locali\n\ncomunicare con e coinvolgere i visitatori\n\ncontrollare la risposta alle misure"
+ },
+ "reviewStatus": "unchecked"
+}

@@ -1,0 +1,98 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-scrittura-s2",
+ "title": "Luigi Pirandello, «Ciàula scopre la luna» (Themenfeld L’Italia nazione d’arte e cultura)",
+ "language": "it",
+ "level": "B2",
+ "description": "Teil B: comprensione, analisi, produzione · Luigi Pirandello, «Ciàula scopre la luna» (Themenfeld L’Italia nazione d’arte e cultura) · livello difficile.",
+ "topics": [
+  "Teil B: comprensione, analisi, produzione",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben, Musterlösungen und Checklisten: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Luigi Pirandello, „Ciàula scopre la Luna“ (1912), aus: Novelle per un anno, Band VIII „Dal naso al cielo“, Firenze, Bemporad, 1925. Textgrundlage: Wikisource (it.wikisource.org), Version 3797042: https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042, abgerufen am 24.12.2026. Gemeinfrei: Luigi Pirandello ist 1936 gestorben (mehr als 70 Jahre). Schluss der Novelle ab „Giungevano da lontano“, wörtlich; Schreibweise der Ausgabe beibehalten (ajutare, bujo), Apostrophe typografisch vereinheitlicht. Premessa und Worterklärungen (Annotazioni): eigene Zusammenstellung (daje).",
+   "url": "https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042",
+    "author": "Luigi Pirandello (1867–1936)",
+    "title": "Ciàula scopre la Luna",
+    "site": "it.wikisource.org",
+    "date": "1912"
+   }
+  }
+ ],
+ "estimatedMinutes": 5,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Schreiben"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "scrittura"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Schreiben und Leseverstehen (Abitur Teil B): authentische Sach- und literarische Texte zusammenfassen, analysieren, kommentieren und kreativ weiterschreiben; Themenfelder Abitur 2027: 3 L’individuo e la società, 4 L’Italia nazione d’arte e cultura, 5 Il turismo · nur eA",
+  "niveau": "eA"
+ },
+ "grammar": {
+  "topic": "it13-scrittura",
+  "topicTitle": "Teil B: comprensione, analisi, produzione",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 82,
+  "rule": "**Teil B all’esame:** un testo autentico (articolo o brano letterario) e tre compiti.\n- **B.1 Riassumete** (30 %): le idee principali, con parole vostre, al presente, senza citazioni e senza opinioni.\n- **B.2 Analizzate** (40 %): come è fatto il testo, *tenendo conto anche della lingua e dello stile*. Ogni affermazione con un esempio dal testo.\n- **B.3 Scegliete** (30 %) uno dei due temi: commento, lettera, testo creativo. Restate sul tema e usate il registro giusto.\n- Testo d’esame: circa 400–500 parole nel gA, 600–700 nell’eA. Per i vostri testi non c’è un numero di parole.\n- Valutazione dei testi: circa 40 % contenuto, 60 % lingua.",
+  "ruleHelp": "**Teil B im Abitur:** ein authentischer Text (Sachtext oder Literatur) und drei Aufgaben.\n- **B.1 Riassumete** (30 %): Hauptgedanken in eigenen Worten, im Präsens, ohne Zitate und ohne Meinung.\n- **B.2 Analizzate** (40 %): Wie ist der Text gemacht – *auch mit Blick auf Sprache und Stil*. Jede Aussage mit Beleg.\n- **B.3 Scegliete** (30 %) eines von zwei Themen: Kommentar, Brief, kreativer Text. Beim Thema und im passenden Register bleiben.\n- Prüfungstext: etwa 400–500 Wörter im gA, 600–700 im eA. Für eure Texte gibt es keine Wortzahl.\n- Bewertung der Texte: etwa 40 % Inhalt, 60 % Sprache."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "**B.1** Riassumete il brano. (30 %)",
+   "promptHelp": "**B.1** Fasst den Auszug auf Italienisch zusammen. (30 %)",
+   "explanation": "Controlla: (1) **Contenuto:** il carico e la crudeltà di zi’ Scarda, la salita faticosa, la paura del buio, la scoperta della luce e della luna, il pianto e la liberazione dalla paura e dalla stanchezza. (2) **Parole vostre:** non riprendete le immagini di Pirandello («occhio chiaro», «oceano di silenzio»): raccontate i fatti con parole semplici. Niente interpretazioni. (3) **Lingua:** presente, ordine cronologico con connettivi (ma, solo, quando, ora), pronomi chiari.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** die Last und Zi’ Scardas Härte, der mühsame Aufstieg, die Angst vor der Dunkelheit, das Entdecken des Lichts und des Mondes, das Weinen und die Befreiung von Angst und Müdigkeit. (2) **Eigene Worte:** Pirandellos Bilder nicht übernehmen, die Handlung schlicht erzählen; keine Deutung. (3) **Sprache:** Präsens, zeitliche Abfolge mit Konnektoren (ma, solo, quando, ora), eindeutige Pronomen.",
+   "type": "open_answer",
+   "modelAnswer": "Il brano racconta la fine della novella. In fondo alla zolfara zi’ Scarda carica sulle spalle di Ciàula un peso enorme; il ragazzo, sfinito, lo prega di smettere, ma il vecchio continua e lo insulta. Ciàula comincia a salire la lunga scala che porta all’uscita. È stanchissimo, ma lo spinge soprattutto la paura del buio della notte che lo aspetta fuori. Con la testa piegata sotto il carico non riesce a vedere l’apertura in alto. Solo negli ultimi scalini si accorge di una luce d’argento sempre più forte. Quando esce all’aperto, resta senza parole: il carico gli cade dalle spalle e davanti a lui c’è la luna. Ciàula sapeva che esisteva, ma non le aveva mai dato importanza; ora la scopre davvero. Si siede, la guarda incantato e piange di consolazione: davanti alla luna non ha più paura e non sente più la stanchezza.",
+   "lines": 9
+  },
+  {
+   "id": "q2",
+   "prompt": "**B.2** Analizzate come Pirandello presenta la scoperta della luna da parte di Ciàula, tenendo conto anche della lingua e dello stile. (40 %)",
+   "promptHelp": "**B.2** Analysiert, wie Pirandello Ciàulas Entdeckung des Mondes darstellt – auch mit Blick auf Sprache und Stil (auf Italienisch). (40 %)",
+   "explanation": "Controlla: (1) **Contenuto:** contrasto buio/luce e fatica/liberazione, crudeltà del lavoro e disumanizzazione di Ciàula, la salita come rinascita, la luna come epifania, il punto di vista di Ciàula. Ogni affermazione con un esempio dal testo. (2) **Lingua e stile del testo:** ripetizioni, metafore («ventre della montagna», «occhio chiaro»), similitudini, ritmo (frasi brevi e frase finale lunga), posizione del soggetto, esclamazioni, discorso indiretto libero; spiegate sempre l’effetto. (3) **Lingua:** lessico dell’analisi letteraria (il narratore, il ritmo, la metafora, sottolinea, fa pensare a), citazioni brevi tra «», connettivi testuali (prima, poi, infine, proprio).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Gegensatz Dunkel/Licht und Mühe/Befreiung, Härte der Arbeit und Entmenschlichung Ciàulas, der Aufstieg als Wiedergeburt, der Mond als Epiphanie, Ciàulas Perspektive. Jede Aussage mit Beleg. (2) **Sprache und Stil des Textes:** Wiederholungen, Metaphern, Vergleiche, Rhythmus (kurze Sätze, langer Schlusssatz), Stellung des Subjekts, Ausrufe, erlebte Rede; immer die Wirkung erklären. (3) **Sprache:** Wortschatz der Literaturanalyse, kurze Zitate in «», Textkonnektoren (prima, poi, infine, proprio).",
+   "type": "open_answer",
+   "modelAnswer": "Il brano è costruito come un passaggio dal buio alla luce. La prima parte è dominata dai rumori e dalla fatica: gli «stridori e i tonfi cadenzati della pompa», il carico «enorme», le gambe che tremano. Ciàula è quasi una bestia da soma; zi’ Scarda lo chiama «carogna» e continua a caricare. Il narratore sottolinea che Ciàula non ha mai pensato «che si potesse aver pietà del suo corpo»: il lavoro nella zolfara lo ha privato di ogni coscienza di sé.\nLa salita è descritta in modo molto lento, quasi al rallentatore. La ripetizione «su, su, su, dal ventre della montagna» imita la fatica dei passi; la metafora del «ventre» fa pensare a una nascita. Ciàula esce infatti dalla terra come se nascesse una seconda volta.\nPoi la luce entra nel testo a poco a poco: la buca è «un occhio chiaro», la «chiarìa cresceva, cresceva sempre più». La domanda brevissima «Possibile?» e le frasi corte segnano la sorpresa. Nella frase centrale, «Grande, placida, come in un fresco, luminoso oceano di silenzio, gli stava di faccia la Luna», il soggetto è messo alla fine: anche il lettore deve aspettare, come Ciàula, prima di «vedere» la luna.\nAlla fine il ritmo cambia. Le esclamazioni e le ripetizioni («Eccola, eccola là, eccola là, la Luna.... C’era la Luna! la Luna!») riproducono la voce interiore di Ciàula (discorso indiretto libero). L’ultima frase, lunghissima, accumula sentimenti positivi («gran conforto», «grande dolcezza») e si chiude sullo «stupore». La luna è «ignara» di lui, ma proprio la sua indifferenza gli dà pace: la scoperta è un’epifania, un momento in cui un uomo umiliato scopre per la prima volta la bellezza del mondo.",
+   "lines": 20
+  },
+  {
+   "id": "q3",
+   "prompt": "**B.3** Scegliete uno dei seguenti temi. (30 %) **3.1** Seduto sul suo carico, davanti alla luna, Ciàula pensa. Scrivete il suo monologo interiore: che cosa prova, che cosa ricorda, che cosa cambia per lui in quel momento? **3.2** «Sì, egli sapeva, sapeva che cos’era; ma come tante cose si sanno, a cui non si è dato mai importanza.» Commentate questa frase: può capitare anche a noi di «scoprire» all’improvviso qualcosa che conoscevamo da sempre? Fate riferimento al testo e alla vostra esperienza.",
+   "promptHelp": "**B.3** Wählt eines der beiden Themen (auf Italienisch). (30 %) **3.1** Kreativ: Ciàula sitzt auf seiner Last vor dem Mond. Schreibt seinen inneren Monolog: Was fühlt er, woran erinnert er sich, was ändert sich in diesem Moment für ihn? **3.2** Kommentar zum Satz „Sì, egli sapeva…“: Kann es auch uns passieren, dass wir plötzlich etwas „entdecken“, das wir schon immer kannten? Mit Bezug auf den Text und auf eigene Erfahrungen.",
+   "explanation": "Controlla: (1) **Contenuto:** per il monologo (3.1): coerenza con il testo e con la premessa (zolfara, zi’ Scarda, paura del buio, mani nere, la luna «ignara»), i pensieri e i sentimenti di Ciàula, un cambiamento interiore; per il commento (3.2): spiegazione della frase, collegamento con la scoperta di Ciàula, esempi personali concreti, una conclusione. (2) **Tipo di testo:** monologo interiore in prima persona, al presente, con frasi brevi, domande, ripetizioni (come pensieri che scorrono); commento con introduzione, argomenti e conclusione. (3) **Lingua:** alternanza di tempi (presente, imperfetto, futuro), congiuntivo dopo «come se», lessico delle emozioni e della percezione. Il modello mostra il tema 3.1. All’esame scegliete un solo tema.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** beim inneren Monolog (3.1): stimmig zum Text und zur Premessa (Schwefelgrube, Zi’ Scarda, Angst vor der Dunkelheit, schwarze Hände, der „ahnungslose“ Mond), Ciàulas Gedanken und Gefühle, eine innere Veränderung; beim Kommentar (3.2): den Satz erklären, Verbindung zu Ciàulas Entdeckung, konkrete eigene Beispiele, ein Fazit. (2) **Textsorte:** innerer Monolog in der Ich-Form, im Präsens, mit kurzen Sätzen, Fragen, Wiederholungen (wie fließende Gedanken); Kommentar mit Einleitung, Argumenten und Schluss. (3) **Sprache:** Zeitenwechsel (Präsens, Imperfetto, Futur), Konjunktiv nach „come se“, Wortschatz der Gefühle und Wahrnehmung. Das Muster zeigt Thema 3.1. Im Abitur wählt ihr nur ein Thema.",
+   "type": "open_answer",
+   "modelAnswer": "(3.1) La Luna. È la Luna, questa. La conoscevo, sì, la vedevo qualche volta tornando al paese, ma non l’avevo mai guardata. Non avevo tempo. Su, giù, su, giù, con il sacco sulle spalle, tutto il giorno, e la sera a dormire come un cane sulla paglia.\nAvevo paura di uscire. Avevo paura del buio, di quel buio nero e vuoto della notte in cui è morto il figlio di zi’ Scarda. E invece fuori non c’è il buio. C’è questa luce d’argento, fresca, che non fa male agli occhi. Le mani sono nere di zolfo, ma nella luce sembrano quasi pulite.\nIl carico è caduto. Non lo raccolgo. Per un momento non sono più la bestia di zi’ Scarda. Lei, lassù, non sa niente di me, non sa della zolfara, delle gambe che tremavano, delle parolacce. Non mi chiede niente. Sale piano piano e illumina tutto: i monti, la valle, anche me.\nPerché piango? Non sono triste. È come se qualcuno, per la prima volta, mi facesse una carezza. Domani tornerò giù, lo so. Ma adesso so anche che, quando uscirò di notte, la troverò qui. E non avrò più paura.",
+   "lines": 16
+  }
+ ],
+ "reading": {
+  "title": "Luigi Pirandello: Ciàula scopre la luna (1912), finale",
+  "text": "*Premessa (daje): Ciàula è un «caruso», un giovane che porta a spalla lo zolfo fuori da una zolfara siciliana per il vecchio picconiere zi’ Scarda. Gli altri ridono di lui e lo considerano sciocco. Sottoterra, nelle gallerie, non ha mai paura; ha paura invece del buio della notte, da quando una sera lo scoppio di una mina ha ucciso il figlio di zi’ Scarda. Una sera zi’ Scarda decide di continuare a lavorare fino a notte, e Ciàula deve portare su l’ultimo carico.*\n\nGiungevano da lontano gli stridori e i tonfi cadenzati della pompa, che non posava mai, nè giorno nè notte. E nella cadenza di quegli stridori e di quei tonfi s’intercalava il ruglio sordo di zi’ Scarda, come se il vecchio si facesse ajutare a muovere le braccia dalla forza della macchina lontana.\n\nAlla fine il carico fu pronto, e zi’ Scarda ajutò Ciàula a disporlo e rammontarlo sul sacco attorto dietro la nuca.\n\nA mano a mano che zi’ Scarda caricava, Ciàula sentiva piegarsi, sotto, le gambe. Una, a un certo punto, prese a tremargli convulsamente così forte che, temendo di non più reggere al peso, con quel tremitìo, Ciàula gridò:\n\n— Basta! basta!\n\n— Che basta, carogna! — gli rispose zi’ Scarda.\n\nE seguitò a caricare.\n\nPer un momento la paura del bujo della notte fu vinta dalla costernazione che, così caricato, e con la stanchezza che si sentiva addosso, forse non avrebbe potuto arrampicarsi fin lassù. Aveva lavorato senza pietà tutto il giorno. Non aveva mai pensato Ciàula che si potesse aver pietà del suo corpo, e non ci pensava neppur ora; ma sentiva che, proprio, non ne poteva più.\n\nSi mosse sotto il carico enorme, che richiedeva anche uno sforzo d’equilibrio. Sì, ecco, sì, poteva muoversi, almeno finchè andava in piano. Ma come sollevar quel peso, quando sarebbe cominciata la salita?\n\nPer fortuna, quando la salita cominciò, Ciàula fu ripreso dalla paura del bujo della notte, a cui tra poco si sarebbe affacciato.\n\nAttraversando le gallerie, quella sera, non gli era venuto il solito verso della cornacchia, ma un gemito raschiato, protratto. Ora, su per la scala, anche questo gemito gli venne meno, arrestato dallo sgomento del silenzio nero che avrebbe trovato nella impalpabile vacuità di fuori.\n\nLa scala era così erta, che Ciàula, con la testa protesa e schiacciata sotto il carico, pervenuto all’ultima svoltata, per quanto spingesse gli occhi a guardare in su, non poteva veder la buca che vaneggiava in alto.\n\nCurvo, quasi toccando con la fronte lo scalino che gli stava sopra, e su la cui lubricità la lumierina vacillante rifletteva appena un fioco lume sanguigno, egli veniva su, su, su, dal ventre della montagna, senza piacere, anzi pauroso della prossima liberazione. E non vedeva ancora la buca, che lassù lassù si apriva come un occhio chiaro, d’una deliziosa chiarità d’argento.\n\nSe ne accorse solo quando fu agli ultimi scalini. Dapprima, quantunque gli paresse strano, pensò che fossero gli estremi barlumi del giorno. Ma la chiarìa cresceva, cresceva sempre più, come se il sole, che egli aveva pur visto tramontare, fosse rispuntato.\n\nPossibile?\n\nRestò — appena sbucato all’aperto — sbalordito. Il carico gli cadde dalle spalle. Sollevò un poco le braccia; aprì le mani nere in quella chiarità d’argento.\n\nGrande, placida, come in un fresco, luminoso oceano di silenzio, gli stava di faccia la Luna.\n\nSì, egli sapeva, sapeva che cos’era; ma come tante cose si sanno, a cui non si è dato mai importanza. E che poteva importare a Ciàula, che in cielo ci fosse la Luna?\n\nOra, ora soltanto, così sbucato, di notte, dal ventre della terra, egli la scopriva.\n\nEstatico, cadde a sedere sul suo carico, davanti alla buca. Eccola, eccola là, eccola là, la Luna.... C’era la Luna! la Luna!\n\nE Ciàula si mise a piangere, senza saperlo, senza volerlo, dal gran conforto, dalla grande dolcezza che sentiva, nell’averla scoperta, là, mentr’ella saliva pel cielo, la Luna, col suo ampio velo di luce, ignara dei monti, dei piani, delle valli che rischiarava, ignara di lui, che pure per lei non aveva più paura, nè si sentiva più stanco, nella notte ora piena del suo stupore.\n\n**Annotazioni**\nstridori: rumori acuti · tonfi: colpi sordi · la pompa: la macchina che toglie l’acqua dalla miniera · ruglio: brontolio · zi’: zio (titolo per un uomo anziano) · ajutare, bujo (grafia antica): aiutare, buio · rammontare: ammucchiare · attorto: arrotolato · tremitìo: tremito continuo · carogna: insulto pesante · costernazione: sgomento · il verso della cornacchia: il suo grido abituale («ciàula» in siciliano è la cornacchia) · gemito raschiato, protratto: lamento rauco e lungo · erta: ripida · protesa: spinta in avanti · vaneggiava: si apriva, vuota · lubricità: l’essere scivoloso · lumierina: piccola lampada · fioco: debole · chiarìa: chiarore · sbucato: uscito da un buco · estatico: rapito, incantato · ignara: che non sa"
+ },
+ "reviewStatus": "unchecked"
+}

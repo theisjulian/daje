@@ -180,20 +180,21 @@ vollero > c
 decisero > c
 ! Nei verbi irregolari: io → -i (scrissi), lui / lei → -e (scrisse), loro → -ero (scrissero). || Bei den unregelmäßigen Verben: io → -i, lui / lei → -e, loro → -ero.
 
-%übung leicht | La lettera nella bottiglia
-?auswahl | Leggi la fiaba e scegli la forma giusta del passato remoto. || Lies das Märchen und wähle die richtige Form des passato remoto.
-C’era una volta una ragazza di nome Lucia che viveva con sua madre in un piccolo paese sul mare.
-Un giorno Lucia {trovò*|trovai|trovarono} sulla spiaggia una vecchia bottiglia.
-Dentro c’era una lettera: la ragazza la {lesse*|lessi|lessero} subito.
-Poi {corse*|corsi|corsero} a casa e la mostrò a sua madre.
-Madre e figlia {decisero*|decise|decisi} di cercare la persona che l’aveva scritta.
-Il giorno dopo le due donne {partirono*|partì|partii} per la città.
-Quando arrivarono, {chiesero*|chiese|chiesi} informazioni a un vecchio signore.
-Il vecchio {rispose*|risposi|risposero}: «Conosco bene questa lettera.»
-«Io stesso la {scrissi*|scrisse|scrissero} cinquant’anni fa», disse sorridendo.
-Lucia e sua madre {rimasero*|rimase|rimasi} senza parole.
-Così {nacque*|nacqui|nacquero} una lunga amicizia.
-! Guarda il soggetto: Lucia → -ò / -e (trovò, lesse); madre e figlia → -rono / -ero (partirono, decisero); io → -i (scrissi). || Achte auf das Subjekt: Lucia → 3. Singular (trovò, lesse); Mutter und Tochter → 3. Plural (partirono, decisero); io → -i (scrissi).
+%übung leicht | Rosso Malpelo: la disgrazia nella cava
+#quelle https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336 | Giovanni Verga (1840–1922) | Rosso Malpelo | it.wikisource.org | 1881 | Sätze nach Giovanni Verga, „Rosso Malpelo“, aus: Vita dei campi (Ausgabe 1881), Textgrundlage Wikisource (it.wikisource.org), Version 3769336: https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336, abgerufen am 24.12.2026. Gemeinfrei (Verga † 1922). Für die Übung gekürzt und sprachlich vereinfacht (bearbeitet).
+#pruefstand unchecked
+?auswahl | Mastro Misciu, il padre di Malpelo, è rimasto sepolto sotto la sabbia della cava. Leggi il brano di Giovanni Verga (semplificato) e scegli la forma giusta del passato remoto: guarda il soggetto. || Mastro Misciu, Malpelos Vater, ist in der Grube unter dem Sand verschüttet worden. Lies den (vereinfachten) Auszug von Giovanni Verga und wähle die richtige Form des passato remoto: Achte auf das Subjekt.
+Quella sera alcune donne {vennero*|venne|venni} in tutta fretta a cercare l’ingegnere che dirigeva i lavori della cava.
+L’ingegnere era a teatro: sulla porta si {vide*|vidi|videro} circondato dalle donne di Monserrato, che gridavano.
+Quando gli dissero che la disgrazia era accaduta quattro ore prima, l’ingegnere {domandò*|domandai|domandarono} che cosa venissero a fare da lui.
+Però ci {andò*|andai|andarono} con scale e torce.
+Così {passarono*|passò|passai} altre due ore.
+Alla fine lo sciancato {disse*|dissi|dissero} che per liberare il sotterraneo ci voleva una settimana.
+L’ingegnere se ne {tornò*|tornai|tornarono} a teatro.
+Gli altri minatori si {strinsero*|strinse|strinsi} nelle spalle e se ne andarono a casa ad uno ad uno.
+Nessuno di loro {sentì*|sentirono|sentii} una voce di ragazzo che gridava: «Scavate! scavate qui! presto!»
+Era Malpelo: gli altri si {misero*|mise|misi} a ridere.
+! Guarda il soggetto: l’ingegnere, lo sciancato, nessuno → 3ª persona singolare (vide, domandò, andò, disse, tornò, sentì); le donne, due ore, i minatori, gli altri → 3ª persona plurale (vennero, passarono, strinsero, misero). Con i verbi riflessivi: vedersi → si vide, stringersi → si strinsero, mettersi → si misero. Così Verga racconta nella novella la morte del padre di Malpelo. || Achte auf das Subjekt: l’ingegnere, lo sciancato, nessuno → 3. Person Singular (vide, domandò, andò, disse, tornò, sentì); le donne, due ore, i minatori, gli altri → 3. Person Plural (vennero, passarono, strinsero, misero). Reflexive Verben: vedersi → si vide, stringersi → si strinsero, mettersi → si misero. So erzählt Verga in der Novelle den Tod von Malpelos Vater.
 
 %übung mittel | Tre persone, quattro verbi
 ?tabelle | Completa la tabella con il passato remoto. || Ergänze die Tabelle mit dem passato remoto.
@@ -228,12 +229,12 @@ Galileo (dovere) [dovette/dové] passare gli ultimi anni nella sua casa vicino a
 | Ciao, a presto! | Distinti saluti |
 **Collocazioni** (parole che stanno insieme): **prendere** una decisione · **svolgere** un ruolo · **affrontare** un problema · **raggiungere** un obiettivo · **fare** domanda · **tenere** conto **di** · **correre** un rischio · **esprimere** un’opinione.
 **Connettivi per argomentare:** aggiungere: _inoltre, in più_ · contrastare: _tuttavia, invece, al contrario_ · causa: _poiché, dato che, siccome_ · conseguenza: _quindi, perciò, di conseguenza_ · concludere: _in conclusione_.
-**Falsi amici:** caldo = warm, heiß (kalt = **freddo**) · la firma = Unterschrift (Firma = **la ditta**) · la camera = Zimmer (Kamera = **la macchina fotografica**) · il regalo = Geschenk (Regal = **lo scaffale**).
+**Falsi amici a scuola e nella mediazione:** il voto = Note (la nota = Anmerkung, Eintrag) · la mensa = Kantine (la cantina = Keller) · la tazza = Tasse (la tassa = Gebühr, Steuer) · il dottorato = Promotion (la promozione = Versetzung, Beförderung) · la rivista = Magazin (il magazzino = Lager).
 #regel-de
 **Register:** In Mails an Unbekannte, Bewerbungen und Kommentaren schreibst du formell: Anrede _Gentile signora … / Egregio signor …_, Höflichkeitsform **Lei** (großgeschrieben: _Le scrivo, La ringrazio, una Sua risposta_), condizionale statt Imperativ (_Potrebbe mandarmi …?_), Schluss _Distinti saluti_.
 **Kollokationen** lernt man als Ganzes; oft passt das deutsche Verb nicht: eine Entscheidung treffen = **prendere** una decisione; sich bewerben = **fare** domanda; berücksichtigen = **tenere conto di**; ein Ziel erreichen = **raggiungere** un obiettivo.
 **Konnektoren** ordnen die Argumentation: ergänzen (_inoltre_), entgegensetzen (_tuttavia, invece_), begründen (_poiché, dato che, siccome_), folgern (_quindi, perciò_), abschließen (_in conclusione_).
-**Falsche Freunde:** caldo heißt warm/heiß, la firma ist die Unterschrift, la camera das Zimmer, il regalo das Geschenk.
+**Falsche Freunde** (wichtig für Schule und Sprachmittlung): il voto ist die Schulnote, la nota die Anmerkung; la cantina ist der Keller, die Kantine heißt la mensa; la tassa ist eine Gebühr oder Steuer; la promozione die Versetzung, die Promotion il dottorato; il magazzino ist ein Lager, ein Magazin la rivista.
 
 %übung leicht | Amico o direttore?
 ?zuordnen | Abbina l’espressione informale a quella formale. || Verbinde den informellen Ausdruck mit dem formellen.
@@ -249,16 +250,18 @@ Che ne pensi? = Qual è la Sua opinione?
 Voglio un’informazione. = Desidererei un’informazione.
 
 %übung leicht | Attenzione ai falsi amici!
-?zuordnen | Che cosa significano queste parole in tedesco? || Was bedeuten diese Wörter auf Deutsch?
-caldo = warm, heiß
-freddo = kalt
-la firma = die Unterschrift
-la ditta = die Firma
-la camera = das Zimmer
-la macchina fotografica = die Kamera
-il regalo = das Geschenk
-lo scaffale = das Regal
-! caldo, firma, camera e regalo sono «falsi amici»: assomigliano a parole tedesche ma hanno un altro significato. || caldo, firma, camera und regalo sind „falsche Freunde“: Sie klingen wie deutsche Wörter, bedeuten aber etwas anderes.
+?zuordnen | Falsi amici a scuola: che cosa significano queste parole in tedesco? || Falsche Freunde in der Schule: Was bedeuten diese Wörter auf Deutsch?
+il voto = die Note (in der Schule)
+la nota = die Anmerkung, der Eintrag
+la cantina = der Keller
+la mensa = die Kantine, die Mensa
+la tassa = die Gebühr, die Steuer
+la tazza = die Tasse
+la promozione = die Versetzung, die Beförderung
+il dottorato = die Promotion (Doktortitel)
+il magazzino = das Lager
+la rivista = die Zeitschrift, das Magazin
+! nota, cantina, tassa, promozione e magazzino sono «falsi amici»: assomigliano a parole tedesche ma hanno un altro significato. Nella mediazione attenzione soprattutto a voto/nota e promozione. || nota, cantina, tassa, promozione und magazzino sind „falsche Freunde“: Sie klingen wie deutsche Wörter, bedeuten aber etwas anderes. Bei der Sprachmittlung besonders auf voto/nota und promozione achten.
 
 %übung leicht | A che cosa serve il connettivo?
 ?sortieren | Metti ogni connettivo nel gruppo giusto. || Ordne jeden Konnektor der richtigen Gruppe zu.
@@ -316,17 +319,17 @@ Il vero problema, {cioè*|eppure|purché} la distrazione, non riguarda solo i gi
 
 %übung schwer | La parola sbagliata
 ?fehler | In ogni frase c’è una parola o un’espressione sbagliata (falso amico, collocazione, registro). Correggila. || In jedem Satz ist ein Wort oder Ausdruck falsch (falscher Freund, Kollokation, Register). Korrigiere ihn.
-Che [caldo=>freddo] oggi! Mettiti il cappotto e la sciarpa.
-Il direttore ha messo la sua [ditta=>firma] sotto il contratto.
-Mio zio ha fondato una piccola [firma=>ditta/azienda/impresa/società] di trasporti.
-La mia nuova [camera=>macchina fotografica/fotocamera] fa foto bellissime.
-Ho comprato [un regalo=>uno scaffale] nuovo per mettere in ordine tutti i miei libri.
+In matematica ho preso un bel [nota=>voto]: otto!
+A mezzogiorno mangiamo tutti nella [cantina=>mensa] della scuola.
+Vuoi una [tassa=>tazza] di tè?
+Mia sorella ha finito l’università e ora fa [la promozione=>il dottorato] in fisica.
+In edicola ho comprato [un magazzino=>una rivista] di moda.
 Prima di scegliere l’università devo [fare=>prendere] una decisione difficile.
 Dopo tre anni di lavoro abbiamo finalmente [arrivato=>raggiunto/conseguito] il nostro obiettivo.
 Un buon giornalista deve tenere conto [a=>di] tutte le opinioni.
 Gentile signora Bianchi, [ti=>Le] scrivo per chiedere informazioni sul corso di lingua.
 Egregio dottor Verdi, [puoi=>può/potrebbe] mandarmi il modulo d’iscrizione?
-! Falsi amici: caldo ≠ kalt, firma ≠ Firma, camera ≠ Kamera, regalo ≠ Regal. Collocazioni: prendere una decisione, raggiungere un obiettivo, tenere conto di. In una mail formale si usa il Lei. || Falsche Freunde: caldo ≠ kalt, firma ≠ Firma, camera ≠ Kamera, regalo ≠ Regal. Kollokationen: prendere una decisione, raggiungere un obiettivo, tenere conto di. In einer formellen Mail steht die Höflichkeitsform Lei.
+! Falsi amici: voto (Note) ≠ nota, mensa (Kantine) ≠ cantina, tazza (Tasse) ≠ tassa, dottorato (Promotion) ≠ promozione, rivista (Magazin) ≠ magazzino. Collocazioni: prendere una decisione, raggiungere un obiettivo, tenere conto di. In una mail formale si usa il Lei. || Falsche Freunde: voto (Note) ≠ nota, mensa (Kantine) ≠ cantina, tazza (Tasse) ≠ tassa, dottorato (Promotion) ≠ promozione, rivista (Magazin) ≠ magazzino. Kollokationen: prendere una decisione, raggiungere un obiettivo, tenere conto di. In einer formellen Mail steht die Höflichkeitsform Lei.
 
 @thema modi-frase | Lehrplan · Sprachliche Mittel |  | Indicativo o congiuntivo? Relative, comparative e principali | 4
 #lehrplan Jgst. 12/13 · indicativo vs. congiuntivo nelle proposizioni relative, comparative e principali

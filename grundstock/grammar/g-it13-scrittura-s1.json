@@ -1,0 +1,98 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-scrittura-s1",
+ "title": "L’iperturismo (Themenfeld Il turismo)",
+ "language": "it",
+ "level": "B2",
+ "description": "Teil B: comprensione, analisi, produzione · L’iperturismo (Themenfeld Il turismo) · livello difficile.",
+ "topics": [
+  "Teil B: comprensione, analisi, produzione",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben, Musterlösungen und Checklisten: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Voce „Iperturismo“ (Weiterleitung von „Sovraturismo“). In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Oktober 2026, Version 153000686: https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Iperturismo&action=history). Auszüge aus Einleitung, „Cause“, „Conseguenze“ und „Esempi e contromisure adottate nel mondo“, gekürzt ([…]); Zwischenüberschriften verkürzt, drei Tippfehler des Originals berichtigt („la vita e le esperienze“, „espulsione di abitanti“, „all’interno del territorio“), Zahlen mit Tausenderabstand, Apostrophe und Anführungszeichen typografisch vereinheitlicht; sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Iperturismo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 5,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Schreiben"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "scrittura"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Schreiben und Leseverstehen (Abitur Teil B): authentische Sach- und literarische Texte zusammenfassen, analysieren, kommentieren und kreativ weiterschreiben; Themenfelder Abitur 2027: 3 L’individuo e la società, 4 L’Italia nazione d’arte e cultura, 5 Il turismo",
+  "niveau": "beide"
+ },
+ "grammar": {
+  "topic": "it13-scrittura",
+  "topicTitle": "Teil B: comprensione, analisi, produzione",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 81,
+  "rule": "**Teil B all’esame:** un testo autentico (articolo o brano letterario) e tre compiti.\n- **B.1 Riassumete** (30 %): le idee principali, con parole vostre, al presente, senza citazioni e senza opinioni.\n- **B.2 Analizzate** (40 %): come è fatto il testo, *tenendo conto anche della lingua e dello stile*. Ogni affermazione con un esempio dal testo.\n- **B.3 Scegliete** (30 %) uno dei due temi: commento, lettera, testo creativo. Restate sul tema e usate il registro giusto.\n- Testo d’esame: circa 400–500 parole nel gA, 600–700 nell’eA. Per i vostri testi non c’è un numero di parole.\n- Valutazione dei testi: circa 40 % contenuto, 60 % lingua.",
+  "ruleHelp": "**Teil B im Abitur:** ein authentischer Text (Sachtext oder Literatur) und drei Aufgaben.\n- **B.1 Riassumete** (30 %): Hauptgedanken in eigenen Worten, im Präsens, ohne Zitate und ohne Meinung.\n- **B.2 Analizzate** (40 %): Wie ist der Text gemacht – *auch mit Blick auf Sprache und Stil*. Jede Aussage mit Beleg.\n- **B.3 Scegliete** (30 %) eines von zwei Themen: Kommentar, Brief, kreativer Text. Beim Thema und im passenden Register bleiben.\n- Prüfungstext: etwa 400–500 Wörter im gA, 600–700 im eA. Für eure Texte gibt es keine Wortzahl.\n- Bewertung der Texte: etwa 40 % Inhalt, 60 % Sprache."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "**B.1** Riassumete il testo. (30 %)",
+   "promptHelp": "**B.1** Fasst den Text auf Italienisch zusammen. (30 %)",
+   "explanation": "Controlla: (1) **Contenuto:** definizione, cause (capacità superata, mancanza di regole, influencer e post-pandemia), conseguenze (turistificazione, affitti, espulsione degli abitanti, negozi), l’esempio di Venezia con un dato, le contromisure (Bruges, Amsterdam). Le liste di dettagli (ristoranti, locande, cibo da asporto) non servono. (2) **Parole vostre:** niente frasi copiate, niente opinioni. (3) **Lingua:** presente, connettivi (quando, anche, per esempio, invece), lessico del turismo (residenti, affitti brevi, flussi turistici).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Definition, Ursachen (Kapazität überschritten, fehlende Regeln, Influencer und Zeit nach der Pandemie), Folgen (turistificazione, Mieten, Verdrängung der Bewohner, Geschäfte), Venedig mit einer Zahl, Gegenmaßnahmen (Brügge, Amsterdam). Detail-Aufzählungen gehören nicht hinein. (2) **Eigene Worte:** keine abgeschriebenen Sätze, keine Meinung. (3) **Sprache:** Präsens, Konnektoren (quando, anche, per esempio, invece), Tourismuswortschatz.",
+   "type": "open_answer",
+   "modelAnswer": "Il testo spiega che cos’è l’iperturismo: un numero eccessivo di turisti in un luogo, che peggiora la vita degli abitanti e anche l’esperienza dei visitatori. Il fenomeno nasce quando un territorio non riesce più ad accogliere tante persone e quando mancano regole per controllare il turismo; secondo alcuni articoli, negli ultimi anni lo hanno favorito anche gli influencer e la fine delle restrizioni della pandemia.\nLe conseguenze si chiamano «turistificazione»: la città si trasforma per i turisti, le case diventano alberghi, B&B o affitti brevi e i negozi tradizionali lasciano il posto ai souvenir. Gli affitti aumentano e molti abitanti, soprattutto i più poveri, devono andare via. Un esempio è Venezia: il centro storico è passato da 175 000 residenti nel 1951 a circa 49 000 nel 2023. Alcune città hanno reagito: Bruges ha limitato gli affitti brevi, i pullman e le navi da crociera; Amsterdam ha vietato alcune attività e cerca di distribuire i turisti anche in zone meno conosciute.",
+   "lines": 10
+  },
+  {
+   "id": "q2",
+   "prompt": "**B.2** Analizzate la struttura del testo e il modo in cui presenta il fenomeno dell’iperturismo, tenendo conto anche della lingua e dello stile. (40 %)",
+   "promptHelp": "**B.2** Analysiert den Aufbau des Textes und die Art, wie er das Phänomen darstellt – auch mit Blick auf Sprache und Stil (auf Italienisch). (40 %)",
+   "explanation": "Controlla: (1) **Contenuto:** tipo di testo e struttura (definizione – cause – conseguenze – esempio – soluzioni), valutazione negativa del fenomeno, ricerca di oggettività, funzione dei dati e dell’esempio di Venezia. Ogni affermazione con un esempio. (2) **Lingua e stile del testo:** lessico forte delle conseguenze, opinioni attribuite ad altri, cifre, registro formale, nominalizzazioni e forme impersonali, l’analogia con la gentrificazione; spiegate sempre l’effetto. (3) **Lingua:** lessico dell’analisi (il testo procede, mette in evidenza, ciò fa capire che), citazioni brevi tra «», congiuntivo nelle interrogative indirette (quanto sia cambiata).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Textsorte und Aufbau (Definition – Ursachen – Folgen – Beispiel – Lösungen), negative Bewertung des Phänomens, Bemühen um Objektivität, Funktion der Zahlen und des Beispiels Venedig. Jede Aussage mit Beleg. (2) **Sprache und Stil des Textes:** starker Wortschatz bei den Folgen, Meinungen anderen zugeschrieben, Zahlen, formelles Register, Nominalisierungen und unpersönliche Formen, der Vergleich mit der Gentrifizierung; immer die Wirkung erklären. (3) **Sprache:** Analysewortschatz (il testo procede, mette in evidenza, ciò fa capire che), kurze Zitate in «», Konjunktiv in indirekten Fragen (quanto sia cambiata).",
+   "type": "open_answer",
+   "modelAnswer": "Il testo è una voce enciclopedica e ha una struttura chiara: prima una definizione, poi le cause, le conseguenze, un esempio italiano e infine le contromisure. I titoli dei paragrafi guidano il lettore e mostrano che il testo procede in modo logico, dal problema generale alle soluzioni concrete.\nGià la definizione presenta il fenomeno in modo negativo: l’iperturismo «pregiudica negativamente» la qualità della vita. Anche il lessico delle conseguenze è forte: si parla di «stravolgimenti», di «espulsione» degli abitanti e di aree «invivibili». Questi termini, quasi drammatici, fanno capire che non si tratta di un piccolo disagio, ma di un problema che cambia la vita delle città.\nIl testo cerca però di restare oggettivo. Le opinioni sono attribuite ad altri («Secondo molti», «Numerosi articoli… attribuiscono», «chi critica»), e le affermazioni sono sostenute da dati precisi, come le 36 628 419 presenze a Venezia nel 2018 o il calo dei residenti da 175 000 a 49 129. Il confronto tra queste cifre è molto efficace: il lettore vede da solo quanto sia cambiata la città. Il registro è formale e tecnico (nominalizzazioni come «afflusso», «turistificazione», costruzioni impersonali come «si sono adottate politiche»), tipico di un testo informativo. Il termine «turistificazione», spiegato con l’analogia della gentrificazione, aiuta a capire un concetto nuovo partendo da uno conosciuto.",
+   "lines": 16
+  },
+  {
+   "id": "q3",
+   "prompt": "**B.3** Scegliete uno dei seguenti temi. (30 %) **3.1** Siete studentesse e studenti di un liceo di Venezia. Scrivete una lettera aperta al sindaco: descrivete come l’iperturismo cambia la vita dei giovani nel centro storico e proponete misure concrete, anche ispirandovi agli esempi del testo. **3.2** La vostra classe ha un blog sul «turismo responsabile». Scrivete un articolo in cui proponete ai lettori italiani un itinerario di un giorno nella vostra città o regione, lontano dai luoghi più affollati, e spiegate perché è un modo responsabile di viaggiare.",
+   "promptHelp": "**B.3** Wählt eines der beiden Themen (auf Italienisch). (30 %) **3.1** Ihr seid Schülerinnen und Schüler eines Gymnasiums in Venedig. Schreibt einen offenen Brief an den Bürgermeister: Beschreibt, wie der Übertourismus das Leben junger Menschen in der Altstadt verändert, und schlagt konkrete Maßnahmen vor, auch angeregt durch die Beispiele des Textes. **3.2** Eure Klasse hat einen Blog über „verantwortungsvollen Tourismus“. Schreibt einen Artikel mit einer Tagesroute in eurer Stadt oder Region abseits der überlaufenen Orte und erklärt, warum diese Art zu reisen verantwortungsvoll ist.",
+   "explanation": "Controlla: (1) **Contenuto:** per la lettera (3.1): chi scrive e perché, descrizione concreta dei problemi dei giovani, almeno due o tre proposte motivate, riferimento corretto ai dati e agli esempi del testo (non inventate cifre), una conclusione costruttiva; per il blog (3.2): un itinerario concreto (tappe, mezzi di trasporto, orari), le ragioni del turismo responsabile collegate al testo (meno affollamento, benefici per chi ci vive). (2) **Tipo di testo:** lettera formale (Egregio signor Sindaco, forma di cortesia Lei/Le, Distinti saluti) oppure articolo con titolo e tono vivace per un blog. (3) **Lingua:** connettivi per le proposte (prima di tutto, in secondo luogo, infine), condizionale e congiuntivo (vorremmo che restasse), lessico del turismo. Il modello mostra il tema 3.1. All’esame scegliete un solo tema.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** beim Brief (3.1): wer schreibt und warum, konkrete Probleme junger Menschen, mindestens zwei bis drei begründete Vorschläge, korrekter Bezug auf Zahlen und Beispiele des Textes (keine Zahlen erfinden), konstruktiver Schluss; beim Blog (3.2): eine konkrete Route (Stationen, Verkehrsmittel, Zeiten), Gründe für verantwortungsvolles Reisen mit Bezug zum Text (weniger Gedränge, Nutzen für die Bewohner). (2) **Textsorte:** förmlicher Brief (Egregio signor Sindaco, Höflichkeitsform Lei/Le, Distinti saluti) oder Blogartikel mit Überschrift und lebendigem Ton. (3) **Sprache:** Konnektoren für Vorschläge (prima di tutto, in secondo luogo, infine), Konditional und Konjunktiv (vorremmo che restasse), Tourismuswortschatz. Das Muster zeigt Thema 3.1. Im Abitur wählt ihr nur ein Thema.",
+   "type": "open_answer",
+   "modelAnswer": "(3.1) Egregio signor Sindaco,\nsiamo le studentesse e gli studenti della classe quinta di un liceo del centro storico e Le scriviamo perché siamo preoccupati per il futuro della nostra città.\nOgni mattina, per arrivare a scuola, attraversiamo calli piene di turisti. Ma il problema più grave è un altro: molti di noi non abitano più in centro. Le nostre famiglie hanno dovuto trasferirsi in terraferma perché gli affitti sono troppo alti e tante case sono diventate B&B o appartamenti per affitti brevi. Nel 1951 nel centro storico vivevano 175 000 persone, oggi meno di 50 000. Se continua così, tra qualche anno Venezia sarà un museo senza abitanti.\nPer questo Le proponiamo alcune misure. Prima di tutto, limitare gli affitti brevi, come ha fatto Bruges, e aiutare i giovani e le famiglie a trovare casa in centro. In secondo luogo, ridurre il numero di navi e di gruppi organizzati nei giorni di maggiore affollamento. Infine, far conoscere ai visitatori anche zone meno famose della laguna, come ha fatto Amsterdam con i suoi quartieri meno conosciuti.\nNon siamo contro i turisti: il turismo è importante per l’economia della città. Vorremmo però che Venezia restasse una città viva, in cui anche i giovani possano abitare, studiare e lavorare.\nSaremmo felici di presentarLe le nostre proposte di persona.\nDistinti saluti,\nla classe quinta B",
+   "lines": 18
+  }
+ ],
+ "reading": {
+  "title": "Iperturismo (Wikipedia, gekürzt)",
+  "text": "L’iperturismo (anche conosciuto come sovraffollamento turistico, sovraturismo, e con l’anglicismo *overtourism*) è un fenomeno legato al turismo che, a causa del numero eccessivo di turisti in un luogo, pregiudica negativamente la qualità della vita dei cittadini e la qualità dell’esperienza turistica.\n\nLa problematica, di portata globale, può influenzare la vita e le esperienze delle persone attraverso i suoi effetti sul territorio traducendosi in una serie di stravolgimenti sociali, economici e ambientali ai danni dei cittadini che portano, ad esempio, a un allontanamento degli abitanti dalle località medesime, e a un abbandono delle attività economiche tradizionali a favore di quelle legate al turismo.\n\n**Cause**\n\nL’iperturismo nasce quando si supera la capacità fisica o ecologica di accoglienza di un territorio e quando il turismo di massa rende determinate aree invivibili a livello economico e sociale. Tra i fattori che sono nel mirino di chi critica l’afflusso incontrollato di turisti in un dato luogo vi sono le logiche amministrative e imprenditoriali speculative e l’assenza di politiche mirate a controllare il turismo. Numerosi articoli pubblicati durante la metà degli anni 2020 attribuiscono il diffondersi del sovraffollamento turistico alla promozione degli influencer sui social network e le concomitanti restrizioni portate dalla pandemia di COVID-19.\n\n**Conseguenze**\n\nIl sovraffollamento turistico in un dato luogo porta a delle trasformazioni economiche, sociali e urbanistiche, definite «turistificazione», in analogia alla gentrificazione. L’eccesso di presenza turistica porta infatti un grande cambio del modello di economia locale […]; ma anche vere e proprie trasformazioni fisico-urbanistiche dei luoghi, con spazi e locali adibiti specificatamente ai turisti, quali: ristoranti, rivendite di cibo da asporto, locande e simili, o ristrutturazioni di vecchi edifici trasformati in nuovi alberghi, B&B, destinazione di alloggi ad affitti brevi, con relativa espulsione di abitanti e/o affittuari di lungo periodo o studenti. Analoga evoluzione si verifica con il commercio al dettaglio, per esempio con negozi di souvenir che prendono il posto di botteghe locali tradizionali destinate alla cittadinanza, determinando disservizi per i cittadini comuni.\n\nIn molti casi, la turistificazione porta a un aumento generale dei prezzi, in particolar modo quello degli affitti, e a un’espulsione da porzioni o dall’intera città dei cittadini medesimi, specialmente quelli delle fasce più deboli. Secondo molti, tali aspetti sono determinati dalla preferenza degli affittuari per i servizi B&B e affitti brevi rivolti ai turisti a scapito degli affitti a lungo termine indirizzati agli abitanti di un luogo, considerati meno remunerativi dal punto di vista economico.\n\n**In Italia**\n\nAncora più emblematico delle trasformazioni del tessuto urbanistico e delle destinazioni d’uso è il caso di Venezia, dove nel 2018 si sono registrate 36 628 419 presenze, rendendo la città lagunare, dopo Roma e Milano, la terza più visitata in Italia dai turisti. In rapporto ai 49 129 residenti nel centro storico (al 31 dicembre 2023) rispetto ai 175 000 del 1951 è evidente che ormai i residenti occupano solo il 30% del centro storico, con il resto degli spazi destinati a varie forme di ospitalità turistica (alberghi, B&B, affitti brevi, ecc.).\n\n**Esempi e contromisure adottate nel mondo**\n\nCaso particolare è quello della città di Bruges in Belgio, che ha imposto delle limitazioni agli affitti brevi dei privati, la riduzione del numero di autobus che possono circolare nel centro città e delle navi da crociera che possono attraccare nel porto.\n\nIn situazioni similari, all’estero sono state prese contromisure di carattere politico-amministrativo: la capitale dei Paesi Bassi, Amsterdam, ha applicato restrizioni e talvolta anche divieti per tutte le attività ritenute «immorali e incivili». Inoltre, per contrastare lo sfollamento della popolazione residente e per rendere più omogenea la distribuzione dei turisti all’interno del territorio evitando concentrazioni, si sono adottate politiche volte a decentralizzare e diffondere l’interesse turistico, investendo quindi su zone meno conosciute."
+ },
+ "reviewStatus": "unchecked"
+}

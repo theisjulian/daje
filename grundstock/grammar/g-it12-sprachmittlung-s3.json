@@ -46,7 +46,7 @@
    "grammatik",
    "sprachmittlung"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Deutsch → Italienisch wie im Abitur, Italienisch → Deutsch als Vorübung"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Deutsch → Italienisch wie im Abitur (LehrplanPLUS 12/13: nur „vom Deutschen ins Italienische“)"
  },
  "grammar": {
   "topic": "it12-sprachmittlung",
@@ -65,7 +65,7 @@
    "explanation": "Controlla: (1) **Contenuto:** anno e origine del nome, il ruolo di Sofia Corradi, riconoscimento degli esami e borsa, i risultati dello studio del 2014, Erasmus+. (2) **Tipo di testo e destinatario:** articolo per un giornalino: titolo e testo breve; per lettori italiani è interessante il ruolo di Sofia Corradi. (3) **Parole tue:** spieghi che cosa sono i crediti ECTS solo quanto serve; riassumi le cifre (un terzo, più bassa) invece di copiarle tutte. (4) **Lingua:** imperfetto per descrivere come funzionava, passato prossimo per i fatti; «secondo» per citare lo studio.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Jahr und Namensherkunft, Rolle von Sofia Corradi, Anerkennung der Leistungen und Zuschuss, Ergebnisse der Studie von 2014, Erasmus+. (2) **Textsorte, Situation, Adressat:** Artikel für eine Schülerzeitung: Überschrift und kurzer Text; für italienische Leser ist die Rolle Sofia Corradis interessant. (3) **Eigene Worte und Erklärungen:** ECTS nur so weit erklärt, wie nötig; Zahlen zusammengefasst (ein Drittel, niedriger) statt alle abgeschrieben. (4) **Sprache:** imperfetto für „wie es funktionierte“, passato prossimo für Ereignisse; „secondo“ zum Zitieren der Studie. Im Abitur zählt die Sprachmittlung zu 40 % nach Inhalt und zu 60 % nach Sprache.",
    "type": "open_answer",
-   "modelAnswer": "Erasmus: più di una borsa di studio\nIl programma Erasmus dell’Unione europea è nato nel 1987. Il nome ricorda l’umanista Erasmo da Rotterdam ed è anche una sigla inglese. Tra le persone che l’hanno sostenuto c’era una pedagogista italiana, Sofia Corradi.\nGli studenti di un’università partecipante potevano passare un periodo all’estero; gli esami sostenuti lì venivano riconosciuti grazie ai crediti ECTS. In Germania la borsa era di circa 200 euro al mese.\nGli effetti? Secondo uno studio del 2014, un ex studente Erasmus su tre ha un partner di un altro paese, e cinque anni dopo la laurea la disoccupazione è più bassa. Dal 2014 il programma si chiama Erasmus+.",
+   "modelAnswer": "Erasmus: più di una borsa di studio\nIl programma Erasmus è nato nel 1987 nell’allora Comunità europea (oggi Unione europea). Il nome ricorda l’umanista Erasmo da Rotterdam ed è anche una sigla inglese. Tra le persone che l’hanno sostenuto c’era una pedagogista italiana, Sofia Corradi.\nGli studenti di un’università partecipante potevano passare un periodo all’estero; gli esami sostenuti lì venivano riconosciuti grazie ai crediti ECTS. In Germania la borsa era di circa 200 euro al mese.\nGli effetti? Secondo uno studio del 2014, un ex studente Erasmus su tre ha un partner di un altro paese, e cinque anni dopo la laurea la disoccupazione è più bassa. Dal 2014 il programma si chiama Erasmus+.",
    "lines": 10
   }
  ],

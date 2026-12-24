@@ -21,6 +21,10 @@ Nur innerhalb einer %übung (Build 12, Sprachmittlung / Leseverstehen mit echtem
   #quelle <URL> | <Urheber> | <Titel> | <Website> | <Datum> | <Zitierzeile mit Lizenz und „gekürzt“>
                     → sources[] kind „external“, rights „cleared“ (nur für eindeutig offene Lizenzen verwenden!)
   #pruefstand unchecked   → reviewStatus „unchecked“ (Lernende sehen den Hinweis „noch nicht geprüft“)
+  #niveau gA|eA|beide     → catalog.niveau (Build 16, F16-19); „eA“ hängt „ · eA“ an den Lehrplanbezug (Chip „nur eA“)
+  #verschieben <thema-id> | <band> | <klasse> | <cefr> | <lehrplan>
+                    → Übung gehört fachlich in ein anderes Thema/Lernjahr (Build 16, F16-02: Sprachmittlung IT → DE aus
+                      dem Abitur-Training nach Kl. 11). Die ID bleibt (Lernstände!), nur Thema, Band, Klasse und Niveau wechseln.
 
 Typen:
   auswahl    Satz mit {richtig*|falsch|falsch}; mehrere Lücken je Zeile möglich             → gap_choice
@@ -263,6 +267,17 @@ def parse(path):
                                   'meta': {'url': url, 'author': autor, 'title': titel, 'site': site, 'date': datum}})
             mode = 'ex'
             continue
+        if ex is not None and mode in ('ex', 'text') and line.startswith('#niveau'):
+            ex['niveau'] = line[7:].strip()
+            if ex['niveau'] not in ('gA', 'eA', 'beide'):
+                raise ValueError(f'{path.name}: #niveau gA|eA|beide')
+            mode = 'ex'
+            continue
+        if ex is not None and mode in ('ex', 'text') and line.startswith('#verschieben'):
+            topic, band, grade, cefr, lp = [x.strip() for x in line[12:].split('|')]
+            ex['move'] = {'topic': topic, 'volume': band, 'grade': int(grade), 'cefr': cefr, 'lehrplan': lp}
+            mode = 'ex'
+            continue
         if ex is not None and mode in ('ex', 'text') and line.startswith('#pruefstand'):
             ex['review'] = line[11:].strip()
             mode = 'ex'
@@ -329,7 +344,7 @@ def packages(book, topics):
             }
             if e['sources']:
                 # Echter Fremdtext: Aufgabe/Musterlösung sind eigene, der Text stammt aus der genannten Quelle.
-                eigen = 'Aufgabe, Situation und Musterlösung' if t['id'] == 'sprachmittlung' else 'Fragen, Lösungen und Erklärungen'
+                eigen = {'sprachmittlung': 'Aufgabe, Situation und Musterlösung', 'scrittura': 'Aufgaben, Musterlösungen und Checklisten', 'kolloquium': 'Aufgaben, Gliederungshilfe und Checkliste'}.get(t['id'], 'Fragen, Lösungen und Erklärungen')
                 p['sources'] = [{'kind': 'own', 'citation': f"{eigen}: eigene (daje), {ANNO[vol]}. Text: siehe nächste Quelle.", 'rights': 'own'}] + e['sources']
                 p['catalog']['tags'] = ['grammatik', slug(t['id'])]
             if e.get('reading'):
@@ -345,6 +360,18 @@ def packages(book, topics):
                         raise ValueError(f"{pid}/{q['id']}: Belegstelle steht nicht wörtlich im Text: {q['evidence'][:60]}")
             if e.get('review'):
                 p['reviewStatus'] = e['review']
+            if e.get('niveau'):
+                p['catalog']['niveau'] = e['niveau']
+                if e['niveau'] == 'eA' and p['catalog'].get('curriculum') and not re.search(r'\beA\b', p['catalog']['curriculum']):
+                    p['catalog']['curriculum'] += ' · nur eA'
+            if e.get('move'):
+                mv = e['move']
+                p['grammar']['topic'] = mv['topic']
+                p['level'] = p['catalog']['cefr'] = mv['cefr']
+                p['catalog']['grade'] = mv['grade']
+                p['catalog']['textbook']['volume'] = mv['volume']
+                p['catalog']['curriculum'] = 'LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), ' + mv['lehrplan']
+                p['sources'][0]['citation'] = p['sources'][0]['citation'].replace(ANNO[vol], ANNO[mv['volume']])
             if t['warmup']:
                 p['teacherNotes'] = {'warmup': t['warmup']}
             yield pid, p

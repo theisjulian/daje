@@ -1,0 +1,98 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-scrittura-s3",
+ "title": "Edmondo De Amicis, «Sull’Oceano» (Themenfeld L’individuo e la società)",
+ "language": "it",
+ "level": "B2",
+ "description": "Teil B: comprensione, analisi, produzione · Edmondo De Amicis, «Sull’Oceano» (Themenfeld L’individuo e la società) · livello difficile.",
+ "topics": [
+  "Teil B: comprensione, analisi, produzione",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben, Musterlösungen und Checklisten: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Edmondo De Amicis, Sull’Oceano (1889), Kapitel „L’imbarco degli emigranti“. Textgrundlage: Wikisource (it.wikisource.org), Version 3828448, nach dem Digitalisat „De Amicis - Sull’Oceano, 1889.djvu“: https://it.wikisource.org/w/index.php?title=Sull%27Oceano/L%27imbarco_degli_emigranti&oldid=3828448, abgerufen am 24.12.2026. Gemeinfrei: Edmondo De Amicis ist 1908 gestorben (mehr als 70 Jahre). Auszug vom Kapitelanfang, gekürzt ([…]), sonst wörtlich; Schreibweise der Ausgabe beibehalten (edifizio, maraviglie), Apostrophe typografisch vereinheitlicht. Worterklärungen (Annotazioni): eigene Zusammenstellung (daje).",
+   "url": "https://it.wikisource.org/w/index.php?title=Sull%27Oceano/L%27imbarco_degli_emigranti&oldid=3828448",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Sull%27Oceano/L%27imbarco_degli_emigranti&oldid=3828448",
+    "author": "Edmondo De Amicis (1846–1908)",
+    "title": "Sull’Oceano – L’imbarco degli emigranti",
+    "site": "it.wikisource.org",
+    "date": "1889"
+   }
+  }
+ ],
+ "estimatedMinutes": 5,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Schreiben"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "scrittura"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Schreiben und Leseverstehen (Abitur Teil B): authentische Sach- und literarische Texte zusammenfassen, analysieren, kommentieren und kreativ weiterschreiben; Themenfelder Abitur 2027: 3 L’individuo e la società, 4 L’Italia nazione d’arte e cultura, 5 Il turismo",
+  "niveau": "gA"
+ },
+ "grammar": {
+  "topic": "it13-scrittura",
+  "topicTitle": "Teil B: comprensione, analisi, produzione",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 83,
+  "rule": "**Teil B all’esame:** un testo autentico (articolo o brano letterario) e tre compiti.\n- **B.1 Riassumete** (30 %): le idee principali, con parole vostre, al presente, senza citazioni e senza opinioni.\n- **B.2 Analizzate** (40 %): come è fatto il testo, *tenendo conto anche della lingua e dello stile*. Ogni affermazione con un esempio dal testo.\n- **B.3 Scegliete** (30 %) uno dei due temi: commento, lettera, testo creativo. Restate sul tema e usate il registro giusto.\n- Testo d’esame: circa 400–500 parole nel gA, 600–700 nell’eA. Per i vostri testi non c’è un numero di parole.\n- Valutazione dei testi: circa 40 % contenuto, 60 % lingua.",
+  "ruleHelp": "**Teil B im Abitur:** ein authentischer Text (Sachtext oder Literatur) und drei Aufgaben.\n- **B.1 Riassumete** (30 %): Hauptgedanken in eigenen Worten, im Präsens, ohne Zitate und ohne Meinung.\n- **B.2 Analizzate** (40 %): Wie ist der Text gemacht – *auch mit Blick auf Sprache und Stil*. Jede Aussage mit Beleg.\n- **B.3 Scegliete** (30 %) eines von zwei Themen: Kommentar, Brief, kreativer Text. Beim Thema und im passenden Register bleiben.\n- Prüfungstext: etwa 400–500 Wörter im gA, 600–700 im eA. Für eure Texte gibt es keine Wortzahl.\n- Bewertung der Texte: etwa 40 % Inhalt, 60 % Sprache."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "**B.1** Riassumete il brano. (30 %)",
+   "promptHelp": "**B.1** Fasst den Auszug auf Italienisch zusammen. (30 %)",
+   "explanation": "Controlla: (1) **Contenuto:** luogo e situazione (Genova, piroscafo, sera), chi sono gli emigranti e in che condizioni partono, il contrasto con i passeggeri ricchi, lo smarrimento a bordo, la reazione inattesa (nessuna curiosità, stanchezza, apatia). (2) **Parole vostre:** non riprendete le metafore («insaccar miseria», «sangue italiano»): ditelo con parole semplici. Niente giudizi. (3) **Lingua:** presente, connettivi (quando, tra loro, ma), lessico del viaggio (imbarco, a bordo, sottocoperta).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Ort und Situation (Genua, Dampfer, Abend), wer die Auswanderer sind und unter welchen Bedingungen sie reisen, der Gegensatz zu den reichen Passagieren, die Verlorenheit an Bord, die unerwartete Reaktion (keine Neugier, Müdigkeit, Apathie). (2) **Eigene Worte:** De Amicis’ Metaphern nicht übernehmen; keine Wertungen. (3) **Sprache:** Präsens, Konnektoren (quando, tra loro, ma), Reisewortschatz.",
+   "type": "open_answer",
+   "modelAnswer": "Il brano descrive l’imbarco degli emigranti sul piroscafo Galileo nel porto di Genova. Il narratore arriva la sera, quando l’imbarco è già cominciato. Gli emigranti salgono a bordo in una fila che non finisce mai: sono operai, contadini, donne con bambini, anziani, provenienti da tutta Italia. Molti hanno dormito per strada, sono stanchi e portano con sé tutto quello che hanno: sedie, valigie, materassi, coperte. Tra loro passano ogni tanto passeggeri ricchi ed eleganti, che viaggiano in condizioni molto diverse. A bordo gli emigranti sono confusi e smarriti. Le donne restano per lo più sottocoperta, gli uomini tornano sul ponte. Il narratore nota con sorpresa che nessuno guarda la nave, che per loro è un mondo nuovo: osservano oggetti qualsiasi o mangiano in silenzio. Qualcuno piange, qualcuno ride per forza, ma la maggior parte mostra solo stanchezza e indifferenza.",
+   "lines": 9
+  },
+  {
+   "id": "q2",
+   "prompt": "**B.2** Analizzate come il narratore descrive gli emigranti, tenendo conto anche della lingua e dello stile. (40 %)",
+   "promptHelp": "**B.2** Analysiert, wie der Erzähler die Auswanderer beschreibt – auch mit Blick auf Sprache und Stil (auf Italienisch). (40 %)",
+   "explanation": "Controlla: (1) **Contenuto:** narratore testimone in prima persona, gli emigranti come massa, la povertà mostrata con dettagli, il contrasto sociale, l’emigrazione come perdita per l’Italia, l’apatia finale, il punto di vista compassionevole ma distante. Ogni affermazione con un esempio. (2) **Lingua e stile del testo:** enumerazioni, dettagli concreti, similitudini e metafore animali («come cani», «cetaceo»), antitesi poveri/ricchi, esclamazione; spiegate sempre l’effetto. (3) **Lingua:** lessico dell’analisi (il narratore descrive, sottolinea, l’immagine fa pensare a), citazioni brevi tra «», connettivi (per rendere, invece, alla fine).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Ich-Erzähler als Augenzeuge, die Auswanderer als Masse, Armut durch Details, sozialer Gegensatz, Auswanderung als Verlust für Italien, die Apathie am Ende, mitfühlender, aber distanzierter Blick. Jede Aussage mit Beleg. (2) **Sprache und Stil des Textes:** Aufzählungen, konkrete Details, Tiervergleiche und Metaphern, Antithese arm/reich, Ausruf; immer die Wirkung erklären. (3) **Sprache:** Analysewortschatz, kurze Zitate in «», Konnektoren.",
+   "type": "open_answer",
+   "modelAnswer": "Il narratore parla in prima persona («Quando arrivai», «vidi») ed è un testimone: osserva la scena dall’esterno, come un giornalista. Non conosce gli emigranti personalmente e li descrive soprattutto come una massa: «una processione interminabile di gente».\nPer rendere questa massa, De Amicis usa lunghe enumerazioni: «Operai, contadini, donne con bambini alla mammella, ragazzetti…», «visi e vestiti d’ogni parte d’Italia, robusti lavoratori dagli occhi tristi, vecchi cenciosi e sporchi…». Le liste, senza fine, imitano la fila che non finisce. Molti dettagli concreti (le scarpe appese al collo, i fagotti tenuti con i denti, il biglietto stretto fra le labbra) mostrano la povertà meglio di qualsiasi spiegazione.\nLe immagini sono forti e spesso critiche. Gli emigranti hanno dormito «accucciati come cani»; la nave «continuava a insaccar miseria» e, «come un cetaceo enorme», «succhiava ancora sangue italiano». Queste metafore presentano l’emigrazione come una perdita dolorosa per l’Italia, che perde i suoi lavoratori. Il contrasto con i «signori vestiti di spolverine eleganti» e le signore con «cappelli piumati» sottolinea la disuguaglianza sociale.\nAlla fine il tono diventa più riflessivo. L’esclamazione «Curioso!» introduce l’osservazione che nessuno guarda la nave. Il narratore spiega questa apatia con la stanchezza e il dolore: l’«allegria era forzata». Il suo sguardo è pieno di compassione, ma anche un po’ distante, come quello di un borghese che osserva un mondo diverso dal suo.",
+   "lines": 18
+  },
+  {
+   "id": "q3",
+   "prompt": "**B.3** Scegliete uno dei seguenti temi. (30 %) **3.1** Una delle donne del brano scrive, la prima sera a bordo, una lettera alla sorella rimasta al paese. Scrivete la lettera: raccontate l’imbarco, le paure e le speranze. **3.2** Ancora oggi molte persone lasciano il proprio paese per cercare lavoro e una vita migliore, anche verso l’Italia e dall’Italia. Commentate: che cosa è cambiato e che cosa è rimasto uguale rispetto agli emigranti descritti da De Amicis?",
+   "promptHelp": "**B.3** Wählt eines der beiden Themen (auf Italienisch). (30 %) **3.1** Kreativ: Eine der Frauen aus dem Text schreibt am ersten Abend an Bord einen Brief an ihre Schwester im Dorf. Erzählt von der Einschiffung, den Ängsten und Hoffnungen. **3.2** Kommentar: Auch heute verlassen viele Menschen ihr Land, um Arbeit und ein besseres Leben zu finden – auch nach Italien und aus Italien. Was hat sich im Vergleich zu den Auswanderern bei De Amicis verändert, was ist gleich geblieben?",
+   "explanation": "Controlla: (1) **Contenuto:** per la lettera (3.1): coerenza con il testo (notti per strada, fila, fagotti, contrasto con i ricchi, dormitori sottocoperta), emozioni (paura, nostalgia, speranza), un motivo per partire; non serve sapere la destinazione: se la nominate, restate vaghi («laggiù», «in America»). Per il commento (3.2): almeno due differenze e due somiglianze concrete, riferimento al testo, una conclusione. (2) **Tipo di testo:** lettera personale (Cara…, Ti abbraccio) in prima persona, linguaggio semplice e affettuoso; commento con introduzione, argomenti e conclusione. (3) **Lingua:** passato prossimo e imperfetto per raccontare, presente e futuro per paure e speranze, lessico delle emozioni; nel commento connettivi (rispetto a, mentre, invece, come allora). Il modello mostra il tema 3.1. All’esame scegliete un solo tema.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** beim Brief (3.1): stimmig zum Text (Nächte auf der Straße, Schlange, Bündel, Gegensatz zu den Reichen, Schlafsäle unter Deck), Gefühle (Angst, Heimweh, Hoffnung), ein Grund für die Abreise; das Ziel muss nicht genannt werden. Beim Kommentar (3.2): mindestens zwei Unterschiede und zwei Gemeinsamkeiten, Bezug zum Text, ein Fazit. (2) **Textsorte:** persönlicher Brief in der Ich-Form, schlicht und herzlich; Kommentar mit Einleitung, Argumenten und Schluss. (3) **Sprache:** passato prossimo und imperfetto zum Erzählen, Präsens und Futur für Ängste und Hoffnungen, Gefühlswortschatz; beim Kommentar Konnektoren (rispetto a, mentre, invece, come allora). Das Muster zeigt Thema 3.1. Im Abitur wählt ihr nur ein Thema.",
+   "type": "open_answer",
+   "modelAnswer": "(3.1) Cara sorella,\nti scrivo dalla nave, seduta sulla mia cuccetta, con la piccola che finalmente dorme. Stasera siamo salite a bordo, a Genova, dopo due notti passate per strada vicino al porto, sotto un portone, come i cani. Domani si parte.\nNon puoi immaginare quanta gente c’era. Una fila che non finiva mai: contadini come noi, operai, vecchi, bambini, gente di tutta Italia che parla dialetti che non capisco. Io tenevo la bambina con una mano e il fagotto con i denti, perché le mani non bastavano. Davanti a noi passavano anche signore con i cappelli pieni di piume e un cagnolino in braccio. Loro hanno le cabine, noi dormiamo tutti insieme, giù, in uno stanzone basso pieno di letti uno sopra l’altro.\nHo paura, te lo confesso. Ho paura del mare, che non ho mai visto, e di arrivare in un paese dove non conosco nessuno. Ma penso a Giovanni, che ci aspetta laggiù con un lavoro, e penso che i nostri figli avranno almeno il pane tutti i giorni.\nPrega per noi. Appena arrivo ti mando l’indirizzo.\nTi abbraccio forte,\ntua Maria",
+   "lines": 16
+  }
+ ],
+ "reading": {
+  "title": "Edmondo De Amicis: Sull’Oceano (1889), L’imbarco degli emigranti",
+  "text": "Quando arrivai, verso sera, l’imbarco degli emigranti era già cominciato da un’ora, e il Galileo, congiunto alla calata da un piccolo ponte mobile, continuava a insaccar miseria: una processione interminabile di gente che usciva a gruppi dall’edifizio dirimpetto, dove un delegato della Questura esaminava i passaporti. La maggior parte, avendo passato una o due notti all’aria aperta, accucciati come cani per le strade di Genova, erano stanchi e pieni di sonno. Operai, contadini, donne con bambini alla mammella, ragazzetti che avevano ancora attaccata al petto la piastrina di latta dell’asilo infantile passavano, portando quasi tutti una seggiola pieghevole sotto il braccio, sacche e valigie d’ogni forma alla mano o sul capo, bracciate di materasse e di coperte, e il biglietto col numero della cuccetta stretto fra le labbra. Delle povere donne che avevano un bambino da ciascuna mano, reggevano i loro grossi fagotti coi denti; delle vecchie contadine in zoccoli, alzando la gonnella per non inciampare nelle traversine del ponte, mostravano le gambe nude e stecchite; molti erano scalzi, e portavan le scarpe appese al collo. Di tratto in tratto passavano tra quella miseria signori vestiti di spolverine eleganti, preti, signore con grandi cappelli piumati, che tenevano in mano o un cagnolino, o una cappelliera, o un fascio di romanzi francesi illustrati, dell’antica edizione Lévy. […]\n\nDopo di che la sfilata degli emigranti ricominciava: visi e vestiti d’ogni parte d’Italia, robusti lavoratori dagli occhi tristi, vecchi cenciosi e sporchi, donne gravide, ragazze allegre, giovanotti brilli, villani in maniche di camicia, e ragazzi dietro ragazzi, che, messo appena il piede in coperta, in mezzo a quella confusione di passeggieri, di camerieri, d’ufficiali, d’impiegati della Società e di guardie di dogana, rimanevano attoniti, o si smarrivano come in una piazza affollata. Due ore dopo che era cominciato l’imbarco, il grande piroscafo, sempre immobile, come un cetaceo enorme che addentasse la riva, succhiava ancora sangue italiano.\n\n[…] Delle donne, le più rimanevano sotto; gli uomini, invece, deposte le loro robe, risalivano, o s’appoggiavano ai parapetti. Curioso! Quasi tutti si trovavano per la prima volta sopra un grande piroscafo che avrebbe dovuto essere per loro come un nuovo mondo, pieno di maraviglie e di misteri; e non uno guardava intorno o in alto o s’arrestava a considerare una sola delle cento cose mirabili che non aveva mai viste. Alcuni guardavano con molta attenzione un oggetto qualunque, come la valigia o la seggiola d’un vicino, o un numero scritto sopra una cassa; altri rosicchiavano una mela o sbocconcellavano una pagnotta, esaminandola a ogni morso, placidissimamente, come avrebbero fatto davanti all’uscio della loro stalla. Qualche donna aveva gli occhi rossi. Dei giovanotti sghignazzavano; ma, in alcuni, si capiva che l’allegria era forzata. Il maggior numero non mostrava che stanchezza o apatia. Il cielo era rannuvolato e cominciava a imbrunire.\n\n**Annotazioni**\nil Galileo: nome del piroscafo · calata: banchina del porto · insaccar: mettere nel sacco · dirimpetto: di fronte · la Questura: ufficio di polizia · accucciati: rannicchiati · la piastrina di latta dell’asilo infantile: il cartellino di metallo dei bambini dell’asilo · seggiola: sedia · materasse: materassi · cuccetta: letto della nave · fagotti: pacchi di stoffa · zoccoli: scarpe di legno · stecchite: magrissime · spolverine: cappotti leggeri · cappelliera: scatola per cappelli · gravide: incinte · brilli: un po’ ubriachi · villani: contadini · in coperta: sul ponte della nave · attoniti: stupiti · piroscafo: nave a vapore · cetaceo: balena · addentasse: mordesse · parapetti: bordi della nave · maraviglie: meraviglie · sbocconcellavano: mangiavano a piccoli pezzi · uscio: porta · sghignazzavano: ridevano forte · apatia: indifferenza"
+ },
+ "reviewStatus": "unchecked"
+}

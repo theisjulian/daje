@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 7,
+ "estimatedMinutes": 8,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -40,57 +40,67 @@
   "difficulty": "leicht",
   "origin": "own",
   "order": 32,
-  "rule": "**Registro:** scegli le parole secondo la situazione.\n| informale (amici, chat) | formale (mail, lettera, commento) |\n| Ciao Marco, | Gentile signora Rossi, |\n| ti scrivo perché … | Le scrivo per … |\n| Mi puoi mandare …? | Potrebbe mandarmi …? |\n| Grazie! Fammi sapere! | La ringrazio. Attendo una Sua risposta. |\n| Ciao, a presto! | Distinti saluti |\n**Collocazioni** (parole che stanno insieme): **prendere** una decisione · **svolgere** un ruolo · **affrontare** un problema · **raggiungere** un obiettivo · **fare** domanda · **tenere** conto **di** · **correre** un rischio · **esprimere** un’opinione.\n**Connettivi per argomentare:** aggiungere: _inoltre, in più_ · contrastare: _tuttavia, invece, al contrario_ · causa: _poiché, dato che, siccome_ · conseguenza: _quindi, perciò, di conseguenza_ · concludere: _in conclusione_.\n**Falsi amici:** caldo = warm, heiß (kalt = **freddo**) · la firma = Unterschrift (Firma = **la ditta**) · la camera = Zimmer (Kamera = **la macchina fotografica**) · il regalo = Geschenk (Regal = **lo scaffale**).",
-  "ruleHelp": "**Register:** In Mails an Unbekannte, Bewerbungen und Kommentaren schreibst du formell: Anrede _Gentile signora … / Egregio signor …_, Höflichkeitsform **Lei** (großgeschrieben: _Le scrivo, La ringrazio, una Sua risposta_), condizionale statt Imperativ (_Potrebbe mandarmi …?_), Schluss _Distinti saluti_.\n**Kollokationen** lernt man als Ganzes; oft passt das deutsche Verb nicht: eine Entscheidung treffen = **prendere** una decisione; sich bewerben = **fare** domanda; berücksichtigen = **tenere conto di**; ein Ziel erreichen = **raggiungere** un obiettivo.\n**Konnektoren** ordnen die Argumentation: ergänzen (_inoltre_), entgegensetzen (_tuttavia, invece_), begründen (_poiché, dato che, siccome_), folgern (_quindi, perciò_), abschließen (_in conclusione_).\n**Falsche Freunde:** caldo heißt warm/heiß, la firma ist die Unterschrift, la camera das Zimmer, il regalo das Geschenk."
+  "rule": "**Registro:** scegli le parole secondo la situazione.\n| informale (amici, chat) | formale (mail, lettera, commento) |\n| Ciao Marco, | Gentile signora Rossi, |\n| ti scrivo perché … | Le scrivo per … |\n| Mi puoi mandare …? | Potrebbe mandarmi …? |\n| Grazie! Fammi sapere! | La ringrazio. Attendo una Sua risposta. |\n| Ciao, a presto! | Distinti saluti |\n**Collocazioni** (parole che stanno insieme): **prendere** una decisione · **svolgere** un ruolo · **affrontare** un problema · **raggiungere** un obiettivo · **fare** domanda · **tenere** conto **di** · **correre** un rischio · **esprimere** un’opinione.\n**Connettivi per argomentare:** aggiungere: _inoltre, in più_ · contrastare: _tuttavia, invece, al contrario_ · causa: _poiché, dato che, siccome_ · conseguenza: _quindi, perciò, di conseguenza_ · concludere: _in conclusione_.\n**Falsi amici a scuola e nella mediazione:** il voto = Note (la nota = Anmerkung, Eintrag) · la mensa = Kantine (la cantina = Keller) · la tazza = Tasse (la tassa = Gebühr, Steuer) · il dottorato = Promotion (la promozione = Versetzung, Beförderung) · la rivista = Magazin (il magazzino = Lager).",
+  "ruleHelp": "**Register:** In Mails an Unbekannte, Bewerbungen und Kommentaren schreibst du formell: Anrede _Gentile signora … / Egregio signor …_, Höflichkeitsform **Lei** (großgeschrieben: _Le scrivo, La ringrazio, una Sua risposta_), condizionale statt Imperativ (_Potrebbe mandarmi …?_), Schluss _Distinti saluti_.\n**Kollokationen** lernt man als Ganzes; oft passt das deutsche Verb nicht: eine Entscheidung treffen = **prendere** una decisione; sich bewerben = **fare** domanda; berücksichtigen = **tenere conto di**; ein Ziel erreichen = **raggiungere** un obiettivo.\n**Konnektoren** ordnen die Argumentation: ergänzen (_inoltre_), entgegensetzen (_tuttavia, invece_), begründen (_poiché, dato che, siccome_), folgern (_quindi, perciò_), abschließen (_in conclusione_).\n**Falsche Freunde** (wichtig für Schule und Sprachmittlung): il voto ist die Schulnote, la nota die Anmerkung; la cantina ist der Keller, die Kantine heißt la mensa; la tassa ist eine Gebühr oder Steuer; la promozione die Versetzung, die Promotion il dottorato; il magazzino ist ein Lager, ein Magazin la rivista."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Che cosa significano queste parole in tedesco?",
-   "promptHelp": "Was bedeuten diese Wörter auf Deutsch?",
-   "explanation": "caldo, firma, camera e regalo sono «falsi amici»: assomigliano a parole tedesche ma hanno un altro significato.",
-   "explanationHelp": "caldo, firma, camera und regalo sind „falsche Freunde“: Sie klingen wie deutsche Wörter, bedeuten aber etwas anderes.",
+   "prompt": "Falsi amici a scuola: che cosa significano queste parole in tedesco?",
+   "promptHelp": "Falsche Freunde in der Schule: Was bedeuten diese Wörter auf Deutsch?",
+   "explanation": "nota, cantina, tassa, promozione e magazzino sono «falsi amici»: assomigliano a parole tedesche ma hanno un altro significato. Nella mediazione attenzione soprattutto a voto/nota e promozione.",
+   "explanationHelp": "nota, cantina, tassa, promozione und magazzino sind „falsche Freunde“: Sie klingen wie deutsche Wörter, bedeuten aber etwas anderes. Bei der Sprachmittlung besonders auf voto/nota und promozione achten.",
    "type": "matching",
    "pairs": [
     {
      "id": "p1",
-     "left": "caldo",
-     "right": "warm, heiß"
+     "left": "il voto",
+     "right": "die Note (in der Schule)"
     },
     {
      "id": "p2",
-     "left": "freddo",
-     "right": "kalt"
+     "left": "la nota",
+     "right": "die Anmerkung, der Eintrag"
     },
     {
      "id": "p3",
-     "left": "la firma",
-     "right": "die Unterschrift"
+     "left": "la cantina",
+     "right": "der Keller"
     },
     {
      "id": "p4",
-     "left": "la ditta",
-     "right": "die Firma"
+     "left": "la mensa",
+     "right": "die Kantine, die Mensa"
     },
     {
      "id": "p5",
-     "left": "la camera",
-     "right": "das Zimmer"
+     "left": "la tassa",
+     "right": "die Gebühr, die Steuer"
     },
     {
      "id": "p6",
-     "left": "la macchina fotografica",
-     "right": "die Kamera"
+     "left": "la tazza",
+     "right": "die Tasse"
     },
     {
      "id": "p7",
-     "left": "il regalo",
-     "right": "das Geschenk"
+     "left": "la promozione",
+     "right": "die Versetzung, die Beförderung"
     },
     {
      "id": "p8",
-     "left": "lo scaffale",
-     "right": "das Regal"
+     "left": "il dottorato",
+     "right": "die Promotion (Doktortitel)"
+    },
+    {
+     "id": "p9",
+     "left": "il magazzino",
+     "right": "das Lager"
+    },
+    {
+     "id": "p10",
+     "left": "la rivista",
+     "right": "die Zeitschrift, das Magazin"
     }
    ]
   }

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-it12-remoto-prod-l3",
- "title": "La lettera nella bottiglia",
+ "title": "Rosso Malpelo: la disgrazia nella cava",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · La lettera nella bottiglia · livello facile.",
+ "description": "Passato remoto: uso produttivo · Rosso Malpelo: la disgrazia nella cava · livello facile.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje), Quinto anno, Lehrplan · Sprachliche Mittel.",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quinto anno. Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Sätze nach Giovanni Verga, „Rosso Malpelo“, aus: Vita dei campi (Ausgabe 1881), Textgrundlage Wikisource (it.wikisource.org), Version 3769336: https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336, abgerufen am 24.12.2026. Gemeinfrei (Verga † 1922). Für die Übung gekürzt und sprachlich vereinfacht (bearbeitet).",
+   "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336",
+    "author": "Giovanni Verga (1840–1922)",
+    "title": "Rosso Malpelo",
+    "site": "it.wikisource.org",
+    "date": "1881"
+   }
   }
  ],
  "estimatedMinutes": 8,
@@ -30,7 +43,8 @@
   "foreignLanguageNo": 3,
   "cefr": "B2",
   "tags": [
-   "grammatik"
+   "grammatik",
+   "remoto-prod"
   ],
   "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 (eA) · passato remoto produktiv; grundlegendes Niveau nur rezeptiv (Jgst. 11)"
  },
@@ -46,104 +60,105 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Leggi la fiaba e scegli la forma giusta del passato remoto.",
-   "promptHelp": "Lies das Märchen und wähle die richtige Form des passato remoto.",
-   "explanation": "Guarda il soggetto: Lucia → -ò / -e (trovò, lesse); madre e figlia → -rono / -ero (partirono, decisero); io → -i (scrissi).",
-   "explanationHelp": "Achte auf das Subjekt: Lucia → 3. Singular (trovò, lesse); Mutter und Tochter → 3. Plural (partirono, decisero); io → -i (scrissi).",
+   "prompt": "Mastro Misciu, il padre di Malpelo, è rimasto sepolto sotto la sabbia della cava. Leggi il brano di Giovanni Verga (semplificato) e scegli la forma giusta del passato remoto: guarda il soggetto.",
+   "promptHelp": "Mastro Misciu, Malpelos Vater, ist in der Grube unter dem Sand verschüttet worden. Lies den (vereinfachten) Auszug von Giovanni Verga und wähle die richtige Form des passato remoto: Achte auf das Subjekt.",
+   "explanation": "Guarda il soggetto: l’ingegnere, lo sciancato, nessuno → 3ª persona singolare (vide, domandò, andò, disse, tornò, sentì); le donne, due ore, i minatori, gli altri → 3ª persona plurale (vennero, passarono, strinsero, misero). Con i verbi riflessivi: vedersi → si vide, stringersi → si strinsero, mettersi → si misero. Così Verga racconta nella novella la morte del padre di Malpelo.",
+   "explanationHelp": "Achte auf das Subjekt: l’ingegnere, lo sciancato, nessuno → 3. Person Singular (vide, domandò, andò, disse, tornò, sentì); le donne, due ore, i minatori, gli altri → 3. Person Plural (vennero, passarono, strinsero, misero). Reflexive Verben: vedersi → si vide, stringersi → si strinsero, mettersi → si misero. So erzählt Verga in der Novelle den Tod von Malpelos Vater.",
    "type": "gap_choice",
-   "text": "C’era una volta una ragazza di nome Lucia che viveva con sua madre in un piccolo paese sul mare.\nUn giorno Lucia [[g1]] sulla spiaggia una vecchia bottiglia.\nDentro c’era una lettera: la ragazza la [[g2]] subito.\nPoi [[g3]] a casa e la mostrò a sua madre.\nMadre e figlia [[g4]] di cercare la persona che l’aveva scritta.\nIl giorno dopo le due donne [[g5]] per la città.\nQuando arrivarono, [[g6]] informazioni a un vecchio signore.\nIl vecchio [[g7]]: «Conosco bene questa lettera.»\n«Io stesso la [[g8]] cinquant’anni fa», disse sorridendo.\nLucia e sua madre [[g9]] senza parole.\nCosì [[g10]] una lunga amicizia.",
+   "text": "Quella sera alcune donne [[g1]] in tutta fretta a cercare l’ingegnere che dirigeva i lavori della cava.\nL’ingegnere era a teatro: sulla porta si [[g2]] circondato dalle donne di Monserrato, che gridavano.\nQuando gli dissero che la disgrazia era accaduta quattro ore prima, l’ingegnere [[g3]] che cosa venissero a fare da lui.\nPerò ci [[g4]] con scale e torce.\nCosì [[g5]] altre due ore.\nAlla fine lo sciancato [[g6]] che per liberare il sotterraneo ci voleva una settimana.\nL’ingegnere se ne [[g7]] a teatro.\nGli altri minatori si [[g8]] nelle spalle e se ne andarono a casa ad uno ad uno.\nNessuno di loro [[g9]] una voce di ragazzo che gridava: «Scavate! scavate qui! presto!»\nEra Malpelo: gli altri si [[g10]] a ridere.",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "trovò",
-      "trovai",
-      "trovarono"
+      "vennero",
+      "venne",
+      "venni"
      ],
-     "answer": "trovò"
+     "answer": "vennero"
     },
     {
      "id": "g2",
      "options": [
-      "lesse",
-      "lessi",
-      "lessero"
+      "vide",
+      "vidi",
+      "videro"
      ],
-     "answer": "lesse"
+     "answer": "vide"
     },
     {
      "id": "g3",
      "options": [
-      "corse",
-      "corsi",
-      "corsero"
+      "domandò",
+      "domandai",
+      "domandarono"
      ],
-     "answer": "corse"
+     "answer": "domandò"
     },
     {
      "id": "g4",
      "options": [
-      "decisero",
-      "decise",
-      "decisi"
+      "andò",
+      "andai",
+      "andarono"
      ],
-     "answer": "decisero"
+     "answer": "andò"
     },
     {
      "id": "g5",
      "options": [
-      "partirono",
-      "partì",
-      "partii"
+      "passarono",
+      "passò",
+      "passai"
      ],
-     "answer": "partirono"
+     "answer": "passarono"
     },
     {
      "id": "g6",
      "options": [
-      "chiesero",
-      "chiese",
-      "chiesi"
+      "disse",
+      "dissi",
+      "dissero"
      ],
-     "answer": "chiesero"
+     "answer": "disse"
     },
     {
      "id": "g7",
      "options": [
-      "rispose",
-      "risposi",
-      "risposero"
+      "tornò",
+      "tornai",
+      "tornarono"
      ],
-     "answer": "rispose"
+     "answer": "tornò"
     },
     {
      "id": "g8",
      "options": [
-      "scrissi",
-      "scrisse",
-      "scrissero"
+      "strinsero",
+      "strinse",
+      "strinsi"
      ],
-     "answer": "scrissi"
+     "answer": "strinsero"
     },
     {
      "id": "g9",
      "options": [
-      "rimasero",
-      "rimase",
-      "rimasi"
+      "sentì",
+      "sentirono",
+      "sentii"
      ],
-     "answer": "rimasero"
+     "answer": "sentì"
     },
     {
      "id": "g10",
      "options": [
-      "nacque",
-      "nacqui",
-      "nacquero"
+      "misero",
+      "mise",
+      "misi"
      ],
-     "answer": "nacque"
+     "answer": "misero"
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

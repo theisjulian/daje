@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-it13-remoto-prod-l3",
- "title": "La porta nell’albero",
+ "title": "Ciàula e zi’ Scarda nella zolfara",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · La porta nell’albero · livello facile.",
+ "description": "Passato remoto: uso produttivo · Ciàula e zi’ Scarda nella zolfara · livello facile.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje), Sesto anno, Lehrplan · Sprachliche Mittel.",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Sätze nach Luigi Pirandello, „Ciàula scopre la Luna“ (1912), aus: Novelle per un anno, Band VIII, Firenze, Bemporad, 1925; Textgrundlage Wikisource (it.wikisource.org), Version 3797042: https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042, abgerufen am 24.12.2026. Gemeinfrei (Pirandello † 1936). Für die Übung gekürzt und sprachlich vereinfacht (bearbeitet).",
+   "url": "https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042",
+    "author": "Luigi Pirandello (1867–1936)",
+    "title": "Ciàula scopre la Luna",
+    "site": "it.wikisource.org",
+    "date": "1912"
+   }
   }
  ],
  "estimatedMinutes": 7,
@@ -30,7 +43,8 @@
   "foreignLanguageNo": 3,
   "cefr": "B2",
   "tags": [
-   "grammatik"
+   "grammatik",
+   "remoto-prod"
   ],
   "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 (eA) · passato remoto beim Erzählen; Abgrenzung zu imperfetto und trapassato prossimo"
  },
@@ -46,95 +60,96 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Leggi la fiaba e scegli il tempo giusto.",
-   "promptHelp": "Lies das Märchen und wähle die richtige Zeit.",
-   "explanation": "Imperfetto per descrizioni e abitudini (si chiamava, ogni mattina andava, c’era) e dopo mentre; passato remoto per le azioni che fanno andare avanti la storia (vide, aprì, disse, scelse).",
-   "explanationHelp": "Imperfetto für Beschreibungen und Gewohnheiten (si chiamava, ogni mattina andava, c’era) und nach mentre; passato remoto für die Handlungen, die die Geschichte voranbringen (vide, aprì, disse, scelse).",
+   "prompt": "Leggi il brano, liberamente adattato dall’inizio della novella di Pirandello, e scegli il tempo giusto.",
+   "promptHelp": "Lies den Auszug, frei nach dem Anfang von Pirandellos Novelle, und wähle die richtige Zeit.",
+   "explanation": "Quella sera succede qualcosa di unico → passato remoto (si mise, passarono, si scagliò, si lasciò). Sempre, quando…, ogni sera = abitudini e descrizioni → imperfetto (aveva, posava, stava, tornava, si buttava). Pirandello alterna così la scena (remoto) e il ritratto dei personaggi (imperfetto).",
+   "explanationHelp": "An jenem Abend geschieht etwas Einmaliges → passato remoto (si mise, passarono, si scagliò, si lasciò). Sempre, quando…, ogni sera = Gewohnheiten und Beschreibungen → imperfetto (aveva, posava, stava, tornava, si buttava). So wechselt Pirandello zwischen Szene (remoto) und Porträt der Figuren (imperfetto).",
    "type": "gap_choice",
-   "text": "C’era una volta un re che aveva tre figlie.\nLa più giovane [[g1]] Stella ed era molto curiosa.\nOgni mattina Stella [[g2]] nel bosco a raccogliere fiori.\nUn giorno, all’improvviso, [[g3]] una piccola porta in un albero.\nStella [[g4]] la porta ed entrò.\nDentro [[g5]] una stanza piena di libri che brillavano come stelle.\nMentre la ragazza [[g6]] i libri, arrivò un vecchio con una lunga barba.\nIl vecchio le [[g7]]: «Puoi prendere un solo libro.»\nStella [[g8]] il più piccolo e tornò al castello.\nDa quel giorno il re e le sue figlie [[g9]] felici e contenti.",
+   "text": "Quella sera i picconieri della zolfara volevano smettere di lavorare prima del tempo.\nIl soprastante Cacciagallina [[g1]] davanti alla buca con la rivoltella in pugno.\nMa con risa e bestemmie gli operai [[g2]] tutti, meno uno: zi’ Scarda, il vecchio cieco d’un occhio.\nAllora Cacciagallina [[g3]] addosso e lo agguantò per il petto.\nZi’ Scarda [[g4]] scrollare pacificamente.\nLavorando dalla mattina alla sera sottoterra, zi’ Scarda [[g5]] sempre la bocca arsa.\nQuando si sentiva l’occhio pieno, [[g6]] per un poco il piccone\ne [[g7]] ad aspettare che la lacrima gli colasse giù.\nOgni sera, finito il lavoro, il suo caruso Ciàula [[g8]] al paese con lui\ne [[g9]] a dormire su un saccone di paglia, come un cane.",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "si chiamava",
-      "si chiamò",
-      "si è chiamata"
+      "si mise",
+      "si metteva",
+      "si mette"
      ],
-     "answer": "si chiamava"
+     "answer": "si mise"
     },
     {
      "id": "g2",
      "options": [
-      "andava",
-      "andò",
-      "è andata"
+      "passarono",
+      "passavano",
+      "passano"
      ],
-     "answer": "andava"
+     "answer": "passarono"
     },
     {
      "id": "g3",
      "options": [
-      "vide",
-      "vedeva",
-      "vedere"
+      "gli si scagliò",
+      "gli si scagliava",
+      "gli si scaglia"
      ],
-     "answer": "vide"
+     "answer": "gli si scagliò"
     },
     {
      "id": "g4",
      "options": [
-      "aprì",
-      "apriva",
-      "apre"
+      "si lasciò",
+      "si lasciava",
+      "si lascia"
      ],
-     "answer": "aprì"
+     "answer": "si lasciò"
     },
     {
      "id": "g5",
      "options": [
-      "c’era",
-      "ci fu",
-      "c’è stata"
+      "aveva",
+      "ebbe",
+      "ha"
      ],
-     "answer": "c’era"
+     "answer": "aveva"
     },
     {
      "id": "g6",
      "options": [
-      "guardava",
-      "guardò",
-      "ha guardato"
+      "posava",
+      "posò",
+      "posa"
      ],
-     "answer": "guardava"
+     "answer": "posava"
     },
     {
      "id": "g7",
      "options": [
-      "disse",
-      "diceva",
-      "dicendo"
+      "stava",
+      "stette",
+      "sta"
      ],
-     "answer": "disse"
+     "answer": "stava"
     },
     {
      "id": "g8",
      "options": [
-      "scelse",
-      "sceglieva",
-      "sceglie"
+      "tornava",
+      "tornò",
+      "torna"
      ],
-     "answer": "scelse"
+     "answer": "tornava"
     },
     {
      "id": "g9",
      "options": [
-      "vissero",
-      "visse",
-      "vivono"
+      "si buttava",
+      "si buttò",
+      "si butta"
      ],
-     "answer": "vissero"
+     "answer": "si buttava"
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

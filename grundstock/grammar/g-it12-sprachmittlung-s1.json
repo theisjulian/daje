@@ -5,7 +5,7 @@
  "id": "g-it12-sprachmittlung-s1",
  "title": "Akragas e la Valle dei Templi",
  "language": "it",
- "level": "B2",
+ "level": "B1",
  "description": "Sprachmittlung · Akragas e la Valle dei Templi · livello difficile.",
  "topics": [
   "Sprachmittlung",
@@ -14,7 +14,7 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Quinto anno. Text: siehe nächste Quelle.",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
@@ -36,20 +36,20 @@
   "origin": "textbook",
   "textbook": {
    "series": "Corso daje",
-   "volume": "5",
+   "volume": "4",
    "unit": "Lehrplan · Sprachmittlung"
   },
-  "grade": 12,
+  "grade": 11,
   "foreignLanguageNo": 3,
-  "cefr": "B2",
+  "cefr": "B1",
   "tags": [
    "grammatik",
    "sprachmittlung"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Deutsch → Italienisch wie im Abitur, Italienisch → Deutsch als Vorübung"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Sprachmittlung Italienisch → Deutsch („auch umgekehrt“); in Jgst. 12/13 und im Abitur nur Deutsch → Italienisch"
  },
  "grammar": {
-  "topic": "it12-sprachmittlung",
+  "topic": "it11-sprachmittlung",
   "topicTitle": "Sprachmittlung",
   "difficulty": "schwer",
   "origin": "own",

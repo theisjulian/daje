@@ -194,19 +194,21 @@ sono stati = furono
 avete avuto = aveste
 ha vissuto = visse
 
-%übung leicht | La porta nell’albero
-?auswahl | Leggi la fiaba e scegli il tempo giusto. || Lies das Märchen und wähle die richtige Zeit.
-C’era una volta un re che aveva tre figlie.
-La più giovane {si chiamava*|si chiamò|si è chiamata} Stella ed era molto curiosa.
-Ogni mattina Stella {andava*|andò|è andata} nel bosco a raccogliere fiori.
-Un giorno, all’improvviso, {vide*|vedeva|vedere} una piccola porta in un albero.
-Stella {aprì*|apriva|apre} la porta ed entrò.
-Dentro {c’era*|ci fu|c’è stata} una stanza piena di libri che brillavano come stelle.
-Mentre la ragazza {guardava*|guardò|ha guardato} i libri, arrivò un vecchio con una lunga barba.
-Il vecchio le {disse*|diceva|dicendo}: «Puoi prendere un solo libro.»
-Stella {scelse*|sceglieva|sceglie} il più piccolo e tornò al castello.
-Da quel giorno il re e le sue figlie {vissero*|visse|vivono} felici e contenti.
-! Imperfetto per descrizioni e abitudini (si chiamava, ogni mattina andava, c’era) e dopo mentre; passato remoto per le azioni che fanno andare avanti la storia (vide, aprì, disse, scelse). || Imperfetto für Beschreibungen und Gewohnheiten (si chiamava, ogni mattina andava, c’era) und nach mentre; passato remoto für die Handlungen, die die Geschichte voranbringen (vide, aprì, disse, scelse).
+%übung leicht | Ciàula e zi’ Scarda nella zolfara
+#quelle https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042 | Luigi Pirandello (1867–1936) | Ciàula scopre la Luna | it.wikisource.org | 1912 | Sätze nach Luigi Pirandello, „Ciàula scopre la Luna“ (1912), aus: Novelle per un anno, Band VIII, Firenze, Bemporad, 1925; Textgrundlage Wikisource (it.wikisource.org), Version 3797042: https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042, abgerufen am 24.12.2026. Gemeinfrei (Pirandello † 1936). Für die Übung gekürzt und sprachlich vereinfacht (bearbeitet).
+#pruefstand unchecked
+?auswahl | Leggi il brano, liberamente adattato dall’inizio della novella di Pirandello, e scegli il tempo giusto. || Lies den Auszug, frei nach dem Anfang von Pirandellos Novelle, und wähle die richtige Zeit.
+Quella sera i picconieri della zolfara volevano smettere di lavorare prima del tempo.
+Il soprastante Cacciagallina {si mise*|si metteva|si mette} davanti alla buca con la rivoltella in pugno.
+Ma con risa e bestemmie gli operai {passarono*|passavano|passano} tutti, meno uno: zi’ Scarda, il vecchio cieco d’un occhio.
+Allora Cacciagallina {gli si scagliò*|gli si scagliava|gli si scaglia} addosso e lo agguantò per il petto.
+Zi’ Scarda {si lasciò*|si lasciava|si lascia} scrollare pacificamente.
+Lavorando dalla mattina alla sera sottoterra, zi’ Scarda {aveva*|ebbe|ha} sempre la bocca arsa.
+Quando si sentiva l’occhio pieno, {posava*|posò|posa} per un poco il piccone
+e {stava*|stette|sta} ad aspettare che la lacrima gli colasse giù.
+Ogni sera, finito il lavoro, il suo caruso Ciàula {tornava*|tornò|torna} al paese con lui
+e {si buttava*|si buttò|si butta} a dormire su un saccone di paglia, come un cane.
+! Quella sera succede qualcosa di unico → passato remoto (si mise, passarono, si scagliò, si lasciò). Sempre, quando…, ogni sera = abitudini e descrizioni → imperfetto (aveva, posava, stava, tornava, si buttava). Pirandello alterna così la scena (remoto) e il ritratto dei personaggi (imperfetto). || An jenem Abend geschieht etwas Einmaliges → passato remoto (si mise, passarono, si scagliò, si lasciò). Sempre, quando…, ogni sera = Gewohnheiten und Beschreibungen → imperfetto (aveva, posava, stava, tornava, si buttava). So wechselt Pirandello zwischen Szene (remoto) und Porträt der Figuren (imperfetto).
 
 %übung mittel | Il bisnonno in America
 ?luecke | La nonna racconta al passato prossimo. Riscrivi la storia come in un libro: metti i verbi al passato remoto. || Die Großmutter erzählt im passato prossimo. Schreibe die Geschichte wie in einem Buch: Setze die Verben ins passato remoto.
@@ -222,16 +224,18 @@ Non sono mai tornati in Italia. → Non [tornarono] mai in Italia.
 Ma hanno scritto molte lettere alla famiglia. → Ma [scrissero] molte lettere alla famiglia.
 ! Il passato remoto non ha ausiliare: è partito → partì, hanno avuto → ebbero, si sono sposati → si sposarono. || Das passato remoto hat kein Hilfsverb: è partito → partì, hanno avuto → ebbero, si sono sposati → si sposarono.
 
-%übung mittel | La moneta d’oro
-?ordnen | Metti in ordine le frasi del racconto. || Bringe die Sätze der Erzählung in die richtige Reihenfolge.
-Un giorno un contadino trovò nel suo campo una moneta d’oro.
-Subito corse a casa per mostrarla alla moglie.
-La moglie, appena la vide, gli consigliò di nasconderla bene.
-Così la moneta finì in una vecchia scarpa sotto il letto.
-Quella notte, però, nessuno dei due riuscì a dormire per la paura dei ladri.
-La mattina dopo, stanchi morti, decisero di regalare la moneta alla chiesa del paese.
-Da allora dormirono di nuovo tranquilli.
-! Le parole del tempo aiutano: un giorno → subito → appena → così → quella notte → la mattina dopo → da allora. || Die Zeitangaben helfen: un giorno → subito → appena → così → quella notte → la mattina dopo → da allora.
+%übung mittel | La fine di Rosso Malpelo
+#quelle https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336 | Giovanni Verga (1840–1922) | Rosso Malpelo | it.wikisource.org | 1881 | Sätze nach Giovanni Verga, „Rosso Malpelo“, aus: Vita dei campi (Ausgabe 1881), Textgrundlage Wikisource (it.wikisource.org), Version 3769336: https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336, abgerufen am 24.12.2026. Gemeinfrei (Verga † 1922). Für die Übung gekürzt und sprachlich vereinfacht (bearbeitet).
+#pruefstand unchecked
+?ordnen | Metti in ordine le frasi: è la fine della novella «Rosso Malpelo» di Giovanni Verga (semplificata). || Bringe die Sätze in die richtige Reihenfolge: Es ist das Ende von Vergas Novelle „Rosso Malpelo“ (vereinfacht).
+Un giorno alla cava si doveva esplorare un passaggio sconosciuto, che forse comunicava con il pozzo grande.
+Nessun padre di famiglia voleva entrarci, perché c’era il pericolo di perdersi e di non tornare mai più.
+Malpelo invece non aveva più nessuno: sua madre e sua sorella si erano sposate e la porta della casa era chiusa.
+Perciò mandarono lui a fare quell’esplorazione.
+Malpelo si ricordò del minatore che si era perso anni prima nel buio, ma non disse nulla.
+Prese gli arnesi di suo padre, il piccone, la zappa, la lanterna, il sacco con il pane e il fiasco del vino, e se ne andò.
+E non si seppe più nulla di lui.
+! I connettivi guidano: un giorno → perché → invece → perciò → ma → e se ne andò → e non si seppe più nulla. Il passato remoto fa avanzare il racconto (mandarono, si ricordò, prese, se ne andò, si seppe); il trapassato prossimo indica che cosa era successo prima (si erano sposate, si era perso). || Die Konnektoren helfen: un giorno → perché → invece → perciò → ma → e se ne andò → e non si seppe più nulla. Das passato remoto treibt die Handlung voran (mandarono, si ricordò, prese, se ne andò, si seppe); das trapassato prossimo zeigt, was vorher geschehen war (si erano sposate, si era perso).
 
 %übung mittel | Dante Alighieri
 ?luecke | Completa la biografia con il passato remoto dei verbi. || Ergänze die Biografie mit dem passato remoto der Verben.
@@ -260,16 +264,20 @@ Finalmente {trovò*|trovava|aveva trovato} il libro e glielo mise tra le mani.
 Solo dopo che la ragazza {fu uscita*|usciva|esce}, il libraio sorrise.
 ! pioveva da ore, stava per, conosceva, mentre cercava = sfondo (imperfetto); aprì, disse, prese, trovò = azioni concluse (passato remoto); molti anni prima, trent’anni prima → trapassato prossimo; dopo che + trapassato remoto (fu uscita) nei testi letterari. || pioveva da ore, stava per, conosceva, mentre cercava = Hintergrund (imperfetto); aprì, disse, prese, trovò = abgeschlossene Handlungen (passato remoto); molti anni prima, trent’anni prima → trapassato prossimo; dopo che + trapassato remoto (fu uscita) in literarischen Texten.
 
-%übung schwer | La grotta d’argento
-?luecke | Completa la leggenda: scegli tu tra passato remoto, imperfetto e trapassato prossimo. || Ergänze die Legende: Entscheide selbst zwischen passato remoto, imperfetto und trapassato prossimo.
-Molti secoli fa, in un villaggio di montagna, (vivere) [viveva/visse] un giovane pastore di nome Tonio.
-Un giorno d’estate, mentre (riposare) [riposava] sotto un albero, (sentire) [sentì] una musica strana.
-(alzarsi) [Si alzò] e, seguendo il suono, arrivò davanti a una grotta.
-Tonio (passare) [era passato] di lì cento volte, ma non l’aveva mai notata.
-Dentro (esserci) [c’era] un piccolo lago che (brillare) [brillava] come l’argento.
-Il pastore (bere) [bevve/bevette] un po’ d’acqua e subito (addormentarsi) [si addormentò].
-Quando finalmente (svegliarsi) [si svegliò], era già notte e la grotta (sparire) [era sparita].
-! Sfondo e azione in corso → imperfetto (riposava, c’era, brillava); fatti che succedono uno dopo l’altro → passato remoto (sentì, si alzò, bevve, si svegliò); quello che era successo prima → trapassato prossimo (era passato, era sparita). || Hintergrund und laufende Handlung → imperfetto (riposava, c’era, brillava); Ereignisse nacheinander → passato remoto (sentì, si alzò, bevve, si svegliò); Vorzeitiges → trapassato prossimo (era passato, era sparita).
+%übung schwer | Perché Ciàula ha paura del buio
+#quelle https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042 | Luigi Pirandello (1867–1936) | Ciàula scopre la Luna | it.wikisource.org | 1912 | Sätze nach Luigi Pirandello, „Ciàula scopre la Luna“ (1912), aus: Novelle per un anno, Band VIII, Firenze, Bemporad, 1925; Textgrundlage Wikisource (it.wikisource.org), Version 3797042: https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042, abgerufen am 24.12.2026. Gemeinfrei (Pirandello † 1936). Für die Übung gekürzt und sprachlich vereinfacht (bearbeitet).
+#pruefstand unchecked
+?luecke | Completa il racconto, liberamente adattato dalla novella di Pirandello: scegli tu tra passato remoto, imperfetto, trapassato prossimo e congiuntivo. || Ergänze die Erzählung frei nach Pirandellos Novelle: Entscheide selbst zwischen passato remoto, imperfetto, trapassato prossimo und Konjunktiv.
+La paura che Ciàula (avere) [aveva] del buio della notte gli veniva da una sera di qualche anno prima.
+Quella sera il figlio di zi’ Scarda (morire) [era morto/morì] nello scoppio di una mina.
+Nella zolfara si (stare) [stava] per smettere di lavorare, quando si (sentire) [sentì/era sentito] un rimbombo tremendo.
+Tutti i picconieri (correre) [corsero/erano corsi] sul luogo dello scoppio; Ciàula, invece, (scappare) [scappò/era scappato] a nascondersi in un antro.
+Nella fuga gli (rompersi) [si ruppe/si era rotta] contro la roccia la lanterna di terracotta.
+Quando finalmente (uscire) [uscì/era uscito] dall’antro, le gallerie (essere) [erano] deserte e buie, ma lui non aveva paura.
+La paura lo (assalire) [assalì] solo quando arrivò fuori, nella notte nera.
+Nel cielo (esserci) [c’erano] tantissime stelle, che però non davano luce.
+Allora Ciàula si mise a correre come se qualcuno lo (inseguire) [inseguisse/avesse inseguito].
+! Sfondo e stati → imperfetto (aveva, stava, erano, c’erano); azioni concluse una dopo l’altra → passato remoto (sentì, corsero, scappò, si ruppe, uscì, assalì). In un ricordo Pirandello usa spesso il trapassato prossimo per sottolineare che un fatto è avvenuto prima (era morto, s’era sentito, era scappato): qui sono possibili entrambi. Come se + congiuntivo imperfetto o trapassato (inseguisse / avesse inseguito). || Hintergrund und Zustände → imperfetto (aveva, stava, erano, c’erano); abgeschlossene Handlungen nacheinander → passato remoto (sentì, corsero, scappò, si ruppe, uscì, assalì). In der Rückblende betont Pirandello oft mit dem trapassato prossimo die Vorzeitigkeit (era morto, s’era sentito, era scappato): Hier ist beides möglich. Come se + Konjunktiv Imperfekt oder Plusquamperfekt (inseguisse / avesse inseguito).
 
 %übung schwer | La storia del nonno
 ?fehler | In ogni frase c’è un errore: una forma sbagliata del passato remoto o un tempo sbagliato. Correggilo. || In jedem Satz steckt ein Fehler: eine falsche Form des passato remoto oder eine falsche Zeit. Korrigiere ihn.
@@ -299,12 +307,14 @@ Non [tornai=>tornò] mai a vivere in Calabria, ma la portò sempre nel cuore.
 | aggiungere | dire ancora una cosa |
 | spiegare | dire come o perché |
 **Stile nominale** (tipico dei testi scritti): _perché i negozi chiudono_ → _a causa della **chiusura** dei negozi_ · _dopo che è stato eletto il sindaco_ → _dopo l’**elezione** del sindaco_ · _per migliorare i trasporti_ → _per il **miglioramento** dei trasporti_.
+**Stile nominale o stile verbale?** Lo stile nominale è adatto a titoli, scalette, testi informativi brevi. Nel riassunto, nel commento e nel colloquio troppi sostantivi rendono il testo pesante: lì si preferisce lo **stile verbale** (_a causa dell’aumento dei prezzi_ → _perché i prezzi aumentano_).
 **Modi di dire:** _In bocca al lupo!_ (si dice prima di un esame; si risponde: _Crepi!_) · _Non vedo l’ora._ · _Costa un occhio della testa._ · _È un gioco da ragazzi._ · _Acqua in bocca!_
 #regel-de
 **Textanalyse:** _Il testo tratta di …_ (handelt von), _L’autore sostiene che …_ (vertritt die Auffassung), _mette in evidenza …_ (hebt hervor). Achtung: _il testo **tratta di**_, aber _**si tratta di** un articolo_ (es handelt sich um) – nie „il testo si tratta di“.
 **Kommentar:** _A mio avviso_ (meiner Meinung nach), _Da un lato … dall’altro_ (einerseits … andererseits), _Per quanto riguarda_ (was … betrifft), _In conclusione_ (abschließend). „Laut dem Autor“ = **secondo** l’autore (nicht „dopo“).
 **Statt immer „dire“:** affermare / sostenere (behaupten, die These vertreten), dichiarare (offiziell erklären), ammettere (zugeben), negare (bestreiten), promettere (versprechen), aggiungere (hinzufügen), spiegare (erklären).
 **Nominalstil** macht Texte sachlicher: Verb → Nomen (_chiudere → la chiusura, eleggere → l’elezione, migliorare → il miglioramento, uscire → l’uscita, vendere → la vendita_).
+**Nominal- oder Verbalstil?** Nominalstil passt zu Überschriften, Stichwortzetteln und kurzen Sachtexten. In Zusammenfassung, Kommentar und Kolloquium wirken zu viele Nomen schwerfällig – dort ist der **Verbalstil** besser (_a causa dell’aumento dei prezzi_ → _perché i prezzi aumentano_).
 **Redewendungen** nicht wörtlich übersetzen: _In bocca al lupo!_ = Viel Glück! · _Costa un occhio della testa._ = Das kostet ein Vermögen.
 
 %übung leicht | Le parole dei grandi temi
@@ -429,6 +439,19 @@ Solo così si potrà {raggiungere*|arrivare|toccare} l’obiettivo di fermare l�
 A mio {avviso*|opinione|pensiero}, la situazione può ancora cambiare.
 {In conclusione*|In confronto|In cambio}, ritengo che investire nei giovani convenga a tutti.
 ! affrontare un problema · la fuga dei cervelli · sottolineare che · un gioco da ragazzi = una cosa facilissima · tenere conto di · prendere provvedimenti · raggiungere un obiettivo · a mio avviso · in conclusione. || ein Problem behandeln/angehen = affrontare · „Braindrain“ = la fuga dei cervelli · betonen = sottolineare · ein Kinderspiel = un gioco da ragazzi · berücksichtigen = tenere conto di · Maßnahmen ergreifen = prendere provvedimenti · ein Ziel erreichen = raggiungere un obiettivo.
+
+%übung schwer | Rendi più scorrevole
+#pruefstand unchecked
+?ergaenzen | Stile verbale: queste frasi di un riassunto sono troppo «nominali». Riscrivi la parte tra virgolette («…») con un verbo. Comincia con le parole tra parentesi. || Verbalstil: Diese Sätze aus einer Zusammenfassung sind zu „nominal“. Schreibe den Teil in Anführungszeichen («…») mit einem Verb um. Beginne mit den Wörtern in Klammern.
+«Dopo l’approvazione della legge» molte scuole hanno cambiato le regole. (dopo che …) | dopo che la legge è stata approvata/dopo che hanno approvato la legge/dopo che è stata approvata la legge | Dopo che la legge è stata approvata, molte scuole hanno cambiato le regole.
+«A causa dell’aumento degli affitti» molti abitanti lasciano il centro. (poiché …) | poiché gli affitti aumentano/poiché gli affitti sono aumentati/poiché aumentano gli affitti | Poiché gli affitti aumentano, molti abitanti lasciano il centro.
+«Per la riduzione del traffico» il comune ha chiuso il centro alle auto. (per …) | per ridurre il traffico | Per ridurre il traffico il comune ha chiuso il centro alle auto.
+«Al momento della partenza» molti emigrati pensavano di tornare presto. (quando …) | quando partivano/quando sono partiti/quando partirono | Quando partivano, molti emigrati pensavano di tornare presto.
+«Nonostante la crescita del numero dei turisti» i servizi non sono migliorati. (anche se …) | anche se il numero dei turisti è cresciuto/anche se il numero dei turisti cresce/anche se i turisti sono aumentati | Anche se il numero dei turisti è cresciuto, i servizi non sono migliorati.
+«In seguito alla chiusura della miniera» il paese si è svuotato. (dopo che …) | dopo che la miniera ha chiuso/dopo che la miniera è stata chiusa/dopo che hanno chiuso la miniera | Dopo che la miniera è stata chiusa, il paese si è svuotato.
+«Con l’introduzione del biglietto unico» viaggiare in treno è diventato più semplice. (da quando …) | da quando è stato introdotto il biglietto unico/da quando hanno introdotto il biglietto unico/da quando c’è il biglietto unico | Da quando è stato introdotto il biglietto unico, viaggiare in treno è diventato più semplice.
+«Per la mancanza di insegnanti» alcune classi non hanno lezione. (perché …) | perché mancano insegnanti/perché mancano gli insegnanti/perché non ci sono abbastanza insegnanti | Perché mancano insegnanti, alcune classi non hanno lezione.
+! Stile verbale: preposizione + sostantivo → congiunzione + verbo (dopo l’approvazione → dopo che è stata approvata; a causa dell’aumento → poiché aumentano; per la riduzione → per ridurre; nonostante la crescita → anche se è cresciuto). Il testo diventa più chiaro e più vicino al parlato: utile nel riassunto e nel colloquio. || Verbalstil: Präposition + Nomen → Konjunktion + Verb (dopo l’approvazione → dopo che è stata approvata; a causa dell’aumento → poiché aumentano; per la riduzione → per ridurre; nonostante la crescita → anche se è cresciuto). Der Text wird klarer und mündlicher – gut für Zusammenfassung und Kolloquium.
 
 @thema indefiniti-congiuntivo | Lehrplan · Sprachliche Mittel |  | Chiunque, qualunque, dovunque: il congiuntivo dopo gli indefiniti | 4
 #lehrplan Jgst. 12/13 (eA) · congiuntivo nach indefiniten Adjektiven und Pronomen (chiunque, qualunque, qualsiasi, dovunque, comunque)

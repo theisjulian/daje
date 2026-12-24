@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-it13-remoto-prod-s2",
- "title": "La grotta d’argento",
+ "title": "Perché Ciàula ha paura del buio",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · La grotta d’argento · livello difficile.",
+ "description": "Passato remoto: uso produttivo · Perché Ciàula ha paura del buio · livello difficile.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -14,11 +14,24 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje), Sesto anno, Lehrplan · Sprachliche Mittel.",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Sätze nach Luigi Pirandello, „Ciàula scopre la Luna“ (1912), aus: Novelle per un anno, Band VIII, Firenze, Bemporad, 1925; Textgrundlage Wikisource (it.wikisource.org), Version 3797042: https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042, abgerufen am 24.12.2026. Gemeinfrei (Pirandello † 1936). Für die Übung gekürzt und sprachlich vereinfacht (bearbeitet).",
+   "url": "https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Ci%C3%A0ula_scopre_la_Luna&oldid=3797042",
+    "author": "Luigi Pirandello (1867–1936)",
+    "title": "Ciàula scopre la Luna",
+    "site": "it.wikisource.org",
+    "date": "1912"
+   }
   }
  ],
- "estimatedMinutes": 13,
+ "estimatedMinutes": 14,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -30,7 +43,8 @@
   "foreignLanguageNo": 3,
   "cefr": "B2",
   "tags": [
-   "grammatik"
+   "grammatik",
+   "remoto-prod"
   ],
   "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 (eA) · passato remoto beim Erzählen; Abgrenzung zu imperfetto und trapassato prossimo"
  },
@@ -46,82 +60,94 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Completa la leggenda: scegli tu tra passato remoto, imperfetto e trapassato prossimo.",
-   "promptHelp": "Ergänze die Legende: Entscheide selbst zwischen passato remoto, imperfetto und trapassato prossimo.",
-   "explanation": "Sfondo e azione in corso → imperfetto (riposava, c’era, brillava); fatti che succedono uno dopo l’altro → passato remoto (sentì, si alzò, bevve, si svegliò); quello che era successo prima → trapassato prossimo (era passato, era sparita).",
-   "explanationHelp": "Hintergrund und laufende Handlung → imperfetto (riposava, c’era, brillava); Ereignisse nacheinander → passato remoto (sentì, si alzò, bevve, si svegliò); Vorzeitiges → trapassato prossimo (era passato, era sparita).",
+   "prompt": "Completa il racconto, liberamente adattato dalla novella di Pirandello: scegli tu tra passato remoto, imperfetto, trapassato prossimo e congiuntivo.",
+   "promptHelp": "Ergänze die Erzählung frei nach Pirandellos Novelle: Entscheide selbst zwischen passato remoto, imperfetto, trapassato prossimo und Konjunktiv.",
+   "explanation": "Sfondo e stati → imperfetto (aveva, stava, erano, c’erano); azioni concluse una dopo l’altra → passato remoto (sentì, corsero, scappò, si ruppe, uscì, assalì). In un ricordo Pirandello usa spesso il trapassato prossimo per sottolineare che un fatto è avvenuto prima (era morto, s’era sentito, era scappato): qui sono possibili entrambi. Come se + congiuntivo imperfetto o trapassato (inseguisse / avesse inseguito).",
+   "explanationHelp": "Hintergrund und Zustände → imperfetto (aveva, stava, erano, c’erano); abgeschlossene Handlungen nacheinander → passato remoto (sentì, corsero, scappò, si ruppe, uscì, assalì). In der Rückblende betont Pirandello oft mit dem trapassato prossimo die Vorzeitigkeit (era morto, s’era sentito, era scappato): Hier ist beides möglich. Come se + Konjunktiv Imperfekt oder Plusquamperfekt (inseguisse / avesse inseguito).",
    "type": "gap_fill",
-   "text": "Molti secoli fa, in un villaggio di montagna, (vivere) [[g1]] un giovane pastore di nome Tonio.\nUn giorno d’estate, mentre (riposare) [[g2]] sotto un albero, (sentire) [[g3]] una musica strana.\n(alzarsi) [[g4]] e, seguendo il suono, arrivò davanti a una grotta.\nTonio (passare) [[g5]] di lì cento volte, ma non l’aveva mai notata.\nDentro (esserci) [[g6]] un piccolo lago che (brillare) [[g7]] come l’argento.\nIl pastore (bere) [[g8]] un po’ d’acqua e subito (addormentarsi) [[g9]].\nQuando finalmente (svegliarsi) [[g10]], era già notte e la grotta (sparire) [[g11]].",
+   "text": "La paura che Ciàula (avere) [[g1]] del buio della notte gli veniva da una sera di qualche anno prima.\nQuella sera il figlio di zi’ Scarda (morire) [[g2]] nello scoppio di una mina.\nNella zolfara si (stare) [[g3]] per smettere di lavorare, quando si (sentire) [[g4]] un rimbombo tremendo.\nTutti i picconieri (correre) [[g5]] sul luogo dello scoppio; Ciàula, invece, (scappare) [[g6]] a nascondersi in un antro.\nNella fuga gli (rompersi) [[g7]] contro la roccia la lanterna di terracotta.\nQuando finalmente (uscire) [[g8]] dall’antro, le gallerie (essere) [[g9]] deserte e buie, ma lui non aveva paura.\nLa paura lo (assalire) [[g10]] solo quando arrivò fuori, nella notte nera.\nNel cielo (esserci) [[g11]] tantissime stelle, che però non davano luce.\nAllora Ciàula si mise a correre come se qualcuno lo (inseguire) [[g12]].",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "viveva",
-      "visse"
+      "aveva"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "riposava"
+      "era morto",
+      "morì"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "sentì"
+      "stava"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "Si alzò"
+      "sentì",
+      "era sentito"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "era passato"
+      "corsero",
+      "erano corsi"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "c’era"
+      "scappò",
+      "era scappato"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "brillava"
+      "si ruppe",
+      "si era rotta"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "bevve",
-      "bevette"
+      "uscì",
+      "era uscito"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "si addormentò"
+      "erano"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "si svegliò"
+      "assalì"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "era sparita"
+      "c’erano"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "inseguisse",
+      "avesse inseguito"
      ]
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

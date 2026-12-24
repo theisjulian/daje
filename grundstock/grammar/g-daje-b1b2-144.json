@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgabe und Musterlösung: eigene (daje). Text: siehe nächste Quelle (derselbe bearbeitete Text wie in „Chi può partecipare davvero? (1)“).",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Barriera architettonica“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 20. Februar 2026, Version 149512698: https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&oldid=149512698, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Descrizione“ und „Il quadro legislativo“, gekürzt, Sätze vereinfacht und umgestellt. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&oldid=149512698",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&oldid=149512698",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Barriera architettonica",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-02-20"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,12 +59,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Rispondi formalmente alla lettera «Chi può partecipare davvero?». Accogli due osservazioni, chiarisci un limite e proponi un confronto. 180–240 parole.",
-   "modelAnswer": "Gentile lettrice,\nla ringraziamo per la lettera e per le domande concrete che ha posto. Condividiamo l’idea che un’attività gratuita non sia automaticamente accessibile a ogni persona. Nella prossima comunicazione indicheremo quindi con maggiore chiarezza gli orari, le modalità di prenotazione e il percorso per raggiungere la sala.\nAccogliamo anche la proposta di ascoltare chi non frequenta abitualmente il centro. Vorremmo preparare un breve incontro aperto e offrire la possibilità di inviare osservazioni per iscritto. Nessuno dovrà raccontare informazioni personali per motivare una richiesta. Ci interessa conoscere le condizioni che facilitano o rendono difficile la partecipazione.\nDobbiamo però precisare un limite: in questa fase non possiamo garantire aperture in tutte le fasce orarie. Il personale e gli spazi disponibili sono limitati. Potremmo sperimentare due orari diversi e verificare che cosa cambia, spiegando fin dall’inizio la durata della prova.\nAl termine raccoglieremo commenti dai partecipanti e da chi avrà scelto di non venire. Pubblicheremo poi una sintesi delle osservazioni, senza nomi, e indicheremo quali modifiche possiamo realizzare. Se desidera collaborare alla preparazione delle domande, saremo lieti di incontrarla insieme ad altri interessati.\nLa sua lettera ci aiuta a trasformare un’intenzione generale in un lavoro più preciso. Grazie per averla formulata in modo costruttivo.\nCordiali saluti,\nLa redazione del centro",
+   "prompt": "La rappresentanza degli studenti della tua scuola prepara proposte per una scuola più accessibile. Sulla base del testo, scrivi una lettera formale alla dirigente scolastica: indica due barriere – almeno una «meno evidente» o virtuale – che potrebbero esserci nella tua scuola, spiega perché sono un ostacolo e per chi, e proponi una soluzione per ciascuna. 180–240 parole.",
+   "modelAnswer": "Gentile Dirigente,\nle scrivo a nome della rappresentanza degli studenti per presentarle due proposte per rendere la nostra scuola più accessibile.\nCome spiega un testo che abbiamo letto in classe, una barriera è qualunque elemento che renda difficili gli spostamenti o l’uso dei servizi, e un ostacolo per una persona può non esserlo per un’altra. Per questo abbiamo osservato la scuola con occhi diversi.\nLa prima barriera è il bancone della segreteria: è molto alto, quindi chi usa una sedia a rotelle non riesce a consegnare un modulo senza aiuto. Proponiamo di abbassare una parte del bancone o di aggiungere un piano più basso.\nLa seconda è meno evidente: il sito della scuola. Gli orari sono pubblicati come immagini senza testo, perciò chi non vede e usa un lettore di schermo non può leggerli. Si tratta di una barriera virtuale. Basterebbe pubblicare gli stessi orari anche come testo.\nSappiamo che i lavori costano e richiedono tempo, ma la seconda proposta si può realizzare subito. Saremmo felici di discuterne con lei in un incontro.\nDistinti saluti,\nla rappresentanza degli studenti",
    "lines": 15,
-   "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-   "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
-   "promptHelp": "Antworte formell auf den Brief „Chi può partecipare davvero?“. Greif zwei Beobachtungen auf, erkläre eine Grenze und schlage ein Gespräch vor. 180–240 Wörter."
+   "explanation": "Controlla: (1) **Contenuto:** due barriere concrete, almeno una meno evidente o virtuale; per ognuna perché e per chi è un ostacolo; una proposta realistica per ciascuna; riferimento al testo (definizione di barriera). (2) **Tipo di testo e destinatario:** lettera formale (Gentile Dirigente …, Lei, Distinti saluti), motivo della lettera all’inizio, invito al dialogo alla fine. (3) **Lingua:** connettivi di causa e conseguenza (quindi, perciò, per questo), condizionale di cortesia (basterebbe, saremmo felici), lessico del testo usato con parole tue.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** zwei konkrete Barrieren, mindestens eine weniger offensichtliche oder virtuelle; jeweils warum und für wen sie ein Hindernis sind; zu jeder ein realistischer Vorschlag; Bezug zum Text (Definition von Barriere). (2) **Textsorte und Adressat:** formeller Brief (Gentile Dirigente …, Lei, Distinti saluti), Anlass am Anfang, Gesprächsangebot am Schluss. (3) **Sprache:** Konnektoren für Grund und Folge (quindi, perciò, per questo), höflicher Konditional (basterebbe, saremmo felici), Wörter aus dem Text mit eigenen Worten verwendet.",
+   "promptHelp": "Die Schülervertretung deiner Schule sammelt Vorschläge für eine barrierefreiere Schule. Schreib auf der Grundlage des Textes einen formellen Brief an die Schulleiterin: Nenne zwei Barrieren – mindestens eine „weniger offensichtliche“ oder virtuelle –, die es an deiner Schule geben könnte, erkläre, warum und für wen sie ein Hindernis sind, und schlage zu jeder eine Lösung vor. 180–240 Wörter."
   }
- ]
+ ],
+ "reading": {
+  "title": "Barriere e accessibilità (nach Wikipedia, bearbeitet)",
+  "text": "Una barriera architettonica è qualunque elemento costruttivo che impedisca, limiti o renda difficili gli spostamenti o l’uso di servizi, specialmente per le persone con disabilità o con limitata capacità motoria. Ne consegue che un elemento che non è un ostacolo per una persona può esserlo per un’altra: il concetto di barriera viene percepito in modo diverso da ogni individuo.\n\nLe barriere più note sono scalini, porte strette, pendenze eccessive e spazi ridotti. Ce ne sono però molte meno evidenti: un parapetto «pieno», che impedisce la vista a chi è in carrozzina o è di bassa statura; un bancone del bar troppo alto; un sentiero di ghiaia. Per le persone non vedenti possono essere barriere anche un semaforo senza segnale acustico o un oggetto sporgente. Accanto alle barriere fisiche esistono poi le barriere comunicative, cioè i segnali dell’ambiente che non tutti riescono a percepire, e quelle virtuali, come i siti internet non conformi agli standard di accessibilità.\n\nIn Italia la legge n. 13 del 1989 stabilisce come deve essere garantita l’accessibilità, con particolare attenzione ai luoghi pubblici. Il decreto che la attua distingue tre livelli. L’accessibilità è la possibilità di raggiungere un edificio, di entrarvi agevolmente e di usarne spazi e attrezzature in sicurezza e autonomia. La visitabilità è la possibilità di accedere almeno agli spazi di relazione e a un servizio igienico. L’adattabilità, infine, è la possibilità di modificare lo spazio nel tempo, a costi limitati, per renderlo completamente fruibile.\n\nOgni nuova costruzione deve rispettare queste norme, e i vecchi edifici devono essere adeguati quando vengono ristrutturati. Promuovere l’accessibilità nelle città è essenziale per garantire un’effettiva inclusione di tutte le persone."
+ },
+ "reviewStatus": "unchecked"
 }

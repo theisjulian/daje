@@ -5,7 +5,7 @@
  "id": "g-it13-sprachmittlung-s1",
  "title": "Patrimonio mondiale e patrimonio immateriale",
  "language": "it",
- "level": "B2",
+ "level": "B1",
  "description": "Sprachmittlung · Patrimonio mondiale e patrimonio immateriale · livello difficile.",
  "topics": [
   "Sprachmittlung",
@@ -14,7 +14,7 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
@@ -36,20 +36,20 @@
   "origin": "textbook",
   "textbook": {
    "series": "Corso daje",
-   "volume": "6",
+   "volume": "4",
    "unit": "Lehrplan · Sprachmittlung"
   },
-  "grade": 13,
+  "grade": 11,
   "foreignLanguageNo": 3,
-  "cefr": "B2",
+  "cefr": "B1",
   "tags": [
    "grammatik",
    "sprachmittlung"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprachmittlung (Abitur): Deutsch → Italienisch, Italienisch → Deutsch als Vorübung"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Sprachmittlung Italienisch → Deutsch („auch umgekehrt“); in Jgst. 12/13 und im Abitur nur Deutsch → Italienisch"
  },
  "grammar": {
-  "topic": "it13-sprachmittlung",
+  "topic": "it11-sprachmittlung",
   "topicTitle": "Sprachmittlung",
   "difficulty": "schwer",
   "origin": "own",

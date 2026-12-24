@@ -1,0 +1,87 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-kolloquium-m3",
+ "title": "Paesaggio e patrimonio (Themenfeld L’Italia nazione d’arte e cultura)",
+ "language": "it",
+ "level": "B2",
+ "description": "Colloquio: preparare la relazione breve · Paesaggio e patrimonio (Themenfeld L’Italia nazione d’arte e cultura) · livello medio.",
+ "topics": [
+  "Colloquio: preparare la relazione breve",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben, Gliederungshilfe und Checkliste: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Costituzione della Repubblica Italiana (Gazzetta Ufficiale 27 dicembre 1947, in Kraft seit 1. Januar 1948), Art. 9 in der Fassung der Legge costituzionale 8 febbraio 2022, n. 1, wörtlich. Textgrundlage: Wikisource (it.wikisource.org), Version 3969143: https://it.wikisource.org/w/index.php?title=Italia,_Repubblica_-_Costituzione&oldid=3969143, abgerufen am 24.12.2026. Amtliches Werk: Gesetzestexte sind nach Art. 5 der Legge 22 aprile 1941, n. 633 (italienisches Urheberrechtsgesetz) vom Urheberrechtsschutz ausgenommen.",
+   "url": "https://it.wikisource.org/w/index.php?title=Italia,_Repubblica_-_Costituzione&oldid=3969143",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Italia,_Repubblica_-_Costituzione&oldid=3969143",
+    "author": "Assemblea Costituente",
+    "title": "Costituzione della Repubblica Italiana",
+    "site": "it.wikisource.org",
+    "date": "1947"
+   }
+  }
+ ],
+ "estimatedMinutes": 4,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Sprechen"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "kolloquium"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprechen (Kolloquiumsprüfung): Kurzreferat zu einem Themenfeld vorbereiten, frei vortragen und auf Nachfragen reagieren; Themenfelder Abitur 2027"
+ },
+ "grammar": {
+  "topic": "it13-kolloquium",
+  "topicTitle": "Colloquio: preparare la relazione breve",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 93,
+  "rule": "**Il colloquio all’esame:** circa 30 minuti di preparazione, poi una relazione breve (circa 10 minuti) e un colloquio con la commissione.\n- **Scaletta:** solo parole chiave, non frasi intere. Non si legge: si parla.\n- **Struttura:** introduzione (tema e materiale) – presentazione del materiale – collegamenti con il Themenfeld e con l’Italia di oggi – la vostra opinione – conclusione.\n- **Segnali per chi ascolta:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Domande della commissione:** ascoltate bene, rispondete in modo diretto e poi motivate con un esempio.\n- Nel colloquio contano circa 60 % lingua e capacità di dialogo, 40 % contenuto.",
+  "ruleHelp": "**Das Kolloquium im Abitur:** etwa 30 Minuten Vorbereitung, dann ein Kurzreferat (etwa 10 Minuten) und ein Gespräch mit dem Prüfungsausschuss.\n- **Stichwortzettel:** nur Schlüsselwörter, keine ganzen Sätze. Nicht ablesen, sondern frei sprechen.\n- **Aufbau:** Einleitung (Thema und Material) – Material vorstellen – Bezüge zum Themenfeld und zum heutigen Italien – eigene Meinung – Schluss.\n- **Signale für die Zuhörer:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Nachfragen:** genau zuhören, direkt antworten, dann mit einem Beispiel begründen.\n- Im Kolloquium zählen etwa 60 % Sprache und Gesprächsfähigkeit, 40 % Inhalt."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Il tema della vostra relazione è: «Proteggere il patrimonio culturale e naturale dell’Italia». Come spunto ricevete l’articolo 9 della Costituzione italiana (il terzo comma è stato aggiunto nel 2022). Preparate la scaletta della relazione (circa 10 minuti): solo parole chiave, divise in introduzione, materiale, collegamenti, opinione, conclusione.",
+   "promptHelp": "Thema eures Kurzreferats: „Italiens Kultur- und Naturerbe schützen“. Als Impuls bekommt ihr Artikel 9 der italienischen Verfassung (der dritte Absatz kam 2022 dazu). Erstellt den Stichwortzettel (etwa 10 Minuten): nur Schlüsselwörter, gegliedert in Einleitung, Material, Bezüge, Meinung, Schluss.",
+   "explanation": "Controlla: (1) **Contenuto:** i tre commi presentati (cultura e ricerca, paesaggio e patrimonio, ambiente dal 2022); esempi concreti che conoscete davvero; collegamenti con il Themenfeld (arte, cultura, paesaggio) e con il turismo; opinione; conclusione. Non inventate cifre: se non siete sicuri, dite «moltissimi siti». (2) **Scaletta:** parole chiave, niente frasi da leggere. (3) **Lingua:** passaggi preparati; lessico (tutelare, patrimonio, paesaggio, restauro, generazioni future). Allenatevi a voce alta con il timer.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** die drei Absätze vorgestellt (Kultur und Forschung, Landschaft und Kulturerbe, Umwelt seit 2022); konkrete Beispiele, die ihr wirklich kennt; Bezüge zum Themenfeld (Kunst, Kultur, Landschaft) und zum Tourismus; Meinung; Schluss. Keine Zahlen erfinden; im Zweifel „moltissimi siti“. (2) **Stichwortzettel:** Schlüsselwörter, keine Sätze zum Ablesen. (3) **Sprache:** Überleitungen vorbereitet; Wortschatz (tutelare, patrimonio, paesaggio, restauro, generazioni future). Laut mit Stoppuhr üben.",
+   "type": "open_answer",
+   "modelAnswer": "1. Introduzione: tema – patrimonio; materiale – Costituzione, art. 9, tra i principi fondamentali\n2. Materiale: cultura e ricerca; paesaggio + patrimonio storico-artistico; dal 2022: ambiente, biodiversità, «future generazioni», animali\n3. Esempi: centri storici, musei, siti archeologici; paesaggi (colline, coste); Italia = molti siti UNESCO\n4. Collegamenti: turismo ↔ tutela (Venezia); clima e ambiente → nuovo comma\n5. Problemi: costi del restauro, edilizia, sovraffollamento turistico\n6. Opinione: tutela = responsabilità di tutti, anche dei visitatori; giovani → volontariato, visite consapevoli\n7. Conclusione: patrimonio non solo da guardare, ma da trasmettere; domanda: quale luogo italiano vorreste proteggere?",
+   "lines": 12
+  },
+  {
+   "id": "q2",
+   "prompt": "La commissione vi chiede: «Avete parlato di Venezia. Che cosa è più importante: proteggere i monumenti o permettere a tutti di visitarli?» Preparate una risposta di quattro o cinque frasi.",
+   "promptHelp": "Der Ausschuss fragt: „Ihr habt Venedig erwähnt. Was ist wichtiger: die Denkmäler schützen oder allen den Besuch ermöglichen?“ Bereitet eine Antwort aus vier oder fünf Sätzen vor (auf Italienisch).",
+   "explanation": "Controlla: (1) **Contenuto:** posizione chiara, argomento collegato al materiale («future generazioni»), proposte concrete. (2) **Lingua del dialogo:** Secondo me… ma…, Questo non significa…, futuro e periodo ipotetico (Se si rovina, nessuno potrà…), connettivi (per esempio, in questo modo).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** klare Position, Argument mit Bezug zum Material („future generazioni“), konkrete Vorschläge. (2) **Gesprächssprache:** Secondo me… ma…, Questo non significa…, Futur und Bedingungssatz (Se si rovina, nessuno potrà…), Konnektoren (per esempio, in questo modo).",
+   "type": "open_answer",
+   "modelAnswer": "Secondo me le due cose non si escludono, ma la tutela deve venire prima. Se un monumento si rovina, nessuno potrà più visitarlo, nemmeno le generazioni future di cui parla la Costituzione. Questo non significa chiudere i luoghi, ma organizzare le visite: per esempio con prenotazioni, con orari diversi o facendo conoscere anche luoghi meno famosi. In questo modo il patrimonio resta aperto a tutti, ma non viene distrutto dal suo stesso successo.",
+   "lines": 6
+  }
+ ],
+ "reading": {
+  "title": "Costituzione della Repubblica Italiana, art. 9",
+  "text": "La Repubblica promuove lo sviluppo della cultura e la ricerca scientifica e tecnica.\n\nTutela il paesaggio e il patrimonio storico e artistico della Nazione.\n\nTutela l’ambiente, la biodiversità e gli ecosistemi, anche nell’interesse delle future generazioni. La legge dello Stato disciplina i modi e le forme di tutela degli animali."
+ },
+ "reviewStatus": "unchecked"
+}
