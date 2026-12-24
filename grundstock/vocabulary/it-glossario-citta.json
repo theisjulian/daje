@@ -1,0 +1,220 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-glossario-citta",
+ "title": "Themenwortschatz · Vivere in città: turismo e abitare",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B1",
+ "description": "Wörter aus den echten Lesetexten der Klasse 11: Iperturismo e Venezia (Lehrplanthema Kl. 11: Leben in einer größeren italienischen Stadt). Beispielsätze aus dem Text, Erklärungen eigene.",
+ "topics": [
+  "Themenwortschatz",
+  "Vivere in città: turismo e abitare"
+ ],
+ "collection": "Themenwortschatz Oberstufe",
+ "section": "Vivere in città: turismo e abitare",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Wortauswahl, Übersetzungen und Erklärungen: eigene Zusammenstellung (daje). Beispielsätze: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Iperturismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Oktober 2026, Version 153000686: https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Iperturismo&action=history). Beispielsätze wörtlich aus dem bearbeiteten Lesetext von g-it11-citta-m1; Text bearbeitet und vereinfacht (daje): Auswahl aus Einleitung, „Turistificazione“, „In Italia“ und „Proposta della UNWTO“, gekürzt ([…]), einfachere Sätze, Aufzählung als Fließtext. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Iperturismo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-21"
+   }
+  }
+ ],
+ "entries": [
+  {
+   "id": "cit-001",
+   "target": "l’iperturismo",
+   "translations": [
+    "der Übertourismus",
+    "der Overtourism"
+   ],
+   "definition": "Quando in un luogo arrivano troppi turisti e la vita degli abitanti peggiora.",
+   "example": "L’iperturismo (in inglese overtourism) è un fenomeno legato al turismo: quando in un luogo arrivano troppi turisti, peggiora la qualità della vita degli abitanti e anche l’esperienza dei turisti stessi.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "cit-002",
+   "target": "il sovraffollamento",
+   "translations": [
+    "die Überfüllung"
+   ],
+   "definition": "Troppe persone nello stesso posto.",
+   "example": "Per gestire e limitare il sovraffollamento, l’Organizzazione mondiale del turismo (UNWTO) propone diverse strategie, per esempio: distribuire i visitatori in più zone della città e oltre; distribuirli in più periodi dell’anno; creare nuovi itinerari e attrazioni; garantire che anche le comunità locali abbiano benefici dal turismo; coinvolgere sia gli abitanti sia i visitatori.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "il",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "cit-003",
+   "target": "il residente",
+   "translations": [
+    "der Einwohner",
+    "der Bewohner"
+   ],
+   "definition": "Chi abita stabilmente in un luogo.",
+   "example": "Nel centro storico vivevano 175.000 residenti nel 1951, ma solo 49.129 alla fine del 2023.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "il",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "cit-004",
+   "target": "il centro storico",
+   "translations": [
+    "die Altstadt"
+   ],
+   "definition": "La parte antica di una città.",
+   "example": "Nel centro storico vivevano 175.000 residenti nel 1951, ma solo 49.129 alla fine del 2023.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "il",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "cit-005",
+   "target": "la presenza turistica",
+   "translations": [
+    "die Übernachtung (in der Statistik)"
+   ],
+   "definition": "Nella statistica: una notte passata da un turista in un luogo.",
+   "example": "Nel 2018 la città ha registrato 36.628.419 presenze turistiche ed è stata, dopo Roma e Milano, la terza città più visitata d’Italia.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "cit-006",
+   "target": "l’affitto",
+   "translations": [
+    "die Miete"
+   ],
+   "definition": "Il denaro che si paga per abitare in una casa che non è propria.",
+   "example": "In molti casi aumentano i prezzi, soprattutto quelli degli affitti.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "cit-007",
+   "target": "gli affitti brevi",
+   "translations": [
+    "die Kurzzeitvermietung"
+   ],
+   "definition": "Appartamenti affittati ai turisti per pochi giorni.",
+   "example": "Oggi i residenti occupano solo il 30% del centro storico; il resto è dedicato all’ospitalità turistica (alberghi, B&B, affitti brevi).",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "gli",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "cit-008",
+   "target": "la bottega",
+   "translations": [
+    "der kleine Laden",
+    "die Werkstatt"
+   ],
+   "definition": "Un piccolo negozio tradizionale, spesso di un artigiano.",
+   "example": "Anche i negozi di souvenir prendono il posto delle botteghe tradizionali che servivano ai cittadini.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "cit-009",
+   "target": "andarsene",
+   "translations": [
+    "weggehen",
+    "wegziehen"
+   ],
+   "definition": "Lasciare un luogo.",
+   "example": "Spesso chi abitava in affitto da molto tempo, o gli studenti, devono andarsene."
+  },
+  {
+   "id": "cit-010",
+   "target": "da asporto",
+   "translations": [
+    "zum Mitnehmen"
+   ],
+   "definition": "Cibo che si compra e si mangia fuori dal locale.",
+   "example": "Il sovraffollamento turistico trasforma l’economia e la città: nascono attività prima assenti, come tour guidati a piedi o in bus scoperti, ristoranti e rivendite di cibo da asporto; vecchi edifici diventano alberghi, B&B o appartamenti per affitti brevi."
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "themes": [
+   "Themenwortschatz",
+   "Vivere in città: turismo e abitare"
+  ],
+  "tags": [
+   "themenwortschatz",
+   "oberstufe"
+  ]
+ },
+ "reviewStatus": "unchecked"
+}

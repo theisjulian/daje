@@ -228,3 +228,289 @@ A presto
 Lena
 Zeilen: 12
 ! Controlla: (1) oggetto, saluto e firma; (2) tre luoghi in un ordine chiaro, ognuno con il legame con i Medici; (3) informazioni pratiche (prenotare, biglietti cari); (4) futuro e almeno due congiuntivi dopo «bisogna che / è meglio che». L’informazione su Lorenzo viene dal testo «Lorenzo il Magnifico». || Prüfe: (1) Betreff, Anrede und Unterschrift; (2) drei Orte in klarer Reihenfolge, jeweils mit Bezug zu den Medici; (3) praktische Hinweise (reservieren, teure Eintritte); (4) Futur und mindestens zwei congiuntivi nach „bisogna che / è meglio che“. Die Information zu Lorenzo stammt aus dem Text „Lorenzo il Magnifico“.
+
+## Build 18 · Lehrplanthemen Jgst. 10 „Natur: Reichtum und Risiko – Erdbeben“, „Nord-Süd-Problematik anhand von zwei Regionen“ und „Begegnung mit einem Jugendroman“ (LehrplanPLUS It10, Lernbereich 5). Texte: it.wikipedia (CC BY-SA 4.0, feste Version) und Wikisource (gemeinfrei), für die Übung bearbeitet und so gekennzeichnet.
+@thema terremoto | Extra · Lehrplanthemen |  | Il terremoto del Friuli (1976) | 3
+#lehrplan Jgst. 10 · Themengebiete: Erdbeben (Friaul 1976, Wiederaufbau); Passiv im Sachtext
+#regel
+**Raccontare una catastrofe naturale:** nei testi di cronaca e di storia si usa spesso il **passivo**, perché è importante **che cosa** è successo, non sempre **chi** lo ha fatto.
+| attivo | Il terremoto **ha colpito** il Friuli. |
+| passivo | Il Friuli **è stato colpito** dal terremoto. |
+| passivo con venire (tempi semplici) | Ancora oggi la ricostruzione **viene ricordata** come un esempio. |
+Il participio **concorda** con il soggetto: _la scossa è stat**a** avvertit**a**, i paesi sono stat**i** danneggiat**i**_.
+Parole utili: **la scossa** (Erdstoß), **gli sfollati** (die Evakuierten), **i soccorsi** (Hilfe, Rettung), **la ricostruzione** (Wiederaufbau), **la protezione civile** (Zivilschutz).
+#regel-de
+**Über eine Naturkatastrophe berichten:** In Berichten und Geschichtstexten steht oft das **Passiv**, weil wichtig ist, **was** passiert ist: _Il Friuli **è stato colpito** dal terremoto._ (Friaul wurde vom Erdbeben getroffen.) In einfachen Zeiten geht auch **venire**: _la ricostruzione **viene ricordata**_ (wird erinnert). Das Partizip richtet sich nach dem Subjekt: _la scossa è stata avvertit**a**, i paesi sono stati danneggiat**i**_.
+Wichtige Wörter: _la scossa_ (Erdstoß), _gli sfollati_ (die Evakuierten), _i soccorsi_ (Hilfe), _la ricostruzione_ (Wiederaufbau), _la protezione civile_ (Zivilschutz).
+
+%übung mittel | Il terremoto del Friuli
+#text Il terremoto del Friuli del 1976 (nach Wikipedia, bearbeitet)
+Il 6 maggio 1976, alle ore 21, un terremoto di magnitudo 6,5 ha colpito il Friuli e i territori vicini. La scossa è stata avvertita in tutto il Nord Italia. Per la vastità della zona colpita, per i morti e per i danni è uno dei peggiori terremoti che abbiano mai colpito l’Italia.
+
+La zona più colpita è stata quella a nord di Udine. I danni sono stati resi più gravi dalle condizioni del suolo, dalla posizione dei paesi, quasi tutti in cima a colline, e dall’età delle case. In Italia ci sono stati 990 morti e più di 45.000 persone sono rimaste senza casa. Anche la valle dell’Isonzo, nell’allora Jugoslavia (oggi Slovenia), è stata colpita.
+
+L’11 e il 15 settembre 1976 la terra ha tremato di nuovo. Comuni come Gemona del Friuli, Venzone, Osoppo e Buja sono stati fortemente danneggiati. I loro abitanti sono stati trasferiti negli alberghi di Grado, Lignano Sabbiadoro, Jesolo e di altre località di mare. Circa 40.000 sfollati hanno passato l’inverno sulla costa adriatica.
+
+Già l’8 maggio, due giorni dopo il terremoto, il Consiglio regionale del Friuli-Venezia Giulia ha stanziato 10 miliardi di lire. Il governo ha nominato Giuseppe Zamberletti commissario straordinario per coordinare i soccorsi. I fondi per la ricostruzione sono stati gestiti insieme alla Regione e ai comuni, che hanno controllato con rigore come si ricostruiva. Entro il 31 marzo 1980 tutti gli sfollati sono rientrati nei loro paesi, in villaggi di case prefabbricate. La ricostruzione è durata dieci anni e ancora oggi viene ricordata come un esempio di efficienza e serietà. Il disastro ha dato anche un impulso importante alla nascita della protezione civile.
+
+A Gemona il Duomo e i portici sono stati ricostruiti pezzo per pezzo con il metodo dell’anastilosi: ogni pietra è stata raccolta, numerata e rimessa al suo posto. Nel 1998 un giornalista ha raccontato che su alcune pietre dei portici si leggeva ancora un numero.
+
+Per ringraziare chi li aveva aiutati, i friulani usavano una frase: «Il Friuli ringrazia e non dimentica».
+#quelle https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Terremoto del Friuli del 1976 | Wikipedia (it.wikipedia.org) | 2026-12-23 | Text nach: Voce „Terremoto del Friuli del 1976“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Dezember 2026, Version 153949421: https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Il sisma“ und „La ricostruzione“, gekürzt, einfachere Sätze, Erzählung im passato prossimo; die Zahlen wie in der Quelle. Nicht übernommen: Absätze zu Hilfen aus dem Ausland, die in der Quelle als „senza fonte“ markiert sind. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Perché i danni sono stati così gravi? || Warum waren die Schäden so groß?
+- Perché il terremoto è durato tutta la notte.
+* Per il suolo, per la posizione dei paesi in cima a colline e per le case vecchie.
+- Perché i paesi erano stati distrutti già nella seconda guerra mondiale.
+>> I danni sono stati resi più gravi dalle condizioni del suolo, dalla posizione dei paesi, quasi tutti in cima a colline, e dall’età delle case.
+! Il testo nomina tre cause: il suolo, la posizione dei paesi e l’età delle case. || Der Text nennt drei Ursachen: Boden, Lage der Orte und Alter der Häuser.
+
+?vf | Dopo la scossa di maggio la terra non ha più tremato. || Richtig oder falsch? Nach dem Erdstoß im Mai bebte die Erde nicht mehr.
+falso
+>> L’11 e il 15 settembre 1976 la terra ha tremato di nuovo.
+! Falso. A settembre ci sono state altre scosse forti. || Falsch. Im September gab es weitere starke Erdstöße.
+
+?mc | Dove hanno passato l’inverno molti sfollati? || Wo verbrachten viele Evakuierte den Winter?
+- In tende vicino a Udine.
+- In Slovenia, nella valle dell’Isonzo.
+* Negli alberghi delle località di mare sulla costa adriatica.
+>> Circa 40.000 sfollati hanno passato l’inverno sulla costa adriatica.
+! Gli abitanti sono stati trasferiti negli alberghi di Grado, Lignano Sabbiadoro e Jesolo. || Die Bewohner wurden in Hotels in Grado, Lignano Sabbiadoro und Jesolo gebracht.
+
+?mc | Perché la ricostruzione del Friuli è ricordata ancora oggi? || Warum erinnert man sich bis heute an den Wiederaufbau in Friaul?
+* Perché è stata un esempio di efficienza e serietà.
+- Perché è durata più di trent’anni.
+- Perché è stata pagata solo dai comuni.
+>> ancora oggi viene ricordata come un esempio di efficienza e serietà
+! La Regione e i comuni hanno controllato con rigore; in dieci anni i paesi sono stati ricostruiti. || Region und Gemeinden haben streng kontrolliert; in zehn Jahren wurden die Orte wieder aufgebaut.
+
+?mc | Che cosa significa «anastilosi» nel testo? || Was bedeutet „anastilosi“ im Text?
+- Costruire un edificio nuovo e moderno al posto di quello vecchio.
+* Raccogliere ogni pietra, numerarla e rimetterla al suo posto.
+- Mettere un numero su ogni casa danneggiata.
+>> ogni pietra è stata raccolta, numerata e rimessa al suo posto
+! Così il Duomo e i portici di Gemona sembrano come prima del terremoto. || So sehen der Dom und die Laubengänge von Gemona wie vor dem Erdbeben aus.
+
+?frei | Il testo dice che il disastro ha dato un impulso alla nascita della protezione civile. In 3–4 frasi: perché, secondo te, dopo una catastrofe è importante avere un’organizzazione per i soccorsi? Usa almeno un esempio dal testo. || Der Text sagt, dass die Katastrophe den Anstoß zur Entstehung des Zivilschutzes gab. Erkläre in 3–4 Sätzen auf Italienisch: Warum ist es deiner Meinung nach wichtig, nach einer Katastrophe eine Organisation für die Hilfe zu haben? Verwende mindestens ein Beispiel aus dem Text.
+Secondo me è importante perché dopo un terremoto bisogna aiutare molte persone in poco tempo. In Friuli più di 45.000 persone sono rimaste senza casa e circa 40.000 sfollati sono stati trasferiti negli alberghi della costa. Senza un buon coordinamento è difficile trovare un posto per tutti. Per questo il governo ha nominato un commissario per coordinare i soccorsi.
+Zeilen: 5
+! Controlla: hai dato la tua opinione («secondo me …, penso che …») e hai usato almeno un fatto preciso del testo (numeri, luoghi, persone)? || Prüfe: Hast du deine Meinung gesagt („secondo me …, penso che …“) und mindestens eine genaue Angabe aus dem Text verwendet (Zahlen, Orte, Personen)?
+
+%übung mittel | Il Friuli è stato colpito: il passivo
+#text Il terremoto del Friuli del 1976 (nach Wikipedia, bearbeitet)
+Il 6 maggio 1976, alle ore 21, un terremoto di magnitudo 6,5 ha colpito il Friuli e i territori vicini. La scossa è stata avvertita in tutto il Nord Italia. Per la vastità della zona colpita, per i morti e per i danni è uno dei peggiori terremoti che abbiano mai colpito l’Italia.
+
+La zona più colpita è stata quella a nord di Udine. I danni sono stati resi più gravi dalle condizioni del suolo, dalla posizione dei paesi, quasi tutti in cima a colline, e dall’età delle case. In Italia ci sono stati 990 morti e più di 45.000 persone sono rimaste senza casa. Anche la valle dell’Isonzo, nell’allora Jugoslavia (oggi Slovenia), è stata colpita.
+
+L’11 e il 15 settembre 1976 la terra ha tremato di nuovo. Comuni come Gemona del Friuli, Venzone, Osoppo e Buja sono stati fortemente danneggiati. I loro abitanti sono stati trasferiti negli alberghi di Grado, Lignano Sabbiadoro, Jesolo e di altre località di mare. Circa 40.000 sfollati hanno passato l’inverno sulla costa adriatica.
+
+Già l’8 maggio, due giorni dopo il terremoto, il Consiglio regionale del Friuli-Venezia Giulia ha stanziato 10 miliardi di lire. Il governo ha nominato Giuseppe Zamberletti commissario straordinario per coordinare i soccorsi. I fondi per la ricostruzione sono stati gestiti insieme alla Regione e ai comuni, che hanno controllato con rigore come si ricostruiva. Entro il 31 marzo 1980 tutti gli sfollati sono rientrati nei loro paesi, in villaggi di case prefabbricate. La ricostruzione è durata dieci anni e ancora oggi viene ricordata come un esempio di efficienza e serietà. Il disastro ha dato anche un impulso importante alla nascita della protezione civile.
+
+A Gemona il Duomo e i portici sono stati ricostruiti pezzo per pezzo con il metodo dell’anastilosi: ogni pietra è stata raccolta, numerata e rimessa al suo posto. Nel 1998 un giornalista ha raccontato che su alcune pietre dei portici si leggeva ancora un numero.
+
+Per ringraziare chi li aveva aiutati, i friulani usavano una frase: «Il Friuli ringrazia e non dimentica».
+#quelle https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Terremoto del Friuli del 1976 | Wikipedia (it.wikipedia.org) | 2026-12-23 | Text nach: Voce „Terremoto del Friuli del 1976“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Dezember 2026, Version 153949421: https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Il sisma“ und „La ricostruzione“, gekürzt, einfachere Sätze, Erzählung im passato prossimo; die Zahlen wie in der Quelle. Nicht übernommen: Absätze zu Hilfen aus dem Ausland, die in der Quelle als „senza fonte“ markiert sind. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?auswahl | Attivo o passivo? Scegli la forma giusta. Attenzione all’accordo del participio. || Aktiv oder Passiv? Wähle die richtige Form. Achte auf die Angleichung des Partizips.
+Il 6 maggio 1976 il Friuli {è stato colpito*|ha colpito|è stata colpita} da un forte terremoto.
+La scossa {è stata avvertita*|ha avvertito|è stato avvertito} in tutto il Nord Italia.
+Gemona, Venzone e Osoppo {sono stati danneggiati*|hanno danneggiato|è stata danneggiata} dalle scosse di settembre.
+Gli abitanti {sono stati trasferiti*|hanno trasferito|sono stato trasferito} negli alberghi della costa.
+Due giorni dopo il terremoto il Consiglio regionale {ha stanziato*|è stato stanziato|è stanziato} 10 miliardi di lire.
+Giuseppe Zamberletti {è stato nominato*|ha nominato|è venuto nominato} commissario straordinario dal governo.
+I fondi {sono stati gestiti*|hanno gestito|sono venuti gestiti} insieme alla Regione e ai comuni.
+A Gemona il Duomo {è stato ricostruito*|ha ricostruito|è stata ricostruita} pezzo per pezzo.
+Ancora oggi la ricostruzione {viene ricordata*|ricorda|viene ricordato} come un esempio di efficienza.
+Ogni pietra {è stata numerata*|ha numerato|è stato numerato} e rimessa al suo posto.
+! Passivo = essere + participio che concorda con il soggetto (il Friuli è stato colpito, la scossa è stata avvertita, i fondi sono stati gestiti). Nei tempi composti solo essere: «è venuto nominato» non esiste. «Il Consiglio regionale ha stanziato» è attivo: il soggetto fa l’azione. || Passiv = essere + Partizip, das sich nach dem Subjekt richtet. In zusammengesetzten Zeiten nur essere: „è venuto nominato“ gibt es nicht. „Il Consiglio regionale ha stanziato“ ist aktiv: Das Subjekt handelt selbst.
+
+?ergaenzen | Trasforma al passivo. Usa «da» per chi fa l’azione. || Setze ins Passiv. Verwende „da“ für den Urheber.
+Il terremoto ha distrutto molti paesi. → Molti paesi | sono stati distrutti dal terremoto | Molti paesi sono stati distrutti dal terremoto. | muss: sono stati distrutti, dal terremoto
+La gente ha ricostruito i portici di Gemona. → I portici di Gemona | sono stati ricostruiti dalla gente | I portici di Gemona sono stati ricostruiti dalla gente. | muss: sono stati ricostruiti, dalla gente
+La Regione e i comuni controllavano la ricostruzione. → La ricostruzione | era controllata dalla Regione e dai comuni/veniva controllata dalla Regione e dai comuni | La ricostruzione veniva controllata dalla Regione e dai comuni. | muss: controllata, dalla Regione, dai comuni
+! Il complemento oggetto diventa soggetto; il participio concorda (paesi → distrutti, portici → ricostruiti, ricostruzione → controllata). Imperfetto: era controllata / veniva controllata. || Das Objekt wird Subjekt, das Partizip passt sich an. Imperfetto: era controllata / veniva controllata.
+
+%übung schwer | Il Friuli ringrazia: una lettera
+#text Il terremoto del Friuli del 1976 (nach Wikipedia, bearbeitet)
+Il 6 maggio 1976, alle ore 21, un terremoto di magnitudo 6,5 ha colpito il Friuli e i territori vicini. La scossa è stata avvertita in tutto il Nord Italia. Per la vastità della zona colpita, per i morti e per i danni è uno dei peggiori terremoti che abbiano mai colpito l’Italia.
+
+La zona più colpita è stata quella a nord di Udine. I danni sono stati resi più gravi dalle condizioni del suolo, dalla posizione dei paesi, quasi tutti in cima a colline, e dall’età delle case. In Italia ci sono stati 990 morti e più di 45.000 persone sono rimaste senza casa. Anche la valle dell’Isonzo, nell’allora Jugoslavia (oggi Slovenia), è stata colpita.
+
+L’11 e il 15 settembre 1976 la terra ha tremato di nuovo. Comuni come Gemona del Friuli, Venzone, Osoppo e Buja sono stati fortemente danneggiati. I loro abitanti sono stati trasferiti negli alberghi di Grado, Lignano Sabbiadoro, Jesolo e di altre località di mare. Circa 40.000 sfollati hanno passato l’inverno sulla costa adriatica.
+
+Già l’8 maggio, due giorni dopo il terremoto, il Consiglio regionale del Friuli-Venezia Giulia ha stanziato 10 miliardi di lire. Il governo ha nominato Giuseppe Zamberletti commissario straordinario per coordinare i soccorsi. I fondi per la ricostruzione sono stati gestiti insieme alla Regione e ai comuni, che hanno controllato con rigore come si ricostruiva. Entro il 31 marzo 1980 tutti gli sfollati sono rientrati nei loro paesi, in villaggi di case prefabbricate. La ricostruzione è durata dieci anni e ancora oggi viene ricordata come un esempio di efficienza e serietà. Il disastro ha dato anche un impulso importante alla nascita della protezione civile.
+
+A Gemona il Duomo e i portici sono stati ricostruiti pezzo per pezzo con il metodo dell’anastilosi: ogni pietra è stata raccolta, numerata e rimessa al suo posto. Nel 1998 un giornalista ha raccontato che su alcune pietre dei portici si leggeva ancora un numero.
+
+Per ringraziare chi li aveva aiutati, i friulani usavano una frase: «Il Friuli ringrazia e non dimentica».
+#quelle https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Terremoto del Friuli del 1976 | Wikipedia (it.wikipedia.org) | 2026-12-23 | Text nach: Voce „Terremoto del Friuli del 1976“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Dezember 2026, Version 153949421: https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Il sisma“ und „La ricostruzione“, gekürzt, einfachere Sätze, Erzählung im passato prossimo; die Zahlen wie in der Quelle. Nicht übernommen: Absätze zu Hilfen aus dem Ausland, die in der Quelle als „senza fonte“ markiert sind. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Immagina (è una storia inventata, ma i fatti vengono dal testo): sei una ragazza o un ragazzo di Gemona. Nella primavera del 1980 torni nel tuo paese. Scrivi una lettera di ringraziamento (100–130 parole) alla famiglia che gestiva l’albergo sulla costa dove hai passato l’inverno. Racconta che cosa è successo, che cosa è cambiato ora e chiudi con la frase dei friulani. Usa almeno due frasi al passivo. || Stell dir vor (die Geschichte ist erfunden, die Fakten stammen aus dem Text): Du bist ein Mädchen oder ein Junge aus Gemona. Im Frühjahr 1980 kehrst du in deinen Ort zurück. Schreib einen Dankesbrief auf Italienisch (100–130 Wörter) an die Familie, die das Hotel an der Küste führte, in dem du den Winter verbracht hast. Erzähle, was passiert ist, was sich jetzt geändert hat, und schließe mit dem Satz der Friauler. Verwende mindestens zwei Sätze im Passiv.
+Gemona, aprile 1980
+
+Cara signora Anna, caro signor Piero,
+finalmente siamo tornati a Gemona! Ricordate quella sera di settembre? La terra aveva tremato di nuovo e la nostra casa era stata danneggiata. Noi siamo stati trasferiti nel vostro albergo e abbiamo passato l’inverno al mare. Non conoscevamo nessuno, ma voi ci avete fatto sentire come a casa.
+Adesso abitiamo in una casa prefabbricata, vicino alla piazza. Il paese viene ricostruito pezzo per pezzo: le pietre dei portici sono state raccolte e numerate, e tra qualche anno torneranno al loro posto.
+Vi ringraziamo di cuore per la vostra pazienza e per la vostra gentilezza. Speriamo che veniate presto a trovarci!
+Il Friuli ringrazia e non dimentica.
+Con affetto,
+Giulia
+Zeilen: 12
+! Controlla: (1) luogo e data, saluto e firma; (2) che cosa è successo, il ringraziamento e che cosa è cambiato; (3) solo fatti del testo (scosse di settembre, alberghi sulla costa, case prefabbricate, anastilosi); i nomi delle persone sono inventati; (4) almeno due frasi al passivo (essere + participio concordato); (5) la frase finale «Il Friuli ringrazia e non dimentica». || Prüfe: (1) Ort und Datum, Anrede und Unterschrift; (2) was passiert ist, der Dank und was sich geändert hat; (3) nur Fakten aus dem Text (Erdstöße im September, Hotels an der Küste, Fertighäuser, Anastilosis); Namen von Personen sind erfunden; (4) mindestens zwei Passivsätze (essere + angeglichenes Partizip); (5) der Schlusssatz „Il Friuli ringrazia e non dimentica“.
+
+@thema nordsud | Extra · Lehrplanthemen |  | Nord e Sud: due regioni a confronto | 4
+#lehrplan Jgst. 10 · Themengebiete: Nord-Süd-Problematik (Lombardei – Kalabrien), Zahlen versprachlichen
+#regel
+**Confrontare dati:** quando presenti dei numeri, di’ sempre **di che anno** sono e **da dove** vengono.
+| fonte e data | _Secondo l’ISTAT, nel 2022 il tasso di disoccupazione in Calabria **era del** 14,6 %._ |
+| confronto | _In Calabria la disoccupazione è **circa tre volte più alta che** in Lombardia._ |
+| sviluppo | _Tra il 2014 e il 2022 la disoccupazione **è scesa** dal 23,4 % al 14,6 %._ |
+| frazioni | _il PIL pro capite del Sud era **circa due terzi** della media italiana_ |
+Attenzione: **il tasso di disoccupazione** (Arbeitslosenquote) è la percentuale delle persone che cercano lavoro e non lo trovano.
+#regel-de
+**Daten vergleichen:** Nenne bei Zahlen immer **das Jahr** und **die Quelle**: _Secondo l’ISTAT, nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %._ Vergleich: _circa tre volte più alta che in Lombardia_ (etwa dreimal so hoch wie). Entwicklung: _è scesa dal 23,4 % al 14,6 %_ (ist gesunken von … auf …). Brüche: _circa due terzi_ (etwa zwei Drittel).
+_Il tasso di disoccupazione_ = Arbeitslosenquote.
+
+%übung mittel | Lombardia e Calabria in cifre
+#text Nord e Sud: due regioni a confronto (nach Wikipedia, bearbeitet)
+Tra le regioni del Nord e quelle del Sud d’Italia, il Mezzogiorno, esiste ancora oggi un divario economico. In termini assoluti la situazione economica del Sud è migliorata negli ultimi sessant’anni; in termini relativi, però, la distanza dal Nord è aumentata molto a partire dagli anni Settanta del Novecento.
+
+Nel 2017 il PIL pro capite delle regioni del Mezzogiorno era di 18.550 euro, circa il 65 % del PIL pro capite nazionale (28.500 euro). Nel Mezzogiorno vive circa un terzo della forza lavoro italiana, ma oltre il 20 % della popolazione è escluso dal mercato del lavoro. Tra le cause ci sono la mancanza di investimenti pubblici e di infrastrutture, le attività illegali delle mafie e l’emigrazione di tanti giovani che non trovano lavoro.
+
+La Lombardia, con capoluogo Milano, è la prima regione d’Italia per importanza economica: nel 2014 produceva circa un quinto del prodotto interno lordo (PIL) nazionale. Qui si trovano molte delle maggiori attività industriali, commerciali e finanziarie del Paese. Al 30 settembre 2026 in Lombardia vivevano 10.084.622 persone, cioè circa 423 abitanti per chilometro quadrato. Nel 2022 il tasso di disoccupazione era del 4,9 %.
+
+La Calabria, con capoluogo Catanzaro, è una delle regioni italiane più povere. La presenza di una delle principali organizzazioni criminali, la lontananza dei mercati e la mancanza di infrastrutture rendono la sua economia fragile. Molte zone vivono soprattutto del turismo estivo; l’agricoltura produce olio, vino e agrumi: circa un quarto degli agrumi italiani viene dalla Calabria. Al 30 settembre 2026 in Calabria vivevano 1.822.452 persone, cioè circa 120 abitanti per chilometro quadrato. Nel 2022 il tasso di disoccupazione era del 14,6 %, il terzo più alto d’Italia; nel 2014 era arrivato al 23,4 %.
+#quelle https://it.wikipedia.org/w/index.php?title=Mezzogiorno_(Italia)&oldid=153251741 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Mezzogiorno (Italia) | Wikipedia (it.wikipedia.org) | 2026-11-07 | Text nach: Voce „Mezzogiorno (Italia)“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 7. November 2026, Version 153251741: https://it.wikipedia.org/w/index.php?title=Mezzogiorno_(Italia)&oldid=153251741, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Mezzogiorno_(Italia)&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus „Economia“ (Zahlen von 2017 wie in der Quelle), gekürzt, einfachere Sätze; zusammengeführt mit den Voci „Questione meridionale“, „Lombardia“ und „Calabria“ (nächste Quellen). Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Questione_meridionale&oldid=153941477 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Questione meridionale | Wikipedia (it.wikipedia.org) | 2026-12-22 | Text nach: Voce „Questione meridionale“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. Dezember 2026, Version 153941477: https://it.wikipedia.org/w/index.php?title=Questione_meridionale&oldid=153941477, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Questione_meridionale&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus „Il meridione contemporaneo“ (zwei Sätze), gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Lombardia&oldid=153862101 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Lombardia | Wikipedia (it.wikipedia.org) | 2026-12-17 | Text nach: Voce „Lombardia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 17. Dezember 2026, Version 153862101: https://it.wikipedia.org/w/index.php?title=Lombardia&oldid=153862101, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lombardia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus der Infobox (Einwohner am 30.9.2026, Dichte; laut Quelle ISTAT) und „Economia“ (Anteil am BIP 2014; Arbeitslosenquote 2022 aus der Tabelle, laut Quelle ISTAT), gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Calabria&oldid=153954128 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Calabria | Wikipedia (it.wikipedia.org) | 2026-12-23 | Text nach: Voce „Calabria“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Dezember 2026, Version 153954128: https://it.wikipedia.org/w/index.php?title=Calabria&oldid=153954128, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Calabria&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Infobox (Einwohner am 30.9.2026, Dichte; laut Quelle ISTAT) und „Economia“ (Arbeitslosenquote 2014 und 2022 aus der Tabelle, laut Quelle ISTAT/Eurostat), gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?tabelle | Completa la tabella con i dati del testo. || Ergänze die Tabelle mit den Angaben aus dem Text.
+Spalten: dato | Lombardia | Calabria
+capoluogo | [Milano] | [Catanzaro]
+abitanti per km² (2026) | [423/circa 423/422,6] | [120/circa 120/119,7]
+tasso di disoccupazione 2022 | [4,9 %/4,9%/4,9] | [14,6 %/14,6%/14,6]
+! Dati: ISTAT, citati da Wikipedia (abitanti al 30 settembre 2026, disoccupazione 2022). || Daten: ISTAT, zitiert nach Wikipedia (Einwohner am 30. September 2026, Arbeitslosigkeit 2022).
+
+?mc | Che cosa dice il testo sul divario tra Nord e Sud? || Was sagt der Text über den Abstand zwischen Nord und Süd?
+- Il Sud è più povero di prima in termini assoluti.
+* Il Sud è migliorato, ma la distanza dal Nord è aumentata dagli anni Settanta.
+- Dagli anni Settanta il divario è scomparso.
+>> In termini assoluti la situazione economica del Sud è migliorata negli ultimi sessant’anni; in termini relativi, però, la distanza dal Nord è aumentata molto a partire dagli anni Settanta del Novecento.
+! «In termini assoluti» = rispetto al passato del Sud; «in termini relativi» = rispetto al Nord. || „In termini assoluti“ = im Vergleich zur eigenen Vergangenheit; „in termini relativi“ = im Vergleich zum Norden.
+
+?mc | Quale di queste cause del divario NON è nominata nel testo? || Welche dieser Ursachen wird im Text NICHT genannt?
+- La mancanza di infrastrutture.
+- L’emigrazione dei giovani.
+* Il clima troppo caldo.
+>> Tra le cause ci sono la mancanza di investimenti pubblici e di infrastrutture, le attività illegali delle mafie e l’emigrazione di tanti giovani che non trovano lavoro.
+! Il clima non è nominato come causa: il testo parla di investimenti, infrastrutture, mafie ed emigrazione. || Das Klima wird nicht als Ursache genannt.
+
+?vf | Tra il 2014 e il 2022 la disoccupazione in Calabria è diminuita. || Richtig oder falsch? Zwischen 2014 und 2022 ist die Arbeitslosigkeit in Kalabrien gesunken.
+vero
+>> Nel 2022 il tasso di disoccupazione era del 14,6 %, il terzo più alto d’Italia; nel 2014 era arrivato al 23,4 %.
+! Vero: dal 23,4 % (2014) al 14,6 % (2022). Ma resta il terzo valore più alto d’Italia. || Richtig: von 23,4 % (2014) auf 14,6 % (2022). Es bleibt aber der dritthöchste Wert in Italien.
+
+?mc | Di che cosa vivono molte zone della Calabria? || Wovon leben viele Gegenden Kalabriens?
+- Soprattutto dell’industria e della finanza.
+* Soprattutto del turismo estivo; l’agricoltura produce olio, vino e agrumi.
+- Soprattutto delle esportazioni verso Milano.
+>> Molte zone vivono soprattutto del turismo estivo
+! Industria e finanza sono il punto forte della Lombardia. || Industrie und Finanzwesen sind die Stärke der Lombardei.
+
+%übung schwer | Presentare i dati: Nord e Sud
+#text Nord e Sud: due regioni a confronto (nach Wikipedia, bearbeitet)
+Tra le regioni del Nord e quelle del Sud d’Italia, il Mezzogiorno, esiste ancora oggi un divario economico. In termini assoluti la situazione economica del Sud è migliorata negli ultimi sessant’anni; in termini relativi, però, la distanza dal Nord è aumentata molto a partire dagli anni Settanta del Novecento.
+
+Nel 2017 il PIL pro capite delle regioni del Mezzogiorno era di 18.550 euro, circa il 65 % del PIL pro capite nazionale (28.500 euro). Nel Mezzogiorno vive circa un terzo della forza lavoro italiana, ma oltre il 20 % della popolazione è escluso dal mercato del lavoro. Tra le cause ci sono la mancanza di investimenti pubblici e di infrastrutture, le attività illegali delle mafie e l’emigrazione di tanti giovani che non trovano lavoro.
+
+La Lombardia, con capoluogo Milano, è la prima regione d’Italia per importanza economica: nel 2014 produceva circa un quinto del prodotto interno lordo (PIL) nazionale. Qui si trovano molte delle maggiori attività industriali, commerciali e finanziarie del Paese. Al 30 settembre 2026 in Lombardia vivevano 10.084.622 persone, cioè circa 423 abitanti per chilometro quadrato. Nel 2022 il tasso di disoccupazione era del 4,9 %.
+
+La Calabria, con capoluogo Catanzaro, è una delle regioni italiane più povere. La presenza di una delle principali organizzazioni criminali, la lontananza dei mercati e la mancanza di infrastrutture rendono la sua economia fragile. Molte zone vivono soprattutto del turismo estivo; l’agricoltura produce olio, vino e agrumi: circa un quarto degli agrumi italiani viene dalla Calabria. Al 30 settembre 2026 in Calabria vivevano 1.822.452 persone, cioè circa 120 abitanti per chilometro quadrato. Nel 2022 il tasso di disoccupazione era del 14,6 %, il terzo più alto d’Italia; nel 2014 era arrivato al 23,4 %.
+#quelle https://it.wikipedia.org/w/index.php?title=Mezzogiorno_(Italia)&oldid=153251741 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Mezzogiorno (Italia) | Wikipedia (it.wikipedia.org) | 2026-11-07 | Text nach: Voce „Mezzogiorno (Italia)“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 7. November 2026, Version 153251741: https://it.wikipedia.org/w/index.php?title=Mezzogiorno_(Italia)&oldid=153251741, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Mezzogiorno_(Italia)&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus „Economia“ (Zahlen von 2017 wie in der Quelle), gekürzt, einfachere Sätze; zusammengeführt mit den Voci „Questione meridionale“, „Lombardia“ und „Calabria“ (nächste Quellen). Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Questione_meridionale&oldid=153941477 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Questione meridionale | Wikipedia (it.wikipedia.org) | 2026-12-22 | Text nach: Voce „Questione meridionale“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. Dezember 2026, Version 153941477: https://it.wikipedia.org/w/index.php?title=Questione_meridionale&oldid=153941477, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Questione_meridionale&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus „Il meridione contemporaneo“ (zwei Sätze), gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Lombardia&oldid=153862101 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Lombardia | Wikipedia (it.wikipedia.org) | 2026-12-17 | Text nach: Voce „Lombardia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 17. Dezember 2026, Version 153862101: https://it.wikipedia.org/w/index.php?title=Lombardia&oldid=153862101, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lombardia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus der Infobox (Einwohner am 30.9.2026, Dichte; laut Quelle ISTAT) und „Economia“ (Anteil am BIP 2014; Arbeitslosenquote 2022 aus der Tabelle, laut Quelle ISTAT), gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Calabria&oldid=153954128 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Calabria | Wikipedia (it.wikipedia.org) | 2026-12-23 | Text nach: Voce „Calabria“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Dezember 2026, Version 153954128: https://it.wikipedia.org/w/index.php?title=Calabria&oldid=153954128, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Calabria&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Infobox (Einwohner am 30.9.2026, Dichte; laut Quelle ISTAT) und „Economia“ (Arbeitslosenquote 2014 und 2022 aus der Tabelle, laut Quelle ISTAT/Eurostat), gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?auswahl | Confronta i dati del testo. Scegli l’espressione giusta. || Vergleiche die Angaben aus dem Text. Wähle den passenden Ausdruck.
+Nel 2022 in Calabria il tasso di disoccupazione era circa {tre volte*|due volte|dieci volte} più alto che in Lombardia.
+In Lombardia vivono {più del triplo*|la metà|lo stesso numero} degli abitanti per km² della Calabria.
+Nel 2017 il PIL pro capite del Mezzogiorno era {circa due terzi*|circa la metà|più del doppio} di quello nazionale.
+Tra il 2014 e il 2022 la disoccupazione in Calabria {è scesa*|è salita|è rimasta uguale}.
+Nel 2014 la Lombardia produceva {circa un quinto*|circa la metà|circa tre quarti} del PIL italiano.
+Nel Mezzogiorno vive {circa un terzo*|circa la metà|quasi tutta} della forza lavoro italiana.
+! 14,6 : 4,9 ≈ 3 (tre volte); 423 : 120 ≈ 3,5 (più del triplo); 65 % ≈ due terzi; dal 23,4 % al 14,6 % = è scesa. || 14,6 : 4,9 ≈ 3 (dreimal); 423 : 120 ≈ 3,5 (mehr als das Dreifache); 65 % ≈ zwei Drittel; von 23,4 % auf 14,6 % = gesunken.
+
+?frei | Presenta alla classe Lombardia e Calabria (80–100 parole). Usa almeno quattro dati del testo, ognuno con l’anno, un confronto («circa tre volte più … che …») e una causa del divario nominata nel testo. Alla fine indica la fonte. || Stelle der Klasse die Lombardei und Kalabrien auf Italienisch vor (80–100 Wörter). Verwende mindestens vier Angaben aus dem Text, jeweils mit Jahr, einen Vergleich („circa tre volte più … che …“) und eine Ursache des Abstands, die im Text genannt wird. Nenne am Schluss die Quelle.
+Vi presento due regioni molto diverse: la Lombardia al Nord e la Calabria al Sud. Nel 2014 la Lombardia produceva circa un quinto del PIL italiano. Nel settembre 2026 ci vivevano più di 10 milioni di persone, in Calabria circa 1,8 milioni. Nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %, circa tre volte più alto che in Lombardia (4,9 %). Però in Calabria la disoccupazione è scesa: nel 2014 era del 23,4 %. Una causa del divario è la mancanza di infrastrutture. Fonte: Wikipedia, dati ISTAT.
+Zeilen: 9
+! Controlla: (1) almeno quattro dati, ognuno con l’anno; (2) un confronto corretto (tre volte, più del triplo, due terzi …); (3) una causa nominata nel testo, senza aggiungere opinioni come fatti; (4) la fonte alla fine. || Prüfe: (1) mindestens vier Angaben, jeweils mit Jahr; (2) ein korrekter Vergleich; (3) eine Ursache, die im Text steht – keine Meinung als Tatsache; (4) die Quelle am Schluss.
+
+@thema romanzo | Extra · Lehrplanthemen |  | Un romanzo per ragazzi: «Cuore» | 5
+#lehrplan Jgst. 10 · Themengebiete: Jugendroman im Auszug: De Amicis, „Cuore“ (1886)
+#regel
+**«Cuore»** di Edmondo De Amicis (1886) è il diario di Enrico, un ragazzo di Torino che fa la terza elementare. Il libro è scritto più di 130 anni fa: alcune parole sono antiche e i fatti sono raccontati spesso al **passato remoto**. In 10ª classe basta **riconoscerlo**:
+| passato remoto | infinito | passato prossimo |
+| passarono | passare | sono passati |
+| condusse | condurre | ha condotto |
+| disse | dire | ha detto |
+| fece | fare | ha fatto |
+| entrammo | entrare | siamo entrati |
+#regel-de
+**„Cuore“** von Edmondo De Amicis (1886) ist das Tagebuch von Enrico, einem Jungen aus Turin in der 3. Grundschulklasse. Das Buch ist über 130 Jahre alt: Manche Wörter sind veraltet, und erzählt wird oft im **passato remoto** – in Klasse 10 musst du es nur **erkennen** (_condusse_ = ha condotto, _disse_ = ha detto, _entrammo_ = siamo entrati).
+
+%übung mittel | Il primo giorno di scuola
+#text Edmondo De Amicis, «Cuore»: Il primo giorno di scuola (gekürzt, leicht bearbeitet)
+17, lunedì.
+
+Oggi primo giorno di scuola. Passarono come un sogno quei tre mesi di vacanza in campagna! Mia madre mi condusse questa mattina alla Sezione Baretti a farmi iscrivere per la terza elementare: io pensavo alla campagna e andavo di mala voglia. Tutte le strade brulicavano di ragazzi; le due botteghe di libraio erano affollate di padri e di madri che compravano zaini, cartelle e quaderni, e davanti alla scuola si accalcava tanta gente che il bidello e la guardia civica facevano fatica a tenere sgombra la porta.
+
+Vicino alla porta, mi sentii toccare una spalla: era il mio maestro della seconda, sempre allegro, coi suoi capelli rossi arruffati, che mi disse: «Dunque, Enrico, siamo separati per sempre?». Io lo sapevo bene; eppure mi fecero pena quelle parole. Entrammo a stento. Signore, signori, donne del popolo, operai, ufficiali, nonne, tutti coi ragazzi per una mano e i libretti di promozione nell’altra, riempivano la stanza d’entrata e le scale, facendo un ronzio che pareva d’entrare in un teatro. […]
+
+Alle dieci eravamo tutti in classe: cinquantaquattro: appena quindici o sedici dei miei compagni della seconda, fra i quali Derossi, quello che ha sempre il primo premio. Mi parve così piccola e triste la scuola pensando ai boschi, alle montagne dove passai l’estate! Anche ripensavo al mio maestro di seconda, così buono, che rideva sempre con noi. Il nostro maestro è alto, senza barba, coi capelli grigi e lunghi, e ha una ruga diritta sulla fronte; ha la voce grossa, e ci guarda tutti fisso, l’un dopo l’altro, come per leggerci dentro; e non ride mai.
+
+Io dicevo tra me: «Ecco il primo giorno. Ancora nove mesi. Quanti lavori, quanti esami mensili, quante fatiche!». Avevo proprio bisogno di trovar mia madre all’uscita, e corsi a baciarle la mano. Essa mi disse: «Coraggio, Enrico! Studieremo insieme». E tornai a casa contento. Ma non ho più il mio maestro, con quel sorriso buono e allegro, e non mi par più bella come prima la scuola.
+
+**Parole utili**
+brulicare: essere pieno di persone che si muovono · la bottega di libraio: la libreria · accalcarsi: stare stretti in tanti · il bidello: chi lavora nella scuola e controlla le porte · sgombro: libero · arruffato: in disordine · a stento: con fatica · il libretto di promozione: il documento che dice che sei passato alla classe successiva · il ronzio: rumore continuo · mensile: di ogni mese
+#quelle https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Ottobre/Il_primo_giorno_di_scuola&oldid=3681334 | Edmondo De Amicis (1846–1908) | Cuore – Il primo giorno di scuola | it.wikisource.org | 1886 | Text nach: Edmondo De Amicis, Cuore (1886), Kapitel „Il primo giorno di scuola“ (Ottobre). Textgrundlage: Wikisource (it.wikisource.org), Ausgabe 1889, Version 3681334: https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Ottobre/Il_primo_giorno_di_scuola&oldid=3681334, abgerufen am 24.12.2026. Gemeinfrei: Edmondo De Amicis ist 1908 gestorben (mehr als 70 Jahre). Für die Übung gekürzt und sprachlich leicht bearbeitet (daje): veraltete Formen modernisiert (inscrivere → iscrivere, empivan → riempivano, perchè → perché, duravan fatica → facevano fatica, s’accalcava → si accalcava), Dialogstriche durch «» ersetzt, Absätze eingefügt, Apostrophe typografisch vereinheitlicht; das passato remoto der Vorlage bleibt (nur erkennen). Worterklärungen (Parole utili): eigene Zusammenstellung (daje).
+#pruefstand unchecked
+?mc | Come va Enrico a scuola il primo giorno? || Wie geht Enrico am ersten Tag zur Schule?
+* Malvolentieri, perché pensa ancora alle vacanze in campagna.
+- Contento, perché ritrova tutti i suoi compagni.
+- Da solo, perché sua madre lavora.
+>> io pensavo alla campagna e andavo di mala voglia
+! «Di mala voglia» = malvolentieri, senza voglia. || „Di mala voglia“ = ungern, lustlos.
+
+?mc | Perché Enrico è triste quando incontra il maestro della seconda? || Warum ist Enrico traurig, als er seinen Lehrer aus der 2. Klasse trifft?
+- Perché il maestro è arrabbiato con lui.
+* Perché quest’anno avrà un altro maestro.
+- Perché il maestro lascia la scuola.
+>> Dunque, Enrico, siamo separati per sempre?
+! Enrico passa in terza e cambia maestro; per questo «mi fecero pena quelle parole». || Enrico kommt in die dritte Klasse und bekommt einen anderen Lehrer.
+
+?mc | Com’è il nuovo maestro, secondo Enrico? || Wie ist der neue Lehrer aus Enricos Sicht?
+- Piccolo e allegro, come un compagno.
+- Giovane, con i capelli rossi.
+* Alto e serio: guarda fisso i ragazzi e non ride mai.
+>> ci guarda tutti fisso, l’un dopo l’altro, come per leggerci dentro; e non ride mai
+! Il maestro «piccolo» e «allegro» con i capelli rossi è quello della seconda. || Der kleine, fröhliche Lehrer mit roten Haaren ist der aus der 2. Klasse.
+
+?zuordnen | Riconosci il passato remoto: abbina ogni forma del testo al passato prossimo. || Erkenne das passato remoto: Verbinde jede Form aus dem Text mit dem passato prossimo.
+passarono = sono passati
+mi condusse = mi ha condotto
+mi disse = mi ha detto
+mi fecero pena = mi hanno fatto pena
+entrammo = siamo entrati
+mi parve = mi è sembrata
+corsi = sono corso
+tornai = sono tornato
++ ho corso
++ siamo tornati
+! Il passato remoto racconta fatti finiti, come il passato prossimo. Nei testi letterari e storici è molto frequente. «Corsi a baciarle la mano»: correre verso un luogo → essere (sono corso). || Das passato remoto erzählt abgeschlossene Ereignisse wie das passato prossimo; in Literatur und Geschichtstexten ist es sehr häufig. „Corsi a …“: correre mit Richtung → essere (sono corso).
+
+?frei | Anche tu scrivi una pagina di diario come Enrico (80–100 parole): il tuo primo giorno in una nuova scuola o in una nuova classe. Racconta che cosa hai visto, chi hai incontrato e che cosa hai provato. Usa il passato prossimo e l’imperfetto. || Schreib auch du eine Tagebuchseite wie Enrico (80–100 Wörter, auf Italienisch): dein erster Tag an einer neuen Schule oder in einer neuen Klasse. Erzähle, was du gesehen hast, wen du getroffen hast und was du gefühlt hast. Verwende passato prossimo und imperfetto.
+Martedì, 12 settembre.
+Oggi è stato il mio primo giorno al liceo. Ero un po’ nervosa e sono arrivata troppo presto. Davanti alla scuola c’erano tanti ragazzi che non conoscevo; tutti parlavano e ridevano. Poi ho visto Marta, la mia amica delle medie: che sollievo! In classe eravamo ventisei. La professoressa di italiano era gentile, ma molto seria, e ci ha dato subito dei compiti. Durante l’intervallo ho parlato con due compagne nuove. Alla fine ero stanca, ma contenta. Come Enrico, però, penso ancora alle vacanze!
+Zeilen: 9
+! Controlla: (1) data e forma del diario (prima persona, emozioni); (2) passato prossimo per i fatti, imperfetto per descrizioni e stati d’animo; (3) almeno un confronto con Enrico. || Prüfe: (1) Datum und Tagebuchform (Ich-Form, Gefühle); (2) passato prossimo für Ereignisse, imperfetto für Beschreibungen und Gefühle; (3) mindestens ein Vergleich mit Enrico.

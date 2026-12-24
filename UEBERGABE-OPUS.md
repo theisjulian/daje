@@ -1101,3 +1101,35 @@ Grundlage: `runde17/nachpruefung-b16.md` (fachdidaktische Nachprüfung, nur lese
   auch mit `OHNE_ALLE=1`).
 - **Offen:** fachliche Freigabe der `unchecked`-Pakete; ISB-Format Teil B/Kolloquium weiter nicht an einer ISB-Quelle verifiziert;
   `werkzeuge/gpt_import.py` würde die b1b2-Korrektur bei einem Neuimport überschreiben (nur aus den Originalordnern).
+
+### 7k-b18-themen1011 · Build 18: Pflichtthemen Kl. 10/11 und Textersatz (24.12.2026)
+
+Nur Kl. 10/11 (anno3/, anno4/, g-daje-b1b2-* dieser Klassen). Neue Übungen in den txt-Quellen (`anno3/themen.txt`, `anno3/unita2.txt`,
+`anno3/sprachmittlung.txt`, `anno4/themen.txt`), importierte Pakete direkt im JSON. Alle neuen/geänderten Pakete `reviewStatus: unchecked`,
+IDs unverändert. Quellen: `uebergabe/QUELLEN-LIZENZEN.md`, Abschnitt Build 18.
+- **Kl. 10, neue Themen unter „Extra · Lehrplanthemen“:** `ecco3-terremoto` (Friaul 1976: Leseverstehen mit Belegen, Passiv
+  essere/venire, Dankesbrief «Il Friuli ringrazia e non dimentica»), `ecco3-nordsud` (Lombardei – Kalabrien mit Zahlen und Stichtag:
+  Tabelle, Vergleiche, Kurzvortrag mit Quellenangabe), `ecco3-romanzo` (De Amicis, «Cuore», gemeinfrei: Auszug mit „Parole utili“,
+  passato remoto → passato prossimo, Tagebuchseite). **Nord–Süd steht in Kl. 10, nicht 11:** LehrplanPLUS It10 nennt die
+  Nord-Süd-Problematik anhand von zwei Regionen (Kalabrien – Lombardei), das Lehrwerk Bd. 3, Lektion 4 heißt „Nord e Sud“.
+- **Kl. 11:** Registerthema `it11-societa` (bisher leer) mit Falcone/Borsellino (Leseverstehen, passato remoto erkennen), Libera
+  (Pflicht mit *andare* + Partizip vs. *venire*-Passiv) und einer Rede zur Benennung eines Raums (erfundene Situation, Fakten aus dem Text).
+  **K16-13:** `g-it11-arte-s2` Blog-Rezension zu «Nuovo Cinema Paradiso» (Handlung nach Wikipedia; Szenen zeigt die Lehrkraft).
+- **K16-22 (Texte in zwei Schuljahren):** `b1b2-138` (Tuta → Nuovo Cinema Paradiso, Relativpronomen), `b1b2-196` (Angeli del fango →
+  Falcone/Borsellino-Puzzle), `b1b2-152` („Se potessimo scegliere“ → Libera, Formen bestimmen mit congiuntivo aus dem Text), zusätzlich
+  `b1b2-135` (Crusca-Text, schon in Kl. 10 → Zusammenfassung des Libera-Texts). Neuer Test: kein Kl.-11-Lesetext steht auch in Kl. 10.
+  (Der Crusca-Text steht weiter in Kl. 10 und 12: `b1b2-086/-087`, `-182` – Kl. 12 nicht im Auftrag.)
+- **Textersatz:** `202-156` (trapassato) jetzt Friaul-Text statt eigenem Text. Kl. 11 hat keinen eigenen Lesetext mehr. In Kl. 10 bleiben
+  20 eigene, gekennzeichnete Texte (`b1b2-001/-002/-005/-007/-011/-016/-017/-029/-037/-038/-051/-053/-056/-060/-061/-070/-073/-075/-083/-089`):
+  Puzzles, Dialoge und Alltagssituationen, deren Aufgaben am Wortlaut hängen; eine passende echte Quelle gibt es dafür nicht.
+- **K16-06:** `b1b2-001` und `-017` mit `grammar.kern = false`; Kern von `ecco3-narrazione` jetzt l1, s1, s2, s3 und neu s4 (freie
+  interkulturelle Erzählung). Lösung von 001 nennt die Signalwörter in der richtigen Reihenfolge.
+- **K16-14:** Worthilfen (IT → DE) am Ende der beiden Kl.-10-Sprachmittlungen, in der Zitierzeile als eigene Zusammenstellung benannt.
+- **K16-18:** `b1b2-068` ausdrücklich als Grammatikübung gerahmt („esercizio di grammatica, non cronaca“).
+- **K16-11:** Themenwortschatz Kl. 11 `it-glossario-legalita`, `-citta`, `-lavoro` (Themenliste „Themenwortschatz Oberstufe“, i18n in
+  `werkzeuge/i18n/rows_b18themen1011.py`); Beispielsätze wörtlich aus den Lesetexten (Test prüft das).
+- **Tests:** neu `portal/tests/themen1011.test.cjs` (im npm-test). Werkzeuge: Zitierzeilen und JSON-Änderungen wurden mit Skripten
+  im Arbeitsordner erzeugt; maßgeblich sind die Dateien im Repo.
+- **Offen:** fachliche Freigabe; K16-12 (nur am Lehrwerksscan), K16-03 (Hören Kl. 10/11), b1b2-097 (Kl. 12); Einordnung der neuen
+  Kl.-10-Themen in eine Lektion; Crusca-Text Kl. 10/12; `werkzeuge/gpt_import.py` würde JSON-Änderungen an b1b2/202 bei einem Neuimport
+  überschreiben.

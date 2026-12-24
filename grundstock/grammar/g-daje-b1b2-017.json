@@ -40,7 +40,8 @@
   "topicTitle": "Raccontare esperienze interculturali",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3017
+  "order": 3017,
+  "kern": false
  },
  "questions": [
   {

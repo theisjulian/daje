@@ -1,0 +1,258 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-glossario-lavoro",
+ "title": "Themenwortschatz · Scuola e lavoro: lo stage",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B1",
+ "description": "Wörter aus den echten Lesetexten der Klasse 11: Formazione scuola-lavoro (Lehrplanthema Kl. 11: erste Einblicke in Arbeitswelt und Studium). Beispielsätze aus dem Text, Erklärungen eigene.",
+ "topics": [
+  "Themenwortschatz",
+  "Scuola e lavoro: lo stage"
+ ],
+ "collection": "Themenwortschatz Oberstufe",
+ "section": "Scuola e lavoro: lo stage",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Wortauswahl, Übersetzungen und Erklärungen: eigene Zusammenstellung (daje). Beispielsätze: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Formazione scuola-lavoro“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. Dezember 2026, Version 153942855: https://it.wikipedia.org/w/index.php?title=Formazione_scuola-lavoro&oldid=153942855, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Formazione_scuola-lavoro&action=history). Beispielsätze wörtlich aus dem bearbeiteten Lesetext von g-it11-made-italy-m1; Text bearbeitet und vereinfacht (daje): Auswahl aus Einleitung, „L’ordinamento attuale“, „Funzionamento“ und „Il nodo del ‚lavoro‘“, gekürzt ([…]), einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Formazione_scuola-lavoro&oldid=153942855",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Formazione_scuola-lavoro&oldid=153942855",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Formazione scuola-lavoro",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "entries": [
+  {
+   "id": "lav-001",
+   "target": "la formazione scuola-lavoro",
+   "translations": [
+    "die Praxisphase der Schule (in Italien)",
+    "Schule-Beruf-Programm"
+   ],
+   "definition": "In Italia: periodi in cui gli studenti imparano in un’impresa o in un ente.",
+   "example": "Nella scuola italiana la formazione scuola-lavoro (FSL, prima chiamata «alternanza scuola-lavoro» e poi PCTO) permette agli studenti di unire le lezioni in classe a periodi di formazione presso imprese o enti pubblici e privati, ma anche nei laboratori della scuola.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "lav-002",
+   "target": "l’impresa",
+   "translations": [
+    "das Unternehmen"
+   ],
+   "definition": "Un’organizzazione che produce o vende qualcosa.",
+   "example": "Nella scuola italiana la formazione scuola-lavoro (FSL, prima chiamata «alternanza scuola-lavoro» e poi PCTO) permette agli studenti di unire le lezioni in classe a periodi di formazione presso imprese o enti pubblici e privati, ma anche nei laboratori della scuola.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "lav-003",
+   "target": "l’ente",
+   "translations": [
+    "die Einrichtung",
+    "die Behörde"
+   ],
+   "definition": "Un’organizzazione pubblica o privata, per esempio un comune o un’associazione.",
+   "example": "Nella scuola italiana la formazione scuola-lavoro (FSL, prima chiamata «alternanza scuola-lavoro» e poi PCTO) permette agli studenti di unire le lezioni in classe a periodi di formazione presso imprese o enti pubblici e privati, ma anche nei laboratori della scuola.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "lav-004",
+   "target": "svolgersi",
+   "translations": [
+    "stattfinden"
+   ],
+   "definition": "Avere luogo, succedere.",
+   "example": "Questi percorsi si svolgono in tutte le scuole superiori, nel terzo, quarto e quinto anno."
+  },
+  {
+   "id": "lav-005",
+   "target": "l’istituto tecnico",
+   "translations": [
+    "die technische Oberschule (in Italien)"
+   ],
+   "definition": "Una scuola superiore che prepara a professioni tecniche.",
+   "example": "La durata minima nei tre anni è di 90 ore per i licei, 150 ore per gli istituti tecnici e 210 ore per gli istituti professionali.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "lav-006",
+   "target": "il tutor",
+   "translations": [
+    "der Betreuer",
+    "die Betreuerin"
+   ],
+   "definition": "La persona che segue e aiuta lo studente durante lo stage.",
+   "example": "Gli studenti non lavorano da soli: un tutor della scuola li segue e, se l’attività si svolge fuori dalla scuola, collabora con un tutor dell’azienda o dell’ente.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "il",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "lav-007",
+   "target": "l’azienda",
+   "translations": [
+    "der Betrieb",
+    "die Firma"
+   ],
+   "definition": "Un’impresa, una ditta.",
+   "example": "Gli studenti non lavorano da soli: un tutor della scuola li segue e, se l’attività si svolge fuori dalla scuola, collabora con un tutor dell’azienda o dell’ente.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "lav-008",
+   "target": "il soggetto ospitante",
+   "translations": [
+    "die aufnehmende Einrichtung"
+   ],
+   "definition": "L’impresa o l’ente dove lo studente fa lo stage.",
+   "example": "La scuola sceglie il soggetto ospitante e firma con lui una convenzione con i compiti di tutti e due.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "il",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "lav-009",
+   "target": "la convenzione",
+   "translations": [
+    "die Vereinbarung",
+    "der Vertrag"
+   ],
+   "definition": "Un accordo scritto con i compiti di tutte e due le parti.",
+   "example": "La scuola sceglie il soggetto ospitante e firma con lui una convenzione con i compiti di tutti e due.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "lav-010",
+   "target": "il rapporto di lavoro",
+   "translations": [
+    "das Arbeitsverhältnis"
+   ],
+   "definition": "Il legame tra chi lavora e chi paga, con un contratto.",
+   "example": "Attenzione: per legge questi periodi non sono un vero rapporto di lavoro, e le aziende ospitano gli studenti gratuitamente.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "il",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "lav-011",
+   "target": "gratuitamente",
+   "translations": [
+    "unentgeltlich",
+    "kostenlos"
+   ],
+   "definition": "Senza pagare, gratis.",
+   "example": "Attenzione: per legge questi periodi non sono un vero rapporto di lavoro, e le aziende ospitano gli studenti gratuitamente."
+  },
+  {
+   "id": "lav-012",
+   "target": "le competenze linguistiche",
+   "translations": [
+    "die Sprachkenntnisse"
+   ],
+   "definition": "Quello che una persona sa fare in una lingua.",
+   "example": "La FSL può svolgersi anche all’estero, per migliorare anche le competenze linguistiche degli studenti.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "le",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "themes": [
+   "Themenwortschatz",
+   "Scuola e lavoro: lo stage"
+  ],
+  "tags": [
+   "themenwortschatz",
+   "oberstufe"
+  ]
+ },
+ "reviewStatus": "unchecked"
+}

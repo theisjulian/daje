@@ -1,0 +1,216 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-terremoto-m2",
+ "title": "Il Friuli è stato colpito: il passivo",
+ "language": "it",
+ "level": "B1",
+ "description": "Il terremoto del Friuli (1976) · Il Friuli è stato colpito: il passivo · livello medio.",
+ "topics": [
+  "Il terremoto del Friuli (1976)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Terremoto del Friuli del 1976“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Dezember 2026, Version 153949421: https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Il sisma“ und „La ricostruzione“, gekürzt, einfachere Sätze, Erzählung im passato prossimo; die Zahlen wie in der Quelle. Nicht übernommen: Absätze zu Hilfen aus dem Ausland, die in der Quelle als „senza fonte“ markiert sind. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Terremoto del Friuli del 1976",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-23"
+   }
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "terremoto"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Erdbeben (Friaul 1976, Wiederaufbau); Passiv im Sachtext"
+ },
+ "grammar": {
+  "topic": "ecco3-terremoto",
+  "topicTitle": "Il terremoto del Friuli (1976)",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 32,
+  "rule": "**Raccontare una catastrofe naturale:** nei testi di cronaca e di storia si usa spesso il **passivo**, perché è importante **che cosa** è successo, non sempre **chi** lo ha fatto.\n| attivo | Il terremoto **ha colpito** il Friuli. |\n| passivo | Il Friuli **è stato colpito** dal terremoto. |\n| passivo con venire (tempi semplici) | Ancora oggi la ricostruzione **viene ricordata** come un esempio. |\nIl participio **concorda** con il soggetto: _la scossa è stat**a** avvertit**a**, i paesi sono stat**i** danneggiat**i**_.\nParole utili: **la scossa** (Erdstoß), **gli sfollati** (die Evakuierten), **i soccorsi** (Hilfe, Rettung), **la ricostruzione** (Wiederaufbau), **la protezione civile** (Zivilschutz).",
+  "ruleHelp": "**Über eine Naturkatastrophe berichten:** In Berichten und Geschichtstexten steht oft das **Passiv**, weil wichtig ist, **was** passiert ist: _Il Friuli **è stato colpito** dal terremoto._ (Friaul wurde vom Erdbeben getroffen.) In einfachen Zeiten geht auch **venire**: _la ricostruzione **viene ricordata**_ (wird erinnert). Das Partizip richtet sich nach dem Subjekt: _la scossa è stata avvertit**a**, i paesi sono stati danneggiat**i**_.\nWichtige Wörter: _la scossa_ (Erdstoß), _gli sfollati_ (die Evakuierten), _i soccorsi_ (Hilfe), _la ricostruzione_ (Wiederaufbau), _la protezione civile_ (Zivilschutz)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Attivo o passivo? Scegli la forma giusta. Attenzione all’accordo del participio.",
+   "promptHelp": "Aktiv oder Passiv? Wähle die richtige Form. Achte auf die Angleichung des Partizips.",
+   "explanation": "Passivo = essere + participio che concorda con il soggetto (il Friuli è stato colpito, la scossa è stata avvertita, i fondi sono stati gestiti). Nei tempi composti solo essere: «è venuto nominato» non esiste. «Il Consiglio regionale ha stanziato» è attivo: il soggetto fa l’azione.",
+   "explanationHelp": "Passiv = essere + Partizip, das sich nach dem Subjekt richtet. In zusammengesetzten Zeiten nur essere: „è venuto nominato“ gibt es nicht. „Il Consiglio regionale ha stanziato“ ist aktiv: Das Subjekt handelt selbst.",
+   "type": "gap_choice",
+   "text": "Il 6 maggio 1976 il Friuli [[g1]] da un forte terremoto.\nLa scossa [[g2]] in tutto il Nord Italia.\nGemona, Venzone e Osoppo [[g3]] dalle scosse di settembre.\nGli abitanti [[g4]] negli alberghi della costa.\nDue giorni dopo il terremoto il Consiglio regionale [[g5]] 10 miliardi di lire.\nGiuseppe Zamberletti [[g6]] commissario straordinario dal governo.\nI fondi [[g7]] insieme alla Regione e ai comuni.\nA Gemona il Duomo [[g8]] pezzo per pezzo.\nAncora oggi la ricostruzione [[g9]] come un esempio di efficienza.\nOgni pietra [[g10]] e rimessa al suo posto.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "è stato colpito",
+      "ha colpito",
+      "è stata colpita"
+     ],
+     "answer": "è stato colpito"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "è stata avvertita",
+      "ha avvertito",
+      "è stato avvertito"
+     ],
+     "answer": "è stata avvertita"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "sono stati danneggiati",
+      "hanno danneggiato",
+      "è stata danneggiata"
+     ],
+     "answer": "sono stati danneggiati"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "sono stati trasferiti",
+      "hanno trasferito",
+      "sono stato trasferito"
+     ],
+     "answer": "sono stati trasferiti"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "ha stanziato",
+      "è stato stanziato",
+      "è stanziato"
+     ],
+     "answer": "ha stanziato"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "è stato nominato",
+      "ha nominato",
+      "è venuto nominato"
+     ],
+     "answer": "è stato nominato"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "sono stati gestiti",
+      "hanno gestito",
+      "sono venuti gestiti"
+     ],
+     "answer": "sono stati gestiti"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "è stato ricostruito",
+      "ha ricostruito",
+      "è stata ricostruita"
+     ],
+     "answer": "è stato ricostruito"
+    },
+    {
+     "id": "g9",
+     "options": [
+      "viene ricordata",
+      "ricorda",
+      "viene ricordato"
+     ],
+     "answer": "viene ricordata"
+    },
+    {
+     "id": "g10",
+     "options": [
+      "è stata numerata",
+      "ha numerato",
+      "è stato numerato"
+     ],
+     "answer": "è stata numerata"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Trasforma al passivo. Usa «da» per chi fa l’azione.",
+   "promptHelp": "Setze ins Passiv. Verwende „da“ für den Urheber.",
+   "explanation": "Il complemento oggetto diventa soggetto; il participio concorda (paesi → distrutti, portici → ricostruiti, ricostruzione → controllata). Imperfetto: era controllata / veniva controllata.",
+   "explanationHelp": "Das Objekt wird Subjekt, das Partizip passt sich an. Imperfetto: era controllata / veniva controllata.",
+   "type": "sentence_completion",
+   "items": [
+    {
+     "id": "s1",
+     "start": "Il terremoto ha distrutto molti paesi. → Molti paesi",
+     "acceptedAnswers": [
+      "sono stati distrutti dal terremoto"
+     ],
+     "modelAnswer": "Molti paesi sono stati distrutti dal terremoto.",
+     "require": [
+      "sono stati distrutti",
+      "dal terremoto"
+     ]
+    },
+    {
+     "id": "s2",
+     "start": "La gente ha ricostruito i portici di Gemona. → I portici di Gemona",
+     "acceptedAnswers": [
+      "sono stati ricostruiti dalla gente"
+     ],
+     "modelAnswer": "I portici di Gemona sono stati ricostruiti dalla gente.",
+     "require": [
+      "sono stati ricostruiti",
+      "dalla gente"
+     ]
+    },
+    {
+     "id": "s3",
+     "start": "La Regione e i comuni controllavano la ricostruzione. → La ricostruzione",
+     "acceptedAnswers": [
+      "era controllata dalla Regione e dai comuni",
+      "veniva controllata dalla Regione e dai comuni"
+     ],
+     "modelAnswer": "La ricostruzione veniva controllata dalla Regione e dai comuni.",
+     "require": [
+      "controllata",
+      "dalla Regione",
+      "dai comuni"
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Il terremoto del Friuli del 1976 (nach Wikipedia, bearbeitet)",
+  "text": "Il 6 maggio 1976, alle ore 21, un terremoto di magnitudo 6,5 ha colpito il Friuli e i territori vicini. La scossa è stata avvertita in tutto il Nord Italia. Per la vastità della zona colpita, per i morti e per i danni è uno dei peggiori terremoti che abbiano mai colpito l’Italia.\n\nLa zona più colpita è stata quella a nord di Udine. I danni sono stati resi più gravi dalle condizioni del suolo, dalla posizione dei paesi, quasi tutti in cima a colline, e dall’età delle case. In Italia ci sono stati 990 morti e più di 45.000 persone sono rimaste senza casa. Anche la valle dell’Isonzo, nell’allora Jugoslavia (oggi Slovenia), è stata colpita.\n\nL’11 e il 15 settembre 1976 la terra ha tremato di nuovo. Comuni come Gemona del Friuli, Venzone, Osoppo e Buja sono stati fortemente danneggiati. I loro abitanti sono stati trasferiti negli alberghi di Grado, Lignano Sabbiadoro, Jesolo e di altre località di mare. Circa 40.000 sfollati hanno passato l’inverno sulla costa adriatica.\n\nGià l’8 maggio, due giorni dopo il terremoto, il Consiglio regionale del Friuli-Venezia Giulia ha stanziato 10 miliardi di lire. Il governo ha nominato Giuseppe Zamberletti commissario straordinario per coordinare i soccorsi. I fondi per la ricostruzione sono stati gestiti insieme alla Regione e ai comuni, che hanno controllato con rigore come si ricostruiva. Entro il 31 marzo 1980 tutti gli sfollati sono rientrati nei loro paesi, in villaggi di case prefabbricate. La ricostruzione è durata dieci anni e ancora oggi viene ricordata come un esempio di efficienza e serietà. Il disastro ha dato anche un impulso importante alla nascita della protezione civile.\n\nA Gemona il Duomo e i portici sono stati ricostruiti pezzo per pezzo con il metodo dell’anastilosi: ogni pietra è stata raccolta, numerata e rimessa al suo posto. Nel 1998 un giornalista ha raccontato che su alcune pietre dei portici si leggeva ancora un numero.\n\nPer ringraziare chi li aveva aiutati, i friulani usavano una frase: «Il Friuli ringrazia e non dimentica»."
+ },
+ "reviewStatus": "unchecked"
+}

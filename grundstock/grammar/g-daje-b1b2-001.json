@@ -40,7 +40,8 @@
   "topicTitle": "Raccontare esperienze interculturali",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3001
+  "order": 3001,
+  "kern": false
  },
  "questions": [
   {
@@ -94,12 +95,13 @@
    ],
    "promptHelp": "Bringe den Text in die richtige Reihenfolge: Setze jeden Abschnitt (A–G) an seinen Platz. Pronomen, Verbindungswörter und Zeitformen helfen dir. Jeder Abschnitt hat genau einen Platz.",
    "wordBank": true,
-   "explanation": "Ordine: E – G – D – A – F – C – B. Controlla i collegamenti tra la fine di un blocco e l’inizio del successivo.",
-   "explanationHelp": "Reihenfolge: E – G – D – A – F – C – B. Prüfe die Übergänge zwischen dem Ende eines Abschnitts und dem Anfang des nächsten."
+   "explanation": "Ordine: E – G – D – A – F – C – B. Indizi: E presenta il nonno e le fotografie («Quando Nora era piccola»); «Un sabato» comincia la storia (la scatola, la telefonata alla bibliotecaria); «In biblioteca» = l’arrivo; «Mentre raccontava» continua il racconto della donna di D; «Perciò … un secondo incontro» chiude il primo incontro; «Questa volta» = il secondo incontro; B conclude con la decisione sulle fotografie.",
+   "explanationHelp": "Reihenfolge: E – G – D – A – F – C – B. Hinweise: E stellt den Großvater und die Fotos vor; „Un sabato“ beginnt die Geschichte; „In biblioteca“ = die Ankunft; „Mentre raccontava“ setzt die Erzählung der Frau aus D fort; „Perciò … un secondo incontro“ beendet das erste Treffen; „Questa volta“ = das zweite Treffen; B schließt mit der Entscheidung über die Fotos."
   }
  ],
  "reading": {
   "text": "A — Mentre raccontava, un ragazzo ha notato un’insegna quasi invisibile. Nessuno aveva visto prima quel particolare. Alla fine il gruppo ha riconosciuto il negozio, ma non tutte le persone. Nora ha scritto soltanto i nomi sicuri; accanto agli altri ha messo un punto interrogativo.\n\nB — Per pubblicare un’immagine sarebbe servito anche verificare i diritti e chiedere le autorizzazioni necessarie. Il gruppo ha quindi deciso di cominciare con una descrizione del lavoro, lasciando le fotografie nell’archivio familiare. Cercare insieme non significava rendere pubblico tutto.\n\nC — Questa volta ha chiesto ai partecipanti di portare un documento o una fotografia che aiutasse a controllare i ricordi. Non tutti ricordavano la stessa data e due persone attribuivano nomi diversi allo stesso negozio. La bibliotecaria ha suggerito di registrare entrambe le versioni, senza scegliere in fretta. Nora ha aggiunto una colonna al quaderno: accanto a ogni informazione compariva la persona che l’aveva fornita.\n\nD — In biblioteca c’erano sei persone. Tutte guardavano una fotografia della piazza, che un visitatore aveva ingrandito. La donna con cui Nora ha parlato per prima abitava proprio lì.\n\nE — Quando Nora era piccola, suo nonno raccoglieva le fotografie del quartiere. Non scriveva quasi mai i nomi sul retro, perché riconosceva tutti. Dopo il trasloco, quelle persone sembravano sconosciute anche a lui.\n\nF — Perciò il quaderno non è diventato un elenco di certezze, ma un invito a continuare la ricerca. Oggi la scatola resta in casa; in biblioteca si consultano le copie, accompagnate dalle domande ancora aperte. Nei giorni successivi Nora ha organizzato un secondo incontro.\n\nG — Un sabato Nora ha trovato una scatola sotto il tavolo della soffitta e ha deciso di portarla alla biblioteca di zona. Prima di uscire, aveva telefonato alla bibliotecaria e aveva chiesto se qualcuno potesse aiutarla. La signora le aveva suggerito di non separare le immagini dalle buste. Nora aveva preparato anche un quaderno, ma aveva dimenticato la matita sul tavolo.",
   "origin": "own"
- }
+ },
+ "reviewStatus": "unchecked"
 }

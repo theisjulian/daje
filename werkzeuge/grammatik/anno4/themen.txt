@@ -295,3 +295,172 @@ Azione:
 Lazzo: la prof conta gli studenti, sbaglia, ricomincia e alla fine conta anche la guida.
 Zeilen: 12
 ! Controlla: (1) titolo; (2) 3–4 personaggi con un solo tratto chiaro, come i caratteri fissi; (3) azione in punti, senza dialoghi; (4) un lazzo che si può recitare senza parole; (5) presente. Il canovaccio è un testo di lavoro: frasi brevi, niente descrizioni lunghe. || Prüfe: (1) Titel; (2) 3–4 Figuren mit einem klaren Merkmal, wie feste Typen; (3) Handlung in Punkten, ohne Dialoge; (4) ein lazzo, den man ohne Worte spielen kann; (5) Präsens. Der canovaccio ist ein Arbeitstext: kurze Sätze, keine langen Beschreibungen.
+
+## Build 18 · Lehrplanthema Jgst. 11 „aktuelle gesellschaftliche Tendenzen (u. a. … organisierte Kriminalität …)“ im Registerthema it11-societa (bisher ohne Pakete): Falcone und Borsellino, Libera. Texte: it.wikipedia (CC BY-SA 4.0, feste Version), bearbeitet und so gekennzeichnet.
+@thema societa | Lehrplan · Kompetenzen und Themen |  | Società, sostenibilità e digitale | 5
+#lehrplan Jgst. 11 · Themengebiete: organisierte Kriminalität (Falcone, Borsellino, Libera); Passiv mit andare
+#regel
+**Parlare di legalità:** parole utili
+| la mafia, Cosa nostra (Sicilia), la camorra (Campania) | organizzazioni criminali |
+| il magistrato, il giudice | chi lavora nella giustizia |
+| l’indagine | il lavoro per scoprire i reati |
+| il processo, la condanna | il giudizio in tribunale, la pena |
+| la scorta | gli agenti che proteggono una persona |
+| i beni confiscati | case e terreni tolti ai mafiosi dallo Stato |
+| la legalità | il rispetto delle leggi |
+Nei testi di storia trovi spesso il **passato remoto** (_nacque, crebbero, fu ucciso_): in 11ª classe basta **riconoscerlo**.
+#regel-de
+**Über Legalität sprechen:** _la mafia / Cosa nostra / la camorra_ (kriminelle Organisationen), _il magistrato, il giudice_ (Richter, Staatsanwalt), _l’indagine_ (Ermittlung), _il processo, la condanna_ (Prozess, Verurteilung), _la scorta_ (Personenschutz), _i beni confiscati_ (beschlagnahmte Güter: Häuser und Land, die der Staat Mafiosi weggenommen hat), _la legalità_ (Rechtsstaatlichkeit, Achtung der Gesetze).
+In Geschichtstexten steht oft das **passato remoto** (_nacque, crebbero, fu ucciso_) – in Klasse 11 musst du es nur erkennen.
+
+%übung mittel | Giovanni Falcone e Paolo Borsellino
+#text Giovanni Falcone e Paolo Borsellino (nach Wikipedia, bearbeitet)
+Giovanni Falcone nacque a Palermo il 18 maggio 1939, Paolo Borsellino il 19 gennaio 1940. Tutti e due crebbero nella Kalsa, un quartiere popolare di Palermo, dove vivevano anche molti futuri mafiosi. Si conobbero da ragazzi, durante le partite di calcio nel quartiere; si ritrovarono poi all’università, dove studiarono giurisprudenza, e infine nella magistratura.
+
+Nel novembre 1983 il giudice Antonino Caponnetto formò una squadra di quattro magistrati, il cosiddetto «pool antimafia», che doveva occuparsi soltanto delle indagini sulla mafia. Ne facevano parte anche Falcone e Borsellino. Lavorare in squadra permetteva di condividere le informazioni e di ridurre i rischi per ogni singolo magistrato.
+
+Nel 1985, per motivi di sicurezza, i due magistrati furono trasferiti con le famiglie nella foresteria del carcere dell’Asinara. Lì finirono di scrivere oltre 8.000 pagine di atti per 475 indagati. Così nacque il maxiprocesso di Palermo, il primo grande processo contro Cosa nostra: cominciò il 10 febbraio 1986 in un’aula bunker costruita apposta. Il 16 dicembre 1987 la sentenza di primo grado stabilì 360 condanne. Il 30 gennaio 1992 la Corte di cassazione confermò le condanne all’ergastolo.
+
+Il 23 maggio 1992 Cosa nostra uccise Giovanni Falcone vicino a Capaci: 500 chili di esplosivo scoppiarono sotto l’autostrada mentre il giudice tornava da Roma. Morirono anche sua moglie Francesca Morvillo e tre agenti della scorta. Meno di due mesi dopo, il 19 luglio 1992, un’auto piena di esplosivo saltò in aria in via D’Amelio, a Palermo, sotto la casa della madre di Paolo Borsellino: morirono il giudice e cinque agenti della scorta.
+
+Oggi l’aeroporto di Palermo porta il nome dei due magistrati, e in moltissimi comuni italiani ci sono scuole, strade e piazze dedicate a loro. Davanti alla casa di Falcone, in via Notarbartolo a Palermo, c’è un albero dove le persone lasciano messaggi, regali e fiori: è «l’albero Falcone».
+#quelle https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Giovanni Falcone | Wikipedia (it.wikipedia.org) | 2026-12-16 | Text nach: Voce „Giovanni Falcone“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. Dezember 2026, Version 153850209: https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Origini e formazione“, „L’esperienza del pool antimafia“, „Il periodo all’Asinara e il maxiprocesso“, „La strage di Capaci“ und „Monumenti“, stark gekürzt, einfachere Sätze; zusammengeführt mit der Voce „Paolo Borsellino“ (nächste Quelle). Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Paolo Borsellino | Wikipedia (it.wikipedia.org) | 2026-12-01 | Text nach: Voce „Paolo Borsellino“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 1. Dezember 2026, Version 153631714: https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Origini e formazione“ und „La strage di via D’Amelio“, stark gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Dove e come si sono conosciuti Falcone e Borsellino? || Wo und wie haben sich Falcone und Borsellino kennengelernt?
+* Da ragazzi, giocando a calcio nel loro quartiere di Palermo.
+- All’università, durante un esame di giurisprudenza.
+- Nel carcere dell’Asinara, dove lavoravano tutti e due.
+>> Si conobbero da ragazzi, durante le partite di calcio nel quartiere
+! All’università e nella magistratura si sono «ritrovati»: si conoscevano già. || An der Universität und in der Justiz haben sie sich „wiedergefunden“: Sie kannten sich schon.
+
+?mc | Perché il «pool antimafia» lavorava in squadra? || Warum arbeitete der „pool antimafia“ im Team?
+- Perché i magistrati erano troppo giovani per lavorare da soli.
+* Per condividere le informazioni e ridurre i rischi per ogni magistrato.
+- Perché il processo doveva cominciare in pochi giorni.
+>> Lavorare in squadra permetteva di condividere le informazioni e di ridurre i rischi per ogni singolo magistrato.
+! Se tutti sanno tutto, uccidere un solo magistrato non ferma le indagini. || Wenn alle alles wissen, stoppt der Mord an einem einzelnen Richter die Ermittlungen nicht.
+
+?vf | Il maxiprocesso di Palermo si è concluso nel 1987 senza condanne. || Richtig oder falsch? Der Maxiprozess von Palermo endete 1987 ohne Verurteilungen.
+falso
+>> Il 16 dicembre 1987 la sentenza di primo grado stabilì 360 condanne.
+! Falso: 360 condanne, confermate dalla Cassazione nel 1992 (le condanne all’ergastolo). || Falsch: 360 Verurteilungen, 1992 vom Kassationsgericht bestätigt (die lebenslangen Haftstrafen).
+
+?mc | Come si ricordano oggi i due magistrati? || Wie wird heute an die beiden Richter erinnert?
+- Con un museo nel carcere dell’Asinara.
+* Con l’aeroporto di Palermo, scuole, strade e piazze che portano il loro nome.
+- Con una festa nazionale il 19 luglio.
+>> Oggi l’aeroporto di Palermo porta il nome dei due magistrati
+! Il testo nomina anche «l’albero Falcone» in via Notarbartolo. || Der Text nennt auch den „Falcone-Baum“ in der via Notarbartolo.
+
+?zuordnen | Riconosci il passato remoto: abbina ogni forma del testo al suo infinito. || Erkenne das passato remoto: Verbinde jede Form aus dem Text mit ihrem Infinitiv.
+nacque = nascere
+crebbero = crescere
+si conobbero = conoscersi
+studiarono = studiare
+formò = formare
+furono trasferiti = essere trasferiti
+uccise = uccidere
+morirono = morire
++ credere
++ vivere
+! Molte forme irregolari del passato remoto cambiano la radice: crescere → crebbero, nascere → nacque, conoscere → conobbero, uccidere → uccise. || Viele unregelmäßige Formen verändern den Stamm: crescere → crebbero, nascere → nacque, conoscere → conobbero, uccidere → uccise.
+
+%übung mittel | Libera: i beni confiscati vanno riutilizzati
+#text Libera. Associazioni, nomi e numeri contro le mafie (nach Wikipedia, bearbeitet)
+«Libera. Associazioni, nomi e numeri contro le mafie» è un’associazione fondata il 25 marzo 1995 e presieduta da don Luigi Ciotti. Vuole spingere la società civile a impegnarsi contro la criminalità organizzata e a costruire una comunità alternativa alle mafie. Libera coordina oltre 1600 associazioni, cooperative e gruppi in Italia e nel mondo; circa 4500 scuole partecipano ai suoi percorsi di educazione alla legalità.
+
+La prima iniziativa di Libera è stata la raccolta di un milione di firme per una proposta di legge: i beni confiscati alle mafie dovevano essere riutilizzati per scopi sociali. La proposta è diventata legge il 7 marzo 1996 (legge n. 109).
+
+Su alcuni di questi terreni lavorano oggi le cooperative di Libera Terra. I loro prodotti vengono coltivati sui terreni confiscati e sono venduti in negozi italiani e stranieri. A Castel Volturno, per esempio, una cooperativa produce mozzarella in spazi confiscati alla camorra.
+
+Tanti giovani scelgono di fare un’esperienza di volontariato nei campi «Restate Liberi» sui beni confiscati. Le giornate hanno tre momenti: il lavoro agricolo o la sistemazione del bene, la formazione e l’incontro con il territorio. I ragazzi studiano il fenomeno mafioso anche parlando con i familiari delle vittime di mafia.
+
+Con Libera Memoria l’associazione mantiene vivo il ricordo delle vittime innocenti delle mafie e sostiene i loro familiari.
+#quelle https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Libera. Associazioni, nomi e numeri contro le mafie | Wikipedia (it.wikipedia.org) | 2026-05-23 | Text nach: Voce „Libera. Associazioni, nomi e numeri contro le mafie“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Mai 2026, Version 150807886: https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“, „Attività“, „Libera Terra“, „Restate Liberi“ und „Libera Memoria“, gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Qual è stata la prima iniziativa di Libera? || Was war die erste Initiative von Libera?
+- Un campo di volontariato a Castel Volturno.
+* Un milione di firme per una legge sul riutilizzo sociale dei beni confiscati.
+- Un archivio con le storie delle vittime.
+>> La prima iniziativa di Libera è stata la raccolta di un milione di firme per una proposta di legge
+! La proposta è diventata la legge n. 109 del 7 marzo 1996. || Der Vorschlag wurde zum Gesetz Nr. 109 vom 7. März 1996.
+
+?vf | Nei campi «Restate Liberi» i ragazzi lavorano soltanto la terra. || Richtig oder falsch? In den Camps „Restate Liberi“ arbeiten die Jugendlichen nur auf dem Feld.
+falso
+>> Le giornate hanno tre momenti: il lavoro agricolo o la sistemazione del bene, la formazione e l’incontro con il territorio.
+! Falso: oltre al lavoro ci sono la formazione e l’incontro con il territorio, anche con i familiari delle vittime. || Falsch: Neben der Arbeit gibt es Weiterbildung und Begegnungen, auch mit Angehörigen der Opfer.
+
+?sortieren | Obbligo o fatto? «andare + participio» dice che una cosa deve essere fatta; «venire + participio» dice che cosa succede. Metti ogni frase nella colonna giusta. || Pflicht oder Tatsache? „andare + Partizip“ sagt, dass etwas getan werden muss; „venire + Partizip“ sagt, was geschieht. Ordne jeden Satz der richtigen Spalte zu.
+Kategorien: o=obbligo (deve essere fatto); f=fatto (succede)
+Secondo la legge, un bene confiscato va riutilizzato per scopi sociali. > o
+A Castel Volturno la mozzarella viene prodotta in spazi confiscati alla camorra. > f
+Per Libera il ricordo delle vittime innocenti va mantenuto vivo. > o
+I prodotti di Libera Terra vengono venduti in negozi italiani e stranieri. > f
+I familiari delle vittime vanno sostenuti. > o
+Nei campi estivi il fenomeno mafioso viene studiato anche con i familiari delle vittime. > f
+! va riutilizzato = deve essere riutilizzato (obbligo); viene prodotta = è prodotta (fatto, passivo normale). || va riutilizzato = muss wiederverwendet werden (Pflicht); viene prodotta = wird hergestellt (Tatsache, normales Passiv).
+
+?ergaenzen | Riscrivi con andare + participio. || Schreibe mit andare + Partizip um.
+I beni confiscati devono essere riutilizzati per scopi sociali. → I beni confiscati | vanno riutilizzati per scopi sociali | I beni confiscati vanno riutilizzati per scopi sociali. | muss: vanno riutilizzati
+La memoria delle vittime deve essere mantenuta viva. → La memoria delle vittime | va mantenuta viva | La memoria delle vittime va mantenuta viva. | muss: va mantenuta
+La cultura della legalità deve essere promossa anche nelle scuole. → La cultura della legalità | va promossa anche nelle scuole | La cultura della legalità va promossa anche nelle scuole. | muss: va promossa
+! Il participio concorda con il soggetto: i beni → riutilizzati, la memoria → mantenuta, la cultura → promossa. || Das Partizip richtet sich nach dem Subjekt.
+
+%übung schwer | Un discorso per la nostra aula
+#text Giovanni Falcone e Paolo Borsellino (nach Wikipedia, bearbeitet)
+Giovanni Falcone nacque a Palermo il 18 maggio 1939, Paolo Borsellino il 19 gennaio 1940. Tutti e due crebbero nella Kalsa, un quartiere popolare di Palermo, dove vivevano anche molti futuri mafiosi. Si conobbero da ragazzi, durante le partite di calcio nel quartiere; si ritrovarono poi all’università, dove studiarono giurisprudenza, e infine nella magistratura.
+
+Nel novembre 1983 il giudice Antonino Caponnetto formò una squadra di quattro magistrati, il cosiddetto «pool antimafia», che doveva occuparsi soltanto delle indagini sulla mafia. Ne facevano parte anche Falcone e Borsellino. Lavorare in squadra permetteva di condividere le informazioni e di ridurre i rischi per ogni singolo magistrato.
+
+Nel 1985, per motivi di sicurezza, i due magistrati furono trasferiti con le famiglie nella foresteria del carcere dell’Asinara. Lì finirono di scrivere oltre 8.000 pagine di atti per 475 indagati. Così nacque il maxiprocesso di Palermo, il primo grande processo contro Cosa nostra: cominciò il 10 febbraio 1986 in un’aula bunker costruita apposta. Il 16 dicembre 1987 la sentenza di primo grado stabilì 360 condanne. Il 30 gennaio 1992 la Corte di cassazione confermò le condanne all’ergastolo.
+
+Il 23 maggio 1992 Cosa nostra uccise Giovanni Falcone vicino a Capaci: 500 chili di esplosivo scoppiarono sotto l’autostrada mentre il giudice tornava da Roma. Morirono anche sua moglie Francesca Morvillo e tre agenti della scorta. Meno di due mesi dopo, il 19 luglio 1992, un’auto piena di esplosivo saltò in aria in via D’Amelio, a Palermo, sotto la casa della madre di Paolo Borsellino: morirono il giudice e cinque agenti della scorta.
+
+Oggi l’aeroporto di Palermo porta il nome dei due magistrati, e in moltissimi comuni italiani ci sono scuole, strade e piazze dedicate a loro. Davanti alla casa di Falcone, in via Notarbartolo a Palermo, c’è un albero dove le persone lasciano messaggi, regali e fiori: è «l’albero Falcone».
+#quelle https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Giovanni Falcone | Wikipedia (it.wikipedia.org) | 2026-12-16 | Text nach: Voce „Giovanni Falcone“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. Dezember 2026, Version 153850209: https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Origini e formazione“, „L’esperienza del pool antimafia“, „Il periodo all’Asinara e il maxiprocesso“, „La strage di Capaci“ und „Monumenti“, stark gekürzt, einfachere Sätze; zusammengeführt mit der Voce „Paolo Borsellino“ (nächste Quelle). Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Paolo Borsellino | Wikipedia (it.wikipedia.org) | 2026-12-01 | Text nach: Voce „Paolo Borsellino“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 1. Dezember 2026, Version 153631714: https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Origini e formazione“ und „La strage di via D’Amelio“, stark gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Situazione inventata: la vostra scuola partner in Italia vuole dedicare un’aula a Giovanni Falcone e Paolo Borsellino e vi invita alla cerimonia. Prepara un breve discorso (120–150 parole) da leggere ad alta voce: saluta, presenta i due magistrati con tre o quattro fatti del testo, spiega perché il loro lavoro è importante ancora oggi e chiudi con un invito ai compagni. Usa il passato prossimo per i fatti (il passato remoto del testo basta riconoscerlo). || Erfundene Situation: Eure Partnerschule benennt einen Raum nach Falcone und Borsellino. Schreib eine kurze Rede auf Italienisch (120–150 Wörter): Begrüßung, drei oder vier Fakten aus dem Text, warum ihre Arbeit heute noch wichtig ist, Aufforderung zum Schluss. Fakten im passato prossimo.
+Care compagne, cari compagni, cari professori,
+grazie per l’invito. Oggi questa aula riceve il nome di due magistrati, Giovanni Falcone e Paolo Borsellino. Sono cresciuti tutti e due nella Kalsa, un quartiere di Palermo, e si sono conosciuti da ragazzi giocando a calcio. Più tardi hanno lavorato insieme nel «pool antimafia». Con il loro lavoro è nato il maxiprocesso: nel 1987 ci sono state 360 condanne. Nel 1992 Cosa nostra li ha uccisi, insieme ad agenti della scorta e alla moglie di Falcone.
+Perché li ricordiamo ancora oggi? Perché hanno dimostrato che lavorando insieme si può combattere la mafia. Il loro coraggio ci insegna che la legalità non è solo un compito dei giudici, ma di tutti.
+Quando entriamo in questa aula, pensiamo a loro. Grazie!
+Zeilen: 12
+! Controlla: (1) saluto iniziale e ringraziamento finale; (2) tre o quattro fatti del testo, con date o numeri corretti; (3) una spiegazione chiara del perché («perché …, ci insegna che …»); (4) frasi brevi, facili da leggere ad alta voce; (5) nessun dettaglio inventato sulle persone reali. || Prüfe: (1) Begrüßung am Anfang und Dank am Schluss; (2) drei oder vier Fakten aus dem Text mit richtigen Daten oder Zahlen; (3) eine klare Begründung („perché …, ci insegna che …“); (4) kurze Sätze, gut vorzulesen; (5) keine erfundenen Einzelheiten über die realen Personen.
+
+@mehr arte
+## Build 18 (K16-13): Stellungnahme zu einem Film in einem Blog (LehrplanPLUS It11, Schreiben). Lesetext: Handlung nach it.wikipedia; die Szenen zeigt die Lehrkraft selbst (keine Filmausschnitte, keine Dialoge im Repo).
+%übung schwer | Recensione per il blog della classe
+#text Nuovo Cinema Paradiso (nach Wikipedia, bearbeitet)
+«Nuovo Cinema Paradiso» è un film del 1988 scritto e diretto da Giuseppe Tornatore; la colonna sonora è di Ennio Morricone. Il film ha vinto molti premi, tra cui il Grand Prix Speciale della Giuria al Festival di Cannes del 1989 e il Premio Oscar per il miglior film straniero nel 1990. È considerato uno dei film più importanti nella storia del cinema italiano.
+
+Roma, fine degli anni Ottanta. Salvatore Di Vita è un regista famoso che circa trent’anni prima ha lasciato Giancaldo, il suo paese in Sicilia, e non ci è mai tornato. Una sera viene a sapere che è morto un certo Alfredo. Quella notte Salvatore non riesce a dormire e ripensa alla sua giovinezza.
+
+Nel dopoguerra il piccolo Salvatore, che tutti chiamano Totò, vive a Giancaldo con la madre e la sorella e aspetta il ritorno del padre, un soldato disperso in Russia. Totò fa il chierichetto per il parroco, don Adelfio, che gestisce anche l’unico cinema del paese, il Cinema Paradiso. Prima di ogni proiezione il prete guarda il film da solo e ordina al proiezionista Alfredo di tagliare tutte le scene con i baci. Totò, affascinato dal cinema, guarda di nascosto queste proiezioni.
+
+Alfredo, che non sa leggere né scrivere, all’inizio manda via il bambino. Poi i due fanno un patto: Totò aiuterà Alfredo a superare l’esame di licenza elementare e Alfredo gli insegnerà a usare il proiettore. Una sera la pellicola prende fuoco e l’incendio distrugge il cinema; Alfredo perde la vista, ma Totò gli salva la vita. Quando il cinema viene ricostruito con il nome di Nuovo Cinema Paradiso, Totò, ancora ragazzo, diventa il nuovo proiezionista.
+
+Anni dopo Alfredo, ormai cieco, convince il giovane Salvatore a lasciare il paese per inseguire i suoi sogni e a non voltarsi mai indietro. Salvatore parte per Roma.
+#quelle https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&oldid=153223867 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Nuovo Cinema Paradiso | Wikipedia (it.wikipedia.org) | 2026-11-05 | Text nach: Voce „Nuovo Cinema Paradiso“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 5. November 2026, Version 153223867: https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&oldid=153223867, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „Trama“ (nur bis zur Abreise nach Rom; das Ende wird nicht verraten), gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?sortieren | Una recensione ha tre parti. Metti ogni frase nella parte giusta. || Eine Rezension hat drei Teile. Ordne jeden Satz dem richtigen Teil zu.
+Kategorien: t=la trama (che cosa succede); g=il giudizio (che cosa ne penso); c=il consiglio (a chi lo consiglio)
+Il film racconta l’amicizia tra un bambino e il proiezionista del cinema del paese. > t
+La storia comincia a Roma, ma poi torna indietro nel tempo, in un paese della Sicilia. > t
+Dopo un incendio il cinema viene ricostruito e Totò diventa proiezionista. > t
+La musica di Ennio Morricone mi ha emozionato moltissimo. > g
+Secondo me la seconda parte è un po’ lenta. > g
+Il personaggio di Alfredo mi è sembrato il più riuscito. > g
+Lo consiglio a chi ama le storie di amicizia e il cinema. > c
+Se non vi piacciono i film lenti, forse non fa per voi. > c
+! Trama al presente e senza svelare il finale; giudizio con «secondo me, mi è piaciuto, mi è sembrato»; consiglio con «lo consiglio a …, se …». || Handlung im Präsens und ohne das Ende zu verraten; Urteil mit „secondo me, mi è piaciuto, mi è sembrato“; Empfehlung mit „lo consiglio a …, se …“.
+
+?frei | Avete visto in classe alcune scene del film. Scrivi una recensione per il blog della classe (120–150 parole): titolo, una breve trama al presente senza svelare il finale, il tuo giudizio con due motivi (personaggi, musica, immagini, storia) e un consiglio. Alla fine dai un voto da 1 a 5 stelle. || Ihr habt im Unterricht einige Szenen des Films gesehen. Schreib eine Rezension für den Klassenblog auf Italienisch (120–150 Wörter): Titel, kurze Handlung im Präsens ohne das Ende zu verraten, dein Urteil mit zwei Gründen (Figuren, Musik, Bilder, Geschichte) und eine Empfehlung. Gib am Schluss 1 bis 5 Sterne.
+Il cinema come una famiglia
+«Nuovo Cinema Paradiso» di Giuseppe Tornatore (1988) racconta la storia di Salvatore, un regista famoso che ripensa alla sua infanzia in un piccolo paese della Sicilia. Da bambino, Totò passa ore nella cabina del cinema con Alfredo, il proiezionista, che diventa per lui come un padre. Un giorno un incendio cambia tutto…
+Secondo me il film è bellissimo per due motivi. Prima di tutto i personaggi: Alfredo è burbero, ma molto generoso, e Totò è simpaticissimo. Poi la musica di Ennio Morricone, che accompagna le scene più emozionanti. Solo la seconda parte mi è sembrata un po’ lenta.
+Lo consiglio a chi ama il cinema e le storie di amicizia. Preparate i fazzoletti!
+Voto: ★★★★☆
+Zeilen: 12
+! Controlla: (1) titolo, autore e anno del film; (2) trama breve al presente, senza il finale; (3) giudizio con almeno due motivi («secondo me …, prima di tutto …, poi …»); (4) consiglio per chi legge; (5) voto. Le opinioni sono tue, i fatti (nomi, anni) vengono dal testo. || Prüfe: (1) Titel, Regisseur und Jahr; (2) kurze Handlung im Präsens ohne Ende; (3) Urteil mit mindestens zwei Gründen; (4) Empfehlung für die Leser; (5) Bewertung. Meinungen sind deine eigenen, Fakten (Namen, Jahre) stammen aus dem Text.

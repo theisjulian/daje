@@ -1,0 +1,301 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-glossario-legalita",
+ "title": "Themenwortschatz · Legalità e lotta alle mafie",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B1",
+ "description": "Wörter aus den echten Lesetexten der Klasse 11: Falcone e Borsellino, Libera (Lehrplanthema Kl. 11: organisierte Kriminalität). Beispielsätze aus dem Text, Erklärungen eigene.",
+ "topics": [
+  "Themenwortschatz",
+  "Legalità e lotta alle mafie"
+ ],
+ "collection": "Themenwortschatz Oberstufe",
+ "section": "Legalità e lotta alle mafie",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Wortauswahl, Übersetzungen und Erklärungen: eigene Zusammenstellung (daje). Beispielsätze: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Giovanni Falcone“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. Dezember 2026, Version 153850209: https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&action=history). Beispielsätze wörtlich aus dem bearbeiteten Lesetext von g-it11-societa-m1; Text bearbeitet und vereinfacht (daje): Auswahl aus Einleitung, „Origini e formazione“, „L’esperienza del pool antimafia“, „Il periodo all’Asinara e il maxiprocesso“, „La strage di Capaci“ und „Monumenti“, stark gekürzt, einfachere Sätze; zusammengeführt mit der Voce „Paolo Borsellino“ (nächste Quelle). Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Giovanni Falcone",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Paolo Borsellino“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 1. Dezember 2026, Version 153631714: https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&action=history). Beispielsätze wörtlich aus dem bearbeiteten Lesetext von g-it11-societa-m1; Text bearbeitet und vereinfacht (daje): Auswahl aus Einleitung, „Origini e formazione“ und „La strage di via D’Amelio“, stark gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Paolo Borsellino",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-01"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Libera. Associazioni, nomi e numeri contro le mafie“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Mai 2026, Version 150807886: https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&action=history). Beispielsätze wörtlich aus dem bearbeiteten Lesetext von g-it11-societa-m2; Text bearbeitet und vereinfacht (daje): Auswahl aus Einleitung, „Storia“, „Attività“, „Libera Terra“, „Restate Liberi“ und „Libera Memoria“, gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Libera. Associazioni, nomi e numeri contro le mafie",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-05-23"
+   }
+  }
+ ],
+ "entries": [
+  {
+   "id": "leg-001",
+   "target": "la criminalità organizzata",
+   "translations": [
+    "die organisierte Kriminalität"
+   ],
+   "definition": "Gruppi criminali che agiscono in modo organizzato, come le mafie.",
+   "example": "Vuole spingere la società civile a impegnarsi contro la criminalità organizzata e a costruire una comunità alternativa alle mafie.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-002",
+   "target": "la società civile",
+   "translations": [
+    "die Zivilgesellschaft"
+   ],
+   "definition": "I cittadini, le associazioni e i gruppi che si impegnano per la comunità, non lo Stato.",
+   "example": "Vuole spingere la società civile a impegnarsi contro la criminalità organizzata e a costruire una comunità alternativa alle mafie.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-003",
+   "target": "il magistrato",
+   "translations": [
+    "der Richter",
+    "der Staatsanwalt"
+   ],
+   "definition": "Chi lavora nella giustizia come giudice o come pubblico ministero.",
+   "example": "Lavorare in squadra permetteva di condividere le informazioni e di ridurre i rischi per ogni singolo magistrato.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "il",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-004",
+   "target": "l’indagine",
+   "translations": [
+    "die Ermittlung"
+   ],
+   "definition": "Il lavoro per scoprire chi ha commesso un reato.",
+   "example": "Nel novembre 1983 il giudice Antonino Caponnetto formò una squadra di quattro magistrati, il cosiddetto «pool antimafia», che doveva occuparsi soltanto delle indagini sulla mafia.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-005",
+   "target": "il processo",
+   "translations": [
+    "der Prozess",
+    "das Gerichtsverfahren"
+   ],
+   "definition": "Il giudizio in tribunale contro una o più persone accusate.",
+   "example": "Così nacque il maxiprocesso di Palermo, il primo grande processo contro Cosa nostra: cominciò il 10 febbraio 1986 in un’aula bunker costruita apposta.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "il",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-006",
+   "target": "la condanna",
+   "translations": [
+    "die Verurteilung"
+   ],
+   "definition": "La decisione del giudice che stabilisce una pena.",
+   "example": "Il 16 dicembre 1987 la sentenza di primo grado stabilì 360 condanne.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-007",
+   "target": "la scorta",
+   "translations": [
+    "der Personenschutz",
+    "die Begleitschutz-Beamten"
+   ],
+   "definition": "Gli agenti che proteggono una persona in pericolo.",
+   "example": "Morirono anche sua moglie Francesca Morvillo e tre agenti della scorta.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-008",
+   "target": "i beni confiscati",
+   "translations": [
+    "beschlagnahmte Güter (Häuser, Land)"
+   ],
+   "definition": "Case e terreni che lo Stato ha tolto ai mafiosi.",
+   "example": "La prima iniziativa di Libera è stata la raccolta di un milione di firme per una proposta di legge: i beni confiscati alle mafie dovevano essere riutilizzati per scopi sociali.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "i",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-009",
+   "target": "la raccolta di firme",
+   "translations": [
+    "die Unterschriftensammlung"
+   ],
+   "definition": "Molte persone firmano per chiedere una legge o un cambiamento.",
+   "example": "La prima iniziativa di Libera è stata la raccolta di un milione di firme per una proposta di legge: i beni confiscati alle mafie dovevano essere riutilizzati per scopi sociali.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-010",
+   "target": "la legalità",
+   "translations": [
+    "die Rechtsstaatlichkeit",
+    "die Achtung der Gesetze"
+   ],
+   "definition": "Il rispetto delle leggi da parte di tutti.",
+   "example": "Libera coordina oltre 1600 associazioni, cooperative e gruppi in Italia e nel mondo; circa 4500 scuole partecipano ai suoi percorsi di educazione alla legalità.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-011",
+   "target": "la vittima",
+   "translations": [
+    "das Opfer"
+   ],
+   "definition": "Una persona che subisce un crimine o muore a causa di un crimine.",
+   "example": "Con Libera Memoria l’associazione mantiene vivo il ricordo delle vittime innocenti delle mafie e sostiene i loro familiari.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "la",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  },
+  {
+   "id": "leg-012",
+   "target": "il volontariato",
+   "translations": [
+    "die ehrenamtliche Arbeit",
+    "der Freiwilligendienst"
+   ],
+   "definition": "Un lavoro che si fa gratis per aiutare gli altri.",
+   "example": "Tanti giovani scelgono di fare un’esperienza di volontariato nei campi «Restate Liberi» sui beni confiscati.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "il",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "themes": [
+   "Themenwortschatz",
+   "Legalità e lotta alle mafie"
+  ],
+  "tags": [
+   "themenwortschatz",
+   "oberstufe"
+  ]
+ },
+ "reviewStatus": "unchecked"
+}

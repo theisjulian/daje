@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-156",
- "title": "Un materiale arrivato in ritardo",
+ "title": "Il Friuli dopo il terremoto",
  "language": "it",
  "level": "B1",
- "description": "Il trapassato prossimo · Un materiale arrivato in ritardo · livello difficile.",
+ "description": "Il trapassato prossimo · Il Friuli dopo il terremoto · livello difficile.",
  "topics": [
   "Il trapassato prossimo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Terremoto del Friuli del 1976“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Dezember 2026, Version 153949421: https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus „Il sisma“ und „La ricostruzione“, gekürzt, einfachere Sätze, ins Präsens gesetzt (Ausgangstext für die Umformung in die Vergangenheit). Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Terremoto del Friuli del 1976",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-23"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,14 +59,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Trasforma il racconto al passato: eventi al passato prossimo, sfondo all’imperfetto, azione precedente al trapassato. Mantieni il punto di vista di Elena.",
-   "modelAnswer": "Elena ha ordinato i materiali per una mostra. La consegna era prevista per giovedì, ma il pacco non è arrivato. Lei ha controllato la conferma e si è accorta di un errore: aveva dimenticato il numero dell’edificio. Ha telefonato al negozio e ha spiegato il problema. L’addetta ha corretto i dati. Intanto i compagni aspettavano e preparavano una soluzione provvisoria. Hanno usato alcuni cartoncini della scuola e hanno spostato una parte del lavoro al giorno seguente. Venerdì il corriere è arrivato e due studenti hanno controllato il contenuto. Mancava un rotolo di carta. Il gruppo ha segnalato il problema al negozio e ha ricevuto una risposta. Alla fine la mostra era pronta. Elena ha capito che è meglio controllare tutti i dati prima di inviare un ordine.",
+   "prompt": "Trasforma il testo al passato: eventi al passato prossimo, descrizioni e situazioni all’imperfetto, azioni precedenti al trapassato prossimo. Attenzione: «non hanno riportato danni» e «il terremoto li ha distrutti» sono successi prima degli altri fatti.",
+   "modelAnswer": "Il 6 maggio 1976, alle ore 21, un forte terremoto ha colpito il Friuli. La zona più colpita è stata quella a nord di Udine. I paesi si trovavano quasi tutti in cima a colline e le case erano molto vecchie: nella prima e nella seconda guerra mondiale questi paesi non avevano riportato danni gravi. Per questo i danni del terremoto sono stati enormi.\nGià l’8 maggio, due giorni dopo la scossa, il Consiglio regionale ha stanziato 10 miliardi di lire. A settembre la terra ha tremato di nuovo: Gemona, Venzone, Osoppo e altri comuni sono stati fortemente danneggiati. Gli abitanti sono stati trasferiti negli alberghi della costa adriatica e hanno passato lì l’inverno.\nLa gente ha ricostruito il Duomo e i portici di Gemona pezzo per pezzo: ha raccolto ogni pietra, l’ha numerata e l’ha rimessa al suo posto. Nel 1998 un giornalista ha visitato Gemona. I turisti fotografavano il Duomo e passeggiavano sotto i portici, che sembravano come prima del 6 maggio 1976. Ma il terremoto li aveva distrutti, e su alcune pietre si leggeva ancora un numero.",
    "lines": 15,
-   "promptHelp": "Setze die Erzählung in die Vergangenheit: Ereignisse im passato prossimo, Hintergrund im imperfetto, vorher Geschehenes im trapassato. Behalte Elenas Sichtweise bei."
+   "promptHelp": "Setze den Text in die Vergangenheit: Ereignisse im passato prossimo, Beschreibungen und Zustände im imperfetto, vorher Geschehenes im trapassato prossimo. Achtung: „non hanno riportato danni“ und „il terremoto li ha distrutti“ sind vor den anderen Ereignissen passiert.",
+   "explanation": "Trapassato per ciò che era successo prima: «non avevano riportato danni» (prima del 1976), «li aveva distrutti» (prima del 1998). Imperfetto per le descrizioni: si trovavano, erano, fotografavano, sembravano. Passivo al passato prossimo: sono stati danneggiati, sono stati trasferiti.",
+   "explanationHelp": "Trapassato für das, was vorher geschehen war: „non avevano riportato danni“ (vor 1976), „li aveva distrutti“ (vor 1998). Imperfetto für Beschreibungen. Passiv im passato prossimo: sono stati danneggiati, sono stati trasferiti."
   }
  ],
  "reading": {
-  "text": "Elena ordina i materiali per una mostra. La consegna è prevista per giovedì, ma il pacco non arriva. Lei controlla la conferma e si accorge di un errore: ha dimenticato il numero dell’edificio. Telefona al negozio e spiega il problema. L’addetta corregge i dati. Intanto i compagni aspettano e preparano una soluzione provvisoria. Usano alcuni cartoncini della scuola e spostano una parte del lavoro al giorno seguente. Venerdì il corriere arriva e due studenti controllano il contenuto. Manca un rotolo di carta. Il gruppo segnala il problema al negozio e riceve una risposta. Alla fine la mostra è pronta. Elena capisce che è meglio controllare tutti i dati prima di inviare un ordine.",
-  "origin": "own"
- }
+  "title": "Il Friuli dopo il terremoto (nach Wikipedia, bearbeitet)",
+  "text": "Il 6 maggio 1976, alle ore 21, un forte terremoto colpisce il Friuli. La zona più colpita è quella a nord di Udine. I paesi si trovano quasi tutti in cima a colline e le case sono molto vecchie: nella prima e nella seconda guerra mondiale questi paesi non hanno riportato danni gravi. Per questo i danni del terremoto sono enormi.\n\nGià l’8 maggio, due giorni dopo la scossa, il Consiglio regionale stanzia 10 miliardi di lire. A settembre la terra trema di nuovo: Gemona, Venzone, Osoppo e altri comuni vengono fortemente danneggiati. Gli abitanti vengono trasferiti negli alberghi della costa adriatica e passano lì l’inverno.\n\nLa gente ricostruisce il Duomo e i portici di Gemona pezzo per pezzo: raccoglie ogni pietra, la numera e la rimette al suo posto. Nel 1998 un giornalista visita Gemona. I turisti fotografano il Duomo e passeggiano sotto i portici, che sembrano come prima del 6 maggio 1976. Ma il terremoto li ha distrutti, e su alcune pietre si legge ancora un numero."
+ },
+ "reviewStatus": "unchecked"
 }

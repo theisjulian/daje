@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-135",
- "title": "Chi decide se una parola esiste?",
+ "title": "Riassumere: Libera contro le mafie",
  "language": "it",
  "level": "B1",
- "description": "Scrivere per uno scopo · Riassumere un testo: Le parole nuove · livello difficile.",
+ "description": "Scrivere per uno scopo · Riassumere un testo: Libera contro le mafie · livello difficile.",
  "topics": [
   "Scrivere per uno scopo",
   "Grammatik"
@@ -14,33 +14,20 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Aufgabe, Musterlösung und Checkliste: eigene (daje). Text: siehe nächste Quellen (derselbe bearbeitete Text wie in g-daje-b1b2-086, Klasse 10).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Neologismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 19. Dezember 2026, Version 153892370: https://it.wikipedia.org/w/index.php?title=Neologismo&oldid=153892370, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Neologismo&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus allen Abschnitten, gekürzt, Sätze vereinfacht, Konjunktivformen für die Übung eingebaut. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
-   "url": "https://it.wikipedia.org/w/index.php?title=Neologismo&oldid=153892370",
+   "citation": "Text nach: Voce „Libera. Associazioni, nomi e numeri contro le mafie“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Mai 2026, Version 150807886: https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“, „Attività“, „Libera Terra“, „Restate Liberi“ und „Libera Memoria“, gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886",
    "rights": "cleared",
    "meta": {
-    "url": "https://it.wikipedia.org/w/index.php?title=Neologismo&oldid=153892370",
+    "url": "https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886",
     "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
-    "title": "Neologismo",
+    "title": "Libera. Associazioni, nomi e numeri contro le mafie",
     "site": "Wikipedia (it.wikipedia.org)",
-    "date": "2026-12-19"
-   }
-  },
-  {
-   "kind": "external",
-   "citation": "Text nach: Voce „Accademia della Crusca“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 14. Dezember 2026, Version 153820219: https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&oldid=153820219, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&action=history). Bearbeitet und vereinfacht für die Übung (daje): zwei Angaben (Gründung 1583, Gruppe „Incipit“ seit 2015) in eigenen Sätzen. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
-   "url": "https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&oldid=153820219",
-   "rights": "cleared",
-   "meta": {
-    "url": "https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&oldid=153820219",
-    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
-    "title": "Accademia della Crusca",
-    "site": "Wikipedia (it.wikipedia.org)",
-    "date": "2026-12-14"
+    "date": "2026-05-23"
    }
   }
  ],
@@ -72,17 +59,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Riassumi il testo «Le parole nuove» in non più di 50 parole per un compagno che non l’ha letto: che cos’è un neologismo, chi decide se una parola nuova resta e che cosa fa il gruppo «Incipit» della Crusca. Scrivi con parole tue.",
-   "modelAnswer": "Un neologismo è una parola nuova: deriva da parole esistenti, da un’altra lingua o da un nuovo significato. Non decide il dizionario: una parola resta se i parlanti la usano. Il gruppo «Incipit» della Crusca propone alternative italiane alle parole inglesi, non sempre accettate.",
+   "prompt": "Riassumi il testo su Libera in non più di 50 parole per un compagno che non l’ha letto: che cos’è Libera, qual è stata la sua prima iniziativa e che cosa fanno i giovani nei campi «Restate Liberi». Scrivi con parole tue.",
+   "modelAnswer": "Libera è un’associazione contro le mafie, nata nel 1995. Prima ha raccolto un milione di firme per una legge: oggi case e terreni tolti ai mafiosi servono alla comunità. D’estate molti ragazzi lavorano su questi terreni, studiano la mafia e incontrano i familiari delle vittime.",
    "lines": 6,
-   "explanation": "Controlla: (1) Contenuto: tre informazioni centrali (che cos’è un neologismo, chi decide, che cosa fa «Incipit»); esempi e date (1583, 2015) non servono. (2) Parole tue: niente frasi copiate dal testo. (3) Lunghezza: al massimo 50 parole. (4) Lingua: frasi chiare, collegate (ma, se, però).",
-   "explanationHelp": "Prüfe selbst: (1) Inhalt: die drei Kernaussagen (Was ist ein Neologismus, wer entscheidet, was macht „Incipit“); Beispiele und Jahreszahlen (1583, 2015) braucht es nicht. (2) Eigene Worte: keine Sätze aus dem Text abgeschrieben. (3) Umfang: höchstens 50 Wörter. (4) Sprache: klare, verbundene Sätze (ma, se, però).",
-   "promptHelp": "Fasse den Text „Le parole nuove“ in höchstens 50 Wörtern für eine Mitschülerin oder einen Mitschüler zusammen, die ihn nicht gelesen haben: Was ist ein Neologismus, wer entscheidet, ob ein neues Wort bleibt, und was macht die Gruppe „Incipit“ der Crusca? Schreib in eigenen Worten (auf Italienisch)."
+   "explanation": "Controlla: (1) Contenuto: le tre informazioni centrali (che cos’è Libera, la prima iniziativa, i campi); numeri come 1600 associazioni o 4500 scuole non servono. (2) Parole tue: niente frasi copiate dal testo. (3) Lunghezza: al massimo 50 parole. (4) Lingua: frasi chiare, collegate (prima, oggi, e).",
+   "explanationHelp": "Prüfe selbst: (1) Inhalt: die drei Kernaussagen (Was ist Libera, die erste Initiative, die Camps); Zahlen wie 1600 Vereine oder 4500 Schulen braucht es nicht. (2) Eigene Worte: keine Sätze aus dem Text abgeschrieben. (3) Umfang: höchstens 50 Wörter. (4) Sprache: klare, verbundene Sätze.",
+   "promptHelp": "Fasse den Text über Libera in höchstens 50 Wörtern für eine Mitschülerin oder einen Mitschüler zusammen, die ihn nicht gelesen haben: Was ist Libera, was war die erste Initiative, und was machen Jugendliche in den Camps „Restate Liberi“? Schreib in eigenen Worten (auf Italienisch)."
   }
  ],
  "reading": {
-  "title": "Le parole nuove (nach Wikipedia, bearbeitet)",
-  "text": "Un neologismo è una parola nuova in una lingua. Il termine viene dal francese néologisme e, prima ancora, dal greco neos-logos, cioè «nuova parola». La neologia è uno dei principali modi in cui una lingua si rinnova: le parole nuove servono a dare un nome a invenzioni, fenomeni e scoperte recenti.\n\nEsistono tipi diversi. Alcune parole nascono da termini già presenti nella lingua, con suffissi, prefissi o composizione. Altre arrivano da lingue straniere: in questo caso si parla di prestiti. A volte invece una parola già in uso riceve un significato nuovo, come navigare su Internet o chiocciola per il simbolo @. I neologismi che durano poco si chiamano occasionalismi.\n\nSpesso i neologismi diventano popolari attraverso i mezzi di comunicazione o il passaparola, soprattutto tra i più giovani. Praticamente ogni parola, in qualche periodo, è stata un neologismo.\n\nMa chi decide se una parola nuova resta? Molti pensano che sia il dizionario a deciderlo. In realtà il destino di un neologismo dipende da molti fattori: è importante che la parola si adatti ai suoni e alle forme della lingua, che il fenomeno descritto rimanga attuale e che la maggior parte dei parlanti la accetti. È possibile che i linguisti ritardino l’accettazione, per esempio se non includono la parola nei dizionari. Se però il pubblico continua a usare il termine, questo entra nella lingua nonostante le obiezioni degli esperti.\n\nL’Accademia della Crusca, nata a Firenze nel 1583, è la più antica accademia linguistica del mondo. Dal 2015 un suo gruppo, «Incipit», osserva le parole straniere nuove, soprattutto inglesi, ed esprime pareri: spesso suggerisce un’alternativa in italiano. Non è detto però che i mezzi di comunicazione e il pubblico seguano sempre questi consigli."
+  "title": "Libera. Associazioni, nomi e numeri contro le mafie (nach Wikipedia, bearbeitet)",
+  "text": "«Libera. Associazioni, nomi e numeri contro le mafie» è un’associazione fondata il 25 marzo 1995 e presieduta da don Luigi Ciotti. Vuole spingere la società civile a impegnarsi contro la criminalità organizzata e a costruire una comunità alternativa alle mafie. Libera coordina oltre 1600 associazioni, cooperative e gruppi in Italia e nel mondo; circa 4500 scuole partecipano ai suoi percorsi di educazione alla legalità.\n\nLa prima iniziativa di Libera è stata la raccolta di un milione di firme per una proposta di legge: i beni confiscati alle mafie dovevano essere riutilizzati per scopi sociali. La proposta è diventata legge il 7 marzo 1996 (legge n. 109).\n\nSu alcuni di questi terreni lavorano oggi le cooperative di Libera Terra. I loro prodotti vengono coltivati sui terreni confiscati e sono venduti in negozi italiani e stranieri. A Castel Volturno, per esempio, una cooperativa produce mozzarella in spazi confiscati alla camorra.\n\nTanti giovani scelgono di fare un’esperienza di volontariato nei campi «Restate Liberi» sui beni confiscati. Le giornate hanno tre momenti: il lavoro agricolo o la sistemazione del bene, la formazione e l’incontro con il territorio. I ragazzi studiano il fenomeno mafioso anche parlando con i familiari delle vittime di mafia.\n\nCon Libera Memoria l’associazione mantiene vivo il ricordo delle vittime innocenti delle mafie e sostiene i loro familiari."
  },
  "reviewStatus": "unchecked"
 }

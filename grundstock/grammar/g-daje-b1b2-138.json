@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-138",
- "title": "La tuta: un abito per tutti (2)",
+ "title": "Nuovo Cinema Paradiso: i relativi",
  "language": "it",
  "level": "B1",
- "description": "Relativi, il/la cui e il che · La tuta: un abito per tutti (2) · livello difficile.",
+ "description": "Relativi, il/la cui e il che · Nuovo Cinema Paradiso: i relativi · livello difficile.",
  "topics": [
   "Relativi, il/la cui e il che",
   "Grammatik"
@@ -19,28 +19,15 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Tuta“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 2. Januar 2026, Version 148739928: https://it.wikipedia.org/w/index.php?title=Tuta&oldid=148739928, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Tuta&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „La Tuta di Thayaht“, gekürzt, Sätze vereinfacht, Relativsätze für die Übung eingebaut; «ha appunto la forma della t» wörtlich wie im Artikel zitiert. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
-   "url": "https://it.wikipedia.org/w/index.php?title=Tuta&oldid=148739928",
+   "citation": "Text nach: Voce „Nuovo Cinema Paradiso“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 5. November 2026, Version 153223867: https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&oldid=153223867, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „Trama“ (nur bis zur Abreise nach Rom; das Ende wird nicht verraten), gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&oldid=153223867",
    "rights": "cleared",
    "meta": {
-    "url": "https://it.wikipedia.org/w/index.php?title=Tuta&oldid=148739928",
+    "url": "https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&oldid=153223867",
     "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
-    "title": "Tuta",
+    "title": "Nuovo Cinema Paradiso",
     "site": "Wikipedia (it.wikipedia.org)",
-    "date": "2026-01-02"
-   }
-  },
-  {
-   "kind": "external",
-   "citation": "Text nach: Voce „Thayaht“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 6. Dezember 2026, Version 153702791: https://it.wikipedia.org/w/index.php?title=Thayaht&oldid=153702791, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Thayaht&action=history). Bearbeitet für die Übung (daje): eine Angabe (Mitarbeit des Bruders RAM) in eigenen Worten. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
-   "url": "https://it.wikipedia.org/w/index.php?title=Thayaht&oldid=153702791",
-   "rights": "cleared",
-   "meta": {
-    "url": "https://it.wikipedia.org/w/index.php?title=Thayaht&oldid=153702791",
-    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
-    "title": "Thayaht",
-    "site": "Wikipedia (it.wikipedia.org)",
-    "date": "2026-12-06"
+    "date": "2026-11-05"
    }
   }
  ],
@@ -87,62 +74,72 @@
    "items": [
     {
      "id": "i1",
-     "text": "«che» (un capo di vestiario che copre…)",
+     "text": "«che» (insoddisfatto che non è mai tornato)",
      "category": "c1"
     },
     {
      "id": "i2",
-     "text": "«La» (La usano motociclisti…)",
-     "category": "c2"
+     "text": "«in cui» (il paese in cui è cresciuto)",
+     "category": "c1"
     },
     {
      "id": "i3",
-     "text": "«il cui» (il cui nome d’arte era Thayaht)",
+     "text": "«che» (che tutti chiamano Totò)",
      "category": "c1"
     },
     {
      "id": "i4",
-     "text": "«in cui» (anni in cui i prezzi…)",
+     "text": "«in cui» (le scene in cui ci sono baci)",
      "category": "c1"
     },
     {
      "id": "i5",
-     "text": "«La» (La ideò il pittore…)",
+     "text": "«le» (Totò le osserva)",
      "category": "c2"
     },
     {
      "id": "i6",
-     "text": "«per il quale» (un vestito … per il quale si ispirò)",
+     "text": "«di cui» (di cui conosce bene i pericoli)",
      "category": "c1"
     },
     {
      "id": "i7",
-     "text": "«ne» (Thayaht ne inventò anche il nome)",
-     "category": "c2"
+     "text": "«grazie al quale» (un patto, grazie al quale …)",
+     "category": "c1"
     },
     {
      "id": "i8",
-     "text": "«di cui» (di cui però non diede mai una spiegazione)",
+     "text": "«a cui» (a cui deve la vita)",
      "category": "c1"
     },
     {
      "id": "i9",
-     "text": "«si» (Firenze si riempì…)",
+     "text": "«lo» (lo trascina fuori)",
      "category": "c2"
     },
     {
      "id": "i10",
-     "text": "«che» (l’abito quotidiano che il suo creatore sperava)",
+     "text": "«il cui» (il cui nuovo nome è …)",
      "category": "c1"
+    },
+    {
+     "id": "i11",
+     "text": "«ne» (Totò ne diventa il proiezionista)",
+     "category": "c2"
+    },
+    {
+     "id": "i12",
+     "text": "«si» (si innamora di Elena)",
+     "category": "c2"
     }
    ],
-   "explanation": "Il relativo collega una frase a un nome (che, il cui, in cui, per il quale, di cui). «La» e «ne» sostituiscono la tuta («ne» = della tuta); «si» fa parte del verbo riempirsi.",
-   "explanationHelp": "Das Relativpronomen verbindet einen Satz mit einem Nomen (che, il cui, in cui, per il quale, di cui). „La“ und „ne“ ersetzen „la tuta“ („ne“ = davon, von der tuta); „si“ gehört zum Verb riempirsi."
+   "explanation": "Il relativo collega una frase a un nome: che, in cui, di cui, a cui, grazie al quale, il cui (il cui nome = il nome del cinema). «le» = le scene, «lo» = Alfredo, «ne» = del cinema; «si» fa parte del verbo innamorarsi.",
+   "explanationHelp": "Das Relativpronomen verbindet einen Satz mit einem Nomen: che, in cui, di cui, a cui, grazie al quale, il cui (il cui nome = der Name des Kinos). „le“ = die Szenen, „lo“ = Alfredo, „ne“ = vom Kino; „si“ gehört zum Verb innamorarsi."
   }
  ],
  "reading": {
-  "title": "La tuta di Thayaht (nach Wikipedia, bearbeitet)",
-  "text": "La tuta è un capo di vestiario che copre tutto il corpo, di solito in un solo pezzo. La usano motociclisti, vigili del fuoco, operai e aviatori, per proteggere gli abiti e la persona. Oggi la parola indica anche l’abbigliamento sportivo formato da blusa e pantaloni.\n\nLa tuta come abito di tutti i giorni nacque a Firenze nel 1920. La ideò il pittore e scultore futurista Ernesto Michahelles, il cui nome d’arte era Thayaht, insieme al fratello Ruggero, detto RAM. Erano anni in cui i prezzi delle stoffe e il costo dei sarti erano molto alti. Il quotidiano fiorentino La Nazione, che conduceva una campagna contro l’alto costo della vita, aveva lanciato l’idea di un abito universale, semplice da realizzare anche in casa.\n\nThayaht, che aveva lavorato a Parigi per la stilista Madeleine Vionnet, diede seguito a questa idea. Disegnò un vestito dal taglio semplicissimo, per il quale si ispirò agli abiti dei meccanici: un unico pezzo con sette bottoni, tasche e cintura. Thayaht ne inventò anche il nome, di cui però non diede mai una spiegazione. In un volantino firmato da lui si legge soltanto che la tuta «ha appunto la forma della t».\n\nLa Nazione pubblicò i modelli e il successo fu grande: in pochi giorni Firenze si riempì di giovani uomini e donne vestiti con il nuovo abito, che furono chiamati «tutisti». Il successo, tuttavia, non durò: la tuta destò grande curiosità nell’estate del 1920, ma non diventò l’abito quotidiano che il suo creatore sperava."
+  "title": "Nuovo Cinema Paradiso (nach Wikipedia, bearbeitet)",
+  "text": "«Nuovo Cinema Paradiso» è un film del 1988 di Giuseppe Tornatore. Racconta la storia di Salvatore, un regista affermato ma insoddisfatto che non è mai tornato nel paese in cui è cresciuto, Giancaldo, in Sicilia. La notizia della morte di Alfredo, il proiezionista del cinema del paese, diventa per lui l’occasione per ripercorrere la propria vita.\n\nNel dopoguerra il piccolo Salvatore, che tutti chiamano Totò, fa il chierichetto per don Adelfio, il parroco che gestisce l’unica sala cinematografica del paese. Il prete guarda ogni film prima della proiezione e fa tagliare tutte le scene in cui ci sono baci. Totò le osserva di nascosto.\n\nAll’inizio Alfredo respinge il bambino: gli dice che il mestiere di proiezionista, di cui conosce bene i pericoli, è faticoso e ingrato. Poi i due stringono un patto, grazie al quale Totò impara a usare il proiettore. Quando la pellicola prende fuoco, Alfredo perde la vista; Totò, a cui deve la vita, lo trascina fuori dall’edificio.\n\nIl cinema, il cui nuovo nome è «Nuovo Cinema Paradiso», viene ricostruito, e Totò ne diventa il proiezionista. Da adolescente si innamora di Elena, la figlia del nuovo direttore della banca."
  },
  "reviewStatus": "unchecked"
 }

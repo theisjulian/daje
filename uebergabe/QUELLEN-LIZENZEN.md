@@ -78,3 +78,23 @@ Bearbeitungen unklar), it.wikinews (nur datierte Meldungen).
 - **N17-09:** it.wikipedia „Televisione in Italia“ (152717041): Formfehler der Quelle „permetterono“ → „permisero“ berichtigt, in der Zitierzeile vermerkt.
 - **N17-23:** de.wikipedia „Deutschlandticket“ (272278953): „ÖVPN“ → „ÖPNV“; die seltene Konjunktiv-II-Form „führen“ (zu fahren) durch „fahren“ ersetzt; in der Zitierzeile vermerkt.
 
+
+## Build 18 · Pflichtthemen Kl. 10/11 und Textersatz (24.12.2026)
+
+Alle Wikipedia-Texte: it.wikipedia, CC BY-SA 4.0, fester Link mit `oldid` (abgerufen am 24.12.2026), Autorinnen und Autoren über
+die Versionsgeschichte; der bearbeitete Lesetext steht unter derselben Lizenz. Bearbeitung: Auswahl, gekürzt, einfachere Sätze,
+Apostrophe typografisch; die genaue Auswahl steht in der Zitierzeile jedes Pakets. Aufgaben, Lösungen, Erklärungen, Worthilfen und
+„Parole utili“: eigene (daje).
+
+| Quelle | Rechtslage (geprüft) | verwendet in |
+|---|---|---|
+| „Terremoto del Friuli del 1976“, Version 153949421 (Stand 23.12.2026) | CC BY-SA 4.0. Abschnitte mit „[senza fonte]“ (US-Hilfe, österreichisches Heer) **nicht** verwendet | g-ecco3-terremoto-m1/-m2/-s1; g-daje-202-156 (ins Präsens gesetzt als Ausgangstext für die Umformung) |
+| „Mezzogiorno (Italia)“ 153251741, „Questione meridionale“ 153941477, „Lombardia“ 153862101, „Calabria“ 153954128 | CC BY-SA 4.0. Zahlen wie in der Quelle (ISTAT/Eurostat laut Wikipedia), mit Jahr bzw. Stichtag; PIL pro capite der Lombardei nicht verwendet (Beleg in der Quelle unsicher) | g-ecco3-nordsud-m1, -s1 |
+| Edmondo De Amicis, „Cuore“ (1886), „Il primo giorno di scuola“, it.wikisource.org (Ausgabe 1889), Version 3681334 | gemeinfrei: De Amicis † 1908. Wikisource-Transkription CC BY-SA | g-ecco3-romanzo-m1 (bearbeitet, Dialogstriche durch «» ersetzt) |
+| „Giovanni Falcone“ 153850209, „Paolo Borsellino“ 153631714 | CC BY-SA 4.0 | g-it11-societa-m1, -s1; g-daje-b1b2-196 (Puzzle) |
+| „Libera. Associazioni, nomi e numeri contro le mafie“ 150807886 | CC BY-SA 4.0 | g-it11-societa-m2; g-daje-b1b2-152, -135 |
+| „Nuovo Cinema Paradiso“ 153223867 | CC BY-SA 4.0. Nur die Handlung bis zur Abreise nach Rom; keine Filmausschnitte, keine Dialoge, kein Bild | g-it11-arte-s2 (Blog-Rezension), g-daje-b1b2-138 |
+| Themenwortschatz `it-glossario-legalita`, `-citta`, `-lavoro` | Beispielsätze wörtlich aus den bearbeiteten Lesetexten der Kl.-11-Pakete (Quellen wie dort: Falcone/Borsellino/Libera, „Iperturismo“, „Formazione scuola-lavoro“); Wortauswahl und Erklärungen eigene | Wortschatz, Themenliste „Themenwortschatz Oberstufe“ |
+
+Sprachmittlung Kl. 10 (`g-ecco3-sprachmittlung-m1/-m2`, cultura.gov.it): Worthilfen am Textende sind eigene Zusammenstellung und in
+der Zitierzeile so benannt; der Ausgangstext ist unverändert. Nicht verwendet: „Vespa (motoveicolo)“ (Seite existiert nicht).

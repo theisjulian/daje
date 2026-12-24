@@ -1,0 +1,139 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-arte-s2",
+ "title": "Recensione per il blog della classe",
+ "language": "it",
+ "level": "B1",
+ "description": "Identità culturale: film, musica, arte · Recensione per il blog della classe · livello difficile.",
+ "topics": [
+  "Identità culturale: film, musica, arte",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Nuovo Cinema Paradiso“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 5. November 2026, Version 153223867: https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&oldid=153223867, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „Trama“ (nur bis zur Abreise nach Rom; das Ende wird nicht verraten), gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&oldid=153223867",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Nuovo_Cinema_Paradiso&oldid=153223867",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Nuovo Cinema Paradiso",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-05"
+   }
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Kompetenzen und Themen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "arte"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Themengebiete: Commedia dell’arte (Personeninventar, Improvisation); kreatives Schreiben (Szenario/canovaccio)"
+ },
+ "grammar": {
+  "topic": "it11-arte",
+  "topicTitle": "Identità culturale: film, musica, arte",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 42
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Una recensione ha tre parti. Metti ogni frase nella parte giusta.",
+   "promptHelp": "Eine Rezension hat drei Teile. Ordne jeden Satz dem richtigen Teil zu.",
+   "explanation": "Trama al presente e senza svelare il finale; giudizio con «secondo me, mi è piaciuto, mi è sembrato»; consiglio con «lo consiglio a …, se …».",
+   "explanationHelp": "Handlung im Präsens und ohne das Ende zu verraten; Urteil mit „secondo me, mi è piaciuto, mi è sembrato“; Empfehlung mit „lo consiglio a …, se …“.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "t",
+     "label": "la trama (che cosa succede)"
+    },
+    {
+     "id": "g",
+     "label": "il giudizio (che cosa ne penso)"
+    },
+    {
+     "id": "c",
+     "label": "il consiglio (a chi lo consiglio)"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Il film racconta l’amicizia tra un bambino e il proiezionista del cinema del paese.",
+     "category": "t"
+    },
+    {
+     "id": "i2",
+     "text": "La storia comincia a Roma, ma poi torna indietro nel tempo, in un paese della Sicilia.",
+     "category": "t"
+    },
+    {
+     "id": "i3",
+     "text": "Dopo un incendio il cinema viene ricostruito e Totò diventa proiezionista.",
+     "category": "t"
+    },
+    {
+     "id": "i4",
+     "text": "La musica di Ennio Morricone mi ha emozionato moltissimo.",
+     "category": "g"
+    },
+    {
+     "id": "i5",
+     "text": "Secondo me la seconda parte è un po’ lenta.",
+     "category": "g"
+    },
+    {
+     "id": "i6",
+     "text": "Il personaggio di Alfredo mi è sembrato il più riuscito.",
+     "category": "g"
+    },
+    {
+     "id": "i7",
+     "text": "Lo consiglio a chi ama le storie di amicizia e il cinema.",
+     "category": "c"
+    },
+    {
+     "id": "i8",
+     "text": "Se non vi piacciono i film lenti, forse non fa per voi.",
+     "category": "c"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Avete visto in classe alcune scene del film. Scrivi una recensione per il blog della classe (120–150 parole): titolo, una breve trama al presente senza svelare il finale, il tuo giudizio con due motivi (personaggi, musica, immagini, storia) e un consiglio. Alla fine dai un voto da 1 a 5 stelle.",
+   "promptHelp": "Ihr habt im Unterricht einige Szenen des Films gesehen. Schreib eine Rezension für den Klassenblog auf Italienisch (120–150 Wörter): Titel, kurze Handlung im Präsens ohne das Ende zu verraten, dein Urteil mit zwei Gründen (Figuren, Musik, Bilder, Geschichte) und eine Empfehlung. Gib am Schluss 1 bis 5 Sterne.",
+   "explanation": "Controlla: (1) titolo, autore e anno del film; (2) trama breve al presente, senza il finale; (3) giudizio con almeno due motivi («secondo me …, prima di tutto …, poi …»); (4) consiglio per chi legge; (5) voto. Le opinioni sono tue, i fatti (nomi, anni) vengono dal testo.",
+   "explanationHelp": "Prüfe: (1) Titel, Regisseur und Jahr; (2) kurze Handlung im Präsens ohne Ende; (3) Urteil mit mindestens zwei Gründen; (4) Empfehlung für die Leser; (5) Bewertung. Meinungen sind deine eigenen, Fakten (Namen, Jahre) stammen aus dem Text.",
+   "type": "open_answer",
+   "modelAnswer": "Il cinema come una famiglia\n«Nuovo Cinema Paradiso» di Giuseppe Tornatore (1988) racconta la storia di Salvatore, un regista famoso che ripensa alla sua infanzia in un piccolo paese della Sicilia. Da bambino, Totò passa ore nella cabina del cinema con Alfredo, il proiezionista, che diventa per lui come un padre. Un giorno un incendio cambia tutto…\nSecondo me il film è bellissimo per due motivi. Prima di tutto i personaggi: Alfredo è burbero, ma molto generoso, e Totò è simpaticissimo. Poi la musica di Ennio Morricone, che accompagna le scene più emozionanti. Solo la seconda parte mi è sembrata un po’ lenta.\nLo consiglio a chi ama il cinema e le storie di amicizia. Preparate i fazzoletti!\nVoto: ★★★★☆",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Nuovo Cinema Paradiso (nach Wikipedia, bearbeitet)",
+  "text": "«Nuovo Cinema Paradiso» è un film del 1988 scritto e diretto da Giuseppe Tornatore; la colonna sonora è di Ennio Morricone. Il film ha vinto molti premi, tra cui il Grand Prix Speciale della Giuria al Festival di Cannes del 1989 e il Premio Oscar per il miglior film straniero nel 1990. È considerato uno dei film più importanti nella storia del cinema italiano.\n\nRoma, fine degli anni Ottanta. Salvatore Di Vita è un regista famoso che circa trent’anni prima ha lasciato Giancaldo, il suo paese in Sicilia, e non ci è mai tornato. Una sera viene a sapere che è morto un certo Alfredo. Quella notte Salvatore non riesce a dormire e ripensa alla sua giovinezza.\n\nNel dopoguerra il piccolo Salvatore, che tutti chiamano Totò, vive a Giancaldo con la madre e la sorella e aspetta il ritorno del padre, un soldato disperso in Russia. Totò fa il chierichetto per il parroco, don Adelfio, che gestisce anche l’unico cinema del paese, il Cinema Paradiso. Prima di ogni proiezione il prete guarda il film da solo e ordina al proiezionista Alfredo di tagliare tutte le scene con i baci. Totò, affascinato dal cinema, guarda di nascosto queste proiezioni.\n\nAlfredo, che non sa leggere né scrivere, all’inizio manda via il bambino. Poi i due fanno un patto: Totò aiuterà Alfredo a superare l’esame di licenza elementare e Alfredo gli insegnerà a usare il proiettore. Una sera la pellicola prende fuoco e l’incendio distrugge il cinema; Alfredo perde la vista, ma Totò gli salva la vita. Quando il cinema viene ricostruito con il nome di Nuovo Cinema Paradiso, Totò, ancora ragazzo, diventa il nuovo proiezionista.\n\nAnni dopo Alfredo, ormai cieco, convince il giovane Salvatore a lasciare il paese per inseguire i suoi sogni e a non voltarsi mai indietro. Salvatore parte per Roma."
+ },
+ "reviewStatus": "unchecked"
+}

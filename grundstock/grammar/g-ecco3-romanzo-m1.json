@@ -1,0 +1,203 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-romanzo-m1",
+ "title": "Il primo giorno di scuola",
+ "language": "it",
+ "level": "B1",
+ "description": "Un romanzo per ragazzi: «Cuore» · Il primo giorno di scuola · livello medio.",
+ "topics": [
+  "Un romanzo per ragazzi: «Cuore»",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Edmondo De Amicis, Cuore (1886), Kapitel „Il primo giorno di scuola“ (Ottobre). Textgrundlage: Wikisource (it.wikisource.org), Ausgabe 1889, Version 3681334: https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Ottobre/Il_primo_giorno_di_scuola&oldid=3681334, abgerufen am 24.12.2026. Gemeinfrei: Edmondo De Amicis ist 1908 gestorben (mehr als 70 Jahre). Für die Übung gekürzt und sprachlich leicht bearbeitet (daje): veraltete Formen modernisiert (inscrivere → iscrivere, empivan → riempivano, perchè → perché, duravan fatica → facevano fatica, s’accalcava → si accalcava), Dialogstriche durch «» ersetzt, Absätze eingefügt, Apostrophe typografisch vereinheitlicht; das passato remoto der Vorlage bleibt (nur erkennen). Worterklärungen (Parole utili): eigene Zusammenstellung (daje).",
+   "url": "https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Ottobre/Il_primo_giorno_di_scuola&oldid=3681334",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Ottobre/Il_primo_giorno_di_scuola&oldid=3681334",
+    "author": "Edmondo De Amicis (1846–1908)",
+    "title": "Cuore – Il primo giorno di scuola",
+    "site": "it.wikisource.org",
+    "date": "1886"
+   }
+  }
+ ],
+ "estimatedMinutes": 16,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "romanzo"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Jugendroman im Auszug: De Amicis, „Cuore“ (1886)"
+ },
+ "grammar": {
+  "topic": "ecco3-romanzo",
+  "topicTitle": "Un romanzo per ragazzi: «Cuore»",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 51,
+  "rule": "**«Cuore»** di Edmondo De Amicis (1886) è il diario di Enrico, un ragazzo di Torino che fa la terza elementare. Il libro è scritto più di 130 anni fa: alcune parole sono antiche e i fatti sono raccontati spesso al **passato remoto**. In 10ª classe basta **riconoscerlo**:\n| passato remoto | infinito | passato prossimo |\n| passarono | passare | sono passati |\n| condusse | condurre | ha condotto |\n| disse | dire | ha detto |\n| fece | fare | ha fatto |\n| entrammo | entrare | siamo entrati |",
+  "ruleHelp": "**„Cuore“** von Edmondo De Amicis (1886) ist das Tagebuch von Enrico, einem Jungen aus Turin in der 3. Grundschulklasse. Das Buch ist über 130 Jahre alt: Manche Wörter sind veraltet, und erzählt wird oft im **passato remoto** – in Klasse 10 musst du es nur **erkennen** (_condusse_ = ha condotto, _disse_ = ha detto, _entrammo_ = siamo entrati)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Come va Enrico a scuola il primo giorno?",
+   "evidence": "io pensavo alla campagna e andavo di mala voglia",
+   "promptHelp": "Wie geht Enrico am ersten Tag zur Schule?",
+   "explanation": "«Di mala voglia» = malvolentieri, senza voglia.",
+   "explanationHelp": "„Di mala voglia“ = ungern, lustlos.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Malvolentieri, perché pensa ancora alle vacanze in campagna."
+    },
+    {
+     "id": "o2",
+     "text": "Contento, perché ritrova tutti i suoi compagni."
+    },
+    {
+     "id": "o3",
+     "text": "Da solo, perché sua madre lavora."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q2",
+   "prompt": "Perché Enrico è triste quando incontra il maestro della seconda?",
+   "evidence": "Dunque, Enrico, siamo separati per sempre?",
+   "promptHelp": "Warum ist Enrico traurig, als er seinen Lehrer aus der 2. Klasse trifft?",
+   "explanation": "Enrico passa in terza e cambia maestro; per questo «mi fecero pena quelle parole».",
+   "explanationHelp": "Enrico kommt in die dritte Klasse und bekommt einen anderen Lehrer.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché il maestro è arrabbiato con lui."
+    },
+    {
+     "id": "o2",
+     "text": "Perché quest’anno avrà un altro maestro."
+    },
+    {
+     "id": "o3",
+     "text": "Perché il maestro lascia la scuola."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q3",
+   "prompt": "Com’è il nuovo maestro, secondo Enrico?",
+   "evidence": "ci guarda tutti fisso, l’un dopo l’altro, come per leggerci dentro; e non ride mai",
+   "promptHelp": "Wie ist der neue Lehrer aus Enricos Sicht?",
+   "explanation": "Il maestro «piccolo» e «allegro» con i capelli rossi è quello della seconda.",
+   "explanationHelp": "Der kleine, fröhliche Lehrer mit roten Haaren ist der aus der 2. Klasse.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Piccolo e allegro, come un compagno."
+    },
+    {
+     "id": "o2",
+     "text": "Giovane, con i capelli rossi."
+    },
+    {
+     "id": "o3",
+     "text": "Alto e serio: guarda fisso i ragazzi e non ride mai."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q4",
+   "prompt": "Riconosci il passato remoto: abbina ogni forma del testo al passato prossimo.",
+   "promptHelp": "Erkenne das passato remoto: Verbinde jede Form aus dem Text mit dem passato prossimo.",
+   "explanation": "Il passato remoto racconta fatti finiti, come il passato prossimo. Nei testi letterari e storici è molto frequente. «Corsi a baciarle la mano»: correre verso un luogo → essere (sono corso).",
+   "explanationHelp": "Das passato remoto erzählt abgeschlossene Ereignisse wie das passato prossimo; in Literatur und Geschichtstexten ist es sehr häufig. „Corsi a …“: correre mit Richtung → essere (sono corso).",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "passarono",
+     "right": "sono passati"
+    },
+    {
+     "id": "p2",
+     "left": "mi condusse",
+     "right": "mi ha condotto"
+    },
+    {
+     "id": "p3",
+     "left": "mi disse",
+     "right": "mi ha detto"
+    },
+    {
+     "id": "p4",
+     "left": "mi fecero pena",
+     "right": "mi hanno fatto pena"
+    },
+    {
+     "id": "p5",
+     "left": "entrammo",
+     "right": "siamo entrati"
+    },
+    {
+     "id": "p6",
+     "left": "mi parve",
+     "right": "mi è sembrata"
+    },
+    {
+     "id": "p7",
+     "left": "corsi",
+     "right": "sono corso"
+    },
+    {
+     "id": "p8",
+     "left": "tornai",
+     "right": "sono tornato"
+    }
+   ],
+   "distractors": [
+    "ho corso",
+    "siamo tornati"
+   ]
+  },
+  {
+   "id": "q5",
+   "prompt": "Anche tu scrivi una pagina di diario come Enrico (80–100 parole): il tuo primo giorno in una nuova scuola o in una nuova classe. Racconta che cosa hai visto, chi hai incontrato e che cosa hai provato. Usa il passato prossimo e l’imperfetto.",
+   "promptHelp": "Schreib auch du eine Tagebuchseite wie Enrico (80–100 Wörter, auf Italienisch): dein erster Tag an einer neuen Schule oder in einer neuen Klasse. Erzähle, was du gesehen hast, wen du getroffen hast und was du gefühlt hast. Verwende passato prossimo und imperfetto.",
+   "explanation": "Controlla: (1) data e forma del diario (prima persona, emozioni); (2) passato prossimo per i fatti, imperfetto per descrizioni e stati d’animo; (3) almeno un confronto con Enrico.",
+   "explanationHelp": "Prüfe: (1) Datum und Tagebuchform (Ich-Form, Gefühle); (2) passato prossimo für Ereignisse, imperfetto für Beschreibungen und Gefühle; (3) mindestens ein Vergleich mit Enrico.",
+   "type": "open_answer",
+   "modelAnswer": "Martedì, 12 settembre.\nOggi è stato il mio primo giorno al liceo. Ero un po’ nervosa e sono arrivata troppo presto. Davanti alla scuola c’erano tanti ragazzi che non conoscevo; tutti parlavano e ridevano. Poi ho visto Marta, la mia amica delle medie: che sollievo! In classe eravamo ventisei. La professoressa di italiano era gentile, ma molto seria, e ci ha dato subito dei compiti. Durante l’intervallo ho parlato con due compagne nuove. Alla fine ero stanca, ma contenta. Come Enrico, però, penso ancora alle vacanze!",
+   "lines": 9
+  }
+ ],
+ "reading": {
+  "title": "Edmondo De Amicis, «Cuore»: Il primo giorno di scuola (gekürzt, leicht bearbeitet)",
+  "text": "17, lunedì.\n\nOggi primo giorno di scuola. Passarono come un sogno quei tre mesi di vacanza in campagna! Mia madre mi condusse questa mattina alla Sezione Baretti a farmi iscrivere per la terza elementare: io pensavo alla campagna e andavo di mala voglia. Tutte le strade brulicavano di ragazzi; le due botteghe di libraio erano affollate di padri e di madri che compravano zaini, cartelle e quaderni, e davanti alla scuola si accalcava tanta gente che il bidello e la guardia civica facevano fatica a tenere sgombra la porta.\n\nVicino alla porta, mi sentii toccare una spalla: era il mio maestro della seconda, sempre allegro, coi suoi capelli rossi arruffati, che mi disse: «Dunque, Enrico, siamo separati per sempre?». Io lo sapevo bene; eppure mi fecero pena quelle parole. Entrammo a stento. Signore, signori, donne del popolo, operai, ufficiali, nonne, tutti coi ragazzi per una mano e i libretti di promozione nell’altra, riempivano la stanza d’entrata e le scale, facendo un ronzio che pareva d’entrare in un teatro. […]\n\nAlle dieci eravamo tutti in classe: cinquantaquattro: appena quindici o sedici dei miei compagni della seconda, fra i quali Derossi, quello che ha sempre il primo premio. Mi parve così piccola e triste la scuola pensando ai boschi, alle montagne dove passai l’estate! Anche ripensavo al mio maestro di seconda, così buono, che rideva sempre con noi. Il nostro maestro è alto, senza barba, coi capelli grigi e lunghi, e ha una ruga diritta sulla fronte; ha la voce grossa, e ci guarda tutti fisso, l’un dopo l’altro, come per leggerci dentro; e non ride mai.\n\nIo dicevo tra me: «Ecco il primo giorno. Ancora nove mesi. Quanti lavori, quanti esami mensili, quante fatiche!». Avevo proprio bisogno di trovar mia madre all’uscita, e corsi a baciarle la mano. Essa mi disse: «Coraggio, Enrico! Studieremo insieme». E tornai a casa contento. Ma non ho più il mio maestro, con quel sorriso buono e allegro, e non mi par più bella come prima la scuola.\n\n**Parole utili**\nbrulicare: essere pieno di persone che si muovono · la bottega di libraio: la libreria · accalcarsi: stare stretti in tanti · il bidello: chi lavora nella scuola e controlla le porte · sgombro: libero · arruffato: in disordine · a stento: con fatica · il libretto di promozione: il documento che dice che sei passato alla classe successiva · il ronzio: rumore continuo · mensile: di ogni mese"
+ },
+ "reviewStatus": "unchecked"
+}

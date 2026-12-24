@@ -1,0 +1,216 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-societa-m1",
+ "title": "Giovanni Falcone e Paolo Borsellino",
+ "language": "it",
+ "level": "B1",
+ "description": "Società, sostenibilità e digitale · Giovanni Falcone e Paolo Borsellino · livello medio.",
+ "topics": [
+  "Società, sostenibilità e digitale",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Giovanni Falcone“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. Dezember 2026, Version 153850209: https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Origini e formazione“, „L’esperienza del pool antimafia“, „Il periodo all’Asinara e il maxiprocesso“, „La strage di Capaci“ und „Monumenti“, stark gekürzt, einfachere Sätze; zusammengeführt mit der Voce „Paolo Borsellino“ (nächste Quelle). Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Giovanni_Falcone&oldid=153850209",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Giovanni Falcone",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Paolo Borsellino“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 1. Dezember 2026, Version 153631714: https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Origini e formazione“ und „La strage di via D’Amelio“, stark gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Paolo Borsellino",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-01"
+   }
+  }
+ ],
+ "estimatedMinutes": 16,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Kompetenzen und Themen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "societa"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Themengebiete: organisierte Kriminalität (Falcone, Borsellino, Libera); Passiv mit andare"
+ },
+ "grammar": {
+  "topic": "it11-societa",
+  "topicTitle": "Società, sostenibilità e digitale",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 51,
+  "rule": "**Parlare di legalità:** parole utili\n| la mafia, Cosa nostra (Sicilia), la camorra (Campania) | organizzazioni criminali |\n| il magistrato, il giudice | chi lavora nella giustizia |\n| l’indagine | il lavoro per scoprire i reati |\n| il processo, la condanna | il giudizio in tribunale, la pena |\n| la scorta | gli agenti che proteggono una persona |\n| i beni confiscati | case e terreni tolti ai mafiosi dallo Stato |\n| la legalità | il rispetto delle leggi |\nNei testi di storia trovi spesso il **passato remoto** (_nacque, crebbero, fu ucciso_): in 11ª classe basta **riconoscerlo**.",
+  "ruleHelp": "**Über Legalität sprechen:** _la mafia / Cosa nostra / la camorra_ (kriminelle Organisationen), _il magistrato, il giudice_ (Richter, Staatsanwalt), _l’indagine_ (Ermittlung), _il processo, la condanna_ (Prozess, Verurteilung), _la scorta_ (Personenschutz), _i beni confiscati_ (beschlagnahmte Güter: Häuser und Land, die der Staat Mafiosi weggenommen hat), _la legalità_ (Rechtsstaatlichkeit, Achtung der Gesetze).\nIn Geschichtstexten steht oft das **passato remoto** (_nacque, crebbero, fu ucciso_) – in Klasse 11 musst du es nur erkennen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Dove e come si sono conosciuti Falcone e Borsellino?",
+   "evidence": "Si conobbero da ragazzi, durante le partite di calcio nel quartiere",
+   "promptHelp": "Wo und wie haben sich Falcone und Borsellino kennengelernt?",
+   "explanation": "All’università e nella magistratura si sono «ritrovati»: si conoscevano già.",
+   "explanationHelp": "An der Universität und in der Justiz haben sie sich „wiedergefunden“: Sie kannten sich schon.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Da ragazzi, giocando a calcio nel loro quartiere di Palermo."
+    },
+    {
+     "id": "o2",
+     "text": "All’università, durante un esame di giurisprudenza."
+    },
+    {
+     "id": "o3",
+     "text": "Nel carcere dell’Asinara, dove lavoravano tutti e due."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q2",
+   "prompt": "Perché il «pool antimafia» lavorava in squadra?",
+   "evidence": "Lavorare in squadra permetteva di condividere le informazioni e di ridurre i rischi per ogni singolo magistrato.",
+   "promptHelp": "Warum arbeitete der „pool antimafia“ im Team?",
+   "explanation": "Se tutti sanno tutto, uccidere un solo magistrato non ferma le indagini.",
+   "explanationHelp": "Wenn alle alles wissen, stoppt der Mord an einem einzelnen Richter die Ermittlungen nicht.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché i magistrati erano troppo giovani per lavorare da soli."
+    },
+    {
+     "id": "o2",
+     "text": "Per condividere le informazioni e ridurre i rischi per ogni magistrato."
+    },
+    {
+     "id": "o3",
+     "text": "Perché il processo doveva cominciare in pochi giorni."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q3",
+   "prompt": "Il maxiprocesso di Palermo si è concluso nel 1987 senza condanne.",
+   "evidence": "Il 16 dicembre 1987 la sentenza di primo grado stabilì 360 condanne.",
+   "promptHelp": "Richtig oder falsch? Der Maxiprozess von Palermo endete 1987 ohne Verurteilungen.",
+   "explanation": "Falso: 360 condanne, confermate dalla Cassazione nel 1992 (le condanne all’ergastolo).",
+   "explanationHelp": "Falsch: 360 Verurteilungen, 1992 vom Kassationsgericht bestätigt (die lebenslangen Haftstrafen).",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q4",
+   "prompt": "Come si ricordano oggi i due magistrati?",
+   "evidence": "Oggi l’aeroporto di Palermo porta il nome dei due magistrati",
+   "promptHelp": "Wie wird heute an die beiden Richter erinnert?",
+   "explanation": "Il testo nomina anche «l’albero Falcone» in via Notarbartolo.",
+   "explanationHelp": "Der Text nennt auch den „Falcone-Baum“ in der via Notarbartolo.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Con un museo nel carcere dell’Asinara."
+    },
+    {
+     "id": "o2",
+     "text": "Con l’aeroporto di Palermo, scuole, strade e piazze che portano il loro nome."
+    },
+    {
+     "id": "o3",
+     "text": "Con una festa nazionale il 19 luglio."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q5",
+   "prompt": "Riconosci il passato remoto: abbina ogni forma del testo al suo infinito.",
+   "promptHelp": "Erkenne das passato remoto: Verbinde jede Form aus dem Text mit ihrem Infinitiv.",
+   "explanation": "Molte forme irregolari del passato remoto cambiano la radice: crescere → crebbero, nascere → nacque, conoscere → conobbero, uccidere → uccise.",
+   "explanationHelp": "Viele unregelmäßige Formen verändern den Stamm: crescere → crebbero, nascere → nacque, conoscere → conobbero, uccidere → uccise.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "nacque",
+     "right": "nascere"
+    },
+    {
+     "id": "p2",
+     "left": "crebbero",
+     "right": "crescere"
+    },
+    {
+     "id": "p3",
+     "left": "si conobbero",
+     "right": "conoscersi"
+    },
+    {
+     "id": "p4",
+     "left": "studiarono",
+     "right": "studiare"
+    },
+    {
+     "id": "p5",
+     "left": "formò",
+     "right": "formare"
+    },
+    {
+     "id": "p6",
+     "left": "furono trasferiti",
+     "right": "essere trasferiti"
+    },
+    {
+     "id": "p7",
+     "left": "uccise",
+     "right": "uccidere"
+    },
+    {
+     "id": "p8",
+     "left": "morirono",
+     "right": "morire"
+    }
+   ],
+   "distractors": [
+    "credere",
+    "vivere"
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Giovanni Falcone e Paolo Borsellino (nach Wikipedia, bearbeitet)",
+  "text": "Giovanni Falcone nacque a Palermo il 18 maggio 1939, Paolo Borsellino il 19 gennaio 1940. Tutti e due crebbero nella Kalsa, un quartiere popolare di Palermo, dove vivevano anche molti futuri mafiosi. Si conobbero da ragazzi, durante le partite di calcio nel quartiere; si ritrovarono poi all’università, dove studiarono giurisprudenza, e infine nella magistratura.\n\nNel novembre 1983 il giudice Antonino Caponnetto formò una squadra di quattro magistrati, il cosiddetto «pool antimafia», che doveva occuparsi soltanto delle indagini sulla mafia. Ne facevano parte anche Falcone e Borsellino. Lavorare in squadra permetteva di condividere le informazioni e di ridurre i rischi per ogni singolo magistrato.\n\nNel 1985, per motivi di sicurezza, i due magistrati furono trasferiti con le famiglie nella foresteria del carcere dell’Asinara. Lì finirono di scrivere oltre 8.000 pagine di atti per 475 indagati. Così nacque il maxiprocesso di Palermo, il primo grande processo contro Cosa nostra: cominciò il 10 febbraio 1986 in un’aula bunker costruita apposta. Il 16 dicembre 1987 la sentenza di primo grado stabilì 360 condanne. Il 30 gennaio 1992 la Corte di cassazione confermò le condanne all’ergastolo.\n\nIl 23 maggio 1992 Cosa nostra uccise Giovanni Falcone vicino a Capaci: 500 chili di esplosivo scoppiarono sotto l’autostrada mentre il giudice tornava da Roma. Morirono anche sua moglie Francesca Morvillo e tre agenti della scorta. Meno di due mesi dopo, il 19 luglio 1992, un’auto piena di esplosivo saltò in aria in via D’Amelio, a Palermo, sotto la casa della madre di Paolo Borsellino: morirono il giudice e cinque agenti della scorta.\n\nOggi l’aeroporto di Palermo porta il nome dei due magistrati, e in moltissimi comuni italiani ci sono scuole, strade e piazze dedicate a loro. Davanti alla casa di Falcone, in via Notarbartolo a Palermo, c’è un albero dove le persone lasciano messaggi, regali e fiori: è «l’albero Falcone»."
+ },
+ "reviewStatus": "unchecked"
+}

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-152",
- "title": "Se potessimo scegliere: sei proposte",
+ "title": "Libera: forme nel contesto",
  "language": "it",
  "level": "B1",
- "description": "Forme del congiuntivo e del condizionale · Se potessimo scegliere: sei proposte · livello medio.",
+ "description": "Forme del congiuntivo e del condizionale · Libera: forme nel contesto · livello medio.",
  "topics": [
   "Forme del congiuntivo e del condizionale",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Libera. Associazioni, nomi e numeri contro le mafie“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Mai 2026, Version 150807886: https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“, „Attività“, „Libera Terra“, „Restate Liberi“ und „Libera Memoria“, gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Libera. Associazioni, nomi e numeri contro le mafie",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-05-23"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -47,7 +60,7 @@
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.",
-   "text": "«una» (una stanza libera) → [[g1]]\n«della» (della scuola) → [[g2]]\n«sono» (Alcune cose sono ancora utili) → [[g3]]\n«in» (in varie lingue) → [[g4]]\n«aprirei» (Io aprirei) → [[g5]]\n«una» (una piccola sala) → [[g6]]\n«di» (sala di registrazione) → [[g7]]\n«abbiano» (che tutti abbiano voglia) → [[g8]]\n«potremmo» (potremmo registrare) → [[g9]]\n«basta» (Una bella voce non basta) → [[g10]]\n«fosse» (Se una sedia fosse rotta) → [[g11]]\n«diventi» (che la stanza diventi) → [[g12]]",
+   "text": "«una» (una proposta di legge) → [[g1]]\n«alle» (confiscati alle mafie) → [[g2]]\n«si è costituita» (Libera si è costituita) → [[g3]]\n«prevedesse» (una proposta di legge che prevedesse) → [[g4]]\n«scelgono» (Tanti giovani scelgono) → [[g5]]\n«diffondere» (L’obiettivo … è diffondere) → [[g6]]\n«fondata» (una cultura fondata sulla legalità) → [[g7]]\n«possa» (che possa contrapporsi) → [[g8]]\n«sui» (sui terreni confiscati) → [[g9]]\n«il» (il ricordo delle vittime) → [[g10]]\n«mantiene» (Libera Memoria mantiene vivo) → [[g11]]\n«si superino» (affinché si superino) → [[g12]]",
    "gaps": [
     {
      "id": "g1",
@@ -66,36 +79,37 @@
     {
      "id": "g3",
      "acceptedAnswers": [
-      "indicativo presente",
-      "presente indicativo"
+      "passato prossimo",
+      "indicativo passato prossimo",
+      "passato prossimo indicativo"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "preposizione",
-      "preposizione semplice"
+      "congiuntivo imperfetto",
+      "imperfetto congiuntivo"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "condizionale presente",
-      "presente condizionale"
+      "indicativo presente",
+      "presente indicativo"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "articolo",
-      "articolo indeterminativo"
+      "infinito",
+      "infinito presente"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "preposizione",
-      "preposizione semplice"
+      "participio passato",
+      "participio"
      ]
     },
     {
@@ -108,22 +122,22 @@
     {
      "id": "g9",
      "acceptedAnswers": [
-      "condizionale presente",
-      "presente condizionale"
+      "preposizione",
+      "preposizione articolata"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "indicativo presente",
-      "presente indicativo"
+      "articolo",
+      "articolo determinativo"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "congiuntivo imperfetto",
-      "imperfetto congiuntivo"
+      "indicativo presente",
+      "presente indicativo"
      ]
     },
     {
@@ -134,12 +148,14 @@
      ]
     }
    ],
-   "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform."
+   "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform.",
+   "explanation": "Dopo «che» relativo con un’idea di scopo (una legge che prevedesse) e dopo «affinché» si usa il congiuntivo: prevedesse (imperfetto, perché la frase principale è al passato), si superino e possa (presente). «alle» e «sui» sono preposizioni articolate (a + le, su + i).",
+   "explanationHelp": "Nach einem Relativsatz mit Zweck („una legge che prevedesse“) und nach „affinché“ steht der congiuntivo: prevedesse (imperfetto, weil der Hauptsatz in der Vergangenheit steht), si superino und possa (presente). „alle“ und „sui“ sind Präpositionen mit Artikel (a + le, su + i)."
   }
  ],
  "reading": {
-  "text": "Sei studenti immaginano come usare una stanza libera della scuola.\nA — Amina: «Io aprirei una piccola sala di registrazione. Non credo che tutti abbiano voglia di esibirsi davanti a un pubblico. Se avessimo un posto tranquillo, potremmo registrare racconti in varie lingue. Ogni classe sceglierebbe un tema e qualcuno curerebbe il montaggio. Non comprerei subito strumenti costosi: prima chiederei in prestito quelli disponibili. Sarebbe necessario stabilire chi conserva le registrazioni e per quanto tempo. Una bella voce non basta; mi interessa che il progetto rispetti anche chi preferisce restare fuori».\nB — Bruno: «A me piacerebbe un luogo dove riparare gli oggetti. Se una sedia fosse rotta, non la butteremmo immediatamente. Un esperto verrebbe una volta al mese e noi impareremmo osservandolo. Temo però che la stanza diventi presto un deposito. Per evitarlo, ogni oggetto dovrebbe avere un proprietario e una data di ritiro. Chi porta qualcosa non dovrebbe sparire: parteciperebbe al lavoro, anche solo preparando i materiali o pulendo il tavolo. Il risultato non sarebbe soltanto l’oggetto riparato, ma una capacità condivisa».\nC — Chiara: «Preferirei una stanza silenziosa. La biblioteca è piena e in corridoio si parla sempre. Se ciascuno portasse le proprie cuffie, il problema non sarebbe risolto: non tutti riescono a concentrarsi nello stesso modo. Io metterei pochi tavoli e una luce adatta alla lettura. Credo che sia importante non riempire ogni spazio di attività. Naturalmente servirebbero regole semplici, altrimenti le discussioni sul silenzio farebbero più rumore del resto. Non chiederei prenotazioni lunghe; limiterei l’uso nei giorni in cui molte persone vogliono studiare».\nD — Diego: «La mia proposta è una stanza delle domande. Chi non capisce un argomento potrebbe lasciare un biglietto e chi sa rispondere fisserebbe un incontro. Vorrei che gli studenti si aiutassero senza sentirsi giudicati. Non penso che questo sostituisca il lavoro degli insegnanti. Al contrario, le domande raccolte mostrerebbero dove abbiamo bisogno di spiegazioni migliori. Io inizierei con una sola materia e dopo un mese valuterei i risultati. Se il sistema funzionasse, lo estenderemmo gradualmente. Chi offre aiuto dovrebbe anche poter dire: non lo so».\nE — Emma: «Io organizzerei uno scambio di vestiti e materiali scolastici. Alcune cose sono ancora utili, ma a casa occupano spazio. Prima di accettarle, controllerei che siano pulite e complete. Sarebbe ingiusto trasformare lo scambio in una gara a chi porta l’oggetto più bello. Perciò non userei prezzi e non pubblicherei classifiche. Mi auguro che tutti possano scegliere senza dover raccontare la propria situazione economica. La stanza aprirebbe soltanto due pomeriggi al mese. Negli altri giorni potrebbe essere usata da altri gruppi, purché gli scaffali restassero in ordine».\nF — Farid: «Non sceglierei subito una sola proposta. Se la scuola accettasse, proveremmo ogni idea per due settimane. Poi raccoglieremmo osservazioni concrete: quante persone sono venute, che cosa ha funzionato, quali difficoltà sono rimaste. Non basterebbe contare i partecipanti; una stanza tranquilla può aiutare poche persone ma essere molto necessaria. Spero che la decisione finale tenga conto anche di chi parla poco nelle assemblee. Io scriverei un questionario breve e lascerei spazio a una proposta nuova. Scegliere insieme richiede tempo, ma lo userei volentieri».",
-  "title": "Se potessimo scegliere: sei proposte",
-  "origin": "own"
- }
+  "title": "Libera contro le mafie (nach Wikipedia, bearbeitet)",
+  "text": "L’associazione Libera si è costituita il 25 marzo 1995 con l’intento di sollecitare la società civile nella lotta alle mafie. La prima iniziativa è stata la raccolta di un milione di firme per una proposta di legge che prevedesse il riutilizzo sociale dei beni confiscati alle mafie. La proposta è poi diventata la legge 7 marzo 1996, n. 109.\n\nTanti giovani scelgono di fare un’esperienza di volontariato e di formazione sui terreni confiscati alle mafie. L’obiettivo dei campi è diffondere una cultura fondata sulla legalità e sulla giustizia sociale, che possa contrapporsi alla cultura della violenza, del privilegio e del ricatto.\n\nLibera Memoria mantiene vivo il ricordo delle vittime innocenti delle mafie e sostiene i loro familiari. L’associazione si impegna affinché si superino le disparità di trattamento tra i familiari delle vittime che risiedono in regioni diverse."
+ },
+ "reviewStatus": "unchecked"
 }

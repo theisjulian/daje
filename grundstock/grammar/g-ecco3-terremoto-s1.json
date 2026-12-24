@@ -1,0 +1,77 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-terremoto-s1",
+ "title": "Il Friuli ringrazia: una lettera",
+ "language": "it",
+ "level": "B1",
+ "description": "Il terremoto del Friuli (1976) · Il Friuli ringrazia: una lettera · livello difficile.",
+ "topics": [
+  "Il terremoto del Friuli (1976)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Terremoto del Friuli del 1976“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Dezember 2026, Version 153949421: https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Il sisma“ und „La ricostruzione“, gekürzt, einfachere Sätze, Erzählung im passato prossimo; die Zahlen wie in der Quelle. Nicht übernommen: Absätze zu Hilfen aus dem Ausland, die in der Quelle als „senza fonte“ markiert sind. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Terremoto_del_Friuli_del_1976&oldid=153949421",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Terremoto del Friuli del 1976",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-23"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "terremoto"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Erdbeben (Friaul 1976, Wiederaufbau); Passiv im Sachtext"
+ },
+ "grammar": {
+  "topic": "ecco3-terremoto",
+  "topicTitle": "Il terremoto del Friuli (1976)",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 31,
+  "rule": "**Raccontare una catastrofe naturale:** nei testi di cronaca e di storia si usa spesso il **passivo**, perché è importante **che cosa** è successo, non sempre **chi** lo ha fatto.\n| attivo | Il terremoto **ha colpito** il Friuli. |\n| passivo | Il Friuli **è stato colpito** dal terremoto. |\n| passivo con venire (tempi semplici) | Ancora oggi la ricostruzione **viene ricordata** come un esempio. |\nIl participio **concorda** con il soggetto: _la scossa è stat**a** avvertit**a**, i paesi sono stat**i** danneggiat**i**_.\nParole utili: **la scossa** (Erdstoß), **gli sfollati** (die Evakuierten), **i soccorsi** (Hilfe, Rettung), **la ricostruzione** (Wiederaufbau), **la protezione civile** (Zivilschutz).",
+  "ruleHelp": "**Über eine Naturkatastrophe berichten:** In Berichten und Geschichtstexten steht oft das **Passiv**, weil wichtig ist, **was** passiert ist: _Il Friuli **è stato colpito** dal terremoto._ (Friaul wurde vom Erdbeben getroffen.) In einfachen Zeiten geht auch **venire**: _la ricostruzione **viene ricordata**_ (wird erinnert). Das Partizip richtet sich nach dem Subjekt: _la scossa è stata avvertit**a**, i paesi sono stati danneggiat**i**_.\nWichtige Wörter: _la scossa_ (Erdstoß), _gli sfollati_ (die Evakuierten), _i soccorsi_ (Hilfe), _la ricostruzione_ (Wiederaufbau), _la protezione civile_ (Zivilschutz)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Immagina (è una storia inventata, ma i fatti vengono dal testo): sei una ragazza o un ragazzo di Gemona. Nella primavera del 1980 torni nel tuo paese. Scrivi una lettera di ringraziamento (100–130 parole) alla famiglia che gestiva l’albergo sulla costa dove hai passato l’inverno. Racconta che cosa è successo, che cosa è cambiato ora e chiudi con la frase dei friulani. Usa almeno due frasi al passivo.",
+   "promptHelp": "Stell dir vor (die Geschichte ist erfunden, die Fakten stammen aus dem Text): Du bist ein Mädchen oder ein Junge aus Gemona. Im Frühjahr 1980 kehrst du in deinen Ort zurück. Schreib einen Dankesbrief auf Italienisch (100–130 Wörter) an die Familie, die das Hotel an der Küste führte, in dem du den Winter verbracht hast. Erzähle, was passiert ist, was sich jetzt geändert hat, und schließe mit dem Satz der Friauler. Verwende mindestens zwei Sätze im Passiv.",
+   "explanation": "Controlla: (1) luogo e data, saluto e firma; (2) che cosa è successo, il ringraziamento e che cosa è cambiato; (3) solo fatti del testo (scosse di settembre, alberghi sulla costa, case prefabbricate, anastilosi); i nomi delle persone sono inventati; (4) almeno due frasi al passivo (essere + participio concordato); (5) la frase finale «Il Friuli ringrazia e non dimentica».",
+   "explanationHelp": "Prüfe: (1) Ort und Datum, Anrede und Unterschrift; (2) was passiert ist, der Dank und was sich geändert hat; (3) nur Fakten aus dem Text (Erdstöße im September, Hotels an der Küste, Fertighäuser, Anastilosis); Namen von Personen sind erfunden; (4) mindestens zwei Passivsätze (essere + angeglichenes Partizip); (5) der Schlusssatz „Il Friuli ringrazia e non dimentica“.",
+   "type": "open_answer",
+   "modelAnswer": "Gemona, aprile 1980\nCara signora Anna, caro signor Piero,\nfinalmente siamo tornati a Gemona! Ricordate quella sera di settembre? La terra aveva tremato di nuovo e la nostra casa era stata danneggiata. Noi siamo stati trasferiti nel vostro albergo e abbiamo passato l’inverno al mare. Non conoscevamo nessuno, ma voi ci avete fatto sentire come a casa.\nAdesso abitiamo in una casa prefabbricata, vicino alla piazza. Il paese viene ricostruito pezzo per pezzo: le pietre dei portici sono state raccolte e numerate, e tra qualche anno torneranno al loro posto.\nVi ringraziamo di cuore per la vostra pazienza e per la vostra gentilezza. Speriamo che veniate presto a trovarci!\nIl Friuli ringrazia e non dimentica.\nCon affetto,\nGiulia",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Il terremoto del Friuli del 1976 (nach Wikipedia, bearbeitet)",
+  "text": "Il 6 maggio 1976, alle ore 21, un terremoto di magnitudo 6,5 ha colpito il Friuli e i territori vicini. La scossa è stata avvertita in tutto il Nord Italia. Per la vastità della zona colpita, per i morti e per i danni è uno dei peggiori terremoti che abbiano mai colpito l’Italia.\n\nLa zona più colpita è stata quella a nord di Udine. I danni sono stati resi più gravi dalle condizioni del suolo, dalla posizione dei paesi, quasi tutti in cima a colline, e dall’età delle case. In Italia ci sono stati 990 morti e più di 45.000 persone sono rimaste senza casa. Anche la valle dell’Isonzo, nell’allora Jugoslavia (oggi Slovenia), è stata colpita.\n\nL’11 e il 15 settembre 1976 la terra ha tremato di nuovo. Comuni come Gemona del Friuli, Venzone, Osoppo e Buja sono stati fortemente danneggiati. I loro abitanti sono stati trasferiti negli alberghi di Grado, Lignano Sabbiadoro, Jesolo e di altre località di mare. Circa 40.000 sfollati hanno passato l’inverno sulla costa adriatica.\n\nGià l’8 maggio, due giorni dopo il terremoto, il Consiglio regionale del Friuli-Venezia Giulia ha stanziato 10 miliardi di lire. Il governo ha nominato Giuseppe Zamberletti commissario straordinario per coordinare i soccorsi. I fondi per la ricostruzione sono stati gestiti insieme alla Regione e ai comuni, che hanno controllato con rigore come si ricostruiva. Entro il 31 marzo 1980 tutti gli sfollati sono rientrati nei loro paesi, in villaggi di case prefabbricate. La ricostruzione è durata dieci anni e ancora oggi viene ricordata come un esempio di efficienza e serietà. Il disastro ha dato anche un impulso importante alla nascita della protezione civile.\n\nA Gemona il Duomo e i portici sono stati ricostruiti pezzo per pezzo con il metodo dell’anastilosi: ogni pietra è stata raccolta, numerata e rimessa al suo posto. Nel 1998 un giornalista ha raccontato che su alcune pietre dei portici si leggeva ancora un numero.\n\nPer ringraziare chi li aveva aiutati, i friulani usavano una frase: «Il Friuli ringrazia e non dimentica»."
+ },
+ "reviewStatus": "unchecked"
+}
