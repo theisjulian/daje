@@ -15833,3 +15833,57 @@ body:has(.ll-bar.is-schreib:not([hidden])) #listening-form .oa-zaehler { positio
   .fill-table:not(:has(th:nth-child(4))) .gap.cell { min-width: 56px; }
   .fill-table:not(:has(th:nth-child(4))) td:not(.tf-affix) { overflow-wrap: break-word; hyphens: auto; }
 }
+
+/* ===== Build 24 · Lehrkraft (L23-01 … L23-13) ===== */
+/* L23-01: Beamer – langer Lesetext ganz in der Seite (kein 70-vh-Kasten, keine eigene Scrollfläche), damit Bild ab /
+   Presenter bis zum Ende samt Worterklärungen kommt. */
+html.is-beamer .l-side:has(.reading-card) { position: static; max-height: none; overflow: visible; }
+html.is-beamer .l-side .reading-card { max-height: none; overflow: visible; }
+/* L23-02: Absatznummern [1], [2] … (überall gleich) und Zeilennummern je 5. Zeile am Rand (Beamer, breite Ansicht, Druck) */
+.reading-body .abs-nr, #teaching-print .hb-reading .abs-nr { font-weight: 700; font-size: 0.78em; color: var(--label-2, #555); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.reading-body[data-zn] { position: relative; }
+.reading-body .zn { display: none; }
+.reading-body.zn-on { padding-left: 2.4em; }
+.reading-body.zn-on > .zn, #teaching-print .hb-reading > .zn { display: block; position: absolute; left: 0; width: 1.9em; text-align: right; font-size: 0.7em; line-height: 1; padding-top: 0.45em; color: var(--label-2, #666); font-variant-numeric: tabular-nums; pointer-events: none; user-select: none; }
+#teaching-print .hb-reading.hb-zn { position: relative; padding-left: 34px; }
+#teaching-print .hb-reading > .zn { left: 4px; width: 22px; font-size: 7.5pt; color: #555; padding-top: 0.3em; }
+/* L23-06: Worterklärungen als Liste, Begriff fett; zweispaltig, wenn Platz ist */
+.annot-box { margin-top: 1em; padding-top: 0.6em; border-top: 1px solid var(--hairline, #e3e3ea); }
+.reading-body .annot-box .annot-h, .annot-box .annot-h { margin: 0 0 0.35em; }
+.annot { margin: 0; columns: 2 15em; column-gap: 2em; font-size: 0.9em; line-height: 1.45; }
+.annot > div { break-inside: avoid; margin: 0 0 0.3em; }
+.annot dt { display: inline; font-weight: 700; }
+.annot dt::after { content: ': '; font-weight: 400; }
+.annot dd { display: inline; margin: 0; }
+#teaching-print .hb-annot { list-style: none; border: 1px solid #d6d9e0; border-radius: 6px; padding: 8px 14px; margin: 0 0 14px; font-size: 9pt; line-height: 1.35; }
+#teaching-print .hb-annot .annot-box { margin: 0; padding: 0; border: 0; }
+#teaching-print .hb-annot .annot { font-size: 9pt; }
+#teaching-print .hb-annot p { margin: 0 0 4px; }
+/* L23-09: Weblink-Hörpaket – offizielle Adresse und QR-Code auf dem Blatt (Einzelblatt und Mappe) */
+#teaching-print .hb-web { display: block; word-break: break-all; }
+#teaching-print .hb-note-qr { display: flex; gap: 12px; align-items: center; }
+#teaching-print .hb-note-qr .hb-qr { width: 25mm; height: 25mm; order: 2; margin-left: auto; }
+#teaching-print .hb-note-qr > span { word-break: break-all; }
+/* L23-10: Beamer – Weblink-Hörpaket als flache Karte (kein 16:9-Platzhalter), „Öffnen“ direkt darunter im Bild */
+html.is-beamer .player-frame.film { aspect-ratio: auto; min-height: 0; padding: 18px 22px; }
+html.is-beamer .player-frame.film .film-card b { font-size: 24px; }
+/* L23-15: Beamer – Sprünge (Text, Medium, Aufgabe) halten Abstand zur Beamer-Leiste oben */
+html.is-beamer { scroll-padding-top: 76px; }
+/* L23-11: Überblick „Noch nicht fachlich geprüft“ (Lehrkräfte, Grammatikseite, eingeklappt) */
+.pruef-offen { margin: 0 0 16px; padding: 10px 16px; border: 1px solid var(--hairline, #e3e3ea); border-radius: 14px; background: var(--glass-solid, #fff); }
+.pruef-offen > summary { cursor: pointer; font-weight: 600; min-height: 32px; display: list-item; padding: 4px 0; }
+.pruef-offen .po-counts { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 8px 0; }
+.pruef-offen .po-g h3 { margin: 14px 0 6px; font-size: 1rem; }
+.pruef-offen .po-t { margin: 0 0 8px; }
+.pruef-offen ul { margin: 4px 0 0; padding-left: 1.2em; }
+.pruef-offen li { margin: 0 0 4px; }
+.pruef-offen .po-open { padding: 2px 0; text-align: left; min-height: 0; }
+.pruef-offen .po-why { color: var(--label-2); }
+.pruef-offen .po-notes { display: block; color: var(--label-2); }
+/* L23-12: Niveau gA / eA / gA + eA auf Übungskarten (Lehrkräfte) */
+.gr-niveau { display: inline-block; padding: 0 7px; border-radius: 99px; font-size: 0.78em; font-weight: 600; border: 1px solid currentColor; color: var(--label-2); line-height: 1.5; }
+/* L23-08: Umfang langer Aufgaben */
+.ws-umfang { white-space: normal; }
+.pruef-offen .po-g > summary { cursor: pointer; padding: 6px 0; min-height: 32px; }
+.pruef-offen .po-g[open] > summary { margin-bottom: 6px; }
+.pruef-offen .po-open { color: var(--blue); }

@@ -145,7 +145,8 @@ async function step(name, fn) {
   // Anzahl aus dem Katalog: neue Übungen aus der Redaktion dürfen den Test nicht brechen.
   const listenCount = await dp.evaluate(() => contentList('listening').length);
   await step('Hörkatalog zeigt alle Übungen', async () => {
-    assert.ok(listenCount >= 10, 'zu wenige Hörübungen: ' + listenCount);
+    // Build 24 (L23-03): Lernende sehen nur Hörpakete, die wir verwenden dürfen (Rechte geklärt, ohne KI-Aufgaben)
+    assert.ok(listenCount >= 5, 'zu wenige Hörübungen: ' + listenCount);
     await dp.click('[data-nav="hoeren"]');
     await dp.waitForSelector('main article, main .listen-card, main [data-open-listening]');
     // Standard: nur die Lernsprache (Italiano); „Alle Sprachen“ zeigt alles
@@ -298,7 +299,8 @@ async function step(name, fn) {
     assert.ok(hasTeach);
     // Aufgabenblatt mit Abschnitten, Lösungen mit Kurzantwort-Lösung, kurzer Schlüssel als Tabelle.
     await dp.goto(base + '?hoeren=it-a2-cucina-tiramisu', { waitUntil: 'networkidle' });
-    await dp.evaluate(() => { showTeaching('it-a2-cucina-tiramisu'); printTeaching(0); });
+    // Build 24 (L23-03): Pakete mit offenen Rechten gibt es nur in der Lehrkräfte-Ansicht
+    await dp.evaluate(() => { setPortalAudience('teach'); showTeaching('it-a2-cucina-tiramisu'); printTeaching(0); });
     assert.ok((await dp.locator('#teaching-print .hb-phase').count()) >= 2);
     const sheet = (await dp.textContent('#teaching-print .hb')).length;
     await dp.evaluate(() => printTeaching(1));
@@ -318,7 +320,7 @@ async function step(name, fn) {
         }, [id, m]);
         assert.ok(r.length >= 1 && r.every(x => !x.over && x.pn), id + ' ' + m + ': ' + JSON.stringify(r));
       }
-    await dp.evaluate(() => document.body.classList.remove('previewing-teaching'));
+    await dp.evaluate(() => { document.body.classList.remove('previewing-teaching'); setPortalAudience('learn'); });
   });
 
   await step('Umschalter Lernende/Lehrkräfte ändert Ansicht und bleibt gespeichert', async () => {
@@ -499,7 +501,10 @@ async function step(name, fn) {
   });
 
   await step('Lernende sehen keine Redaktionsvermerke und keinen Redaktionszugang', async () => {
+    // Build 24 (L23-03): Redaktionsentwürfe (Rechte offen) öffnen sich für Lernende gar nicht mehr
     await pp.goto(base + '?hoeren=it-a2-ordine-al-bar', { waitUntil: 'networkidle' });
+    assert.notEqual(await pp.evaluate(() => typeof openedListening !== 'undefined' && view === 'hoeruebung' && !!currentLesson()), true, 'Entwurf für Lernende geöffnet');
+    await pp.goto(base + '?hoeren=it-b2-gov-italofonia', { waitUntil: 'networkidle' });
     // Fokus-Modus: bis zur letzten Aufgabe blättern, dort erscheint „Antworten korrigieren“.
     while (await pp.locator('[data-focus="next"]:visible').count()) await pp.click('[data-focus="next"]');
     await pp.click('#listening-form [type=submit]');
@@ -524,7 +529,7 @@ async function step(name, fn) {
     assert.equal(await pp.evaluate(() => view + ':' + openedListening), 'hoeruebung:it-torino-demo');
   });
   await step('Fokus-Modus: eine Aufgabe pro Bildschirm, Weiter/Zurück, Korrektur am Ende', async () => {
-    await pp.goto(base + '?hoeren=it-a2-cucina-tiramisu', { waitUntil: 'networkidle' });
+    await pp.goto(base + '?hoeren=it-b1-gov-cucina-unesco', { waitUntil: 'networkidle' });
     assert.equal(await pp.locator('#listening-form fieldset.q:visible').count(), 1);
     await pp.click('[data-focus="next"]');
     assert.equal(await pp.textContent('.focus-count b'), '2');

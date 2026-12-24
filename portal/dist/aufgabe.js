@@ -221,6 +221,17 @@ async function klJoin() {
 }
 /* Ergebnis an die Lehrkraft melden (nach jeder Korrektur, und „begonnen“ beim ersten Öffnen). */
 const klQueue = () => read('daje-klasse-queue-v1', []);
+/* Build 24 (L23-14, L23-03): ehrliche Hinweise beim Teilen – freie Texte kommen nicht an; Hörübungen ohne Freigabe
+   sind für Lernende ausgeblendet und öffnen sich bei ihnen nicht. */
+function klTeilenHinweise(keys) {
+  const xs = keys.map(k => findTask(k.slice(2))).filter(Boolean);
+  const out = [];
+  if (xs.some(x => x.questions.some(q => q.type === 'open_answer')))
+    out.push('Freie Texte bleiben auf den Geräten der Lernenden; du siehst nur „abgegeben“. Zum Einsammeln: Aufgabenblatt drucken oder als Word-Datei.');
+  const zu = xs.filter(x => typeof listeningHiddenForLearners === 'function' && listeningHiddenForLearners(x));
+  if (zu.length) out.push(`Für Lernende ausgeblendet (Rechte offen oder ohne Freigabe), dort nicht zu öffnen: ${zu.map(x => '„' + plainRich(x.title) + '“').join(', ')}.`);
+  return out.map(t => `<p class="small kl-hinweis">${esc(t)}</p>`).join('');
+}
 async function klReport(taskId, done) {
   if (!klCur?.participant || !klCur.items.some(k => k.slice(2) === taskId)) return;
   const x = findTask(taskId);
@@ -321,7 +332,7 @@ function klLinkDialog(ids, title0) {
   const langs = [...new Set(keys.map(k => findTask(k.slice(2))?.language).filter(Boolean))];
   const title = klOverride?.title || wsDraft.title || 'Aufgaben für die Stunde';
   const head = `<div class="dialog-head"><h2 id="kl-title">Mit Klasse teilen</h2><button class="button secondary" data-close="kl-dialog">Schließen</button></div>
-    <p><b>${esc(title)}</b> · ${plural(keys.length, 'Aufgabe', 'Aufgaben')} · ${langs.map(l => esc(portalLang(l))).join(', ')}${langs.length > 1 ? ' <span class="kl-warn">(mehrere Sprachen)</span>' : ''}</p>`;
+    <p><b>${esc(title)}</b> · ${plural(keys.length, 'Übung', 'Übungen')} · ${langs.map(l => esc(portalLang(l))).join(', ')}${langs.length > 1 ? ' <span class="kl-warn">(mehrere Sprachen)</span>' : ''}</p>${klTeilenHinweise(keys)}`;
   // Link ohne Anmeldung (ohne Namen und Übersicht): auch als Ausweg, solange die Freischaltung fehlt
   const noAccount = () => {
     const url = hwURL({ title, items: keys });
