@@ -1303,11 +1303,16 @@ function questionHTML(x, q, index, state) {
     const bank = [...bankMap.values()].sort((a, b) => a.localeCompare(b));
     // Build 12 (S12-06): Lückenbreite im Wortkasten nach dem längsten Wort des Kastens (gleich für alle Lücken, verrät nichts)
     const bankCh = bank.length ? gapCh(bank) : 0;
+    // Build 13 (UI13-07): eine Breite je Aufgabe – auch ohne Wortkasten nach der längsten Lösung der ganzen Aufgabe,
+    // sonst verrät die Lückenbreite die Antwort (Artikel 57 px, Inhaltswort 140 px).
+    const qAns = q.gaps.flatMap(g => g.acceptedAnswers);
+    const qCh = bankCh || gapCh(qAns);
+    const qShort = !bank.length && gapSize(qAns) === 3;
     const gap = (id, n, satz) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
       const ok = sameAnswer(g.acceptedAnswers, val);
-      return `${gapNo(n, ok)}<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}"${satz ? ' data-satz' : ''} value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" style="--gap-ch:${bankCh || gapCh(g.acceptedAnswers)}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `${gapNo(n, ok)}<input class="gap${qShort ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}"${satz ? ' data-satz' : ''} value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${qCh}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
     };
     let n = 0;
     let html = '';
@@ -1341,21 +1346,23 @@ function questionHTML(x, q, index, state) {
       return gapNo(n, val === g.answer) + ixChoiceGap(q, id, n, val, val === g.answer, state.checked);
     })}</p>`;
   else if (q.type === 'note_fill') {
+    const qAns = q.gaps.flatMap(g => g.acceptedAnswers);
     const html = gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
-      return `${gapNo(n, sameAnswer(g.acceptedAnswers, val))}<input class="gap${gapSize(g.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(g.acceptedAnswers)}" style="--gap-ch:${gapCh(g.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return `${gapNo(n, sameAnswer(g.acceptedAnswers, val))}<input class="gap${gapSize(qAns) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${gapCh(qAns)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
     });
     field = `<ul class="note-lines" lang="${x.language}">${html.split('\n').filter(l => l.trim()).map(l => `<li>${l}</li>`).join('')}</ul>`;
-  } else if (q.type === 'error_correction')
+  } else if (q.type === 'error_correction') {
+    const qAns = q.errors.flatMap(e => e.acceptedAnswers);
     field =
       '<p class="q-hint">Die durchgestrichenen Wörter sind falsch. Schreibe das richtige Wort.</p>' +
       `<p class="gap-text ec-text" lang="${x.language}">${gapHTML(q.text, (id, n) => {
         const e = q.errors.find(v => v.id === id);
         const val = ownPart(parts, id) ? parts[id] : '';
-        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(e.acceptedAnswers) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(e.acceptedAnswers)}" style="--gap-ch:${gapCh(e.acceptedAnswers)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
+        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(qAns) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${gapCh(qAns)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
       })}</p>`;
-  else if (q.type === 'table_fill')
+  } else if (q.type === 'table_fill')
     field = `<div class="tbl-wrap"><table class="fill-table" lang="${x.language}"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
       .map(
         r =>
@@ -1385,12 +1392,18 @@ function questionHTML(x, q, index, state) {
         return `<label class="sc-row${mark(ok)}"><span class="sc-start" lang="${x.language}">${esc(it.start)}</span><input class="sc-input" data-listen-part="${q.id}" data-part="${it.id}" value="${esc(val)}" maxlength="200" lang="${x.language}" autocomplete="off" autocorrect="off" aria-label="Satz ${n + 1} ergänzen"></label>`;
       })
       .join('');
-  else if (q.type === 'open_answer')
+  else if (q.type === 'open_answer') {
     // Build 12: Antwortsprache kann von der Paketsprache abweichen (Sprachmittlung IT→DE: Antwort auf Deutsch).
     field = schreibArt(x)
       ? // Build 13: Schreibfeld mit Wortzähler („54 Wörter · Ziel ca. 100“), Antwortsprache im Namen, wächst mit
         `<label class="field answer-field oa-schreib"><span>Deine Antwort${schreibArt(x) === 'sprachmittlung' ? ` <small>${{ de: '(auf Deutsch)', it: '(auf Italienisch)' }[q.answerLanguage || x.language] || '(' + esc(portalLang(q.answerLanguage || x.language)) + ')'}</small>` : ''}</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${esc(q.answerLanguage || x.language)}" autocorrect="off" spellcheck="false" aria-describedby="oa-z-${esc(q.id)}">${esc(value)}</textarea></label>${wortZaehlerHTML(q, value).replace('<p ', `<p id="oa-z-${esc(q.id)}" `)}`
       : `<label class="field answer-field"><span>Deine Antwort</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${esc(q.answerLanguage || x.language)}" autocorrect="off" spellcheck="false">${esc(value)}</textarea></label>`;
+    // Build 13 (R13-17): „Text ohne Leerzeichen“ (Lesetext mit langen Ketten ohne Leerzeichen) heißt 170 Wörter neu
+    // abtippen – auf dem Handy viel Tipparbeit, wenig Sprachlernen. Dort (CSS, < 700 px) stattdessen: Wortgrenzen im
+    // Kopf finden, dann die Lösung aufdecken und vergleichen. iPad/Computer mit Tastatur: unverändert.
+    if (x.reading?.text && /\S{60,}/.test(x.reading.text) && q.modelAnswer && !state.checked)
+      field += `<div class="oa-handy"><p>Auf dem Handy: Lies den Text halblaut und finde die Wortgrenzen im Kopf. Dann deck die Lösung auf und vergleiche. Abtippen geht am iPad oder Computer.</p><details><summary>Lösung ansehen</summary><p lang="${esc(x.language)}">${rich(q.modelAnswer)}</p></details></div>`;
+  }
   else
     field = `<label class="field answer-field"><span>Deine Antwort</span><input class="${near._ ? 'is-near' : ''}" data-listen-answer="${q.id}" value="${esc(value)}" maxlength="1000" lang="${x.language}" autocomplete="off" autocorrect="off" placeholder="Kurz antworten"></label>`;
   const key =
@@ -1547,13 +1560,24 @@ function focusNavHTML(x) {
     focusIndex === n - 1 && open >= 0 && open !== focusIndex
       ? `<button type="button" class="quiet focus-open" data-focus-go="${open}">${plural(openCount, 'Aufgabe', 'Aufgaben')} noch offen · zur ersten</button>`
       : '';
-  return `${hint}<div class="focus-nav"><button type="button" class="button secondary" data-focus="prev" ${focusIndex === 0 ? 'disabled' : ''}>Zurück</button><span class="focus-count"><b>${focusIndex + 1}</b> / ${n}</span><button type="button" class="button primary" data-focus="next" ${focusIndex >= n - 1 ? 'hidden' : ''}>Weiter</button></div>`;
+  // Build 13 (UI13-02/06): Die Aufgaben-Navigation ist im Fokus-Modus selbst die mitlaufende untere Leiste
+  // [Text][Merkkasten] ‹ Aufgabe 2 von 6 [Weiter] (Werkzeuge setzt layout.js davor). Position heißt immer
+  // „Aufgabe n von m“ (ohne Balken), der Stand „3/10“ steht nur mit Balken in der Korrigieren-Leiste.
+  return `${hint}<div class="focus-nav" role="group" aria-label="Aufgaben"><button type="button" class="button secondary fn-prev" data-focus="prev" ${focusIndex === 0 ? 'disabled' : ''}><span class="fn-pfeil" aria-hidden="true">‹</span><span class="fn-t">Zurück</span></button><span class="focus-count"><span class="fn-lang">Aufgabe ${focusIndex + 1} von ${n}</span><span class="fn-kurz" aria-hidden="true"><b>${focusIndex + 1}</b> von ${n}</span></span><button type="button" class="button primary" data-focus="next" ${focusIndex >= n - 1 ? 'hidden' : ''}>Weiter</button></div>`;
 }
 function refreshFocusNav(x) {
   const nav = document.querySelector('.focus-nav');
   if (!nav) return;
   document.querySelector('.focus-open')?.remove();
-  nav.outerHTML = focusNavHTML(x);
+  // Werkzeuge (Text · Merkkasten) und Fokus bleiben erhalten, wenn die Leiste neu gezeichnet wird.
+  const wz = nav.querySelector('#ex-werkzeuge');
+  const had = document.activeElement?.closest?.('.focus-nav') ? document.activeElement.dataset.focus : null;
+  const t = document.createElement('template');
+  t.innerHTML = focusNavHTML(x);
+  const neu = t.content.querySelector('.focus-nav');
+  if (wz) neu.prepend(wz);
+  nav.replaceWith(t.content);
+  if (had) (neu.querySelector(`[data-focus="${had}"]:not([disabled]):not([hidden])`) || neu.querySelector('[data-focus]:not([disabled]):not([hidden])'))?.focus({ preventScroll: true });
 }
 function showFocus(i) {
   const x = currentLesson();
@@ -1630,12 +1654,17 @@ const autoFocusOK = () => matchMedia('(hover: hover) and (pointer: fine)').match
 /* Bildschirmtastatur offen: Leisten am unteren Rand ausblenden, damit sie nicht über der Tastatur schweben. */
 {
   const coarse = () => matchMedia('(pointer: coarse)').matches;
+  // Build 13 (R13-04): Wortkasten-Lücken (inputmode="none") und schreibgeschützte Felder öffnen keine Tastatur –
+  // dann bleiben Kopf und untere Leiste stehen (vorher verschwand die Leiste nach dem ersten Wortblatt).
+  const tippt = el => !!el?.matches?.('input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=button]):not([type=submit]),textarea,[contenteditable]:not([contenteditable=false])') && el.inputMode !== 'none' && el.getAttribute('inputmode') !== 'none' && !el.readOnly;
   document.addEventListener('focusin', e => {
-    if (coarse() && e.target.matches?.('input:not([type=radio]):not([type=checkbox]):not([type=range]),textarea,[contenteditable]')) document.body.classList.add('kb-open');
+    if (!coarse()) return;
+    if (tippt(e.target)) document.body.classList.add('kb-open');
+    else if (document.body.classList.contains('kb-open') && e.target.matches?.('input,textarea')) document.body.classList.remove('kb-open');
   });
   document.addEventListener('focusout', () =>
     setTimeout(() => {
-      if (!document.activeElement?.matches?.('input:not([type=radio]):not([type=checkbox]):not([type=range]),textarea,[contenteditable]')) document.body.classList.remove('kb-open');
+      if (!tippt(document.activeElement)) document.body.classList.remove('kb-open');
     }, 120)
   );
 }
@@ -2080,7 +2109,7 @@ function renderListening(preview = false) {
               .join('');
           })()}
           ${focus ? focusNavHTML(x) : ''}
-          <div class="checkbar"><span id="check-hint">${state.checked ? 'Du kannst Antworten ändern und erneut prüfen.' : checkHint(state)}</span><button class="button primary large" type="submit" aria-keyshortcuts="Meta+Enter Control+Enter">${state.checked || state.tries > 0 ? 'Erneut prüfen' : 'Antworten korrigieren'}</button>${typeof exKuerzelHTML === 'function' ? exKuerzelHTML(x) : ''}</div>
+          <div class="checkbar"><span id="check-hint">${state.checked ? 'Du kannst Antworten ändern und erneut prüfen.' : checkHint(state)}</span><button class="button primary large" type="submit" aria-keyshortcuts="Meta+Enter Control+Enter">${submitLabelHTML(state.checked || state.tries > 0)}</button>${typeof exKuerzelHTML === 'function' ? exKuerzelHTML(x) : ''}</div>
         </form>
         ${followHTML(x)}
         <section class="note-card"><label class="field"><span>${teacher ? 'Notiz zur Unterrichtsplanung' : 'Deine Notiz zu dieser Übung'}</span><textarea id="listening-note" maxlength="2000" placeholder="Was möchtest du dir merken?">${esc(portalProfile().notes[x.id] || '')}</textarea></label><small id="note-status" role="status">Wird beim Tippen gespeichert.</small></section>
@@ -2109,6 +2138,11 @@ function renderListening(preview = false) {
   });
 }
 
+/* Build 13 (UI13-12): Bei großer Schrift auf dem iPhone zeigt der Knopf nur „Korrigieren“, damit die Leiste einzeilig
+   bleibt; der Name für VoiceOver bleibt „Antworten korrigieren“ (die Kurzform ist aria-hidden). */
+function submitLabelHTML(again) {
+  return again ? 'Erneut prüfen' : '<span class="cb-lang">Antworten korrigieren</span><span class="cb-kurz" aria-hidden="true">Korrigieren</span>';
+}
 /* Nach dem Korrigieren (UI8-04): Die Leiste verschwindet, die Hauptaktion steht im Ergebnis („Fehler wiederholen“
    bzw. „Nächste Übung“). Wer danach eine Antwort ändert, bekommt sie wieder (updateListeningProgress). */
 function afterCheckBar(state) {
@@ -2131,7 +2165,7 @@ function updateListeningProgress() {
   if ($('check-hint')) $('check-hint').textContent = checkHint(state);
   const submit = document.querySelector('#listening-form [type=submit]');
   if (submit) {
-    submit.textContent = state.tries > 0 ? 'Erneut prüfen' : 'Antworten korrigieren';
+    submit.innerHTML = submitLabelHTML(state.tries > 0);
     submit.closest('.checkbar')?.removeAttribute('hidden');
   }
   if (retryKept(x, state)) applyRetryKeep(x, state);

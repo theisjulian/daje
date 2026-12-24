@@ -775,7 +775,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
-  await step('Fortschritt in der Korrigieren-Leiste (AL-08): „n / m ausgefüllt“, „Lücke k von m“ im Fokus, Tipp → nächste leere Lücke; Tabelle „-zione“ ohne Umbruch (AL-19)', async () => {
+  await step('Fortschritt in der Korrigieren-Leiste (AL-08): „n / m ausgefüllt“, nur der Stand (Build 13), Tipp → nächste leere Lücke; Tabelle „-zione“ ohne Umbruch (AL-19)', async () => {
     const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
     await page.evaluate(() => openListening('g-daje-b1b2-069', false));
     await page.waitForTimeout(200);
@@ -790,7 +790,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.tap('#listening-form .cb-prog');
     await page.waitForTimeout(250);
     assert.equal(await page.evaluate(() => document.activeElement.dataset.part), 'g3');
-    assert.equal(await page.$eval('#listening-form .cb-prog-t', e => e.textContent), 'Lücke 3 von 19');
+    // Build 13 (UI13-06): Die Korrigieren-Leiste zeigt nur den Stand; die Position („Lücke 3 von 19“) allein die Lücken-Leiste
+    assert.equal(await page.$eval('#listening-form .cb-prog-t', e => e.textContent), '2 von 19 ausgefüllt');
     await page.setViewportSize({ width: 375, height: 667 });
     await page.evaluate(() => openListening('g-ecco2-avverbi-formazione-m2', false));
     await page.waitForTimeout(200);
@@ -1071,6 +1072,233 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.waitForTimeout(250);
     const h = await page.evaluate(() => window.__h);
     assert.ok(h.filter(a => a === 'auswahl').length >= 3, 'Haptik: ' + JSON.stringify(h));
+    await ctx.close();
+  });
+
+  /* ---------- Build 13 · Übung (7k-b13-uebung) ---------- */
+  const SE = { width: 375, height: 667 };
+  const I16 = { width: 393, height: 852 };
+
+  await step('B13 R13-02/R13-15: Ordnen auf dem iPhone – nach der Korrektur Grün/Rot und ✓/✕ je Satz; Sätze bis 3 Zeilen, längere über „Ganze Sätze zeigen“', async () => {
+    const { ctx, page } = await fresh({ viewport: SE, touch: true });
+    await page.evaluate(() => openListening('g-daje-202-032', false));
+    await page.waitForTimeout(200);
+    const q = await page.evaluate(() => currentLesson().questions[0]);
+    const ids = q.items.map(i => i.id);
+    [ids[3], ids[4]] = [ids[4], ids[3]];
+    for (const id of ids) await page.click(`[data-ix-zone="pool"] [data-ix-item="${id}"]`);
+    // vor der Korrektur: kein Satz mit „…“ gekürzt (alle ≤ 3 Zeilen)
+    const clip = await page.$$eval('.sq-line .sq-text', l => l.filter(t => t.scrollHeight > t.clientHeight + 1).length);
+    assert.equal(clip, 0, 'Satz in der Reihenfolge abgeschnitten');
+    await page.evaluate(() => document.getElementById('listening-form').requestSubmit());
+    await page.waitForTimeout(300);
+    const r = await page.$$eval('.sq-line .sq-item', l => l.map(e => ({ c: e.classList.contains('is-correct') ? 'ok' : e.classList.contains('is-wrong') ? 'bad' : '-', bg: getComputedStyle(e).backgroundColor, bc: getComputedStyle(e).borderTopColor, m: getComputedStyle(e, '::after').content })));
+    assert.equal(r.filter(x => x.c === 'bad').length, 2, JSON.stringify(r));
+    const weiss = c => /rgb\(255, 255, 255\)/.test(c);
+    r.forEach(x => assert.ok(!weiss(x.bg) && x.m.includes(x.c === 'ok' ? '✓' : '✕'), 'ohne Farbe/Marke: ' + JSON.stringify(x)));
+    assert.notEqual(r.find(x => x.c === 'ok').bc, r.find(x => x.c === 'bad').bc, 'Grün und Rot gleich');
+    // lange Sätze (g-daje-b1b2-110): drei Zeilen, dann „Ganze Sätze zeigen“
+    await page.evaluate(() => openListening('g-daje-b1b2-110', false));
+    await page.waitForTimeout(200);
+    const qi = await page.evaluate(() => currentLesson().questions.findIndex(q => q.type === 'ordering' && q.items.some(i => i.text.length > 200)));
+    assert.ok(qi >= 0);
+    const box = `#listening-form fieldset.q[data-index="${qi}"]`;
+    if (await page.evaluate(() => document.getElementById('listening-form').classList.contains('focus'))) await page.evaluate(i => showFocus(i), qi);
+    const lang = await page.evaluate(i => currentLesson().questions[i].items.slice().sort((a, b) => b.text.length - a.text.length)[0].id, qi);
+    await page.click(`${box} [data-ix-zone="pool"] [data-ix-item="${lang}"]`);
+    await page.waitForTimeout(150);
+    const mehr = page.locator(`${box} .sq-mehr`);
+    assert.ok(await mehr.isVisible(), '„Ganze Sätze zeigen“ fehlt');
+    const zu = await page.$eval(`${box} .sq-line .sq-text`, t => [t.scrollHeight > t.clientHeight + 1, Math.round(t.clientHeight / parseFloat(getComputedStyle(t).lineHeight))]);
+    assert.deepEqual(zu, [true, 3], 'nicht auf 3 Zeilen gekürzt');
+    await mehr.tap();
+    assert.equal(await page.$eval(`${box} .sq-line .sq-text`, t => t.scrollHeight > t.clientHeight + 1), false, 'nach „Ganze Sätze zeigen“ noch gekürzt');
+    assert.equal(await mehr.getAttribute('aria-expanded'), 'true');
+    await ctx.close();
+  });
+
+  await step('B13 UI13-02: Fokus-Modus – Werkzeuge stehen IN der Aufgaben-Leiste unten (keine freie Kapsel), nichts Sichtbares darunter verdeckt – SE, 16 Pro, sehr groß', async () => {
+    for (const [vp, gross] of [[SE, false], [I16, true], [SE, true]]) {
+      const storage = { 'daje-fokus-v1': '1' };
+      if (gross) storage['ecco-look-v1'] = JSON.stringify({ skin: 'daje', appearance: 'light', phase: 'auto', textSize: 'sehrgross' });
+      const { ctx, page } = await fresh({ viewport: vp, touch: true, storage });
+      for (const id of ['g-it13-leseverstehen-s1', 'g-daje-b1b2-056', 'g-daje-202-014']) {
+        await page.evaluate(id => openListening(id, false), id);
+        await page.waitForTimeout(250);
+        for (const y of [0, 300, 600, 900]) {
+          await page.evaluate(y => scrollTo(0, y), y);
+          await page.waitForTimeout(80);
+          const r = await page.evaluate(() => {
+            const nav = document.querySelector('#listening-form > .focus-nav');
+            const n = nav.getBoundingClientRect();
+            const k = document.getElementById('ex-kopf');
+            const oben = k && !k.hidden ? k.getBoundingClientRect().bottom : 0; // schlanker Kopf deckt oben ab
+            const wz = document.getElementById('ex-werkzeuge');
+            const bad = [];
+            for (const e of document.querySelectorAll('#listening-form fieldset.q.is-current :is(label.opt, button, .cat-opt, input:not([type=radio]))')) {
+              const b = e.getBoundingClientRect();
+              if (!b.width || b.bottom <= oben || b.top >= n.top || b.top >= innerHeight) continue; // ganz unter einer deckenden Leiste: unsichtbar
+              const y = (Math.max(b.top, oben) + Math.min(b.bottom, n.top)) / 2;
+              const h = document.elementFromPoint(b.left + b.width / 2, y);
+              if (h && !e.contains(h) && !h.contains(e)) bad.push((e.innerText || e.className).trim().slice(0, 24) + ' → ' + h.className);
+            }
+            return { frei: !!document.querySelector('.ex-werkzeuge.is-frei'), inNav: !!wz && nav.contains(wz), pos: getComputedStyle(nav).position, unten: Math.round(innerHeight - n.bottom), rechts: Math.round(n.right), vw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth, bad };
+          });
+          assert.ok(!r.frei && r.inNav && r.pos === 'sticky', `${vp.width}: ${JSON.stringify(r)}`);
+          assert.ok(r.sw <= r.vw + 1, `${vp.width}${gross ? ' groß' : ''}: seitlich scrollbar ${JSON.stringify(r)}`);
+          assert.deepEqual(r.bad, [], `${vp.width}${gross ? ' groß' : ''} ${id}: verdeckt`);
+        }
+        const zahl = await page.$eval('#listening-form > .focus-nav .focus-count', e => e.scrollWidth <= e.clientWidth + 1);
+        assert.ok(zahl, `${vp.width}${gross ? ' groß' : ''}: Position „n von m“ abgeschnitten`);
+      }
+      // Weiter → nächste Aufgabe, Werkzeuge bleiben in der Leiste
+      await page.locator('[data-focus="next"]').tap();
+      await page.waitForTimeout(150);
+      assert.ok(await page.evaluate(() => document.querySelector('#listening-form > .focus-nav').contains(document.getElementById('ex-werkzeuge'))), 'Werkzeuge nach „Weiter“ weg');
+      assert.equal(await page.textContent('.focus-count .fn-lang'), 'Aufgabe 2 von 3');
+      await ctx.close();
+    }
+  });
+
+  await step('B13 UI13-05/06/12: iPhone – eine Leistenform, einzeilig auch ohne Zähler; Leiste bis zum unteren Rand; bei sehr großer Schrift „Korrigieren“ (Name bleibt lang)', async () => {
+    for (const gross of [false, true]) {
+      const storage = { 'daje-fokus-v1': '0' };
+      if (gross) storage['ecco-look-v1'] = JSON.stringify({ skin: 'daje', appearance: 'light', phase: 'auto', textSize: 'sehrgross' });
+      const { ctx, page } = await fresh({ viewport: SE, touch: true, storage });
+      for (const id of ['g-daje-202-022', 'g-it12-sprachmittlung-s2', 'g-daje-202-015', 'g-daje-202-032']) {
+        await page.evaluate(id => openListening(id, false), id);
+        await page.waitForTimeout(250);
+        const r = await page.evaluate(() => {
+          const bar = document.querySelector('#listening-form > .checkbar');
+          bar.scrollIntoView({ block: 'end' });
+          const b = bar.getBoundingClientRect();
+          const k = bar.querySelector('[type=submit]').getBoundingClientRect();
+          const kids = [...bar.querySelectorAll('.ex-wz:not([hidden]), .cb-prog, [type=submit]')].filter(e => e.checkVisibility()).map(e => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2));
+          return { zeile: Math.max(...kids) - Math.min(...kids), voll: Math.round(b.width) >= document.documentElement.clientWidth - 1, kurz: bar.classList.contains('cb-eng'), clip: [...bar.querySelectorAll('[type=submit] > span')].filter(s => s.checkVisibility()).some(s => s.scrollWidth > s.parentElement.clientWidth), name: bar.querySelector('[type=submit]').textContent, h: Math.round(b.height), kh: Math.round(k.height) };
+        });
+        assert.ok(r.zeile <= 3, `${id}${gross ? ' groß' : ''}: zweizeilig ${JSON.stringify(r)}`);
+        assert.ok(r.voll, `${id}: Leiste nicht über die volle Breite ${JSON.stringify(r)}`);
+        assert.ok(!r.clip, `${id}: Knopftext abgeschnitten ${JSON.stringify(r)}`);
+        if (!gross) assert.ok(r.h <= 64 && !r.kurz, `${id}: ${JSON.stringify(r)}`);
+        else assert.ok(r.h <= 80, `${id} groß: Leiste ${r.h} px (> 12 % von 667)`);
+      }
+      if (gross) assert.equal(await page.getByRole('button', { name: 'Antworten korrigieren' }).count(), 1, 'Name für VoiceOver');
+      // Stuck: Leiste unten bündig
+      await page.evaluate(() => openListening('g-daje-202-015', false));
+      await page.waitForTimeout(250);
+      await page.evaluate(() => document.querySelector('#listening-form fieldset.q').scrollIntoView({ block: 'start' }));
+      await page.waitForTimeout(100);
+      const unten = await page.$eval('#listening-form > .checkbar', e => Math.round(innerHeight - e.getBoundingClientRect().bottom));
+      assert.equal(unten, 0, 'Leiste nicht bündig am unteren Rand');
+      await ctx.close();
+    }
+  });
+
+  await step('B13 UI13-03: Laptop – beim Schreiben läuft die Leiste nicht mit, das Feld wächst mit, Schreibmarke bleibt sichtbar', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 1440, height: 900 }, storage: { 'daje-fokus-v1': '0' } });
+    await page.evaluate(() => openListening('g-it12-sprachmittlung-s2', false));
+    await page.waitForTimeout(250);
+    const ta = page.locator('#listening-form textarea[data-listen-answer]').first();
+    await ta.click();
+    await page.keyboard.type(Array.from({ length: 14 }, (_, i) => 'Riga ' + (i + 1) + ' del testo.').join('\n'));
+    await page.waitForTimeout(150);
+    const r = await page.evaluate(() => {
+      const t = document.querySelector('#listening-form textarea[data-listen-answer]');
+      const bar = document.querySelector('#listening-form > .checkbar');
+      const tb = t.getBoundingClientRect(), bb = bar.getBoundingClientRect();
+      return { pos: getComputedStyle(bar).position, innen: t.scrollHeight <= t.clientHeight + 2, ueber: bb.top < tb.bottom && bb.bottom > tb.top && bb.top < innerHeight };
+    });
+    assert.ok(r.pos !== 'sticky' && r.innen && !r.ueber, JSON.stringify(r));
+    await page.locator('#listening-form .checkbar [type=submit]').focus();
+    assert.equal(await page.$eval('#listening-form > .checkbar', e => getComputedStyle(e).position), 'sticky', 'ohne Schreibfokus läuft die Leiste wieder mit');
+    await ctx.close();
+  });
+
+  await step('B13 R13-04/R13-05: Wortkasten – kein kb-open ohne Tastatur, Leiste bleibt nach dem Wortblatt; nächste Lücke über der Leiste; Lücken gleich breit (UI13-07)', async () => {
+    const { ctx, page } = await fresh({ viewport: SE, touch: true, storage: { 'daje-fokus-v1': '0' } });
+    await page.evaluate(() => openListening('g-daje-202-012', false));
+    await page.waitForTimeout(250);
+    await page.locator('#listening-form input.gap').first().tap();
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => document.body.classList.contains('kb-open')), false, 'kb-open bei inputmode=none');
+    for (let i = 0; i < 3; i++) {
+      await page.locator('dialog.ix-blatt[open] [data-blatt-wort]:not([disabled])').first().tap();
+      await page.waitForTimeout(200);
+    }
+    const r = await page.evaluate(() => {
+      const a = document.activeElement;
+      const bar = document.querySelector('#listening-form > .checkbar');
+      const dlg = document.querySelector('dialog.ix-blatt[open]');
+      return { kb: document.body.classList.contains('kb-open'), bar: bar.checkVisibility(), dlg: !!dlg, unter: a && a.matches('input.gap') && dlg ? a.getBoundingClientRect().bottom <= dlg.getBoundingClientRect().top + 1 : true };
+    });
+    assert.ok(!r.kb && r.unter, JSON.stringify(r));
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    const n = await page.evaluate(() => ({ kb: document.body.classList.contains('kb-open'), bar: document.querySelector('#listening-form > .checkbar').checkVisibility(), pos: getComputedStyle(document.querySelector('#listening-form > .checkbar')).position }));
+    assert.ok(!n.kb && n.bar && n.pos === 'sticky', 'Leiste nach dem Wortblatt: ' + JSON.stringify(n));
+    // „zur nächsten leeren Lücke“: Ziel landet über der Leiste
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.tap('#listening-form .cb-prog');
+    await page.waitForTimeout(300);
+    const z = await page.evaluate(() => { const t = document.querySelector('#listening-form input.gap:focus, #listening-form .gc-o:focus') || document.activeElement; const bar = document.querySelector('#listening-form > .checkbar').getBoundingClientRect(); return { b: t.getBoundingClientRect().bottom, bar: bar.top }; });
+    assert.ok(z.b <= z.bar, 'Lücke unter der Leiste ' + JSON.stringify(z));
+    // UI13-07: eine Breite je Aufgabe (Wortkasten und freies Tippen)
+    for (const id of ['g-daje-202-053', 'g-daje-b1b2-069', 'g-daje-202-012']) {
+      await page.evaluate(id => openListening(id, false), id);
+      await page.waitForTimeout(150);
+      const w = await page.$$eval('#listening-form fieldset.q', l => l.map(f => [...new Set([...f.querySelectorAll('input.gap:not(.cell)')].map(e => Math.round(e.getBoundingClientRect().width)))].length));
+      assert.ok(w.every(k => k <= 1), `${id}: Lückenbreiten je Aufgabe ${JSON.stringify(w)}`);
+    }
+    await ctx.close();
+  });
+
+  await step('B13 UI13-11: iPhone – schlanker Kopf (‹ Titel, Fortschritt) erst, wenn der Titel aus dem Bild ist; ‹ führt zurück', async () => {
+    const { ctx, page } = await fresh({ viewport: I16, touch: true, storage: { 'daje-fokus-v1': '0' } });
+    await page.evaluate(() => openListening('g-daje-202-015', false));
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => !document.getElementById('ex-kopf') || document.getElementById('ex-kopf').hidden), true, 'Kopf schon oben sichtbar');
+    await page.evaluate(() => scrollTo(0, 900));
+    await page.waitForTimeout(250);
+    const r = await page.evaluate(() => { const k = document.getElementById('ex-kopf'); return { da: !!k && !k.hidden, t: k?.querySelector('.ex-kopf-t').textContent, h1: document.querySelector('.lesson-head h1').textContent.trim(), h: k ? Math.round(k.getBoundingClientRect().height) : 0, z: k?.querySelector('[data-ex-kopf-zurueck]').getBoundingClientRect().width }; });
+    assert.ok(r.da && r.t === r.h1 && r.h <= 50 && r.z >= 44, JSON.stringify(r));
+    await page.evaluate(() => { const el = document.querySelector('#listening-form input.gap'); el.value = 'x'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.waitForTimeout(100);
+    assert.notEqual(await page.$eval('#ex-kopf .ex-kopf-bar i', e => e.style.width), '0%', 'Fortschritt bewegt sich nicht');
+    await page.tap('#ex-kopf [data-ex-kopf-zurueck]');
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => document.body.classList.contains('in-uebung')), false, '‹ führt nicht zurück');
+    assert.equal(await page.evaluate(() => document.getElementById('ex-kopf').hidden), true, 'Kopf bleibt nach dem Verlassen');
+    // iPad: kein schlanker Kopf
+    await page.setViewportSize({ width: 834, height: 1194 });
+    await page.evaluate(() => openListening('g-daje-202-015', false));
+    await page.evaluate(() => scrollTo(0, 900));
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => document.getElementById('ex-kopf').checkVisibility()), false);
+    await ctx.close();
+  });
+
+  await step('B13 R13-17/UI12-16/UI12-18: „Text ohne Leerzeichen“ auf dem iPhone ohne Abtippen (Lösung aufdecken), am Laptop mit Feld; Kartenstreifen zweizeilig; Meldung über der Fokus-Leiste', async () => {
+    const { ctx, page } = await fresh({ viewport: SE, touch: true, storage: { 'daje-fokus-v1': '1' } });
+    await page.evaluate(() => openListening('g-daje-202-009', false));
+    await page.waitForTimeout(250);
+    const r = await page.evaluate(() => ({ feld: document.querySelector('#listening-form textarea[data-listen-answer]').checkVisibility(), hinweis: document.querySelector('.oa-handy')?.checkVisibility(), bar: document.querySelector('#listening-form > .checkbar').checkVisibility() }));
+    assert.deepEqual(r, { feld: false, hinweis: true, bar: false });
+    await page.tap('.oa-handy summary');
+    assert.match(await page.textContent('.oa-handy details > p'), /Nel nostro quartiere apre/);
+    // Kartenstreifen: höchstens zwei Zeilen sichtbar
+    await page.evaluate(() => openListening('g-daje-202-022', false));
+    await page.waitForTimeout(300);
+    const z = await page.$$eval('.mt.is-streifen .mt-pool .ix-chip-t', l => l.map(t => Math.round(t.clientHeight / parseFloat(getComputedStyle(t).lineHeight))));
+    assert.ok(z.length && z.every(n => n <= 2), 'Kartenstreifen: ' + JSON.stringify(z));
+    // Meldung weicht der Fokus-Leiste aus
+    await page.evaluate(() => openListening('g-daje-202-014', false));
+    await page.waitForTimeout(250);
+    const t = await page.evaluate(() => { const el = document.createElement('div'); document.body.append(el); toastPlace(el); const v = parseFloat(el.style.getPropertyValue('--toast-bottom')) || 0; el.remove(); return { v, nav: innerHeight - document.querySelector('#listening-form > .focus-nav').getBoundingClientRect().top }; });
+    assert.ok(t.v >= t.nav, 'Meldung unter der Fokus-Leiste ' + JSON.stringify(t));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.evaluate(() => openListening('g-daje-202-009', false));
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => document.querySelector('#listening-form textarea[data-listen-answer]').checkVisibility()), true, 'Laptop ohne Schreibfeld');
     await ctx.close();
   });
 

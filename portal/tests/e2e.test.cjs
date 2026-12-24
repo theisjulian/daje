@@ -379,9 +379,9 @@ async function step(name, fn) {
     await dp.click('#q-q2 .opt:has-text("Vanno al parco")');
     await dp.click('#q-q3 .opt:has-text("Falso")');
     // Zuordnen: Karte antippen, dann Feld; zweite Karte ziehen
-    await dp.click('#q-q4 .mt-pool [data-ix-right]:text-is("gelato al limone")');
+    await dp.click('#q-q4 .mt-pool [data-ix-right]:has(> .ix-chip-t:text-is("gelato al limone"))');
     await dp.click('#q-q4 [data-ix-slot="p1"]');
-    await dragTo(dp, '#q-q4 .mt-pool [data-ix-right]:text-is("gelato al cioccolato")', '#q-q4 [data-ix-slot="p2"]');
+    await dragTo(dp, '#q-q4 .mt-pool [data-ix-right]:has(> .ix-chip-t:text-is("gelato al cioccolato"))', '#q-q4 [data-ix-slot="p2"]');
     assert.equal(await dp.$$eval('#q-q4 [data-ix-slot] [data-ix-right]', l => l.length), 2);
     // Ordnen: antippen bzw. tauschen
     await orderItems(dp, 'q5', ['i1', 'i2', 'i3']);

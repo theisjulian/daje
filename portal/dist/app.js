@@ -144,7 +144,8 @@ function toastPlace(el) {
   const H = innerHeight;
   let bottom = 0;
   if (!document.querySelector('dialog[open]'))
-    document.querySelectorAll('.tabbar, .checkbar, .listen-checkbar, .kl-livebar, .beamer-bar, .ws-bar, .wc-bar, .teacher-bar, .session-actions').forEach(b => {
+    // Build 13 (UI12-18/UI13-18): auch Fokus-Leiste, Lücken-Leiste, Text-Blatt und Mini-Player
+    document.querySelectorAll('.tabbar, .checkbar, .listen-checkbar, .kl-livebar, .beamer-bar, .ws-bar, .wc-bar, .teacher-bar, .session-actions, #listening-form > .focus-nav, .ll-bar:not([hidden]), #ex-blatt:not([hidden]), .ex-mini:not([hidden])').forEach(b => {
       const cs = getComputedStyle(b);
       if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0 || !/fixed|sticky/.test(cs.position)) return;
       const r = b.getBoundingClientRect();

@@ -390,15 +390,16 @@ document.addEventListener('keydown', e => {
     box.after(v);
   }
 
-  /* Werkzeuge an die richtige Stelle: in die Korrigieren-Leiste, im Fokus-Modus (Leiste erst am Ende sichtbar) als
-     eigene mitlaufende Gruppe vor „Zurück/Weiter“. */
+  /* Werkzeuge an die richtige Stelle: in die Korrigieren-Leiste; im Fokus-Modus (Korrigieren-Leiste erst am Ende)
+     links IN die Aufgaben-Navigation, die dort selbst die mitlaufende untere Leiste ist (Build 13, UI13-02 – vorher
+     eine freie Kapsel, die Antworten und Knöpfe verdeckte). */
   function werkzeugOrt(form) {
     if (!form) return null;
     const bar = form.querySelector(':scope > .checkbar');
     const fokus = form.classList.contains('focus') && !form.classList.contains('at-end');
     if (!fokus && bar) return { parent: bar, vor: bar.firstChild, frei: false };
     const nav = form.querySelector(':scope > .focus-nav');
-    return nav ? { parent: form, vor: form.querySelector(':scope > .focus-open') || nav, frei: true } : bar ? { parent: bar, vor: bar.firstChild, frei: false } : null;
+    return nav ? { parent: nav, vor: nav.firstChild, frei: false } : bar ? { parent: bar, vor: bar.firstChild, frei: false } : null;
   }
 
   function sync() {
@@ -432,7 +433,7 @@ document.addEventListener('keydown', e => {
     const wz = werkzeuge();
     const ort = (textK || regelK) && werkzeugOrt(form);
     if (ort) {
-      if (wz.parentElement !== ort.parent || (ort.frei && wz.nextSibling !== ort.vor)) ort.parent.insertBefore(wz, ort.vor);
+      if (wz.parentElement !== ort.parent || wz !== ort.parent.firstChild) ort.parent.insertBefore(wz, ort.vor);
       wz.classList.toggle('is-frei', ort.frei);
       ort.parent.classList?.toggle('has-wz', !ort.frei);
       setHidden(wz.querySelector('[data-ex-blatt="text"]'), !textK);
@@ -441,7 +442,7 @@ document.addEventListener('keydown', e => {
       wz.parentElement.classList.remove('has-wz');
       wz.remove();
     }
-    form?.querySelectorAll(':scope > .checkbar.has-wz').forEach(c => c.contains(wz) || c.classList.remove('has-wz'));
+    form?.querySelectorAll(':scope > :is(.checkbar, .focus-nav).has-wz').forEach(c => c.contains(wz) || c.classList.remove('has-wz'));
     // Blatt passt nicht mehr zur Fenstergröße (Drehen): schließen.
     if (blattOffen && ((art === 'text' && !textK) || (art === 'regel' && !regelK))) schliessen(false);
     if (on) vorschau(page);
@@ -518,6 +519,178 @@ document.addEventListener('keydown', e => {
       }).observe(main, { childList: true, subtree: true });
     querPruefen();
     bald(true);
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start);
+  else start();
+}
+
+/* Build 13 (7k-b13-uebung): untere Leiste messen, Knopftext kürzen, Schreibfeld wächst mit, Ordnen „ganze Sätze“,
+   schlanker Kopf auf dem iPhone. Alles nur bei Inhaltsänderung bzw. Größenänderung, kein Scroll-Lauscher. */
+{
+  const KOMPAKT = matchMedia('(max-width: 699px)');
+  const setVar = (k, v) => document.documentElement.style.getPropertyValue(k) !== v && document.documentElement.style.setProperty(k, v);
+
+  /* Höhe der unteren Leiste für scroll-padding/scroll-margin (R13-05: nächste Lücke nie unter der Leiste). Passt
+     „Antworten korrigieren“ nicht in die Zeile (große Schrift, Übersetzung), steht „Korrigieren“ da (UI13-12). */
+  function leiste() {
+    const form = document.getElementById('listening-form');
+    if (!form) return;
+    const bar = form.querySelector(':scope > .checkbar');
+    const btn = bar?.querySelector('.button[type=submit]');
+    if (btn && btn.querySelector('.cb-lang') && bar.getClientRects().length) {
+      bar.classList.remove('cb-eng');
+      if (btn.scrollWidth > btn.clientWidth + 1) bar.classList.add('cb-eng');
+    }
+    // Abstand der Aufgabenspalte zum Fensterrand in eigenen (ggf. gezoomten) Pixeln: Die iPhone-Leiste reicht über
+    // die volle Breite (50vw stimmt bei großer Schrift nicht, #main ist dann gezoomt).
+    const fr = form.getBoundingClientRect();
+    const z = form.offsetWidth ? fr.width / form.offsetWidth : 1;
+    const rl = Math.max(0, Math.round(fr.left / z)) + 'px';
+    const rr = Math.max(0, Math.round((document.documentElement.clientWidth - fr.right) / z)) + 'px';
+    if (form.style.getPropertyValue('--ex-rand-l') !== rl) form.style.setProperty('--ex-rand-l', rl);
+    if (form.style.getPropertyValue('--ex-rand-r') !== rr) form.style.setProperty('--ex-rand-r', rr);
+    const nav = form.querySelector(':scope > .focus-nav');
+    const zahl = nav?.querySelector('.focus-count');
+    if (zahl && nav.getClientRects().length) {
+      nav.classList.remove('fn-eng');
+      if (zahl.scrollWidth > zahl.clientWidth + 1) nav.classList.add('fn-eng');
+    }
+    const fokus = form.classList.contains('focus') && !form.classList.contains('at-end');
+    const sicht = fokus ? form.querySelector(':scope > .focus-nav') : bar && !bar.hidden ? bar : null;
+    const h = sicht && sicht.getClientRects().length ? Math.round(sicht.getBoundingClientRect().height) : 0;
+    setVar('--ex-leiste-h', (h || 64) + 'px');
+  }
+
+  /* Schreibfeld wächst mit dem Text (UI13-03): kein Scrollen im Feld, die Schreibmarke bleibt im Bild. */
+  const wachsen = t => {
+    if (!t || !t.matches?.('#listening-form textarea[data-listen-answer]')) return;
+    const min = Number(t.getAttribute('rows') || 4) * 26;
+    t.style.height = 'auto';
+    t.style.height = Math.max(min, t.scrollHeight + 2) + 'px';
+  };
+  document.addEventListener('input', e => wachsen(e.target));
+  document.addEventListener('focusin', e => wachsen(e.target));
+
+  /* Ordnen (R13-15): Sätze stehen in der Reihenfolge bis zu 3 Zeilen. Ist einer länger, klappt „Ganze Sätze zeigen“
+     unter der Reihenfolge alle auf (Antippen eines Satzes legt ihn zurück, deshalb kein Aufklappen am Satz selbst). */
+  function ordnen() {
+    document.querySelectorAll('#listening-form .sq[data-ix-order]').forEach(box => {
+      const line = box.querySelector(':scope > .sq-line');
+      if (!line) return;
+      let b = box.querySelector(':scope > .sq-mehr');
+      const lang = [...line.querySelectorAll('.sq-text')].some(t => {
+        const lh = parseFloat(getComputedStyle(t).lineHeight) || 20;
+        return t.scrollHeight > lh * 3 + 4;
+      });
+      if (!lang) {
+        if (b) b.hidden = true;
+        return;
+      }
+      if (!b) {
+        b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sq-mehr';
+        b.setAttribute('aria-expanded', 'false');
+        b.innerHTML = '<span class="sq-mehr-auf">Ganze Sätze zeigen</span><span class="sq-mehr-zu" hidden>Sätze kürzer zeigen</span>';
+        line.after(b);
+      }
+      b.hidden = false;
+    });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('.sq-mehr');
+    if (!b) return;
+    const box = b.closest('.sq');
+    const auf = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(auf));
+    box.classList.toggle('sq-auf', auf);
+    b.querySelector('.sq-mehr-auf').hidden = auf;
+    b.querySelector('.sq-mehr-zu').hidden = !auf;
+  });
+
+  /* Schlanker Kopf (UI13-11, iPhone): Sobald der Übungstitel aus dem Bild ist, steht oben unter der Statusleiste
+     ‹ Titel und ein 2-px-Fortschritt – wie die kleine Navigationsleiste in iOS. Kein Scroll-Lauscher: ein
+     IntersectionObserver auf dem Titel. */
+  let kopfZiel = null;
+  let titelWeg = false;
+  const kopf = () => {
+    let k = document.getElementById('ex-kopf');
+    if (k) return k;
+    k = document.createElement('div');
+    k.id = 'ex-kopf';
+    k.className = 'ex-kopf';
+    k.hidden = true;
+    k.innerHTML =
+      '<button type="button" class="ex-kopf-zurueck" data-ex-kopf-zurueck><span aria-hidden="true">‹</span><span class="sr-only">Zurück</span></button>' +
+      '<span class="ex-kopf-t"></span><span class="ex-kopf-bar" aria-hidden="true"><i></i></span>';
+    document.body.appendChild(k);
+    return k;
+  };
+  const io = new IntersectionObserver(en => {
+    for (const e of en) if (e.target === kopfZiel) titelWeg = !e.isIntersecting && e.boundingClientRect.top < 0;
+    kopfStand();
+  });
+  function stand() {
+    const x = typeof currentLesson === 'function' ? currentLesson() : null;
+    if (!x || typeof answerUnits !== 'function' || typeof lessonProgress !== 'function') return 0;
+    try {
+      const u = answerUnits(x, lessonProgress());
+      return u.total ? Math.round((100 * u.done) / u.total) : 0;
+    } catch {
+      return 0;
+    }
+  }
+  function kopfStand() {
+    const page = document.querySelector('#main > .lesson-page');
+    const on = !!page && document.body.classList.contains('in-uebung') && KOMPAKT.matches && !document.documentElement.classList.contains('is-beamer');
+    const h1 = on ? page.querySelector('.lesson-head h1') : null;
+    if (h1 !== kopfZiel) {
+      if (kopfZiel) io.unobserve(kopfZiel);
+      kopfZiel = h1;
+      titelWeg = false;
+      if (h1) io.observe(h1);
+    }
+    const zeigen = on && !!h1 && titelWeg;
+    const k = document.getElementById('ex-kopf') || (zeigen ? kopf() : null);
+    if (!k) return;
+    if (zeigen) {
+      const t = h1.textContent.trim();
+      const te = k.querySelector('.ex-kopf-t');
+      if (te.textContent !== t) te.textContent = t;
+      te.setAttribute('lang', h1.getAttribute('lang') || 'it');
+      const back = page.querySelector('.back-link');
+      const zb = k.querySelector('[data-ex-kopf-zurueck]');
+      zb.hidden = !back;
+      if (back && zb.title !== back.textContent.trim()) zb.title = back.textContent.trim();
+      k.querySelector('.ex-kopf-bar i').style.width = stand() + '%';
+    }
+    if (k.hidden === zeigen) k.hidden = !zeigen;
+    document.documentElement.classList.toggle('ex-kopf-an', zeigen);
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest?.('[data-ex-kopf-zurueck]')) return;
+    document.querySelector('#main > .lesson-page .back-link')?.click();
+  });
+  ['input', 'change'].forEach(t => document.addEventListener(t, () => document.getElementById('ex-kopf')?.hidden === false && kopfStand()));
+
+  let raf = 0;
+  const bald = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      leiste();
+      ordnen();
+      kopfStand();
+      document.querySelectorAll('#listening-form textarea[data-listen-answer]').forEach(t => t.value && wachsen(t));
+    });
+  };
+  addEventListener('resize', bald);
+  KOMPAKT.addEventListener?.('change', bald);
+  const start = () => {
+    const main = document.getElementById('main');
+    if (main) new MutationObserver(bald).observe(main, { childList: true, subtree: true });
+    new MutationObserver(bald).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    bald();
   };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start);
   else start();
