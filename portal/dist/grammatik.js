@@ -137,7 +137,11 @@ function grOverview() {
   const hit = t => !q || (typeof dajeSuche !== 'undefined' ? dajeSuche.match(hay(t), q, t.title) : hay(t).toLocaleLowerCase().includes(q));
   const shown = grMerged(all.filter(t => (q ? true : grYear(t.band) === GR_STATE.band) && hit(t)), all);
   const units = [];
+  // Build 13 (R13-11): Sprachmittlung und Leseverstehen (ab Klasse 10) oben als eigener Abschnitt statt ganz unten
+  const abi = q || GR_STATE.band < 3 ? [] : shown.filter(t => /(?:^|-)(sprachmittlung|leseverstehen)$/.test(t.id));
+  if (abi.length) units.push({ key: 'Abitur-Training: Sprachmittlung · Leseverstehen', topics: abi, abi: true });
   shown.forEach(t => {
+    if (abi.includes(t)) return;
     const key = q && t.band ? (t.twins || grYear(t.band) === 5 ? grYearGrade(t.band) : ANNO_NAMES[t.band]) + ' · ' + t.unit : t.unit;
     let u = units.find(z => z.key === key);
     if (!u) units.push((u = { key, series: t.series, topics: [] }));
@@ -159,7 +163,7 @@ function grOverview() {
         .map(u => {
           const cards = u.topics.map(card).join('');
           if (!cards) return '';
-          return `<section class="gr-unit">${sectionHead('', u.key)}<div class="gr-topics">${cards}</div></section>`;
+          return `<section class="gr-unit${u.abi ? ' gr-abi' : ''}">${sectionHead('', u.key)}<div class="gr-topics">${cards}</div></section>`;
         })
         .join('') || '<p class="muted">In dieser Stufe gibt es hier noch keine Übungen.</p>'
     : `<p class="muted">${GR_STATE.band === 2 || GR_STATE.band === 3 ? 'Für dieses Lernjahr kommen die Grammatikübungen als Nächstes. Verben und Zahlen kannst du schon üben.' : 'Noch keine Übungen.'}</p>`;

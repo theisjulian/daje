@@ -198,7 +198,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await reset(page, 'g-it11-sprachmittlung-m1');
     assert.equal(await page.getAttribute('.reading-card', 'lang'), 'it');
     assert.equal(await page.getAttribute('#listening-form textarea', 'lang'), 'de');
-    await page.fill('#listening-form textarea', 'Die Burg liegt in Apulien bei Andria und ist achteckig gebaut.');
+    await page.fill('#listening-form textarea', 'Hallo Jonas, die Burg liegt in Apulien bei Andria und ist achteckig gebaut. Sie hat acht Türme und sechzehn Säle auf zwei Stockwerken. Wozu sie diente, ist bis heute umstritten. Seit 1996 ist sie Welterbe. Viele Grüße!'); // B13: ab 30 % des Umfangs zählt der Text als abgegeben
     await page.click('#listening-form button[type="submit"]');
     await page.waitForTimeout(200);
     const langs = await page.$$eval('#listening-form [lang]', els => els.map(e => e.getAttribute('lang')));
@@ -250,6 +250,156 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.match(await page.evaluate(() => DajeKI.apaCite({ author: 'Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)', title: 'T', date: '2026-12-13', site: 'Wikipedia', url: 'https://x' }).text), /^Wikipedia-Autorinnen und -Autoren \(Versionsgeschichte\)/);
     await ctx.close();
   });
+
+  // ===== Build 13 · Schreiben (UEBERGABE-OPUS.md 7k-b13-schreiben) =====
+  const SM = 'g-it11-sprachmittlung-m1';
+  const { ctx: c13, page: p13 } = await fresh();
+  const LANG = 'Hallo Jonas, die Burg liegt in Apulien bei Andria und ist achteckig gebaut. Sie hat acht Türme und sechzehn Säle auf zwei Stockwerken. Wozu sie diente, ist bis heute umstritten. Seit 1996 ist sie Welterbe. Viele Grüße!';
+
+  await step('B13 Auftrag vor dem Text (iPhone): Auftragskarte steht über dem Lesetext, mit Umfang und Sprung zum Feld (R13-06)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await reset(page, SM);
+    const y = await page.evaluate(() => ({ a: document.querySelector('.auftrag-card')?.getBoundingClientRect().top, r: document.querySelector('.reading-card')?.getBoundingClientRect().top }));
+    assert.ok(y.a != null && y.a < y.r, 'Auftrag vor Text: ' + JSON.stringify(y));
+    assert.match(await page.textContent('.auftrag-card'), /Umfang: 100–150 Wörter/);
+    assert.equal(await page.locator('.auftrag-card a[data-auftrag-q], .auftrag-card .auftrag-go').count() >= 1, true);
+    await ctx.close();
+  });
+
+  await step('B13 Wortzähler und zu kurzer Text: zählt mit, 2 Wörter werden nicht gespeichert, Hinweis „Noch nicht fertig“ (R13-07/08)', async () => {
+    await reset(p13, SM);
+    await p13.fill('#listening-form textarea', 'Hallo Jonas');
+    assert.match(await p13.textContent('[data-oa-zaehler]'), /^2 Wörter · Ziel 100–150$/);
+    await p13.click('#listening-form button[type="submit"]');
+    await p13.waitForTimeout(150);
+    assert.equal(await p13.locator('.oa-kurz').count(), 1);
+    assert.match(await p13.textContent('.oa-kurz'), /Noch nicht fertig\. Dein Text hat erst 2 Wörter/);
+    assert.equal(await p13.evaluate(() => !!lessonProgress().lastResult), false, 'zu kurzer Text ist nicht abgegeben');
+    await p13.click('[data-oa-trotzdem]');
+    await p13.waitForTimeout(150);
+    assert.equal(await p13.evaluate(() => !!lessonProgress().lastResult), false);
+    assert.match(await p13.textContent('.result-banner'), /Noch nicht fertig/);
+    assert.equal(await p13.locator('.oa-fb .oa-loes').count(), 1, 'Lösung zum Vergleichen sichtbar');
+  });
+
+  await step('B13 Vollständiger Text: gespeichert, Abhakliste Inhalt 40 % / Sprache 60 % bleibt nach Neuladen (R13-07, UI13-09)', async () => {
+    await reset(p13, SM);
+    await p13.fill('#listening-form textarea', LANG);
+    await p13.click('#listening-form button[type="submit"]');
+    await p13.waitForTimeout(150);
+    assert.equal(await p13.evaluate(() => !!lessonProgress().lastResult), true);
+    const t = await p13.textContent('.oa-check');
+    assert.match(t, /Inhalt und Textstruktur\s*im Abitur 40 %/);
+    assert.match(t, /Sprache\s*im Abitur 60 %/);
+    assert.doesNotMatch(await p13.textContent('.oa-fb'), /\*\*/);
+    await p13.click('[data-oa-check] >> nth=0');
+    const st = await p13.evaluate(() => JSON.parse(localStorage.getItem('daje-selbstcheck-v1') || '{}'));
+    assert.equal(Object.values(st['g-it11-sprachmittlung-m1'] || {})[0]?.[0], true, JSON.stringify(st));
+    await p13.evaluate(() => renderListening());
+    assert.equal(await p13.locator('[data-oa-check] >> nth=0').isChecked(), true);
+  });
+
+  await step('B13 Vergleich: iPhone mit Umschalter, Laptop zwei Spalten nebeneinander (UI13-09)', async () => {
+    for (const [vp, seg] of [[{ width: 393, height: 852 }, true], [{ width: 1280, height: 860 }, false]]) {
+      const { ctx, page } = await fresh({ viewport: vp, touch: vp.width < 500 });
+      await reset(page, SM);
+      await page.fill('#listening-form textarea', LANG);
+      await page.click('#listening-form button[type="submit"]');
+      await page.waitForTimeout(150);
+      assert.equal(await page.locator('.oa-seg').isVisible(), seg, 'Umschalter bei ' + vp.width);
+      const r = await page.evaluate(() => ({ m: document.querySelector('.oa-mein').getBoundingClientRect(), l: document.querySelector('.oa-loes').getBoundingClientRect() }));
+      if (seg) {
+        assert.equal(r.m.height, 0, 'iPhone: zuerst nur die Lösung');
+        await page.click('[data-oa-zeige="mein"]');
+        assert.ok(await page.locator('.oa-mein').isVisible());
+      } else assert.ok(Math.abs(r.m.top - r.l.top) < 4 && r.l.left > r.m.left, 'nebeneinander');
+      await ctx.close();
+    }
+  });
+
+  await step('B13 Leseverstehen: „Im Text zeigen“ markiert die Belegstelle (R13-10)', async () => {
+    const id = await p13.evaluate(() => contentList('grammar').find(x => /leseverstehen/.test(x.id) && x.questions.some(q => q.evidence))?.id);
+    assert.ok(id, 'Leseverstehen mit Beleg');
+    await reset(p13, id);
+    await p13.evaluate(() => checkListening(true));
+    await p13.waitForTimeout(150);
+    if (!(await p13.locator('[data-im-text]').count())) {
+      await p13.evaluate(() => { const s = lessonProgress(); s.checked = true; renderListening(); });
+    }
+    assert.ok((await p13.locator('[data-im-text]').count()) >= 1, 'Knopf Im Text zeigen');
+    await p13.click('[data-im-text] >> nth=0');
+    await p13.waitForTimeout(250);
+    assert.ok((await p13.locator('.reading-card mark.evid-mark').count()) >= 1, 'Markierung im Text');
+  });
+
+  await step('B13 Schreibleiste über der Tastatur (iPhone): Wortzähler, Text-Knopf, Fokus bleibt im Feld (R13-09, UI13-04)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await reset(page, SM);
+    await page.focus('#listening-form textarea');
+    await page.keyboard.type('Ciao a tutti');
+    await page.setViewportSize({ width: 393, height: 516 });
+    await page.waitForTimeout(400);
+    const bar = await page.evaluate(() => { const b = document.querySelector('.ll-bar'); return b && { cls: b.className, vis: getComputedStyle(b).display !== 'none' && !b.hidden, wc: b.querySelector('.ll-wc')?.textContent }; });
+    assert.ok(bar && bar.vis && /is-schreib/.test(bar.cls), JSON.stringify(bar));
+    assert.match(bar.wc, /^3 \/ 100–150 Wörter$/);
+    const txt = page.locator('.ll-bar [data-ex-blatt]');
+    if (await txt.count() && await txt.isVisible()) {
+      await txt.click();
+      await page.waitForTimeout(300);
+      assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'TEXTAREA', 'Fokus bleibt im Feld');
+    }
+    await ctx.close();
+  });
+
+  await step('B13 Lösungsblatt: Markdown gerendert, Lesetext nicht wiederholt; Aufgabenblatt: Auftrag vor dem Text (R13-03, R13-14, R13-06)', async () => {
+    const r = await p13.evaluate(() => {
+      portalAudience = 'teach';
+      const sheets = [['g-it11-sprachmittlung-m1', 'g-it11-sprachmittlung-m2']];
+      const l = wsSheetHTML(sheets, 1, { title: 'T' }), a = wsSheetHTML(sheets, 0, { title: 'T' });
+      portalAudience = 'learn';
+      return { stars: (l.match(/\*\*/g) || []).length, lr: (l.match(/hb-reading/g) || []).length, ref: (l.match(/hb-textref/g) || []).length, ar: (a.match(/hb-reading/g) || []).length, order: a.indexOf('hb-auftrag') > -1 && a.indexOf('hb-auftrag') < a.indexOf('hb-reading') };
+    });
+    assert.deepEqual(r, { stars: 0, lr: 0, ref: 2, ar: 2, order: true });
+  });
+
+  await step('B13 Klasse 12: Startseite mit Karte Abitur-Training, Grammatik zeigt Sprachmittlung/Leseverstehen zuerst (R13-11)', async () => {
+    const { ctx, page } = await fresh({ storage: { 'daje-jahrgang-v1': JSON.stringify({ klasse: 12 }) } });
+    await page.evaluate(() => nav('start'));
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator('.abi-karte').count(), 1);
+    assert.match(await page.textContent('.abi-karte'), /Klasse 12.*Abitur-Training.*Sprachmittlung.*Leseverstehen/s);
+    await page.evaluate(() => { GR_STATE.topic = null; GR_STATE.band = 5; GR_STATE.query = ''; nav('grammatik'); });
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => document.querySelector('.gr-unit .sec-head h2')?.textContent), 'Abitur-Training: Sprachmittlung · Leseverstehen');
+    await ctx.close();
+    const { ctx: c2, page: p2 } = await fresh({ storage: { 'daje-jahrgang-v1': JSON.stringify({ klasse: 8 }) } });
+    await p2.evaluate(() => nav('start'));
+    await p2.waitForTimeout(200);
+    assert.equal(await p2.locator('.abi-karte').count(), 0, 'Klasse 8: keine Abitur-Karte');
+    await c2.close();
+  });
+
+  await step('B13 Lehrkraft/Beamer: Musterlösung direkt unter dem Auftrag, Hinweis „noch nicht fachlich geprüft“ (R13-12/13)', async () => {
+    const { ctx, page } = await fresh();
+    await page.evaluate(id => { portalAudience = 'teach'; document.documentElement.dataset.audience = 'teach'; openListening(id, false); }, SM);
+    await page.waitForTimeout(200);
+    await page.evaluate(() => document.querySelector('[data-portal="toggle-key"]')?.click());
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => { const k = document.querySelector('.q-key.oa-key'); const o = document.querySelector('#listening-form .oa-schreib'); return { k: !!k, before: !!(k && o && (k.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING)), d: document.querySelector('.draftbar')?.textContent || '' }; });
+    assert.ok(r.k && r.before, JSON.stringify(r));
+    assert.match(r.d, /noch nicht fachlich geprüft/);
+    await ctx.close();
+  });
+
+  await step('B13 Quellenseite: echte Texte mit Lizenz, eigene Übungstexte offen benannt (R13-18)', async () => {
+    await p13.evaluate(() => nav('quellen'));
+    await p13.waitForTimeout(200);
+    const t = await p13.evaluate(() => document.body.textContent);
+    assert.match(t, /Wikipedia \(Lizenz CC BY-SA 4\.0\)/);
+    assert.match(t, /cultura\.gov\.it.*CC BY 3\.0/s);
+    assert.match(t, /als eigener Text gekennzeichnet/);
+  });
+  await c13.close();
 
   await browser.close();
   server.close();

@@ -630,6 +630,12 @@ function printSources(x, L) {
     .filter(Boolean)
     .map(c => (L === 'it' ? SRC_IT.reduce((t, [re, to]) => t.replace(re, to), c) : c.replace(/^Eigene Übung \(daje\)\.?/, 'Übung von daje')));
 }
+const WS_TEXTREF = { it: 'Testo: vedi la scheda di lavoro', en: 'Text: see the worksheet', fr: 'Texte : voir la fiche de travail', es: 'Texto: ver la ficha de trabajo', de: 'Text: siehe Arbeitsblatt' };
+/* Build 13 (R13-03): Erklärung im Lösungsblatt gesetzt wie in der App (**fett** → fett), Prüfpunkte als Liste. */
+function hbExHTML(x, q, L) {
+  const sc = typeof selbstcheckHTML === 'function' ? selbstcheckHTML(x, q, { lesen: true, blatt: L === 'de' ? 'de' : L === 'it' ? 'it' : '' }) : '';
+  return sc ? `<div class="hb-ex hb-sc-list">${sc}</div>` : `<p class="hb-ex">${rich(visibleText(q.explanation))}</p>`;
+}
 function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
   const lists = sheets.map(s => s.map(id => (typeof id === 'string' ? findTask(id) : id)).filter(Boolean)).filter(s => s.length);
   const all = lists.flat();
@@ -658,7 +664,11 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
             const sec = all.length === 1 ? '' : `<li class="hb-phase hb-ex-title"><span class="hb-exn">${exN}</span>${esc(plainRich(x.title))}${x.grammar ? `<small>${esc(x.grammar.topicTitle)}</small>` : ''}</li>`;
             const r = rule && x.grammar?.rule && !sol && !ruleShown.has(x.grammar.topic) && ruleShown.add(x.grammar.topic) ? `<li class="hb-rule"><b>${esc(w[4])}</b>${ruleHTML(x.grammar.rule, x.language)}</li>` : '';
             const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note"><b>${esc(w[3])}:</b> ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}</li>` : '';
-            const reading = sol === 2 ? '' : hbReading(x);
+            // Build 13 (R13-14): Das Lösungsblatt wiederholt den Ausgangstext nicht (Papier), es verweist aufs Arbeitsblatt.
+            const reading = sol === 2 ? '' : sol && x.reading ? `<li class="hb-note hb-textref">${esc(WS_TEXTREF[L] || WS_TEXTREF.de)}${multi ? ` (${exN})` : ''}</li>` : hbReading(x);
+            // Build 13 (R13-06): Sprachmittlung (ein Schreibauftrag zu einem Lesetext): erst der Auftrag, dann der Text,
+            // dann die Schreiblinien – „Leggi prima il compito“.
+            const auftragZuerst = !sol && x.reading && x.questions.length === 1 && x.questions[0].type === 'open_answer';
             const qs = x.questions
               .map((q, qi) => {
                 no++;
@@ -668,10 +678,11 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
                 if (sol === 2) keyRows.push({ no: multi ? exN + sub : no, q });
                 const m = q.prompt.match(QUESTION_PHASE);
                 const prompt = m ? q.prompt.slice(m[0].length) : q.prompt;
-                return `<li class="hb-q${multi && !sub ? ' hb-q-solo' : ''}"${multi && x.questions.length > 1 ? ` data-exg="${k}-${exN}"` : ''}>${hbHead(x, q, sub, t, prompt)}${hbBody(q, t, !!sol)}${sol && q.explanation ? `<p class="hb-ex">${esc(visibleText(q.explanation))}</p>` : ''}</li>`;
+                if (auftragZuerst) return `<li class="hb-auftrag${multi && !sub ? ' hb-q-solo' : ''}">${hbHead(x, q, sub, t, prompt)}</li>${reading}<li class="hb-q hb-schreiblinien">${hbBody(q, t, false)}</li>`;
+                return `<li class="hb-q${multi && !sub ? ' hb-q-solo' : ''}"${multi && x.questions.length > 1 ? ` data-exg="${k}-${exN}"` : ''}>${hbHead(x, q, sub, t, prompt)}${hbBody(q, t, !!sol)}${sol && q.explanation ? hbExHTML(x, q, L) : ''}</li>`;
               })
               .join('');
-            return sol === 2 ? '' : sec + r + link + reading + qs;
+            return sol === 2 ? '' : sec + r + link + (auftragZuerst ? '' : reading) + qs;
           })
           .join('')
       );

@@ -442,6 +442,10 @@ function checkListening() {
     toast('Noch nichts ausgefüllt. Fülle zuerst etwas aus, dann zeigt daje dir, was schon stimmt.');
     return;
   }
+  // Build 13 (R13-08): Ein Text mit 2 Wörtern ist bei einer Sprachmittlung mit Umfang (≈ 100 Wörter) nicht abgegeben.
+  // Unter 30 % des Umfangs: Hinweis am Feld, nichts gespeichert; „Trotzdem vergleichen“ zeigt die Lösung als „Noch nicht fertig“.
+  const kurz = !lehrkraft && typeof oaZuKurz === 'function' ? oaZuKurz(x, s) : null;
+  if (kurz && typeof oaKurzHinweis === 'function') return oaKurzHinweis(kurz);
   const unfertig = !!fill && fill.total > 3 && fill.done < fill.total / 2;
   s.checked = true;
   retryKeep = null;
