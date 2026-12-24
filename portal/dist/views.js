@@ -213,12 +213,31 @@ function nextGrammar(limit = 3) {
       .sort((a, b) => (kern.includes(a) ? 0 : 1) - (kern.includes(b) ? 0 : 1) || (kern.includes(a) ? kern.indexOf(a) - kern.indexOf(b) : order[a.grammar.difficulty] - order[b.grammar.difficulty]));
     if (!open.length) continue;
     const tried = t.items.filter(x => L[x.id]?.lastResult?.total || lessonStatus(x).done).length;
-    (tried >= 3 ? later : fresh).push(open[0]);
+    // Build 15 (L15-04): ein Thema rückt erst nach hinten, wenn sein Kern geschafft ist (vorher blieb der Kern halb liegen)
+    const kernOffen = kern.some(x => !lessonStatus(x).done && !(ohneEA && grEA(x)));
+    (tried >= 3 && !kernOffen ? later : fresh).push(open[0]);
   }
   const front = fresh.slice(0, Math.min(3, fresh.length));
   const day = Math.floor(Date.parse(nowDate()) / 864e5);
   const turn = front.length ? day % front.length : 0;
   return [...front.slice(turn), ...front.slice(0, turn), ...fresh.slice(front.length), ...later].slice(0, limit);
+}
+/* Build 15 (L15-04): nächster offener Kern-Schritt des zuletzt geübten Themas im eigenen Lernjahr („-are: 4 von 5“). */
+function naechsterKernSchritt(p) {
+  if (typeof grTopics !== 'function' || typeof grKern !== 'function' || lernSprache() !== 'it') return null;
+  const band = typeof GR_STATE !== 'undefined' ? GR_STATE.band || 1 : 1;
+  const ohneEA = typeof grSkipEA === 'function' && grSkipEA();
+  const topics = grTopics().filter(t => grYear(t.band) === grYear(band) && !(ohneEA && grTopicEA(t)) && !/(?:^|-)(sprachmittlung|leseverstehen|formen)$/.test(t.id));
+  const seen = new Set();
+  for (const h of p.history || []) {
+    if (h.id === 'gr-gemischt' || seen.has(h.id)) continue;
+    seen.add(h.id);
+    const t = topics.find(z => z.items.some(x => x.id === h.id));
+    if (!t) continue;
+    const next = grKern(t).find(x => !lessonStatus(x).done && !(ohneEA && grEA(x)));
+    if (next) return next;
+  }
+  return null;
 }
 /* Wiederholung (LP-8, verteiltes Üben): ein Grammatikthema, das vor 7–28 Tagen zuletzt geübt wurde, bevorzugt mit
    dem schwächsten Ergebnis. Geöffnet wird eine noch nicht gelöste Übung des Themas, sonst die schwächste. */
@@ -239,7 +258,10 @@ function reviewGrammar() {
     if (!best || pc < best.pc) best = { t, pc, done };
   }
   if (!best) return null;
-  const open = best.t.items.find(x => !L[x.id]?.lastResult);
+  // Build 15 (L15-04): zuerst der nächste offene Kern-Schritt des Themas – sonst stünde dasselbe Thema auf der Startseite
+  // zweimal (Hauptkarte „Wiederholen“ und „Als Nächstes · Kern 3 von 5“) mit verschiedenen Übungen.
+  const offen = x => !L[x.id]?.lastResult && !(ohneEA && grEA(x));
+  const open = (typeof grKern === 'function' ? grKern(best.t).find(offen) : null) || best.t.items.find(offen);
   const weakest = [...best.done].sort((a, b) => L[a.id].lastResult.correct / L[a.id].lastResult.total - L[b.id].lastResult.correct / L[b.id].lastResult.total)[0];
   return open || weakest;
 }
@@ -329,6 +351,8 @@ function weiterKarte(p, lang) {
 /* Grammatik oder Hörübung: die zuletzt geöffnete, solange sie nicht fertig ist. frisch: nur von heute oder gestern (R10-07). */
 function weiterLektion(p, lang, frisch) {
   for (const h of p.history) {
+    // Build 15 (L15-03): „Gemischt wiederholen“ ist eine Tagesrunde, kein Weitermachen (am nächsten Tag gibt es sie nicht mehr)
+    if (h.id === 'gr-gemischt') continue;
     const x = findTask(h.id);
     if (!x || x.language !== lang) continue;
     const st = lessonStatus(x);
@@ -508,10 +532,14 @@ function learnerHome(list, p) {
   const reviewUp = review && review !== recent && !(main && main.review);
   // R10-07: eine ältere angefangene Grammatikübung steht als erste Karte hier statt als Hauptkarte
   const begun = lang === 'it' && !recent ? weiterAngefangen(p, lang) : null;
-  const gram = (begun ? [begun] : [])
-    .concat(reviewUp && review !== begun ? [review] : [])
-    .concat(nextGrammar(3).filter(x => x !== recent && x !== begun && (!review || x.grammar.topic !== review.grammar.topic) && (!begun || x.grammar.topic !== begun.grammar.topic)))
-    .slice(0, 2);
+  // Build 15 (L15-03/L15-04, „eine Empfehlung“): feste Plätze. Platz 1 = Neues: eine angefangene Übung, sonst der nächste
+  // offene Kern-Schritt des zuletzt geübten Themas, sonst das nächste Thema. Platz 2 = höchstens eine Wiederholung:
+  // „Gemischt wiederholen“ ODER ein Thema von früher (nicht beides). Keine zweite neue Karte.
+  const kernNext = lang === 'it' ? naechsterKernSchritt(p) : null;
+  const neu = [begun, kernNext, ...nextGrammar(3)].find(x => x && x !== recent && x !== review && x.id !== 'gr-gemischt') || null;
+  const gg0 = lang === 'it' && typeof ggAngebot === 'function' ? ggAngebot() : null;
+  const wieder = gg0 ? null : reviewUp && review !== neu ? review : null;
+  const gram = [neu, wieder].filter(Boolean);
   const exToday = typeof uebDay === 'function' ? uebDay(nowDate()) : 0;
   // Klasse 8 (1. Lernjahr): nur Hörübungen auf A1 vorschlagen (S9-23); alle bleiben unter „Hörverstehen“ erreichbar
   const lj = typeof klassenLernjahr === 'function' ? klassenLernjahr() : 0;
@@ -521,9 +549,16 @@ function learnerHome(list, p) {
     .filter(x => x !== recent)
     .slice(0, 3);
   // Build 14 (D14-07): „Gemischt wiederholen“ als erste Karte unter „Als Nächstes“ (kein neuer Menüpunkt), höchstens einmal am Tag
-  const gg = lang === 'it' && typeof ggAngebot === 'function' ? ggAngebot() : null;
-  const gramGrid = () => `<div class="next-grid">${gg ? ggKarteHTML(gg) : ''}${gram.slice(0, gg ? 1 : 2).map(gramCard).join('')}</div>`;
-  const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === begun ? 'Angefangen' : x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
+  const gg = gg0;
+  const gramGrid = () => `<div class="next-grid">${gram.slice(0, 1).map(gramCard).join('')}${gg ? ggKarteHTML(gg) : gram.slice(1).map(gramCard).join('')}</div>`;
+  // Kern-Stand auf der Karte („Kern 4 von 5“) statt der Stufe; Wiederholung mit Grund ohne Trefferquote
+  const kernStand = x => {
+    const t = typeof grTopics === 'function' && typeof grKern === 'function' ? grTopics().find(z => z.items.includes(x)) : null;
+    const k = t ? grKern(t) : [];
+    const i = k.indexOf(x);
+    return i >= 0 ? `Kern ${i + 1} von ${k.length}` : GRAMMAR_LEVELS[x.grammar.difficulty] || '';
+  };
+  const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === begun ? 'Angefangen' : x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(x === review ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : kernStand(x))}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
   const line = fresh
     ? 'Grammatik, Wortschatz, Verben und Hörverstehen. In deinem Tempo.'
     : doneToday >= goal
@@ -921,11 +956,21 @@ function nearMap(q, parts, value) {
    (Zeitangabe, Demonstrativ, Agens, ersetztes Nomen) nicht. Nennt die Regel, nicht die ganze Lösung (erst Hinweis, dann Lösung). */
 function scHintHTML(it, chk, lang) {
   if (!chk.reject && !chk.missing) return '';
-  const was = it.hint
+  // Build 15 (L15-01): Der Tipp nennt eine Regel. Er erscheint nur, wenn genau sie verletzt ist – bei einem verbotenen
+  // Wort nur, wenn der Tipp dieses Wort nennt („domani → il giorno dopo“), bei einem fehlenden Pflichtteil nur, wenn der
+  // Tipp diesen Teil nennt bzw. (Agens „da …“) von „da“ spricht. Sonst die neutrale, genaue Angabe.
+  const bareW = s => String(s || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, "'");
+  const nennt = w => new RegExp('(^|[^\\p{L}])' + bareW(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^\\p{L}]|$)', 'u').test(bareW(it.hint));
+  const teil = chk.missingPart ? String(chk.missingPart).split('|').map(t => t.trim()) : [];
+  const agens = teil.some(t => /^(da|dal|dallo|dalla|dall|dai|dagli|dalle)\b/i.test(bareW(t)));
+  const tippPasst = !!it.hint && (chk.reject ? nennt(chk.reject) : teil.some(nennt) || (agens && nennt('da')));
+  const was = tippPasst
     ? `<span lang="${esc(lang)}">${rich(it.hint)}</span>`
     : chk.reject
       ? `<span lang="${esc(lang)}">«${esc(chk.reject)}»</span> <span>passt im umgeformten Satz nicht mehr.</span>`
-      : '<span>Ein Teil der Umformung fehlt noch.</span>';
+      : teil.length && !agens
+        ? `<span lang="${esc(lang)}">«${esc(teil[0])}»</span> <span>gehört auch in den Satz.</span>`
+        : '<span>Ein Teil der Umformung fehlt noch.</span>';
   return `<p class="sc-hint"><b>Achte auf:</b> ${was}</p>`;
 }
 const NEAR_TEXT = { accent: 'Prüfe den Akzent.', typo: 'Ein Buchstabe stimmt noch nicht.' };
@@ -984,14 +1029,18 @@ function wortZahl(t) {
    kein Ziel. */
 function wortZiel(q) {
   if (!q || q.type !== 'open_answer') return null;
-  const re = /(?:circa|etwa|ca\.)\s*(\d{2,3})(?:\s*[–-]\s*(\d{2,3}))?\s*(?:parole|Wörter|words|mots)/i;
+  // Build 15 (L15-05): auch „180–240 parole“ / „in 130–170 parole“ ohne „circa“ und „non più di 50 parole“ (nur Obergrenze)
+  const re = /(?:(?:circa|etwa|ca\.)\s*(\d{2,3})(?:\s*[–-]\s*(\d{2,3}))?|\b(\d{2,3})\s*[–-]\s*(\d{2,3}))\s*(?:parole|Wörter|words|mots)/i;
   const m = re.exec(String(q.prompt || '')) || re.exec(String(q.promptHelp || ''));
-  if (!m) return null;
-  const min = Number(m[1]),
-    max = Number(m[2] || m[1]);
+  if (!m) {
+    const hm = /(?:non più di|höchstens|al massimo|massimo)\s*(\d{2,3})\s*(?:parole|Wörter)/i.exec(String(q.prompt || '') + ' ' + String(q.promptHelp || ''));
+    return hm ? { min: 0, max: Number(hm[1]) } : null;
+  }
+  const min = Number(m[1] || m[3]),
+    max = Number(m[2] || m[4] || m[1] || m[3]);
   return min > 0 && max >= min ? { min, max } : null;
 }
-const zielText = z => (z.min === z.max ? `Ziel ca. ${z.min}` : `Ziel ${z.min}–${z.max}`);
+const zielText = z => (z.min === z.max ? `Ziel ca. ${z.min}` : z.min === 0 ? `höchstens ${z.max}` : `Ziel ${z.min}–${z.max}`);
 /* Stand des eigenen Textes: kurz (< 30 % des Mindestumfangs, zählt nicht als abgegeben), ok (70 % … 130 %), lang. */
 function wortStand(n, z) {
   if (!z) return '';
@@ -999,21 +1048,28 @@ function wortStand(n, z) {
   if (n > z.max * 1.3) return 'lang';
   return n >= z.min * 0.7 ? 'ok' : '';
 }
+/* Build 15 (L15-14): eine Schreibweise für beide Zähler (unter dem Feld und in der Schreibleiste): „12 / 70–100 Wörter“. */
 function wortZaehlerText(n, z) {
-  const w = n === 1 ? '1 Wort' : n + ' Wörter';
-  return z ? `${w} · ${zielText(z)}` : w;
+  if (!z) return n === 1 ? '1 Wort' : n + ' Wörter';
+  return `${n} / ${z.min === z.max ? 'ca. ' + z.min : z.min === 0 ? 'höchstens ' + z.max : z.min + '–' + z.max} Wörter`;
 }
 function wortZaehlerHTML(q, value) {
   const z = wortZiel(q);
   const n = wortZahl(value);
   return `<p class="oa-zaehler${wortStand(n, z) ? ' is-' + wortStand(n, z) : ''}" data-oa-zaehler="${esc(q.id)}" aria-live="polite">${wortZaehlerText(n, z)}</p>`;
 }
-/* Zu kurz zum Abgeben? (Sprachmittlung mit Umfang, Lernende) → { q, n, z } der ersten zu kurzen Antwort */
+/* Build 15 (L15-05): Schreibfeld mit Zähler und Mindestumfang – Sprachmittlung/Leseverstehen und jede freie
+   Grammatik-Schreibaufgabe, deren Auftrag einen Umfang nennt („180–240 parole“). Ohne Umfang: unverändert. */
+function schreibFeld(x, q) {
+  return !!schreibArt(x) || (!!x && x.kind === 'grammar' && q?.type === 'open_answer' && !!wortZiel(q));
+}
+/* Zu kurz zum Abgeben? (freie Aufgabe mit Umfang, Lernende) → { q, n, z } der ersten zu kurzen Antwort */
 function oaZuKurz(x, s) {
-  if (!schreibArt(x)) return null;
+  if (!x || x.kind !== 'grammar') return null;
   for (const q of x.questions) {
+    if (!schreibFeld(x, q)) continue;
     const z = wortZiel(q);
-    if (!z) continue;
+    if (!z || !z.min) continue;
     const n = wortZahl(s.answers[q.id]);
     if (wortStand(n, z) === 'kurz') return { q, n, z, min: Math.ceil(z.min * 0.3) };
   }
@@ -1229,6 +1285,14 @@ document.addEventListener('click', e => {
     const v = z.closest('.oa-vergleich');
     v.dataset.oaZeigt = z.dataset.oaZeige;
     v.querySelectorAll('[data-oa-zeige]').forEach(b => b.setAttribute('aria-pressed', String(b === z)));
+    return;
+  }
+  // Build 15 (L15-10): „Ganzer Auftrag“ in der Aufgabe springt zur Auftragskarte oben (kein Hash-Wechsel)
+  if (e.target.closest?.('[data-auftrag-oben]')) {
+    e.preventDefault();
+    const card = document.querySelector('.lesson-page .auftrag-card');
+    card?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (card) card.setAttribute('tabindex', '-1'), card.focus({ preventScroll: true });
     return;
   }
   const a = e.target.closest?.('[data-auftrag-q]');
@@ -1454,12 +1518,12 @@ function questionHTML(x, q, index, state) {
         const val = ownPart(parts, it.id) ? parts[it.id] : '';
         // Build 14 (D14-01): auch verbotene/fehlende Teile (domani → il giorno dopo, Agens mit „da“) zählen
         const chk = TheisContent.completionCheck ? TheisContent.completionCheck(it, val) : { ok: it.acceptedAnswers.some(a => TheisContent.containsKey(val, a, it.start)) };
-        return `<label class="sc-row${mark(chk.ok)}"><span class="sc-start" lang="${x.language}">${esc(it.start)}</span><input class="sc-input" data-listen-part="${q.id}" data-part="${it.id}" value="${esc(val)}" maxlength="200" lang="${x.language}" autocomplete="off" autocorrect="off" aria-label="Satz ${n + 1} ergänzen"></label>${state.checked && !chk.ok && val ? scHintHTML(it, chk, x.language) : ''}`;
+        return `<label class="sc-row${mark(chk.ok)}"><span class="sc-start" lang="${x.language}">${rich(it.start)}</span><textarea class="sc-input" rows="1" data-listen-part="${q.id}" data-part="${it.id}" maxlength="200" lang="${x.language}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Satz ${n + 1} ergänzen">${esc(val)}</textarea></label>${state.checked && !chk.ok && val ? scHintHTML(it, chk, x.language) : ''}`;
       })
       .join('');
   else if (q.type === 'open_answer') {
     // Build 12: Antwortsprache kann von der Paketsprache abweichen (Sprachmittlung IT→DE: Antwort auf Deutsch).
-    field = schreibArt(x)
+    field = schreibFeld(x, q)
       ? // Build 13: Schreibfeld mit Wortzähler („54 Wörter · Ziel ca. 100“), Antwortsprache im Namen, wächst mit
         `<label class="field answer-field oa-schreib"><span>Deine Antwort${schreibArt(x) === 'sprachmittlung' ? ` <small>${{ de: '(auf Deutsch)', it: '(auf Italienisch)' }[q.answerLanguage || x.language] || '(' + esc(portalLang(q.answerLanguage || x.language)) + ')'}</small>` : ''}</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${esc(q.answerLanguage || x.language)}" autocorrect="off" spellcheck="false" aria-describedby="oa-z-${esc(q.id)}">${esc(value)}</textarea></label>${wortZaehlerHTML(q, value).replace('<p ', `<p id="oa-z-${esc(q.id)}" `)}`
       : `<label class="field answer-field"><span>Deine Antwort</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${esc(q.answerLanguage || x.language)}" autocorrect="off" spellcheck="false">${esc(value)}</textarea></label>`;
@@ -1498,8 +1562,14 @@ function questionHTML(x, q, index, state) {
   const promptHTML = deFirst
     ? `<div class="q-prompt" lang="de">${esc(q.promptHelp)}</div><div class="q-prompt-ziel" lang="${esc(x.language)}">${rich(prompt)}</div>`
     : `<div class="q-prompt">${rich(prompt)}</div>`;
-  return `<fieldset class="q${index === focusIndex ? ' is-current' : ''}" id="q-${esc(q.id)}" data-index="${index}"><legend class="sr-only">Frage ${index + 1}: ${deFirst ? `<span lang="de">${esc(q.promptHelp)}</span>` : `<span lang="${esc(x.language)}">${esc(plainRich(q.prompt))}</span>`}</legend>
-    <div class="q-head" aria-hidden="true"><span class="q-num">${index + 1}</span><div><div class="q-type">${phase ? `<span class="q-phase">${esc(phase[1])}</span>` : ''}${LISTENING_FORMAT_LABELS[q.type]}</div>${promptHTML}</div></div>
+  // Build 15 (L15-10): Sprachmittlung – der Auftrag steht auf dem iPhone schon ganz oben (auftragHTML). In der Aufgabe
+  // dann nur ein kurzer Verweis „Auftrag oben · 70–100 Wörter“; wo die Karte fehlt (iPad/Laptop mit Textspalte), bleibt der
+  // ganze Auftrag hier (CSS „Build 15 · Lernpfad“).
+  const ref = schreibArt(x) === 'sprachmittlung' && q.type === 'open_answer' && x.questions.find(z => z.type === 'open_answer') === q;
+  const zRef = ref ? wortZiel(q) : null;
+  const refHTML = ref ? `<p class="auftrag-ref"><span>Auftrag oben${zRef ? ` · ${zRef.min === zRef.max ? 'ca. ' + zRef.min : zRef.min + '–' + zRef.max} Wörter` : ''}</span> <a href="#auftrag-h" data-auftrag-oben>Ganzer Auftrag</a></p>` : '';
+  return `<fieldset class="q${index === focusIndex ? ' is-current' : ''}${ref ? ' hat-auftrag' : ''}" id="q-${esc(q.id)}" data-index="${index}"><legend class="sr-only">Frage ${index + 1}: ${deFirst ? `<span lang="de">${esc(q.promptHelp)}</span>` : `<span lang="${esc(x.language)}">${esc(plainRich(q.prompt))}</span>`}</legend>
+    <div class="q-head" aria-hidden="true"><span class="q-num">${index + 1}</span><div><div class="q-type">${phase ? `<span class="q-phase">${esc(phase[1])}</span>` : ''}${LISTENING_FORMAT_LABELS[q.type]}</div>${promptHTML}</div></div>${refHTML}
     ${q.promptHelp && !deFirst ? helpToggleHTML(q.promptHelp) : ''}${q.type === 'open_answer' ? key : ''}<div class="q-options">${field}</div>${q.type === 'open_answer' ? '' : key}${feedback}</fieldset>`;
 }
 /* Build 12 (FD-03 a): Grammatikaufgabe ohne eigene Erklärung, falsch oder teilweise richtig → Verweis auf den Merkkasten
@@ -1683,7 +1753,8 @@ document.addEventListener('click', e => {
 });
 /* Eingabetaste in einer Lücke: zur nächsten Lücke springen (auch in die nächste Aufgabe), nie abgeben.
    Nach der letzten Lücke schließt sich die Tastatur; abgegeben wird nur mit dem Knopf. */
-const TEXT_INPUT = 'input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([readonly])';
+// Build 15 (L15-09): Satz-Umformungen sind einzeilige, mitwachsende Textfelder (textarea.sc-input) – Eingabetaste wie bei Lücken.
+const TEXT_INPUT = 'input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([readonly]), textarea.sc-input:not([readonly])';
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.isComposing || !e.target.matches?.(TEXT_INPUT) || !e.target.closest('#listening-form')) return;
   e.preventDefault();
@@ -1902,10 +1973,12 @@ function stepsHTML(x, state) {
     const u = answerUnits(x, state);
     return `<span class="qprog-fill" style="width:${u.total ? Math.round((100 * u.done) / u.total) : 0}%"></span>`;
   }
+  // Build 15 (L15-17): Segmente nur als Anzeige (Leiste aria-hidden, Segmente nicht per Tab erreichbar) – keine 5-px-Links
+  // für VoiceOver; ein Mausklick springt weiter, die Navigation läuft über ‹ ›.
   return x.questions
     .map(
       (q, i) =>
-        `<a class="qstep ${String(state.answers[q.id] ?? '').trim() ? 'is-done' : ''}${i === focusIndex ? ' is-current' : ''}" href="#q-${esc(q.id)}" aria-label="Frage ${i + 1}"></a>`
+        `<a class="qstep ${String(state.answers[q.id] ?? '').trim() ? 'is-done' : ''}${i === focusIndex ? ' is-current' : ''}" href="#q-${esc(q.id)}" tabindex="-1"></a>`
     )
     .join('');
 }
@@ -2164,7 +2237,7 @@ function renderListening(preview = false) {
         ${teacher && !preview ? teacherNotesHTML(x) : ''}
         <div class="tasks-head"><h2>${teacher || gram ? 'Aufgaben' : 'Was hast du verstanden?'}</h2><span id="listen-answer-count">${answerCountText(x, state)}</span></div>
         ${!teacher && x.questions.length > 1 ? `<div class="view-switch" role="group" aria-label="Darstellung der Aufgaben"><button type="button" data-focus="on" aria-pressed="${focus}">Eine nach der anderen</button><button type="button" data-focus="off" aria-pressed="${!focus}">Alle auf einmal</button></div>` : ''}
-        <div class="qsteps${x.questions.length < 2 ? ' is-single' : ''}" id="qsteps" ${x.questions.length < 2 ? 'aria-hidden="true"' : 'role="navigation" aria-label="Zu einer Aufgabe springen"'}>${stepsHTML(x, state)}</div>
+        <div class="qsteps${x.questions.length < 2 ? ' is-single' : ''}" id="qsteps" aria-hidden="true">${stepsHTML(x, state)}</div>
         ${resultBanner(x, state)}
         <form id="listening-form" class="${focus ? 'focus' : ''}${focus && focusIndex === x.questions.length - 1 ? ' at-end' : ''}" novalidate>
           ${(() => {

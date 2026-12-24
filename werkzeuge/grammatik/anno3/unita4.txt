@@ -82,8 +82,8 @@ Sara: «Ho visitato Matera.» → Sara ha detto che … | aveva visitato Matera 
 Davide: «Andrò a vivere a Bologna.» → Davide ha detto che … | sarebbe andato a vivere a Bologna | Davide ha detto che sarebbe andato a vivere a Bologna.
 La prof: «Aprite il libro!» → La prof ha detto agli studenti di … | aprire il libro | La prof ha detto agli studenti di aprire il libro.
 Giulia: «Mia zia abita a Napoli.» → Giulia ha detto che … | sua zia abitava a Napoli | Giulia ha detto che sua zia abitava a Napoli.
-Matteo: «Ieri ho perso l’autobus.» → Matteo ha detto che … | il giorno prima aveva perso l’autobus/aveva perso l’autobus il giorno prima/il giorno precedente aveva perso l’autobus/aveva perso l’autobus il giorno precedente | Matteo ha detto che il giorno prima aveva perso l’autobus. | nicht: ieri | tipp: ieri → il giorno prima
-I nonni: «Domani partiremo presto.» → I nonni hanno detto che … | il giorno dopo sarebbero partiti presto/sarebbero partiti presto il giorno dopo/il giorno seguente sarebbero partiti presto/sarebbero partiti presto il giorno seguente/il giorno successivo sarebbero partiti presto/sarebbero partiti presto il giorno successivo | I nonni hanno detto che il giorno dopo sarebbero partiti presto. | nicht: domani | tipp: domani → il giorno dopo
+Matteo: «Ieri ho perso l’autobus.» → Matteo ha detto che … | aveva perso l’autobus | Matteo ha detto che il giorno prima aveva perso l’autobus. | nicht: ieri | muss: il giorno prima/il giorno precedente | tipp: ieri → il giorno prima
+I nonni: «Domani partiremo presto.» → I nonni hanno detto che … | sarebbero partiti | I nonni hanno detto che il giorno dopo sarebbero partiti presto. (Anche: l’indomani) | nicht: domani | muss: il giorno dopo/l’indomani/il giorno seguente/il giorno successivo, presto | tipp: domani → il giorno dopo
 Chiara: «Non dimenticare le chiavi!» → Chiara ha detto a Marco di … | non dimenticare le chiavi | Chiara ha detto a Marco di non dimenticare le chiavi.
 ! Cambiano il tempo, la persona (mia → sua) e le parole di tempo (ieri → il giorno prima, domani → il giorno dopo). || Es ändern sich Zeit, Person (mia → sua) und Zeitangaben (ieri → il giorno prima, domani → il giorno dopo).
 
@@ -286,7 +286,7 @@ Conosco bene questo viaggio: lo faccio [da] dieci anni, ogni estate.
 A Bologna ho aspettato la coincidenza [per] due ore.
 Il treno era in ritardo. [Nel frattempo] ho mangiato un panino e ho letto un po’.
 La notte dormivo tranquilla quando, [a un tratto], il treno si è fermato in mezzo alla campagna.
-Siamo arrivati a Palermo solo [il giorno dopo], alle sei di mattina.
+Siamo arrivati a Palermo solo [il giorno dopo/l’indomani], alle sei di mattina.
 I nonni mi aspettavano in stazione: resto da loro [fino a] Ferragosto.
 E [fra] due settimane arriva anche mio fratello!
 + ogni volta che, dal
@@ -350,7 +350,7 @@ Sessant’anni [fa], quando aveva vent’anni, è partita per Torino.
 Ha lavorato in una fabbrica [per] quarant’anni, [dal/da] lunedì [al/a] sabato.
 [Ogni volta che] tornava al paese per le vacanze, portava regali per tutti.
 Una sera aspettava l’autobus quando, [a un tratto], ha sentito qualcuno parlare il suo dialetto: era Antonio, il mio futuro nonno.
-[Il giorno dopo] si sono rivisti alla stessa fermata, e un anno più tardi si sono sposati.
+[Il giorno dopo/L’indomani] si sono rivisti alla stessa fermata, e un anno più tardi si sono sposati.
 I nonni abitano a Torino [da] quasi sessant’anni, ma si sentono ancora lucani.
 Ogni estate restano al paese [fino a] settembre.
 [A partire da/Da] quest’anno, però, vogliono viverci tutto l’anno.

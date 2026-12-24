@@ -39,8 +39,8 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Wiederholung und Formen-Training",
-   "section": "Wiederholung · Leseverstehen"
+   "unit": "Lehrplan · Leseverstehen",
+   "section": "Leseverstehen · Bezüge im Text"
   },
   "grade": 11,
   "tags": [
@@ -53,7 +53,7 @@
   "topicTitle": "Leggere: a chi o a che cosa si riferisce?",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9500
+  "order": 72
  },
  "questions": [
   {

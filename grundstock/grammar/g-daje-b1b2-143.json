@@ -6,7 +6,7 @@
  "title": "Due lettere sulla biblioteca del sabato",
  "language": "it",
  "level": "A2",
- "description": "Ripasso: articoli e preposizioni · Due lettere sulla biblioteca del sabato · livello medio.",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · Due lettere sulla biblioteca del sabato · livello medio.",
  "topics": [
   "Ripasso: articoli e preposizioni",
   "Grammatik"
@@ -30,16 +30,16 @@
    "series": "Corso daje",
    "volume": "4",
    "unit": "Wiederholung und Formen-Training",
-   "section": "Wiederholung · Stoff Kl. 8"
+   "section": "Wiederholung · Stoff Kl. 9/10"
   },
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Artikel und Präpositionen (Stoff It8 1.2 Grammatik), angewendet in Texten"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Objektpronomen im Text, dazu Artikel (Stoff It8–It10), angewendet in Texten"
  },
  "grammar": {
-  "topic": "it11-ripasso-articoli",
-  "topicTitle": "Ripasso: articoli e preposizioni",
+  "topic": "it11-ripasso-pronomi",
+  "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9102
+  "order": 9208
  },
  "estimatedMinutes": 12,
  "questions": [

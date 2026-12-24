@@ -111,7 +111,8 @@
      "id": "s6",
      "start": "6. Luca ha detto: «Questo libro mi piace.»",
      "acceptedAnswers": [
-      "gli piaceva"
+      "gli piaceva",
+      "a lui piaceva"
      ],
      "modelAnswer": "Luca ha detto che quel libro gli piaceva.",
      "reject": [
@@ -151,7 +152,8 @@
      "start": "9. Leonardo dipinse la Gioconda.",
      "acceptedAnswers": [
       "fu dipinta",
-      "venne dipinta"
+      "venne dipinta",
+      "è stata dipinta"
      ],
      "modelAnswer": "La Gioconda fu dipinta da Leonardo. (Anche: venne dipinta)",
      "require": [

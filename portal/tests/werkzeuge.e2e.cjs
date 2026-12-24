@@ -770,7 +770,7 @@ async function step(name, fn) {
   });
 
   await step('Build 8: Für heute üben nimmt die Lektion der gewählten Klasse; alter Lernstand der Grundliste wird übernommen', async () => {
-    for (const [klasse, prefix] of [[8, 'it-ecco1-'], [9, 'it-ecco2-'], [10, 'it-ecco3-'], [12, 'it-ecco3-']]) {
+    for (const [klasse, prefix] of [[8, 'it-ecco1-'], [9, 'it-ecco2-'], [10, 'it-ecco3-'], [12, 'it-redemittel-'] /* Build 15 (L15-07): Kl. 12 lernt Wendungen der Oberstufe statt Kl.-10-Wörtern */]) {
       const f = await fresh();
       const q = f.page;
       const ids = await q.evaluate(k => {

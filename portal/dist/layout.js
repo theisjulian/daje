@@ -563,6 +563,12 @@ document.addEventListener('keydown', e => {
 
   /* Schreibfeld wächst mit dem Text (UI13-03): kein Scrollen im Feld, die Schreibmarke bleibt im Bild. */
   const wachsen = t => {
+    // Build 15 (L15-09): auch die einzeilige Satz-Umformung (textarea.sc-input) wächst, der ganze Satz bleibt sichtbar.
+    if (t && t.matches?.('textarea.sc-input')) {
+      t.style.height = 'auto';
+      t.style.height = t.scrollHeight + 2 + 'px';
+      return;
+    }
     if (!t || !t.matches?.('#listening-form textarea[data-listen-answer]')) return;
     const min = Number(t.getAttribute('rows') || 4) * 26;
     t.style.height = 'auto';
@@ -681,7 +687,7 @@ document.addEventListener('keydown', e => {
       leiste();
       ordnen();
       kopfStand();
-      document.querySelectorAll('#listening-form textarea[data-listen-answer]').forEach(t => t.value && wachsen(t));
+      document.querySelectorAll('#listening-form textarea[data-listen-answer], #listening-form textarea.sc-input').forEach(t => t.value && wachsen(t));
     });
   };
   addEventListener('resize', bald);

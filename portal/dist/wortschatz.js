@@ -206,6 +206,18 @@ let wsBook = { get: () => null, set() {} };
     // offene „Ganze Lektion abfragen“ derselben Auswahl (auch nach Neustart der App, R10-12)
     const g = ganzGleich(secs);
     const mode = ([m, t, s]) => `<button class="mode" data-ws="go" data-training-mode="${m}"><b>${t}</b><small>${s}</small></button>`;
+    // Build 15 (L15-06): nur Redemittel ausgewählt → Wendungen wiedererkennen; kein Schreiben Deutsch → Italienisch,
+    // kein „Alles abfragen“ (das schreibt jedes Wort), keine Erklärungen zum Eintippen.
+    const wendung = secs.length && secs.every(z => /^it-redemittel-/.test(String(z.id || '')));
+    if (wendung) {
+      d.innerHTML = `<div class="dialog-head"><h2>${esc(label).replace(/ · /g, '&nbsp;· ')}</h2><button class="button secondary" data-close="ws-train-dialog">Schließen</button></div><p>${plural(n, 'Wendung', 'Wendungen')} · ${runden === 1 ? 'eine Runde' : 'etwa ' + runden + ' Runden'}</p>
+      <button class="mode mode-main" data-ws="go" data-training-mode="mix"><span class="mode-tag">Empfohlen</span><b>Gemischt</b><small>Ansehen, erkennen, erinnern – Italienisch → Bedeutung, mit Beispielsatz</small></button>
+      ${fast >= SCHNELL_MIN ? `<div class="mode-list mode-extra"><button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · zwei Bedeutungen zur Wahl · nur zum Spaß</small></button></div>` : ''}
+      <h3 class="mode-sub">Einzelne Übungsarten</h3>
+      <div class="mode-list">${[['cards', 'Karten', 'Bedeutung erinnern und selbst einschätzen'], ['match', 'Zuordnen', 'Wendungen und Bedeutungen verbinden']].map(mode).join('')}</div>`;
+      d.showModal();
+      return;
+    }
     // Build 10 (R10-14/R10-15): keine weitere Übungsart (Stopp); kurze Zeile; „Richtung“ gilt fürs Schreiben, auch in „Ganze Lektion abfragen“
     d.innerHTML = `<div class="dialog-head"><h2>${esc(label).replace(/ · /g, '&nbsp;· ')}</h2><button class="button secondary" data-close="ws-train-dialog">Schließen</button></div><p>${plural(n, 'Wort', 'Wörter')} · ${runden === 1 ? 'eine Runde' : 'etwa ' + runden + ' Runden'}</p>
       <button class="mode mode-main" data-ws="go" data-training-mode="mix"><span class="mode-tag">Empfohlen</span><b>Gemischt</b><small>Erkennen, erinnern, schreiben im Wechsel – passend zu deinem Lernstand</small></button>
@@ -423,7 +435,7 @@ let wsBook = { get: () => null, set() {} };
     const d = $('ws-train-dialog');
     const words = d._secs.flatMap(secWords);
     config.language = 'it';
-    config.direction = $('ws-direction')?.value || 'de-it';
+    config.direction = $('ws-direction')?.value || (words.length && words.every(w => /^it-redemittel-/.test(w.id)) ? 'it-de' : 'de-it');
     config.mode = mode;
     d.close();
     const meta = { ...d._meta, src: { secs: d._secs.map(z => z.key), opt: ws.opt } };

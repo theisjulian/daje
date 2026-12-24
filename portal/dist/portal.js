@@ -523,7 +523,7 @@ function startVocabularySet(id, mode = 'write') {
   const x = contentList('vocabulary').find(x => x.id === id);
   if (!x) return;
   config.language = x.language;
-  config.direction = $('set-direction')?.value || 'de-it';
+  config.direction = /^it-redemittel-/.test(id) ? 'it-de' : $('set-direction')?.value || 'de-it';
   config.mode = mode;
   const words = x.entries.map(w => ({
     id: x.id + '-' + w.id,
@@ -807,7 +807,7 @@ function setupPortal() {
     saveAnswer();
   };
   document.addEventListener('input', e => {
-    if (e.target.dataset.listenPart && e.target.tagName === 'INPUT') storePart(e.target);
+    if (e.target.dataset.listenPart && (e.target.tagName === 'INPUT' || e.target.classList.contains('sc-input'))) storePart(e.target);
     if (e.target.id === 'listen-search') {
       portalFilters.query = e.target.value.trim();
       refreshCatalog();
@@ -1166,20 +1166,28 @@ function showVocabularySet(id) {
     dialog.setAttribute('aria-labelledby', 'vocabulary-set-title');
     document.body.append(dialog);
   }
-  dialog.innerHTML = `<div class="dialog-head"><h2 id="vocabulary-set-title">${esc(x.title)}</h2><button class="button secondary" data-close="vocabulary-set-dialog">Schließen</button></div><p>${portalLang(x.language)} · ${x.level} · ${x.entries.length} Wörter</p><details class="activity-word-preview"><summary>Wörter ansehen</summary>${x.entries.map(w => `<p><b>${esc(w.target)}</b><span>${esc(w.translations.join(' / '))}</span></p>`).join('')}</details><label class="field">Abfragerichtung<select id="set-direction"><option value="de-it">Deutsch → ${portalLang(x.language)}</option><option value="it-de">${portalLang(x.language)} → Deutsch</option></select></label><div class="mode-list">${[
+  // Build 15 (L15-06): Redemittel als Wendungen wiedererkennen (Italienisch → Bedeutung), nicht Deutsch → Italienisch schreiben
+  const wendung = /^it-redemittel-/.test(x.id);
+  dialog.innerHTML = `<div class="dialog-head"><h2 id="vocabulary-set-title">${esc(x.title)}</h2><button class="button secondary" data-close="vocabulary-set-dialog">Schließen</button></div><p>${portalLang(x.language)} · ${x.level} · ${x.entries.length} ${wendung ? 'Wendungen' : 'Wörter'}</p><details class="activity-word-preview"><summary>${wendung ? 'Wendungen ansehen' : 'Wörter ansehen'}</summary>${x.entries.map(w => `<p><b>${esc(w.target)}</b><span>${esc(w.translations.join(' / '))}</span></p>`).join('')}</details>${wendung ? '<p class="small muted wendung-note">Wendungen lernst du im Zusammenhang: Du siehst die italienische Wendung mit Beispielsatz und erkennst ihre Bedeutung.</p>' : `<label class="field">Abfragerichtung<select id="set-direction"><option value="de-it">Deutsch → ${portalLang(x.language)}</option><option value="it-de">${portalLang(x.language)} → Deutsch</option></select></label>`}<div class="mode-list">${(wendung
+    ? [
+        ['mix', 'Gemischt', 'Ansehen, erkennen, erinnern im Wechsel'],
+        ['cards', 'Karten', 'Bedeutung erinnern und selbst einschätzen'],
+        ['match', 'Zuordnen', 'Wendungen und Bedeutungen verbinden']
+      ]
+    : [
     ['cards', 'Karten', 'Erinnern und selbst einschätzen'],
     ['write', 'Schreiben', 'Antworten selbst eingeben'],
     ['match', 'Zuordnen', 'Wörter wiedererkennen'],
     ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden'],
     ['mix', 'Gemischt', 'Erkennen, erinnern, schreiben im Wechsel']
-  ]
+  ])
     .map(
       ([mode, title, desc]) =>
         `<button class="mode" data-vocab-train="${id}" data-training-mode="${mode}" ${mode === 'definition' && !x.entries.some(w => w.definition) ? 'disabled' : ''}><b>${title}</b><small>${desc}</small></button>`
     )
     .join(
       ''
-    )}</div><p class="small muted">Eine Runde hat bis zu ${config.count} Wörter.</p>`;
+    )}</div><p class="small muted">Eine Runde hat bis zu ${config.count} ${wendung ? 'Wendungen' : 'Wörter'}.</p>`;
   dialog.showModal();
 }
 

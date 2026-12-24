@@ -70,9 +70,23 @@ const grUnitKey = x => x.catalog?.textbook?.unit || 'Weitere Themen';
 const grUnitNo = u => (/^extra/i.test(u) ? 100 + (Number((u.match(/\d+/) || [0])[0]) || 0) : /^ciao/i.test(u) ? 0 : Number((u.match(/\d+/) || [99])[0]));
 
 /* Themen aus allen Grammatikpaketen: { id, title, band, unit, section, order, rule, items: [Pakete] } */
+/* Build 15 (L15-12): Ein Seitenaufbau fragt die Themen 5–10-mal ab (Startseite: Kern, Gemischt, Wiederholung …), jedes Mal
+   über alle ≈ 1.600 Pakete – und grKern() merkt sich seine Auswahl am Thema, was ohne gleiche Themen-Objekte nie griff.
+   Ergebnis deshalb für den laufenden Programmschritt merken (wie lernWoerter): gilt bis zum nächsten Task (setTimeout 0)
+   und nur bei gleicher Paketliste. */
+let grMemo = null;
 function grTopics() {
+  const list = contentList('grammar');
+  const sig = list.length + '|' + (list[0]?.id || '') + '|' + (list[list.length - 1]?.id || '');
+  if (grMemo && grMemo.sig === sig) return grMemo.v.slice();
+  const v = grTopicsBauen(list);
+  if (!grMemo) setTimeout(() => (grMemo = null), 0);
+  grMemo = { sig, v };
+  return v.slice();
+}
+function grTopicsBauen(list) {
   const map = new Map();
-  for (const x of contentList('grammar')) {
+  for (const x of list) {
     // CILS-Übungen stehen im Prüfungstraining, nicht in den Grammatikthemen
     if (x.catalog?.tags?.includes('cils')) continue;
     const g = x.grammar;
@@ -103,8 +117,19 @@ const grDone = items => items.filter(x => lessonStatus(x).done).length;
    A = anwenden (Umformen, Fehler korrigieren, Lücken im zusammenhängenden Text), F = frei schreiben (offene Aufgabe mit längerer Musterlösung). */
 const GR_PHASEN = { E: 'Erkennen', B: 'Bilden', A: 'Anwenden', F: 'Frei' };
 const GR_PH_RANG = { E: 0, B: 1, A: 2, F: 3 };
+/* Build 15 (Lehrkraft L15-05): „Frei“ nur für echtes freies Schreiben – Auftrag mit Umfang („80–110 parole“) oder ein
+   Schreibanlass („Scrivi …“, „Racconta …“, „Immagina …“, Sprachmittlungsauftrag). Formanalyse, Umformen, Lücken als offene
+   Antwort und Fragen zum Text sind „Anwenden“ (keine automatische Rückmeldung, aber kein freies Schreiben). */
+const GR_FREI_UMFANG = /\b\d{2,3}\s*[–-]\s*\d{2,3}\s*(parole|Wörter)|(circa|etwa)\s*\d{2,3}\s*(parole|Wörter)|non più di \d{2,3} parole/i;
+const GR_NICHT_FREI = /^(riscrivi|trasforma|analizza|completa|indica|individua|trova|ricostruisci|inserisci|ripristina|classifica|forma|unisci|rivolgi|cambia|adegua|rileggi|distingui|applicazione|elenca|spiega perché|spiega con parole|riassumi in tre|per ogni|che funzione|che tipo|a chi o a che)/i;
+const GR_FREI_START = /^(scrivi|racconta|descrivi|presenta|presentati|immagina|inventa|organizzi|prepari|sei |un ragazzo|un amico|un[’']amica|pensa|guarda|che cosa (ti|fai|pensi|hai fatto|avrai|credevi|si fa)|quando esci|com[’']era|il tuo|e tu|fai un|confronta (te|la tua|due|le voci)|rispondi|dopo|continua|usa il testo|ieri|du |dein|eure|für |la tua amica|la scuola partner|una classe|il giornalino|il tuo amico)/i;
+function grFrei(q) {
+  const p = String(q.prompt || '').replace(/\s+/g, ' ').trim().replace(/^(Leggi[^.?!]*[.?!]\s*)+/i, '');
+  if (GR_FREI_UMFANG.test(p)) return true;
+  return !GR_NICHT_FREI.test(p) && GR_FREI_START.test(p);
+}
 function grQPhase(q) {
-  if (q.type === 'open_answer') return String(q.modelAnswer || '').split(/\s+/).filter(Boolean).length > 12 || (q.lines || 0) >= 5 ? 'F' : 'A';
+  if (q.type === 'open_answer') return (String(q.modelAnswer || '').split(/\s+/).filter(Boolean).length > 12 || (q.lines || 0) >= 5) && grFrei(q) ? 'F' : 'A';
   if (q.type === 'sentence_completion' || q.type === 'error_correction') return 'A';
   if (q.type === 'gap_fill' || q.type === 'note_fill') {
     const t = String(q.text || '');
@@ -211,7 +236,7 @@ function grOverview() {
     const kern = lvl === 'alle' && !t.twins ? grKern(t) : null;
     const kd = kern ? grDone(kern) : 0;
     const stand = !kern || kern.length === items.length ? `${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span>` : kd < kern.length ? `${grBar(kern.length, kd)}<span class="gr-state">${kd} von ${kern.length} im Kern</span>` : `${grBar(items.length, done)}<span class="gr-state">Kern geschafft · ${done} von ${items.length}</span>`;
-    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(sec)}${grTopicEA(t) ? ' ' + grEAchip() : ''}</span><b>${esc(t.title)}</b><span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>${isTeacher() ? `<span class="gr-state">${plural(items.length, 'Übung', 'Übungen')}</span>` : stand}</button>`;
+    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(sec)}${grTopicEA(t) ? ' ' + grEAchip() : ''}</span><b>${esc(t.title)}</b>${isTeacher() || lvl !== 'alle' || !kern /* Build 15 (L15-24): Lernende sehen nur den Kern-Stand */ ? `<span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>` : ''}${isTeacher() ? `<span class="gr-state">${plural(items.length, 'Übung', 'Übungen')}</span>` : stand}</button>`;
   };
   const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${GR_STATE.band === b}" data-gr-band="${b}">${b ? grYearName(b) : 'Weitere'}${b ? `<small class="band-grade">${grYearGrade(b)}</small>` : ''}</button>`).join('')}</div>`;
   const lvlChips = `<div class="chip-row gr-filter" role="group" aria-label="Stufe">${[['alle', 'Alle Stufen'], ...GR_LEVELS].map(([k, l]) => `<button class="chip" data-gr-level="${k}" aria-pressed="${lvl === k}">${l}</button>`).join('')}</div>`;
@@ -264,7 +289,11 @@ function grTopicPage() {
     return items.length ? `<section class="gr-lvl"><h2><span class="gr-level gr-${k}">${l}</span></h2><ol class="gr-list">${items.map(row).join('')}</ol></section>` : '';
   }).join('');
   const kd = grDone(kern);
-  const kernHTML = `<section class="gr-kern" aria-labelledby="gr-kern-h"><div class="gr-kern-kopf"><h2 id="gr-kern-h">${rest.length ? 'Kern' : 'Übungen'}</h2><span class="gr-kern-stand">${teacher ? plural(kern.length, 'Übung', 'Übungen') : kd >= kern.length ? 'Geschafft' : `${kd} von ${kern.length}`}</span>${teacher && typeof wsToggle === 'function' && !EMBED ? `<button class="quiet gr-kern-mappe" data-gr-kern-mappe="${esc(t.id)}">Alle in die Mappe</button>` : ''}</div><p class="small muted gr-kern-info">${rest.length ? (teacher ? 'Eine Stundenfolge: erkennen, bilden, anwenden, frei schreiben.' : 'Diese Übungen zeigen dir das ganze Thema: erkennen, bilden, anwenden, frei schreiben.') : 'Erkennen, bilden, anwenden, frei schreiben.'}</p><ol class="gr-list">${kern.map(row).join('')}</ol></section>`;
+  // Build 15 (Lehrkraft L15-05/L15-21): die Unterzeile nennt nur Phasen, die der Kern wirklich hat
+  const phs = new Set(kern.map(grPhase));
+  const echt = phs.has('E') && phs.has('B') && phs.has('A');
+  const kernInfo = !echt ? '' : `<p class="small muted gr-kern-info">${phs.has('F') ? (rest.length ? (teacher ? 'Eine Stundenfolge: erkennen, bilden, anwenden, frei schreiben.' : 'Diese Übungen zeigen dir das ganze Thema: erkennen, bilden, anwenden, frei schreiben.') : 'Erkennen, bilden, anwenden, frei schreiben.') : rest.length ? (teacher ? 'Eine Stundenfolge: erkennen, bilden, anwenden.' : 'Diese Übungen zeigen dir das ganze Thema: erkennen, bilden, anwenden.') : 'Erkennen, bilden, anwenden.'}</p>`;
+  const kernHTML = `<section class="gr-kern" aria-labelledby="gr-kern-h"><div class="gr-kern-kopf"><h2 id="gr-kern-h">${rest.length ? 'Kern' : 'Übungen'}</h2><span class="gr-kern-stand">${teacher ? plural(kern.length, 'Übung', 'Übungen') : kd >= kern.length ? 'Geschafft' : `${kd} von ${kern.length}`}</span>${teacher && typeof wsToggle === 'function' && !EMBED ? `<button class="quiet gr-kern-mappe" data-gr-kern-mappe="${esc(t.id)}">Alle in die Mappe</button>` : ''}</div>${kernInfo}<ol class="gr-list">${kern.map(row).join('')}</ol></section>`;
   const mehrHTML = rest.length ? `<details class="gr-mehr"${teacher ? ' open' : ''}><summary><span class="gr-mehr-pfeil" aria-hidden="true">›</span><b>Mehr Übung</b> <span class="gr-mehr-n">${plural(rest.length, 'weitere Übung', 'weitere Übungen')}</span></summary>${levels}</details>` : '';
   // Build 14 (D14-02): Formen-Training – Konjugationslisten ohne Text; der Verbtrainer übt dasselbe gezielter
   const formen = /-formen$/.test(t.id) ? '<p class="gr-formen" role="note"><b>Formen-Training.</b> <span>Hier übst du Formen ohne Text. Gezielter geht das im Verbtrainer.</span> <button class="quiet" data-nav="verben">Zum Verbtrainer</button></p>' : '';
@@ -407,10 +436,12 @@ function ggPlan(band) {
   const heute = nowDate();
   const ohneEA = grSkipEA();
   const themen = [];
+  const vorHeute = x => L[x.id]?.lastResult?.total && dateKey(new Date(L[x.id].lastResult.at)) < heute;
   for (const t of grTopics().filter(t => grYear(t.band) === grYear(band) && !/(?:^|-)(sprachmittlung|leseverstehen|formen)$/.test(t.id) && !(ohneEA && grTopicEA(t)))) {
-    const geuebt = t.items.filter(x => L[x.id]?.lastResult?.total && dateKey(new Date(L[x.id].lastResult.at)) < heute && !(ohneEA && grEA(x)));
+    const geuebt = t.items.filter(x => vorHeute(x) && !(ohneEA && grEA(x)));
     const ein = geuebt.flatMap(x => ggEinheiten(x).map(e => [x.id, ...e]));
-    if (ein.length) themen.push({ t, ein });
+    // Build 15 (L15-04): verschachteln erst nach der Grundsicherung – je Thema mindestens zwei Kern-Übungen geübt
+    if (ein.length && grKern(t).filter(vorHeute).length >= 2) themen.push({ t, ein });
   }
   if (themen.length < 2) return null;
   // Zufall, aber am selben Tag gleich (gleiche Runde nach Neuladen)
@@ -433,7 +464,9 @@ function ggAngebot() {
   if (st && st.d === nowDate()) {
     const x = ggAktuell();
     if (!x) return null;
-    return L[GG_ID]?.lastResult ? null : { n: x.questions.length, themen: st.themen || 2, weiter: Object.keys(L[GG_ID]?.answers || {}).length > 0 };
+    // Build 15 (L15-03): angefangen → dieselbe eine Karte mit Stand („Angefangen · 3 von 6“), keine zweite Karte
+    const beantwortet = x.questions.filter(q => String(L[GG_ID]?.answers?.[q.id] || '').replace(/[{}"\s]/g, '')).length;
+    return L[GG_ID]?.lastResult ? null : { n: x.questions.length, themen: st.themen || 2, weiter: beantwortet > 0, beantwortet };
   }
   const plan = ggPlan(band);
   return plan ? { n: plan.refs.length, themen: plan.themen, weiter: false } : null;
@@ -458,7 +491,7 @@ function ggStart() {
   openListening(GG_ID);
 }
 const ggKarteHTML = (a, cls = 'next-card') =>
-  a ? `<button class="${cls} gg-karte" data-gg-start><span class="eyebrow">${a.weiter ? 'Angefangen' : 'Gemischt wiederholen'}</span><b>${a.weiter ? 'Gemischt wiederholen' : 'Themen gemischt'}</b><small>${a.n} Aufgaben aus ${a.themen} Themen, die du schon geübt hast</small></button>` : '';
+  a ? `<button class="${cls} gg-karte is-review" data-gg-start><span class="eyebrow">${a.weiter ? `Angefangen · ${a.beantwortet} von ${a.n}` : 'Wiederholen'}</span><b>Gemischt wiederholen</b><small>${a.n} Aufgaben aus ${a.themen} Themen, die du schon geübt hast</small></button>` : '';
 document.addEventListener('click', e => {
   if (e.target.closest('[data-gg-start]')) ggStart();
 });

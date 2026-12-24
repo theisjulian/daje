@@ -286,7 +286,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
   await step('B13 Wortzähler und zu kurzer Text: zählt mit, 2 Wörter werden nicht gespeichert, Hinweis „Noch nicht fertig“ (R13-07/08)', async () => {
     await reset(p13, SM);
     await p13.fill('#listening-form textarea', 'Hallo Jonas');
-    assert.match(await p13.textContent('[data-oa-zaehler]'), /^2 Wörter · Ziel 100–150$/);
+    assert.match(await p13.textContent('[data-oa-zaehler]'), /^2 \/ 100–150 Wörter$/);
     await p13.click('#listening-form button[type="submit"]');
     await p13.waitForTimeout(150);
     assert.equal(await p13.locator('.oa-kurz').count(), 1);

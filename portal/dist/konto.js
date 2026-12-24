@@ -909,16 +909,47 @@ function skillsData() {
     verbs
   };
 }
+/* Build 15 (L15-11): Geschriebene Texte (Sprachmittlung, Leseverstehen, freie Schreibaufgaben mit Umfang oder Textsorte)
+   zählen im Fortschritt – als „geschrieben“ und „selbst geprüft“ (Haken aus daje-selbstcheck-v1), ohne Punkte und ohne Note.
+   Nur abgegebene Texte (lastResult vorhanden, Antwort nicht leer, nicht „Noch nicht fertig“). */
+function schreibenData() {
+  const L = portalProfile().listening || {};
+  const sc = typeof scLaden === 'function' ? scLaden() : {};
+  const out = [];
+  for (const x of contentList('grammar')) {
+    const st = L[x.id];
+    if (!st || !st.lastResult || st.openResult) continue;
+    const qs = x.questions.filter(q => q.type === 'open_answer' && String(st.answers?.[q.id] || '').trim() && ((typeof schreibFeld === 'function' && schreibFeld(x, q)) || (typeof textsorte === 'function' && textsorte(x, q))));
+    if (!qs.length) continue;
+    let haken = 0, punkte = 0;
+    for (const q of qs) {
+      const p = (typeof selbstcheckParse === 'function' && (selbstcheckParse(q.explanation) || selbstcheckParse(q.explanationHelp))) || (typeof TS_LISTEN !== 'undefined' && typeof textsorte === 'function' && textsorte(x, q) ? selbstcheckParse(TS_LISTEN[textsorte(x, q)]) : null);
+      if (!p) continue;
+      const h = Array.isArray(sc[x.id]?.[q.id]) ? sc[x.id][q.id] : [];
+      punkte += p.items.length;
+      haken += p.items.filter((_, i) => h[i]).length;
+    }
+    out.push({ x, at: st.lastResult.at || '', haken, punkte, art: typeof schreibArt === 'function' ? schreibArt(x) : '' });
+  }
+  return out.sort((a, b) => (a.at < b.at ? 1 : -1));
+}
+function schreibenHTML(list) {
+  if (!list.length) return '';
+  const row = w => `<li><span><b lang="${esc(w.x.language)}">${esc(plainRich(w.art ? w.x.title : w.x.grammar?.topicTitle || w.x.title))}</b><small>${w.art === 'sprachmittlung' ? 'Sprachmittlung' : w.art === 'leseverstehen' ? 'Leseverstehen' : 'Freies Schreiben'} · ${w.punkte ? `selbst geprüft: ${w.haken} von ${w.punkte} Punkten abgehakt` : 'geschrieben'}</small></span><button class="button secondary" data-lesson="${esc(w.x.id)}">Ansehen</button></li>`;
+  return `<h3>Geschrieben</h3><p>${list.length === 1 ? '1 Text' : list.length + ' Texte'} geschrieben und mit der möglichen Lösung verglichen.</p><ul class="skill-list schreiben">${list.slice(0, 6).map(row).join('')}</ul>`;
+}
 function skillsHTML() {
   const d = skillsData();
+  const geschrieben = schreibenData();
   const row = g => `<li><span><b lang="it">${esc(g.t.title)}</b><small>${g.t.band >= 5 ? 'Klasse ' + (g.t.band + 7) + ' · ' : ''}${g.n} von ${g.total} Übungen geprüft · ${g.pc}&nbsp;% richtig${g.pc >= 80 && !g.settled ? ' · in ein paar Tagen wiederholen' : ''}</small></span><div class="skill-bar" aria-hidden="true"><i style="width:${g.pc}%"></i></div><button class="button secondary" data-lesson="${esc(g.next.id)}">Üben</button></li>`;
-  const empty = !d.gram.length && !d.lcount && !d.verbs.length;
+  const empty = !d.gram.length && !d.lcount && !d.verbs.length && !geschrieben.length;
   return `<section class="panel glass skills"><div class="eyebrow">STÄRKEN UND SCHWÄCHEN</div><h2>${empty ? 'Dein Überblick wächst mit jeder Übung.' : 'Das kannst du schon, hier lohnt sich Üben.'}</h2>
     ${typeof ACC !== 'undefined' && ACC.user ? '<p class="small muted">Gespeichert in deinem Konto, auf allen Geräten gleich.</p>' : '<p class="small muted">Gespeichert auf diesem Gerät. Mit einem Konto (optional) auf allen Geräten: <button class="quiet" data-acc-open>Anmelden</button></p>'}
     ${empty ? '<p class="muted">Löse ein paar Grammatik- oder Hörübungen und prüfe sie. Danach siehst du hier, was schon sitzt und was du wiederholen solltest.</p>' : ''}
     ${d.weak.length ? `<h3>Noch üben</h3><ul class="skill-list weak">${d.weak.slice(0, 6).map(row).join('')}</ul>` : ''}
     ${d.middle.length ? `<h3>Auf gutem Weg</h3><ul class="skill-list mid">${d.middle.slice(0, 6).map(row).join('')}</ul>` : ''}
     ${d.strong.length ? `<h3>Sitzt schon</h3><ul class="skill-list strong">${d.strong.slice(0, 8).map(row).join('')}</ul>` : ''}
+    ${schreibenHTML(geschrieben)}
     ${d.lcount ? `<h3>Hörverstehen</h3><p>${plural(d.lcount, 'Hörübung', 'Hörübungen')} geprüft · im Schnitt ${d.lpc}&nbsp;% richtig erkannt.</p>` : ''}
     ${d.verbs.length ? `<h3>Verben, die noch haken</h3><p lang="it">${d.verbs.map(esc).join(', ')}</p><button class="button secondary" data-nav="verben">Verben üben</button>` : ''}
     <p class="small muted">Grundlage sind deine letzten Ergebnisse, keine Note.</p>

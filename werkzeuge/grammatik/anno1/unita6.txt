@@ -712,12 +712,12 @@ E a me? Chi pensa a [me]?
 
 %übung schwer | Dal nome al pronome
 ?ergaenzen | Riscrivi con il pronome indiretto. || Schreibe mit indirektem Pronomen.
-Preparo la cena a Marco. → … | Gli preparo la cena | Gli preparo la cena. | nicht: Marco
-Do il libro a Sara. → … | Le do il libro | Le do il libro. | nicht: Sara
+Preparo la cena a Marco. → … | Gli preparo la cena/Gliela preparo | Gli preparo la cena. | nicht: Marco
+Do il libro a Sara. → … | Le do il libro/Glielo do | Le do il libro. | nicht: Sara
 Telefono ai nonni. → … | Gli telefono/Telefono loro | Gli telefono. | nicht: nonni
 Scrivo una mail a te. → … | Ti scrivo una mail | Ti scrivo una mail.
-Il vestito piace a mia madre. → … | Le piace il vestito/Il vestito le piace | Le piace il vestito. | nicht: madre
-Porto i fiori alla prof. → … | Le porto i fiori | Le porto i fiori. | nicht: prof
+Il vestito piace a mia madre. → … | Le piace | Le piace il vestito. | nicht: madre
+Porto i fiori alla prof. → … | Le porto i fiori/Glieli porto | Le porto i fiori. | nicht: prof
 Rispondo a voi domani. → … | Vi rispondo domani | Vi rispondo domani.
 Il gelato piace a noi. → … | Ci piace il gelato/Il gelato ci piace | Ci piace il gelato.
 

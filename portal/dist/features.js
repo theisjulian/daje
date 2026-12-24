@@ -114,6 +114,12 @@ function recommendedLesson() {
       if (d > best) (best = d), (vol = v);
     })));
   }
+  // Build 15 (L15-07): ab Klasse 11 gibt es keinen Lehrwerk-Wortschatz des eigenen Lernjahrs. Neues kommt dann aus den
+  // Redemitteln der Oberstufe (Wendungen, nur wiedererkennen); alter Wortschatz kommt nur noch als fällige Wiederholung.
+  if (vol >= 4 && !vols.includes(vol)) {
+    const rm = redemittelLesson();
+    if (rm) return rm;
+  }
   vol = vols.includes(vol) ? vol : vol > vols[vols.length - 1] ? vols[vols.length - 1] : vols[0];
   const lessons = courseLessons(vol).filter(l => l.words.length);
   if (!lessons.length) return null;
@@ -127,6 +133,15 @@ function recommendedLesson() {
   });
   const pick = (cur >= 0 && open(lessons[cur]) && lessons[cur]) || lessons.slice(cur + 1).find(open) || lessons.find(open) || lessons[Math.max(0, cur)];
   return { vol, ...pick };
+}
+/* Redemittel Oberstufe als „Lektion“ für „Für heute“ (Kl. 11–13): alle Wendungen der Themenliste in ihrer Reihenfolge. */
+const REDEMITTEL_NAME = 'Redemittel Oberstufe';
+function redemittelLesson() {
+  const lists = (typeof contentList === 'function' ? contentList('vocabulary') : []).filter(x => /^it-redemittel-/.test(x.id) && x.language === config.language);
+  if (!lists.length) return null;
+  const all = new Map(allTrainingWords().map(w => [w.id, w]));
+  const words = lists.flatMap(x => x.entries.map(e => all.get(x.id + '-' + e.id)).filter(Boolean));
+  return words.length ? { vol: 0, unit: REDEMITTEL_NAME, words, opt: new Set(), wendungen: true } : null;
 }
 /* Plan für „Für heute“ (Build 10, R10-02/R10-09): fällige Wörter (zuletzt falsch zuerst, dann die von früher) und – solange
    die empfohlene Lektion neue Wörter hat – mindestens 3 neue. Bei 31–60 fälligen nur 2 neue in der ersten Runde des Tages
@@ -178,7 +193,7 @@ function startRecommended(extra) {
   if (!sel.length) return start(plan.due.slice(0, config.count), 'mix', { label: 'Wörter wiederholen', sub: 'Die von früher zuerst', src: { rec: 1 } });
   const unit = les ? String(les.unit).replace(/^(\d+) · /, 'Lektion $1 · ') : '';
   const label = plan.take.length ? (plan.neu.length ? 'Wiederholen und neue Wörter' : 'Wörter wiederholen') : 'Für heute üben';
-  const sub = plan.take.length ? (plan.neu.length ? 'Neue aus ' + unit : 'Die von früher zuerst') : (les ? (ANNO_NAMES[les.vol] || '') + ' · ' + unit : '');
+  const sub = plan.take.length ? (plan.neu.length ? 'Neue aus ' + unit : 'Die von früher zuerst') : (les ? (les.wendungen ? unit : (ANNO_NAMES[les.vol] || '') + ' · ' + unit) : '');
   start(sel, 'mix', { label, sub, src: { rec: 1 } });
   // falsche Bedeutungen fürs Auswählen: aus den fälligen und der Lektion
   if (session) session.pool = [...new Map([...plan.due, ...(les ? les.words : [])].map(w => [w.id, w])).values()];
@@ -871,10 +886,11 @@ function heuteKarte(due, review) {
   const nDue = plan.take.length,
     nNew = plan.neu.length;
   const unit = plan.les ? String(plan.les.unit).replace(/^(\d+) · /, 'Lektion $1 · ') : '';
+  const rm = !!plan.les?.wendungen; // Kl. 11–13: Neues aus den Redemitteln (L15-07)
   const card = (title, sub, button, extra) => ({ eyebrow: 'Für heute · Wortschatz', kind: 'Wortschatz', title, sub, attr: extra ? 'data-weiter="heute-extra"' : 'data-weiter="heute"', button });
   const restText = plan.rest > 0 && nDue >= plan.budget ? (plan.rest === 1 ? ' · 1 weiteres wartet bis morgen' : ` · weitere ${plan.rest} warten bis morgen`) : '';
   if (due && plan.done) return card('Für heute geschafft', plan.rest === 1 ? '1 weiteres Wort wartet – morgen geht’s weiter.' : `Weitere ${plan.rest} warten – morgen geht’s weiter.`, 'Noch eine Runde', true);
-  if (nDue && nNew) return card(`${nDue} wiederholen, ${nNew} neue`, `Die von früher zuerst · neue aus ${unit}${restText}`, 'Für heute üben');
+  if (nDue && nNew) return card(`${nDue} wiederholen, ${nNew} ${rm ? (nNew === 1 ? 'neue Wendung' : 'neue Wendungen') : 'neue'}`, `Die von früher zuerst · neue aus ${unit}${restText}`, 'Für heute üben');
   if (nDue) return card(nDue === 1 ? '1 Wort wiederholen' : nDue + ' Wörter wiederholen', 'Die von früher zuerst, gemischt geübt' + restText, 'Für heute üben');
   if (review)
     return { eyebrow: 'Wiederholen · Grammatik', kind: 'Grammatik', title: review.grammar.topicTitle, sub: reviewGrund(review), task: review, subDe: true, review: true, attr: `data-lesson="${esc(review.id)}"`, button: 'Wiederholen' };
@@ -882,19 +898,19 @@ function heuteKarte(due, review) {
   if (!les) return null;
   const first = !Object.keys(records).length,
     n = nNew + plan.fill.length || Math.min(config.count || 10, les.words.length);
+  if (rm) return card(nNew ? (nNew === 1 ? '1 neue Wendung' : nNew + ' neue Wendungen') : 'Wendungen wiederholen', `${n} Wendungen · ${unit} · für Sprachmittlung und Diskussion`, first ? 'Erste Runde starten' : 'Für heute üben');
   return card(first ? 'Deine erste Runde' : nNew ? (nNew === 1 ? '1 neues Wort' : nNew + ' neue Wörter') : 'Wörter wiederholen', `${n} Wörter · ${ANNO_NAMES[les.vol] || ''} · ${unit}`, first ? 'Erste Runde starten' : 'Für heute üben');
 }
-/* Grund für eine Grammatik-Wiederholung: wann zuletzt geübt, wie viel richtig (alle Übungen des Themas). */
+/* Grund für eine Grammatik-Wiederholung: wann zuletzt geübt (alle Übungen des Themas). */
 function reviewGrund(x) {
   const L = portalProfile().listening || {};
   const items = typeof grTopics === 'function' ? (grTopics().find(t => t.items.includes(x))?.items || [x]) : [x];
   const done = items.filter(y => L[y.id]?.lastResult?.total);
   if (!done.length) return '';
   const last = Math.max(...done.map(y => Date.parse(L[y.id].lastResult.at) || 0)),
-    d = Math.max(1, Math.floor((Date.now() - last) / 864e5)),
-    c = done.reduce((n, y) => n + L[y.id].lastResult.correct, 0),
-    t = done.reduce((n, y) => n + L[y.id].lastResult.total, 0);
-  return `vor ${d} ${d === 1 ? 'Tag' : 'Tagen'} geübt · ${c} von ${t} richtig`;
+    d = Math.max(1, Math.floor((Date.now() - last) / 864e5));
+  // Build 15 (L15-04): ohne Trefferquote („0 von 10 richtig“ entmutigt und ist keine Empfehlung)
+  return `vor ${d} ${d === 1 ? 'Tag' : 'Tagen'} geübt · nochmal sichern`;
 }
 /* Woche statt Serie: an wie vielen der letzten 7 Tage geübt wurde, mit 7 Punkten (wie „Mein Fortschritt“, EMPIRIE W8). */
 function wocheHTML() {

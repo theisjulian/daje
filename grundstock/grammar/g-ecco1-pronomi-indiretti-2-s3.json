@@ -55,7 +55,8 @@
      "id": "s1",
      "start": "Preparo la cena a Marco. → …",
      "acceptedAnswers": [
-      "Gli preparo la cena"
+      "Gli preparo la cena",
+      "Gliela preparo"
      ],
      "modelAnswer": "Gli preparo la cena.",
      "reject": [
@@ -66,7 +67,8 @@
      "id": "s2",
      "start": "Do il libro a Sara. → …",
      "acceptedAnswers": [
-      "Le do il libro"
+      "Le do il libro",
+      "Glielo do"
      ],
      "modelAnswer": "Le do il libro.",
      "reject": [
@@ -97,8 +99,7 @@
      "id": "s5",
      "start": "Il vestito piace a mia madre. → …",
      "acceptedAnswers": [
-      "Le piace il vestito",
-      "Il vestito le piace"
+      "Le piace"
      ],
      "modelAnswer": "Le piace il vestito.",
      "reject": [
@@ -109,7 +110,8 @@
      "id": "s6",
      "start": "Porto i fiori alla prof. → …",
      "acceptedAnswers": [
-      "Le porto i fiori"
+      "Le porto i fiori",
+      "Glieli porto"
      ],
      "modelAnswer": "Le porto i fiori.",
      "reject": [

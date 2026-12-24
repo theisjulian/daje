@@ -66,7 +66,8 @@
      "id": "s2",
      "start": "Do il libro a Marco? (gli) – Sì, …",
      "acceptedAnswers": [
-      "dagli il libro"
+      "dagli il libro",
+      "daglielo"
      ],
      "modelAnswer": "Sì, dagli il libro!",
      "reject": [
@@ -77,7 +78,8 @@
      "id": "s3",
      "start": "Dico a Sara che veniamo? (le) – Sì, …",
      "acceptedAnswers": [
-      "dille che veniamo"
+      "dille che veniamo",
+      "diglielo"
      ],
      "modelAnswer": "Sì, dille che veniamo!",
      "reject": [
@@ -145,7 +147,8 @@
      "id": "s10",
      "start": "Dico a Luca la verità? (gli) – Sì, …",
      "acceptedAnswers": [
-      "digli la verità"
+      "digli la verità",
+      "digliela"
      ],
      "modelAnswer": "Sì, digli la verità!",
      "reject": [

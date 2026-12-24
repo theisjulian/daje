@@ -493,11 +493,11 @@ Mia madre sa tutto sui computer: [le] domando sempre aiuto.
 ?ergaenzen | Riscrivi la frase con un pronome. || Schreibe den Satz mit einem Pronomen neu.
 Aiuto Paolo. → … | Lo aiuto/L’aiuto | Lo aiuto. | nicht: Paolo
 Telefono a Marta. → … | Le telefono | Le telefono. | nicht: Marta
-Chiedo l’ora a un ragazzo. → … | Gli chiedo l’ora | Gli chiedo l’ora. | nicht: ragazzo
+Chiedo l’ora a un ragazzo. → … | Gli chiedo l’ora/Gliela chiedo | Gli chiedo l’ora. | nicht: ragazzo
 Ascoltiamo i nonni. → … | Li ascoltiamo | Li ascoltiamo. | nicht: nonni
 Telefonate ai vostri amici? → … | Gli telefonate/Telefonate loro | Gli telefonate? | nicht: amici
 Chiami la tua amica? → … | La chiami | La chiami? | nicht: amica
-Domando un esempio alla prof. → … | Le domando un esempio | Le domando un esempio. | nicht: prof
+Domando un esempio alla prof. → … | Le domando un esempio/Glielo domando | Le domando un esempio. | nicht: prof
 Aiutate la mamma? → … | La aiutate/L’aiutate | La aiutate? | nicht: mamma
 ! Senza a → lo, la, li, le (Lo aiuto, Li ascoltiamo, La chiami, La aiutate). Con a → gli, le (Le telefono, Gli chiedo, Gli telefonate, Le domando). || Ohne a → lo, la, li, le; mit a → gli, le.
 
