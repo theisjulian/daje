@@ -490,10 +490,15 @@ const submit = async (page, how) => {
                 const s = lessonProgress();
                 s.answers = {};
                 s.checked = false;
+                // Build 16: Ergebnis des vorigen Durchgangs löschen – sonst zählt, wenn nichts gespeichert wird (leere Schreibaufgabe
+                // mit Umfang neben Ordnen/Zuordnen: Hinweis „zu kurz“), das alte Ergebnis der Musterlösung als „Punkte für falsche Eingaben“
+                delete s.lastResult;
+                delete s.openResult;
                 renderListening(preview);
                 for (const q of x.questions) __solve(q, mode);
                 const c = __check();
-                if (x.questions.some(q => q.type !== 'open_answer') && !c.total) out.push(id + ': keine Punkte vergeben');
+                const unfertig = mode === 'wrong' && !lessonProgress().lastResult; // nichts gespeichert = 0 Punkte
+                if (x.questions.some(q => q.type !== 'open_answer') && !c.total && !unfertig) out.push(id + ': keine Punkte vergeben');
                 if (mode !== 'wrong') {
                   if (c.correct !== c.total) {
                     const lost = x.questions.filter(q => q.type !== 'open_answer' && !TheisContent.assessAnswer(q, lessonProgress().answers[q.id])).map(q => q.id + ' (' + q.type + ') gespeichert: ' + String(lessonProgress().answers[q.id]).slice(0, 160));
