@@ -981,7 +981,9 @@ function portalClick(e) {
   }
   if (a === 'series-clear') { portalFilters.series = ''; refreshCatalog(); }
   if (a === 'copy-embed') {
-    const x = currentLesson();
+    // Build 15: Knopf steht in „Material und Druck“ (data-id), auch ohne geöffnete Übung
+    const x = (b.dataset.id && findTask(b.dataset.id)) || currentLesson();
+    if (!x) return;
     const url =
       dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id) + '&embed=1';
     const code = `<iframe src="${url}" title="${esc(x.title)}" width="100%" height="1000" style="border:0" allow="fullscreen" loading="lazy"></iframe>`;
@@ -1131,7 +1133,7 @@ function showTeaching(id) {
     x.kind === 'grammar'
       ? 'Passen Niveau und Länge zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Aufgabenblatt ausdrucken.'
       : 'Passen Niveau, Länge und Medium zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Aufgabenblatt ausdrucken und das Medium im Unterricht abspielen.'
-  }</p><div class="studio-actions"><button class="button primary" data-kl-one="${esc(x.id)}">Mit Klasse teilen</button><button class="button secondary" data-portal="back-lesson">${x.kind === 'grammar' ? 'Übung ansehen' : 'Hörübung ansehen'}</button></div>`;
+  }</p><div class="studio-actions"><button class="button primary" data-kl-one="${esc(x.id)}">Mit Klasse teilen</button><button class="button secondary" data-portal="back-lesson">${x.kind === 'grammar' ? 'Übung ansehen' : 'Hörübung ansehen'}</button><button class="button secondary" data-portal="copy-embed" data-id="${esc(x.id)}">Einbett-Code kopieren</button></div>`;
   dialog.showModal();
 }
 function printTeaching(solutions) {

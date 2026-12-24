@@ -105,7 +105,7 @@ async function step(name, fn) {
     assert.equal(await p.evaluate(() => document.activeElement?.dataset?.klSort), 'fortschritt');
   });
 
-  await step('Beamer: Namen ausgeblendet, keine Rangfolge, keine Prozente je Person; zurück mit Namen', async () => {
+  await step('Beamer: Namen ausgeblendet, keine Rangfolge, keine Prozente je Person; zurück erst zugeklappt (B15), dann mit Namen', async () => {
     await p.click('[data-kl-sort="fortschritt"]');
     await p.click('#beamer-open');
     await p.waitForFunction(() => document.querySelector('.kl-live.is-beam'));
@@ -117,6 +117,10 @@ async function step(name, fn) {
     assert.equal(await p.locator('.kl-hands').count(), 0, 'Meldungen am Beamer');
     await p.keyboard.press('Escape');
     await p.waitForFunction(() => !document.querySelector('.kl-live.is-beam'));
+    // Build 15 (L15-02): nach dem Beamer bleiben die Namen zugeklappt, „Namen zeigen“ = 1 Tap
+    assert.equal(await p.locator('.kl-tile').count(), 0, 'Kacheln mit Namen direkt nach dem Beamer');
+    await p.click('[data-kl-namen-auf]');
+    await p.waitForSelector('.kl-tile');
     assert.ok((await p.$$eval('.kl-tile header b', b => b.map(x => x.textContent))).some(n => /Anna|Ben/.test(n)));
   });
 
@@ -307,7 +311,7 @@ async function step(name, fn) {
     assert.match((await p.$$eval('.gr-ex-text small', s => s.map(x => x.textContent))).join('|'), /11 Lücken/);
   });
 
-  await step('B9 N7: Mappe nach Stufe auf Blätter verteilen, Link je Blatt, Stufe für Lernende sichtbar', async () => {
+  await step('B9 N7: Mappe nach Stufe auf Blätter verteilen, ein Weg zum Teilen (B15: kein „Link für dieses Blatt“), Stufe für Lernende sichtbar', async () => {
     await p.evaluate(() => {
       wsDraft = { title: 'Gemischt', sheets: [['g-ecco2-passati-contrasto-l1', 'g-ecco2-passati-contrasto-m1', 'g-ecco2-passati-contrasto-l2', 'gone-id']], rule: true };
       wsSave();
@@ -320,11 +324,9 @@ async function step(name, fn) {
     const heads = await p.$$eval('#ws-dialog .ws-sheet-h', h => h.map(x => x.textContent));
     assert.match(heads[0], /Stufe 1 · einfach/);
     assert.match(heads[1], /Stufe 2 · mittel/);
-    assert.equal(await p.locator('[data-ws-sheetlink]').count(), 2);
-    await p.click('[data-ws-sheetlink="1"]');
-    assert.match(await p.textContent('#kl-dialog'), /Gemischt · Stufe 2 · 1 Aufgabe/);
-    assert.equal(await p.evaluate(() => klKeysFromSheet().join()), 'g:g-ecco2-passati-contrasto-m1');
-    await p.evaluate(() => document.getElementById('kl-dialog').close());
+    // Build 15 (Vereinfachen 3): kein Link je Blatt mehr – eine Sitzung für alle Stufen, Knopf „Mit Klasse teilen“
+    assert.equal(await p.locator('[data-ws-sheetlink]').count(), 0);
+    assert.equal((await p.textContent('#ws-dialog [data-ws-alle-stufen]')).trim(), 'Mit Klasse teilen');
     await p.click('[data-ws-undo]');
     assert.equal(await p.evaluate(() => wsDraft.sheets.length), 1);
     await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
@@ -519,17 +521,17 @@ async function step(name, fn) {
     await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
     await openDash();
     const day = await p.evaluate(() => klDay(klDashData.l.expires_at));
-    assert.match(await p.textContent('.kl-head'), new RegExp('läuft bis ' + day.replace(/\./g, '\\.') + ' · danach automatisch gelöscht'));
+    assert.match(await p.textContent('.kl-head'), new RegExp('läuft bis ' + day.replace(/\./g, '\\.') + ' · danach Löschung vorgesehen'));
     await p.evaluate(() => (window.__fragen = []));
     await p.click('[data-kl-close]');
     await p.waitForFunction(() => (window.__fragen || []).length > 0);
-    assert.match(await p.evaluate(() => window.__fragen[0]), new RegExp('bis ' + day.replace(/\./g, '\\.') + ' sichtbar, danach werden sie automatisch gelöscht'));
+    assert.match(await p.evaluate(() => window.__fragen[0]), new RegExp('bis ' + day.replace(/\./g, '\\.') + ' sichtbar, danach ist die Löschung vorgesehen'));
     await p.evaluate(() => { klSolo = { code: klDashData.l.code, id: 'p0' }; klDashPage(); });
     await p.waitForSelector('.kl-solo');
-    assert.match(await p.textContent('.kl-solo-expiry'), /Wird am \d\d\.\d\d\. automatisch gelöscht\.\s*Vorher drucken, wenn du es für ein Gespräch brauchst\./);
+    assert.match(await p.textContent('.kl-solo-expiry'), /Löschung am \d\d\.\d\d\. vorgesehen\.\s*Vorher drucken, wenn du es für ein Gespräch brauchst\./);
     await p.evaluate(() => { klSolo = null; nav('klassen'); });
     await p.waitForSelector('.kl-row .kl-expiry');
-    assert.match(await p.textContent('.kl-row .kl-expiry'), /läuft bis \d\d\.\d\d\. · danach automatisch gelöscht/);
+    assert.match(await p.textContent('.kl-row .kl-expiry'), /läuft bis \d\d\.\d\d\. · danach Löschung vorgesehen/);
     // L13: Beamer-QR mit dem Sitzungstitel statt „Aufgaben für heute“
     await p.click('.kl-row [data-kl-show]');
     await p.click('#kl-dialog [data-kl-beamer]');
@@ -693,9 +695,9 @@ async function step(name, fn) {
       assert.ok(r.qr, 'QR zum Beitreten fehlt');
       assert.match(await q.textContent('.kl-ov'), /18 von 24 erledigt · 63 % richtig/);
       assert.ok(await q.locator('.kl-hard-list li').count(), 'Fehlerliste fehlt');
-      // Bedienung bleibt erreichbar (eingeklappt)
-      await q.click('.kl-beam-ctl > summary');
-      assert.ok(await q.locator('.kl-beam-ctl [data-kl-ctl="lock"]').isVisible());
+      // Bedienung bleibt erreichbar (Build 15: „Steuerung“ in der Beamer-Leiste öffnet ein Fenster)
+      await q.click('.beamer-bar [data-kl-beam-ctl]');
+      assert.ok(await q.locator('#kl-ctl [data-kl-ctl="lock"]').isVisible());
       await c2.close();
     }
   });
@@ -990,12 +992,12 @@ async function step(name, fn) {
     assert.equal(await q.evaluate(() => teacherKeyVisible), false);
     assert.equal(await q.locator('.beamer-bar [data-kl-back]').count(), 0);
     await q.keyboard.press('Escape');
-    await q.waitForSelector('.kl-live .kl-tile');
+    await q.waitForSelector('.kl-live:not(.is-beam) .kl-namenzu');
     await q.click('.kl-ov [data-kl-ex] >> nth=1');
     await q.waitForSelector('#listening-form');
     assert.equal(await q.evaluate(() => document.documentElement.classList.contains('is-beamer')), false, '„Öffnen“ am Laptop startet keinen Beamer');
     await q.click('#main [data-kl-back]');
-    await q.waitForSelector('.kl-live .kl-tile');
+    await q.waitForSelector('.kl-live .kl-namenzu');
     await c2.close();
   });
 
@@ -1015,8 +1017,8 @@ async function step(name, fn) {
       await q.click('[data-kl-beamview]');
       await q.waitForSelector('.kl-live.is-beam');
       assert.ok(!/Anna|Ben K|Hannes/.test(await q.textContent('#main')), 'Namen in der Beamer-Ansicht');
-      await q.click('.kl-beam-ctl > summary');
-      assert.match(await q.textContent('.kl-beam-ctl'), /Am Beamer stehen nie Namen/);
+      await q.click('.beamer-bar [data-kl-beam-ctl]');
+      assert.match(await q.textContent('#kl-ctl'), /In der Beamer-Ansicht stehen keine Namen/);
       await c2.close();
     }
   });
@@ -1117,6 +1119,245 @@ async function step(name, fn) {
     // ohne Sitzung kein QR, kein Häkchen
     await q.evaluate(() => { wsDraft.used = null; wsDraft.sessionQr = true; wsPrint(0); });
     assert.equal(await q.locator('input[data-ws-opt="sqr"]').count(), 0);
+    await c2.close();
+  });
+
+  /* ---------- Build 15 (runde15/lehrkraft.md, 7k-b15-sitzung) ---------- */
+  const ITEMS3 = ['g:g-ecco1-passato-prossimo-essere-l1', 'g:g-ecco1-passato-prossimo-essere-l3', 'g:g-ecco1-passato-prossimo-essere-m1'];
+  const schueler = async (q, extra = {}) => {
+    await q.evaluate(([items, extra]) => {
+      document.querySelectorAll('dialog[open]').forEach(d => d.close());
+      setPortalAudience('learn');
+      refreshAudience();
+      __mockSb(3);
+      klCur = { code: 'b15x', title: '9a · Passato', items, participant: 'p', secret: 's', name: 'Mia', ...extra };
+      const st = klStore();
+      st.sessions.b15x = { participant: 'p', secret: 's', name: 'Mia', title: klCur.title, items, reported: {} };
+      klSaveStore(st);
+      view = 'klasse';
+      klPage();
+    }, [extra.items || ITEMS3, extra]);
+  };
+  await step('B15 L15-01: Lernende – „Antworten korrigieren“ mit Nachricht und Timer frei (iPhone SE, 393, iPad quer); Nachricht klappt ein', async () => {
+    for (const vp of [{ width: 375, height: 667 }, { width: 393, height: 852 }, { width: 1194, height: 834 }]) {
+      const { ctx: c2, page: q } = await fresh({ viewport: vp, touch: true });
+      await schueler(q);
+      await q.click('.hw-tasks [data-lesson] >> nth=0');
+      await q.waitForSelector('#listening-form .checkbar button[type="submit"]');
+      await q.evaluate(() => {
+        klLive.message = 'Bitte nach der Übung das Heft holen und die Lösung vergleichen.';
+        klLive.msgOpen = klLive.message;
+        klLive.timer = new Date(Date.now() + 5 * 60000).toISOString();
+        klLiveBar();
+      });
+      await q.waitForSelector('#kl-livebar .kl-msg');
+      const hits = await q.evaluate(() => {
+        const b = document.querySelector('#listening-form .checkbar button[type="submit"]').getBoundingClientRect();
+        const out = [];
+        for (let x = b.left + 14; x < b.right - 12; x += 12) for (const y of [b.top + 10, (b.top + b.bottom) / 2, b.bottom - 10]) out.push(!!document.elementFromPoint(x, y)?.closest('#listening-form .checkbar button[type="submit"]'));
+        const live = document.getElementById('kl-livebar').getBoundingClientRect();
+        return { free: out.every(Boolean), live: live.bottom, bar: b.top, timer: !!document.querySelector('#kl-livebar .kl-timer'), hand: !!document.querySelector('#kl-livebar [data-kl-hand]') };
+      });
+      assert.ok(hits.free, `${vp.width}: „Antworten korrigieren“ verdeckt (Leiste bis ${hits.live}, Knopf ab ${hits.bar})`);
+      assert.ok(hits.timer && hits.hand, 'Timer/Melden fehlen');
+      await q.click('#listening-form .checkbar button[type="submit"]');
+      // einklappen: nur noch ein Symbol, Text wieder mit einem Tipp
+      await q.click('#kl-livebar [data-kl-msg="zu"]');
+      assert.equal(await q.locator('#kl-livebar .kl-msg').count(), 0);
+      await q.click('#kl-livebar [data-kl-msg="auf"]');
+      assert.match(await q.textContent('#kl-livebar .kl-msg'), /Heft holen/);
+      await c2.close();
+    }
+  });
+
+  await step('B15 L15-03/L15-23: Zusatz bei Lernenden – eigener, ausblendbarer Hinweis, freiwillig, zählt nicht mit; Anhalten ohne Zusatz-Text', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    const extra = 'g:g-ecco1-passato-prossimo-essere-s1';
+    await schueler(q, { items: [...ITEMS3, extra] });
+    const title = await q.evaluate(id => findTask(id).title, extra.slice(2));
+    const msg = 'Zusatzübung „' + title + '“: freiwillig, für alle, die fertig sind.';
+    // Stand vom Server wie daje_lesson_state
+    await q.evaluate(m => { sb.rpc = async () => ({ data: { open: true, locked: false, message: m, timer_end: null, items: klCur.items, packages: [], hand: false }, error: null }); return klCheckOpen(); }, msg);
+    await q.waitForSelector('#kl-livebar .kl-zus');
+    assert.equal(await q.locator('#kl-livebar .kl-msg').count(), 0, 'Zusatz als dauerhafte Nachricht');
+    assert.match(await q.textContent('.page-head'), /0 von 3 erledigt/);
+    assert.match(await q.textContent('.hw-frei-h'), /Mehr Übung.*freiwillig/);
+    assert.equal(await q.locator('.hw-frei li').count(), 1);
+    await q.click('#kl-livebar [data-kl-zus-x]');
+    assert.equal(await q.locator('#kl-livebar .kl-zus').count(), 0);
+    await q.evaluate(() => klCheckOpen());
+    assert.equal(await q.locator('#kl-livebar .kl-zus').count(), 0, 'Hinweis kommt wieder');
+    // Anhalten: Overlay ohne Zusatz-Text
+    await q.evaluate(m => { sb.rpc = async () => ({ data: { open: true, locked: true, message: m, timer_end: null, items: klCur.items, packages: [], hand: false }, error: null }); return klCheckOpen(); }, msg);
+    await q.waitForSelector('#kl-overlay');
+    assert.ok(!/Zusatzübung/.test(await q.textContent('#kl-overlay')), 'Zusatz im Anhalte-Fenster');
+    await c2.close();
+  });
+
+  await step('B15 L15-02/L15-10: Beamer – Steuerung (Nachschieben, Nachricht, Timer) und Fehler-Runde in der Beamer-Leiste; „Beamer beenden“ lässt Namen zugeklappt', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 1194, height: 834 }, touch: true });
+    await dash(q);
+    await q.click('[data-kl-beamview]');
+    await q.waitForSelector('.kl-live.is-beam');
+    const bar = await q.$$eval('.beamer-bar button:not([hidden])', b => b.map(x => x.textContent.trim()));
+    assert.ok(bar.includes('Steuerung'), bar.join('|'));
+    assert.ok(bar.some(t => /^Fehler-Runde \(\d+\)$/.test(t)), bar.join('|'));
+    const r = await q.evaluate(() => document.querySelector('.beamer-bar .kl-bb-runde').getBoundingClientRect().bottom);
+    assert.ok(r < 834, 'Fehler-Runde nicht im ersten Bild');
+    await q.click('.beamer-bar .kl-bb-runde');
+    await q.waitForSelector('#kl-runde[open]');
+    await q.keyboard.press('Escape');
+    await q.click('.beamer-bar [data-kl-beam-ctl]');
+    const ctl = await q.textContent('#kl-ctl');
+    for (const t of ['Alle anhalten', 'Nachricht an alle', 'Übung nachschieben', '5′']) assert.ok(ctl.includes(t), 'fehlt: ' + t);
+    assert.ok(!/QR groß|Aktualisieren|Anna B\.|Ben K\./.test(ctl), 'QR groß/Aktualisieren/Namen im Steuerfenster');
+    await q.click('#kl-ctl [data-kl-ctl="timer"][data-min="5"]');
+    await q.waitForFunction(() => __updates.some(u => u[1].timer_end));
+    assert.equal(await q.locator('#kl-ctl[open]').count(), 0, 'Fenster bleibt offen');
+    await q.click('.beamer-bar [data-kl-beam-ctl]');
+    await q.click('#kl-ctl [data-kl-ctl="add"]');
+    await q.waitForSelector('#kl-dialog[open] .kl-add-how');
+    assert.ok(!/Anna B\.|Ben K\./.test(await q.textContent('#kl-dialog')), 'Namen im Nachschieben');
+    // Mehr Übung des Themas wird vorgeschlagen, ohne Tippen
+    assert.match(await q.textContent('#kl-dialog'), /Mehr Übung · /);
+    assert.ok(await q.locator('#kl-dialog [data-kl-add]').count() > 0);
+    assert.notEqual(await q.evaluate(() => document.activeElement.id), 'kl-add-q', 'Tastatur geht auf');
+    await q.evaluate(() => document.getElementById('kl-dialog').close());
+    // Beamer beenden: Namen zugeklappt, Seitenanfang
+    await q.evaluate(() => scrollTo(0, 1500));
+    await q.click('.beamer-bar [data-beamer="end"]');
+    await q.waitForSelector('.kl-live:not(.is-beam) .kl-namenzu');
+    const t = await q.textContent('#main');
+    assert.ok(!/Anna B\.|Ben K\.|Hannes P\./.test(t), 'Namen nach „Beamer beenden“ sichtbar');
+    assert.ok((await q.evaluate(() => scrollY)) < 5, 'nicht am Seitenanfang');
+    assert.equal(await q.locator('.beamer-bar [data-kl-beam-ctl]').count(), 0);
+    // nach Auffrischen weiter zu, dann 1 Tap „Namen zeigen“
+    await q.evaluate(() => klDashPage());
+    assert.equal(await q.locator('.kl-tile').count(), 0);
+    await q.click('[data-kl-namen-auf]');
+    await q.waitForSelector('.kl-tile');
+    assert.match(await q.textContent('#main'), /Anna B\./);
+    await c2.close();
+  });
+
+  await step('B15 Vereinfachen: kein „QR groß“, kein „Aktualisieren“, keine Kennzahlen-Reihe; Einbett-Code in „Material und Druck“', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await dash(q);
+    const t = await q.textContent('#main');
+    assert.ok(!/QR groß|Aktualisieren/.test(t), 'QR groß/Aktualisieren noch da');
+    assert.equal(await q.locator('[data-kl-refresh]').count(), 0);
+    await q.evaluate(() => { view = 'start'; render(); });
+    await q.waitForSelector('.tdash');
+    assert.equal(await q.locator('.tdash-kpis, .kpi').count(), 0, 'Kennzahlen-Reihe');
+    await q.evaluate(() => openListening('g-ecco1-passato-prossimo-essere-m1'));
+    await q.waitForSelector('.teacher-actions');
+    assert.equal(await q.locator('.teacher-actions [data-portal="copy-embed"]').count(), 0, 'Einbett-Code noch in „Für den Unterricht“');
+    await q.click('.teacher-actions [data-teaching]');
+    await q.waitForSelector('#teaching-dialog[open] [data-portal="copy-embed"]');
+    await q.evaluate(() => { navigator.clipboard.writeText = async c => (window.__clip = c); });
+    await q.click('#teaching-dialog [data-portal="copy-embed"]');
+    await q.waitForFunction(() => window.__clip);
+    assert.match(await q.evaluate(() => window.__clip), /hoeren=g-ecco1-passato-prossimo-essere-m1&embed=1/);
+    await c2.close();
+  });
+
+  await step('B15 ein Name: überall „Mit Klasse teilen“ (Mappe, Startseite, Vertretung, Sitzungen), kein „Klassenlink“ in der Oberfläche', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(() => { wsDraft = { title: 'T', sheets: [['g-ecco1-passato-prossimo-essere-m1']], rule: false, ruleSet: true }; wsSave(); view = 'start'; render(); });
+    assert.match(await q.textContent('.tdc-mappe'), /Mit Klasse teilen/);
+    await q.evaluate(() => wsComposer());
+    const ws = await q.textContent('#ws-dialog');
+    assert.ok(/Mit Klasse teilen/.test(ws) && !/Klassenlink/.test(ws), 'Mappe: ' + ws.slice(0, 200));
+    await q.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); __mockSb(1); ACC.teacher = 'approved'; nav('klassen'); });
+    await q.waitForSelector('.kl-list');
+    assert.ok(!/Klassenlink/.test(await q.textContent('#main')));
+    await q.evaluate(() => klShowCode('ab12cd34ef', 'T', 2));
+    assert.equal((await q.textContent('#kl-title')).trim(), 'Mit Klasse teilen');
+    await c2.close();
+  });
+
+  await step('B15 Kern und Stufen: „Differenzieren“ = Kern für alle + Mehr Übung je Stufe; Sitzung „alle Stufen“: Kern Pflicht, Mehr Übung freiwillig; „5 Übungen“ nach Thema = Kern', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    const info = await q.evaluate(() => {
+      const t = grTopics().find(z => z.lang === 'it' && z.items.length >= 9 && new Set(z.items.filter(x => !grKern(z).includes(x)).map(x => x.grammar.difficulty)).size >= 2);
+      return { id: t.id, title: t.title, kern: grKern(t).map(x => x.id), n: t.items.length };
+    });
+    await q.evaluate(k => { wsDraft = { title: 'K', sheets: [k.slice()], rule: false, ruleSet: true }; wsSave(); wsComposer(); }, info.kern);
+    assert.equal(await q.locator('#ws-dialog [data-ws-stufen]').count(), 0, 'Kern wird nach Stufe zerlegt');
+    await q.click('#ws-dialog [data-ws-diff-kern]');
+    const sheets = await q.evaluate(() => wsDraft.sheets);
+    assert.deepEqual(sheets[0], info.kern, 'Kern nicht zusammen auf Blatt 1');
+    assert.ok(sheets.length >= 3, 'zu wenige Stufen-Blätter: ' + sheets.length);
+    assert.ok(sheets.slice(1).every(sh => sh.length <= 2 && sh.every(id => !info.kern.includes(id))));
+    const heads = await q.$$eval('#ws-dialog .ws-sheet-h', h => h.map(x => x.textContent));
+    assert.match(heads[0], /Kern · für alle/);
+    assert.match(heads[1], /Mehr Übung · Stufe \d/);
+    await q.click('[data-ws-undo]');
+    assert.equal(await q.evaluate(() => wsDraft.sheets.length), 1);
+    await q.click('#ws-dialog [data-ws-diff-kern]');
+    // Lernende in der Sitzung „alle Stufen“
+    const items = sheets.flat().map(i => 'g:' + i);
+    await schueler(q, { items, title: '9a · K · alle Stufen' });
+    const head = await q.textContent('.page-head');
+    assert.match(head, new RegExp('0 von ' + info.kern.length + ' erledigt'));
+    await q.click('[data-kl-stufe="1"]');
+    const must = await q.$$eval('.hw-tasks:not(.hw-frei) [data-lesson]', b => b.map(x => x.dataset.lesson));
+    assert.deepEqual(must, info.kern, 'Kern nicht für alle');
+    const frei = await q.$$eval('.hw-frei [data-lesson]', b => b.map(x => x.dataset.lesson));
+    assert.ok(frei.length >= 1 && frei.every(id => sheets.slice(1).flat().includes(id)), 'Mehr Übung fehlt: ' + frei);
+    // Lehrkraft: Kern zählt für alle, Mehr Übung als freiwillig markiert
+    await q.evaluate(([items, kern]) => {
+      setPortalAudience('teach');
+      const c = __mockSb(2);
+      Object.assign(__mockLesson, { title: '9a · K · alle Stufen', items });
+      __mockLesson.daje_participants.forEach(p => (p.daje_results = kern.map(id => ({ task_id: id, correct: 4, total: 5, done: true, attempts: 1, answers: {} }))));
+      ACC.teacher = 'approved';
+      klTeach = c; view = 'sitzung'; render();
+    }, [items, info.kern]);
+    await q.waitForSelector('.kl-live .kl-ov');
+    assert.match(await q.textContent('.kl-summary'), /\b2\b[^·]*fertig/);
+    assert.match(await q.textContent('.kl-ov'), /Mehr Übung · Stufe/);
+    // „5 Übungen zusammenstellen“ nach genau einem Thema = Kern
+    await q.evaluate(t => { wsDraft = { title: '', sheets: [[]], rule: false, ruleSet: true }; wsSave(); Object.assign(wsQuick, { mode: 'thema', kind: 'grammar', band: 0, level: '', query: t, count: 5, picks: [] }); wsqShuffle(); }, info.title);
+    const picks = await q.evaluate(() => wsQuick.picks);
+    assert.deepEqual(picks, info.kern.slice(0, 5), 'nicht der Kern');
+    await c2.close();
+  });
+
+  await step('B15 L15-11: Lösungen am Beamer – keine Korrigieren-Leiste der Lernenden', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 1280, height: 720 } });
+    await dash(q);
+    await q.click('[data-kl-ex][data-kl-key] >> nth=0').catch(async () => q.evaluate(() => document.querySelector('[data-kl-key]').click()));
+    await q.waitForSelector('html.is-beamer #listening-form');
+    await q.waitForFunction(() => document.documentElement.classList.contains('bm-key-on'));
+    assert.equal(await q.evaluate(() => getComputedStyle(document.querySelector('#listening-form .checkbar')).display), 'none');
+    await q.click('.beamer-bar [data-portal="toggle-key"]');
+    await q.waitForFunction(() => !document.documentElement.classList.contains('bm-key-on'));
+    assert.notEqual(await q.evaluate(() => getComputedStyle(document.querySelector('#listening-form .checkbar')).display), 'none');
+    await c2.close();
+  });
+
+  await step('B15 Datenschutz: Fenster ohne Konto erreichbar (Startseite, Rechtliches, Teilen), Aussagen genau, druckbar; Freischaltung ehrlich', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(() => { ACC.user = null; view = 'start'; render(); });
+    assert.match(await q.textContent('.tdc-live'), /von Hand frei; das kann dauern/);
+    await q.click('.tdc-live [data-kl-schule]');
+    const t = await q.textContent('#kl-schule');
+    assert.ok(!/zeigt daje nie Namen|Nur die Lehrkraft/.test(t), 'zu starke Aussage');
+    for (const re of [/In der Beamer-Ansicht zeigt daje keine Namen/, /gespiegelt/, /Betreiber \(Administration der Datenbank\) und der Hoster Supabase/, /GitHub Pages/, /IP-Adresse/, /Hoster/, /Firmensitz .* zu klären/, /Konten für Lernende/, /Unter 16/, /Rechte der Betroffenen/, /Löschung nach 30 Tagen vorgesehen/, /noch nicht geprüft/, /Frankfurt/])
+      assert.match(t, re);
+    await q.evaluate(() => { window.print = () => (window.__druck = document.body.classList.contains('printing-schule') && !!document.getElementById('kl-schule-print')); });
+    await q.click('#kl-schule [data-kl-schule-druck]');
+    assert.equal(await q.evaluate(() => window.__druck), true);
+    await q.evaluate(() => dispatchEvent(new Event('afterprint')));
+    assert.equal(await q.locator('#kl-schule-print').count(), 0);
+    await q.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); nav('quellen'); });
+    await q.click('.legal-actions [data-kl-schule]');
+    await q.waitForSelector('#kl-schule[open]');
+    await q.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); wsDraft = { title: 'T', sheets: [['g-ecco1-passato-prossimo-essere-m1']], rule: false, ruleSet: true }; klLinkDialog(); });
+    const d = await q.textContent('#kl-dialog');
+    assert.match(d, /Nicht sofort: Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei/);
+    assert.equal(await q.locator('#kl-dialog [data-kl-schule]').count(), 1);
     await c2.close();
   });
 

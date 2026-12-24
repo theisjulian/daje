@@ -208,7 +208,35 @@ function wsqGroups() {
 function wsqPool() {
   return [...new Set(wsqGroups().flat())];
 }
+/* Build 15 (L15-07): „nach Thema“ mit genau einem Grammatikthema = dessen Kern in Stundenfolge (wie „Alle in die Mappe“),
+   aufgefüllt mit „Mehr Übung“ desselben Themas. Mehrere Themen oder ein Stufen-Filter: gemischt wie bisher. */
+function wsqKernThema() {
+  if (wsQuick.mode !== 'thema' || wsQuick.kind === 'listening' || wsQuick.level || typeof grKern !== 'function') return null;
+  // Titel aus der Vorschlagsliste: ganzer Text gleich dem Thema (Titel enthalten oft Kommas, z. B. „(il, lo, la, l’)“)
+  const q = wsQuick.query.trim().toLocaleLowerCase();
+  const same = grTopics().find(t => t.lang === wsQuick.lang && String(t.title).toLocaleLowerCase() === q && (!wsQuick.band || grYear(t.band) === wsQuick.band));
+  if (same) return same;
+  const terms = wsqTerms();
+  if (terms.length !== 1) return null;
+  const tids = [...new Set(wsqPool().filter(x => x.kind === 'grammar').map(x => x.grammar.topic))];
+  const all = grTopics();
+  const cand = tids.map(id => all.find(t => t.id === id)).filter(Boolean);
+  const exact = cand.filter(t => String(t.title).toLocaleLowerCase() === terms[0]);
+  const byTitle = cand.filter(t => String(t.title).toLocaleLowerCase().includes(terms[0]));
+  // Titel aus der Vorschlagsliste (genau gleich) gewinnt; sonst nur, wenn genau ein Thema passt
+  return exact[0] || (byTitle.length === 1 ? byTitle[0] : cand.length === 1 ? cand[0] : null);
+}
 function wsqShuffle(keep = []) {
+  const kt = !keep.length && wsqKernThema();
+  if (kt) {
+    const n = Number(wsQuick.count) || 5;
+    const kern = grKern(kt);
+    const rest = kt.items.filter(x => !kern.includes(x));
+    wsQuick.picks = [...kern, ...rest].map(x => x.id).filter(id => !wsAll().includes(id)).slice(0, n);
+    wsQuick.kernOf = kt.title;
+    return wsqSave();
+  }
+  wsQuick.kernOf = '';
   const rnd = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(z => z[1]);
   const groups = rnd(wsqGroups().map(g => rnd(g.filter(x => !keep.includes(x.id)))));
   const out = [...keep];
@@ -263,12 +291,13 @@ function wsQuickHTML(open) {
       <datalist id="wsq-topics">${topics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>`
       }
     </div>
-    <div class="ws-quick-act"><button type="button" class="button primary" data-wsq-go${bis && !wsQuick.until ? ' disabled' : ''}>${picks.length ? 'Neu mischen' : (Number(wsQuick.count) || 5) + ' Übungen zusammenstellen'}</button><span class="small muted">${plural(total, 'passende Übung', 'passende Übungen')}</span></div>
+    <div class="ws-quick-act"><button type="button" class="button primary" data-wsq-go${bis && !wsQuick.until ? ' disabled' : ''}>${picks.length && !wsQuick.kernOf ? 'Neu mischen' : picks.length ? 'Neu zusammenstellen' : (Number(wsQuick.count) || 5) + ' Übungen zusammenstellen'}</button><span class="small muted">${plural(total, 'passende Übung', 'passende Übungen')}</span></div>
+    ${picks.length && wsQuick.kernOf ? `<p class="small muted ws-kern-note">Kern des Themas „${esc(wsQuick.kernOf)}“ in Stundenfolge, wie auf der Themenseite.</p>` : ''}
     ${
       picks.length
         ? `<ol class="ws-quick-list">${picks
             .map(x => `<li><span><b>${esc(x.title)}</b><small>${x.kind === 'grammar' ? `<span>Grammatik</span>${typeof grBand === 'function' && grBand(x) ? ' · <span>' + esc(wsYear(grYear(grBand(x)))) + '</span>' : ''} · ${esc(x.grammar.topicTitle)} · <span>${esc({ leicht: 'Stufe 1', mittel: 'Stufe 2', schwer: 'Stufe 3' }[x.grammar.difficulty] || '')}</span>` : 'Hörübung'} · ${esc(portalLang(x.language))} · ${esc(x.level)}</small></span><span class="ws-acts"><button type="button" class="quiet" data-wsq-swap="${esc(x.id)}" aria-label="Austauschen" title="Austauschen">↻</button><button type="button" class="quiet" data-wsq-drop="${esc(x.id)}" aria-label="Entfernen">✕</button></span></li>`)
-            .join('')}</ol><div class="ws-quick-act"><button type="button" class="button primary" data-wsq-take>${wsQuickFlow ? 'In die Mappe und weiter zum Klassenlink' : 'In die Mappe übernehmen'}</button></div>`
+            .join('')}</ol><div class="ws-quick-act"><button type="button" class="button primary" data-wsq-take>${wsQuickFlow ? 'In die Mappe und mit Klasse teilen' : 'In die Mappe übernehmen'}</button></div>`
         : ''
     }
   </details>`;
@@ -386,6 +415,39 @@ function wsSplitByStufe() {
   wsSave();
 }
 const wsStufen = () => new Set(wsAll().map(wsStufeOf).filter(Boolean)).size;
+/* Build 15 (Kern und Stufen): Liegt der ganze Kern eines Themas (grKern, grammatik.js) in der Mappe, wird er nicht auf Stufen
+   zerlegt (Stufe 1 nur „Erkennen“ wäre didaktisch falsch). „Differenzieren“: Blatt 1 = Kern für alle, dahinter je Stufe ein
+   Blatt „Mehr Übung“ desselben Themas (bis zu zwei je Stufe, freiwillig). In der Sitzung „alle Stufen“ ist der Kern Pflicht
+   für alle, „Mehr Übung“ freiwillig je Stufe (klKernTeile in aufgabe.js rechnet das gleich). */
+function wsKernThema(ids = wsAll()) {
+  if (typeof grKern !== 'function' || typeof grTopics !== 'function') return null;
+  const tids = [...new Set(ids.map(id => findTask(id)).filter(x => x?.kind === 'grammar').map(x => x.grammar.topic))];
+  if (!tids.length) return null;
+  const all = grTopics();
+  for (const tid of tids) {
+    const t = all.find(z => z.id === tid);
+    if (!t) continue;
+    const kern = grKern(t).map(x => x.id);
+    if (kern.length >= 2 && t.items.length > kern.length && kern.every(id => ids.includes(id))) return { t, kern };
+  }
+  return null;
+}
+function wsDiffKern(info) {
+  const { t, kern } = info;
+  const ids = wsAll();
+  const mehrIds = new Set(t.items.filter(x => !kern.includes(x.id)).map(x => x.id));
+  const sheets = [ids.filter(id => !mehrIds.has(id))];
+  let room = 40 - ids.length;
+  for (const st of [1, 2, 3]) {
+    const have = ids.filter(id => mehrIds.has(id) && wsStufeOf(id) === st);
+    const add = t.items.filter(x => mehrIds.has(x.id) && !ids.includes(x.id) && wsStufeOf(x.id) === st).slice(0, Math.max(0, Math.min(room, 2 - have.length))).map(x => x.id);
+    room -= add.length;
+    if (have.length + add.length) sheets.push([...have, ...add]);
+  }
+  wsUndo = JSON.parse(JSON.stringify(wsDraft));
+  wsDraft.sheets = sheets;
+  wsSave();
+}
 
 /* ---------- Zusammenstellen ---------- */
 let wsUndo = null; // Stand vor „Alles leeren“ bzw. „Nach Stufe verteilen“ (nur solange das Fenster offen ist)
@@ -411,11 +473,15 @@ function wsComposer() {
   };
   // Build 9 (N7): mehrere Blätter = Differenzierung. Jedes Blatt hat einen eigenen Klassenlink; ein Blatt mit nur einer
   // Schwierigkeit heißt „Stufe 1 · einfach“ usw. (gleiche drei Stufen wie in den Themen).
+  const ki = wsKernThema();
   const sheets = wsDraft.sheets
     .map((s, k) => {
-      const st = wsSheetStufe(s);
+      const ok = s.filter(id => findTask(id));
+      const isKern = ki && wsDraft.sheets.length > 1 && ki.kern.every(id => s.includes(id));
+      const isMehr = ki && ok.length && ok.every(id => !ki.kern.includes(id) && findTask(id).grammar?.topic === ki.t.id);
+      const st = isKern ? 'Kern · für alle' : isMehr && wsSheetStufe(s) ? 'Mehr Übung · ' + wsSheetStufe(s) : wsSheetStufe(s);
       const vis = s.filter(id => findTask(id)).length;
-      return `<section class="ws-sheet"><div class="ws-sheet-h"><h3>Blatt ${k + 1}</h3>${st ? `<span class="ws-stufe">${st}</span>` : ''}<small>${plural(vis, 'Übung', 'Übungen')}</small>${wsDraft.sheets.length > 1 && vis ? `<button class="quiet ws-sheetlink" data-ws-sheetlink="${k}">Link für dieses Blatt</button>` : ''}${wsDraft.sheets.length > 1 && !s.length ? `<button class="quiet" data-ws-del="${k}">Blatt entfernen</button>` : ''}</div><ol class="ws-items" data-sheet="${k}">${s.filter(id => findTask(id)).map((id, i, vis) => item(id, k, i, vis.length)).join('') || '<li class="ws-empty">Leer. Ziehe Übungen hierher, lege sie mit „In die Mappe“ ab oder stelle oben fünf zusammen.</li>'}</ol></section>`;
+      return `<section class="ws-sheet"><div class="ws-sheet-h"><h3>Blatt ${k + 1}</h3>${st ? `<span class="ws-stufe">${st}</span>` : ''}<small>${plural(vis, 'Übung', 'Übungen')}</small>${wsDraft.sheets.length > 1 && !s.length ? `<button class="quiet" data-ws-del="${k}">Blatt entfernen</button>` : ''}</div><ol class="ws-items" data-sheet="${k}">${s.filter(id => findTask(id)).map((id, i, vis) => item(id, k, i, vis.length)).join('') || '<li class="ws-empty">Leer. Ziehe Übungen hierher, lege sie mit „In die Mappe“ ab oder stelle oben fünf zusammen.</li>'}</ol></section>`;
     })
     .join('');
   const n = wsKnown().length;
@@ -435,18 +501,18 @@ function wsComposer() {
         .join('')}</ol><p class="small muted">Gesichert beim Start einer Sitzung, beim Drucken und beim Leeren; die letzten 10, auf diesem Gerät und in deinem Konto.</p></details>`
     : '';
   d.innerHTML = `<div class="dialog-head"><h2 id="ws-title">Unterrichtsmappe</h2><button class="button secondary" data-close="ws-dialog">Schließen</button></div>
-    <p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder ein Klassenlink.</p>
+    <p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder eine Sitzung mit „Mit Klasse teilen“.</p>
     ${n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · <span>${plural(wsKnown().reduce((t, id) => t + wsUnitCount(findTask(id)), 0), 'Teilaufgabe', 'Teilaufgaben')}</span> · ${langs.map(l => esc(portalLang(l))).join(', ')}${kl ? ` · <span>${esc(kl)}</span>` : ''}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : kl.includes('+') ? ' <span class="kl-warn">Achtung: Übungen für mehrere Klassen</span>' : ''}</p>` : ''}
     ${used}
-    ${n && wsDraft.sheets.length > 1 && wsStufen() > 1 ? '<p class="small muted ws-diff-hint">Für alle Stufen genügt eine Sitzung mit einem QR-Code: Lernende wählen dort ihre Stufe, die Übersicht zeigt die Stufe je Person. Oder je Blatt ein eigener Link.</p>' : ''}
+    ${n && wsDraft.sheets.length > 1 && wsStufen() > 1 ? `<p class="small muted ws-diff-hint">${ki ? 'Eine Sitzung für alle Stufen: Der Kern ist Pflicht für alle, „Mehr Übung“ ist freiwillig. Lernende wählen ihre Stufe, die Übersicht zeigt die Stufe je Person.' : 'Eine Sitzung für alle Stufen: Lernende wählen dort ihre Stufe, die Übersicht zeigt die Stufe je Person.'}</p>` : ''}
     ${wsUsedSheetsHTML()}
-    ${n && wsDraft.sheets.length === 1 && wsStufen() > 1 ? '<p class="ws-diff"><button class="button secondary" data-ws-stufen>Nach Stufe auf Blätter verteilen</button><span class="small muted">Je Stufe ein Blatt mit eigenem Klassenlink, z. B. für Basis und Plus.</span></p>' : ''}
+    ${n && wsDraft.sheets.length === 1 && ki ? `<p class="ws-diff"><button class="button secondary" data-ws-diff-kern>Differenzieren</button><span class="small muted">Kern „${esc(ki.t.title)}“ für alle, dazu je Stufe bis zu zwei Übungen „Mehr Übung“ desselben Themas (freiwillig).</span></p>` : n && wsDraft.sheets.length === 1 && wsStufen() > 1 ? '<p class="ws-diff"><button class="button secondary" data-ws-stufen>Nach Stufe auf Blätter verteilen</button><span class="small muted">Je Stufe ein Blatt, z. B. für Basis und Plus.</span></p>' : ''}
     ${wsQuickHTML(!n)}
     ${oldHTML}
     <div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsRuleWarnHTML()}</div>
-    ${wsUndo && (!n || wsUndoSplit) ? `<p class="ws-undo" role="status"><span>${wsUndoSplit ? 'Nach Stufe auf Blätter verteilt.' : 'Die Mappe ist geleert.'}</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : ''}
+    ${wsUndo && (!n || wsUndoSplit) ? `<p class="ws-undo" role="status"><span>${wsUndoSplit === 'kern' ? 'Differenziert: Kern für alle, Mehr Übung je Stufe.' : wsUndoSplit ? 'Nach Stufe auf Blätter verteilt.' : 'Die Mappe ist geleert.'}</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : ''}
     <div class="ws-sheets">${sheets}</div>
-    <div class="ws-bar"><button class="button secondary" data-ws-new>+ Neues Blatt</button><span class="ws-sp"></span>${n ? '<button class="quiet danger" data-ws-clear>Alles leeren</button>' + (wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 && wsStufen() > 1 ? '<button class="button secondary" data-ws-alle-stufen>Eine Sitzung, alle Stufen</button>' : '<button class="button secondary" data-ws-link>' + (wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 ? 'Klassenlink (alle Blätter)' : 'Klassenlink') + '</button>') + '<button class="button secondary" data-ws-print="1">Lösungsblatt</button><button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>' : ''}</div>`;
+    <div class="ws-bar"><button class="button secondary" data-ws-new>+ Neues Blatt</button><span class="ws-sp"></span>${n ? '<button class="quiet danger" data-ws-clear>Alles leeren</button>' + (wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 && wsStufen() > 1 ? '<button class="button secondary" data-ws-alle-stufen>Mit Klasse teilen</button>' : '<button class="button secondary" data-ws-link>Mit Klasse teilen</button>') + '<button class="button secondary" data-ws-print="1">Lösungsblatt</button><button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>' : ''}</div>`;
   if (!d.open) {
     d.showModal();
     d.addEventListener('close', () => ((wsUndo = null), (wsUndoSplit = false), (wsQuickFlow = false)), { once: true });
@@ -510,7 +576,7 @@ function wsComposer() {
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-ws-add],[data-ws-open],[data-ws-move],[data-ws-new],[data-ws-del],[data-ws-clear],[data-ws-fresh],[data-ws-restore],[data-ws-undo],[data-ws-print],[data-ws-stufen],[data-ws-sheetlink]');
+  const t = e.target.closest('[data-ws-add],[data-ws-open],[data-ws-move],[data-ws-new],[data-ws-del],[data-ws-clear],[data-ws-fresh],[data-ws-restore],[data-ws-undo],[data-ws-print],[data-ws-stufen],[data-ws-diff-kern]');
   if (!t) return;
   if (t.dataset.wsAdd) {
     wsToggle(t.dataset.wsAdd);
@@ -550,11 +616,12 @@ document.addEventListener('click', e => {
     wsUndoSplit = true;
     return wsComposer();
   }
-  if (t.dataset.wsSheetlink && typeof klLinkDialog === 'function') {
-    const k = Number(t.dataset.wsSheetlink);
-    const ids = (wsDraft.sheets[k] || []).filter(id => findTask(id));
-    const st = wsSheetStufe(ids);
-    return klLinkDialog(ids, [wsDraft.title || 'Aufgaben für die Stunde', st ? st.replace(/ · .*/, '') : 'Blatt ' + (k + 1)].join(' · '));
+  if (t.hasAttribute('data-ws-diff-kern')) {
+    const ki = wsKernThema();
+    if (!ki) return;
+    wsDiffKern(ki);
+    wsUndoSplit = 'kern';
+    return wsComposer();
   }
   if (t.hasAttribute('data-ws-clear')) {
     // Ohne Rückfrage, dafür mit „Rückgängig“ im Fenster (Fehler vermeiden statt nachfragen)
@@ -866,11 +933,11 @@ function vtDialog(fresh) {
   const result = picks.length
     ? `<section class="vt-result" aria-labelledby="vt-res-h"><h3 id="vt-res-h">${plural(picks.length, 'Übung', 'Übungen')} für die Stunde</h3>
       <ol class="vt-list">${picks.map(x => `<li><b lang="${esc(x.language)}">${esc(x.title)}</b><small><span lang="${esc(x.language)}">${esc(x.grammar.topicTitle)}</span> · <span>${esc({ leicht: 'Stufe 1', mittel: 'Stufe 2' }[x.grammar.difficulty] || '')}</span> · <span class="ws-size">${wsSize(x)}</span></small></li>`).join('')}</ol>
-      <div class="vt-out"><button type="button" class="button primary" data-vt-print="0">Arbeitsblatt (PDF)</button><button type="button" class="button secondary" data-vt-print="1">Lösungsblatt (PDF)</button><button type="button" class="button secondary" data-vt-link>QR-Code für die Klasse</button><button type="button" class="quiet" data-vt-go>Andere Übungen</button></div>
+      <div class="vt-out"><button type="button" class="button primary" data-vt-print="0">Arbeitsblatt (PDF)</button><button type="button" class="button secondary" data-vt-print="1">Lösungsblatt (PDF)</button><button type="button" class="button secondary" data-vt-link>Mit Klasse teilen</button><button type="button" class="quiet" data-vt-go>Andere Übungen</button></div>
       <div class="vt-say"><h3>Das sagst du der Klasse</h3><ol><li>„Scannt den QR-Code mit dem iPad oder nehmt das Arbeitsblatt.“</li><li>„Bearbeitet die Übungen der Reihe nach. Nach ‚Antworten korrigieren‘ seht ihr, was richtig ist.“</li><li>„Wer fertig ist, vergleicht mit dem Lösungsblatt und schreibt auf, was noch unklar ist.“</li></ol></div>
       <div class="vt-back"><h3>Rückmeldung an die Fachlehrkraft</h3><p class="small">${
         acc
-          ? 'Mit „QR-Code für die Klasse“ startest du eine Sitzung in deinem Konto. Nach der Stunde siehst du unter „Klassensitzungen“ → „Übersicht“, wer wie weit ist und wo es die meisten Fehler gab. Die Ergebnisse sieht nur das Konto, das die Sitzung gestartet hat: Soll die Fachlehrkraft sie direkt sehen, startet sie die Sitzung vorher selbst und gibt dir die Adresse aus dem Klassenlink.'
+          ? '„Mit Klasse teilen“ startet eine Sitzung in deinem Konto. Nach der Stunde siehst du unter „Klassensitzungen“ → „Übersicht“, wer wie weit ist und wo es die meisten Fehler gab. Die Ergebnisse sieht nur das Konto, das die Sitzung gestartet hat: Soll die Fachlehrkraft sie direkt sehen, startet sie die Sitzung vorher selbst und gibt dir die Adresse der Sitzung.'
           : 'Ohne Anmeldung kommen die Ergebnisse nicht zurück, sie bleiben auf den Geräten der Lernenden. Lass am Ende alle auf dem Arbeitsblatt notieren, was die Korrektur angezeigt hat, und sammle die Blätter für die Fachlehrkraft ein.'
       }</p></div></section>`
     : '';

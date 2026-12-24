@@ -15627,3 +15627,46 @@ body:has(#ws-pill:not([hidden])) .workspace { padding-bottom: 104px; }
 .gr-gg small { color: var(--label-2); }
 .niveau-wahl .jg-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
 .gr-kern-mappe { margin-left: auto; }
+
+/* ===== Build 15 · Sitzung (7k-b15-sitzung: Live-Leiste über der Korrigieren-Leiste, Beamer-Steuerung, Namen zu, Kern und Stufen, Schule) ===== */
+/* L15-01: Live-Leiste der Lernenden – Abstand nach unten setzt klLivePlace (über Korrigieren-, Tab- und Lücken-Leiste) */
+.kl-livebar { align-items: flex-end; }
+.kl-livebar > .kl-msg, .kl-livebar > .kl-zus { flex: 1 1 100%; display: flex; align-items: flex-start; gap: 8px; margin: 0; max-width: min(520px, calc(100vw - 28px)); margin-left: auto; border-radius: 16px; padding: 8px 6px 8px 14px; font-weight: 600; line-height: 1.4; }
+.kl-livebar > .kl-msg > span, .kl-livebar > .kl-zus > span { flex: 1; min-width: 0; padding-top: 3px; }
+.kl-livebar > .kl-zus { font-weight: 500; background: color-mix(in srgb, var(--blue) 10%, var(--glass-solid)); }
+.kl-livebar .kl-x { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: var(--label-2); font: 600 1.3rem/1 inherit; cursor: pointer; }
+.kl-livebar .kl-x:hover { background: var(--fill); color: var(--label); }
+.kl-livebar > .kl-live-chips { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; margin-left: auto; }
+.kl-live-chips > * { border-radius: 999px; padding: 9px 14px; min-height: 40px; background: var(--glass-solid); border: 1px solid var(--hairline); box-shadow: var(--lift); font-size: .9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; color: inherit; }
+.kl-live-chips .kl-hand.is-up { background: var(--orange); border-color: var(--orange); color: #fff; }
+.kl-msg-chip { cursor: pointer; font: inherit; }
+body:has(#kl-livebar) .workspace { padding-bottom: var(--kl-live-pad, 150px) !important; }
+/* L15-02: nach „Beamer beenden“ Personen zugeklappt */
+.kl-namenzu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 20px; margin: 12px 0; }
+.kl-namenzu h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.kl-namenzu p { margin: 0; max-width: 60ch; }
+/* L15-02/L15-10: Steuerung aus der Beamer-Leiste – Fenster ohne Namen */
+.kl-ctl-dialog .kl-controls { margin: 8px 0 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.kl-ctl-dialog .kl-names-rule { flex-basis: 100%; margin: 8px 0 0; color: var(--label-2); }
+html.is-beamer .beamer-bar .kl-bb-runde { font-weight: 700; }
+/* L15-11: Lösungen am Beamer – keine Korrigieren-Leiste der Lernenden über den Zeilen */
+html.is-beamer.bm-key-on :is(#listening-form .checkbar, .listen-checkbar, .ll-bar) { display: none !important; }
+/* L15-18: Fehler-Runde ohne Tastenhinweise auf Touch */
+@media (pointer: coarse) and (hover: none) { .kl-runde-keys { display: none; } }
+/* Kern und Stufen: freiwillige Übungen der Lernenden */
+.hw-frei-h { margin: 22px 0 8px; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.hw-frei-h small { font-weight: 500; color: var(--label-2); font-size: .88rem; }
+.ws-kern-note { margin: 10px 0 4px; }
+/* L15-16: Freischaltung dauert */
+.kl-login-wait { display: block; margin: 6px 0 8px; font-weight: 400; color: var(--label-2); }
+/* L15-15: Blatt für Schulen drucken */
+.kl-schule-act { margin-top: 14px; }
+#kl-schule-print { display: none; }
+@media print {
+  html:has(body.printing-schule), body.printing-schule { height: auto !important; min-height: 0 !important; overflow: visible !important; position: static !important; }
+  body.printing-schule > * { display: none !important; }
+  body.printing-schule > #kl-schule-print { display: block !important; color: #111; background: #fff; font: 10.5pt/1.5 Arial, sans-serif; }
+  #kl-schule-print h1 { font-size: 15pt; margin: 0 0 8pt; }
+  #kl-schule-print .kl-schule-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 2pt 10pt; padding: 5pt 0; border-top: 0.5pt solid #bbb; break-inside: avoid; }
+  #kl-schule-print a { color: inherit; }
+}

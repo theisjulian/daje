@@ -126,7 +126,7 @@ const dajeSuche = (() => {
     { t: 'Konto', s: 'Anmelden, Lernstand auf allen Geräten', i: 'account', a: 'data-acc-open', k: 'konto anmelden registrieren passwort abmelden login profil' },
     { t: 'Rechtliches und Quellen', s: 'Impressum, Datenschutz, Lizenzen, Bildnachweise', i: 'quellen', a: 'data-legal=""', k: 'quellen lizenzen lizenz impressum datenschutz bildnachweise urheber copyright rechtliches open source' },
     { t: 'Unterrichtsmappe', s: 'Übungen sammeln, Arbeitsblatt und Lösung drucken', i: 'mappe', a: 'data-ws-open="1"', k: 'mappe unterrichtsmappe arbeitsblatt drucken druck pdf word losung lösung stunde planen', teach: true },
-    { t: 'Klasse starten', s: 'Klassenlink und QR-Code für die Mappe', i: 'qr', a: 'data-ws-link', k: 'klasse starten klassenlink link qr qr-code teilen sitzung klassensitzung', teach: true },
+    { t: 'Klasse starten', s: 'Mit Klasse teilen: QR-Code für die Mappe', i: 'qr', a: 'data-ws-link', k: 'klasse starten klassenlink link qr qr-code teilen sitzung klassensitzung', teach: true },
     { t: 'Klassensitzungen', s: 'Wer arbeitet woran?', i: 'klassen', a: 'data-nav="klassen"', k: 'klassensitzungen sitzungen ergebnisse live klasse', teach: true },
     { t: 'Eigene Übungen', s: 'Mit KI oder selbst erstellen', i: 'ki', a: 'data-nav="redaktion"', k: 'eigene ubungen übungen erstellen ki redaktion import', teach: true },
     { t: 'CILS-Aufgaben erstellen', s: 'Mit KI, für das Prüfungstraining', i: 'cils', a: 'data-nav="cils"', k: 'cils generator training cils-training prufungsaufgaben prüfungsaufgaben erstellen', teach: true }

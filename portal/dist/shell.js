@@ -604,6 +604,8 @@ document.addEventListener('keydown', e => {
       });
       // Build 12 (L1): auch Auswahl, Zuordnen, Kategorisieren und Auswahl-Lücken zeigen die Lösung in der Aufgabe
       if (x) bmShowInline(x, beam && on);
+      // Build 15 (L15-11): Lösungen am Beamer – die Korrigieren-Leiste der Lernenden hat dort keine Aufgabe und verdeckte Zeilen
+      root.classList.toggle('bm-key-on', !!(beam && on && x));
       // Kein widersprüchlicher Hinweis, solange die Lösungen eingeblendet sind
       const hint = document.getElementById('check-hint');
       if (hint) {

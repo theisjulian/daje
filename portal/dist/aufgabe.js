@@ -110,10 +110,11 @@ addEventListener('DOMContentLoaded', () => {
 });
 
 /* ---------- Aufgabenliste (Lernende) ---------- */
-function taskListHTML(rows, { title, name, extra = '', pick = null }) {
+function taskListHTML(rows, { title, name, extra = '', pick = null, kern = new Set(), opt = new Set() }) {
   // Build 9 (N7): Stehen Übungen verschiedener Stufen in der Liste, sehen Lernende die Stufe (neutral 1–3, ohne „einfach“)
+  // Build 15: Kern-Übungen gelten für alle (ohne Stufe); „Mehr Übung“ und Zusatz der Lehrkraft sind freiwillig (opt).
   const STUFE = { leicht: 1, mittel: 2, schwer: 3 };
-  const stOf = r => (r.kind === 'grammar' && STUFE[r.x.grammar?.difficulty]) || 0;
+  const stOf = r => (r.kind === 'grammar' && !kern.has(r.x.id) && STUFE[r.x.grammar?.difficulty]) || 0;
   const present = [...new Set(rows.map(stOf).filter(Boolean))].sort();
   const multiSt = present.length > 1;
   // Build 14 (U14-11): eine Sitzung für alle Stufen – Lernende wählen ihre Stufe (die Lehrkraft sagt sie an); die Liste
@@ -121,24 +122,26 @@ function taskListHTML(rows, { title, name, extra = '', pick = null }) {
   const cur = pick && multiSt && present.includes(pick.cur) ? pick.cur : 0;
   if (cur) rows = rows.filter(r => !stOf(r) || stOf(r) === cur);
   const chooser = pick && multiSt ? `<div class="hw-stufen" role="group" aria-label="Deine Stufe"><span>Deine Stufe:</span>${present.map(n => `<button type="button" class="pill" data-kl-stufe="${n}" aria-pressed="${cur === n}">Stufe ${n}</button>`).join('')}<button type="button" class="pill" data-kl-stufe="0" aria-pressed="${!cur}">alle</button>${cur ? '' : '<small class="muted hw-stufen-hint">Deine Lehrkraft sagt dir, welche Stufe du nimmst.</small>'}</div>` : '';
-  const done = rows.filter(hwDone).length;
+  const must = rows.filter(r => !opt.has(r.x.id));
+  const frei = rows.filter(r => opt.has(r.x.id));
+  const done = must.filter(hwDone).length;
+  const li = r => {
+    const ok = hwDone(r);
+    const action =
+      r.kind !== 'vocabulary'
+        ? `<button class="button ${ok ? 'secondary' : 'primary'}" data-lesson="${esc(r.x.id)}">${ok ? 'Noch einmal' : r.kind === 'grammar' ? 'Üben' : 'Anhören'}</button>`
+        : `<button class="button ${ok ? 'secondary' : 'primary'}" data-vocab-set="${esc(r.x.id)}">${ok ? 'Wiederholen' : 'Üben'}</button>`;
+    const sub = r.kind === 'grammar' && r.x.grammar ? `<small class="hw-topic" lang="${esc(r.x.language)}">${esc(r.x.grammar.topicTitle)}</small>` : '';
+    const words = r.kind === 'vocabulary' ? hwWords(r.x) : null;
+    const wbar = words ? `<span class="hw-words"><span class="hw-wbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round((100 * words.seen) / (words.need || 1)))}%"></i></span><small>${words.seen} von ${words.total} Wörtern geübt · erledigt ab ${words.need}</small></span>` : '';
+    return `<li class="${ok ? 'is-done' : ''}"><span class="hw-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="hw-text"><b>${esc(r.x.title)}</b>${sub}<small><span>${HW_KIND[r.kind]}</span>${multiSt && stOf(r) ? ` · <span class="hw-stufe">Stufe ${stOf(r)}</span>` : ''} · ${esc(portalLang(r.x.language))} · ${esc(r.x.level)}${ok ? ' · <span>erledigt</span>' : ''}</small>${wbar}</span>${action}</li>`;
+  };
   return `<div class="page">
-    <header class="page-head"><div class="eyebrow">${name ? 'Klassensitzung · ' + esc(name) : 'Aufgaben für die Stunde'}</div><h1>${esc(title || 'Deine Aufgaben')}</h1><p>${done} von ${rows.length} erledigt.</p>
-    <div class="lcard-progress" aria-hidden="true"><i style="width:${rows.length ? Math.round((100 * done) / rows.length) : 0}%"></i></div></header>
+    <header class="page-head"><div class="eyebrow">${name ? 'Klassensitzung · ' + esc(name) : 'Aufgaben für die Stunde'}</div><h1>${esc(title || 'Deine Aufgaben')}</h1><p>${done} von ${must.length} erledigt.</p>
+    <div class="lcard-progress" aria-hidden="true"><i style="width:${must.length ? Math.round((100 * done) / must.length) : 0}%"></i></div></header>
     ${chooser}${extra}
-    <ol class="hw-tasks">${rows
-      .map(r => {
-        const ok = hwDone(r);
-        const action =
-          r.kind !== 'vocabulary'
-            ? `<button class="button ${ok ? 'secondary' : 'primary'}" data-lesson="${esc(r.x.id)}">${ok ? 'Noch einmal' : r.kind === 'grammar' ? 'Üben' : 'Anhören'}</button>`
-            : `<button class="button ${ok ? 'secondary' : 'primary'}" data-vocab-set="${esc(r.x.id)}">${ok ? 'Wiederholen' : 'Üben'}</button>`;
-        const sub = r.kind === 'grammar' && r.x.grammar ? `<small class="hw-topic" lang="${esc(r.x.language)}">${esc(r.x.grammar.topicTitle)}</small>` : '';
-        const words = r.kind === 'vocabulary' ? hwWords(r.x) : null;
-        const wbar = words ? `<span class="hw-words"><span class="hw-wbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round((100 * words.seen) / (words.need || 1)))}%"></i></span><small>${words.seen} von ${words.total} Wörtern geübt · erledigt ab ${words.need}</small></span>` : '';
-        return `<li class="${ok ? 'is-done' : ''}"><span class="hw-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="hw-text"><b>${esc(r.x.title)}</b>${sub}<small><span>${HW_KIND[r.kind]}</span>${multiSt && r.kind === 'grammar' && STUFE[r.x.grammar?.difficulty] ? ` · <span class="hw-stufe">Stufe ${STUFE[r.x.grammar.difficulty]}</span>` : ''} · ${esc(portalLang(r.x.language))} · ${esc(r.x.level)}${ok ? ' · <span>erledigt</span>' : ''}</small>${wbar}</span>${action}</li>`;
-      })
-      .join('')}</ol>
+    <ol class="hw-tasks">${must.map(li).join('')}</ol>
+    ${frei.length ? `<h2 class="hw-frei-h">Mehr Übung <small>freiwillig, für alle, die fertig sind</small></h2><ol class="hw-tasks hw-frei">${frei.map(li).join('')}</ol>` : ''}
   </div>`;
 }
 function hwPage() {
@@ -187,13 +190,15 @@ function klPage() {
         <label class="field">Dein Name<input id="kl-first" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" required placeholder="z. B. Mia G." aria-describedby="kl-name-hint"></label>
         <p class="small muted" id="kl-name-hint">Vorname oder Spitzname genügt, z. B. mit dem ersten Buchstaben des Nachnamens.</p>
         <button class="button primary large" type="submit">Los geht’s</button>
-        <p class="small muted">Gespeichert werden dein Name, deine Eingaben in Lücken und Sätzen und deine Ergebnisse in dieser Sitzung. Längere Texte (offene Aufgaben) bleiben auf deinem Gerät. Sehen kann sie nur deine Lehrkraft. Die Sitzung läuft 30 Tage und wird danach mit allen Antworten automatisch gelöscht; deine Lehrkraft kann sie auch früher löschen.</p>
+        <p class="small muted">Gespeichert werden dein Name, deine Eingaben in Lücken und Sätzen und deine Ergebnisse in dieser Sitzung. Längere Texte (offene Aufgaben) bleiben auf deinem Gerät. In der App sieht sie nur deine Lehrkraft. Die Sitzung läuft 30 Tage, danach ist die Löschung mit allen Antworten vorgesehen; deine Lehrkraft kann sie auch früher löschen.</p>
         <p class="small" id="kl-msg" role="status"></p>
       </form></div>`;
     return;
   }
   const rows = klCur.items.map(hwResolve).filter(Boolean);
-  $('main').innerHTML = taskListHTML(rows, { title: klCur.title, name: klCur.name, pick: klAlleStufen(klCur.title) ? { cur: klCur.stufe || 0 } : null, extra: klCur.offline ? '<p class="muted small">Gerade keine Verbindung: Ergebnisse werden gesendet, sobald du wieder online bist.</p>' : '' });
+  const { kern, mehr } = klKernTeile(klCur.items, klCur.title);
+  const opt = new Set([...mehr, ...(klCur.zusatz || [])]);
+  $('main').innerHTML = taskListHTML(rows, { title: klCur.title, name: klCur.name, kern, opt, pick: klAlleStufen(klCur.title) ? { cur: klCur.stufe || 0 } : null, extra: klCur.offline ? '<p class="muted small">Gerade keine Verbindung: Ergebnisse werden gesendet, sobald du wieder online bist.</p>' : '' });
 }
 async function klJoin() {
   const first = $('kl-first').value.trim().replace(/\s+/g, ' ');
@@ -269,7 +274,7 @@ async function klReport(taskId, done) {
 /* Build 10 (L3): Löschdatum sichtbar. Der Server setzt expires_at beim Anlegen auf 30 Tage später und löscht abgelaufene
    Sitzungen samt Namen und Ergebnissen einmal täglich (pg_cron). Angezeigt wird das Datum aus expires_at. */
 const klDay = at => new Date(at).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
-const klExpiry = (l, off) => (!l || !l.expires_at ? '' : off ? `Ergebnisse bis ${klDay(l.expires_at)} sichtbar · danach automatisch gelöscht` : `läuft bis ${klDay(l.expires_at)} · danach automatisch gelöscht`);
+const klExpiry = (l, off) => (!l || !l.expires_at ? '' : off ? `Ergebnisse bis ${klDay(l.expires_at)} sichtbar · danach Löschung vorgesehen` : `läuft bis ${klDay(l.expires_at)} · danach Löschung vorgesehen`);
 /* Build 10 (L11): Klasse vorn im Sitzungstitel („8b · …“), die zuletzt benutzten Klassen als Auswahl (nur auf diesem Gerät).
    Keine neue Spalte: der Name steht im bestehenden Feld title. */
 const KL_NAMES_KEY = 'daje-klassennamen-v1';
@@ -330,19 +335,21 @@ function klLinkDialog(ids, title0) {
       head +
       `<div class="kl-login"><b>Klassensitzungen sind für freigeschaltete Lehrkräfte.</b> ${ACC.teacher === 'pending' ? 'Dein Antrag liegt vor. Die Redaktion prüft jeden Antrag von Hand; eine feste Frist und eine E-Mail dazu gibt es nicht. Sobald du freigeschaltet bist, steht hier „Sitzung starten“. Bis dahin geht der Link ohne Anmeldung (unten).' : 'Damit Schülerinnen und Schüler keine Sitzungen anlegen, schaltet die Redaktion Lehrkräfte einmalig frei.'}</div>
       ${ACC.teacher === 'pending' ? '' : '<label class="field">Schule (hilft bei der Freischaltung)<input id="kl-school" maxlength="120" autocomplete="organization"></label><div class="kl-actions"><button class="button primary" data-kl="request">Als Lehrkraft freischalten lassen</button></div>'}<p class="small" id="kl-msg" role="status"></p>` +
-      noAccount();
+      noAccount() +
+      '<p class="small muted kl-schule-hint">Vorher klären, ob deine Schule daje für Klassensitzungen freigibt: <button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p>';
   } else if (typeof ACC !== 'undefined' && ACC.user && sb) {
     d.innerHTML =
       head +
-      `<p class="muted small">Lernende öffnen den Link oder scannen den QR-Code am iPad, tragen ihren Namen ein und arbeiten die Aufgaben ab. Du siehst in der Übersicht, wer wie weit ist. Die Sitzung läuft 30 Tage; danach werden sie und alle Antworten automatisch gelöscht.</p>
+      `<p class="muted small">Lernende öffnen den Link oder scannen den QR-Code am iPad, tragen ihren Namen ein und arbeiten die Aufgaben ab. Du siehst in der Übersicht, wer wie weit ist. Die Sitzung läuft 30 Tage; danach ist die Löschung mit allen Antworten vorgesehen (Löschlauf eingerichtet, Prüfung offen).</p>
       <div class="kl-class"><label class="field">Klasse <small class="muted">(freiwillig, steht vorn im Titel)</small><input id="kl-class" maxlength="12" autocomplete="off" placeholder="z. B. 8b" value=""></label>${klNames().length ? `<div class="chip-row" role="group" aria-label="Zuletzt benutzte Klassen">${klNames().map(c => `<button type="button" class="chip" data-kl-class="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}</div>
       <div class="kl-actions"><button class="button primary large" data-kl="create">Sitzung starten</button></div><p class="small" id="kl-msg" role="status"></p>
       <p class="small muted kl-schule-hint">Kläre vorher, ob deine Schule daje für Klassensitzungen freigegeben hat. <button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p>`;
   } else {
     d.innerHTML =
       head +
-      `<div class="kl-login"><b>Mit Anmeldung:</b> kurzer QR-Code (auch mit vielen und eigenen Übungen), Namenseingabe und Übersicht, wer wie weit ist. <button class="button primary" data-acc-open>Anmelden</button></div>` +
-      noAccount();
+      `<div class="kl-login"><b>Mit Anmeldung:</b> kurzer QR-Code (auch mit vielen und eigenen Übungen), Namenseingabe und Übersicht, wer wie weit ist. <span class="kl-login-wait">Nicht sofort: Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei, ohne feste Frist. Für heute nimm den Link ohne Anmeldung unten.</span> <button class="button primary" data-acc-open>Anmelden</button></div>` +
+      noAccount() +
+      '<p class="small muted kl-schule-hint">Vorher klären, ob deine Schule daje für Klassensitzungen freigibt: <button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p>';
   }
   if (!d.open) d.showModal();
 }
@@ -386,7 +393,7 @@ const klLink = code => dajeLinkBase().href + '?k=' + code;
 function klShowCode(code, title, n) {
   const d = klDialog();
   const url = klLink(code);
-  d.innerHTML = `<div class="dialog-head"><h2 id="kl-title">Klassenlink</h2><button class="button secondary" data-close="kl-dialog">Schließen</button></div>
+  d.innerHTML = `<div class="dialog-head"><h2 id="kl-title">Mit Klasse teilen</h2><button class="button secondary" data-close="kl-dialog">Schließen</button></div>
     <p><b>${esc(title)}</b> · ${plural(n, 'Aufgabe', 'Aufgaben')} · Code <b class="kl-code">${esc(code)}</b></p>
     <div class="qr-card hw-qr">${qrSVG(url, 'QR-Code zur Klassensitzung')}</div>
     <div class="hw-actions"><button class="button primary" data-kl-beamer="${esc(code)}" data-title="${esc(title)}">Groß zeigen (Beamer)</button><button class="button secondary" data-qr-copy="${esc(url)}">Link kopieren</button><button class="button secondary" data-kl-dash="${esc(code)}">Übersicht öffnen</button></div>`;
@@ -423,7 +430,7 @@ async function klSessionsPage() {
     return;
   }
   const now = Date.now();
-  $('main').innerHTML = `<div class="page kl-page"><header class="page-head"><div class="eyebrow">Klassensitzungen</div><h1>Deine Sitzungen.</h1><p>Neue Sitzung: Übungen in die Unterrichtsmappe legen, dann „Klassenlink“.</p><p><button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p></header>
+  $('main').innerHTML = `<div class="page kl-page"><header class="page-head"><div class="eyebrow">Klassensitzungen</div><h1>Deine Sitzungen.</h1><p>Neue Sitzung: Übungen in die Unterrichtsmappe legen, dann „Mit Klasse teilen“.</p><p><button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p></header>
     <div class="kl-list">${
       data
         .map(l => {
@@ -444,6 +451,27 @@ const KL_STUFE = { leicht: 1, mittel: 2, schwer: 3 };
 /* U14-11: Eine Sitzung für alle Stufen erkennt man am Titel „… · alle Stufen“ (aus der Mappe „Eine Sitzung, alle Stufen“).
    Keine neue Spalte nötig; gemischte Übungen ohne diesen Zusatz bleiben eine gewöhnliche Sitzung für alle. */
 const klAlleStufen = title => /·\s*alle Stufen\s*$/i.test(String(title || ''));
+/* Build 15 (Kern und Stufen): Liegt in einer „alle Stufen“-Sitzung der ganze Kern eines Themas (grKern in grammatik.js),
+   ist er Pflicht für alle – unabhängig von der Schwierigkeit der einzelnen Übung. Weitere Übungen desselben Themas sind
+   „Mehr Übung“ je Stufe und freiwillig. Ohne vollständigen Kern bleibt die Aufteilung nach Stufe wie bisher.
+   Lehrkraft und Lernende rechnen das gleich aus den Inhalten aus (keine neue Spalte). */
+function klKernTeile(items, title) {
+  const kern = new Set(), mehr = new Set();
+  if (!klAlleStufen(title) || typeof grKern !== 'function' || typeof grTopics !== 'function') return { kern, mehr };
+  const ids = (items || []).map(k => String(k).slice(2));
+  const tids = new Set(ids.map(id => findTask(id)).filter(x => x?.kind === 'grammar').map(x => x.grammar.topic));
+  if (!tids.size) return { kern, mehr };
+  const all = grTopics();
+  for (const tid of tids) {
+    const t = all.find(z => z.id === tid);
+    if (!t) continue;
+    const k = grKern(t).map(x => x.id);
+    if (k.length < 2 || !k.every(id => ids.includes(id))) continue;
+    k.forEach(id => kern.add(id));
+    ids.forEach(id => !k.includes(id) && findTask(id)?.grammar?.topic === tid && mehr.add(id));
+  }
+  return { kern, mehr };
+}
 /* Build 14 (U14-12): Zusatzübungen einer Sitzung. Ohne Änderung der Datenbank nur auf dem Gerät der Lehrkraft gemerkt
    (daje-klasse-zusatz-v1: { code: [ids] }); Lernende erfahren es über die Nachricht an alle. */
 const KL_ZUSATZ = 'daje-klasse-zusatz-v1';
@@ -680,7 +708,7 @@ function klSoloHTML(l, p, tasks, res) {
     <button class="quiet back-link" data-kl-solo-off>Zurück zur ganzen Klasse</button>
     <header class="kl-head"><div><div class="eyebrow"><span>Einzelansicht</span> · ${esc(l.title || 'Sitzung')} · ${esc(date)}</div><h1>${esc(p.name)}</h1><p class="kl-summary"><span>${done} von ${tasks.length} Übungen erledigt</span></p></div></header>
     <p class="muted small kl-solo-note">Nur diese Person: keine anderen Namen, keine Werte der Klasse, kein Vergleich. Gut für Elterngespräche.</p>
-    ${l.expires_at ? `<p class="kl-solo-expiry"><b>Wird am ${klDay(l.expires_at)} automatisch gelöscht.</b> <span>Vorher drucken, wenn du es für ein Gespräch brauchst.</span></p>` : ''}
+    ${l.expires_at ? `<p class="kl-solo-expiry"><b>Löschung am ${klDay(l.expires_at)} vorgesehen.</b> <span>Vorher drucken, wenn du es für ein Gespräch brauchst.</span></p>` : ''}
     <div class="kl-row-act kl-solo-act"><button class="button primary" data-kl-solo-print>Drucken</button><button class="button secondary" data-kl-solo-off>Zurück zur ganzen Klasse</button></div>
     <ol class="kl-solo-tasks">${items}</ol>
     <p class="muted small">Beobachtete Antworten dieser Sitzung, keine Note und keine Leistungsdiagnose.</p>
@@ -719,9 +747,12 @@ async function klDashPage() {
   // Build 14: Zusatzübungen (U14-12, nur auf diesem Gerät gemerkt) zählen nicht zu „fertig“; Stufen in einer Sitzung (U14-11):
   // Die Stufe einer Person ergibt sich aus den Übungen, die sie bearbeitet (Lernende wählen sie in ihrer Liste).
   const zus = new Set(klZusatz(l.code));
+  // Build 15: Kern für alle, „Mehr Übung“ je Stufe freiwillig (klKernTeile)
+  const kt = klKernTeile(l.items, l.title);
   tasks.forEach(t => {
     t.zusatz = zus.has(t.id);
-    t.st = KL_STUFE[t.x?.grammar?.difficulty] || 0;
+    t.mehr = !t.zusatz && kt.mehr.has(t.id);
+    t.st = kt.kern.has(t.id) ? 0 : KL_STUFE[t.x?.grammar?.difficulty] || 0;
     t.auto = !t.x || t.x.questions.some(GRADED);
   });
   const multiSt = klAlleStufen(l.title) && new Set(tasks.filter(t => !t.zusatz && t.st).map(t => t.st)).size > 1;
@@ -737,7 +768,7 @@ async function klDashPage() {
   };
   const reqOf = p => {
     const st = stufeOf(p);
-    return tasks.filter(t => !t.zusatz && (!st || !t.st || t.st === st));
+    return tasks.filter(t => !t.zusatz && !t.mehr && (!st || !t.st || t.st === st));
   };
   const doneOf = p => reqOf(p).filter(t => res(p, t)?.done).length;
   const pcOf = p => {
@@ -793,9 +824,10 @@ async function klDashPage() {
   const stTag = p => (multiSt ? ` <small class="kl-stufe">${stufeOf(p) ? 'Stufe ' + stufeOf(p) : 'Stufe ?'}</small>` : '');
   const tile = p => {
     const d = doneOf(p), pc = pcOf(p), req = reqOf(p);
-    const shown = tasks.map((t, i) => [t, i]).filter(([t]) => t.zusatz || req.includes(t));
+    const st = stufeOf(p);
+    const shown = tasks.map((t, i) => [t, i]).filter(([t]) => t.zusatz || req.includes(t) || (t.mehr && (!st || t.st === st)));
     return `<article class="kl-tile${p.blocked ? ' is-blocked' : ''}${p.hand_at ? ' has-hand' : ''}"><header><span class="kl-dot${online(p) ? ' on' : ''}" title="${online(p) ? 'gerade aktiv' : 'zuletzt ' + ago(p.last_seen)}"></span><b>${nm(p)}</b>${stTag(p)}${p.hand_at ? '<span class="kl-handicon" title="meldet sich">✋</span>' : ''}${menu(p)}</header>
-      ${p.blocked ? `<p class="kl-blocked">${beam ? 'Gesperrt' : `Gesperrt${p.block_reason ? ': ' + esc(p.block_reason) : ''}`}</p>` : `<ol class="kl-steps">${shown.map(([t, i]) => `<li class="${stepClass(res(p, t))}${t.zusatz ? ' is-zusatz' : ''}" title="${esc(t.x?.title || t.id)}${t.zusatz ? ' (Zusatz)' : ''}"><span>${t.zusatz ? '+' : ''}${i + 1}</span></li>`).join('')}</ol><small>${d} von ${req.length} erledigt${pc !== null && !beam ? ' · ' + pc + ' % richtig' : ''}</small>`}</article>`;
+      ${p.blocked ? `<p class="kl-blocked">${beam ? 'Gesperrt' : `Gesperrt${p.block_reason ? ': ' + esc(p.block_reason) : ''}`}</p>` : `<ol class="kl-steps">${shown.map(([t, i]) => `<li class="${stepClass(res(p, t))}${t.zusatz || t.mehr ? ' is-zusatz' : ''}" title="${esc(t.x?.title || t.id)}${t.zusatz ? ' (Zusatz)' : t.mehr ? ' (Mehr Übung, freiwillig)' : ''}"><span>${t.zusatz || t.mehr ? '+' : ''}${i + 1}</span></li>`).join('')}</ol><small>${d} von ${req.length} erledigt${pc !== null && !beam ? ' · ' + pc + ' % richtig' : ''}</small>`}</article>`;
   };
   // Build 9 (N8): Einzelansicht für Elterngespräche (nie am Beamer): nur diese Person, keine Klassenwerte
   const solo = !beam && klSolo && klSolo.code === l.code ? people.find(p => p.id === klSolo.id) : null;
@@ -811,10 +843,10 @@ async function klDashPage() {
       ? `<h2>Je Übung</h2><ol class="kl-ov">${tasks
           .map((t, i) => {
             const s = sum[i];
-            const n = t.zusatz ? null : multiSt && t.st ? people.filter(p => !p.blocked && stufeOf(p) === t.st).length : nAll;
+            const n = t.zusatz || t.mehr ? null : multiSt && t.st ? people.filter(p => !p.blocked && stufeOf(p) === t.st).length : nAll;
             const w = n ?? nAll ? Math.min(100, Math.round((100 * s.done) / (n ?? nAll))) : 0;
-            const tag = t.zusatz ? '<span class="kl-ov-tag">Zusatz</span>' : multiSt && t.st ? `<span class="kl-ov-tag">Stufe ${t.st}</span>` : '';
-            return `<li${t.zusatz ? ' class="is-zusatz"' : ''}><span class="kl-ov-n">${i + 1}</span><div class="kl-ov-t"><b>${esc(t.x?.title || t.id)}</b>${tag}${t.x ? `<button type="button" class="quiet kl-to-ex" data-kl-ex="${esc(t.id)}" aria-label="${esc((t.x?.title || '') + ': ')}${beam ? 'am Beamer zeigen' : 'Übung öffnen'}">${beam ? 'Zeigen' : 'Öffnen'}</button>` : ''}<div class="kl-ov-bar" role="img" aria-label="${s.done}${n !== null ? ' von ' + n : ''} ${t.auto ? 'erledigt' : 'abgegeben'}"><i style="width:${w}%"></i></div><small>${sumText(s, n)}</small></div></li>`;
+            const tag = t.zusatz ? '<span class="kl-ov-tag">Zusatz</span>' : t.mehr ? `<span class="kl-ov-tag">Mehr Übung${t.st ? ' · Stufe ' + t.st : ''}</span>` : multiSt && t.st ? `<span class="kl-ov-tag">Stufe ${t.st}</span>` : kt.kern.has(t.id) && multiSt ? '<span class="kl-ov-tag">Kern</span>' : '';
+            return `<li${t.zusatz || t.mehr ? ' class="is-zusatz"' : ''}><span class="kl-ov-n">${i + 1}</span><div class="kl-ov-t"><b>${esc(t.x?.title || t.id)}</b>${tag}${t.x ? `<button type="button" class="quiet kl-to-ex" data-kl-ex="${esc(t.id)}" aria-label="${esc((t.x?.title || '') + ': ')}${beam ? 'am Beamer zeigen' : 'Übung öffnen'}">${beam ? 'Zeigen' : 'Öffnen'}</button>` : ''}<div class="kl-ov-bar" role="img" aria-label="${s.done}${n !== null ? ' von ' + n : ''} ${t.auto ? 'erledigt' : 'abgegeben'}"><i style="width:${w}%"></i></div><small>${sumText(s, n)}</small></div></li>`;
           })
           .join('')}</ol>`
       : '',
@@ -830,16 +862,16 @@ async function klDashPage() {
       : '<p class="muted small">Noch keine auffälligen Fehler (gezeigt ab zwei Antworten, wenn weniger als 60 % richtig sind).</p>'
   }<p class="muted small">Beobachtete Antworten dieser Sitzung, keine Note und keine Leistungsdiagnose.</p></section>`;
   const controlsHTML = off
-    ? `<p class="muted" data-kl-part="controls">Die Sitzung ist beendet. Die Ergebnisse bleiben bis ${klDay(l.expires_at)} sichtbar, danach werden sie automatisch gelöscht.</p>`
+    ? `<p class="muted" data-kl-part="controls">Die Sitzung ist beendet. Die Ergebnisse bleiben bis ${klDay(l.expires_at)} sichtbar, danach ist die Löschung vorgesehen.</p>`
     : `<section class="kl-controls glass" data-kl-part="controls">
       <button class="pill${l.locked ? ' is-strong' : ''}" data-kl-ctl="lock" aria-pressed="${l.locked}">${l.locked ? klIco('play') + 'Weiterarbeiten lassen' : klIco('pause') + 'Alle anhalten'}</button>
-      <button class="pill" data-kl-ctl="message">${klIco('nachricht')}${l.message ? 'Nachricht ändern' : 'Nachricht an alle'}</button>${l.message ? '<button class="pill" data-kl-ctl="message-clear">Nachricht weg</button>' : ''}
+      <button class="pill" data-kl-ctl="message">${klIco('nachricht')}${l.message && !klZusTitle(l.message) ? 'Nachricht ändern' : 'Nachricht an alle'}</button>${l.message ? `<button class="pill" data-kl-ctl="message-clear">${klZusTitle(l.message) ? 'Zusatz-Hinweis weg' : 'Nachricht weg'}</button>` : ''}
       <span class="kl-ctl-group">${klIco('timer')}${[3, 5, 10, 15].map(m => `<button class="pill" data-kl-ctl="timer" data-min="${m}">${m}′</button>`).join('')}${timerLeft > 0 ? `<button class="pill is-strong" data-kl-ctl="timer-stop">${Math.floor(timerLeft / 60)}:${String(timerLeft % 60).padStart(2, '0')} · stopp</button>` : ''}</span>
-      ${beam ? '' : `<button class="pill" data-kl-ctl="add">${klIco('plus')}Übung nachschieben</button>${l.hide_names ? '<button class="pill is-strong" data-kl-ctl="names" aria-pressed="true">Namen wieder zeigen</button>' : ''}`}
-      <button class="pill" data-kl-beamer="${esc(l.code)}">QR groß</button>
-      ${beam ? '<p class="small kl-names-rule">Am Beamer stehen nie Namen. Namen siehst du nur in deiner eigenen Ansicht: „Beamer beenden“ oder auf dem Handy unter „Klassensitzungen“.</p>' : ''}
+      <button class="pill" data-kl-ctl="add">${klIco('plus')}Übung nachschieben</button>${!beam && l.hide_names ? '<button class="pill is-strong" data-kl-ctl="names" aria-pressed="true">Namen wieder zeigen</button>' : ''}
+      ${beam ? '<p class="small kl-names-rule">In der Beamer-Ansicht stehen keine Namen. Nach „Beamer beenden“ bleiben die Namen zugeklappt, bis du „Namen zeigen“ wählst. Namen siehst du auch auf dem Handy unter „Klassensitzungen“.</p>' : ''}
     </section>`;
-  const noteHTML = part('note', l.message && !off ? `${klIco('nachricht')}Gerade angezeigt: „${esc(l.message)}“` : '', 'p', 'kl-note');
+  const zusMsg = klZusTitle(l.message);
+  const noteHTML = part('note', l.message && !off ? (zusMsg ? `${klIco('plus')}Zusatz angekündigt: „${esc(zusMsg)}“ · Lernende sehen einen Hinweis, den sie ausblenden können.` : `${klIco('nachricht')}Gerade angezeigt: „${esc(l.message)}“`) : '', 'p', 'kl-note');
   const headHTML = `<header class="kl-head" data-kl-part="head"><div><div class="eyebrow">Klassensitzung · Code ${esc(l.code)}${off ? ' · beendet' : l.locked ? ' · angehalten' : ' · läuft'}</div><h1>${esc(l.title || 'Sitzung')}</h1>${beam ? '' : `<button class="quiet" data-kl-ctl="rename">${klIco('stift')}Umbenennen</button><p class="small muted kl-expiry">${klExpiry(l, off)}</p>`}
       ${!beam && !narrow ? `<p class="kl-beamview-row"><button type="button" class="button secondary kl-beamview" data-kl-beamview>${klIco('beamer')}Beamer-Ansicht</button><span class="small muted">Sieht die Klasse mit? Dann ohne Namen und ohne Werte je Person.</span></p>` : ''}
       <p class="kl-summary"><b>${active.length}</b> ${active.length === 1 ? 'Person' : 'Personen'} · <b>${finished}</b> fertig · ${beam ? '' : `<b>${people.filter(online).length}</b> gerade aktiv · `}<b>${pcAll} %</b> erledigt${hands.length && !beam ? ` · <b class="kl-hands-n">✋ ${hands.length}</b>` : ''}</p>${narrow && people.length ? `<p class="kl-jump"><button type="button" class="pill" data-kl-jump="hard">Fehler ↓</button><button type="button" class="pill" data-kl-jump="people">Personen ↓</button></p>` : ''}</div>
@@ -855,16 +887,22 @@ async function klDashPage() {
     ${part('timer', timer, 'div')}
     <div class="kl-beam-grid" data-kl-part="beamgrid">${people.length ? overview : `<p class="kl-beam-leer">Noch niemand beigetreten.</p>`}${joinCard}</div>
     ${people.length ? hardHTML : '<span data-kl-part="hard" hidden></span>'}
-    <details class="kl-beam-ctl" data-kl-part="ctl" data-kl-keep="ctl"><summary>Steuerung</summary>${controlsHTML}<div class="kl-row-act"><button class="button secondary" data-kl-refresh>Aktualisieren</button></div></details>
   </div>`;
+    // Build 15 (L15-02/L15-10): Steuerung und Fehler-Runde stehen in der Beamer-Leiste (klBeamBar), ohne Scrollen
+    klDashData.ctlHTML = controlsHTML;
     klApply(beamHTML);
   } else {
-  const peopleHTML = people.length
+  // Build 15 (L15-02): Nach „Beamer beenden“ in dieser Sitzung bleiben Namen und Werte je Person zugeklappt (gespiegelter
+  // Bildschirm!), bis die Lehrkraft „Namen zeigen“ wählt. Gemerkt je Sitzung (daje-klasse-namenzu-v1).
+  const zu = !hide && klNamenZu(l.code);
+  const peopleHTML = zu && people.length
+    ? `<section class="kl-namenzu glass" data-kl-part="namenzu"><div><h2>Personen</h2><p class="small muted">Zugeklappt, weil eben die Beamer-Ansicht lief: Wird dein Bildschirm gespiegelt, sieht die Klasse sonst alle Namen und Werte.</p></div><button type="button" class="button secondary" data-kl-namen-auf>Namen zeigen (${plural(people.length, 'Person', 'Personen')})</button></section>`
+    : people.length
     ? `<div class="kl-viewbar" data-kl-part="viewbar"><div class="pills">${[['kacheln', 'Kacheln'], ['tabelle', 'Tabelle']].map(([k, t]) => `<button class="pill" data-kl-view="${k}" aria-pressed="${opt.mode === k}">${t}</button>`).join('')}</div><div class="pills"><span class="kl-sortlabel">Sortieren:</span>${[['name', 'Name'], ['beitritt', 'Beitritt'], ['fortschritt', 'Fortschritt'], ['aktiv', 'Zuletzt aktiv']].map(([k, t]) => `<button class="pill" data-kl-sort="${k}" aria-pressed="${opt.sort === k}">${t}</button>`).join('')}</div></div>
       ${legendKey}
       ${
         opt.mode === 'tabelle'
-          ? `<div class="kl-table-wrap" data-kl-part="people"><table class="kl-table"><thead><tr><th>Name</th>${tasks.map((t, i) => `<th title="${esc(t.x?.title || t.id)}${t.zusatz ? ' (Zusatz)' : ''}">${t.zusatz ? '+' : ''}${i + 1}</th>`).join('')}<th>Zuletzt aktiv</th><th></th></tr></thead><tbody>${people
+          ? `<div class="kl-table-wrap" data-kl-part="people"><table class="kl-table"><thead><tr><th>Name</th>${tasks.map((t, i) => `<th title="${esc(t.x?.title || t.id)}${t.zusatz ? ' (Zusatz)' : t.mehr ? ' (Mehr Übung)' : ''}">${t.zusatz || t.mehr ? '+' : ''}${i + 1}</th>`).join('')}<th>Zuletzt aktiv</th><th></th></tr></thead><tbody>${people
               .map(p => `<tr class="${p.blocked ? 'is-blocked' : ''}"><th><span class="kl-dot${online(p) ? ' on' : ''}"></span>${nm(p)}${stTag(p)}${p.hand_at ? ' ✋' : ''}<small>${p.blocked ? 'gesperrt' : doneOf(p) + ' von ' + reqOf(p).length + ' erledigt'}</small></th>${tasks.map(t => cell(p, t)).join('')}<td class="kl-seen">${ago(p.last_seen)}</td><td>${menu(p)}</td></tr>`)
               .join('')}</tbody><tfoot><tr><th>Klasse</th>${sum.map(x => `<td class="kl-c">${x.done}${x.avg !== null ? `<small>${x.avg} %</small>` : !x.t.auto ? '<small>selbst</small>' : ''}</td>`).join('')}<td></td><td></td></tr></tfoot></table></div>`
           : `<div class="kl-tiles" data-kl-part="people">${people.map(tile).join('')}</div>`
@@ -873,9 +911,10 @@ async function klDashPage() {
   // Build 14 (U14-08): Die Liste der Übungen steht jetzt oben als „Je Übung“ (mit Nummern wie in den Kacheln).
   const twinHTML = people.length ? `<div class="kl-twin" data-kl-part="twin">${overview}${hardHTML}</div>` : '<span data-kl-part="twin" hidden></span>';
   const emptyHTML = people.length ? '' : `<p class="muted" data-kl-part="empty">Noch niemand beigetreten. Zeig den QR-Code oder teile den Link: <b>${esc(klLink(l.code))}</b></p>`;
-  const handsHTML = part('hands', hands.length ? (hide ? `<h2>✋ Meldungen</h2><p>${plural(hands.length, 'Person meldet sich', 'Personen melden sich')}.</p>` : `<h2>✋ Meldungen</h2><ul>${hands.map(p => `<li><b>${esc(p.name)}</b><small>seit ${ago(p.hand_at)}</small><button class="pill" data-kl-p="hand" data-id="${p.id}">erledigt</button></li>`).join('')}</ul>`) : '', 'section', 'kl-hands');
+  const handsHTML = part('hands', hands.length ? (hide || zu ? `<h2>✋ Meldungen</h2><p>${plural(hands.length, 'Person meldet sich', 'Personen melden sich')}.</p>` : `<h2>✋ Meldungen</h2><ul>${hands.map(p => `<li><b>${esc(p.name)}</b><small>seit ${ago(p.hand_at)}</small><button class="pill" data-kl-p="hand" data-id="${p.id}">erledigt</button></li>`).join('')}</ul>`) : '', 'section', 'kl-hands');
   const joinHTML = off ? '<span data-kl-part="join" hidden></span>' : `<details class="kl-joinbox glass" data-kl-part="join" data-kl-keep="join" ${people.length ? '' : 'open'}><summary>So treten Lernende bei</summary><div class="kl-joinbox-in"><div class="kl-joinqr">${qrSVG(klLink(l.code), 'QR-Code zur Klassensitzung')}</div><div><p>QR-Code mit dem iPad scannen oder Adresse eingeben:</p><p class="kl-url"><b>${esc(klLink(l.code).replace(/^https?:\/\//, ''))}</b></p><div class="kl-row-act"><button class="button primary" data-kl-beamer="${esc(l.code)}">Groß zeigen (Beamer)</button><button class="button secondary" data-qr-copy="${esc(klLink(l.code))}">Link kopieren</button></div></div></div></details>`;
-  const endHTML = `<div class="kl-row-act kl-end" data-kl-part="end"><button class="button secondary" data-kl-refresh>Aktualisieren</button>${off ? '' : '<button class="button secondary" data-kl-close>Sitzung beenden</button>'}<button class="quiet danger" data-kl-delete>Sitzung und Ergebnisse löschen</button></div>`;
+  // Build 15 (Vereinfachen 5): kein „Aktualisieren“ – die Seite frischt sich alle 8 s selbst auf
+  const endHTML = `<div class="kl-row-act kl-end" data-kl-part="end">${off ? '' : '<button class="button secondary" data-kl-close>Sitzung beenden</button>'}<button class="quiet danger" data-kl-delete>Sitzung und Ergebnisse löschen</button></div>`;
   // Handy (L9): erst die Klassenübersicht und die Fehler, dann Bedienung und Personen (Kacheln zu zweit)
   const order = narrow
     ? [headHTML, noteHTML, handsHTML, overview, people.length ? hardHTML : '', controlsHTML, joinHTML, peopleHTML, emptyHTML, endHTML]
@@ -886,6 +925,7 @@ async function klDashPage() {
   </div>`;
   klApply(html);
   }
+  klBeamBar();
   // Im Unterricht häufiger auffrischen (nicht, während ein Menü offen ist)
   klTimer = setTimeout(function again() {
     if (view !== 'sitzung' || klTeach !== code) return;
@@ -906,10 +946,76 @@ new MutationObserver(() => {
   const b = klBeam();
   if (b === klBeamWas) return;
   klBeamWas = b;
-  if (view === 'sitzung' && klTeach) klDashPage();
+  // Build 15 (L15-02): Beamer endet in einer Sitzung (oder in einer Übung, die aus der Sitzung geöffnet wurde):
+  // Namen zuklappen und an den Seitenanfang
+  if (!b && ((view === 'sitzung' && klTeach) || klFrom)) {
+    klNamenZu(view === 'sitzung' ? klTeach : klFrom, true);
+    if (view === 'sitzung') scrollTo({ top: 0, behavior: 'instant' });
+  }
+  klBeamBar();
+  if (view === 'sitzung' && klTeach) klDashPage().then(() => !b && scrollTo({ top: 0, behavior: 'instant' }));
   else if (view === 'start' && typeof isTeacher === 'function' && isTeacher() && $('tdash-live')) tdashLoad();
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 var klBeamWas = false;
+const KL_NAMENZU = 'daje-klasse-namenzu-v1';
+function klNamenZu(code, set) {
+  const all = read(KL_NAMENZU, {}) || {};
+  if (set === undefined) return !!all[code];
+  if (set) all[code] = 1;
+  else delete all[code];
+  save(KL_NAMENZU, all);
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('[data-kl-namen-auf]') || !klTeach) return;
+  klNamenZu(klTeach, false);
+  klDashPage().then(() => document.querySelector('.kl-live [data-kl-part="viewbar"] button')?.focus({ preventScroll: true }));
+});
+/* Build 15 (L15-02, L15-10): In der Beamer-Ansicht einer Sitzung stehen „Steuerung“ und „Fehler-Runde“ in der Beamer-Leiste
+   (oben, ohne Scrollen). „Steuerung“ öffnet ein Fenster ohne Namen: anhalten, Nachricht, Timer, Übung nachschieben. */
+function klBeamBar() {
+  const bar = document.querySelector('.beamer-bar');
+  if (!bar) return;
+  const want = klBeam() && view === 'sitzung' && !!klDashData && klDashData.l?.code === klTeach;
+  const off = want && (klDashData.l.closed || new Date(klDashData.l.expires_at).getTime() < Date.now());
+  const n = want ? (klDashData.hard || []).length : 0;
+  let c = bar.querySelector('[data-kl-beam-ctl]'), r = bar.querySelector('.kl-bb-runde');
+  if (!want || off) {
+    c?.remove();
+  } else if (!c) {
+    bar.querySelector('[data-beamer="minus"]')?.insertAdjacentHTML('beforebegin', '<button type="button" data-kl-beam-ctl aria-haspopup="dialog">Steuerung</button>');
+  }
+  if (!want || !n) r?.remove();
+  else {
+    const t = `Fehler-Runde (${n})`;
+    if (!r) bar.querySelector('[data-beamer="minus"]')?.insertAdjacentHTML('beforebegin', `<button type="button" class="kl-bb-runde" data-kl-runde>${t}</button>`);
+    else if (r.textContent !== t) r.textContent = t;
+  }
+  const d = $('kl-ctl');
+  if (d?.open && (!want || off)) d.close();
+  else if (d?.open && klDashData.ctlHTML) klCtlFill(d);
+}
+function klCtlFill(d) {
+  const html = `<div class="dialog-head"><h2 id="kl-ctl-h">Steuerung</h2><button class="button secondary" data-close="kl-ctl">Schließen</button></div>${klDashData.ctlHTML}`;
+  if (d.dataset.sig !== html) {
+    d.dataset.sig = html;
+    d.innerHTML = html;
+  }
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('[data-kl-beam-ctl]') || !klDashData?.ctlHTML) return;
+  let d = $('kl-ctl');
+  if (!d) {
+    d = document.createElement('dialog');
+    d.id = 'kl-ctl';
+    d.className = 'kl-ctl-dialog';
+    d.setAttribute('aria-labelledby', 'kl-ctl-h');
+    document.body.append(d);
+    // Eine Aktion wählen schließt das Fenster; die Aktion selbst läuft im gemeinsamen Klick-Handler weiter
+    d.addEventListener('click', ev => ev.target.closest('[data-kl-ctl]') && d.close(), true);
+  }
+  klCtlFill(d);
+  if (!d.open) d.showModal();
+});
 async function klUpdateLesson(patch) {
   const { error } = await sb.from('daje_lessons').update({ ...patch, updated_at: new Date().toISOString() }).eq('code', klTeach);
   if (error) toast('Nicht möglich: ' + error.message);
@@ -928,16 +1034,32 @@ function klAddDialog() {
   const inSession = new Set(l.items.map(k => k.slice(2)));
   const fromMappe = (typeof wsAll === 'function' ? wsAll() : []).map(id => findTask(id)).filter(x => x && !inSession.has(x.id));
   const row = x => `<li><button class="kl-add-row" data-kl-add="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc(portalLang(x.language))} · ${esc(x.level)}${x.kind === 'grammar' ? ' · ' + esc(x.grammar.topicTitle) : ' · Hören'}</small></button></li>`;
+  // Build 15 (L15-09): zuerst „Mehr Übung“ der Themen dieser Sitzung (ohne Kern, nach Stufe), ohne Tippen am Pult
+  const topics = typeof grTopics === 'function' ? (() => {
+    const tids = [...new Set(l.items.map(k => findTask(k.slice(2))).filter(x => x?.kind === 'grammar').map(x => x.grammar.topic))];
+    const all = grTopics();
+    return tids.map(id => all.find(t => t.id === id)).filter(Boolean);
+  })() : [];
+  const mehr = topics
+    .map(t => {
+      const kern = typeof grKern === 'function' ? grKern(t) : [];
+      const list = t.items.filter(x => !kern.includes(x) && !inSession.has(x.id)).slice(0, 8);
+      return list.length ? `<h3>Mehr Übung · <span lang="${esc(t.lang || 'it')}">${esc(t.title)}</span></h3><ul class="kl-add-list">${list.map(x => `<li><button class="kl-add-row" data-kl-add="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc({ leicht: 'Stufe 1 · einfach', mittel: 'Stufe 2 · mittel', schwer: 'Stufe 3 · schwer' }[x.grammar.difficulty] || '')} · ${esc(x.level)}</small></button></li>`).join('')}</ul>` : '';
+    })
+    .join('');
   d.innerHTML = `<div class="dialog-head"><h2 id="kl-title">Übung nachschieben</h2><button class="button secondary" data-close="kl-dialog">Schließen</button></div>
     <fieldset class="kl-add-how"><legend>Für wen?</legend>
       <label class="kl-add-opt"><input type="radio" name="kl-add-how" value="alle" checked><span><b>Für alle</b><small>zählt zu „fertig“</small></span></label>
-      <label class="kl-add-opt"><input type="radio" name="kl-add-how" value="zusatz"><span><b>Zusatz für Schnelle</b><small>freiwillig, zählt nicht zu „fertig“; alle bekommen die Nachricht „Zusatzübung … für alle, die fertig sind“</small></span></label>
+      <label class="kl-add-opt"><input type="radio" name="kl-add-how" value="zusatz"><span><b>Zusatz für Schnelle</b><small>freiwillig, zählt nicht zu „fertig“; Lernende sehen einen Hinweis „Zusatzübung, freiwillig“, den sie ausblenden können</small></span></label>
     </fieldset>
     <p class="muted small">Die Übung erscheint sofort bei allen Lernenden dieser Sitzung.</p>
+    ${mehr}
     ${fromMappe.length ? `<h3>Aus deiner Mappe</h3><ul class="kl-add-list">${fromMappe.map(row).join('')}</ul>` : ''}
     <h3>Suchen</h3><input id="kl-add-q" type="search" placeholder="Thema oder Titel, z. B. passato prossimo" autocomplete="off"><ul class="kl-add-list" id="kl-add-res"></ul>`;
   if (!d.open) d.showModal();
-  $('kl-add-q').focus();
+  // Mit Vorschlägen keine Tastatur aufklappen (iPad am Pult); sonst gleich ins Suchfeld
+  if (!mehr && !fromMappe.length) $('kl-add-q').focus();
+  else d.querySelector('[data-kl-add]')?.focus({ preventScroll: true });
 }
 document.addEventListener('input', e => {
   if (e.target.id !== 'kl-add-q') return;
@@ -980,7 +1102,7 @@ document.addEventListener('click', async e => {
     return klUpdateLesson({ title: t.trim().slice(0, 120) });
   }
   if (c === 'message') {
-    const m = await dajeFrage({ titel: 'Nachricht an alle', text: 'Erscheint auf allen Geräten.', eingabe: { wert: l.message || '', label: 'Nachricht an alle' }, ok: 'Senden' });
+    const m = await dajeFrage({ titel: 'Nachricht an alle', text: 'Erscheint auf allen Geräten.', eingabe: { wert: klZusTitle(l.message) ? '' : l.message || '', label: 'Nachricht an alle' }, ok: 'Senden' });
     if (m === null) return;
     return klUpdateLesson({ message: m.trim().slice(0, 200) || null });
   }
@@ -1045,35 +1167,13 @@ async function tdashLoad() {
       .gt('expires_at', now.toISOString())
       .order('created_at', { ascending: false })
       .limit(6);
-    const live = $('tdash-live'), kpis = $('tdash-kpis');
+    const live = $('tdash-live');
     if (!live) return;
     if (error) {
       live.innerHTML = '<p class="muted small">Gerade keine Verbindung zum Konto.</p>';
       return;
     }
-    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    const isToday = t => t && new Date(t).getTime() >= day;
-    let active = 0, doneToday = 0, sumPc = 0, nPc = 0;
-    data.forEach(l =>
-      (l.daje_participants || []).forEach(p => {
-        if (isToday(p.last_seen)) active++;
-        (p.daje_results || []).forEach(r => {
-          if (r.done && isToday(r.updated_at)) {
-            doneToday++;
-            if (r.total) (sumPc += r.correct / r.total), nPc++;
-          }
-        });
-      })
-    );
-    if (kpis)
-      kpis.innerHTML = [
-        [data.length, 'Laufende Sitzungen'],
-        [active, 'Heute aktiv'],
-        [doneToday, 'Heute erledigt'],
-        [nPc ? Math.round((100 * sumPc) / nPc) + ' %' : '–', 'Richtig im Schnitt']
-      ]
-        .map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`)
-        .join('');
+    // Build 15 (Vereinfachen 2): keine Kennzahlen über alle Klassen mehr – die Karten zeigen den Stand je Sitzung
     const seen = t => {
       const m = Math.round((Date.now() - new Date(t).getTime()) / 60000);
       return m < 2;
@@ -1090,7 +1190,7 @@ async function tdashLoad() {
             // Startseite: keine Namen (Beamer/gespiegelter Bildschirm, keine Rangfolge), nur Anzahl – Namen in der „Übersicht“ (U14-01)
             const fertig = ps.filter(p => doneOf(p) >= n).length;
             const online = ps.filter(p => seen(p.last_seen)).length;
-            return `<div class="tlive"><div class="tlive-head"><div><b>${esc(l.title || 'Sitzung')}</b><small>${plural(ps.length, 'Person', 'Personen')} · ${plural(n, 'Aufgabe', 'Aufgaben')} · Code ${esc(l.code)}</small></div><div class="tlive-act"><button class="button secondary" data-kl-beamer="${esc(l.code)}" title="QR-Code groß zeigen">QR</button><button class="button primary" data-kl-dash="${esc(l.code)}">Übersicht</button></div></div>
+            return `<div class="tlive"><div class="tlive-head"><div><b>${esc(l.title || 'Sitzung')}</b><small>${plural(ps.length, 'Person', 'Personen')} · ${plural(n, 'Aufgabe', 'Aufgaben')} · Code ${esc(l.code)}</small></div><div class="tlive-act"><button class="button secondary" data-kl-beamer="${esc(l.code)}" title="QR-Code groß zeigen">QR-Code</button><button class="button primary" data-kl-dash="${esc(l.code)}">Übersicht</button></div></div>
               <div class="tlive-bar" role="img" aria-label="${pc} Prozent erledigt"><i style="width:${pc}%"></i></div><small class="tlive-pc">${ps.length ? pc + ' % der Aufgaben erledigt' : 'Noch niemand beigetreten'}</small>
               ${ps.length ? `<p class="tlive-count small">${fertig} von ${ps.length} fertig${online ? ' · ' + online + ' gerade aktiv' : ''}</p>` : ''}</div>`;
           })
@@ -1148,9 +1248,13 @@ async function tdashLoad() {
     const rows = list.map(hwResolve).filter(Boolean);
     const i = rows.findIndex(r => r.x.id === x.id);
     if (i < 0) return html;
-    const next = rows.slice(i + 1).concat(rows.slice(0, i)).find(r => !hwDone(r));
+    // Build 15: freiwillige Übungen (Mehr Übung, Zusatz) zählen nicht mit und kommen erst nach den Pflichtübungen
+    const opt = klActive === 'klasse' && klCur ? new Set([...klKernTeile(klCur.items, klCur.title).mehr, ...(klCur.zusatz || [])]) : new Set();
+    const must = rows.filter(r => !opt.has(r.x.id));
+    const order = rows.slice(i + 1).concat(rows.slice(0, i));
+    const next = order.find(r => !hwDone(r) && !opt.has(r.x.id)) || order.find(r => !hwDone(r));
     const btn = next ? (next.kind === 'vocabulary' ? `<button class="button primary" data-vocab-set="${esc(next.x.id)}">Nächste Aufgabe</button>` : `<button class="button primary" data-lesson="${esc(next.x.id)}">Nächste Aufgabe</button>`) : '';
-    return html.replace('</section>', `<div class="hw-next"><span>${rows.filter(hwDone).length} von ${rows.length} erledigt</span>${btn}<button class="button secondary" data-kl-list>Zur Aufgabenliste</button></div></section>`);
+    return html.replace('</section>', `<div class="hw-next"><span>${must.filter(hwDone).length} von ${must.length} erledigt</span>${btn}<button class="button secondary" data-kl-list>Zur Aufgabenliste</button></div></section>`);
   };
   // Wortschatzrunde aus der Aufgabenliste: Stand der Wortliste und „Zur Aufgabenliste“ statt Wortschatz-Übersicht
   const fromList = () => {
@@ -1272,7 +1376,7 @@ document.addEventListener('click', async e => {
     const ja = await dajeFrage(
       del
         ? { titel: 'Sitzung löschen?', text: 'Die Sitzung wird mit allen Namen und Ergebnissen endgültig gelöscht.', ok: 'Löschen', destruktiv: true }
-        : { titel: 'Sitzung beenden?', text: 'Lernende können danach nichts mehr eintragen. Die Ergebnisse bleiben ' + bis + 'sichtbar, danach werden sie automatisch gelöscht.', ok: 'Beenden' }
+        : { titel: 'Sitzung beenden?', text: 'Lernende können danach nichts mehr eintragen. Die Ergebnisse bleiben ' + bis + 'sichtbar, danach ist die Löschung vorgesehen.', ok: 'Beenden' }
     );
     if (!ja) return;
     const q = sb.from('daje_lessons');
@@ -1370,11 +1474,29 @@ function klOverlay(kind, text) {
       ? `<div class="kl-ov-in"><div class="kl-ov-ico" aria-hidden="true">👀</div><h2>Bitte nach vorne schauen</h2><p>${esc(text || 'Deine Lehrkraft möchte kurz etwas mit der ganzen Klasse besprechen. Gleich geht es weiter.')}</p></div>`
       : `<div class="kl-ov-in"><div class="kl-ov-ico" aria-hidden="true">⛔</div><h2>Du bist nicht mehr in dieser Sitzung</h2><p>${text ? 'Grund: ' + esc(text) : 'Deine Lehrkraft hat dich aus der Klassensitzung genommen.'}</p><p class="small">Sprich bitte mit deiner Lehrkraft. Du kannst die Übungen weiterhin allein üben.</p><button class="button secondary" data-kl-leave>Verstanden</button></div>`;
 }
-// Schmale Leiste unten: Countdown, Nachricht der Lehrkraft, Melden
+// Schmale Leiste unten: Countdown, Nachricht der Lehrkraft, Melden.
+// Build 15 (L15-01): Die Leiste steht immer ÜBER den unteren Leisten der Seite (Korrigieren-Leiste, Tab-Leiste, Lücken-Leiste),
+// nie darauf: klLivePlace misst sie und setzt den Abstand. Die Nachricht klappt nach 10 s zu einem Symbol zusammen
+// (antippen = Text), Lernende können sie auch selbst einklappen. Ein Zusatz der Lehrkraft ist ein eigener Hinweis
+// „Zusatzübung, freiwillig“ mit Ausblenden, keine dauerhafte Nachricht.
+const klZusTitle = m => (/^Zusatzübung „(.+)“: freiwillig/.exec(String(m || '')) || [])[1] || '';
+// Zusatz der Lehrkraft auf diesem Gerät merken (Feld zusatz in daje-klasse-v1): zählt nicht zu „erledigt“, steht als „freiwillig“
+function klMerkZusatz(title) {
+  const id = klCur.items.map(k => k.slice(2)).reverse().find(i => findTask(i)?.title === title);
+  if (!id) return;
+  const s = klStore();
+  const me = s.sessions[klCur.code];
+  klCur.zusatz = [...new Set([...(klCur.zusatz || []), id])];
+  if (me) (me.zusatz = klCur.zusatz), klSaveStore(s);
+  if (view === 'klasse') klPage();
+}
 function klLiveBar() {
   let bar = $('kl-livebar');
   const on = klCur?.participant && !klEnded && !klLive.blocked && (view === 'klasse' || (view === 'hoeruebung' && klActive === 'klasse'));
-  if (!on) return bar && bar.remove();
+  if (!on) {
+    document.body.style.removeProperty('--kl-live-pad');
+    return bar && bar.remove();
+  }
   if (!bar) {
     bar = document.createElement('div');
     bar.id = 'kl-livebar';
@@ -1382,8 +1504,59 @@ function klLiveBar() {
     document.body.append(bar);
   }
   const left = klLive.timer ? Math.max(0, Math.round((new Date(klLive.timer).getTime() - Date.now()) / 1000)) : null;
-  bar.innerHTML = `${klLive.message ? `<span class="kl-msg">${klIco('nachricht')}${esc(klLive.message)}</span>` : ''}${left !== null && Date.now() - new Date(klLive.timer).getTime() < 15000 ? `<span class="kl-timer${left <= 60 ? ' is-low' : ''}${left <= 0 ? ' is-over' : ''}" role="${left <= 0 ? 'status' : 'timer'}">${klIco('timer')}${left <= 0 ? 'Zeit ist um' : Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0')}</span>` : ''}<button class="kl-hand${klLive.hand ? ' is-up' : ''}" data-kl-hand aria-pressed="${klLive.hand}">✋ ${klLive.hand ? 'Gemeldet' : 'Melden'}</button>`;
+  const zus = klZusTitle(klLive.message);
+  const msg = zus ? '' : klLive.message;
+  const me = klStore().sessions[klCur.code] || {};
+  const zusShown = zus && me.zusHid !== klLive.message;
+  const open = msg && klLive.msgOpen === msg;
+  const fokus = document.activeElement?.closest?.('#kl-livebar [data-kl-livefocus]')?.dataset.klLivefocus || '';
+  bar.innerHTML =
+    (open ? `<p class="kl-msg" role="status">${klIco('nachricht')}<span>${esc(msg)}</span><button type="button" class="kl-x" data-kl-msg="zu" data-kl-livefocus="zu" aria-label="Nachricht einklappen">×</button></p>` : '') +
+    (zusShown ? `<p class="kl-zus" role="status"><span><b>Zusatzübung, freiwillig:</b> „${esc(zus)}“ – für alle, die fertig sind.</span><button type="button" class="kl-x" data-kl-zus-x aria-label="Hinweis ausblenden">×</button></p>` : '') +
+    `<div class="kl-live-chips">${msg && !open ? `<button type="button" class="kl-msg-chip" data-kl-msg="auf" data-kl-livefocus="auf" aria-label="Nachricht der Lehrkraft zeigen">${klIco('nachricht')}<span>Nachricht</span></button>` : ''}${left !== null && Date.now() - new Date(klLive.timer).getTime() < 15000 ? `<span class="kl-timer${left <= 60 ? ' is-low' : ''}${left <= 0 ? ' is-over' : ''}" role="${left <= 0 ? 'status' : 'timer'}">${klIco('timer')}${left <= 0 ? 'Zeit ist um' : Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0')}</span>` : ''}<button class="kl-hand${klLive.hand ? ' is-up' : ''}" data-kl-hand data-kl-livefocus="hand" aria-pressed="${klLive.hand}">✋ ${klLive.hand ? 'Gemeldet' : 'Melden'}</button></div>`;
+  if (fokus) bar.querySelector(`[data-kl-livefocus="${fokus}"]`)?.focus({ preventScroll: true }) || bar.querySelector('[data-kl-livefocus]')?.focus({ preventScroll: true });
+  klLivePlace();
 }
+// Abstand nach unten: über der höchsten festen/haftenden Leiste in der unteren Bildhälfte (wie toastPlace in app.js)
+function klLivePlace() {
+  const bar = $('kl-livebar');
+  if (!bar) return;
+  const H = innerHeight;
+  let bottom = 0;
+  document.querySelectorAll('.tabbar, .checkbar, .listen-checkbar, .ws-bar, .wc-bar, .session-actions, #listening-form > .focus-nav, .ll-bar:not([hidden]), #ex-blatt:not([hidden]), .ex-mini:not([hidden])').forEach(b => {
+    const cs = getComputedStyle(b);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0 || !/fixed|sticky/.test(cs.position)) return;
+    const r = b.getBoundingClientRect();
+    if (!r.width || !r.height || r.top < H * 0.5 || r.top >= H) return;
+    // nur, wenn sich die Leisten waagrecht überschneiden würden
+    const lb = bar.getBoundingClientRect();
+    if (r.right < lb.left || r.left > lb.right) return;
+    bottom = Math.max(bottom, H - r.top);
+  });
+  bar.style.bottom = bottom ? Math.round(bottom + 8) + 'px' : '';
+  document.body.style.setProperty('--kl-live-pad', Math.round((bottom ? bottom + 8 : 14) + bar.offsetHeight + 12) + 'px');
+}
+{
+  let raf = 0;
+  const later = () => raf || (raf = requestAnimationFrame(() => ((raf = 0), klLivePlace())));
+  addEventListener('scroll', later, { passive: true });
+  addEventListener('resize', later);
+  window.visualViewport?.addEventListener('resize', later);
+}
+document.addEventListener('click', e => {
+  const m = e.target.closest?.('[data-kl-msg],[data-kl-zus-x]');
+  if (!m || !klCur) return;
+  if (m.hasAttribute('data-kl-zus-x')) {
+    const s = klStore();
+    if (s.sessions[klCur.code]) (s.sessions[klCur.code].zusHid = klLive.message), klSaveStore(s);
+    const r = klLiveBar();
+    $('kl-livebar')?.querySelector('[data-kl-hand]')?.focus({ preventScroll: true });
+    return r;
+  }
+  clearTimeout(klLive.msgT);
+  klLive.msgOpen = m.dataset.klMsg === 'auf' ? klLive.message : null;
+  klLiveBar();
+});
 setInterval(() => klLive.timer && klLiveBar(), 1000);
 async function klCheckOpen() {
   // Build 13: nach einem Neuladen mitten in der Sitzung ist die Konto-Bibliothek noch nicht geladen: nachladen, dann prüfen.
@@ -1412,7 +1585,8 @@ async function klCheckOpen() {
     return klLiveBar();
   }
   klLive.blocked = false;
-  klOverlay(st.locked ? 'locked' : null, st.message);
+  // L15-23: Das Anhalte-Fenster zeigt keinen Zusatz-Hinweis (zwei Botschaften auf einmal)
+  klOverlay(st.locked ? 'locked' : null, klZusTitle(st.message) ? '' : st.message);
   klLive.locked = !!st.locked;
   klLive.message = st.locked ? '' : st.message || '';
   // Build 14 (U14-14): nach Ablauf noch 15 s „Zeit ist um“ zeigen statt still zu verschwinden
@@ -1426,10 +1600,22 @@ async function klCheckOpen() {
     klCur.items = items;
     const s = klStore();
     if (s.sessions[klCur.code]) (s.sessions[klCur.code].items = items), klSaveStore(s);
-    if (added.length) toast(added.length === 1 ? 'Neue Aufgabe von deiner Lehrkraft.' : added.length + ' neue Aufgaben von deiner Lehrkraft.');
+    if (added.length) toast(klZusTitle(st.message) && added.length === 1 ? 'Neue Zusatzübung, freiwillig.' : added.length === 1 ? 'Neue Aufgabe von deiner Lehrkraft.' : added.length + ' neue Aufgaben von deiner Lehrkraft.');
     if (view === 'klasse') klPage();
   }
-  if (klLive.message && klLive.message !== klLive.seenMsg) (klLive.seenMsg = klLive.message), toast('Nachricht: ' + klLive.message);
+  if (klLive.message && klLive.message !== klLive.seenMsg) {
+    klLive.seenMsg = klLive.message;
+    const zus = klZusTitle(klLive.message);
+    if (zus) klMerkZusatz(zus);
+    else {
+      // Build 15 (L15-01): neue Nachricht aufgeklappt, nach 10 s nur noch als Symbol (antippen = Text)
+      klLive.msgOpen = klLive.message;
+      clearTimeout(klLive.msgT);
+      klLive.msgT = setTimeout(() => {
+        if (klLive.msgOpen === klLive.message && !document.activeElement?.closest?.('#kl-livebar')) (klLive.msgOpen = null), klLiveBar();
+      }, 10000);
+    }
+  }
   klLiveBar();
 }
 setInterval(klCheckOpen, 5000);
@@ -1528,7 +1714,8 @@ function klMyItems(me) {
   const items = (me && me.items) || [];
   const st = me && me.stufe;
   if (!st || !klAlleStufen(me.title)) return items;
-  const of = k => KL_STUFE[findTask(k.slice(2))?.grammar?.difficulty] || 0;
+  const { kern } = klKernTeile(items, me.title);
+  const of = k => (kern.has(k.slice(2)) ? 0 : KL_STUFE[findTask(k.slice(2))?.grammar?.difficulty] || 0);
   const mine = items.filter(k => !of(k) || of(k) === st);
   return new Set(items.map(of).filter(Boolean)).size > 1 && mine.length ? mine : items;
 }
@@ -1564,6 +1751,7 @@ function klBackBtn() {
   render = function () {
     const r = baseRender3.apply(this, arguments);
     klBackBtn();
+    klBeamBar();
     return r;
   };
 }
@@ -1674,7 +1862,27 @@ function klRundeShow() {
 }
 
 /* U14-13 · Für Schulleitung und Datenschutz: Tatsachen aus dem Code, Offenes als „zu klären“ (keine Rechtsauskunft).
+   Build 15 (L15-12 … L15-15): Aussagen genauer (Beamer-Ansicht statt „nie“, technischer Zugriff von Betreiber und Hoster,
+   Löschung „vorgesehen“), ergänzt um Auslieferung über GitHub Pages, Supabase als Hoster, freiwillige Konten Lernender und
+   Rechte der Betroffenen. Ohne Konto erreichbar (Startseite Lehrkräfte, „Mit Klasse teilen“, Rechtliches) und druckbar.
    Ausführlich: uebergabe/DATENSCHUTZ-SCHULE.md. */
+const KL_SCHULE = [
+  ['Ohne Klassensitzung', 'Üben, Arbeitsblätter, Beamer und der Link ohne Anmeldung übertragen keine Lerndaten. Lernstand und Antworten bleiben auf dem Gerät.'],
+  ['Auslieferung der App', 'Die Web-App kommt über GitHub Pages (GitHub). Wer daje oder den QR-Code öffnet, überträgt dabei technisch die IP-Adresse an diesen Hoster; sie kann in dessen Server-Protokollen stehen. Ohne Konto lädt daje höchstens alle 6 Stunden redaktionelle Korrekturen von Supabase, ohne Personenbezug im Inhalt (auch dabei wird die IP-Adresse übertragen). In der iOS-App liegen die Dateien auf dem Gerät.'],
+  ['Lernende in Sitzungen', 'Kein Konto. Beim Beitritt nur ein Name (höchstens 40 Zeichen; Vorname oder Spitzname genügt, Pseudonyme sind möglich).'],
+  ['Was übertragen wird', 'Je Übung: erledigt/begonnen, richtig von gesamt, Zahl der Versuche, Eingaben in Lücken und Sätzen (gekürzt auf 300 Zeichen), dazu „zuletzt aktiv“ und Meldungen (✋). Längere Texte aus offenen Aufgaben werden nicht übertragen.'],
+  ['Wer es sieht', 'In der App nur die Lehrkraft, die die Sitzung angelegt hat (freigeschaltetes Konto). Technisch haben außerdem der Betreiber (Administration der Datenbank) und der Hoster Supabase Zugriff. In der Beamer-Ansicht zeigt daje keine Namen. Die eigene Ansicht der Lehrkraft zeigt Namen: Wird das Gerät gespiegelt, sieht die Klasse sie. Nach „Beamer beenden“ bleiben sie zugeklappt, bis die Lehrkraft „Namen zeigen“ wählt.'],
+  ['Hoster', 'Supabase (Datenbank und Anmeldung), Projekt in der Region eu-central-1 (Frankfurt). Rolle als Auftragsverarbeiter, Firmensitz von Supabase und Grundlage für mögliche Übermittlungen in Drittländer: zu klären.'],
+  ['Wie lange', 'Löschung nach 30 Tagen vorgesehen: Ein täglicher Löschlauf ist eingerichtet, ob er in der Datenbank läuft, ist noch nicht geprüft. Die Lehrkraft kann eine Sitzung jederzeit früher löschen oder einzelne Personen entfernen.'],
+  ['Lehrkraft', 'Konto mit E-Mail-Adresse, Name und Schule (für die Freischaltung). Die Freischaltung für Klassensitzungen macht die Redaktion von Hand.'],
+  ['Konten für Lernende', 'Freiwillig und für Klassensitzungen nicht nötig: E-Mail-Adresse, Passwort, Name und eine Kopie des Lernstands, damit er auf allen Geräten gleich ist. Bei der Anmeldung steht „Unter 16: nur mit Einverständnis deiner Eltern“. Konto und Lernstand lassen sich in der App löschen.'],
+  ['Rechte der Betroffenen', 'Auskunft, Berichtigung und Löschung: Lernende wenden sich an ihre Lehrkraft. Sie kann Namen ändern, Personen mit ihren Ergebnissen entfernen oder die Sitzung löschen. Lernende selbst können Sitzungsdaten in der App weder einsehen noch löschen. Anfragen an den Anbieter: <a href="mailto:hallo@theisapps.de">hallo@theisapps.de</a>. Ein fester Ablauf (Fristen, wer antwortet) ist zu klären.'],
+  ['Zu klären', 'Wer verantwortlich ist (Schule oder Anbieter), ob ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO) nötig ist und angeboten wird, Eintrag ins Verzeichnis der Verarbeitungstätigkeiten der Schule, Unterlagen von GitHub und Supabase (Protokolle, Speicherdauer, Übermittlung). Fragen an den Anbieter: <a href="mailto:hallo@theisapps.de">hallo@theisapps.de</a>.']
+];
+function klSchuleHTML() {
+  return `<p class="muted small">Was daje bei Klassensitzungen verarbeitet – so, wie es die App heute tut (Stand: Build 15). Keine Rechtsauskunft; bitte mit der Schulleitung bzw. der oder dem Datenschutzbeauftragten klären, ob die Schule daje freigibt.</p>
+    <dl class="kl-schule-list">${KL_SCHULE.map(([t, b]) => `<div class="kl-schule-row"><dt>${t}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+}
 function klSchuleDialog() {
   let d = $('kl-schule');
   if (!d) {
@@ -1684,18 +1892,25 @@ function klSchuleDialog() {
     d.setAttribute('aria-labelledby', 'kl-schule-h');
     document.body.append(d);
   }
-  const row = (t, b) => `<div class="kl-schule-row"><dt>${t}</dt><dd>${b}</dd></div>`;
   d.innerHTML = `<div class="dialog-head"><h2 id="kl-schule-h">Für Schulleitung und Datenschutz</h2><button class="button secondary" data-close="kl-schule">Schließen</button></div>
-    <p class="muted small">Was daje bei Klassensitzungen verarbeitet – so, wie es die App heute tut. Keine Rechtsauskunft; bitte mit der Schulleitung bzw. der oder dem Datenschutzbeauftragten klären, ob die Schule daje freigibt.</p>
-    <dl class="kl-schule-list">
-      ${row('Ohne Klassensitzung', 'Üben, Arbeitsblätter, Beamer und der Link ohne Anmeldung übertragen keine Daten von Lernenden. Alles bleibt auf dem Gerät.')}
-      ${row('Lernende', 'Kein Konto. Beim Beitritt nur ein Name (höchstens 40 Zeichen; Vorname oder Spitzname genügt, Pseudonyme sind möglich).')}
-      ${row('Was übertragen wird', 'Je Übung: erledigt/begonnen, richtig von gesamt, Zahl der Versuche, Eingaben in Lücken und Sätzen (gekürzt auf 300 Zeichen), dazu „zuletzt aktiv“ und Meldungen (✋). Längere Texte aus offenen Aufgaben werden nicht übertragen.')}
-      ${row('Wer es sieht', 'Nur die Lehrkraft, die die Sitzung angelegt hat (freigeschaltetes Konto). Am Beamer zeigt daje nie Namen.')}
-      ${row('Wo', 'Supabase, Rechenzentrum Frankfurt (EU).')}
-      ${row('Wie lange', 'Eine Sitzung läuft 30 Tage und wird danach mit Namen und Ergebnissen automatisch gelöscht (täglicher Lauf). Die Lehrkraft kann sie jederzeit früher löschen.')}
-      ${row('Lehrkraft', 'Konto mit E-Mail-Adresse, Name und Schule (für die Freischaltung).')}
-      ${row('Zu klären', 'Wer verantwortlich ist (Schule oder Anbieter), ob ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO) nötig ist und angeboten wird, Eintrag ins Verzeichnis der Verarbeitungstätigkeiten der Schule. Fragen an den Anbieter: <a href="mailto:hallo@theisapps.de">hallo@theisapps.de</a>.')}
-    </dl>`;
+    ${klSchuleHTML()}
+    <div class="kl-row-act kl-schule-act"><button type="button" class="button secondary" data-kl-schule-druck>Drucken</button></div>`;
   if (!d.open) d.showModal();
 }
+// Drucken: nur dieses Blatt (eigener Druckbereich, wie die Einzelansicht einer Person)
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('[data-kl-schule-druck]')) return;
+  $('kl-schule-print')?.remove();
+  const el = document.createElement('div');
+  el.id = 'kl-schule-print';
+  el.innerHTML = `<h1>daje · Klassensitzungen: Informationen für Schulleitung und Datenschutz</h1>${klSchuleHTML()}<p class="small">Stand: ${new Date().toLocaleDateString('de-DE')} · ausführlich im Quelltext unter uebergabe/DATENSCHUTZ-SCHULE.md · theis · © 2026</p>`;
+  document.body.append(el);
+  document.body.classList.add('printing-schule');
+  const done = () => {
+    document.body.classList.remove('printing-schule');
+    el.remove();
+    removeEventListener('afterprint', done);
+  };
+  addEventListener('afterprint', done);
+  window.print();
+});
