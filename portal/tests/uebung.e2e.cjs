@@ -1412,8 +1412,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
 
   await step('Hören Kl. 12: Empfehlung ohne A1/A2 (D14-04)', async () => {
     const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":12}', 'daje-niveau-v1': 'gA' } });
-    const lv = await page.$$eval('.cards-grid.rail [data-lesson], .cards-grid.rail .lesson-card', l => l.map(e => e.closest('article,div')?.textContent.match(/\b(A1|A2|B1|B2)\b/)?.[1]).filter(Boolean));
-    assert.ok(lv.every(l => l === 'B1' || l === 'B2'), JSON.stringify(lv));
+    const lv = await page.evaluate(() => [...new Set([...document.querySelectorAll('.cards-grid.rail [data-lesson]')].map(b => b.dataset.lesson))].map(id => findTask(id)?.level));
+    assert.ok(lv.length && lv.every(l => l === 'B1' || l === 'B2'), JSON.stringify(lv));
     await ctx.close();
   });
 

@@ -15508,8 +15508,8 @@ html.ex-kopf-an:has(body.in-uebung) { scroll-padding-top: calc(env(safe-area-ins
 .gr-mehr { margin: 18px 0 8px; }
 .gr-mehr > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font-size: 1.05rem; border-top: 1px solid var(--separator, rgba(0, 0, 0, 0.1)); padding-top: 10px; }
 .gr-mehr > summary::-webkit-details-marker { display: none; }
-.gr-mehr > summary::before { content: '›'; display: inline-block; width: 1em; font-size: 1.3em; line-height: 1; color: var(--label-2); transition: transform 0.15s; }
-.gr-mehr[open] > summary::before { transform: rotate(90deg); }
+.gr-mehr-pfeil { display: inline-block; width: 1em; font-size: 1.3em; line-height: 1; text-align: center; color: var(--label-2); transition: transform 0.15s; }
+.gr-mehr[open] .gr-mehr-pfeil { transform: rotate(90deg); }
 .gr-mehr-n { color: var(--label-2); font-size: 0.92rem; }
 .gr-phase { display: inline-block; padding: 1px 7px; margin-right: 2px; border-radius: 6px; font-size: 0.74rem; font-weight: 650; letter-spacing: 0.01em; background: var(--fill); color: var(--label); }
 .gr-phase.ph-E { background: color-mix(in srgb, #2b6cb0 14%, transparent); }

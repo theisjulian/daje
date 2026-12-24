@@ -134,7 +134,7 @@ const IN_PAGE = () => {
           one('input[type=radio]', i => i.dataset.part === it.id && i.value === cat).click();
         });
       case 'sentence_completion':
-        return q.items.forEach(it => type(one('input[data-part]', i => i.dataset.part === it.id), W ? 'zzqx' : mode === 'model' && it.modelAnswer ? it.modelAnswer : it.acceptedAnswers[0]));
+        return q.items.forEach(it => type(one('input[data-part]', i => i.dataset.part === it.id), W ? 'zzqx' : (mode === 'model' || it.require?.length) && it.modelAnswer ? it.modelAnswer : it.acceptedAnswers[0])); // Build 14: mit Pflichtteil (require) reicht der Schlüssel allein nicht
       case 'open_answer':
         return type(one('textarea[data-listen-answer]'), W ? '' : 'Una risposta.');
       case 'short_answer':
@@ -146,7 +146,9 @@ const IN_PAGE = () => {
   /* Prüfung nach dem Lösen: Punktzahl und sichtbare Markierungen. */
   window.__check = () => {
     document.querySelector('#listening-form [type=submit]').click();
-    const r = lessonProgress().lastResult;
+    // Sprachmittlung (Build 13): zu kurze freie Texte werden nicht abgegeben (Wortzähler) → kein Ergebnis; Pakete mit
+    // bewerteten Aufgaben fängt „keine Punkte vergeben“ ab
+    const r = lessonProgress().lastResult || { correct: 0, total: 0 };
     return {
       correct: r.correct,
       total: r.total,
