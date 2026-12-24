@@ -759,6 +759,51 @@ async function step(name, fn) {
     await c2.close();
   });
 
+  await step('B13 UI13-10: Beamer 1280×720 – Korrigieren-Leiste einzeilig ≤ 64 px, ohne Bedienhinweise; Tastenkürzel hinter „?“, Esc schließt erst die Hilfe', async () => {
+    const { ctx: c, page: q } = await fresh({ viewport: { width: 1280, height: 720 } });
+    for (const id of ['g-daje-202-015', 'g-daje-202-022']) {
+      await q.evaluate(id => openListening(id, false), id);
+      await q.click('#beamer-open');
+      await q.waitForFunction(() => document.documentElement.classList.contains('is-beamer'));
+      await q.evaluate(() => {
+        const f = document.querySelector('#listening-form fieldset.q');
+        scrollTo(0, f.getBoundingClientRect().top + scrollY - 200);
+      });
+      const r = await q.evaluate(() => {
+        const cb = document.querySelector('#listening-form .checkbar');
+        const vis = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+        const b = cb.getBoundingClientRect();
+        const btn = cb.querySelector('[type=submit]').getBoundingClientRect();
+        return { h: Math.round(b.height), hint: vis(cb.querySelector('#check-hint')), kuerzel: vis(cb.querySelector('.ex-kuerzel')), btnInBar: btn.top >= b.top - 1 && btn.bottom <= b.bottom + 1, unten: Math.round(innerHeight - b.bottom) };
+      });
+      assert.ok(r.h <= 64, id + ': Leiste ' + r.h + ' px');
+      assert.deepEqual([r.hint, r.kuerzel, r.btnInBar], [false, false, true], id + ' ' + JSON.stringify(r));
+      assert.ok(r.unten >= 0, 'Leiste ragt aus dem Bild');
+      // Hilfe „?“: dieselben Kürzel, nur für die Lehrkraft
+      await q.click('.beamer-bar [data-beamer="hilfe"]');
+      const t = await q.textContent('#beamer-hilfe');
+      assert.match(t, /Tastenkürzel/);
+      assert.match(t, /korrigieren/);
+      assert.match(t, /Esc\s*Beamer beenden/);
+      assert.equal(await q.getAttribute('.beamer-bar [data-beamer="hilfe"]', 'aria-expanded'), 'true');
+      await q.keyboard.press('Escape');
+      assert.deepEqual(await q.evaluate(() => [document.getElementById('beamer-hilfe').hidden, document.documentElement.classList.contains('is-beamer')]), [true, true]);
+      await q.keyboard.press('Escape');
+      await q.waitForFunction(() => !document.documentElement.classList.contains('is-beamer'));
+    }
+    // Beim Lesen nach unten tritt die Beamer-Leiste zurück, Mausbewegung holt sie
+    await q.evaluate(() => openListening('g-daje-202-015', false));
+    await q.click('#beamer-open');
+    await q.mouse.move(10, 700);
+    await q.evaluate(() => scrollTo(0, 400));
+    await q.waitForTimeout(300);
+    const st = await q.evaluate(() => [scrollY, document.querySelector('.beamer-bar').className, document.documentElement.classList.contains('is-beamer')]);
+    assert.ok(/bm-ruhig/.test(st[1]), 'Leiste tritt nicht zurück: ' + JSON.stringify(st));
+    await q.mouse.move(600, 300);
+    assert.equal(await q.evaluate(() => document.querySelector('.beamer-bar').classList.contains('bm-ruhig')), false);
+    await c.close();
+  });
+
   await step('B12 L7: Vertretung in 1 Minute – zwei Fragen mit Vorschlag, nur selbstkorrigierende Übungen, Blatt/Lösung/QR, Mappe gesichert', async () => {
     const { ctx: c2, page: q } = await fresh({ viewport: { width: 1194, height: 834 }, touch: true });
     await q.evaluate(() => {

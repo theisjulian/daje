@@ -458,6 +458,37 @@ async function step(name, fn) {
       });
     let { ctx, page } = await open({ app: 'hoch' });
     assert.equal(await hoverRules(page), 0, 'Touch: noch :hover-Regeln aktiv');
+    // Build 13 (UI13-08): beim nächsten Start aus der gemerkten Liste (hover.js), gleiches Ergebnis wie der volle Gang
+    const regeln = page =>
+      page.evaluate(() => {
+        const out = [];
+        const walk = l => {
+          for (const r of l) r.selectorText ? out.push(r.selectorText) : r.cssRules && walk(r.cssRules);
+        };
+        for (const sh of document.styleSheets) {
+          try {
+            walk(sh.cssRules);
+          } catch {}
+        }
+        return [stripTouchHover.memo, out.join('\n')];
+      });
+    const [m1, voll] = await regeln(page);
+    assert.equal(m1, 'neu');
+    await page.reload({ waitUntil: 'load' });
+    const [m2, gemerkt] = await regeln(page);
+    assert.equal(m2, 'gemerkt');
+    assert.ok(voll === gemerkt, 'gemerkte Bereinigung weicht ab');
+    assert.equal(await hoverRules(page), 0);
+    // passt die gemerkte Liste nicht mehr (andere Fassung der Stylesheets): voller Gang
+    await page.evaluate(() => {
+      const m = JSON.parse(localStorage.getItem('daje-hover-v1'));
+      m.ops[0][2] += ' .anders';
+      localStorage.setItem('daje-hover-v1', JSON.stringify(m));
+    });
+    await page.reload({ waitUntil: 'load' });
+    const [m3, neu] = await regeln(page);
+    assert.equal(m3, 'neu');
+    assert.ok(neu === voll);
     // Karte nach Antippen nicht angehoben
     await page.evaluate(() => nav('start'));
     const card = page.locator('#main .area, #main .next-card, #main [data-gr-topic]').first();

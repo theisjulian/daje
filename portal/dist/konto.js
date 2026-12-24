@@ -26,14 +26,47 @@ try {
     localStorage.removeItem('daje-auth-kurz');
   }
 } catch (e) {}
-try {
-  if (window.supabase && !EMBED)
+/* Build 13 (UI13-08, Datensparsamkeit Art. 25 DSGVO): Die Supabase-Bibliothek (218 KB) wird erst geladen, wenn sie gebraucht
+   wird: bei gespeicherter Anmeldung oder Rückkehr aus einer Konto-E-Mail sofort beim Start, sonst erst beim Öffnen des
+   Kontos oder einer Klassensitzung. Ohne Konto spricht daje beim Start deshalb nicht mit dem Server (Ausnahme: die
+   Korrekturen der Redaktion, siehe ovrFetch). dajeSb() liefert die Verbindung (oder null ohne Netz bzw. Bibliothek). */
+const SB_LIB = 'vendor/supabase-2.117.2.js';
+let sbLaden = null;
+let sbFehler = false; // letzter Ladeversuch gescheitert (z. B. offline im Browser ohne gespeicherte Fassung)
+function sbErzeugen() {
+  if (sb || EMBED || !window.supabase) return sb;
+  try {
     sb = window.supabase.createClient(SB_URL, SB_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'daje-auth-v1' }
     });
-} catch (e) {
-  sb = null;
+  } catch (e) {
+    sb = null;
+  }
+  if (sb) sbStart();
+  return sb;
 }
+function dajeSb() {
+  if (sb) return Promise.resolve(sb);
+  if (EMBED) return Promise.resolve(null);
+  if (!sbLaden)
+    sbLaden = dajeSkript(SB_LIB)
+      .then(sbErzeugen, () => null)
+      .then(s => {
+        sbFehler = !s;
+        sbLaden = null;
+        if (!s && $('acc-dialog')?.open && !ACC.user) showTheisAccountSb();
+        return s;
+      });
+  return sbLaden;
+}
+/* Gespeicherte Anmeldung (auch einer anderen theis-App mit demselben Schlüssel) oder Anmelde-Rückkehr in der Adresse. */
+const sbGleichNoetig = () => {
+  try {
+    if (Object.keys(localStorage).some(k => (k === 'daje-auth-v1' || /^sb-[a-z0-9]+-auth-token$/.test(k)) && localStorage.getItem(k))) return true;
+  } catch (e) {}
+  return /[#&?](access_token|refresh_token|error_description|token_hash|code)=|type=(recovery|signup|invite|magiclink)/.test(location.hash + location.search);
+};
+if (!EMBED && sbGleichNoetig()) dajeSb();
 const accName = () => ACC.user?.user_metadata?.first_name || (ACC.user?.email || '').replace(/@.*/, '');
 
 /* ---------- Lernstand abgleichen ---------- */
@@ -169,12 +202,43 @@ function ovrLoadCache() {
     ovrApply(JSON.parse(localStorage.getItem(OVR_CACHE) || '[]'));
   } catch (e) {}
 }
-async function ovrFetch() {
-  if (!sb) return;
-  const { data, error } = await sb.from('daje_overrides').select('id, kind, payload, removed, updated_at');
-  if (error || !data) return;
+/* Korrekturen der Redaktion holen (Build 13, UI13-08/Art. 25 DSGVO). Sie gelten für alle, auch ohne Konto (z. B. eine
+   falsche Lösung verbessert oder eine Übung aus rechtlichen Gründen entfernt), deshalb bleibt die Abfrage auch ohne Konto.
+   Aber: nicht mehr während des Starts, sondern in einer Ruhepause danach, höchstens alle 6 Stunden je Gerät (sofort nach
+   der Anmeldung als Administrator), ohne Supabase-Bibliothek, ohne Cookies und ohne Referrer. Gesendet wird nur der
+   öffentliche Schlüssel; keine Kennung des Geräts oder der Person. Mit Anmeldung wie bisher über die Sitzung. */
+const OVR_AT = 'daje-overrides-zeit-v1';
+const OVR_ABSTAND = 6 * 3600e3;
+async function ovrFetch(force) {
+  if (EMBED) return;
+  let last = 0;
+  try {
+    last = Number(localStorage.getItem(OVR_AT)) || 0;
+  } catch (e) {}
+  if (!force && Date.now() - last < OVR_ABSTAND && Date.now() >= last) return;
+  let data = null;
+  try {
+    if (sb && ACC.user) {
+      const r = await sb.from('daje_overrides').select('id, kind, payload, removed, updated_at');
+      if (r.error) return;
+      data = r.data;
+    } else {
+      const r = await fetch(SB_URL + '/rest/v1/daje_overrides?select=id,kind,payload,removed,updated_at', {
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store'
+      });
+      if (!r.ok) return;
+      data = await r.json();
+    }
+  } catch (e) {
+    return; // ohne Netz: der gespeicherte Stand (ovrLoadCache) gilt weiter
+  }
+  if (!Array.isArray(data)) return;
   try {
     localStorage.setItem(OVR_CACHE, JSON.stringify(data));
+    localStorage.setItem(OVR_AT, String(Date.now()));
   } catch (e) {}
   if (ovrApply(data)) accRerender();
 }
@@ -303,8 +367,11 @@ function showTheisAccountSb() {
   const d = accDialog();
   const close = '<button class="auth-x" data-close="acc-dialog" aria-label="Schließen">×</button>';
   const head = t => `<div class="dialog-head"><h2 id="acc-title">${t}</h2><button class="button secondary" data-close="acc-dialog">Schließen</button></div>`;
-  d.classList.toggle('is-auth', !!sb && !ACC.user);
-  if (!sb) {
+  // Bibliothek noch nicht geladen: Anmeldeformular schon zeigen und im Hintergrund laden (accSubmit wartet darauf).
+  const bereit = !!sb || (!EMBED && !sbFehler);
+  if (!sb && bereit) dajeSb();
+  d.classList.toggle('is-auth', bereit && !ACC.user);
+  if (!bereit) {
     d.innerHTML = head('Dein daje-Konto') + '<p>Die Anmeldung ist gerade nicht erreichbar. Du kannst wie gewohnt ohne Konto üben; dein Lernstand bleibt auf diesem Gerät.</p><button class="button secondary" data-extra="export">Lernstand als Datei sichern</button>';
   } else if (ACC.user && accView === 'delete') {
     d.innerHTML = accDeleteHTML();
@@ -480,6 +547,7 @@ async function accSubmit() {
     if ((accMode === 'register' || accMode === 'newpw') && pw !== ($('acc-pw2')?.value || '')) throw accFieldError('acc-pw2', 'Die beiden Passwörter stimmen nicht überein.');
     if (accMode === 'register' && !$('acc-consent').checked) throw accFieldError('acc-consent', 'Bitte bestätige, dass deine Angaben gespeichert werden dürfen.');
     msg.textContent = 'Einen Moment …';
+    if (!(await dajeSb())) throw new Error('Failed to fetch');
     if (accMode === 'register') {
       const first = $('acc-first').value.trim(), last = $('acc-last').value.trim();
       const role = document.querySelector('input[name="acc-role"]:checked')?.value || 'learn';
@@ -563,6 +631,7 @@ async function accAfterLogin(user) {
     ACC.admin = data === true;
   } catch (e) {}
   await Promise.all([accTeacherStatus(user), accDeleteProbe()]);
+  if (ACC.admin) ovrFetch(true);
   accRefresh();
   syncPull();
   accRerender();
@@ -573,7 +642,7 @@ function accRefresh() {
   // Konto-Knopf in der Kopfzeile (neben Lernprofil, Teilen, Darstellung)
   let btn = $('acc-open');
   const actions = document.querySelector('.top-actions');
-  if (!btn && actions && sb) {
+  if (!btn && actions && !EMBED) {
     btn = document.createElement('button');
     btn.id = 'acc-open';
     btn.className = 'button secondary top-btn acc-btn';
@@ -591,7 +660,7 @@ function accRefresh() {
   });
   if ($('acc-dialog')?.open && !$('acc-form') && !(accView === 'delete' && ACC.user)) showTheisAccountSb();
 }
-showTheisAccount = showTheisAccountSb;
+showTheisAccount = () => ((sbFehler = false), showTheisAccountSb());
 document.addEventListener('input', e => {
   if (e.target.id === 'acc-del-mail') {
     const ok = !!ACC.user && e.target.value.trim().toLowerCase() === String(ACC.user.email).toLowerCase();
@@ -652,7 +721,7 @@ document.addEventListener('click', async e => {
     document.querySelectorAll('[data-acc-lang]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     return;
   }
-  if (b.dataset.accOpen !== undefined) return showTheisAccountSb();
+  if (b.dataset.accOpen !== undefined) return (sbFehler = false), showTheisAccountSb();
   if (b.dataset.accMode) {
     accMode = b.dataset.accMode;
     return showTheisAccountSb();
@@ -762,28 +831,37 @@ document.addEventListener('click', async e => {
 /* ---------- Start ---------- */
 ovrLoadCache(); // vor dem ersten Aufbau: bearbeitete Übungen aus dem letzten Besuch
 // Der Rest braucht die App-Helfer (app.js, später geladen): erst nach dem Laden aller Skripte.
-addEventListener('DOMContentLoaded', () => {
-if (sb) {
-  sb.auth.onAuthStateChange((event, s) => {
-    if (event === 'PASSWORD_RECOVERY') {
-      accMode = 'newpw';
-      setTimeout(showTheisAccountSb, 0);
-    }
-    const u = s?.user || null;
-    if (u && ACC.user?.id !== u.id) setTimeout(() => accAfterLogin(u), 0);
-    if (!u && ACC.user) {
-      ACC.user = null;
-      ACC.admin = false;
-      accRefresh();
-      accRerender();
-    }
-  });
-  ovrFetch();
-  // Beim Zurückkehren in den Tab: Änderungen anderer Geräte holen
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && ACC.user && !syncMeta().dirty) syncPull();
-  });
+/* Verbindung steht (sofort beim Start oder später bei Bedarf): Anmeldestand beobachten. Die Helfer aus app.js gibt es erst
+   nach dem Laden aller Skripte, deshalb frühestens nach DOMContentLoaded. */
+function sbStart() {
+  const go = () => {
+    sb.auth.onAuthStateChange((event, s) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        accMode = 'newpw';
+        setTimeout(showTheisAccountSb, 0);
+      }
+      const u = s?.user || null;
+      if (u && ACC.user?.id !== u.id) setTimeout(() => accAfterLogin(u), 0);
+      if (!u && ACC.user) {
+        ACC.user = null;
+        ACC.admin = false;
+        accRefresh();
+        accRerender();
+      }
+      document.dispatchEvent(new CustomEvent('daje-konto')); // gate.js baut die Seite passend neu auf
+    });
+    // Beim Zurückkehren in den Tab: Änderungen anderer Geräte holen
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && ACC.user && !syncMeta().dirty) syncPull();
+    });
+    accRefresh();
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go);
+  else go();
 }
+addEventListener('DOMContentLoaded', () => {
+// Korrekturen der Redaktion: nach dem Start in einer Ruhepause (nicht beim Aufbau der ersten Seite)
+addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => ovrFetch(), { timeout: 5000 }));
 accRefresh();
 try {
   const gone = sessionStorage.getItem('daje-konto-geloescht');

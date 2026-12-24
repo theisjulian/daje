@@ -189,6 +189,22 @@ async function step(name, fn) {
     );
   });
 
+  await step('Build 13: Konto-Bibliothek und hover.js in der Offline-Fassung; ohne Netz bei Bedarf ladbar', async () => {
+    state.offline = true;
+    await newTab();
+    await page.goto(base, { waitUntil: 'load' });
+    await startShown();
+    const r = await page.evaluate(async f => {
+      const c = await caches.open('daje-app-' + f);
+      const has = async p => !!(await c.match(new URL(p, location.href).href));
+      const vorher = typeof window.supabase;
+      const s = await dajeSb();
+      return { lib: await has('vendor/supabase-2.117.2.js'), hover: await has('hover.js'), vorher, nachher: typeof window.supabase, sb: !!s };
+    }, manifest.fassung);
+    assert.deepEqual(r, { lib: true, hover: true, vorher: 'undefined', nachher: 'object', sb: true });
+    state.offline = false;
+  });
+
   await step(
     'Neue Veröffentlichung: wird vollständig übernommen, ohne Netz nie mit der alten gemischt',
     async () => {

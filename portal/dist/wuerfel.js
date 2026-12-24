@@ -234,7 +234,7 @@ const WF_DRILLS = [
     ok: () => typeof VB_VERBS !== 'undefined',
     make(level) {
       const tenses = vbTensesFor(WF.band).map(t => t[0]).filter(t => !['imp', 'cong', 'congp', 'congi', 'congt'].includes(t));
-      const verbs = VB_VERBS.filter(v => v.band <= WF.band);
+      const verbs = (typeof vbAlle === 'function' ? vbAlle() : VB_VERBS).filter(v => v.band <= WF.band);
       const items = [];
       for (let guard = 0; items.length < WF_N && guard < 200; guard++) {
         const v = verbs[Math.floor(Math.random() * verbs.length)];

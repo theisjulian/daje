@@ -156,7 +156,8 @@
       if (view === 'gate' && signedIn()) nav('start');
       else if (!guestAllowed()) render();
     }, 0);
-  if (typeof sb !== 'undefined' && sb) sb.auth.onAuthStateChange(() => refresh());
+  // Build 13: Die Konto-Bibliothek kommt erst bei Bedarf (konto.js); An- und Abmelden meldet konto.js als Ereignis.
+  document.addEventListener('daje-konto', refresh);
   addEventListener('DOMContentLoaded', () => {
     if (!guestAllowed()) render();
   });

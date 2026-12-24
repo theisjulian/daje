@@ -939,6 +939,8 @@ UI_ROWS_EXTRA.push(
 ["i mit Gravis", "i con accento grave", "i with grave accent", "i accent grave", "i con accento grave"],
 ["o mit Gravis", "o con accento grave", "o with grave accent", "o accent grave", "o con accento grave"],
 ["u mit Gravis", "u con accento grave", "u with grave accent", "u accent grave", "u con accento grave"],
+["Tastenkürzel", "Scorciatoie da tastiera", "Keyboard shortcuts", "Raccourcis clavier", "Tasti rapidi"],
+["Tastenkürzel zeigen", "Mostra le scorciatoie", "Show keyboard shortcuts", "Afficher les raccourcis", "Mostra i tasti rapidi"],
 ["Zum Wiedererkennen: zählt nicht für Tagesziel und Wiederholung.", "Per riconoscere: non conta per l’obiettivo del giorno né per il ripasso.", "For recognition: does not count towards your daily goal or reviews.", "Pour reconnaître : ne compte ni pour l’objectif du jour ni pour la révision.", "Per riconoscere: non conta per l’obiettivo e il ripasso."],
 ["Link für die Klasse", "Link per la classe", "Link for the class", "Lien pour la classe", "Link per la classe"],
 ["Zur Übung", "All’esercizio", "To the exercise", "Vers l’exercice", "All’esercizio"],
