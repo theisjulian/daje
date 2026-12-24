@@ -273,8 +273,8 @@ async function step(name, fn) {
       await z.page.evaluate(() => { save('daje-lehrkraft-ok', true); setPortalAudience('teach'); refreshAudience(); nav('grammatik'); });
       await z.page.evaluate(() => document.getElementById('beamer-open').click());
       await z.page.click('[data-beamer="plus"]');
-      // Beamer-Stufe gilt auch bei gewählter Textgröße
-      assert.equal(await z.page.evaluate(() => getComputedStyle(document.getElementById('main')).zoom), '1.65');
+      // Beamer-Stufe gilt auch bei gewählter Textgröße (Build 14: vier Stufen, größte 2,05 bei 1280 px Bildbreite)
+      assert.equal(await z.page.evaluate(() => getComputedStyle(document.getElementById('main')).zoom), '2.05');
       await zoomDrag(z.page, 'Beamer');
     });
     await step('Ziehen wie im älteren WebKit (getBoundingClientRect geteilt durch zoom, nachgebildet): Schatten und Einfügen stimmen', async () => {

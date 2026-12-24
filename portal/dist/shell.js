@@ -369,8 +369,12 @@ document.addEventListener('keydown', e => {
    Schriftgröße in drei Stufen (eigener Schlüssel daje-beamer-v1); Esc oder „Beenden“ schließt. */
 (() => {
   const KEY = 'daje-beamer-v1';
-  const ZOOM = [1.2, 1.4, 1.65];
-  let level = 1;
+  /* Build 14 (U14-03): vier Stufen; die Stufe wird mit der Bildgröße multipliziert (Bildhöhe/720 bzw. Breite/1280, das
+     Kleinere, 1–2). So ist die Schrift auf der Leinwand bei 720p, 1080p und 1440p physisch gleich groß. Voreinstellung
+     Stufe 3 (1,75): Übungstext ≈ 1/23 der Bildhöhe → x-Höhe ≈ 12′ Sehwinkel aus 8 m bei 1,25 m Bildhöhe
+     (Rechnung in UEBERGABE 7k-b14-unterricht). */
+  const ZOOM = [1.3, 1.5, 1.75, 2.05];
+  let level = 2;
   try {
     const v = JSON.parse(localStorage.getItem(KEY));
     if (v && Number.isInteger(v.level) && ZOOM[v.level]) level = v.level;
@@ -378,7 +382,9 @@ document.addEventListener('keydown', e => {
   const root = document.documentElement;
   let bar = null,
     viaFullscreen = false;
-  const apply = () => root.style.setProperty('--beamer-zoom', ZOOM[level]);
+  const bildFaktor = () => Math.min(2, Math.max(1, Math.min(innerHeight / 720, innerWidth / 1280)));
+  const apply = () => root.style.setProperty('--beamer-zoom', String(Math.round(ZOOM[level] * bildFaktor() * 100) / 100));
+  addEventListener('resize', () => root.classList.contains('is-beamer') && apply());
   const store = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify({ level }));
@@ -532,11 +538,11 @@ document.addEventListener('keydown', e => {
   const HINT_ON = 'Lösungen sind eingeblendet.';
   const ruleUser = {};
   const openedKey = () => (typeof openedListening !== 'undefined' && openedListening) || '';
-  // Beim Einschalten des Beamers: offenen Merkkasten der aktuellen Übung einklappen (unter 1500 px)
+  // Beim Einschalten des Beamers: offenen Merkkasten der aktuellen Übung einklappen (Build 14, U14-03: bei jeder Breite)
   new MutationObserver(() => {
     const beam = root.classList.contains('is-beamer');
     main.querySelectorAll('details.rule-fold').forEach(d => {
-      if (beam && innerWidth < 1500 && d.open && !ruleUser[openedKey()] && !d.hasAttribute('data-bm-was-open')) {
+      if (beam && d.open && !ruleUser[openedKey()] && !d.hasAttribute('data-bm-was-open')) {
         d.setAttribute('data-bm-was-open', '');
         busy = true;
         d.open = false;
@@ -548,11 +554,25 @@ document.addEventListener('keydown', e => {
     });
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
   let busy = false;
+  /* Build 14 (U14-05): Beim Betreten des Beamers aus einer Übung (und beim Öffnen einer anderen Übung im Beamer) gleich
+     zur Aufgabe springen, wie „Zur Übung“. Bei Lesetexten (Text links, Aufgaben rechts) beginnt die Aufgabe mit dem Text. */
+  let jumped = '';
+  window.bmZurAufgabe = () => {
+    if (!root.classList.contains('is-beamer') || view !== 'hoeruebung') return;
+    const lay = main.querySelector('.listening-layout');
+    const t = lay && lay.classList.contains('lay-text') ? lay.querySelector('.l-side') : main.querySelector('#listening-form fieldset.q') || main.querySelector('.l-tasks');
+    t && t.scrollIntoView({ behavior: 'instant', block: 'start' });
+  };
   function sync() {
     if (busy) return;
     busy = true;
     try {
       const beam = root.classList.contains('is-beamer');
+      if (!beam) jumped = '';
+      else if (view === 'hoeruebung' && openedKey() && openedKey() !== jumped && main.querySelector('#listening-form')) {
+        jumped = openedKey();
+        requestAnimationFrame(() => requestAnimationFrame(window.bmZurAufgabe));
+      }
       const on = keyOn();
       const x = typeof openedListening !== 'undefined' && typeof findTask === 'function' && view === 'hoeruebung' ? findTask(openedListening) : null;
       main.querySelectorAll('#listening-form input.gap[data-listen-part][data-part]').forEach(inp => {
@@ -577,7 +597,7 @@ document.addEventListener('keydown', e => {
       main.querySelectorAll('details.rule-fold').forEach(d => {
         if (d.hasAttribute('data-bm-seen')) return;
         d.setAttribute('data-bm-seen', '');
-        if (beam && innerWidth < 1500 && d.open && !ruleUser[openedKey()]) d.open = false;
+        if (beam && d.open && !ruleUser[openedKey()]) d.open = false;
         d.addEventListener('toggle', () => {
           if (root.classList.contains('is-beamer') && !busy) ruleUser[openedKey()] = d.open;
         });
@@ -691,10 +711,7 @@ document.addEventListener('keydown', e => {
   document.addEventListener('click', e => {
     const b = e.target.closest?.('.beamer-bar button');
     if (!b) return;
-    if (b.hasAttribute('data-bm-jump')) {
-      const t = main.querySelector('.l-tasks .tasks-head') || main.querySelector('.l-tasks');
-      t && t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-    }
+    if (b.hasAttribute('data-bm-jump')) window.bmZurAufgabe();
     // Maus-Klick: Leiste nicht dauerhaft deckend lassen (sie verdeckt sonst Text oben rechts)
     if (e.detail > 0) setTimeout(() => b.blur(), 0);
     setTimeout(sync, 0);

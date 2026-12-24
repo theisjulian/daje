@@ -1131,7 +1131,7 @@ function showTeaching(id) {
     x.kind === 'grammar'
       ? 'Passen Niveau und Länge zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Aufgabenblatt ausdrucken.'
       : 'Passen Niveau, Länge und Medium zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Aufgabenblatt ausdrucken und das Medium im Unterricht abspielen.'
-  }</p><div class="studio-actions"><button class="button primary" data-kl-one="${esc(x.id)}">Link für die Klasse</button><button class="button secondary" data-portal="back-lesson">${x.kind === 'grammar' ? 'Übung ansehen' : 'Hörübung ansehen'}</button></div>`;
+  }</p><div class="studio-actions"><button class="button primary" data-kl-one="${esc(x.id)}">Mit Klasse teilen</button><button class="button secondary" data-portal="back-lesson">${x.kind === 'grammar' ? 'Übung ansehen' : 'Hörübung ansehen'}</button></div>`;
   dialog.showModal();
 }
 function printTeaching(solutions) {

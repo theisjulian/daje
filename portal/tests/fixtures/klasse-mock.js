@@ -20,9 +20,13 @@ window.__mockSb = function (nPeople = 24) {
   const lesson = { id: 'L1', code: 'AB12CD34EF', title: 'Passato prossimo mit essere', items, packages: [], expires_at: new Date(now + 864e5).toISOString(), closed: false, locked: false, message: null, timer_end: null, hide_names: false, created_at: new Date(now - 9e5).toISOString(), daje_participants: ps };
   window.__rpcCalls = [];
   window.__inserts = [];
+  // Build 14: Änderungen an der Sitzung merken und anwenden (Nachschieben, Nachricht, Timer)
+  window.__updates = [];
+  window.__mockLesson = lesson;
   const chain = table => {
     const q = {};
-    ['select', 'eq', 'gt', 'order', 'limit', 'update', 'delete', 'upsert'].forEach(m => (q[m] = () => q));
+    ['select', 'eq', 'gt', 'order', 'limit', 'delete', 'upsert'].forEach(m => (q[m] = () => q));
+    q.update = patch => (window.__updates.push([table, patch]), table === 'daje_lessons' && window.__mockApply && Object.assign(lesson, patch), q);
     // Build 10: Anlegen einer Sitzung (klCreate) – Nutzlast merken, Code zurückgeben
     q.insert = row => (window.__inserts.push([table, row]), q);
     q.single = async () => ({ data: { code: lesson.code }, error: null });

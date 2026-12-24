@@ -207,7 +207,9 @@ async function step(name, fn) {
       klPage();
     });
     assert.equal(await p.getAttribute('#kl-first', 'autocomplete'), 'off');
-    assert.match(await p.textContent('.kl-join'), /deine Antworten \(auch geschriebene Sätze\)/);
+    // Build 14 (U14-04): ehrlich – offene Texte werden nicht übertragen
+    assert.match(await p.textContent('.kl-join'), /deine Eingaben in Lücken und Sätzen[\s\S]*Längere Texte \(offene Aufgaben\) bleiben auf deinem Gerät/);
+    assert.ok(!/auch geschriebene Sätze/.test(await p.textContent('.kl-join')));
     await p.evaluate(() => {
       klCur = null;
       setPortalAudience('teach');
@@ -248,11 +250,11 @@ async function step(name, fn) {
     await q.goto(base + '?intro=0&hoeren=g-ecco2-passati-contrasto-m1', { waitUntil: 'networkidle' });
     await q.waitForSelector('.teacher-actions');
     const t = await q.$$eval('.teacher-actions button', b => b.map(x => x.textContent).join('|'));
-    assert.match(t, /Link für die Klasse/);
+    assert.match(t, /Mit Klasse teilen/);
     assert.match(t, /Beamer-Ansicht/);
     assert.match(t, /In die Mappe/);
     await q.reload({ waitUntil: 'networkidle' });
-    assert.equal(await q.locator('.teacher-actions [data-kl-one]').count(), 1, 'nach Neuladen fehlt „Link für die Klasse“');
+    assert.equal(await q.locator('.teacher-actions [data-kl-one]').count(), 1, 'nach Neuladen fehlt „Mit Klasse teilen“');
     await c2.close();
   });
 
@@ -877,6 +879,244 @@ async function step(name, fn) {
     await q.evaluate(() => { wsQuick.mode = 'bis'; wsQuick.until = ''; wsQuickFlow = false; wsComposer(); });
     const go = q.locator('#ws-dialog [data-wsq-go]');
     if (await go.count()) assert.equal(await go.isDisabled(), true, '„Vorschlagen“ ohne Lektion');
+    await c2.close();
+  });
+
+  /* ---------- Build 14 · Unterricht (7k-b14-unterricht) ---------- */
+  const dash = async (q, more) => {
+    await q.evaluate(m => {
+      const c = __mockSb(24);
+      ACC.teacher = 'approved';
+      window.__mockApply = true;
+      if (m) m.split(';').filter(Boolean).forEach(x => new Function(x)());
+      klTeach = c;
+      view = 'sitzung';
+      render();
+    }, more || '');
+    await q.waitForSelector('.kl-live .kl-hard');
+  };
+  await step('B14 U14-02: Sprachmittlung/offene Antworten (total 0) nicht als „0 % richtig“, sondern „abgegeben · Selbstkontrolle“ (Laptop, Beamer, Tabelle, Einzelansicht)', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await dash(q, `__mockLesson.items.push('g:g-it12-sprachmittlung-s2');__mockLesson.daje_participants.slice(0, 5).forEach(p => p.daje_results.push({ task_id: 'g-it12-sprachmittlung-s2', correct: 0, total: 0, done: true, attempts: 1, answers: {}, updated_at: new Date().toISOString() }))`);
+    const ov = await q.textContent('.kl-ov');
+    assert.match(ov, /5 von 24 abgegeben · Selbstkontrolle/);
+    assert.ok(!/0 % richtig/.test(ov), ov);
+    assert.match(ov, /18 von 24 erledigt · 63 % richtig/, 'andere Übungen unverändert');
+    assert.ok(await q.locator('.kl-tile .kl-steps li.self').count() >= 5, 'Kachel neutral statt rot');
+    assert.equal(await q.locator('.kl-tile .kl-steps li.low').count() >= 0, true);
+    assert.match(await q.textContent('.kl-key'), /abgegeben \(Selbstkontrolle\)/);
+    await q.click('[data-kl-view="tabelle"]');
+    assert.ok(!/0\/0/.test(await q.textContent('.kl-table')), 'Tabelle zeigt 0/0');
+    await q.click('[data-kl-view="kacheln"]');
+    await q.click('#beamer-open');
+    await q.waitForSelector('.kl-live.is-beam .kl-ov');
+    assert.match(await q.textContent('.kl-ov'), /abgegeben · Selbstkontrolle/);
+    assert.ok(!/0 % richtig/.test(await q.textContent('#main')));
+    await q.keyboard.press('Escape');
+    await q.evaluate(() => { klSolo = { code: klTeach, id: 'p0' }; klDashPage(); });
+    await q.waitForSelector('.kl-solo');
+    assert.match(await q.textContent('.kl-solo'), /abgegeben · Selbstkontrolle/);
+    assert.ok(!/0 von 0 richtig/.test(await q.textContent('.kl-solo')));
+    await c2.close();
+  });
+
+  await step('B14 U14-03/U14-05: Beamer-Zoom aus der Bildgröße (720p 1,75 · 1080p 2,63 · iPad hoch 1,75), Merkkasten auch bei 1920 zu, erstes Bild zeigt die Aufgabe', async () => {
+    for (const [vp, z] of [[{ width: 1280, height: 720 }, 1.75], [{ width: 1920, height: 1080 }, 2.63], [{ width: 820, height: 1180 }, 1.75]]) {
+      const { ctx: c2, page: q } = await fresh({ viewport: vp });
+      await q.evaluate(() => { localStorage.removeItem('daje-beamer-v1'); openListening('g-ecco1-passato-prossimo-essere-m1'); });
+      await q.waitForSelector('#listening-form');
+      await q.click('#beamer-open, .bm-enter >> visible=true');
+      await q.waitForTimeout(400);
+      const r = await q.evaluate(() => ({
+        zoom: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--beamer-zoom')),
+        open: document.querySelector('details.rule-fold')?.open,
+        q: document.querySelector('#listening-form fieldset.q').getBoundingClientRect().top,
+        gap: document.querySelector('#listening-form input.gap').getBoundingClientRect().top,
+        font: parseFloat(getComputedStyle(document.querySelector('#listening-form .q label, #listening-form .q p, #listening-form .q') ).fontSize)
+      }));
+      assert.ok(Math.abs(r.zoom - z) < 0.02, `${vp.width}: zoom ${r.zoom} statt ${z}`);
+      assert.equal(r.open, false, `${vp.width}: Merkkasten am Beamer offen`);
+      assert.ok(r.q >= 0 && r.q < vp.height * 0.5, `${vp.width}: Aufgabe nicht oben im ersten Bild (${r.q})`);
+      assert.ok(r.gap < vp.height - 60, `${vp.width}: erste Lücke nicht im ersten Bild (${r.gap})`);
+      // A+ bis zur vierten Stufe
+      await q.click('.beamer-bar [data-beamer="plus"]');
+      assert.ok(await q.evaluate(() => document.querySelector('.beamer-bar [data-beamer="plus"]').disabled), 'keine vierte Stufe');
+      await c2.close();
+    }
+  });
+
+  await step('B14 U14-06: Fehler am Beamer mit verdeckter Lösung; Fehler-Runde – erst Denkphase, Leertaste deckt auf, ohne QR-Code', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 1280, height: 720 } });
+    await dash(q);
+    assert.ok(await q.locator('.kl-hard .kl-hard-sol').count() > 0, 'Laptop: Lösung sichtbar');
+    await q.click('[data-kl-beamview]');
+    await q.waitForSelector('.kl-live.is-beam .kl-hard');
+    assert.equal(await q.locator('.kl-hard .kl-hard-sol').count(), 0, 'Beamer: Lösung offen');
+    assert.ok(!/è venuta/.test(await q.textContent('.kl-hard')), 'Beamer: Lösung im Text');
+    await q.click('.kl-hard [data-kl-reveal] >> nth=0');
+    await q.waitForFunction(() => document.querySelectorAll('.kl-hard .kl-hard-sol').length === 1);
+    await q.evaluate(() => klDashPage());
+    await q.waitForTimeout(200);
+    assert.equal(await q.locator('.kl-hard .kl-hard-sol').count(), 1, 'Aufgedecktes nach dem Auffrischen wieder verdeckt');
+    await q.click('[data-kl-runde]');
+    await q.waitForSelector('#kl-runde[open]');
+    let t = await q.textContent('#kl-runde');
+    assert.match(t, /Stelle 1 von \d/);
+    assert.match(t, /Häufige Antwort/);
+    assert.match(t, /Besprecht es zu zweit/);
+    assert.equal(await q.locator('#kl-runde .kl-runde-sol').count(), 0, 'Lösung vor der Denkphase');
+    assert.equal(await q.locator('#kl-runde svg').count(), 0, 'QR-Code in der Fehler-Runde');
+    await q.keyboard.press('Space');
+    assert.equal(await q.locator('#kl-runde .kl-runde-sol').count(), 1, 'Leertaste deckt nicht auf');
+    await q.keyboard.press('Space');
+    assert.match(await q.textContent('#kl-runde'), /Stelle 2 von/);
+    assert.equal(await q.locator('#kl-runde .kl-runde-sol').count(), 0);
+    await q.keyboard.press('Escape');
+    assert.equal(await q.evaluate(() => document.documentElement.classList.contains('is-beamer')), true, 'Esc beendet erst die Fehler-Runde, nicht den Beamer');
+    await c2.close();
+  });
+
+  await step('B14 U14-07: Aus der Übersicht in 1 Tap „Lösungen am Beamer“, „Zur Sitzung“ führt zurück; „Öffnen“ je Übung', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 1280, height: 720 } });
+    await dash(q);
+    assert.equal(await q.locator('.kl-ov [data-kl-ex]').count(), 3);
+    await q.click('.kl-hard [data-kl-ex][data-kl-key] >> nth=0');
+    await q.waitForSelector('#listening-form');
+    await q.waitForTimeout(300);
+    const r = await q.evaluate(() => ({ view, key: teacherKeyVisible, beam: document.documentElement.classList.contains('is-beamer'), sol: document.querySelectorAll('input.bm-sol, .bm-ok').length, back: !!document.querySelector('.beamer-bar [data-kl-back]') }));
+    assert.deepEqual([r.view, r.key, r.beam, r.sol > 0, r.back], ['hoeruebung', true, true, true, true], JSON.stringify(r));
+    await q.click('.beamer-bar [data-kl-back]');
+    await q.waitForSelector('.kl-live.is-beam');
+    assert.equal(await q.evaluate(() => teacherKeyVisible), false);
+    assert.equal(await q.locator('.beamer-bar [data-kl-back]').count(), 0);
+    await q.keyboard.press('Escape');
+    await q.waitForSelector('.kl-live .kl-tile');
+    await q.click('.kl-ov [data-kl-ex] >> nth=1');
+    await q.waitForSelector('#listening-form');
+    assert.equal(await q.evaluate(() => document.documentElement.classList.contains('is-beamer')), false, '„Öffnen“ am Laptop startet keinen Beamer');
+    await q.click('#main [data-kl-back]');
+    await q.waitForSelector('.kl-live .kl-tile');
+    await c2.close();
+  });
+
+  await step('B14 U14-08/U14-09: Laptop – Je Übung und Fehler im ersten Bild vor den Kacheln; ein Schalter „Beamer-Ansicht“, kein „Namen auch am Beamer“', async () => {
+    for (const vp of [{ width: 1440, height: 900 }, { width: 1194, height: 834 }]) {
+      const { ctx: c2, page: q } = await fresh({ viewport: vp, touch: vp.width < 1400 });
+      await dash(q);
+      const r = await q.evaluate(() => {
+        const top = s => document.querySelector(s).getBoundingClientRect().top;
+        return { ov: top('.kl-twin .kl-ov'), hard: top('.kl-twin .kl-hard'), tiles: top('.kl-tiles'), names: document.querySelectorAll('[data-kl-bnames], [data-kl-ctl="names"]').length, pill: Math.min(...[...document.querySelectorAll('.kl-controls .pill')].map(b => b.getBoundingClientRect().height)) };
+      });
+      assert.ok(r.ov < vp.height && r.hard < vp.height, `${vp.width}: Übersicht/Fehler nicht im ersten Bild (${r.ov}/${r.hard})`);
+      assert.ok(r.tiles > r.hard, 'Kacheln vor den Fehlern');
+      assert.equal(r.names, 0, 'Namensschalter noch da');
+      if (vp.width < 1400) assert.ok(r.pill >= 44, 'Touch-Pills ' + r.pill);
+      assert.ok(await q.locator('.kl-legend').count() === 0, 'doppelte Legende');
+      await q.click('[data-kl-beamview]');
+      await q.waitForSelector('.kl-live.is-beam');
+      assert.ok(!/Anna|Ben K|Hannes/.test(await q.textContent('#main')), 'Namen in der Beamer-Ansicht');
+      await q.click('.kl-beam-ctl > summary');
+      assert.match(await q.textContent('.kl-beam-ctl'), /Am Beamer stehen nie Namen/);
+      await c2.close();
+    }
+  });
+
+  await step('B14 U14-10: Übung – ein Weg zum Teilen („Mit Klasse teilen“), kein „QR-Code zeigen“ ohne Ergebnisse', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(() => openListening('g-ecco1-passato-prossimo-essere-m1'));
+    await q.waitForSelector('.teacher-actions');
+    const t = await q.$$eval('.teacher-actions button', b => b.map(x => x.textContent.trim()));
+    assert.ok(t.includes('Mit Klasse teilen'), t.join('|'));
+    assert.ok(!t.includes('QR-Code zeigen') && !t.includes('Link für die Klasse'), t.join('|'));
+    await q.click('.teacher-actions [data-kl-one]');
+    assert.match(await q.textContent('#kl-title'), /Mit Klasse teilen/);
+    await c2.close();
+  });
+
+  await step('B14 U14-12: „Übung nachschieben“ als Zusatz – „fertig“ bleibt, Zusatz markiert, Nachricht an alle', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await dash(q);
+    const before = await q.textContent('.kl-summary');
+    await q.click('[data-kl-ctl="add"]');
+    await q.check('input[name="kl-add-how"][value="zusatz"]');
+    await q.fill('#kl-add-q', 'imperfetto');
+    await q.click('#kl-add-res [data-kl-add] >> nth=0');
+    await q.waitForFunction(() => document.querySelectorAll('.kl-ov li').length === 4);
+    const after = await q.textContent('.kl-summary');
+    assert.equal(after.match(/(\d+) fertig/)[1], before.match(/(\d+) fertig/)[1], `fertig geändert: ${before} → ${after}`);
+    assert.match(await q.textContent('.kl-ov li.is-zusatz'), /Zusatz/);
+    const up = await q.evaluate(() => __updates.find(u => u[1].items));
+    assert.match(up[1].message, /Zusatzübung .* freiwillig, für alle, die fertig sind/);
+    assert.equal(await q.evaluate(() => klZusatz(klTeach).length), 1);
+    // „für alle“ zählt weiter mit
+    await q.click('[data-kl-ctl="add"]');
+    await q.fill('#kl-add-q', 'imperfetto');
+    await q.click('#kl-add-res [data-kl-add] >> nth=0');
+    await q.waitForFunction(() => document.querySelectorAll('.kl-ov li').length === 5);
+    assert.match(await q.textContent('.kl-summary'), /\b0 fertig/);
+    await c2.close();
+  });
+
+  await step('B14 U14-11: Eine Sitzung, alle Stufen – Lernende wählen ihre Stufe, Übersicht mit Stufe je Person; gewöhnliche gemischte Sitzung ohne Wahl', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    const ids = ['l1', 'm1', 's1'].map(i => 'g-ecco1-passato-prossimo-essere-' + i);
+    await q.evaluate(ids => { wsDraft = { title: 'Passato', sheets: ids.map(i => [i]), rule: false, ruleSet: true }; wsSave(); wsComposer(); }, ids);
+    assert.equal(await q.locator('[data-ws-alle-stufen]').count(), 1);
+    await q.evaluate(() => { __mockSb(3); ACC.teacher = 'approved'; });
+    await q.click('[data-ws-alle-stufen]');
+    await q.click('[data-kl="create"]');
+    await q.waitForFunction(() => __inserts.length);
+    const ins = await q.evaluate(() => __inserts[0][1]);
+    assert.match(ins.title, /Passato · alle Stufen$/);
+    assert.equal(ins.items.length, 3);
+    // Lernende
+    await q.evaluate(ids => { setPortalAudience('learn'); klCur = { code: 'x', title: '9a · Passato · alle Stufen', items: ids.map(i => 'g:' + i), participant: 'p', secret: 's', name: 'Mia' }; view = 'klasse'; klPage(); }, ids);
+    assert.equal(await q.locator('[data-kl-stufe]').count(), 4);
+    await q.click('[data-kl-stufe="2"]');
+    assert.equal(await q.locator('.hw-tasks li').count(), 1);
+    assert.match(await q.textContent('.page-head'), /0 von 1 erledigt/);
+    await q.evaluate(ids => { klCur = { code: 'y', title: '9a · Passato', items: ids.map(i => 'g:' + i), participant: 'p', secret: 's', name: 'Mia' }; klPage(); }, ids);
+    assert.equal(await q.locator('[data-kl-stufe]').count(), 0, 'Stufenwahl ohne „alle Stufen“');
+    assert.equal(await q.locator('.hw-tasks li').count(), 3);
+    // Lehrkraft: Stufe je Person aus den bearbeiteten Übungen
+    await q.evaluate(ids => {
+      setPortalAudience('teach');
+      const c = __mockSb(3);
+      Object.assign(__mockLesson, { title: '9a · Passato · alle Stufen', items: ids.map(i => 'g:' + i) });
+      __mockLesson.daje_participants.forEach((p, i) => (p.daje_results = [{ task_id: ids[i], correct: 4, total: 5, done: true, attempts: 1, answers: {} }]));
+      klTeach = c; view = 'sitzung'; render();
+    }, ids);
+    await q.waitForSelector('.kl-live .kl-tile');
+    const tiles = await q.$$eval('.kl-tile', t => t.map(x => x.textContent.replace(/\s+/g, ' ')));
+    assert.ok(tiles.some(t => /Stufe 2.*1 von 1 erledigt/.test(t)), tiles.join(' | '));
+    assert.match(await q.textContent('.kl-summary'), /\b3\b.*fertig/);
+    assert.match(await q.textContent('.kl-ov'), /Stufe 1[\s\S]*Stufe 2[\s\S]*Stufe 3/);
+    await c2.close();
+  });
+
+  await step('B14 U14-13/U14-14/Ausbau 3: Fenster für Schulleitung, Timer „Zeit ist um“, QR-Code der Sitzung auf dem Arbeitsblatt', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await dash(q);
+    await q.click('[data-nav="klassen"]').catch(() => {});
+    await q.evaluate(() => klSchuleDialog());
+    const t = await q.textContent('#kl-schule');
+    assert.match(t, /Frankfurt/);
+    assert.match(t, /30 Tage/);
+    assert.match(t, /Zu klären/);
+    assert.match(t, /Längere Texte aus offenen Aufgaben werden nicht übertragen/);
+    await q.click('#kl-schule [data-close="kl-schule"]');
+    assert.deepEqual(await q.evaluate(() => [klTimerText(200), klTimerText(42), klTimerText(0), klTimerText(-5)]), ['noch 4 Min.', 'noch 42 s', 'Zeit ist um', 'Zeit ist um']);
+    // Arbeitsblatt mit QR-Code der Sitzung
+    await q.evaluate(() => { wsDraft = { title: 'Test', sheets: [['g-ecco1-passato-prossimo-essere-m1']], rule: false, ruleSet: true, used: { title: '9a · Test', at: new Date().toISOString(), code: 'ab12cd34ef' } }; wsSave(); wsPrint(0); });
+    await q.waitForSelector('#teaching-print .hb-session svg');
+    assert.match(await q.textContent('#teaching-print .hb-session'), /\?k=ab12cd34ef/);
+    await q.uncheck('input[data-ws-opt="sqr"]');
+    await q.waitForFunction(() => !document.querySelector('#teaching-print .hb-session'));
+    await q.evaluate(() => wsPrint(1));
+    assert.equal(await q.locator('#teaching-print .hb-session').count(), 0, 'QR im Lösungsblatt');
+    // ohne Sitzung kein QR, kein Häkchen
+    await q.evaluate(() => { wsDraft.used = null; wsDraft.sessionQr = true; wsPrint(0); });
+    assert.equal(await q.locator('input[data-ws-opt="sqr"]').count(), 0);
     await c2.close();
   });
 
