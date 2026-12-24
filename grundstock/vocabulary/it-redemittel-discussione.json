@@ -1,0 +1,185 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-redemittel-discussione",
+ "title": "Redemittel · Diskutieren und Stellung nehmen",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B1",
+ "description": "Redemittel für Diskussion und Stellungnahme (Oberstufe): Meinung sagen, zustimmen, widersprechen, begründen, abschließen.",
+ "topics": [
+  "Redemittel",
+  "Diskussion",
+  "Stellungnahme"
+ ],
+ "collection": "Redemittel Oberstufe",
+ "section": "Discutere e argomentare",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Zusammenstellung (daje): allgemein gebräuchliche Redemittel, Erklärungen und Beispielsätze selbst formuliert.",
+   "rights": "own"
+  }
+ ],
+ "entries": [
+  {
+   "id": "disc-001",
+   "target": "Secondo me …",
+   "translations": [
+    "Meiner Meinung nach …"
+   ],
+   "definition": "Per dire la propria opinione.",
+   "example": "Secondo me, la scuola dovrebbe cominciare più tardi."
+  },
+  {
+   "id": "disc-002",
+   "target": "A mio parere …",
+   "translations": [
+    "Meiner Ansicht nach …"
+   ],
+   "definition": "Un altro modo, un po’ più formale, per dire la propria opinione.",
+   "example": "A mio parere, il progetto è utile per tutti."
+  },
+  {
+   "id": "disc-003",
+   "target": "Penso che …",
+   "translations": [
+    "Ich denke, dass …",
+    "Ich glaube, dass …"
+   ],
+   "definition": "Opinione personale; dopo «penso che» si usa il congiuntivo.",
+   "example": "Penso che sia importante ascoltare tutti.",
+   "usage": "+ congiuntivo"
+  },
+  {
+   "id": "disc-004",
+   "target": "Non credo che …",
+   "translations": [
+    "Ich glaube nicht, dass …"
+   ],
+   "definition": "Per esprimere un dubbio o un’opinione contraria.",
+   "example": "Non credo che questa soluzione funzioni.",
+   "usage": "+ congiuntivo"
+  },
+  {
+   "id": "disc-005",
+   "target": "Sono d’accordo con …",
+   "translations": [
+    "Ich stimme … zu",
+    "Ich bin mit … einverstanden"
+   ],
+   "definition": "Per dire che si ha la stessa opinione.",
+   "example": "Sono d’accordo con Marta: serve più tempo."
+  },
+  {
+   "id": "disc-006",
+   "target": "Non sono d’accordo, perché …",
+   "translations": [
+    "Ich bin nicht einverstanden, weil …",
+    "Ich stimme nicht zu, weil …"
+   ],
+   "definition": "Per esprimere un’opinione diversa e motivarla.",
+   "example": "Non sono d’accordo, perché il viaggio costa troppo."
+  },
+  {
+   "id": "disc-007",
+   "target": "È vero che …, però …",
+   "translations": [
+    "Es stimmt, dass …, aber …"
+   ],
+   "definition": "Per riconoscere un argomento e poi limitarlo.",
+   "example": "È vero che il treno è lento, però è più ecologico."
+  },
+  {
+   "id": "disc-008",
+   "target": "Da un lato …, dall’altro …",
+   "translations": [
+    "Einerseits …, andererseits …"
+   ],
+   "definition": "Per confrontare due aspetti di una questione.",
+   "example": "Da un lato i social uniscono, dall’altro distraggono."
+  },
+  {
+   "id": "disc-009",
+   "target": "Inoltre …",
+   "translations": [
+    "Außerdem …",
+    "Darüber hinaus …"
+   ],
+   "definition": "Per aggiungere un altro argomento.",
+   "example": "Inoltre, il museo è gratuito per gli studenti."
+  },
+  {
+   "id": "disc-010",
+   "target": "Per esempio …",
+   "translations": [
+    "Zum Beispiel …"
+   ],
+   "definition": "Per dare un esempio concreto.",
+   "example": "Molti giovani fanno volontariato, per esempio in biblioteca."
+  },
+  {
+   "id": "disc-011",
+   "target": "Tuttavia …",
+   "translations": [
+    "Jedoch …",
+    "Trotzdem …"
+   ],
+   "definition": "Per introdurre un’idea che si oppone a quella precedente.",
+   "example": "L’idea è buona. Tuttavia, mancano i soldi."
+  },
+  {
+   "id": "disc-012",
+   "target": "Il vantaggio è che …",
+   "translations": [
+    "Der Vorteil ist, dass …"
+   ],
+   "definition": "Per indicare un aspetto positivo.",
+   "example": "Il vantaggio è che si può studiare da casa."
+  },
+  {
+   "id": "disc-013",
+   "target": "Lo svantaggio è che …",
+   "translations": [
+    "Der Nachteil ist, dass …"
+   ],
+   "definition": "Per indicare un aspetto negativo.",
+   "example": "Lo svantaggio è che si vedono meno gli amici."
+  },
+  {
+   "id": "disc-014",
+   "target": "Posso aggiungere una cosa?",
+   "translations": [
+    "Darf ich etwas ergänzen?"
+   ],
+   "definition": "Per chiedere la parola in modo gentile.",
+   "example": "Scusate, posso aggiungere una cosa?"
+  },
+  {
+   "id": "disc-015",
+   "target": "In conclusione …",
+   "translations": [
+    "Abschließend …",
+    "Zusammenfassend …"
+   ],
+   "definition": "Per chiudere un discorso o un testo.",
+   "example": "In conclusione, la proposta mi sembra realistica."
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "themes": [
+   "Redemittel",
+   "Diskussion",
+   "Stellungnahme"
+  ],
+  "tags": [
+   "redemittel",
+   "oberstufe"
+  ]
+ }
+}

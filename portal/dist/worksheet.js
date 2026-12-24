@@ -634,7 +634,9 @@ const WS_TEXTREF = { it: 'Testo: vedi la scheda di lavoro', en: 'Text: see the w
 /* Build 13 (R13-03): Erklärung im Lösungsblatt gesetzt wie in der App (**fett** → fett), Prüfpunkte als Liste. */
 function hbExHTML(x, q, L) {
   const sc = typeof selbstcheckHTML === 'function' ? selbstcheckHTML(x, q, { lesen: true, blatt: L === 'de' ? 'de' : L === 'it' ? 'it' : '' }) : '';
-  return sc ? `<div class="hb-ex hb-sc-list">${sc}</div>` : `<p class="hb-ex">${rich(visibleText(q.explanation))}</p>`;
+  // Build 14 (D14-11): freie Schreibaufgabe Kl. 8–11 ohne eigene Liste → Prüfliste der Textsorte (deutsch, daher nicht auf dem italienischen Blatt)
+  const ts = !sc && L !== 'it' && typeof tsCheckHTML === 'function' ? tsCheckHTML(x, q, { lesen: true, blatt: 'de' }) : '';
+  return sc ? `<div class="hb-ex hb-sc-list">${sc}</div>` : `<p class="hb-ex">${rich(visibleText(q.explanation))}</p>${ts ? `<div class="hb-ex hb-sc-list">${ts}</div>` : ''}`;
 }
 function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
   const lists = sheets.map(s => s.map(id => (typeof id === 'string' ? findTask(id) : id)).filter(Boolean)).filter(s => s.length);

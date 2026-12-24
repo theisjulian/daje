@@ -1302,6 +1302,121 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  // ---------- Build 14 · Didaktik (UEBERGABE-OPUS.md 7k-b14-didaktik) ----------
+  await step('Umformung: stehengebliebenes „domani“ bzw. Passiv ohne Agens ist falsch, mit Hinweis (D14-01)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":13}' } });
+    await page.evaluate(() => openListening('g-it13-grammatica-s2'));
+    await page.click('[data-focus="off"]').catch(() => {});
+    const m = await page.evaluate(() => findTask('g-it13-grammatica-s2').questions[0].items.map(i => i.modelAnswer.split(' (Anche')[0]));
+    m[1] = 'Paolo ha detto che domani sarebbe partito per Napoli.';
+    m[6] = 'La festa è stata organizzata gli studenti.';
+    const inp = await page.$$('.sc-input');
+    for (let i = 0; i < inp.length; i++) await inp[i].fill(m[i]);
+    await page.evaluate(() => document.querySelector('#listening-form [type=submit]').click());
+    await page.waitForTimeout(300);
+    const h = await page.$$eval('.sc-hint', l => l.map(e => e.textContent));
+    assert.equal(h.length, 2, JSON.stringify(h));
+    assert.match(h[0], /domani/);
+    assert.match(await page.textContent('.listen-feedback'), /8 \/ 10/);
+    await ctx.close();
+  });
+
+  await step('Thema: Kern (≈5, Erkennen → Frei) oben, Rest eingeklappt „Mehr Übung“; Lehrkraft sieht Phasen und „Alle in die Mappe“ (D14-16/-08)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":8}' } });
+    await page.evaluate(() => grGo('ecco1-riflessivi'));
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => ({ kern: document.querySelectorAll('.gr-kern .gr-list > li').length, mehrZu: !document.querySelector('.gr-mehr').open, mehr: document.querySelectorAll('.gr-mehr li').length, phasen: document.querySelectorAll('.gr-phase').length, stand: document.querySelector('.gr-kern-stand').textContent }));
+    assert.ok(r.kern >= 4 && r.kern <= 6 && r.mehrZu && r.mehr > 0 && r.phasen === 0 && r.stand === '0 von ' + r.kern, JSON.stringify(r));
+    const ph = await page.evaluate(() => grKern(grTopics().find(t => t.id === 'ecco1-riflessivi')).map(grPhase).join(''));
+    assert.match(ph, /^E.*B.*A.*F$/, 'Reihenfolge ' + ph);
+    // Übersicht: „x von 5 im Kern“ statt „0 von 13 geübt“
+    await page.evaluate(() => grGo(null));
+    assert.ok(await page.evaluate(() => [...document.querySelectorAll('.gr-topic .gr-state')].some(e => / im Kern$/.test(e.textContent))));
+    // „Nächste Übung“ folgt dem Kern
+    const nx = await page.evaluate(() => { const t = grTopics().find(t => t.id === 'ecco1-riflessivi'); const k = grKern(t); return nextInTopic(k[0])?.id === k[1].id; });
+    assert.ok(nx, 'nextInTopic folgt dem Kern');
+    await page.evaluate(() => setPortalAudience('teach'));
+    await page.evaluate(() => grGo('ecco1-riflessivi'));
+    await page.waitForTimeout(200);
+    const t = await page.evaluate(() => ({ phasen: document.querySelectorAll('.gr-kern .gr-phase').length, offen: document.querySelector('.gr-mehr').open }));
+    assert.ok(t.phasen >= 4 && t.offen, JSON.stringify(t));
+    await page.click('[data-gr-kern-mappe]');
+    assert.equal(await page.evaluate(() => wsAll().length), r.kern);
+    await ctx.close();
+  });
+
+  await step('Klasse 12: Niveaufrage einmal, gA blendet eA aus „Als Nächstes“ aus, Chip „nur eA“, Einstellungen ändern Klasse/Niveau (D14-06)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":12}' } });
+    assert.ok(await page.isVisible('.niveau-wahl'));
+    await page.click('[data-niveau="gA"]');
+    await page.waitForTimeout(200);
+    assert.equal(await page.isVisible('.niveau-wahl'), false);
+    assert.equal(await page.evaluate(() => abiNiveau()), 'gA');
+    const ea = await page.evaluate(() => nextGrammar(20).filter(x => grEA(x) || grTopicEA(grTopics().find(t => t.id === x.grammar.topic))).map(x => x.id));
+    assert.deepEqual(ea, []);
+    await page.evaluate(() => { GR_STATE.band = 5; grGo(null); });
+    assert.ok(await page.evaluate(() => document.querySelectorAll('.gr-topic .gr-ea').length >= 1));
+    await page.evaluate(() => openSettings());
+    await page.waitForTimeout(200);
+    await page.click('#look-dialog [data-niveau="eA"]');
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => abiNiveau()), 'eA');
+    await page.click('#look-dialog [data-jahrgang="11"]');
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => klassenLernjahr()), 4);
+    assert.ok(await page.evaluate(() => document.querySelector('#look-dialog')?.open), 'Einstellungen bleiben offen');
+    await ctx.close();
+  });
+
+  await step('Gemischt wiederholen: erst ab zwei geübten Themen, 6–9 Aufgaben im Wechsel, Thema in der Erklärung, einmal am Tag (D14-07)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":8}' } });
+    assert.equal(await page.evaluate(() => ggAngebot()), null);
+    await page.evaluate(() => {
+      const L = portalProfile().listening, g = new Date(Date.now() - 3 * 864e5).toISOString();
+      for (const id of ['g-ecco1-pronomi-diretti-s2', 'g-ecco1-are-presente-m2', 'g-ecco1-imperativo-pronomi-m1']) L[id] = { answers: {}, lastResult: { correct: 7, total: 10, at: g } };
+      persistPortal(); render();
+    });
+    await page.waitForTimeout(200);
+    assert.ok(await page.isVisible('[data-gg-start]'));
+    await page.click('[data-gg-start]');
+    await page.waitForTimeout(300);
+    const x = await page.evaluate(() => { const x = findTask('gr-gemischt'); return { n: x.questions.length, themen: x.questions.map(q => q.explanation.split('Tema: ')[1]), view }; });
+    assert.ok(x.n >= 6 && x.n <= 9 && x.view === 'hoeruebung', JSON.stringify(x));
+    assert.notEqual(x.themen[0], x.themen[1], 'Themen im Wechsel');
+    // Runde abschließen → heute keine Karte mehr
+    await page.evaluate(() => { const L = portalProfile().listening; L['gr-gemischt'] = { ...(L['gr-gemischt'] || {}), lastResult: { correct: 5, total: 9, at: new Date().toISOString() } }; persistPortal(); });
+    assert.equal(await page.evaluate(() => ggAngebot()), null);
+    assert.equal(await page.evaluate(() => lessonSaveButton('gr-gemischt')), '');
+    await ctx.close();
+  });
+
+  await step('Lesen Kl. 8: Kurzantworten werden ausgewertet, Varianten zählen (D14-09); Schreiben: Prüfliste der Textsorte (D14-11)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":8}' } });
+    await page.evaluate(() => openListening('g-daje-202-002'));
+    await page.click('[data-focus="off"]');
+    const inp = await page.$$('input[data-listen-answer]');
+    const v = ['daria', 'Karim', 'Viola', 'Karim vive a Modena', 'un suo racconto', 'la luce'];
+    for (let i = 0; i < v.length; i++) await inp[i].fill(v[i]);
+    await page.evaluate(() => document.querySelector('#listening-form [type=submit]').click());
+    await page.waitForTimeout(300);
+    assert.deepEqual(await page.$$eval('.listen-feedback > b', l => l.map(e => e.textContent)), [...Array(5).fill('Richtig erkannt'), 'Noch nicht erkannt']);
+    await page.evaluate(() => openListening('g-daje-202-047'));
+    await page.fill('textarea[data-listen-answer]', 'Gentile professoressa, ho un problema con il progetto.');
+    await page.evaluate(() => document.querySelector('#listening-form [type=submit]').click());
+    await page.waitForTimeout(300);
+    assert.equal(await page.$$eval('.oa-check input[type=checkbox]', l => l.length), 3);
+    assert.match(await page.textContent('.oa-check'), /Anrede und Gruß/);
+    assert.equal(await page.evaluate(() => textsorte(findTask('g-ecco1-artikel-sg-s4'), findTask('g-ecco1-artikel-sg-s4').questions[0])), '', '„Scrivi 5 frasi“ ohne Liste');
+    await ctx.close();
+  });
+
+  await step('Hören Kl. 12: Empfehlung ohne A1/A2 (D14-04)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":12}', 'daje-niveau-v1': 'gA' } });
+    const lv = await page.$$eval('.cards-grid.rail [data-lesson], .cards-grid.rail .lesson-card', l => l.map(e => e.closest('article,div')?.textContent.match(/\b(A1|A2|B1|B2)\b/)?.[1]).filter(Boolean));
+    assert.ok(lv.every(l => l === 'B1' || l === 'B2'), JSON.stringify(lv));
+    await ctx.close();
+  });
+
   await step('Keine Seiten- oder Konsolenfehler', async () => {
     assert.deepEqual(problems, []);
   });
