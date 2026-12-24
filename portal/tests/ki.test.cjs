@@ -139,6 +139,10 @@ console.log('KI-Import: Antwort lesen, Paket ergänzen, Belege prüfen passed.')
   const c2 = KI.apaCite({ title: 'Notizia', site: 'ANSA' });
   assert.equal(c2.text, 'Notizia. (o. J.). ANSA.');
   assert.deepEqual(c2.missing, ['Autor:in', 'Datum', 'URL']);
+  // Gruppenautor (Wikipedia-Quellen, Build 13): kein Absturz, bleibt ungeteilt; Bindestrich-Vornamen weiter abgekürzt
+  const c3 = KI.apaCite({ author: 'Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)', title: 'Tuta', site: 'Wikipedia', date: '2026-03-14', url: 'https://it.wikipedia.org/w/index.php?oldid=1' });
+  assert.match(c3.text, /^Wikipedia-Autorinnen und -Autoren \(Versionsgeschichte\)\. \(2026, 14\. März\)\. Tuta\./);
+  assert.match(KI.apaCite({ author: 'Anna-Maria Rossi', title: 'T', site: 'S' }).text, /^Rossi, A\.-M\./);
   assert.equal(KI.buildGrammar(ai, { ...inp, mode: 'text', textRights: 'eigen' }).pkgs[0].pkg.grammar.origin, 'own');
   console.log('KI Grammatik passed.');
 }

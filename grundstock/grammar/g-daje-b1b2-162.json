@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-162",
- "title": "Il quaderno sul banco (2)",
+ "title": "Lo Zibaldone di Leopardi",
  "language": "it",
  "level": "B1",
- "description": "Coesione, connettivi e segnali discorsivi · Il quaderno sul banco (2) · livello difficile.",
+ "description": "Coesione, connettivi e segnali discorsivi · Lo Zibaldone di Leopardi · livello difficile.",
  "topics": [
   "Coesione, connettivi e segnali discorsivi",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Zibaldone di pensieri“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 5. November 2026, Version 153218893: https://it.wikipedia.org/w/index.php?title=Zibaldone_di_pensieri&oldid=153218893, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Zibaldone_di_pensieri&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“, „Edizioni“ und „Contenuto dello Zibaldone“, gekürzt, Sätze vereinfacht, in Abschnitte A–H zerlegt und gemischt. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Zibaldone_di_pensieri&oldid=153218893",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Zibaldone_di_pensieri&oldid=153218893",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Zibaldone di pensieri",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-05"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -52,25 +65,25 @@
     {
      "id": "g1",
      "acceptedAnswers": [
-      "H"
+      "C"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "E"
+      "F"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "B"
+      "A"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "C"
+      "H"
      ]
     },
     {
@@ -82,30 +95,31 @@
     {
      "id": "g6",
      "acceptedAnswers": [
-      "G"
+      "B"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "F"
+      "G"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "A"
+      "E"
      ]
     }
    ],
    "promptHelp": "Bringe den Text in die richtige Reihenfolge: Setze jeden Abschnitt (A–H) an seinen Platz. Pronomen, Verbindungswörter und Zeitformen helfen dir. Jeder Abschnitt hat genau einen Platz.",
    "wordBank": true,
-   "explanation": "Ordine: H – E – B – C – D – G – F – A. Controlla i collegamenti tra la fine di un blocco e l’inizio del successivo.",
-   "explanationHelp": "Reihenfolge: H – E – B – C – D – G – F – A. Prüfe die Übergänge zwischen dem Ende eines Abschnitts und dem Anfang des nächsten."
+   "explanation": "Ordine: C – F – A – H – D – B – G – E. Indizi: «Il titolo» e «Le annotazioni» descrivono l’opera presentata all’inizio; «Eppure» si oppone al «tono provvisorio»; «ne preparò un indice» rinvia alle annotazioni; «Questi» riprende Antonio Ranieri; la prima edizione (1898–1900) viene dopo il processo.",
+   "explanationHelp": "Reihenfolge: C – F – A – H – D – B – G – E. Hinweise: „Il titolo“ und „Le annotazioni“ beschreiben das zu Beginn vorgestellte Werk; „Eppure“ steht im Gegensatz zum „tono provvisorio“; „ne preparò un indice“ verweist auf die Notizen; „Questi“ nimmt Antonio Ranieri wieder auf; die Erstausgabe (1898–1900) kommt nach dem Prozess."
   }
  ],
  "reading": {
-  "text": "A — Il messaggio era breve, ma mostrava quanto potesse contare un gesto semplice: conservare una cosa senza trasformarla in una curiosità da condividere.\n\nB — La responsabile ha preparato un avviso: «È stato trovato un quaderno durante il laboratorio di sabato». Non ha descritto ogni particolare, così il proprietario avrebbe potuto riconoscerlo indicando un dettaglio. Ada ha portato l’avviso alla reception e ha spiegato l’accaduto al collega che iniziava il turno.\n\nC — Il collega ha scritto il luogo in cui conservavano l’oggetto. Il giorno seguente un ragazzo è tornato al centro.\n\nD — Cercava un quaderno e sembrava preoccupato. La responsabile gli ha chiesto di descriverlo.\n\nE — Ada ha aperto soltanto la prima pagina per cercare un recapito, poi ha richiuso il quaderno. Non voleva leggere appunti personali che non le appartenevano. Ha consegnato il quaderno alla responsabile del centro.\n\nF — Ada ha saputo soltanto che l’oggetto era stato riconsegnato. Non ha chiesto quali appunti contenesse e non ha pubblicato una fotografia delle pagine. Il ragazzo ha lasciato un ringraziamento alla reception.\n\nG — Il ragazzo ha ricordato una piccola etichetta all’interno della copertina e ha indicato il colore del filo che usava come segnalibro. La descrizione corrispondeva. La responsabile ha restituito il quaderno al ragazzo e gli ha suggerito di aggiungere un recapito, se lo desiderava.\n\nH — Alla fine del laboratorio, Ada ha trovato un quaderno sul banco vicino alla finestra. La copertina non aveva un nome.",
-  "origin": "own"
- }
+  "title": "Lo Zibaldone di Leopardi (nach Wikipedia, bearbeitet)",
+  "text": "A — Le annotazioni sono di varia misura: alcune brevissime, altre ampie e articolate per punti. Spesso hanno uno stile asciutto e un tono provvisorio.\n\nB — Dopo la morte del poeta, nel 1837, il fascio di carte rimase all’amico Antonio Ranieri. Questi lo tenne per oltre cinquant’anni in un baule, insieme ad altri manoscritti.\n\nC — Lo Zibaldone di pensieri è un grande diario personale di Giacomo Leopardi. Raccoglie appunti, riflessioni e aforismi scritti tra il 1817 e il 1832: in tutto 4.526 pagine.\n\nD — Nel 1827 Leopardi stesso ne preparò un indice tematico, che però rimase incompleto: il poeta continuò infatti a scrivere fino al 4 dicembre 1832.\n\nE — Tra il 1898 e il 1900 l’opera fu pubblicata per la prima volta, in sette volumi, da una commissione di studiosi presieduta da Giosuè Carducci.\n\nF — Il titolo viene da una parola che indica una mescolanza di cose diverse, come l’omonimo piatto emiliano fatto di molti ingredienti. Anche lo Zibaldone, infatti, è una mistura di pensieri.\n\nG — Solo dopo la morte di Ranieri e un processo per stabilirne la proprietà gli studiosi poterono finalmente vedere il manoscritto. Oggi è conservato nella Biblioteca Nazionale di Napoli.\n\nH — Eppure la loro importanza è fondamentale, perché contengono molti temi e spunti che Leopardi usò poi per i Canti, le Operette morali e i Pensieri."
+ },
+ "reviewStatus": "unchecked"
 }

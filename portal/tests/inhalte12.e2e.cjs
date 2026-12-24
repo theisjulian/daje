@@ -233,6 +233,22 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  await step('Eigener Übungstext sichtbar gekennzeichnet, ersetzter Text mit Quelle ohne Kennzeichen (Build 13 echtetexte)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await reset(page, 'g-daje-b1b2-001');
+    const h = page.locator('.reading-card .text-herkunft');
+    assert.equal(await h.count(), 1);
+    assert.ok(await h.isVisible(), 'Hinweis sichtbar');
+    assert.match(await h.textContent(), /Übungstext \(eigener Text\)/);
+    await reset(page, 'g-daje-b1b2-139');
+    assert.equal(await page.locator('.reading-card .text-herkunft').count(), 0, 'echter Text ohne „eigener Text“');
+    assert.match(await page.textContent('.reading-card'), /legge n\. 13 del 1989/);
+    assert.match(await page.textContent('body'), /CC BY-SA 4\.0/);
+    const w = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(w <= 393, 'waagrechter Überlauf: ' + w);
+    await ctx.close();
+  });
+
   await browser.close();
   server.close();
   if (problems.length) {

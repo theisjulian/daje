@@ -416,7 +416,8 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
 {
   const ERSETZT13 = ['g-daje-b1b2-014', 'g-daje-b1b2-067', 'g-daje-b1b2-068', 'g-daje-b1b2-086', 'g-daje-b1b2-087', 'g-daje-b1b2-091',
     'g-daje-b1b2-107', 'g-daje-b1b2-109', 'g-daje-b1b2-122', 'g-daje-b1b2-127', 'g-daje-b1b2-133', 'g-daje-b1b2-138', 'g-daje-b1b2-139',
-    'g-daje-b1b2-175', 'g-daje-b1b2-176', 'g-daje-b1b2-182', 'g-daje-b1b2-187', 'g-daje-b1b2-189', 'g-daje-b1b2-196', 'g-daje-b1b2-198'];
+    'g-daje-b1b2-175', 'g-daje-b1b2-176', 'g-daje-b1b2-182', 'g-daje-b1b2-187', 'g-daje-b1b2-189', 'g-daje-b1b2-196', 'g-daje-b1b2-198',
+    'g-daje-b1b2-113', 'g-daje-b1b2-119', 'g-daje-b1b2-131', 'g-daje-b1b2-150', 'g-daje-b1b2-162', 'g-daje-b1b2-173'];
   let eigen = 0, echt = 0;
   const textQuelle = x => (x.sources || []).find(s => s.kind === 'external' && s.rights === 'cleared' && /^(Text|Ausgangstext)\b/.test(s.citation));
   for (const kind of ['grammar', 'listening', 'vocabulary']) {

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-119",
- "title": "La corsa a coppie (2)",
+ "title": "Le sorelle Fontana",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · La corsa a coppie (2) · livello difficile.",
+ "description": "Strutture di base: ripasso e applicazione · Le sorelle Fontana · livello difficile.",
  "topics": [
   "Strutture di base: ripasso e applicazione",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Sorelle Fontana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153915697: https://it.wikipedia.org/w/index.php?title=Sorelle_Fontana&oldid=153915697, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sorelle_Fontana&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Gli inizi e gli anni della seconda guerra mondiale“ und „Gli anni del boom economico“, gekürzt, ins passato prossimo gesetzt, Sätze vereinfacht. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Sorelle_Fontana&oldid=153915697",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Sorelle_Fontana&oldid=153915697",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Sorelle Fontana",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,15 +59,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Riscrivi «La corsa a coppie» con Giulio ed Elio al posto di Giulia ed Eva. Mantieni i tempi; cambia nomi, accordi e pronomi necessari.",
-   "modelAnswer": "La squadra della scuola aveva preparato una corsa a coppie nel parco. Il regolamento prevedeva che i compagni arrivassero insieme, non che uno aspettasse l’altro soltanto alla fine. Giulio correva più velocemente di Elio e all’inizio pensava che avrebbe dovuto rallentare senza ottenere nulla in cambio.\nPrima della partenza i due ragazzi hanno parlato del percorso. Elio aveva osservato bene la mappa e aveva individuato alcuni punti in cui era facile sbagliare direzione. Giulio invece aveva provato la salita e sapeva dove conveniva mantenere un ritmo regolare. Si sono divisi i compiti senza fare una gara fra le proprie capacità.\nDurante la corsa Giulio ha preso una curva troppo presto. Elio lo ha chiamato e i due sono tornati sul percorso. Poco dopo Elio ha rallentato. Giulio ha adattato il passo e ha proposto di ripartire insieme dopo una breve pausa. Nessuno dei due ha accusato l’altro.\nAll’arrivo non erano primi, ma avevano rispettato la regola che rendeva diversa quella corsa. L’organizzatore ha chiesto a ogni coppia che cosa avesse imparato. Giulio ha risposto che conoscere il percorso contava quanto essere veloci; Elio ha aggiunto che chiedere di rallentare non significava rinunciare.",
-   "lines": 15,
-   "promptHelp": "Schreibe „La corsa a coppie“ neu, mit Giulio und Elio statt Giulia und Eva. Behalte die Zeitformen bei; ändere Namen, Angleichungen und die nötigen Pronomen."
+   "prompt": "Riscrivi il testo dal punto di vista delle tre sorelle, alla prima persona plurale («Nel 1938 noi tre sorelle … abbiamo cominciato …»). Cambia verbi, pronomi, possessivi e accordi. Le frasi su Myrna Loy, sui genitori e su Micol restano alla terza persona.",
+   "promptHelp": "Schreibe den Text aus der Sicht der drei Schwestern in der 1. Person Plural („Nel 1938 noi tre sorelle … abbiamo cominciato …“). Ändere Verben, Pronomen, Possessivbegleiter und Angleichungen. Die Sätze über Myrna Loy, die Eltern und Micol bleiben in der 3. Person.",
+   "modelAnswer": "Nel 1938 noi tre sorelle, Zoe, Micol e Giovanna Fontana, abbiamo cominciato a lavorare come sarte a Traversetolo, in provincia di Parma: seguivamo la tradizione della nostra famiglia. Poi ci siamo trasferite a Roma, dove all’inizio abbiamo lavorato alle dipendenze di altri.\n\nDurante la seconda guerra mondiale abbiamo fondato una nostra casa di moda. Con i primi guadagni abbiamo preso in affitto un appartamento più grande, che era insieme casa e laboratorio. Anche i nostri genitori ci hanno aiutate: grazie al loro orto avevano frutta e verdura, che usavano anche come merce di scambio per comprare le stoffe.\n\nDopo la guerra noi tre sorelle siamo diventate famose. Abbiamo lanciato uno stile con corpetti stretti e gonne morbide e molto ampie, e il nostro atelier è cresciuto. Nel 1948 l’attrice di Hollywood Myrna Loy ha comprato da noi tutto il guardaroba per un film. Da quel momento nostra sorella Micol ha scritto molte lettere oltreoceano e ha fatto diversi viaggi negli Stati Uniti. Noi sorelle Fontana siamo state le prime a dare un forte impulso al Made in Italy e a rendere famoso lo stile italiano nel mondo.",
+   "lines": 14,
+   "explanation": "Punti critici: si sono trasferite → ci siamo trasferite; le hanno aiutate → ci hanno aiutate (participio femminile plurale con «ci» = noi sorelle); la loro famiglia → la nostra famiglia; i genitori → i nostri genitori (con «nostri» l’articolo resta); da loro → da noi; nostra sorella Micol (senza articolo: parente al singolare).",
+   "explanationHelp": "Knackpunkte: si sono trasferite → ci siamo trasferite; le hanno aiutate → ci hanno aiutate (Partizip weiblich Plural, weil „ci“ = wir Schwestern); la loro famiglia → la nostra famiglia; i genitori → i nostri genitori (Artikel bleibt im Plural); da loro → da noi; nostra sorella Micol (ohne Artikel: Verwandte im Singular)."
   }
  ],
  "reading": {
-  "text": "La squadra della scuola aveva preparato una corsa a coppie nel parco. Il regolamento prevedeva che i compagni arrivassero insieme, non che uno aspettasse l’altro soltanto alla fine. Giulia correva più velocemente di Eva e all’inizio pensava che avrebbe dovuto rallentare senza ottenere nulla in cambio.\nPrima della partenza le due ragazze hanno parlato del percorso. Eva aveva osservato bene la mappa e aveva individuato alcuni punti in cui era facile sbagliare direzione. Giulia invece aveva provato la salita e sapeva dove conveniva mantenere un ritmo regolare. Si sono divise i compiti senza fare una gara fra le proprie capacità.\nDurante la corsa Giulia ha preso una curva troppo presto. Eva l’ha chiamata e le due sono tornate sul percorso. Poco dopo Eva ha rallentato. Giulia ha adattato il passo e ha proposto di ripartire insieme dopo una breve pausa. Nessuna delle due ha accusato l’altra.\nAll’arrivo non erano prime, ma avevano rispettato la regola che rendeva diversa quella corsa. L’organizzatore ha chiesto a ogni coppia che cosa avesse imparato. Giulia ha risposto che conoscere il percorso contava quanto essere veloci; Eva ha aggiunto che chiedere di rallentare non significava rinunciare.\nPrima di tornare a casa, le ragazze hanno riletto insieme il regolamento. All’inizio avevano notato soprattutto la distanza e l’orario di partenza. Ora vedevano la frase sull’arrivo in coppia in modo diverso. Non era un ostacolo aggiunto alla corsa: era il motivo per cui l’attività richiedeva collaborazione.\nNel diario del gruppo hanno descritto due decisioni concrete, evitando di scrivere soltanto che «è stato bello stare insieme». Hanno raccontato la curva sbagliata e il cambiamento di ritmo, perché quei passaggi mostravano come si erano aiutate. Al prossimo incontro avrebbero ascoltato le altre coppie. Forse qualcuno aveva trovato un modo diverso di organizzarsi e avrebbe potuto spiegarlo. Anche dopo l’arrivo restava qualcosa da imparare.",
-  "title": "La corsa a coppie",
-  "origin": "own"
- }
+  "title": "Le sorelle Fontana (nach Wikipedia, bearbeitet)",
+  "text": "Nel 1938 le tre sorelle Zoe, Micol e Giovanna Fontana hanno cominciato a lavorare come sarte a Traversetolo, in provincia di Parma: seguivano la tradizione della loro famiglia. Poi si sono trasferite a Roma, dove all’inizio hanno lavorato alle dipendenze di altri.\n\nDurante la seconda guerra mondiale hanno fondato una propria casa di moda. Con i primi guadagni le sorelle hanno preso in affitto un appartamento più grande, che era insieme casa e laboratorio. Anche i genitori le hanno aiutate: grazie al loro orto avevano frutta e verdura, che usavano anche come merce di scambio per comprare le stoffe.\n\nDopo la guerra le tre sorelle sono diventate famose. Hanno lanciato uno stile con corpetti stretti e gonne morbide e molto ampie, e il loro atelier è cresciuto. Nel 1948 l’attrice di Hollywood Myrna Loy ha comprato da loro tutto il guardaroba per un film. Da quel momento Micol ha scritto molte lettere oltreoceano e ha fatto diversi viaggi negli Stati Uniti. Le sorelle Fontana sono state le prime a dare un forte impulso al Made in Italy e a rendere famoso lo stile italiano nel mondo."
+ },
+ "reviewStatus": "unchecked"
 }
