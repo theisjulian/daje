@@ -576,13 +576,13 @@ Ho comprato le pizze e [li=>le] ho mangiate con gli amici.
 
 %übung schwer | Rispondi con i pronomi
 ?ergaenzen | Rispondi e sostituisci le parole con ci, ne o i pronomi giusti. || Antworte und ersetze die Wörter durch ci, ne oder die passenden Pronomen.
-Hai dato i volantini a Luca? – Sì, … | glieli ho dati | Sì, glieli ho dati.
-Hai parlato del progetto ai tuoi genitori? – Sì, … | gliene ho parlato | Sì, gliene ho parlato.
-Mi presti la penna? – Sì, … | te la presto | Sì, te la presto.
-Quante torte hai fatto? (tre) – … | Ne ho fatte tre | Ne ho fatte tre.
-Giulia, sei andata alla mensa sabato? – Sì, … | ci sono andata | Sì, ci sono andata.
-Hai il numero di Sara? – Sì, … | ce l’ho | Sì, ce l’ho.
-Mandi la mail alla preside? – Sì, … | gliela mando | Sì, gliela mando.
-Pensi tu alle bevande? – Sì, … | ci penso io | Sì, ci penso io.
-Vi ricordate della riunione? – Sì, … | ce ne ricordiamo | Sì, ce ne ricordiamo.
+Hai dato i volantini a Luca? – Sì, … | glieli ho dati | Sì, glieli ho dati. | nicht: volantini, Luca
+Hai parlato del progetto ai tuoi genitori? – Sì, … | gliene ho parlato | Sì, gliene ho parlato. | nicht: progetto, genitori
+Mi presti la penna? – Sì, … | te la presto | Sì, te la presto. | nicht: penna
+Quante torte hai fatto? (tre) – … | Ne ho fatte tre | Ne ho fatte tre. | nicht: torte
+Giulia, sei andata alla mensa sabato? – Sì, … | ci sono andata | Sì, ci sono andata. | nicht: mensa
+Hai il numero di Sara? – Sì, … | ce l’ho | Sì, ce l’ho. | nicht: numero
+Mandi la mail alla preside? – Sì, … | gliela mando | Sì, gliela mando. | nicht: mail, preside
+Pensi tu alle bevande? – Sì, … | ci penso io | Sì, ci penso io. | nicht: bevande
+Vi ricordate della riunione? – Sì, … | ce ne ricordiamo | Sì, ce ne ricordiamo. | nicht: riunione
 ! Con lo, la, li, le e ne il participio concorda: glieli ho dati, ne ho fatte tre. || Bei lo, la, li, le und ne wird das Partizip angeglichen: glieli ho dati, ne ho fatte tre.

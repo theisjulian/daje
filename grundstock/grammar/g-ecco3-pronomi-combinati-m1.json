@@ -59,7 +59,10 @@
      "acceptedAnswers": [
       "te lo presto"
      ],
-     "modelAnswer": "Sì, te lo presto."
+     "modelAnswer": "Sì, te lo presto.",
+     "reject": [
+      "costume"
+     ]
     },
     {
      "id": "s2",
@@ -67,7 +70,11 @@
      "acceptedAnswers": [
       "gliele mando"
      ],
-     "modelAnswer": "Sì, gliele mando."
+     "modelAnswer": "Sì, gliele mando.",
+     "reject": [
+      "foto",
+      "Giulia"
+     ]
     },
     {
      "id": "s3",
@@ -75,7 +82,10 @@
      "acceptedAnswers": [
       "ve li porto"
      ],
-     "modelAnswer": "Sì, ve li porto."
+     "modelAnswer": "Sì, ve li porto.",
+     "reject": [
+      "cannoli"
+     ]
     },
     {
      "id": "s4",
@@ -83,7 +93,11 @@
      "acceptedAnswers": [
       "gliela do"
      ],
-     "modelAnswer": "Sì, gliela do."
+     "modelAnswer": "Sì, gliela do.",
+     "reject": [
+      "ricetta",
+      "fratello"
+     ]
     },
     {
      "id": "s5",
@@ -91,7 +105,10 @@
      "acceptedAnswers": [
       "te le compro"
      ],
-     "modelAnswer": "Sì, te le compro."
+     "modelAnswer": "Sì, te le compro.",
+     "reject": [
+      "castagne"
+     ]
     },
     {
      "id": "s6",
@@ -99,7 +116,11 @@
      "acceptedAnswers": [
       "glieli regalo"
      ],
-     "modelAnswer": "Sì, glieli regalo."
+     "modelAnswer": "Sì, glieli regalo.",
+     "reject": [
+      "fiori",
+      "nonna"
+     ]
     },
     {
      "id": "s7",
@@ -107,7 +128,10 @@
      "acceptedAnswers": [
       "ve la racconto"
      ],
-     "modelAnswer": "Sì, ve la racconto."
+     "modelAnswer": "Sì, ve la racconto.",
+     "reject": [
+      "leggenda"
+     ]
     },
     {
      "id": "s8",
@@ -115,7 +139,11 @@
      "acceptedAnswers": [
       "glielo spiego"
      ],
-     "modelAnswer": "Sì, glielo spiego."
+     "modelAnswer": "Sì, glielo spiego.",
+     "reject": [
+      "gioco",
+      "bambini"
+     ]
     },
     {
      "id": "s9",
@@ -124,7 +152,10 @@
       "te ne do due",
       "te ne do"
      ],
-     "modelAnswer": "Sì, te ne do due."
+     "modelAnswer": "Sì, te ne do due.",
+     "reject": [
+      "biscotti"
+     ]
     }
    ]
   }

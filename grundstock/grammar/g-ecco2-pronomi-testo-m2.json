@@ -59,7 +59,10 @@
      "acceptedAnswers": [
       "Lo guardo"
      ],
-     "modelAnswer": "Lo guardo."
+     "modelAnswer": "Lo guardo.",
+     "reject": [
+      "video"
+     ]
     },
     {
      "id": "s2",
@@ -67,7 +70,10 @@
      "acceptedAnswers": [
       "Le scrivo"
      ],
-     "modelAnswer": "Le scrivo."
+     "modelAnswer": "Le scrivo.",
+     "reject": [
+      "Marta"
+     ]
     },
     {
      "id": "s3",
@@ -75,7 +81,10 @@
      "acceptedAnswers": [
       "Non li conosco"
      ],
-     "modelAnswer": "Non li conosco."
+     "modelAnswer": "Non li conosco.",
+     "reject": [
+      "ragazzi"
+     ]
     },
     {
      "id": "s4",
@@ -83,7 +92,10 @@
      "acceptedAnswers": [
       "Gli mando una mail"
      ],
-     "modelAnswer": "Gli mando una mail."
+     "modelAnswer": "Gli mando una mail.",
+     "reject": [
+      "professore"
+     ]
     },
     {
      "id": "s5",
@@ -91,7 +103,10 @@
      "acceptedAnswers": [
       "Le carico stasera"
      ],
-     "modelAnswer": "Le carico stasera."
+     "modelAnswer": "Le carico stasera.",
+     "reject": [
+      "foto"
+     ]
     },
     {
      "id": "s6",
@@ -99,7 +114,10 @@
      "acceptedAnswers": [
       "Ci vado ogni lunedì"
      ],
-     "modelAnswer": "Ci vado ogni lunedì."
+     "modelAnswer": "Ci vado ogni lunedì.",
+     "reject": [
+      "biblioteca"
+     ]
     },
     {
      "id": "s7",
@@ -107,7 +125,10 @@
      "acceptedAnswers": [
       "La uso solo a casa"
      ],
-     "modelAnswer": "La uso solo a casa."
+     "modelAnswer": "La uso solo a casa.",
+     "reject": [
+      "password"
+     ]
     },
     {
      "id": "s8",
@@ -115,7 +136,10 @@
      "acceptedAnswers": [
       "Ne ho tre"
      ],
-     "modelAnswer": "Ne ho tre."
+     "modelAnswer": "Ne ho tre.",
+     "reject": [
+      "profili"
+     ]
     },
     {
      "id": "s9",
@@ -124,7 +148,10 @@
       "Lo voglio vedere",
       "Voglio vederlo"
      ],
-     "modelAnswer": "Lo voglio vedere. (Anche: Voglio vederlo.)"
+     "modelAnswer": "Lo voglio vedere. (Anche: Voglio vederlo.)",
+     "reject": [
+      "film"
+     ]
     },
     {
      "id": "s10",
@@ -132,7 +159,10 @@
      "acceptedAnswers": [
       "Gli telefono la domenica"
      ],
-     "modelAnswer": "Gli telefono la domenica."
+     "modelAnswer": "Gli telefono la domenica.",
+     "reject": [
+      "nonni"
+     ]
     }
    ]
   }

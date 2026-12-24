@@ -446,6 +446,13 @@
             v = obj(v, ip);
             const o = { id: id(v.id, ip + '.id'), start: str(v.start, ip + '.start', 300), acceptedAnswers: strings(v.acceptedAnswers, ip + '.acceptedAnswers') };
             if (v.modelAnswer !== undefined && v.modelAnswer !== '') o.modelAnswer = str(v.modelAnswer, ip + '.modelAnswer', 300);
+            // Build 14 (D14-01): Umformungen prüfen auch das Geübte, das der Schlüssel nicht abdeckt.
+            // reject = Wörter, die in der Antwort NICHT mehr stehen dürfen (domani, ieri, questo; das ersetzte Nomen),
+            // require = Teile, die stehen MÜSSEN (je Eintrag Varianten mit „|“: „il giorno dopo|l’indomani“), hint = kurzer
+            // Hinweis zur Selbstkorrektur („domani → il giorno dopo“), erscheint nur, wenn reject/require greift.
+            if (v.reject !== undefined) o.reject = strings(v.reject, ip + '.reject');
+            if (v.require !== undefined) o.require = strings(v.require, ip + '.require');
+            if (v.hint !== undefined && v.hint !== '') o.hint = str(v.hint, ip + '.hint', 160);
             if (ids.has(o.id)) fail(path + '.items', 'doppelte Satz-ID');
             ids.add(o.id);
             return o;
@@ -600,6 +607,25 @@
     if (/[àèéìíòóùú]/.test(normAnswer(key)) && /'/.test(String(given)) && keyAt(given, accentApos(normAnswer(key)), start)) return true;
     return keyAt(given, key, start);
   }
+  /* Build 14 (D14-01): Satzergänzung vollständig prüfen. Ergebnis { ok, key, reject, missing }:
+     key = Schlüssel gefunden; reject = erstes verbotenes Wort, das noch dasteht; missing = ein Pflichtteil fehlt.
+     Wortgrenzen wie beim Schlüssel, Akzente und Apostroph-Schreibung egal. */
+  const bare = x => looseText(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+  function wordIn(given, w) {
+    const g = bare(given), k = bare(w);
+    if (!k) return false;
+    for (let i = g.indexOf(k); i !== -1; i = g.indexOf(k, i + 1)) {
+      if (/[\p{L}\p{N}]$/u.test(g.slice(0, i)) || /^[\p{L}\p{N}]/u.test(g.slice(i + k.length))) continue;
+      return true;
+    }
+    return false;
+  }
+  function completionCheck(it, given) {
+    const key = it.acceptedAnswers.some(a => containsKey(given, a, it.start));
+    const reject = (it.reject || []).find(w => wordIn(given, w)) || null;
+    const missing = (it.require || []).some(r => !String(r).split('|').some(alt => wordIn(given, alt.trim())));
+    return { ok: key && !reject && !missing, key, reject, missing };
+  }
   function keyAt(given, key, start) {
     const negGiven = /(^|\s)non(\s|$)/.test(looseText(start || ''));
     const g = looseText(given), k = looseText(key);
@@ -720,7 +746,7 @@
       const v = parts();
       {
         // Satzzeichen zählen beim Ergänzen nicht: „No non sono di Roma“ = „No, non sono di Roma.“
-        return q.items.every(it => has(v, it.id) && it.acceptedAnswers.some(a => containsKey(v[it.id], a, it.start)));
+        return q.items.every(it => has(v, it.id) && completionCheck(it, v[it.id]).ok);
       }
     }
     // Offene Antwort: keine automatische Bewertung; zählt als erledigt, sobald etwas geschrieben ist.
@@ -753,7 +779,7 @@
       };
       list = q.pairs.map(p => [p.id, has(p.id) && textOf(v[p.id]) !== undefined && norm(textOf(v[p.id])) === norm(p.right)]);
     } else if (q.type === 'sentence_completion') {
-      list = q.items.map(it => [it.id, has(it.id) && it.acceptedAnswers.some(a => containsKey(v[it.id], a, it.start))]);
+      list = q.items.map(it => [it.id, has(it.id) && completionCheck(it, v[it.id]).ok]);
     } else if (q.type === 'ordering') {
       // Build 12 (S12-03): ein Punkt je Teil an der richtigen Stelle, wie die grüne/rote Markierung nach dem Prüfen.
       // Vorher zählte die ganze Reihenfolge als ein Punkt („0 von 1“ bei nur einem Tausch). Gleich lautende Teile
@@ -779,7 +805,7 @@
     const t = x.media && x.media.type;
     return !(t === 'youtube' || t === 'film' || t === 'link');
   }
-  const api = { validatePackage, transcriptVisible, assessAnswer, scoreAnswer, nearMiss, containsKey, phraseHas: containsKey, sameFix: fixedError, normAnswer, sameText, LANGUAGES, QUESTION_TYPES };
+  const api = { validatePackage, transcriptVisible, assessAnswer, scoreAnswer, nearMiss, containsKey, completionCheck, phraseHas: containsKey, sameFix: fixedError, normAnswer, sameText, LANGUAGES, QUESTION_TYPES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TheisContent = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

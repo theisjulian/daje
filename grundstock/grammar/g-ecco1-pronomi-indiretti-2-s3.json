@@ -57,7 +57,10 @@
      "acceptedAnswers": [
       "Gli preparo la cena"
      ],
-     "modelAnswer": "Gli preparo la cena."
+     "modelAnswer": "Gli preparo la cena.",
+     "reject": [
+      "Marco"
+     ]
     },
     {
      "id": "s2",
@@ -65,7 +68,10 @@
      "acceptedAnswers": [
       "Le do il libro"
      ],
-     "modelAnswer": "Le do il libro."
+     "modelAnswer": "Le do il libro.",
+     "reject": [
+      "Sara"
+     ]
     },
     {
      "id": "s3",
@@ -74,7 +80,10 @@
       "Gli telefono",
       "Telefono loro"
      ],
-     "modelAnswer": "Gli telefono."
+     "modelAnswer": "Gli telefono.",
+     "reject": [
+      "nonni"
+     ]
     },
     {
      "id": "s4",
@@ -91,7 +100,10 @@
       "Le piace il vestito",
       "Il vestito le piace"
      ],
-     "modelAnswer": "Le piace il vestito."
+     "modelAnswer": "Le piace il vestito.",
+     "reject": [
+      "madre"
+     ]
     },
     {
      "id": "s6",
@@ -99,7 +111,10 @@
      "acceptedAnswers": [
       "Le porto i fiori"
      ],
-     "modelAnswer": "Le porto i fiori."
+     "modelAnswer": "Le porto i fiori.",
+     "reject": [
+      "prof"
+     ]
     },
     {
      "id": "s7",

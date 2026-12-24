@@ -57,7 +57,10 @@
      "acceptedAnswers": [
       "ci vado spesso"
      ],
-     "modelAnswer": "Ci vado spesso."
+     "modelAnswer": "Ci vado spesso.",
+     "reject": [
+      "biblioteca"
+     ]
     },
     {
      "id": "s2",
@@ -65,7 +68,10 @@
      "acceptedAnswers": [
       "ne compro due"
      ],
-     "modelAnswer": "Ne compro due."
+     "modelAnswer": "Ne compro due.",
+     "reject": [
+      "quaderni"
+     ]
     },
     {
      "id": "s3",
@@ -73,7 +79,10 @@
      "acceptedAnswers": [
       "non ne parlo mai"
      ],
-     "modelAnswer": "Non ne parlo mai."
+     "modelAnswer": "Non ne parlo mai.",
+     "reject": [
+      "sport"
+     ]
     },
     {
      "id": "s4",
@@ -81,7 +90,10 @@
      "acceptedAnswers": [
       "ci penso sempre"
      ],
-     "modelAnswer": "Ci penso sempre."
+     "modelAnswer": "Ci penso sempre.",
+     "reject": [
+      "vacanze"
+     ]
     },
     {
      "id": "s5",
@@ -89,7 +101,10 @@
      "acceptedAnswers": [
       "ne ho bisogno"
      ],
-     "modelAnswer": "Ne ho bisogno."
+     "modelAnswer": "Ne ho bisogno.",
+     "reject": [
+      "pausa"
+     ]
     },
     {
      "id": "s6",
@@ -97,7 +112,10 @@
      "acceptedAnswers": [
       "ne mangio molti"
      ],
-     "modelAnswer": "Ne mangio molti."
+     "modelAnswer": "Ne mangio molti.",
+     "reject": [
+      "dolci"
+     ]
     },
     {
      "id": "s7",
@@ -105,7 +123,10 @@
      "acceptedAnswers": [
       "non ci credo"
      ],
-     "modelAnswer": "Non ci credo."
+     "modelAnswer": "Non ci credo.",
+     "reject": [
+      "storia"
+     ]
     },
     {
      "id": "s8",
@@ -113,7 +134,10 @@
      "acceptedAnswers": [
       "ci siamo rimasti tre giorni"
      ],
-     "modelAnswer": "Ci siamo rimasti tre giorni."
+     "modelAnswer": "Ci siamo rimasti tre giorni.",
+     "reject": [
+      "Firenze"
+     ]
     },
     {
      "id": "s9",
@@ -122,7 +146,10 @@
       "voglio andarci",
       "ci voglio andare"
      ],
-     "modelAnswer": "Voglio andarci. (Anche: Ci voglio andare.)"
+     "modelAnswer": "Voglio andarci. (Anche: Ci voglio andare.)",
+     "reject": [
+      "Napoli"
+     ]
     }
    ]
   }

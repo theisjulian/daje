@@ -59,7 +59,10 @@
      "acceptedAnswers": [
       "Gli"
      ],
-     "modelAnswer": "Gli scrivo."
+     "modelAnswer": "Gli scrivo.",
+     "reject": [
+      "Luca"
+     ]
     },
     {
      "id": "s2",
@@ -67,7 +70,10 @@
      "acceptedAnswers": [
       "Le"
      ],
-     "modelAnswer": "Le do un libro."
+     "modelAnswer": "Le do un libro.",
+     "reject": [
+      "Sara"
+     ]
     },
     {
      "id": "s3",
@@ -99,7 +105,10 @@
      "acceptedAnswers": [
       "Le"
      ],
-     "modelAnswer": "Le rispondo."
+     "modelAnswer": "Le rispondo.",
+     "reject": [
+      "signora"
+     ]
     },
     {
      "id": "s7",
@@ -107,7 +116,10 @@
      "acceptedAnswers": [
       "Gli"
      ],
-     "modelAnswer": "Gli mando un messaggio."
+     "modelAnswer": "Gli mando un messaggio.",
+     "reject": [
+      "Paolo"
+     ]
     },
     {
      "id": "s8",

@@ -57,7 +57,10 @@
      "acceptedAnswers": [
       "compralo"
      ],
-     "modelAnswer": "Sì, compralo!"
+     "modelAnswer": "Sì, compralo!",
+     "reject": [
+      "pane"
+     ]
     },
     {
      "id": "s2",
@@ -65,7 +68,10 @@
      "acceptedAnswers": [
       "chiamala"
      ],
-     "modelAnswer": "Sì, chiamala!"
+     "modelAnswer": "Sì, chiamala!",
+     "reject": [
+      "nonna"
+     ]
     },
     {
      "id": "s3",
@@ -73,7 +79,10 @@
      "acceptedAnswers": [
       "aprile"
      ],
-     "modelAnswer": "Sì, aprile!"
+     "modelAnswer": "Sì, aprile!",
+     "reject": [
+      "finestre"
+     ]
     },
     {
      "id": "s4",
@@ -81,7 +90,10 @@
      "acceptedAnswers": [
       "invitali"
      ],
-     "modelAnswer": "Sì, invitali!"
+     "modelAnswer": "Sì, invitali!",
+     "reject": [
+      "amici"
+     ]
     },
     {
      "id": "s5",
@@ -97,7 +109,10 @@
      "acceptedAnswers": [
       "falli"
      ],
-     "modelAnswer": "Sì, falli adesso!"
+     "modelAnswer": "Sì, falli adesso!",
+     "reject": [
+      "compiti"
+     ]
     },
     {
      "id": "s7",
@@ -113,7 +128,10 @@
      "acceptedAnswers": [
       "scrivigli"
      ],
-     "modelAnswer": "Sì, scrivigli!"
+     "modelAnswer": "Sì, scrivigli!",
+     "reject": [
+      "Marco"
+     ]
     }
    ]
   }

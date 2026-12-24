@@ -85,16 +85,16 @@ Se non ci fosse Internet, la nostra vita (essere) [sarebbe] molto diversa.
 
 %übung mittel | Dall’attivo al passivo
 ?ergaenzen | Trasforma la frase al passivo. Usa la forma tra parentesi, se c’è. || Setze den Satz ins Passiv. Verwende die Form in Klammern, wenn eine angegeben ist.
-Ogni anno milioni di turisti visitano Venezia. | è visitata/viene visitata | Ogni anno Venezia è visitata da milioni di turisti. (Anche: viene visitata)
-Un giovane ingegnere ha inventato questa app. | è stata inventata | Questa app è stata inventata da un giovane ingegnere.
-Il Parlamento approverà la nuova legge a dicembre. | sarà approvata/verrà approvata | La nuova legge sarà approvata dal Parlamento a dicembre. (Anche: verrà approvata)
-I volontari hanno pulito le spiagge. | sono state pulite | Le spiagge sono state pulite dai volontari.
-In passato i contadini coltivavano questi campi. | erano coltivati/venivano coltivati | In passato questi campi erano coltivati dai contadini. (Anche: venivano coltivati)
+Ogni anno milioni di turisti visitano Venezia. | è visitata/viene visitata | Ogni anno Venezia è visitata da milioni di turisti. (Anche: viene visitata) | muss: da milioni di turisti | tipp: chi fa l’azione? → da …
+Un giovane ingegnere ha inventato questa app. | è stata inventata | Questa app è stata inventata da un giovane ingegnere. | muss: da un giovane ingegnere | tipp: chi fa l’azione? → da …
+Il Parlamento approverà la nuova legge a dicembre. | sarà approvata/verrà approvata | La nuova legge sarà approvata dal Parlamento a dicembre. (Anche: verrà approvata) | muss: dal Parlamento | tipp: chi fa l’azione? → da + articolo (da + il → dal)
+I volontari hanno pulito le spiagge. | sono state pulite | Le spiagge sono state pulite dai volontari. | muss: dai volontari | tipp: chi fa l’azione? → da + articolo (da + i → dai)
+In passato i contadini coltivavano questi campi. | erano coltivati/venivano coltivati | In passato questi campi erano coltivati dai contadini. (Anche: venivano coltivati) | muss: dai contadini | tipp: chi fa l’azione? → da + articolo (da + i → dai)
 Bisogna rispettare le regole. (andare) | vanno rispettate | Le regole vanno rispettate.
 Bisogna spegnere i cellulari. (andare) | vanno spenti | I cellulari vanno spenti.
 In Italia la gente beve molto caffè. (si) | si beve molto caffè | In Italia si beve molto caffè.
-Dante scrisse la Divina Commedia. | fu scritta/venne scritta | La Divina Commedia fu scritta da Dante. (Anche: venne scritta)
-Penso che la scuola organizzi lo scambio. (Penso che lo scambio …) | sia organizzato/venga organizzato | Penso che lo scambio sia organizzato dalla scuola. (Anche: venga organizzato)
+Dante scrisse la Divina Commedia. | fu scritta/venne scritta | La Divina Commedia fu scritta da Dante. (Anche: venne scritta) | muss: da Dante | tipp: chi fa l’azione? → da + nome
+Penso che la scuola organizzi lo scambio. (Penso che lo scambio …) | sia organizzato/venga organizzato | Penso che lo scambio sia organizzato dalla scuola. (Anche: venga organizzato) | muss: dalla scuola | tipp: chi fa l’azione? → da + articolo (da + la → dalla)
 ! Il participio concorda con il soggetto (le spiagge sono state pulite). Nei tempi composti solo essere: è stata inventata. andare + participio = deve / devono essere … || Das Partizip richtet sich nach dem Subjekt. In zusammengesetzten Zeiten nur essere (è stata inventata, nicht mit venire). andare + Partizip = „muss / müssen … werden“.
 
 %übung mittel | Che cosa hanno detto?

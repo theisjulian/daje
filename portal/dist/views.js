@@ -895,6 +895,17 @@ function nearMap(q, parts, value) {
   else if (q.type === 'short_answer') add('_', q.acceptedAnswers, value);
   return out;
 }
+/* Build 14 (D14-01): Hinweis zur Selbstkorrektur bei Umformungen – nur wenn der Schlüssel stimmt, aber das Geübte
+   (Zeitangabe, Demonstrativ, Agens, ersetztes Nomen) nicht. Nennt die Regel, nicht die ganze Lösung (erst Hinweis, dann Lösung). */
+function scHintHTML(it, chk, lang) {
+  if (!chk.reject && !chk.missing) return '';
+  const was = it.hint
+    ? `<span lang="${esc(lang)}">${rich(it.hint)}</span>`
+    : chk.reject
+      ? `<span lang="${esc(lang)}">«${esc(chk.reject)}»</span> <span>passt im umgeformten Satz nicht mehr.</span>`
+      : '<span>Ein Teil der Umformung fehlt noch.</span>';
+  return `<p class="sc-hint"><b>Achte auf:</b> ${was}</p>`;
+}
 const NEAR_TEXT = { accent: 'Prüfe den Akzent.', typo: 'Ein Buchstabe stimmt noch nicht.' };
 function nearListHTML(q, near) {
   const ids = Object.keys(near);
@@ -1388,8 +1399,9 @@ function questionHTML(x, q, index, state) {
     field = q.items
       .map((it, n) => {
         const val = ownPart(parts, it.id) ? parts[it.id] : '';
-        const ok = it.acceptedAnswers.some(a => TheisContent.containsKey(val, a, it.start));
-        return `<label class="sc-row${mark(ok)}"><span class="sc-start" lang="${x.language}">${esc(it.start)}</span><input class="sc-input" data-listen-part="${q.id}" data-part="${it.id}" value="${esc(val)}" maxlength="200" lang="${x.language}" autocomplete="off" autocorrect="off" aria-label="Satz ${n + 1} ergänzen"></label>`;
+        // Build 14 (D14-01): auch verbotene/fehlende Teile (domani → il giorno dopo, Agens mit „da“) zählen
+        const chk = TheisContent.completionCheck ? TheisContent.completionCheck(it, val) : { ok: it.acceptedAnswers.some(a => TheisContent.containsKey(val, a, it.start)) };
+        return `<label class="sc-row${mark(chk.ok)}"><span class="sc-start" lang="${x.language}">${esc(it.start)}</span><input class="sc-input" data-listen-part="${q.id}" data-part="${it.id}" value="${esc(val)}" maxlength="200" lang="${x.language}" autocomplete="off" autocorrect="off" aria-label="Satz ${n + 1} ergänzen"></label>${state.checked && !chk.ok && val ? scHintHTML(it, chk, x.language) : ''}`;
       })
       .join('');
   else if (q.type === 'open_answer') {

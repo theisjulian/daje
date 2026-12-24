@@ -57,7 +57,10 @@
      "acceptedAnswers": [
       "falli"
      ],
-     "modelAnswer": "Sì, falli subito!"
+     "modelAnswer": "Sì, falli subito!",
+     "reject": [
+      "compiti"
+     ]
     },
     {
      "id": "s2",
@@ -65,7 +68,10 @@
      "acceptedAnswers": [
       "dagli il libro"
      ],
-     "modelAnswer": "Sì, dagli il libro!"
+     "modelAnswer": "Sì, dagli il libro!",
+     "reject": [
+      "Marco"
+     ]
     },
     {
      "id": "s3",
@@ -73,7 +79,10 @@
      "acceptedAnswers": [
       "dille che veniamo"
      ],
-     "modelAnswer": "Sì, dille che veniamo!"
+     "modelAnswer": "Sì, dille che veniamo!",
+     "reject": [
+      "Sara"
+     ]
     },
     {
      "id": "s4",
@@ -81,7 +90,10 @@
      "acceptedAnswers": [
       "vacci"
      ],
-     "modelAnswer": "Sì, vacci tu!"
+     "modelAnswer": "Sì, vacci tu!",
+     "reject": [
+      "supermercato"
+     ]
     },
     {
      "id": "s5",
@@ -105,7 +117,10 @@
      "acceptedAnswers": [
       "falla"
      ],
-     "modelAnswer": "Sì, falla!"
+     "modelAnswer": "Sì, falla!",
+     "reject": [
+      "torta"
+     ]
     },
     {
      "id": "s8",
@@ -113,7 +128,10 @@
      "acceptedAnswers": [
       "dilla"
      ],
-     "modelAnswer": "Sì, dilla agli amici!"
+     "modelAnswer": "Sì, dilla agli amici!",
+     "reject": [
+      "notizia"
+     ]
     },
     {
      "id": "s9",
@@ -129,7 +147,10 @@
      "acceptedAnswers": [
       "digli la verità"
      ],
-     "modelAnswer": "Sì, digli la verità!"
+     "modelAnswer": "Sì, digli la verità!",
+     "reject": [
+      "Luca"
+     ]
     }
    ]
   }

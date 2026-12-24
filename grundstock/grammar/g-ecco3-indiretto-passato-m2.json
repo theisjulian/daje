@@ -102,7 +102,11 @@
       "il giorno precedente aveva perso l’autobus",
       "aveva perso l’autobus il giorno precedente"
      ],
-     "modelAnswer": "Matteo ha detto che il giorno prima aveva perso l’autobus."
+     "modelAnswer": "Matteo ha detto che il giorno prima aveva perso l’autobus.",
+     "reject": [
+      "ieri"
+     ],
+     "hint": "ieri → il giorno prima"
     },
     {
      "id": "s7",
@@ -115,7 +119,11 @@
       "il giorno successivo sarebbero partiti presto",
       "sarebbero partiti presto il giorno successivo"
      ],
-     "modelAnswer": "I nonni hanno detto che il giorno dopo sarebbero partiti presto."
+     "modelAnswer": "I nonni hanno detto che il giorno dopo sarebbero partiti presto.",
+     "reject": [
+      "domani"
+     ],
+     "hint": "domani → il giorno dopo"
     },
     {
      "id": "s8",

@@ -557,15 +557,15 @@ Ti piace ancora il tè tedesco? Se [ne] vuoi un pacco, scrivimi!
 
 %übung schwer | Senza ripetere
 ?ergaenzen | Riscrivi la frase: sostituisci le parole tra parentesi con ci o ne. || Schreibe den Satz neu: Ersetze die Wörter in Klammern durch ci oder ne.
-Vado spesso (in biblioteca). | ci vado spesso | Ci vado spesso.
-Compro due (quaderni). | ne compro due | Ne compro due.
-Non parlo mai (di sport). | non ne parlo mai | Non ne parlo mai.
-Penso sempre (alle vacanze). | ci penso sempre | Ci penso sempre.
-Ho bisogno (di una pausa). | ne ho bisogno | Ne ho bisogno.
-Mangio molti (dolci). | ne mangio molti | Ne mangio molti.
-Non credo (a questa storia). | non ci credo | Non ci credo.
-Siamo rimasti tre giorni (a Firenze). | ci siamo rimasti tre giorni | Ci siamo rimasti tre giorni.
-Voglio andare (a Napoli). | voglio andarci/ci voglio andare | Voglio andarci. (Anche: Ci voglio andare.)
+Vado spesso (in biblioteca). | ci vado spesso | Ci vado spesso. | nicht: biblioteca
+Compro due (quaderni). | ne compro due | Ne compro due. | nicht: quaderni
+Non parlo mai (di sport). | non ne parlo mai | Non ne parlo mai. | nicht: sport
+Penso sempre (alle vacanze). | ci penso sempre | Ci penso sempre. | nicht: vacanze
+Ho bisogno (di una pausa). | ne ho bisogno | Ne ho bisogno. | nicht: pausa
+Mangio molti (dolci). | ne mangio molti | Ne mangio molti. | nicht: dolci
+Non credo (a questa storia). | non ci credo | Non ci credo. | nicht: storia
+Siamo rimasti tre giorni (a Firenze). | ci siamo rimasti tre giorni | Ci siamo rimasti tre giorni. | nicht: Firenze
+Voglio andare (a Napoli). | voglio andarci/ci voglio andare | Voglio andarci. (Anche: Ci voglio andare.) | nicht: Napoli
 
 %übung schwer | Ci e ne: tutto insieme
 ?mc | Quale frase è corretta? || Welcher Satz ist richtig?

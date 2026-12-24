@@ -311,14 +311,14 @@ la frutta > la
 
 %übung mittel | Rispondi con il pronome
 ?ergaenzen | Rispondi con il pronome diretto. || Antworte mit dem direkten Objektpronomen.
-Compri la maglietta? – Sì, … | la compro | Sì, la compro.
-Prendi i jeans? – Sì, … | li prendo | Sì, li prendo.
-Provi le scarpe? – Sì, … | le provo | Sì, le provo.
-Vedi il cappello? – No, … | non lo vedo | No, non lo vedo.
-Aspetti Sara? – Sì, … | la aspetto/l’aspetto | Sì, l’aspetto.
-Chiami i nonni? – Sì, … | li chiamo | Sì, li chiamo.
-Mangi la pasta? – No, … | non la mangio | No, non la mangio.
-Inviti le tue amiche? – Sì, … | le invito | Sì, le invito.
+Compri la maglietta? – Sì, … | la compro | Sì, la compro. | nicht: maglietta
+Prendi i jeans? – Sì, … | li prendo | Sì, li prendo. | nicht: jeans
+Provi le scarpe? – Sì, … | le provo | Sì, le provo. | nicht: scarpe
+Vedi il cappello? – No, … | non lo vedo | No, non lo vedo. | nicht: cappello
+Aspetti Sara? – Sì, … | la aspetto/l’aspetto | Sì, l’aspetto. | nicht: Sara
+Chiami i nonni? – Sì, … | li chiamo | Sì, li chiamo. | nicht: nonni
+Mangi la pasta? – No, … | non la mangio | No, non la mangio. | nicht: pasta
+Inviti le tue amiche? – Sì, … | le invito | Sì, le invito. | nicht: amiche
 ! la + aspetto → l’aspetto (davanti a vocale). || Vor Vokal wird lo/la zu l’.
 
 %übung mittel | Mi, ti, ci, vi
@@ -345,14 +345,14 @@ I pantaloni? [Le=>Li] compro domani.
 
 %übung schwer | Dal nome al pronome
 ?ergaenzen | Riscrivi la frase con il pronome. || Schreibe den Satz mit Pronomen.
-Compro il pane. → … | Lo compro | Lo compro.
-Prendo la mozzarella. → … | La prendo | La prendo.
-Mangiamo i biscotti. → … | Li mangiamo | Li mangiamo.
-Sara prova le scarpe. → … | le prova | Sara le prova.
-Non vedo Marco. → … | Non lo vedo | Non lo vedo.
-Chiamiamo le nonne. → … | Le chiamiamo | Le chiamiamo.
-Aspetto Giulia. → … | La aspetto/L’aspetto | L’aspetto.
-Invitate i vostri amici? → … | Li invitate | Li invitate?
+Compro il pane. → … | Lo compro | Lo compro. | nicht: pane
+Prendo la mozzarella. → … | La prendo | La prendo. | nicht: mozzarella
+Mangiamo i biscotti. → … | Li mangiamo | Li mangiamo. | nicht: biscotti
+Sara prova le scarpe. → … | le prova | Sara le prova. | nicht: scarpe
+Non vedo Marco. → … | Non lo vedo | Non lo vedo. | nicht: Marco
+Chiamiamo le nonne. → … | Le chiamiamo | Le chiamiamo. | nicht: nonne
+Aspetto Giulia. → … | La aspetto/L’aspetto | L’aspetto. | nicht: Giulia
+Invitate i vostri amici? → … | Li invitate | Li invitate? | nicht: amici
 ! Il pronome va prima del verbo coniugato. || Das Pronomen steht vor dem konjugierten Verb.
 
 %übung schwer | Prepariamo la cena
@@ -712,12 +712,12 @@ E a me? Chi pensa a [me]?
 
 %übung schwer | Dal nome al pronome
 ?ergaenzen | Riscrivi con il pronome indiretto. || Schreibe mit indirektem Pronomen.
-Preparo la cena a Marco. → … | Gli preparo la cena | Gli preparo la cena.
-Do il libro a Sara. → … | Le do il libro | Le do il libro.
-Telefono ai nonni. → … | Gli telefono/Telefono loro | Gli telefono.
+Preparo la cena a Marco. → … | Gli preparo la cena | Gli preparo la cena. | nicht: Marco
+Do il libro a Sara. → … | Le do il libro | Le do il libro. | nicht: Sara
+Telefono ai nonni. → … | Gli telefono/Telefono loro | Gli telefono. | nicht: nonni
 Scrivo una mail a te. → … | Ti scrivo una mail | Ti scrivo una mail.
-Il vestito piace a mia madre. → … | Le piace il vestito/Il vestito le piace | Le piace il vestito.
-Porto i fiori alla prof. → … | Le porto i fiori | Le porto i fiori.
+Il vestito piace a mia madre. → … | Le piace il vestito/Il vestito le piace | Le piace il vestito. | nicht: madre
+Porto i fiori alla prof. → … | Le porto i fiori | Le porto i fiori. | nicht: prof
 Rispondo a voi domani. → … | Vi rispondo domani | Vi rispondo domani.
 Il gelato piace a noi. → … | Ci piace il gelato/Il gelato ci piace | Ci piace il gelato.
 
@@ -816,14 +816,14 @@ Ragazzi, posso (accompagnare + vi) [accompagnarvi]?
 
 %übung mittel | Con il pronome
 ?ergaenzen | Rispondi con modale + pronome (due modi possibili). || Antworte mit Modalverb + Pronomen.
-Vuoi comprare la maglietta? – Sì, … | la voglio comprare/voglio comprarla | Sì, voglio comprarla.
-Devi fare i compiti? – Sì, … | li devo fare/devo farli | Sì, devo farli.
-Puoi chiamare Marco? – Sì, … | lo posso chiamare/posso chiamarlo | Sì, posso chiamarlo.
-Volete vedere il film? – Sì, … | lo vogliamo vedere/vogliamo vederlo | Sì, vogliamo vederlo.
-Devi prendere le chiavi? – Sì, … | le devo prendere/devo prenderle | Sì, devo prenderle.
+Vuoi comprare la maglietta? – Sì, … | la voglio comprare/voglio comprarla | Sì, voglio comprarla. | nicht: maglietta
+Devi fare i compiti? – Sì, … | li devo fare/devo farli | Sì, devo farli. | nicht: compiti
+Puoi chiamare Marco? – Sì, … | lo posso chiamare/posso chiamarlo | Sì, posso chiamarlo. | nicht: Marco
+Volete vedere il film? – Sì, … | lo vogliamo vedere/vogliamo vederlo | Sì, vogliamo vederlo. | nicht: film
+Devi prendere le chiavi? – Sì, … | le devo prendere/devo prenderle | Sì, devo prenderle. | nicht: chiavi
 Puoi aiutare me? – Sì, … | ti posso aiutare/posso aiutarti | Sì, posso aiutarti.
-Vuoi invitare Anna? – No, … | non la voglio invitare/non voglio invitarla | No, non voglio invitarla.
-Dovete comprare il pane? – No, … | non lo dobbiamo comprare/non dobbiamo comprarlo | No, non dobbiamo comprarlo.
+Vuoi invitare Anna? – No, … | non la voglio invitare/non voglio invitarla | No, non voglio invitarla. | nicht: Anna
+Dovete comprare il pane? – No, … | non lo dobbiamo comprare/non dobbiamo comprarlo | No, non dobbiamo comprarlo. | nicht: pane
 ! Tutte e due le posizioni sono giuste. || Beide Stellungen sind richtig.
 
 %übung schwer | Trova gli errori

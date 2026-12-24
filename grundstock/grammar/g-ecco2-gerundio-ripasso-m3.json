@@ -60,7 +60,10 @@
       "Lo sto leggendo",
       "Sto leggendolo"
      ],
-     "modelAnswer": "Lo sto leggendo. / Sto leggendolo."
+     "modelAnswer": "Lo sto leggendo. / Sto leggendolo.",
+     "reject": [
+      "libro"
+     ]
     },
     {
      "id": "s2",
@@ -69,7 +72,10 @@
       "La stiamo guardando",
       "Stiamo guardandola"
      ],
-     "modelAnswer": "La stiamo guardando. / Stiamo guardandola."
+     "modelAnswer": "La stiamo guardando. / Stiamo guardandola.",
+     "reject": [
+      "partita"
+     ]
     },
     {
      "id": "s3",
@@ -78,7 +84,10 @@
       "li sta facendo",
       "sta facendoli"
      ],
-     "modelAnswer": "Sara li sta facendo. / Sara sta facendoli."
+     "modelAnswer": "Sara li sta facendo. / Sara sta facendoli.",
+     "reject": [
+      "compiti"
+     ]
     },
     {
      "id": "s4",
@@ -87,7 +96,10 @@
       "Le stavo cercando",
       "Stavo cercandole"
      ],
-     "modelAnswer": "Le stavo cercando. / Stavo cercandole."
+     "modelAnswer": "Le stavo cercando. / Stavo cercandole.",
+     "reject": [
+      "chiavi"
+     ]
     },
     {
      "id": "s5",
@@ -96,7 +108,10 @@
       "lo stanno dipingendo",
       "stanno dipingendolo"
      ],
-     "modelAnswer": "I ragazzi lo stanno dipingendo. / I ragazzi stanno dipingendolo."
+     "modelAnswer": "I ragazzi lo stanno dipingendo. / I ragazzi stanno dipingendolo.",
+     "reject": [
+      "muro"
+     ]
     },
     {
      "id": "s6",
@@ -105,7 +120,10 @@
       "Gli stai scrivendo",
       "Stai scrivendogli"
      ],
-     "modelAnswer": "Gli stai scrivendo? / Stai scrivendogli?"
+     "modelAnswer": "Gli stai scrivendo? / Stai scrivendogli?",
+     "reject": [
+      "Luca"
+     ]
     },
     {
      "id": "s7",
@@ -114,7 +132,10 @@
       "La stavamo aspettando",
       "Stavamo aspettandola"
      ],
-     "modelAnswer": "La stavamo aspettando. / Stavamo aspettandola."
+     "modelAnswer": "La stavamo aspettando. / Stavamo aspettandola.",
+     "reject": [
+      "Giulia"
+     ]
     },
     {
      "id": "s8",
@@ -123,7 +144,10 @@
       "Lo sto bevendo",
       "Sto bevendolo"
      ],
-     "modelAnswer": "Lo sto bevendo. / Sto bevendolo."
+     "modelAnswer": "Lo sto bevendo. / Sto bevendolo.",
+     "reject": [
+      "caffè"
+     ]
     },
     {
      "id": "s9",
@@ -132,7 +156,10 @@
       "La state ascoltando",
       "State ascoltandola"
      ],
-     "modelAnswer": "La state ascoltando? / State ascoltandola?"
+     "modelAnswer": "La state ascoltando? / State ascoltandola?",
+     "reject": [
+      "canzone"
+     ]
     }
    ]
   }

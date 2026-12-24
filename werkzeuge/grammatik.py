@@ -31,6 +31,8 @@ Typen:
   ordnen     Elemente in richtiger Reihenfolge, eine Zeile je Element                       → ordering
   fehler     Satz mit [falsch=>richtig/Variante]                                            → error_correction
   ergaenzen  Satzanfang | Lösung/Variante (optional: | Musterlösung)                        → sentence_completion
+             Build 14 (D14-01), optional dahinter: „| nicht: domani, ieri“ (Wörter dürfen nicht mehr stehen),
+             „| muss: il giorno dopo/l’indomani, da“ (Teile müssen stehen, „/“ = Varianten), „| tipp: domani → il giorno dopo“
   tabelle    „Spalten: a | b | c“, dann Zeilen „x | [y] | [z/z2]“                           → table_fill
   frei       Musterlösung (mehrere Zeilen), optional „Zeilen: 4“                            → open_answer
              „?frei de | …“: Antwort und Musterlösung auf Deutsch (Sprachmittlung IT→DE) → answerLanguage „de“
@@ -157,8 +159,18 @@ def build_question(q, qid):
         for i, l in enumerate(L):
             parts = [p.strip() for p in l.split(' | ')]
             it = {'id': f's{i + 1}', 'start': parts[0], 'acceptedAnswers': alts(parts[1])}
-            if len(parts) > 2:
-                it['modelAnswer'] = parts[2]
+            for extra in parts[2:]:
+                # Build 14 (D14-01): „nicht: domani, ieri“ → reject · „muss: il giorno dopo/l’indomani“ → require · „tipp: …“ → hint
+                if extra.startswith('nicht:'):
+                    it['reject'] = [w.strip() for w in extra[6:].split(',') if w.strip()]
+                elif extra.startswith('muss:'):
+                    it['require'] = ['|'.join(alts(w)) for w in extra[5:].split(',') if w.strip()]
+                elif extra.startswith('tipp:'):
+                    it['hint'] = extra[5:].strip()
+                elif 'modelAnswer' not in it:
+                    it['modelAnswer'] = extra
+                else:
+                    raise ValueError(f'{qid}: unbekannter Zusatz in ergaenzen: {extra}')
             items.append(it)
         z.update(type='sentence_completion', items=items)
     elif t == 'tabelle':

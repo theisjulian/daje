@@ -59,7 +59,11 @@
       "è visitata",
       "viene visitata"
      ],
-     "modelAnswer": "Ogni anno Venezia è visitata da milioni di turisti. (Anche: viene visitata)"
+     "modelAnswer": "Ogni anno Venezia è visitata da milioni di turisti. (Anche: viene visitata)",
+     "require": [
+      "da milioni di turisti"
+     ],
+     "hint": "chi fa l’azione? → da …"
     },
     {
      "id": "s2",
@@ -67,7 +71,11 @@
      "acceptedAnswers": [
       "è stata inventata"
      ],
-     "modelAnswer": "Questa app è stata inventata da un giovane ingegnere."
+     "modelAnswer": "Questa app è stata inventata da un giovane ingegnere.",
+     "require": [
+      "da un giovane ingegnere"
+     ],
+     "hint": "chi fa l’azione? → da …"
     },
     {
      "id": "s3",
@@ -76,7 +84,11 @@
       "sarà approvata",
       "verrà approvata"
      ],
-     "modelAnswer": "La nuova legge sarà approvata dal Parlamento a dicembre. (Anche: verrà approvata)"
+     "modelAnswer": "La nuova legge sarà approvata dal Parlamento a dicembre. (Anche: verrà approvata)",
+     "require": [
+      "dal Parlamento"
+     ],
+     "hint": "chi fa l’azione? → da + articolo (da + il → dal)"
     },
     {
      "id": "s4",
@@ -84,7 +96,11 @@
      "acceptedAnswers": [
       "sono state pulite"
      ],
-     "modelAnswer": "Le spiagge sono state pulite dai volontari."
+     "modelAnswer": "Le spiagge sono state pulite dai volontari.",
+     "require": [
+      "dai volontari"
+     ],
+     "hint": "chi fa l’azione? → da + articolo (da + i → dai)"
     },
     {
      "id": "s5",
@@ -93,7 +109,11 @@
       "erano coltivati",
       "venivano coltivati"
      ],
-     "modelAnswer": "In passato questi campi erano coltivati dai contadini. (Anche: venivano coltivati)"
+     "modelAnswer": "In passato questi campi erano coltivati dai contadini. (Anche: venivano coltivati)",
+     "require": [
+      "dai contadini"
+     ],
+     "hint": "chi fa l’azione? → da + articolo (da + i → dai)"
     },
     {
      "id": "s6",
@@ -126,7 +146,11 @@
       "fu scritta",
       "venne scritta"
      ],
-     "modelAnswer": "La Divina Commedia fu scritta da Dante. (Anche: venne scritta)"
+     "modelAnswer": "La Divina Commedia fu scritta da Dante. (Anche: venne scritta)",
+     "require": [
+      "da Dante"
+     ],
+     "hint": "chi fa l’azione? → da + nome"
     },
     {
      "id": "s10",
@@ -135,7 +159,11 @@
       "sia organizzato",
       "venga organizzato"
      ],
-     "modelAnswer": "Penso che lo scambio sia organizzato dalla scuola. (Anche: venga organizzato)"
+     "modelAnswer": "Penso che lo scambio sia organizzato dalla scuola. (Anche: venga organizzato)",
+     "require": [
+      "dalla scuola"
+     ],
+     "hint": "chi fa l’azione? → da + articolo (da + la → dalla)"
     }
    ]
   }

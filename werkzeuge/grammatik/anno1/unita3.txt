@@ -519,13 +519,13 @@ loro | [danno] | [dicono]
 
 %übung mittel | Pronome invece del nome
 ?ergaenzen | Sostituisci le parole con un pronome. || Ersetze die Wörter durch ein Pronomen.
-Scrivo a Luca. → … scrivo. | Gli | Gli scrivo.
-Do un libro a Sara. → … do un libro. | Le | Le do un libro.
+Scrivo a Luca. → … scrivo. | Gli | Gli scrivo. | nicht: Luca
+Do un libro a Sara. → … do un libro. | Le | Le do un libro. | nicht: Sara
 Do il libro a te. → … do il libro. | Ti | Ti do il libro.
 La prof dà i compiti a noi. → La prof … dà i compiti. | ci | La prof ci dà i compiti.
 Dico la verità a voi. → … dico la verità. | Vi | Vi dico la verità.
-Rispondo alla signora Rossi (formale). → … rispondo. | Le | Le rispondo.
-Mando un messaggio a Paolo. → … mando un messaggio. | Gli | Gli mando un messaggio.
+Rispondo alla signora Rossi (formale). → … rispondo. | Le | Le rispondo. | nicht: signora
+Mando un messaggio a Paolo. → … mando un messaggio. | Gli | Gli mando un messaggio. | nicht: Paolo
 Mamma dà un bacio a me. → Mamma … dà un bacio. | mi | Mamma mi dà un bacio.
 ! Il pronome va prima del verbo. || Das Pronomen steht vor dem Verb.
 

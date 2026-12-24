@@ -122,14 +122,14 @@ Spero che [vieni=>venga/verrai] anche tu alla festa di sabato.
 %übung schwer | Riferire e trasformare
 ?ergaenzen | Trasforma le frasi 1–6 al discorso indiretto e le frasi 7–10 al passivo. || Setze die Sätze 1–6 in die indirekte Rede und die Sätze 7–10 ins Passiv.
 1. Anna ha detto: «Sono stanca.» | che era stanca | Anna ha detto che era stanca.
-2. Paolo ha detto: «Domani partirò per Napoli.» | sarebbe partito | Paolo ha detto che il giorno dopo sarebbe partito per Napoli.
-3. Marta ha detto: «Ieri ho visto un bel film.» | aveva visto | Marta ha detto che il giorno prima aveva visto un bel film.
+2. Paolo ha detto: «Domani partirò per Napoli.» | sarebbe partito | Paolo ha detto che il giorno dopo sarebbe partito per Napoli. | nicht: domani | muss: il giorno dopo/l’indomani/il giorno seguente/il giorno successivo | tipp: domani → il giorno dopo
+3. Marta ha detto: «Ieri ho visto un bel film.» | aveva visto | Marta ha detto che il giorno prima aveva visto un bel film. | nicht: ieri | muss: il giorno prima/il giorno precedente | tipp: ieri → il giorno prima
 4. Il professore ci ha detto: «Scrivete un commento!» | di scrivere | Il professore ci ha detto di scrivere un commento.
 5. Sara mi ha chiesto: «Hai fame?» | se avevo fame/se avessi fame | Sara mi ha chiesto se avevo fame. (Anche: se avessi fame)
-6. Luca ha detto: «Questo libro mi piace.» | gli piaceva | Luca ha detto che quel libro gli piaceva.
-7. Gli studenti hanno organizzato la festa. | è stata organizzata | La festa è stata organizzata dagli studenti.
-8. La polizia aveva chiuso la strada. | era stata chiusa | La strada era stata chiusa dalla polizia.
-9. Leonardo dipinse la Gioconda. | fu dipinta/venne dipinta | La Gioconda fu dipinta da Leonardo. (Anche: venne dipinta)
+6. Luca ha detto: «Questo libro mi piace.» | gli piaceva | Luca ha detto che quel libro gli piaceva. | nicht: questo | muss: quel libro | tipp: questo → quello (quel libro)
+7. Gli studenti hanno organizzato la festa. | è stata organizzata | La festa è stata organizzata dagli studenti. | muss: dagli studenti | tipp: chi fa l’azione? → da + articolo (da + gli → dagli)
+8. La polizia aveva chiuso la strada. | era stata chiusa | La strada era stata chiusa dalla polizia. | muss: dalla polizia | tipp: chi fa l’azione? → da + articolo (da + la → dalla)
+9. Leonardo dipinse la Gioconda. | fu dipinta/venne dipinta | La Gioconda fu dipinta da Leonardo. (Anche: venne dipinta) | muss: da Leonardo | tipp: chi fa l’azione? → da + nome
 10. Bisogna leggere questo libro. (andare) | va letto | Questo libro va letto.
 ! Discorso indiretto al passato: presente → imperfetto, futuro → condizionale passato, passato prossimo → trapassato, imperativo → di + infinito; domani → il giorno dopo, ieri → il giorno prima, questo → quello. Passivo: essere nello stesso tempo del verbo attivo + participio. || Indirekte Rede in der Vergangenheit: Präsens → imperfetto, Futur → condizionale passato, passato prossimo → trapassato, Imperativ → di + Infinitiv; domani → il giorno dopo, ieri → il giorno prima, questo → quello. Passiv: essere in der Zeit des aktiven Verbs + Partizip.
 
