@@ -75,8 +75,8 @@
    "id": "q1",
    "prompt": "Prepari un’intervista immaginaria con le due scienziate. Completa le domande con il «Lei»: passato prossimo o imperfetto del verbo tra parentesi.",
    "promptHelp": "Du bereitest ein erfundenes Interview mit den beiden Wissenschaftlerinnen vor. Ergänze die Fragen in der Sie-Form („Lei“): passato prossimo oder imperfetto des Verbs in Klammern.",
-   "explanation": "Con il «Lei» si usa la terza persona singolare: è nata, ha studiato. Fatti con una data → passato prossimo; abitudini (da giovane) e opinioni → imperfetto (faceva, credeva). Il participio con essere concorda: è nata, si è laureata.",
-   "explanationHelp": "Mit „Lei“ steht die 3. Person Singular. Ereignisse mit Datum → passato prossimo; Gewohnheiten (da giovane) und Meinungen → imperfetto. Bei essere passt sich das Partizip an: è nata, si è laureata.",
+   "explanation": "Con il «Lei» si usa la terza persona singolare: è nata, ha studiato. Fatti con una data → passato prossimo; abitudini (da giovane) e opinioni → imperfetto (faceva, credeva). Il participio con essere concorda: è nata, si è laureata. Per un periodo lungo o un’opinione vanno bene anche l’altro tempo (studiava, lavorava, ha creduto).",
+   "explanationHelp": "Mit „Lei“ steht die 3. Person Singular. Ereignisse mit Datum → passato prossimo; Gewohnheiten (da giovane) und Meinungen → imperfetto. Bei essere passt sich das Partizip an: è nata, si è laureata. Bei einem längeren Zeitraum oder einer Meinung passt auch die andere Zeit (studiava, lavorava, ha creduto).",
    "type": "gap_fill",
    "text": "Professoressa Levi-Montalcini, in quale città [[g1]] (nascere)? – A Torino, nel 1909.\nChe cosa [[g2]] (studiare) all’università? – Medicina.\nDove [[g3]] (lavorare) dopo la guerra? – Negli Stati Uniti, a Saint Louis.\nChe cosa [[g4]] (scoprire) negli anni Cinquanta? – L’NGF, una proteina delle cellule nervose.\nProfessoressa Hack, che sport [[g5]] (fare) da giovane? – Pallacanestro, salto in alto e salto in lungo.\nIn che cosa [[g6]] (laurearsi) nel 1945? – In fisica.\nAgli UFO [[g7]] (credere)? – No, mai.",
    "gaps": [
@@ -89,13 +89,15 @@
     {
      "id": "g2",
      "acceptedAnswers": [
-      "ha studiato"
+      "ha studiato",
+      "studiava"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "ha lavorato"
+      "ha lavorato",
+      "lavorava"
      ]
     },
     {
@@ -120,7 +122,9 @@
     {
      "id": "g7",
      "acceptedAnswers": [
-      "credeva"
+      "credeva",
+      "ha creduto",
+      "ha mai creduto"
      ]
     }
    ]

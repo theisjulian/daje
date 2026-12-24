@@ -93,16 +93,16 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 41,
-  "rule": "**Confrontare dati:** quando presenti dei numeri, di’ sempre **di che anno** sono e **da dove** vengono.\n| fonte e data | _Secondo l’ISTAT, nel 2022 il tasso di disoccupazione in Calabria **era del** 14,6 %._ |\n| confronto | _In Calabria la disoccupazione è **circa tre volte più alta che** in Lombardia._ |\n| sviluppo | _Tra il 2014 e il 2022 la disoccupazione **è scesa** dal 23,4 % al 14,6 %._ |\n| frazioni | _il PIL pro capite del Sud era **circa due terzi** della media italiana_ |\nAttenzione: **il tasso di disoccupazione** (Arbeitslosenquote) è la percentuale delle persone che cercano lavoro e non lo trovano.",
-  "ruleHelp": "**Daten vergleichen:** Nenne bei Zahlen immer **das Jahr** und **die Quelle**: _Secondo l’ISTAT, nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %._ Vergleich: _circa tre volte più alta che in Lombardia_ (etwa dreimal so hoch wie). Entwicklung: _è scesa dal 23,4 % al 14,6 %_ (ist gesunken von … auf …). Brüche: _circa due terzi_ (etwa zwei Drittel).\n_Il tasso di disoccupazione_ = Arbeitslosenquote."
+  "rule": "**Confrontare dati:** quando presenti dei numeri, di’ sempre **di che anno** sono e **da dove** vengono.\n| fonte e data | _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria **era del** 14,6 %._ |\n| confronto | _In Calabria la disoccupazione è **circa tre volte più alta che** in Lombardia._ |\n| sviluppo | _Tra il 2014 e il 2022 la disoccupazione **è scesa** dal 23,4 % al 14,6 %._ |\n| frazioni | _il PIL pro capite del Sud era **circa due terzi** della media italiana_ |\nAttenzione: **il tasso di disoccupazione** (Arbeitslosenquote) è la percentuale delle persone che cercano lavoro e non lo trovano.",
+  "ruleHelp": "**Daten vergleichen:** Nenne bei Zahlen immer **das Jahr** und **die Quelle**: _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %._ Vergleich: _circa tre volte più alta che in Lombardia_ (etwa dreimal so hoch wie). Entwicklung: _è scesa dal 23,4 % al 14,6 %_ (ist gesunken von … auf …). Brüche: _circa due terzi_ (etwa zwei Drittel).\n_Il tasso di disoccupazione_ = Arbeitslosenquote."
  },
  "questions": [
   {
    "id": "q1",
    "prompt": "Completa la tabella con i dati del testo.",
    "promptHelp": "Ergänze die Tabelle mit den Angaben aus dem Text.",
-   "explanation": "Dati: ISTAT, citati da Wikipedia (abitanti al 30 settembre 2026, disoccupazione 2022).",
-   "explanationHelp": "Daten: ISTAT, zitiert nach Wikipedia (Einwohner am 30. September 2026, Arbeitslosigkeit 2022).",
+   "explanation": "Dati citati da Wikipedia: abitanti al 30 settembre 2026 (ISTAT); disoccupazione 2022 in Lombardia (ISTAT) e in Calabria (Eurostat).",
+   "explanationHelp": "Daten zitiert nach Wikipedia: Einwohner am 30. September 2026 (ISTAT); Arbeitslosigkeit 2022 in der Lombardei (ISTAT) und in Kalabrien (Eurostat).",
    "type": "table_fill",
    "columns": [
     "dato",
@@ -132,7 +132,9 @@
       "acceptedAnswers": [
        "423",
        "circa 423",
-       "422,6"
+       "ca. 423",
+       "422,6",
+       "422.6"
       ]
      },
      {
@@ -140,18 +142,24 @@
       "acceptedAnswers": [
        "120",
        "circa 120",
-       "119,7"
+       "ca. 120",
+       "119,7",
+       "119.7"
       ]
      }
     ],
     [
-     "tasso di disoccupazione 2022",
+     "tasso di disoccu­pazione 2022",
      {
       "id": "c5",
       "acceptedAnswers": [
        "4,9 %",
        "4,9%",
-       "4,9"
+       "4,9",
+       "4.9 %",
+       "4.9%",
+       "4.9",
+       "4,9 per cento"
       ]
      },
      {
@@ -159,7 +167,11 @@
       "acceptedAnswers": [
        "14,6 %",
        "14,6%",
-       "14,6"
+       "14,6",
+       "14.6 %",
+       "14.6%",
+       "14.6",
+       "14,6 per cento"
       ]
      }
     ]

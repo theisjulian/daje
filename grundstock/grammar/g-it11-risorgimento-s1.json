@@ -54,7 +54,7 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 11,
-  "rule": "**Leggere un testo di storia:** nei testi storici si usa spesso il **passato remoto**. In 11ª classe basta **riconoscerlo**.\n| partirono | partire | sono partiti |\n| sbarcarono | sbarcare | sono sbarcati |\n| vinsero | vincere | hanno vinto |\n| nacque | nascere | è nato/-a |\n| fu | essere | è stato/-a |\nParole chiave: il **Risorgimento** (il processo di unificazione dell’Italia), i **garibaldini** (i volontari di Garibaldi), i **Borbone** (la famiglia reale del Regno delle Due Sicilie).",
+  "rule": "**Leggere un testo di storia:** nei testi storici si usa spesso il **passato remoto**. Per ora basta **riconoscerlo**.\n| partirono | partire | sono partiti |\n| sbarcarono | sbarcare | sono sbarcati |\n| vinsero | vincere | hanno vinto |\n| nacque | nascere | è nato/-a |\n| fu | essere | è stato/-a |\nParole chiave: il **Risorgimento** (il processo di unificazione dell’Italia), i **garibaldini** (i volontari di Garibaldi), i **Borbone** (la famiglia reale del Regno delle Due Sicilie).",
   "ruleHelp": "**Geschichtstexte lesen:** Dort steht oft das **passato remoto**; in Klasse 11 musst du es nur **erkennen** (_partirono_ = sono partiti, _vinsero_ = hanno vinto, _nacque_ = è nato, _fu_ = è stato).\nSchlüsselwörter: **Risorgimento** (Einigung Italiens im 19. Jahrhundert), **garibaldini** (Garibaldis Freiwillige), **Borbone** (Königsfamilie des Königreichs beider Sizilien)."
  },
  "questions": [

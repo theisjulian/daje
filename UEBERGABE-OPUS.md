@@ -1145,3 +1145,36 @@ Nur Kl. 8/9. Neue Quelldateien `werkzeuge/grammatik/anno1/themen.txt` (Kl. 8) un
 - **Tests:** neu `portal/tests/themen89.test.cjs` (im npm-test, 397 Prüfungen: Quellen/oldid/Lizenz, QUELLEN-LIZENZEN.md, Glossen, Wortschatzprofil ≤ 10 %, Progression je Thema, Prüflisten, Musterumfang, Fakten-Stichprobe, keine Liedtexte, Konnektoren/Reaktionen, Distraktoren).
 - **Nicht umgesetzt:** K-10 (A1-Hören, nur Hinweis: eigene Kurzdialoge mit Sprachausgabe wären nötig, keine Audioproduktion in dieser Runde); C-02 (Rollenkarten Bar/Gelateria) und C-04 (Menü Klassenfest) – bräuchten selbst geschriebene Dialoge/Preislisten ohne echte Quelle; Fibonacci/Volta/Marconi, Verwaltungsgliederung, Stadt/Land; weitere Wortpaare Latein → Italienisch (it.wiktionary im Netz der Arbeitsumgebung gesperrt).
 - **Offen:** fachliche Prüfung der 19 `unchecked`-Pakete durch eine Lehrkraft; Klassensitzungen serverseitig nicht geprüft (kein Datenbankzugriff).
+
+### 7k-b19-korrektur · Build 19: Korrektur nach der Nachprüfung von Build 18 (N19-01 … N19-19) (24.12.2026)
+Grundlage: `runde19/nachpruefung-b18.md`. Änderungen in den txt-Quellen (`anno1/themen.txt`, `anno2/themen.txt`, `anno3/themen.txt`,
+`anno3/unita2.txt`, `anno4/themen.txt`, `anno4/mezzi2.txt`, `anno4/leseverstehen.txt`), `g-daje-b1b2-152` direkt im JSON.
+IDs unverändert, alle geänderten Pakete `reviewStatus: unchecked`. Neuer Test `portal/tests/korrektur19.test.cjs` (im npm-test).
+- **P1:** N19-01 scienziate-m2: beide Zeiten zählen (studiava, lavorava, ha creduto, ha mai creduto) + Satz in der Erklärung.
+  N19-02 Friaul (m1/m2/s1): erfundener Zusatz „controllato con rigore“ ersetzt durch quellennahen Satz (Zamberletti mit der Region,
+  in Zusammenarbeit mit den Gemeinden; danach „attenta ed efficiente gestione delle risorse“); m1 q4 und m2 q2 s3 (Passiv „Le risorse
+  erano/venivano gestite dalla Regione“) angepasst. N19-03 «Cuore»: Halbsatz „e piccolo, che pareva un nostro compagno …“ und „serve“
+  wieder eingesetzt; jede Auslassung mit […]; Zitierzeile: „Auslassungen mit […] markiert“. Der Test prüft jeden Satz des Auszugs gegen
+  den Wikisource-Wortlaut (oldid 3681334, im Test hinterlegt, gemeinfrei).
+- **Zitat-Prüfung erweitert (aus Build 17):** Zitate in «…» in Erklärungen aller Verstehensfragen mit Beleg (`evidence`) müssen wörtlich
+  im Lesetext stehen (alle Pakete mit Lesetext; Ausnahme „voce «…»“ = Titel einer anderen Quelle). Auf alle Erklärungen ausgedehnt gäbe
+  es ~55 Fehlalarme (Redemittel, Umformungen), deshalb nur Verstehensfragen. Dabei 4 ungenaue Zitate korrigiert (medici-m1 q4,
+  it11-risorgimento-m1 q2, it11-societa-m1 q1, it11-leseverstehen-m1 q5).
+- **P2:** N19-04 „è stato scritto“, „per ora basta riconoscerlo“ (auch medici, risorgimento, mezzi2). N19-05 Vergleich mit Enrico im
+  Auftrag. N19-06 Zeitlinie „Nel marzo 1980“, Muster ohne Trapassato. N19-07 Austausch in Bologna, Mail an den Comune di Bologna.
+  N19-08 Tabelle nordsud-m1: CSS-Block am Ende von app.css (Tabellen mit ≤ 3 Spalten in Rahmen ≤ 420 px: weniger Innenabstand,
+  Eingabefelder mind. 56 px; per Container-Abfrage, breitere Tabellen scrollen wie bisher), weiches Trennzeichen in „disoccupazione“,
+  weitere Schreibweisen (ca. 423, 4.9 %, 14,6 per cento …). Messung über alle 62 Pakete mit Tabelle: nur Verbesserungen
+  (nordsud passt jetzt bei 296–358 px Rahmen; bei 258 px/iPhone SE 1 noch 5 px). N19-09 Eurostat statt ISTAT für 14,6 %.
+  N19-10 „(non) sono d’accordo“ nur bei Meinungen, Hinweis „Ma no, non è vero!“.
+- **P3:** N19-11 „Secondo molti“. N19-12 b1b2-152: beim Indikativ genügt die Zeit („presente“), beim congiuntivo muss der Modus stehen;
+  „articolo (in)determinato“ zählt. N19-13 „all’undicesimo“ zählt. N19-14, N19-16, N19-17, N19-19 wie vorgeschlagen. N19-15 g7 wie
+  vorgeschlagen; g4 dritte Option **„Si cominciamo“** statt „Comincia“ (Abweichung: „Ok. Comincia alle sei“ wäre mit „la sagra“ als
+  Subjekt ebenfalls richtig, „si + 1. Person Plural“ ist der typische Lernfehler).
+- **N19-18 Progression:** LehrplanPLUS It10 (Lernbereich Sprachliche Mittel) nennt das passato remoto nicht (trapassato, indirekte Rede II,
+  condizionale composto, congiuntivo imperfetto); die App führt es rezeptiv in Jgst. 11 (`anno4/mezzi2.txt`, Thema remoto). Darum:
+  Cuore-Text bleibt in Kl. 10; die Zuordnung passato remoto → passato prossimo steht jetzt als Vorgriff in **neuem Paket
+  `g-ecco3-romanzo-m2`** (`grammar.kern = false`, „Mehr Übung“, gekennzeichnet „Anticipo“/„Vorgriff auf Klasse 11“); im Kern ersetzt
+  eine Aufgabe zur indirekten Rede II (Sätze aus dem Text) die frühere q4.
+- **Offen:** fachliche Freigabe der `unchecked`-Pakete; die übrigen breiten Konjugationstabellen scrollen auf dem iPhone weiterhin waagrecht
+  (bewusst nicht angefasst).

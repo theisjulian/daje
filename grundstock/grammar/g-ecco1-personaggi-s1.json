@@ -104,7 +104,7 @@
    "explanation": "Controlla: (1) **Prima persona:** sono nato/nata, ho scritto … (io). (2) **Passato prossimo:** almeno quattro verbi, con l’ausiliare e il participio giusti (nato o nata!). (3) **Fatti veri:** solo informazioni che hai controllato (nel testo, nel libro di scuola). (4) **Indovinello:** il nome non c’è; alla fine «Chi sono?».",
    "explanationHelp": "Prüfe selbst: (1) **Ich-Form:** sono nato/nata, ho scritto … (2) **Passato prossimo:** mindestens vier Verben mit richtigem Hilfsverb und Partizip (nato oder nata!). (3) **Echte Fakten:** nur Informationen, die du überprüft hast (Text, Schulbuch). (4) **Rätsel:** Der Name fehlt; am Ende „Chi sono?“.",
    "type": "open_answer",
-   "modelAnswer": "Sono nato a Busseto nel 1813. Da giovane ho studiato musica a Milano. Ho scritto molte opere liriche: nel 1842 una mia opera ha avuto un grande successo alla Scala. Altre mie opere famose sono «Rigoletto» e «Aida». Ancora oggi i teatri di tutto il mondo presentano la mia musica. Chi sono?",
+   "modelAnswer": "Sono nato a Busseto nel 1813. Ho scritto molte opere liriche: nel 1842 una mia opera ha avuto un grande successo alla Scala. Altre mie opere famose sono «Rigoletto» e «Aida». Ho scritto anche «La traviata». Ancora oggi i teatri di tutto il mondo presentano la mia musica. Chi sono?",
    "lines": 6
   }
  ],

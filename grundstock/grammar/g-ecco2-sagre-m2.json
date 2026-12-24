@@ -51,7 +51,7 @@
    "explanation": "Per un programma e per le previsioni si usa il futuro (ci sarà, porterò, verranno, sarà). «Si comincia», «si pulisce il cortile»: si impersonale, il verbo è al singolare (il cortile = singolare).",
    "explanationHelp": "Für Programm und Vorhersagen steht das futuro. „Si comincia“: unpersönliches si, Verb im Singular.",
    "type": "gap_choice",
-   "text": "Marta: Ragazzi, sabato prossimo [[g1]] la nostra sagra in cortile!\nLuca: Che bello! Domani io [[g2]] le sedie dalla palestra.\nSara: I miei nonni [[g3]] alle sette con la torta.\nMarta: Ok. [[g4]] alle sei con la musica.\nLuca: E se piove? – Marta: Se piove, la festa [[g5]] in palestra.\nSara: Marta, [[g6]] portare le casse per la musica sabato?\nMarta: Dopo la festa [[g7]] il cortile tutti insieme, va bene?\nLuca: Secondo me [[g8]] una festa bellissima!",
+   "text": "Marta: Ragazzi, sabato prossimo [[g1]] la nostra sagra in cortile!\nLuca: Che bello! Domani io [[g2]] le sedie dalla palestra.\nSara: I miei nonni [[g3]] alle sette con la torta.\nMarta: Ok. [[g4]] alle sei con la musica.\nLuca: E se piove? – Marta: Se piove, la festa [[g5]] in palestra.\nSara: Marta, [[g6]] portare le casse per la musica sabato?\nMarta: Dopo la festa [[g7]] il cortile, va bene?\nLuca: Secondo me [[g8]] una festa bellissima!",
    "gaps": [
     {
      "id": "g1",
@@ -85,7 +85,7 @@
      "options": [
       "Si comincia",
       "Si cominciano",
-      "Comincia si"
+      "Si cominciamo"
      ],
      "answer": "Si comincia"
     },
@@ -112,7 +112,7 @@
      "options": [
       "si pulisce",
       "si puliscono",
-      "pulisce si"
+      "pulisce"
      ],
      "answer": "si pulisce"
     },

@@ -59,14 +59,15 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo.",
+   "prompt": "Classifica gli elementi nel loro contesto: categoria grammaticale oppure modo e tempo (per l’indicativo basta il tempo).",
    "text": "«una» (una proposta di legge) → [[g1]]\n«alle» (confiscati alle mafie) → [[g2]]\n«si è costituita» (Libera si è costituita) → [[g3]]\n«prevedesse» (una proposta di legge che prevedesse) → [[g4]]\n«scelgono» (Tanti giovani scelgono) → [[g5]]\n«diffondere» (L’obiettivo … è diffondere) → [[g6]]\n«fondata» (una cultura fondata sulla legalità) → [[g7]]\n«possa» (che possa contrapporsi) → [[g8]]\n«sui» (sui terreni confiscati) → [[g9]]\n«il» (il ricordo delle vittime) → [[g10]]\n«mantiene» (Libera Memoria mantiene vivo) → [[g11]]\n«si superino» (affinché si superino) → [[g12]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
       "articolo",
-      "articolo indeterminativo"
+      "articolo indeterminativo",
+      "articolo indeterminato"
      ]
     },
     {
@@ -81,7 +82,9 @@
      "acceptedAnswers": [
       "passato prossimo",
       "indicativo passato prossimo",
-      "passato prossimo indicativo"
+      "passato prossimo indicativo",
+      "passato prossimo (indicativo)",
+      "indicativo, passato prossimo"
      ]
     },
     {
@@ -95,7 +98,10 @@
      "id": "g5",
      "acceptedAnswers": [
       "indicativo presente",
-      "presente indicativo"
+      "presente indicativo",
+      "presente",
+      "presente (indicativo)",
+      "indicativo, presente"
      ]
     },
     {
@@ -130,14 +136,18 @@
      "id": "g10",
      "acceptedAnswers": [
       "articolo",
-      "articolo determinativo"
+      "articolo determinativo",
+      "articolo determinato"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
       "indicativo presente",
-      "presente indicativo"
+      "presente indicativo",
+      "presente",
+      "presente (indicativo)",
+      "indicativo, presente"
      ]
     },
     {
@@ -148,9 +158,9 @@
      ]
     }
    ],
-   "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform.",
-   "explanation": "Dopo «che» relativo con un’idea di scopo (una legge che prevedesse) e dopo «affinché» si usa il congiuntivo: prevedesse (imperfetto, perché la frase principale è al passato), si superino e possa (presente). «alle» e «sui» sono preposizioni articolate (a + le, su + i).",
-   "explanationHelp": "Nach einem Relativsatz mit Zweck („una legge che prevedesse“) und nach „affinché“ steht der congiuntivo: prevedesse (imperfetto, weil der Hauptsatz in der Vergangenheit steht), si superino und possa (presente). „alle“ und „sui“ sind Präpositionen mit Artikel (a + le, su + i)."
+   "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform (beim Indikativ genügt die Zeitform).",
+   "explanation": "Dopo «che» relativo con un’idea di scopo (una legge che prevedesse) e dopo «affinché» si usa il congiuntivo: prevedesse (imperfetto, perché la frase principale è al passato), si superino e possa (presente). «alle» e «sui» sono preposizioni articolate (a + le, su + i). Per l’indicativo basta il tempo (presente, passato prossimo); per il congiuntivo scrivi anche il modo.",
+   "explanationHelp": "Nach einem Relativsatz mit Zweck („una legge che prevedesse“) und nach „affinché“ steht der congiuntivo: prevedesse (imperfetto, weil der Hauptsatz in der Vergangenheit steht), si superino und possa (presente). „alle“ und „sui“ sind Präpositionen mit Artikel (a + le, su + i). Beim Indikativ genügt die Zeit (presente, passato prossimo); beim congiuntivo nenne auch den Modus."
   }
  ],
  "reading": {

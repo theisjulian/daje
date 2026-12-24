@@ -54,7 +54,7 @@ falso
 * Dalla parola «Epifania».
 - Dal nome di una strega famosa.
 >> il nome «Befana» viene proprio dalla parola «Epifania»
-! «Feriae Augusti» è l’origine del nome «Ferragosto». || „Feriae Augusti“ gehört zu Ferragosto.
+! Secondo molti, «feriae Augusti» è l’origine del nome «Ferragosto». || Nach verbreiteter Ansicht gehört „feriae Augusti“ zu Ferragosto.
 
 ?mc | Che cos’è Ferragosto? || Was ist Ferragosto?
 * Una festa religiosa del 15 agosto e il periodo delle vacanze intorno a questo giorno.
@@ -69,12 +69,12 @@ vero
 ! Vero. Molti vanno al mare, al lago o in piscina, altri in montagna o in collina. || Richtig. Viele fahren ans Meer, andere in die Berge.
 
 ?auswahl | Chatti con Giulia, una ragazza di Bologna. Scegli la reazione giusta secondo il testo. || Du chattest mit Giulia aus Bologna. Wähle die passende Reaktion – nach dem Text.
-Giulia: «La Befana è una ragazza giovane e bella.» – Tu: «{Non sono d’accordo*|Hai ragione|Anch’io}: è una donna molto vecchia.»
+Giulia: «Secondo me a Ferragosto è meglio restare in città.» – Tu: «{Non sono d’accordo*|Hai ragione|Anch’io}: in città fa troppo caldo!»
 Giulia: «Con l’Epifania finiscono le feste di Natale.» – Tu: «{Hai ragione*|Non sono d’accordo|Io no}: “Epifania, tutte le feste porta via”.»
 Giulia: «Io a Ferragosto vado sempre al mare.» – Tu: «{Anch’io*|Hai ragione|Non sono d’accordo}! Il mare mi piace tanto.»
-Giulia: «Il nome “Ferragosto” viene dal tedesco.» – Tu: «{Non sono d’accordo*|Hai ragione|Anch’io}: secondo molti viene dal latino.»
+Giulia: «Per me la Befana fa un po’ paura.» – Tu: «{Non sono d’accordo*|Hai ragione|Anch’io}: è una vecchietta simpatica!»
 Giulia: «Io a Capodanno guardo sempre i fuochi d’artificio.» – Tu: «{Io no*|Hai ragione|Non sono d’accordo}: io vado a letto presto.»
-! Hai ragione / sono d’accordo = l’altra persona dice una cosa giusta. Non sono d’accordo = dice una cosa sbagliata. Anch’io / Io no = rispondi a una frase con «io»: anch’io = faccio la stessa cosa, io no = non la faccio. || Hai ragione / sono d’accordo: Die andere Person hat recht. Non sono d’accordo: Sie sagt etwas Falsches. Anch’io / Io no: Antwort auf einen Satz mit „io“ (ich auch / ich nicht).
+! Hai ragione / sono d’accordo = l’altra persona dice una cosa giusta o hai la stessa opinione. Non sono d’accordo = hai un’altra opinione. (Se l’altra persona dice un fatto sbagliato, rispondi: «Ma no, non è vero!») Anch’io / Io no = rispondi a una frase con «io»: anch’io = faccio la stessa cosa, io no = non la faccio. || Hai ragione / sono d’accordo: Die andere Person hat recht oder du bist derselben Meinung. Non sono d’accordo: Du bist anderer Meinung. (Bei einer falschen Tatsache sagt man: „Ma no, non è vero!“) Anch’io / Io no: Antwort auf einen Satz mit „io“ (ich auch / ich nicht).
 
 %übung schwer | Una festa da noi
 #text Due feste italiane: la Befana e Ferragosto (nach Wikipedia, bearbeitet)
@@ -309,6 +309,6 @@ Verdi: «Nel 1842 il mio Nabucco [ha avuto] (avere) un grande successo alla Scal
 #quelle https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Giuseppe Verdi | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Giuseppe Verdi“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153926241: https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, „Nabucco“ an der Scala (9. März 1842), gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
 #pruefstand unchecked
 ?frei | Scrivi un indovinello (40–60 parole) su una persona famosa: italiana o di un altro paese. Parla in prima persona («io»), usa il passato prossimo e non scrivere il nome. Alla fine chiedi: «Chi sono?» Poi leggilo alla classe. || Schreib ein Rätsel (40–60 Wörter, auf Italienisch) über eine berühmte Person – aus Italien oder einem anderen Land. Sprich in der Ich-Form, verwende das passato prossimo und nenne den Namen nicht. Frag am Ende: „Chi sono?“ Lies es dann der Klasse vor.
-Sono nato a Busseto nel 1813. Da giovane ho studiato musica a Milano. Ho scritto molte opere liriche: nel 1842 una mia opera ha avuto un grande successo alla Scala. Altre mie opere famose sono «Rigoletto» e «Aida». Ancora oggi i teatri di tutto il mondo presentano la mia musica. Chi sono?
+Sono nato a Busseto nel 1813. Ho scritto molte opere liriche: nel 1842 una mia opera ha avuto un grande successo alla Scala. Altre mie opere famose sono «Rigoletto» e «Aida». Ho scritto anche «La traviata». Ancora oggi i teatri di tutto il mondo presentano la mia musica. Chi sono?
 Zeilen: 6
 ! Controlla: (1) **Prima persona:** sono nato/nata, ho scritto … (io). (2) **Passato prossimo:** almeno quattro verbi, con l’ausiliare e il participio giusti (nato o nata!). (3) **Fatti veri:** solo informazioni che hai controllato (nel testo, nel libro di scuola). (4) **Indovinello:** il nome non c’è; alla fine «Chi sono?». || Prüfe selbst: (1) **Ich-Form:** sono nato/nata, ho scritto … (2) **Passato prossimo:** mindestens vier Verben mit richtigem Hilfsverb und Partizip (nato oder nata!). (3) **Echte Fakten:** nur Informationen, die du überprüft hast (Text, Schulbuch). (4) **Rätsel:** Der Name fehlt; am Ende „Chi sono?“.

@@ -131,7 +131,7 @@
    "prompt": "Secondo Goldoni, che cosa significa la parola «arte» in «commedia dell’arte»?",
    "evidence": "Goldoni usa la parola \"arte\" nell’accezione di mestiere, professione.",
    "promptHelp": "Was bedeutet laut Goldoni das Wort „arte“ in „commedia dell’arte“?",
-   "explanation": "Quindi «commedia dei professionisti».",
+   "explanation": "Quindi «commedia della professione» o «dei professionisti».",
    "explanationHelp": "Also „Komödie der Berufsschauspieler“.",
    "type": "single_choice",
    "options": [

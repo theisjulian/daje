@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Edmondo De Amicis, Cuore (1886), Kapitel „Il primo giorno di scuola“ (Ottobre). Textgrundlage: Wikisource (it.wikisource.org), Ausgabe 1889, Version 3681334: https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Ottobre/Il_primo_giorno_di_scuola&oldid=3681334, abgerufen am 24.12.2026. Gemeinfrei: Edmondo De Amicis ist 1908 gestorben (mehr als 70 Jahre). Für die Übung gekürzt und sprachlich leicht bearbeitet (daje): veraltete Formen modernisiert (inscrivere → iscrivere, empivan → riempivano, perchè → perché, duravan fatica → facevano fatica, s’accalcava → si accalcava), Dialogstriche durch «» ersetzt, Absätze eingefügt, Apostrophe typografisch vereinheitlicht; das passato remoto der Vorlage bleibt (nur erkennen). Worterklärungen (Parole utili): eigene Zusammenstellung (daje).",
+   "citation": "Text nach: Edmondo De Amicis, Cuore (1886), Kapitel „Il primo giorno di scuola“ (Ottobre). Textgrundlage: Wikisource (it.wikisource.org), Ausgabe 1889, Version 3681334: https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Ottobre/Il_primo_giorno_di_scuola&oldid=3681334, abgerufen am 24.12.2026. Gemeinfrei: Edmondo De Amicis ist 1908 gestorben (mehr als 70 Jahre). Für die Übung gekürzt und sprachlich leicht bearbeitet (daje): veraltete Formen modernisiert (inscrivere → iscrivere, empivan → riempivano, perchè → perché, duravan fatica → facevano fatica, s’accalcava → si accalcava), Dialogstriche durch «» ersetzt, Absätze eingefügt; Auslassungen mit […] markiert; Apostrophe typografisch vereinheitlicht; das passato remoto der Vorlage bleibt (nur erkennen). Worterklärungen (Parole utili): eigene Zusammenstellung (daje).",
    "url": "https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Ottobre/Il_primo_giorno_di_scuola&oldid=3681334",
    "rights": "cleared",
    "meta": {
@@ -31,7 +31,7 @@
    }
   }
  ],
- "estimatedMinutes": 16,
+ "estimatedMinutes": 12,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -46,7 +46,7 @@
    "grammatik",
    "romanzo"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Jugendroman im Auszug: De Amicis, „Cuore“ (1886)"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Jugendroman (De Amicis, „Cuore“); indirekte Rede II; passato remoto nur erkennen (Übung: Vorgriff auf Jgst. 11)"
  },
  "grammar": {
   "topic": "ecco3-romanzo",
@@ -54,8 +54,8 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 51,
-  "rule": "**«Cuore»** di Edmondo De Amicis (1886) è il diario di Enrico, un ragazzo di Torino che fa la terza elementare. Il libro è scritto più di 130 anni fa: alcune parole sono antiche e i fatti sono raccontati spesso al **passato remoto**. In 10ª classe basta **riconoscerlo**:\n| passato remoto | infinito | passato prossimo |\n| passarono | passare | sono passati |\n| condusse | condurre | ha condotto |\n| disse | dire | ha detto |\n| fece | fare | ha fatto |\n| entrammo | entrare | siamo entrati |",
-  "ruleHelp": "**„Cuore“** von Edmondo De Amicis (1886) ist das Tagebuch von Enrico, einem Jungen aus Turin in der 3. Grundschulklasse. Das Buch ist über 130 Jahre alt: Manche Wörter sind veraltet, und erzählt wird oft im **passato remoto** – in Klasse 10 musst du es nur **erkennen** (_condusse_ = ha condotto, _disse_ = ha detto, _entrammo_ = siamo entrati)."
+  "rule": "**«Cuore»** di Edmondo De Amicis (1886) è il diario di Enrico, un ragazzo di Torino che fa la terza elementare. Il libro è stato scritto più di 130 anni fa: alcune parole sono antiche e i fatti sono raccontati spesso al **passato remoto**. Lo studierai più avanti; per ora basta **riconoscerlo** quando leggi:\n| passato remoto | infinito | passato prossimo |\n| passarono | passare | sono passati |\n| condusse | condurre | ha condotto |\n| disse | dire | ha detto |\n| fece | fare | ha fatto |\n| entrammo | entrare | siamo entrati |\n**Discorso indiretto** (verbo che introduce al passato): presente → imperfetto, futuro → condizionale composto: _«Studieremo insieme.» → Mi ha detto che **avremmo studiato** insieme._",
+  "ruleHelp": "**„Cuore“** von Edmondo De Amicis (1886) ist das Tagebuch von Enrico, einem Jungen aus Turin in der 3. Grundschulklasse. Das Buch ist über 130 Jahre alt: Manche Wörter sind veraltet, und erzählt wird oft im **passato remoto** – das lernst du erst in Klasse 11; jetzt musst du es beim Lesen nur **erkennen** (_condusse_ = ha condotto, _disse_ = ha detto, _entrammo_ = siamo entrati). Eine Zuordnungsübung dazu steht als Vorgriff unter „Mehr Übung“.\n**Indirekte Rede** (Klasse 10): Steht das einleitende Verb in der Vergangenheit, wird aus dem Präsens das imperfetto und aus dem Futur das condizionale composto: _«Studieremo insieme.» → Mi ha detto che avremmo studiato insieme._"
  },
  "questions": [
   {
@@ -132,62 +132,55 @@
   },
   {
    "id": "q4",
-   "prompt": "Riconosci il passato remoto: abbina ogni forma del testo al passato prossimo.",
-   "promptHelp": "Erkenne das passato remoto: Verbinde jede Form aus dem Text mit dem passato prossimo.",
-   "explanation": "Il passato remoto racconta fatti finiti, come il passato prossimo. Nei testi letterari e storici è molto frequente. «Corsi a baciarle la mano»: correre verso un luogo → essere (sono corso).",
-   "explanationHelp": "Das passato remoto erzählt abgeschlossene Ereignisse wie das passato prossimo; in Literatur und Geschichtstexten ist es sehr häufig. „Corsi a …“: correre mit Richtung → essere (sono corso).",
-   "type": "matching",
-   "pairs": [
+   "prompt": "Riferisci con il discorso indiretto che cosa dicono le persone del testo.",
+   "evidence": "Coraggio Enrico! Studieremo insieme",
+   "promptHelp": "Gib in indirekter Rede wieder, was die Personen im Text sagen.",
+   "explanation": "Il verbo che introduce è al passato (ha chiesto, ha detto): il presente diventa imperfetto (siamo → erano, ho → aveva), il futuro diventa condizionale composto (studieremo → avrebbero studiato); «mio» diventa «suo».",
+   "explanationHelp": "Das einleitende Verb steht in der Vergangenheit: Präsens → imperfetto (siamo → erano, ho → aveva), Futur → condizionale composto (studieremo → avrebbero studiato); „mio“ wird zu „suo“.",
+   "type": "sentence_completion",
+   "items": [
     {
-     "id": "p1",
-     "left": "passarono",
-     "right": "sono passati"
+     "id": "s1",
+     "start": "Il maestro della seconda chiede: «Dunque, Enrico, siamo separati per sempre?» → Il maestro della seconda ha chiesto a Enrico",
+     "acceptedAnswers": [
+      "se erano separati per sempre",
+      "se fossero separati per sempre"
+     ],
+     "modelAnswer": "Il maestro della seconda ha chiesto a Enrico se erano separati per sempre.",
+     "require": [
+      "se erano|se fossero"
+     ]
     },
     {
-     "id": "p2",
-     "left": "mi condusse",
-     "right": "mi ha condotto"
+     "id": "s2",
+     "start": "La madre dice: «Studieremo insieme.» → La madre ha detto a Enrico che",
+     "acceptedAnswers": [
+      "avrebbero studiato insieme"
+     ],
+     "modelAnswer": "La madre ha detto a Enrico che avrebbero studiato insieme.",
+     "require": [
+      "avrebbero studiato"
+     ],
+     "hint": "futuro → condizionale composto"
     },
     {
-     "id": "p3",
-     "left": "mi disse",
-     "right": "mi ha detto"
-    },
-    {
-     "id": "p4",
-     "left": "mi fecero pena",
-     "right": "mi hanno fatto pena"
-    },
-    {
-     "id": "p5",
-     "left": "entrammo",
-     "right": "siamo entrati"
-    },
-    {
-     "id": "p6",
-     "left": "mi parve",
-     "right": "mi è sembrata"
-    },
-    {
-     "id": "p7",
-     "left": "corsi",
-     "right": "sono corso"
-    },
-    {
-     "id": "p8",
-     "left": "tornai",
-     "right": "sono tornato"
+     "id": "s3",
+     "start": "Enrico scrive: «Non ho più il mio maestro.» → Enrico ha scritto che",
+     "acceptedAnswers": [
+      "non aveva più il suo maestro"
+     ],
+     "modelAnswer": "Enrico ha scritto che non aveva più il suo maestro.",
+     "require": [
+      "aveva",
+      "suo"
+     ]
     }
-   ],
-   "distractors": [
-    "ho corso",
-    "siamo tornati"
    ]
   },
   {
    "id": "q5",
-   "prompt": "Anche tu scrivi una pagina di diario come Enrico (80–100 parole): il tuo primo giorno in una nuova scuola o in una nuova classe. Racconta che cosa hai visto, chi hai incontrato e che cosa hai provato. Usa il passato prossimo e l’imperfetto.",
-   "promptHelp": "Schreib auch du eine Tagebuchseite wie Enrico (80–100 Wörter, auf Italienisch): dein erster Tag an einer neuen Schule oder in einer neuen Klasse. Erzähle, was du gesehen hast, wen du getroffen hast und was du gefühlt hast. Verwende passato prossimo und imperfetto.",
+   "prompt": "Anche tu scrivi una pagina di diario come Enrico (80–100 parole): il tuo primo giorno in una nuova scuola o in una nuova classe. Racconta che cosa hai visto, chi hai incontrato e che cosa hai provato e confronta in una frase la tua giornata con quella di Enrico. Usa il passato prossimo e l’imperfetto.",
+   "promptHelp": "Schreib auch du eine Tagebuchseite wie Enrico (80–100 Wörter, auf Italienisch): dein erster Tag an einer neuen Schule oder in einer neuen Klasse. Erzähle, was du gesehen hast, wen du getroffen hast und was du gefühlt hast, und vergleiche deinen Tag in einem Satz mit dem von Enrico. Verwende passato prossimo und imperfetto.",
    "explanation": "Controlla: (1) data e forma del diario (prima persona, emozioni); (2) passato prossimo per i fatti, imperfetto per descrizioni e stati d’animo; (3) almeno un confronto con Enrico.",
    "explanationHelp": "Prüfe: (1) Datum und Tagebuchform (Ich-Form, Gefühle); (2) passato prossimo für Ereignisse, imperfetto für Beschreibungen und Gefühle; (3) mindestens ein Vergleich mit Enrico.",
    "type": "open_answer",
@@ -197,7 +190,7 @@
  ],
  "reading": {
   "title": "Edmondo De Amicis, «Cuore»: Il primo giorno di scuola (gekürzt, leicht bearbeitet)",
-  "text": "17, lunedì.\n\nOggi primo giorno di scuola. Passarono come un sogno quei tre mesi di vacanza in campagna! Mia madre mi condusse questa mattina alla Sezione Baretti a farmi iscrivere per la terza elementare: io pensavo alla campagna e andavo di mala voglia. Tutte le strade brulicavano di ragazzi; le due botteghe di libraio erano affollate di padri e di madri che compravano zaini, cartelle e quaderni, e davanti alla scuola si accalcava tanta gente che il bidello e la guardia civica facevano fatica a tenere sgombra la porta.\n\nVicino alla porta, mi sentii toccare una spalla: era il mio maestro della seconda, sempre allegro, coi suoi capelli rossi arruffati, che mi disse: «Dunque, Enrico, siamo separati per sempre?». Io lo sapevo bene; eppure mi fecero pena quelle parole. Entrammo a stento. Signore, signori, donne del popolo, operai, ufficiali, nonne, tutti coi ragazzi per una mano e i libretti di promozione nell’altra, riempivano la stanza d’entrata e le scale, facendo un ronzio che pareva d’entrare in un teatro. […]\n\nAlle dieci eravamo tutti in classe: cinquantaquattro: appena quindici o sedici dei miei compagni della seconda, fra i quali Derossi, quello che ha sempre il primo premio. Mi parve così piccola e triste la scuola pensando ai boschi, alle montagne dove passai l’estate! Anche ripensavo al mio maestro di seconda, così buono, che rideva sempre con noi. Il nostro maestro è alto, senza barba, coi capelli grigi e lunghi, e ha una ruga diritta sulla fronte; ha la voce grossa, e ci guarda tutti fisso, l’un dopo l’altro, come per leggerci dentro; e non ride mai.\n\nIo dicevo tra me: «Ecco il primo giorno. Ancora nove mesi. Quanti lavori, quanti esami mensili, quante fatiche!». Avevo proprio bisogno di trovar mia madre all’uscita, e corsi a baciarle la mano. Essa mi disse: «Coraggio, Enrico! Studieremo insieme». E tornai a casa contento. Ma non ho più il mio maestro, con quel sorriso buono e allegro, e non mi par più bella come prima la scuola.\n\n**Parole utili**\nbrulicare: essere pieno di persone che si muovono · la bottega di libraio: la libreria · accalcarsi: stare stretti in tanti · il bidello: chi lavora nella scuola e controlla le porte · sgombro: libero · arruffato: in disordine · a stento: con fatica · il libretto di promozione: il documento che dice che sei passato alla classe successiva · il ronzio: rumore continuo · mensile: di ogni mese"
+  "text": "17, lunedì.\n\nOggi primo giorno di scuola. Passarono come un sogno quei tre mesi di vacanza in campagna! Mia madre mi condusse questa mattina alla Sezione Baretti a farmi iscrivere per la terza elementare: io pensavo alla campagna e andavo di mala voglia. Tutte le strade brulicavano di ragazzi; le due botteghe di libraio erano affollate di padri e di madri che compravano zaini, cartelle e quaderni, e davanti alla scuola si accalcava tanta gente che il bidello e la guardia civica facevano fatica a tenere sgombra la porta.\n\nVicino alla porta, mi sentii toccare una spalla: era il mio maestro della seconda, sempre allegro, coi suoi capelli rossi arruffati, che mi disse: «Dunque, Enrico, siamo separati per sempre?». Io lo sapevo bene; eppure mi fecero pena quelle parole. Entrammo a stento. Signore, signori, donne del popolo, operai, ufficiali, nonne, serve, tutti coi ragazzi per una mano e i libretti di promozione nell’altra, riempivano la stanza d’entrata e le scale, facendo un ronzio che pareva d’entrare in un teatro. […]\n\nAlle dieci eravamo tutti in classe: cinquantaquattro: appena quindici o sedici dei miei compagni della seconda, fra i quali Derossi, quello che ha sempre il primo premio. Mi parve così piccola e triste la scuola pensando ai boschi, alle montagne dove passai l’estate! Anche ripensavo al mio maestro di seconda, così buono, che rideva sempre con noi, e piccolo, che pareva un nostro compagno, e mi rincresceva di non vederlo più là, coi suoi capelli rossi arruffati. Il nostro maestro è alto, senza barba, coi capelli grigi e lunghi, e ha una ruga diritta sulla fronte; ha la voce grossa, e ci guarda tutti fisso, l’un dopo l’altro, come per leggerci dentro; e non ride mai.\n\nIo dicevo tra me: «Ecco il primo giorno. Ancora nove mesi. Quanti lavori, quanti esami mensili, quante fatiche!». Avevo proprio bisogno di trovar mia madre all’uscita, e corsi a baciarle la mano. Essa mi disse: «Coraggio Enrico! Studieremo insieme». E tornai a casa contento. Ma non ho più il mio maestro, con quel sorriso buono e allegro, e non mi par più bella come prima la scuola.\n\n**Parole utili**\nbrulicare: essere pieno di persone che si muovono · la bottega di libraio: la libreria · accalcarsi: stare stretti in tanti · il bidello: chi lavora nella scuola e controlla le porte · sgombro: libero · arruffato: in disordine · a stento: con fatica · la serva: donna che lavorava in casa di una famiglia · il libretto di promozione: il documento che dice che sei passato alla classe successiva · il ronzio: rumore continuo · rincrescere: dispiacere · mensile: di ogni mese"
  },
  "reviewStatus": "unchecked"
 }

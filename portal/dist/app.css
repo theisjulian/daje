@@ -15821,3 +15821,15 @@ body:has(.ll-bar.is-schreib:not([hidden])) #listening-form .oa-zaehler { positio
 @media (min-width: 700px) {
   body.in-uebung:has(#listening-form.ex-dock > :is(.checkbar:not([hidden]), .focus-nav)) .kl-livebar { bottom: calc(var(--ex-leiste-h, 64px) + 10px); }
 }
+
+/* ===== Build 19 · Korrektur: Lückentabellen in schmalen Rahmen (N19-08) ===== */
+/* Tabellen mit höchstens drei Spalten (z. B. g-ecco3-nordsud-m1) passen ab etwa 270 px Rahmenbreite ohne Anschneiden:
+   weniger Innenabstand, schmalere Mindestbreite der Eingabefelder, Kopfzeile ohne Sperrung. Breitere Tabellen
+   (Konjugationen) bleiben wie bisher waagrecht scrollbar. */
+.tbl-wrap { container-type: inline-size; }
+@container (max-width: 420px) {
+  .fill-table:not(:has(th:nth-child(4))) :is(th, td) { padding: 6px 7px; }
+  .fill-table:not(:has(th:nth-child(4))) th { letter-spacing: 0.02em; }
+  .fill-table:not(:has(th:nth-child(4))) .gap.cell { min-width: 56px; }
+  .fill-table:not(:has(th:nth-child(4))) td:not(.tf-affix) { overflow-wrap: break-word; hyphens: auto; }
+}

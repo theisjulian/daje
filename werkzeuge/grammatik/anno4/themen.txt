@@ -4,7 +4,7 @@
 @thema risorgimento | Lehrplan · Kompetenzen und Themen |  | Primo incontro con il Risorgimento | 1
 #lehrplan Jgst. 11 · Themengebiete: erste Begegnung mit dem Risorgimento (Garibaldi, Spedizione dei Mille); passato remoto rezeptiv
 #regel
-**Leggere un testo di storia:** nei testi storici si usa spesso il **passato remoto**. In 11ª classe basta **riconoscerlo**.
+**Leggere un testo di storia:** nei testi storici si usa spesso il **passato remoto**. Per ora basta **riconoscerlo**.
 | partirono | partire | sono partiti |
 | sbarcarono | sbarcare | sono sbarcati |
 | vinsero | vincere | hanno vinto |
@@ -38,7 +38,7 @@ In pochi mesi i garibaldini conquistarono la Sicilia e poi passarono in Calabria
 - Le ricevettero in regalo dal re.
 * Un gruppo guidato da Nino Bixio le prese di notte, simulando un furto.
 >> se ne impadronì di notte, simulando un furto
-! «Simulare» = fare finta: il furto non era vero. || „Simulare“ = vortäuschen: Der Diebstahl war nicht echt.
+! «Simulando» (simulare) = facendo finta: il furto non era vero. || „Simulare“ = vortäuschen: Der Diebstahl war nicht echt.
 
 ?vf | Gli storici conoscono con precisione il numero dei Mille. || Richtig oder falsch? Die Historiker kennen die genaue Zahl der Tausend.
 falso
@@ -308,7 +308,7 @@ Zeilen: 12
 | la scorta | gli agenti che proteggono una persona |
 | i beni confiscati | case e terreni tolti ai mafiosi dallo Stato |
 | la legalità | il rispetto delle leggi |
-Nei testi di storia trovi spesso il **passato remoto** (_nacque, crebbero, fu ucciso_): in 11ª classe basta **riconoscerlo**.
+Nei testi di storia trovi spesso il **passato remoto** (_nacque, crebbero, fu ucciso_): per ora basta **riconoscerlo**.
 #regel-de
 **Über Legalität sprechen:** _la mafia / Cosa nostra / la camorra_ (kriminelle Organisationen), _il magistrato, il giudice_ (Richter, Staatsanwalt), _l’indagine_ (Ermittlung), _il processo, la condanna_ (Prozess, Verurteilung), _la scorta_ (Personenschutz), _i beni confiscati_ (beschlagnahmte Güter: Häuser und Land, die der Staat Mafiosi weggenommen hat), _la legalità_ (Rechtsstaatlichkeit, Achtung der Gesetze).
 In Geschichtstexten steht oft das **passato remoto** (_nacque, crebbero, fu ucciso_) – in Klasse 11 musst du es nur erkennen.
@@ -332,7 +332,7 @@ Oggi l’aeroporto di Palermo porta il nome dei due magistrati, e in moltissimi 
 - All’università, durante un esame di giurisprudenza.
 - Nel carcere dell’Asinara, dove lavoravano tutti e due.
 >> Si conobbero da ragazzi, durante le partite di calcio nel quartiere
-! All’università e nella magistratura si sono «ritrovati»: si conoscevano già. || An der Universität und in der Justiz haben sie sich „wiedergefunden“: Sie kannten sich schon.
+! All’università e nella magistratura «si ritrovarono»: si conoscevano già. || An der Universität und in der Justiz haben sie sich „wiedergefunden“: Sie kannten sich schon.
 
 ?mc | Perché il «pool antimafia» lavorava in squadra? || Warum arbeitete der „pool antimafia“ im Team?
 - Perché i magistrati erano troppo giovani per lavorare da soli.

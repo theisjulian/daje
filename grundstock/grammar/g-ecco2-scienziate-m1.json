@@ -107,9 +107,9 @@
   },
   {
    "id": "q3",
-   "prompt": "Che cosa è successo in quest’anno? Abbina.",
+   "prompt": "Abbina ogni anno a che cosa è successo.",
    "evidence": "Per questa scoperta nel 1986 ha ricevuto il premio Nobel per la medicina.",
-   "promptHelp": "Was geschah in diesem Jahr? Ordne zu.",
+   "promptHelp": "Ordne jedem Jahr zu, was geschehen ist.",
    "explanation": "Il premio Nobel l’ha ricevuto Rita Levi-Montalcini, non Margherita Hack.",
    "explanationHelp": "Den Nobelpreis bekam Rita Levi-Montalcini, nicht Margherita Hack.",
    "type": "matching",

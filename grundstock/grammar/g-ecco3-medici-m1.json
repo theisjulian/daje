@@ -54,7 +54,7 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 21,
-  "rule": "**Presentare un personaggio storico:**\n- nascita e morte: _è nato a … nel …, è morto a … nel …_\n- ruolo: _è stato un politico / un mecenate (= chi aiuta e paga artisti) / un poeta_\n- fatti importanti in ordine: _prima …, nel 1469 …, dopo …, alla fine …_\n- perché è importante oggi: _è considerato …, ancora oggi …_\nNei testi di storia trovi spesso il **passato remoto** (_fu, nacque, morì_): in 10ª classe basta riconoscerlo.",
+  "rule": "**Presentare un personaggio storico:**\n- nascita e morte: _è nato a … nel …, è morto a … nel …_\n- ruolo: _è stato un politico / un mecenate (= chi aiuta e paga artisti) / un poeta_\n- fatti importanti in ordine: _prima …, nel 1469 …, dopo …, alla fine …_\n- perché è importante oggi: _è considerato …, ancora oggi …_\nNei testi di storia trovi spesso il **passato remoto** (_fu, nacque, morì_): per ora basta riconoscerlo.",
   "ruleHelp": "**Eine historische Person vorstellen:** Geburt und Tod (_è nato a … nel …_), Rolle (_politico, mecenate_ = Förderer der Künste, _poeta_), wichtige Ereignisse der Reihe nach (_prima …, nel 1469 …, dopo …, alla fine …_), Bedeutung heute (_è considerato …, ancora oggi …_).\nIn Geschichtstexten steht oft das **passato remoto** (_fu, nacque, morì_) – in Klasse 10 musst du es nur erkennen."
  },
  "questions": [
@@ -121,7 +121,7 @@
    "prompt": "«Il Magnifico» era un soprannome speciale, dato solo a Lorenzo.",
    "evidence": "«Magnifico» era un titolo di cortesia per ogni uomo importante della città",
    "promptHelp": "Richtig oder falsch? „Il Magnifico“ war ein besonderer Beiname nur für Lorenzo.",
-   "explanation": "Falso. Nel testo: «“Magnifico” era un titolo di cortesia per ogni uomo importante della città».",
+   "explanation": "Falso. Nel testo: a quei tempi «Magnifico» era «un titolo di cortesia per ogni uomo importante della città».",
    "explanationHelp": "Falsch. Es war eine Höflichkeitsanrede für jeden wichtigen Mann der Stadt.",
    "type": "true_false",
    "answer": false

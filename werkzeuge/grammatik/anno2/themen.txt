@@ -59,10 +59,10 @@ falso
 Marta: Ragazzi, sabato prossimo {ci sarà*|c’era|c’è stata} la nostra sagra in cortile!
 Luca: Che bello! Domani io {porterò*|portavo|ho portato} le sedie dalla palestra.
 Sara: I miei nonni {verranno*|venivano|sono venuti} alle sette con la torta.
-Marta: Ok. {Si comincia*|Si cominciano|Comincia si} alle sei con la musica.
+Marta: Ok. {Si comincia*|Si cominciano|Si cominciamo} alle sei con la musica.
 Luca: E se piove? – Marta: Se piove, la festa {sarà*|era|è stata} in palestra.
 Sara: Marta, {potrai*|potevi|hai potuto} portare le casse per la musica sabato?
-Marta: Dopo la festa {si pulisce*|si puliscono|pulisce si} il cortile tutti insieme, va bene?
+Marta: Dopo la festa {si pulisce*|si puliscono|pulisce} il cortile, va bene?
 Luca: Secondo me {sarà*|era|è stata} una festa bellissima!
 ! Per un programma e per le previsioni si usa il futuro (ci sarà, porterò, verranno, sarà). «Si comincia», «si pulisce il cortile»: si impersonale, il verbo è al singolare (il cortile = singolare). || Für Programm und Vorhersagen steht das futuro. „Si comincia“: unpersönliches si, Verb im Singular.
 
@@ -77,9 +77,9 @@ Ancora oggi questa tradizione vive nelle sagre gastronomiche, dove tutto gira in
 **Parole utili:** popolare = Volks- · sacro = heilig · religiosa = religiös · il santo patrono = der Schutzheilige · il raccolto = die Ernte · la fiera = der Jahrmarkt · i festeggiamenti = die Feierlichkeiten · l’antichità = die Antike · i templi = die Tempel · il sagrato = der Kirchplatz · si celebravano = man feierte · il grano = das Getreide · la vendemmia = die Weinlese · si offrivano = man opferte · la comunità = die Gemeinschaft · gastronomiche = kulinarisch · gira intorno a = dreht sich um
 #quelle https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Sagra (festa) | Wikipedia (it.wikipedia.org) | 2026-07-29 | Text nach: Voce „Sagra (festa)“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. Juli 2026, Version 151822423: https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung und „Caratteristiche“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
 #pruefstand unchecked
-?frei | La tua classe vuole organizzare in piazza una piccola sagra con piatti tipici per la scuola partner italiana. Scrivi una mail alla sindaca o al sindaco (80–100 parole): chi siete, che cosa volete fare, quando e dove, che cosa vi serve. Fai almeno due domande gentili e usa il «Lei». || Deine Klasse möchte auf dem Marktplatz ein kleines Fest mit typischen Gerichten für die italienische Partnerschule organisieren. Schreib eine Mail an die Bürgermeisterin oder den Bürgermeister (80–100 Wörter, auf Italienisch): wer ihr seid, was ihr vorhabt, wann und wo, was ihr braucht. Stell mindestens zwei höfliche Fragen und sieze („Lei“).
+?frei | Durante lo scambio a Bologna la tua classe e la classe partner vogliono organizzare in piazza una piccola sagra con piatti tipici. Scrivi una mail al Comune di Bologna (alla sindaca o al sindaco) (80–100 parole): chi siete, che cosa volete fare, quando e dove, che cosa vi serve. Fai almeno due domande gentili e usa il «Lei». || Beim Austausch in Bologna wollen deine Klasse und die Partnerklasse auf einem Platz ein kleines Fest mit typischen Gerichten organisieren. Schreib eine Mail an die Stadt Bologna (an die Bürgermeisterin oder den Bürgermeister) (80–100 Wörter, auf Italienisch): wer ihr seid, was ihr vorhabt, wann und wo, was ihr braucht. Stell mindestens zwei höfliche Fragen und sieze („Lei“).
 Gentile Sindaca,
-siamo la classe 9B del liceo Galilei. Quest’anno vogliamo organizzare una piccola sagra per la nostra scuola partner di Bologna. Il 15 maggio prepareremo piatti tipici bavaresi e italiani; ci saranno anche musica e giochi per i bambini. La festa comincerà alle cinque del pomeriggio e finirà alle dieci di sera. Potremmo usare la piazza del mercato? Ci servirebbero anche dieci tavoli e venti panche. Potrebbe dirci a chi dobbiamo chiedere il permesso? La ringraziamo molto per il Suo aiuto.
+siamo la classe 9B di un Gymnasium di Monaco e siamo a Bologna per uno scambio con il nostro liceo partner. Insieme alla classe partner vogliamo organizzare una piccola sagra. Il 15 maggio prepareremo piatti tipici bavaresi e italiani; ci saranno anche musica e giochi per i bambini. La festa comincerà alle cinque del pomeriggio e finirà alle dieci di sera. Potremmo usare la piazza del mercato? Ci servirebbero anche dieci tavoli e venti panche. Potrebbe dirci a chi dobbiamo chiedere il permesso? La ringraziamo molto per il Suo aiuto.
 Cordiali saluti,
 la classe 9B
 Zeilen: 9
@@ -218,7 +218,7 @@ vero
 >> Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.
 ! Vero. Il laboratorio era nella sua camera da letto. || Richtig. Das Labor war in ihrem Schlafzimmer.
 
-?zuordnen | Che cosa è successo in quest’anno? Abbina. || Was geschah in diesem Jahr? Ordne zu.
+?zuordnen | Abbina ogni anno a che cosa è successo. || Ordne jedem Jahr zu, was geschehen ist.
 1945 = Margherita Hack si è laureata in fisica.
 1964 = Margherita Hack ha cominciato a dirigere l’Osservatorio di Trieste.
 1986 = Rita Levi-Montalcini ha ricevuto il premio Nobel.
@@ -258,13 +258,13 @@ Dal 1964 al 1987 ha diretto l’Osservatorio astronomico di Trieste: è stata la
 #pruefstand unchecked
 ?luecke | Prepari un’intervista immaginaria con le due scienziate. Completa le domande con il «Lei»: passato prossimo o imperfetto del verbo tra parentesi. || Du bereitest ein erfundenes Interview mit den beiden Wissenschaftlerinnen vor. Ergänze die Fragen in der Sie-Form („Lei“): passato prossimo oder imperfetto des Verbs in Klammern.
 Professoressa Levi-Montalcini, in quale città [è nata] (nascere)? – A Torino, nel 1909.
-Che cosa [ha studiato] (studiare) all’università? – Medicina.
-Dove [ha lavorato] (lavorare) dopo la guerra? – Negli Stati Uniti, a Saint Louis.
+Che cosa [ha studiato/studiava] (studiare) all’università? – Medicina.
+Dove [ha lavorato/lavorava] (lavorare) dopo la guerra? – Negli Stati Uniti, a Saint Louis.
 Che cosa [ha scoperto] (scoprire) negli anni Cinquanta? – L’NGF, una proteina delle cellule nervose.
 Professoressa Hack, che sport [faceva/ha fatto] (fare) da giovane? – Pallacanestro, salto in alto e salto in lungo.
 In che cosa [si è laureata] (laurearsi) nel 1945? – In fisica.
-Agli UFO [credeva] (credere)? – No, mai.
-! Con il «Lei» si usa la terza persona singolare: è nata, ha studiato. Fatti con una data → passato prossimo; abitudini (da giovane) e opinioni → imperfetto (faceva, credeva). Il participio con essere concorda: è nata, si è laureata. || Mit „Lei“ steht die 3. Person Singular. Ereignisse mit Datum → passato prossimo; Gewohnheiten (da giovane) und Meinungen → imperfetto. Bei essere passt sich das Partizip an: è nata, si è laureata.
+Agli UFO [credeva/ha creduto/ha mai creduto] (credere)? – No, mai.
+! Con il «Lei» si usa la terza persona singolare: è nata, ha studiato. Fatti con una data → passato prossimo; abitudini (da giovane) e opinioni → imperfetto (faceva, credeva). Il participio con essere concorda: è nata, si è laureata. Per un periodo lungo o un’opinione vanno bene anche l’altro tempo (studiava, lavorava, ha creduto). || Mit „Lei“ steht die 3. Person Singular. Ereignisse mit Datum → passato prossimo; Gewohnheiten (da giovane) und Meinungen → imperfetto. Bei essere passt sich das Partizip an: è nata, si è laureata. Bei einem längeren Zeitraum oder einer Meinung passt auch die andere Zeit (studiava, lavorava, ha creduto).
 
 %übung schwer | Intervista impossibile a una scienziata
 #text Due scienziate italiane (nach Wikipedia, bearbeitet)
@@ -357,7 +357,7 @@ Il 29 gennaio 1951 si è svolta la [prima] (1ª) edizione del Festival.
 Nel 1952 Nilla Pizzi è arrivata prima, [seconda] (2ª) e [terza] (3ª).
 Nel 1955 si è svolta la [quinta] (5ª) edizione del Festival.
 Nel 1977 si è svolta la [ventisettesima] (27ª) edizione: la prima al teatro Ariston.
-Nella nostra classifica di classe la canzone di Luca è arrivata all’[undicesimo] (11º) posto.
+Nella nostra classifica di classe la canzone di Luca è arrivata all’[undicesimo/all’undicesimo] (11º) posto.
 ! Da 1 a 10 gli ordinali sono irregolari (primo, secondo, terzo, quarto, quinto …); da 11 si aggiunge -esimo: undici → undicesimo, ventisette → ventisettesimo. L’ordinale concorda con il nome: la quinta edizione, all’undicesimo posto. || Bis 10 unregelmäßig, ab 11 mit -esimo; die Ordnungszahl richtet sich nach dem Nomen.
 
 %übung schwer | La classifica della nostra classe

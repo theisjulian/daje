@@ -1002,6 +1002,22 @@ async function step(name, fn) {
     }
   });
 
+  await step('Korrektur B19 (N19-08): Lückentabelle Lombardia/Calabria passt ohne Anschneiden in schmale Rahmen – 393×852, 375×667 (App), 820×1180 (Rahmen 358 px)', async () => {
+    for (const [app, vp] of [['hoch', { width: 393, height: 852 }], ['hoch', { width: 375, height: 667 }], ['', { width: 820, height: 1180 }]]) {
+      const { ctx, page } = await open({ app: app || undefined, viewport: vp });
+      await oeffne(page, 'g-ecco3-nordsud-m1');
+      const r = await page.evaluate(() => {
+        const w = document.querySelector('#listening-form .tbl-wrap');
+        const wr = w.getBoundingClientRect();
+        const cells = [...w.querySelectorAll('input.gap.cell')].map(i => { const b = i.getBoundingClientRect(); return { l: b.left, r: b.right, w: b.width }; });
+        return { frame: Math.round(wr.width), sw: w.scrollWidth, cw: w.clientWidth, wl: wr.left, wr: wr.right, cells };
+      });
+      assert.ok(r.sw <= r.cw + 1, `${vp.width}: Tabelle breiter als der Rahmen ${JSON.stringify(r)}`);
+      assert.ok(r.cells.length === 6 && r.cells.every(c => c.l >= r.wl - 0.5 && c.r <= r.wr + 0.5 && c.w >= 50), `${vp.width}: Eingabefeld angeschnitten ${JSON.stringify(r)}`);
+      await ctx.close();
+    }
+  });
+
   await browser.close();
   server.close();
   if (problems.length) console.log('Seitenfehler:\n  ' + problems.slice(0, 8).join('\n  '));

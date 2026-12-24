@@ -82,7 +82,8 @@ for (const id of [...NEU10, ...NEU11, ...Object.keys(ERSETZT)]) {
 {
   const p = byId('g-ecco3-romanzo-m1');
   ok(/De Amicis/.test(JSON.stringify(p.sources)) && /1908/.test(JSON.stringify(p.sources)), 'Cuore: Autor und Todesjahr genannt');
-  ok(p.questions.some(q => q.type === 'matching'), 'Cuore: Zuordnung passato remoto → passato prossimo');
+  // Build 19 (N19-18): passato remoto erst Jgst. 11 – die Zuordnung steht als Vorgriff in -m2 („Mehr Übung“)
+  ok(byId('g-ecco3-romanzo-m2').questions.some(q => q.type === 'matching'), 'Cuore: Zuordnung passato remoto → passato prossimo');
 }
 
 // Kl. 11 Legalität: Falcone/Borsellino und Libera; andare-Passiv

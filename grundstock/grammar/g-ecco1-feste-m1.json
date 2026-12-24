@@ -110,8 +110,8 @@
    "prompt": "Da dove viene il nome «Befana»?",
    "evidence": "il nome «Befana» viene proprio dalla parola «Epifania»",
    "promptHelp": "Woher kommt der Name „Befana“?",
-   "explanation": "«Feriae Augusti» è l’origine del nome «Ferragosto».",
-   "explanationHelp": "„Feriae Augusti“ gehört zu Ferragosto.",
+   "explanation": "Secondo molti, «feriae Augusti» è l’origine del nome «Ferragosto».",
+   "explanationHelp": "Nach verbreiteter Ansicht gehört „feriae Augusti“ zu Ferragosto.",
    "type": "single_choice",
    "options": [
     {
@@ -167,10 +167,10 @@
    "id": "q6",
    "prompt": "Chatti con Giulia, una ragazza di Bologna. Scegli la reazione giusta secondo il testo.",
    "promptHelp": "Du chattest mit Giulia aus Bologna. Wähle die passende Reaktion – nach dem Text.",
-   "explanation": "Hai ragione / sono d’accordo = l’altra persona dice una cosa giusta. Non sono d’accordo = dice una cosa sbagliata. Anch’io / Io no = rispondi a una frase con «io»: anch’io = faccio la stessa cosa, io no = non la faccio.",
-   "explanationHelp": "Hai ragione / sono d’accordo: Die andere Person hat recht. Non sono d’accordo: Sie sagt etwas Falsches. Anch’io / Io no: Antwort auf einen Satz mit „io“ (ich auch / ich nicht).",
+   "explanation": "Hai ragione / sono d’accordo = l’altra persona dice una cosa giusta o hai la stessa opinione. Non sono d’accordo = hai un’altra opinione. (Se l’altra persona dice un fatto sbagliato, rispondi: «Ma no, non è vero!») Anch’io / Io no = rispondi a una frase con «io»: anch’io = faccio la stessa cosa, io no = non la faccio.",
+   "explanationHelp": "Hai ragione / sono d’accordo: Die andere Person hat recht oder du bist derselben Meinung. Non sono d’accordo: Du bist anderer Meinung. (Bei einer falschen Tatsache sagt man: „Ma no, non è vero!“) Anch’io / Io no: Antwort auf einen Satz mit „io“ (ich auch / ich nicht).",
    "type": "gap_choice",
-   "text": "Giulia: «La Befana è una ragazza giovane e bella.» – Tu: «[[g1]]: è una donna molto vecchia.»\nGiulia: «Con l’Epifania finiscono le feste di Natale.» – Tu: «[[g2]]: “Epifania, tutte le feste porta via”.»\nGiulia: «Io a Ferragosto vado sempre al mare.» – Tu: «[[g3]]! Il mare mi piace tanto.»\nGiulia: «Il nome “Ferragosto” viene dal tedesco.» – Tu: «[[g4]]: secondo molti viene dal latino.»\nGiulia: «Io a Capodanno guardo sempre i fuochi d’artificio.» – Tu: «[[g5]]: io vado a letto presto.»",
+   "text": "Giulia: «Secondo me a Ferragosto è meglio restare in città.» – Tu: «[[g1]]: in città fa troppo caldo!»\nGiulia: «Con l’Epifania finiscono le feste di Natale.» – Tu: «[[g2]]: “Epifania, tutte le feste porta via”.»\nGiulia: «Io a Ferragosto vado sempre al mare.» – Tu: «[[g3]]! Il mare mi piace tanto.»\nGiulia: «Per me la Befana fa un po’ paura.» – Tu: «[[g4]]: è una vecchietta simpatica!»\nGiulia: «Io a Capodanno guardo sempre i fuochi d’artificio.» – Tu: «[[g5]]: io vado a letto presto.»",
    "gaps": [
     {
      "id": "g1",

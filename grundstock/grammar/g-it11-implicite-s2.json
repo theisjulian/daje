@@ -46,7 +46,7 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Approfondimento (il gerundio composto in 11ª classe basta riconoscerlo): trasforma la parte in corsivo in una frase con il gerundio (semplice o composto; _anche se_ → pur + gerundio).",
+   "prompt": "Approfondimento (il gerundio composto: per ora basta riconoscerlo): trasforma la parte in corsivo in una frase con il gerundio (semplice o composto; _anche se_ → pur + gerundio).",
    "promptHelp": "Vertiefung (das gerundio composto musst du in Klasse 11 nur erkennen): Forme den kursiven Teil in einen Gerundium-Satz um (einfach oder zusammengesetzt; _anche se_ → pur + Gerundium).",
    "explanation": "Stesso momento → gerundio semplice; azione precedente (aveva visto, era arrivata) → gerundio composto.",
    "explanationHelp": "Gleichzeitig → gerundio semplice; vorzeitig (aveva visto, era arrivata) → gerundio composto.",

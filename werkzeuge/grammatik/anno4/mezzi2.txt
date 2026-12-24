@@ -160,7 +160,7 @@ Si impara molto [viaggiato=>viaggiando].
 
 %übung schwer | Dalla frase esplicita al gerundio
 #pruefstand unchecked
-?ergaenzen | Approfondimento (il gerundio composto in 11ª classe basta riconoscerlo): trasforma la parte in corsivo in una frase con il gerundio (semplice o composto; _anche se_ → pur + gerundio). || Vertiefung (das gerundio composto musst du in Klasse 11 nur erkennen): Forme den kursiven Teil in einen Gerundium-Satz um (einfach oder zusammengesetzt; _anche se_ → pur + Gerundium).
+?ergaenzen | Approfondimento (il gerundio composto: per ora basta riconoscerlo): trasforma la parte in corsivo in una frase con il gerundio (semplice o composto; _anche se_ → pur + gerundio). || Vertiefung (das gerundio composto musst du in Klasse 11 nur erkennen): Forme den kursiven Teil in einen Gerundium-Satz um (einfach oder zusammengesetzt; _anche se_ → pur + Gerundium).
 _Siccome non aveva la patente_, Davide andava al lavoro in bici. | Non avendo la patente | Non avendo la patente, Davide andava al lavoro in bici.
 _Mentre aspettavo l’autobus_, ho letto le notizie sul cellulare. | Aspettando l’autobus | Aspettando l’autobus, ho letto le notizie sul cellulare.
 _Se usi meno la macchina_, inquini di meno. | Usando meno la macchina | Usando meno la macchina, inquini di meno.
