@@ -51,11 +51,12 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nIl testo promette un ingresso ufficiale per saltare la fila?",
-   "modelAnswer": "No.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Verspricht der Text einen offiziellen Eintritt ohne Anstehen?"
+   "type": "true_false",
+   "prompt": "Leggi il testo e rispondi alle domande.\nIl testo promette un ingresso ufficiale per saltare la fila.",
+   "answer": false,
+   "evidence": "Non sono previsti biglietti ufficiali per saltare la fila",
+   "promptHelp": "Lies den Text und beantworte die Fragen. Richtig oder falsch? Der Text verspricht einen offiziellen Eintritt ohne Anstehen.",
+   "explanation": "Falso. Nel testo: «Non sono previsti biglietti ufficiali per saltare la fila». Le visite seguono l’ordine di arrivo."
   },
   {
    "id": "q1r2",

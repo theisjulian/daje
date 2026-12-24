@@ -45,51 +45,80 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nQuale corso costa sessanta euro?",
+   "type": "short_answer",
+   "prompt": "Leggi il testo e rispondi alle domande con poche parole.\nQuale corso costa sessanta euro?",
+   "acceptedAnswers": [
+    "Officina Foto",
+    "Il corso A",
+    "Il corso Officina Foto",
+    "A"
+   ],
    "modelAnswer": "Officina Foto.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Welcher Kurs kostet sechzig Euro?"
+   "promptHelp": "Lies den Text und antworte mit wenigen Worten. Welcher Kurs kostet sechzig Euro?"
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quale corso si svolge il sabato?",
-   "promptHelp": "Welcher Kurs findet am Samstag statt?",
+   "acceptedAnswers": [
+    "Sguardi di sabato",
+    "Il laboratorio B",
+    "Il corso B",
+    "Il laboratorio Sguardi di sabato",
+    "B"
+   ],
    "modelAnswer": "Sguardi di sabato.",
-   "lines": 3
+   "promptHelp": "Welcher Kurs findet am Samstag statt?"
   },
   {
    "id": "q1r3",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quale corso permette di usare una macchina fotografica?",
-   "promptHelp": "In welchem Kurs kann man eine Kamera benutzen?",
+   "acceptedAnswers": [
+    "Officina Foto",
+    "Il corso A",
+    "Il corso Officina Foto",
+    "A"
+   ],
    "modelAnswer": "Officina Foto.",
-   "lines": 3
+   "promptHelp": "In welchem Kurs kann man eine Kamera benutzen?"
   },
   {
    "id": "q1r4",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quale corso comprende tre incontri?",
-   "promptHelp": "Welcher Kurs umfasst drei Treffen?",
+   "acceptedAnswers": [
+    "Sguardi di sabato",
+    "Il laboratorio B",
+    "Il corso B",
+    "Il laboratorio Sguardi di sabato",
+    "B"
+   ],
    "modelAnswer": "Sguardi di sabato.",
-   "lines": 3
+   "promptHelp": "Welcher Kurs umfasst drei Treffen?"
   },
   {
    "id": "q1r5",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quale gruppo può avere quindici partecipanti?",
-   "promptHelp": "Welche Gruppe kann fünfzehn Teilnehmende haben?",
+   "acceptedAnswers": [
+    "Sguardi di sabato",
+    "Il laboratorio B",
+    "Il gruppo di Sguardi di sabato",
+    "Il gruppo B",
+    "B"
+   ],
    "modelAnswer": "Sguardi di sabato.",
-   "lines": 3
+   "promptHelp": "Welche Gruppe kann fünfzehn Teilnehmende haben?"
   },
   {
    "id": "q1r6",
-   "type": "open_answer",
-   "prompt": "Officina Foto offre una prova gratuita?",
-   "promptHelp": "Bietet Officina Foto eine kostenlose Probestunde an?",
-   "modelAnswer": "No.",
-   "lines": 3
+   "type": "true_false",
+   "prompt": "Officina Foto offre una lezione di prova gratuita.",
+   "answer": false,
+   "evidence": "Non sono previste lezioni di prova gratuite",
+   "promptHelp": "Richtig oder falsch? Officina Foto bietet eine kostenlose Probestunde an.",
+   "explanation": "Falso. Nel testo: «Non sono previste lezioni di prova gratuite»."
   }
  ],
  "reading": {

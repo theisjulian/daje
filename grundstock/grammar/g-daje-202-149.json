@@ -45,27 +45,42 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nIl viaggio era una gara?",
-   "modelAnswer": "No, prevedeva tappe brevi e soste.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. War die Reise ein Wettrennen?"
+   "type": "true_false",
+   "prompt": "Leggi il testo e rispondi alle domande.\nIl viaggio era una gara.",
+   "answer": false,
+   "evidence": "Non era una corsa",
+   "promptHelp": "Lies den Text und beantworte die Fragen. Richtig oder falsch? Die Reise war ein Wettrennen.",
+   "explanation": "Falso. Nel testo: «Non era una corsa». Il programma prevedeva tappe brevi e molte soste."
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quanti accompagnatori c’erano?",
-   "promptHelp": "Wie viele Begleitpersonen waren dabei?",
+   "acceptedAnswers": [
+    "Due",
+    "2",
+    "Due accompagnatori",
+    "C’erano due accompagnatori",
+    "2 accompagnatori"
+   ],
    "modelAnswer": "Due.",
-   "lines": 3
+   "promptHelp": "Wie viele Begleitpersonen waren dabei?"
   },
   {
    "id": "q1r3",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "A che ora partiva normalmente il gruppo?",
-   "promptHelp": "Um wie viel Uhr fuhr die Gruppe normalerweise los?",
+   "acceptedAnswers": [
+    "Verso le nove",
+    "Alle nove",
+    "Verso le 9",
+    "Alle 9",
+    "Le nove",
+    "Verso le 9:00",
+    "Alle 9:00"
+   ],
    "modelAnswer": "Verso le nove.",
-   "lines": 3
+   "promptHelp": "Um wie viel Uhr fuhr die Gruppe normalerweise los?"
   },
   {
    "id": "q1r4",
@@ -93,11 +108,12 @@
   },
   {
    "id": "q1r7",
-   "type": "open_answer",
-   "prompt": "Nina si considera ormai un’atleta?",
-   "promptHelp": "Hält sich Nina inzwischen für eine Sportlerin?",
-   "modelAnswer": "No.",
-   "lines": 3
+   "type": "true_false",
+   "prompt": "Ormai Nina si considera un’atleta.",
+   "answer": false,
+   "evidence": "Non sono diventata un’atleta",
+   "promptHelp": "Richtig oder falsch? Nina hält sich inzwischen für eine Sportlerin.",
+   "explanation": "Falso. Nel testo: «Non sono diventata un’atleta». Ha però scoperto un modo di viaggiare che le piace."
   },
   {
    "id": "q1r8",

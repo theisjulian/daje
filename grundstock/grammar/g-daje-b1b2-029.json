@@ -101,11 +101,18 @@
   },
   {
    "id": "q1r8",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Chi accompagna Karim in biblioteca?",
-   "promptHelp": "Wer begleitet Karim in die Bibliothek?",
+   "acceptedAnswers": [
+    "Sua sorella",
+    "La sorella",
+    "La sua sorella",
+    "Con sua sorella",
+    "Va con sua sorella",
+    "Accompagna sua sorella"
+   ],
    "modelAnswer": "Sua sorella.",
-   "lines": 3
+   "promptHelp": "Wer begleitet Karim in die Bibliothek?"
   },
   {
    "id": "q1r9",

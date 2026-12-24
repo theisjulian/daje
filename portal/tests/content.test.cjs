@@ -515,3 +515,41 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   assert.ok(n >= 5, 'Deixis-Sätze gefunden: ' + n);
   console.log('D14-01 Umformungen: reject/require geprüft (' + n + ' Deixis-Sätze, Passiv mit Agens, Pronomen) passed.');
 }
+// Build 14 (D14-09): Leseverstehen mit Ein-Wort-Antwort wird ausgewertet (short_answer / true_false), nicht mehr offen.
+{
+  const { scoreAnswer } = require('../' + dir + '/content-contract.js');
+  const files = fs.readdirSync('../grundstock/grammar').filter(f => /^g-daje-(202|b1b2)-\d+\.json$/.test(f));
+  const fehler = [];
+  let sa = 0, tf = 0, offen = 0;
+  for (const f of files) {
+    const p = JSON.parse(fs.readFileSync('../grundstock/grammar/' + f, 'utf8'));
+    const v = validatePackage(p);
+    if (!v.ok) continue;
+    const text = p.reading?.text || '';
+    for (const q of v.value.questions) {
+      if (q.type === 'short_answer') {
+        sa++;
+        if (scoreAnswer(q, q.modelAnswer).got !== 1) fehler.push(f + ' ' + q.id + ': Musterlösung nicht angenommen');
+        if (scoreAnswer(q, 'xyz').got !== 0) fehler.push(f + ' ' + q.id + ': Unsinn angenommen');
+      } else if (q.type === 'true_false' && text) {
+        tf++;
+        if (q.evidence && !text.includes(q.evidence)) fehler.push(f + ' ' + q.id + ': Beleg nicht im Text');
+      } else if (q.type === 'open_answer' && /^g-daje-202-/.test(f) && q.modelAnswer && /^(sì|no|tu|lei|\S+)\.?$/i.test(q.modelAnswer.trim())) {
+        offen++;
+        fehler.push(f + ' ' + q.id + ': Ein-Wort-Antwort noch offen: ' + q.modelAnswer);
+      }
+    }
+  }
+  assert.deepEqual(fehler, [], fehler.join('\n'));
+  // Stichproben: Varianten
+  const g = id => validatePackage(JSON.parse(fs.readFileSync('../grundstock/grammar/' + id + '.json', 'utf8'))).value;
+  const q4 = g('g-daje-202-002').questions.find(q => q.id === 'q1r4');
+  assert.equal(q4.type, 'short_answer');
+  for (const a of ['Modena', 'a modena.', 'Karim vive a Modena']) assert.equal(scoreAnswer(q4, a).got, 1, a);
+  assert.equal(scoreAnswer(q4, 'A Ferrara').got, 0);
+  const t6 = g('g-daje-202-037').questions.find(q => q.id === 'q1r6');
+  assert.equal(t6.type, 'true_false');
+  assert.equal(t6.answer, false);
+  assert.ok(sa >= 45 && tf >= 12, 'umgewandelt: ' + sa + ' Kurzantworten, ' + tf + ' richtig/falsch');
+  console.log('D14-09 Leseverstehen: ' + sa + ' Kurzantworten mit Varianten, ' + tf + ' Richtig/Falsch mit Beleg geprüft passed.');
+}

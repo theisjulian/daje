@@ -45,19 +45,32 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nQuale parte del laboratorio seguirà Giada?",
+   "type": "short_answer",
+   "prompt": "Leggi il testo e rispondi alle domande con poche parole.\nQuale parte del laboratorio seguirà Giada?",
+   "acceptedAnswers": [
+    "Le storie",
+    "Delle storie",
+    "Si occuperà delle storie",
+    "Le storie per i bambini",
+    "La parte delle storie",
+    "Le storie e i racconti"
+   ],
    "modelAnswer": "Le storie.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Welchen Teil des Workshops wird Giada übernehmen?"
+   "promptHelp": "Lies den Text und antworte mit wenigen Worten. Welchen Teil des Workshops wird Giada übernehmen?"
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Dove ha conosciuto la responsabile?",
-   "promptHelp": "Wo hat Giada die Leiterin kennengelernt?",
+   "acceptedAnswers": [
+    "Alla festa della scuola",
+    "Durante la festa della scuola",
+    "Alla festa scolastica",
+    "A una festa della scuola",
+    "Alla festa della sua scuola"
+   ],
    "modelAnswer": "Alla festa della scuola.",
-   "lines": 3
+   "promptHelp": "Wo hat Giada die Leiterin kennengelernt?"
   },
   {
    "id": "q1r3",
@@ -69,19 +82,30 @@
   },
   {
    "id": "q1r4",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quante persone comprende il gruppo?",
-   "promptHelp": "Wie viele Personen gehören zur Gruppe?",
+   "acceptedAnswers": [
+    "Sei",
+    "6",
+    "Sei persone",
+    "6 persone"
+   ],
    "modelAnswer": "Sei.",
-   "lines": 3
+   "promptHelp": "Wie viele Personen gehören zur Gruppe?"
   },
   {
    "id": "q1r5",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quante studiano musica?",
-   "promptHelp": "Wie viele davon studieren Musik?",
+   "acceptedAnswers": [
+    "Due",
+    "2",
+    "Due persone",
+    "Due studiano musica",
+    "2 persone"
+   ],
    "modelAnswer": "Due.",
-   "lines": 3
+   "promptHelp": "Wie viele davon studieren Musik?"
   },
   {
    "id": "q1r6",
@@ -93,19 +117,29 @@
   },
   {
    "id": "q1r7",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Chi aiuterà a semplificarli?",
-   "promptHelp": "Wer wird helfen, sie zu vereinfachen?",
+   "acceptedAnswers": [
+    "La responsabile",
+    "La responsabile del centro",
+    "La responsabile del progetto"
+   ],
    "modelAnswer": "La responsabile.",
-   "lines": 3
+   "promptHelp": "Wer wird helfen, sie zu vereinfachen?"
   },
   {
    "id": "q1r8",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quando saranno gli incontri?",
-   "promptHelp": "Wann finden die Treffen statt?",
+   "acceptedAnswers": [
+    "Il sabato mattina",
+    "Sabato mattina",
+    "Il sabato",
+    "Di sabato mattina",
+    "Sabato"
+   ],
    "modelAnswer": "Il sabato mattina.",
-   "lines": 3
+   "promptHelp": "Wann finden die Treffen statt?"
   },
   {
    "id": "q1r9",
@@ -117,11 +151,12 @@
   },
   {
    "id": "q1r10",
-   "type": "open_answer",
-   "prompt": "Riceveranno denaro?",
-   "promptHelp": "Bekommen sie dafür Geld?",
-   "modelAnswer": "No.",
-   "lines": 3
+   "type": "true_false",
+   "prompt": "Giada e il gruppo riceveranno un compenso.",
+   "answer": false,
+   "evidence": "Non riceveremo un compenso",
+   "promptHelp": "Richtig oder falsch? Giada und die Gruppe bekommen eine Bezahlung.",
+   "explanation": "Falso. Nel testo: «Non riceveremo un compenso». Il centro fornirà i materiali e uno spazio per le prove."
   },
   {
    "id": "q1r11",
@@ -133,11 +168,12 @@
   },
   {
    "id": "q1r12",
-   "type": "open_answer",
-   "prompt": "Giada conosce la data del primo laboratorio?",
-   "promptHelp": "Kennt Giada schon das Datum des ersten Workshops?",
-   "modelAnswer": "No.",
-   "lines": 3
+   "type": "true_false",
+   "prompt": "Giada conosce già la data del primo laboratorio.",
+   "answer": false,
+   "evidence": "Non conosco ancora la data del primo laboratorio",
+   "promptHelp": "Richtig oder falsch? Giada kennt das Datum des ersten Workshops schon.",
+   "explanation": "Falso. Nel testo: «Non conosco ancora la data del primo laboratorio»."
   },
   {
    "id": "q1r13",
@@ -149,11 +185,16 @@
   },
   {
    "id": "q1r14",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Dove propone di incontrarsi domenica?",
-   "promptHelp": "Wo schlägt Giada vor, sich am Sonntag zu treffen?",
+   "acceptedAnswers": [
+    "In biblioteca",
+    "Nella biblioteca",
+    "In biblioteca domenica",
+    "Alla biblioteca"
+   ],
    "modelAnswer": "In biblioteca.",
-   "lines": 3
+   "promptHelp": "Wo schlägt Giada vor, sich am Sonntag zu treffen?"
   }
  ],
  "reading": {

@@ -45,51 +45,83 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nChi prepara una trasmissione il mercoledì?",
+   "type": "short_answer",
+   "prompt": "Leggi il testo e rispondi alle domande con poche parole.\nChi prepara una trasmissione il mercoledì?",
+   "acceptedAnswers": [
+    "Daria",
+    "Daria prepara una trasmissione",
+    "La prepara Daria"
+   ],
    "modelAnswer": "Daria",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Wer bereitet mittwochs eine Sendung vor?"
+   "promptHelp": "Lies den Text und antworte mit wenigen Worten. Wer bereitet mittwochs eine Sendung vor?"
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Chi suona il basso?",
-   "promptHelp": "Wer spielt Bass?",
+   "acceptedAnswers": [
+    "Karim",
+    "Karim suona il basso",
+    "Lo suona Karim"
+   ],
    "modelAnswer": "Karim",
-   "lines": 3
+   "promptHelp": "Wer spielt Bass?"
   },
   {
    "id": "q1r3",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Chi è nuova nel gruppo?",
-   "promptHelp": "Wer ist neu in der Gruppe?",
+   "acceptedAnswers": [
+    "Viola",
+    "Viola è nuova nel gruppo",
+    "È Viola"
+   ],
    "modelAnswer": "Viola",
-   "lines": 3
+   "promptHelp": "Wer ist neu in der Gruppe?"
   },
   {
    "id": "q1r4",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Dove vive Karim?",
-   "promptHelp": "Wo wohnt Karim?",
+   "acceptedAnswers": [
+    "A Modena",
+    "Modena",
+    "Vive a Modena",
+    "Abita a Modena",
+    "Karim vive a Modena",
+    "Karim abita a Modena"
+   ],
    "modelAnswer": "A Modena.",
-   "lines": 3
+   "promptHelp": "Wo wohnt Karim?"
   },
   {
    "id": "q1r5",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Che cosa vuole leggere Viola alla radio?",
-   "promptHelp": "Was möchte Viola im Radio vorlesen?",
+   "acceptedAnswers": [
+    "Uno dei suoi racconti",
+    "Un suo racconto",
+    "Uno dei suoi testi",
+    "Un suo testo",
+    "I suoi racconti",
+    "Un racconto",
+    "Un racconto breve",
+    "Uno dei suoi racconti brevi"
+   ],
    "modelAnswer": "Uno dei suoi racconti.",
-   "lines": 3
+   "promptHelp": "Was möchte Viola im Radio vorlesen?"
   },
   {
    "id": "q1r6",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Che cosa controlla Karim per la radio?",
-   "promptHelp": "Was überprüft Karim beim Radio?",
+   "acceptedAnswers": [
+    "Il volume",
+    "Volume",
+    "Controlla il volume"
+   ],
    "modelAnswer": "Il volume.",
-   "lines": 3
+   "promptHelp": "Was überprüft Karim beim Radio?"
   }
  ],
  "reading": {

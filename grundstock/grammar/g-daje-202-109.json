@@ -53,43 +53,62 @@
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
-   "prompt": "Rocco deve appendere subito i cartelloni?",
-   "promptHelp": "Muss Rocco die Plakate sofort aufhängen?",
-   "modelAnswer": "No.",
-   "lines": 3
+   "type": "true_false",
+   "prompt": "Rocco deve appendere subito i cartelloni.",
+   "answer": false,
+   "evidence": "non appenderli ancora",
+   "promptHelp": "Richtig oder falsch? Rocco soll die Plakate sofort aufhängen.",
+   "explanation": "Falso. Nel testo: «non appenderli ancora». Deve metterli vicino alla parete."
   },
   {
    "id": "q1r3",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Dove sono le forbici nuove?",
-   "promptHelp": "Wo ist die neue Schere?",
+   "acceptedAnswers": [
+    "Nella scatola blu",
+    "Scatola blu",
+    "La scatola blu",
+    "Sono nella scatola blu"
+   ],
    "modelAnswer": "Nella scatola blu.",
-   "lines": 3
+   "promptHelp": "Wo ist die neue Schere?"
   },
   {
    "id": "q1r4",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Dove lavorerà il gruppo di Emma?",
-   "promptHelp": "Wo wird Emmas Gruppe arbeiten?",
+   "acceptedAnswers": [
+    "Vicino alla finestra",
+    "Accanto alla finestra",
+    "Alla finestra",
+    "Lavorerà vicino alla finestra"
+   ],
    "modelAnswer": "Vicino alla finestra.",
-   "lines": 3
+   "promptHelp": "Wo wird Emmas Gruppe arbeiten?"
   },
   {
    "id": "q1r5",
-   "type": "open_answer",
-   "prompt": "La pianta va spostata?",
-   "promptHelp": "Muss die Pflanze umgestellt werden?",
-   "modelAnswer": "No.",
-   "lines": 3
+   "type": "true_false",
+   "prompt": "Rocco deve spostare la pianta.",
+   "answer": false,
+   "evidence": "Non spostare la pianta",
+   "promptHelp": "Richtig oder falsch? Rocco soll die Pflanze umstellen.",
+   "explanation": "Falso. Nel testo: «Non spostare la pianta». Lì riceve più luce."
   },
   {
    "id": "q1r6",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quali libri deve scegliere Rocco?",
-   "promptHelp": "Welche Bücher soll Rocco auswählen?",
+   "acceptedAnswers": [
+    "Quelli con le immagini grandi",
+    "I libri con le immagini grandi",
+    "Con le immagini grandi",
+    "Libri con immagini grandi",
+    "Quelli con immagini grandi",
+    "I libri con immagini grandi"
+   ],
    "modelAnswer": "Quelli con le immagini grandi.",
-   "lines": 3
+   "promptHelp": "Welche Bücher soll Rocco auswählen?"
   },
   {
    "id": "q1r7",
@@ -101,11 +120,12 @@
   },
   {
    "id": "q1r8",
-   "type": "open_answer",
-   "prompt": "È indispensabile finire tutto?",
-   "promptHelp": "Muss unbedingt alles fertig werden?",
-   "modelAnswer": "No, conta che tutti partecipino.",
-   "lines": 3
+   "type": "true_false",
+   "prompt": "È indispensabile finire tutto.",
+   "answer": false,
+   "evidence": "non preoccuparti se non finite tutto",
+   "promptHelp": "Richtig oder falsch? Es ist unbedingt nötig, alles fertig zu machen.",
+   "explanation": "Falso. Nel testo: «non preoccuparti se non finite tutto». Per Silvia conta che tutti partecipino."
   },
   {
    "id": "q1r9",
@@ -117,11 +137,16 @@
   },
   {
    "id": "q1r10",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Dove deve lasciare la chiave?",
-   "promptHelp": "Wo soll Rocco den Schlüssel abgeben?",
+   "acceptedAnswers": [
+    "Alla reception",
+    "In reception",
+    "La deve lasciare alla reception",
+    "Deve lasciarla alla reception"
+   ],
    "modelAnswer": "Alla reception.",
-   "lines": 3
+   "promptHelp": "Wo soll Rocco den Schlüssel abgeben?"
   }
  ],
  "reading": {

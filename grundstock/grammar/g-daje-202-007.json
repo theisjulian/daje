@@ -45,27 +45,46 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nDove si svolge lo scambio se piove?",
+   "type": "short_answer",
+   "prompt": "Leggi il testo e rispondi alle domande con poche parole.\nDove si svolge lo scambio se piove?",
+   "acceptedAnswers": [
+    "Nella sala verde",
+    "In sala verde",
+    "Sala verde",
+    "La sala verde"
+   ],
    "modelAnswer": "Nella sala verde.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Wo findet der Tausch statt, wenn es regnet?"
+   "promptHelp": "Lies den Text und antworte mit wenigen Worten. Wo findet der Tausch statt, wenn es regnet?"
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quando si registrano i racconti?",
-   "promptHelp": "Wann werden die Geschichten aufgenommen?",
+   "acceptedAnswers": [
+    "Il giovedì pomeriggio",
+    "Giovedì pomeriggio",
+    "Il giovedì",
+    "Giovedì",
+    "Di giovedì pomeriggio"
+   ],
    "modelAnswer": "Il giovedì pomeriggio.",
-   "lines": 3
+   "promptHelp": "Wann werden die Geschichten aufgenommen?"
   },
   {
    "id": "q1r3",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Fino a che ora resta aperta la sala studio il mercoledì?",
-   "promptHelp": "Bis wie viel Uhr ist der Lernraum mittwochs geöffnet?",
+   "acceptedAnswers": [
+    "Fino alle venti",
+    "Alle venti",
+    "Fino alle 20",
+    "Alle 20",
+    "Fino alle 20:00",
+    "Alle 20:00",
+    "Venti"
+   ],
    "modelAnswer": "Fino alle venti.",
-   "lines": 3
+   "promptHelp": "Bis wie viel Uhr ist der Lernraum mittwochs geöffnet?"
   },
   {
    "id": "q1r4",

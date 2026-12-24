@@ -45,19 +45,33 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nDove si svolgono le attività del mattino durante i lavori?",
+   "type": "short_answer",
+   "prompt": "Leggi il testo e rispondi alle domande con poche parole.\nDove si svolgono le attività del mattino durante i lavori?",
+   "acceptedAnswers": [
+    "Nella sala verde",
+    "In sala verde",
+    "Sala verde",
+    "La sala verde",
+    "Nella sala verde al piano terra",
+    "Nella sala verde, al piano terra",
+    "Al piano terra"
+   ],
    "modelAnswer": "Nella sala verde.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Wo finden die Vormittagsangebote während der Bauarbeiten statt?"
+   "promptHelp": "Lies den Text und antworte mit wenigen Worten. Wo finden die Vormittagsangebote während der Bauarbeiten statt?"
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quale corso serale continua online?",
-   "promptHelp": "Welcher Abendkurs läuft online weiter?",
+   "acceptedAnswers": [
+    "Il laboratorio di scrittura del giovedì",
+    "Il laboratorio di scrittura",
+    "Laboratorio di scrittura",
+    "Il laboratorio di scrittura del giovedì sera",
+    "Quello di scrittura"
+   ],
    "modelAnswer": "Il laboratorio di scrittura del giovedì.",
-   "lines": 3
+   "promptHelp": "Welcher Abendkurs läuft online weiter?"
   },
   {
    "id": "q1r3",
@@ -69,11 +83,17 @@
   },
   {
    "id": "q1r4",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Dove si restituiscono i libri dopo le diciassette?",
-   "promptHelp": "Wo gibt man die Bücher nach 17 Uhr zurück?",
+   "acceptedAnswers": [
+    "Nella cassetta accanto al cancello",
+    "Nella cassetta",
+    "La cassetta accanto al cancello",
+    "Accanto al cancello",
+    "Nella cassetta vicino al cancello"
+   ],
    "modelAnswer": "Nella cassetta accanto al cancello.",
-   "lines": 3
+   "promptHelp": "Wo gibt man die Bücher nach 17 Uhr zurück?"
   }
  ],
  "reading": {

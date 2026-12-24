@@ -45,19 +45,33 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nQuale forma è normale tra compagni di scuola?",
+   "type": "short_answer",
+   "prompt": "Leggi il testo e rispondi alle domande con poche parole.\nQuale forma è normale tra compagni di scuola?",
+   "acceptedAnswers": [
+    "Tu",
+    "Il tu",
+    "Si usa tu",
+    "Si usa il tu",
+    "Del tu",
+    "Si dà del tu"
+   ],
    "modelAnswer": "Tu.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Welche Anredeform ist unter Mitschülerinnen und Mitschülern normal?"
+   "promptHelp": "Lies den Text und antworte mit wenigen Worten. Welche Anredeform ist unter Mitschülerinnen und Mitschülern normal?"
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Con una persona sconosciuta in un ufficio, quale forma è spesso adatta all’inizio?",
-   "promptHelp": "Welche Anredeform passt bei einer unbekannten Person in einem Büro am Anfang oft?",
+   "acceptedAnswers": [
+    "Lei",
+    "Il Lei",
+    "Del Lei",
+    "Si usa Lei",
+    "Si usa il Lei",
+    "Si dà del Lei"
+   ],
    "modelAnswer": "Lei.",
-   "lines": 3
+   "promptHelp": "Welche Anredeform passt bei einer unbekannten Person in einem Büro am Anfang oft?"
   },
   {
    "id": "q1r3",
@@ -69,11 +83,15 @@
   },
   {
    "id": "q1r4",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quale domanda può proporre il passaggio al tu?",
-   "promptHelp": "Mit welcher Frage kann man vorschlagen, zum „tu“ überzugehen?",
+   "acceptedAnswers": [
+    "Possiamo darci del tu?",
+    "Possiamo darci del tu",
+    "«Possiamo darci del tu?»"
+   ],
    "modelAnswer": "Possiamo darci del tu?",
-   "lines": 3
+   "promptHelp": "Mit welcher Frage kann man vorschlagen, zum „tu“ überzugehen?"
   },
   {
    "id": "q1r5",
