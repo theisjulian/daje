@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parti in ordine: „Ich verstehe nicht, was die Stadtführerin sagt.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "La guida parla troppo veloce. Che cosa dici? Metti in ordine.",
+   "promptHelp": "Die Stadtführerin spricht zu schnell. Was sagst du? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -67,8 +67,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parti in ordine: „Alles, was du hier siehst, ist uralt.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Siete in un museo con oggetti molto antichi. Che cosa dice la guida? Metti in ordine.",
+   "promptHelp": "Ihr seid in einem Museum mit sehr alten Gegenständen. Was sagt die Führerin? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -91,8 +91,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parti in ordine: „Was mir an Rom gefällt, ist die Küche.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "– Che cosa ti piace di Roma? Rispondi con «ciò che»: la cucina. Metti in ordine.",
+   "promptHelp": "– Was gefällt dir an Rom? Antworte mit „ciò che“: das Essen. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -111,8 +111,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parti in ordine: „Erzähl mir alles, was du gesehen hast!“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Un amico è tornato da Roma. Chiedigli di raccontare tutto. Metti in ordine.",
+   "promptHelp": "Ein Freund ist aus Rom zurück. Bitte ihn, alles zu erzählen. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

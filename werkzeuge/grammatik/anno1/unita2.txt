@@ -217,7 +217,7 @@ Ti {piace*|piacciono} nuotare?
 ?luecke wortkasten | Completa con piace o piacciono. Due forme del riquadro non servono. || Ergänze mit piace oder piacciono. Zwei Formen im Kasten brauchst du nicht.
 – Ti [piace] la scuola?
 – Sì, mi [piace] molto. Mi [piacciono] soprattutto le lezioni di storia.
-– E la filosofia?
+– E la matematica?
 – No, non mi [piace]. E non mi [piacciono] i compiti!
 – Ti [piacciono] gli sport?
 – Sì, mi [piace] il basket e mi [piacciono] le partite di pallavolo.
@@ -413,6 +413,13 @@ E [queste] calze? Sono in cucina!
 (lampada) … è la mia lampada. | Questa | Questa è la mia lampada.
 (riviste) … sono le mie riviste. | Queste | Queste sono le mie riviste.
 
+%übung schwer | Un video della mia camera
+#pruefstand unchecked
+?frei | Fai un breve video della tua camera per un amico italiano. Scrivi il testo del video (40–60 parole) con questo, questa, questi e queste. || Du drehst für einen italienischen Freund ein kurzes Video von deinem Zimmer. Schreibe den Text für das Video (40–60 Wörter) mit questo, questa, questi und queste.
+Ciao Luca! Questa è la mia camera. Questo è il mio letto e questi sono i miei cuscini preferiti. Questa scrivania è nuova: è un regalo dei nonni. Queste foto sono del mio viaggio a Roma. E questi libri? Sono di mia sorella! Questo poster è il mio preferito. Ti piace la mia camera?
+Zeilen: 5
+! Controlla: (1) **Contenuto:** almeno sei cose della tua camera. (2) **Questo:** si accorda con il nome (questo letto, questa scrivania, questi libri, queste foto). (3) **Lingua:** è + singolare, sono + plurale. || Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deinem Zimmer. (2) **Questo:** passt sich dem Nomen an (questo letto, questa scrivania, questi libri, queste foto). (3) **Sprache:** è + Singular, sono + Plural.
+
 @thema preposizioni-articolate | 2 · La mia camera | Parte A | Le preposizioni articolate | 4
 #lehrplan Jgst. 8 · preposizioni articolate
 #regel
@@ -544,6 +551,13 @@ La giacca è (in + l’) [nell’]armadio (di + il) [del] corridoio.
 Ah no, il cellulare è (su + la) [sulla] sedia (in + la) [nella] cucina!
 Poi lo porto (a + la) [alla] nonna (in + il) [nel] salotto.
 
+%übung schwer | Dov’è il mio telefono? La camera in disordine
+#pruefstand unchecked
+?frei | La tua camera è in disordine. Scrivi un messaggio a tua madre o a tuo padre (40–60 parole): dove sono le tue cose? Usa almeno sei preposizioni articolate (sul, sulla, nel, nello, dalla …). || Dein Zimmer ist unordentlich. Schreib deiner Mutter oder deinem Vater eine Nachricht (40–60 Wörter): Wo sind deine Sachen? Verwende mindestens sechs Präpositionen mit Artikel (sul, sulla, nel, nello, dalla …).
+Mamma, la mia camera è un disastro! Le scarpe sono sotto il letto, i libri sono sul pavimento e la giacca è sulla sedia. Nel cassetto della scrivania ci sono i biscotti. Il gatto dorme nell’armadio, tra i miei vestiti. Il telefono è nello zaino, vicino alla porta. E le chiavi? Sono sul tavolo della cucina!
+Zeilen: 5
+! Controlla: (1) **Contenuto:** almeno sei cose e il posto dove sono. (2) **Preposizioni articolate:** su + il = sul, in + lo = nello, di + la = della, a + la = alla. (3) **Lingua:** è + singolare, sono + plurale. || Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge und wo sie sind. (2) **Präposition + Artikel:** su + il = sul, in + lo = nello, di + la = della, a + la = alla. (3) **Sprache:** è + Singular, sono + Plural.
+
 @thema possessivi-1 | 2 · La mia camera | Parte A | Gli aggettivi possessivi (1) | 5
 #lehrplan Jgst. 8 · Possessivbegleiter
 #regel
@@ -671,6 +685,13 @@ I nostri genitori dicono: «Ragazzi, (voi) [la vostra] camera è un caos!»
 (loro / casa / vicino) | La loro casa è vicino/La loro casa è vicina | La loro casa è vicina.
 (Giulia / zaino / pesante) | Il suo zaino è pesante | Il suo zaino è pesante.
 (io / amici / simpatici) | I miei amici sono simpatici | I miei amici sono simpatici.
+
+%übung schwer | La mia camera e le mie cose
+#pruefstand unchecked
+?frei | Descrivi la tua camera e le tue cose preferite (40–60 parole). Usa almeno sei possessivi (mio, mia, miei, mie, suo, sua …). || Beschreibe dein Zimmer und deine Lieblingssachen (40–60 Wörter). Verwende mindestens sechs Possessivbegleiter (mio, mia, miei, mie, suo, sua …).
+La mia camera è piccola, ma mi piace. Sul mio letto ci sono i miei cuscini colorati. La mia scrivania è vicino alla finestra: lì ci sono i miei libri e il mio computer. Le mie piante sono sulla finestra. Mio fratello ha la sua camera, ma i suoi giochi sono spesso nella mia!
+Zeilen: 5
+! Controlla: (1) **Contenuto:** almeno sei cose della tua camera. (2) **Possessivi:** con l’articolo (il mio letto, le mie piante); con i nomi di famiglia al singolare senza articolo (mio fratello). (3) **Lingua:** il possessivo si accorda con la cosa (la sua camera, i suoi giochi). || Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deinem Zimmer. (2) **Possessiv:** mit Artikel (il mio letto, le mie piante); bei Familienmitgliedern im Singular ohne Artikel (mio fratello). (3) **Sprache:** Das Possessiv richtet sich nach der Sache (la sua camera, i suoi giochi).
 
 @thema ire-andare | 2 · La mia camera | Parte B | I verbi in -ire e andare | 6
 #lehrplan Jgst. 8 · Präsens: andare und Verben auf -ire
@@ -919,27 +940,27 @@ vecchio | [vecchia] | [vecchi] | [vecchie]
 ! L’aggettivo concorda con il nome e c’è una volta sola. Di solito sta dopo il nome (una casa moderna); bello, ultimo e pochi altri stanno spesso prima (un bel posto, le ultime novità). || Das Adjektiv richtet sich nach dem Nomen und steht nur einmal. Meist steht es nach dem Nomen (una casa moderna); bello, ultimo und wenige andere stehen oft davor (un bel posto, le ultime novità).
 
 %übung schwer | Metti in ordine
-?ordnen | Metti le parole in ordine: „Filippo hat einen schwarzen Computer.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Descrivi il computer di Filippo: è nero. Metti in ordine. || Beschreibe Filippos Computer: Er ist schwarz. Bringe die Teile in die richtige Reihenfolge.
 Filippo
 ha
 un
 computer
 nero
 ! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
-?ordnen | Metti le parole in ordine: „Die Mädchen haben rote Schuhe.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Di che colore sono le scarpe delle ragazze? Rosse. Metti in ordine. || Welche Farbe haben die Schuhe der Mädchen? Rot. Bringe die Teile in die richtige Reihenfolge.
 Le ragazze
 hanno
 scarpe
 rosse
 ! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
-?ordnen | Metti le parole in ordine: „Das ist ein schöner Ort.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Sei in un posto che ti piace molto. Che cosa dici? Metti in ordine. || Du bist an einem Ort, der dir sehr gefällt. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Questo
 è
 un
 bel
 posto
 ! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
-?ordnen | Metti le parole in ordine: „Wir haben ein großes und helles Zimmer.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Descrivi la vostra camera: è grande e c’è molta luce. Metti in ordine. || Beschreibe euer Zimmer: Es ist groß, und es hat viel Licht. Bringe die Teile in die richtige Reihenfolge.
 Abbiamo
 una camera
 grande
@@ -978,28 +999,28 @@ Le scarpe sono [rossi=>rosse].
 
 @mehr aggettivi
 %übung mittel | Dove va l’aggettivo?
-?ordnen | Metti le parole in ordine: „Ich habe ein schönes rotes Fahrrad.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Presenta la tua bici: ti piace molto ed è rossa. Metti in ordine. || Stell dein Fahrrad vor: Es gefällt dir sehr und ist rot. Bringe die Teile in die richtige Reihenfolge.
 Ho
 una
 bella
 bici
 rossa.
 ! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
-?ordnen | Metti le parole in ordine: „Giulia ist ein sehr nettes Mädchen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Com’è Giulia? Rispondi: ti piace molto il suo carattere. Metti in ordine. || – Wie ist Giulia? Antworte: Du magst ihren Charakter sehr. Bringe die Teile in die richtige Reihenfolge.
 Giulia
 è
 una ragazza
 molto
 simpatica.
 ! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
-?ordnen | Metti le parole in ordine: „Die italienischen Schuhe sind schön.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | In un negozio guardi scarpe fatte in Italia. Ti piacciono. Che cosa dici? Metti in ordine. || Im Geschäft siehst du Schuhe aus Italien. Sie gefallen dir. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Le
 scarpe
 italiane
 sono
 belle.
 ! L’aggettivo concorda con il nome e di solito sta dopo (una bici rossa, una camera grande e luminosa); bello va prima (una bella bici, un bel posto). molto sta prima dell’aggettivo: molto simpatica. || Das Adjektiv richtet sich nach dem Nomen und steht meist danach (una bici rossa); bello steht davor (una bella bici, un bel posto). molto steht vor dem Adjektiv: molto simpatica.
-?ordnen | Metti le parole in ordine: „Wir wohnen in einem gelben Haus.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Dove abitate? Rispondi: la vostra casa è gialla. Metti in ordine. || – Wo wohnt ihr? Antworte: Euer Haus ist gelb. Bringe die Teile in die richtige Reihenfolge.
 Abitiamo
 in
 una

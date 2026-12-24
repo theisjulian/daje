@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in ordine: „Bevor ich schlafen gehe, lese ich ein bisschen.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Che cosa fai la sera prima di dormire? Rispondi: leggi un po’. Metti in ordine.",
+   "promptHelp": "Was machst du abends vor dem Schlafen? Antworte: Du liest ein bisschen. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti in ordine: „Ich bin hinausgegangen, ohne den Regenschirm mitzunehmen.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Ieri sei uscito e poi ha piovuto: non avevi l’ombrello. Racconta. Metti in ordine.",
+   "promptHelp": "Gestern bist du rausgegangen, dann hat es geregnet: Du hattest keinen Schirm dabei. Erzähle. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -95,8 +95,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti in ordine: „Nach dem Abendessen schauen wir einen Film.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Prima cenate, poi guardate un film. Usa «dopo». Metti in ordine.",
+   "promptHelp": "Zuerst esst ihr zu Abend, dann schaut ihr einen Film. Verwende „dopo“. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -119,8 +119,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti in ordine: „Ich gehe in den Park, um meine Freunde zu treffen.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "– Perché vai al parco? Rispondi: incontri i tuoi amici. Metti in ordine.",
+   "promptHelp": "– Warum gehst du in den Park? Antworte: Du triffst deine Freunde. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -143,8 +143,8 @@
   },
   {
    "id": "q5",
-   "prompt": "Metti in ordine: „Anstatt zu schlafen, hört sie Musik.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "È tardi, ma la tua amica non dorme: ascolta la musica. Usa «invece di». Metti in ordine.",
+   "promptHelp": "Es ist spät, aber deine Freundin schläft nicht: Sie hört Musik. Verwende „invece di“. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

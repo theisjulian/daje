@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-comparativo-s4",
+ "title": "Due città a confronto",
+ "language": "it",
+ "level": "A2",
+ "description": "Il comparativo · Due città a confronto · livello difficile.",
+ "topics": [
+  "Il comparativo",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, 3 · Roma ed Europa · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "3 · Roma ed Europa",
+   "section": "Parte A"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Komparativ (più / meno … di / che, così … come), unregelmäßige Formen"
+ },
+ "grammar": {
+  "topic": "ecco2-comparativo",
+  "topicTitle": "Il comparativo",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 24,
+  "rule": "| **più** … **di** | + | _Roma è **più** grande **di** Milano._ |\n| **meno** … **di** | – | _Il treno è **meno** caro **dell’**aereo._ |\n| (così) … **come** / (tanto) … **quanto** | = | _Luca è alto **come** Sara. Luca è alto **quanto** Sara._ |\n**di** (+ articolo: del, della, dell’, dei, delle …) prima di un **nome** o di un **pronome**: _più alto **di** me, più lungo **del** Tevere_.\n**che** quando confrontiamo\n- due aggettivi: _La piazza è più lunga **che** larga._\n- due verbi: _È più facile leggere **che** parlare._\n- due quantità: _In classe ci sono più ragazze **che** ragazzi._\n- e prima di una preposizione: _Fa più caldo a Roma **che** a Monaco._\n**Forme speciali:**\n| buono → **migliore** | cattivo → **peggiore** | grande → **maggiore** | piccolo → **minore** |\nAvverbi: bene → **meglio**, male → **peggio**.\n_Questa pizza è **migliore** dell’altra._ (aggettivo) · _Qui si mangia **meglio**._ (avverbio) · _il fratello **maggiore**, la sorella **minore**_ (età)",
+  "ruleHelp": "Komparativ: **più … di** (mehr), **meno … di** (weniger), **(così) … come / (tanto) … quanto** (genauso … wie). Das deutsche „als“ heißt meistens **di** (mit Artikel: del, della …), nämlich vor Nomen und Pronomen.\n**che** steht, wenn man zwei Adjektive, zwei Verben oder zwei Mengen vergleicht, und vor einer Präposition: _più a Roma **che** a Monaco_.\nUnregelmäßig: **migliore** (besser, Adjektiv), **peggiore** (schlechter), **maggiore** (älter / größer), **minore** (jünger / kleiner); Adverbien: **meglio**, **peggio**. Nie _più migliore_ oder _più meglio_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Confronta la tua città con una città italiana che conosci, da un viaggio o da un film (60–80 parole). Usa più … di, meno … di, (così) … come e più … che. Scrivi solo cose che sai o la tua opinione (secondo me …).",
+   "promptHelp": "Vergleiche deine Stadt mit einer italienischen Stadt, die du von einer Reise oder aus einem Film kennst (60–80 Wörter). Verwende più … di, meno … di, (così) … come und più … che. Schreib nur, was du weißt, oder deine Meinung (secondo me …).",
+   "explanation": "Controlla: (1) **Contenuto:** almeno quattro confronti e alla fine la tua preferenza. (2) **Di o che:** più grande di Monaco (due nomi), più caldo a Roma che a Monaco (due luoghi con preposizione). (3) **Uguaglianza:** (così) buona come. (4) **Fatti:** solo cose vere o la tua opinione con «secondo me».",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens vier Vergleiche und am Ende deine Vorliebe. (2) **Di oder che:** più grande di Monaco (zwei Nomen), più caldo a Roma che a Monaco (zwei Orte mit Präposition). (3) **Gleichheit:** (così) buona come. (4) **Fakten:** nur Wahres oder deine Meinung mit „secondo me“.",
+   "type": "open_answer",
+   "modelAnswer": "Io abito a Monaco, ma l’anno scorso sono stata a Roma con la mia famiglia. Roma è più grande di Monaco e anche più antica. D’estate a Roma fa più caldo che a Monaco. Secondo me, Monaco è meno rumorosa di Roma e il traffico è meno caotico. La pizza a Roma è buona come la pizza di Napoli? Non lo so! Tutte e due le città sono belle, ma per le vacanze preferisco Roma.",
+   "lines": 8
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

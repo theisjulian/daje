@@ -52,7 +52,7 @@ Alle sei torna a casa.
 Alle otto si fa la doccia.
 Alle dieci si mette il pigiama.
 Alle dieci e mezza si addormenta.
-?ordnen | Metti le parole in ordine: „Wir amüsieren uns am Strand.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Siete al mare con gli amici e state benissimo. Che cosa fate? Metti in ordine. || Ihr seid mit Freunden am Meer und es geht euch super. Was macht ihr? Bringe die Teile in die richtige Reihenfolge.
 Ci
 divertiamo
 in
@@ -361,20 +361,20 @@ alcune gite | qualche gita | qualche gita
 
 @mehr riflessivi
 %übung mittel | La mia mattina
-?ordnen | Metti le parole in ordine: „Ich stehe um sieben Uhr auf.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – A che ora ti alzi la mattina? Rispondi: alle sette. Metti in ordine. || – Um wie viel Uhr stehst du morgens auf? Antworte: um sieben. Bringe die Teile in die richtige Reihenfolge.
 Mi
 alzo
 alle
 sette.
-?ordnen | Metti le parole in ordine: „Wascht ihr euch die Hände?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | È ora di pranzo. Chiedi ai bambini: e le mani? Metti in ordine. || Es ist Zeit zum Mittagessen. Frag die Kinder: Und die Hände? Bringe die Teile in die richtige Reihenfolge.
 Vi
 lavate
 le mani?
-?ordnen | Metti le parole in ordine: „Am Sonntag ruhen wir uns aus.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | La domenica non andate a scuola e non lavorate. Che cosa fate? Metti in ordine. || Sonntags habt ihr keine Schule und arbeitet nicht. Was macht ihr? Bringe die Teile in die richtige Reihenfolge.
 La domenica
 ci
 riposiamo.
-?ordnen | Metti le parole in ordine: „Paola zieht sich nicht schnell an.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Paola esce sempre tardi di casa. Perché? Metti in ordine. || Paola kommt immer spät aus dem Haus. Warum? Bringe die Teile in die richtige Reihenfolge.
 Paola
 non
 si

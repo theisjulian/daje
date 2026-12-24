@@ -47,12 +47,12 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi i possessivi (con o senza articolo).",
-   "promptHelp": "Ergänze die Possessivbegleiter (mit oder ohne Artikel).",
+   "prompt": "Scrivi i possessivi (con o senza articolo). Tra parentesi trovi chi possiede: io, noi, di Giulia …",
+   "promptHelp": "Ergänze die Possessivbegleiter (mit oder ohne Artikel). In Klammern steht, wem etwas gehört.",
    "explanation": "sua madre (parente al singolare), ma i suoi fratelli (plurale) e la sua famiglia.",
    "explanationHelp": "sua madre (Verwandte Singular), aber i suoi fratelli (Plural) und la sua famiglia.",
    "type": "gap_fill",
-   "text": "Giulia presenta (ihre) [[g1]] famiglia.\n(ihr) [[g2]] padre si chiama Paolo e (ihre) [[g3]] madre Laura.\n(ihre) [[g4]] fratelli sono gemelli.\n(ihr) [[g5]] nonno abita in campagna.\n(unsere) [[g6]] famiglia è piccola, dice Marco.\n(meine) [[g7]] zia abita a Roma.\n(meine) [[g8]] cugine vengono a trovarci.\n(ihr, Plural) [[g9]] cane si chiama Bobo.",
+   "text": "Giulia presenta (di Giulia) [[g1]] famiglia.\n(di Giulia) [[g2]] padre si chiama Paolo e (di Giulia) [[g3]] madre Laura.\n(di Giulia) [[g4]] fratelli sono gemelli.\n(di Giulia) [[g5]] nonno abita in campagna.\n(noi) [[g6]] famiglia è piccola, dice Marco.\n(Marco: io) [[g7]] zia abita a Roma.\n(Marco: io) [[g8]] cugine vengono a trovarci.\n(dei fratelli di Giulia) [[g9]] cane si chiama Bobo.",
    "gaps": [
     {
      "id": "g1",

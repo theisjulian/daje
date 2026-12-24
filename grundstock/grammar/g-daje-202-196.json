@@ -47,7 +47,7 @@
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il dialogo con i nomi dati. Usa ogni parola una volta. Due parole non servono.",
-   "text": "A: Hai visto il [[g1]] del festival?\nB: Sì, l’ho letto stamattina. Ci sono due [[g2]] interessanti.\nA: Il primo comincia alle cinque. Lo prenoto per tutti e due?\nB: Sì, grazie. E le [[g3]] per il [[g4]]? Le porti tu?\nA: Le porto io. I [[g5]] invece li ha Sara.\nB: Allora le telefono e le chiedo di arrivare un po’ prima.\nA: Bene. Ti va di mangiare qualcosa dopo?\nB: Volentieri, ma non voglio tornare tardi. Domani mi alzo presto.\nA: Possiamo prendere una [[g6]] e dividerla. Tu preferisci quella con le [[g7]]?\nB: Sì. Se il locale è pieno, compriamo due [[g8]] e li mangiamo nel [[g9]].\nA: D’accordo. Ci vediamo davanti all’[[g10]] alle quattro e mezza.\nB: Aspetta, a quell’ora sono ancora sul bus. Facciamo alle quattro e quarantacinque?\nA: Va bene. Ti mando un [[g11]] quando arrivo.\nB: Perfetto. Se incontri Sara, dille che ho trovato il suo [[g12]]. Glielo restituisco domani.",
+   "text": "A: Hai visto il [[g1]] del festival?\nB: Sì, l’ho letto stamattina. Ci sono due [[g2]] interessanti.\nA: Il primo comincia alle cinque. Lo prenoto per tutti e due?\nB: Sì, grazie. E le [[g3]] per il [[g4]]? Le porti tu?\nA: Le porto io. I [[g5]] invece li ha Sara.\nB: Allora le telefono e le chiedo di arrivare un po’ prima.\nA: Bene. Ti va di mangiare qualcosa dopo?\nB: Volentieri, ma non voglio tornare tardi. Domani mi alzo presto.\nA: Possiamo prendere una [[g6]] e dividerla. Tu preferisci quella con le [[g7]]?\nB: Sì. Se il locale è pieno, compriamo due [[g8]] e li mangiamo nel [[g9]].\nA: D’accordo. Ci vediamo davanti all’[[g10]] alle quattro e mezza.\nB: Aspetta, a quell’ora sono ancora sul bus. Facciamo alle quattro e quarantacinque?\nA: Va bene. Ti mando un [[g11]] quando arrivo.\nB: Perfetto. Se incontri Sara, dille che ho trovato il suo [[g12]]. Domani lo porto a scuola.",
    "gaps": [
     {
      "id": "g1",
@@ -129,5 +129,6 @@
     "fotografia"
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

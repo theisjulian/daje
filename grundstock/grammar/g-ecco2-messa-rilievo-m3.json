@@ -41,14 +41,14 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 23,
-  "rule": "In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte della frase.\n**1. È … che …**\n- _**È** Giulia **che** ha telefonato._ · _**È** a Napoli **che** abita mia zia._\n- Con i pronomi il verbo cambia: _**Sono io** che lav**o** i piatti._ · _**Sei tu** che scegl**i**._ · _**Siete voi** che offr**ite**._\n**2. L’oggetto all’inizio + pronome**\n| _La torta, **l’**ho fatta io._ | lo, la, li, le |\n| _A Sara, **le** ho telefonato ieri._ (soprattutto nel parlato) | gli, le |\n| _Della festa, **ne** parliamo dopo._ | ne |\n| _A Napoli, **ci** vado domani._ | ci |\n**3. I pronomi tonici:** _**A me** piacciono i gialli, **a lei** no._\n**4. Il soggetto dopo il verbo:** _Offro **io**!_ · _Stasera cucina **Luca**._",
-  "ruleHelp": "So hebt man im Italienischen etwas hervor:\n**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha telefonato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che lavo i piatti. Siete voi che offrite._\n**2. Linksversetzung:** Das Objekt steht vorn und wird durch ein Pronomen wieder aufgenommen: _La torta, l’ho fatta io._ (Die Torte, die habe ich gemacht.) _A Sara, le ho telefonato._ (mit gli/le vor allem gesprochen; geschrieben meist _A Sara ho telefonato._) · _Della festa, ne parliamo dopo._\n**3. Betonte Pronomen:** _A me piacciono …, a lei no._ **4. Subjekt nach dem Verb:** _Offro io!_ (Ich lade ein!)\nIm Deutschen betont man meist nur mit der Stimme; im Italienischen ändert man die Wortstellung."
+  "rule": "In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte della frase.\n**1. È … che …**\n- _**È** Giulia **che** ha telefonato._ · _**È** a Napoli **che** abita mia zia._\n- Con i pronomi il verbo cambia: _**Sono io** che lav**o** i piatti._ · _**Sei tu** che scegl**i**._ · _**Siete voi** che offr**ite**._\n- Al passato si dice spesso anche: _**È stato** Marco **a** rompere la finestra._ (= È Marco che ha rotto la finestra.)\n**2. L’oggetto all’inizio + pronome**\n| _La torta, **l’**ho fatta io._ | lo, la, li, le |\n| _A Sara, **le** ho telefonato ieri._ (soprattutto nel parlato) | gli, le |\n| _Della festa, **ne** parliamo dopo._ | ne |\n| _A Napoli, **ci** vado domani._ | ci |\n**3. I pronomi tonici:** _**A me** piacciono i gialli, **a lei** no._\n**4. Il soggetto dopo il verbo:** _Offro **io**!_ · _Stasera cucina **Luca**._",
+  "ruleHelp": "So hebt man im Italienischen etwas hervor:\n**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha telefonato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che lavo i piatti. Siete voi che offrite._ In der Vergangenheit oft: _È stato Marco a rompere la finestra._ (Marco war es, der …)\n**2. Linksversetzung:** Das Objekt steht vorn und wird durch ein Pronomen wieder aufgenommen: _La torta, l’ho fatta io._ (Die Torte, die habe ich gemacht.) _A Sara, le ho telefonato._ (mit gli/le vor allem gesprochen; geschrieben meist _A Sara ho telefonato._) · _Della festa, ne parliamo dopo._\n**3. Betonte Pronomen:** _A me piacciono …, a lei no._ **4. Subjekt nach dem Verb:** _Offro io!_ (Ich lade ein!)\nIm Deutschen betont man meist nur mit der Stimme; im Italienischen ändert man die Wortstellung."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in ordine: „Mir gefällt Rock, meinem Bruder nicht.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "A te piace il rock, a tuo fratello no. Metti in rilievo le persone. Metti in ordine.",
+   "promptHelp": "Dir gefällt Rock, deinem Bruder nicht. Hebe die Personen hervor. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti in ordine: „Diesen Film, den habe ich schon zweimal gesehen.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "– Conosci questo film? – Sì, due volte! Metti in rilievo «questo film». Metti in ordine.",
+   "promptHelp": "– Kennst du diesen Film? – Ja, zweimal! Hebe „questo film“ hervor. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -95,8 +95,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti in ordine: „Nach Mailand will ich fahren (nicht woandershin).“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Vuoi andare a Milano, non in un’altra città. Metti in rilievo «a Milano». Metti in ordine.",
+   "promptHelp": "Du willst nach Mailand, in keine andere Stadt. Hebe „a Milano“ hervor. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -119,8 +119,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti in ordine: „Darüber sprechen wir nach der Stunde.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Durante la lezione un compagno ti fa una domanda. Rispondi: dopo! Metti in rilievo «di questo». Metti in ordine.",
+   "promptHelp": "Während der Stunde stellt dir ein Mitschüler eine Frage. Antworte: später! Hebe „di questo“ hervor. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -143,8 +143,8 @@
   },
   {
    "id": "q5",
-   "prompt": "Metti in ordine: „Ich bin es, der das Eis bezahlt.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Al bar offri tu il gelato. Metti in rilievo «io». Metti in ordine.",
+   "promptHelp": "In der Eisdiele lädst du ein. Hebe „io“ hervor. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

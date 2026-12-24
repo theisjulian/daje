@@ -93,7 +93,7 @@ attrazione > l
 [La] Mole Antonelliana è [il] simbolo della città.
 [Lo] stadio è grande.
 [L’]amica di Marco abita in centro.
-[Il] parco Valentino è bellissimo.
+[Il] parco del Valentino è bellissimo.
 [La] piazza è importante per [la] città.
 [Lo] zaino di Anna è in classe.
 [L’]industria del cioccolato è famosa.
@@ -157,7 +157,7 @@ Ecco [lo=>il] ponte sul Po.
 ?fehler | Nel testo ci sono otto articoli sbagliati. Correggili. || In diesem Text sind acht Artikel falsch. Korrigiere sie.
 [Il=>Lo] stadio di Torino è molto grande.
 [La=>L’] amica di Paolo si chiama Chiara.
-Vicino al fiume c’è [lo=>il] parco Valentino.
+Vicino al fiume c’è [lo=>il] parco del Valentino.
 [Il=>La] città è bella di sera.
 [Lo=>Il] ponte è vecchio.
 In piazza c’è anche [la=>l’] edicola di Franco.
@@ -351,6 +351,13 @@ Voi [mangiamo=>mangiate] spesso la pizza?
 Mia madre [cuciniamo=>cucina] molto bene.
 Io [aspetti=>aspetto] la tua email!
 ! Prima chiediti chi fa l’azione: io → -o, mio padre → -a, io e mio fratello = noi → -iamo. || Zuerst klären, wer handelt: io → -o, mio padre → -a, io e mio fratello = noi → -iamo.
+
+%übung schwer | Il mio profilo per la classe di scambio
+#pruefstand unchecked
+?frei | Crei il tuo profilo per la classe italiana di scambio. Scrivi 40–60 parole: dove abiti, che lingue parli, che cosa ascolti, guardi o studi volentieri. Alla fine fai una domanda alla classe. Usa almeno cinque verbi in -are. || Du erstellst dein Profil für die italienische Austauschklasse. Schreibe 40–60 Wörter: wo du wohnst, welche Sprachen du sprichst, was du gern hörst, anschaust oder lernst. Stell am Ende der Klasse eine Frage. Verwende mindestens fünf Verben auf -are.
+Ciao! Mi chiamo Lena e abito a Ratisbona con la mia famiglia. Parlo tedesco e inglese, e adesso studio l’italiano. Ascolto spesso musica pop e il sabato guardo un film con mia sorella. Con i miei amici gioco a pallavolo. E voi? Dove abitate? Che cosa studiate a scuola? Aspetto i vostri messaggi!
+Zeilen: 5
+! Controlla: (1) **Contenuto:** dove abiti, che lingue parli, il tuo tempo libero e una domanda alla classe. (2) **Verbi in -are:** almeno cinque, con la desinenza giusta (io abito, noi parliamo, voi abitate). (3) **Lingua:** soggetto e verbo vanno d’accordo; attenzione a giocare (tu giochi, noi giochiamo). || Prüfe selbst: (1) **Inhalt:** wo du wohnst, welche Sprachen du sprichst, deine Freizeit und eine Frage an die Klasse. (2) **Verben auf -are:** mindestens fünf, mit der richtigen Endung (io abito, noi parliamo, voi abitate). (3) **Sprache:** Subjekt und Verb passen zusammen; Achtung bei giocare (tu giochi, noi giochiamo).
 
 @thema essere-stare | 1 · La città | Parte A | I verbi essere e stare | 3
 #lehrplan Jgst. 8 · Präsens: essere, stare
@@ -872,24 +879,24 @@ Marco sta male. (bene) | non sta male, sta bene | No, Marco non sta male, sta be
 ! Prima no, poi la frase con non, poi la frase giusta. || Erst no, dann der Satz mit non, dann die richtige Information.
 
 %übung schwer | Metti in ordine
-?ordnen | Metti le parole in ordine: „Giulia wohnt nicht in Turin.“ || Bringe die Wörter in die richtige Reihenfolge: „Giulia wohnt nicht in Turin.“
+?ordnen | – Giulia abita a Torino? Rispondi di no. Metti in ordine. || – Wohnt Giulia in Turin? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 Giulia
 non
 abita
 a
 Torino
-?ordnen | Metti le parole in ordine: „Nein, ich spreche kein Englisch.“ || Bringe die Wörter in die richtige Reihenfolge: „Nein, ich spreche kein Englisch.“
+?ordnen | – Parli inglese? Rispondi di no. Metti in ordine. || – Sprichst du Englisch? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 No,
 non
 parlo
 inglese
-?ordnen | Metti le parole in ordine: „Die Jungen sind heute nicht in der Schule.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | È domenica. – I ragazzi sono a scuola oggi? Rispondi. Metti in ordine. || Es ist Sonntag. Sind die Jungen heute in der Schule? Antworte. Bringe die Teile in die richtige Reihenfolge.
 Oggi
 i ragazzi
 non
 sono
 a scuola
-?ordnen | Metti le parole in ordine: „Wir nehmen nicht den Bus.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Andate a scuola a piedi. Che cosa non fate? Metti in ordine. || Ihr geht zu Fuß zur Schule. Was macht ihr nicht? Bringe die Teile in die richtige Reihenfolge.
 Noi
 non
 prendiamo
@@ -919,6 +926,13 @@ Prendi il tram? (la bici) | No, non prendo il tram. Prendo la bici | No, non pre
 Guardate la TV? (un film) | No, non guardiamo la TV. Guardiamo un film | No, non guardiamo la TV. Guardiamo un film.
 Studi tedesco? (italiano) | No, non studio tedesco. Studio italiano | No, non studio tedesco. Studio italiano.
 ! Rispondi con io (domanda con tu) o con noi (domanda con voi). || Antworte mit io (Frage mit tu) oder mit noi (Frage mit voi).
+
+%übung schwer | Vero o falso? Il gioco «Non sono io!»
+#pruefstand unchecked
+?frei | Scrivi un piccolo testo su di te (40–60 parole): almeno tre frasi con non. Per giocare in classe: una frase è falsa. Leggi il testo a una compagna o a un compagno: indovina quale frase è falsa? || Schreibe einen kurzen Text über dich (40–60 Wörter): mindestens drei Sätze mit non. Zum Spielen in der Klasse: Ein Satz ist falsch. Lies den Text einer Mitschülerin oder einem Mitschüler vor: Wer errät den falschen Satz?
+Mi chiamo Paul e abito a Monaco. Non abito in centro, abito vicino a un parco. Parlo tedesco e inglese, ma non parlo francese. Non prendo l’autobus: vado a scuola in bici. Ascolto musica rock, non ascolto musica classica. Il sabato non studio, gioco a calcio!
+Zeilen: 5
+! Controlla: (1) **Contenuto:** sei o sette frasi su di te, una è falsa. (2) **Non:** sta sempre prima del verbo (non parlo, non abito). (3) **Lingua:** verbi al presente con la desinenza giusta. || Prüfe selbst: (1) **Inhalt:** sechs oder sieben Sätze über dich, einer ist falsch. (2) **Non:** steht immer vor dem Verb (non parlo, non abito). (3) **Sprache:** Verben im Präsens mit der richtigen Endung.
 
 @thema articolo-indeterminativo | 1 · La città | Parte A | L’articolo indeterminativo (un, uno, una, un’) | 7
 #lehrplan Jgst. 8 · unbestimmter Artikel
@@ -1047,6 +1061,13 @@ C’è … (scuola) | una scuola | C’è una scuola.
 C’è … (studente) | uno studente | C’è uno studente.
 C’è … (università) | un’università | C’è un’università.
 ! Pensa al genere e alla prima lettera. || Denk an das Geschlecht und den Anfangsbuchstaben.
+
+%übung schwer | Che cosa c’è nel tuo quartiere?
+#pruefstand unchecked
+?frei | Scrivi un messaggio a un amico italiano (40–60 parole): che cosa c’è nel tuo quartiere? Che cosa non c’è? Usa un, uno, una e un’. || Schreib einem italienischen Freund eine Nachricht (40–60 Wörter): Was gibt es in deinem Viertel? Was gibt es nicht? Verwende un, uno, una und un’.
+Ciao Marco! Nel mio quartiere c’è un parco con un piccolo lago. C’è una scuola, un’edicola e uno stadio. Vicino a casa mia c’è un bar e c’è anche una pizzeria. Non c’è un ospedale, ma c’è una farmacia. E nel tuo quartiere che cosa c’è? C’è uno zoo?
+Zeilen: 5
+! Controlla: (1) **Contenuto:** almeno sei luoghi, anche una cosa che non c’è. (2) **Articolo:** uno davanti a s + consonante e z (uno stadio, uno zoo), un’ davanti a vocale femminile (un’edicola). (3) **Lingua:** c’è + singolare. || Prüfe selbst: (1) **Inhalt:** mindestens sechs Orte, auch etwas, das es nicht gibt. (2) **Artikel:** uno vor s + Konsonant und z (uno stadio, uno zoo), un’ vor weiblichem Vokal (un’edicola). (3) **Sprache:** c’è + Singular.
 
 @thema plurale | 1 · La città | Parte B | Il plurale: articolo e nome | 8
 #lehrplan Jgst. 8 · Singular/Plural der Substantive
@@ -1188,6 +1209,13 @@ L’amico abita a Roma. → … | Gli amici abitano a Roma | Gli amici abitano a
 Lo studente parla inglese. → … | Gli studenti parlano inglese | Gli studenti parlano inglese.
 ! Cambia articolo, nome, verbo e aggettivo. || Artikel, Nomen, Verb und Adjektiv ändern sich.
 
+%übung schwer | La mia città: che cosa c’è?
+#pruefstand unchecked
+?frei | Scrivi un breve testo sulla tua città o sul tuo paese per la classe italiana (40–60 parole). Usa ci sono e almeno sei nomi al plurale con l’articolo (i negozi, le strade, gli alberi …). || Schreibe für die italienische Klasse einen kurzen Text über deine Stadt oder deinen Ort (40–60 Wörter). Verwende ci sono und mindestens sechs Nomen im Plural mit Artikel (i negozi, le strade, gli alberi …).
+La mia città non è grande, ma è bella. In centro ci sono tanti negozi e due cinema. Le strade sono strette e ci sono molte biciclette. Vicino al fiume ci sono i parchi: lì giocano i bambini e gli studenti fanno sport. Ci sono anche tre musei e due stazioni. E nella vostra città?
+Zeilen: 5
+! Controlla: (1) **Contenuto:** almeno sei cose della tua città. (2) **Plurale:** -o → -i, -a → -e, -e → -i; articolo giusto (i parchi, gli studenti, le strade). (3) **Lingua:** ci sono + plurale, c’è + singolare. || Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deiner Stadt. (2) **Plural:** -o → -i, -a → -e, -e → -i; richtiger Artikel (i parchi, gli studenti, le strade). (3) **Sprache:** ci sono + Plural, c’è + Singular.
+
 @thema ere-presente | 1 · La città | Parte B | I verbi in -ere al presente | 9
 #lehrplan Jgst. 8 · Präsens: regelmäßige Verben
 #regel
@@ -1312,6 +1340,13 @@ noi | [parliamo] | [leggiamo] | [scriviamo]
 voi | [parlate] | [leggete] | [scrivete]
 loro | [parlano] | [leggono] | [scrivono]
 
+%übung schwer | Un messaggio a Giulia: la mia mattina
+#pruefstand unchecked
+?frei | Scrivi un messaggio a Giulia (40–60 parole): come vai a scuola, che cosa leggi o scrivi, che cosa vedi dalla finestra della classe? Usa almeno cinque verbi in -ere (prendere, leggere, scrivere, vedere, rispondere …). || Schreib Giulia eine Nachricht (40–60 Wörter): Wie kommst du zur Schule, was liest oder schreibst du, was siehst du aus dem Klassenfenster? Verwende mindestens fünf Verben auf -ere (prendere, leggere, scrivere, vedere, rispondere …).
+Ciao Giulia! La mattina prendo l’autobus alle sette e mezza. Sull’autobus leggo un libro o scrivo messaggi. Dalla finestra della mia classe vedo un parco e un fiume. Il pomeriggio mio fratello e io prendiamo la bici. E tu? Prendi l’autobus anche tu? Che cosa leggi in questi giorni? Rispondi presto!
+Zeilen: 5
+! Controlla: (1) **Contenuto:** come vai a scuola, che cosa fai sull’autobus o in classe, una domanda a Giulia. (2) **Verbi in -ere:** almeno cinque, con la desinenza giusta (io prendo, tu leggi, noi prendiamo). (3) **Lingua:** articoli giusti (l’autobus, la bici). || Prüfe selbst: (1) **Inhalt:** wie du zur Schule kommst, was du im Bus oder in der Klasse machst, eine Frage an Giulia. (2) **Verben auf -ere:** mindestens fünf, mit der richtigen Endung (io prendo, tu leggi, noi prendiamo). (3) **Sprache:** richtige Artikel (l’autobus, la bici).
+
 @thema ce-ci-sono | 1 · La città | Parte B | C’è e ci sono | 10
 #lehrplan Jgst. 8 · deiktische Elemente: c’è / ci sono im Kontrast zu è / sono
 #regel
@@ -1379,7 +1414,7 @@ Vicino alla scuola [c’è] una biblioteca.
 Nel quartiere San Salvario [ci sono] molti ristoranti.
 [C’è] anche un mercato, il sabato.
 Purtroppo [non c’è] una piscina.
-Vicino al fiume [c’è] il parco Valentino.
+Vicino al fiume [c’è] il parco del Valentino.
 Nel parco [ci sono] tanti alberi e una pista per le bici.
 [Non ci sono] negozi di sport, ma [c’è] un cinema.
 La sera in piazza [ci sono] tanti ragazzi.
@@ -1433,24 +1468,24 @@ Non [c’è] il mare, ma [c’è] un lago.
 
 @mehr non
 %übung mittel | Costruisci le frasi negative
-?ordnen | Metti le parole in ordine: „Ich wohne nicht in Rom, ich wohne in Turin.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Un amico dice: «Tu abiti a Roma, vero?» Ma tu abiti a Torino. Rispondi. Metti in ordine. || Ein Freund glaubt, du wohnst in Rom. Du wohnst aber in Turin. Antworte. Bringe die Teile in die richtige Reihenfolge.
 Non
 abito
 a Roma,
 abito
 a Torino.
-?ordnen | Metti le parole in ordine: „Marco ist heute nicht in der Schule.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Marco è malato e resta a casa. Che cosa dici? Metti in ordine. || Marco ist krank und bleibt zu Hause. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Oggi
 Marco
 non
 è
 a scuola.
-?ordnen | Metti le parole in ordine: „Sprecht ihr kein Deutsch?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Due turisti non capiscono le tue domande. Chiedi se parlano tedesco (domanda con «non»). Metti in ordine. || Zwei Touristen verstehen deine Fragen nicht. Frag, ob sie kein Deutsch sprechen (Frage mit „non“). Bringe die Teile in die richtige Reihenfolge.
 Voi
 non
 parlate
 tedesco?
-?ordnen | Metti le parole in ordine: „Nein, wir hören keine Musik.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Ascoltate musica quando studiate? Rispondi di no. Metti in ordine. || – Hört ihr Musik, wenn ihr lernt? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 No,
 noi
 non

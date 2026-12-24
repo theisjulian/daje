@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-date-storiche-s4",
+ "title": "La linea del tempo della mia vita",
+ "language": "it",
+ "level": "A2",
+ "description": "Date e anni nella storia · La linea del tempo della mia vita · livello difficile.",
+ "topics": [
+  "Date e anni nella storia",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, 3 · Roma ed Europa · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "3 · Roma ed Europa",
+   "section": "Parte A"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Jahreszahlen, Jahrhunderte und Zeitangaben in der Geschichte"
+ },
+ "grammar": {
+  "topic": "ecco2-date-storiche",
+  "topicTitle": "Date e anni nella storia",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 44,
+  "rule": "**Gli anni** si leggono come numeri normali e si scrivono in una sola parola: _1796 = millesettecentonovantasei_, _1504 = millecinquecentoquattro_, _2010 = duemiladieci_. Attenzione all’accento: _milleduecentotrenta**tré**_.\n| **nel** + anno | _**Nel** 1954 è cominciata la televisione in Italia._ (davanti a vocale: **nell’**8 d.C., **nell’**Ottocento) |\n| **il** + giorno + mese + anno | _**il** 4 novembre 1966_ (ma: _il **primo** maggio_) |\n| **dal** … **al** … | _**dal** 1955 **al** 1965_ |\n| … anni **fa** | _duecento anni **fa**_ |\n| **a.C.** / **d.C.** | avanti Cristo / dopo Cristo: _nel 509 a.C._ |\n**I secoli** hanno due nomi:\n| il Duecento = il XIII (tredicesimo) secolo | il Trecento = il XIV (quattordicesimo) secolo |\n| il Quattrocento = il XV (quindicesimo) secolo | il Cinquecento = il XVI (sedicesimo) secolo |\n| il Seicento = il XVII (diciassettesimo) secolo | il Settecento = il XVIII (diciottesimo) secolo |\n| l’Ottocento = il XIX (diciannovesimo) secolo | il Novecento = il XX (ventesimo) secolo |\n_Il 1478 è un anno del Quattrocento, cioè del quindicesimo secolo. Oggi siamo nel ventunesimo (XXI) secolo._\n**Numeri romani:** I = 1, V = 5, X = 10: XIII = 13, XIV = 14, XV = 15, XIX = 19, XX = 20, XXI = 21.",
+  "ruleHelp": "**Jahreszahlen** liest man wie normale Zahlen und schreibt sie in einem Wort: 1796 = _millesettecentonovantasei_ (nicht wie im Deutschen „siebzehnhundert…“).\n„Im Jahr 1954“ = **nel** 1954 (vor Vokal: nell’8 d.C., nell’Ottocento); Datum mit **il**: _il 4 novembre 1966_ (ohne Präposition, nicht „al“); „von … bis“ = **dal … al**; „vor 200 Jahren“ = _duecento anni **fa**_ (fa steht hinten!). a.C. = v. Chr., d.C. = n. Chr.\n**Jahrhunderte:** _il Quattrocento_ = die 1400er-Jahre = _il quindicesimo secolo_ (15. Jahrhundert), _il Novecento_ = _il ventesimo secolo_ (20. Jahrhundert). Jahrhunderte schreibt man oft mit römischen Zahlen: _il XX secolo_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi la linea del tempo della tua vita (50–70 parole): quando sei nato o nata, quando hai cominciato la scuola, quando hai fatto qualcosa per la prima volta … Usa nel, dal, il + data.",
+   "promptHelp": "Schreibe den Zeitstrahl deines Lebens (50–70 Wörter): wann du geboren bist, wann du in die Schule gekommen bist, wann du etwas zum ersten Mal gemacht hast … Verwende nel, dal, il + Datum.",
+   "explanation": "Controlla: (1) **Contenuto:** almeno sei momenti della tua vita, in ordine. (2) **Date:** nel + anno (nel 2014), il + giorno + mese + anno (il 3 marzo 2011), dal + anno per una cosa che continua oggi (dal 2024 studio). (3) **Lingua:** passato prossimo per i fatti, presente con dal.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Stationen deines Lebens, in der richtigen Reihenfolge. (2) **Daten:** nel + Jahr (nel 2014), il + Tag + Monat + Jahr (il 3 marzo 2011), dal + Jahr für etwas, das bis heute andauert (dal 2024 studio). (3) **Sprache:** passato prossimo für Ereignisse, Präsens mit dal.",
+   "type": "open_answer",
+   "modelAnswer": "Sono nata il 3 marzo 2011 a Passau. Nel 2014 la mia famiglia è andata ad abitare a Monaco. Nel 2017 ho cominciato la scuola elementare. Il 12 luglio 2019 è nato mio fratello Felix. Dal 2021 vado al Gymnasium e dal 2024 studio l’italiano. Nel 2025 ho fatto il mio primo viaggio in Italia, a Verona.",
+   "lines": 6
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

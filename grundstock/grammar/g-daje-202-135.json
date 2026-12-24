@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-135",
- "title": "Il cortile della mia infanzia (2)",
+ "title": "Il cortile della mia infanzia: e tu?",
  "language": "it",
  "level": "A2",
- "description": "L’imperfetto · Il cortile della mia infanzia (2) · livello difficile.",
+ "description": "L’imperfetto · Il cortile della mia infanzia: e tu? · livello difficile.",
  "topics": [
   "L’imperfetto",
   "Grammatik"
@@ -46,14 +46,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Racconta l’infanzia di due sorelle: noi. I vicini e la nonna restano gli stessi.",
-   "modelAnswer": "Quando eravamo piccole, abitavamo in un edificio con un cortile grande. Non c’erano automobili nel cortile e noi bambini avevamo molto spazio. Ogni pomeriggio scendevamo dopo i compiti e chiamavamo gli amici dalle finestre. Nostra nonna sedeva su una panchina e parlava con i vicini. Alcune persone coltivavano piante in vecchi vasi; altre riparavano oggetti davanti alle cantine. Noi portavamo un quaderno e disegnavamo quello che vedevamo. Ci piacevano soprattutto le biciclette, perché ogni ruota aveva forme difficili da riprodurre.\nD’estate restavamo fuori fino a tardi. Inventavamo giochi, dividevamo il cortile in piccoli territori e cambiavamo le regole quando arrivava qualcuno di nuovo. Se litigavamo, la nonna ci ascoltava e ci chiedeva di spiegare il problema. Non decideva subito chi aveva ragione. Una sera un vicino ha portato un vecchio proiettore e ha appeso un telo bianco. Abbiamo guardato fotografie del quartiere e abbiamo riconosciuto alcuni luoghi. Prima del nostro palazzo c’era un giardino: per noi era una scoperta. Da quella sera abbiamo cominciato a chiedere storie agli adulti. Oggi il cortile è cambiato, ma quando torniamo riconosciamo ancora la panchina. Ci ricorda un tempo in cui una piccola avventura poteva cominciare proprio sotto casa.",
-   "lines": 15,
-   "promptHelp": "Erzähle die Kindheit von zwei Schwestern in der Form „noi“. Die Nachbarn und die Großmutter bleiben dieselben."
+   "prompt": "Leggi il ricordo della ragazza. Poi racconta un tuo ricordo d’infanzia (60–80 parole): dove abitavi, con chi giocavi, che cosa facevi di solito? Racconta anche una cosa speciale che è successa una volta.",
+   "promptHelp": "Lies die Erinnerung des Mädchens. Erzähle dann eine eigene Kindheitserinnerung (60–80 Wörter): Wo hast du gewohnt, mit wem hast du gespielt, was hast du normalerweise gemacht? Erzähle auch etwas Besonderes, das einmal passiert ist.",
+   "modelAnswer": "Quando ero piccolo, abitavo in una casa vicino a un parco. Ogni pomeriggio andavo al parco con mio cugino Luca. Giocavamo a calcio o costruivamo case per le formiche. D’estate mangiavamo il gelato su una panchina e la nonna ci raccontava storie divertenti. Una volta, però, abbiamo perso il pallone nel fiume. Luca è entrato nell’acqua fino alle ginocchia e l’ha preso! Quella sera la nonna ha riso tanto.",
+   "lines": 8,
+   "explanation": "Controlla: (1) **Situazione:** dici dove abitavi e con chi passavi il tempo. (2) **Abitudini:** almeno tre cose che facevi di solito, all’imperfetto (giocavo, andavamo …). (3) **Un fatto:** una cosa speciale successa una volta, al passato prossimo (una volta abbiamo …). (4) **Lingua:** parole come di solito, ogni pomeriggio, d’estate, una volta ti aiutano a scegliere il tempo giusto.",
+   "explanationHelp": "Prüfe selbst: (1) **Situation:** Du sagst, wo du gewohnt und mit wem du Zeit verbracht hast. (2) **Gewohnheiten:** mindestens drei Dinge, die du normalerweise gemacht hast, im imperfetto. (3) **Ein Ereignis:** etwas Besonderes, das einmal passiert ist, im passato prossimo. (4) **Sprache:** Wörter wie di solito, ogni pomeriggio, d’estate, una volta helfen dir bei der Wahl der Zeitform."
   }
  ],
  "reading": {
   "text": "Quando ero piccola, abitavo in un edificio con un cortile grande. Non c’erano automobili nel cortile e noi bambini avevamo molto spazio. Ogni pomeriggio scendevo dopo i compiti e chiamavo gli amici dalle finestre. Mia nonna sedeva su una panchina e parlava con i vicini. Alcune persone coltivavano piante in vecchi vasi; altre riparavano oggetti davanti alle cantine. Io portavo un quaderno e disegnavo quello che vedevo. Mi piacevano soprattutto le biciclette, perché ogni ruota aveva forme difficili da riprodurre.\nD’estate restavamo fuori fino a tardi. Inventavamo giochi, dividevamo il cortile in piccoli territori e cambiavamo le regole quando arrivava qualcuno di nuovo. Se litigavamo, la nonna ci ascoltava e ci chiedeva di spiegare il problema. Non decideva subito chi aveva ragione. Una sera un vicino ha portato un vecchio proiettore e ha appeso un telo bianco. Abbiamo guardato fotografie del quartiere e abbiamo riconosciuto alcuni luoghi. Prima del nostro palazzo c’era un giardino: per me era una scoperta. Da quella sera ho cominciato a chiedere storie agli adulti. Oggi il cortile è cambiato, ma quando torno riconosco ancora la panchina. Mi ricorda un tempo in cui una piccola avventura poteva cominciare proprio sotto casa.",
   "origin": "own"
- }
+ },
+ "reviewStatus": "unchecked"
 }

@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „In Italien isst man viel Pasta.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Parla in generale delle abitudini in Italia: la pasta. Metti in ordine.",
+   "promptHelp": "Sprich allgemein über Gewohnheiten in Italien: Nudeln. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Hier darf man nicht parken.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Vedi un cartello con una P e una riga rossa. Che cosa significa? Metti in ordine.",
+   "promptHelp": "Du siehst ein Schild mit einem P und einem roten Strich. Was bedeutet es? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -99,8 +99,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „In der Klasse benutzt man keine Handys.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Spiega a un ospite una regola della tua classe sui telefonini. Metti in ordine.",
+   "promptHelp": "Erkläre einem Gast eine Regel deiner Klasse zu Handys. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -127,8 +127,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Wo kauft man die Fahrkarten?“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Alla stazione non trovi la biglietteria. Chiedi. Metti in ordine.",
+   "promptHelp": "Am Bahnhof findest du den Fahrkartenschalter nicht. Frag. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -151,8 +151,8 @@
   },
   {
    "id": "q5",
-   "prompt": "Metti le parole in ordine: „Wie sagt man ‚Danke‘ auf Italienisch?“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Vuoi sapere la parola italiana per «Danke». Chiedi. Metti in ordine.",
+   "promptHelp": "Du willst das italienische Wort für „Danke“ wissen. Frag. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

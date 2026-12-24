@@ -3,12 +3,12 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-134",
- "title": "La scatola ritrovata (3)",
+ "title": "La scatola ritrovata: che cosa è successo?",
  "language": "it",
  "level": "A2",
- "description": "Il passato prossimo con avere · La scatola ritrovata (3) · livello medio.",
+ "description": "Passato prossimo e imperfetto · La scatola ritrovata: che cosa è successo? · livello medio.",
  "topics": [
-  "Il passato prossimo con avere",
+  "Passato prossimo e imperfetto",
   "Grammatik"
  ],
  "sources": [
@@ -23,21 +23,21 @@
   "origin": "own",
   "textbook": {
    "series": "Corso daje",
-   "volume": "1",
-   "unit": "4 · Tempo libero",
-   "section": "Parte A"
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Parte B"
   },
-  "grade": 8,
+  "grade": 9,
   "foreignLanguageNo": 3,
   "cefr": "A2",
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It8 1.2 Grammatik"
+  "curriculum": "It9 1.2 Grammatik"
  },
  "grammar": {
-  "topic": "ecco1-passato-prossimo-avere",
-  "topicTitle": "Il passato prossimo con avere",
+  "topic": "ecco2-passati-contrasto",
+  "topicTitle": "Passato prossimo e imperfetto",
   "difficulty": "mittel",
   "origin": "own",
   "order": 1134
@@ -46,92 +46,102 @@
   {
    "id": "q1",
    "type": "gap_choice",
-   "prompt": "Scegli la forma corretta del passato prossimo.",
-   "promptHelp": "Wähle die richtige Form des passato prossimo.",
-   "text": "Ieri pomeriggio una classe ha visitato il centro culturale per preparare una mostra. Gli studenti avevano con sé fotografie e disegni; una scatola di vecchie cartoline, invece, li aspettava al centro: l’avevano lasciata lì la settimana prima. Quando sono arrivati nella sala, mancava proprio la scatola. La professoressa ha chiesto a tutti di controllare le borse. Due ragazzi sono tornati all’ingresso, mentre gli altri cercavano vicino ai tavoli. Una volontaria ha ricordato che di solito il gruppo del mattino usava una scatola simile. Ha telefonato al responsabile e gli ha spiegato il problema. Il responsabile ha guardato nel suo ufficio e [[g1]] (trovare) due scatole sullo scaffale. Una conteneva fogli bianchi; l’altra era quella della classe. Un collega [[g2]] (dire): «[[g3]] (spostare) la scatola per liberare il passaggio». La volontaria [[g4]] (scendere) nella sala e [[g5]] (consegnare) le cartoline agli studenti. Tutti [[g6]] (controllare) il contenuto: non mancava nulla. Prima di cominciare il lavoro, una studentessa [[g7]] (scrivere) il nome della classe su un’etichetta. Alla fine del pomeriggio la mostra era pronta. La professoressa [[g8]] (ringraziare) i volontari e gli studenti [[g9]] (fotografare) il loro lavoro.",
+   "prompt": "Passato prossimo o imperfetto? Scegli la forma giusta. Chiediti: è un fatto (che cosa è successo?) o una descrizione, un’abitudine, un’azione in corso?",
+   "promptHelp": "Passato prossimo oder imperfetto? Wähle die richtige Form. Frag dich: Ist es ein Ereignis (Was ist passiert?) oder eine Beschreibung, eine Gewohnheit, eine Handlung, die gerade im Gang war?",
+   "text": "Ieri pomeriggio una classe [[g1]] il centro culturale per preparare una mostra. Gli studenti [[g2]] con sé fotografie e disegni; la scatola con le vecchie cartoline, invece, era già al centro dalla settimana prima. Quando [[g3]] nella sala, però, la scatola non c’era. La professoressa [[g4]] a tutti di controllare le borse. Due ragazzi sono tornati all’ingresso, mentre gli altri [[g5]] vicino ai tavoli. Una volontaria ha ricordato che di solito il gruppo del mattino [[g6]] una scatola simile. Ha telefonato al responsabile e gli ha spiegato il problema. Il responsabile ha guardato nel suo ufficio e [[g7]] due scatole sullo scaffale. Una [[g8]] fogli bianchi; l’altra era quella della classe. Un collega ha detto: «Ho spostato la scatola per liberare il passaggio». La volontaria [[g9]] nella sala e ha consegnato le cartoline agli studenti. Tutti hanno controllato il contenuto: non mancava nulla. Alla fine del pomeriggio la mostra [[g10]] pronta e gli studenti [[g11]] il loro lavoro.",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "ha trovato",
-      "è trovato",
-      "hanno trovato"
+      "ha visitato",
+      "visitava"
      ],
-     "answer": "ha trovato"
+     "answer": "ha visitato"
     },
     {
      "id": "g2",
      "options": [
-      "è detto",
-      "ha detto",
-      "ha diceto"
+      "hanno avuto",
+      "avevano"
      ],
-     "answer": "ha detto"
+     "answer": "avevano"
     },
     {
      "id": "g3",
      "options": [
-      "Sono spostato",
-      "Ho spostato",
-      "Sono spostata"
+      "sono arrivati",
+      "arrivavano"
      ],
-     "answer": "Ho spostato"
+     "answer": "sono arrivati"
     },
     {
      "id": "g4",
      "options": [
-      "ha scesa",
-      "è sceso",
-      "è scesa"
+      "chiedeva",
+      "ha chiesto"
      ],
-     "answer": "è scesa"
+     "answer": "ha chiesto"
     },
     {
      "id": "g5",
      "options": [
-      "ha consegnato",
-      "è consegnata",
-      "hanno consegnato"
+      "cercavano",
+      "hanno cercato"
      ],
-     "answer": "ha consegnato"
+     "answer": "cercavano"
     },
     {
      "id": "g6",
      "options": [
-      "ha controllato",
-      "hanno controllato",
-      "sono controllati"
+      "ha usato",
+      "usava"
      ],
-     "answer": "hanno controllato"
+     "answer": "usava"
     },
     {
      "id": "g7",
      "options": [
-      "ha scritto",
-      "ha scrivuto",
-      "è scritta"
+      "ha trovato",
+      "trovava"
      ],
-     "answer": "ha scritto"
+     "answer": "ha trovato"
     },
     {
      "id": "g8",
      "options": [
-      "è ringraziata",
-      "hanno ringraziato",
-      "ha ringraziato"
+      "ha contenuto",
+      "conteneva"
      ],
-     "answer": "ha ringraziato"
+     "answer": "conteneva"
     },
     {
      "id": "g9",
      "options": [
-      "sono fotografati",
+      "è scesa",
+      "scendeva"
+     ],
+     "answer": "è scesa"
+    },
+    {
+     "id": "g10",
+     "options": [
+      "è stata",
+      "era"
+     ],
+     "answer": "era"
+    },
+    {
+     "id": "g11",
+     "options": [
       "hanno fotografato",
-      "ha fotografato"
+      "fotografavano"
      ],
      "answer": "hanno fotografato"
     }
-   ]
+   ],
+   "explanation": "Fatti, azioni concluse che fanno andare avanti la storia → **passato prossimo** (ha visitato, sono arrivati, ha chiesto, ha trovato, è scesa, hanno fotografato). Descrizioni e situazioni (avevano con sé, conteneva, era pronta), abitudini (di solito … usava) e azioni in corso (mentre … cercavano) → **imperfetto**.",
+   "explanationHelp": "Ereignisse, abgeschlossene Handlungen, die die Geschichte voranbringen → passato prossimo. Beschreibungen und Zustände, Gewohnheiten (di solito …) und Handlungen im Verlauf (mentre …) → imperfetto."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

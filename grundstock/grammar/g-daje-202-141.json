@@ -48,7 +48,7 @@
    "type": "gap_fill",
    "prompt": "Silvia scrive a due volontari. Completa il messaggio con l’imperativo (voi) e i pronomi indicati tra parentesi.",
    "promptHelp": "Silvia schreibt zwei Freiwilligen. Ergänze die Nachricht mit dem Imperativ (ihr) und den Pronomen in Klammern.",
-   "text": "Ciao Rocco e Ada, sono uscita prima del previsto perché mi hanno chiamata dalla scuola. Vi lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: [[g1]] (prendere + li) e [[g2]] (mettere + li) vicino alla parete, ma [[g3]] (non appendere + li) ancora. La colla è nell’armadio; [[g4]] (usare + la) soltanto sui fogli di prova. Ho comprato nuove forbici: le trovate nella scatola blu. [[g5]] (controllare + le) prima di distribuirle. Se arriva Emma, [[g6]] (dire + le) che il suo gruppo lavorerà vicino alla finestra. Ho già telefonato a suo padre e gli ho spiegato l’orario.\nPer favore, preparate i tavoli e lasciate libero il passaggio. Non spostate la pianta: ieri l’ho sistemata lì perché riceve più luce. I libri li ho messi sullo scaffale; scegliete quelli con le immagini grandi e [[g7]] (portare + li) al gruppo. Se qualcuno vi chiede un foglio, [[g8]] (dare + gli) quelli nel primo cassetto. [[g9]] (ricordarsi) di fare una pausa e [[g10]] (non preoccuparsi) se non finite tutto. Mi interessa che tutti partecipino. [[g11]] (scrivere + mi) soltanto se c’è un problema urgente; altrimenti ci sentiamo quando torno. Alla fine raccogliete gli strumenti, [[g12]] (contare + li) e [[g13]] (riporre + li) nella scatola. Chiudete le finestre, spegnete le luci e lasciate la chiave alla reception. Grazie per il vostro aiuto, Silvia.",
+   "text": "Ciao Rocco e Ada, sono uscita prima del previsto perché mi hanno chiamata dalla scuola. Vi lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: [[g1]] (prendere + li) e [[g2]] (mettere + li) vicino alla parete, ma [[g3]] (non appendere + li) ancora. La colla è nell’armadio; [[g4]] (usare + la) soltanto sui fogli di prova. Ho comprato nuove forbici: le trovate nella scatola blu. [[g5]] (controllare + le) prima di distribuirle. Se arriva Emma, [[g6]] (dire + le) che il suo gruppo lavora vicino alla finestra. Ho già telefonato a suo padre e gli ho spiegato l’orario.\nPer favore, preparate i tavoli e lasciate libero il passaggio. Non spostate la pianta: ieri l’ho sistemata lì perché riceve più luce. I libri li ho messi sullo scaffale; scegliete quelli con le immagini grandi e [[g7]] (portare + li) al gruppo. Se qualcuno vi chiede un foglio, [[g8]] (dare + gli) quelli nel primo cassetto. [[g9]] (ricordarsi) di fare una pausa e [[g10]] (non preoccuparsi) se non finite tutto. Mi interessa la partecipazione di tutti. [[g11]] (scrivere + mi) soltanto se c’è un problema urgente; altrimenti ci sentiamo quando torno. Alla fine raccogliete gli strumenti, [[g12]] (contare + li) e [[g13]] (riporre + li) nella scatola. Chiudete le finestre, spegnete le luci e lasciate la chiave alla reception. Grazie per il vostro aiuto, Silvia.",
    "gaps": [
     {
      "id": "g1",
@@ -132,5 +132,6 @@
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

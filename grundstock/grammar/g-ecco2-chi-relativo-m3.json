@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in ordine: „Wer schläft, fängt keine Fische.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti in ordine il proverbio. Significa: se sei pigro, non ottieni niente.",
+   "promptHelp": "Bringe das Sprichwort in die richtige Reihenfolge. Bedeutung: Wer faul ist, erreicht nichts.",
    "type": "ordering",
    "items": [
     {
@@ -67,8 +67,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti in ordine: „Wer langsam geht, kommt gesund und weit.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti in ordine il proverbio. Significa: è meglio fare le cose con calma.",
+   "promptHelp": "Bringe das Sprichwort in die richtige Reihenfolge. Bedeutung: Es ist besser, die Dinge in Ruhe zu tun.",
    "type": "ordering",
    "items": [
     {
@@ -87,8 +87,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti in ordine: „Ich spreche mit dem, der mich versteht.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "– Con chi parli volentieri? Rispondi con «chi». Metti in ordine.",
+   "promptHelp": "– Mit wem sprichst du gern? Antworte mit „chi“. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -107,8 +107,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti in ordine: „Wer einen Freund findet, findet einen Schatz.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti in ordine il proverbio. Significa: un vero amico è molto prezioso.",
+   "promptHelp": "Bringe das Sprichwort in die richtige Reihenfolge. Bedeutung: Ein wahrer Freund ist sehr wertvoll.",
    "type": "ordering",
    "items": [
     {

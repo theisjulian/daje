@@ -966,26 +966,26 @@ Porto qualcosa {da*|di} bere.
 
 @mehr negazione-doppia
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parole in ordine: „Ich sehe nichts.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | La camera è tutta buia. Che cosa dici? Metti in ordine. || Das Zimmer ist ganz dunkel. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Non
 vedo
 niente.
 ! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
-?ordnen | Metti le parole in ordine: „Heute ist niemand im Park.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Piove: nel parco non ci sono persone. Che cosa dici? Metti in ordine. || Es regnet: Im Park sind keine Leute. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Oggi
 non
 c’è
 nessuno
 al parco.
 ! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
-?ordnen | Metti le parole in ordine: „Marco trinkt nie Kaffee.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Marco beve solo tè. E il caffè? Metti in ordine. || Marco trinkt nur Tee. Und Kaffee? Bringe die Teile in die richtige Reihenfolge.
 Marco
 non
 beve
 mai
 il caffè.
 ! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
-?ordnen | Metti le parole in ordine: „Wir wohnen nicht mehr in Mailand.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Adesso abitate a Roma. E Milano? Metti in ordine. || Jetzt wohnt ihr in Rom. Und Mailand? Bringe die Teile in die richtige Reihenfolge.
 Non
 abitiamo
 più
@@ -994,23 +994,23 @@ a Milano.
 
 @mehr imperativo-pronomi
 %übung mittel | Fallo!
-?ordnen | Metti le parole in ordine: „Die Pizza? Iss sie sofort!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Tuo fratello guarda la pizza, ma non la mangia, e la pizza diventa fredda. Che cosa gli dici? Metti in ordine. || Dein Bruder schaut die Pizza an, isst sie aber nicht, und sie wird kalt. Was sagst du ihm? Bringe die Teile in die richtige Reihenfolge.
 La pizza?
 Mangiala
 subito!
 ! All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo. || Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.
-?ordnen | Metti le parole in ordine: „Den Film? Schau ihn dir nicht an!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Un film è bruttissimo. Che cosa dici a un amico? Metti in ordine. || Ein Film ist furchtbar schlecht. Was sagst du einem Freund? Bringe die Teile in die richtige Reihenfolge.
 Il film?
 Non
 guardarlo!
 ! All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo. || Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.
-?ordnen | Metti le parole in ordine: „Bitte sag mir die Wahrheit!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Pensi che un amico non dica tutto. Che cosa gli chiedi? Metti in ordine. || Du glaubst, ein Freund sagt nicht alles. Worum bittest du ihn? Bringe die Teile in die richtige Reihenfolge.
 Per favore,
 dimmi
 la
 verità!
 ! All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo. || Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.
-?ordnen | Metti le parole in ordine: „Die Fotos? Schickt sie heute Abend an Sara!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Le foto per Sara sono pronte. Che cosa dici ai tuoi amici? Metti in ordine. || Die Fotos für Sara sind fertig. Was sagst du zu deinen Freunden? Bringe die Teile in die richtige Reihenfolge.
 Le foto?
 Mandatele
 stasera
@@ -1019,22 +1019,22 @@ a Sara!
 
 @mehr domande
 %übung mittel | Fai la domanda
-?ordnen | Metti le parole in ordine: „Um wie viel Uhr beginnt der Film?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Vuoi andare al cinema stasera. Chiedi l’ora del film. Metti in ordine. || Du willst heute Abend ins Kino. Frag nach der Uhrzeit des Films. Bringe die Teile in die richtige Reihenfolge.
 A che ora
 comincia
 il film?
 ! La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film? || Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?
-?ordnen | Metti le parole in ordine: „Woher kommt dein Freund?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Il tuo compagno ha un amico che non conosci. Chiedi la sua città. Metti in ordine. || Dein Mitschüler hat einen Freund, den du nicht kennst. Frag nach seiner Stadt. Bringe die Teile in die richtige Reihenfolge.
 Di dove
 è
 il tuo amico?
 ! La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film? || Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?
-?ordnen | Metti le parole in ordine: „Warum lernst du Italienisch?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Chiedi a una compagna il motivo del suo corso d’italiano. Metti in ordine. || Frag eine Mitschülerin nach dem Grund für ihren Italienischkurs. Bringe die Teile in die richtige Reihenfolge.
 Perché
 studi
 l’italiano?
 ! La parola interrogativa (con la preposizione) va all’inizio: A che ora …? Di dove …? Il soggetto spesso va alla fine: … comincia il film? || Das Fragewort (mit Präposition) steht am Anfang: A che ora …? Di dove …? Das Subjekt steht oft am Ende: … comincia il film?
-?ordnen | Metti le parole in ordine: „Wie viele Geschwister hat Anna?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Parli di Anna con un amico. Chiedi: ha una famiglia grande? Metti in ordine. || Du sprichst mit einem Freund über Anna. Frag: Hat sie eine große Familie? Bringe die Teile in die richtige Reihenfolge.
 Quanti
 fratelli
 ha

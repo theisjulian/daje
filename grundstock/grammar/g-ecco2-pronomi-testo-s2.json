@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-pronomi-testo-s2",
+ "title": "Un post sulla mia app preferita",
+ "language": "it",
+ "level": "A2",
+ "description": "Pronomi e riferimenti nel testo · Un post sulla mia app preferita · livello difficile.",
+ "topics": [
+  "Pronomi e riferimenti nel testo",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, 2 · Vita online · Ripasso.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "2 · Vita online",
+   "section": "Ripasso"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Objektpronomen, ci und ne als Mittel der Textverknüpfung"
+ },
+ "grammar": {
+  "topic": "ecco2-pronomi-testo",
+  "topicTitle": "Pronomi e riferimenti nel testo",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 52,
+  "rule": "I **pronomi** sostituiscono parole già dette: così non ripetiamo sempre lo stesso nome.\n| **lo / la** | una cosa o una persona (singolare) | _Il video? **Lo** guardo dopo. · La chat? **La** leggo ogni sera._ |\n| **li / le** | cose o persone (plurale) | _I messaggi? **Li** leggo. · Le foto? **Le** guardo._ |\n| **gli** | a lui, a loro | _Scrivo a Luca. → **Gli** scrivo._ |\n| **le** | a lei | _Scrivo a Sara. → **Le** scrivo._ |\n| **ci** | in / a un luogo | _Vado al parco. → **Ci** vado._ |\n| **ne** | di questo; con una quantità | _Ho tre app. → **Ne** ho tre._ |\nPer capire un pronome guarda **indietro** nel testo: è maschile o femminile? singolare o plurale? cosa, persona o luogo?\nAttenzione: **le** = a lei (_Le scrivo_) oppure plurale femminile (_Le guardo_).",
+  "ruleHelp": "**Pronomen** ersetzen schon Genanntes. **lo / la / li / le** = direktes Objekt (ihn, sie, es; Plural), **gli** = ihm / ihnen, **le** = ihr, **ci** = dort(hin), **ne** = davon (bei Mengen: _Ne ho tre_).\nUm ein Pronomen zu verstehen, schau im Text **zurück**: männlich oder weiblich, Singular oder Plural, Sache, Person oder Ort?\nAchtung: **le** kann „ihr“ (_Le scrivo_) oder „sie“ (weiblich Plural: _Le guardo_) bedeuten. Anders als im Deutschen steht das Pronomen **vor** dem konjugierten Verb."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi un post (60–80 parole) su un’app o un sito che usi spesso. Usa i pronomi (lo, la, gli, le, ci, ne) per non ripetere sempre gli stessi nomi.",
+   "promptHelp": "Schreibe einen Post (60–80 Wörter) über eine App oder eine Website, die du oft nutzt. Verwende Pronomen (lo, la, gli, le, ci, ne), damit du die Nomen nicht ständig wiederholst.",
+   "explanation": "Controlla: (1) **Contenuto:** che cos’è, quando e come la usi, perché ti piace, una domanda ai lettori. (2) **Pronomi:** ogni pronome si riferisce a un nome chiaro (l’app → la, le parole → le, a mia sorella → le). (3) **Ci e ne:** ci = in quel posto / lì, ne = di questa cosa.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** was es ist, wann und wie du sie nutzt, warum sie dir gefällt, eine Frage an die Leser. (2) **Pronomen:** Jedes Pronomen bezieht sich klar auf ein Nomen (l’app → la, le parole → le, a mia sorella → le). (3) **Ci und ne:** ci = dort / damit, ne = davon.",
+   "type": "open_answer",
+   "modelAnswer": "Uso spesso un’app per imparare le lingue. La apro ogni sera dopo cena e ci passo dieci minuti. Mi piace perché mi fa ripetere le parole difficili. Le scrivo anche sul mio quaderno. Mia sorella? Le ho consigliato l’app e adesso la usa anche lei. Ne parliamo spesso a cena: lei impara lo spagnolo, io l’italiano. E voi, quale app usate?",
+   "lines": 7
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

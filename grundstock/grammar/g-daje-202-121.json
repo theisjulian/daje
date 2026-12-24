@@ -48,7 +48,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Ieri pomeriggio una classe [[g1]] (visitare, passato prossimo) il centro culturale per preparare una mostra. Gli studenti portavano fotografie, disegni e una scatola di vecchie cartoline. Quando [[g2]] (arrivare, passato prossimo) nella sala, mancava proprio la scatola. La professoressa [[g3]] (chiedere, passato prossimo) a tutti di controllare le borse. Due ragazzi [[g4]] (tornare, passato prossimo) all’ingresso, mentre gli altri cercavano vicino ai tavoli. Una volontaria [[g5]] (ricordare, passato prossimo) che un gruppo precedente usava una scatola simile. [[g6]] (telefonare, passato prossimo) al responsabile e gli [[g7]] (spiegare, passato prossimo) il problema. Il responsabile [[g8]] (guardare, passato prossimo) nel suo ufficio e ha trovato due scatole sullo scaffale. Una conteneva fogli bianchi; l’altra era quella della classe. Un collega ha detto: «Ho spostato la scatola per liberare il passaggio». La volontaria è scesa nella sala e ha consegnato le cartoline agli studenti. Tutti hanno controllato il contenuto: non mancava nulla. Prima di cominciare il lavoro, una studentessa ha scritto il nome della classe su un’etichetta. Alla fine del pomeriggio la mostra era pronta. La professoressa ha ringraziato i volontari e gli studenti hanno fotografato il loro lavoro.",
+   "text": "Ieri pomeriggio una classe [[g1]] (visitare, passato prossimo) il centro culturale per preparare una mostra. Gli studenti hanno portato fotografie, disegni e una scatola di vecchie cartoline. Quando [[g2]] (arrivare, passato prossimo) nella sala, però, non hanno trovato la scatola. La professoressa [[g3]] (chiedere, passato prossimo) a tutti di controllare le borse. Due ragazzi [[g4]] (tornare, passato prossimo) all’ingresso e gli altri hanno cercato vicino ai tavoli. Una volontaria [[g5]] (ricordare, passato prossimo) che un altro gruppo ha usato una scatola simile. [[g6]] (telefonare, passato prossimo) al responsabile e gli [[g7]] (spiegare, passato prossimo) il problema. Il responsabile [[g8]] (guardare, passato prossimo) nel suo ufficio e ha trovato due scatole sullo scaffale. Ha aperto le scatole: in una ha visto fogli bianchi, nell’altra le cartoline della classe. Un collega ha detto: «Ho spostato la scatola per liberare il passaggio». La volontaria è scesa nella sala e ha consegnato le cartoline agli studenti. Tutti hanno controllato il contenuto: nessuna cartolina è andata persa. Prima di cominciare il lavoro, una studentessa ha scritto il nome della classe su un’etichetta. Alla fine del pomeriggio gli studenti hanno finito la mostra. La professoressa ha ringraziato i volontari e gli studenti hanno fotografato il loro lavoro.",
    "gaps": [
     {
      "id": "g1",
@@ -100,5 +100,6 @@
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

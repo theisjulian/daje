@@ -88,27 +88,27 @@ Ho visto il film. Tutti parlano del film. → Ho visto il film … | di cui tutt
 ! La preposizione della seconda frase resta: con Sara → con cui, del film → di cui. || Die Präposition aus dem zweiten Satz bleibt erhalten: con Sara → con cui, del film → di cui.
 
 %übung mittel | Metti in ordine
-?ordnen | Metti in ordine: „Der Junge, mit dem ich Fußball spiele, heißt Davide.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Presenta Davide: giocate a calcio insieme. Metti in ordine. || Stell Davide vor: Ihr spielt zusammen Fußball. Bringe die Teile in die richtige Reihenfolge.
 Il ragazzo
 con cui
 gioco a calcio
 si chiama Davide.
-?ordnen | Metti in ordine: „Das Lied, von dem ich dir erzählt habe, ist ganz neu.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Ieri hai parlato a un amico di una canzone. Oggi aggiungi: è nuovissima. Metti in ordine. || Gestern hast du einem Freund von einem Lied erzählt. Heute ergänzt du: Es ist ganz neu. Bringe die Teile in die richtige Reihenfolge.
 La canzone
 di cui
 ti ho parlato
 è nuovissima.
-?ordnen | Metti in ordine: „Ich verstehe nicht, was du sagen willst.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Un amico parla in modo poco chiaro. Che cosa gli dici? Metti in ordine. || Ein Freund drückt sich unklar aus. Was sagst du ihm? Bringe die Teile in die richtige Reihenfolge.
 Non capisco
 quello
 che
 vuoi dire.
-?ordnen | Metti in ordine: „Wer keine Eintrittskarte hat, bleibt draußen.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Al concerto: spiega la regola per le persone senza biglietto. Metti in ordine. || Beim Konzert: Erkläre die Regel für Leute ohne Karte. Bringe die Teile in die richtige Reihenfolge.
 Chi
 non ha
 il biglietto
 resta fuori.
-?ordnen | Metti in ordine: „Das ist das Café, in dem meine Schwester arbeitet.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Mostri a un amico il bar dove lavora tua sorella. Metti in ordine. || Du zeigst einem Freund das Café, in dem deine Schwester arbeitet. Bringe die Teile in die richtige Reihenfolge.
 Questo è
 il bar
 dove
@@ -162,6 +162,7 @@ In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte dell
 **1. È … che …**
 - _**È** Giulia **che** ha telefonato._ · _**È** a Napoli **che** abita mia zia._
 - Con i pronomi il verbo cambia: _**Sono io** che lav**o** i piatti._ · _**Sei tu** che scegl**i**._ · _**Siete voi** che offr**ite**._
+- Al passato si dice spesso anche: _**È stato** Marco **a** rompere la finestra._ (= È Marco che ha rotto la finestra.)
 **2. L’oggetto all’inizio + pronome**
 | _La torta, **l’**ho fatta io._ | lo, la, li, le |
 | _A Sara, **le** ho telefonato ieri._ (soprattutto nel parlato) | gli, le |
@@ -171,7 +172,7 @@ In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte dell
 **4. Il soggetto dopo il verbo:** _Offro **io**!_ · _Stasera cucina **Luca**._
 #regel-de
 So hebt man im Italienischen etwas hervor:
-**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha telefonato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che lavo i piatti. Siete voi che offrite._
+**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha telefonato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che lavo i piatti. Siete voi che offrite._ In der Vergangenheit oft: _È stato Marco a rompere la finestra._ (Marco war es, der …)
 **2. Linksversetzung:** Das Objekt steht vorn und wird durch ein Pronomen wieder aufgenommen: _La torta, l’ho fatta io._ (Die Torte, die habe ich gemacht.) _A Sara, le ho telefonato._ (mit gli/le vor allem gesprochen; geschrieben meist _A Sara ho telefonato._) · _Della festa, ne parliamo dopo._
 **3. Betonte Pronomen:** _A me piacciono …, a lei no._ **4. Subjekt nach dem Verb:** _Offro io!_ (Ich lade ein!)
 Im Deutschen betont man meist nur mit der Stimme; im Italienischen ändert man die Wortstellung.
@@ -231,40 +232,40 @@ Questa canzone, la conosco bene. > b
 
 %übung mittel | È … che …
 ?ergaenzen | Metti in rilievo la parte tra parentesi con «È … che …». || Hebe den Teil in Klammern mit „È … che …“ hervor.
-Marco ha rotto la finestra. (Marco) | È Marco che ha rotto la finestra | È Marco che ha rotto la finestra.
+Marco ha rotto la finestra. (Marco) | È Marco che ha rotto la finestra/È stato Marco a rompere la finestra | È Marco che ha rotto la finestra.
 Voglio vivere a Bologna. (a Bologna) | È a Bologna che voglio vivere | È a Bologna che voglio vivere.
 Io cucino stasera. (io) | Sono io che cucino stasera | Sono io che cucino stasera.
 Voi portate le bibite. (voi) | Siete voi che portate le bibite | Siete voi che portate le bibite.
-Sara ha scritto questa canzone. (Sara) | È Sara che ha scritto questa canzone | È Sara che ha scritto questa canzone.
+Sara ha scritto questa canzone. (Sara) | È Sara che ha scritto questa canzone/È stata Sara a scrivere questa canzone | È Sara che ha scritto questa canzone.
 Il concerto comincia domani. (domani) | È domani che comincia il concerto/È domani che il concerto comincia | È domani che comincia il concerto.
-Noi abbiamo dipinto il muro. (noi) | Siamo noi che abbiamo dipinto il muro | Siamo noi che abbiamo dipinto il muro.
+Noi abbiamo dipinto il muro. (noi) | Siamo noi che abbiamo dipinto il muro/Siamo stati noi a dipingere il muro/Siamo state noi a dipingere il muro | Siamo noi che abbiamo dipinto il muro.
 Esco con Giulia. (con Giulia) | È con Giulia che esco | È con Giulia che esco.
 I miei cugini suonano stasera. (i miei cugini) | Sono i miei cugini che suonano stasera | Sono i miei cugini che suonano stasera.
 Tu hai avuto l’idea. (tu) | Sei tu che hai avuto l’idea | Sei tu che hai avuto l’idea.
 ! Con io, tu, noi, voi, loro cambia anche essere: sono io, sei tu, siamo noi, siete voi, sono loro. || Bei io, tu, noi, voi, loro ändert sich auch essere: sono io, sei tu, siamo noi …
 
 %übung mittel | Parole in ordine
-?ordnen | Metti in ordine: „Mir gefällt Rock, meinem Bruder nicht.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | A te piace il rock, a tuo fratello no. Metti in rilievo le persone. Metti in ordine. || Dir gefällt Rock, deinem Bruder nicht. Hebe die Personen hervor. Bringe die Teile in die richtige Reihenfolge.
 A me
 piace
 il rock,
 a mio fratello no.
-?ordnen | Metti in ordine: „Diesen Film, den habe ich schon zweimal gesehen.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | – Conosci questo film? – Sì, due volte! Metti in rilievo «questo film». Metti in ordine. || – Kennst du diesen Film? – Ja, zweimal! Hebe „questo film“ hervor. Bringe die Teile in die richtige Reihenfolge.
 Questo film,
 l’ho già
 visto
 due volte.
-?ordnen | Metti in ordine: „Nach Mailand will ich fahren (nicht woandershin).“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Vuoi andare a Milano, non in un’altra città. Metti in rilievo «a Milano». Metti in ordine. || Du willst nach Mailand, in keine andere Stadt. Hebe „a Milano“ hervor. Bringe die Teile in die richtige Reihenfolge.
 È a Milano
 che
 voglio
 andare.
-?ordnen | Metti in ordine: „Darüber sprechen wir nach der Stunde.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Durante la lezione un compagno ti fa una domanda. Rispondi: dopo! Metti in rilievo «di questo». Metti in ordine. || Während der Stunde stellt dir ein Mitschüler eine Frage. Antworte: später! Hebe „di questo“ hervor. Bringe die Teile in die richtige Reihenfolge.
 Di questo,
 ne
 parliamo
 dopo la lezione.
-?ordnen | Metti in ordine: „Ich bin es, der das Eis bezahlt.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Al bar offri tu il gelato. Metti in rilievo «io». Metti in ordine. || In der Eisdiele lädst du ein. Hebe „io“ hervor. Bringe die Teile in die richtige Reihenfolge.
 Sono io
 che
 pago
@@ -555,27 +556,27 @@ Ha comprato il biglietto. Non ha guardato il prezzo. (senza) → Ha comprato il 
 ! I pronomi vanno attaccati all’infinito: per invitarla, senza dirmi niente. || Pronomen werden an den Infinitiv angehängt: per invitarla, senza dirmi niente.
 
 %übung mittel | Costruisci le frasi
-?ordnen | Metti in ordine: „Bevor ich schlafen gehe, lese ich ein bisschen.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Che cosa fai la sera prima di dormire? Rispondi: leggi un po’. Metti in ordine. || Was machst du abends vor dem Schlafen? Antworte: Du liest ein bisschen. Bringe die Teile in die richtige Reihenfolge.
 Prima di
 andare a letto
 leggo
 un po’.
-?ordnen | Metti in ordine: „Ich bin hinausgegangen, ohne den Regenschirm mitzunehmen.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Ieri sei uscito e poi ha piovuto: non avevi l’ombrello. Racconta. Metti in ordine. || Gestern bist du rausgegangen, dann hat es geregnet: Du hattest keinen Schirm dabei. Erzähle. Bringe die Teile in die richtige Reihenfolge.
 Sono uscito
 senza
 prendere
 l’ombrello.
-?ordnen | Metti in ordine: „Nach dem Abendessen schauen wir einen Film.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Prima cenate, poi guardate un film. Usa «dopo». Metti in ordine. || Zuerst esst ihr zu Abend, dann schaut ihr einen Film. Verwende „dopo“. Bringe die Teile in die richtige Reihenfolge.
 Dopo
 aver
 cenato,
 guardiamo un film.
-?ordnen | Metti in ordine: „Ich gehe in den Park, um meine Freunde zu treffen.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | – Perché vai al parco? Rispondi: incontri i tuoi amici. Metti in ordine. || – Warum gehst du in den Park? Antworte: Du triffst deine Freunde. Bringe die Teile in die richtige Reihenfolge.
 Vado al parco
 per
 incontrare
 i miei amici.
-?ordnen | Metti in ordine: „Anstatt zu schlafen, hört sie Musik.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | È tardi, ma la tua amica non dorme: ascolta la musica. Usa «invece di». Metti in ordine. || Es ist spät, aber deine Freundin schläft nicht: Sie hört Musik. Verwende „invece di“. Bringe die Teile in die richtige Reihenfolge.
 Invece di
 dormire,
 ascolta

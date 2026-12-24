@@ -40,7 +40,8 @@
   "topicTitle": "Il futuro semplice",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1096
+  "order": 1096,
+  "kern": false
  },
  "questions": [
   {

@@ -6,9 +6,9 @@
  "title": "Una settimana tra paesi e biciclette",
  "language": "it",
  "level": "A2",
- "description": "Lessico in contesto · Una settimana tra paesi e biciclette · livello medio.",
+ "description": "Raccontare un’esperienza · Una settimana tra paesi e biciclette · livello medio.",
  "topics": [
-  "Lessico in contesto",
+  "Raccontare un’esperienza",
   "Grammatik"
  ],
  "sources": [
@@ -25,19 +25,19 @@
   "foreignLanguageNo": 3,
   "textbook": {
    "series": "Corso daje",
-   "volume": "1",
-   "unit": "6 · Vestiti e cibo",
-   "section": "Lessico"
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Ripasso"
   },
-  "grade": 8,
+  "grade": 9,
   "tags": [
    "grammatik"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch 8 (3. Fremdsprache), 1.1 kommunikative Fertigkeiten / 3 Text- und Medienkompetenzen"
+  "curriculum": "It9 1.2 Grammatik"
  },
  "grammar": {
-  "topic": "daje-lessico-contesto",
-  "topicTitle": "Lessico in contesto",
+  "topic": "ecco2-raccontare",
+  "topicTitle": "Raccontare un’esperienza",
   "difficulty": "mittel",
   "origin": "own",
   "order": 1102
@@ -167,5 +167,6 @@
     "borraccia"
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

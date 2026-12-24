@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-imperativo-raddoppiamento-s4",
+ "title": "La chat prima della festa",
+ "language": "it",
+ "level": "A2",
+ "description": "Dimmi, dammi, fallo · La chat prima della festa · livello difficile.",
+ "topics": [
+  "Dimmi, dammi, fallo",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, 2 · Vita online · Parte B.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "2 · Vita online",
+   "section": "Parte B"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Stellung der unbetonten Pronomen beim Imperativ; Vertiefung in Jgst. 9: dare, dire, fare, stare, andare (dimmi, dammi, fallo)"
+ },
+ "grammar": {
+  "topic": "ecco2-imperativo-raddoppiamento",
+  "topicTitle": "Dimmi, dammi, fallo",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 44,
+  "rule": "Gli imperativi corti **da’, di’, fa’, sta’, va’** + pronome: la consonante del pronome **raddoppia**.\n| da’ + mi | **dammi** | _Dammi il telefono!_ |\n| di’ + mi | **dimmi** | _Dimmi tutto!_ |\n| fa’ + mi | **fammi** | _Fammi vedere!_ |\n| sta’ + mi | **stammi** | _Stammi bene!_ |\n| va’ + ci | **vacci** | _Vacci tu!_ |\n| di’ + lo | **dillo** | _Dillo a Sara!_ |\n| fa’ + lo | **fallo** | _Fallo subito!_ |\nAnche: _dacci, dille, falla, falli, dalle …_\n**Eccezione: gli** non raddoppia: _da**gli**, di**gli**, fa**gli**._\n**Negativo:** non + infinito: _**Non dirlo** a nessuno!_ (anche: _Non **lo** dire!_)",
+  "ruleHelp": "Bei den kurzen Imperativen **da’, di’, fa’, sta’, va’** verdoppelt sich der Anfangskonsonant des angehängten Pronomens: _dammi, dimmi, fammi, stammi, vacci, dillo, fallo_.\n**Ausnahme gli:** keine Verdopplung (_dagli, digli, fagli_).\nVerneint: non + Infinitiv + Pronomen (_Non dirlo!_) oder Pronomen davor (_Non lo dire!_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi una chat tra te e tuo fratello o tua sorella prima di una festa (50–70 parole). Usa almeno quattro forme come dimmi, dammi, fammi, fallo, dillo.",
+   "promptHelp": "Schreibe einen Chat zwischen dir und deinem Bruder oder deiner Schwester vor einer Party (50–70 Wörter). Verwende mindestens vier Formen wie dimmi, dammi, fammi, fallo, dillo.",
+   "explanation": "Controlla: (1) **Contenuto:** una situazione chiara con domande e risposte. (2) **Raddoppiamento:** dopo da’, di’, fa’, sta’, va’ la consonante del pronome si raddoppia (dammi, dimmi, fammi, dillo, fallo). (3) **Negazione:** non + infinito (non dimenticare).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** eine klare Situation mit Fragen und Antworten. (2) **Verdopplung:** Nach da’, di’, fa’, sta’, va’ wird der Konsonant des Pronomens verdoppelt (dammi, dimmi, fammi, dillo, fallo). (3) **Verneinung:** non + Infinitiv (non dimenticare).",
+   "type": "open_answer",
+   "modelAnswer": "– Dimmi: che cosa porti alla festa di Giulia?\n– Una torta. Ma non so farla… Fammi vedere la ricetta della nonna!\n– È nel quaderno rosso. Dammi un minuto, ti mando una foto.\n– Grazie! E il regalo? L’hai comprato?\n– No. Fallo tu, per favore! Io non ho tempo.\n– Va bene. Ma dillo alla mamma: torno tardi!\n– Ok. E non dimenticare le candeline!",
+   "lines": 8
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

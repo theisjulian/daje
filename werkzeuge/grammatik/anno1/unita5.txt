@@ -181,26 +181,26 @@ vostro fratello = euer Bruder
 ! Diminutivi (fratellino) e aggettivo davanti al nome (piccola sorella) → con articolo. || Verkleinerungsform (fratellino) und Adjektiv vor dem Nomen (piccola sorella) → mit Artikel.
 
 %übung mittel | La famiglia di Giulia
-?luecke | Scrivi i possessivi (con o senza articolo). || Ergänze die Possessivbegleiter (mit oder ohne Artikel).
-Giulia presenta (ihre) [la sua] famiglia.
-(ihr) [Suo] padre si chiama Paolo e (ihre) [sua] madre Laura.
-(ihre) [I suoi] fratelli sono gemelli.
-(ihr) [Suo] nonno abita in campagna.
-(unsere) [La nostra] famiglia è piccola, dice Marco.
-(meine) [Mia] zia abita a Roma.
-(meine) [Le mie] cugine vengono a trovarci.
-(ihr, Plural) [Il loro] cane si chiama Bobo.
+?luecke | Scrivi i possessivi (con o senza articolo). Tra parentesi trovi chi possiede: io, noi, di Giulia … || Ergänze die Possessivbegleiter (mit oder ohne Artikel). In Klammern steht, wem etwas gehört.
+Giulia presenta (di Giulia) [la sua] famiglia.
+(di Giulia) [Suo] padre si chiama Paolo e (di Giulia) [sua] madre Laura.
+(di Giulia) [I suoi] fratelli sono gemelli.
+(di Giulia) [Suo] nonno abita in campagna.
+(noi) [La nostra] famiglia è piccola, dice Marco.
+(Marco: io) [Mia] zia abita a Roma.
+(Marco: io) [Le mie] cugine vengono a trovarci.
+(dei fratelli di Giulia) [Il loro] cane si chiama Bobo.
 ! sua madre (parente al singolare), ma i suoi fratelli (plurale) e la sua famiglia. || sua madre (Verwandte Singular), aber i suoi fratelli (Plural) und la sua famiglia.
 
 %übung mittel | Una foto di famiglia
-?luecke | Scrivi i possessivi (con o senza articolo). || Ergänze die Possessivbegleiter (mit oder ohne Artikel).
-Questa è (meine) [la mia] famiglia.
-A sinistra c’è (mein) [mio] padre, Roberto.
-Vicino a lui c’è (meine) [mia] madre, Elena.
-Davanti ci sono (meine) [i miei] fratelli, Luca e Matteo.
-A destra c’è (unsere) [nostra] nonna Rosa.
-Il cane si chiama Bobo: è (ihr) [il loro] cane, di Luca e Matteo.
-E questa è (meine) [mia] cugina Sofia con (ihre) [sua] madre.
+?luecke | Mostri una foto della tua famiglia. Scrivi i possessivi (con o senza articolo). Tra parentesi trovi chi possiede. || Du zeigst ein Foto deiner Familie. Ergänze die Possessivbegleiter (mit oder ohne Artikel). In Klammern steht, wem etwas gehört.
+Questa è (io) [la mia] famiglia.
+A sinistra c’è (io) [mio] padre, Roberto.
+Vicino a lui c’è (io) [mia] madre, Elena.
+Davanti ci sono (io) [i miei] fratelli, Luca e Matteo.
+A destra c’è (noi) [nostra] nonna Rosa.
+Il cane si chiama Bobo: è [il loro] cane, di Luca e Matteo.
+E questa è (io) [mia] cugina Sofia con (di Sofia) [sua] madre.
 
 %übung mittel | Intervista sulla famiglia
 ?ergaenzen | Rispondi con una frase completa e il possessivo giusto. || Antworte in ganzen Sätzen mit dem passenden Possessivbegleiter.
@@ -715,3 +715,10 @@ Dormo {poco*|pochi|poca} durante la settimana.
 (ci sono / poco / piscine) | ci sono poche piscine | Ci sono poche piscine.
 (i ragazzi studiano / tanto) | studiano tanto | I ragazzi studiano tanto.
 (ci sono / tanto / biciclette) | ci sono tante biciclette | Ci sono tante biciclette.
+
+%übung schwer | Una gita in famiglia: molto, poco, troppo
+#pruefstand unchecked
+?frei | Racconta una gita con la tua famiglia (40–60 parole). Usa molto, poco, tanto e troppo, anche davanti a un nome (molta gente, troppi panini). || Erzähle von einem Ausflug mit deiner Familie (40–60 Wörter). Verwende molto, poco, tanto und troppo, auch vor einem Nomen (molta gente, troppi panini).
+Sabato la mia famiglia e io siamo andati al lago. Abbiamo camminato molto e abbiamo fatto tante foto. Sul treno c’è stata troppa gente, e mio fratello ha mangiato troppi panini! Al lago ho visto pochi turisti e molti uccelli. Ho bevuto poca acqua e alla fine ho avuto tanta sete.
+Zeilen: 5
+! Controlla: (1) **Contenuto:** dove, con chi, che cosa avete fatto, com’è stato. (2) **Quantità:** davanti a un nome si accorda (molta gente, tanti amici, poche foto); dopo il verbo non cambia (abbiamo camminato molto). (3) **Lingua:** passato prossimo con essere o avere. || Prüfe selbst: (1) **Inhalt:** wohin, mit wem, was ihr gemacht habt, wie es war. (2) **Mengen:** vor einem Nomen angeglichen (molta gente, tanti amici, poche foto); nach dem Verb unverändert (abbiamo camminato molto). (3) **Sprache:** passato prossimo mit essere oder avere.

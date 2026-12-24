@@ -6,9 +6,9 @@
  "title": "Dal disegno alla bottega (2)",
  "language": "it",
  "level": "A2",
- "description": "Testi e forme: ripasso · Dal disegno alla bottega (2) · livello medio.",
+ "description": "Passato prossimo e imperfetto · Dal disegno alla bottega (2) · livello medio.",
  "topics": [
-  "Testi e forme: ripasso",
+  "Passato prossimo e imperfetto",
   "Grammatik"
  ],
  "sources": [
@@ -23,21 +23,21 @@
   "origin": "own",
   "textbook": {
    "series": "Corso daje",
-   "volume": "1",
-   "unit": "4 · Tempo libero",
-   "section": "Ripasso"
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Parte B"
   },
-  "grade": 8,
+  "grade": 9,
   "foreignLanguageNo": 3,
   "cefr": "A2",
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It8 1.2 Grammatik"
+  "curriculum": "It9 1.2 Grammatik"
  },
  "grammar": {
-  "topic": "daje-testi-a2",
-  "topicTitle": "Testi e forme: ripasso",
+  "topic": "ecco2-passati-contrasto",
+  "topicTitle": "Passato prossimo e imperfetto",
   "difficulty": "mittel",
   "origin": "own",
   "order": 1192
@@ -136,5 +136,6 @@
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

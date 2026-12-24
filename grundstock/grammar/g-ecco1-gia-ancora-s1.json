@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Ich habe die Hausaufgaben für morgen noch nicht gemacht.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "– Hai fatto i compiti per domani? Rispondi di no. Metti in ordine.",
+   "promptHelp": "– Hast du die Hausaufgaben für morgen gemacht? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
    "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "ordering",
@@ -81,8 +81,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Wir haben den Film schon gesehen.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Un amico vi propone un film che conoscete bene. Che cosa dite? Metti in ordine.",
+   "promptHelp": "Ein Freund schlägt euch einen Film vor, den ihr gut kennt. Was sagt ihr? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
    "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "ordering",
@@ -107,8 +107,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Ist Giulia schon angekommen?“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Aspettate Giulia alla stazione. Chiedi a un amico: è qui? Metti in ordine.",
+   "promptHelp": "Ihr wartet am Bahnhof auf Giulia. Frag einen Freund: Ist sie da? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
    "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "ordering",

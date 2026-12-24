@@ -83,19 +83,19 @@ C’è qualcosa di nuovo sul sito? (niente) – No, … | non c’è niente di n
 ! Passato prossimo: non ho **ancora / mai** finito, ma: non ho visto **niente / nessuno**. || Im passato prossimo: ancora / mai vor dem Partizip, niente / nessuno danach.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parti in ordine: „Ich habe den Film noch nicht gesehen.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | – Ti è piaciuto il nuovo film? Rispondi: non lo sai, perché … Metti in ordine. || – Hat dir der neue Film gefallen? Antworte: Du weißt es nicht, weil … Bringe die Teile in die richtige Reihenfolge.
 Non ho
 ancora visto
 il film.
-?ordnen | Metti le parti in ordine: „Niemand hat auf meine Nachricht geantwortet.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Hai scritto nella chat della classe, ma tutti sono rimasti in silenzio. Racconta. Metti in ordine. || Du hast in den Klassenchat geschrieben, aber alle haben geschwiegen. Erzähle. Bringe die Teile in die richtige Reihenfolge.
 Nessuno
 ha risposto
 al mio messaggio.
-?ordnen | Metti le parti in ordine: „Ich habe weder das Handy noch das Tablet.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | – Mi mandi la foto? Rispondi: non puoi, non hai nessun apparecchio. Metti in ordine. || – Schickst du mir das Foto? Antworte: Du kannst nicht, du hast kein Gerät. Bringe die Teile in die richtige Reihenfolge.
 Non ho
 né il telefono
 né il tablet.
-?ordnen | Metti le parti in ordine: „Heute hat mir auch Giulia nicht geschrieben.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Oggi nessuno ti ha scritto: Giulia, di solito, sì. Che cosa dici? Metti in ordine. || Heute hat dir niemand geschrieben – Giulia normalerweise schon. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Oggi
 non mi ha scritto
 neanche Giulia.
@@ -407,6 +407,17 @@ Signore, [scrivalo=>lo scriva] qui, per favore.
 [Senti=>Senta], signora, ha perso questo biglietto!
 ! Con Lei non si usano le forme del tu, e il pronome sta prima del verbo: ci faccia, lo scriva, si accomodi. || Bei Lei keine tu-Formen, und das Pronomen steht vor dem Verb.
 
+%übung schwer | Un’e-mail per un corso estivo
+#pruefstand unchecked
+?frei | Vuoi fare un corso estivo di italiano a Firenze. Scrivi un’e-mail alla signora Rossi, la responsabile del corso (60–80 parole): presentati e chiedi informazioni. Usa il Lei e almeno due imperativi formali (mi scriva, mi mandi …). || Du möchtest einen Italienisch-Sommerkurs in Florenz machen. Schreib Frau Rossi, der Kursleiterin, eine E-Mail (60–80 Wörter): Stell dich vor und bitte um Informationen. Verwende Lei und mindestens zwei formelle Imperative (mi scriva, mi mandi …).
+Gentile signora Rossi,
+mi chiamo Jonas Berger, ho quindici anni e studio l’italiano da due anni. Vorrei partecipare al corso estivo ad agosto. Mi può dire quanto costa il corso? È possibile abitare presso una famiglia italiana? Mi mandi, per favore, anche il programma delle attività del pomeriggio. Se ha bisogno di altre informazioni, mi scriva pure.
+La ringrazio e aspetto la Sua risposta.
+Cordiali saluti
+Jonas Berger
+Zeilen: 9
+! Controlla: (1) **Contenuto:** chi sei, che cosa vuoi, almeno due domande. (2) **Forma:** «Gentile signora …», «Cordiali saluti», niente «Ciao». (3) **Lei:** Lei, La, Le, Sua; verbo alla 3ª persona (può, ha). (4) **Imperativo formale:** mi mandi, mi scriva (il pronome va prima). || Prüfe selbst: (1) **Inhalt:** wer du bist, was du willst, mindestens zwei Fragen. (2) **Form:** „Gentile signora …“, „Cordiali saluti“, kein „Ciao“. (3) **Lei:** Lei, La, Le, Sua; Verb in der 3. Person (può, ha). (4) **Formeller Imperativ:** mi mandi, mi scriva (das Pronomen steht davor).
+
 @thema imperativo-raddoppiamento | 2 · Vita online | Parte B | Dimmi, dammi, fallo | 4
 #lehrplan Jgst. 8 · Stellung der unbetonten Pronomen beim Imperativ; Vertiefung in Jgst. 9: dare, dire, fare, stare, andare (dimmi, dammi, fallo)
 #regel
@@ -539,6 +550,19 @@ Il video è una sorpresa per la prof: non (dire, lo) [dirlo/lo dire] a nessuno!
 E quando hai finito, (fare, mi) [fammi] sapere e (dare, mi) [dammi] il link!
 ! gli non raddoppia (dagli, digli), le sì (falle, dalle). Dopo non: infinito (non dirlo). || gli verdoppelt nicht (dagli, digli), le schon (falle, dalle). Nach non: Infinitiv (non dirlo).
 
+%übung schwer | La chat prima della festa
+#pruefstand unchecked
+?frei | Scrivi una chat tra te e tuo fratello o tua sorella prima di una festa (50–70 parole). Usa almeno quattro forme come dimmi, dammi, fammi, fallo, dillo. || Schreibe einen Chat zwischen dir und deinem Bruder oder deiner Schwester vor einer Party (50–70 Wörter). Verwende mindestens vier Formen wie dimmi, dammi, fammi, fallo, dillo.
+– Dimmi: che cosa porti alla festa di Giulia?
+– Una torta. Ma non so farla… Fammi vedere la ricetta della nonna!
+– È nel quaderno rosso. Dammi un minuto, ti mando una foto.
+– Grazie! E il regalo? L’hai comprato?
+– No. Fallo tu, per favore! Io non ho tempo.
+– Va bene. Ma dillo alla mamma: torno tardi!
+– Ok. E non dimenticare le candeline!
+Zeilen: 8
+! Controlla: (1) **Contenuto:** una situazione chiara con domande e risposte. (2) **Raddoppiamento:** dopo da’, di’, fa’, sta’, va’ la consonante del pronome si raddoppia (dammi, dimmi, fammi, dillo, fallo). (3) **Negazione:** non + infinito (non dimenticare). || Prüfe selbst: (1) **Inhalt:** eine klare Situation mit Fragen und Antworten. (2) **Verdopplung:** Nach da’, di’, fa’, sta’, va’ wird der Konsonant des Pronomens verdoppelt (dammi, dimmi, fammi, dillo, fallo). (3) **Verneinung:** non + Infinitiv (non dimenticare).
+
 @thema pronomi-testo | 2 · Vita online | Ripasso | Pronomi e riferimenti nel testo | 5
 #lehrplan Jgst. 9 · Objektpronomen, ci und ne als Mittel der Textverknüpfung
 #regel
@@ -661,3 +685,10 @@ La sera racconta tutto alla mamma. La mamma [la] guarda e sorride:
 - a casa
 - a scuola
 ! gli = a lui, ma anche a loro (agli amici) · le = a lei (alla signora) oppure plurale femminile (le foto). || gli = ihm, aber auch ihnen · le = ihr oder sie (weiblich Plural).
+
+%übung schwer | Un post sulla mia app preferita
+#pruefstand unchecked
+?frei | Scrivi un post (60–80 parole) su un’app o un sito che usi spesso. Usa i pronomi (lo, la, gli, le, ci, ne) per non ripetere sempre gli stessi nomi. || Schreibe einen Post (60–80 Wörter) über eine App oder eine Website, die du oft nutzt. Verwende Pronomen (lo, la, gli, le, ci, ne), damit du die Nomen nicht ständig wiederholst.
+Uso spesso un’app per imparare le lingue. La apro ogni sera dopo cena e ci passo dieci minuti. Mi piace perché mi fa ripetere le parole difficili. Le scrivo anche sul mio quaderno. Mia sorella? Le ho consigliato l’app e adesso la usa anche lei. Ne parliamo spesso a cena: lei impara lo spagnolo, io l’italiano. E voi, quale app usate?
+Zeilen: 7
+! Controlla: (1) **Contenuto:** che cos’è, quando e come la usi, perché ti piace, una domanda ai lettori. (2) **Pronomi:** ogni pronome si riferisce a un nome chiaro (l’app → la, le parole → le, a mia sorella → le). (3) **Ci e ne:** ci = in quel posto / lì, ne = di questa cosa. || Prüfe selbst: (1) **Inhalt:** was es ist, wann und wie du sie nutzt, warum sie dir gefällt, eine Frage an die Leser. (2) **Pronomen:** Jedes Pronomen bezieht sich klar auf ein Nomen (l’app → la, le parole → le, a mia sorella → le). (3) **Ci und ne:** ci = dort / damit, ne = davon.

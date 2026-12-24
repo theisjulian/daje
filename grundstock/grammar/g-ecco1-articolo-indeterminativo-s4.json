@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-articolo-indeterminativo-s4",
+ "title": "Che cosa c’è nel tuo quartiere?",
+ "language": "it",
+ "level": "A1",
+ "description": "L’articolo indeterminativo (un, uno, una, un’) · Che cosa c’è nel tuo quartiere? · livello difficile.",
+ "topics": [
+  "L’articolo indeterminativo (un, uno, una, un’)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 1 · La città · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "1 · La città",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · unbestimmter Artikel"
+ },
+ "grammar": {
+  "topic": "ecco1-articolo-indeterminativo",
+  "topicTitle": "L’articolo indeterminativo (un, uno, una, un’)",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 74,
+  "rule": "| articolo | quando? | esempio |\n| un | maschile (anche + vocale) | un ragazzo, un amico |\n| uno | maschile + s + consonante, z | uno stadio, uno zaino |\n| una | femminile + consonante | una città, una ragazza |\n| un’ | femminile + vocale | un’amica, un’idea |\n\n**Attenzione:** _un amico_ (maschile, senza apostrofo), ma _un’amica_ (femminile, con apostrofo).",
+  "ruleHelp": "un: männlich (auch vor Vokal) · uno: männlich vor s + Konsonant, z · una: weiblich vor Konsonant · un’: weiblich vor Vokal.\n**Achtung:** _un amico_ (männlich, ohne Apostroph), aber _un’amica_ (weiblich, mit Apostroph)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi un messaggio a un amico italiano (40–60 parole): che cosa c’è nel tuo quartiere? Che cosa non c’è? Usa un, uno, una e un’.",
+   "promptHelp": "Schreib einem italienischen Freund eine Nachricht (40–60 Wörter): Was gibt es in deinem Viertel? Was gibt es nicht? Verwende un, uno, una und un’.",
+   "explanation": "Controlla: (1) **Contenuto:** almeno sei luoghi, anche una cosa che non c’è. (2) **Articolo:** uno davanti a s + consonante e z (uno stadio, uno zoo), un’ davanti a vocale femminile (un’edicola). (3) **Lingua:** c’è + singolare.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Orte, auch etwas, das es nicht gibt. (2) **Artikel:** uno vor s + Konsonant und z (uno stadio, uno zoo), un’ vor weiblichem Vokal (un’edicola). (3) **Sprache:** c’è + Singular.",
+   "type": "open_answer",
+   "modelAnswer": "Ciao Marco! Nel mio quartiere c’è un parco con un piccolo lago. C’è una scuola, un’edicola e uno stadio. Vicino a casa mia c’è un bar e c’è anche una pizzeria. Non c’è un ospedale, ma c’è una farmacia. E nel tuo quartiere che cosa c’è? C’è uno zoo?",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

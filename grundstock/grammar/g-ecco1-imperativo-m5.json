@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Mach das Fenster zu, bitte!“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "In classe fa freddo. Che cosa dici a un compagno? Metti in ordine.",
+   "promptHelp": "Im Klassenzimmer ist es kalt. Was sagst du zu einem Mitschüler? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "Imperativo (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Negativo (tu): non + infinito (non andare). Voi: come il presente (non parlate).",
    "explanationHelp": "Imperativ (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Verneint (tu): non + Infinitiv (non andare). Voi: wie das Präsens (non parlate).",
    "type": "ordering",
@@ -69,8 +69,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Geh nicht ins Kino, lern Mathe!“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Domani c’è il compito di matematica, ma il tuo amico vuole andare al cinema. Che cosa gli dici? Metti in ordine.",
+   "promptHelp": "Morgen ist die Mathe-Schulaufgabe, aber dein Freund will ins Kino. Was sagst du ihm? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "Imperativo (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Negativo (tu): non + infinito (non andare). Voi: come il presente (non parlate).",
    "explanationHelp": "Imperativ (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Verneint (tu): non + Infinitiv (non andare). Voi: wie das Präsens (non parlate).",
    "type": "ordering",
@@ -99,8 +99,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Kinder, sprecht nicht so laut!“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "In biblioteca due ragazzi parlano a voce alta. Che cosa dici? Metti in ordine.",
+   "promptHelp": "In der Bibliothek sprechen zwei Jungen laut. Was sagst du? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "Imperativo (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Negativo (tu): non + infinito (non andare). Voi: come il presente (non parlate).",
    "explanationHelp": "Imperativ (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Verneint (tu): non + Infinitiv (non andare). Voi: wie das Präsens (non parlate).",
    "type": "ordering",
@@ -129,8 +129,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Ruf heute Abend die Oma an!“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Oggi è il compleanno della nonna. Che cosa dici a tuo fratello? Metti in ordine.",
+   "promptHelp": "Heute hat Oma Geburtstag. Was sagst du zu deinem Bruder? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "Imperativo negativo (tu): non + infinito.",
    "explanationHelp": "Verneinter Imperativ (tu): non + Infinitiv.",
    "type": "ordering",

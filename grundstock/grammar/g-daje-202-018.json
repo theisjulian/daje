@@ -54,7 +54,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
    "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
-   "text": "Cara Bea, oggi ti scrivo da Bologna. Ho una [[g1]] notizia: questa mattina ho visitato Salaborsa. È una biblioteca dentro Palazzo d’Accursio, vicino a Piazza Maggiore. La biblioteca è stata inaugurata nel dicembre del 2001. Nella Piazza Coperta c’è un pavimento di vetro: sotto si vedono tracce della storia della città. È uno spazio [[g2]] perché permette di osservare insieme una biblioteca [[g3]] e resti del passato. Qui si trovano libri, giornali, riviste e altri materiali.\nQueste informazioni vengono dal sito della biblioteca; il [[g4]] itinerario, invece, è un progetto [[g5]] per la classe. Noi arriviamo in treno, lasciamo le borse in albergo e raggiungiamo il centro a piedi. Due compagni cercano una guida della città; una compagna prepara domande per il gruppo. Dopo la visita facciamo una pausa in una piazza [[g6]]. Io porto una [[g7]] macchina fotografica, ma [[g8]] di fare fotografie dentro gli edifici chiedo sempre se è possibile. Nel pomeriggio ognuno sceglie un dettaglio da disegnare. Il [[g9]] disegno rappresenta una [[g10]] finestra; i tuoi amici preferiscono le porte antiche. Domani raccoglieremo tutti i lavori in un unico quaderno. Un saluto dal nostro gruppo!",
+   "text": "Cara Bea, oggi ti scrivo da Bologna. Ho una [[g1]] notizia: questa mattina ho visitato Salaborsa. È una biblioteca dentro Palazzo d’Accursio, vicino a Piazza Maggiore. La biblioteca ha aperto nel dicembre del 2001. Nella Piazza Coperta c’è un pavimento di vetro: sotto si vedono tracce della storia della città. È uno spazio [[g2]] perché permette di osservare insieme una biblioteca [[g3]] e resti del passato. Qui si trovano libri, giornali, riviste e altri materiali.\nQueste informazioni vengono dal sito della biblioteca; il [[g4]] itinerario, invece, è un progetto [[g5]] per la classe. Noi arriviamo in treno, lasciamo le borse in albergo e raggiungiamo il centro a piedi. Due compagni cercano una guida della città; una compagna prepara domande per il gruppo. Dopo la visita facciamo una pausa in una piazza [[g6]]. Io porto una [[g7]] macchina fotografica, ma [[g8]] di fare fotografie dentro gli edifici chiedo sempre se è possibile. Nel pomeriggio ognuno sceglie un dettaglio da disegnare. Il [[g9]] disegno rappresenta una [[g10]] finestra; i tuoi amici preferiscono le porte antiche. Domani raccogliamo tutti i lavori in un unico quaderno. Un saluto dal nostro gruppo!",
    "gaps": [
     {
      "id": "g1",
@@ -130,5 +130,6 @@
     "piccole"
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

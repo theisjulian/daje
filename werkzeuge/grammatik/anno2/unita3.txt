@@ -212,22 +212,22 @@ Il viaggio in pullman è più lungo [che] comodo.
 (l’estate a Roma / + calda / l’estate a Monaco) | L’estate a Roma è più calda dell’estate a Monaco | L’estate a Roma è più calda dell’estate a Monaco.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parti in ordine: „In Rom ist es wärmer als in München.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Confronta il clima di Roma e di Monaco. Metti in ordine. || Vergleiche das Klima von Rom und München. Bringe die Teile in die richtige Reihenfolge.
 A Roma
 fa più caldo
 che
 a Monaco.
-?ordnen | Metti le parti in ordine: „Giulia ist so groß wie ihr Bruder.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Giulia e suo fratello sono alti 1,70 m. Confrontali. Metti in ordine. || Giulia und ihr Bruder sind beide 1,70 m groß. Vergleiche sie. Bringe die Teile in die richtige Reihenfolge.
 Giulia
 è alta
 quanto
 suo fratello.
-?ordnen | Metti le parti in ordine: „Es ist leichter zu lesen als zu sprechen.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Che cosa è più facile per te: leggere o parlare? Rispondi: leggere. Metti in ordine. || Was ist für dich leichter: lesen oder sprechen? Antworte: lesen. Bringe die Teile in die richtige Reihenfolge.
 È più facile
 leggere
 che
 parlare.
-?ordnen | Metti le parti in ordine: „Meine Freundin singt besser als ich.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | La tua amica canta molto bene, tu non tanto. Confronta. Metti in ordine. || Deine Freundin singt sehr gut, du nicht so. Vergleiche. Bringe die Teile in die richtige Reihenfolge.
 La mia amica
 canta
 meglio
@@ -268,6 +268,13 @@ Mi piace leggere, ma mi piace di più viaggiare. → Mi piace più viaggiare …
 A Roma ci sono 30 gradi, a Monaco 22. → A Roma fa più caldo … | che a Monaco | A Roma fa più caldo che a Monaco.
 Paolo ha 20 anni, Tommaso ha 8 anni. → Paolo è … | maggiore di Tommaso/più grande di Tommaso/più vecchio di Tommaso | Paolo è maggiore di Tommaso. (Anche: più grande di Tommaso, più vecchio di Tommaso.)
 In classe ci sono 15 ragazze e 10 ragazzi. → Ci sono più ragazze … | che ragazzi | Ci sono più ragazze che ragazzi.
+
+%übung schwer | Due città a confronto
+#pruefstand unchecked
+?frei | Confronta la tua città con una città italiana che conosci, da un viaggio o da un film (60–80 parole). Usa più … di, meno … di, (così) … come e più … che. Scrivi solo cose che sai o la tua opinione (secondo me …). || Vergleiche deine Stadt mit einer italienischen Stadt, die du von einer Reise oder aus einem Film kennst (60–80 Wörter). Verwende più … di, meno … di, (così) … come und più … che. Schreib nur, was du weißt, oder deine Meinung (secondo me …).
+Io abito a Monaco, ma l’anno scorso sono stata a Roma con la mia famiglia. Roma è più grande di Monaco e anche più antica. D’estate a Roma fa più caldo che a Monaco. Secondo me, Monaco è meno rumorosa di Roma e il traffico è meno caotico. La pizza a Roma è buona come la pizza di Napoli? Non lo so! Tutte e due le città sono belle, ma per le vacanze preferisco Roma.
+Zeilen: 8
+! Controlla: (1) **Contenuto:** almeno quattro confronti e alla fine la tua preferenza. (2) **Di o che:** più grande di Monaco (due nomi), più caldo a Roma che a Monaco (due luoghi con preposizione). (3) **Uguaglianza:** (così) buona come. (4) **Fatti:** solo cose vere o la tua opinione con «secondo me». || Prüfe selbst: (1) **Inhalt:** mindestens vier Vergleiche und am Ende deine Vorliebe. (2) **Di oder che:** più grande di Monaco (zwei Nomen), più caldo a Roma che a Monaco (zwei Orte mit Präposition). (3) **Gleichheit:** (così) buona come. (4) **Fakten:** nur Wahres oder deine Meinung mit „secondo me“.
 
 @thema superlativo-relativo | 3 · Roma ed Europa | Parte A | Il superlativo relativo | 3
 #lehrplan Jgst. 9 · relativer Superlativ (il più … di), il migliore / il peggiore
@@ -357,23 +364,23 @@ E la nostra prof è stata (+ paziente) [la più paziente] del mondo!
 ! Se l’articolo è già prima del nome (il monumento, il ristorante, la serata), non si ripete: il monumento più interessante. || Steht der Artikel schon vor dem Nomen (il monumento, il ristorante, la serata), wird er nicht wiederholt: il monumento più interessante.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parti in ordine: „Rom ist die größte Stadt Italiens.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Nessuna città italiana è più grande di Roma. Dillo con un superlativo. Metti in ordine. || Keine italienische Stadt ist größer als Rom. Sag es mit einem Superlativ. Bringe die Teile in die richtige Reihenfolge.
 Roma
 è
 la città
 più grande d’Italia.
-?ordnen | Metti le parti in ordine: „Sara ist die Sportlichste der Klasse.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Nessuno nella classe fa tanto sport come Sara. Dillo con un superlativo. Metti in ordine. || Niemand in der Klasse macht so viel Sport wie Sara. Sag es mit einem Superlativ. Bringe die Teile in die richtige Reihenfolge.
 Sara
 è
 la più
 sportiva
 della classe.
-?ordnen | Metti le parti in ordine: „Das ist das am wenigsten teure Hotel der Stadt.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Cerchi un albergo economico: questo costa meno di tutti in città. Dillo con un superlativo. Metti in ordine. || Du suchst ein günstiges Hotel: Dieses kostet weniger als alle anderen in der Stadt. Sag es mit einem Superlativ. Bringe die Teile in die richtige Reihenfolge.
 Questo
 è
 l’albergo
 meno caro della città.
-?ordnen | Metti le parti in ordine: „Die beste Eisdiele Roms ist hier in der Nähe.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Consigli a un turista una gelateria: per te non ce n’è una più buona a Roma, ed è vicina. Metti in ordine. || Du empfiehlst einem Touristen eine Eisdiele: Für dich gibt es in Rom keine bessere, und sie ist in der Nähe. Bringe die Teile in die richtige Reihenfolge.
 La migliore
 gelateria
 di Roma
@@ -412,6 +419,13 @@ Il caffè, invece, era (cattivo / C) [peggiore/più cattivo] del caffè della sc
 Chiara è (stanco / R) [la più stanca] del gruppo, io invece sto (bene / A) [benissimo].
 Domani visitiamo i Musei Vaticani: lì la fila è sempre (lungo / A) [lunghissima].
 ! C: più … di · R: (il / la) più … di, con un solo articolo · A: -issimo. || C: più … di · R: (il / la) più … di, mit nur einem Artikel · A: -issimo.
+
+%übung schwer | La mia città: la guida per ragazzi
+#pruefstand unchecked
+?frei | Scrivi una piccola guida della tua città per ragazzi italiani (60–80 parole). Qual è il posto più bello, la gelateria migliore, il museo più interessante, il posto meno caro per mangiare? Usa il superlativo relativo (il più …, il meno …, il migliore). || Schreibe einen kleinen Stadtführer deiner Stadt für italienische Jugendliche (60–80 Wörter). Welcher Ort ist der schönste, welche Eisdiele die beste, welches Museum das interessanteste, wo isst man am günstigsten? Verwende den Superlativ (il più …, il meno …, il migliore).
+Benvenuti nella mia città! Secondo me, il posto più bello è il parco vicino al fiume: lì d’estate ci sono tutti i ragazzi. La gelateria migliore è in centro, vicino alla piazza del mercato. Il museo più interessante per i ragazzi è il museo della scienza, perché si possono fare esperimenti. Il posto meno caro per mangiare è il chiosco della stazione. E la cosa più divertente? Il cinema all’aperto in luglio!
+Zeilen: 8
+! Controlla: (1) **Contenuto:** almeno quattro consigli con il motivo. (2) **Superlativo relativo:** articolo + più/meno + aggettivo (il posto più bello, il posto meno caro); buono → il migliore. (3) **Lingua:** l’aggettivo si accorda (la gelateria migliore, la cosa più divertente). || Prüfe selbst: (1) **Inhalt:** mindestens vier Tipps mit Begründung. (2) **Superlativ:** Artikel + più/meno + Adjektiv (il posto più bello, il posto meno caro); buono → il migliore. (3) **Sprache:** Das Adjektiv wird angeglichen (la gelateria migliore, la cosa più divertente).
 
 @thema date-storiche | 3 · Roma ed Europa | Parte A | Date e anni nella storia | 4
 #lehrplan Jgst. 9 · Jahreszahlen, Jahrhunderte und Zeitangaben in der Geschichte
@@ -546,6 +560,13 @@ Poi, [il] 2 giugno 1946, gli italiani scelgono la repubblica.
 [Nel] 1957, proprio qui a Roma, sei Paesi europei firmano i Trattati di Roma.
 E oggi? Oggi siamo nel [ventunesimo/XXI] secolo, ma a Roma la storia è dappertutto!»
 
+%übung schwer | La linea del tempo della mia vita
+#pruefstand unchecked
+?frei | Scrivi la linea del tempo della tua vita (50–70 parole): quando sei nato o nata, quando hai cominciato la scuola, quando hai fatto qualcosa per la prima volta … Usa nel, dal, il + data. || Schreibe den Zeitstrahl deines Lebens (50–70 Wörter): wann du geboren bist, wann du in die Schule gekommen bist, wann du etwas zum ersten Mal gemacht hast … Verwende nel, dal, il + Datum.
+Sono nata il 3 marzo 2011 a Passau. Nel 2014 la mia famiglia è andata ad abitare a Monaco. Nel 2017 ho cominciato la scuola elementare. Il 12 luglio 2019 è nato mio fratello Felix. Dal 2021 vado al Gymnasium e dal 2024 studio l’italiano. Nel 2025 ho fatto il mio primo viaggio in Italia, a Verona.
+Zeilen: 6
+! Controlla: (1) **Contenuto:** almeno sei momenti della tua vita, in ordine. (2) **Date:** nel + anno (nel 2014), il + giorno + mese + anno (il 3 marzo 2011), dal + anno per una cosa che continua oggi (dal 2024 studio). (3) **Lingua:** passato prossimo per i fatti, presente con dal. || Prüfe selbst: (1) **Inhalt:** mindestens sechs Stationen deines Lebens, in der richtigen Reihenfolge. (2) **Daten:** nel + Jahr (nel 2014), il + Tag + Monat + Jahr (il 3 marzo 2011), dal + Jahr für etwas, das bis heute andauert (dal 2024 studio). (3) **Sprache:** passato prossimo für Ereignisse, Präsens mit dal.
+
 @thema participio-pronomi | 3 · Roma ed Europa | Parte B | L’accordo del participio con i pronomi diretti | 5
 #lehrplan Jgst. 9 · passato prossimo mit direkten Objektpronomen (Angleichung des Partizips)
 #regel
@@ -673,6 +694,13 @@ Abbiamo visto i gladiatori davanti al Colosseo. Abbiamo fotografato i gladiatori
 Ho comprato sei cartoline. Ho spedito tre cartoline. (ne) → … | Ne ho spedite tre | Ne ho spedite tre.
 Davide ha ordinato due pizze. Ha mangiato solo una pizza. (ne) → … | Ne ha mangiata | Ne ha mangiata solo una.
 
+%übung schwer | I souvenir del viaggio
+#pruefstand unchecked
+?frei | Sei tornato o tornata da un viaggio. Scrivi (50–70 parole): che cosa hai fatto con i souvenir e con le foto? Usa lo, la, li, le con il passato prossimo (l’ho comprata, li ho regalati …). || Du bist von einer Reise zurück. Schreibe (50–70 Wörter): Was hast du mit den Souvenirs und den Fotos gemacht? Verwende lo, la, li, le mit dem passato prossimo (l’ho comprata, li ho regalati …).
+Sono tornata da Roma con tanti souvenir. La maglietta con il Colosseo? L’ho comprata per mio fratello. Le cartoline le ho scritte ai nonni. I biscotti li ho mangiati sul treno, purtroppo! E le foto? Le ho già messe sul computer. Il libro sugli antichi Romani l’ho regalato alla mia prof di storia: l’ha letto in due giorni.
+Zeilen: 6
+! Controlla: (1) **Contenuto:** almeno cinque cose e che cosa ne hai fatto. (2) **Accordo:** con lo, la, li, le il participio si accorda (l’ho comprata, li ho mangiati, le ho scritte). (3) **Lingua:** lo e la diventano l’ davanti a ho/ha. || Prüfe selbst: (1) **Inhalt:** mindestens fünf Dinge und was du damit gemacht hast. (2) **Angleichung:** Mit lo, la, li, le wird das Partizip angeglichen (l’ho comprata, li ho mangiati, le ho scritte). (3) **Sprache:** lo und la werden vor ho/ha zu l’.
+
 @thema quello-che | 3 · Roma ed Europa | Parte B | Quello che e ciò che | 6
 #lehrplan Jgst. 9 · Relativsätze ohne Bezugswort: quello che, ciò che, tutto quello che
 #regel
@@ -756,20 +784,20 @@ La cosa che non mi piace è il traffico. → … è il traffico. | Quello che no
 Faccio sempre le cose che dice la prof. → Faccio sempre … | quello che dice la prof/ciò che dice la prof | Faccio sempre quello che dice la prof. (Anche: ciò che dice la prof.)
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parti in ordine: „Ich verstehe nicht, was die Stadtführerin sagt.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | La guida parla troppo veloce. Che cosa dici? Metti in ordine. || Die Stadtführerin spricht zu schnell. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Non capisco
 quello che
 dice la guida.
-?ordnen | Metti le parti in ordine: „Alles, was du hier siehst, ist uralt.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Siete in un museo con oggetti molto antichi. Che cosa dice la guida? Metti in ordine. || Ihr seid in einem Museum mit sehr alten Gegenständen. Was sagt die Führerin? Bringe die Teile in die richtige Reihenfolge.
 Tutto
 quello che
 vedi qui
 è antichissimo.
-?ordnen | Metti le parti in ordine: „Was mir an Rom gefällt, ist die Küche.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | – Che cosa ti piace di Roma? Rispondi con «ciò che»: la cucina. Metti in ordine. || – Was gefällt dir an Rom? Antworte mit „ciò che“: das Essen. Bringe die Teile in die richtige Reihenfolge.
 Ciò che
 mi piace di Roma
 è la cucina.
-?ordnen | Metti le parti in ordine: „Erzähl mir alles, was du gesehen hast!“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Un amico è tornato da Roma. Chiedigli di raccontare tutto. Metti in ordine. || Ein Freund ist aus Rom zurück. Bitte ihn, alles zu erzählen. Bringe die Teile in die richtige Reihenfolge.
 Raccontami
 tutto
 quello che

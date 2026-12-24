@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-passati-contrasto-s1",
+ "title": "Una foto di quando ero piccolo/piccola",
+ "language": "it",
+ "level": "A2",
+ "description": "Passato prossimo e imperfetto · Una foto di quando ero piccolo/piccola · livello difficile.",
+ "topics": [
+  "Passato prossimo e imperfetto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, 1 · Ricordi · Parte B.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Parte B"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Gebrauch von passato prossimo und imperfetto"
+ },
+ "grammar": {
+  "topic": "ecco2-passati-contrasto",
+  "topicTitle": "Passato prossimo e imperfetto",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 51,
+  "rule": "| **imperfetto** | **passato prossimo** |\n| abitudine: _Ogni estate **andavamo** al mare._ | azione unica e finita: _Ieri **siamo andati** al mare._ |\n| descrizione (tempo, età, persone, luoghi): _**Faceva** caldo. **Avevo** dieci anni._ | azioni una dopo l’altra: _**Sono uscito**, **ho preso** l’autobus e **sono andato** in centro._ |\n| azione in corso: _Mentre **dormivo**, …_ | azione nuova, improvvisa: _… **è suonata** la sveglia._ |\nParole tipiche per l’imperfetto: _da bambino, di solito, sempre, ogni estate, mentre_.\nParole tipiche per il passato prossimo: _ieri, sabato scorso, nel 2020, all’improvviso, a un certo punto, tre volte_.\n_**Mentre** tornavo a casa, **ho incontrato** Marta._",
+  "ruleHelp": "**imperfetto:** Gewohnheit, Beschreibung (Wetter, Alter, Aussehen, Gefühle), Handlung, die gerade im Gang war (**mentre** + imperfetto).\n**passato prossimo:** einmalige, abgeschlossene Handlung; Handlungen nacheinander; etwas Neues, das plötzlich passiert (ieri, sabato scorso, all’improvviso, tre volte).\nDas Deutsche macht diesen Unterschied nicht (beides „ich ging / ich bin gegangen“). Frage dich: „Wie war es? Was machte man immer?“ → imperfetto. „Was ist dann passiert?“ → passato prossimo."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scegli una foto di quando eri piccolo o piccola. Scrivi (60–80 parole): quanti anni avevi, dov’eri, che tempo faceva, che cosa facevano le persone (imperfetto) – e che cosa è successo quel giorno (passato prossimo).",
+   "promptHelp": "Wähle ein Foto aus deiner Kindheit. Schreibe (60–80 Wörter): wie alt du warst, wo du warst, wie das Wetter war, was die Leute gemacht haben (imperfetto) – und was an dem Tag passiert ist (passato prossimo).",
+   "explanation": "Controlla: (1) **Situazione:** età, luogo, tempo, che cosa facevano le persone, all’imperfetto. (2) **Fatti:** che cosa è successo, uno dopo l’altro, al passato prossimo. (3) **Parole segnale:** a un certo punto, poi, mentre, alla fine. (4) **Lingua:** essere o avere al passato prossimo, accordo del participio (è arrivata).",
+   "explanationHelp": "Prüfe selbst: (1) **Situation:** Alter, Ort, Wetter, was die Leute gemacht haben, im imperfetto. (2) **Ereignisse:** was nacheinander passiert ist, im passato prossimo. (3) **Signalwörter:** a un certo punto, poi, mentre, alla fine. (4) **Sprache:** essere oder avere im passato prossimo, Angleichung des Partizips (è arrivata).",
+   "type": "open_answer",
+   "modelAnswer": "In questa foto avevo sei anni. Eravamo al mare con i nonni. Faceva molto caldo e io portavo un cappello giallo. Mio fratello costruiva un castello di sabbia. A un certo punto è arrivata un’onda grande e ha distrutto il castello! Mio fratello ha pianto, io invece ho riso tanto. Poi il nonno ci ha comprato un gelato e abbiamo fatto pace.",
+   "lines": 8
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

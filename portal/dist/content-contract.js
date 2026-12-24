@@ -199,6 +199,11 @@
         else out.grammar.origin = g.origin || 'own';
         if (g.rule !== undefined && g.rule !== '') out.grammar.rule = str(g.rule, 'grammar.rule', 4000);
         if (g.ruleHelp !== undefined && g.ruleHelp !== '') out.grammar.ruleHelp = str(g.ruleHelp, 'grammar.ruleHelp', 4000);
+        // Build 16 (inhalt89): kern === false → nie im Kern des Themas, nur unter „Mehr Übung“
+        if (g.kern !== undefined) {
+          if (g.kern !== false) fail('grammar.kern', 'nur false erlaubt');
+          else out.grammar.kern = false;
+        }
         if (g.order !== undefined) {
           if (!Number.isInteger(g.order) || g.order < 0 || g.order > 9999) fail('grammar.order', 'ganze Zahl erwartet');
           else out.grammar.order = g.order;

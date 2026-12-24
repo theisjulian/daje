@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Ich habe das Buch noch nicht gelesen.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "– Ti è piaciuto il libro? Rispondi: non lo sai, perché … Metti in ordine.",
+   "promptHelp": "– Hat dir das Buch gefallen? Antworte: Du weißt es nicht, weil … Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
    "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "ordering",
@@ -77,8 +77,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Hast du schon gegessen?“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "È l’una e mezza. Chiedi a tuo fratello: e il pranzo? Metti in ordine.",
+   "promptHelp": "Es ist halb zwei. Frag deinen Bruder: Und das Mittagessen? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
    "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "ordering",
@@ -99,8 +99,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Luca ist schon nach Hause zurückgekommen.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "– Luca è ancora a scuola? Rispondi di no. Metti in ordine.",
+   "promptHelp": "– Ist Luca noch in der Schule? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito.",
    "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.",
    "type": "ordering",
@@ -129,8 +129,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Die Mädchen sind noch nicht angekommen.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "– Le ragazze sono già qui? Rispondi di no. Metti in ordine.",
+   "promptHelp": "– Sind die Mädchen schon da? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "già e ancora stanno tra l’ausiliare e il participio.",
    "explanationHelp": "già und ancora stehen zwischen Hilfsverb und Partizip.",
    "type": "ordering",

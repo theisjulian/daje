@@ -339,7 +339,7 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
       if (deIt) {
         // DE→IT wie im Abitur: Aufgabe und Musterlösung auf Italienisch, Checkliste auch auf Deutsch
         assert.equal(q.answerLanguage, undefined, x.id + ': Antwort auf Italienisch');
-        assert.ok(q.explanation.startsWith('Controlla') && /Prüf[et] selbst/.test(q.explanationHelp) && /40 %.*60 %/.test(q.explanationHelp), x.id + ': Checkliste fehlt');
+        assert.ok(q.explanation.startsWith('Controlla') && /Prüf[et] selbst/.test(q.explanationHelp) && (x.catalog.grade < 10 || /40 %.*60 %/.test(q.explanationHelp)), x.id + ': Checkliste fehlt'); // Build 16: Abitur-Gewichtung erst ab Kl. 10
         assert.ok(q.promptHelp, x.id + ': deutsche Hilfe zur Aufgabe fehlt');
       } else {
         // IT→DE: Antwort und Musterlösung auf Deutsch – Eingabefeld und Lösung tragen lang="de"
@@ -352,7 +352,8 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   const deIt = sm.filter(x => x.reading.language === 'de');
   assert.ok(deIt.length >= 4, 'Sprachmittlung DE→IT: ' + deIt.length);
   for (const x of deIt) {
-    assert.ok(x.catalog.grade >= 10, x.id + ': DE→IT ab Jgst. 10 (Build 16: vertraute Alltagsthemen)');
+    // Build 16: DE→IT ab Jgst. 10; dazu kurze Alltags-Sprachmittlung in Jgst. 8/9 (LehrplanPLUS: sinngemäß in die jeweils andere Sprache)
+    assert.ok(x.catalog.grade >= 10 || (x.catalog.grade <= 9 && /^g-ecco[12]-sprachmittlung-/.test(x.id)), x.id + ': DE→IT ab Jgst. 10 (Kl. 8/9 nur Alltags-Sprachmittlung)');
     assert.match(x.sources[1].citation, /CC BY-SA 4\.0/, x.id);
     assert.match(x.sources[1].url, /^https:\/\/de\.wikipedia\.org\/w\/index\.php\?title=.+&oldid=\d+$/, x.id + ': feste Version verlinken');
   }

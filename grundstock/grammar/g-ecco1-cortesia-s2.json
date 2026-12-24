@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Parli con la signora Rossi (Lei). Correggi gli errori.",
-   "promptHelp": "Du sprichst mit Frau Rossi (Lei). Korrigiere.",
+   "prompt": "Parla con persone che non conosci: usa il Lei. Correggi gli errori.",
+   "promptHelp": "Du sprichst mit Personen, die du nicht kennst: Verwende Lei. Korrigiere die Fehler.",
    "type": "error_correction",
    "text": "Buongiorno signora, come [[g1]]?\n[[g2]], dov’è la stazione?\n[[g3]] un caffè?\n[[g4]] figli?\n[[g5]], che ore sono?\n[[g6]] ripetere, per favore?\n[[g7]] qui vicino?\n[[g8]] un etto di prosciutto, per favore.",
    "errors": [

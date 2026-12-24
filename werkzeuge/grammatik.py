@@ -25,6 +25,7 @@ Nur innerhalb einer %übung (Build 12, Sprachmittlung / Leseverstehen mit echtem
   #verschieben <thema-id> | <band> | <klasse> | <cefr> | <lehrplan>
                     → Übung gehört fachlich in ein anderes Thema/Lernjahr (Build 16, F16-02: Sprachmittlung IT → DE aus
                       dem Abitur-Training nach Kl. 11). Die ID bleibt (Lernstände!), nur Thema, Band, Klasse und Niveau wechseln.
+  #kern aus         → grammar.kern = false: Übung steht nie im Kern des Themas, nur unter „Mehr Übung“ (Build 16)
 
 Typen:
   auswahl    Satz mit {richtig*|falsch|falsch}; mehrere Lücken je Zeile möglich             → gap_choice
@@ -276,6 +277,8 @@ def parse(path):
         if ex is not None and mode in ('ex', 'text') and line.startswith('#verschieben'):
             topic, band, grade, cefr, lp = [x.strip() for x in line[12:].split('|')]
             ex['move'] = {'topic': topic, 'volume': band, 'grade': int(grade), 'cefr': cefr, 'lehrplan': lp}
+        if ex is not None and mode in ('ex', 'text') and line.strip() == '#kern aus':
+            ex['kern'] = False
             mode = 'ex'
             continue
         if ex is not None and mode in ('ex', 'text') and line.startswith('#pruefstand'):
@@ -375,6 +378,8 @@ def packages(book, topics):
                 p['catalog']['textbook']['volume'] = mv['volume']
                 p['catalog']['curriculum'] = 'LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), ' + mv['lehrplan']
                 p['sources'][0]['citation'] = p['sources'][0]['citation'].replace(ANNO[vol], ANNO[mv['volume']])
+            if e.get('kern') is False:
+                p['grammar']['kern'] = False
             if t['warmup']:
                 p['teacherNotes'] = {'warmup': t['warmup']}
             yield pid, p
