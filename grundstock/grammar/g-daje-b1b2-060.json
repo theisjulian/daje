@@ -53,5 +53,11 @@
    "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
    "promptHelp": "Lies „Un colloquio diverso“. Antworte auf ein erfundenes Angebot, bei einem Schulfestival zu helfen: Motivation, Erfahrungen, zeitliche Verfügbarkeit, eine Frage. Schreibe formell und erfinde keine Berufsabschlüsse. 140–200 Wörter."
   }
- ]
+ ],
+ "reading": {
+  "title": "Un colloquio diverso",
+  "text": "Quando ho letto l’offerta del laboratorio teatrale, cercavo un lavoro estivo. Il mio curriculum era breve: frequentavo ancora la scuola e non avevo un vero impiego precedente. Avevo però collaborato all’organizzazione di una festa e possedevo alcune competenze utili. Nella candidatura ho spiegato che sapevo montare piccoli video e lavorare in gruppo.\n\nLa responsabile mi ha invitato a un colloquio. Non mi ha chiesto soltanto quali programmi conoscessi. Voleva sapere come avrei reagito a un errore durante uno spettacolo. «Chiederei aiuto», ho risposto. «E prima cercherei di capire se il problema riguarda il suono o l’immagine». Lei ha sorriso: non cercava qualcuno che sapesse fare tutto.\n\nIl contratto indicava l’orario, il compenso e le mansioni. Ho letto tutto con calma. Vorrei imparare, ma preferirei conoscere bene le responsabilità prima di accettare.\n\nDurante la prima settimana un tutor mi ha seguito nelle prove. Ogni sera prendevo appunti su quello che non capivo. Alla fine dell’estate non ero diventato un tecnico esperto; avevo però imparato a fare domande precise e a rispettare le scadenze. È questa l’esperienza che oggi racconto quando qualcuno mi domanda che cosa so fare.",
+  "origin": "own"
+ },
+ "reviewStatus": "unchecked"
 }

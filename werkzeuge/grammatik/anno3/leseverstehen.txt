@@ -61,10 +61,10 @@ falso
 
 ?mc | Per quale motivo le associazioni animaliste criticano il Palio? || Warum kritisieren Tierschutzverbände den Palio?
 * Per le cadute durante la corsa, che in alcuni casi hanno causato la morte del cavallo.
-- Perché la corsa si svolge in piena estate.
+- Perché il Comune spende troppo per organizzare la corsa.
 - Perché i cavalli corrono con i colori delle contrade.
 >> Tali proteste riguardano soprattutto gli incidenti di gara
-! Le proteste riguardano soprattutto gli incidenti e le cadute. || Die Proteste betreffen vor allem Unfälle und Stürze.
+! Le proteste riguardano soprattutto gli incidenti e le cadute. Secondo la LAV, dal 1970 al 2007 sono morti 48 cavalli (dati fino al 2007). || Die Proteste betreffen vor allem Unfälle und Stürze. Laut LAV starben von 1970 bis 2007 48 Pferde (Zahlen nur bis 2007).
 
 ?frei | Elenca tre misure che il Comune di Siena ha adottato per proteggere i cavalli. Usa parole tue. || Nenne drei Maßnahmen, die die Stadt Siena zum Schutz der Pferde ergriffen hat. Verwende eigene Worte (auf Italienisch).
 1. Prima della corsa una commissione con due veterinari controlla la salute dei cavalli.

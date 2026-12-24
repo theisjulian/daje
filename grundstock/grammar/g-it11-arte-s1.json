@@ -1,0 +1,113 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-arte-s1",
+ "title": "Un nuovo canovaccio",
+ "language": "it",
+ "level": "B1",
+ "description": "Identità culturale: film, musica, arte · Un nuovo canovaccio · livello difficile.",
+ "topics": [
+  "Identità culturale: film, musica, arte",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Voce „Commedia dell'arte“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. November 2026, Version 153400491: https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&action=history). Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht, sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Commedia dell’arte",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-16"
+   }
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Kompetenzen und Themen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "arte"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Themengebiete: Commedia dell’arte (Personeninventar, Improvisation); kreatives Schreiben (Szenario/canovaccio)"
+ },
+ "grammar": {
+  "topic": "it11-arte",
+  "topicTitle": "Identità culturale: film, musica, arte",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 41
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Le parole del teatro: abbina ogni parola alla spiegazione del testo.",
+   "promptHelp": "Die Wörter des Theaters: Ordne jedem Wort die Erklärung aus dem Text zu.",
+   "explanation": "Nel testo: «Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci».",
+   "explanationHelp": "Im Text: Die Aufführungen beruhten nicht auf festen Drehbüchern, sondern auf canovacci.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "canovaccio",
+     "right": "schema della storia, senza le battute scritte"
+    },
+    {
+     "id": "p2",
+     "left": "lazzi",
+     "right": "scene comiche fuori dalla trama, solo per far ridere"
+    },
+    {
+     "id": "p3",
+     "left": "caratteri fissi",
+     "right": "personaggi con le stesse caratteristiche in ogni spettacolo"
+    },
+    {
+     "id": "p4",
+     "left": "improvvisazione",
+     "right": "gli attori inventano le battute sul palco"
+    },
+    {
+     "id": "p5",
+     "left": "commedia dell’arte",
+     "right": "commedia dei professionisti, «arte» = mestiere"
+    }
+   ],
+   "distractors": [
+    "copione scritto parola per parola"
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Scrivi tu un canovaccio moderno (100–130 parole) per una scena di 3 minuti: «La gita scolastica». Non scrivere le battute (gli attori improvvisano!): descrivi solo i personaggi come caratteri fissi (per esempio la prof sempre in ansia, lo studente furbo, l’amica che dorme sempre), l’azione in 4–5 punti e un lazzo. Usa il presente. Poi recitate la scena in classe.",
+   "promptHelp": "Schreib selbst einen modernen canovaccio (100–130 Wörter) für eine 3-minütige Szene „Der Schulausflug“. Schreib keine Dialoge (die Schauspieler improvisieren!): Beschreibe nur die Figuren als feste Typen (z. B. die immer besorgte Lehrerin, der schlaue Schüler, die Freundin, die immer schläft), die Handlung in 4–5 Punkten und einen lazzo. Verwende das Präsens. Spielt die Szene dann in der Klasse.",
+   "explanation": "Controlla: (1) titolo; (2) 3–4 personaggi con un solo tratto chiaro, come i caratteri fissi; (3) azione in punti, senza dialoghi; (4) un lazzo che si può recitare senza parole; (5) presente. Il canovaccio è un testo di lavoro: frasi brevi, niente descrizioni lunghe.",
+   "explanationHelp": "Prüfe: (1) Titel; (2) 3–4 Figuren mit einem klaren Merkmal, wie feste Typen; (3) Handlung in Punkten, ohne Dialoge; (4) ein lazzo, den man ohne Worte spielen kann; (5) Präsens. Der canovaccio ist ein Arbeitstext: kurze Sätze, keine langen Beschreibungen.",
+   "type": "open_answer",
+   "modelAnswer": "Titolo: «La gita scolastica»\nPersonaggi (caratteri fissi): la professoressa Ansia, che conta sempre gli studenti; Furbetto, lo studente che vuole solo il gelato; Dormiglione, che si addormenta ovunque; la guida del museo, che parla troppo.\nAzione:\n1. La classe arriva al museo. La prof conta gli studenti: ne manca sempre uno.\n2. La guida comincia una spiegazione lunghissima; Dormiglione si addormenta su una panchina.\n3. Furbetto convince tutti che il museo chiude e porta la classe in gelateria.\n4. La prof li cerca in tutto il museo e trova solo Dormiglione.\n5. Alla fine tutti tornano al pullman con un gelato, anche la prof.\nLazzo: la prof conta gli studenti, sbaglia, ricomincia e alla fine conta anche la guida.",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "La commedia dell’arte (Wikipedia, gekürzt)",
+  "text": "La commedia dell’arte è una forma di spettacolo nata in Italia nel XVI secolo, che si distingue da altre forme di teatro del tempo per il professionismo degli attori. È rimasta popolare fino alla metà del XVIII secolo, anni della riforma goldoniana della commedia. Non si trattava di un genere teatrale, bensì di una diversa modalità di produzione degli spettacoli. Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci, detti anche scenari, che fornivano unicamente indicazioni sull’azione e sui lazzi (interventi comici slegati dal resto della commedia, inseriti con il solo scopo di far ridere), mentre il resto dello spettacolo era affidato all’improvvisazione. Un altro elemento caratteristico della commedia dell’arte è la presenza di caratteri fissi, ovvero personaggi con le medesime caratteristiche che si ripetono nelle diverse rappresentazioni. In origine, le rappresentazioni erano tenute all’aperto con una scenografia fatta di pochi oggetti.\n\nAll’estero era conosciuta come \"Commedia italiana\". Nella loro formula spettacolare, i comici della Commedia dell’Arte introdussero un elemento nuovo di portata dirompente e rivoluzionaria: la presenza delle donne sul palcoscenico. In un contratto stipulato con un notaio di Roma il 10 ottobre 1564, si ha la prima apparizione documentata di una donna: la \"signora Lucrezia Di Siena\" ingaggiata da una compagnia che si proponeva di far commedie nel periodo di carnevale, probabilmente un personaggio di elevata cultura in grado di comporre versi e di suonare strumenti. Solo alla fine del secolo le donne avrebbero preso posto a pieno titolo nelle compagnie teatrali.\n\nLa denominazione usata era commedia all’improvviso (o improvvisa), commedia a braccio o commedia degli Zanni.\n\nLa commedia dell’arte affonda le sue radici nella tradizione dei giullari e dei saltimbanchi medievali che, in occasione di ricorrenze festive o del carnevale, allietavano corti e piazze con farse, mariazzi (grottesche scenette di vita matrimoniale), \"barcellette\" (da cui la moderna barzelletta), raccontate e mimate da attori solisti, e con il loro \"ridicoloso\" modo di parlare, muoversi e vestirsi.\n\nLa prima volta che s’incontra la definizione di commedia dell’arte è nel 1750 nella commedia Il teatro comico di Carlo Goldoni. L’autore veneziano parla di quegli attori che recitano \"le commedie dell’arte\" usando maschere e improvvisando le loro parti. Goldoni usa la parola \"arte\" nell’accezione di mestiere, professione. Commedia dell’arte dunque come \"commedia della professione\" o \"dei professionisti\". […]"
+ },
+ "reviewStatus": "unchecked"
+}

@@ -1,0 +1,150 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-credenze-m2",
+ "title": "Si crede che porti fortuna",
+ "language": "it",
+ "level": "B1",
+ "description": "Credenze popolari: venerdì 17 e cornetto · Si crede che porti fortuna · livello medio.",
+ "topics": [
+  "Credenze popolari: venerdì 17 e cornetto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Terzo anno, Extra · Lehrplanthemen.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Volksglaube und Aberglaube in Italien; Meinungen mit congiuntivo (si crede che …)"
+ },
+ "grammar": {
+  "topic": "ecco3-credenze",
+  "topicTitle": "Credenze popolari: venerdì 17 e cornetto",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 12,
+  "rule": "**Credenze e opinioni:** dopo i verbi di opinione e di credenza si usa il **congiuntivo**.\n| si crede che / si dice che | il cornetto **porti** fortuna |\n| molti pensano che | il 17 **sia** un numero sfortunato |\n| sembra che | la superstizione **venga** dall’antichità |\nCon un fatto sicuro (_è vero che, so che, è chiaro che_) e con **secondo** + nome si usa l’**indicativo**: _Secondo la smorfia napoletana il 17 **è** la disgrazia._",
+  "ruleHelp": "**Glauben und Meinungen:** Nach Verben des Meinens und Glaubens steht der **congiuntivo**: _si crede che il cornetto **porti** fortuna_ (man glaubt, dass …), _molti pensano che il 17 **sia** sfortunato_, _sembra che …_.\nBei sicheren Tatsachen (_è vero che, so che_) und nach **secondo** + Nomen steht der **Indikativ**: _Secondo la smorfia napoletana il 17 è la disgrazia._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Credenza o fatto? Scegli il congiuntivo o l’indicativo.",
+   "promptHelp": "Glaube oder Tatsache? Wähle congiuntivo oder Indikativ.",
+   "explanation": "Opinione o credenza (pensano che, si crede che, si dice che, sembra che) → congiuntivo. Fatto sicuro (è vero che, so che, è chiaro che) o «secondo» + nome → indicativo. Con «sembra che» al passato: «non amassero» (congiuntivo imperfetto).",
+   "explanationHelp": "Meinung oder Glaube → congiuntivo. Sichere Tatsache (è vero che, so che, è chiaro che) oder „secondo“ + Nomen → Indikativ. Bei „sembra che“ mit Vergangenheit: „non amassero“ (congiuntivo imperfetto).",
+   "type": "gap_choice",
+   "text": "Molti italiani pensano che il 17 [[g1]] un numero sfortunato.\nSi crede che il cornetto rosso [[g2]] dal malocchio.\nÈ vero che il materiale tradizionale del cornetto [[g3]] il corallo.\nSi dice che il cornetto [[g4]] la lingua di chi parla male.\nSecondo la smorfia napoletana il 17 [[g5]] il numero della disgrazia.\nSembra che già i seguaci di Pitagora non [[g6]] il 17.\nSo che nei paesi anglosassoni il giorno sfortunato [[g7]] il venerdì 13.\nAlcuni credono che un portafortuna [[g8]] a superare un esame.\nÈ chiaro che una superstizione non [[g9]] basi scientifiche.\nNon penso che il 17 [[g10]] davvero sfortuna.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "sia",
+      "è",
+      "sarà"
+     ],
+     "answer": "sia"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "protegga",
+      "protegge",
+      "proteggono"
+     ],
+     "answer": "protegga"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "è",
+      "sia",
+      "fosse"
+     ],
+     "answer": "è"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "bruci",
+      "brucia",
+      "bruciano"
+     ],
+     "answer": "bruci"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "è",
+      "sia",
+      "fosse"
+     ],
+     "answer": "è"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "amassero",
+      "amavano",
+      "amano"
+     ],
+     "answer": "amassero"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "è",
+      "sia",
+      "fosse"
+     ],
+     "answer": "è"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "aiuti",
+      "aiuta",
+      "aiutano"
+     ],
+     "answer": "aiuti"
+    },
+    {
+     "id": "g9",
+     "options": [
+      "ha",
+      "abbia",
+      "avesse"
+     ],
+     "answer": "ha"
+    },
+    {
+     "id": "g10",
+     "options": [
+      "porti",
+      "porta",
+      "porterà"
+     ],
+     "answer": "porti"
+    }
+   ]
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

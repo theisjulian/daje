@@ -261,14 +261,14 @@ Dovevamo prenotare i biglietti una settimana fa. → I biglietti … | andavano 
 - **si passivante** (con oggetto): il verbo concorda con il nome: _Qui **si affitta** una camera. Qui **si affittano** biciclette._
 - con **aggettivo**: sempre al **plurale**: _Quando **si è contenti**, si lavora meglio._
 - con i verbi **riflessivi**: **ci si**: _La domenica **ci si riposa**._
-Tempi composti: sempre con **essere**.
+Tempi composti (in 11ª classe **basta riconoscerli**): sempre con **essere**.
 | verbo con avere, senza oggetto | _Si è lavorat**o** molto._ |
 | verbo con essere / riflessivo | _Si è arrivat**i** tardi. Ci si è annoiat**i**._ |
 | con oggetto (si passivante) | _Si sono scritt**e** molte lettere. Si è vist**a** una mostra._ |
 #regel-de
 **si** = „man“. Ohne Objekt: si + 3. Person **Singular** (_si pranza tardi_). Mit Objekt richtet sich das Verb nach dem Nomen: _si affitta una camera_, aber _si affittano biciclette_ (Deutsch immer: „man vermietet“).
 Adjektive stehen im **Plural**: _quando si è contenti_. Reflexive Verben: **ci si** (_ci si riposa_, nicht „si si“).
-Zusammengesetzte Zeiten immer mit **essere**: _si è lavorato molto_ (avere-Verb ohne Objekt: -o), _si è arrivati tardi_ (essere-Verb: -i), _si sono scritte molte lettere_ (mit Objekt: Angleichung an das Nomen).
+Zusammengesetzte Zeiten (in Klasse 11 laut Lehrplan **nur erkennen**) immer mit **essere**: _si è lavorato molto_ (avere-Verb ohne Objekt: -o), _si è arrivati tardi_ (essere-Verb: -i), _si sono scritte molte lettere_ (mit Objekt: Angleichung an das Nomen).
 
 %übung leicht | Singolare o plurale?
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
@@ -371,34 +371,37 @@ Quando uno è giovane, vuole cambiare il mondo. → Quando …, si vuole cambiar
 - Si hanno visto molti musei.
 
 %übung schwer | Trova gli errori
+#pruefstand unchecked
 ?fehler | Correggi i nove errori. || Korrigiere die neun Fehler.
 In questo negozio si [vende=>vendono] scarpe sportive.
 Quando si è [giovane=>giovani], si hanno molti sogni.
 In vacanza [si si=>ci si] alza tardi.
-Ieri sera si [ha=>è] mangiato benissimo.
+Da qui si [vede=>vedono] le montagne.
 In Italia si [bevono=>beve] molto caffè.
-Alla festa si è [ballati=>ballato] fino a mezzanotte.
-Dopo la gita si è [tornato=>tornati] a casa tardi.
-A Roma si sono [visto=>visti] molti monumenti.
+La domenica non si [lavorano=>lavora].
+Quando si è [contento=>contenti], tutto sembra più facile.
+Al mercato si [trova=>trovano] prodotti locali.
 [Uomo=>Si] dice che questo film sia bellissimo.
-! „man“ non è «uomo»! Tempi composti: si è ballato (ballare → avere), si è tornati (tornare → essere), si sono visti i monumenti (con oggetto). || „man“ heißt nicht „uomo“! Zusammengesetzte Zeiten: si è ballato, si è tornati, si sono visti i monumenti.
+! „man“ non è «uomo»! Con oggetto plurale il verbo va al plurale (si vedono le montagne); senza oggetto al singolare (non si lavora); con un aggettivo il plurale (si è contenti). || „man“ heißt nicht „uomo“! Mit Objekt im Plural steht das Verb im Plural (si vedono le montagne), ohne Objekt im Singular (non si lavora); ein Adjektiv steht im Plural (si è contenti).
 
 %übung schwer | Com’è andata la gita?
-?luecke | Racconta la gita con si al passato prossimo. || Erzähle den Ausflug mit si im passato prossimo.
-Ieri (partire) [si è partiti] alle sei di mattina.
-In pullman (dormire) [si è dormito] poco.
-A Torino (visitare) [si è visitato] il Museo Egizio.
-Poi (vedere) [si sono viste] molte piazze eleganti.
-A pranzo (mangiare) [si è mangiato] benissimo.
-Nel pomeriggio (fare) [si sono fatte] tante foto.
-(camminare) [Si è camminato] per ore.
-La sera (tornare) [si è tornati] a casa stanchi.
-Insomma, (divertirsi) [ci si è divertiti] molto!
+#pruefstand unchecked
+?auswahl | Un racconto della gita con si al passato prossimo. In 11ª classe queste forme basta riconoscerle: scegli quella giusta. || Ein Bericht vom Ausflug mit si im passato prossimo. In Klasse 11 musst du diese Formen nur erkennen: Wähle die richtige.
+Ieri {si è partiti*|si è partito|si ha partito} alle sei di mattina.
+In pullman {si è dormito*|si sono dormiti|si ha dormito} poco.
+A Torino {si è visitato*|si sono visitati|si ha visitato} il Museo Egizio.
+Poi {si sono viste*|si è visto|si hanno viste} molte piazze eleganti.
+A pranzo {si è mangiato*|si sono mangiati|si ha mangiato} benissimo.
+Nel pomeriggio {si sono fatte*|si è fatte|si hanno fatto} tante foto.
+{Si è camminato*|Si sono camminati|Si ha camminato} per ore.
+La sera {si è tornati*|si è tornato|si sono tornato} a casa stanchi.
+Insomma, {ci si è divertiti*|si si è divertiti|ci si ha divertito} molto!
 ! Verbo con avere senza oggetto: participio in -o (si è dormito). Verbo con essere o riflessivo: participio in -i (si è partiti, ci si è divertiti). Con oggetto: il participio concorda con il nome (si sono viste molte piazze). || avere-Verb ohne Objekt: Partizip auf -o. essere-Verb oder reflexiv: Partizip auf -i. Mit Objekt: Angleichung an das Nomen.
 
 %übung schwer | Da noi si fa così
-?frei | Che cosa si fa (e non si fa) nella tua città o nella tua scuola? Che cosa si è fatto durante l’ultima gita? Scrivi 6 frasi con si. || Was macht man (nicht) in deiner Stadt oder Schule? Was hat man beim letzten Ausflug gemacht? Schreibe 6 Sätze mit si.
-Nella mia città si vive bene. In centro si trovano molti negozi e si va spesso in bici. A scuola non si usano i telefoni durante le lezioni. Il sabato sera ci si incontra in piazza. Durante l’ultima gita si è camminato molto e si sono visitati due musei. Ci si è divertiti tantissimo.
+#pruefstand unchecked
+?frei | Che cosa si fa (e non si fa) nella tua città o nella tua scuola? Scrivi 6 frasi con si al presente (anche con un aggettivo: quando si è …). || Was macht man (nicht) in deiner Stadt oder Schule? Schreibe 6 Sätze mit si im Präsens (auch mit einem Adjektiv: quando si è …).
+Nella mia città si vive bene. In centro si trovano molti negozi e si va spesso in bici. A scuola non si usano i telefoni durante le lezioni. Il sabato sera ci si incontra in piazza. Quando si è stanchi, si va al parco a riposarsi. D’estate si mangia spesso un gelato in centro.
 Zeilen: 6
 ?auswahl | Controlla: quale forma? || Prüfe: welche Form?
 In campagna si {vive*|vivono} più tranquilli che in città.

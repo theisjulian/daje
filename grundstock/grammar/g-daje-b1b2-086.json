@@ -72,12 +72,12 @@
   {
    "id": "q1r1",
    "type": "single_choice",
-   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nPerché nascono i neologismi?",
-   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Warum entstehen Neologismen?",
+   "prompt": "Rispondi in base al testo.\nPerché nascono i neologismi?",
+   "promptHelp": "Antworte nach dem Text. Warum entstehen Neologismen?",
    "options": [
     {
      "id": "o1",
-     "text": "Per rendere la lingua più difficile da imparare."
+     "text": "Per sostituire le parole straniere."
     },
     {
      "id": "o2",
@@ -85,7 +85,7 @@
     },
     {
      "id": "o3",
-     "text": "Per sostituire tutte le parole antiche."
+     "text": "Perché i dizionari devono avere sempre più parole."
     }
    ],
    "correctOptionId": "o2",

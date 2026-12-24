@@ -1,0 +1,185 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-citta-m1",
+ "title": "Troppi turisti? Il caso di Venezia",
+ "language": "it",
+ "level": "B1",
+ "description": "Vivere in una città italiana · Troppi turisti? Il caso di Venezia · livello medio.",
+ "topics": [
+  "Vivere in una città italiana",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Iperturismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Oktober 2026, Version 153000686: https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Iperturismo&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Turistificazione“, „In Italia“ und „Proposta della UNWTO“, gekürzt ([…]), einfachere Sätze, Aufzählung als Fließtext. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Iperturismo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 14,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Kompetenzen und Themen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "citta"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Themengebiete: Leben in einer italienischen Stadt (Tourismus, Wohnen); Schreiben: Leserbrief mit Argumenten"
+ },
+ "grammar": {
+  "topic": "it11-citta",
+  "topicTitle": "Vivere in una città italiana",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 31,
+  "rule": "**Argomentare in una lettera:**\n- tesi: _Secondo me … / Sono convinto/-a che + congiuntivo_\n- argomenti: _In primo luogo … In secondo luogo … Inoltre …_\n- dati: _Secondo i dati … / Nel 2018 …_\n- obiezione: _È vero che …, ma … / Anche se …_\n- proposta: _Bisognerebbe … / Sarebbe utile + infinito_\n- conclusione: _Per questo … / In conclusione …_",
+  "ruleHelp": "**In einem Leserbrief argumentieren:** These (_Secondo me …, Sono convinto che + congiuntivo_), Argumente (_In primo luogo … Inoltre …_), Zahlen (_Secondo i dati …_), Einwand (_È vero che …, ma …_), Vorschlag (_Bisognerebbe …, Sarebbe utile …_), Schluss (_Per questo …, In conclusione …_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Che cos’è l’iperturismo, secondo il testo?",
+   "evidence": "peggiora la qualità della vita degli abitanti e anche l’esperienza dei turisti stessi",
+   "promptHelp": "Was ist „iperturismo“ laut Text?",
+   "explanation": "Il problema riguarda tutti e due: abitanti e turisti.",
+   "explanationHelp": "Das Problem betrifft beide Seiten: Einwohner und Touristen.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Il turismo nelle città con molti hotel di lusso."
+    },
+    {
+     "id": "o2",
+     "text": "Un numero troppo grande di turisti, che peggiora la vita degli abitanti e l’esperienza dei turisti."
+    },
+    {
+     "id": "o3",
+     "text": "Il turismo di chi viaggia solo con i social network."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q2",
+   "prompt": "Che cosa è successo agli abitanti del centro storico di Venezia?",
+   "evidence": "Nel centro storico vivevano 175.000 residenti nel 1951, ma solo 49.129 alla fine del 2023.",
+   "promptHelp": "Was ist mit den Einwohnern der Altstadt von Venedig passiert?",
+   "explanation": "Gli abitanti sono meno di un terzo rispetto al 1951.",
+   "explanationHelp": "Es sind weniger als ein Drittel der Einwohner von 1951.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Sono aumentati da 49.129 a 175.000."
+    },
+    {
+     "id": "o2",
+     "text": "Sono diminuiti da 175.000 nel 1951 a 49.129 alla fine del 2023."
+    },
+    {
+     "id": "o3",
+     "text": "Sono rimasti più o meno gli stessi dal 1951."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q3",
+   "prompt": "Nel 2018 Venezia era la città più visitata d’Italia.",
+   "evidence": "è stata, dopo Roma e Milano, la terza città più visitata d’Italia",
+   "promptHelp": "Richtig oder falsch? 2018 war Venedig die meistbesuchte Stadt Italiens.",
+   "explanation": "Falso. Nel testo: «è stata, dopo Roma e Milano, la terza città più visitata d’Italia».",
+   "explanationHelp": "Falsch. Venedig war nach Rom und Mailand die drittmeistbesuchte Stadt.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q4",
+   "prompt": "Conseguenza del turismo di massa o possibile soluzione?",
+   "promptHelp": "Folge des Massentourismus oder mögliche Lösung?",
+   "explanation": "Le soluzioni vengono dalle strategie dell’Organizzazione mondiale del turismo (UNWTO).",
+   "explanationHelp": "Die Lösungen stammen aus den Strategien der Welttourismusorganisation (UNWTO).",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "c",
+     "label": "conseguenza"
+    },
+    {
+     "id": "s",
+     "label": "soluzione"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Vecchi edifici diventano alberghi e B&B.",
+     "category": "c"
+    },
+    {
+     "id": "i2",
+     "text": "Gli affitti aumentano.",
+     "category": "c"
+    },
+    {
+     "id": "i3",
+     "text": "I negozi di souvenir prendono il posto delle botteghe tradizionali.",
+     "category": "c"
+    },
+    {
+     "id": "i4",
+     "text": "Molti abitanti devono andarsene.",
+     "category": "c"
+    },
+    {
+     "id": "i5",
+     "text": "Distribuire i visitatori in più zone della città.",
+     "category": "s"
+    },
+    {
+     "id": "i6",
+     "text": "Distribuire i visitatori in più periodi dell’anno.",
+     "category": "s"
+    },
+    {
+     "id": "i7",
+     "text": "Creare nuovi itinerari e attrazioni.",
+     "category": "s"
+    },
+    {
+     "id": "i8",
+     "text": "Coinvolgere sia gli abitanti sia i visitatori.",
+     "category": "s"
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Troppi turisti? Il caso di Venezia (nach Wikipedia, bearbeitet)",
+  "text": "L’iperturismo (in inglese overtourism) è un fenomeno legato al turismo: quando in un luogo arrivano troppi turisti, peggiora la qualità della vita degli abitanti e anche l’esperienza dei turisti stessi. […]\n\nIl sovraffollamento turistico trasforma l’economia e la città: nascono attività prima assenti, come tour guidati a piedi o in bus scoperti, ristoranti e rivendite di cibo da asporto; vecchi edifici diventano alberghi, B&B o appartamenti per affitti brevi. Spesso chi abitava in affitto da molto tempo, o gli studenti, devono andarsene. Anche i negozi di souvenir prendono il posto delle botteghe tradizionali che servivano ai cittadini. In molti casi aumentano i prezzi, soprattutto quelli degli affitti. […]\n\nUn caso emblematico è Venezia. Nel 2018 la città ha registrato 36.628.419 presenze turistiche ed è stata, dopo Roma e Milano, la terza città più visitata d’Italia. Nel centro storico vivevano 175.000 residenti nel 1951, ma solo 49.129 alla fine del 2023. Oggi i residenti occupano solo il 30% del centro storico; il resto è dedicato all’ospitalità turistica (alberghi, B&B, affitti brevi). […]\n\nPer gestire e limitare il sovraffollamento, l’Organizzazione mondiale del turismo (UNWTO) propone diverse strategie, per esempio: distribuire i visitatori in più zone della città e oltre; distribuirli in più periodi dell’anno; creare nuovi itinerari e attrazioni; garantire che anche le comunità locali abbiano benefici dal turismo; coinvolgere sia gli abitanti sia i visitatori. […]"
+ },
+ "reviewStatus": "unchecked"
+}

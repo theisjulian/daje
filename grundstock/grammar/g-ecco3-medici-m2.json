@@ -1,0 +1,149 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-medici-m2",
+ "title": "Sulle tracce dei Medici",
+ "language": "it",
+ "level": "B1",
+ "description": "Firenze e i Medici · Sulle tracce dei Medici · livello medio.",
+ "topics": [
+  "Firenze e i Medici",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Artikel „Firenze“. In: Wikivoyage, la guida turistica libera (it.wikivoyage.org), Version 949916: https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikivoyage.org/w/index.php?title=Firenze&action=history). Auszüge aus „Cosa vedere“, gekürzt ([…]), für die Übung leicht bearbeitet (Satzanfänge angepasst, Apostrophe typografisch vereinheitlicht). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916",
+    "author": "Wikivoyage-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Firenze",
+    "site": "Wikivoyage (it.wikivoyage.org)",
+    "date": "2026-12-24"
+   }
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "medici"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Florenz und die Medici (Renaissance); Lesen eines Sachtextes und eines Reiseführers, Planen einer Klassenfahrt"
+ },
+ "grammar": {
+  "topic": "ecco3-medici",
+  "topicTitle": "Firenze e i Medici",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 22,
+  "rule": "**Presentare un personaggio storico:**\n- nascita e morte: _è nato a … nel …, è morto a … nel …_\n- ruolo: _è stato un politico / un mecenate (= chi aiuta e paga artisti) / un poeta_\n- fatti importanti in ordine: _prima …, nel 1469 …, dopo …, alla fine …_\n- perché è importante oggi: _è considerato …, ancora oggi …_\nNei testi di storia trovi spesso il **passato remoto** (_fu, nacque, morì_): in 10ª classe basta riconoscerlo.",
+  "ruleHelp": "**Eine historische Person vorstellen:** Geburt und Tod (_è nato a … nel …_), Rolle (_politico, mecenate_ = Förderer der Künste, _poeta_), wichtige Ereignisse der Reihe nach (_prima …, nel 1469 …, dopo …, alla fine …_), Bedeutung heute (_è considerato …, ancora oggi …_).\nIn Geschichtstexten steht oft das **passato remoto** (_fu, nacque, morì_) – in Klasse 10 musst du es nur erkennen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Abbina ogni luogo di Firenze all’informazione della guida.",
+   "promptHelp": "Ordne jedem Ort in Florenz die Information aus dem Reiseführer zu.",
+   "explanation": "In Piazza della Signoria c’è solo una copia del David; l’originale è all’Accademia.",
+   "explanationHelp": "Auf der Piazza della Signoria steht nur eine Kopie des David; das Original ist in der Accademia.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "Galleria degli Uffizi",
+     "right": "è nata dalle collezioni artistiche dei Medici"
+    },
+    {
+     "id": "p2",
+     "left": "Palazzo Pitti",
+     "right": "ospita parte della collezione privata dei Medici"
+    },
+    {
+     "id": "p3",
+     "left": "Basilica di San Lorenzo",
+     "right": "qui sono sepolti i principali membri della famiglia Medici"
+    },
+    {
+     "id": "p4",
+     "left": "Corridoio Vasariano",
+     "right": "collega Palazzo Vecchio e Palazzo Pitti"
+    },
+    {
+     "id": "p5",
+     "left": "Galleria dell’Accademia",
+     "right": "ospita la statua originale del David"
+    },
+    {
+     "id": "p6",
+     "left": "Palazzo Vecchio",
+     "right": "oggi è il municipio della città e un museo"
+    },
+    {
+     "id": "p7",
+     "left": "Palazzo Medici Riccardi",
+     "right": "è stato costruito tra il 1445 e il 1460"
+    }
+   ],
+   "distractors": [
+    "è la residenza del sindaco"
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Che cosa consiglia la guida per gli Uffizi e la Galleria dell’Accademia?",
+   "evidence": "devono essere prenotati con almeno un paio di giorni di anticipo",
+   "promptHelp": "Was empfiehlt der Reiseführer für die Uffizien und die Galleria dell’Accademia?",
+   "explanation": "La guida dice anche che i biglietti sono costosi: utile per il budget della gita!",
+   "explanationHelp": "Der Reiseführer sagt auch, dass die Eintritte teuer sind – wichtig für das Budget der Klassenfahrt!",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Comprare il biglietto direttamente all’ingresso."
+    },
+    {
+     "id": "o2",
+     "text": "Prenotare il biglietto con almeno un paio di giorni di anticipo."
+    },
+    {
+     "id": "o3",
+     "text": "Visitarle solo in inverno, quando non ci sono turisti."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q3",
+   "prompt": "Palazzo Vecchio è stato sempre la residenza dei Medici.",
+   "evidence": "L’edificio ha acquisito il nome attuale quando la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti.",
+   "promptHelp": "Richtig oder falsch? Der Palazzo Vecchio war immer die Residenz der Medici.",
+   "explanation": "Falso. Nel testo: «la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti». «Fu trasferita» è un passato remoto: basta riconoscerlo (= è stata trasferita).",
+   "explanationHelp": "Falsch. Die Residenz wurde in den Palazzo Pitti verlegt. „Fu trasferita“ ist passato remoto (= è stata trasferita) – nur erkennen.",
+   "type": "true_false",
+   "answer": false
+  }
+ ],
+ "reading": {
+  "title": "Sulle tracce dei Medici (nach Wikivoyage, bearbeitet)",
+  "text": "La maggior parte dei siti più interessanti della città sono affollati di turisti durante tutto l’anno, e i biglietti per le attrazioni più popolari – la cupola e la torre del Duomo, la Galleria degli Uffizi e la Galleria dell’Accademia – devono essere prenotati con almeno un paio di giorni di anticipo. Inoltre, i biglietti sono anche costosi. […]\n\nPalazzo Vecchio è la sede del municipio di Firenze e anche un museo d’arte. […] Si affaccia su Piazza della Signoria, dove si trova una copia del David di Michelangelo. L’edificio ha acquisito il nome attuale quando la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti. […]\n\nPalazzo Medici, oggi detto Medici Riccardi, è un altro importante edificio, costruito tra il 1445 e il 1460. […] Oggi è sede del Comune Metropolitano di Firenze e ospita musei e la Biblioteca Riccardiana. […]\n\nGli Uffizi hanno una vastissima collezione di arte internazionale e soprattutto fiorentina. […] Nata dalle collezioni artistiche della famiglia Medici nel corso dei secoli, la galleria ospita opere d’arte di vari pittori e artisti. Il Corridoio Vasariano è un’altra galleria, costruita collegando Palazzo Vecchio con Palazzo Pitti passando per gli Uffizi e sul Ponte Vecchio. La Galleria dell’Accademia ospita una collezione di Michelangelo, tra cui la statua originale del David. […] Palazzo Pitti ospita parte dell’antica collezione privata della famiglia Medici. […]\n\nLa Basilica di San Lorenzo, una delle chiese più grandi della città, si trova al centro del principale mercato fiorentino ed è il luogo di sepoltura di tutti i principali membri della famiglia Medici da Cosimo il Vecchio a Cosimo III. […]"
+ },
+ "reviewStatus": "unchecked"
+}

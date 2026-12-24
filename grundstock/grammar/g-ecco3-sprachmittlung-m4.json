@@ -1,0 +1,78 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-sprachmittlung-m4",
+ "title": "Il „Maibaum“: l’albero di maggio",
+ "language": "it",
+ "level": "B1",
+ "description": "Sprachmittlung · Il „Maibaum“: l’albero di maggio · livello medio.",
+ "topics": [
+  "Sprachmittlung",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Artikel „Maibaum“. In: Wikipedia – Die freie Enzyklopädie (de.wikipedia.org), Bearbeitungsstand 26. Mai 2026, Version 267386336: https://de.wikipedia.org/w/index.php?title=Maibaum&oldid=267386336, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://de.wikipedia.org/w/index.php?title=Maibaum&action=history). Wörtliche Auszüge, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://de.wikipedia.org/w/index.php?title=Maibaum&oldid=267386336",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://de.wikipedia.org/w/index.php?title=Maibaum&oldid=267386336",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Maibaum",
+    "site": "Wikipedia (de.wikipedia.org)",
+    "date": "2026-05-26"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Sprachmittlung"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "sprachmittlung"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Sprachmittlung: Sachtexte adressatengerecht weitergeben (IT → DE, in vertrauten Situationen auch DE → IT)"
+ },
+ "grammar": {
+  "topic": "ecco3-sprachmittlung",
+  "topicTitle": "Sprachmittlung",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 64,
+  "rule": "**Mediazione:** riferisci il contenuto **con parole tue**, non tradurre parola per parola.\n- Leggi prima il compito: chi legge il tuo testo? Che cosa vuole sapere? Che tipo di testo scrivi (messaggio, e-mail, articolo)?\n- Nel testo cerca solo le informazioni utili per il destinatario. Il resto lo lasci fuori.\n- Spiega le parole difficili, i nomi e le date che il destinatario non conosce.\n- Scrivi in breve: di solito il tuo testo è molto più corto dell’originale (circa un terzo).",
+  "ruleHelp": "**Sprachmittlung:** Gib die Inhalte **sinngemäß in eigenen Worten** weiter, nicht Wort für Wort übersetzen.\n- Lies zuerst die Aufgabe: Wer liest deinen Text? Was will die Person wissen? Welche Textsorte schreibst du (Nachricht, E-Mail, Blogbeitrag, Infotext)?\n- Such im Text nur, was für diese Person wichtig ist. Alles andere lässt du weg.\n- Erkläre Begriffe, Namen und Zeitangaben, die die Person nicht kennt, statt sie nur zu übersetzen.\n- Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "La scuola partner in Trentino prepara per il suo giornalino una pagina dal titolo «Feste di primavera in Europa». Ti chiedono un breve articolo sul „Maibaum“ in Baviera. Basandoti sulle informazioni del testo tedesco, scrivi l’articolo (circa 130–160 parole) con un titolo. Spiega che cos’è il „Maibaum“, quando e come viene alzato, com’è decorato in Baviera e racconta la tradizione del furto dell’albero. **Mediazione:** riferisci il contenuto con parole tue, non tradurre parola per parola. (Testo tedesco: circa 300 parole.)",
+   "promptHelp": "Die Partnerschule im Trentino gestaltet für ihre Schülerzeitung eine Seite „Frühlingsfeste in Europa“. Man bittet dich um einen kurzen Artikel über den Maibaum in Bayern. Schreib auf der Grundlage des deutschen Textes den Artikel auf Italienisch (etwa 130–160 Wörter) mit Überschrift. Erkläre, was ein Maibaum ist, wann und wie er aufgestellt wird, wie er in Bayern geschmückt ist, und erzähle vom Brauch des Maibaumstehlens. Sinngemäß, nicht Wort für Wort (Text: etwa 300 Wörter).",
+   "explanation": "Controlla: (1) **Contenuto:** che cos’è il Maibaum e quando si alza (1° maggio), come viene alzato (corteo, festa, a mano o con le macchine), la decorazione bavarese (spirale bianca e blu, cartelli), il furto con il «riscatto». L’elenco delle regioni non serve: basta «in Baviera e in altre regioni». (2) **Tipo di testo e destinatario:** articolo per il giornalino di una scuola italiana, con titolo, tono vivace; i lettori non conoscono la tradizione. (3) **Parole tue:** spieghi „Maibaum“ (albero di maggio), „Burschenverein“ (i ragazzi del paese) e „auslösen“ (riscattare) con parole italiane semplici. (4) **Lingua:** passivo con «viene» (viene alzato, viene rubato), presente, connettivi (prima, poi, per questo).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Was der Maibaum ist und wann er aufgestellt wird (1. Mai), wie (Umzug, Fest, mit Muskelkraft oder Maschinen), der bayerische Schmuck (weiß-blaue Spirale, Zunftschilder), das Stehlen mit dem Auslösen. Die lange Liste der Regionen braucht es nicht: „in Bayern und anderen Regionen“ genügt. (2) **Textsorte, Situation, Adressat:** Artikel für die Schülerzeitung einer italienischen Schule, mit Überschrift, lebendig; die Leserinnen und Leser kennen den Brauch nicht. (3) **Eigene Worte und Erklärungen:** „Maibaum“, „Burschenverein“ und „auslösen“ mit einfachen italienischen Wörtern erklärt. (4) **Sprache:** Passiv mit „viene“ (viene alzato, viene rubato), Präsens, Verbindungswörter (prima, poi, per questo). Zur Orientierung, wie später im Abitur: Die Sprachmittlung zählt zu 40 % nach Inhalt und zu 60 % nach Sprache.",
+   "type": "open_answer",
+   "modelAnswer": "Il „Maibaum“: un albero rubato per la festa\nIn Baviera, ma anche in altre regioni della Germania e in Austria, il 1° maggio si festeggia con il „Maibaum“, l’«albero di maggio»: un tronco altissimo, senza rami fin quasi alla cima, che viene alzato in piazza durante una festa. Prima il tronco viene portato in corteo per il paese, con la banda e tanti spettatori. In campagna spesso sono i ragazzi del paese e i vigili del fuoco volontari ad alzarlo a forza di braccia, con funi e pali. In Baviera il tronco è dipinto a spirale bianca e blu, i colori della Baviera, e porta cartelli con i simboli dei mestieri o, oggi, con i loghi dei negozi.\nLa tradizione più divertente? Rubare l’albero! Per questo la notte prima i ragazzi lo sorvegliano. Se l’albero viene rubato, il paese deve «riscattarlo», di solito con bevande e cibo; poi i «ladri» lo riportano in corteo con la musica. E la polizia chiude un occhio.",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Maibaum (Wikipedia, gekürzt)",
+  "text": "Ein Maibaum ist ein geschmückter Baum oder Baumstamm, der in Bayern, im Rheinland, […] sowie in Österreich, Teilen der Schweiz […] zum 1. Mai aufgerichtet wird, in anderen Regionen auch zu Pfingsten. […]\n\nMaibäume sind meist große, hochstämmige, bis nahe zur Spitze entastete, meist entrindete und verzierte Bäume, die an zentralem Platz im Ort bei einer festlichen Veranstaltung aufgerichtet werden. […] In ländlichen Gebieten geschieht das Aufrichten per Muskelkraft und mit Seilen und Stützbalken, in weiten Teilen Bayerns und Österreichs meist durch die Mitglieder des örtlichen Burschenvereins und der freiwilligen Feuerwehr. […]\n\nEin – nach bayerischen Traditionen – geschnürter (bemalter) Stamm hat in Bayern die Spirale von unten links nach oben rechts gedreht. Als Vorlage dienen dabei die bayerischen Rauten, die den weiß-blauen Himmel darstellen. […] In Bayern wird der Maibaum meist als Zunftbaum mit verschiedenen Zunftschildern verziert; in moderner Zeit können diese Schilder anstatt der Zünfte auch die Logos lokaler Geschäfte und Sponsoren tragen. […]\n\nDirekt vor dem Aufstellen wird der Baum je nach Region in einer Art Prozession durchs Dorf getragen, deren Ziel oft ein zentraler Platz und/oder eine Gaststätte ist und die meistens von Zuschauern und einer Blaskapelle begleitet wird. […]\n\nVor allem das Stehlen des Maibaumes ist ein oft ausgeübter Brauch. In der Nacht vor dem Aufstellen wird der Maibaum meistens von jungen Männern bewacht. […] Üblich ist das Auslösen gestohlener Bäume. Dazu begibt sich eine Abordnung der Bestohlenen zu den Dieben und handelt den Preis aus, der üblicherweise in Naturalien (Getränke und Essen) zu entrichten ist. Nach erfolgreichen Rückgabeverhandlungen wird der gestohlene Baum, oft in einer feierlichen Prozession mit Blasmusikbegleitung, von den Dieben zu seinen rechtmäßigen Eigentümern zurückgebracht. […] Der Maibaumdiebstahl unterliegt Regeln, zu denen zumindest in Bayern ganz sicher auch gehört, dass die Polizei in der Verfolgung der „Straftat“ sehr kulant ist. […]",
+  "language": "de"
+ },
+ "reviewStatus": "unchecked"
+}

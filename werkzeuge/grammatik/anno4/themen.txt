@@ -1,0 +1,296 @@
+#!buch series=Corso_daje volume=4 grade=11 cefr=B1 prefix=it11
+## Build 16 · Lehrplanthemen Jgst. 11 (LehrplanPLUS It11, Lernbereich 5 „Themengebiete“; Schreiben) mit echten, offen lizenzierten Texten (it.wikipedia, CC BY-SA 4.0, feste Version). Texte für die Übung bearbeitet und so gekennzeichnet.
+## Die Themen-IDs (risorgimento, made-italy, citta, arte) stehen schon im Themenregister (portal/dist/themen-data.js) und hatten bisher keine Pakete.
+@thema risorgimento | Lehrplan · Kompetenzen und Themen |  | Primo incontro con il Risorgimento | 1
+#lehrplan Jgst. 11 · Themengebiete: erste Begegnung mit dem Risorgimento (Garibaldi, Spedizione dei Mille); passato remoto rezeptiv
+#regel
+**Leggere un testo di storia:** nei testi storici si usa spesso il **passato remoto**. In 11ª classe basta **riconoscerlo**.
+| partirono | partire | sono partiti |
+| sbarcarono | sbarcare | sono sbarcati |
+| vinsero | vincere | hanno vinto |
+| nacque | nascere | è nato/-a |
+| fu | essere | è stato/-a |
+Parole chiave: il **Risorgimento** (il processo di unificazione dell’Italia), i **garibaldini** (i volontari di Garibaldi), i **Borbone** (la famiglia reale del Regno delle Due Sicilie).
+#regel-de
+**Geschichtstexte lesen:** Dort steht oft das **passato remoto**; in Klasse 11 musst du es nur **erkennen** (_partirono_ = sono partiti, _vinsero_ = hanno vinto, _nacque_ = è nato, _fu_ = è stato).
+Schlüsselwörter: **Risorgimento** (Einigung Italiens im 19. Jahrhundert), **garibaldini** (Garibaldis Freiwillige), **Borbone** (Königsfamilie des Königreichs beider Sizilien).
+
+%übung mittel | La spedizione dei Mille
+#text La spedizione dei Mille (nach Wikipedia, bearbeitet)
+La spedizione dei Mille fu uno degli episodi più importanti del Risorgimento. Nella notte tra il 5 e il 6 maggio 1860 circa mille volontari, al comando di Giuseppe Garibaldi, partirono da Quarto, vicino a Genova, verso la Sicilia, che allora faceva parte del Regno delle Due Sicilie. Lo scopo era rovesciare il governo dei Borbone e appoggiare le rivolte scoppiate sull’isola.
+
+Per il viaggio servivano due navi a vapore, il Piemonte e il Lombardo. Un gruppo di garibaldini, sotto il comando di Nino Bixio, se ne impadronì di notte, simulando un furto. L’11 maggio i garibaldini sbarcarono a Marsala. Il 15 maggio, insieme a 500 «picciotti» siciliani, combatterono la prima battaglia, a Calatafimi, contro circa 3000 soldati borbonici, e vinsero.
+
+Ma quanti erano davvero i Mille? Gli storici stimano che da Genova partirono circa 1150 volontari. Il numero preciso non si conosce, anche perché non tutti si presentavano con il proprio vero nome. Durante la campagna arrivarono molti altri volontari, anche dal Sud, e nacque l’Esercito meridionale.
+
+In pochi mesi i garibaldini conquistarono la Sicilia e poi passarono in Calabria. Il 6 settembre il re Francesco II lasciò Napoli; il giorno dopo Garibaldi entrò in città in treno e fu accolto come un liberatore. Il 26 ottobre Garibaldi incontrò il re Vittorio Emanuele II a Teano, lo salutò come re d’Italia e gli consegnò le terre conquistate. Poi si ritirò sull’isola di Caprera. Il 17 marzo 1861 fu proclamato il Regno d’Italia.
+#quelle https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Spedizione dei Mille | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Spedizione dei Mille“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927931: https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „La partenza“, „La battaglia di Calatafimi“, „Garibaldini“, „L’ingresso di Garibaldi a Napoli“, „L’incontro di Teano“ und „La proclamazione del Regno d’Italia“, gekürzt, einfachere Sätze, passato remoto beibehalten. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Qual era lo scopo della spedizione? || Was war das Ziel des Feldzugs?
+- Conquistare Genova e il Regno di Sardegna.
+* Rovesciare il governo dei Borbone e appoggiare le rivolte in Sicilia.
+- Portare in Sicilia il re Vittorio Emanuele II.
+>> Lo scopo era rovesciare il governo dei Borbone e appoggiare le rivolte scoppiate sull’isola.
+! «Rovesciare» un governo = farlo cadere. || „Rovesciare“ = stürzen.
+
+?mc | Come arrivarono le navi nelle mani dei garibaldini? || Wie kamen die Schiffe in die Hände der Garibaldiner?
+- Le comprarono a Genova con i soldi dei volontari.
+- Le ricevettero in regalo dal re.
+* Un gruppo guidato da Nino Bixio le prese di notte, simulando un furto.
+>> se ne impadronì di notte, simulando un furto
+! «Simulare» = fare finta: il furto non era vero. || „Simulare“ = vortäuschen: Der Diebstahl war nicht echt.
+
+?vf | Gli storici conoscono con precisione il numero dei Mille. || Richtig oder falsch? Die Historiker kennen die genaue Zahl der Tausend.
+falso
+>> Il numero preciso non si conosce, anche perché non tutti si presentavano con il proprio vero nome.
+! Falso. Nel testo: «Il numero preciso non si conosce». Si stima che da Genova partirono circa 1150 volontari. || Falsch. Man schätzt, dass etwa 1150 Freiwillige aus Genua aufbrachen.
+
+?vf | A Teano Garibaldi consegnò le terre conquistate a Vittorio Emanuele II. || Richtig oder falsch? In Teano übergab Garibaldi die eroberten Gebiete an Viktor Emanuel II.
+vero
+>> lo salutò come re d’Italia e gli consegnò le terre conquistate
+! Vero. Nel testo: «lo salutò come re d’Italia e gli consegnò le terre conquistate». Poi Garibaldi si ritirò a Caprera. || Richtig. Danach zog sich Garibaldi nach Caprera zurück.
+
+?zuordnen | Riconosci il passato remoto: abbina la forma del testo al passato prossimo. || Erkenne das passato remoto: Ordne die Form aus dem Text dem passato prossimo zu.
+partirono = sono partiti
+sbarcarono = sono sbarcati
+vinsero = hanno vinto
+nacque = è nato
+lasciò = ha lasciato
+entrò = è entrato
+incontrò = ha incontrato
+fu proclamato = è stato proclamato
++ hanno visto, sono nati
+! Le forme irregolari (vinsero, nacque, fu) sono le più difficili da riconoscere: pensa all’infinito (vincere, nascere, essere). || Die unregelmäßigen Formen (vinsero, nacque, fu) erkennt man am schwersten: Denk an den Infinitiv (vincere, nascere, essere).
+
+%übung schwer | Intervista impossibile a Garibaldi
+#text La spedizione dei Mille (nach Wikipedia, bearbeitet)
+La spedizione dei Mille fu uno degli episodi più importanti del Risorgimento. Nella notte tra il 5 e il 6 maggio 1860 circa mille volontari, al comando di Giuseppe Garibaldi, partirono da Quarto, vicino a Genova, verso la Sicilia, che allora faceva parte del Regno delle Due Sicilie. Lo scopo era rovesciare il governo dei Borbone e appoggiare le rivolte scoppiate sull’isola.
+
+Per il viaggio servivano due navi a vapore, il Piemonte e il Lombardo. Un gruppo di garibaldini, sotto il comando di Nino Bixio, se ne impadronì di notte, simulando un furto. L’11 maggio i garibaldini sbarcarono a Marsala. Il 15 maggio, insieme a 500 «picciotti» siciliani, combatterono la prima battaglia, a Calatafimi, contro circa 3000 soldati borbonici, e vinsero.
+
+Ma quanti erano davvero i Mille? Gli storici stimano che da Genova partirono circa 1150 volontari. Il numero preciso non si conosce, anche perché non tutti si presentavano con il proprio vero nome. Durante la campagna arrivarono molti altri volontari, anche dal Sud, e nacque l’Esercito meridionale.
+
+In pochi mesi i garibaldini conquistarono la Sicilia e poi passarono in Calabria. Il 6 settembre il re Francesco II lasciò Napoli; il giorno dopo Garibaldi entrò in città in treno e fu accolto come un liberatore. Il 26 ottobre Garibaldi incontrò il re Vittorio Emanuele II a Teano, lo salutò come re d’Italia e gli consegnò le terre conquistate. Poi si ritirò sull’isola di Caprera. Il 17 marzo 1861 fu proclamato il Regno d’Italia.
+#quelle https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Spedizione dei Mille | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Spedizione dei Mille“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927931: https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „La partenza“, „La battaglia di Calatafimi“, „Garibaldini“, „L’ingresso di Garibaldi a Napoli“, „L’incontro di Teano“ und „La proclamazione del Regno d’Italia“, gekürzt, einfachere Sätze, passato remoto beibehalten. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Leggi il testo. Il giornalino della scuola pubblica una serie di «interviste impossibili» (interviste immaginarie a personaggi storici). Scrivi l’intervista a Garibaldi: 5 domande e 5 risposte (150–180 parole). Le domande usano il passato prossimo e il «Lei» (Generale, perché è partito …?). Nelle risposte Garibaldi racconta solo fatti del testo. Scrivi all’inizio: «Intervista immaginaria». || Lies den Text. Die Schülerzeitung veröffentlicht eine Reihe „unmöglicher Interviews“ (erfundene Interviews mit historischen Personen). Schreib das Interview mit Garibaldi: 5 Fragen und 5 Antworten (150–180 Wörter). Die Fragen stehen im passato prossimo und in der Höflichkeitsform „Lei“ (Generale, perché è partito …?). In den Antworten erzählt Garibaldi nur Fakten aus dem Text. Schreib an den Anfang: „Intervista immaginaria“.
+Intervista immaginaria a Giuseppe Garibaldi
+Generale, perché è partito per la Sicilia nel 1860?
+Volevamo rovesciare il governo dei Borbone e aiutare i siciliani che si erano ribellati.
+Come avete trovato le navi?
+Nella notte tra il 5 e il 6 maggio Nino Bixio e alcuni volontari hanno preso due navi a vapore, il Piemonte e il Lombardo. Abbiamo fatto finta che fosse un furto.
+Eravate davvero mille?
+Più o meno! Gli storici dicono circa 1150, ma non lo sa nessuno con precisione: alcuni non davano il loro vero nome.
+Qual è stato il momento più difficile?
+Forse la battaglia di Calatafimi, il 15 maggio: eravamo pochi contro circa 3000 soldati borbonici, ma abbiamo vinto con l’aiuto di 500 picciotti siciliani.
+E dopo la vittoria che cosa ha fatto?
+A Teano ho salutato Vittorio Emanuele II come re d’Italia e gli ho consegnato le terre conquistate. Poi mi sono ritirato a Caprera.
+Zeilen: 14
+! Controlla: (1) titolo «Intervista immaginaria»; (2) cinque domande con il «Lei» al passato prossimo (è partito, ha fatto …); (3) risposte con fatti e date del testo, niente fatti inventati; (4) le forme del passato remoto del testo trasformate in passato prossimo (partirono → siamo partiti). || Prüfe: (1) Überschrift „Intervista immaginaria“; (2) fünf Fragen mit „Lei“ im passato prossimo; (3) Antworten mit Fakten und Daten aus dem Text, nichts dazuerfunden; (4) die passato-remoto-Formen des Textes ins passato prossimo umgewandelt (partirono → siamo partiti).
+
+@thema made-italy | Lehrplan · Kompetenzen und Themen |  | Made in Italy, lavoro e studio | 2
+#lehrplan Jgst. 11 · Themengebiete: Schule und Arbeitswelt in Italien (Praktikum); Schreiben: Bewerbung um einen Praktikumsplatz
+#regel
+**L’e-mail formale (candidatura):**
+- **Oggetto** chiaro: _Candidatura per uno stage estivo_
+- **Saluto:** _Gentile signora Rossi, / Gentile dott. Bianchi, / Spettabile Agenzia …_ (mai «Ciao»)
+- **Presentazione e motivo:** _Mi chiamo …, frequento la … classe del liceo … Le scrivo per …_
+- **Motivazione ed esperienze:** _Sono interessato/-a a … perché … Ho già …_
+- **Disponibilità:** _Sarei disponibile dal … al …_
+- **Chiusura:** _La ringrazio per l’attenzione e resto a disposizione per un colloquio. Cordiali saluti_
+Si usa il **Lei** (_Le scrivo, La ringrazio_) e il **condizionale** di cortesia (_vorrei, sarei disponibile_).
+#regel-de
+**Formelle E-Mail (Bewerbung):** klarer **Betreff**; Anrede _Gentile signora …, Gentile dott. …_ (nie „Ciao“); Vorstellung und Anlass (_Le scrivo per …_); Motivation und Erfahrungen; Verfügbarkeit (_Sarei disponibile dal … al …_); Schluss (_La ringrazio per l’attenzione … Cordiali saluti_).
+Höflichkeitsform **Lei** (_Le, La_, großgeschrieben in Briefen) und **condizionale** der Höflichkeit (_vorrei, sarei_).
+
+%übung mittel | La formazione scuola-lavoro
+#text Formazione scuola-lavoro: imparare fuori dall’aula (nach Wikipedia, bearbeitet)
+Nella scuola italiana la formazione scuola-lavoro (FSL, prima chiamata «alternanza scuola-lavoro» e poi PCTO) permette agli studenti di unire le lezioni in classe a periodi di formazione presso imprese o enti pubblici e privati, ma anche nei laboratori della scuola. […]
+
+Questi percorsi si svolgono in tutte le scuole superiori, nel terzo, quarto e quinto anno. La durata minima nei tre anni è di 90 ore per i licei, 150 ore per gli istituti tecnici e 210 ore per gli istituti professionali. Le ore svolte durante l’orario scolastico, anche fuori dalla scuola, contano come ore di lezione. […]
+
+Gli studenti non lavorano da soli: un tutor della scuola li segue e, se l’attività si svolge fuori dalla scuola, collabora con un tutor dell’azienda o dell’ente. I tutor li aiutano non solo a svolgere i compiti, ma anche a riflettere sull’esperienza e a capire che cosa vogliono fare dopo la scuola. […] La scuola sceglie il soggetto ospitante e firma con lui una convenzione con i compiti di tutti e due. […] La FSL può svolgersi anche all’estero, per migliorare anche le competenze linguistiche degli studenti. […]
+
+Attenzione: per legge questi periodi non sono un vero rapporto di lavoro, e le aziende ospitano gli studenti gratuitamente. Una parte dell’opinione pubblica e delle stesse persone coinvolte, però, giudica a volte queste esperienze come un lavoro organizzato male. […]
+#quelle https://it.wikipedia.org/w/index.php?title=Formazione_scuola-lavoro&oldid=153942855 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Formazione scuola-lavoro | Wikipedia (it.wikipedia.org) | 2026-12-22 | Text nach: Voce „Formazione scuola-lavoro“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. Dezember 2026, Version 153942855: https://it.wikipedia.org/w/index.php?title=Formazione_scuola-lavoro&oldid=153942855, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Formazione_scuola-lavoro&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „L’ordinamento attuale“, „Funzionamento“ und „Il nodo del ‚lavoro‘“, gekürzt ([…]), einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Dove si può svolgere la formazione scuola-lavoro? || Wo kann die formazione scuola-lavoro stattfinden?
+- Solo in grandi aziende private.
+* In imprese ed enti pubblici o privati, ma anche nei laboratori della scuola o all’estero.
+- Solo durante le vacanze estive, fuori dalla scuola.
+>> presso imprese o enti pubblici e privati, ma anche nei laboratori della scuola
+! Il testo dice anche che la FSL «può svolgersi anche all’estero». || Laut Text ist sie auch im Ausland möglich.
+
+?mc | Quante ore deve fare almeno uno studente di liceo nei tre anni? || Wie viele Stunden muss eine Gymnasiastin oder ein Gymnasiast in den drei Jahren mindestens machen?
+* 90 ore.
+- 150 ore.
+- 210 ore.
+>> 90 ore per i licei, 150 ore per gli istituti tecnici e 210 ore per gli istituti professionali
+! Le scuole più vicine al mondo del lavoro (tecnici, professionali) hanno più ore. || Schulen, die näher an der Arbeitswelt sind, haben mehr Stunden.
+
+?vf | Durante la formazione scuola-lavoro gli studenti sono veri dipendenti dell’azienda. || Richtig oder falsch? Während der formazione scuola-lavoro sind die Schülerinnen und Schüler echte Angestellte des Betriebs.
+falso
+>> per legge questi periodi non sono un vero rapporto di lavoro
+! Falso. Nel testo: «per legge questi periodi non sono un vero rapporto di lavoro». Le aziende ospitano gli studenti gratuitamente. || Falsch. Es ist rechtlich kein Arbeitsverhältnis; die Betriebe nehmen die Jugendlichen unentgeltlich auf.
+
+?vf | Gli studenti sono seguiti da un tutor della scuola. || Richtig oder falsch? Die Schülerinnen und Schüler werden von einem Tutor der Schule betreut.
+vero
+>> un tutor della scuola li segue
+! Vero. Nel testo: «un tutor della scuola li segue»; fuori dalla scuola c’è anche un tutor dell’azienda. || Richtig. Außerhalb der Schule gibt es zusätzlich einen Tutor des Betriebs.
+
+?frei | Confronta la formazione scuola-lavoro con il tirocinio o lo stage che si fa nella tua scuola (per esempio il «Betriebspraktikum» o il P-Seminar). Che cosa è simile, che cosa è diverso? Che cosa preferiresti? (5–6 frasi) || Vergleiche die formazione scuola-lavoro mit dem Praktikum an deiner Schule (z. B. Betriebspraktikum oder P-Seminar). Was ist ähnlich, was anders? Was wäre dir lieber? (5–6 Sätze auf Italienisch)
+In Italia la formazione scuola-lavoro dura tre anni e per i licei sono almeno 90 ore. Da noi, invece, al liceo di solito c’è un tirocinio più breve e poi il P-Seminar, in cui lavoriamo con un partner esterno. In tutti e due i casi gli studenti imparano fuori dall’aula e non ricevono uno stipendio. In Italia mi piace che ci sia un tutor della scuola e uno dell’azienda. Io preferirei fare l’esperienza all’estero, come permette la FSL, perché così migliorerei anche le lingue.
+Zeilen: 7
+! Controlla: hai usato almeno tre informazioni del testo (ore, tutor, estero, non è lavoro) e hai confrontato con parole come «invece, in tutti e due i casi, mentre»? Hai espresso una preferenza con il condizionale (preferirei)? || Prüfe: Hast du mindestens drei Informationen aus dem Text verwendet und mit „invece, in tutti e due i casi, mentre“ verglichen? Hast du mit dem condizionale (preferirei) eine Vorliebe ausgedrückt?
+
+%übung mittel | Una candidatura in ordine
+#pruefstand unchecked
+?ordnen | Giulia, 17 anni, scrive a un’agenzia di viaggi di Verona per uno stage estivo (persone e agenzia inventate). Metti in ordine le parti dell’e-mail. || Giulia, 17, schreibt an ein Reisebüro in Verona wegen eines Sommerpraktikums (Personen und Agentur erfunden). Bring die Teile der E-Mail in die richtige Reihenfolge.
+Oggetto: Candidatura per uno stage estivo
+Gentile signora Ferri,
+mi chiamo Giulia Bauer, ho 17 anni e frequento l’undicesima classe di un liceo a Ratisbona, in Germania.
+Le scrivo perché vorrei fare uno stage di tre settimane presso la Vostra agenzia.
+Sono molto interessata al turismo: parlo tedesco, inglese e italiano e l’anno scorso ho aiutato a organizzare lo scambio con la nostra scuola partner.
+Sarei disponibile dal 1° al 21 agosto.
+La ringrazio per l’attenzione e resto a disposizione per un colloquio, anche online.
+Cordiali saluti, Giulia Bauer
+! Ordine classico: oggetto → saluto → presentazione → motivo → esperienze e competenze → disponibilità → ringraziamento → congedo e firma. || Klassischer Aufbau: Betreff → Anrede → Vorstellung → Anlass → Erfahrungen und Fähigkeiten → Verfügbarkeit → Dank → Gruß und Name.
+
+?auswahl | Formale o informale? Scegli la forma adatta a una candidatura. || Förmlich oder informell? Wähle die passende Form für eine Bewerbung.
+{Gentile signora Ferri,*|Ciao signora Ferri,|Cara Ferri,}
+{Le*|Ti|Vi} scrivo per un’informazione sullo stage.
+{Vorrei*|Voglio|Volevo assolutamente} sapere se è possibile iniziare a luglio.
+Ho allegato il mio curriculum, come {Lei mi ha chiesto*|mi hai chiesto|mi chiedevi} al telefono.
+{Sarei disponibile*|Posso venire quando voglio|Ci sono sempre} anche il sabato.
+{La ringrazio per l’attenzione.*|Grazie mille, sei gentilissima!|Ok, grazie.}
+{Cordiali saluti*|Baci|Un abbraccio}
+! In una candidatura: Lei (Le, La), condizionale di cortesia (vorrei, sarei), formule fisse (Gentile …, Cordiali saluti). || In einer Bewerbung: Lei (Le, La), höflicher condizionale (vorrei, sarei), feste Formeln (Gentile …, Cordiali saluti).
+
+%übung schwer | La mia candidatura
+#pruefstand unchecked
+?frei | Il comune di Verona cerca studenti stranieri per uno stage estivo di due settimane all’ufficio turistico (annuncio inventato per l’esercizio). Si chiede: buona conoscenza dell’italiano e di un’altra lingua, interesse per il turismo, disponibilità in luglio o agosto. Scrivi la tua candidatura (120–150 parole). Presenta te stesso/-a, spiega perché ti interessa lo stage, che cosa sai fare e quando sei disponibile. Non dare dati personali veri (indirizzo, telefono). || Die Stadt Verona sucht ausländische Schülerinnen und Schüler für ein zweiwöchiges Sommerpraktikum im Tourismusbüro (Anzeige für die Übung erfunden). Gefordert: gute Italienischkenntnisse und eine weitere Sprache, Interesse am Tourismus, Verfügbarkeit im Juli oder August. Schreib deine Bewerbung (120–150 Wörter). Stell dich vor, erkläre, warum dich das Praktikum interessiert, was du kannst und wann du verfügbar bist. Keine echten persönlichen Daten (Adresse, Telefon).
+Oggetto: Candidatura per lo stage estivo all’ufficio turistico
+Gentile Responsabile,
+mi chiamo Jonas Weber, ho 17 anni e frequento l’undicesima classe di un liceo linguistico in Baviera, dove studio italiano da quattro anni. Le scrivo perché ho letto il Vostro annuncio per uno stage estivo all’ufficio turistico e vorrei candidarmi.
+Il turismo mi interessa molto: l’anno scorso ho partecipato a uno scambio con una scuola di Padova e ho accompagnato gli studenti italiani nella mia città. Parlo tedesco, inglese e italiano, lavoro volentieri in gruppo e mi piace aiutare le persone a orientarsi.
+Sarei disponibile dal 28 luglio al 9 agosto. Le allego il mio curriculum.
+La ringrazio per l’attenzione e resto a disposizione per un colloquio, anche online.
+Cordiali saluti
+Jonas Weber
+Zeilen: 12
+! Controlla con la lista: (1) oggetto, (2) saluto formale, (3) presentazione (età, scuola, lingue), (4) motivo e interesse, (5) esperienze e competenze adatte all’annuncio, (6) disponibilità con date, (7) ringraziamento e congedo formale; sempre Lei, condizionale di cortesia; niente dati personali veri. || Prüfe mit der Liste: (1) Betreff, (2) förmliche Anrede, (3) Vorstellung (Alter, Schule, Sprachen), (4) Anlass und Interesse, (5) passende Erfahrungen und Fähigkeiten, (6) Verfügbarkeit mit Daten, (7) Dank und förmlicher Gruß; durchgehend Lei, höflicher condizionale; keine echten persönlichen Daten.
+
+@thema citta | Lehrplan · Kompetenzen und Themen |  | Vivere in una città italiana | 3
+#lehrplan Jgst. 11 · Themengebiete: Leben in einer italienischen Stadt (Tourismus, Wohnen); Schreiben: Leserbrief mit Argumenten
+#regel
+**Argomentare in una lettera:**
+- tesi: _Secondo me … / Sono convinto/-a che + congiuntivo_
+- argomenti: _In primo luogo … In secondo luogo … Inoltre …_
+- dati: _Secondo i dati … / Nel 2018 …_
+- obiezione: _È vero che …, ma … / Anche se …_
+- proposta: _Bisognerebbe … / Sarebbe utile + infinito_
+- conclusione: _Per questo … / In conclusione …_
+#regel-de
+**In einem Leserbrief argumentieren:** These (_Secondo me …, Sono convinto che + congiuntivo_), Argumente (_In primo luogo … Inoltre …_), Zahlen (_Secondo i dati …_), Einwand (_È vero che …, ma …_), Vorschlag (_Bisognerebbe …, Sarebbe utile …_), Schluss (_Per questo …, In conclusione …_).
+
+%übung mittel | Troppi turisti? Il caso di Venezia
+#text Troppi turisti? Il caso di Venezia (nach Wikipedia, bearbeitet)
+L’iperturismo (in inglese overtourism) è un fenomeno legato al turismo: quando in un luogo arrivano troppi turisti, peggiora la qualità della vita degli abitanti e anche l’esperienza dei turisti stessi. […]
+
+Il sovraffollamento turistico trasforma l’economia e la città: nascono attività prima assenti, come tour guidati a piedi o in bus scoperti, ristoranti e rivendite di cibo da asporto; vecchi edifici diventano alberghi, B&B o appartamenti per affitti brevi. Spesso chi abitava in affitto da molto tempo, o gli studenti, devono andarsene. Anche i negozi di souvenir prendono il posto delle botteghe tradizionali che servivano ai cittadini. In molti casi aumentano i prezzi, soprattutto quelli degli affitti. […]
+
+Un caso emblematico è Venezia. Nel 2018 la città ha registrato 36.628.419 presenze turistiche ed è stata, dopo Roma e Milano, la terza città più visitata d’Italia. Nel centro storico vivevano 175.000 residenti nel 1951, ma solo 49.129 alla fine del 2023. Oggi i residenti occupano solo il 30% del centro storico; il resto è dedicato all’ospitalità turistica (alberghi, B&B, affitti brevi). […]
+
+Per gestire e limitare il sovraffollamento, l’Organizzazione mondiale del turismo (UNWTO) propone diverse strategie, per esempio: distribuire i visitatori in più zone della città e oltre; distribuirli in più periodi dell’anno; creare nuovi itinerari e attrazioni; garantire che anche le comunità locali abbiano benefici dal turismo; coinvolgere sia gli abitanti sia i visitatori. […]
+#quelle https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Iperturismo | Wikipedia (it.wikipedia.org) | 2026-10-21 | Text nach: Voce „Iperturismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Oktober 2026, Version 153000686: https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Iperturismo&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Turistificazione“, „In Italia“ und „Proposta della UNWTO“, gekürzt ([…]), einfachere Sätze, Aufzählung als Fließtext. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Che cos’è l’iperturismo, secondo il testo? || Was ist „iperturismo“ laut Text?
+- Il turismo nelle città con molti hotel di lusso.
+* Un numero troppo grande di turisti, che peggiora la vita degli abitanti e l’esperienza dei turisti.
+- Il turismo di chi viaggia solo con i social network.
+>> peggiora la qualità della vita degli abitanti e anche l’esperienza dei turisti stessi
+! Il problema riguarda tutti e due: abitanti e turisti. || Das Problem betrifft beide Seiten: Einwohner und Touristen.
+
+?mc | Che cosa è successo agli abitanti del centro storico di Venezia? || Was ist mit den Einwohnern der Altstadt von Venedig passiert?
+- Sono aumentati da 49.129 a 175.000.
+* Sono diminuiti da 175.000 nel 1951 a 49.129 alla fine del 2023.
+- Sono rimasti più o meno gli stessi dal 1951.
+>> Nel centro storico vivevano 175.000 residenti nel 1951, ma solo 49.129 alla fine del 2023.
+! Gli abitanti sono meno di un terzo rispetto al 1951. || Es sind weniger als ein Drittel der Einwohner von 1951.
+
+?vf | Nel 2018 Venezia era la città più visitata d’Italia. || Richtig oder falsch? 2018 war Venedig die meistbesuchte Stadt Italiens.
+falso
+>> è stata, dopo Roma e Milano, la terza città più visitata d’Italia
+! Falso. Nel testo: «è stata, dopo Roma e Milano, la terza città più visitata d’Italia». || Falsch. Venedig war nach Rom und Mailand die drittmeistbesuchte Stadt.
+
+?sortieren | Conseguenza del turismo di massa o possibile soluzione? || Folge des Massentourismus oder mögliche Lösung?
+Kategorien: c=conseguenza; s=soluzione
+Vecchi edifici diventano alberghi e B&B. > c
+Gli affitti aumentano. > c
+I negozi di souvenir prendono il posto delle botteghe tradizionali. > c
+Molti abitanti devono andarsene. > c
+Distribuire i visitatori in più zone della città. > s
+Distribuire i visitatori in più periodi dell’anno. > s
+Creare nuovi itinerari e attrazioni. > s
+Coinvolgere sia gli abitanti sia i visitatori. > s
+! Le soluzioni vengono dalle strategie dell’Organizzazione mondiale del turismo (UNWTO). || Die Lösungen stammen aus den Strategien der Welttourismusorganisation (UNWTO).
+
+%übung schwer | Lettera al direttore
+#text Troppi turisti? Il caso di Venezia (nach Wikipedia, bearbeitet)
+L’iperturismo (in inglese overtourism) è un fenomeno legato al turismo: quando in un luogo arrivano troppi turisti, peggiora la qualità della vita degli abitanti e anche l’esperienza dei turisti stessi. […]
+
+Il sovraffollamento turistico trasforma l’economia e la città: nascono attività prima assenti, come tour guidati a piedi o in bus scoperti, ristoranti e rivendite di cibo da asporto; vecchi edifici diventano alberghi, B&B o appartamenti per affitti brevi. Spesso chi abitava in affitto da molto tempo, o gli studenti, devono andarsene. Anche i negozi di souvenir prendono il posto delle botteghe tradizionali che servivano ai cittadini. In molti casi aumentano i prezzi, soprattutto quelli degli affitti. […]
+
+Un caso emblematico è Venezia. Nel 2018 la città ha registrato 36.628.419 presenze turistiche ed è stata, dopo Roma e Milano, la terza città più visitata d’Italia. Nel centro storico vivevano 175.000 residenti nel 1951, ma solo 49.129 alla fine del 2023. Oggi i residenti occupano solo il 30% del centro storico; il resto è dedicato all’ospitalità turistica (alberghi, B&B, affitti brevi). […]
+
+Per gestire e limitare il sovraffollamento, l’Organizzazione mondiale del turismo (UNWTO) propone diverse strategie, per esempio: distribuire i visitatori in più zone della città e oltre; distribuirli in più periodi dell’anno; creare nuovi itinerari e attrazioni; garantire che anche le comunità locali abbiano benefici dal turismo; coinvolgere sia gli abitanti sia i visitatori. […]
+#quelle https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Iperturismo | Wikipedia (it.wikipedia.org) | 2026-10-21 | Text nach: Voce „Iperturismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Oktober 2026, Version 153000686: https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Iperturismo&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Turistificazione“, „In Italia“ und „Proposta della UNWTO“, gekürzt ([…]), einfachere Sätze, Aufzählung als Fließtext. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Un quotidiano veneziano apre un dibattito: «Venezia: città per chi ci abita o museo per i turisti?». Scrivi una lettera al direttore (150–180 parole). Presenta la tua tesi, almeno due argomenti con dati del testo, un’obiezione e una proposta concreta. Usa i connettivi del riquadro. || Eine venezianische Tageszeitung eröffnet eine Debatte: „Venedig: Stadt für die Einwohner oder Museum für Touristen?“. Schreib einen Leserbrief (150–180 Wörter). Stelle deine These dar, mindestens zwei Argumente mit Zahlen aus dem Text, einen Einwand und einen konkreten Vorschlag. Verwende die Verbindungswörter aus dem Merkkasten.
+Gentile Direttore,
+sono uno studente tedesco e l’anno scorso ho visitato Venezia con la mia classe. Sono convinto che Venezia debba restare prima di tutto una città per chi ci abita.
+In primo luogo, i dati sono chiari: nel 1951 nel centro storico vivevano 175.000 persone, alla fine del 2023 solo 49.129. In secondo luogo, i residenti occupano ormai solo il 30% del centro storico, perché molte case sono diventate alberghi, B&B o affitti brevi, e gli affitti sono aumentati.
+È vero che il turismo porta lavoro e denaro, ma una città senza abitanti diventa un museo. Bisognerebbe distribuire meglio i visitatori, in più zone e in più periodi dell’anno, come propone l’Organizzazione mondiale del turismo. Sarebbe utile anche limitare gli affitti brevi nel centro storico.
+In conclusione, Venezia ha bisogno dei turisti, ma soprattutto dei veneziani.
+Cordiali saluti
+Paul Schneider, Monaco di Baviera
+Zeilen: 14
+! Controlla: (1) saluto e firma formali; (2) tesi chiara con congiuntivo (sono convinto che … debba); (3) due argomenti con dati precisi del testo; (4) un’obiezione (È vero che …, ma …); (5) una proposta concreta (bisognerebbe, sarebbe utile); (6) conclusione. La proposta di limitare gli affitti brevi è un’opinione dell’autore, non un fatto del testo: va bene, ma deve essere chiaro. || Prüfe: (1) förmliche Anrede und Unterschrift; (2) klare These mit congiuntivo; (3) zwei Argumente mit genauen Zahlen aus dem Text; (4) ein Einwand (È vero che …, ma …); (5) ein konkreter Vorschlag (bisognerebbe, sarebbe utile); (6) Schluss. Der Vorschlag, Kurzzeitvermietung zu begrenzen, ist eine Meinung, keine Tatsache aus dem Text – das ist in Ordnung, muss aber erkennbar sein.
+
+@thema arte | Lehrplan · Kompetenzen und Themen |  | Identità culturale: film, musica, arte | 4
+#lehrplan Jgst. 11 · Themengebiete: Commedia dell’arte (Personeninventar, Improvisation); kreatives Schreiben (Szenario/canovaccio)
+
+%übung schwer | Un nuovo canovaccio
+#text La commedia dell’arte (Wikipedia, gekürzt)
+La commedia dell’arte è una forma di spettacolo nata in Italia nel XVI secolo, che si distingue da altre forme di teatro del tempo per il professionismo degli attori. È rimasta popolare fino alla metà del XVIII secolo, anni della riforma goldoniana della commedia. Non si trattava di un genere teatrale, bensì di una diversa modalità di produzione degli spettacoli. Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci, detti anche scenari, che fornivano unicamente indicazioni sull’azione e sui lazzi (interventi comici slegati dal resto della commedia, inseriti con il solo scopo di far ridere), mentre il resto dello spettacolo era affidato all’improvvisazione. Un altro elemento caratteristico della commedia dell’arte è la presenza di caratteri fissi, ovvero personaggi con le medesime caratteristiche che si ripetono nelle diverse rappresentazioni. In origine, le rappresentazioni erano tenute all’aperto con una scenografia fatta di pochi oggetti.
+
+All’estero era conosciuta come "Commedia italiana". Nella loro formula spettacolare, i comici della Commedia dell’Arte introdussero un elemento nuovo di portata dirompente e rivoluzionaria: la presenza delle donne sul palcoscenico. In un contratto stipulato con un notaio di Roma il 10 ottobre 1564, si ha la prima apparizione documentata di una donna: la "signora Lucrezia Di Siena" ingaggiata da una compagnia che si proponeva di far commedie nel periodo di carnevale, probabilmente un personaggio di elevata cultura in grado di comporre versi e di suonare strumenti. Solo alla fine del secolo le donne avrebbero preso posto a pieno titolo nelle compagnie teatrali.
+
+La denominazione usata era commedia all’improvviso (o improvvisa), commedia a braccio o commedia degli Zanni.
+
+La commedia dell’arte affonda le sue radici nella tradizione dei giullari e dei saltimbanchi medievali che, in occasione di ricorrenze festive o del carnevale, allietavano corti e piazze con farse, mariazzi (grottesche scenette di vita matrimoniale), "barcellette" (da cui la moderna barzelletta), raccontate e mimate da attori solisti, e con il loro "ridicoloso" modo di parlare, muoversi e vestirsi.
+
+La prima volta che s’incontra la definizione di commedia dell’arte è nel 1750 nella commedia Il teatro comico di Carlo Goldoni. L’autore veneziano parla di quegli attori che recitano "le commedie dell’arte" usando maschere e improvvisando le loro parti. Goldoni usa la parola "arte" nell’accezione di mestiere, professione. Commedia dell’arte dunque come "commedia della professione" o "dei professionisti". […]
+#quelle https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Commedia dell’arte | Wikipedia (it.wikipedia.org) | 2026-11-16 | Text: Voce „Commedia dell'arte“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. November 2026, Version 153400491: https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&action=history). Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht, sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?zuordnen | Le parole del teatro: abbina ogni parola alla spiegazione del testo. || Die Wörter des Theaters: Ordne jedem Wort die Erklärung aus dem Text zu.
+canovaccio = schema della storia, senza le battute scritte
+lazzi = scene comiche fuori dalla trama, solo per far ridere
+caratteri fissi = personaggi con le stesse caratteristiche in ogni spettacolo
+improvvisazione = gli attori inventano le battute sul palco
+commedia dell’arte = commedia dei professionisti, «arte» = mestiere
++ copione scritto parola per parola
+! Nel testo: «Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci». || Im Text: Die Aufführungen beruhten nicht auf festen Drehbüchern, sondern auf canovacci.
+
+?frei | Scrivi tu un canovaccio moderno (100–130 parole) per una scena di 3 minuti: «La gita scolastica». Non scrivere le battute (gli attori improvvisano!): descrivi solo i personaggi come caratteri fissi (per esempio la prof sempre in ansia, lo studente furbo, l’amica che dorme sempre), l’azione in 4–5 punti e un lazzo. Usa il presente. Poi recitate la scena in classe. || Schreib selbst einen modernen canovaccio (100–130 Wörter) für eine 3-minütige Szene „Der Schulausflug“. Schreib keine Dialoge (die Schauspieler improvisieren!): Beschreibe nur die Figuren als feste Typen (z. B. die immer besorgte Lehrerin, der schlaue Schüler, die Freundin, die immer schläft), die Handlung in 4–5 Punkten und einen lazzo. Verwende das Präsens. Spielt die Szene dann in der Klasse.
+Titolo: «La gita scolastica»
+Personaggi (caratteri fissi): la professoressa Ansia, che conta sempre gli studenti; Furbetto, lo studente che vuole solo il gelato; Dormiglione, che si addormenta ovunque; la guida del museo, che parla troppo.
+Azione:
+1. La classe arriva al museo. La prof conta gli studenti: ne manca sempre uno.
+2. La guida comincia una spiegazione lunghissima; Dormiglione si addormenta su una panchina.
+3. Furbetto convince tutti che il museo chiude e porta la classe in gelateria.
+4. La prof li cerca in tutto il museo e trova solo Dormiglione.
+5. Alla fine tutti tornano al pullman con un gelato, anche la prof.
+Lazzo: la prof conta gli studenti, sbaglia, ricomincia e alla fine conta anche la guida.
+Zeilen: 12
+! Controlla: (1) titolo; (2) 3–4 personaggi con un solo tratto chiaro, come i caratteri fissi; (3) azione in punti, senza dialoghi; (4) un lazzo che si può recitare senza parole; (5) presente. Il canovaccio è un testo di lavoro: frasi brevi, niente descrizioni lunghe. || Prüfe: (1) Titel; (2) 3–4 Figuren mit einem klaren Merkmal, wie feste Typen; (3) Handlung in Punkten, ohne Dialoge; (4) ein lazzo, den man ohne Worte spielen kann; (5) Präsens. Der canovaccio ist ein Arbeitstext: kurze Sätze, keine langen Beschreibungen.

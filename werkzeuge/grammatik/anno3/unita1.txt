@@ -393,6 +393,26 @@ Esco piano piano, senza [che fare=>fare] rumore.
 Resto a casa perché [abbia=>ho] il raffreddore.
 Puoi usare la mia bici purché tu [stai=>stia] attento.
 
+%übung schwer | Dibattito in classe: Palio sì o no?
+#pruefstand unchecked
+?sortieren | Preparate un dibattito sul Palio di Siena. I fatti vengono dal testo «Il Palio di Siena» (Leseverstehen, 10ª classe). Questo fatto è un argomento a favore o contro la corsa? || Ihr bereitet eine Debatte über den Palio di Siena vor. Die Fakten stammen aus dem Text „Il Palio di Siena“ (Leseverstehen, Klasse 10). Spricht diese Tatsache eher für oder gegen das Rennen?
+Kategorien: p=a favore del Palio; c=contro il Palio
+Il Palio è una gara di origine medievale tra le contrade di Siena. > p
+A ogni corsa partecipano dieci contrade, scelte a sorte e a turno. > p
+Prima della corsa due veterinari controllano i cavalli. > p
+Il Comune ha costruito una pista per allenarsi, identica a Piazza del Campo. > p
+I cavalli che non possono più correre vivono in un centro ippico. > p
+Durante la corsa ci sono a volte cadute rovinose. > c
+Secondo la LAV, dal 1970 al 2007 sono morti 48 cavalli. > c
+Per alcune associazioni animaliste le misure del Comune non bastano. > c
+Gli animalisti chiedono di abolire la gara. > c
+! Le misure del Comune rispondono alle critiche, ma per gli animalisti restano insufficienti: è proprio questo il punto del dibattito. || Die Maßnahmen der Stadt antworten auf die Kritik, für Tierschützer reichen sie aber nicht: Genau darum geht die Debatte.
+
+?frei | Apri il dibattito «Palio sì o no?» con un breve discorso (60–80 parole). Presenta il tema, la tua posizione e due argomenti dei fatti sopra, poi rivolgi un appello al pubblico. Usa almeno tre volte il congiuntivo (penso che …, è importante che …, bisogna che …, sebbene …). || Eröffne die Debatte „Palio ja oder nein?“ mit einer kurzen Rede (60–80 Wörter). Stelle das Thema vor, deine Position und zwei Argumente aus den Fakten oben, dann richte einen Appell an das Publikum. Verwende mindestens dreimal den congiuntivo (penso che …, è importante che …, bisogna che …, sebbene …).
+Buongiorno a tutti! Oggi parliamo del Palio di Siena, una corsa di cavalli di origine medievale. Io penso che il Palio sia una tradizione importante per la città, ma credo che la sicurezza dei cavalli venga prima di tutto. Sebbene il Comune abbia preso alcune misure, come i controlli dei veterinari, secondo la LAV dal 1970 al 2007 sono morti 48 cavalli. Per questo è necessario che la corsa diventi ancora più sicura. Ascoltate gli argomenti di tutti e poi decidete voi!
+Zeilen: 7
+! Controlla: (1) saluto e tema, (2) una posizione chiara, (3) due argomenti con un fatto preciso, (4) un appello finale, (5) almeno tre congiuntivi dopo penso che / credo che / è necessario che / sebbene. Poi leggi il discorso ad alta voce: dura circa mezzo minuto? || Prüfe: (1) Begrüßung und Thema, (2) klare Position, (3) zwei Argumente mit einer genauen Tatsache, (4) ein Appell am Schluss, (5) mindestens drei congiuntivi nach penso che / credo che / è necessario che / sebbene. Lies die Rede dann laut vor: Dauert sie etwa eine halbe Minute?
+
 @thema congiuntivo-imperfetto | 1 · Tradizioni | Parte B | Il congiuntivo imperfetto | 4
 #lehrplan Jgst. 10 · congiuntivo imperfetto (Formen und Gebrauch)
 #regel

@@ -1,0 +1,165 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-made-italy-m2",
+ "title": "Una candidatura in ordine",
+ "language": "it",
+ "level": "B1",
+ "description": "Made in Italy, lavoro e studio · Una candidatura in ordine · livello medio.",
+ "topics": [
+  "Made in Italy, lavoro e studio",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quarto anno, Lehrplan · Kompetenzen und Themen.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 14,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Kompetenzen und Themen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Themengebiete: Schule und Arbeitswelt in Italien (Praktikum); Schreiben: Bewerbung um einen Praktikumsplatz"
+ },
+ "grammar": {
+  "topic": "it11-made-italy",
+  "topicTitle": "Made in Italy, lavoro e studio",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 22,
+  "rule": "**L’e-mail formale (candidatura):**\n- **Oggetto** chiaro: _Candidatura per uno stage estivo_\n- **Saluto:** _Gentile signora Rossi, / Gentile dott. Bianchi, / Spettabile Agenzia …_ (mai «Ciao»)\n- **Presentazione e motivo:** _Mi chiamo …, frequento la … classe del liceo … Le scrivo per …_\n- **Motivazione ed esperienze:** _Sono interessato/-a a … perché … Ho già …_\n- **Disponibilità:** _Sarei disponibile dal … al …_\n- **Chiusura:** _La ringrazio per l’attenzione e resto a disposizione per un colloquio. Cordiali saluti_\nSi usa il **Lei** (_Le scrivo, La ringrazio_) e il **condizionale** di cortesia (_vorrei, sarei disponibile_).",
+  "ruleHelp": "**Formelle E-Mail (Bewerbung):** klarer **Betreff**; Anrede _Gentile signora …, Gentile dott. …_ (nie „Ciao“); Vorstellung und Anlass (_Le scrivo per …_); Motivation und Erfahrungen; Verfügbarkeit (_Sarei disponibile dal … al …_); Schluss (_La ringrazio per l’attenzione … Cordiali saluti_).\nHöflichkeitsform **Lei** (_Le, La_, großgeschrieben in Briefen) und **condizionale** der Höflichkeit (_vorrei, sarei_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Giulia, 17 anni, scrive a un’agenzia di viaggi di Verona per uno stage estivo (persone e agenzia inventate). Metti in ordine le parti dell’e-mail.",
+   "promptHelp": "Giulia, 17, schreibt an ein Reisebüro in Verona wegen eines Sommerpraktikums (Personen und Agentur erfunden). Bring die Teile der E-Mail in die richtige Reihenfolge.",
+   "explanation": "Ordine classico: oggetto → saluto → presentazione → motivo → esperienze e competenze → disponibilità → ringraziamento → congedo e firma.",
+   "explanationHelp": "Klassischer Aufbau: Betreff → Anrede → Vorstellung → Anlass → Erfahrungen und Fähigkeiten → Verfügbarkeit → Dank → Gruß und Name.",
+   "type": "ordering",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Oggetto: Candidatura per uno stage estivo"
+    },
+    {
+     "id": "i2",
+     "text": "Gentile signora Ferri,"
+    },
+    {
+     "id": "i3",
+     "text": "mi chiamo Giulia Bauer, ho 17 anni e frequento l’undicesima classe di un liceo a Ratisbona, in Germania."
+    },
+    {
+     "id": "i4",
+     "text": "Le scrivo perché vorrei fare uno stage di tre settimane presso la Vostra agenzia."
+    },
+    {
+     "id": "i5",
+     "text": "Sono molto interessata al turismo: parlo tedesco, inglese e italiano e l’anno scorso ho aiutato a organizzare lo scambio con la nostra scuola partner."
+    },
+    {
+     "id": "i6",
+     "text": "Sarei disponibile dal 1° al 21 agosto."
+    },
+    {
+     "id": "i7",
+     "text": "La ringrazio per l’attenzione e resto a disposizione per un colloquio, anche online."
+    },
+    {
+     "id": "i8",
+     "text": "Cordiali saluti, Giulia Bauer"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Formale o informale? Scegli la forma adatta a una candidatura.",
+   "promptHelp": "Förmlich oder informell? Wähle die passende Form für eine Bewerbung.",
+   "explanation": "In una candidatura: Lei (Le, La), condizionale di cortesia (vorrei, sarei), formule fisse (Gentile …, Cordiali saluti).",
+   "explanationHelp": "In einer Bewerbung: Lei (Le, La), höflicher condizionale (vorrei, sarei), feste Formeln (Gentile …, Cordiali saluti).",
+   "type": "gap_choice",
+   "text": "[[g1]]\n[[g2]] scrivo per un’informazione sullo stage.\n[[g3]] sapere se è possibile iniziare a luglio.\nHo allegato il mio curriculum, come [[g4]] al telefono.\n[[g5]] anche il sabato.\n[[g6]]\n[[g7]]",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "Gentile signora Ferri,",
+      "Ciao signora Ferri,",
+      "Cara Ferri,"
+     ],
+     "answer": "Gentile signora Ferri,"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "Le",
+      "Ti",
+      "Vi"
+     ],
+     "answer": "Le"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "Vorrei",
+      "Voglio",
+      "Volevo assolutamente"
+     ],
+     "answer": "Vorrei"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "Lei mi ha chiesto",
+      "mi hai chiesto",
+      "mi chiedevi"
+     ],
+     "answer": "Lei mi ha chiesto"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "Sarei disponibile",
+      "Posso venire quando voglio",
+      "Ci sono sempre"
+     ],
+     "answer": "Sarei disponibile"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "La ringrazio per l’attenzione.",
+      "Grazie mille, sei gentilissima!",
+      "Ok, grazie."
+     ],
+     "answer": "La ringrazio per l’attenzione."
+    },
+    {
+     "id": "g7",
+     "options": [
+      "Cordiali saluti",
+      "Baci",
+      "Un abbraccio"
+     ],
+     "answer": "Cordiali saluti"
+    }
+   ]
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

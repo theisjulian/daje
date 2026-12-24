@@ -72,8 +72,8 @@
   {
    "id": "q1r1",
    "type": "single_choice",
-   "prompt": "Scegli la risposta sostenuta dal testo, non quella soltanto possibile nella realtà.\nPerché nel 1920 serviva un abito economico?",
-   "promptHelp": "Wähle die Antwort, die der Text belegt – nicht eine, die nur in der Wirklichkeit möglich wäre. Warum brauchte man 1920 ein günstiges Kleidungsstück?",
+   "prompt": "Rispondi in base al testo.\nPerché nel 1920 serviva un abito economico?",
+   "promptHelp": "Antworte nach dem Text. Warum brauchte man 1920 ein günstiges Kleidungsstück?",
    "options": [
     {
      "id": "o1",
@@ -81,7 +81,7 @@
     },
     {
      "id": "o2",
-     "text": "Perché i giovani non volevano più vestirsi eleganti."
+     "text": "Perché i giovani volevano vestirsi come gli artisti."
     },
     {
      "id": "o3",
@@ -101,7 +101,7 @@
    "options": [
     {
      "id": "o1",
-     "text": "La stilista Madeleine Vionnet."
+     "text": "Il sindaco di Firenze."
     },
     {
      "id": "o2",
@@ -109,12 +109,12 @@
     },
     {
      "id": "o3",
-     "text": "Un gruppo di vigili del fuoco."
+     "text": "La stilista parigina per cui Thayaht aveva lavorato."
     }
    ],
    "correctOptionId": "o2",
-   "evidence": "aveva lanciato l’idea di un abito universale",
-   "explanation": "Nel testo: «aveva lanciato l’idea di un abito universale»",
+   "evidence": "Il quotidiano fiorentino La Nazione, che conduceva una campagna contro l’alto costo della vita, aveva lanciato l’idea di un abito universale",
+   "explanation": "Nel testo: «Il quotidiano fiorentino La Nazione, che conduceva una campagna contro l’alto costo della vita, aveva lanciato l’idea di un abito universale».",
    "explanationHelp": "Die Florentiner Tageszeitung La Nazione."
   },
   {

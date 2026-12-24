@@ -1,0 +1,188 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-risorgimento-m1",
+ "title": "La spedizione dei Mille",
+ "language": "it",
+ "level": "B1",
+ "description": "Primo incontro con il Risorgimento · La spedizione dei Mille · livello medio.",
+ "topics": [
+  "Primo incontro con il Risorgimento",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Spedizione dei Mille“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927931: https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „La partenza“, „La battaglia di Calatafimi“, „Garibaldini“, „L’ingresso di Garibaldi a Napoli“, „L’incontro di Teano“ und „La proclamazione del Regno d’Italia“, gekürzt, einfachere Sätze, passato remoto beibehalten. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Spedizione dei Mille",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 14,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Kompetenzen und Themen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "risorgimento"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Themengebiete: erste Begegnung mit dem Risorgimento (Garibaldi, Spedizione dei Mille); passato remoto rezeptiv"
+ },
+ "grammar": {
+  "topic": "it11-risorgimento",
+  "topicTitle": "Primo incontro con il Risorgimento",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 11,
+  "rule": "**Leggere un testo di storia:** nei testi storici si usa spesso il **passato remoto**. In 11ª classe basta **riconoscerlo**.\n| partirono | partire | sono partiti |\n| sbarcarono | sbarcare | sono sbarcati |\n| vinsero | vincere | hanno vinto |\n| nacque | nascere | è nato/-a |\n| fu | essere | è stato/-a |\nParole chiave: il **Risorgimento** (il processo di unificazione dell’Italia), i **garibaldini** (i volontari di Garibaldi), i **Borbone** (la famiglia reale del Regno delle Due Sicilie).",
+  "ruleHelp": "**Geschichtstexte lesen:** Dort steht oft das **passato remoto**; in Klasse 11 musst du es nur **erkennen** (_partirono_ = sono partiti, _vinsero_ = hanno vinto, _nacque_ = è nato, _fu_ = è stato).\nSchlüsselwörter: **Risorgimento** (Einigung Italiens im 19. Jahrhundert), **garibaldini** (Garibaldis Freiwillige), **Borbone** (Königsfamilie des Königreichs beider Sizilien)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Qual era lo scopo della spedizione?",
+   "evidence": "Lo scopo era rovesciare il governo dei Borbone e appoggiare le rivolte scoppiate sull’isola.",
+   "promptHelp": "Was war das Ziel des Feldzugs?",
+   "explanation": "«Rovesciare» un governo = farlo cadere.",
+   "explanationHelp": "„Rovesciare“ = stürzen.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Conquistare Genova e il Regno di Sardegna."
+    },
+    {
+     "id": "o2",
+     "text": "Rovesciare il governo dei Borbone e appoggiare le rivolte in Sicilia."
+    },
+    {
+     "id": "o3",
+     "text": "Portare in Sicilia il re Vittorio Emanuele II."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q2",
+   "prompt": "Come arrivarono le navi nelle mani dei garibaldini?",
+   "evidence": "se ne impadronì di notte, simulando un furto",
+   "promptHelp": "Wie kamen die Schiffe in die Hände der Garibaldiner?",
+   "explanation": "«Simulare» = fare finta: il furto non era vero.",
+   "explanationHelp": "„Simulare“ = vortäuschen: Der Diebstahl war nicht echt.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Le comprarono a Genova con i soldi dei volontari."
+    },
+    {
+     "id": "o2",
+     "text": "Le ricevettero in regalo dal re."
+    },
+    {
+     "id": "o3",
+     "text": "Un gruppo guidato da Nino Bixio le prese di notte, simulando un furto."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q3",
+   "prompt": "Gli storici conoscono con precisione il numero dei Mille.",
+   "evidence": "Il numero preciso non si conosce, anche perché non tutti si presentavano con il proprio vero nome.",
+   "promptHelp": "Richtig oder falsch? Die Historiker kennen die genaue Zahl der Tausend.",
+   "explanation": "Falso. Nel testo: «Il numero preciso non si conosce». Si stima che da Genova partirono circa 1150 volontari.",
+   "explanationHelp": "Falsch. Man schätzt, dass etwa 1150 Freiwillige aus Genua aufbrachen.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q4",
+   "prompt": "A Teano Garibaldi consegnò le terre conquistate a Vittorio Emanuele II.",
+   "evidence": "lo salutò come re d’Italia e gli consegnò le terre conquistate",
+   "promptHelp": "Richtig oder falsch? In Teano übergab Garibaldi die eroberten Gebiete an Viktor Emanuel II.",
+   "explanation": "Vero. Nel testo: «lo salutò come re d’Italia e gli consegnò le terre conquistate». Poi Garibaldi si ritirò a Caprera.",
+   "explanationHelp": "Richtig. Danach zog sich Garibaldi nach Caprera zurück.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q5",
+   "prompt": "Riconosci il passato remoto: abbina la forma del testo al passato prossimo.",
+   "promptHelp": "Erkenne das passato remoto: Ordne die Form aus dem Text dem passato prossimo zu.",
+   "explanation": "Le forme irregolari (vinsero, nacque, fu) sono le più difficili da riconoscere: pensa all’infinito (vincere, nascere, essere).",
+   "explanationHelp": "Die unregelmäßigen Formen (vinsero, nacque, fu) erkennt man am schwersten: Denk an den Infinitiv (vincere, nascere, essere).",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "partirono",
+     "right": "sono partiti"
+    },
+    {
+     "id": "p2",
+     "left": "sbarcarono",
+     "right": "sono sbarcati"
+    },
+    {
+     "id": "p3",
+     "left": "vinsero",
+     "right": "hanno vinto"
+    },
+    {
+     "id": "p4",
+     "left": "nacque",
+     "right": "è nato"
+    },
+    {
+     "id": "p5",
+     "left": "lasciò",
+     "right": "ha lasciato"
+    },
+    {
+     "id": "p6",
+     "left": "entrò",
+     "right": "è entrato"
+    },
+    {
+     "id": "p7",
+     "left": "incontrò",
+     "right": "ha incontrato"
+    },
+    {
+     "id": "p8",
+     "left": "fu proclamato",
+     "right": "è stato proclamato"
+    }
+   ],
+   "distractors": [
+    "hanno visto, sono nati"
+   ]
+  }
+ ],
+ "reading": {
+  "title": "La spedizione dei Mille (nach Wikipedia, bearbeitet)",
+  "text": "La spedizione dei Mille fu uno degli episodi più importanti del Risorgimento. Nella notte tra il 5 e il 6 maggio 1860 circa mille volontari, al comando di Giuseppe Garibaldi, partirono da Quarto, vicino a Genova, verso la Sicilia, che allora faceva parte del Regno delle Due Sicilie. Lo scopo era rovesciare il governo dei Borbone e appoggiare le rivolte scoppiate sull’isola.\n\nPer il viaggio servivano due navi a vapore, il Piemonte e il Lombardo. Un gruppo di garibaldini, sotto il comando di Nino Bixio, se ne impadronì di notte, simulando un furto. L’11 maggio i garibaldini sbarcarono a Marsala. Il 15 maggio, insieme a 500 «picciotti» siciliani, combatterono la prima battaglia, a Calatafimi, contro circa 3000 soldati borbonici, e vinsero.\n\nMa quanti erano davvero i Mille? Gli storici stimano che da Genova partirono circa 1150 volontari. Il numero preciso non si conosce, anche perché non tutti si presentavano con il proprio vero nome. Durante la campagna arrivarono molti altri volontari, anche dal Sud, e nacque l’Esercito meridionale.\n\nIn pochi mesi i garibaldini conquistarono la Sicilia e poi passarono in Calabria. Il 6 settembre il re Francesco II lasciò Napoli; il giorno dopo Garibaldi entrò in città in treno e fu accolto come un liberatore. Il 26 ottobre Garibaldi incontrò il re Vittorio Emanuele II a Teano, lo salutò come re d’Italia e gli consegnò le terre conquistate. Poi si ritirò sull’isola di Caprera. Il 17 marzo 1861 fu proclamato il Regno d’Italia."
+ },
+ "reviewStatus": "unchecked"
+}

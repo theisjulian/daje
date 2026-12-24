@@ -40,74 +40,102 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 32,
-  "rule": "**si** = «la gente, tutti» (tedesco: _man_).\n- **si impersonale** (senza oggetto): si + 3ª persona **singolare**: _In Spagna **si pranza** tardi._\n- **si passivante** (con oggetto): il verbo concorda con il nome: _Qui **si affitta** una camera. Qui **si affittano** biciclette._\n- con **aggettivo**: sempre al **plurale**: _Quando **si è contenti**, si lavora meglio._\n- con i verbi **riflessivi**: **ci si**: _La domenica **ci si riposa**._\nTempi composti: sempre con **essere**.\n| verbo con avere, senza oggetto | _Si è lavorat**o** molto._ |\n| verbo con essere / riflessivo | _Si è arrivat**i** tardi. Ci si è annoiat**i**._ |\n| con oggetto (si passivante) | _Si sono scritt**e** molte lettere. Si è vist**a** una mostra._ |",
-  "ruleHelp": "**si** = „man“. Ohne Objekt: si + 3. Person **Singular** (_si pranza tardi_). Mit Objekt richtet sich das Verb nach dem Nomen: _si affitta una camera_, aber _si affittano biciclette_ (Deutsch immer: „man vermietet“).\nAdjektive stehen im **Plural**: _quando si è contenti_. Reflexive Verben: **ci si** (_ci si riposa_, nicht „si si“).\nZusammengesetzte Zeiten immer mit **essere**: _si è lavorato molto_ (avere-Verb ohne Objekt: -o), _si è arrivati tardi_ (essere-Verb: -i), _si sono scritte molte lettere_ (mit Objekt: Angleichung an das Nomen)."
+  "rule": "**si** = «la gente, tutti» (tedesco: _man_).\n- **si impersonale** (senza oggetto): si + 3ª persona **singolare**: _In Spagna **si pranza** tardi._\n- **si passivante** (con oggetto): il verbo concorda con il nome: _Qui **si affitta** una camera. Qui **si affittano** biciclette._\n- con **aggettivo**: sempre al **plurale**: _Quando **si è contenti**, si lavora meglio._\n- con i verbi **riflessivi**: **ci si**: _La domenica **ci si riposa**._\nTempi composti (in 11ª classe **basta riconoscerli**): sempre con **essere**.\n| verbo con avere, senza oggetto | _Si è lavorat**o** molto._ |\n| verbo con essere / riflessivo | _Si è arrivat**i** tardi. Ci si è annoiat**i**._ |\n| con oggetto (si passivante) | _Si sono scritt**e** molte lettere. Si è vist**a** una mostra._ |",
+  "ruleHelp": "**si** = „man“. Ohne Objekt: si + 3. Person **Singular** (_si pranza tardi_). Mit Objekt richtet sich das Verb nach dem Nomen: _si affitta una camera_, aber _si affittano biciclette_ (Deutsch immer: „man vermietet“).\nAdjektive stehen im **Plural**: _quando si è contenti_. Reflexive Verben: **ci si** (_ci si riposa_, nicht „si si“).\nZusammengesetzte Zeiten (in Klasse 11 laut Lehrplan **nur erkennen**) immer mit **essere**: _si è lavorato molto_ (avere-Verb ohne Objekt: -o), _si è arrivati tardi_ (essere-Verb: -i), _si sono scritte molte lettere_ (mit Objekt: Angleichung an das Nomen)."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Racconta la gita con si al passato prossimo.",
-   "promptHelp": "Erzähle den Ausflug mit si im passato prossimo.",
+   "prompt": "Un racconto della gita con si al passato prossimo. In 11ª classe queste forme basta riconoscerle: scegli quella giusta.",
+   "promptHelp": "Ein Bericht vom Ausflug mit si im passato prossimo. In Klasse 11 musst du diese Formen nur erkennen: Wähle die richtige.",
    "explanation": "Verbo con avere senza oggetto: participio in -o (si è dormito). Verbo con essere o riflessivo: participio in -i (si è partiti, ci si è divertiti). Con oggetto: il participio concorda con il nome (si sono viste molte piazze).",
    "explanationHelp": "avere-Verb ohne Objekt: Partizip auf -o. essere-Verb oder reflexiv: Partizip auf -i. Mit Objekt: Angleichung an das Nomen.",
-   "type": "gap_fill",
-   "text": "Ieri (partire) [[g1]] alle sei di mattina.\nIn pullman (dormire) [[g2]] poco.\nA Torino (visitare) [[g3]] il Museo Egizio.\nPoi (vedere) [[g4]] molte piazze eleganti.\nA pranzo (mangiare) [[g5]] benissimo.\nNel pomeriggio (fare) [[g6]] tante foto.\n(camminare) [[g7]] per ore.\nLa sera (tornare) [[g8]] a casa stanchi.\nInsomma, (divertirsi) [[g9]] molto!",
+   "type": "gap_choice",
+   "text": "Ieri [[g1]] alle sei di mattina.\nIn pullman [[g2]] poco.\nA Torino [[g3]] il Museo Egizio.\nPoi [[g4]] molte piazze eleganti.\nA pranzo [[g5]] benissimo.\nNel pomeriggio [[g6]] tante foto.\n[[g7]] per ore.\nLa sera [[g8]] a casa stanchi.\nInsomma, [[g9]] molto!",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "si è partiti"
-     ]
+     "options": [
+      "si è partiti",
+      "si è partito",
+      "si ha partito"
+     ],
+     "answer": "si è partiti"
     },
     {
      "id": "g2",
-     "acceptedAnswers": [
-      "si è dormito"
-     ]
+     "options": [
+      "si è dormito",
+      "si sono dormiti",
+      "si ha dormito"
+     ],
+     "answer": "si è dormito"
     },
     {
      "id": "g3",
-     "acceptedAnswers": [
-      "si è visitato"
-     ]
+     "options": [
+      "si è visitato",
+      "si sono visitati",
+      "si ha visitato"
+     ],
+     "answer": "si è visitato"
     },
     {
      "id": "g4",
-     "acceptedAnswers": [
-      "si sono viste"
-     ]
+     "options": [
+      "si sono viste",
+      "si è visto",
+      "si hanno viste"
+     ],
+     "answer": "si sono viste"
     },
     {
      "id": "g5",
-     "acceptedAnswers": [
-      "si è mangiato"
-     ]
+     "options": [
+      "si è mangiato",
+      "si sono mangiati",
+      "si ha mangiato"
+     ],
+     "answer": "si è mangiato"
     },
     {
      "id": "g6",
-     "acceptedAnswers": [
-      "si sono fatte"
-     ]
+     "options": [
+      "si sono fatte",
+      "si è fatte",
+      "si hanno fatto"
+     ],
+     "answer": "si sono fatte"
     },
     {
      "id": "g7",
-     "acceptedAnswers": [
-      "Si è camminato"
-     ]
+     "options": [
+      "Si è camminato",
+      "Si sono camminati",
+      "Si ha camminato"
+     ],
+     "answer": "Si è camminato"
     },
     {
      "id": "g8",
-     "acceptedAnswers": [
-      "si è tornati"
-     ]
+     "options": [
+      "si è tornati",
+      "si è tornato",
+      "si sono tornato"
+     ],
+     "answer": "si è tornati"
     },
     {
      "id": "g9",
-     "acceptedAnswers": [
-      "ci si è divertiti"
-     ]
+     "options": [
+      "ci si è divertiti",
+      "si si è divertiti",
+      "ci si ha divertito"
+     ],
+     "answer": "ci si è divertiti"
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

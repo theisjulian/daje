@@ -1,0 +1,169 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-medici-m1",
+ "title": "Lorenzo il Magnifico",
+ "language": "it",
+ "level": "B1",
+ "description": "Firenze e i Medici · Lorenzo il Magnifico · livello medio.",
+ "topics": [
+  "Firenze e i Medici",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Lorenzo de’ Medici“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 10. Dezember 2026, Version 153762462: https://it.wikipedia.org/w/index.php?title=Lorenzo_de%27_Medici&oldid=153762462, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lorenzo_de%27_Medici&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Gioventù“, „Lorenzo mecenate“ und „Ritorno del volgare“, gekürzt, einfachere Sätze, Erzählung im passato prossimo. Verse aus der „Canzona di Bacco“ (Lorenzo de’ Medici, gemeinfrei), wie in der Voce zitiert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Lorenzo_de%27_Medici&oldid=153762462",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Lorenzo_de%27_Medici&oldid=153762462",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Lorenzo de’ Medici",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-10"
+   }
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "medici"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Florenz und die Medici (Renaissance); Lesen eines Sachtextes und eines Reiseführers, Planen einer Klassenfahrt"
+ },
+ "grammar": {
+  "topic": "ecco3-medici",
+  "topicTitle": "Firenze e i Medici",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 21,
+  "rule": "**Presentare un personaggio storico:**\n- nascita e morte: _è nato a … nel …, è morto a … nel …_\n- ruolo: _è stato un politico / un mecenate (= chi aiuta e paga artisti) / un poeta_\n- fatti importanti in ordine: _prima …, nel 1469 …, dopo …, alla fine …_\n- perché è importante oggi: _è considerato …, ancora oggi …_\nNei testi di storia trovi spesso il **passato remoto** (_fu, nacque, morì_): in 10ª classe basta riconoscerlo.",
+  "ruleHelp": "**Eine historische Person vorstellen:** Geburt und Tod (_è nato a … nel …_), Rolle (_politico, mecenate_ = Förderer der Künste, _poeta_), wichtige Ereignisse der Reihe nach (_prima …, nel 1469 …, dopo …, alla fine …_), Bedeutung heute (_è considerato …, ancora oggi …_).\nIn Geschichtstexten steht oft das **passato remoto** (_fu, nacque, morì_) – in Klasse 10 musst du es nur erkennen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Chi era Lorenzo il Magnifico?",
+   "evidence": "È stato un politico, un mecenate e un poeta, e dal 1469 fino alla morte è stato il signore di Firenze.",
+   "promptHelp": "Wer war Lorenzo il Magnifico?",
+   "explanation": "Mecenate = chi aiuta e paga gli artisti.",
+   "explanationHelp": "Mecenate = Förderer, der Künstler unterstützt und bezahlt.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Un pittore che ha lavorato per Botticelli."
+    },
+    {
+     "id": "o2",
+     "text": "Il signore di Firenze, mecenate e poeta."
+    },
+    {
+     "id": "o3",
+     "text": "Il re di Napoli nel Quattrocento."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q2",
+   "prompt": "Che cosa è successo nella Congiura dei Pazzi?",
+   "evidence": "Giuliano è stato ucciso, Lorenzo invece si è salvato.",
+   "promptHelp": "Was geschah bei der Verschwörung der Pazzi?",
+   "explanation": "Dopo la congiura ci sono stati due anni di guerra.",
+   "explanationHelp": "Nach der Verschwörung folgten zwei Jahre Krieg.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Lorenzo è stato ucciso, Giuliano si è salvato."
+    },
+    {
+     "id": "o2",
+     "text": "Giuliano è stato ucciso, Lorenzo si è salvato."
+    },
+    {
+     "id": "o3",
+     "text": "I due fratelli sono fuggiti da Firenze."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q3",
+   "prompt": "Michelangelo ha frequentato la scuola del Giardino di San Marco.",
+   "evidence": "Tra loro c’era anche il giovanissimo Michelangelo, che l’ha frequentata dal 1489 al 1492.",
+   "promptHelp": "Richtig oder falsch? Michelangelo besuchte die Schule im Garten von San Marco.",
+   "explanation": "Vero. Nel testo: «Tra loro c’era anche il giovanissimo Michelangelo, che l’ha frequentata dal 1489 al 1492.»",
+   "explanationHelp": "Richtig, von 1489 bis 1492.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q4",
+   "prompt": "«Il Magnifico» era un soprannome speciale, dato solo a Lorenzo.",
+   "evidence": "«Magnifico» era un titolo di cortesia per ogni uomo importante della città",
+   "promptHelp": "Richtig oder falsch? „Il Magnifico“ war ein besonderer Beiname nur für Lorenzo.",
+   "explanation": "Falso. Nel testo: «“Magnifico” era un titolo di cortesia per ogni uomo importante della città».",
+   "explanationHelp": "Falsch. Es war eine Höflichkeitsanrede für jeden wichtigen Mann der Stadt.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q5",
+   "prompt": "In che lingua scriveva poesie Lorenzo?",
+   "evidence": "Lorenzo scriveva anche poesie, non in latino ma in volgare, cioè nella lingua di Firenze.",
+   "promptHelp": "In welcher Sprache schrieb Lorenzo Gedichte?",
+   "explanation": "Il volgare fiorentino è la base dell’italiano di oggi.",
+   "explanationHelp": "Das florentinische Volgare ist die Grundlage des heutigen Italienisch.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "In latino, come tutti i poeti del suo tempo."
+    },
+    {
+     "id": "o2",
+     "text": "In volgare, la lingua di Firenze."
+    },
+    {
+     "id": "o3",
+     "text": "In greco, perché studiava con Ficino."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q6",
+   "prompt": "Leggi di nuovo i versi di Lorenzo. Che cosa vuol dire, secondo te, «di doman non c’è certezza»? Sei d’accordo? Rispondi in 3–4 frasi.",
+   "promptHelp": "Lies die Verse noch einmal. Was bedeutet deiner Meinung nach „di doman non c’è certezza“? Bist du einverstanden? Antworte in 3–4 Sätzen (auf Italienisch).",
+   "explanation": "Controlla: hai spiegato i versi con parole tue (giovinezza, domani, essere lieti = essere felici) e hai dato la tua opinione con un motivo?",
+   "explanationHelp": "Prüfe: Hast du die Verse mit eigenen Worten erklärt und deine Meinung mit einem Grund gesagt?",
+   "type": "open_answer",
+   "modelAnswer": "Secondo me Lorenzo vuol dire che la giovinezza passa presto e che non sappiamo che cosa succederà domani. Per questo bisogna godersi il presente ed essere felici adesso. Sono abbastanza d’accordo: è importante vivere bene oggi, ma penso che sia giusto anche pensare un po’ al futuro, per esempio alla scuola.",
+   "lines": 5
+  }
+ ],
+ "reading": {
+  "title": "Lorenzo il Magnifico (nach Wikipedia, bearbeitet)",
+  "text": "Lorenzo de’ Medici è nato a Firenze il 1° gennaio 1449, nel Palazzo Medici, ed è morto a Careggi l’8 aprile 1492. È stato un politico, un mecenate e un poeta, e dal 1469 fino alla morte è stato il signore di Firenze. È considerato uno degli uomini politici più importanti del Rinascimento.\n\nQuando Lorenzo è nato, la sua famiglia era già molto potente: il nonno Cosimo, grazie alla grande ricchezza della sua banca, aveva legato a sé molti politici fiorentini. Da ragazzo Lorenzo ha ricevuto un’educazione umanistica e politica; a soli 12 anni partecipava già alle discussioni del filosofo Marsilio Ficino.\n\nDopo la morte del padre Piero, nel 1469, Lorenzo ha governato Firenze insieme al fratello minore Giuliano. Nel 1478 alcuni nemici dei Medici hanno organizzato la Congiura dei Pazzi: Giuliano è stato ucciso, Lorenzo invece si è salvato. Sono seguiti due anni di guerra contro Firenze, ma grazie alla sua abilità diplomatica Lorenzo ne è uscito ancora più forte.\n\nLorenzo amava l’arte e la cultura. Pittori come Sandro Botticelli e Filippino Lippi hanno lavorato per lui. Nel Giardino di San Marco ha fondato una scuola per giovani artisti, dove potevano studiare le statue antiche della sua collezione. Tra loro c’era anche il giovanissimo Michelangelo, che l’ha frequentata dal 1489 al 1492. Lorenzo lo ammirava tanto che lo faceva mangiare alla sua stessa tavola.\n\nLorenzo scriveva anche poesie, non in latino ma in volgare, cioè nella lingua di Firenze. Ancora oggi sono famosi questi versi:\n«Quant’è bella giovinezza, / che si fugge tuttavia! / chi vuol esser lieto, sia: / di doman non c’è certezza.»\n\nMa perché «il Magnifico»? Non era un soprannome speciale: a quei tempi «Magnifico» era un titolo di cortesia per ogni uomo importante della città."
+ },
+ "reviewStatus": "unchecked"
+}

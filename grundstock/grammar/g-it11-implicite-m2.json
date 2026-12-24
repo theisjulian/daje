@@ -40,80 +40,111 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 12,
-  "rule": "Il **gerundio** e il **participio passato** possono sostituire una frase secondaria. Il soggetto è di solito **lo stesso** della frase principale.\n| **gerundio semplice** | parlando, leggendo, partendo | azione nello stesso momento |\n| **gerundio composto** | avendo parlato, essendo partito/-a/-i/-e | azione che succede prima |\n\n| tempo (mentre) | _**Tornando** da scuola, ho incontrato un vecchio amico._ |\n| causa (siccome) | _**Essendo** stanca, Giulia resta a casa._ |\n| modo (come?) | _Ho imparato l’italiano **ascoltando** canzoni._ |\n| condizione (se) | _**Partendo** adesso, arrivi in tempo._ |\n| concessione (anche se) | _**Pur essendo** stanca, Giulia esce._ |\n**Participio passato** al posto di _dopo che / quando_: _**Finita** la cena, siamo usciti._ · _**Arrivati** alla stazione, abbiamo preso un caffè._ Il participio concorda (finit**a** la cena, arrivat**i** noi).\nI **pronomi** si attaccano: _chiamando**lo**, avendo**la** vista, sedendo**si**_.\nIl **participio presente** (-ante, -ente) oggi è quasi sempre aggettivo o nome: _un film divertente, i partecipanti_.",
-  "ruleHelp": "**Gerundium** und **Partizip Perfekt** verkürzen Nebensätze; das Subjekt ist normalerweise **dasselbe** wie im Hauptsatz. Das Deutsche braucht dafür fast immer einen Nebensatz (während, weil, wenn, obwohl, nachdem) oder „indem“.\ngerundio semplice = gleichzeitig (_Tornando da scuola …_ = Als ich von der Schule zurückkam …), gerundio composto = vorher (_Avendo mangiato …_ = Nachdem/Weil ich gegessen hatte …; mit essere wird angeglichen: _essendo uscita_). **pur + gerundio** = obwohl.\nPartizip Perfekt: _Finita la cena, …_ (Nachdem das Abendessen vorbei war, …), _Arrivati alla stazione, …_ – das Partizip wird angeglichen.\nPronomen werden angehängt: _chiamandolo, avendola vista_. Das participio presente (_divertente, cantante_) musst du nur erkennen."
+  "rule": "Il **gerundio** e il **participio passato** possono sostituire una frase secondaria. Il soggetto è di solito **lo stesso** della frase principale.\n| **gerundio semplice** | parlando, leggendo, partendo | azione nello stesso momento |\n| **gerundio composto** | avendo parlato, essendo partito/-a/-i/-e | azione che succede prima |\n\n| tempo (mentre) | _**Tornando** da scuola, ho incontrato un vecchio amico._ |\n| causa (siccome) | _**Essendo** stanca, Giulia resta a casa._ |\n| modo (come?) | _Ho imparato l’italiano **ascoltando** canzoni._ |\n| condizione (se) | _**Partendo** adesso, arrivi in tempo._ |\n| concessione (anche se) | _**Pur essendo** stanca, Giulia esce._ |\n**Participio passato** al posto di _dopo che / quando_: _**Finita** la cena, siamo usciti._ · _**Arrivati** alla stazione, abbiamo preso un caffè._ Il participio concorda (finit**a** la cena, arrivat**i** noi).\nI **pronomi** si attaccano: _chiamando**lo**, avendo**la** vista, sedendo**si**_.\nIn 11ª classe **gerundio composto** e **pronomi attaccati** basta **riconoscerli e capirli**; usa attivamente il gerundio semplice e il participio passato.\nIn 11ª classe **gerundio composto** e **pronomi attaccati** basta **riconoscerli e capirli**; usa attivamente il gerundio semplice e il participio passato.\nIl **participio presente** (-ante, -ente) oggi è quasi sempre aggettivo o nome: _un film divertente, i partecipanti_.",
+  "ruleHelp": "**Gerundium** und **Partizip Perfekt** verkürzen Nebensätze; das Subjekt ist normalerweise **dasselbe** wie im Hauptsatz. Das Deutsche braucht dafür fast immer einen Nebensatz (während, weil, wenn, obwohl, nachdem) oder „indem“.\ngerundio semplice = gleichzeitig (_Tornando da scuola …_ = Als ich von der Schule zurückkam …), gerundio composto = vorher (_Avendo mangiato …_ = Nachdem/Weil ich gegessen hatte …; mit essere wird angeglichen: _essendo uscita_). **pur + gerundio** = obwohl.\nPartizip Perfekt: _Finita la cena, …_ (Nachdem das Abendessen vorbei war, …), _Arrivati alla stazione, …_ – das Partizip wird angeglichen.\nPronomen werden angehängt: _chiamandolo, avendola vista_. Gerundio composto und angehängte Pronomen musst du in Klasse 11 laut Lehrplan **nur erkennen und verstehen**; selbst verwenden sollst du gerundio semplice und Partizip Perfekt. Das participio presente (_divertente, cantante_) musst du nur erkennen."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi il gerundio composto (avendo / essendo + participio).",
-   "promptHelp": "Schreibe das gerundio composto (avendo / essendo + Partizip).",
+   "prompt": "Prima o nello stesso momento? Scegli la forma che corrisponde al senso (in 11ª classe il gerundio composto basta riconoscerlo).",
+   "promptHelp": "Vorher oder gleichzeitig? Wähle die Form, die zum Sinn passt (das gerundio composto musst du in Klasse 11 nur erkennen).",
    "explanation": "Con essendo il participio concorda con il soggetto: essendo arrivata, essendo partiti.",
    "explanationHelp": "Mit essendo wird das Partizip ans Subjekt angeglichen.",
-   "type": "gap_fill",
-   "text": "(finire) [[g1]] la scuola, Giulia ha deciso di fare un anno di volontariato.\n(arrivare) [[g2]] in ritardo, Chiara non ha trovato posto.\n(perdere) [[g3]] il treno, i ragazzi hanno aspettato un’ora.\n(partire) [[g4]] presto, Luca e Matteo sono arrivati prima di tutti.\n(leggere) [[g5]] il romanzo, Sara ha voluto vedere anche il film.\n(nascere) [[g6]] a Roma, le due sorelle parlano con l’accento romano.\n(vedere) Non [[g7]] il messaggio, Davide non è venuto alla riunione.\n(rimanere) [[g8]] solo in casa, Luca ha invitato gli amici.\n(fare) Pur [[g9]] molti errori, Giulia ha superato l’esame.\n(crescere) [[g10]] in campagna, mia nonna ama la natura.",
+   "type": "gap_choice",
+   "text": "[[g1]] la scuola, Giulia ha deciso di fare un anno di volontariato.\n[[g2]] in ritardo, Chiara non ha trovato posto.\n[[g3]] il treno, i ragazzi hanno aspettato un’ora.\n[[g4]] presto, Luca e Matteo sono arrivati prima di tutti.\n[[g5]] il romanzo, Sara ha voluto vedere anche il film.\n[[g6]] a Roma, le due sorelle parlano con l’accento romano.\nNon [[g7]] il messaggio, Davide non è venuto alla riunione.\n[[g8]] solo in casa, Luca ha invitato gli amici.\nPur [[g9]] molti errori, Giulia ha superato l’esame.\n[[g10]] in campagna, mia nonna ama la natura.",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "Avendo finito"
-     ]
+     "options": [
+      "Avendo finito",
+      "Finendo",
+      "Essendo finito"
+     ],
+     "answer": "Avendo finito"
     },
     {
      "id": "g2",
-     "acceptedAnswers": [
-      "Essendo arrivata"
-     ]
+     "options": [
+      "Essendo arrivata",
+      "Arrivando",
+      "Avendo arrivata"
+     ],
+     "answer": "Essendo arrivata"
     },
     {
      "id": "g3",
-     "acceptedAnswers": [
-      "Avendo perso"
-     ]
+     "options": [
+      "Avendo perso",
+      "Perdendo",
+      "Essendo perso"
+     ],
+     "answer": "Avendo perso"
     },
     {
      "id": "g4",
-     "acceptedAnswers": [
-      "Essendo partiti"
-     ]
+     "options": [
+      "Essendo partiti",
+      "Partendo",
+      "Avendo partiti"
+     ],
+     "answer": "Essendo partiti"
     },
     {
      "id": "g5",
-     "acceptedAnswers": [
-      "Avendo letto"
-     ]
+     "options": [
+      "Avendo letto",
+      "Leggendo",
+      "Essendo letto"
+     ],
+     "answer": "Avendo letto"
     },
     {
      "id": "g6",
-     "acceptedAnswers": [
-      "Essendo nate"
-     ]
+     "options": [
+      "Essendo nate",
+      "Nascendo",
+      "Avendo nate"
+     ],
+     "answer": "Essendo nate"
     },
     {
      "id": "g7",
-     "acceptedAnswers": [
-      "avendo visto"
-     ]
+     "options": [
+      "avendo visto",
+      "vedendo",
+      "essendo visto"
+     ],
+     "answer": "avendo visto"
     },
     {
      "id": "g8",
-     "acceptedAnswers": [
-      "Essendo rimasto"
-     ]
+     "options": [
+      "Essendo rimasto",
+      "Rimanendo",
+      "Avendo rimasto"
+     ],
+     "answer": "Essendo rimasto"
     },
     {
      "id": "g9",
-     "acceptedAnswers": [
-      "avendo fatto"
-     ]
+     "options": [
+      "avendo fatto",
+      "facendo",
+      "essendo fatto"
+     ],
+     "answer": "avendo fatto"
     },
     {
      "id": "g10",
-     "acceptedAnswers": [
-      "Essendo cresciuta"
-     ]
+     "options": [
+      "Essendo cresciuta",
+      "Crescendo",
+      "Avendo cresciuta"
+     ],
+     "answer": "Essendo cresciuta"
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

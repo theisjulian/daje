@@ -40,18 +40,18 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 11,
-  "rule": "Il **gerundio** e il **participio passato** possono sostituire una frase secondaria. Il soggetto è di solito **lo stesso** della frase principale.\n| **gerundio semplice** | parlando, leggendo, partendo | azione nello stesso momento |\n| **gerundio composto** | avendo parlato, essendo partito/-a/-i/-e | azione che succede prima |\n\n| tempo (mentre) | _**Tornando** da scuola, ho incontrato un vecchio amico._ |\n| causa (siccome) | _**Essendo** stanca, Giulia resta a casa._ |\n| modo (come?) | _Ho imparato l’italiano **ascoltando** canzoni._ |\n| condizione (se) | _**Partendo** adesso, arrivi in tempo._ |\n| concessione (anche se) | _**Pur essendo** stanca, Giulia esce._ |\n**Participio passato** al posto di _dopo che / quando_: _**Finita** la cena, siamo usciti._ · _**Arrivati** alla stazione, abbiamo preso un caffè._ Il participio concorda (finit**a** la cena, arrivat**i** noi).\nI **pronomi** si attaccano: _chiamando**lo**, avendo**la** vista, sedendo**si**_.\nIl **participio presente** (-ante, -ente) oggi è quasi sempre aggettivo o nome: _un film divertente, i partecipanti_.",
-  "ruleHelp": "**Gerundium** und **Partizip Perfekt** verkürzen Nebensätze; das Subjekt ist normalerweise **dasselbe** wie im Hauptsatz. Das Deutsche braucht dafür fast immer einen Nebensatz (während, weil, wenn, obwohl, nachdem) oder „indem“.\ngerundio semplice = gleichzeitig (_Tornando da scuola …_ = Als ich von der Schule zurückkam …), gerundio composto = vorher (_Avendo mangiato …_ = Nachdem/Weil ich gegessen hatte …; mit essere wird angeglichen: _essendo uscita_). **pur + gerundio** = obwohl.\nPartizip Perfekt: _Finita la cena, …_ (Nachdem das Abendessen vorbei war, …), _Arrivati alla stazione, …_ – das Partizip wird angeglichen.\nPronomen werden angehängt: _chiamandolo, avendola vista_. Das participio presente (_divertente, cantante_) musst du nur erkennen."
+  "rule": "Il **gerundio** e il **participio passato** possono sostituire una frase secondaria. Il soggetto è di solito **lo stesso** della frase principale.\n| **gerundio semplice** | parlando, leggendo, partendo | azione nello stesso momento |\n| **gerundio composto** | avendo parlato, essendo partito/-a/-i/-e | azione che succede prima |\n\n| tempo (mentre) | _**Tornando** da scuola, ho incontrato un vecchio amico._ |\n| causa (siccome) | _**Essendo** stanca, Giulia resta a casa._ |\n| modo (come?) | _Ho imparato l’italiano **ascoltando** canzoni._ |\n| condizione (se) | _**Partendo** adesso, arrivi in tempo._ |\n| concessione (anche se) | _**Pur essendo** stanca, Giulia esce._ |\n**Participio passato** al posto di _dopo che / quando_: _**Finita** la cena, siamo usciti._ · _**Arrivati** alla stazione, abbiamo preso un caffè._ Il participio concorda (finit**a** la cena, arrivat**i** noi).\nI **pronomi** si attaccano: _chiamando**lo**, avendo**la** vista, sedendo**si**_.\nIn 11ª classe **gerundio composto** e **pronomi attaccati** basta **riconoscerli e capirli**; usa attivamente il gerundio semplice e il participio passato.\nIn 11ª classe **gerundio composto** e **pronomi attaccati** basta **riconoscerli e capirli**; usa attivamente il gerundio semplice e il participio passato.\nIl **participio presente** (-ante, -ente) oggi è quasi sempre aggettivo o nome: _un film divertente, i partecipanti_.",
+  "ruleHelp": "**Gerundium** und **Partizip Perfekt** verkürzen Nebensätze; das Subjekt ist normalerweise **dasselbe** wie im Hauptsatz. Das Deutsche braucht dafür fast immer einen Nebensatz (während, weil, wenn, obwohl, nachdem) oder „indem“.\ngerundio semplice = gleichzeitig (_Tornando da scuola …_ = Als ich von der Schule zurückkam …), gerundio composto = vorher (_Avendo mangiato …_ = Nachdem/Weil ich gegessen hatte …; mit essere wird angeglichen: _essendo uscita_). **pur + gerundio** = obwohl.\nPartizip Perfekt: _Finita la cena, …_ (Nachdem das Abendessen vorbei war, …), _Arrivati alla stazione, …_ – das Partizip wird angeglichen.\nPronomen werden angehängt: _chiamandolo, avendola vista_. Gerundio composto und angehängte Pronomen musst du in Klasse 11 laut Lehrplan **nur erkennen und verstehen**; selbst verwenden sollst du gerundio semplice und Partizip Perfekt. Das participio presente (_divertente, cantante_) musst du nur erkennen."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi il gerundio semplice. Attenzione ai pronomi!",
-   "promptHelp": "Schreibe das gerundio semplice. Achte auf die Pronomen!",
-   "explanation": "fare → facendo, dire → dicendo, bere → bevendo. Pronomi: leggendolo, parlandone, alzandosi.",
-   "explanationHelp": "Unregelmäßig: facendo, dicendo, bevendo. Pronomen werden angehängt.",
+   "prompt": "Scrivi il gerundio semplice.",
+   "promptHelp": "Schreibe das gerundio semplice.",
+   "explanation": "fare → facendo, dire → dicendo, bere → bevendo.",
+   "explanationHelp": "Unregelmäßig: facendo, dicendo, bevendo.",
    "type": "gap_fill",
-   "text": "(ripetere) [[g1]] un po’ ogni giorno, non avrai problemi prima dell’esame.\nMolti studenti imparano meglio (scrivere) [[g2]] dei riassunti.\n(fare) [[g3]] delle pause regolari, ci si concentra di più.\n(essere) [[g4]] molto nervosa, Sara preferisce studiare con un’amica.\nIl testo è difficile, ma (leggerlo) [[g5]] due volte lo capirai.\n(dire) [[g6]] le regole ad alta voce, Matteo le ricorda meglio.\n(bere) [[g7]] molta acqua e (dormire) [[g8]] abbastanza, ti concentri meglio.\nHai un dubbio? (parlarne) [[g9]] con il professore, troverai una soluzione.\n(alzarsi) [[g10]] presto, Davide ha tutta la mattina per ripassare.",
+   "text": "(ripetere) [[g1]] un po’ ogni giorno, non avrai problemi prima dell’esame.\nMolti studenti imparano meglio (scrivere) [[g2]] dei riassunti.\n(fare) [[g3]] delle pause regolari, ci si concentra di più.\n(essere) [[g4]] molto nervosa, Sara preferisce studiare con un’amica.\nIl testo è difficile, ma (leggere) [[g5]] con calma lo capirai.\n(dire) [[g6]] le regole ad alta voce, Matteo le ricorda meglio.\n(bere) [[g7]] molta acqua e (dormire) [[g8]] abbastanza, ti concentri meglio.\nHai un dubbio? (parlare) [[g9]] con il professore, troverai una soluzione.\n(cominciare) [[g10]] presto, Davide ha tutta la mattina per ripassare.",
    "gaps": [
     {
      "id": "g1",
@@ -80,7 +80,7 @@
     {
      "id": "g5",
      "acceptedAnswers": [
-      "leggendolo"
+      "leggendo"
      ]
     },
     {
@@ -104,16 +104,17 @@
     {
      "id": "g9",
      "acceptedAnswers": [
-      "Parlandone"
+      "Parlando"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "Alzandosi"
+      "Cominciando"
      ]
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

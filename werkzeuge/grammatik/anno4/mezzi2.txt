@@ -15,12 +15,14 @@ Il **gerundio** e il **participio passato** possono sostituire una frase seconda
 | concessione (anche se) | _**Pur essendo** stanca, Giulia esce._ |
 **Participio passato** al posto di _dopo che / quando_: _**Finita** la cena, siamo usciti._ · _**Arrivati** alla stazione, abbiamo preso un caffè._ Il participio concorda (finit**a** la cena, arrivat**i** noi).
 I **pronomi** si attaccano: _chiamando**lo**, avendo**la** vista, sedendo**si**_.
+In 11ª classe **gerundio composto** e **pronomi attaccati** basta **riconoscerli e capirli**; usa attivamente il gerundio semplice e il participio passato.
+In 11ª classe **gerundio composto** e **pronomi attaccati** basta **riconoscerli e capirli**; usa attivamente il gerundio semplice e il participio passato.
 Il **participio presente** (-ante, -ente) oggi è quasi sempre aggettivo o nome: _un film divertente, i partecipanti_.
 #regel-de
 **Gerundium** und **Partizip Perfekt** verkürzen Nebensätze; das Subjekt ist normalerweise **dasselbe** wie im Hauptsatz. Das Deutsche braucht dafür fast immer einen Nebensatz (während, weil, wenn, obwohl, nachdem) oder „indem“.
 gerundio semplice = gleichzeitig (_Tornando da scuola …_ = Als ich von der Schule zurückkam …), gerundio composto = vorher (_Avendo mangiato …_ = Nachdem/Weil ich gegessen hatte …; mit essere wird angeglichen: _essendo uscita_). **pur + gerundio** = obwohl.
 Partizip Perfekt: _Finita la cena, …_ (Nachdem das Abendessen vorbei war, …), _Arrivati alla stazione, …_ – das Partizip wird angeglichen.
-Pronomen werden angehängt: _chiamandolo, avendola vista_. Das participio presente (_divertente, cantante_) musst du nur erkennen.
+Pronomen werden angehängt: _chiamandolo, avendola vista_. Gerundio composto und angehängte Pronomen musst du in Klasse 11 laut Lehrplan **nur erkennen und verstehen**; selbst verwenden sollst du gerundio semplice und Partizip Perfekt. Das participio presente (_divertente, cantante_) musst du nur erkennen.
 
 %übung leicht | Due modi per dire la stessa cosa
 ?zuordnen | Abbina ogni frase alla frase secondaria esplicita con lo stesso significato. || Verbinde jeden Satz mit dem ausformulierten Nebensatz, der dasselbe bedeutet.
@@ -78,30 +80,32 @@ Pur [avendo] nostalgia di casa, alla fine non volevo più partire.
 + stato, vissuto
 
 %übung mittel | Consigli per l’esame
-?luecke | Scrivi il gerundio semplice. Attenzione ai pronomi! || Schreibe das gerundio semplice. Achte auf die Pronomen!
+#pruefstand unchecked
+?luecke | Scrivi il gerundio semplice. || Schreibe das gerundio semplice.
 (ripetere) [Ripetendo] un po’ ogni giorno, non avrai problemi prima dell’esame.
 Molti studenti imparano meglio (scrivere) [scrivendo] dei riassunti.
 (fare) [Facendo] delle pause regolari, ci si concentra di più.
 (essere) [Essendo] molto nervosa, Sara preferisce studiare con un’amica.
-Il testo è difficile, ma (leggerlo) [leggendolo] due volte lo capirai.
+Il testo è difficile, ma (leggere) [leggendo] con calma lo capirai.
 (dire) [Dicendo] le regole ad alta voce, Matteo le ricorda meglio.
 (bere) [Bevendo] molta acqua e (dormire) [dormendo] abbastanza, ti concentri meglio.
-Hai un dubbio? (parlarne) [Parlandone] con il professore, troverai una soluzione.
-(alzarsi) [Alzandosi] presto, Davide ha tutta la mattina per ripassare.
-! fare → facendo, dire → dicendo, bere → bevendo. Pronomi: leggendolo, parlandone, alzandosi. || Unregelmäßig: facendo, dicendo, bevendo. Pronomen werden angehängt.
+Hai un dubbio? (parlare) [Parlando] con il professore, troverai una soluzione.
+(cominciare) [Cominciando] presto, Davide ha tutta la mattina per ripassare.
+! fare → facendo, dire → dicendo, bere → bevendo. || Unregelmäßig: facendo, dicendo, bevendo.
 
 %übung mittel | Prima una cosa, poi l’altra
-?luecke | Scrivi il gerundio composto (avendo / essendo + participio). || Schreibe das gerundio composto (avendo / essendo + Partizip).
-(finire) [Avendo finito] la scuola, Giulia ha deciso di fare un anno di volontariato.
-(arrivare) [Essendo arrivata] in ritardo, Chiara non ha trovato posto.
-(perdere) [Avendo perso] il treno, i ragazzi hanno aspettato un’ora.
-(partire) [Essendo partiti] presto, Luca e Matteo sono arrivati prima di tutti.
-(leggere) [Avendo letto] il romanzo, Sara ha voluto vedere anche il film.
-(nascere) [Essendo nate] a Roma, le due sorelle parlano con l’accento romano.
-(vedere) Non [avendo visto] il messaggio, Davide non è venuto alla riunione.
-(rimanere) [Essendo rimasto] solo in casa, Luca ha invitato gli amici.
-(fare) Pur [avendo fatto] molti errori, Giulia ha superato l’esame.
-(crescere) [Essendo cresciuta] in campagna, mia nonna ama la natura.
+#pruefstand unchecked
+?auswahl | Prima o nello stesso momento? Scegli la forma che corrisponde al senso (in 11ª classe il gerundio composto basta riconoscerlo). || Vorher oder gleichzeitig? Wähle die Form, die zum Sinn passt (das gerundio composto musst du in Klasse 11 nur erkennen).
+{Avendo finito*|Finendo|Essendo finito} la scuola, Giulia ha deciso di fare un anno di volontariato.
+{Essendo arrivata*|Arrivando|Avendo arrivata} in ritardo, Chiara non ha trovato posto.
+{Avendo perso*|Perdendo|Essendo perso} il treno, i ragazzi hanno aspettato un’ora.
+{Essendo partiti*|Partendo|Avendo partiti} presto, Luca e Matteo sono arrivati prima di tutti.
+{Avendo letto*|Leggendo|Essendo letto} il romanzo, Sara ha voluto vedere anche il film.
+{Essendo nate*|Nascendo|Avendo nate} a Roma, le due sorelle parlano con l’accento romano.
+Non {avendo visto*|vedendo|essendo visto} il messaggio, Davide non è venuto alla riunione.
+{Essendo rimasto*|Rimanendo|Avendo rimasto} solo in casa, Luca ha invitato gli amici.
+Pur {avendo fatto*|facendo|essendo fatto} molti errori, Giulia ha superato l’esame.
+{Essendo cresciuta*|Crescendo|Avendo cresciuta} in campagna, mia nonna ama la natura.
 ! Con essendo il participio concorda con il soggetto: essendo arrivata, essendo partiti. || Mit essendo wird das Partizip ans Subjekt angeglichen.
 
 %übung mittel | Finita la lezione …
@@ -140,21 +144,23 @@ parlandola
 ogni giorno.
 
 %übung schwer | Trova gli errori
+#pruefstand unchecked
 ?fehler | In ogni frase c’è un errore. Correggilo. || In jedem Satz steckt ein Fehler. Korrigiere ihn.
-[Avendo=>Essendo] arrivata tardi, Giulia ha perso l’inizio del film.
+[Arrivato=>Arrivata] tardi, Giulia ha perso l’inizio del film.
 Marco studia [ascoltante=>ascoltando] musica.
 [Finito=>Finita] la riunione, tutti sono andati a casa.
-[Lo vedendo=>Vedendolo] entrare, l’ho salutato subito.
-Essendo [partito=>partite] alle sei, le ragazze sono arrivate prima di pranzo.
+[Camminato=>Camminando] per il centro, abbiamo scoperto una piccola libreria.
+[Partito=>Partite] alle sei, le ragazze sono arrivate prima di pranzo.
 [Anche se=>Pur] avendo poco tempo, Luca aiuta sempre i compagni.
 [Fando=>Facendo] sport tre volte alla settimana, ci si sente meglio.
-[Avendo lo=>Avendolo] già letto, non ho comprato quel romanzo.
+[Leggiando=>Leggendo] il giornale, ho scoperto la notizia.
 [Arrivato=>Arrivati] in albergo, i turisti hanno lasciato le valigie in camera.
-[Essendo=>Avendo] dormito poco, oggi non riesco a concentrarmi.
-! Controlla sempre: ausiliare (avendo / essendo), accordo del participio, posizione del pronome. || Prüfe immer: Hilfsverb (avendo / essendo), Angleichung des Partizips, Stellung des Pronomens.
+Si impara molto [viaggiato=>viaggiando].
+! Controlla sempre: forma del gerundio (-ando, -endo), accordo del participio (finita la riunione, arrivati i turisti), pur + gerundio. || Prüfe immer: Form des Gerundiums (-ando, -endo), Angleichung des Partizips (finita la riunione, arrivati i turisti), pur + Gerundium.
 
 %übung schwer | Dalla frase esplicita al gerundio
-?ergaenzen | Trasforma la parte in corsivo in una frase con il gerundio (semplice o composto; _anche se_ → pur + gerundio). || Forme den kursiven Teil in einen Gerundium-Satz um (einfach oder zusammengesetzt; _anche se_ → pur + Gerundium).
+#pruefstand unchecked
+?ergaenzen | Approfondimento (il gerundio composto in 11ª classe basta riconoscerlo): trasforma la parte in corsivo in una frase con il gerundio (semplice o composto; _anche se_ → pur + gerundio). || Vertiefung (das gerundio composto musst du in Klasse 11 nur erkennen): Forme den kursiven Teil in einen Gerundium-Satz um (einfach oder zusammengesetzt; _anche se_ → pur + Gerundium).
 _Siccome non aveva la patente_, Davide andava al lavoro in bici. | Non avendo la patente | Non avendo la patente, Davide andava al lavoro in bici.
 _Mentre aspettavo l’autobus_, ho letto le notizie sul cellulare. | Aspettando l’autobus | Aspettando l’autobus, ho letto le notizie sul cellulare.
 _Se usi meno la macchina_, inquini di meno. | Usando meno la macchina | Usando meno la macchina, inquini di meno.
@@ -397,6 +403,7 @@ un film … scene finali sono bellissime > d
 ! L’articolo concorda con la parola DOPO cui (la cosa posseduta): una ragazza il cui padre, un ragazzo la cui sorella. || Der Artikel richtet sich nach dem Wort NACH cui (dem Besitz), nicht nach dem Besitzer.
 
 %übung leicht | Il quale, il che, chi, coloro
+#pruefstand unchecked
 ?luecke wortkasten | Completa le frasi con le parole del riquadro. || Ergänze die Sätze mit den Wörtern aus dem Kasten.
 La collega con [la quale] lavoro è simpaticissima.
 Il motivo per [il quale] ho cambiato scuola è semplice.
@@ -405,9 +412,9 @@ Le ragioni per [le quali] molti giovani vanno all’estero sono diverse.
 Luca non ha salutato nessuno, [il che] mi ha sorpreso molto.
 [Chi] vuole partecipare deve iscriversi entro venerdì.
 [Coloro] che hanno già il biglietto possono entrare subito.
-[Colui] che ha scritto questo articolo conosce bene il tema.
+[Colui] che ha scritto questo articolo conosce bene il tema. (stile formale) (stile formale)
 + dove, cosa
-! il quale concorda con il nome prima (la collega → la quale). chi + verbo al singolare, coloro che + verbo al plurale. || il quale richtet sich nach dem Bezugswort. chi + Verb im Singular, coloro che + Verb im Plural.
+! il quale concorda con il nome prima (la collega → la quale). chi + verbo al singolare, coloro che + verbo al plurale. Colui che / coloro che sono formali; nella lingua di tutti i giorni si dice chi o quelli che. || il quale richtet sich nach dem Bezugswort. chi + Verb im Singular, coloro che + Verb im Plural. Colui che / coloro che sind förmlich; im Alltag sagt man chi oder quelli che.
 
 %übung mittel | Da cui a il quale
 ?tabelle | Sostituisci cui con la forma giusta di il quale (preposizione + articolo!). || Ersetze cui durch die richtige Form von il quale (Präposition + Artikel!).

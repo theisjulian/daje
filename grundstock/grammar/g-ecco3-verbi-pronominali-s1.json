@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "In ogni frase c’è un errore. Correggilo.",
    "promptHelp": "In jedem Satz steckt ein Fehler. Korrigiere ihn.",
-   "explanation": "mi, ti, si, ci, vi diventano me, te, se, ce, ve davanti a la e ne. Il pronome fisso è sempre la, mai lo.",
-   "explanationHelp": "mi, ti, si, ci, vi werden vor la und ne zu me, te, se, ce, ve. Das feste Pronomen ist immer la, nie lo.",
+   "explanation": "mi, ti, si, ci, vi diventano me, te, se, ce, ve davanti a la e ne. Nei verbi con -la (farcela, cavarsela, prendersela, smetterla) il pronome è sempre la, mai lo.",
+   "explanationHelp": "mi, ti, si, ci, vi werden vor la und ne zu me, te, se, ce, ve. Bei den Verben mit -la (farcela, cavarsela, prendersela, smetterla) heißt das Pronomen immer la, nie lo.",
    "type": "error_correction",
    "text": "Alla fine ce l’ho [[g1]]!\nAnna [[g2]] senza salutare.\nPer arrivare a Bari ci [[g3]] tre ore.\nNon [[g4]] prendere, scherzavo!\nIo ci [[g5]] mezz’ora per fare i compiti.\nPaolo [[g6]] per una battuta.\nRagazzi, [[g7]] di litigare!\nAll’inizio non parlavo bene, ma [[g8]] cavavo.",
    "errors": [
@@ -113,5 +113,6 @@
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

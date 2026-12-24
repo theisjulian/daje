@@ -1,0 +1,77 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-citta-s1",
+ "title": "Lettera al direttore",
+ "language": "it",
+ "level": "B1",
+ "description": "Vivere in una città italiana · Lettera al direttore · livello difficile.",
+ "topics": [
+  "Vivere in una città italiana",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Iperturismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Oktober 2026, Version 153000686: https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Iperturismo&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Turistificazione“, „In Italia“ und „Proposta della UNWTO“, gekürzt ([…]), einfachere Sätze, Aufzählung als Fließtext. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Iperturismo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Kompetenzen und Themen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "citta"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Themengebiete: Leben in einer italienischen Stadt (Tourismus, Wohnen); Schreiben: Leserbrief mit Argumenten"
+ },
+ "grammar": {
+  "topic": "it11-citta",
+  "topicTitle": "Vivere in una città italiana",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 31,
+  "rule": "**Argomentare in una lettera:**\n- tesi: _Secondo me … / Sono convinto/-a che + congiuntivo_\n- argomenti: _In primo luogo … In secondo luogo … Inoltre …_\n- dati: _Secondo i dati … / Nel 2018 …_\n- obiezione: _È vero che …, ma … / Anche se …_\n- proposta: _Bisognerebbe … / Sarebbe utile + infinito_\n- conclusione: _Per questo … / In conclusione …_",
+  "ruleHelp": "**In einem Leserbrief argumentieren:** These (_Secondo me …, Sono convinto che + congiuntivo_), Argumente (_In primo luogo … Inoltre …_), Zahlen (_Secondo i dati …_), Einwand (_È vero che …, ma …_), Vorschlag (_Bisognerebbe …, Sarebbe utile …_), Schluss (_Per questo …, In conclusione …_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Un quotidiano veneziano apre un dibattito: «Venezia: città per chi ci abita o museo per i turisti?». Scrivi una lettera al direttore (150–180 parole). Presenta la tua tesi, almeno due argomenti con dati del testo, un’obiezione e una proposta concreta. Usa i connettivi del riquadro.",
+   "promptHelp": "Eine venezianische Tageszeitung eröffnet eine Debatte: „Venedig: Stadt für die Einwohner oder Museum für Touristen?“. Schreib einen Leserbrief (150–180 Wörter). Stelle deine These dar, mindestens zwei Argumente mit Zahlen aus dem Text, einen Einwand und einen konkreten Vorschlag. Verwende die Verbindungswörter aus dem Merkkasten.",
+   "explanation": "Controlla: (1) saluto e firma formali; (2) tesi chiara con congiuntivo (sono convinto che … debba); (3) due argomenti con dati precisi del testo; (4) un’obiezione (È vero che …, ma …); (5) una proposta concreta (bisognerebbe, sarebbe utile); (6) conclusione. La proposta di limitare gli affitti brevi è un’opinione dell’autore, non un fatto del testo: va bene, ma deve essere chiaro.",
+   "explanationHelp": "Prüfe: (1) förmliche Anrede und Unterschrift; (2) klare These mit congiuntivo; (3) zwei Argumente mit genauen Zahlen aus dem Text; (4) ein Einwand (È vero che …, ma …); (5) ein konkreter Vorschlag (bisognerebbe, sarebbe utile); (6) Schluss. Der Vorschlag, Kurzzeitvermietung zu begrenzen, ist eine Meinung, keine Tatsache aus dem Text – das ist in Ordnung, muss aber erkennbar sein.",
+   "type": "open_answer",
+   "modelAnswer": "Gentile Direttore,\nsono uno studente tedesco e l’anno scorso ho visitato Venezia con la mia classe. Sono convinto che Venezia debba restare prima di tutto una città per chi ci abita.\nIn primo luogo, i dati sono chiari: nel 1951 nel centro storico vivevano 175.000 persone, alla fine del 2023 solo 49.129. In secondo luogo, i residenti occupano ormai solo il 30% del centro storico, perché molte case sono diventate alberghi, B&B o affitti brevi, e gli affitti sono aumentati.\nÈ vero che il turismo porta lavoro e denaro, ma una città senza abitanti diventa un museo. Bisognerebbe distribuire meglio i visitatori, in più zone e in più periodi dell’anno, come propone l’Organizzazione mondiale del turismo. Sarebbe utile anche limitare gli affitti brevi nel centro storico.\nIn conclusione, Venezia ha bisogno dei turisti, ma soprattutto dei veneziani.\nCordiali saluti\nPaul Schneider, Monaco di Baviera",
+   "lines": 14
+  }
+ ],
+ "reading": {
+  "title": "Troppi turisti? Il caso di Venezia (nach Wikipedia, bearbeitet)",
+  "text": "L’iperturismo (in inglese overtourism) è un fenomeno legato al turismo: quando in un luogo arrivano troppi turisti, peggiora la qualità della vita degli abitanti e anche l’esperienza dei turisti stessi. […]\n\nIl sovraffollamento turistico trasforma l’economia e la città: nascono attività prima assenti, come tour guidati a piedi o in bus scoperti, ristoranti e rivendite di cibo da asporto; vecchi edifici diventano alberghi, B&B o appartamenti per affitti brevi. Spesso chi abitava in affitto da molto tempo, o gli studenti, devono andarsene. Anche i negozi di souvenir prendono il posto delle botteghe tradizionali che servivano ai cittadini. In molti casi aumentano i prezzi, soprattutto quelli degli affitti. […]\n\nUn caso emblematico è Venezia. Nel 2018 la città ha registrato 36.628.419 presenze turistiche ed è stata, dopo Roma e Milano, la terza città più visitata d’Italia. Nel centro storico vivevano 175.000 residenti nel 1951, ma solo 49.129 alla fine del 2023. Oggi i residenti occupano solo il 30% del centro storico; il resto è dedicato all’ospitalità turistica (alberghi, B&B, affitti brevi). […]\n\nPer gestire e limitare il sovraffollamento, l’Organizzazione mondiale del turismo (UNWTO) propone diverse strategie, per esempio: distribuire i visitatori in più zone della città e oltre; distribuirli in più periodi dell’anno; creare nuovi itinerari e attrazioni; garantire che anche le comunità locali abbiano benefici dal turismo; coinvolgere sia gli abitanti sia i visitatori. […]"
+ },
+ "reviewStatus": "unchecked"
+}

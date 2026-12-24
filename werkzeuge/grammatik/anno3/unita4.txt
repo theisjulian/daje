@@ -111,12 +111,13 @@ Il controllore ci ha chiesto {di*|se|che} mostrare il biglietto.
 ! Domanda sì / no → se; domanda con parola interrogativa → dove, quando, perché …; richiesta → di + infinito. || Ja/Nein-Frage → se (ob); Frage mit Fragewort → dove, quando, perché …; Bitte → di + Infinitiv.
 
 %übung schwer | Trova gli errori
+#pruefstand unchecked
 ?fehler | In ogni frase c’è un errore. Correggilo. || In jedem Satz steckt ein Fehler. Korrigiere ihn.
 Paolo ha detto che il giorno dopo [partirebbe=>sarebbe partito] per Milano.
 La mamma mi ha detto di [metto=>mettere] in ordine la camera.
 Il vicino mi ha chiesto [che=>se] parlavo il dialetto.
 I miei amici hanno detto che [avrebbero arrivati=>sarebbero arrivati] in ritardo.
-Anna ha detto a Paolo di [aspettami=>aspettarla].
+Anna ha detto a Paolo («Aspettami!») di [aspettami=>aspettarla].
 Il prof ci ha chiesto se [avremmo capito=>avevamo capito/avessimo capito] la lezione del giorno prima.
 Marco ha detto che quel giorno non [avesse=>aveva] tempo di uscire.
 Luisa ha detto [di=>che] non aveva fame.
@@ -579,6 +580,7 @@ Ragazzi, ce la fate? → Ragazzi, ieri …? | ce l’avete fatta | Ragazzi, ieri
 ! Con -la il participio finisce in -a: fatta, cavata, presa, messa. Andarsene e volerci vogliono essere. || Bei -la endet das Partizip auf -a: fatta, cavata, presa, messa. Andarsene und volerci bilden das Perfekt mit essere.
 
 %übung schwer | Trova gli errori
+#pruefstand unchecked
 ?fehler | In ogni frase c’è un errore. Correggilo. || In jedem Satz steckt ein Fehler. Korrigiere ihn.
 Alla fine ce l’ho [fatto=>fatta]!
 Anna [se ne ha andata=>se n’è andata/se ne è andata] senza salutare.
@@ -588,7 +590,7 @@ Io ci [voglio=>metto] mezz’ora per fare i compiti.
 Paolo [se l’ha presa=>se l’è presa] per una battuta.
 Ragazzi, [smettetelo=>smettetela] di litigare!
 All’inizio non parlavo bene, ma [mi la=>me la] cavavo.
-! mi, ti, si, ci, vi diventano me, te, se, ce, ve davanti a la e ne. Il pronome fisso è sempre la, mai lo. || mi, ti, si, ci, vi werden vor la und ne zu me, te, se, ce, ve. Das feste Pronomen ist immer la, nie lo.
+! mi, ti, si, ci, vi diventano me, te, se, ce, ve davanti a la e ne. Nei verbi con -la (farcela, cavarsela, prendersela, smetterla) il pronome è sempre la, mai lo. || mi, ti, si, ci, vi werden vor la und ne zu me, te, se, ce, ve. Bei den Verben mit -la (farcela, cavarsela, prendersela, smetterla) heißt das Pronomen immer la, nie lo.
 
 %übung schwer | Il primo anno a Bologna
 ?luecke | Giulia, di Reggio Calabria, racconta. Metti i verbi pronominali nella forma giusta (presente, passato prossimo, imperfetto o infinito). || Giulia aus Reggio Calabria erzählt. Setze die Pronominalverben in die richtige Form (Präsens, passato prossimo, imperfetto oder Infinitiv).

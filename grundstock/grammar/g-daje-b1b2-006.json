@@ -72,8 +72,7 @@
     {
      "id": "g4",
      "acceptedAnswers": [
-      "un",
-      "il"
+      "un"
      ]
     },
     {
@@ -99,8 +98,7 @@
     {
      "id": "g8",
      "acceptedAnswers": [
-      "Il",
-      "Un"
+      "Il"
      ]
     },
     {
@@ -113,26 +111,26 @@
     {
      "id": "g10",
      "acceptedAnswers": [
-      "una",
-      "la"
+      "una"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "una",
-      "la"
+      "una"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "il",
-      "un"
+      "il"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text."
+   "promptHelp": "Ergänze den Text.",
+   "explanation": "Articolo indeterminativo (un, uno, una) per una cosa nuova nel racconto (spesso dopo «c’era»); articolo determinativo (il, lo, la …) per una cosa già nota o unica nel contesto. Qui: «c’era un foglio» (nuovo), «il frigorifero» (quello della cucina), «mi ha offerto una tazza», «il posto» (la stanza).",
+   "explanationHelp": "Unbestimmter Artikel (un, uno, una) für etwas Neues in der Erzählung (oft nach „c’era“); bestimmter Artikel (il, lo, la …) für etwas schon Bekanntes oder im Zusammenhang Eindeutiges. Hier: „c’era un foglio“ (neu), „il frigorifero“ (der in der Küche), „mi ha offerto una tazza“, „il posto“ (das Zimmer)."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

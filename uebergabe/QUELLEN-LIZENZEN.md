@@ -25,3 +25,26 @@ Entscheidung der Inhaberin: Echte Texte dürfen für die Übung angepasst werden
 - **Eigene Übungstexte:** Lesetexte ohne fremde Textquelle tragen `reading.origin: "own"` und zeigen für Lernende und Lehrkräfte „Übungstext (eigener Text)“ (Lesekarte, Lehrkraft-Liste, Text-Blatt, Druck). Ein Test (`content.test.cjs`) verlangt: jeder Lesetext hat entweder eine freigegebene Textquelle mit Lizenz-Link und „gekürzt/bearbeitet“ oder ist als eigener Text gekennzeichnet.
 - **In Build 13 ersetzt (26 Pakete, IDs unverändert):** g-daje-b1b2-014, 067, 068, 086, 087, 091, 107, 109, 113, 119, 122, 127, 131, 133, 138, 139, 150, 162, 173, 175, 176, 182, 187, 189, 196, 198 – Quellartikel: Angeli del fango, Alluvione di Firenze del 1966, Inquinamento luminoso, Neologismo, Accademia della Crusca, Giovanni Dondi dell’Orologio, Fra Mauro, Corriere dei Piccoli, Fratelli Alinari, Telerilevamento, Tuta, Thayaht, Opificio delle pietre dure, Compiti a casa, Barriera architettonica, Ostello della gioventù, Sentiero Italia, Zibaldone di pensieri, Sorelle Fontana (genaue Version je Paket in `sources`).
 
+
+## Neue Texte Kl. 10/11 (Build 16, 24.12.2026)
+
+Neue Domain: **it.wikivoyage.org** – Lizenz wie Wikipedia (Wikimedia Foundation): CC BY-SA 4.0. Geprüft am 24.12.2026 im Seitenfuß der
+verwendeten Version (Lizenzlink creativecommons.org/licenses/by-sa/4.0). Bedingungen und Umsetzung wie bei Wikipedia: Autorennennung über die
+Versionsgeschichte, fester Versionslink (oldid), Kennzeichnung „gekürzt/bearbeitet“, bearbeiteter Text unter derselben Lizenz.
+Alle anderen Texte stammen aus de./it.wikipedia.org (Lizenz oben geprüft); jede Version per Seitenaufruf abgerufen, oldid und Lizenzlink im Seitenfuß festgehalten.
+
+| Paket(e) | Quelle (feste Version) | Lizenz | Art der Nutzung |
+|---|---|---|---|
+| g-ecco3-sprachmittlung-m3 | de.wikipedia „Freiwilliges Soziales Jahr“, oldid 273324296 | CC BY-SA 4.0 | wörtliche Auszüge, gekürzt; Aufzählung als Fließtext |
+| g-ecco3-sprachmittlung-m4 | de.wikipedia „Maibaum“, oldid 267386336 | CC BY-SA 4.0 | wörtliche Auszüge, gekürzt |
+| g-ecco3-credenze-m1, -s1 | it.wikipedia „Eptacaidecafobia“, oldid 150323315, und „Corno portafortuna“, oldid 146218573 | CC BY-SA 4.0 | bearbeitet (Auswahl, vereinfacht, zusammengeführt) |
+| g-ecco3-medici-m1 | it.wikipedia „Lorenzo de’ Medici“, oldid 153762462; Verse der „Canzona di Bacco“ (gemeinfrei) | CC BY-SA 4.0 | bearbeitet (passato prossimo, vereinfacht) |
+| g-ecco3-medici-m2, -s1 | it.wikivoyage „Firenze“, oldid 949916 | CC BY-SA 4.0 | Auszüge, gekürzt, leicht bearbeitet |
+| g-it11-risorgimento-m1, -s1 | it.wikipedia „Spedizione dei Mille“, oldid 153927931 | CC BY-SA 4.0 | bearbeitet (Auswahl, vereinfacht, passato remoto beibehalten) |
+| g-it11-made-italy-m1 | it.wikipedia „Formazione scuola-lavoro“, oldid 153942855 | CC BY-SA 4.0 | bearbeitet |
+| g-it11-citta-m1, -s1 | it.wikipedia „Iperturismo“, oldid 153000686 | CC BY-SA 4.0 | bearbeitet; Zahlen unverändert übernommen |
+| g-ecco3-trapassato-s4 (Tagebuch) | it.wikipedia „Angeli del fango“, oldid 149805635 (Text wie b1b2-068) | CC BY-SA 4.0 | bearbeitet (Build 13) |
+| g-it11-arte-s1 (canovaccio) | it.wikipedia „Commedia dell’arte“, oldid 153400491 (Text wie it11-leseverstehen-m1) | CC BY-SA 4.0 | wörtliche Auszüge, gekürzt |
+
+Geprüft, aber nicht verwendet: it.wikipedia „Malocchio“ (Stand Dezember 2026 sprachlich schwach, teils maschinell übersetzt wirkend), „Terremoto del Friuli del 1976“ (abgerufen, oldid 153949421, für eine spätere Runde).
+Fiktion ist gekennzeichnet: Tagebuch eines „Angelo del fango“, „Intervista immaginaria“ mit Garibaldi, Bewerbungsanzeigen und Personen der Bewerbungsaufgaben.

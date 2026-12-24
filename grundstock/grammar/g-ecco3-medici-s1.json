@@ -1,0 +1,77 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-medici-s1",
+ "title": "Gita a Firenze: il programma della mattina",
+ "language": "it",
+ "level": "B1",
+ "description": "Firenze e i Medici · Gita a Firenze: il programma della mattina · livello difficile.",
+ "topics": [
+  "Firenze e i Medici",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Artikel „Firenze“. In: Wikivoyage, la guida turistica libera (it.wikivoyage.org), Version 949916: https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikivoyage.org/w/index.php?title=Firenze&action=history). Auszüge aus „Cosa vedere“, gekürzt ([…]), für die Übung leicht bearbeitet (Satzanfänge angepasst, Apostrophe typografisch vereinheitlicht). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916",
+    "author": "Wikivoyage-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Firenze",
+    "site": "Wikivoyage (it.wikivoyage.org)",
+    "date": "2026-12-24"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "medici"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Florenz und die Medici (Renaissance); Lesen eines Sachtextes und eines Reiseführers, Planen einer Klassenfahrt"
+ },
+ "grammar": {
+  "topic": "ecco3-medici",
+  "topicTitle": "Firenze e i Medici",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 21,
+  "rule": "**Presentare un personaggio storico:**\n- nascita e morte: _è nato a … nel …, è morto a … nel …_\n- ruolo: _è stato un politico / un mecenate (= chi aiuta e paga artisti) / un poeta_\n- fatti importanti in ordine: _prima …, nel 1469 …, dopo …, alla fine …_\n- perché è importante oggi: _è considerato …, ancora oggi …_\nNei testi di storia trovi spesso il **passato remoto** (_fu, nacque, morì_): in 10ª classe basta riconoscerlo.",
+  "ruleHelp": "**Eine historische Person vorstellen:** Geburt und Tod (_è nato a … nel …_), Rolle (_politico, mecenate_ = Förderer der Künste, _poeta_), wichtige Ereignisse der Reihe nach (_prima …, nel 1469 …, dopo …, alla fine …_), Bedeutung heute (_è considerato …, ancora oggi …_).\nIn Geschichtstexten steht oft das **passato remoto** (_fu, nacque, morì_) – in Klasse 10 musst du es nur erkennen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "La vostra classe fa una gita di tre giorni a Firenze. L’insegnante ti chiede di preparare la mattina «Sulle tracce dei Medici». Scrivi un’e-mail alla classe (120–150 parole): quali tre luoghi visitate e in che ordine, che cosa c’entrano con i Medici e che cosa bisogna fare prima della gita. Usa il futuro (vedremo, andremo …) e almeno due frasi con «bisogna che / è meglio che + congiuntivo».",
+   "promptHelp": "Eure Klasse macht eine dreitägige Fahrt nach Florenz. Die Lehrkraft bittet dich, den Vormittag „Auf den Spuren der Medici“ vorzubereiten. Schreib eine E-Mail an die Klasse (120–150 Wörter): welche drei Orte ihr in welcher Reihenfolge besucht, was sie mit den Medici zu tun haben und was vor der Fahrt zu erledigen ist. Verwende das Futur (vedremo, andremo …) und mindestens zwei Sätze mit „bisogna che / è meglio che + congiuntivo“.",
+   "explanation": "Controlla: (1) oggetto, saluto e firma; (2) tre luoghi in un ordine chiaro, ognuno con il legame con i Medici; (3) informazioni pratiche (prenotare, biglietti cari); (4) futuro e almeno due congiuntivi dopo «bisogna che / è meglio che». L’informazione su Lorenzo viene dal testo «Lorenzo il Magnifico».",
+   "explanationHelp": "Prüfe: (1) Betreff, Anrede und Unterschrift; (2) drei Orte in klarer Reihenfolge, jeweils mit Bezug zu den Medici; (3) praktische Hinweise (reservieren, teure Eintritte); (4) Futur und mindestens zwei congiuntivi nach „bisogna che / è meglio che“. Die Information zu Lorenzo stammt aus dem Text „Lorenzo il Magnifico“.",
+   "type": "open_answer",
+   "modelAnswer": "Oggetto: Mercoledì mattina – sulle tracce dei Medici\nCiao a tutti,\necco il programma per mercoledì mattina. Alle 9 ci troveremo davanti a Palazzo Medici Riccardi, il palazzo costruito per i Medici tra il 1445 e il 1460: lì è nato Lorenzo il Magnifico. Poi andremo alla Basilica di San Lorenzo, dove sono sepolti i principali membri della famiglia. Alle 11 visiteremo gli Uffizi: la galleria è nata proprio dalle collezioni dei Medici. Se avremo tempo, passeremo da Piazza della Signoria per vedere la copia del David davanti a Palazzo Vecchio.\nAttenzione: la guida dice che i biglietti degli Uffizi sono cari e che bisogna prenotarli con qualche giorno di anticipo. Quindi bisogna che ognuno porti i soldi entro venerdì, così la prof può prenotare. È meglio che mettiate scarpe comode!\nA presto\nLena",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Sulle tracce dei Medici (nach Wikivoyage, bearbeitet)",
+  "text": "La maggior parte dei siti più interessanti della città sono affollati di turisti durante tutto l’anno, e i biglietti per le attrazioni più popolari – la cupola e la torre del Duomo, la Galleria degli Uffizi e la Galleria dell’Accademia – devono essere prenotati con almeno un paio di giorni di anticipo. Inoltre, i biglietti sono anche costosi. […]\n\nPalazzo Vecchio è la sede del municipio di Firenze e anche un museo d’arte. […] Si affaccia su Piazza della Signoria, dove si trova una copia del David di Michelangelo. L’edificio ha acquisito il nome attuale quando la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti. […]\n\nPalazzo Medici, oggi detto Medici Riccardi, è un altro importante edificio, costruito tra il 1445 e il 1460. […] Oggi è sede del Comune Metropolitano di Firenze e ospita musei e la Biblioteca Riccardiana. […]\n\nGli Uffizi hanno una vastissima collezione di arte internazionale e soprattutto fiorentina. […] Nata dalle collezioni artistiche della famiglia Medici nel corso dei secoli, la galleria ospita opere d’arte di vari pittori e artisti. Il Corridoio Vasariano è un’altra galleria, costruita collegando Palazzo Vecchio con Palazzo Pitti passando per gli Uffizi e sul Ponte Vecchio. La Galleria dell’Accademia ospita una collezione di Michelangelo, tra cui la statua originale del David. […] Palazzo Pitti ospita parte dell’antica collezione privata della famiglia Medici. […]\n\nLa Basilica di San Lorenzo, una delle chiese più grandi della città, si trova al centro del principale mercato fiorentino ed è il luogo di sepoltura di tutti i principali membri della famiglia Medici da Cosimo il Vecchio a Cosimo III. […]"
+ },
+ "reviewStatus": "unchecked"
+}

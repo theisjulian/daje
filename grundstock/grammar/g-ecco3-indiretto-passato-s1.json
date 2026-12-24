@@ -52,7 +52,7 @@
    "explanation": "Futuro nel passato → condizionale composto (sarebbe partito), non condizionale semplice. Dopo dire: che + indicativo (non congiuntivo!), di + infinito.",
    "explanationHelp": "Zukunft in der Vergangenheit → condizionale composto (sarebbe partito), nicht condizionale semplice. Nach dire: che + Indikativ (kein congiuntivo!), di + Infinitiv.",
    "type": "error_correction",
-   "text": "Paolo ha detto che il giorno dopo [[g1]] per Milano.\nLa mamma mi ha detto di [[g2]] in ordine la camera.\nIl vicino mi ha chiesto [[g3]] parlavo il dialetto.\nI miei amici hanno detto che [[g4]] in ritardo.\nAnna ha detto a Paolo di [[g5]].\nIl prof ci ha chiesto se [[g6]] la lezione del giorno prima.\nMarco ha detto che quel giorno non [[g7]] tempo di uscire.\nLuisa ha detto [[g8]] non aveva fame.",
+   "text": "Paolo ha detto che il giorno dopo [[g1]] per Milano.\nLa mamma mi ha detto di [[g2]] in ordine la camera.\nIl vicino mi ha chiesto [[g3]] parlavo il dialetto.\nI miei amici hanno detto che [[g4]] in ritardo.\nAnna ha detto a Paolo («Aspettami!») di [[g5]].\nIl prof ci ha chiesto se [[g6]] la lezione del giorno prima.\nMarco ha detto che quel giorno non [[g7]] tempo di uscire.\nLuisa ha detto [[g8]] non aveva fame.",
    "errors": [
     {
      "id": "g1",
@@ -113,5 +113,6 @@
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

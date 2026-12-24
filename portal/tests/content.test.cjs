@@ -352,7 +352,7 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   const deIt = sm.filter(x => x.reading.language === 'de');
   assert.ok(deIt.length >= 4, 'Sprachmittlung DE→IT: ' + deIt.length);
   for (const x of deIt) {
-    assert.ok(x.catalog.grade >= 11, x.id + ': DE→IT ab Jgst. 11');
+    assert.ok(x.catalog.grade >= 10, x.id + ': DE→IT ab Jgst. 10 (Build 16: vertraute Alltagsthemen)');
     assert.match(x.sources[1].citation, /CC BY-SA 4\.0/, x.id);
     assert.match(x.sources[1].url, /^https:\/\/de\.wikipedia\.org\/w\/index\.php\?title=.+&oldid=\d+$/, x.id + ': feste Version verlinken');
   }
@@ -656,4 +656,27 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
     assert.equal(scoreAnswer(q, JSON.stringify(orig)).got, 0, id + ' Originalform zählt nicht');
   }
   console.log('D14-10 Umschreiben: 3 Texte als Lücken über die geänderten Formen (42 Formen statt 3 × ~200 Wörter) passed.');
+}
+
+// Build 16 (K16-02): Eine Aufgabe, die auf „den Text“ verweist, braucht einen Text im Paket – sonst sucht die Klasse ins Leere.
+{
+  const gdir = '../grundstock/grammar';
+  // bekannt, außerhalb von Kl. 10/11: Inhaltsrunde Kl. 12 (Text aus b1b2-200 ergänzen)
+  const bekannt = new Set(['g-daje-b1b2-097']);
+  const verweis = /(?:\b(?:usa|riassumi|continua|dopo|leggi)\b[^.?!]{0,60}«[^»]{3,}»)|\btesto su [A-ZÀ-Ù]|\b(?:nel|dal|del) testo\b|Mantieni i fatti del testo/i;
+  const typen = new Set(['open_answer', 'single_choice', 'true_false', 'ordering']);
+  const treffer = [];
+  for (const f of fs.readdirSync(gdir)) {
+    const x = JSON.parse(fs.readFileSync(gdir + '/' + f, 'utf8'));
+    if (x.kind !== 'grammar' || bekannt.has(x.id)) continue;
+    if (x.reading?.text) continue;
+    if (x.questions.some(q => (q.text || '').length > 250)) continue; // der Text steht als Lückentext im Paket
+    for (const q of x.questions) {
+      if (!typen.has(q.type)) continue;
+      const kopf = (q.prompt || '').split('\n')[0]; // nur die Arbeitsanweisung, nicht die Sätze darunter
+      if (verweis.test(kopf)) treffer.push(x.id + '/' + q.id + ': ' + kopf.slice(0, 80));
+    }
+  }
+  assert.deepEqual(treffer, [], 'Aufgabe verweist auf Text, Paket hat keinen:\n' + treffer.join('\n'));
+  console.log('K16-02 Aufgabe verweist auf einen Text, der im Paket steht passed.');
 }

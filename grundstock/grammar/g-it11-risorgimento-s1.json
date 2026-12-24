@@ -1,0 +1,77 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-risorgimento-s1",
+ "title": "Intervista impossibile a Garibaldi",
+ "language": "it",
+ "level": "B1",
+ "description": "Primo incontro con il Risorgimento · Intervista impossibile a Garibaldi · livello difficile.",
+ "topics": [
+  "Primo incontro con il Risorgimento",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quarto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Spedizione dei Mille“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927931: https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „La partenza“, „La battaglia di Calatafimi“, „Garibaldini“, „L’ingresso di Garibaldi a Napoli“, „L’incontro di Teano“ und „La proclamazione del Regno d’Italia“, gekürzt, einfachere Sätze, passato remoto beibehalten. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Spedizione_dei_Mille&oldid=153927931",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Spedizione dei Mille",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Kompetenzen und Themen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "risorgimento"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Themengebiete: erste Begegnung mit dem Risorgimento (Garibaldi, Spedizione dei Mille); passato remoto rezeptiv"
+ },
+ "grammar": {
+  "topic": "it11-risorgimento",
+  "topicTitle": "Primo incontro con il Risorgimento",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 11,
+  "rule": "**Leggere un testo di storia:** nei testi storici si usa spesso il **passato remoto**. In 11ª classe basta **riconoscerlo**.\n| partirono | partire | sono partiti |\n| sbarcarono | sbarcare | sono sbarcati |\n| vinsero | vincere | hanno vinto |\n| nacque | nascere | è nato/-a |\n| fu | essere | è stato/-a |\nParole chiave: il **Risorgimento** (il processo di unificazione dell’Italia), i **garibaldini** (i volontari di Garibaldi), i **Borbone** (la famiglia reale del Regno delle Due Sicilie).",
+  "ruleHelp": "**Geschichtstexte lesen:** Dort steht oft das **passato remoto**; in Klasse 11 musst du es nur **erkennen** (_partirono_ = sono partiti, _vinsero_ = hanno vinto, _nacque_ = è nato, _fu_ = è stato).\nSchlüsselwörter: **Risorgimento** (Einigung Italiens im 19. Jahrhundert), **garibaldini** (Garibaldis Freiwillige), **Borbone** (Königsfamilie des Königreichs beider Sizilien)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Leggi il testo. Il giornalino della scuola pubblica una serie di «interviste impossibili» (interviste immaginarie a personaggi storici). Scrivi l’intervista a Garibaldi: 5 domande e 5 risposte (150–180 parole). Le domande usano il passato prossimo e il «Lei» (Generale, perché è partito …?). Nelle risposte Garibaldi racconta solo fatti del testo. Scrivi all’inizio: «Intervista immaginaria».",
+   "promptHelp": "Lies den Text. Die Schülerzeitung veröffentlicht eine Reihe „unmöglicher Interviews“ (erfundene Interviews mit historischen Personen). Schreib das Interview mit Garibaldi: 5 Fragen und 5 Antworten (150–180 Wörter). Die Fragen stehen im passato prossimo und in der Höflichkeitsform „Lei“ (Generale, perché è partito …?). In den Antworten erzählt Garibaldi nur Fakten aus dem Text. Schreib an den Anfang: „Intervista immaginaria“.",
+   "explanation": "Controlla: (1) titolo «Intervista immaginaria»; (2) cinque domande con il «Lei» al passato prossimo (è partito, ha fatto …); (3) risposte con fatti e date del testo, niente fatti inventati; (4) le forme del passato remoto del testo trasformate in passato prossimo (partirono → siamo partiti).",
+   "explanationHelp": "Prüfe: (1) Überschrift „Intervista immaginaria“; (2) fünf Fragen mit „Lei“ im passato prossimo; (3) Antworten mit Fakten und Daten aus dem Text, nichts dazuerfunden; (4) die passato-remoto-Formen des Textes ins passato prossimo umgewandelt (partirono → siamo partiti).",
+   "type": "open_answer",
+   "modelAnswer": "Intervista immaginaria a Giuseppe Garibaldi\nGenerale, perché è partito per la Sicilia nel 1860?\nVolevamo rovesciare il governo dei Borbone e aiutare i siciliani che si erano ribellati.\nCome avete trovato le navi?\nNella notte tra il 5 e il 6 maggio Nino Bixio e alcuni volontari hanno preso due navi a vapore, il Piemonte e il Lombardo. Abbiamo fatto finta che fosse un furto.\nEravate davvero mille?\nPiù o meno! Gli storici dicono circa 1150, ma non lo sa nessuno con precisione: alcuni non davano il loro vero nome.\nQual è stato il momento più difficile?\nForse la battaglia di Calatafimi, il 15 maggio: eravamo pochi contro circa 3000 soldati borbonici, ma abbiamo vinto con l’aiuto di 500 picciotti siciliani.\nE dopo la vittoria che cosa ha fatto?\nA Teano ho salutato Vittorio Emanuele II come re d’Italia e gli ho consegnato le terre conquistate. Poi mi sono ritirato a Caprera.",
+   "lines": 14
+  }
+ ],
+ "reading": {
+  "title": "La spedizione dei Mille (nach Wikipedia, bearbeitet)",
+  "text": "La spedizione dei Mille fu uno degli episodi più importanti del Risorgimento. Nella notte tra il 5 e il 6 maggio 1860 circa mille volontari, al comando di Giuseppe Garibaldi, partirono da Quarto, vicino a Genova, verso la Sicilia, che allora faceva parte del Regno delle Due Sicilie. Lo scopo era rovesciare il governo dei Borbone e appoggiare le rivolte scoppiate sull’isola.\n\nPer il viaggio servivano due navi a vapore, il Piemonte e il Lombardo. Un gruppo di garibaldini, sotto il comando di Nino Bixio, se ne impadronì di notte, simulando un furto. L’11 maggio i garibaldini sbarcarono a Marsala. Il 15 maggio, insieme a 500 «picciotti» siciliani, combatterono la prima battaglia, a Calatafimi, contro circa 3000 soldati borbonici, e vinsero.\n\nMa quanti erano davvero i Mille? Gli storici stimano che da Genova partirono circa 1150 volontari. Il numero preciso non si conosce, anche perché non tutti si presentavano con il proprio vero nome. Durante la campagna arrivarono molti altri volontari, anche dal Sud, e nacque l’Esercito meridionale.\n\nIn pochi mesi i garibaldini conquistarono la Sicilia e poi passarono in Calabria. Il 6 settembre il re Francesco II lasciò Napoli; il giorno dopo Garibaldi entrò in città in treno e fu accolto come un liberatore. Il 26 ottobre Garibaldi incontrò il re Vittorio Emanuele II a Teano, lo salutò come re d’Italia e gli consegnò le terre conquistate. Poi si ritirò sull’isola di Caprera. Il 17 marzo 1861 fu proclamato il Regno d’Italia."
+ },
+ "reviewStatus": "unchecked"
+}

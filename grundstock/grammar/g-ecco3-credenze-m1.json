@@ -1,0 +1,182 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-credenze-m1",
+ "title": "Venerdì 17 e cornetto rosso",
+ "language": "it",
+ "level": "B1",
+ "description": "Credenze popolari: venerdì 17 e cornetto · Venerdì 17 e cornetto rosso · livello medio.",
+ "topics": [
+  "Credenze popolari: venerdì 17 e cornetto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Eptacaidecafobia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. April 2026, Version 150323315: https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&oldid=150323315, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Origini“ und „Venerdì 17“, gekürzt, einfachere Sätze; zusammengeführt mit der Voce „Corno portafortuna“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&oldid=150323315",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&oldid=150323315",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Eptacaidecafobia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-04-22"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Corno portafortuna“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 12. August 2025, Version 146218573: https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&oldid=146218573, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „Storia“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&oldid=146218573",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&oldid=146218573",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Corno portafortuna",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2025-08-12"
+   }
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "credenze"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Volksglaube und Aberglaube in Italien; Meinungen mit congiuntivo (si crede che …)"
+ },
+ "grammar": {
+  "topic": "ecco3-credenze",
+  "topicTitle": "Credenze popolari: venerdì 17 e cornetto",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 11,
+  "rule": "**Credenze e opinioni:** dopo i verbi di opinione e di credenza si usa il **congiuntivo**.\n| si crede che / si dice che | il cornetto **porti** fortuna |\n| molti pensano che | il 17 **sia** un numero sfortunato |\n| sembra che | la superstizione **venga** dall’antichità |\nCon un fatto sicuro (_è vero che, so che, è chiaro che_) e con **secondo** + nome si usa l’**indicativo**: _Secondo la smorfia napoletana il 17 **è** la disgrazia._",
+  "ruleHelp": "**Glauben und Meinungen:** Nach Verben des Meinens und Glaubens steht der **congiuntivo**: _si crede che il cornetto **porti** fortuna_ (man glaubt, dass …), _molti pensano che il 17 **sia** sfortunato_, _sembra che …_.\nBei sicheren Tatsachen (_è vero che, so che_) und nach **secondo** + Nomen steht der **Indikativ**: _Secondo la smorfia napoletana il 17 è la disgrazia._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Perché il venerdì 17 è considerato un giorno particolarmente sfortunato?",
+   "evidence": "Il venerdì 17 unisce due elementi negativi: il venerdì, giorno della morte di Gesù (il Venerdì Santo), e il numero 17.",
+   "promptHelp": "Warum gilt Freitag, der 17., als besonderer Unglückstag?",
+   "explanation": "Sono due elementi negativi insieme.",
+   "explanationHelp": "Zwei negative Elemente kommen zusammen.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché a Napoli quel giorno non si lavora."
+    },
+    {
+     "id": "o2",
+     "text": "Perché unisce il giorno della morte di Gesù e il numero 17."
+    },
+    {
+     "id": "o3",
+     "text": "Perché è il giorno in cui è nato Pitagora."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q2",
+   "prompt": "Che cosa c’entra il latino con la paura del 17?",
+   "evidence": "il numero romano XVII diventa con un anagramma VIXI, che in latino significa «ho vissuto», cioè «sono morto»",
+   "promptHelp": "Was hat Latein mit der Angst vor der 17 zu tun?",
+   "explanation": "Un anagramma usa le stesse lettere in un altro ordine.",
+   "explanationHelp": "Ein Anagramm verwendet dieselben Buchstaben in anderer Reihenfolge.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "In latino il 17 si scrive come la parola «sfortuna»."
+    },
+    {
+     "id": "o2",
+     "text": "I Romani non usavano il numero 17."
+    },
+    {
+     "id": "o3",
+     "text": "Con le lettere di XVII si può scrivere VIXI, «ho vissuto», cioè «sono morto»."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q3",
+   "prompt": "Il venerdì 17 porta sfortuna anche in Spagna.",
+   "evidence": "in Spagna, in Grecia e in Sudamerica è martedì 13",
+   "promptHelp": "Richtig oder falsch? Freitag, der 17., bringt auch in Spanien Unglück.",
+   "explanation": "Falso. Nel testo: «in Spagna, in Grecia e in Sudamerica è martedì 13». Il venerdì 17 è una superstizione tipicamente italiana.",
+   "explanationHelp": "Falsch. In Spanien ist der Unglückstag Dienstag, der 13.; Freitag, der 17., ist typisch italienisch.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q4",
+   "prompt": "Il materiale tradizionale del cornetto è il corallo.",
+   "evidence": "il materiale tradizionale è il corallo",
+   "promptHelp": "Richtig oder falsch? Das traditionelle Material des cornetto ist Koralle.",
+   "explanation": "Vero. Nel testo: «il materiale tradizionale è il corallo». Oggi però è spesso di plastica.",
+   "explanationHelp": "Richtig. Heute ist er aber oft aus Plastik.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q5",
+   "prompt": "Perché il cornetto è rosso?",
+   "evidence": "Il rosso è il colore della forza, perché ricorda il sangue e il fuoco.",
+   "promptHelp": "Warum ist der cornetto rot?",
+   "explanation": "La forma ricorda un peperoncino, ma il colore rappresenta la forza.",
+   "explanationHelp": "Die Form erinnert an eine Peperoncino-Schote, die Farbe steht für Kraft.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché è il colore di Napoli."
+    },
+    {
+     "id": "o2",
+     "text": "Perché il rosso ricorda il sangue e il fuoco ed è il colore della forza."
+    },
+    {
+     "id": "o3",
+     "text": "Perché i peperoncini portano fortuna."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q6",
+   "prompt": "E da voi? Racconta in 4–5 frasi una superstizione o un portafortuna che conosci (dalla Germania o da un altro paese). Confrontalo con il venerdì 17 o con il cornetto.",
+   "promptHelp": "Und bei euch? Erzähle in 4–5 Sätzen (auf Italienisch) von einem Aberglauben oder Glücksbringer, den du kennst (aus Deutschland oder einem anderen Land). Vergleiche ihn mit Freitag, dem 17., oder dem cornetto.",
+   "explanation": "Controlla: hai fatto un confronto preciso con il testo (venerdì 17 / venerdì 13, cornetto)? Hai usato il congiuntivo dopo «pensano che / si crede che»?",
+   "explanationHelp": "Prüfe: Hast du genau mit dem Text verglichen (Freitag, der 17. / der 13., cornetto)? Hast du nach „pensano che / si crede che“ den congiuntivo verwendet?",
+   "type": "open_answer",
+   "modelAnswer": "In Germania molte persone pensano che il venerdì 13 porti sfortuna, come nei paesi anglosassoni. Mia nonna, per esempio, quel giorno non parte mai per un viaggio. In Italia invece il giorno sfortunato è il venerdì 17. Come portafortuna da noi si regala spesso un quadrifoglio a Capodanno. Io non sono superstiziosa, ma un piccolo portafortuna nello zaino ce l’ho anche io!",
+   "lines": 6
+  }
+ ],
+ "reading": {
+  "title": "Venerdì 17 e cornetto rosso (nach Wikipedia, bearbeitet)",
+  "text": "In Italia il numero 17 è considerato un numero sfortunato, soprattutto quando cade di venerdì. La paura del 17 ha anche un nome: eptacaidecafobia, dal greco «diciassette» e «paura». Nei paesi anglosassoni, invece, il numero che porta sfortuna è il 13.\n\nDa dove viene questa superstizione? Le spiegazioni sono diverse. Già nella Grecia antica i seguaci di Pitagora non amavano il 17. Secondo un’altra spiegazione, il numero romano XVII diventa con un anagramma VIXI, che in latino significa «ho vissuto», cioè «sono morto». Nella smorfia napoletana, poi, il 17 è il numero della disgrazia.\n\nIl venerdì 17 unisce due elementi negativi: il venerdì, giorno della morte di Gesù (il Venerdì Santo), e il numero 17. È una superstizione tipicamente italiana: nei paesi anglosassoni il giorno sfortunato è venerdì 13, in Spagna, in Grecia e in Sudamerica è martedì 13.\n\nContro la sfortuna molti hanno un portafortuna. Uno dei più famosi di Napoli è il corno rosso, chiamato anche cornetto o cornicello (in napoletano curniciello). Spesso è di plastica rossa, ma il materiale tradizionale è il corallo; a volte è un gioiello d’oro o d’argento. La forma e il colore ricordano un peperoncino.\n\nSi crede che il cornetto protegga dal malocchio e dalla iettatura. Il rosso è il colore della forza, perché ricorda il sangue e il fuoco. Si dice anche che il cornetto bruci la lingua di chi parla male di chi lo porta."
+ },
+ "reviewStatus": "unchecked"
+}

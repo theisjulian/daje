@@ -1,0 +1,59 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-made-italy-s1",
+ "title": "La mia candidatura",
+ "language": "it",
+ "level": "B1",
+ "description": "Made in Italy, lavoro e studio · La mia candidatura · livello difficile.",
+ "topics": [
+  "Made in Italy, lavoro e studio",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quarto anno, Lehrplan · Kompetenzen und Themen.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Kompetenzen und Themen"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 11 · Themengebiete: Schule und Arbeitswelt in Italien (Praktikum); Schreiben: Bewerbung um einen Praktikumsplatz"
+ },
+ "grammar": {
+  "topic": "it11-made-italy",
+  "topicTitle": "Made in Italy, lavoro e studio",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 21,
+  "rule": "**L’e-mail formale (candidatura):**\n- **Oggetto** chiaro: _Candidatura per uno stage estivo_\n- **Saluto:** _Gentile signora Rossi, / Gentile dott. Bianchi, / Spettabile Agenzia …_ (mai «Ciao»)\n- **Presentazione e motivo:** _Mi chiamo …, frequento la … classe del liceo … Le scrivo per …_\n- **Motivazione ed esperienze:** _Sono interessato/-a a … perché … Ho già …_\n- **Disponibilità:** _Sarei disponibile dal … al …_\n- **Chiusura:** _La ringrazio per l’attenzione e resto a disposizione per un colloquio. Cordiali saluti_\nSi usa il **Lei** (_Le scrivo, La ringrazio_) e il **condizionale** di cortesia (_vorrei, sarei disponibile_).",
+  "ruleHelp": "**Formelle E-Mail (Bewerbung):** klarer **Betreff**; Anrede _Gentile signora …, Gentile dott. …_ (nie „Ciao“); Vorstellung und Anlass (_Le scrivo per …_); Motivation und Erfahrungen; Verfügbarkeit (_Sarei disponibile dal … al …_); Schluss (_La ringrazio per l’attenzione … Cordiali saluti_).\nHöflichkeitsform **Lei** (_Le, La_, großgeschrieben in Briefen) und **condizionale** der Höflichkeit (_vorrei, sarei_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Il comune di Verona cerca studenti stranieri per uno stage estivo di due settimane all’ufficio turistico (annuncio inventato per l’esercizio). Si chiede: buona conoscenza dell’italiano e di un’altra lingua, interesse per il turismo, disponibilità in luglio o agosto. Scrivi la tua candidatura (120–150 parole). Presenta te stesso/-a, spiega perché ti interessa lo stage, che cosa sai fare e quando sei disponibile. Non dare dati personali veri (indirizzo, telefono).",
+   "promptHelp": "Die Stadt Verona sucht ausländische Schülerinnen und Schüler für ein zweiwöchiges Sommerpraktikum im Tourismusbüro (Anzeige für die Übung erfunden). Gefordert: gute Italienischkenntnisse und eine weitere Sprache, Interesse am Tourismus, Verfügbarkeit im Juli oder August. Schreib deine Bewerbung (120–150 Wörter). Stell dich vor, erkläre, warum dich das Praktikum interessiert, was du kannst und wann du verfügbar bist. Keine echten persönlichen Daten (Adresse, Telefon).",
+   "explanation": "Controlla con la lista: (1) oggetto, (2) saluto formale, (3) presentazione (età, scuola, lingue), (4) motivo e interesse, (5) esperienze e competenze adatte all’annuncio, (6) disponibilità con date, (7) ringraziamento e congedo formale; sempre Lei, condizionale di cortesia; niente dati personali veri.",
+   "explanationHelp": "Prüfe mit der Liste: (1) Betreff, (2) förmliche Anrede, (3) Vorstellung (Alter, Schule, Sprachen), (4) Anlass und Interesse, (5) passende Erfahrungen und Fähigkeiten, (6) Verfügbarkeit mit Daten, (7) Dank und förmlicher Gruß; durchgehend Lei, höflicher condizionale; keine echten persönlichen Daten.",
+   "type": "open_answer",
+   "modelAnswer": "Oggetto: Candidatura per lo stage estivo all’ufficio turistico\nGentile Responsabile,\nmi chiamo Jonas Weber, ho 17 anni e frequento l’undicesima classe di un liceo linguistico in Baviera, dove studio italiano da quattro anni. Le scrivo perché ho letto il Vostro annuncio per uno stage estivo all’ufficio turistico e vorrei candidarmi.\nIl turismo mi interessa molto: l’anno scorso ho partecipato a uno scambio con una scuola di Padova e ho accompagnato gli studenti italiani nella mia città. Parlo tedesco, inglese e italiano, lavoro volentieri in gruppo e mi piace aiutare le persone a orientarsi.\nSarei disponibile dal 28 luglio al 9 agosto. Le allego il mio curriculum.\nLa ringrazio per l’attenzione e resto a disposizione per un colloquio, anche online.\nCordiali saluti\nJonas Weber",
+   "lines": 12
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

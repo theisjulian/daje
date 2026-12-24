@@ -52,8 +52,7 @@
     {
      "id": "g1",
      "acceptedAnswers": [
-      "uno",
-      "lo"
+      "uno"
      ]
     },
     {
@@ -84,8 +83,7 @@
     {
      "id": "g6",
      "acceptedAnswers": [
-      "un",
-      "il"
+      "un"
      ]
     },
     {
@@ -127,7 +125,10 @@
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text mit den Artikeln (bestimmt oder unbestimmt)."
+   "promptHelp": "Ergänze den Text mit den Artikeln (bestimmt oder unbestimmt).",
+   "explanation": "Articolo indeterminativo (un, uno, una) per una cosa nuova nel racconto (spesso dopo «c’era»); articolo determinativo (il, lo, la …) per una cosa già nota o unica nel contesto. Qui: «c’era uno spazio» (nuovo), «aveva segnalato un problema» (non ancora nominato).",
+   "explanationHelp": "Unbestimmter Artikel (un, uno, una) für etwas Neues in der Erzählung (oft nach „c’era“); bestimmter Artikel (il, lo, la …) für etwas schon Bekanntes oder im Zusammenhang Eindeutiges. Hier: „c’era uno spazio“ (neu), „aveva segnalato un problema“ (vorher nicht genannt)."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

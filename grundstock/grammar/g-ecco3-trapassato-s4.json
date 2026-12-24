@@ -1,0 +1,78 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-trapassato-s4",
+ "title": "Diario di un angelo del fango",
+ "language": "it",
+ "level": "B1",
+ "description": "Il trapassato prossimo · Diario di un angelo del fango · livello difficile.",
+ "topics": [
+  "Il trapassato prossimo",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Angeli del fango“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 14. März 2026, Version 149805635: https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&oldid=149805635, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl, Kürzung, einfachere Sätze, Erzählung im passato prossimo. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&oldid=149805635",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&oldid=149805635",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Angeli del fango",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-03-14"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "2 · Vivere all’estero",
+   "section": "Parte B"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "trapassato"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · trapassato prossimo (Indikativ)"
+ },
+ "grammar": {
+  "topic": "ecco3-trapassato",
+  "topicTitle": "Il trapassato prossimo",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 34,
+  "rule": "Il **trapassato prossimo** = **imperfetto** di _avere_ o _essere_ + **participio passato**.\n| avere | **avevo, avevi, aveva, avevamo, avevate, avevano** + visto |\n| essere | **ero, eri, era, eravamo, eravate, erano** + partito / partita / partiti / partite |\nIndica un’azione che è successa **prima** di un’altra azione nel passato:\n_Quando ho acceso la TV, la partita **era** già **finita**._ (prima: la partita finisce · dopo: accendo la TV)\nSi usa spesso con **già**, **appena**, **non … ancora**, **mai … prima**: _Non **avevo** mai **visto** il mare prima._\nCon **essere** il participio concorda con il soggetto: _Sara **era** già **uscita**._",
+  "ruleHelp": "**Trapassato prossimo** (Plusquamperfekt) = Imperfekt von avere / essere + Partizip: _avevo visto_ (ich hatte gesehen), _ero partito/-a_ (ich war abgefahren).\nEs drückt aus, was **vor** einem anderen Ereignis in der Vergangenheit passiert war: _Quando ho acceso la TV, la partita era già finita._\nHäufig mit già, appena, non … ancora, mai … prima. Hilfsverb und Angleichung wie beim passato prossimo."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Leggi il testo. Immagina di essere una studentessa o uno studente arrivato a Firenze come volontario nel novembre 1966 (personaggio inventato: è un esercizio di scrittura, non una testimonianza vera). Scrivi la pagina di diario di una sera, dopo una giornata nella biblioteca (120–150 parole). Racconta che cosa avevi fatto prima di arrivare, che cosa hai fatto oggi e come ti senti. Usa almeno quattro verbi al trapassato prossimo e solo fatti del testo.",
+   "promptHelp": "Lies den Text. Stell dir vor, du bist als Freiwillige oder Freiwilliger im November 1966 nach Florenz gekommen (erfundene Figur: eine Schreibübung, kein echter Zeitzeugenbericht). Schreib den Tagebucheintrag eines Abends nach einem Tag in der Bibliothek (120–150 Wörter). Erzähle, was du vor deiner Ankunft gemacht hattest, was du heute gemacht hast und wie du dich fühlst. Verwende mindestens vier Verben im trapassato prossimo und nur Fakten aus dem Text.",
+   "explanation": "Controlla: (1) data e saluto come in un diario, (2) almeno quattro trapassati (avevo letto, avevo deciso, non avevo mai visto, erano entrati), (3) solo fatti del testo (treni, depositi, niente stivali, turni, pasti, vaccinazioni), (4) emozioni in prima persona. I dettagli personali (nome, università) sono inventati: va bene, è un personaggio.",
+   "explanationHelp": "Prüfe: (1) Datum und Anrede wie im Tagebuch, (2) mindestens vier trapassati (avevo letto, avevo deciso, non avevo mai visto, erano entrati), (3) nur Fakten aus dem Text (Züge, Magazine, keine Stiefel, Schichten, Essen, Impfungen), (4) Gefühle in der Ich-Form. Persönliche Einzelheiten (Name, Universität) sind erfunden – das ist in Ordnung, es ist eine Figur.",
+   "type": "open_answer",
+   "modelAnswer": "Firenze, 12 novembre 1966\nCaro diario,\nsono a Firenze da cinque giorni. Avevo letto dell’alluvione sul giornale e avevo deciso subito di partire con alcuni compagni dell’università. Le prime notti abbiamo dormito su un treno delle Ferrovie. Oggi sono scesa di nuovo nei depositi della Biblioteca Nazionale. Non avevo mai visto tanto fango! All’inizio non avevamo né stivali né guanti, ma adesso la biblioteca ci ha dato tutto: i turni, i pasti e anche il vaccino. Abbiamo portato fuori il fango e i libri bagnati fino a sera. Molti di noi non erano mai entrati in una biblioteca così grande. Sono stanchissima, ho le mani nere, ma sono contenta: oggi abbiamo salvato tanti libri. Domani si ricomincia.",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Gli Angeli del fango (nach Wikipedia, bearbeitet)",
+  "text": "Dopo l’alluvione di Firenze del 4 novembre 1966 molti giovani volontari sono arrivati in città da molte parti d’Italia e dall’estero. Nei primi giorni i volontari hanno dormito anche sui treni messi a disposizione dalle Ferrovie e nell’ostello; poi sono stati accolti in strutture provvisorie. Anche molte famiglie fiorentine li hanno ospitati in casa.\n\nAlla Biblioteca Nazionale Centrale i volontari sono scesi nei depositi pieni di fango. All’inizio erano privi di stivali e guanti di gomma, e di solito non erano esperti di libri. La biblioteca ha organizzato per loro i pasti, i turni di lavoro e le vaccinazioni. Una sessantina di loro sono stati ospitati a Villa Fabbricotti.\n\nNelle settimane seguenti i volontari si sono messi al lavoro anche nelle case, nelle cantine e nei negozi. Hanno pulito, hanno portato fuori il fango e hanno salvato libri, dipinti e statue. Venivano da paesi diversi; molti di loro erano studenti, arrivati con le scuole, le università o gli scout.\n\nLa notte di Capodanno i volontari della «prima ondata» si sono ritrovati per una fiaccolata dalla basilica di San Miniato fino a piazza Santa Croce. Dal gennaio 1967 molti di loro sono tornati per continuare il lavoro."
+ },
+ "reviewStatus": "unchecked"
+}

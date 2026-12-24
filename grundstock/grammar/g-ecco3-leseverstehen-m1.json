@@ -107,8 +107,8 @@
    "prompt": "Per quale motivo le associazioni animaliste criticano il Palio?",
    "evidence": "Tali proteste riguardano soprattutto gli incidenti di gara",
    "promptHelp": "Warum kritisieren Tierschutzverbände den Palio?",
-   "explanation": "Le proteste riguardano soprattutto gli incidenti e le cadute.",
-   "explanationHelp": "Die Proteste betreffen vor allem Unfälle und Stürze.",
+   "explanation": "Le proteste riguardano soprattutto gli incidenti e le cadute. Secondo la LAV, dal 1970 al 2007 sono morti 48 cavalli (dati fino al 2007).",
+   "explanationHelp": "Die Proteste betreffen vor allem Unfälle und Stürze. Laut LAV starben von 1970 bis 2007 48 Pferde (Zahlen nur bis 2007).",
    "type": "single_choice",
    "options": [
     {
@@ -117,7 +117,7 @@
     },
     {
      "id": "o2",
-     "text": "Perché la corsa si svolge in piena estate."
+     "text": "Perché il Comune spende troppo per organizzare la corsa."
     },
     {
      "id": "o3",

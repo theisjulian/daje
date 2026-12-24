@@ -1,0 +1,230 @@
+#!buch series=Corso_daje volume=3 grade=10 cefr=B1 prefix=ecco3
+## Build 16 · Lehrplanthemen Jgst. 10 (LehrplanPLUS It10, Lernbereich 5 „Themengebiete“) mit echten, offen lizenzierten Texten (it.wikipedia, it.wikivoyage; CC BY-SA 4.0, feste Version). Texte für die Übung bearbeitet und so gekennzeichnet.
+@thema credenze | Extra · Lehrplanthemen |  | Credenze popolari: venerdì 17 e cornetto | 1
+#lehrplan Jgst. 10 · Themengebiete: Volksglaube und Aberglaube in Italien; Meinungen mit congiuntivo (si crede che …)
+#regel
+**Credenze e opinioni:** dopo i verbi di opinione e di credenza si usa il **congiuntivo**.
+| si crede che / si dice che | il cornetto **porti** fortuna |
+| molti pensano che | il 17 **sia** un numero sfortunato |
+| sembra che | la superstizione **venga** dall’antichità |
+Con un fatto sicuro (_è vero che, so che, è chiaro che_) e con **secondo** + nome si usa l’**indicativo**: _Secondo la smorfia napoletana il 17 **è** la disgrazia._
+#regel-de
+**Glauben und Meinungen:** Nach Verben des Meinens und Glaubens steht der **congiuntivo**: _si crede che il cornetto **porti** fortuna_ (man glaubt, dass …), _molti pensano che il 17 **sia** sfortunato_, _sembra che …_.
+Bei sicheren Tatsachen (_è vero che, so che_) und nach **secondo** + Nomen steht der **Indikativ**: _Secondo la smorfia napoletana il 17 è la disgrazia._
+
+%übung mittel | Venerdì 17 e cornetto rosso
+#text Venerdì 17 e cornetto rosso (nach Wikipedia, bearbeitet)
+In Italia il numero 17 è considerato un numero sfortunato, soprattutto quando cade di venerdì. La paura del 17 ha anche un nome: eptacaidecafobia, dal greco «diciassette» e «paura». Nei paesi anglosassoni, invece, il numero che porta sfortuna è il 13.
+
+Da dove viene questa superstizione? Le spiegazioni sono diverse. Già nella Grecia antica i seguaci di Pitagora non amavano il 17. Secondo un’altra spiegazione, il numero romano XVII diventa con un anagramma VIXI, che in latino significa «ho vissuto», cioè «sono morto». Nella smorfia napoletana, poi, il 17 è il numero della disgrazia.
+
+Il venerdì 17 unisce due elementi negativi: il venerdì, giorno della morte di Gesù (il Venerdì Santo), e il numero 17. È una superstizione tipicamente italiana: nei paesi anglosassoni il giorno sfortunato è venerdì 13, in Spagna, in Grecia e in Sudamerica è martedì 13.
+
+Contro la sfortuna molti hanno un portafortuna. Uno dei più famosi di Napoli è il corno rosso, chiamato anche cornetto o cornicello (in napoletano curniciello). Spesso è di plastica rossa, ma il materiale tradizionale è il corallo; a volte è un gioiello d’oro o d’argento. La forma e il colore ricordano un peperoncino.
+
+Si crede che il cornetto protegga dal malocchio e dalla iettatura. Il rosso è il colore della forza, perché ricorda il sangue e il fuoco. Si dice anche che il cornetto bruci la lingua di chi parla male di chi lo porta.
+#quelle https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&oldid=150323315 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Eptacaidecafobia | Wikipedia (it.wikipedia.org) | 2026-04-22 | Text nach: Voce „Eptacaidecafobia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. April 2026, Version 150323315: https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&oldid=150323315, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Origini“ und „Venerdì 17“, gekürzt, einfachere Sätze; zusammengeführt mit der Voce „Corno portafortuna“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&oldid=146218573 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Corno portafortuna | Wikipedia (it.wikipedia.org) | 2025-08-12 | Text nach: Voce „Corno portafortuna“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 12. August 2025, Version 146218573: https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&oldid=146218573, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „Storia“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Perché il venerdì 17 è considerato un giorno particolarmente sfortunato? || Warum gilt Freitag, der 17., als besonderer Unglückstag?
+- Perché a Napoli quel giorno non si lavora.
+* Perché unisce il giorno della morte di Gesù e il numero 17.
+- Perché è il giorno in cui è nato Pitagora.
+>> Il venerdì 17 unisce due elementi negativi: il venerdì, giorno della morte di Gesù (il Venerdì Santo), e il numero 17.
+! Sono due elementi negativi insieme. || Zwei negative Elemente kommen zusammen.
+
+?mc | Che cosa c’entra il latino con la paura del 17? || Was hat Latein mit der Angst vor der 17 zu tun?
+- In latino il 17 si scrive come la parola «sfortuna».
+- I Romani non usavano il numero 17.
+* Con le lettere di XVII si può scrivere VIXI, «ho vissuto», cioè «sono morto».
+>> il numero romano XVII diventa con un anagramma VIXI, che in latino significa «ho vissuto», cioè «sono morto»
+! Un anagramma usa le stesse lettere in un altro ordine. || Ein Anagramm verwendet dieselben Buchstaben in anderer Reihenfolge.
+
+?vf | Il venerdì 17 porta sfortuna anche in Spagna. || Richtig oder falsch? Freitag, der 17., bringt auch in Spanien Unglück.
+falso
+>> in Spagna, in Grecia e in Sudamerica è martedì 13
+! Falso. Nel testo: «in Spagna, in Grecia e in Sudamerica è martedì 13». Il venerdì 17 è una superstizione tipicamente italiana. || Falsch. In Spanien ist der Unglückstag Dienstag, der 13.; Freitag, der 17., ist typisch italienisch.
+
+?vf | Il materiale tradizionale del cornetto è il corallo. || Richtig oder falsch? Das traditionelle Material des cornetto ist Koralle.
+vero
+>> il materiale tradizionale è il corallo
+! Vero. Nel testo: «il materiale tradizionale è il corallo». Oggi però è spesso di plastica. || Richtig. Heute ist er aber oft aus Plastik.
+
+?mc | Perché il cornetto è rosso? || Warum ist der cornetto rot?
+- Perché è il colore di Napoli.
+* Perché il rosso ricorda il sangue e il fuoco ed è il colore della forza.
+- Perché i peperoncini portano fortuna.
+>> Il rosso è il colore della forza, perché ricorda il sangue e il fuoco.
+! La forma ricorda un peperoncino, ma il colore rappresenta la forza. || Die Form erinnert an eine Peperoncino-Schote, die Farbe steht für Kraft.
+
+?frei | E da voi? Racconta in 4–5 frasi una superstizione o un portafortuna che conosci (dalla Germania o da un altro paese). Confrontalo con il venerdì 17 o con il cornetto. || Und bei euch? Erzähle in 4–5 Sätzen (auf Italienisch) von einem Aberglauben oder Glücksbringer, den du kennst (aus Deutschland oder einem anderen Land). Vergleiche ihn mit Freitag, dem 17., oder dem cornetto.
+In Germania molte persone pensano che il venerdì 13 porti sfortuna, come nei paesi anglosassoni. Mia nonna, per esempio, quel giorno non parte mai per un viaggio. In Italia invece il giorno sfortunato è il venerdì 17. Come portafortuna da noi si regala spesso un quadrifoglio a Capodanno. Io non sono superstiziosa, ma un piccolo portafortuna nello zaino ce l’ho anche io!
+Zeilen: 6
+! Controlla: hai fatto un confronto preciso con il testo (venerdì 17 / venerdì 13, cornetto)? Hai usato il congiuntivo dopo «pensano che / si crede che»? || Prüfe: Hast du genau mit dem Text verglichen (Freitag, der 17. / der 13., cornetto)? Hast du nach „pensano che / si crede che“ den congiuntivo verwendet?
+
+%übung mittel | Si crede che porti fortuna
+#pruefstand unchecked
+?auswahl | Credenza o fatto? Scegli il congiuntivo o l’indicativo. || Glaube oder Tatsache? Wähle congiuntivo oder Indikativ.
+Molti italiani pensano che il 17 {sia*|è|sarà} un numero sfortunato.
+Si crede che il cornetto rosso {protegga*|protegge|proteggono} dal malocchio.
+È vero che il materiale tradizionale del cornetto {è*|sia|fosse} il corallo.
+Si dice che il cornetto {bruci*|brucia|bruciano} la lingua di chi parla male.
+Secondo la smorfia napoletana il 17 {è*|sia|fosse} il numero della disgrazia.
+Sembra che già i seguaci di Pitagora non {amassero*|amavano|amano} il 17.
+So che nei paesi anglosassoni il giorno sfortunato {è*|sia|fosse} il venerdì 13.
+Alcuni credono che un portafortuna {aiuti*|aiuta|aiutano} a superare un esame.
+È chiaro che una superstizione non {ha*|abbia|avesse} basi scientifiche.
+Non penso che il 17 {porti*|porta|porterà} davvero sfortuna.
+! Opinione o credenza (pensano che, si crede che, si dice che, sembra che) → congiuntivo. Fatto sicuro (è vero che, so che, è chiaro che) o «secondo» + nome → indicativo. Con «sembra che» al passato: «non amassero» (congiuntivo imperfetto). || Meinung oder Glaube → congiuntivo. Sichere Tatsache (è vero che, so che, è chiaro che) oder „secondo“ + Nomen → Indikativ. Bei „sembra che“ mit Vergangenheit: „non amassero“ (congiuntivo imperfetto).
+
+%übung schwer | Podcast: «Superstizioni all’italiana»
+#text Venerdì 17 e cornetto rosso (nach Wikipedia, bearbeitet)
+In Italia il numero 17 è considerato un numero sfortunato, soprattutto quando cade di venerdì. La paura del 17 ha anche un nome: eptacaidecafobia, dal greco «diciassette» e «paura». Nei paesi anglosassoni, invece, il numero che porta sfortuna è il 13.
+
+Da dove viene questa superstizione? Le spiegazioni sono diverse. Già nella Grecia antica i seguaci di Pitagora non amavano il 17. Secondo un’altra spiegazione, il numero romano XVII diventa con un anagramma VIXI, che in latino significa «ho vissuto», cioè «sono morto». Nella smorfia napoletana, poi, il 17 è il numero della disgrazia.
+
+Il venerdì 17 unisce due elementi negativi: il venerdì, giorno della morte di Gesù (il Venerdì Santo), e il numero 17. È una superstizione tipicamente italiana: nei paesi anglosassoni il giorno sfortunato è venerdì 13, in Spagna, in Grecia e in Sudamerica è martedì 13.
+
+Contro la sfortuna molti hanno un portafortuna. Uno dei più famosi di Napoli è il corno rosso, chiamato anche cornetto o cornicello (in napoletano curniciello). Spesso è di plastica rossa, ma il materiale tradizionale è il corallo; a volte è un gioiello d’oro o d’argento. La forma e il colore ricordano un peperoncino.
+
+Si crede che il cornetto protegga dal malocchio e dalla iettatura. Il rosso è il colore della forza, perché ricorda il sangue e il fuoco. Si dice anche che il cornetto bruci la lingua di chi parla male di chi lo porta.
+#quelle https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&oldid=150323315 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Eptacaidecafobia | Wikipedia (it.wikipedia.org) | 2026-04-22 | Text nach: Voce „Eptacaidecafobia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. April 2026, Version 150323315: https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&oldid=150323315, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Eptacaidecafobia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Origini“ und „Venerdì 17“, gekürzt, einfachere Sätze; zusammengeführt mit der Voce „Corno portafortuna“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&oldid=146218573 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Corno portafortuna | Wikipedia (it.wikipedia.org) | 2025-08-12 | Text nach: Voce „Corno portafortuna“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 12. August 2025, Version 146218573: https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&oldid=146218573, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Corno_portafortuna&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „Storia“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?ordnen | La classe registra un podcast per la scuola partner. Metti in ordine le parti del copione. || Die Klasse nimmt einen Podcast für die Partnerschule auf. Bring die Teile des Skripts in die richtige Reihenfolge.
+Ciao a tutti e benvenuti a «Mondo 10B», il podcast della nostra classe! Oggi parliamo di superstizioni.
+Prima una domanda per voi: secondo voi, quale giorno porta sfortuna in Italia?
+Ecco la risposta: è il venerdì 17, perché unisce il giorno della morte di Gesù e un numero sfortunato.
+E perché proprio il 17? Si dice che con le lettere XVII si possa scrivere VIXI, cioè «sono morto».
+Per fortuna c’è un rimedio: a Napoli uno dei portafortuna più famosi è il cornetto rosso, che secondo la tradizione protegge dal malocchio.
+E voi avete un portafortuna? Scriveteci! Alla prossima puntata, ciao!
+! Un buon podcast: saluto e tema → domanda per chi ascolta → risposta → spiegazione → rimedio / curiosità → domanda finale e saluto. || Ein guter Podcast: Begrüßung und Thema → Frage an die Zuhörer → Antwort → Erklärung → Gegenmittel / Kurioses → Schlussfrage und Verabschiedung.
+
+?frei | Ora scrivi tu il copione di una puntata (120–150 parole) sul venerdì 17 o sul cornetto. Usa la struttura dell’esercizio precedente, almeno due frasi con «si crede che / si dice che + congiuntivo» e solo informazioni del testo. Poi registra la puntata con il telefono (fuori dall’app) e ascoltala: parli in modo chiaro? || Schreib jetzt selbst das Skript einer Folge (120–150 Wörter) über Freitag, den 17., oder den cornetto. Verwende den Aufbau der vorigen Aufgabe, mindestens zwei Sätze mit „si crede che / si dice che + congiuntivo“ und nur Informationen aus dem Text. Nimm die Folge dann mit dem Handy auf (außerhalb der App) und hör sie an: Sprichst du deutlich?
+Ciao a tutti, qui è «Mondo 10B»! Oggi vi portiamo a Napoli. Una domanda per cominciare: qual è uno dei portafortuna più famosi di Napoli? Pronti? È il cornetto rosso! Si chiama anche cornicello, in napoletano curniciello. Spesso è di plastica, ma il materiale tradizionale è il corallo; ci sono anche cornetti d’oro o d’argento. La forma ricorda un peperoncino. Ma a che cosa serve? Si crede che protegga dal malocchio e dalla iettatura. E perché è rosso? Perché il rosso è il colore della forza: ricorda il sangue e il fuoco. Una curiosità: si dice che il cornetto bruci la lingua di chi parla male di chi lo porta. Attenzione, quindi! E voi, che cosa portate per avere fortuna? Scriveteci e alla prossima puntata!
+Zeilen: 10
+! Controlla: (1) saluto, domanda a chi ascolta, informazioni, curiosità, saluto finale; (2) almeno due congiuntivi dopo «si crede che / si dice che»; (3) solo fatti del testo; (4) frasi brevi, facili da dire ad alta voce. || Prüfe: (1) Begrüßung, Frage an die Zuhörer, Informationen, Kurioses, Verabschiedung; (2) mindestens zwei congiuntivi nach „si crede che / si dice che“; (3) nur Fakten aus dem Text; (4) kurze Sätze, die sich gut laut sprechen lassen.
+
+@thema medici | Extra · Lehrplanthemen |  | Firenze e i Medici | 2
+#lehrplan Jgst. 10 · Themengebiete: Florenz und die Medici (Renaissance); Lesen eines Sachtextes und eines Reiseführers, Planen einer Klassenfahrt
+#regel
+**Presentare un personaggio storico:**
+- nascita e morte: _è nato a … nel …, è morto a … nel …_
+- ruolo: _è stato un politico / un mecenate (= chi aiuta e paga artisti) / un poeta_
+- fatti importanti in ordine: _prima …, nel 1469 …, dopo …, alla fine …_
+- perché è importante oggi: _è considerato …, ancora oggi …_
+Nei testi di storia trovi spesso il **passato remoto** (_fu, nacque, morì_): in 10ª classe basta riconoscerlo.
+#regel-de
+**Eine historische Person vorstellen:** Geburt und Tod (_è nato a … nel …_), Rolle (_politico, mecenate_ = Förderer der Künste, _poeta_), wichtige Ereignisse der Reihe nach (_prima …, nel 1469 …, dopo …, alla fine …_), Bedeutung heute (_è considerato …, ancora oggi …_).
+In Geschichtstexten steht oft das **passato remoto** (_fu, nacque, morì_) – in Klasse 10 musst du es nur erkennen.
+
+%übung mittel | Lorenzo il Magnifico
+#text Lorenzo il Magnifico (nach Wikipedia, bearbeitet)
+Lorenzo de’ Medici è nato a Firenze il 1° gennaio 1449, nel Palazzo Medici, ed è morto a Careggi l’8 aprile 1492. È stato un politico, un mecenate e un poeta, e dal 1469 fino alla morte è stato il signore di Firenze. È considerato uno degli uomini politici più importanti del Rinascimento.
+
+Quando Lorenzo è nato, la sua famiglia era già molto potente: il nonno Cosimo, grazie alla grande ricchezza della sua banca, aveva legato a sé molti politici fiorentini. Da ragazzo Lorenzo ha ricevuto un’educazione umanistica e politica; a soli 12 anni partecipava già alle discussioni del filosofo Marsilio Ficino.
+
+Dopo la morte del padre Piero, nel 1469, Lorenzo ha governato Firenze insieme al fratello minore Giuliano. Nel 1478 alcuni nemici dei Medici hanno organizzato la Congiura dei Pazzi: Giuliano è stato ucciso, Lorenzo invece si è salvato. Sono seguiti due anni di guerra contro Firenze, ma grazie alla sua abilità diplomatica Lorenzo ne è uscito ancora più forte.
+
+Lorenzo amava l’arte e la cultura. Pittori come Sandro Botticelli e Filippino Lippi hanno lavorato per lui. Nel Giardino di San Marco ha fondato una scuola per giovani artisti, dove potevano studiare le statue antiche della sua collezione. Tra loro c’era anche il giovanissimo Michelangelo, che l’ha frequentata dal 1489 al 1492. Lorenzo lo ammirava tanto che lo faceva mangiare alla sua stessa tavola.
+
+Lorenzo scriveva anche poesie, non in latino ma in volgare, cioè nella lingua di Firenze. Ancora oggi sono famosi questi versi:
+«Quant’è bella giovinezza, / che si fugge tuttavia! / chi vuol esser lieto, sia: / di doman non c’è certezza.»
+
+Ma perché «il Magnifico»? Non era un soprannome speciale: a quei tempi «Magnifico» era un titolo di cortesia per ogni uomo importante della città.
+#quelle https://it.wikipedia.org/w/index.php?title=Lorenzo_de%27_Medici&oldid=153762462 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Lorenzo de’ Medici | Wikipedia (it.wikipedia.org) | 2026-12-10 | Text nach: Voce „Lorenzo de’ Medici“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 10. Dezember 2026, Version 153762462: https://it.wikipedia.org/w/index.php?title=Lorenzo_de%27_Medici&oldid=153762462, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lorenzo_de%27_Medici&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Gioventù“, „Lorenzo mecenate“ und „Ritorno del volgare“, gekürzt, einfachere Sätze, Erzählung im passato prossimo. Verse aus der „Canzona di Bacco“ (Lorenzo de’ Medici, gemeinfrei), wie in der Voce zitiert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Chi era Lorenzo il Magnifico? || Wer war Lorenzo il Magnifico?
+- Un pittore che ha lavorato per Botticelli.
+* Il signore di Firenze, mecenate e poeta.
+- Il re di Napoli nel Quattrocento.
+>> È stato un politico, un mecenate e un poeta, e dal 1469 fino alla morte è stato il signore di Firenze.
+! Mecenate = chi aiuta e paga gli artisti. || Mecenate = Förderer, der Künstler unterstützt und bezahlt.
+
+?mc | Che cosa è successo nella Congiura dei Pazzi? || Was geschah bei der Verschwörung der Pazzi?
+- Lorenzo è stato ucciso, Giuliano si è salvato.
+* Giuliano è stato ucciso, Lorenzo si è salvato.
+- I due fratelli sono fuggiti da Firenze.
+>> Giuliano è stato ucciso, Lorenzo invece si è salvato.
+! Dopo la congiura ci sono stati due anni di guerra. || Nach der Verschwörung folgten zwei Jahre Krieg.
+
+?vf | Michelangelo ha frequentato la scuola del Giardino di San Marco. || Richtig oder falsch? Michelangelo besuchte die Schule im Garten von San Marco.
+vero
+>> Tra loro c’era anche il giovanissimo Michelangelo, che l’ha frequentata dal 1489 al 1492.
+! Vero. Nel testo: «Tra loro c’era anche il giovanissimo Michelangelo, che l’ha frequentata dal 1489 al 1492.» || Richtig, von 1489 bis 1492.
+
+?vf | «Il Magnifico» era un soprannome speciale, dato solo a Lorenzo. || Richtig oder falsch? „Il Magnifico“ war ein besonderer Beiname nur für Lorenzo.
+falso
+>> «Magnifico» era un titolo di cortesia per ogni uomo importante della città
+! Falso. Nel testo: «“Magnifico” era un titolo di cortesia per ogni uomo importante della città». || Falsch. Es war eine Höflichkeitsanrede für jeden wichtigen Mann der Stadt.
+
+?mc | In che lingua scriveva poesie Lorenzo? || In welcher Sprache schrieb Lorenzo Gedichte?
+- In latino, come tutti i poeti del suo tempo.
+* In volgare, la lingua di Firenze.
+- In greco, perché studiava con Ficino.
+>> Lorenzo scriveva anche poesie, non in latino ma in volgare, cioè nella lingua di Firenze.
+! Il volgare fiorentino è la base dell’italiano di oggi. || Das florentinische Volgare ist die Grundlage des heutigen Italienisch.
+
+?frei | Leggi di nuovo i versi di Lorenzo. Che cosa vuol dire, secondo te, «di doman non c’è certezza»? Sei d’accordo? Rispondi in 3–4 frasi. || Lies die Verse noch einmal. Was bedeutet deiner Meinung nach „di doman non c’è certezza“? Bist du einverstanden? Antworte in 3–4 Sätzen (auf Italienisch).
+Secondo me Lorenzo vuol dire che la giovinezza passa presto e che non sappiamo che cosa succederà domani. Per questo bisogna godersi il presente ed essere felici adesso. Sono abbastanza d’accordo: è importante vivere bene oggi, ma penso che sia giusto anche pensare un po’ al futuro, per esempio alla scuola.
+Zeilen: 5
+! Controlla: hai spiegato i versi con parole tue (giovinezza, domani, essere lieti = essere felici) e hai dato la tua opinione con un motivo? || Prüfe: Hast du die Verse mit eigenen Worten erklärt und deine Meinung mit einem Grund gesagt?
+
+%übung mittel | Sulle tracce dei Medici
+#text Sulle tracce dei Medici (nach Wikivoyage, bearbeitet)
+La maggior parte dei siti più interessanti della città sono affollati di turisti durante tutto l’anno, e i biglietti per le attrazioni più popolari – la cupola e la torre del Duomo, la Galleria degli Uffizi e la Galleria dell’Accademia – devono essere prenotati con almeno un paio di giorni di anticipo. Inoltre, i biglietti sono anche costosi. […]
+
+Palazzo Vecchio è la sede del municipio di Firenze e anche un museo d’arte. […] Si affaccia su Piazza della Signoria, dove si trova una copia del David di Michelangelo. L’edificio ha acquisito il nome attuale quando la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti. […]
+
+Palazzo Medici, oggi detto Medici Riccardi, è un altro importante edificio, costruito tra il 1445 e il 1460. […] Oggi è sede del Comune Metropolitano di Firenze e ospita musei e la Biblioteca Riccardiana. […]
+
+Gli Uffizi hanno una vastissima collezione di arte internazionale e soprattutto fiorentina. […] Nata dalle collezioni artistiche della famiglia Medici nel corso dei secoli, la galleria ospita opere d’arte di vari pittori e artisti. Il Corridoio Vasariano è un’altra galleria, costruita collegando Palazzo Vecchio con Palazzo Pitti passando per gli Uffizi e sul Ponte Vecchio. La Galleria dell’Accademia ospita una collezione di Michelangelo, tra cui la statua originale del David. […] Palazzo Pitti ospita parte dell’antica collezione privata della famiglia Medici. […]
+
+La Basilica di San Lorenzo, una delle chiese più grandi della città, si trova al centro del principale mercato fiorentino ed è il luogo di sepoltura di tutti i principali membri della famiglia Medici da Cosimo il Vecchio a Cosimo III. […]
+#quelle https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916 | Wikivoyage-Autorinnen und -Autoren (Versionsgeschichte) | Firenze | Wikivoyage (it.wikivoyage.org) | 2026-12-24 | Text nach: Artikel „Firenze“. In: Wikivoyage, la guida turistica libera (it.wikivoyage.org), Version 949916: https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikivoyage.org/w/index.php?title=Firenze&action=history). Auszüge aus „Cosa vedere“, gekürzt ([…]), für die Übung leicht bearbeitet (Satzanfänge angepasst, Apostrophe typografisch vereinheitlicht). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?zuordnen | Abbina ogni luogo di Firenze all’informazione della guida. || Ordne jedem Ort in Florenz die Information aus dem Reiseführer zu.
+Galleria degli Uffizi = è nata dalle collezioni artistiche dei Medici
+Palazzo Pitti = ospita parte della collezione privata dei Medici
+Basilica di San Lorenzo = qui sono sepolti i principali membri della famiglia Medici
+Corridoio Vasariano = collega Palazzo Vecchio e Palazzo Pitti
+Galleria dell’Accademia = ospita la statua originale del David
+Palazzo Vecchio = oggi è il municipio della città e un museo
+Palazzo Medici Riccardi = è stato costruito tra il 1445 e il 1460
++ è la residenza del sindaco
+! In Piazza della Signoria c’è solo una copia del David; l’originale è all’Accademia. || Auf der Piazza della Signoria steht nur eine Kopie des David; das Original ist in der Accademia.
+
+?mc | Che cosa consiglia la guida per gli Uffizi e la Galleria dell’Accademia? || Was empfiehlt der Reiseführer für die Uffizien und die Galleria dell’Accademia?
+- Comprare il biglietto direttamente all’ingresso.
+* Prenotare il biglietto con almeno un paio di giorni di anticipo.
+- Visitarle solo in inverno, quando non ci sono turisti.
+>> devono essere prenotati con almeno un paio di giorni di anticipo
+! La guida dice anche che i biglietti sono costosi: utile per il budget della gita! || Der Reiseführer sagt auch, dass die Eintritte teuer sind – wichtig für das Budget der Klassenfahrt!
+
+?vf | Palazzo Vecchio è stato sempre la residenza dei Medici. || Richtig oder falsch? Der Palazzo Vecchio war immer die Residenz der Medici.
+falso
+>> L’edificio ha acquisito il nome attuale quando la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti.
+! Falso. Nel testo: «la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti». «Fu trasferita» è un passato remoto: basta riconoscerlo (= è stata trasferita). || Falsch. Die Residenz wurde in den Palazzo Pitti verlegt. „Fu trasferita“ ist passato remoto (= è stata trasferita) – nur erkennen.
+
+%übung schwer | Gita a Firenze: il programma della mattina
+#text Sulle tracce dei Medici (nach Wikivoyage, bearbeitet)
+La maggior parte dei siti più interessanti della città sono affollati di turisti durante tutto l’anno, e i biglietti per le attrazioni più popolari – la cupola e la torre del Duomo, la Galleria degli Uffizi e la Galleria dell’Accademia – devono essere prenotati con almeno un paio di giorni di anticipo. Inoltre, i biglietti sono anche costosi. […]
+
+Palazzo Vecchio è la sede del municipio di Firenze e anche un museo d’arte. […] Si affaccia su Piazza della Signoria, dove si trova una copia del David di Michelangelo. L’edificio ha acquisito il nome attuale quando la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti. […]
+
+Palazzo Medici, oggi detto Medici Riccardi, è un altro importante edificio, costruito tra il 1445 e il 1460. […] Oggi è sede del Comune Metropolitano di Firenze e ospita musei e la Biblioteca Riccardiana. […]
+
+Gli Uffizi hanno una vastissima collezione di arte internazionale e soprattutto fiorentina. […] Nata dalle collezioni artistiche della famiglia Medici nel corso dei secoli, la galleria ospita opere d’arte di vari pittori e artisti. Il Corridoio Vasariano è un’altra galleria, costruita collegando Palazzo Vecchio con Palazzo Pitti passando per gli Uffizi e sul Ponte Vecchio. La Galleria dell’Accademia ospita una collezione di Michelangelo, tra cui la statua originale del David. […] Palazzo Pitti ospita parte dell’antica collezione privata della famiglia Medici. […]
+
+La Basilica di San Lorenzo, una delle chiese più grandi della città, si trova al centro del principale mercato fiorentino ed è il luogo di sepoltura di tutti i principali membri della famiglia Medici da Cosimo il Vecchio a Cosimo III. […]
+#quelle https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916 | Wikivoyage-Autorinnen und -Autoren (Versionsgeschichte) | Firenze | Wikivoyage (it.wikivoyage.org) | 2026-12-24 | Text nach: Artikel „Firenze“. In: Wikivoyage, la guida turistica libera (it.wikivoyage.org), Version 949916: https://it.wikivoyage.org/w/index.php?title=Firenze&oldid=949916, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikivoyage.org/w/index.php?title=Firenze&action=history). Auszüge aus „Cosa vedere“, gekürzt ([…]), für die Übung leicht bearbeitet (Satzanfänge angepasst, Apostrophe typografisch vereinheitlicht). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | La vostra classe fa una gita di tre giorni a Firenze. L’insegnante ti chiede di preparare la mattina «Sulle tracce dei Medici». Scrivi un’e-mail alla classe (120–150 parole): quali tre luoghi visitate e in che ordine, che cosa c’entrano con i Medici e che cosa bisogna fare prima della gita. Usa il futuro (vedremo, andremo …) e almeno due frasi con «bisogna che / è meglio che + congiuntivo». || Eure Klasse macht eine dreitägige Fahrt nach Florenz. Die Lehrkraft bittet dich, den Vormittag „Auf den Spuren der Medici“ vorzubereiten. Schreib eine E-Mail an die Klasse (120–150 Wörter): welche drei Orte ihr in welcher Reihenfolge besucht, was sie mit den Medici zu tun haben und was vor der Fahrt zu erledigen ist. Verwende das Futur (vedremo, andremo …) und mindestens zwei Sätze mit „bisogna che / è meglio che + congiuntivo“.
+Oggetto: Mercoledì mattina – sulle tracce dei Medici
+Ciao a tutti,
+ecco il programma per mercoledì mattina. Alle 9 ci troveremo davanti a Palazzo Medici Riccardi, il palazzo costruito per i Medici tra il 1445 e il 1460: lì è nato Lorenzo il Magnifico. Poi andremo alla Basilica di San Lorenzo, dove sono sepolti i principali membri della famiglia. Alle 11 visiteremo gli Uffizi: la galleria è nata proprio dalle collezioni dei Medici. Se avremo tempo, passeremo da Piazza della Signoria per vedere la copia del David davanti a Palazzo Vecchio.
+Attenzione: la guida dice che i biglietti degli Uffizi sono cari e che bisogna prenotarli con qualche giorno di anticipo. Quindi bisogna che ognuno porti i soldi entro venerdì, così la prof può prenotare. È meglio che mettiate scarpe comode!
+A presto
+Lena
+Zeilen: 12
+! Controlla: (1) oggetto, saluto e firma; (2) tre luoghi in un ordine chiaro, ognuno con il legame con i Medici; (3) informazioni pratiche (prenotare, biglietti cari); (4) futuro e almeno due congiuntivi dopo «bisogna che / è meglio che». L’informazione su Lorenzo viene dal testo «Lorenzo il Magnifico». || Prüfe: (1) Betreff, Anrede und Unterschrift; (2) drei Orte in klarer Reihenfolge, jeweils mit Bezug zu den Medici; (3) praktische Hinweise (reservieren, teure Eintritte); (4) Futur und mindestens zwei congiuntivi nach „bisogna che / è meglio che“. Die Information zu Lorenzo stammt aus dem Text „Lorenzo il Magnifico“.
