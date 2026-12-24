@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 12,
+ "estimatedMinutes": 11,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -70,41 +70,36 @@
     },
     {
      "id": "i2",
-     "text": "A ogni corsa partecipano dieci contrade, scelte a sorte e a turno.",
-     "category": "p"
-    },
-    {
-     "id": "i3",
      "text": "Prima della corsa due veterinari controllano i cavalli.",
      "category": "p"
     },
     {
-     "id": "i4",
+     "id": "i3",
      "text": "Il Comune ha costruito una pista per allenarsi, identica a Piazza del Campo.",
      "category": "p"
     },
     {
-     "id": "i5",
+     "id": "i4",
      "text": "I cavalli che non possono più correre vivono in un centro ippico.",
      "category": "p"
     },
     {
-     "id": "i6",
+     "id": "i5",
      "text": "Durante la corsa ci sono a volte cadute rovinose.",
      "category": "c"
     },
     {
-     "id": "i7",
+     "id": "i6",
      "text": "Secondo la LAV, dal 1970 al 2007 sono morti 48 cavalli.",
      "category": "c"
     },
     {
-     "id": "i8",
+     "id": "i7",
      "text": "Per alcune associazioni animaliste le misure del Comune non bastano.",
      "category": "c"
     },
     {
-     "id": "i9",
+     "id": "i8",
      "text": "Gli animalisti chiedono di abolire la gara.",
      "category": "c"
     }
@@ -117,7 +112,7 @@
    "explanation": "Controlla: (1) saluto e tema, (2) una posizione chiara, (3) due argomenti con un fatto preciso, (4) un appello finale, (5) almeno tre congiuntivi dopo penso che / credo che / è necessario che / sebbene. Poi leggi il discorso ad alta voce: dura circa mezzo minuto?",
    "explanationHelp": "Prüfe: (1) Begrüßung und Thema, (2) klare Position, (3) zwei Argumente mit einer genauen Tatsache, (4) ein Appell am Schluss, (5) mindestens drei congiuntivi nach penso che / credo che / è necessario che / sebbene. Lies die Rede dann laut vor: Dauert sie etwa eine halbe Minute?",
    "type": "open_answer",
-   "modelAnswer": "Buongiorno a tutti! Oggi parliamo del Palio di Siena, una corsa di cavalli di origine medievale. Io penso che il Palio sia una tradizione importante per la città, ma credo che la sicurezza dei cavalli venga prima di tutto. Sebbene il Comune abbia preso alcune misure, come i controlli dei veterinari, secondo la LAV dal 1970 al 2007 sono morti 48 cavalli. Per questo è necessario che la corsa diventi ancora più sicura. Ascoltate gli argomenti di tutti e poi decidete voi!",
+   "modelAnswer": "Buongiorno a tutti! Oggi parliamo del Palio di Siena, una corsa di cavalli di origine medievale. Io penso che il Palio sia una tradizione importante per la città, ma credo che la sicurezza dei cavalli venga prima di tutto. Il Comune ha preso alcune misure, come i controlli dei veterinari; eppure, secondo la LAV, dal 1970 al 2007 sono morti 48 cavalli. Sebbene la tradizione conti molto per Siena, è necessario che la corsa diventi ancora più sicura. Ascoltate gli argomenti di tutti e poi decidete voi!",
    "lines": 7
   }
  ],

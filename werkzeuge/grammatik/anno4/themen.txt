@@ -59,7 +59,8 @@ lasciò = ha lasciato
 entrò = è entrato
 incontrò = ha incontrato
 fu proclamato = è stato proclamato
-+ hanno visto, sono nati
++ hanno visto
++ sono nati
 ! Le forme irregolari (vinsero, nacque, fu) sono le più difficili da riconoscere: pensa all’infinito (vincere, nascere, essere). || Die unregelmäßigen Formen (vinsero, nacque, fu) erkennt man am schwersten: Denk an den Infinitiv (vincere, nascere, essere).
 
 %übung schwer | Intervista impossibile a Garibaldi
@@ -77,11 +78,11 @@ In pochi mesi i garibaldini conquistarono la Sicilia e poi passarono in Calabria
 Intervista immaginaria a Giuseppe Garibaldi
 Generale, perché è partito per la Sicilia nel 1860?
 Volevamo rovesciare il governo dei Borbone e aiutare i siciliani che si erano ribellati.
-Come avete trovato le navi?
+Come ha avuto le navi?
 Nella notte tra il 5 e il 6 maggio Nino Bixio e alcuni volontari hanno preso due navi a vapore, il Piemonte e il Lombardo. Abbiamo fatto finta che fosse un furto.
-Eravate davvero mille?
+È vero che con Lei sono partiti mille volontari?
 Più o meno! Gli storici dicono circa 1150, ma non lo sa nessuno con precisione: alcuni non davano il loro vero nome.
-Qual è stato il momento più difficile?
+Qual è stato per Lei il momento più difficile?
 Forse la battaglia di Calatafimi, il 15 maggio: eravamo pochi contro circa 3000 soldati borbonici, ma abbiamo vinto con l’aiuto di 500 picciotti siciliani.
 E dopo la vittoria che cosa ha fatto?
 A Teano ho salutato Vittorio Emanuele II come re d’Italia e gli ho consegnato le terre conquistate. Poi mi sono ritirato a Caprera.

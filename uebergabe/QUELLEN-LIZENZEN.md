@@ -59,7 +59,7 @@ Neu sind gemeinfreie Literatur (it.wikisource.org) und amtliche Texte. Wikipedia
 | Luigi Pirandello, „Ciàula scopre la Luna“ (1912; Novelle per un anno VIII, Bemporad 1925), it.wikisource.org Version 3797042 | gemeinfrei: Pirandello † 1936. Wikisource-Seite CC BY-SA 3.0/4.0 (Transkription) | g-it13-scrittura-s2 (Teil B, wörtlicher Schluss, eA), g-it13-remoto-prod-l3, -s2 (bearbeitet) |
 | Edmondo De Amicis, „Sull’Oceano“ (1889), Kap. „L’imbarco degli emigranti“, it.wikisource.org Version 3828448 | gemeinfrei: De Amicis † 1908. Wikisource-Seite CC BY-SA 3.0/4.0 (Transkription) | g-it13-scrittura-s3 (Teil B, gekürzt) |
 | Costituzione della Repubblica Italiana, Art. 3, 9, 21 (it.wikisource.org Version 3969143) | amtliches Werk: Art. 5 Legge 22 aprile 1941, n. 633 – „Le disposizioni di questa legge non si applicano ai testi degli atti ufficiali dello Stato e delle amministrazioni pubbliche, sia italiane che straniere.“ | g-it13-kolloquium-m1, -m2, -m3 |
-| it.wikipedia „Televisione in Italia“ (Version 152717041), „Iperturismo“ (153000686; Weiterleitung von „Sovraturismo“), „Sputnik 1“ (148130566), „Telerilevamento“ (148813852) | CC BY-SA 4.0 (wie oben) | g-it12-scrittura-s1, g-it13-scrittura-s1, g-it13-kolloquium-m4; Sachangaben b1b2-142/-169/-170/-171 (ersetzen die nicht mehr abrufbare Seite „ESA Kids“) |
+| it.wikipedia „Televisione in Italia“ (Version 152717041), „Sputnik 1“ (148130566), „Telerilevamento“ (148813852) | CC BY-SA 4.0 (wie oben) | g-it12-scrittura-s1; Sachangaben b1b2-142/-169/-170/-171 (ersetzen die nicht mehr abrufbare Seite „ESA Kids“) |
 | de.wikipedia „Deutschlandticket“ (Version 272278953), „Mülltrennung“ (272396628) | CC BY-SA 4.0 (wie oben) | g-it12-sprachmittlung-s4, g-it13-sprachmittlung-s3 (DE→IT) |
 
 Bearbeitung: Literatur im Teil B wörtlich (Schreibweise der Ausgabe, z. B. „perchè“, „bujo“), Auszüge mit […]; Worterklärungen
@@ -67,3 +67,14 @@ Bearbeitung: Literatur im Teil B wörtlich (Schreibweise der Ausgabe, z. B. „p
 (passato remoto) sind Sätze „nach“ Verga/Pirandello gekürzt und vereinfacht („bearbeitet“). Bei „Iperturismo“ drei Tippfehler des
 Originals berichtigt (in der Zitierzeile genannt). Nicht verwendet: Liedtexte (z. B. „Fischia il vento“ – Rechtelage der Melodie und
 Bearbeitungen unklar), it.wikinews (nur datierte Meldungen).
+
+## Build 17 · Korrektur nach der Nachprüfung (24.12.2026)
+
+| Quelle | Lizenz | verwendet in | Art der Nutzung |
+|---|---|---|---|
+| it.wikipedia „Turismo responsabile“ (Weiterleitung von „Turismo sostenibile“), Version 152742592 (Stand 3. Oktober 2026): https://it.wikipedia.org/w/index.php?title=Turismo_responsabile&oldid=152742592 | CC BY-SA 4.0 | g-it13-scrittura-s1 (Teil B: Einleitung, „Storia“, „Descrizione“), g-it13-kolloquium-m4 (Abschnitt „I principi generali“) | wörtliche Auszüge, gekürzt ([…]); Fettdruck und Einzelnachweise entfernt; ein Formfehler berichtigt („al Mondo“ → „al mondo“); die beiden Pakete nutzen **verschiedene** Abschnitte. Sätze mit „senza fonte“ nicht übernommen. |
+
+- **N17-10:** „Iperturismo“ (oldid 153000686) steht nur noch in Kl. 11 (g-it11-citta-m1, -s1). Bisher auch in g-it13-scrittura-s1 (Teil B) und g-it13-kolloquium-m4 – wer Kl. 11 bearbeitet hatte, kannte den Teil-B-Text schon. Beide Kl.-13-Pakete jetzt mit „Turismo responsabile“ (siehe Tabelle); IDs unverändert.
+- **N17-09:** it.wikipedia „Televisione in Italia“ (152717041): Formfehler der Quelle „permetterono“ → „permisero“ berichtigt, in der Zitierzeile vermerkt.
+- **N17-23:** de.wikipedia „Deutschlandticket“ (272278953): „ÖVPN“ → „ÖPNV“; die seltene Konjunktiv-II-Form „führen“ (zu fahren) durch „fahren“ ersetzt; in der Zitierzeile vermerkt.
+

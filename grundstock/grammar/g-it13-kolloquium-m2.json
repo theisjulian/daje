@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-it13-kolloquium-m2",
- "title": "Uguali davanti alla legge (Themenfeld L’individuo e la società)",
+ "title": "Uguali davanti alla legge (ambito tematico: l’individuo e la società)",
  "language": "it",
  "level": "B2",
- "description": "Colloquio: preparare la relazione breve · Uguali davanti alla legge (Themenfeld L’individuo e la società) · livello medio.",
+ "description": "Colloquio: preparare la relazione breve · Uguali davanti alla legge (ambito tematico: l’individuo e la società) · livello medio.",
  "topics": [
   "Colloquio: preparare la relazione breve",
   "Grammatik"
@@ -54,7 +54,7 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 92,
-  "rule": "**Il colloquio all’esame:** circa 30 minuti di preparazione, poi una relazione breve (circa 10 minuti) e un colloquio con la commissione.\n- **Scaletta:** solo parole chiave, non frasi intere. Non si legge: si parla.\n- **Struttura:** introduzione (tema e materiale) – presentazione del materiale – collegamenti con il Themenfeld e con l’Italia di oggi – la vostra opinione – conclusione.\n- **Segnali per chi ascolta:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Domande della commissione:** ascoltate bene, rispondete in modo diretto e poi motivate con un esempio.\n- Nel colloquio contano circa 60 % lingua e capacità di dialogo, 40 % contenuto.",
+  "rule": "**Il colloquio all’esame:** circa 30 minuti di preparazione, poi una relazione breve (circa 10 minuti) e un colloquio con la commissione.\n- **Scaletta:** solo parole chiave, non frasi intere. Non si legge: si parla.\n- **Struttura:** introduzione (tema e materiale) – presentazione del materiale – collegamenti con l’ambito tematico e con l’Italia di oggi – la vostra opinione – conclusione.\n- **Segnali per chi ascolta:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Domande della commissione:** ascoltate bene, rispondete in modo diretto e poi motivate con un esempio.\n- Nel colloquio contano circa 60 % lingua e capacità di dialogo, 40 % contenuto.",
   "ruleHelp": "**Das Kolloquium im Abitur:** etwa 30 Minuten Vorbereitung, dann ein Kurzreferat (etwa 10 Minuten) und ein Gespräch mit dem Prüfungsausschuss.\n- **Stichwortzettel:** nur Schlüsselwörter, keine ganzen Sätze. Nicht ablesen, sondern frei sprechen.\n- **Aufbau:** Einleitung (Thema und Material) – Material vorstellen – Bezüge zum Themenfeld und zum heutigen Italien – eigene Meinung – Schluss.\n- **Signale für die Zuhörer:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Nachfragen:** genau zuhören, direkt antworten, dann mit einem Beispiel begründen.\n- Im Kolloquium zählen etwa 60 % Sprache und Gesprächsfähigkeit, 40 % Inhalt."
  },
  "questions": [
@@ -62,7 +62,7 @@
    "id": "q1",
    "prompt": "Il tema della vostra relazione è: «Uguaglianza e società multiculturale». Come spunto ricevete l’articolo 3 della Costituzione italiana. Preparate la scaletta della relazione (circa 10 minuti): solo parole chiave, divise in introduzione, materiale, collegamenti, opinione, conclusione.",
    "promptHelp": "Thema eures Kurzreferats: „Gleichheit und multikulturelle Gesellschaft“. Als Impuls bekommt ihr Artikel 3 der italienischen Verfassung. Erstellt den Stichwortzettel (etwa 10 Minuten): nur Schlüsselwörter, gegliedert in Einleitung, Material, Bezüge, Meinung, Schluss.",
-   "explanation": "Controlla: (1) **Contenuto:** differenza tra i due commi (uguaglianza formale e sostanziale) spiegata con esempi; collegamenti con il Themenfeld (rapporti umani, impegno civile, società multiculturale); opinione motivata; conclusione. Non inventate statistiche. (2) **Scaletta:** parole chiave, numerate, niente frasi da leggere. (3) **Lingua:** frasi di passaggio preparate; lessico (pari dignità, discriminazione, pari opportunità, integrazione). Allenatevi a voce alta con il timer.",
+   "explanation": "Controlla: (1) **Contenuto:** differenza tra i due commi (uguaglianza formale e sostanziale) spiegata con esempi; collegamenti con l’ambito tematico (rapporti umani, impegno civile, società multiculturale); opinione motivata; conclusione. Non inventate statistiche. (2) **Scaletta:** parole chiave, numerate, niente frasi da leggere. (3) **Lingua:** frasi di passaggio preparate; lessico (pari dignità, discriminazione, pari opportunità, integrazione). Allenatevi a voce alta con il timer.",
    "explanationHelp": "Prüft selbst: (1) **Inhalt:** Unterschied der beiden Absätze (formale und materielle Gleichheit) mit Beispielen erklärt; Bezüge zum Themenfeld (Beziehungen, gesellschaftliches Engagement, multikulturelle Gesellschaft); begründete Meinung; Schluss. Keine Statistiken erfinden. (2) **Stichwortzettel:** Schlüsselwörter, nummeriert, keine Sätze zum Ablesen. (3) **Sprache:** Überleitungen vorbereitet; Wortschatz (pari dignità, discriminazione, pari opportunità, integrazione). Laut mit Stoppuhr üben.",
    "type": "open_answer",
    "modelAnswer": "1. Introduzione: tema – uguaglianza; materiale – Costituzione, art. 3 (due commi)\n2. Comma 1: uguaglianza formale → tutti uguali davanti alla legge; elenco: sesso, lingua, religione, opinioni, condizioni\n3. Comma 2: uguaglianza sostanziale → la Repubblica deve «rimuovere gli ostacoli»; esempi: scuola gratuita, borse di studio, aiuti\n4. Collegamenti: società multiculturale → nuovi cittadini, lingue diverse in classe; parola «razza» nel testo del 1947 → discussione oggi\n5. Collegamenti personali: scuola, sport, lavoro; pari opportunità uomo-donna\n6. Opinione: comma 2 più difficile ma più importante; leggi da sole non bastano → atteggiamento di tutti\n7. Conclusione: principio del 1948, compito ancora aperto; domanda: dove vedete ostacoli oggi?",

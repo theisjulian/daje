@@ -48,8 +48,8 @@
    "id": "q1",
    "prompt": "Stile verbale: queste frasi di un riassunto sono troppo «nominali». Riscrivi la parte tra virgolette («…») con un verbo. Comincia con le parole tra parentesi.",
    "promptHelp": "Verbalstil: Diese Sätze aus einer Zusammenfassung sind zu „nominal“. Schreibe den Teil in Anführungszeichen («…») mit einem Verb um. Beginne mit den Wörtern in Klammern.",
-   "explanation": "Stile verbale: preposizione + sostantivo → congiunzione + verbo (dopo l’approvazione → dopo che è stata approvata; a causa dell’aumento → poiché aumentano; per la riduzione → per ridurre; nonostante la crescita → anche se è cresciuto). Il testo diventa più chiaro e più vicino al parlato: utile nel riassunto e nel colloquio.",
-   "explanationHelp": "Verbalstil: Präposition + Nomen → Konjunktion + Verb (dopo l’approvazione → dopo che è stata approvata; a causa dell’aumento → poiché aumentano; per la riduzione → per ridurre; nonostante la crescita → anche se è cresciuto). Der Text wird klarer und mündlicher – gut für Zusammenfassung und Kolloquium.",
+   "explanation": "Stile verbale: preposizione + sostantivo → congiunzione + verbo (dopo l’approvazione → dopo che è stata approvata; a causa dell’aumento → poiché aumentano; per la riduzione → per ridurre; nonostante la crescita → anche se è cresciuto). Se la causa viene all’inizio della frase, si usa di solito **siccome** o **poiché** (non «perché»). Il testo diventa più chiaro e più vicino al parlato: utile nel riassunto e nel colloquio.",
+   "explanationHelp": "Verbalstil: Präposition + Nomen → Konjunktion + Verb (dopo l’approvazione → dopo che è stata approvata; a causa dell’aumento → poiché aumentano; per la riduzione → per ridurre; nonostante la crescita → anche se è cresciuto). Steht der Grund am Satzanfang, nimmt man meist **siccome** oder **poiché** (nicht „perché“). Der Text wird klarer und mündlicher – gut für Zusammenfassung und Kolloquium.",
    "type": "sentence_completion",
    "items": [
     {
@@ -58,7 +58,10 @@
      "acceptedAnswers": [
       "dopo che la legge è stata approvata",
       "dopo che hanno approvato la legge",
-      "dopo che è stata approvata la legge"
+      "dopo che è stata approvata la legge",
+      "dopo che fu approvata la legge",
+      "dopo che la legge fu approvata",
+      "dopo che approvarono la legge"
      ],
      "modelAnswer": "Dopo che la legge è stata approvata, molte scuole hanno cambiato le regole."
     },
@@ -68,7 +71,12 @@
      "acceptedAnswers": [
       "poiché gli affitti aumentano",
       "poiché gli affitti sono aumentati",
-      "poiché aumentano gli affitti"
+      "poiché aumentano gli affitti",
+      "poiché sono aumentati gli affitti",
+      "poiché gli affitti crescono",
+      "poiché gli affitti sono cresciuti",
+      "poiché crescono gli affitti",
+      "poiché sono cresciuti gli affitti"
      ],
      "modelAnswer": "Poiché gli affitti aumentano, molti abitanti lasciano il centro."
     },
@@ -96,7 +104,12 @@
      "acceptedAnswers": [
       "anche se il numero dei turisti è cresciuto",
       "anche se il numero dei turisti cresce",
-      "anche se i turisti sono aumentati"
+      "anche se i turisti sono aumentati",
+      "anche se il numero dei turisti è aumentato",
+      "anche se è cresciuto il numero dei turisti",
+      "anche se è aumentato il numero dei turisti",
+      "anche se i turisti aumentano",
+      "anche se il numero dei turisti aumenta"
      ],
      "modelAnswer": "Anche se il numero dei turisti è cresciuto, i servizi non sono migliorati."
     },
@@ -106,7 +119,11 @@
      "acceptedAnswers": [
       "dopo che la miniera ha chiuso",
       "dopo che la miniera è stata chiusa",
-      "dopo che hanno chiuso la miniera"
+      "dopo che hanno chiuso la miniera",
+      "dopo che è stata chiusa la miniera",
+      "dopo che la miniera fu chiusa",
+      "dopo che chiusero la miniera",
+      "dopo che fu chiusa la miniera"
      ],
      "modelAnswer": "Dopo che la miniera è stata chiusa, il paese si è svuotato."
     },
@@ -116,19 +133,25 @@
      "acceptedAnswers": [
       "da quando è stato introdotto il biglietto unico",
       "da quando hanno introdotto il biglietto unico",
-      "da quando c’è il biglietto unico"
+      "da quando c’è il biglietto unico",
+      "da quando esiste il biglietto unico",
+      "da quando si è introdotto il biglietto unico",
+      "da quando il biglietto unico è stato introdotto"
      ],
      "modelAnswer": "Da quando è stato introdotto il biglietto unico, viaggiare in treno è diventato più semplice."
     },
     {
      "id": "s8",
-     "start": "«Per la mancanza di insegnanti» alcune classi non hanno lezione. (perché …)",
+     "start": "«Per la mancanza di insegnanti» alcune classi non hanno lezione. (siccome …)",
      "acceptedAnswers": [
+      "siccome mancano insegnanti",
+      "siccome mancano gli insegnanti",
+      "siccome non ci sono abbastanza insegnanti",
       "perché mancano insegnanti",
       "perché mancano gli insegnanti",
       "perché non ci sono abbastanza insegnanti"
      ],
-     "modelAnswer": "Perché mancano insegnanti, alcune classi non hanno lezione."
+     "modelAnswer": "Siccome mancano insegnanti, alcune classi non hanno lezione."
     }
    ]
   }

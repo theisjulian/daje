@@ -165,8 +165,8 @@
   },
   {
    "id": "q6",
-   "prompt": "E da voi? Racconta in 4–5 frasi una superstizione o un portafortuna che conosci (dalla Germania o da un altro paese). Confrontalo con il venerdì 17 o con il cornetto.",
-   "promptHelp": "Und bei euch? Erzähle in 4–5 Sätzen (auf Italienisch) von einem Aberglauben oder Glücksbringer, den du kennst (aus Deutschland oder einem anderen Land). Vergleiche ihn mit Freitag, dem 17., oder dem cornetto.",
+   "prompt": "E da voi? Racconta in 4–5 frasi una superstizione o un portafortuna che conosci (dalla Germania o da un altro paese). Confrontalo con il venerdì 17 o con il cornetto. Usa almeno una volta «molti pensano che / si crede che» + congiuntivo.",
+   "promptHelp": "Und bei euch? Erzähle in 4–5 Sätzen (auf Italienisch) von einem Aberglauben oder Glücksbringer, den du kennst (aus Deutschland oder einem anderen Land). Vergleiche ihn mit Freitag, dem 17., oder dem cornetto. Verwende mindestens einmal „molti pensano che / si crede che“ + congiuntivo.",
    "explanation": "Controlla: hai fatto un confronto preciso con il testo (venerdì 17 / venerdì 13, cornetto)? Hai usato il congiuntivo dopo «pensano che / si crede che»?",
    "explanationHelp": "Prüfe: Hast du genau mit dem Text verglichen (Freitag, der 17. / der 13., cornetto)? Hast du nach „pensano che / si crede che“ den congiuntivo verwendet?",
    "type": "open_answer",

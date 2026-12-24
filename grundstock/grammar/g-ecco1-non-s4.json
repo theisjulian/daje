@@ -47,7 +47,7 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi un piccolo testo su di te (40–60 parole): almeno tre frasi con non. Per giocare in classe: una frase è falsa. Leggi il testo a una compagna o a un compagno: indovina quale frase è falsa?",
+   "prompt": "Scrivi un piccolo testo su di te (40–60 parole): almeno tre frasi con non. Per giocare in classe: una frase è falsa. Leggi il testo a una compagna o a un compagno: chi indovina la frase falsa?",
    "promptHelp": "Schreibe einen kurzen Text über dich (40–60 Wörter): mindestens drei Sätze mit non. Zum Spielen in der Klasse: Ein Satz ist falsch. Lies den Text einer Mitschülerin oder einem Mitschüler vor: Wer errät den falschen Satz?",
    "explanation": "Controlla: (1) **Contenuto:** sei o sette frasi su di te, una è falsa. (2) **Non:** sta sempre prima del verbo (non parlo, non abito). (3) **Lingua:** verbi al presente con la desinenza giusta.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** sechs oder sieben Sätze über dich, einer ist falsch. (2) **Non:** steht immer vor dem Verb (non parlo, non abito). (3) **Sprache:** Verben im Präsens mit der richtigen Endung.",

@@ -1076,3 +1076,28 @@ Grundlage: `runde16/inhalt-kl8-9.md` (K-01 … K-17, Ideen C-01 … C-12). Nur K
 - **K-03 Wortschatzprofil:** `werkzeuge/wortschatzprofil.cjs [8|9]` (Lernwortschatz des Jahrgangs + Verbformen + Internationalismen, Glossen zählen als erklärt). Kern-Lesetexte ≤ 12 % (Begründung im Test). Glossen „**Parole utili:** …“ unter 001, 025, 030, 037, 052, 062, 076, 084, 090/115, 105, 109/110, 117, 124, 176, 179, 189.
 - **Tests:** neu `portal/tests/inhalt89.test.cjs` (im npm-test): Formen späterer Jahrgänge, pronomi doppi, kern:false nie im Kern (echter grKern), F im Kern je Thema, abhakbare Listen, Ordnen ohne deutschen Zielsatz, Einzelkorrekturen, Sprachmittlungsquellen, Wortschatzprofil. Angepasst: content.test (DE→IT in Kl. 8/9 nur Alltags-Sprachmittlung, 40/60 % erst ab Kl. 10), uebung.e2e (047: eigene Liste, 70–90).
 - **Offen:** fachliche Prüfung aller `unchecked`-Pakete durch eine Lehrkraft; Wortschatzprofil nur jahrgangs-, nicht einheitengenau; Lernwortschatzlisten Band 1 fehlen Grundwörter (finestra, lavoro …); Klassensitzungen mit geänderten Paketen serverseitig nicht geprüft (kein Datenbankzugriff).
+
+### 7k-b17-korrektur · Build 17: Korrektur nach der Nachprüfung von Build 16 (N17-01 … N17-25) (24.12.2026)
+
+Grundlage: `runde17/nachpruefung-b16.md` (fachdidaktische Nachprüfung, nur lesend). Alle Änderungen in den txt-Quellen unter
+`werkzeuge/grammatik/` (danach `grammatik.py`, `bundle_stock.cjs`, `qualitaet.py`: 0 harte Fehler); ohne txt-Quelle direkt im JSON
+(`g-daje-b1b2-041/-058/-059/-060`, `it-redemittel-grafico`). IDs unverändert, geänderte Pakete `reviewStatus: unchecked`.
+- **Bewertung (P1):** `g-it13-lessico-s4` nimmt alle richtigen Varianten an (Browser vorher 3/8, jetzt 8/8), s8 mit „siccome …“ (kausales
+  *perché* am Satzanfang ist markiert; „perché …“ wird weiter gewertet). `g-it11-implicite-m2`: drei (vier) Sätze, in denen der Distraktor
+  (gerundio semplice) richtiges Italienisch war, durch eindeutig vorzeitige Handlungen ersetzt (auch „Pur facendo molti errori …“).
+  `g-ecco2-messa-rilievo-m2`: „Sono io **a** cucinare …“ wird gewertet; Merkkasten nennt *a* + Infinitiv auch fürs Präsens.
+- **Belege (P1):** Musteranalysen zitieren nur, was im Auszug steht (`it13-scrittura-s3` ohne «vidi», `it12-scrittura-s1` ohne
+  «palinsesto»); «regressione»/«vedere» ohne Guillemets (Fachbegriff/Betonung, kein Zitat). Neuer allgemeiner Test: jedes «…» in
+  Musterlösungen von Analyseaufgaben (B.2, „Analizz…“) steht wörtlich im Lesetext des Pakets – ohne Ausnahmen.
+- **N17-10:** „Iperturismo“ nur noch in Kl. 11. `g-it13-scrittura-s1` (Teil B) und `g-it13-kolloquium-m4` jetzt mit it.wikipedia
+  „Turismo responsabile“ (oldid 152742592, CC BY-SA 4.0), **verschiedene** Abschnitte (Teil B: Einleitung/Storia/Descrizione; Kolloquium:
+  „I principi generali“); B.1–B.3 und Gliederung neu, Quelle in `uebergabe/QUELLEN-LIZENZEN.md`. Kein selbst geschriebener Lesetext.
+- **Weitere:** B.1-Muster Kl. 12 im Präsens (wie Merkkasten/Operator), „permisero“ und „ÖPNV/fahren“ mit Vermerk in der Zitierzeile,
+  Interview-Muster mit „Lei“, Matching-Ablenker als zwei Karten, neutrale „Argumente“ gestrichen, Kl.-8-Muster idiomatisch
+  („Sul treno abbiamo trovato troppa gente“), „(ambito tematico: …)“ statt „(Themenfeld …)“ in italienischen Titeln und Texten,
+  „la mediazione“ statt „la sprachmittlung“, Grafik-Redemittel ohne erfundene Zahlen („del X %“, „Nell’anno X“), Kleinkorrekturen N17-15 … -25.
+- **Tests:** neu `portal/tests/korrektur17.test.cjs` (im npm-test, 163 Prüfungen: je Befund, Prüfstand, Apostrophe);
+  `abitur.test.cjs` an neue Quelle und Titel angepasst; `aufgabentypen.e2e.cjs` kennt `NUR=id1,id2,…` (Teil 1 nur für diese Pakete,
+  auch mit `OHNE_ALLE=1`).
+- **Offen:** fachliche Freigabe der `unchecked`-Pakete; ISB-Format Teil B/Kolloquium weiter nicht an einer ISB-Quelle verifiziert;
+  `werkzeuge/gpt_import.py` würde die b1b2-Korrektur bei einem Neuimport überschreiben (nur aus den Originalordnern).

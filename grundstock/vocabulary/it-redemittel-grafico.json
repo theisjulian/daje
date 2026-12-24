@@ -83,7 +83,7 @@
     "steigen / wachsen"
    ],
    "definition": "Per dire che un valore va su.",
-   "example": "Gli affitti sono aumentati del 20 %."
+   "example": "Gli affitti sono aumentati del X %."
   },
   {
    "id": "graf-006",
@@ -110,7 +110,7 @@
     "den Höchst- / Tiefstand erreichen"
    ],
    "definition": "Per i valori estremi.",
-   "example": "Nel 2019 il numero dei visitatori ha raggiunto il punto più alto."
+   "example": "Nell’anno X il numero dei visitatori ha raggiunto il punto più alto."
   },
   {
    "id": "graf-009",
@@ -137,7 +137,7 @@
     "im Vergleich zu …"
    ],
    "definition": "Per confrontare due valori.",
-   "example": "Rispetto al 1951 i residenti sono molti meno."
+   "example": "Rispetto al 1951 i residenti sono molto meno numerosi."
   },
   {
    "id": "graf-012",

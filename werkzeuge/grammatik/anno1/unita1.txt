@@ -354,7 +354,7 @@ Io [aspetti=>aspetto] la tua email!
 
 %übung schwer | Il mio profilo per la classe di scambio
 #pruefstand unchecked
-?frei | Crei il tuo profilo per la classe italiana di scambio. Scrivi 40–60 parole: dove abiti, che lingue parli, che cosa ascolti, guardi o studi volentieri. Alla fine fai una domanda alla classe. Usa almeno cinque verbi in -are. || Du erstellst dein Profil für die italienische Austauschklasse. Schreibe 40–60 Wörter: wo du wohnst, welche Sprachen du sprichst, was du gern hörst, anschaust oder lernst. Stell am Ende der Klasse eine Frage. Verwende mindestens fünf Verben auf -are.
+?frei | Crea il tuo profilo per la classe italiana di scambio. Scrivi 40–60 parole: dove abiti, che lingue parli, che cosa ascolti, guardi o studi volentieri. Alla fine fai una domanda alla classe. Usa almeno cinque verbi in -are. || Du erstellst dein Profil für die italienische Austauschklasse. Schreibe 40–60 Wörter: wo du wohnst, welche Sprachen du sprichst, was du gern hörst, anschaust oder lernst. Stell am Ende der Klasse eine Frage. Verwende mindestens fünf Verben auf -are.
 Ciao! Mi chiamo Lena e abito a Ratisbona con la mia famiglia. Parlo tedesco e inglese, e adesso studio l’italiano. Ascolto spesso musica pop e il sabato guardo un film con mia sorella. Con i miei amici gioco a pallavolo. E voi? Dove abitate? Che cosa studiate a scuola? Aspetto i vostri messaggi!
 Zeilen: 5
 ! Controlla: (1) **Contenuto:** dove abiti, che lingue parli, il tuo tempo libero e una domanda alla classe. (2) **Verbi in -are:** almeno cinque, con la desinenza giusta (io abito, noi parliamo, voi abitate). (3) **Lingua:** soggetto e verbo vanno d’accordo; attenzione a giocare (tu giochi, noi giochiamo). || Prüfe selbst: (1) **Inhalt:** wo du wohnst, welche Sprachen du sprichst, deine Freizeit und eine Frage an die Klasse. (2) **Verben auf -are:** mindestens fünf, mit der richtigen Endung (io abito, noi parliamo, voi abitate). (3) **Sprache:** Subjekt und Verb passen zusammen; Achtung bei giocare (tu giochi, noi giochiamo).
@@ -929,7 +929,7 @@ Studi tedesco? (italiano) | No, non studio tedesco. Studio italiano | No, non st
 
 %übung schwer | Vero o falso? Il gioco «Non sono io!»
 #pruefstand unchecked
-?frei | Scrivi un piccolo testo su di te (40–60 parole): almeno tre frasi con non. Per giocare in classe: una frase è falsa. Leggi il testo a una compagna o a un compagno: indovina quale frase è falsa? || Schreibe einen kurzen Text über dich (40–60 Wörter): mindestens drei Sätze mit non. Zum Spielen in der Klasse: Ein Satz ist falsch. Lies den Text einer Mitschülerin oder einem Mitschüler vor: Wer errät den falschen Satz?
+?frei | Scrivi un piccolo testo su di te (40–60 parole): almeno tre frasi con non. Per giocare in classe: una frase è falsa. Leggi il testo a una compagna o a un compagno: chi indovina la frase falsa? || Schreibe einen kurzen Text über dich (40–60 Wörter): mindestens drei Sätze mit non. Zum Spielen in der Klasse: Ein Satz ist falsch. Lies den Text einer Mitschülerin oder einem Mitschüler vor: Wer errät den falschen Satz?
 Mi chiamo Paul e abito a Monaco. Non abito in centro, abito vicino a un parco. Parlo tedesco e inglese, ma non parlo francese. Non prendo l’autobus: vado a scuola in bici. Ascolto musica rock, non ascolto musica classica. Il sabato non studio, gioco a calcio!
 Zeilen: 5
 ! Controlla: (1) **Contenuto:** sei o sette frasi su di te, una è falsa. (2) **Non:** sta sempre prima del verbo (non parlo, non abito). (3) **Lingua:** verbi al presente con la desinenza giusta. || Prüfe selbst: (1) **Inhalt:** sechs oder sieben Sätze über dich, einer ist falsch. (2) **Non:** steht immer vor dem Verb (non parlo, non abito). (3) **Sprache:** Verben im Präsens mit der richtigen Endung.
@@ -1212,7 +1212,7 @@ Lo studente parla inglese. → … | Gli studenti parlano inglese | Gli studenti
 %übung schwer | La mia città: che cosa c’è?
 #pruefstand unchecked
 ?frei | Scrivi un breve testo sulla tua città o sul tuo paese per la classe italiana (40–60 parole). Usa ci sono e almeno sei nomi al plurale con l’articolo (i negozi, le strade, gli alberi …). || Schreibe für die italienische Klasse einen kurzen Text über deine Stadt oder deinen Ort (40–60 Wörter). Verwende ci sono und mindestens sechs Nomen im Plural mit Artikel (i negozi, le strade, gli alberi …).
-La mia città non è grande, ma è bella. In centro ci sono tanti negozi e due cinema. Le strade sono strette e ci sono molte biciclette. Vicino al fiume ci sono i parchi: lì giocano i bambini e gli studenti fanno sport. Ci sono anche tre musei e due stazioni. E nella vostra città?
+La mia città non è grande, ma è bella. In centro ci sono tanti negozi e due cinema. Le strade sono strette e ci sono molte biciclette. Vicino al fiume ci sono due parchi: lì giocano i bambini e gli studenti fanno sport. Ci sono anche tre musei e due stazioni. E nella vostra città?
 Zeilen: 5
 ! Controlla: (1) **Contenuto:** almeno sei cose della tua città. (2) **Plurale:** -o → -i, -a → -e, -e → -i; articolo giusto (i parchi, gli studenti, le strade). (3) **Lingua:** ci sono + plurale, c’è + singolare. || Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deiner Stadt. (2) **Plural:** -o → -i, -a → -e, -e → -i; richtiger Artikel (i parchi, gli studenti, le strade). (3) **Sprache:** ci sono + Plural, c’è + Singular.
 

@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** dove, con chi, che cosa avete fatto, com’è stato. (2) **Quantità:** davanti a un nome si accorda (molta gente, tanti amici, poche foto); dopo il verbo non cambia (abbiamo camminato molto). (3) **Lingua:** passato prossimo con essere o avere.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** wohin, mit wem, was ihr gemacht habt, wie es war. (2) **Mengen:** vor einem Nomen angeglichen (molta gente, tanti amici, poche foto); nach dem Verb unverändert (abbiamo camminato molto). (3) **Sprache:** passato prossimo mit essere oder avere.",
    "type": "open_answer",
-   "modelAnswer": "Sabato la mia famiglia e io siamo andati al lago. Abbiamo camminato molto e abbiamo fatto tante foto. Sul treno c’è stata troppa gente, e mio fratello ha mangiato troppi panini! Al lago ho visto pochi turisti e molti uccelli. Ho bevuto poca acqua e alla fine ho avuto tanta sete.",
+   "modelAnswer": "Sabato la mia famiglia e io siamo andati al lago. Abbiamo camminato molto e abbiamo fatto tante foto. Sul treno abbiamo trovato troppa gente, e mio fratello ha mangiato troppi panini! Al lago ho visto pochi turisti e molti uccelli. Ho portato poca acqua, così alla fine ho comprato una bottiglia al bar.",
    "lines": 5
   }
  ],

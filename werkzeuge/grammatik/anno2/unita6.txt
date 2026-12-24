@@ -162,7 +162,7 @@ In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte dell
 **1. È … che …**
 - _**È** Giulia **che** ha telefonato._ · _**È** a Napoli **che** abita mia zia._
 - Con i pronomi il verbo cambia: _**Sono io** che lav**o** i piatti._ · _**Sei tu** che scegl**i**._ · _**Siete voi** che offr**ite**._
-- Al passato si dice spesso anche: _**È stato** Marco **a** rompere la finestra._ (= È Marco che ha rotto la finestra.)
+- Si dice spesso anche (presente e passato): _**Sono io a** lavare i piatti._ · _**È stato** Marco **a** rompere la finestra._ (= È Marco che ha rotto la finestra.)
 **2. L’oggetto all’inizio + pronome**
 | _La torta, **l’**ho fatta io._ | lo, la, li, le |
 | _A Sara, **le** ho telefonato ieri._ (soprattutto nel parlato) | gli, le |
@@ -172,12 +172,13 @@ In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte dell
 **4. Il soggetto dopo il verbo:** _Offro **io**!_ · _Stasera cucina **Luca**._
 #regel-de
 So hebt man im Italienischen etwas hervor:
-**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha telefonato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che lavo i piatti. Siete voi che offrite._ In der Vergangenheit oft: _È stato Marco a rompere la finestra._ (Marco war es, der …)
+**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha telefonato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che lavo i piatti. Siete voi che offrite._ Oft auch mit „a“ + Infinitiv (Gegenwart und Vergangenheit): _Sono io a lavare i piatti._ (Ich bin es, der abwäscht.) _È stato Marco a rompere la finestra._ (Marco war es, der …)
 **2. Linksversetzung:** Das Objekt steht vorn und wird durch ein Pronomen wieder aufgenommen: _La torta, l’ho fatta io._ (Die Torte, die habe ich gemacht.) _A Sara, le ho telefonato._ (mit gli/le vor allem gesprochen; geschrieben meist _A Sara ho telefonato._) · _Della festa, ne parliamo dopo._
 **3. Betonte Pronomen:** _A me piacciono …, a lei no._ **4. Subjekt nach dem Verb:** _Offro io!_ (Ich lade ein!)
 Im Deutschen betont man meist nur mit der Stimme; im Italienischen ändert man die Wortstellung.
 
 %übung leicht | Qual è il pronome giusto?
+#pruefstand unchecked
 ?zuordnen | Abbina le due parti della frase. || Verbinde die beiden Satzteile.
 Il biglietto, = l’ho comprato ieri.
 La chitarra, = l’ho lasciata a casa.
@@ -189,6 +190,7 @@ Di questo problema, = ne parliamo domani.
 In centro, = ci vado in bici.
 
 %übung leicht | Sono io che …
+#pruefstand unchecked
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
 {Sono*|È|Sei} io che pago oggi.
 {Sei*|È|Sono} tu che devi decidere.
@@ -203,6 +205,7 @@ Siete voi che {decidete*|decide|decidono}.
 ! sono io che pago · sei tu che paghi · è lui che paga · siamo noi che paghiamo · siete voi che pagate · sono loro che pagano. || Beide Verben richten sich nach der Person: sono io che pago, siete voi che pagate.
 
 %übung leicht | Che tipo di frase è?
+#pruefstand unchecked
 ?sortieren | Come mette in rilievo la frase? Metti ogni frase nel gruppo giusto. || Wie hebt der Satz etwas hervor? Ordne jeden Satz der richtigen Gruppe zu.
 Kategorien: a=È … che …; b=oggetto all’inizio + pronome; c=soggetto dopo il verbo
 È Marta che canta. > a
@@ -217,6 +220,7 @@ Oggi guidi tu. > c
 Questa canzone, la conosco bene. > b
 
 %übung mittel | Prima del concerto
+#pruefstand unchecked
 ?luecke | Completa con il pronome giusto (lo, la, li, le, gli, ne, ci). || Ergänze das passende Pronomen (lo, la, li, le, gli, ne, ci).
 – Hai comprato i biglietti? – Sì, i biglietti, [li] ho comprati ieri.
 – E la chitarra? – La chitarra, [la] porta Davide.
@@ -231,20 +235,22 @@ Questa canzone, la conosco bene. > b
 ! oggetto diretto → lo, la, li, le · a + persona → gli, le · di + cosa → ne · luogo → ci. || Direktes Objekt → lo, la, li, le · a + Person → gli, le · di + Sache → ne · Ort → ci.
 
 %übung mittel | È … che …
+#pruefstand unchecked
 ?ergaenzen | Metti in rilievo la parte tra parentesi con «È … che …». || Hebe den Teil in Klammern mit „È … che …“ hervor.
 Marco ha rotto la finestra. (Marco) | È Marco che ha rotto la finestra/È stato Marco a rompere la finestra | È Marco che ha rotto la finestra.
 Voglio vivere a Bologna. (a Bologna) | È a Bologna che voglio vivere | È a Bologna che voglio vivere.
-Io cucino stasera. (io) | Sono io che cucino stasera | Sono io che cucino stasera.
-Voi portate le bibite. (voi) | Siete voi che portate le bibite | Siete voi che portate le bibite.
-Sara ha scritto questa canzone. (Sara) | È Sara che ha scritto questa canzone/È stata Sara a scrivere questa canzone | È Sara che ha scritto questa canzone.
+Io cucino stasera. (io) | Sono io che cucino stasera/Sono io a cucinare stasera | Sono io che cucino stasera.
+Voi portate le bibite. (voi) | Siete voi che portate le bibite/Siete voi a portare le bibite | Siete voi che portate le bibite.
+Sara ha scritto questa canzone. (Sara) | È Sara che ha scritto questa canzone/È stata Sara a scrivere questa canzone/È Sara ad aver scritto questa canzone | È Sara che ha scritto questa canzone.
 Il concerto comincia domani. (domani) | È domani che comincia il concerto/È domani che il concerto comincia | È domani che comincia il concerto.
 Noi abbiamo dipinto il muro. (noi) | Siamo noi che abbiamo dipinto il muro/Siamo stati noi a dipingere il muro/Siamo state noi a dipingere il muro | Siamo noi che abbiamo dipinto il muro.
 Esco con Giulia. (con Giulia) | È con Giulia che esco | È con Giulia che esco.
-I miei cugini suonano stasera. (i miei cugini) | Sono i miei cugini che suonano stasera | Sono i miei cugini che suonano stasera.
-Tu hai avuto l’idea. (tu) | Sei tu che hai avuto l’idea | Sei tu che hai avuto l’idea.
+I miei cugini suonano stasera. (i miei cugini) | Sono i miei cugini che suonano stasera/Sono i miei cugini a suonare stasera | Sono i miei cugini che suonano stasera.
+Tu hai avuto l’idea. (tu) | Sei tu che hai avuto l’idea/Sei stato tu ad avere l’idea/Sei stata tu ad avere l’idea/Sei stato tu a avere l’idea/Sei stata tu a avere l’idea | Sei tu che hai avuto l’idea.
 ! Con io, tu, noi, voi, loro cambia anche essere: sono io, sei tu, siamo noi, siete voi, sono loro. || Bei io, tu, noi, voi, loro ändert sich auch essere: sono io, sei tu, siamo noi …
 
 %übung mittel | Parole in ordine
+#pruefstand unchecked
 ?ordnen | A te piace il rock, a tuo fratello no. Metti in rilievo le persone. Metti in ordine. || Dir gefällt Rock, deinem Bruder nicht. Hebe die Personen hervor. Bringe die Teile in die richtige Reihenfolge.
 A me
 piace
@@ -272,6 +278,7 @@ pago
 il gelato.
 
 %übung schwer | Trova gli errori
+#pruefstand unchecked
 ?fehler | Correggi i dieci errori. || Korrigiere die zehn Fehler.
 [È=>Sono] io che porto le bibite.
 Siete voi che [sceglie=>scegliete] il film.
@@ -286,6 +293,7 @@ I biglietti, [lo=>li] compro io.
 ! Con lo, la, li, le prima di avere il participio concorda: le ho mandate. || Stehen lo, la, li, le vor avere, wird das Partizip angeglichen: le ho mandate.
 
 %übung schwer | L’oggetto all’inizio
+#pruefstand unchecked
 ?ergaenzen | Metti l’oggetto all’inizio e continua con il pronome giusto. || Stelle das Objekt an den Anfang und setze mit dem passenden Pronomen fort.
 Ho già letto il libro. → Il libro, … | l’ho già letto | Il libro, l’ho già letto.
 Ho scritto a Maria ieri. → A Maria, … | le ho scritto ieri | A Maria, le ho scritto ieri.
@@ -300,6 +308,7 @@ Ho perso gli occhiali. → Gli occhiali, … | li ho persi | Gli occhiali, li ho
 ! Attenzione al participio: la mostra → l’ho vista, le scarpe → le ho comprate, gli occhiali → li ho persi. || Achte auf das Partizip: l’ho vista, le ho comprate, li ho persi.
 
 %übung schwer | Il progetto del murale
+#pruefstand unchecked
 ?luecke | Sara parla con i suoi amici. Completa con una forma di essere o con un pronome. || Sara spricht mit ihren Freunden. Ergänze eine Form von essere oder ein Pronomen.
 Ragazzi, [sono] io che ho avuto l’idea del murale, ma [siete] voi che dovete dipingere!
 Il muro, [lo] puliamo domani mattina.

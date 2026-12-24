@@ -48,10 +48,10 @@
    "id": "q1",
    "prompt": "Prima o nello stesso momento? Scegli la forma che corrisponde al senso (in 11ª classe il gerundio composto basta riconoscerlo).",
    "promptHelp": "Vorher oder gleichzeitig? Wähle die Form, die zum Sinn passt (das gerundio composto musst du in Klasse 11 nur erkennen).",
-   "explanation": "Con essendo il participio concorda con il soggetto: essendo arrivata, essendo partiti.",
-   "explanationHelp": "Mit essendo wird das Partizip ans Subjekt angeglichen.",
+   "explanation": "Con essendo il participio concorda con il soggetto: essendo usciti, essendo nate.",
+   "explanationHelp": "Mit essendo wird das Partizip ans Subjekt angeglichen: essendo usciti, essendo nate.",
    "type": "gap_choice",
-   "text": "[[g1]] la scuola, Giulia ha deciso di fare un anno di volontariato.\n[[g2]] in ritardo, Chiara non ha trovato posto.\n[[g3]] il treno, i ragazzi hanno aspettato un’ora.\n[[g4]] presto, Luca e Matteo sono arrivati prima di tutti.\n[[g5]] il romanzo, Sara ha voluto vedere anche il film.\n[[g6]] a Roma, le due sorelle parlano con l’accento romano.\nNon [[g7]] il messaggio, Davide non è venuto alla riunione.\n[[g8]] solo in casa, Luca ha invitato gli amici.\nPur [[g9]] molti errori, Giulia ha superato l’esame.\n[[g10]] in campagna, mia nonna ama la natura.",
+   "text": "[[g1]] la scuola, Giulia ha deciso di fare un anno di volontariato.\n[[g2]] tutti i compiti, Chiara è uscita con le amiche.\n[[g3]] il treno, i ragazzi hanno aspettato un’ora.\n[[g4]] di casa alle sei, alle sette Luca e Matteo erano già a Milano.\n[[g5]] il romanzo, Sara ha voluto vedere anche il film.\n[[g6]] a Roma, le due sorelle parlano con l’accento romano.\nNon [[g7]] il messaggio, Davide non è venuto alla riunione.\n[[g8]] sveglio tutta la notte, Luca ha dormito fino a mezzogiorno.\n[[g9]] la finale, la squadra è tornata a casa in festa.\n[[g10]] in campagna, mia nonna ama la natura.",
    "gaps": [
     {
      "id": "g1",
@@ -65,11 +65,11 @@
     {
      "id": "g2",
      "options": [
-      "Essendo arrivata",
-      "Arrivando",
-      "Avendo arrivata"
+      "Avendo fatto",
+      "Facendo",
+      "Essendo fatta"
      ],
-     "answer": "Essendo arrivata"
+     "answer": "Avendo fatto"
     },
     {
      "id": "g3",
@@ -83,11 +83,11 @@
     {
      "id": "g4",
      "options": [
-      "Essendo partiti",
-      "Partendo",
-      "Avendo partiti"
+      "Essendo usciti",
+      "Uscendo",
+      "Avendo usciti"
      ],
-     "answer": "Essendo partiti"
+     "answer": "Essendo usciti"
     },
     {
      "id": "g5",
@@ -128,11 +128,11 @@
     {
      "id": "g9",
      "options": [
-      "avendo fatto",
-      "facendo",
-      "essendo fatto"
+      "Avendo vinto",
+      "Vincendo",
+      "Essendo vinta"
      ],
-     "answer": "avendo fatto"
+     "answer": "Avendo vinto"
     },
     {
      "id": "g10",

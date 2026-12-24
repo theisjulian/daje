@@ -97,16 +97,16 @@ Hai un dubbio? (parlare) [Parlando] con il professore, troverai una soluzione.
 #pruefstand unchecked
 ?auswahl | Prima o nello stesso momento? Scegli la forma che corrisponde al senso (in 11ª classe il gerundio composto basta riconoscerlo). || Vorher oder gleichzeitig? Wähle die Form, die zum Sinn passt (das gerundio composto musst du in Klasse 11 nur erkennen).
 {Avendo finito*|Finendo|Essendo finito} la scuola, Giulia ha deciso di fare un anno di volontariato.
-{Essendo arrivata*|Arrivando|Avendo arrivata} in ritardo, Chiara non ha trovato posto.
+{Avendo fatto*|Facendo|Essendo fatta} tutti i compiti, Chiara è uscita con le amiche.
 {Avendo perso*|Perdendo|Essendo perso} il treno, i ragazzi hanno aspettato un’ora.
-{Essendo partiti*|Partendo|Avendo partiti} presto, Luca e Matteo sono arrivati prima di tutti.
+{Essendo usciti*|Uscendo|Avendo usciti} di casa alle sei, alle sette Luca e Matteo erano già a Milano.
 {Avendo letto*|Leggendo|Essendo letto} il romanzo, Sara ha voluto vedere anche il film.
 {Essendo nate*|Nascendo|Avendo nate} a Roma, le due sorelle parlano con l’accento romano.
 Non {avendo visto*|vedendo|essendo visto} il messaggio, Davide non è venuto alla riunione.
-{Essendo rimasto*|Rimanendo|Avendo rimasto} solo in casa, Luca ha invitato gli amici.
-Pur {avendo fatto*|facendo|essendo fatto} molti errori, Giulia ha superato l’esame.
+{Essendo rimasto*|Rimanendo|Avendo rimasto} sveglio tutta la notte, Luca ha dormito fino a mezzogiorno.
+{Avendo vinto*|Vincendo|Essendo vinta} la finale, la squadra è tornata a casa in festa.
 {Essendo cresciuta*|Crescendo|Avendo cresciuta} in campagna, mia nonna ama la natura.
-! Con essendo il participio concorda con il soggetto: essendo arrivata, essendo partiti. || Mit essendo wird das Partizip ans Subjekt angeglichen.
+! Con essendo il participio concorda con il soggetto: essendo usciti, essendo nate. || Mit essendo wird das Partizip ans Subjekt angeglichen: essendo usciti, essendo nate.
 
 %übung mittel | Finita la lezione …
 ?ergaenzen | Trasforma: comincia la frase con il participio passato. || Forme um: Beginne den Satz mit dem Partizip Perfekt.

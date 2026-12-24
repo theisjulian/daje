@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** almeno sei cose della tua città. (2) **Plurale:** -o → -i, -a → -e, -e → -i; articolo giusto (i parchi, gli studenti, le strade). (3) **Lingua:** ci sono + plurale, c’è + singolare.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deiner Stadt. (2) **Plural:** -o → -i, -a → -e, -e → -i; richtiger Artikel (i parchi, gli studenti, le strade). (3) **Sprache:** ci sono + Plural, c’è + Singular.",
    "type": "open_answer",
-   "modelAnswer": "La mia città non è grande, ma è bella. In centro ci sono tanti negozi e due cinema. Le strade sono strette e ci sono molte biciclette. Vicino al fiume ci sono i parchi: lì giocano i bambini e gli studenti fanno sport. Ci sono anche tre musei e due stazioni. E nella vostra città?",
+   "modelAnswer": "La mia città non è grande, ma è bella. In centro ci sono tanti negozi e due cinema. Le strade sono strette e ci sono molte biciclette. Vicino al fiume ci sono due parchi: lì giocano i bambini e gli studenti fanno sport. Ci sono anche tre musei e due stazioni. E nella vostra città?",
    "lines": 5
   }
  ],

@@ -100,13 +100,14 @@ for (const x of teilB) {
   ok(w >= 380 && w <= 720, x.id + ': Textlänge wie im Abitur (gA 400–500, eA 600–700): ' + w);
 }
 ok(teilB.some(x => /Rosso_Malpelo/.test(x.sources.map(s => s.url).join())) && teilB.some(x => /Ci%C3%A0ula/.test(x.sources.map(s => s.url).join())) && teilB.some(x => /Sull%27Oceano/.test(x.sources.map(s => s.url).join())), 'Verga, Pirandello, De Amicis');
-ok(teilB.some(x => /Iperturismo/.test(x.sources[1].url)) && teilB.some(x => /Televisione_in_Italia/.test(x.sources[1].url)), 'Sachtexte Tourismus und Medien');
+ok(teilB.some(x => /Turismo_responsabile/.test(x.sources[1].url)) && teilB.some(x => /Televisione_in_Italia/.test(x.sources[1].url)), 'Sachtexte Tourismus und Medien');
 ok(teilB.find(x => /Ci%C3%A0ula/.test(x.sources[1].url)).catalog.curriculum.endsWith('nur eA'), 'Pirandello: eA-Chip');
 
 // F16-15: Kolloquium – je Themenfeld (1, 3, 4, 5) eine Karte „Kurzreferat vorbereiten“, ohne Aufnahme
+// (Build 17, N17-25: im italienischen Titel „ambito tematico“ statt „Themenfeld“)
 const koll = gram.filter(x => x.grammar.topic === 'it13-kolloquium');
 ok(koll.length === 4, 'Kolloquium: 4 Karten – ' + koll.length);
-for (const t of ['I media', 'L’individuo e la società', 'L’Italia nazione d’arte e cultura', 'Il turismo']) ok(koll.some(x => x.title.includes('Themenfeld ' + t)), 'Kolloquium Themenfeld ' + t);
+for (const t of ['i media', 'l’individuo e la società', 'l’Italia nazione d’arte e cultura', 'il turismo']) ok(koll.some(x => x.title.includes('(ambito tematico: ' + t + ')')), 'Kolloquium Themenfeld ' + t);
 for (const x of koll) {
   ok(opens(x).length === 2 && /scaletta/.test(opens(x)[0].prompt) && /commissione/.test(opens(x)[1].prompt), x.id + ': Gliederung und Nachfrage');
   ok(!(x.questions || []).some(q => /record|audio|aufnahme/i.test(q.type)), x.id + ': keine Aufnahme');

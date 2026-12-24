@@ -3,6 +3,7 @@
  * Start (im Ordner portal):  node tests/aufgabentypen.e2e.cjs
  * (CHROMIUM_PATH=<Pfad> nutzt einen vorinstallierten Browser.) Dauer etwa 8 Minuten.
  * OHNE_ALLE=1 überspringt den Durchlauf über alle Pakete, NUR_BEREICHE=1 prüft nur Teil 3 und 4.
+ * NUR=id1,id2,… (Build 17): Teil 1 nur für diese Pakete (z. B. die in einer Runde geänderten), auch zusammen mit OHNE_ALLE.
  *
  * 1. Durchlauf über ALLE Hör- und Grammatikpakete: jede Aufgabe hat ein bedienbares Eingabeelement,
  *    die Musterlösung über die Oberfläche eingegeben ergibt die volle Punktzahl, ohne rote Markierung,
@@ -449,7 +450,8 @@ const submit = async (page, how) => {
   }
 
   /* ---------- 1. Alle Pakete (OHNE_ALLE=1 überspringt den Durchlauf) ---------- */
-  if (!process.env.OHNE_ALLE && !process.env.NUR_BEREICHE) {
+  const NUR = (process.env.NUR || '').split(',').map(s => s.trim()).filter(Boolean);
+  if ((!process.env.OHNE_ALLE || NUR.length) && !process.env.NUR_BEREICHE) {
     const { ctx, page } = await fresh();
     await page.goto(base, { waitUntil: 'networkidle' });
     // Beispielpakete der Redaktion (enthalten note_fill und true_false_ng) als Vorschau dazunehmen
@@ -461,11 +463,16 @@ const submit = async (page, how) => {
       }
       setFocusMode(false);
     });
-    const ids = await page.evaluate(() => [
+    let ids = await page.evaluate(() => [
       ...contentList('listening').map(x => [x.id, false]),
       ...contentList('grammar').map(x => [x.id, false]),
       ...editorState.items.filter(i => i.payload?.questions).map(i => [i.payload.id, true])
     ]);
+    if (NUR.length) {
+      const fehlt = NUR.filter(id => !ids.some(([x]) => x === id));
+      assert.deepEqual(fehlt, [], 'NUR: unbekannte Pakete ' + fehlt.join(', '));
+      ids = ids.filter(([id]) => NUR.includes(id));
+    }
     const typeCount = {};
     await step(`Alle ${ids.length} Pakete: jede Aufgabe bedienbar, Musterlösung volle Punktzahl, Falsches 0 Punkte`, async () => {
       const bad = [];
