@@ -72,7 +72,7 @@ function mixPlan(sel, pool, opts = {}) {
   const push = (w, k, b = -1, r = 0) => items.push({ w, k, b, r });
   if (opts.ganz) {
     L[3].forEach(w => push(w, 'kennen', -1, 2)); // Vorschau: wie eine Wiederholung in der Runde (keine Wertung)
-    [...L[0], ...L[1], ...L[2], ...L[3]].forEach(w => push(w, 'write'));
+    [...L[0], ...L[1], ...L[2], ...L[3]].forEach(w => push(w, typeof istWendung === 'function' && istWendung(w) ? (mixDistractors(w, pool, 3).length === 3 ? 'choice' : 'cards') : 'write'));
     return { words: items.map(x => x.w), kinds: items.map(x => x.k), blk: items.map(x => x.b), rep: items.map(x => x.r), choice: null, match: null };
   }
   const canChoose = w => mixDistractors(w, pool, 3).length === 3;
@@ -120,6 +120,8 @@ function mixPlan(sel, pool, opts = {}) {
       });
     }
   }
+  // Build 15 (L15-06): Wendungen (Redemittel) nie selbst schreiben – statt dessen die Bedeutung auswählen (sonst Karte)
+  if (typeof istWendung === 'function') items.forEach(x => istWendung(x.w) && x.k === 'write' && (x.k = canChoose(x.w) ? 'choice' : 'cards'));
   return { words: items.map(x => x.w), kinds: items.map(x => x.k), blk: items.map(x => x.b), rep: items.map(x => x.r), choice: null, match: null };
 }
 /* Kleines Etikett über der Karte: welche Übungsart gerade dran ist. */
@@ -256,7 +258,9 @@ function mixPick(id) {
   if (typeof isRepeat === 'function' && isRepeat(s)) secondTry(s, w, s.correct, 'checked');
   else if (s.correct) {
     s.good++;
-    mixRecognized(w);
+    // Wendungen werden nur so geprüft: richtig erkannt zählt wie ein Abruf (Stufe steigt, Abstand wächst)
+    if (typeof istWendung === 'function' && istWendung(w) && records[w.id] && records[w.id].step >= 1) rateWord(w, true, 'checked');
+    else mixRecognized(w);
   } else {
     rateWord(w, false, 'checked');
     s.missed.push(w);

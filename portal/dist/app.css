@@ -15670,3 +15670,21 @@ html.is-beamer.bm-key-on :is(#listening-form .checkbar, .listen-checkbar, .ll-ba
   #kl-schule-print .kl-schule-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 2pt 10pt; padding: 5pt 0; border-top: 0.5pt solid #bbb; break-inside: avoid; }
   #kl-schule-print a { color: inherit; }
 }
+
+/* ===== Build 15 · Lernpfad (7k-b15-lernpfad): Umformungsfeld wächst mit (L15-09), Wortzähler für alle freien Aufgaben (L15-05),
+   Auftrag-Verweis in der Sprachmittlung (L15-10), Startseite mit einer Empfehlung (L15-03/-04/-07), Fortschritt „Geschrieben“ (L15-11) ===== */
+textarea.sc-input { display: block; font: inherit; font-size: 17px; line-height: 1.35; padding: 11px 12px; min-height: 46px; resize: none; overflow: hidden; field-sizing: content; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* L15-14: ein Zähler – bei offener Schreibleiste über der Tastatur zählt nur sie (der Zähler unter dem Feld behält seinen Platz) */
+body:has(#ll-bar.is-schreib:not([hidden])) .lesson-page .oa-zaehler { visibility: hidden; }
+/* L15-10: Sprachmittlung – wo die Auftragskarte oben steht, in der Aufgabe nur der kurze Verweis */
+.lesson-page fieldset.q.hat-auftrag :is(.q-prompt, .q-prompt-ziel), .lesson-page fieldset.q.hat-auftrag > .q-help-row { display: none; }
+.lesson-page .auftrag-ref { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 2px 0 8px; font-size: 15px; color: var(--label-2); }
+.lesson-page .auftrag-ref a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; color: var(--blue); text-decoration: none; }
+.lesson-page .auftrag-ref a::after { content: ' ↑'; white-space: pre; }
+@media (min-width: 700px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text fieldset.q.hat-auftrag :is(.q-prompt, .q-prompt-ziel) { display: block; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text fieldset.q.hat-auftrag > .q-help-row { display: block; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text .auftrag-ref { display: none; }
+}
+/* L15-11: „Geschrieben“ in „Mein Fortschritt“ – ohne Balken (keine Punkte, keine Note) */
+.skill-list.schreiben li { grid-template-columns: minmax(0, 1fr) auto; }

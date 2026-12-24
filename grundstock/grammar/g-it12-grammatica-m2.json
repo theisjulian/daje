@@ -144,7 +144,8 @@
      "start": "Dante scrisse la Divina Commedia.",
      "acceptedAnswers": [
       "fu scritta",
-      "venne scritta"
+      "venne scritta",
+      "è stata scritta"
      ],
      "modelAnswer": "La Divina Commedia fu scritta da Dante. (Anche: venne scritta)",
      "require": [

@@ -134,7 +134,7 @@ const IN_PAGE = () => {
           one('input[type=radio]', i => i.dataset.part === it.id && i.value === cat).click();
         });
       case 'sentence_completion':
-        return q.items.forEach(it => type(one('input[data-part]', i => i.dataset.part === it.id), W ? 'zzqx' : (mode === 'model' || it.require?.length) && it.modelAnswer ? it.modelAnswer : it.acceptedAnswers[0])); // Build 14: mit Pflichtteil (require) reicht der Schlüssel allein nicht
+        return q.items.forEach(it => type(one('textarea.sc-input[data-part]', i => i.dataset.part === it.id), W ? 'zzqx' : (mode === 'model' || it.require?.length) && it.modelAnswer ? it.modelAnswer : it.acceptedAnswers[0])); // Build 14: mit Pflichtteil (require) reicht der Schlüssel allein nicht
       case 'open_answer':
         // Build 13: zu kurze Texte gelten bei Schreibaufgaben mit Umfang nicht als abgegeben → Musterlösung (bzw. kurzer Satz)
         return type(one('textarea[data-listen-answer]'), W ? '' : q.modelAnswer || 'Una risposta.');
@@ -332,7 +332,7 @@ async function solveReal1(page, q, how, mode) {
       const bank = await page.locator(`${F} .wb-chip`).count();
       for (let i = 0; i < list.length; i++) {
         const g = list[i];
-        const inp = page.locator(`${F} input[data-part="${g.id}"]`);
+        const inp = page.locator(`${F} :is(input,textarea)[data-part="${g.id}"]`); // Build 15 (L15-09): Umformungen als mitwachsendes Textfeld
         if (await inp.isDisabled()) continue;
         const right = q.type === 'sentence_completion' ? g.modelAnswer || g.acceptedAnswers[0] : g.acceptedAnswers[0];
         const v = bad(i) ? (q.type === 'error_correction' ? g.wrong : 'zzqx') : right;

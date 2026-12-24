@@ -97,14 +97,14 @@
      "id": "s6",
      "start": "Matteo: «Ieri ho perso l’autobus.» → Matteo ha detto che …",
      "acceptedAnswers": [
-      "il giorno prima aveva perso l’autobus",
-      "aveva perso l’autobus il giorno prima",
-      "il giorno precedente aveva perso l’autobus",
-      "aveva perso l’autobus il giorno precedente"
+      "aveva perso l’autobus"
      ],
      "modelAnswer": "Matteo ha detto che il giorno prima aveva perso l’autobus.",
      "reject": [
       "ieri"
+     ],
+     "require": [
+      "il giorno prima|il giorno precedente"
      ],
      "hint": "ieri → il giorno prima"
     },
@@ -112,16 +112,15 @@
      "id": "s7",
      "start": "I nonni: «Domani partiremo presto.» → I nonni hanno detto che …",
      "acceptedAnswers": [
-      "il giorno dopo sarebbero partiti presto",
-      "sarebbero partiti presto il giorno dopo",
-      "il giorno seguente sarebbero partiti presto",
-      "sarebbero partiti presto il giorno seguente",
-      "il giorno successivo sarebbero partiti presto",
-      "sarebbero partiti presto il giorno successivo"
+      "sarebbero partiti"
      ],
-     "modelAnswer": "I nonni hanno detto che il giorno dopo sarebbero partiti presto.",
+     "modelAnswer": "I nonni hanno detto che il giorno dopo sarebbero partiti presto. (Anche: l’indomani)",
      "reject": [
       "domani"
+     ],
+     "require": [
+      "il giorno dopo|l’indomani|il giorno seguente|il giorno successivo",
+      "presto"
      ],
      "hint": "domani → il giorno dopo"
     },

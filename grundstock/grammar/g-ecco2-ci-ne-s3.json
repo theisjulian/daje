@@ -55,44 +55,56 @@
      "id": "s1",
      "start": "Vado spesso (in biblioteca).",
      "acceptedAnswers": [
-      "ci vado spesso"
+      "ci vado"
      ],
      "modelAnswer": "Ci vado spesso.",
      "reject": [
       "biblioteca"
+     ],
+     "require": [
+      "spesso"
      ]
     },
     {
      "id": "s2",
      "start": "Compro due (quaderni).",
      "acceptedAnswers": [
-      "ne compro due"
+      "ne compro"
      ],
      "modelAnswer": "Ne compro due.",
      "reject": [
       "quaderni"
+     ],
+     "require": [
+      "due"
      ]
     },
     {
      "id": "s3",
      "start": "Non parlo mai (di sport).",
      "acceptedAnswers": [
-      "non ne parlo mai"
+      "non ne parlo"
      ],
      "modelAnswer": "Non ne parlo mai.",
      "reject": [
       "sport"
+     ],
+     "require": [
+      "mai"
      ]
     },
     {
      "id": "s4",
      "start": "Penso sempre (alle vacanze).",
      "acceptedAnswers": [
-      "ci penso sempre"
+      "ci penso"
      ],
      "modelAnswer": "Ci penso sempre.",
      "reject": [
       "vacanze"
+     ],
+     "require": [
+      "sempre"
      ]
     },
     {
@@ -110,11 +122,14 @@
      "id": "s6",
      "start": "Mangio molti (dolci).",
      "acceptedAnswers": [
-      "ne mangio molti"
+      "ne mangio"
      ],
      "modelAnswer": "Ne mangio molti.",
      "reject": [
       "dolci"
+     ],
+     "require": [
+      "molti"
      ]
     },
     {
@@ -132,11 +147,14 @@
      "id": "s8",
      "start": "Siamo rimasti tre giorni (a Firenze).",
      "acceptedAnswers": [
-      "ci siamo rimasti tre giorni"
+      "ci siamo rimasti"
      ],
      "modelAnswer": "Ci siamo rimasti tre giorni.",
      "reject": [
       "Firenze"
+     ],
+     "require": [
+      "tre giorni"
      ]
     },
     {

@@ -92,11 +92,14 @@
      "id": "s4",
      "start": "Quante torte hai fatto? (tre) – …",
      "acceptedAnswers": [
-      "Ne ho fatte tre"
+      "Ne ho fatte"
      ],
      "modelAnswer": "Ne ho fatte tre.",
      "reject": [
       "torte"
+     ],
+     "require": [
+      "tre"
      ]
     },
     {
@@ -137,11 +140,14 @@
      "id": "s8",
      "start": "Pensi tu alle bevande? – Sì, …",
      "acceptedAnswers": [
-      "ci penso io"
+      "ci penso"
      ],
      "modelAnswer": "Sì, ci penso io.",
      "reject": [
       "bevande"
+     ],
+     "require": [
+      "io"
      ]
     },
     {

@@ -469,7 +469,12 @@ function help() {
 }
 /* meta (optional): { label, sub, src } für „Weitermachen“ auf der Startseite (views.js weiterMerken);
    src: { secs, opt } (Abschnitte im Wortschatz) | { rec: 1 } (Für heute üben) | sonst Wort-IDs. */
+/* Build 15 (L15-06): Redemittel („Wendungen“, Themenliste „Redemittel Oberstufe“) werden nur wiedererkannt – Italienisch →
+   Bedeutung (Karten, Auswählen, Zuordnen). Kein Schreiben Deutsch → Italienisch (keine Übersetzungsabfrage, Inhaberregel) und kein
+   wörtlicher Vergleich, der bedeutungsgleiche Varianten als falsch wertet. */
+const istWendung = w => /^it-redemittel-/.test(String(w?.id || ''));
 function start(custom, mode, meta) {
+  if ((custom || []).length && custom.every(istWendung) && ['write', 'definition', 'photo'].includes(mode || config.mode)) mode = 'mix';
   const prev = session;
   const info = roundInfo(meta, prev, custom || available());
   if ((mode || config.mode) === 'match') {
@@ -553,7 +558,7 @@ function renderSession() {
   const kind = sessionKind(s);
   if (kind === 'match') return renderMixMatch();
   // Kennenlernen (neue Wörter in Gemischt): immer Italienisch → Deutsch
-  const reverse = kind === 'kennen' || config.direction === 'it-de',
+  const reverse = kind === 'kennen' || config.direction === 'it-de' || istWendung(w),
     photo = kind === 'photo',
     def = kind === 'definition',
     cards = kind === 'cards' || kind === 'kennen',
@@ -822,7 +827,7 @@ function checkAnswer() {
   if (!raw) return;
   s.draft = raw;
   const kind = sessionKind(s);
-  const rev = !(kind === 'photo' || kind === 'definition' || config.direction === 'de-it');
+  const rev = istWendung(w) || !(kind === 'photo' || kind === 'definition' || config.direction === 'de-it');
   const result = TheisGrading.compare(w, raw, rev, rev ? [] : siblingsOf(w));
   if (result.status === 'hint') {
     s.usedHint = true;
@@ -1043,7 +1048,7 @@ document.addEventListener('click', e => {
     session.hint = TheisGrading.hint(
       session.words[session.index],
       undefined,
-      !(['photo', 'definition'].includes(sessionKind(session)) || config.direction === 'de-it'),
+      istWendung(session.words[session.index]) || !(['photo', 'definition'].includes(sessionKind(session)) || config.direction === 'de-it'),
       session.hintLevel
     );
     return renderSession();

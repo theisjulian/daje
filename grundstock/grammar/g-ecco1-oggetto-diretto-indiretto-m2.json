@@ -79,7 +79,8 @@
      "id": "s3",
      "start": "Chiedo l’ora a un ragazzo. → …",
      "acceptedAnswers": [
-      "Gli chiedo l’ora"
+      "Gli chiedo l’ora",
+      "Gliela chiedo"
      ],
      "modelAnswer": "Gli chiedo l’ora.",
      "reject": [
@@ -124,7 +125,8 @@
      "id": "s7",
      "start": "Domando un esempio alla prof. → …",
      "acceptedAnswers": [
-      "Le domando un esempio"
+      "Le domando un esempio",
+      "Glielo domando"
      ],
      "modelAnswer": "Le domando un esempio.",
      "reject": [

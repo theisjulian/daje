@@ -1376,8 +1376,20 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       for (const id of ['g-ecco1-pronomi-diretti-s2', 'g-ecco1-are-presente-m2', 'g-ecco1-imperativo-pronomi-m1']) L[id] = { answers: {}, lastResult: { correct: 7, total: 10, at: g } };
       persistPortal(); render();
     });
+    // Build 15 (L15-04): je eine Übung in drei Themen reicht noch nicht – erst je zwei Kern-Übungen
+    assert.equal(await page.evaluate(() => ggAngebot()), null, 'Gemischt erst nach der Grundsicherung');
+    await page.evaluate(() => {
+      const L = portalProfile().listening, g = new Date(Date.now() - 3 * 864e5).toISOString();
+      for (const id of ['g-ecco1-pronomi-diretti-s2', 'g-ecco1-are-presente-m2', 'g-ecco1-imperativo-pronomi-m1']) {
+        const t = grTopics().find(t => t.items.some(x => x.id === id));
+        grKern(t).slice(0, 2).forEach(x => (L[x.id] = { answers: {}, lastResult: { correct: 7, total: 10, at: g } }));
+      }
+      persistPortal(); render();
+    });
     await page.waitForTimeout(200);
     assert.ok(await page.isVisible('[data-gg-start]'));
+    // L15-03: nur eine Karte „Gemischt wiederholen“ auf der Startseite, keine zweite als „Angefangen“
+    assert.equal(await page.locator('main :text-is("Gemischt wiederholen")').count(), 1);
     await page.click('[data-gg-start]');
     await page.waitForTimeout(300);
     const x = await page.evaluate(() => { const x = findTask('gr-gemischt'); return { n: x.questions.length, themen: x.questions.map(q => q.explanation.split('Tema: ')[1]), view }; });
@@ -1404,6 +1416,12 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.fill('textarea[data-listen-answer]', 'Gentile professoressa, ho un problema con il progetto.');
     await page.evaluate(() => document.querySelector('#listening-form [type=submit]').click());
     await page.waitForTimeout(300);
+    // Build 15 (L15-05): „90–120 parole“ – 8 Wörter sind noch nicht abgegeben; Zähler „8 / 90–120 Wörter“
+    assert.match(await page.textContent('.oa-kurz'), /Noch nicht fertig/);
+    assert.match(await page.textContent('[data-oa-zaehler]'), /8 \/ 90–120 Wörter/);
+    await page.fill('textarea[data-listen-answer]', 'Gentile professoressa, le scrivo perché ho un problema con il progetto di storia. Il mio gruppo non riesce a trovare le fonti sulla città. Ho già cercato in biblioteca e su internet. Potremmo parlarne giovedì dopo la lezione? Cordiali saluti, Luca');
+    await page.evaluate(() => document.querySelector('#listening-form [type=submit]').click());
+    await page.waitForTimeout(300);
     assert.equal(await page.$$eval('.oa-check input[type=checkbox]', l => l.length), 3);
     assert.match(await page.textContent('.oa-check'), /Anrede und Gruß/);
     assert.equal(await page.evaluate(() => textsorte(findTask('g-ecco1-artikel-sg-s4'), findTask('g-ecco1-artikel-sg-s4').questions[0])), '', '„Scrivi 5 frasi“ ohne Liste');
@@ -1415,6 +1433,71 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     const lv = await page.evaluate(() => [...new Set([...document.querySelectorAll('.cards-grid.rail [data-lesson]')].map(b => b.dataset.lesson))].map(id => findTask(id)?.level));
     assert.ok(lv.length && lv.every(l => l === 'B1' || l === 'B2'), JSON.stringify(lv));
     await ctx.close();
+  });
+
+  await step('Build 15 Lernpfad: Umformung (** und Textfeld), Auftrag einmal, Geschrieben im Fortschritt, Frei-Phase, Wendungen, Startseite (L15-02/-04/-05/-06/-07/-09/-10/-11/-17)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":10}' } });
+    // L15-02: Markierung im Ausgangssatz fett, keine Sternchen; L15-09: mitwachsendes Textfeld
+    await page.evaluate(() => openListening('g-ecco2-pronomi-testo-m2'));
+    if (await page.$('[data-focus="off"]')) await page.click('[data-focus="off"]');
+    assert.equal(await page.$eval('.sc-start', e => [e.textContent.includes('**'), !!e.querySelector('b')].join()), 'false,true');
+    const ta = page.locator('textarea.sc-input[data-part="s1"]');
+    const h0 = await ta.evaluate(e => e.clientHeight);
+    await ta.fill('Lo guardo. Questa è una risposta lunga per vedere se il campo cresce e va a capo.');
+    assert.ok((await ta.evaluate(e => e.clientHeight)) > h0 * 1.5, 'Textfeld wächst mit');
+    // L15-17: Fortschritts-Segmente nur Anzeige
+    assert.equal(await page.$eval('#qsteps', e => e.getAttribute('aria-hidden')), 'true');
+    // L15-10: Sprachmittlung – am Feld nur der Verweis, der Auftrag steht einmal oben
+    await page.evaluate(() => openListening('g-ecco3-sprachmittlung-m2'));
+    if (await page.$('[data-focus="off"]')) await page.click('[data-focus="off"]');
+    assert.ok(await page.isVisible('.auftrag-card'));
+    assert.equal(await page.isVisible('fieldset.q .q-prompt'), false);
+    assert.match(await page.textContent('.auftrag-ref'), /Auftrag oben · 70–100 Wörter/);
+    // L15-11: geschrieben + selbst geprüft erscheint unter „Mein Fortschritt“ (ohne Punktzahl)
+    await page.fill('textarea[data-listen-answer]', Array(40).fill('parola').join(' '));
+    await page.evaluate(() => document.querySelector('#listening-form [type=submit]').click());
+    await page.waitForTimeout(300);
+    const cb = await page.$$('.oa-check input[type=checkbox]');
+    for (const c of cb.slice(0, 2)) await c.check();
+    await page.evaluate(() => { view = 'fortschritt'; render(); });
+    await page.waitForTimeout(200);
+    assert.match(await page.textContent('.skill-list.schreiben'), /Il Castello scaligero di Sirmione.*Sprachmittlung · selbst geprüft: 2 von \d+ Punkten abgehakt/);
+    // Frei nur für echtes freies Schreiben; Themen richtig einsortiert
+    const ph = await page.evaluate(() => ['g-daje-202-112', 'g-daje-b1b2-085', 'g-daje-b1b2-151', 'g-daje-b1b2-176', 'g-daje-202-156', 'g-daje-202-047', 'g-daje-b1b2-144'].map(id => findTask(id).questions.map(grQPhase).join('')));
+    assert.deepEqual(ph, ['AA', 'AAAAA', 'AA', 'A', 'A', 'F', 'F']);
+    assert.equal(await page.evaluate(() => grTopics().find(t => t.id === 'it11-riferimenti').unit), 'Lehrplan · Leseverstehen');
+    assert.equal(await page.evaluate(() => findTask('g-daje-b1b2-143').grammar.topic), 'it11-ripasso-pronomi');
+    await ctx.close();
+    // L15-04: Kl. 8 nach 9 Tagen – dasselbe Thema nicht zweimal, „Als Nächstes“ bringt Neues; keine Trefferquote
+    {
+      const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":8}' } });
+      await page.evaluate(() => {
+        const L = portalProfile().listening, d = k => new Date(Date.now() - k * 864e5).toISOString();
+        const k = grKern(grTopics().filter(t => t.band === 1)[0]);
+        L[k[0].id] = { answers: {}, lastResult: { correct: 0, total: 10, at: d(9) } };
+        L[k[1].id] = { answers: {}, lastResult: { correct: 8, total: 10, at: d(8) } };
+        persistPortal(); render();
+      });
+      await page.waitForTimeout(200);
+      const main = await page.textContent('main');
+      assert.ok(!/von 10 richtig/.test(main), 'keine Trefferquote');
+      const ids = await page.$$eval('main [data-lesson]', l => l.map(b => b.dataset.lesson));
+      const topics = await page.evaluate(ids => ids.map(id => findTask(id)?.grammar?.topic), ids);
+      assert.equal(new Set(topics).size, topics.length, 'jedes Thema nur einmal: ' + topics);
+      await ctx.close();
+    }
+    // L15-06/L15-07: Kl. 12 – Hauptkarte bringt Wendungen der Oberstufe; Wendungen nur erkennen (Italienisch → Bedeutung)
+    {
+      const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":12}', 'daje-niveau-v1': 'eA' } });
+      assert.match(await page.$eval('main', e => e.innerText.replace(/\s+/g, ' ')), /neue Wendungen.*Redemittel Oberstufe/);
+      await page.evaluate(() => showVocabularySet('it-redemittel-discussione'));
+      await page.waitForTimeout(200);
+      const dlg = await page.textContent('#vocabulary-set-dialog');
+      assert.match(dlg, /Wendungen/);
+      assert.equal(await page.$('#set-direction'), null, 'keine Richtung Deutsch → Italienisch');
+      assert.ok(!/Schreiben/.test(await page.textContent('#vocabulary-set-dialog .mode-list')), 'kein Schreiben-Test');
+      await ctx.close();
+    }
   });
 
   await step('Keine Seiten- oder Konsolenfehler', async () => {

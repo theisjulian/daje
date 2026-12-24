@@ -126,10 +126,10 @@ Spero che [vieni=>venga/verrai] anche tu alla festa di sabato.
 3. Marta ha detto: «Ieri ho visto un bel film.» | aveva visto | Marta ha detto che il giorno prima aveva visto un bel film. | nicht: ieri | muss: il giorno prima/il giorno precedente | tipp: ieri → il giorno prima
 4. Il professore ci ha detto: «Scrivete un commento!» | di scrivere | Il professore ci ha detto di scrivere un commento.
 5. Sara mi ha chiesto: «Hai fame?» | se avevo fame/se avessi fame | Sara mi ha chiesto se avevo fame. (Anche: se avessi fame)
-6. Luca ha detto: «Questo libro mi piace.» | gli piaceva | Luca ha detto che quel libro gli piaceva. | nicht: questo | muss: quel libro | tipp: questo → quello (quel libro)
+6. Luca ha detto: «Questo libro mi piace.» | gli piaceva/a lui piaceva | Luca ha detto che quel libro gli piaceva. | nicht: questo | muss: quel libro | tipp: questo → quello (quel libro)
 7. Gli studenti hanno organizzato la festa. | è stata organizzata | La festa è stata organizzata dagli studenti. | muss: dagli studenti | tipp: chi fa l’azione? → da + articolo (da + gli → dagli)
 8. La polizia aveva chiuso la strada. | era stata chiusa | La strada era stata chiusa dalla polizia. | muss: dalla polizia | tipp: chi fa l’azione? → da + articolo (da + la → dalla)
-9. Leonardo dipinse la Gioconda. | fu dipinta/venne dipinta | La Gioconda fu dipinta da Leonardo. (Anche: venne dipinta) | muss: da Leonardo | tipp: chi fa l’azione? → da + nome
+9. Leonardo dipinse la Gioconda. | fu dipinta/venne dipinta/è stata dipinta | La Gioconda fu dipinta da Leonardo. (Anche: venne dipinta) | muss: da Leonardo | tipp: chi fa l’azione? → da + nome
 10. Bisogna leggere questo libro. (andare) | va letto | Questo libro va letto.
 ! Discorso indiretto al passato: presente → imperfetto, futuro → condizionale passato, passato prossimo → trapassato, imperativo → di + infinito; domani → il giorno dopo, ieri → il giorno prima, questo → quello. Passivo: essere nello stesso tempo del verbo attivo + participio. || Indirekte Rede in der Vergangenheit: Präsens → imperfetto, Futur → condizionale passato, passato prossimo → trapassato, Imperativ → di + Infinitiv; domani → il giorno dopo, ieri → il giorno prima, questo → quello. Passiv: essere in der Zeit des aktiven Verbs + Partizip.
 

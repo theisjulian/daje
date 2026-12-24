@@ -515,6 +515,86 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   assert.ok(n >= 5, 'Deixis-Sätze gefunden: ' + n);
   console.log('D14-01 Umformungen: reject/require geprüft (' + n + ' Deixis-Sätze, Passiv mit Agens, Pronomen) passed.');
 }
+// Build 15 (L15-01): Umformungen werten richtige Varianten nicht als falsch. Für ALLE Sätze mit reject/require/hint werden
+// aus der Musterlösung Varianten erzeugt (Elision ja/nein, vorgezogene Zeitangabe, l’indomani/il giorno precedente) –
+// alle müssen bestehen; ohne Pflichtteil bzw. mit dem ersetzten Nomen müssen sie scheitern.
+{
+  const { completionCheck } = require('../' + dir + '/content-contract.js');
+  const TIME = ['stasera', 'la domenica', 'ogni lunedì', 'ogni anno', 'a dicembre', 'in passato', 'oggi', 'il giorno dopo', 'il giorno prima'];
+  const cap = t => t.charAt(0).toLocaleUpperCase() + t.slice(1);
+  const varianten = m => {
+    const v = new Set([m]);
+    for (const x of [...v]) {
+      v.add(x.replace(/\b([Ll])[’'](?=[aeiouhAEIOUH])/g, (_, l) => (l === 'L' ? 'Lo ' : 'lo ')));
+      v.add(x.replace(/\b([Ll])[’'](?=[aeiouhAEIOUH])/g, (_, l) => (l === 'L' ? 'La ' : 'la ')));
+      v.add(x.replace(/\b([Ll])([oa]) (?=[aeiouh])/g, '$1’'));
+    }
+    for (const x of [...v]) {
+      v.add(x.replace(/il giorno dopo/g, 'l’indomani').replace(/il giorno prima/g, 'il giorno precedente'));
+      if (/^(sì|no)\b/i.test(x)) continue;
+      for (const t of TIME) {
+        const mm = x.match(new RegExp('^(.*\\S)\\s+' + t + '([.!?]?)$', 'i'));
+        if (mm && !/\bche\b/.test(mm[1])) v.add(cap(t) + ' ' + mm[1].charAt(0).toLocaleLowerCase() + mm[1].slice(1) + mm[2]);
+      }
+    }
+    return [...v];
+  };
+  let n = 0, nv = 0;
+  const fehler = [];
+  for (const f of fs.readdirSync('../grundstock/grammar').filter(f => f.endsWith('.json'))) {
+    const x = validatePackage(JSON.parse(fs.readFileSync('../grundstock/grammar/' + f, 'utf8'))).value;
+    for (const q of x.questions.filter(q => q.type === 'sentence_completion'))
+      for (const s of q.items) {
+        if (!s.reject && !s.require && !s.hint) continue;
+        n++;
+        const muster = [s.modelAnswer || s.acceptedAnswers[0]].flatMap(m => {
+          const [haupt, anche] = m.split(/\s*\(Anche:?\s*/);
+          return [...haupt.split(' / '), ...(anche && /\s/.test(anche.replace(/\)\s*$/, '').trim()) && /^[A-ZÀ-Ü]/.test(anche) ? [anche.replace(/\)\s*$/, '')] : [])];
+        });
+        for (const m of muster)
+          for (const v of varianten(m.trim())) {
+            nv++;
+            const r = completionCheck(s, v);
+            if (!r.ok) fehler.push(x.id + ' ' + s.id + ': richtige Variante abgelehnt «' + v + '» ' + JSON.stringify(r));
+          }
+        const m0 = muster[0].trim();
+        for (const w of s.reject || []) if (completionCheck(s, m0.replace(/[.!?]$/, '') + ' ' + w).ok) fehler.push(x.id + ' ' + s.id + ': ersetztes Wort «' + w + '» nicht erkannt');
+        for (const r of s.require || []) {
+          const alt = r.split('|').find(a => m0.includes(a));
+          if (alt && completionCheck(s, m0.replace(alt, ' ').replace(/\s+/g, ' ')).ok) fehler.push(x.id + ' ' + s.id + ': fehlender Pflichtteil «' + alt + '» nicht erkannt');
+        }
+      }
+  }
+  assert.deepEqual(fehler, [], fehler.join('\n'));
+  assert.ok(n >= 130 && nv >= 170, n + ' Sätze, ' + nv + ' Varianten');
+  // Die konkreten Fälle aus Runde 15 (lernende-ui, umf/ergebnis.tsv)
+  const g = id => validatePackage(JSON.parse(fs.readFileSync('../grundstock/grammar/' + id + '.json', 'utf8'))).value.questions.flatMap(q => q.items || []);
+  const satz = (id, start) => g(id).find(s => s.start.includes(start));
+  const ok = (id, start, a) => completionCheck(satz(id, start), a).ok;
+  assert.ok(ok('g-ecco3-indiretto-passato-m2', 'Domani partiremo', 'l’indomani sarebbero partiti presto'));
+  assert.ok(ok('g-ecco3-indiretto-passato-m2', 'Domani partiremo', "sarebbero partiti presto l'indomani"));
+  assert.ok(!ok('g-ecco3-indiretto-passato-m2', 'Domani partiremo', 'domani sarebbero partiti presto'));
+  assert.ok(ok('g-it12-grammatica-m2', 'giovane ingegnere', 'Questa app è stata inventata da un ingegnere giovane'));
+  assert.ok(!ok('g-it12-grammatica-m2', 'giovane ingegnere', 'Questa app è stata inventata un ingegnere giovane'), 'ohne da bleibt falsch');
+  assert.ok(ok('g-ecco2-participio-pronomi-m2', 'hanno preso il tram', 'Sì, lo hanno preso'));
+  assert.ok(ok('g-ecco2-participio-pronomi-m2', 'chiamato la prof', 'Sì, la abbiamo chiamata'));
+  assert.ok(ok('g-ecco2-pronomi-testo-m2', 'ai nonni', 'Telefono loro la domenica'));
+  assert.ok(ok('g-ecco2-pronomi-testo-m2', 'ai nonni', 'La domenica gli telefono'));
+  assert.ok(!ok('g-ecco2-pronomi-testo-m2', 'ai nonni', 'Gli telefono'), 'la domenica fehlt');
+  assert.ok(ok('g-ecco2-pronomi-testo-m2', 'le foto', 'Stasera le carico'));
+  assert.ok(ok('g-ecco2-pronomi-testo-m2', 'in biblioteca', 'Ogni lunedì ci vado'));
+  assert.ok(ok('g-ecco2-ci-ne-s3', 'tre giorni', 'Ci siamo rimasti per tre giorni'));
+  assert.ok(!ok('g-it11-causativi-m2', 'guidare tuo fratello', 'No, non gli lascio guidare'), 'gli statt lo bleibt falsch');
+  assert.ok(!ok('g-it11-causativi-m2', 'le foto a Giulia', 'Sì, gliele faccio vedere a Giulia'), 'Nomen bleibt stehen');
+  // Grenzfälle (grammatisch richtig → angenommen): kombinierte Pronomen, Tempuswechsel im Passiv, „a lui“
+  assert.ok(ok('g-ecco1-pronomi-indiretti-2-s3', 'Do il libro a Sara', 'Glielo do'));
+  assert.ok(ok('g-ecco1-pronomi-indiretti-2-s3', 'Preparo la cena', 'Gliela preparo'));
+  assert.ok(ok('g-it12-grammatica-m2', 'Dante', 'La Divina Commedia è stata scritta da Dante'));
+  assert.ok(ok('g-it13-grammatica-s2', 'Questo libro', 'Luca ha detto che a lui piaceva quel libro'));
+  // Elision nur bei Umformungen: anderswo (Artikel üben) bleibt „lo amico“ ≠ „l’amico“
+  assert.equal(completionCheck({ start: '', acceptedAnswers: ['l’amico'] }, 'lo amico').ok, false);
+  console.log('L15-01 Umformungen: ' + n + ' Sätze, ' + nv + ' erzeugte richtige Varianten passed.');
+}
 // Build 14 (D14-09): Leseverstehen mit Ein-Wort-Antwort wird ausgewertet (short_answer / true_false), nicht mehr offen.
 {
   const { scoreAnswer } = require('../' + dir + '/content-contract.js');

@@ -133,7 +133,7 @@ function hbBody(q, t, sol) {
         .join('')}</tbody></table>`;
     }
     case 'sentence_completion':
-      return `<div class="hb-sc">${q.items.map((it, i) => `<div class="hb-sc-row"><b>${i + 1}</b><span>${esc(it.start)}</span><span class="gp ${sol ? 'filled' : ''}">${sol ? esc(it.modelAnswer || it.acceptedAnswers[0]) : ''}</span></div>`).join('')}</div>`;
+      return `<div class="hb-sc">${q.items.map((it, i) => `<div class="hb-sc-row"><b>${i + 1}</b><span>${rich(it.start)}</span><span class="gp ${sol ? 'filled' : ''}">${sol ? esc(it.modelAnswer || it.acceptedAnswers[0]) : ''}</span></div>`).join('')}</div>`;
     case 'open_answer':
       if (hbList(q)) {
         const L = hbList(q);

@@ -90,7 +90,8 @@
      "id": "s4",
      "start": "Mando una mail **al professore**. → …",
      "acceptedAnswers": [
-      "Gli mando una mail"
+      "Gli mando una mail",
+      "Gliela mando"
      ],
      "modelAnswer": "Gli mando una mail.",
      "reject": [
@@ -101,33 +102,43 @@
      "id": "s5",
      "start": "Carico **le foto** stasera. → …",
      "acceptedAnswers": [
-      "Le carico stasera"
+      "Le carico"
      ],
      "modelAnswer": "Le carico stasera.",
      "reject": [
       "foto"
+     ],
+     "require": [
+      "stasera"
      ]
     },
     {
      "id": "s6",
      "start": "Vado **in biblioteca** ogni lunedì. → …",
      "acceptedAnswers": [
-      "Ci vado ogni lunedì"
+      "Ci vado"
      ],
      "modelAnswer": "Ci vado ogni lunedì.",
      "reject": [
       "biblioteca"
+     ],
+     "require": [
+      "ogni lunedì"
      ]
     },
     {
      "id": "s7",
      "start": "Uso **la password** solo a casa. → …",
      "acceptedAnswers": [
-      "La uso solo a casa"
+      "La uso"
      ],
      "modelAnswer": "La uso solo a casa.",
      "reject": [
       "password"
+     ],
+     "require": [
+      "solo",
+      "a casa"
      ]
     },
     {
@@ -157,11 +168,15 @@
      "id": "s10",
      "start": "Telefono **ai nonni** la domenica. → …",
      "acceptedAnswers": [
-      "Gli telefono la domenica"
+      "Gli telefono",
+      "Telefono loro"
      ],
-     "modelAnswer": "Gli telefono la domenica.",
+     "modelAnswer": "Gli telefono la domenica. (Anche: Telefono loro la domenica.)",
      "reject": [
       "nonni"
+     ],
+     "require": [
+      "la domenica"
      ]
     }
    ]

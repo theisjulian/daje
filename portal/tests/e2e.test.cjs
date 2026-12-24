@@ -422,7 +422,7 @@ async function step(name, fn) {
       await dp.click(`#q-n9 .cat-row:has(input[data-part="${k}"]) .cat-opt:has-text("${c}")`);
     await dp.fill('#q-n10 textarea', 'Vado al parco con gli amici.');
     for (const [k, v] of [['g1', 'Torino'], ['g2', 'Castello'], ['g3', 'fame'], ['g4', 'gelateria']]) await dp.fill(`#q-n11 input[data-part="${k}"]`, v);
-    for (const [k, v] of [['z1', 'in Piazza Castello'], ['z2', 'al parco'], ['z3', 'alle sei']]) await dp.fill(`#q-n12 input[data-part="${k}"]`, v);
+    for (const [k, v] of [['z1', 'in Piazza Castello'], ['z2', 'al parco'], ['z3', 'alle sei']]) await dp.fill(`#q-n12 [data-part="${k}"]`, v);
     assert.equal(await dp.locator('#q-n11 .word-bank .wb-chip').count(), 6);
     assert.deepEqual(await dp.locator('.q-section').allTextContents(), ['Primo ascolto', 'Secondo ascolto', 'Terzo ascolto', 'Lessico e lingua', 'Dopo l’ascolto']);
     assert.match(await dp.textContent('#listen-answer-count'), /^31 \/ 31 beantwortet$/);

@@ -620,11 +620,42 @@
     }
     return false;
   }
+  /* Build 15 (L15-01): Bei Umformungen (Sätze mit reject/require/hint) zählt, was geübt wird, nicht die Schreibweise:
+     - Elision frei: „lo hanno preso“ = „l’hanno preso“, „la aspetto“ = „l’aspetto“ (nur Pronomen/Artikel lo/la vor Vokal oder h);
+     - Zeitverschiebung in der indirekten Rede gleichwertig: l’indomani / il giorno seguente / il giorno successivo = il giorno dopo,
+       il giorno precedente = il giorno prima;
+     - Agens im Passiv: „da un giovane ingegnere“ ist auch mit nachgestelltem Adjektiv erfüllt („da un ingegnere giovane“) –
+       gleiche Präposition (da/dal/dalla …), das Nomen (letztes Wort) folgt höchstens drei Wörter danach.
+     Andere Aufgaben (z. B. Artikel üben: „lo amico“ bleibt falsch) sind davon nicht betroffen. */
+  const ELIDE = /(^|[\s«"(])(lo|la) +(?=[aeiouhàèéìíòóù])/g;
+  const TIME_EQ = [[/\bl'indomani\b|\bil giorno (seguente|successivo)\b/g, 'il giorno dopo'], [/\bil giorno precedente\b/g, 'il giorno prima']];
+  function umfCanon(x) {
+    let s = normAnswer(x).replace(/\b(l|un|dall|all|dell|nell|sull|quell)' +/g, "$1'").replace(ELIDE, "$1l'");
+    for (const [re, to] of TIME_EQ) s = s.replace(re, to);
+    return s;
+  }
+  const DA_FORMS = ['da', 'dal', 'dallo', 'dalla', 'dall', 'dai', 'dagli', 'dalle'];
+  const toks = x => bare(x).split(/[\s']+/).filter(Boolean);
+  function agentIn(given, alt) {
+    const a = toks(alt);
+    if (a.length < 2 || !DA_FORMS.includes(a[0])) return false;
+    const head = a[a.length - 1], g = toks(given);
+    for (let i = 0; i < g.length; i++) {
+      if (g[i] !== a[0]) continue;
+      if (g.slice(i + 1, i + 5).includes(head)) return true;
+    }
+    return false;
+  }
   function completionCheck(it, given) {
-    const key = it.acceptedAnswers.some(a => containsKey(given, a, it.start));
-    const reject = (it.reject || []).find(w => wordIn(given, w)) || null;
-    const missing = (it.require || []).some(r => !String(r).split('|').some(alt => wordIn(given, alt.trim())));
-    return { ok: key && !reject && !missing, key, reject, missing };
+    const umf = !!(it.reject || it.require || it.hint);
+    const G = umf ? umfCanon(given) : given;
+    const C = umf ? umfCanon : x => x;
+    const key = it.acceptedAnswers.some(a => containsKey(G, C(a), it.start));
+    const reject = (it.reject || []).find(w => wordIn(G, C(w))) || null;
+    // missingPart: der erste fehlende Pflichtteil (für den passenden Tipp, nicht für die Bewertung)
+    const missingPart = (it.require || []).find(r => !String(r).split('|').some(alt => wordIn(G, C(alt.trim())) || agentIn(G, alt.trim()))) || null;
+    const missing = !!missingPart;
+    return { ok: key && !reject && !missing, key, reject, missing, missingPart };
   }
   function keyAt(given, key, start) {
     const negGiven = /(^|\s)non(\s|$)/.test(looseText(start || ''));

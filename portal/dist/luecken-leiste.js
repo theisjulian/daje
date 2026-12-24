@@ -16,7 +16,7 @@
  */
 (function () {
   'use strict';
-  const TXT = 'input[data-part]:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([readonly])';
+  const TXT = 'input[data-part]:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([readonly]), textarea.sc-input[data-part]:not([readonly])';
   const GAP = TXT + ', .gc';
   const ACCENTS = ['à', 'è', 'é', 'ì', 'ò', 'ù'];
   const ACCENT_NAMES = { à: 'a mit Gravis', è: 'e mit Gravis', é: 'e mit Akut', ì: 'i mit Gravis', ò: 'o mit Gravis', ù: 'u mit Gravis' };
@@ -131,7 +131,7 @@
     const q = x && x.questions.find(z => z.id === el.dataset.listenAnswer);
     const z = typeof wortZiel === 'function' ? wortZiel(q) : null;
     const n = wortZahl(el.value);
-    const t = z ? `${n} / ${z.min === z.max ? 'ca. ' + z.min : z.min + '–' + z.max} Wörter` : n === 1 ? '1 Wort' : n + ' Wörter';
+    const t = typeof wortZaehlerText === 'function' ? wortZaehlerText(n, z) : n === 1 ? '1 Wort' : n + ' Wörter';
     if (w.textContent !== t) w.textContent = t;
     const st = typeof wortStand === 'function' ? wortStand(n, z) : '';
     ['kurz', 'ok', 'lang'].forEach(k => w.classList.toggle('is-' + k, st === k));
