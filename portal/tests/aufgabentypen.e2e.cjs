@@ -136,7 +136,8 @@ const IN_PAGE = () => {
       case 'sentence_completion':
         return q.items.forEach(it => type(one('input[data-part]', i => i.dataset.part === it.id), W ? 'zzqx' : mode === 'model' && it.modelAnswer ? it.modelAnswer : it.acceptedAnswers[0]));
       case 'open_answer':
-        return type(one('textarea[data-listen-answer]'), W ? '' : 'Una risposta.');
+        // Build 13: zu kurze Texte gelten bei Schreibaufgaben mit Umfang nicht als abgegeben → Musterlösung (bzw. kurzer Satz)
+        return type(one('textarea[data-listen-answer]'), W ? '' : q.modelAnswer || 'Una risposta.');
       case 'short_answer':
         return type(one('input[data-listen-answer]'), W ? 'zzqx' : q.acceptedAnswers[0]);
       default:
@@ -146,7 +147,8 @@ const IN_PAGE = () => {
   /* Prüfung nach dem Lösen: Punktzahl und sichtbare Markierungen. */
   window.__check = () => {
     document.querySelector('#listening-form [type=submit]').click();
-    const r = lessonProgress().lastResult;
+    // Build 13: leere/zu kurze reine Schreibaufgabe → „Noch nicht fertig“, kein Ergebnis gespeichert
+    const r = lessonProgress().lastResult || { correct: 0, total: 0 };
     return {
       correct: r.correct,
       total: r.total,
@@ -391,7 +393,7 @@ async function solveReal1(page, q, how, mode) {
       }
       return;
     case 'open_answer':
-      return write(page.locator(`${F} textarea`), bad(0) ? 'Non lo so.' : 'Una risposta completa.');
+      return write(page.locator(`${F} textarea`), bad(0) ? 'Non lo so.' : q.modelAnswer || 'Una risposta completa.');
     case 'short_answer':
       return write(page.locator(`${F} input[data-listen-answer]`), bad(0) ? 'zzqx' : q.acceptedAnswers[0]);
   }
