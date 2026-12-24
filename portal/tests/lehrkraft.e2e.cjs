@@ -781,12 +781,13 @@ async function step(name, fn) {
       await q.evaluate(id => openListening(id, false), id);
       await q.click('#beamer-open');
       await q.waitForFunction(() => document.documentElement.classList.contains('is-beamer'));
+      // B14 (U14-05): der Beamer springt nach zwei Frames selbst zum Anfang (bei Lesetexten zum Text) – erst danach
+      // zu den Aufgaben scrollen, sonst überholt der Sprung das Scrollen und die Leiste (in der Form) ist noch nicht im Bild
+      await q.waitForTimeout(300);
       await q.evaluate(() => {
         const f = document.querySelector('#listening-form fieldset.q');
         scrollTo(0, f.getBoundingClientRect().top + scrollY - 200);
       });
-      // Beamer-Zoom und Sprung zur Aufgabe (B14) setzen sich erst nach einem Moment – erst dann messen
-      await q.waitForTimeout(400);
       const r = await q.evaluate(() => {
         const cb = document.querySelector('#listening-form .checkbar');
         const vis = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
@@ -796,7 +797,7 @@ async function step(name, fn) {
       });
       assert.ok(r.h <= 64, id + ': Leiste ' + r.h + ' px');
       assert.deepEqual([r.hint, r.kuerzel, r.btnInBar], [false, false, true], id + ' ' + JSON.stringify(r));
-      assert.ok(r.unten >= 0, 'Leiste ragt aus dem Bild');
+      assert.ok(r.unten >= 0, id + ': Leiste ragt aus dem Bild ' + JSON.stringify(r));
       // Hilfe „?“: dieselben Kürzel, nur für die Lehrkraft
       await q.click('.beamer-bar [data-beamer="hilfe"]');
       const t = await q.textContent('#beamer-hilfe');
