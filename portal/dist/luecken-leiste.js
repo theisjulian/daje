@@ -9,8 +9,8 @@
  *     Die Akzent-Tasten sind dieselben wie bei Verben und Wortschatz (verbs.js, data-vb-key / vbLastInput).
  *     Die aktive Lücke steht danach bei etwa 30 % der sichtbaren Höhe, damit die Angabe dahinter
  *     („(venire, condizionale)“) und die Zeile davor sichtbar bleiben.
- *  2. Fortschritt in der Korrigieren-Leiste (AL-08): „7 von 19 ausgefüllt“ bzw. „Lücke 3 von 19“, solange eine Lücke
- *     den Fokus hat. Antippen springt zur nächsten leeren Lücke. Bei offener Tastatur steht die Korrigieren-Leiste
+ *  2. Fortschritt in der Korrigieren-Leiste (AL-08): „7 von 19 ausgefüllt“ (Build 13: nur noch der Stand; die Position
+ *     „Lücke 3 von 19“ zeigt allein die Lücken-Leiste). Antippen springt zur nächsten leeren Lücke. Bei offener Tastatur steht die Korrigieren-Leiste
  *     nicht im Bild (body.kb-open); dann übernimmt die Lücken-Leiste.
  * Keine neuen Daten, keine neuen Speicherschlüssel: gezählt wird mit answerUnits() aus views.js.
  */
@@ -238,16 +238,16 @@
     }
     const x = typeof currentLesson === 'function' ? currentLesson() : null;
     const u = x && typeof answerUnits === 'function' ? answerUnits(x, lessonProgress()) : { done: gaps.filter(g => !isEmpty(g)).length, total: gaps.length };
-    const a = document.activeElement;
-    const inGap = a && a.closest && a.closest('#listening-form') && (isGap(a) || a.closest('.gc'));
-    const p = inGap ? posOf(isGap(a) ? a : a.closest('.gc').querySelector('.gc-o, .gc-pick') || a) : null;
-    const text = p ? `${p.kind} ${p.n} von ${p.m}` : `${u.done} von ${u.total} ausgefüllt`;
-    const short = p ? `${p.n} / ${p.m}` : `${u.done} / ${u.total}`;
+    // Build 13 (UI13-06): Die Korrigieren-Leiste zeigt nur den STAND („3 von 10 ausgefüllt“, immer mit Balken). Die
+    // POSITION („Lücke 6 von 10“) steht allein in der Lücken-Leiste über der Tastatur – vorher sah „6/10“ bei
+    // fokussierter Lücke aus wie der Stand.
+    const text = `${u.done} von ${u.total} ausgefüllt`;
+    const short = `${u.done} / ${u.total}`;
     const t = el.querySelector('.cb-prog-t');
     if (t.dataset.src !== text) {
       t.dataset.src = text;
       t.textContent = text;
-      el.querySelector('.cb-prog-s').textContent = p ? `${p.kind} ${short}` : `${short} ausgefüllt`;
+      el.querySelector('.cb-prog-s').textContent = `${short} ausgefüllt`;
       el.querySelector('.cb-prog-n').textContent = short.replace(/ \/ /, '\u202f/\u202f'); // nur die Zahl: iPhone-Leiste, große Schrift (UI12-12)
     }
     el.querySelector('i').style.width = (u.total ? Math.round((100 * u.done) / u.total) : 0) + '%';

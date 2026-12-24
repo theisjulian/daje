@@ -144,7 +144,9 @@ function ixOrderSave(box) {
 function ixMatchingHTML(x, q, parts, state) {
   const rights = seededOrder([...q.pairs.map(p => ({ id: p.id, text: p.right })), ...(q.distractors || []).map((t, i) => ({ id: 'x' + i, text: t }))], q.id);
   const used = new Set(q.pairs.map(p => (ownPart(parts, p.id) ? parts[p.id] : '')).filter(Boolean));
-  const chip = r => `<button type="button" class="ix-chip" data-ix-right="${esc(r.id)}">${rich(r.text)}</button>`;
+  // Build 13 (UI12-16): Text in eigener Zeile-Box, damit der Kartenstreifen sauber nach zwei Zeilen mit „…“ kürzt
+  // (Knöpfe selbst können in WebKit/Chromium nicht zeilenweise kürzen).
+  const chip = r => `<button type="button" class="ix-chip" data-ix-right="${esc(r.id)}"><span class="ix-chip-t">${rich(r.text)}</span></button>`;
   // Build 11 (AL-02): kurze Paare stehen auch auf dem Handy nebeneinander (Felder | Karten), lange über ein Blatt (blatt.js).
   const kurz = [...q.pairs.flatMap(p => [p.left, p.right]), ...(q.distractors || [])].every(t => plainRich(t).length <= 28);
   return `<p class="q-hint ix-hint-breit">Tippe eine Karte an und dann das passende Feld. Du kannst die Karten auch ziehen.</p><p class="q-hint ix-hint-schmal">Tippe auf ein Feld und wähle die passende Karte. Du kannst die Karten auch ziehen.</p>
@@ -504,6 +506,11 @@ window.dajeZoom = dajeZoom;
     d.ghost.hidden = false;
     d.under = under;
     document.querySelectorAll('.is-over').forEach(x => x.classList.remove('is-over'));
+    // am Bildschirmrand mitscrollen – auch über dem schlanken Übungskopf oder der Leiste (Build 13)
+    const kopf = document.getElementById('ex-kopf');
+    const oben = (kopf && !kopf.hidden ? kopf.getBoundingClientRect().bottom : 0) + 60;
+    if (e.clientY < oben) scrollBy(0, -14);
+    else if (e.clientY > innerHeight - 60) scrollBy(0, 14);
     if (!under) return;
     if (d.el.matches('[data-ix-item]')) {
       // Ordnen: live umstellen
@@ -529,9 +536,6 @@ window.dajeZoom = dajeZoom;
       const tgt = d.el.matches('[data-ix-word]') ? under.closest('input.gap') : under.closest('[data-ix-slot],[data-ix-zone="pool"]');
       if (tgt && d.box.contains(tgt)) tgt.classList.add('is-over');
     }
-    // am Bildschirmrand mitscrollen
-    if (e.clientY < 60) scrollBy(0, -14);
-    else if (e.clientY > innerHeight - 60) scrollBy(0, 14);
   }, { passive: false });
   const end = e => {
     if (!d) return;

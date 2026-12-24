@@ -15054,3 +15054,232 @@ body.ll-on { --mini-b: 136px; }
 /* 10. Große Schrift: Stapel-Knöpfe nie hinter der mitlaufenden Leiste (UI12-12) */
 html:has(body.in-uebung) { scroll-padding-bottom: 72px; }
 .vb-page .vb-card:has(#vb-form) { scroll-margin-top: calc(env(safe-area-inset-top) + 84px); }
+
+/* ===== Build 13 · Übung: eine untere Leiste, Fokus-Leiste, Lücken, Ordnen (7k-b13-uebung) =====
+ * views.js (focusNavHTML, submitLabelHTML, kb-open, Lückenbreite je Aufgabe), layout.js (Werkzeuge in der Fokus-Leiste,
+ * schlanker Kopf, Schreibfeld wächst mit, Ordnen „ganzer Satz“), luecken-leiste.js (Stand statt Position).
+ * Inhalt: 1. Ordnen: Grün/Rot je Satz, Sätze bis 3 Zeilen  2. Eine Leistenform (iPhone: Werkzeugleiste über die volle
+ *         Breite bis zum unteren Rand; iPad/Laptop: Kapsel)  3. Fokus-Leiste  4. Schreibfeld  5. große Schrift
+ *         6. schlanker Kopf (iPhone)  7. Kartenstreifen  8. Text ohne Leerzeichen (iPhone)
+ */
+
+/* 1. Ordnen (R13-02): Grün/Rot je Satz – die Regel „.sq .sq-line .sq-item“ (weißer Grund) war spezifischer als
+      .ix-chip.is-correct/.is-wrong. Dazu ✓/✕ wie bei Körben und Zuordnen. */
+.lesson-page .sq .sq-item:is(.is-correct, .is-wrong) { position: relative; }
+.lesson-page .sq .sq-line .sq-item.is-correct,
+.lesson-page .sq .sq-line .sq-item.is-correct:disabled { border-color: var(--ex-ok, var(--green)); background: color-mix(in srgb, var(--ex-ok, var(--green)) 14%, var(--glass-solid)); }
+.lesson-page .sq .sq-line .sq-item.is-wrong { border-color: var(--ex-bad, var(--red)); background: color-mix(in srgb, var(--ex-bad, var(--red)) 11%, var(--glass-solid)); }
+.lesson-page .sq .sq-line .sq-item:is(.is-correct, .is-wrong):not(.is-kept)::after {
+  content: '✓';
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--ex-ok, var(--green));
+  box-shadow: 0 0 0 2px var(--glass-solid);
+  pointer-events: none;
+}
+.lesson-page .sq .sq-line .sq-item.is-wrong:not(.is-kept)::after { content: '✕'; font-size: 10px; background: var(--ex-bad, var(--red)); }
+:root[data-theme='dark'] .lesson-page .sq .sq-line .sq-item:is(.is-correct, .is-wrong)::after { color: #111; }
+/* R13-15: In der Reihenfolge stehen die Sätze bis zu 3 Zeilen (vorher 2 mit „…“ – gerade die Frage, die die
+   Reihenfolge entscheidet, fehlte). Ist einer länger: „Ganze Sätze zeigen“ unter der Reihenfolge (layout.js). */
+.lesson-page .sq .sq-line .sq-text { -webkit-line-clamp: 3; line-clamp: 3; }
+.lesson-page .sq.sq-auf .sq-line .sq-text { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+.lesson-page .sq > .sq-mehr {
+  display: block;
+  min-height: 44px;
+  margin: 0 0 0 auto;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lesson-page .sq > .sq-mehr[hidden],
+.lesson-page .sq > .sq-mehr [hidden] { display: none; }
+
+/* 2. Eine Leistenform (UI13-06, R13-05, UI13-05). iPhone hochkant: Korrigieren- bzw. Fokus-Leiste sind EINE
+      Werkzeugleiste über die volle Breite, bündig am unteren Rand (wie die iOS-Werkzeugleiste) – unter ihr liegt kein
+      sichtbarer, halb verdeckter Inhalt mehr, den man antippen will und dabei „Antworten korrigieren“ trifft.
+      Raster: [Werkzeuge] · Zähler (Stand mit Balken) bzw. Position · [Hauptaktion], eine Zeile. */
+@media (max-width: 699px) {
+  :root[data-skin] body.in-uebung .lesson-page #listening-form > :is(.checkbar:not([hidden]), .focus-nav) {
+    position: sticky;
+    bottom: 0 !important;
+    z-index: 6;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 12px calc(-1 * var(--ex-rand-r, 14px)) 16px calc(-1 * var(--ex-rand-l, 14px));
+    padding: 4px max(10px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+    border: 0;
+    border-top: 0.5px solid var(--hairline, #0002);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--glass-solid, #fff) 92%, transparent);
+    -webkit-backdrop-filter: saturate(1.6) blur(20px);
+    backdrop-filter: saturate(1.6) blur(20px);
+    box-shadow: 0 -10px 24px -18px rgb(20 16 48 / 0.35);
+    text-align: left;
+    transform: none;
+  }
+  :root[data-skin] body.in-uebung.kb-open .lesson-page #listening-form > :is(.checkbar, .focus-nav) { position: static !important; }
+  #listening-form.focus:not(.at-end) > .checkbar { display: none !important; }
+  /* Hauptaktion nimmt den Rest der Zeile, nie eine eigene Zeile (UI13-05: „width: 100%“ älterer Regeln) */
+  :root[data-skin] body.in-uebung .lesson-page #listening-form > .checkbar > .button {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 0 0 auto;
+    min-height: 44px;
+    padding-inline: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :root[data-skin] body.in-uebung .lesson-page #listening-form > .checkbar .cb-prog { flex: 0 1 auto; min-width: 44px; padding-inline: 6px 4px; }
+  :root[data-skin] body.in-uebung .lesson-page #listening-form > .checkbar .ex-werkzeuge,
+  :root[data-skin] body.in-uebung .lesson-page #listening-form > .focus-nav .ex-werkzeuge { gap: 2px; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; position: static; width: auto; }
+  :root[data-skin] body.in-uebung .lesson-page #listening-form > :is(.checkbar, .focus-nav) .ex-wz { width: 44px; padding: 0; }
+  /* iPhone: Zahl „3 / 10“ über dem Balken (Stand), Satz für VoiceOver */
+  body.in-uebung .lesson-page #listening-form > .checkbar .cb-prog-s { display: none !important; }
+  body.in-uebung .lesson-page #listening-form > .checkbar .cb-prog-n { display: block; }
+  body.in-uebung .lesson-page #listening-form > .checkbar .cb-prog-bar { min-width: 32px; }
+  /* Nach dem Korrigieren steht kein Knopf mehr unten (die Hauptaktion steht im Ergebnis) – Seite endet normal */
+  html:has(body.in-uebung) { scroll-padding-bottom: calc(var(--ex-leiste-h, 64px) + 16px); }
+  /* Mitlaufende Leiste: Platz unter dem letzten Element, damit nichts dauerhaft darunter liegt */
+  body.in-uebung .lesson-page #listening-form > fieldset.q:last-of-type { scroll-margin-bottom: calc(var(--ex-leiste-h, 64px) + 16px); }
+  body.in-uebung .lesson-page #listening-form :is(input, textarea, .gc-o, .gc-pick, [data-ix-slot], .cat-row, label.opt) { scroll-margin-bottom: calc(var(--ex-leiste-h, 64px) + 16px); }
+}
+/* Mit offener Tastatur übernimmt die Lücken-Leiste (eigene Taste „Text“): keine zweite ≡-Taste (UI13-13) */
+body.ll-on #listening-form > .checkbar .ex-werkzeuge { display: none; }
+
+/* 3. Fokus-Modus (UI13-02): Die Aufgaben-Navigation ist selbst die mitlaufende untere Leiste. Keine freie Kapsel mehr,
+      die Antworten, Sprecher- oder Kategorie-Knöpfe verdeckt. [≡][💡] ‹ Aufgabe 2 von 6 [Weiter] */
+#listening-form.focus:not(.at-end) > .focus-nav {
+  position: sticky;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 14px;
+  padding: 4px;
+  border-radius: 20px;
+  border: 0.5px solid var(--hairline, #0002);
+  background: color-mix(in srgb, var(--glass-solid, #fff) 92%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  backdrop-filter: saturate(1.6) blur(18px);
+  box-shadow: 0 1px 1px rgb(48 30 110 / 0.04), 0 16px 36px -18px rgb(48 30 110 / 0.35);
+}
+#listening-form.focus > .focus-nav { display: flex; align-items: center; gap: 6px; }
+#listening-form.focus > .focus-nav .ex-werkzeuge { order: 0; }
+#listening-form.focus > .focus-nav .fn-prev { flex: none; justify-self: auto; min-width: 44px; min-height: 44px; padding: 0 12px; }
+#listening-form.focus > .focus-nav .fn-pfeil { font-size: 24px; line-height: 1; margin-right: 6px; }
+#listening-form.focus > .focus-nav .focus-count { flex: 1 1 auto; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+#listening-form.focus > .focus-nav [data-focus='next'] { flex: none; min-width: 112px; min-height: 44px; margin-left: auto; }
+#listening-form.focus > .focus-nav [data-focus='next'][hidden] { display: none; }
+#listening-form.focus.at-end > .focus-nav { margin: 6px 0 10px; }
+#listening-form.focus > .focus-nav .fn-kurz { display: none; }
+@media (max-width: 699px) {
+  /* iPhone: ‹ nur als Pfeil (Name „Zurück“ bleibt), Position kurz „2 von 6“ */
+  #listening-form.focus > .focus-nav .fn-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #listening-form.focus > .focus-nav .fn-prev { width: 44px; padding: 0; }
+  #listening-form.focus > .focus-nav .fn-pfeil { margin: 0; font-size: 28px; }
+  #listening-form.focus > .focus-nav .fn-lang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #listening-form.focus > .focus-nav .fn-kurz { display: inline; }
+  #listening-form.focus > .focus-nav [data-focus='next'] { min-width: 96px; padding-inline: 16px; }
+  #listening-form.focus.at-end > .focus-nav { position: static; margin: 4px 0 0; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Eng (große Schrift, layout.js misst): dichter, „Weiter“ ohne Mindestbreite – die Position bleibt lesbar */
+#listening-form.focus > .focus-nav.fn-eng { gap: 2px; padding-inline: 6px; }
+#listening-form.focus > .focus-nav.fn-eng [data-focus='next'] { min-width: 0; padding-inline: 12px; }
+#listening-form.focus > .focus-nav.fn-eng .ex-werkzeuge { gap: 0; }
+@media (min-width: 700px) {
+  #listening-form.focus > .focus-nav .ex-werkzeuge .ex-wz { padding: 0 14px 0 11px; }
+  #listening-form.focus > .focus-nav .ex-werkzeuge .ex-wz-t { display: inline; }
+}
+
+/* 4. Schreibfeld (UI13-03): Solange man schreibt, läuft die Leiste nicht mit (sie lag am Laptop über den letzten Zeilen
+      und der Schreibmarke); das Feld wächst mit dem Text (layout.js), man scrollt nie im Feld. */
+:root[data-skin] body.in-uebung .lesson-page #listening-form:has(textarea:focus) > :is(.checkbar, .focus-nav) { position: relative !important; bottom: auto !important; }
+#listening-form textarea[data-listen-answer] { scroll-margin-bottom: 24px; overflow-y: hidden; resize: none; }
+
+/* 5. Große Schrift (UI13-12): eine Zeile – passt „Antworten korrigieren“ nicht (layout.js misst, .cb-eng), steht
+      „Korrigieren“ da (Name für VoiceOver bleibt lang); Werkzeuge bleiben Symbole mit 44 px. */
+#listening-form .checkbar .cb-kurz { display: none; }
+#listening-form .checkbar.cb-eng .cb-lang { display: none; }
+#listening-form .checkbar.cb-eng .cb-kurz { display: inline; }
+
+/* 6. Schlanker Kopf (UI13-11, iPhone): ‹ Titel und 2-px-Fortschritt unter der Statusleiste, sobald der Titel aus dem
+      Bild ist (layout.js). Mitlaufende Streifen oben (Wortkasten, Karten) rücken darunter. */
+.ex-kopf {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: calc(44px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px)) 0 max(4px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--glass-solid, #fff) 90%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(20px);
+  backdrop-filter: saturate(1.6) blur(20px);
+  border-bottom: 0.5px solid var(--hairline, #0002);
+  font-size: calc(16px * min(var(--text-zoom, 1), 1.2));
+}
+.ex-kopf[hidden] { display: none; }
+.ex-kopf-zurueck { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--blue); font-size: 30px; line-height: 1; cursor: pointer; }
+.ex-kopf-zurueck[hidden] { display: none; }
+.ex-kopf-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; color: var(--label); }
+.ex-kopf-bar { position: absolute; left: 0; right: 0; bottom: -0.5px; height: 2px; background: transparent; }
+.ex-kopf-bar i { display: block; height: 100%; background: var(--blue); transition: width 0.2s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .ex-kopf:not([hidden]) { animation: ex-kopf-rein 0.18s ease-out both; }
+}
+@keyframes ex-kopf-rein { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .ex-kopf-bar i { transition: none; } }
+body.kb-open .ex-kopf, body:has(dialog[open]) .ex-kopf, html.is-beamer .ex-kopf { display: none; }
+/* Statusleisten-Streifen der App liegt dann im Kopf (nicht doppelt) */
+html.native-app.ex-kopf-an body::after { opacity: 0; }
+:root.ex-kopf-an { --ix-top: calc(max(var(--ix-oben, 0px), env(safe-area-inset-top, 0px)) + 52px); }
+html.ex-kopf-an:has(body.in-uebung) { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 56px); }
+@media (min-width: 700px) { .ex-kopf { display: none !important; } }
+
+/* 7. Kartenstreifen (UI12-16/UI13-15): höchstens zwei Zeilen mit „…“ – die Karte wurde in der Zeile gestreckt, dann
+      schaute ein Viertel der dritten Zeile heraus. Höhe auf zwei Zeilen begrenzen, Karten oben bündig. */
+.lesson-page .mt.is-streifen > .mt-pool { align-items: flex-start; }
+:root[data-skin] .lesson-page .mt.is-streifen > .mt-pool .ix-chip { display: block; align-self: flex-start; }
+.lesson-page .mt.is-streifen > .mt-pool .ix-chip-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+
+/* 8. Text ohne Leerzeichen (R13-17): auf dem iPhone kein Abtippen von 170 Wörtern, sondern Wortgrenzen im Kopf finden
+      und mit der Lösung vergleichen (views.js .oa-handy). Ab 700 px unverändert mit Schreibfeld. */
+.lesson-page .oa-handy { display: none; }
+@media (max-width: 699px) {
+  .lesson-page fieldset.q:has(.oa-handy) .answer-field { display: none; }
+  .lesson-page .oa-handy { display: block; }
+  .lesson-page .oa-handy > p { margin: 0 0 8px; color: var(--label-2); font-size: 15px; line-height: 1.45; }
+  .lesson-page .oa-handy details { border-radius: 14px; border: 0.5px solid var(--hairline, #0002); background: var(--glass-solid, #fff); padding: 0 14px; }
+  .lesson-page .oa-handy summary { display: flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--blue); cursor: pointer; list-style: none; }
+  .lesson-page .oa-handy summary::-webkit-details-marker { display: none; }
+  .lesson-page .oa-handy details > p { margin: 0 0 12px; line-height: 1.6; }
+  /* Nur diese eine Aufgabe: Korrigieren hätte nichts zu prüfen – keine Leiste ohne Funktion */
+  :root[data-skin] body.in-uebung .lesson-page #listening-form:has(.oa-handy):not(:has(fieldset.q ~ fieldset.q)) > .checkbar { display: none !important; }
+}

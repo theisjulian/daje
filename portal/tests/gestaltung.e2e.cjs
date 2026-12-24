@@ -641,7 +641,7 @@ async function step(name, fn) {
     assert.equal(await page.locator('#ex-kapseln').count(), 0, 'alte Kapsel noch da');
     await page.evaluate(() => document.querySelector('#listening-form fieldset.q').scrollIntoView({ block: 'start' }));
     await page.waitForTimeout(300);
-    const k = await page.evaluate(() => { const b = document.querySelector('[data-ex-blatt="text"]'); const k = b.getBoundingClientRect(); return { k: !b.hidden, kh: k.height, kw: k.width, in: !!b.closest('#listening-form .checkbar, #listening-form > .ex-werkzeuge.is-frei') }; });
+    const k = await page.evaluate(() => { const b = document.querySelector('[data-ex-blatt="text"]'); const k = b.getBoundingClientRect(); return { k: !b.hidden, kh: k.height, kw: k.width, in: !!b.closest('#listening-form .checkbar, #listening-form > .focus-nav') }; });
     assert.ok(k.k && k.kh >= 44 && k.kw >= 44 && k.in, 'Werkzeug „Text“ fehlt: ' + JSON.stringify(k));
     await page.click('[data-ex-blatt="text"]');
     await page.waitForTimeout(200);
@@ -771,7 +771,8 @@ async function step(name, fn) {
       r.bs.forEach(b => assert.ok(b.w >= 44 && b.h >= 44 && b.ctl === 'ex-blatt' && b.name, 'Knopf: ' + JSON.stringify(b)));
       assert.ok(r.vorFuss, 'Werkzeuge erst nach der Fußzeile in der Fokusreihenfolge');
       // Leiste einzeilig, nichts abgeschnitten
-      const l = await page.evaluate(() => { const bar = document.querySelector('#listening-form .checkbar'); const k = bar.querySelector('.button').getBoundingClientRect(); const b = bar.getBoundingClientRect(); const n = bar.querySelector('.cb-prog-n'); return { h: b.height, kr: k.right, br: b.right, nOk: n.scrollWidth <= n.clientWidth + 1 && n.checkVisibility() }; });
+      const l = await page.evaluate(() => { const bar = document.querySelector('#listening-form .checkbar'); const k = bar.querySelector('.button').getBoundingClientRect(); const b = bar.getBoundingClientRect(); const n = bar.querySelector('.cb-prog-n'); return { h: b.height - parseFloat(getComputedStyle(bar).paddingBottom) + 4, kr: k.right, br: b.right, nOk: n.scrollWidth <= n.clientWidth + 1 && n.checkVisibility() }; });
+      // Build 13: Leiste reicht bis zum unteren Rand (Innenabstand = sicherer Bereich); gezählt wird die Bedienzeile
       assert.ok(l.h < 60 && l.kr <= l.br + 0.5 && l.nOk, `${vp.width}: Leiste ${JSON.stringify(l)}`);
       await page.waitForTimeout(300);
       await page.evaluate(() => (window.__cls = 0)); // nur das Scrollen zählt
