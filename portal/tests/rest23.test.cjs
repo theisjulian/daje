@@ -99,7 +99,9 @@ const typografisch = id => ok(!/'/.test(JSON.stringify({ r: byId(id).reading || 
   ok(p170.catalog.grade === 11 && p170.sources.some(s => /title=San_Marco_1&oldid=149819997/.test(s.url || '')), '170: San Marco 1 (oldid)');
   ok(!/Sputnik/.test(p170.questions[0].text), '170: kein Sputnik-Text mehr (steht in Kl. 12, 171)');
   const q170 = p170.questions[0];
-  wortlaut(q170.text, q170.gaps, FX.sanmarco1.text, '170');
+  // Build 25 (N25-10): Angleichungsfehler des Originals („L’Italia è così diventato“) korrigiert und in der Quellenzeile genannt
+  ok(/è così diventato/.test(FX.sanmarco1.text) && /Concordanza corretta/.test(p170.sources[1].citation), '170: Korrektur diventato → diventata benannt');
+  wortlaut(q170.text, q170.gaps, FX.sanmarco1.text.replace('è così diventato', 'è così diventata'), '170');
   ok(sc(q170, Object.fromEntries(q170.gaps.map(g => [g.id, g.answer]))).got === q170.gaps.length, '170: richtige Lösungen zählen');
   for (const g of q170.gaps) {
     ok(g.options.length === 3 && new Set(g.options).size === 3 && g.options.includes(g.answer), '170/' + g.id + ': drei verschiedene Optionen');
@@ -191,7 +193,7 @@ const OFFEN = [
   const p = byId('g-it12-lessico-s2');
   ok(p.catalog.grade === 12, 'ISPRA: Kl. 12');
   const s = p.sources.find(x => x.kind === 'external');
-  ok(s.url === FX.ispra.url && /CC BY 4\.0/.test(s.citation) && /Note legali/.test(s.citation) && /11\. Dezember 2025/.test(s.citation) && /Foto der Seite wird nicht übernommen/.test(s.citation), 'ISPRA: Quelle, Lizenz, Datum, kein Bild');
+  ok(s.url === FX.ispra.url && /CC BY 4\.0/.test(s.citation) && /Note legali/.test(s.citation) && /Dezember 2025/.test(s.citation) && !/11\. Dezember/.test(s.citation) && /Foto der Seite wird nicht übernommen/.test(s.citation), 'ISPRA: Quelle, Lizenz, Datum, kein Bild');
   ok(!p.media && !/<img|\.jpe?g|\.png/i.test(JSON.stringify(p)), 'ISPRA: keine Bildwiedergabe');
   wortlaut(p.reading.text, [], FX.ispra.text, 'ISPRA', z => /^Presentata l’edizione 2025/.test(z));
   const tq = p.questions.find(q => q.type === 'table_fill');

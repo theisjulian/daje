@@ -66,8 +66,8 @@
     "nemmeno",
     "altrimenti"
    ],
-   "explanation": "«ad esempio»: introduce un caso concreto (il titolare dei diritti può essere l’editore). «purché siano rispettate»: condizione, con il congiuntivo. «finché vengono rispettati»: durata, con l’indicativo («purché» qui non va, perché vuole il congiuntivo). «da una parte … dall’altra»: due poli opposti. «In sostanza» e «dunque» riassumono e concludono. «la seconda, invece»: contrasto con «la prima parte». «tuttavia»: le licenze sono state ritirate, ma restano consultabili (concessione).",
-   "explanationHelp": "ad esempio = zum Beispiel; purché + congiuntivo = vorausgesetzt, dass; finché + Indikativ = solange; da una parte … dall’altra = einerseits … andererseits; in sostanza / dunque = im Grunde / also; invece = dagegen; tuttavia = trotzdem, jedoch. Bei „mentre“ und „tuttavia“ zählt auch „invece“.",
+   "explanation": "«ad esempio»: introduce un caso concreto (il titolare dei diritti può essere l’editore). «purché siano rispettate»: condizione, con il congiuntivo. «finché vengono rispettati»: durata, con l’indicativo («purché» qui non va, perché vuole il congiuntivo). «da una parte … dall’altra»: due poli opposti. «In sostanza» e «dunque» riassumono e concludono: qui si possono scambiare. «la seconda, invece»: contrasto con «la prima parte» (va bene anche «tuttavia»). «tuttavia»: le licenze sono state ritirate, ma restano consultabili (concessione).",
+   "explanationHelp": "ad esempio = zum Beispiel; purché + congiuntivo = vorausgesetzt, dass; finché + Indikativ = solange; da una parte … dall’altra = einerseits … andererseits; in sostanza / dunque = im Grunde / also; invece = dagegen; tuttavia = trotzdem, jedoch. In sostanza und dunque sind hier austauschbar (beide zählen an beiden Stellen). Bei „mentre“ und „tuttavia“ zählt auch „invece“, bei „invece“ auch „tuttavia“.",
    "text": "Le licenze Creative Commons […] sono delle licenze di diritto d’autore, e si possono applicare a qualsiasi opera da esso tutelata. Una licenza Creative Commons è un contratto ed il presupposto fondamentale per poterla utilizzare è di essere titolari di tutti i diritti o di avere una esplicita autorizzazione/richiesta dal titolare dei diritti ([[g1]] l’editore). […] CC permette all’autore di scegliere le modalità di utilizzo (per esempio può permettere solo un uso non commerciale di una determinata opera) e protegge le persone che usano o diffondono un’opera di altri dalla preoccupazione di infrangere il diritto d’autore, [[g2]] siano rispettate le condizioni specificate dall’autore stesso nella licenza.\nVi sono diversi tipi di Creative Commons. […] Furono [[g3]] messe in rete il 16 dicembre 2002 da Creative Commons (CC), un’organizzazione non a scopo di lucro statunitense fondata nel 2001 da Lawrence Lessig, professore di diritto all’Harvard University.\nQueste licenze si ispirano al modello copyleft già diffuso negli anni precedenti in ambito informatico e possono essere applicate a tutti i tipi di opere dell’ingegno. [[g4]] rappresentano una via di mezzo tra copyright completo (full-copyright) e pubblico dominio (public domain): [[g5]] la protezione totale realizzata dal modello all rights reserved («tutti i diritti riservati») e [[g6]] no rights reserved («assenza totale di diritti»), basandosi [[g7]] sul concetto some rights reserved («alcuni diritti riservati») […].\nLe licenze Creative Commons, giunte nel novembre 2013 alla versione 4.0, sono idealmente strutturate in due parti: la prima parte indica le libertà concesse dall’autore per la propria opera; la seconda, [[g8]], espone le condizioni di utilizzo dell’opera stessa.\n[…] Combinandole si ottengono sedici possibili combinazioni, di cui undici sono licenze CC valide, [[g9]] le altre cinque non lo sono. […] Delle undici combinazioni valide, le cinque che non presentano la clausola BY (Attribution) sono state ritirate perché richieste da meno del 3% degli utenti; rimangono [[g10]] disponibili per la consultazione sul sito di Creative Commons.\n[…] I diritti di condividere e/o modificare l’opera non sono revocabili dal licenziante [[g11]] vengono rispettati i termini della licenza.",
    "gaps": [
     {
@@ -91,7 +91,8 @@
     {
      "id": "g4",
      "acceptedAnswers": [
-      "In sostanza"
+      "In sostanza",
+      "Dunque"
      ]
     },
     {
@@ -109,13 +110,15 @@
     {
      "id": "g7",
      "acceptedAnswers": [
-      "dunque"
+      "dunque",
+      "in sostanza"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "invece"
+      "invece",
+      "tuttavia"
      ]
     },
     {

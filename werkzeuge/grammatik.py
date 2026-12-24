@@ -62,7 +62,8 @@ def slug(s):
 
 
 def alts(s):
-    return [a.strip() for a in s.split('/') if a.strip()]
+    # Build 25: „\/“ = Schrägstrich in einer Lösung (z. B. „214,4 euro\/abitante“), sonst trennt „/“ die Varianten
+    return [a.strip().replace('\\/', '/') for a in re.split(r'(?<!\\)/', s) if a.strip()]
 
 
 class Q:

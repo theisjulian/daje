@@ -21,7 +21,7 @@
    "kind": "external",
    "url": "https://it.wikipedia.org/w/index.php?title=Museo_egizio_(Torino)&oldid=153514022",
    "rights": "cleared",
-   "citation": "Text nach: Voce „Museo egizio (Torino)“ (Einleitung und Abschnitt „Storia“). Wikipedia (it.wikipedia.org), Version 153514022 vom 24.11.2026: https://it.wikipedia.org/w/index.php?title=Museo_egizio_(Torino)&oldid=153514022, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe und Anführungszeichen typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Verbformen des Originals, die Angaben in Klammern sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "citation": "Text nach: Voce „Museo egizio (Torino)“ (Einleitung und Abschnitt „Storia“). Wikipedia (it.wikipedia.org), Version 153514022 vom 24.11.2026: https://it.wikipedia.org/w/index.php?title=Museo_egizio_(Torino)&oldid=153514022, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe und Anführungszeichen typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Verbformen des Originals, die Angaben in Klammern sind eigene; die Formen im passato remoto stehen als Text da (Kl. 11: nur erkennen). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
    "meta": {
     "url": "https://it.wikipedia.org/w/index.php?title=Museo_egizio_(Torino)&oldid=153514022",
     "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
@@ -59,23 +59,16 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo dell’enciclopedia con le forme verbali adatte (passivo, participio, gerundio, trapassato). Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Lexikontext mit den passenden Verbformen (Passiv, Partizip, Gerundium, trapassato). Beachte die Angaben in Klammern.",
-   "explanation": "Il participio si accorda con il nome: «tavoletta … acquistata», «reperti, in parte esposti». Passivo: essere o venire + participio; il participio si accorda con il soggetto («tutto il materiale fu inviato», «La raccolta … venne posta», «il museo è stato inserito», «Alcuni di questi interventi … sono stati realizzati»). Nei tempi composti si usa solo essere: «è stato inserito». «aveva offerto»: azione anteriore al rifiuto di Parigi (trapassato prossimo). Gerundio: «seguendo il parere», «ottenendo così nuove acquisizioni».",
-   "explanationHelp": "Partizip angleichen (tavoletta acquistata, reperti esposti). Passiv = essere/venire + Partizip, angeglichen an das Subjekt; in zusammengesetzten Zeiten nur essere (è stato inserito, sono stati realizzati). aveva offerto = Vorvergangenheit. Gerundium: seguendo, ottenendo. Im passato remoto zählen fu und venne.",
-   "text": "Il primo oggetto che diede origine a una collezione di reperti, primo nucleo di quello che diventerà il museo, fu la Mensa isiaca, tavoletta bronzea giunta a Torino intorno al 1630 [[g1]] (acquistare, participio passato) da Carlo Emanuele I di Savoia nel 1628. […]\nTra il 1759 e il 1762 il botanico e professore universitario Vitaliano Donati, che era anche appassionato egittologo, ebbe perciò l’incarico di recarsi in Egitto per effettuare degli scavi; egli ritrovò vari reperti, tra cui tre grandi statue […]; tutto il materiale [[g2]] (inviare, passivo, passato remoto) al Museo dell’Università di Torino.\n[…] Drovetti nel 1816 [[g3]] (offrire, trapassato prossimo) alla Francia la sua collezione, ma in seguito al rifiuto del governo di Parigi, propose la stessa al re Carlo Felice che, [[g4]] (seguire, gerundio) il parere di illuminati consiglieri della corte, acquistò nel 1824 questa grande collezione per la cifra di 400 000 lire […]. La raccolta arrivò prima a Genova via nave poi, appena giunse a Torino, [[g5]] (porre, passivo con venire, passato remoto) nelle sale dell’Accademia delle Scienze […].\nDal catalogo che [[g6]] (pubblicare, passivo, passato remoto) nel 1888 a opera della direzione del Museo, la collezione di reperti egizi, con ulteriori acquisizioni, contò 7400 pezzi […]. Nel 1894 divenne Sovrintendente del Museo Ernesto Schiaparelli che era stato allievo di Gaston Maspero; egli, come farà poi il suo successore Farina, promosse nuovi scavi in Egitto, [[g7]] (ottenere, gerundio) così nuove acquisizioni e documentazioni dalla fase più antica fino all’epoca copta […].\nNel 2013 il museo [[g8]] (inserire, passivo, passato prossimo) dal quotidiano britannico The Times nella classifica dei 50 migliori musei del mondo.\n[…] Alcuni di questi interventi di ampliamento [[g9]] (realizzare, passivo, passato prossimo) grazie al Gioco del Lotto, in base a quanto regolato dalla legge 662/1996. Il museo dispone oggi di quarantamila reperti, in parte [[g10]] (esporre, participio passato) in sale dotate di un moderno impianto di controllo igrotermico.",
+   "prompt": "Completa il testo dell’enciclopedia con le forme verbali adatte (passivo, participio, gerundio, trapassato prossimo). Usa le indicazioni tra parentesi. Le forme «fu inviato», «venne posta» e «fu pubblicato» sono già nel testo: sono al passato remoto, devi solo riconoscerle.",
+   "promptHelp": "Ergänze den Lexikontext mit den passenden Verbformen (Passiv, Partizip, Gerundium, trapassato prossimo). Beachte die Angaben in Klammern. Die Formen fu inviato, venne posta und fu pubblicato stehen schon im Text: Sie sind im passato remoto, du musst sie nur erkennen.",
+   "explanation": "Il participio si accorda con il nome: «tavoletta … acquistata», «reperti, in parte esposti»; «in base a quanto regolato» (quanto = ciò che, maschile singolare). Passivo: essere o venire + participio; il participio si accorda con il soggetto («il museo è stato inserito», «Alcuni di questi interventi … sono stati realizzati»). Nei tempi composti si usa solo essere: «è stato inserito». Trapassato prossimo per un’azione anteriore a un’altra nel passato: «aveva offerto» (prima del rifiuto di Parigi), «era stato allievo» (prima di diventare Sovrintendente). Gerundio: «seguendo il parere», «ottenendo così nuove acquisizioni». Passivo al passato remoto, da riconoscere: «fu inviato» = è stato inviato, «venne posta» = è stata posta, «fu pubblicato» = è stato pubblicato.",
+   "explanationHelp": "Partizip angleichen (tavoletta acquistata, reperti esposti, quanto regolato). Passiv = essere/venire + Partizip, angeglichen an das Subjekt; in zusammengesetzten Zeiten nur essere (è stato inserito, sono stati realizzati). aveva offerto, era stato = Vorvergangenheit (trapassato prossimo). Gerundium: seguendo, ottenendo. Passiv im passato remoto, nur erkennen (fu inviato = è stato inviato, venne posta = è stata posta, fu pubblicato = è stato pubblicato).",
+   "text": "Il primo oggetto che diede origine a una collezione di reperti, primo nucleo di quello che diventerà il museo, fu la Mensa isiaca, tavoletta bronzea giunta a Torino intorno al 1630 [[g1]] (acquistare, participio passato) da Carlo Emanuele I di Savoia nel 1628. […]\nTra il 1759 e il 1762 il botanico e professore universitario Vitaliano Donati, che era anche appassionato egittologo, ebbe perciò l’incarico di recarsi in Egitto per effettuare degli scavi; egli ritrovò vari reperti, tra cui tre grandi statue […]; tutto il materiale fu inviato al Museo dell’Università di Torino.\n[…] Drovetti nel 1816 [[g3]] (offrire, trapassato prossimo) alla Francia la sua collezione, ma in seguito al rifiuto del governo di Parigi, propose la stessa al re Carlo Felice che, [[g4]] (seguire, gerundio) il parere di illuminati consiglieri della corte, acquistò nel 1824 questa grande collezione per la cifra di 400 000 lire […]. La raccolta arrivò prima a Genova via nave poi, appena giunse a Torino, venne posta nelle sale dell’Accademia delle Scienze […].\nDal catalogo che fu pubblicato nel 1888 a opera della direzione del Museo, la collezione di reperti egizi, con ulteriori acquisizioni, contò 7400 pezzi […]. Nel 1894 divenne Sovrintendente del Museo Ernesto Schiaparelli che [[g11]] (essere, trapassato prossimo) allievo di Gaston Maspero; egli, come farà poi il suo successore Farina, promosse nuovi scavi in Egitto, [[g7]] (ottenere, gerundio) così nuove acquisizioni e documentazioni dalla fase più antica fino all’epoca copta […].\nNel 2013 il museo [[g8]] (inserire, passivo, passato prossimo) dal quotidiano britannico The Times nella classifica dei 50 migliori musei del mondo.\n[…] Alcuni di questi interventi di ampliamento [[g9]] (realizzare, passivo, passato prossimo) grazie al Gioco del Lotto, in base a quanto [[g12]] (regolare, participio passato) dalla legge 662/1996. Il museo dispone oggi di quarantamila reperti, in parte [[g10]] (esporre, participio passato) in sale dotate di un moderno impianto di controllo igrotermico.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
       "acquistata"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "fu inviato",
-      "venne inviato"
      ]
     },
     {
@@ -91,16 +84,9 @@
      ]
     },
     {
-     "id": "g5",
+     "id": "g11",
      "acceptedAnswers": [
-      "venne posta"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "fu pubblicato",
-      "venne pubblicato"
+      "era stato"
      ]
     },
     {
@@ -119,6 +105,12 @@
      "id": "g9",
      "acceptedAnswers": [
       "sono stati realizzati"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "regolato"
      ]
     },
     {

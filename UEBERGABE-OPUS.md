@@ -1370,3 +1370,26 @@ Quellen: `uebergabe/QUELLEN-LIZENZEN.md` (Build 23). Test: `portal/tests/rest23.
   passati-Pakete der Kl. 9 (134, 177, 192) – Suche begonnen, kein passender Text.
 - **Offen außerdem:** fachliche Freigabe der 20 Pakete; `werkzeuge/gpt_import.py` würde direkte JSON-Änderungen an b1b2/202 bei
   einem Neuimport überschreiben.
+
+### 7k-b25-korrektur · Build 25: Korrektur nach der Nachprüfung der Builds 23/24 (N25-01 … N25-16) (24.12.2026)
+Nur Inhalte plus eine kleine Anzeigeänderung (Wortkasten mit Buchstaben). IDs unverändert, alle geänderten Pakete `reviewStatus: unchecked`.
+Test: `portal/tests/korrektur25.test.cjs` (in `npm test`), dazu Schritt „Wortkasten Ordnen A–J“ in `tests/uebung.e2e.cjs` (393×852).
+- **202-148 (Kl. 9):** Satz 3 der Anwendung sachlich richtig („Alcuni esperti hanno risposto alle domande del pubblico e dei giornalisti“),
+  neutraler Auftrag; Erklärung nennt „è stata denominata/data“ als passato prossimo im Passiv; Stufe „leicht“ (3 Lücken).
+- **Akzeptanz:** 120 la/una (g11), un/il (g7, g10); 099 di/in (g6); 111 In sostanza/Dunque austauschbar (g4, g7), g8 auch „tuttavia“;
+  ISPRA c7 „214,4 euro/abitante“, „214,4€“, „… per abitante“, „… all’anno“, c1 „+ 2,3 %“, „+2,3 per cento“. Dafür kennt
+  `werkzeuge/grammatik.py` jetzt „\/“ als Schrägstrich in einer Lösung (sonst trennt „/“ die Varianten).
+- **160 (Kl. 11):** kein passato remoto mehr zu bilden (Lehrplan: nur erkennen). fu inviato / venne posta / fu pubblicato stehen im Text
+  und werden im Auftrag genannt; neue Lücken aus dem Original: „era stato“ (trapassato prossimo), „regolato“ (Partizip). 9 Lücken.
+- **038:** zweite schlüssige Reihenfolge A–C–H–E zählt (g5 H/C, g6 C/H). **Glossen Kl. 10** mit passato prossimo (038, 083).
+- **083/038** jetzt im Thema „Un romanzo per ragazzi: «Cuore»“ (Extra · Lehrplanthemen) statt „2 · Vivere all’estero“.
+- **Wortkasten aus einzelnen Großbuchstaben** (Ordnen A–J): `views.js` lässt die Buchstaben groß (kein `ixKlein`) und setzt
+  `.word-bank.is-buchstaben`; CSS-Block „Build 25 · korrektur“ am Ende von `app.css`: im Handy-Streifen umbrechen statt seitlich scrollen.
+- **Texte/Quellen:** 177 Terna-Satz wieder vor der Zahl, Muster „In Italia, secondo Terna, …“ und klarerer Schlusssatz; 170 „diventata“
+  (Quellenzeile: „Concordanza corretta“); «[…]» in 081, 099, 083 (J); 089 „ebbe visto = aveva visto“; 102/182 Versionsgeschichte einmal;
+  146 Version vom 19.4.2026; ISPRA ohne erfundenes Tagesdatum („Dezember 2025“ laut Seitenadresse); it13-lessico-s5 in der du-Form
+  (auch italienisch: Scrivi/Porta/considera) und „(circa 250 parole)“.
+- **Wikisource live geprüft** (index.php `action=render`, API weiter 429): Cuore 3681340, 3681250, 3681323 und Pinocchio 3720659 stimmen
+  mit den Fixtures überein (siehe QUELLEN-LIZENZEN.md, Build 25).
+- **Offen:** fachliche Freigabe; scoreAnswer bewertet Lücken einzeln – in 038 würde „C“ in Platz 5 und 6 zugleich zählen (benutzte Chips werden nur
+  ausgegraut, Tippen bleibt möglich); 195 g9 „restaurato“ (nur über Weltwissen ausschließbar) bleibt.

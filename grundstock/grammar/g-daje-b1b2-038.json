@@ -6,9 +6,9 @@
  "title": "Una palla di neve: ricostruisci il racconto",
  "language": "it",
  "level": "B1",
- "description": "Collegare testi e gestire dialoghi · Una palla di neve: ricostruisci il racconto · livello medio.",
+ "description": "Un romanzo per ragazzi: «Cuore» · Una palla di neve: ricostruisci il racconto · livello medio.",
  "topics": [
-  "Collegare testi e gestire dialoghi",
+  "Un romanzo per ragazzi: «Cuore»",
   "Grammatik"
  ],
  "sources": [
@@ -39,31 +39,30 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "3",
-   "unit": "2 · Vivere all’estero",
-   "section": "Laboratorio"
+   "unit": "Extra · Lehrplanthemen"
   },
   "grade": 10,
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It10: Textarbeit / Grammatik / sprachliche Mittel"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Jugendroman (De Amicis, „Cuore“); Textarbeit: Zusammenhang eines Textes (Konnektoren, Pronomen, Dialoge)"
  },
  "grammar": {
-  "topic": "daje3-coesione-dialoghi",
-  "topicTitle": "Collegare testi e gestire dialoghi",
+  "topic": "ecco3-romanzo",
+  "topicTitle": "Un romanzo per ragazzi: «Cuore»",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3038
+  "order": 52
  },
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Ricostruisci il racconto: metti ogni blocco (A–J) al suo posto. Le battute di dialogo, i connettivi («Intanto», «Allora») e i pronomi ti aiutano. Ogni blocco ha un solo posto. Il testo è del 1886: «avea» = aveva, «intesi» = sentii, «agguantare» = prendere con forza, «ristettero» = si fermarono, «pigliò» = prese, «avvilirlo» = umiliarlo.",
-   "promptHelp": "Bringe die Erzählung in die richtige Reihenfolge: Setze jeden Abschnitt (A–J) an seinen Platz. Die Dialoge, Verbindungswörter (Intanto, Allora) und Pronomen helfen dir. Jeder Abschnitt hat genau einen Platz. Der Text stammt von 1886; die alten Formen sind in der Aufgabe erklärt.",
+   "prompt": "Ricostruisci il racconto: metti ogni blocco (A–J) al suo posto. Le battute di dialogo, i connettivi («Intanto», «Allora») e i pronomi ti aiutano. Usa ogni blocco una volta. Il testo è del 1886: «avea» = aveva, «intesi» = ho sentito, «agguantare» = prendere con forza, «ristettero» = si sono fermati, «pigliò» = ha preso, «avvilirlo» = umiliarlo.",
+   "promptHelp": "Bringe die Erzählung in die richtige Reihenfolge: Setze jeden Abschnitt (A–J) an seinen Platz. Die Dialoge, Verbindungswörter (Intanto, Allora) und Pronomen helfen dir. Jeder Abschnitt kommt genau einmal vor. Der Text stammt von 1886; die alten Formen sind in der Aufgabe erklärt.",
    "wordBank": true,
-   "explanation": "Ordine: G – D – J – A – H – C – E – B – I – F. Indizi: prima il grido e il vecchio «colpito da una palla in un occhio»; poi «Tutti i ragazzi si sbandarono» e il narratore vede Garrone, Coretti e Garoffi; «Intanto s’era fatta folla»; «Garoffi era accanto a me» e la gente «continuava a gridare»; «Allora intesi Garrone»; le grida aumentano («sempre più forte»); Garrone dice «Vieni» e difende Garoffi; «Allora quelli ristettero» e la guardia porta Garoffi nella bottega; nella bottega arriva il Direttore («No, signori!»), che poi parla ancora («soggiunse»).",
-   "explanationHelp": "Reihenfolge: G – D – J – A – H – C – E – B – I – F. Hinweise: zuerst der Schrei und der getroffene alte Mann; dann laufen die Jungen weg; „Intanto“ = inzwischen; „continuava a gridare“ setzt das Rufen voraus; „Allora intesi Garrone“; die Rufe werden lauter; Garrone nimmt Garoffi mit; „Allora quelli ristettero“; im Laden greift der Direktor ein und spricht weiter („soggiunse“).",
+   "explanation": "Ordine: G – D – J – A – H – C – E – B – I – F (va bene anche A – C – H – E: le grida della gente continuano con quelle della guardia, poi Garrone parla a Garoffi e lo accompagna). Indizi: prima il grido e il vecchio «colpito da una palla in un occhio»; poi «Tutti i ragazzi si sbandarono» e il narratore vede Garrone, Coretti e Garoffi; «Intanto s’era fatta folla»; «Garoffi era accanto a me» e la gente «continuava a gridare»; «Allora intesi Garrone»; le grida aumentano («sempre più forte»); Garrone dice «Vieni» e difende Garoffi; «Allora quelli ristettero» e la guardia porta Garoffi nella bottega; nella bottega arriva il Direttore («No, signori!»), che poi parla ancora («soggiunse»).",
+   "explanationHelp": "Reihenfolge: G – D – J – A – H – C – E – B – I – F (auch richtig: A – C – H – E, also H und C getauscht). Hinweise: zuerst der Schrei und der getroffene alte Mann; dann laufen die Jungen weg; „Intanto“ = inzwischen; „continuava a gridare“ setzt das Rufen voraus; „Allora intesi Garrone“; die Rufe werden lauter; Garrone nimmt Garoffi mit; „Allora quelli ristettero“; im Laden greift der Direktor ein und spricht weiter („soggiunse“).",
    "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]]",
    "gaps": [
     {
@@ -93,13 +92,15 @@
     {
      "id": "g5",
      "acceptedAnswers": [
-      "H"
+      "H",
+      "C"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "C"
+      "C",
+      "H"
      ]
     },
     {

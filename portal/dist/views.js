@@ -1543,9 +1543,12 @@ function questionHTML(x, q, index, state) {
     // Build 12 (FD-01): Wörter am Satzanfang stehen im Kasten klein (sonst verraten Großbuchstaben Lösung und Ablenker);
     // Eigennamen und Abkürzungen bleiben groß (ixKlein). Bewertung unverändert (ohne Groß-/Kleinschreibung).
     const bankMap = new Map();
+    // Build 25 (N25-14): Ordnen mit Buchstaben (nur einzelne Großbuchstaben A–J) – Chips groß wie die Abschnitte, Zeile bricht um
+    const bankAll = q.wordBank ? [...q.gaps.map(g => g.acceptedAnswers[0]), ...(q.extraWords || [])] : [];
+    const buchstaben = bankAll.length > 1 && bankAll.every(w => /^\p{Lu}$/u.test(w));
     if (q.wordBank)
-      [...q.gaps.map(g => g.acceptedAnswers[0]), ...(q.extraWords || [])].forEach(w0 => {
-        const w = ixKlein(w0, x);
+      bankAll.forEach(w0 => {
+        const w = buchstaben ? w0 : ixKlein(w0, x);
         const k = w.toLocaleLowerCase();
         if (!bankMap.has(k) || (bankMap.get(k) !== k && w === k)) bankMap.set(k, w);
       });
@@ -1574,7 +1577,7 @@ function questionHTML(x, q, index, state) {
     const liste = gapListe(q.text);
     // Build 12 (FD-11): „Alcune parole si usano più volte“ – benutzte Wörter nicht ausgrauen
     const reuse = q.reuse === true || /più volte|mehrmals|mehrfach|more than once|plusieurs fois/i.test(`${q.prompt} ${q.promptHelp || ''}`);
-    field = `${bank.length ? `<p class="q-hint ix-hint-breit">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><p class="q-hint ix-hint-schmal">Tippe auf eine Lücke und wähle das Wort. Du kannst auch selbst schreiben.</p><div class="word-bank"${reuse ? ' data-reuse' : ''} lang="${x.language}">${bank.map(w => `<button type="button" class="wb-chip" data-ix-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}<p class="gap-text${liste ? ' is-liste' : ''}" lang="${x.language}">${html}${esc(q.text.slice(last))}</p>`;
+    field = `${bank.length ? `<p class="q-hint ix-hint-breit">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><p class="q-hint ix-hint-schmal">Tippe auf eine Lücke und wähle das Wort. Du kannst auch selbst schreiben.</p><div class="word-bank${buchstaben ? ' is-buchstaben' : ''}"${reuse ? ' data-reuse' : ''} lang="${x.language}">${bank.map(w => `<button type="button" class="wb-chip" data-ix-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}<p class="gap-text${liste ? ' is-liste' : ''}" lang="${x.language}">${html}${esc(q.text.slice(last))}</p>`;
   } else if (q.type === 'true_false_ng')
     field = option('true', 'Richtig') + option('false', 'Falsch') + option('not_given', 'Nicht im Text');
   else if (q.type === 'word_select') {

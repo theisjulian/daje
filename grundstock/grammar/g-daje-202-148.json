@@ -6,7 +6,7 @@
  "title": "Auguri dallo spazio",
  "language": "it",
  "level": "A2",
- "description": "Il futuro semplice · Auguri dallo spazio · livello medio.",
+ "description": "Il futuro semplice · Auguri dallo spazio · livello facile.",
  "topics": [
   "Il futuro semplice",
   "Grammatik"
@@ -21,7 +21,7 @@
    "kind": "external",
    "url": "https://it.wikinews.org/w/index.php?title=Auguri_dallo_spazio&oldid=908837",
    "rights": "cleared",
-   "citation": "Text nach: Voce „Auguri dallo spazio“ (Nachricht vom 31.12.2010). Wikinotizie (it.wikinews.org), Version 908837 vom 31.12.2010: https://it.wikinews.org/w/index.php?title=Auguri_dallo_spazio&oldid=908837, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Futurformen des Originals, die Angaben in Klammern sind eigene. Umformungen in Aufgabe 2 eigene nach dem Text. Lizenz: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "citation": "Text nach: Voce „Auguri dallo spazio“ (Nachricht vom 31.12.2010). Wikinotizie (it.wikinews.org), Version 908837 vom 31.12.2010: https://it.wikinews.org/w/index.php?title=Auguri_dallo_spazio&oldid=908837, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Futurformen des Originals, die Angaben in Klammern sind eigene. Umformungen in Aufgabe 2 eigene nach dem Text (Satz 3 fasst zusammen: im Original beantworteten Simonetta Di Pippo, Vincenzo Vomero und Massimo Sabbatini die Fragen von Publikum und Journalisten). Lizenz: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
    "meta": {
     "url": "https://it.wikinews.org/w/index.php?title=Auguri_dallo_spazio&oldid=908837",
     "author": "Autorinnen und Autoren (Versionsgeschichte)",
@@ -51,7 +51,7 @@
  "grammar": {
   "topic": "ecco2-futuro",
   "topicTitle": "Il futuro semplice",
-  "difficulty": "mittel",
+  "difficulty": "leicht",
   "origin": "own",
   "order": 1148
  },
@@ -61,8 +61,8 @@
    "type": "gap_fill",
    "prompt": "Leggi la notizia del 2010 e completa con il futuro semplice dei verbi tra parentesi.",
    "promptHelp": "Lies die Nachricht von 2010 und ergänze das futuro semplice der Verben in Klammern.",
-   "explanation": "Il futuro racconta che cosa succederà durante la missione: «Paolo Nespoli svolgerà» (svolgere → svolger- + -à), «esperimenti che riguarderanno» (riguardare: -are diventa -er-), «i compiti che dovranno svolgere» (dovere ha il futuro irregolare dovr-). Gli altri verbi della notizia sono al passato prossimo: «hanno effettuato», «è stata denominata», «è stata data».",
-   "explanationHelp": "Das Futur beschreibt, was während der Mission passieren wird: svolgerà, riguarderanno (-are wird zu -er-), dovranno (unregelmäßiger Stamm dovr-). Die übrigen Verben der Nachricht stehen im passato prossimo.",
+   "explanation": "Il futuro racconta che cosa succederà durante la missione: «Paolo Nespoli svolgerà» (svolgere → svolger- + -à), «esperimenti che riguarderanno» (riguardare: -are diventa -er-), «i compiti che dovranno svolgere» (dovere ha il futuro irregolare dovr-). Gli altri verbi della notizia sono al passato prossimo: «hanno effettuato»; «è stata denominata» e «è stata data» sono passato prossimo in forma passiva.",
+   "explanationHelp": "Das Futur beschreibt, was während der Mission passieren wird: svolgerà, riguarderanno (-are wird zu -er-), dovranno (unregelmäßiger Stamm dovr-). Die übrigen Verben der Nachricht stehen im passato prossimo (è stata denominata, è stata data: passato prossimo im Passiv).",
    "text": "Di fronte ad un pubblico attento e meravigliato, i membri del volo astronautico Sojuz TMA-20 hanno effettuato il loro primo collegamento A/V in diretta dalla ISS: la Stazione Spaziale Internazionale in orbita attorno al nostro pianeta a 350 km di altezza. […]\nLa missione dell’astronauta italiano è stata denominata MagISStra, nome che combina la parola latina «magistra»(maestra) e l’acronimo anglosassone ISS (International Space Station). Durante questa missione il nostro connazionale Paolo Nespoli [[g1]] (svolgere, futuro) un intenso programma di esperimenti che [[g2]] (riguardare, futuro) il monitoraggio delle radiazioni ed una serie di studi sulle percezioni visive.\nOltre alla numerosa lista dei compiti che [[g3]] (dovere, futuro) svolgere i tre astronauti, in questa missione è stata data molta importanza alle comunicazioni con la Terra e in special modo attraverso le nuove piattaforme di Social Networking tra cui Twitter e il canale multimediale YouTube. […]",
    "gaps": [
     {
@@ -88,9 +88,9 @@
   {
    "id": "q2",
    "type": "open_answer",
-   "prompt": "Applicazione: Nespoli parla dei prossimi giorni. Trasforma le frasi della notizia al futuro semplice.\n1. Nespoli ha indossato un cappellino natalizio.\n2. Nespoli ha inviato i suoi auguri a tutti gli abitanti della Terra.\n3. I giornalisti hanno risposto alle domande del pubblico.",
+   "prompt": "Applicazione: trasforma le frasi della notizia al futuro semplice.\n1. Nespoli ha indossato un cappellino natalizio.\n2. Nespoli ha inviato i suoi auguri a tutti gli abitanti della Terra.\n3. Alcuni esperti hanno risposto alle domande del pubblico e dei giornalisti.",
    "promptHelp": "Anwendung: Forme die Sätze aus der Nachricht ins futuro semplice um.",
-   "modelAnswer": "1. Nespoli indosserà un cappellino natalizio.\n2. Nespoli invierà i suoi auguri a tutti gli abitanti della Terra.\n3. I giornalisti risponderanno alle domande del pubblico.",
+   "modelAnswer": "1. Nespoli indosserà un cappellino natalizio.\n2. Nespoli invierà i suoi auguri a tutti gli abitanti della Terra.\n3. Alcuni esperti risponderanno alle domande del pubblico e dei giornalisti.",
    "lines": 4
   }
  ],

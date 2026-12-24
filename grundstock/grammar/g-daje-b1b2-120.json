@@ -61,8 +61,8 @@
    "type": "gap_fill",
    "prompt": "Completa il testo dell’enciclopedia con gli articoli (determinativi o indeterminativi).",
    "promptHelp": "Ergänze den Lexikontext mit den Artikeln (bestimmt oder unbestimmt).",
-   "explanation": "Articolo determinativo per una cosa nota o unica: «L’orto botanico di Padova», «il più antico orto botanico al mondo» (superlativo), «la coltivazione delle piante», «Il primo custode», «la nuova ala». Articolo indeterminativo per una cosa nuova nel testo: «un’area di circa 2,2 ettari», «una grande incertezza», «un decreto», «un muro di recinzione». Davanti a vocale: «l’» (maschile e femminile), «un’» solo al femminile.",
-   "explanationHelp": "Bestimmter Artikel für Bekanntes oder Eindeutiges (auch beim Superlativ: il più antico); unbestimmter Artikel für etwas Neues (un decreto, un muro). Vor Vokal: l’ (m./f.), un’ nur feminin (un’area).",
+   "explanation": "Articolo determinativo per una cosa nota o unica: «L’orto botanico di Padova», «il più antico orto botanico al mondo» (superlativo), «la coltivazione delle piante», «Il primo custode». Articolo indeterminativo per una cosa nuova nel testo: «un’area di circa 2,2 ettari», «una grande incertezza», «un decreto», «un muro di recinzione». In alcuni punti vanno bene tutti e due: «la nuova ala» o «una nuova ala»; «un decreto» o «il decreto del senato»; «un muro» o «il muro di recinzione». Davanti a vocale: «l’» (maschile e femminile), «un’» solo al femminile.",
+   "explanationHelp": "Bestimmter Artikel für Bekanntes oder Eindeutiges (auch beim Superlativ: il più antico); unbestimmter Artikel für etwas Neues (un decreto, un muro). Bei la/una nuova ala, un/il decreto und un/il muro zählen beide Artikel. Vor Vokal: l’ (m./f.), un’ nur feminin (un’area).",
    "text": "[[g1]]orto botanico di Padova, fondato nel 1545, è [[g2]] più antico orto botanico al mondo ancora nella sua collocazione originaria ed uno dei più antichi in assoluto. Situato in [[g3]]area di circa 2,2 ettari, si trova nel centro storico di Padova, nei pressi del Prato della Valle. […]\nL’Orto botanico di Padova nasce per [[g4]] coltivazione delle piante medicinali […].\n[…] Quando l’Orto fu fondato regnava [[g5]] grande incertezza circa [[g6]]identificazione delle piante usate dai celebri medici dell’antichità: erano frequenti errori e frodi, con gravissimi danni per la salute dei pazienti. […] Nel 1545 [[g7]] decreto del senato della Repubblica di Venezia ne approva la costituzione: [[g8]] lavori sono immediatamente avviati.\n[[g9]] primo custode dell’orto è, nel 1547, Luigi Squalermo detto Anguillara, che fa introdurre 1800 medicinali. […]\nL’Orto, per la rarità dei vegetali contenuti e per il prezzo elevato dei medicamenti che da essi venivano ricavati, era oggetto di frequenti furti notturni, nonostante le severe pene comminate dalla legge. Per tale ragione fu edificato [[g10]] muro di recinzione circolare, tutt’oggi visibile […].\nNell’ottobre 2014 è stata inaugurata [[g11]] nuova ala dell’Orto botanico, denominata «Giardino della Biodiversità».",
    "gaps": [
     {
@@ -104,7 +104,8 @@
     {
      "id": "g7",
      "acceptedAnswers": [
-      "un"
+      "un",
+      "il"
      ]
     },
     {
@@ -122,13 +123,15 @@
     {
      "id": "g10",
      "acceptedAnswers": [
-      "un"
+      "un",
+      "il"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "la"
+      "la",
+      "una"
      ]
     }
    ]

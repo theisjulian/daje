@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text: ISPRA, „Rifiuti urbani: nel 2024 + 2,3% di produzione rispetto al 2023. L’Italia differenzia di più, il sud accelera“ (Mitteilung zur Vorstellung des Rapporto Rifiuti Urbani, Edizione 2025, am 11. Dezember 2025): https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2025/12/rifiuti-urbani-nel-2024, abgerufen am 24.12.2026. Lizenz: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/it/legalcode) laut Note legali von www.isprambiente.gov.it („Salvo ove diversamente indicato, i dati pubblicati sul presente sito sono messi a disposizione con licenza CC-BY 4.0“; Quelle nennen, Adresse der Seite angeben). Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]), Absätze ausgewählt; Leerzeichen vor Satzzeichen (Linkreste) entfernt. Das Foto der Seite wird nicht übernommen; die Zahlen stehen nur als Text und in der Tabelle der Aufgabe. Daten: ISPRA, Rapporto Rifiuti Urbani, Edizione 2025 (Datenjahr 2024).",
+   "citation": "Text: ISPRA, „Rifiuti urbani: nel 2024 + 2,3% di produzione rispetto al 2023. L’Italia differenzia di più, il sud accelera“ (Mitteilung zur Vorstellung des Rapporto Rifiuti Urbani, Edizione 2025; Dezember 2025 laut Seitenadresse, ohne Tagesdatum): https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2025/12/rifiuti-urbani-nel-2024, abgerufen am 24.12.2026. Lizenz: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/it/legalcode) laut Note legali von www.isprambiente.gov.it („Salvo ove diversamente indicato, i dati pubblicati sul presente sito sono messi a disposizione con licenza CC-BY 4.0“; Quelle nennen, Adresse der Seite angeben). Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]), Absätze ausgewählt; Leerzeichen vor Satzzeichen (Linkreste) entfernt. Das Foto der Seite wird nicht übernommen; die Zahlen stehen nur als Text und in der Tabelle der Aufgabe. Daten: ISPRA, Rapporto Rifiuti Urbani, Edizione 2025 (Datenjahr 2024).",
    "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2025/12/rifiuti-urbani-nel-2024",
    "rights": "cleared",
    "meta": {
@@ -27,7 +27,7 @@
     "author": "ISPRA – Istituto Superiore per la Protezione e la Ricerca Ambientale",
     "title": "Rifiuti urbani: nel 2024 + 2,3% di produzione rispetto al 2023. L’Italia differenzia di più, il sud accelera",
     "site": "www.isprambiente.gov.it",
-    "date": "2025-12-11"
+    "date": "2025-12"
    }
   }
  ],
@@ -87,7 +87,13 @@
        "+2,3%",
        "+2,3",
        "+2.3%",
-       "+ 2,3%"
+       "+ 2,3%",
+       "+ 2,3 %",
+       "+2.3 %",
+       "+ 2.3 %",
+       "+ 2.3%",
+       "+2,3 per cento",
+       "+ 2,3 per cento"
       ]
      }
     ],
@@ -179,7 +185,16 @@
        "214.4 €",
        "€ 214,4",
        "214,40",
-       "214.40"
+       "214.40",
+       "214,4€",
+       "214.4€",
+       "214,4 euro/abitante",
+       "214.4 euro/abitante",
+       "214,4 €/abitante",
+       "214,4 euro per abitante",
+       "214.4 euro per abitante",
+       "214,4 euro all’anno",
+       "214,4 euro all’anno per abitante"
       ]
      }
     ]

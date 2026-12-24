@@ -1815,6 +1815,38 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  await step('Wortkasten Ordnen A–J auf dem iPhone 393×852: Buchstaben groß wie die Abschnitte, Zeile bricht um (N25-14)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":10}' } });
+    await page.evaluate(id => openListening(id), 'g-daje-b1b2-083');
+    await page.waitForTimeout(300);
+    const m = await page.evaluate(() => {
+      const bank = document.querySelector('#listening-form .word-bank');
+      const chips = [...bank.querySelectorAll('.wb-chip')];
+      return {
+        cls: bank.className,
+        txt: chips.map(c => c.textContent).join(''),
+        rechts: Math.max(...chips.map(c => c.getBoundingClientRect().right)),
+        breit: document.documentElement.clientWidth,
+        scroll: bank.scrollWidth - bank.clientWidth,
+        zeilen: new Set(chips.map(c => Math.round(c.getBoundingClientRect().top))).size
+      };
+    });
+    assert.ok(/is-buchstaben/.test(m.cls) && /is-streifen/.test(m.cls), 'Klassen: ' + m.cls);
+    assert.equal(m.txt, 'ABCDEFGHIJ', 'Buchstaben im Kasten');
+    assert.ok(m.rechts <= m.breit && m.scroll <= 1, 'Chip rechts außerhalb: ' + JSON.stringify(m));
+    assert.ok(m.zeilen >= 2 && m.zeilen <= 3, 'Zeilen: ' + m.zeilen);
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/iphone-083-wortkasten.png' });
+    // ein normaler Wortkasten bleibt ein Streifen mit kleingeschriebenen Wörtern am Satzanfang (FD-01)
+    await page.evaluate(id => openListening(id), 'g-daje-b1b2-111');
+    await page.waitForTimeout(300);
+    const n = await page.evaluate(() => {
+      const bank = document.querySelector('#listening-form .word-bank');
+      return { cls: bank.className, w: [...bank.querySelectorAll('.wb-chip')].map(c => c.textContent) };
+    });
+    assert.ok(!/is-buchstaben/.test(n.cls) && n.w.includes('in sostanza') && !n.w.includes('In sostanza'), 'normaler Wortkasten: ' + JSON.stringify(n));
+    await ctx.close();
+  });
+
   await step('Keine Seiten- oder Konsolenfehler', async () => {
     assert.deepEqual(problems, []);
   });

@@ -61,9 +61,9 @@
    "type": "gap_fill",
    "prompt": "Completa il testo dell’enciclopedia con le preposizioni (semplici o articolate).",
    "promptHelp": "Ergänze den Lexikontext mit den Präpositionen (einfach oder mit Artikel verschmolzen).",
-   "explanation": "«utilizzato per ricoprire»: scopo (per + infinito). «la parte anteriore del corpo»: di + il. «proteggere i vestiti da usura»: proteggere da qualcosa. «dell’uniforme»: di + l’ davanti a vocale. «grembiuli di gomma»: materiale (anche «in lino»). «usati dalle persone», «usati dai carpentieri»: chi fa l’azione nel passivo (da + articolo). «lavorano con prodotti chimici». «risale alle prime civiltà»: risalire a. «Nell’antico Egitto»: in + l’.",
-   "explanationHelp": "per + Infinitiv = Zweck; di + il = del; proteggere da = schützen vor; di + l’ = dell’; Material mit di oder in; Urheber im Passiv mit da (dalle, dai); risalire a = zurückgehen auf; in + l’ = nell’.",
-   "text": "Il grembiule è un indumento protettivo esterno utilizzato [[g1]] ricoprire soprattutto la parte anteriore [[g2]] corpo. Può essere indossato per motivi igienici o anche per proteggere i vestiti [[g3]] usura e strappi. Il grembiule fa parte comunemente [[g4]]uniforme [[g5]] parecchie categorie di lavoro, tra cui camerieri, cuochi, infermiere, personale domestico […].\nOltre che di stoffa, i grembiuli possono essere composti da una varietà di materiali e di diversa forma e dimensione. I più comuni sono:\n- i grembiuli [[g6]] gomma sono usati comunemente [[g7]] persone che lavorano [[g8]] prodotti chimici pericolosi o con liquidi ad alte temperature;\n- i grembiuli, come quelli usati [[g9]] carpentieri, con molte tasche per tenere all’interno gli utensili e i vari attrezzi da lavoro;\n[…]\nL’uso del grembiule risale [[g10]] prime civiltà organizzate. [[g11]]antico Egitto, forme primitive di grembiule erano indossate da lavoratori e artigiani, spesso realizzate [[g12]] lino. […]\nDurante il Medioevo europeo, il grembiule divenne parte integrante dell’abbigliamento di artigiani, contadini e mercanti.",
+   "explanation": "«utilizzato per ricoprire»: scopo (per + infinito). «la parte anteriore del corpo»: di + il. «proteggere i vestiti da usura»: proteggere da qualcosa. «dell’uniforme»: di + l’ davanti a vocale. «grembiuli di gomma», «realizzate in lino»: materiale (di o in). «usati … dalle persone», «usati dai carpentieri»: chi fa l’azione nel passivo (da + articolo). «lavorano con prodotti chimici». «risale alle prime civiltà»: risalire a. «Nell’antico Egitto»: in + l’.",
+   "explanationHelp": "per + Infinitiv = Zweck; di + il = del; proteggere da = schützen vor; di + l’ = dell’; Material mit di oder in (grembiuli di/in gomma, in/di lino); Urheber im Passiv mit da (dalle, dai); risalire a = zurückgehen auf; in + l’ = nell’.",
+   "text": "Il grembiule è un indumento protettivo esterno utilizzato [[g1]] ricoprire soprattutto la parte anteriore [[g2]] corpo. Può essere indossato per motivi igienici o anche per proteggere i vestiti [[g3]] usura e strappi. Il grembiule fa parte comunemente [[g4]]uniforme [[g5]] parecchie categorie di lavoro, tra cui camerieri, cuochi, infermiere, personale domestico […].\nOltre che di stoffa, i grembiuli possono essere composti da una varietà di materiali e di diversa forma e dimensione. I più comuni sono:\n- i grembiuli [[g6]] gomma sono usati comunemente [[g7]] persone che lavorano [[g8]] prodotti chimici pericolosi o con liquidi ad alte temperature;\n[…]\n- i grembiuli, come quelli usati [[g9]] carpentieri, con molte tasche per tenere all’interno gli utensili e i vari attrezzi da lavoro;\n[…]\nL’uso del grembiule risale [[g10]] prime civiltà organizzate. [[g11]]antico Egitto, forme primitive di grembiule erano indossate da lavoratori e artigiani, spesso realizzate [[g12]] lino. […]\nDurante il Medioevo europeo, il grembiule divenne parte integrante dell’abbigliamento di artigiani, contadini e mercanti.",
    "gaps": [
     {
      "id": "g1",
@@ -98,7 +98,8 @@
     {
      "id": "g6",
      "acceptedAnswers": [
-      "di"
+      "di",
+      "in"
      ]
     },
     {

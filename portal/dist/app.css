@@ -15945,3 +15945,8 @@ html.is-beamer { scroll-padding-top: 76px; }
 .pruef-offen .po-g > summary { cursor: pointer; padding: 6px 0; min-height: 32px; }
 .pruef-offen .po-g[open] > summary { margin-bottom: 6px; }
 .pruef-offen .po-open { color: var(--blue); }
+
+/* ===== Build 25 · korrektur: Wortkasten mit Abschnittsbuchstaben (Ordnen A–J) ===== */
+/* N25-14: Buchstaben-Chips brechen auch im Handy-Streifen um (zehn Buchstaben passen in zwei Zeilen), nichts rechts außerhalb */
+:root[data-skin] .lesson-page .word-bank.is-buchstaben.is-streifen { flex-wrap: wrap; overflow-x: visible; }
+.lesson-page .word-bank.is-buchstaben .wb-chip { min-width: 44px; padding: 0 12px; font-weight: 600; }
