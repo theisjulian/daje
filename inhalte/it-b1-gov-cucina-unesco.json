@@ -1,0 +1,288 @@
+{
+  "format": "theis-learning-package",
+  "schemaVersion": "1.2",
+  "kind": "listening",
+  "id": "it-b1-gov-cucina-unesco",
+  "title": "La cucina italiana, patrimonio dell’umanità",
+  "language": "it",
+  "level": "B1",
+  "reviewStatus": "unchecked",
+  "description": "Kl. 10/11 · Audio/Video auf der offiziellen Seite (externer Link). Videobotschaft der Regierung zur Aufnahme der italienischen Küche in die UNESCO-Liste (ca. 2–2,5 Minuten).",
+  "topics": [
+    "cucina",
+    "cultura",
+    "UNESCO"
+  ],
+  "cover": "wave",
+  "estimatedMinutes": 12,
+  "media": {
+    "type": "link",
+    "url": "https://www.governo.it/it/articolo/unesco-la-cucina-italiana-patrimonio-dellumanit-videomessaggio-del-presidente-meloni/30541",
+    "provider": "Presidenza del Consiglio dei Ministri"
+  },
+  "transcriptPublic": false,
+  "levelLabel": "Kl. 10/11",
+  "sources": [
+    {
+      "kind": "external",
+      "citation": "Presidenza del Consiglio dei Ministri: „UNESCO, la Cucina Italiana patrimonio dell'umanità: videomessaggio del Presidente Meloni“, www.governo.it, 10.12.2025. Video (Player der Seite) und amtlicher Wortlaut auf der verlinkten Seite. Texte von governo.it laut Note legali unter CC BY 3.0 IT (https://www.governo.it/it/note-legali); auf der Seite kein abweichender Hinweis (geprüft 24.12.2026). daje verlinkt nur und bettet nichts ein; zitiert werden nur einzelne Belegsätze in den Lösungen. Aufgaben von theis.",
+      "url": "https://www.governo.it/it/articolo/unesco-la-cucina-italiana-patrimonio-dellumanit-videomessaggio-del-presidente-meloni/30541",
+      "rights": "cleared"
+    }
+  ],
+  "reviewNotes": [
+    "Aufgaben nur aus dem amtlichen Wortlaut auf governo.it (abgerufen 24.12.2026); jede Lösung nennt den Belegsatz. Nicht am Video geprüft: Der Player der Seite ist ein YouTube-Video (Kanal Palazzo Chigi), YouTube ist im Arbeitsnetz gesperrt. Ob die gesprochene Fassung wörtlich dem Text entspricht, bitte einmal beim Anschauen prüfen.",
+    "Ausschnitt: das ganze Video (Anfang bis Ende), keine Zeitmarken. Länge nicht gemessen; Schätzung aus der Wortzahl des Wortlauts (299 Wörter ≈ 2–2,5 min bei 120–140 Wörtern pro Minute).",
+    "Auf der verlinkten Seite steht der Wortlaut unter dem Video. Für das Hören nur das Video zeigen bzw. erst nach dem Lösen mitlesen.",
+    "Textsorte: Videobotschaft der Regierungschefin (politische Rede mit wertenden Aussagen). Die Aufgaben fragen nur Inhalte ab, keine Bewertung der Regierungspolitik."
+  ],
+  "teacherNotes": {
+    "warmup": [
+      "Lies zuerst alle Aufgaben und die Wörter zu dieser Übung.",
+      "Öffne dann das Video auf governo.it. Unter dem Video steht der Text: Lies ihn erst, wenn du die Aufgaben gelöst hast."
+    ],
+    "steps": [
+      "Wörter zur Übung vorentlasten (Liste „Wörter zu dieser Übung“).",
+      "Aufgaben vor dem ersten Hören lesen lassen.",
+      "Video auf governo.it zweimal abspielen (Beamer: nur den Player zeigen, den Wortlaut darunter nicht).",
+      "Lösungen prüfen; die Belegsätze stehen in den Lösungen, der ganze Wortlaut auf der verlinkten Seite."
+    ],
+    "tips": [
+      "Die Seite von governo.it lädt den Player von YouTube erst dort; in daje wird nichts eingebettet."
+    ]
+  },
+  "vocabularyIds": [],
+  "vocabulary": [
+    {
+      "id": "w1",
+      "target": "il riconoscimento",
+      "translations": [
+        "die Anerkennung",
+        "die Auszeichnung"
+      ],
+      "acceptedAnswers": [],
+      "example": "Siamo i primi al mondo ad ottenere questo riconoscimento."
+    },
+    {
+      "id": "w2",
+      "target": "il patrimonio",
+      "translations": [
+        "das Erbe",
+        "das (Kultur-)Gut"
+      ],
+      "acceptedAnswers": [],
+      "example": "La cucina italiana è Patrimonio dell’Umanità."
+    },
+    {
+      "id": "w3",
+      "target": "tramandare",
+      "translations": [
+        "überliefern",
+        "weitergeben"
+      ],
+      "acceptedAnswers": [],
+      "example": "Un patrimonio che si tramanda di generazione in generazione."
+    },
+    {
+      "id": "w4",
+      "target": "la filiera agricola",
+      "translations": [
+        "die landwirtschaftliche Erzeugerkette"
+      ],
+      "acceptedAnswers": [],
+      "example": "La nostra cucina nasce da filiere agricole."
+    },
+    {
+      "id": "w5",
+      "target": "il cuoco / la cuoca",
+      "translations": [
+        "der Koch / die Köchin"
+      ],
+      "acceptedAnswers": [],
+      "example": "La maestria dei nostri cuochi."
+    },
+    {
+      "id": "w6",
+      "target": "il ristoratore",
+      "translations": [
+        "der Gastwirt",
+        "der Restaurantbetreiber"
+      ],
+      "acceptedAnswers": [],
+      "example": "I ristoratori e le loro squadre."
+    },
+    {
+      "id": "w7",
+      "target": "l’imitazione",
+      "translations": [
+        "die Nachahmung",
+        "die Fälschung"
+      ],
+      "acceptedAnswers": [],
+      "example": "Proteggere i prodotti da imitazioni."
+    },
+    {
+      "id": "w8",
+      "target": "la concorrenza sleale",
+      "translations": [
+        "der unlautere Wettbewerb"
+      ],
+      "acceptedAnswers": [],
+      "example": "Proteggerli da imitazioni e concorrenza sleale."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "prompt": "Qual è la notizia del messaggio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L’UNESCO ha riconosciuto la Cucina italiana Patrimonio dell’Umanità."
+        },
+        {
+          "id": "b",
+          "text": "In Italia apre un nuovo museo della cucina."
+        },
+        {
+          "id": "c",
+          "text": "Un cuoco italiano ha vinto un premio internazionale."
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "Oggi l’UNESCO ha riconosciuto la Cucina italiana Patrimonio dell’Umanità.",
+      "explanation": "Belegsatz: «Oggi l’UNESCO ha riconosciuto la Cucina italiana Patrimonio dell’Umanità.»"
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "prompt": "Secondo il messaggio, l’Italia è il primo Paese al mondo a ottenere questo riconoscimento.",
+      "answer": true,
+      "evidence": "Siamo i primi al mondo ad ottenere questo riconoscimento, che onora quello che siamo, che onora la nostra identità.",
+      "explanation": "Belegsatz: «Siamo i primi al mondo ad ottenere questo riconoscimento, che onora quello che siamo, che onora la nostra identità.»"
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "prompt": "Per gli italiani la cucina non è solo cibo. Che cos’è anche? Scegli le parole del messaggio.",
+      "options": [
+        {
+          "id": "a",
+          "text": "cultura"
+        },
+        {
+          "id": "b",
+          "text": "tradizione"
+        },
+        {
+          "id": "c",
+          "text": "moda"
+        },
+        {
+          "id": "d",
+          "text": "lavoro"
+        },
+        {
+          "id": "e",
+          "text": "ricchezza"
+        },
+        {
+          "id": "f",
+          "text": "sport"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "evidence": "È molto di più: è cultura, tradizione, lavoro, ricchezza.",
+      "explanation": "Belegsatz: «È molto di più: è cultura, tradizione, lavoro, ricchezza.»"
+    },
+    {
+      "id": "q4",
+      "type": "true_false",
+      "prompt": "Secondo il messaggio, la cucina italiana si tramanda di generazione in generazione.",
+      "answer": true,
+      "evidence": "Custodisce un patrimonio millenario che si tramanda di generazione in generazione.",
+      "explanation": "Belegsatz: «Custodisce un patrimonio millenario che si tramanda di generazione in generazione.»"
+    },
+    {
+      "id": "q5",
+      "type": "note_fill",
+      "prompt": "Completa gli appunti con i dati del messaggio.",
+      "text": "Export agroalimentare: [[g1]] miliardi di euro\nAgricoltura: l’Italia è la [[g2]] economia in Europa per valore aggiunto",
+      "gaps": [
+        {
+          "id": "g1",
+          "acceptedAnswers": [
+            "70",
+            "settanta"
+          ]
+        },
+        {
+          "id": "g2",
+          "acceptedAnswers": [
+            "prima",
+            "1a",
+            "1ª"
+          ]
+        }
+      ],
+      "evidence": "Già oggi esportiamo 70 miliardi di euro di agroalimentare, e siamo la prima economia in Europa per valore aggiunto nell’agricoltura.",
+      "explanation": "Belegsatz: «Già oggi esportiamo 70 miliardi di euro di agroalimentare, e siamo la prima economia in Europa per valore aggiunto nell’agricoltura.»"
+    },
+    {
+      "id": "q6",
+      "type": "short_answer",
+      "prompt": "Da che cosa il riconoscimento aiuta a proteggere i prodotti italiani? Nomina una cosa.",
+      "acceptedAnswers": [
+        "imitazioni",
+        "dalle imitazioni",
+        "le imitazioni",
+        "concorrenza sleale",
+        "dalla concorrenza sleale",
+        "la concorrenza sleale",
+        "imitazioni e concorrenza sleale",
+        "da imitazioni e concorrenza sleale",
+        "dalle imitazioni e dalla concorrenza sleale"
+      ],
+      "modelAnswer": "imitazioni",
+      "promptHelp": "Wovor schützt die Anerkennung die italienischen Produkte? Nenne eine Sache auf Italienisch.",
+      "evidence": "È un primato che non può che inorgoglirci, che ci consegna uno strumento formidabile per valorizzare ancor di più i nostri prodotti, proteggerli con maggiore efficacia da imitazioni e concorrenza sleale.",
+      "explanation": "Belegsatz: «È un primato che non può che inorgoglirci, che ci consegna uno strumento formidabile per valorizzare ancor di più i nostri prodotti, proteggerli con maggiore efficacia da imitazioni e concorrenza sleale.»"
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "prompt": "Con chi, secondo il messaggio, è stata vinta questa sfida? Scegli tutte le risposte giuste.",
+      "options": [
+        {
+          "id": "a",
+          "text": "con il popolo italiano"
+        },
+        {
+          "id": "b",
+          "text": "con gli italiani all’estero"
+        },
+        {
+          "id": "c",
+          "text": "con le grandi aziende straniere"
+        },
+        {
+          "id": "d",
+          "text": "con chi nel mondo ama la cultura italiana"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "evidence": "Abbiamo vinto questa sfida insieme al popolo italiano, insieme ai nostri connazionali all’estero, insieme a tutti coloro che nel mondo amano la nostra cultura, la nostra identità e il nostro stile di vita.",
+      "explanation": "Belegsatz: «Abbiamo vinto questa sfida insieme al popolo italiano, insieme ai nostri connazionali all’estero, insieme a tutti coloro che nel mondo amano la nostra cultura, la nostra identità e il nostro stile di vita.»"
+    }
+  ]
+}

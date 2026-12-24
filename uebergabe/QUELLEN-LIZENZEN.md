@@ -131,3 +131,17 @@ Geprüft am 24.12.2026 (nur Hosts, die im Netz der Arbeitsumgebung erlaubt sind;
 | www.camera.it | Avviso legale liegt auf comunicazione.camera.it (im Netz gesperrt) – Lizenz nicht prüfbar | Video auf webtv.camera.it (gesperrt) | Nicht verwendbar. |
 
 Folge: keine Hörpakete gebaut, keine Medien ins Repo aufgenommen.
+
+## Build 21 · Hören mit Link auf echte Videobotschaften (24.12.2026, **umgesetzt**)
+
+Inhaberregel: nur echte Audios/Videos, die wir verwenden dürfen, nur verlinken; nichts Generiertes. Deshalb werden die Videos **nicht** eingebettet oder kopiert (die NC-SA-Frage der Medienseiten aus Build 20 stellt sich beim reinen Link nicht). Verwendet wird nur der **Text** der Seiten: laut https://www.governo.it/it/note-legali CC BY 3.0 IT („Salvo ove diversamente indicato …“); auf den fünf Artikelseiten steht kein abweichender Hinweis (geprüft 24.12.2026, keine Angabe „NC“, „diversamente“ o. Ä. im Seitenquelltext). daje zitiert daraus nur unveränderte Belegsätze in den Lösungen, mit Quellenangabe und Lizenz in `sources`. Jede Seite enthält den Player (YouTube, Kanal Palazzo Chigi) und den Wortlaut der Botschaft.
+
+| Paket | Seite (Datum) | Wörter Wortlaut | Länge (geschätzt) |
+|---|---|---|---|
+| it-b1-gov-colletta-alimentare | https://www.governo.it/it/articolo/giornata-nazionale-della-colletta-alimentare-videomessaggio-del-presidente-meloni/33112 (13.11.2026) | 196 | ≈ 1,5 min |
+| it-b1-gov-corri-libera | https://www.governo.it/it/articolo/corri-libera-uniti-contro-la-violenza-sulle-donne-il-videomessaggio-del-presidente-meloni (14.11.2026) | 188 | ≈ 1,5 min |
+| it-b1-gov-cucina-unesco | https://www.governo.it/it/articolo/unesco-la-cucina-italiana-patrimonio-dellumanit-videomessaggio-del-presidente-meloni/30541 (10.12.2025) | 299 | ≈ 2–2,5 min |
+| it-b2-gov-italofonia | https://www.governo.it/it/articolo/comunit-dell-italofonia-videomessaggio-del-presidente-meloni/30333 (18.11.2025) | 419 | ≈ 3–3,5 min |
+| it-b2-gov-norcia-basilica | https://www.governo.it/it/articolo/riapertura-della-basilica-di-san-benedetto-norcia-il-videomessaggio-del-presidente-meloni (31.10.2025) | 266 | ≈ 2–2,5 min |
+
+Nicht geprüft (YouTube im Arbeitsnetz gesperrt): Videolänge und ob die gesprochene Fassung wörtlich dem veröffentlichten Text entspricht → `reviewStatus: 'unchecked'`, Hinweis in `reviewNotes`. Der Wortlaut liegt für den Belegtest in `portal/tests/fixtures/governo-wortlaut.json` (nicht ausgeliefert).

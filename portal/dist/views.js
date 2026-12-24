@@ -775,7 +775,7 @@ function emptyPortal(title, text, to = 'hoeren', label = 'Hörverstehen entdecke
 function playerHTML(x) {
   if (x.media.type === 'link') {
     const host = (() => { try { return new URL(x.media.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
-    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}</p></div></div><a class="button primary large" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note">Das Medium läuft auf der Seite des Anbieters (z. B. BBC, NPR, TED) und wird nicht in daje eingebettet. Danach hierher zurückkehren und die Aufgaben lösen.</p>`;
+    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}</p></div></div><a class="button primary large" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note">Das Audio oder Video läuft auf der Seite des Anbieters (externer Link) und wird nicht in daje eingebettet. Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
   }
   if (x.media.type === 'film') {
     return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Film${x.media.year ? ' · ' + x.media.year : ''}</span><b>${esc(x.media.title)}</b>${x.media.scene ? `<p>${esc(x.media.scene)}</p>` : ''}</div></div><p class="player-note">Die Szene zeigt deine Lehrkraft im Unterricht. Die Aufgaben kannst du trotzdem schon ansehen und danach lösen.</p>${x.media.trailerVideoId ? `<p class="player-note"><a href="https://www.youtube.com/watch?v=${x.media.trailerVideoId}" target="_blank" rel="noopener">Trailer ansehen</a></p>` : ''}`;
@@ -2038,7 +2038,9 @@ function toolsHTML(x, state, preview) {
     : '';
   const noTranscript =
     x.kind !== 'grammar' && !shown && ['youtube', 'film', 'link'].includes(x.media?.type)
-      ? '<p class="muted no-transcript">Keine Mitschrift: Die Rechte am gesprochenen Text liegen beim Kanal. Alle Aufgaben lassen sich mit dem Video lösen.</p>'
+      ? x.media.type === 'link' // Build 21: verlinkte Seiten (z. B. governo.it) zeigen den Wortlaut oft selbst
+        ? '<p class="muted no-transcript">Keine Mitschrift in daje. Alle Aufgaben lassen sich mit dem Audio oder Video auf der verlinkten Seite lösen.</p>'
+        : '<p class="muted no-transcript">Keine Mitschrift: Die Rechte am gesprochenen Text liegen beim Kanal. Alle Aufgaben lassen sich mit dem Video lösen.</p>'
       : '';
   return `${words}${transcript}
   <details class="tool-card listen-sources"><summary>Quelle und Hinweise</summary>${sources}${noTranscript}${teacher ? x.reviewNotes.map(t => `<p class="muted">${esc(t)}</p>`).join('') : ''}</details>`;
