@@ -6,9 +6,9 @@
  "title": "La prima settimana al banco",
  "language": "it",
  "level": "B1",
- "description": "Ripasso delle strutture in testi B1 · La prima settimana al banco · livello medio.",
+ "description": "Ripasso: verbi, connettivi e lessico nel testo · La prima settimana al banco · livello medio.",
  "topics": [
-  "Ripasso delle strutture in testi B1",
+  "Ripasso: verbi, connettivi e lessico nel testo",
   "Grammatik"
  ],
  "sources": [
@@ -26,21 +26,21 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "3",
-   "unit": "Extra · Approfondire",
-   "section": "Laboratorio"
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9"
   },
   "grade": 10,
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It10: Textarbeit / Grammatik / sprachliche Mittel"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), It10 Textarbeit: Zeiten, Konditional, Konnektoren und Wortschatz im Zusammenhang (Wiederholung It9)"
  },
  "grammar": {
-  "topic": "daje3-ripasso-strutture",
-  "topicTitle": "Ripasso delle strutture in testi B1",
+  "topic": "daje3-ripasso-testi",
+  "topicTitle": "Ripasso: verbi, connettivi e lessico nel testo",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3057
+  "order": 9306
  },
  "questions": [
   {

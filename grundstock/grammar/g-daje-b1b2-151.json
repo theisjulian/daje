@@ -6,9 +6,9 @@
  "title": "Analizza le forme: indica infinito, modo, tempo e persona (1)",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · Analizza le forme: indica infinito, modo, tempo e persona (1) · livello difficile.",
+ "description": "Forme del congiuntivo e del condizionale · Analizza le forme: indica infinito, modo, tempo e persona (1) · livello difficile.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Forme del congiuntivo e del condizionale",
   "Grammatik"
  ],
  "sources": [
@@ -26,21 +26,21 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Formen-Training"
   },
   "grade": 11,
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Formen-Training (Konjugationslisten und Formanalyse ohne Text): Konjunktiv, Konditional – Wiederholung It10; gezielter im Verbtrainer"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
+  "topic": "it11-formen",
+  "topicTitle": "Forme del congiuntivo e del condizionale",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3151
+  "order": 9603
  },
  "questions": [
   {

@@ -6,9 +6,9 @@
  "title": "Un colloquio diverso",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · Un colloquio diverso · livello difficile.",
+ "description": "Ripasso: i tempi del passato nel racconto · Un colloquio diverso · livello difficile.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Ripasso: i tempi del passato nel racconto",
   "Grammatik"
  ],
  "sources": [
@@ -29,17 +29,17 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9/10"
   },
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: passato prossimo, imperfetto, trapassato prossimo im Text (Stoff It9/It10)"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
+  "topic": "it11-ripasso-passati",
+  "topicTitle": "Ripasso: i tempi del passato nel racconto",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3112
+  "order": 9302
  },
  "estimatedMinutes": 12,
  "questions": [

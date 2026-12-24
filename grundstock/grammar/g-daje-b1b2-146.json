@@ -5,10 +5,10 @@
  "id": "g-daje-b1b2-146",
  "title": "Una settimana senza programma",
  "language": "it",
- "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · Una settimana senza programma · livello difficile.",
+ "level": "A2",
+ "description": "Ripasso: articoli e preposizioni · Una settimana senza programma · livello medio.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Ripasso: articoli e preposizioni",
   "Grammatik"
  ],
  "sources": [
@@ -20,7 +20,7 @@
  ],
  "catalog": {
   "origin": "own",
-  "cefr": "B1",
+  "cefr": "A2",
   "tags": [
    "grammatik"
   ],
@@ -29,17 +29,17 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 8"
   },
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Artikel und Präpositionen (Stoff It8 1.2 Grammatik), angewendet in Texten"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
-  "difficulty": "schwer",
+  "topic": "it11-ripasso-articoli",
+  "topicTitle": "Ripasso: articoli e preposizioni",
+  "difficulty": "mittel",
   "origin": "own",
-  "order": 3146
+  "order": 9103
  },
  "estimatedMinutes": 12,
  "questions": [

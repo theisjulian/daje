@@ -6,9 +6,9 @@
  "title": "L’inquinamento luminoso (1)",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · L’inquinamento luminoso (1) · livello difficile.",
+ "description": "Leggere: a chi o a che cosa si riferisce? · L’inquinamento luminoso (1) · livello medio.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Leggere: a chi o a che cosa si riferisce?",
   "Grammatik"
  ],
  "sources": [
@@ -39,21 +39,21 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Leseverstehen"
   },
   "grade": 11,
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), It11 1.1 Leseverstehen / 1.2: Bezüge von Pronomen und Subjekten im Sachtext erkennen"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
-  "difficulty": "schwer",
+  "topic": "it11-riferimenti",
+  "topicTitle": "Leggere: a chi o a che cosa si riferisce?",
+  "difficulty": "mittel",
   "origin": "own",
-  "order": 3107
+  "order": 9500
  },
  "questions": [
   {

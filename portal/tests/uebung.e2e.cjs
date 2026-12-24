@@ -676,7 +676,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.evaluate(() => nav('vokabeln'));
     await page.click('[data-ws="open"][data-vol="2"]');
     assert.equal(await page.$('.ws-rights-note'), null, 'Lernende sehen den Rechtehinweis nicht');
-    await page.evaluate(() => grGo('it11-ripasso'));
+    await page.evaluate(() => grGo('it11-ripasso-pronomi'));
     assert.match(await page.$eval('.gr-norule', e => e.textContent), /Ohne Merkkasten/);
     await page.evaluate(() => grGo('ecco2-messa-rilievo'));
     assert.equal(await page.$('.gr-norule'), null, 'Thema mit Merkkasten ohne Hinweis');

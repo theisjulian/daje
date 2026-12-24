@@ -1,128 +1,128 @@
 {
-  "format": "theis-learning-package",
-  "schemaVersion": "1.2",
-  "kind": "grammar",
-  "id": "g-daje-b1b2-026",
-  "title": "Una settimana senza programma",
-  "language": "it",
-  "level": "B1",
-  "description": "Ripasso delle strutture in testi B1 · Una settimana senza programma · livello medio.",
-  "topics": [
-    "Ripasso delle strutture in testi B1",
-    "Grammatik"
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-b1b2-026",
+ "title": "Una settimana senza programma",
+ "language": "it",
+ "level": "B1",
+ "description": "Ripasso: preposizioni semplici e articolate · Una settimana senza programma · livello medio.",
+ "topics": [
+  "Ripasso: preposizioni semplici e articolate",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
   ],
-  "sources": [
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 8/9"
+  },
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It10: Präpositionen (Stoff It8/It9 1.2 Grammatik), angewendet in Texten"
+ },
+ "grammar": {
+  "topic": "daje3-ripasso-preposizioni",
+  "topicTitle": "Ripasso: preposizioni semplici e articolate",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 9200
+ },
+ "estimatedMinutes": 12,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_fill",
+   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
+   "text": "Caro Davide, ti scrivo [[g1]] (provenienza) una piccola isola dove mia zia vive da anni. Prima della partenza avevo preparato un programma preciso: visite, passeggiate e fotografie. Adesso capisco che quel foglio mi [[g2]] (servire) poco. Qui le giornate [[g3]] (dipendere) anche dal vento e dalle persone che si incontrano.\nIeri sono uscita presto. Il porto era quasi vuoto e alcuni pescatori parlavano vicino alle barche. Una signora mi ha chiesto se [[g4]] (conoscere, io) la strada per la scuola. Lei aveva abitato sull’isola [[g5]] bambina, ma non riconosceva più il quartiere. L’edificio era stato trasformato in una sala per incontri.\nL’ho accompagnata e abbiamo trovato una mostra [[g6]] disegni. Suo padre [[g7]] (comparire) in una fotografia all’ingresso. La signora si è fermata a guardarla a lungo; io aspettavo accanto [[g8]] porta. Poi [[g9]] (bere, noi) un caffè e lei mi ha raccontato una storia che nessuna guida avrebbe potuto conoscere.\nOggi piove, così resto in casa con i miei appunti. Non cerco di ricordare tutto: scelgo un dettaglio e lo descrivo. Domani forse andrò alla spiaggia, oppure [[g10]] (aiutare, io) mia zia [[g11]] suo negozio. La tua idea di viaggiare senza prenotare ogni minuto comincia a sembrarmi ragionevole. [[g12]] presto, Giada.",
+   "gaps": [
     {
-      "kind": "own",
-      "citation": "Eigene Übung (daje).",
-      "rights": "own"
-    }
-  ],
-  "catalog": {
-    "origin": "own",
-    "cefr": "B1",
-    "tags": [
-      "grammatik"
-    ],
-    "grade": 10,
-    "foreignLanguageNo": 3,
-    "textbook": {
-      "series": "Corso daje",
-      "volume": "3",
-      "unit": "Extra · Approfondire",
-      "section": "Laboratorio"
+     "id": "g1",
+     "acceptedAnswers": [
+      "da"
+     ]
     },
-    "curriculum": "It10: Textarbeit / Grammatik / sprachliche Mittel"
-  },
-  "grammar": {
-    "topic": "daje3-ripasso-strutture",
-    "topicTitle": "Ripasso delle strutture in testi B1",
-    "difficulty": "mittel",
-    "origin": "own",
-    "order": 3026
-  },
-  "estimatedMinutes": 12,
-  "questions": [
     {
-      "id": "q1",
-      "type": "gap_fill",
-      "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-      "text": "Caro Davide, ti scrivo [[g1]] (provenienza) una piccola isola dove mia zia vive da anni. Prima della partenza avevo preparato un programma preciso: visite, passeggiate e fotografie. Adesso capisco che quel foglio mi [[g2]] (servire) poco. Qui le giornate [[g3]] (dipendere) anche dal vento e dalle persone che si incontrano.\nIeri sono uscita presto. Il porto era quasi vuoto e alcuni pescatori parlavano vicino alle barche. Una signora mi ha chiesto se [[g4]] (conoscere, io) la strada per la scuola. Lei aveva abitato sull’isola [[g5]] bambina, ma non riconosceva più il quartiere. L’edificio era stato trasformato in una sala per incontri.\nL’ho accompagnata e abbiamo trovato una mostra [[g6]] disegni. Suo padre [[g7]] (comparire) in una fotografia all’ingresso. La signora si è fermata a guardarla a lungo; io aspettavo accanto [[g8]] porta. Poi [[g9]] (bere, noi) un caffè e lei mi ha raccontato una storia che nessuna guida avrebbe potuto conoscere.\nOggi piove, così resto in casa con i miei appunti. Non cerco di ricordare tutto: scelgo un dettaglio e lo descrivo. Domani forse andrò alla spiaggia, oppure [[g10]] (aiutare, io) mia zia [[g11]] suo negozio. La tua idea di viaggiare senza prenotare ogni minuto comincia a sembrarmi ragionevole. [[g12]] presto, Giada.",
-      "gaps": [
-        {
-          "id": "g1",
-          "acceptedAnswers": [
-            "da"
-          ]
-        },
-        {
-          "id": "g2",
-          "acceptedAnswers": [
-            "serve"
-          ]
-        },
-        {
-          "id": "g3",
-          "acceptedAnswers": [
-            "dipendono"
-          ]
-        },
-        {
-          "id": "g4",
-          "acceptedAnswers": [
-            "conoscevo"
-          ]
-        },
-        {
-          "id": "g5",
-          "acceptedAnswers": [
-            "da"
-          ]
-        },
-        {
-          "id": "g6",
-          "acceptedAnswers": [
-            "di"
-          ]
-        },
-        {
-          "id": "g7",
-          "acceptedAnswers": [
-            "compariva"
-          ]
-        },
-        {
-          "id": "g8",
-          "acceptedAnswers": [
-            "alla"
-          ]
-        },
-        {
-          "id": "g9",
-          "acceptedAnswers": [
-            "abbiamo bevuto"
-          ]
-        },
-        {
-          "id": "g10",
-          "acceptedAnswers": [
-            "aiuterò"
-          ]
-        },
-        {
-          "id": "g11",
-          "acceptedAnswers": [
-            "nel"
-          ]
-        },
-        {
-          "id": "g12",
-          "acceptedAnswers": [
-            "A"
-          ]
-        }
-      ],
-      "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+     "id": "g2",
+     "acceptedAnswers": [
+      "serve"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "dipendono"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "conoscevo"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "da"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "di"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "compariva"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "alla"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "abbiamo bevuto"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "aiuterò"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "nel"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "A"
+     ]
     }
-  ]
+   ],
+   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+  }
+ ]
 }

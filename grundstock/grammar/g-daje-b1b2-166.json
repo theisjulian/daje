@@ -6,9 +6,9 @@
  "title": "Congiuntivo imperfetto (3)",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · Congiuntivo imperfetto (3) · livello difficile.",
+ "description": "Forme del congiuntivo e del condizionale · Congiuntivo imperfetto (3) · livello medio.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Forme del congiuntivo e del condizionale",
   "Grammatik"
  ],
  "sources": [
@@ -29,17 +29,17 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Formen-Training"
   },
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Formen-Training (Konjugationslisten und Formanalyse ohne Text): Konjunktiv, Konditional – Wiederholung It10; gezielter im Verbtrainer"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
-  "difficulty": "schwer",
+  "topic": "it11-formen",
+  "topicTitle": "Forme del congiuntivo e del condizionale",
+  "difficulty": "mittel",
   "origin": "own",
-  "order": 3166
+  "order": 9606
  },
  "estimatedMinutes": 36,
  "questions": [

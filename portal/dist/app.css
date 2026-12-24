@@ -15496,3 +15496,32 @@ html.ex-kopf-an:has(body.in-uebung) { scroll-padding-top: calc(env(safe-area-ins
   /* Nur diese eine Aufgabe: Korrigieren hätte nichts zu prüfen – keine Leiste ohne Funktion */
   :root[data-skin] body.in-uebung .lesson-page #listening-form:has(.oa-handy):not(:has(fieldset.q ~ fieldset.q)) > .checkbar { display: none !important; }
 }
+
+/* ===== Build 14 · Didaktik (D14-01 Hinweis, D14-16/-08 Kern und Phasen, D14-06 nur eA, D14-02 Formen-Training, D14-07 Gemischt) ===== */
+.sc-hint { margin: 4px 0 10px; padding: 6px 10px; border-radius: 10px; font-size: 0.88rem; line-height: 1.45; color: var(--label); background: color-mix(in srgb, var(--orange, #d97706) 12%, transparent); }
+.sc-hint b { font-weight: 650; margin-right: 2px; }
+.gr-kern { margin: 22px 0 8px; }
+.gr-kern-kopf { display: flex; align-items: baseline; gap: 12px; }
+.gr-kern-kopf h2 { margin: 0; }
+.gr-kern-stand { font-size: 0.9rem; font-weight: 600; color: var(--label-2); font-variant-numeric: tabular-nums; }
+.gr-kern-info { margin: 4px 0 12px; max-width: 70ch; }
+.gr-mehr { margin: 18px 0 8px; }
+.gr-mehr > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font-size: 1.05rem; border-top: 1px solid var(--separator, rgba(0, 0, 0, 0.1)); padding-top: 10px; }
+.gr-mehr > summary::-webkit-details-marker { display: none; }
+.gr-mehr > summary::before { content: '›'; display: inline-block; width: 1em; font-size: 1.3em; line-height: 1; color: var(--label-2); transition: transform 0.15s; }
+.gr-mehr[open] > summary::before { transform: rotate(90deg); }
+.gr-mehr-n { color: var(--label-2); font-size: 0.92rem; }
+.gr-phase { display: inline-block; padding: 1px 7px; margin-right: 2px; border-radius: 6px; font-size: 0.74rem; font-weight: 650; letter-spacing: 0.01em; background: var(--fill); color: var(--label); }
+.gr-phase.ph-E { background: color-mix(in srgb, #2b6cb0 14%, transparent); }
+.gr-phase.ph-B { background: color-mix(in srgb, #2f855a 14%, transparent); }
+.gr-phase.ph-A { background: color-mix(in srgb, #b7791f 16%, transparent); }
+.gr-phase.ph-F { background: color-mix(in srgb, #9f3a8a 14%, transparent); }
+.gr-ea { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; text-transform: none; color: var(--label); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--label) 45%, transparent); }
+.gr-ea-zeile { margin: 6px 0 0; font-size: 0.9rem; color: var(--label-2); display: flex; align-items: center; gap: 8px; }
+.gr-formen { margin: 4px 0 14px; font-size: 14px; color: var(--label-2); max-width: 70ch; }
+.gr-formen b { color: var(--label); font-weight: 600; }
+.gr-gg { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--separator, rgba(0, 0, 0, 0.1)); background: var(--card, transparent); text-align: left; cursor: pointer; color: var(--label); }
+.gr-gg .eyebrow { font-size: 0.72rem; }
+.gr-gg small { color: var(--label-2); }
+.niveau-wahl .jg-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.gr-kern-mappe { margin-left: auto; }

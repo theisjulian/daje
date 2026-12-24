@@ -204,8 +204,13 @@ function nextGrammar(limit = 3) {
   const L = portalProfile().listening || {};
   const fresh = [],
     later = [];
-  for (const t of grTopics().filter(t => grYear(t.band) === band)) {
-    const open = t.items.filter(x => !lessonStatus(x).done).sort((a, b) => order[a.grammar.difficulty] - order[b.grammar.difficulty]);
+  // Build 14: bei grundlegendem Niveau (gA) kein eA-Stoff (D14-06); Kern-Übungen zuerst, in ihrer Folge (D14-16)
+  const ohneEA = typeof grSkipEA === 'function' && grSkipEA();
+  for (const t of grTopics().filter(t => grYear(t.band) === band && !(ohneEA && grTopicEA(t)))) {
+    const kern = typeof grKern === 'function' ? grKern(t) : [];
+    const open = t.items
+      .filter(x => !lessonStatus(x).done && !(ohneEA && grEA(x)))
+      .sort((a, b) => (kern.includes(a) ? 0 : 1) - (kern.includes(b) ? 0 : 1) || (kern.includes(a) ? kern.indexOf(a) - kern.indexOf(b) : order[a.grammar.difficulty] - order[b.grammar.difficulty]));
     if (!open.length) continue;
     const tried = t.items.filter(x => L[x.id]?.lastResult?.total || lessonStatus(x).done).length;
     (tried >= 3 ? later : fresh).push(open[0]);
@@ -222,7 +227,9 @@ function reviewGrammar() {
   const L = portalProfile().listening || {};
   const now = Date.now();
   let best = null;
+  const ohneEA = typeof grSkipEA === 'function' && grSkipEA();
   for (const t of grTopics()) {
+    if (ohneEA && grTopicEA(t)) continue; // Build 14 (D14-06)
     const done = t.items.filter(x => L[x.id]?.lastResult?.total);
     if (!done.length) continue;
     const last = Math.max(...done.map(x => Date.parse(L[x.id].lastResult.at) || 0));
@@ -452,6 +459,17 @@ document.addEventListener('click', e => {
   render();
   toast(`Klasse ${k} ist eingestellt.`);
 });
+/* Build 14 (D14-06): Klasse 12/13 einmal fragen: grundlegendes oder erhöhtes Niveau? Ändern unter Einstellungen → Üben. */
+const niveauWahlHTML = () =>
+  `<section class="jg-wahl niveau-wahl glass" aria-labelledby="nv-h"><div><h2 id="nv-h">Grundlegendes oder erhöhtes Niveau?</h2><p class="small muted">Bei grundlegendem Niveau schlagen wir Stoff, der nur für das erhöhte Niveau gilt (z. B. passato remoto produktiv), nicht vor. Erreichbar bleibt alles. Ändern kannst du das in den Einstellungen.</p></div><div class="jg-knoepfe"><button class="button secondary" data-niveau="gA">grundlegend (gA)</button><button class="button secondary" data-niveau="eA">erhöht (eA)</button><button class="quiet" data-niveau="?">Weiß ich noch nicht</button></div></section>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-niveau]');
+  if (!b || typeof setAbiNiveau !== 'function') return;
+  setAbiNiveau(b.dataset.niveau);
+  if (b.closest('#look-dialog')) return; // Einstellungen bauen sich selbst neu auf
+  render();
+  if (b.dataset.niveau !== '?') toast(b.dataset.niveau === 'gA' ? 'Grundlegendes Niveau ist eingestellt.' : 'Erhöhtes Niveau ist eingestellt.');
+});
 /* Build 13 (R13-11): Ab Klasse 10 eine ruhige Karte „Abitur-Training“ mit Sprachmittlung und Leseverstehen des eigenen
    Lernjahrs (echte Texte). Keine Hauptaktion: die bleibt „Weitermachen“ bzw. „Für heute“. */
 const ABI_THEMA = /(?:^|-)(sprachmittlung|leseverstehen)$/;
@@ -502,6 +520,9 @@ function learnerHome(list, p) {
   const more = nextLessons(inLang.filter(x => !unpassend(x)), 4)
     .filter(x => x !== recent)
     .slice(0, 3);
+  // Build 14 (D14-07): „Gemischt wiederholen“ als erste Karte unter „Als Nächstes“ (kein neuer Menüpunkt), höchstens einmal am Tag
+  const gg = lang === 'it' && typeof ggAngebot === 'function' ? ggAngebot() : null;
+  const gramGrid = () => `<div class="next-grid">${gg ? ggKarteHTML(gg) : ''}${gram.slice(0, gg ? 1 : 2).map(gramCard).join('')}</div>`;
   const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === begun ? 'Angefangen' : x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
   const line = fresh
     ? 'Grammatik, Wortschatz, Verben und Hörverstehen. In deinem Tempo.'
@@ -531,12 +552,13 @@ function learnerHome(list, p) {
     </section>
     ${weiterHTML(resume || main)}
     ${fresh && lang === 'it' && !jgGewaehlt() ? jgWahlHTML() : ''}
+    ${lang === 'it' && typeof abiNiveau === 'function' && !abiNiveau() && typeof klassenLernjahr === 'function' && klassenLernjahr() >= 5 ? niveauWahlHTML() : ''}
     ${searchField('Thema, Lektion oder Wort suchen')}
     ${abiturKarteHTML(lang)}
-    ${reviewUp && gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
+    ${reviewUp && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
     ${sectionHead('', 'Was möchtest du üben?')}
     ${areaTiles(false)}
-    ${!reviewUp && gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
+    ${!reviewUp && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
     ${more.length ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail">${more.map(lessonCard).join('')}</div>` : ''}
     <div class="stat-row" aria-label="Dein Lernstand">
       <button data-nav="fortschritt"><b>Mein Fortschritt</b><span>Stärken und Schwächen${typeof ACC !== 'undefined' && ACC.user ? ' · im Konto gespeichert' : ''}</span></button>
@@ -1686,7 +1708,10 @@ function nextInTopic(x) {
   if (x.kind !== 'grammar' || EMBED || typeof grTopics !== 'function') return null;
   // Ohne Konto oder in einer Klassensitzung/Aufgabe nur das Freigegebene, kein Weiterspringen ins Thema.
   if ((window.dajeSignedIn && !window.dajeSignedIn()) || (typeof klCur !== 'undefined' && klCur) || (typeof hwCurrent !== 'undefined' && hwCurrent)) return null;
-  const items = grTopics().find(t => t.id === x.grammar?.topic)?.items || [];
+  const t = grTopics().find(t => t.id === x.grammar?.topic);
+  // Build 14 (D14-16): erst der Kern, dann „Mehr Übung“ nach Stufen – wie auf der Themenseite
+  const kern = t && typeof grKern === 'function' ? grKern(t) : [];
+  const items = t ? [...kern, ...t.items.filter(y => !kern.includes(y))] : [];
   const i = items.findIndex(y => y.id === x.id);
   return i >= 0 ? items[i + 1] || null : null;
 }
@@ -1914,6 +1939,7 @@ function followHTML(x) {
 /* Build 9 (UI9-04, S9-19): „Merken“ im Übungskopf als Lesezeichen-Symbolknopf (44 × 44), gefüllt wenn gemerkt.
    Gleiche Daten und gleicher Klick wie favoriteButton (portal.js); der Name bleibt „Merken“, der Zustand steckt in aria-pressed. */
 function lessonSaveButton(id) {
+  if (id === 'gr-gemischt') return ''; // Build 14: die gemischte Runde wechselt täglich, Merken hätte nichts Festes
   const on = isFavorite('listening', id);
   return `<button type="button" class="save-content save-icon${on ? ' saved' : ''}" data-favorite-kind="listening" data-favorite-id="${esc(id)}" aria-pressed="${on}" aria-label="Merken" title="${on ? 'Gemerkt' : 'Merken'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4.2L5.5 21V4.5a1 1 0 0 1 1-1Z"/></svg></button>`;
 }

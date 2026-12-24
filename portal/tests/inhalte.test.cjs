@@ -73,7 +73,7 @@ ok(/tipico del parlato/.test(byId('g-it11-focalizzazione-s1').grammar.rule), 'fo
 
 // IN-11/IN-13: Themen passend, Musterlösung einheitlich, Handlung stimmig
 ok(byId('g-daje-b1b2-198').grammar.topic === 'it12-grammatica', 'b1b2-198 umgehängt');
-ok(byId('g-daje-b1b2-181').grammar.topic === 'it11-ripasso' && byId('g-daje-b1b2-140').grammar.topic === 'it11-ripasso', 'b1b2-181/140 umgehängt');
+ok(byId('g-daje-b1b2-181').grammar.topic === 'it11-ripasso-pronomi' && byId('g-daje-b1b2-140').grammar.topic === 'it11-ripasso-pronomi', 'b1b2-181/140 umgehängt (Build 14: Thema nach Phänomen)');
 ok(!/condizionale passato —/.test(q('g-daje-b1b2-198', 'q2b').modelAnswer), 'b1b2-198 q2b vierteilig');
 ok(/tolse i fogli dalla parete/.test(JSON.stringify(byId('g-daje-b1b2-153'))), 'b1b2-153 Handlung stimmig');
 
