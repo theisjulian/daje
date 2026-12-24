@@ -6,9 +6,9 @@
  "title": "Il vestito che racconta un mestiere (3)",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · Il vestito che racconta un mestiere (3) · livello difficile.",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · Il vestito che racconta un mestiere (3) · livello medio.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Ripasso: pronomi diretti, indiretti e combinati",
   "Grammatik"
  ],
  "sources": [
@@ -29,17 +29,17 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9/10"
   },
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Objekt- und kombinierte Pronomen, ci/ne (Stoff It9/It10)"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
-  "difficulty": "schwer",
+  "topic": "it11-ripasso-pronomi",
+  "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
+  "difficulty": "mittel",
   "origin": "own",
-  "order": 3181
+  "order": 9206
  },
  "estimatedMinutes": 12,
  "questions": [

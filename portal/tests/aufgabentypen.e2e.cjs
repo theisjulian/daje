@@ -134,7 +134,7 @@ const IN_PAGE = () => {
           one('input[type=radio]', i => i.dataset.part === it.id && i.value === cat).click();
         });
       case 'sentence_completion':
-        return q.items.forEach(it => type(one('input[data-part]', i => i.dataset.part === it.id), W ? 'zzqx' : mode === 'model' && it.modelAnswer ? it.modelAnswer : it.acceptedAnswers[0]));
+        return q.items.forEach(it => type(one('input[data-part]', i => i.dataset.part === it.id), W ? 'zzqx' : (mode === 'model' || it.require?.length) && it.modelAnswer ? it.modelAnswer : it.acceptedAnswers[0])); // Build 14: mit Pflichtteil (require) reicht der Schlüssel allein nicht
       case 'open_answer':
         // Build 13: zu kurze Texte gelten bei Schreibaufgaben mit Umfang nicht als abgegeben → Musterlösung (bzw. kurzer Satz)
         return type(one('textarea[data-listen-answer]'), W ? '' : q.modelAnswer || 'Una risposta.');

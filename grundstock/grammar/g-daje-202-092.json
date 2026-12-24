@@ -45,67 +45,101 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nLa scuola ha già confermato il viaggio?",
-   "modelAnswer": "Sì.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Hat die Schule die Reise schon bestätigt?"
+   "type": "true_false",
+   "prompt": "Leggi il testo e rispondi alle domande.\nLa scuola ha già confermato il viaggio.",
+   "answer": true,
+   "evidence": "La scuola ha confermato il viaggio",
+   "promptHelp": "Lies den Text und beantworte die Fragen. Richtig oder falsch? Die Schule hat die Reise schon bestätigt.",
+   "explanation": "Vero. Nel testo: «La scuola ha confermato il viaggio»."
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
-   "prompt": "Elena deve cercare un albergo?",
-   "promptHelp": "Muss Elena ein Hotel suchen?",
-   "modelAnswer": "No, sarà ospitata da una famiglia.",
-   "lines": 3
+   "type": "true_false",
+   "prompt": "Elena deve cercare un albergo.",
+   "answer": false,
+   "evidence": "Non devo cercare un albergo",
+   "promptHelp": "Richtig oder falsch? Elena muss ein Hotel suchen.",
+   "explanation": "Falso. Nel testo: «Non devo cercare un albergo». Sarà ospitata da una famiglia."
   },
   {
    "id": "q1r3",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Che cosa ha già consegnato?",
-   "promptHelp": "Was hat Elena schon abgegeben?",
+   "acceptedAnswers": [
+    "Il modulo firmato",
+    "Il modulo",
+    "Ha consegnato il modulo firmato",
+    "Ha già consegnato il modulo firmato"
+   ],
    "modelAnswer": "Il modulo firmato.",
-   "lines": 3
+   "promptHelp": "Was hat Elena schon abgegeben?"
   },
   {
    "id": "q1r4",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Che cosa visiterà il gruppo?",
-   "promptHelp": "Was wird die Gruppe besichtigen?",
+   "acceptedAnswers": [
+    "Un laboratorio di fotografia",
+    "Il laboratorio di fotografia",
+    "Un laboratorio fotografico",
+    "Laboratorio di fotografia"
+   ],
    "modelAnswer": "Un laboratorio di fotografia.",
-   "lines": 3
+   "promptHelp": "Was wird die Gruppe besichtigen?"
   },
   {
    "id": "q1r5",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quando comprerà il quaderno?",
-   "promptHelp": "Wann wird Elena das Heft kaufen?",
+   "acceptedAnswers": [
+    "Venerdì",
+    "Il venerdì",
+    "Lo comprerà venerdì",
+    "Venerdì prossimo",
+    "Questo venerdì"
+   ],
    "modelAnswer": "Venerdì.",
-   "lines": 3
+   "promptHelp": "Wann wird Elena das Heft kaufen?"
   },
   {
    "id": "q1r6",
-   "type": "open_answer",
-   "prompt": "Ha già preparato la valigia?",
-   "promptHelp": "Hat Elena den Koffer schon gepackt?",
-   "modelAnswer": "No, ha scritto una lista.",
-   "lines": 3
+   "type": "true_false",
+   "prompt": "Elena ha già preparato la valigia.",
+   "answer": false,
+   "evidence": "Non ho ancora preparato la valigia",
+   "promptHelp": "Richtig oder falsch? Elena hat ihren Koffer schon gepackt.",
+   "explanation": "Falso. Nel testo: «Non ho ancora preparato la valigia». Per ora ha scritto una lista."
   },
   {
    "id": "q1r7",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quante borse chiede di portare la scuola?",
-   "promptHelp": "Wie viele Taschen soll man laut der Schule mitbringen?",
+   "acceptedAnswers": [
+    "Una",
+    "Una borsa",
+    "Una sola borsa",
+    "Solo una",
+    "Soltanto una",
+    "Solo una borsa",
+    "1",
+    "Una sola"
+   ],
    "modelAnswer": "Una.",
-   "lines": 3
+   "promptHelp": "Wie viele Taschen soll man laut der Schule mitbringen?"
   },
   {
    "id": "q1r8",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quale espressione introduce un altro argomento?",
-   "promptHelp": "Welcher Ausdruck leitet ein anderes Thema ein?",
+   "acceptedAnswers": [
+    "A proposito, cambiamo argomento",
+    "A proposito cambiamo argomento",
+    "A proposito",
+    "Cambiamo argomento",
+    "«A proposito, cambiamo argomento»"
+   ],
    "modelAnswer": "A proposito, cambiamo argomento.",
-   "lines": 3
+   "promptHelp": "Welcher Ausdruck leitet ein anderes Thema ein?"
   }
  ],
  "reading": {

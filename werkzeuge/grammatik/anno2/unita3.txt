@@ -621,15 +621,15 @@ Prima della partenza per Roma la mamma chiede a Luca:
 
 %übung mittel | Sì o no?
 ?ergaenzen | Rispondi con il pronome diretto. || Antworte mit dem direkten Pronomen.
-Hai visto il Pantheon? – Sì, … | l’ho visto | Sì, l’ho visto.
-Avete visitato la Basilica di San Pietro? – Sì, … | l’abbiamo visitata | Sì, l’abbiamo visitata.
-Hai fatto le foto? – Sì, … | le ho fatte | Sì, le ho fatte.
-Avete comprato i souvenir? – No, non … | li abbiamo comprati | No, non li abbiamo comprati.
-Hai scritto la mail ai tuoi genitori? – Sì, … | l’ho scritta | Sì, l’ho scritta.
-Sara ha trovato le chiavi? – No, non … | le ha trovate | No, non le ha trovate.
-I ragazzi hanno preso il tram? – Sì, … | l’hanno preso | Sì, l’hanno preso.
-Hai assaggiato i supplì? – Sì, … | li ho assaggiati | Sì, li ho assaggiati.
-Avete chiamato la prof? – Sì, … | l’abbiamo chiamata | Sì, l’abbiamo chiamata.
+Hai visto il Pantheon? – Sì, … | l’ho visto | Sì, l’ho visto. | nicht: Pantheon
+Avete visitato la Basilica di San Pietro? – Sì, … | l’abbiamo visitata | Sì, l’abbiamo visitata. | nicht: Basilica, visitato
+Hai fatto le foto? – Sì, … | le ho fatte | Sì, le ho fatte. | nicht: foto, fatto
+Avete comprato i souvenir? – No, non … | li abbiamo comprati | No, non li abbiamo comprati. | nicht: souvenir, comprato
+Hai scritto la mail ai tuoi genitori? – Sì, … | l’ho scritta | Sì, l’ho scritta. | nicht: mail, scritto
+Sara ha trovato le chiavi? – No, non … | le ha trovate | No, non le ha trovate. | nicht: chiavi, trovato
+I ragazzi hanno preso il tram? – Sì, … | l’hanno preso | Sì, l’hanno preso. | nicht: tram
+Hai assaggiato i supplì? – Sì, … | li ho assaggiati | Sì, li ho assaggiati. | nicht: supplì, assaggiato
+Avete chiamato la prof? – Sì, … | l’abbiamo chiamata | Sì, l’abbiamo chiamata. | nicht: prof, chiamato
 
 %übung mittel | Letto, letta, letti, lette
 ?tabelle | Completa la tabella: pronome + ho + participio. || Ergänze die Tabelle: Pronomen + ho + Partizip.

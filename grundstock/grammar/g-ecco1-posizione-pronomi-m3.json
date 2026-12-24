@@ -60,7 +60,10 @@
       "la voglio comprare",
       "voglio comprarla"
      ],
-     "modelAnswer": "Sì, voglio comprarla."
+     "modelAnswer": "Sì, voglio comprarla.",
+     "reject": [
+      "maglietta"
+     ]
     },
     {
      "id": "s2",
@@ -69,7 +72,10 @@
       "li devo fare",
       "devo farli"
      ],
-     "modelAnswer": "Sì, devo farli."
+     "modelAnswer": "Sì, devo farli.",
+     "reject": [
+      "compiti"
+     ]
     },
     {
      "id": "s3",
@@ -78,7 +84,10 @@
       "lo posso chiamare",
       "posso chiamarlo"
      ],
-     "modelAnswer": "Sì, posso chiamarlo."
+     "modelAnswer": "Sì, posso chiamarlo.",
+     "reject": [
+      "Marco"
+     ]
     },
     {
      "id": "s4",
@@ -87,7 +96,10 @@
       "lo vogliamo vedere",
       "vogliamo vederlo"
      ],
-     "modelAnswer": "Sì, vogliamo vederlo."
+     "modelAnswer": "Sì, vogliamo vederlo.",
+     "reject": [
+      "film"
+     ]
     },
     {
      "id": "s5",
@@ -96,7 +108,10 @@
       "le devo prendere",
       "devo prenderle"
      ],
-     "modelAnswer": "Sì, devo prenderle."
+     "modelAnswer": "Sì, devo prenderle.",
+     "reject": [
+      "chiavi"
+     ]
     },
     {
      "id": "s6",
@@ -114,7 +129,10 @@
       "non la voglio invitare",
       "non voglio invitarla"
      ],
-     "modelAnswer": "No, non voglio invitarla."
+     "modelAnswer": "No, non voglio invitarla.",
+     "reject": [
+      "Anna"
+     ]
     },
     {
      "id": "s8",
@@ -123,7 +141,10 @@
       "non lo dobbiamo comprare",
       "non dobbiamo comprarlo"
      ],
-     "modelAnswer": "No, non dobbiamo comprarlo."
+     "modelAnswer": "No, non dobbiamo comprarlo.",
+     "reject": [
+      "pane"
+     ]
     }
    ]
   }

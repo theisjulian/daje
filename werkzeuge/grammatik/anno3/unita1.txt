@@ -650,15 +650,15 @@ Dai il carbone dolce ai bambini? – Sì, {glielo*|gliela|ce lo} do.
 
 %übung mittel | Sì, certo!
 ?ergaenzen | Rispondi con un pronome combinato. || Antworte mit einem kombinierten Pronomen.
-Mi presti il costume? – Sì, … | te lo presto | Sì, te lo presto.
-Mandi le foto a Giulia? – Sì, … | gliele mando | Sì, gliele mando.
-Ci porti i cannoli? – Sì, … | ve li porto | Sì, ve li porto.
-Dai la ricetta a tuo fratello? – Sì, … | gliela do | Sì, gliela do.
-Mi compri le castagne? – Sì, … | te le compro | Sì, te le compro.
-Regali i fiori alla nonna? – Sì, … | glieli regalo | Sì, glieli regalo.
-Ci racconti la leggenda? – Sì, … | ve la racconto | Sì, ve la racconto.
-Spieghi il gioco ai bambini? – Sì, … | glielo spiego | Sì, glielo spiego.
-Mi dai due biscotti? – Sì, … | te ne do due/te ne do | Sì, te ne do due.
+Mi presti il costume? – Sì, … | te lo presto | Sì, te lo presto. | nicht: costume
+Mandi le foto a Giulia? – Sì, … | gliele mando | Sì, gliele mando. | nicht: foto, Giulia
+Ci porti i cannoli? – Sì, … | ve li porto | Sì, ve li porto. | nicht: cannoli
+Dai la ricetta a tuo fratello? – Sì, … | gliela do | Sì, gliela do. | nicht: ricetta, fratello
+Mi compri le castagne? – Sì, … | te le compro | Sì, te le compro. | nicht: castagne
+Regali i fiori alla nonna? – Sì, … | glieli regalo | Sì, glieli regalo. | nicht: fiori, nonna
+Ci racconti la leggenda? – Sì, … | ve la racconto | Sì, ve la racconto. | nicht: leggenda
+Spieghi il gioco ai bambini? – Sì, … | glielo spiego | Sì, glielo spiego. | nicht: gioco, bambini
+Mi dai due biscotti? – Sì, … | te ne do due/te ne do | Sì, te ne do due. | nicht: biscotti
 ! mi → te, ci → ve nella risposta; a lui / a lei / a loro → glie- + lo, la, li, le. || In der Antwort: mi → te, ci → ve; a lui / a lei / a loro → glie- + lo, la, li, le.
 
 %übung schwer | Dove va il pronome?

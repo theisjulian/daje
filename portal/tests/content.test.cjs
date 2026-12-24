@@ -463,3 +463,117 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   assert.ok(eigen >= 70 && echt >= 30, 'Zählung eigen ' + eigen + ' / echt ' + echt);
   console.log('Lesetexte: ' + echt + ' echte (Quelle + Lizenz), ' + eigen + ' als „Übungstext (eigener Text)“ gekennzeichnet; ' + ERSETZT13.length + ' in Build 13 ersetzt passed.');
 }
+// Build 14 (D14-01): Umformungen werten das Geübte – „domani“ bleibt stehen bzw. Passiv ohne „da“ ist nicht mehr „richtig“.
+{
+  const { completionCheck, scoreAnswer } = require('../' + dir + '/content-contract.js');
+  const g = id => JSON.parse(fs.readFileSync('../grundstock/grammar/' + id + '.json', 'utf8'));
+  const s2 = validatePackage(g('g-it13-grammatica-s2')).value.questions[0];
+  const it = n => s2.items[n - 1];
+  assert.equal(completionCheck(it(2), 'Paolo ha detto che domani sarebbe partito per Napoli').ok, false, 'domani bleibt → falsch');
+  assert.equal(completionCheck(it(2), 'Paolo ha detto che domani sarebbe partito per Napoli').reject, 'domani');
+  assert.equal(completionCheck(it(2), 'che sarebbe partito per Napoli il giorno dopo').ok, true, 'il giorno dopo → richtig');
+  assert.equal(completionCheck(it(2), 'che l’indomani sarebbe partito').ok, true, 'Variante l’indomani');
+  assert.equal(completionCheck(it(2), 'che sarebbe partito per Napoli').missing, true, 'Zeitangabe fehlt');
+  assert.equal(completionCheck(it(6), 'che questo libro gli piaceva').ok, false, 'questo bleibt → falsch');
+  assert.equal(completionCheck(it(6), 'che quel libro gli piaceva').ok, true);
+  assert.equal(completionCheck(it(7), 'La festa è stata organizzata gli studenti').ok, false, 'Passiv ohne da → falsch');
+  assert.equal(completionCheck(it(7), 'La festa è stata organizzata dagli studenti.').ok, true);
+  const alle = JSON.stringify(Object.fromEntries(s2.items.map(x => [x.id, x.modelAnswer.split(' (Anche')[0]])));
+  assert.equal(scoreAnswer(s2, alle).got, 10, 'Musterlösungen ergeben 10/10');
+  const alt = JSON.parse(alle); alt.s2 = 'Paolo ha detto che domani sarebbe partito per Napoli.';
+  assert.equal(scoreAnswer(s2, JSON.stringify(alt)).got, 9, 'domani kostet den Punkt');
+  const ven = validatePackage(g('g-it12-grammatica-m2')).value.questions[0].items[0];
+  assert.equal(completionCheck(ven, 'Ogni anno Venezia è visitata milioni di turisti').ok, false, 'Venezia … ohne da');
+  assert.equal(completionCheck(ven, 'Venezia viene visitata ogni anno da milioni di turisti').ok, true);
+  const pane = validatePackage(g('g-ecco1-pronomi-diretti-s2')).value.questions[0].items[0];
+  assert.equal(completionCheck(pane, 'Lo compro il pane').ok, false, 'Nomen bleibt neben dem Pronomen');
+  assert.equal(completionCheck(pane, 'Lo compro.').ok, true);
+  // Vertrag: Felder bleiben erhalten, reject/require müssen Textlisten sein
+  assert.deepEqual(it(2).reject, ['domani']);
+  const kaputt = g('g-it13-grammatica-s2'); kaputt.questions[0].items[1].reject = 'domani';
+  assert.equal(validatePackage(kaputt).ok, false, 'reject muss eine Liste sein');
+  // Inhalt: (a) Zitat mit Zeit-/Ortsangabe oder Demonstrativ in indirekter Rede → reject/require oder Schlüssel enthält die Verschiebung;
+  // (b) Passiv-Umformung mit Agens in der Musterlösung → Agens im Schlüssel oder require; (c) kein reject-Wort in Schlüssel/Musterlösung.
+  const DEIX = /\b(domani|ieri|oggi|questo|questa|questi|queste|qui|qua|adesso|stasera)\b/i;
+  let n = 0, fehler = [];
+  for (const f of fs.readdirSync('../grundstock/grammar').filter(f => f.endsWith('.json'))) {
+    const x = validatePackage(JSON.parse(fs.readFileSync('../grundstock/grammar/' + f, 'utf8'))).value;
+    for (const q of x.questions.filter(q => q.type === 'sentence_completion'))
+      for (const s of q.items) {
+        const zitat = (s.start.match(/«([^»]*)»/) || [])[1];
+        if (zitat && DEIX.test(zitat) && /detto|chiesto/.test(s.start + q.prompt)) {
+          n++;
+          if (!s.reject && !s.require) fehler.push(x.id + ' ' + s.id + ': Deixis ohne reject/require');
+        }
+        if (/passiv/i.test(q.prompt) && s.modelAnswer && /\b(da|dal|dallo|dalla|dall’|dai|dagli|dalle)\b/.test(s.modelAnswer.split(' (Anche')[0]) && !s.acceptedAnswers.some(a => /\b(da|dal|dallo|dalla|dall’|dai|dagli|dalle)\b/.test(a)) && !s.require && !/andare/.test(q.prompt)) fehler.push(x.id + ' ' + s.id + ': Agens ungeprüft');
+        for (const a of [...s.acceptedAnswers, s.modelAnswer || ''])
+          if (completionCheck(s, a.split(' (Anche')[0]).reject) fehler.push(x.id + ' ' + s.id + ': reject-Wort steht in der Lösung ' + a);
+        if (s.require && s.modelAnswer && completionCheck(s, s.modelAnswer.split(' (Anche')[0]).missing) fehler.push(x.id + ' ' + s.id + ': Musterlösung erfüllt require nicht');
+      }
+  }
+  assert.deepEqual(fehler, [], fehler.join('\n'));
+  assert.ok(n >= 5, 'Deixis-Sätze gefunden: ' + n);
+  console.log('D14-01 Umformungen: reject/require geprüft (' + n + ' Deixis-Sätze, Passiv mit Agens, Pronomen) passed.');
+}
+// Build 14 (D14-09): Leseverstehen mit Ein-Wort-Antwort wird ausgewertet (short_answer / true_false), nicht mehr offen.
+{
+  const { scoreAnswer } = require('../' + dir + '/content-contract.js');
+  const files = fs.readdirSync('../grundstock/grammar').filter(f => /^g-daje-(202|b1b2)-\d+\.json$/.test(f));
+  const fehler = [];
+  let sa = 0, tf = 0, offen = 0;
+  for (const f of files) {
+    const p = JSON.parse(fs.readFileSync('../grundstock/grammar/' + f, 'utf8'));
+    const v = validatePackage(p);
+    if (!v.ok) continue;
+    const text = p.reading?.text || '';
+    for (const q of v.value.questions) {
+      if (q.type === 'short_answer') {
+        sa++;
+        if (scoreAnswer(q, q.modelAnswer).got !== 1) fehler.push(f + ' ' + q.id + ': Musterlösung nicht angenommen');
+        if (scoreAnswer(q, 'xyz').got !== 0) fehler.push(f + ' ' + q.id + ': Unsinn angenommen');
+      } else if (q.type === 'true_false' && text) {
+        tf++;
+        if (q.evidence && !text.includes(q.evidence)) fehler.push(f + ' ' + q.id + ': Beleg nicht im Text');
+      } else if (q.type === 'open_answer' && /^g-daje-202-/.test(f) && q.modelAnswer && /^(sì|no|tu|lei|\S+)\.?$/i.test(q.modelAnswer.trim())) {
+        offen++;
+        fehler.push(f + ' ' + q.id + ': Ein-Wort-Antwort noch offen: ' + q.modelAnswer);
+      }
+    }
+  }
+  assert.deepEqual(fehler, [], fehler.join('\n'));
+  // Stichproben: Varianten
+  const g = id => validatePackage(JSON.parse(fs.readFileSync('../grundstock/grammar/' + id + '.json', 'utf8'))).value;
+  const q4 = g('g-daje-202-002').questions.find(q => q.id === 'q1r4');
+  assert.equal(q4.type, 'short_answer');
+  for (const a of ['Modena', 'a modena.', 'Karim vive a Modena']) assert.equal(scoreAnswer(q4, a).got, 1, a);
+  assert.equal(scoreAnswer(q4, 'A Ferrara').got, 0);
+  const t6 = g('g-daje-202-037').questions.find(q => q.id === 'q1r6');
+  assert.equal(t6.type, 'true_false');
+  assert.equal(t6.answer, false);
+  assert.ok(sa >= 45 && tf >= 12, 'umgewandelt: ' + sa + ' Kurzantworten, ' + tf + ' richtig/falsch');
+  console.log('D14-09 Leseverstehen: ' + sa + ' Kurzantworten mit Varianten, ' + tf + ' Richtig/Falsch mit Beleg geprüft passed.');
+}
+// Build 14 (D14-10): Umschreibe-Aufgaben als Lücken nur über die Formen, die sich ändern (kein Abschreiben ganzer Texte).
+{
+  const { scoreAnswer } = require('../' + dir + '/content-contract.js');
+  const g = id => JSON.parse(fs.readFileSync('../grundstock/grammar/' + id + '.json', 'utf8'));
+  const soll = { 'g-daje-b1b2-113': 8, 'g-daje-b1b2-061': 18, 'g-daje-b1b2-068': 16 };
+  for (const [id, n] of Object.entries(soll)) {
+    const raw = g(id);
+    const v = validatePackage(raw);
+    assert.ok(v.ok, id + ': ' + v.errors);
+    const q = v.value.questions[0];
+    assert.equal(q.type, 'gap_fill', id);
+    assert.equal(q.gaps.length, n, id + ' Lücken');
+    // Lösung eingesetzt ergibt wieder einen vollständigen Text, der sich vom Original unterscheidet; der Lesetext bleibt mit Quelle
+    const voll = q.text.replace(/\[\[(g\d+)\]\] \([^)]*\)/g, (m, k) => q.gaps.find(x => x.id === k).acceptedAnswers[0]);
+    assert.ok(!/\[\[/.test(voll) && voll !== raw.reading.text && voll.length > 600, id + ' Volltext');
+    assert.ok(raw.reading?.text && raw.sources.length, id + ' Lesetext mit Quelle');
+    const alle = Object.fromEntries(q.gaps.map(x => [x.id, x.acceptedAnswers[0]]));
+    assert.equal(scoreAnswer(q, JSON.stringify(alle)).got, n, id + ' volle Punktzahl');
+    // die Form des Originals ist falsch
+    const orig = Object.fromEntries(q.gaps.map(x => [x.id, q.text.match(new RegExp('\\[\\[' + x.id + '\\]\\] \\(([^)]*)\\)'))[1]]));
+    assert.equal(scoreAnswer(q, JSON.stringify(orig)).got, 0, id + ' Originalform zählt nicht');
+  }
+  console.log('D14-10 Umschreiben: 3 Texte als Lücken über die geänderten Formen (42 Formen statt 3 × ~200 Wörter) passed.');
+}

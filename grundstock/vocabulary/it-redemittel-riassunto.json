@@ -1,0 +1,155 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-redemittel-riassunto",
+ "title": "Redemittel · Zusammenfassen",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B1",
+ "description": "Redemittel zum Zusammenfassen eines Textes (Oberstufe): Thema, Aufbau, Kernaussagen, Schluss.",
+ "topics": [
+  "Redemittel",
+  "Zusammenfassung"
+ ],
+ "collection": "Redemittel Oberstufe",
+ "section": "Riassumere un testo",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Zusammenstellung (daje): allgemein gebräuchliche Redemittel, Erklärungen und Beispielsätze selbst formuliert.",
+   "rights": "own"
+  }
+ ],
+ "entries": [
+  {
+   "id": "rias-001",
+   "target": "Il testo tratta di …",
+   "translations": [
+    "Der Text behandelt …"
+   ],
+   "definition": "Per indicare il tema di un testo.",
+   "example": "Il testo tratta dei problemi del traffico in città."
+  },
+  {
+   "id": "rias-002",
+   "target": "Il tema principale è …",
+   "translations": [
+    "Das Hauptthema ist …"
+   ],
+   "definition": "Per nominare l’argomento più importante.",
+   "example": "Il tema principale è il lavoro dei giovani."
+  },
+  {
+   "id": "rias-003",
+   "target": "L’articolo è stato pubblicato su …",
+   "translations": [
+    "Der Artikel wurde in … veröffentlicht"
+   ],
+   "definition": "Per dire dove è uscito un testo.",
+   "example": "L’articolo è stato pubblicato su un quotidiano nazionale."
+  },
+  {
+   "id": "rias-004",
+   "target": "All’inizio …",
+   "translations": [
+    "Am Anfang …",
+    "Zu Beginn …"
+   ],
+   "definition": "Per riferire la prima parte di un testo.",
+   "example": "All’inizio l’autrice racconta un episodio personale."
+  },
+  {
+   "id": "rias-005",
+   "target": "In primo luogo …",
+   "translations": [
+    "Zunächst …",
+    "Erstens …"
+   ],
+   "definition": "Per presentare il primo punto.",
+   "example": "In primo luogo, il testo descrive la situazione."
+  },
+  {
+   "id": "rias-006",
+   "target": "In seguito …",
+   "translations": [
+    "Anschließend …",
+    "Danach …"
+   ],
+   "definition": "Per passare al punto successivo.",
+   "example": "In seguito, presenta alcune soluzioni."
+  },
+  {
+   "id": "rias-007",
+   "target": "Infine …",
+   "translations": [
+    "Schließlich …",
+    "Zuletzt …"
+   ],
+   "definition": "Per riferire l’ultimo punto.",
+   "example": "Infine, invita i lettori a partecipare."
+  },
+  {
+   "id": "rias-008",
+   "target": "L’autore spiega che …",
+   "translations": [
+    "Der Autor erklärt, dass …"
+   ],
+   "definition": "Per riferire una spiegazione del testo.",
+   "example": "L’autore spiega che il progetto è nato nel 2019."
+  },
+  {
+   "id": "rias-009",
+   "target": "L’autrice mette in evidenza …",
+   "translations": [
+    "Die Autorin hebt … hervor",
+    "Die Autorin betont …"
+   ],
+   "definition": "Per dire che cosa sottolinea chi scrive.",
+   "example": "L’autrice mette in evidenza i rischi della proposta."
+  },
+  {
+   "id": "rias-010",
+   "target": "Secondo l’autore, …",
+   "translations": [
+    "Laut dem Autor …",
+    "Nach Ansicht des Autors …"
+   ],
+   "definition": "Per riferire l’opinione dell’autore senza farla propria.",
+   "example": "Secondo l’autore, le città devono cambiare."
+  },
+  {
+   "id": "rias-011",
+   "target": "Il testo si conclude con …",
+   "translations": [
+    "Der Text endet mit …"
+   ],
+   "definition": "Per riferire la fine di un testo.",
+   "example": "Il testo si conclude con una domanda ai lettori."
+  },
+  {
+   "id": "rias-012",
+   "target": "In sintesi …",
+   "translations": [
+    "Kurz gesagt …",
+    "Zusammengefasst …"
+   ],
+   "definition": "Per riassumere in poche parole.",
+   "example": "In sintesi, il progetto ha avuto successo."
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "themes": [
+   "Redemittel",
+   "Zusammenfassung"
+  ],
+  "tags": [
+   "redemittel",
+   "oberstufe"
+  ]
+ }
+}

@@ -6,9 +6,9 @@
  "title": "Chi decide se una parola esiste?",
  "language": "it",
  "level": "B1",
- "description": "Ripasso delle strutture in testi B1 · Chi decide se una parola esiste? · livello medio.",
+ "description": "Ripasso: verbi, connettivi e lessico nel testo · Chi decide se una parola esiste? · livello medio.",
  "topics": [
-  "Ripasso delle strutture in testi B1",
+  "Ripasso: verbi, connettivi e lessico nel testo",
   "Grammatik"
  ],
  "sources": [
@@ -35,17 +35,17 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "3",
-   "unit": "Extra · Approfondire",
-   "section": "Laboratorio"
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9"
   },
-  "curriculum": "It10 1.2 Wortschatz und Grammatik (Wortschatz im Kontext, Indikativ/Konjunktiv)"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), It10 Textarbeit: Zeiten, Konditional, Konnektoren und Wortschatz im Zusammenhang (Wiederholung It9)"
  },
  "grammar": {
-  "topic": "daje3-ripasso-strutture",
-  "topicTitle": "Ripasso delle strutture in testi B1",
+  "topic": "daje3-ripasso-testi",
+  "topicTitle": "Ripasso: verbi, connettivi e lessico nel testo",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3074
+  "order": 9307
  },
  "estimatedMinutes": 19,
  "questions": [

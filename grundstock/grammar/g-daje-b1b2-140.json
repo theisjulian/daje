@@ -6,9 +6,9 @@
  "title": "Due accordi da chiarire (2)",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · Due accordi da chiarire (2) · livello difficile.",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · Due accordi da chiarire (2) · livello difficile.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Ripasso: pronomi diretti, indiretti e combinati",
   "Grammatik"
  ],
  "sources": [
@@ -29,17 +29,17 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9/10"
   },
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Objekt- und kombinierte Pronomen, ci/ne (Stoff It9/It10)"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
+  "topic": "it11-ripasso-pronomi",
+  "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3140
+  "order": 9202
  },
  "estimatedMinutes": 10,
  "questions": [

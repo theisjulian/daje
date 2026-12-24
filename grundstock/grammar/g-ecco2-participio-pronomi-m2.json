@@ -57,7 +57,10 @@
      "acceptedAnswers": [
       "l’ho visto"
      ],
-     "modelAnswer": "Sì, l’ho visto."
+     "modelAnswer": "Sì, l’ho visto.",
+     "reject": [
+      "Pantheon"
+     ]
     },
     {
      "id": "s2",
@@ -65,7 +68,11 @@
      "acceptedAnswers": [
       "l’abbiamo visitata"
      ],
-     "modelAnswer": "Sì, l’abbiamo visitata."
+     "modelAnswer": "Sì, l’abbiamo visitata.",
+     "reject": [
+      "Basilica",
+      "visitato"
+     ]
     },
     {
      "id": "s3",
@@ -73,7 +80,11 @@
      "acceptedAnswers": [
       "le ho fatte"
      ],
-     "modelAnswer": "Sì, le ho fatte."
+     "modelAnswer": "Sì, le ho fatte.",
+     "reject": [
+      "foto",
+      "fatto"
+     ]
     },
     {
      "id": "s4",
@@ -81,7 +92,11 @@
      "acceptedAnswers": [
       "li abbiamo comprati"
      ],
-     "modelAnswer": "No, non li abbiamo comprati."
+     "modelAnswer": "No, non li abbiamo comprati.",
+     "reject": [
+      "souvenir",
+      "comprato"
+     ]
     },
     {
      "id": "s5",
@@ -89,7 +104,11 @@
      "acceptedAnswers": [
       "l’ho scritta"
      ],
-     "modelAnswer": "Sì, l’ho scritta."
+     "modelAnswer": "Sì, l’ho scritta.",
+     "reject": [
+      "mail",
+      "scritto"
+     ]
     },
     {
      "id": "s6",
@@ -97,7 +116,11 @@
      "acceptedAnswers": [
       "le ha trovate"
      ],
-     "modelAnswer": "No, non le ha trovate."
+     "modelAnswer": "No, non le ha trovate.",
+     "reject": [
+      "chiavi",
+      "trovato"
+     ]
     },
     {
      "id": "s7",
@@ -105,7 +128,10 @@
      "acceptedAnswers": [
       "l’hanno preso"
      ],
-     "modelAnswer": "Sì, l’hanno preso."
+     "modelAnswer": "Sì, l’hanno preso.",
+     "reject": [
+      "tram"
+     ]
     },
     {
      "id": "s8",
@@ -113,7 +139,11 @@
      "acceptedAnswers": [
       "li ho assaggiati"
      ],
-     "modelAnswer": "Sì, li ho assaggiati."
+     "modelAnswer": "Sì, li ho assaggiati.",
+     "reject": [
+      "supplì",
+      "assaggiato"
+     ]
     },
     {
      "id": "s9",
@@ -121,7 +151,11 @@
      "acceptedAnswers": [
       "l’abbiamo chiamata"
      ],
-     "modelAnswer": "Sì, l’abbiamo chiamata."
+     "modelAnswer": "Sì, l’abbiamo chiamata.",
+     "reject": [
+      "prof",
+      "chiamato"
+     ]
     }
    ]
   }

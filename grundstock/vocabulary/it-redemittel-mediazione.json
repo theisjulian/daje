@@ -1,0 +1,162 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-redemittel-mediazione",
+ "title": "Redemittel · Sprachmitteln",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B1",
+ "description": "Redemittel für die Sprachmittlung (Oberstufe): einen deutschen Text sinngemäß auf Italienisch wiedergeben und erklären.",
+ "topics": [
+  "Redemittel",
+  "Sprachmittlung"
+ ],
+ "collection": "Redemittel Oberstufe",
+ "section": "Mediare e spiegare",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Zusammenstellung (daje): allgemein gebräuchliche Redemittel, Erklärungen und Beispielsätze selbst formuliert.",
+   "rights": "own"
+  }
+ ],
+ "entries": [
+  {
+   "id": "medi-001",
+   "target": "Il testo parla di …",
+   "translations": [
+    "Der Text handelt von …"
+   ],
+   "definition": "Per presentare il tema di un testo.",
+   "example": "Il testo parla di un progetto per i giovani."
+  },
+  {
+   "id": "medi-002",
+   "target": "Si tratta di …",
+   "translations": [
+    "Es handelt sich um …",
+    "Es geht um …"
+   ],
+   "definition": "Per spiegare che cosa è una cosa.",
+   "example": "Si tratta di un concorso per scuole."
+  },
+  {
+   "id": "medi-003",
+   "target": "Secondo l’articolo, …",
+   "translations": [
+    "Laut dem Artikel …",
+    "Dem Artikel zufolge …"
+   ],
+   "definition": "Per riferire un’informazione di un testo.",
+   "example": "Secondo l’articolo, i biglietti sono gratuiti."
+  },
+  {
+   "id": "medi-004",
+   "target": "L’autore sostiene che …",
+   "translations": [
+    "Der Autor vertritt die Ansicht, dass …",
+    "Der Autor behauptet, dass …"
+   ],
+   "definition": "Per riferire l’opinione di chi ha scritto il testo.",
+   "example": "L’autore sostiene che i giovani leggono di più."
+  },
+  {
+   "id": "medi-005",
+   "target": "Per quanto riguarda …",
+   "translations": [
+    "Was … betrifft"
+   ],
+   "definition": "Per introdurre un aspetto preciso.",
+   "example": "Per quanto riguarda gli orari, il museo apre alle dieci."
+  },
+  {
+   "id": "medi-006",
+   "target": "In Germania di solito …",
+   "translations": [
+    "In Deutschland normalerweise …"
+   ],
+   "definition": "Per spiegare un’abitudine o una regola tedesca a chi non la conosce.",
+   "example": "In Germania di solito la scuola finisce all’una."
+  },
+  {
+   "id": "medi-007",
+   "target": "È una specie di …",
+   "translations": [
+    "Das ist eine Art …"
+   ],
+   "definition": "Per spiegare una cosa che in italiano non ha un nome preciso.",
+   "example": "Il «Pfand» è una specie di cauzione sulle bottiglie."
+  },
+  {
+   "id": "medi-008",
+   "target": "Cioè …",
+   "translations": [
+    "Das heißt …"
+   ],
+   "definition": "Per spiegare meglio quello che si è appena detto.",
+   "example": "Il corso è online, cioè si segue da casa."
+  },
+  {
+   "id": "medi-009",
+   "target": "In altre parole …",
+   "translations": [
+    "Mit anderen Worten …"
+   ],
+   "definition": "Per riformulare un’idea in modo più semplice.",
+   "example": "In altre parole, bisogna prenotare prima."
+  },
+  {
+   "id": "medi-010",
+   "target": "In pratica …",
+   "translations": [
+    "Praktisch …",
+    "Im Grunde …"
+   ],
+   "definition": "Per dire che cosa significa una cosa nella realtà.",
+   "example": "In pratica, ogni studente riceve un tutor."
+  },
+  {
+   "id": "medi-011",
+   "target": "La cosa più importante è che …",
+   "translations": [
+    "Das Wichtigste ist, dass …"
+   ],
+   "definition": "Per mettere in evidenza l’informazione centrale.",
+   "example": "La cosa più importante è che l’iscrizione scade venerdì."
+  },
+  {
+   "id": "medi-012",
+   "target": "Ti spiego brevemente …",
+   "translations": [
+    "Ich erkläre dir kurz …"
+   ],
+   "definition": "Per cominciare una spiegazione rivolta a un amico o a un’amica.",
+   "example": "Ti spiego brevemente come funziona il biglietto."
+  },
+  {
+   "id": "medi-013",
+   "target": "Ti consiglio di …",
+   "translations": [
+    "Ich rate dir, …",
+    "Ich empfehle dir, …"
+   ],
+   "definition": "Per dare un consiglio alla fine di una mediazione.",
+   "example": "Ti consiglio di portare un documento."
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "themes": [
+   "Redemittel",
+   "Sprachmittlung"
+  ],
+  "tags": [
+   "redemittel",
+   "oberstufe"
+  ]
+ }
+}

@@ -59,7 +59,10 @@
       "Lo aiuto",
       "L’aiuto"
      ],
-     "modelAnswer": "Lo aiuto."
+     "modelAnswer": "Lo aiuto.",
+     "reject": [
+      "Paolo"
+     ]
     },
     {
      "id": "s2",
@@ -67,7 +70,10 @@
      "acceptedAnswers": [
       "Le telefono"
      ],
-     "modelAnswer": "Le telefono."
+     "modelAnswer": "Le telefono.",
+     "reject": [
+      "Marta"
+     ]
     },
     {
      "id": "s3",
@@ -75,7 +81,10 @@
      "acceptedAnswers": [
       "Gli chiedo l’ora"
      ],
-     "modelAnswer": "Gli chiedo l’ora."
+     "modelAnswer": "Gli chiedo l’ora.",
+     "reject": [
+      "ragazzo"
+     ]
     },
     {
      "id": "s4",
@@ -83,7 +92,10 @@
      "acceptedAnswers": [
       "Li ascoltiamo"
      ],
-     "modelAnswer": "Li ascoltiamo."
+     "modelAnswer": "Li ascoltiamo.",
+     "reject": [
+      "nonni"
+     ]
     },
     {
      "id": "s5",
@@ -92,7 +104,10 @@
       "Gli telefonate",
       "Telefonate loro"
      ],
-     "modelAnswer": "Gli telefonate?"
+     "modelAnswer": "Gli telefonate?",
+     "reject": [
+      "amici"
+     ]
     },
     {
      "id": "s6",
@@ -100,7 +115,10 @@
      "acceptedAnswers": [
       "La chiami"
      ],
-     "modelAnswer": "La chiami?"
+     "modelAnswer": "La chiami?",
+     "reject": [
+      "amica"
+     ]
     },
     {
      "id": "s7",
@@ -108,7 +126,10 @@
      "acceptedAnswers": [
       "Le domando un esempio"
      ],
-     "modelAnswer": "Le domando un esempio."
+     "modelAnswer": "Le domando un esempio.",
+     "reject": [
+      "prof"
+     ]
     },
     {
      "id": "s8",
@@ -117,7 +138,10 @@
       "La aiutate",
       "L’aiutate"
      ],
-     "modelAnswer": "La aiutate?"
+     "modelAnswer": "La aiutate?",
+     "reject": [
+      "mamma"
+     ]
     }
    ]
   }

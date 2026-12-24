@@ -502,7 +502,7 @@ async function step(name, fn) {
   await step('Erster Besuch: Klasse wählen stellt Grammatik, Verben und Neu würfeln ein und verschwindet', async () => {
     const f = await fresh();
     await f.page.click('[data-jahrgang="13"]');
-    assert.deepEqual(await f.page.evaluate(() => [GR_STATE.band, VB_STATE.band, WF.band, !!document.querySelector('.jg-wahl')]), [5, 3, 3, false]);
+    assert.deepEqual(await f.page.evaluate(() => [GR_STATE.band, VB_STATE.band, WF.band, !!document.querySelector('.jg-wahl:not(.niveau-wahl)'), !!document.querySelector('.niveau-wahl')]), [5, 3, 3, false, true]); // Build 14: Kl. 13 → danach die Niveaufrage
     await f.ctx.close();
   });
 

@@ -6,9 +6,9 @@
  "title": "L’invito dell’orologiaio",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · L’invito dell’orologiaio · livello difficile.",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · L’invito dell’orologiaio · livello medio.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Ripasso: pronomi diretti, indiretti e combinati",
   "Grammatik"
  ],
  "sources": [
@@ -26,21 +26,21 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9/10"
   },
   "grade": 11,
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Objekt- und kombinierte Pronomen, ci/ne (Stoff It9/It10)"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
-  "difficulty": "schwer",
+  "topic": "it11-ripasso-pronomi",
+  "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
+  "difficulty": "mittel",
   "origin": "own",
-  "order": 3132
+  "order": 9201
  },
  "questions": [
   {

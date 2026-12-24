@@ -65,6 +65,22 @@ function klassenLernjahr() {
   } catch {}
   return k ? Math.max(1, k - 7) : 0;
 }
+/* Build 14 (D14-06): Niveau in Klasse 12/13 – „gA“ (grundlegend), „eA“ (erhöht) oder „?“ (noch offen); nur auf diesem Gerät
+   (neuer Schlüssel daje-niveau-v1). Ohne Wahl gilt nichts als übersprungen. */
+const NIVEAU_KEY = 'daje-niveau-v1';
+function abiNiveau() {
+  try {
+    const v = localStorage.getItem(NIVEAU_KEY);
+    return v === 'gA' || v === 'eA' || v === '?' ? v : '';
+  } catch {
+    return '';
+  }
+}
+function setAbiNiveau(v) {
+  try {
+    localStorage.setItem(NIVEAU_KEY, v);
+  } catch {}
+}
 const lessonRank = u => (/^extra/i.test(u || '') ? 100 + (Number((String(u).match(/\d+/) || [0])[0]) || 0) : /^\d/.test(u || '') ? Number(String(u).match(/^\d+/)[0]) : 50);
 /* Lektionen eines Lernjahrs in Buchreihenfolge: [{ unit, words }] */
 function courseLessons(vol) {

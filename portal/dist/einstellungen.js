@@ -25,6 +25,10 @@
     const simple = /-simple$/.test(loc);
     const goal = (typeof activeProfile === 'function' && activeProfile()?.goal) || 10;
     const skin = prefs.skin;
+    let klasse = 0; // Build 14: Klasse auch nachträglich ändern (vorher nur beim ersten Besuch)
+    try {
+      klasse = Number(JSON.parse(localStorage.getItem('daje-jahrgang-v1') || 'null')?.klasse) || 0;
+    } catch {}
     return `<section class="set-card set-account">${
       u
         ? `<div class="set-avatar" aria-hidden="true">${esc(ini)}</div><div class="set-who"><b>${esc(name)}</b><small>${esc(u.email)}${typeof ACC !== 'undefined' && ACC.admin ? ' · Administrator' : md.role === 'teach' ? ' · Lehrkraft' : ''}</small></div><button class="pill" data-acc-open>Konto</button>`
@@ -41,6 +45,8 @@
       <section class="set-card">
         ${row('Aufgaben', pills('data-set-focus', [['1', 'einzeln'], ['0', 'alle']], focusMode() ? '1' : '0'), 'eine nach der anderen oder alle auf einmal')}
         ${row('Tagesziel', pills('data-set-goal', [['5', '5'], ['10', '10'], ['20', '20']], goal), 'verschiedene Wörter pro Tag')}
+        ${isTeacher() ? '' : row('Klasse', pills('data-jahrgang', [8, 9, 10, 11, 12, 13].map(k => [String(k), String(k)]), klasse || ''), 'Grammatik und Verben passend zum Lernjahr')}
+        ${!isTeacher() && (klasse >= 12 || (typeof abiNiveau === 'function' && abiNiveau())) ? row('Niveau', pills('data-niveau', [['gA', 'grundlegend'], ['eA', 'erhöht'], ['?', 'offen']], abiNiveau()), 'Klasse 12/13: Bei „grundlegend“ schlägt daje keinen eA-Stoff vor') : ''}
         ${row('Ansicht', pills('data-audience', [['learn', 'Lernende'], ['teach', 'Lehrkräfte']], isTeacher() ? 'teach' : 'learn'))}
         ${typeof window.dajeAppSettingsHTML === 'function' ? window.dajeAppSettingsHTML(row, pills) : '' /* nur iOS-App: tägliche Erinnerung */}
       </section>
@@ -143,8 +149,8 @@
         look();
         return reopen();
       }
-      // Farbwelt, Schrift, Ansicht: vorhandene Handler arbeiten lassen, danach neu aufbauen
-      if (b.dataset.skin || b.dataset.font || b.dataset.audience) return reopen();
+      // Farbwelt, Schrift, Ansicht, Klasse, Niveau: vorhandene Handler arbeiten lassen, danach neu aufbauen
+      if (b.dataset.skin || b.dataset.font || b.dataset.audience || b.dataset.jahrgang || b.dataset.niveau) return reopen();
       if (b.dataset.accOpen !== undefined) $('look-dialog').close();
     },
     true

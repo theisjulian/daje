@@ -6,9 +6,9 @@
  "title": "Una lettera contro le classifiche",
  "language": "it",
  "level": "B1",
- "description": "Ripasso delle strutture in testi B1 · Una lettera contro le classifiche · livello medio.",
+ "description": "Ripasso: verbi, connettivi e lessico nel testo · Una lettera contro le classifiche · livello medio.",
  "topics": [
-  "Ripasso delle strutture in testi B1",
+  "Ripasso: verbi, connettivi e lessico nel testo",
   "Grammatik"
  ],
  "sources": [
@@ -29,17 +29,17 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "3",
-   "unit": "Extra · Approfondire",
-   "section": "Laboratorio"
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9"
   },
-  "curriculum": "It10: Textarbeit / Grammatik / sprachliche Mittel"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), It10 Textarbeit: Zeiten, Konditional, Konnektoren und Wortschatz im Zusammenhang (Wiederholung It9)"
  },
  "grammar": {
-  "topic": "daje3-ripasso-strutture",
-  "topicTitle": "Ripasso delle strutture in testi B1",
+  "topic": "daje3-ripasso-testi",
+  "topicTitle": "Ripasso: verbi, connettivi e lessico nel testo",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3084
+  "order": 9308
  },
  "estimatedMinutes": 23,
  "questions": [

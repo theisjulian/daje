@@ -5,10 +5,10 @@
  "id": "g-daje-b1b2-143",
  "title": "Due lettere sulla biblioteca del sabato",
  "language": "it",
- "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · Due lettere sulla biblioteca del sabato · livello difficile.",
+ "level": "A2",
+ "description": "Ripasso: articoli e preposizioni · Due lettere sulla biblioteca del sabato · livello medio.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Ripasso: articoli e preposizioni",
   "Grammatik"
  ],
  "sources": [
@@ -20,7 +20,7 @@
  ],
  "catalog": {
   "origin": "own",
-  "cefr": "B1",
+  "cefr": "A2",
   "tags": [
    "grammatik"
   ],
@@ -29,17 +29,17 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 8"
   },
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Artikel und Präpositionen (Stoff It8 1.2 Grammatik), angewendet in Texten"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
-  "difficulty": "schwer",
+  "topic": "it11-ripasso-articoli",
+  "topicTitle": "Ripasso: articoli e preposizioni",
+  "difficulty": "mittel",
   "origin": "own",
-  "order": 3143
+  "order": 9102
  },
  "estimatedMinutes": 12,
  "questions": [

@@ -45,67 +45,116 @@
  "questions": [
   {
    "id": "q1r1",
-   "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nChe cosa consegna Ines?",
+   "type": "short_answer",
+   "prompt": "Leggi il testo e rispondi alle domande con poche parole.\nChe cosa consegna Ines?",
+   "acceptedAnswers": [
+    "Libri",
+    "I libri",
+    "Dei libri",
+    "Consegna libri",
+    "Consegna i libri",
+    "Ines consegna libri",
+    "Libri a chi non può andare in biblioteca"
+   ],
    "modelAnswer": "Libri.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Was liefert Ines aus?"
+   "promptHelp": "Lies den Text und antworte mit wenigen Worten. Was liefert Ines aus?"
   },
   {
    "id": "q1r2",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Chi accompagna Ines quando piove molto?",
-   "promptHelp": "Wer begleitet Ines, wenn es stark regnet?",
+   "acceptedAnswers": [
+    "Un collega",
+    "Un suo collega",
+    "Il collega",
+    "Un collega con il furgone",
+    "Un collega col furgone"
+   ],
    "modelAnswer": "Un collega.",
-   "lines": 3
+   "promptHelp": "Wer begleitet Ines, wenn es stark regnet?"
   },
   {
    "id": "q1r3",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quando non lavora Ines?",
-   "promptHelp": "Wann arbeitet Ines nicht?",
+   "acceptedAnswers": [
+    "Il sabato",
+    "Sabato",
+    "Di sabato",
+    "Non lavora il sabato",
+    "Il sabato non lavora"
+   ],
    "modelAnswer": "Il sabato.",
-   "lines": 3
+   "promptHelp": "Wann arbeitet Ines nicht?"
   },
   {
    "id": "q1r4",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Con chi cucina Ines la sera?",
-   "promptHelp": "Mit wem kocht Ines abends?",
+   "acceptedAnswers": [
+    "Con sua figlia",
+    "Con la figlia",
+    "Con la sua figlia",
+    "Sua figlia",
+    "La figlia"
+   ],
    "modelAnswer": "Con sua figlia.",
-   "lines": 3
+   "promptHelp": "Mit wem kocht Ines abends?"
   },
   {
    "id": "q1r5",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Chi ha insegnato ad Ayo a riparare biciclette?",
-   "promptHelp": "Wer hat Ayo beigebracht, Fahrräder zu reparieren?",
+   "acceptedAnswers": [
+    "Suo zio",
+    "Lo zio",
+    "Il suo zio",
+    "Lo zio di Ayo",
+    "Gli ha insegnato suo zio"
+   ],
    "modelAnswer": "Suo zio.",
-   "lines": 3
+   "promptHelp": "Wer hat Ayo beigebracht, Fahrräder zu reparieren?"
   },
   {
    "id": "q1r6",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Con chi condivide l’officina Ayo?",
-   "promptHelp": "Mit wem teilt sich Ayo die Werkstatt?",
+   "acceptedAnswers": [
+    "Con una collega",
+    "Una collega",
+    "Con la sua collega",
+    "Con una sua collega",
+    "Con la collega"
+   ],
    "modelAnswer": "Con una collega.",
-   "lines": 3
+   "promptHelp": "Mit wem teilt sich Ayo die Werkstatt?"
   },
   {
    "id": "q1r7",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Quando spiegano il costo ai clienti?",
-   "promptHelp": "Wann erklären sie der Kundschaft die Kosten?",
+   "acceptedAnswers": [
+    "Prima di cominciare",
+    "Prima di iniziare",
+    "Prima di cominciare il lavoro",
+    "Prima di iniziare il lavoro",
+    "Prima del lavoro",
+    "Prima della riparazione"
+   ],
    "modelAnswer": "Prima di cominciare.",
-   "lines": 3
+   "promptHelp": "Wann erklären sie der Kundschaft die Kosten?"
   },
   {
    "id": "q1r8",
-   "type": "open_answer",
+   "type": "short_answer",
    "prompt": "Che cosa organizzano nei mesi tranquilli?",
-   "promptHelp": "Was organisieren sie in den ruhigen Monaten?",
+   "acceptedAnswers": [
+    "Lezioni di manutenzione",
+    "Delle lezioni di manutenzione",
+    "Organizzano lezioni di manutenzione"
+   ],
    "modelAnswer": "Lezioni di manutenzione.",
-   "lines": 3
+   "promptHelp": "Was organisieren sie in den ruhigen Monaten?"
   },
   {
    "id": "q1r9",

@@ -66,7 +66,14 @@
      "acceptedAnswers": [
       "sarebbe partito"
      ],
-     "modelAnswer": "Paolo ha detto che il giorno dopo sarebbe partito per Napoli."
+     "modelAnswer": "Paolo ha detto che il giorno dopo sarebbe partito per Napoli.",
+     "reject": [
+      "domani"
+     ],
+     "require": [
+      "il giorno dopo|l’indomani|il giorno seguente|il giorno successivo"
+     ],
+     "hint": "domani → il giorno dopo"
     },
     {
      "id": "s3",
@@ -74,7 +81,14 @@
      "acceptedAnswers": [
       "aveva visto"
      ],
-     "modelAnswer": "Marta ha detto che il giorno prima aveva visto un bel film."
+     "modelAnswer": "Marta ha detto che il giorno prima aveva visto un bel film.",
+     "reject": [
+      "ieri"
+     ],
+     "require": [
+      "il giorno prima|il giorno precedente"
+     ],
+     "hint": "ieri → il giorno prima"
     },
     {
      "id": "s4",
@@ -99,7 +113,14 @@
      "acceptedAnswers": [
       "gli piaceva"
      ],
-     "modelAnswer": "Luca ha detto che quel libro gli piaceva."
+     "modelAnswer": "Luca ha detto che quel libro gli piaceva.",
+     "reject": [
+      "questo"
+     ],
+     "require": [
+      "quel libro"
+     ],
+     "hint": "questo → quello (quel libro)"
     },
     {
      "id": "s7",
@@ -107,7 +128,11 @@
      "acceptedAnswers": [
       "è stata organizzata"
      ],
-     "modelAnswer": "La festa è stata organizzata dagli studenti."
+     "modelAnswer": "La festa è stata organizzata dagli studenti.",
+     "require": [
+      "dagli studenti"
+     ],
+     "hint": "chi fa l’azione? → da + articolo (da + gli → dagli)"
     },
     {
      "id": "s8",
@@ -115,7 +140,11 @@
      "acceptedAnswers": [
       "era stata chiusa"
      ],
-     "modelAnswer": "La strada era stata chiusa dalla polizia."
+     "modelAnswer": "La strada era stata chiusa dalla polizia.",
+     "require": [
+      "dalla polizia"
+     ],
+     "hint": "chi fa l’azione? → da + articolo (da + la → dalla)"
     },
     {
      "id": "s9",
@@ -124,7 +153,11 @@
       "fu dipinta",
       "venne dipinta"
      ],
-     "modelAnswer": "La Gioconda fu dipinta da Leonardo. (Anche: venne dipinta)"
+     "modelAnswer": "La Gioconda fu dipinta da Leonardo. (Anche: venne dipinta)",
+     "require": [
+      "da Leonardo"
+     ],
+     "hint": "chi fa l’azione? → da + nome"
     },
     {
      "id": "s10",

@@ -17,7 +17,9 @@ const grYearGrade = b => (grYear(b) === 5 ? 'Klasse 12/13' : 'Klasse ' + (b + 7)
 const GR_STATE = Object.assign({ band: 1, level: 'alle', topic: null }, (() => {
   try {
     const x = JSON.parse(localStorage.getItem(GR_KEY) || '{}');
-    return { band: [0, 1, 2, 3, 4, 5, 6].includes(x.band) ? grYear(x.band) : 1, level: ['alle', 'leicht', 'mittel', 'schwer'].includes(x.level) ? x.level : 'alle' };
+    // Build 14: ohne gespeichertes Lernjahr das Lernjahr der gewählten Klasse (sonst schlug „Als Nächstes“ in Kl. 12 Stoff der Kl. 8 vor)
+    const kl = typeof klassenLernjahr === 'function' ? klassenLernjahr() : 0;
+    return { band: [0, 1, 2, 3, 4, 5, 6].includes(x.band) ? grYear(x.band) : kl ? grYear(Math.min(6, kl)) : 1, level: ['alle', 'leicht', 'mittel', 'schwer'].includes(x.level) ? x.level : 'alle' };
   } catch (e) {
     return {};
   }
@@ -96,6 +98,57 @@ function grTopics() {
   return [...map.values()].sort((a, b) => a.band - b.band || (a.unitNo ?? grUnitNo(a.unit)) - (b.unitNo ?? grUnitNo(b.unit)) || a.order - b.order || a.title.localeCompare(b.title));
 }
 const grDone = items => items.filter(x => lessonStatus(x).done).length;
+/* Build 14 (D14-08): Phase einer Übung, automatisch aus den Aufgabentypen (die anspruchsvollste Aufgabe zählt):
+   E = erkennen (auswählen, zuordnen, richtig/falsch), B = bilden (Lücken, Tabelle, Ordnen),
+   A = anwenden (Umformen, Fehler korrigieren, Lücken im zusammenhängenden Text), F = frei schreiben (offene Aufgabe mit längerer Musterlösung). */
+const GR_PHASEN = { E: 'Erkennen', B: 'Bilden', A: 'Anwenden', F: 'Frei' };
+const GR_PH_RANG = { E: 0, B: 1, A: 2, F: 3 };
+function grQPhase(q) {
+  if (q.type === 'open_answer') return String(q.modelAnswer || '').split(/\s+/).filter(Boolean).length > 12 || (q.lines || 0) >= 5 ? 'F' : 'A';
+  if (q.type === 'sentence_completion' || q.type === 'error_correction') return 'A';
+  if (q.type === 'gap_fill' || q.type === 'note_fill') {
+    const t = String(q.text || '');
+    // zusammenhängender Text (kein Listenformat „… → [[g1]]“) mit einiger Länge = Anwenden im Kontext
+    return t.length > 350 && !/→\s*\[\[/.test(t) && t.split('\n').filter(l => l.trim()).length < 6 ? 'A' : 'B';
+  }
+  if (q.type === 'table_fill' || q.type === 'ordering') return 'B';
+  return 'E';
+}
+const GR_PH_CACHE = new WeakMap(); // nicht am Paket speichern (Pakete werden auch als JSON weitergegeben)
+function grPhase(x) {
+  if (!GR_PH_CACHE.has(x)) GR_PH_CACHE.set(x, (x.questions || []).map(grQPhase).reduce((a, b) => (GR_PH_RANG[b] > GR_PH_RANG[a] ? b : a), 'E'));
+  return GR_PH_CACHE.get(x);
+}
+/* Build 14 (D14-16): Kern je Thema – etwa fünf Übungen in der Folge Erkennen → Bilden → Bilden → Anwenden → Frei,
+   leichte zuerst. Themen mit höchstens sechs Übungen sind ganz Kern. Der Rest steht eingeklappt unter „Mehr Übung“. */
+const GR_KERN_PLAN = ['E', 'B', 'B', 'A', 'F'];
+const GR_NAH = { E: ['B', 'A', 'F'], B: ['E', 'A', 'F'], A: ['B', 'F', 'E'], F: ['A', 'B', 'E'] };
+function grKern(t) {
+  const items = t.items;
+  if (t._kern && t._kern.n === items.length) return t._kern.list;
+  const lv = { leicht: 0, mittel: 1, schwer: 2 };
+  let list;
+  if (items.length <= 6) list = items.slice();
+  else {
+    const pick = [];
+    for (const ph of GR_KERN_PLAN) {
+      const pool = items.filter(x => !pick.includes(x));
+      const best = [ph, ...GR_NAH[ph]].map(p => pool.filter(x => grPhase(x) === p)).find(l => l.length);
+      if (best) pick.push(best.sort((a, b) => (ph === 'F' || ph === 'A' ? lv[b.grammar.difficulty] - lv[a.grammar.difficulty] : lv[a.grammar.difficulty] - lv[b.grammar.difficulty]) || (a.grammar.order ?? 0) - (b.grammar.order ?? 0))[0]);
+    }
+    list = pick;
+  }
+  list = list.sort((a, b) => GR_PH_RANG[grPhase(a)] - GR_PH_RANG[grPhase(b)] || lv[a.grammar.difficulty] - lv[b.grammar.difficulty] || (a.grammar.order ?? 0) - (b.grammar.order ?? 0));
+  t._kern = { n: items.length, list };
+  return list;
+}
+/* Build 14 (D14-06): grundlegendes (gA) und erhöhtes Niveau (eA) in Klasse 12/13. eA-Stoff erkennt man am Lehrplanbezug „(eA)“
+   bzw. „eA 1.2“ (Thema oder Übung). Bei gA überspringen „Als Nächstes“ und „Wiederholen“ eA-Stoff; erreichbar bleibt er. */
+const grEA = x => /\beA\b/.test((x && (x.curriculum || x.catalog?.curriculum)) || '');
+const grTopicEA = t => grEA(t) || (t.items.length > 0 && t.items.every(x => grEA(x)));
+const grEAchip = () => '<span class="gr-ea" title="Nur für das erhöhte Niveau (eA) prüfungsrelevant">nur eA</span>';
+const grSkipEA = () => typeof abiNiveau === 'function' && abiNiveau() === 'gA';
+const grPhChip = x => `<span class="gr-phase ph-${grPhase(x)}">${GR_PHASEN[grPhase(x)]}</span>`;
 /* Gleichnamiges Thema des anderen Jahrgangs in Lernjahr 5/6 (Klasse 12 ↔ 13), sonst null. */
 const grTwin = (t, all = grTopics()) => (grYear(t.band) === 5 ? all.find(z => z !== t && grYear(z.band) === 5 && z.band !== t.band && z.lang === t.lang && z.title === t.title) || null : null);
 /* Themen für Übersicht und Zählung: Zwillinge aus Klasse 12/13 zusammengefasst (erstes Thema trägt die Übungen beider). */
@@ -154,7 +207,11 @@ function grOverview() {
     const counts = GR_LEVELS.map(([k, l]) => [l, t.items.filter(x => x.grammar.difficulty === k).length, k]).filter(c => c[1]);
     const done = grDone(items);
     const sec = t.twins ? 'Klasse 12 und 13' : grYear(t.band) === 5 ? 'Klasse ' + (t.band + 7) : t.section || t.unit;
-    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(sec)}</span><b>${esc(t.title)}</b><span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>${isTeacher() ? `<span class="gr-state">${plural(items.length, 'Übung', 'Übungen')}</span>` : `${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span>`}</button>`;
+    // Build 14 (D14-16): Lernende sehen den Kern („2 von 5 im Kern“) statt „0 von 21“; ist er geschafft, das ganze Thema
+    const kern = lvl === 'alle' && !t.twins ? grKern(t) : null;
+    const kd = kern ? grDone(kern) : 0;
+    const stand = !kern || kern.length === items.length ? `${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span>` : kd < kern.length ? `${grBar(kern.length, kd)}<span class="gr-state">${kd} von ${kern.length} im Kern</span>` : `${grBar(items.length, done)}<span class="gr-state">Kern geschafft · ${done} von ${items.length}</span>`;
+    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(sec)}${grTopicEA(t) ? ' ' + grEAchip() : ''}</span><b>${esc(t.title)}</b><span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>${isTeacher() ? `<span class="gr-state">${plural(items.length, 'Übung', 'Übungen')}</span>` : stand}</button>`;
   };
   const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${GR_STATE.band === b}" data-gr-band="${b}">${b ? grYearName(b) : 'Weitere'}${b ? `<small class="band-grade">${grYearGrade(b)}</small>` : ''}</button>`).join('')}</div>`;
   const lvlChips = `<div class="chip-row gr-filter" role="group" aria-label="Stufe">${[['alle', 'Alle Stufen'], ...GR_LEVELS].map(([k, l]) => `<button class="chip" data-gr-level="${k}" aria-pressed="${lvl === k}">${l}</button>`).join('')}</div>`;
@@ -170,6 +227,7 @@ function grOverview() {
   $('main').innerHTML = `<div class="page gr-page">
     <header class="page-head place-head"><h1>Grammatik</h1><p>${isTeacher() ? 'Wähle Lernjahr und Thema.' : 'Wähle dein Lernjahr und ein Thema. Fang mit „einfach“ an.'}</p></header>
     ${grTrainers()}
+    ${q || isTeacher() ? '' : ggKarteHTML(ggAngebot(), 'gr-gg')}
     <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen, z. B. Perfekt, congiuntivo, Artikel" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
     ${q ? `<p class="small muted"><span>${plural(shown.length, 'Thema gefunden', 'Themen gefunden')}, in allen Lernjahren.</span> <button class="quiet" data-gr-clear>Suche löschen</button></p>` : bandSeg}${lvlChips}
     ${body}
@@ -195,19 +253,30 @@ function grTopicPage() {
   const row = x => {
     const st = lessonStatus(x);
     const state = st.done ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} richtig` : st.answered ? 'Angefangen' : 'Noch nicht geübt';
-    return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}${teacher && x.reading?.origin === 'own' ? ' · <span class="text-herkunft">Übungstext (eigener Text)</span>' : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
+    return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${esc(x.title)}</b><small>${teacher ? grPhChip(x) + ' ' : ''}${grEA(x) && !grTopicEA(t) ? grEAchip() + ' ' : ''}${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}${teacher && x.reading?.origin === 'own' ? ' · <span class="text-herkunft">Übungstext (eigener Text)</span>' : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
   };
+  // Build 14 (D14-16/-08): Kern (Erkennen → Bilden → Anwenden → Frei) oben, der Rest eingeklappt nach Stufen.
+  // Lehrkräfte sehen „Mehr Übung“ offen (Planung) und an jeder Übung die Phase.
+  const kern = grKern(t);
+  const rest = t.items.filter(x => !kern.includes(x));
   const levels = GR_LEVELS.map(([k, l]) => {
-    const items = t.items.filter(x => x.grammar.difficulty === k);
+    const items = rest.filter(x => x.grammar.difficulty === k);
     return items.length ? `<section class="gr-lvl"><h2><span class="gr-level gr-${k}">${l}</span></h2><ol class="gr-list">${items.map(row).join('')}</ol></section>` : '';
   }).join('');
+  const kd = grDone(kern);
+  const kernHTML = `<section class="gr-kern" aria-labelledby="gr-kern-h"><div class="gr-kern-kopf"><h2 id="gr-kern-h">${rest.length ? 'Kern' : 'Übungen'}</h2><span class="gr-kern-stand">${teacher ? plural(kern.length, 'Übung', 'Übungen') : kd >= kern.length ? 'Geschafft' : `${kd} von ${kern.length}`}</span>${teacher && typeof wsToggle === 'function' && !EMBED ? `<button class="quiet gr-kern-mappe" data-gr-kern-mappe="${esc(t.id)}">Alle in die Mappe</button>` : ''}</div><p class="small muted gr-kern-info">${rest.length ? (teacher ? 'Eine Stundenfolge: erkennen, bilden, anwenden, frei schreiben.' : 'Diese Übungen zeigen dir das ganze Thema: erkennen, bilden, anwenden, frei schreiben.') : 'Erkennen, bilden, anwenden, frei schreiben.'}</p><ol class="gr-list">${kern.map(row).join('')}</ol></section>`;
+  const mehrHTML = rest.length ? `<details class="gr-mehr"${teacher ? ' open' : ''}><summary><span class="gr-mehr-pfeil" aria-hidden="true">›</span><b>Mehr Übung</b> <span class="gr-mehr-n">${plural(rest.length, 'weitere Übung', 'weitere Übungen')}</span></summary>${levels}</details>` : '';
+  // Build 14 (D14-02): Formen-Training – Konjugationslisten ohne Text; der Verbtrainer übt dasselbe gezielter
+  const formen = /-formen$/.test(t.id) ? '<p class="gr-formen" role="note"><b>Formen-Training.</b> <span>Hier übst du Formen ohne Text. Gezielter geht das im Verbtrainer.</span> <button class="quiet" data-nav="verben">Zum Verbtrainer</button></p>' : '';
   $('main').innerHTML = `<div class="page gr-page">
     <button class="quiet back-link" data-gr-home>Grammatik</button>
-    <header class="page-head"><div class="eyebrow">${esc([t.band ? (grYear(t.band) === 5 ? grYearName(t.band) + (tw ? '' : ' · Klasse ' + (t.band + 7)) : ANNO_NAMES[t.band] + ' · Kl. ' + (t.band + 7)) : t.series, t.unit, t.section].filter(Boolean).join(' · '))}</div><h1 lang="${esc(t.lang || 'it')}">${esc(t.title)}</h1>${teacher && t.curriculum ? `<p class="small muted gr-lp"><b>Lehrplan:</b> ${esc(t.curriculum)}</p>` : ''}</header>
+    <header class="page-head"><div class="eyebrow">${esc([t.band ? (grYear(t.band) === 5 ? grYearName(t.band) + (tw ? '' : ' · Klasse ' + (t.band + 7)) : ANNO_NAMES[t.band] + ' · Kl. ' + (t.band + 7)) : t.series, t.unit, t.section].filter(Boolean).join(' · '))}</div><h1 lang="${esc(t.lang || 'it')}">${esc(t.title)}</h1>${grTopicEA(t) ? `<p class="gr-ea-zeile">${grEAchip()} <span>Prüfungsstoff nur auf erhöhtem Niveau.</span></p>` : ''}${teacher && t.curriculum ? `<p class="small muted gr-lp"><b>Lehrplan:</b> ${esc(t.curriculum)}</p>` : ''}</header>
     ${twinSeg}
     ${t.rule ? `<section class="rule-card is-page"><div class="eyebrow">Merkkasten</div>${ruleBodyHTML(t.rule, t.ruleHelp, t.lang)}</section>` : '<p class="gr-norule" role="note"><b>Ohne Merkkasten.</b> <span>Hier wendest du an, was du schon kennst. Die Regeln stehen bei den einzelnen Grammatikthemen.</span></p>'}
     ${teacher ? '<p class="small muted gr-teach-hint">Übung antippen zum Ansehen. „Mit Klasse teilen“ und „Beamer-Ansicht“ stehen in der geöffneten Übung.</p>' : ''}
-    ${levels}
+    ${formen}
+    ${kernHTML}
+    ${mehrHTML}
   </div>`;
 }
 
@@ -218,7 +287,7 @@ function grammarPage() {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-gr-topic],[data-gr-home],[data-gr-band],[data-gr-level]');
   if (!b) return;
-  if (b.dataset.grTopic) return grGo(b.dataset.grTopic);
+  if (b.dataset.grTopic) return grGo(b.dataset.grTopic === GG_ID ? null : b.dataset.grTopic); // Build 14: Gemischt hat keine Themenseite
   if (b.hasAttribute('data-gr-home')) return grGo(null);
   if (b.dataset.grBand) GR_STATE.band = Number(b.dataset.grBand);
   if (b.dataset.grLevel) GR_STATE.level = b.dataset.grLevel;
@@ -246,4 +315,165 @@ document.addEventListener('click', e => {
   if (!e.target.closest('[data-gr-clear]')) return;
   GR_STATE.query = '';
   grOverview();
+});
+
+/* ---------- Build 14 (D14-07): „Gemischt wiederholen“ – Grammatik verteilt und verschachtelt ----------
+   Eine kurze Runde (8–10 Aufgaben) aus Übungen, die du in deinem Lernjahr schon gemacht hast (nicht heute), aus
+   mindestens zwei Themen im Wechsel. Genommen werden nur Einheiten, die ohne Lesetext funktionieren: ein Satz mit einer
+   Lücke, eine Umformung, eine Auswahlfrage. Das Thema steht erst nach dem Prüfen in der Erklärung (man muss die Regel
+   selbst erkennen; Verschachteln hilft bei ähnlichen Regeln, EMPIRIE 1.3). Höchstens eine Runde am Tag.
+   Gespeichert: daje-gr-gemischt-v1 = { d: Tag, band, refs: [[Paket, Frage, Teil]] } – die Runde wird daraus neu gebaut,
+   der Lernstand liegt wie bei jeder Übung unter der ID „gr-gemischt“. */
+const GG_ID = 'gr-gemischt';
+const GG_KEY = 'daje-gr-gemischt-v1';
+const GG_MAX = 9;
+function ggLesen() {
+  try {
+    return JSON.parse(localStorage.getItem(GG_KEY) || 'null');
+  } catch {
+    return null;
+  }
+}
+/* Einheiten einer Übung: [Frage-ID, Teil-ID oder ''] */
+function ggEinheiten(x) {
+  const out = [];
+  if (x.reading?.text) return out; // Fragen zum Lesetext brauchen den Text
+  for (const q of x.questions) {
+    if ((q.type === 'single_choice' || q.type === 'true_false') && !q.evidence) out.push([q.id, '']);
+    else if (q.type === 'sentence_completion') q.items.forEach(it => out.push([q.id, it.id]));
+    else if (['gap_fill', 'gap_choice', 'error_correction'].includes(q.type) && !q.wordBank)
+      String(q.text || '')
+        .split('\n')
+        .forEach(l => {
+          const m = l.match(/\[\[([^\]]+)\]\]/g) || [];
+          if (m.length === 1 && l.replace(/\[\[[^\]]+\]\]/, '').trim().length >= 12 && l.length <= 180) out.push([q.id, m[0].slice(2, -2)]);
+        });
+  }
+  return out;
+}
+/* Einheit → eigene kleine Frage */
+function ggFrage(x, ref, n) {
+  const q = x.questions.find(z => z.id === ref[1]);
+  if (!q) return null;
+  const thema = x.grammar?.topicTitle || '';
+  const erkl = [q.explanation, thema ? 'Tema: ' + thema : ''].filter(Boolean).join(' · ');
+  const base = { id: 'q' + n, prompt: q.prompt, ...(q.promptHelp ? { promptHelp: q.promptHelp } : {}), ...(erkl ? { explanation: erkl } : {}), ...(q.explanationHelp ? { explanationHelp: q.explanationHelp } : {}) };
+  if (!ref[2]) return { ...JSON.parse(JSON.stringify(q)), ...base };
+  if (q.type === 'sentence_completion') {
+    const it = q.items.find(z => z.id === ref[2]);
+    return it ? { ...base, type: q.type, items: [{ ...JSON.parse(JSON.stringify(it)), id: 's1' }] } : null;
+  }
+  const line = String(q.text || '').split('\n').find(l => l.includes('[[' + ref[2] + ']]'));
+  const list = q.type === 'error_correction' ? q.errors : q.gaps;
+  const g = list?.find(z => z.id === ref[2]);
+  if (!line || !g) return null;
+  const neu = { ...JSON.parse(JSON.stringify(g)), id: 'g1' };
+  return { ...base, type: q.type, text: line.replace('[[' + ref[2] + ']]', '[[g1]]').replace(/^\s*\d+[.)]\s*/, ''), [q.type === 'error_correction' ? 'errors' : 'gaps']: [neu] };
+}
+function ggPaket(st) {
+  if (!st || !Array.isArray(st.refs)) return null;
+  const qs = [];
+  for (const r of st.refs) {
+    const x = findTaskOrig(r[0]);
+    const f = x && ggFrage(x, r, qs.length + 1);
+    if (f) qs.push(f);
+  }
+  if (!qs.length) return null;
+  const p = {
+    format: 'theis-learning-package', schemaVersion: '1.2', kind: 'grammar', id: GG_ID, title: 'Gemischt wiederholen', language: 'it', level: 'A2',
+    description: 'Aufgaben aus Themen, die du schon geübt hast. Welches Thema es war, steht nach dem Prüfen in der Erklärung.', topics: ['Gemischt wiederholen', 'Grammatik'],
+    sources: [{ kind: 'own', citation: 'Zusammengestellt aus den Grammatikübungen von daje, die du schon gemacht hast.', rights: 'own' }],
+    estimatedMinutes: Math.max(3, Math.round(qs.length * 0.7)),
+    catalog: { origin: 'own', grade: (st.band || 1) + 7, foreignLanguageNo: 3, cefr: 'A2', tags: ['grammatik'], textbook: { series: 'Corso daje', volume: String(st.band || 1), unit: 'Gemischt' } },
+    grammar: { topic: GG_ID, topicTitle: 'Gemischt wiederholen', difficulty: 'mittel', origin: 'own', order: 0 },
+    questions: qs
+  };
+  const v = TheisContent.validatePackage(p);
+  return v.ok ? v.value : null;
+}
+let ggCache = { k: '', x: null };
+function ggAktuell() {
+  const st = ggLesen();
+  const k = JSON.stringify(st);
+  if (ggCache.k !== k) ggCache = { k, x: ggPaket(st) };
+  return ggCache.x;
+}
+const findTaskOrig = window.findTask;
+window.findTask = id => (id === GG_ID ? ggAktuell() : findTaskOrig(id));
+/* Neue Runde zusammenstellen: schon geübte Übungen des Lernjahrs (nicht von heute), je Thema höchstens drei Einheiten,
+   Themen im Wechsel. Ergebnis: Zahl der Aufgaben und Themen, oder null, wenn es zu wenig gibt. */
+function ggPlan(band) {
+  const L = portalProfile().listening || {};
+  const heute = nowDate();
+  const ohneEA = grSkipEA();
+  const themen = [];
+  for (const t of grTopics().filter(t => grYear(t.band) === grYear(band) && !/(?:^|-)(sprachmittlung|leseverstehen|formen)$/.test(t.id) && !(ohneEA && grTopicEA(t)))) {
+    const geuebt = t.items.filter(x => L[x.id]?.lastResult?.total && dateKey(new Date(L[x.id].lastResult.at)) < heute && !(ohneEA && grEA(x)));
+    const ein = geuebt.flatMap(x => ggEinheiten(x).map(e => [x.id, ...e]));
+    if (ein.length) themen.push({ t, ein });
+  }
+  if (themen.length < 2) return null;
+  // Zufall, aber am selben Tag gleich (gleiche Runde nach Neuladen)
+  let s = [...heute].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const rnd = () => ((s = (s * 1103515245 + 12345) >>> 0) / 2 ** 32);
+  const mischen = a => a.map(v => [rnd(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+  const auswahl = mischen(themen).slice(0, 4).map(z => ({ ...z, ein: mischen(z.ein).slice(0, 3) }));
+  const refs = [];
+  for (let i = 0; refs.length < GG_MAX && auswahl.some(z => z.ein[i]); i++) auswahl.forEach(z => z.ein[i] && refs.length < GG_MAX && refs.push(z.ein[i]));
+  if (refs.length < 6) return null;
+  return { refs, themen: auswahl.length };
+}
+/* Für Startseite und Grammatik: Karte zeigen? Heute schon fertig → nein; heute angefangen → weitermachen. */
+function ggAngebot() {
+  if (typeof isTeacher === 'function' && isTeacher()) return null;
+  if (lernSprache() !== 'it') return null;
+  const band = GR_STATE.band || 1;
+  const st = ggLesen();
+  const L = portalProfile().listening || {};
+  if (st && st.d === nowDate()) {
+    const x = ggAktuell();
+    if (!x) return null;
+    return L[GG_ID]?.lastResult ? null : { n: x.questions.length, themen: st.themen || 2, weiter: Object.keys(L[GG_ID]?.answers || {}).length > 0 };
+  }
+  const plan = ggPlan(band);
+  return plan ? { n: plan.refs.length, themen: plan.themen, weiter: false } : null;
+}
+function ggStart() {
+  const band = GR_STATE.band || 1;
+  let st = ggLesen();
+  if (!st || st.d !== nowDate()) {
+    const plan = ggPlan(band);
+    if (!plan) return toast('Für eine gemischte Runde brauchst du geübte Übungen aus mindestens zwei Themen.');
+    st = { d: nowDate(), band, refs: plan.refs, themen: plan.themen };
+    try {
+      localStorage.setItem(GG_KEY, JSON.stringify(st));
+    } catch {}
+    // alte Runde vergessen: Antworten und Ergebnis gehören zur neuen Zusammenstellung
+    const p = portalProfile();
+    if (p.listening?.[GG_ID]) {
+      delete p.listening[GG_ID];
+      if (typeof persistPortal === 'function') persistPortal();
+    }
+  }
+  openListening(GG_ID);
+}
+const ggKarteHTML = (a, cls = 'next-card') =>
+  a ? `<button class="${cls} gg-karte" data-gg-start><span class="eyebrow">${a.weiter ? 'Angefangen' : 'Gemischt wiederholen'}</span><b>${a.weiter ? 'Gemischt wiederholen' : 'Themen gemischt'}</b><small>${a.n} Aufgaben aus ${a.themen} Themen, die du schon geübt hast</small></button>` : '';
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-gg-start]')) ggStart();
+});
+/* Build 14 (D14-08): Kern als Stundenfolge in die Unterrichtsmappe (nur fehlende Übungen, Reihenfolge des Kerns) */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-gr-kern-mappe]');
+  if (!b || typeof wsDraft === 'undefined') return;
+  const t = grTopics().find(z => z.id === b.dataset.grKernMappe);
+  if (!t) return;
+  const neu = grKern(t).map(x => x.id).filter(id => !wsAll().includes(id));
+  if (!neu.length) return toast('Der Kern liegt schon in der Mappe.');
+  if (wsAll().length + neu.length > 40) return toast('Höchstens 40 Übungen pro Mappe.');
+  wsDraft.sheets[wsDraft.sheets.length - 1].push(...neu);
+  wsAutoTitle();
+  wsSave();
+  wsRefresh();
+  toast(neu.length === 1 ? '1 Übung in die Unterrichtsmappe gelegt.' : neu.length + ' Übungen in die Unterrichtsmappe gelegt.');
 });

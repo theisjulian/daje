@@ -412,15 +412,15 @@ Le mie sorelle (tradurre) [stavano traducendo] un testo d’inglese.
 
 %übung mittel | Con il pronome
 ?ergaenzen | Riscrivi la frase: sostituisci le parole dopo il verbo con un pronome. || Schreibe den Satz neu: Ersetze die Wörter nach dem Verb durch ein Pronomen.
-Sto leggendo il libro. | Lo sto leggendo/Sto leggendolo | Lo sto leggendo. / Sto leggendolo.
-Stiamo guardando la partita. | La stiamo guardando/Stiamo guardandola | La stiamo guardando. / Stiamo guardandola.
-Sara sta facendo i compiti. | li sta facendo/sta facendoli | Sara li sta facendo. / Sara sta facendoli.
-Stavo cercando le chiavi. | Le stavo cercando/Stavo cercandole | Le stavo cercando. / Stavo cercandole.
-I ragazzi stanno dipingendo il muro. | lo stanno dipingendo/stanno dipingendolo | I ragazzi lo stanno dipingendo. / I ragazzi stanno dipingendolo.
-Stai scrivendo a Luca? | Gli stai scrivendo/Stai scrivendogli | Gli stai scrivendo? / Stai scrivendogli?
-Stavamo aspettando Giulia. | La stavamo aspettando/Stavamo aspettandola | La stavamo aspettando. / Stavamo aspettandola.
-Sto bevendo il caffè. | Lo sto bevendo/Sto bevendolo | Lo sto bevendo. / Sto bevendolo.
-State ascoltando la canzone? | La state ascoltando/State ascoltandola | La state ascoltando? / State ascoltandola?
+Sto leggendo il libro. | Lo sto leggendo/Sto leggendolo | Lo sto leggendo. / Sto leggendolo. | nicht: libro
+Stiamo guardando la partita. | La stiamo guardando/Stiamo guardandola | La stiamo guardando. / Stiamo guardandola. | nicht: partita
+Sara sta facendo i compiti. | li sta facendo/sta facendoli | Sara li sta facendo. / Sara sta facendoli. | nicht: compiti
+Stavo cercando le chiavi. | Le stavo cercando/Stavo cercandole | Le stavo cercando. / Stavo cercandole. | nicht: chiavi
+I ragazzi stanno dipingendo il muro. | lo stanno dipingendo/stanno dipingendolo | I ragazzi lo stanno dipingendo. / I ragazzi stanno dipingendolo. | nicht: muro
+Stai scrivendo a Luca? | Gli stai scrivendo/Stai scrivendogli | Gli stai scrivendo? / Stai scrivendogli? | nicht: Luca
+Stavamo aspettando Giulia. | La stavamo aspettando/Stavamo aspettandola | La stavamo aspettando. / Stavamo aspettandola. | nicht: Giulia
+Sto bevendo il caffè. | Lo sto bevendo/Sto bevendolo | Lo sto bevendo. / Sto bevendolo. | nicht: caffè
+State ascoltando la canzone? | La state ascoltando/State ascoltandola | La state ascoltando? / State ascoltandola? | nicht: canzone
 ! Due possibilità: pronome + stare + gerundio oppure stare + gerundio con il pronome attaccato. || Zwei Möglichkeiten: Pronomen vor stare oder ans Gerundium angehängt.
 
 %übung schwer | Trova gli errori

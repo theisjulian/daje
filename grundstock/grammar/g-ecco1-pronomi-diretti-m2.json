@@ -59,7 +59,10 @@
      "acceptedAnswers": [
       "la compro"
      ],
-     "modelAnswer": "Sì, la compro."
+     "modelAnswer": "Sì, la compro.",
+     "reject": [
+      "maglietta"
+     ]
     },
     {
      "id": "s2",
@@ -67,7 +70,10 @@
      "acceptedAnswers": [
       "li prendo"
      ],
-     "modelAnswer": "Sì, li prendo."
+     "modelAnswer": "Sì, li prendo.",
+     "reject": [
+      "jeans"
+     ]
     },
     {
      "id": "s3",
@@ -75,7 +81,10 @@
      "acceptedAnswers": [
       "le provo"
      ],
-     "modelAnswer": "Sì, le provo."
+     "modelAnswer": "Sì, le provo.",
+     "reject": [
+      "scarpe"
+     ]
     },
     {
      "id": "s4",
@@ -83,7 +92,10 @@
      "acceptedAnswers": [
       "non lo vedo"
      ],
-     "modelAnswer": "No, non lo vedo."
+     "modelAnswer": "No, non lo vedo.",
+     "reject": [
+      "cappello"
+     ]
     },
     {
      "id": "s5",
@@ -92,7 +104,10 @@
       "la aspetto",
       "l’aspetto"
      ],
-     "modelAnswer": "Sì, l’aspetto."
+     "modelAnswer": "Sì, l’aspetto.",
+     "reject": [
+      "Sara"
+     ]
     },
     {
      "id": "s6",
@@ -100,7 +115,10 @@
      "acceptedAnswers": [
       "li chiamo"
      ],
-     "modelAnswer": "Sì, li chiamo."
+     "modelAnswer": "Sì, li chiamo.",
+     "reject": [
+      "nonni"
+     ]
     },
     {
      "id": "s7",
@@ -108,7 +126,10 @@
      "acceptedAnswers": [
       "non la mangio"
      ],
-     "modelAnswer": "No, non la mangio."
+     "modelAnswer": "No, non la mangio.",
+     "reject": [
+      "pasta"
+     ]
     },
     {
      "id": "s8",
@@ -116,7 +137,10 @@
      "acceptedAnswers": [
       "le invito"
      ],
-     "modelAnswer": "Sì, le invito."
+     "modelAnswer": "Sì, le invito.",
+     "reject": [
+      "amiche"
+     ]
     }
    ]
   }

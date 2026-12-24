@@ -204,8 +204,13 @@ function nextGrammar(limit = 3) {
   const L = portalProfile().listening || {};
   const fresh = [],
     later = [];
-  for (const t of grTopics().filter(t => grYear(t.band) === band)) {
-    const open = t.items.filter(x => !lessonStatus(x).done).sort((a, b) => order[a.grammar.difficulty] - order[b.grammar.difficulty]);
+  // Build 14: bei grundlegendem Niveau (gA) kein eA-Stoff (D14-06); Kern-Übungen zuerst, in ihrer Folge (D14-16)
+  const ohneEA = typeof grSkipEA === 'function' && grSkipEA();
+  for (const t of grTopics().filter(t => grYear(t.band) === band && !(ohneEA && grTopicEA(t)))) {
+    const kern = typeof grKern === 'function' ? grKern(t) : [];
+    const open = t.items
+      .filter(x => !lessonStatus(x).done && !(ohneEA && grEA(x)))
+      .sort((a, b) => (kern.includes(a) ? 0 : 1) - (kern.includes(b) ? 0 : 1) || (kern.includes(a) ? kern.indexOf(a) - kern.indexOf(b) : order[a.grammar.difficulty] - order[b.grammar.difficulty]));
     if (!open.length) continue;
     const tried = t.items.filter(x => L[x.id]?.lastResult?.total || lessonStatus(x).done).length;
     (tried >= 3 ? later : fresh).push(open[0]);
@@ -222,7 +227,9 @@ function reviewGrammar() {
   const L = portalProfile().listening || {};
   const now = Date.now();
   let best = null;
+  const ohneEA = typeof grSkipEA === 'function' && grSkipEA();
   for (const t of grTopics()) {
+    if (ohneEA && grTopicEA(t)) continue; // Build 14 (D14-06)
     const done = t.items.filter(x => L[x.id]?.lastResult?.total);
     if (!done.length) continue;
     const last = Math.max(...done.map(x => Date.parse(L[x.id].lastResult.at) || 0));
@@ -452,6 +459,17 @@ document.addEventListener('click', e => {
   render();
   toast(`Klasse ${k} ist eingestellt.`);
 });
+/* Build 14 (D14-06): Klasse 12/13 einmal fragen: grundlegendes oder erhöhtes Niveau? Ändern unter Einstellungen → Üben. */
+const niveauWahlHTML = () =>
+  `<section class="jg-wahl niveau-wahl glass" aria-labelledby="nv-h"><div><h2 id="nv-h">Grundlegendes oder erhöhtes Niveau?</h2><p class="small muted">Bei grundlegendem Niveau schlagen wir Stoff, der nur für das erhöhte Niveau gilt (z. B. passato remoto produktiv), nicht vor. Erreichbar bleibt alles. Ändern kannst du das in den Einstellungen.</p></div><div class="jg-knoepfe"><button class="button secondary" data-niveau="gA">grundlegend (gA)</button><button class="button secondary" data-niveau="eA">erhöht (eA)</button><button class="quiet" data-niveau="?">Weiß ich noch nicht</button></div></section>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-niveau]');
+  if (!b || typeof setAbiNiveau !== 'function') return;
+  setAbiNiveau(b.dataset.niveau);
+  if (b.closest('#look-dialog')) return; // Einstellungen bauen sich selbst neu auf
+  render();
+  if (b.dataset.niveau !== '?') toast(b.dataset.niveau === 'gA' ? 'Grundlegendes Niveau ist eingestellt.' : 'Erhöhtes Niveau ist eingestellt.');
+});
 /* Build 13 (R13-11): Ab Klasse 10 eine ruhige Karte „Abitur-Training“ mit Sprachmittlung und Leseverstehen des eigenen
    Lernjahrs (echte Texte). Keine Hauptaktion: die bleibt „Weitermachen“ bzw. „Für heute“. */
 const ABI_THEMA = /(?:^|-)(sprachmittlung|leseverstehen)$/;
@@ -502,6 +520,9 @@ function learnerHome(list, p) {
   const more = nextLessons(inLang.filter(x => !unpassend(x)), 4)
     .filter(x => x !== recent)
     .slice(0, 3);
+  // Build 14 (D14-07): „Gemischt wiederholen“ als erste Karte unter „Als Nächstes“ (kein neuer Menüpunkt), höchstens einmal am Tag
+  const gg = lang === 'it' && typeof ggAngebot === 'function' ? ggAngebot() : null;
+  const gramGrid = () => `<div class="next-grid">${gg ? ggKarteHTML(gg) : ''}${gram.slice(0, gg ? 1 : 2).map(gramCard).join('')}</div>`;
   const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === begun ? 'Angefangen' : x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
   const line = fresh
     ? 'Grammatik, Wortschatz, Verben und Hörverstehen. In deinem Tempo.'
@@ -531,12 +552,13 @@ function learnerHome(list, p) {
     </section>
     ${weiterHTML(resume || main)}
     ${fresh && lang === 'it' && !jgGewaehlt() ? jgWahlHTML() : ''}
+    ${lang === 'it' && typeof abiNiveau === 'function' && !abiNiveau() && typeof klassenLernjahr === 'function' && klassenLernjahr() >= 5 ? niveauWahlHTML() : ''}
     ${searchField('Thema, Lektion oder Wort suchen')}
     ${abiturKarteHTML(lang)}
-    ${reviewUp && gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
+    ${reviewUp && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
     ${sectionHead('', 'Was möchtest du üben?')}
     ${areaTiles(false)}
-    ${!reviewUp && gram.length ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + `<div class="next-grid">${gram.map(gramCard).join('')}</div>` : ''}
+    ${!reviewUp && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
     ${more.length ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail">${more.map(lessonCard).join('')}</div>` : ''}
     <div class="stat-row" aria-label="Dein Lernstand">
       <button data-nav="fortschritt"><b>Mein Fortschritt</b><span>Stärken und Schwächen${typeof ACC !== 'undefined' && ACC.user ? ' · im Konto gespeichert' : ''}</span></button>
@@ -895,6 +917,17 @@ function nearMap(q, parts, value) {
   else if (q.type === 'short_answer') add('_', q.acceptedAnswers, value);
   return out;
 }
+/* Build 14 (D14-01): Hinweis zur Selbstkorrektur bei Umformungen – nur wenn der Schlüssel stimmt, aber das Geübte
+   (Zeitangabe, Demonstrativ, Agens, ersetztes Nomen) nicht. Nennt die Regel, nicht die ganze Lösung (erst Hinweis, dann Lösung). */
+function scHintHTML(it, chk, lang) {
+  if (!chk.reject && !chk.missing) return '';
+  const was = it.hint
+    ? `<span lang="${esc(lang)}">${rich(it.hint)}</span>`
+    : chk.reject
+      ? `<span lang="${esc(lang)}">«${esc(chk.reject)}»</span> <span>passt im umgeformten Satz nicht mehr.</span>`
+      : '<span>Ein Teil der Umformung fehlt noch.</span>';
+  return `<p class="sc-hint"><b>Achte auf:</b> ${was}</p>`;
+}
 const NEAR_TEXT = { accent: 'Prüfe den Akzent.', typo: 'Ein Buchstabe stimmt noch nicht.' };
 function nearListHTML(q, near) {
   const ids = Object.keys(near);
@@ -1006,7 +1039,7 @@ function selbstcheckParse(text) {
   const out = items.map(s => {
     const lm = /^\*\*([^*]+?):?\*\*:?\s*/.exec(s);
     const label = lm ? lm[1].replace(/:$/, '') : '';
-    const sprache = /eigene Worte|parole tue|^lingua|^sprache/i.test(label);
+    const sprache = /eigene Worte|parole tue|^lingua|^sprache|^verknüpfung/i.test(label);
     return { label, text: lm ? s.slice(lm[0].length) : s, grp: label && !sprache ? 'inhalt' : label ? 'sprache' : '' };
   });
   return { lang: /^Prüfe/i.test(head[1]) ? 'de' : '', items: out, note };
@@ -1060,6 +1093,37 @@ function selbstcheckHTML(x, q, { lesen = false, blatt = '' } = {}) {
     d = sc.items.filter((_, i) => haken[i]).length;
   const other = sc === a ? q.explanationHelp : sc === h && a ? q.explanation : '';
   return `<section class="oa-check${lesen ? ' is-lesen' : ''}"><h4>${itB ? 'Controlla' : 'Prüfe selbst'}${lesen ? '' : '<small>Hake ab, was dein Text schon erfüllt.</small>'}</h4>${list}${sc.note ? `<p class="oa-note" lang="${esc(lang)}">${rich(sc.note)}</p>` : ''}${lesen ? '' : `<p class="oa-stand" data-oa-stand="${esc(q.id)}">${d} von ${n} abgehakt</p>`}${!lesen && other && sc === a ? helpToggleHTML(other) : ''}</section>`;
+}
+/* Build 14 (D14-11): Prüfliste je Textsorte für freies Schreiben Kl. 8–11 (E-Mail/Nachricht, Erzählung, Beschreibung/
+   Präsentation, Stellungnahme). Kein neuer Inhalt je Aufgabe: die Textsorte kommt aus dem Auftrag; Aufgaben, die nur
+   umformen („Riscrivi“, „in terza persona“) oder „Scrivi 5 frasi“ verlangen, bekommen keine Liste. Die Punkte sind
+   allgemein gehalten und folgen den Kompetenzerwartungen „Schreiben“ im LehrplanPLUS Gymnasium Italienisch
+   (Textsorte, Adressat, Aufbau, Verknüpfung, sprachliche Mittel) – eigene Zusammenstellung, kein ISB-Wortlaut. */
+const TS_LISTEN = {
+  mail: 'Prüfe selbst: (1) **Anrede und Gruß:** passend zur Person (Ciao …/Un abbraccio oder Gentile …/Cordiali saluti), du oder Lei durchgehend gleich. (2) **Inhalt:** Du gehst auf jeden Punkt des Auftrags ein und sagst, warum du schreibst. (3) **Verknüpfung und Formen:** Sätze verbunden (e, ma, perché, quindi); Verbformen und Endungen kontrolliert.',
+  erzaehlung: 'Prüfe selbst: (1) **Aufbau:** Anfang, Mitte, Schluss; die Reihenfolge ist klar (prima, poi, dopo, alla fine). (2) **Inhalt:** Wer, wann, wo, was ist passiert – und wie war es für dich? (3) **Verknüpfung und Formen:** Zeitformen passen (Ereignisse im passato prossimo, Hintergrund im imperfetto, sobald du ihn kennst); geforderte Formen verwendet.',
+  praesentation: 'Prüfe selbst: (1) **Aufbau:** Du sagst zuerst, worum es geht, dann der Reihe nach die Punkte. (2) **Inhalt:** Genug Einzelheiten, damit sich jemand ein Bild machen kann. (3) **Verknüpfung und Formen:** Abwechslung statt Wiederholung (inoltre, anche, invece); geforderte Formen verwendet.',
+  stellung: 'Prüfe selbst: (1) **Meinung:** klar gesagt (secondo me, penso che …). (2) **Begründung:** mindestens zwei Gründe oder ein Beispiel (perché, per esempio, inoltre). (3) **Verknüpfung und Formen:** Schluss mit einem Satz (quindi, per questo); Verbformen kontrolliert.'
+};
+function textsorte(x, q) {
+  if (!x || x.kind !== 'grammar' || q.type !== 'open_answer' || schreibArt(x)) return '';
+  if ((Number(x.catalog?.grade) || 0) > 11) return '';
+  if (typeof grQPhase === 'function' && grQPhase(q) !== 'F') return '';
+  const t = String(q.prompt || '').replace(/^.*\n/s, m => (/^Leggi/.test(m) ? '' : m)).trim();
+  if (/\b(riscrivi|trasforma|adegua|ricostruisci|completa|rileggi|terza persona|punto di vista|conserva|meccanicamente)\b|:\s*(noi|lei|lui|loro)\b/i.test(t)) return '';
+  if (/^scrivi\s+(\d+|due|tre|quattro|cinque|sei|otto)\b/i.test(t)) return ''; // „Scrivi 5 frasi“: Sätze, keine Textsorte
+  if (/\bscrivi (?:una|un[’']?|a)\s?[^.]{0,50}\b(e-?mail|mail|messaggio|lettera|cartolina)\b/i.test(t)) return 'mail';
+  if (/\bscrivi una presentazione\b/i.test(t)) return 'praesentation';
+  if (/\b(secondo te|la tua opinione|sei d[’']accordo|che cosa ne pensi|cosa ne pensi)\b/i.test(t)) return 'stellung';
+  if (/^(racconta|che cosa hai fatto)\b/i.test(t)) return 'erzaehlung';
+  if (/^(presentati|presenta|descrivi)\b|presenta i risultati/i.test(t)) return 'praesentation';
+  return '';
+}
+/* Prüfliste der Aufgabe selbst, sonst die der Textsorte (gleiche Darstellung und Haken wie bei der Sprachmittlung) */
+function tsCheckHTML(x, q, opts) {
+  if (selbstcheckParse(q.explanation) || selbstcheckParse(q.explanationHelp)) return selbstcheckHTML(x, q, opts);
+  const ts = textsorte(x, q);
+  return ts ? selbstcheckHTML(x, { id: q.id, explanation: '', explanationHelp: TS_LISTEN[ts] }, opts) : '';
 }
 /* Rückmeldung zur offenen Antwort bei Sprachmittlung/Leseverstehen: Vergleich + Abhakliste. Schmal (Container unter
    400 px): Umschalter „Meine Antwort | Mögliche Lösung“ über einer Karte; breiter zwei Spalten nebeneinander. */
@@ -1388,8 +1452,9 @@ function questionHTML(x, q, index, state) {
     field = q.items
       .map((it, n) => {
         const val = ownPart(parts, it.id) ? parts[it.id] : '';
-        const ok = it.acceptedAnswers.some(a => TheisContent.containsKey(val, a, it.start));
-        return `<label class="sc-row${mark(ok)}"><span class="sc-start" lang="${x.language}">${esc(it.start)}</span><input class="sc-input" data-listen-part="${q.id}" data-part="${it.id}" value="${esc(val)}" maxlength="200" lang="${x.language}" autocomplete="off" autocorrect="off" aria-label="Satz ${n + 1} ergänzen"></label>`;
+        // Build 14 (D14-01): auch verbotene/fehlende Teile (domani → il giorno dopo, Agens mit „da“) zählen
+        const chk = TheisContent.completionCheck ? TheisContent.completionCheck(it, val) : { ok: it.acceptedAnswers.some(a => TheisContent.containsKey(val, a, it.start)) };
+        return `<label class="sc-row${mark(chk.ok)}"><span class="sc-start" lang="${x.language}">${esc(it.start)}</span><input class="sc-input" data-listen-part="${q.id}" data-part="${it.id}" value="${esc(val)}" maxlength="200" lang="${x.language}" autocomplete="off" autocorrect="off" aria-label="Satz ${n + 1} ergänzen"></label>${state.checked && !chk.ok && val ? scHintHTML(it, chk, x.language) : ''}`;
       })
       .join('');
   else if (q.type === 'open_answer') {
@@ -1411,6 +1476,8 @@ function questionHTML(x, q, index, state) {
       ? q.type === 'open_answer' && schreibArt(x)
         ? // Build 13 (R13-12): Musterlösung und Prüfpunkte direkt unter dem Auftrag, gesetzt wie in der App
           `<div class="q-key oa-key"><b>Mögliche Lösung</b><div lang="${esc(q.answerLanguage || x.language)}">${rich(q.modelAnswer || '–')}</div>${selbstcheckHTML(x, q, { lesen: true })}</div>`
+        : q.type === 'open_answer' && textsorte(x, q)
+        ? `<div class="q-key oa-key"><b>Mögliche Lösung</b><div lang="${esc(q.answerLanguage || x.language)}">${rich(q.modelAnswer || '–')}</div>${tsCheckHTML(x, q, { lesen: true })}</div>`
         : `<div class="q-key"><b>Lösung:</b> ${esc(solutionText(q))}${q.type === 'short_answer' ? `<br><span class="muted">Weitere Varianten: ${esc(q.acceptedAnswers.join(' / '))}</span>` : ''}</div>`
       : '';
   // Hören: Die Erklärung nennt meist die Belegstelle, also die Lösung – beim ersten Prüfen mit hinter „Lösung zeigen“.
@@ -1419,7 +1486,7 @@ function questionHTML(x, q, index, state) {
   const feedback = state.checked && q.type === 'open_answer' && schreibArt(x)
     ? oaFeedbackHTML(x, q, value)
     : state.checked && q.type === 'open_answer'
-    ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${esc(q.answerLanguage || x.language)}">${rich(q.modelAnswer)}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${x.kind === 'grammar' && x.grammar?.topicTitle ? `<p class="oa-focus"><b>Achte auf:</b> <span lang="${x.language}">${esc(x.grammar.topicTitle)}</span></p>` : '' /* Build 9 (FD-14): ein Prüfpunkt für den Selbstvergleich */}${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}</div>`
+    ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${esc(q.answerLanguage || x.language)}">${rich(q.modelAnswer)}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${x.kind === 'grammar' && x.grammar?.topicTitle ? `<p class="oa-focus"><b>Achte auf:</b> <span lang="${x.language}">${esc(x.grammar.topicTitle)}</span></p>` : '' /* Build 9 (FD-14): ein Prüfpunkt für den Selbstvergleich */}${tsCheckHTML(x, q) /* Build 14 (D14-11) */}${textsorte(x, q) && /^Controlla\s*:/.test(q.explanation || '') /* die allgemeine „Controlla: …“-Zeile ersetzt die Liste der Textsorte */ ? '' : `${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}`}</div>`
     : state.checked
     ? `<div class="listen-feedback ${correct ? 'correct' : score.got ? 'partial' : 'wrong'}"><b>${correct ? 'Richtig erkannt' : score.got ? 'Teilweise richtig' : value ? 'Noch nicht erkannt' : 'Noch keine Antwort'}</b>${score.max > 1 ? ` <span class="fb-score">${score.got} / ${score.max}</span>` : ''}${correct ? '' : nearListHTML(q, near)}${correct || !solutionOpen(state) ? '' : solutionListHTML(q, score, x.language)}${hideExpl ? '' : explHTML}${correct || explHTML ? '' : ruleLineHTML(x)}${correct || solutionOpen(state) ? '' : solutionRevealHTML(q, score, x.language, hideExpl ? explHTML : '')}${correct ? '' : evidenceHTML(x, q)}${hideExpl ? '' : imTextHTML(x, q)}${q.type === 'short_answer' && !correct ? '<small>Andere passende Formulierungen sind möglich. Vergleiche selbst mit der Musterlösung.</small>' : ''}</div>`
     : '';
@@ -1674,7 +1741,10 @@ function nextInTopic(x) {
   if (x.kind !== 'grammar' || EMBED || typeof grTopics !== 'function') return null;
   // Ohne Konto oder in einer Klassensitzung/Aufgabe nur das Freigegebene, kein Weiterspringen ins Thema.
   if ((window.dajeSignedIn && !window.dajeSignedIn()) || (typeof klCur !== 'undefined' && klCur) || (typeof hwCurrent !== 'undefined' && hwCurrent)) return null;
-  const items = grTopics().find(t => t.id === x.grammar?.topic)?.items || [];
+  const t = grTopics().find(t => t.id === x.grammar?.topic);
+  // Build 14 (D14-16): erst der Kern, dann „Mehr Übung“ nach Stufen – wie auf der Themenseite
+  const kern = t && typeof grKern === 'function' ? grKern(t) : [];
+  const items = t ? [...kern, ...t.items.filter(y => !kern.includes(y))] : [];
   const i = items.findIndex(y => y.id === x.id);
   return i >= 0 ? items[i + 1] || null : null;
 }
@@ -1902,6 +1972,7 @@ function followHTML(x) {
 /* Build 9 (UI9-04, S9-19): „Merken“ im Übungskopf als Lesezeichen-Symbolknopf (44 × 44), gefüllt wenn gemerkt.
    Gleiche Daten und gleicher Klick wie favoriteButton (portal.js); der Name bleibt „Merken“, der Zustand steckt in aria-pressed. */
 function lessonSaveButton(id) {
+  if (id === 'gr-gemischt') return ''; // Build 14: die gemischte Runde wechselt täglich, Merken hätte nichts Festes
   const on = isFavorite('listening', id);
   return `<button type="button" class="save-content save-icon${on ? ' saved' : ''}" data-favorite-kind="listening" data-favorite-id="${esc(id)}" aria-pressed="${on}" aria-label="Merken" title="${on ? 'Gemerkt' : 'Merken'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4.2L5.5 21V4.5a1 1 0 0 1 1-1Z"/></svg></button>`;
 }

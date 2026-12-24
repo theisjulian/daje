@@ -1,156 +1,156 @@
 {
-  "format": "theis-learning-package",
-  "schemaVersion": "1.2",
-  "kind": "grammar",
-  "id": "g-daje-b1b2-019",
-  "title": "Scrivi l’imperativo informale o formale come indicato",
-  "language": "it",
-  "level": "B1",
-  "description": "Ripasso delle strutture in testi B1 · Scrivi l’imperativo informale o formale come indicato · livello medio.",
-  "topics": [
-    "Ripasso delle strutture in testi B1",
-    "Grammatik"
-  ],
-  "sources": [
-    {
-      "kind": "own",
-      "citation": "Eigene Übung (daje).",
-      "rights": "own"
-    }
-  ],
-  "estimatedMinutes": 15,
-  "catalog": {
-    "origin": "own",
-    "cefr": "B1",
-    "foreignLanguageNo": 3,
-    "textbook": {
-      "series": "Corso daje",
-      "volume": "3",
-      "unit": "Extra · Approfondire",
-      "section": "Laboratorio"
-    },
-    "grade": 10,
-    "tags": [
-      "grammatik"
-    ],
-    "curriculum": "It10: Textarbeit / Grammatik / sprachliche Mittel"
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-b1b2-019",
+ "title": "Scrivi l’imperativo informale o formale come indicato",
+ "language": "it",
+ "level": "A2",
+ "description": "Forme dell’imperativo e del condizionale · Scrivi l’imperativo informale o formale come indicato · livello facile.",
+ "topics": [
+  "Forme dell’imperativo e del condizionale",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 15,
+ "catalog": {
+  "origin": "own",
+  "cefr": "A2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Formen-Training"
   },
-  "grammar": {
-    "topic": "daje3-ripasso-strutture",
-    "topicTitle": "Ripasso delle strutture in testi B1",
-    "difficulty": "mittel",
-    "origin": "own",
-    "order": 3019
-  },
-  "questions": [
+  "grade": 10,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Formen-Training (Konjugationslisten ohne Text): Imperativ, Konditional – Wiederholung It9; gezielter im Verbtrainer"
+ },
+ "grammar": {
+  "topic": "daje3-formen",
+  "topicTitle": "Forme dell’imperativo e del condizionale",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 9400
+ },
+ "questions": [
+  {
+   "id": "q1a",
+   "type": "gap_fill",
+   "prompt": "Scrivi l’imperativo informale o formale come indicato. (parte 1/2)",
+   "text": "aprire la finestra — tu → [[g1]]\naprire la finestra — Lei → [[g2]]\nleggere l’avviso — tu → [[g3]]\nleggere l’avviso — Lei → [[g4]]\naspettare qui — tu → [[g5]]\naspettare qui — Lei → [[g6]]\nfare attenzione — tu → [[g7]]",
+   "gaps": [
     {
-      "id": "q1a",
-      "type": "gap_fill",
-      "prompt": "Scrivi l’imperativo informale o formale come indicato. (parte 1/2)",
-      "text": "aprire la finestra — tu → [[g1]]\naprire la finestra — Lei → [[g2]]\nleggere l’avviso — tu → [[g3]]\nleggere l’avviso — Lei → [[g4]]\naspettare qui — tu → [[g5]]\naspettare qui — Lei → [[g6]]\nfare attenzione — tu → [[g7]]",
-      "gaps": [
-        {
-          "id": "g1",
-          "acceptedAnswers": [
-            "Apri la finestra.",
-            "Apri"
-          ]
-        },
-        {
-          "id": "g2",
-          "acceptedAnswers": [
-            "Apra la finestra.",
-            "Apra"
-          ]
-        },
-        {
-          "id": "g3",
-          "acceptedAnswers": [
-            "Leggi l’avviso.",
-            "Leggi"
-          ]
-        },
-        {
-          "id": "g4",
-          "acceptedAnswers": [
-            "Legga l’avviso.",
-            "Legga"
-          ]
-        },
-        {
-          "id": "g5",
-          "acceptedAnswers": [
-            "Aspetta qui.",
-            "Aspetta"
-          ]
-        },
-        {
-          "id": "g6",
-          "acceptedAnswers": [
-            "Aspetti qui.",
-            "Aspetti"
-          ]
-        },
-        {
-          "id": "g7",
-          "acceptedAnswers": [
-            "Fa’ attenzione.",
-            "Fai attenzione.",
-            "Fa’",
-            "Fai"
-          ]
-        }
-      ],
-      "promptHelp": "Schreibe den Imperativ in der informellen oder der formellen Form, wie angegeben. (Teil 1/2)"
+     "id": "g1",
+     "acceptedAnswers": [
+      "Apri la finestra.",
+      "Apri"
+     ]
     },
     {
-      "id": "q1b",
-      "type": "gap_fill",
-      "prompt": "Scrivi l’imperativo informale o formale come indicato. (parte 2/2)",
-      "promptHelp": "Schreibe den Imperativ in der informellen oder der formellen Form, wie angegeben. (Teil 2/2)",
-      "text": "fare attenzione — Lei → [[g1]]\ndire il nome — tu → [[g2]]\ndire il nome — Lei → [[g3]]\nnon entrare — tu → [[g4]]\nnon entrare — Lei → [[g5]]\nvenire domani — Lei → [[g6]]",
-      "gaps": [
-        {
-          "id": "g1",
-          "acceptedAnswers": [
-            "Faccia attenzione.",
-            "Faccia"
-          ]
-        },
-        {
-          "id": "g2",
-          "acceptedAnswers": [
-            "Di’ il nome.",
-            "Di’"
-          ]
-        },
-        {
-          "id": "g3",
-          "acceptedAnswers": [
-            "Dica il nome.",
-            "Dica"
-          ]
-        },
-        {
-          "id": "g4",
-          "acceptedAnswers": [
-            "Non entrare."
-          ]
-        },
-        {
-          "id": "g5",
-          "acceptedAnswers": [
-            "Non entri."
-          ]
-        },
-        {
-          "id": "g6",
-          "acceptedAnswers": [
-            "Venga domani.",
-            "Venga"
-          ]
-        }
-      ]
+     "id": "g2",
+     "acceptedAnswers": [
+      "Apra la finestra.",
+      "Apra"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "Leggi l’avviso.",
+      "Leggi"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "Legga l’avviso.",
+      "Legga"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "Aspetta qui.",
+      "Aspetta"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "Aspetti qui.",
+      "Aspetti"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "Fa’ attenzione.",
+      "Fai attenzione.",
+      "Fa’",
+      "Fai"
+     ]
     }
-  ]
+   ],
+   "promptHelp": "Schreibe den Imperativ in der informellen oder der formellen Form, wie angegeben. (Teil 1/2)"
+  },
+  {
+   "id": "q1b",
+   "type": "gap_fill",
+   "prompt": "Scrivi l’imperativo informale o formale come indicato. (parte 2/2)",
+   "promptHelp": "Schreibe den Imperativ in der informellen oder der formellen Form, wie angegeben. (Teil 2/2)",
+   "text": "fare attenzione — Lei → [[g1]]\ndire il nome — tu → [[g2]]\ndire il nome — Lei → [[g3]]\nnon entrare — tu → [[g4]]\nnon entrare — Lei → [[g5]]\nvenire domani — Lei → [[g6]]",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "Faccia attenzione.",
+      "Faccia"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "Di’ il nome.",
+      "Di’"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "Dica il nome.",
+      "Dica"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "Non entrare."
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "Non entri."
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "Venga domani.",
+      "Venga"
+     ]
+    }
+   ]
+  }
+ ]
 }

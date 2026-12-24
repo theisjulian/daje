@@ -59,7 +59,11 @@
      "acceptedAnswers": [
       "glieli ho dati"
      ],
-     "modelAnswer": "Sì, glieli ho dati."
+     "modelAnswer": "Sì, glieli ho dati.",
+     "reject": [
+      "volantini",
+      "Luca"
+     ]
     },
     {
      "id": "s2",
@@ -67,7 +71,11 @@
      "acceptedAnswers": [
       "gliene ho parlato"
      ],
-     "modelAnswer": "Sì, gliene ho parlato."
+     "modelAnswer": "Sì, gliene ho parlato.",
+     "reject": [
+      "progetto",
+      "genitori"
+     ]
     },
     {
      "id": "s3",
@@ -75,7 +83,10 @@
      "acceptedAnswers": [
       "te la presto"
      ],
-     "modelAnswer": "Sì, te la presto."
+     "modelAnswer": "Sì, te la presto.",
+     "reject": [
+      "penna"
+     ]
     },
     {
      "id": "s4",
@@ -83,7 +94,10 @@
      "acceptedAnswers": [
       "Ne ho fatte tre"
      ],
-     "modelAnswer": "Ne ho fatte tre."
+     "modelAnswer": "Ne ho fatte tre.",
+     "reject": [
+      "torte"
+     ]
     },
     {
      "id": "s5",
@@ -91,7 +105,10 @@
      "acceptedAnswers": [
       "ci sono andata"
      ],
-     "modelAnswer": "Sì, ci sono andata."
+     "modelAnswer": "Sì, ci sono andata.",
+     "reject": [
+      "mensa"
+     ]
     },
     {
      "id": "s6",
@@ -99,7 +116,10 @@
      "acceptedAnswers": [
       "ce l’ho"
      ],
-     "modelAnswer": "Sì, ce l’ho."
+     "modelAnswer": "Sì, ce l’ho.",
+     "reject": [
+      "numero"
+     ]
     },
     {
      "id": "s7",
@@ -107,7 +127,11 @@
      "acceptedAnswers": [
       "gliela mando"
      ],
-     "modelAnswer": "Sì, gliela mando."
+     "modelAnswer": "Sì, gliela mando.",
+     "reject": [
+      "mail",
+      "preside"
+     ]
     },
     {
      "id": "s8",
@@ -115,7 +139,10 @@
      "acceptedAnswers": [
       "ci penso io"
      ],
-     "modelAnswer": "Sì, ci penso io."
+     "modelAnswer": "Sì, ci penso io.",
+     "reject": [
+      "bevande"
+     ]
     },
     {
      "id": "s9",
@@ -123,7 +150,10 @@
      "acceptedAnswers": [
       "ce ne ricordiamo"
      ],
-     "modelAnswer": "Sì, ce ne ricordiamo."
+     "modelAnswer": "Sì, ce ne ricordiamo.",
+     "reject": [
+      "riunione"
+     ]
     }
    ]
   }

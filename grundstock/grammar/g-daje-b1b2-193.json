@@ -6,9 +6,9 @@
  "title": "Leggere una percentuale",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · Leggere una percentuale · livello difficile.",
+ "description": "Ripasso: passivo, congiuntivo e accordo nel testo · Leggere una percentuale · livello medio.",
  "topics": [
-  "Strutture di base: ripasso e applicazione",
+  "Ripasso: passivo, congiuntivo e accordo nel testo",
   "Grammatik"
  ],
  "sources": [
@@ -32,21 +32,21 @@
   "textbook": {
    "series": "Corso daje",
    "volume": "4",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 10"
   },
   "grade": 11,
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It11 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Passiv, Konjunktiv, Angleichung im Text (Stoff It10)"
  },
  "grammar": {
-  "topic": "it11-ripasso",
-  "topicTitle": "Strutture di base: ripasso e applicazione",
-  "difficulty": "schwer",
+  "topic": "it11-ripasso-passivo",
+  "topicTitle": "Ripasso: passivo, congiuntivo e accordo nel testo",
+  "difficulty": "mittel",
   "origin": "own",
-  "order": 3193
+  "order": 9405
  },
  "questions": [
   {
