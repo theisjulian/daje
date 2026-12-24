@@ -1,0 +1,193 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-scienziate-m1",
+ "title": "Due scienziate: leggi e rispondi",
+ "language": "it",
+ "level": "A2",
+ "description": "Scienziate italiane: Rita Levi-Montalcini e Margherita Hack · Due scienziate: leggi e rispondi · livello medio.",
+ "topics": [
+  "Scienziate italiane: Rita Levi-Montalcini e Margherita Hack",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Rita Levi-Montalcini“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 8. Dezember 2026, Version 153727981: https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&oldid=153727981, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, „I primi anni“, „Le persecuzioni razziali“, „Gli studi e la carriera negli Stati Uniti“, „Il lavoro in Italia“, gekürzt, einfachere Sätze (passato prossimo und imperfetto); zusammengeführt mit der Voce „Margherita Hack“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&oldid=153727981",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&oldid=153727981",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Rita Levi-Montalcini",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-08"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Margherita Hack“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153923879: https://it.wikipedia.org/w/index.php?title=Margherita_Hack&oldid=153923879, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Margherita_Hack&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, „Biografia“, „Attività scientifica“, „Posizioni sulla vita extraterrestre“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Margherita_Hack&oldid=153923879",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Margherita_Hack&oldid=153923879",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Margherita Hack",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "scienziate"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Naturwissenschaftlerinnen (Levi-Montalcini, Hack); passato prossimo/imperfetto; Lei"
+ },
+ "grammar": {
+  "topic": "ecco2-scienziate",
+  "topicTitle": "Scienziate italiane: Rita Levi-Montalcini e Margherita Hack",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 31,
+  "rule": "**Una vita in breve:**\n- fatti e date → **passato prossimo**: _Nel 1930 **ha deciso** di studiare Medicina._\n- abitudini, situazioni, descrizioni → **imperfetto**: _Da giovane **faceva** molto sport. Rita **era** ebrea._\n**Intervista con il Lei:** _Dove **è nata**? Che cosa **ha scoperto**? Perché **ha deciso** di …?_",
+  "ruleHelp": "**Ein Leben in Kürze:** einzelne Ereignisse mit Datum → **passato prossimo** (_ha deciso_), Gewohnheiten, Zustände, Beschreibungen → **imperfetto** (_faceva sport, era ebrea_).\n**Interview mit „Lei“** (Sie-Form = 3. Person Singular): _Dove è nata? Che cosa ha scoperto?_"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Perché nel 1938 Rita Levi-Montalcini non ha più potuto lavorare all’università?",
+   "evidence": "Nel 1938 in Italia sono arrivate le leggi razziali. Rita era ebrea e non ha più potuto lavorare all’università.",
+   "promptHelp": "Warum konnte Rita Levi-Montalcini 1938 nicht mehr an der Universität arbeiten?",
+   "explanation": "Negli Stati Uniti è andata dopo la guerra.",
+   "explanationHelp": "In die USA ging sie erst nach dem Krieg.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Per le leggi razziali: Rita era ebrea."
+    },
+    {
+     "id": "o2",
+     "text": "Perché è andata negli Stati Uniti."
+    },
+    {
+     "id": "o3",
+     "text": "Perché suo padre non voleva."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q2",
+   "prompt": "Rita ha continuato le sue ricerche in un laboratorio in casa.",
+   "evidence": "Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.",
+   "promptHelp": "Richtig oder falsch? Rita hat ihre Forschung in einem Labor zu Hause fortgesetzt.",
+   "explanation": "Vero. Il laboratorio era nella sua camera da letto.",
+   "explanationHelp": "Richtig. Das Labor war in ihrem Schlafzimmer.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q3",
+   "prompt": "Che cosa è successo in quest’anno? Abbina.",
+   "evidence": "Per questa scoperta nel 1986 ha ricevuto il premio Nobel per la medicina.",
+   "promptHelp": "Was geschah in diesem Jahr? Ordne zu.",
+   "explanation": "Il premio Nobel l’ha ricevuto Rita Levi-Montalcini, non Margherita Hack.",
+   "explanationHelp": "Den Nobelpreis bekam Rita Levi-Montalcini, nicht Margherita Hack.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "1945",
+     "right": "Margherita Hack si è laureata in fisica."
+    },
+    {
+     "id": "p2",
+     "left": "1964",
+     "right": "Margherita Hack ha cominciato a dirigere l’Osservatorio di Trieste."
+    },
+    {
+     "id": "p3",
+     "left": "1986",
+     "right": "Rita Levi-Montalcini ha ricevuto il premio Nobel."
+    },
+    {
+     "id": "p4",
+     "left": "2001",
+     "right": "Rita Levi-Montalcini è diventata senatrice a vita."
+    },
+    {
+     "id": "p5",
+     "left": "2009",
+     "right": "Rita Levi-Montalcini ha compiuto cento anni."
+    }
+   ],
+   "distractors": [
+    "Margherita Hack ha ricevuto il premio Nobel."
+   ]
+  },
+  {
+   "id": "q4",
+   "prompt": "Margherita Hack ha diretto l’Osservatorio di Trieste per più di vent’anni.",
+   "evidence": "Dal 1964 al 1987 ha diretto l’Osservatorio astronomico di Trieste",
+   "promptHelp": "Richtig oder falsch? Margherita Hack leitete die Sternwarte Triest mehr als zwanzig Jahre.",
+   "explanation": "Vero. Dal 1964 al 1987 sono 23 anni.",
+   "explanationHelp": "Richtig. Von 1964 bis 1987 sind es 23 Jahre.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q5",
+   "prompt": "Che cosa pensava Margherita Hack della vita nell’universo?",
+   "evidence": "Secondo lei, nell’universo esistono altre forme di vita, ma sono troppo lontane per un contatto. Agli UFO, invece, non credeva.",
+   "promptHelp": "Was dachte Margherita Hack über Leben im Universum?",
+   "explanation": "«Invece» mostra il contrasto: alle forme di vita sì, agli UFO no.",
+   "explanationHelp": "„Invece“ zeigt den Gegensatz.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Che esistono altre forme di vita, ma troppo lontane per un contatto."
+    },
+    {
+     "id": "o2",
+     "text": "Che gli UFO visitano la Terra."
+    },
+    {
+     "id": "o3",
+     "text": "Che la vita esiste solo sulla Terra."
+    }
+   ],
+   "correctOptionId": "o1"
+  }
+ ],
+ "reading": {
+  "title": "Due scienziate italiane (nach Wikipedia, bearbeitet)",
+  "text": "**Rita Levi-Montalcini** è nata a Torino nel 1909 ed è morta a Roma nel 2012. Secondo suo padre, una carriera non era adatta a una moglie e a una madre. Rita, però, nel 1930 ha deciso di studiare Medicina all’Università di Torino.\n\nNel 1938 in Italia sono arrivate le leggi razziali. Rita era ebrea e non ha più potuto lavorare all’università. Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.\n\nDopo la guerra è andata negli Stati Uniti, a Saint Louis. Voleva restare solo pochi mesi, ma ci è rimasta fino al 1977. All’inizio degli anni Cinquanta ha scoperto l’NGF, una proteina molto importante per la crescita delle cellule nervose. Per questa scoperta nel 1986 ha ricevuto il premio Nobel per la medicina. Nel 2001 è diventata senatrice a vita, e nel 2009 è stata la prima persona con un premio Nobel a compiere cento anni.\n\n**Margherita Hack** è nata a Firenze nel 1922 ed è morta a Trieste nel 2013. Da giovane faceva molto sport: giocava a pallacanestro ed era campionessa di salto in alto e di salto in lungo ai campionati universitari. Nel 1945 si è laureata in fisica con una tesi di astrofisica.\n\nDal 1964 al 1987 ha diretto l’Osservatorio astronomico di Trieste: è stata la prima donna a dirigerlo. Ha lavorato anche con l’ESA e la NASA. Ha scritto molti libri per spiegare l’astronomia a tutti e ha fondato una rivista di astronomia. Secondo lei, nell’universo esistono altre forme di vita, ma sono troppo lontane per un contatto. Agli UFO, invece, non credeva.\n\n**Parole utili:** la scienziata = die Wissenschaftlerin · la carriera = die Karriere, der Beruf · adatta = passend · le leggi razziali = die Rassengesetze · ebrea = jüdisch · il laboratorio = das Labor · la ricerca = die Forschung · le cellule nervose = die Nervenzellen · la proteina = das Protein · la crescita = das Wachstum · la scoperta = die Entdeckung · il premio Nobel = der Nobelpreis · la senatrice a vita = Senatorin auf Lebenszeit · compiere cento anni = 100 Jahre alt werden · la pallacanestro = Basketball · la campionessa = die Meisterin · il salto in alto / in lungo = Hochsprung / Weitsprung · i campionati universitari = die Hochschulmeisterschaften · si è laureata = hat ihr Studium abgeschlossen · la tesi = die Abschlussarbeit · l’astrofisica = die Astrophysik · ha diretto / dirigere = hat geleitet / leiten · l’osservatorio astronomico = die Sternwarte · fondato = gegründet · la rivista = die Zeitschrift · esistono = gibt es · le forme di vita = die Lebensformen · lontane = weit entfernt"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Kennt ihr Wissenschaftlerinnen? Warum gab es früher so wenige?",
+   "Was macht ein Observatorium? Was erforscht man über Nervenzellen?"
+  ]
+ }
+}

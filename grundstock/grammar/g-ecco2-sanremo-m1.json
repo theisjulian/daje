@@ -1,0 +1,212 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-sanremo-m1",
+ "title": "Sanremo: leggi e rispondi",
+ "language": "it",
+ "level": "A2",
+ "description": "Il Festival di Sanremo · Sanremo: leggi e rispondi · livello medio.",
+ "topics": [
+  "Il Festival di Sanremo",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Festival di Sanremo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927233: https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Nascita e primi anni (1951-1959)“, gekürzt, einfachere Sätze; nur Fakten zum Festival, keine Liedtexte (nur Titel). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Festival di Sanremo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 15,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "sanremo"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Festival di Sanremo (Geschichte, Abstimmung, ohne Liedtexte); Ordnungszahlen, Superlativ"
+ },
+ "grammar": {
+  "topic": "ecco2-sanremo",
+  "topicTitle": "Il Festival di Sanremo",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 41,
+  "rule": "**Classifiche:**\n- numeri ordinali: _primo, secondo, terzo, quarto, quinto … decimo, undicesimo, dodicesimo_ (concordano: _la prima edizione, il secondo posto_)\n- _è arrivata **prima** / si è classificato **al terzo posto**_\n- superlativo relativo: _la canzone **più** allegra **della** classe, il testo **meno** difficile_",
+  "ruleHelp": "**Ranglisten:** Ordnungszahlen (_primo, secondo, terzo … undicesimo_) richten sich nach dem Nomen (_la prima edizione_). _È arrivata prima_ = wurde Erste, _al terzo posto_ = auf dem dritten Platz. Superlativ: _la canzone più allegra della classe_ (das fröhlichste Lied der Klasse)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Com’è andata la prima edizione del Festival?",
+   "evidence": "C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare.",
+   "promptHelp": "Wie lief die erste Ausgabe des Festivals?",
+   "explanation": "La prima edizione si è svolta nel salone delle feste del Casinò; l’Ariston è dal 1977.",
+   "explanationHelp": "Die erste Ausgabe fand im Festsaal des Casinò statt, das Ariston erst ab 1977.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "C’erano tanti cantanti famosi e il pubblico ascoltava in silenzio."
+    },
+    {
+     "id": "o2",
+     "text": "C’erano solo tre cantanti e il pubblico continuava a cenare e a chiacchierare."
+    },
+    {
+     "id": "o3",
+     "text": "Si è svolta al teatro Ariston davanti a molti giornalisti entusiasti."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q2",
+   "prompt": "Nel 1952 tre canzoni di Nilla Pizzi sono arrivate prima, seconda e terza.",
+   "evidence": "L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza.",
+   "promptHelp": "Richtig oder falsch? 1952 belegten drei Lieder von Nilla Pizzi die Plätze eins bis drei.",
+   "explanation": "Vero. Nella storia del Festival non è mai più successo.",
+   "explanationHelp": "Richtig. Das gab es danach nie wieder.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q3",
+   "prompt": "Chi vota al Festival?",
+   "evidence": "Ci sono giurie di esperti, giurie del pubblico e il televoto: anche le persone a casa possono votare con il telefono.",
+   "promptHelp": "Wer stimmt beim Festival ab?",
+   "explanation": "Televoto = si vota con il telefono.",
+   "explanationHelp": "Televoto = Abstimmung per Telefon.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Giurie di esperti, giurie del pubblico e anche le persone a casa con il televoto."
+    },
+    {
+     "id": "o2",
+     "text": "Solo i giornalisti in sala."
+    },
+    {
+     "id": "o3",
+     "text": "Solo i cantanti che partecipano."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q4",
+   "prompt": "Al Festival si possono presentare anche canzoni vecchie e famose.",
+   "evidence": "Al Festival si presentano solo canzoni nuove, quasi sempre in italiano.",
+   "promptHelp": "Richtig oder falsch? Beim Festival darf man auch alte, bekannte Lieder vortragen.",
+   "explanation": "Falso. Si presentano solo canzoni nuove.",
+   "explanationHelp": "Falsch. Es werden nur neue Lieder vorgestellt.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q5",
+   "prompt": "Che cosa c’entra Sanremo con l’Eurovision Song Contest?",
+   "evidence": "Anche l’Eurovision Song Contest è nato nel 1956, e proprio il Festival di Sanremo è stato il suo modello.",
+   "promptHelp": "Was hat Sanremo mit dem Eurovision Song Contest zu tun?",
+   "explanation": "Dal 1956, con alcune eccezioni, chi vince il Festival può rappresentare l’Italia.",
+   "explanationHelp": "Seit 1956 darf die Siegerin oder der Sieger meist Italien vertreten.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "L’Eurovision Song Contest si svolge ogni anno a Sanremo."
+    },
+    {
+     "id": "o2",
+     "text": "Il Festival è stato il modello dell’Eurovision, e chi vince di solito rappresenta l’Italia."
+    },
+    {
+     "id": "o3",
+     "text": "L’Eurovision è più vecchio di Sanremo."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q6",
+   "prompt": "Completa con il numero ordinale (in lettere).",
+   "promptHelp": "Ergänze die Ordnungszahl (ausgeschrieben).",
+   "explanation": "Da 1 a 10 gli ordinali sono irregolari (primo, secondo, terzo, quarto, quinto …); da 11 si aggiunge -esimo: undici → undicesimo, ventisette → ventisettesimo. L’ordinale concorda con il nome: la quinta edizione, all’undicesimo posto.",
+   "explanationHelp": "Bis 10 unregelmäßig, ab 11 mit -esimo; die Ordnungszahl richtet sich nach dem Nomen.",
+   "type": "gap_fill",
+   "text": "Il 29 gennaio 1951 si è svolta la [[g1]] (1ª) edizione del Festival.\nNel 1952 Nilla Pizzi è arrivata prima, [[g2]] (2ª) e [[g3]] (3ª).\nNel 1955 si è svolta la [[g4]] (5ª) edizione del Festival.\nNel 1977 si è svolta la [[g5]] (27ª) edizione: la prima al teatro Ariston.\nNella nostra classifica di classe la canzone di Luca è arrivata all’[[g6]] (11º) posto.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "prima"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "seconda"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "terza"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "quinta"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "ventisettesima"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "undicesimo"
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Il Festival di Sanremo (nach Wikipedia, bearbeitet)",
+  "text": "Il Festival di Sanremo, chiamato anche Festival della canzone italiana, è un festival di musica che si svolge ogni anno nella città di Sanremo dal 1951. È uno degli eventi musicali più importanti e più vecchi d’Italia, e molte persone lo seguono in televisione e alla radio.\n\nLa prima edizione si è svolta il 29 gennaio 1951 nel salone delle feste del Casinò. C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare. Ha vinto Nilla Pizzi con «Grazie dei fiori». L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza. Nella storia del Festival non è mai più successo.\n\nDal 1977 il Festival si svolge al teatro Ariston (solo nel 1990 in un altro posto). Da più di quarant’anni va in onda tra l’inizio di febbraio e i primi giorni di marzo.\n\nAl Festival si presentano solo canzoni nuove, quasi sempre in italiano. Chi vota? Ci sono giurie di esperti, giurie del pubblico e il televoto: anche le persone a casa possono votare con il telefono. C’è una gara per gli artisti famosi («Big» o «Campioni») e una per i giovani («Nuove proposte»). Oltre al primo premio ci sono premi speciali, per esempio il Premio della critica.\n\nDal 1956, con alcune eccezioni, chi vince il Festival può rappresentare l’Italia all’Eurovision Song Contest. Anche l’Eurovision Song Contest è nato nel 1956, e proprio il Festival di Sanremo è stato il suo modello.\n\n**Parole utili:** si svolge = findet statt · l’evento = das Ereignis · l’edizione = die Ausgabe (eines Festivals) · il salone delle feste = der Festsaal · i cantanti = die Sängerinnen und Sänger · entusiasti = begeistert · in sala = im Saal · cenare = zu Abend essen · chiacchierare = plaudern · va in onda = wird gesendet · la giuria = die Jury · gli esperti = die Fachleute · il televoto = die Telefonabstimmung · la gara = der Wettbewerb · il premio = der Preis · la critica = die Kritik · le eccezioni = die Ausnahmen · rappresentare = vertreten · il modello = das Vorbild"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Wer kennt einen italienischen Song? Wo habt ihr ihn gehört?",
+   "Wie wird beim Eurovision Song Contest abgestimmt? Wie könnte man in der Klasse abstimmen?"
+  ]
+ }
+}

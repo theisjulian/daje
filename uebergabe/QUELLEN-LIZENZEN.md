@@ -98,3 +98,24 @@ Apostrophe typografisch; die genaue Auswahl steht in der Zitierzeile jedes Paket
 
 Sprachmittlung Kl. 10 (`g-ecco3-sprachmittlung-m1/-m2`, cultura.gov.it): Worthilfen am Textende sind eigene Zusammenstellung und in
 der Zitierzeile so benannt; der Ausgangstext ist unverändert. Nicht verwendet: „Vespa (motoveicolo)“ (Seite existiert nicht).
+
+## Build 18 · Lehrplanthemen Kl. 8/9 (24.12.2026)
+
+Alle Texte von it.wikipedia (CC BY-SA 4.0, fester Link mit `oldid`, Autorinnen und Autoren über die Versionsgeschichte), abgerufen am 24.12.2026 mit
+User-Agent „daje-lizenzpruefung/1.0 (Bildungs-App)“. **Bearbeitung:** für die Übung vereinfacht (Auswahl, kürzere Sätze, nur Zeiten des Jahrgangs:
+Kl. 8 presente/passato prossimo, Kl. 9 zusätzlich imperfetto/futuro, kein congiuntivo imperfetto); Fakten unverändert; Zitierzeile „Nach Wikipedia
+bearbeitet für die Übung (vereinfacht, daje)“; Lesetexte unter derselben Lizenz. Fragen, Muster und Prüflisten: eigene (daje).
+
+| Paket(e) | Quelle | Lizenz | Art der Nutzung |
+|---|---|---|---|
+| g-ecco1-feste-m1, -s1 | it.wikipedia „Befana“, oldid 153873742; „Ferragosto“, oldid 153600305 | CC BY-SA 4.0 | bearbeitet; „feriae Augusti“ als verbreitete Annahme („Secondo molti“), weil die Quelle die Herleitung als nicht belegt bezeichnet |
+| g-ecco1-geografia-m1, -s1 | it.wikipedia „Geografia dell’Italia“, oldid 153304491; „Appennini“, oldid 153602173 | CC BY-SA 4.0 | bearbeitet; Monte Bianco 4810,90 m → „circa 4810 metri“ |
+| g-ecco1-personaggi-m1, -m2, -s1 | it.wikipedia „Dante Alighieri“, oldid 153961096; „Leonardo da Vinci“, oldid 153861852; „Galileo Galilei“, oldid 153723213; „Giuseppe Verdi“, oldid 153926241 | CC BY-SA 4.0 | bearbeitet (passato prossimo); Jupitermonde ohne Jahr (Fernrohr 1609, Entdeckung 1610) |
+| g-ecco2-sagre-m1, -s1 | it.wikipedia „Sagra (festa)“, oldid 151822423 | CC BY-SA 4.0 | bearbeitet (-m2: Chat ohne Lesetext, eigene Übungssätze) |
+| g-ecco2-made-in-italy-m1, -s1 | it.wikipedia „Made in Italy“, oldid 153912327 | CC BY-SA 4.0 | bearbeitet; Rankings (Statista/KPMG) nicht übernommen |
+| g-ecco2-scienziate-m1, -m2, -s1 | it.wikipedia „Rita Levi-Montalcini“, oldid 153727981; „Margherita Hack“, oldid 153923879 | CC BY-SA 4.0 | bearbeitet; Interview im Paket -s1 als „Intervista immaginata“ gekennzeichnet |
+| g-ecco2-sanremo-m1, -s1 | it.wikipedia „Festival di Sanremo“, oldid 153927233 | CC BY-SA 4.0 | bearbeitet; **keine Liedtexte**, nur Titel („Grazie dei fiori“) und Fakten zum Festival (Geschichte, Abstimmung) |
+| g-ecco2-latino-italiano-m1, -s1 | it.wikipedia „Lingua italiana“, oldid 153320436 | CC BY-SA 4.0 | bearbeitet; Placito capuano (960) und Inschrift der Commodilla-Katakombe wörtlich wie in der Voce (gemeinfrei); nur die dort belegten Etymologien (causa → cosa/causa, vitium → vezzo/vizio) |
+
+Nicht verwendet: it.wiktionary (vom Netz der Arbeitsumgebung nicht erreichbar) – deshalb keine weiteren Wortpaare wie *aqua → acqua*;
+Liedtexte (Inhaberregel); sanremo.rai.it (Rechte unklar).

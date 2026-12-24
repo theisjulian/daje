@@ -1,0 +1,214 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-personaggi-m1",
+ "title": "Quattro grandi italiani: leggi e rispondi",
+ "language": "it",
+ "level": "A1",
+ "description": "Dante, Leonardo, Galileo, Verdi: quattro grandi italiani · Quattro grandi italiani: leggi e rispondi · livello medio.",
+ "topics": [
+  "Dante, Leonardo, Galileo, Verdi: quattro grandi italiani",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Primo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Dante Alighieri“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 24. Dezember 2026, Version 153961096: https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=153961096, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung und Verbannung 1302 („Libro del chiodo“), gekürzt, einfachere Sätze im passato prossimo; zusammengeführt mit den Voci „Leonardo da Vinci“, „Galileo Galilei“ und „Giuseppe Verdi“ (folgende Quellen). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=153961096",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=153961096",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Dante Alighieri",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Leonardo da Vinci“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 17. Dezember 2026, Version 153861852: https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&oldid=153861852, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, Abschnitte zum „Cenacolo“ und zur „Gioconda“, gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&oldid=153861852",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Leonardo_da_Vinci&oldid=153861852",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Leonardo da Vinci",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-17"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Galileo Galilei“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 7. Dezember 2026, Version 153723213: https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&oldid=153723213, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung (Prozess 1633, Rehabilitierung 1992), Fernrohr 1609 und Jupitermonde, gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&oldid=153723213",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Galileo_Galilei&oldid=153723213",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Galileo Galilei",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-07"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Giuseppe Verdi“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153926241: https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, „Nabucco“ an der Scala (9. März 1842), gekürzt, einfachere Sätze im passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=153926241",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Giuseppe Verdi",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik",
+   "personaggi"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Themengebiete: Kunst, Kultur, Wissenschaft (Dante, Leonardo, Galileo, Verdi); passato prossimo"
+ },
+ "grammar": {
+  "topic": "ecco1-personaggi",
+  "topicTitle": "Dante, Leonardo, Galileo, Verdi: quattro grandi italiani",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 31,
+  "rule": "**Presentare una persona famosa:**\n- _è nato/nata a … nel …, è morto/morta a … nel …_\n- _è stato un poeta / un pittore / uno scienziato; è stata una scienziata_\n- _ha scritto, ha dipinto, ha scoperto, ha avuto successo_\n**Participi irregolari:** _nascere → nato, morire → morto, scrivere → scritto, dipingere → dipinto, scoprire → scoperto, difendere → difeso_",
+  "ruleHelp": "**Eine berühmte Person vorstellen:** _è nato/nata a … nel …_ (wurde geboren), _è morto/morta_ (ist gestorben), _è stato un poeta_ (war ein Dichter), _ha scritto, ha dipinto, ha scoperto_ (hat geschrieben, gemalt, entdeckt).\n**Unregelmäßige Partizipien:** nascere → nato, morire → morto, scrivere → scritto, dipingere → dipinto, scoprire → scoperto, difendere → difeso."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Chi ha fatto che cosa? Abbina.",
+   "evidence": "poi ha scoperto, per esempio, i satelliti di Giove",
+   "promptHelp": "Wer hat was gemacht? Ordne zu.",
+   "explanation": "Galileo ha usato il cannocchiale per guardare il cielo; il testo non dice che l’ha inventato.",
+   "explanationHelp": "Galileo hat mit dem Fernrohr den Himmel beobachtet – dass er es erfunden hat, steht nicht im Text.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "Dante Alighieri",
+     "right": "ha scritto la «Divina Commedia»"
+    },
+    {
+     "id": "p2",
+     "left": "Leonardo da Vinci",
+     "right": "ha dipinto la «Gioconda»"
+    },
+    {
+     "id": "p3",
+     "left": "Galileo Galilei",
+     "right": "ha scoperto i satelliti di Giove"
+    },
+    {
+     "id": "p4",
+     "left": "Giuseppe Verdi",
+     "right": "ha scritto la musica del «Nabucco»"
+    }
+   ],
+   "distractors": [
+    "ha inventato il cannocchiale"
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Perché Dante è considerato il padre della lingua italiana?",
+   "evidence": "per molti è la più grande opera in lingua italiana. Per questo Dante è considerato il padre della lingua italiana.",
+   "promptHelp": "Warum gilt Dante als Vater der italienischen Sprache?",
+   "explanation": "«Per questo» collega le due frasi.",
+   "explanationHelp": "„Per questo“ (deshalb) verbindet die beiden Sätze.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché ha scritto la «Commedia», per molti la più grande opera in lingua italiana."
+    },
+    {
+     "id": "o2",
+     "text": "Perché è nato a Firenze ed è morto a Ravenna."
+    },
+    {
+     "id": "o3",
+     "text": "Perché Firenze lo ha condannato all’esilio."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q3",
+   "prompt": "Leonardo da Vinci è morto in Italia.",
+   "evidence": "è morto ad Amboise, in Francia, nel 1519",
+   "promptHelp": "Richtig oder falsch? Leonardo da Vinci ist in Italien gestorben.",
+   "explanation": "Falso. È morto ad Amboise, in Francia.",
+   "explanationHelp": "Falsch. Er ist in Amboise in Frankreich gestorben.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q4",
+   "prompt": "Galileo ha difeso l’idea che la Terra gira intorno al Sole.",
+   "evidence": "Galileo ha difeso l’idea di Copernico: la Terra gira intorno al Sole.",
+   "promptHelp": "Richtig oder falsch? Galileo hat die Idee verteidigt, dass sich die Erde um die Sonne dreht.",
+   "explanation": "Vero. Per questo un tribunale della Chiesa lo ha condannato nel 1633.",
+   "explanationHelp": "Richtig. Deshalb wurde er 1633 von einem kirchlichen Gericht verurteilt.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q5",
+   "prompt": "Dove ha avuto un grande successo il «Nabucco» di Verdi?",
+   "evidence": "Nel 1842 il suo «Nabucco» ha avuto un grande successo al Teatro alla Scala di Milano.",
+   "promptHelp": "Wo hatte Verdis „Nabucco“ großen Erfolg?",
+   "explanation": "Busseto è il paese dove è nato Verdi.",
+   "explanationHelp": "In Busseto wurde Verdi geboren.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A Busseto, il paese di Verdi."
+    },
+    {
+     "id": "o2",
+     "text": "Al Teatro alla Scala di Milano."
+    },
+    {
+     "id": "o3",
+     "text": "In un teatro di Ravenna."
+    }
+   ],
+   "correctOptionId": "o2"
+  }
+ ],
+ "reading": {
+  "title": "Quattro grandi italiani (nach Wikipedia, bearbeitet)",
+  "text": "**Dante Alighieri** è nato a Firenze nel 1265 ed è morto a Ravenna nel 1321. È stato un poeta. Ha scritto la «Commedia», che poi tutti hanno chiamato «Divina Commedia»: per molti è la più grande opera in lingua italiana. Per questo Dante è considerato il padre della lingua italiana. Nel 1302 la città di Firenze lo ha condannato all’esilio, e Dante non è più tornato a casa. La sua tomba è a Ravenna.\n\n**Leonardo da Vinci** è nato ad Anchiano, un piccolo paese vicino a Vinci, nel 1452 ed è morto ad Amboise, in Francia, nel 1519. È stato un artista, uno scienziato e un inventore: pittore, architetto, ingegnere, musicista e molto altro. A Milano ha dipinto l’«Ultima Cena». Il suo quadro più famoso è la «Gioconda»: per molti è il ritratto più famoso del mondo.\n\n**Galileo Galilei** è nato a Pisa nel 1564 ed è morto ad Arcetri, vicino a Firenze, nel 1642. È stato un fisico e un astronomo. Nel 1609 ha guardato per la prima volta il cielo con il cannocchiale e poi ha scoperto, per esempio, i satelliti di Giove. Galileo ha difeso l’idea di Copernico: la Terra gira intorno al Sole. Per questo nel 1633 un tribunale della Chiesa lo ha condannato. Solo nel 1992 il papa Giovanni Paolo II ha riconosciuto gli errori della Chiesa.\n\n**Giuseppe Verdi** è nato a Busseto nel 1813 ed è morto a Milano nel 1901. È stato un compositore di opere liriche. Nel 1842 il suo «Nabucco» ha avuto un grande successo al Teatro alla Scala di Milano. Altre sue opere famose sono «Rigoletto», «La traviata» e «Aida». Ancora oggi i teatri di tutto il mondo presentano le sue opere.\n\n**Parole utili:** il poeta = der Dichter · divina = göttlich · l’opera = das Werk; die Oper · è considerato = gilt als · condannato = verurteilt · l’esilio = die Verbannung · la tomba = das Grab · lo scienziato = der Wissenschaftler · l’inventore = der Erfinder · il pittore = der Maler · l’architetto = der Architekt · l’ingegnere = der Ingenieur · il musicista = der Musiker · ha dipinto = hat gemalt · il quadro = das Bild · il ritratto = das Porträt · il fisico = der Physiker · l’astronomo = der Astronom · il cielo = der Himmel · il cannocchiale = das Fernrohr · ha scoperto = hat entdeckt · i satelliti = die Monde · ha difeso = hat verteidigt · gira intorno al = dreht sich um · il tribunale = das Gericht · il papa = der Papst · ha riconosciuto = hat anerkannt · gli errori = die Fehler · il compositore = der Komponist · le opere liriche = die Opern · presentano = führen auf"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Kennst du die Mona Lisa? Wer hat sie gemalt? In welchem Land ist sie heute?",
+   "Welche berühmten Deutschen kennst du (Musik, Wissenschaft, Literatur)?"
+  ]
+ }
+}

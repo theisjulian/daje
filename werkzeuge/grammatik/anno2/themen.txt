@@ -1,0 +1,462 @@
+#!buch series=Corso_daje volume=2 grade=9 cefr=A2 prefix=ecco2
+## Build 18 · Lehrplanthemen Jgst. 9 (LehrplanPLUS It9, Lernbereich 5 „Themengebiete“, 2 „Interkulturelle Kompetenzen“, Sprachreflexion) mit echten, offen lizenzierten Texten (it.wikipedia, CC BY-SA 4.0, feste Version). Texte für die Übung vereinfacht (Zeiten bis Jgst. 9, kein congiuntivo imperfetto) und so gekennzeichnet; unbekannte Wörter unter „Parole utili“. Sanremo: nur Fakten zum Festival, keine Liedtexte.
+@thema sagre | Extra · Lehrplanthemen |  | Le sagre: feste di paese | 1
+#lehrplan Jgst. 9 · Themengebiete: sagre; si impersonale, futuro, condizionale beim Planen; formelle Anfrage (Lei)
+#regel
+**Organizzare una festa:**
+- programma al **futuro**: _La festa **comincerà** alle sei. **Ci sarà** musica._
+- regole e abitudini con il **si**: _Alla sagra **si mangia** in piazza. **Si comincia** con la processione._
+- chiedere in modo gentile (**condizionale**, **Lei**): _**Potrebbe** dirci …? **Potremmo** usare la piazza?_
+#regel-de
+**Ein Fest planen:** Programm im **futuro** (_comincerà, ci sarà_), Regeln und Gewohnheiten mit **si** (_si mangia, si comincia_), höfliche Bitten mit **condizionale** und **Lei** (_Potrebbe dirci …? Potremmo usare la piazza?_).
+#einstieg
+- Gibt es in eurem Ort ein Dorf- oder Stadtfest? Was feiert man, was isst man dort?
+- Plakat einer sagra (Bild aus dem Internet) zeigen: Welche Informationen stehen darauf?
+
+%übung mittel | Che cos’è una sagra?
+#text Che cos’è una sagra? (nach Wikipedia, bearbeitet)
+La sagra è una festa popolare e locale: si fa in un paese o in una città, una volta all’anno. La parola viene dal latino «sacer», cioè «sacro». All’inizio, infatti, la sagra era una festa religiosa: si festeggiava un santo, di solito il santo patrono della città. Oggi molte sagre festeggiano anche il raccolto o un prodotto tipico del posto, per esempio un piatto o un vino. Durante la sagra di solito ci sono la fiera, il mercato e tanti festeggiamenti.
+
+Già nell’antichità le feste popolari si facevano davanti ai templi e, più tardi, davanti alle chiese. Da qui viene anche la parola «sagrato», lo spazio davanti alla chiesa. Con le feste si celebravano i momenti importanti dell’anno: l’inverno, la primavera, la raccolta del grano e la vendemmia. Spesso si offrivano prodotti della terra, che poi tutta la comunità mangiava insieme.
+
+Ancora oggi questa tradizione vive nelle sagre gastronomiche, dove tutto gira intorno a un piatto tipico della regione o del paese. In Italia ci sono sagre in ogni periodo dell’anno.
+
+**Parole utili:** popolare = Volks- · sacro = heilig · religiosa = religiös · il santo patrono = der Schutzheilige · il raccolto = die Ernte · la fiera = der Jahrmarkt · i festeggiamenti = die Feierlichkeiten · l’antichità = die Antike · i templi = die Tempel · il sagrato = der Kirchplatz · si celebravano = man feierte · il grano = das Getreide · la vendemmia = die Weinlese · si offrivano = man opferte · la comunità = die Gemeinschaft · gastronomiche = kulinarisch · gira intorno a = dreht sich um
+#quelle https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Sagra (festa) | Wikipedia (it.wikipedia.org) | 2026-07-29 | Text nach: Voce „Sagra (festa)“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. Juli 2026, Version 151822423: https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung und „Caratteristiche“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Da dove viene la parola «sagra»? || Woher kommt das Wort „sagra“?
+* Dal latino «sacer», cioè «sacro».
+- Dal nome di un santo patrono.
+- Dalla parola «sagrato».
+>> La parola viene dal latino «sacer», cioè «sacro».
+! Anche «sagrato», lo spazio davanti alla chiesa, ha la stessa origine. || Auch „sagrato“ (Kirchplatz) hat denselben Ursprung.
+
+?vf | All’inizio la sagra era una festa religiosa. || Richtig oder falsch? Ursprünglich war die sagra ein religiöses Fest.
+vero
+>> All’inizio, infatti, la sagra era una festa religiosa: si festeggiava un santo, di solito il santo patrono della città.
+! Vero. Si festeggiava un santo, di solito il santo patrono. || Richtig. Man feierte einen Heiligen, meist den Schutzheiligen.
+
+?mc | Che cosa festeggiano oggi molte sagre? || Was feiern viele sagre heute?
+- Solo il santo patrono della città.
+* Anche il raccolto o un prodotto tipico del posto.
+- L’inizio delle vacanze estive.
+>> Oggi molte sagre festeggiano anche il raccolto o un prodotto tipico del posto, per esempio un piatto o un vino.
+! Per questo ci sono sagre in ogni periodo dell’anno. || Deshalb gibt es sagre zu jeder Jahreszeit.
+
+?vf | Nell’antichità le persone offrivano prodotti della terra e poi li mangiavano insieme. || Richtig oder falsch? In der Antike opferte man Erzeugnisse der Erde und aß sie danach gemeinsam.
+vero
+>> Spesso si offrivano prodotti della terra, che poi tutta la comunità mangiava insieme.
+! Vero. Questa tradizione vive ancora oggi nelle sagre gastronomiche. || Richtig. Diese Tradition lebt in den kulinarischen sagre weiter.
+
+?vf | In Italia le sagre ci sono solo in estate. || Richtig oder falsch? In Italien gibt es sagre nur im Sommer.
+falso
+>> In Italia ci sono sagre in ogni periodo dell’anno.
+! Falso. Ci sono sagre in ogni periodo dell’anno. || Falsch. Es gibt sie zu jeder Jahreszeit.
+
+%übung mittel | Organizziamo una sagra: la chat della classe
+#pruefstand unchecked
+?auswahl | La tua classe organizza una piccola sagra per la scuola partner. Leggi la chat e scegli la forma giusta. || Deine Klasse organisiert ein kleines Fest für die Partnerschule. Lies den Chat und wähle die richtige Form.
+Marta: Ragazzi, sabato prossimo {ci sarà*|c’era|c’è stata} la nostra sagra in cortile!
+Luca: Che bello! Domani io {porterò*|portavo|ho portato} le sedie dalla palestra.
+Sara: I miei nonni {verranno*|venivano|sono venuti} alle sette con la torta.
+Marta: Ok. {Si comincia*|Si cominciano|Comincia si} alle sei con la musica.
+Luca: E se piove? – Marta: Se piove, la festa {sarà*|era|è stata} in palestra.
+Sara: Marta, {potrai*|potevi|hai potuto} portare le casse per la musica sabato?
+Marta: Dopo la festa {si pulisce*|si puliscono|pulisce si} il cortile tutti insieme, va bene?
+Luca: Secondo me {sarà*|era|è stata} una festa bellissima!
+! Per un programma e per le previsioni si usa il futuro (ci sarà, porterò, verranno, sarà). «Si comincia», «si pulisce il cortile»: si impersonale, il verbo è al singolare (il cortile = singolare). || Für Programm und Vorhersagen steht das futuro. „Si comincia“: unpersönliches si, Verb im Singular.
+
+%übung schwer | Una mail al Comune
+#text Che cos’è una sagra? (nach Wikipedia, bearbeitet)
+La sagra è una festa popolare e locale: si fa in un paese o in una città, una volta all’anno. La parola viene dal latino «sacer», cioè «sacro». All’inizio, infatti, la sagra era una festa religiosa: si festeggiava un santo, di solito il santo patrono della città. Oggi molte sagre festeggiano anche il raccolto o un prodotto tipico del posto, per esempio un piatto o un vino. Durante la sagra di solito ci sono la fiera, il mercato e tanti festeggiamenti.
+
+Già nell’antichità le feste popolari si facevano davanti ai templi e, più tardi, davanti alle chiese. Da qui viene anche la parola «sagrato», lo spazio davanti alla chiesa. Con le feste si celebravano i momenti importanti dell’anno: l’inverno, la primavera, la raccolta del grano e la vendemmia. Spesso si offrivano prodotti della terra, che poi tutta la comunità mangiava insieme.
+
+Ancora oggi questa tradizione vive nelle sagre gastronomiche, dove tutto gira intorno a un piatto tipico della regione o del paese. In Italia ci sono sagre in ogni periodo dell’anno.
+
+**Parole utili:** popolare = Volks- · sacro = heilig · religiosa = religiös · il santo patrono = der Schutzheilige · il raccolto = die Ernte · la fiera = der Jahrmarkt · i festeggiamenti = die Feierlichkeiten · l’antichità = die Antike · i templi = die Tempel · il sagrato = der Kirchplatz · si celebravano = man feierte · il grano = das Getreide · la vendemmia = die Weinlese · si offrivano = man opferte · la comunità = die Gemeinschaft · gastronomiche = kulinarisch · gira intorno a = dreht sich um
+#quelle https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Sagra (festa) | Wikipedia (it.wikipedia.org) | 2026-07-29 | Text nach: Voce „Sagra (festa)“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. Juli 2026, Version 151822423: https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung und „Caratteristiche“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | La tua classe vuole organizzare in piazza una piccola sagra con piatti tipici per la scuola partner italiana. Scrivi una mail alla sindaca o al sindaco (80–100 parole): chi siete, che cosa volete fare, quando e dove, che cosa vi serve. Fai almeno due domande gentili e usa il «Lei». || Deine Klasse möchte auf dem Marktplatz ein kleines Fest mit typischen Gerichten für die italienische Partnerschule organisieren. Schreib eine Mail an die Bürgermeisterin oder den Bürgermeister (80–100 Wörter, auf Italienisch): wer ihr seid, was ihr vorhabt, wann und wo, was ihr braucht. Stell mindestens zwei höfliche Fragen und sieze („Lei“).
+Gentile Sindaca,
+siamo la classe 9B del liceo Galilei. Quest’anno vogliamo organizzare una piccola sagra per la nostra scuola partner di Bologna. Il 15 maggio prepareremo piatti tipici bavaresi e italiani; ci saranno anche musica e giochi per i bambini. La festa comincerà alle cinque del pomeriggio e finirà alle dieci di sera. Potremmo usare la piazza del mercato? Ci servirebbero anche dieci tavoli e venti panche. Potrebbe dirci a chi dobbiamo chiedere il permesso? La ringraziamo molto per il Suo aiuto.
+Cordiali saluti,
+la classe 9B
+Zeilen: 9
+! Controlla: (1) **Forma:** «Gentile …» all’inizio, «Cordiali saluti» alla fine, sempre il «Lei» (Potrebbe, La ringraziamo). (2) **Informazioni:** chi siete, che cosa, quando, dove. (3) **Domande gentili:** almeno due domande con il condizionale (Potremmo …? Potrebbe …?). (4) **Programma:** almeno due verbi al futuro (prepareremo, ci sarà, comincerà). || Prüfe selbst: (1) **Form:** „Gentile …“ am Anfang, „Cordiali saluti“ am Ende, durchgehend „Lei“. (2) **Informationen:** wer, was, wann, wo. (3) **Höfliche Fragen:** mindestens zwei Fragen mit condizionale. (4) **Programm:** mindestens zwei Verben im futuro.
+
+@thema made-in-italy | Extra · Lehrplanthemen |  | Made in Italy | 2
+#lehrplan Jgst. 9 · Themengebiete: Made in Italy; Konnektoren (perciò, comunque, non solo … ma anche, tutto sommato)
+#regel
+**Collegare le idee:**
+| **non solo** … **ma anche** | _Il Made in Italy è **non solo** moda, **ma anche** cibo._ |
+| **perciò** | _Costa molto, **perciò** non lo compro._ |
+| **comunque** | _Non è italiano, **comunque** mi piace._ |
+| **da una parte** … **dall’altra** | _**Da una parte** è bello, **dall’altra** è caro._ |
+| **tutto sommato** | _**Tutto sommato** è una buona idea._ |
+#regel-de
+**Gedanken verbinden:** _non solo … ma anche_ (nicht nur … sondern auch), _perciò_ (deshalb), _comunque_ (trotzdem, jedenfalls), _da una parte … dall’altra_ (einerseits … andererseits), _tutto sommato_ (alles in allem).
+#einstieg
+- Welche italienischen Marken oder Produkte kennt ihr? Woran erkennt ihr, wo etwas hergestellt wurde?
+- Etiketten mitbringen: Wo steht „Made in …“?
+
+%übung mittel | Made in Italy: leggi e rispondi
+#text Made in Italy (nach Wikipedia, bearbeitet)
+«Made in Italy» è un’espressione inglese: in italiano vuol dire «fatto in Italia». Questa scritta indica che un prodotto viene dall’Italia. Soprattutto dagli anni Ottanta i produttori italiani la usano per difendere i loro prodotti dalle falsificazioni.
+
+I settori tradizionali del Made in Italy sono quattro: la moda, il cibo, l’arredamento e la meccanica (automobili, macchine, navi). Per questo si parla anche delle «quattro A»: Abbigliamento, Agroalimentare, Arredamento e Automobili.
+
+All’estero i prodotti italiani erano già famosi da tempo. Da un prodotto italiano molte persone si aspettavano una buona qualità, cura dei dettagli, fantasia nelle forme e una lunga durata.
+
+Ma non tutti possono scrivere «Made in Italy» su un prodotto. Una legge del 2003 dice: chi scrive «Made in Italy» su un prodotto che non è fatto in Italia rischia fino a un anno di prigione. La scritta è permessa solo se il prodotto è fatto tutto in Italia, o se l’ultima lavorazione importante è avvenuta in Italia. Se un prodotto è solo pensato o disegnato in Italia e poi lo producono in un altro paese, la scritta non è permessa.
+
+Oggi il Made in Italy è molto importante per le esportazioni italiane. Il 15 aprile 2024 c’è stata la prima giornata nazionale del Made in Italy.
+
+**Parole utili:** l’espressione = der Ausdruck · indica = zeigt an · i produttori = die Hersteller · difendere = schützen · le falsificazioni = die Fälschungen · il settore = der Bereich · l’arredamento = die Einrichtung, Möbel · la meccanica = der Maschinenbau · le navi = die Schiffe · l’abbigliamento = die Kleidung · agroalimentare = Lebensmittel- · all’estero = im Ausland · si aspettavano = erwarteten · la cura dei dettagli = die Liebe zum Detail · la durata = die Haltbarkeit · la legge = das Gesetz · rischia = riskiert · la prigione = das Gefängnis · permessa = erlaubt · la lavorazione = die Verarbeitung · è avvenuta = hat stattgefunden · le esportazioni = die Exporte · la giornata nazionale = der nationale Tag
+#quelle https://it.wikipedia.org/w/index.php?title=Made_in_Italy&oldid=153912327 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Made in Italy | Wikipedia (it.wikipedia.org) | 2026-12-20 | Text nach: Voce „Made in Italy“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 20. Dezember 2026, Version 153912327: https://it.wikipedia.org/w/index.php?title=Made_in_Italy&oldid=153912327, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Made_in_Italy&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Storia“ (Bedeutung, „quattro A“, Ruf im Ausland, Gesetz von 2003 und Herkunftsregel, Export, erste Giornata nazionale 2024), gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Che cosa vuol dire «Made in Italy»? || Was bedeutet „Made in Italy“?
+* Fatto in Italia.
+- Disegnato in Italia.
+- Venduto in Italia.
+>> in italiano vuol dire «fatto in Italia»
+! Solo disegnato in Italia non basta per la scritta. || Nur in Italien entworfen reicht für die Aufschrift nicht.
+
+?mc | Perché i produttori italiani usano la scritta «Made in Italy»? || Warum verwenden italienische Hersteller die Aufschrift?
+* Per difendere i loro prodotti dalle falsificazioni.
+- Perché una legge del 2003 la vuole su ogni prodotto.
+- Per vendere i prodotti solo in Italia.
+>> Soprattutto dagli anni Ottanta i produttori italiani la usano per difendere i loro prodotti dalle falsificazioni.
+! La legge del 2003 dice quando la scritta è permessa, non che è obbligatoria. || Das Gesetz von 2003 regelt, wann die Aufschrift erlaubt ist – nicht, dass sie Pflicht ist.
+
+?zuordnen | Le «quattro A»: abbina. || Die „vier A“: Ordne zu.
+Abbigliamento = la moda
+Agroalimentare = il cibo
+Arredamento = mobili e oggetti per la casa
+Automobili = la meccanica
++ l’arte
+>> Per questo si parla anche delle «quattro A»: Abbigliamento, Agroalimentare, Arredamento e Automobili.
+! Moda, cibo, arredamento e meccanica sono i quattro settori tradizionali. L’arte non è nell’elenco. || Mode, Essen, Einrichtung und Maschinenbau sind die vier traditionellen Bereiche; Kunst gehört nicht dazu.
+
+?vf | Un prodotto disegnato in Italia e prodotto in un altro paese può avere la scritta «Made in Italy». || Richtig oder falsch? Ein in Italien entworfenes, aber anderswo hergestelltes Produkt darf „Made in Italy“ tragen.
+falso
+>> Se un prodotto è solo pensato o disegnato in Italia e poi lo producono in un altro paese, la scritta non è permessa.
+! Falso. Il prodotto deve essere fatto tutto in Italia, o l’ultima lavorazione importante deve essere in Italia. || Falsch. Das Produkt muss ganz in Italien hergestellt sein oder der letzte wichtige Verarbeitungsschritt muss dort stattfinden.
+
+?vf | Chi scrive «Made in Italy» su un prodotto che non è fatto in Italia rischia la prigione. || Richtig oder falsch? Wer „Made in Italy“ auf ein nicht in Italien hergestelltes Produkt schreibt, riskiert Gefängnis.
+vero
+>> rischia fino a un anno di prigione
+! Vero. Lo dice una legge del 2003: fino a un anno di prigione. || Richtig. Laut einem Gesetz von 2003 bis zu einem Jahr Gefängnis.
+
+?auswahl | In un forum per ragazzi Jonas scrive la sua opinione sul Made in Italy. Scegli il connettivo giusto. || In einem Jugendforum schreibt Jonas seine Meinung zum Made in Italy. Wähle den passenden Konnektor.
+Per me il Made in Italy è importante {non solo*|perciò|tutto sommato} per la moda, {ma anche*|perciò|dall’altra} per il cibo.
+I prodotti italiani mi piacciono, ma spesso sono cari, {perciò*|non solo|da una parte} non li compro sempre.
+{Da una parte*|Perciò|Tutto sommato} sono di buona qualità, {dall’altra*|perciò|comunque} costano molto.
+Il mio zaino non è Made in Italy, {comunque*|perciò|non solo} mi piace molto.
+{Tutto sommato*|Non solo|Dall’altra}, per me il Made in Italy è una buona scelta.
+! non solo … ma anche aggiunge; perciò dà la conseguenza; comunque = anche se è così; da una parte … dall’altra confronta due lati; tutto sommato chiude con un giudizio finale. || non solo … ma anche ergänzt; perciò nennt die Folge; comunque = trotzdem; da una parte … dall’altra stellt zwei Seiten gegenüber; tutto sommato fasst am Ende zusammen.
+
+%übung schwer | Compri Made in Italy? Il tuo post
+#text Made in Italy (nach Wikipedia, bearbeitet)
+«Made in Italy» è un’espressione inglese: in italiano vuol dire «fatto in Italia». Questa scritta indica che un prodotto viene dall’Italia. Soprattutto dagli anni Ottanta i produttori italiani la usano per difendere i loro prodotti dalle falsificazioni.
+
+I settori tradizionali del Made in Italy sono quattro: la moda, il cibo, l’arredamento e la meccanica (automobili, macchine, navi). Per questo si parla anche delle «quattro A»: Abbigliamento, Agroalimentare, Arredamento e Automobili.
+
+All’estero i prodotti italiani erano già famosi da tempo. Da un prodotto italiano molte persone si aspettavano una buona qualità, cura dei dettagli, fantasia nelle forme e una lunga durata.
+
+Ma non tutti possono scrivere «Made in Italy» su un prodotto. Una legge del 2003 dice: chi scrive «Made in Italy» su un prodotto che non è fatto in Italia rischia fino a un anno di prigione. La scritta è permessa solo se il prodotto è fatto tutto in Italia, o se l’ultima lavorazione importante è avvenuta in Italia. Se un prodotto è solo pensato o disegnato in Italia e poi lo producono in un altro paese, la scritta non è permessa.
+
+Oggi il Made in Italy è molto importante per le esportazioni italiane. Il 15 aprile 2024 c’è stata la prima giornata nazionale del Made in Italy.
+
+**Parole utili:** l’espressione = der Ausdruck · indica = zeigt an · i produttori = die Hersteller · difendere = schützen · le falsificazioni = die Fälschungen · il settore = der Bereich · l’arredamento = die Einrichtung, Möbel · la meccanica = der Maschinenbau · le navi = die Schiffe · l’abbigliamento = die Kleidung · agroalimentare = Lebensmittel- · all’estero = im Ausland · si aspettavano = erwarteten · la cura dei dettagli = die Liebe zum Detail · la durata = die Haltbarkeit · la legge = das Gesetz · rischia = riskiert · la prigione = das Gefängnis · permessa = erlaubt · la lavorazione = die Verarbeitung · è avvenuta = hat stattgefunden · le esportazioni = die Exporte · la giornata nazionale = der nationale Tag
+#quelle https://it.wikipedia.org/w/index.php?title=Made_in_Italy&oldid=153912327 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Made in Italy | Wikipedia (it.wikipedia.org) | 2026-12-20 | Text nach: Voce „Made in Italy“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 20. Dezember 2026, Version 153912327: https://it.wikipedia.org/w/index.php?title=Made_in_Italy&oldid=153912327, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Made_in_Italy&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Storia“ (Bedeutung, „quattro A“, Ruf im Ausland, Gesetz von 2003 und Herkunftsregel, Export, erste Giornata nazionale 2024), gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | In un forum per ragazzi la domanda è: «Comprate prodotti Made in Italy? Perché?» Scrivi un post (70–90 parole) con la tua opinione. Usa almeno tre connettivi (non solo … ma anche, perciò, comunque, da una parte … dall’altra, tutto sommato) e un’informazione del testo. || In einem Jugendforum lautet die Frage: „Kauft ihr Made-in-Italy-Produkte? Warum?“ Schreib einen Beitrag (70–90 Wörter, auf Italienisch) mit deiner Meinung. Verwende mindestens drei Konnektoren und eine Information aus dem Text.
+Ciao a tutti! Io compro prodotti italiani non solo quando sono in vacanza in Italia, ma anche qui in Germania: per esempio la pasta e l’olio. Da una parte sono prodotti di buona qualità, dall’altra spesso costano di più. Perciò non li compro sempre. Ho letto che la scritta «Made in Italy» è permessa solo se il prodotto è fatto in Italia: comunque io leggo sempre bene l’etichetta. Tutto sommato, secondo me ne vale la pena. E voi?
+Zeilen: 8
+! Controlla: (1) **Opinione:** dici chiaramente che cosa pensi (secondo me, per me). (2) **Connettivi:** almeno tre, usati in modo logico (perciò = conseguenza, comunque = anche se …). (3) **Testo:** almeno un’informazione vera del testo (le quattro A, la legge, fatto in Italia). (4) **Forum:** saluto e una domanda finale agli altri. || Prüfe selbst: (1) **Meinung:** klar gesagt (secondo me, per me). (2) **Konnektoren:** mindestens drei, logisch verwendet. (3) **Text:** mindestens eine richtige Information aus dem Text. (4) **Forum:** Gruß und eine Schlussfrage an die anderen.
+
+@thema scienziate | Extra · Lehrplanthemen |  | Scienziate italiane: Rita Levi-Montalcini e Margherita Hack | 3
+#lehrplan Jgst. 9 · Themengebiete: Naturwissenschaftlerinnen (Levi-Montalcini, Hack); passato prossimo/imperfetto; Lei
+#regel
+**Una vita in breve:**
+- fatti e date → **passato prossimo**: _Nel 1930 **ha deciso** di studiare Medicina._
+- abitudini, situazioni, descrizioni → **imperfetto**: _Da giovane **faceva** molto sport. Rita **era** ebrea._
+**Intervista con il Lei:** _Dove **è nata**? Che cosa **ha scoperto**? Perché **ha deciso** di …?_
+#regel-de
+**Ein Leben in Kürze:** einzelne Ereignisse mit Datum → **passato prossimo** (_ha deciso_), Gewohnheiten, Zustände, Beschreibungen → **imperfetto** (_faceva sport, era ebrea_).
+**Interview mit „Lei“** (Sie-Form = 3. Person Singular): _Dove è nata? Che cosa ha scoperto?_
+#einstieg
+- Kennt ihr Wissenschaftlerinnen? Warum gab es früher so wenige?
+- Was macht ein Observatorium? Was erforscht man über Nervenzellen?
+
+%übung mittel | Due scienziate: leggi e rispondi
+#text Due scienziate italiane (nach Wikipedia, bearbeitet)
+**Rita Levi-Montalcini** è nata a Torino nel 1909 ed è morta a Roma nel 2012. Secondo suo padre, una carriera non era adatta a una moglie e a una madre. Rita, però, nel 1930 ha deciso di studiare Medicina all’Università di Torino.
+
+Nel 1938 in Italia sono arrivate le leggi razziali. Rita era ebrea e non ha più potuto lavorare all’università. Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.
+
+Dopo la guerra è andata negli Stati Uniti, a Saint Louis. Voleva restare solo pochi mesi, ma ci è rimasta fino al 1977. All’inizio degli anni Cinquanta ha scoperto l’NGF, una proteina molto importante per la crescita delle cellule nervose. Per questa scoperta nel 1986 ha ricevuto il premio Nobel per la medicina. Nel 2001 è diventata senatrice a vita, e nel 2009 è stata la prima persona con un premio Nobel a compiere cento anni.
+
+**Margherita Hack** è nata a Firenze nel 1922 ed è morta a Trieste nel 2013. Da giovane faceva molto sport: giocava a pallacanestro ed era campionessa di salto in alto e di salto in lungo ai campionati universitari. Nel 1945 si è laureata in fisica con una tesi di astrofisica.
+
+Dal 1964 al 1987 ha diretto l’Osservatorio astronomico di Trieste: è stata la prima donna a dirigerlo. Ha lavorato anche con l’ESA e la NASA. Ha scritto molti libri per spiegare l’astronomia a tutti e ha fondato una rivista di astronomia. Secondo lei, nell’universo esistono altre forme di vita, ma sono troppo lontane per un contatto. Agli UFO, invece, non credeva.
+
+**Parole utili:** la scienziata = die Wissenschaftlerin · la carriera = die Karriere, der Beruf · adatta = passend · le leggi razziali = die Rassengesetze · ebrea = jüdisch · il laboratorio = das Labor · la ricerca = die Forschung · le cellule nervose = die Nervenzellen · la proteina = das Protein · la crescita = das Wachstum · la scoperta = die Entdeckung · il premio Nobel = der Nobelpreis · la senatrice a vita = Senatorin auf Lebenszeit · compiere cento anni = 100 Jahre alt werden · la pallacanestro = Basketball · la campionessa = die Meisterin · il salto in alto / in lungo = Hochsprung / Weitsprung · i campionati universitari = die Hochschulmeisterschaften · si è laureata = hat ihr Studium abgeschlossen · la tesi = die Abschlussarbeit · l’astrofisica = die Astrophysik · ha diretto / dirigere = hat geleitet / leiten · l’osservatorio astronomico = die Sternwarte · fondato = gegründet · la rivista = die Zeitschrift · esistono = gibt es · le forme di vita = die Lebensformen · lontane = weit entfernt
+#quelle https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&oldid=153727981 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Rita Levi-Montalcini | Wikipedia (it.wikipedia.org) | 2026-12-08 | Text nach: Voce „Rita Levi-Montalcini“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 8. Dezember 2026, Version 153727981: https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&oldid=153727981, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, „I primi anni“, „Le persecuzioni razziali“, „Gli studi e la carriera negli Stati Uniti“, „Il lavoro in Italia“, gekürzt, einfachere Sätze (passato prossimo und imperfetto); zusammengeführt mit der Voce „Margherita Hack“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Margherita_Hack&oldid=153923879 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Margherita Hack | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Margherita Hack“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153923879: https://it.wikipedia.org/w/index.php?title=Margherita_Hack&oldid=153923879, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Margherita_Hack&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, „Biografia“, „Attività scientifica“, „Posizioni sulla vita extraterrestre“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Perché nel 1938 Rita Levi-Montalcini non ha più potuto lavorare all’università? || Warum konnte Rita Levi-Montalcini 1938 nicht mehr an der Universität arbeiten?
+* Per le leggi razziali: Rita era ebrea.
+- Perché è andata negli Stati Uniti.
+- Perché suo padre non voleva.
+>> Nel 1938 in Italia sono arrivate le leggi razziali. Rita era ebrea e non ha più potuto lavorare all’università.
+! Negli Stati Uniti è andata dopo la guerra. || In die USA ging sie erst nach dem Krieg.
+
+?vf | Rita ha continuato le sue ricerche in un laboratorio in casa. || Richtig oder falsch? Rita hat ihre Forschung in einem Labor zu Hause fortgesetzt.
+vero
+>> Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.
+! Vero. Il laboratorio era nella sua camera da letto. || Richtig. Das Labor war in ihrem Schlafzimmer.
+
+?zuordnen | Che cosa è successo in quest’anno? Abbina. || Was geschah in diesem Jahr? Ordne zu.
+1945 = Margherita Hack si è laureata in fisica.
+1964 = Margherita Hack ha cominciato a dirigere l’Osservatorio di Trieste.
+1986 = Rita Levi-Montalcini ha ricevuto il premio Nobel.
+2001 = Rita Levi-Montalcini è diventata senatrice a vita.
+2009 = Rita Levi-Montalcini ha compiuto cento anni.
++ Margherita Hack ha ricevuto il premio Nobel.
+>> Per questa scoperta nel 1986 ha ricevuto il premio Nobel per la medicina.
+! Il premio Nobel l’ha ricevuto Rita Levi-Montalcini, non Margherita Hack. || Den Nobelpreis bekam Rita Levi-Montalcini, nicht Margherita Hack.
+
+?vf | Margherita Hack ha diretto l’Osservatorio di Trieste per più di vent’anni. || Richtig oder falsch? Margherita Hack leitete die Sternwarte Triest mehr als zwanzig Jahre.
+vero
+>> Dal 1964 al 1987 ha diretto l’Osservatorio astronomico di Trieste
+! Vero. Dal 1964 al 1987 sono 23 anni. || Richtig. Von 1964 bis 1987 sind es 23 Jahre.
+
+?mc | Che cosa pensava Margherita Hack della vita nell’universo? || Was dachte Margherita Hack über Leben im Universum?
+* Che esistono altre forme di vita, ma troppo lontane per un contatto.
+- Che gli UFO visitano la Terra.
+- Che la vita esiste solo sulla Terra.
+>> Secondo lei, nell’universo esistono altre forme di vita, ma sono troppo lontane per un contatto. Agli UFO, invece, non credeva.
+! «Invece» mostra il contrasto: alle forme di vita sì, agli UFO no. || „Invece“ zeigt den Gegensatz.
+
+%übung mittel | Intervista impossibile: le domande
+#text Due scienziate italiane (nach Wikipedia, bearbeitet)
+**Rita Levi-Montalcini** è nata a Torino nel 1909 ed è morta a Roma nel 2012. Secondo suo padre, una carriera non era adatta a una moglie e a una madre. Rita, però, nel 1930 ha deciso di studiare Medicina all’Università di Torino.
+
+Nel 1938 in Italia sono arrivate le leggi razziali. Rita era ebrea e non ha più potuto lavorare all’università. Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.
+
+Dopo la guerra è andata negli Stati Uniti, a Saint Louis. Voleva restare solo pochi mesi, ma ci è rimasta fino al 1977. All’inizio degli anni Cinquanta ha scoperto l’NGF, una proteina molto importante per la crescita delle cellule nervose. Per questa scoperta nel 1986 ha ricevuto il premio Nobel per la medicina. Nel 2001 è diventata senatrice a vita, e nel 2009 è stata la prima persona con un premio Nobel a compiere cento anni.
+
+**Margherita Hack** è nata a Firenze nel 1922 ed è morta a Trieste nel 2013. Da giovane faceva molto sport: giocava a pallacanestro ed era campionessa di salto in alto e di salto in lungo ai campionati universitari. Nel 1945 si è laureata in fisica con una tesi di astrofisica.
+
+Dal 1964 al 1987 ha diretto l’Osservatorio astronomico di Trieste: è stata la prima donna a dirigerlo. Ha lavorato anche con l’ESA e la NASA. Ha scritto molti libri per spiegare l’astronomia a tutti e ha fondato una rivista di astronomia. Secondo lei, nell’universo esistono altre forme di vita, ma sono troppo lontane per un contatto. Agli UFO, invece, non credeva.
+
+**Parole utili:** la scienziata = die Wissenschaftlerin · la carriera = die Karriere, der Beruf · adatta = passend · le leggi razziali = die Rassengesetze · ebrea = jüdisch · il laboratorio = das Labor · la ricerca = die Forschung · le cellule nervose = die Nervenzellen · la proteina = das Protein · la crescita = das Wachstum · la scoperta = die Entdeckung · il premio Nobel = der Nobelpreis · la senatrice a vita = Senatorin auf Lebenszeit · compiere cento anni = 100 Jahre alt werden · la pallacanestro = Basketball · la campionessa = die Meisterin · il salto in alto / in lungo = Hochsprung / Weitsprung · i campionati universitari = die Hochschulmeisterschaften · si è laureata = hat ihr Studium abgeschlossen · la tesi = die Abschlussarbeit · l’astrofisica = die Astrophysik · ha diretto / dirigere = hat geleitet / leiten · l’osservatorio astronomico = die Sternwarte · fondato = gegründet · la rivista = die Zeitschrift · esistono = gibt es · le forme di vita = die Lebensformen · lontane = weit entfernt
+#quelle https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&oldid=153727981 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Rita Levi-Montalcini | Wikipedia (it.wikipedia.org) | 2026-12-08 | Text nach: Voce „Rita Levi-Montalcini“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 8. Dezember 2026, Version 153727981: https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&oldid=153727981, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, „I primi anni“, „Le persecuzioni razziali“, „Gli studi e la carriera negli Stati Uniti“, „Il lavoro in Italia“, gekürzt, einfachere Sätze (passato prossimo und imperfetto); zusammengeführt mit der Voce „Margherita Hack“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Margherita_Hack&oldid=153923879 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Margherita Hack | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Margherita Hack“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153923879: https://it.wikipedia.org/w/index.php?title=Margherita_Hack&oldid=153923879, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Margherita_Hack&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, „Biografia“, „Attività scientifica“, „Posizioni sulla vita extraterrestre“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?luecke | Prepari un’intervista immaginaria con le due scienziate. Completa le domande con il «Lei»: passato prossimo o imperfetto del verbo tra parentesi. || Du bereitest ein erfundenes Interview mit den beiden Wissenschaftlerinnen vor. Ergänze die Fragen in der Sie-Form („Lei“): passato prossimo oder imperfetto des Verbs in Klammern.
+Professoressa Levi-Montalcini, in quale città [è nata] (nascere)? – A Torino, nel 1909.
+Che cosa [ha studiato] (studiare) all’università? – Medicina.
+Dove [ha lavorato] (lavorare) dopo la guerra? – Negli Stati Uniti, a Saint Louis.
+Che cosa [ha scoperto] (scoprire) negli anni Cinquanta? – L’NGF, una proteina delle cellule nervose.
+Professoressa Hack, che sport [faceva/ha fatto] (fare) da giovane? – Pallacanestro, salto in alto e salto in lungo.
+In che cosa [si è laureata] (laurearsi) nel 1945? – In fisica.
+Agli UFO [credeva] (credere)? – No, mai.
+! Con il «Lei» si usa la terza persona singolare: è nata, ha studiato. Fatti con una data → passato prossimo; abitudini (da giovane) e opinioni → imperfetto (faceva, credeva). Il participio con essere concorda: è nata, si è laureata. || Mit „Lei“ steht die 3. Person Singular. Ereignisse mit Datum → passato prossimo; Gewohnheiten (da giovane) und Meinungen → imperfetto. Bei essere passt sich das Partizip an: è nata, si è laureata.
+
+%übung schwer | Intervista impossibile a una scienziata
+#text Due scienziate italiane (nach Wikipedia, bearbeitet)
+**Rita Levi-Montalcini** è nata a Torino nel 1909 ed è morta a Roma nel 2012. Secondo suo padre, una carriera non era adatta a una moglie e a una madre. Rita, però, nel 1930 ha deciso di studiare Medicina all’Università di Torino.
+
+Nel 1938 in Italia sono arrivate le leggi razziali. Rita era ebrea e non ha più potuto lavorare all’università. Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.
+
+Dopo la guerra è andata negli Stati Uniti, a Saint Louis. Voleva restare solo pochi mesi, ma ci è rimasta fino al 1977. All’inizio degli anni Cinquanta ha scoperto l’NGF, una proteina molto importante per la crescita delle cellule nervose. Per questa scoperta nel 1986 ha ricevuto il premio Nobel per la medicina. Nel 2001 è diventata senatrice a vita, e nel 2009 è stata la prima persona con un premio Nobel a compiere cento anni.
+
+**Margherita Hack** è nata a Firenze nel 1922 ed è morta a Trieste nel 2013. Da giovane faceva molto sport: giocava a pallacanestro ed era campionessa di salto in alto e di salto in lungo ai campionati universitari. Nel 1945 si è laureata in fisica con una tesi di astrofisica.
+
+Dal 1964 al 1987 ha diretto l’Osservatorio astronomico di Trieste: è stata la prima donna a dirigerlo. Ha lavorato anche con l’ESA e la NASA. Ha scritto molti libri per spiegare l’astronomia a tutti e ha fondato una rivista di astronomia. Secondo lei, nell’universo esistono altre forme di vita, ma sono troppo lontane per un contatto. Agli UFO, invece, non credeva.
+
+**Parole utili:** la scienziata = die Wissenschaftlerin · la carriera = die Karriere, der Beruf · adatta = passend · le leggi razziali = die Rassengesetze · ebrea = jüdisch · il laboratorio = das Labor · la ricerca = die Forschung · le cellule nervose = die Nervenzellen · la proteina = das Protein · la crescita = das Wachstum · la scoperta = die Entdeckung · il premio Nobel = der Nobelpreis · la senatrice a vita = Senatorin auf Lebenszeit · compiere cento anni = 100 Jahre alt werden · la pallacanestro = Basketball · la campionessa = die Meisterin · il salto in alto / in lungo = Hochsprung / Weitsprung · i campionati universitari = die Hochschulmeisterschaften · si è laureata = hat ihr Studium abgeschlossen · la tesi = die Abschlussarbeit · l’astrofisica = die Astrophysik · ha diretto / dirigere = hat geleitet / leiten · l’osservatorio astronomico = die Sternwarte · fondato = gegründet · la rivista = die Zeitschrift · esistono = gibt es · le forme di vita = die Lebensformen · lontane = weit entfernt
+#quelle https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&oldid=153727981 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Rita Levi-Montalcini | Wikipedia (it.wikipedia.org) | 2026-12-08 | Text nach: Voce „Rita Levi-Montalcini“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 8. Dezember 2026, Version 153727981: https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&oldid=153727981, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Rita_Levi-Montalcini&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, Einleitung, „I primi anni“, „Le persecuzioni razziali“, „Gli studi e la carriera negli Stati Uniti“, „Il lavoro in Italia“, gekürzt, einfachere Sätze (passato prossimo und imperfetto); zusammengeführt mit der Voce „Margherita Hack“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Margherita_Hack&oldid=153923879 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Margherita Hack | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Margherita Hack“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153923879: https://it.wikipedia.org/w/index.php?title=Margherita_Hack&oldid=153923879, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Margherita_Hack&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Lebensdaten, „Biografia“, „Attività scientifica“, „Posizioni sulla vita extraterrestre“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Scegli una delle due scienziate. Scrivi un’intervista impossibile (80–100 parole): cinque domande con il «Lei» e le risposte. Le risposte sono immaginate, ma i fatti devono essere quelli del testo. Scrivi sopra: «Intervista immaginata». || Wähle eine der beiden Wissenschaftlerinnen. Schreib ein erfundenes Interview (80–100 Wörter, auf Italienisch): fünf Fragen in der Sie-Form und die Antworten. Die Antworten sind erfunden, die Fakten müssen aber aus dem Text stammen. Schreib darüber: „Intervista immaginata“.
+Intervista immaginata
+– Professoressa Hack, dove è nata? – Sono nata a Firenze nel 1922.
+– Da giovane che cosa Le piaceva fare? – Facevo molto sport: ero campionessa di salto in alto e in lungo.
+– Che cosa ha studiato? – Fisica. Mi sono laureata nel 1945.
+– Qual è stato il Suo lavoro più importante? – Dal 1964 al 1987 ho diretto l’Osservatorio astronomico di Trieste.
+– Lei crede agli UFO? – No! Ma penso che nell’universo esistano altre forme di vita, solo che sono troppo lontane.
+– Grazie, professoressa!
+Zeilen: 10
+! Controlla: (1) **Lei:** tutte le domande con il «Lei» (è nata, ha studiato, Le piaceva, Suo). (2) **Tempi:** fatti con una data al passato prossimo, abitudini e descrizioni all’imperfetto. (3) **Fatti veri:** date e informazioni come nel testo. (4) **Finzione chiara:** sopra c’è «Intervista immaginata». || Prüfe selbst: (1) **Lei:** alle Fragen in der Sie-Form. (2) **Zeiten:** Ereignisse mit Datum im passato prossimo, Gewohnheiten und Beschreibungen im imperfetto. (3) **Echte Fakten:** Daten und Informationen wie im Text. (4) **Klar erfunden:** Darüber steht „Intervista immaginata“.
+
+@thema sanremo | Extra · Lehrplanthemen |  | Il Festival di Sanremo | 4
+#lehrplan Jgst. 9 · Themengebiete: Festival di Sanremo (Geschichte, Abstimmung, ohne Liedtexte); Ordnungszahlen, Superlativ
+#regel
+**Classifiche:**
+- numeri ordinali: _primo, secondo, terzo, quarto, quinto … decimo, undicesimo, dodicesimo_ (concordano: _la prima edizione, il secondo posto_)
+- _è arrivata **prima** / si è classificato **al terzo posto**_
+- superlativo relativo: _la canzone **più** allegra **della** classe, il testo **meno** difficile_
+#regel-de
+**Ranglisten:** Ordnungszahlen (_primo, secondo, terzo … undicesimo_) richten sich nach dem Nomen (_la prima edizione_). _È arrivata prima_ = wurde Erste, _al terzo posto_ = auf dem dritten Platz. Superlativ: _la canzone più allegra della classe_ (das fröhlichste Lied der Klasse).
+#einstieg
+- Wer kennt einen italienischen Song? Wo habt ihr ihn gehört?
+- Wie wird beim Eurovision Song Contest abgestimmt? Wie könnte man in der Klasse abstimmen?
+
+%übung mittel | Sanremo: leggi e rispondi
+#text Il Festival di Sanremo (nach Wikipedia, bearbeitet)
+Il Festival di Sanremo, chiamato anche Festival della canzone italiana, è un festival di musica che si svolge ogni anno nella città di Sanremo dal 1951. È uno degli eventi musicali più importanti e più vecchi d’Italia, e molte persone lo seguono in televisione e alla radio.
+
+La prima edizione si è svolta il 29 gennaio 1951 nel salone delle feste del Casinò. C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare. Ha vinto Nilla Pizzi con «Grazie dei fiori». L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza. Nella storia del Festival non è mai più successo.
+
+Dal 1977 il Festival si svolge al teatro Ariston (solo nel 1990 in un altro posto). Da più di quarant’anni va in onda tra l’inizio di febbraio e i primi giorni di marzo.
+
+Al Festival si presentano solo canzoni nuove, quasi sempre in italiano. Chi vota? Ci sono giurie di esperti, giurie del pubblico e il televoto: anche le persone a casa possono votare con il telefono. C’è una gara per gli artisti famosi («Big» o «Campioni») e una per i giovani («Nuove proposte»). Oltre al primo premio ci sono premi speciali, per esempio il Premio della critica.
+
+Dal 1956, con alcune eccezioni, chi vince il Festival può rappresentare l’Italia all’Eurovision Song Contest. Anche l’Eurovision Song Contest è nato nel 1956, e proprio il Festival di Sanremo è stato il suo modello.
+
+**Parole utili:** si svolge = findet statt · l’evento = das Ereignis · l’edizione = die Ausgabe (eines Festivals) · il salone delle feste = der Festsaal · i cantanti = die Sängerinnen und Sänger · entusiasti = begeistert · in sala = im Saal · cenare = zu Abend essen · chiacchierare = plaudern · va in onda = wird gesendet · la giuria = die Jury · gli esperti = die Fachleute · il televoto = die Telefonabstimmung · la gara = der Wettbewerb · il premio = der Preis · la critica = die Kritik · le eccezioni = die Ausnahmen · rappresentare = vertreten · il modello = das Vorbild
+#quelle https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Festival di Sanremo | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Festival di Sanremo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927233: https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Nascita e primi anni (1951-1959)“, gekürzt, einfachere Sätze; nur Fakten zum Festival, keine Liedtexte (nur Titel). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Com’è andata la prima edizione del Festival? || Wie lief die erste Ausgabe des Festivals?
+- C’erano tanti cantanti famosi e il pubblico ascoltava in silenzio.
+* C’erano solo tre cantanti e il pubblico continuava a cenare e a chiacchierare.
+- Si è svolta al teatro Ariston davanti a molti giornalisti entusiasti.
+>> C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare.
+! La prima edizione si è svolta nel salone delle feste del Casinò; l’Ariston è dal 1977. || Die erste Ausgabe fand im Festsaal des Casinò statt, das Ariston erst ab 1977.
+
+?vf | Nel 1952 tre canzoni di Nilla Pizzi sono arrivate prima, seconda e terza. || Richtig oder falsch? 1952 belegten drei Lieder von Nilla Pizzi die Plätze eins bis drei.
+vero
+>> L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza.
+! Vero. Nella storia del Festival non è mai più successo. || Richtig. Das gab es danach nie wieder.
+
+?mc | Chi vota al Festival? || Wer stimmt beim Festival ab?
+* Giurie di esperti, giurie del pubblico e anche le persone a casa con il televoto.
+- Solo i giornalisti in sala.
+- Solo i cantanti che partecipano.
+>> Ci sono giurie di esperti, giurie del pubblico e il televoto: anche le persone a casa possono votare con il telefono.
+! Televoto = si vota con il telefono. || Televoto = Abstimmung per Telefon.
+
+?vf | Al Festival si possono presentare anche canzoni vecchie e famose. || Richtig oder falsch? Beim Festival darf man auch alte, bekannte Lieder vortragen.
+falso
+>> Al Festival si presentano solo canzoni nuove, quasi sempre in italiano.
+! Falso. Si presentano solo canzoni nuove. || Falsch. Es werden nur neue Lieder vorgestellt.
+
+?mc | Che cosa c’entra Sanremo con l’Eurovision Song Contest? || Was hat Sanremo mit dem Eurovision Song Contest zu tun?
+- L’Eurovision Song Contest si svolge ogni anno a Sanremo.
+* Il Festival è stato il modello dell’Eurovision, e chi vince di solito rappresenta l’Italia.
+- L’Eurovision è più vecchio di Sanremo.
+>> Anche l’Eurovision Song Contest è nato nel 1956, e proprio il Festival di Sanremo è stato il suo modello.
+! Dal 1956, con alcune eccezioni, chi vince il Festival può rappresentare l’Italia. || Seit 1956 darf die Siegerin oder der Sieger meist Italien vertreten.
+
+?luecke | Completa con il numero ordinale (in lettere). || Ergänze die Ordnungszahl (ausgeschrieben).
+Il 29 gennaio 1951 si è svolta la [prima] (1ª) edizione del Festival.
+Nel 1952 Nilla Pizzi è arrivata prima, [seconda] (2ª) e [terza] (3ª).
+Nel 1955 si è svolta la [quinta] (5ª) edizione del Festival.
+Nel 1977 si è svolta la [ventisettesima] (27ª) edizione: la prima al teatro Ariston.
+Nella nostra classifica di classe la canzone di Luca è arrivata all’[undicesimo] (11º) posto.
+! Da 1 a 10 gli ordinali sono irregolari (primo, secondo, terzo, quarto, quinto …); da 11 si aggiunge -esimo: undici → undicesimo, ventisette → ventisettesimo. L’ordinale concorda con il nome: la quinta edizione, all’undicesimo posto. || Bis 10 unregelmäßig, ab 11 mit -esimo; die Ordnungszahl richtet sich nach dem Nomen.
+
+%übung schwer | La classifica della nostra classe
+#text Il Festival di Sanremo (nach Wikipedia, bearbeitet)
+Il Festival di Sanremo, chiamato anche Festival della canzone italiana, è un festival di musica che si svolge ogni anno nella città di Sanremo dal 1951. È uno degli eventi musicali più importanti e più vecchi d’Italia, e molte persone lo seguono in televisione e alla radio.
+
+La prima edizione si è svolta il 29 gennaio 1951 nel salone delle feste del Casinò. C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare. Ha vinto Nilla Pizzi con «Grazie dei fiori». L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza. Nella storia del Festival non è mai più successo.
+
+Dal 1977 il Festival si svolge al teatro Ariston (solo nel 1990 in un altro posto). Da più di quarant’anni va in onda tra l’inizio di febbraio e i primi giorni di marzo.
+
+Al Festival si presentano solo canzoni nuove, quasi sempre in italiano. Chi vota? Ci sono giurie di esperti, giurie del pubblico e il televoto: anche le persone a casa possono votare con il telefono. C’è una gara per gli artisti famosi («Big» o «Campioni») e una per i giovani («Nuove proposte»). Oltre al primo premio ci sono premi speciali, per esempio il Premio della critica.
+
+Dal 1956, con alcune eccezioni, chi vince il Festival può rappresentare l’Italia all’Eurovision Song Contest. Anche l’Eurovision Song Contest è nato nel 1956, e proprio il Festival di Sanremo è stato il suo modello.
+
+**Parole utili:** si svolge = findet statt · l’evento = das Ereignis · l’edizione = die Ausgabe (eines Festivals) · il salone delle feste = der Festsaal · i cantanti = die Sängerinnen und Sänger · entusiasti = begeistert · in sala = im Saal · cenare = zu Abend essen · chiacchierare = plaudern · va in onda = wird gesendet · la giuria = die Jury · gli esperti = die Fachleute · il televoto = die Telefonabstimmung · la gara = der Wettbewerb · il premio = der Preis · la critica = die Kritik · le eccezioni = die Ausnahmen · rappresentare = vertreten · il modello = das Vorbild
+#quelle https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Festival di Sanremo | Wikipedia (it.wikipedia.org) | 2026-12-21 | Text nach: Voce „Festival di Sanremo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927233: https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Nascita e primi anni (1951-1959)“, gekürzt, einfachere Sätze; nur Fakten zum Festival, keine Liedtexte (nur Titel). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Organizzate in classe un piccolo «Festival»: ognuno porta una canzone italiana (solo il titolo e il nome di chi canta, niente testo). Poi votate. Scrivi un breve articolo per il giornalino della scuola (70–90 parole): come avete votato e la classifica dei primi tre posti. Per ogni canzone scrivi una frase con il superlativo (la più …, la meno …) e perché. || Veranstaltet in der Klasse ein kleines „Festival“: Alle bringen ein italienisches Lied mit (nur Titel und Name der Person, die singt, kein Liedtext). Dann stimmt ihr ab. Schreib einen kurzen Artikel für die Schülerzeitung (70–90 Wörter, auf Italienisch): wie ihr abgestimmt habt und die ersten drei Plätze. Schreib zu jedem Lied einen Satz mit Superlativ (la più …, la meno …) und warum.
+Il «Festival della 9B»
+Venerdì abbiamo organizzato il nostro Festival in classe. Ognuno ha portato una canzone italiana; poi abbiamo votato come al televoto: ognuno poteva dare tre punti. Al terzo posto è arrivata «Grazie dei fiori» di Nilla Pizzi: è la canzone più vecchia della classifica, ma è piaciuta anche ai ragazzi. Al secondo posto c’è la canzone che ha portato Mia: è la più allegra di tutte. Al primo posto, con 41 punti, c’è la canzone di Tommaso: per noi è la più bella, perché la musica è molto originale!
+Zeilen: 9
+! Controlla: (1) **Votazione:** spieghi come avete votato (giuria, punti, «televoto» in classe). (2) **Classifica:** primo, secondo e terzo posto con gli ordinali giusti (al terzo posto, è arrivata prima). (3) **Superlativo:** per ogni canzone una frase con «la più … / la meno …» e un perché. (4) **Niente testi:** solo titoli e nomi, nessuna parte del testo della canzone. || Prüfe selbst: (1) **Abstimmung:** erklärt, wie ihr abgestimmt habt. (2) **Rangliste:** erster, zweiter und dritter Platz mit den richtigen Ordnungszahlen. (3) **Superlativ:** zu jedem Lied ein Satz mit „la più … / la meno …“ und ein Grund. (4) **Keine Liedtexte:** nur Titel und Namen.
+
+@thema latino-italiano | Extra · Lehrplanthemen |  | Dal latino all’italiano | 5
+#lehrplan Jgst. 9 · Sprachreflexion: vom Lateinischen zum Italienischen (latino volgare, erste Zeugnisse, causa → cosa / causa)
+#regel
+**Il latino aiuta:**
+- l’italiano viene dal **latino volgare**, il latino parlato;
+- molte parole si riconoscono: _causa → cosa, vitium → vezzo_;
+- a volte una parola latina dà **due** parole italiane: una «popolare», cambiata piano piano (_cosa, vezzo_), e una «dotta», presa più tardi dai libri (_causa, vizio_).
+#regel-de
+**Latein hilft:** Italienisch stammt vom **Vulgärlatein** ab, dem gesprochenen Latein. Viele Wörter erkennst du wieder (_causa → cosa_). Manchmal ergibt ein lateinisches Wort **zwei** italienische: ein „volkstümliches“, das sich langsam verändert hat (_cosa, vezzo_), und ein „gelehrtes“, später aus Büchern übernommenes (_causa, vizio_).
+#einstieg
+- Wer lernt Latein? Welche italienischen Wörter erkennt ihr aus dem Lateinunterricht?
+- Wie heißt „Wasser, Nacht, Auge“ auf Latein und auf Italienisch? (Im Wörterbuch nachschlagen.)
+
+%übung mittel | Dal latino all’italiano: leggi e riconosci
+#text Dal latino all’italiano (nach Wikipedia, bearbeitet)
+L’italiano è una lingua neolatina: viene dal latino volgare, cioè dal latino che le persone parlavano in Italia al tempo dei Romani. Con i secoli questa lingua è cambiata molto. Ma tra le lingue romanze l’italiano è, insieme al sardo, la lingua meno diversa dal latino.
+
+Dopo la fine dell’Impero romano il latino scritto è rimasto la lingua della scuola e dell’amministrazione. Il latino parlato, invece, si è mescolato con le lingue dei popoli che vivevano in quelle zone: così sono nate le lingue neolatine, tra cui l’italiano. Nel Medioevo in Italia non c’era ancora una lingua comune: le persone parlavano tanti «volgari», molto diversi da una zona all’altra.
+
+Uno dei primi documenti in volgare è il Placito capuano, del 960. È una sola frase: «Sao ko kelle terre per kelle fini que ki contene trenta anni le possette parte Sancti Benedicti.» Vuol dire: «So che quelle terre, nei confini qui descritti, per trent’anni sono state dei monaci di San Benedetto.» Qui ci sono già parole del volgare: «sao» (so), «ko» (che), «kelle» (quelle). Studi recenti vedono la prima frase in italiano in un’iscrizione a Roma, nella catacomba di Commodilla, degli anni 800–850: «NON DICERE ILLE SECRITA ABOCE», cioè «Non dire le cose segrete a voce alta».
+
+Quasi tutte le parole italiane vengono dal latino volgare. A volte dalla stessa parola latina sono nate due parole italiane: una è cambiata piano piano nella lingua parlata, l’altra è tornata più tardi dal latino dei libri. Così dal latino «causa» vengono sia «cosa» sia «causa», e dal latino «vitium» vengono sia «vezzo» sia «vizio».
+
+**Parole utili:** neolatina = romanisch · il latino volgare = das Vulgärlatein · i secoli = die Jahrhunderte · romanze = romanisch · il sardo = das Sardische · l’Impero romano = das Römische Reich · l’amministrazione = die Verwaltung · si è mescolato = hat sich vermischt · i popoli = die Völker · il Medioevo = das Mittelalter · comune = gemeinsam · il volgare = die Volkssprache · il documento = die Urkunde · i confini = die Grenzen · i monaci = die Mönche · l’iscrizione = die Inschrift · la catacomba = die Katakombe · segrete = geheim · il vezzo = die Angewohnheit · il vizio = das Laster
+#quelle https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Lingua italiana | Wikipedia (it.wikipedia.org) | 2026-11-11 | Text nach: Voce „Lingua italiana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 11. November 2026, Version 153320436: https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lingua_italiana&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung, „Dal latino volgare ai volgari italiani“ und „Latinismi“, gekürzt, einfachere Sätze; Placito capuano und Inschrift der Commodilla-Katakombe wie in der Voce zitiert (gemeinfrei). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?mc | Da quale latino viene l’italiano? || Von welchem Latein stammt das Italienische ab?
+* Dal latino volgare, cioè dal latino che le persone parlavano.
+- Dal latino dei libri e della scuola.
+- Dal latino della Chiesa.
+>> viene dal latino volgare, cioè dal latino che le persone parlavano in Italia al tempo dei Romani
+! Il latino scritto è rimasto la lingua della scuola e dell’amministrazione. || Das geschriebene Latein blieb Sprache von Schule und Verwaltung.
+
+?vf | Nel Medioevo in tutta Italia si parlava la stessa lingua. || Richtig oder falsch? Im Mittelalter sprach man in ganz Italien dieselbe Sprache.
+falso
+>> Nel Medioevo in Italia non c’era ancora una lingua comune: le persone parlavano tanti «volgari», molto diversi da una zona all’altra.
+! Falso. C’erano tanti volgari diversi. || Falsch. Es gab viele verschiedene Volkssprachen.
+
+?vf | L’italiano è tra le lingue romanze più vicine al latino. || Richtig oder falsch? Italienisch gehört zu den romanischen Sprachen, die dem Latein am nächsten sind.
+vero
+>> tra le lingue romanze l’italiano è, insieme al sardo, la lingua meno diversa dal latino
+! Vero. Insieme al sardo è la lingua meno diversa dal latino. || Richtig. Zusammen mit dem Sardischen weicht es am wenigsten vom Latein ab.
+
+?zuordnen | Latino e volgare: quale parola italiana riconosci? Abbina. || Latein und Volkssprache: Welches italienische Wort erkennst du? Ordne zu.
+sao = so
+ko = che
+kelle = quelle
+dicere = dire
+secrita = segrete
+aboce = a voce
+>> Qui ci sono già parole del volgare: «sao» (so), «ko» (che), «kelle» (quelle).
+! Nel Placito capuano e nell’iscrizione di Commodilla si vede già l’italiano di oggi. || Im Placito capuano und in der Inschrift erkennt man schon das heutige Italienisch.
+
+?sortieren | Dal latino sono nate due parole: quale è «popolare» (cambiata piano piano nella lingua parlata) e quale è «dotta» (presa più tardi dai libri)? || Aus einem lateinischen Wort entstanden zwei: Welches ist „volkstümlich“ (langsam im Sprechen verändert), welches „gelehrt“ (später aus Büchern übernommen)?
+Kategorien: pop=popolare; dot=dotta
+cosa (dal latino causa) > pop
+causa (dal latino causa) > dot
+vezzo (dal latino vitium) > pop
+vizio (dal latino vitium) > dot
+>> Così dal latino «causa» vengono sia «cosa» sia «causa», e dal latino «vitium» vengono sia «vezzo» sia «vizio».
+! La parola dotta è più simile al latino (causa, vizio); quella popolare è cambiata di più (cosa, vezzo). || Das gelehrte Wort ist dem Latein ähnlicher (causa, vizio), das volkstümliche hat sich stärker verändert (cosa, vezzo).
+
+%übung schwer | Il latino mi aiuta?
+#text Dal latino all’italiano (nach Wikipedia, bearbeitet)
+L’italiano è una lingua neolatina: viene dal latino volgare, cioè dal latino che le persone parlavano in Italia al tempo dei Romani. Con i secoli questa lingua è cambiata molto. Ma tra le lingue romanze l’italiano è, insieme al sardo, la lingua meno diversa dal latino.
+
+Dopo la fine dell’Impero romano il latino scritto è rimasto la lingua della scuola e dell’amministrazione. Il latino parlato, invece, si è mescolato con le lingue dei popoli che vivevano in quelle zone: così sono nate le lingue neolatine, tra cui l’italiano. Nel Medioevo in Italia non c’era ancora una lingua comune: le persone parlavano tanti «volgari», molto diversi da una zona all’altra.
+
+Uno dei primi documenti in volgare è il Placito capuano, del 960. È una sola frase: «Sao ko kelle terre per kelle fini que ki contene trenta anni le possette parte Sancti Benedicti.» Vuol dire: «So che quelle terre, nei confini qui descritti, per trent’anni sono state dei monaci di San Benedetto.» Qui ci sono già parole del volgare: «sao» (so), «ko» (che), «kelle» (quelle). Studi recenti vedono la prima frase in italiano in un’iscrizione a Roma, nella catacomba di Commodilla, degli anni 800–850: «NON DICERE ILLE SECRITA ABOCE», cioè «Non dire le cose segrete a voce alta».
+
+Quasi tutte le parole italiane vengono dal latino volgare. A volte dalla stessa parola latina sono nate due parole italiane: una è cambiata piano piano nella lingua parlata, l’altra è tornata più tardi dal latino dei libri. Così dal latino «causa» vengono sia «cosa» sia «causa», e dal latino «vitium» vengono sia «vezzo» sia «vizio».
+
+**Parole utili:** neolatina = romanisch · il latino volgare = das Vulgärlatein · i secoli = die Jahrhunderte · romanze = romanisch · il sardo = das Sardische · l’Impero romano = das Römische Reich · l’amministrazione = die Verwaltung · si è mescolato = hat sich vermischt · i popoli = die Völker · il Medioevo = das Mittelalter · comune = gemeinsam · il volgare = die Volkssprache · il documento = die Urkunde · i confini = die Grenzen · i monaci = die Mönche · l’iscrizione = die Inschrift · la catacomba = die Katakombe · segrete = geheim · il vezzo = die Angewohnheit · il vizio = das Laster
+#quelle https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Lingua italiana | Wikipedia (it.wikipedia.org) | 2026-11-11 | Text nach: Voce „Lingua italiana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 11. November 2026, Version 153320436: https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lingua_italiana&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung, „Dal latino volgare ai volgari italiani“ und „Latinismi“, gekürzt, einfachere Sätze; Placito capuano und Inschrift der Commodilla-Katakombe wie in der Voce zitiert (gemeinfrei). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Un compagno di classe non studia il latino e ti chiede: «Il latino ti aiuta con l’italiano?» Rispondi in 50–70 parole. Spiega da dove viene l’italiano e porta almeno due esempi del testo. Alla fine scrivi se per te il latino è utile e perché. || Ein Mitschüler lernt kein Latein und fragt dich: „Hilft dir Latein beim Italienischen?“ Antworte in 50–70 Wörtern (auf Italienisch). Erkläre, woher das Italienische kommt, und nenne mindestens zwei Beispiele aus dem Text. Schreib am Ende, ob Latein für dich nützlich ist und warum.
+Sì, abbastanza! L’italiano viene dal latino volgare, il latino che le persone parlavano al tempo dei Romani. Per questo tante parole si riconoscono: nell’iscrizione di Commodilla «dicere» è «dire» e «secrita» è «segrete». Dal latino «causa» vengono addirittura due parole, «cosa» e «causa». Tutto sommato per me il latino è utile, perché spesso capisco una parola nuova senza il dizionario.
+Zeilen: 6
+! Controlla: (1) **Origine:** dici che l’italiano viene dal latino volgare (parlato). (2) **Esempi:** almeno due esempi veri del testo (causa → cosa, sao → so …). (3) **Opinione:** la tua risposta con un perché (perché, perciò, tutto sommato). (4) **Destinatario:** rispondi al compagno in modo semplice e chiaro. || Prüfe selbst: (1) **Herkunft:** Italienisch kommt vom Vulgärlatein. (2) **Beispiele:** mindestens zwei richtige Beispiele aus dem Text. (3) **Meinung:** deine Antwort mit Begründung. (4) **Adressat:** einfach und klar für den Mitschüler.

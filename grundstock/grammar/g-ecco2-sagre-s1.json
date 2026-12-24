@@ -1,0 +1,83 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-sagre-s1",
+ "title": "Una mail al Comune",
+ "language": "it",
+ "level": "A2",
+ "description": "Le sagre: feste di paese · Una mail al Comune · livello difficile.",
+ "topics": [
+  "Le sagre: feste di paese",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Sagra (festa)“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. Juli 2026, Version 151822423: https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung und „Caratteristiche“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Sagra (festa)",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-07-29"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "sagre"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: sagre; si impersonale, futuro, condizionale beim Planen; formelle Anfrage (Lei)"
+ },
+ "grammar": {
+  "topic": "ecco2-sagre",
+  "topicTitle": "Le sagre: feste di paese",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 11,
+  "rule": "**Organizzare una festa:**\n- programma al **futuro**: _La festa **comincerà** alle sei. **Ci sarà** musica._\n- regole e abitudini con il **si**: _Alla sagra **si mangia** in piazza. **Si comincia** con la processione._\n- chiedere in modo gentile (**condizionale**, **Lei**): _**Potrebbe** dirci …? **Potremmo** usare la piazza?_",
+  "ruleHelp": "**Ein Fest planen:** Programm im **futuro** (_comincerà, ci sarà_), Regeln und Gewohnheiten mit **si** (_si mangia, si comincia_), höfliche Bitten mit **condizionale** und **Lei** (_Potrebbe dirci …? Potremmo usare la piazza?_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "La tua classe vuole organizzare in piazza una piccola sagra con piatti tipici per la scuola partner italiana. Scrivi una mail alla sindaca o al sindaco (80–100 parole): chi siete, che cosa volete fare, quando e dove, che cosa vi serve. Fai almeno due domande gentili e usa il «Lei».",
+   "promptHelp": "Deine Klasse möchte auf dem Marktplatz ein kleines Fest mit typischen Gerichten für die italienische Partnerschule organisieren. Schreib eine Mail an die Bürgermeisterin oder den Bürgermeister (80–100 Wörter, auf Italienisch): wer ihr seid, was ihr vorhabt, wann und wo, was ihr braucht. Stell mindestens zwei höfliche Fragen und sieze („Lei“).",
+   "explanation": "Controlla: (1) **Forma:** «Gentile …» all’inizio, «Cordiali saluti» alla fine, sempre il «Lei» (Potrebbe, La ringraziamo). (2) **Informazioni:** chi siete, che cosa, quando, dove. (3) **Domande gentili:** almeno due domande con il condizionale (Potremmo …? Potrebbe …?). (4) **Programma:** almeno due verbi al futuro (prepareremo, ci sarà, comincerà).",
+   "explanationHelp": "Prüfe selbst: (1) **Form:** „Gentile …“ am Anfang, „Cordiali saluti“ am Ende, durchgehend „Lei“. (2) **Informationen:** wer, was, wann, wo. (3) **Höfliche Fragen:** mindestens zwei Fragen mit condizionale. (4) **Programm:** mindestens zwei Verben im futuro.",
+   "type": "open_answer",
+   "modelAnswer": "Gentile Sindaca,\nsiamo la classe 9B del liceo Galilei. Quest’anno vogliamo organizzare una piccola sagra per la nostra scuola partner di Bologna. Il 15 maggio prepareremo piatti tipici bavaresi e italiani; ci saranno anche musica e giochi per i bambini. La festa comincerà alle cinque del pomeriggio e finirà alle dieci di sera. Potremmo usare la piazza del mercato? Ci servirebbero anche dieci tavoli e venti panche. Potrebbe dirci a chi dobbiamo chiedere il permesso? La ringraziamo molto per il Suo aiuto.\nCordiali saluti,\nla classe 9B",
+   "lines": 9
+  }
+ ],
+ "reading": {
+  "title": "Che cos’è una sagra? (nach Wikipedia, bearbeitet)",
+  "text": "La sagra è una festa popolare e locale: si fa in un paese o in una città, una volta all’anno. La parola viene dal latino «sacer», cioè «sacro». All’inizio, infatti, la sagra era una festa religiosa: si festeggiava un santo, di solito il santo patrono della città. Oggi molte sagre festeggiano anche il raccolto o un prodotto tipico del posto, per esempio un piatto o un vino. Durante la sagra di solito ci sono la fiera, il mercato e tanti festeggiamenti.\n\nGià nell’antichità le feste popolari si facevano davanti ai templi e, più tardi, davanti alle chiese. Da qui viene anche la parola «sagrato», lo spazio davanti alla chiesa. Con le feste si celebravano i momenti importanti dell’anno: l’inverno, la primavera, la raccolta del grano e la vendemmia. Spesso si offrivano prodotti della terra, che poi tutta la comunità mangiava insieme.\n\nAncora oggi questa tradizione vive nelle sagre gastronomiche, dove tutto gira intorno a un piatto tipico della regione o del paese. In Italia ci sono sagre in ogni periodo dell’anno.\n\n**Parole utili:** popolare = Volks- · sacro = heilig · religiosa = religiös · il santo patrono = der Schutzheilige · il raccolto = die Ernte · la fiera = der Jahrmarkt · i festeggiamenti = die Feierlichkeiten · l’antichità = die Antike · i templi = die Tempel · il sagrato = der Kirchplatz · si celebravano = man feierte · il grano = das Getreide · la vendemmia = die Weinlese · si offrivano = man opferte · la comunità = die Gemeinschaft · gastronomiche = kulinarisch · gira intorno a = dreht sich um"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Gibt es in eurem Ort ein Dorf- oder Stadtfest? Was feiert man, was isst man dort?",
+   "Plakat einer sagra (Bild aus dem Internet) zeigen: Welche Informationen stehen darauf?"
+  ]
+ }
+}

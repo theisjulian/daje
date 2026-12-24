@@ -1,0 +1,96 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-feste-s1",
+ "title": "Una festa da noi",
+ "language": "it",
+ "level": "A1",
+ "description": "Feste italiane: la Befana e Ferragosto · Una festa da noi · livello difficile.",
+ "topics": [
+  "Feste italiane: la Befana e Ferragosto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Primo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Befana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 18. Dezember 2026, Version 153873742: https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Befana&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Storia“, gekürzt, einfachere Sätze im Präsens; zusammengeführt mit der Voce „Ferragosto“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Befana&oldid=153873742",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Befana",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-18"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Ferragosto“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. November 2026, Version 153600305: https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Ferragosto&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Il falso mito della dedica ad Augusto“, gekürzt, einfachere Sätze im Präsens. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Ferragosto&oldid=153600305",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Ferragosto",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-29"
+   }
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik",
+   "feste"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Themengebiete: Feste (Befana, Ferragosto); Reaktionen (hai ragione, (non) sono d’accordo)"
+ },
+ "grammar": {
+  "topic": "ecco1-feste",
+  "topicTitle": "Feste italiane: la Befana e Ferragosto",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 11,
+  "rule": "**Parlare di una festa:**\n- quando: _il 6 gennaio, il 15 agosto, nella notte tra il 5 e il 6 gennaio_\n- che cosa si fa: _si mangia …, si fa una gita, i bambini ricevono …_\n- che cosa ho fatto io: _a Ferragosto **sono andato/andata** al mare, **ho mangiato** …_\n**Reagire:** _Hai ragione!_ (ja, das stimmt) · _Sono d’accordo._ · _Non sono d’accordo._ · _Anch’io!_ (ich auch) · _Io no._",
+  "ruleHelp": "**Über ein Fest sprechen:** wann (_il 6 gennaio, il 15 agosto_), was man macht (_si mangia …, si fa una gita_), was du gemacht hast (passato prossimo: _sono andato/andata, ho mangiato_).\n**Reagieren:** _Hai ragione!_ – Du hast recht. · _(Non) sono d’accordo._ – Ich bin (nicht) einverstanden. · _Anch’io!_ – Ich auch! · _Io no._ – Ich nicht."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "La classe partner di Bologna chiede: «Come festeggiate da voi?» Scrivi un messaggio (50–70 parole) su una festa che hai festeggiato quest’anno (per esempio San Nicola, Capodanno, Carnevale o il tuo compleanno). Racconta che cosa hai fatto, confronta con la Befana o con Ferragosto e alla fine fai una domanda alla classe.",
+   "promptHelp": "Die Partnerklasse aus Bologna fragt: „Wie feiert ihr bei euch?“ Schreib eine Nachricht (50–70 Wörter, auf Italienisch) über ein Fest, das du dieses Jahr gefeiert hast (z. B. Nikolaus, Silvester, Fasching, Geburtstag). Erzähle, was du gemacht hast, vergleiche mit der Befana oder Ferragosto und stell am Ende der Klasse eine Frage.",
+   "explanation": "Controlla: (1) **Festa:** il nome della festa e quando è (il 6 dicembre, il 31 dicembre …). (2) **Passato prossimo:** almeno tre cose che hai fatto, con l’ausiliare giusto (ho messo, ho trovato, sono andato/andata). (3) **Confronto:** una frase con la Befana o Ferragosto (anche …, ma …). (4) **Domanda finale:** una domanda alla classe partner.",
+   "explanationHelp": "Prüfe selbst: (1) **Fest:** Name und Datum des Festes. (2) **Passato prossimo:** mindestens drei Dinge, die du gemacht hast, mit dem richtigen Hilfsverb (ho messo, sono andato/andata). (3) **Vergleich:** ein Satz mit der Befana oder Ferragosto (anche …, ma …). (4) **Schlussfrage:** eine Frage an die Partnerklasse.",
+   "type": "open_answer",
+   "modelAnswer": "Ciao a tutti! Da noi in Baviera il 6 dicembre arriva San Nicola. Quest’anno la sera prima ho messo le scarpe davanti alla porta e la mattina ho trovato mandarini, noci e cioccolatini. Mio fratello ha ricevuto anche un libro. È un po’ come la Befana: anche San Nicola porta dolci ai bambini, ma non vola su una scopa! E voi, che cosa avete trovato nella calza?",
+   "lines": 6
+  }
+ ],
+ "reading": {
+  "title": "Due feste italiane: la Befana e Ferragosto (nach Wikipedia, bearbeitet)",
+  "text": "**La Befana**\n\nNella notte tra il 5 e il 6 gennaio la Befana visita tutti i bambini d’Italia. È una donna molto vecchia, simile a una strega, e vola su una scopa. Sulla schiena porta un sacco pieno di dolci e regali.\n\nI bambini preparano una calza. Se si sono comportati bene, la Befana la riempie di caramelle, cioccolatini e piccoli giocattoli. Chi si è comportato male, invece, trova nella calza il carbone.\n\nIl 6 gennaio è la festa dell’Epifania, e il nome «Befana» viene proprio dalla parola «Epifania». Con questo giorno finiscono le feste di Natale. Per questo si dice: «Epifania, tutte le feste porta via».\n\n**Ferragosto**\n\nIl 15 agosto è Ferragosto. È il nome popolare di una festa religiosa, l’Assunzione di Maria. Ma Ferragosto è anche il periodo delle vacanze estive intorno a questo giorno.\n\nA Ferragosto molti italiani fanno una gita fuori città, un picnic o un barbecue. Fa molto caldo: tante persone vanno al mare, al lago, al fiume o in piscina. Altre vanno in montagna o in collina, dove fa meno caldo. La sera in molti posti ci sono falò e fuochi d’artificio.\n\nSecondo molti, il nome «Ferragosto» viene dal latino «feriae Augusti», cioè «feste di Augusto», l’imperatore romano.\n\n**Parole utili:** la strega = die Hexe · la scopa = der Besen · la schiena = der Rücken · il sacco = der Sack · i regali = die Geschenke · la calza = der Strumpf · si sono comportati / si è comportato bene = waren brav · riempie = füllt · le caramelle = die Bonbons · i cioccolatini = die Pralinen · i giocattoli = die Spielsachen · il carbone = die Kohle · l’Epifania = Dreikönigstag · popolare = volkstümlich · religiosa = religiös · l’Assunzione di Maria = Mariä Himmelfahrt · estive = Sommer- · intorno a = um … herum · la collina = der Hügel · il falò = das Lagerfeuer · i fuochi d’artificio = das Feuerwerk · l’imperatore = der Kaiser"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Welche Feste feiert ihr im Winter und im Sommer? Was bekommt man, was isst man, wohin fährt man?",
+   "Bild einer Befana (Besen, Sack, Strumpf) zeigen: Wer ist das? Wann kommt sie?"
+  ]
+ }
+}

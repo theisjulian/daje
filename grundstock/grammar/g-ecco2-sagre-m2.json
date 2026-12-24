@@ -1,0 +1,138 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-sagre-m2",
+ "title": "Organizziamo una sagra: la chat della classe",
+ "language": "it",
+ "level": "A2",
+ "description": "Le sagre: feste di paese · Organizziamo una sagra: la chat della classe · livello medio.",
+ "topics": [
+  "Le sagre: feste di paese",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Extra · Lehrplanthemen.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: sagre; si impersonale, futuro, condizionale beim Planen; formelle Anfrage (Lei)"
+ },
+ "grammar": {
+  "topic": "ecco2-sagre",
+  "topicTitle": "Le sagre: feste di paese",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 12,
+  "rule": "**Organizzare una festa:**\n- programma al **futuro**: _La festa **comincerà** alle sei. **Ci sarà** musica._\n- regole e abitudini con il **si**: _Alla sagra **si mangia** in piazza. **Si comincia** con la processione._\n- chiedere in modo gentile (**condizionale**, **Lei**): _**Potrebbe** dirci …? **Potremmo** usare la piazza?_",
+  "ruleHelp": "**Ein Fest planen:** Programm im **futuro** (_comincerà, ci sarà_), Regeln und Gewohnheiten mit **si** (_si mangia, si comincia_), höfliche Bitten mit **condizionale** und **Lei** (_Potrebbe dirci …? Potremmo usare la piazza?_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "La tua classe organizza una piccola sagra per la scuola partner. Leggi la chat e scegli la forma giusta.",
+   "promptHelp": "Deine Klasse organisiert ein kleines Fest für die Partnerschule. Lies den Chat und wähle die richtige Form.",
+   "explanation": "Per un programma e per le previsioni si usa il futuro (ci sarà, porterò, verranno, sarà). «Si comincia», «si pulisce il cortile»: si impersonale, il verbo è al singolare (il cortile = singolare).",
+   "explanationHelp": "Für Programm und Vorhersagen steht das futuro. „Si comincia“: unpersönliches si, Verb im Singular.",
+   "type": "gap_choice",
+   "text": "Marta: Ragazzi, sabato prossimo [[g1]] la nostra sagra in cortile!\nLuca: Che bello! Domani io [[g2]] le sedie dalla palestra.\nSara: I miei nonni [[g3]] alle sette con la torta.\nMarta: Ok. [[g4]] alle sei con la musica.\nLuca: E se piove? – Marta: Se piove, la festa [[g5]] in palestra.\nSara: Marta, [[g6]] portare le casse per la musica sabato?\nMarta: Dopo la festa [[g7]] il cortile tutti insieme, va bene?\nLuca: Secondo me [[g8]] una festa bellissima!",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "ci sarà",
+      "c’era",
+      "c’è stata"
+     ],
+     "answer": "ci sarà"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "porterò",
+      "portavo",
+      "ho portato"
+     ],
+     "answer": "porterò"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "verranno",
+      "venivano",
+      "sono venuti"
+     ],
+     "answer": "verranno"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "Si comincia",
+      "Si cominciano",
+      "Comincia si"
+     ],
+     "answer": "Si comincia"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "sarà",
+      "era",
+      "è stata"
+     ],
+     "answer": "sarà"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "potrai",
+      "potevi",
+      "hai potuto"
+     ],
+     "answer": "potrai"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "si pulisce",
+      "si puliscono",
+      "pulisce si"
+     ],
+     "answer": "si pulisce"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "sarà",
+      "era",
+      "è stata"
+     ],
+     "answer": "sarà"
+    }
+   ]
+  }
+ ],
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Gibt es in eurem Ort ein Dorf- oder Stadtfest? Was feiert man, was isst man dort?",
+   "Plakat einer sagra (Bild aus dem Internet) zeigen: Welche Informationen stehen darauf?"
+  ]
+ }
+}

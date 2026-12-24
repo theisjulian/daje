@@ -1,0 +1,151 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-sagre-m1",
+ "title": "Che cos’è una sagra?",
+ "language": "it",
+ "level": "A2",
+ "description": "Le sagre: feste di paese · Che cos’è una sagra? · livello medio.",
+ "topics": [
+  "Le sagre: feste di paese",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Sagra (festa)“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. Juli 2026, Version 151822423: https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung und „Caratteristiche“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Sagra_(festa)&oldid=151822423",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Sagra (festa)",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-07-29"
+   }
+  }
+ ],
+ "estimatedMinutes": 9,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "sagre"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: sagre; si impersonale, futuro, condizionale beim Planen; formelle Anfrage (Lei)"
+ },
+ "grammar": {
+  "topic": "ecco2-sagre",
+  "topicTitle": "Le sagre: feste di paese",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 11,
+  "rule": "**Organizzare una festa:**\n- programma al **futuro**: _La festa **comincerà** alle sei. **Ci sarà** musica._\n- regole e abitudini con il **si**: _Alla sagra **si mangia** in piazza. **Si comincia** con la processione._\n- chiedere in modo gentile (**condizionale**, **Lei**): _**Potrebbe** dirci …? **Potremmo** usare la piazza?_",
+  "ruleHelp": "**Ein Fest planen:** Programm im **futuro** (_comincerà, ci sarà_), Regeln und Gewohnheiten mit **si** (_si mangia, si comincia_), höfliche Bitten mit **condizionale** und **Lei** (_Potrebbe dirci …? Potremmo usare la piazza?_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Da dove viene la parola «sagra»?",
+   "evidence": "La parola viene dal latino «sacer», cioè «sacro».",
+   "promptHelp": "Woher kommt das Wort „sagra“?",
+   "explanation": "Anche «sagrato», lo spazio davanti alla chiesa, ha la stessa origine.",
+   "explanationHelp": "Auch „sagrato“ (Kirchplatz) hat denselben Ursprung.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Dal latino «sacer», cioè «sacro»."
+    },
+    {
+     "id": "o2",
+     "text": "Dal nome di un santo patrono."
+    },
+    {
+     "id": "o3",
+     "text": "Dalla parola «sagrato»."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q2",
+   "prompt": "All’inizio la sagra era una festa religiosa.",
+   "evidence": "All’inizio, infatti, la sagra era una festa religiosa: si festeggiava un santo, di solito il santo patrono della città.",
+   "promptHelp": "Richtig oder falsch? Ursprünglich war die sagra ein religiöses Fest.",
+   "explanation": "Vero. Si festeggiava un santo, di solito il santo patrono.",
+   "explanationHelp": "Richtig. Man feierte einen Heiligen, meist den Schutzheiligen.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q3",
+   "prompt": "Che cosa festeggiano oggi molte sagre?",
+   "evidence": "Oggi molte sagre festeggiano anche il raccolto o un prodotto tipico del posto, per esempio un piatto o un vino.",
+   "promptHelp": "Was feiern viele sagre heute?",
+   "explanation": "Per questo ci sono sagre in ogni periodo dell’anno.",
+   "explanationHelp": "Deshalb gibt es sagre zu jeder Jahreszeit.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Solo il santo patrono della città."
+    },
+    {
+     "id": "o2",
+     "text": "Anche il raccolto o un prodotto tipico del posto."
+    },
+    {
+     "id": "o3",
+     "text": "L’inizio delle vacanze estive."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q4",
+   "prompt": "Nell’antichità le persone offrivano prodotti della terra e poi li mangiavano insieme.",
+   "evidence": "Spesso si offrivano prodotti della terra, che poi tutta la comunità mangiava insieme.",
+   "promptHelp": "Richtig oder falsch? In der Antike opferte man Erzeugnisse der Erde und aß sie danach gemeinsam.",
+   "explanation": "Vero. Questa tradizione vive ancora oggi nelle sagre gastronomiche.",
+   "explanationHelp": "Richtig. Diese Tradition lebt in den kulinarischen sagre weiter.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q5",
+   "prompt": "In Italia le sagre ci sono solo in estate.",
+   "evidence": "In Italia ci sono sagre in ogni periodo dell’anno.",
+   "promptHelp": "Richtig oder falsch? In Italien gibt es sagre nur im Sommer.",
+   "explanation": "Falso. Ci sono sagre in ogni periodo dell’anno.",
+   "explanationHelp": "Falsch. Es gibt sie zu jeder Jahreszeit.",
+   "type": "true_false",
+   "answer": false
+  }
+ ],
+ "reading": {
+  "title": "Che cos’è una sagra? (nach Wikipedia, bearbeitet)",
+  "text": "La sagra è una festa popolare e locale: si fa in un paese o in una città, una volta all’anno. La parola viene dal latino «sacer», cioè «sacro». All’inizio, infatti, la sagra era una festa religiosa: si festeggiava un santo, di solito il santo patrono della città. Oggi molte sagre festeggiano anche il raccolto o un prodotto tipico del posto, per esempio un piatto o un vino. Durante la sagra di solito ci sono la fiera, il mercato e tanti festeggiamenti.\n\nGià nell’antichità le feste popolari si facevano davanti ai templi e, più tardi, davanti alle chiese. Da qui viene anche la parola «sagrato», lo spazio davanti alla chiesa. Con le feste si celebravano i momenti importanti dell’anno: l’inverno, la primavera, la raccolta del grano e la vendemmia. Spesso si offrivano prodotti della terra, che poi tutta la comunità mangiava insieme.\n\nAncora oggi questa tradizione vive nelle sagre gastronomiche, dove tutto gira intorno a un piatto tipico della regione o del paese. In Italia ci sono sagre in ogni periodo dell’anno.\n\n**Parole utili:** popolare = Volks- · sacro = heilig · religiosa = religiös · il santo patrono = der Schutzheilige · il raccolto = die Ernte · la fiera = der Jahrmarkt · i festeggiamenti = die Feierlichkeiten · l’antichità = die Antike · i templi = die Tempel · il sagrato = der Kirchplatz · si celebravano = man feierte · il grano = das Getreide · la vendemmia = die Weinlese · si offrivano = man opferte · la comunità = die Gemeinschaft · gastronomiche = kulinarisch · gira intorno a = dreht sich um"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Gibt es in eurem Ort ein Dorf- oder Stadtfest? Was feiert man, was isst man dort?",
+   "Plakat einer sagra (Bild aus dem Internet) zeigen: Welche Informationen stehen darauf?"
+  ]
+ }
+}
