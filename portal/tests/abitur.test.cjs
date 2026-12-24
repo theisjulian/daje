@@ -92,8 +92,10 @@ for (const x of teilB) {
   ok(qs.every(q => !/\d{2,3}\s*(?:[–-]\s*\d{2,3}\s*)?parole/.test(q.prompt)), x.id + ': keine Wortzahl in Teil B');
   ok(qs.every(q => q.modelAnswer && ctx.selbstcheckParse(q.explanation) && ctx.selbstcheckParse(q.explanationHelp)), x.id + ': Muster und Checkliste IT/DE');
   ok(['gA', 'eA', 'beide'].includes(x.catalog.niveau), x.id + ': Niveau gA/eA (F16-19)');
-  const ext = x.sources.filter(s => s.kind === 'external');
+  // Build 21: eine zweite Quelle nur für Sachangaben der Premessa (Matteotti: Daten nach Wikipedia), auch mit Version
+  const ext = x.sources.filter(s => s.kind === 'external' && !/^Sachangaben/.test(s.citation));
   ok(ext.length === 1 && /oldid=\d+/.test(ext[0].url), x.id + ': Quelle mit Version');
+  ok(x.sources.filter(s => /^Sachangaben/.test(s.citation)).every(s => /oldid=\d+/.test(s.url) && /CC BY-SA 4\.0/.test(s.citation)), x.id + ': Sachquelle mit Version');
   if (/wikisource/.test(ext[0].url)) ok(/Gemeinfrei: .* ist \d{4} gestorben \(mehr als 70 Jahre\)/.test(ext[0].citation), x.id + ': gemeinfrei begründet');
   else ok(/CC BY-SA 4\.0/.test(ext[0].citation) && /gekürzt/.test(ext[0].citation), x.id + ': Lizenz und „gekürzt“');
   const w = x.reading.text.split(/\*\*Annotazioni\*\*/)[0].match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu).length;

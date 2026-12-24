@@ -46,7 +46,8 @@
    "grammatik",
    "sprachmittlung"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Deutsch → Italienisch wie im Abitur (LehrplanPLUS 12/13: nur „vom Deutschen ins Italienische“)"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Sprachmittlung: Deutsch → Italienisch wie im Abitur (LehrplanPLUS 12/13: nur „vom Deutschen ins Italienische“)",
+  "niveau": "beide"
  },
  "grammar": {
   "topic": "it12-sprachmittlung",

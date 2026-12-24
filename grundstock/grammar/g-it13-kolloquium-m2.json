@@ -46,7 +46,8 @@
    "grammatik",
    "kolloquium"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprechen (Kolloquium): Kurzreferat zu einem Themenfeld vorbereiten und auf Nachfragen reagieren"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprechen (Kolloquium): Kurzreferat zu einem Themenfeld vorbereiten und auf Nachfragen reagieren",
+  "niveau": "beide"
  },
  "grammar": {
   "topic": "it13-kolloquium",

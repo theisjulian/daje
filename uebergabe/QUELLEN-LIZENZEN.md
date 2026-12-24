@@ -131,3 +131,22 @@ Geprüft am 24.12.2026 (nur Hosts, die im Netz der Arbeitsumgebung erlaubt sind;
 | www.camera.it | Avviso legale liegt auf comunicazione.camera.it (im Netz gesperrt) – Lizenz nicht prüfbar | Video auf webtv.camera.it (gesperrt) | Nicht verwendbar. |
 
 Folge: keine Hörpakete gebaut, keine Medien ins Repo aufgenommen.
+
+## Build 21 · Oberstufe Kl. 12/13: echte Texte statt eigener Texte, neue Abitur-Aufgaben (24.12.2026)
+
+Abgerufen am 24.12.2026 (it.wikipedia/it.wikisource über `index.php?action=raw|render|info`; die API antwortete mit HTTP 429). Wikipedia-Texte:
+CC BY-SA 4.0, fester Link mit `oldid`, Autorinnen und Autoren über die Versionsgeschichte, Lesetexte unter derselben Lizenz. Wikisource-Texte:
+gemeinfrei (Autor mehr als 70 Jahre tot). Aufgaben, Muster, Prüflisten, Premesse und Annotazioni: eigene (daje).
+
+| Paket(e) | Quelle | Lizenz | Art der Nutzung |
+|---|---|---|---|
+| g-daje-b1b2-097, -128 | it.wikisource „Vita dei campi (1881)/Cavalleria rusticana“, Version 3861426 (Qualität 100 %, nach „Vita dei campi.djvu“) | gemeinfrei (Giovanni Verga † 1922) | wörtlich, Anfang der Novelle bis „… quando passava.“; Schreibweise 1881 (nè, chè, s’imbattè); -128 als Lückentext (Infinitiv statt Verbform) |
+| g-daje-b1b2-169 | it.wikipedia „Vostok 1“, oldid 147326667 (21.10.2025), Abschnitt „Missione“ | CC BY-SA 4.0 | wörtlich, gekürzt; Lückentext |
+| g-daje-b1b2-171 | it.wikipedia „Sputnik 1“, oldid 148130566 (22.11.2025), Einleitung | CC BY-SA 4.0 | wörtlich, gekürzt; Lückentext |
+| g-daje-b1b2-182 | it.wikipedia „Itanglese“, oldid 152791016 (06.10.2026), Einleitung und „Manifestazioni del fenomeno“ | CC BY-SA 4.0 | wörtliche Auszüge, gekürzt; zwei Tabellen als Listen (Auswahl der Zeilen); ersetzt den Neologismo-Text (Doppelung mit Kl. 10, b1b2-086/087) |
+| g-it12-leseverstehen-s2 | it.wikipedia „Alpi italiane“, oldid 153476193 (21.11.2026), und „Monte Bianco“, oldid 153614342 (30.11.2026), Abschnitt „Altezza“ | CC BY-SA 4.0 | wörtlich, gekürzt; Quelle A nennt 4.810 m ohne Jahr, Quelle B die Messreihe 1986–2025 (zuletzt 4.807,3 m, Dez. 2025) und 4.792 m Fels; „Dicembre“ → „dicembre“ |
+| g-it13-scrittura-s4 | it.wikisource „Italia - 30 maggio 1924, Discorso alla Camera dei Deputati di denuncia di brogli elettorali“, Version 3710903 | gemeinfrei (Giacomo Matteotti † 1924) | ausgewählte Stellen, wörtlich, gekürzt; Tippfehler „dei mio“ → „del mio“; **Wikisource-Qualitätsstufe 50 %, keine Druckvorlage genannt** – vor Freigabe mit einer gedruckten Ausgabe (Atti parlamentari) abgleichen |
+| g-it13-scrittura-s4 (Premessa) | it.wikipedia „Giacomo Matteotti“, oldid 153761914 (10.12.2026) | CC BY-SA 4.0 | nur Sachangaben (Daten), in eigenen Worten |
+
+Nicht verwendet: ISPRA-Daten und Kommentar zu Art. 9 Cost. (Lizenz/Text nicht geprüft, aus Zeitgründen zurückgestellt); Anmerkungen der
+Wikisource-Bearbeiter zur Matteotti-Rede.

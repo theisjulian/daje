@@ -1185,3 +1185,37 @@ IDs unverändert, alle geänderten Pakete `reviewStatus: unchecked`. Neuer Test 
 - **Blocker:** governo.it-Videos nur über YouTube (gesperrt, Drittanbieter, auf den Medienseiten CC-BY-NC-SA); direkt gehostet sind nur ≈ 30-s-Radiospots ohne veröffentlichten Text, mit Musikbett und teils Prominenten-Stimmen; senato.it verbietet Veränderung (kein Kürzen), camera.it nicht erreichbar.
 - **Was der Inhaber tun könnte:** (1) eine Quelle mit amtlichem Wortlaut UND direkt herunterladbarem Audio freigeben/erlauben (z. B. Host der Senats-/Kammer-Webtv, wenn deren Lizenz Ausschnitte erlaubt; oder RaiPlay Sound nur mit ausdrücklicher Erlaubnis); (2) eigene Aufnahmen: Lehrkraft liest einen offen lizenzierten Text (z. B. governo.it-Pressemitteilung, CC BY 3.0) ein – Transkript = Quelltext, Weg existiert schon (CILS-Hören, `transcriptPublic: true`); (3) Radiospots nur nach Rückfrage bei notelegali@governo.it zu Musik/Stimmen und mit Spot-Text durch die Lehrkraft am Audio geprüft.
 - Startseiten-Hinweis „Hörverstehen im Abiturformat ist noch im Aufbau“ bleibt bewusst stehen.
+
+### 7k-b21-oberstufe · Build 21: Oberstufe Kl. 12/13 – echte Texte, keine verratenen Lösungen, zwei neue Abitur-Aufgaben (24.12.2026)
+Grundlage: `runde16/inhalt-kl12-13.md` (F16-10, -11, -17, -19, -20), `runde17/nachpruefung-b16.md`, `runde19/nachpruefung-b18.md`.
+IDs unverändert, alle geänderten und neuen Pakete `reviewStatus: unchecked`. Quellen: `uebergabe/QUELLEN-LIZENZEN.md` (Build 21).
+b1b2-Pakete haben keine txt-Quelle: direkt im JSON geändert (`gpt_import.py` würde sie beim Neuimport überschreiben).
+- **097** (it12-remoto-prod): statt des eigenen Kl.-11-Textes „Il cartografo“ jetzt Verga, *Cavalleria rusticana* (Anfang, wikisource,
+  gemeinfrei) mit Annotazioni; Aufgabe: die Geschichte aus Lolas Sicht weitererzählen (remoto/imperfetto/trapassato, 120–160 Wörter), eA.
+  Ausnahme in `content.test.cjs` (K16-02, `bekannt`) entfernt; `abitur.test.cjs` prüft 097 weiter positiv (Lesetext > 300 Zeichen).
+- **128**: statt 24 Formen ohne Kontext Lückentext im selben Verga-Text (15 Lücken, nur Infinitiv, remoto ↔ imperfetto, „seppe/sapeva“).
+- **169/171** (F16-20, F16-11): nicht mehr derselbe eigene Sputnik-Text mit „(vedere, trapassato prossimo)“: 169 = Vostok 1 (Kern),
+  171 = Sputnik 1 (`kern:false`, „Mehr Übung“), beide echte Wikipedia-Texte; wo zwei Zeiten gehen, zählen beide.
+- **184/190** (F16-20, F16-11): ein Text, zwei Hälften – 184 = Irenes Vorschlag, 190 = Samueles Vorschlag; nur Infinitiv in der Klammer;
+  Ablenker eindeutig falsch (kein „vorrei che … possa“, kein „avesse“/„sia“/„possiamo“ als zweite richtige Lösung).
+- **102** (F16-11): Modusangaben aus den Klammern entfernt; gleichwertige Lösungen zählen (è/sia, registra/registri, debba/dovrebbe …).
+- **182** (Crusca-Doppelung mit Kl. 10): neuer Text „Itanglese“ (Wikipedia); Aufgaben: ibridismo/pseudoanglicismo/doppiaggese zuordnen,
+  Hybridverben in formeller Mail ersetzen, zwei Verständnisfragen mit Beleg – statt Wortarten (Kl.-8-Stoff).
+- **198** (F16-10): q1b (Personenformen ohne Kontext) → Sätze aus dem Alinari-Text, remoto → passato prossimo „wie eine Museumsführerin“
+  mit Partizipangleichung (l’hanno fondata).
+- **156** (F16-10): Pronomen-Drill (Stoff Kl. 9/10) als „Ripasso“ nach Kl. 11 (Thema it11-ripasso-pronomi), `kern:false`, kein Verweis
+  mehr auf einen fehlenden Text.
+- **Neu `g-it12-leseverstehen-s2`** „Due fonti, due numeri: quanto è alto il Monte Bianco?“ (aus `anno5/leseverstehen.txt`): zwei
+  Wikipedia-Artikel mit verschiedenen Höhen (4.810 m ohne Jahr ↔ Messreihe bis 4.807,3 m 2025, Fels 4.792 m), Quellenkritik, Nachricht an
+  einen Mitschüler; niveau beide. `content.test.cjs` (Leseverstehen) erlaubt dafür genau zwei Quellen.
+- **Neu `g-it13-scrittura-s4`** Teil B eA: Matteotti, Rede vom 30.5.1924 (wikisource, gemeinfrei) mit Zwischenrufen; B.1/B.2/B.3
+  (3.1 Zeitungsartikel vom 31.5.1924 mit condizionale di cronaca, 3.2 Kommentar). Alle Zitate der Muster stehen wörtlich im Auszug.
+  `abitur.test.cjs` erlaubt eine zweite Quelle nur für „Sachangaben“ der Premessa.
+- **F16-17**: `anno6/mezzi.txt` Glossen `(ted. *beliebig*)`, `anno6/leseverstehen.txt` «nuova emigrazione», «fuga di cervelli».
+  Neues Prüfwerkzeug `python3 werkzeuge/anfuehrungszeichen.py [Klassen]` (Standard 12 13; Kl. 11 hat noch 46 Fundstellen – nicht im Auftrag).
+- **F16-19**: `#niveau beide` für it12-leseverstehen-s1, it12-sprachmittlung-s2/-s3, it13-leseverstehen-s1, it13-sprachmittlung-s2,
+  it13-kolloquium-m1…m4.
+- **Test** `portal/tests/oberstufe21.test.cjs` (in `npm test`).
+- **Offen:** 177 (Kl. 13) nutzt denselben eigenen Text wie 184/190 (Kl. 12); Rosso Malpelo in Kl. 12 und 13 (verschiedene Stellen);
+  Sputnik-Thema in Kl. 11 (170, eigener Text) und Kl. 12 (171, echter Text); Matteotti-Wikisource nur Qualitätsstufe 50 % – vor Freigabe mit
+  Druckausgabe abgleichen; ISPRA/Art. 9 nicht gebaut; fachliche Freigabe aller `unchecked`-Pakete.

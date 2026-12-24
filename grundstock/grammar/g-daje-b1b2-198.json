@@ -66,11 +66,64 @@
   },
   {
    "id": "q1b",
-   "type": "open_answer",
-   "prompt": "Forma il passato remoto degli stessi verbi per la persona indicata. (parte 2/2)\n1. noi — fondare\n2. voi — essere\n3. io — riprendere\n4. tu — crescere\n5. noi — pubblicare\n6. io — divenire\n7. voi — creare\n8. tu — rimanere\n9. io — costituire",
-   "promptHelp": "Bilde das passato remoto derselben Verben für die angegebene Person. (Teil 2/2)",
-   "modelAnswer": "1. fondammo\n2. foste\n3. ripresi\n4. crescesti\n5. pubblicammo\n6. divenni\n7. creaste\n8. rimanesti\n9. costituii",
-   "lines": 10
+   "type": "gap_fill",
+   "prompt": "Il testo è scritto e per i fatti storici usa il passato remoto. Una guida racconta la stessa storia a voce, durante una visita: nel parlato di oggi userebbe il passato prossimo. Trasforma le forme tra parentesi. Attenzione all’accordo del participio. (parte 2/2)",
+   "promptHelp": "Der Text ist geschrieben und verwendet für historische Fakten das passato remoto. Eine Führerin erzählt dieselbe Geschichte mündlich bei einer Führung: Im heutigen gesprochenen Italienisch würde sie das passato prossimo verwenden. Forme die Verben in Klammern um. Achte auf die Angleichung des Partizips. (Teil 2/2)",
+   "text": "1. [[g1]] (la fondarono) a Firenze nel 1852 i fratelli Leopoldo, Giuseppe e Romualdo Alinari.\n2. Nei musei i suoi fotografi [[g2]] (ripresero) le opere d’arte.\n3. Il catalogo [[g3]] (crebbe) soprattutto grazie a Vittorio, figlio di Leopoldo, che [[g4]] (pubblicò) volumi illustrati.\n4. Nel corso del Novecento le immagini Alinari [[g5]] (divennero) la maggiore fonte di illustrazioni della grande editoria italiana.\n5. Nel 2019 l’archivio [[g6]] (rimase) senza sede.\n6. Il 19 dicembre dello stesso anno la Regione Toscana [[g7]] (acquisì) il patrimonio Alinari e nel 2020 [[g8]] (costituì) una fondazione.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "L’hanno fondata",
+      "l’hanno fondata"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "hanno ripreso"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "è cresciuto"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "ha pubblicato"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "sono diventate",
+      "sono divenute"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "è rimasto"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "ha acquisito"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "ha costituito"
+     ]
+    }
+   ],
+   "explanation": "Con essere il participio si accorda con il soggetto: il catalogo è cresciuto, le immagini sono diventate, l’archivio è rimasto. Con avere e un pronome diretto prima del verbo il participio si accorda con il pronome: l’hanno fondata (la = la Fratelli Alinari).",
+   "explanationHelp": "Mit essere richtet sich das Partizip nach dem Subjekt (cresciuto, diventate, rimasto). Mit avere und einem direkten Objektpronomen davor richtet es sich nach dem Pronomen: l’hanno fondata (la = die Firma)."
   }
  ],
  "reading": {

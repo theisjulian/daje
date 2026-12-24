@@ -32,6 +32,7 @@ L’approvazione del Pacchetto apre la strada per una revisione dello statuto sp
 L’attuazione completa del Pacchetto risale al giugno del 1992, dopo uno scambio di note fra Italia e Austria, con il rilascio da parte di quest’ultima della quietanza liberatoria e la notifica della chiusura della controversia altoatesina alle Nazioni unite.
 #quelle https://it.wikipedia.org/w/index.php?title=Statuto_speciale_per_il_Trentino-Alto_Adige&oldid=151338089 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Statuto speciale per il Trentino-Alto Adige | Wikipedia (it.wikipedia.org) | 2026-06-29 | Text: Voce „Statuto speciale per il Trentino-Alto Adige“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 29. Juni 2026, Version 151338089: https://it.wikipedia.org/w/index.php?title=Statuto_speciale_per_il_Trentino-Alto_Adige&oldid=151338089, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Statuto_speciale_per_il_Trentino-Alto_Adige&action=history). Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht, sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
 #pruefstand unchecked
+#niveau beide
 ?mc | Che cosa regola lo Statuto speciale? || Was regelt das Sonderstatut?
 * Tre ordinamenti autonomi: la Regione e le Province autonome di Trento e di Bolzano.
 - Soltanto la Provincia autonoma di Bolzano.
@@ -65,3 +66,56 @@ Zeilen: 5
 Nel 1946 Italia e Austria firmano l’accordo De Gasperi-Gruber per tutelare la minoranza tedesca; nel 1948 nasce il primo Statuto speciale. Poiché la provincia di Bolzano ha poca autonomia, nasce una controversia internazionale, discussa anche all’ONU. Alla fine degli anni sessanta si approva il «Pacchetto» con 137 misure e nel 1971 lo Statuto viene riformato. Nel 1992, dopo l’attuazione completa del Pacchetto, la controversia viene dichiarata chiusa.
 Zeilen: 6
 ! Controlla l’ordine cronologico e i connettivi (poiché, alla fine, dopo). || Prüfe die zeitliche Reihenfolge und die Konnektoren (poiché, alla fine, dopo).
+
+%übung schwer | Due fonti, due numeri: quanto è alto il Monte Bianco?
+#text Due fonti sul Monte Bianco (Wikipedia, gekürzt)
+**Fonte A** – dalla voce «Alpi italiane»
+
+La vetta più alta delle Alpi italiane, confinante con la Francia, è il Monte Bianco (4.810 m); è nel settore delle Alpi Graie, nelle Alpi occidentali. Il Monte Bianco, con i suoi 4.810 m d’altezza, è anche la montagna più alta di tutte le Alpi e d’Europa.
+
+**Fonte B** – dalla voce «Monte Bianco», paragrafo «Altezza»
+
+Al di sotto della calotta sommitale, sotto una coltre di ghiaccio e di neve spessa dai 16 ai 23 m, a quota 4.792 m si trova la cima rocciosa, spostata di 40 m circa più a ovest rispetto alla vetta stessa. […]
+
+Nell’agosto del 1986 la misurazione ortometrica rilevata tramite satellite risultava di 4.804 m. Successivamente l’altezza ufficiale è stata per lungo tempo 4.807 m, per poi passare nel 2001 a 4.810 m; nel 2003 a 4.808 m; nel 2005 fu di 4.808 m; nel 2007 a 4.810 m; nel 2009 4.810 m; nel 2015 4.808 m; nel 2021 4.807 m, nel 2023 venne registrato il record minimo (dovuto alla grande siccità dei precedenti 18 mesi) di 4.805,59 m per tornare a 4.807,3 m misurati nel dicembre 2025. Queste variazioni sono dovute ai venti che accumulano la neve sulla cima, determinandone conseguentemente l’altezza. Se durante l’anno si registrano meno giorni ventosi rispetto all’anno precedente, di conseguenza si accumulerà meno neve condizionandone l’altezza. A causa delle continue variazioni della calotta ghiacciata a partire dal 2001 ogni due anni viene fatto un rilevamento ufficiale. Le misurazioni vengono effettuate a cura della Camera provinciale dei geometri dell’Alta Savoia in collaborazione con una società specializzata in rilevamenti tramite GPS.
+#quelle https://it.wikipedia.org/w/index.php?title=Alpi_italiane&oldid=153476193 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Alpi italiane | Wikipedia (it.wikipedia.org) | 2026-11-21 | Text (Fonte A): Voce „Alpi italiane“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. November 2026, Version 153476193: https://it.wikipedia.org/w/index.php?title=Alpi_italiane&oldid=153476193, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Alpi_italiane&action=history). Wörtlicher Auszug (zwei Sätze aus dem Abschnitt über die höchsten Gipfel), Einzelnachweis entfernt, Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#quelle https://it.wikipedia.org/w/index.php?title=Monte_Bianco&oldid=153614342 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Monte Bianco | Wikipedia (it.wikipedia.org) | 2026-11-30 | Text (Fonte B): Voce „Monte Bianco“, Abschnitt „Altezza“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 30. November 2026, Version 153614342: https://it.wikipedia.org/w/index.php?title=Monte_Bianco&oldid=153614342, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Monte_Bianco&action=history). Wörtliche Auszüge, gekürzt ([…]); Einzelnachweise entfernt, Höhenangaben einheitlich mit Punkt als Tausendertrennzeichen und „m“ geschrieben, Formfehler der Quelle berichtigt („Dicembre“ → „dicembre“), Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+#niveau beide
+?mc | Quanto è alto il Monte Bianco secondo la fonte A? || Wie hoch ist der Mont Blanc laut Quelle A?
+* 4.810 metri.
+- 4.807,3 metri.
+- 4.792 metri.
+>> è il Monte Bianco (4.810 m)
+! La fonte A dà un numero senza anno: 4.810 m. (Nella stessa voce, poco più avanti, un elenco indica invece 4.807 m: anche una sola fonte può non essere coerente.) || Quelle A nennt eine Zahl ohne Jahr: 4.810 m. (Im selben Artikel steht etwas weiter unten in einer Liste 4.807 m – auch eine einzige Quelle kann widersprüchlich sein.)
+
+?mc | Perché, secondo la fonte B, l’altezza del Monte Bianco cambia? || Warum ändert sich die Höhe des Mont Blanc laut Quelle B?
+* Perché il vento accumula più o meno neve sulla cima.
+- Perché la cima rocciosa si alza ogni anno di qualche metro.
+- Perché Italia e Francia misurano con metodi diversi.
+>> Queste variazioni sono dovute ai venti che accumulano la neve sulla cima
+! La roccia resta a 4.792 m; cambia lo strato di ghiaccio e neve sopra la roccia. || Der Fels bleibt bei 4.792 m; es ändert sich die Schicht aus Eis und Schnee darüber.
+
+?mc | Che cosa si trova a quota 4.792 metri? || Was befindet sich auf 4.792 Metern Höhe?
+* La cima rocciosa, sotto il ghiaccio e la neve.
+- Il punto più alto mai misurato.
+- La vetta misurata nel 2023, l’anno della siccità.
+>> a quota 4.792 m si trova la cima rocciosa
+! Il record minimo del 2023 è 4.805,59 m; 4.792 m è la roccia sotto la calotta. || Der Tiefstwert von 2023 ist 4.805,59 m; 4.792 m ist der Fels unter der Eiskappe.
+
+?vf | La fonte A sbaglia: il Monte Bianco non è mai stato misurato a 4.810 metri. || Quelle A irrt sich: Der Mont Blanc wurde nie mit 4.810 Metern gemessen.
+falso
+>> nel 2007 a 4.810 m; nel 2009 4.810 m
+! Falso. Nel testo: «nel 2007 a 4.810 m; nel 2009 4.810 m». Secondo la fonte B, 4.810 m era l’altezza ufficiale nel 2001, nel 2007 e nel 2009. Il numero della fonte A non è inventato: è una misura più vecchia. || Laut Quelle B war 4.810 m die amtliche Höhe 2001, 2007 und 2009. Die Zahl in Quelle A ist nicht erfunden, sondern eine ältere Messung.
+
+?mc | Che cosa dà la fonte B per ogni misura e la fonte A no? || Was nennt Quelle B zu jeder Messung, Quelle A aber nicht?
+* L’anno (o il mese) della misurazione.
+- L’unità di misura.
+- Il Paese in cui si trova la montagna.
+>> nel 2021 4.807 m
+! Un dato senza data non si può confrontare: per un numero che cambia bisogna dire quando è stato misurato. || Eine Zahl ohne Datum kann man nicht vergleichen: Bei einer Zahl, die sich ändert, muss man sagen, wann gemessen wurde.
+
+?frei | Due fonti, due numeri. In una presentazione un compagno di classe ha scritto: «Il Monte Bianco è alto 4.810 metri.» Scrivigli un breve messaggio (60–100 parole): spiega perché le due fonti danno numeri diversi e proponi una frase migliore per la presentazione, con la data della misura e la fonte. Non inventare numeri. || Zwei Quellen, zwei Zahlen. Ein Mitschüler hat in seiner Präsentation geschrieben: „Il Monte Bianco è alto 4.810 metri.“ Schreib ihm eine kurze Nachricht auf Italienisch (60–100 Wörter): Erkläre, warum die beiden Quellen verschiedene Zahlen nennen, und schlage einen besseren Satz für die Präsentation vor – mit Datum der Messung und Quelle. Erfinde keine Zahlen.
+Ciao! Ho controllato il numero sul Monte Bianco. Non è inventato, ma è vecchio: 4.810 metri era l’altezza ufficiale nel 2001, nel 2007 e nel 2009. L’altezza della vetta cambia, perché il vento accumula più o meno neve sulla cima; la roccia sotto il ghiaccio arriva a 4.792 metri. Secondo la voce «Monte Bianco» di Wikipedia, l’ultima misura è di dicembre 2025: 4.807,3 metri. Io scriverei: «Secondo Wikipedia (voce Monte Bianco), nel dicembre 2025 la vetta misurava 4.807,3 metri; l’altezza cambia di qualche metro a causa della neve.» A domani!
+Zeilen: 8
+! Controlla: (1) **Contenuto:** perché 4.810 m non è sbagliato ma vecchio (2001, 2007, 2009), perché l’altezza cambia (vento, neve sulla cima), la misura più recente con la data, una frase migliore per la presentazione. (2) **Fonti:** nomina la fonte e l’anno della misura; usa solo numeri del testo. (3) **Lingua:** secondo …, era / è stata misurata, perché, invece; tono amichevole ma chiaro. (4) **Lunghezza:** 60–100 parole. || Prüfe selbst: (1) **Inhalt:** warum 4.810 m nicht falsch, sondern alt ist (2001, 2007, 2009), warum sich die Höhe ändert (Wind, Schnee auf dem Gipfel), die neueste Messung mit Datum, ein besserer Satz für die Präsentation. (2) **Quellen:** Quelle und Jahr der Messung nennen; nur Zahlen aus dem Text. (3) **Sprache:** secondo …, era / è stata misurata, perché, invece; freundlicher, aber klarer Ton. (4) **Länge:** 60–100 Wörter.

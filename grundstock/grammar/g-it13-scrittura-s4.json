@@ -1,0 +1,111 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-scrittura-s4",
+ "title": "Giacomo Matteotti, discorso alla Camera del 30 maggio 1924 (ambito tematico: l’individuo e la società)",
+ "language": "it",
+ "level": "B2",
+ "description": "Teil B: comprensione, analisi, produzione · Giacomo Matteotti, discorso alla Camera del 30 maggio 1924 (ambito tematico: l’individuo e la società) · livello difficile.",
+ "topics": [
+  "Teil B: comprensione, analisi, produzione",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben, Musterlösungen und Checklisten: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Giacomo Matteotti, Rede in der Abgeordnetenkammer vom 30. Mai 1924 (mit Zwischenrufen). Textgrundlage: Wikisource (it.wikisource.org), „Italia - 30 maggio 1924, Discorso alla Camera dei Deputati di denuncia di brogli elettorali“, Version 3710903: https://it.wikisource.org/w/index.php?title=Italia_-_30_maggio_1924,_Discorso_alla_Camera_dei_Deputati_di_denuncia_di_brogli_elettorali&oldid=3710903, abgerufen am 24.12.2026. Gemeinfrei: Giacomo Matteotti ist 1924 gestorben (mehr als 70 Jahre). Ausgewählte Stellen, wörtlich, gekürzt ([…]); Sprecher fett, Zwischenrufe kursiv, Zeichensetzung typografisch vereinheitlicht, Tippfehler berichtigt („dei mio“ → „del mio“). Wikisource-Qualitätsstufe 50 % (nicht Korrektur gelesen). Premessa und Annotazioni: eigene (daje).",
+   "url": "https://it.wikisource.org/w/index.php?title=Italia_-_30_maggio_1924,_Discorso_alla_Camera_dei_Deputati_di_denuncia_di_brogli_elettorali&oldid=3710903",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Italia_-_30_maggio_1924,_Discorso_alla_Camera_dei_Deputati_di_denuncia_di_brogli_elettorali&oldid=3710903",
+    "author": "Giacomo Matteotti (1885–1924)",
+    "title": "Discorso alla Camera dei Deputati di denuncia di brogli elettorali (30 maggio 1924)",
+    "site": "it.wikisource.org",
+    "date": "1924"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Sachangaben der Premessa (Wahl vom 6. April 1924, Rede vom 30. Mai 1924, Entführung und Ermordung am 10. Juni 1924, Parteisekretär des PSU) nach: Voce „Giacomo Matteotti“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 10. Dezember 2026, Version 153761914: https://it.wikipedia.org/w/index.php?title=Giacomo_Matteotti&oldid=153761914, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Giacomo_Matteotti&action=history). In eigenen Worten wiedergegeben. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Giacomo_Matteotti&oldid=153761914",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Giacomo_Matteotti&oldid=153761914",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Giacomo Matteotti",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-10"
+   }
+  }
+ ],
+ "estimatedMinutes": 5,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Schreiben"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "scrittura"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Abitur Teil B: echte Texte zusammenfassen, analysieren, kommentieren, kreativ schreiben; Themenfelder 3, 4, 5 · nur eA",
+  "niveau": "eA"
+ },
+ "grammar": {
+  "topic": "it13-scrittura",
+  "topicTitle": "Teil B: comprensione, analisi, produzione",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 84,
+  "rule": "**Teil B all’esame:** un testo autentico (articolo o brano letterario) e tre compiti.\n- **B.1 Riassumete** (30 %): le idee principali, con parole vostre, al presente, senza citazioni e senza opinioni.\n- **B.2 Analizzate** (40 %): come è fatto il testo, *tenendo conto anche della lingua e dello stile*. Ogni affermazione con un esempio dal testo.\n- **B.3 Scegliete** (30 %) uno dei due temi: commento, lettera, testo creativo. Restate sul tema e usate il registro giusto.\n- Testo d’esame: circa 400–500 parole nel gA, 600–700 nell’eA. Per i vostri testi non c’è un numero di parole.\n- Valutazione dei testi: circa 40 % contenuto, 60 % lingua.",
+  "ruleHelp": "**Teil B im Abitur:** ein authentischer Text (Sachtext oder Literatur) und drei Aufgaben.\n- **B.1 Riassumete** (30 %): Hauptgedanken in eigenen Worten, im Präsens, ohne Zitate und ohne Meinung.\n- **B.2 Analizzate** (40 %): Wie ist der Text gemacht – *auch mit Blick auf Sprache und Stil*. Jede Aussage mit Beleg.\n- **B.3 Scegliete** (30 %) eines von zwei Themen: Kommentar, Brief, kreativer Text. Beim Thema und im passenden Register bleiben.\n- Prüfungstext: etwa 400–500 Wörter im gA, 600–700 im eA. Für eure Texte gibt es keine Wortzahl.\n- Bewertung der Texte: etwa 40 % Inhalt, 60 % Sprache."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "**B.1** Riassumete il brano. (30 %)",
+   "promptHelp": "**B.1** Fasst den Auszug auf Italienisch zusammen. (30 %)",
+   "explanation": "Controlla: (1) **Contenuto:** chi parla, quando e perché (contestazione delle elezioni); le prove principali (dichiarazioni del governo, milizia armata, candidati che non hanno potuto parlare); le interruzioni e la risposta di Matteotti; la richiesta finale. (2) **Parole vostre:** niente citazioni, niente opinioni; il linguaggio del 1924 («codesti», «in quanto che») va detto in italiano di oggi. (3) **Lingua:** presente, discorso indiretto (sostiene che, aggiunge che, secondo lui), connettivi (inoltre, per questo, alla fine).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** wer spricht, wann und warum (Anfechtung der Wahl); die wichtigsten Belege (Erklärungen der Regierung, bewaffnete Miliz, Kandidaten, die nicht reden konnten); die Zwischenrufe und Matteottis Antwort; die Forderung am Ende. (2) **Eigene Worte:** keine Zitate, keine Meinung; die Sprache von 1924 in heutigem Italienisch wiedergeben. (3) **Sprache:** Präsens, indirekte Rede (sostiene che, aggiunge che, secondo lui), Konnektoren (inoltre, per questo, alla fine).",
+   "type": "open_answer",
+   "modelAnswer": "Il brano riporta alcuni passi del discorso che il deputato socialista Giacomo Matteotti tiene alla Camera il 30 maggio 1924, dopo le elezioni di aprile. Matteotti sostiene che l’elezione della maggioranza non è valida, e non solo in alcune zone ma in tutte le circoscrizioni. Secondo lui il governo ha dichiarato più volte che avrebbe mantenuto il potere con la forza in ogni caso; per questo nessun cittadino ha potuto votare liberamente. Inoltre esiste una milizia armata di un solo partito che sostiene il governo anche senza il consenso degli elettori. Matteotti aggiunge che quasi da nessuna parte i candidati dell’opposizione hanno potuto presentare le loro idee in pubblico. I deputati della maggioranza lo interrompono di continuo con proteste e rumori; lui risponde che descrive soltanto fatti, che si possono dimostrare veri o falsi. Alla fine chiede al governo di rispettare la legge e la libertà, perché il popolo italiano sa correggere da solo i propri errori, e domanda che le elezioni siano rinviate alla Giunta delle elezioni.",
+   "lines": 10
+  },
+  {
+   "id": "q2",
+   "prompt": "**B.2** Analizzate come Matteotti costruisce la sua accusa e come reagisce alle interruzioni, tenendo conto anche della lingua e dello stile. (40 %)",
+   "promptHelp": "**B.2** Analysiert, wie Matteotti seine Anklage aufbaut und wie er auf die Zwischenrufe reagiert – auch mit Blick auf Sprache und Stil (auf Italienisch). (40 %)",
+   "explanation": "Controlla: (1) **Contenuto:** tipo di testo (resoconto con interruzioni), struttura dell’accusa (tesi – prove – richiesta finale), il modo in cui Matteotti reagisce agli avversari. Ogni affermazione con un esempio dal testo. (2) **Lingua e stile del testo:** lessico tecnico, frasi lunghe, ripetizioni, ironia, frase breve e antitetica, imperativo, opposizione voi/noi; spiegate sempre l’effetto. (3) **Lingua:** lessico dell’analisi (costruisce, ricorre a, sposta, presenta), citazioni brevi tra «» prese davvero dal testo, connettivi (poi, così, quindi).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Textsorte (Protokoll mit Zwischenrufen), Aufbau der Anklage (These – Belege – Forderung am Ende), Matteottis Umgang mit den Gegnern. Jede Aussage mit Beleg. (2) **Sprache und Stil des Textes:** Fachwortschatz, lange Sätze, Wiederholungen, Ironie, kurzer antithetischer Satz, Imperativ, Gegensatz voi/noi; immer die Wirkung erklären. (3) **Sprache:** Analysewortschatz (costruisce, ricorre a, sposta, presenta), kurze Zitate in «», die wirklich im Text stehen, Konnektoren (poi, così, quindi).",
+   "type": "open_answer",
+   "modelAnswer": "Il testo è il resoconto di una seduta parlamentare: accanto alle parole di Matteotti ci sono le voci dei deputati e, tra parentesi, le reazioni dell’aula («Rumori e interruzioni a destra», «Applausi alla destra e al centro»). Il lettore vede così non solo il discorso, ma anche il clima di forte tensione in cui viene pronunciato.\nMatteotti costruisce il discorso come un’argomentazione quasi giuridica. Comincia con una tesi netta: «L’elezione, secondo noi, è essenzialmente non valida». Poi presenta le prove in ordine («In primo luogo»): le dichiarazioni del governo, la milizia armata, l’impossibilità per i candidati di parlare in pubblico. Usa un lessico tecnico e preciso («circoscrizioni», «responso elettorale», «suffragio elettorale») e frasi lunghe con molte subordinate, tipiche di un oratore abituato al Parlamento.\nPer dare forza alla sua tesi ricorre alla ripetizione: «nessun elettore italiano si è trovato libero», «Nessun elettore si è trovato libero», «Nessuno si è trovato libero». Così la frase diventa quasi uno slogan che le interruzioni non riescono a coprire. Quando la destra applaude, Matteotti usa gli applausi contro di lei: «Codesti vostri applausi sono la conferma precisa della fondatezza del mio ragionamento». È un’ironia efficace, perché gli avversari stessi diventano testimoni.\nAlle proteste risponde con la logica: «I fatti o sono veri o li dimostrate falsi». La frase è breve e costruita su un’alternativa netta; sposta la discussione dai rumori alle prove. Nell’ultima parte il tono diventa solenne: con l’imperativo «Fatelo, se siete ancora in tempo» e con l’opposizione tra «Voi volete ricacciarci indietro» e «Noi difendiamo la libera sovranità del popolo italiano» Matteotti divide l’aula in due campi e presenta la sua parte come difensore della libertà. Il discorso è quindi insieme una denuncia documentata e un appello morale.",
+   "lines": 15
+  },
+  {
+   "id": "q3",
+   "prompt": "**B.3** Scegliete uno dei seguenti temi. (30 %) **3.1** È il 31 maggio 1924. Siete cronisti parlamentari di un quotidiano. Scrivete l’articolo sulla seduta del giorno prima: titolo, che cosa ha sostenuto Matteotti, come ha reagito l’aula. Usate soltanto fatti e citazioni del brano. **3.2** «I fatti o sono veri o li dimostrate falsi.» Commentate questa frase di Matteotti: perché in una democrazia l’opposizione deve poter denunciare in Parlamento ciò che non funziona, e chi deve controllare se le accuse sono vere?",
+   "promptHelp": "**B.3** Wählt eines der beiden Themen (auf Italienisch). (30 %) **3.1** 31. Mai 1924: Schreibt als Parlamentsreporter den Zeitungsartikel über die Sitzung vom Vortag (Überschrift, Matteottis Aussagen, Reaktion des Saals). Nur Fakten und Zitate aus dem Auszug. **3.2** Kommentar zu Matteottis Satz: Warum muss die Opposition in einer Demokratie Missstände im Parlament anprangern können, und wer prüft, ob die Vorwürfe stimmen?",
+   "explanation": "Controlla: (1) **Contenuto:** per l’articolo (3.1): titolo, luogo e data, chi, che cosa, dove, quando; le accuse principali e la reazione dell’aula; citazioni brevi prese dal brano; nessun fatto in più (non scrivete come è finita la seduta né che cosa è successo dopo: il 31 maggio non si poteva sapere); per il commento (3.2): spiegazione della frase, argomenti con esempi (ruolo dell’opposizione, prove, stampa libera, tribunali), un’obiezione e una conclusione chiara. (2) **Tipo di testo:** articolo di cronaca con tono neutro oppure commento con introduzione, argomenti e conclusione. (3) **Lingua:** discorso riportato (ha sostenuto che, ha aggiunto che, secondo …), condizionale di cronaca per le accuse non ancora verificate («avrebbe dichiarato»), passato prossimo per i fatti del giorno prima; congiuntivo dopo penso/credo che nel commento. Il modello mostra il tema 3.1. All’esame scegliete un solo tema.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** beim Artikel (3.1): Überschrift, Ort und Datum, wer, was, wo, wann; die wichtigsten Vorwürfe und die Reaktion im Saal; kurze Zitate aus dem Auszug; keine zusätzlichen Fakten (nicht schreiben, wie die Sitzung ausging oder was danach geschah – am 31. Mai konnte man das nicht wissen); beim Kommentar (3.2): Erklärung des Satzes, Argumente mit Beispielen (Rolle der Opposition, Beweise, freie Presse, Gerichte), ein Einwand und ein klares Fazit. (2) **Textsorte:** Zeitungsbericht in neutralem Ton oder Kommentar mit Einleitung, Argumenten und Schluss. (3) **Sprache:** wiedergegebene Rede (ha sostenuto che, ha aggiunto che, secondo …), Konditional für noch nicht geprüfte Vorwürfe („avrebbe dichiarato“), passato prossimo für die Ereignisse vom Vortag; Konjunktiv nach penso/credo che im Kommentar. Das Muster zeigt Thema 3.1. Im Abitur wählt ihr nur ein Thema.",
+   "type": "open_answer",
+   "modelAnswer": "(3.1) Matteotti alla Camera: «L’elezione, secondo noi, è essenzialmente non valida»\nRoma, 31 maggio. Seduta agitata ieri alla Camera dei deputati. Il deputato socialista Giacomo Matteotti ha contestato la validità dell’elezione della maggioranza «in tutte le circoscrizioni».\nSecondo Matteotti, nessun elettore avrebbe potuto votare liberamente: il governo avrebbe dichiarato più volte di voler mantenere il potere con la forza, e una milizia armata, «composta di cittadini di un solo Partito», avrebbe il compito di sostenere il governo anche senza il consenso. L’oratore ha aggiunto che in quasi tutta Italia i candidati dell’opposizione non hanno potuto esporre le loro opinioni in pubblico.\nIl discorso è stato interrotto di continuo da proteste e rumori dai banchi della destra e del centro. «Hanno votato otto milioni di italiani!», ha gridato il deputato Maraviglia. Matteotti ha risposto di esporre soltanto fatti: «I fatti o sono veri o li dimostrate falsi».\nIn chiusura, tra gli applausi dell’estrema sinistra e vivi rumori, Matteotti ha chiesto che le elezioni «inficiate dalla violenza» siano rinviate alla Giunta delle elezioni.",
+   "lines": 15
+  }
+ ],
+ "reading": {
+  "title": "Giacomo Matteotti: discorso alla Camera dei deputati (30 maggio 1924), passi scelti",
+  "text": "*Premessa (daje): Giacomo Matteotti, deputato e segretario del Partito Socialista Unitario, il 30 maggio 1924 prese la parola alla Camera dei deputati per contestare i risultati delle elezioni del 6 aprile 1924, denunciando le violenze e gli abusi commessi dai fascisti. Il 10 giugno 1924 fu rapito e assassinato da una squadra fascista. Il brano riporta alcuni passi del discorso con le interruzioni dei deputati; tra parentesi le reazioni dell’aula.*\n\n**Giacomo Matteotti:** […] L’elezione, secondo noi, è essenzialmente non valida, e aggiungiamo che non è valida in tutte le circoscrizioni. In primo luogo abbiamo la dichiarazione fatta esplicitamente dal governo, ripetuta da tutti gli organi della stampa ufficiale, ripetuta dagli oratori fascisti in tutti i comizi, che le elezioni non avevano che un valore assai relativo, in quanto che il Governo non si sentiva soggetto al responso elettorale, ma che in ogni caso – come ha dichiarato replicatamente – avrebbe mantenuto il potere con la forza, anche se… *(Vivaci interruzioni a destra e al centro. Movimenti dell’onorevole Presidente del Consiglio)*\n\n*Voci a destra:* «Sì, sì! Noi abbiamo fatto la guerra!» *(Applausi alla destra e al centro)*\n\n**Giacomo Matteotti:** Codesti vostri applausi sono la conferma precisa della fondatezza del mio ragionamento. Per vostra stessa conferma dunque nessun elettore italiano si è trovato libero di decidere con la sua volontà… *(Rumori, proteste e interruzioni a destra)* Nessun elettore si è trovato libero di fronte a questo quesito…\n\n**Maurizio Maraviglia:** Hanno votato otto milioni di italiani!\n\n**Giacomo Matteotti:** … se cioè egli approvava o non approvava la politica o, per meglio dire, il regime del Governo fascista. Nessuno si è trovato libero, perché ciascun cittadino sapeva a priori che, se anche avesse osato affermare a maggioranza il contrario, c’era una forza a disposizione del Governo che avrebbe annullato il suo voto e il suo responso. *(Rumori e interruzioni a destra)* […]\n\n**Giacomo Matteotti:** Vi è una milizia armata, composta di cittadini di un solo Partito, la quale ha il compito dichiarato di sostenere un determinato Governo con la forza, anche se ad esso il consenso mancasse. *(Commenti)* […]\n\n**Giacomo Matteotti:** Io espongo fatti che non dovrebbero provocare rumori. I fatti o sono veri o li dimostrate falsi. Non c’è offesa, non c’è ingiuria per nessuno in ciò che dico: c’è una descrizione di fatti. […]\n\n**Giacomo Matteotti:** […] Presupposto essenziale di ogni elezione è che i candidati, cioè coloro che domandano al suffragio elettorale il voto, possano esporre, in contraddittorio con il programma del Governo, in pubblici comizi o anche in privati locali, le loro opinioni. In Italia, nella massima parte dei luoghi, anzi quasi da per tutto, questo non fu possibile. […]\n\n**Giacomo Matteotti:** […] Voi dichiarate ogni giorno di volere ristabilire l’autorità dello Stato e della legge. Fatelo, se siete ancora in tempo; altrimenti voi sì, veramente, rovinate quella che è l’intima essenza, la ragione morale della Nazione. Non continuate più oltre a tenere la Nazione divisa in padroni e sudditi, poiché questo sistema certamente provoca la licenza e la rivolta. Se invece la libertà è data, ci possono essere errori, eccessi momentanei, ma il popolo italiano, come ogni altro, ha dimostrato di saperseli correggere da sé medesimo. *(Interruzioni a destra)* Noi deploriamo invece che si voglia dimostrare che solo il nostro popolo nel mondo non sa reggersi da sé e deve essere governato con la forza. Ma il nostro popolo stava risollevandosi ed educandosi, anche con l’opera nostra. Voi volete ricacciarci indietro. Noi difendiamo la libera sovranità del popolo italiano al quale mandiamo il più alto saluto e crediamo di rivendicarne la dignità, domandando il rinvio delle elezioni inficiate dalla violenza alla Giunta delle elezioni. *(Applausi all’estrema sinistra – Vivi rumori)*\n\n**Annotazioni**\nconvalida: approvazione ufficiale dell’elezione di un deputato · circoscrizione: zona elettorale · in quanto che: perché · responso elettorale: risultato del voto · replicatamente: più volte · Presidente del Consiglio: il capo del governo, allora Benito Mussolini · a destra, al centro: i deputati della maggioranza; l’estrema sinistra: i socialisti e i comunisti · codesti: questi · quesito: domanda · Maurizio Maraviglia: deputato della maggioranza · a priori: già prima · milizia: corpo armato · ingiuria: offesa · presupposto: condizione necessaria · suffragio: voto · in contraddittorio: in un confronto diretto · comizi: riunioni politiche pubbliche · la licenza: il disordine, l’abuso della libertà · reggersi: governarsi · inficiate: rese non valide · Giunta delle elezioni: commissione della Camera che controlla le elezioni"
+ },
+ "reviewStatus": "unchecked"
+}

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-156",
- "title": "La classe e il giornale incompleto",
+ "title": "Ripasso: pronomi con il passato remoto",
  "language": "it",
- "level": "B2",
- "description": "Passato remoto: uso produttivo · La classe e il giornale incompleto · livello difficile.",
+ "level": "B1",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · Ripasso: pronomi con il passato remoto · livello difficile.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -14,50 +14,52 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Eigene Übung (daje). Build 21: als Wiederholung (Stoff Kl. 9/10) aus Kl. 12 nach Kl. 11 verschoben, nie im Kern.",
    "rights": "own"
   }
  ],
  "estimatedMinutes": 15,
  "catalog": {
   "origin": "own",
-  "cefr": "B2",
+  "cefr": "B1",
   "foreignLanguageNo": 3,
   "textbook": {
    "series": "Corso daje",
-   "volume": "5",
-   "unit": "Lehrplan · Sprachliche Mittel",
-   "section": ""
+   "volume": "4",
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9/10"
   },
-  "grade": 12,
+  "grade": 11,
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It12/13 eA 1.2"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Objekt- und kombinierte Pronomen, ci/ne (Stoff It9/It10)"
  },
  "grammar": {
-  "topic": "it12-remoto-prod",
-  "topicTitle": "Passato remoto: uso produttivo",
+  "topic": "it11-ripasso-pronomi",
+  "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3156
+  "order": 3156,
+  "kern": false
  },
  "questions": [
   {
    "id": "q1a",
    "type": "open_answer",
-   "prompt": "Riscrivi le frasi di applicazione al passato remoto sostituendo soltanto il complemento indicato. Sono frasi ispirate al testo, non nuove affermazioni sulla vicenda. (parte 1/2)\n1. Teresa portò il fascicolo alla nipote. Sostituisci alla nipote.\n2. Il professore prese il giornale. Sostituisci il giornale.\n3. Gli studenti scrissero la nota. Sostituisci la nota.\n4. Il professore mostrò la pagina ai ragazzi. Sostituisci ai ragazzi con loro dopo il verbo.\n5. Teresa trovò i fascicoli. Sostituisci i fascicoli.\n6. La nipote chiese una spiegazione a Teresa. Sostituisci a Teresa.",
+   "prompt": "Ripasso dei pronomi: riscrivi le frasi e sostituisci con un pronome soltanto il complemento indicato. Il verbo resta al passato remoto. (parte 1/2)\n1. Teresa portò il fascicolo alla nipote. Sostituisci alla nipote.\n2. Il professore prese il giornale. Sostituisci il giornale.\n3. Gli studenti scrissero la nota. Sostituisci la nota.\n4. Il professore mostrò la pagina ai ragazzi. Sostituisci ai ragazzi con loro dopo il verbo.\n5. Teresa trovò i fascicoli. Sostituisci i fascicoli.\n6. La nipote chiese una spiegazione a Teresa. Sostituisci a Teresa.",
    "modelAnswer": "1. Teresa le portò il fascicolo.\n2. Il professore lo prese.\n3. Gli studenti la scrissero.\n4. Il professore mostrò loro la pagina.\n5. Teresa li trovò.\n6. La nipote le chiese una spiegazione.",
    "lines": 7,
-   "promptHelp": "Schreibe die Übungssätze im passato remoto neu und ersetze dabei nur die angegebene Satzergänzung. Die Sätze sind vom Text angeregt, aber keine neuen Aussagen über die Geschichte. (Teil 1/2)"
+   "promptHelp": "Wiederholung der Pronomen: Schreib die Sätze neu und ersetze nur die angegebene Ergänzung durch ein Pronomen. Das Verb bleibt im passato remoto. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "open_answer",
-   "prompt": "Riscrivi le frasi di applicazione al passato remoto sostituendo soltanto il complemento indicato. Sono frasi ispirate al testo, non nuove affermazioni sulla vicenda. (parte 2/2)\n1. Il gruppo non inventò le risposte. Sostituisci le risposte.\n2. Teresa disse la verità alla nipote. Sostituisci alla nipote.\n3. Il professore lesse gli articoli. Sostituisci gli articoli.\n4. I ragazzi rivolsero una domanda al professore. Sostituisci al professore.\n5. Teresa promise alla nipote un’altra ricerca. Sostituisci alla nipote.\n6. La redazione pubblicò il numero. Sostituisci il numero.",
-   "promptHelp": "Schreibe die Übungssätze im passato remoto neu und ersetze dabei nur die angegebene Satzergänzung. Die Sätze sind vom Text angeregt, aber keine neuen Aussagen über die Geschichte. (Teil 2/2)",
+   "prompt": "Ripasso dei pronomi: riscrivi le frasi e sostituisci con un pronome soltanto il complemento indicato. Il verbo resta al passato remoto. (parte 2/2)\n1. Il gruppo non inventò le risposte. Sostituisci le risposte.\n2. Teresa disse la verità alla nipote. Sostituisci alla nipote.\n3. Il professore lesse gli articoli. Sostituisci gli articoli.\n4. I ragazzi rivolsero una domanda al professore. Sostituisci al professore.\n5. Teresa promise alla nipote un’altra ricerca. Sostituisci alla nipote.\n6. La redazione pubblicò il numero. Sostituisci il numero.",
+   "promptHelp": "Wiederholung der Pronomen: Schreib die Sätze neu und ersetze nur die angegebene Ergänzung durch ein Pronomen. Das Verb bleibt im passato remoto. (Teil 2/2)",
    "modelAnswer": "1. Il gruppo non le inventò.\n2. Teresa le disse la verità.\n3. Il professore li lesse.\n4. I ragazzi gli rivolsero una domanda.\n5. Teresa le promise un’altra ricerca.\n6. La redazione lo pubblicò.",
    "lines": 7
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

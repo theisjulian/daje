@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-169",
- "title": "Un segnale dallo spazio (1)",
+ "title": "Vostok 1: il primo uomo nello spazio",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · Un segnale dallo spazio (1) · livello difficile.",
+ "description": "Passato remoto: uso produttivo · Vostok 1: il primo uomo nello spazio · livello difficile.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -14,14 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Voce „Sputnik 1“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. November 2025, Version 148130566: https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566, abgerufen am 24.12.2026 (Einleitung). Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sputnik_1&action=history). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Eigener Text mit frei erfundener Rahmenhandlung; die Sachangaben am Anfang sind in eigenen Worten wiedergegeben (Build 16: ersetzt die nicht mehr abrufbare Quelle ESA Kids).",
-   "url": "https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566",
-   "rights": "cleared"
+   "url": "https://it.wikipedia.org/w/index.php?title=Vostok_1&oldid=147326667",
+   "rights": "cleared",
+   "citation": "Text: Voce „Vostok 1“, Abschnitt „Missione“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Oktober 2025, Version 147326667: https://it.wikipedia.org/w/index.php?title=Vostok_1&oldid=147326667, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Vostok_1&action=history). Wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext: die Verbformen in den Lücken sind durch den Infinitiv ersetzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Text in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Vostok_1&oldid=147326667",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Vostok 1",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2025-10-21"
+   }
   }
  ],
  "catalog": {
@@ -38,7 +45,8 @@
    "unit": "Lehrplan · Sprachliche Mittel",
    "section": ""
   },
-  "curriculum": "It12/13 eA 1.2"
+  "curriculum": "It12/13 eA 1.2",
+  "niveau": "eA"
  },
  "grammar": {
   "topic": "it12-remoto-prod",
@@ -52,60 +60,71 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "Sputnik 1, il primo satellite artificiale, fu lanciato dall’Unione Sovietica il 4 ottobre 1957. [[g1]] (essere) una piccola sfera di metallo con quattro antenne e trasmetteva un segnale radio. Il lancio diede il via alla corsa allo spazio.\nQuando la classe ha cominciato il laboratorio, molti studenti [[g2]] (vedere, trapassato prossimo) immagini di satelliti, ma non [[g3]] (sapere) distinguerne le funzioni. L’insegnante ha proposto di costruire una linea del tempo e [[g4]] (chiedere) di annotare la fonte di ogni data. Un gruppo [[g5]] (raccogliere, trapassato prossimo) informazioni da pagine diverse; un altro cercava soltanto fotografie.\nLa prima presentazione [[g6]] (mostrare, passato remoto) quanto fosse facile confondere un’immagine illustrativa con la documentazione di un evento. Gli studenti [[g7]] (decidere, passato remoto) allora di aggiungere didascalie precise. Inserirono soltanto immagini di cui conoscevano l’origine e attribuirono ogni data alla sua fonte.\nAlla fine il cartellone era più semplice di quanto avessero immaginato. Conteneva poche date controllate, collegamenti alle fonti e domande sulle funzioni dei satelliti. Il gruppo non pretendeva di raccontare tutta la storia dell’esplorazione spaziale. [[g8]] (imparare, trapassato prossimo) a costruire un piccolo percorso documentato e a distinguere ciò che una fonte afferma da ciò che un lettore aggiunge. La scelta dei tempi verbali nel racconto cambia la prospettiva narrativa, non la data storica riportata all’inizio.",
+   "prompt": "Completa il racconto della missione Vostok 1 (da un testo enciclopedico) con le forme dei verbi tra parentesi. Decidi tu: passato remoto per i fatti in successione, imperfetto per lo sfondo e le azioni in corso, trapassato prossimo per ciò che era già concluso. Dove il testo permette due tempi, valgono tutti e due.",
+   "promptHelp": "Ergänze den Bericht über die Mission Vostok 1 (aus einem Lexikonartikel) mit den Formen der Verben in Klammern. Du entscheidest: passato remoto für aufeinanderfolgende Ereignisse, imperfetto für Hintergrund und laufende Handlungen, trapassato prossimo für bereits Abgeschlossenes. Wo der Text zwei Zeiten zulässt, zählen beide.",
+   "text": "Il lanciatore Vostok si [[g1]] (levare) da terra il 12 aprile 1961 alle ore 9:07 (ora di Mosca) dal cosmodromo di Bajkonur. I tre stadi del lanciatore, un missile intercontinentale R-7 modificato, [[g2]] (funzionare) alla perfezione. Solo pochi minuti dopo, la capsula spaziale [[g3]] (raggiungere) la programmata traiettoria d’orbita terrestre (un’orbita ellittica) con un perigeo di 169 km e un apogeo di 315 km. […] Gagarin si trovava nello spazio.\nIl cosmonauta si trovava in continuo contatto via radio con il centro di controllo di volo. […] Un’apposita telecamera inviò le prime immagini televisive verso il centro di controllo. […]\nAnche se Gagarin [[g4]] (essere) un esperto pilota, il volo si [[g5]] (svolgere) per la maggior parte mediante l’ausilio dell’autopilota. […]\nDopo aver eseguito un’orbita terrestre completa, Gagarin [[g6]] (accendere) i retrorazzi frenanti. […] Durante il rientro in atmosfera, il modulo orbitale (cioè la parte della navicella contenente la maggior parte degli strumenti e sistemi necessari per il volo e che non avrebbe dovuto ritornare a terra) non si [[g7]] (staccare) dalla capsula sferica di ritorno del cosmonauta. Ciò fece sì che la capsula cominciasse a oscillare violentemente, proprio mentre Vostok 1 si [[g8]] (avvicinare) agli strati superiori dell’atmosfera. Quando finalmente tutti i collegamenti si furono staccati, a causa della forza d’attrito, il posizionamento della capsula si [[g9]] (stabilizzare) e il paracadute principale della capsula poté essere aperto, frenando ulteriormente l’atterraggio della capsula. Come previsto, una volta raggiunta la quota di 7000 m, Gagarin poté dunque catapultarsi dalla stessa con l’apposito seggiolino eiettabile, atterrando appeso al suo paracadute a 26 km a sudovest della città di Ėngel’s.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "Era"
+      "levò"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "avevano già visto",
-      "avevano visto"
+      "funzionarono",
+      "funzionavano"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "sapevano"
+      "aveva raggiunto",
+      "raggiunse"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "ha chiesto"
+      "era"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "aveva raccolto"
+      "svolse",
+      "svolgeva"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "mostrò"
+      "accese"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "decisero"
+      "staccò"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "Aveva imparato"
+      "stava avvicinando",
+      "avvicinava"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "stabilizzò"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+   "explanation": "Passato remoto: si levò (il 12 aprile 1961 alle 9:07), accese (dopo aver eseguito un’orbita), non si staccò, si stabilizzò (quando finalmente …): fatti puntuali, uno dopo l’altro. Imperfetto: era (una caratteristica di Gagarin), si stava avvicinando / si avvicinava (azione in corso: mentre …). Trapassato prossimo: aveva raggiunto (pochi minuti dopo l’azione era già conclusa); va bene anche raggiunse. Per funzionarono e si svolse è possibile anche l’imperfetto, se descrivi invece di raccontare.",
+   "explanationHelp": "Passato remoto: einzelne Ereignisse nacheinander (Datum und Uhrzeit, „dopo aver …“, „quando finalmente …“). Imperfetto: Eigenschaft (era) und laufende Handlung (mentre …). Trapassato prossimo: aveva raggiunto (war schon erreicht); raggiunse zählt auch. Bei funzionarono und si svolse geht auch das imperfetto, wenn man beschreibt statt erzählt."
   }
  ],
  "reviewStatus": "unchecked"

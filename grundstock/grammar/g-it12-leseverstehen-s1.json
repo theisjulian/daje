@@ -46,7 +46,8 @@
    "grammatik",
    "leseverstehen"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Leseverstehen: authentische Sachtexte zu Geschichte und Institutionen (Autonomie Südtirols)"
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Leseverstehen: authentische Sachtexte zu Geschichte und Institutionen (Autonomie Südtirols)",
+  "niveau": "beide"
  },
  "grammar": {
   "topic": "it12-leseverstehen",

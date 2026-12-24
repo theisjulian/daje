@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-182",
- "title": "Chi decide se una parola esiste?",
+ "title": "Itanglese: ibridismi, pseudoanglicismi, doppiaggese",
  "language": "it",
  "level": "B2",
- "description": "Lessico tematico e registro · Chi decide se una parola esiste? · livello difficile.",
+ "description": "Lessico tematico e registro · Itanglese: ibridismi, pseudoanglicismi, doppiaggese · livello difficile.",
  "topics": [
   "Lessico tematico e registro",
   "Grammatik"
@@ -19,28 +19,15 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Neologismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 19. Dezember 2026, Version 153892370: https://it.wikipedia.org/w/index.php?title=Neologismo&oldid=153892370, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Neologismo&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus allen Abschnitten, gekürzt, Sätze vereinfacht, Konjunktivformen für die Übung eingebaut. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
-   "url": "https://it.wikipedia.org/w/index.php?title=Neologismo&oldid=153892370",
+   "url": "https://it.wikipedia.org/w/index.php?title=Itanglese&oldid=152791016",
    "rights": "cleared",
+   "citation": "Text nach: Voce „Itanglese“ (Einleitung und Abschnitt „Manifestazioni del fenomeno“). In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 6. Oktober 2026, Version 152791016: https://it.wikipedia.org/w/index.php?title=Itanglese&oldid=152791016, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Itanglese&action=history). Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); die beiden Tabellen als Listen mit einer Auswahl der Zeilen wiedergegeben (Spalte „ambito“ weggelassen, bei bootare nur „avviare (il sistema operativo)“); Links und Einzelnachweise entfernt, Fremdwörter kursiv, Apostrophe typografisch vereinheitlicht, gerade Anführungszeichen durch «» ersetzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
    "meta": {
-    "url": "https://it.wikipedia.org/w/index.php?title=Neologismo&oldid=153892370",
+    "url": "https://it.wikipedia.org/w/index.php?title=Itanglese&oldid=152791016",
     "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
-    "title": "Neologismo",
+    "title": "Itanglese",
     "site": "Wikipedia (it.wikipedia.org)",
-    "date": "2026-12-19"
-   }
-  },
-  {
-   "kind": "external",
-   "citation": "Text nach: Voce „Accademia della Crusca“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 14. Dezember 2026, Version 153820219: https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&oldid=153820219, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&action=history). Bearbeitet und vereinfacht für die Übung (daje): zwei Angaben (Gründung 1583, Gruppe „Incipit“ seit 2015) in eigenen Sätzen. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
-   "url": "https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&oldid=153820219",
-   "rights": "cleared",
-   "meta": {
-    "url": "https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&oldid=153820219",
-    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
-    "title": "Accademia della Crusca",
-    "site": "Wikipedia (it.wikipedia.org)",
-    "date": "2026-12-14"
+    "date": "2026-10-06"
    }
   }
  ],
@@ -72,71 +59,159 @@
   {
    "id": "q1",
    "type": "categorize",
-   "prompt": "Classifica le parole tratte dal testo secondo la loro categoria grammaticale.",
-   "promptHelp": "Ordne die Wörter aus dem Text nach ihrer Wortart.",
+   "prompt": "Classifica le parole e le espressioni secondo il fenomeno descritto nel testo.",
+   "promptHelp": "Ordne die Wörter und Ausdrücke dem Phänomen zu, das der Text beschreibt.",
    "categories": [
     {
      "id": "c1",
-     "label": "preposizione"
+     "label": "ibridismo (verbo italiano da una parola inglese)"
     },
     {
      "id": "c2",
-     "label": "articolo"
+     "label": "pseudoanglicismo (parola «inglese» con un senso che in inglese non ha)"
     },
     {
      "id": "c3",
-     "label": "sostantivo"
+     "label": "doppiaggese (traduzione innaturale dall’inglese)"
     }
    ],
    "items": [
     {
      "id": "i1",
-     "text": "«dal» (in: dal francese)",
+     "text": "schedulare",
      "category": "c1"
     },
     {
      "id": "i2",
-     "text": "«con» (in: con suffissi)",
+     "text": "bannare",
      "category": "c1"
     },
     {
      "id": "i3",
-     "text": "«nei» (in: nei dizionari)",
+     "text": "splittare",
      "category": "c1"
     },
     {
      "id": "i4",
-     "text": "«nonostante» (in: nonostante le obiezioni)",
-     "category": "c1"
+     "text": "footing",
+     "category": "c2"
     },
     {
      "id": "i5",
-     "text": "«Un» (in: Un neologismo)",
+     "text": "mister (l’allenatore)",
      "category": "c2"
     },
     {
      "id": "i6",
-     "text": "«le» (in: le obiezioni)",
+     "text": "smart working",
      "category": "c2"
     },
     {
      "id": "i7",
-     "text": "«passaparola»",
+     "text": "non c’è problema",
      "category": "c3"
     },
     {
      "id": "i8",
-     "text": "«chiocciola»",
+     "text": "assolutamente sì",
      "category": "c3"
     }
    ],
-   "explanation": "«dal» e «nei» sono preposizioni articolate (da + il, in + i); «nonostante» qui regge un nome ed è preposizione. «passaparola» è un sostantivo composto (passa + parola).",
-   "explanationHelp": "„dal“ und „nei“ sind Präpositionen mit Artikel (da + il, in + i); „nonostante“ steht hier vor einem Nomen und ist Präposition. „passaparola“ ist ein zusammengesetztes Nomen (passa + parola)."
+   "explanation": "Gli ibridismi prendono una parola inglese e la trasformano in un verbo italiano in -are (to schedule → schedulare). Gli pseudoanglicismi sembrano inglesi, ma in inglese si dice altro (footing → jogging, mister → coach, smart working → remote work). Il doppiaggese traduce parola per parola espressioni inglesi (no problem → non c’è problema; absolutely → assolutamente sì).",
+   "explanationHelp": "Hybridbildungen machen aus einem englischen Wort ein italienisches Verb auf -are. Pseudoanglizismen klingen englisch, heißen auf Englisch aber anders. Doppiaggese übersetzt englische Ausdrücke Wort für Wort (aus Filmsynchronisationen)."
+  },
+  {
+   "id": "q2",
+   "type": "matching",
+   "prompt": "Stai correggendo una e-mail formale alla dirigente scolastica. Sostituisci ogni ibridismo con l’equivalente italiano indicato nel testo.",
+   "promptHelp": "Du überarbeitest eine formelle E-Mail an die Schulleiterin. Ersetze jede Hybridbildung durch die italienische Entsprechung aus dem Text.",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "schedulare le riunioni",
+     "right": "pianificare le riunioni"
+    },
+    {
+     "id": "p2",
+     "left": "splittare il gruppo",
+     "right": "suddividere il gruppo"
+    },
+    {
+     "id": "p3",
+     "left": "implementare il progetto",
+     "right": "attuare il progetto"
+    },
+    {
+     "id": "p4",
+     "left": "matchare le coppie",
+     "right": "abbinare le coppie"
+    },
+    {
+     "id": "p5",
+     "left": "bypassare il problema",
+     "right": "aggirare il problema"
+    },
+    {
+     "id": "p6",
+     "left": "startare il lavoro",
+     "right": "iniziare il lavoro"
+    }
+   ],
+   "explanation": "In un testo formale gli ibridismi suonano gergali: il testo dice che sono usati «anche quando l’italiano prevede una o più valide alternative». Le alternative sono quelle della tabella.",
+   "explanationHelp": "In einem formellen Text wirken Hybridbildungen wie Jargon; der Text sagt, dass sie auch dann verwendet werden, wenn es gute italienische Alternativen gibt."
+  },
+  {
+   "id": "q3",
+   "type": "single_choice",
+   "prompt": "Rispondi in base al testo.\nPerché «smart working» è uno pseudoanglicismo?",
+   "promptHelp": "Antworte nach dem Text. Warum ist „smart working“ ein Pseudoanglizismus?",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché in inglese per il lavoro agile si dice «remote work» o «work from home»."
+    },
+    {
+     "id": "o2",
+     "text": "Perché è un verbo italiano formato da una parola inglese."
+    },
+    {
+     "id": "o3",
+     "text": "Perché è nato dal doppiaggio dei film."
+    }
+   ],
+   "correctOptionId": "o1",
+   "evidence": "smart working: lavoro agile (inglese corretto: remote work; work from home)",
+   "explanation": "Gli pseudoanglicismi sono parole prese dall’inglese che hanno cambiato senso o ne hanno preso uno nuovo; la lista riporta il termine inglese corretto.",
+   "explanationHelp": "Pseudoanglizismen sind englische Wörter, die im Italienischen ihre Bedeutung geändert haben; die Liste nennt das korrekte englische Wort."
+  },
+  {
+   "id": "q4",
+   "type": "single_choice",
+   "prompt": "Rispondi in base al testo.\nChe cosa direbbe, secondo il testo, un italiano senza l’influsso del doppiaggio invece di «assolutamente sì»?",
+   "promptHelp": "Antworte nach dem Text. Was würde man laut Text ohne den Einfluss der Synchronisation statt „assolutamente sì“ sagen?",
+   "options": [
+    {
+     "id": "o1",
+     "text": "«Certamente»."
+    },
+    {
+     "id": "o2",
+     "text": "«Non c’è problema»."
+    },
+    {
+     "id": "o3",
+     "text": "«Assolutamente no»."
+    }
+   ],
+   "correctOptionId": "o1",
+   "evidence": "la cui traduzione naturale sarebbe «certamente»",
+   "explanation": "Il testo dice che «assolutamente sì» è nato da una resa innaturale di absolutely. Anche «non c’è problema» è doppiaggese (da no problem): non è la traduzione naturale.",
+   "explanationHelp": "Laut Text ist „assolutamente sì“ eine unnatürliche Wiedergabe von absolutely. Auch „non c’è problema“ ist doppiaggese (von no problem), also keine natürliche Übersetzung."
   }
  ],
  "reading": {
-  "title": "Le parole nuove (nach Wikipedia, bearbeitet)",
-  "text": "Un neologismo è una parola nuova in una lingua. Il termine viene dal francese néologisme e, prima ancora, dal greco neos-logos, cioè «nuova parola». La neologia è uno dei principali modi in cui una lingua si rinnova: le parole nuove servono a dare un nome a invenzioni, fenomeni e scoperte recenti.\n\nEsistono tipi diversi. Alcune parole nascono da termini già presenti nella lingua, con suffissi, prefissi o composizione. Altre arrivano da lingue straniere: in questo caso si parla di prestiti. A volte invece una parola già in uso riceve un significato nuovo, come navigare su Internet o chiocciola per il simbolo @. I neologismi che durano poco si chiamano occasionalismi.\n\nSpesso i neologismi diventano popolari attraverso i mezzi di comunicazione o il passaparola, soprattutto tra i più giovani. Praticamente ogni parola, in qualche periodo, è stata un neologismo.\n\nMa chi decide se una parola nuova resta? Molti pensano che sia il dizionario a deciderlo. In realtà il destino di un neologismo dipende da molti fattori: è importante che la parola si adatti ai suoni e alle forme della lingua, che il fenomeno descritto rimanga attuale e che la maggior parte dei parlanti la accetti. È possibile che i linguisti ritardino l’accettazione, per esempio se non includono la parola nei dizionari. Se però il pubblico continua a usare il termine, questo entra nella lingua nonostante le obiezioni degli esperti.\n\nL’Accademia della Crusca, nata a Firenze nel 1583, è la più antica accademia linguistica del mondo. Dal 2015 un suo gruppo, «Incipit», osserva le parole straniere nuove, soprattutto inglesi, ed esprime pareri: spesso suggerisce un’alternativa in italiano. Non è detto però che i mezzi di comunicazione e il pubblico seguano sempre questi consigli."
+  "title": "Itanglese (nach Wikipedia, bearbeitet)",
+  "text": "Il termine *itanglese* viene definito dal dizionario Hoepli come «la lingua italiana usata in certi contesti ed ambienti, caratterizzata da un ricorso frequente e arbitrario a termini e locuzioni inglesi».\n\n**Ibridazione**\nEsempi evidenti di itanglese si possono riscontrare nei linguaggi settoriali dell’informatica, dello sport, e più in generale in ambito aziendale. In tali settori all’uso consistente di anglicismi crudi, anche quando l’italiano prevede una o più valide alternative, si affiancano veri e propri neologismi ibridi fra le due lingue (ibridismi), percepiti e usati come tecnicismi. […] La tabella seguente fornisce un elenco non esaustivo di ibridismi:\nbootare (to boot): avviare (il sistema operativo)\nbypassare (to bypass): aggirare\nimplementare (to implement): attuare; porre in opera\nkillare (to kill): uccidere; terminare\nmatchare (to match): abbinare; appaiare\nschedulare (to schedule): pianificare; programmare\nsplittare (to split): suddividere\nstartare (to start): iniziare; cominciare\ndroppare (to drop): buttare (a terra); gettare\nbannare (to ban): bandire\n\n**Pseudoanglicismi**\nUn fenomeno correlato è quello degli pseudoanglicismi, ovvero di quei cloni presi in prestito dall’inglese che hanno subito una traslazione di senso quando non addirittura una vera e propria invenzione di nuovi significati. La tabella seguente presenta una lista non esaustiva di pseudoanglicismi, chiarendone il significato in italiano e riportando il termine inglese corretto:\nbeauty case: valigetta per cosmetici (inglese corretto: toilet bag)\nbox: autorimessa, garage (inglese corretto: garage)\nfooting: corsa leggera (inglese corretto: jogging)\nmister: allenatore (inglese corretto: coach)\nrecordman: primatista (inglese corretto: record holder)\nsmart working: lavoro agile (inglese corretto: remote work; work from home)\n\nA volte lo pseudoanglicismo presenta scostamenti di senso più sottili, ma comunque errati, dal termine originale inglese: è il caso di *election day*, usato in italiano «giornata con più consultazioni elettorali in contemporanea», mentre in inglese intende genericamente una giornata elettorale, a prescindere dal numero di elezioni che vi si svolgono.\n\n**Doppiaggese**\nIl doppiaggese è un altro analogo e ben noto fenomeno di interferenza morfosintattica esercitata dall’inglese sulla lingua italiana, veicolato dai prodotti commerciali della cultura di massa. Si tratta di una variante che compare in alcuni film come risultato del doppiaggio. […] In molti casi, le forme «artificiali» del doppiaggese si sono affermate prepotentemente nella lingua di destinazione, grazie all’influenza dei media sulla cultura di massa, insediandosi stabilmente e perdendo la percezione del loro carattere «innaturale». Un caso notevole di questa accettazione è costituito da frasi come «non c’è problema» (doppiaggese per *no problem*) e dall’onnipresente «assolutamente sì», nato da una sciatta e innaturale resa dell’originale inglese *absolutely*, la cui traduzione naturale sarebbe «certamente»."
  },
  "reviewStatus": "unchecked"
 }

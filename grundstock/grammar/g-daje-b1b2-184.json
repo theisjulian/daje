@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-184",
- "title": "Due opinioni sul giornale di classe (1)",
+ "title": "Due opinioni sul giornale di classe (1): la proposta di Irene",
  "language": "it",
  "level": "B2",
- "description": "Grammatica per comprendere e scrivere · Due opinioni sul giornale di classe (1) · livello difficile.",
+ "description": "Grammatica per comprendere e scrivere · Due opinioni sul giornale di classe (1): la proposta di Irene · livello difficile.",
  "topics": [
   "Grammatica per comprendere e scrivere",
   "Grammatik"
@@ -46,47 +46,39 @@
   {
    "id": "q1",
    "type": "gap_choice",
-   "prompt": "Completa il testo: scegli la forma giusta. Tra parentesi c’è solo l’infinito: decidi tu modo e tempo.",
-   "text": "A — Una pubblicazione lenta, di Irene. Preferirei un giornale che esce poche volte all’anno, ma che [[g1]] (avere) il tempo di scegliere e verificare i contenuti. Se ogni giorno dovessimo pubblicare qualcosa, rischieremmo di scambiare la quantità per partecipazione. [[g2]] (volere) che ciascuno [[g3]] (potere) lavorare su una domanda vera, anche quando la risposta richiede più di una settimana. Un’intervista preparata con cura mi interesserebbe più di dieci messaggi che ripetono un annuncio.\nNon sono contraria agli strumenti digitali. Li userei per raccogliere proposte e correggere bozze, purché [[g4]] (essere) chiaro quale versione stiamo leggendo. Mi preoccupa invece l’idea che tutto debba essere visibile immediatamente. Un testo non ancora controllato può contenere un nome sbagliato o una frase attribuita alla persona sbagliata. Se lo condividessimo troppo presto, la correzione potrebbe arrivare soltanto a una parte dei lettori.\nIo terrei un archivio delle versioni pubblicate e spiegherei gli eventuali cambiamenti. Non cancellerei un errore fingendo che non sia mai esistito. Inoltre sceglierei un formato stampabile: alcune persone leggono meglio su carta, altre preferiscono uno schermo. Un numero breve [[g5]] circolare in entrambi i modi. Il tempo risparmiato evitando aggiornamenti continui [[g6]] (essere) dedicato all’ascolto e alla revisione.\nLa mia proposta [[g7]] (avere) un limite: certe notizie arriverebbero tardi. Per gli avvisi urgenti userei quindi un canale separato, con poche informazioni essenziali. Il giornale [[g8]] (conservare) un altro scopo: raccontare, discutere e lasciare una traccia leggibile anche dopo qualche mese. Se tutto [[g9]] (essere) costruito intorno all’urgenza, perderemmo questa possibilità.\n\nB — Un dialogo che continua, di Samuele. Capisco la proposta di Irene, ma [[g10]] (volere) che il giornale [[g11]] (potere) ricevere risposte durante il lavoro. Un numero pubblicato soltanto alla fine rischia di sembrare concluso, mentre alcune domande cambiano grazie ai lettori. Creerei una sezione di progetti in corso, chiaramente distinta dagli articoli verificati. Non vi inserirei informazioni personali né citazioni non autorizzate: presenterei il tema e chiederei suggerimenti.\nPer esempio, se stessimo studiando l’uso del cortile, potremmo pubblicare le domande prima delle conclusioni. Un compagno che non partecipa alla redazione [[g12]] indicarci un problema trascurato. Questo non significherebbe trattare ogni commento come un dato affidabile. La redazione dovrebbe controllare, confrontare e spiegare le proprie scelte. Nessuno strumento elimina quella responsabilità.\nAnch’io [[g13]] (conservare) le versioni e segnalerei le correzioni. Aggiungerei però una data di aggiornamento e un modo semplice per contattarci. Mi piacerebbe che chi trova un errore sapesse a chi scrivere, senza doverlo trasformare in una discussione pubblica. Non chiederei ai redattori di rispondere a qualsiasi ora: definirei turni e tempi ragionevoli.\nIl mio progetto richiederebbe più organizzazione e [[g14]] diventare dispersivo. Per questo lo proverei con un solo argomento. Se i commenti non aiutassero il lavoro, cambierei il sistema. Concordo con Irene sul punto principale: pubblicare non significa soltanto premere un pulsante. Divergiamo sul momento in cui coinvolgere i lettori. Forse [[g15]] (potere) combinare un’edizione stabile con uno spazio limitato di confronto.",
+   "prompt": "Completa la proposta di Irene: scegli la forma giusta. Tra parentesi c’è solo l’infinito: decidi tu modo e tempo.",
+   "promptHelp": "Ergänze den Vorschlag von Irene: Wähle die richtige Form. In Klammern steht nur der Infinitiv – Modus und Zeit entscheidest du.",
+   "text": "A — Una pubblicazione lenta, di Irene. Preferirei un giornale che esce poche volte all’anno, ma che abbia il tempo di scegliere e verificare i contenuti. Se ogni giorno [[g1]] (dovere) pubblicare qualcosa, rischieremmo di scambiare la quantità per partecipazione. Vorrei che ciascuno [[g2]] (potere) lavorare su una domanda vera, anche quando la risposta richiede più di una settimana. Un’intervista preparata con cura mi interesserebbe più di dieci messaggi che ripetono un annuncio.\nNon sono contraria agli strumenti digitali. Li userei per raccogliere proposte e correggere bozze, purché [[g3]] (essere) chiaro quale versione stiamo leggendo. Mi preoccupa invece l’idea che tutto debba essere visibile immediatamente. Un testo non ancora controllato può contenere un nome sbagliato o una frase attribuita alla persona sbagliata. Se lo condividessimo troppo presto, la correzione [[g4]] (potere) arrivare soltanto a una parte dei lettori.\nIo terrei un archivio delle versioni pubblicate e spiegherei gli eventuali cambiamenti. Non cancellerei un errore fingendo che non sia mai esistito. Inoltre sceglierei un formato stampabile: alcune persone leggono meglio su carta, altre preferiscono uno schermo. Un numero breve potrebbe circolare in entrambi i modi. Il tempo risparmiato evitando aggiornamenti continui [[g5]] (essere) dedicato all’ascolto e alla revisione.\nLa mia proposta [[g6]] (avere) un limite: certe notizie arriverebbero tardi. Per gli avvisi urgenti userei quindi un canale separato, con poche informazioni essenziali. Il giornale [[g7]] (conservare) un altro scopo: raccontare, discutere e lasciare una traccia leggibile anche dopo qualche mese. Se tutto [[g8]] (essere) costruito intorno all’urgenza, perderemmo questa possibilità.",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "ha",
-      "avesse",
-      "abbia"
+      "dovessimo",
+      "dovremmo",
+      "dobbiamo"
      ],
-     "answer": "abbia"
+     "answer": "dovessimo"
     },
     {
      "id": "g2",
      "options": [
-      "Volessi",
-      "Vorrei",
-      "Voglio"
-     ],
-     "answer": "Vorrei"
-    },
-    {
-     "id": "g3",
-     "options": [
-      "poteva",
       "potesse",
-      "possa"
+      "potrebbe",
+      "potrà"
      ],
      "answer": "potesse"
     },
     {
-     "id": "g4",
+     "id": "g3",
      "options": [
-      "sia",
-      "era",
-      "fosse"
+      "fosse",
+      "sarebbe",
+      "era"
      ],
      "answer": "fosse"
     },
     {
-     "id": "g5",
+     "id": "g4",
      "options": [
       "potrebbe",
       "possa",
@@ -95,7 +87,7 @@
      "answer": "potrebbe"
     },
     {
-     "id": "g6",
+     "id": "g5",
      "options": [
       "sarebbe",
       "fosse",
@@ -104,7 +96,7 @@
      "answer": "sarebbe"
     },
     {
-     "id": "g7",
+     "id": "g6",
      "options": [
       "avrebbe",
       "abbia",
@@ -113,79 +105,26 @@
      "answer": "avrebbe"
     },
     {
-     "id": "g8",
+     "id": "g7",
      "options": [
+      "conserverebbe",
       "conservi",
-      "conservasse",
-      "conserverebbe"
+      "conservasse"
      ],
      "answer": "conserverebbe"
     },
     {
-     "id": "g9",
+     "id": "g8",
      "options": [
       "fosse",
       "sarebbe",
       "sia"
      ],
      "answer": "fosse"
-    },
-    {
-     "id": "g10",
-     "options": [
-      "vorrei",
-      "voglio",
-      "volessi"
-     ],
-     "answer": "vorrei"
-    },
-    {
-     "id": "g11",
-     "options": [
-      "possa",
-      "potrebbe",
-      "potesse"
-     ],
-     "answer": "potesse"
-    },
-    {
-     "id": "g12",
-     "options": [
-      "potesse",
-      "potrebbe",
-      "possa"
-     ],
-     "answer": "potrebbe"
-    },
-    {
-     "id": "g13",
-     "options": [
-      "conserverei",
-      "conservassi",
-      "conservo"
-     ],
-     "answer": "conserverei"
-    },
-    {
-     "id": "g14",
-     "options": [
-      "potesse",
-      "potrebbe",
-      "possa"
-     ],
-     "answer": "potrebbe"
-    },
-    {
-     "id": "g15",
-     "options": [
-      "potremmo",
-      "possiamo",
-      "potessimo"
-     ],
-     "answer": "potremmo"
     }
    ],
-   "promptHelp": "Ergänze den Text: Wähle die richtige Form. In Klammern steht nur der Infinitiv – Modus und Zeit entscheidest du."
+   "explanation": "Ipotesi e proposte: se + congiuntivo imperfetto, nella principale il condizionale (se tutto fosse …, perderemmo; se i commenti non aiutassero …, cambierei). Dopo vorrei che / mi piacerebbe che: congiuntivo imperfetto. Dopo purché: congiuntivo. Nelle frasi principali che fanno una proposta: condizionale.",
+   "explanationHelp": "Hypothesen und Vorschläge: se + congiuntivo imperfetto, im Hauptsatz Konditional. Nach vorrei che / mi piacerebbe che: congiuntivo imperfetto. Nach purché: congiuntivo. Hauptsätze mit Vorschlag: Konditional."
   }
  ],
  "reviewStatus": "unchecked"

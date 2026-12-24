@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-171",
- "title": "Un segnale dallo spazio (2)",
+ "title": "Sputnik 1: un segnale dallo spazio",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · Un segnale dallo spazio (2) · livello difficile.",
+ "description": "Passato remoto: uso produttivo · Sputnik 1: un segnale dallo spazio · livello difficile.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -14,14 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Voce „Sputnik 1“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. November 2025, Version 148130566: https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566, abgerufen am 24.12.2026 (Einleitung). Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sputnik_1&action=history). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Eigener Text mit frei erfundener Rahmenhandlung; die Sachangaben am Anfang sind in eigenen Worten wiedergegeben (Build 16: ersetzt die nicht mehr abrufbare Quelle ESA Kids).",
    "url": "https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566",
-   "rights": "cleared"
+   "rights": "cleared",
+   "citation": "Text: Voce „Sputnik 1“ (Einleitung). In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. November 2025, Version 148130566: https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sputnik_1&action=history). Wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext: die Verbformen in den Lücken sind durch den Infinitiv ersetzt. Der russische Originalname nach „Sputnik 1“ ist ausgelassen. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Text in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Sputnik 1",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2025-11-22"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -39,73 +46,90 @@
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It12/13 eA 1.2"
+  "curriculum": "It12/13 eA 1.2",
+  "niveau": "eA"
  },
  "grammar": {
   "topic": "it12-remoto-prod",
   "topicTitle": "Passato remoto: uso produttivo",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3171
+  "order": 3171,
+  "kern": false
  },
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "Sputnik 1, il primo satellite artificiale, fu lanciato dall’Unione Sovietica il 4 ottobre 1957. Era una piccola sfera di metallo con quattro antenne e [[g1]] (trasmettere) un segnale radio. Il lancio [[g2]] (dare, passato remoto) il via alla corsa allo spazio.\nQuando la classe [[g3]] (cominciare, passato prossimo) il laboratorio, molti studenti avevano già visto immagini di satelliti, ma non sapevano distinguerne le funzioni. L’insegnante [[g4]] (proporre, passato prossimo) di costruire una linea del tempo e ha chiesto di annotare la fonte di ogni data. Un gruppo aveva raccolto informazioni da pagine diverse; un altro [[g5]] (cercare) soltanto fotografie.\nLa prima presentazione mostrò quanto fosse facile confondere un’immagine illustrativa con la documentazione di un evento. Gli studenti decisero allora di aggiungere didascalie precise. [[g6]] (inserire, passato remoto) soltanto immagini di cui conoscevano l’origine e [[g7]] (attribuire, passato remoto) ogni data alla sua fonte.\nAlla fine il cartellone era più semplice di quanto avessero immaginato. [[g8]] (contenere) poche date controllate, collegamenti alle fonti e domande sulle funzioni dei satelliti. Il gruppo non pretendeva di raccontare tutta la storia dell’esplorazione spaziale. Aveva imparato a costruire un piccolo percorso documentato e a distinguere ciò che una fonte afferma da ciò che un lettore aggiunge. La scelta dei tempi verbali nel racconto cambia la prospettiva narrativa, non la data storica riportata all’inizio.",
+   "prompt": "Mehr Übung. Completa l’inizio della voce enciclopedica su Sputnik 1 con le forme dei verbi tra parentesi: passato remoto per i fatti conclusi e datati, imperfetto per la descrizione e le azioni in corso. Dove il testo permette due forme, valgono tutte e due.",
+   "promptHelp": "Mehr Übung. Ergänze den Anfang des Lexikonartikels über Sputnik 1 mit den Formen der Verben in Klammern: passato remoto für abgeschlossene, datierte Ereignisse, imperfetto für Beschreibung und laufende Handlungen. Wo der Text zwei Formen zulässt, zählen beide.",
+   "text": "Sputnik 1 […] fu il primo satellite artificiale mandato in orbita intorno alla Terra. Venne lanciato dal cosmodromo di Bajkonur dall’Unione Sovietica raggiungendo un’orbita ellittica terrestre bassa il 4 ottobre 1957; [[g1]] (rimanere) in orbita per tre settimane prima che le sue batterie si esaurissero, quindi [[g2]] (continuare) a orbitare per altri due mesi prima di rientrare nell’atmosfera distruggendosi. [[g3]] (essere) costituito da una sfera di metallo levigata del diametro di 58 cm con quattro antenne radio esterne per trasmettere gli impulsi.\nIl suo segnale radio fu facilmente rilevabile anche dai radioamatori, la sua inclinazione orbitale di 65° e il periodo orbitale furono tali che la sua traiettoria di volo sorvolava praticamente l’intera Terra abitata. La sorpresa per questo successo [[g4]] (scatenare) negli Stati Uniti la crisi dello Sputnik e [[g5]] (dare) il via alla corsa allo spazio nel contesto della guerra fredda. Il lancio [[g6]] (avere) profonde conseguenze portando a nuovi sviluppi in campo politico, militare, tecnologico e scientifico. […]\nSputnik 1 venne lanciato durante l’anno geofisico internazionale dal sito n. 1/5 del cosmodromo di Bajkonur, allora nella RSS Kazaka. […] I segnali [[g7]] (continuare) per 21 giorni fino a quando le batterie del trasmettitore si [[g8]] (esaurire) il 26 ottobre 1957. Lo Sputnik [[g9]] (bruciare) il 4 gennaio 1958 mentre [[g10]] (rientrare) nell’atmosfera terrestre, dopo tre mesi, 1 440 orbite completate della Terra e una distanza percorsa di circa 70 milioni di km.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "trasmetteva"
+      "rimase"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "diede",
-      "dette"
+      "continuò"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "ha cominciato"
+      "Era"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "ha proposto"
+      "scatenò"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "cercava"
+      "dette",
+      "diede"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "inserirono"
+      "ebbe"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "attribuirono"
+      "continuarono"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "Conteneva"
+      "esaurirono"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "bruciò"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "rientrava",
+      "stava rientrando"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+   "explanation": "Passato remoto: fatti conclusi, spesso con una durata precisa o una data (rimase per tre settimane, continuò per altri due mesi, continuarono per 21 giorni, si esaurirono il 26 ottobre, bruciò il 4 gennaio) e conseguenze (scatenò, dette o diede, ebbe). Imperfetto: descrizione (era costituito) e azione in corso (mentre rientrava).",
+   "explanationHelp": "Passato remoto: abgeschlossene Ereignisse, oft mit genauer Dauer oder Datum, und Folgen. Imperfetto: Beschreibung (era costituito) und laufende Handlung (mentre rientrava)."
   }
  ],
  "reviewStatus": "unchecked"

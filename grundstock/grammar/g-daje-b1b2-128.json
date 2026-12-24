@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-128",
- "title": "Passato remoto",
+ "title": "Cavalleria rusticana: passato remoto o imperfetto?",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · Passato remoto · livello difficile.",
+ "description": "Passato remoto: uso produttivo · Cavalleria rusticana: passato remoto o imperfetto? · livello difficile.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426",
+   "rights": "cleared",
+   "citation": "Text: Giovanni Verga, „Cavalleria rusticana“, aus: Vita dei campi (Novellensammlung), Ausgabe von 1881 nach dem Digitalisat „Vita dei campi.djvu“. Textgrundlage: Wikisource (it.wikisource.org), Version 3861426: https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426, abgerufen am 24.12.2026. Gemeinfrei: Giovanni Verga ist 1922 gestorben (mehr als 70 Jahre). Anfang der Novelle bis zum ersten Satz von „La gnà Lola si maritò …“, wörtlich; als Lückentext: die Verbformen in den Lücken sind durch den Infinitiv ersetzt. Schreibweise der Ausgabe von 1881 beibehalten, Apostrophe und Auslassungspunkte typografisch vereinheitlicht.",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426",
+    "author": "Giovanni Verga (1840–1922)",
+    "title": "Cavalleria rusticana",
+    "site": "it.wikisource.org",
+    "date": "1881"
+   }
   }
  ],
  "catalog": {
@@ -32,7 +45,8 @@
    "unit": "Lehrplan · Sprachliche Mittel",
    "section": ""
   },
-  "curriculum": "It12/13 eA 1.2"
+  "curriculum": "It12/13 eA 1.2",
+  "niveau": "eA"
  },
  "grammar": {
   "topic": "it12-remoto-prod",
@@ -46,155 +60,111 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa le forme richieste. Persona, modo e tempo sono tra parentesi.",
-   "text": "1. essere — passato remoto — io → [[g1]]\n2. essere — passato remoto — tu → [[g2]]\n3. essere — passato remoto — lui/lei → [[g3]]\n4. essere — passato remoto — noi → [[g4]]\n5. essere — passato remoto — voi → [[g5]]\n6. essere — passato remoto — loro → [[g6]]\n7. avere — passato remoto — io → [[g7]]\n8. avere — passato remoto — tu → [[g8]]\n9. avere — passato remoto — lui/lei → [[g9]]\n10. avere — passato remoto — noi → [[g10]]\n11. avere — passato remoto — voi → [[g11]]\n12. avere — passato remoto — loro → [[g12]]\n13. fare — passato remoto — io → [[g13]]\n14. fare — passato remoto — tu → [[g14]]\n15. fare — passato remoto — lui/lei → [[g15]]\n16. fare — passato remoto — noi → [[g16]]\n17. fare — passato remoto — voi → [[g17]]\n18. fare — passato remoto — loro → [[g18]]\n19. dire — passato remoto — io → [[g19]]\n20. dire — passato remoto — tu → [[g20]]\n21. dire — passato remoto — lui/lei → [[g21]]\n22. dire — passato remoto — noi → [[g22]]\n23. dire — passato remoto — voi → [[g23]]\n24. dire — passato remoto — loro → [[g24]]",
+   "prompt": "Completa l’inizio della novella di Giovanni Verga con le forme dei verbi tra parentesi. Decidi tu: passato remoto per i fatti che fanno avanzare la storia, imperfetto per le abitudini, lo sfondo e gli stati d’animo. Verga scrive «nè», «chè», «s’imbattè»: è la grafia del 1881.\nParole utili: gnà = signora · pavoneggiarsi = mostrarsi con orgoglio · si era fatta sposa = si era fidanzata · sfogarsi = liberarsi della rabbia · imbattersi in = incontrare per caso · maritarsi = sposarsi · ballatoio = balcone · facemu cuntu ca chioppi e scampau (siciliano) = facciamo conto che è piovuto e ha smesso",
+   "promptHelp": "Ergänze den Anfang von Giovanni Vergas Novelle mit den Formen der Verben in Klammern. Du entscheidest: passato remoto für Ereignisse, die die Geschichte voranbringen, imperfetto für Gewohnheiten, Hintergrund und Gefühlslagen. Verga schreibt „nè“, „chè“, „s’imbattè“ – so schrieb man 1881.",
+   "text": "Turiddu Macca, il figlio della gnà Nunzia, come [[g1]] (tornare) da fare il soldato, ogni domenica si [[g2]] (pavoneggiare) in piazza coll’uniforme da bersagliere e il berretto rosso, che sembrava quella della buona ventura, quando mette su banco colla gabbia dei canarini. Le ragazze se lo rubavano cogli occhi, mentre [[g3]] (andare) a messa col naso dentro la mantellina, e i monelli gli ronzavano attorno come le mosche. Egli aveva portato anche una pipa col re a cavallo che pareva vivo, e accendeva gli zolfanelli sul dietro dei calzoni, levando la gamba, come se desse una pedata. Ma con tutto ciò Lola di massaro Angelo non si era fatta vedere nè alla messa, nè sul ballatoio, chè si era fatta sposa con uno di Licodia, il quale faceva il carrettiere e aveva quattro muli di Sortino in stalla. Dapprima Turiddu come lo [[g4]] (sapere), santo diavolone! voleva trargli fuori le budella della pancia, voleva trargli, a quel di Licodia! però non ne [[g5]] (fare) nulla, e si [[g6]] (sfogare) coll’andare a cantare tutte le canzoni di sdegno che [[g7]] (sapere) sotto la finestra della bella.\n\n— Che non ha nulla da fare Turiddu della gnà Nunzia, dicevano i vicini, che passa la notte a cantare come una passera solitaria?\n\nFinalmente [[g8]] (imbattersi) in Lola che tornava dal viaggio alla Madonna del Pericolo, e al vederlo, non si fece nè bianca nè rossa quasi non fosse stato fatto suo.\n\n— Beato chi vi vede! le [[g9]] (dire).\n\n— Oh, compare Turiddu, me l’avevano detto che siete tornato al primo del mese.\n\n— A me mi hanno detto delle altre cose ancora! [[g10]] (rispondere) lui. Che è vero che vi maritate con compare Alfio, il carrettiere?\n\n— Se c’è la volontà di Dio! rispose Lola tirandosi sul mento le due cocche del fazzoletto.\n\n— La volontà di Dio la fate col tira e molla come vi torna conto! E la volontà di Dio fu che dovevo tornare da tanto lontano per trovare ste belle notizie, gnà Lola!\n\nIl poveraccio tentava di fare ancora il bravo, ma la voce gli si era fatta rocca; ed egli andava dietro alla ragazza dondolandosi colla nappa del berretto che gli ballava di qua e di là sulle spalle. A lei, in coscienza, rincresceva di vederlo così col viso lungo, però non aveva cuore di lusingarlo con belle parole.\n\n— Sentite, compare Turiddu, gli disse alfine, lasciatemi raggiungere le mie compagne. Che direbbero in paese se mi vedessero con voi?…\n\n— È giusto, rispose Turiddu; ora che sposate compare Alfio, che ci ha quattro muli in stalla, non bisogna farla chiacchierare la gente. Mia madre invece, poveretta, la [[g11]] (dovere) vendere la nostra mula baia, e quel pezzetto di vigna sullo stradone, nel tempo ch’ero soldato. [[g12]] (passare) quel tempo che Berta filava, e voi non ci pensate più al tempo in cui ci parlavamo dalla finestra sul cortile, e mi [[g13]] (regalare) quel fazzoletto, prima d’andarmene, che Dio sa quante lacrime ci ho pianto dentro nell’andar via lontano tanto che si perdeva persino il nome del nostro paese. Ora addio, gnà Lola, facemu cuntu ca chioppi e scampau, e la nostra amicizia finiu.\n\nLa gnà Lola si [[g14]] (maritare) col carrettiere; e la domenica si [[g15]] (mettere) sul ballatoio, colle mani sul ventre per far vedere tutti i grossi anelli d’oro che le aveva regalati suo marito.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "fui"
+      "tornò"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "fosti"
+      "pavoneggiava"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "fu"
+      "andavano"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "fummo"
+      "seppe"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "foste"
+      "fece"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "furono"
+      "sfogò",
+      "sfogava"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "ebbi"
+      "sapeva"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "avesti"
+      "s’imbattè",
+      "s’imbatté",
+      "si imbattè",
+      "si imbatté"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "ebbe"
+      "disse"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "avemmo"
+      "rispose"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "aveste"
+      "dovette",
+      "dovè",
+      "dové"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "ebbero"
+      "Passò",
+      "passò"
      ]
     },
     {
      "id": "g13",
      "acceptedAnswers": [
-      "feci"
+      "regalaste"
      ]
     },
     {
      "id": "g14",
      "acceptedAnswers": [
-      "facesti"
+      "maritò"
      ]
     },
     {
      "id": "g15",
      "acceptedAnswers": [
-      "fece"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "facemmo"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "faceste"
-     ]
-    },
-    {
-     "id": "g18",
-     "acceptedAnswers": [
-      "fecero"
-     ]
-    },
-    {
-     "id": "g19",
-     "acceptedAnswers": [
-      "dissi"
-     ]
-    },
-    {
-     "id": "g20",
-     "acceptedAnswers": [
-      "dicesti"
-     ]
-    },
-    {
-     "id": "g21",
-     "acceptedAnswers": [
-      "disse"
-     ]
-    },
-    {
-     "id": "g22",
-     "acceptedAnswers": [
-      "dicemmo"
-     ]
-    },
-    {
-     "id": "g23",
-     "acceptedAnswers": [
-      "diceste"
-     ]
-    },
-    {
-     "id": "g24",
-     "acceptedAnswers": [
-      "dissero"
+      "metteva"
      ]
     }
    ],
-   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit stehen in Klammern."
+   "explanation": "Passato remoto: azioni singole, una dopo l’altra (tornò, seppe, fece, s’imbattè, disse, rispose, dovette, passò, regalaste, si maritò). Imperfetto: abitudini (ogni domenica si pavoneggiava; la domenica si metteva), azioni in corso (mentre andavano) e stati (sapeva). Attenzione al verbo sapere: «come lo seppe» = quando lo venne a sapere; «che sapeva» = che conosceva. Per «si sfogò» va bene anche «si sfogava», se lo intendi come abitudine (ogni notte).",
+   "explanationHelp": "Passato remoto: einzelne Handlungen nacheinander. Imperfetto: Gewohnheiten („ogni domenica“, „la domenica“), laufende Handlungen („mentre“) und Zustände. Beim Verb sapere: „seppe“ = erfuhr, „sapeva“ = wusste/kannte. Bei „si sfogò“ zählt auch „si sfogava“ (als Gewohnheit verstanden)."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

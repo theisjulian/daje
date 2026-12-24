@@ -1,0 +1,197 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-leseverstehen-s2",
+ "title": "Due fonti, due numeri: quanto è alto il Monte Bianco?",
+ "language": "it",
+ "level": "B2",
+ "description": "Leseverstehen (testi autentici) · Due fonti, due numeri: quanto è alto il Monte Bianco? · livello difficile.",
+ "topics": [
+  "Leseverstehen (testi autentici)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quinto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text (Fonte A): Voce „Alpi italiane“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. November 2026, Version 153476193: https://it.wikipedia.org/w/index.php?title=Alpi_italiane&oldid=153476193, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Alpi_italiane&action=history). Wörtlicher Auszug (zwei Sätze aus dem Abschnitt über die höchsten Gipfel), Einzelnachweis entfernt, Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Alpi_italiane&oldid=153476193",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Alpi_italiane&oldid=153476193",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Alpi italiane",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-21"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text (Fonte B): Voce „Monte Bianco“, Abschnitt „Altezza“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 30. November 2026, Version 153614342: https://it.wikipedia.org/w/index.php?title=Monte_Bianco&oldid=153614342, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Monte_Bianco&action=history). Wörtliche Auszüge, gekürzt ([…]); Einzelnachweise entfernt, Höhenangaben einheitlich mit Punkt als Tausendertrennzeichen und „m“ geschrieben, Formfehler der Quelle berichtigt („Dicembre“ → „dicembre“), Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Monte_Bianco&oldid=153614342",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Monte_Bianco&oldid=153614342",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Monte Bianco",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-30"
+   }
+  }
+ ],
+ "estimatedMinutes": 15,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Leseverstehen"
+  },
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "leseverstehen"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Leseverstehen: authentische Sachtexte zu Geschichte und Institutionen (Autonomie Südtirols)",
+  "niveau": "beide"
+ },
+ "grammar": {
+  "topic": "it12-leseverstehen",
+  "topicTitle": "Leseverstehen (testi autentici)",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 72,
+  "rule": "**Leggere un testo autentico:** non devi capire ogni parola.\n- Leggi prima il titolo e le domande: che cosa devi cercare?\n- Leggi il testo una volta per capire il senso generale.\n- Poi cerca nel testo i passaggi che rispondono alle domande.\n- Vero o falso: trova la frase del testo che lo dimostra.\n- Domande aperte: rispondi con parole tue, in frasi complete.",
+  "ruleHelp": "**Echte Texte lesen:** Du musst nicht jedes Wort verstehen.\n- Lies zuerst Überschrift und Aufgaben: Was sollst du herausfinden?\n- Lies den Text einmal, um den Gesamtsinn zu erfassen.\n- Such dann gezielt die Stellen, die die Fragen beantworten.\n- Richtig oder falsch: Finde den Satz im Text, der es belegt.\n- Offene Fragen: Antworte in eigenen Worten und in ganzen Sätzen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Quanto è alto il Monte Bianco secondo la fonte A?",
+   "evidence": "è il Monte Bianco (4.810 m)",
+   "promptHelp": "Wie hoch ist der Mont Blanc laut Quelle A?",
+   "explanation": "La fonte A dà un numero senza anno: 4.810 m. (Nella stessa voce, poco più avanti, un elenco indica invece 4.807 m: anche una sola fonte può non essere coerente.)",
+   "explanationHelp": "Quelle A nennt eine Zahl ohne Jahr: 4.810 m. (Im selben Artikel steht etwas weiter unten in einer Liste 4.807 m – auch eine einzige Quelle kann widersprüchlich sein.)",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "4.810 metri."
+    },
+    {
+     "id": "o2",
+     "text": "4.807,3 metri."
+    },
+    {
+     "id": "o3",
+     "text": "4.792 metri."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q2",
+   "prompt": "Perché, secondo la fonte B, l’altezza del Monte Bianco cambia?",
+   "evidence": "Queste variazioni sono dovute ai venti che accumulano la neve sulla cima",
+   "promptHelp": "Warum ändert sich die Höhe des Mont Blanc laut Quelle B?",
+   "explanation": "La roccia resta a 4.792 m; cambia lo strato di ghiaccio e neve sopra la roccia.",
+   "explanationHelp": "Der Fels bleibt bei 4.792 m; es ändert sich die Schicht aus Eis und Schnee darüber.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché il vento accumula più o meno neve sulla cima."
+    },
+    {
+     "id": "o2",
+     "text": "Perché la cima rocciosa si alza ogni anno di qualche metro."
+    },
+    {
+     "id": "o3",
+     "text": "Perché Italia e Francia misurano con metodi diversi."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q3",
+   "prompt": "Che cosa si trova a quota 4.792 metri?",
+   "evidence": "a quota 4.792 m si trova la cima rocciosa",
+   "promptHelp": "Was befindet sich auf 4.792 Metern Höhe?",
+   "explanation": "Il record minimo del 2023 è 4.805,59 m; 4.792 m è la roccia sotto la calotta.",
+   "explanationHelp": "Der Tiefstwert von 2023 ist 4.805,59 m; 4.792 m ist der Fels unter der Eiskappe.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "La cima rocciosa, sotto il ghiaccio e la neve."
+    },
+    {
+     "id": "o2",
+     "text": "Il punto più alto mai misurato."
+    },
+    {
+     "id": "o3",
+     "text": "La vetta misurata nel 2023, l’anno della siccità."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q4",
+   "prompt": "La fonte A sbaglia: il Monte Bianco non è mai stato misurato a 4.810 metri.",
+   "evidence": "nel 2007 a 4.810 m; nel 2009 4.810 m",
+   "promptHelp": "Quelle A irrt sich: Der Mont Blanc wurde nie mit 4.810 Metern gemessen.",
+   "explanation": "Falso. Nel testo: «nel 2007 a 4.810 m; nel 2009 4.810 m». Secondo la fonte B, 4.810 m era l’altezza ufficiale nel 2001, nel 2007 e nel 2009. Il numero della fonte A non è inventato: è una misura più vecchia.",
+   "explanationHelp": "Laut Quelle B war 4.810 m die amtliche Höhe 2001, 2007 und 2009. Die Zahl in Quelle A ist nicht erfunden, sondern eine ältere Messung.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q5",
+   "prompt": "Che cosa dà la fonte B per ogni misura e la fonte A no?",
+   "evidence": "nel 2021 4.807 m",
+   "promptHelp": "Was nennt Quelle B zu jeder Messung, Quelle A aber nicht?",
+   "explanation": "Un dato senza data non si può confrontare: per un numero che cambia bisogna dire quando è stato misurato.",
+   "explanationHelp": "Eine Zahl ohne Datum kann man nicht vergleichen: Bei einer Zahl, die sich ändert, muss man sagen, wann gemessen wurde.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "L’anno (o il mese) della misurazione."
+    },
+    {
+     "id": "o2",
+     "text": "L’unità di misura."
+    },
+    {
+     "id": "o3",
+     "text": "Il Paese in cui si trova la montagna."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q6",
+   "prompt": "Due fonti, due numeri. In una presentazione un compagno di classe ha scritto: «Il Monte Bianco è alto 4.810 metri.» Scrivigli un breve messaggio (60–100 parole): spiega perché le due fonti danno numeri diversi e proponi una frase migliore per la presentazione, con la data della misura e la fonte. Non inventare numeri.",
+   "promptHelp": "Zwei Quellen, zwei Zahlen. Ein Mitschüler hat in seiner Präsentation geschrieben: „Il Monte Bianco è alto 4.810 metri.“ Schreib ihm eine kurze Nachricht auf Italienisch (60–100 Wörter): Erkläre, warum die beiden Quellen verschiedene Zahlen nennen, und schlage einen besseren Satz für die Präsentation vor – mit Datum der Messung und Quelle. Erfinde keine Zahlen.",
+   "explanation": "Controlla: (1) **Contenuto:** perché 4.810 m non è sbagliato ma vecchio (2001, 2007, 2009), perché l’altezza cambia (vento, neve sulla cima), la misura più recente con la data, una frase migliore per la presentazione. (2) **Fonti:** nomina la fonte e l’anno della misura; usa solo numeri del testo. (3) **Lingua:** secondo …, era / è stata misurata, perché, invece; tono amichevole ma chiaro. (4) **Lunghezza:** 60–100 parole.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** warum 4.810 m nicht falsch, sondern alt ist (2001, 2007, 2009), warum sich die Höhe ändert (Wind, Schnee auf dem Gipfel), die neueste Messung mit Datum, ein besserer Satz für die Präsentation. (2) **Quellen:** Quelle und Jahr der Messung nennen; nur Zahlen aus dem Text. (3) **Sprache:** secondo …, era / è stata misurata, perché, invece; freundlicher, aber klarer Ton. (4) **Länge:** 60–100 Wörter.",
+   "type": "open_answer",
+   "modelAnswer": "Ciao! Ho controllato il numero sul Monte Bianco. Non è inventato, ma è vecchio: 4.810 metri era l’altezza ufficiale nel 2001, nel 2007 e nel 2009. L’altezza della vetta cambia, perché il vento accumula più o meno neve sulla cima; la roccia sotto il ghiaccio arriva a 4.792 metri. Secondo la voce «Monte Bianco» di Wikipedia, l’ultima misura è di dicembre 2025: 4.807,3 metri. Io scriverei: «Secondo Wikipedia (voce Monte Bianco), nel dicembre 2025 la vetta misurava 4.807,3 metri; l’altezza cambia di qualche metro a causa della neve.» A domani!",
+   "lines": 8
+  }
+ ],
+ "reading": {
+  "title": "Due fonti sul Monte Bianco (Wikipedia, gekürzt)",
+  "text": "**Fonte A** – dalla voce «Alpi italiane»\n\nLa vetta più alta delle Alpi italiane, confinante con la Francia, è il Monte Bianco (4.810 m); è nel settore delle Alpi Graie, nelle Alpi occidentali. Il Monte Bianco, con i suoi 4.810 m d’altezza, è anche la montagna più alta di tutte le Alpi e d’Europa.\n\n**Fonte B** – dalla voce «Monte Bianco», paragrafo «Altezza»\n\nAl di sotto della calotta sommitale, sotto una coltre di ghiaccio e di neve spessa dai 16 ai 23 m, a quota 4.792 m si trova la cima rocciosa, spostata di 40 m circa più a ovest rispetto alla vetta stessa. […]\n\nNell’agosto del 1986 la misurazione ortometrica rilevata tramite satellite risultava di 4.804 m. Successivamente l’altezza ufficiale è stata per lungo tempo 4.807 m, per poi passare nel 2001 a 4.810 m; nel 2003 a 4.808 m; nel 2005 fu di 4.808 m; nel 2007 a 4.810 m; nel 2009 4.810 m; nel 2015 4.808 m; nel 2021 4.807 m, nel 2023 venne registrato il record minimo (dovuto alla grande siccità dei precedenti 18 mesi) di 4.805,59 m per tornare a 4.807,3 m misurati nel dicembre 2025. Queste variazioni sono dovute ai venti che accumulano la neve sulla cima, determinandone conseguentemente l’altezza. Se durante l’anno si registrano meno giorni ventosi rispetto all’anno precedente, di conseguenza si accumulerà meno neve condizionandone l’altezza. A causa delle continue variazioni della calotta ghiacciata a partire dal 2001 ogni due anni viene fatto un rilevamento ufficiale. Le misurazioni vengono effettuate a cura della Camera provinciale dei geometri dell’Alta Savoia in collaborazione con una società specializzata in rilevamenti tramite GPS."
+ },
+ "reviewStatus": "unchecked"
+}

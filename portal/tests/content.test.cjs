@@ -372,10 +372,13 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
     assert.equal(x.reading.language, undefined, x.id + ': Text auf Italienisch');
     assert.ok(x.reading.text.split(/\s+/).length >= 250 && x.reading.text.includes('[…]'), x.id + ': echter, gekürzter Text');
     const ext = x.sources.filter(s => s.kind === 'external');
-    assert.equal(ext.length, 1, x.id);
-    assert.match(ext[0].url, /^https:\/\/it\.wikipedia\.org\/w\/index\.php\?title=.+&oldid=\d+$/, x.id);
-    assert.match(ext[0].citation, /gekürzt.*CC BY-SA 4\.0.*abgerufen am|abgerufen am.*gekürzt.*CC BY-SA 4\.0/, x.id);
-    assert.equal(ext[0].rights, 'cleared', x.id);
+    // Build 21: „Due fonti, due numeri“ (it12-leseverstehen-s2) vergleicht zwei Wikipedia-Artikel – jede Quelle einzeln geprüft
+    assert.ok(ext.length === 1 || (x.id === 'g-it12-leseverstehen-s2' && ext.length === 2), x.id);
+    for (const e of ext) {
+      assert.match(e.url, /^https:\/\/it\.wikipedia\.org\/w\/index\.php\?title=.+&oldid=\d+$/, x.id);
+      assert.match(e.citation, /gekürzt.*CC BY-SA 4\.0.*abgerufen am|abgerufen am.*gekürzt.*CC BY-SA 4\.0|abgerufen am.*Einzelnachweis.*CC BY-SA 4\.0/, x.id);
+      assert.equal(e.rights, 'cleared', x.id);
+    }
     assert.equal(x.reviewStatus, 'unchecked', x.id);
     const types = new Set(x.questions.map(q => q.type));
     for (const t of types) assert.ok(['single_choice', 'true_false', 'open_answer'].includes(t), x.id + ': ' + t);
@@ -663,8 +666,8 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
 // Build 16 (K16-02): Eine Aufgabe, die auf „den Text“ verweist, braucht einen Text im Paket – sonst sucht die Klasse ins Leere.
 {
   const gdir = '../grundstock/grammar';
-  // bekannt, außerhalb von Kl. 10/11: Inhaltsrunde Kl. 12 (Text aus b1b2-200 ergänzen)
-  const bekannt = new Set(['g-daje-b1b2-097']);
+  // Build 21: b1b2-097 hat jetzt einen eigenen echten Text (Verga) – keine Ausnahme mehr
+  const bekannt = new Set([]);
   // Titel in «…» beginnen groß („Continua «Il cartografo…»“); «dopo»/«invece di» sind Wörter zum Einbauen, kein Text
   const verweis = /(?:\b(?:[Uu]sa|[Rr]iassumi|[Cc]ontinua|[Dd]opo|[Ll]eggi)\b[^.?!]{0,60}«[A-ZÀ-Ù][^»]{2,}»)|\btesto su [A-ZÀ-Ù]|\b(?:[Nn]el|[Dd]al|[Dd]el) testo\b|Mantieni i fatti del testo/;
   const typen = new Set(['open_answer', 'single_choice', 'true_false', 'ordering']);

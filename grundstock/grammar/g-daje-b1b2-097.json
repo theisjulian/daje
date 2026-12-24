@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-097",
- "title": "Il cartografo e il sentiero",
+ "title": "Cavalleria rusticana: la storia vista da Lola",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · Il cartografo e il sentiero · livello medio.",
+ "description": "Passato remoto: uso produttivo · Cavalleria rusticana: la storia vista da Lola · livello medio.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje). Lesetext: eigener Übungstext (derselbe Text wie in den Kl.-11-Übungen „Il cartografo e il sentiero“), seit Build 16 im Paket, damit der Auftrag ohne andere Übung lösbar ist.",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426",
+   "rights": "cleared",
+   "citation": "Text: Giovanni Verga, „Cavalleria rusticana“, aus: Vita dei campi (Novellensammlung), Ausgabe von 1881 nach dem Digitalisat „Vita dei campi.djvu“. Textgrundlage: Wikisource (it.wikisource.org), Version 3861426: https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426, abgerufen am 24.12.2026. Gemeinfrei: Giovanni Verga ist 1922 gestorben (mehr als 70 Jahre). Anfang der Novelle bis „… quando passava.“ (der letzte Satz dieses Absatzes ist ausgelassen), wörtlich; Schreibweise der Ausgabe von 1881 beibehalten (nè, chè, s’imbattè), Apostrophe und Auslassungspunkte typografisch vereinheitlicht. Worterklärungen (Annotazioni): eigene Zusammenstellung (daje).",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426",
+    "author": "Giovanni Verga (1840–1922)",
+    "title": "Cavalleria rusticana",
+    "site": "it.wikisource.org",
+    "date": "1881"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -33,7 +46,8 @@
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It12/13 eA 1.2"
+  "curriculum": "It12/13 eA 1.2",
+  "niveau": "eA"
  },
  "grammar": {
   "topic": "it12-remoto-prod",
@@ -46,18 +60,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Leggi il racconto «Il cartografo e il sentiero». Poi continualo dal punto di vista del ragazzo che trova la carta. Usa il passato remoto per i fatti principali e l’imperfetto per lo sfondo. Mantieni i fatti del testo, ma inventa un seguito autonomo. 160–220 parole.",
-   "modelAnswer": "Il ragazzo chiese alla donna se poteva portare la carta alla biblioteca. Lei accettò, purché non venissero cancellati i punti interrogativi. «Non sono errori», disse. «Sono domande che aspettano qualcuno». Il ragazzo piegò il foglio con attenzione e lo mise in una cartella.\nIn biblioteca incontrò una compagna che conosceva un sentiero segnato sulla carta. Secondo lei arrivava a una casa abbandonata; secondo il ragazzo finiva al torrente. Decisero di non scegliere subito una versione. Cercarono prima altre mappe e trovarono un disegno più recente, nel quale il percorso era stato modificato.\nLa settimana seguente parteciparono a una passeggiata organizzata da una guida. Portarono copie dei documenti e confrontarono i nomi. Non attraversarono il torrente: il passaggio non era sicuro e non volevano dimostrare nulla rischiando. Da lontano videro però i resti di un vecchio muro.\nTornati in biblioteca, aggiunsero una nota su un foglio separato. La carta antica rimase com’era. Il ragazzo capì che continuare il lavoro del cartografo non significava correggerlo con sicurezza, ma rendere riconoscibile ciò che loro avevano osservato. Accanto alla nota lasciò la data e una nuova domanda.",
-   "lines": 15,
-   "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
-   "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
-   "promptHelp": "Lies die Erzählung „Il cartografo e il sentiero“. Setze sie dann aus der Sicht des Jungen fort, der die Karte findet. Erzähle die Haupthandlung im passato remoto, den Hintergrund im imperfetto. Behalte die Fakten aus dem Text bei, erfinde aber eine eigene Fortsetzung. 160–220 Wörter."
+   "prompt": "Leggi l’inizio della novella «Cavalleria rusticana» di Giovanni Verga. Poi racconta la stessa storia dal punto di vista di Lola: che cosa fece e che cosa pensò dopo l’incontro con Turiddu, fino al matrimonio con compare Alfio? Scrivi in terza persona: passato remoto per le azioni che fanno avanzare la storia, imperfetto per lo sfondo e i pensieri, trapassato prossimo per ciò che era successo prima. Resta fedele ai fatti del brano. 120–160 parole.",
+   "promptHelp": "Lies den Anfang von Giovanni Vergas Novelle „Cavalleria rusticana“. Erzähle dann dieselbe Geschichte aus Lolas Sicht (auf Italienisch): Was tat und dachte sie nach der Begegnung mit Turiddu bis zur Hochzeit mit compare Alfio? Schreib in der 3. Person: passato remoto für die Handlungen, die die Geschichte voranbringen, imperfetto für Hintergrund und Gedanken, trapassato prossimo für das, was vorher geschehen war. Bleib bei den Fakten aus dem Text. 120–160 Wörter.",
+   "modelAnswer": "Lola raggiunse le compagne senza voltarsi e per tutta la strada del ritorno non disse una parola. Quando arrivò a casa, salì sul ballatoio e guardò la stradicciuola vuota. Pensava al fazzoletto che aveva regalato a Turiddu prima della sua partenza e alle sere in cui si parlavano dalla finestra sul cortile. Le rincresceva di averlo visto così, col viso lungo e la voce rocca. Ma la madre di Turiddu aveva dovuto vendere la mula e la vigna, mentre compare Alfio faceva il carrettiere e aveva quattro muli in stalla.\nQuella notte Lola ripensò alle canzoni di sdegno che Turiddu aveva cantato sotto la sua finestra e non riuscì a dormire. Alla fine si disse che quella era la volontà di Dio. Poco tempo dopo sposò compare Alfio, e la domenica cominciò a mettersi sul ballatoio con i grossi anelli d’oro che le aveva regalato il marito.",
+   "lines": 12,
+   "explanation": "Controlla: (1) **Contenuto:** il punto di vista di Lola; fatti coerenti con il brano (il fazzoletto, la finestra sul cortile, la madre di Turiddu che ha venduto la mula e la vigna, compare Alfio carrettiere con quattro muli); il matrimonio alla fine. (2) **Tempi:** passato remoto per le azioni (raggiunse, salì, sposò), imperfetto per lo sfondo e i pensieri (pensava, rincresceva), trapassato prossimo per i fatti precedenti (aveva regalato, aveva cantato). (3) **Lingua:** connettivi di tempo (quando, quella notte, alla fine, poco tempo dopo), pronomi chiari (le, lo, gli). (4) **Lunghezza:** 120–160 parole.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Lolas Sicht; Fakten passend zum Text (das Taschentuch, das Fenster zum Hof, Turiddus Mutter, die Maultier und Weinberg verkaufen musste, compare Alfio als Fuhrmann mit vier Maultieren); am Ende die Hochzeit. (2) **Zeiten:** passato remoto für Handlungen, imperfetto für Hintergrund und Gedanken, trapassato prossimo für frühere Ereignisse. (3) **Sprache:** Zeitkonnektoren (quando, quella notte, alla fine, poco tempo dopo), eindeutige Pronomen. (4) **Länge:** 120–160 Wörter."
   }
  ],
  "reading": {
-  "title": "Il cartografo e il sentiero",
-  "text": "Quando era giovane, il cartografo ricevette l’incarico di disegnare i sentieri di una valle. Partì con una borsa leggera e un quaderno. Il sindaco gli aveva mostrato una carta antica, ma molti nomi non erano più usati. Nella prima casa il cartografo incontrò una donna che conosceva la valle meglio di chiunque altro.\n\nLei gli disse che il percorso più breve non era sempre quello indicato sulle mappe. D’inverno il torrente cresceva e alcuni passaggi diventavano impraticabili. Il cartografo prese nota, poi chiese chi avesse costruito il ponte. La donna non ricordava un nome; ricordava invece un gruppo di persone e una primavera molto piovosa.\n\nIl giorno seguente lui andò al torrente. Qualcuno aveva sistemato nuove pietre vicino all’acqua. Il sentiero continuava oltre un bosco e scompariva dietro una curva. Il cartografo capì che la sua carta avrebbe dovuto distinguere ciò che aveva visto da ciò che gli avevano raccontato.\n\nQuando tornò in paese, mostrò il lavoro agli abitanti. Alcuni corressero un nome, altri aggiunsero un passaggio. La carta non fu più soltanto sua. Anni dopo, un ragazzo la trovò in un armadio e domandò perché accanto a certi sentieri ci fossero piccoli punti interrogativi. La donna sorrise: erano il segno che qualcuno aveva lasciato spazio a un’altra visita.",
-  "origin": "own"
+  "title": "Giovanni Verga: Cavalleria rusticana (da «Vita dei campi»), inizio",
+  "text": "Turiddu Macca, il figlio della gnà Nunzia, come tornò da fare il soldato, ogni domenica si pavoneggiava in piazza coll’uniforme da bersagliere e il berretto rosso, che sembrava quella della buona ventura, quando mette su banco colla gabbia dei canarini. Le ragazze se lo rubavano cogli occhi, mentre andavano a messa col naso dentro la mantellina, e i monelli gli ronzavano attorno come le mosche. Egli aveva portato anche una pipa col re a cavallo che pareva vivo, e accendeva gli zolfanelli sul dietro dei calzoni, levando la gamba, come se desse una pedata. Ma con tutto ciò Lola di massaro Angelo non si era fatta vedere nè alla messa, nè sul ballatoio, chè si era fatta sposa con uno di Licodia, il quale faceva il carrettiere e aveva quattro muli di Sortino in stalla. Dapprima Turiddu come lo seppe, santo diavolone! voleva trargli fuori le budella della pancia, voleva trargli, a quel di Licodia! però non ne fece nulla, e si sfogò coll’andare a cantare tutte le canzoni di sdegno che sapeva sotto la finestra della bella.\n\n— Che non ha nulla da fare Turiddu della gnà Nunzia, dicevano i vicini, che passa la notte a cantare come una passera solitaria?\n\nFinalmente s’imbattè in Lola che tornava dal viaggio alla Madonna del Pericolo, e al vederlo, non si fece nè bianca nè rossa quasi non fosse stato fatto suo.\n\n— Beato chi vi vede! le disse.\n\n— Oh, compare Turiddu, me l’avevano detto che siete tornato al primo del mese.\n\n— A me mi hanno detto delle altre cose ancora! rispose lui. Che è vero che vi maritate con compare Alfio, il carrettiere?\n\n— Se c’è la volontà di Dio! rispose Lola tirandosi sul mento le due cocche del fazzoletto.\n\n— La volontà di Dio la fate col tira e molla come vi torna conto! E la volontà di Dio fu che dovevo tornare da tanto lontano per trovare ste belle notizie, gnà Lola!\n\nIl poveraccio tentava di fare ancora il bravo, ma la voce gli si era fatta rocca; ed egli andava dietro alla ragazza dondolandosi colla nappa del berretto che gli ballava di qua e di là sulle spalle. A lei, in coscienza, rincresceva di vederlo così col viso lungo, però non aveva cuore di lusingarlo con belle parole.\n\n— Sentite, compare Turiddu, gli disse alfine, lasciatemi raggiungere le mie compagne. Che direbbero in paese se mi vedessero con voi?…\n\n— È giusto, rispose Turiddu; ora che sposate compare Alfio, che ci ha quattro muli in stalla, non bisogna farla chiacchierare la gente. Mia madre invece, poveretta, la dovette vendere la nostra mula baia, e quel pezzetto di vigna sullo stradone, nel tempo ch’ero soldato. Passò quel tempo che Berta filava, e voi non ci pensate più al tempo in cui ci parlavamo dalla finestra sul cortile, e mi regalaste quel fazzoletto, prima d’andarmene, che Dio sa quante lacrime ci ho pianto dentro nell’andar via lontano tanto che si perdeva persino il nome del nostro paese. Ora addio, gnà Lola, facemu cuntu ca chioppi e scampau, e la nostra amicizia finiu.\n\nLa gnà Lola si maritò col carrettiere; e la domenica si metteva sul ballatoio, colle mani sul ventre per far vedere tutti i grossi anelli d’oro che le aveva regalati suo marito. Turiddu seguitava a passare e ripassare per la stradicciuola, colla pipa in bocca e le mani in tasca, in aria d’indifferenza, e occhieggiando le ragazze; ma dentro ci si rodeva che il marito di Lola avesse tutto quell’oro, e che ella fingesse di non accorgersi di lui quando passava.\n\n**Annotazioni**\ngnà: (siciliano) signora, donna · come tornò: appena tornò · si pavoneggiava: si mostrava con orgoglio · bersagliere: soldato di un corpo dell’esercito con il cappello piumato · quella della buona ventura: l’indovina di piazza, che con i canarini «pesca» la sorte · mantellina: piccolo mantello · se lo rubavano cogli occhi: lo guardavano con desiderio · zolfanelli: fiammiferi · massaro: contadino benestante · ballatoio: balcone lungo e stretto · nè, chè (grafia antica): né, perché · si era fatta sposa: si era fidanzata · Licodia, Sortino: paesi della Sicilia orientale · trargli fuori le budella: (fig.) ucciderlo · canzoni di sdegno: canzoni di rabbia e disprezzo · passera solitaria: uccello che canta da solo · s’imbattè: incontrò per caso · viaggio alla Madonna del Pericolo: pellegrinaggio religioso · non si fece nè bianca nè rossa: non mostrò nessuna emozione · quasi non fosse stato fatto suo: come se la cosa non la riguardasse · vi maritate: vi sposate · cocche: punte · col tira e molla: un po’ sì e un po’ no · come vi torna conto: come vi conviene · ste: queste · rocca: roca · fare il bravo: fare il coraggioso · rincresceva: dispiaceva · lusingarlo: illuderlo · ci ha: ha · baia: di colore rosso scuro · Passò quel tempo che Berta filava: (proverbio) i bei tempi sono finiti · facemu cuntu ca chioppi e scampau, e la nostra amicizia finiu (siciliano): facciamo conto che è piovuto e ha smesso di piovere, e la nostra amicizia è finita · stradicciuola: stradina · occhieggiando: guardando con interesse · ci si rodeva: soffriva di rabbia e gelosia"
  },
  "reviewStatus": "unchecked"
 }
