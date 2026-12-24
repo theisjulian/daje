@@ -53,7 +53,7 @@ for (const [topic, d] of Object.entries(THEMEN)) {
     ok(!/[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/.test(it), x.id + ': typografische Apostrophe');
     // Lesetext: echte Quelle mit fester Version
     if (x.reading) {
-      ok(/\(nach Wikipedia, bearbeitet\)$/.test(x.reading.title) && !x.reading.origin, x.id + ': Lesetext als bearbeitete Fremdquelle gekennzeichnet');
+      ok(/\(da Wikipedia, adattato\)$/.test(x.reading.title) && !x.reading.origin, x.id + ': Lesetext als bearbeitete Fremdquelle gekennzeichnet');
       const ext = x.sources.filter(s => s.kind === 'external');
       ok(ext.length === d.quellen.length, x.id + ': ' + d.quellen.length + ' Quelle(n)');
       for (const q of d.quellen) {

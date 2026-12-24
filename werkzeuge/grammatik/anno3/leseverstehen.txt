@@ -18,7 +18,7 @@
 - Offene Fragen: Antworte in eigenen Worten und in ganzen Sätzen.
 
 %übung mittel | Il Palio di Siena
-#text Il Palio di Siena (Wikipedia, gekürzt)
+#text Il Palio di Siena (da Wikipedia, ridotto)
 Il Palio di Siena è una competizione fra le diciassette Contrade di Siena nella forma di una giostra equestre di origine medievale.
 
 La "carriera", come viene tradizionalmente chiamata la corsa, si svolge normalmente due volte l’anno: il 2 luglio si corre il Palio in onore della Madonna di Provenzano (festa della Visitazione nel calendario antico) e il 16 agosto quello in onore della Madonna Assunta.

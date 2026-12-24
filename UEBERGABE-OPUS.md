@@ -1261,3 +1261,37 @@ Quellen: `uebergabe/QUELLEN-LIZENZEN.md` (Build 22). Test: `portal/tests/korrekt
 - **Kl. 11 «…»**: 46 Fundstellen behoben (anno4/*.txt, anno5/anno6 sprachmittlung). `werkzeuge/anfuehrungszeichen.py` prüft jetzt Kl. 11–13
   und nimmt Aufgaben mit `answerLanguage: "de"` (IT → DE) aus; der F16-17-Test in `oberstufe21.test.cjs` ebenso.
 - N22-19 (171 ↔ 170) und N22-21 (156): kein Handlungsbedarf laut Bericht, nicht geändert.
+
+### 7k-b23-rest · Build 23: Itanglese Wort für Wort, Texte nur in einer Klasse, italienische Lesetitel überall, Art. 9 und ISPRA (24.12.2026)
+Aus den offenen Listen von 7k-b21-oberstufe, 7k-b22-korrektur, 7k-b18-themen1011 und 7k-b19-korrektur. Nur Inhalte (keine Änderungen an
+`portal/dist/*.js|css` außer der generierten `stock-data.js`). IDs unverändert, alle geänderten/neuen Pakete `reviewStatus: unchecked`.
+Quellen: `uebergabe/QUELLEN-LIZENZEN.md` (Build 23). Test: `portal/tests/rest23.test.cjs` (in `npm test`), Wortlaut der Quellen in
+`portal/tests/fixtures/rest23-quellen.json`.
+- **Itanglese (102/182)** mit oldid 152791016 neu abgerufen und Wort für Wort verglichen (Test prüft jedes Stück und jede Lücke):
+  102 hatte ein selbst gesetztes Satzende („… in sempre più ambiti.“) – jetzt „[…] secondo la sua tesi … in sempre più ambiti […].“;
+  182 ohne Abweichung im Fließtext, gekürzte Tabellenzeile „bootare“ jetzt in der Quellenzeile genannt. Quellenzeilen gestrafft (≤ 1000 Zeichen).
+- **Texte in zwei Schuljahren:** 177 (Kl. 13) jetzt echter Text „Ora legale“ (Wikipedia, Vor- und Nachteile, EU-Befragung 2018) mit
+  gleichem Auftrag (zwei Positionen vergleichen, Lösung, Risiko, Prüfung; Muster nur mit Zahlen aus dem Text). 170 (Kl. 11) jetzt
+  „San Marco 1“ (Wikipedia, erster italienischer Satellit) statt eigenem Sputnik-Text; Präpositionen des Originals, Ablenker einzeln geprüft
+  (kein „fra“ neben „tra“, kein „per“ als zweite mögliche Lösung). **Rosso Malpelo** Kl. 12 (Anfang, Teil B; Unglück in der Cava) und Kl. 13
+  (Ende, Ordnen-Übung `it13-remoto-prod-m2`): verschiedene Stellen, nur in Kl. 12 Teil B → so belassen.
+- **Neuer allgemeiner Test:** kein Lesetext (reading.text oder Aufgabentext ≥ 300 Zeichen) mit ≥ 2 gleichen Sätzen (≥ 8 Wörter) in zwei
+  Klassen. Begründete Ausnahmen: keine. **Liste OFFEN (58 Paare, Altbestand des b1b2/202-Imports):** eigene gekennzeichnete Übungstexte, die in
+  benachbarten Klassen für andere Grammatik wiederverwendet werden (Kl. 8↔9: 202-…; Kl. 10↔11: b1b2-…; Kl. 10/11↔12: 159, 163, 195).
+  Die Liste darf nur kürzer werden (der Test meldet auch erledigte Paare).
+- **Deutsch in italienischen Lesetiteln Kl. 8–10** wie in Kl. 11–13: „(da Wikipedia, adattato)“, „(da Wikivoyage, adattato)“, „(da Wikipedia,
+  ridotto)“, „(testo ridotto)“, „(testo ridotto e leggermente adattato)“; N22-18-Test in `korrektur22.test.cjs` auf alle Klassen ausgedehnt,
+  `themen89`/`content`-Tests angepasst. Deutsche Texte (DE → IT) behalten deutsche Titel.
+- **Neu `g-it13-lessico-s5`** „Costituzione, articolo 9: un commento (come all’esame, B.3)“: Wortlaut und Quelle wie im Kolloquium, Kommentar
+  für die Schülerzeitung mit Einwand; steht unter „Lessico tematico e registro“ (Teil B verlangt drei Aufgaben B.1–B.3).
+- **Neu `g-it12-lessico-s2`** „Dal comunicato al giornale radio: i rifiuti urbani nel 2024“: ISPRA-Mitteilung vom 11.12.2025 (CC BY 4.0, auf
+  den Note legali geprüft), wörtliche Auszüge; Datenzettel (Tabelle, 7 Werte, Schreibvarianten zählen), zwei Auswahlfragen mit Beleg,
+  Radionachricht 110–140 Wörter. Kein Bild übernommen, Zahlen nur als Text/Tabelle.
+- **Kl. 10, 20 eigene Texte (7k-b18-themen1011):** ersetzt **089** (Satzzeichen setzen) durch den Anfang von Collodis «Pinocchio»
+  (Wikisource, gemeinfrei; Musterlösung = Original). Die übrigen 19 bleiben gekennzeichnet: 001/002/038/051/083/016 (Puzzle- und
+  Ordnungsaufgaben, deren Blöcke am eigenen Text hängen), 029/075/056/070 (zwei bzw. sechs Meinungen mit Personen – echte Quelle mit dieser
+  Struktur fehlt), 007/053/011 (Bezüge von ci/ne/Pronomen, Wortarten – brauchen dichte Formen im Text), 061 (Umformung „la studentessa“ →
+  Plural), 073 (informelle Notiz → Lei), 017 (Präsens → Vergangenheit; möglich mit einer Film-Handlung in Wikipedia, nicht umgesetzt),
+  005 (Gegensätze im Text; möglich, nicht umgesetzt), 037/060 (Lese- und Schreibaufgabe zu Schulsituationen).
+- **Offen:** fachliche Freigabe; Kl.-12-Doppelungen 159 (↔ 111/081), 163 (↔ 158), 195 (↔ 093/096) und die übrigen OFFEN-Paare; 017 und 005
+  wären mit echten Texten machbar; `werkzeuge/gpt_import.py` würde direkte JSON-Änderungen an b1b2/202 bei einem Neuimport überschreiben.
