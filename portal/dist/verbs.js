@@ -402,7 +402,14 @@ function vbBuild([inf, de, group, cls, o0, band0]) {
   if (imp) tenses.imp = imp;
   return { inf, de, group, band, tenses, pp, pps, aux: auxKey, auxAlt, fg };
 }
-const VB_VERBS = VB_DATA.map(vbBuild);
+/* Build 13 (UI13-08): Die ≈ 25 ms (4-fach gedrosselt) für alle Formen nicht beim Start, sondern bei der ersten Nutzung
+   oder in einer Ruhepause danach. VB_VERBS bleibt dasselbe Feld; Zugriffe gehen über vbAlle(). */
+const VB_VERBS = [];
+function vbAlle() {
+  if (!VB_VERBS.length) VB_VERBS.push(...VB_DATA.map(vbBuild));
+  return VB_VERBS;
+}
+if (typeof window !== 'undefined') addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => vbAlle(), { timeout: 4000 }));
 /* Formen passend zum Geschlecht des Subjekts ('m' | 'f'): bei essere bleibt nur das passende Partizip (Giulia è scesa). */
 const vbGenderForms = (verb, forms, g) => (g ? forms.filter(f => !verb.fg[f] || verb.fg[f] === g) : forms);
 const vbAuxOk = (verb, aux) => aux === verb.aux || (!!verb.auxAlt && aux === verb.auxAlt);
@@ -582,10 +589,10 @@ function vbDiagnose(forms, raw, ctx) {
 }
 const vbTenseName = k => (VB_TENSES.find(t => t[0] === k) || [k, k])[1];
 const vbTensesFor = band => VB_TENSES.filter(t => t[2] <= band);
-const vbList = () => VB_VERBS.filter(v => v.band <= VB_STATE.band && (VB_STATE.group === 'all' || v.group === VB_STATE.group) && v.tenses[VB_STATE.tense]);
-const vbCurrent = () => vbList().find(v => v.inf === VB_STATE.verb) || vbList()[0] || VB_VERBS[0];
+const vbList = () => vbAlle().filter(v => v.band <= VB_STATE.band && (VB_STATE.group === 'all' || v.group === VB_STATE.group) && v.tenses[VB_STATE.tense]);
+const vbCurrent = () => vbList().find(v => v.inf === VB_STATE.verb) || vbList()[0] || vbAlle()[0];
 const vbShuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
-const vbVerb = inf => VB_VERBS.find(v => v.inf === inf);
+const vbVerb = inf => vbAlle().find(v => v.inf === inf);
 /* Je nach Können: Verben mit Fehlern kommen öfter dran (pro Gerät gespeichert, Fehler zählen doppelt, Treffer bauen ab). */
 const VB_ERR_KEY = 'daje-verben-fehler-v1';
 let vbErr = (() => {
@@ -695,7 +702,7 @@ function vbItems(mode) {
       return { verb, tense, p, text, g: g || '', forms: vbGenderForms(verb, verb.tenses[tense][p], g) };
     });
   }
-  const verbs = VB_VERBS.filter(v => v.band <= band && (VB_STATE.group === 'all' || v.group === VB_STATE.group));
+  const verbs = vbAlle().filter(v => v.band <= band && (VB_STATE.group === 'all' || v.group === VB_STATE.group));
   const items = [];
   for (let i = 0; i < 10 && verbs.length; i++) {
     const verb = vbPick(verbs);
@@ -933,4 +940,4 @@ document.addEventListener('submit', e => {
     verbsPage();
   }
 });
-if (typeof module !== 'undefined') module.exports = { VB_VERBS, VB_SENT, VB_STATE, vbJudge, vbOptions, vbItems, vbGenderForms, vbAuxOk, vbDiagnose, vbFeedback };
+if (typeof module !== 'undefined') vbAlle(), (module.exports = { VB_VERBS, VB_SENT, VB_STATE, vbJudge, vbOptions, vbItems, vbGenderForms, vbAuxOk, vbDiagnose, vbFeedback });

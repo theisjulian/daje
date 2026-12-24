@@ -4,50 +4,32 @@
  * kompakte Kopfzeile, Tab-Leiste und „Mehr“-Blatt auf dem Handy.
  */
 
-/* Build 10 (R10-07): Kein „hängender Hover“ auf Touch-Geräten.
- * WebKit auf iPhone/iPad setzt :hover beim Antippen und hält ihn, bis woanders getippt wird: angehobene Karten,
- * getönte Antwortoptionen und blaue Ränder blieben nach dem Tippen stehen (wirkt wie „gewählt“). Von 86 Hover-Regeln
- * in app.css standen nur 7 in @media (hover: hover). Statt jede Regel mit festen Ruhewerten zu überschreiben (die
- * je Farbwelt anders sind), nimmt diese Funktion auf Geräten ohne Hover-Zeiger die :hover-Teile aus den Regeln:
- * Regeln nur für :hover fallen weg, gemischte Listen („a:hover, a:focus-visible“) behalten den Rest. Regeln in
- * @media (hover: hover) und :not(:hover) bleiben unberührt. Rückmeldung beim Drücken kommt weiter über :active.
- * Mit Maus oder Trackpad als Haupteingabe (Computer) bleibt alles wie bisher. */
-function stripTouchHover(doc) {
-  if (!window.matchMedia || !matchMedia('(hover: none)').matches) return 0;
-  let n = 0;
-  // „:hover“ als eigene Bedingung, nicht innerhalb von :not(…)
-  const hasHover = sel => /:hover/.test(sel.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, ''));
-  const walk = list => {
-    for (let i = list.length - 1; i >= 0; i--) {
-      const r = list[i];
-      if (r.cssRules && r.media) {
-        if (/hover\s*:\s*hover/.test(r.media.mediaText)) continue; // schon nur für Maus
-        walk(r.cssRules);
-        continue;
-      }
-      if (r.cssRules && !r.selectorText) {
-        walk(r.cssRules); // @supports, @layer, @container
-        continue;
-      }
-      if (!r.selectorText || !hasHover(r.selectorText)) continue;
-      // :is(:hover, :focus-within) → :is(:focus-within)
-      const sel = r.selectorText.replace(/\(\s*:hover\s*,\s*/g, '(').replace(/\s*,\s*:hover\s*\)/g, ')');
-      const parts = sel.split(/,(?![^()]*\))/).map(x => x.trim()).filter(x => x && !hasHover(x));
-      try {
-        if (!parts.length) list === r.parentRule?.cssRules ? r.parentRule.deleteRule(i) : r.parentStyleSheet.deleteRule(i);
-        else r.selectorText = parts.join(', ');
-        n++;
-      } catch (e) {}
-    }
-  };
-  for (const sheet of (doc || document).styleSheets) {
-    try {
-      walk(sheet.cssRules);
-    } catch (e) {} // fremde Stylesheets ohne Lesezugriff
-  }
-  return n;
+/* Hover-Bereinigung auf Touch-Geräten (R10-07): seit Build 13 in hover.js, das vor dem ersten Bildaufbau läuft. */
+
+/* Build 13 (UI13-08): Skripte, die nur manche brauchen (Konto-Bibliothek), erst bei Bedarf laden. Jedes Skript nur einmal;
+   ein fehlgeschlagener Versuch darf wiederholt werden. In index.html stehen sie als <script type="text/x-daje-bei-bedarf">:
+   Der Browser lädt sie dort nicht, der Service Worker (sw.js) nimmt sie aber in die Offline-Fassung auf, und die iOS-App
+   hat sie ohnehin im Paket. */
+const dajeSkriptLaeuft = new Map();
+function dajeSkript(src) {
+  if (!dajeSkriptLaeuft.has(src))
+    dajeSkriptLaeuft.set(
+      src,
+      new Promise((ok, fail) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.dataset.lib = src;
+        s.onload = () => ok(src);
+        s.onerror = () => {
+          dajeSkriptLaeuft.delete(src);
+          s.remove();
+          fail(new Error('Laden fehlgeschlagen: ' + src));
+        };
+        document.head.append(s);
+      })
+    );
+  return dajeSkriptLaeuft.get(src);
 }
-stripTouchHover();
 
 const ICONS = {
   start: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
@@ -367,7 +349,8 @@ function mirrorLanguageSelect() {
   // Neue Ansicht: Leiste wieder zeigen.
   addEventListener('DOMContentLoaded', () => {
     const main = document.getElementById('main');
-    if (main) new MutationObserver(() => window.scrollY < 80 && set(false)).observe(main, { childList: true });
+    // Build 13 (UI13-08): erst die Klasse prüfen; scrollY erzwingt sonst nach jedem Neuzeichnen ein Layout.
+    if (main) new MutationObserver(() => document.body.classList.contains('tb-min') && window.scrollY < 80 && set(false)).observe(main, { childList: true });
   });
 })();
 
@@ -411,7 +394,10 @@ document.addEventListener('keydown', e => {
       '<button type="button" data-beamer="minus" aria-label="Schrift kleiner" title="Schrift kleiner">A−</button>' +
       '<button type="button" data-beamer="plus" aria-label="Schrift größer" title="Schrift größer">A+</button>' +
       '<button type="button" data-portal="toggle-key" class="is-key" hidden>Lösungen einblenden</button>' +
-      '<button type="button" data-beamer="end" class="is-end">Beamer beenden</button>';
+      // Build 13 (UI13-10): Tastenkürzel nicht mehr auf der Projektion, sondern hinter „?“ (nur für die Lehrkraft)
+      '<button type="button" data-beamer="hilfe" class="is-hilfe" aria-label="Tastenkürzel zeigen" title="Tastenkürzel" aria-expanded="false" aria-controls="beamer-hilfe">?</button>' +
+      '<button type="button" data-beamer="end" class="is-end">Beamer beenden</button>' +
+      '<div id="beamer-hilfe" class="beamer-hilfe" role="group" aria-label="Tastenkürzel" hidden></div>';
     document.body.append(bar);
     watch = new MutationObserver(() => root.classList.contains('is-beamer') && sync());
     watch.observe(document.getElementById('main'), { childList: true });
@@ -455,6 +441,7 @@ document.addEventListener('keydown', e => {
   function leave() {
     if (!root.classList.contains('is-beamer')) return;
     root.classList.remove('is-beamer');
+    hilfe(false);
     const fs = document.fullscreenElement || document.webkitFullscreenElement;
     if (fs) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
     viaFullscreen = false;
@@ -466,14 +453,63 @@ document.addEventListener('keydown', e => {
     if (b.id === 'beamer-open') return root.classList.contains('is-beamer') ? leave() : enter();
     const a = b.dataset.beamer;
     if (a === 'end') return leave();
+    if (a === 'hilfe') return hilfe(b.getAttribute('aria-expanded') !== 'true');
     level = Math.max(0, Math.min(ZOOM.length - 1, level + (a === 'plus' ? 1 : -1)));
     apply();
     store();
     sync();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && root.classList.contains('is-beamer') && !document.querySelector('dialog[open]')) leave();
+    if (e.key !== 'Escape' || !root.classList.contains('is-beamer') || document.querySelector('dialog[open]')) return;
+    if (bar && !bar.querySelector('#beamer-hilfe').hidden) return hilfe(false, true); // erst die Hilfe schließen
+    leave();
   });
+  /* „?“: Tastenkürzel der geöffneten Übung (dieselben wie bisher in der Korrigieren-Leiste) und Esc. */
+  function hilfe(on, fokus) {
+    const box = bar?.querySelector('#beamer-hilfe'),
+      btn = bar?.querySelector('[data-beamer="hilfe"]');
+    if (!box) return;
+    if (on) {
+      const x = typeof currentLesson === 'function' && document.getElementById('listening-form') ? currentLesson() : null;
+      box.innerHTML =
+        '<b>Tastenkürzel</b>' +
+        (x && typeof exKuerzelHTML === 'function' ? exKuerzelHTML(x) : '') +
+        '<small class="ex-kuerzel"><span><kbd>Esc</kbd> <span>Beamer beenden</span></span></small>';
+    }
+    box.hidden = !on;
+    btn.setAttribute('aria-expanded', String(!!on));
+    if (!on && fokus) btn.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    if (bar && !bar.contains(e.target) && !bar.querySelector('#beamer-hilfe').hidden) hilfe(false);
+  });
+  /* Beim Lesen nach unten tritt die Leiste zurück (sie liegt oben rechts über dem Inhalt); Maus, Tastatur oder
+     Hochscrollen holen sie wieder (Build 13, UI13-10). */
+  let ruhY = 0;
+  addEventListener(
+    'scroll',
+    () => {
+      const y = scrollY,
+        vorher = ruhY;
+      ruhY = y; // auch außerhalb der Beamer-Ansicht mitführen, sonst vergleicht der erste Schritt mit einem alten Stand
+      if (!bar || !root.classList.contains('is-beamer')) return;
+      bar.classList.toggle('bm-ruhig', y > 60 && y >= vorher && bar.querySelector('#beamer-hilfe').hidden);
+    },
+    { passive: true }
+  );
+  // Nur echte Bewegung: Browser schicken nach dem Scrollen ein mousemove ohne Ortswechsel.
+  let mx = -1,
+    my = -1;
+  document.addEventListener(
+    'mousemove',
+    e => {
+      const moved = Math.abs(e.screenX - mx) + Math.abs(e.screenY - my) > 3;
+      mx = e.screenX;
+      my = e.screenY;
+      if (moved) bar?.classList.remove('bm-ruhig');
+    },
+    { passive: true }
+  );
   const onFs = () => {
     if (viaFullscreen && !(document.fullscreenElement || document.webkitFullscreenElement)) leave();
   };
@@ -679,7 +715,8 @@ document.addEventListener('keydown', e => {
   addEventListener('scroll', () => {
     if (!ticking) (ticking = true), requestAnimationFrame(step);
   }, { passive: true });
-  addEventListener('DOMContentLoaded', step);
+  // Build 13 (UI13-08): im nächsten Bild statt mitten im Start (scrollY erzwang dort ein zusätzliches Layout)
+  addEventListener('DOMContentLoaded', () => requestAnimationFrame(step));
 })();
 
 /* Design-Runde 4: Die Seitenleiste, Kopf- und Fußzeile aus index.html werden in setupShell umgebaut. Bis dahin

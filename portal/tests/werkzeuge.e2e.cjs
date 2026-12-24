@@ -1292,6 +1292,80 @@ async function step(name, fn) {
     await f.ctx.close();
   });
 
+  await step('Build 13: Wer selten übt – bei 31–60 fälligen trotzdem 2 neue in der ersten Runde des Tages, danach und über 60 keine (R13-16)', async () => {
+    const f = await mitUhr('2027-03-01T16:00:00+01:00');
+    const q = f.page;
+    await q.evaluate(() => localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: 8 })));
+    const faellig = n =>
+      q.evaluate(n => {
+        session = null;
+        forgetRound();
+        Object.keys(records).forEach(k => delete records[k]);
+        // fällig aus der ersten Lektion und danach aus weiteren Listen; die empfohlene Lektion behält neue Wörter
+        const les = courseLessons(1);
+        const pool = [...les[0].words.slice(0, Math.min(n, les[0].words.length - 10)), ...lernWoerter().filter(w => w.language === 'it' && !les[0].words.includes(w))];
+        pool.slice(0, n).forEach(w => (records[w.id] = { step: 3, difficult: false, due: '2027-02-01', lastDay: '2027-01-25', method: 'checked', attempts: 3 }));
+        delete activeProfile().history[nowDate()];
+        persistProfiles();
+        const p = heutePlan();
+        nav('start');
+        return { due: p.due.length, take: p.take.length, neu: p.neu.length };
+      }, n);
+    let r = await faellig(35);
+    assert.deepEqual(r, { due: 35, take: 8, neu: 2 });
+    assert.equal(await q.textContent('#main .resume h2'), '8 wiederholen, 2 neue');
+    // nach einer Runde am selben Tag (10 Wörter geübt): wieder nur Wiederholungen
+    r = await q.evaluate(() => {
+      const h = (activeProfile().history[nowDate()] = { attempts: 10, correct: 10, self: 0, checked: 10, ids: [] });
+      lernWoerter().slice(0, 10).forEach(w => h.ids.push(w.id));
+      const p = heutePlan();
+      return { take: p.take.length, neu: p.neu.length };
+    });
+    assert.deepEqual(r, { take: 10, neu: 0 });
+    // großer Berg (über 60): wie bisher erst wiederholen
+    r = await faellig(75);
+    assert.deepEqual(r, { due: 75, take: 10, neu: 0 });
+    // bis 30 fällig: unverändert 7 + 3
+    r = await faellig(20);
+    assert.deepEqual(r, { due: 20, take: 7, neu: 3 });
+    await f.ctx.close();
+  });
+
+  await step('Build 13: Start ohne Konto ohne Supabase-Bibliothek; Konto-Fenster lädt sie bei Bedarf; Korrekturen der Redaktion erst nach dem Start, höchstens alle 6 Stunden (UI13-08)', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: 'de-DE', reducedMotion: 'reduce' });
+    const fremd = [];
+    await ctx.route(/supabase\.co|youtube|ytimg|openverse/, r => {
+      fremd.push(r.request().url().replace(/\?.*/, ''));
+      if (/rest\/v1\/daje_overrides/.test(r.request().url())) return r.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+      return r.abort();
+    });
+    await ctx.addInitScript(() => (window.DAJE_E2E = true));
+    const q = await ctx.newPage();
+    q.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
+    const lib = [];
+    q.on('request', r => /vendor\/supabase/.test(r.url()) && lib.push(r.url()));
+    await q.goto(base, { waitUntil: 'load' });
+    // während des Starts: keine Bibliothek, keine Anfrage an den Server
+    assert.deepEqual(await q.evaluate(() => [typeof window.supabase, sb === null]), ['undefined', true]);
+    assert.equal(lib.length, 0, 'Supabase-Bibliothek beim Start geladen');
+    // danach (Ruhepause): genau eine Abfrage der Korrekturen, ohne Bibliothek
+    await q.waitForFunction(() => localStorage.getItem('daje-overrides-zeit-v1'), null, { timeout: 15000 });
+    assert.deepEqual(fremd.filter(u => /supabase/.test(u)), ['https://holpayuwppblpupcgulo.supabase.co/rest/v1/daje_overrides']);
+    assert.equal(lib.length, 0);
+    // erneuter Start innerhalb von 6 Stunden: keine Abfrage
+    fremd.length = 0;
+    await q.reload({ waitUntil: 'load' });
+    await q.waitForTimeout(1500);
+    assert.deepEqual(fremd.filter(u => /supabase/.test(u)), []);
+    // Konto öffnen: Anmeldeformular sofort, Bibliothek kommt nach
+    assert.ok(await q.locator('#acc-open').count(), 'Anmelden-Knopf fehlt');
+    await q.click('#acc-open');
+    await q.waitForSelector('#acc-dialog[open] #acc-form');
+    await q.waitForFunction(() => typeof window.supabase === 'object' && sb);
+    assert.equal(lib.length, 1);
+    await ctx.close();
+  });
+
   await browser.close();
   server.close();
   if (problems.length) {

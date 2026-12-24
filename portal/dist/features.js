@@ -38,10 +38,19 @@ function legacySync() {
   if (changed) persistProfiles();
 }
 /* Wörter zum Üben und Zählen ohne die alten Doppel (fällige, schwierige, Fortschritt) */
+/* Build 13 (UI13-08): Beim Aufbau der Startseite wurde die Liste bis zu viermal hintereinander berechnet (je ≈ 15 ms auf
+   dem iPhone, mit contentList und allen Wortlisten). Ergebnis deshalb für den laufenden Programmschritt merken: Es gilt
+   nur bis zum nächsten Task (setTimeout 0) und nur, solange Wortlisten, eigene Übungen und Lernsprachen gleich sind. */
+let lernMemo = null;
 function lernWoerter() {
+  const sig = [typeof wsSynth !== 'undefined' && wsSynth ? wsSynth.entries.length : 0, typeof editorState !== 'undefined' ? editorState.items.length : 0, typeof STOCK_PACKAGES !== 'undefined' ? STOCK_PACKAGES.length : 0, typeof LERN_ACTIVE !== 'undefined' ? LERN_ACTIVE.join() : '', config.language].join('|');
+  if (lernMemo && lernMemo.sig === sig) return lernMemo.list.slice();
   legacySync();
   const tw = legacyTwins();
-  return allTrainingWords().filter(w => !tw.has(w.id));
+  const list = allTrainingWords().filter(w => !tw.has(w.id));
+  if (!lernMemo) setTimeout(() => (lernMemo = null), 0);
+  lernMemo = { sig, list };
+  return list.slice();
 }
 /* Fällige zuerst nach Termin (älteste zuerst), bei gleichem Termin schwierige vor anderen (LP-14) */
 function dueByDate(words) {
@@ -104,11 +113,13 @@ function recommendedLesson() {
   return { vol, ...pick };
 }
 /* Plan für „Für heute“ (Build 10, R10-02/R10-09): fällige Wörter (zuletzt falsch zuerst, dann die von früher) und – solange
-   die empfohlene Lektion neue Wörter hat – mindestens 3 neue. Bei mehr als 30 fälligen keine neuen. Am Tag höchstens
+   die empfohlene Lektion neue Wörter hat – mindestens 3 neue. Bei 31–60 fälligen nur 2 neue in der ersten Runde des Tages
+   (Build 13, R13-16; vorher keine), bei mehr als 60 keine. Am Tag höchstens
    HEUTE_MAX fällige über „Für heute“ (gezählt: heute geübte Wörter); der Rest wartet bis morgen. extra: „Noch eine Runde“
    über die Grenze hinaus (freiwillig). */
 const HEUTE_MAX = 20,
-  HEUTE_KEINE_NEUEN = 30;
+  HEUTE_KEINE_NEUEN = 30,
+  HEUTE_RUECKSTAND_NEUE = 60; // bis hierhin trotz Rückstand 2 neue am Tag (Build 13, R13-16)
 function heutePlan(extra) {
   const count = Math.min(20, config.count || 10);
   const due = dueByDate(lernWoerter().filter(w => w.language === config.language && records[w.id]?.due <= nowDate()));
@@ -122,7 +133,13 @@ function heutePlan(extra) {
   const dueCap = Math.min(due.length, budget);
   // mindestens 3 neue (bei sehr kleinen Runden weniger: höchstens ein Drittel der Runde), sonst mit neuen auffüllen
   const minNew = Math.min(3, Math.floor(count / 3));
-  let nNew = due.length > HEUTE_KEINE_NEUEN ? 0 : Math.min(fresh.length, Math.max(due.length ? minNew : count, count - dueCap));
+  // Build 13 (R13-16): Wer selten übt, hat bei jedem Besuch etwas mehr als 30 fällige Wörter – bisher kamen dann nie neue
+  // dazu (Simulation: von Tag 15 bis 140 kein einziges, Wortschatz stand bei 41). Bei 31–60 fälligen deshalb in der ersten
+  // Runde des Tages 2 neue (bei Runden unter 10 Wörtern 1); die fälligen behalten den Vorrang (8 von 10). Über 60 fällig
+  // bleibt es wie bisher bei reinen Wiederholungen (erst den Berg abbauen).
+  const rueckstand = due.length > HEUTE_KEINE_NEUEN;
+  const neuTrotzRueckstand = !extra && done < count && due.length <= HEUTE_RUECKSTAND_NEUE ? Math.min(2, Math.max(1, Math.floor(count / 5))) : 0;
+  let nNew = rueckstand ? Math.min(fresh.length, neuTrotzRueckstand) : Math.min(fresh.length, Math.max(due.length ? minNew : count, count - dueCap));
   // „Für heute“ geschafft (Grenze erreicht): ohne „Noch eine Runde“ keine neuen Wörter dazu
   if (!extra && due.length && !dueCap) nNew = 0;
   const nDue = Math.min(dueCap, count - nNew);

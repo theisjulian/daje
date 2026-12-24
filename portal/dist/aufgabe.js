@@ -152,7 +152,8 @@ async function klOpen(code) {
   $('main').innerHTML = '<div class="page"><p class="muted">Sitzung wird geladen …</p></div>';
   let lesson = null;
   try {
-    if (!sb) throw new Error('offline');
+    // Build 13: Konto-Bibliothek erst jetzt laden (konto.js, dajeSb); Klassenlink geht weiter ohne Konto.
+    if (!(await dajeSb())) throw new Error('offline');
     const { data, error } = await sb.rpc('daje_lesson_get', { p_code: code });
     if (error) throw error;
     lesson = data;
@@ -193,6 +194,7 @@ async function klJoin() {
   if (!first) return (msg.textContent = 'Bitte deinen Namen eintragen.');
   msg.textContent = 'Einen Moment …';
   try {
+    if (!(await dajeSb())) throw new Error('offline');
     const { data, error } = await sb.rpc('daje_lesson_join', { p_code: klCur.code, p_name: first });
     if (error) throw error;
     Object.assign(klCur, { participant: data.participant, secret: data.secret, name: data.name, reported: {} });
@@ -240,6 +242,7 @@ async function klReport(taskId, done) {
     p_done: !!done
   };
   const send = async b => {
+    if (!(await dajeSb())) throw new Error('offline');
     const { error } = await sb.rpc('daje_lesson_report', b);
     if (error) throw error;
   };
@@ -1222,7 +1225,7 @@ function klRestoreCtx() {
 if (params.get('k')) klOpen(params.get('k'));
 else if (params.get('sitzung')) {
   klTeach = params.get('sitzung');
-  setTimeout(() => nav('sitzung'), 300);
+  dajeSb().then(() => setTimeout(() => nav('sitzung'), 300));
 } else if (params.get('aufgabe')) {
   const a = hwDecode(params.get('aufgabe'));
   if (a) {
@@ -1235,9 +1238,9 @@ else if (params.get('sitzung')) {
 if (params.get('eigene')) receiveShared(params.get('eigene'));
 if (params.get('einreichung')) receiveSubmission(params.get('einreichung'));
 // Offline gebliebene Ergebnisse nachsenden, sobald wieder Netz da ist
-addEventListener('online', () => {
+addEventListener('online', async () => {
+  if (!klQueue().length || !(await dajeSb())) return;
   const q = klQueue();
-  if (!q.length || !sb) return;
   save('daje-klasse-queue-v1', []);
   q.forEach(b => sb.rpc('daje_lesson_report', b).then(({ error }) => error && save('daje-klasse-queue-v1', [...klQueue(), b])));
 });
@@ -1298,6 +1301,14 @@ function klLiveBar() {
 }
 setInterval(() => klLive.timer && klLiveBar(), 1000);
 async function klCheckOpen() {
+  // Build 13: nach einem Neuladen mitten in der Sitzung ist die Konto-Bibliothek noch nicht geladen: nachladen, dann prüfen.
+  if (klCur?.participant && !klEnded && !sb && !klCheckOpen.laedt) {
+    klCheckOpen.laedt = true;
+    dajeSb().then(s => {
+      klCheckOpen.laedt = false;
+      if (s) klCheckOpen();
+    });
+  }
   if (!klCur?.participant || klEnded || !sb || document.visibilityState !== 'visible') return klLiveBar();
   if (view !== 'klasse' && !(view === 'hoeruebung' && klActive === 'klasse')) return klLiveBar();
   let st;

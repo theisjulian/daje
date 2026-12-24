@@ -15062,3 +15062,55 @@ html:has(body.in-uebung) { scroll-padding-bottom: 72px; }
 p.text-herkunft { margin: 0 0 8px; font-size: 0.8rem; color: var(--label-2); }
 .gr-ex .text-herkunft { color: var(--label-2); font-style: italic; }
 @media print { .hb-reading p.text-herkunft { font-size: 8.5pt; color: #555; margin: 0 0 4pt; } }
+
+/* ===== Build 13 · Leistung und Beamer (UI13-08, UI13-10) ===== */
+/* Beamer: Korrigieren-Leiste einzeilig und flach (≤ 64 px). Bedienhinweise und Tastenkürzel gehören nicht auf die
+   Projektion: Sie stehen für die Lehrkraft hinter „?“ in der Beamer-Leiste. */
+html.is-beamer #listening-form .checkbar {
+  /* #main ist in der Beamer-Ansicht vergrößert (--beamer-zoom 1,2–1,65); die Leiste der Lehrkraft nicht mitvergrößern. */
+  zoom: calc(1.1 / var(--beamer-zoom, 1.4));
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 16px;
+  min-height: 0;
+  max-height: 58px;
+  padding-block: 5px;
+  box-sizing: border-box;
+}
+html.is-beamer #listening-form .checkbar :is(#check-hint, .ex-kuerzel) { display: none !important; }
+html.is-beamer #listening-form .checkbar .button.large {
+  min-height: 44px;
+  padding-block: 6px;
+  margin-left: auto;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+/* Fortschritt in einer Zeile: „3 von 10 ausgefüllt ▬“ */
+html.is-beamer #listening-form .checkbar .cb-prog { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding-block: 0; flex: 0 1 auto; font-size: 15px; }
+html.is-beamer #listening-form .checkbar .cb-prog-bar { width: 120px; flex: 0 0 120px; }
+/* Hilfe „?“ unter der Beamer-Leiste (nur bei Bedarf) */
+.beamer-bar { position: fixed; }
+.beamer-bar .beamer-hilfe {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 260px;
+  max-width: min(420px, 80vw);
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--glass-solid, var(--canvas));
+  border: 0.5px solid var(--hairline);
+  box-shadow: var(--lift, 0 10px 30px -12px rgba(0, 0, 0, 0.35));
+  color: var(--label);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.beamer-bar .beamer-hilfe[hidden] { display: none; }
+.beamer-bar .beamer-hilfe b { display: block; margin-bottom: 6px; }
+.beamer-bar .beamer-hilfe .ex-kuerzel { display: flex !important; flex-direction: column; gap: 4px; color: var(--label-2, inherit); font-size: inherit; }
+.beamer-bar .beamer-hilfe .ex-kuerzel > [aria-hidden='true'] { display: none; }
+.beamer-bar .beamer-hilfe kbd { min-width: 1.6em; text-align: center; }
+.beamer-bar button.is-hilfe { font-weight: 700; }
+.beamer-bar button.is-hilfe[aria-expanded='true'] { background: var(--label); color: var(--canvas); }
+/* Beim Lesen nach unten tritt die Leiste zurück; Maus, Tastatur und Hochscrollen holen sie (shell.js). */
+html.is-beamer .beamer-bar.bm-ruhig:not(:hover):not(:focus-within) { opacity: 0.3; }
