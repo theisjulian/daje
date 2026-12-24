@@ -11,15 +11,27 @@ const HB_TXT = {
   de: { lang: null, min: n => `ca. ${n} Minuten`, sheet: 'Hörverstehen · Aufgabenblatt', key: 'Hörverstehen · Lösungsschlüssel', name: 'Name', cls: 'Klasse', date: 'Datum', pts: 'Punkte', pt: p => (p === 1 ? '1 Punkt' : p + ' Punkte'), listen: 'Lies zuerst die Aufgaben, dann hörst du den Text.', online: 'Online anhören', src: 'Quelle', tr: 'Transkript', demo: 'Beispieltext, gelesen mit synthetischer Stimme.',
     ins: { single_choice: 'Kreuze die eine richtige Antwort an.', multiple_choice: 'Kreuze alle richtigen Antworten an.', true_false: 'Richtig oder falsch? Kreuze an.', matching: 'Ordne zu: Schreibe den passenden Buchstaben neben jede Zahl.', ordering: 'Bringe in die richtige Reihenfolge: Schreibe die Zahlen 1 bis {n}.', gap_fill: 'Ergänze die Lücken.', short_answer: 'Antworte kurz.', true_false_ng: 'Richtig, falsch oder nicht im Text? Kreuze an.', word_select: 'Kreuze alle Wörter an, die du hörst.', gap_choice: 'Kreise das richtige Wort ein.', note_fill: 'Ergänze die Notizen.', table_fill: 'Ergänze die Tabelle.', error_correction: 'Die unterstrichenen Wörter sind falsch. Schreibe das richtige Wort daneben.', categorize: 'Ordne zu: Kreuze die passende Spalte an.', speaker_match: 'Wer sagt das? Kreuze die passende Spalte an.', sentence_completion: 'Vervollständige die Sätze.', open_answer: 'Antworte in ganzen Sätzen.' }, NG: 'Nicht im Text', model: 'Mögliche Lösung', T: 'Richtig', F: 'Falsch', kKey: 'Lösungsschlüssel kurz', kNo: 'Nr.', kAns: 'Lösung', kPts: 'Punkte', kDown: 'von oben nach unten', kAlso: 'auch' }
 };
+let hbBelegCtx = null; // Build 24: Übung, deren Musterlösungen gerade gedruckt werden (Fundstellen [Absatz])
 let hbOpt = { link: true, transcript: false, solutions: false, compact: false };
+/* Build 24 (L23-09): Weblink-Hörpakete – die offizielle Seite mit dem Video steht auf dem Blatt (Adresse und QR-Code),
+   damit die Klasse sie mit Papier und iPad ohne Abtippen öffnet. */
+const hbWeb = x => (x?.media?.type === 'link' && /^https:\/\//.test(x.media.url || '') ? x.media.url : '');
+const hbWebLabel = L => ({ it: 'Video sul sito ufficiale', en: 'Video on the official website', fr: 'Vidéo sur le site officiel', es: 'Vídeo en la web oficial' })[L] || 'Video auf der offiziellen Seite';
 const hbLetters = 'ABCDEFGHIJKLMNOP';
 
 // Kopf einer Aufgabe auf dem Blatt: genau eine Anweisung.
 // Grammatik: die Aufgabenanweisung selbst; der Hinweis zur Papierform nur, wo das Blatt anders funktioniert als die App.
 // Zielsprache: keine deutsche Klammer. Deutsch: die deutsche Fassung ersetzt die zielsprachige.
 // Lesetext auf dem Blatt: vor den Aufgaben, als eigener Kasten (wird beim Seitenumbruch nicht geteilt, wenn möglich)
-const hbReading = x =>
-  x.reading ? `<li class="hb-reading"${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${x.reading.origin === 'own' ? '<p class="text-herkunft">Übungstext (eigener Text)</p>' : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</li>` : '';
+// Build 24 (L23-02/L23-06): gleiche Absätze wie in der App (lesetextTeile), Oberstufen-Texte mit Absatznummern und
+// Zeilennummern (dialog.js → zeilenNummern nach dem Seitenumbruch); Worterklärungen als eigener Kasten mit Liste.
+const hbReading = x => {
+  if (!x.reading) return '';
+  const T = lesetextTeile(x);
+  const text = { ...T, teile: T.teile.filter(t => t.p) };
+  const annot = T.teile.filter(t => t.annot);
+  return `<li class="hb-reading${T.nummern ? ' hb-zn' : ''}"${T.nummern ? ` data-zn="${esc(x.id)}"` : ''}${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${x.reading.origin === 'own' ? '<p class="text-herkunft">Übungstext (eigener Text)</p>' : ''}${lesetextHTML(text)}</li>${annot.length ? `<li class="hb-annot"${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${lesetextHTML({ teile: annot })}</li>` : ''}`;
+};
 const HB_PAPER_HINT = new Set(['matching', 'ordering', 'categorize', 'error_correction', 'speaker_match']);
 /* Build 10 (L8): Offene Aufgabe mit nummerierter Liste im Auftrag („1. prendili … 10. scegli“): Auf Papier steht hinter
    jedem Eintrag die eigene Schreiblinie (wie bei Satzergänzungen), statt Einträge oben und lose Linien darunter. */
@@ -140,7 +152,7 @@ function hbBody(q, t, sol) {
         return `<div class="hb-sc hb-entries">${L.items.map(it => `<div class="hb-sc-row"><b>${esc(it.n)}</b><span>${rich(it.text)} →</span><span class="gp ${sol ? 'filled' : ''}">${sol ? esc(L.model[it.n] || '') : ''}</span></div>`).join('')}</div>`;
       }
       return sol
-        ? `<div class="hb-sol hb-model"><span>${esc(t.model)}</span> ${q.answerLanguage ? `<div lang="${esc(q.answerLanguage)}">${rich(q.modelAnswer || '–')}</div>` : rich(q.modelAnswer || '–')}</div>` /* Build 13: Absätze und Auszeichnung wie in der App */
+        ? `<div class="hb-sol hb-model"><span>${esc(t.model)}</span> ${q.answerLanguage ? `<div lang="${esc(q.answerLanguage)}">${rich(belegAbsatz(hbBelegCtx, q.modelAnswer) || '–')}</div>` : rich(belegAbsatz(hbBelegCtx, q.modelAnswer) || '–')}</div>` /* Build 13: Absätze und Auszeichnung wie in der App */
         : '<div class="hb-line"></div>'.repeat(Math.min(12, Math.max(2, q.lines || 4)));
     default:
       return sol
@@ -219,6 +231,7 @@ function hbHTML(x, sol) {
   const local = ![...LISTENING_SEEDS, ...LISTENING_REVIEW_SEEDS, ...STOCK_PACKAGES].some(s => s.id === x.id);
   const link = dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id);
   instrCtx = x.language;
+  hbBelegCtx = x;
   // Abschnitte („Prima dell’ascolto: …“) werden als Zwischenüberschrift gedruckt, nicht in jeder Frage.
   let phase = '';
   const qs = x.questions.map((q, i) => {
@@ -233,7 +246,7 @@ function hbHTML(x, sol) {
   <h1>${esc(x.title)}</h1>
   <div class="hb-meta"><span>${esc(lang)}</span><span>${esc(x.level)}</span></div>
   ${sol ? '' : `<table class="hb-id"><tr><td>${esc(t.name)}</td><td>${esc(t.cls)}</td><td>${esc(t.date)}</td></tr></table>`}
-  ${sol ? '' : `<div class="hb-box"><div class="hb-box-t"><b>${esc(t.listen)}</b>${hbOpt.link && !local && !speech ? `<span>${esc(t.online)}: ${esc(link)}</span>` : ''}</div>${hbOpt.link && !local && !speech && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(link, 'QR')}</i>` : ''}</div>`}
+  ${sol ? '' : `<div class="hb-box"><div class="hb-box-t"><b>${esc(t.listen)}</b>${hbOpt.link && !local && !speech ? `<span>${esc(t.online)}: ${esc(link)}</span>` : ''}${hbOpt.link && hbWeb(x) ? `<span class="hb-web">${esc(hbWebLabel(L))}: ${esc(hbWeb(x))}</span>` : ''}</div>${hbOpt.link && (hbWeb(x) || (!local && !speech)) && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(hbWeb(x) || link, 'QR')}</i>` : ''}</div>`}
   ${sol && hbOpt.compact ? hbKeyTable(x, t) : `<ol class="hb-list">${hbReading(x)}${qs}</ol>`}
   ${sol && hbOpt.transcript && transcriptShown(x) ? `<section class="hb-tr"><h3>${esc(t.tr)}</h3>${transcriptShown(x).split(/\n+/).filter(l => l.trim()).map(l => `<p>${esc(l)}</p>`).join('')}</section>` : ''}
   <footer class="hb-src"><b>${esc(t.src)}</b> ${x.sources.map(s => esc(sol ? s.citation : visibleText(s.citation))).filter(Boolean).join(' · ')}${speech ? ' · ' + esc(t.demo) : ''}</footer>

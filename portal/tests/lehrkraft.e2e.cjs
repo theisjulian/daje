@@ -160,7 +160,7 @@ async function step(name, fn) {
 
   await step('Klassenlink direkt aus der Übung; Teilen-Fenster nennt die Übungsart richtig', async () => {
     await p.click('[data-kl-one]');
-    assert.match(await p.textContent('#kl-dialog'), /Domenica sulla neve · 1 Aufgabe/);
+    assert.match(await p.textContent('#kl-dialog'), /Domenica sulla neve · 1 Übung/);
     assert.match(await p.textContent('#kl-dialog'), /kommen nicht zu dir zurück/);
     await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
     await p.click('#share');
@@ -373,7 +373,7 @@ async function step(name, fn) {
     assert.ok(await p.evaluate(tps => tps.every(tp => grTopics().find(z => z.id === tp && grYear(z.band) === 2)), topics), 'Thema aus anderem Lernjahr');
     await p.click('[data-wsq-take]');
     await p.waitForFunction(() => document.getElementById('kl-dialog')?.open);
-    assert.match(await p.textContent('#kl-dialog'), /Wiederholung Kl\. 9 · 2\. Lernjahr · 5 Aufgaben/);
+    assert.match(await p.textContent('#kl-dialog'), /Wiederholung Kl\. 9 · 2\. Lernjahr · 5 Übungen/);
     await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
   });
 
@@ -860,7 +860,7 @@ async function step(name, fn) {
     await q.evaluate(() => vtDialog());
     await q.click('#vt-dialog [data-vt-link]');
     await q.waitForFunction(() => document.getElementById('kl-dialog')?.open);
-    assert.match(await q.textContent('#kl-dialog'), /Vertretung · Kl\. 8 · bis Lektion 3 · 5 Aufgaben/);
+    assert.match(await q.textContent('#kl-dialog'), /Vertretung · Kl\. 8 · bis Lektion 3 · 5 Übungen/);
     await c2.close();
   });
 
@@ -1363,6 +1363,151 @@ async function step(name, fn) {
     const d = await q.textContent('#kl-dialog');
     assert.match(d, /Nicht sofort: Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei/);
     assert.equal(await q.locator('#kl-dialog [data-kl-schule]').count(), 1);
+    await c2.close();
+  });
+
+  // ---------- Build 24 · Lehrkraft (Runde 23: L23-01 … L23-17) ----------
+  const VERGA = 'g-it12-scrittura-s2', ITALO = 'it-b2-gov-italofonia';
+  for (const vp of [{ width: 1280, height: 720 }, { width: 1920, height: 1080 }])
+    await step(`B24 L23-01/L23-02/L23-06: Beamer ${vp.width}×${vp.height} – Lesetext ganz in der Seite, Bild ab erreicht die Worterklärungen; Absatz- und Zeilennummern; Annotazioni als Liste`, async () => {
+      const { ctx: c2, page: q } = await fresh({ viewport: vp });
+      await q.evaluate(id => openListening(id, false), VERGA);
+      await q.click('#beamer-open');
+      await q.waitForFunction(() => document.documentElement.classList.contains('is-beamer'));
+      await q.waitForTimeout(400);
+      const r = await q.evaluate(() => {
+        const c = document.querySelector('.reading-card'), side = c.closest('.l-side');
+        return { sh: c.scrollHeight, ch: c.clientHeight, sideOv: side ? getComputedStyle(side).overflowY : 'visible', abs: [...document.querySelectorAll('.reading-body .abs-nr')].map(e => e.textContent), zn: [...document.querySelectorAll('.reading-body.zn-on > .zn')].map(e => +e.textContent), tops: [...document.querySelectorAll('.reading-body.zn-on > .zn')].map(e => parseFloat(e.style.top)), dt: document.querySelectorAll('.reading-body dl.annot dt').length, dt0: document.querySelector('.reading-body dl.annot dt')?.textContent, fw: getComputedStyle(document.querySelector('.reading-body dl.annot dt')).fontWeight };
+      });
+      assert.ok(r.sh <= r.ch + 1, 'Lesetext im Kasten mit eigenem Scrollen: ' + r.sh + '/' + r.ch);
+      assert.notEqual(r.sideOv, 'auto', 'Seitenspalte scrollt selbst');
+      assert.deepEqual(r.abs, ['[1]', '[2]', '[3]', '[4]', '[5]']);
+      assert.ok(r.zn.length >= 6 && r.zn.every((n, i) => n === (i + 1) * 5), 'Zeilennummern ' + r.zn);
+      assert.ok(r.tops.every((t, i) => !i || t > r.tops[i - 1]), 'Zeilennummern nicht absteigend');
+      assert.equal(r.dt, 23);
+      assert.equal(r.dt0, 'rena');
+      assert.ok(+r.fw >= 600);
+      // Presenter/Bild ab: Seite bis zum Ende der Worterklärungen
+      let seen = false;
+      for (let i = 0; i < 40 && !seen; i++) {
+        await q.keyboard.press('PageDown');
+        await q.waitForTimeout(60);
+        seen = await q.evaluate(() => { const b = document.querySelector('.annot-box').getBoundingClientRect(); return b.bottom <= innerHeight && b.bottom > 0; });
+      }
+      assert.ok(seen, 'Annotazioni mit Bild ab nicht erreicht');
+      await c2.close();
+    });
+
+  await step('B24 L23-02: Zeilennummern messen neu bei Größe; Druckblatt zählt über Seiten weiter; Musterlösung mit Fundstelle [Absatz]; Kl. 8 ohne Nummern', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 1920, height: 1080 } });
+    await q.evaluate(id => openListening(id, false), VERGA);
+    await q.click('#beamer-open');
+    await q.waitForFunction(() => document.querySelectorAll('.reading-body.zn-on > .zn').length > 3);
+    const last = () => q.evaluate(() => [...document.querySelectorAll('.reading-body > .zn')].map(e => e.textContent + '@' + Math.round(parseFloat(e.style.top))).join());
+    const z1 = await last();
+    await q.setViewportSize({ width: 1280, height: 720 });
+    await q.waitForFunction(z1 => [...document.querySelectorAll('.reading-body > .zn')].map(e => e.textContent + '@' + Math.round(parseFloat(e.style.top))).join() !== z1, z1);
+    await q.keyboard.press('Escape');
+    await q.evaluate(id => { showTeaching(id); printTeaching(0); }, VERGA);
+    await q.waitForSelector('#teaching-print .hb-reading .zn');
+    const pr = await q.evaluate(() => ({ zn: [...document.querySelectorAll('#teaching-print .hb-reading > .zn')].map(e => +e.textContent), abs: document.querySelectorAll('#teaching-print .hb-reading .abs-nr').length, annot: document.querySelectorAll('#teaching-print .hb-annot dl.annot dt').length }));
+    assert.ok(pr.zn.length >= 5 && pr.zn.every((n, i) => n === (i + 1) * 5), 'Druck ' + pr.zn);
+    assert.equal(pr.abs, 5);
+    assert.equal(pr.annot, 23);
+    await q.evaluate(() => printTeaching(1));
+    await q.waitForSelector('#teaching-print .hb-model');
+    assert.match(await q.textContent('#teaching-print .pages'), /«Malpelo si chiamava così perchè aveva i capelli rossi; ed aveva i capelli rossi perchè era un ragazzo malizioso e cattivo» \[1\]/);
+    await q.evaluate(() => { document.querySelector('[data-portal="close-print"]')?.click(); openListening('g-ecco1-passato-prossimo-essere-m1', false); });
+    await q.waitForTimeout(200);
+    assert.equal(await q.locator('.abs-nr, .zn').count(), 0, 'Unterstufe mit Nummern');
+    await c2.close();
+  });
+
+  await step('B24 L23-03: Lernende sehen keine Hörpakete mit offenen Rechten, ohne Freigabe oder mit unbekanntem Kanal/KI-Aufgaben; Lehrkräfte schon (mit Hinweis), Daten bleiben', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    const r = await q.evaluate(() => {
+      const teach = contentList('listening').map(x => x.id);
+      setPortalAudience('learn');
+      const learn = contentList('listening');
+      return { teach, learn: learn.map(x => x.id), bad: learn.filter(x => lessonRightsOpen(x) || LISTENING_REVIEW_SEEDS.some(s => s.id === x.id) || /KI-Unterstützung|noch nicht ermittelt|Keine Freigabe/.test(JSON.stringify([x.sources, x.reviewNotes]))).map(x => x.id), seeds: LISTENING_REVIEW_SEEDS.length, vocab: contentList('vocabulary').some(v => v.id === 'it-a2-roma-citta') };
+    });
+    assert.deepEqual(r.bad, []);
+    assert.ok(!r.learn.includes('eigen-roma-monumenti-e-luoghi-fa-4c9x') && !r.learn.includes('it-a2-roma-citta'));
+    assert.ok(r.learn.length >= 5 && r.learn.every(id => /^it-b[12]-gov-/.test(id)), r.learn.join());
+    assert.ok(r.teach.includes('eigen-roma-monumenti-e-luoghi-fa-4c9x') && r.teach.includes('it-a2-roma-citta'), 'Lehrkraft sieht sie nicht mehr');
+    assert.ok(r.seeds >= 9, 'Daten gelöscht');
+    assert.equal(r.vocab, false);
+    await q.evaluate(() => nav('hoeren'));
+    await q.waitForSelector('#catalog-grid');
+    assert.equal(await q.locator('#catalog-grid [data-lesson="it-a2-roma-citta"], #catalog-grid [data-lesson="eigen-roma-monumenti-e-luoghi-fa-4c9x"]').count(), 0);
+    // Lehrkraft: Teilen nennt, was Lernende nicht öffnen können
+    await q.evaluate(() => { setPortalAudience('teach'); wsDraft = { title: 'T', sheets: [['it-a2-roma-citta', 'g-it12-scrittura-s2']], rule: false, ruleSet: true }; klLinkDialog(); });
+    const d = await q.textContent('#kl-dialog');
+    assert.match(d, /Für Lernende ausgeblendet \(Rechte offen oder ohne Freigabe\), dort nicht zu öffnen: „.+“/);
+    assert.match(d, /· 2 Übungen ·/);
+    assert.match(d, /Freie Texte bleiben auf den Geräten/);
+    await c2.close();
+  });
+
+  await step('B24 L23-04/L23-08/L23-12/L23-17: Material und Druck ohne falschen Hörtext-Satz; Umfang „Text ≈ … Wörter“; Niveau-Chips gA/eA; Mappen-Titel „Abitur-Training“', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(id => { openListening(id, false); showTeaching(id); }, VERGA);
+    await q.waitForSelector('#teaching-dialog[open] .editor-banner, .editor-banner');
+    const ban = await q.evaluate(() => [...document.querySelectorAll('.editor-banner')].map(e => e.textContent).join(' '));
+    assert.match(ban, /noch nicht fachlich geprüft/);
+    assert.doesNotMatch(ban, /Transkript|Zeitmarken|Nutzungsrechte/);
+    await q.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); nav('grammatik'); GR_STATE.topic = 'it12-scrittura'; render(); });
+    await q.waitForSelector('.gr-ex-text');
+    const cards = await q.evaluate(() => [...document.querySelectorAll('.gr-ex-text small')].map(e => e.textContent));
+    assert.ok(cards.some(t => /gA \+ eA/.test(t)) && cards.some(t => /\bgA\b(?! \+)/.test(t)), cards.join(' | '));
+    assert.ok(cards.every(t => /Text ≈ \d+0 Wörter/.test(t)), cards.join(' | '));
+    console.log('     Sprachmittlung Kl. 10: ' + (await q.evaluate(() => wsSize(findTask('g-ecco3-sprachmittlung-m2')).replace(/<[^>]+>/g, ''))));
+    assert.match(await q.evaluate(() => wsSize(findTask('g-ecco3-sprachmittlung-m2')).replace(/<[^>]+>/g, '')), /^Text ≈ \d+0 Wörter/);
+    await q.evaluate(() => { wsDraft = { title: '', sheets: [['g-it12-scrittura-s2', 'g-it12-sprachmittlung-s2', 'it-b2-gov-italofonia']], rule: false, ruleSet: true }; wsAutoTitle(); });
+    assert.match(await q.evaluate(() => wsDraft.title), /^Abitur-Training: /);
+    await c2.close();
+  });
+
+  await step('B24 L23-09/L23-10/L23-13: Hörblatt mit offizieller Seite (Adresse + QR), auch in der Mappe; Beamer-Weblink flach mit Knopf im Bild; kein Filter „Stimme“', async () => {
+    const { ctx: c2, page: q } = await fresh({ viewport: { width: 1280, height: 720 } });
+    await q.evaluate(id => { openListening(id, false); showTeaching(id); printTeaching(0); }, ITALO);
+    await q.waitForSelector('#teaching-print .hb-web');
+    assert.match(await q.textContent('#teaching-print .hb-web'), /https:\/\/www\.governo\.it\//);
+    assert.equal(await q.locator('#teaching-print .hb-box .hb-qr svg').count(), 1);
+    await q.evaluate(() => { document.querySelector('[data-portal="close-print"]')?.click(); wsDraft = { title: '', sheets: [['it-b2-gov-italofonia']], rule: false, ruleSet: true }; wsSave(); wsPrint(0); });
+    await q.waitForSelector('#teaching-print .hb-note-qr .hb-qr svg');
+    assert.match(await q.textContent('#teaching-print .hb-note-qr'), /governo\.it/);
+    await q.evaluate(() => { document.querySelector('[data-portal="close-print"]')?.click(); openListening('it-b2-gov-italofonia', false); });
+    await q.click('#beamer-open');
+    await q.waitForFunction(() => document.documentElement.classList.contains('is-beamer'));
+    await q.waitForTimeout(400);
+    const b = await q.evaluate(() => ({ h: document.querySelector('.player-frame.film').getBoundingClientRect().height, btn: document.querySelector('.media-box a.button')?.getBoundingClientRect().bottom, ih: innerHeight }));
+    assert.ok(b.h < 300, 'Platzhalter ' + b.h);
+    assert.ok(b.btn && b.btn < b.ih, 'Knopf unter der Falz');
+    await q.keyboard.press('Escape');
+    await q.waitForFunction(() => !document.documentElement.classList.contains('is-beamer'));
+    await q.evaluate(() => nav('hoeren'));
+    await q.waitForSelector('#catalog-grid');
+    assert.equal(await q.locator('[data-key="media"][data-value="speech"]').count(), 0, 'Stimme-Filter ohne Inhalt');
+    await c2.close();
+  });
+
+  await step('B24 L23-11: Überblick „Noch nicht fachlich geprüft“ für Lehrkräfte (Zahl je Klasse, Liste mit Grund, öffnet die Übung); Lernende sehen ihn nicht', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(() => nav('grammatik'));
+    await q.waitForSelector('.pruef-offen');
+    const r = await q.evaluate(() => ({ s: document.querySelector('.pruef-offen > summary').textContent, n: pruefOffenListe().length, c: document.querySelector('.po-counts').textContent }));
+    assert.match(r.s, new RegExp('Noch nicht fachlich geprüft: ' + r.n + ' Übungen'));
+    assert.match(r.c, /Kl\. 12 \d+/);
+    assert.match(r.c, /Hören \d+/);
+    await q.click('.pruef-offen > summary');
+    await q.click('.pruef-offen .po-g:last-of-type > summary');
+    assert.match(await q.textContent('.pruef-offen .po-g:last-of-type'), /Rechte offen/);
+    const id = await q.getAttribute('.pruef-offen .po-g:last-of-type .po-open', 'data-lesson');
+    await q.click('.pruef-offen .po-g:last-of-type .po-open');
+    await q.waitForFunction(id => typeof openedListening !== 'undefined' && openedListening === id, id);
+    await q.evaluate(() => { setPortalAudience('learn'); refreshAudience(); nav('grammatik'); });
+    assert.equal(await q.locator('.pruef-offen').count(), 0);
     await c2.close();
   });
 

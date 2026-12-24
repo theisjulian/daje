@@ -1179,6 +1179,9 @@ const submit = async (page, how) => {
 
     await step('Hörübung: fremdes Video ohne Mitschrift; freigegebenes Transkript wird als Hilfe vermerkt, Merkliste, Fortschritt, Verlauf', async () => {
       // Mitschriften fremder Videos werden nicht ausgeliefert und nicht angezeigt (Rechte beim Kanal).
+      // Build 24 (L23-03): YouTube-Pakete (Rechte offen) sind für Lernende ausgeblendet; für diese Ansicht wie freigegeben
+      await page.addInitScript(() => (window.DAJE_E2E_ALLE_HOEREN = true));
+      await page.evaluate(() => (window.DAJE_E2E_ALLE_HOEREN = true));
       const id = await page.evaluate(() => contentList('listening').find(x => x.media.type === 'youtube' && LISTENING_REVIEW_SEEDS.some(s => s.id === x.id)).id);
       await page.goto(base + '?hoeren=' + id, { waitUntil: 'networkidle' });
       await page.evaluate(() => (setFocusMode(false), renderListening()));

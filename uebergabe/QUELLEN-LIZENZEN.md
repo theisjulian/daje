@@ -183,3 +183,24 @@ Sonst nur Typografie: In den italienischen Lesetitel-Zusätzen der Kl. 11–13 �
 „(Wikipedia, gekürzt)“ → „(da Wikipedia, ridotto)“, „(gekürzt)“ → „(testo ridotto)“ (Quellenzeilen unverändert deutsch). In Kl. 11 deutsche/gerade
 Anführungszeichen in italienischen Feldern → «…» (auch in den Lesetexten „Commedia dell’arte“, „Valle dei Templi“, „Siti UNESCO“; Zitierzeilen
 nennen jetzt „Apostrophe und Anführungszeichen («…») typografisch vereinheitlicht“).
+
+## Build 23 · Rest Oberstufe und Kl. 8–10: Itanglese-Abgleich, Texte nur in einer Klasse, zwei neue Oberstufen-Aufgaben (24.12.2026)
+
+Abgerufen am 24.12.2026 mit User-Agent „daje-lizenzpruefung/1.0 (Bildungs-App)“, Wikitext über `action=raw&oldid=…` (die API antwortete
+mit HTTP 429 und wurde nicht weiter benutzt), Wikisource über `action=render&oldid=…`. Der Wortlaut der genutzten Abschnitte liegt zum Abgleich
+in `portal/tests/fixtures/rest23-quellen.json` (Test `rest23.test.cjs` prüft jedes Stück der Lesetexte und jede Lücke dagegen).
+
+| Paket(e) | Quelle | Lizenz | Art der Nutzung |
+|---|---|---|---|
+| g-daje-b1b2-102 | it.wikipedia „Itanglese“, oldid 152791016 (06.10.2026), Abschnitt „Dibattito“ | CC BY-SA 4.0 | **Wort für Wort neu abgeglichen:** eine Abweichung – der Text endete mit einem selbst gesetzten Satzende („Secondo la sua tesi … in sempre più ambiti.“), im Original geht der Satz weiter; jetzt „[…] secondo la sua tesi … in sempre più ambiti […].“; „...“ → „…“ in der Quellenzeile genannt |
+| g-daje-b1b2-182 | dieselbe Version, Einleitung und „Manifestazioni del fenomeno“ | CC BY-SA 4.0 | Wort für Wort abgeglichen, Fließtext ohne Abweichung; Tabellenzeile bootare ist gekürzt („to boot“, „avviare (il sistema operativo)“) – jetzt in der Quellenzeile genannt |
+| g-daje-b1b2-177 (Kl. 13) | it.wikipedia „Ora legale“, oldid 153686525 (05.12.2026): Einleitung, „Vantaggi e svantaggi“, „Adozione dell’ora legale › Europa“ | CC BY-SA 4.0 | ersetzt den eigenen Text (Irene/Samuele, stand auch in Kl. 12: 184/190); wörtliche Auszüge, gekürzt ([…]), Tabelle und Sätze mit Vorlagen-Zahlen ({{M|…}}) weggelassen; Auftrag (zwei Positionen vergleichen, Lösung, Risiko, Prüfung) und Muster eigen, nur Zahlen aus dem Text |
+| g-daje-b1b2-170 (Kl. 11) | it.wikipedia „San Marco 1“, oldid 149819997 (16.03.2026): Einleitung, Anfang von „Storia“ | CC BY-SA 4.0 | ersetzt den eigenen Sputnik-Text (Sputnik steht echt in Kl. 12, 171); Präpositionen des Originals als Lücken, je zwei eigene Ablenker |
+| g-daje-b1b2-089 (Kl. 10) | it.wikisource „Le avventure di Pinocchio/Capitolo 1“, Version 3720659 (riletto e controllato) | gemeinfrei (Carlo Collodi † 1890) | ersetzt den eigenen Brief „Una settimana senza programma“; Anfang von Kap. I bis „… una gamba di tavolino. —“ wörtlich als Musterlösung, im Lesetext Satzzeichen entfernt und kleingeschrieben |
+| g-it13-lessico-s5 (Kl. 13) | Costituzione della Repubblica Italiana, Art. 9 (Fassung L. cost. 1/2022), Wikisource Version 3969143 – **dieselbe Quelle wie it13-kolloquium** | amtliches Werk (Art. 5 L. 633/1941) | Wortlaut unverändert; Kommentar-Auftrag (B.3) und Muster eigen |
+| g-it12-lessico-s2 (Kl. 12) | ISPRA, „Rifiuti urbani: nel 2024 + 2,3% di produzione rispetto al 2023. L’Italia differenzia di più, il sud accelera“, 11.12.2025, https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2025/12/rifiuti-urbani-nel-2024 | **CC BY 4.0** – auf https://www.isprambiente.gov.it/it/note-legali geprüft: „Salvo ove diversamente indicato, i dati pubblicati sul presente sito sono messi a disposizione con licenza CC-BY 4.0“, Inhalte frei weiterverwendbar mit Quellenangabe und Adresse | wörtliche Auszüge, gekürzt ([…]); Leerzeichen vor Satzzeichen (Linkreste) entfernt; **kein Bild/keine Grafik übernommen** (das Foto der Seite stammt nicht von ISPRA), die Zahlen stehen als Text und in der Tabelle der Aufgabe; Datenjahr 2024 genannt |
+
+Sonst nur Typografie (Build 23, Kl. 8–10): italienische Lesetitel-Zusätze wie in Kl. 11–13 seit Build 22 – „(nach Wikipedia, bearbeitet)“ →
+„(da Wikipedia, adattato)“, „(nach Wikivoyage, bearbeitet)“ → „(da Wikivoyage, adattato)“, „(Wikipedia, gekürzt)“ → „(da Wikipedia, ridotto)“,
+„(gekürzt)“ → „(testo ridotto)“, „(gekürzt, leicht bearbeitet)“ → „(testo ridotto e leggermente adattato)“. Deutsche Texte (Sprachmittlung DE → IT)
+behalten ihre deutschen Titel; die Quellenzeilen bleiben deutsch.

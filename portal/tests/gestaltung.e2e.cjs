@@ -84,7 +84,8 @@ async function step(name, fn) {
     await ctx.route(/supabase\.co|youtube|ytimg|openverse|theisapps\.de/, r => r.abort());
     await ctx.addInitScript(
       ([app, skin, noE2E, intro]) => {
-        if (!noE2E) window.DAJE_E2E = true;
+        // Build 24 (L23-03): YouTube-Pakete (Rechte offen) sind für Lernende ausgeblendet; für Layoutprüfungen des Players wie freigegeben
+        if (!noE2E) (window.DAJE_E2E = true), (window.DAJE_E2E_ALLE_HOEREN = true);
         else Object.defineProperty(navigator, 'webdriver', { get: () => false });
         if (intro !== null) localStorage.setItem('daje-intro-v1', intro);
         if (skin) localStorage.setItem('ecco-look-v1', JSON.stringify({ skin, appearance: skin.endsWith('-dark') ? 'dark' : 'light', phase: 'auto', font: 'standard' }).replace(/-dark"/, '"'));

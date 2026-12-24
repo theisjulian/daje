@@ -218,7 +218,7 @@ for (const id of ['g-daje-b1b2-128', 'g-daje-b1b2-169', 'g-daje-b1b2-171']) {
 {
   const DE = /Mehr Übung|\bgekürzt\b|\bbearbeitet\b|nach Wikipedia|\bAuszug\b/;
   const treffer = [];
-  for (const x of gram.filter(x => [11, 12, 13].includes(x.catalog.grade))) {
+  for (const x of gram) { // Build 23: auf alle Klassen ausgedehnt
     if (DE.test(x.title)) treffer.push(x.id + ': title');
     if (x.reading && x.reading.language !== 'de' && DE.test(x.reading.title || '')) treffer.push(x.id + ': reading.title');
     for (const q of x.questions || []) if (q.answerLanguage !== 'de' && DE.test(q.prompt || '')) treffer.push(x.id + '/' + q.id + ': prompt');
@@ -227,8 +227,8 @@ for (const id of ['g-daje-b1b2-128', 'g-daje-b1b2-169', 'g-daje-b1b2-171']) {
   ok(byId('g-daje-b1b2-182').reading.title === 'Itanglese (da Wikipedia, adattato)', '182: Titel italienisch');
   ok(byId('g-it12-leseverstehen-s2').reading.title === 'Due fonti sul Monte Bianco (da Wikipedia, ridotto)', 'Due fonti: Titel italienisch');
   ok(!/Mehr Übung/.test(Q('g-daje-b1b2-171', 'q1').prompt + Q('g-daje-b1b2-171', 'q1').promptHelp) && byId('g-daje-b1b2-171').grammar.kern === false, '171: „Mehr Übung“ nur als Badge (kern:false)');
-  // Kl. 8–10 bleiben unverändert (nicht im Auftrag)
-  ok(gram.some(x => x.catalog.grade <= 10 && /\(nach Wikipedia, bearbeitet\)$/.test(x.reading?.title || '')), 'Kl. 8–10 unverändert');
+  // Build 23: Kl. 8–10 ebenfalls italienisch
+  ok(!gram.some(x => /\(nach Wikipedia, bearbeitet\)$/.test(x.reading?.title || '')), 'Kl. 8–10: keine deutschen Lesetitel mehr');
 }
 
 // Kl. 11: «…» statt „…“ (Prüfwerkzeug werkzeuge/anfuehrungszeichen.py prüft jetzt standardmäßig Kl. 11–13)

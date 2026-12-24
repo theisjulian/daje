@@ -13,7 +13,7 @@ Con un fatto sicuro (_è vero che, so che, è chiaro che_) e con **secondo** + n
 Bei sicheren Tatsachen (_è vero che, so che_) und nach **secondo** + Nomen steht der **Indikativ**: _Secondo la smorfia napoletana il 17 è la disgrazia._
 
 %übung mittel | Venerdì 17 e cornetto rosso
-#text Venerdì 17 e cornetto rosso (nach Wikipedia, bearbeitet)
+#text Venerdì 17 e cornetto rosso (da Wikipedia, adattato)
 In Italia il numero 17 è considerato un numero sfortunato, soprattutto quando cade di venerdì. La paura del 17 ha anche un nome: eptacaidecafobia, dal greco «diciassette» e «paura». Nei paesi anglosassoni, invece, il numero che porta sfortuna è il 13.
 
 Da dove viene questa superstizione? Le spiegazioni sono diverse. Già nella Grecia antica i seguaci di Pitagora non amavano il 17. Secondo un’altra spiegazione, il numero romano XVII diventa con un anagramma VIXI, che in latino significa «ho vissuto», cioè «sono morto». Nella smorfia napoletana, poi, il 17 è il numero della disgrazia.
@@ -78,7 +78,7 @@ Non penso che il 17 {porti*|porta|porterà} davvero sfortuna.
 ! Opinione o credenza (pensano che, si crede che, si dice che, sembra che) → congiuntivo. Fatto sicuro (è vero che, so che, è chiaro che) o «secondo» + nome → indicativo. Con «sembra che» al passato: «non amassero» (congiuntivo imperfetto). || Meinung oder Glaube → congiuntivo. Sichere Tatsache (è vero che, so che, è chiaro che) oder „secondo“ + Nomen → Indikativ. Bei „sembra che“ mit Vergangenheit: „non amassero“ (congiuntivo imperfetto).
 
 %übung schwer | Podcast: «Superstizioni all’italiana»
-#text Venerdì 17 e cornetto rosso (nach Wikipedia, bearbeitet)
+#text Venerdì 17 e cornetto rosso (da Wikipedia, adattato)
 In Italia il numero 17 è considerato un numero sfortunato, soprattutto quando cade di venerdì. La paura del 17 ha anche un nome: eptacaidecafobia, dal greco «diciassette» e «paura». Nei paesi anglosassoni, invece, il numero che porta sfortuna è il 13.
 
 Da dove viene questa superstizione? Le spiegazioni sono diverse. Già nella Grecia antica i seguaci di Pitagora non amavano il 17. Secondo un’altra spiegazione, il numero romano XVII diventa con un anagramma VIXI, che in latino significa «ho vissuto», cioè «sono morto». Nella smorfia napoletana, poi, il 17 è il numero della disgrazia.
@@ -119,7 +119,7 @@ Nei testi di storia trovi spesso il **passato remoto** (_fu, nacque, morì_): pe
 In Geschichtstexten steht oft das **passato remoto** (_fu, nacque, morì_) – in Klasse 10 musst du es nur erkennen.
 
 %übung mittel | Lorenzo il Magnifico
-#text Lorenzo il Magnifico (nach Wikipedia, bearbeitet)
+#text Lorenzo il Magnifico (da Wikipedia, adattato)
 Lorenzo de’ Medici è nato a Firenze il 1° gennaio 1449, nel Palazzo Medici, ed è morto a Careggi l’8 aprile 1492. È stato un politico, un mecenate e un poeta, e dal 1469 fino alla morte è stato il signore di Firenze. È considerato uno degli uomini politici più importanti del Rinascimento.
 
 Quando Lorenzo è nato, la sua famiglia era già molto potente: il nonno Cosimo, grazie alla grande ricchezza della sua banca, aveva legato a sé molti politici fiorentini. Da ragazzo Lorenzo ha ricevuto un’educazione umanistica e politica; a soli 12 anni partecipava già alle discussioni del filosofo Marsilio Ficino.
@@ -171,7 +171,7 @@ Zeilen: 5
 ! Controlla: hai spiegato i versi con parole tue (giovinezza, domani, essere lieti = essere felici) e hai dato la tua opinione con un motivo? || Prüfe: Hast du die Verse mit eigenen Worten erklärt und deine Meinung mit einem Grund gesagt?
 
 %übung mittel | Sulle tracce dei Medici
-#text Sulle tracce dei Medici (nach Wikivoyage, bearbeitet)
+#text Sulle tracce dei Medici (da Wikivoyage, adattato)
 La maggior parte dei siti più interessanti della città sono affollati di turisti durante tutto l’anno, e i biglietti per le attrazioni più popolari – la cupola e la torre del Duomo, la Galleria degli Uffizi e la Galleria dell’Accademia – devono essere prenotati con almeno un paio di giorni di anticipo. Inoltre, i biglietti sono anche costosi. […]
 
 Palazzo Vecchio è la sede del municipio di Firenze e anche un museo d’arte. […] Si affaccia su Piazza della Signoria, dove si trova una copia del David di Michelangelo. L’edificio ha acquisito il nome attuale quando la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti. […]
@@ -207,7 +207,7 @@ falso
 ! Falso. Nel testo: «la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti». «Fu trasferita» è un passato remoto: basta riconoscerlo (= è stata trasferita). || Falsch. Die Residenz wurde in den Palazzo Pitti verlegt. „Fu trasferita“ ist passato remoto (= è stata trasferita) – nur erkennen.
 
 %übung schwer | Gita a Firenze: il programma della mattina
-#text Sulle tracce dei Medici (nach Wikivoyage, bearbeitet)
+#text Sulle tracce dei Medici (da Wikivoyage, adattato)
 La maggior parte dei siti più interessanti della città sono affollati di turisti durante tutto l’anno, e i biglietti per le attrazioni più popolari – la cupola e la torre del Duomo, la Galleria degli Uffizi e la Galleria dell’Accademia – devono essere prenotati con almeno un paio di giorni di anticipo. Inoltre, i biglietti sono anche costosi. […]
 
 Palazzo Vecchio è la sede del municipio di Firenze e anche un museo d’arte. […] Si affaccia su Piazza della Signoria, dove si trova una copia del David di Michelangelo. L’edificio ha acquisito il nome attuale quando la residenza del duca Medici fu trasferita sull’altra sponda dell’Arno, a Palazzo Pitti. […]
@@ -244,7 +244,7 @@ Parole utili: **la scossa** (Erdstoß), **gli sfollati** (die Evakuierten), **i 
 Wichtige Wörter: _la scossa_ (Erdstoß), _gli sfollati_ (die Evakuierten), _i soccorsi_ (Hilfe), _la ricostruzione_ (Wiederaufbau), _la protezione civile_ (Zivilschutz).
 
 %übung mittel | Il terremoto del Friuli
-#text Il terremoto del Friuli del 1976 (nach Wikipedia, bearbeitet)
+#text Il terremoto del Friuli del 1976 (da Wikipedia, adattato)
 Il 6 maggio 1976, alle ore 21, un terremoto di magnitudo 6,5 ha colpito il Friuli e i territori vicini. La scossa è stata avvertita in tutto il Nord Italia. Per la vastità della zona colpita, per i morti e per i danni è uno dei peggiori terremoti che abbiano mai colpito l’Italia.
 
 La zona più colpita è stata quella a nord di Udine. I danni sono stati resi più gravi dalle condizioni del suolo, dalla posizione dei paesi, quasi tutti in cima a colline, e dall’età delle case. In Italia ci sono stati 990 morti e più di 45.000 persone sono rimaste senza casa. Anche la valle dell’Isonzo, nell’allora Jugoslavia (oggi Slovenia), è stata colpita.
@@ -297,7 +297,7 @@ Zeilen: 5
 ! Controlla: hai dato la tua opinione («secondo me …, penso che …») e hai usato almeno un fatto preciso del testo (numeri, luoghi, persone)? || Prüfe: Hast du deine Meinung gesagt („secondo me …, penso che …“) und mindestens eine genaue Angabe aus dem Text verwendet (Zahlen, Orte, Personen)?
 
 %übung mittel | Il Friuli è stato colpito: il passivo
-#text Il terremoto del Friuli del 1976 (nach Wikipedia, bearbeitet)
+#text Il terremoto del Friuli del 1976 (da Wikipedia, adattato)
 Il 6 maggio 1976, alle ore 21, un terremoto di magnitudo 6,5 ha colpito il Friuli e i territori vicini. La scossa è stata avvertita in tutto il Nord Italia. Per la vastità della zona colpita, per i morti e per i danni è uno dei peggiori terremoti che abbiano mai colpito l’Italia.
 
 La zona più colpita è stata quella a nord di Udine. I danni sono stati resi più gravi dalle condizioni del suolo, dalla posizione dei paesi, quasi tutti in cima a colline, e dall’età delle case. In Italia ci sono stati 990 morti e più di 45.000 persone sono rimaste senza casa. Anche la valle dell’Isonzo, nell’allora Jugoslavia (oggi Slovenia), è stata colpita.
@@ -331,7 +331,7 @@ La Regione gestiva le risorse con attenzione. → Le risorse | erano gestite dal
 ! Il complemento oggetto diventa soggetto; il participio concorda (paesi → distrutti, portici → ricostruiti, risorse → gestite). Imperfetto: erano gestite / venivano gestite. || Das Objekt wird Subjekt, das Partizip passt sich an. Imperfetto: erano gestite / venivano gestite.
 
 %übung schwer | Il Friuli ringrazia: una lettera
-#text Il terremoto del Friuli del 1976 (nach Wikipedia, bearbeitet)
+#text Il terremoto del Friuli del 1976 (da Wikipedia, adattato)
 Il 6 maggio 1976, alle ore 21, un terremoto di magnitudo 6,5 ha colpito il Friuli e i territori vicini. La scossa è stata avvertita in tutto il Nord Italia. Per la vastità della zona colpita, per i morti e per i danni è uno dei peggiori terremoti che abbiano mai colpito l’Italia.
 
 La zona più colpita è stata quella a nord di Udine. I danni sono stati resi più gravi dalle condizioni del suolo, dalla posizione dei paesi, quasi tutti in cima a colline, e dall’età delle case. In Italia ci sono stati 990 morti e più di 45.000 persone sono rimaste senza casa. Anche la valle dell’Isonzo, nell’allora Jugoslavia (oggi Slovenia), è stata colpita.
@@ -372,7 +372,7 @@ Attenzione: **il tasso di disoccupazione** (Arbeitslosenquote) è la percentuale
 _Il tasso di disoccupazione_ = Arbeitslosenquote.
 
 %übung mittel | Lombardia e Calabria in cifre
-#text Nord e Sud: due regioni a confronto (nach Wikipedia, bearbeitet)
+#text Nord e Sud: due regioni a confronto (da Wikipedia, adattato)
 Tra le regioni del Nord e quelle del Sud d’Italia, il Mezzogiorno, esiste ancora oggi un divario economico. In termini assoluti la situazione economica del Sud è migliorata negli ultimi sessant’anni; in termini relativi, però, la distanza dal Nord è aumentata molto a partire dagli anni Settanta del Novecento.
 
 Nel 2017 il PIL pro capite delle regioni del Mezzogiorno era di 18.550 euro, circa il 65 % del PIL pro capite nazionale (28.500 euro). Nel Mezzogiorno vive circa un terzo della forza lavoro italiana, ma oltre il 20 % della popolazione è escluso dal mercato del lavoro. Tra le cause ci sono la mancanza di investimenti pubblici e di infrastrutture, le attività illegali delle mafie e l’emigrazione di tanti giovani che non trovano lavoro.
@@ -419,7 +419,7 @@ vero
 ! Industria e finanza sono il punto forte della Lombardia. || Industrie und Finanzwesen sind die Stärke der Lombardei.
 
 %übung schwer | Presentare i dati: Nord e Sud
-#text Nord e Sud: due regioni a confronto (nach Wikipedia, bearbeitet)
+#text Nord e Sud: due regioni a confronto (da Wikipedia, adattato)
 Tra le regioni del Nord e quelle del Sud d’Italia, il Mezzogiorno, esiste ancora oggi un divario economico. In termini assoluti la situazione economica del Sud è migliorata negli ultimi sessant’anni; in termini relativi, però, la distanza dal Nord è aumentata molto a partire dagli anni Settanta del Novecento.
 
 Nel 2017 il PIL pro capite delle regioni del Mezzogiorno era di 18.550 euro, circa il 65 % del PIL pro capite nazionale (28.500 euro). Nel Mezzogiorno vive circa un terzo della forza lavoro italiana, ma oltre il 20 % della popolazione è escluso dal mercato del lavoro. Tra le cause ci sono la mancanza di investimenti pubblici e di infrastrutture, le attività illegali delle mafie e l’emigrazione di tanti giovani che non trovano lavoro.
@@ -462,7 +462,7 @@ Zeilen: 9
 **Indirekte Rede** (Klasse 10): Steht das einleitende Verb in der Vergangenheit, wird aus dem Präsens das imperfetto und aus dem Futur das condizionale composto: _«Studieremo insieme.» → Mi ha detto che avremmo studiato insieme._
 
 %übung mittel | Il primo giorno di scuola
-#text Edmondo De Amicis, «Cuore»: Il primo giorno di scuola (gekürzt, leicht bearbeitet)
+#text Edmondo De Amicis, «Cuore»: Il primo giorno di scuola (testo ridotto e leggermente adattato)
 17, lunedì.
 
 Oggi primo giorno di scuola. Passarono come un sogno quei tre mesi di vacanza in campagna! Mia madre mi condusse questa mattina alla Sezione Baretti a farmi iscrivere per la terza elementare: io pensavo alla campagna e andavo di mala voglia. Tutte le strade brulicavano di ragazzi; le due botteghe di libraio erano affollate di padri e di madri che compravano zaini, cartelle e quaderni, e davanti alla scuola si accalcava tanta gente che il bidello e la guardia civica facevano fatica a tenere sgombra la porta.
@@ -513,7 +513,7 @@ Zeilen: 9
 
 %übung mittel | Il passato remoto in «Cuore» (anticipo)
 #kern aus
-#text Edmondo De Amicis, «Cuore»: Il primo giorno di scuola (gekürzt, leicht bearbeitet)
+#text Edmondo De Amicis, «Cuore»: Il primo giorno di scuola (testo ridotto e leggermente adattato)
 17, lunedì.
 
 Oggi primo giorno di scuola. Passarono come un sogno quei tre mesi di vacanza in campagna! Mia madre mi condusse questa mattina alla Sezione Baretti a farmi iscrivere per la terza elementare: io pensavo alla campagna e andavo di mala voglia. Tutte le strade brulicavano di ragazzi; le due botteghe di libraio erano affollate di padri e di madri che compravano zaini, cartelle e quaderni, e davanti alla scuola si accalcava tanta gente che il bidello e la guardia civica facevano fatica a tenere sgombra la porta.

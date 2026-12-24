@@ -460,8 +460,13 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       await page.evaluate(() => nav('hoeren'));
       await page.waitForTimeout(200);
       const r = await page.$$eval('#catalog-grid .lcard', cs => cs.map(c => ({ lv: c.querySelector('.lcard-chips .lvl')?.textContent.trim(), ext: !!c.querySelector('.lcard-play.is-extern'), id: c.querySelector('[data-lesson]').dataset.lesson })));
-      assert.ok(r.length >= 10, 'zu wenige Karten');
-      assert.match(r[0].lv, erst, 'Kl. ' + k + ': erste Karte ' + JSON.stringify(r[0]));
+      // Seit „Build 24 · Lehrkraft“ sehen Lernende nur die freigegebenen Hörpakete; die Reihenfolge gilt auf dieser Liste.
+      const sichtbar = await page.evaluate(() => contentList('listening').length);
+      assert.ok(r.length === sichtbar && r.length >= 2, 'Karten ' + r.length + ' / ' + sichtbar);
+      const rang = await page.evaluate(ids => ids.map(id => hoerZielRang(findTask(id))), r.map(c => c.id));
+      assert.ok(rang.every((v, i) => !i || v >= rang[i - 1]), 'Kl. ' + k + ': nach Ziel-Niveau sortiert ' + JSON.stringify(rang));
+      const da = await page.evaluate(() => contentList('listening').map(x => x.level));
+      if (da.some(l => erst.test(l))) assert.match(r[0].lv, erst, 'Kl. ' + k + ': erste Karte ' + JSON.stringify(r[0]));
       const link = await page.evaluate(() => contentList('listening').filter(x => x.media?.type === 'link').map(x => x.id));
       assert.deepEqual(r.filter(c => c.ext).map(c => c.id).sort(), link.slice().sort(), 'genau die Weblink-Pakete tragen ↗');
       assert.equal(await page.$eval('.lcard-play.is-extern', e => e.textContent), '↗');

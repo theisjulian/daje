@@ -454,7 +454,7 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
     assert.match(q.citation, /steht unter derselben Lizenz/, id + ': Weitergabe unter gleichen Bedingungen');
     assert.match(q.citation, /Versionsgeschichte \(https:/, id + ': Autorinnen und Autoren über die Versionsgeschichte');
     // Build 22: in Kl. 11–13 steht der Zusatz italienisch im italienischen Titel
-    assert.match(x.reading.title, x.catalog.grade >= 11 ? /\(da Wikipedia, adattato\)$/ : /\(nach Wikipedia, bearbeitet\)$/, id + ': Titel nennt Bearbeitung');
+    assert.match(x.reading.title, /\(da Wikipedia, adattato\)$/, id + ': Titel nennt Bearbeitung');
     assert.equal(x.reviewStatus, 'unchecked', id + ': noch nicht fachlich geprüft');
     assert.ok(!/'/.test(x.reading.text), id + ': typografische Apostrophe');
     const flat = x.reading.text.replace(/\s+/g, ' ');

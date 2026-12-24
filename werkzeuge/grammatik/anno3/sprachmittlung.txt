@@ -17,7 +17,7 @@
 - Fasse dich kurz: Dein Text ist meist deutlich kürzer als das Original (Faustregel: etwa ein Drittel).
 
 %übung mittel | Le Grotte di Catullo
-#text Grotte di Catullo e Museo archeologico di Sirmione (gekürzt)
+#text Grotte di Catullo e Museo archeologico di Sirmione (testo ridotto)
 All’estremità della penisola di Sirmione, in un’eccezionale posizione panoramica, si conservano i resti della più grande e lussuosa residenza privata dell’Italia settentrionale.
 
 Dal Rinascimento le strutture sono state chiamate "Grotte di Catullo" ad indicare i vani crollati, coperti dalla vegetazione, entro i quali si poteva entrare come in cavità naturali. Il riferimento a Catullo deriva dai versi del poeta latino, morto nel 54 a.C., che canta Sirmione, gioiello tra tutte le isole e penisole dei mari e dei laghi. […]
@@ -41,7 +41,7 @@ Zeilen: 10
 ! Prüfe selbst: (1) **Inhalt:** Hast du alle drei Fragen beantwortet: Was sind die „Grotten“ wirklich, wie alt sind sie, woher kommt der Name? Maße, Stockwerke und das spätere Gräberfeld braucht deine Oma nicht. (2) **Adressatin und Zweck:** eine persönliche Nachricht mit Anrede und Gruß, kurze und einfache Sätze. (3) **Eigene Worte:** „età augustea“ erklärt statt übersetzt (z. B. „zur Zeit von Kaiser Augustus“), keine Satz-für-Satz-Übersetzung. (4) **Sprache:** verständliches, korrektes Deutsch.
 
 %übung mittel | Il Castello scaligero di Sirmione
-#text Castello scaligero di Sirmione (gekürzt)
+#text Castello scaligero di Sirmione (testo ridotto)
 Il Castello scaligero di Sirmione è uno straordinario esempio di fortificazione lacustre e una delle più spettacolari e meglio conservate rocche scaligere del Garda. Edificato dopo oltre la metà del Trecento, prende il nome dalla famiglia della Scala che dominò su Verona e il suo territorio tra XIII e XIV secolo. Appartiene al castello una darsena che ancora oggi racchiude una piccola porzione del lago.
 
 La famiglia Della Scala governò su Verona e il suo territorio dal 1259 al 1387: le caratteristiche architettoniche del castello sono riconducibili al periodo di Cansignorio e di Antonio II Della Scala, ossia al 1360-1380 circa, e la rocca fu presumibilmente costruita nell’arco di alcuni anni, ma secondo un progetto unitario, che la dotava anche di un porto fortificato, la darsena, dove accogliere la flotta.

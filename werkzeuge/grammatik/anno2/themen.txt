@@ -14,7 +14,7 @@
 - Plakat einer sagra (Bild aus dem Internet) zeigen: Welche Informationen stehen darauf?
 
 %übung mittel | Che cos’è una sagra?
-#text Che cos’è una sagra? (nach Wikipedia, bearbeitet)
+#text Che cos’è una sagra? (da Wikipedia, adattato)
 La sagra è una festa popolare e locale: si fa in un paese o in una città, una volta all’anno. La parola viene dal latino «sacer», cioè «sacro». All’inizio, infatti, la sagra era una festa religiosa: si festeggiava un santo, di solito il santo patrono della città. Oggi molte sagre festeggiano anche il raccolto o un prodotto tipico del posto, per esempio un piatto o un vino. Durante la sagra di solito ci sono la fiera, il mercato e tanti festeggiamenti.
 
 Già nell’antichità le feste popolari si facevano davanti ai templi e, più tardi, davanti alle chiese. Da qui viene anche la parola «sagrato», lo spazio davanti alla chiesa. Con le feste si celebravano i momenti importanti dell’anno: l’inverno, la primavera, la raccolta del grano e la vendemmia. Spesso si offrivano prodotti della terra, che poi tutta la comunità mangiava insieme.
@@ -67,7 +67,7 @@ Luca: Secondo me {sarà*|era|è stata} una festa bellissima!
 ! Per un programma e per le previsioni si usa il futuro (ci sarà, porterò, verranno, sarà). «Si comincia», «si pulisce il cortile»: si impersonale, il verbo è al singolare (il cortile = singolare). || Für Programm und Vorhersagen steht das futuro. „Si comincia“: unpersönliches si, Verb im Singular.
 
 %übung schwer | Una mail al Comune
-#text Che cos’è una sagra? (nach Wikipedia, bearbeitet)
+#text Che cos’è una sagra? (da Wikipedia, adattato)
 La sagra è una festa popolare e locale: si fa in un paese o in una città, una volta all’anno. La parola viene dal latino «sacer», cioè «sacro». All’inizio, infatti, la sagra era una festa religiosa: si festeggiava un santo, di solito il santo patrono della città. Oggi molte sagre festeggiano anche il raccolto o un prodotto tipico del posto, per esempio un piatto o un vino. Durante la sagra di solito ci sono la fiera, il mercato e tanti festeggiamenti.
 
 Già nell’antichità le feste popolari si facevano davanti ai templi e, più tardi, davanti alle chiese. Da qui viene anche la parola «sagrato», lo spazio davanti alla chiesa. Con le feste si celebravano i momenti importanti dell’anno: l’inverno, la primavera, la raccolta del grano e la vendemmia. Spesso si offrivano prodotti della terra, che poi tutta la comunità mangiava insieme.
@@ -101,7 +101,7 @@ Zeilen: 9
 - Etiketten mitbringen: Wo steht „Made in …“?
 
 %übung mittel | Made in Italy: leggi e rispondi
-#text Made in Italy (nach Wikipedia, bearbeitet)
+#text Made in Italy (da Wikipedia, adattato)
 «Made in Italy» è un’espressione inglese: in italiano vuol dire «fatto in Italia». Questa scritta indica che un prodotto viene dall’Italia. Soprattutto dagli anni Ottanta i produttori italiani la usano per difendere i loro prodotti dalle falsificazioni.
 
 I settori tradizionali del Made in Italy sono quattro: la moda, il cibo, l’arredamento e la meccanica (automobili, macchine, navi). Per questo si parla anche delle «quattro A»: Abbigliamento, Agroalimentare, Arredamento e Automobili.
@@ -157,7 +157,7 @@ Il mio zaino non è Made in Italy, {comunque*|perciò|non solo} mi piace molto.
 ! non solo … ma anche aggiunge; perciò dà la conseguenza; comunque = anche se è così; da una parte … dall’altra confronta due lati; tutto sommato chiude con un giudizio finale. || non solo … ma anche ergänzt; perciò nennt die Folge; comunque = trotzdem; da una parte … dall’altra stellt zwei Seiten gegenüber; tutto sommato fasst am Ende zusammen.
 
 %übung schwer | Compri Made in Italy? Il tuo post
-#text Made in Italy (nach Wikipedia, bearbeitet)
+#text Made in Italy (da Wikipedia, adattato)
 «Made in Italy» è un’espressione inglese: in italiano vuol dire «fatto in Italia». Questa scritta indica che un prodotto viene dall’Italia. Soprattutto dagli anni Ottanta i produttori italiani la usano per difendere i loro prodotti dalle falsificazioni.
 
 I settori tradizionali del Made in Italy sono quattro: la moda, il cibo, l’arredamento e la meccanica (automobili, macchine, navi). Per questo si parla anche delle «quattro A»: Abbigliamento, Agroalimentare, Arredamento e Automobili.
@@ -191,7 +191,7 @@ Zeilen: 8
 - Was macht ein Observatorium? Was erforscht man über Nervenzellen?
 
 %übung mittel | Due scienziate: leggi e rispondi
-#text Due scienziate italiane (nach Wikipedia, bearbeitet)
+#text Due scienziate italiane (da Wikipedia, adattato)
 **Rita Levi-Montalcini** è nata a Torino nel 1909 ed è morta a Roma nel 2012. Secondo suo padre, una carriera non era adatta a una moglie e a una madre. Rita, però, nel 1930 ha deciso di studiare Medicina all’Università di Torino.
 
 Nel 1938 in Italia sono arrivate le leggi razziali. Rita era ebrea e non ha più potuto lavorare all’università. Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.
@@ -241,7 +241,7 @@ vero
 ! «Invece» mostra il contrasto: alle forme di vita sì, agli UFO no. || „Invece“ zeigt den Gegensatz.
 
 %übung mittel | Intervista impossibile: le domande
-#text Due scienziate italiane (nach Wikipedia, bearbeitet)
+#text Due scienziate italiane (da Wikipedia, adattato)
 **Rita Levi-Montalcini** è nata a Torino nel 1909 ed è morta a Roma nel 2012. Secondo suo padre, una carriera non era adatta a una moglie e a una madre. Rita, però, nel 1930 ha deciso di studiare Medicina all’Università di Torino.
 
 Nel 1938 in Italia sono arrivate le leggi razziali. Rita era ebrea e non ha più potuto lavorare all’università. Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.
@@ -267,7 +267,7 @@ Agli UFO [credeva/ha creduto/ha mai creduto] (credere)? – No, mai.
 ! Con il «Lei» si usa la terza persona singolare: è nata, ha studiato. Fatti con una data → passato prossimo; abitudini (da giovane) e opinioni → imperfetto (faceva, credeva). Il participio con essere concorda: è nata, si è laureata. Per un periodo lungo o un’opinione vanno bene anche l’altro tempo (studiava, lavorava, ha creduto). || Mit „Lei“ steht die 3. Person Singular. Ereignisse mit Datum → passato prossimo; Gewohnheiten (da giovane) und Meinungen → imperfetto. Bei essere passt sich das Partizip an: è nata, si è laureata. Bei einem längeren Zeitraum oder einer Meinung passt auch die andere Zeit (studiava, lavorava, ha creduto).
 
 %übung schwer | Intervista impossibile a una scienziata
-#text Due scienziate italiane (nach Wikipedia, bearbeitet)
+#text Due scienziate italiane (da Wikipedia, adattato)
 **Rita Levi-Montalcini** è nata a Torino nel 1909 ed è morta a Roma nel 2012. Secondo suo padre, una carriera non era adatta a una moglie e a una madre. Rita, però, nel 1930 ha deciso di studiare Medicina all’Università di Torino.
 
 Nel 1938 in Italia sono arrivate le leggi razziali. Rita era ebrea e non ha più potuto lavorare all’università. Allora ha costruito un piccolo laboratorio nella sua camera da letto e ha continuato le sue ricerche sulle cellule nervose.
@@ -307,7 +307,7 @@ Zeilen: 10
 - Wie wird beim Eurovision Song Contest abgestimmt? Wie könnte man in der Klasse abstimmen?
 
 %übung mittel | Sanremo: leggi e rispondi
-#text Il Festival di Sanremo (nach Wikipedia, bearbeitet)
+#text Il Festival di Sanremo (da Wikipedia, adattato)
 Il Festival di Sanremo, chiamato anche Festival della canzone italiana, è un festival di musica che si svolge ogni anno nella città di Sanremo dal 1951. È uno degli eventi musicali più importanti e più vecchi d’Italia, e molte persone lo seguono in televisione e alla radio.
 
 La prima edizione si è svolta il 29 gennaio 1951 nel salone delle feste del Casinò. C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare. Ha vinto Nilla Pizzi con «Grazie dei fiori». L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza. Nella storia del Festival non è mai più successo.
@@ -361,7 +361,7 @@ Nella nostra classifica di classe la canzone di Luca è arrivata all’[undicesi
 ! Da 1 a 10 gli ordinali sono irregolari (primo, secondo, terzo, quarto, quinto …); da 11 si aggiunge -esimo: undici → undicesimo, ventisette → ventisettesimo. L’ordinale concorda con il nome: la quinta edizione, all’undicesimo posto. || Bis 10 unregelmäßig, ab 11 mit -esimo; die Ordnungszahl richtet sich nach dem Nomen.
 
 %übung schwer | La classifica della nostra classe
-#text Il Festival di Sanremo (nach Wikipedia, bearbeitet)
+#text Il Festival di Sanremo (da Wikipedia, adattato)
 Il Festival di Sanremo, chiamato anche Festival della canzone italiana, è un festival di musica che si svolge ogni anno nella città di Sanremo dal 1951. È uno degli eventi musicali più importanti e più vecchi d’Italia, e molte persone lo seguono in televisione e alla radio.
 
 La prima edizione si è svolta il 29 gennaio 1951 nel salone delle feste del Casinò. C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare. Ha vinto Nilla Pizzi con «Grazie dei fiori». L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza. Nella storia del Festival non è mai più successo.
@@ -395,7 +395,7 @@ Zeilen: 9
 - Wie heißt „Wasser, Nacht, Auge“ auf Latein und auf Italienisch? (Im Wörterbuch nachschlagen.)
 
 %übung mittel | Dal latino all’italiano: leggi e riconosci
-#text Dal latino all’italiano (nach Wikipedia, bearbeitet)
+#text Dal latino all’italiano (da Wikipedia, adattato)
 L’italiano è una lingua neolatina: viene dal latino volgare, cioè dal latino che le persone parlavano in Italia al tempo dei Romani. Con i secoli questa lingua è cambiata molto. Ma tra le lingue romanze l’italiano è, insieme al sardo, la lingua meno diversa dal latino.
 
 Dopo la fine dell’Impero romano il latino scritto è rimasto la lingua della scuola e dell’amministrazione. Il latino parlato, invece, si è mescolato con le lingue dei popoli che vivevano in quelle zone: così sono nate le lingue neolatine, tra cui l’italiano. Nel Medioevo in Italia non c’era ancora una lingua comune: le persone parlavano tanti «volgari», molto diversi da una zona all’altra.
@@ -444,7 +444,7 @@ vizio (dal latino vitium) > dot
 ! La parola dotta è più simile al latino (causa, vizio); quella popolare è cambiata di più (cosa, vezzo). || Das gelehrte Wort ist dem Latein ähnlicher (causa, vizio), das volkstümliche hat sich stärker verändert (cosa, vezzo).
 
 %übung schwer | Il latino mi aiuta?
-#text Dal latino all’italiano (nach Wikipedia, bearbeitet)
+#text Dal latino all’italiano (da Wikipedia, adattato)
 L’italiano è una lingua neolatina: viene dal latino volgare, cioè dal latino che le persone parlavano in Italia al tempo dei Romani. Con i secoli questa lingua è cambiata molto. Ma tra le lingue romanze l’italiano è, insieme al sardo, la lingua meno diversa dal latino.
 
 Dopo la fine dell’Impero romano il latino scritto è rimasto la lingua della scuola e dell’amministrazione. Il latino parlato, invece, si è mescolato con le lingue dei popoli che vivevano in quelle zone: così sono nate le lingue neolatine, tra cui l’italiano. Nel Medioevo in Italia non c’era ancora una lingua comune: le persone parlavano tanti «volgari», molto diversi da una zona all’altra.

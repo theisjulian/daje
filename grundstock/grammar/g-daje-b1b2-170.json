@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-170",
- "title": "Un segnale dallo spazio",
+ "title": "San Marco 1: il primo satellite italiano",
  "language": "it",
  "level": "B1",
- "description": "Lessico, sinonimi e formazione delle parole · Un segnale dallo spazio · livello difficile.",
+ "description": "Lessico, sinonimi e formazione delle parole · San Marco 1: il primo satellite italiano · livello difficile.",
  "topics": [
   "Lessico, sinonimi e formazione delle parole",
   "Grammatik"
@@ -14,14 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Voce „Sputnik 1“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. November 2025, Version 148130566: https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566, abgerufen am 24.12.2026 (Einleitung). Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sputnik_1&action=history). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Eigener Text mit frei erfundener Rahmenhandlung; die Sachangaben am Anfang sind in eigenen Worten wiedergegeben (Build 16: ersetzt die nicht mehr abrufbare Quelle ESA Kids).",
-   "url": "https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566",
-   "rights": "cleared"
+   "url": "https://it.wikipedia.org/w/index.php?title=San_Marco_1&oldid=149819997",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „San Marco 1“ (Einleitung und Anfang des Abschnitts „Storia“). In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. März 2026, Version 149819997: https://it.wikipedia.org/w/index.php?title=San_Marco_1&oldid=149819997, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=San_Marco_1&action=history). Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Präpositionen des Originals, die beiden anderen Wahlmöglichkeiten sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Text in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen). Build 23: ersetzt den eigenen Text zu Sputnik 1 (Sputnik steht als echter Text in Kl. 12, g-daje-b1b2-171).",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=San_Marco_1&oldid=149819997",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "San Marco 1",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-03-16"
+   }
   }
  ],
  "catalog": {
@@ -52,110 +59,112 @@
   {
    "id": "q1",
    "type": "gap_choice",
-   "prompt": "Completa il testo: scegli la forma giusta.",
-   "text": "Sputnik 1, il primo satellite artificiale, fu lanciato dall’Unione Sovietica [[g1]] 1957. Era una piccola sfera di metallo con quattro antenne e trasmetteva un segnale radio. Il lancio diede il via alla corsa allo spazio.\nQuando la classe ha cominciato il laboratorio, molti studenti avevano già visto immagini [[g3]] satelliti, ma non sapevano distinguerne le funzioni. L’insegnante ha proposto di costruire una linea del tempo e ha chiesto [[g4]] annotare la fonte di ogni data. Un gruppo aveva raccolto informazioni [[g5]] pagine diverse; un altro cercava soltanto fotografie.\nLa prima presentazione mostrò quanto fosse facile confondere un’immagine illustrativa con la documentazione [[g6]] un evento. Gli studenti decisero allora di aggiungere didascalie precise. Inserirono soltanto immagini di cui conoscevano l’origine e attribuirono ogni data [[g7]] sua fonte.\nAlla fine il cartellone era più semplice [[g8]] quanto avessero immaginato. Conteneva poche date controllate, collegamenti alle fonti e domande [[g9]] funzioni dei satelliti. Il gruppo non pretendeva di raccontare tutta la storia dell’esplorazione spaziale. Aveva imparato [[g10]] costruire un piccolo percorso documentato e a distinguere ciò che una fonte afferma [[g11]] ciò che un lettore aggiunge. La scelta dei tempi verbali [[g12]] racconto cambia la prospettiva narrativa, non la data storica riportata all’inizio.",
+   "prompt": "Completa il testo dell’enciclopedia: scegli la preposizione giusta.",
+   "text": "Il San Marco 1 (anche noto come San Marco A) è stato il primo satellite artificiale italiano. Si trattava [[g1]] un satellite di prova delle capacità di progettazione e lancio acquisite dagli ingegneri italiani, in gran parte formati dalla NASA nei primi anni sessanta al fine di poter condurre, successivamente, lanci autonomi; pertanto fu progettato per poche ricerche scientifiche [[g2]] densità dell’aria nella ionosfera. Ha segnato l’inizio della collaborazione spaziale [[g3]] Italia e Stati Uniti.\nÈ stato il primo [[g4]] cinque satelliti del Progetto San Marco (1962-1980). Deve il nome [[g5]] nave autosollevante offshore messa a disposizione dall’Eni come piattaforma per i lanci successivi al San Marco 1 (autonomi dalla NASA), il quale invece è stato lanciato [[g6]] Wallops Flight Facility, in Virginia.\nL’Italia è così diventato il quinto Paese [[g7]] mandare in orbita un proprio satellite, dopo Unione Sovietica (1957), gli stessi USA (1958), Regno Unito e Canada (1962). Va detto che, al contrario di questi ultimi due, anche il lancio è stato gestito [[g8]] italiani […].\nConcepito [[g9]] Luigi Broglio, Carlo Buongiorno e Franco Fiario nel 1960, fu messo in orbita con la collaborazione statunitense [[g10]] 1964: la NASA, infatti, fornì la formazione del personale italiano, la piattaforma di lancio e il vettore Scout [[g11]] Commissione per le Ricerche Spaziali (l’Agenzia spaziale italiana sarebbe nata solo nel 1988).",
    "gaps": [
     {
      "id": "g1",
      "options": [
-      "sul",
-      "nel",
-      "al"
+      "di",
+      "a",
+      "da"
      ],
-     "answer": "nel"
+     "answer": "di"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "alla",
+      "sulla",
+      "dalla"
+     ],
+     "answer": "sulla"
     },
     {
      "id": "g3",
      "options": [
-      "di",
       "a",
+      "su",
       "tra"
      ],
-     "answer": "di"
+     "answer": "tra"
     },
     {
      "id": "g4",
      "options": [
-      "di",
-      "a",
-      "per"
+      "dai",
+      "dei",
+      "sui"
      ],
-     "answer": "di"
+     "answer": "dei"
     },
     {
      "id": "g5",
      "options": [
-      "a",
-      "con",
-      "da"
-     ],
-     "answer": "da"
-    },
-    {
-     "id": "g6",
-     "options": [
-      "a",
-      "di",
-      "da"
-     ],
-     "answer": "di"
-    },
-    {
-     "id": "g7",
-     "options": [
       "alla",
-      "della",
-      "dalla"
+      "dalla",
+      "della"
      ],
      "answer": "alla"
     },
     {
-     "id": "g8",
+     "id": "g6",
      "options": [
-      "che",
-      "a",
-      "di"
+      "alla",
+      "sulla",
+      "dalla"
      ],
-     "answer": "di"
+     "answer": "dalla"
     },
     {
-     "id": "g9",
+     "id": "g7",
      "options": [
-      "dalle",
-      "sulle",
-      "alle"
-     ],
-     "answer": "sulle"
-    },
-    {
-     "id": "g10",
-     "options": [
-      "a",
       "di",
-      "per"
+      "a",
+      "con"
      ],
      "answer": "a"
     },
     {
-     "id": "g11",
+     "id": "g8",
      "options": [
+      "da",
+      "di",
+      "su"
+     ],
+     "answer": "da"
+    },
+    {
+     "id": "g9",
+     "options": [
+      "di",
       "a",
-      "con",
       "da"
      ],
      "answer": "da"
     },
     {
-     "id": "g12",
+     "id": "g10",
      "options": [
       "al",
-      "dal",
+      "sul",
       "nel"
      ],
      "answer": "nel"
+    },
+    {
+     "id": "g11",
+     "options": [
+      "dalla",
+      "alla",
+      "sulla"
+     ],
+     "answer": "alla"
     }
    ],
-   "promptHelp": "Ergänze den Text: Wähle die richtige Form."
+   "promptHelp": "Ergänze den Lexikontext: Wähle die richtige Präposition.",
+   "explanation": "Si tratta di qualcosa: trattarsi di. Ricerche su un argomento: sulla densità. Tra … e …: la collaborazione tra due Paesi. Il primo dei cinque: di + i. Dovere il nome a qualcuno o qualcosa: alla nave. Lanciare da un luogo: dalla Wallops Flight Facility. Il primo / il quinto a fare qualcosa: a mandare. Agente del passivo con da: gestito da italiani, concepito da Luigi Broglio. Con gli anni: nel 1964. Fornire qualcosa a qualcuno: alla Commissione.",
+   "explanationHelp": "trattarsi di; Forschung zu einem Thema: su; tra … e … (zwischen); il primo dei (von den); dovere il nome a (den Namen verdanken); lanciare da (starten von); il quinto a + Infinitiv; Urheber im Passiv mit da; Jahreszahlen mit nel; fornire qualcosa a qualcuno."
   }
  ],
  "reviewStatus": "unchecked"

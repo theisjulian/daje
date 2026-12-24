@@ -1285,7 +1285,8 @@ Tests: `uebung.e2e.cjs` und `inhalte12.e2e.cjs` (Schritte „B24 …“).
   der Hauptsitzung ersetzt. Wege brechen jetzt um (vorher ragten ab vier Wege auf dem iPhone über den Rand). Kl. 10: Vorschläge B1 vor A2.
 - **S23-09** `promptWahlHTML`: „**3.1** … **3.2** …“ als zwei eingerückte Punkte (Wortlaut unverändert).
 - **S23-10** `readingHTML`: „Parole utili“, „Annotazioni“, „Worthilfen“ (Absatz mit „·“) als zugeklappte Liste direkt unter dem Texttitel.
-  Druck (hoerblatt.js) unverändert.
+  Nach dem Merge mit „Build 24 · Lehrkraft“: Lernende sehen auch die mehrzeiligen Worterklärungen (`lesetextTeile` → `annot`) oben
+  zugeklappt; Lehrkräfte/Beamer und Druck behalten den Kasten am Textende (L23-06).
 - **S23-11** Weblink: Chip „ca. 1,5 Min.“ (aus der Beschreibung), in der App (`.native-app`) „Öffnet Safari. Zurück zu daje: oben links ‹◀ daje›.“
 - **S23-12** `scalettaVorlage`: Scaletta-Aufgaben mit „divise in …“ haben je Teil eine Zeile im Feld („Introduzione: “ …); gespeichert wird erst
   Getipptes; kein Wortzähler (auch nicht in der Schreibleiste).
@@ -1303,3 +1304,43 @@ Tests: `uebung.e2e.cjs` und `inhalte12.e2e.cjs` (Schritte „B24 …“).
 - **Offener Punkt Tastatur + Textblatt (852 px):** nachgestellt (Höhe 852 − 336). Beim Öffnen blieb das Feld sichtbar; beim Tippen rutschte das
   wachsende Feld aber unter das Blatt. Jetzt ruft `luecken-leiste.js` bei Eingabe mit offenem Halbblatt `keepInView` (rAF). Am echten Gerät noch
   einmal prüfen.
+### 7k-b23-rest · Build 23: Itanglese Wort für Wort, Texte nur in einer Klasse, italienische Lesetitel überall, Art. 9 und ISPRA (24.12.2026)
+Aus den offenen Listen von 7k-b21-oberstufe, 7k-b22-korrektur, 7k-b18-themen1011 und 7k-b19-korrektur. Nur Inhalte (keine Änderungen an
+`portal/dist/*.js|css` außer der generierten `stock-data.js`). IDs unverändert, alle geänderten/neuen Pakete `reviewStatus: unchecked`.
+Quellen: `uebergabe/QUELLEN-LIZENZEN.md` (Build 23). Test: `portal/tests/rest23.test.cjs` (in `npm test`), Wortlaut der Quellen in
+`portal/tests/fixtures/rest23-quellen.json`.
+- **Itanglese (102/182)** mit oldid 152791016 neu abgerufen und Wort für Wort verglichen (Test prüft jedes Stück und jede Lücke):
+  102 hatte ein selbst gesetztes Satzende („… in sempre più ambiti.“) – jetzt „[…] secondo la sua tesi … in sempre più ambiti […].“;
+  182 ohne Abweichung im Fließtext, gekürzte Tabellenzeile „bootare“ jetzt in der Quellenzeile genannt. Quellenzeilen gestrafft (≤ 1000 Zeichen).
+- **Texte in zwei Schuljahren:** 177 (Kl. 13) jetzt echter Text „Ora legale“ (Wikipedia, Vor- und Nachteile, EU-Befragung 2018) mit
+  gleichem Auftrag (zwei Positionen vergleichen, Lösung, Risiko, Prüfung; Muster nur mit Zahlen aus dem Text). 170 (Kl. 11) jetzt
+  „San Marco 1“ (Wikipedia, erster italienischer Satellit) statt eigenem Sputnik-Text; Präpositionen des Originals, Ablenker einzeln geprüft
+  (kein „fra“ neben „tra“, kein „per“ als zweite mögliche Lösung). **Rosso Malpelo** Kl. 12 (Anfang, Teil B; Unglück in der Cava) und Kl. 13
+  (Ende, Ordnen-Übung `it13-remoto-prod-m2`): verschiedene Stellen, nur in Kl. 12 Teil B → so belassen.
+- **Neuer allgemeiner Test:** kein Lesetext (reading.text oder Aufgabentext ≥ 300 Zeichen) mit ≥ 2 gleichen Sätzen (≥ 8 Wörter) in zwei
+  Klassen. Begründete Ausnahmen: keine. **Liste OFFEN (58 Paare, Altbestand des b1b2/202-Imports):** eigene gekennzeichnete Übungstexte, die in
+  benachbarten Klassen für andere Grammatik wiederverwendet werden (Kl. 8↔9: 202-…; Kl. 10↔11: b1b2-…; Kl. 10/11↔12: 159, 163, 195).
+  Die Liste darf nur kürzer werden (der Test meldet auch erledigte Paare).
+- **Deutsch in italienischen Lesetiteln Kl. 8–10** wie in Kl. 11–13: „(da Wikipedia, adattato)“, „(da Wikivoyage, adattato)“, „(da Wikipedia,
+  ridotto)“, „(testo ridotto)“, „(testo ridotto e leggermente adattato)“; N22-18-Test in `korrektur22.test.cjs` auf alle Klassen ausgedehnt,
+  `themen89`/`content`-Tests angepasst. Deutsche Texte (DE → IT) behalten deutsche Titel.
+- **Neu `g-it13-lessico-s5`** „Costituzione, articolo 9: un commento (come all’esame, B.3)“: Wortlaut und Quelle wie im Kolloquium, Kommentar
+  für die Schülerzeitung mit Einwand; steht unter „Lessico tematico e registro“ (Teil B verlangt drei Aufgaben B.1–B.3).
+- **Neu `g-it12-lessico-s2`** „Dal comunicato al giornale radio: i rifiuti urbani nel 2024“: ISPRA-Mitteilung vom 11.12.2025 (CC BY 4.0, auf
+  den Note legali geprüft), wörtliche Auszüge; Datenzettel (Tabelle, 7 Werte, Schreibvarianten zählen), zwei Auswahlfragen mit Beleg,
+  Radionachricht 110–140 Wörter. Kein Bild übernommen, Zahlen nur als Text/Tabelle.
+- **Kl. 10, 20 eigene Texte (7k-b18-themen1011):** ersetzt **089** (Satzzeichen setzen) durch den Anfang von Collodis «Pinocchio»
+  (Wikisource, gemeinfrei; Musterlösung = Original). Die übrigen 19 bleiben gekennzeichnet: 001/002/038/051/083/016 (Puzzle- und
+  Ordnungsaufgaben, deren Blöcke am eigenen Text hängen), 029/075/056/070 (zwei bzw. sechs Meinungen mit Personen – echte Quelle mit dieser
+  Struktur fehlt), 007/053/011 (Bezüge von ci/ne/Pronomen, Wortarten – brauchen dichte Formen im Text), 061 (Umformung „la studentessa“ →
+  Plural), 073 (informelle Notiz → Lei), 017 (Präsens → Vergangenheit; möglich mit einer Film-Handlung in Wikipedia, nicht umgesetzt),
+  005 (Gegensätze im Text; möglich, nicht umgesetzt), 037/060 (Lese- und Schreibaufgabe zu Schulsituationen).
+- **Offen:** fachliche Freigabe; Kl.-12-Doppelungen 159 (↔ 111/081), 163 (↔ 158), 195 (↔ 093/096) und die übrigen OFFEN-Paare; 017 und 005
+  wären mit echten Texten machbar; `werkzeuge/gpt_import.py` würde direkte JSON-Änderungen an b1b2/202 bei einem Neuimport überschreiben.
+
+### 7k-b24-lehrkraft · Build 24: Lehrkraft-Review Runde 23 (L23-01 … L23-17) (24.12.2026)
+- **Hören nur mit Freigabe (L23-03, Inhaberregel):** `contentList('listening')` filtert für Lernende (`!isTeacher()`) alle Pakete mit `listeningHiddenForLearners(x)`: offene Rechte (`rights: needs_review`), alle `LISTENING_REVIEW_SEEDS` („Keine Freigabe“), Quellen/Prüfhinweise mit „KI-Unterstützung“, „noch nicht ermittelt“ (Kanal unbekannt). Lehrkräfte sehen sie weiter mit Hinweis; keine Daten gelöscht. Lernende sehen derzeit nur die 5 governo.it-Pakete. „Mit Klasse teilen“ nennt solche Pakete („Für Lernende ausgeblendet …“). Testschalter nur für Browsertests der YouTube-Ansicht: `window.DAJE_E2E_ALLE_HOEREN` (wirkt nur mit `DAJE_E2E`).
+- **Lesetexte (L23-01/02/06):** `lesetextTeile(x)` (views.js) zerlegt Absätze gleich für App, Beamer und Druck (`hbReading`). Oberstufe (Kl. 12/13; Kl. 11 bei Leseverstehen/Sprachmittlung/Schreiben; ab 200 Wörtern) hat **Absatznummern [1] …** (in App, Beamer, Druck gleich – die verlässliche Fundstelle) und **Zeilennummern je 5. Zeile** am Rand: gemessen über `Range.getClientRects()` (`zeilenNummern`), in App/Beamer ab 520 px Textbreite mit ResizeObserver (Größe, A±, Zoom), im Druck nach jedem Seitenumbruch (`hbPaginate`-Hülle in worksheet.js, zählt über geteilte Seiten weiter). Zeilennummern gelten je Medium (Beamer ≠ Blatt); deshalb zitieren Musterlösungen mit Absatz: `belegAbsatz` hängt an wörtliche «Zitate» die Fundstelle „[3]“ an (App und Lösungsblatt). Worterklärungen („**Annotazioni**“, „**Worthilfen**“, „**Parole utili**“ + `Begriff: Erklärung · …`) als `<dl class="annot">` (Begriff fett, zweispaltig), im Druck eigener Kasten `li.hb-annot`. Beamer: Lesetext ohne 70-vh-Kasten, Seitenspalte nicht sticky.
+- **Kleinere:** Material und Druck nennt bei Lese-/Schreibaufgaben nur noch „noch nicht fachlich geprüft“ (L23-04, `workingStatusHTML`); Umfang auf Übungskarten „Text ≈ 490 Wörter → 100–130 Wörter“ (L23-08, keine Minuten ohne Quelle); Hörblatt/Mappe mit offizieller Adresse + QR (L23-09); Beamer-Weblink flach, Knopf im Bild, `scroll-padding-top` gegen die Leiste (L23-10/L23-15); eingeklappter Überblick „Noch nicht fachlich geprüft“ auf der Grammatikseite der Lehrkräfte (Zahl je Klasse, Liste je Klasse → Thema → Übung mit Grund und reviewNotes; L23-11); Niveau-Chip gA / eA / gA + eA aus `catalog.niveau` (L23-12); Medium-Filter nur mit vorhandenen Medien, kein „Stimme“ (L23-13); Teilen-Fenster „1 Übung“ + Hinweis zu freien Texten (L23-14); Mappentitel „Abitur-Training: …“ (L23-17).
+- **Nicht umgesetzt:** L23-05 (Wortzahl/Häkchen an die Lehrkraft) – ob `daje_lesson_report` zusätzliche Schlüssel in `p_answers` speichert, ist ohne DB-Zugriff nicht prüfbar; scheitert der Bericht, käme „abgegeben“ nicht mehr an, außerdem müsste der Datenschutztext geändert werden → Inhaber. L23-16/18/19/21 offen (P3, Inhalt/Entscheidung). L23-07, L23-20 beim Lernenden-Agenten.
+- Tests: `tests/lehrkraft.e2e.cjs` Schritte „B24 …“; angepasst: e2e (Hörkatalog ≥ 5 für Lernende, Druck als Lehrkraft, Fokus-Modus mit governo-Paket), uebung (Prüfstand mit governo-Paket, YouTube-Schritte mit Testschalter).

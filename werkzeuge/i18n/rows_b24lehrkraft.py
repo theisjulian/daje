@@ -1,0 +1,20 @@
+# Build 24 · Lehrkraft (L23-02 … L23-17): Niveau-Chips, Umfang langer Aufgaben, Überblick „Noch nicht fachlich geprüft“,
+# Hörblatt mit offizieller Seite, Hinweise beim Teilen. Spalten: de, it, en, fr, it-simple.
+ROWS = [
+["Grundlegendes Anforderungsniveau", "Livello di base (gA)", "Basic level (gA)", "Niveau de base (gA)", "Livello di base"],
+["Erhöhtes Anforderungsniveau", "Livello avanzato (eA)", "Advanced level (eA)", "Niveau approfondi (eA)", "Livello avanzato"],
+["Für beide Anforderungsniveaus", "Per entrambi i livelli", "For both levels", "Pour les deux niveaux", "Per tutti e due i livelli"],
+["gA + eA", "gA + eA", "gA + eA", "gA + eA", "gA + eA"],
+["Text ≈ {n} Wörter", "Testo ≈ {n} parole", "Text ≈ {n} words", "Texte ≈ {n} mots", "Testo ≈ {n} parole"],
+["höchstens {n} Wörter", "al massimo {n} parole", "at most {n} words", "au maximum {n} mots", "massimo {n} parole"],
+["Video auf der offiziellen Seite", "Video sul sito ufficiale", "Video on the official website", "Vidéo sur le site officiel", "Video sul sito ufficiale"],
+["Noch nicht fachlich geprüft: {n} Übungen", "Non ancora verificati: {n} esercizi", "Not yet checked: {n} exercises", "Pas encore vérifiés : {n} exercices", "Non ancora controllati: {n} esercizi"],
+["Noch nicht fachlich geprüft: {n} Übung", "Non ancora verificato: {n} esercizio", "Not yet checked: {n} exercise", "Pas encore vérifié : {n} exercice", "Non ancora controllato: {n} esercizio"],
+["fachlich", "contenuto", "content", "contenu", "contenuto"],
+["am Audio", "sull’audio", "against the audio", "sur l’audio", "sull’audio"],
+["für Lernende ausgeblendet", "nascosto agli studenti", "hidden from learners", "masqué pour les élèves", "nascosto agli studenti"],
+["ohne Klasse", "senza classe", "no year group", "sans classe", "senza classe"],
+["Lernende sehen bei diesen Übungen einen kurzen Hinweis. Hörübungen mit offenen Rechten oder ohne Freigabe sind für Lernende ausgeblendet.", "Gli studenti vedono un breve avviso in questi esercizi. Gli ascolti con diritti non chiariti o senza approvazione sono nascosti agli studenti.", "Learners see a short note on these exercises. Listening exercises with unclear rights or without approval are hidden from learners.", "Les élèves voient une courte remarque sur ces exercices. Les écoutes aux droits non clarifiés ou sans validation sont masquées pour les élèves.", "Gli studenti vedono un breve avviso. Gli ascolti senza permesso sono nascosti."],
+["Freie Texte bleiben auf den Geräten der Lernenden; du siehst nur „abgegeben“. Zum Einsammeln: Aufgabenblatt drucken oder als Word-Datei.", "I testi liberi restano sui dispositivi degli studenti; tu vedi solo «consegnato». Per raccoglierli: stampa la scheda o usa il file Word.", "Free texts stay on the learners’ devices; you only see “submitted”. To collect them: print the worksheet or use the Word file.", "Les textes libres restent sur les appareils des élèves ; tu vois seulement « rendu ». Pour les ramasser : imprime la fiche ou utilise le fichier Word.", "I testi restano sui dispositivi degli studenti. Tu vedi solo «consegnato»."],
+["Aufgaben und Lösungen sind noch nicht fachlich geprüft. Lernende sehen dazu einen kurzen Hinweis.", "Esercizi e soluzioni non sono ancora stati verificati. Gli studenti vedono un breve avviso.", "Tasks and solutions have not been checked yet. Learners see a short note about this.", "Les exercices et les solutions ne sont pas encore vérifiés. Les élèves voient une courte remarque.", "Esercizi e soluzioni non ancora controllati. Gli studenti vedono un avviso."],
+]

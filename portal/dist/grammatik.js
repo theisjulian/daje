@@ -175,6 +175,9 @@ function grKern(t) {
 const grEA = x => /\beA\b/.test((x && (x.curriculum || x.catalog?.curriculum)) || '');
 const grTopicEA = t => grEA(t) || (t.items.length > 0 && t.items.every(x => grEA(x)));
 const grEAchip = () => '<span class="gr-ea" title="Nur für das erhöhte Niveau (eA) prüfungsrelevant">nur eA</span>';
+/* Build 24 (L23-12): Niveau aus catalog.niveau (gA, eA, beide) für Lehrkräfte sichtbar: „gA“, „eA“, „gA + eA“. */
+const GR_NIVEAU = { gA: ['gA', 'Grundlegendes Anforderungsniveau'], eA: ['eA', 'Erhöhtes Anforderungsniveau'], beide: ['gA + eA', 'Für beide Anforderungsniveaus'] };
+const grNiveauChip = x => (GR_NIVEAU[x?.catalog?.niveau] ? `<span class="gr-niveau" title="${GR_NIVEAU[x.catalog.niveau][1]}">${GR_NIVEAU[x.catalog.niveau][0]}</span> ` : '');
 const grSkipEA = () => typeof abiNiveau === 'function' && abiNiveau() === 'gA';
 const grPhChip = x => `<span class="gr-phase ph-${grPhase(x)}">${GR_PHASEN[grPhase(x)]}</span>`;
 /* Gleichnamiges Thema des anderen Jahrgangs in Lernjahr 5/6 (Klasse 12 ↔ 13), sonst null. */
@@ -263,6 +266,7 @@ function grOverview() {
   $('main').innerHTML = `<div class="page gr-page">
     <header class="page-head place-head"><h1>Grammatik</h1><p>${isTeacher() ? 'Wähle Lernjahr und Thema.' : 'Wähle dein Lernjahr und ein Thema. Fang mit „einfach“ an.'}</p></header>
     ${grTrainers()}
+    ${q || !isTeacher() || typeof pruefOffenHTML !== 'function' ? '' : pruefOffenHTML()}
     ${q || isTeacher() ? '' : ggKarteHTML(ggAngebot(), 'gr-gg')}
     <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen, z. B. Perfekt, congiuntivo, Artikel" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
     ${q ? `<p class="small muted"><span>${plural(shown.length, 'Thema gefunden', 'Themen gefunden')}, in allen Lernjahren.</span> <button class="quiet" data-gr-clear>Suche löschen</button></p>` : bandSeg}${lvlChips}
@@ -290,7 +294,7 @@ function grTopicPage() {
   const row = x => {
     const st = lessonStatus(x);
     const state = st.done ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} richtig` : st.answered ? 'Angefangen' : 'Noch nicht geübt';
-    return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${typeof titelAmbito === 'function' ? titelAmbito(x.title) : esc(x.title)}</b><small>${teacher ? grPhChip(x) + ' ' : ''}${grEA(x) && !grTopicEA(t) ? grEAchip() + ' ' : ''}${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}${teacher && x.reading?.origin === 'own' ? ' · <span class="text-herkunft">Übungstext (eigener Text)</span>' : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
+    return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${typeof titelAmbito === 'function' ? titelAmbito(x.title) : esc(x.title)}</b><small>${teacher ? grPhChip(x) + ' ' + grNiveauChip(x) : ''}${grEA(x) && !grTopicEA(t) && !(teacher && grNiveauChip(x)) ? grEAchip() + ' ' : ''}${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}${teacher && x.reading?.origin === 'own' ? ' · <span class="text-herkunft">Übungstext (eigener Text)</span>' : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
   };
   // Build 14 (D14-16/-08): Kern (Erkennen → Bilden → Anwenden → Frei) oben, der Rest eingeklappt nach Stufen.
   // Lehrkräfte sehen „Mehr Übung“ offen (Planung) und an jeder Übung die Phase.

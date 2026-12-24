@@ -1,0 +1,252 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-lessico-s2",
+ "title": "Dal comunicato al giornale radio: i rifiuti urbani nel 2024",
+ "language": "it",
+ "level": "B2",
+ "description": "Lessico tematico e registro · Dal comunicato al giornale radio: i rifiuti urbani nel 2024 · livello difficile.",
+ "topics": [
+  "Lessico tematico e registro",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Quinto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: ISPRA, „Rifiuti urbani: nel 2024 + 2,3% di produzione rispetto al 2023. L’Italia differenzia di più, il sud accelera“ (Mitteilung zur Vorstellung des Rapporto Rifiuti Urbani, Edizione 2025, am 11. Dezember 2025): https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2025/12/rifiuti-urbani-nel-2024, abgerufen am 24.12.2026. Lizenz: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/it/legalcode) laut Note legali von www.isprambiente.gov.it („Salvo ove diversamente indicato, i dati pubblicati sul presente sito sono messi a disposizione con licenza CC-BY 4.0“; Quelle nennen, Adresse der Seite angeben). Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]), Absätze ausgewählt; Leerzeichen vor Satzzeichen (Linkreste) entfernt. Das Foto der Seite wird nicht übernommen; die Zahlen stehen nur als Text und in der Tabelle der Aufgabe. Daten: ISPRA, Rapporto Rifiuti Urbani, Edizione 2025 (Datenjahr 2024).",
+   "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2025/12/rifiuti-urbani-nel-2024",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://www.isprambiente.gov.it/it/archivio/notizie-e-novita-normative/notizie-ispra/2025/12/rifiuti-urbani-nel-2024",
+    "author": "ISPRA – Istituto Superiore per la Protezione e la Ricerca Ambientale",
+    "title": "Rifiuti urbani: nel 2024 + 2,3% di produzione rispetto al 2023. L’Italia differenzia di più, il sud accelera",
+    "site": "www.isprambiente.gov.it",
+    "date": "2025-12-11"
+   }
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "lessico"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Leseverstehen, Schreiben: Daten aus einer Mitteilung als Radionachricht",
+  "niveau": "beide"
+ },
+ "grammar": {
+  "topic": "it12-lessico",
+  "topicTitle": "Lessico tematico e registro",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 32,
+  "rule": "**Registro:** scegli le parole secondo la situazione.\n| informale (amici, chat) | formale (mail, lettera, commento) |\n| Ciao Marco, | Gentile signora Rossi, |\n| ti scrivo perché … | Le scrivo per … |\n| Mi puoi mandare …? | Potrebbe mandarmi …? |\n| Grazie! Fammi sapere! | La ringrazio. Attendo una Sua risposta. |\n| Ciao, a presto! | Distinti saluti |\n**Collocazioni** (parole che stanno insieme): **prendere** una decisione · **svolgere** un ruolo · **affrontare** un problema · **raggiungere** un obiettivo · **fare** domanda · **tenere** conto **di** · **correre** un rischio · **esprimere** un’opinione.\n**Connettivi per argomentare:** aggiungere: _inoltre, in più_ · contrastare: _tuttavia, invece, al contrario_ · causa: _poiché, dato che, siccome_ · conseguenza: _quindi, perciò, di conseguenza_ · concludere: _in conclusione_.\n**Falsi amici a scuola e nella mediazione:** il voto = Note (la nota = Anmerkung, Eintrag) · la mensa = Kantine (la cantina = Keller) · la tazza = Tasse (la tassa = Gebühr, Steuer) · il dottorato = Promotion (la promozione = Versetzung, Beförderung) · la rivista = Magazin (il magazzino = Lager).",
+  "ruleHelp": "**Register:** In Mails an Unbekannte, Bewerbungen und Kommentaren schreibst du formell: Anrede _Gentile signora … / Egregio signor …_, Höflichkeitsform **Lei** (großgeschrieben: _Le scrivo, La ringrazio, una Sua risposta_), condizionale statt Imperativ (_Potrebbe mandarmi …?_), Schluss _Distinti saluti_.\n**Kollokationen** lernt man als Ganzes; oft passt das deutsche Verb nicht: eine Entscheidung treffen = **prendere** una decisione; sich bewerben = **fare** domanda; berücksichtigen = **tenere conto di**; ein Ziel erreichen = **raggiungere** un obiettivo.\n**Konnektoren** ordnen die Argumentation: ergänzen (_inoltre_), entgegensetzen (_tuttavia, invece_), begründen (_poiché, dato che, siccome_), folgern (_quindi, perciò_), abschließen (_in conclusione_).\n**Falsche Freunde** (wichtig für Schule und Sprachmittlung): il voto ist die Schulnote, la nota die Anmerkung; la cantina ist der Keller, die Kantine heißt la mensa; la tassa ist eine Gebühr oder Steuer; la promozione die Versetzung, die Promotion il dottorato; il magazzino ist ein Lager, ein Magazin la rivista."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Prima di scrivere: completa la scheda con i dati del comunicato (anno 2024).",
+   "promptHelp": "Bevor du schreibst: Ergänze den Datenzettel mit den Zahlen aus der Mitteilung (Jahr 2024).",
+   "explanation": "Tutti i dati sono dell’ISPRA (Rapporto Rifiuti Urbani, edizione 2025) e si riferiscono al 2024.",
+   "explanationHelp": "Alle Zahlen stammen von der ISPRA (Rapporto Rifiuti Urbani, Ausgabe 2025) und beziehen sich auf 2024.",
+   "type": "table_fill",
+   "columns": [
+    "dato (Italia, 2024)",
+    "valore"
+   ],
+   "rows": [
+    [
+     "aumento della produzione di rifiuti urbani rispetto al 2023",
+     {
+      "id": "c1",
+      "acceptedAnswers": [
+       "2,3 %",
+       "2,3%",
+       "2,3",
+       "2.3 %",
+       "2.3%",
+       "2.3",
+       "2,3 per cento",
+       "+2,3 %",
+       "+2,3%",
+       "+2,3",
+       "+2.3%",
+       "+ 2,3%"
+      ]
+     }
+    ],
+    [
+     "raccolta differenziata (media nazionale)",
+     {
+      "id": "c2",
+      "acceptedAnswers": [
+       "67,7 %",
+       "67,7%",
+       "67,7",
+       "67.7 %",
+       "67.7%",
+       "67.7",
+       "67,7 per cento"
+      ]
+     }
+    ],
+    [
+     "raccolta differenziata al Nord",
+     {
+      "id": "c3",
+      "acceptedAnswers": [
+       "74,2 %",
+       "74,2%",
+       "74,2",
+       "74.2 %",
+       "74.2%",
+       "74.2",
+       "74,2 per cento"
+      ]
+     }
+    ],
+    [
+     "raccolta differenziata al Sud",
+     {
+      "id": "c4",
+      "acceptedAnswers": [
+       "60,2 %",
+       "60,2%",
+       "60,2",
+       "60.2 %",
+       "60.2%",
+       "60.2",
+       "60,2 per cento"
+      ]
+     }
+    ],
+    [
+     "riciclaggio dei rifiuti urbani",
+     {
+      "id": "c5",
+      "acceptedAnswers": [
+       "52,3 %",
+       "52,3%",
+       "52,3",
+       "52.3 %",
+       "52.3%",
+       "52.3",
+       "52,3 per cento"
+      ]
+     }
+    ],
+    [
+     "rifiuti smaltiti in discarica",
+     {
+      "id": "c6",
+      "acceptedAnswers": [
+       "14,8 %",
+       "14,8%",
+       "14,8",
+       "14.8 %",
+       "14.8%",
+       "14.8",
+       "14,8 per cento"
+      ]
+     }
+    ],
+    [
+     "costo medio di gestione per abitante (euro)",
+     {
+      "id": "c7",
+      "acceptedAnswers": [
+       "214,4",
+       "214.4",
+       "214,4 euro",
+       "214.4 euro",
+       "214,4 €",
+       "214.4 €",
+       "€ 214,4",
+       "214,40",
+       "214.40"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Che cosa dice il comunicato sul Sud?",
+   "evidence": "Sul fronte della raccolta differenziata il Mezzogiorno continua a ridurre il divario con Centro e Nord.",
+   "promptHelp": "Was sagt die Mitteilung über den Süden?",
+   "explanation": "Il Sud ha il 60,2%, il Centro il 63,2%, il Nord il 74,2%: il Sud è ancora ultimo, ma «continua a ridurre il divario».",
+   "explanationHelp": "Der Süden hat 60,2 %, die Mitte 63,2 %, der Norden 74,2 %: Der Süden liegt noch hinten, holt aber auf.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Ha ancora la percentuale di raccolta differenziata più bassa, ma la distanza da Centro e Nord diminuisce."
+    },
+    {
+     "id": "o2",
+     "text": "Ha superato il Centro nella raccolta differenziata ed è ormai secondo dopo il Nord."
+    },
+    {
+     "id": "o3",
+     "text": "La sua raccolta differenziata è diminuita e la distanza dal Nord è aumentata."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q3",
+   "prompt": "L’Italia ha già raggiunto l’obiettivo di riciclaggio per il 2025?",
+   "evidence": "L’obiettivo del 55% al 2025 richiede un’ulteriore crescita di 2,7 punti",
+   "promptHelp": "Hat Italien das Recycling-Ziel für 2025 schon erreicht?",
+   "explanation": "Il 50% era l’obiettivo per il 2020 (raggiunto); per il 2025 serve il 55%, per il 2030 il 60%.",
+   "explanationHelp": "50 % war das Ziel für 2020 (erreicht); für 2025 sind 55 % nötig, für 2030 60 %.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Sì: con il 52,3% supera già l’obiettivo del 50% previsto dalla normativa."
+    },
+    {
+     "id": "o2",
+     "text": "No: l’obiettivo per il 2025 è il 55%, mancano ancora 2,7 punti."
+    },
+    {
+     "id": "o3",
+     "text": "No: l’obiettivo per il 2025 è il 60%, mancano ancora quasi otto punti."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q4",
+   "prompt": "Lavori per la radio della scuola. Scrivi una notizia per il giornale radio (circa 45 secondi, 110–140 parole) sui dati ISPRA. All’inizio: di che cosa si parla, la fonte e l’anno dei dati. Poi scegli tre o quattro dati e un confronto (per esempio Nord e Sud, oppure riciclaggio e obiettivo). Chi ascolta non vede la tabella: frasi brevi, una sola informazione per frase, numeri arrotondati quando è possibile («più di due terzi»). Usa soltanto i dati del comunicato.",
+   "promptHelp": "Du arbeitest beim Schulradio. Schreib eine Radionachricht auf Italienisch (etwa 45 Sekunden, 110–140 Wörter) zu den ISPRA-Zahlen. Am Anfang: Worum geht es, Quelle und Jahr der Daten. Wähle dann drei oder vier Zahlen und einen Vergleich (z. B. Nord und Süd oder Recycling und Ziel). Die Hörer sehen die Tabelle nicht: kurze Sätze, nur eine Information pro Satz, Zahlen runden, wo es geht („più di due terzi“). Verwende nur Zahlen aus der Mitteilung.",
+   "explanation": "Controlla: (1) **Contenuto:** tema, fonte (ISPRA) e anno dei dati all’inizio; tre o quattro dati giusti presi dal comunicato; un confronto; nessun numero inventato. (2) **Per l’ascolto:** frasi brevi, una informazione per frase, numeri arrotondati in modo corretto («più di due terzi» per 67,7%, «circa 17 euro» per 17,4), niente tabelle o elenchi. (3) **Lingua:** presente e passato prossimo, lessico dei dati (cresce, arriva al, si ferma al, in più rispetto a, mancano … punti). (4) **Lunghezza:** 110–140 parole.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Thema, Quelle (ISPRA) und Jahr der Daten am Anfang; drei oder vier richtige Zahlen aus der Mitteilung; ein Vergleich; keine erfundenen Zahlen. (2) **Zum Hören:** kurze Sätze, eine Information pro Satz, richtig gerundete Zahlen („più di due terzi“ für 67,7 %, „circa 17 euro“ für 17,4), keine Tabellen oder Aufzählungen. (3) **Sprache:** Präsens und passato prossimo, Wortschatz für Daten (cresce, arriva al, si ferma al, in più rispetto a, mancano … punti). (4) **Länge:** 110–140 Wörter.",
+   "type": "open_answer",
+   "modelAnswer": "Rifiuti: l’Italia differenzia di più. Lo dice il nuovo Rapporto Rifiuti Urbani dell’ISPRA, con i dati del 2024. Nel 2024 l’Italia ha prodotto quasi 30 milioni di tonnellate di rifiuti urbani: il 2,3 per cento in più rispetto al 2023. La raccolta differenziata arriva al 67,7 per cento, cioè più di due terzi dei rifiuti. Al Nord supera il 74 per cento, al Sud si ferma al 60. Il Sud però continua a recuperare. Le regioni migliori sono l’Emilia-Romagna e il Veneto, con più del 78 per cento. Si ricicla il 52,3 per cento dei rifiuti urbani. L’obiettivo per il 2025 è il 55 per cento: mancano ancora quasi tre punti. Infine i costi: gestire i rifiuti costa in media 214 euro all’anno per abitante, circa 17 euro in più del 2023.",
+   "lines": 10
+  }
+ ],
+ "reading": {
+  "title": "Rifiuti urbani: nel 2024 + 2,3% di produzione rispetto al 2023 (da ISPRA, testo ridotto)",
+  "text": "Presentata l’edizione 2025 del Rapporto Rifiuti Urbani dell’ISPRA\n\nNel 2024, la produzione nazionale dei rifiuti urbani si attesta a poco più di 29,9 milioni di tonnellate, con un incremento del 2,3% rispetto al 2023. […]\n\nSul fronte della raccolta differenziata il Mezzogiorno continua a ridurre il divario con Centro e Nord. In aumento il dato nazionale, che attesta la raccolta differenziata al 67,7%, con percentuali del 74,2% al Nord, del 63,2% al Centro e del 60,2% al Sud.\n\nLe percentuali più alte si registrano in Emilia-Romagna (78,9%) e in Veneto (78,2%). […]\n\nLa percentuale di riciclaggio dei rifiuti urbani si attesta al 52,3%, in crescita rispetto a quella del precedente anno (50,8%) e al di sopra dell’obiettivo del 50% previsto dalla normativa per il 2020. L’obiettivo del 55% al 2025 richiede un’ulteriore crescita di 2,7 punti (al 2030 l’obiettivo è ancora più ambizioso e pari al 60%).\n\nI rifiuti urbani complessivamente smaltiti in discarica rappresentano il 14,8% dei rifiuti prodotti (in termini quantitativi, oltre 4,4 milioni di tonnellate, in calo del 3,7% rispetto al 2023). […]\n\nIl costo medio nazionale annuo pro capite di gestione dei rifiuti urbani è pari a 214,4 euro/abitante (nel 2023 era 197) in aumento di 17,4 euro/abitante. […]"
+ },
+ "reviewStatus": "unchecked"
+}

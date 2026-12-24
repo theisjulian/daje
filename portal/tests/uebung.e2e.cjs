@@ -213,6 +213,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
 
   await step('Hören: „Stelle noch einmal hören“ ab 3 s vor der Belegstelle, nur wo evidenceAt da ist (LP-9)', async () => {
     const r = await p.evaluate(() => {
+      // Build 24 (L23-03): YouTube-Pakete haben offene Rechte; für die Lernenden-Ansicht des Players wie freigegeben behandeln
+      window.DAJE_E2E_ALLE_HOEREN = true;
       const x = contentList('listening').find(y => y.media?.type === 'youtube' && y.questions.some(q => q.evidenceAt !== undefined));
       openListening(x.id);
       setFocusMode(false);
@@ -234,6 +236,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     const src = await p.getAttribute('#youtube-container iframe', 'src');
     assert.match(src, new RegExp(`start=${Math.max(0, r.at - 3)}(&|$)`));
     assert.match(src, /autoplay=1/);
+    await p.evaluate(() => (window.DAJE_E2E_ALLE_HOEREN = false));
   });
 
   await step('Geprüfte Grammatik zählt: Wochenbalken, „heute n Übungen“ auf der Startseite, eigener Abschnitt mit Plural (S8-04)', async () => {
@@ -661,14 +664,14 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
 
   await step('Prüfstand und Rechte getrennt: Hinweis für Lernende, Etiketten für Lehrkräfte, Wortlisten-Herkunft, Thema ohne Merkkasten, Quellenseite (Runde 10: IN-2, IN-3, IN-5, IN-8, IN-11)', async () => {
     const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
-    await page.evaluate(() => { setPortalAudience('learn'); openListening('it-a2-cucina-tiramisu'); });
+    // Build 24 (L23-03): Lernende sehen nur Hörpakete mit geklärten Rechten (governo.it); Pakete mit offenen Rechten fehlen ganz
+    await page.evaluate(() => { setPortalAudience('learn'); openListening('it-b2-gov-italofonia'); });
     assert.match(await page.$eval('.unchecked-note', e => e.textContent), /Noch nicht am Audio geprüft/);
     assert.equal(await page.$('.draftbar'), null, 'Lernende sehen keine Arbeitsfassung-Leiste');
     assert.doesNotMatch(await page.$eval('#main', e => e.textContent), /Arbeitsfassung|Rechte offen/);
-    await page.evaluate(() => openListening('eigen-roma-monumenti-e-luoghi-fa-4c9x'));
-    assert.equal(await page.$('.unchecked-note'), null, 'nur Rechte offen → kein Hinweis für Lernende');
+    assert.equal(await page.evaluate(() => contentList('listening').some(x => x.id === 'eigen-roma-monumenti-e-luoghi-fa-4c9x' || x.id === 'it-a2-cucina-tiramisu')), false, 'Rechte offen → für Lernende ausgeblendet');
     await page.evaluate(() => nav('hoeren'));
-    assert.ok((await page.$$('.lcard .flag-unchecked')).length >= 9, 'Karten der ungeprüften Hörübungen gekennzeichnet');
+    assert.ok((await page.$$('.lcard .flag-unchecked')).length >= 5, 'Karten der ungeprüften Hörübungen gekennzeichnet');
     await page.evaluate(() => { setPortalAudience('teach'); openListening('it-a2-cucina-tiramisu'); });
     const bar = await page.$eval('.draftbar', e => e.textContent);
     assert.match(bar, /noch nicht am Audio geprüft/);
@@ -980,6 +983,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
 
   await step('S12-09: Hören im Fokus-Modus – Fragen zum Hördurchgang vorab lesen (Liste unter dem Player, Antippen springt zur Frage)', async () => {
     const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => { window.DAJE_E2E_ALLE_HOEREN = true; } );
     await page.evaluate(() => openListening('it-a2-conoscere-italia', false));
     await page.waitForTimeout(400);
     // erste Frage eines Durchgangs mit mehreren Fragen (z. B. „Primo ascolto“)
@@ -1050,6 +1054,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     r.gaps.forEach(x => assert.ok(x <= 0.5, 'tote Lücke zwischen Akzenten: ' + x));
     assert.ok(r.kw >= 30 && r.wide <= 375, 'Akzent ' + r.kw + ' px breit / Seite ' + r.wide);
     await page.evaluate(() => { document.activeElement.blur(); document.getElementById('ex-mini-video-zu')?.remove(); });
+    await page.evaluate(() => { window.DAJE_E2E_ALLE_HOEREN = true; } );
     await page.evaluate(() => openListening('it-a2-conoscere-italia', false));
     await page.waitForTimeout(300);
     await page.evaluate(() => { document.getElementById('youtube-container').innerHTML = '<iframe src="about:blank" title="x"></iframe>'; window.scrollTo(0, 1500); });
@@ -1745,11 +1750,11 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     const kopf = await page.evaluate(() => ({ h1: document.querySelector('.lesson-head h1 .titel-ambito')?.textContent, bc: document.getElementById('breadcrumb').textContent }));
     assert.match(kopf.h1 || '', /^ambito tematico: /);
     assert.doesNotMatch(kopf.bc, /ambito/);
-    const an = await page.evaluate(() => { const g = document.querySelector('.reading-card .glossar-card'); return g && { n: g.querySelectorAll('li').length, vorText: !!(g.compareDocumentPosition(document.querySelector('.reading-body')) & Node.DOCUMENT_POSITION_FOLLOWING), zu: !g.open, rest: /Annotazioni/.test(document.querySelector('.reading-body').textContent) }; });
+    const an = await page.evaluate(() => { const g = document.querySelector('.reading-card .glossar-card'); return g && { n: g.querySelectorAll('dt').length, vorText: !!(g.compareDocumentPosition(document.querySelector('.reading-body')) & Node.DOCUMENT_POSITION_FOLLOWING), zu: !g.open, rest: !!document.querySelector('.reading-body .annot-box') }; });
     assert.ok(an && an.n >= 20 && an.vorText && an.zu && !an.rest, JSON.stringify(an));
     await page.evaluate(() => openListening('g-ecco1-feste-m1', false));
     await page.waitForTimeout(200);
-    const pu = await page.evaluate(() => ({ s: document.querySelector('.glossar-card summary').textContent.replace(/\s+/g, ' ').trim(), b: document.querySelector('.glossar-liste li b')?.textContent }));
+    const pu = await page.evaluate(() => ({ s: document.querySelector('.glossar-card summary').textContent.replace(/\s+/g, ' ').trim(), b: document.querySelector('.glossar-liste dt')?.textContent }));
     assert.equal(pu.s, 'Parole utili 22');
     assert.equal(pu.b, 'la strega');
     // Einstieg vor dem Text: erstes Grammatikpaket mit Lesetext und sichtbarem Einstieg

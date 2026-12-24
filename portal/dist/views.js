@@ -793,12 +793,8 @@ function listeningCatalog() {
       <label class="searchbox"><span class="sr-only">Thema oder Titel</span><input id="listen-search" type="search" placeholder="Thema oder Titel, zum Beispiel città" value="${esc(portalFilters.query)}" autocomplete="off"></label>
       ${lernSwitch(languages.map(([k]) => k), 'filter')}
       ${chipRow('Niveau', 'level', [['all', 'Alle'], ...LEVELS.map(l => [l, l, !all.some(x => x.level === l)])])}
-      ${chipRow('Medium', 'media', [
-        ['all', 'Alle'],
-        ['video', 'Video'],
-        ['audio', 'Audio'],
-        ['speech', 'Stimme']
-      ])}
+      ${/* Build 24 (L23-13): nur Medien, die es gibt (keine Computerstimme mehr → kein „Stimme“); bei nur einem Medium kein Filter */
+      (kinds => (kinds.length > 1 || (portalFilters.media && portalFilters.media !== 'all') ? chipRow('Medium', 'media', [['all', 'Alle'], ...['video', 'audio', 'link', 'film', 'speech'].map(k => [k, MEDIA_LABELS[k], !kinds.includes(k)])]) : ''))([...new Set(all.map(mediaKind))])}
       ${working ? `<label class="switch"><input id="hide-working" type="checkbox" ${portalFilters.hideWorking ? 'checked' : ''}><span>Arbeitsfassungen ausblenden (${working})</span></label>` : ''}
     </section>
     ${listenLevelNote(all)}
@@ -1262,7 +1258,7 @@ function tsCheckHTML(x, q, opts) {
    400 px): Umschalter „Meine Antwort | Mögliche Lösung“ über einer Karte; breiter zwei Spalten nebeneinander. */
 function oaFeedbackHTML(x, q, value) {
   const lang = q.answerLanguage || x.language;
-  const model = q.modelAnswer ? `<p lang="${esc(lang)}">${rich(q.modelAnswer)}</p>` : '';
+  const model = q.modelAnswer ? `<p lang="${esc(lang)}">${rich(belegAbsatz(x, q.modelAnswer))}</p>` : '';
   const mine = String(value || '').trim();
   const check = selbstcheckHTML(x, q);
   const vergleich = model
@@ -1308,7 +1304,7 @@ function scalettaVorlage(q) {
    Gibt fertiges HTML zurück. */
 function titelAmbito(t) {
   const m = /^(.+?)\s*\(ambito tematico:\s*([^)]+)\)\s*$/.exec(String(t || ''));
-  return m ? `${esc(m[1])} <small class="titel-ambito">ambito tematico: ${esc(m[2])}</small>` : esc(t);
+  return m ? `${esc(m[1])} <span class="titel-ambito">ambito tematico: ${esc(m[2])}</span>` : esc(t);
 }
 /* Build 24 (S23-09): Wahlaufgaben („**3.1** … **3.2** …“, Teil B) als zwei eingerückte Punkte statt eines Textblocks.
    Nur Darstellung; der Wortlaut bleibt. */
@@ -1656,7 +1652,7 @@ function questionHTML(x, q, index, state) {
     // abtippen – auf dem Handy viel Tipparbeit, wenig Sprachlernen. Dort (CSS, < 700 px) stattdessen: Wortgrenzen im
     // Kopf finden, dann die Lösung aufdecken und vergleichen. iPad/Computer mit Tastatur: unverändert.
     if (x.reading?.text && /\S{60,}/.test(x.reading.text) && q.modelAnswer && !state.checked)
-      field += `<div class="oa-handy"><p>Auf dem Handy: Lies den Text halblaut und finde die Wortgrenzen im Kopf. Dann deck die Lösung auf und vergleiche. Abtippen geht am iPad oder Computer.</p><details><summary>Lösung ansehen</summary><p lang="${esc(x.language)}">${rich(q.modelAnswer)}</p></details></div>`;
+      field += `<div class="oa-handy"><p>Auf dem Handy: Lies den Text halblaut und finde die Wortgrenzen im Kopf. Dann deck die Lösung auf und vergleiche. Abtippen geht am iPad oder Computer.</p><details><summary>Lösung ansehen</summary><p lang="${esc(x.language)}">${rich(belegAbsatz(x, q.modelAnswer))}</p></details></div>`;
   }
   else
     field = `<label class="field answer-field"><span>Deine Antwort</span><input class="${near._ ? 'is-near' : ''}" data-listen-answer="${q.id}" value="${esc(value)}" maxlength="1000" lang="${x.language}" autocomplete="off" autocorrect="off" placeholder="Kurz antworten"></label>`;
@@ -1664,9 +1660,9 @@ function questionHTML(x, q, index, state) {
     isTeacher() && teacherKeyVisible
       ? q.type === 'open_answer' && schreibArt(x)
         ? // Build 13 (R13-12): Musterlösung und Prüfpunkte direkt unter dem Auftrag, gesetzt wie in der App
-          `<div class="q-key oa-key"><b>Mögliche Lösung</b><div lang="${esc(q.answerLanguage || x.language)}">${rich(q.modelAnswer || '–')}</div>${selbstcheckHTML(x, q, { lesen: true })}</div>`
+          `<div class="q-key oa-key"><b>Mögliche Lösung</b><div lang="${esc(q.answerLanguage || x.language)}">${rich(belegAbsatz(x, q.modelAnswer) || '–')}</div>${selbstcheckHTML(x, q, { lesen: true })}</div>`
         : q.type === 'open_answer' && textsorte(x, q)
-        ? `<div class="q-key oa-key"><b>Mögliche Lösung</b><div lang="${esc(q.answerLanguage || x.language)}">${rich(q.modelAnswer || '–')}</div>${tsCheckHTML(x, q, { lesen: true })}</div>`
+        ? `<div class="q-key oa-key"><b>Mögliche Lösung</b><div lang="${esc(q.answerLanguage || x.language)}">${rich(belegAbsatz(x, q.modelAnswer) || '–')}</div>${tsCheckHTML(x, q, { lesen: true })}</div>`
         : `<div class="q-key"><b>Lösung:</b> ${esc(solutionText(q))}${q.type === 'short_answer' ? `<br><span class="muted">Weitere Varianten: ${esc(q.acceptedAnswers.join(' / '))}</span>` : ''}</div>`
       : '';
   // Hören: Die Erklärung nennt meist die Belegstelle, also die Lösung – beim ersten Prüfen mit hinter „Lösung zeigen“.
@@ -1675,7 +1671,7 @@ function questionHTML(x, q, index, state) {
   const feedback = state.checked && q.type === 'open_answer' && schreibArt(x)
     ? oaFeedbackHTML(x, q, value)
     : state.checked && q.type === 'open_answer'
-    ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${esc(q.answerLanguage || x.language)}">${rich(q.modelAnswer)}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${x.kind === 'grammar' && x.grammar?.topicTitle && !ohneGrammatikFokus(x) ? `<p class="oa-focus"><b>Achte auf:</b> <span lang="${x.language}">${esc(x.grammar.topicTitle)}</span></p>` : '' /* Build 9 (FD-14): ein Prüfpunkt für den Selbstvergleich */}${tsCheckHTML(x, q) /* Build 14 (D14-11) */}${textsorte(x, q) && /^Controlla\s*:/.test(q.explanation || '') /* die allgemeine „Controlla: …“-Zeile ersetzt die Liste der Textsorte */ ? '' : `${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}`}</div>`
+    ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${esc(q.answerLanguage || x.language)}">${rich(belegAbsatz(x, q.modelAnswer))}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${x.kind === 'grammar' && x.grammar?.topicTitle && !ohneGrammatikFokus(x) ? `<p class="oa-focus"><b>Achte auf:</b> <span lang="${x.language}">${esc(x.grammar.topicTitle)}</span></p>` : '' /* Build 9 (FD-14): ein Prüfpunkt für den Selbstvergleich */}${tsCheckHTML(x, q) /* Build 14 (D14-11) */}${textsorte(x, q) && /^Controlla\s*:/.test(q.explanation || '') /* die allgemeine „Controlla: …“-Zeile ersetzt die Liste der Textsorte */ ? '' : `${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}`}</div>`
     : state.checked
     ? `<div class="listen-feedback ${correct ? 'correct' : score.got ? 'partial' : 'wrong'}"><b>${correct ? 'Richtig erkannt' : score.got ? 'Teilweise richtig' : value ? 'Noch nicht erkannt' : 'Noch keine Antwort'}</b>${score.max > 1 ? ` <span class="fb-score">${score.got} / ${score.max}</span>` : ''}${correct ? '' : nearListHTML(q, near)}${correct || !solutionOpen(state) ? '' : solutionListHTML(q, score, x.language)}${hideExpl ? '' : explHTML}${correct || explHTML ? '' : ruleLineHTML(x)}${correct || solutionOpen(state) ? '' : solutionRevealHTML(q, score, x.language, hideExpl ? explHTML : '')}${correct ? '' : evidenceHTML(x, q)}${hideExpl ? '' : imTextHTML(x, q)}${q.type === 'short_answer' && !correct ? '<small>Andere passende Formulierungen sind möglich. Vergleiche selbst mit der Musterlösung.</small>' : ''}</div>`
     : '';
@@ -2297,31 +2293,136 @@ function textHerkunftHTML() {
 function readingHTML(x) {
   const r = x.reading;
   if (!r) return '';
-  // Build 11 (AL-14): Absätze mit Abstand. Viele Lesetexte trennen Absätze nur mit einem Zeilenumbruch; sind die Zeilen
-  // lang (Prosa, im Mittel über 100 Zeichen), gilt jede Zeile als Absatz. Kurze Zeilen (Dialog, Gedicht) bleiben Zeilen.
+  // Build 24 (L23-02/L23-06): Absätze aus lesetextTeile (gleich in App, Beamer und Druck); Oberstufen-Lesetexte mit
+  // Absatznummern [1], [2] …; Worterklärungen („Annotazioni“, „Worthilfen“) als Liste.
+  const T = lesetextTeile(x);
+  // Build 24 (S23-10, Schüler): Worterklärungen – auch „**Parole utili:** a = b · c = d“ in einer Zeile – stehen in der App
+  // zugeklappt direkt unter dem Titel statt 2–3 Bildschirme unter der Stelle, an der das Wort steht (Druck/Beamer unverändert).
+  // Lehrkräfte (Beamer) behalten die Worterklärungen als Kasten am Textende (L23-06); Lernende bekommen sie oben zugeklappt.
+  const teile = T.teile.map(t => {
+    if (t.annot) return isTeacher() ? t : { ...t, glossar: true };
+    const m = t.p && /^\s*\*\*(Parole utili|Annotazioni|Worthilfen):?\*\*:?\s*([\s\S]+)$/.exec(t.p);
+    if (!m || !m[2].includes(' · ')) return t;
+    return { annot: m[1], glossar: true, items: m[2].split(' · ').map(e => e.trim()).filter(Boolean).map(e => { const q = /^(.+?)\s(?:=|:)\s([\s\S]+)$/.exec(e) || /^(.+?):\s([\s\S]+)$/.exec(e); return q ? [q[1], q[2]] : ['', e]; }) };
+  });
+  const gl = teile.filter(t => t.glossar);
+  const glossar = gl.map(t => `<details class="glossar-card"><summary><span class="eyebrow">${rich(String(t.annot).replace(/:$/, ''))}</span> <span class="glossar-n">${t.items.length}</span></summary><dl class="annot glossar-liste">${t.items.map(([k, v]) => `<div>${k ? `<dt>${rich(k)}</dt>` : ''}<dd>${rich(v)}</dd></div>`).join('')}</dl></details>`).join('');
+  const T2 = { ...T, teile: teile.filter(t => !t.glossar) };
+  return `<section class="reading-card${T.nummern ? ' has-zn' : ''}" lang="${esc(r.language || x.language)}"><span class="eyebrow" lang="${document.documentElement.lang || 'de'}">Text</span>${r.origin === 'own' ? textHerkunftHTML() : ''}${r.title ? `<h3>${rich(r.title)}</h3>` : ''}${glossar}<div class="reading-body"${T.nummern ? ' data-zn="1"' : ''}>${lesetextHTML(T2)}</div></section>`;
+}
+/* Build 24 (L23-02, L23-06): Lesetext in Absätze und Worterklärungen zerlegen.
+   Build 11 (AL-14): Absätze mit Abstand. Viele Lesetexte trennen Absätze nur mit einem Zeilenumbruch; sind die Zeilen
+   lang (Prosa, im Mittel über 100 Zeichen), gilt jede Zeile als Absatz. Kurze Zeilen (Dialog, Gedicht) bleiben Zeilen. */
+function lesetextTeile(x) {
+  const r = x.reading;
   let blocks = String(r.text).split(/\n\s*\n/);
   if (blocks.length === 1) {
     const lines = blocks[0].split('\n').filter(l => l.trim());
     if (lines.length > 1 && lines.join('').length / lines.length > 100) blocks = lines;
   }
-  // Build 24 (S23-10): „Parole utili“, „Annotazioni“, „Worthilfen“ (ein Absatz mit „·“) als aufklappbare Liste direkt unter
-  // dem Titel – vorher 2–3 Bildschirme unter der Stelle, an der das Wort steht. Nur Darstellung, Wortlaut unverändert.
-  let glossar = '';
-  blocks = blocks.filter(b => {
-    const m = /^\s*\*\*(Parole utili|Annotazioni|Worthilfen):?\*\*:?\s*([\s\S]+)$/.exec(b);
-    if (glossar || !m || !m[2].includes(' · ')) return true;
-    const eintr = m[2].split(' · ').map(e => e.trim()).filter(Boolean);
-    const li = eintr.map(e => {
-      const t = /^(.+?)(\s=\s|:\s)([\s\S]+)$/.exec(e);
-      return t ? `<li><b>${rich(t[1])}</b> <span>${t[2].trim() === '=' ? '= ' : ''}${rich(t[3])}</span></li>` : `<li>${rich(e)}</li>`;
-    });
-    glossar = `<details class="glossar-card"><summary><span class="eyebrow">${esc(m[1])}</span> <span class="glossar-n">${eintr.length}</span></summary><ul class="glossar-liste">${li.join('')}</ul></details>`;
-    return false;
+  const teile = blocks.map(b => b.trim()).filter(Boolean).map(b => {
+    const m = /^\*\*([^*\n]{2,40})\*\*\s*\n([\s\S]+)$/.exec(b);
+    if (m) {
+      const items = m[2].split(/\s+·\s+|\n+/).map(e => e.trim()).filter(Boolean);
+      const mitDef = items.filter(e => /^[^:]{1,80}:\s/.test(e));
+      if (items.length >= 2 && mitDef.length >= items.length * 0.7)
+        return { annot: m[1], items: items.map(e => { const k = e.indexOf(': '); return k > 0 && k <= 80 ? [e.slice(0, k), e.slice(k + 2)] : ['', e]; }) };
+    }
+    return { p: b };
   });
-  const paras = blocks.map(p => `<p>${readingInline(p.trim())}</p>`).join('');
-  // Build 12 (Sprachmittlung DE→IT): deutscher Ausgangstext trägt lang="de" (Silbentrennung, Vorlesen, Bildschirmleser).
-  return `<section class="reading-card" lang="${esc(r.language || x.language)}"><span class="eyebrow" lang="${document.documentElement.lang || 'de'}">Text</span>${r.origin === 'own' ? textHerkunftHTML() : ''}${r.title ? `<h3>${rich(r.title)}</h3>` : ''}${glossar}<div class="reading-body">${paras}</div></section>`;
+  const worte = teile.filter(t => t.p).map(t => t.p).join(' ').split(/\s+/).filter(w => /\p{L}/u.test(w)).length;
+  return { teile, worte, nummern: lesetextNummeriert(x, worte) };
 }
+/* Absatznummern für Oberstufen-Lesetexte (Teil B, Leseverstehen, Sprachmittlung): Kl. 12/13, in Kl. 11 bei Leseverstehen,
+   Sprachmittlung und Schreiben; ab 200 Wörtern. Kolloquium-Impulse nicht. */
+function lesetextNummeriert(x, worte) {
+  const c = x.catalog || {}, g = +c.grade || 0, tags = c.tags || [];
+  if (worte < 200 || tags.includes('kolloquium')) return false;
+  return g >= 12 || (g === 11 && tags.some(t => ['leseverstehen', 'sprachmittlung', 'scrittura'].includes(t)));
+}
+function lesetextHTML(T, druck) {
+  let n = 0;
+  return T.teile
+    .map(t => {
+      if (t.annot) return `<div class="annot-box"><p class="annot-h"><b>${rich(t.annot)}</b></p><dl class="annot">${t.items.map(([k, v]) => `<div>${k ? `<dt>${rich(k)}</dt>` : ''}<dd>${rich(v)}</dd></div>`).join('')}</dl></div>`;
+      // Zwischenüberschrift (nur Fettdruck) zählt nicht als Absatz
+      const head = /^\*\*[^*\n]+\*\*$/.test(t.p);
+      if (!T.nummern || head) return `<p>${readingInline(t.p)}</p>`;
+      n++;
+      return `<p data-abs="${n}"><span class="abs-nr" aria-hidden="true">[${n}]</span> ${readingInline(t.p)}</p>`;
+    })
+    .join('');
+}
+/* Musterlösungen: wörtliche Zitate «…» aus einem nummerierten Lesetext bekommen ihre Fundstelle [Absatz]. */
+function belegAbsatz(x, text) {
+  text = String(text ?? '');
+  if (!x || !x.reading || !/«/.test(text)) return text;
+  const T = lesetextTeile(x);
+  if (!T.nummern) return text;
+  const norm = s => plainRich(s).replace(/[’']/g, "'").replace(/\s+/g, ' ').toLowerCase();
+  const abs = T.teile.filter(t => t.p && !/^\*\*[^*\n]+\*\*$/.test(t.p)).map(t => norm(t.p));
+  return text.replace(/«([^«»]{6,})»(?!\s*\[\d)/g, (m, zit) => {
+    const z = norm(zit).replace(/\s*(?:\[…\]|…|\.\.\.)\s*/g, '\u0000').split('\u0000').filter(Boolean)[0] || '';
+    const i = z.length >= 6 ? abs.findIndex(a => a.includes(z)) : -1;
+    return i >= 0 ? `${m} [${i + 1}]` : m;
+  });
+}
+/* Zeilennummern (L23-02): gerenderte Zeilen eines nummerierten Lesetexts messen und jede 5. Zeile am linken Rand
+   zählen. Die Zählung gilt für dieses Medium (Beamer, Druckblatt); Absatznummern bleiben überall gleich.
+   boxes: Behälter in Lesereihenfolge (im Druck: alle Teile des über Seiten geteilten Texts). */
+function zeilenNummern(boxes, every = 5) {
+  let n = 0;
+  boxes.forEach(box => {
+    box.querySelectorAll(':scope > .zn').forEach(e => e.remove());
+    const br = box.getBoundingClientRect();
+    const scale = box.offsetHeight ? br.height / box.offsetHeight || 1 : 1;
+    const tops = [];
+    box.querySelectorAll('p[data-abs], p.hb-p-cont').forEach(p => {
+      const lh = parseFloat(getComputedStyle(p).lineHeight) || parseFloat(getComputedStyle(p).fontSize) * 1.5 || 18;
+      const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: t => (t.parentElement.closest('.abs-nr') || !t.textContent.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+      const rects = [];
+      const rg = document.createRange();
+      for (let t = w.nextNode(); t; t = w.nextNode()) {
+        rg.selectNodeContents(t);
+        [...rg.getClientRects()].forEach(r => r.width > 0.5 && rects.push(r.top));
+      }
+      rects.sort((a, b) => a - b);
+      let last = -1e9;
+      rects.forEach(top => {
+        if (top - last > (lh * scale) / 2) tops.push(top), (last = top);
+      });
+    });
+    tops.forEach(top => {
+      n++;
+      if (n % every) return;
+      const s = document.createElement('span');
+      s.className = 'zn';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = n;
+      s.style.top = (top - br.top) / scale + 'px';
+      box.append(s);
+    });
+  });
+  return n;
+}
+/* App und Beamer: Zeilennummern ab etwa 520 px Textbreite (Tablet quer, Computer, Beamer); neu bei Größe/Schrift. */
+const znRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => znApp(e.target))) : null;
+function znApp(body) {
+  if (!body.isConnected) return znRO && znRO.unobserve(body);
+  const on = body.clientWidth >= 520 || document.documentElement.classList.contains('is-beamer');
+  body.classList.toggle('zn-on', on);
+  if (on) zeilenNummern([body]);
+  else body.querySelectorAll(':scope > .zn').forEach(e => e.remove());
+}
+if (typeof MutationObserver === 'function')
+  new MutationObserver(() => {
+    document.querySelectorAll('.reading-body[data-zn]:not([data-zn-an])').forEach(b => {
+      b.dataset.znAn = '1';
+      if (znRO) znRO.observe(b);
+      requestAnimationFrame(() => znApp(b));
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+window.addEventListener('beforeprint', () => document.querySelectorAll('.reading-body[data-zn]').forEach(znApp));
 /* Merkkasten einer Übung; hat die Übung keinen eigenen, gilt der Merkkasten ihres Themas (wie auf der Themenseite). */
 function grammarRuleOf(x) {
   const g = x.grammar;

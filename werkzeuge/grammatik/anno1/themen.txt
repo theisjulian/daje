@@ -16,7 +16,7 @@
 - Bild einer Befana (Besen, Sack, Strumpf) zeigen: Wer ist das? Wann kommt sie?
 
 %übung mittel | Befana e Ferragosto: leggi e rispondi
-#text Due feste italiane: la Befana e Ferragosto (nach Wikipedia, bearbeitet)
+#text Due feste italiane: la Befana e Ferragosto (da Wikipedia, adattato)
 **La Befana**
 
 Nella notte tra il 5 e il 6 gennaio la Befana visita tutti i bambini d’Italia. È una donna molto vecchia, simile a una strega, e vola su una scopa. Sulla schiena porta un sacco pieno di dolci e regali.
@@ -77,7 +77,7 @@ Giulia: «Io a Capodanno guardo sempre i fuochi d’artificio.» – Tu: «{Io n
 ! Hai ragione / sono d’accordo = l’altra persona dice una cosa giusta o hai la stessa opinione. Non sono d’accordo = hai un’altra opinione. (Se l’altra persona dice un fatto sbagliato, rispondi: «Ma no, non è vero!») Anch’io / Io no = rispondi a una frase con «io»: anch’io = faccio la stessa cosa, io no = non la faccio. || Hai ragione / sono d’accordo: Die andere Person hat recht oder du bist derselben Meinung. Non sono d’accordo: Du bist anderer Meinung. (Bei einer falschen Tatsache sagt man: „Ma no, non è vero!“) Anch’io / Io no: Antwort auf einen Satz mit „io“ (ich auch / ich nicht).
 
 %übung schwer | Una festa da noi
-#text Due feste italiane: la Befana e Ferragosto (nach Wikipedia, bearbeitet)
+#text Due feste italiane: la Befana e Ferragosto (da Wikipedia, adattato)
 **La Befana**
 
 Nella notte tra il 5 e il 6 gennaio la Befana visita tutti i bambini d’Italia. È una donna molto vecchia, simile a una strega, e vola su una scopa. Sulla schiena porta un sacco pieno di dolci e regali.
@@ -120,7 +120,7 @@ Zeilen: 6
 - Wer war schon in Italien? Wo genau?
 
 %übung mittel | L’Italia: leggi e rispondi
-#text L’Italia: montagne, fiumi e isole (nach Wikipedia, bearbeitet)
+#text L’Italia: montagne, fiumi e isole (da Wikipedia, adattato)
 L’Italia è al centro del Mar Mediterraneo. Ha tre parti: l’Italia continentale al nord, con le Alpi; l’Italia peninsulare, cioè la penisola lunga e stretta; e l’Italia insulare, con la Sicilia e la Sardegna, le due isole più grandi del Mediterraneo.
 
 L’Italia confina a ovest con la Francia, a nord con la Svizzera e l’Austria, a est con la Slovenia. Dentro l’Italia ci sono anche due piccoli stati: San Marino e la Città del Vaticano.
@@ -182,7 +182,7 @@ Dentro l’Italia {ci sono*|c’è|ci è} due piccoli stati.
 ! Città → a (a Ravenna, a Palermo); regione, paese, isola grande → in (in Campania, in Abruzzo, in Sicilia); con articolo → nel (nel Mare Adriatico); confinare con. Una cosa → c’è, più cose → ci sono. || Stadt → a; Region, Land, große Insel → in; mit Artikel → nel; grenzen an → confinare con. Eine Sache → c’è, mehrere → ci sono.
 
 %übung schwer | Cartolina dall’Italia
-#text L’Italia: montagne, fiumi e isole (nach Wikipedia, bearbeitet)
+#text L’Italia: montagne, fiumi e isole (da Wikipedia, adattato)
 L’Italia è al centro del Mar Mediterraneo. Ha tre parti: l’Italia continentale al nord, con le Alpi; l’Italia peninsulare, cioè la penisola lunga e stretta; e l’Italia insulare, con la Sicilia e la Sardegna, le due isole più grandi del Mediterraneo.
 
 L’Italia confina a ovest con la Francia, a nord con la Svizzera e l’Austria, a est con la Slovenia. Dentro l’Italia ci sono anche due piccoli stati: San Marino e la Città del Vaticano.
@@ -221,7 +221,7 @@ Zeilen: 7
 - Welche berühmten Deutschen kennst du (Musik, Wissenschaft, Literatur)?
 
 %übung mittel | Quattro grandi italiani: leggi e rispondi
-#text Quattro grandi italiani (nach Wikipedia, bearbeitet)
+#text Quattro grandi italiani (da Wikipedia, adattato)
 **Dante Alighieri** è nato a Firenze nel 1265 ed è morto a Ravenna nel 1321. È stato un poeta. Ha scritto la «Commedia», che poi tutti hanno chiamato «Divina Commedia»: per molti è la più grande opera in lingua italiana. Per questo Dante è considerato il padre della lingua italiana. Nel 1302 la città di Firenze lo ha condannato all’esilio, e Dante non è più tornato a casa. La sua tomba è a Ravenna.
 
 **Leonardo da Vinci** è nato ad Anchiano, un piccolo paese vicino a Vinci, nel 1452 ed è morto ad Amboise, in Francia, nel 1519. È stato un artista, uno scienziato e un inventore: pittore, architetto, ingegnere, musicista e molto altro. A Milano ha dipinto l’«Ultima Cena». Il suo quadro più famoso è la «Gioconda»: per molti è il ritratto più famoso del mondo.
@@ -270,7 +270,7 @@ vero
 ! Busseto è il paese dove è nato Verdi. || In Busseto wurde Verdi geboren.
 
 %übung mittel | Intervista impossibile: parlano loro
-#text Quattro grandi italiani (nach Wikipedia, bearbeitet)
+#text Quattro grandi italiani (da Wikipedia, adattato)
 **Dante Alighieri** è nato a Firenze nel 1265 ed è morto a Ravenna nel 1321. È stato un poeta. Ha scritto la «Commedia», che poi tutti hanno chiamato «Divina Commedia»: per molti è la più grande opera in lingua italiana. Per questo Dante è considerato il padre della lingua italiana. Nel 1302 la città di Firenze lo ha condannato all’esilio, e Dante non è più tornato a casa. La sua tomba è a Ravenna.
 
 **Leonardo da Vinci** è nato ad Anchiano, un piccolo paese vicino a Vinci, nel 1452 ed è morto ad Amboise, in Francia, nel 1519. È stato un artista, uno scienziato e un inventore: pittore, architetto, ingegnere, musicista e molto altro. A Milano ha dipinto l’«Ultima Cena». Il suo quadro più famoso è la «Gioconda»: per molti è il ritratto più famoso del mondo.
@@ -293,7 +293,7 @@ Verdi: «Nel 1842 il mio Nabucco [ha avuto] (avere) un grande successo alla Scal
 ! Movimento e nascita con essere (sono nato, sono andato); gli altri verbi con avere. Participi irregolari: dipinto, scoperto, scritto. «Firenze mi ha condannato»: il soggetto è Firenze. || Bewegung und Geburt mit essere (sono nato, sono andato), die anderen mit avere. Unregelmäßig: dipinto, scoperto, scritto. Bei „Firenze mi ha condannato“ ist Florenz das Subjekt.
 
 %übung schwer | Indovina chi sono!
-#text Quattro grandi italiani (nach Wikipedia, bearbeitet)
+#text Quattro grandi italiani (da Wikipedia, adattato)
 **Dante Alighieri** è nato a Firenze nel 1265 ed è morto a Ravenna nel 1321. È stato un poeta. Ha scritto la «Commedia», che poi tutti hanno chiamato «Divina Commedia»: per molti è la più grande opera in lingua italiana. Per questo Dante è considerato il padre della lingua italiana. Nel 1302 la città di Firenze lo ha condannato all’esilio, e Dante non è più tornato a casa. La sua tomba è a Ravenna.
 
 **Leonardo da Vinci** è nato ad Anchiano, un piccolo paese vicino a Vinci, nel 1452 ed è morto ad Amboise, in Francia, nel 1519. È stato un artista, uno scienziato e un inventore: pittore, architetto, ingegnere, musicista e molto altro. A Milano ha dipinto l’«Ultima Cena». Il suo quadro più famoso è la «Gioconda»: per molti è il ritratto più famoso del mondo.
