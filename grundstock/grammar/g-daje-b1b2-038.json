@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-038",
- "title": "Due accordi da chiarire (2)",
+ "title": "Una palla di neve: ricostruisci il racconto",
  "language": "it",
  "level": "B1",
- "description": "Collegare testi e gestire dialoghi · Due accordi da chiarire (2) · livello medio.",
+ "description": "Collegare testi e gestire dialoghi · Una palla di neve: ricostruisci il racconto · livello medio.",
  "topics": [
   "Collegare testi e gestire dialoghi",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Dicembre/Una_palla_di_neve&oldid=3681250",
+   "rights": "cleared",
+   "citation": "Text nach: Edmondo De Amicis (1846–1908), «Cuore», Dicembre, „Una palla di neve“ (Teil ab „e proprio in quel punto“, wie die Wikisource-Seite ihn wiedergibt). In: Wikisource (it.wikisource.org), Version 3681250: https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Dicembre/Una_palla_di_neve&oldid=3681250, abgerufen am 24.12.2026. Gemeinfrei: Edmondo De Amicis ist 1908 gestorben (mehr als 70 Jahre); Transkription auf Wikisource unter CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Bearbeitet für die Übung (daje): wörtliche Auszüge ohne sprachliche Änderungen (alte Formen wie „avea“, „intesi“, „ristettero“, „pigliò“ bleiben und werden in der Aufgabe erklärt), gekürzt ([…]), Apostrophe typografisch vereinheitlicht; in zehn Abschnitte A–J zerlegt und gemischt. Build 24: ersetzt den eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Dicembre/Una_palla_di_neve&oldid=3681250",
+    "author": "Edmondo De Amicis",
+    "title": "Cuore – Dicembre, „Una palla di neve“ (Teil ab „e proprio in quel punto“, wie die Wikisource-Seite ihn wiedergibt)",
+    "site": "Wikisource (it.wikisource.org)",
+    "date": "1886"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,7 +59,11 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Ricostruisci il testo: metti ogni blocco (A–J) al suo posto. Pronomi, connettivi e tempi verbali ti aiutano. Ogni blocco ha un solo posto.",
+   "prompt": "Ricostruisci il racconto: metti ogni blocco (A–J) al suo posto. Le battute di dialogo, i connettivi («Intanto», «Allora») e i pronomi ti aiutano. Ogni blocco ha un solo posto. Il testo è del 1886: «avea» = aveva, «intesi» = sentii, «agguantare» = prendere con forza, «ristettero» = si fermarono, «pigliò» = prese, «avvilirlo» = umiliarlo.",
+   "promptHelp": "Bringe die Erzählung in die richtige Reihenfolge: Setze jeden Abschnitt (A–J) an seinen Platz. Die Dialoge, Verbindungswörter (Intanto, Allora) und Pronomen helfen dir. Jeder Abschnitt hat genau einen Platz. Der Text stammt von 1886; die alten Formen sind in der Aufgabe erklärt.",
+   "wordBank": true,
+   "explanation": "Ordine: G – D – J – A – H – C – E – B – I – F. Indizi: prima il grido e il vecchio «colpito da una palla in un occhio»; poi «Tutti i ragazzi si sbandarono» e il narratore vede Garrone, Coretti e Garoffi; «Intanto s’era fatta folla»; «Garoffi era accanto a me» e la gente «continuava a gridare»; «Allora intesi Garrone»; le grida aumentano («sempre più forte»); Garrone dice «Vieni» e difende Garoffi; «Allora quelli ristettero» e la guardia porta Garoffi nella bottega; nella bottega arriva il Direttore («No, signori!»), che poi parla ancora («soggiunse»).",
+   "explanationHelp": "Reihenfolge: G – D – J – A – H – C – E – B – I – F. Hinweise: zuerst der Schrei und der getroffene alte Mann; dann laufen die Jungen weg; „Intanto“ = inzwischen; „continuava a gridare“ setzt das Rufen voraus; „Allora intesi Garrone“; die Rufe werden lauter; Garrone nimmt Garoffi mit; „Allora quelli ristettero“; im Laden greift der Direktor ein und spricht weiter („soggiunse“).",
    "text": "1. [[g1]] · 2. [[g2]] · 3. [[g3]] · 4. [[g4]] · 5. [[g5]] · 6. [[g6]] · 7. [[g7]] · 8. [[g8]] · 9. [[g9]] · 10. [[g10]]",
    "gaps": [
     {
@@ -58,66 +75,63 @@
     {
      "id": "g2",
      "acceptedAnswers": [
-      "H"
+      "D"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "F"
+      "J"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "E"
+      "A"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "B"
+      "H"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "D"
+      "C"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "J"
+      "E"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "A"
+      "B"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "C"
+      "I"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "I"
+      "F"
      ]
     }
-   ],
-   "promptHelp": "Bringe den Text in die richtige Reihenfolge: Setze jeden Abschnitt (A–J) an seinen Platz. Pronomen, Verbindungswörter und Zeitformen helfen dir. Jeder Abschnitt hat genau einen Platz.",
-   "wordBank": true,
-   "explanation": "Ordine: G – H – F – E – B – D – J – A – C – I. Controlla i collegamenti tra la fine di un blocco e l’inizio del successivo.",
-   "explanationHelp": "Reihenfolge: G – H – F – E – B – D – J – A – C – I. Prüfe die Übergänge zwischen dem Ende eines Abschnitts und dem Anfang des nächsten."
+   ]
   }
  ],
  "reading": {
-  "text": "A — Avevo chiesto una conferma e non è arrivata. Ada: Intanto, possiamo rileggere le altre parti. Hai indicato da dove vengono i dati?\n\nB — Anzi, tenetene due vicino alla porta: ci serviranno per gli ospiti. Allora, vi avviso appena siamo pronti. Comunque, per la prossima volta controlliamo insieme il calendario.\n\nC — Milo: Sì, ma il collegamento è molto lungo. Ada: Per esempio, potresti usare il titolo della pagina come testo del collegamento, mantenendo l’indirizzo completo.\n\nD — Dialogo B — Prima di una consegna. Milo: Ho finito il testo, ma non so se mandarlo subito alla redazione. Ada: Secondo me, manca ancora il controllo dei nomi.\n\nE — Dove preferite che mettiamo le sedie? Nina: Lasciatele in cerchio.\n\nF — Nina: A dire il vero, abbiamo confermato ieri. Possiamo aspettare dieci minuti, ma poi arriva una persona da fuori città. Leo: D’accordo, finiamo questo passaggio e liberiamo il tavolo.\n\nG — Dialogo A — In una sala condivisa. Nina: Avevamo prenotato questa stanza per le cinque. Vedo però che state ancora provando.\n\nH — Leo: In effetti, abbiamo cominciato in ritardo. Pensavo che il vostro incontro fosse domani.\n\nI — Quindi, aspettiamo i nomi e sistemiamo il resto. Insomma, il testo è quasi pronto, ma «quasi» non significa che possiamo pubblicarlo senza l’ultimo controllo.\n\nJ — Non è un dettaglio. Milo: Certo, hai ragione.",
-  "origin": "own"
- }
+  "title": "Edmondo De Amicis, «Cuore»: Una palla di neve (testo ridotto)",
+  "text": "A — Garoffi era accanto a me: m’accorsi che tremava tutto, e che avea il viso bianco come un morto. — Chi è? Chi è stato? — continuava a gridare la gente.\n\nB — Allora quelli ristettero, e una guardia civica pigliò Garoffi per mano e lo condusse, aprendo la folla, a una bottega di pastaio, dove avevano ricoverato il ferito. […]\n\nC — E la guardia e gli altri gridavan sempre più forte: — Chi è? Chi è stato? Un occhiale in un occhio gli han fatto entrare! L’hanno accecato! Briganti! — Io credetti che Garoffi cascasse in terra.\n\nD — Tutti i ragazzi si sbandarono fuggendo come saette. Io stavo davanti alla bottega del libraio, dov’era entrato mio padre, e vidi arrivar di corsa parecchi miei compagni che si mescolarono fra gli altri vicini a me, e finsero di guardar le vetrine: c’era Garrone, con la sua solita pagnotta in tasca, Coretti, il muratorino, e Garoffi, quello dei francobolli.\n\nE — — Vieni. — gli disse risolutamente Garrone, — io ti difendo, — e afferratolo per un braccio lo spinse avanti, sostenendolo, come un malato. La gente vide e capì subito, e parecchi accorsero coi pugni alzati. Ma Garrone si fece in mezzo, gridando: — Vi mettete in dieci uomini contro un ragazzo? —\n\nF — — Poichè ha avuto il coraggio di presentarsi, — soggiunse, — nessuno ha il diritto di avvilirlo. — Tutti stettero zitti. — Domanda perdono, — disse il Direttore a Garoffi. Garoffi, scoppiando in pianto, abbracciò le ginocchia del vecchio, e questi, cercata con la mano la testa di lui, gli carezzò i capelli. […]\n\nG — […] e proprio in quel punto si udì un grido acuto dall’altra parte della strada, e si vide un vecchio che aveva perduto il cappello e barcollava, coprendosi il viso con le mani, e accanto a lui un ragazzo che gridava: — Aiuto! Aiuto! — Subito accorse gente da ogni parte. Era stato colpito da una palla in un occhio.\n\nH — Allora intesi Garrone che disse piano a Garoffi: — Su, vatti a presentare; sarebbe una vigliaccheria lasciar agguantare qualcun altro. — Ma io non l’ho fatto apposta! — rispose Garoffi, tremando come una foglia. — Non importa fa il tuo dovere, — ripeté Garrone. — Ma io non ho coraggio! — Fatti coraggio, t’accompagno io.\n\nI — Due o tre persone lo spinsero violentemente nella bottega, gridando: — La fronte a terra! Domanda perdono! — e lo gettarono a terra. Ma subito due braccia vigorose lo rimisero in piedi e una voce risoluta disse: — No, signori! — Era il nostro Direttore, che avea visto tutto.\n\nJ — Intanto s’era fatta folla intorno al vecchio, e una guardia ed altri correvano qua e là minacciando e domandando: — Chi è? chi è stato? Sei tu? Dite chi è stato! — e guardavan le mani ai ragazzi, se le avevan bagnate di neve."
+ },
+ "reviewStatus": "unchecked"
 }

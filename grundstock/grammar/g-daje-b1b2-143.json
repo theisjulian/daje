@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-143",
- "title": "Due lettere sulla biblioteca del sabato",
+ "title": "Il mio compagno Coretti (1): la legna e la grammatica",
  "language": "it",
  "level": "A2",
- "description": "Ripasso: pronomi diretti, indiretti e combinati · Due lettere sulla biblioteca del sabato · livello medio.",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · Il mio compagno Coretti (1): la legna e la grammatica · livello medio.",
  "topics": [
   "Ripasso: articoli e preposizioni",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Novembre/Il_mio_compagno_Coretti&oldid=3681323",
+   "rights": "cleared",
+   "citation": "Text nach: Edmondo De Amicis (1846–1908), «Cuore», Novembre, „Il mio compagno Coretti“ (Anfang). In: Wikisource (it.wikisource.org), Version 3681323: https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Novembre/Il_mio_compagno_Coretti&oldid=3681323, abgerufen am 24.12.2026. Gemeinfrei: Edmondo De Amicis ist 1908 gestorben (mehr als 70 Jahre); Transkription auf Wikisource unter CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Bearbeitet für die Übung (daje): wörtliche Auszüge ohne sprachliche Änderungen, gekürzt ([…]); Apostrophe typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Artikel und Pronomen des Originals, die Angaben in Klammern sind eigene. Build 24: ersetzt den eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Cuore_(1889)/Novembre/Il_mio_compagno_Coretti&oldid=3681323",
+    "author": "Edmondo De Amicis",
+    "title": "Cuore – Novembre, „Il mio compagno Coretti“ (Anfang)",
+    "site": "Wikisource (it.wikisource.org)",
+    "date": "1886"
+   }
   }
  ],
  "catalog": {
@@ -46,77 +59,80 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con articoli e pronomi. Per i pronomi usa le indicazioni tra parentesi.",
-   "text": "A — Lettera di Bianca. La biblioteca del nostro quartiere chiude [[g1]] sabato a mezzogiorno. Vorrei proporre un’apertura pomeridiana una volta al mese. Durante la settimana seguo un corso lontano da casa e riesco raramente a passarci. Non chiedo che il personale lavori senza pausa: immagino [[g2]] orario diverso, da discutere con chi organizza il servizio. Mi piacerebbe soprattutto partecipare a un incontro in cui i lettori presentino un libro senza dover preparare [[g3]] relazione lunga.\nHo parlato della proposta con mio fratello. Lui non legge molti romanzi, ma usa la biblioteca per studiare e cercare manuali. Gli ho chiesto se verrebbe; mi ha risposto che dipenderebbe dal programma. Questa risposta [[g4]] (a Bianca) sembra utile: un’apertura aggiuntiva non interessa automaticamente tutti. Per capire le esigenze, preparerei poche domande e le lascerei sia all’ingresso sia sul sito. Non userei soltanto un questionario online, perché rischierei di non ascoltare alcuni frequentatori.\nB — Risposta di Karim. L’idea di Bianca mi interessa, ma prima di cambiare gli orari guarderei come viene usato lo spazio. [[g5]] sabato mattina accompagno mia sorella alla sezione ragazzi e spesso non troviamo un posto tranquillo. Se aprissimo più a lungo senza organizzare meglio le sale, potremmo spostare il problema invece di risolverlo.\nPer questo proporrei [[g6]] periodo di prova. Un pomeriggio sarebbe dedicato allo studio, un altro agli incontri. Alla fine raccoglieremmo osservazioni dai lettori e dal personale. Chi non partecipa dovrebbe poter spiegare perché: forse l’orario non va bene, forse non conosce l’iniziativa, forse cerca [[g7]] servizio diverso. Non vorrei che il numero dei presenti diventasse l’unico criterio.\nSono disponibile ad aiutare nella comunicazione della prova, ma non a sostituire il lavoro di persone formate. Alla biblioteca chiediamo competenza, cura e continuità. Un progetto nato dai lettori può essere prezioso se riconosce queste esigenze.\nNota comune dei due autori: «Abbiamo scritto le nostre proposte e le abbiamo rilette insieme. Alla responsabile le manderemo una copia. [[g9]] calendario non lo decidiamo noi; ne discuteremo con chi organizza [[g10]] servizio. I lettori possono darci suggerimenti. Se li raccogliamo con ordine, sarà più facile usarli. Nessuno dovrà giustificar[[g11]] (riflessivo) se non verrà. A chi chiede una risposta promettiamo di scrivergli dopo il confronto; le domande aperte non [[g12]] (diretto, le domande) dimenticheremo».",
+   "prompt": "Completa il racconto con articoli e pronomi. Per i pronomi usa le indicazioni tra parentesi. Il testo è del 1886: «pigliare» = prendere, «ripigliò» = riprese, «sgobbo» = lavoro faticoso.",
+   "promptHelp": "Ergänze die Erzählung mit Artikeln und Pronomen. Bei den Pronomen helfen die Angaben in Klammern. Der Text stammt von 1886; alte Wörter sind in der Aufgabe erklärt.",
+   "explanation": "Pronome diretto: «mi sento chiamare» (sento chiamare me), «te lo accerto» (lo = questo), «dove lo fai il lavoro» (lo anticipa «il lavoro»). Riflessivo: «mi volto». Indiretto: «gli porgeva» (porgeva a lui), «gli domandai», «mi disse» (disse a me). Articoli: «un gran carico» e «Un uomo» compaiono per la prima volta; «uno stanzone» (uno davanti a s + consonante); «ripasso la grammatica» (cosa nota).",
+   "explanationHelp": "direktes Objektpronomen: mi sento chiamare, te lo accerto, lo fai il lavoro (lo nimmt il lavoro vorweg); reflexiv: mi volto; indirektes Objektpronomen: gli porgeva, gli domandai, mi disse. Artikel: un/uno bei Neuem (uno vor s + Konsonant), la grammatica als Bekanntes.",
+   "text": "Mio padre mi perdonò; ma io rimasi un poco triste, e allora mia madre mi mandò col figliuolo grande del portinaio a fare una passeggiata sul corso. A metà circa del corso, passando vicino a un carro fermo davanti a una bottega, [[g1]] (diretto: il narratore) sento chiamare per nome, [[g2]] (riflessivo) volto: era Coretti, il mio compagno di scuola, con la sua maglia color cioccolata e il suo berretto di pelo di gatto, tutto sudato e allegro, che aveva [[g3]] gran carico di legna sulle spalle. [[g4]] uomo ritto sul carro [[g5]] (indiretto: a Coretti) porgeva una bracciata di legna per volta, egli le pigliava e le portava nella bottega di suo padre, dove in fretta e in furia le accatastava.\n— Che fai, Coretti? — [[g6]] (indiretto: a Coretti) domandai. […]\n— Che vuoi? — [[g7]] (indiretto: al narratore) disse, — metto il tempo a profitto. Mio padre è andato via col garzone per una faccenda. Mia madre è malata. Tocca a me a scaricare. Intanto ripasso [[g8]] grammatica. […]\nIl carro partì. — Vieni un momento in bottega, — mi disse Coretti. Entrai: era [[g9]] stanzone pieno di cataste di legna e di fascine, con una stadera da una parte. — Oggi è giorno di sgobbo, te [[g10]] (diretto: questo fatto) accerto io, — ripigliò Coretti; […]\n— Ma dove [[g11]] (diretto: il lavoro) fai il lavoro, Coretti? — gli domandai.",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "il"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "un"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "una"
-     ]
-    },
-    {
-     "id": "g4",
      "acceptedAnswers": [
       "mi"
      ]
     },
     {
+     "id": "g2",
+     "acceptedAnswers": [
+      "mi"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "un"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "Un"
+     ]
+    },
+    {
      "id": "g5",
      "acceptedAnswers": [
-      "Il"
+      "gli"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "un"
+      "gli"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "un"
+      "mi"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "la"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "Il"
+      "uno"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "il"
+      "lo"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "si"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "le"
+      "lo"
      ]
     }
-   ],
-   "promptHelp": "Ergänze den Text mit Artikeln und Pronomen. Bei den Pronomen helfen die Angaben in Klammern."
+   ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

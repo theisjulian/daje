@@ -112,32 +112,23 @@ const typografisch = id => ok(!/'/.test(JSON.stringify({ r: byId(id).reading || 
 // g-it13-remoto-prod-m2) mit verschiedenen Stellen, also ohne gleiche Sätze; Itanglese (102/182) bleibt in Kl. 12.
 // OFFEN (Altbestand aus dem b1b2/202-Import, eigene gekennzeichnete Übungstexte, die in benachbarten Klassen für eine andere
 // Grammatik wiederverwendet werden). Die Liste darf nur kürzer werden; jedes neue Paar lässt den Test scheitern.
+// Build 24: 58 → 14 Paare (Kl. 10–12 und 202-148 mit echtem Text, siehe Abschnitt 6). Rest: nur Kl. 8 ↔ 9; echte Texte, die
+// Grammatikstand (inhalt89) und Wortschatzprofil Kl. 8 einhalten, fehlen noch – je Paar Begründung am Zeilenende.
 const OFFEN = [
-  ['g-daje-202-018', 'g-daje-202-164'],
-  ['g-daje-202-041', 'g-daje-202-192'],
-  ['g-daje-202-076', 'g-daje-202-148'],
-  ['g-daje-202-081', 'g-daje-202-166'],
-  ['g-daje-202-084', 'g-daje-202-134'],
-  ['g-daje-202-084', 'g-daje-202-177'],
-  ['g-daje-202-109', 'g-daje-202-110'],
-  ['g-daje-202-109', 'g-daje-202-111'],
-  ['g-daje-202-109', 'g-daje-202-116'],
-  ['g-daje-202-121', 'g-daje-202-177'],
-  ['g-daje-202-137', 'g-daje-202-167'],
-  ['g-daje-202-145', 'g-daje-202-167'],
-  ['g-daje-202-166', 'g-daje-202-187'],
-  ['g-daje-202-167', 'g-daje-202-168'],
-  ['g-daje-202-181', 'g-daje-202-189'],
-  ['g-daje-b1b2-029', 'g-daje-b1b2-143'],
-  ['g-daje-b1b2-038', 'g-daje-b1b2-137'],
-  ['g-daje-b1b2-038', 'g-daje-b1b2-140'],
-  ['g-daje-b1b2-038', 'g-daje-b1b2-157'],
-  ['g-daje-b1b2-040', 'g-daje-b1b2-106'],
-  ['g-daje-b1b2-042', 'g-daje-b1b2-192'],
-  ['g-daje-b1b2-046', 'g-daje-b1b2-143'],
-  ['g-daje-b1b2-047', 'g-daje-b1b2-143'],
-  ['g-daje-b1b2-075', 'g-daje-b1b2-149'],
-  ['g-daje-b1b2-095', 'g-daje-b1b2-149'],
+  ['g-daje-202-018', 'g-daje-202-164'], // Kl. 8/9 (aggettivi ↔ bello): echter Text mit genug Formen von bello/quello auf A1–A2 nicht gefunden; Neufassung offen
+  ['g-daje-202-041', 'g-daje-202-192'], // Kl. 8/9 (testi ↔ passati-contrasto): echter A2-Text mit passato prossimo + imperfetto noch nicht gefunden
+  ['g-daje-202-081', 'g-daje-202-166'], // Kl. 8/9 (cortesia ↔ modali): Dialog-Situation; echte Dialogtexte im Kl.-8-Profil fehlen
+  ['g-daje-202-084', 'g-daje-202-134'], // Kl. 8/9 (passato prossimo ↔ passati-contrasto): wie 041|192
+  ['g-daje-202-084', 'g-daje-202-177'], // Kl. 8/9: wie 041|192
+  ['g-daje-202-109', 'g-daje-202-110'], // Kl. 8/9 (lettura ↔ pronomi): 109 hat 10 Aufgaben zum Text; Neufassung nur mit fachlicher Entscheidung
+  ['g-daje-202-109', 'g-daje-202-111'], // Kl. 8/9: wie 109|110 (Lösungen von 111 im Text von 109 sichtbar)
+  ['g-daje-202-109', 'g-daje-202-116'], // Kl. 8/9: wie 109|110 (Imperativ + Pronomen; Lösungen von 116 in 109 sichtbar)
+  ['g-daje-202-121', 'g-daje-202-177'], // Kl. 8/9: wie 041|192
+  ['g-daje-202-137', 'g-daje-202-167'], // Kl. 8/9 (Dialog zweier Mitschüler): echter Text im Kl.-8-Profil fehlt
+  ['g-daje-202-145', 'g-daje-202-167'], // Kl. 8/9: wie 137|167
+  ['g-daje-202-166', 'g-daje-202-187'], // Kl. 8/9: wie 081|166
+  ['g-daje-202-167', 'g-daje-202-168'], // Kl. 8/9: wie 137|167
+  ['g-daje-202-181', 'g-daje-202-189'], // Kl. 8/9 (aggettivi ↔ avverbi in -mente): echter A2-Text mit genug -mente-Adverbien noch nicht gefunden
 ];
 {
   const satz = new Map();
@@ -235,7 +226,7 @@ const OFFEN = [
 {
   const FX24 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'rest24-quellen.json'), 'utf8'));
   const ids24 = Object.keys(FX24).filter(k => k.startsWith('g-'));
-  ok(ids24.length >= 2, 'Build 24: Pakete mit Fixture (' + ids24.length + ')');
+  ok(ids24.length >= 20, 'Build 24: Pakete mit Fixture (' + ids24.length + ')');
   for (const id of ids24) {
     const p = byId(id), F = FX24[id];
     const s = p.sources.find(x => x.kind === 'external');
