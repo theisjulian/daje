@@ -15496,3 +15496,105 @@ html.ex-kopf-an:has(body.in-uebung) { scroll-padding-top: calc(env(safe-area-ins
   /* Nur diese eine Aufgabe: Korrigieren hätte nichts zu prüfen – keine Leiste ohne Funktion */
   :root[data-skin] body.in-uebung .lesson-page #listening-form:has(.oa-handy):not(:has(fieldset.q ~ fieldset.q)) > .checkbar { display: none !important; }
 }
+
+/* ===== Build 14 · Unterricht (7k-b14-unterricht): Beamer-Schrift nach Bildgröße, Fehler-Runde, Sitzung am Laptop ===== */
+/* U14-03: Die Beamer-Stufe wird mit der Bildgröße multipliziert (shell.js); der Inhalt ist dann bei jeder Auflösung
+   etwa 730 px breit. Zwei Spalten passen dort nie: immer eine ruhige Spalte, Merkkasten zu Beginn eingeklappt. */
+html.is-beamer .listening-layout { grid-template-columns: minmax(0, 1fr) !important; max-width: 980px; margin-inline: auto; }
+html.is-beamer .listening-layout > .l-side { position: static; max-height: none; overflow: visible; }
+html.is-beamer #main { max-width: calc(1600px / var(--beamer-zoom, 1.75)); }
+/* U14-05: Sprung zur Aufgabe lässt oben Platz für die Beamer-Leiste */
+html.is-beamer #main :is(#listening-form fieldset.q, .l-side) { scroll-margin-top: calc(84px / var(--beamer-zoom, 1.75)); }
+/* U14-02: abgegeben, aber ohne automatische Prüfung (offene Antworten, Sprachmittlung): neutral, nicht rot */
+.kl-steps li.self,
+.kl-key i.self { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--label); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--blue) 60%, var(--label)); }
+.kl-c.self { background: color-mix(in srgb, var(--blue) 12%, transparent); }
+.kl-steps li.is-zusatz { opacity: 0.85; outline: 1.5px dashed color-mix(in srgb, var(--label) 40%, transparent); outline-offset: -2px; }
+/* U14-07/U14-11/U14-12: „Öffnen“/„Zeigen“ je Übung, Stufe, Zusatz */
+.kl-ov-t { position: relative; }
+.kl-ov-t > b { display: inline; margin-right: 6px; }
+.kl-ov-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 99px; background: var(--fill); font-size: 0.78rem; font-weight: 650; color: var(--label); vertical-align: 1px; }
+.kl-ov .kl-to-ex { display: inline-flex; min-height: 32px; padding: 2px 8px; font-size: 0.85rem; vertical-align: 1px; }
+.kl-hard-task { position: relative; }
+.kl-hard-task > .kl-to-ex { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: -2px 0 6px; padding: 2px 8px; font-size: 0.88rem; }
+.kl-stufe { margin-left: 6px; padding: 0 6px; border-radius: 99px; background: var(--fill); font-size: 0.72rem; font-weight: 650; color: var(--label); white-space: nowrap; }
+.kl-ov li.is-zusatz .kl-ov-bar i { background: color-mix(in srgb, var(--blue) 45%, var(--fill-2, #ddd)); }
+/* U14-09: ein klarer Schalter „Beamer-Ansicht“ (Laptop gespiegelt = Klasse sieht mit) */
+.kl-beamview-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 4px; }
+.kl-beamview-row .button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+.kl-names-rule { flex-basis: 100%; margin: 6px 0 0; color: var(--label); }
+/* U14-08: am Laptop/iPad „Je Übung“ und Fehler vor den Kacheln, ab 1100 px nebeneinander */
+.kl-twin { display: grid; gap: 16px; margin-top: 16px; }
+.kl-twin > .kl-ov-box { padding: 16px 18px; border-radius: 18px; background: var(--glass-solid); border: 1px solid var(--hairline); }
+.kl-twin > .kl-ov-box h2, .kl-twin .kl-hard h2 { font-size: 1.1rem; margin: 0 0 10px; }
+.kl-twin > .kl-hard { margin: 0; }
+@media (min-width: 1100px) {
+  .kl-twin { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+}
+.kl-hard-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.kl-hard-top h2 { margin: 0; }
+.kl-hard-more { margin-top: 10px; }
+.kl-hard-more > summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+/* U14-06: Lösung am Beamer verdeckt; Fehler-Runde als ruhiges Vollbild ohne QR-Code */
+.kl-sol-cover { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border-radius: 10px; border: 2px dashed color-mix(in srgb, var(--label) 45%, transparent); background: transparent; color: var(--label); font: inherit; font-size: 0.85em; font-weight: 650; cursor: pointer; }
+.kl-sol-cover:hover { background: var(--fill); }
+dialog.kl-runde { width: min(1100px, 94vw); max-width: none; max-height: 92vh; padding: clamp(20px, 4vh, 56px) clamp(20px, 4vw, 64px); border-radius: 28px; }
+.kl-runde-in { display: grid; gap: clamp(10px, 2.2vh, 26px); text-align: left; }
+.kl-runde-eyebrow { margin: 0; font-size: clamp(14px, 2vh, 22px); font-weight: 650; color: var(--label-2); }
+.kl-runde-where { margin: 0; font-size: clamp(16px, 2.4vh, 28px); text-transform: uppercase; letter-spacing: 0.05em; color: var(--label-2); }
+.kl-runde-ctx { margin: 0; font-size: clamp(26px, 5.2vh, 64px); line-height: 1.3; font-weight: 600; color: var(--label); }
+.kl-runde-wrong { margin: 0; font-size: clamp(20px, 3.6vh, 44px); color: var(--label); }
+.kl-runde-wrong q { quotes: '«' '»'; font-weight: 700; text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--red) 70%, transparent); text-decoration-thickness: 3px; }
+.kl-runde-ask { margin: 0; padding: 14px 20px; border-radius: 16px; background: var(--fill); font-size: clamp(20px, 3.4vh, 40px); font-weight: 650; color: var(--label); }
+.kl-runde-sol { margin: 0; padding: 14px 20px; border-radius: 16px; border: 3px solid var(--green); font-size: clamp(24px, 4.6vh, 56px); color: var(--label); }
+.kl-runde-sol b { color: color-mix(in srgb, var(--green) 72%, var(--label)); }
+.kl-runde-n { margin: 0; font-size: clamp(16px, 2.4vh, 28px); color: var(--label-2); }
+.kl-runde-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.kl-runde-act .button { min-height: 48px; font-size: clamp(16px, 2.2vh, 24px); }
+.kl-runde-keys { margin: 0; color: var(--label-2); }
+/* U14-14: Timer – letzte Minute rot umrandet, „Zeit ist um“ deutlich (kein Ton) */
+.kl-beam-timer.is-low { box-shadow: inset 0 0 0 2px var(--orange); }
+.kl-beam-timer.is-over, .kl-livebar .kl-timer.is-over { background: var(--label); color: var(--canvas); }
+.kl-beam-timer[hidden] { display: none; }
+/* U14-11: Stufenwahl der Lernenden */
+.hw-stufen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 6px; }
+.hw-stufen > span { font-weight: 650; margin-right: 4px; }
+.hw-stufen .pill { min-height: 44px; padding-inline: 16px; }
+.hw-stufen-hint { flex-basis: 100%; }
+/* U14-13: Fenster „Für Schulleitung und Datenschutz“ */
+dialog.kl-schule { width: min(720px, 94vw); }
+.kl-schule-list { margin: 12px 0 0; display: grid; gap: 10px; }
+.kl-schule-row { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--hairline); }
+.kl-schule-row dt { font-weight: 700; }
+.kl-schule-row dd { margin: 0; line-height: 1.5; }
+@media (max-width: 599px) { .kl-schule-row { grid-template-columns: 1fr; } }
+.kl-schule-link { padding: 0; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+.kl-schule-hint { margin-top: 10px; }
+/* Nachschieben: für alle oder als Zusatz */
+.kl-add-how { border: 0; padding: 0; margin: 4px 0 8px; display: grid; gap: 8px; }
+.kl-add-how legend { font-weight: 700; margin-bottom: 6px; }
+.kl-add-opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--fill); cursor: pointer; }
+.kl-add-opt input { margin-top: 4px; width: 20px; height: 20px; }
+.kl-add-opt span { display: grid; gap: 2px; }
+.kl-add-opt small { color: var(--label-2); }
+/* Ausbau 3: QR-Code der Sitzung auf dem Arbeitsblatt */
+.hb-session { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; padding: 6px 10px; border: 1px solid #bbb; border-radius: 8px; break-inside: avoid; }
+.hb-session-qr { width: 26mm; flex: 0 0 26mm; background: #fff; }
+.hb-session-qr svg { width: 100%; height: auto; display: block; }
+.hb-session p { margin: 0; display: grid; gap: 2px; font-size: 0.9em; }
+.hb-session-url { font-size: 0.85em; word-break: break-all; }
+/* U14-15: QR-Code am Beamer größer, solange noch niemand fertig ist */
+.kl-live.is-beam .kl-beam-join { max-width: 300px; }
+.kl-live.is-beam .kl-beam-join .kl-joinqr { width: 240px; }
+.kl-beam-join .kl-url { overflow-wrap: anywhere; word-break: normal; }
+/* U14-16: blasser Projektor – Flächen und kräftige Ränder statt zarter Tönung */
+html.is-beamer .kl-hard-task ol > li { background: var(--canvas); border: 2px solid color-mix(in srgb, var(--label) 30%, transparent); border-left: 6px solid var(--red); }
+html.is-beamer .kl-ov-bar { background: color-mix(in srgb, var(--label) 22%, var(--canvas)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--label) 45%, transparent); }
+html.is-beamer .kl-live.is-beam .kl-ov-box, html.is-beamer .kl-beam-join { border: 2px solid color-mix(in srgb, var(--label) 28%, transparent); }
+/* U14-19: iPad/Touch – Steuer-Pills mindestens 44 px */
+@media (pointer: coarse) {
+  .kl-controls .pill, .kl-viewbar .pill, .kl-jump .pill, .kl-ov .kl-to-ex, .kl-hard-task > .kl-to-ex, .kl-sol-cover { min-height: 44px; }
+}
+/* U14-18: Die schwebende „Mappe“ verdeckt am Seitenende nicht mehr „In die Mappe“ der letzten Karte */
+html:has(#ws-pill:not([hidden])) { scroll-padding-bottom: 96px; }
+body:has(#ws-pill:not([hidden])) .workspace { padding-bottom: 104px; }

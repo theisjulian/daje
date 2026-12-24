@@ -349,7 +349,24 @@ document.addEventListener('input', e => {
   }
 });
 
+/* Build 14 (U14-20): Einzelne Blätter mit eigener Sitzung: „Blatt 1 verwendet · Blatt 2, 3 noch nicht“ statt „Neue Mappe beginnen“. */
+function wsUsedSheetsHTML() {
+  const list = (wsDraft.usedSheets || []).filter(u => Date.now() - new Date(u.at).getTime() < 30 * 864e5);
+  if (!list.length || wsDraft.used) return '';
+  const used = new Set(list.flatMap(u => u.ids));
+  const idx = wsDraft.sheets.map((s, k) => [s.filter(id => findTask(id)), k + 1]).filter(([s]) => s.length);
+  const yes = idx.filter(([s]) => s.every(id => used.has(id))).map(([, k]) => k);
+  const no = idx.filter(([s]) => !s.every(id => used.has(id))).map(([, k]) => k);
+  if (!yes.length) return '';
+  return `<p class="ws-used ws-used-sheets" role="status"><span>${yes.length === 1 ? 'Blatt ' + yes[0] + ' verwendet' : 'Blätter ' + yes.join(', ') + ' verwendet'}</span>${no.length ? ` · <span class="muted">${no.length === 1 ? 'Blatt ' + no[0] + ' noch nicht' : 'Blätter ' + no.join(', ') + ' noch nicht'}</span>` : ''}</p>`;
+}
 /* ---------- Differenzierung nach Stufe (Build 9, N7) ---------- */
+// Build 14 (U14-11): eine Sitzung mit allen Blättern; der Titelzusatz „· alle Stufen“ schaltet bei Lernenden die Stufenwahl ein.
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('[data-ws-alle-stufen]') || typeof klLinkDialog !== 'function') return;
+  const t = (wsDraft.title || 'Aufgaben für die Stunde').replace(/\s*·\s*alle Stufen\s*$/i, '');
+  klLinkDialog(wsAll().filter(id => findTask(id)), t + ' · alle Stufen');
+});
 const WS_STUFE = { leicht: 1, mittel: 2, schwer: 3 };
 const wsStufeOf = id => WS_STUFE[findTask(id)?.grammar?.difficulty] || 0;
 // „Stufe 2 · mittel“, wenn alle Grammatikübungen eines Blatts dieselbe Stufe haben (Hörübungen zählen nicht mit)
@@ -421,13 +438,15 @@ function wsComposer() {
     <p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder ein Klassenlink.</p>
     ${n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · <span>${plural(wsKnown().reduce((t, id) => t + wsUnitCount(findTask(id)), 0), 'Teilaufgabe', 'Teilaufgaben')}</span> · ${langs.map(l => esc(portalLang(l))).join(', ')}${kl ? ` · <span>${esc(kl)}</span>` : ''}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : kl.includes('+') ? ' <span class="kl-warn">Achtung: Übungen für mehrere Klassen</span>' : ''}</p>` : ''}
     ${used}
+    ${n && wsDraft.sheets.length > 1 && wsStufen() > 1 ? '<p class="small muted ws-diff-hint">Für alle Stufen genügt eine Sitzung mit einem QR-Code: Lernende wählen dort ihre Stufe, die Übersicht zeigt die Stufe je Person. Oder je Blatt ein eigener Link.</p>' : ''}
+    ${wsUsedSheetsHTML()}
     ${n && wsDraft.sheets.length === 1 && wsStufen() > 1 ? '<p class="ws-diff"><button class="button secondary" data-ws-stufen>Nach Stufe auf Blätter verteilen</button><span class="small muted">Je Stufe ein Blatt mit eigenem Klassenlink, z. B. für Basis und Plus.</span></p>' : ''}
     ${wsQuickHTML(!n)}
     ${oldHTML}
     <div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsRuleWarnHTML()}</div>
     ${wsUndo && (!n || wsUndoSplit) ? `<p class="ws-undo" role="status"><span>${wsUndoSplit ? 'Nach Stufe auf Blätter verteilt.' : 'Die Mappe ist geleert.'}</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : ''}
     <div class="ws-sheets">${sheets}</div>
-    <div class="ws-bar"><button class="button secondary" data-ws-new>+ Neues Blatt</button><span class="ws-sp"></span>${n ? '<button class="quiet danger" data-ws-clear>Alles leeren</button><button class="button secondary" data-ws-link>' + (wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 ? 'Klassenlink (alle Blätter)' : 'Klassenlink') + '</button><button class="button secondary" data-ws-print="1">Lösungsblatt</button><button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>' : ''}</div>`;
+    <div class="ws-bar"><button class="button secondary" data-ws-new>+ Neues Blatt</button><span class="ws-sp"></span>${n ? '<button class="quiet danger" data-ws-clear>Alles leeren</button>' + (wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 && wsStufen() > 1 ? '<button class="button secondary" data-ws-alle-stufen>Eine Sitzung, alle Stufen</button>' : '<button class="button secondary" data-ws-link>' + (wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 ? 'Klassenlink (alle Blätter)' : 'Klassenlink') + '</button>') + '<button class="button secondary" data-ws-print="1">Lösungsblatt</button><button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>' : ''}</div>`;
   if (!d.open) {
     d.showModal();
     d.addEventListener('close', () => ((wsUndo = null), (wsUndoSplit = false), (wsQuickFlow = false)), { once: true });
@@ -542,7 +561,7 @@ document.addEventListener('click', e => {
     wsUndoSplit = false;
     wsUndo = JSON.parse(JSON.stringify(wsDraft));
     wsArchive('leer');
-    wsDraft = { title: '', sheets: [[]], rule: wsDraft.rule, ruleSet: wsDraft.ruleSet };
+    wsDraft = { title: '', sheets: [[]], rule: wsDraft.rule, ruleSet: wsDraft.ruleSet, sessionQr: wsDraft.sessionQr };
     wsSave();
     return wsComposer();
   }
@@ -550,7 +569,7 @@ document.addEventListener('click', e => {
     wsUndoSplit = false;
     wsUndo = JSON.parse(JSON.stringify(wsDraft));
     wsArchive('neu');
-    wsDraft = { title: '', sheets: [[]], rule: wsDraft.rule, ruleSet: wsDraft.ruleSet };
+    wsDraft = { title: '', sheets: [[]], rule: wsDraft.rule, ruleSet: wsDraft.ruleSet, sessionQr: wsDraft.sessionQr };
     wsSave();
     toast('Neue Mappe begonnen. Die bisherige liegt unter „Frühere Mappen“.');
     return wsComposer();
@@ -595,6 +614,11 @@ document.addEventListener('change', e => {
     if (w) w.hidden = !t.checked;
   }
   if (t.matches?.('input[data-ws-mode]')) wsPrint(Number(t.value));
+  if (t.matches?.('input[data-ws-opt="sqr"]')) {
+    wsDraft.sessionQr = t.checked;
+    wsSave();
+    wsPrint(docCurrent.solutions);
+  }
   if (t.matches?.('input[data-ws-opt="rule"]')) {
     wsDraft.rule = t.checked;
     wsDraft.ruleSet = true;
@@ -636,7 +660,17 @@ function hbExHTML(x, q, L) {
   const sc = typeof selbstcheckHTML === 'function' ? selbstcheckHTML(x, q, { lesen: true, blatt: L === 'de' ? 'de' : L === 'it' ? 'it' : '' }) : '';
   return sc ? `<div class="hb-ex hb-sc-list">${sc}</div>` : `<p class="hb-ex">${rich(visibleText(q.explanation))}</p>`;
 }
-function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
+/* Build 14 (Ausbau 3): Läuft für diese Mappe eine Klassensitzung (Code aus klCreate, höchstens 30 Tage alt), trägt das
+   Aufgabenblatt oben den QR-Code der Sitzung – Papier und iPad in einer Stunde, Abwesende haben Blatt und Link. */
+const wsSession = () => {
+  const u = wsDraft.used;
+  return u && u.code && Date.now() - new Date(u.at).getTime() < 30 * 864e5 && typeof klLink === 'function' ? u : null;
+};
+const WS_SESSION_TXT = {
+  de: ['Klassensitzung', 'QR-Code scannen: dieselben Aufgaben auf dem Tablet, Ergebnisse gehen an deine Lehrkraft.'],
+  it: ['Lezione in classe', 'Scansiona il codice QR: gli stessi esercizi sul tablet, i risultati arrivano all’insegnante.']
+};
+function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = {}) {
   const lists = sheets.map(s => s.map(id => (typeof id === 'string' ? findTask(id) : id)).filter(Boolean)).filter(s => s.length);
   const all = lists.flat();
   if (!all.length) return '<div class="hb"><p>Keine Übungen.</p></div>';
@@ -699,6 +733,7 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true } = {}) {
   <h1>${esc(plainRich(title || (all.length === 1 ? all[0].title : w[0])))}</h1>
   <div class="hb-meta"><span>${esc(L === 'de' ? portalLang(lang) : { it: 'Italiano', en: 'English', fr: 'Français', es: 'Español' }[lang] || portalLang(lang))}</span><span>${esc(levels)}</span></div>
   ${sol ? '' : `<table class="hb-id"><tr><td>${esc(t.name)}</td><td>${esc(t.cls)}</td><td>${esc(t.date)}</td></tr></table>`}
+  ${!sol && session && typeof qrSVG === 'function' ? `<div class="hb-session"><div class="hb-session-qr">${qrSVG(klLink(session.code), 'QR-Code zur Klassensitzung')}</div><p><b>${esc((WS_SESSION_TXT[L] || WS_SESSION_TXT.de)[0])}</b><span>${esc((WS_SESSION_TXT[L] || WS_SESSION_TXT.de)[1])}</span><span class="hb-session-url">${esc(klLink(session.code).replace(/^https?:\/\//, ''))}</span></p></div>` : ''}
   ${sol === 2 ? key : `<ol class="hb-list">${body}</ol>`}
   <footer class="hb-src"><b>${esc(t.src)}</b> ${sources.map(esc).join(' · ')}</footer>
   ${docFooter()}</div>`;
@@ -710,9 +745,9 @@ function wsPrint(sol) {
   const side =
     dlgBlock('Ausgabe', dlgSeg('data-ws-mode', 'ws-mode', [[0, 'Aufgabenblatt'], [1, 'Lösungen'], [2, 'Kurzer Schlüssel']], sol)) +
     dlgBlock('Sprache der Anweisungen', dlgSeg('data-instr="pref"', 'instr', [['target', 'Zielsprache'], ['de', 'Deutsch']], instrPref)) +
-    dlgBlock('Zusätze', `<label class="dlg-check"><input type="checkbox" data-ws-opt="rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label><button class="button secondary" data-ws-open="1">Zusammenstellung ändern</button>`) +
+    dlgBlock('Zusätze', `<label class="dlg-check"><input type="checkbox" data-ws-opt="rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsSession() ? `<label class="dlg-check"><input type="checkbox" data-ws-opt="sqr" ${wsDraft.sessionQr !== false ? 'checked' : ''}><span>QR-Code der Klassensitzung <small class="muted">(${esc(wsSession().title || '')})</small></span></label>` : ''}<button class="button secondary" data-ws-open="1">Zusammenstellung ändern</button>`) +
     dlgBlock('Design', dlgDesigns()) + dlgBlock('Schrift', dlgFonts()) + dlgBlock('Farbe', dlgAccents());
-  dlgShow({ title: wsDraft.title || 'Arbeitsblatt', side, paper: wsSheetHTML(wsDraft.sheets, sol, { title: wsDraft.title, rule: wsDraft.rule }) });
+  dlgShow({ title: wsDraft.title || 'Arbeitsblatt', side, paper: wsSheetHTML(wsDraft.sheets, sol, { title: wsDraft.title, rule: wsDraft.rule, session: wsDraft.sessionQr !== false ? wsSession() : null }) });
 }
 /* Einzelne Grammatikübung (Material und Druck): gleiches Layout wie die Mappe. */
 {

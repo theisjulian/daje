@@ -548,6 +548,9 @@ async function step(name, fn) {
       openListening('g-ecco1-artikel-sg-l1');
       document.getElementById('beamer-open').click();
       await new Promise(r => setTimeout(r, 300));
+      // Build 14 (U14-05): der Beamer springt zur Aufgabe; geprüft wird der Seitenanfang
+      scrollTo(0, 0);
+      await new Promise(r => setTimeout(r, 50));
       const bar = document.querySelector('.beamer-bar').getBoundingClientRect();
       const back = document.querySelector('#main .back, #main [data-portal="back"], #main .crumb, #main a, #main button').getBoundingClientRect();
       return { bar: bar.bottom, back: back.top };

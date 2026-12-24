@@ -377,7 +377,7 @@ const LEGAL = {
 const LEGAL_PRIVACY = [
   ['Ohne Anmeldung', 'Alles bleibt auf deinem Gerät', 'Lernstand, Merkliste, Einstellungen und eigene Übungen speichert daje im Speicher deines Browsers. Davon wird nichts übertragen.'],
   ['Mit Konto', 'Server in der EU', 'Das Konto läuft über Supabase (Rechenzentrum Frankfurt). Gespeichert werden E-Mail-Adresse, Passwort (verschlüsselt), Vor- und Nachname, Rolle und Sprache der E-Mails sowie eine Kopie deines Lernstands, damit er auf allen Geräten gleich ist. Bei Lehrkräften kommt der Antrag auf Freischaltung dazu (Name, E-Mail-Adresse, Schule).'],
-  ['Klassensitzungen', 'Nur die Lehrkraft sieht Ergebnisse', 'Wer einer Sitzung beitritt, gibt nur einen Namen ein, ein Konto ist nicht nötig. Übertragen werden Antworten und Ergebnisse der Aufgaben dieser Sitzung. Sehen kann sie nur die Lehrkraft. Sitzungen laufen nach 30 Tagen ab und werden dann mit allen Antworten automatisch gelöscht; die Lehrkraft kann sie jederzeit früher löschen.'],
+  ['Klassensitzungen', 'Nur die Lehrkraft sieht Ergebnisse', 'Wer einer Sitzung beitritt, gibt nur einen Namen ein, ein Konto ist nicht nötig. Übertragen werden Eingaben in Lücken und Sätzen und die Ergebnisse der Aufgaben dieser Sitzung; längere Texte aus offenen Aufgaben bleiben auf dem Gerät. Sehen kann sie nur die Lehrkraft. Sitzungen laufen nach 30 Tagen ab und werden dann mit allen Antworten automatisch gelöscht; die Lehrkraft kann sie jederzeit früher löschen.'],
   ['Videos und Audio', 'Erst beim Abspielen', 'YouTube-Videos laden erst, wenn du auf Abspielen tippst, im erweiterten Datenschutzmodus (youtube-nocookie.com). Ab dann gelten die Regeln von YouTube. Aufnahmen und Links anderer Anbieter laden ebenfalls erst beim Abspielen oder Öffnen.'],
   ['KI-Aufträge', 'daje sendet nichts an KI-Dienste', 'Du kopierst einen Auftrag und fügst ihn selbst bei einem Dienst deiner Wahl ein; dort gelten dessen Regeln. Gib dort keine persönlichen Daten ein. Beim Import eigener Hörübungen sucht daje bei Openverse ein frei lizenziertes Titelbild; übertragen wird nur der Suchbegriff.'],
   ['Kein Tracking', 'Keine Werbung, keine Analyse', 'daje nutzt keine Analyse-, Werbe- oder Tracking-Dienste und setzt keine Cookies. Schriften liegen in der App. Damit daje auch ohne Netz läuft, speichert der Browser die Dateien der App (Service Worker), keine Daten anderer Anbieter.'],
@@ -1133,7 +1133,7 @@ document.addEventListener('click', e => {
       const gram = typeof findTask === 'function' && findTask(openedListening)?.kind === 'grammar';
       if ($('share-title')) $('share-title').textContent = 'Übung teilen';
       if ($('share-lead')) $('share-lead').textContent = gram ? 'Der Link öffnet diese Grammatikübung. Antworten und Notizen werden nicht übertragen.' : 'Der Link öffnet diese Hörübung. Antworten und Notizen werden nicht übertragen.';
-      $('copy-result').textContent = typeof isTeacher === 'function' && isTeacher() ? 'Für die Klasse mit Übersicht, wer fertig ist: „Link für die Klasse“ in der Übung.' : '';
+      $('copy-result').textContent = typeof isTeacher === 'function' && isTeacher() ? 'Für die Klasse mit Übersicht, wer fertig ist: „Mit Klasse teilen“ in der Übung.' : '';
       const sq = $('share-qr');
       sq.innerHTML = typeof qrSVG === 'function' ? qrSVG(u.href, gram ? 'QR-Code zur Grammatikübung' : 'QR-Code zur Hörübung') : '';
       sq.hidden = !sq.innerHTML;
