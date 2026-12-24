@@ -410,3 +410,56 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   assert.equal(rd.value.questions[0].answerLanguage, undefined);
   console.log('Textsprache und Antwortsprache im Vertrag passed.');
 }
+
+// Build 13 (echte Texte): Jeder Lesetext ist entweder ein echter, offen lizenzierter Text mit Quelle oder ehrlich als
+// „Übungstext (eigener Text)“ gekennzeichnet (reading.origin „own“). Ersetzte Pakete behalten ihre ID.
+{
+  const ERSETZT13 = ['g-daje-b1b2-014', 'g-daje-b1b2-067', 'g-daje-b1b2-068', 'g-daje-b1b2-086', 'g-daje-b1b2-087', 'g-daje-b1b2-091',
+    'g-daje-b1b2-107', 'g-daje-b1b2-109', 'g-daje-b1b2-122', 'g-daje-b1b2-127', 'g-daje-b1b2-133', 'g-daje-b1b2-138', 'g-daje-b1b2-139',
+    'g-daje-b1b2-175', 'g-daje-b1b2-176', 'g-daje-b1b2-182', 'g-daje-b1b2-187', 'g-daje-b1b2-189', 'g-daje-b1b2-196', 'g-daje-b1b2-198',
+    'g-daje-b1b2-113', 'g-daje-b1b2-119', 'g-daje-b1b2-131', 'g-daje-b1b2-150', 'g-daje-b1b2-162', 'g-daje-b1b2-173'];
+  let eigen = 0, echt = 0;
+  const textQuelle = x => (x.sources || []).find(s => s.kind === 'external' && s.rights === 'cleared' && /^(Text|Ausgangstext)\b/.test(s.citation));
+  for (const kind of ['grammar', 'listening', 'vocabulary']) {
+    const dir = '../grundstock/' + kind;
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
+      const x = JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8'));
+      if (!x.reading) continue;
+      const q = textQuelle(x);
+      if (x.reading.origin === 'own') {
+        eigen++;
+        assert.ok(!q, x.id + ': eigener Übungstext darf keine fremde Textquelle behaupten');
+      } else {
+        echt++;
+        assert.ok(q, x.id + ': Lesetext ohne Textquelle muss als eigener Übungstext gekennzeichnet sein');
+        assert.match(q.citation, /creativecommons\.org\/licenses\//, x.id + ': Lizenz-Link');
+        assert.match(q.citation, /gekürzt|bearbeitet/i, x.id + ': Änderungen gekennzeichnet');
+        if (/wikipedia\.org/.test(q.url || '')) assert.match(q.url, /oldid=\d+/, x.id + ': feste Version');
+      }
+    }
+  }
+  for (const id of ERSETZT13) {
+    const x = JSON.parse(fs.readFileSync('../grundstock/grammar/' + id + '.json', 'utf8'));
+    assert.equal(x.reading.origin, undefined, id + ': kein „eigener Text“ mehr');
+    const q = textQuelle(x);
+    assert.match(q.citation, /^Text nach: /, id + ': „nach:“');
+    assert.match(q.citation, /[Bb]earbeitet .*für die Übung \(daje\)/, id + ': Bearbeitung benannt');
+    assert.match(q.citation, /CC BY-SA 4\.0/, id + ': Lizenz');
+    assert.match(q.citation, /steht unter derselben Lizenz/, id + ': Weitergabe unter gleichen Bedingungen');
+    assert.match(q.citation, /Versionsgeschichte \(https:/, id + ': Autorinnen und Autoren über die Versionsgeschichte');
+    assert.match(x.reading.title, /\(nach Wikipedia, bearbeitet\)$/, id + ': Titel nennt Bearbeitung');
+    assert.equal(x.reviewStatus, 'unchecked', id + ': noch nicht fachlich geprüft');
+    assert.ok(!/'/.test(x.reading.text), id + ': typografische Apostrophe');
+    const flat = x.reading.text.replace(/\s+/g, ' ');
+    for (const qq of x.questions) if (qq.evidence) assert.ok(flat.includes(qq.evidence.replace(/\s+/g, ' ')), id + '/' + qq.id + ': Beleg steht wörtlich im Text');
+    assert.equal(validatePackage(x).ok, true, id + ': Vertrag');
+  }
+  const base = JSON.parse(fs.readFileSync('../grundstock/grammar/g-daje-b1b2-001.json', 'utf8'));
+  assert.equal(base.reading.origin, 'own');
+  assert.equal(validatePackage(base).value.reading.origin, 'own', 'origin „own“ bleibt erhalten');
+  const falsch = JSON.parse(JSON.stringify(base)); falsch.reading.origin = 'echt';
+  assert.equal(validatePackage(falsch).ok, false, 'unbekannte Herkunft abgelehnt');
+  assert.ok(eigen >= 70 && echt >= 30, 'Zählung eigen ' + eigen + ' / echt ' + echt);
+  console.log('Lesetexte: ' + echt + ' echte (Quelle + Lizenz), ' + eigen + ' als „Übungstext (eigener Text)“ gekennzeichnet; ' + ERSETZT13.length + ' in Build 13 ersetzt passed.');
+}

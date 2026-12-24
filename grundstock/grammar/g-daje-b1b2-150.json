@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-150",
- "title": "La prima sera alla residenza",
+ "title": "Dormire in ostello",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · La prima sera alla residenza · livello difficile.",
+ "description": "Strutture di base: ripasso e applicazione · Dormire in ostello · livello difficile.",
  "topics": [
   "Strutture di base: ripasso e applicazione",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Ostello della gioventù“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. April 2026, Version 150247066: https://it.wikipedia.org/w/index.php?title=Ostello_della_giovent%C3%B9&oldid=150247066, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Ostello_della_giovent%C3%B9&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“ und „Descrizione“, gekürzt, Sätze vereinfacht, Verweiswörter für die Übung eingebaut. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Ostello_della_giovent%C3%B9&oldid=150247066",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Ostello_della_giovent%C3%B9&oldid=150247066",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Ostello della gioventù",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-04-16"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,54 +59,79 @@
   {
    "id": "q1r1",
    "type": "open_answer",
-   "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\ngli ospiti",
-   "modelAnswer": "Le persone che soggiornano nella residenza.",
-   "lines": 3,
-   "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „gli ospiti“"
+   "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\ni suoi spazi → suoi",
+   "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „i suoi spazi“ → suoi",
+   "modelAnswer": "Suoi = dell’ostello: gli spazi dell’ostello.",
+   "lines": 3
   },
   {
    "id": "q1r2",
    "type": "open_answer",
-   "prompt": "lo avremmo usato",
-   "promptHelp": "Auf wen oder was verweist „lo avremmo usato“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Lo = il frigorifero.",
+   "prompt": "Chi ci dorme → ci",
+   "promptHelp": "„Chi ci dorme“ → ci",
+   "modelAnswer": "Ci = nell’ostello.",
    "lines": 3
   },
   {
    "id": "q1r3",
    "type": "open_answer",
-   "prompt": "le potevamo scegliere",
-   "promptHelp": "Auf wen oder was verweist „le potevamo scegliere“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Le = le stoviglie.",
+   "prompt": "Le gestivano → Le",
+   "promptHelp": "„Le gestivano“ → Le",
+   "modelAnswer": "Le = le strutture per i viandanti e i pellegrini del Medioevo.",
    "lines": 3
   },
   {
    "id": "q1r4",
    "type": "open_answer",
-   "prompt": "Gli ho raccontato",
-   "promptHelp": "Auf wen oder was verweist „Gli ho raccontato“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Gli = ai miei amici (a loro): «ho scritto ai miei amici. Gli ho raccontato del viaggio».",
+   "prompt": "l’ospitalità che offrivano → che",
+   "promptHelp": "„l’ospitalità che offrivano“ → che",
+   "modelAnswer": "Che = l’ospitalità (complemento oggetto di «offrivano»; soggetto: le strutture).",
    "lines": 3
   },
   {
    "id": "q1r5",
    "type": "open_answer",
-   "prompt": "le interessava",
-   "promptHelp": "Auf wen oder was verweist „le interessava“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Le = alla sorella.",
+   "prompt": "che durante le vacanze estive non venivano usate → che",
+   "promptHelp": "„che … non venivano usate“ → che",
+   "modelAnswer": "Che = le aule scolastiche.",
    "lines": 3
   },
   {
    "id": "q1r6",
    "type": "open_answer",
-   "prompt": "mi ha offerto",
-   "promptHelp": "Auf wen oder was verweist „mi ha offerto“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Mi = alla narratrice.",
+   "prompt": "Dopo questa prima esperienza",
+   "promptHelp": "„Dopo questa prima esperienza“",
+   "modelAnswer": "La trasformazione delle aule in camerate nel 1909.",
+   "lines": 3
+  },
+  {
+   "id": "q1r7",
+   "type": "open_answer",
+   "prompt": "lo aprì → lo",
+   "promptHelp": "„lo aprì“ → lo",
+   "modelAnswer": "Lo = il primo «Ostello per la Gioventù».",
+   "lines": 3
+  },
+  {
+   "id": "q1r8",
+   "type": "open_answer",
+   "prompt": "ne riunisce circa 4.000 → ne",
+   "promptHelp": "„ne riunisce circa 4.000“ → ne",
+   "modelAnswer": "Ne = di ostelli: riunisce circa 4.000 ostelli.",
+   "lines": 3
+  },
+  {
+   "id": "q1r9",
+   "type": "open_answer",
+   "prompt": "Vi pernottano → Vi",
+   "promptHelp": "„Vi pernottano“ → Vi",
+   "modelAnswer": "Vi = negli ostelli.",
    "lines": 3
   }
  ],
  "reading": {
-  "text": "Sono arrivata alla residenza con una valigia e uno zaino troppo pesante. L’ingresso era aperto, ma la reception era vuota. Sul banco c’era un foglio: invitava gli ospiti a chiamare il numero interno. Ho aspettato qualche minuto, poi è arrivata un’addetta con due chiavi.\nMi ha accompagnata al secondo piano e mi ha mostrato la cucina della residenza. «Questi ripiani sono tuoi; gli altri sono nostri», ha spiegato la ragazza che abitava nella stanza accanto. Il frigorifero era piccolo: lo avremmo usato in quattro. Le stoviglie, invece, erano numerose e le potevamo scegliere liberamente.\nPrima di dormire ho scritto ai miei amici. Gli ho raccontato del viaggio: Paolo voleva sapere tutto. A mia sorella ho mandato una foto; le interessava soprattutto la finestra. Dava su un cortile pieno di biciclette.\nNon conoscevo ancora nessuno e temevo di disturbare. Tuttavia sono tornata in cucina a prendere dell’acqua. La mia vicina stava preparando una tisana e mi ha offerto una tazza. Abbiamo parlato dei nostri corsi e delle cose che ci mancavano. Quando sono rientrata in camera, il posto sembrava già meno estraneo.",
-  "title": "La prima sera alla residenza"
- }
+  "title": "L’ostello (nach Wikipedia, bearbeitet)",
+  "text": "L’ostello è una struttura simile a un albergo, ma con una particolarità: i suoi spazi vengono di solito condivisi con altri ospiti. Le stanze hanno spesso più letti, quasi sempre letti a castello, e anche le docce, la cucina e il salotto sono in comune. Chi ci dorme paga poco e spesso trova tra gli ospiti un’atmosfera familiare e solidale.\n\nGià nel Medioevo, lungo le vie di comunicazione più importanti, sorsero numerose strutture per i viandanti e soprattutto per i pellegrini. Le gestivano ordini religiosi o cavallereschi e, per l’ospitalità che offrivano, le chiamavano ospizi od ospitali.\n\nL’ostello moderno, invece, nacque da un’idea del maestro Richard Schirrmann. Nel 1909 trasformò in camerate le aule scolastiche, che durante le vacanze estive non venivano usate. Dopo questa prima esperienza, nel 1912 creò il primo «Ostello per la Gioventù»: lo aprì nel castello ristrutturato di Altena, in Germania.\n\nOggi molti ostelli fanno parte di Hostelling International, un’organizzazione senza fine di lucro che ne riunisce circa 4.000 in più di 80 paesi. Vi pernottano soprattutto giovani, ma anche persone di ogni età."
+ },
+ "reviewStatus": "unchecked"
 }

@@ -14,14 +14,34 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Accademia della Crusca: Parole nuove (Einführung zur Rubrik, 23.04.2012). accademiadellacrusca.it, abgerufen am 22.12.2026. Eigener Text, Rahmenhandlung frei erfunden.",
-   "url": "https://accademiadellacrusca.it/it/contenuti/titolo/7092",
-   "rights": "cleared"
+   "citation": "Text nach: Voce „Neologismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 19. Dezember 2026, Version 153892370: https://it.wikipedia.org/w/index.php?title=Neologismo&oldid=153892370, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Neologismo&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus allen Abschnitten, gekürzt, Sätze vereinfacht, Konjunktivformen für die Übung eingebaut. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Neologismo&oldid=153892370",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Neologismo&oldid=153892370",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Neologismo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-19"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Accademia della Crusca“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 14. Dezember 2026, Version 153820219: https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&oldid=153820219, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&action=history). Bearbeitet und vereinfacht für die Übung (daje): zwei Angaben (Gründung 1583, Gruppe „Incipit“ seit 2015) in eigenen Sätzen. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&oldid=153820219",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Accademia_della_Crusca&oldid=153820219",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Accademia della Crusca",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-14"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -52,14 +72,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Classifica le forme verbali evidenziate nel loro contesto: indica infinito, modo e tempo.\n1. «debba»\n2. «sia»\n3. «dia»\n4. «indichi»\n5. «rimanga»\n6. «la adottino»",
-   "modelAnswer": "1. dovere — congiuntivo presente (dopo «pensano che»)\n2. essere — congiuntivo presente (dopo «dimostrare che»)\n3. dare — congiuntivo presente (dopo «teme che»)\n4. indicare — congiuntivo presente (dopo «chiede che»)\n5. rimanere — congiuntivo presente (dopo «è possibile che»)\n6. adottare — congiuntivo presente, con pronome «la» (dopo «è altrettanto possibile che»)",
+   "prompt": "Classifica le forme verbali nel loro contesto: indica infinito, modo e tempo, e la parola o l’espressione che richiede il congiuntivo.\n1. «sia»\n2. «si adatti»\n3. «rimanga»\n4. «la accetti»\n5. «ritardino»\n6. «seguano»",
+   "promptHelp": "Bestimme die Verbformen im Zusammenhang: Gib Infinitiv, Modus und Zeitform an und den Ausdruck, der den Konjunktiv verlangt.",
+   "modelAnswer": "1. essere — congiuntivo presente (dopo «Molti pensano che»)\n2. adattarsi — congiuntivo presente (dopo «è importante che»)\n3. rimanere — congiuntivo presente (dopo «è importante … che»)\n4. accettare — congiuntivo presente, con pronome «la» (dopo «è importante … che»)\n5. ritardare — congiuntivo presente (dopo «È possibile che»)\n6. seguire — congiuntivo presente (dopo «Non è detto che»)",
    "lines": 7,
-   "promptHelp": "Bestimme die hervorgehobenen Verbformen in ihrem Zusammenhang: Gib Infinitiv, Modus und Zeitform an."
+   "explanation": "Opinione (pensare che), giudizio (è importante che), possibilità (è possibile che) e dubbio (non è detto che) richiedono il congiuntivo.",
+   "explanationHelp": "Meinung (pensare che), Bewertung (è importante che), Möglichkeit (è possibile che) und Zweifel (non è detto che) verlangen den Konjunktiv."
   }
  ],
  "reading": {
-  "text": "La sezione «Parole nuove» dell’Accademia della Crusca descrive usi linguistici osservati nei mezzi di comunicazione e segnalati dai lettori. Una creazione individuale non diventa automaticamente una parola condivisa: contano la diffusione e la continuità dell’uso. La presenza di una scheda non equivale a un’approvazione ufficiale.\nIn una classe, l’insegnante scrive alla lavagna una parola inventata dagli studenti. Alcuni dicono che è già italiana perché tutti la capiscono. Altri pensano che debba comparire prima in un dizionario. La discussione sembra bloccata, finché una ragazza domanda: «Di quale gruppo stiamo parlando quando diciamo tutti?». La domanda cambia il lavoro. Capire una parola in classe non significa sapere se viene usata altrove.\nGli studenti preparano tre schede. Nella prima annotano una creazione scherzosa, comprensibile soltanto agli amici. Nella seconda raccolgono un termine già esistente che ha acquistato un significato nuovo. Nella terza osservano un prestito da un’altra lingua. Non cercano di dimostrare che una categoria sia migliore delle altre. Vogliono capire quali esigenze esprimano le parole e in quali situazioni compaiano.\nUn gruppo sostiene che il dizionario registra parole usate da molte persone. Un altro teme che una ricerca online dia risultati ingannevoli: cento copie dello stesso messaggio non sono cento esempi indipendenti. L’insegnante è d’accordo sul problema e chiede che ogni gruppo indichi la provenienza degli esempi. Nessuno deve raccogliere conversazioni private o nomi di compagni senza consenso.\nAlla fine non viene eletta la parola più bella. Ogni gruppo presenta un dubbio: forse il termine durerà, forse scomparirà, forse cambierà significato. Gli studenti sanno che la lingua cambia, ma non possono prevedere ogni cambiamento. È possibile che un’espressione rimanga limitata a un ambiente; è altrettanto possibile che altre persone la adottino per una ragione nuova.\nIl laboratorio si conclude con una proposta: conservare le schede e rileggerle dopo un anno. Non per assegnare un premio a chi aveva indovinato, ma per confrontare le ipotesi con gli usi effettivi. Una lingua non è un elenco immobile né una gara in cui vince chi inventa di più. Osservarla richiede curiosità e attenzione alle persone che la parlano.\nPer la presentazione finale, ogni scheda distingue inoltre una definizione da un esempio. La definizione prova a spiegare il significato; l’esempio mostra un uso in una situazione precisa. Gli studenti si scambiano le schede e verificano se un lettore esterno riesca a comprenderle. Quando una spiegazione contiene un’altra parola poco chiara, la riscrivono. Il lavoro non produce un dizionario completo: offre un piccolo esercizio di osservazione, con fonti dichiarate e limiti visibili. Anche chi non ama inventare parole può partecipare controllando gli esempi e formulando domande.",
-  "title": "Chi decide se una parola esiste?"
- }
+  "title": "Le parole nuove (nach Wikipedia, bearbeitet)",
+  "text": "Un neologismo è una parola nuova in una lingua. Il termine viene dal francese néologisme e, prima ancora, dal greco neos-logos, cioè «nuova parola». La neologia è uno dei principali modi in cui una lingua si rinnova: le parole nuove servono a dare un nome a invenzioni, fenomeni e scoperte recenti.\n\nEsistono tipi diversi. Alcune parole nascono da termini già presenti nella lingua, con suffissi, prefissi o composizione. Altre arrivano da lingue straniere: in questo caso si parla di prestiti. A volte invece una parola già in uso riceve un significato nuovo, come navigare su Internet o chiocciola per il simbolo @. I neologismi che durano poco si chiamano occasionalismi.\n\nSpesso i neologismi diventano popolari attraverso i mezzi di comunicazione o il passaparola, soprattutto tra i più giovani. Praticamente ogni parola, in qualche periodo, è stata un neologismo.\n\nMa chi decide se una parola nuova resta? Molti pensano che sia il dizionario a deciderlo. In realtà il destino di un neologismo dipende da molti fattori: è importante che la parola si adatti ai suoni e alle forme della lingua, che il fenomeno descritto rimanga attuale e che la maggior parte dei parlanti la accetti. È possibile che i linguisti ritardino l’accettazione, per esempio se non includono la parola nei dizionari. Se però il pubblico continua a usare il termine, questo entra nella lingua nonostante le obiezioni degli esperti.\n\nL’Accademia della Crusca, nata a Firenze nel 1583, è la più antica accademia linguistica del mondo. Dal 2015 un suo gruppo, «Incipit», osserva le parole straniere nuove, soprattutto inglesi, ed esprime pareri: spesso suggerisce un’alternativa in italiano. Non è detto però che i mezzi di comunicazione e il pubblico seguano sempre questi consigli."
+ },
+ "reviewStatus": "unchecked"
 }

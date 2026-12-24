@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-109",
- "title": "Una lettera sulle luci accese (3)",
+ "title": "L’inquinamento luminoso (3)",
  "language": "it",
  "level": "B1",
- "description": "Strutture di base: ripasso e applicazione · Una lettera sulle luci accese (3) · livello difficile.",
+ "description": "Strutture di base: ripasso e applicazione · L’inquinamento luminoso (3) · livello difficile.",
  "topics": [
   "Strutture di base: ripasso e applicazione",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Inquinamento luminoso“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 5. Mai 2026, Version 150554486: https://it.wikipedia.org/w/index.php?title=Inquinamento_luminoso&oldid=150554486, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Inquinamento_luminoso&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und Abschnitt „Descrizione“, gekürzt, Sätze vereinfacht und umgestellt, Verweiswörter (esso, ne, ciò, vi) für die Übung ergänzt; die gesetzliche Definition in «…» wörtlich. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Inquinamento_luminoso&oldid=150554486",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Inquinamento_luminoso&oldid=150554486",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Inquinamento luminoso",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-05-05"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,78 +59,87 @@
   {
    "id": "q1r1",
    "type": "open_answer",
-   "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\nIo non so",
-   "modelAnswer": "Io = la persona che scrive la lettera.",
-   "lines": 3,
-   "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „Io non so“"
+   "prompt": "Indica a chi o a che cosa rinvia ciascuna espressione. Cita anche il contesto, non soltanto la parola isolata.\nlo descrive",
+   "promptHelp": "Gib an, auf wen oder was sich jeder Ausdruck bezieht. Nenne auch den Zusammenhang, nicht nur das einzelne Wort. Ausdruck: „lo descrive“",
+   "modelAnswer": "Lo = l’inquinamento luminoso (la definizione delle leggi lo descrive).",
+   "lines": 3
   },
   {
    "id": "q1r2",
    "type": "open_answer",
-   "prompt": "la nostra classe",
-   "promptHelp": "Auf wen oder was verweist „la nostra classe“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "La classe dell’autore della lettera.",
+   "prompt": "a cui essa è funzionalmente dedicata → essa",
+   "promptHelp": "„a cui essa è … dedicata“ → essa",
+   "modelAnswer": "Essa = la luce: l’area a cui la luce è dedicata.",
    "lines": 3
   },
   {
    "id": "q1r3",
    "type": "open_answer",
-   "prompt": "ci ha spiegato",
-   "promptHelp": "Auf wen oder was verweist „ci ha spiegato“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Ci = agli studenti della classe.",
+   "prompt": "Questa alterazione",
+   "promptHelp": "„Questa alterazione“",
+   "modelAnswer": "L’alterazione della naturale illuminazione notturna, cioè l’inquinamento luminoso.",
    "lines": 3
   },
   {
    "id": "q1r4",
    "type": "open_answer",
-   "prompt": "Questo cambia",
-   "promptHelp": "Auf wen oder was verweist „Questo cambia“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Questo = l’uso di alcuni locali dopo le lezioni.",
+   "prompt": "ne subisce le conseguenze → ne",
+   "promptHelp": "„ne subisce le conseguenze“ → ne",
+   "modelAnswer": "Ne = dell’inquinamento luminoso (le conseguenze di questa alterazione).",
    "lines": 3
   },
   {
    "id": "q1r5",
    "type": "open_answer",
-   "prompt": "Gli abbiamo chiesto",
-   "promptHelp": "Auf wen oder was verweist „Gli abbiamo chiesto“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Gli = al custode.",
+   "prompt": "e ciò altera il sonno → ciò",
+   "promptHelp": "„e ciò altera il sonno“ → ciò",
+   "modelAnswer": "Ciò = il fatto che la produzione di melatonina viene bloccata.",
    "lines": 3
   },
   {
    "id": "q1r6",
    "type": "open_answer",
-   "prompt": "lo avrebbe discusso",
-   "promptHelp": "Auf wen oder was verweist „lo avrebbe discusso“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Lo = il calendario visibile proposto.",
+   "prompt": "Da sempre esso è stato",
+   "promptHelp": "„Da sempre esso è stato“",
+   "modelAnswer": "Esso = il cielo stellato.",
    "lines": 3
   },
   {
    "id": "q1r7",
    "type": "open_answer",
-   "prompt": "Questa non è",
-   "promptHelp": "Auf wen oder was verweist „Questa non è“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Questa = la proposta descritta nella lettera.",
+   "prompt": "la luce che si riflette → che",
+   "promptHelp": "„la luce che si riflette“ → che",
+   "modelAnswer": "Che = la luce (pronome relativo, soggetto).",
    "lines": 3
   },
   {
    "id": "q1r8",
    "type": "open_answer",
-   "prompt": "le nostre ipotesi",
-   "promptHelp": "Auf wen oder was verweist „le nostre ipotesi“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Le ipotesi degli studenti della classe.",
+   "prompt": "ne limita l’efficienza → ne",
+   "promptHelp": "„ne limita l’efficienza“ → ne",
+   "modelAnswer": "Ne = dei telescopi: un cielo troppo luminoso limita l’efficienza dei telescopi.",
    "lines": 3
   },
   {
    "id": "q1r9",
    "type": "open_answer",
-   "prompt": "chi dovesse spegnerle → le",
-   "promptHelp": "Auf wen oder was verweist „le“ in „chi dovesse spegnerle“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Le luci accese nelle aule.",
+   "prompt": "chi vi partecipa → vi",
+   "promptHelp": "„chi vi partecipa“ → vi",
+   "modelAnswer": "Vi = alla Giornata nazionale contro l’inquinamento luminoso (vi = a ciò, lì).",
+   "lines": 3
+  },
+  {
+   "id": "q1r10",
+   "type": "open_answer",
+   "prompt": "questi problemi",
+   "promptHelp": "„questi problemi“",
+   "modelAnswer": "I danni descritti nel testo: ambientali, scientifici, culturali ed economici.",
    "lines": 3
   }
  ],
  "reading": {
-  "text": "Alla redazione del giornale scolastico: ieri, uscendo dal laboratorio, ho notato che alcune aule vuote avevano ancora le luci accese. Io non so chi dovesse spegnerle e non voglio accusare una persona senza conoscere l’organizzazione. Vorrei però capire se esista una procedura chiara.\nLa nostra classe ha discusso il problema e ha preparato una proposta. I rappresentanti potrebbero incontrare il personale e chiedere quali controlli siano già previsti. Noi pensiamo che un cartello da solo non risolva ogni difficoltà: se nessuno sa chi deve agire, tutti possono credere che lo farà qualcun altro.\nIl custode ci ha spiegato che alcuni locali vengono usati dopo le lezioni. Questo cambia il quadro. Non basta vedere una stanza momentaneamente vuota per concludere che la luce sia stata dimenticata. Gli abbiamo chiesto se fosse utile un calendario visibile. Lui ha risposto che lo avrebbe discusso con i colleghi.\nPer una settimana osserveremo soltanto le aree che siamo autorizzati a controllare. Non toccheremo impianti e non pubblicheremo nomi. Alla fine presenteremo ciò che abbiamo visto, distinguendolo dalle nostre ipotesi. Questa non è una soluzione completa, ma potrebbe essere un primo passo. Una buona iniziativa ambientale comincia anche da una domanda formulata bene, non soltanto da uno slogan.",
-  "title": "Una lettera sulle luci accese"
- }
+  "title": "L’inquinamento luminoso (nach Wikipedia, bearbeitet)",
+  "text": "L’inquinamento luminoso è l’alterazione della naturale illuminazione notturna causata dalle luci artificiali di città e di campagna. La definizione più usata nelle leggi lo descrive come «ogni irradiazione di luce diretta al di fuori delle aree a cui essa è funzionalmente dedicata, ed in particolare verso la volta celeste».\n\nQuesta alterazione provoca danni di diversa natura: ambientali, scientifici, culturali ed economici. Molti animali, come gli uccelli migratori, le tartarughe marine e le falene notturne, perdono l’orientamento. Anche l’uomo ne subisce le conseguenze: la produzione di melatonina viene bloccata già con pochissima luce, e ciò altera il sonno.\n\nIl danno culturale principale è la sparizione del cielo stellato. Da sempre esso è stato una fonte di ispirazione per la religione, la filosofia e la scienza. Oggi però la luce che si riflette nell’atmosfera produce un bagliore che nasconde le stelle. Fra le scienze più danneggiate c’è l’astronomia: i telescopi devono essere posizionati sempre più spesso lontano dalle città, perché un cielo troppo luminoso ne limita l’efficienza.\n\nC’è infine un danno economico. Si spreca energia elettrica per illuminare zone che non andrebbero illuminate, come il cielo, le facciate degli edifici o i prati a lato delle strade. Ogni 17 ottobre in Italia si celebra la Giornata nazionale contro l’inquinamento luminoso: chi vi partecipa riflette su questi problemi."
+ },
+ "reviewStatus": "unchecked"
 }

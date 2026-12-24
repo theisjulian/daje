@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-198",
- "title": "La fotografia tagliata",
+ "title": "Gli Alinari: fotografia da Firenze",
  "language": "it",
  "level": "B2",
- "description": "Grammatica per comprendere e scrivere · La fotografia tagliata · livello difficile.",
+ "description": "Grammatica per comprendere e scrivere · Gli Alinari: fotografia da Firenze · livello difficile.",
  "topics": [
   "Grammatica per comprendere e scrivere",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Fratelli Alinari“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 10. April 2026, Version 150151782: https://it.wikipedia.org/w/index.php?title=Fratelli_Alinari&oldid=150151782, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Fratelli_Alinari&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus „Storia“, „Catalogo“, „Alinari on-line“ und „Archivio“, gekürzt, Erzählung im passato remoto. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Fratelli_Alinari&oldid=150151782",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Fratelli_Alinari&oldid=150151782",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Fratelli Alinari",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-04-10"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,17 +59,17 @@
   {
    "id": "q1a",
    "type": "open_answer",
-   "prompt": "Analizza infinito, modo, tempo e persona: passato remoto. (parte 1/2)\n1. noi: «invitammo»\n2. io: «ricevei»\n3. tu: «osservasti»\n4. noi: «ascoltammo»\n5. voi: «vendeste»\n6. voi: «temeste»\n7. voi: «faceste»\n8. io: «venni»\n9. loro: «fecero»",
-   "modelAnswer": "1. invitare — indicativo — passato remoto — noi\n2. ricevere — indicativo — passato remoto — io\n3. osservare — indicativo — passato remoto — tu\n4. ascoltare — indicativo — passato remoto — noi\n5. vendere — indicativo — passato remoto — voi\n6. temere — indicativo — passato remoto — voi\n7. fare — indicativo — passato remoto — voi\n8. venire — indicativo — passato remoto — io\n9. fare — indicativo — passato remoto — loro",
-   "lines": 10,
-   "promptHelp": "Bestimme Infinitiv, Modus, Zeitform und Person: passato remoto. (Teil 1/2)"
+   "prompt": "Analizza infinito, modo, tempo e persona delle forme del testo: passato remoto. (parte 1/2)\n1. «fondarono»\n2. «Fu» (Fu la prima ditta)\n3. «ripresero»\n4. «crebbe»\n5. «pubblicò»\n6. «divennero»\n7. «creò»\n8. «rimase»\n9. «acquisì»\n10. «costituì»",
+   "promptHelp": "Bestimme Infinitiv, Modus, Zeitform und Person der Formen aus dem Text: passato remoto. (Teil 1/2)",
+   "modelAnswer": "1. fondare — indicativo — passato remoto — loro\n2. essere — indicativo — passato remoto — lei (la ditta)\n3. riprendere — indicativo — passato remoto — loro\n4. crescere — indicativo — passato remoto — lui (il catalogo)\n5. pubblicare — indicativo — passato remoto — lui (Vittorio)\n6. divenire — indicativo — passato remoto — loro\n7. creare — indicativo — passato remoto — lei (l’azienda)\n8. rimanere — indicativo — passato remoto — lui (l’archivio)\n9. acquisire — indicativo — passato remoto — lei (la Regione)\n10. costituire — indicativo — passato remoto — lei (la Regione)",
+   "lines": 11
   },
   {
    "id": "q1b",
    "type": "open_answer",
-   "prompt": "Analizza infinito, modo, tempo e persona: passato remoto. (parte 2/2)\n1. voi: «aveste»\n2. noi: «lavorammo»\n3. tu: «avesti»\n4. lui/lei: «controllò»\n5. loro: «vennero»\n6. loro: «controllarono»\n7. io: «partii»\n8. noi: «osservammo»\n9. voi: «controllaste»",
-   "promptHelp": "Bestimme Infinitiv, Modus, Zeitform und Person: passato remoto. (Teil 2/2)",
-   "modelAnswer": "1. avere — indicativo — passato remoto — voi\n2. lavorare — indicativo — passato remoto — noi\n3. avere — indicativo — passato remoto — tu\n4. controllare — indicativo — passato remoto — lui/lei\n5. venire — indicativo — passato remoto — loro\n6. controllare — indicativo — passato remoto — loro\n7. partire — indicativo — passato remoto — io\n8. osservare — indicativo — passato remoto — noi\n9. controllare — indicativo — passato remoto — voi",
+   "prompt": "Forma il passato remoto degli stessi verbi per la persona indicata. (parte 2/2)\n1. noi — fondare\n2. voi — essere\n3. io — riprendere\n4. tu — crescere\n5. noi — pubblicare\n6. io — divenire\n7. voi — creare\n8. tu — rimanere\n9. io — costituire",
+   "promptHelp": "Bilde das passato remoto derselben Verben für die angegebene Person. (Teil 2/2)",
+   "modelAnswer": "1. fondammo\n2. foste\n3. ripresi\n4. crescesti\n5. pubblicammo\n6. divenni\n7. creaste\n8. rimanesti\n9. costituii",
    "lines": 10
   },
   {
@@ -77,7 +90,8 @@
   }
  ],
  "reading": {
-  "text": "Quando Lea aprì il vecchio album, trovò una fotografia tagliata a metà. Si vedevano un tavolo, una finestra e la mano di una persona. Il resto mancava. Sua zia disse che il bordo era già così quando l’album le era stato affidato. Non sapeva chi avesse tagliato l’immagine né per quale motivo. Lea immaginò subito un litigio, ma la zia le chiese su quali elementi basasse quella storia.\nLa ragazza guardò meglio. Sul tavolo c’era un piatto e vicino alla finestra una tenda a fiori. Una scritta sul retro indicava un mese, ma l’anno era incompleto. Lea avrebbe voluto trovare un indizio decisivo. Invece aveva soltanto dettagli che potevano appartenere a molte situazioni. Decise di cercare altre fotografie della stessa stanza.\nIn una scatola comparvero tre immagini. La tenda era simile, ma il tavolo aveva una forma diversa. La zia ricordò che la famiglia aveva cambiato casa. Questo aiutava a formulare una domanda nuova, non a risolvere tutto. Telefonarono a un cugino, che promise di controllare il proprio album. Disse che forse possedeva una copia completa, ma non ne era certo.\nLea preparò una scheda con ciò che vedeva, ciò che le era stato raccontato e ciò che immaginava. Nella terza colonna scrisse la storia del litigio, poi la barrò: non aveva prove. Al suo posto mise una domanda più semplice, «Esiste un’altra copia?». La ricerca divenne meno spettacolare e più concreta.\nQualche giorno dopo il cugino inviò una fotografia. Mostrava lo stesso tavolo, ma non era lo stesso momento. Lea provò delusione, poi notò un dettaglio utile: una lampada che nella fotografia tagliata compariva appena. La mostrò alla zia, che riconobbe finalmente la stanza di una vicina. Il mistero non era risolto, ma la direzione della ricerca era cambiata.\nLea conservò entrambe le immagini senza unirle artificialmente. Sotto quella incompleta scrisse che alcune informazioni restavano da verificare. Avrebbe potuto inventare un finale, ma preferì lasciare spazio a chi avrebbe guardato l’album dopo di lei.\nAccanto alla scheda lasciò anche la data della ricerca. In questo modo una scoperta futura avrebbe potuto essere aggiunta senza confondersi con ciò che sapevano allora.",
-  "title": "La fotografia tagliata"
- }
+  "title": "Fratelli Alinari (nach Wikipedia, bearbeitet)",
+  "text": "La Fratelli Alinari è stata la più antica azienda del mondo nel campo della fotografia, dell’immagine e della comunicazione. La fondarono a Firenze nel 1852 i fratelli Leopoldo, Giuseppe e Romualdo Alinari. Fu la prima ditta fotografica ammessa al servizio dei Musei Vaticani, del Louvre e di vari musei italiani, dove i suoi fotografi ripresero le opere d’arte.\n\nIl catalogo crebbe soprattutto grazie a Vittorio, figlio di Leopoldo, che pubblicò volumi illustrati con fotografie realizzate apposta, come quello dedicato ai luoghi della Divina Commedia. Nel corso del Novecento le immagini Alinari divennero la maggiore fonte di illustrazioni della grande editoria italiana: oltre il dieci per cento.\n\nNegli archivi si conservano oltre 5,5 milioni di immagini originali, dall’inizio della storia della fotografia (1839) fino a oggi: arte, storia, paesaggio, industria e società d’Italia, d’Europa e del resto del mondo. Dal 1998 l’azienda creò un sistema di ricerca online con circa 350.000 immagini; una copia delle immagini digitali fu conservata su una pellicola speciale in una miniera sotto i ghiacci delle isole Svalbard.\n\nNel 2019 la sede storica fu disdetta e l’archivio rimase senza sede. Il 19 dicembre dello stesso anno la Regione Toscana acquisì il patrimonio Alinari e nel 2020 costituì una fondazione per gestirlo, conservarlo e valorizzarlo."
+ },
+ "reviewStatus": "unchecked"
 }

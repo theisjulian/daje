@@ -3,10 +3,10 @@
   "schemaVersion": "1.2",
   "kind": "grammar",
   "id": "g-daje-b1b2-113",
-  "title": "Il sentiero interrotto (2)",
+  "title": "Il Sentiero Italia",
   "language": "it",
   "level": "B1",
-  "description": "Strutture di base: ripasso e applicazione · Il sentiero interrotto (2) · livello difficile.",
+  "description": "Strutture di base: ripasso e applicazione · Il Sentiero Italia · livello difficile.",
   "topics": [
     "Strutture di base: ripasso e applicazione",
     "Grammatik"
@@ -14,8 +14,21 @@
   "sources": [
     {
       "kind": "own",
-      "citation": "Eigene Übung (daje).",
+      "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
       "rights": "own"
+    },
+    {
+      "kind": "external",
+      "citation": "Text nach: Voce „Sentiero Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. Dezember 2026, Version 153842913: https://it.wikipedia.org/w/index.php?title=Sentiero_Italia&oldid=153842913, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sentiero_Italia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Generalità“ und „Escursioni complete“, gekürzt; der allgemeine Absatz über „l’escursionista“ ist für die Übung aus den Angaben des Artikels formuliert. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+      "url": "https://it.wikipedia.org/w/index.php?title=Sentiero_Italia&oldid=153842913",
+      "rights": "cleared",
+      "meta": {
+        "url": "https://it.wikipedia.org/w/index.php?title=Sentiero_Italia&oldid=153842913",
+        "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+        "title": "Sentiero Italia",
+        "site": "Wikipedia (it.wikipedia.org)",
+        "date": "2026-12-16"
+      }
     }
   ],
   "estimatedMinutes": 15,
@@ -46,14 +59,17 @@
     {
       "id": "q1",
       "type": "open_answer",
-      "prompt": "Riscrivi «Il sentiero interrotto» con Marta e Anna al posto di Marta. Non cambiare il numero di «la guida» o «il gruppo».",
-      "modelAnswer": "La mattina della passeggiata Marta e Anna controllavano il cielo dalla finestra. Durante la notte aveva piovuto e il gruppo aveva ricevuto un messaggio dalla guida. Il percorso previsto non era praticabile. Marta e Anna avevano preparato lo zaino la sera prima ed erano deluse, ma non volevano rinunciare all’intera giornata.\nLa guida ha proposto un itinerario diverso, lungo una strada accessibile. Non sarebbe stato corretto cercare un passaggio improvvisato. Il gruppo ha accettato e si è fermato nel paese vicino. Una piccola esposizione raccontava la costruzione del vecchio acquedotto. Marta e Anna conoscevano quel paese soltanto come un punto sulla carta; ora scoprivano un motivo per visitarlo.\nAll’uscita un volontario ha mostrato alcune fotografie. Il gruppo ha domandato chi le avesse scattate e se fosse possibile citarle nel diario di viaggio. Il volontario non sapeva rispondere per tutte le immagini e ha indicato i recapiti dell’archivio. Marta e Anna hanno annotato la domanda invece di fotografare tutto senza pensarci.\nNel pomeriggio il tempo è migliorato, ma il percorso iniziale è rimasto escluso. La guida ha spiegato che un cielo sereno non elimina automaticamente i problemi del terreno. Tornando a casa, Marta e Anna hanno scritto che il viaggio non era andato come previsto. Avevano però imparato a cambiare programma senza trattare l’imprevisto come un fallimento.",
+      "prompt": "Riscrivi il testo con «gli escursionisti» al posto di «l’escursionista». Cambia verbi, aggettivi e articoli che dipendono da questo soggetto. Non cambiare «Chi cammina», «il cammino» e le frasi su Lorenzo Franco Santin ed Emilio Pizzocolo.",
+      "promptHelp": "Schreibe den Text neu mit „gli escursionisti“ statt „l’escursionista“. Ändere Verben, Adjektive und Artikel, die von diesem Subjekt abhängen. „Chi cammina“, „il cammino“ und die Sätze über Lorenzo Franco Santin und Emilio Pizzocolo bleiben unverändert.",
+      "modelAnswer": "Il Sentiero Italia è un sentiero escursionistico lungo 7960 chilometri: attraversa le due grandi catene montuose della penisola, gli Appennini e le Alpi. L’idea è nata nel 1983 da un gruppo di giornalisti e scrittori. Dal 2018 il Club Alpino Italiano lo cura con il nome di Sentiero Italia CAI.\n\nGli escursionisti che vogliono percorrerlo tutto partono da Santa Teresa di Gallura, in Sardegna. Proseguono poi in Sicilia e lungo tutta la dorsale appenninica fino alle Alpi; arrivano infine a Muggia, in provincia di Trieste. Il cammino è diviso in 527 tappe e attraversa 20 regioni, 360 comuni e sei siti naturali UNESCO.\n\nChi cammina così a lungo deve essere preparato. Gli escursionisti, se sono esperti e ben organizzati, sanno che a volte devono fare una deviazione, per esempio quando un terreno è privato o un tratto è rovinato. Lorenzo Franco Santin nel 2016 è stato costretto a interrompere il cammino in Val Masino per il maltempo, dopo 4705 chilometri; nel 2017 è ripartito e ha completato tutto il percorso, a piedi e da solo. Il primo a percorrere il sentiero da solo, Emilio Pizzocolo, l’ha definito «un’avventura infinita».",
       "lines": 15,
-      "promptHelp": "Schreibe „Il sentiero interrotto“ neu, mit Marta und Anna statt nur Marta. Ändere den Numerus von „la guida“ und „il gruppo“ nicht."
+      "explanation": "Cambiano: Gli escursionisti che vogliono … partono, Proseguono, arrivano; se sono esperti e ben organizzati, sanno … devono. «Chi» vuole sempre il singolare; le frasi su Santin e Pizzocolo parlano di persone reali.",
+      "explanationHelp": "Es ändern sich: Gli escursionisti che vogliono … partono, Proseguono, arrivano; se sono esperti e ben organizzati, sanno … devono. „Chi“ steht immer mit Singular; die Sätze über Santin und Pizzocolo handeln von echten Personen."
     }
   ],
   "reading": {
-    "text": "La mattina della passeggiata Marta controllava il cielo dalla finestra. Durante la notte aveva piovuto e il gruppo aveva ricevuto un messaggio dalla guida. Il percorso previsto non era praticabile. Marta aveva preparato lo zaino la sera prima ed era delusa, ma non voleva rinunciare all’intera giornata.\nLa guida ha proposto un itinerario diverso, lungo una strada accessibile. Non sarebbe stato corretto cercare un passaggio improvvisato. Il gruppo ha accettato e si è fermato nel paese vicino. Una piccola esposizione raccontava la costruzione del vecchio acquedotto. Marta conosceva quel paese soltanto come un punto sulla carta; ora scopriva un motivo per visitarlo.\nAll’uscita un volontario ha mostrato alcune fotografie. Il gruppo ha domandato chi le avesse scattate e se fosse possibile citarle nel diario di viaggio. Il volontario non sapeva rispondere per tutte le immagini e ha indicato i recapiti dell’archivio. Marta ha annotato la domanda invece di fotografare tutto senza pensarci.\nNel pomeriggio il tempo è migliorato, ma il percorso iniziale è rimasto escluso. La guida ha spiegato che un cielo sereno non elimina automaticamente i problemi del terreno. Tornando a casa, Marta ha scritto che il viaggio non era andato come previsto. Aveva però imparato a cambiare programma senza trattare l’imprevisto come un fallimento.",
-    "title": "Il sentiero interrotto"
-  }
+    "title": "Il Sentiero Italia (nach Wikipedia, bearbeitet)",
+    "text": "Il Sentiero Italia è un sentiero escursionistico lungo 7960 chilometri: attraversa le due grandi catene montuose della penisola, gli Appennini e le Alpi. L’idea è nata nel 1983 da un gruppo di giornalisti e scrittori. Dal 2018 il Club Alpino Italiano lo cura con il nome di Sentiero Italia CAI.\n\nL’escursionista che vuole percorrerlo tutto parte da Santa Teresa di Gallura, in Sardegna. Prosegue poi in Sicilia e lungo tutta la dorsale appenninica fino alle Alpi; arriva infine a Muggia, in provincia di Trieste. Il cammino è diviso in 527 tappe e attraversa 20 regioni, 360 comuni e sei siti naturali UNESCO.\n\nChi cammina così a lungo deve essere preparato. L’escursionista, se è esperto e ben organizzato, sa che a volte deve fare una deviazione, per esempio quando un terreno è privato o un tratto è rovinato. Lorenzo Franco Santin nel 2016 è stato costretto a interrompere il cammino in Val Masino per il maltempo, dopo 4705 chilometri; nel 2017 è ripartito e ha completato tutto il percorso, a piedi e da solo. Il primo a percorrere il sentiero da solo, Emilio Pizzocolo, l’ha definito «un’avventura infinita»."
+  },
+  "reviewStatus": "unchecked"
 }

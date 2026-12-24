@@ -15054,3 +15054,11 @@ body.ll-on { --mini-b: 136px; }
 /* 10. Große Schrift: Stapel-Knöpfe nie hinter der mitlaufenden Leiste (UI12-12) */
 html:has(body.in-uebung) { scroll-padding-bottom: 72px; }
 .vb-page .vb-card:has(#vb-form) { scroll-margin-top: calc(env(safe-area-inset-top) + 84px); }
+
+/* ===== Build 13 · Echte Texte: Hinweis „Übungstext (eigener Text)“ ===== */
+/* Ruhig und klein neben „Testo“ in der Lesekarte, im Text-Blatt, in der Lehrkraft-Liste und auf dem Arbeitsblatt. */
+.reading-card .text-herkunft { display: inline-block; margin-left: 8px; font-size: 0.78rem; font-weight: 500; color: var(--label-2); letter-spacing: 0; text-transform: none; }
+.reading-card .text-herkunft::before { content: '·'; margin-right: 8px; opacity: 0.6; }
+p.text-herkunft { margin: 0 0 8px; font-size: 0.8rem; color: var(--label-2); }
+.gr-ex .text-herkunft { color: var(--label-2); font-style: italic; }
+@media print { .hb-reading p.text-herkunft { font-size: 8.5pt; color: #555; margin: 0 0 4pt; } }

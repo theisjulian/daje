@@ -16,3 +16,12 @@ jeder Übung und auf dem gedruckten Arbeitsblatt (PDF).
 Nicht verwendet: bpb.de (Texte meist CC BY-NC-ND → keine Kürzung erlaubt; Lexikon ohne CC-Hinweis), de.wikinews.org (nur datierte Meldungen).
 Regel für neue Texte: nur Quellen mit ausdrücklicher offener Lizenz (CC BY / CC BY-SA / CC0), die Bearbeitung erlaubt; Lizenzseite
 lesen und hier eintragen; „ND“ (keine Bearbeitung) nur ungekürzt; „NC“ nur nach Rücksprache. Sonst: Rechteinhaber anfragen.
+
+## Bearbeitete Texte und eigene Übungstexte (Build 13, 23.12.2026)
+
+Entscheidung der Inhaberin: Echte Texte dürfen für die Übung angepasst werden. Umsetzung:
+- **Zitierform:** „Text nach: Voce „…“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand …, Version …: <oldid-Link>“, Autorinnen und Autoren über die Versionsgeschichte, Art der Änderung („gekürzt“ = wörtliche Auszüge, „bearbeitet“ = vereinfacht/umgestellt/umgeschrieben), Lizenz CC BY-SA 4.0 mit Link. Der bearbeitete Lesetext steht unter derselben Lizenz (BY-SA bleibt BY-SA). Lesetitel endet auf „(nach Wikipedia, bearbeitet)“.
+- **Keine neuen Domains:** Build 13 nutzt nur it.wikipedia.org (Lizenz oben geprüft). Die früheren „Sachangaben“ aus ESA/Crusca-Seiten in b1b2-086/-087/-182/-189 sind durch bearbeitete Wikipedia-Texte ersetzt.
+- **Eigene Übungstexte:** Lesetexte ohne fremde Textquelle tragen `reading.origin: "own"` und zeigen für Lernende und Lehrkräfte „Übungstext (eigener Text)“ (Lesekarte, Lehrkraft-Liste, Text-Blatt, Druck). Ein Test (`content.test.cjs`) verlangt: jeder Lesetext hat entweder eine freigegebene Textquelle mit Lizenz-Link und „gekürzt/bearbeitet“ oder ist als eigener Text gekennzeichnet.
+- **In Build 13 ersetzt (26 Pakete, IDs unverändert):** g-daje-b1b2-014, 067, 068, 086, 087, 091, 107, 109, 113, 119, 122, 127, 131, 133, 138, 139, 150, 162, 173, 175, 176, 182, 187, 189, 196, 198 – Quellartikel: Angeli del fango, Alluvione di Firenze del 1966, Inquinamento luminoso, Neologismo, Accademia della Crusca, Giovanni Dondi dell’Orologio, Fra Mauro, Corriere dei Piccoli, Fratelli Alinari, Telerilevamento, Tuta, Thayaht, Opificio delle pietre dure, Compiti a casa, Barriera architettonica, Ostello della gioventù, Sentiero Italia, Zibaldone di pensieri, Sorelle Fontana (genaue Version je Paket in `sources`).
+

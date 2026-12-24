@@ -280,7 +280,8 @@ def editorial_packages(a_dir, b_dir, native, b_texts):
             'questions': qs, '_editorial': True,
         }
         if reading:
-            d['reading'] = reading
+            # Build 13: importierte Lesetexte sind selbst geschrieben → sichtbar „Übungstext (eigener Text)“
+            d['reading'] = {**reading, 'origin': 'own'}
         out.append(d)
     return out
 

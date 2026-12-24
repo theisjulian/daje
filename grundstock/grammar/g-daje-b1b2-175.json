@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-175",
- "title": "Due opinioni sul giornale di classe (1)",
+ "title": "I compiti a casa: due posizioni (1)",
  "language": "it",
  "level": "B2",
- "description": "Confrontare posizioni e argomentare · Due opinioni sul giornale di classe (1) · livello difficile.",
+ "description": "Confrontare posizioni e argomentare · I compiti a casa: due posizioni (1) · livello difficile.",
  "topics": [
   "Confrontare posizioni e argomentare",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Compiti a casa“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 1. September 2026, Version 152287971: https://it.wikipedia.org/w/index.php?title=Compiti_a_casa&oldid=152287971, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Compiti_a_casa&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Effetti“, „Abitudine allo studio“, „Altre competenze“, „Effetti sulla salute“ und „Conflitti familiari“, gekürzt, nach Pro und Contra in zwei Abschnitte geordnet, Konditionalformen für die Übung eingebaut. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Compiti_a_casa&oldid=152287971",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Compiti_a_casa&oldid=152287971",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Compiti a casa",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-09-01"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,74 +59,77 @@
   {
    "id": "q1",
    "type": "speaker_match",
-   "prompt": "Attribuisci ogni posizione alla voce che la sostiene. Le due voci condividono anche alcuni principi: qui cerca la proposta specifica.",
+   "prompt": "Attribuisci ogni affermazione alla parte del testo che la sostiene: A (i sostenitori) o B (i critici). Attenzione: a volte una parte cita anche l’altra.",
+   "promptHelp": "Ordne jede Aussage dem Abschnitt zu, der sie vertritt: A (Befürworter) oder B (Kritiker). Achtung: Manchmal zitiert ein Abschnitt auch die andere Seite.",
    "categories": [
     {
      "id": "c1",
-     "label": "Irene"
+     "label": "A — sostenitori"
     },
     {
      "id": "c2",
-     "label": "Samuele"
+     "label": "B — critici"
     }
    ],
    "items": [
     {
      "id": "i1",
-     "text": "Preferisce poche edizioni controllate.",
+     "text": "I compiti permettono di verificare se le lezioni sono state capite.",
      "category": "c1"
     },
     {
      "id": "i2",
-     "text": "Vorrebbe separare gli avvisi urgenti dal giornale.",
+     "text": "I compiti sviluppano la motivazione.",
      "category": "c1"
     },
     {
      "id": "i3",
-     "text": "Propone anche un formato stampabile.",
+     "text": "I genitori possono partecipare all’istruzione dei figli.",
      "category": "c1"
     },
     {
      "id": "i4",
-     "text": "Teme la diffusione precoce di errori.",
+     "text": "Gli adolescenti che fanno più compiti hanno voti un po’ più alti.",
      "category": "c1"
     },
     {
      "id": "i5",
-     "text": "Darebbe più tempo all’ascolto e alla revisione.",
+     "text": "Gli studenti con risultati scarsi ne traggono i maggiori vantaggi.",
      "category": "c1"
     },
     {
      "id": "i6",
-     "text": "Vorrebbe coinvolgere i lettori durante il lavoro.",
+     "text": "I compiti tolgono tempo al gioco, allo sport e al sonno.",
      "category": "c2"
     },
     {
      "id": "i7",
-     "text": "Propone un solo progetto in corso come prova.",
+     "text": "Più di due ore al giorno peggiorano i risultati.",
      "category": "c2"
     },
     {
      "id": "i8",
-     "text": "Indicherebbe una data di aggiornamento.",
+     "text": "L’effetto sulle abitudini dei bambini piccoli non è mai stato verificato.",
      "category": "c2"
     },
     {
      "id": "i9",
-     "text": "Offrirebbe un modo semplice per segnalare errori.",
+     "text": "I compiti possono creare conflitti in famiglia.",
      "category": "c2"
     },
     {
      "id": "i10",
-     "text": "Cambierebbe il sistema se i commenti non aiutassero.",
+     "text": "Servirebbero altri studi.",
      "category": "c2"
     }
    ],
-   "promptHelp": "Ordne jede Position der Stimme zu, die sie vertritt. Die beiden Stimmen teilen auch einige Grundsätze: Suche hier den jeweils eigenen Vorschlag."
+   "explanation": "A presenta gli argomenti a favore (verifica, motivazione, genitori, dati sugli adolescenti); B quelli contro (stress, tempo libero, troppe ore, abitudini non verificate, conflitti). B cita i sostenitori solo per criticarli.",
+   "explanationHelp": "A bringt die Argumente dafür (Überprüfung, Motivation, Eltern, Daten zu Jugendlichen), B die Argumente dagegen (Stress, Freizeit, zu viele Stunden, unbelegte Gewohnheiten, Konflikte). B zitiert die Befürworter nur, um ihnen zu widersprechen."
   }
  ],
  "reading": {
-  "text": "A — Una pubblicazione lenta, di Irene. Preferirei un giornale che esce poche volte all’anno, ma che abbia il tempo di scegliere e verificare i contenuti. Se ogni giorno dovessimo pubblicare qualcosa, rischieremmo di scambiare la quantità per partecipazione. Vorrei che ciascuno potesse lavorare su una domanda vera, anche quando la risposta richiede più di una settimana. Un’intervista preparata con cura mi interesserebbe più di dieci messaggi che ripetono un annuncio.\nNon sono contraria agli strumenti digitali. Li userei per raccogliere proposte e correggere bozze, purché fosse chiaro quale versione stiamo leggendo. Mi preoccupa invece l’idea che tutto debba essere visibile immediatamente. Un testo non ancora controllato può contenere un nome sbagliato o una frase attribuita alla persona sbagliata. Se lo condividessimo troppo presto, la correzione potrebbe arrivare soltanto a una parte dei lettori.\nIo terrei un archivio delle versioni pubblicate e spiegherei gli eventuali cambiamenti. Non cancellerei un errore fingendo che non sia mai esistito. Inoltre sceglierei un formato stampabile: alcune persone leggono meglio su carta, altre preferiscono uno schermo. Un numero breve potrebbe circolare in entrambi i modi. Il tempo risparmiato evitando aggiornamenti continui sarebbe dedicato all’ascolto e alla revisione.\nLa mia proposta avrebbe un limite: certe notizie arriverebbero tardi. Per gli avvisi urgenti userei quindi un canale separato, con poche informazioni essenziali. Il giornale conserverebbe un altro scopo: raccontare, discutere e lasciare una traccia leggibile anche dopo qualche mese. Se tutto fosse costruito intorno all’urgenza, perderemmo questa possibilità.\n\nB — Un dialogo che continua, di Samuele. Capisco la proposta di Irene, ma vorrei che il giornale potesse ricevere risposte durante il lavoro. Un numero pubblicato soltanto alla fine rischia di sembrare concluso, mentre alcune domande cambiano grazie ai lettori. Creerei una sezione di progetti in corso, chiaramente distinta dagli articoli verificati. Non vi inserirei informazioni personali né citazioni non autorizzate: presenterei il tema e chiederei suggerimenti.\nPer esempio, se stessimo studiando l’uso del cortile, potremmo pubblicare le domande prima delle conclusioni. Un compagno che non partecipa alla redazione potrebbe indicarci un problema trascurato. Questo non significherebbe trattare ogni commento come un dato affidabile. La redazione dovrebbe controllare, confrontare e spiegare le proprie scelte. Nessuno strumento elimina quella responsabilità.\nAnch’io conserverei le versioni e segnalerei le correzioni. Aggiungerei però una data di aggiornamento e un modo semplice per contattarci. Mi piacerebbe che chi trova un errore sapesse a chi scrivere, senza doverlo trasformare in una discussione pubblica. Non chiederei ai redattori di rispondere a qualsiasi ora: definirei turni e tempi ragionevoli.\nIl mio progetto richiederebbe più organizzazione e potrebbe diventare dispersivo. Per questo lo proverei con un solo argomento. Se i commenti non aiutassero il lavoro, cambierei il sistema. Concordo con Irene sul punto principale: pubblicare non significa soltanto premere un pulsante. Divergiamo sul momento in cui coinvolgere i lettori. Forse potremmo combinare un’edizione stabile con uno spazio limitato di confronto.",
-  "title": "Due opinioni sul giornale di classe"
- }
+  "title": "I compiti a casa: due posizioni (nach Wikipedia, bearbeitet)",
+  "text": "A — Le ragioni dei sostenitori. Alcuni educatori affermano che i compiti a casa migliorano l’apprendimento, sviluppano le abilità apprese in classe e permettono agli insegnanti di verificare se gli studenti hanno capito le lezioni. Secondo loro, i compiti renderebbero anche più probabile che gli studenti sviluppino buone abitudini di studio, utili per tutta la carriera scolastica. Secondo Bempechat (2004), i compiti sviluppano la motivazione. Inoltre i compiti offrono ai genitori l’occasione di partecipare all’istruzione dei figli.\nPer gli adolescenti i dati danno ai sostenitori almeno in parte ragione: chi dedica più tempo ai compiti ha in genere voti un po’ più alti. Per questo i compiti potrebbero essere utili soprattutto agli studenti con risultati scarsi, che ne traggono i maggiori vantaggi. Proprio a loro, però, gli insegnanti assegnano spesso meno compiti.\n\nB — Le ragioni dei critici. I critici ricordano che i compiti creano stress agli studenti e ai loro genitori e riducono il tempo per stare all’aperto, giocare, fare sport, lavorare e dormire. In uno studio del 2007 sugli studenti americani, l’89% si sentiva stressato dai compiti. Troppi compiti, inoltre, peggiorano i risultati: alle superiori chi ne svolge più di due ore al giorno ottiene risultati peggiori. Alle elementari i compiti non sembrano migliorare il rendimento.\nI sostenitori dicono che per i bambini piccoli i compiti insegnerebbero buone abitudini di studio, ma nessuna ricerca ha mai verificato questa affermazione. Secondo Kohn (2006), i compiti possono creare conflitti in famiglia e ridurre la qualità della vita degli studenti. Poiché studenti e genitori giudicano questo aspetto in modo diverso, secondo alcuni ricercatori sarebbero necessari altri studi."
+ },
+ "reviewStatus": "unchecked"
 }

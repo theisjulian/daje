@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-196",
- "title": "La biblioteca dopo il temporale",
+ "title": "Gli Angeli del fango",
  "language": "it",
  "level": "B1",
- "description": "Coesione, connettivi e segnali discorsivi · La biblioteca dopo il temporale · livello difficile.",
+ "description": "Coesione, connettivi e segnali discorsivi · Gli Angeli del fango · livello difficile.",
  "topics": [
   "Coesione, connettivi e segnali discorsivi",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Angeli del fango“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 14. März 2026, Version 149805635: https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&oldid=149805635, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&action=history). Bearbeitet für die Übung (daje): Auszüge, gekürzt, einzelne Sätze zusammengezogen und leicht vereinfacht, in Abschnitte A–G zerlegt und gemischt. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&oldid=149805635",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Angeli_del_fango&oldid=149805635",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Angeli del fango",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-03-14"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -52,53 +65,55 @@
     {
      "id": "g1",
      "acceptedAnswers": [
-      "E"
+      "F"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "D"
+      "C"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "B"
+      "G"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "C"
+      "A"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "F"
+      "E"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "G"
+      "B"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "A"
+      "D"
      ]
     }
    ],
    "promptHelp": "Bringe den Text in die richtige Reihenfolge: Setze jeden Abschnitt (A–G) an seinen Platz. Pronomen, Verbindungswörter und Zeitformen helfen dir. Jeder Abschnitt hat genau einen Platz.",
    "wordBank": true,
-   "explanation": "Ordine: E – D – B – C – F – G – A. Controlla i collegamenti tra la fine di un blocco e l’inizio del successivo.",
-   "explanationHelp": "Reihenfolge: E – D – B – C – F – G – A. Prüfe die Übergänge zwischen dem Ende eines Abschnitts und dem Anfang des nächsten."
+   "explanation": "Ordine: F – C – G – A – E – B – D. Indizi: la definizione apre il testo; «i giovani volontari» viene ripreso da «Essi»; «Dopo circa una settimana» segue le catene umane; «Questa organizzazione» riassume le istruzioni; «quindi» e «Un anno dopo» chiudono.",
+   "explanationHelp": "Reihenfolge: F – C – G – A – E – B – D. Hinweise: Die Begriffserklärung eröffnet den Text; „i giovani volontari“ wird mit „Essi“ wieder aufgenommen; „Dopo circa una settimana“ folgt auf die Menschenketten; „Questa organizzazione“ fasst die Anweisungen zusammen; „quindi“ und „Un anno dopo“ schließen ab."
   }
  ],
  "reading": {
-  "text": "A — La settimana seguente è tornato per aiutare con gli avvisi aggiornati. La continuità, ha pensato, conta anche quando l’emergenza non fa più notizia.\n\nB — Ha preparato un elenco dei compiti autorizzati: spostare le sedie asciutte, aggiornare gli avvisi e rispondere alle domande dei visitatori. Non ha toccato i libri bagnati, che richiedevano indicazioni competenti.\n\nC — Poi è uscito a comprare alcune cartelline. Quando è tornato, ha trovato una coda all’ingresso. Ha spiegato che parte della biblioteca rimaneva aperta e ha accompagnato i lettori al banco provvisorio.\n\nD — Alcuni lettori hanno offerto aiuto, ma prima di accettarlo era necessario capire quali attività potessero essere svolte senza rischi e senza danneggiare i materiali. Il volontario incaricato della comunicazione è arrivato nel pomeriggio. Era stanco dopo il lavoro, ma ha ascoltato con attenzione le indicazioni.\n\nE — Dopo un temporale, una piccola biblioteca ha trovato acqua vicino alla finestra della sala ragazzi. La responsabile ha chiuso la zona e ha chiesto un controllo dell’edificio.\n\nF — Un bambino cercava un libro prenotato; il volontario ha controllato il numero e lo ha consegnato alla collega, che ha completato il prestito. Il bambino è andato via soddisfatto.\n\nG — Alla fine della giornata il volontario ha scritto un breve rapporto. Era contento di essere stato utile, ma non voleva trasformare il proprio intervento in una storia eroica. Il risultato dipendeva dal lavoro di molte persone e da istruzioni chiare."
- }
+  "title": "Gli Angeli del fango (nach Wikipedia, bearbeitet)",
+  "text": "A — Essi organizzarono vere e proprie catene umane, inizialmente senza stivali né guanti di gomma, per prelevare dal fango i singoli volumi e riportarli in luoghi asciutti. Ogni giorno erano in media circa 500, con picchi di circa mille.\n\nB — Nonostante l’avvio improvvisato e le difficoltà, furono stabilite da subito le priorità e le istruzioni da dare agli Angeli su come maneggiare i libri e dove depositarli. Questa organizzazione divenne poi un modello per gli altri istituti librari e archivistici della città.\n\nC — Il salvataggio dei libri rimasti sepolti nel fango nei depositi sotterranei, soprattutto alla Biblioteca Nazionale Centrale, è diventato uno dei simboli dell’alluvione.\n\nD — Grazie a tanti volontari fu quindi possibile recuperare rapidamente i libri, prima che muffe e altri agenti microbici li danneggiassero ancora di più. Un anno dopo, nel portico della biblioteca, fu posta una targa in ricordo dei giovani che vi avevano lavorato «tra l’acqua ed il fango con generosa abnegazione».\n\nE — Dopo circa una settimana, quando riprese almeno in parte la circolazione nelle strade, i libri recuperati vennero caricati su mezzi di trasporto in attesa in piazza Cavalleggeri, diretti verso luoghi di essiccazione e pulizia.\n\nF — «Angeli del fango» è l’espressione usata per indicare le persone, in prevalenza giovani, che contribuirono ad affrontare l’emergenza successiva all’alluvione di Firenze del 4 novembre 1966. Provenivano da molte parti d’Italia e dall’estero.\n\nG — Si deve al direttore della biblioteca, Emanuele Casamassima, l’idea di far entrare nei depositi i giovani volontari che dal 5 novembre offrirono il loro aiuto."
+ },
+ "reviewStatus": "unchecked"
 }
