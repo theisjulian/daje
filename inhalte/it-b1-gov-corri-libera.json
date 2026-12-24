@@ -1,0 +1,278 @@
+{
+  "format": "theis-learning-package",
+  "schemaVersion": "1.2",
+  "kind": "listening",
+  "id": "it-b1-gov-corri-libera",
+  "title": "Corri Libera: una corsa a Roma",
+  "language": "it",
+  "level": "B1",
+  "reviewStatus": "unchecked",
+  "description": "Kl. 10/11 · Audio/Video auf der offiziellen Seite (externer Link). Videobotschaft der Regierung zu einem Lauf in Rom zum Tag gegen Gewalt an Frauen (ca. 1,5 Minuten).",
+  "topics": [
+    "sport",
+    "società",
+    "Roma"
+  ],
+  "cover": "wave",
+  "estimatedMinutes": 12,
+  "media": {
+    "type": "link",
+    "url": "https://www.governo.it/it/articolo/corri-libera-uniti-contro-la-violenza-sulle-donne-il-videomessaggio-del-presidente-meloni",
+    "provider": "Presidenza del Consiglio dei Ministri"
+  },
+  "transcriptPublic": false,
+  "levelLabel": "Kl. 10/11",
+  "sources": [
+    {
+      "kind": "external",
+      "citation": "Presidenza del Consiglio dei Ministri: „Corri Libera, uniti contro la violenza sulle donne. Il videomessaggio del Presidente Meloni“, www.governo.it, 14.11.2026. Video (Player der Seite) und amtlicher Wortlaut auf der verlinkten Seite. Texte von governo.it laut Note legali unter CC BY 3.0 IT (https://www.governo.it/it/note-legali); auf der Seite kein abweichender Hinweis (geprüft 24.12.2026). daje verlinkt nur und bettet nichts ein; zitiert werden nur einzelne Belegsätze in den Lösungen. Aufgaben von theis.",
+      "url": "https://www.governo.it/it/articolo/corri-libera-uniti-contro-la-violenza-sulle-donne-il-videomessaggio-del-presidente-meloni",
+      "rights": "cleared"
+    }
+  ],
+  "reviewNotes": [
+    "Aufgaben nur aus dem amtlichen Wortlaut auf governo.it (abgerufen 24.12.2026); jede Lösung nennt den Belegsatz. Nicht am Video geprüft: Der Player der Seite ist ein YouTube-Video (Kanal Palazzo Chigi), YouTube ist im Arbeitsnetz gesperrt. Ob die gesprochene Fassung wörtlich dem Text entspricht, bitte einmal beim Anschauen prüfen.",
+    "Ausschnitt: das ganze Video (Anfang bis Ende), keine Zeitmarken. Länge nicht gemessen; Schätzung aus der Wortzahl des Wortlauts (188 Wörter ≈ 1,5 min bei 120–140 Wörtern pro Minute).",
+    "Auf der verlinkten Seite steht der Wortlaut unter dem Video. Für das Hören nur das Video zeigen bzw. erst nach dem Lösen mitlesen.",
+    "Textsorte: Videobotschaft der Regierungschefin (politische Rede mit wertenden Aussagen). Die Aufgaben fragen nur Inhalte ab, keine Bewertung der Regierungspolitik."
+  ],
+  "teacherNotes": {
+    "warmup": [
+      "Lies zuerst alle Aufgaben und die Wörter zu dieser Übung.",
+      "Öffne dann das Video auf governo.it. Unter dem Video steht der Text: Lies ihn erst, wenn du die Aufgaben gelöst hast."
+    ],
+    "steps": [
+      "Wörter zur Übung vorentlasten (Liste „Wörter zu dieser Übung“).",
+      "Aufgaben vor dem ersten Hören lesen lassen.",
+      "Video auf governo.it zweimal abspielen (Beamer: nur den Player zeigen, den Wortlaut darunter nicht).",
+      "Lösungen prüfen; die Belegsätze stehen in den Lösungen, der ganze Wortlaut auf der verlinkten Seite."
+    ],
+    "tips": [
+      "Die Seite von governo.it lädt den Player von YouTube erst dort; in daje wird nichts eingebettet."
+    ]
+  },
+  "vocabularyIds": [],
+  "vocabulary": [
+    {
+      "id": "w1",
+      "target": "la corsa",
+      "translations": [
+        "der Lauf",
+        "das Rennen"
+      ],
+      "acceptedAnswers": [],
+      "example": "È una corsa aperta a tutti."
+    },
+    {
+      "id": "w2",
+      "target": "la partenza",
+      "translations": [
+        "der Start"
+      ],
+      "acceptedAnswers": [],
+      "example": "La partenza è dal Colosseo."
+    },
+    {
+      "id": "w3",
+      "target": "il traguardo",
+      "translations": [
+        "das Ziel (beim Rennen)"
+      ],
+      "acceptedAnswers": [],
+      "example": "Il traguardo è ai Fori Imperiali."
+    },
+    {
+      "id": "w4",
+      "target": "l’iscrizione",
+      "translations": [
+        "die Anmeldung"
+      ],
+      "acceptedAnswers": [],
+      "example": "L’iscrizione è obbligatoria."
+    },
+    {
+      "id": "w5",
+      "target": "registrarsi",
+      "translations": [
+        "sich anmelden",
+        "sich registrieren"
+      ],
+      "acceptedAnswers": [],
+      "example": "Andate sul sito e registratevi."
+    },
+    {
+      "id": "w6",
+      "target": "la sensibilizzazione",
+      "translations": [
+        "die Sensibilisierung",
+        "die Aufklärung"
+      ],
+      "acceptedAnswers": [],
+      "example": "Serve fare di più sul fronte della sensibilizzazione."
+    },
+    {
+      "id": "w7",
+      "target": "le scarpe da ginnastica",
+      "translations": [
+        "die Turnschuhe",
+        "die Sportschuhe"
+      ],
+      "acceptedAnswers": [],
+      "example": "Bastano un paio di scarpe da ginnastica."
+    },
+    {
+      "id": "w8",
+      "target": "la violenza",
+      "translations": [
+        "die Gewalt"
+      ],
+      "acceptedAnswers": [],
+      "example": "La Giornata internazionale contro la violenza sulle donne."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "prompt": "Quale giornata ricorre il 25 novembre?",
+      "options": [
+        {
+          "id": "a",
+          "text": "la Giornata internazionale contro la violenza sulle donne"
+        },
+        {
+          "id": "b",
+          "text": "la Giornata nazionale dello sport"
+        },
+        {
+          "id": "c",
+          "text": "la festa della città di Roma"
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "Il 25 novembre ricorre la Giornata internazionale contro la violenza sulle donne, un fenomeno odioso che stiamo combattendo con ogni mezzo: con pene più severe, il femminicidio punito con l’ergastolo, misure di prevenzione e protezione più efficaci, risorse per aiutare chi è sul campo, fa formazione e aiuta le vittime.",
+      "explanation": "Belegsatz: «Il 25 novembre ricorre la Giornata internazionale contro la violenza sulle donne, un fenomeno odioso che stiamo combattendo con ogni mezzo: con pene più severe, il femminicidio punito con l’ergastolo, misure di prevenzione e protezione più efficaci, risorse per aiutare chi è sul campo, fa formazione e aiuta le vittime.»"
+    },
+    {
+      "id": "q2",
+      "type": "note_fill",
+      "prompt": "Completa la scheda della corsa.",
+      "text": "Lunghezza: [[g1]] chilometri\nPartenza: dal [[g2]]\nTraguardo: ai Fori [[g3]]\nGiorno: domenica [[g4]] novembre\nOra: alle [[g5]]",
+      "gaps": [
+        {
+          "id": "g1",
+          "acceptedAnswers": [
+            "5",
+            "cinque"
+          ]
+        },
+        {
+          "id": "g2",
+          "acceptedAnswers": [
+            "Colosseo"
+          ]
+        },
+        {
+          "id": "g3",
+          "acceptedAnswers": [
+            "Imperiali"
+          ]
+        },
+        {
+          "id": "g4",
+          "acceptedAnswers": [
+            "15",
+            "quindici"
+          ]
+        },
+        {
+          "id": "g5",
+          "acceptedAnswers": [
+            "10",
+            "dieci",
+            "ore 10",
+            "10:00",
+            "10.00"
+          ]
+        }
+      ],
+      "evidence": "Si tratta di Corri Libera, 5 chilometri di corsa con partenza dal Colosseo e il traguardo ai Fori Imperiali, dopo aver attraversato il cuore di Roma. L’appuntamento è per domenica 15 novembre alle ore 10.",
+      "explanation": "Belegsatz: «Si tratta di Corri Libera, 5 chilometri di corsa con partenza dal Colosseo e il traguardo ai Fori Imperiali, dopo aver attraversato il cuore di Roma. L’appuntamento è per domenica 15 novembre alle ore 10.»"
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "Corri Libera si organizza quest’anno per la prima volta.",
+      "answer": false,
+      "evidence": "Ecco perché abbiamo deciso di rinnovare un’iniziativa che l’anno scorso ha avuto un enorme successo.",
+      "explanation": "Belegsatz: «Ecco perché abbiamo deciso di rinnovare un’iniziativa che l’anno scorso ha avuto un enorme successo.»"
+    },
+    {
+      "id": "q4",
+      "type": "true_false",
+      "prompt": "Per partecipare serve una preparazione sportiva particolare.",
+      "answer": false,
+      "evidence": "È una corsa aperta a tutti e non serve una preparazione particolare per partecipare, bastano un paio di scarpe da ginnastica e il desiderio di stare insieme per una buona causa.",
+      "explanation": "Belegsatz: «È una corsa aperta a tutti e non serve una preparazione particolare per partecipare, bastano un paio di scarpe da ginnastica e il desiderio di stare insieme per una buona causa.»"
+    },
+    {
+      "id": "q5",
+      "type": "short_answer",
+      "prompt": "Quali scarpe bastano per partecipare? Rispondi in italiano.",
+      "acceptedAnswers": [
+        "scarpe da ginnastica",
+        "un paio di scarpe da ginnastica",
+        "le scarpe da ginnastica",
+        "da ginnastica"
+      ],
+      "modelAnswer": "scarpe da ginnastica",
+      "promptHelp": "Welche Schuhe reichen? Antworte auf Italienisch.",
+      "evidence": "È una corsa aperta a tutti e non serve una preparazione particolare per partecipare, bastano un paio di scarpe da ginnastica e il desiderio di stare insieme per una buona causa.",
+      "explanation": "Belegsatz: «È una corsa aperta a tutti e non serve una preparazione particolare per partecipare, bastano un paio di scarpe da ginnastica e il desiderio di stare insieme per una buona causa.»"
+    },
+    {
+      "id": "q6",
+      "type": "single_choice",
+      "prompt": "Che cosa è obbligatorio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "l’iscrizione"
+        },
+        {
+          "id": "b",
+          "text": "una maglietta della corsa"
+        },
+        {
+          "id": "c",
+          "text": "un certificato medico"
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "Ma c’è solo una cosa che è obbligatoria, l’iscrizione.",
+      "explanation": "Belegsatz: «Ma c’è solo una cosa che è obbligatoria, l’iscrizione.»"
+    },
+    {
+      "id": "q7",
+      "type": "single_choice",
+      "prompt": "Su quale fronte, secondo il messaggio, serve fare molto di più?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sensibilizzazione, coinvolgimento dell’opinione pubblica, educazione"
+        },
+        {
+          "id": "b",
+          "text": "nuovi impianti sportivi nelle città"
+        },
+        {
+          "id": "c",
+          "text": "più turisti nel centro di Roma"
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "Ma sappiamo bene che la sfida non è vinta e che serve fare molto di più sul fronte della sensibilizzazione, del coinvolgimento dell’opinione pubblica, dell’educazione.",
+      "explanation": "Belegsatz: «Ma sappiamo bene che la sfida non è vinta e che serve fare molto di più sul fronte della sensibilizzazione, del coinvolgimento dell’opinione pubblica, dell’educazione.»"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "baseWordCount": 133,
-  "baseListeningCount": 1,
+  "baseListeningCount": 6,
   "reviewListeningCount": 12,
   "activities": [
     {
@@ -421,6 +421,185 @@
       ],
       "transcriptCharacters": 0,
       "vocabularyEntries": 0
+    },
+    {
+      "id": "it-b1-gov-colletta-alimentare",
+      "title": "La Colletta Alimentare",
+      "schemaVersion": "1.2",
+      "language": "it",
+      "level": "B1",
+      "media": {
+        "type": "link",
+        "url": "https://www.governo.it/it/articolo/giornata-nazionale-della-colletta-alimentare-videomessaggio-del-presidente-meloni/33112",
+        "provider": "Presidenza del Consiglio dei Ministri"
+      },
+      "reviewNotes": [
+        "Aufgaben nur aus dem amtlichen Wortlaut auf governo.it (abgerufen 24.12.2026); jede Lösung nennt den Belegsatz. Nicht am Video geprüft: Der Player der Seite ist ein YouTube-Video (Kanal Palazzo Chigi), YouTube ist im Arbeitsnetz gesperrt. Ob die gesprochene Fassung wörtlich dem Text entspricht, bitte einmal beim Anschauen prüfen.",
+        "Ausschnitt: das ganze Video (Anfang bis Ende), keine Zeitmarken. Länge nicht gemessen; Schätzung aus der Wortzahl des Wortlauts (196 Wörter ≈ 1,5 min bei 120–140 Wörtern pro Minute).",
+        "Auf der verlinkten Seite steht der Wortlaut unter dem Video. Für das Hören nur das Video zeigen bzw. erst nach dem Lösen mitlesen.",
+        "Textsorte: Videobotschaft der Regierungschefin (politische Rede mit wertenden Aussagen). Die Aufgaben fragen nur Inhalte ab, keine Bewertung der Regierungspolitik."
+      ],
+      "sources": [
+        {
+          "kind": "external",
+          "citation": "Presidenza del Consiglio dei Ministri: „Giornata nazionale della Colletta Alimentare, il videomessaggio del Presidente Meloni“, www.governo.it, 13.11.2026. Video (Player der Seite) und amtlicher Wortlaut auf der verlinkten Seite. Texte von governo.it laut Note legali unter CC BY 3.0 IT (https://www.governo.it/it/note-legali); auf der Seite kein abweichender Hinweis (geprüft 24.12.2026). daje verlinkt nur und bettet nichts ein; zitiert werden nur einzelne Belegsätze in den Lösungen. Aufgaben von theis.",
+          "url": "https://www.governo.it/it/articolo/giornata-nazionale-della-colletta-alimentare-videomessaggio-del-presidente-meloni/33112",
+          "rights": "cleared"
+        }
+      ],
+      "questions": 7,
+      "questionTypes": [
+        "multiple_choice",
+        "note_fill",
+        "short_answer",
+        "single_choice",
+        "true_false"
+      ],
+      "transcriptCharacters": 0,
+      "vocabularyEntries": 8
+    },
+    {
+      "id": "it-b1-gov-corri-libera",
+      "title": "Corri Libera: una corsa a Roma",
+      "schemaVersion": "1.2",
+      "language": "it",
+      "level": "B1",
+      "media": {
+        "type": "link",
+        "url": "https://www.governo.it/it/articolo/corri-libera-uniti-contro-la-violenza-sulle-donne-il-videomessaggio-del-presidente-meloni",
+        "provider": "Presidenza del Consiglio dei Ministri"
+      },
+      "reviewNotes": [
+        "Aufgaben nur aus dem amtlichen Wortlaut auf governo.it (abgerufen 24.12.2026); jede Lösung nennt den Belegsatz. Nicht am Video geprüft: Der Player der Seite ist ein YouTube-Video (Kanal Palazzo Chigi), YouTube ist im Arbeitsnetz gesperrt. Ob die gesprochene Fassung wörtlich dem Text entspricht, bitte einmal beim Anschauen prüfen.",
+        "Ausschnitt: das ganze Video (Anfang bis Ende), keine Zeitmarken. Länge nicht gemessen; Schätzung aus der Wortzahl des Wortlauts (188 Wörter ≈ 1,5 min bei 120–140 Wörtern pro Minute).",
+        "Auf der verlinkten Seite steht der Wortlaut unter dem Video. Für das Hören nur das Video zeigen bzw. erst nach dem Lösen mitlesen.",
+        "Textsorte: Videobotschaft der Regierungschefin (politische Rede mit wertenden Aussagen). Die Aufgaben fragen nur Inhalte ab, keine Bewertung der Regierungspolitik."
+      ],
+      "sources": [
+        {
+          "kind": "external",
+          "citation": "Presidenza del Consiglio dei Ministri: „Corri Libera, uniti contro la violenza sulle donne. Il videomessaggio del Presidente Meloni“, www.governo.it, 14.11.2026. Video (Player der Seite) und amtlicher Wortlaut auf der verlinkten Seite. Texte von governo.it laut Note legali unter CC BY 3.0 IT (https://www.governo.it/it/note-legali); auf der Seite kein abweichender Hinweis (geprüft 24.12.2026). daje verlinkt nur und bettet nichts ein; zitiert werden nur einzelne Belegsätze in den Lösungen. Aufgaben von theis.",
+          "url": "https://www.governo.it/it/articolo/corri-libera-uniti-contro-la-violenza-sulle-donne-il-videomessaggio-del-presidente-meloni",
+          "rights": "cleared"
+        }
+      ],
+      "questions": 7,
+      "questionTypes": [
+        "note_fill",
+        "short_answer",
+        "single_choice",
+        "true_false"
+      ],
+      "transcriptCharacters": 0,
+      "vocabularyEntries": 8
+    },
+    {
+      "id": "it-b1-gov-cucina-unesco",
+      "title": "La cucina italiana, patrimonio dell’umanità",
+      "schemaVersion": "1.2",
+      "language": "it",
+      "level": "B1",
+      "media": {
+        "type": "link",
+        "url": "https://www.governo.it/it/articolo/unesco-la-cucina-italiana-patrimonio-dellumanit-videomessaggio-del-presidente-meloni/30541",
+        "provider": "Presidenza del Consiglio dei Ministri"
+      },
+      "reviewNotes": [
+        "Aufgaben nur aus dem amtlichen Wortlaut auf governo.it (abgerufen 24.12.2026); jede Lösung nennt den Belegsatz. Nicht am Video geprüft: Der Player der Seite ist ein YouTube-Video (Kanal Palazzo Chigi), YouTube ist im Arbeitsnetz gesperrt. Ob die gesprochene Fassung wörtlich dem Text entspricht, bitte einmal beim Anschauen prüfen.",
+        "Ausschnitt: das ganze Video (Anfang bis Ende), keine Zeitmarken. Länge nicht gemessen; Schätzung aus der Wortzahl des Wortlauts (299 Wörter ≈ 2–2,5 min bei 120–140 Wörtern pro Minute).",
+        "Auf der verlinkten Seite steht der Wortlaut unter dem Video. Für das Hören nur das Video zeigen bzw. erst nach dem Lösen mitlesen.",
+        "Textsorte: Videobotschaft der Regierungschefin (politische Rede mit wertenden Aussagen). Die Aufgaben fragen nur Inhalte ab, keine Bewertung der Regierungspolitik."
+      ],
+      "sources": [
+        {
+          "kind": "external",
+          "citation": "Presidenza del Consiglio dei Ministri: „UNESCO, la Cucina Italiana patrimonio dell'umanità: videomessaggio del Presidente Meloni“, www.governo.it, 10.12.2025. Video (Player der Seite) und amtlicher Wortlaut auf der verlinkten Seite. Texte von governo.it laut Note legali unter CC BY 3.0 IT (https://www.governo.it/it/note-legali); auf der Seite kein abweichender Hinweis (geprüft 24.12.2026). daje verlinkt nur und bettet nichts ein; zitiert werden nur einzelne Belegsätze in den Lösungen. Aufgaben von theis.",
+          "url": "https://www.governo.it/it/articolo/unesco-la-cucina-italiana-patrimonio-dellumanit-videomessaggio-del-presidente-meloni/30541",
+          "rights": "cleared"
+        }
+      ],
+      "questions": 7,
+      "questionTypes": [
+        "multiple_choice",
+        "note_fill",
+        "short_answer",
+        "single_choice",
+        "true_false"
+      ],
+      "transcriptCharacters": 0,
+      "vocabularyEntries": 8
+    },
+    {
+      "id": "it-b2-gov-italofonia",
+      "title": "La Comunità dell’Italofonia",
+      "schemaVersion": "1.2",
+      "language": "it",
+      "level": "B2",
+      "media": {
+        "type": "link",
+        "url": "https://www.governo.it/it/articolo/comunit-dell-italofonia-videomessaggio-del-presidente-meloni/30333",
+        "provider": "Presidenza del Consiglio dei Ministri"
+      },
+      "reviewNotes": [
+        "Aufgaben nur aus dem amtlichen Wortlaut auf governo.it (abgerufen 24.12.2026); jede Lösung nennt den Belegsatz. Nicht am Video geprüft: Der Player der Seite ist ein YouTube-Video (Kanal Palazzo Chigi), YouTube ist im Arbeitsnetz gesperrt. Ob die gesprochene Fassung wörtlich dem Text entspricht, bitte einmal beim Anschauen prüfen.",
+        "Ausschnitt: das ganze Video (Anfang bis Ende), keine Zeitmarken. Länge nicht gemessen; Schätzung aus der Wortzahl des Wortlauts (419 Wörter ≈ 3–3,5 min bei 120–140 Wörtern pro Minute).",
+        "Auf der verlinkten Seite steht der Wortlaut unter dem Video. Für das Hören nur das Video zeigen bzw. erst nach dem Lösen mitlesen.",
+        "Textsorte: Videobotschaft der Regierungschefin (politische Rede mit wertenden Aussagen). Die Aufgaben fragen nur Inhalte ab, keine Bewertung der Regierungspolitik."
+      ],
+      "sources": [
+        {
+          "kind": "external",
+          "citation": "Presidenza del Consiglio dei Ministri: „Comunità dell’Italofonia, videomessaggio del Presidente Meloni“, www.governo.it, 18.11.2025. Video (Player der Seite) und amtlicher Wortlaut auf der verlinkten Seite. Texte von governo.it laut Note legali unter CC BY 3.0 IT (https://www.governo.it/it/note-legali); auf der Seite kein abweichender Hinweis (geprüft 24.12.2026). daje verlinkt nur und bettet nichts ein; zitiert werden nur einzelne Belegsätze in den Lösungen. Aufgaben von theis.",
+          "url": "https://www.governo.it/it/articolo/comunit-dell-italofonia-videomessaggio-del-presidente-meloni/30333",
+          "rights": "cleared"
+        }
+      ],
+      "questions": 9,
+      "questionTypes": [
+        "multiple_choice",
+        "note_fill",
+        "short_answer",
+        "single_choice",
+        "true_false"
+      ],
+      "transcriptCharacters": 0,
+      "vocabularyEntries": 9
+    },
+    {
+      "id": "it-b2-gov-norcia-basilica",
+      "title": "Norcia: la Basilica riapre",
+      "schemaVersion": "1.2",
+      "language": "it",
+      "level": "B2",
+      "media": {
+        "type": "link",
+        "url": "https://www.governo.it/it/articolo/riapertura-della-basilica-di-san-benedetto-norcia-il-videomessaggio-del-presidente-meloni",
+        "provider": "Presidenza del Consiglio dei Ministri"
+      },
+      "reviewNotes": [
+        "Aufgaben nur aus dem amtlichen Wortlaut auf governo.it (abgerufen 24.12.2026); jede Lösung nennt den Belegsatz. Nicht am Video geprüft: Der Player der Seite ist ein YouTube-Video (Kanal Palazzo Chigi), YouTube ist im Arbeitsnetz gesperrt. Ob die gesprochene Fassung wörtlich dem Text entspricht, bitte einmal beim Anschauen prüfen.",
+        "Ausschnitt: das ganze Video (Anfang bis Ende), keine Zeitmarken. Länge nicht gemessen; Schätzung aus der Wortzahl des Wortlauts (266 Wörter ≈ 2–2,5 min bei 120–140 Wörtern pro Minute).",
+        "Auf der verlinkten Seite steht der Wortlaut unter dem Video. Für das Hören nur das Video zeigen bzw. erst nach dem Lösen mitlesen.",
+        "Textsorte: Videobotschaft der Regierungschefin (politische Rede mit wertenden Aussagen). Die Aufgaben fragen nur Inhalte ab, keine Bewertung der Regierungspolitik."
+      ],
+      "sources": [
+        {
+          "kind": "external",
+          "citation": "Presidenza del Consiglio dei Ministri: „Riapertura della Basilica di San Benedetto a Norcia, il videomessaggio del Presidente Meloni“, www.governo.it, 31.10.2025. Video (Player der Seite) und amtlicher Wortlaut auf der verlinkten Seite. Texte von governo.it laut Note legali unter CC BY 3.0 IT (https://www.governo.it/it/note-legali); auf der Seite kein abweichender Hinweis (geprüft 24.12.2026). daje verlinkt nur und bettet nichts ein; zitiert werden nur einzelne Belegsätze in den Lösungen. Aufgaben von theis.",
+          "url": "https://www.governo.it/it/articolo/riapertura-della-basilica-di-san-benedetto-norcia-il-videomessaggio-del-presidente-meloni",
+          "rights": "cleared"
+        }
+      ],
+      "questions": 8,
+      "questionTypes": [
+        "multiple_choice",
+        "note_fill",
+        "short_answer",
+        "single_choice",
+        "true_false"
+      ],
+      "transcriptCharacters": 0,
+      "vocabularyEntries": 10
     }
   ]
 }

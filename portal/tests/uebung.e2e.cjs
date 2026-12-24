@@ -217,7 +217,10 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       openListening(x.id);
       setFocusMode(false);
       const s = lessonProgress();
-      s.answers = {};
+      // Build 21: eine Antwort selbst eintragen (vorher kam sie zufällig aus dem Schritt LP-5, der dieselbe Übung traf);
+      // ganz leer prüft daje nicht („Noch nichts ausgefüllt“).
+      const sc = x.questions.find(q => q.type === 'single_choice');
+      s.answers = sc ? { [sc.id]: sc.options.find(o => o.id !== sc.correctOptionId).id } : {};
       s.checked = false;
       s.tries = 0;
       checkListening();

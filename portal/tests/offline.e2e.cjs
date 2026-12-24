@@ -32,6 +32,7 @@ const TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg',
   '.webmanifest': 'application/manifest+json'
 };
 
@@ -128,6 +129,67 @@ async function step(name, fn) {
     throw new Error('Fassung ' + fassung + ' nicht vollständig abgelegt');
   };
 
+
+  /* Build 21: Audio-Teilanfragen (Range) über den Service Worker, wie Safari/iOS sie stellt. */
+  const MP3 = 'assets/voa-welcome.mp3';
+  const MP3_SIZE = fs.statSync(path.join(DIST, MP3)).size;
+  const rangeCheck = () =>
+    page.evaluate(async f => {
+      const get = async range => {
+        const r = await fetch(f, { headers: { Range: range } });
+        const b = await r.arrayBuffer();
+        return {
+          status: r.status,
+          range: r.headers.get('content-range'),
+          length: r.headers.get('content-length'),
+          accept: r.headers.get('accept-ranges'),
+          type: r.headers.get('content-type'),
+          bytes: b.byteLength,
+          first: [...new Uint8Array(b.slice(0, 3))]
+        };
+      };
+      return {
+        a: await get('bytes=0-1023'),
+        b: await get('bytes=-100'),
+        c: await get('bytes=1000-'),
+        d: await get('bytes=999999999-')
+      };
+    }, MP3);
+  const audioPlayable = () =>
+    page.evaluate(
+      f =>
+        new Promise((resolve, reject) => {
+          const a = new Audio();
+          const t = setTimeout(() => reject(new Error('readyState ' + a.readyState)), 15000);
+          a.addEventListener('error', () => reject(new Error('Audiofehler ' + (a.error && a.error.code))));
+          a.addEventListener('canplay', () => {
+            a.addEventListener('seeked', () => {
+              clearTimeout(t);
+              resolve({ ready: a.readyState, dauer: Math.round(a.duration) });
+            }, { once: true });
+            a.currentTime = 5; // Springen (±5 s in der App) braucht eine weitere Teilanfrage
+          }, { once: true });
+          a.preload = 'auto';
+          a.src = f;
+          a.load();
+        }),
+      MP3
+    );
+  const expectRanges = r => {
+    assert.deepEqual(r.a, {
+      status: 206, range: `bytes 0-1023/${MP3_SIZE}`, length: '1024', accept: 'bytes',
+      type: 'audio/mpeg', bytes: 1024, first: r.a.first
+    });
+    assert.ok(r.a.first[0] === 0x49 || r.a.first[0] === 0xff, 'MP3-Anfang erwartet: ' + r.a.first);
+    assert.equal(r.b.status, 206);
+    assert.equal(r.b.range, `bytes ${MP3_SIZE - 100}-${MP3_SIZE - 1}/${MP3_SIZE}`);
+    assert.equal(r.b.bytes, 100);
+    assert.equal(r.c.range, `bytes 1000-${MP3_SIZE - 1}/${MP3_SIZE}`);
+    assert.equal(r.c.bytes, MP3_SIZE - 1000);
+    assert.equal(r.d.status, 416);
+    assert.equal(r.d.range, `bytes */${MP3_SIZE}`);
+  };
+
   await step('Erster Besuch: Service Worker legt die Fassung vollständig ab', async () => {
     await page.goto(base, { waitUntil: 'load' });
     await startShown();
@@ -205,6 +267,29 @@ async function step(name, fn) {
     state.offline = false;
   });
 
+  await step('Build 21: Audio ohne Netz – vorab gespeichert, Range-Anfragen 206, Audio spielbar', async () => {
+    state.offline = false;
+    // Vorab gespeichert, ohne dass das Audio je abgespielt wurde.
+    let da = false;
+    for (let i = 0; i < 120 && !da; i++) {
+      da = await page.evaluate(
+        async ([f, p]) => !!(await (await caches.open('daje-app-' + f)).match(new URL(p, location.href).href)),
+        [manifest.fassung, MP3]
+      );
+      if (!da) await page.waitForTimeout(250);
+    }
+    assert.ok(da, 'Audio nicht vorab in der Fassung gespeichert');
+    state.offline = true;
+    await newTab();
+    await page.goto(base, { waitUntil: 'load' });
+    await startShown();
+    expectRanges(await rangeCheck());
+    const a = await audioPlayable();
+    assert.ok(a.ready >= 2, 'readyState ' + a.ready);
+    assert.ok(a.dauer > 5, 'Dauer ' + a.dauer);
+    state.offline = false;
+  });
+
   await step(
     'Neue Veröffentlichung: wird vollständig übernommen, ohne Netz nie mit der alten gemischt',
     async () => {
@@ -278,6 +363,19 @@ async function step(name, fn) {
     await startShown();
     assert.equal(await page.evaluate(() => window.__fassung), 'ohne-verzeichnis');
     assert.ok(state.hits.includes('stock-data.js'), 'Netz zuerst erwartet');
+    // Build 21: Audio ohne Ablage wird bei der ersten Teilanfrage einmal ganz geladen und gespeichert.
+    await page.evaluate(async p => {
+      const key = new URL(p, location.href).href;
+      for (const n of await caches.keys()) await (await caches.open(n)).delete(key);
+    }, MP3);
+    state.hits = [];
+    const online = await rangeCheck();
+    expectRanges(online);
+    assert.equal(state.hits.filter(h => h === MP3).length, 1, 'einmal vollständig laden: ' + state.hits);
+    state.offline = true;
+    expectRanges(await rangeCheck());
+    assert.ok((await audioPlayable()).ready >= 2);
+    state.offline = false;
   });
 
   await step('Lernstand (localStorage) bleibt unberührt, keine Seitenfehler', async () => {

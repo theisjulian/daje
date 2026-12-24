@@ -1,0 +1,348 @@
+{
+  "format": "theis-learning-package",
+  "schemaVersion": "1.2",
+  "kind": "listening",
+  "id": "it-b2-gov-italofonia",
+  "title": "La Comunità dell’Italofonia",
+  "language": "it",
+  "level": "B2",
+  "reviewStatus": "unchecked",
+  "description": "Kl. 12/13 · Abitur Teil A · Audio/Video auf der offiziellen Seite (externer Link). Videobotschaft der Regierung zur Gründung der Comunità dell’Italofonia, Hörverstehen im Stil von Abitur Teil A (ca. 3–3,5 Minuten).",
+  "topics": [
+    "lingua italiana",
+    "cultura",
+    "mondo"
+  ],
+  "cover": "wave",
+  "estimatedMinutes": 18,
+  "media": {
+    "type": "link",
+    "url": "https://www.governo.it/it/articolo/comunit-dell-italofonia-videomessaggio-del-presidente-meloni/30333",
+    "provider": "Presidenza del Consiglio dei Ministri"
+  },
+  "transcriptPublic": false,
+  "levelLabel": "Kl. 12/13 · Abitur Teil A",
+  "sources": [
+    {
+      "kind": "external",
+      "citation": "Presidenza del Consiglio dei Ministri: „Comunità dell’Italofonia, videomessaggio del Presidente Meloni“, www.governo.it, 18.11.2025. Video (Player der Seite) und amtlicher Wortlaut auf der verlinkten Seite. Texte von governo.it laut Note legali unter CC BY 3.0 IT (https://www.governo.it/it/note-legali); auf der Seite kein abweichender Hinweis (geprüft 24.12.2026). daje verlinkt nur und bettet nichts ein; zitiert werden nur einzelne Belegsätze in den Lösungen. Aufgaben von theis.",
+      "url": "https://www.governo.it/it/articolo/comunit-dell-italofonia-videomessaggio-del-presidente-meloni/30333",
+      "rights": "cleared"
+    }
+  ],
+  "reviewNotes": [
+    "Aufgaben nur aus dem amtlichen Wortlaut auf governo.it (abgerufen 24.12.2026); jede Lösung nennt den Belegsatz. Nicht am Video geprüft: Der Player der Seite ist ein YouTube-Video (Kanal Palazzo Chigi), YouTube ist im Arbeitsnetz gesperrt. Ob die gesprochene Fassung wörtlich dem Text entspricht, bitte einmal beim Anschauen prüfen.",
+    "Ausschnitt: das ganze Video (Anfang bis Ende), keine Zeitmarken. Länge nicht gemessen; Schätzung aus der Wortzahl des Wortlauts (419 Wörter ≈ 3–3,5 min bei 120–140 Wörtern pro Minute).",
+    "Auf der verlinkten Seite steht der Wortlaut unter dem Video. Für das Hören nur das Video zeigen bzw. erst nach dem Lösen mitlesen.",
+    "Textsorte: Videobotschaft der Regierungschefin (politische Rede mit wertenden Aussagen). Die Aufgaben fragen nur Inhalte ab, keine Bewertung der Regierungspolitik."
+  ],
+  "teacherNotes": {
+    "warmup": [
+      "Lies zuerst alle Aufgaben und die Wörter zu dieser Übung.",
+      "Öffne dann das Video auf governo.it. Unter dem Video steht der Text: Lies ihn erst, wenn du die Aufgaben gelöst hast."
+    ],
+    "steps": [
+      "Wörter zur Übung vorentlasten (Liste „Wörter zu dieser Übung“).",
+      "Aufgaben vor dem ersten Hören lesen lassen.",
+      "Video auf governo.it zweimal abspielen (Beamer: nur den Player zeigen, den Wortlaut darunter nicht).",
+      "Lösungen prüfen; die Belegsätze stehen in den Lösungen, der ganze Wortlaut auf der verlinkten Seite."
+    ],
+    "tips": [
+      "Die Seite von governo.it lädt den Player von YouTube erst dort; in daje wird nichts eingebettet."
+    ],
+    "followUp": [
+      "Quali immagini e quali ripetizioni rendono il messaggio più forte? Annota due esempi e spiega il loro effetto (orale o per iscritto)."
+    ]
+  },
+  "vocabularyIds": [],
+  "vocabulary": [
+    {
+      "id": "w1",
+      "target": "l’italofonia",
+      "translations": [
+        "die Gemeinschaft der italienischsprachigen Länder und Menschen"
+      ],
+      "acceptedAnswers": [],
+      "example": "La Comunità dell’Italofonia."
+    },
+    {
+      "id": "w2",
+      "target": "la domanda (di)",
+      "translations": [
+        "die Nachfrage (nach)"
+      ],
+      "acceptedAnswers": [],
+      "example": "La sempre crescente domanda d’Italia."
+    },
+    {
+      "id": "w3",
+      "target": "declinarsi",
+      "translations": [
+        "sich ausprägen",
+        "sich zeigen (in verschiedenen Formen)"
+      ],
+      "acceptedAnswers": [],
+      "example": "Una domanda che si declina in tante lingue."
+    },
+    {
+      "id": "w4",
+      "target": "sprigionare",
+      "translations": [
+        "freisetzen",
+        "entfalten"
+      ],
+      "acceptedAnswers": [],
+      "example": "Una lingua che sprigiona la sua missione culturale."
+    },
+    {
+      "id": "w5",
+      "target": "germogliare",
+      "translations": [
+        "keimen",
+        "entstehen"
+      ],
+      "acceptedAnswers": [],
+      "example": "Una lingua germogliata dalla sintesi di classicità e cristianesimo."
+    },
+    {
+      "id": "w6",
+      "target": "il pellegrino",
+      "translations": [
+        "der Pilger"
+      ],
+      "acceptedAnswers": [],
+      "example": "Sulle vie dei pellegrini."
+    },
+    {
+      "id": "w7",
+      "target": "la dichiarazione comune",
+      "translations": [
+        "die gemeinsame Erklärung"
+      ],
+      "acceptedAnswers": [],
+      "example": "Oggi firmiamo una Dichiarazione comune."
+    },
+    {
+      "id": "w8",
+      "target": "gettare le fondamenta",
+      "translations": [
+        "den Grundstein legen"
+      ],
+      "acceptedAnswers": [],
+      "example": "Gettiamo le fondamenta di una nuova Comunità."
+    },
+    {
+      "id": "w9",
+      "target": "il senso di appartenenza",
+      "translations": [
+        "das Zugehörigkeitsgefühl"
+      ],
+      "acceptedAnswers": [],
+      "example": "Il senso di appartenenza degli italiani all’estero."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "prompt": "Perché la Presidente dà il benvenuto a Roma ai Ministri e ai Capi delegazione?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hanno scelto di dare vita alla Comunità dell’Italofonia."
+        },
+        {
+          "id": "b",
+          "text": "Partecipano a un vertice sull’energia."
+        },
+        {
+          "id": "c",
+          "text": "Inaugurano una scuola italiana all’estero."
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "Sono davvero molto contenta di dare il mio benvenuto a Roma a tutti voi, ai Ministri e ai Capi delegazione, che hanno accettato il nostro invito e scelto di dare vita insieme a noi alla Comunità dell’Italofonia.",
+      "explanation": "Belegsatz: «Sono davvero molto contenta di dare il mio benvenuto a Roma a tutti voi, ai Ministri e ai Capi delegazione, che hanno accettato il nostro invito e scelto di dare vita insieme a noi alla Comunità dell’Italofonia.»"
+    },
+    {
+      "id": "q2",
+      "type": "single_choice",
+      "prompt": "Qual è l’obiettivo di fondo dell’iniziativa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "rispondere alla sempre crescente domanda d’Italia nel mondo"
+        },
+        {
+          "id": "b",
+          "text": "ridurre il numero delle lingue studiate in Europa"
+        },
+        {
+          "id": "c",
+          "text": "aprire nuove università italiane all’estero"
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "È un’iniziativa nella quale crediamo molto, perché si pone un obiettivo di fondo: rispondere alla sempre crescente domanda d’Italia che c’è nel mondo.",
+      "explanation": "Belegsatz: «È un’iniziativa nella quale crediamo molto, perché si pone un obiettivo di fondo: rispondere alla sempre crescente domanda d’Italia che c’è nel mondo.»"
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "prompt": "In quali campi c’è, secondo il messaggio, una «domanda d’Italia»? Scegli i campi nominati.",
+      "options": [
+        {
+          "id": "a",
+          "text": "la musica"
+        },
+        {
+          "id": "b",
+          "text": "il design"
+        },
+        {
+          "id": "c",
+          "text": "lo sport"
+        },
+        {
+          "id": "d",
+          "text": "la letteratura"
+        },
+        {
+          "id": "e",
+          "text": "l’agricoltura"
+        },
+        {
+          "id": "f",
+          "text": "il turismo"
+        },
+        {
+          "id": "g",
+          "text": "la moda"
+        },
+        {
+          "id": "h",
+          "text": "l’informatica"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d",
+        "f",
+        "g"
+      ],
+      "evidence": "Dalla musica al design, dall’arte alla letteratura, dalla scienza all’industria, dal turismo alla moda.",
+      "explanation": "Belegsatz: «Dalla musica al design, dall’arte alla letteratura, dalla scienza all’industria, dal turismo alla moda.»"
+    },
+    {
+      "id": "q4",
+      "type": "note_fill",
+      "prompt": "Completa gli appunti.",
+      "text": "Fuori dall’Italia l’italiano è parlato da oltre [[g1]] milioni di persone.\nPromuovono l’italiano all’estero gli Istituti di [[g2]] e le [[g3]] all’estero.\nIl bel canto e l’opera lirica: Patrimonio [[g4]] dell’umanità.",
+      "gaps": [
+        {
+          "id": "g1",
+          "acceptedAnswers": [
+            "80",
+            "ottanta"
+          ]
+        },
+        {
+          "id": "g2",
+          "acceptedAnswers": [
+            "Cultura"
+          ]
+        },
+        {
+          "id": "g3",
+          "acceptedAnswers": [
+            "scuole"
+          ]
+        },
+        {
+          "id": "g4",
+          "acceptedAnswers": [
+            "immateriale"
+          ]
+        }
+      ],
+      "evidence": "Perché fuori dai confini nazionali l’italiano è parlato da oltre 80 milioni di persone e si conferma una delle lingue più studiate al mondo, anche grazie al prezioso lavoro di promozione che portano avanti gli Istituti di Cultura e le scuole all’estero.",
+      "explanation": "Belegsatz: «Perché fuori dai confini nazionali l’italiano è parlato da oltre 80 milioni di persone e si conferma una delle lingue più studiate al mondo, anche grazie al prezioso lavoro di promozione che portano avanti gli Istituti di Cultura e le scuole all’estero.»"
+    },
+    {
+      "id": "q5",
+      "type": "true_false",
+      "prompt": "L’italiano, secondo il messaggio, è nato dalla sintesi di classicità e cristianesimo.",
+      "answer": true,
+      "evidence": "Se ci hanno ascoltato, è anche grazie alla nostra lingua, germogliata dalla sintesi di classicità e cristianesimo, resa viva nelle università, nei castelli, nei monasteri e sulle vie dei pellegrini.",
+      "explanation": "Belegsatz: «Se ci hanno ascoltato, è anche grazie alla nostra lingua, germogliata dalla sintesi di classicità e cristianesimo, resa viva nelle università, nei castelli, nei monasteri e sulle vie dei pellegrini.»"
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "prompt": "Secondo il messaggio, promuovere la lingua all’estero è meno importante che promuovere l’economia.",
+      "answer": false,
+      "evidence": "Perché la promozione della lingua e della cultura italiana all’estero è un investimento strategico, non meno importante della promozione della nostra offerta economica o industriale.",
+      "explanation": "Belegsatz: «Perché la promozione della lingua e della cultura italiana all’estero è un investimento strategico, non meno importante della promozione della nostra offerta economica o industriale.»"
+    },
+    {
+      "id": "q7",
+      "type": "short_answer",
+      "prompt": "Che cosa firmano oggi i partecipanti? Rispondi con due parole.",
+      "acceptedAnswers": [
+        "una Dichiarazione comune",
+        "Dichiarazione comune",
+        "la Dichiarazione comune",
+        "una dichiarazione comune"
+      ],
+      "modelAnswer": "una Dichiarazione comune",
+      "promptHelp": "Was unterschreiben die Teilnehmenden heute? Zwei Wörter auf Italienisch.",
+      "evidence": "Oggi firmiamo una Dichiarazione comune fatta di impegni concreti e iniziative operative e gettiamo le fondamenta di una nuova Comunità, da costruire e alimentare insieme.",
+      "explanation": "Belegsatz: «Oggi firmiamo una Dichiarazione comune fatta di impegni concreti e iniziative operative e gettiamo le fondamenta di una nuova Comunità, da costruire e alimentare insieme.»"
+    },
+    {
+      "id": "q8",
+      "type": "single_choice",
+      "prompt": "Chi sono, secondo il messaggio, gli «Ambasciatori nel mondo» dell’amore per l’Italia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "gli italiani all’estero"
+        },
+        {
+          "id": "b",
+          "text": "i diplomatici del Ministero degli Esteri"
+        },
+        {
+          "id": "c",
+          "text": "i turisti stranieri in Italia"
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "Lo faremo potendo contare prima di tutto sull’energia, la passione e il senso di appartenenza degli italiani all’estero, che da sempre rappresentano gli Ambasciatori nel mondo dell’amore per la nostra Patria, la nostra lingua, la nostra cultura.",
+      "explanation": "Belegsatz: «Lo faremo potendo contare prima di tutto sull’energia, la passione e il senso di appartenenza degli italiani all’estero, che da sempre rappresentano gli Ambasciatori nel mondo dell’amore per la nostra Patria, la nostra lingua, la nostra cultura.»"
+    },
+    {
+      "id": "q9",
+      "type": "single_choice",
+      "prompt": "Con quale immagine finale la Presidente descrive la lingua italiana?",
+      "options": [
+        {
+          "id": "a",
+          "text": "un film in cui ogni parola è una scena"
+        },
+        {
+          "id": "b",
+          "text": "un ponte tra i popoli"
+        },
+        {
+          "id": "c",
+          "text": "una casa con molte finestre"
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "Perché la lingua italiana è un film in cui ogni parola è una scena e ogni frase un capolavoro.",
+      "explanation": "Belegsatz: «Perché la lingua italiana è un film in cui ogni parola è una scena e ogni frase un capolavoro.»"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "format": "theis-learning-package",
+  "schemaVersion": "1.2",
+  "kind": "listening",
+  "id": "it-b1-gov-colletta-alimentare",
+  "title": "La Colletta Alimentare",
+  "language": "it",
+  "level": "B1",
+  "reviewStatus": "unchecked",
+  "description": "Kl. 10/11 · Audio/Video auf der offiziellen Seite (externer Link). Videobotschaft der Regierung zur Lebensmittelsammlung am 14. November 2026 (ca. 1,5 Minuten).",
+  "topics": [
+    "volontariato",
+    "solidarietà",
+    "società"
+  ],
+  "cover": "wave",
+  "estimatedMinutes": 12,
+  "media": {
+    "type": "link",
+    "url": "https://www.governo.it/it/articolo/giornata-nazionale-della-colletta-alimentare-videomessaggio-del-presidente-meloni/33112",
+    "provider": "Presidenza del Consiglio dei Ministri"
+  },
+  "transcriptPublic": false,
+  "levelLabel": "Kl. 10/11",
+  "sources": [
+    {
+      "kind": "external",
+      "citation": "Presidenza del Consiglio dei Ministri: „Giornata nazionale della Colletta Alimentare, il videomessaggio del Presidente Meloni“, www.governo.it, 13.11.2026. Video (Player der Seite) und amtlicher Wortlaut auf der verlinkten Seite. Texte von governo.it laut Note legali unter CC BY 3.0 IT (https://www.governo.it/it/note-legali); auf der Seite kein abweichender Hinweis (geprüft 24.12.2026). daje verlinkt nur und bettet nichts ein; zitiert werden nur einzelne Belegsätze in den Lösungen. Aufgaben von theis.",
+      "url": "https://www.governo.it/it/articolo/giornata-nazionale-della-colletta-alimentare-videomessaggio-del-presidente-meloni/33112",
+      "rights": "cleared"
+    }
+  ],
+  "reviewNotes": [
+    "Aufgaben nur aus dem amtlichen Wortlaut auf governo.it (abgerufen 24.12.2026); jede Lösung nennt den Belegsatz. Nicht am Video geprüft: Der Player der Seite ist ein YouTube-Video (Kanal Palazzo Chigi), YouTube ist im Arbeitsnetz gesperrt. Ob die gesprochene Fassung wörtlich dem Text entspricht, bitte einmal beim Anschauen prüfen.",
+    "Ausschnitt: das ganze Video (Anfang bis Ende), keine Zeitmarken. Länge nicht gemessen; Schätzung aus der Wortzahl des Wortlauts (196 Wörter ≈ 1,5 min bei 120–140 Wörtern pro Minute).",
+    "Auf der verlinkten Seite steht der Wortlaut unter dem Video. Für das Hören nur das Video zeigen bzw. erst nach dem Lösen mitlesen.",
+    "Textsorte: Videobotschaft der Regierungschefin (politische Rede mit wertenden Aussagen). Die Aufgaben fragen nur Inhalte ab, keine Bewertung der Regierungspolitik."
+  ],
+  "teacherNotes": {
+    "warmup": [
+      "Lies zuerst alle Aufgaben und die Wörter zu dieser Übung.",
+      "Öffne dann das Video auf governo.it. Unter dem Video steht der Text: Lies ihn erst, wenn du die Aufgaben gelöst hast."
+    ],
+    "steps": [
+      "Wörter zur Übung vorentlasten (Liste „Wörter zu dieser Übung“).",
+      "Aufgaben vor dem ersten Hören lesen lassen.",
+      "Video auf governo.it zweimal abspielen (Beamer: nur den Player zeigen, den Wortlaut darunter nicht).",
+      "Lösungen prüfen; die Belegsätze stehen in den Lösungen, der ganze Wortlaut auf der verlinkten Seite."
+    ],
+    "tips": [
+      "Die Seite von governo.it lädt den Player von YouTube erst dort; in daje wird nichts eingebettet."
+    ]
+  },
+  "vocabularyIds": [],
+  "vocabulary": [
+    {
+      "id": "w1",
+      "target": "la colletta",
+      "translations": [
+        "die Sammlung (Spendensammlung)"
+      ],
+      "acceptedAnswers": [],
+      "example": "La Colletta Alimentare si svolge in tutta Italia."
+    },
+    {
+      "id": "w2",
+      "target": "il volontario / la volontaria",
+      "translations": [
+        "der/die Freiwillige",
+        "der/die Ehrenamtliche"
+      ],
+      "acceptedAnswers": [],
+      "example": "Ci saranno oltre 160 mila volontari."
+    },
+    {
+      "id": "w3",
+      "target": "la pettorina",
+      "translations": [
+        "das Leibchen",
+        "die Überziehweste"
+      ],
+      "acceptedAnswers": [],
+      "example": "Tutti hanno la pettorina arancione."
+    },
+    {
+      "id": "w4",
+      "target": "i generi alimentari",
+      "translations": [
+        "die Lebensmittel"
+      ],
+      "acceptedAnswers": [],
+      "example": "I volontari raccolgono generi alimentari."
+    },
+    {
+      "id": "w5",
+      "target": "donare",
+      "translations": [
+        "spenden",
+        "schenken"
+      ],
+      "acceptedAnswers": [],
+      "example": "Donate un pacco di riso."
+    },
+    {
+      "id": "w6",
+      "target": "fare la spesa",
+      "translations": [
+        "einkaufen (Lebensmittel)"
+      ],
+      "acceptedAnswers": [],
+      "example": "Se domani andate a fare la spesa…"
+    },
+    {
+      "id": "w7",
+      "target": "il latte a lunga conservazione",
+      "translations": [
+        "die H-Milch"
+      ],
+      "acceptedAnswers": [],
+      "example": "Un litro di latte a lunga conservazione."
+    },
+    {
+      "id": "w8",
+      "target": "i legumi",
+      "translations": [
+        "die Hülsenfrüchte"
+      ],
+      "acceptedAnswers": [],
+      "example": "Una scatola di legumi."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "prompt": "Quando si svolge la Giornata nazionale della Colletta Alimentare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sabato 14 novembre"
+        },
+        {
+          "id": "b",
+          "text": "domenica 15 novembre"
+        },
+        {
+          "id": "c",
+          "text": "venerdì 13 novembre"
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "Domani è sabato 14 novembre e si svolge in tutta Italia la Giornata nazionale della Colletta Alimentare, l’iniziativa che il Banco Alimentare promuove ormai da 30 anni per aiutare chi è più in difficoltà.",
+      "explanation": "Belegsatz: «Domani è sabato 14 novembre e si svolge in tutta Italia la Giornata nazionale della Colletta Alimentare, l’iniziativa che il Banco Alimentare promuove ormai da 30 anni per aiutare chi è più in difficoltà.»"
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "prompt": "Il Banco Alimentare promuove la Colletta da 30 anni.",
+      "answer": true,
+      "evidence": "Domani è sabato 14 novembre e si svolge in tutta Italia la Giornata nazionale della Colletta Alimentare, l’iniziativa che il Banco Alimentare promuove ormai da 30 anni per aiutare chi è più in difficoltà.",
+      "explanation": "Belegsatz: «Domani è sabato 14 novembre e si svolge in tutta Italia la Giornata nazionale della Colletta Alimentare, l’iniziativa che il Banco Alimentare promuove ormai da 30 anni per aiutare chi è più in difficoltà.»"
+    },
+    {
+      "id": "q3",
+      "type": "note_fill",
+      "prompt": "Completa gli appunti con i numeri e il colore.",
+      "text": "Supermercati: oltre [[g1]] mila\nVolontari: oltre [[g2]] mila\nColore della pettorina: [[g3]]",
+      "gaps": [
+        {
+          "id": "g1",
+          "acceptedAnswers": [
+            "12",
+            "dodici"
+          ]
+        },
+        {
+          "id": "g2",
+          "acceptedAnswers": [
+            "160",
+            "centosessanta"
+          ]
+        },
+        {
+          "id": "g3",
+          "acceptedAnswers": [
+            "arancione",
+            "arancio"
+          ]
+        }
+      ],
+      "evidence": "Domani, davanti ad oltre 12 mila supermercati grandi e piccoli, da Nord a Sud, ci saranno oltre 160 mila volontari, tutti con la loro pettorina arancione, per raccogliere generi alimentari e donarli a chi ne ha più bisogno.",
+      "explanation": "Belegsatz: «Domani, davanti ad oltre 12 mila supermercati grandi e piccoli, da Nord a Sud, ci saranno oltre 160 mila volontari, tutti con la loro pettorina arancione, per raccogliere generi alimentari e donarli a chi ne ha più bisogno.»"
+    },
+    {
+      "id": "q4",
+      "type": "short_answer",
+      "prompt": "Dove si trovano i volontari? Rispondi in italiano.",
+      "acceptedAnswers": [
+        "davanti ai supermercati",
+        "ai supermercati",
+        "davanti ai supermercati grandi e piccoli",
+        "davanti a supermercati",
+        "davanti al supermercato",
+        "supermercati",
+        "ai supermercati grandi e piccoli"
+      ],
+      "modelAnswer": "davanti ai supermercati",
+      "promptHelp": "Wo stehen die Freiwilligen? Antworte auf Italienisch.",
+      "evidence": "Domani, davanti ad oltre 12 mila supermercati grandi e piccoli, da Nord a Sud, ci saranno oltre 160 mila volontari, tutti con la loro pettorina arancione, per raccogliere generi alimentari e donarli a chi ne ha più bisogno.",
+      "explanation": "Belegsatz: «Domani, davanti ad oltre 12 mila supermercati grandi e piccoli, da Nord a Sud, ci saranno oltre 160 mila volontari, tutti con la loro pettorina arancione, per raccogliere generi alimentari e donarli a chi ne ha più bisogno.»"
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "prompt": "Quali prodotti nomina il messaggio? Scegli tutte le risposte giuste.",
+      "options": [
+        {
+          "id": "a",
+          "text": "un pacco di riso"
+        },
+        {
+          "id": "b",
+          "text": "un chilo di pasta"
+        },
+        {
+          "id": "c",
+          "text": "pane fresco"
+        },
+        {
+          "id": "d",
+          "text": "una bottiglia d’olio"
+        },
+        {
+          "id": "e",
+          "text": "frutta"
+        },
+        {
+          "id": "f",
+          "text": "una scatola di legumi"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d",
+        "f"
+      ],
+      "evidence": "Se domani andate a fare la spesa, fermatevi un istante, cercate uno di quei volontari con la pettorina arancione del Banco Alimentare e donate un pacco di riso, un chilo di pasta, una bottiglia d’olio, un litro di latte a lunga conservazione o una scatola di legumi, quello che volete, quello che potete.",
+      "explanation": "Belegsatz: «Se domani andate a fare la spesa, fermatevi un istante, cercate uno di quei volontari con la pettorina arancione del Banco Alimentare e donate un pacco di riso, un chilo di pasta, una bottiglia d’olio, un litro di latte a lunga conservazione o una scatola di legumi, quello che volete, quello che potete.»"
+    },
+    {
+      "id": "q6",
+      "type": "single_choice",
+      "prompt": "Che cosa chiede la Presidente a chi va a fare la spesa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "di donare un prodotto a un volontario"
+        },
+        {
+          "id": "b",
+          "text": "di diventare volontario per un anno"
+        },
+        {
+          "id": "c",
+          "text": "di fare la spesa solo nei piccoli supermercati"
+        }
+      ],
+      "correctOptionId": "a",
+      "evidence": "Se domani andate a fare la spesa, fermatevi un istante, cercate uno di quei volontari con la pettorina arancione del Banco Alimentare e donate un pacco di riso, un chilo di pasta, una bottiglia d’olio, un litro di latte a lunga conservazione o una scatola di legumi, quello che volete, quello che potete.",
+      "explanation": "Belegsatz: «Se domani andate a fare la spesa, fermatevi un istante, cercate uno di quei volontari con la pettorina arancione del Banco Alimentare e donate un pacco di riso, un chilo di pasta, una bottiglia d’olio, un litro di latte a lunga conservazione o una scatola di legumi, quello che volete, quello che potete.»"
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "prompt": "Secondo il messaggio, solo i grandi gesti fanno la differenza.",
+      "answer": false,
+      "evidence": "E fatelo con una consapevolezza: ogni gesto, anche il più piccolo, anche quello all’apparenza insignificante, può fare la differenza per chi ha poco o addirittura nulla.",
+      "explanation": "Belegsatz: «E fatelo con una consapevolezza: ogni gesto, anche il più piccolo, anche quello all’apparenza insignificante, può fare la differenza per chi ha poco o addirittura nulla.»"
+    }
+  ]
+}
