@@ -1518,7 +1518,7 @@ document.addEventListener('click', e => {
     fold.querySelector('summary')?.focus({ preventScroll: true });
     return;
   }
-  const kapsel = document.querySelector('.ex-kapsel[data-ex-blatt="regel"]');
+  const kapsel = document.querySelector('#ex-werkzeuge [data-ex-blatt="regel"]:not([hidden])'); // Build 15: vorher .ex-kapsel (gibt es seit Build 12 nicht mehr)
   if (kapsel) {
     if (document.body.classList.contains('ex-blatt-offen') && document.getElementById('ex-blatt')?.dataset.art === 'regel') return;
     kapsel.click();
@@ -1770,7 +1770,8 @@ function resultBanner(x, state) {
   if (state.openResult) {
     const o = state.openResult,
       offen = o.total - o.answered;
-    return `<section class="result-banner is-unfinished" role="status"><div class="result-score" style="--p:${o.answered ? Math.round((100 * o.correct) / o.answered) : 0}"><b>${o.correct}</b><span>von ${o.answered}</span></div><div><h2>Noch nicht fertig</h2><p>${o.correct} von ${o.answered} ausgefüllten Stellen sind richtig. ${offen === 1 ? 'Eine Stelle ist noch leer.' : offen + ' Stellen sind noch leer.'} Ein Ergebnis speichert daje erst, wenn mindestens die Hälfte ausgefüllt ist.</p><p class="retry-row"><button type="button" class="button primary" data-portal="continue-fill">Weiter ausfüllen</button></p></div></section>`;
+    // Build 15 (R13-21, L15-15): neutraler Ring „3 von 10 ausgefüllt“ (Stand, keine Note), kurze Sätze
+    return `<section class="result-banner is-unfinished" role="status"><div class="result-score is-stand" style="--p:${o.total ? Math.round((100 * o.answered) / o.total) : 0}"><b>${o.answered}</b><span>von ${o.total}</span><span class="rs-was">ausgefüllt</span></div><div><h2>Noch nicht fertig</h2><p><span>${offen === 1 ? 'Eine Stelle ist noch leer.' : offen + ' Stellen sind noch leer.'}</span> <span>${o.answered === 1 ? (o.correct ? 'Deine Antwort stimmt.' : 'Deine Antwort stimmt noch nicht.') : o.correct + ' von ' + o.answered + ' Antworten stimmen.'}</span> <span>Gespeichert wird erst ab der Hälfte.</span></p><p class="retry-row"><button type="button" class="button primary" data-portal="continue-fill">Weiter ausfüllen</button></p></div></section>`;
   }
   const r = state.lastResult;
   const nx = nextInTopic(x);
@@ -2083,7 +2084,7 @@ function readingHTML(x) {
   }
   const paras = blocks.map(p => `<p>${readingInline(p.trim())}</p>`).join('');
   // Build 12 (Sprachmittlung DE→IT): deutscher Ausgangstext trägt lang="de" (Silbentrennung, Vorlesen, Bildschirmleser).
-  return `<section class="reading-card" lang="${esc(r.language || x.language)}"><span class="eyebrow">${r.language === 'de' ? 'Text' : 'Testo'}</span>${r.origin === 'own' ? textHerkunftHTML() : ''}${r.title ? `<h3>${rich(r.title)}</h3>` : ''}<div class="reading-body">${paras}</div></section>`;
+  return `<section class="reading-card" lang="${esc(r.language || x.language)}"><span class="eyebrow" lang="${document.documentElement.lang || 'de'}">Text</span>${r.origin === 'own' ? textHerkunftHTML() : ''}${r.title ? `<h3>${rich(r.title)}</h3>` : ''}<div class="reading-body">${paras}</div></section>`;
 }
 /* Merkkasten einer Übung; hat die Übung keinen eigenen, gilt der Merkkasten ihres Themas (wie auf der Themenseite). */
 function grammarRuleOf(x) {

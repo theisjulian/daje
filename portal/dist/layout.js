@@ -397,9 +397,9 @@ document.addEventListener('keydown', e => {
     if (!form) return null;
     const bar = form.querySelector(':scope > .checkbar');
     const fokus = form.classList.contains('focus') && !form.classList.contains('at-end');
-    if (!fokus && bar) return { parent: bar, vor: bar.firstChild, frei: false };
+    if (!fokus && bar) return { parent: bar, vor: bar.firstChild };
     const nav = form.querySelector(':scope > .focus-nav');
-    return nav ? { parent: nav, vor: nav.firstChild, frei: false } : bar ? { parent: bar, vor: bar.firstChild, frei: false } : null;
+    return nav ? { parent: nav, vor: nav.firstChild } : bar ? { parent: bar, vor: bar.firstChild } : null;
   }
 
   function sync() {
@@ -434,8 +434,7 @@ document.addEventListener('keydown', e => {
     const ort = (textK || regelK) && werkzeugOrt(form);
     if (ort) {
       if (wz.parentElement !== ort.parent || wz !== ort.parent.firstChild) ort.parent.insertBefore(wz, ort.vor);
-      wz.classList.toggle('is-frei', ort.frei);
-      ort.parent.classList?.toggle('has-wz', !ort.frei);
+      ort.parent.classList?.add('has-wz');
       setHidden(wz.querySelector('[data-ex-blatt="text"]'), !textK);
       setHidden(wz.querySelector('[data-ex-blatt="regel"]'), !regelK);
     } else if (wz.parentElement) {
@@ -537,10 +536,10 @@ document.addEventListener('keydown', e => {
     if (!form) return;
     const bar = form.querySelector(':scope > .checkbar');
     const btn = bar?.querySelector('.button[type=submit]');
-    if (btn && btn.querySelector('.cb-lang') && bar.getClientRects().length) {
-      bar.classList.remove('cb-eng');
-      if (btn.scrollWidth > btn.clientWidth + 1) bar.classList.add('cb-eng');
-    }
+    const nav = form.querySelector(':scope > .focus-nav');
+    const zahl = nav?.querySelector('.focus-count');
+    const fokus = form.classList.contains('focus') && !form.classList.contains('at-end');
+    const sicht = fokus ? nav : bar && !bar.hidden ? bar : null;
     // Abstand der Aufgabenspalte zum Fensterrand in eigenen (ggf. gezoomten) Pixeln: Die iPhone-Leiste reicht über
     // die volle Breite (50vw stimmt bei großer Schrift nicht, #main ist dann gezoomt).
     const fr = form.getBoundingClientRect();
@@ -549,16 +548,106 @@ document.addEventListener('keydown', e => {
     const rr = Math.max(0, Math.round((document.documentElement.clientWidth - fr.right) / z)) + 'px';
     if (form.style.getPropertyValue('--ex-rand-l') !== rl) form.style.setProperty('--ex-rand-l', rl);
     if (form.style.getPropertyValue('--ex-rand-r') !== rr) form.style.setProperty('--ex-rand-r', rr);
-    const nav = form.querySelector(':scope > .focus-nav');
-    const zahl = nav?.querySelector('.focus-count');
+    andocken(form, bar, fr, z);
+    // Reihenfolge, wenn es eng wird (Build 15): zuerst verlieren die Werkzeuge ihre Namen, dann wird
+    // „Antworten korrigieren“ zu „Korrigieren“ bzw. die Fokus-Leiste dichter.
+    werkzeugPlatz(sicht, btn, zahl);
+    if (btn && btn.querySelector('.cb-lang') && bar.getClientRects().length) {
+      bar.classList.remove('cb-eng');
+      if (btn.scrollWidth > btn.clientWidth + 1) bar.classList.add('cb-eng');
+    }
     if (zahl && nav.getClientRects().length) {
       nav.classList.remove('fn-eng');
       if (zahl.scrollWidth > zahl.clientWidth + 1) nav.classList.add('fn-eng');
     }
-    const fokus = form.classList.contains('focus') && !form.classList.contains('at-end');
-    const sicht = fokus ? form.querySelector(':scope > .focus-nav') : bar && !bar.hidden ? bar : null;
     const h = sicht && sicht.getClientRects().length ? Math.round(sicht.getBoundingClientRect().height) : 0;
     setVar('--ex-leiste-h', (h || 64) + 'px');
+  }
+
+  /* Build 15 (L15-08): Auch auf iPad und Laptop ist die untere Leiste eine deckende Werkzeugleiste über die ganze
+     Aufgabenspalte, bündig am unteren Rand – vorher schwebte rechts eine Kapsel, neben und unter der halb sichtbare
+     Lücken und das Schreibfeld lagen (Fehltipp). Einspaltig reicht sie bis an den Rand des Inhaltsbereichs, zweispaltig
+     bis zur Mitte des Spaltenabstands (der Text links bleibt frei). Nicht am Beamer und nicht, wenn die Leiste am
+     breiten Bildschirm ohnehin in einer eigenen Spalte rechts neben der Aufgabe steht. */
+  const BREIT = matchMedia('(min-width: 700px)');
+  // iPhone quer: Höhe ist knapp, die Kapsel weicht dort beim Scrollen ohnehin aus (UI12-04) – bleibt wie bisher
+  const QUER_TIEF = matchMedia('(max-height: 500px) and (orientation: landscape)');
+  function andocken(form, bar, fr, z) {
+    const beamer = document.documentElement.classList.contains('is-beamer');
+    const eigeneSpalte = !!bar && !bar.hidden && bar.getClientRects().length && getComputedStyle(bar).gridColumnStart === '2';
+    const an = BREIT.matches && !QUER_TIEF.matches && !beamer && !eigeneSpalte;
+    if (form.classList.contains('ex-dock') !== an) form.classList.toggle('ex-dock', an);
+    if (!an) return;
+    // Inhaltsbereich: rechts bis zum Fensterrand, links bis zur Seitenleiste (Laptop) bzw. zum Fensterrand
+    const sb = [...document.querySelectorAll('.sidebar')].find(e => e.getClientRects().length && getComputedStyle(e).display !== 'none');
+    const sbr = sb ? sb.getBoundingClientRect() : null;
+    const mr = { left: sbr && sbr.left < 10 && sbr.right < fr.left ? sbr.right : 0, right: document.documentElement.clientWidth };
+    const seite = form.closest('.listening-layout')?.querySelector(':scope > .l-side');
+    const sr = seite && seite.getClientRects().length ? seite.getBoundingClientRect() : null;
+    const links = sr && sr.width > 40 && sr.right <= fr.left + 1 ? (fr.left - sr.right) / 2 : fr.left - Math.max(0, mr.left);
+    const rechts = mr.right - fr.right;
+    const dl = Math.max(0, Math.round(links / z)) + 'px';
+    const dr = Math.max(0, Math.round(rechts / z)) + 'px';
+    if (form.style.getPropertyValue('--ex-dock-l') !== dl) form.style.setProperty('--ex-dock-l', dl);
+    if (form.style.getPropertyValue('--ex-dock-r') !== dr) form.style.setProperty('--ex-dock-r', dr);
+  }
+
+  /* Build 15 (R13-19/L15-22): Werkzeuge mit Namen („Text“, „Merkkasten“), solange die Leiste in einer Zeile bleibt.
+     Passt es nicht (große Schrift, schmales Fenster), stehen nur die Symbole da (Name für VoiceOver bleibt), und beim
+     ersten Mal erklärt eine kleine Sprechblase die Symbole. */
+  function werkzeugPlatz(leiste, btn, zahl) {
+    const wz = document.getElementById('ex-werkzeuge');
+    if (!leiste) return;
+    const mitWz = !!wz && leiste.contains(wz) && !!leiste.getClientRects().length;
+    if (!mitWz) return leiste.classList.remove('wz-eng');
+    // Messen ohne Kürzungen: volle Namen, langer Knopftext
+    leiste.classList.remove('wz-eng', 'cb-eng', 'fn-eng');
+    const zu = e => !!e && e.getClientRects().length && e.scrollWidth > e.clientWidth + 1;
+    const knapp = zu(leiste) || (btn && leiste.contains(btn) && zu(btn)) || (zahl && leiste.contains(zahl) && zu(zahl)) || zweiZeilen(leiste);
+    if (knapp) {
+      leiste.classList.add('wz-eng');
+      werkzeugTipp(wz);
+    }
+  }
+  // Leiste bricht um (iPad/Laptop: flex-wrap) – dann sind die Namen zu viel
+  const zweiZeilen = l => {
+    const kids = [...l.children].filter(k => k.getClientRects().length && getComputedStyle(k).position !== 'absolute' && !k.classList.contains('ex-kuerzel'));
+    if (kids.length < 2) return false;
+    const r = kids.map(k => k.getBoundingClientRect());
+    const unten = Math.min(...r.map(x => x.bottom));
+    return r.some(x => x.top >= unten - 1);
+  };
+  const TIPP_KEY = 'daje-werkzeug-tipp-v1';
+  function werkzeugTipp(wz) {
+    if (document.getElementById('ex-wz-tipp')) return;
+    try {
+      if (localStorage.getItem(TIPP_KEY)) return;
+    } catch {
+      return;
+    }
+    const namen = [...wz.querySelectorAll('.ex-wz:not([hidden])')].map(b => b.getAttribute('aria-label'));
+    if (!namen.length || !wz.getClientRects().length) return;
+    const r = wz.getBoundingClientRect();
+    if (r.top < innerHeight * 0.5) return;
+    const t = document.createElement('div');
+    t.id = 'ex-wz-tipp';
+    t.className = 'ex-wz-tipp';
+    t.setAttribute('aria-hidden', 'true'); // die Knöpfe tragen ihre Namen selbst
+    t.innerHTML = [...wz.querySelectorAll('.ex-wz:not([hidden])')].map(b => `<span>${b.innerHTML.replace(/<span class="ex-wz-t"[^]*?<\/span>/, '')} ${b.getAttribute('aria-label')}</span>`).join('');
+    t.style.left = Math.max(8, Math.round(r.left)) + 'px';
+    t.style.bottom = Math.round(innerHeight - r.top + 10) + 'px';
+    document.body.appendChild(t);
+    try {
+      localStorage.setItem(TIPP_KEY, '1');
+    } catch {}
+    const weg = () => {
+      t.remove();
+      removeEventListener('scroll', weg);
+      document.removeEventListener('pointerdown', weg, true);
+    };
+    setTimeout(weg, 5000);
+    addEventListener('scroll', weg, { passive: true, once: true });
+    document.addEventListener('pointerdown', weg, true);
   }
 
   /* Schreibfeld wächst mit dem Text (UI13-03): kein Scrollen im Feld, die Schreibmarke bleibt im Bild. */

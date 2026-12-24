@@ -627,3 +627,82 @@ if (window.visualViewport) {
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start);
   else start();
 }
+
+/* Build 15 (R13-21, L15-15): „Weiter ausfüllen“ bzw. „Weiter schreiben“ nach „Noch nicht fertig“ führt in die erste
+   leere Stelle: Fokus dort (auf dem iPhone öffnet sich die Tastatur), ein sichtbarer Ring für ein paar Sekunden und
+   eine Ansage für VoiceOver („Weiter bei Aufgabe 2. Noch 7 Stellen leer.“). Vorher lag der Fokus auf der Seite.
+   Außerdem (L15, offen aus Runde 15): „Achte auf …“ unter einem Umformungssatz ist mit seinem Feld verbunden
+   (aria-describedby), damit VoiceOver den Hinweis beim Feld vorliest. */
+{
+  const TEXT = 'input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([readonly]), textarea, select';
+  const leer = el => !String(el.value || '').trim();
+  function ersteLeere(form) {
+    for (const fs of form.querySelectorAll('fieldset.q')) {
+      const t = [...fs.querySelectorAll(TEXT)].find(el => leer(el) && !el.disabled && !el.closest('[hidden], .listen-feedback, .q-key'));
+      if (t) return { fs, el: t };
+      const gc = fs.querySelector('.gc:not(.is-set)');
+      if (gc) return { fs, el: gc.querySelector('.gc-o, .gc-pick') || gc };
+      for (const art of ['radio', 'checkbox']) {
+        const opts = [...fs.querySelectorAll(`input[type=${art}]`)];
+        if (!opts.length) continue;
+        // je Gruppe (Name) prüfen: eine Gruppe ohne Wahl ist leer
+        const gruppen = [...new Set(opts.map(o => o.name))];
+        const g = gruppen.find(n => !opts.some(o => o.name === n && o.checked));
+        if (g !== undefined) return { fs, el: opts.find(o => o.name === g) };
+      }
+    }
+    return null;
+  }
+  function sagen(text) {
+    const live = document.getElementById('sr-live');
+    if (!live) return;
+    live.textContent = '';
+    setTimeout(() => (live.textContent = text), 60);
+  }
+  function ring(el) {
+    const ziel = el.closest('.gc, label.opt, .sc-row') || el;
+    document.querySelectorAll('.ex-ziel').forEach(z => z.classList.remove('ex-ziel'));
+    ziel.classList.add('ex-ziel');
+    const weg = () => ziel.classList.remove('ex-ziel');
+    setTimeout(weg, 2600);
+    el.addEventListener('input', weg, { once: true });
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest?.('[data-portal="continue-fill"]')) return;
+    // portal.js zeichnet die Übung neu (Antworten bleiben); danach die erste leere Stelle suchen
+    setTimeout(() => {
+      const form = document.getElementById('listening-form');
+      if (!form) return;
+      const hit = ersteLeere(form);
+      if (!hit) return;
+      const { fs, el } = hit;
+      if (form.classList.contains('focus') && !fs.classList.contains('is-current') && typeof showFocus === 'function') showFocus(Number(fs.dataset.index));
+      el.scrollIntoView({ block: 'center' });
+      el.focus({ preventScroll: true });
+      ring(el);
+      const n = Number(fs.dataset.index) + 1;
+      const offen = form.querySelectorAll('fieldset.q').length > 1 ? `Weiter bei Aufgabe ${n}.` : 'Weiter bei der ersten leeren Stelle.';
+      sagen(typeof uiTranslateText === 'function' ? uiTranslateText(offen) : offen);
+    }, 0);
+  });
+
+  // „Achte auf“ (Umformungen) und Hinweise zum Akzent/Buchstaben beim Feld vorlesen
+  let nr = 0;
+  const verbinden = () => {
+    document.querySelectorAll('#listening-form .sc-hint').forEach(h => {
+      const row = h.previousElementSibling;
+      const feld = row?.matches?.('.sc-row') ? row.querySelector('input, textarea') : null;
+      if (!feld) return;
+      if (!h.id) h.id = 'sc-hint-' + ++nr;
+      const ids = (feld.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+      if (!ids.includes(h.id)) feld.setAttribute('aria-describedby', ids.concat(h.id).join(' '));
+    });
+  };
+  const start = () => {
+    const main = document.getElementById('main');
+    if (main) new MutationObserver(verbinden).observe(main, { childList: true, subtree: true });
+    verbinden();
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start);
+  else start();
+}
