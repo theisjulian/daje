@@ -1,0 +1,98 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-scrittura-s1",
+ "title": "Quando la TV entrò nelle case italiane (Themenfeld I media)",
+ "language": "it",
+ "level": "B2",
+ "description": "Teil B: comprensione, analisi, produzione · Quando la TV entrò nelle case italiane (Themenfeld I media) · livello difficile.",
+ "topics": [
+  "Teil B: comprensione, analisi, produzione",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben, Musterlösungen und Checklisten: eigene (daje), Quinto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Voce „Televisione in Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 1. Oktober 2026, Version 152717041: https://it.wikipedia.org/w/index.php?title=Televisione_in_Italia&oldid=152717041, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Televisione_in_Italia&action=history). Wörtliche Auszüge aus dem Abschnitt „Il monopolio RAI“, gekürzt ([…]); Sendungstitel kursiv, Apostrophe und Anführungszeichen typografisch vereinheitlicht, sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Televisione_in_Italia&oldid=152717041",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Televisione_in_Italia&oldid=152717041",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Televisione in Italia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-01"
+   }
+  }
+ ],
+ "estimatedMinutes": 5,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Schreiben"
+  },
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "scrittura"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12 · Abitur Teil B: echte Texte zusammenfassen, analysieren, kommentieren, kreativ schreiben; Themenfelder 1 und 3",
+  "niveau": "beide"
+ },
+ "grammar": {
+  "topic": "it12-scrittura",
+  "topicTitle": "Teil B: comprensione, analisi, produzione",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 81,
+  "rule": "**Teil B all’esame:** un testo autentico (articolo o brano letterario) e tre compiti.\n- **B.1 Riassumete** (30 %): le idee principali, con parole vostre, al presente, senza citazioni e senza opinioni.\n- **B.2 Analizzate** (40 %): come è fatto il testo, *tenendo conto anche della lingua e dello stile*. Ogni affermazione con un esempio dal testo.\n- **B.3 Scegliete** (30 %) uno dei due temi: commento, lettera, testo creativo. Restate sul tema e usate il registro giusto.\n- Non c’è un numero di parole: conta che il testo sia completo, chiaro e corretto.\n- Valutazione dei testi: circa 40 % contenuto, 60 % lingua.",
+  "ruleHelp": "**Teil B im Abitur:** ein authentischer Text (Sachtext oder Literatur) und drei Aufgaben.\n- **B.1 Riassumete** (30 %): Hauptgedanken in eigenen Worten, im Präsens, ohne Zitate und ohne Meinung.\n- **B.2 Analizzate** (40 %): Wie ist der Text gemacht – *auch mit Blick auf Sprache und Stil*. Jede Aussage mit Beleg.\n- **B.3 Scegliete** (30 %) eines von zwei Themen: Kommentar, Brief, kreativer Text. Beim Thema und im passenden Register bleiben.\n- Keine Wortzahl: Entscheidend ist, dass der Text vollständig, klar und korrekt ist.\n- Bewertung der Texte: etwa 40 % Inhalt, 60 % Sprache."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "**B.1** Riassumete il testo. (30 %)",
+   "promptHelp": "**B.1** Fasst den Text auf Italienisch zusammen. (30 %)",
+   "explanation": "Controlla: (1) **Contenuto:** inizio nel 1954 (un canale, niente pubblicità), costo alto e visione di gruppo, telegiornale e trasmissioni politiche, *Carosello* (1957), TV più accessibile e lotta all’analfabetismo, ruolo educativo e unità linguistica. Dettagli come gli orari, i nomi dei presentatori o la durata dei filmati non servono. (2) **Parole tue:** niente frasi copiate e niente citazioni; non scrivete la vostra opinione. (3) **Lingua:** un’introduzione (Il testo descrive / tratta di…), connettivi (all’inizio, per questo, negli anni sessanta), passato remoto o passato prossimo usati in modo coerente.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Beginn 1954 (ein Sender, keine Werbung), hoher Preis und gemeinsames Fernsehen, Nachrichten und politische Sendungen, *Carosello* (1957), günstigere Geräte und Kampf gegen den Analphabetismus, erzieherische Rolle und sprachliche Einigung. Uhrzeiten, Namen der Moderatoren oder die Länge der Werbefilme gehören nicht hinein. (2) **Eigene Worte:** keine abgeschriebenen Sätze, keine Zitate, keine eigene Meinung. (3) **Sprache:** Einleitungssatz (Il testo descrive / tratta di…), Konnektoren (all’inizio, per questo, negli anni sessanta), Zeiten einheitlich verwendet.",
+   "type": "open_answer",
+   "modelAnswer": "Il testo descrive i primi anni della televisione in Italia. La Rai cominciò le trasmissioni regolari nel 1954 con un solo canale e pochi programmi, senza pubblicità. All’inizio i televisori erano pochissimi perché costavano quasi come un’automobile; per questo la gente si riuniva nei bar o a casa di conoscenti per guardare insieme i primi quiz. Con il telegiornale e con le trasmissioni politiche la televisione mostrò per la prima volta in diretta immagini e volti che prima si conoscevano solo dai giornali. Dal 1957 la pubblicità entrò in TV con *Carosello*, secondo regole molto rigide. Negli anni sessanta i televisori diventarono più economici e la TV aiutò anche a combattere l’analfabetismo. Secondo il testo, la televisione delle origini ebbe soprattutto uno scopo educativo e contribuì a unificare l’Italia dal punto di vista linguistico e culturale.",
+   "lines": 9
+  },
+  {
+   "id": "q2",
+   "prompt": "**B.2** Analizzate come il testo presenta il ruolo della televisione nella società italiana di quegli anni, tenendo conto anche della lingua e dello stile. (40 %)",
+   "promptHelp": "**B.2** Analysiert, wie der Text die Rolle des Fernsehens in der italienischen Gesellschaft jener Jahre darstellt – auch mit Blick auf Sprache und Stil (auf Italienisch). (40 %)",
+   "explanation": "Controlla: (1) **Contenuto:** tipo di testo e struttura (cronologica); la TV come bene di lusso e fatto sociale; il ruolo educativo e culturale come tesi; il ruolo della frase finale. Ogni affermazione ha un esempio dal testo. (2) **Lingua e stile del testo:** paragoni e cifre, aggettivi valutativi, citazione finale, registro formale e impersonale. Non basta elencare i mezzi stilistici: spiegate a che cosa servono. (3) **Lingua:** lessico dell’analisi (il testo presenta, sottolinea, mette in evidenza; grazie a; ciò dimostra che), citazioni brevi tra «», congiuntivo dopo verbi di opinione.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Textsorte und Aufbau (chronologisch); das Fernsehen als Luxusgut und als soziales Ereignis; die erzieherische und kulturelle Rolle als These; die Funktion des Schlusssatzes. Jede Aussage mit Beleg. (2) **Sprache und Stil des Textes:** Vergleiche und Zahlen, wertende Adjektive, das Zitat am Ende, formelles, unpersönliches Register. Stilmittel nicht nur aufzählen, sondern ihre Wirkung erklären. (3) **Sprache:** Analysewortschatz (il testo presenta, sottolinea, mette in evidenza; grazie a; ciò dimostra che), kurze Zitate in «», Konjunktiv nach Verben der Meinung.",
+   "type": "open_answer",
+   "modelAnswer": "Il testo è un testo espositivo di tipo storico: segue un ordine cronologico (1954, 1957, 1960, anni sessanta), che il lettore riconosce grazie alle indicazioni di tempo all’inizio dei paragrafi («Dagli anni cinquanta», «Negli anni sessanta»). La televisione viene presentata prima come un bene di lusso: il prezzo di un televisore è paragonato a quello di «un’automobile» e a «dodici mensilità» di stipendio. Questi paragoni rendono concreto per il lettore di oggi quanto fosse raro avere la TV in casa. Poi il testo mostra la TV come un fatto sociale: si guardava insieme, nei bar o a casa di altri.\nIl ruolo più importante, secondo l’autore, è quello educativo. Lo si vede nella scelta degli aggettivi e degli avverbi valutativi («straordinario effetto di realtà», «indubbi benefici», «certamente educative»): il tono resta informativo, ma il giudizio è chiaramente positivo. L’esempio di *Non è mai troppo tardi* con il dato di «quasi un milione e mezzo» di persone sostiene questa tesi con un numero.\nInfine il testo termina con una frase famosa tra virgolette, «L’unità d’Italia non l’ha fatta Garibaldi, ma l’ha fatta Mike Bongiorno». La battuta, introdotta con prudenza («Non è solo una battuta umoristica…»), riassume in modo efficace e un po’ ironico la tesi: la televisione ha unito gli italiani anche nella lingua. Il registro è formale (costruzioni impersonali come «si stima», lessico preciso come «analfabetismo», «palinsesto»), adatto a un testo enciclopedico.",
+   "lines": 15
+  },
+  {
+   "id": "q3",
+   "prompt": "**B.3** Scegliete uno dei seguenti temi. (30 %) **3.1** «L’unità d’Italia non l’ha fatta Garibaldi, ma l’ha fatta Mike Bongiorno.» Oggi la maggior parte dei giovani non guarda più la televisione tradizionale, ma video in streaming e sui social. Commentate: i media di oggi uniscono ancora le persone come la TV degli anni cinquanta o le dividono? **3.2** È una sera del 1955. Per la prima volta guardate *Lascia o raddoppia?* nel bar del vostro paese, insieme a tanti vicini. Scrivete una pagina di diario in cui raccontate la serata e quello che avete provato.",
+   "promptHelp": "**B.3** Wählt eines der beiden Themen (auf Italienisch). (30 %) **3.1** Kommentar: Verbinden die Medien von heute (Streaming, soziale Netzwerke) die Menschen noch wie das Fernsehen der 1950er Jahre – oder trennen sie sie? **3.2** Kreativ: Ein Abend im Jahr 1955. Ihr seht zum ersten Mal *Lascia o raddoppia?* in der Bar eures Dorfes, zusammen mit vielen Nachbarn. Schreibt eine Tagebuchseite über den Abend und eure Gefühle.",
+   "explanation": "Controlla: (1) **Contenuto:** riferimento al tema e alla frase citata, argomenti a favore e contro con esempi concreti, una conclusione chiara (3.1); oppure per il diario (3.2): data e ora, luogo, persone, atmosfera, emozioni, coerenza con i fatti del testo (televisori rari, visione di gruppo nel bar, quiz popolarissimi). (2) **Struttura:** introduzione – argomenti – conclusione; nel diario un racconto in prima persona con un inizio e una fine. (3) **Lingua:** connettivi (da un lato… dall’altro, inoltre, invece, in conclusione), congiuntivo dopo credo/penso che, condizionale (sarebbe utile); nel diario passato prossimo e imperfetto, lessico delle emozioni. Il modello mostra il tema 3.1. All’esame scegliete un solo tema.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Bezug zum Thema und zum Zitat, Argumente dafür und dagegen mit konkreten Beispielen, klares Fazit (3.1); beim Tagebuch (3.2): Datum und Uhrzeit, Ort, Personen, Stimmung, Gefühle, stimmig zu den Fakten des Textes (seltene Fernseher, gemeinsames Schauen in der Bar, sehr beliebte Quizshows). (2) **Aufbau:** Einleitung – Argumente – Schluss; beim Tagebuch eine Ich-Erzählung mit Anfang und Ende. (3) **Sprache:** Konnektoren (da un lato… dall’altro, inoltre, invece, in conclusione), Konjunktiv nach credo/penso che, Konditional (sarebbe utile); im Tagebuch passato prossimo und imperfetto, Gefühlswortschatz. Das Muster zeigt Thema 3.1. Im Abitur wählt ihr nur ein Thema.",
+   "type": "open_answer",
+   "modelAnswer": "(3.1) Negli anni cinquanta la televisione era un appuntamento comune: tutto il paese guardava lo stesso programma, alla stessa ora, spesso nello stesso bar. Oggi non è più così. Ognuno sceglie sul proprio telefono che cosa vedere e quando, e gli algoritmi ci propongono soprattutto quello che ci piace già.\nDa un lato questo è un vantaggio: possiamo trovare contenuti su qualunque tema, imparare una lingua con un video o seguire creatori che parlano di argomenti che la TV non tratterebbe mai. Inoltre i social permettono di restare in contatto con amici lontani.\nDall’altro lato, però, credo che i media di oggi dividano più di quanto uniscano. Se ognuno vede solo la propria «bolla», diventa difficile discutere con chi la pensa diversamente. Anche in famiglia capita che a cena ognuno guardi il suo schermo. La TV degli anni cinquanta, invece, creava argomenti di conversazione per tutti, come i quiz di Mike Bongiorno.\nIn conclusione, penso che i nuovi media non siano né buoni né cattivi: dipende da come li usiamo. Sarebbe utile che a scuola imparassimo a uscire dalla nostra bolla e a cercare anche opinioni diverse dalle nostre.",
+   "lines": 15
+  }
+ ],
+ "reading": {
+  "title": "Televisione in Italia (Wikipedia, gekürzt)",
+  "text": "[…] La programmazione ufficiale della Rai cominciò il 3 gennaio 1954, in bianco e nero, con l’inaugurazione del primo canale televisivo italiano rivolto al grande pubblico, il Programma Nazionale. Inizialmente i programmi duravano quasi quattro ore e non venivano diffusi annunci o filmati pubblicitari. […]\n\nI televisori accesi nel giorno di esordio vennero stimati in solamente ottantamila unità e, intorno al febbraio 1954, gli abbonati non superavano le ventimila unità, principalmente a causa degli alti costi degli apparecchi che non erano molto inferiori al costo che avevano nel periodo prebellico. Intorno al 1954 il prezzo medio di un televisore era di circa 450 000 lire […] ed era vicino al costo di un’automobile, sfiorando le dodici mensilità di un reddito medio annuo.\n\nDagli anni cinquanta la diffusione della TV crebbe a ritmi stupefacenti […]. In quegli anni, in Italia, la TV restava un bene di lusso che pochi potevano permettersi, tanto che diventò uso comune radunarsi per visioni di gruppo nei bar o nelle case dei propri conoscenti dotati di televisore, soprattutto in occasione delle trasmissioni dei primi telequiz italiani, diventati subito popolarissimi, di cui furono pionieri Mario Riva con *Il Musichiere* e Mike Bongiorno con *Lascia o raddoppia?*.\n\nÈ proprio in questo periodo che nacque il primo telegiornale della Rai […]. Esso riuscì ad arrivare dove la carta stampata non aveva saputo: proporre immagini e audio contemporaneamente produsse uno straordinario effetto di realtà e permise di assistere in diretta a eventi sensazionali. Nel 1960 nacque la trasmissione *Tribuna elettorale*, seguita l’anno successivo da *Tribuna politica*, le quali permetterono per la prima volta di conoscere i volti dei leader delle opposizioni politiche.\n\nParticolarmente rilevante fu la comparsa, nel 1957, della pubblicità nella televisione italiana, con l’avvento di *Carosello*, un programma rimasto storicamente famoso, che racchiudeva tutta la pubblicità ed in cui i messaggi pubblicitari dovevano rispettare rigorose regole stilistiche e narrative: il prodotto reclamizzato poteva essere citato con il proprio nome solo all’inizio e alla fine di un filmato della durata di 2 minuti e 15 secondi.\n\nNegli anni sessanta, con il progresso dell’economia, i prezzi dei televisori iniziarono ad essere più accessibili e sempre più persone ebbero la possibilità di procurarseli, anche all’interno delle classi meno abbienti. L’elevato tasso di analfabetismo riscontrato fra queste suggerì la messa in onda, tra il 1960 e il 1968, di *Non è mai troppo tardi*, un programma di insegnamento elementare condotto dal maestro Alberto Manzi; si stima che il programma aiutò quasi un milione e mezzo di cittadini italiani a conseguire la licenza elementare.\n\nAlmeno nella fase iniziale, la televisione italiana ricopriva un notevole ruolo culturale: le sue finalità erano certamente educative e senza particolare attenzione al consenso dei telespettatori. Se da un lato una parte consistente della programmazione poteva non essere immediatamente apprezzata dal pubblico, dall’altro ebbe indubbi benefici nei confronti di una situazione nazionale caratterizzata a quei tempi da una certa arretratezza nei costumi e da una disomogeneità culturale. Non è solo una battuta umoristica dire quindi che, a livello linguistico, «L’unità d’Italia non l’ha fatta Garibaldi, ma l’ha fatta Mike Bongiorno»."
+ },
+ "reviewStatus": "unchecked"
+}

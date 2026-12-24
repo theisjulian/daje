@@ -227,7 +227,7 @@ function naechsterKernSchritt(p) {
   if (typeof grTopics !== 'function' || typeof grKern !== 'function' || lernSprache() !== 'it') return null;
   const band = typeof GR_STATE !== 'undefined' ? GR_STATE.band || 1 : 1;
   const ohneEA = typeof grSkipEA === 'function' && grSkipEA();
-  const topics = grTopics().filter(t => grYear(t.band) === grYear(band) && !(ohneEA && grTopicEA(t)) && !/(?:^|-)(sprachmittlung|leseverstehen|formen)$/.test(t.id));
+  const topics = grTopics().filter(t => grYear(t.band) === grYear(band) && !(ohneEA && grTopicEA(t)) && !/(?:^|-)(sprachmittlung|scrittura|leseverstehen|kolloquium|formen)$/.test(t.id));
   const seen = new Set();
   for (const h of p.history || []) {
     if (h.id === 'gr-gemischt' || seen.has(h.id)) continue;
@@ -496,18 +496,26 @@ document.addEventListener('click', e => {
 });
 /* Build 13 (R13-11): Ab Klasse 10 eine ruhige Karte „Abitur-Training“ mit Sprachmittlung und Leseverstehen des eigenen
    Lernjahrs (echte Texte). Keine Hauptaktion: die bleibt „Weitermachen“ bzw. „Für heute“. */
-const ABI_THEMA = /(?:^|-)(sprachmittlung|leseverstehen)$/;
+/* Build 16 (F16-01/F16-15): dazu Schreiben (Teil B: Zusammenfassung, Analyse, Kommentar/kreativer Text) und Kolloquium
+   (Kurzreferat vorbereiten). Die Karte sagt ehrlich, was es gibt; Hörverstehen im Abiturformat fehlt noch. */
+const ABI_THEMA = /(?:^|-)(sprachmittlung|scrittura|leseverstehen|kolloquium)$/;
+const ABI_TEILE = { sprachmittlung: 'Sprachmittlung', scrittura: 'Schreiben (Teil B)', leseverstehen: 'Leseverstehen', kolloquium: 'Kolloquium' };
+const abiTeil = id => (ABI_THEMA.exec(id || '') || [])[1] || '';
+const abiRang = id => Object.keys(ABI_TEILE).indexOf(abiTeil(id));
 function abiturKarteHTML(lang) {
   if (lang !== 'it' || typeof grTopics !== 'function' || typeof klassenLernjahr !== 'function') return '';
   const lj = klassenLernjahr();
   if (lj < 3) return '';
   const ts = grTopics()
     .filter(t => t.band === lj && ABI_THEMA.test(t.id) && t.items.length)
-    .sort((a, b) => (ABI_THEMA.exec(a.id)[1] === 'sprachmittlung' ? 0 : 1) - (ABI_THEMA.exec(b.id)[1] === 'sprachmittlung' ? 0 : 1));
+    .sort((a, b) => abiRang(a.id) - abiRang(b.id));
   if (!ts.length) return '';
   const done = items => items.filter(x => lessonStatus(x).done).length;
-  return `<section class="abi-karte glass" aria-labelledby="abi-h"><div class="abi-kopf"><div class="eyebrow">Klasse ${lj + 7}</div><h2 id="abi-h">Abitur-Training</h2><p class="small muted">Echte Texte mit Quellenangabe, Aufträge im Prüfungsformat.</p></div><div class="abi-wege">${ts
-    .map(t => `<button type="button" class="abi-weg" data-gr-topic="${esc(t.id)}"><b>${ABI_THEMA.exec(t.id)[1] === 'sprachmittlung' ? 'Sprachmittlung' : 'Leseverstehen'}</b><small>${done(t.items)} von ${plural(t.items.length, 'Übung', 'Übungen')}</small></button>`)
+  const teile = ts.map(t => ABI_TEILE[abiTeil(t.id)]);
+  const liste = teile.length > 1 ? teile.slice(0, -1).join(', ') + ' und ' + teile[teile.length - 1] : teile[0];
+  const text = lj >= 5 ? `${liste} mit echten Texten und Quellenangabe. Hörverstehen im Abiturformat ist noch im Aufbau.` : 'Echte Texte mit Quellenangabe, Aufträge im Prüfungsformat.';
+  return `<section class="abi-karte glass" aria-labelledby="abi-h"><div class="abi-kopf"><div class="eyebrow">Klasse ${lj + 7}</div><h2 id="abi-h">Abitur-Training</h2><p class="small muted">${text}</p></div><div class="abi-wege">${ts
+    .map(t => `<button type="button" class="abi-weg" data-gr-topic="${esc(t.id)}"><b>${ABI_TEILE[abiTeil(t.id)]}</b><small>${done(t.items)} von ${plural(t.items.length, 'Übung', 'Übungen')}</small></button>`)
     .join('')}</div></section>`;
 }
 /* Startseite Lernende (Build 7): oben Begrüßung mit Tagesziel-Ring (Zahl nur dort), darunter genau eine Hauptaktion
@@ -594,7 +602,7 @@ function learnerHome(list, p) {
     ${sectionHead('', 'Was möchtest du üben?')}
     ${areaTiles(false)}
     ${!reviewUp && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
-    ${more.length ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail">${more.map(lessonCard).join('')}</div>` : ''}
+    ${more.length && !(lang === 'it' && lj >= 5) ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail">${more.map(lessonCard).join('')}</div>` : ''}
     <div class="stat-row" aria-label="Dein Lernstand">
       <button data-nav="fortschritt"><b>Mein Fortschritt</b><span>Stärken und Schwächen${typeof ACC !== 'undefined' && ACC.user ? ' · im Konto gespeichert' : ''}</span></button>
       <button data-nav="sammlung"><b>${p.favorites.length}</b><span>in der Merkliste</span></button>
@@ -1012,12 +1020,15 @@ function evidenceHTML(x, q) {
 /* ===== Build 13 · Schreiben (7k-b13-schreiben): Auftrag vor dem Text, Wortzähler, Selbstcheck zum Abhaken,
    Vergleich „Meine Antwort | Mögliche Lösung“, „Im Text zeigen“. Nur Darstellung: Inhalte der Pakete bleiben, wie sie
    sind. Neuer Speicherschlüssel nur für die Häkchen (lokal, daje-selbstcheck-v1). ===== */
-/* Sprachmittlung oder Leseverstehen mit Lesetext? (Thema „it11-sprachmittlung“, „ecco3-leseverstehen“ …) */
+/* Sprachmittlung oder Leseverstehen mit Lesetext? (Thema „it11-sprachmittlung“, „ecco3-leseverstehen“ …); Build 16 auch
+   Schreiben Teil B („it12-scrittura“) und Kolloquium („it13-kolloquium“). */
 function schreibArt(x) {
   if (!x || x.kind !== 'grammar' || !x.reading) return '';
-  const m = /(?:^|-)(sprachmittlung|leseverstehen)$/.exec(x.grammar?.topic || '');
+  const m = /(?:^|-)(sprachmittlung|scrittura|leseverstehen|kolloquium)$/.exec(x.grammar?.topic || '');
   return m ? m[1] : '';
 }
+/* Abitur-Teile mit Bewertung 40 % Inhalt / 60 % Sprache (Selbstcheck gruppiert und mit Anteil) */
+const abiGewichtet = x => ['sprachmittlung', 'scrittura', 'kolloquium'].includes(schreibArt(x));
 /* Wörter zählen wie ein Textprogramm: „l’ambiente“ und „E-Mail“ zählen je als ein Wort. */
 function wortZahl(t) {
   const m = String(t || '').match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu);
@@ -1030,7 +1041,26 @@ function wortZiel(q) {
   if (!q || q.type !== 'open_answer') return null;
   // Build 15 (L15-05): auch „180–240 parole“ / „in 130–170 parole“ ohne „circa“ und „non più di 50 parole“ (nur Obergrenze)
   const re = /(?:(?:circa|etwa|ca\.)\s*(\d{2,3})(?:\s*[–-]\s*(\d{2,3}))?|\b(\d{2,3})\s*[–-]\s*(\d{2,3}))\s*(?:parole|Wörter|words|mots)/i;
-  const m = re.exec(String(q.prompt || '')) || re.exec(String(q.promptHelp || ''));
+  // Build 16 (F16-16): „(Testo tedesco: circa 450 parole.)“ ist die Länge des Ausgangstextes, kein Ziel. Steht im Auftrag
+  // nur sie (Kl. 13, wie im Abitur), gilt als Richtwert die Faustregel „etwa ein Drittel“ (± 20 %), gekennzeichnet.
+  const quelle = /(?:testo (?:tedesco|italiano)|deutscher text|ausgangstext|text)\s*:\s*$/i;
+  const finde = t => {
+    const g = new RegExp(re.source, 'gi');
+    let k, src = null;
+    while ((k = g.exec(t))) {
+      if (quelle.test(t.slice(Math.max(0, k.index - 30), k.index))) src = src || k;
+      else return { m: k };
+    }
+    return { src };
+  };
+  const fp = finde(String(q.prompt || '')),
+    fh = finde(String(q.promptHelp || ''));
+  const m = fp.m || fh.m;
+  const src = fp.src || fh.src;
+  if (!m && src) {
+    const n = Number(src[1] || src[3]);
+    return n >= 90 ? { min: Math.round(n / 3 * 0.8 / 5) * 5, max: Math.round(n / 3 * 1.2 / 5) * 5, drittel: true } : null;
+  }
   if (!m) {
     const hm = /(?:non più di|höchstens|al massimo|massimo)\s*(\d{2,3})\s*(?:parole|Wörter)/i.exec(String(q.prompt || '') + ' ' + String(q.promptHelp || ''));
     return hm ? { min: 0, max: Number(hm[1]) } : null;
@@ -1080,7 +1110,7 @@ function oaZuKurz(x, s) {
    und „Sprache (60 %)“ – u. a. eigenständige Formulierungen, Wortwahl, Korrektheit. */
 function selbstcheckParse(text) {
   const t = visibleText(String(text || '')).trim();
-  const head = /^(Controlla|Prüfe selbst)\s*:\s*/i.exec(t);
+  const head = /^(Controlla|Prüfe selbst|Prüft selbst)\s*:\s*/i.exec(t);
   if (!head) return null;
   const parts = t.slice(head[0].length).split(/\s*\((\d)\)\s+/).filter(Boolean);
   const items = [];
@@ -1089,15 +1119,16 @@ function selbstcheckParse(text) {
   // Schlusssatz („Im Abitur zählt …“) gehört nicht zum letzten Punkt
   let note = '';
   const last = items.length - 1;
-  const nm = /\s+((?:Im Abitur|All[’']esame|Nell[’']esame)[\s\S]*)$/.exec(items[last]);
+  const nm = /\s+((?:Im Abitur|All[’']esame|Nell[’']esame|Il modello mostra|Das Muster zeigt)[\s\S]*)$/.exec(items[last]);
   if (nm) (note = nm[1].trim()), (items[last] = items[last].slice(0, nm.index).trim());
   const out = items.map(s => {
     const lm = /^\*\*([^*]+?):?\*\*:?\s*/.exec(s);
     const label = lm ? lm[1].replace(/:$/, '') : '';
-    const sprache = /eigene Worte|parole tue|^lingua|^sprache|^verknüpfung/i.test(label);
+    // Build 16: „Lingua e stile del testo“ / „Sprache und Stil des Textes“ (B.2) prüft die Analyse, also den Inhalt
+    const sprache = /eigene Worte|parole (?:tue|vostre)|^lingua(?! e stile del testo)|^sprache(?! und stil des textes)|^verknüpfung|^gesprächssprache/i.test(label);
     return { label, text: lm ? s.slice(lm[0].length) : s, grp: label && !sprache ? 'inhalt' : label ? 'sprache' : '' };
   });
-  return { lang: /^Prüfe/i.test(head[1]) ? 'de' : '', items: out, note };
+  return { lang: /^Prüf/i.test(head[1]) ? 'de' : '', items: out, note };
 }
 const SC_KEY = 'daje-selbstcheck-v1';
 function scLaden() {
@@ -1130,7 +1161,7 @@ function selbstcheckHTML(x, q, { lesen = false, blatt = '' } = {}) {
   if (!sc) return '';
   const lang = sc.lang || (sc === h ? 'de' : x.language);
   const itB = blatt === 'it' && lang !== 'de'; // Druck mit Anweisungen in der Zielsprache
-  const sm = schreibArt(x) === 'sprachmittlung';
+  const sm = abiGewichtet(x);
   const haken = lesen ? [] : scHaken(x.id, q.id);
   const item = (it, i) => {
     const body = `<span lang="${esc(lang)}">${it.label ? `<b>${esc(it.label)}:</b> ` : ''}${rich(it.text)}</span>`;
@@ -1208,7 +1239,7 @@ function auftragHTML(x) {
     if (!q) return '';
     const z = wortZiel(q);
     const p = de && q.promptHelp ? q.promptHelp : q.prompt;
-    return `<section class="auftrag-card" aria-labelledby="auftrag-h"><h2 class="eyebrow" id="auftrag-h">Zuerst den Auftrag lesen</h2><div class="auftrag-p" lang="${de && q.promptHelp ? 'de' : esc(x.language)}">${rich(p)}</div><p class="auftrag-meta">${z ? `<span>Umfang: ${z.min === z.max ? 'ca. ' + z.min : z.min + '–' + z.max} Wörter</span>` : ''}<a class="auftrag-go" href="#q-${esc(q.id)}" data-auftrag-q="${x.questions.indexOf(q)}">Zum Antwortfeld</a></p>${q.promptHelp && !de ? helpToggleHTML(q.promptHelp) : ''}</section>`;
+    return `<section class="auftrag-card" aria-labelledby="auftrag-h"><h2 class="eyebrow" id="auftrag-h">Zuerst den Auftrag lesen</h2><div class="auftrag-p" lang="${de && q.promptHelp ? 'de' : esc(x.language)}">${rich(p)}</div><p class="auftrag-meta">${z ? `<span>${z.drittel ? 'Richtwert (etwa ein Drittel des Textes)' : 'Umfang'}: ${z.min === z.max ? 'ca. ' + z.min : z.min + '–' + z.max} Wörter</span>` : ''}<a class="auftrag-go" href="#q-${esc(q.id)}" data-auftrag-q="${x.questions.indexOf(q)}">Zum Antwortfeld</a></p>${q.promptHelp && !de ? helpToggleHTML(q.promptHelp) : ''}</section>`;
   }
   const qs = x.questions;
   if (qs.length < 2) return '';

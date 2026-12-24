@@ -1,0 +1,87 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-kolloquium-m1",
+ "title": "I media: la libertà di stampa (Themenfeld I media)",
+ "language": "it",
+ "level": "B2",
+ "description": "Colloquio: preparare la relazione breve · I media: la libertà di stampa (Themenfeld I media) · livello medio.",
+ "topics": [
+  "Colloquio: preparare la relazione breve",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben, Gliederungshilfe und Checkliste: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Costituzione della Repubblica Italiana (Gazzetta Ufficiale 27 dicembre 1947, in Kraft seit 1. Januar 1948, Stand: L. cost. 8 febbraio 2022, n. 1), Art. 21, Absätze 1–2, wörtlich. Textgrundlage: Wikisource (it.wikisource.org), Version 3969143: https://it.wikisource.org/w/index.php?title=Italia,_Repubblica_-_Costituzione&oldid=3969143, abgerufen am 24.12.2026. Amtliches Werk: Gesetzestexte sind nach Art. 5 der Legge 22 aprile 1941, n. 633 (italienisches Urheberrechtsgesetz) vom Urheberrechtsschutz ausgenommen.",
+   "url": "https://it.wikisource.org/w/index.php?title=Italia,_Repubblica_-_Costituzione&oldid=3969143",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Italia,_Repubblica_-_Costituzione&oldid=3969143",
+    "author": "Assemblea Costituente",
+    "title": "Costituzione della Repubblica Italiana",
+    "site": "it.wikisource.org",
+    "date": "1947"
+   }
+  }
+ ],
+ "estimatedMinutes": 4,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Sprechen"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "kolloquium"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprechen (Kolloquium): Kurzreferat zu einem Themenfeld vorbereiten und auf Nachfragen reagieren"
+ },
+ "grammar": {
+  "topic": "it13-kolloquium",
+  "topicTitle": "Colloquio: preparare la relazione breve",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 91,
+  "rule": "**Il colloquio all’esame:** circa 30 minuti di preparazione, poi una relazione breve (circa 10 minuti) e un colloquio con la commissione.\n- **Scaletta:** solo parole chiave, non frasi intere. Non si legge: si parla.\n- **Struttura:** introduzione (tema e materiale) – presentazione del materiale – collegamenti con il Themenfeld e con l’Italia di oggi – la vostra opinione – conclusione.\n- **Segnali per chi ascolta:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Domande della commissione:** ascoltate bene, rispondete in modo diretto e poi motivate con un esempio.\n- Nel colloquio contano circa 60 % lingua e capacità di dialogo, 40 % contenuto.",
+  "ruleHelp": "**Das Kolloquium im Abitur:** etwa 30 Minuten Vorbereitung, dann ein Kurzreferat (etwa 10 Minuten) und ein Gespräch mit dem Prüfungsausschuss.\n- **Stichwortzettel:** nur Schlüsselwörter, keine ganzen Sätze. Nicht ablesen, sondern frei sprechen.\n- **Aufbau:** Einleitung (Thema und Material) – Material vorstellen – Bezüge zum Themenfeld und zum heutigen Italien – eigene Meinung – Schluss.\n- **Signale für die Zuhörer:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Nachfragen:** genau zuhören, direkt antworten, dann mit einem Beispiel begründen.\n- Im Kolloquium zählen etwa 60 % Sprache und Gesprächsfähigkeit, 40 % Inhalt."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Il tema della vostra relazione è: «La libertà di espressione e i media oggi». Come spunto ricevete l’inizio dell’articolo 21 della Costituzione italiana. Preparate la scaletta della relazione (circa 10 minuti): solo parole chiave, divise in introduzione, materiale, collegamenti, opinione, conclusione.",
+   "promptHelp": "Thema eures Kurzreferats: „Meinungsfreiheit und Medien heute“. Als Impuls bekommt ihr den Anfang von Artikel 21 der italienischen Verfassung. Erstellt den Stichwortzettel für das Referat (etwa 10 Minuten): nur Schlüsselwörter, gegliedert in Einleitung, Material, Bezüge, Meinung, Schluss.",
+   "explanation": "Controlla: (1) **Contenuto:** il materiale è presentato con precisione (che cosa dice l’articolo); almeno due collegamenti con il Themenfeld (TV, giornali, social, notizie false); un’opinione motivata; una conclusione. Non inventate dati: se citate fatti storici, siano sicuri (Costituzione in vigore dal 1948). (2) **Scaletta:** parole chiave, numerate, frecce e abbreviazioni; niente frasi da leggere. (3) **Lingua:** preparate per ogni parte una frase di passaggio (Passo ora a…, Vorrei sottolineare che…, Per concludere…). Allenatevi a voce alta con il timer: circa 10 minuti, senza leggere.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Material genau vorgestellt (was der Artikel sagt); mindestens zwei Bezüge zum Themenfeld (Fernsehen, Zeitungen, soziale Netzwerke, Falschmeldungen); begründete Meinung; Schluss. Keine Zahlen erfinden; historische Angaben nur, wenn sicher (Verfassung seit 1948). (2) **Stichwortzettel:** Schlüsselwörter, nummeriert, Pfeile und Abkürzungen, keine Sätze zum Ablesen. (3) **Sprache:** für jeden Teil einen Überleitungssatz vorbereiten (Passo ora a…, Vorrei sottolineare che…, Per concludere…). Laut mit Stoppuhr üben: etwa 10 Minuten, frei gesprochen.",
+   "type": "open_answer",
+   "modelAnswer": "1. Introduzione: tema – libertà di espressione; materiale – Costituzione 1948, art. 21\n2. Materiale: diritto di tutti → parola, scritto, «ogni altro mezzo»; stampa: niente autorizzazioni, niente censura\n3. Perché è importante: dopo il fascismo → stampa controllata; democrazia = informazione libera\n4. Collegamenti oggi: «ogni altro mezzo» → radio, TV, internet, social; chiunque può pubblicare\n5. Problemi: notizie false, odio in rete, algoritmi; chi controlla? limiti (legge, rispetto degli altri)\n6. Opinione: libertà sì, ma con responsabilità; educazione ai media a scuola; verificare le fonti\n7. Conclusione: articolo di quasi 80 anni, ancora attuale; domanda al pubblico: dove vi informate?",
+   "lines": 12
+  },
+  {
+   "id": "q2",
+   "prompt": "Dopo la relazione la commissione vi chiede: «Secondo voi, le piattaforme social dovrebbero cancellare i contenuti falsi o sarebbe una forma di censura?» Preparate una risposta di quattro o cinque frasi: rispondete in modo diretto, motivate e fate un esempio.",
+   "promptHelp": "Nach dem Referat fragt der Ausschuss: „Sollten soziale Netzwerke Falschmeldungen löschen, oder wäre das eine Form von Zensur?“ Bereitet eine Antwort aus vier oder fünf Sätzen vor (auf Italienisch): direkt antworten, begründen, ein Beispiel nennen.",
+   "explanation": "Controlla: (1) **Contenuto:** risposta chiara (sì / no / dipende) e almeno un argomento con un esempio; riferimento al materiale (censura, art. 21). (2) **Lingua del dialogo:** apertura (È una domanda difficile, ma…), condizionale (dovrebbero, sarebbe), congiuntivo dopo «non significa che», connettivi (però, così). Anche nel colloquio si può dire «Non ne sono sicuro, ma penso che…».",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** klare Antwort (ja / nein / kommt darauf an) und mindestens ein Argument mit Beispiel; Bezug zum Material (Zensur, Art. 21). (2) **Gesprächssprache:** Einstieg (È una domanda difficile, ma…), Konditional (dovrebbero, sarebbe), Konjunktiv nach „non significa che“, Konnektoren (però, così). Auch im Kolloquium darf man sagen: „Non ne sono sicuro, ma penso che…“.",
+   "type": "open_answer",
+   "modelAnswer": "È una domanda difficile, ma secondo me le piattaforme dovrebbero intervenire almeno sui contenuti chiaramente falsi e pericolosi. La Costituzione vieta la censura della stampa, ma la libertà di espressione non significa che si possa diffondere qualunque cosa senza conseguenze. Per esempio, durante una crisi sanitaria una notizia falsa su un medicinale può mettere in pericolo delle persone. Però non dovrebbe decidere solo l’azienda: servono regole chiare e trasparenti, e la possibilità di fare ricorso. Così si protegge sia la libertà sia chi legge.",
+   "lines": 6
+  }
+ ],
+ "reading": {
+  "title": "Costituzione della Repubblica Italiana, art. 21 (inizio)",
+  "text": "Tutti hanno diritto di manifestare liberamente il proprio pensiero con la parola, lo scritto e ogni altro mezzo di diffusione.\n\nLa stampa non può essere soggetta ad autorizzazioni o censure.\n\n[…]"
+ },
+ "reviewStatus": "unchecked"
+}

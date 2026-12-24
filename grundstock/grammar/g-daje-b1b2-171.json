@@ -19,7 +19,8 @@
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: European Space Agency (ESA), ESA Kids: Satelliti. Abgerufen am 29.10.2026 unter esa.int/kids/it; dort am 22.12.2026 nicht mehr verfügbar. Eigener Text, Rahmenhandlung frei erfunden.",
+   "citation": "Sachangaben nach: Voce „Sputnik 1“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. November 2025, Version 148130566: https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566, abgerufen am 24.12.2026 (Einleitung). Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sputnik_1&action=history). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Eigener Text mit frei erfundener Rahmenhandlung; die Sachangaben am Anfang sind in eigenen Worten wiedergegeben (Build 16: ersetzt die nicht mehr abrufbare Quelle ESA Kids).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Sputnik_1&oldid=148130566",
    "rights": "cleared"
   }
  ],
@@ -52,7 +53,7 @@
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "L’ESA ricorda che il primo satellite artificiale, Sputnik 1, fu lanciato nel 1957. Era un piccolo oggetto sferico dotato di antenne e [[g1]] (trasmettere) un segnale radio. Questo evento [[g2]] (segnare, passato remoto) l’inizio dell’era spaziale.\nQuando la classe [[g3]] (cominciare, passato prossimo) il laboratorio, molti studenti avevano già visto immagini di satelliti, ma non sapevano distinguerne le funzioni. L’insegnante [[g4]] (proporre, passato prossimo) di costruire una linea del tempo e ha chiesto di annotare la fonte di ogni data. Un gruppo aveva raccolto informazioni da pagine diverse; un altro [[g5]] (cercare) soltanto fotografie.\nLa prima presentazione mostrò quanto fosse facile confondere un’immagine illustrativa con la documentazione di un evento. Gli studenti decisero allora di aggiungere didascalie precise. Non [[g6]] (inserire, passato remoto) audio ricostruiti fingendo che fossero registrazioni originali e non [[g7]] (attribuire, passato remoto) parole inventate a persone reali.\nAlla fine il cartellone era più semplice di quanto avessero immaginato. [[g8]] (contenere) poche date controllate, collegamenti alle fonti e domande sulle funzioni dei satelliti. Il gruppo non pretendeva di raccontare tutta la storia dell’esplorazione spaziale. Aveva imparato a costruire un piccolo percorso documentato e a distinguere ciò che una fonte afferma da ciò che un lettore aggiunge. La scelta dei tempi verbali nel racconto cambia la prospettiva narrativa, non la data storica riportata all’inizio.",
+   "text": "Sputnik 1, il primo satellite artificiale, fu lanciato dall’Unione Sovietica il 4 ottobre 1957. Era una piccola sfera di metallo con quattro antenne e [[g1]] (trasmettere) un segnale radio. Il lancio [[g2]] (dare, passato remoto) il via alla corsa allo spazio.\nQuando la classe [[g3]] (cominciare, passato prossimo) il laboratorio, molti studenti avevano già visto immagini di satelliti, ma non sapevano distinguerne le funzioni. L’insegnante [[g4]] (proporre, passato prossimo) di costruire una linea del tempo e ha chiesto di annotare la fonte di ogni data. Un gruppo aveva raccolto informazioni da pagine diverse; un altro [[g5]] (cercare) soltanto fotografie.\nLa prima presentazione mostrò quanto fosse facile confondere un’immagine illustrativa con la documentazione di un evento. Gli studenti decisero allora di aggiungere didascalie precise. [[g6]] (inserire, passato remoto) soltanto immagini di cui conoscevano l’origine e [[g7]] (attribuire, passato remoto) ogni data alla sua fonte.\nAlla fine il cartellone era più semplice di quanto avessero immaginato. [[g8]] (contenere) poche date controllate, collegamenti alle fonti e domande sulle funzioni dei satelliti. Il gruppo non pretendeva di raccontare tutta la storia dell’esplorazione spaziale. Aveva imparato a costruire un piccolo percorso documentato e a distinguere ciò che una fonte afferma da ciò che un lettore aggiunge. La scelta dei tempi verbali nel racconto cambia la prospettiva narrativa, non la data storica riportata all’inizio.",
    "gaps": [
     {
      "id": "g1",
@@ -63,7 +64,8 @@
     {
      "id": "g2",
      "acceptedAnswers": [
-      "segnò"
+      "diede",
+      "dette"
      ]
     },
     {
@@ -104,14 +106,7 @@
     }
    ],
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
-  },
-  {
-   "id": "q2",
-   "type": "open_answer",
-   "prompt": "Completa o riscrivi come indicato. Queste frasi di applicazione riprendono il tema del testo.\n1. Sostituisci il testo: Rileggo il testo prima dell’incontro.\n2. Sostituisci le domande: Preparo le domande per il gruppo.\n3. Sostituisci a Sara: Spiego a Sara il progetto.\n4. Sostituisci a Paolo: Scrivo a Paolo dopo la riunione.\n5. Sostituisci i documenti: Controlliamo i documenti insieme.\n6. Sostituisci la proposta: Discutiamo la proposta in classe.",
-   "modelAnswer": "1. Lo rileggo prima dell’incontro.\n2. Le preparo per il gruppo.\n3. Le spiego il progetto.\n4. Gli scrivo dopo la riunione.\n5. Li controlliamo insieme.\n6. La discutiamo in classe.",
-   "lines": 7,
-   "promptHelp": "Ergänze oder schreibe um, wie angegeben. Diese Übungssätze greifen das Thema des Textes auf."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

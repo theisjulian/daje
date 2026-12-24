@@ -1,0 +1,87 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-kolloquium-m2",
+ "title": "Uguali davanti alla legge (Themenfeld L’individuo e la società)",
+ "language": "it",
+ "level": "B2",
+ "description": "Colloquio: preparare la relazione breve · Uguali davanti alla legge (Themenfeld L’individuo e la società) · livello medio.",
+ "topics": [
+  "Colloquio: preparare la relazione breve",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben, Gliederungshilfe und Checkliste: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Costituzione della Repubblica Italiana (Gazzetta Ufficiale 27 dicembre 1947, in Kraft seit 1. Januar 1948, Stand: L. cost. 8 febbraio 2022, n. 1), Art. 3, wörtlich. Textgrundlage: Wikisource (it.wikisource.org), Version 3969143: https://it.wikisource.org/w/index.php?title=Italia,_Repubblica_-_Costituzione&oldid=3969143, abgerufen am 24.12.2026. Amtliches Werk: Gesetzestexte sind nach Art. 5 der Legge 22 aprile 1941, n. 633 (italienisches Urheberrechtsgesetz) vom Urheberrechtsschutz ausgenommen. Das Wort „razza“ steht so im Verfassungstext von 1947.",
+   "url": "https://it.wikisource.org/w/index.php?title=Italia,_Repubblica_-_Costituzione&oldid=3969143",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Italia,_Repubblica_-_Costituzione&oldid=3969143",
+    "author": "Assemblea Costituente",
+    "title": "Costituzione della Repubblica Italiana",
+    "site": "it.wikisource.org",
+    "date": "1947"
+   }
+  }
+ ],
+ "estimatedMinutes": 4,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Sprechen"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "kolloquium"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprechen (Kolloquium): Kurzreferat zu einem Themenfeld vorbereiten und auf Nachfragen reagieren"
+ },
+ "grammar": {
+  "topic": "it13-kolloquium",
+  "topicTitle": "Colloquio: preparare la relazione breve",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 92,
+  "rule": "**Il colloquio all’esame:** circa 30 minuti di preparazione, poi una relazione breve (circa 10 minuti) e un colloquio con la commissione.\n- **Scaletta:** solo parole chiave, non frasi intere. Non si legge: si parla.\n- **Struttura:** introduzione (tema e materiale) – presentazione del materiale – collegamenti con il Themenfeld e con l’Italia di oggi – la vostra opinione – conclusione.\n- **Segnali per chi ascolta:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Domande della commissione:** ascoltate bene, rispondete in modo diretto e poi motivate con un esempio.\n- Nel colloquio contano circa 60 % lingua e capacità di dialogo, 40 % contenuto.",
+  "ruleHelp": "**Das Kolloquium im Abitur:** etwa 30 Minuten Vorbereitung, dann ein Kurzreferat (etwa 10 Minuten) und ein Gespräch mit dem Prüfungsausschuss.\n- **Stichwortzettel:** nur Schlüsselwörter, keine ganzen Sätze. Nicht ablesen, sondern frei sprechen.\n- **Aufbau:** Einleitung (Thema und Material) – Material vorstellen – Bezüge zum Themenfeld und zum heutigen Italien – eigene Meinung – Schluss.\n- **Signale für die Zuhörer:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Nachfragen:** genau zuhören, direkt antworten, dann mit einem Beispiel begründen.\n- Im Kolloquium zählen etwa 60 % Sprache und Gesprächsfähigkeit, 40 % Inhalt."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Il tema della vostra relazione è: «Uguaglianza e società multiculturale». Come spunto ricevete l’articolo 3 della Costituzione italiana. Preparate la scaletta della relazione (circa 10 minuti): solo parole chiave, divise in introduzione, materiale, collegamenti, opinione, conclusione.",
+   "promptHelp": "Thema eures Kurzreferats: „Gleichheit und multikulturelle Gesellschaft“. Als Impuls bekommt ihr Artikel 3 der italienischen Verfassung. Erstellt den Stichwortzettel (etwa 10 Minuten): nur Schlüsselwörter, gegliedert in Einleitung, Material, Bezüge, Meinung, Schluss.",
+   "explanation": "Controlla: (1) **Contenuto:** differenza tra i due commi (uguaglianza formale e sostanziale) spiegata con esempi; collegamenti con il Themenfeld (rapporti umani, impegno civile, società multiculturale); opinione motivata; conclusione. Non inventate statistiche. (2) **Scaletta:** parole chiave, numerate, niente frasi da leggere. (3) **Lingua:** frasi di passaggio preparate; lessico (pari dignità, discriminazione, pari opportunità, integrazione). Allenatevi a voce alta con il timer.",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** Unterschied der beiden Absätze (formale und materielle Gleichheit) mit Beispielen erklärt; Bezüge zum Themenfeld (Beziehungen, gesellschaftliches Engagement, multikulturelle Gesellschaft); begründete Meinung; Schluss. Keine Statistiken erfinden. (2) **Stichwortzettel:** Schlüsselwörter, nummeriert, keine Sätze zum Ablesen. (3) **Sprache:** Überleitungen vorbereitet; Wortschatz (pari dignità, discriminazione, pari opportunità, integrazione). Laut mit Stoppuhr üben.",
+   "type": "open_answer",
+   "modelAnswer": "1. Introduzione: tema – uguaglianza; materiale – Costituzione, art. 3 (due commi)\n2. Comma 1: uguaglianza formale → tutti uguali davanti alla legge; elenco: sesso, lingua, religione, opinioni, condizioni\n3. Comma 2: uguaglianza sostanziale → la Repubblica deve «rimuovere gli ostacoli»; esempi: scuola gratuita, borse di studio, aiuti\n4. Collegamenti: società multiculturale → nuovi cittadini, lingue diverse in classe; parola «razza» nel testo del 1947 → discussione oggi\n5. Collegamenti personali: scuola, sport, lavoro; pari opportunità uomo-donna\n6. Opinione: comma 2 più difficile ma più importante; leggi da sole non bastano → atteggiamento di tutti\n7. Conclusione: principio del 1948, compito ancora aperto; domanda: dove vedete ostacoli oggi?",
+   "lines": 12
+  },
+  {
+   "id": "q2",
+   "prompt": "La commissione vi chiede: «Nell’articolo c’è la parola “razza”. Secondo voi bisognerebbe cambiarla?» Preparate una risposta di quattro o cinque frasi.",
+   "promptHelp": "Der Ausschuss fragt: „Im Artikel steht das Wort ‚razza‘. Sollte man es eurer Meinung nach ändern?“ Bereitet eine Antwort aus vier oder fünf Sätzen vor (auf Italienisch).",
+   "explanation": "Controlla: (1) **Contenuto:** posizione chiara e motivata; considerazione del contesto storico (leggi razziali del 1938, Costituzione del 1947/48); collegamento con oggi. (2) **Lingua del dialogo:** Capisco perché… (+ congiuntivo), Bisogna però ricordare…, Personalmente penso che…, condizionale per le proposte (si potrebbe).",
+   "explanationHelp": "Prüft selbst: (1) **Inhalt:** klare, begründete Position; historischer Zusammenhang (Rassengesetze 1938, Verfassung 1947/48); Bezug zu heute. (2) **Gesprächssprache:** Capisco perché… (+ Konjunktiv), Bisogna però ricordare…, Personalmente penso che…, Konditional für Vorschläge (si potrebbe).",
+   "type": "open_answer",
+   "modelAnswer": "Capisco perché la parola oggi disturbi: sappiamo che le razze umane non esistono dal punto di vista scientifico. Bisogna però ricordare il contesto: nel 1947, pochi anni dopo le leggi razziali del fascismo, i costituenti hanno usato questa parola proprio per vietare ogni discriminazione. Personalmente penso che si potrebbe sostituire con un’espressione come «origine», ma la cosa più importante è che il principio venga rispettato nella vita di tutti i giorni. Cambiare una parola non basta se non cambia anche il comportamento delle persone.",
+   "lines": 6
+  }
+ ],
+ "reading": {
+  "title": "Costituzione della Repubblica Italiana, art. 3",
+  "text": "Tutti i cittadini hanno pari dignità sociale e sono eguali davanti alla legge, senza distinzione di sesso, di razza, di lingua, di religione, di opinioni politiche, di condizioni personali e sociali.\n\nÈ compito della Repubblica rimuovere gli ostacoli di ordine economico e sociale, che, limitando di fatto la libertà e l’eguaglianza dei cittadini, impediscono il pieno sviluppo della persona umana e l’effettiva partecipazione di tutti i lavoratori all’organizzazione politica, economica e sociale del Paese."
+ },
+ "reviewStatus": "unchecked"
+}

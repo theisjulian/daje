@@ -387,13 +387,46 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.match(await page.textContent('.abi-karte'), /Klasse 12.*Abitur-Training.*Sprachmittlung.*Leseverstehen/s);
     await page.evaluate(() => { GR_STATE.topic = null; GR_STATE.band = 5; GR_STATE.query = ''; nav('grammatik'); });
     await page.waitForTimeout(200);
-    assert.equal(await page.evaluate(() => document.querySelector('.gr-unit .sec-head h2')?.textContent), 'Abitur-Training: Sprachmittlung · Leseverstehen');
+    // Build 16: dazu Schreiben (Teil B) und Kolloquium (Kl. 12/13 zusammen)
+    assert.equal(await page.evaluate(() => document.querySelector('.gr-unit .sec-head h2')?.textContent), 'Abitur-Training: Sprachmittlung · Schreiben (Teil B) · Leseverstehen · Kolloquium');
     await ctx.close();
     const { ctx: c2, page: p2 } = await fresh({ storage: { 'daje-jahrgang-v1': JSON.stringify({ klasse: 8 }) } });
     await p2.evaluate(() => nav('start'));
     await p2.waitForTimeout(200);
     assert.equal(await p2.locator('.abi-karte').count(), 0, 'Klasse 8: keine Abitur-Karte');
     await c2.close();
+  });
+
+  await step('B16 Klasse 13: Karte nennt Teil B und Kolloquium ehrlich, kein „Hörverstehen für dich“ (F16-01/F16-06)', async () => {
+    const { ctx, page } = await fresh({ storage: { 'daje-jahrgang-v1': JSON.stringify({ klasse: 13 }) } });
+    await page.evaluate(() => nav('start'));
+    await page.waitForTimeout(200);
+    const t = await page.textContent('.abi-karte');
+    assert.match(t, /Klasse 13.*Abitur-Training.*Hörverstehen im Abiturformat ist noch im Aufbau/s);
+    assert.deepEqual(await page.$$eval('.abi-weg b', b => b.map(x => x.textContent)), ['Sprachmittlung', 'Schreiben (Teil B)', 'Leseverstehen', 'Kolloquium']);
+    assert.doesNotMatch(await page.textContent('main'), /Hörverstehen für dich/);
+    await page.click('.abi-weg:nth-child(2)');
+    await page.waitForTimeout(200);
+    assert.match(await page.textContent('main'), /Teil B: comprensione, analisi, produzione/);
+    await ctx.close();
+  });
+
+  await step('B16 Teil B: B.2-Checkliste trennt Inhalt (auch Stil des Textes) und Sprache mit 40/60; Kl. 13 Sprachmittlung mit Richtwert ⅓ (F16-07/F16-16)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await reset(page, 'g-it12-scrittura-s2');
+    assert.match(await page.textContent('.reading-card'), /Malpelo si chiamava così/);
+    // iPhone zeigt eine Aufgabe nach der anderen: Antworten direkt eintragen (wie in den Lösungsblatt-Tests)
+    await page.$$eval('#listening-form textarea', ts => ts.forEach(t => { t.value = 'Il narratore presenta Malpelo con gli occhi della gente della cava, piena di pregiudizi.'; t.dispatchEvent(new Event('input', { bubbles: true })); }));
+    await page.evaluate(() => document.querySelector('#listening-form').requestSubmit());
+    await page.waitForTimeout(250);
+    const g = await page.$$eval('#q-q2 .oa-grp-h', h => h.map(x => x.textContent));
+    assert.ok(g.length === 2 && /40 %/.test(g[0]) && /60 %/.test(g[1]), JSON.stringify(g));
+    assert.match(await page.locator('#q-q2 .oa-grp').first().textContent(), /Lingua e stile del testo|Sprache und Stil des Textes/);
+    const w = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(w <= 393, 'waagrechter Überlauf: ' + w);
+    await reset(page, 'g-it13-sprachmittlung-s3');
+    assert.match(await page.textContent('.auftrag-card'), /Richtwert \(etwa ein Drittel des Textes\): 120–180 Wörter/);
+    await ctx.close();
   });
 
   await step('B13 Lehrkraft/Beamer: Musterlösung direkt unter dem Auftrag, Hinweis „noch nicht fachlich geprüft“ (R13-12/13)', async () => {

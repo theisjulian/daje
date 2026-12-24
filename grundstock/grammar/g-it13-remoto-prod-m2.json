@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-it13-remoto-prod-m2",
- "title": "La moneta d’oro",
+ "title": "La fine di Rosso Malpelo",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · La moneta d’oro · livello medio.",
+ "description": "Passato remoto: uso produttivo · La fine di Rosso Malpelo · livello medio.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje), Sesto anno, Lehrplan · Sprachliche Mittel.",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Sesto anno. Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Sätze nach Giovanni Verga, „Rosso Malpelo“, aus: Vita dei campi (Ausgabe 1881), Textgrundlage Wikisource (it.wikisource.org), Version 3769336: https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336, abgerufen am 24.12.2026. Gemeinfrei (Verga † 1922). Für die Übung gekürzt und sprachlich vereinfacht (bearbeitet).",
+   "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Rosso_Malpelo&oldid=3769336",
+    "author": "Giovanni Verga (1840–1922)",
+    "title": "Rosso Malpelo",
+    "site": "it.wikisource.org",
+    "date": "1881"
+   }
   }
  ],
  "estimatedMinutes": 7,
@@ -30,7 +43,8 @@
   "foreignLanguageNo": 3,
   "cefr": "B2",
   "tags": [
-   "grammatik"
+   "grammatik",
+   "remoto-prod"
   ],
   "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 (eA) · passato remoto beim Erzählen; Abgrenzung zu imperfetto und trapassato prossimo"
  },
@@ -46,41 +60,42 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in ordine le frasi del racconto.",
-   "promptHelp": "Bringe die Sätze der Erzählung in die richtige Reihenfolge.",
-   "explanation": "Le parole del tempo aiutano: un giorno → subito → appena → così → quella notte → la mattina dopo → da allora.",
-   "explanationHelp": "Die Zeitangaben helfen: un giorno → subito → appena → così → quella notte → la mattina dopo → da allora.",
+   "prompt": "Metti in ordine le frasi: è la fine della novella «Rosso Malpelo» di Giovanni Verga (semplificata).",
+   "promptHelp": "Bringe die Sätze in die richtige Reihenfolge: Es ist das Ende von Vergas Novelle „Rosso Malpelo“ (vereinfacht).",
+   "explanation": "I connettivi guidano: un giorno → perché → invece → perciò → ma → e se ne andò → e non si seppe più nulla. Il passato remoto fa avanzare il racconto (mandarono, si ricordò, prese, se ne andò, si seppe); il trapassato prossimo indica che cosa era successo prima (si erano sposate, si era perso).",
+   "explanationHelp": "Die Konnektoren helfen: un giorno → perché → invece → perciò → ma → e se ne andò → e non si seppe più nulla. Das passato remoto treibt die Handlung voran (mandarono, si ricordò, prese, se ne andò, si seppe); das trapassato prossimo zeigt, was vorher geschehen war (si erano sposate, si era perso).",
    "type": "ordering",
    "items": [
     {
      "id": "i1",
-     "text": "Un giorno un contadino trovò nel suo campo una moneta d’oro."
+     "text": "Un giorno alla cava si doveva esplorare un passaggio sconosciuto, che forse comunicava con il pozzo grande."
     },
     {
      "id": "i2",
-     "text": "Subito corse a casa per mostrarla alla moglie."
+     "text": "Nessun padre di famiglia voleva entrarci, perché c’era il pericolo di perdersi e di non tornare mai più."
     },
     {
      "id": "i3",
-     "text": "La moglie, appena la vide, gli consigliò di nasconderla bene."
+     "text": "Malpelo invece non aveva più nessuno: sua madre e sua sorella si erano sposate e la porta della casa era chiusa."
     },
     {
      "id": "i4",
-     "text": "Così la moneta finì in una vecchia scarpa sotto il letto."
+     "text": "Perciò mandarono lui a fare quell’esplorazione."
     },
     {
      "id": "i5",
-     "text": "Quella notte, però, nessuno dei due riuscì a dormire per la paura dei ladri."
+     "text": "Malpelo si ricordò del minatore che si era perso anni prima nel buio, ma non disse nulla."
     },
     {
      "id": "i6",
-     "text": "La mattina dopo, stanchi morti, decisero di regalare la moneta alla chiesa del paese."
+     "text": "Prese gli arnesi di suo padre, il piccone, la zappa, la lanterna, il sacco con il pane e il fiasco del vino, e se ne andò."
     },
     {
      "id": "i7",
-     "text": "Da allora dormirono di nuovo tranquilli."
+     "text": "E non si seppe più nulla di lui."
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

@@ -1,0 +1,170 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-redemittel-referat",
+ "title": "Redemittel · Kurzreferat und Kolloquium",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B2",
+ "description": "Redemittel für das Kurzreferat im Kolloquium: einleiten, gliedern, überleiten, Meinung sagen, abschließen, auf Nachfragen reagieren.",
+ "topics": [
+  "Redemittel",
+  "Kolloquium",
+  "Referat"
+ ],
+ "collection": "Redemittel Oberstufe",
+ "section": "Fare una relazione breve",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Zusammenstellung (daje, Build 16): allgemein gebräuchliche Redemittel, Erklärungen und Beispielsätze selbst formuliert; Operatoren in der Form, wie sie in Abituraufgaben verwendet werden (voi-Form).",
+   "rights": "own"
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "themes": [
+   "Redemittel",
+   "Kolloquium",
+   "Referat"
+  ],
+  "tags": [
+   "redemittel",
+   "oberstufe"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 · Text- und Medienkompetenz, Sprechen, Schreiben (Abitur)"
+ },
+ "reviewStatus": "unchecked",
+ "entries": [
+  {
+   "id": "ref-001",
+   "target": "Vorrei parlarvi di …",
+   "translations": [
+    "Ich möchte euch / Ihnen von … erzählen."
+   ],
+   "definition": "Per cominciare la relazione.",
+   "example": "Vorrei parlarvi della libertà di stampa in Italia."
+  },
+  {
+   "id": "ref-002",
+   "target": "Ho scelto questo tema perché …",
+   "translations": [
+    "Ich habe dieses Thema gewählt, weil …"
+   ],
+   "definition": "Per motivare la scelta.",
+   "example": "Ho scelto questo tema perché riguarda anche noi giovani."
+  },
+  {
+   "id": "ref-003",
+   "target": "La mia relazione è divisa in … parti.",
+   "translations": [
+    "Mein Referat hat … Teile."
+   ],
+   "definition": "Per presentare la struttura.",
+   "example": "La mia relazione è divisa in tre parti."
+  },
+  {
+   "id": "ref-004",
+   "target": "Prima di tutto …",
+   "translations": [
+    "Zuerst …"
+   ],
+   "definition": "Per cominciare il primo punto.",
+   "example": "Prima di tutto vorrei presentare il materiale."
+  },
+  {
+   "id": "ref-005",
+   "target": "Passo ora a …",
+   "translations": [
+    "Ich komme nun zu …"
+   ],
+   "definition": "Per passare al punto successivo.",
+   "example": "Passo ora alle conseguenze per gli abitanti."
+  },
+  {
+   "id": "ref-006",
+   "target": "Come si vede nel materiale, …",
+   "translations": [
+    "Wie man im Material sieht, …"
+   ],
+   "definition": "Per collegarsi al materiale.",
+   "example": "Come si vede nel materiale, la Costituzione vieta la censura."
+  },
+  {
+   "id": "ref-007",
+   "target": "Vorrei sottolineare che …",
+   "translations": [
+    "Ich möchte betonen, dass …"
+   ],
+   "definition": "Per mettere in evidenza un punto.",
+   "example": "Vorrei sottolineare che il problema riguarda tutta l’Europa."
+  },
+  {
+   "id": "ref-008",
+   "target": "Secondo me / A mio avviso …",
+   "translations": [
+    "Meiner Meinung nach …"
+   ],
+   "definition": "Per esprimere la propria opinione.",
+   "example": "A mio avviso il turismo può essere una risorsa."
+  },
+  {
+   "id": "ref-009",
+   "target": "Per concludere, …",
+   "translations": [
+    "Zum Schluss …"
+   ],
+   "definition": "Per chiudere la relazione.",
+   "example": "Per concludere, penso che serva più equilibrio."
+  },
+  {
+   "id": "ref-010",
+   "target": "Grazie per l’attenzione.",
+   "translations": [
+    "Danke für eure / Ihre Aufmerksamkeit."
+   ],
+   "definition": "Per finire.",
+   "example": "Grazie per l’attenzione. Ci sono domande?"
+  },
+  {
+   "id": "ref-011",
+   "target": "È una domanda interessante / difficile.",
+   "translations": [
+    "Das ist eine interessante / schwierige Frage."
+   ],
+   "definition": "Per guadagnare un momento prima di rispondere.",
+   "example": "È una domanda difficile, ma provo a rispondere."
+  },
+  {
+   "id": "ref-012",
+   "target": "Se ho capito bene, Lei chiede se …",
+   "translations": [
+    "Wenn ich richtig verstanden habe, fragen Sie, ob …"
+   ],
+   "definition": "Per controllare di aver capito la domanda.",
+   "example": "Se ho capito bene, Lei chiede se il biglietto è giusto."
+  },
+  {
+   "id": "ref-013",
+   "target": "Mi scusi, potrebbe ripetere la domanda?",
+   "translations": [
+    "Entschuldigung, könnten Sie die Frage wiederholen?"
+   ],
+   "definition": "Per chiedere di ripetere.",
+   "example": "Mi scusi, potrebbe ripetere la domanda? Non ho capito l’ultima parte."
+  },
+  {
+   "id": "ref-014",
+   "target": "Non ne sono sicuro/a, ma penso che …",
+   "translations": [
+    "Ich bin mir nicht sicher, aber ich denke, dass …"
+   ],
+   "definition": "Per rispondere anche se non si è sicuri.",
+   "example": "Non ne sono sicura, ma penso che la legge sia del 1948."
+  }
+ ]
+}

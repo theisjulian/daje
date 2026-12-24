@@ -1,0 +1,152 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-redemittel-grafico",
+ "title": "Redemittel · Grafiken und Statistiken beschreiben",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B2",
+ "description": "Redemittel, um Diagramme und Zahlen zu beschreiben und auszuwerten (Leseverstehen, Kolloquium).",
+ "topics": [
+  "Redemittel",
+  "Grafik",
+  "Statistik"
+ ],
+ "collection": "Redemittel Oberstufe",
+ "section": "Descrivere un grafico",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Zusammenstellung (daje, Build 16): allgemein gebräuchliche Redemittel, Erklärungen und Beispielsätze selbst formuliert; Operatoren in der Form, wie sie in Abituraufgaben verwendet werden (voi-Form).",
+   "rights": "own"
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "themes": [
+   "Redemittel",
+   "Grafik",
+   "Statistik"
+  ],
+  "tags": [
+   "redemittel",
+   "oberstufe"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 · Text- und Medienkompetenz, Sprechen, Schreiben (Abitur)"
+ },
+ "reviewStatus": "unchecked",
+ "entries": [
+  {
+   "id": "graf-001",
+   "target": "Il grafico mostra …",
+   "translations": [
+    "Die Grafik zeigt …"
+   ],
+   "definition": "Per presentare il tema del grafico.",
+   "example": "Il grafico mostra il numero di turisti a Venezia."
+  },
+  {
+   "id": "graf-002",
+   "target": "Si tratta di un grafico a barre / a torta / a linee.",
+   "translations": [
+    "Es handelt sich um ein Balken- / Torten- / Liniendiagramm."
+   ],
+   "definition": "Per nominare il tipo di grafico.",
+   "example": "Si tratta di un grafico a linee."
+  },
+  {
+   "id": "graf-003",
+   "target": "I dati si riferiscono al periodo …",
+   "translations": [
+    "Die Daten beziehen sich auf den Zeitraum …"
+   ],
+   "definition": "Per indicare il periodo.",
+   "example": "I dati si riferiscono al periodo dal 1951 al 2023."
+  },
+  {
+   "id": "graf-004",
+   "target": "Secondo la fonte …",
+   "translations": [
+    "Laut der Quelle …"
+   ],
+   "definition": "Per indicare da dove vengono i dati.",
+   "example": "Secondo la fonte, i residenti erano 175 000 nel 1951."
+  },
+  {
+   "id": "graf-005",
+   "target": "aumentare / crescere",
+   "translations": [
+    "steigen / wachsen"
+   ],
+   "definition": "Per dire che un valore va su.",
+   "example": "Gli affitti sono aumentati del 20 %."
+  },
+  {
+   "id": "graf-006",
+   "target": "diminuire / calare",
+   "translations": [
+    "sinken / zurückgehen"
+   ],
+   "definition": "Per dire che un valore va giù.",
+   "example": "Il numero dei residenti è calato."
+  },
+  {
+   "id": "graf-007",
+   "target": "rimanere stabile",
+   "translations": [
+    "gleich bleiben"
+   ],
+   "definition": "Per un valore che non cambia.",
+   "example": "Il prezzo è rimasto stabile per due anni."
+  },
+  {
+   "id": "graf-008",
+   "target": "raggiungere il punto più alto / più basso",
+   "translations": [
+    "den Höchst- / Tiefstand erreichen"
+   ],
+   "definition": "Per i valori estremi.",
+   "example": "Nel 2019 il numero dei visitatori ha raggiunto il punto più alto."
+  },
+  {
+   "id": "graf-009",
+   "target": "la metà / un terzo / un quarto",
+   "translations": [
+    "die Hälfte / ein Drittel / ein Viertel"
+   ],
+   "definition": "Per le frazioni.",
+   "example": "Quasi la metà dei rifiuti è indifferenziata."
+  },
+  {
+   "id": "graf-010",
+   "target": "il … per cento",
+   "translations": [
+    "… Prozent"
+   ],
+   "definition": "Per le percentuali (si dice «per cento»).",
+   "example": "Il 30 per cento del centro storico è abitato dai residenti."
+  },
+  {
+   "id": "graf-011",
+   "target": "rispetto a …",
+   "translations": [
+    "im Vergleich zu …"
+   ],
+   "definition": "Per confrontare due valori.",
+   "example": "Rispetto al 1951 i residenti sono molti meno."
+  },
+  {
+   "id": "graf-012",
+   "target": "Da questi dati si deduce che …",
+   "translations": [
+    "Aus diesen Daten folgt, dass …"
+   ],
+   "definition": "Per interpretare i dati.",
+   "example": "Da questi dati si deduce che il turismo cambia la città."
+  }
+ ]
+}
