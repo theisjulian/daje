@@ -433,6 +433,18 @@ async function step(name, fn) {
 
 
   /* ---------- Build 10 (runde10/lehrkraft.md L1–L17) ---------- */
+  await step('U14-01: Startseite der Lehrkraft zeigt laufende Sitzungen ohne Namen und ohne Rangfolge (Beamer/Spiegeln)', async () => {
+    const { ctx: c2, page: q } = await fresh();
+    await q.evaluate(() => __mockSb(24));
+    await q.evaluate(() => { nav('start'); tdashBusy = false; return tdashLoad(); });
+    await q.waitForSelector('#tdash-live .tlive');
+    const t = await q.textContent('#tdash-live');
+    for (const n of ['Anna B.', 'Ben K.', 'Carla M.', 'Zoe Q.']) assert.ok(!t.includes(n), 'Name sichtbar: ' + n);
+    assert.equal(await q.locator('#tdash-live .tpeople').count(), 0);
+    assert.match(t, /\d+ von 24 fertig/);
+    await c2.close();
+  });
+
   await step('B10 L5/L12/L14: Startseite ruhiger – 3 Schnellwege, eine Konto-Karte, Zeile „Zuletzt“ mit Klasse', async () => {
     const { ctx: c2, page: q } = await fresh();
     await q.evaluate(() => nav('start'));

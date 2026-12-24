@@ -995,18 +995,12 @@ async function tdashLoad() {
             const total = ps.length * n;
             const done = ps.reduce((s, p) => s + doneOf(p), 0);
             const pc = total ? Math.round((100 * done) / total) : 0;
-            const people = ps
-              .slice()
-              .sort((a, b) => doneOf(b) - doneOf(a) || a.name.localeCompare(b.name))
-              .slice(0, 12)
-              .map(p => {
-                const d = doneOf(p);
-                return `<li class="${d >= n ? 'is-done' : d ? 'is-busy' : ''}${seen(p.last_seen) ? ' is-online' : ''}" title="${esc(p.name)}: ${d} von ${n}"><span class="tp-av">${esc(p.name.trim().charAt(0).toUpperCase())}</span><span class="tp-name">${esc(p.name)}</span><span class="tp-n">${d}/${n}</span></li>`;
-              })
-              .join('');
+            // Startseite: keine Namen (Beamer/gespiegelter Bildschirm, keine Rangfolge), nur Anzahl – Namen in der „Übersicht“ (U14-01)
+            const fertig = ps.filter(p => doneOf(p) >= n).length;
+            const online = ps.filter(p => seen(p.last_seen)).length;
             return `<div class="tlive"><div class="tlive-head"><div><b>${esc(l.title || 'Sitzung')}</b><small>${plural(ps.length, 'Person', 'Personen')} · ${plural(n, 'Aufgabe', 'Aufgaben')} · Code ${esc(l.code)}</small></div><div class="tlive-act"><button class="button secondary" data-kl-beamer="${esc(l.code)}" title="QR-Code groß zeigen">QR</button><button class="button primary" data-kl-dash="${esc(l.code)}">Übersicht</button></div></div>
               <div class="tlive-bar" role="img" aria-label="${pc} Prozent erledigt"><i style="width:${pc}%"></i></div><small class="tlive-pc">${ps.length ? pc + ' % der Aufgaben erledigt' : 'Noch niemand beigetreten'}</small>
-              ${people ? `<ul class="tpeople">${people}</ul>${ps.length > 12 ? `<p class="muted small">und ${ps.length - 12} weitere</p>` : ''}` : ''}</div>`;
+              ${ps.length ? `<p class="tlive-count small">${fertig} von ${ps.length} fertig${online ? ' · ' + online + ' gerade aktiv' : ''}</p>` : ''}</div>`;
           })
           .join('')
       : '<div class="tlive-empty"><p>Keine laufende Sitzung.</p><p class="muted small">Übungen in die Mappe legen, dann „Klasse starten“: Die Lernenden scannen den QR-Code und tragen ihren Namen ein.</p><button class="button primary" data-ws-open="1">Stunde planen</button></div>';
