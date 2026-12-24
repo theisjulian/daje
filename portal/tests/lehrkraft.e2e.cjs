@@ -785,6 +785,8 @@ async function step(name, fn) {
         const f = document.querySelector('#listening-form fieldset.q');
         scrollTo(0, f.getBoundingClientRect().top + scrollY - 200);
       });
+      // Beamer-Zoom und Sprung zur Aufgabe (B14) setzen sich erst nach einem Moment – erst dann messen
+      await q.waitForTimeout(400);
       const r = await q.evaluate(() => {
         const cb = document.querySelector('#listening-form .checkbar');
         const vis = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
