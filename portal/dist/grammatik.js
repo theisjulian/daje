@@ -221,7 +221,7 @@ function grOverview() {
   // Build 13 (R13-11): Sprachmittlung und Leseverstehen (ab Klasse 10) oben als eigener Abschnitt statt ganz unten
   // Build 16: dazu Schreiben (Teil B) und Kolloquium; der Titel nennt nur, was es in diesem Lernjahr gibt
   const abi = q || GR_STATE.band < 3 ? [] : shown.filter(t => ABI_THEMA.test(t.id)).sort((a, b) => abiRang(a.id) - abiRang(b.id));
-  if (abi.length) units.push({ key: 'Abitur-Training: ' + [...new Set(abi.map(t => ABI_TEILE[abiTeil(t.id)]))].join(' · '), topics: abi, abi: true });
+  if (abi.length) units.push({ key: 'Abitur-Training: ' + [...new Set(abi.map(t => (typeof abiName === 'function' ? abiName(t.id) : ABI_TEILE[abiTeil(t.id)])))].join(' · '), topics: abi, abi: true });
   shown.forEach(t => {
     if (abi.includes(t)) return;
     const key = q && t.band ? (t.twins || grYear(t.band) === 5 ? grYearGrade(t.band) : ANNO_NAMES[t.band]) + ' · ' + t.unit : t.unit;
@@ -240,16 +240,23 @@ function grOverview() {
     const kern = lvl === 'alle' && !t.twins ? grKern(t) : null;
     const kd = kern ? grDone(kern) : 0;
     const stand = !kern || kern.length === items.length ? `${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span>` : kd < kern.length ? `${grBar(kern.length, kd)}<span class="gr-state">${kd} von ${kern.length} im Kern</span>` : `${grBar(items.length, done)}<span class="gr-state">Kern geschafft · ${done} von ${items.length}</span>`;
-    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}"><span class="gr-sec">${esc(sec)}${grTopicEA(t) ? ' ' + grEAchip() : ''}</span><b>${esc(t.title)}</b>${isTeacher() || lvl !== 'alle' || !kern /* Build 15 (L15-24): Lernende sehen nur den Kern-Stand */ ? `<span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>` : ''}${isTeacher() ? `<span class="gr-state">${plural(items.length, 'Übung', 'Übungen')}</span>` : stand}</button>`;
+    // Build 24 (S23-15): Oberzeile weglassen, wenn sie nur die Abschnittsüberschrift wiederholt
+    const secT = !q && sec === t.unit ? '' : sec;
+    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}">${secT || grTopicEA(t) ? `<span class="gr-sec">${esc(secT)}${grTopicEA(t) ? (secT ? ' ' : '') + grEAchip() : ''}</span>` : ''}<b>${esc(t.title)}</b>${isTeacher() || lvl !== 'alle' || !kern /* Build 15 (L15-24): Lernende sehen nur den Kern-Stand */ ? `<span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>` : ''}${isTeacher() ? `<span class="gr-state">${plural(items.length, 'Übung', 'Übungen')}</span>` : stand}</button>`;
   };
   const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${GR_STATE.band === b}" data-gr-band="${b}">${b ? grYearName(b) : 'Weitere'}${b ? `<small class="band-grade">${grYearGrade(b)}</small>` : ''}</button>`).join('')}</div>`;
   const lvlChips = `<div class="chip-row gr-filter" role="group" aria-label="Stufe">${[['alle', 'Alle Stufen'], ...GR_LEVELS].map(([k, l]) => `<button class="chip" data-gr-level="${k}" aria-pressed="${lvl === k}">${l}</button>`).join('')}</div>`;
+  // Build 24 (S23-04): Die Lehrplanthemen stehen am Ende der langen Liste (iPhone: rund 12 Bildschirme). Eine kleine Sprungmarke
+  // oben führt hin; ihr Platz in der Liste bleibt, bis die Inhaberin entscheidet.
+  let extraN = 0;
   const body = units.length
     ? units
         .map(u => {
           const cards = u.topics.map(card).join('');
           if (!cards) return '';
-          return `<section class="gr-unit${u.abi ? ' gr-abi' : ''}">${sectionHead('', u.key)}<div class="gr-topics">${cards}</div></section>`;
+          const extra = !q && typeof EXTRA_LP !== 'undefined' && EXTRA_LP.test(u.key);
+          if (extra) extraN = u.topics.filter(card).length;
+          return `<section class="gr-unit${u.abi ? ' gr-abi' : ''}"${extra ? ' id="gr-extra-lp" tabindex="-1"' : ''}>${sectionHead('', u.key)}<div class="gr-topics">${cards}</div></section>`;
         })
         .join('') || '<p class="muted">In dieser Stufe gibt es hier noch keine Übungen.</p>'
     : `<p class="muted">${GR_STATE.band === 2 || GR_STATE.band === 3 ? 'Für dieses Lernjahr kommen die Grammatikübungen als Nächstes. Verben und Zahlen kannst du schon üben.' : 'Noch keine Übungen.'}</p>`;
@@ -259,6 +266,7 @@ function grOverview() {
     ${q || isTeacher() ? '' : ggKarteHTML(ggAngebot(), 'gr-gg')}
     <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen, z. B. Perfekt, congiuntivo, Artikel" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
     ${q ? `<p class="small muted"><span>${plural(shown.length, 'Thema gefunden', 'Themen gefunden')}, in allen Lernjahren.</span> <button class="quiet" data-gr-clear>Suche löschen</button></p>` : bandSeg}${lvlChips}
+    ${extraN ? `<p class="gr-sprung"><a href="#gr-extra-lp" data-gr-sprung>Weitere Lehrplanthemen (${extraN})</a></p>` : ''}
     ${body}
   </div>`;
 }
@@ -282,7 +290,7 @@ function grTopicPage() {
   const row = x => {
     const st = lessonStatus(x);
     const state = st.done ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} richtig` : st.answered ? 'Angefangen' : 'Noch nicht geübt';
-    return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${esc(x.title)}</b><small>${teacher ? grPhChip(x) + ' ' : ''}${grEA(x) && !grTopicEA(t) ? grEAchip() + ' ' : ''}${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}${teacher && x.reading?.origin === 'own' ? ' · <span class="text-herkunft">Übungstext (eigener Text)</span>' : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
+    return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${typeof titelAmbito === 'function' ? titelAmbito(x.title) : esc(x.title)}</b><small>${teacher ? grPhChip(x) + ' ' : ''}${grEA(x) && !grTopicEA(t) ? grEAchip() + ' ' : ''}${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}${teacher && x.reading?.origin === 'own' ? ' · <span class="text-herkunft">Übungstext (eigener Text)</span>' : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
   };
   // Build 14 (D14-16/-08): Kern (Erkennen → Bilden → Anwenden → Frei) oben, der Rest eingeklappt nach Stufen.
   // Lehrkräfte sehen „Mehr Übung“ offen (Planung) und an jeder Übung die Phase.
@@ -310,6 +318,7 @@ function grTopicPage() {
     ${formen}
     ${kernHTML}
     ${mehrHTML}
+    ${grPassendWoerter(t)}
   </div>`;
 }
 
@@ -514,3 +523,39 @@ document.addEventListener('click', e => {
   wsRefresh();
   toast(neu.length === 1 ? '1 Übung in die Unterrichtsmappe gelegt.' : neu.length + ' Übungen in die Unterrichtsmappe gelegt.');
 });
+
+/* Build 24 (S23-04): Sprungmarke zu „Extra · Lehrplanthemen“ (ohne die Adresse zu ändern) */
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('[data-gr-sprung]');
+  if (!a) return;
+  e.preventDefault();
+  const z = document.getElementById('gr-extra-lp');
+  if (!z) return;
+  z.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  z.focus({ preventScroll: true });
+});
+
+/* Build 24 (S23-16): Themenwortschatz und Redemittel der Oberstufe auf der Themenseite verlinken (vorher nur über
+   Wortschatz → Themenlisten erreichbar). Zuordnung nach den Lesetexten bzw. dem Zweck der Liste (Beschreibung der Liste). */
+const GR_WORTLISTEN = {
+  'it11-societa': ['it-glossario-legalita'],
+  'it11-citta': ['it-glossario-citta'],
+  'it11-made-italy': ['it-glossario-lavoro'],
+  'it11-sprachmittlung': ['it-redemittel-mediazione'],
+  'it12-sprachmittlung': ['it-redemittel-mediazione'],
+  'it13-sprachmittlung': ['it-redemittel-mediazione'],
+  'it11-lettura': ['it-redemittel-riassunto'],
+  'it12-scrittura': ['it-redemittel-analisi', 'it-redemittel-operatori'],
+  'it13-scrittura': ['it-redemittel-analisi', 'it-redemittel-operatori'],
+  'it12-argomentare': ['it-redemittel-discussione'],
+  'it13-argomentare': ['it-redemittel-discussione'],
+  'it13-kolloquium': ['it-redemittel-referat', 'it-redemittel-grafico']
+};
+function grPassendWoerter(t) {
+  const alle = GR_WORTLISTEN[t.id] ? contentList('vocabulary') : [];
+  const ls = (GR_WORTLISTEN[t.id] || []).map(id => alle.find(x => x.id === id)).filter(Boolean);
+  if (!ls.length) return '';
+  return `<section class="tool-card gr-woerter"><div class="eyebrow">Passend dazu</div><h3>${ls.every(x => /^Redemittel/.test(x.title)) ? 'Redemittel zu diesem Thema' : 'Wörter zu diesem Thema'}</h3><div class="gr-woerter-knoepfe">${ls
+    .map(x => `<button class="button secondary" data-vocab-set="${esc(x.id)}">${esc(x.title.replace(/^(Themenwortschatz|Redemittel) · /, ''))} · ${x.entries.length}</button>`)
+    .join('')}</div></section>`;
+}

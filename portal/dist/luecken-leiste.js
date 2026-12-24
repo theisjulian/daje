@@ -131,13 +131,24 @@
     const q = x && x.questions.find(z => z.id === el.dataset.listenAnswer);
     const z = typeof wortZiel === 'function' ? wortZiel(q) : null;
     const n = wortZahl(el.value);
-    const t = typeof wortZaehlerText === 'function' ? wortZaehlerText(n, z) : n === 1 ? '1 Wort' : n + ' Wörter';
+    // Build 24 (S23-12): bei einer Scaletta (Stichworte) kein Wortzähler
+    const t = typeof scalettaVorlage === 'function' && scalettaVorlage(q) !== null ? '' : typeof wortZaehlerText === 'function' ? wortZaehlerText(n, z) : n === 1 ? '1 Wort' : n + ' Wörter';
     if (w.textContent !== t) w.textContent = t;
     const st = typeof wortStand === 'function' ? wortStand(n, z) : '';
     ['kurz', 'ok', 'lang'].forEach(k => w.classList.toggle('is-' + k, st === k));
   }
+  // Build 24 (offener Punkt Runde 23): Tastatur + Textblatt auf dem iPhone – wächst das Schreibfeld beim Tippen, rutschte
+  // sein Ende (dort steht die Einfügemarke) unter das Blatt; iOS scrollt nur über die Tastatur, nicht über das Blatt.
+  let wachsRaf = 0;
   document.addEventListener('input', e => {
-    if (bar && !bar.hidden && isSchreib(e.target)) wc(e.target);
+    if (bar && !bar.hidden && isSchreib(e.target)) {
+      wc(e.target);
+      if (document.body.classList.contains('ex-blatt-unten') && !wachsRaf)
+        wachsRaf = requestAnimationFrame(() => {
+          wachsRaf = 0;
+          keepInView(false);
+        });
+    }
   });
   function hide() {
     if (!bar || bar.hidden) return;

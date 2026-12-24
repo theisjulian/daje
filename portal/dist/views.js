@@ -123,7 +123,7 @@ function lessonCard(x) {
       ${lessonCoverHTML(x)}
       <span class="lcard-chips"><span class="chip-solid">${esc(portalLang(x.language))}</span>${levelPill(x.level)}</span>
       <span class="lcard-kind">${MEDIA_LABELS[mediaKind(x)]}</span>
-      <span class="lcard-play" aria-hidden="true"></span>
+      ${x.media?.type === 'link' ? '<span class="lcard-play is-extern" aria-hidden="true">↗</span>' : '<span class="lcard-play" aria-hidden="true"></span>'}
     </button>
     <div class="lcard-body">
       <div class="lcard-meta"><span>${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}</span>${working ? workingFlagsHTML(x) : !teacher && isUncheckedLesson(x) ? `<span class="flag flag-unchecked">${x.kind === 'grammar' ? 'Noch nicht fachlich geprüft' : 'Noch nicht am Audio geprüft'}</span>` : ''}</div>
@@ -176,8 +176,20 @@ function dueWordCount() {
   return (typeof lernWoerter === 'function' ? lernWoerter() : allTrainingWords()).filter(w => records[w.id]?.due <= nowDate()).length;
 }
 
+/* Build 24 (S23-02, S23-07): Hörübungen passend zur Klasse zuerst – Kl. 8/9 A1/A2, Kl. 10/11 B1, Kl. 12/13 B2; der Rest nach
+   Abstand zum Zielniveau darunter. Ohne gewählte Klasse (oder für Lehrkräfte) bleibt es bei der Niveaufolge. */
+function hoerZielRang(x) {
+  const lj = !isTeacher() && typeof klassenLernjahr === 'function' ? klassenLernjahr() : 0;
+  const i = LEVELS.indexOf(x.level);
+  if (!lj || x.language !== 'it' || i < 0) return i;
+  const ziel = lj <= 2 ? ['A1', 'A2'] : lj <= 4 ? ['B1'] : ['B2'];
+  const j = ziel.indexOf(x.level);
+  if (j >= 0) return lj === 2 ? 1 - j : j; // Kl. 9: A2 vor A1
+  const z = LEVELS.indexOf(ziel[0]);
+  return 10 + Math.abs(i - z) * 2 + (i < z ? 0 : 1);
+}
 function nextLessons(list, limit) {
-  const rank = x => (lessonStatus(x).done ? 1 : 0) * 100 + LEVELS.indexOf(x.level);
+  const rank = x => (lessonStatus(x).done ? 1 : 0) * 100 + hoerZielRang(x);
   return [...list].sort((a, b) => rank(a) - rank(b)).slice(0, limit);
 }
 
@@ -197,6 +209,7 @@ function stepCard({ kicker, title, text, action, media, progress }) {
 /* Nächste Grammatikübungen: Themen des gewählten Lernjahrs mit offenen Übungen, einfach zuerst.
    Build 10 (R10-18): Themen, in denen schon 3 Übungen gemacht sind, rücken nach hinten (das nächste Thema kommt dran);
    die ersten offenen Themen wechseln sich täglich vorne ab, damit nicht drei Wochen dieselbe Karte oben steht. */
+const EXTRA_LP = /^Extra · Lehrplanthemen/;
 function nextGrammar(limit = 3) {
   if (typeof grTopics !== 'function' || lernSprache() !== 'it') return [];
   const band = typeof GR_STATE !== 'undefined' ? GR_STATE.band || 1 : 1;
@@ -204,6 +217,7 @@ function nextGrammar(limit = 3) {
   const L = portalProfile().listening || {};
   const fresh = [],
     later = [];
+  let kernFertig = false;
   // Build 14: bei grundlegendem Niveau (gA) kein eA-Stoff (D14-06); Kern-Übungen zuerst, in ihrer Folge (D14-16)
   const ohneEA = typeof grSkipEA === 'function' && grSkipEA();
   for (const t of grTopics().filter(t => grYear(t.band) === band && !(ohneEA && grTopicEA(t)))) {
@@ -211,14 +225,19 @@ function nextGrammar(limit = 3) {
     const open = t.items
       .filter(x => !lessonStatus(x).done && !(ohneEA && grEA(x)))
       .sort((a, b) => (kern.includes(a) ? 0 : 1) - (kern.includes(b) ? 0 : 1) || (kern.includes(a) ? kern.indexOf(a) - kern.indexOf(b) : order[a.grammar.difficulty] - order[b.grammar.difficulty]));
+    if (kern.length && kern.every(x => lessonStatus(x).done)) kernFertig = true;
     if (!open.length) continue;
     const tried = t.items.filter(x => L[x.id]?.lastResult?.total || lessonStatus(x).done).length;
     // Build 15 (L15-04): ein Thema rückt erst nach hinten, wenn sein Kern geschafft ist (vorher blieb der Kern halb liegen)
     const kernOffen = kern.some(x => !lessonStatus(x).done && !(ohneEA && grEA(x)));
     (tried >= 3 && !kernOffen ? later : fresh).push(open[0]);
   }
-  const front = fresh.slice(0, Math.min(3, fresh.length));
   const day = Math.floor(Date.parse(nowDate()) / 864e5);
+  // Build 24 (S23-04): Die Lehrplanthemen („Extra · Lehrplanthemen“, Feste, Geografia …) stehen am Ende der Liste und kamen
+  // so nie dran. Wer in diesem Lernjahr schon den Kern eines Themas geschafft hat, bekommt jeden dritten Tag eines davon vorne.
+  const extraI = fresh.findIndex(x => EXTRA_LP.test(grTopics().find(t => t.items.includes(x))?.unit || ''));
+  if (extraI > 0 && day % 3 === 0 && kernFertig) fresh.unshift(...fresh.splice(extraI, 1));
+  const front = fresh.slice(0, Math.min(3, fresh.length));
   const turn = front.length ? day % front.length : 0;
   return [...front.slice(turn), ...front.slice(0, turn), ...fresh.slice(front.length), ...later].slice(0, limit);
 }
@@ -502,6 +521,14 @@ const ABI_THEMA = /(?:^|-)(sprachmittlung|scrittura|leseverstehen|kolloquium)$/;
 const ABI_TEILE = { sprachmittlung: 'Sprachmittlung', scrittura: 'Schreiben (Teil B)', leseverstehen: 'Leseverstehen', kolloquium: 'Kolloquium' };
 const abiTeil = id => (ABI_THEMA.exec(id || '') || [])[1] || '';
 const abiRang = id => Object.keys(ABI_TEILE).indexOf(abiTeil(id));
+// Build 24 (S23-13): „Schreiben (Teil B)“ nur, wo es Teil B ist (Kl. 12/13); in Kl. 11 heißt die Karte „Scrivere per uno scopo“
+const abiName = id => (abiTeil(id) === 'scrittura' && !/^it1[23]-/.test(id) ? 'Schreiben' : ABI_TEILE[abiTeil(id)]);
+// „Hörverstehen“ auf der Abitur-Karte: Hörliste auf B2 gefiltert (Italienisch)
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('[data-abi-hoeren]')) return;
+  portalFilters = { ...portalFilters, language: 'it', level: 'B2', media: 'all', series: '', query: '' };
+  nav('hoeren');
+});
 function abiturKarteHTML(lang) {
   if (lang !== 'it' || typeof grTopics !== 'function' || typeof klassenLernjahr !== 'function') return '';
   const lj = klassenLernjahr();
@@ -511,12 +538,25 @@ function abiturKarteHTML(lang) {
     .sort((a, b) => abiRang(a.id) - abiRang(b.id));
   if (!ts.length) return '';
   const done = items => items.filter(x => lessonStatus(x).done).length;
-  const teile = ts.map(t => ABI_TEILE[abiTeil(t.id)]);
+  const teile = ts.map(t => abiName(t.id));
   const liste = teile.length > 1 ? teile.slice(0, -1).join(', ') + ' und ' + teile[teile.length - 1] : teile[0];
-  const text = lj >= 5 ? `${liste} mit echten Texten und Quellenangabe. Hörverstehen im Abiturformat ist noch im Aufbau.` : 'Echte Texte mit Quellenangabe, Aufträge im Prüfungsformat.';
+  // Build 24 (S23-07): Hörverstehen auf B2 gibt es inzwischen als Weblink-Pakete – ehrlich nennen (Zahl, Weblink, Prüfstand)
+  // statt „noch im Aufbau“; ohne solche Pakete bleibt der alte Satz.
+  const hoer = lj >= 5 ? contentList('listening').filter(x => x.language === 'it' && x.level === 'B2') : [];
+  const hoerUngeprueft = hoer.length && hoer.every(isUncheckedLesson);
+  const hoerLink = hoer.length && hoer.every(x => x.media?.type === 'link');
+  const text =
+    lj >= 5
+      ? hoer.length
+        ? `<span>${liste} mit echten Texten und Quellenangabe.</span> <span>Hörverstehen: ${plural(hoer.length, 'Hörtext', 'Hörtexte')}${hoerLink ? ' als Weblink' : ''}${hoerUngeprueft ? ' (noch nicht am Audio geprüft)' : ''}.</span>`
+        : `${liste} mit echten Texten und Quellenangabe. Hörverstehen im Abiturformat ist noch im Aufbau.`
+      : 'Echte Texte mit Quellenangabe, Aufträge im Prüfungsformat.';
+  const hoerWeg = hoer.length
+    ? `<button type="button" class="abi-weg" data-abi-hoeren><b>Hörverstehen</b><small>${hoer.filter(x => lessonStatus(x).done).length} von ${plural(hoer.length, 'Übung', 'Übungen')}${hoerLink ? ' · Weblink' : ''}</small></button>`
+    : '';
   return `<section class="abi-karte glass" aria-labelledby="abi-h"><div class="abi-kopf"><div class="eyebrow">Klasse ${lj + 7}</div><h2 id="abi-h">Abitur-Training</h2><p class="small muted">${text}</p></div><div class="abi-wege">${ts
-    .map(t => `<button type="button" class="abi-weg" data-gr-topic="${esc(t.id)}"><b>${ABI_TEILE[abiTeil(t.id)]}</b><small>${done(t.items)} von ${plural(t.items.length, 'Übung', 'Übungen')}</small></button>`)
-    .join('')}</div></section>`;
+    .map(t => `<button type="button" class="abi-weg" data-gr-topic="${esc(t.id)}"><b>${abiName(t.id)}</b><small>${done(t.items)} von ${plural(t.items.length, 'Übung', 'Übungen')}</small></button>`)
+    .join('')}${hoerWeg}</div></section>`;
 }
 /* Startseite Lernende (Build 7): oben Begrüßung mit Tagesziel-Ring (Zahl nur dort), darunter genau eine Hauptaktion
    (Weitermachen, beim ersten Besuch die Klassenwahl), dann Suche, Bereiche, Vorschläge. Wenig Text, keine Doppelungen. */
@@ -708,7 +748,11 @@ function refreshCatalog() {
   const grid = $('catalog-grid');
   if (!grid) return;
   grid.innerHTML =
-    list.map(lessonCard).join('') ||
+    list
+      .map((x, i) => [x, i])
+      .sort((a, b) => hoerZielRang(a[0]) - hoerZielRang(b[0]) || a[1] - b[1])
+      .map(([x]) => lessonCard(x))
+      .join('') ||
     emptyPortal(
       'Hier ist es noch ruhig.',
       'Für diese Auswahl gibt es noch keine Hörübung. Wähle eine andere Sprache oder ein anderes Niveau.'
@@ -775,7 +819,9 @@ function emptyPortal(title, text, to = 'hoeren', label = 'Hörverstehen entdecke
 function playerHTML(x) {
   if (x.media.type === 'link') {
     const host = (() => { try { return new URL(x.media.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
-    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}</p></div></div><a class="button primary large" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note">Das Audio oder Video läuft auf der Seite des Anbieters (externer Link) und wird nicht in daje eingebettet. Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
+    // Build 24 (S23-11): Dauer aus der Beschreibung („(ca. 1,5 Minuten)“) als Chip; in der iOS-App ein Satz, wie man zurückkommt
+    const dauer = /\(ca\. ([\d,–-]+) Minuten\)/.exec(x.description || '');
+    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}</p>${dauer ? `<span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : ''}</div></div><a class="button primary large" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-app-hinweis">Öffnet Safari. Zurück zu daje: oben links „◀ daje“. Deine Antworten bleiben gespeichert.</p><p class="player-note">Das Audio oder Video läuft auf der Seite des Anbieters (externer Link) und wird nicht in daje eingebettet. Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
   }
   if (x.media.type === 'film') {
     return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Film${x.media.year ? ' · ' + x.media.year : ''}</span><b>${esc(x.media.title)}</b>${x.media.scene ? `<p>${esc(x.media.scene)}</p>` : ''}</div></div><p class="player-note">Die Szene zeigt deine Lehrkraft im Unterricht. Die Aufgaben kannst du trotzdem schon ansehen und danach lösen.</p>${x.media.trailerVideoId ? `<p class="player-note"><a href="https://www.youtube.com/watch?v=${x.media.trailerVideoId}" target="_blank" rel="noopener">Trailer ansehen</a></p>` : ''}`;
@@ -1248,6 +1294,54 @@ function auftragHTML(x) {
     .map((q, i) => `<li><button type="button" class="auftrag-q" data-auftrag-q="${i}" lang="${de && q.promptHelp ? 'de' : esc(x.language)}"><span>${esc(plainRich(visibleText(de && q.promptHelp ? q.promptHelp : q.prompt)))}</span></button></li>`)
     .join('')}</ol></details>`;
 }
+/* Build 24 (S23-12): Kolloquium – die Scaletta ist eine Stichwortliste. Nennt der Auftrag die Teile („divise in introduzione,
+   materiale, …“), steht je Teil eine Zeile im Feld („Introduzione: “); gespeichert wird erst, was du tippst. Ein Wortzähler
+   sagt bei Stichworten nichts und entfällt. null = keine Scaletta (normales Schreibfeld). */
+function scalettaVorlage(q) {
+  if (!q || q.type !== 'open_answer' || !/\bscaletta\b/i.test(q.prompt || '')) return null;
+  const m = /divise in ([^.;:]+)/i.exec(q.prompt);
+  if (!m) return '';
+  const teile = m[1].split(/,\s*|\s+e\s+/).map(t => t.trim()).filter(Boolean);
+  return teile.length >= 3 ? teile.map(t => t[0].toLocaleUpperCase('it') + t.slice(1) + ': ').join('\n') : '';
+}
+/* Build 24 (S23-20): „(ambito tematico: …)“ am Titelende als eigene kleine Zeile statt im Titel (3–4 Zeilen in Listen).
+   Gibt fertiges HTML zurück. */
+function titelAmbito(t) {
+  const m = /^(.+?)\s*\(ambito tematico:\s*([^)]+)\)\s*$/.exec(String(t || ''));
+  return m ? `${esc(m[1])} <small class="titel-ambito">ambito tematico: ${esc(m[2])}</small>` : esc(t);
+}
+/* Build 24 (S23-09): Wahlaufgaben („**3.1** … **3.2** …“, Teil B) als zwei eingerückte Punkte statt eines Textblocks.
+   Nur Darstellung; der Wortlaut bleibt. */
+function promptWahlHTML(p) {
+  const teile = String(p || '').split(/(?=\*\*\d\.\d\*\*)/);
+  if (teile.length < 3 || !/^\*\*\d\.1\*\*/.test(teile[1])) return rich(p);
+  return `${rich(teile[0].trim())}<ul class="q-wahl">${teile.slice(1).map(t => `<li>${rich(t.trim())}</li>`).join('')}</ul>`;
+}
+/* Build 24 (S23-23): „Achte auf: <Thema>“ nur bei Grammatikthemen – bei den Lehrplanthemen (Feste, Geografia …) wiederholte
+   die Zeile nur den Thementitel. */
+function ohneGrammatikFokus(x) {
+  const t = typeof grTopics === 'function' ? grTopics().find(z => z.id === x.grammar?.topic) : null;
+  return !!t && EXTRA_LP.test(t.unit || '');
+}
+/* Build 24 (S23-03): Weblink-Hören – das Video läuft beim Anbieter. „Vor dem Hören: Lies zuerst alle Aufgaben und die Wörter“
+   heißt: Überblick über alle Aufgaben und die Wörter stehen VOR den Aufgaben (auch auf dem iPhone, wo sonst nur Frage 1
+   zu sehen ist). Ab 900 px stehen die Aufgaben ohnehin daneben; dort blendet CSS den Überblick aus. */
+const hoerVorher = x => x.kind !== 'grammar' && x.media?.type === 'link';
+function hoerVorherHTML(x) {
+  if (!hoerVorher(x)) return '';
+  const de = typeof instrPref !== 'undefined' && instrPref === 'de';
+  const qs = x.questions;
+  const fragen = qs.length > 1
+    ? `<details class="auftrag-card auftrag-fragen hoer-fragen" open><summary><span class="eyebrow">Zuerst die Fragen lesen</span> <span class="auftrag-n">${plural(qs.length, 'Aufgabe', 'Aufgaben')}</span></summary><ol>${qs
+        .map((q, i) => `<li><button type="button" class="auftrag-q" data-auftrag-q="${i}" lang="${de && q.promptHelp ? 'de' : esc(x.language)}"><span>${esc(plainRich(visibleText(de && q.promptHelp ? q.promptHelp : q.prompt)))}</span></button></li>`)
+        .join('')}</ol></details>`
+    : '';
+  const n = x.vocabulary?.length || 0;
+  const words = n || x.vocabularyIds?.length
+    ? `<section class="tool-card hoer-woerter"><div><div class="eyebrow">Passend dazu</div><h3>Wörter zu dieser Übung</h3></div><button class="button secondary" data-portal="related-words">Wörter ansehen${n ? ' · ' + n : ''}</button></section>`
+    : '';
+  return fragen || words ? `<div class="hoer-vorher">${fragen}${words}</div>` : '';
+}
 /* Belegstelle im Text markieren: Textknoten durchlaufen, die Stelle über Knotengrenzen hinweg finden und jeden
    betroffenen Abschnitt in <mark class="evid-mark"> setzen. Gibt die erste Markierung zurück. */
 function belegMarkieren(root, beleg) {
@@ -1556,7 +1650,7 @@ function questionHTML(x, q, index, state) {
     // Build 12: Antwortsprache kann von der Paketsprache abweichen (Sprachmittlung IT→DE: Antwort auf Deutsch).
     field = schreibFeld(x, q)
       ? // Build 13: Schreibfeld mit Wortzähler („54 Wörter · Ziel ca. 100“), Antwortsprache im Namen, wächst mit
-        `<label class="field answer-field oa-schreib"><span>Deine Antwort${schreibArt(x) === 'sprachmittlung' ? ` <small>${{ de: '(auf Deutsch)', it: '(auf Italienisch)' }[q.answerLanguage || x.language] || '(' + esc(portalLang(q.answerLanguage || x.language)) + ')'}</small>` : ''}</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${esc(q.answerLanguage || x.language)}" autocorrect="off" spellcheck="false" aria-describedby="oa-z-${esc(q.id)}">${esc(value)}</textarea></label>${wortZaehlerHTML(q, value).replace('<p ', `<p id="oa-z-${esc(q.id)}" `)}`
+        `<label class="field answer-field oa-schreib"><span>Deine Antwort${schreibArt(x) === 'sprachmittlung' ? ` <small>${{ de: '(auf Deutsch)', it: '(auf Italienisch)' }[q.answerLanguage || x.language] || '(' + esc(portalLang(q.answerLanguage || x.language)) + ')'}</small>` : ''}</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${esc(q.answerLanguage || x.language)}" autocorrect="off" spellcheck="false"${scalettaVorlage(q) === null ? ` aria-describedby="oa-z-${esc(q.id)}"` : ''}>${esc(value || scalettaVorlage(q) || '')}</textarea></label>${scalettaVorlage(q) === null ? wortZaehlerHTML(q, value).replace('<p ', `<p id="oa-z-${esc(q.id)}" `) : ''}`
       : `<label class="field answer-field"><span>Deine Antwort</span><textarea data-listen-answer="${q.id}" rows="${Math.min(8, Math.max(3, q.lines || 4))}" maxlength="3000" lang="${esc(q.answerLanguage || x.language)}" autocorrect="off" spellcheck="false">${esc(value)}</textarea></label>`;
     // Build 13 (R13-17): „Text ohne Leerzeichen“ (Lesetext mit langen Ketten ohne Leerzeichen) heißt 170 Wörter neu
     // abtippen – auf dem Handy viel Tipparbeit, wenig Sprachlernen. Dort (CSS, < 700 px) stattdessen: Wortgrenzen im
@@ -1581,7 +1675,7 @@ function questionHTML(x, q, index, state) {
   const feedback = state.checked && q.type === 'open_answer' && schreibArt(x)
     ? oaFeedbackHTML(x, q, value)
     : state.checked && q.type === 'open_answer'
-    ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${esc(q.answerLanguage || x.language)}">${rich(q.modelAnswer)}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${x.kind === 'grammar' && x.grammar?.topicTitle ? `<p class="oa-focus"><b>Achte auf:</b> <span lang="${x.language}">${esc(x.grammar.topicTitle)}</span></p>` : '' /* Build 9 (FD-14): ein Prüfpunkt für den Selbstvergleich */}${tsCheckHTML(x, q) /* Build 14 (D14-11) */}${textsorte(x, q) && /^Controlla\s*:/.test(q.explanation || '') /* die allgemeine „Controlla: …“-Zeile ersetzt die Liste der Textsorte */ ? '' : `${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}`}</div>`
+    ? `<div class="listen-feedback open"><b>Mögliche Lösung</b>${q.modelAnswer ? `<p lang="${esc(q.answerLanguage || x.language)}">${rich(q.modelAnswer)}</p>` : ''}<small>Vergleiche deine Antwort selbst mit der möglichen Lösung.</small>${x.kind === 'grammar' && x.grammar?.topicTitle && !ohneGrammatikFokus(x) ? `<p class="oa-focus"><b>Achte auf:</b> <span lang="${x.language}">${esc(x.grammar.topicTitle)}</span></p>` : '' /* Build 9 (FD-14): ein Prüfpunkt für den Selbstvergleich */}${tsCheckHTML(x, q) /* Build 14 (D14-11) */}${textsorte(x, q) && /^Controlla\s*:/.test(q.explanation || '') /* die allgemeine „Controlla: …“-Zeile ersetzt die Liste der Textsorte */ ? '' : `${q.explanation ? `<p>${timeLinks(rich(visibleText(q.explanation)))}</p>` : ''}${q.explanationHelp ? helpToggleHTML(q.explanationHelp) : ''}`}</div>`
     : state.checked
     ? `<div class="listen-feedback ${correct ? 'correct' : score.got ? 'partial' : 'wrong'}"><b>${correct ? 'Richtig erkannt' : score.got ? 'Teilweise richtig' : value ? 'Noch nicht erkannt' : 'Noch keine Antwort'}</b>${score.max > 1 ? ` <span class="fb-score">${score.got} / ${score.max}</span>` : ''}${correct ? '' : nearListHTML(q, near)}${correct || !solutionOpen(state) ? '' : solutionListHTML(q, score, x.language)}${hideExpl ? '' : explHTML}${correct || explHTML ? '' : ruleLineHTML(x)}${correct || solutionOpen(state) ? '' : solutionRevealHTML(q, score, x.language, hideExpl ? explHTML : '')}${correct ? '' : evidenceHTML(x, q)}${hideExpl ? '' : imTextHTML(x, q)}${q.type === 'short_answer' && !correct ? '<small>Andere passende Formulierungen sind möglich. Vergleiche selbst mit der Musterlösung.</small>' : ''}</div>`
     : '';
@@ -1592,7 +1686,7 @@ function questionHTML(x, q, index, state) {
   const deFirst = !!q.promptHelp && typeof instrPref !== 'undefined' && instrPref === 'de';
   const promptHTML = deFirst
     ? `<div class="q-prompt" lang="de">${esc(q.promptHelp)}</div><div class="q-prompt-ziel" lang="${esc(x.language)}">${rich(prompt)}</div>`
-    : `<div class="q-prompt">${rich(prompt)}</div>`;
+    : `<div class="q-prompt">${promptWahlHTML(prompt)}</div>`;
   // Build 15 (L15-10): Sprachmittlung – der Auftrag steht auf dem iPhone schon ganz oben (auftragHTML). In der Aufgabe
   // dann nur ein kurzer Verweis „Auftrag oben · 70–100 Wörter“; wo die Karte fehlt (iPad/Laptop mit Textspalte), bleibt der
   // ganze Auftrag hier (CSS „Build 15 · Lernpfad“).
@@ -1850,6 +1944,16 @@ function nextInTopic(x) {
   const i = items.findIndex(y => y.id === x.id);
   return i >= 0 ? items[i + 1] || null : null;
 }
+/* Build 24 (S23-01): Weiter nach einer Abgabe ohne Bewertung – nächste Übung im Thema, sonst zurück zum Thema bzw. zur Hörliste.
+   In Klassensitzung/Aufgabe hängt aufgabe.js „Nächste Aufgabe“ an; dort kein eigener Knopf. */
+function offenWeiterHTML(x, nx) {
+  if (EMBED || (typeof klCur !== 'undefined' && klCur) || (typeof hwCurrent !== 'undefined' && hwCurrent)) return '';
+  if (nx) return `<p class="retry-row"><button type="button" class="button primary" data-lesson="${esc(nx.id)}">Nächste Übung</button></p>`;
+  if (x.kind === 'grammar' && x.grammar?.topic && x.catalog?.tags?.includes('cils')) return '';
+  if (x.kind === 'grammar' && x.grammar?.topic) return `<p class="retry-row"><button type="button" class="button primary" data-gr-topic="${esc(x.grammar.topic)}">Zurück zum Thema</button></p>`;
+  if (x.kind !== 'grammar') return `<p class="retry-row"><button type="button" class="button primary" data-nav="hoeren">Alle Hörübungen</button></p>`;
+  return '';
+}
 /* ---------- Ergebnis, überall gleich aufgebaut (Übung, Wortschatz-Runde, Verben, Zahlen) ----------
    Medaille mit dem Anteil als Ring, ein kurzes Lob passend zum Ergebnis, Fehler, ein klarer nächster Schritt. */
 function ergebnisLob(good, total) {
@@ -1877,8 +1981,9 @@ function resultBanner(x, state) {
   }
   const r = state.lastResult;
   const nx = nextInTopic(x);
+  // Build 24 (S23-01): auch nach rein offenen Aufgaben (Teil B, Kolloquium, Sprachmittlung) ein nächster Schritt
   if (!r.total)
-    return `<section class="result-banner" role="status"><div class="result-score"><b>✓</b><span>abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p></div></section>`;
+    return `<section class="result-banner" role="status"><div class="result-score"><b>✓</b><span>abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p>${offenWeiterHTML(x, nx)}</div></section>`;
   const gram = x.kind === 'grammar';
   // Build 12 (S12-03): „Schau dir den Merkkasten an“ nur, wenn es zu dieser Übung einen Merkkasten gibt
   const merk = gram ? (x.grammar && grammarRuleOf(x) ? 'Schau dir den Merkkasten noch einmal an. ' : '') : 'Hör noch einmal hin. ';
@@ -1997,6 +2102,9 @@ function gradedFill(x, state) {
 }
 const answerCountText = (x, state) => {
   const u = answerUnits(x, state);
+  // Build 24 (S23-18): Vor der ersten Antwort die Zahl der Aufgaben („7 Aufgaben“) statt „0 / 9 beantwortet“ (Teilantworten),
+  // das neben „1 von 7“ widersprüchlich wirkte. Eine Aufgabe mit Lücken behält „0 / 10 beantwortet“.
+  if (!u.done && x.questions.length > 1 && u.total !== x.questions.length) return plural(x.questions.length, 'Aufgabe', 'Aufgaben');
   return u.done + ' / ' + u.total + ' beantwortet';
 };
 function stepsHTML(x, state) {
@@ -2026,7 +2134,7 @@ function toolsHTML(x, state, preview) {
     )
     .join('');
   // Leere Karten zeigen wir nicht: keine Wortliste, kein Transkript (für Lernende) → keine Karte.
-  const words = hasWords
+  const words = hasWords && !hoerVorher(x)
     ? `<section class="tool-card"><div class="eyebrow">Passend dazu</div><h3>Wörter zu dieser Übung</h3><p>Bereite dich mit Wortschatz vor oder wiederhole nach dem Hören.</p><button class="button secondary" data-portal="related-words">Wörter ansehen${x.vocabulary?.length ? ' · ' + x.vocabulary.length : ''}</button></section>`
     : '';
   // Mitschrift nur bei freien Rechten (TheisContent.transcriptVisible) – für Lernende, Druck und Lehrkräfte gleich.
@@ -2042,8 +2150,10 @@ function toolsHTML(x, state, preview) {
         ? '<p class="muted no-transcript">Keine Mitschrift in daje. Alle Aufgaben lassen sich mit dem Audio oder Video auf der verlinkten Seite lösen.</p>'
         : '<p class="muted no-transcript">Keine Mitschrift: Die Rechte am gesprochenen Text liegen beim Kanal. Alle Aufgaben lassen sich mit dem Video lösen.</p>'
       : '';
+  // Build 24 (S23-17): der Satz zum Prüfstand steht hier; oben bleibt nur der einzeilige Hinweis
+  const pruef = !teacher && isUncheckedLesson(x) ? `<p class="muted">${x.kind === 'grammar' ? 'Noch nicht fachlich geprüft.' : 'Noch nicht am Audio geprüft.'} Kommt dir eine Lösung falsch vor? Frag deine Lehrkraft.</p>` : '';
   return `${words}${transcript}
-  <details class="tool-card listen-sources"><summary>Quelle und Hinweise</summary>${sources}${noTranscript}${teacher ? x.reviewNotes.map(t => `<p class="muted">${esc(t)}</p>`).join('') : ''}</details>`;
+  <details class="tool-card listen-sources"><summary>Quelle und Hinweise</summary>${pruef}${sources}${noTranscript}${teacher ? x.reviewNotes.map(t => `<p class="muted">${esc(t)}</p>`).join('') : ''}</details>`;
 }
 
 function seriesSwitcher(x) {
@@ -2065,7 +2175,10 @@ function teacherNotesHTML(x) {
 /* Unterrichtshinweise („Fragen Sie die Lernenden …“, „alla lavagna“, Partnerarbeit) sehen nur Lehrkräfte;
    Lernende allein zu Hause können damit nichts anfangen. Hinweise an Lernende selbst bleiben sichtbar. */
 const CLASSROOM_NOTE = /\b(Sie die|Sie den|Lernenden|Partnerarbeit|Gruppenarbeit|students|learners|the class|lavagna|in coppia|a coppie|élèves|Lehrkraft)\b/i;
-const learnerNotes = list => (isTeacher() ? list : [].concat(list || []).filter(n => !CLASSROOM_NOTE.test(n)));
+// Build 24 (S23-05): auch Anweisungen wie „Italienkarte zeigen: …“, „Bildimpuls: …“ (ohne Bild), „Etiketten mitbringen: …“
+// und Klassen-/Partneraktivitäten sind für die Lehrkraft gedacht
+const CLASSROOM_NOTE_2 = /^[^:.!?]{0,80}\b(zeigen|mitbringen):|^Bildimpuls:|\b(Partnerinterview|Klassenumfrage|Klasseninterview|in Paaren)\b/i;
+const learnerNotes = list => (isTeacher() ? list : [].concat(list || []).filter(n => !CLASSROOM_NOTE.test(n) && !CLASSROOM_NOTE_2.test(n)));
 function warmupHTML(x) {
   const t = x.teacherNotes;
   const notes = t && learnerNotes(t.warmup);
@@ -2169,7 +2282,10 @@ const RICH = [
   [/(^|[\s(«"„'’\[—–\/-])_([^\s_](?:[^_\n]*[^\s_])?)_(?=[\s.,;:!?)»"“'’\]—–\/-]|$)/g, '$1<i>$2</i>']
 ];
 function rich(t) {
-  return RICH.reduce((h, [re, to]) => h.replace(re, to), esc(String(t ?? ''))).replace(/\n/g, '<br>');
+  // Build 24 (S23-22): Endungen wie „-ino“ nicht nach dem Bindestrich umbrechen (Text bleibt gleich, nur ein Rahmen)
+  return RICH.reduce((h, [re, to]) => h.replace(re, to), esc(String(t ?? '')))
+    .replace(/(^|[\s(«„>])-(\p{L}{1,12})(?=[\s.,;:!?)»“/<]|$)/gu, '$1<span class="nw">-$2</span>')
+    .replace(/\n/g, '<br>');
 }
 // Für Vorlesen, Bildschirmleser und Vergleiche: Auszeichnungszeichen entfernen
 const plainRich = t => String(t ?? '').replace(/\*\*|__|~~|==/g, '').replace(/(^|[\s(])[*_]([^\s*_](?:[^*_\n]*[^\s*_])?)[*_]/g, '$1$2');
@@ -2188,9 +2304,23 @@ function readingHTML(x) {
     const lines = blocks[0].split('\n').filter(l => l.trim());
     if (lines.length > 1 && lines.join('').length / lines.length > 100) blocks = lines;
   }
+  // Build 24 (S23-10): „Parole utili“, „Annotazioni“, „Worthilfen“ (ein Absatz mit „·“) als aufklappbare Liste direkt unter
+  // dem Titel – vorher 2–3 Bildschirme unter der Stelle, an der das Wort steht. Nur Darstellung, Wortlaut unverändert.
+  let glossar = '';
+  blocks = blocks.filter(b => {
+    const m = /^\s*\*\*(Parole utili|Annotazioni|Worthilfen):?\*\*:?\s*([\s\S]+)$/.exec(b);
+    if (glossar || !m || !m[2].includes(' · ')) return true;
+    const eintr = m[2].split(' · ').map(e => e.trim()).filter(Boolean);
+    const li = eintr.map(e => {
+      const t = /^(.+?)(\s=\s|:\s)([\s\S]+)$/.exec(e);
+      return t ? `<li><b>${rich(t[1])}</b> <span>${t[2].trim() === '=' ? '= ' : ''}${rich(t[3])}</span></li>` : `<li>${rich(e)}</li>`;
+    });
+    glossar = `<details class="glossar-card"><summary><span class="eyebrow">${esc(m[1])}</span> <span class="glossar-n">${eintr.length}</span></summary><ul class="glossar-liste">${li.join('')}</ul></details>`;
+    return false;
+  });
   const paras = blocks.map(p => `<p>${readingInline(p.trim())}</p>`).join('');
   // Build 12 (Sprachmittlung DE→IT): deutscher Ausgangstext trägt lang="de" (Silbentrennung, Vorlesen, Bildschirmleser).
-  return `<section class="reading-card" lang="${esc(r.language || x.language)}"><span class="eyebrow" lang="${document.documentElement.lang || 'de'}">Text</span>${r.origin === 'own' ? textHerkunftHTML() : ''}${r.title ? `<h3>${rich(r.title)}</h3>` : ''}<div class="reading-body">${paras}</div></section>`;
+  return `<section class="reading-card" lang="${esc(r.language || x.language)}"><span class="eyebrow" lang="${document.documentElement.lang || 'de'}">Text</span>${r.origin === 'own' ? textHerkunftHTML() : ''}${r.title ? `<h3>${rich(r.title)}</h3>` : ''}${glossar}<div class="reading-body">${paras}</div></section>`;
 }
 /* Merkkasten einer Übung; hat die Übung keinen eigenen, gilt der Merkkasten ihres Themas (wie auf der Themenseite). */
 function grammarRuleOf(x) {
@@ -2233,7 +2363,7 @@ function renderListening(preview = false) {
   const teacher = isTeacher();
   const gram = x.kind === 'grammar';
   const cils = !!x.catalog?.tags?.includes('cils');
-  $('breadcrumb').textContent = (cils ? 'Prüfungstraining · ' : gram ? 'Grammatik · ' : 'Hörverstehen · ') + x.title;
+  $('breadcrumb').textContent = (cils ? 'Prüfungstraining · ' : gram ? 'Grammatik · ' : 'Hörverstehen · ') + x.title.replace(/\s*\(ambito tematico:[^)]*\)\s*$/, '');
   const working = teacher && isWorkingLesson(x);
   const focus = !teacher && focusMode() && x.questions.length > 1;
   if (focusLesson !== x.id) {
@@ -2249,7 +2379,7 @@ function renderListening(preview = false) {
     <header class="lesson-head">
       <div>
         <div class="lesson-chips">${x.language === 'it' ? '' : `<span class="chip-solid">${esc(portalLang(x.language))}</span>`}${levelPill(x.level)}${gram ? `<span class="chip-plain gr-level gr-${x.grammar.difficulty}">${GRAMMAR_LEVELS[x.grammar.difficulty]}</span>${cils ? `<span class="chip-plain">${esc(x.catalog.textbook.unit || 'CILS')}</span>` : x.catalog?.textbook?.series ? `<span class="chip-plain">${esc((isCourseSeries(x.catalog.textbook.series) && ANNO_NAMES[x.catalog.textbook.volume] ? ANNO_NAMES[x.catalog.textbook.volume] : x.catalog.textbook.series + ' ' + (x.catalog.textbook.volume || '')) + ' · ' + (x.catalog.textbook.unit || ''))}</span>` : ''}` : `<span class="chip-plain">${MEDIA_LABELS[mediaKind(x)]}</span>`}</div>
-        <h1 lang="${esc(x.language)}">${esc(plainRich(x.title))}</h1>
+        <h1 lang="${esc(x.language)}">${titelAmbito(plainRich(x.title))}</h1>
         ${gram && /·\s*livello (facile|medio|difficile)\.?$/.test(x.description || '') ? '' : `<p>${esc(plainRich(visibleText(x.description)))}</p>`}
       </div>
       ${lessonSaveButton(x.id)}
@@ -2258,8 +2388,9 @@ function renderListening(preview = false) {
     ${seriesSwitcher(x)}
     <div class="listening-layout${gram && !x.reading && !grammarRuleOf(x) && !warmupHTML(x) ? ' is-solo' : ''}${x.reading || !gram ? ' lay-text' : grammarRuleOf(x) ? ' lay-regel' : ''}">
       <div class="l-side">
-        ${gram ? auftragHTML(x) + grammarSideHTML(x) : `<section class="media-box">${playerHTML(x)}</section>${readingHTML(x)}`}
-        ${warmupHTML(x)}
+        ${gram ? auftragHTML(x) + warmupHTML(x) /* Build 24 (S23-21): Einstieg vor dem Text */ + grammarSideHTML(x) : `<section class="media-box">${playerHTML(x)}</section>${readingHTML(x)}`}
+        ${gram ? '' : warmupHTML(x)}
+        ${gram ? '' : hoerVorherHTML(x)}
         <div class="l-tools">${toolsHTML(x, state, preview)}</div>
       </div>
       <section class="l-tasks">
@@ -2287,7 +2418,7 @@ function renderListening(preview = false) {
               .join('');
           })()}
           ${focus ? focusNavHTML(x) : ''}
-          <div class="checkbar"><span id="check-hint">${state.checked ? 'Du kannst Antworten ändern und erneut prüfen.' : checkHint(state)}</span><button class="button primary large" type="submit" aria-keyshortcuts="Meta+Enter Control+Enter">${submitLabelHTML(state.checked || state.tries > 0)}</button>${typeof exKuerzelHTML === 'function' ? exKuerzelHTML(x) : ''}</div>
+          <div class="checkbar"><span id="check-hint">${state.checked ? 'Du kannst Antworten ändern und erneut prüfen.' : checkHint(state)}</span><button class="button primary large" type="submit" aria-keyshortcuts="Meta+Enter Control+Enter">${submitLabelHTML(state.checked || state.tries > 0, x)}</button>${typeof exKuerzelHTML === 'function' ? exKuerzelHTML(x) : ''}</div>
         </form>
         ${followHTML(x)}
         <section class="note-card"><label class="field"><span>${teacher ? 'Notiz zur Unterrichtsplanung' : 'Deine Notiz zu dieser Übung'}</span><textarea id="listening-note" maxlength="2000" placeholder="Was möchtest du dir merken?">${esc(portalProfile().notes[x.id] || '')}</textarea></label><small id="note-status" role="status">Wird beim Tippen gespeichert.</small></section>
@@ -2318,7 +2449,9 @@ function renderListening(preview = false) {
 
 /* Build 13 (UI13-12): Bei großer Schrift auf dem iPhone zeigt der Knopf nur „Korrigieren“, damit die Leiste einzeilig
    bleibt; der Name für VoiceOver bleibt „Antworten korrigieren“ (die Kurzform ist aria-hidden). */
-function submitLabelHTML(again) {
+function submitLabelHTML(again, x) {
+  // Build 24 (S23-08): Ohne bewertbare Frage (Teil B, Sprachmittlung, Kolloquium) verspricht der Knopf keine Korrektur.
+  if (x && !x.questions.some(GRADED)) return again ? 'Erneut abgeben' : '<span class="cb-lang">Abgeben und vergleichen</span><span class="cb-kurz" aria-hidden="true">Abgeben</span>';
   return again ? 'Erneut prüfen' : '<span class="cb-lang">Antworten korrigieren</span><span class="cb-kurz" aria-hidden="true">Korrigieren</span>';
 }
 /* Nach dem Korrigieren (UI8-04): Die Leiste verschwindet, die Hauptaktion steht im Ergebnis („Fehler wiederholen“
@@ -2343,7 +2476,7 @@ function updateListeningProgress() {
   if ($('check-hint')) $('check-hint').textContent = checkHint(state);
   const submit = document.querySelector('#listening-form [type=submit]');
   if (submit) {
-    submit.innerHTML = submitLabelHTML(state.tries > 0);
+    submit.innerHTML = submitLabelHTML(state.tries > 0, x);
     submit.closest('.checkbar')?.removeAttribute('hidden');
   }
   if (retryKept(x, state)) applyRetryKeep(x, state);

@@ -581,7 +581,7 @@ function portalProgressSummary() {
     groups[k].push([x, s]);
   });
   const row = ([x, s]) =>
-    `<div><button class="quiet" data-lesson="${esc(x.id)}" lang="${esc(x.language)}">${esc(plainRich(x.title))}</button><span>${s.lastResult.correct} / ${s.lastResult.total}${s.lastResult.assisted ? ' · mit Transkript' : ''}</span></div>`;
+    `<div><button class="quiet" data-lesson="${esc(x.id)}" lang="${esc(x.language)}">${esc(plainRich(x.title))}</button><span>${s.lastResult.total ? `${s.lastResult.correct} / ${s.lastResult.total}` : 'abgegeben' /* Build 24 (S23-14): offene Aufgaben ohne Bewertung, statt „0 / 0“ */}${s.lastResult.assisted ? ' · mit Transkript' : ''}</span></div>`;
   const sec = (eyebrow, one, many, note, list) =>
     `<section class="panel glass portal-spacing"><div class="eyebrow">${eyebrow}</div><h2>${plural(list.length, one, many)} geprüft.</h2>${note ? `<p class="small muted">${note}</p>` : ''}<div class="listening-results">${list
       .sort((a, b) => String(b[1].lastResult.at).localeCompare(String(a[1].lastResult.at)))

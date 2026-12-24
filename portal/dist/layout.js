@@ -749,7 +749,8 @@ document.addEventListener('keydown', e => {
     const k = document.getElementById('ex-kopf') || (zeigen ? kopf() : null);
     if (!k) return;
     if (zeigen) {
-      const t = h1.textContent.trim();
+      // Build 24 (S23-20): ohne die Zeile „ambito tematico: …“
+      const t = [...h1.childNodes].filter(n => !(n.classList && n.classList.contains('titel-ambito'))).map(n => n.textContent).join('').trim();
       const te = k.querySelector('.ex-kopf-t');
       if (te.textContent !== t) te.textContent = t;
       te.setAttribute('lang', h1.getAttribute('lang') || 'it');

@@ -1655,6 +1655,161 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  /* ---------- Build 24 · Schüler-UI (Runde 23, UEBERGABE-OPUS.md 7k-b24-schueler) ---------- */
+  const k = n => ({ 'daje-jahrgang-v1': JSON.stringify({ klasse: n }) });
+  // Offene Aufgaben einer Übung mit langem Text füllen (über dem Mindestumfang) und abgeben
+  const offenAbgeben = (page, id) =>
+    page.evaluate(id => {
+      openListening(id, false);
+      const s = lessonProgress();
+      findTask(id).questions.forEach(q => (s.answers[q.id] = 'Questa è una prova abbastanza lunga per la consegna. '.repeat(40)));
+      persistPortal();
+      checkListening();
+    }, id);
+
+  await step('B24 S23-01/S23-08: rein offene Aufgaben – Knopf „Abgeben und vergleichen“, danach „Nächste Übung“ bzw. „Zurück zum Thema“; bewertete Übung unverändert', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: k(12) });
+    await page.evaluate(() => openListening('g-it12-scrittura-s1', false));
+    await page.waitForTimeout(200);
+    assert.equal(await page.$eval('#listening-form [type=submit] .cb-lang', e => e.textContent), 'Abgeben und vergleichen');
+    const ids = await page.evaluate(() => { const t = grTopics().find(t => t.id === 'it12-scrittura'); const kern = grKern(t); return [...kern, ...t.items.filter(y => !kern.includes(y))].map(x => x.id); });
+    await offenAbgeben(page, ids[0]);
+    await page.waitForTimeout(250);
+    assert.equal(await page.$eval('.result-banner [data-lesson]', b => b.dataset.lesson), ids[1], 'Nächste Übung im Thema');
+    await offenAbgeben(page, ids[ids.length - 1]);
+    await page.waitForTimeout(250);
+    const zur = await page.$eval('.result-banner .retry-row button', b => [b.textContent, b.dataset.grTopic]);
+    assert.deepEqual(zur, ['Zurück zum Thema', 'it12-scrittura']);
+    await page.evaluate(id => openListening(id, false), G);
+    await page.waitForTimeout(150);
+    assert.equal(await page.$eval('#listening-form [type=submit] .cb-lang', e => e.textContent), 'Antworten korrigieren');
+    await ctx.close();
+  });
+
+  await step('B24 S23-03/S23-18/S23-11: Weblink-Hören auf dem iPhone – Fragen-Überblick und Wörter vor den Aufgaben, Zähler „7 Aufgaben“, Dauer-Chip; Safari-Hinweis nur in der App', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: k(10) });
+    await page.evaluate(() => openListening('it-b1-gov-cucina-unesco', false));
+    await page.waitForTimeout(250);
+    const r = await page.evaluate(() => {
+      const v = document.querySelector('.hoer-vorher'), f = document.querySelector('#listening-form');
+      return {
+        vor: !!v && v.getBoundingClientRect().bottom <= f.getBoundingClientRect().top,
+        fragen: document.querySelectorAll('.hoer-fragen li').length,
+        n: findTask('it-b1-gov-cucina-unesco').questions.length,
+        sichtbar: getComputedStyle(document.querySelector('.hoer-fragen')).display !== 'none',
+        woerterVorn: !!v.querySelector('[data-portal="related-words"]'),
+        woerterHinten: !!document.querySelector('.l-tools [data-portal="related-words"]'),
+        zahl: document.getElementById('listen-answer-count').textContent,
+        dauer: document.querySelector('.link-dauer')?.textContent,
+        app: getComputedStyle(document.querySelector('.link-app-hinweis')).display
+      };
+    });
+    assert.ok(r.vor && r.sichtbar && r.woerterVorn && !r.woerterHinten, JSON.stringify(r));
+    assert.equal(r.fragen, r.n);
+    assert.equal(r.zahl, r.n + ' Aufgaben');
+    assert.equal(r.dauer, 'ca. 2–2,5 Min.');
+    assert.equal(r.app, 'none', 'Web: kein App-Hinweis');
+    await page.evaluate(() => document.documentElement.classList.add('native-app'));
+    assert.notEqual(await page.$eval('.link-app-hinweis', e => getComputedStyle(e).display), 'none');
+    // Tippen auf eine Frage im Überblick springt zur Aufgabe
+    await page.tap('.hoer-fragen li:nth-child(3) .auftrag-q');
+    await page.waitForTimeout(300);
+    assert.ok(await page.evaluate(() => { const fs = document.querySelectorAll('#listening-form fieldset.q')[2]; const b = fs.getBoundingClientRect(); return fs.getClientRects().length && b.top < innerHeight && b.bottom > 0; }));
+    await ctx.close();
+    const lap = await fresh({ storage: k(10) });
+    await lap.page.evaluate(() => openListening('it-b1-gov-cucina-unesco', false));
+    await lap.page.waitForTimeout(200);
+    assert.equal(await lap.page.$eval('.hoer-fragen', e => getComputedStyle(e).display), 'none', 'zweispaltig stehen die Aufgaben daneben');
+    await lap.ctx.close();
+  });
+
+  await step('B24 S23-05: keine Anweisungen für die Lehrkraft („… zeigen:“, „Bildimpuls:“, „mitbringen:“, Partner-/Klasseninterview) bei Lernenden – alle Pakete; Lehrkraft sieht sie', async () => {
+    const { ctx, page: pg } = await fresh();
+    const bad = await pg.evaluate(() => {
+      const o = [];
+      for (const kind of ['grammar', 'listening']) for (const x of contentList(kind)) for (const key of ['warmup', 'followUp']) for (const n of learnerNotes(x.teacherNotes?.[key])) if (/\b(zeigen|mitbringen):|^Bildimpuls:|\b(Partnerinterview|Klassenumfrage|Klasseninterview|in Paaren|Lehrkraft|Lernenden)\b/i.test(n)) o.push(x.id + ': ' + n);
+      return o;
+    });
+    assert.deepEqual(bad, []);
+    const lk = await pg.evaluate(() => { portalAudience = 'teach'; const r = learnerNotes(findTask('g-ecco1-geografia-m1').teacherNotes.warmup).some(n => /Italienkarte zeigen/.test(n)); portalAudience = 'learn'; return r; });
+    assert.ok(lk, 'Lehrkraft sieht die Anweisung');
+    await ctx.close();
+  });
+
+  await step('B24 S23-09/S23-10/S23-20/S23-21/S23-22: B.3 als zwei Punkte, Parole utili als Liste unter dem Titel, ambito als eigene Zeile, Einstieg vor dem Text, „-ino“ bricht nicht', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: k(12) });
+    await page.evaluate(() => openListening('g-it12-scrittura-s2', false));
+    await page.waitForTimeout(200);
+    const b3 = await page.$$eval('#listening-form .q-prompt .q-wahl li', l => l.map(x => x.textContent.slice(0, 3)));
+    assert.deepEqual(b3, ['3.1', '3.2']);
+    const kopf = await page.evaluate(() => ({ h1: document.querySelector('.lesson-head h1 .titel-ambito')?.textContent, bc: document.getElementById('breadcrumb').textContent }));
+    assert.match(kopf.h1 || '', /^ambito tematico: /);
+    assert.doesNotMatch(kopf.bc, /ambito/);
+    const an = await page.evaluate(() => { const g = document.querySelector('.reading-card .glossar-card'); return g && { n: g.querySelectorAll('li').length, vorText: !!(g.compareDocumentPosition(document.querySelector('.reading-body')) & Node.DOCUMENT_POSITION_FOLLOWING), zu: !g.open, rest: /Annotazioni/.test(document.querySelector('.reading-body').textContent) }; });
+    assert.ok(an && an.n >= 20 && an.vorText && an.zu && !an.rest, JSON.stringify(an));
+    await page.evaluate(() => openListening('g-ecco1-feste-m1', false));
+    await page.waitForTimeout(200);
+    const pu = await page.evaluate(() => ({ s: document.querySelector('.glossar-card summary').textContent.replace(/\s+/g, ' ').trim(), b: document.querySelector('.glossar-liste li b')?.textContent }));
+    assert.equal(pu.s, 'Parole utili 22');
+    assert.equal(pu.b, 'la strega');
+    // Einstieg vor dem Text: erstes Grammatikpaket mit Lesetext und sichtbarem Einstieg
+    const ein = await page.evaluate(() => {
+      const x = contentList('grammar').find(x => x.reading && learnerNotes(x.teacherNotes?.warmup).length);
+      openListening(x.id, false);
+      const n = document.querySelector('.l-side .learn-note'), r = document.querySelector('.l-side .reading-card');
+      return x.id + ':' + !!(n && r && n.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    assert.match(ein, /:true$/);
+    assert.match(await page.evaluate(() => rich('il suffisso -ino e -etto')), /<span class="nw">-ino<\/span> e <span class="nw">-etto<\/span>/);
+    assert.equal(await page.evaluate(() => rich('Roma-Milano - fine')), 'Roma-Milano - fine');
+    await ctx.close();
+  });
+
+  await step('B24 S23-12/S23-23/S23-17: Scaletta mit vorgegebenen Zeilen und ohne Wortzähler (nichts gespeichert vor dem Tippen); kein „Achte auf: <Thementitel>“ bei Lehrplanthemen; Prüfhinweis einzeilig', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: k(13) });
+    await page.evaluate(() => openListening('g-it13-kolloquium-m1', false));
+    await page.waitForTimeout(200);
+    const sc = await page.evaluate(() => { const fs = document.querySelector('#listening-form fieldset.q'); return { v: fs.querySelector('textarea').value, z: !!fs.querySelector('.oa-zaehler'), gespeichert: Object.keys(lessonProgress().answers).length }; });
+    assert.equal(sc.v, 'Introduzione: \nMateriale: \nCollegamenti: \nOpinione: \nConclusione: ');
+    assert.equal(sc.z, false);
+    assert.equal(sc.gespeichert, 0);
+    // zweite Aufgabe (kein Scaletta-Auftrag) behält ihren Zähler
+    assert.equal(await page.evaluate(() => !!document.querySelectorAll('#listening-form fieldset.q')[1].querySelector('.oa-zaehler')), true);
+    const uh = await page.evaluate(() => ({ span: getComputedStyle(document.querySelector('.unchecked-note > span')).display, quelle: document.querySelector('.listen-sources').textContent }));
+    assert.equal(uh.span, 'none');
+    assert.match(uh.quelle, /Noch nicht fachlich geprüft\. Kommt dir eine Lösung falsch vor\? Frag deine Lehrkraft\./);
+    await offenAbgeben(page, 'g-ecco1-feste-s1');
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator('#listening-form .oa-focus').count(), 0, 'feste-s1: keine Zeile „Achte auf: Feste italiane …“');
+    const gr = await page.evaluate(() => contentList('grammar').find(x => !schreibArt(x) && x.questions.some(q => q.type === 'open_answer') && !EXTRA_LP.test(grTopics().find(t => t.id === x.grammar.topic)?.unit || '') && !x.catalog?.tags?.includes('cils'))?.id);
+    await offenAbgeben(page, gr);
+    await page.waitForTimeout(200);
+    assert.ok((await page.locator('#listening-form .oa-focus').count()) >= 1, gr + ': Grammatikthema behält „Achte auf“');
+    await ctx.close();
+  });
+
+  await step('B24 offener Punkt R23: iPhone 852 px, Tastatur (−336 px) und Textblatt – das Schreibfeld bleibt über dem Blatt sichtbar, auch wenn es beim Tippen wächst', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: k(12) });
+    await page.evaluate(() => openListening('g-it12-scrittura-s2', false));
+    await page.waitForTimeout(250);
+    const ta = page.locator('#listening-form textarea[data-listen-answer]').first();
+    await ta.scrollIntoViewIfNeeded();
+    await ta.tap();
+    await page.waitForTimeout(200);
+    await page.setViewportSize({ width: 393, height: 852 - 336 });
+    await page.waitForTimeout(400);
+    await page.evaluate(() => document.querySelector('.ll-bar .ll-text:not([hidden])').click());
+    await page.waitForTimeout(400);
+    const lage = () => page.evaluate(() => { const t = document.activeElement, b = document.getElementById('ex-blatt'); const r = t.getBoundingClientRect(); return { tag: t.tagName, bottom: Math.round(r.bottom), top: Math.round(r.top), blatt: b.hidden ? null : Math.round(b.getBoundingClientRect().top), vh: innerHeight }; });
+    let l = await lage();
+    assert.ok(l.tag === 'TEXTAREA' && l.blatt && l.blatt < l.vh && l.bottom <= l.blatt && l.bottom > 40, 'nach dem Öffnen: ' + JSON.stringify(l));
+    await page.keyboard.type('Prova di testo lungo. '.repeat(30));
+    await page.waitForTimeout(400);
+    l = await lage();
+    assert.ok(l.blatt && l.bottom <= l.blatt && l.bottom > 40, 'nach langem Tippen: ' + JSON.stringify(l));
+    await ctx.close();
+  });
+
   await step('Keine Seiten- oder Konsolenfehler', async () => {
     assert.deepEqual(problems, []);
   });

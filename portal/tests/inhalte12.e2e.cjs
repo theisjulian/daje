@@ -402,8 +402,9 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.evaluate(() => nav('start'));
     await page.waitForTimeout(200);
     const t = await page.textContent('.abi-karte');
-    assert.match(t, /Klasse 13.*Abitur-Training.*Hörverstehen im Abiturformat ist noch im Aufbau/s);
-    assert.deepEqual(await page.$$eval('.abi-weg b', b => b.map(x => x.textContent)), ['Sprachmittlung', 'Schreiben (Teil B)', 'Leseverstehen', 'Kolloquium']);
+    // Build 24 (S23-07): statt „noch im Aufbau“ ehrlich die zwei B2-Weblink-Pakete (noch nicht am Audio geprüft) mit Kachel
+    assert.match(t, /Klasse 13.*Abitur-Training.*Hörverstehen: 2 Hörtexte als Weblink \(noch nicht am Audio geprüft\)\./s);
+    assert.deepEqual(await page.$$eval('.abi-weg b', b => b.map(x => x.textContent)), ['Sprachmittlung', 'Schreiben (Teil B)', 'Leseverstehen', 'Kolloquium', 'Hörverstehen']);
     assert.doesNotMatch(await page.textContent('main'), /Hörverstehen für dich/);
     await page.click('.abi-weg:nth-child(2)');
     await page.waitForTimeout(200);
@@ -450,6 +451,109 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.match(t, /als eigener Text gekennzeichnet/);
   });
   await c13.close();
+
+  /* ---------- Build 24 · Schüler-UI (Runde 23, UEBERGABE-OPUS.md 7k-b24-schueler) ---------- */
+  const kl = k => ({ storage: { 'daje-jahrgang-v1': JSON.stringify({ klasse: k }) } });
+  await step('B24 S23-02: Hörliste nach Klasse – Kl. 8 A1/A2 zuerst, Kl. 10 B1 zuerst, Kl. 13 B2 zuerst; Weblink-Karten mit ↗ statt ▶', async () => {
+    for (const [k, erst] of [[8, /^A[12]$/], [10, /^B1$/], [13, /^B2$/]]) {
+      const { ctx, page } = await fresh(kl(k));
+      await page.evaluate(() => nav('hoeren'));
+      await page.waitForTimeout(200);
+      const r = await page.$$eval('#catalog-grid .lcard', cs => cs.map(c => ({ lv: c.querySelector('.lcard-chips .lvl')?.textContent.trim(), ext: !!c.querySelector('.lcard-play.is-extern'), id: c.querySelector('[data-lesson]').dataset.lesson })));
+      assert.ok(r.length >= 10, 'zu wenige Karten');
+      assert.match(r[0].lv, erst, 'Kl. ' + k + ': erste Karte ' + JSON.stringify(r[0]));
+      const link = await page.evaluate(() => contentList('listening').filter(x => x.media?.type === 'link').map(x => x.id));
+      assert.deepEqual(r.filter(c => c.ext).map(c => c.id).sort(), link.slice().sort(), 'genau die Weblink-Pakete tragen ↗');
+      assert.equal(await page.$eval('.lcard-play.is-extern', e => e.textContent), '↗');
+      await ctx.close();
+    }
+  });
+
+  await step('B24 S23-07: Abitur-Karte Kl. 13 → Kachel „Hörverstehen“ öffnet die B2-Hörliste; Kl. 10 schlägt B1-Weblinks statt A2-Videos vor', async () => {
+    const { ctx, page } = await fresh(kl(13));
+    await page.evaluate(() => nav('start'));
+    await page.waitForTimeout(200);
+    await page.evaluate(() => document.querySelector('[data-abi-hoeren]').click());
+    await page.waitForTimeout(200);
+    const lv = await page.evaluate(() => [...document.querySelectorAll('#catalog-grid .lcard h3 [data-lesson]')].map(b => findTask(b.dataset.lesson).level));
+    assert.ok(lv.length === 2 && lv.every(l => l === 'B2'), JSON.stringify(lv));
+    await ctx.close();
+    const k10 = await fresh(kl(10));
+    await k10.page.evaluate(() => nav('start'));
+    await k10.page.waitForTimeout(200);
+    const rail = await k10.page.evaluate(() => [...document.querySelectorAll('.rail .lcard h3 [data-lesson]')].map(b => findTask(b.dataset.lesson).level));
+    assert.ok(rail.length && rail.every(l => l === 'B1'), JSON.stringify(rail));
+    await k10.ctx.close();
+  });
+
+  await step('B24 S23-04/S23-15: Kl. 8 Grammatik – Sprungmarke „Weitere Lehrplanthemen (3)“ führt zum Abschnitt; keine Oberzeile, die nur die Überschrift wiederholt', async () => {
+    const { ctx, page } = await fresh({ ...kl(8), viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => nav('grammatik'));
+    await page.waitForTimeout(200);
+    assert.equal(await page.textContent('.gr-sprung a'), 'Weitere Lehrplanthemen (3)');
+    await page.tap('.gr-sprung a');
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => ({ top: document.getElementById('gr-extra-lp').getBoundingClientRect().top, fokus: document.activeElement.id, url: location.hash }));
+    assert.ok(r.top >= 0 && r.top < 200, JSON.stringify(r));
+    assert.equal(r.fokus, 'gr-extra-lp');
+    const doppelt = await page.evaluate(() => [...document.querySelectorAll('.gr-unit')].flatMap(u => [...u.querySelectorAll('.gr-sec')].filter(s => s.textContent.trim().toLowerCase() === u.querySelector('h2').textContent.trim().toLowerCase()).map(s => s.textContent)));
+    assert.deepEqual(doppelt, []);
+    await ctx.close();
+  });
+
+  await step('B24 S23-04: „Als Nächstes“ – nach einem geschafften Kern jeden dritten Tag ein Lehrplanthema vorne, sonst nicht', async () => {
+    const { ctx, page } = await fresh(kl(8));
+    const tage = ['2026-03-01', '2026-03-02', '2026-03-03'].map(d => [d, Math.floor(Date.parse(d) / 864e5) % 3]);
+    const ja = tage.find(t => t[1] === 0)[0], nein = tage.find(t => t[1] !== 0)[0];
+    const erst = async d => {
+      await page.clock.setFixedTime(new Date(d + 'T10:00:00'));
+      return page.evaluate(() => { const x = nextGrammar(3)[0]; return grTopics().find(t => t.items.includes(x))?.unit || ''; });
+    };
+    assert.doesNotMatch(await erst(ja), /^Extra · Lehrplanthemen/, 'ohne geschafften Kern kein Lehrplanthema vorne');
+    await page.evaluate(() => {
+      const t = grTopics().find(t => t.band === 1 && !/^Extra/.test(t.unit));
+      for (const x of grKern(t)) portalProfile().listening[x.id] = { answers: {}, checked: true, lastResult: { correct: 1, total: 1, at: new Date().toISOString() } };
+    });
+    assert.match(await erst(ja), /^Extra · Lehrplanthemen/);
+    assert.doesNotMatch(await erst(nein), /^Extra · Lehrplanthemen/);
+    await ctx.close();
+  });
+
+  await step('B24 S23-06: Suche findet Kolloquium, Colloquio (Titel zuerst), Redemittel, Mediazione, Themenwortschatz, Abitur Teil A/B und einzelne Übungen', async () => {
+    const { ctx, page } = await fresh(kl(13));
+    const such = q => page.evaluate(q => { dajeSuche.open(q); return [...document.querySelectorAll('.su-group')].map(g => [g.querySelector('h2').textContent, [...g.querySelectorAll('.su-item b')].map(b => b.textContent)]); }, q);
+    const erste = (r, g) => (r.find(x => x[0] === g) || [, []])[1];
+    assert.equal(erste(await such('Kolloquium'), 'Grammatik')[0], 'Colloquio: preparare la relazione breve');
+    assert.equal(erste(await such('Colloquio'), 'Grammatik')[0], 'Colloquio: preparare la relazione breve');
+    assert.ok(erste(await such('Redemittel'), 'Wortschatz').filter(t => /^Redemittel · /.test(t)).length >= 4);
+    assert.ok(erste(await such('Themenwortschatz'), 'Wortschatz').filter(t => /^Themenwortschatz · /.test(t)).length === 3);
+    assert.match(erste(await such('Mediazione'), 'Grammatik')[0] || '', /Sprachmittlung/);
+    assert.deepEqual(erste(await such('Abitur Teil A'), 'Hörverstehen').length, 2);
+    assert.match(erste(await such('Abitur Teil B'), 'Grammatik')[0] || '', /^Teil B/);
+    assert.ok(erste(await such('Malpelo'), 'Übungen').some(t => /Malpelo/.test(t)));
+    await page.click('.su-group:has(h2:text("Übungen")) .su-item');
+    await page.waitForTimeout(200);
+    assert.match(await page.textContent('.lesson-head h1'), /Malpelo/);
+    await ctx.close();
+  });
+
+  await step('B24 S23-16/S23-14/S23-24: Themenseite verlinkt Themenwortschatz/Redemittel; Fortschritt „abgegeben“ statt „0 / 0“, alte Wortlisten ab Kl. 11 eingeklappt', async () => {
+    const { ctx, page } = await fresh(kl(13));
+    await page.evaluate(() => grGo('it13-kolloquium'));
+    await page.waitForTimeout(200);
+    assert.deepEqual(await page.$$eval('.gr-woerter [data-vocab-set]', b => b.map(x => x.dataset.vocabSet)), ['it-redemittel-referat', 'it-redemittel-grafico']);
+    await page.evaluate(() => { portalProfile().listening['g-it13-kolloquium-m1'] = { answers: { q1: 'x' }, checked: true, lastResult: { correct: 0, total: 0, at: new Date().toISOString() } }; persistPortal(); nav('fortschritt'); });
+    await page.waitForTimeout(200);
+    const zeile = await page.evaluate(() => [...document.querySelectorAll('.listening-results > div')].find(d => d.querySelector('[data-lesson="g-it13-kolloquium-m1"]'))?.querySelector('span').textContent);
+    assert.equal(zeile, 'abgegeben');
+    assert.equal(await page.locator('.chapter-progress details.cp-fold:not([open]) .chapter-progress-grid').count(), 1);
+    await ctx.close();
+    const k8 = await fresh(kl(8));
+    await k8.page.evaluate(() => nav('fortschritt'));
+    await k8.page.waitForTimeout(200);
+    assert.equal(await k8.page.locator('.cp-fold').count(), 0, 'Kl. 8: Wortlisten offen');
+    await k8.ctx.close();
+  });
 
   await browser.close();
   server.close();

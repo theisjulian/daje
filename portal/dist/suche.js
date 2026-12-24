@@ -72,7 +72,13 @@ const dajeSuche = (() => {
     [['gefallen'], ['piace']],
     [['es gibt'], ["c'e e ci sono"]],
     [['farben'], ['colori']],
-    [['wortbildung'], ['formazione delle parole']]
+    [['wortbildung'], ['formazione delle parole']],
+    // Build 24 (S23-06): Prüfungsteile, wie sie auf der Startseite heißen
+    [['kolloquium', 'mundliche prufung', 'muendliche pruefung'], ['colloquio']],
+    [['mediazione', 'mediation', 'sprachmittlung'], ['sprachmittlung']],
+    [['abitur'], ['sprachmittlung', 'teil b', 'colloquio', 'leseverstehen']],
+    [['teil a'], []],
+    [['teil b'], ['teil b']]
   ].map(([de, it]) => [de.map(norm), it.map(norm)]);
 
   /* Suchbegriff in Gruppen zerlegen: jede Gruppe muss treffen (Wort selbst oder ein zugeordneter Begriff). */
@@ -154,7 +160,16 @@ const dajeSuche = (() => {
       .slice(0, 4)
       .map(a => item(a.a, a.i, a.t, a.s));
     // Grammatik
-    const topics = it && typeof grTopics === 'function' ? grTopics().filter(t => match([t.title, t.unit, t.section, ...t.items.map(x => x.title)].join(' '), q, t.title)) : [];
+    // Build 24 (S23-06): Reihenfolge – genauer Titel, Titel enthält das Gesuchte, eigener Jahrgang, Rest (sonst Listenfolge)
+    const lj = typeof klassenLernjahr === 'function' ? klassenLernjahr() : 0;
+    const titelRang = t => (norm(t) === nq ? 0 : norm(t).includes(nq) ? 1 : 2);
+    const topics = it && typeof grTopics === 'function'
+      ? grTopics()
+          .map((t, i) => [t, i])
+          .filter(([t]) => match([t.title, t.unit, t.section, ...t.items.map(x => x.title)].join(' '), q, t.title))
+          .sort(([a, i], [b, j]) => titelRang(a.title) - titelRang(b.title) || (b.band === lj) - (a.band === lj) || i - j)
+          .map(([t]) => t)
+      : [];
     const gram = topics.slice(0, 10).map(t => item(`data-gr-topic="${esc(t.id)}"`, 'grammatik', t.title, [gradeOf(t.band), t.unit].filter(Boolean).join(' · '), t.lang));
     const gramMore = topics.length > 10 ? `<button class="quiet su-more" data-su-gr="${esc(q)}">Alle ${topics.length} Themen in der Grammatik</button>` : '';
     // Wortschatz: Lektionen („Lektion 3“, „Unità 3“ oder Titelwort) und einzelne Wörter
@@ -174,7 +189,25 @@ const dajeSuche = (() => {
       .filter(x => x.language === lang && match([x.title, x.description, x.level, ...(x.topics || [])].join(' '), q, ''))
       .slice(0, 5)
       .map(x => item(`data-lesson="${esc(x.id)}"`, 'hoeren', x.title, [x.level, plural(x.questions.length, 'Aufgabe', 'Aufgaben')].join(' · '), x.language));
-    const html = group('Bereiche', areas) + group('Grammatik', gram, gramMore) + group('Wortschatz', vocab) + group('Hörverstehen', listen);
+    // Build 24 (S23-06): einzelne Übungen, deren eigener Titel passt (z. B. „Malpelo“), wenn das Thema selbst nicht schon Treffer ist
+    const shown = new Set(topics.slice(0, 10).map(t => t.id));
+    const uebungen = it && typeof grTopics === 'function' && nq.length >= 3
+      ? grTopics()
+          .filter(t => !shown.has(t.id) || titelRang(t.title) === 2)
+          .flatMap(t => t.items.filter(x => match(x.title, q, '')).map(x => [x, t]))
+          .sort(([a, t], [b, u]) => titelRang(a.title) - titelRang(b.title) || (u.band === lj) - (t.band === lj))
+          .slice(0, 5)
+          .map(([x, t]) => item(`data-lesson="${esc(x.id)}"`, 'grammatik', x.title, [gradeOf(t.band), t.title].filter(Boolean).join(' · '), x.language))
+      : [];
+    // Build 24 (S23-06): Themenwortschatz und Redemittel (Wortlisten mit eigenem Namen)
+    const listen2 = it
+      ? contentList('vocabulary')
+          .filter(x => x.language === 'it' && /^(Themenwortschatz|Redemittel) · /.test(x.title) && match(x.title, q, ''))
+          .slice(0, 6)
+          .map(x => item(`data-vocab-set="${esc(x.id)}"`, 'vokabeln', x.title, [x.level, plural(x.entries.length, 'Eintrag', 'Einträge')].join(' · ')))
+      : [];
+    vocab.unshift(...listen2);
+    const html = group('Bereiche', areas) + group('Grammatik', gram, gramMore) + group('Übungen', uebungen) + group('Wortschatz', vocab) + group('Hörverstehen', listen);
     return (
       html ||
       `<section class="empty su-empty has-ico"><span class="empty-ico" aria-hidden="true">${typeof icon === 'function' ? icon('suche') : ''}</span><h2>Nichts gefunden.</h2><p>Versuch ein anderes Wort, auf Deutsch oder Italienisch. Zum Beispiel:</p><div class="chip-row su-tips">${['Perfekt', 'congiuntivo', 'Artikel', 'Lektion 3']

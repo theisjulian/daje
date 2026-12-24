@@ -1261,3 +1261,45 @@ Quellen: `uebergabe/QUELLEN-LIZENZEN.md` (Build 22). Test: `portal/tests/korrekt
 - **Kl. 11 «…»**: 46 Fundstellen behoben (anno4/*.txt, anno5/anno6 sprachmittlung). `werkzeuge/anfuehrungszeichen.py` prüft jetzt Kl. 11–13
   und nimmt Aufgaben mit `answerLanguage: "de"` (IT → DE) aus; der F16-17-Test in `oberstufe21.test.cjs` ebenso.
 - N22-19 (171 ↔ 170) und N22-21 (156): kein Handlungsbedarf laut Bericht, nicht geändert.
+
+### 7k-b24-schueler · Build 24: Schüler-UI nach Runde 23 (S23-01 … S23-24) (24.12.2026)
+Grundlage: `runde23/schueler-ui.md`. CSS als ein Block „Build 24 · Schüler-UI“ am Ende von `app.css`, Texte in `werkzeuge/i18n/rows_b24schueler.py`.
+Tests: `uebung.e2e.cjs` und `inhalte12.e2e.cjs` (Schritte „B24 …“).
+- **S23-01** `resultBanner` (views.js): auch nach einer Abgabe ohne Bewertung ein nächster Schritt (`offenWeiterHTML`): „Nächste Übung“ im Thema,
+  sonst „Zurück zum Thema“ bzw. „Alle Hörübungen“; nicht in Klassensitzung/Aufgabe (dort hängt aufgabe.js „Nächste Aufgabe“ an).
+- **S23-08** `submitLabelHTML(again, x)`: ohne bewertbare Frage „Abgeben und vergleichen“ (kurz „Abgeben“, erneut „Erneut abgeben“).
+- **S23-02** `hoerZielRang` (views.js): Hörliste und „Hörverstehen für dich“ nach Klasse (Kl. 8/9 A1/A2, Kl. 10/11 B1, Kl. 12/13 B2 zuerst;
+  Lehrkräfte und ohne Klasse wie bisher). Weblink-Karten mit ↗ statt ▶ (`.lcard-play.is-extern`).
+- **S23-03** `hoerVorherHTML`: Weblink-Hören zeigt „Zuerst die Fragen lesen“ (alle Aufgaben, voller Wortlaut, antippbar) und „Wörter zu dieser
+  Übung“ vor den Aufgaben (bis 899 px; daneben stehen die Aufgaben ohnehin). Die Wörterkarte steht dort statt unten in den Werkzeugen.
+- **S23-04** Grammatik: Sprungmarke „Weitere Lehrplanthemen (n)“ unter dem Stufen-Filter → `#gr-extra-lp`. `nextGrammar`: wer im Lernjahr den
+  Kern eines Themas geschafft hat, bekommt jeden dritten Tag ein offenes „Extra · Lehrplanthemen“-Thema vorne. Platz der Themen unverändert
+  (**offen, Inhaberin**: endgültiger Ort/Name; „Passend dazu“ in der Lektion nicht gebaut, weil der Ort offen ist).
+- **S23-05** `CLASSROOM_NOTE_2`: „… zeigen:“, „… mitbringen:“, „Bildimpuls:“, Partner-/Klasseninterview, Klassenumfrage, „in Paaren“ nur für
+  Lehrkräfte (184 → 168 sichtbare Notizen). Test über alle Pakete.
+- **S23-06** suche.js: Kolloquium → colloquio, Mediazione/Mediation → Sprachmittlung, Abitur → Prüfungsteile, „Teil A“/„Teil B“ als Begriff;
+  Grammatik nach genauem Titel, Titel enthält, eigenem Jahrgang; neue Gruppe „Übungen“ (eigener Übungstitel, z. B. Malpelo); Themenwortschatz und
+  Redemittel als Wortlisten-Treffer.
+- **S23-07** Abitur-Karte Kl. 12/13: „Hörverstehen: 2 Hörtexte als Weblink (noch nicht am Audio geprüft).“ (aus den Daten gezählt; ohne B2-Pakete
+  bleibt „noch im Aufbau“) und Kachel „Hörverstehen“ → Hörliste auf B2. Damit ist die Entscheidung aus 7k-b21 („noch im Aufbau“ bleibt) auf Wunsch
+  der Hauptsitzung ersetzt. Wege brechen jetzt um (vorher ragten ab vier Wege auf dem iPhone über den Rand). Kl. 10: Vorschläge B1 vor A2.
+- **S23-09** `promptWahlHTML`: „**3.1** … **3.2** …“ als zwei eingerückte Punkte (Wortlaut unverändert).
+- **S23-10** `readingHTML`: „Parole utili“, „Annotazioni“, „Worthilfen“ (Absatz mit „·“) als zugeklappte Liste direkt unter dem Texttitel.
+  Druck (hoerblatt.js) unverändert.
+- **S23-11** Weblink: Chip „ca. 1,5 Min.“ (aus der Beschreibung), in der App (`.native-app`) „Öffnet Safari. Zurück zu daje: oben links ‹◀ daje›.“
+- **S23-12** `scalettaVorlage`: Scaletta-Aufgaben mit „divise in …“ haben je Teil eine Zeile im Feld („Introduzione: “ …); gespeichert wird erst
+  Getipptes; kein Wortzähler (auch nicht in der Schreibleiste).
+- **S23-13** nur „Schreiben (Teil B)“ → „Schreiben“ in Kl. 11 (`abiName`). Einheitliches Namensschema (Prüfungsformate/Abitur-Training,
+  „Extra · Lehrplanthemen“, Quellenzusatz Kl. 8–10) **offen, Inhaberin**.
+- **S23-14** Fortschritt: „abgegeben“ statt „0 / 0“. **S23-15** Themenkarte ohne Oberzeile, die nur die Abschnittsüberschrift wiederholt.
+- **S23-16** `GR_WORTLISTEN` (grammatik.js): Themenseite „Passend dazu“ mit Themenwortschatz/Redemittel (Zuordnung über Lesetexte bzw.
+  Zweck in der Listenbeschreibung).
+- **S23-17** „Noch nicht fachlich geprüft.“ einzeilig; „Kommt dir eine Lösung falsch vor? Frag deine Lehrkraft.“ unter „Quelle und Hinweise“.
+- **S23-18** vor der ersten Antwort „7 Aufgaben“ statt „0 / 9 beantwortet“ (nur bei mehreren Aufgaben mit Teilantworten).
+- **S23-20** „(ambito tematico: …)“ als kleine Zeile unter dem Titel (Übungskopf, Themenseite), nicht in der Kopfzeile.
+- **S23-21** „Zum Einstieg“ vor dem Text. **S23-22** „-ino“ bricht nicht um (`<span class="nw">` in `rich`). **S23-23** keine Zeile
+  „Achte auf: <Thementitel>“ bei Lehrplanthemen. **S23-24** Fortschritt ab Kl. 11: Wortlisten der Lernjahre 1–3 eingeklappt.
+- **Nicht gemacht:** S23-19 (Fortschrittsangaben vereinheitlichen; braucht eine Entscheidung zu „im Kern“ vs. „geübt“).
+- **Offener Punkt Tastatur + Textblatt (852 px):** nachgestellt (Höhe 852 − 336). Beim Öffnen blieb das Feld sichtbar; beim Tippen rutschte das
+  wachsende Feld aber unter das Blatt. Jetzt ruft `luecken-leiste.js` bei Eingabe mit offenem Halbblatt `keepInView` (rAF). Am echten Gerät noch
+  einmal prüfen.

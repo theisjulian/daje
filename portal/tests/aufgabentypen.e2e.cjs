@@ -604,7 +604,8 @@ const submit = async (page, how) => {
         }
         // Neue Runde: leert die Antworten, Ergebnis verschwindet
         await neueRunde(page);
-        assert.match(await page.textContent('#listen-answer-count'), /^0 \/ \d+ beantwortet$/);
+        // Build 24 (S23-18): vor der ersten Antwort steht bei mehreren Aufgaben mit Teilantworten die Zahl der Aufgaben
+        assert.match(await page.textContent('#listen-answer-count'), /^(0 \/ \d+ beantwortet|\d+ Aufgaben)$/);
         assert.equal(await page.locator('.result-banner').count(), 0);
         assert.equal(await page.evaluate(() => Object.values(lessonProgress().answers).filter(Boolean).length), 0);
         // Alles falsch

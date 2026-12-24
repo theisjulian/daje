@@ -15833,3 +15833,63 @@ body:has(.ll-bar.is-schreib:not([hidden])) #listening-form .oa-zaehler { positio
   .fill-table:not(:has(th:nth-child(4))) .gap.cell { min-width: 56px; }
   .fill-table:not(:has(th:nth-child(4))) td:not(.tf-affix) { overflow-wrap: break-word; hyphens: auto; }
 }
+
+/* ===== Build 24 · Schüler-UI (S23-01 … S23-24) ===== */
+/* S23-02: Weblink-Karten zeigen ↗ (läuft beim Anbieter) statt ▶ */
+.lcard-play.is-extern { display: grid; place-items: center; font-size: 26px; font-weight: 700; line-height: 1; color: #14161a; }
+.lcard-play.is-extern::after { display: none; }
+/* S23-03: Weblink-Hören – Fragen-Überblick und Wörter vor den Aufgaben (eine Spalte); zweispaltig stehen die Aufgaben daneben */
+.lesson-page .hoer-vorher { display: grid; gap: 10px; margin: 0 0 14px; }
+.lesson-page .hoer-vorher .auftrag-card { margin: 0; }
+.lesson-page .hoer-woerter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0; }
+.lesson-page .hoer-woerter h3 { margin: 2px 0 0; }
+html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text .hoer-vorher .auftrag-card.hoer-fragen { display: block; }
+@media (min-width: 900px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text .hoer-vorher .auftrag-card.hoer-fragen { display: none; }
+}
+.lesson-page .hoer-fragen .auftrag-q > span { display: block; -webkit-line-clamp: unset; overflow: visible; }
+/* S23-07: Abitur-Karte – mit Hörverstehen fünf Wege; sie brechen um (vorher ragten ab vier Wege über den Rand des iPhones) */
+.abi-wege { flex-wrap: wrap; min-width: 0; }
+.abi-weg { flex: 1 1 140px; min-width: 0; }
+/* S23-04: Sprungmarke zu den Lehrplanthemen, eine leise Zeile unter dem Stufen-Filter */
+.gr-page .gr-sprung { margin: -4px 0 14px; font-size: 14px; }
+.gr-page .gr-sprung a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 600; text-decoration: none; }
+.gr-page .gr-sprung a::after { content: ' ↓'; white-space: pre; }
+.gr-page #gr-extra-lp { scroll-margin-top: 90px; }
+.gr-page #gr-extra-lp:focus { outline: none; }
+/* S23-15: Themenkarte ohne doppelte Oberzeile (grammatik.js) – auf dem Telefon ohne Mindesthöhe, damit die Zeile wirklich eingespart wird */
+@media (max-width: 699px) {
+  .gr-page .gr-topic:not(:has(.gr-sec)) { min-height: 0; }
+}
+/* S23-11: Weblink – Dauer als Chip; Hinweis zur Rückkehr nur in der iOS-App (native.js setzt .native-app) */
+.film-card .link-dauer { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 650; background: rgba(255, 255, 255, 0.18); color: inherit; }
+html:not(.native-app) .link-app-hinweis { display: none; }
+.link-app-hinweis { font-weight: 600; }
+/* S23-09: Wahlaufgabe B.3 – 3.1 und 3.2 als zwei eingerückte Punkte */
+#listening-form .q-prompt .q-wahl { margin: 8px 0 0; padding: 0 0 0 14px; list-style: none; display: grid; gap: 8px; }
+#listening-form .q-prompt .q-wahl li { padding-left: 10px; border-left: 3px solid color-mix(in srgb, var(--blue) 30%, transparent); }
+/* S23-10: Parole utili / Annotazioni als aufklappbare Liste unter dem Texttitel */
+.reading-card .glossar-card { margin: 4px 0 12px; padding: 6px 12px; border-radius: 14px; background: color-mix(in srgb, var(--label) 5%, transparent); }
+.reading-card .glossar-card summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+.reading-card .glossar-card summary::-webkit-details-marker { display: none; }
+.reading-card .glossar-card summary .eyebrow { margin: 0; }
+.reading-card .glossar-card summary::after { content: '⌄'; margin-left: auto; color: var(--label-2); }
+.reading-card .glossar-card[open] summary::after { transform: rotate(180deg); }
+.reading-card .glossar-n { font-size: 13px; color: var(--label-2); }
+.reading-card .glossar-liste { margin: 0 0 8px; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; }
+.reading-card .glossar-liste li { padding: 5px 0; border-top: 0.5px solid var(--hairline); }
+.reading-card .glossar-liste li span { color: var(--label-2); }
+/* S23-17: „Noch nicht fachlich geprüft“ als einzeiliger Hinweis; der Satz „Frag deine Lehrkraft“ steht unter „Quelle und Hinweise“ */
+.lesson-page .unchecked-note { display: inline-block; margin: 8px 0 0; padding: 3px 10px; border-radius: 99px; }
+.lesson-page .unchecked-note > span { display: none; }
+/* S23-20: ambito tematico als eigene kleine Zeile unter dem Titel */
+.titel-ambito { display: block; margin-top: 2px; font-size: 0.62em; font-weight: 500; line-height: 1.3; color: var(--label-2); letter-spacing: 0; }
+.gr-ex-text .titel-ambito { font-size: 13px; }
+/* S23-22: „-ino“ bleibt zusammen (rich() in views.js) */
+.nw { white-space: nowrap; }
+/* S23-24: Fortschritt ab Kl. 11 – alte Wortlisten eingeklappt */
+.chapter-progress .cp-fold > summary { display: flex; align-items: center; min-height: 44px; font-weight: 650; cursor: pointer; }
+/* S23-16: Passend dazu – Themenwortschatz/Redemittel auf der Themenseite */
+.gr-page .gr-woerter { margin: 18px 0 0; }
+.gr-page .gr-woerter h3 { margin: 2px 0 10px; }
+.gr-page .gr-woerter-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }

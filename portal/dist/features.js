@@ -218,7 +218,7 @@ function vocabProgressRows() {
   return [...years].sort((a, b) => a[0] - b[0]).map(([vol, ids]) => [vol + '. Lernjahr · ' + ANNO_NAMES[vol], ids]);
 }
 function chapterProgressHTML() {
-  return `<section class="chapter-progress glass"><div class="section-head"><div><div class="eyebrow">DEIN WORTSCHATZ WÄCHST</div><h2>Lektion für Lektion.</h2></div></div>${lektionFortschrittHTML()}<p class="small muted">Heller Teil: schon geübt. Dunkler Teil: sicher, also an mehreren Tagen hintereinander richtig geschrieben.</p><div class="chapter-progress-grid">${vocabProgressRows().map(
+  return `<section class="chapter-progress glass"><div class="section-head"><div><div class="eyebrow">DEIN WORTSCHATZ WÄCHST</div><h2>Lektion für Lektion.</h2></div></div>${lektionFortschrittHTML()}${cpFoldAuf()}<p class="small muted">Heller Teil: schon geübt. Dunkler Teil: sicher, also an mehreren Tagen hintereinander richtig geschrieben.</p><div class="chapter-progress-grid">${vocabProgressRows().map(
     ([label, ids]) => {
       const g = [, , label];
       const all = ids,
@@ -227,7 +227,12 @@ function chapterProgressHTML() {
         due = all.filter(id => records[id]?.due <= nowDate()).length;
       return `<article class="cp-year"><div class="chapter-progress-label"><b>${esc(g[2])}</b><span>${sure ? `${sure} sicher · ` : ''}${seen} / ${all.length}</span></div><div class="progress-track cp-track" role="progressbar" aria-label="${esc(g[2])}: geübte Einträge" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${seen}" ${sure ? `aria-valuetext="${seen} von ${all.length} geübt, ${sure} sicher"` : ''}><div class="progress-fill" style="width:${all.length ? (seen / all.length) * 100 : 0}%"></div>${sure ? `<div class="progress-sure" style="width:${(sure / all.length) * 100}%"></div>` : ''}</div><small>${due ? `${due} heute wiederholen` : 'Keine Wiederholung fällig'}</small></article>`;
     }
-  ).join('')}</div></section>`;
+  ).join('')}</div>${cpFoldAuf() ? '</details>' : ''}</section>`;
+}
+/* Build 24 (S23-24): Ab Klasse 11 stehen die Wortlisten der ersten drei Lernjahre eingeklappt (sie bleiben erreichbar). */
+function cpFoldAuf() {
+  const lj = typeof klassenLernjahr === 'function' ? klassenLernjahr() : 0;
+  return lj >= 4 ? '<details class="cp-fold"><summary>Wortlisten der Lernjahre 1 bis 3</summary>' : '';
 }
 /* Build 10 (R10-08): oben die Lektion, an der du gerade bist – ein erreichbares Ziel statt „20 / 1026“. */
 function lektionFortschrittHTML() {
