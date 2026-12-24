@@ -19,7 +19,7 @@
 - Bewertung der Texte: etwa 40 % Inhalt, 60 % Sprache.
 
 %übung schwer | Quando la TV entrò nelle case italiane (ambito tematico: i media)
-#text Televisione in Italia (Wikipedia, gekürzt)
+#text Televisione in Italia (da Wikipedia, ridotto)
 […] La programmazione ufficiale della Rai cominciò il 3 gennaio 1954, in bianco e nero, con l’inaugurazione del primo canale televisivo italiano rivolto al grande pubblico, il Programma Nazionale. Inizialmente i programmi duravano quasi quattro ore e non venivano diffusi annunci o filmati pubblicitari. […]
 
 I televisori accesi nel giorno di esordio vennero stimati in solamente ottantamila unità e, intorno al febbraio 1954, gli abbonati non superavano le ventimila unità, principalmente a causa degli alti costi degli apparecchi che non erano molto inferiori al costo che avevano nel periodo prebellico. Intorno al 1954 il prezzo medio di un televisore era di circa 450 000 lire […] ed era vicino al costo di un’automobile, sfiorando le dodici mensilità di un reddito medio annuo.

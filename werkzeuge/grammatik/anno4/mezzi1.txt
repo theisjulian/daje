@@ -46,7 +46,7 @@ Entro venerdì avrò consegnato la relazione. > a
 I ragazzi sono in ritardo: avranno perso l’autobus. > b
 Ti presterò il romanzo quando l’avrò letto. > a
 Chi ha mangiato la torta? – Mah, sarà stato Davide. > b
-! Supposizione: in tedesco „wohl“ + Perfekt (Er hat wohl den Bus verpasst). || Vermutung: im Deutschen „wohl“ + Perfekt.
+! Supposizione: in tedesco «wohl» + Perfekt (Er hat wohl den Bus verpasst). || Vermutung: im Deutschen „wohl“ + Perfekt.
 
 %übung leicht | Che cosa vuol dire?
 ?zuordnen | Abbina le frasi alla traduzione. || Verbinde die Sätze mit der Übersetzung.
@@ -153,7 +153,7 @@ I rifiuti vanno separati. = Der Müll muss getrennt werden.
 I rifiuti vengono separati. = Der Müll wird getrennt.
 La domanda andava presentata entro maggio. = Der Antrag musste bis Mai eingereicht werden.
 La domanda veniva presentata entro maggio. = Der Antrag wurde bis Mai eingereicht.
-! andare + participio = „muss … werden“ (obbligo); venire + participio = „wird …“ (passivo normale). || andare + Partizip = „muss … werden“; venire + Partizip = „wird …“.
+! andare + participio = «muss … werden» (obbligo); venire + participio = «wird …» (passivo normale). || andare + Partizip = „muss … werden“; venire + Partizip = „wird …“.
 
 %übung leicht | La raccolta differenziata
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
@@ -169,7 +169,7 @@ Il sacco dei rifiuti organici {va*|vanno|vado} chiuso bene.
 
 %übung leicht | Movimento o obbligo?
 ?sortieren | Che cosa significa andare in queste frasi? || Was bedeutet andare in diesen Sätzen?
-Kategorien: a=andare = „gehen / fahren“; b=andare + participio = „muss … werden“
+Kategorien: a=andare = «gehen / fahren»; b=andare + participio = «muss … werden»
 Luca va a scuola in bici. > a
 Il compito va consegnato domani. > b
 Le ragazze vanno al cinema. > a
@@ -205,23 +205,23 @@ Bisogna prenotare il colloquio. → Il colloquio … | va prenotato | Il colloqu
 ! bisogna + infinito = andare + participio: Bisogna firmare il contratto. = Il contratto va firmato. || bisogna + Infinitiv = andare + Partizip.
 
 %übung mittel | Costruisci la regola
-?ordnen | Metti le parole in ordine: „Das Formular muss in Druckbuchstaben ausgefüllt werden.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine: «Das Formular muss in Druckbuchstaben ausgefüllt werden.» || Bringe die Wörter in die richtige Reihenfolge.
 Il modulo
 va
 compilato
 in stampatello.
-?ordnen | Metti le parole in ordine: „Diese Medikamente dürfen nicht auf nüchternen Magen eingenommen werden.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine: «Diese Medikamente dürfen nicht auf nüchternen Magen eingenommen werden.» || Bringe die Wörter in die richtige Reihenfolge.
 Queste medicine
 non
 vanno
 prese
 a stomaco vuoto.
-?ordnen | Metti le parole in ordine: „Der Antrag hätte bis gestern eingereicht werden müssen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine: «Der Antrag hätte bis gestern eingereicht werden müssen.» || Bringe die Wörter in die richtige Reihenfolge.
 La domanda
 andava
 presentata
 entro ieri.
-?ordnen | Metti le parole in ordine: „Die Handys müssen während der Prüfung ausgeschaltet werden.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine: «Die Handys müssen während der Prüfung ausgeschaltet werden.» || Bringe die Wörter in die richtige Reihenfolge.
 I telefoni
 vanno
 spenti
@@ -297,7 +297,7 @@ Si vendono biglietti. = Es werden Karten verkauft.
 
 %übung leicht | Tre tipi di si
 ?sortieren | Che tipo di si è? || Welches si ist das?
-Kategorien: a=si impersonale (senza oggetto: „man“); b=si passivante (con oggetto: il verbo concorda); c=si riflessivo (lui, lei, loro)
+Kategorien: a=si impersonale (senza oggetto: «man»); b=si passivante (con oggetto: il verbo concorda); c=si riflessivo (lui, lei, loro)
 In Italia si cena tardi. > a
 Qui si vendono biglietti. > b
 Marco si alza alle sette. > c
@@ -382,7 +382,7 @@ La domenica non si [lavorano=>lavora].
 Quando si è [contento=>contenti], tutto sembra più facile.
 Al mercato si [trova=>trovano] prodotti locali.
 [Uomo=>Si] dice che questo film sia bellissimo.
-! „man“ non è «uomo»! Con oggetto plurale il verbo va al plurale (si vedono le montagne); senza oggetto al singolare (non si lavora); con un aggettivo il plurale (si è contenti). || „man“ heißt nicht „uomo“! Mit Objekt im Plural steht das Verb im Plural (si vedono le montagne), ohne Objekt im Singular (non si lavora); ein Adjektiv steht im Plural (si è contenti).
+! «man» non è «uomo»! Con oggetto plurale il verbo va al plurale (si vedono le montagne); senza oggetto al singolare (non si lavora); con un aggettivo il plurale (si è contenti). || „man“ heißt nicht „uomo“! Mit Objekt im Plural steht das Verb im Plural (si vedono le montagne), ohne Objekt im Singular (non si lavora); ein Adjektiv steht im Plural (si è contenti).
 
 %übung schwer | Com’è andata la gita?
 #pruefstand unchecked
@@ -438,8 +438,8 @@ Mi fai ridere. = Du bringst mich zum Lachen.
 Lascia stare! = Lass es sein!
 Ci ha fatto aspettare. = Er hat uns warten lassen.
 
-%übung leicht | „Lassen“: fare o lasciare?
-?sortieren | Il tedesco dice sempre „lassen“. E l’italiano? || Im Deutschen heißt es immer „lassen“. Und auf Italienisch?
+%übung leicht | «Lassen»: fare o lasciare?
+?sortieren | Il tedesco dice sempre «lassen». E l’italiano? || Im Deutschen heißt es immer „lassen“. Und auf Italienisch?
 Kategorien: a=fare + infinito (veranlassen, jemanden zu etwas bringen); b=lasciare + infinito (erlauben, nicht hindern)
 Ich lasse mir die Haare schneiden. > a
 Lass die Kinder noch ein bisschen spielen! > b
@@ -489,23 +489,23 @@ Fai controllare i compiti alla prof? – Sì, … | glieli faccio controllare | 
 ! I pronomi stanno prima di fare / lasciare: gliele faccio vedere (non: faccio vederle a lei). || Die Pronomen stehen vor fare / lasciare.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parole in ordine: „Ich lasse mir die Haare schneiden.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine: «Ich lasse mir die Haare schneiden.» || Bringe die Wörter in die richtige Reihenfolge.
 Mi
 faccio
 tagliare
 i capelli.
-?ordnen | Metti le parole in ordine: „Lass es mich bald wissen!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine: «Lass es mich bald wissen!» || Bringe die Wörter in die richtige Reihenfolge.
 Fammelo
 sapere
 presto!
-?ordnen | Metti le parole in ordine: „Meine Eltern lassen mich nicht allein verreisen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine: «Meine Eltern lassen mich nicht allein verreisen.» || Bringe die Wörter in die richtige Reihenfolge.
 I miei genitori
 non
 mi
 lasciano
 viaggiare
 da sola.
-?ordnen | Metti le parole in ordine: „Wir haben das Auto vom Mechaniker reparieren lassen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine: «Wir haben das Auto vom Mechaniker reparieren lassen.» || Bringe die Wörter in die richtige Reihenfolge.
 Abbiamo
 fatto
 riparare
@@ -594,7 +594,7 @@ Con gli anni la città {è cambiata*|si è cambiata|ha cambiata} molto.
 Ieri sera {mi sono addormentato*|ho addormentato|sono addormentato} sul divano.
 Scusa, {mi sono dimenticato*|mi ho dimenticato|sono dimenticato} del tuo compleanno!
 L’autobus {si ferma*|ferma si|si ferme} davanti alla scuola.
-! alzarsi, chiamarsi, laurearsi, addormentarsi, dimenticarsi, fermarsi: riflessivi (con essere). ringraziare, succedere, cambiare („sich ändern“): senza pronome riflessivo. || Reflexiv (mit essere): alzarsi, chiamarsi, laurearsi … Ohne Reflexivpronomen: ringraziare, succedere, cambiare („sich ändern“).
+! alzarsi, chiamarsi, laurearsi, addormentarsi, dimenticarsi, fermarsi: riflessivi (con essere). ringraziare, succedere, cambiare («sich ändern»): senza pronome riflessivo. || Reflexiv (mit essere): alzarsi, chiamarsi, laurearsi … Ohne Reflexivpronomen: ringraziare, succedere, cambiare („sich ändern“).
 
 %übung leicht | Come si dice in tedesco?
 ?zuordnen | Abbina le frasi alla traduzione. || Verbinde die Sätze mit der Übersetzung.
@@ -655,7 +655,7 @@ Luca e Sara [si hanno=>si sono] conosciuti in vacanza.
 Non mi sono accorta [l’errore=>dell’errore].
 Stamattina mi [ho=>sono] dovuto alzare prestissimo.
 Mio fratello [chiama=>si chiama] Davide.
-! „sich bedanken“ = ringraziare qualcuno; „sich ereignen“ = succedere; „sich ändern“ = cambiare: senza pronome riflessivo! accorgersi **di** qualcosa. || ringraziare, succedere, cambiare: ohne Reflexivpronomen! accorgersi di.
+! «sich bedanken» = ringraziare qualcuno; «sich ereignen» = succedere; «sich ändern» = cambiare: senza pronome riflessivo! accorgersi **di** qualcosa. || ringraziare, succedere, cambiare: ohne Reflexivpronomen! accorgersi di.
 
 %übung schwer | Lo stage di Matteo
 ?luecke | Matteo racconta il suo stage a Verona. Scrivi i verbi al passato prossimo. Tra parentesi trovi l’infinito e, per confronto, il verbo tedesco: attenzione all’ausiliare e al participio! || Matteo erzählt von seinem Praktikum in Verona. Setze die Verben ins passato prossimo. In Klammern stehen der Infinitiv und zum Vergleich das deutsche Verb: Achte auf Hilfsverb und Partizip!

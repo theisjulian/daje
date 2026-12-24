@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-102",
- "title": "Una parola inventata in classe",
+ "title": "Itanglese: il dibattito",
  "language": "it",
  "level": "B2",
- "description": "Grammatica per comprendere e scrivere · Una parola inventata in classe · livello difficile.",
+ "description": "Grammatica per comprendere e scrivere · Itanglese: il dibattito · livello difficile.",
  "topics": [
   "Grammatica per comprendere e scrivere",
   "Grammatik"
@@ -14,14 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Accademia della Crusca: Parole nuove (Einführung zur Rubrik, 23.04.2012). accademiadellacrusca.it, abgerufen am 22.12.2026. Eigener Text, Rahmenhandlung frei erfunden.",
-   "url": "https://accademiadellacrusca.it/it/contenuti/titolo/7092",
-   "rights": "cleared"
+   "url": "https://it.wikipedia.org/w/index.php?title=Itanglese&oldid=152791016",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Itanglese“, Abschnitt „Dibattito“ (nur dieser Abschnitt; g-daje-b1b2-182 nutzt Einleitung und „Manifestazioni del fenomeno“ derselben Voce). In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 6. Oktober 2026, Version 152791016: https://it.wikipedia.org/w/index.php?title=Itanglese&oldid=152791016, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Itanglese&action=history). Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Aufzählungspunkte als Gedankenstriche, Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht, gerade und “…” Anführungszeichen durch «» ersetzt; als Lückentext: die Verbformen in den Lücken sind durch den Infinitiv ersetzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Text in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Itanglese&oldid=152791016",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Itanglese",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-06"
+   }
   }
  ],
  "catalog": {
@@ -52,96 +59,79 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con la forma giusta del verbo tra parentesi. Tra parentesi c’è solo l’infinito: decidi tu se serve l’indicativo o il congiuntivo (registro scritto curato). Dove sono possibili due forme, valgono tutte e due.",
-   "text": "La sezione «Parole nuove» dell’Accademia della Crusca descrive usi linguistici osservati nei mezzi di comunicazione e segnalati dai lettori. Una creazione individuale non diventa automaticamente una parola condivisa: contano la diffusione e la continuità dell’uso. La presenza di una scheda non equivale a un’approvazione ufficiale.\nIn una classe, l’insegnante scrive alla lavagna una parola inventata dagli studenti. Alcuni dicono che [[g1]] (essere) già italiana perché tutti la capiscono. Altri pensano che [[g2]] (dovere) comparire prima in un dizionario. La discussione sembra bloccata, finché una ragazza domanda: «Di quale gruppo stiamo parlando quando diciamo tutti?». La domanda cambia il lavoro. Capire una parola in classe non significa sapere se viene usata altrove.\nGli studenti [[g3]] (preparare) tre schede. Nella prima annotano una creazione scherzosa, comprensibile soltanto agli amici. Nella seconda raccolgono un termine già esistente che ha acquistato un significato nuovo. Nella terza [[g4]] (osservare) un prestito da un’altra lingua. Non cercano di dimostrare che una categoria [[g5]] (essere) migliore delle altre. Vogliono capire quali esigenze esprimano le parole e in quali situazioni compaiano.\nUn gruppo sostiene che il dizionario [[g6]] (registrare) parole usate da molte persone. Un altro teme che una ricerca online [[g7]] (dare) risultati ingannevoli: cento copie dello stesso messaggio non [[g8]] (essere) cento esempi indipendenti. L’insegnante è d’accordo sul problema e chiede che ogni gruppo [[g9]] (indicare) la provenienza degli esempi.\nAlla fine non viene eletta la parola più bella. Ogni gruppo presenta un dubbio: forse il termine durerà, forse scomparirà, forse cambierà significato. Gli studenti sanno che la lingua [[g10]] (cambiare), ma non possono prevedere ogni cambiamento. È possibile che un’espressione [[g11]] (rimanere) limitata a un ambiente; è altrettanto possibile che altre persone la [[g12]] (adottare) per una ragione nuova.\nIl laboratorio si conclude con una proposta: conservare le schede e rileggerle dopo un anno. Non per assegnare un premio a chi aveva indovinato, ma per confrontare le ipotesi con gli usi effettivi. Una lingua non è un elenco immobile né una gara in cui vince chi inventa di più. Osservarla richiede curiosità e attenzione alle persone che la [[g13]] (parlare).\nPer la presentazione finale, ogni scheda distingue inoltre una definizione da un esempio. La definizione prova a spiegare il significato; l’esempio mostra un uso in una situazione precisa. Gli studenti si scambiano le schede e verificano se un lettore esterno riesca a comprenderle. Quando una spiegazione contiene un’altra parola poco chiara, la riscrivono. Il lavoro non produce un dizionario completo: offre un piccolo esercizio di osservazione, con fonti dichiarate e limiti visibili. Anche chi non ama inventare parole può partecipare controllando gli esempi e formulando domande.",
+   "prompt": "Completa il brano dell’enciclopedia con la forma giusta del verbo tra parentesi. Tra parentesi c’è solo l’infinito: decidi tu se serve l’indicativo, il congiuntivo o il condizionale (registro scritto curato). Dove sono possibili due forme, valgono tutte e due.",
+   "text": "Se inizialmente la discussione sull’interferenza dell’inglese vedeva confrontarsi chi sosteneva l’eccesso di nuovi prestiti inglesi e chi lo escludeva, da alcuni anni il dibattito specialistico e pubblico si concentra sulla magnitudine del fenomeno e le sue conseguenze per la lingua italiana. La contrapposizione oggi più diffusa è tra:\n– chi sostiene che l’adozione degli anglicismi [[g1]] (essere) parte di un più ampio processo di evoluzione naturale dell’italiano, insieme all’informalità e all’uso di abbreviazioni e della cosiddetta «punteggiatura potenziata» (es. le emoji);\n– chi contesta come nebulosa e indefinita l’idea di evoluzione naturale della lingua – specie la sua anglicizzazione – ed evidenzia come l’importazione crescente di termini e strutture del sistema linguistico inglese [[g2]] (stare) generando un creolo itanglese, che [[g3]] (potere) sostituire l’italiano contro la stessa volontà dei suoi parlanti.\nOltre a questi due poli opposti, esistono inoltre una serie di posizioni intermedie.\nTra gli studiosi, il dibattito travalica la tradizionale contrapposizione tra sostenitori del normativismo, che vede con favore attività di normazione e indirizzo linguistico, e del descrittivismo linguistico, che [[g4]] (ritenere) l’evoluzione della lingua un processo naturale e non influenzabile tramite politiche linguistiche. Diversi specialisti non favorevoli a un approccio normativo raccomandano una maggiore parsimonia nell’uso di anglicismi, sebbene [[g5]] (affidare) tale scelta alla sensibilità dei parlanti, e non a specifiche azioni istituzionali. […] Il linguista e accademico Vittorio Coletti ha sottolineato che, benché l’adozione di parole straniere [[g6]] (essere) «una linfa per le lingue vive», il mancato adattamento grafico e fonetico di tali prestiti al sistema linguistico italiano è problematico, perché segno di debolezza di una cultura incapace di trovare forme proprie per dire cose nuove. […]\nL’Accademia della Crusca, che [[g7]] (adottare) generalmente un approccio descrittivo, ha tuttavia preso pubblicamente posizione a favore di un minor uso di anglicismi, in particolare in ambito istituzionale, attraverso i comunicati stampa del Gruppo Incipit. Il linguista Luca Serianni, membro di Incipit, ha osservato come la presenza degli anglicismi negli ultimi vent’anni sia diventata particolarmente invadente nell’italiano e come, pur evitando approcci dirigisti, sia necessario attuare un’opera di persuasione verso le istituzioni con elevate responsabilità sociali, quali le istituzioni politiche. Commentando l’uso degli anglicismi sui media di massa, Serianni ha sottolineato che «Laddove l’anglicismo non si è ancora affermato, [[g8]] (essere) meglio non usarlo e adoperare il sostituto italiano». […]\nDavanti all’altissimo numero delle espressioni inglesi in circolazione in italiano, in appendice a un libro sulla questione, Antonio Zoppetti ha provocatoriamente pubblicato una traduzione in itanglese del Proemio della Divina Commedia (La Divina Comedy di Don’t Alighieri) in cui in ogni verso compare almeno un anglicismo di frequenza comune («Nel mezzo degli step di nostra vita / Mi ritrovai in location oscura…»). L’esperimento punta a testimoniare come l’itanglese si [[g9]] (stare) configurando come una varietà linguistica ormai accettata nei contesti formali, giornalistici e persino istituzionali. […] Secondo la sua tesi l’itanglese [[g10]] (costituire) una sorta di «modello linguistico e stilistico» preferito e ostentato in sempre più ambiti.",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "è",
-      "sia"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "debba",
-      "dovrebbe"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "preparano"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "osservano"
-     ]
-    },
-    {
-     "id": "g5",
      "acceptedAnswers": [
       "sia",
       "è"
      ]
     },
     {
+     "id": "g2",
+     "acceptedAnswers": [
+      "stia",
+      "sta"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "potrebbe",
+      "può"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "ritiene"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "affidino"
+     ]
+    },
+    {
      "id": "g6",
      "acceptedAnswers": [
-      "registra",
-      "registri"
+      "sia"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "dia",
-      "possa dare"
+      "adotta"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "sono"
+      "sarebbe",
+      "è"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "indichi"
+      "stia",
+      "sta"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "cambia"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "rimanga"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "adottino"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "parlano"
+      "costituirebbe",
+      "costituisce"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text mit der richtigen Form des Verbs in Klammern. In Klammern steht nur der Infinitiv: Du entscheidest, ob Indikativ oder Konjunktiv nötig ist (sorgfältiges Schriftitalienisch). Wo zwei Formen möglich sind, zählen beide.",
-   "explanation": "Congiuntivo dopo verbi di opinione, timore e volontà (pensano che, teme che, chiede che) e dopo espressioni impersonali (è possibile che). Indicativo dopo sapere che, nelle frasi principali e nelle relative che descrivono un fatto (le persone che la parlano). Dopo dire che, sostenere che e dimostrare che sono possibili tutti e due: l’indicativo presenta il fatto come sicuro, il congiuntivo prende le distanze.",
-   "explanationHelp": "Konjunktiv nach Verben der Meinung, Befürchtung und des Wollens und nach unpersönlichen Ausdrücken (è possibile che). Indikativ nach sapere che, in Hauptsätzen und in Relativsätzen, die eine Tatsache beschreiben. Nach dire che, sostenere che und dimostrare che geht beides: Der Indikativ stellt die Aussage als sicher dar, der Konjunktiv distanziert sich."
+   "promptHelp": "Ergänze den Lexikonausschnitt mit der richtigen Form des Verbs in Klammern. In Klammern steht nur der Infinitiv: Du entscheidest, ob Indikativ, Konjunktiv oder Konditional nötig ist (sorgfältiges Schriftitalienisch). Wo zwei Formen möglich sind, zählen beide.",
+   "explanation": "Congiuntivo obbligatorio dopo sebbene e benché (sebbene affidino, benché l’adozione … sia). Indicativo nelle relative che descrivono un fatto (il descrittivismo, che ritiene; l’Accademia della Crusca, che adotta). Dopo sostenere che e dopo evidenziare come / testimoniare come sono possibili tutti e due: il testo usa il congiuntivo (sia, stia generando, si stia configurando), che riferisce un’opinione e prende le distanze; l’indicativo la presenta come un fatto. Condizionale per una possibilità (un creolo che potrebbe sostituire l’italiano), per un consiglio (sarebbe meglio non usarlo) e per riferire la tesi di un altro (secondo la sua tesi l’itanglese costituirebbe): qui va bene anche l’indicativo, ma il condizionale è tipico del registro scritto.",
+   "explanationHelp": "Konjunktiv ist Pflicht nach sebbene und benché. Indikativ in Relativsätzen, die eine Tatsache beschreiben (che ritiene, che adotta). Nach sostenere che und nach evidenziare come / testimoniare come geht beides: Der Text nimmt den Konjunktiv (gibt eine Meinung wieder, mit Abstand), der Indikativ stellt sie als Tatsache dar. Konditional für eine Möglichkeit (potrebbe), einen Rat (sarebbe meglio) und für die Wiedergabe einer fremden These (secondo la sua tesi … costituirebbe); dort geht auch der Indikativ, der Konditional ist aber typisch für geschriebenes Italienisch."
   }
  ],
  "reviewStatus": "unchecked"

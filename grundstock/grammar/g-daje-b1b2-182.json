@@ -123,38 +123,38 @@
   {
    "id": "q2",
    "type": "matching",
-   "prompt": "Stai correggendo una e-mail formale alla dirigente scolastica. Sostituisci ogni ibridismo con l’equivalente italiano indicato nel testo.",
-   "promptHelp": "Du überarbeitest eine formelle E-Mail an die Schulleiterin. Ersetze jede Hybridbildung durch die italienische Entsprechung aus dem Text.",
+   "prompt": "Stai correggendo una e-mail formale alla dirigente scolastica. Abbina a ogni espressione con un ibridismo il verbo italiano indicato nel testo.",
+   "promptHelp": "Du überarbeitest eine formelle E-Mail an die Schulleiterin. Ordne jedem Ausdruck mit einer Hybridbildung das italienische Verb aus dem Text zu.",
    "pairs": [
     {
      "id": "p1",
      "left": "schedulare le riunioni",
-     "right": "pianificare le riunioni"
+     "right": "pianificare"
     },
     {
      "id": "p2",
      "left": "splittare il gruppo",
-     "right": "suddividere il gruppo"
+     "right": "suddividere"
     },
     {
      "id": "p3",
      "left": "implementare il progetto",
-     "right": "attuare il progetto"
+     "right": "attuare"
     },
     {
      "id": "p4",
      "left": "matchare le coppie",
-     "right": "abbinare le coppie"
+     "right": "abbinare"
     },
     {
      "id": "p5",
      "left": "bypassare il problema",
-     "right": "aggirare il problema"
+     "right": "aggirare"
     },
     {
      "id": "p6",
      "left": "startare il lavoro",
-     "right": "iniziare il lavoro"
+     "right": "iniziare"
     }
    ],
    "explanation": "In un testo formale gli ibridismi suonano gergali: il testo dice che sono usati «anche quando l’italiano prevede una o più valide alternative». Le alternative sono quelle della tabella.",
@@ -210,7 +210,7 @@
   }
  ],
  "reading": {
-  "title": "Itanglese (nach Wikipedia, bearbeitet)",
+  "title": "Itanglese (da Wikipedia, adattato)",
   "text": "Il termine *itanglese* viene definito dal dizionario Hoepli come «la lingua italiana usata in certi contesti ed ambienti, caratterizzata da un ricorso frequente e arbitrario a termini e locuzioni inglesi».\n\n**Ibridazione**\nEsempi evidenti di itanglese si possono riscontrare nei linguaggi settoriali dell’informatica, dello sport, e più in generale in ambito aziendale. In tali settori all’uso consistente di anglicismi crudi, anche quando l’italiano prevede una o più valide alternative, si affiancano veri e propri neologismi ibridi fra le due lingue (ibridismi), percepiti e usati come tecnicismi. […] La tabella seguente fornisce un elenco non esaustivo di ibridismi:\nbootare (to boot): avviare (il sistema operativo)\nbypassare (to bypass): aggirare\nimplementare (to implement): attuare; porre in opera\nkillare (to kill): uccidere; terminare\nmatchare (to match): abbinare; appaiare\nschedulare (to schedule): pianificare; programmare\nsplittare (to split): suddividere\nstartare (to start): iniziare; cominciare\ndroppare (to drop): buttare (a terra); gettare\nbannare (to ban): bandire\n\n**Pseudoanglicismi**\nUn fenomeno correlato è quello degli pseudoanglicismi, ovvero di quei cloni presi in prestito dall’inglese che hanno subito una traslazione di senso quando non addirittura una vera e propria invenzione di nuovi significati. La tabella seguente presenta una lista non esaustiva di pseudoanglicismi, chiarendone il significato in italiano e riportando il termine inglese corretto:\nbeauty case: valigetta per cosmetici (inglese corretto: toilet bag)\nbox: autorimessa, garage (inglese corretto: garage)\nfooting: corsa leggera (inglese corretto: jogging)\nmister: allenatore (inglese corretto: coach)\nrecordman: primatista (inglese corretto: record holder)\nsmart working: lavoro agile (inglese corretto: remote work; work from home)\n\nA volte lo pseudoanglicismo presenta scostamenti di senso più sottili, ma comunque errati, dal termine originale inglese: è il caso di *election day*, usato in italiano «giornata con più consultazioni elettorali in contemporanea», mentre in inglese intende genericamente una giornata elettorale, a prescindere dal numero di elezioni che vi si svolgono.\n\n**Doppiaggese**\nIl doppiaggese è un altro analogo e ben noto fenomeno di interferenza morfosintattica esercitata dall’inglese sulla lingua italiana, veicolato dai prodotti commerciali della cultura di massa. Si tratta di una variante che compare in alcuni film come risultato del doppiaggio. […] In molti casi, le forme «artificiali» del doppiaggese si sono affermate prepotentemente nella lingua di destinazione, grazie all’influenza dei media sulla cultura di massa, insediandosi stabilmente e perdendo la percezione del loro carattere «innaturale». Un caso notevole di questa accettazione è costituito da frasi come «non c’è problema» (doppiaggese per *no problem*) e dall’onnipresente «assolutamente sì», nato da una sciatta e innaturale resa dell’originale inglese *absolutely*, la cui traduzione naturale sarebbe «certamente»."
  },
  "reviewStatus": "unchecked"

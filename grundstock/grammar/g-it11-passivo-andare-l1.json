@@ -48,7 +48,7 @@
    "id": "q1",
    "prompt": "Abbina la frase alla traduzione. Attenzione: andare o venire?",
    "promptHelp": "Verbinde den Satz mit der Übersetzung. Achtung: andare oder venire?",
-   "explanation": "andare + participio = „muss … werden“ (obbligo); venire + participio = „wird …“ (passivo normale).",
+   "explanation": "andare + participio = «muss … werden» (obbligo); venire + participio = «wird …» (passivo normale).",
    "explanationHelp": "andare + Partizip = „muss … werden“; venire + Partizip = „wird …“.",
    "type": "matching",
    "pairs": [

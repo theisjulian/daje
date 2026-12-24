@@ -16,7 +16,7 @@ Parole chiave: il **Risorgimento** (il processo di unificazione dell’Italia), 
 Schlüsselwörter: **Risorgimento** (Einigung Italiens im 19. Jahrhundert), **garibaldini** (Garibaldis Freiwillige), **Borbone** (Königsfamilie des Königreichs beider Sizilien).
 
 %übung mittel | La spedizione dei Mille
-#text La spedizione dei Mille (nach Wikipedia, bearbeitet)
+#text La spedizione dei Mille (da Wikipedia, adattato)
 La spedizione dei Mille fu uno degli episodi più importanti del Risorgimento. Nella notte tra il 5 e il 6 maggio 1860 circa mille volontari, al comando di Giuseppe Garibaldi, partirono da Quarto, vicino a Genova, verso la Sicilia, che allora faceva parte del Regno delle Due Sicilie. Lo scopo era rovesciare il governo dei Borbone e appoggiare le rivolte scoppiate sull’isola.
 
 Per il viaggio servivano due navi a vapore, il Piemonte e il Lombardo. Un gruppo di garibaldini, sotto il comando di Nino Bixio, se ne impadronì di notte, simulando un furto. L’11 maggio i garibaldini sbarcarono a Marsala. Il 15 maggio, insieme a 500 «picciotti» siciliani, combatterono la prima battaglia, a Calatafimi, contro circa 3000 soldati borbonici, e vinsero.
@@ -64,7 +64,7 @@ fu proclamato = è stato proclamato
 ! Le forme irregolari (vinsero, nacque, fu) sono le più difficili da riconoscere: pensa all’infinito (vincere, nascere, essere). || Die unregelmäßigen Formen (vinsero, nacque, fu) erkennt man am schwersten: Denk an den Infinitiv (vincere, nascere, essere).
 
 %übung schwer | Intervista impossibile a Garibaldi
-#text La spedizione dei Mille (nach Wikipedia, bearbeitet)
+#text La spedizione dei Mille (da Wikipedia, adattato)
 La spedizione dei Mille fu uno degli episodi più importanti del Risorgimento. Nella notte tra il 5 e il 6 maggio 1860 circa mille volontari, al comando di Giuseppe Garibaldi, partirono da Quarto, vicino a Genova, verso la Sicilia, che allora faceva parte del Regno delle Due Sicilie. Lo scopo era rovesciare il governo dei Borbone e appoggiare le rivolte scoppiate sull’isola.
 
 Per il viaggio servivano due navi a vapore, il Piemonte e il Lombardo. Un gruppo di garibaldini, sotto il comando di Nino Bixio, se ne impadronì di notte, simulando un furto. L’11 maggio i garibaldini sbarcarono a Marsala. Il 15 maggio, insieme a 500 «picciotti» siciliani, combatterono la prima battaglia, a Calatafimi, contro circa 3000 soldati borbonici, e vinsero.
@@ -105,7 +105,7 @@ Si usa il **Lei** (_Le scrivo, La ringrazio_) e il **condizionale** di cortesia 
 Höflichkeitsform **Lei** (_Le, La_, großgeschrieben in Briefen) und **condizionale** der Höflichkeit (_vorrei, sarei_).
 
 %übung mittel | La formazione scuola-lavoro
-#text Formazione scuola-lavoro: imparare fuori dall’aula (nach Wikipedia, bearbeitet)
+#text Formazione scuola-lavoro: imparare fuori dall’aula (da Wikipedia, adattato)
 Nella scuola italiana la formazione scuola-lavoro (FSL, prima chiamata «alternanza scuola-lavoro» e poi PCTO) permette agli studenti di unire le lezioni in classe a periodi di formazione presso imprese o enti pubblici e privati, ma anche nei laboratori della scuola. […]
 
 Questi percorsi si svolgono in tutte le scuole superiori, nel terzo, quarto e quinto anno. La durata minima nei tre anni è di 90 ore per i licei, 150 ore per gli istituti tecnici e 210 ore per gli istituti professionali. Le ore svolte durante l’orario scolastico, anche fuori dalla scuola, contano come ore di lezione. […]
@@ -195,7 +195,7 @@ Zeilen: 12
 **In einem Leserbrief argumentieren:** These (_Secondo me …, Sono convinto che + congiuntivo_), Argumente (_In primo luogo … Inoltre …_), Zahlen (_Secondo i dati …_), Einwand (_È vero che …, ma …_), Vorschlag (_Bisognerebbe …, Sarebbe utile …_), Schluss (_Per questo …, In conclusione …_).
 
 %übung mittel | Troppi turisti? Il caso di Venezia
-#text Troppi turisti? Il caso di Venezia (nach Wikipedia, bearbeitet)
+#text Troppi turisti? Il caso di Venezia (da Wikipedia, adattato)
 L’iperturismo (in inglese overtourism) è un fenomeno legato al turismo: quando in un luogo arrivano troppi turisti, peggiora la qualità della vita degli abitanti e anche l’esperienza dei turisti stessi. […]
 
 Il sovraffollamento turistico trasforma l’economia e la città: nascono attività prima assenti, come tour guidati a piedi o in bus scoperti, ristoranti e rivendite di cibo da asporto; vecchi edifici diventano alberghi, B&B o appartamenti per affitti brevi. Spesso chi abitava in affitto da molto tempo, o gli studenti, devono andarsene. Anche i negozi di souvenir prendono il posto delle botteghe tradizionali che servivano ai cittadini. In molti casi aumentano i prezzi, soprattutto quelli degli affitti. […]
@@ -237,7 +237,7 @@ Coinvolgere sia gli abitanti sia i visitatori. > s
 ! Le soluzioni vengono dalle strategie dell’Organizzazione mondiale del turismo (UNWTO). || Die Lösungen stammen aus den Strategien der Welttourismusorganisation (UNWTO).
 
 %übung schwer | Lettera al direttore
-#text Troppi turisti? Il caso di Venezia (nach Wikipedia, bearbeitet)
+#text Troppi turisti? Il caso di Venezia (da Wikipedia, adattato)
 L’iperturismo (in inglese overtourism) è un fenomeno legato al turismo: quando in un luogo arrivano troppi turisti, peggiora la qualità della vita degli abitanti e anche l’esperienza dei turisti stessi. […]
 
 Il sovraffollamento turistico trasforma l’economia e la città: nascono attività prima assenti, come tour guidati a piedi o in bus scoperti, ristoranti e rivendite di cibo da asporto; vecchi edifici diventano alberghi, B&B o appartamenti per affitti brevi. Spesso chi abitava in affitto da molto tempo, o gli studenti, devono andarsene. Anche i negozi di souvenir prendono il posto delle botteghe tradizionali che servivano ai cittadini. In molti casi aumentano i prezzi, soprattutto quelli degli affitti. […]
@@ -262,17 +262,17 @@ Zeilen: 14
 #lehrplan Jgst. 11 · Themengebiete: Commedia dell’arte (Personeninventar, Improvisation); kreatives Schreiben (Szenario/canovaccio)
 
 %übung schwer | Un nuovo canovaccio
-#text La commedia dell’arte (Wikipedia, gekürzt)
+#text La commedia dell’arte (da Wikipedia, ridotto)
 La commedia dell’arte è una forma di spettacolo nata in Italia nel XVI secolo, che si distingue da altre forme di teatro del tempo per il professionismo degli attori. È rimasta popolare fino alla metà del XVIII secolo, anni della riforma goldoniana della commedia. Non si trattava di un genere teatrale, bensì di una diversa modalità di produzione degli spettacoli. Le rappresentazioni non erano basate su copioni definiti, ma su dei canovacci, detti anche scenari, che fornivano unicamente indicazioni sull’azione e sui lazzi (interventi comici slegati dal resto della commedia, inseriti con il solo scopo di far ridere), mentre il resto dello spettacolo era affidato all’improvvisazione. Un altro elemento caratteristico della commedia dell’arte è la presenza di caratteri fissi, ovvero personaggi con le medesime caratteristiche che si ripetono nelle diverse rappresentazioni. In origine, le rappresentazioni erano tenute all’aperto con una scenografia fatta di pochi oggetti.
 
-All’estero era conosciuta come "Commedia italiana". Nella loro formula spettacolare, i comici della Commedia dell’Arte introdussero un elemento nuovo di portata dirompente e rivoluzionaria: la presenza delle donne sul palcoscenico. In un contratto stipulato con un notaio di Roma il 10 ottobre 1564, si ha la prima apparizione documentata di una donna: la "signora Lucrezia Di Siena" ingaggiata da una compagnia che si proponeva di far commedie nel periodo di carnevale, probabilmente un personaggio di elevata cultura in grado di comporre versi e di suonare strumenti. Solo alla fine del secolo le donne avrebbero preso posto a pieno titolo nelle compagnie teatrali.
+All’estero era conosciuta come «Commedia italiana». Nella loro formula spettacolare, i comici della Commedia dell’Arte introdussero un elemento nuovo di portata dirompente e rivoluzionaria: la presenza delle donne sul palcoscenico. In un contratto stipulato con un notaio di Roma il 10 ottobre 1564, si ha la prima apparizione documentata di una donna: la «signora Lucrezia Di Siena» ingaggiata da una compagnia che si proponeva di far commedie nel periodo di carnevale, probabilmente un personaggio di elevata cultura in grado di comporre versi e di suonare strumenti. Solo alla fine del secolo le donne avrebbero preso posto a pieno titolo nelle compagnie teatrali.
 
 La denominazione usata era commedia all’improvviso (o improvvisa), commedia a braccio o commedia degli Zanni.
 
-La commedia dell’arte affonda le sue radici nella tradizione dei giullari e dei saltimbanchi medievali che, in occasione di ricorrenze festive o del carnevale, allietavano corti e piazze con farse, mariazzi (grottesche scenette di vita matrimoniale), "barcellette" (da cui la moderna barzelletta), raccontate e mimate da attori solisti, e con il loro "ridicoloso" modo di parlare, muoversi e vestirsi.
+La commedia dell’arte affonda le sue radici nella tradizione dei giullari e dei saltimbanchi medievali che, in occasione di ricorrenze festive o del carnevale, allietavano corti e piazze con farse, mariazzi (grottesche scenette di vita matrimoniale), «barcellette» (da cui la moderna barzelletta), raccontate e mimate da attori solisti, e con il loro «ridicoloso» modo di parlare, muoversi e vestirsi.
 
-La prima volta che s’incontra la definizione di commedia dell’arte è nel 1750 nella commedia Il teatro comico di Carlo Goldoni. L’autore veneziano parla di quegli attori che recitano "le commedie dell’arte" usando maschere e improvvisando le loro parti. Goldoni usa la parola "arte" nell’accezione di mestiere, professione. Commedia dell’arte dunque come "commedia della professione" o "dei professionisti". […]
-#quelle https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Commedia dell’arte | Wikipedia (it.wikipedia.org) | 2026-11-16 | Text: Voce „Commedia dell'arte“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. November 2026, Version 153400491: https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&action=history). Wörtliche Auszüge, gekürzt ([…]), Apostrophe typografisch vereinheitlicht, sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+La prima volta che s’incontra la definizione di commedia dell’arte è nel 1750 nella commedia Il teatro comico di Carlo Goldoni. L’autore veneziano parla di quegli attori che recitano «le commedie dell’arte» usando maschere e improvvisando le loro parti. Goldoni usa la parola «arte» nell’accezione di mestiere, professione. Commedia dell’arte dunque come «commedia della professione» o «dei professionisti». […]
+#quelle https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Commedia dell’arte | Wikipedia (it.wikipedia.org) | 2026-11-16 | Text: Voce „Commedia dell'arte“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. November 2026, Version 153400491: https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&oldid=153400491, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Commedia_dell'arte&action=history). Wörtliche Auszüge, gekürzt ([…]), Apostrophe und Anführungszeichen («…») typografisch vereinheitlicht, sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
 #pruefstand unchecked
 ?zuordnen | Le parole del teatro: abbina ogni parola alla spiegazione del testo. || Die Wörter des Theaters: Ordne jedem Wort die Erklärung aus dem Text zu.
 canovaccio = schema della storia, senza le battute scritte
@@ -314,7 +314,7 @@ Nei testi di storia trovi spesso il **passato remoto** (_nacque, crebbero, fu uc
 In Geschichtstexten steht oft das **passato remoto** (_nacque, crebbero, fu ucciso_) – in Klasse 11 musst du es nur erkennen.
 
 %übung mittel | Giovanni Falcone e Paolo Borsellino
-#text Giovanni Falcone e Paolo Borsellino (nach Wikipedia, bearbeitet)
+#text Giovanni Falcone e Paolo Borsellino (da Wikipedia, adattato)
 Giovanni Falcone nacque a Palermo il 18 maggio 1939, Paolo Borsellino il 19 gennaio 1940. Tutti e due crebbero nella Kalsa, un quartiere popolare di Palermo, dove vivevano anche molti futuri mafiosi. Si conobbero da ragazzi, durante le partite di calcio nel quartiere; si ritrovarono poi all’università, dove studiarono giurisprudenza, e infine nella magistratura.
 
 Nel novembre 1983 il giudice Antonino Caponnetto formò una squadra di quattro magistrati, il cosiddetto «pool antimafia», che doveva occuparsi soltanto delle indagini sulla mafia. Ne facevano parte anche Falcone e Borsellino. Lavorare in squadra permetteva di condividere le informazioni e di ridurre i rischi per ogni singolo magistrato.
@@ -367,7 +367,7 @@ morirono = morire
 ! Molte forme irregolari del passato remoto cambiano la radice: crescere → crebbero, nascere → nacque, conoscere → conobbero, uccidere → uccise. || Viele unregelmäßige Formen verändern den Stamm: crescere → crebbero, nascere → nacque, conoscere → conobbero, uccidere → uccise.
 
 %übung mittel | Libera: i beni confiscati vanno riutilizzati
-#text Libera. Associazioni, nomi e numeri contro le mafie (nach Wikipedia, bearbeitet)
+#text Libera. Associazioni, nomi e numeri contro le mafie (da Wikipedia, adattato)
 «Libera. Associazioni, nomi e numeri contro le mafie» è un’associazione fondata il 25 marzo 1995 e presieduta da don Luigi Ciotti. Vuole spingere la società civile a impegnarsi contro la criminalità organizzata e a costruire una comunità alternativa alle mafie. Libera coordina oltre 1600 associazioni, cooperative e gruppi in Italia e nel mondo; circa 4500 scuole partecipano ai suoi percorsi di educazione alla legalità.
 
 La prima iniziativa di Libera è stata la raccolta di un milione di firme per una proposta di legge: i beni confiscati alle mafie dovevano essere riutilizzati per scopi sociali. La proposta è diventata legge il 7 marzo 1996 (legge n. 109).
@@ -408,7 +408,7 @@ La cultura della legalità deve essere promossa anche nelle scuole. → La cultu
 ! Il participio concorda con il soggetto: i beni → riutilizzati, la memoria → mantenuta, la cultura → promossa. || Das Partizip richtet sich nach dem Subjekt.
 
 %übung schwer | Un discorso per la nostra aula
-#text Giovanni Falcone e Paolo Borsellino (nach Wikipedia, bearbeitet)
+#text Giovanni Falcone e Paolo Borsellino (da Wikipedia, adattato)
 Giovanni Falcone nacque a Palermo il 18 maggio 1939, Paolo Borsellino il 19 gennaio 1940. Tutti e due crebbero nella Kalsa, un quartiere popolare di Palermo, dove vivevano anche molti futuri mafiosi. Si conobbero da ragazzi, durante le partite di calcio nel quartiere; si ritrovarono poi all’università, dove studiarono giurisprudenza, e infine nella magistratura.
 
 Nel novembre 1983 il giudice Antonino Caponnetto formò una squadra di quattro magistrati, il cosiddetto «pool antimafia», che doveva occuparsi soltanto delle indagini sulla mafia. Ne facevano parte anche Falcone e Borsellino. Lavorare in squadra permetteva di condividere le informazioni e di ridurre i rischi per ogni singolo magistrato.
@@ -432,7 +432,7 @@ Zeilen: 12
 @mehr arte
 ## Build 18 (K16-13): Stellungnahme zu einem Film in einem Blog (LehrplanPLUS It11, Schreiben). Lesetext: Handlung nach it.wikipedia; die Szenen zeigt die Lehrkraft selbst (keine Filmausschnitte, keine Dialoge im Repo).
 %übung schwer | Recensione per il blog della classe
-#text Nuovo Cinema Paradiso (nach Wikipedia, bearbeitet)
+#text Nuovo Cinema Paradiso (da Wikipedia, adattato)
 «Nuovo Cinema Paradiso» è un film del 1988 scritto e diretto da Giuseppe Tornatore; la colonna sonora è di Ennio Morricone. Il film ha vinto molti premi, tra cui il Grand Prix Speciale della Giuria al Festival di Cannes del 1989 e il Premio Oscar per il miglior film straniero nel 1990. È considerato uno dei film più importanti nella storia del cinema italiano.
 
 Roma, fine degli anni Ottanta. Salvatore Di Vita è un regista famoso che circa trent’anni prima ha lasciato Giancaldo, il suo paese in Sicilia, e non ci è mai tornato. Una sera viene a sapere che è morto un certo Alfredo. Quella notte Salvatore non riesce a dormire e ripensa alla sua giovinezza.

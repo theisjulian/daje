@@ -48,7 +48,7 @@
    "id": "q1",
    "prompt": "Correggi i nove errori.",
    "promptHelp": "Korrigiere die neun Fehler.",
-   "explanation": "„sich bedanken“ = ringraziare qualcuno; „sich ereignen“ = succedere; „sich ändern“ = cambiare: senza pronome riflessivo! accorgersi **di** qualcosa.",
+   "explanation": "«sich bedanken» = ringraziare qualcuno; «sich ereignen» = succedere; «sich ändern» = cambiare: senza pronome riflessivo! accorgersi **di** qualcosa.",
    "explanationHelp": "ringraziare, succedere, cambiare: ohne Reflexivpronomen! accorgersi di.",
    "type": "error_correction",
    "text": "Ieri mi [[g1]] svegliato tardi.\nGiulia si è [[g2]] a Bologna.\nVorrei [[g3]] per il vostro aiuto.\nChe cosa [[g4]] ieri sera?\nNegli ultimi anni il clima [[g5]] molto.\nLuca e Sara [[g6]] conosciuti in vacanza.\nNon mi sono accorta [[g7]].\nStamattina mi [[g8]] dovuto alzare prestissimo.\nMio fratello [[g9]] Davide.",

@@ -122,22 +122,22 @@ Dopo aver fatto i compiti, Luca ha guardato una serie. → … | Fatti i compiti
 ! Il participio concorda: con l’oggetto (chiusa la porta, fatti i compiti) o, con i verbi con essere, con il soggetto (arrivati, tornata). || Das Partizip richtet sich nach dem Objekt (chiusa la porta) oder, bei Verben mit essere, nach dem Subjekt (arrivati, tornata).
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parti in ordine: „Obwohl sie sehr müde waren, haben die Jugendlichen das Projekt beendet.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Metti le parti in ordine: «Obwohl sie sehr müde waren, haben die Jugendlichen das Projekt beendet.» || Bringe die Teile in die richtige Reihenfolge.
 Pur essendo
 molto stanchi,
 i ragazzi hanno finito
 il progetto.
-?ordnen | Metti le parti in ordine: „Da ich ihn schon gesehen habe, will ich diesen Film nicht noch einmal sehen.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Metti le parti in ordine: «Da ich ihn schon gesehen habe, will ich diesen Film nicht noch einmal sehen.» || Bringe die Teile in die richtige Reihenfolge.
 Avendolo
 già visto,
 non voglio
 rivedere quel film.
-?ordnen | Metti le parti in ordine: „Nachdem das Spiel zu Ende war, sind die Fans nach Hause gegangen.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Metti le parti in ordine: «Nachdem das Spiel zu Ende war, sind die Fans nach Hause gegangen.» || Bringe die Teile in die richtige Reihenfolge.
 Finita
 la partita,
 i tifosi
 sono tornati a casa.
-?ordnen | Metti le parti in ordine: „Eine Fremdsprache lernt man besser, wenn man sie jeden Tag spricht.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Metti le parti in ordine: «Eine Fremdsprache lernt man besser, wenn man sie jeden Tag spricht.» || Bringe die Teile in die richtige Reihenfolge.
 Una lingua straniera
 si impara meglio
 parlandola
@@ -292,22 +292,22 @@ Non [la] sopporto più, questa canzone!
 ! Dislocazione: il pronome riprende il nome (la musica → la, a Matteo → gli, di soldi → ne, a casa di Sara → ci). || Dislocazione: Das Pronomen nimmt das Nomen wieder auf.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parti in ordine: „Es war die Lehrerin, die den Ausflug nach Turin vorgeschlagen hat.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Metti le parti in ordine: «Es war die Lehrerin, die den Ausflug nach Turin vorgeschlagen hat.» || Bringe die Teile in die richtige Reihenfolge.
 È stata
 la professoressa
 a proporre
 la gita a Torino.
-?ordnen | Metti le parti in ordine: „Es sind die jungen Leute, die mehr Aufmerksamkeit für das Klima fordern.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Metti le parti in ordine: «Es sind die jungen Leute, die mehr Aufmerksamkeit für das Klima fordern.» || Bringe die Teile in die richtige Reihenfolge.
 Sono
 i giovani
 che chiedono
 più attenzione per il clima.
-?ordnen | Metti le parti in ordine: „Die Fahrkarte habe ich schon im Internet gekauft.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Metti le parti in ordine: «Die Fahrkarte habe ich schon im Internet gekauft.» || Bringe die Teile in die richtige Reihenfolge.
 Il biglietto,
 l’ho
 già comprato
 su Internet.
-?ordnen | Metti le parti in ordine: „Deshalb benutze ich die sozialen Netzwerke nicht mehr.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Metti le parti in ordine: «Deshalb benutze ich die sozialen Netzwerke nicht mehr.» || Bringe die Teile in die richtige Reihenfolge.
 È per questo
 che non uso
 più
@@ -325,7 +325,7 @@ Siete voi che [devono=>dovete] scusarvi.
 [Che=>Quello che/Ciò che] mi piace di questa città è il mare.
 Di questo problema, [lo=>ne] parliamo domani.
 A Sara, [la=>le] ho regalato un libro.
-! Attenzione: „Was mir gefällt“ = Quello che mi piace (non solo che). || Achtung: „Was mir gefällt“ = Quello che mi piace (nicht nur che).
+! Attenzione: «Was mir gefällt» = Quello che mi piace (non solo che). || Achtung: „Was mir gefällt“ = Quello che mi piace (nicht nur che).
 
 %übung schwer | Dillo con più forza
 ?ergaenzen | Trasforma. (a) = È stato/-a … / Sono stati/-e … a + infinito · (d) = dislocazione a sinistra con il pronome. || Forme um. (a) = È stato/-a … a + Infinitiv · (d) = dislocazione nach links mit Pronomen.

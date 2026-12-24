@@ -164,3 +164,22 @@ Inhaberregel: nur echte Audios/Videos, die wir verwenden dürfen, nur verlinken;
 | it-b2-gov-norcia-basilica | https://www.governo.it/it/articolo/riapertura-della-basilica-di-san-benedetto-norcia-il-videomessaggio-del-presidente-meloni (31.10.2025) | 266 | ≈ 2–2,5 min |
 
 Nicht geprüft (YouTube im Arbeitsnetz gesperrt): Videolänge und ob die gesprochene Fassung wörtlich dem veröffentlichten Text entspricht → `reviewStatus: 'unchecked'`, Hinweis in `reviewNotes`. Der Wortlaut liegt für den Belegtest in `portal/tests/fixtures/governo-wortlaut.json` (nicht ausgeliefert).
+
+## Build 22 · Korrektur Oberstufe Kl. 11–13 nach der Nachprüfung von Build 21 (24.12.2026)
+
+Abgerufen am 24.12.2026. storia.camera.it ist ab Build 22 freigegeben (User-Agent „daje-lizenzpruefung/1.0 (Bildungs-App)“).
+it.wikipedia antwortete in dieser Runde mit HTTP 429; der Itanglese-Text (102) stammt aus dem in der Nachprüfung am selben Tag
+abgerufenen Wikitext von oldid 152791016 (dieselbe Version wie 182), it.wikisource war erreichbar (Seite 132 von „Vita dei campi.djvu“ gegengeprüft).
+
+| Paket(e) | Quelle | Lizenz | Art der Nutzung |
+|---|---|---|---|
+| g-daje-b1b2-102 | it.wikipedia „Itanglese“, oldid 152791016 (06.10.2026), **nur Abschnitt „Dibattito“** | CC BY-SA 4.0 | wörtliche Auszüge, gekürzt ([…]); Lückentext (Infinitiv statt Verbform); Aufzählung als Gedankenstriche, “…”/"…" → «…»; nach der letzten Kürzung „secondo“ → „Secondo“ und Satz nach „ambiti“ beendet. Ersetzt den eigenen Crusca-Text (Doppelung mit b1b2-161, Kl. 11). Keine Überschneidung mit 182 (Einleitung, „Manifestazioni del fenomeno“) |
+| g-daje-b1b2-128 | it.wikisource „Vita dei campi (1881)/Cavalleria rusticana“, Version 3861426 | gemeinfrei (Giovanni Verga † 1922) | Fortsetzung der Novelle (S. 131–133) von „Di faccia a compare Alfio …“ bis „… non parlava d’altro.“, wörtlich, ungekürzt; Lückentext; beginnt kurz nach dem Auszug in 097 (097 endet mit „… quando passava.“; dazwischen nur „— Voglio fargliela … borbottava.“), keine Überschneidung |
+| g-it13-scrittura-s4 | **Atti parlamentari, Camera dei deputati, Legislatura XXVII, 1ª sessione, Discussioni, tornata di venerdì 30 maggio 1924, S. 57–60 und 64**, Scan https://storia.camera.it/regno/lavori/leg27/sed004.pdf | gemeinfrei (amtliches Werk / Autor † 1924) | ausgewählte Stellen, wörtlich, gekürzt ([…]); **Wort für Wort am Scan abgeglichen**; Schreibweise und Zeichensetzung des Protokolls (perchè, poichè, sè, contradditorio, „ha dimostrato, di“); Zwischenrufe wie im Protokoll; neu der zusammenhängende Abschnitt „A rinforzare tale proposito …“ bis „… anche se ad esso il consenso mancasse.“ |
+| g-it13-scrittura-s4 (Vergleich) | it.wikisource, Version 3710903 | gemeinfrei | nur noch zweitrangig genannt: weicht vom Protokoll ab (Kommas „o, per meglio dire,“ / „a priori che,“ / „possano esporre, in contraddittorio“ / „veramente, rovinate“, „dico:“ statt „dico;“, „governo“ statt „Governo“, „perché/poiché/sé“) und lässt „Molto danno avevano fatto le dominazioni straniere.“ ohne Kennzeichnung aus |
+| g-it13-scrittura-s4 (Premessa) | it.wikipedia „Giacomo Matteotti“, oldid 153761914 (10.12.2026) | CC BY-SA 4.0 | **nach Wikipedia bearbeitet**: ein Satz teilweise wörtlich übernommen, gekürzt (statt „in eigenen Worten“); Kennzeichnung im Text „Premessa (da Wikipedia, adattata)“ |
+
+Sonst nur Typografie: In den italienischen Lesetitel-Zusätzen der Kl. 11–13 „(nach Wikipedia, bearbeitet)“ → „(da Wikipedia, adattato)“,
+„(Wikipedia, gekürzt)“ → „(da Wikipedia, ridotto)“, „(gekürzt)“ → „(testo ridotto)“ (Quellenzeilen unverändert deutsch). In Kl. 11 deutsche/gerade
+Anführungszeichen in italienischen Feldern → «…» (auch in den Lesetexten „Commedia dell’arte“, „Valle dei Templi“, „Siti UNESCO“; Zitierzeilen
+nennen jetzt „Apostrophe und Anführungszeichen («…») typografisch vereinheitlicht“).

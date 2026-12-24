@@ -48,7 +48,7 @@
    "id": "q1",
    "prompt": "Correggi i nove errori.",
    "promptHelp": "Korrigiere die neun Fehler.",
-   "explanation": "„man“ non è «uomo»! Con oggetto plurale il verbo va al plurale (si vedono le montagne); senza oggetto al singolare (non si lavora); con un aggettivo il plurale (si è contenti).",
+   "explanation": "«man» non è «uomo»! Con oggetto plurale il verbo va al plurale (si vedono le montagne); senza oggetto al singolare (non si lavora); con un aggettivo il plurale (si è contenti).",
    "explanationHelp": "„man“ heißt nicht „uomo“! Mit Objekt im Plural steht das Verb im Plural (si vedono le montagne), ohne Objekt im Singular (non si lavora); ein Adjektiv steht im Plural (si è contenti).",
    "type": "error_correction",
    "text": "In questo negozio si [[g1]] scarpe sportive.\nQuando si è [[g2]], si hanno molti sogni.\nIn vacanza [[g3]] alza tardi.\nDa qui si [[g4]] le montagne.\nIn Italia si [[g5]] molto caffè.\nLa domenica non si [[g6]].\nQuando si è [[g7]], tutto sembra più facile.\nAl mercato si [[g8]] prodotti locali.\n[[g9]] dice che questo film sia bellissimo.",

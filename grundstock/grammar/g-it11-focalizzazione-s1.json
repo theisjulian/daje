@@ -48,7 +48,7 @@
    "id": "q1",
    "prompt": "In ogni frase c’è un errore. Correggilo.",
    "promptHelp": "In jedem Satz steckt ein Fehler. Korrigiere ihn.",
-   "explanation": "Attenzione: „Was mir gefällt“ = Quello che mi piace (non solo che).",
+   "explanation": "Attenzione: «Was mir gefällt» = Quello che mi piace (non solo che).",
    "explanationHelp": "Achtung: „Was mir gefällt“ = Quello che mi piace (nicht nur che).",
    "type": "error_correction",
    "text": "Sono io che [[g1]] il conto.\n[[g2]] i tuoi amici che hanno telefonato.\nÈ stato Luca [[g3]] dirmelo.\nLe foto, le ho [[g4]] sul profilo della classe.\n[[g5]] Giulia a organizzare tutto.\nÈ [[g6]] che non sono venuto.\nSiete voi che [[g7]] scusarvi.\n[[g8]] mi piace di questa città è il mare.\nDi questo problema, [[g9]] parliamo domani.\nA Sara, [[g10]] ho regalato un libro.",

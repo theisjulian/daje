@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-128",
- "title": "Cavalleria rusticana: passato remoto o imperfetto?",
+ "title": "Cavalleria rusticana, il seguito: passato remoto o imperfetto?",
  "language": "it",
  "level": "B2",
- "description": "Passato remoto: uso produttivo · Cavalleria rusticana: passato remoto o imperfetto? · livello difficile.",
+ "description": "Passato remoto: uso produttivo · Cavalleria rusticana, il seguito: passato remoto o imperfetto? · livello difficile.",
  "topics": [
   "Passato remoto: uso produttivo",
   "Grammatik"
@@ -21,7 +21,7 @@
    "kind": "external",
    "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426",
    "rights": "cleared",
-   "citation": "Text: Giovanni Verga, „Cavalleria rusticana“, aus: Vita dei campi (Novellensammlung), Ausgabe von 1881 nach dem Digitalisat „Vita dei campi.djvu“. Textgrundlage: Wikisource (it.wikisource.org), Version 3861426: https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426, abgerufen am 24.12.2026. Gemeinfrei: Giovanni Verga ist 1922 gestorben (mehr als 70 Jahre). Anfang der Novelle bis zum ersten Satz von „La gnà Lola si maritò …“, wörtlich; als Lückentext: die Verbformen in den Lücken sind durch den Infinitiv ersetzt. Schreibweise der Ausgabe von 1881 beibehalten, Apostrophe und Auslassungspunkte typografisch vereinheitlicht.",
+   "citation": "Text: Giovanni Verga, „Cavalleria rusticana“, aus: Vita dei campi (Novellensammlung), Ausgabe von 1881 nach dem Digitalisat „Vita dei campi.djvu“. Textgrundlage: Wikisource (it.wikisource.org), Version 3861426: https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426, abgerufen am 24.12.2026. Gemeinfrei: Giovanni Verga ist 1922 gestorben (mehr als 70 Jahre). Fortsetzung der Novelle (S. 131–133 der Ausgabe) von „Di faccia a compare Alfio …“ bis „… che tutto il vicinato non parlava d’altro.“, wörtlich und ungekürzt; beginnt kurz nach dem Auszug in g-daje-b1b2-097 (keine Überschneidung); als Lückentext: die Verbformen in den Lücken sind durch den Infinitiv ersetzt. Schreibweise der Ausgabe von 1881 beibehalten, Apostrophe und Auslassungspunkte typografisch vereinheitlicht.",
    "meta": {
     "url": "https://it.wikisource.org/w/index.php?title=Vita_dei_campi_(1881)/Cavalleria_rusticana&oldid=3861426",
     "author": "Giovanni Verga (1840–1922)",
@@ -60,110 +60,107 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa l’inizio della novella di Giovanni Verga con le forme dei verbi tra parentesi. Decidi tu: passato remoto per i fatti che fanno avanzare la storia, imperfetto per le abitudini, lo sfondo e gli stati d’animo. Verga scrive «nè», «chè», «s’imbattè»: è la grafia del 1881.\nParole utili: gnà = signora · pavoneggiarsi = mostrarsi con orgoglio · si era fatta sposa = si era fidanzata · sfogarsi = liberarsi della rabbia · imbattersi in = incontrare per caso · maritarsi = sposarsi · ballatoio = balcone · facemu cuntu ca chioppi e scampau (siciliano) = facciamo conto che è piovuto e ha smesso",
-   "promptHelp": "Ergänze den Anfang von Giovanni Vergas Novelle mit den Formen der Verben in Klammern. Du entscheidest: passato remoto für Ereignisse, die die Geschichte voranbringen, imperfetto für Gewohnheiten, Hintergrund und Gefühlslagen. Verga schreibt „nè“, „chè“, „s’imbattè“ – so schrieb man 1881.",
-   "text": "Turiddu Macca, il figlio della gnà Nunzia, come [[g1]] (tornare) da fare il soldato, ogni domenica si [[g2]] (pavoneggiare) in piazza coll’uniforme da bersagliere e il berretto rosso, che sembrava quella della buona ventura, quando mette su banco colla gabbia dei canarini. Le ragazze se lo rubavano cogli occhi, mentre [[g3]] (andare) a messa col naso dentro la mantellina, e i monelli gli ronzavano attorno come le mosche. Egli aveva portato anche una pipa col re a cavallo che pareva vivo, e accendeva gli zolfanelli sul dietro dei calzoni, levando la gamba, come se desse una pedata. Ma con tutto ciò Lola di massaro Angelo non si era fatta vedere nè alla messa, nè sul ballatoio, chè si era fatta sposa con uno di Licodia, il quale faceva il carrettiere e aveva quattro muli di Sortino in stalla. Dapprima Turiddu come lo [[g4]] (sapere), santo diavolone! voleva trargli fuori le budella della pancia, voleva trargli, a quel di Licodia! però non ne [[g5]] (fare) nulla, e si [[g6]] (sfogare) coll’andare a cantare tutte le canzoni di sdegno che [[g7]] (sapere) sotto la finestra della bella.\n\n— Che non ha nulla da fare Turiddu della gnà Nunzia, dicevano i vicini, che passa la notte a cantare come una passera solitaria?\n\nFinalmente [[g8]] (imbattersi) in Lola che tornava dal viaggio alla Madonna del Pericolo, e al vederlo, non si fece nè bianca nè rossa quasi non fosse stato fatto suo.\n\n— Beato chi vi vede! le [[g9]] (dire).\n\n— Oh, compare Turiddu, me l’avevano detto che siete tornato al primo del mese.\n\n— A me mi hanno detto delle altre cose ancora! [[g10]] (rispondere) lui. Che è vero che vi maritate con compare Alfio, il carrettiere?\n\n— Se c’è la volontà di Dio! rispose Lola tirandosi sul mento le due cocche del fazzoletto.\n\n— La volontà di Dio la fate col tira e molla come vi torna conto! E la volontà di Dio fu che dovevo tornare da tanto lontano per trovare ste belle notizie, gnà Lola!\n\nIl poveraccio tentava di fare ancora il bravo, ma la voce gli si era fatta rocca; ed egli andava dietro alla ragazza dondolandosi colla nappa del berretto che gli ballava di qua e di là sulle spalle. A lei, in coscienza, rincresceva di vederlo così col viso lungo, però non aveva cuore di lusingarlo con belle parole.\n\n— Sentite, compare Turiddu, gli disse alfine, lasciatemi raggiungere le mie compagne. Che direbbero in paese se mi vedessero con voi?…\n\n— È giusto, rispose Turiddu; ora che sposate compare Alfio, che ci ha quattro muli in stalla, non bisogna farla chiacchierare la gente. Mia madre invece, poveretta, la [[g11]] (dovere) vendere la nostra mula baia, e quel pezzetto di vigna sullo stradone, nel tempo ch’ero soldato. [[g12]] (passare) quel tempo che Berta filava, e voi non ci pensate più al tempo in cui ci parlavamo dalla finestra sul cortile, e mi [[g13]] (regalare) quel fazzoletto, prima d’andarmene, che Dio sa quante lacrime ci ho pianto dentro nell’andar via lontano tanto che si perdeva persino il nome del nostro paese. Ora addio, gnà Lola, facemu cuntu ca chioppi e scampau, e la nostra amicizia finiu.\n\nLa gnà Lola si [[g14]] (maritare) col carrettiere; e la domenica si [[g15]] (mettere) sul ballatoio, colle mani sul ventre per far vedere tutti i grossi anelli d’oro che le aveva regalati suo marito.",
+   "prompt": "Continua a leggere la novella di Giovanni Verga: dopo il matrimonio di Lola con compare Alfio, Turiddu corteggia Santa, la figlia di massaro Cola, che abita di fronte. Completa il testo con le forme dei verbi tra parentesi. Decidi tu: passato remoto per i fatti che fanno avanzare la storia, imperfetto per lo sfondo, le situazioni che durano e gli stati d’animo. Dove sono possibili tutti e due i tempi, valgono tutti e due. Verga scrive «Perchè», «nè», «chè», «potè», «poichè»: è la grafia del 1881.\nParole utili: massaro = contadino benestante · vignaiuolo = chi coltiva la vigna · tanto disse e tanto fece = insistette tanto · camparo = guardiano dei campi · bazzicare = frequentare spesso · ste = queste · re di corona = re vero (qui: uomo ricco e importante) · racinedda (siciliano) = uva · ceppo = pezzo di legno · le chiacchiere non ne affastellano sarmenti = (proverbio) con le chiacchiere il lavoro non si fa · torcere il muso = mostrarsi scontento · uscio = porta di casa",
+   "promptHelp": "Lies Giovanni Vergas Novelle weiter: Nach Lolas Hochzeit mit compare Alfio macht Turiddu Santa den Hof, der Tochter von massaro Cola, die gegenüber wohnt. Ergänze den Text mit den Formen der Verben in Klammern. Du entscheidest: passato remoto für Ereignisse, die die Geschichte voranbringen, imperfetto für Hintergrund, länger andauernde Situationen und Gefühlslagen. Wo beide Zeiten möglich sind, zählen beide. Verga schreibt „Perchè“, „nè“, „chè“, „potè“, „poichè“ – so schrieb man 1881.",
+   "text": "Di faccia a compare Alfio ci [[g1]] (stare) massaro Cola, il vignaiuolo, il quale [[g2]] (essere) ricco come un maiale, dicevano, e aveva una figliuola in casa. Turiddu tanto [[g3]] (dire) e tanto [[g4]] (fare) che [[g5]] (entrare) camparo da massaro Cola, e [[g6]] (cominciare) a bazzicare per la casa e a dire le paroline dolci alla ragazza.\n\n— Perchè non andate a dirle alla gnà Lola ste belle cose? [[g7]] (rispondere) Santa.\n\n— La gnà Lola è una signorona! La gnà Lola ha sposato un re di corona, ora!\n\n— Io non me li merito i re di corona.\n\n— Voi ne valete cento delle Lole, e conosco uno che non guarderebbe la gnà Lola, nè il suo santo, quando ci siete voi, chè la gnà Lola, non è degna di portarvi le scarpe, non è degna.\n\n— La volpe quando all’uva non potè arrivare…\n\n— Disse: come sei bella, racinedda mia!\n\n— Ohè! quelle mani, compare Turiddu.\n\n— Avete paura che vi mangi?\n\n— Paura non ho nè di voi, nè del vostro Dio.\n\n— Eh! vostra madre era di Licodia, lo sappiamo! Avete il sangue rissoso! Uh! che vi mangerei cogli occhi.\n\n— Mangiatemi pure cogli occhi, che briciole non ne faremo; ma intanto tiratemi su quel fascio.\n\n— Per voi tirerei su tutta la casa, tirerei!\n\nElla, per non farsi rossa, gli [[g8]] (tirare) un ceppo che [[g9]] (avere) sottomano, e non lo [[g10]] (cogliere) per miracolo.\n\n— Spicciamoci, che le chiacchiere non ne affastellano sarmenti.\n\n— Se fossi ricco, vorrei cercarmi una moglie come voi, gnà Santa.\n\n— Io non sposerò un re di corona come la gnà Lola, ma la mia dote ce l’ho anch’io, quando il Signore mi manderà qualcheduno.\n\n— Lo sappiamo che siete ricca, lo sappiamo!\n\n— Se lo sapete allora spicciatevi, chè il babbo sta per venire, e non vorrei farmi trovare nel cortile.\n\nIl babbo [[g11]] (cominciare) a torcere il muso, ma la ragazza [[g12]] (fingere) di non accorgersi, poichè la nappa del berretto del bersagliere gli aveva fatto il solletico dentro il cuore, e le ballava sempre dinanzi gli occhi. Come il babbo [[g13]] (mettere) Turiddu fuori dell’uscio, la figliuola gli [[g14]] (aprire) la finestra, e [[g15]] (stare) a chiacchierare con lui tutta la sera, che tutto il vicinato non parlava d’altro.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "tornò"
+      "stava"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "pavoneggiava"
+      "era"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "andavano"
+      "disse"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "seppe"
+      "fece"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "fece"
+      "entrò"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "sfogò",
-      "sfogava"
+      "cominciò"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "sapeva"
+      "rispondeva",
+      "rispose"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "s’imbattè",
-      "s’imbatté",
-      "si imbattè",
-      "si imbatté"
+      "tirò"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "disse"
+      "aveva"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "rispose"
+      "colse"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "dovette",
-      "dovè",
-      "dové"
+      "cominciava",
+      "cominciò"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "Passò",
-      "passò"
+      "fingeva",
+      "finse"
      ]
     },
     {
      "id": "g13",
      "acceptedAnswers": [
-      "regalaste"
+      "mise"
      ]
     },
     {
      "id": "g14",
      "acceptedAnswers": [
-      "maritò"
+      "aprì"
      ]
     },
     {
      "id": "g15",
      "acceptedAnswers": [
-      "metteva"
+      "stava",
+      "stette"
      ]
     }
    ],
-   "explanation": "Passato remoto: azioni singole, una dopo l’altra (tornò, seppe, fece, s’imbattè, disse, rispose, dovette, passò, regalaste, si maritò). Imperfetto: abitudini (ogni domenica si pavoneggiava; la domenica si metteva), azioni in corso (mentre andavano) e stati (sapeva). Attenzione al verbo sapere: «come lo seppe» = quando lo venne a sapere; «che sapeva» = che conosceva. Per «si sfogò» va bene anche «si sfogava», se lo intendi come abitudine (ogni notte).",
-   "explanationHelp": "Passato remoto: einzelne Handlungen nacheinander. Imperfetto: Gewohnheiten („ogni domenica“, „la domenica“), laufende Handlungen („mentre“) und Zustände. Beim Verb sapere: „seppe“ = erfuhr, „sapeva“ = wusste/kannte. Bei „si sfogò“ zählt auch „si sfogava“ (als Gewohnheit verstanden)."
+   "explanation": "Imperfetto per lo sfondo: dove abita massaro Cola (ci stava), com’è (era ricco), che cosa ha in mano Santa (che aveva sottomano). Passato remoto per i fatti che fanno avanzare la storia, uno dopo l’altro: tanto disse e tanto fece che entrò camparo e cominciò a bazzicare; gli tirò un ceppo e non lo colse; come (= appena) il babbo mise Turiddu fuori, la figliuola gli aprì la finestra. Verga usa l’imperfetto anche per ciò che si ripete o dura: rispondeva Santa (più volte), il babbo cominciava a torcere il muso, la ragazza fingeva di non accorgersi, stava a chiacchierare tutta la sera. Qui vale anche il passato remoto (rispose, cominciò, finse, stette), se racconti un solo momento.",
+   "explanationHelp": "Imperfetto für den Hintergrund: wo massaro Cola wohnt, wie er ist, was Santa zur Hand hat. Passato remoto für Ereignisse, die die Geschichte voranbringen: disse, fece, entrò, cominciò, tirò, colse, mise, aprì („come“ = sobald). Verga nimmt das imperfetto auch für Wiederholtes und länger Andauerndes (rispondeva, cominciava, fingeva, stava a chiacchierare tutta la sera). Dort zählt auch das passato remoto (rispose, cominciò, finse, stette), wenn du einen einzelnen Moment erzählst."
   }
  ],
  "reviewStatus": "unchecked"

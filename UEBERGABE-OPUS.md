@@ -1232,3 +1232,32 @@ b1b2-Pakete haben keine txt-Quelle: direkt im JSON geändert (`gpt_import.py` w�
 - **UI:** Hinweis am Link-Player neu formuliert (ohne „BBC, NPR, TED“; „Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.“), eigener „Keine Mitschrift“-Satz für Link-Pakete; i18n in `werkzeuge/i18n/rows_b8hoeren21.py`.
 - **Belege:** wörtlich wie auf governo.it, nur gerade Apostrophe typografisch (’) wie im übrigen Bestand (Regel aus uebung.e2e „typografische Apostrophe“); `citation` behält die Originaltitel.
 - **Tests:** `portal/tests/hoeren21.test.cjs` (in `npm test`: Range-Logik des Service Workers, Pakete, Belege gegen den hinterlegten Wortlaut `tests/fixtures/governo-wortlaut.json`), `offline.e2e.cjs` zwei neue Schritte (offline: Audio vorab gespeichert, `Range: bytes=0-1023` → 206 mit richtigen Kopfzeilen, Suffix/offenes Ende/416, `<audio>` erreicht readyState ≥ 2 und springt; ohne versionen.json: erste Teilanfrage lädt die Datei einmal ganz und speichert sie). `uebung.e2e.cjs` Schritt LP-9 trägt jetzt selbst eine Antwort ein (vorher hing er zufällig am Zustand aus Schritt LP-5, der durch die neuen Pakete eine andere Übung trifft).
+
+### 7k-b22-korrektur · Build 22: Korrektur Oberstufe Kl. 11–13 nach der Nachprüfung von Build 21 (24.12.2026)
+Grundlage: `runde22/nachpruefung-b21-oberstufe.md` (N22-01 … N22-21). IDs unverändert, alle geänderten Pakete `reviewStatus: unchecked`.
+Quellen: `uebergabe/QUELLEN-LIZENZEN.md` (Build 22). Test: `portal/tests/korrektur22.test.cjs` (in `npm test`).
+- **N22-01** 102: neuer echter Text – it.wikipedia „Itanglese“ (oldid 152791016), **nur Abschnitt „Dibattito“** (182 nutzt Einleitung und
+  „Manifestazioni“); 10 Lücken mit echten Kontexten (sostiene che sia/è, evidenzia come stia/sta, sebbene affidino, benché sia, che ritiene/adotta,
+  sarebbe meglio, secondo la sua tesi costituirebbe/costituisce). Titel „Itanglese: il dibattito“. Test: kein Satz von 102 in einem Paket eines
+  anderen Jahrgangs (und nicht in 161/182). N22-14 entfällt damit („(cambiare)“ gibt es nicht mehr).
+- **N22-02/-03** Ablenker 184 g5 `sarebbe|fosse|era`, g7 `conserverebbe|conservasse|conservava`, 190 g3 `significherebbe|significasse|significava`.
+- **N22-04** 184 und 190 mit eigener Erklärung (nur Formen der eigenen Hälfte; Test prüft jedes Beispiel gegen Text/Lösungen). **N22-20** „che esca“.
+- **N22-05** steht „si“ vor der Lücke (169, 171), zählt die Form mit und ohne „si“; Hinweis in der Aufgabe. 128 hat keine solchen Lücken mehr.
+- **N22-06** 128 = Fortsetzung der Novelle (Wikisource 3861426, S. 131–133, „Di faccia a compare Alfio …“ bis „… non parlava d’altro.“), 15 Lücken;
+  wo Verga imperfetto schreibt, aber auch passato remoto geht (rispondeva/rispose, cominciava/cominciò, fingeva/finse, stava/stette), zählen beide.
+- **N22-07** 182 q2 rechts nur die Verben. **N22-17** 097: „Non contraddire i fatti del brano; pensieri e piccoli gesti li puoi immaginare.“
+- **N22-08 Matteotti (s4)**: Auszug Wort für Wort mit dem amtlichen Protokoll abgeglichen (storia.camera.it `leg27/sed004.pdf`, S. 57–60, 64)
+  und darauf umgestellt: Wikisource wich ab (Kommas „o, per meglio dire,“ · „a priori che,“ · „possano esporre, in contraddittorio“ ·
+  „veramente, rovinate“, „dico:“ statt „dico;“, „governo“, modernisierte Akzente) und ließ „Molto danno avevano fatto le dominazioni straniere.“
+  stillschweigend aus. Jetzt Schreibweise des Protokolls (perchè, poichè, sè, contradditorio, „ha dimostrato, di“), neu der zusammenhängende Teil
+  „A rinforzare tale proposito …“ mit Zwischenrufen (Vi scotta la milizia!, Presidente: si attenga all’argomento, E le guardie rosse?) –
+  ≈ 700 Wörter (eA „circa 600–700“). Muster (B.1–B.3) angepasst; N22-09 („elezione della maggioranza“ raus), N22-10 („convalida“ raus),
+  N22-11 (Premessa „da Wikipedia, adattata“, Quellenzeile „nach Wikipedia bearbeitet, teilweise wörtlich“), N22-12 (Länge), N22-13
+  („estrema sinistra“ = Sitzordnung, keine Parteizuordnung). Bleibt `unchecked`, aber nicht mehr Arbeitsfassung-bedürftig.
+- **N22-15** neue Direktive `#lehrplan-übung` in `werkzeuge/grammatik.py` (Lehrplanbezug je Übung) → s2 „Sachtexte vergleichen, Quellenkritik“.
+  **N22-16** q5 „per quasi ogni misura della vetta“, Muster „il dato più recente (dicembre 2025)“.
+- **N22-18** Deutsch im italienischen Text (nur Kl. 11–13): Lesetitel „(nach Wikipedia, bearbeitet)“ → „(da Wikipedia, adattato)“, „(Wikipedia,
+  gekürzt)“ → „(da Wikipedia, ridotto)“, „(gekürzt)“ → „(testo ridotto)“; „Mehr Übung.“ aus 171 (Badge reicht). Kl. 8–10 bewusst unverändert.
+- **Kl. 11 «…»**: 46 Fundstellen behoben (anno4/*.txt, anno5/anno6 sprachmittlung). `werkzeuge/anfuehrungszeichen.py` prüft jetzt Kl. 11–13
+  und nimmt Aufgaben mit `answerLanguage: "de"` (IT → DE) aus; der F16-17-Test in `oberstufe21.test.cjs` ebenso.
+- N22-19 (171 ↔ 170) und N22-21 (156): kein Handlungsbedarf laut Bericht, nicht geändert.

@@ -46,7 +46,7 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parti in ordine: „Es war die Lehrerin, die den Ausflug nach Turin vorgeschlagen hat.“",
+   "prompt": "Metti le parti in ordine: «Es war die Lehrerin, die den Ausflug nach Turin vorgeschlagen hat.»",
    "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
@@ -70,7 +70,7 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parti in ordine: „Es sind die jungen Leute, die mehr Aufmerksamkeit für das Klima fordern.“",
+   "prompt": "Metti le parti in ordine: «Es sind die jungen Leute, die mehr Aufmerksamkeit für das Klima fordern.»",
    "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
@@ -94,7 +94,7 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parti in ordine: „Die Fahrkarte habe ich schon im Internet gekauft.“",
+   "prompt": "Metti le parti in ordine: «Die Fahrkarte habe ich schon im Internet gekauft.»",
    "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
@@ -118,7 +118,7 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parti in ordine: „Deshalb benutze ich die sozialen Netzwerke nicht mehr.“",
+   "prompt": "Metti le parti in ordine: «Deshalb benutze ich die sozialen Netzwerke nicht mehr.»",
    "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
