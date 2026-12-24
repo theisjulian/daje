@@ -52,7 +52,7 @@
    "explanation": "Il basket (singolare) → piace, le partite (plurale) → piacciono.",
    "explanationHelp": "il basket (Singular) → piace, le partite (Plural) → piacciono.",
    "type": "gap_fill",
-   "text": "– Ti [[g1]] la scuola?\n– Sì, mi [[g2]] molto. Mi [[g3]] soprattutto le lezioni di storia.\n– E la filosofia?\n– No, non mi [[g4]]. E non mi [[g5]] i compiti!\n– Ti [[g6]] gli sport?\n– Sì, mi [[g7]] il basket e mi [[g8]] le partite di pallavolo.\n– E ti [[g9]] cantare?\n– No, ma mi [[g10]] ascoltare musica.",
+   "text": "– Ti [[g1]] la scuola?\n– Sì, mi [[g2]] molto. Mi [[g3]] soprattutto le lezioni di storia.\n– E la matematica?\n– No, non mi [[g4]]. E non mi [[g5]] i compiti!\n– Ti [[g6]] gli sport?\n– Sì, mi [[g7]] il basket e mi [[g8]] le partite di pallavolo.\n– E ti [[g9]] cantare?\n– No, ma mi [[g10]] ascoltare musica.",
    "gaps": [
     {
      "id": "g1",

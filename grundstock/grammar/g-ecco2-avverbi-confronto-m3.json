@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Meine Schwester spricht besser Englisch als ich.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Tua sorella parla l’inglese molto bene, tu un po’ meno. Confronta. Metti in ordine.",
+   "promptHelp": "Deine Schwester spricht sehr gut Englisch, du etwas weniger. Vergleiche. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Antworte so schnell wie möglich!“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Hai bisogno di una risposta subito. Che cosa scrivi? Metti in ordine.",
+   "promptHelp": "Du brauchst sofort eine Antwort. Was schreibst du? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -95,8 +95,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Der neue Computer funktioniert schneller als der alte.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Il computer nuovo è veloce, quello vecchio è lento. Confronta. Metti in ordine.",
+   "promptHelp": "Der neue Computer ist schnell, der alte langsam. Vergleiche. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -123,8 +123,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Heute fühle ich mich viel besser als gestern.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Ieri eri malato, oggi stai bene. Confronta. Metti in ordine.",
+   "promptHelp": "Gestern warst du krank, heute geht es dir gut. Vergleiche. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

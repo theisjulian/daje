@@ -53,7 +53,7 @@
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con le preposizioni date (semplici o articolate). Usa ogni parola una volta. Due parole non servono.",
-   "text": "Il Pantheon si trova [[g1]] Roma ed è anche una basilica. [[g2]] una visita, il Ministero della Cultura indica l’acquisto [[g3]] biglietti ufficiali [[g4]] portale Musei Italiani, [[g5]]app oppure presso le casse e i distributori automatici sul posto. Non sono previsti biglietti ufficiali per saltare la fila. Le visite seguono l’ordine [[g6]] arrivo. Conviene comunque controllare le condizioni aggiornate.\nUna classe prepara una visita. Gli studenti divideranno il lavoro [[g7]] piccoli gruppi. Il primo gruppo cercherà le informazioni ufficiali, il secondo preparerà una mappa e il terzo raccoglierà le domande. Ogni gruppo avrà un portavoce. Prima [[g8]] partenza, tutti confronteranno i risultati e controlleranno le fonti. La classe non userà messaggi pubblicitari come prova delle condizioni di ingresso. Durante la visita, gli studenti osserveranno l’edificio e prenderanno appunti. Dopo il ritorno, scriveranno un breve resoconto e distingueranno ciò che hanno visto [[g9]] informazioni lette. Chi non parteciperà potrà lavorare [[g10]] immagini autorizzate e [[g11]] materiali ufficiali disponibili online.",
+   "text": "Il Pantheon si trova [[g1]] Roma ed è anche una basilica. [[g2]] una visita, il Ministero della Cultura indica l’acquisto [[g3]] biglietti ufficiali [[g4]] portale Musei Italiani, [[g5]]app oppure presso le casse e i distributori automatici sul posto. Non sono previsti biglietti ufficiali per saltare la fila. Le visite seguono l’ordine [[g6]] arrivo. Conviene comunque controllare le condizioni aggiornate.\nUna classe prepara una visita. Gli studenti dividono il lavoro [[g7]] piccoli gruppi. Il primo gruppo cerca le informazioni ufficiali, il secondo prepara una mappa e il terzo raccoglie le domande. Ogni gruppo ha un portavoce. Prima [[g8]] partenza, tutti confrontano i risultati e controllano le fonti. La classe non usa messaggi pubblicitari come prova delle condizioni di ingresso. Durante la visita, gli studenti osservano l’edificio e prendono appunti. Dopo il ritorno, scrivono un breve resoconto e distinguono ciò che hanno visto [[g9]] informazioni lette. Chi non partecipa può lavorare [[g10]] immagini autorizzate e [[g11]] materiali ufficiali disponibili online.",
    "gaps": [
     {
      "id": "g1",
@@ -137,5 +137,6 @@
    "lines": 6,
    "promptHelp": "Ergänze die Sätze mit einer einfachen Präposition oder einer Präposition mit Artikel."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

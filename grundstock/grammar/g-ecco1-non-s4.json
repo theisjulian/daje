@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-non-s4",
+ "title": "Vero o falso? Il gioco «Non sono io!»",
+ "language": "it",
+ "level": "A1",
+ "description": "La negazione con non · Vero o falso? Il gioco «Non sono io!» · livello difficile.",
+ "topics": [
+  "La negazione con non",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 1 · La città · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "1 · La città",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Negation"
+ },
+ "grammar": {
+  "topic": "ecco1-non",
+  "topicTitle": "La negazione con non",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 64,
+  "rule": "**non** va **prima del verbo**:\n- _Abito a Torino._ → _**Non** abito a Torino._\n- _Luca è di Milano._ → _Luca **non** è di Milano._\n\nRisposta a una domanda: _Sei di Roma? – **No, non** sono di Roma._ (no = nein, non = nicht)",
+  "ruleHelp": "**non** steht **vor dem Verb**: _Non abito a Torino. Luca non è di Milano._\nAntwort auf eine Frage: _Sei di Roma? – No, non sono di Roma._ (no = nein, non = nicht)"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi un piccolo testo su di te (40–60 parole): almeno tre frasi con non. Per giocare in classe: una frase è falsa. Leggi il testo a una compagna o a un compagno: indovina quale frase è falsa?",
+   "promptHelp": "Schreibe einen kurzen Text über dich (40–60 Wörter): mindestens drei Sätze mit non. Zum Spielen in der Klasse: Ein Satz ist falsch. Lies den Text einer Mitschülerin oder einem Mitschüler vor: Wer errät den falschen Satz?",
+   "explanation": "Controlla: (1) **Contenuto:** sei o sette frasi su di te, una è falsa. (2) **Non:** sta sempre prima del verbo (non parlo, non abito). (3) **Lingua:** verbi al presente con la desinenza giusta.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** sechs oder sieben Sätze über dich, einer ist falsch. (2) **Non:** steht immer vor dem Verb (non parlo, non abito). (3) **Sprache:** Verben im Präsens mit der richtigen Endung.",
+   "type": "open_answer",
+   "modelAnswer": "Mi chiamo Paul e abito a Monaco. Non abito in centro, abito vicino a un parco. Parlo tedesco e inglese, ma non parlo francese. Non prendo l’autobus: vado a scuola in bici. Ascolto musica rock, non ascolto musica classica. Il sabato non studio, gioco a calcio!",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

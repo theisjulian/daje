@@ -48,7 +48,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "A: Hai visto il programma del festival?\nB: Sì, l’ho letto stamattina. Ci sono due incontri interessanti.\nA: Il primo comincia alle cinque. Lo prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? Le porti tu?\nA: Le porto io. I cartelloni invece li ha Sara.\nB: Allora le telefono e le chiedo di arrivare un po’ prima.\nA: Bene. Ti va di mangiare qualcosa dopo?\nB: Volentieri, ma non [[g1]] (volere, presente) tornare tardi. Domani mi [[g2]] (alzarsi, presente) presto.\nA: [[g3]] (potere, presente) prendere una pizza e dividerla. Tu [[g4]] (preferire, presente) quella con le verdure?\nB: Sì. Se il locale [[g5]] (essere, presente) pieno, [[g6]] (comprare, presente) due panini e li [[g7]] (mangiare, presente) nel parco.\nA: D’accordo. Ci [[g8]] (vedersi, presente) davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora [[g9]] (essere, presente) ancora sul bus. [[g10]] (fare, presente) alle quattro e quarantacinque?\nA: Va bene. Ti [[g11]] (mandare, presente) un messaggio quando [[g12]] (arrivare, presente).\nB: Perfetto. Se [[g13]] (incontrare, presente) Sara, dille che [[g14]] (trovare, passato prossimo) il suo quaderno. Glielo [[g15]] (restituire, presente) domani.",
+   "text": "A: Hai visto il programma del festival?\nB: Sì, l’ho letto stamattina. Ci sono due incontri interessanti.\nA: Il primo comincia alle cinque. Lo prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? Le porti tu?\nA: Le porto io. I cartelloni invece li ha Sara.\nB: Allora le telefono e le chiedo di arrivare un po’ prima.\nA: Bene. Ti va di mangiare qualcosa dopo?\nB: Volentieri, ma non [[g1]] (volere, presente) tornare tardi. Domani mi [[g2]] (alzarsi, presente) presto.\nA: [[g3]] (potere, presente) prendere una pizza e dividerla. Tu [[g4]] (preferire, presente) quella con le verdure?\nB: Sì. Se il locale [[g5]] (essere, presente) pieno, [[g6]] (comprare, presente) due panini e li [[g7]] (mangiare, presente) nel parco.\nA: D’accordo. Ci [[g8]] (vedersi, presente) davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora [[g9]] (essere, presente) ancora sul bus. [[g10]] (fare, presente) alle quattro e quarantacinque?\nA: Va bene. Ti [[g11]] (mandare, presente) un messaggio quando [[g12]] (arrivare, presente).\nB: Perfetto. Se [[g13]] (incontrare, presente) Sara, dille che [[g14]] (trovare, passato prossimo) il suo quaderno. Domani lo [[g15]] (portare, presente) a scuola.",
    "gaps": [
     {
      "id": "g1",
@@ -137,10 +137,11 @@
     {
      "id": "g15",
      "acceptedAnswers": [
-      "restituisco"
+      "porto"
      ]
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

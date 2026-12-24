@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-quando-perche-s4",
+ "title": "Il mio tempo libero: quando e perché",
+ "language": "it",
+ "level": "A1",
+ "description": "Le frasi con quando e perché · Il mio tempo libero: quando e perché · livello difficile.",
+ "topics": [
+  "Le frasi con quando e perché",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 4 · Tempo libero · Per cominciare.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "4 · Tempo libero",
+   "section": "Per cominciare"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Begründen mit perché; einfache Nebensätze"
+ },
+ "grammar": {
+  "topic": "ecco1-quando-perche",
+  "topicTitle": "Le frasi con quando e perché",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 14,
+  "rule": "- **quando** = wenn, als: _**Quando** ho tempo, suono la chitarra._\n- **perché** = weil: _Vado in montagna **perché** mi piace sciare._\n- **Perché?** = Warum? → rispondiamo con **perché** (weil).\n\nNella frase con quando e perché le parole restano nello stesso ordine (non come in tedesco!): _… perché **mi piace** la musica._",
+  "ruleHelp": "- **quando** = wenn, als · **perché** = weil · **Perché?** = Warum? (Antwort mit perché)\nDie Wortstellung im Nebensatz bleibt wie im Hauptsatz (anders als im Deutschen!): _… perché mi piace la musica_ (… weil mir die Musik gefällt)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi un breve testo sul tuo tempo libero (40–60 parole). Che cosa fai quando …? E perché? Usa almeno tre volte quando e tre volte perché.",
+   "promptHelp": "Schreibe einen kurzen Text über deine Freizeit (40–60 Wörter). Was machst du, wenn …? Und warum? Verwende mindestens dreimal quando und dreimal perché.",
+   "explanation": "Controlla: (1) **Contenuto:** almeno tre attività con il momento (quando …) e il motivo (perché …). (2) **Frasi:** dopo quando e perché c’è un verbo coniugato (quando piove, perché mi piace). (3) **Lingua:** virgola dopo la frase con quando all’inizio.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens drei Aktivitäten mit Zeitpunkt (quando …) und Grund (perché …). (2) **Sätze:** Nach quando und perché steht ein konjugiertes Verb (quando piove, perché mi piace). (3) **Sprache:** Komma nach dem quando-Satz am Satzanfang.",
+   "type": "open_answer",
+   "modelAnswer": "Quando ho tempo libero, gioco a calcio con i miei amici, perché mi piace stare all’aria aperta. Quando piove, resto a casa e leggo un libro. Il sabato vado in centro, perché lì c’è un bel cinema. Quando sono stanca, ascolto musica. Non suono uno strumento, perché non ho tempo.",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-quantita-s4",
+ "title": "Una gita in famiglia: molto, poco, troppo",
+ "language": "it",
+ "level": "A1",
+ "description": "Molto, poco, tanto, troppo · Una gita in famiglia: molto, poco, troppo · livello difficile.",
+ "topics": [
+  "Molto, poco, tanto, troppo",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 5 · Famiglia e gite · Parte B.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "5 · Famiglia e gite",
+   "section": "Parte B"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · molto, poco, tanto, troppo als Adverb und Begleiter"
+ },
+ "grammar": {
+  "topic": "ecco1-quantita",
+  "topicTitle": "Molto, poco, tanto, troppo",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 64,
+  "rule": "**Come avverbio** (con un verbo o un aggettivo) **non cambiano**:\n_Studio **molto**. Il viaggio è **molto** bello. Luca mangia **troppo**._\n**Davanti a un nome** cambiano come un aggettivo:\n| | m. sing. | f. sing. | m. plur. | f. plur. |\n| molto | molto | molta | molti | molte |\n| poco | poco | poca | pochi | poche |\n| tanto | tanto | tanta | tanti | tante |\n| troppo | troppo | troppa | troppi | troppe |\n\n_Ho **molti** amici. Ho **poco** tempo. C’è **troppa** gente._",
+  "ruleHelp": "**Als Adverb** (beim Verb oder Adjektiv) bleiben sie **unverändert**: _Studio molto. Il viaggio è molto bello._\n**Als Begleiter** (vor einem Nomen) passen sie sich an: molto/molta/molti/molte, poco/poca/pochi/poche … _Ho molti amici. C’è troppa gente._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Racconta una gita con la tua famiglia (40–60 parole). Usa molto, poco, tanto e troppo, anche davanti a un nome (molta gente, troppi panini).",
+   "promptHelp": "Erzähle von einem Ausflug mit deiner Familie (40–60 Wörter). Verwende molto, poco, tanto und troppo, auch vor einem Nomen (molta gente, troppi panini).",
+   "explanation": "Controlla: (1) **Contenuto:** dove, con chi, che cosa avete fatto, com’è stato. (2) **Quantità:** davanti a un nome si accorda (molta gente, tanti amici, poche foto); dopo il verbo non cambia (abbiamo camminato molto). (3) **Lingua:** passato prossimo con essere o avere.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** wohin, mit wem, was ihr gemacht habt, wie es war. (2) **Mengen:** vor einem Nomen angeglichen (molta gente, tanti amici, poche foto); nach dem Verb unverändert (abbiamo camminato molto). (3) **Sprache:** passato prossimo mit essere oder avere.",
+   "type": "open_answer",
+   "modelAnswer": "Sabato la mia famiglia e io siamo andati al lago. Abbiamo camminato molto e abbiamo fatto tante foto. Sul treno c’è stata troppa gente, e mio fratello ha mangiato troppi panini! Al lago ho visto pochi turisti e molti uccelli. Ho bevuto poca acqua e alla fine ho avuto tanta sete.",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

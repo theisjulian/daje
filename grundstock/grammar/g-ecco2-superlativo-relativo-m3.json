@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parti in ordine: „Rom ist die größte Stadt Italiens.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Nessuna città italiana è più grande di Roma. Dillo con un superlativo. Metti in ordine.",
+   "promptHelp": "Keine italienische Stadt ist größer als Rom. Sag es mit einem Superlativ. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parti in ordine: „Sara ist die Sportlichste der Klasse.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Nessuno nella classe fa tanto sport come Sara. Dillo con un superlativo. Metti in ordine.",
+   "promptHelp": "Niemand in der Klasse macht so viel Sport wie Sara. Sag es mit einem Superlativ. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -99,8 +99,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parti in ordine: „Das ist das am wenigsten teure Hotel der Stadt.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Cerchi un albergo economico: questo costa meno di tutti in città. Dillo con un superlativo. Metti in ordine.",
+   "promptHelp": "Du suchst ein günstiges Hotel: Dieses kostet weniger als alle anderen in der Stadt. Sag es mit einem Superlativ. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -123,8 +123,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parti in ordine: „Die beste Eisdiele Roms ist hier in der Nähe.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Consigli a un turista una gelateria: per te non ce n’è una più buona a Roma, ed è vicina. Metti in ordine.",
+   "promptHelp": "Du empfiehlst einem Touristen eine Eisdiele: Für dich gibt es in Rom keine bessere, und sie ist in der Nähe. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

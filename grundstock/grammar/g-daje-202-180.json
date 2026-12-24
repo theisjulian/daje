@@ -47,7 +47,7 @@
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il dialogo con i pronomi dati. Usa ogni parola una volta. Due parole non servono.",
-   "text": "A: Hai visto il programma del festival?\nB: Sì, [[g1]]ho letto stamattina. Ci sono due incontri interessanti.\nA: Il primo comincia alle cinque. [[g2]] prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? Le porti tu?\nA: Le porto io. I cartelloni invece li ha Sara.\nB: Allora le telefono e le chiedo di arrivare un po’ prima.\nA: Bene. Ti va di mangiare qualcosa dopo?\nB: Volentieri, ma non voglio tornare tardi. Domani mi alzo presto.\nA: Possiamo prendere una pizza e dividerla. Tu preferisci quella con le verdure?\nB: Sì. Se il locale è pieno, compriamo due panini e [[g3]] mangiamo nel parco.\nA: D’accordo. [[g4]] vediamo davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora sono ancora sul bus. Facciamo alle quattro e quarantacinque?\nA: Va bene. [[g5]] mando un messaggio quando arrivo.\nB: Perfetto. Se incontri Sara, [[g6]] che ho trovato il suo quaderno. [[g7]] restituisco domani.",
+   "text": "A: Hai visto il programma del festival?\nB: Sì, [[g1]]ho letto stamattina. Ci sono due incontri interessanti.\nA: Il primo comincia alle cinque. [[g2]] prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? Le porti tu?\nA: Le porto io. I cartelloni invece li ha Sara.\nB: Allora le telefono e le chiedo di arrivare un po’ prima.\nA: Bene. Ti va di mangiare qualcosa dopo?\nB: Volentieri, ma non voglio tornare tardi. Domani mi alzo presto.\nA: Possiamo prendere una pizza e dividerla. Tu preferisci quella con le verdure?\nB: Sì. Se il locale è pieno, compriamo due panini e [[g3]] mangiamo nel parco.\nA: D’accordo. [[g4]] vediamo davanti all’ingresso alle quattro e mezza.\nB: Aspetta, a quell’ora sono ancora sul bus. Facciamo alle quattro e quarantacinque?\nA: Va bene. [[g5]] mando un messaggio quando arrivo.\nB: Perfetto. Se incontri Sara, [[g6]] che ho trovato il suo quaderno. Domani [[g7]] porto a scuola.",
    "gaps": [
     {
      "id": "g1",
@@ -88,7 +88,7 @@
     {
      "id": "g7",
      "acceptedAnswers": [
-      "Glielo"
+      "lo"
      ]
     }
    ],
@@ -102,10 +102,11 @@
   {
    "id": "q2",
    "type": "open_answer",
-   "prompt": "Che tipo di pronome hai inserito nelle lacune 1–7? Scrivi per ogni lacuna: diretto, indiretto, riflessivo/reciproco oppure combinato (indiretto + diretto).",
-   "modelAnswer": "1. diretto (l’ = il programma)\n2. diretto (lo = il primo incontro)\n3. diretto (li = i panini)\n4. riflessivo/reciproco (vedersi)\n5. indiretto (ti = a te)\n6. indiretto (-le = a Sara)\n7. combinato (glie = a Sara, lo = il quaderno)",
+   "prompt": "Che tipo di pronome hai inserito nelle lacune 1–7? Scrivi per ogni lacuna: diretto, indiretto oppure riflessivo/reciproco.",
+   "modelAnswer": "1. diretto (l’ = il programma)\n2. diretto (lo = il primo incontro)\n3. diretto (li = i panini)\n4. riflessivo/reciproco (vedersi)\n5. indiretto (ti = a te)\n6. indiretto (-le = a Sara)\n7. diretto (lo = il quaderno)",
    "lines": 7,
-   "promptHelp": "Welche Art von Pronomen hast du in die Lücken 1–7 eingesetzt? Schreibe zu jeder Lücke: direkt, indirekt, reflexiv/reziprok oder kombiniert (indirekt + direkt)."
+   "promptHelp": "Welche Art von Pronomen hast du in die Lücken 1–7 eingesetzt? Schreibe zu jeder Lücke: direkt, indirekt, reflexiv/reziprok."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Giulia wohnt nicht in Turin.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge: „Giulia wohnt nicht in Turin.“",
+   "prompt": "– Giulia abita a Torino? Rispondi di no. Metti in ordine.",
+   "promptHelp": "– Wohnt Giulia in Turin? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -75,8 +75,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Nein, ich spreche kein Englisch.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge: „Nein, ich spreche kein Englisch.“",
+   "prompt": "– Parli inglese? Rispondi di no. Metti in ordine.",
+   "promptHelp": "– Sprichst du Englisch? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -99,8 +99,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Die Jungen sind heute nicht in der Schule.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "È domenica. – I ragazzi sono a scuola oggi? Rispondi. Metti in ordine.",
+   "promptHelp": "Es ist Sonntag. Sind die Jungen heute in der Schule? Antworte. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -127,8 +127,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Wir nehmen nicht den Bus.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Andate a scuola a piedi. Che cosa non fate? Metti in ordine.",
+   "promptHelp": "Ihr geht zu Fuß zur Schule. Was macht ihr nicht? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

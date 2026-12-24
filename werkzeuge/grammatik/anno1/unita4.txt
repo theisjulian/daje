@@ -84,7 +84,7 @@ Telefono a Leo. È il suo compleanno. → Telefono a Leo … | perché è il suo
 Sono contenta. Ho un bel voto. → Sono contenta … | perché ho un bel voto | Sono contenta perché ho un bel voto.
 
 %übung schwer | Metti in ordine
-?ordnen | Metti le parole in ordine: „Ich gehe nicht ins Kino, weil ich keine Zeit habe.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Vieni al cinema? Rispondi di no e spiega perché. Metti in ordine. || – Kommst du mit ins Kino? Antworte mit Nein und sag, warum. Bringe die Teile in die richtige Reihenfolge.
 Non
 vado
 al
@@ -93,13 +93,13 @@ perché
 non
 ho
 tempo
-?ordnen | Metti le parole in ordine: „Wenn es schneit, fahren wir in die Berge.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Che cosa fate d’inverno con la neve? Rispondi. Metti in ordine. || – Was macht ihr im Winter bei Schnee? Antworte. Bringe die Teile in die richtige Reihenfolge.
 Quando
 nevica,
 andiamo
 in
 montagna
-?ordnen | Metti le parole in ordine: „Ich lerne Italienisch, weil mir die Sprache gefällt.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Perché studi l’italiano? Rispondi. Metti in ordine. || – Warum lernst du Italienisch? Antworte. Bringe die Teile in die richtige Reihenfolge.
 Studio
 l’italiano
 perché
@@ -128,6 +128,13 @@ Perché ti piace l’estate? (non c’è scuola) | perché non c’è scuola | P
 Perché prendi l’autobus? (la mia bici è rotta) | perché la mia bici è rotta | Perché la mia bici è rotta.
 Perché sei contento? (oggi è il mio compleanno) | perché oggi è il mio compleanno | Perché oggi è il mio compleanno.
 ! La risposta comincia con perché. || Die Antwort beginnt mit perché.
+
+%übung schwer | Il mio tempo libero: quando e perché
+#pruefstand unchecked
+?frei | Scrivi un breve testo sul tuo tempo libero (40–60 parole). Che cosa fai quando …? E perché? Usa almeno tre volte quando e tre volte perché. || Schreibe einen kurzen Text über deine Freizeit (40–60 Wörter). Was machst du, wenn …? Und warum? Verwende mindestens dreimal quando und dreimal perché.
+Quando ho tempo libero, gioco a calcio con i miei amici, perché mi piace stare all’aria aperta. Quando piove, resto a casa e leggo un libro. Il sabato vado in centro, perché lì c’è un bel cinema. Quando sono stanca, ascolto musica. Non suono uno strumento, perché non ho tempo.
+Zeilen: 5
+! Controlla: (1) **Contenuto:** almeno tre attività con il momento (quando …) e il motivo (perché …). (2) **Frasi:** dopo quando e perché c’è un verbo coniugato (quando piove, perché mi piace). (3) **Lingua:** virgola dopo la frase con quando all’inizio. || Prüfe selbst: (1) **Inhalt:** mindestens drei Aktivitäten mit Zeitpunkt (quando …) und Grund (perché …). (2) **Sätze:** Nach quando und perché steht ein konjugiertes Verb (quando piove, perché mi piace). (3) **Sprache:** Komma nach dem quando-Satz am Satzanfang.
 
 @thema modali | 4 · Tempo libero | Parte A | Venire, sapere e i verbi modali | 2
 #lehrplan Jgst. 8 · Modalverben dovere, potere, volere, sapere; venire
@@ -267,6 +274,13 @@ Sara: Io non (potere) [posso], ho la febbre.
 Luca: Io (venire) [vengo]! Ma non (sapere, io) [so] dov’è il concerto.
 Chiara: È in piazza Vittorio. Noi (potere) [possiamo] andare insieme in tram.
 Luca: Perfetto! (Volere, voi) [Volete] mangiare una pizza prima?
+
+%übung schwer | Le regole per la gita in montagna
+#pruefstand unchecked
+?frei | Con la classe preparate una gita in montagna. Scrivi un messaggio alla classe (40–60 parole): che cosa dobbiamo portare, che cosa possiamo fare, che cosa vogliamo vedere? Usa dovere, potere, volere e sapere. || Ihr plant mit der Klasse einen Ausflug in die Berge. Schreib eine Nachricht an die Klasse (40–60 Wörter): Was müssen wir mitnehmen, was können wir machen, was wollen wir sehen? Verwende dovere, potere, volere und sapere.
+Ciao a tutti! Sabato andiamo in montagna. Dobbiamo essere alla stazione alle otto. Tutti devono portare un panino e una bottiglia d’acqua. Sul treno possiamo giocare a carte. Sara vuole vedere il lago e anch’io voglio fare il bagno! Chi sa nuotare bene? Attenzione: non potete portare il telefono in acqua! A sabato!
+Zeilen: 5
+! Controlla: (1) **Contenuto:** ora e luogo, che cosa portare, che cosa fare, una domanda alla classe. (2) **Modali + infinito:** dobbiamo essere, possiamo giocare, vuole vedere, sa nuotare. (3) **Forme:** devo, deve, dobbiamo, devono; posso, possiamo, potete; voglio, vuole; so, sa. || Prüfe selbst: (1) **Inhalt:** Zeit und Ort, was man mitnimmt, was man macht, eine Frage an die Klasse. (2) **Modalverb + Infinitiv:** dobbiamo essere, possiamo giocare, vuole vedere, sa nuotare. (3) **Formen:** devo, deve, dobbiamo, devono; posso, possiamo, potete; voglio, vuole; so, sa.
 
 @thema passato-prossimo-avere | 4 · Tempo libero | Parte A | Il passato prossimo con avere | 3
 #lehrplan Jgst. 8 · passato prossimo mit avere
@@ -686,7 +700,7 @@ Sara è arrivata? (no) – No, … | non è ancora arrivata | No, Sara non è an
 ✗ cane: Non ho [ancora] portato fuori il cane.
 
 %übung schwer | Metti in ordine
-?ordnen | Metti le parole in ordine: „Ich habe die Hausaufgaben für morgen noch nicht gemacht.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Hai fatto i compiti per domani? Rispondi di no. Metti in ordine. || – Hast du die Hausaufgaben für morgen gemacht? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 Non
 ho ancora
 fatto
@@ -694,13 +708,13 @@ i compiti
 per
 domani.
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
-?ordnen | Metti le parole in ordine: „Wir haben den Film schon gesehen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Un amico vi propone un film che conoscete bene. Che cosa dite? Metti in ordine. || Ein Freund schlägt euch einen Film vor, den ihr gut kennt. Was sagt ihr? Bringe die Teile in die richtige Reihenfolge.
 Abbiamo già
 visto
 il
 film.
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
-?ordnen | Metti le parole in ordine: „Ist Giulia schon angekommen?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Aspettate Giulia alla stazione. Chiedi a un amico: è qui? Metti in ordine. || Ihr wartet am Bahnhof auf Giulia. Frag einen Freund: Ist sie da? Bringe die Teile in die richtige Reihenfolge.
 Giulia
 è
 già
@@ -731,29 +745,36 @@ Non hai [già=>ancora] telefonato? Telefona adesso!
 
 @mehr gia-ancora
 %übung mittel | Già o non ancora?
-?ordnen | Metti le parole in ordine: „Ich habe das Buch noch nicht gelesen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Ti è piaciuto il libro? Rispondi: non lo sai, perché … Metti in ordine. || – Hat dir das Buch gefallen? Antworte: Du weißt es nicht, weil … Bringe die Teile in die richtige Reihenfolge.
 Non
 ho ancora
 letto
 il
 libro.
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
-?ordnen | Metti le parole in ordine: „Hast du schon gegessen?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | È l’una e mezza. Chiedi a tuo fratello: e il pranzo? Metti in ordine. || Es ist halb zwei. Frag deinen Bruder: Und das Mittagessen? Bringe die Teile in die richtige Reihenfolge.
 Hai
 già
 mangiato?
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
-?ordnen | Metti le parole in ordine: „Luca ist schon nach Hause zurückgekommen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Luca è ancora a scuola? Rispondi di no. Metti in ordine. || – Ist Luca noch in der Schule? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 Luca
 è già
 tornato
 a
 casa.
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
-?ordnen | Metti le parole in ordine: „Die Mädchen sind noch nicht angekommen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | – Le ragazze sono già qui? Rispondi di no. Metti in ordine. || – Sind die Mädchen schon da? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 Le ragazze
 non
 sono
 ancora
 arrivate.
 ! già e ancora stanno tra l’ausiliare e il participio. || già und ancora stehen zwischen Hilfsverb und Partizip.
+
+%übung schwer | Prima della festa: già fatto o non ancora?
+#pruefstand unchecked
+?frei | Sabato c’è una festa a sorpresa per Sara. Scrivi un messaggio a un’amica (40–60 parole): che cosa avete già fatto? Che cosa non avete ancora fatto? Usa già e non … ancora. || Am Samstag gibt es eine Überraschungsparty für Sara. Schreib einer Freundin eine Nachricht (40–60 Wörter): Was habt ihr schon gemacht? Was habt ihr noch nicht gemacht? Verwende già und non … ancora.
+Ciao Marta! Per la festa di Sara ho già comprato le bibite e ho già scritto gli inviti. Luca ha già preparato la musica. Ma non abbiamo ancora fatto la torta e non ho ancora pulito la camera! E tu? Hai già trovato un regalo? Non ho ancora parlato con la mamma di Sara. Ci sentiamo stasera!
+Zeilen: 5
+! Controlla: (1) **Contenuto:** almeno tre cose già fatte e tre non ancora fatte, una domanda all’amica. (2) **Posizione:** già e ancora stanno tra avere/essere e il participio (ho già comprato, non ho ancora pulito). (3) **Lingua:** passato prossimo con il participio giusto (fatto, scritto). || Prüfe selbst: (1) **Inhalt:** mindestens drei erledigte und drei noch nicht erledigte Dinge, eine Frage an die Freundin. (2) **Stellung:** già und ancora stehen zwischen avere/essere und Partizip (ho già comprato, non ho ancora pulito). (3) **Sprache:** passato prossimo mit richtigem Partizip (fatto, scritto).

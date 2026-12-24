@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in ordine: „Mein Praktikum ist interessant, und deins?“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Parli del tuo stage con un amico e vuoi sapere com’è il suo. Metti in ordine.",
+   "promptHelp": "Du sprichst mit einem Freund über dein Praktikum und willst wissen, wie seins ist. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -67,8 +67,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti in ordine: „Unser Büro ist klein, ihres ist groß.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Il vostro ufficio è piccolo, quello dei vostri colleghi è grande. Confronta. Metti in ordine.",
+   "promptHelp": "Euer Büro ist klein, das eurer Kollegen groß. Vergleiche. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -91,8 +91,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti in ordine: „Meine Mutter arbeitet in Mailand, und deine?“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Tua madre lavora a Milano. Chiedi della madre del tuo amico. Metti in ordine.",
+   "promptHelp": "Deine Mutter arbeitet in Mailand. Frag nach der Mutter deines Freundes. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -111,8 +111,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti in ordine: „Diese Schlüssel gehören nicht mir: Es sind seine.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Trovi delle chiavi sul tavolo: sono di Marco, non tue. Che cosa dici? Metti in ordine.",
+   "promptHelp": "Du findest Schlüssel auf dem Tisch: Sie gehören Marco, nicht dir. Was sagst du? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

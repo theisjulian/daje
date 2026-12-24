@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Den Pullover? Ich kaufe ihn nicht.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Al negozio: il maglione costa troppo. Che cosa dici? Metti in ordine.",
+   "promptHelp": "Im Geschäft: Der Pullover ist zu teuer. Was sagst du? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Ich will ihn heute kaufen.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Il maglione ti piace tanto e non vuoi aspettare. Che cosa dici? Metti in ordine.",
+   "promptHelp": "Der Pullover gefällt dir sehr, und du willst nicht warten. Was sagst du? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -91,8 +91,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Die Schuhe? Ich probiere sie an.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Al negozio la commessa chiede: «Vuole provare le scarpe?» Rispondi di sì. Metti in ordine.",
+   "promptHelp": "Im Geschäft fragt die Verkäuferin, ob du die Schuhe anprobieren möchtest. Antworte mit Ja. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -111,8 +111,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Ich schreibe ihr eine Nachricht.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Vuoi invitare Sara alla festa. Che cosa fai? Metti in ordine.",
+   "promptHelp": "Du willst Sara zur Party einladen. Was machst du? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "Il pronome va prima del verbo; con l’infinito si attacca: comprarlo.",
    "explanationHelp": "Pronomen vor dem Verb; beim Infinitiv angehängt.",
    "type": "ordering",

@@ -52,7 +52,7 @@
    "explanation": "Prima il genere, poi la prima lettera del nome.",
    "explanationHelp": "Erst das Geschlecht, dann den Anfangsbuchstaben prüfen.",
    "type": "error_correction",
-   "text": "[[g1]] stadio di Torino è molto grande.\n[[g2]] amica di Paolo si chiama Chiara.\nVicino al fiume c’è [[g3]] parco Valentino.\n[[g4]] città è bella di sera.\n[[g5]] ponte è vecchio.\nIn piazza c’è anche [[g6]] edicola di Franco.\n[[g7]] zaino di Sara è rosso.\n[[g8]] museo apre alle nove.",
+   "text": "[[g1]] stadio di Torino è molto grande.\n[[g2]] amica di Paolo si chiama Chiara.\nVicino al fiume c’è [[g3]] parco del Valentino.\n[[g4]] città è bella di sera.\n[[g5]] ponte è vecchio.\nIn piazza c’è anche [[g6]] edicola di Franco.\n[[g7]] zaino di Sara è rosso.\n[[g8]] museo apre alle nove.",
    "errors": [
     {
      "id": "g1",

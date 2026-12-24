@@ -417,6 +417,7 @@ Per la festa compriamo del pane, del formaggio e delle patatine. Io porto dell�
 Zeilen: 5
 
 @thema sequenza-congiuntivo | Extra 2 · Musica italiana | Modulo | La sequenza dei tempi nel congiuntivo | 4
+## Build 16 (inhalt89): Konjunktionen mit congiuntivo (benché, prima che, affinché, a patto che) sind laut LehrplanPLUS erst Jgst. 10 – Übungen dazu mit #kern aus, also nur unter „Mehr Übung“.
 #lehrplan Jgst. 9 · Zeitenfolge im congiuntivo (Hauptsatz im Präsens), Indikativ oder congiuntivo, Infinitivkonstruktion
 #regel
 Quando la frase principale è al **presente** (_penso che, credo che, spero che …_):
@@ -479,6 +480,7 @@ Spero che domenica prossima suoniate anche voi. → {dopo*|prima|adesso}
 ! Congiuntivo presente = adesso o dopo; congiuntivo passato = prima. || Congiuntivo presente = jetzt oder später; congiuntivo passato = vorher.
 
 %übung leicht | So che … / Penso che …
+#kern aus
 ?auswahl | Scegli la forma giusta: indicativo o congiuntivo? || Wähle die richtige Form: Indikativ oder congiuntivo?
 So che il concerto {comincia*|cominci} alle nove.
 Penso che il concerto {cominci*|comincia} alle nove.
@@ -520,32 +522,37 @@ Credi: «Ho capito tutto.» → Credi … | di aver capito tutto/di avere capito
 ! Stesso soggetto: di + infinito (adesso / dopo) o di + avere / essere + participio (prima): Penso di aver sbagliato. || Gleiches Subjekt: di + Infinitiv (jetzt / später) oder di + avere / essere + Partizip (vorher): Penso di aver sbagliato.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti in ordine: „Obwohl sie müde ist, geht Giulia zum Konzert.“ || Bringe die Teile in die richtige Reihenfolge.
-Benché sia stanca,
+#kern aus
+?ordnen | Giulia è stanca, ma va lo stesso al concerto. Dillo con «benché». Metti in ordine. || Giulia ist müde, geht aber trotzdem zum Konzert. Sag es mit „benché“. Bringe die Teile in die richtige Reihenfolge.
+Benché
+sia stanca,
 Giulia
 va
 al concerto.
-?ordnen | Metti in ordine: „Ich leihe dir die Gitarre unter der Bedingung, dass du vorsichtig bist.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Presti la chitarra a un amico, ma con una condizione: deve stare attento. Metti in ordine. || Du leihst einem Freund die Gitarre, aber unter einer Bedingung: Er muss vorsichtig sein. Bringe die Teile in die richtige Reihenfolge.
 Ti presto la chitarra
 a patto che
 tu stia
 attento.
-?ordnen | Metti in ordine: „Ich glaube, dass Luca die Karten für das Konzert schon gekauft hat.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Secondo te, Luca ha già i biglietti per il concerto. Esprimi la tua opinione. Metti in ordine. || Deiner Meinung nach hat Luca die Konzertkarten schon. Drück deine Meinung aus. Bringe die Teile in die richtige Reihenfolge.
 Penso che
-Luca abbia già comprato
+Luca
+abbia già comprato
 i biglietti
 per il concerto.
-?ordnen | Metti in ordine: „Wir beenden die Probe, bevor das Publikum kommt.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Il pubblico arriva alle otto: le prove devono finire prima. Metti in ordine. || Das Publikum kommt um acht: Die Probe muss vorher fertig sein. Bringe die Teile in die richtige Reihenfolge.
 Finiamo le prove
 prima che
 arrivi il pubblico.
-?ordnen | Metti in ordine: „Ich weiß, dass das Konzert um Punkt acht begonnen hat.“ || Bringe die Teile in die richtige Reihenfolge.
+?ordnen | Sei sicuro dell’ora di inizio del concerto: le otto in punto. Metti in ordine. || Du bist dir sicher, wann das Konzert angefangen hat: Punkt acht. Bringe die Teile in die richtige Reihenfolge.
 So che
-il concerto è cominciato
+il concerto
+è cominciato
 alle otto
 in punto.
 
 %übung schwer | Trova gli errori
+#kern aus
 ?fehler | Correggi i dieci errori. || Korrigiere die zehn Fehler.
 So che la prova [cominci=>comincia] alle quattro.
 Penso che ieri Sara [arrivi=>sia arrivata] in ritardo.
@@ -560,6 +567,7 @@ Credo che l’anno scorso il festival [duri=>sia durato] tre giorni.
 ! Tempo: prima → congiuntivo passato, adesso / dopo → congiuntivo presente. Modo: so che, secondo me, anche se + indicativo. Stesso soggetto: di + infinito. || Zeit: vorher → congiuntivo passato, jetzt / später → congiuntivo presente. Modus: so che, secondo me, anche se + Indikativ. Gleiches Subjekt: di + Infinitiv.
 
 %übung schwer | Una mail a Marta
+#kern aus
 ?luecke | Indicativo, congiuntivo presente o congiuntivo passato? Metti il verbo nella forma giusta. || Indikativ, congiuntivo presente oder congiuntivo passato? Setze das Verb in die richtige Form.
 Ciao Marta, so che ieri (rimanere, tu) [sei rimasta] a casa con la febbre.
 Mi dispiace che tu non (vedere) [abbia visto] il nostro concerto.
@@ -581,6 +589,6 @@ Vengo anch’io, a patto che {paghi*|paga|pagare} tu i panini.
 Mi dispiace {di essere*|di avere|che sono} arrivata in ritardo.
 Benché ieri {abbia piovuto*|piove|piova} tutto il giorno, oggi il prato del festival è già asciutto.
 È chiaro che Matteo {ha*|abbia|avere} studiato musica per anni.
-?frei | Scrivi un messaggio a un’amica o a un amico dopo un concerto. Usa: so che …, penso che … (ieri), spero che … (domani), benché …, penso di … || Schreibe einer Freundin oder einem Freund nach einem Konzert. Verwende: so che …, penso che … (gestern), spero che … (morgen), benché …, penso di …
-Ciao Luca! So che ieri eri al concerto anche tu. Penso che la band abbia suonato benissimo. Benché sia stanca, oggi vado alle prove. Spero che domani tu venga con me. Penso di aver trovato la mia canzone preferita!
+?frei | Scrivi un messaggio a un’amica o a un amico dopo un concerto (40–60 parole). Usa: so che …, penso che … (ieri), spero che … (domani), penso di … || Schreibe einer Freundin oder einem Freund nach einem Konzert (40–60 Wörter). Verwende: so che …, penso che … (gestern), spero che … (morgen), penso di …
+Ciao Luca! So che ieri eri al concerto anche tu. Penso che la band abbia suonato benissimo. Sono stanca, ma oggi vado alle prove. Spero che domani tu venga con me. Penso di aver trovato la mia canzone preferita!
 Zeilen: 5

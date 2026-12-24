@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-superlativo-relativo-s4",
+ "title": "La mia città: la guida per ragazzi",
+ "language": "it",
+ "level": "A2",
+ "description": "Il superlativo relativo · La mia città: la guida per ragazzi · livello difficile.",
+ "topics": [
+  "Il superlativo relativo",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, 3 · Roma ed Europa · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "3 · Roma ed Europa",
+   "section": "Parte A"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · relativer Superlativ (il più … di), il migliore / il peggiore"
+ },
+ "grammar": {
+  "topic": "ecco2-superlativo-relativo",
+  "topicTitle": "Il superlativo relativo",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 34,
+  "rule": "Il **superlativo relativo** confronta una persona o una cosa con **tutto un gruppo**:\n| articolo + nome + **più / meno** + aggettivo + **di** | _Roma è **la** città **più** grande **d’**Italia._ |\n| articolo + **più / meno** + aggettivo + **di** | _Sara è **la più** alta **della** classe._ |\n- L’articolo c’è **una sola volta**: _la città più grande_ (non: la città **la** più grande).\n- Il gruppo si introduce con **di** (+ articolo): _il fiume più lungo **del** mondo, il più bravo **della** squadra_.\n- **Forme speciali:** il più buono = **il migliore**, il più cattivo = **il peggiore**.\nConfronta:\n| comparativo (due cose) | _Roma è **più grande di** Milano._ |\n| superlativo relativo (un gruppo) | _Roma è **la** città **più grande d’**Italia._ |\n| superlativo assoluto (senza confronto) | _Roma è **grandissima**._ |",
+  "ruleHelp": "Der **relative Superlativ** vergleicht mit einer ganzen Gruppe: bestimmter Artikel + **più / meno** + Adjektiv: _la città più grande d’Italia_ (die größte Stadt Italiens), _Sara è la più alta della classe_.\nDer Artikel steht nur **einmal** (nicht: la città la più grande). Die Gruppe steht mit **di** (+ Artikel): Deutsch „in der Klasse“, „der Welt“ → _della classe_, _del mondo_.\nSonderformen: **il migliore** (der beste), **il peggiore** (der schlechteste).\nUnterschied: Komparativ = zwei Dinge (_più grande di_), relativer Superlativ = Gruppe (_il più grande di_), absoluter Superlativ = ohne Vergleich (_grandissimo_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi una piccola guida della tua città per ragazzi italiani (60–80 parole). Qual è il posto più bello, la gelateria migliore, il museo più interessante, il posto meno caro per mangiare? Usa il superlativo relativo (il più …, il meno …, il migliore).",
+   "promptHelp": "Schreibe einen kleinen Stadtführer deiner Stadt für italienische Jugendliche (60–80 Wörter). Welcher Ort ist der schönste, welche Eisdiele die beste, welches Museum das interessanteste, wo isst man am günstigsten? Verwende den Superlativ (il più …, il meno …, il migliore).",
+   "explanation": "Controlla: (1) **Contenuto:** almeno quattro consigli con il motivo. (2) **Superlativo relativo:** articolo + più/meno + aggettivo (il posto più bello, il posto meno caro); buono → il migliore. (3) **Lingua:** l’aggettivo si accorda (la gelateria migliore, la cosa più divertente).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens vier Tipps mit Begründung. (2) **Superlativ:** Artikel + più/meno + Adjektiv (il posto più bello, il posto meno caro); buono → il migliore. (3) **Sprache:** Das Adjektiv wird angeglichen (la gelateria migliore, la cosa più divertente).",
+   "type": "open_answer",
+   "modelAnswer": "Benvenuti nella mia città! Secondo me, il posto più bello è il parco vicino al fiume: lì d’estate ci sono tutti i ragazzi. La gelateria migliore è in centro, vicino alla piazza del mercato. Il museo più interessante per i ragazzi è il museo della scienza, perché si possono fare esperimenti. Il posto meno caro per mangiare è il chiosco della stazione. E la cosa più divertente? Il cinema all’aperto in luglio!",
+   "lines": 8
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

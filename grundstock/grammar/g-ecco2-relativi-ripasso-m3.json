@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in ordine: „Der Junge, mit dem ich Fußball spiele, heißt Davide.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Presenta Davide: giocate a calcio insieme. Metti in ordine.",
+   "promptHelp": "Stell Davide vor: Ihr spielt zusammen Fußball. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti in ordine: „Das Lied, von dem ich dir erzählt habe, ist ganz neu.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Ieri hai parlato a un amico di una canzone. Oggi aggiungi: è nuovissima. Metti in ordine.",
+   "promptHelp": "Gestern hast du einem Freund von einem Lied erzählt. Heute ergänzt du: Es ist ganz neu. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -95,8 +95,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti in ordine: „Ich verstehe nicht, was du sagen willst.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Un amico parla in modo poco chiaro. Che cosa gli dici? Metti in ordine.",
+   "promptHelp": "Ein Freund drückt sich unklar aus. Was sagst du ihm? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -119,8 +119,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti in ordine: „Wer keine Eintrittskarte hat, bleibt draußen.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Al concerto: spiega la regola per le persone senza biglietto. Metti in ordine.",
+   "promptHelp": "Beim Konzert: Erkläre die Regel für Leute ohne Karte. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -143,8 +143,8 @@
   },
   {
    "id": "q5",
-   "prompt": "Metti in ordine: „Das ist das Café, in dem meine Schwester arbeitet.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Mostri a un amico il bar dove lavora tua sorella. Metti in ordine.",
+   "promptHelp": "Du zeigst einem Freund das Café, in dem deine Schwester arbeitet. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

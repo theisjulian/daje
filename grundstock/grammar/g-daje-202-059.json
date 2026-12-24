@@ -47,11 +47,12 @@
    "id": "q1",
    "type": "open_answer",
    "prompt": "Ordina dodici alimenti secondo le tue preferenze: mela, pera, pane, riso, pasta, ceci, carote, patate, yogurt, formaggio, pesce, uova. Poi scrivi 80–110 parole: indica tre preferenze, due alimenti che mangi raramente e un pasto che prepari volentieri. Non esiste una classifica corretta.",
-   "modelAnswer": "Mi piacciono molto la pasta, il pane e le mele. Mangio volentieri anche il riso con le verdure, soprattutto quando cuciniamo insieme in famiglia. Il pesce mi piace meno e lo mangio raramente. Anche il formaggio non è tra i miei alimenti preferiti. A colazione scelgo spesso yogurt e frutta. Quando ho tempo preparo un’insalata di ceci con carote e pane. È un piatto semplice e posso portarlo a scuola. Le mie preferenze cambiano con le stagioni: in inverno desidero piatti caldi, mentre in estate preferisco qualcosa di fresco.",
+   "modelAnswer": "Mi piacciono molto la pasta, il pane e le mele. Mangio volentieri anche il riso con le verdure, soprattutto quando cuciniamo insieme in famiglia. Il pesce mi piace meno e lo mangio raramente. Anche il formaggio non è tra i miei alimenti preferiti. A colazione scelgo spesso yogurt e frutta. Quando ho tempo preparo un’insalata di ceci con carote e pane. È un piatto semplice e posso portarlo a scuola. Le mie preferenze cambiano con le stagioni: in inverno ho voglia di piatti caldi, mentre in estate preferisco qualcosa di fresco.",
    "lines": 15,
-   "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
-   "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
+   "explanation": "Controlla: (1) **Contenuto:** tre alimenti preferiti, due che mangi raramente, un piatto che prepari volentieri. (2) **Lingua:** mi piace + singolare, mi piacciono + plurale; avverbi come spesso, raramente, volentieri. (3) **Lessico:** i nomi della lista con l’articolo giusto (le mele, il pesce, le uova). (4) **Lunghezza:** 80–110 parole.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** drei Lieblingslebensmittel, zwei, die du selten isst, ein Gericht, das du gern zubereitest. (2) **Sprache:** mi piace + Singular, mi piacciono + Plural; Adverbien wie spesso, raramente, volentieri. (3) **Wortschatz:** die Nomen aus der Liste mit dem richtigen Artikel (le mele, il pesce, le uova). (4) **Umfang:** 80–110 Wörter.",
    "promptHelp": "Ordne zwölf Lebensmittel danach, wie gern du sie magst (die Liste steht in der Aufgabe). Schreibe dann 80–110 Wörter: Nenne drei Lieblingslebensmittel, zwei Lebensmittel, die du selten isst, und ein Gericht, das du gern zubereitest. Es gibt keine richtige Rangfolge."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

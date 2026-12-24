@@ -1130,7 +1130,8 @@ function selbstcheckHTML(x, q, { lesen = false, blatt = '' } = {}) {
   if (!sc) return '';
   const lang = sc.lang || (sc === h ? 'de' : x.language);
   const itB = blatt === 'it' && lang !== 'de'; // Druck mit Anweisungen in der Zielsprache
-  const sm = schreibArt(x) === 'sprachmittlung';
+  // Build 16 (inhalt89): Abitur-Gewichtung (40 % / 60 %) nur ab Klasse 10 – Sprachmittlung in Klasse 8/9 ist Übung, keine Prüfung.
+  const sm = schreibArt(x) === 'sprachmittlung' && !(Number(x.catalog?.grade) > 0 && Number(x.catalog?.grade) < 10);
   const haken = lesen ? [] : scHaken(x.id, q.id);
   const item = (it, i) => {
     const body = `<span lang="${esc(lang)}">${it.label ? `<b>${esc(it.label)}:</b> ` : ''}${rich(it.text)}</span>`;

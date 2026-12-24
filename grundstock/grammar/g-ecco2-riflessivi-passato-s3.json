@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Leute, warum habt ihr euch nicht amüsiert?“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Dopo la festa i tuoi amici sono tristi. Chiedi perché. Metti in ordine.",
+   "promptHelp": "Nach der Party sind deine Freunde traurig. Frag, warum. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

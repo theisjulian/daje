@@ -1,0 +1,65 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-verbi-con-essere-s3",
+ "title": "Quanto è costato? Quanto è durato?",
+ "language": "it",
+ "level": "A1",
+ "description": "È costato, è durato: altri verbi con essere · Quanto è costato? Quanto è durato? · livello difficile.",
+ "topics": [
+  "È costato, è durato: altri verbi con essere",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · passato prossimo: Verben mit anderem Hilfsverb als im Deutschen (piacere, costare, cominciare, finire, bastare; durare)"
+ },
+ "grammar": {
+  "topic": "ecco1-verbi-con-essere",
+  "topicTitle": "È costato, è durato: altri verbi con essere",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 13,
+  "rule": "Alcuni verbi fanno il passato prossimo con **essere**, anche se in tedesco si usa „haben“:\n| **costare** | _Il biglietto **è costato** dieci euro._ |\n| **durare** | _Il concerto **è durato** due ore._ |\n| **bastare** | _Un panino non mi **è bastato**._ |\n| **piacere** | _La gita mi **è piaciuta**._ |\nCon essere il participio **concorda con il soggetto**: _la pizza è costat**a**, i biglietti sono costat**i**, le vacanze sono durat**e**_.\nAnche **succedere** va con essere: _Che cosa **è successo**?_\n\n**cominciare** e **finire** hanno due possibilità:\n- **senza oggetto** → **essere**: _La lezione **è cominciata** alle otto._ · _Il film **è finito** tardi._\n- **con un oggetto** → **avere**: _**Ho cominciato** un libro nuovo._ · _Luca **ha finito** i compiti._",
+  "ruleHelp": "Diese Verben bilden das passato prossimo mit **essere**, obwohl man im Deutschen „haben“ sagt: **costare** (hat gekostet), **durare** (hat gedauert), **bastare** (hat gereicht), **piacere** (hat gefallen). Das Partizip richtet sich dann nach dem **Subjekt**: _la pizza è costata, le vacanze sono durate_.\n**succedere** (passieren) geht wie im Deutschen mit „sein“: _Che cosa è successo?_ – Was ist passiert?\n**cominciare / finire:** Fängt **etwas** an oder hört **etwas** auf (kein Objekt), dann **essere**: _La lezione è cominciata._ Fängt **jemand etwas** an (mit Objekt), dann **avere**: _Ho cominciato un libro._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Racconta una gita o una giornata speciale (40–60 parole): quanto è durato il viaggio, quanto è costato il biglietto, com’è stato? Usa costare, durare, piacere ed essere al passato prossimo.",
+   "promptHelp": "Erzähle von einem Ausflug oder einem besonderen Tag (40–60 Wörter): Wie lange hat die Fahrt gedauert, was hat die Karte gekostet, wie war es? Verwende costare, durare, piacere und essere im passato prossimo.",
+   "explanation": "Controlla: (1) **Contenuto:** dove, con chi, durata, prezzo, la tua opinione. (2) **Essere:** costare, durare, piacere ed essere vogliono essere (è costato, è durato, mi è piaciuto, è stato). (3) **Accordo:** il participio si accorda con il soggetto (la gita è durata, i biglietti sono costati).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** wohin, mit wem, Dauer, Preis, deine Meinung. (2) **Essere:** costare, durare, piacere und essere bilden mit essere (è costato, è durato, mi è piaciuto, è stato). (3) **Angleichung:** Das Partizip richtet sich nach dem Subjekt (la gita è durata, i biglietti sono costati).",
+   "type": "open_answer",
+   "modelAnswer": "Sabato sono andato a Monaco con mio padre. Il viaggio in treno è durato due ore e il biglietto è costato venti euro. Al museo è stato bellissimo. Il pranzo invece è costato tanto! La sera siamo andati al cinema: il film è durato tre ore, ma mi è piaciuto molto. Siamo tornati a casa alle undici.",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Was hat dein letztes Paar Schuhe gekostet? Wie lange hat dein letzter Ausflug gedauert? Sag es auf Italienisch: _Le scarpe sono costate … / La gita è durata …_",
+   "Vergleiche: _Il film è finito._ – _Ho finito il film._ Wer macht hier etwas?"
+  ]
+ }
+}

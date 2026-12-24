@@ -367,6 +367,13 @@ Mamma: Non [lo] vedi? È sul tavolo!
 Papà: E i nonni? [Li] chiamiamo per la cena?
 Sara: Sì, [li] chiamo adesso!
 
+%übung schwer | Indovinelli: che cos’è?
+#pruefstand unchecked
+?frei | Scrivi due indovinelli su un vestito o su un cibo (40–60 parole in tutto). Usa lo, la, li, le al posto del nome. In classe gli altri indovinano. || Schreibe zwei Rätsel über ein Kleidungsstück oder ein Lebensmittel (insgesamt 40–60 Wörter). Verwende lo, la, li, le statt des Nomens. In der Klasse raten die anderen.
+1. Le porto ai piedi. Le metto per andare a scuola e le tolgo quando arrivo a casa. Le compro in un negozio speciale. Che cosa sono? (le scarpe) 2. Lo bevono molti italiani la mattina al bar. Lo prendo anch’io, con un po’ di latte. È nero e caldo. Che cos’è? (il caffè)
+Zeilen: 6
+! Controlla: (1) **Contenuto:** due indovinelli con almeno tre indizi; la soluzione alla fine. (2) **Pronomi:** lo/la/li/le come il nome (le scarpe → le, il caffè → lo). (3) **Posizione:** il pronome sta prima del verbo (le metto, lo prendo). || Prüfe selbst: (1) **Inhalt:** zwei Rätsel mit mindestens drei Hinweisen; die Lösung am Ende. (2) **Pronomen:** lo/la/li/le wie das Nomen (le scarpe → le, il caffè → lo). (3) **Stellung:** Das Pronomen steht vor dem Verb (le metto, lo prendo).
+
 @thema uscire-bere | 6 · Vestiti e cibo | Parte A | I verbi irregolari uscire, bere, tenere | 4
 #lehrplan Jgst. 8 · Präsens: uscire, bere, tenere
 #regel
@@ -666,12 +673,12 @@ E a me? Nessuno [mi] regala niente!
 
 %übung mittel | Con chi?
 ?luecke | Scrivi il pronome tonico. || Ergänze das betonte Pronomen.
-Marco viene al mare con [noi]. (wir)
-Questo pacco è per [te]. (du)
+Marco viene al mare con [noi]. (io e la mia famiglia)
+Questo pacco è per [te]. (tu)
 Mia sorella? Esco sempre con [lei].
 I nonni? Abitiamo vicino a [loro].
 Paolo? Parliamo spesso di [lui].
-Senza di [me] non partite! (ich)
+Senza di [me] non partite! (io)
 Signora, questa lettera è per [Lei].
 Ragazzi, vengo con [voi]!
 ! con, per, di, a, senza + me, te, lui, lei, Lei, noi, voi, loro. || Nach Präpositionen: me, te, lui, lei, Lei, noi, voi, loro.
@@ -720,6 +727,13 @@ Il vestito piace a mia madre. → … | Le piace | Le piace il vestito. | nicht:
 Porto i fiori alla prof. → … | Le porto i fiori/Glieli porto | Le porto i fiori. | nicht: prof
 Rispondo a voi domani. → … | Vi rispondo domani | Vi rispondo domani.
 Il gelato piace a noi. → … | Ci piace il gelato/Il gelato ci piace | Ci piace il gelato.
+
+%übung schwer | Regali per tutti
+#pruefstand unchecked
+?frei | È quasi Natale. Scrivi un breve testo (40–60 parole): che cosa regali alla tua famiglia e ai tuoi amici, e perché? Usa gli, le e i pronomi tonici (a me, a lui, a lei, a loro). || Bald ist Weihnachten. Schreibe einen kurzen Text (40–60 Wörter): Was schenkst du deiner Familie und deinen Freunden, und warum? Verwende gli, le und die betonten Pronomen (a me, a lui, a lei, a loro).
+A mia madre regalo un libro, perché le piace leggere. A mio padre compro una sciarpa rossa: gli sta bene il rosso. Mia sorella? Le regalo i biglietti per un concerto. Ai miei nonni scrivo una lettera: a loro piace molto. Il mio amico Tim? A lui regalo un gioco. E a me? A me basta una cartolina!
+Zeilen: 5
+! Controlla: (1) **Contenuto:** almeno quattro persone, il regalo e il motivo. (2) **Pronomi indiretti:** gli = a lui, le = a lei; prima del verbo (le piace, gli sta bene). (3) **Pronomi tonici:** per mettere in rilievo o senza verbo (A me? A lui regalo …). || Prüfe selbst: (1) **Inhalt:** mindestens vier Personen, das Geschenk und der Grund. (2) **Indirekte Pronomen:** gli = ihm, le = ihr; vor dem Verb (le piace, gli sta bene). (3) **Betonte Pronomen:** zur Hervorhebung oder ohne Verb (A me? A lui regalo …).
 
 @thema posizione-pronomi | 6 · Vestiti e cibo | Parte B | La posizione dei pronomi | 7
 #lehrplan Jgst. 8 · Stellung der Objektpronomen bei Verneinung, Modalverben und Infinitiv
@@ -955,7 +969,7 @@ Cameriere: Cinque euro e cinquanta.
 Signora: Ecco. [Prego/Grazie], tenga il resto.
 
 %übung schwer | Trova gli errori
-?fehler | Parli con la signora Rossi (Lei). Correggi gli errori. || Du sprichst mit Frau Rossi (Lei). Korrigiere.
+?fehler | Parla con persone che non conosci: usa il Lei. Correggi gli errori. || Du sprichst mit Personen, die du nicht kennst: Verwende Lei. Korrigiere die Fehler.
 Buongiorno signora, come [stai=>sta]?
 [Senti=>Senta], dov’è la stazione?
 [Vuoi=>Vuole] un caffè?
@@ -977,20 +991,20 @@ Voglio un’acqua! (più gentile) → … | Vorrei | Vorrei un’acqua, per favo
 
 @mehr posizione-pronomi
 %übung mittel | Dove va il pronome?
-?ordnen | Metti le parole in ordine: „Den Pullover? Ich kaufe ihn nicht.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Al negozio: il maglione costa troppo. Che cosa dici? Metti in ordine. || Im Geschäft: Der Pullover ist zu teuer. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Il maglione?
 Non
 lo
 compro.
-?ordnen | Metti le parole in ordine: „Ich will ihn heute kaufen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Il maglione ti piace tanto e non vuoi aspettare. Che cosa dici? Metti in ordine. || Der Pullover gefällt dir sehr, und du willst nicht warten. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Voglio
 comprarlo
 oggi.
-?ordnen | Metti le parole in ordine: „Die Schuhe? Ich probiere sie an.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Al negozio la commessa chiede: «Vuole provare le scarpe?» Rispondi di sì. Metti in ordine. || Im Geschäft fragt die Verkäuferin, ob du die Schuhe anprobieren möchtest. Antworte mit Ja. Bringe die Teile in die richtige Reihenfolge.
 Le scarpe?
 Le
 provo.
-?ordnen | Metti le parole in ordine: „Ich schreibe ihr eine Nachricht.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Vuoi invitare Sara alla festa. Che cosa fai? Metti in ordine. || Du willst Sara zur Party einladen. Was machst du? Bringe die Teile in die richtige Reihenfolge.
 Le
 scrivo
 un messaggio.

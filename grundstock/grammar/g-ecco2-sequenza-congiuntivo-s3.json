@@ -137,10 +137,10 @@
   },
   {
    "id": "q2",
-   "prompt": "Scrivi un messaggio a un’amica o a un amico dopo un concerto. Usa: so che …, penso che … (ieri), spero che … (domani), benché …, penso di …",
-   "promptHelp": "Schreibe einer Freundin oder einem Freund nach einem Konzert. Verwende: so che …, penso che … (gestern), spero che … (morgen), benché …, penso di …",
+   "prompt": "Scrivi un messaggio a un’amica o a un amico dopo un concerto (40–60 parole). Usa: so che …, penso che … (ieri), spero che … (domani), penso di …",
+   "promptHelp": "Schreibe einer Freundin oder einem Freund nach einem Konzert (40–60 Wörter). Verwende: so che …, penso che … (gestern), spero che … (morgen), penso di …",
    "type": "open_answer",
-   "modelAnswer": "Ciao Luca! So che ieri eri al concerto anche tu. Penso che la band abbia suonato benissimo. Benché sia stanca, oggi vado alle prove. Spero che domani tu venga con me. Penso di aver trovato la mia canzone preferita!",
+   "modelAnswer": "Ciao Luca! So che ieri eri al concerto anche tu. Penso che la band abbia suonato benissimo. Sono stanca, ma oggi vado alle prove. Spero che domani tu venga con me. Penso di aver trovato la mia canzone preferita!",
    "lines": 5
   }
  ]

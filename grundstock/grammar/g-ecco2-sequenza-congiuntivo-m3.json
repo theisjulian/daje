@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 17,
+ "estimatedMinutes": 19,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -42,37 +42,42 @@
   "origin": "own",
   "order": 43,
   "rule": "Quando la frase principale è al **presente** (_penso che, credo che, spero che …_):\n| l’azione succede **adesso o dopo** | **congiuntivo presente** | _Penso che Luca **arrivi** oggi / domani._ |\n| l’azione è successa **prima** | **congiuntivo passato** | _Penso che Luca **sia arrivato** ieri._ |\n**Indicativo o congiuntivo?**\n- **indicativo:** so che, è chiaro che, secondo me, anche se, perché (causa): _So che Luca **è** qui. Anche se **piove**, usciamo._\n- **congiuntivo:** penso / credo / spero che, **benché**, **prima che**, **affinché**, **a patto che**: _Benché **piova**, usciamo._\n**Stesso soggetto → di + infinito:** _Penso **di venire**._ (io penso, io vengo) · _Penso **di aver sbagliato**._ (prima) · _Spero **di essere arrivata** in tempo._",
-  "ruleHelp": "Steht der Hauptsatz im **Präsens**, gilt: Handlung **gleichzeitig oder später** → **congiuntivo presente** (_Penso che arrivi domani_); Handlung **vorher** → **congiuntivo passato** (_Penso che sia arrivato ieri_).\n**Indikativ** nach so che, è chiaro che, secondo me, anche se, perché (= weil); **congiuntivo** nach penso/credo/spero che und nach **benché** (obwohl), **prima che** (bevor), **affinché** (damit), **a patto che** (unter der Bedingung, dass). Achtung: _anche se_ und _benché_ heißen beide „obwohl / auch wenn“, verlangen aber verschiedene Modi!\nHaben Haupt- und Nebensatz **dasselbe Subjekt**, steht **di + Infinitiv**: _Penso di venire_ (Ich glaube, dass ich komme), vorzeitig **di + aver/essere + Partizip**: _Penso di aver sbagliato_ (Ich glaube, dass ich einen Fehler gemacht habe)."
+  "ruleHelp": "Steht der Hauptsatz im **Präsens**, gilt: Handlung **gleichzeitig oder später** → **congiuntivo presente** (_Penso che arrivi domani_); Handlung **vorher** → **congiuntivo passato** (_Penso che sia arrivato ieri_).\n**Indikativ** nach so che, è chiaro che, secondo me, anche se, perché (= weil); **congiuntivo** nach penso/credo/spero che und nach **benché** (obwohl), **prima che** (bevor), **affinché** (damit), **a patto che** (unter der Bedingung, dass). Achtung: _anche se_ und _benché_ heißen beide „obwohl / auch wenn“, verlangen aber verschiedene Modi!\nHaben Haupt- und Nebensatz **dasselbe Subjekt**, steht **di + Infinitiv**: _Penso di venire_ (Ich glaube, dass ich komme), vorzeitig **di + aver/essere + Partizip**: _Penso di aver sbagliato_ (Ich glaube, dass ich einen Fehler gemacht habe).",
+  "kern": false
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in ordine: „Obwohl sie müde ist, geht Giulia zum Konzert.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Giulia è stanca, ma va lo stesso al concerto. Dillo con «benché». Metti in ordine.",
+   "promptHelp": "Giulia ist müde, geht aber trotzdem zum Konzert. Sag es mit „benché“. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
      "id": "i1",
-     "text": "Benché sia stanca,"
+     "text": "Benché"
     },
     {
      "id": "i2",
-     "text": "Giulia"
+     "text": "sia stanca,"
     },
     {
      "id": "i3",
-     "text": "va"
+     "text": "Giulia"
     },
     {
      "id": "i4",
+     "text": "va"
+    },
+    {
+     "id": "i5",
      "text": "al concerto."
     }
    ]
   },
   {
    "id": "q2",
-   "prompt": "Metti in ordine: „Ich leihe dir die Gitarre unter der Bedingung, dass du vorsichtig bist.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Presti la chitarra a un amico, ma con una condizione: deve stare attento. Metti in ordine.",
+   "promptHelp": "Du leihst einem Freund die Gitarre, aber unter einer Bedingung: Er muss vorsichtig sein. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -95,8 +100,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti in ordine: „Ich glaube, dass Luca die Karten für das Konzert schon gekauft hat.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Secondo te, Luca ha già i biglietti per il concerto. Esprimi la tua opinione. Metti in ordine.",
+   "promptHelp": "Deiner Meinung nach hat Luca die Konzertkarten schon. Drück deine Meinung aus. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -105,22 +110,26 @@
     },
     {
      "id": "i2",
-     "text": "Luca abbia già comprato"
+     "text": "Luca"
     },
     {
      "id": "i3",
-     "text": "i biglietti"
+     "text": "abbia già comprato"
     },
     {
      "id": "i4",
+     "text": "i biglietti"
+    },
+    {
+     "id": "i5",
      "text": "per il concerto."
     }
    ]
   },
   {
    "id": "q4",
-   "prompt": "Metti in ordine: „Wir beenden die Probe, bevor das Publikum kommt.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Il pubblico arriva alle otto: le prove devono finire prima. Metti in ordine.",
+   "promptHelp": "Das Publikum kommt um acht: Die Probe muss vorher fertig sein. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -139,8 +148,8 @@
   },
   {
    "id": "q5",
-   "prompt": "Metti in ordine: „Ich weiß, dass das Konzert um Punkt acht begonnen hat.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Sei sicuro dell’ora di inizio del concerto: le otto in punto. Metti in ordine.",
+   "promptHelp": "Du bist dir sicher, wann das Konzert angefangen hat: Punkt acht. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -149,14 +158,18 @@
     },
     {
      "id": "i2",
-     "text": "il concerto è cominciato"
+     "text": "il concerto"
     },
     {
      "id": "i3",
-     "text": "alle otto"
+     "text": "è cominciato"
     },
     {
      "id": "i4",
+     "text": "alle otto"
+    },
+    {
+     "id": "i5",
      "text": "in punto."
     }
    ]

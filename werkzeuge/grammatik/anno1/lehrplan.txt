@@ -114,6 +114,13 @@ Oggi mi piacciono le canzoni del concerto. → Ieri mi … | sono piaciute | Ier
 Oggi un’ora non basta per finire i compiti. → Ieri un’ora non … | è bastata | Ieri un’ora non è bastata per finire i compiti.
 ! Senza oggetto: è cominciato, è finita, è durata, sono costate, sono piaciute, è bastata. Con oggetto: ha finito il progetto, hanno cominciato un videogioco. || Ohne Objekt → essere (Partizip angeglichen), mit Objekt → avere.
 
+%übung schwer | Quanto è costato? Quanto è durato?
+#pruefstand unchecked
+?frei | Racconta una gita o una giornata speciale (40–60 parole): quanto è durato il viaggio, quanto è costato il biglietto, com’è stato? Usa costare, durare, piacere ed essere al passato prossimo. || Erzähle von einem Ausflug oder einem besonderen Tag (40–60 Wörter): Wie lange hat die Fahrt gedauert, was hat die Karte gekostet, wie war es? Verwende costare, durare, piacere und essere im passato prossimo.
+Sabato sono andato a Monaco con mio padre. Il viaggio in treno è durato due ore e il biglietto è costato venti euro. Al museo è stato bellissimo. Il pranzo invece è costato tanto! La sera siamo andati al cinema: il film è durato tre ore, ma mi è piaciuto molto. Siamo tornati a casa alle undici.
+Zeilen: 5
+! Controlla: (1) **Contenuto:** dove, con chi, durata, prezzo, la tua opinione. (2) **Essere:** costare, durare, piacere ed essere vogliono essere (è costato, è durato, mi è piaciuto, è stato). (3) **Accordo:** il participio si accorda con il soggetto (la gita è durata, i biglietti sono costati). || Prüfe selbst: (1) **Inhalt:** wohin, mit wem, Dauer, Preis, deine Meinung. (2) **Essere:** costare, durare, piacere und essere bilden mit essere (è costato, è durato, mi è piaciuto, è stato). (3) **Angleichung:** Das Partizip richtet sich nach dem Subjekt (la gita è durata, i biglietti sono costati).
+
 @thema si-impersonale | Lehrplan · Sprachliche Mittel |  | Qui si mangia bene: il si impersonale | 2
 #lehrplan Jgst. 8 · verallgemeinernde Aussagen: si impersonale / si passivante in einfachen Zeiten (Einführung; Wiederholung in Lernjahr 2)
 #regel
@@ -512,3 +519,35 @@ Aiuto [a mia sorella=>mia sorella] con l’inglese.
 Ecco Paolo: [lo=>gli] domando che ore sono.
 I miei cugini sono simpatici: [gli=>li] chiamo spesso.
 ! telefonare a, chiedere a, domandare a → con a / gli, le. aiutare, ascoltare, chiamare → senza a / lo, la, li, le. || telefonare, chiedere, domandare → mit a (gli, le); aiutare, ascoltare, chiamare → ohne a (lo, la, li, le).
+
+## Build 16 (inhalt89) · Sprachmittlung Deutsch → Italienisch mit echtem Text (de.wikipedia, CC BY-SA 4.0). Wörtliche Auszüge, Kürzungen mit […] markiert.
+@thema sprachmittlung | Lehrplan · Sprachmittlung |  | Spiega a Luca: Sprachmittlung | 7
+#lehrplan Jgst. 8 · Sprachmittlung: wesentliche Informationen aus deutschen Texten sinngemäß auf Italienisch weitergeben
+#regel
+**Mediazione:** un amico italiano non capisce il tedesco. Tu gli spieghi **con parole tue** le cose importanti. Non tradurre parola per parola.
+- Prima leggi le domande dell’amico: che cosa vuole sapere?
+- Nel testo cerca solo le risposte a queste domande.
+- Le parole difficili le spieghi con parole semplici.
+- Scrivi frasi brevi: il tuo messaggio è molto più corto del testo.
+#regel-de
+**Sprachmittlung:** Ein italienischer Freund versteht kein Deutsch. Du erklärst ihm **sinngemäß in eigenen Worten**, was wichtig ist. Nicht Wort für Wort übersetzen.
+- Lies zuerst die Fragen des Freundes: Was will er wissen?
+- Such im Text nur die Antworten auf diese Fragen.
+- Schwierige Wörter erklärst du mit einfachen Wörtern.
+- Schreib kurze Sätze: Deine Nachricht ist viel kürzer als der Text.
+
+%übung mittel | Che cos’è il Kaiserschmarrn?
+#text-de Kaiserschmarrn (Wikipedia, gekürzt)
+Der Kaiserschmarrn […] ist ein biskuitartiger Schmarrn aus Palatschinkenteig, welcher durch Schlagen des Eiklars als Schaumteig gebraten wird und gezuckert sowie mit Früchten wie Rosinen im Teig verfeinert und mit Zwetschkenröster oder anderen eingekochten oder pürierten Früchten wie Apfelmus, serviert wird.
+
+Der Kaiserschmarrn zählt neben Apfelstrudel, Sachertorte und Kipferl zu den bekanntesten Süßspeisen der österreichischen Küche. Der Name und Entstehungsgeschichten beziehen sich auf Kaiser Franz Joseph I. […]
+
+Als ein Hofküchen-Pâtissier, der für die notorisch linienbewusste Kaiserin Elisabeth gerne besonders leichte Desserts kreierte, mit einer neuen Komposition aus Omelettenteig und Zwetschkenröster in der kulinarischen Gunst der Kaiserin gar nicht zu landen vermochte, sprang seine Majestät in die Bresche und aß die Portion der Kaiserin mit den Worten „Na geb’ er mir halt den Schmarren her, den unser Leopold da wieder z’sammenkocht hat“ auf. […]
+
+Der aus Mehl, Milch, Eiern und etwas Zucker und Salz zubereitete Teig wird in einer Pfanne auf mittlerer Hitze in Butter gebacken, bis die Unterseite fest ist. Dann wird er mit einem Kochlöffel oder einem Pfannenwender zerteilt und wiederholt vorsichtig gewendet, bis er fertig ist. Er wird mit Staubzucker bestreut und traditionell mit Zwetschkenröster, heute sonst auch sehr häufig mit Apfelmus, serviert. Kaiserschmarrn gibt es in zahllosen Varianten, wie karamellisiert, mit Rosinen oder Mandeln.
+#quelle https://de.wikipedia.org/w/index.php?title=Kaiserschmarrn&oldid=271159575 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Kaiserschmarrn | Wikipedia (de.wikipedia.org) | 2026-10-08 | Text: Artikel „Kaiserschmarrn“. In: Wikipedia – Die freie Enzyklopädie (de.wikipedia.org), Bearbeitungsstand 8. Oktober 2026, Version 271159575: https://de.wikipedia.org/w/index.php?title=Kaiserschmarrn&oldid=271159575, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://de.wikipedia.org/w/index.php?title=Kaiserschmarrn&action=history). Wörtliche Auszüge aus Einleitung, „Legenden zur Wortherkunft“ und „Zubereitung“, gekürzt ([…]), Leerzeichen vereinheitlicht, sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | Il tuo amico Luca di Bologna è da te in Baviera. Al ristorante legge sul menù „Kaiserschmarrn“ e ti chiede: «Che cos’è? Con che cosa si fa? Perché si chiama così?» Leggi il testo tedesco e scrivi a Luca un messaggio (60–80 parole). Rispondi alle sue tre domande. Parole utili: Kaiser = imperatore, Kaiserin = imperatrice, Pfanne = padella, Zwetschgen = prugne, Apfelmus = purea di mele. **Mediazione:** riferisci il contenuto con parole tue, non tradurre parola per parola. || Dein Freund Luca aus Bologna ist bei dir in Bayern. Im Restaurant liest er auf der Karte „Kaiserschmarrn“ und fragt dich: „Was ist das? Woraus macht man es? Warum heißt es so?“ Lies den deutschen Text und schreib Luca eine Nachricht auf Italienisch (60–80 Wörter). Beantworte seine drei Fragen. Nützliche Wörter: Kaiser = imperatore, Kaiserin = imperatrice, Pfanne = padella, Zwetschgen = prugne, Apfelmus = purea di mele. Sinngemäß, nicht Wort für Wort.
+Ciao Luca! Il Kaiserschmarrn è un dolce famoso della cucina austriaca. Si fa con farina, latte, uova, un po’ di zucchero e sale. Si cucina in padella con il burro e poi si taglia a pezzi. Sopra c’è lo zucchero a velo. Di solito si mangia con le prugne cotte o con la purea di mele. E il nome? „Kaiser“ vuol dire „imperatore“: secondo una leggenda, all’imperatrice Elisabetta il dolce non piace e allora l’imperatore Francesco Giuseppe mangia anche la sua porzione. Provalo!
+Zeilen: 8
+! Controlla: (1) **Contenuto:** che cos’è (un dolce austriaco), gli ingredienti principali, come si mangia, perché si chiama così. Le varianti (con mandorle, caramellato) e le parole del cuoco non servono a Luca. (2) **Destinatario:** messaggio a un amico, con saluto; rispondi alle sue tre domande. (3) **Parole tue:** spieghi „Kaiser“ con una parola italiana, frasi brevi, niente traduzione parola per parola. (4) **Lingua:** presente, «si fa / si mangia», articoli e accordi giusti (un dolce, la purea). || Prüfe selbst: (1) **Inhalt:** was es ist (österreichische Süßspeise), die wichtigsten Zutaten, wie man es isst, warum es so heißt. Die Varianten (mit Mandeln, karamellisiert) und das Zitat des Kaisers braucht Luca nicht. (2) **Adressat:** Nachricht an einen Freund mit Anrede; alle drei Fragen beantwortet. (3) **Eigene Worte:** „Kaiser“ mit einem italienischen Wort erklärt, kurze Sätze, nicht Wort für Wort übersetzt. (4) **Sprache:** Präsens, „si fa / si mangia“, Artikel und Angleichung richtig (un dolce, la purea).

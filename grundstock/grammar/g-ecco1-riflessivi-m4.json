@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Ich stehe um sieben Uhr auf.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "– A che ora ti alzi la mattina? Rispondi: alle sette. Metti in ordine.",
+   "promptHelp": "– Um wie viel Uhr stehst du morgens auf? Antworte: um sieben. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Wascht ihr euch die Hände?“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "È ora di pranzo. Chiedi ai bambini: e le mani? Metti in ordine.",
+   "promptHelp": "Es ist Zeit zum Mittagessen. Frag die Kinder: Und die Hände? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -91,8 +91,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Am Sonntag ruhen wir uns aus.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "La domenica non andate a scuola e non lavorate. Che cosa fate? Metti in ordine.",
+   "promptHelp": "Sonntags habt ihr keine Schule und arbeitet nicht. Was macht ihr? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -111,8 +111,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Paola zieht sich nicht schnell an.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Paola esce sempre tardi di casa. Perché? Metti in ordine.",
+   "promptHelp": "Paola kommt immer spät aus dem Haus. Warum? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "non va prima del pronome riflessivo: non si veste.",
    "explanationHelp": "non steht vor dem Reflexivpronomen.",
    "type": "ordering",

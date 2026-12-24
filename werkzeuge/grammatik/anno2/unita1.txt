@@ -440,29 +440,29 @@ D’estate la gente fa molte feste in piazza. → D’estate … | si fanno | D�
 ! la gente / tutti + verbo → si + verbo; con un nome plurale il verbo va al plurale. || la gente / tutti + Verb → si + Verb; bei einem Nomen im Plural steht das Verb im Plural.
 
 %übung mittel | Metti in ordine
-?ordnen | Metti le parole in ordine: „In Italien isst man viel Pasta.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Parla in generale delle abitudini in Italia: la pasta. Metti in ordine. || Sprich allgemein über Gewohnheiten in Italien: Nudeln. Bringe die Teile in die richtige Reihenfolge.
 In Italia
 si
 mangia
 molta pasta.
-?ordnen | Metti le parole in ordine: „Hier darf man nicht parken.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Vedi un cartello con una P e una riga rossa. Che cosa significa? Metti in ordine. || Du siehst ein Schild mit einem P und einem roten Strich. Was bedeutet es? Bringe die Teile in die richtige Reihenfolge.
 Qui
 non
 si
 può
 parcheggiare.
-?ordnen | Metti le parole in ordine: „In der Klasse benutzt man keine Handys.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Spiega a un ospite una regola della tua classe sui telefonini. Metti in ordine. || Erkläre einem Gast eine Regel deiner Klasse zu Handys. Bringe die Teile in die richtige Reihenfolge.
 In classe
 non
 si
 usano
 i telefonini.
-?ordnen | Metti le parole in ordine: „Wo kauft man die Fahrkarten?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Alla stazione non trovi la biglietteria. Chiedi. Metti in ordine. || Am Bahnhof findest du den Fahrkartenschalter nicht. Frag. Bringe die Teile in die richtige Reihenfolge.
 Dove
 si
 comprano
 i biglietti?
-?ordnen | Metti le parole in ordine: „Wie sagt man ‚Danke‘ auf Italienisch?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Vuoi sapere la parola italiana per «Danke». Chiedi. Metti in ordine. || Du willst das italienische Wort für „Danke“ wissen. Frag. Bringe die Teile in die richtige Reihenfolge.
 Come
 si
 dice
@@ -589,28 +589,36 @@ Quella sera (noi, mangiare) [abbiamo mangiato] tutti insieme in giardino.
 ! da bambino, di solito, mentre, descrizioni → imperfetto; un giorno, quella sera → passato prossimo. || da bambino, di solito, mentre, Beschreibungen → imperfetto; un giorno, quella sera → passato prossimo.
 
 %übung mittel | Costruisci le frasi
-?ordnen | Metti le parole in ordine: „Während ich die Hausaufgaben machte, kam eine Nachricht.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Racconta: facevi i compiti e, a un certo punto, il telefono ha suonato. Metti in ordine. || Erzähle: Du warst bei den Hausaufgaben, und plötzlich hat das Handy geklingelt. Bringe die Teile in die richtige Reihenfolge.
 Mentre
-facevo i compiti,
+facevo
+i compiti,
 è arrivato
 un messaggio.
-?ordnen | Metti le parole in ordine: „Als Kind hatte Sara Angst vor Hunden.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Com’era Sara da bambina? Parla della sua paura. Metti in ordine. || Wie war Sara als Kind? Sprich über ihre Angst. Bringe die Teile in die richtige Reihenfolge.
 Da piccola
 Sara
 aveva
 paura
 dei cani.
-?ordnen | Metti le parole in ordine: „Gestern sind wir ausgegangen, weil schönes Wetter war.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Ieri c’era il sole, così tu e i tuoi amici avete fatto una passeggiata. Racconta. Metti in ordine. || Gestern schien die Sonne, also seid ihr spazieren gegangen. Erzähle. Bringe die Teile in die richtige Reihenfolge.
 Ieri
 siamo usciti
 perché
 faceva
 bel tempo.
-?ordnen | Metti le parole in ordine: „Als ich ankam, schliefen alle schon.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Sei tornata a casa a mezzanotte: tutti erano a letto. Racconta. Metti in ordine. || Du bist um Mitternacht heimgekommen: Alle lagen im Bett. Erzähle. Bringe die Teile in die richtige Reihenfolge.
 Quando
 sono arrivata,
 tutti
 dormivano già.
+
+%übung schwer | Una foto di quando ero piccolo/piccola
+#pruefstand unchecked
+?frei | Scegli una foto di quando eri piccolo o piccola. Scrivi (60–80 parole): quanti anni avevi, dov’eri, che tempo faceva, che cosa facevano le persone (imperfetto) – e che cosa è successo quel giorno (passato prossimo). || Wähle ein Foto aus deiner Kindheit. Schreibe (60–80 Wörter): wie alt du warst, wo du warst, wie das Wetter war, was die Leute gemacht haben (imperfetto) – und was an dem Tag passiert ist (passato prossimo).
+In questa foto avevo sei anni. Eravamo al mare con i nonni. Faceva molto caldo e io portavo un cappello giallo. Mio fratello costruiva un castello di sabbia. A un certo punto è arrivata un’onda grande e ha distrutto il castello! Mio fratello ha pianto, io invece ho riso tanto. Poi il nonno ci ha comprato un gelato e abbiamo fatto pace.
+Zeilen: 8
+! Controlla: (1) **Situazione:** età, luogo, tempo, che cosa facevano le persone, all’imperfetto. (2) **Fatti:** che cosa è successo, uno dopo l’altro, al passato prossimo. (3) **Parole segnale:** a un certo punto, poi, mentre, alla fine. (4) **Lingua:** essere o avere al passato prossimo, accordo del participio (è arrivata). || Prüfe selbst: (1) **Situation:** Alter, Ort, Wetter, was die Leute gemacht haben, im imperfetto. (2) **Ereignisse:** was nacheinander passiert ist, im passato prossimo. (3) **Signalwörter:** a un certo punto, poi, mentre, alla fine. (4) **Sprache:** essere oder avere im passato prossimo, Angleichung des Partizips (è arrivata).
 
 @thema riflessivi-passato | 1 · Ricordi | Ripasso | Verbi riflessivi al passato | 6
 #lehrplan Jgst. 9 · reflexive Verben im passato prossimo und imperfetto
@@ -734,7 +742,7 @@ Quel giorno noi quattro (divertirsi) [ci siamo divertiti] come una volta.
 ! Sara e sua cugina → -e (preparate); con Leo e Dario → -i (divertiti). || Sara und ihre Cousine → -e (preparate); mit Leo und Dario → -i (divertiti).
 
 %übung schwer | Una giornata speciale
-?ordnen | Metti le parole in ordine: „Leute, warum habt ihr euch nicht amüsiert?“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Dopo la festa i tuoi amici sono tristi. Chiedi perché. Metti in ordine. || Nach der Party sind deine Freunde traurig. Frag, warum. Bringe die Teile in die richtige Reihenfolge.
 Ragazzi,
 perché
 non

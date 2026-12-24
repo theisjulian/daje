@@ -292,6 +292,13 @@ E voi, che cosa (fare) [fate] oggi a scuola?
 I miei compagni (preferire) [preferiscono] il basket.
 ! dormire non ha -isc-: lui dorme. || dormire hat kein -isc-: lui dorme.
 
+%übung schwer | Un’e-mail sulla mia scuola
+#pruefstand unchecked
+?frei | Scrivi un’e-mail a Giulia sulla tua scuola (40–60 parole). Usa fare e almeno tre verbi in -isc- (capire, finire, preferire, pulire …). || Schreib Giulia eine E-Mail über deine Schule (40–60 Wörter). Verwende fare und mindestens drei Verben mit -isc- (capire, finire, preferire, pulire …).
+Cara Giulia, le lezioni cominciano alle otto e finiscono all’una. Il lunedì facciamo due ore di matematica. Io capisco bene la matematica, ma preferisco l’italiano! Alle dieci facciamo una pausa e mangiamo un panino. Dopo la lezione di arte puliamo i banchi. Il pomeriggio faccio i compiti. E tu che cosa preferisci? Ciao, Anna
+Zeilen: 6
+! Controlla: (1) **Contenuto:** orario, materie, pausa, pomeriggio e una domanda a Giulia. (2) **Verbi in -isc-:** io capisco, tu preferisci, loro finiscono, ma noi puliamo (senza -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno. || Prüfe selbst: (1) **Inhalt:** Stundenplan, Fächer, Pause, Nachmittag und eine Frage an Giulia. (2) **Verben mit -isc-:** io capisco, tu preferisci, loro finiscono, aber noi puliamo (ohne -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno.
+
 @thema imperativo | 3 · La scuola | Parte A | L’imperativo (tu, voi) e la negazione | 3
 #lehrplan Jgst. 8 · Imperativ 2. Person Singular und Plural, verneint
 #regel
@@ -563,26 +570,26 @@ Che cosa porti al tuo amico? (i compiti) | Gli porto i compiti | Gli porto i com
 
 @mehr imperativo
 %übung mittel | Ordini e consigli
-?ordnen | Metti le parole in ordine: „Mach das Fenster zu, bitte!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | In classe fa freddo. Che cosa dici a un compagno? Metti in ordine. || Im Klassenzimmer ist es kalt. Was sagst du zu einem Mitschüler? Bringe die Teile in die richtige Reihenfolge.
 Chiudi
 la finestra,
 per favore!
 ! Imperativo (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Negativo (tu): non + infinito (non andare). Voi: come il presente (non parlate). || Imperativ (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Verneint (tu): non + Infinitiv (non andare). Voi: wie das Präsens (non parlate).
-?ordnen | Metti le parole in ordine: „Geh nicht ins Kino, lern Mathe!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Domani c’è il compito di matematica, ma il tuo amico vuole andare al cinema. Che cosa gli dici? Metti in ordine. || Morgen ist die Mathe-Schulaufgabe, aber dein Freund will ins Kino. Was sagst du ihm? Bringe die Teile in die richtige Reihenfolge.
 Non
 andare
 al cinema,
 studia
 matematica!
 ! Imperativo (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Negativo (tu): non + infinito (non andare). Voi: come il presente (non parlate). || Imperativ (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Verneint (tu): non + Infinitiv (non andare). Voi: wie das Präsens (non parlate).
-?ordnen | Metti le parole in ordine: „Kinder, sprecht nicht so laut!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | In biblioteca due ragazzi parlano a voce alta. Che cosa dici? Metti in ordine. || In der Bibliothek sprechen zwei Jungen laut. Was sagst du? Bringe die Teile in die richtige Reihenfolge.
 Ragazzi,
 non
 parlate
 così
 forte!
 ! Imperativo (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Negativo (tu): non + infinito (non andare). Voi: come il presente (non parlate). || Imperativ (tu): -are → -a (telefona), -ere/-ire → -i (chiudi). Verneint (tu): non + Infinitiv (non andare). Voi: wie das Präsens (non parlate).
-?ordnen | Metti le parole in ordine: „Ruf heute Abend die Oma an!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Oggi è il compleanno della nonna. Che cosa dici a tuo fratello? Metti in ordine. || Heute hat Oma Geburtstag. Was sagst du zu deinem Bruder? Bringe die Teile in die richtige Reihenfolge.
 Telefona
 alla nonna
 stasera!

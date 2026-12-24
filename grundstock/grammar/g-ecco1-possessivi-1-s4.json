@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-possessivi-1-s4",
+ "title": "La mia camera e le mie cose",
+ "language": "it",
+ "level": "A1",
+ "description": "Gli aggettivi possessivi (1) · La mia camera e le mie cose · livello difficile.",
+ "topics": [
+  "Gli aggettivi possessivi (1)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 2 · La mia camera · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "2 · La mia camera",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Possessivbegleiter"
+ },
+ "grammar": {
+  "topic": "ecco1-possessivi-1",
+  "topicTitle": "Gli aggettivi possessivi (1)",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 54,
+  "rule": "Prima del possessivo di solito c’è **l’articolo**:\n| | m. sing. | f. sing. | m. plur. | f. plur. |\n| io | il mio | la mia | i miei | le mie |\n| tu | il tuo | la tua | i tuoi | le tue |\n| lui / lei | il suo | la sua | i suoi | le sue |\n| noi | il nostro | la nostra | i nostri | le nostre |\n| voi | il vostro | la vostra | i vostri | le vostre |\n| loro | il loro | la loro | i loro | le loro |\n\nLa forma dipende dalla **cosa**, non dalla persona: _Marco e **la sua** borsa_, _Giulia e **il suo** zaino_.",
+  "ruleHelp": "Vor dem Possessivbegleiter steht meist der **Artikel**: il mio zaino, la mia borsa, i miei libri, le mie riviste.\nDie Form richtet sich nach dem **Besitz**, nicht nach dem Besitzer: _Marco e la sua borsa_ (seine Tasche), _Giulia e il suo zaino_ (ihr Rucksack). loro bleibt immer gleich."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Descrivi la tua camera e le tue cose preferite (40–60 parole). Usa almeno sei possessivi (mio, mia, miei, mie, suo, sua …).",
+   "promptHelp": "Beschreibe dein Zimmer und deine Lieblingssachen (40–60 Wörter). Verwende mindestens sechs Possessivbegleiter (mio, mia, miei, mie, suo, sua …).",
+   "explanation": "Controlla: (1) **Contenuto:** almeno sei cose della tua camera. (2) **Possessivi:** con l’articolo (il mio letto, le mie piante); con i nomi di famiglia al singolare senza articolo (mio fratello). (3) **Lingua:** il possessivo si accorda con la cosa (la sua camera, i suoi giochi).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deinem Zimmer. (2) **Possessiv:** mit Artikel (il mio letto, le mie piante); bei Familienmitgliedern im Singular ohne Artikel (mio fratello). (3) **Sprache:** Das Possessiv richtet sich nach der Sache (la sua camera, i suoi giochi).",
+   "type": "open_answer",
+   "modelAnswer": "La mia camera è piccola, ma mi piace. Sul mio letto ci sono i miei cuscini colorati. La mia scrivania è vicino alla finestra: lì ci sono i miei libri e il mio computer. Le mie piante sono sulla finestra. Mio fratello ha la sua camera, ma i suoi giochi sono spesso nella mia!",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

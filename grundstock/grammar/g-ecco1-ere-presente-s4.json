@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-ere-presente-s4",
+ "title": "Un messaggio a Giulia: la mia mattina",
+ "language": "it",
+ "level": "A1",
+ "description": "I verbi in -ere al presente · Un messaggio a Giulia: la mia mattina · livello difficile.",
+ "topics": [
+  "I verbi in -ere al presente",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 1 · La città · Parte B.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "1 · La città",
+   "section": "Parte B"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Präsens: regelmäßige Verben"
+ },
+ "grammar": {
+  "topic": "ecco1-ere-presente",
+  "topicTitle": "I verbi in -ere al presente",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 94,
+  "rule": "| persona | prendere | vedere |\n| io | prend**o** | ved**o** |\n| tu | prend**i** | ved**i** |\n| lui / lei | prend**e** | ved**e** |\n| noi | prend**iamo** | ved**iamo** |\n| voi | prend**ete** | ved**ete** |\n| loro | prend**ono** | ved**ono** |\n\nDifferenza con -are: **lui/lei -e** (non -a), **voi -ete**, **loro -ono**.",
+  "ruleHelp": "Unterschied zu -are: **lui/lei -e** (nicht -a), **voi -ete**, **loro -ono** (siehe Tabelle)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi un messaggio a Giulia (40–60 parole): come vai a scuola, che cosa leggi o scrivi, che cosa vedi dalla finestra della classe? Usa almeno cinque verbi in -ere (prendere, leggere, scrivere, vedere, rispondere …).",
+   "promptHelp": "Schreib Giulia eine Nachricht (40–60 Wörter): Wie kommst du zur Schule, was liest oder schreibst du, was siehst du aus dem Klassenfenster? Verwende mindestens fünf Verben auf -ere (prendere, leggere, scrivere, vedere, rispondere …).",
+   "explanation": "Controlla: (1) **Contenuto:** come vai a scuola, che cosa fai sull’autobus o in classe, una domanda a Giulia. (2) **Verbi in -ere:** almeno cinque, con la desinenza giusta (io prendo, tu leggi, noi prendiamo). (3) **Lingua:** articoli giusti (l’autobus, la bici).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** wie du zur Schule kommst, was du im Bus oder in der Klasse machst, eine Frage an Giulia. (2) **Verben auf -ere:** mindestens fünf, mit der richtigen Endung (io prendo, tu leggi, noi prendiamo). (3) **Sprache:** richtige Artikel (l’autobus, la bici).",
+   "type": "open_answer",
+   "modelAnswer": "Ciao Giulia! La mattina prendo l’autobus alle sette e mezza. Sull’autobus leggo un libro o scrivo messaggi. Dalla finestra della mia classe vedo un parco e un fiume. Il pomeriggio mio fratello e io prendiamo la bici. E tu? Prendi l’autobus anche tu? Che cosa leggi in questi giorni? Rispondi presto!",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

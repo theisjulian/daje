@@ -149,8 +149,11 @@ function grPhase(x) {
 const GR_KERN_PLAN = ['E', 'B', 'B', 'A', 'F'];
 const GR_NAH = { E: ['B', 'A', 'F'], B: ['E', 'A', 'F'], A: ['B', 'F', 'E'], F: ['A', 'B', 'E'] };
 function grKern(t) {
-  const items = t.items;
-  if (t._kern && t._kern.n === items.length) return t._kern.list;
+  if (t._kern && t._kern.n === t.items.length) return t._kern.list;
+  /* Build 16 (inhalt89): Übungen mit grammar.kern === false (mechanische Formanalyse, Stoff aus späteren Jahrgängen)
+     stehen nie im Kern, nur unter „Mehr Übung“ – außer das Thema hätte sonst gar keine Übung. */
+  const ohne = t.items.filter(x => x.grammar?.kern !== false);
+  const items = ohne.length ? ohne : t.items;
   const lv = { leicht: 0, mittel: 1, schwer: 2 };
   let list;
   if (items.length <= 6) list = items.slice();
@@ -164,7 +167,7 @@ function grKern(t) {
     list = pick;
   }
   list = list.sort((a, b) => GR_PH_RANG[grPhase(a)] - GR_PH_RANG[grPhase(b)] || lv[a.grammar.difficulty] - lv[b.grammar.difficulty] || (a.grammar.order ?? 0) - (b.grammar.order ?? 0));
-  t._kern = { n: items.length, list };
+  t._kern = { n: t.items.length, list };
   return list;
 }
 /* Build 14 (D14-06): grundlegendes (gA) und erhöhtes Niveau (eA) in Klasse 12/13. eA-Stoff erkennt man am Lehrplanbezug „(eA)“

@@ -52,7 +52,7 @@
    "explanation": "con, per, di, a, senza + me, te, lui, lei, Lei, noi, voi, loro.",
    "explanationHelp": "Nach Präpositionen: me, te, lui, lei, Lei, noi, voi, loro.",
    "type": "gap_fill",
-   "text": "Marco viene al mare con [[g1]]. (wir)\nQuesto pacco è per [[g2]]. (du)\nMia sorella? Esco sempre con [[g3]].\nI nonni? Abitiamo vicino a [[g4]].\nPaolo? Parliamo spesso di [[g5]].\nSenza di [[g6]] non partite! (ich)\nSignora, questa lettera è per [[g7]].\nRagazzi, vengo con [[g8]]!",
+   "text": "Marco viene al mare con [[g1]]. (io e la mia famiglia)\nQuesto pacco è per [[g2]]. (tu)\nMia sorella? Esco sempre con [[g3]].\nI nonni? Abitiamo vicino a [[g4]].\nPaolo? Parliamo spesso di [[g5]].\nSenza di [[g6]] non partite! (io)\nSignora, questa lettera è per [[g7]].\nRagazzi, vengo con [[g8]]!",
    "gaps": [
     {
      "id": "g1",

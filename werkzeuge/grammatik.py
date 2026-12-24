@@ -21,6 +21,7 @@ Nur innerhalb einer %übung (Build 12, Sprachmittlung / Leseverstehen mit echtem
   #quelle <URL> | <Urheber> | <Titel> | <Website> | <Datum> | <Zitierzeile mit Lizenz und „gekürzt“>
                     → sources[] kind „external“, rights „cleared“ (nur für eindeutig offene Lizenzen verwenden!)
   #pruefstand unchecked   → reviewStatus „unchecked“ (Lernende sehen den Hinweis „noch nicht geprüft“)
+  #kern aus         → grammar.kern = false: Übung steht nie im Kern des Themas, nur unter „Mehr Übung“ (Build 16)
 
 Typen:
   auswahl    Satz mit {richtig*|falsch|falsch}; mehrere Lücken je Zeile möglich             → gap_choice
@@ -263,6 +264,10 @@ def parse(path):
                                   'meta': {'url': url, 'author': autor, 'title': titel, 'site': site, 'date': datum}})
             mode = 'ex'
             continue
+        if ex is not None and mode in ('ex', 'text') and line.strip() == '#kern aus':
+            ex['kern'] = False
+            mode = 'ex'
+            continue
         if ex is not None and mode in ('ex', 'text') and line.startswith('#pruefstand'):
             ex['review'] = line[11:].strip()
             mode = 'ex'
@@ -345,6 +350,8 @@ def packages(book, topics):
                         raise ValueError(f"{pid}/{q['id']}: Belegstelle steht nicht wörtlich im Text: {q['evidence'][:60]}")
             if e.get('review'):
                 p['reviewStatus'] = e['review']
+            if e.get('kern') is False:
+                p['grammar']['kern'] = False
             if t['warmup']:
                 p['teacherNotes'] = {'warmup': t['warmup']}
             yield pid, p

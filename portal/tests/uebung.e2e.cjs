@@ -1419,14 +1419,16 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.fill('textarea[data-listen-answer]', 'Gentile professoressa, ho un problema con il progetto.');
     await page.evaluate(() => document.querySelector('#listening-form [type=submit]').click());
     await page.waitForTimeout(300);
-    // Build 15 (L15-05): „90–120 parole“ – 8 Wörter sind noch nicht abgegeben; Zähler „8 / 90–120 Wörter“
+    // Build 15 (L15-05): Umfang aus dem Auftrag – 8 Wörter sind noch nicht abgegeben; Build 16 (inhalt89): 047 jetzt „70–90 parole“
     assert.match(await page.textContent('.oa-kurz'), /Noch nicht fertig/);
-    assert.match(await page.textContent('[data-oa-zaehler]'), /8 \/ 90–120 Wörter/);
+    assert.match(await page.textContent('[data-oa-zaehler]'), /8 \/ 70–90 Wörter/);
     await page.fill('textarea[data-listen-answer]', 'Gentile professoressa, le scrivo perché ho un problema con il progetto di storia. Il mio gruppo non riesce a trovare le fonti sulla città. Ho già cercato in biblioteca e su internet. Potremmo parlarne giovedì dopo la lezione? Cordiali saluti, Luca');
     await page.evaluate(() => document.querySelector('#listening-form [type=submit]').click());
     await page.waitForTimeout(300);
-    assert.equal(await page.$$eval('.oa-check input[type=checkbox]', l => l.length), 3);
-    assert.match(await page.textContent('.oa-check'), /Anrede und Gruß/);
+    // Build 16 (K-17): eigene, abhakbare Prüfliste der Aufgabe ersetzt die allgemeine Liste der Textsorte (die bleibt erkannt)
+    assert.equal(await page.$$eval('.oa-check input[type=checkbox]', l => l.length), 4);
+    assert.match(await page.textContent('.oa-check'), /Cordiali saluti/);
+    assert.equal(await page.evaluate(() => textsorte(findTask('g-daje-202-047'), findTask('g-daje-202-047').questions[0])), 'mail');
     assert.equal(await page.evaluate(() => textsorte(findTask('g-ecco1-artikel-sg-s4'), findTask('g-ecco1-artikel-sg-s4').questions[0])), '', '„Scrivi 5 frasi“ ohne Liste');
     await ctx.close();
   });

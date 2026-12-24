@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-isc-fare-s5",
+ "title": "Un’e-mail sulla mia scuola",
+ "language": "it",
+ "level": "A1",
+ "description": "I verbi in -isc- e fare · Un’e-mail sulla mia scuola · livello difficile.",
+ "topics": [
+  "I verbi in -isc- e fare",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 3 · La scuola · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "3 · La scuola",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Präsens: fare, Verben auf -isc-"
+ },
+ "grammar": {
+  "topic": "ecco1-isc-fare",
+  "topicTitle": "I verbi in -isc- e fare",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 25,
+  "rule": "Molti verbi in -ire hanno **-isc-**, ma **non** con noi e voi:\n| persona | capire | finire |\n| io | cap**isc**o | fin**isc**o |\n| tu | cap**isc**i | fin**isc**i |\n| lui / lei | cap**isc**e | fin**isc**e |\n| noi | cap**iamo** | fin**iamo** |\n| voi | cap**ite** | fin**ite** |\n| loro | cap**isc**ono | fin**isc**ono |\n\nPronuncia: -isco [isko], ma -isci, -isce [iʃi, iʃe].\n**fare** è irregolare:\n| io | tu | lui / lei | noi | voi | loro |\n| faccio | fai | fa | facciamo | fate | fanno |",
+  "ruleHelp": "Viele Verben auf -ire schieben **-isc-** ein, aber **nicht** bei noi und voi (capiamo, capite). Aussprache: -isco [isko], -isci/-isce [iʃi, iʃe].\n**fare** (machen) ist unregelmäßig: faccio, fai, fa, facciamo, fate, fanno."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi un’e-mail a Giulia sulla tua scuola (40–60 parole). Usa fare e almeno tre verbi in -isc- (capire, finire, preferire, pulire …).",
+   "promptHelp": "Schreib Giulia eine E-Mail über deine Schule (40–60 Wörter). Verwende fare und mindestens drei Verben mit -isc- (capire, finire, preferire, pulire …).",
+   "explanation": "Controlla: (1) **Contenuto:** orario, materie, pausa, pomeriggio e una domanda a Giulia. (2) **Verbi in -isc-:** io capisco, tu preferisci, loro finiscono, ma noi puliamo (senza -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Stundenplan, Fächer, Pause, Nachmittag und eine Frage an Giulia. (2) **Verben mit -isc-:** io capisco, tu preferisci, loro finiscono, aber noi puliamo (ohne -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno.",
+   "type": "open_answer",
+   "modelAnswer": "Cara Giulia, le lezioni cominciano alle otto e finiscono all’una. Il lunedì facciamo due ore di matematica. Io capisco bene la matematica, ma preferisco l’italiano! Alle dieci facciamo una pausa e mangiamo un panino. Dopo la lezione di arte puliamo i banchi. Il pomeriggio faccio i compiti. E tu che cosa preferisci? Ciao, Anna",
+   "lines": 6
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

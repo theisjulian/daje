@@ -46,12 +46,13 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Scrivi una presentazione di 90–120 parole per il gruppo della radio. Includi nome inventato, età, luogo, studio, due interessi, un’attività e una domanda al gruppo.",
-   "modelAnswer": "Mi chiamo Emma e ho sedici anni. Abito in una piccola città vicino a Ferrara e frequento un istituto tecnico. Vivo con mia madre e mio fratello. Mi interessano la musica e le storie delle persone. Nel tempo libero suono la chitarra e leggo racconti brevi. Il sabato incontro i miei amici in biblioteca. Vorrei partecipare alla radio perché mi piace fare domande e ascoltare risposte diverse. Non conosco ancora gli strumenti, ma posso imparare. Preferisco lavorare in un piccolo gruppo e preparare bene gli incontri. Voi come scegliete gli argomenti delle trasmissioni?",
+   "prompt": "Scrivi una presentazione di 70–90 parole per il gruppo della radio. Includi nome inventato, età, luogo, studio, due interessi, un’attività e una domanda al gruppo.",
+   "modelAnswer": "Mi chiamo Emma e ho quattordici anni. Abito in una piccola città vicino a Ferrara e vado al liceo. Vivo con mia madre e mio fratello. Mi interessano la musica e le storie delle persone. Nel tempo libero suono la chitarra e leggo racconti brevi. Il sabato incontro i miei amici in biblioteca. Vorrei partecipare alla radio perché mi piace fare domande e ascoltare risposte diverse. Preferisco lavorare in un piccolo gruppo e preparare bene gli incontri. Voi come scegliete gli argomenti delle trasmissioni?",
    "lines": 15,
-   "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
-   "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
-   "promptHelp": "Schreibe eine Vorstellung von 90–120 Wörtern für die Radiogruppe. Nenne einen erfundenen Namen, Alter, Wohnort, Schule bzw. Ausbildung, zwei Interessen, eine Aktivität und eine Frage an die Gruppe."
+   "explanation": "Controlla: (1) **Contenuto:** nome, età, luogo, scuola, due interessi, un’attività e una domanda al gruppo. (2) **Destinatario:** ti presenti a un gruppo: alla fine una domanda con «voi». (3) **Lingua:** presente; mi piace / mi interessa + singolare, mi piacciono / mi interessano + plurale. (4) **Lunghezza:** 70–90 parole.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Name, Alter, Wohnort, Schule, zwei Interessen, eine Aktivität und eine Frage an die Gruppe. (2) **Adressat:** Du stellst dich einer Gruppe vor: am Ende eine Frage mit „voi“. (3) **Sprache:** Präsens; mi piace / mi interessa + Singular, mi piacciono / mi interessano + Plural. (4) **Umfang:** 70–90 Wörter.",
+   "promptHelp": "Schreibe eine Vorstellung von 70–90 Wörtern für die Radiogruppe. Nenne einen erfundenen Namen, Alter, Wohnort, Schule bzw. Ausbildung, zwei Interessen, eine Aktivität und eine Frage an die Gruppe."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

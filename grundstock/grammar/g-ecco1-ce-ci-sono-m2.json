@@ -52,7 +52,7 @@
    "explanation": "Negazione: non prima di c’è / ci sono.",
    "explanationHelp": "Verneinung: non steht vor c’è / ci sono.",
    "type": "gap_fill",
-   "text": "Nel quartiere San Salvario [[g1]] molti ristoranti.\n[[g2]] anche un mercato, il sabato.\nPurtroppo [[g3]] una piscina.\nVicino al fiume [[g4]] il parco Valentino.\nNel parco [[g5]] tanti alberi e una pista per le bici.\n[[g6]] negozi di sport, ma [[g7]] un cinema.\nLa sera in piazza [[g8]] tanti ragazzi.",
+   "text": "Nel quartiere San Salvario [[g1]] molti ristoranti.\n[[g2]] anche un mercato, il sabato.\nPurtroppo [[g3]] una piscina.\nVicino al fiume [[g4]] il parco del Valentino.\nNel parco [[g5]] tanti alberi e una pista per le bici.\n[[g6]] negozi di sport, ma [[g7]] un cinema.\nLa sera in piazza [[g8]] tanti ragazzi.",
    "gaps": [
     {
      "id": "g1",

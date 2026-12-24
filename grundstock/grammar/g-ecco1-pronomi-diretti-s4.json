@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-pronomi-diretti-s4",
+ "title": "Indovinelli: che cos’è?",
+ "language": "it",
+ "level": "A1",
+ "description": "I pronomi diretti (lo, la, li, le …) · Indovinelli: che cos’è? · livello difficile.",
+ "topics": [
+  "I pronomi diretti (lo, la, li, le …)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 6 · Vestiti e cibo · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "6 · Vestiti e cibo",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · unbetonte direkte Objektpronomen"
+ },
+ "grammar": {
+  "topic": "ecco1-pronomi-diretti",
+  "topicTitle": "I pronomi diretti (lo, la, li, le …)",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 34,
+  "rule": "I pronomi diretti sostituiscono un **oggetto diretto** (chi? che cosa?) e vanno **prima del verbo**:\n| mi | ti | lo | la | ci | vi | li | le |\n| mich | dich | ihn / es | sie / es | uns | euch | sie (m.) | sie (f.) |\n\n- _Compri la gonna? – Sì, **la** compro._\n- _Vedi Marco? – Sì, **lo** vedo._\n- _Prendi i pomodori? – Sì, **li** prendo._ · _Le mele? – **Le** prendo io._\n- Davanti a vocale: **l’**: _L’aspetto._ · Negazione: _Non **lo** vedo._",
+  "ruleHelp": "Direkte Objektpronomen ersetzen ein **direktes Objekt** (wen? was?) und stehen **vor dem Verb**: mi, ti, lo, la, ci, vi, li, le.\n_Compri la gonna? – Sì, la compro._ · Vor Vokal: _l’_ (L’aspetto). · Verneinung: _Non lo vedo._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi due indovinelli su un vestito o su un cibo (40–60 parole in tutto). Usa lo, la, li, le al posto del nome. In classe gli altri indovinano.",
+   "promptHelp": "Schreibe zwei Rätsel über ein Kleidungsstück oder ein Lebensmittel (insgesamt 40–60 Wörter). Verwende lo, la, li, le statt des Nomens. In der Klasse raten die anderen.",
+   "explanation": "Controlla: (1) **Contenuto:** due indovinelli con almeno tre indizi; la soluzione alla fine. (2) **Pronomi:** lo/la/li/le come il nome (le scarpe → le, il caffè → lo). (3) **Posizione:** il pronome sta prima del verbo (le metto, lo prendo).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** zwei Rätsel mit mindestens drei Hinweisen; die Lösung am Ende. (2) **Pronomen:** lo/la/li/le wie das Nomen (le scarpe → le, il caffè → lo). (3) **Stellung:** Das Pronomen steht vor dem Verb (le metto, lo prendo).",
+   "type": "open_answer",
+   "modelAnswer": "1. Le porto ai piedi. Le metto per andare a scuola e le tolgo quando arrivo a casa. Le compro in un negozio speciale. Che cosa sono? (le scarpe) 2. Lo bevono molti italiani la mattina al bar. Lo prendo anch’io, con un po’ di latte. È nero e caldo. Che cos’è? (il caffè)",
+   "lines": 6
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

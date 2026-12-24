@@ -99,8 +99,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Wir amüsieren uns am Strand.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Siete al mare con gli amici e state benissimo. Che cosa fate? Metti in ordine.",
+   "promptHelp": "Ihr seid mit Freunden am Meer und es geht euch super. Was macht ihr? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

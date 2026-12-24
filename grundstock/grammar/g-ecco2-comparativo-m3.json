@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parti in ordine: „In Rom ist es wärmer als in München.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Confronta il clima di Roma e di Monaco. Metti in ordine.",
+   "promptHelp": "Vergleiche das Klima von Rom und München. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parti in ordine: „Giulia ist so groß wie ihr Bruder.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Giulia e suo fratello sono alti 1,70 m. Confrontali. Metti in ordine.",
+   "promptHelp": "Giulia und ihr Bruder sind beide 1,70 m groß. Vergleiche sie. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -95,8 +95,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parti in ordine: „Es ist leichter zu lesen als zu sprechen.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Che cosa è più facile per te: leggere o parlare? Rispondi: leggere. Metti in ordine.",
+   "promptHelp": "Was ist für dich leichter: lesen oder sprechen? Antworte: lesen. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -119,8 +119,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parti in ordine: „Meine Freundin singt besser als ich.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "La tua amica canta molto bene, tu non tanto. Confronta. Metti in ordine.",
+   "promptHelp": "Deine Freundin singt sehr gut, du nicht so. Vergleiche. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

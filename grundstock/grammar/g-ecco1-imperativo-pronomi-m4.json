@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Die Pizza? Iss sie sofort!“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Tuo fratello guarda la pizza, ma non la mangia, e la pizza diventa fredda. Che cosa gli dici? Metti in ordine.",
+   "promptHelp": "Dein Bruder schaut die Pizza an, isst sie aber nicht, und sie wird kalt. Was sagst du ihm? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo.",
    "explanationHelp": "Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.",
    "type": "ordering",
@@ -69,8 +69,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Den Film? Schau ihn dir nicht an!“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Un film è bruttissimo. Che cosa dici a un amico? Metti in ordine.",
+   "promptHelp": "Ein Film ist furchtbar schlecht. Was sagst du einem Freund? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo.",
    "explanationHelp": "Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.",
    "type": "ordering",
@@ -91,8 +91,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Bitte sag mir die Wahrheit!“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Pensi che un amico non dica tutto. Che cosa gli chiedi? Metti in ordine.",
+   "promptHelp": "Du glaubst, ein Freund sagt nicht alles. Worum bittest du ihn? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo.",
    "explanationHelp": "Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.",
    "type": "ordering",
@@ -117,8 +117,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Die Fotos? Schickt sie heute Abend an Sara!“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Le foto per Sara sono pronte. Che cosa dici ai tuoi amici? Metti in ordine.",
+   "promptHelp": "Die Fotos für Sara sind fertig. Was sagst du zu deinen Freunden? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo.",
    "explanationHelp": "Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.",
    "type": "ordering",

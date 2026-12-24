@@ -244,6 +244,13 @@ A cena io [beverò=>berrò] solo acqua.
 – Perché i nonni non rispondono al telefono? – … (dormire) | dormiranno/staranno dormendo | Dormiranno.
 ! Il futuro esprime anche un’ipotesi: _Sarà in palestra_ = forse è in palestra. || Das Futur drückt auch eine Vermutung aus: _Sarà in palestra_ = Er ist wohl im Fitnessstudio.
 
+%übung schwer | Una lettera per la capsula del tempo
+#pruefstand unchecked
+?frei | La tua classe prepara una capsula del tempo e la apre fra dieci anni. Scrivi una lettera a te stesso o a te stessa (60–80 parole): dove abiterai, che lavoro farai, che cosa farai nel tempo libero? Usa almeno sei forme del futuro, anche irregolari (avrò, sarò, farò, vedrò …). || Deine Klasse bereitet eine Zeitkapsel vor und öffnet sie in zehn Jahren. Schreibe einen Brief an dich selbst (60–80 Wörter): Wo wirst du wohnen, welchen Beruf wirst du haben, was wirst du in der Freizeit machen? Verwende mindestens sechs Futurformen, auch unregelmäßige (avrò, sarò, farò, vedrò …).
+Cara Lena del futuro, oggi ho quindici anni. Fra dieci anni ne avrai venticinque e forse abiterai in Italia, a Bologna. Lavorerai in un ospedale, perché vuoi aiutare le persone. Avrai un cane e andrai al lavoro in bici. Vedrai ancora i tuoi amici di scuola? Spero di sì! Farete una festa insieme e leggerete questa lettera. Sarà strano, ma bello! Un abbraccio, Lena di oggi
+Zeilen: 8
+! Controlla: (1) **Contenuto:** dove abiterai, lavoro, tempo libero e amici, una domanda al futuro. (2) **Futuro:** almeno sei forme, anche irregolari (avrai, sarà, farete, vedrai, andrai). (3) **Lingua:** espressioni di tempo (fra dieci anni, forse) e la forma giusta per tu o io. || Prüfe selbst: (1) **Inhalt:** wo du wohnen wirst, Beruf, Freizeit und Freunde, eine Frage an die Zukunft. (2) **Futur:** mindestens sechs Formen, auch unregelmäßige (avrai, sarà, farete, vedrai, andrai). (3) **Sprache:** Zeitangaben (fra dieci anni, forse) und die richtige Form für tu oder io.
+
 @thema quello | 5 · Ieri e oggi | Parte A | Quello come accompagnatore | 3
 #lehrplan Jgst. 9 · Demonstrativbegleiter quello (Formen wie der bestimmte Artikel), questo und quello
 #regel

@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-pronomi-indiretti-2-s4",
+ "title": "Regali per tutti",
+ "language": "it",
+ "level": "A1",
+ "description": "Pronomi indiretti e pronomi tonici · Regali per tutti · livello difficile.",
+ "topics": [
+  "Pronomi indiretti e pronomi tonici",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 6 · Vestiti e cibo · Parte B.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "6 · Vestiti e cibo",
+   "section": "Parte B"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · unbetonte indirekte und betonte Objektpronomen"
+ },
+ "grammar": {
+  "topic": "ecco1-pronomi-indiretti-2",
+  "topicTitle": "Pronomi indiretti e pronomi tonici",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 64,
+  "rule": "**Pronomi indiretti** (a chi?) prima del verbo:\n| mi | ti | gli | le | Le | ci | vi | gli |\n| a me | a te | a lui | a lei | a Lei | a noi | a voi | a loro |\n_Gli preparo la cena. · Le piace il rosso. · Ci manca la pizza._\n\n**Pronomi tonici** dopo una preposizione o per sottolineare:\n| me | te | lui | lei | Lei | noi | voi | loro |\n_Vieni **con me**? · Questo è **per te**. · **A me** piace, **a lui** no._",
+  "ruleHelp": "**Indirekte Pronomen** (wem?) stehen vor dem Verb: mi, ti, gli, le, Le, ci, vi, gli. _Gli preparo la cena. Le piace il rosso._\n**Betonte Pronomen** nach Präpositionen oder zur Betonung: me, te, lui, lei, Lei, noi, voi, loro: _con me, per te, a me piace, a lui no._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "È quasi Natale. Scrivi un breve testo (40–60 parole): che cosa regali alla tua famiglia e ai tuoi amici, e perché? Usa gli, le e i pronomi tonici (a me, a lui, a lei, a loro).",
+   "promptHelp": "Bald ist Weihnachten. Schreibe einen kurzen Text (40–60 Wörter): Was schenkst du deiner Familie und deinen Freunden, und warum? Verwende gli, le und die betonten Pronomen (a me, a lui, a lei, a loro).",
+   "explanation": "Controlla: (1) **Contenuto:** almeno quattro persone, il regalo e il motivo. (2) **Pronomi indiretti:** gli = a lui, le = a lei; prima del verbo (le piace, gli sta bene). (3) **Pronomi tonici:** per mettere in rilievo o senza verbo (A me? A lui regalo …).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens vier Personen, das Geschenk und der Grund. (2) **Indirekte Pronomen:** gli = ihm, le = ihr; vor dem Verb (le piace, gli sta bene). (3) **Betonte Pronomen:** zur Hervorhebung oder ohne Verb (A me? A lui regalo …).",
+   "type": "open_answer",
+   "modelAnswer": "A mia madre regalo un libro, perché le piace leggere. A mio padre compro una sciarpa rossa: gli sta bene il rosso. Mia sorella? Le regalo i biglietti per un concerto. Ai miei nonni scrivo una lettera: a loro piace molto. Il mio amico Tim? A lui regalo un gioco. E a me? A me basta una cartolina!",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

@@ -345,3 +345,44 @@ terribile > c
 ?frei | Il tuo sport o il tuo hobby: scrivi quattro o cinque frasi. Usa almeno tre parole in -mento o in -bile. || Dein Sport oder dein Hobby: Schreibe vier oder fünf Sätze. Verwende mindestens drei Wörter auf -mento oder -bile.
 Zeilen: 5
 Io gioco a pallavolo. Ho allenamento due volte alla settimana e per me è un grande divertimento. La palestra è facilmente raggiungibile in bicicletta. Il pagamento dell’iscrizione si fa all’inizio dell’anno. Quest’anno l’allenatore ha visto molti miglioramenti nella squadra.
+
+## Build 16 (inhalt89) · Sprachmittlung Deutsch → Italienisch mit echtem Text (de.wikipedia, CC BY-SA 4.0). Wörtliche Auszüge, Kürzungen mit […] markiert.
+@thema sprachmittlung | Lehrplan · Sprachmittlung |  | Spiega a Giulia: Sprachmittlung | 5
+#lehrplan Jgst. 9 · Sprachmittlung: wesentliche Informationen aus deutschen Sachtexten adressatengerecht und sinngemäß auf Italienisch weitergeben
+#regel
+**Mediazione:** un’amica italiana non capisce il tedesco. Tu le spieghi **con parole tue** le informazioni che le servono. Non tradurre parola per parola.
+- Leggi prima il compito: chi è la persona? Che cosa vuole sapere?
+- Nel testo cerca solo le informazioni utili per lei. Il resto lo lasci fuori.
+- Nomi, numeri e parole tedesche: spiegali, se servono.
+- Scrivi in breve: il tuo testo è molto più corto dell’originale.
+#regel-de
+**Sprachmittlung:** Eine italienische Freundin versteht kein Deutsch. Du erklärst ihr **sinngemäß in eigenen Worten**, was sie braucht. Nicht Wort für Wort übersetzen.
+- Lies zuerst den Auftrag: Wer ist die Person? Was will sie wissen?
+- Such im Text nur, was für sie nützlich ist. Alles andere lässt du weg.
+- Namen, Zahlen und deutsche Wörter: erkläre sie, wenn sie wichtig sind.
+- Fasse dich kurz: Dein Text ist viel kürzer als das Original.
+
+%übung mittel | L’Oktoberfest con la famiglia
+#text-de Oktoberfest (Wikipedia, gekürzt)
+Das Oktoberfest in München, mundartlich d’Wiesn, ist das weltweit größte Volksfest. Es wird seit 1810 jährlich auf der Theresienwiese in der bayerischen Landeshauptstadt ausgerichtet (mit Ausnahmen aufgrund von Kriegen oder Pandemien) […]. Es findet von Mitte September bis Anfang Oktober statt. […]
+
+Anlässlich der Hochzeit von Kronprinz Ludwig von Bayern und Prinzessin Therese am 12. Oktober 1810 fanden in München zahlreiche private und öffentliche Feiern statt, darunter ein Pferderennen am 17. Oktober. Auf dieses geht das Oktoberfest zurück. […]
+
+Die Zeltbetreiber sind dazu angehalten, bis 18 Uhr nur traditionelle Blasmusik zu spielen und die Musiklautstärke auf 85 dB(A) SPL zu begrenzen. Das soll das Oktoberfest für Familien und ältere Besucher attraktiv halten. […]
+
+Auf dem Oktoberfest gibt es an die 200 Schaustellerbetriebe, davon sind knapp 80 Fahrgeschäfte. […]
+
+Ein Riesenrad wurde erstmals 1880 aufgestellt und hatte zu diesem Zeitpunkt eine Höhe von 12 Metern. Seit 1979 zählt Willenborgs Riesenrad mit einer Höhe von 48 Metern zu den bekanntesten Attraktionen und bietet Fahrgästen einen Blick über die Festwiese. […]
+
+Der Toboggan ist eine Turmrutschbahn, die erstmals 1906 aufgestellt wurde. […] Mittels eines schnell laufenden Förderbandes werden die Fahrgäste auf etwa acht Meter Höhe transportiert. Von der Turmspitze rutscht man mit hoher Geschwindigkeit in einer sich um den Turm windenden Holzrinne wieder nach unten. Der besondere Reiz für die Zuschauer sind die Versuche der Fahrgäste, das Förderband zu betreten. […]
+
+Die Verkaufsstände und Fahrgeschäfte öffnen in der Regel um 10:00 Uhr und schließen um 23:30 Uhr, an den Samstagen um 24:00 Uhr.
+#quelle https://de.wikipedia.org/w/index.php?title=Oktoberfest&oldid=272148031 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Oktoberfest | Wikipedia (de.wikipedia.org) | 2026-11-14 | Text: Artikel „Oktoberfest“. In: Wikipedia – Die freie Enzyklopädie (de.wikipedia.org), Bearbeitungsstand 14. November 2026, Version 272148031: https://de.wikipedia.org/w/index.php?title=Oktoberfest&oldid=272148031, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://de.wikipedia.org/w/index.php?title=Oktoberfest&action=history). Wörtliche Auszüge aus Einleitung, „Das erste Oktoberfest“, „Das Oktoberfest heute“, „Attraktionen“ und „Veranstaltungszeiträume und Öffnungszeiten“, gekürzt ([…]), Leerzeichen vereinheitlicht, sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
+#pruefstand unchecked
+?frei | La tua amica Giulia di Verona ti scrive: «A settembre vengo a Monaco con i miei genitori e mio fratello Matteo, che ha dieci anni. Che cos’è esattamente l’Oktoberfest? Da quando esiste? E che cosa possiamo fare noi, se non beviamo birra?» Leggi il testo tedesco e scrivile un’e-mail (80–100 parole). Parole utili: Fahrgeschäft = giostra, Riesenrad = ruota panoramica, Festzelt = tendone, Rutsche = scivolo. **Mediazione:** riferisci il contenuto con parole tue, non tradurre parola per parola. || Deine Freundin Giulia aus Verona schreibt dir: „Im September komme ich mit meinen Eltern und meinem Bruder Matteo, der zehn ist, nach München. Was ist das Oktoberfest eigentlich genau? Seit wann gibt es das? Und was können wir machen, wenn wir kein Bier trinken?“ Lies den deutschen Text und schreib ihr eine E-Mail auf Italienisch (80–100 Wörter). Nützliche Wörter: Fahrgeschäft = giostra, Riesenrad = ruota panoramica, Festzelt = tendone, Rutsche = scivolo. Sinngemäß, nicht Wort für Wort.
+Ciao Giulia,
+l’Oktoberfest, che i bavaresi chiamano „Wiesn“, è la festa popolare più grande del mondo. Si fa ogni anno a Monaco, su un grande prato, da metà settembre all’inizio di ottobre. È nato nel 1810: per il matrimonio del principe Ludovico con la principessa Teresa la città ha organizzato una corsa di cavalli.
+Anche senza birra c’è molto da fare: ci sono quasi 80 giostre! A Matteo piacerà la ruota panoramica, alta 48 metri, o il Toboggan, uno scivolo di legno. Se volete stare nei tendoni, andateci prima delle 18: c’è solo musica tradizionale e non è troppo forte.
+A presto!
+Zeilen: 10
+! Controlla: (1) **Contenuto:** che cos’è (la festa popolare più grande del mondo, a Monaco, settembre–ottobre), da quando esiste e perché (1810, matrimonio, corsa di cavalli), che cosa può fare una famiglia (giostre, ruota panoramica, tendoni prima delle 18). Decibel e orari esatti di chiusura non servono a Giulia. (2) **Destinatario:** e-mail a un’amica, con saluto e congedo; risponde alle sue tre domande. (3) **Parole tue:** spieghi „Wiesn“ e „Toboggan“ invece di lasciarli senza spiegazione, niente traduzione parola per parola. (4) **Lingua:** presente per le informazioni, passato prossimo per la storia (è nato, ha organizzato), futuro per i consigli (piacerà). || Prüfe selbst: (1) **Inhalt:** was es ist (größtes Volksfest der Welt, in München, September–Oktober), seit wann und warum (1810, Hochzeit, Pferderennen), was eine Familie machen kann (Fahrgeschäfte, Riesenrad, Festzelte vor 18 Uhr). Dezibel und genaue Schließzeiten braucht Giulia nicht. (2) **Adressat:** E-Mail an eine Freundin mit Anrede und Gruß; alle drei Fragen beantwortet. (3) **Eigene Worte:** „Wiesn“ und „Toboggan“ erklärt, nicht Wort für Wort übersetzt. (4) **Sprache:** Präsens für Informationen, passato prossimo für die Geschichte (è nato, ha organizzato), Futur für Tipps (piacerà).

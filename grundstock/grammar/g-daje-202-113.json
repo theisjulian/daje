@@ -6,9 +6,9 @@
  "title": "Un equivoco nel gruppo",
  "language": "it",
  "level": "A2",
- "description": "Testi e forme: ripasso · Un equivoco nel gruppo · livello medio.",
+ "description": "Raccontare un’esperienza · Un equivoco nel gruppo · livello medio.",
  "topics": [
-  "Testi e forme: ripasso",
+  "Raccontare un’esperienza",
   "Grammatik"
  ],
  "sources": [
@@ -23,21 +23,21 @@
   "origin": "own",
   "textbook": {
    "series": "Corso daje",
-   "volume": "1",
-   "unit": "4 · Tempo libero",
+   "volume": "2",
+   "unit": "1 · Ricordi",
    "section": "Ripasso"
   },
-  "grade": 8,
+  "grade": 9,
   "foreignLanguageNo": 3,
   "cefr": "A2",
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It8 1.2 Grammatik"
+  "curriculum": "It9 1.2 Grammatik"
  },
  "grammar": {
-  "topic": "daje-testi-a2",
-  "topicTitle": "Testi e forme: ripasso",
+  "topic": "ecco2-raccontare",
+  "topicTitle": "Raccontare un’esperienza",
   "difficulty": "mittel",
   "origin": "own",
   "order": 1113
@@ -100,5 +100,6 @@
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

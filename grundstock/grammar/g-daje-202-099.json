@@ -6,9 +6,9 @@
  "title": "Grazie per il pomeriggio (1)",
  "language": "it",
  "level": "A2",
- "description": "Gli aggettivi e la loro posizione · Grazie per il pomeriggio (1) · livello medio.",
+ "description": "Bello e la posizione degli aggettivi · Grazie per il pomeriggio (1) · livello medio.",
  "topics": [
-  "Gli aggettivi e la loro posizione",
+  "Bello e la posizione degli aggettivi",
   "Grammatik"
  ],
  "sources": [
@@ -23,21 +23,21 @@
   "origin": "own",
   "textbook": {
    "series": "Corso daje",
-   "volume": "1",
-   "unit": "2 · La mia camera",
-   "section": "Parte B"
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Per cominciare"
   },
-  "grade": 8,
+  "grade": 9,
   "foreignLanguageNo": 3,
   "cefr": "A2",
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It8 1.2 Grammatik"
+  "curriculum": "It9 1.2 Grammatik"
  },
  "grammar": {
-  "topic": "ecco1-aggettivi",
-  "topicTitle": "Gli aggettivi e la loro posizione",
+  "topic": "ecco2-bello",
+  "topicTitle": "Bello e la posizione degli aggettivi",
   "difficulty": "mittel",
   "origin": "own",
   "order": 1099
@@ -107,5 +107,6 @@
     "chiari"
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

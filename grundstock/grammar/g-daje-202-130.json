@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-130",
- "title": "Il cortile della mia infanzia (1)",
+ "title": "Il cortile della mia infanzia: le forme",
  "language": "it",
  "level": "A2",
- "description": "L’imperfetto · Il cortile della mia infanzia (1) · livello medio.",
+ "description": "L’imperfetto · Il cortile della mia infanzia: le forme · livello medio.",
  "topics": [
   "L’imperfetto",
   "Grammatik"
@@ -40,7 +40,8 @@
   "topicTitle": "L’imperfetto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1130
+  "order": 1130,
+  "kern": false
  },
  "questions": [
   {

@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 16,
+ "estimatedMinutes": 17,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Während ich die Hausaufgaben machte, kam eine Nachricht.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Racconta: facevi i compiti e, a un certo punto, il telefono ha suonato. Metti in ordine.",
+   "promptHelp": "Erzähle: Du warst bei den Hausaufgaben, und plötzlich hat das Handy geklingelt. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -57,22 +57,26 @@
     },
     {
      "id": "i2",
-     "text": "facevo i compiti,"
+     "text": "facevo"
     },
     {
      "id": "i3",
-     "text": "è arrivato"
+     "text": "i compiti,"
     },
     {
      "id": "i4",
+     "text": "è arrivato"
+    },
+    {
+     "id": "i5",
      "text": "un messaggio."
     }
    ]
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Als Kind hatte Sara Angst vor Hunden.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Com’era Sara da bambina? Parla della sua paura. Metti in ordine.",
+   "promptHelp": "Wie war Sara als Kind? Sprich über ihre Angst. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -99,8 +103,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Gestern sind wir ausgegangen, weil schönes Wetter war.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Ieri c’era il sole, così tu e i tuoi amici avete fatto una passeggiata. Racconta. Metti in ordine.",
+   "promptHelp": "Gestern schien die Sonne, also seid ihr spazieren gegangen. Erzähle. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -127,8 +131,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Als ich ankam, schliefen alle schon.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Sei tornata a casa a mezzanotte: tutti erano a letto. Racconta. Metti in ordine.",
+   "promptHelp": "Du bist um Mitternacht heimgekommen: Alle lagen im Bett. Erzähle. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

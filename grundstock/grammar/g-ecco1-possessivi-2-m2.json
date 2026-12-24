@@ -47,10 +47,10 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi i possessivi (con o senza articolo).",
-   "promptHelp": "Ergänze die Possessivbegleiter (mit oder ohne Artikel).",
+   "prompt": "Mostri una foto della tua famiglia. Scrivi i possessivi (con o senza articolo). Tra parentesi trovi chi possiede.",
+   "promptHelp": "Du zeigst ein Foto deiner Familie. Ergänze die Possessivbegleiter (mit oder ohne Artikel). In Klammern steht, wem etwas gehört.",
    "type": "gap_fill",
-   "text": "Questa è (meine) [[g1]] famiglia.\nA sinistra c’è (mein) [[g2]] padre, Roberto.\nVicino a lui c’è (meine) [[g3]] madre, Elena.\nDavanti ci sono (meine) [[g4]] fratelli, Luca e Matteo.\nA destra c’è (unsere) [[g5]] nonna Rosa.\nIl cane si chiama Bobo: è (ihr) [[g6]] cane, di Luca e Matteo.\nE questa è (meine) [[g7]] cugina Sofia con (ihre) [[g8]] madre.",
+   "text": "Questa è (io) [[g1]] famiglia.\nA sinistra c’è (io) [[g2]] padre, Roberto.\nVicino a lui c’è (io) [[g3]] madre, Elena.\nDavanti ci sono (io) [[g4]] fratelli, Luca e Matteo.\nA destra c’è (noi) [[g5]] nonna Rosa.\nIl cane si chiama Bobo: è [[g6]] cane, di Luca e Matteo.\nE questa è (io) [[g7]] cugina Sofia con (di Sofia) [[g8]] madre.",
    "gaps": [
     {
      "id": "g1",

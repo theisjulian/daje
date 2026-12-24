@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Die Lehrerin fragt, ob wir den Lebenslauf schon geschrieben haben.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "La prof chiede: «Avete già scritto il curriculum?» Riferisci la domanda. Metti in ordine.",
+   "promptHelp": "Die Lehrerin fragt: „Avete già scritto il curriculum?“ Gib die Frage wieder. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -75,8 +75,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Mein Bruder sagt, dass sein Chef sehr nett ist.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Tuo fratello dice: «Il mio capo è molto simpatico.» Riferisci. Metti in ordine.",
+   "promptHelp": "Dein Bruder sagt: „Il mio capo è molto simpatico.“ Gib es wieder. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -99,8 +99,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Der Direktor sagt, wir sollen pünktlich um acht kommen.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Il direttore dice: «Arrivate alle otto in punto!» Riferisci con «dice di». Metti in ordine.",
+   "promptHelp": "Der Direktor sagt: „Arrivate alle otto in punto!“ Gib es mit „dice di“ wieder. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -123,8 +123,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Giulia fragt, wohin sie den Lebenslauf schicken soll.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Giulia chiede: «Dove devo mandare il curriculum?» Riferisci la domanda. Metti in ordine.",
+   "promptHelp": "Giulia fragt: „Dove devo mandare il curriculum?“ Gib die Frage wieder. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-preposizioni-articolate-s4",
+ "title": "Dov’è il mio telefono? La camera in disordine",
+ "language": "it",
+ "level": "A1",
+ "description": "Le preposizioni articolate · Dov’è il mio telefono? La camera in disordine · livello difficile.",
+ "topics": [
+  "Le preposizioni articolate",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 2 · La mia camera · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "2 · La mia camera",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · preposizioni articolate"
+ },
+ "grammar": {
+  "topic": "ecco1-preposizioni-articolate",
+  "topicTitle": "Le preposizioni articolate",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 44,
+  "rule": "Le preposizioni **a, da, di, in, su** si uniscono all’articolo determinativo:\n| | il | lo | l’ | la | i | gli | le |\n| a | al | allo | all’ | alla | ai | agli | alle |\n| da | dal | dallo | dall’ | dalla | dai | dagli | dalle |\n| di | del | dello | dell’ | della | dei | degli | delle |\n| in | nel | nello | nell’ | nella | nei | negli | nelle |\n| su | sul | sullo | sull’ | sulla | sui | sugli | sulle |\n\n**con** e **per** non si uniscono: _con il papà, per la mamma._ **accanto** e **davanti** vogliono **a**: _accanto al letto, davanti alla scuola._ **sotto** è senza a: _sotto il tavolo._",
+  "ruleHelp": "Die Präpositionen **a, da, di, in, su** verschmelzen mit dem bestimmten Artikel (z. B. in + il = nel, su + la = sulla, di + i = dei).\n**con** und **per** verschmelzen nicht: _con il papà, per la mamma._ sotto steht ohne a: _sotto il tavolo_; accanto/davanti mit a: _accanto al letto_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "La tua camera è in disordine. Scrivi un messaggio a tua madre o a tuo padre (40–60 parole): dove sono le tue cose? Usa almeno sei preposizioni articolate (sul, sulla, nel, nello, dalla …).",
+   "promptHelp": "Dein Zimmer ist unordentlich. Schreib deiner Mutter oder deinem Vater eine Nachricht (40–60 Wörter): Wo sind deine Sachen? Verwende mindestens sechs Präpositionen mit Artikel (sul, sulla, nel, nello, dalla …).",
+   "explanation": "Controlla: (1) **Contenuto:** almeno sei cose e il posto dove sono. (2) **Preposizioni articolate:** su + il = sul, in + lo = nello, di + la = della, a + la = alla. (3) **Lingua:** è + singolare, sono + plurale.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge und wo sie sind. (2) **Präposition + Artikel:** su + il = sul, in + lo = nello, di + la = della, a + la = alla. (3) **Sprache:** è + Singular, sono + Plural.",
+   "type": "open_answer",
+   "modelAnswer": "Mamma, la mia camera è un disastro! Le scarpe sono sotto il letto, i libri sono sul pavimento e la giacca è sulla sedia. Nel cassetto della scrivania ci sono i biscotti. Il gatto dorme nell’armadio, tra i miei vestiti. Il telefono è nello zaino, vicino alla porta. E le chiavi? Sono sul tavolo della cucina!",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

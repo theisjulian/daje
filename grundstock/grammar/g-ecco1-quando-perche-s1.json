@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Ich gehe nicht ins Kino, weil ich keine Zeit habe.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "– Vieni al cinema? Rispondi di no e spiega perché. Metti in ordine.",
+   "promptHelp": "– Kommst du mit ins Kino? Antworte mit Nein und sag, warum. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -87,8 +87,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Wenn es schneit, fahren wir in die Berge.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "– Che cosa fate d’inverno con la neve? Rispondi. Metti in ordine.",
+   "promptHelp": "– Was macht ihr im Winter bei Schnee? Antworte. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -115,8 +115,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Ich lerne Italienisch, weil mir die Sprache gefällt.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "– Perché studi l’italiano? Rispondi. Metti in ordine.",
+   "promptHelp": "– Warum lernst du Italienisch? Antworte. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

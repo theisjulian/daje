@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-plurale-s4",
+ "title": "La mia città: che cosa c’è?",
+ "language": "it",
+ "level": "A1",
+ "description": "Il plurale: articolo e nome · La mia città: che cosa c’è? · livello difficile.",
+ "topics": [
+  "Il plurale: articolo e nome",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 1 · La città · Parte B.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "1 · La città",
+   "section": "Parte B"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Singular/Plural der Substantive"
+ },
+ "grammar": {
+  "topic": "ecco1-plurale",
+  "topicTitle": "Il plurale: articolo e nome",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 84,
+  "rule": "**Nomi:**\n| singolare | plurale | esempio |\n| -o | -i | il ragazzo → i ragazzi |\n| -a | -e | la piazza → le piazze |\n| -e | -i | il ponte → i ponti |\n| -à, -ù | non cambia | la città → le città |\n\n**Articoli:**\n| singolare | plurale |\n| il | i |\n| lo, l’ (maschile) | gli |\n| la, l’ (femminile) | le |\n\n_gli stadi, gli amici, gli zaini_ · _le amiche, le città_\n**Attenzione:** lo sport → gli sport, il bar → i bar (parole straniere non cambiano).",
+  "ruleHelp": "Nomen: -o → -i, -a → -e, -e → -i; betonte Endung (-à, -ù) bleibt gleich (la città → le città).\nArtikel: il → i · lo, l’ (männlich) → gli · la, l’ (weiblich) → le.\n**Achtung:** Fremdwörter bleiben gleich: lo sport → gli sport, il bar → i bar."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi un breve testo sulla tua città o sul tuo paese per la classe italiana (40–60 parole). Usa ci sono e almeno sei nomi al plurale con l’articolo (i negozi, le strade, gli alberi …).",
+   "promptHelp": "Schreibe für die italienische Klasse einen kurzen Text über deine Stadt oder deinen Ort (40–60 Wörter). Verwende ci sono und mindestens sechs Nomen im Plural mit Artikel (i negozi, le strade, gli alberi …).",
+   "explanation": "Controlla: (1) **Contenuto:** almeno sei cose della tua città. (2) **Plurale:** -o → -i, -a → -e, -e → -i; articolo giusto (i parchi, gli studenti, le strade). (3) **Lingua:** ci sono + plurale, c’è + singolare.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deiner Stadt. (2) **Plural:** -o → -i, -a → -e, -e → -i; richtiger Artikel (i parchi, gli studenti, le strade). (3) **Sprache:** ci sono + Plural, c’è + Singular.",
+   "type": "open_answer",
+   "modelAnswer": "La mia città non è grande, ma è bella. In centro ci sono tanti negozi e due cinema. Le strade sono strette e ci sono molte biciclette. Vicino al fiume ci sono i parchi: lì giocano i bambini e gli studenti fanno sport. Ci sono anche tre musei e due stazioni. E nella vostra città?",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

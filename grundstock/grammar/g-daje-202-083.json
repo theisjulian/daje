@@ -46,12 +46,13 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Descrivi una giornata tipica in 130–170 parole. Usa almeno otto verbi riflessivi e cinque indicazioni temporali. Puoi inventare la persona.",
-   "modelAnswer": "Durante la settimana mi sveglio alle sette e mi alzo dopo pochi minuti. Mi lavo, mi vesto e faccio colazione con mia sorella. Prima di uscire mi preparo lo zaino e controllo il programma. Alle otto mi incontro con un compagno alla fermata. A scuola ci salutiamo nel cortile e poi ci sediamo in classe. Durante le lezioni mi concentro, ma qualche volta mi distraggo. All’intervallo mi rilasso e parlo con gli amici. Torno a casa verso le due. Dopo pranzo mi riposo per mezz’ora, poi studio. Il martedì mi alleno con la squadra. Quando rientro, mi faccio una doccia e preparo la cena con mio padre. La sera ci raccontiamo la giornata. Prima di dormire mi sistemo sul divano e leggo qualche pagina. Mi addormento intorno alle dieci e mezza.",
+   "prompt": "Descrivi una giornata tipica in 80–100 parole. Usa almeno sei verbi riflessivi e quattro indicazioni di tempo. Puoi inventare la persona.",
+   "modelAnswer": "Durante la settimana mi sveglio alle sette e mi alzo dopo pochi minuti. Mi lavo, mi vesto e faccio colazione con mia sorella. Alle otto mi incontro con un compagno alla fermata. A scuola ci salutiamo nel cortile e poi ci sediamo in classe. All’intervallo mi rilasso e parlo con gli amici. Torno a casa verso le due. Dopo pranzo mi riposo per mezz’ora, poi studio. Il martedì mi alleno con la squadra. La sera mi faccio una doccia e mi addormento verso le dieci e mezza.",
    "lines": 15,
-   "explanation": "Controlla: Contenuti richiesti presenti · Testo comprensibile e coerente · Forme coerenti con il livello · Lessico pertinente · Lunghezza indicata rispettata",
-   "explanationHelp": "Prüfe: Sind alle verlangten Inhalte da? · Ist der Text verständlich und zusammenhängend? · Passen die Formen zum Niveau? · Passt der Wortschatz? · Stimmt die angegebene Länge?",
-   "promptHelp": "Beschreibe einen typischen Tag in 130–170 Wörtern. Verwende mindestens acht reflexive Verben und fünf Zeitangaben. Du kannst die Person erfinden."
+   "explanation": "Controlla: (1) **Contenuto:** una giornata dalla mattina alla sera, in ordine. (2) **Verbi riflessivi:** almeno sei, con il pronome giusto (mi alzo, ci salutiamo, si riposa). (3) **Indicazioni di tempo:** almeno quattro (alle sette, dopo pranzo, la sera …). (4) **Lunghezza:** 80–100 parole.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** ein Tag vom Morgen bis zum Abend, in der richtigen Reihenfolge. (2) **Reflexive Verben:** mindestens sechs, mit dem richtigen Pronomen (mi alzo, ci salutiamo, si riposa). (3) **Zeitangaben:** mindestens vier (alle sette, dopo pranzo, la sera …). (4) **Umfang:** 80–100 Wörter.",
+   "promptHelp": "Beschreibe einen typischen Tag in 80–100 Wörtern. Verwende mindestens sechs reflexive Verben und vier Zeitangaben. Du kannst die Person erfinden."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

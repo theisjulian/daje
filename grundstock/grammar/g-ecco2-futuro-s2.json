@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-futuro-s2",
+ "title": "Una lettera per la capsula del tempo",
+ "language": "it",
+ "level": "A2",
+ "description": "Il futuro semplice · Una lettera per la capsula del tempo · livello difficile.",
+ "topics": [
+  "Il futuro semplice",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, 5 · Ieri e oggi · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "5 · Ieri e oggi",
+   "section": "Parte A"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · futuro semplice: Formen und Gebrauch"
+ },
+ "grammar": {
+  "topic": "ecco2-futuro",
+  "topicTitle": "Il futuro semplice",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 22,
+  "rule": "Con il **futuro semplice** parliamo del **futuro** e facciamo **ipotesi**.\n| | parl**are** | prend**ere** | dorm**ire** |\n| io | parl**erò** | prend**erò** | dorm**irò** |\n| tu | parl**erai** | prend**erai** | dorm**irai** |\n| lui / lei | parl**erà** | prend**erà** | dorm**irà** |\n| noi | parl**eremo** | prend**eremo** | dorm**iremo** |\n| voi | parl**erete** | prend**erete** | dorm**irete** |\n| loro | parl**eranno** | prend**eranno** | dorm**iranno** |\nAttenzione: i verbi in **-are** hanno **-er-** (parl**e**rò). cercare → cer**ch**erò, pagare → pa**gh**erò; cominciare → comin**ce**rò, mangiare → man**ge**rò.\n**Irregolari:** essere → **sarò**, avere → **avrò**, andare → **andrò**, potere → **potrò**, dovere → **dovrò**, sapere → **saprò**, vedere → **vedrò**, vivere → **vivrò**, fare → **farò**, dire → **dirò**, stare → **starò**, dare → **darò**, volere → **vorrò**, venire → **verrò**, bere → **berrò**, rimanere → **rimarrò**, tenere → **terrò**.\n_Domani **andrò** dai nonni. Fra dieci anni **vivremo** in un’altra città._\nIpotesi: _– Dov’è Luca? – Non lo so, **sarà** a casa._ (= forse è a casa)",
+  "ruleHelp": "Das **futuro semplice** steht für **Zukünftiges** und für **Vermutungen**.\nEndungen für alle Verben: -**ò**, -**ai**, -**à**, -**emo**, -**ete**, -**anno**. Verben auf -are bekommen **-er-**: parlare → parl**e**rò. Schreibung: cercare → cer**ch**erò, pagare → pa**gh**erò, cominciare → comin**ce**rò, mangiare → man**ge**rò.\nUnregelmäßige Stämme: sarò, avrò, andrò, potrò, dovrò, saprò, vedrò, vivrò, farò, dirò, starò, darò, vorrò, verrò, berrò, rimarrò, terrò.\nVermutung: _Sarà a casa._ = Er wird wohl zu Hause sein. Für feste Pläne ist im Italienischen wie im Deutschen oft auch das Präsens möglich: _Domani vado dai nonni._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "La tua classe prepara una capsula del tempo e la apre fra dieci anni. Scrivi una lettera a te stesso o a te stessa (60–80 parole): dove abiterai, che lavoro farai, che cosa farai nel tempo libero? Usa almeno sei forme del futuro, anche irregolari (avrò, sarò, farò, vedrò …).",
+   "promptHelp": "Deine Klasse bereitet eine Zeitkapsel vor und öffnet sie in zehn Jahren. Schreibe einen Brief an dich selbst (60–80 Wörter): Wo wirst du wohnen, welchen Beruf wirst du haben, was wirst du in der Freizeit machen? Verwende mindestens sechs Futurformen, auch unregelmäßige (avrò, sarò, farò, vedrò …).",
+   "explanation": "Controlla: (1) **Contenuto:** dove abiterai, lavoro, tempo libero e amici, una domanda al futuro. (2) **Futuro:** almeno sei forme, anche irregolari (avrai, sarà, farete, vedrai, andrai). (3) **Lingua:** espressioni di tempo (fra dieci anni, forse) e la forma giusta per tu o io.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** wo du wohnen wirst, Beruf, Freizeit und Freunde, eine Frage an die Zukunft. (2) **Futur:** mindestens sechs Formen, auch unregelmäßige (avrai, sarà, farete, vedrai, andrai). (3) **Sprache:** Zeitangaben (fra dieci anni, forse) und die richtige Form für tu oder io.",
+   "type": "open_answer",
+   "modelAnswer": "Cara Lena del futuro, oggi ho quindici anni. Fra dieci anni ne avrai venticinque e forse abiterai in Italia, a Bologna. Lavorerai in un ospedale, perché vuoi aiutare le persone. Avrai un cane e andrai al lavoro in bici. Vedrai ancora i tuoi amici di scuola? Spero di sì! Farete una festa insieme e leggerete questa lettera. Sarà strano, ma bello! Un abbraccio, Lena di oggi",
+   "lines": 8
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

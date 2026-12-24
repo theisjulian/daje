@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-are-presente-s5",
+ "title": "Il mio profilo per la classe di scambio",
+ "language": "it",
+ "level": "A1",
+ "description": "I verbi in -are al presente · Il mio profilo per la classe di scambio · livello difficile.",
+ "topics": [
+  "I verbi in -are al presente",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 1 · La città · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "1 · La città",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Präsens: regelmäßige Verben"
+ },
+ "grammar": {
+  "topic": "ecco1-are-presente",
+  "topicTitle": "I verbi in -are al presente",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 25,
+  "rule": "I verbi in **-are** sono il gruppo più grande. Togli -are e aggiungi la desinenza:\n\n| persona | abitare | parlare |\n| io | abit**o** | parl**o** |\n| tu | abit**i** | parl**i** |\n| lui / lei | abit**a** | parl**a** |\n| noi | abit**iamo** | parl**iamo** |\n| voi | abit**ate** | parl**ate** |\n| loro | abit**ano** | parl**ano** |\n\nDi solito non diciamo il pronome: _Abito a Torino._ La desinenza dice chi è.\n**Attenzione:** cercare → tu cer**chi**, giocare → noi gio**chiamo** · mangiare → tu mang**i**, noi mang**iamo**.",
+  "ruleHelp": "Verben auf **-are** sind die größte Gruppe. Man nimmt -are weg und hängt die Endung an (siehe Tabelle).\nDas Subjektpronomen lässt man meist weg: _Abito a Torino._ Die Endung zeigt, wer gemeint ist.\n**Achtung:** -care/-gare bekommen vor i ein h (cerchi, giochiamo); bei -iare fällt ein i weg (mangi, mangiamo). Bei loro liegt die Betonung vorn: **a**bitano."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Crei il tuo profilo per la classe italiana di scambio. Scrivi 40–60 parole: dove abiti, che lingue parli, che cosa ascolti, guardi o studi volentieri. Alla fine fai una domanda alla classe. Usa almeno cinque verbi in -are.",
+   "promptHelp": "Du erstellst dein Profil für die italienische Austauschklasse. Schreibe 40–60 Wörter: wo du wohnst, welche Sprachen du sprichst, was du gern hörst, anschaust oder lernst. Stell am Ende der Klasse eine Frage. Verwende mindestens fünf Verben auf -are.",
+   "explanation": "Controlla: (1) **Contenuto:** dove abiti, che lingue parli, il tuo tempo libero e una domanda alla classe. (2) **Verbi in -are:** almeno cinque, con la desinenza giusta (io abito, noi parliamo, voi abitate). (3) **Lingua:** soggetto e verbo vanno d’accordo; attenzione a giocare (tu giochi, noi giochiamo).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** wo du wohnst, welche Sprachen du sprichst, deine Freizeit und eine Frage an die Klasse. (2) **Verben auf -are:** mindestens fünf, mit der richtigen Endung (io abito, noi parliamo, voi abitate). (3) **Sprache:** Subjekt und Verb passen zusammen; Achtung bei giocare (tu giochi, noi giochiamo).",
+   "type": "open_answer",
+   "modelAnswer": "Ciao! Mi chiamo Lena e abito a Ratisbona con la mia famiglia. Parlo tedesco e inglese, e adesso studio l’italiano. Ascolto spesso musica pop e il sabato guardo un film con mia sorella. Con i miei amici gioco a pallavolo. E voi? Dove abitate? Che cosa studiate a scuola? Aspetto i vostri messaggi!",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

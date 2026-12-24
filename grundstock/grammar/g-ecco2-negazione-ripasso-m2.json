@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parti in ordine: „Ich habe den Film noch nicht gesehen.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "– Ti è piaciuto il nuovo film? Rispondi: non lo sai, perché … Metti in ordine.",
+   "promptHelp": "– Hat dir der neue Film gefallen? Antworte: Du weißt es nicht, weil … Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -67,8 +67,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parti in ordine: „Niemand hat auf meine Nachricht geantwortet.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Hai scritto nella chat della classe, ma tutti sono rimasti in silenzio. Racconta. Metti in ordine.",
+   "promptHelp": "Du hast in den Klassenchat geschrieben, aber alle haben geschwiegen. Erzähle. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -87,8 +87,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parti in ordine: „Ich habe weder das Handy noch das Tablet.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "– Mi mandi la foto? Rispondi: non puoi, non hai nessun apparecchio. Metti in ordine.",
+   "promptHelp": "– Schickst du mir das Foto? Antworte: Du kannst nicht, du hast kein Gerät. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -107,8 +107,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parti in ordine: „Heute hat mir auch Giulia nicht geschrieben.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Oggi nessuno ti ha scritto: Giulia, di solito, sì. Che cosa dici? Metti in ordine.",
+   "promptHelp": "Heute hat dir niemand geschrieben – Giulia normalerweise schon. Was sagst du? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: „Ich wohne nicht in Rom, ich wohne in Turin.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Un amico dice: «Tu abiti a Roma, vero?» Ma tu abiti a Torino. Rispondi. Metti in ordine.",
+   "promptHelp": "Ein Freund glaubt, du wohnst in Rom. Du wohnst aber in Turin. Antworte. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -75,8 +75,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: „Marco ist heute nicht in der Schule.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Marco è malato e resta a casa. Che cosa dici? Metti in ordine.",
+   "promptHelp": "Marco ist krank und bleibt zu Hause. Was sagst du? Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -103,8 +103,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: „Sprecht ihr kein Deutsch?“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Due turisti non capiscono le tue domande. Chiedi se parlano tedesco (domanda con «non»). Metti in ordine.",
+   "promptHelp": "Zwei Touristen verstehen deine Fragen nicht. Frag, ob sie kein Deutsch sprechen (Frage mit „non“). Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -127,8 +127,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: „Nein, wir hören keine Musik.“",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "– Ascoltate musica quando studiate? Rispondi di no. Metti in ordine.",
+   "promptHelp": "– Hört ihr Musik, wenn ihr lernt? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "non va subito prima del verbo.",
    "explanationHelp": "non steht direkt vor dem Verb.",
    "type": "ordering",

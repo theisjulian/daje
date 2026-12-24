@@ -1,0 +1,60 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco1-questo-s4",
+ "title": "Un video della mia camera",
+ "language": "it",
+ "level": "A1",
+ "description": "Questo, questa, questi, queste · Un video della mia camera · livello difficile.",
+ "topics": [
+  "Questo, questa, questi, queste",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, 2 · La mia camera · Parte A.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 3,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "2 · La mia camera",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Demonstrativbegleiter und -pronomen questo"
+ },
+ "grammar": {
+  "topic": "ecco1-questo",
+  "topicTitle": "Questo, questa, questi, queste",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 34,
+  "rule": "**questo** cambia come il nome:\n| | singolare | plurale |\n| maschile | questo zaino | questi zaini |\n| femminile | questa borsa | queste borse |\n\nDavanti a vocale spesso: _quest’armadio, quest’idea_. Da solo (senza nome): _Questo è il mio zaino._",
+  "ruleHelp": "**questo** (dieser, diese, dieses) richtet sich nach dem Nomen: questo zaino, questa borsa, questi zaini, queste borse.\nVor Vokal oft: _quest’armadio, quest’idea_. Allein (ohne Nomen): _Questo è il mio zaino._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Fai un breve video della tua camera per un amico italiano. Scrivi il testo del video (40–60 parole) con questo, questa, questi e queste.",
+   "promptHelp": "Du drehst für einen italienischen Freund ein kurzes Video von deinem Zimmer. Schreibe den Text für das Video (40–60 Wörter) mit questo, questa, questi und queste.",
+   "explanation": "Controlla: (1) **Contenuto:** almeno sei cose della tua camera. (2) **Questo:** si accorda con il nome (questo letto, questa scrivania, questi libri, queste foto). (3) **Lingua:** è + singolare, sono + plurale.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deinem Zimmer. (2) **Questo:** passt sich dem Nomen an (questo letto, questa scrivania, questi libri, queste foto). (3) **Sprache:** è + Singular, sono + Plural.",
+   "type": "open_answer",
+   "modelAnswer": "Ciao Luca! Questa è la mia camera. Questo è il mio letto e questi sono i miei cuscini preferiti. Questa scrivania è nuova: è un regalo dei nonni. Queste foto sono del mio viaggio a Roma. E questi libri? Sono di mia sorella! Questo poster è il mio preferito. Ti piace la mia camera?",
+   "lines": 5
+  }
+ ],
+ "reviewStatus": "unchecked"
+}
