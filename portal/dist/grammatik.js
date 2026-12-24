@@ -216,8 +216,9 @@ function grOverview() {
   const shown = grMerged(all.filter(t => (q ? true : grYear(t.band) === GR_STATE.band) && hit(t)), all);
   const units = [];
   // Build 13 (R13-11): Sprachmittlung und Leseverstehen (ab Klasse 10) oben als eigener Abschnitt statt ganz unten
-  const abi = q || GR_STATE.band < 3 ? [] : shown.filter(t => /(?:^|-)(sprachmittlung|leseverstehen)$/.test(t.id));
-  if (abi.length) units.push({ key: 'Abitur-Training: Sprachmittlung · Leseverstehen', topics: abi, abi: true });
+  // Build 16: dazu Schreiben (Teil B) und Kolloquium; der Titel nennt nur, was es in diesem Lernjahr gibt
+  const abi = q || GR_STATE.band < 3 ? [] : shown.filter(t => ABI_THEMA.test(t.id)).sort((a, b) => abiRang(a.id) - abiRang(b.id));
+  if (abi.length) units.push({ key: 'Abitur-Training: ' + [...new Set(abi.map(t => ABI_TEILE[abiTeil(t.id)]))].join(' · '), topics: abi, abi: true });
   shown.forEach(t => {
     if (abi.includes(t)) return;
     const key = q && t.band ? (t.twins || grYear(t.band) === 5 ? grYearGrade(t.band) : ANNO_NAMES[t.band]) + ' · ' + t.unit : t.unit;
@@ -437,7 +438,7 @@ function ggPlan(band) {
   const ohneEA = grSkipEA();
   const themen = [];
   const vorHeute = x => L[x.id]?.lastResult?.total && dateKey(new Date(L[x.id].lastResult.at)) < heute;
-  for (const t of grTopics().filter(t => grYear(t.band) === grYear(band) && !/(?:^|-)(sprachmittlung|leseverstehen|formen)$/.test(t.id) && !(ohneEA && grTopicEA(t)))) {
+  for (const t of grTopics().filter(t => grYear(t.band) === grYear(band) && !/(?:^|-)(sprachmittlung|scrittura|leseverstehen|kolloquium|formen)$/.test(t.id) && !(ohneEA && grTopicEA(t)))) {
     const geuebt = t.items.filter(x => vorHeute(x) && !(ohneEA && grEA(x)));
     const ein = geuebt.flatMap(x => ggEinheiten(x).map(e => [x.id, ...e]));
     // Build 15 (L15-04): verschachteln erst nach der Grundsicherung – je Thema mindestens zwei Kern-Übungen geübt

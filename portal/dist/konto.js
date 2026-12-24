@@ -935,7 +935,7 @@ function schreibenData() {
 }
 function schreibenHTML(list) {
   if (!list.length) return '';
-  const row = w => `<li><span><b lang="${esc(w.x.language)}">${esc(plainRich(w.art ? w.x.title : w.x.grammar?.topicTitle || w.x.title))}</b><small>${w.art === 'sprachmittlung' ? 'Sprachmittlung' : w.art === 'leseverstehen' ? 'Leseverstehen' : 'Freies Schreiben'} · ${w.punkte ? `selbst geprüft: ${w.haken} von ${w.punkte} Punkten abgehakt` : 'geschrieben'}</small></span><button class="button secondary" data-lesson="${esc(w.x.id)}">Ansehen</button></li>`;
+  const row = w => `<li><span><b lang="${esc(w.x.language)}">${esc(plainRich(w.art ? w.x.title : w.x.grammar?.topicTitle || w.x.title))}</b><small>${(typeof ABI_TEILE !== 'undefined' && ABI_TEILE[w.art]) || 'Freies Schreiben'} · ${w.punkte ? `selbst geprüft: ${w.haken} von ${w.punkte} Punkten abgehakt` : 'geschrieben'}</small></span><button class="button secondary" data-lesson="${esc(w.x.id)}">Ansehen</button></li>`;
   return `<h3>Geschrieben</h3><p>${list.length === 1 ? '1 Text' : list.length + ' Texte'} geschrieben und mit der möglichen Lösung verglichen.</p><ul class="skill-list schreiben">${list.slice(0, 6).map(row).join('')}</ul>`;
 }
 function skillsHTML() {

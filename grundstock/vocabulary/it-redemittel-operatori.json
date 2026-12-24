@@ -1,0 +1,152 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-redemittel-operatori",
+ "title": "Redemittel · Operatoren im Abitur",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B2",
+ "description": "Die Arbeitsanweisungen (Operatoren) der Abituraufgaben in der voi-Form: Was genau sollst du tun?",
+ "topics": [
+  "Redemittel",
+  "Abitur",
+  "Operatoren"
+ ],
+ "collection": "Redemittel Oberstufe",
+ "section": "Le consegne dell’esame",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Zusammenstellung (daje, Build 16): allgemein gebräuchliche Redemittel, Erklärungen und Beispielsätze selbst formuliert; Operatoren in der Form, wie sie in Abituraufgaben verwendet werden (voi-Form).",
+   "rights": "own"
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "themes": [
+   "Redemittel",
+   "Abitur",
+   "Operatoren"
+  ],
+  "tags": [
+   "redemittel",
+   "oberstufe"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 · Text- und Medienkompetenz, Sprechen, Schreiben (Abitur)"
+ },
+ "reviewStatus": "unchecked",
+ "entries": [
+  {
+   "id": "oper-001",
+   "target": "Riassumete il testo.",
+   "translations": [
+    "Fasst den Text zusammen."
+   ],
+   "definition": "Le idee principali, con parole vostre, al presente, senza opinioni.",
+   "example": "Riassumete il brano in modo chiaro e completo."
+  },
+  {
+   "id": "oper-002",
+   "target": "Presentate …",
+   "translations": [
+    "Stellt … dar."
+   ],
+   "definition": "Esporre in modo ordinato informazioni o idee.",
+   "example": "Presentate le cause dell’iperturismo nominate nel testo."
+  },
+  {
+   "id": "oper-003",
+   "target": "Descrivete …",
+   "translations": [
+    "Beschreibt …"
+   ],
+   "definition": "Dire com’è una persona, un luogo, una situazione.",
+   "example": "Descrivete la situazione degli emigranti al porto."
+  },
+  {
+   "id": "oper-004",
+   "target": "Spiegate …",
+   "translations": [
+    "Erklärt …"
+   ],
+   "definition": "Dire perché o come succede qualcosa.",
+   "example": "Spiegate perché Ciàula ha paura del buio."
+  },
+  {
+   "id": "oper-005",
+   "target": "Analizzate …, tenendo conto anche della lingua e dello stile.",
+   "translations": [
+    "Analysiert … – auch mit Blick auf Sprache und Stil."
+   ],
+   "definition": "Mostrare come è fatto il testo e quale effetto ha, con esempi.",
+   "example": "Analizzate come il narratore presenta Malpelo, tenendo conto anche della lingua e dello stile."
+  },
+  {
+   "id": "oper-006",
+   "target": "Caratterizzate …",
+   "translations": [
+    "Charakterisiert …"
+   ],
+   "definition": "Descrivere un personaggio: aspetto, comportamento, sentimenti, rapporti.",
+   "example": "Caratterizzate zi’ Scarda."
+  },
+  {
+   "id": "oper-007",
+   "target": "Confrontate …",
+   "translations": [
+    "Vergleicht …"
+   ],
+   "definition": "Mostrare somiglianze e differenze.",
+   "example": "Confrontate l’emigrazione di ieri e di oggi."
+  },
+  {
+   "id": "oper-008",
+   "target": "Commentate …",
+   "translations": [
+    "Kommentiert …"
+   ],
+   "definition": "Dare la propria opinione motivata, con argomenti ed esempi.",
+   "example": "Commentate la frase finale del testo."
+  },
+  {
+   "id": "oper-009",
+   "target": "Discutete …",
+   "translations": [
+    "Erörtert …"
+   ],
+   "definition": "Considerare argomenti a favore e contro e arrivare a una conclusione.",
+   "example": "Discutete se le città debbano limitare i turisti."
+  },
+  {
+   "id": "oper-010",
+   "target": "Valutate …",
+   "translations": [
+    "Beurteilt / Bewertet …"
+   ],
+   "definition": "Dare un giudizio motivato su qualcosa.",
+   "example": "Valutate le misure proposte dall’autore."
+  },
+  {
+   "id": "oper-011",
+   "target": "Scrivete una lettera / un articolo / una pagina di diario.",
+   "translations": [
+    "Schreibt einen Brief / einen Artikel / eine Tagebuchseite."
+   ],
+   "definition": "Produrre un testo del tipo richiesto, con registro e destinatario giusti.",
+   "example": "Scrivete una lettera aperta al sindaco."
+  },
+  {
+   "id": "oper-012",
+   "target": "Scegliete uno dei seguenti temi.",
+   "translations": [
+    "Wählt eines der folgenden Themen."
+   ],
+   "definition": "All’esame si sceglie un solo tema (3.1 o 3.2).",
+   "example": "Scegliete uno dei seguenti temi e scrivete un testo."
+  }
+ ]
+}

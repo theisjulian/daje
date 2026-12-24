@@ -1431,10 +1431,12 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
-  await step('Hören Kl. 12: Empfehlung ohne A1/A2 (D14-04)', async () => {
+  await step('Hören Kl. 12: keine unpassende Hör-Empfehlung auf der Startseite (D14-04, Build 16 F16-06)', async () => {
     const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":12}', 'daje-niveau-v1': 'gA' } });
-    const lv = await page.evaluate(() => [...new Set([...document.querySelectorAll('.cards-grid.rail [data-lesson]')].map(b => b.dataset.lesson))].map(id => findTask(id)?.level));
-    assert.ok(lv.length && lv.every(l => l === 'B1' || l === 'B2'), JSON.stringify(lv));
+    // Build 16: in Kl. 12/13 entfällt „Hörverstehen für dich“ (kein Abiturformat); wenn eine Leiste erscheint, nur B1/B2
+    const lv = await page.evaluate(() => [...new Set([...document.querySelectorAll('.cards-grid.rail [data-lesson]')].map(b => b.dataset.lesson))].map(id => findTask(id)?.level).filter(l => l));
+    assert.ok(lv.every(l => l === 'B1' || l === 'B2'), JSON.stringify(lv));
+    assert.doesNotMatch(await page.textContent('main'), /Hörverstehen für dich/);
     await ctx.close();
   });
 

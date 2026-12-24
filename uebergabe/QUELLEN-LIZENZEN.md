@@ -25,3 +25,22 @@ Entscheidung der Inhaberin: Echte Texte dürfen für die Übung angepasst werden
 - **Eigene Übungstexte:** Lesetexte ohne fremde Textquelle tragen `reading.origin: "own"` und zeigen für Lernende und Lehrkräfte „Übungstext (eigener Text)“ (Lesekarte, Lehrkraft-Liste, Text-Blatt, Druck). Ein Test (`content.test.cjs`) verlangt: jeder Lesetext hat entweder eine freigegebene Textquelle mit Lizenz-Link und „gekürzt/bearbeitet“ oder ist als eigener Text gekennzeichnet.
 - **In Build 13 ersetzt (26 Pakete, IDs unverändert):** g-daje-b1b2-014, 067, 068, 086, 087, 091, 107, 109, 113, 119, 122, 127, 131, 133, 138, 139, 150, 162, 173, 175, 176, 182, 187, 189, 196, 198 – Quellartikel: Angeli del fango, Alluvione di Firenze del 1966, Inquinamento luminoso, Neologismo, Accademia della Crusca, Giovanni Dondi dell’Orologio, Fra Mauro, Corriere dei Piccoli, Fratelli Alinari, Telerilevamento, Tuta, Thayaht, Opificio delle pietre dure, Compiti a casa, Barriera architettonica, Ostello della gioventù, Sentiero Italia, Zibaldone di pensieri, Sorelle Fontana (genaue Version je Paket in `sources`).
 
+
+## Build 16 · Abitur Kl. 12/13: neue Quellen (24.12.2026)
+
+Neu sind gemeinfreie Literatur (it.wikisource.org) und amtliche Texte. Wikipedia-Artikel wie oben (CC BY-SA 4.0, fester Link mit `oldid`, Autoren über die Versionsgeschichte).
+
+| Quelle | Rechtslage (geprüft) | verwendet in |
+|---|---|---|
+| Giovanni Verga, „Rosso Malpelo“ (Vita dei campi, Ausgabe 1881), it.wikisource.org Version 3769336 | gemeinfrei: Verga † 1922 (mehr als 70 Jahre). Wikisource-Seite: „Il testo è disponibile secondo la licenza Creative Commons Attribuzione-Condividi allo stesso modo“ (gilt für die Transkription; der Text selbst ist frei) | g-it12-scrittura-s2 (Teil B, wörtlicher Anfang), g-it12-remoto-prod-l3, g-it13-remoto-prod-m2 (Sätze bearbeitet) |
+| Luigi Pirandello, „Ciàula scopre la Luna“ (1912; Novelle per un anno VIII, Bemporad 1925), it.wikisource.org Version 3797042 | gemeinfrei: Pirandello † 1936. Wikisource-Seite CC BY-SA 3.0/4.0 (Transkription) | g-it13-scrittura-s2 (Teil B, wörtlicher Schluss, eA), g-it13-remoto-prod-l3, -s2 (bearbeitet) |
+| Edmondo De Amicis, „Sull’Oceano“ (1889), Kap. „L’imbarco degli emigranti“, it.wikisource.org Version 3828448 | gemeinfrei: De Amicis † 1908. Wikisource-Seite CC BY-SA 3.0/4.0 (Transkription) | g-it13-scrittura-s3 (Teil B, gekürzt) |
+| Costituzione della Repubblica Italiana, Art. 3, 9, 21 (it.wikisource.org Version 3969143) | amtliches Werk: Art. 5 Legge 22 aprile 1941, n. 633 – „Le disposizioni di questa legge non si applicano ai testi degli atti ufficiali dello Stato e delle amministrazioni pubbliche, sia italiane che straniere.“ | g-it13-kolloquium-m1, -m2, -m3 |
+| it.wikipedia „Televisione in Italia“ (Version 152717041), „Iperturismo“ (153000686; Weiterleitung von „Sovraturismo“), „Sputnik 1“ (148130566), „Telerilevamento“ (148813852) | CC BY-SA 4.0 (wie oben) | g-it12-scrittura-s1, g-it13-scrittura-s1, g-it13-kolloquium-m4; Sachangaben b1b2-142/-169/-170/-171 (ersetzen die nicht mehr abrufbare Seite „ESA Kids“) |
+| de.wikipedia „Deutschlandticket“ (Version 272278953), „Mülltrennung“ (272396628) | CC BY-SA 4.0 (wie oben) | g-it12-sprachmittlung-s4, g-it13-sprachmittlung-s3 (DE→IT) |
+
+Bearbeitung: Literatur im Teil B wörtlich (Schreibweise der Ausgabe, z. B. „perchè“, „bujo“), Auszüge mit […]; Worterklärungen
+(„Annotazioni“) und die „Premessa“ zu Pirandello sind eigene Zusammenstellung und als solche benannt. Für Grammatikübungen
+(passato remoto) sind Sätze „nach“ Verga/Pirandello gekürzt und vereinfacht („bearbeitet“). Bei „Iperturismo“ drei Tippfehler des
+Originals berichtigt (in der Zitierzeile genannt). Nicht verwendet: Liedtexte (z. B. „Fischia il vento“ – Rechtelage der Melodie und
+Bearbeitungen unklar), it.wikinews (nur datierte Meldungen).

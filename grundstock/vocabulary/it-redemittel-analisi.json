@@ -1,0 +1,170 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "vocabulary",
+ "id": "it-redemittel-analisi",
+ "title": "Redemittel · Textanalyse und Interpretation",
+ "language": "it",
+ "translationLanguage": "de",
+ "level": "B2",
+ "description": "Redemittel für die Analyse (Teil B.2): Erzähler, Aufbau, Stilmittel und ihre Wirkung, Zitate einbauen.",
+ "topics": [
+  "Redemittel",
+  "Analyse",
+  "Literatur"
+ ],
+ "collection": "Redemittel Oberstufe",
+ "section": "Analizzare un testo",
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Zusammenstellung (daje, Build 16): allgemein gebräuchliche Redemittel, Erklärungen und Beispielsätze selbst formuliert; Operatoren in der Form, wie sie in Abituraufgaben verwendet werden (voi-Form).",
+   "rights": "own"
+  }
+ ],
+ "catalog": {
+  "origin": "own",
+  "grade": 12,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "themes": [
+   "Redemittel",
+   "Analyse",
+   "Literatur"
+  ],
+  "tags": [
+   "redemittel",
+   "oberstufe"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 12/13 · Text- und Medienkompetenz, Sprechen, Schreiben (Abitur)"
+ },
+ "reviewStatus": "unchecked",
+ "entries": [
+  {
+   "id": "anal-001",
+   "target": "Il brano è tratto da …",
+   "translations": [
+    "Der Auszug stammt aus …"
+   ],
+   "definition": "Per presentare la fonte di un brano.",
+   "example": "Il brano è tratto dalla novella «Rosso Malpelo» di Giovanni Verga."
+  },
+  {
+   "id": "anal-002",
+   "target": "Il narratore racconta in prima / terza persona.",
+   "translations": [
+    "Der Erzähler erzählt in der ersten / dritten Person."
+   ],
+   "definition": "Per descrivere il punto di vista.",
+   "example": "Nel testo di De Amicis il narratore racconta in prima persona ciò che vede al porto."
+  },
+  {
+   "id": "anal-003",
+   "target": "Il testo si può dividere in … parti.",
+   "translations": [
+    "Der Text lässt sich in … Teile gliedern."
+   ],
+   "definition": "Per descrivere la struttura.",
+   "example": "Il testo si può dividere in tre parti: la salita, la scoperta e il pianto."
+  },
+  {
+   "id": "anal-004",
+   "target": "L’autore mette in evidenza …",
+   "translations": [
+    "Der Autor hebt … hervor."
+   ],
+   "definition": "Per dire che cosa sottolinea l’autore.",
+   "example": "Pirandello mette in evidenza la fatica del ragazzo."
+  },
+  {
+   "id": "anal-005",
+   "target": "Ne è un esempio la frase «…» (riga …).",
+   "translations": [
+    "Ein Beispiel dafür ist der Satz „…“ (Zeile …)."
+   ],
+   "definition": "Per citare un passo come prova.",
+   "example": "Ne è un esempio la frase «Possibile?», brevissima."
+  },
+  {
+   "id": "anal-006",
+   "target": "Si tratta di una metafora / di una similitudine.",
+   "translations": [
+    "Es handelt sich um eine Metapher / einen Vergleich."
+   ],
+   "definition": "Per nominare un mezzo stilistico.",
+   "example": "«Come un can rognoso»: si tratta di una similitudine."
+  },
+  {
+   "id": "anal-007",
+   "target": "La ripetizione di … sottolinea …",
+   "translations": [
+    "Die Wiederholung von … unterstreicht …"
+   ],
+   "definition": "Per spiegare l’effetto di una ripetizione.",
+   "example": "La ripetizione di «su, su, su» sottolinea la fatica della salita."
+  },
+  {
+   "id": "anal-008",
+   "target": "Questo crea un effetto di …",
+   "translations": [
+    "Das erzeugt eine Wirkung von …"
+   ],
+   "definition": "Per spiegare l’effetto sul lettore.",
+   "example": "Le frasi brevi creano un effetto di sorpresa."
+  },
+  {
+   "id": "anal-009",
+   "target": "Il lessico è formale / popolare / tecnico.",
+   "translations": [
+    "Der Wortschatz ist formell / volkstümlich / fachsprachlich."
+   ],
+   "definition": "Per caratterizzare il registro.",
+   "example": "Il lessico di Verga è popolare: «minchione», «birbone»."
+  },
+  {
+   "id": "anal-010",
+   "target": "Il tono del testo è ironico / critico / neutro.",
+   "translations": [
+    "Der Ton des Textes ist ironisch / kritisch / neutral."
+   ],
+   "definition": "Per descrivere l’atteggiamento dell’autore.",
+   "example": "Il tono della voce enciclopedica resta neutro."
+  },
+  {
+   "id": "anal-011",
+   "target": "Il lettore capisce che …",
+   "translations": [
+    "Der Leser versteht, dass …"
+   ],
+   "definition": "Per descrivere l’effetto su chi legge.",
+   "example": "Il lettore capisce che a parlare è la gente della cava."
+  },
+  {
+   "id": "anal-012",
+   "target": "Ciò dimostra che …",
+   "translations": [
+    "Das zeigt, dass …"
+   ],
+   "definition": "Per trarre una conclusione dall’analisi.",
+   "example": "Ciò dimostra che la comunità non considera Malpelo un essere umano."
+  },
+  {
+   "id": "anal-013",
+   "target": "Da un lato …, dall’altro …",
+   "translations": [
+    "Einerseits …, andererseits …"
+   ],
+   "definition": "Per confrontare due aspetti.",
+   "example": "Da un lato il testo informa, dall’altro esprime un giudizio."
+  },
+  {
+   "id": "anal-014",
+   "target": "In sintesi, si può dire che …",
+   "translations": [
+    "Zusammenfassend kann man sagen, dass …"
+   ],
+   "definition": "Per concludere l’analisi.",
+   "example": "In sintesi, si può dire che la luna rappresenta una liberazione."
+  }
+ ]
+}

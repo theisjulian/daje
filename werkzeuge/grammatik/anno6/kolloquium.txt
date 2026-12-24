@@ -2,7 +2,7 @@
 ## Build 16 · Kolloquium (mündliche Abiturprüfung): Kurzreferat zu einem Themenfeld vorbereiten. Schriftliche Vorbereitung (Gliederung, Antworten auf Nachfragen), keine Aufnahme und keine Bewertung des Sprechens.
 ## Material: echte Texte (Verfassungsartikel: amtliches Werk, nach Art. 5 Legge 633/1941 nicht urheberrechtlich geschützt; Wikipedia CC BY-SA 4.0).
 @thema kolloquium | Lehrplan · Sprechen |  | Colloquio: preparare la relazione breve | 9
-#lehrplan Jgst. 13 · Sprechen (Kolloquiumsprüfung): Kurzreferat zu einem Themenfeld vorbereiten, frei vortragen und auf Nachfragen reagieren; Themenfelder Abitur 2027
+#lehrplan Jgst. 13 · Sprechen (Kolloquium): Kurzreferat zu einem Themenfeld vorbereiten und auf Nachfragen reagieren
 #regel
 **Il colloquio all’esame:** circa 30 minuti di preparazione, poi una relazione breve (circa 10 minuti) e un colloquio con la commissione.
 - **Scaletta:** solo parole chiave, non frasi intere. Non si legge: si parla.

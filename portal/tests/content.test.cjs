@@ -334,12 +334,12 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
     const deIt = x.reading.language === 'de';
     for (const q of x.questions) {
       assert.equal(q.type, 'open_answer', x.id);
-      assert.match(q.prompt, deIt ? /non tradurre parola per parola/ : /nicht Wort für Wort/, x.id + ': Hinweis „sinngemäß“ fehlt');
+      assert.match(q.prompt, deIt ? /non trad(?:urre|ucete) parola per parola/ /* Kl. 13: voi-Form wie im Abitur */ : /nicht Wort für Wort/, x.id + ': Hinweis „sinngemäß“ fehlt');
       assert.ok(q.modelAnswer.length > 200, x.id + ': Musterlösung fehlt');
       if (deIt) {
         // DE→IT wie im Abitur: Aufgabe und Musterlösung auf Italienisch, Checkliste auch auf Deutsch
         assert.equal(q.answerLanguage, undefined, x.id + ': Antwort auf Italienisch');
-        assert.ok(q.explanation.startsWith('Controlla') && q.explanationHelp.includes('Prüfe selbst') && /40 %.*60 %/.test(q.explanationHelp), x.id + ': Checkliste fehlt');
+        assert.ok(q.explanation.startsWith('Controlla') && /Prüf[et] selbst/.test(q.explanationHelp) && /40 %.*60 %/.test(q.explanationHelp), x.id + ': Checkliste fehlt');
         assert.ok(q.promptHelp, x.id + ': deutsche Hilfe zur Aufgabe fehlt');
       } else {
         // IT→DE: Antwort und Musterlösung auf Deutsch – Eingabefeld und Lösung tragen lang="de"
@@ -433,8 +433,9 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
       } else {
         echt++;
         assert.ok(q, x.id + ': Lesetext ohne Textquelle muss als eigener Übungstext gekennzeichnet sein');
-        assert.match(q.citation, /creativecommons\.org\/licenses\//, x.id + ': Lizenz-Link');
-        assert.match(q.citation, /gekürzt|bearbeitet/i, x.id + ': Änderungen gekennzeichnet');
+        // Build 16: gemeinfreie Literatur (Wikisource) und amtliche Werke (Verfassung) haben keine Lizenz, aber die Begründung
+        assert.match(q.citation, /creativecommons\.org\/licenses\/|Gemeinfrei: .* gestorben|Amtliches Werk: .*Legge 22 aprile 1941, n\. 633/, x.id + ': Lizenz-Link oder Begründung der Gemeinfreiheit');
+        assert.match(q.citation, /gekürzt|bearbeitet|wörtlich/i, x.id + ': Änderungen gekennzeichnet');
         if (/wikipedia\.org/.test(q.url || '')) assert.match(q.url, /oldid=\d+/, x.id + ': feste Version');
       }
     }

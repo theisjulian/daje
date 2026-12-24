@@ -138,6 +138,11 @@
       if (c.themes !== undefined) k.themes = strings(c.themes, 'catalog.themes', 8);
       if (c.tags !== undefined) k.tags = strings(c.tags, 'catalog.tags', 12);
       if (c.curriculum !== undefined) k.curriculum = str(c.curriculum, 'catalog.curriculum', 200);
+      // Build 16 (F16-19): Anforderungsniveau Kl. 12/13 – grundlegend (gA), erhöht (eA) oder beide
+      if (c.niveau !== undefined) {
+        if (!['gA', 'eA', 'beide'].includes(c.niveau)) fail('catalog.niveau', 'gA, eA oder beide erwartet');
+        else k.niveau = c.niveau;
+      }
       out.catalog = k;
     }
     // Titelbild (Hörübungen und Wortlisten): Pfad im Projekt oder eingebettetes, verkleinertes Foto.

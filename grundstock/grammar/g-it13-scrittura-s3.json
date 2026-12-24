@@ -46,7 +46,7 @@
    "grammatik",
    "scrittura"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Schreiben und Leseverstehen (Abitur Teil B): authentische Sach- und literarische Texte zusammenfassen, analysieren, kommentieren und kreativ weiterschreiben; Themenfelder Abitur 2027: 3 L’individuo e la società, 4 L’Italia nazione d’arte e cultura, 5 Il turismo",
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Abitur Teil B: echte Texte zusammenfassen, analysieren, kommentieren, kreativ schreiben; Themenfelder 3, 4, 5",
   "niveau": "gA"
  },
  "grammar": {
@@ -77,7 +77,7 @@
    "explanationHelp": "Prüft selbst: (1) **Inhalt:** Ich-Erzähler als Augenzeuge, die Auswanderer als Masse, Armut durch Details, sozialer Gegensatz, Auswanderung als Verlust für Italien, die Apathie am Ende, mitfühlender, aber distanzierter Blick. Jede Aussage mit Beleg. (2) **Sprache und Stil des Textes:** Aufzählungen, konkrete Details, Tiervergleiche und Metaphern, Antithese arm/reich, Ausruf; immer die Wirkung erklären. (3) **Sprache:** Analysewortschatz, kurze Zitate in «», Konnektoren.",
    "type": "open_answer",
    "modelAnswer": "Il narratore parla in prima persona («Quando arrivai», «vidi») ed è un testimone: osserva la scena dall’esterno, come un giornalista. Non conosce gli emigranti personalmente e li descrive soprattutto come una massa: «una processione interminabile di gente».\nPer rendere questa massa, De Amicis usa lunghe enumerazioni: «Operai, contadini, donne con bambini alla mammella, ragazzetti…», «visi e vestiti d’ogni parte d’Italia, robusti lavoratori dagli occhi tristi, vecchi cenciosi e sporchi…». Le liste, senza fine, imitano la fila che non finisce. Molti dettagli concreti (le scarpe appese al collo, i fagotti tenuti con i denti, il biglietto stretto fra le labbra) mostrano la povertà meglio di qualsiasi spiegazione.\nLe immagini sono forti e spesso critiche. Gli emigranti hanno dormito «accucciati come cani»; la nave «continuava a insaccar miseria» e, «come un cetaceo enorme», «succhiava ancora sangue italiano». Queste metafore presentano l’emigrazione come una perdita dolorosa per l’Italia, che perde i suoi lavoratori. Il contrasto con i «signori vestiti di spolverine eleganti» e le signore con «cappelli piumati» sottolinea la disuguaglianza sociale.\nAlla fine il tono diventa più riflessivo. L’esclamazione «Curioso!» introduce l’osservazione che nessuno guarda la nave. Il narratore spiega questa apatia con la stanchezza e il dolore: l’«allegria era forzata». Il suo sguardo è pieno di compassione, ma anche un po’ distante, come quello di un borghese che osserva un mondo diverso dal suo.",
-   "lines": 18
+   "lines": 15
   },
   {
    "id": "q3",
@@ -87,7 +87,7 @@
    "explanationHelp": "Prüft selbst: (1) **Inhalt:** beim Brief (3.1): stimmig zum Text (Nächte auf der Straße, Schlange, Bündel, Gegensatz zu den Reichen, Schlafsäle unter Deck), Gefühle (Angst, Heimweh, Hoffnung), ein Grund für die Abreise; das Ziel muss nicht genannt werden. Beim Kommentar (3.2): mindestens zwei Unterschiede und zwei Gemeinsamkeiten, Bezug zum Text, ein Fazit. (2) **Textsorte:** persönlicher Brief in der Ich-Form, schlicht und herzlich; Kommentar mit Einleitung, Argumenten und Schluss. (3) **Sprache:** passato prossimo und imperfetto zum Erzählen, Präsens und Futur für Ängste und Hoffnungen, Gefühlswortschatz; beim Kommentar Konnektoren (rispetto a, mentre, invece, come allora). Das Muster zeigt Thema 3.1. Im Abitur wählt ihr nur ein Thema.",
    "type": "open_answer",
    "modelAnswer": "(3.1) Cara sorella,\nti scrivo dalla nave, seduta sulla mia cuccetta, con la piccola che finalmente dorme. Stasera siamo salite a bordo, a Genova, dopo due notti passate per strada vicino al porto, sotto un portone, come i cani. Domani si parte.\nNon puoi immaginare quanta gente c’era. Una fila che non finiva mai: contadini come noi, operai, vecchi, bambini, gente di tutta Italia che parla dialetti che non capisco. Io tenevo la bambina con una mano e il fagotto con i denti, perché le mani non bastavano. Davanti a noi passavano anche signore con i cappelli pieni di piume e un cagnolino in braccio. Loro hanno le cabine, noi dormiamo tutti insieme, giù, in uno stanzone basso pieno di letti uno sopra l’altro.\nHo paura, te lo confesso. Ho paura del mare, che non ho mai visto, e di arrivare in un paese dove non conosco nessuno. Ma penso a Giovanni, che ci aspetta laggiù con un lavoro, e penso che i nostri figli avranno almeno il pane tutti i giorni.\nPrega per noi. Appena arrivo ti mando l’indirizzo.\nTi abbraccio forte,\ntua Maria",
-   "lines": 16
+   "lines": 15
   }
  ],
  "reading": {

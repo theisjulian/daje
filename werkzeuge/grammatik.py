@@ -367,6 +367,9 @@ def packages(book, topics):
             if e.get('move'):
                 mv = e['move']
                 p['grammar']['topic'] = mv['topic']
+                # Merkkasten des Zielthemas gilt (der eigene beschreibt die andere Richtung); hinter die dortigen Übungen
+                p['grammar'].pop('rule', None); p['grammar'].pop('ruleHelp', None)
+                p['grammar']['order'] += 8
                 p['level'] = p['catalog']['cefr'] = mv['cefr']
                 p['catalog']['grade'] = mv['grade']
                 p['catalog']['textbook']['volume'] = mv['volume']

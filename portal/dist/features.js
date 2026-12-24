@@ -137,7 +137,12 @@ function recommendedLesson() {
 /* Redemittel Oberstufe als „Lektion“ für „Für heute“ (Kl. 11–13): alle Wendungen der Themenliste in ihrer Reihenfolge. */
 const REDEMITTEL_NAME = 'Redemittel Oberstufe';
 function redemittelLesson() {
-  const lists = (typeof contentList === 'function' ? contentList('vocabulary') : []).filter(x => /^it-redemittel-/.test(x.id) && x.language === config.language);
+  // Build 16 (F16-14): Listen der eigenen Klasse und darunter (Kl. 11: Zusammenfassen, Diskutieren, Sprachmittlung;
+  // ab Kl. 12 dazu Analyse, Grafik, Kurzreferat, Operatoren), die der unteren Klasse zuerst
+  const kl = klassenLernjahr() ? klassenLernjahr() + 7 : 99;
+  const lists = (typeof contentList === 'function' ? contentList('vocabulary') : [])
+    .filter(x => /^it-redemittel-/.test(x.id) && x.language === config.language && (Number(x.catalog?.grade) || 0) <= kl)
+    .sort((a, b) => (Number(a.catalog?.grade) || 0) - (Number(b.catalog?.grade) || 0));
   if (!lists.length) return null;
   const all = new Map(allTrainingWords().map(w => [w.id, w]));
   const words = lists.flatMap(x => x.entries.map(e => all.get(x.id + '-' + e.id)).filter(Boolean));

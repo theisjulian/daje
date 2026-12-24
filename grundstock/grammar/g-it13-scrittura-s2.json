@@ -46,7 +46,7 @@
    "grammatik",
    "scrittura"
   ],
-  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Schreiben und Leseverstehen (Abitur Teil B): authentische Sach- und literarische Texte zusammenfassen, analysieren, kommentieren und kreativ weiterschreiben; Themenfelder Abitur 2027: 3 L’individuo e la società, 4 L’Italia nazione d’arte e cultura, 5 Il turismo · nur eA",
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Abitur Teil B: echte Texte zusammenfassen, analysieren, kommentieren, kreativ schreiben; Themenfelder 3, 4, 5 · nur eA",
   "niveau": "eA"
  },
  "grammar": {
@@ -77,7 +77,7 @@
    "explanationHelp": "Prüft selbst: (1) **Inhalt:** Gegensatz Dunkel/Licht und Mühe/Befreiung, Härte der Arbeit und Entmenschlichung Ciàulas, der Aufstieg als Wiedergeburt, der Mond als Epiphanie, Ciàulas Perspektive. Jede Aussage mit Beleg. (2) **Sprache und Stil des Textes:** Wiederholungen, Metaphern, Vergleiche, Rhythmus (kurze Sätze, langer Schlusssatz), Stellung des Subjekts, Ausrufe, erlebte Rede; immer die Wirkung erklären. (3) **Sprache:** Wortschatz der Literaturanalyse, kurze Zitate in «», Textkonnektoren (prima, poi, infine, proprio).",
    "type": "open_answer",
    "modelAnswer": "Il brano è costruito come un passaggio dal buio alla luce. La prima parte è dominata dai rumori e dalla fatica: gli «stridori e i tonfi cadenzati della pompa», il carico «enorme», le gambe che tremano. Ciàula è quasi una bestia da soma; zi’ Scarda lo chiama «carogna» e continua a caricare. Il narratore sottolinea che Ciàula non ha mai pensato «che si potesse aver pietà del suo corpo»: il lavoro nella zolfara lo ha privato di ogni coscienza di sé.\nLa salita è descritta in modo molto lento, quasi al rallentatore. La ripetizione «su, su, su, dal ventre della montagna» imita la fatica dei passi; la metafora del «ventre» fa pensare a una nascita. Ciàula esce infatti dalla terra come se nascesse una seconda volta.\nPoi la luce entra nel testo a poco a poco: la buca è «un occhio chiaro», la «chiarìa cresceva, cresceva sempre più». La domanda brevissima «Possibile?» e le frasi corte segnano la sorpresa. Nella frase centrale, «Grande, placida, come in un fresco, luminoso oceano di silenzio, gli stava di faccia la Luna», il soggetto è messo alla fine: anche il lettore deve aspettare, come Ciàula, prima di «vedere» la luna.\nAlla fine il ritmo cambia. Le esclamazioni e le ripetizioni («Eccola, eccola là, eccola là, la Luna.... C’era la Luna! la Luna!») riproducono la voce interiore di Ciàula (discorso indiretto libero). L’ultima frase, lunghissima, accumula sentimenti positivi («gran conforto», «grande dolcezza») e si chiude sullo «stupore». La luna è «ignara» di lui, ma proprio la sua indifferenza gli dà pace: la scoperta è un’epifania, un momento in cui un uomo umiliato scopre per la prima volta la bellezza del mondo.",
-   "lines": 20
+   "lines": 15
   },
   {
    "id": "q3",
@@ -87,7 +87,7 @@
    "explanationHelp": "Prüft selbst: (1) **Inhalt:** beim inneren Monolog (3.1): stimmig zum Text und zur Premessa (Schwefelgrube, Zi’ Scarda, Angst vor der Dunkelheit, schwarze Hände, der „ahnungslose“ Mond), Ciàulas Gedanken und Gefühle, eine innere Veränderung; beim Kommentar (3.2): den Satz erklären, Verbindung zu Ciàulas Entdeckung, konkrete eigene Beispiele, ein Fazit. (2) **Textsorte:** innerer Monolog in der Ich-Form, im Präsens, mit kurzen Sätzen, Fragen, Wiederholungen (wie fließende Gedanken); Kommentar mit Einleitung, Argumenten und Schluss. (3) **Sprache:** Zeitenwechsel (Präsens, Imperfetto, Futur), Konjunktiv nach „come se“, Wortschatz der Gefühle und Wahrnehmung. Das Muster zeigt Thema 3.1. Im Abitur wählt ihr nur ein Thema.",
    "type": "open_answer",
    "modelAnswer": "(3.1) La Luna. È la Luna, questa. La conoscevo, sì, la vedevo qualche volta tornando al paese, ma non l’avevo mai guardata. Non avevo tempo. Su, giù, su, giù, con il sacco sulle spalle, tutto il giorno, e la sera a dormire come un cane sulla paglia.\nAvevo paura di uscire. Avevo paura del buio, di quel buio nero e vuoto della notte in cui è morto il figlio di zi’ Scarda. E invece fuori non c’è il buio. C’è questa luce d’argento, fresca, che non fa male agli occhi. Le mani sono nere di zolfo, ma nella luce sembrano quasi pulite.\nIl carico è caduto. Non lo raccolgo. Per un momento non sono più la bestia di zi’ Scarda. Lei, lassù, non sa niente di me, non sa della zolfara, delle gambe che tremavano, delle parolacce. Non mi chiede niente. Sale piano piano e illumina tutto: i monti, la valle, anche me.\nPerché piango? Non sono triste. È come se qualcuno, per la prima volta, mi facesse una carezza. Domani tornerò giù, lo so. Ma adesso so anche che, quando uscirò di notte, la troverò qui. E non avrò più paura.",
-   "lines": 16
+   "lines": 15
   }
  ],
  "reading": {
