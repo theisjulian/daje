@@ -53,7 +53,7 @@ function wortlaut(text, gaps, src, label, skip = () => false) {
       if (words(t).length >= 2) ok(S.includes(t), label + ': nicht wörtlich in der Quelle: „' + t.slice(0, 80) + '“');
       if (i + 1 < teile.length) {
         const vor = words(t).slice(-3).join(' '), nach = words(teile[i + 2] || '').slice(0, 3).join(' ');
-        ok(ans(teile[i + 1]).some(a => S.includes(norm([vor, a, nach].join(' ')))), label + ': Lücke ' + teile[i + 1] + ' passt nicht zum Original');
+        ok(ans(teile[i + 1]).some(a => S.includes(norm([vor, a, nach].join(' ')).replace(/ ([.,;:!?)»])/g, '$1').replace(/([(«']) /g, '$1'))), label + ': Lücke ' + teile[i + 1] + ' passt nicht zum Original');
       }
     }
   }
@@ -128,49 +128,16 @@ const OFFEN = [
   ['g-daje-202-166', 'g-daje-202-187'],
   ['g-daje-202-167', 'g-daje-202-168'],
   ['g-daje-202-181', 'g-daje-202-189'],
-  ['g-daje-b1b2-001', 'g-daje-b1b2-160'],
-  ['g-daje-b1b2-002', 'g-daje-b1b2-160'],
-  ['g-daje-b1b2-011', 'g-daje-b1b2-185'],
-  ['g-daje-b1b2-023', 'g-daje-b1b2-146'],
-  ['g-daje-b1b2-026', 'g-daje-b1b2-146'],
   ['g-daje-b1b2-029', 'g-daje-b1b2-143'],
   ['g-daje-b1b2-038', 'g-daje-b1b2-137'],
   ['g-daje-b1b2-038', 'g-daje-b1b2-140'],
   ['g-daje-b1b2-038', 'g-daje-b1b2-157'],
-  ['g-daje-b1b2-039', 'g-daje-b1b2-185'],
   ['g-daje-b1b2-040', 'g-daje-b1b2-106'],
   ['g-daje-b1b2-042', 'g-daje-b1b2-192'],
   ['g-daje-b1b2-046', 'g-daje-b1b2-143'],
   ['g-daje-b1b2-047', 'g-daje-b1b2-143'],
-  ['g-daje-b1b2-052', 'g-daje-b1b2-120'],
-  ['g-daje-b1b2-055', 'g-daje-b1b2-112'],
-  ['g-daje-b1b2-056', 'g-daje-b1b2-136'],
-  ['g-daje-b1b2-058', 'g-daje-b1b2-112'],
-  ['g-daje-b1b2-059', 'g-daje-b1b2-112'],
-  ['g-daje-b1b2-060', 'g-daje-b1b2-112'],
-  ['g-daje-b1b2-063', 'g-daje-b1b2-120'],
-  ['g-daje-b1b2-064', 'g-daje-b1b2-160'],
-  ['g-daje-b1b2-066', 'g-daje-b1b2-136'],
-  ['g-daje-b1b2-069', 'g-daje-b1b2-136'],
-  ['g-daje-b1b2-070', 'g-daje-b1b2-136'],
-  ['g-daje-b1b2-071', 'g-daje-b1b2-112'],
-  ['g-daje-b1b2-074', 'g-daje-b1b2-161'],
   ['g-daje-b1b2-075', 'g-daje-b1b2-149'],
-  ['g-daje-b1b2-079', 'g-daje-b1b2-160'],
-  ['g-daje-b1b2-081', 'g-daje-b1b2-111'],
-  ['g-daje-b1b2-081', 'g-daje-b1b2-159'],
-  ['g-daje-b1b2-082', 'g-daje-b1b2-161'],
-  ['g-daje-b1b2-083', 'g-daje-b1b2-103'],
-  ['g-daje-b1b2-083', 'g-daje-b1b2-116'],
-  ['g-daje-b1b2-093', 'g-daje-b1b2-195'],
   ['g-daje-b1b2-095', 'g-daje-b1b2-149'],
-  ['g-daje-b1b2-096', 'g-daje-b1b2-195'],
-  ['g-daje-b1b2-099', 'g-daje-b1b2-117'],
-  ['g-daje-b1b2-099', 'g-daje-b1b2-181'],
-  ['g-daje-b1b2-099', 'g-daje-b1b2-188'],
-  ['g-daje-b1b2-101', 'g-daje-b1b2-202'],
-  ['g-daje-b1b2-111', 'g-daje-b1b2-159'],
-  ['g-daje-b1b2-158', 'g-daje-b1b2-163'],
 ];
 {
   const satz = new Map();
@@ -262,6 +229,66 @@ const OFFEN = [
   const ohne = s => s.toLowerCase().replace(/[—.,;:!?]/g, ' ').replace(/\s+/g, ' ').trim();
   ok(ohne(p.reading.text) === ohne(q.modelAnswer) && !/[A-Z.,;:!?—]/.test(p.reading.text), '089: Lesetext = Original ohne Satzzeichen und Großbuchstaben');
   ok(/lineetta/.test(q.prompt) && /Parole utili:/.test(q.prompt), '089: Hinweis auf Redestriche, Worthilfen');
+}
+
+// 6 · Build 24: Texte nur in einer Klasse – Pakete aus der OFFEN-Liste mit echtem Text (Wortlaut in fixtures/rest24-quellen.json)
+{
+  const FX24 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'rest24-quellen.json'), 'utf8'));
+  const ids24 = Object.keys(FX24).filter(k => k.startsWith('g-'));
+  ok(ids24.length >= 2, 'Build 24: Pakete mit Fixture (' + ids24.length + ')');
+  for (const id of ids24) {
+    const p = byId(id), F = FX24[id];
+    const s = p.sources.find(x => x.kind === 'external');
+    ok(s && s.url === F.url && s.citation.includes(F.lizenz) && /Build 24/.test(s.citation), id + ': Quelle mit Version und Lizenz');
+    ok(/oldid=\d+/.test(s.url), id + ': Quelle mit oldid');
+    ok(!/Rahmenhandlung frei erfunden|Eigener Text/.test(JSON.stringify(p.sources)), id + ': kein eigener Text mehr');
+    // Lesetext (bei Ordnungsaufgaben ohne die Buchstaben „A — “)
+    if (p.reading) wortlaut(p.reading.text.replace(/^[A-Z] — /gm, ''), [], F.text, id + '/reading');
+    for (const q of p.questions) {
+      if (typeof q.text !== 'string') continue;
+      // Ordnungsaufgabe: jeder Buchstabe genau einmal, Reihenfolge = Original (Test über die Erklärung)
+      if (/^1\. \[\[g1\]\]/.test(q.text)) {
+        const folge = q.gaps.map(g => g.acceptedAnswers[0]);
+        ok(new Set(folge).size === folge.length && q.explanation.startsWith('Ordine: ' + folge.join(' – ')), id + ': Ordnung eindeutig und in der Erklärung');
+        const bl = Object.fromEntries(p.reading.text.split(/\n\n/).map(b => [b[0], norm(b.slice(4).replace(/\[…\]/g, ''))]));
+        const pos = folge.map(c => norm(F.text).indexOf(bl[c].split(' ').slice(0, 6).join(' ')));
+        ok(pos.every((x, i) => x >= 0 && (i === 0 || x > pos[i - 1])), id + ': Blöcke in der Reihenfolge des Originals');
+        ok(sc(q, Object.fromEntries(q.gaps.map(g => [g.id, g.acceptedAnswers[0]]))).got === q.gaps.length, id + ': Ordnung zählt');
+        continue;
+      }
+      // Fehlertexte: erst die Korrekturen einsetzen, dann gegen das Original prüfen
+      const err = id => q.errors.find(e => e.id === id);
+      const t = q.type === 'error_correction' ? q.text.replace(/\[\[(e\d+)\]\]/g, (m, e) => err(e).acceptedAnswers[0]) : q.text;
+      wortlaut(t, q.gaps, F.text, id + '/' + q.id, z => (F.skip || []).some(r => new RegExp(r).test(z)));
+      if (q.gaps && q.gaps.length) {
+        const alle = Object.fromEntries(q.gaps.map(g => [g.id, g.answer || g.acceptedAnswers[0]]));
+        ok(sc(q, alle).got === q.gaps.length, id + '/' + q.id + ': richtige Lösungen zählen');
+        // Zusatzwörter im Wortkasten passen in keine Lücke
+        for (const w of q.extraWords || []) ok(sc(q, Object.fromEntries(q.gaps.map(g => [g.id, w]))).got === 0, id + ': Zusatzwort „' + w + '“ passt nirgends');
+        for (const g of q.gaps.filter(g => g.options)) {
+          ok(g.options.length >= 2 && new Set(g.options).size === g.options.length && g.options.includes(g.answer), id + '/' + g.id + ': Optionen');
+          for (const o of g.options.filter(o => o !== g.answer)) ok(sc(q, { [g.id]: o }).got === 0, id + '/' + g.id + ': Ablenker „' + o + '“ zählt nicht');
+        }
+      }
+      if (q.type === 'error_correction') {
+        ok(sc(q, Object.fromEntries(q.errors.map(e => [e.id, e.acceptedAnswers[0]]))).got === q.errors.length, id + ': Korrekturen zählen');
+        const S = norm(F.text);
+        for (const e of q.errors) {
+          const [vor, nach] = t.replace(/\s+/g, ' ').split(e.acceptedAnswers[0]);
+          ok(vor !== undefined && nach !== undefined && !S.includes(norm(words(vor).slice(-2).join(' ') + ' ' + e.wrong + ' ' + words(nach).slice(0, 2).join(' '))), id + '/' + e.id + ': Fehler „' + e.wrong + '“ steht nicht im Original');
+        }
+      }
+    }
+    // Zitate («…») in Erklärungen und Mustern stammen aus dem Text (oder sind Zusatzwörter des Wortkastens)
+    const basis = norm(F.text + ' ' + p.questions.map(x => (x.text || '') + ' ' + (x.extraWords || []).join(' ')).join(' ')).toLowerCase();
+    for (const q of p.questions)
+      for (const z of ((q.explanation || '') + ' ' + (q.modelAnswer || '')).match(/«[^»]+»/g) || [])
+        ok(z.slice(1, -1).split(/ … | /).every(w => basis.includes(norm(w.replace(/[«»,.;:]/g, '')).toLowerCase())), id + ': Zitat aus dem Text: ' + z);
+    ok(validatePackage(JSON.parse(JSON.stringify(p))).ok, id + ': validatePackage');
+    ok(p.reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
+    typografisch(id);
+    ok(QUELLEN.includes(id.replace(/^g-daje-/, '')), id + ': in QUELLEN-LIZENZEN.md');
+  }
 }
 
 // Allgemein: alle geänderten/neuen Pakete gültig, Arbeitsfassung, typografische Apostrophe, in QUELLEN-LIZENZEN.md

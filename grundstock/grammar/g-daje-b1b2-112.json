@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-112",
- "title": "Un colloquio diverso",
+ "title": "Bebe Vio: una biografia",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: i tempi del passato nel racconto · Un colloquio diverso · livello difficile.",
+ "description": "Ripasso: i tempi del passato nel racconto · Bebe Vio: una biografia · livello difficile.",
  "topics": [
   "Ripasso: i tempi del passato nel racconto",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikipedia.org/w/index.php?title=Bebe_Vio&oldid=153955456",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Bebe Vio“ (Einleitung, Abschnitte „Biografia“ und Anfang von „Scherma paralimpica“). Wikipedia (it.wikipedia.org), Version 153955456 vom 23.12.2026: https://it.wikipedia.org/w/index.php?title=Bebe_Vio&oldid=153955456, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Verbformen des Originals, die Infinitive in Klammern sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Bebe_Vio&oldid=153955456",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Bebe Vio",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-23"
+   }
   }
  ],
  "catalog": {
@@ -46,83 +59,75 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Dove ci sono, usa le indicazioni tra parentesi.",
-   "text": "Quando [[g1]] (leggere, io, passato prossimo) l’offerta del laboratorio teatrale, cercavo un lavoro estivo. Il mio curriculum [[g2]] (essere, imperfetto) breve: frequentavo ancora la scuola e non avevo un vero impiego precedente. Avevo però collaborato all’organizzazione [[g3]] una festa e possedevo alcune competenze utili. Nella candidatura ho spiegato che sapevo montare piccoli video e lavorare [[g4]] gruppo.\nLa responsabile mi ha invitato a [[g5]] colloquio. Non mi ha chiesto soltanto quali programmi conoscessi. Voleva sapere come avrei reagito [[g6]] un errore durante uno spettacolo. «Chiederei aiuto», ho risposto. «E prima [[g7]] (cercare, io, condizionale) di capire se il problema riguarda il suono o l’immagine». Lei ha sorriso: non cercava qualcuno che sapesse fare tutto.\n[[g8]] contratto indicava l’orario, il compenso e le mansioni. Ho letto tutto con calma. [[g9]] (volere, io, condizionale) imparare, ma preferirei conoscere bene le responsabilità prima di accettare.\nDurante la prima settimana un tutor [[g10]] (pronome diretto: il narratore) ha seguito nelle prove. Ogni sera prendevo appunti su quello che non capivo. [[g11]] fine dell’estate non ero diventato un tecnico esperto; avevo però imparato a fare domande precise e [[g12]] rispettare le scadenze. È questa l’esperienza che oggi racconto quando qualcuno mi domanda che cosa so fare.",
+   "prompt": "Completa la biografia con il passato prossimo dei verbi tra parentesi. Attenzione all’ausiliare (avere o essere) e all’accordo del participio.",
+   "promptHelp": "Ergänze die Biografie mit dem passato prossimo der Verben in Klammern. Achte auf das Hilfsverb (avere oder essere) und auf die Angleichung des Partizips.",
+   "explanation": "Con avere il participio resta in -o: «le ha causato», «ha ripreso», «la famiglia ha fondato», «hanno subìto», «ha sfilato», «ha disputato». Con essere il participio si accorda con il soggetto (Bebe Vio, femminile): «è uscita», «è stata». I verbi riflessivi vogliono essere: «si è sottoposta», «si è laureata». Nella biografia ci sono anche presenti storici («Pratica scherma», «viene colpita»): raccontano il passato come se fosse presente.",
+   "explanationHelp": "Mit avere bleibt das Partizip auf -o; mit essere wird es an das Subjekt angeglichen (Bebe Vio → è uscita, è stata); reflexive Verben bilden das passato prossimo mit essere (si è sottoposta, si è laureata). Das historische Präsens im Text (pratica, viene colpita) erzählt Vergangenes im Präsens.",
+   "text": "Beatrice Maria Adelaide Marzia Vio Grandis, nota semplicemente come Bebe Vio (Venezia, 4 marzo 1997), è un’atleta paralimpica, dirigente sportiva ed ex schermitrice italiana, campionessa paralimpica, mondiale ed europea di fioretto individuale paralimpico.\n[…] Pratica scherma – attività coltivata in parallelo allo scautismo – fin dall’età di 5 anni e mezzo.\nIl 20 novembre 2008, a 11 anni, viene colpita da una meningite che le [[g1]] (causare) un’estesa infezione, tanto da costringere i medici all’amputazione degli arti. Dopo 104 giorni di ricovero [[g2]] (uscire) dall’ospedale e [[g3]] (riprendere) immediatamente la scuola.\nIn seguito [[g4]] (sottoporsi) a riabilitazione motoria e a fisioterapia presso il centro protesi INAIL di Budrio e a Bologna. […]\nNel 2009 la famiglia [[g5]] (fondare) art4sport, ONLUS di sostegno all’integrazione sociale tramite la pratica sportiva dei bambini che [[g6]] (subire) amputazioni. […]\nAllenata dalle sue maestre di sempre, Federica Berton e Alice Esposito, [[g7]] (disputare) la prima gara ufficiale a Bologna nel maggio 2010. […]\nNel 2012 [[g8]] (essere) tra i tedofori ai Giochi paralimpici di Londra. […]\nIl 18 settembre 2016 [[g9]] (sfilare) come portabandiera dell’Italia in occasione della cerimonia di chiusura della Paralimpiade di Rio de Janeiro 2016. […]\nNel maggio 2023 [[g10]] (laurearsi) in Comunicazione e Relazioni Internazionali alla John Cabot University di Roma.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "ho letto"
+      "ha causato"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "era"
+      "è uscita"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "di"
+      "ha ripreso"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "in"
+      "si è sottoposta"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "un"
+      "ha fondato"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "a"
+      "hanno subìto",
+      "hanno subito"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "cercherei"
+      "ha disputato"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "Il"
+      "è stata"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "Vorrei"
+      "ha sfilato"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "mi"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "Alla"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "a"
+      "si è laureata"
      ]
     }
-   ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern, wo es welche gibt."
+   ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

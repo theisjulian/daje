@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-160",
- "title": "La scatola senza etichetta",
+ "title": "Il Museo Egizio di Torino: storia di una collezione",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: passivo, congiuntivo e accordo nel testo · La scatola senza etichetta · livello difficile.",
+ "description": "Ripasso: passivo, congiuntivo e accordo nel testo · Il Museo Egizio di Torino: storia di una collezione · livello difficile.",
  "topics": [
   "Ripasso: passivo, congiuntivo e accordo nel testo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikipedia.org/w/index.php?title=Museo_egizio_(Torino)&oldid=153514022",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Museo egizio (Torino)“ (Einleitung und Abschnitt „Storia“). Wikipedia (it.wikipedia.org), Version 153514022 vom 24.11.2026: https://it.wikipedia.org/w/index.php?title=Museo_egizio_(Torino)&oldid=153514022, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe und Anführungszeichen typografisch vereinheitlicht; als Lückentext: in den Lücken stehen die Verbformen des Originals, die Angaben in Klammern sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Museo_egizio_(Torino)&oldid=153514022",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Museo egizio (Torino)",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-24"
+   }
   }
  ],
  "catalog": {
@@ -46,60 +59,76 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le forme verbali adatte (congiuntivo, condizionale, participio, gerundio…). Usa le indicazioni tra parentesi.",
-   "text": "Quando Nora era piccola, suo nonno raccoglieva le fotografie del quartiere. Non scriveva quasi mai i nomi sul retro, perché riconosceva tutti. Dopo il trasloco, quelle persone sembravano sconosciute anche a lui. Un sabato Nora ha trovato una scatola sotto il tavolo della soffitta e ha deciso di portarla alla biblioteca di zona.\nPrima di uscire, aveva telefonato alla bibliotecaria e aveva chiesto se qualcuno [[g1]] (potere) aiutarla. La signora le aveva suggerito di non separare le immagini dalle buste. Nora aveva preparato anche un quaderno, ma aveva dimenticato la matita sul tavolo.\nIn biblioteca c’erano sei persone. Tutte guardavano una fotografia della piazza, che un visitatore aveva ingrandito. La donna con cui Nora ha parlato per prima abitava proprio lì. Mentre raccontava, un ragazzo ha notato un’insegna quasi invisibile. Nessuno aveva visto prima quel particolare.\nAlla fine il gruppo ha riconosciuto il negozio, ma non tutte le persone. Nora ha scritto soltanto i nomi sicuri; accanto agli altri ha messo un punto interrogativo. Perciò il quaderno non è diventato un elenco di certezze, ma un invito a continuare la ricerca. Oggi la scatola resta in casa; in biblioteca si [[g2]] (consultare) le copie, [[g3]] (accompagnare, participio passato) dalle domande ancora aperte.\nNei giorni successivi Nora ha organizzato un secondo incontro. Questa volta ha chiesto ai partecipanti di portare un documento o una fotografia che [[g4]] (aiutare) a controllare i ricordi. Non tutti ricordavano la stessa data e due persone attribuivano nomi diversi allo stesso negozio. La bibliotecaria ha suggerito di registrare entrambe le versioni, senza scegliere in fretta. Nora ha aggiunto una colonna al quaderno: accanto a ogni informazione compariva la persona che l’aveva [[g5]] (fornire, participio passato). Per pubblicare un’immagine [[g6]] (servire, condizionale passato) anche verificare i diritti e chiedere le autorizzazioni necessarie. Il gruppo ha quindi deciso di cominciare con una descrizione del lavoro, [[g7]] (lasciare, gerundio) le fotografie nell’archivio familiare. Cercare insieme non [[g8]] (significare) rendere pubblico tutto.",
+   "prompt": "Completa il testo dell’enciclopedia con le forme verbali adatte (passivo, participio, gerundio, trapassato). Usa le indicazioni tra parentesi.",
+   "promptHelp": "Ergänze den Lexikontext mit den passenden Verbformen (Passiv, Partizip, Gerundium, trapassato). Beachte die Angaben in Klammern.",
+   "explanation": "Il participio si accorda con il nome: «tavoletta … acquistata», «reperti, in parte esposti». Passivo: essere o venire + participio; il participio si accorda con il soggetto («tutto il materiale fu inviato», «La raccolta … venne posta», «il museo è stato inserito», «Alcuni di questi interventi … sono stati realizzati»). Nei tempi composti si usa solo essere: «è stato inserito». «aveva offerto»: azione anteriore al rifiuto di Parigi (trapassato prossimo). Gerundio: «seguendo il parere», «ottenendo così nuove acquisizioni».",
+   "explanationHelp": "Partizip angleichen (tavoletta acquistata, reperti esposti). Passiv = essere/venire + Partizip, angeglichen an das Subjekt; in zusammengesetzten Zeiten nur essere (è stato inserito, sono stati realizzati). aveva offerto = Vorvergangenheit. Gerundium: seguendo, ottenendo. Im passato remoto zählen fu und venne.",
+   "text": "Il primo oggetto che diede origine a una collezione di reperti, primo nucleo di quello che diventerà il museo, fu la Mensa isiaca, tavoletta bronzea giunta a Torino intorno al 1630 [[g1]] (acquistare, participio passato) da Carlo Emanuele I di Savoia nel 1628. […]\nTra il 1759 e il 1762 il botanico e professore universitario Vitaliano Donati, che era anche appassionato egittologo, ebbe perciò l’incarico di recarsi in Egitto per effettuare degli scavi; egli ritrovò vari reperti, tra cui tre grandi statue […]; tutto il materiale [[g2]] (inviare, passivo, passato remoto) al Museo dell’Università di Torino.\n[…] Drovetti nel 1816 [[g3]] (offrire, trapassato prossimo) alla Francia la sua collezione, ma in seguito al rifiuto del governo di Parigi, propose la stessa al re Carlo Felice che, [[g4]] (seguire, gerundio) il parere di illuminati consiglieri della corte, acquistò nel 1824 questa grande collezione per la cifra di 400 000 lire […]. La raccolta arrivò prima a Genova via nave poi, appena giunse a Torino, [[g5]] (porre, passivo con venire, passato remoto) nelle sale dell’Accademia delle Scienze […].\nDal catalogo che [[g6]] (pubblicare, passivo, passato remoto) nel 1888 a opera della direzione del Museo, la collezione di reperti egizi, con ulteriori acquisizioni, contò 7400 pezzi […]. Nel 1894 divenne Sovrintendente del Museo Ernesto Schiaparelli che era stato allievo di Gaston Maspero; egli, come farà poi il suo successore Farina, promosse nuovi scavi in Egitto, [[g7]] (ottenere, gerundio) così nuove acquisizioni e documentazioni dalla fase più antica fino all’epoca copta […].\nNel 2013 il museo [[g8]] (inserire, passivo, passato prossimo) dal quotidiano britannico The Times nella classifica dei 50 migliori musei del mondo.\n[…] Alcuni di questi interventi di ampliamento [[g9]] (realizzare, passivo, passato prossimo) grazie al Gioco del Lotto, in base a quanto regolato dalla legge 662/1996. Il museo dispone oggi di quarantamila reperti, in parte [[g10]] (esporre, participio passato) in sale dotate di un moderno impianto di controllo igrotermico.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "potesse"
+      "acquistata"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "consultano"
+      "fu inviato",
+      "venne inviato"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "accompagnate"
+      "aveva offerto"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "aiutasse"
+      "seguendo"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "fornita"
+      "venne posta"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "sarebbe servito"
+      "fu pubblicato",
+      "venne pubblicato"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "lasciando"
+      "ottenendo"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "significava",
-      "significa"
+      "è stato inserito"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "sono stati realizzati"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "esposti"
      ]
     }
-   ],
-   "promptHelp": "Ergänze den Text mit den passenden Verbformen (congiuntivo, condizionale, Partizip, Gerundium …). Beachte die Angaben in Klammern."
+   ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

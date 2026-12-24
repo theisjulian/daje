@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-111",
- "title": "Una fotografia trovata in rete",
+ "title": "Le licenze Creative Commons",
  "language": "it",
  "level": "B1",
- "description": "Coesione, connettivi e segnali discorsivi · Una fotografia trovata in rete · livello difficile.",
+ "description": "Coesione, connettivi e segnali discorsivi · Le licenze Creative Commons · livello difficile.",
  "topics": [
   "Coesione, connettivi e segnali discorsivi",
   "Grammatik"
@@ -14,14 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Europeana PRO: Understanding the rights statements used by Europeana (06.02.2015, aktualisiert 11.10.2024). pro.europeana.eu, abgerufen am 29.10.2026. Eigener Text, Rahmenhandlung frei erfunden.",
-   "url": "https://pro.europeana.eu/index.php/page/available-rights-statements",
-   "rights": "cleared"
+   "url": "https://it.wikipedia.org/w/index.php?title=Licenze_Creative_Commons&oldid=153609119",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Licenze Creative Commons“ (Einleitung, Abschnitte „Le licenze“ und „Combinazioni: le sei licenze CC“). Wikipedia (it.wikipedia.org), Version 153609119 vom 30.11.2026: https://it.wikipedia.org/w/index.php?title=Licenze_Creative_Commons&oldid=153609119, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe und Anführungszeichen («…») typografisch vereinheitlicht; als Lückentext mit Wortkasten: in den Lücken stehen die Verbindungswörter des Originals, die beiden Zusatzwörter sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Licenze_Creative_Commons&oldid=153609119",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Licenze Creative Commons",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-30"
+   }
   }
  ],
  "catalog": {
@@ -52,64 +59,88 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "Europeana accompagna gli oggetti digitali con indicazioni sui diritti, che aiutano a comprendere come possano essere riutilizzati. Un oggetto consultabile online non è automaticamente disponibile per qualsiasi uso. Le indicazioni distinguono situazioni diverse, comprese opere ancora protette e materiali il cui riuso è consentito soltanto a determinate condizioni.\nNel racconto che segue, una redazione scolastica trova una fotografia perfetta per il proprio [[g1]]. Mostra una piazza in un giorno di mercato e potrebbe [[g2]] un articolo sulle trasformazioni del quartiere. Il [[g3]] impulso è scaricarla e aggiungere il nome del sito. Una studentessa propone invece di aprire la scheda completa.\nLa scheda contiene informazioni sull’istituzione che conserva l’immagine e sul suo stato giuridico. I ragazzi capiscono che citare una fonte e avere il permesso di riprodurre un’immagine sono questioni collegate, ma diverse. Non trovando subito una [[g4]] chiara per l’uso previsto, scelgono di non inserire la fotografia. Possono comunque descrivere la ricerca e offrire un collegamento alla scheda, senza ripubblicare il file.\nPer illustrare l’articolo, preparano allora un disegno originale basato sulla propria osservazione della piazza [[g5]]. Il disegno non viene presentato come una ricostruzione storica. Una [[g6]] [[g7]] che è una rappresentazione realizzata dagli studenti e che alcuni dettagli sono stati semplificati. Nel testo, invece, la fotografia d’archivio resta una fonte da consultare criticamente.\nLa scelta richiede più tempo di un semplice download, ma [[g8]] una domanda utile: quali informazioni perdiamo quando un’immagine viene separata dalla sua scheda? Il giornale pubblica un piccolo riquadro con autore, istituzione, titolo e collegamento quando questi dati sono disponibili.\nLa redazione conserva inoltre l’indirizzo della scheda e la data della consultazione. Se in futuro vorrà usare un’altra immagine, dovrà ripetere il controllo: la scelta fatta per un oggetto non vale automaticamente per tutti gli altri.",
+   "prompt": "Completa il testo dell’enciclopedia con i connettivi dati. Usa ogni parola una volta. Due parole non servono.",
+   "promptHelp": "Ergänze den Lexikontext mit den vorgegebenen Verbindungswörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "wordBank": true,
+   "extraWords": [
+    "nemmeno",
+    "altrimenti"
+   ],
+   "explanation": "«ad esempio»: introduce un caso concreto (il titolare dei diritti può essere l’editore). «purché siano rispettate»: condizione, con il congiuntivo. «finché vengono rispettati»: durata, con l’indicativo («purché» qui non va, perché vuole il congiuntivo). «da una parte … dall’altra»: due poli opposti. «In sostanza» e «dunque» riassumono e concludono. «la seconda, invece»: contrasto con «la prima parte». «tuttavia»: le licenze sono state ritirate, ma restano consultabili (concessione).",
+   "explanationHelp": "ad esempio = zum Beispiel; purché + congiuntivo = vorausgesetzt, dass; finché + Indikativ = solange; da una parte … dall’altra = einerseits … andererseits; in sostanza / dunque = im Grunde / also; invece = dagegen; tuttavia = trotzdem, jedoch. Bei „mentre“ und „tuttavia“ zählt auch „invece“.",
+   "text": "Le licenze Creative Commons […] sono delle licenze di diritto d’autore, e si possono applicare a qualsiasi opera da esso tutelata. Una licenza Creative Commons è un contratto ed il presupposto fondamentale per poterla utilizzare è di essere titolari di tutti i diritti o di avere una esplicita autorizzazione/richiesta dal titolare dei diritti ([[g1]] l’editore). […] CC permette all’autore di scegliere le modalità di utilizzo (per esempio può permettere solo un uso non commerciale di una determinata opera) e protegge le persone che usano o diffondono un’opera di altri dalla preoccupazione di infrangere il diritto d’autore, [[g2]] siano rispettate le condizioni specificate dall’autore stesso nella licenza.\nVi sono diversi tipi di Creative Commons. […] Furono [[g3]] messe in rete il 16 dicembre 2002 da Creative Commons (CC), un’organizzazione non a scopo di lucro statunitense fondata nel 2001 da Lawrence Lessig, professore di diritto all’Harvard University.\nQueste licenze si ispirano al modello copyleft già diffuso negli anni precedenti in ambito informatico e possono essere applicate a tutti i tipi di opere dell’ingegno. [[g4]] rappresentano una via di mezzo tra copyright completo (full-copyright) e pubblico dominio (public domain): [[g5]] la protezione totale realizzata dal modello all rights reserved («tutti i diritti riservati») e [[g6]] no rights reserved («assenza totale di diritti»), basandosi [[g7]] sul concetto some rights reserved («alcuni diritti riservati») […].\nLe licenze Creative Commons, giunte nel novembre 2013 alla versione 4.0, sono idealmente strutturate in due parti: la prima parte indica le libertà concesse dall’autore per la propria opera; la seconda, [[g8]], espone le condizioni di utilizzo dell’opera stessa.\n[…] Combinandole si ottengono sedici possibili combinazioni, di cui undici sono licenze CC valide, [[g9]] le altre cinque non lo sono. […] Delle undici combinazioni valide, le cinque che non presentano la clausola BY (Attribution) sono state ritirate perché richieste da meno del 3% degli utenti; rimangono [[g10]] disponibili per la consultazione sul sito di Creative Commons.\n[…] I diritti di condividere e/o modificare l’opera non sono revocabili dal licenziante [[g11]] vengono rispettati i termini della licenza.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "giornale"
+      "ad esempio"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "accompagnare"
+      "purché"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "primo"
+      "inizialmente"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "risposta"
+      "In sostanza"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "attuale"
+      "da una parte"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "didascalia"
+      "dall’altra"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "precisa"
+      "dunque"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "produce"
+      "invece"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "mentre",
+      "invece"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "tuttavia",
+      "invece",
+      "comunque"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "finché"
      ]
     }
-   ],
-   "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
-   "extraWords": [
-    "producono",
-    "attuali"
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

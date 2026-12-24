@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-202",
- "title": "Il podcast che non avevamo previsto",
+ "title": "Il podcasting: storia di una parola",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: passivo, congiuntivo e accordo nel testo · Il podcast che non avevamo previsto · livello difficile.",
+ "description": "Ripasso: passivo, congiuntivo e accordo nel testo · Il podcasting: storia di una parola · livello difficile.",
  "topics": [
   "Ripasso: passivo, congiuntivo e accordo nel testo",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikipedia.org/w/index.php?title=Podcasting&oldid=153676083",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Podcasting“ (Abschnitt „Storia“). Wikipedia (it.wikipedia.org), Version 153676083 vom 4.12.2026: https://it.wikipedia.org/w/index.php?title=Podcasting&oldid=153676083, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe und Anführungszeichen («…») typografisch vereinheitlicht; als Korrekturübung: an acht Stellen eigene Fehler bei Partizip und Passiv eingesetzt, die Lösungen sind die Formen des Originals. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Podcasting&oldid=153676083",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Podcasting",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-04"
+   }
   }
  ],
  "estimatedMinutes": 15,
@@ -46,70 +59,70 @@
   {
    "id": "q1",
    "type": "error_correction",
-   "prompt": "Correggi la mail sul podcast senza cambiare il progetto descritto. Il testo contiene 8 interventi da correggere.",
-   "text": "Gentili compagni, la settimana scorsa [[e1]] la responsabile della biblioteca. [[e2]] di realizzare un breve podcast sui luoghi del quartiere. Noi abbiamo accettato e abbiamo scelto tre possibili itinerari. Prima di registrare, però, [[e7]] il consenso alle persone intervistate.\nIl gruppo di Gianni preparerà le domande; quello di Ada controllerà i rumori di fondo. Io vorrei occuparmi del montaggio, ma [[e3]] di un compagno. Qualcuno potrebbe lavorare con me martedì? Non occorre un’attrezzatura costosa: [[e4]] ascoltare con attenzione e lasciare alle persone il tempo di rispondere.\nAbbiamo già parlato [[e5]] [[e6]]. Lei ci ha consigliato di fare prima una prova da intervistatori. Anche chi non vuole parlare davanti al microfono avrà un compito: cercare informazioni, verificare i nomi o scrivere la presentazione.\nAlla fine pubblicheremo soltanto le registrazioni autorizzate. Se una risposta sarà troppo lunga, chiederemo se possiamo tagliarla senza cambiarne il significato. Il progetto finirà con un ascolto collettivo. Mi piacerebbe che [[e8]] la propria voce e il senso delle proprie parole. Una registrazione chiara serve; una relazione di fiducia serve ancora di più.",
+   "prompt": "Correggi il testo dell’enciclopedia: in otto punti il participio (anche nel passivo) non è accordato correttamente.",
+   "promptHelp": "Korrigiere den Lexikontext: An acht Stellen ist das Partizip (auch im Passiv) nicht richtig angeglichen.",
+   "explanation": "associata → associato: «Il nome» è maschile singolare. · diffusa → diffuso: si riferisce a «il lettore audio portatile». · criticata → criticato: il soggetto è sempre «Il termine». · vengono considerato → viene considerato: «Un evento» è singolare. · coinvolto → coinvolta: il soggetto è «la maggioranza» (femminile singolare). · rappresentata → rappresentato: «il problema» è maschile. · dettata → dettato: il soggetto è «Lo sviluppo», non «i podcast». · utilizzati → utilizzate: si riferisce ad «applicazioni» (femminile plurale).",
+   "explanationHelp": "Das Partizip richtet sich im Passiv (und nach essere) nach dem Subjekt: il nome → associato; il lettore → diffuso; il termine → criticato; un evento → viene (Singular); la maggioranza → coinvolta; il problema → rappresentato; lo sviluppo → dettato; applicazioni → utilizzate.",
+   "text": "Il nome fu primariamente [[e1]] al solo scambio di file audio, ma l’uso delle tecniche RSS al fine di condividere file video, iniziate già dal 2001, fece estendere il suo significato anche allo scambio dei file video, pur non avendo alcuna relazione etimologica con essi. […]\nIl termine è in realtà improprio, visto che né per il podcasting né per il successivo ascolto dei file sono strettamente necessari l’utilizzo di iPod o una trasmissione tradizionale (broadcasting). L’associazione con iPod nacque semplicemente perché in quel periodo il lettore audio portatile ideato e prodotto da Apple era estremamente [[e2]]. È stato spesso [[e3]] poiché darebbe meriti ingiustificati alla Apple nello sviluppo della tecnologia del podcasting. […]\nUn evento che [[e4]] il simbolo del cambiamento del podcast, dando l’avvio all’inizio di una nuova fase che viene definita «la seconda età d’oro del podcast» è la pubblicazione del podcast «Serial» nel 2014, considerato emblema e simbolo della nuova generazione di questo strumento. […]\nTuttavia, la maggioranza degli individui non era [[e5]] nell’utilizzo di questo medium. […] Il podcast non veniva, infatti, ancora considerato un medium a sé stante, con delle proprie caratteristiche peculiari e originali rispetto agli altri media. Da un punto di vista tecnologico poi, il problema era [[e6]] principalmente dall’accesso e la scoperta. […]\nLo sviluppo dei podcast, negli anni successivi, fu [[e7]] dalla popolarità dei contenuti e, soprattutto, dalla nascita di applicazioni [[e8]] per scoprire, scaricare e consumare quei contenuti.",
    "errors": [
     {
      "id": "e1",
-     "wrong": "abbiamo incontrati",
+     "wrong": "associata",
      "acceptedAnswers": [
-      "abbiamo incontrato"
+      "associato"
      ]
     },
     {
      "id": "e2",
-     "wrong": "Ci hanno proposto",
+     "wrong": "diffusa",
      "acceptedAnswers": [
-      "Ci ha proposto"
+      "diffuso"
      ]
     },
     {
      "id": "e3",
-     "wrong": "avrebbe bisogno",
+     "wrong": "criticata",
      "acceptedAnswers": [
-      "avrei bisogno"
+      "criticato"
      ]
     },
     {
      "id": "e4",
-     "wrong": "sarebbero più utile",
+     "wrong": "vengono considerato",
      "acceptedAnswers": [
-      "sarebbe più utile"
+      "viene considerato"
      ]
     },
     {
      "id": "e5",
-     "wrong": "a questo problema",
+     "wrong": "coinvolto",
      "acceptedAnswers": [
-      "di questo problema"
+      "coinvolta"
      ]
     },
     {
      "id": "e6",
-     "wrong": "di una giornalista",
+     "wrong": "rappresentata",
      "acceptedAnswers": [
-      "a una giornalista",
-      "con una giornalista"
+      "rappresentato"
      ]
     },
     {
      "id": "e7",
-     "wrong": "dovremo chiesto",
+     "wrong": "dettata",
      "acceptedAnswers": [
-      "dovremo chiedere"
+      "dettato"
      ]
     },
     {
      "id": "e8",
-     "wrong": "ogni persona riconoscessero",
+     "wrong": "utilizzati",
      "acceptedAnswers": [
-      "ogni persona riconoscesse"
+      "utilizzate"
      ]
     }
-   ],
-   "explanation": "abbiamo incontrati → abbiamo incontrato: Participio con avere senza pronome oggetto precedente. · Ci hanno proposto → Ci ha proposto: La responsabile: soggetto singolare. · avrebbe bisogno → avrei bisogno: Il soggetto è io. · sarebbero più utile → sarebbe più utile: Costruzione impersonale singolare. · a questo problema → di questo problema: Parlare di un argomento. · di una giornalista → a una giornalista: Parlare a (oppure con) una persona. · dovremo chiesto → dovremo chiedere: Dovere regge l’infinito. · ogni persona riconoscessero → ogni persona riconoscesse: Soggetto singolare.",
-   "explanationHelp": "abbiamo incontrati → abbiamo incontrato: Partizip mit avere ohne vorangehendes Objektpronomen. · Ci hanno proposto → Ci ha proposto: „la responsabile“ ist Subjekt im Singular. · avrebbe bisogno → avrei bisogno: Das Subjekt ist „io“. · sarebbero più utile → sarebbe più utile: unpersönliche Konstruktion im Singular. · a questo problema → di questo problema: parlare di + Thema. · di una giornalista → a una giornalista: parlare a (oder con) + Person. · dovremo chiesto → dovremo chiedere: Nach „dovere“ steht der Infinitiv. · ogni persona riconoscessero → ogni persona riconoscesse: Subjekt im Singular.",
-   "promptHelp": "Korrigiere die Mail über den Podcast, ohne das beschriebene Projekt zu verändern. Im Text sind 8 Stellen zu korrigieren."
+   ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

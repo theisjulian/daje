@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-161",
- "title": "Chi decide se una parola esiste?",
+ "title": "Parole nuove e parole straniere nei dizionari",
  "language": "it",
  "level": "B1",
- "description": "Lessico, sinonimi e formazione delle parole · Chi decide se una parola esiste? · livello difficile.",
+ "description": "Lessico, sinonimi e formazione delle parole · Parole nuove e parole straniere nei dizionari · livello difficile.",
  "topics": [
   "Lessico, sinonimi e formazione delle parole",
   "Grammatik"
@@ -14,14 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Accademia della Crusca: Parole nuove (Einführung zur Rubrik, 23.04.2012). accademiadellacrusca.it, abgerufen am 22.12.2026. Eigener Text, Rahmenhandlung frei erfunden.",
-   "url": "https://accademiadellacrusca.it/it/contenuti/titolo/7092",
-   "rights": "cleared"
+   "url": "https://it.wikipedia.org/w/index.php?title=Dizionario&oldid=153317177",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Dizionario“ (Abschnitte „Tipologie“ (dizionari etimologici, dizionari di neologismi) und „Forestierismi, neologismi, regionalismi“). Wikipedia (it.wikipedia.org), Version 153317177 vom 11.11.2026: https://it.wikipedia.org/w/index.php?title=Dizionario&oldid=153317177, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe typografisch vereinheitlicht; als Lückentext mit Wortkasten: in den Lücken stehen die Wörter des Originals, die beiden Zusatzwörter sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Dizionario&oldid=153317177",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Dizionario",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-11"
+   }
   }
  ],
  "catalog": {
@@ -52,100 +59,79 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "La sezione «Parole nuove» dell’Accademia della Crusca descrive usi linguistici [[g1]] nei mezzi di comunicazione e segnalati dai lettori. Una creazione individuale non diventa automaticamente una parola condivisa: contano la diffusione e la continuità dell’uso. La presenza di una scheda non equivale a un’approvazione ufficiale.\nIn una classe, l’insegnante scrive alla lavagna una parola inventata dagli studenti. Alcuni dicono che è già italiana perché tutti la capiscono. [[g2]] pensano che debba comparire prima in un dizionario. La discussione sembra bloccata, finché una [[g3]] domanda: «Di quale gruppo stiamo parlando quando [[g4]] tutti?». La domanda cambia il lavoro. Capire una parola in classe non significa sapere se viene usata altrove.\nGli studenti preparano tre schede. Nella prima annotano una creazione scherzosa, comprensibile soltanto agli amici. Nella seconda raccolgono un termine già esistente che ha acquistato un significato nuovo. Nella terza osservano un prestito da un’altra lingua. Non cercano di dimostrare che una categoria sia migliore delle altre. Vogliono capire quali esigenze esprimano le parole e in quali situazioni compaiano.\nUn gruppo sostiene che il dizionario registra parole usate da molte persone. Un altro teme che una ricerca online dia risultati ingannevoli: cento copie dello stesso messaggio non sono cento esempi indipendenti. L’insegnante è d’accordo sul problema e chiede che ogni gruppo indichi la provenienza degli esempi. Nessuno deve raccogliere conversazioni [[g5]] o nomi di [[g6]] senza [[g7]].\nAlla fine non viene eletta la parola più bella. Ogni gruppo presenta un dubbio: forse il termine durerà, forse scomparirà, forse [[g8]] significato. Gli studenti sanno che la lingua cambia, ma non possono prevedere ogni cambiamento. È possibile che un’espressione rimanga [[g9]] a un ambiente; è altrettanto possibile che altre persone la adottino per una ragione nuova.\nIl laboratorio si conclude con una proposta: conservare le schede e rileggerle dopo un anno. Non per assegnare un [[g10]] a chi aveva indovinato, ma per confrontare le ipotesi con gli usi effettivi. Una lingua non è un elenco immobile né una gara in cui vince chi inventa di più. Osservarla richiede [[g11]] e attenzione alle persone che la parlano.\nPer la presentazione finale, ogni scheda distingue inoltre una definizione da un [[g12]]. La definizione prova a spiegare il significato; l’esempio mostra un uso in una situazione precisa. Gli studenti si scambiano le schede e verificano se un [[g13]] esterno riesca a comprenderle. Quando una spiegazione contiene un’altra parola poco [[g14]], la riscrivono. Il lavoro non produce un dizionario completo: offre un piccolo esercizio di osservazione, con fonti dichiarate e limiti visibili. Anche chi non ama inventare parole può partecipare controllando gli esempi e formulando domande.",
+   "prompt": "Completa il testo dell’enciclopedia con le parole date. Usa ogni parola una volta. Due parole non servono.",
+   "promptHelp": "Ergänze den Lexikontext mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "wordBank": true,
+   "extraWords": [
+    "accolgano",
+    "effimeri"
+   ],
+   "explanation": "«I forestierismi sono parole importate da altre lingue»: un forestierismo viene da fuori. «i lessicografi accolgono o rifiutano»: indicativo presente (non «accolgano»), due verbi di significato opposto. «apparizioni effimere e occasionali»: che durano poco; femminile plurale come «apparizioni» (non «effimeri»). «se ne conosce il creatore»: chi ha inventato la parola, cioè l’onomaturgo. «venivano segnalate come barbarismi da censurare»: indicate come errori.",
+   "explanationHelp": "forestierismi = Fremdwörter (parole importate); accogliere ↔ rifiutare (aufnehmen ↔ ablehnen), hier Indikativ; effimero = kurzlebig (f. Pl.: effimere); il creatore = der Schöpfer eines Wortes (onomaturgo); segnalare come = als … kennzeichnen.",
+   "text": "I forestierismi sono parole [[g1]] da altre lingue. Nel passato si sono manifestati vari movimenti e campagne d’opposizione e censura nei confronti dell’ingresso di parole [[g2]] nella nostra lingua. Lo stesso tipo d’opposizione ha riguardato i neologismi. Nei dizionari i lessicografi [[g3]] o rifiutano le nuove entrate valutando ogni volta l’opportunità di registrare forme che si rivelino, nel tempo, solo apparizioni [[g4]] e occasionali. Un discorso analogo vale per i regionalismi, presenti, in misura diversa, nelle varie edizioni dei dizionari, con scelte e preferenze talvolta determinate dalla [[g5]] geografica dei redattori dell’opera. I regionalismi acquistano una nuova vitalità e una diffusione [[g6]] grazie all’uso e al rilancio di forme particolarmente espressive da parte della stampa.\n[…] Si può essere matematicamente certi della data di nascita d’una parola solo quando se ne conosce il [[g7]], definito da Bruno Migliorini onomaturgo (chi conia parole nuove, inventore di neologismi). È importante stabilire quando una parola è nata, ma è altrettanto importante stabilire dov’è nata. Se il ritrovamento viene fatto in un testo significativo, noto e [[g8]], si può immaginare che la prima attestazione coincida con il suo atto di nascita. […]\nGià nel corso dell’Ottocento erano state pubblicate raccolte di parole nuove, ma si trattava d’elenchi compilati con intenti puristi, nei quali parole e locuzioni venivano [[g9]] come barbarismi da censurare. Con la pubblicazione, a partire dal 1986, del Dizionario delle parole nuove di Manlio Cortelazzo e Ugo Cardinale, i dizionari di neologismi iniziarono a riprodurre anche i contesti e le datazioni relativi a ogni entrata, essenziali per poter collegare correttamente il neologismo all’[[g10]] d’uso.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "osservati"
+      "importate"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "Altri"
+      "straniere"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "ragazza"
+      "accolgono"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "diciamo"
+      "effimere"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "private"
+      "provenienza"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "compagni"
+      "nazionale"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "consenso"
+      "creatore"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "cambierà"
+      "diffuso"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "limitata"
+      "segnalate"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "premio"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "curiosità"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "esempio"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "lettore"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "chiara"
+      "ambito"
      ]
     }
-   ],
-   "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
-   "extraWords": [
-    "privati",
-    "cambieranno"
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

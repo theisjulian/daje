@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-185",
- "title": "Il plastico in viaggio",
+ "title": "Il modellismo ferroviario: dal trenino al plastico",
  "language": "it",
  "level": "B1",
- "description": "Lessico, sinonimi e formazione delle parole · Il plastico in viaggio · livello difficile.",
+ "description": "Lessico, sinonimi e formazione delle parole · Il modellismo ferroviario: dal trenino al plastico · livello difficile.",
  "topics": [
   "Lessico, sinonimi e formazione delle parole",
   "Grammatik"
@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "url": "https://it.wikipedia.org/w/index.php?title=Modellismo_ferroviario&oldid=153480949",
+   "rights": "cleared",
+   "citation": "Text nach: Voce „Modellismo ferroviario“ (Einleitung, Abschnitte „Dal trenino elettrico al modellismo“ und „Scale e scartamenti“). Wikipedia (it.wikipedia.org), Version 153480949 vom 21.11.2026: https://it.wikipedia.org/w/index.php?title=Modellismo_ferroviario&oldid=153480949, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte der Voce. Bearbeitet für die Übung (daje): wörtliche Auszüge, gekürzt ([…]); Links und Einzelnachweise entfernt, Apostrophe und Anführungszeichen («…») typografisch vereinheitlicht; als Lückentext mit Wortkasten: in den Lücken stehen die Wörter des Originals, die beiden Zusatzwörter sind eigene. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 24: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Modellismo_ferroviario&oldid=153480949",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Modellismo ferroviario",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-21"
+   }
   }
  ],
  "catalog": {
@@ -46,76 +59,79 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "La [[g1]] della mostra la nostra classe aspettava il treno con un enorme plastico della città. Lo avevamo costruito durante l’inverno e lo avevamo sistemato [[g2]] una scatola. Il cartone era resistente, ma le maniglie [[g3]] fragili. Per questo avevamo portato anche del [[g4]] adesivo.\nSul binario c’erano molti viaggiatori. Il tabellone annunciava dieci minuti di ritardo. La nostra coincidenza sembrava a rischio. Un addetto ci ha indicato un altro [[g5]] e abbiamo controllato gli orari sul telefono. I biglietti erano validi anche per quel collegamento.\nQuando il treno è arrivato, due compagni hanno sollevato la scatola. Una maniglia si è [[g6]], ma il plastico non è caduto: una viaggiatrice ha afferrato il bordo in tempo. Lei viaggiava con una valigia leggera e ci ha [[g7]] spazio [[g8]] alla porta.\nDurante il tragitto abbiamo riparato la confezione. La destinazione era ancora lontana, ma la preoccupazione era diminuita. All’arrivo, un volontario ci ha accompagnato all’[[g9]]. La mostra era [[g10]] da poco. Il nostro progetto ha trovato posto su un tavolo vicino all’ingresso. Abbiamo aggiunto una didascalia: «Questa città ha già fatto un viaggio».",
+   "prompt": "Completa il testo dell’enciclopedia con le parole date. Attenzione alla classe della parola (nome, aggettivo, verbo, avverbio). Usa ogni parola una volta. Due parole non servono.",
+   "promptHelp": "Ergänze den Lexikontext mit den vorgegebenen Wörtern. Achte auf die Wortart (Nomen, Adjektiv, Verb, Adverb). Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "wordBank": true,
+   "extraWords": [
+    "fedeltà",
+    "dettagliato"
+   ],
+   "explanation": "Dopo l’articolo serve un nome: «La differenza», «la realizzazione», «la collezione» (non «fedeltà», che qui non ha senso). Dopo un verbo serve spesso un avverbio: «riprodurre fedelmente» (fedele + -mente). Gli aggettivi si accordano: «scala ridotta», «trenini elettrici», «riproduzione molto dettagliata» (femminile, non «dettagliato»), «deve essere compiuta» (la scelta). Dopo «possono» viene l’infinito: «raggiungere».",
+   "explanationHelp": "Nach dem Artikel steht ein Nomen (differenza, realizzazione, collezione). Zu einem Verb passt ein Adverb: riprodurre fedelmente (fedele + -mente). Adjektive und Partizipien richten sich nach dem Nomen: scala ridotta, trenini elettrici, riproduzione dettagliata (weiblich), la scelta … compiuta. Nach possono folgt der Infinitiv.",
+   "text": "Il modellismo ferroviario o ferromodellismo […] è quella branca del modellismo che si occupa della costruzione di riproduzioni in scala [[g1]] di ferrovie, di rotabili e di tutto ciò che ha attinenza diretta o indiretta con essi.\nCon l’avvento dei cosiddetti trenini [[g2]], simili al genere usato dai bambini, con locomotive alimentate a bassa tensione attraverso le rotaie o da una linea aerea è diventata [[g3]] la costruzione di diorami ovvero riproduzioni di scene statiche oppure di «plastici» dove il materiale rotabile viene ambientato in un contesto geografico. La [[g4]] sostanziale tra il diorama e il plastico è che il primo è la riproduzione molto [[g5]] di una porzione di paesaggio ferroviario, mentre il secondo è costituito da uno o più itinerari ferroviari operativi che possono a volte [[g6]] decine e anche centinaia di metri.\nIn questo caso, il ferromodellista può occuparsi di diversi aspetti:\n- la [[g7]] degli elementi scenografici del plastico (stazioni, case, alberi, impianti, ecc.)\n- la costruzione di un tracciato rotabile\n- la [[g8]] di miniature di materiale rotabile\n[…]\ncercando in ogni caso di riprodurre [[g9]] i dettagli di località, tracciati, orari ferroviari e materiale.\n[…] La scelta della scala con cui riprodurre gli elementi è, nella costruzione di un diorama, la prima che deve essere [[g10]], e viene generalmente effettuata in base allo spazio disponibile.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "mattina"
+      "ridotta"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "dentro"
+      "elettrici"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "sembravano"
+      "comune"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "nastro"
+      "differenza"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "percorso"
+      "dettagliata"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "staccata"
+      "raggiungere"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "lasciato"
+      "realizzazione"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "vicino"
+      "collezione"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "uscita"
+      "fedelmente"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "cominciata"
+      "compiuta"
      ]
     }
-   ],
-   "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
-   "extraWords": [
-    "sembrava",
-    "staccato"
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }
