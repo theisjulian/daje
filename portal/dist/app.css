@@ -14097,33 +14097,7 @@ html.is-beamer .workspace { padding-top: calc(env(safe-area-inset-top, 0px) + 82
 }
 
 /* 3. Kapseln und Blatt */
-.ex-kapseln {
-  position: fixed;
-  z-index: 44;
-  right: max(14px, env(safe-area-inset-right));
-  bottom: max(calc(var(--ex-unten, 0px) + 10px), calc(env(safe-area-inset-bottom) + 14px));
-  display: flex;
-  gap: 8px;
-}
-.ex-kapseln[hidden], .ex-kapsel[hidden], .ex-blatt[hidden], .ex-mini[hidden], .ex-mini-video-zu[hidden] { display: none; }
-.ex-kapseln.is-oben { bottom: calc(min(56vh, 540px) + 10px); }
-.ex-kapsel {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 16px 0 13px;
-  border-radius: 999px;
-  border: 0.5px solid var(--hairline, #0002);
-  background: var(--glass-solid, #fff);
-  color: var(--label, #1d1d1f);
-  font: 600 15px/1 var(--font, inherit);
-  box-shadow: 0 6px 22px rgb(20 20 40 / 0.16), 0 1px 2px rgb(20 20 40 / 0.08);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.ex-kapsel[aria-expanded='true'] { background: var(--blue); color: var(--on-accent, #fff); border-color: transparent; }
-.ex-kapsel svg { flex: none; }
+.ex-blatt[hidden], .ex-mini[hidden], .ex-mini-video-zu[hidden] { display: none; }
 .ex-blatt {
   position: fixed;
   z-index: 45;
@@ -14802,12 +14776,7 @@ html.is-beamer .lesson-page .q input.gap.bm-sol:not(.cell):placeholder-shown { -
 .ex-wz[aria-expanded='true'] { background: var(--blue); color: var(--on-accent, #fff); }
 .ex-wz:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 60%, transparent); outline-offset: 1px; }
 .ex-wz-t { display: none; }
-@media (min-width: 700px) {
-  /* Beschriftung nur in der eigenen Gruppe (Fokus-Modus); in der Korrigieren-Leiste reicht das Symbol mit Namen,
-     sonst wird die Kapsel rechts zu breit und deckt im Querformat Antworten ab (UI9-03/UI12-04) */
-  .ex-werkzeuge.is-frei .ex-wz { padding: 0 14px 0 11px; }
-  .ex-werkzeuge.is-frei .ex-wz-t { display: inline; }
-}
+/* Build 15: Beschriftung der Werkzeuge siehe Block „Build 15 · Lernende UI“ (die freie Werkzeug-Kapsel gibt es nicht mehr). */
 @media (max-width: 699px) {
   /* iPhone: eine Leiste über die volle Breite: [≡] [💡] · 3 / 10 ▬ · [Antworten korrigieren] */
   :root[data-skin] body.in-uebung .lesson-page .checkbar.has-wz,
@@ -14828,21 +14797,6 @@ html.is-beamer .lesson-page .q input.gap.bm-sol:not(.cell):placeholder-shown { -
   body.in-uebung .lesson-page .checkbar.has-wz .cb-prog { flex: 1 1 0; min-width: 38px; padding-inline: 4px 2px; }
   body.in-uebung .lesson-page .checkbar.has-wz > .button { flex: 1 0 auto; margin-left: auto; }
 }
-.ex-werkzeuge.is-frei {
-  position: sticky;
-  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-  z-index: 5;
-  width: fit-content;
-  margin: 0 0 8px auto;
-  padding: 3px;
-  border-radius: 999px;
-  border: 0.5px solid var(--hairline, #0002);
-  background: var(--glass-solid, #fff);
-  box-shadow: 0 6px 22px rgb(20 20 40 / 0.16), 0 1px 2px rgb(20 20 40 / 0.08);
-}
-.ex-werkzeuge.is-frei .ex-wz { background: transparent; }
-.ex-werkzeuge.is-frei .ex-wz[aria-expanded='true'] { background: var(--blue); }
-body.ex-blatt-unten .ex-werkzeuge.is-frei { visibility: hidden; }
 /* Schmale Leiste bzw. große Schrift: nur die Zahl „3 / 10“ über dem Balken, nichts abgeschnitten (UI12-12/S12-15) */
 .checkbar .cb-prog-n { display: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) {
@@ -15688,3 +15642,182 @@ body:has(#ll-bar.is-schreib:not([hidden])) .lesson-page .oa-zaehler { visibility
 }
 /* L15-11: „Geschrieben“ in „Mein Fortschritt“ – ohne Balken (keine Punkte, keine Note) */
 .skill-list.schreiben li { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* ===== Build 15 · Lernende UI (7k-b15-ui): deckende Leiste auf iPad/Laptop, Werkzeuge mit Namen, „Weiter ausfüllen“ ===== */
+/* 1. L15-08: Ab 700 px ist die untere Leiste (Korrigieren- bzw. Fokus-Leiste) eine deckende Werkzeugleiste über die ganze
+      Aufgabenspalte, bündig am unteren Rand – wie auf dem iPhone. Vorher schwebte rechts eine Kapsel; links daneben und
+      darunter lagen halb sichtbare Lücken und das Schreibfeld (Fehltipp). layout.js setzt .ex-dock und die Ränder
+      --ex-dock-l/-r (einspaltig bis zum Rand des Inhaltsbereichs, zweispaltig bis zur Mitte des Spaltenabstands).
+      Inhalt der Leiste bündig mit der Aufgabenspalte. Nicht am Beamer, nicht in der eigenen Spalte rechts (≥ 1400 px). */
+@media (min-width: 700px) {
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar:not([hidden]),
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock.focus:not(.at-end) > .focus-nav {
+    position: sticky;
+    bottom: 0 !important;
+    z-index: 6;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 14px calc(-1 * var(--ex-dock-r, 0px)) 0 calc(-1 * var(--ex-dock-l, 0px));
+    padding: 5px max(12px, var(--ex-dock-r, 0px)) calc(5px + env(safe-area-inset-bottom, 0px)) max(12px, var(--ex-dock-l, 0px));
+    border: 0;
+    border-top: 0.5px solid var(--hairline, #0002);
+    border-radius: 0;
+    background: var(--grp-bg, var(--glass-solid, #fff)); /* deckend: nichts schimmert durch */
+    -webkit-backdrop-filter: saturate(1.6) blur(20px);
+    backdrop-filter: saturate(1.6) blur(20px);
+    box-shadow: 0 -10px 24px -18px rgb(20 16 48 / 0.35);
+    text-align: left;
+    transform: none;
+    container-type: inline-size;
+  }
+  /* Fokus-Modus: unten steht die Fokus-Leiste, die Korrigieren-Leiste erst bei der letzten Aufgabe */
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock.focus:not(.at-end) > .checkbar { display: none !important; }
+  /* iPhone quer (UI12-04): Leiste weicht beim Scrollen nach unten weiter aus */
+  body.in-uebung.cb-weg .lesson-page #listening-form.ex-dock > .checkbar { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px))) !important; }
+  /* Hauptaktion rechts, eine Zeile */
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar > .button {
+    order: 5;
+    width: auto;
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0 0 0 auto;
+    padding-inline: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar .cb-prog { flex: 0 1 auto; min-width: 44px; }
+  /* Stand lang („3 von 10 ausgefüllt“) mit Balken; die kurze Form nur, wenn es eng wird */
+  body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar .cb-prog-t { position: static; width: auto; height: auto; overflow: hidden; clip-path: none; }
+  body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar :is(.cb-prog-s, .cb-prog-n) { display: none !important; }
+  body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar .cb-prog-bar { min-width: 72px; }
+  /* Hinweis „Nach der Korrektur siehst du …“: nur ohne Stand (offene Aufgaben, Auswahl), höchstens zwei Zeilen */
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar #check-hint {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    flex: 1 1 0;
+    min-width: 0;
+    order: 2;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--label-2);
+  }
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar.has-prog #check-hint { display: none; }
+  /* Tastenkürzel (Maus/Trackpad) in derselben Zeile vor der Hauptaktion statt einer zweiten Zeile */
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar .ex-kuerzel {
+    order: 4;
+    flex: 0 1 auto;
+    flex-basis: auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+    margin-left: auto;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar .ex-kuerzel + * { margin-left: 0; }
+  :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar:has(.ex-kuerzel) > .button { margin-left: 0; }
+  @container (max-width: 720px) {
+    :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar .ex-kuerzel { display: none; }
+    :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar:has(.ex-kuerzel) > .button { margin-left: auto; }
+  }
+  @container (max-width: 480px) {
+    :root[data-skin] body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar #check-hint { display: none; }
+    body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar .cb-prog-t { display: none; }
+    body.in-uebung .lesson-page #listening-form.ex-dock > .checkbar .cb-prog-n { display: block !important; }
+  }
+  /* Fokus-Leiste angedockt: dieselbe Form, ‹ links, Position in der Mitte, Weiter rechts */
+  #listening-form.ex-dock.focus:not(.at-end) > .focus-nav [data-focus='next'] { margin-left: auto; }
+  /* Unter der Leiste bleibt nichts liegen: nächste Lücke, Fokus und Sprünge landen darüber (wie iPhone, R13-05) */
+  html:has(#listening-form.ex-dock) { scroll-padding-bottom: calc(var(--ex-leiste-h, 64px) + 16px); }
+  body.in-uebung .lesson-page #listening-form.ex-dock :is(input, textarea, select, .gc-o, .gc-pick, [data-ix-slot], .cat-row, label.opt, .sc-row) { scroll-margin-bottom: calc(var(--ex-leiste-h, 64px) + 16px); }
+  body.in-uebung .lesson-page #listening-form.ex-dock > fieldset.q:last-of-type { scroll-margin-bottom: calc(var(--ex-leiste-h, 64px) + 16px); }
+}
+
+/* 2. R13-19/L15-22: Werkzeuge mit Namen. iPhone: Name klein unter dem Symbol (wie die Tab-Leiste in iOS), iPad/Laptop:
+      Name neben dem Symbol. Passt die Leiste dann nicht mehr in eine Zeile (große Schrift), setzt layout.js .wz-eng:
+      nur Symbole (Name für VoiceOver bleibt), beim ersten Mal erklärt eine Sprechblase die Symbole. */
+@media (max-width: 699px) {
+  :root[data-skin] body.in-uebung .lesson-page #listening-form > :is(.checkbar, .focus-nav) .ex-werkzeuge .ex-wz:not([hidden]) {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    width: auto;
+    min-width: 44px;
+    padding: 0 4px;
+  }
+  #listening-form > :is(.checkbar, .focus-nav) .ex-werkzeuge .ex-wz-t { display: block; font-size: 10.5px; font-weight: 600; line-height: 1; letter-spacing: 0; }
+}
+@media (min-width: 700px) {
+  /* nur in der angedockten Leiste und der Fokus-Leiste; die Kapsel im iPhone-Querformat bleibt schmal (UI9-03) */
+  #listening-form:is(.ex-dock, .focus) > :is(.checkbar, .focus-nav) .ex-werkzeuge .ex-wz:not([hidden]) { width: auto; padding: 0 14px 0 11px; }
+  #listening-form:is(.ex-dock, .focus) > :is(.checkbar, .focus-nav) .ex-werkzeuge .ex-wz-t { display: inline; }
+}
+:root[data-skin] body.in-uebung .lesson-page #listening-form > :is(.checkbar, .focus-nav).wz-eng .ex-werkzeuge .ex-wz:not([hidden]) { width: 44px; min-width: 44px; padding: 0; }
+#listening-form > :is(.checkbar, .focus-nav).wz-eng .ex-werkzeuge .ex-wz-t { display: none; }
+/* Sprechblase beim ersten Mal (nur wenn die Namen fehlen) */
+.ex-wz-tipp {
+  position: fixed;
+  z-index: 70;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  max-width: calc(100vw - 16px);
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--label, #1d1d1f);
+  color: var(--canvas, #fff);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+.ex-wz-tipp > span { display: inline-flex; align-items: center; gap: 6px; }
+.ex-wz-tipp svg { width: 18px; height: 18px; }
+.ex-wz-tipp::after { content: ''; position: absolute; left: 16px; bottom: -6px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 0 0 3px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ex-wz-tipp { animation: ex-pop-rein 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+/* Lücken-Leiste über der Tastatur: „Text“ unter dem Symbol, damit ≡ nicht wie „Menü“ aussieht */
+.ll-bar .ll-text { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.ll-bar .ll-text[hidden] { display: none; }
+.ll-bar .ll-text-t { font-size: 10px; font-weight: 600; line-height: 1; }
+
+/* 3. R13-21/L15-15: „Noch nicht fertig“ zeigt einen neutralen Stand-Ring („3 von 10 ausgefüllt“) statt einer Note */
+:root[data-skin] .lesson-page .result-banner.is-unfinished .result-score.is-stand {
+  opacity: 1;
+  color: var(--label);
+  background:
+    linear-gradient(var(--glass-solid, #fff), var(--glass-solid, #fff)) padding-box,
+    conic-gradient(var(--blue) calc(var(--p) * 1%), color-mix(in srgb, var(--label) 12%, transparent) 0) border-box;
+  box-shadow: inset 0 0 0 3px var(--glass-solid, #fff);
+}
+:root[data-skin] .lesson-page .result-banner.is-unfinished .result-score.is-stand b { font-size: 32px; }
+:root[data-skin] .lesson-page .result-banner.is-unfinished .result-score.is-stand span { color: var(--label-2); font-size: 12px; margin-top: 1px; line-height: 1.15; }
+:root[data-skin] .lesson-page .result-banner.is-unfinished .result-score.is-stand::after { display: none; }
+.result-score .rs-was { display: block; }
+/* Ziel nach „Weiter ausfüllen“: sichtbarer Ring um die erste leere Stelle (uebung-ui.js) */
+#listening-form .ex-ziel { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  #listening-form .ex-ziel { animation: ex-ziel-puls 0.9s ease-out 2; }
+}
+@keyframes ex-ziel-puls { 50% { outline-offset: 6px; outline-color: color-mix(in srgb, var(--blue) 45%, transparent); } }
+/* 4. L15-14: Mit offener Tastatur zählt nur die Schreibleiste („12 / 70–100 Wörter“); der Zähler unter dem Feld bleibt
+      für VoiceOver (Live-Region), ist aber nicht doppelt zu sehen. */
+body:has(.ll-bar.is-schreib:not([hidden])) #listening-form .oa-zaehler { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+/* 5. Klassen-Sitzung: die Sitzungsleiste (rechts unten, fest) steht über der angedockten Leiste statt auf
+      „Antworten korrigieren“ (nur Lage; Inhalt und Gestaltung der Sitzungsleiste unverändert) */
+@media (min-width: 700px) {
+  body.in-uebung:has(#listening-form.ex-dock > :is(.checkbar:not([hidden]), .focus-nav)) .kl-livebar { bottom: calc(var(--ex-leiste-h, 64px) + 10px); }
+}

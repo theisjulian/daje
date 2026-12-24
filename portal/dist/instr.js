@@ -12,6 +12,11 @@ Object.assign(INSTR.it, { 'Lösung zeigen': 'Mostra la soluzione', 'Lösung ausb
 Object.assign(INSTR.en, { 'Lösung zeigen': 'Show the solution', 'Lösung ausblenden': 'Hide the solution', 'Prüfe den Akzent.': 'Check the accent.', 'Ein Buchstabe stimmt noch nicht.': 'One letter is not right yet.', 'Lücke': 'Gap', 'Korrektur': 'Correction', '▶ Stelle noch einmal hören': '▶ Listen to this part again' });
 Object.assign(INSTR.fr, { 'Lösung zeigen': 'Afficher la solution', 'Lösung ausblenden': 'Masquer la solution', 'Prüfe den Akzent.': 'Vérifie l’accent.', 'Ein Buchstabe stimmt noch nicht.': 'Une lettre n’est pas encore juste.', 'Lücke': 'Trou', 'Korrektur': 'Correction', '▶ Stelle noch einmal hören': '▶ Réécouter ce passage' });
 Object.assign(INSTR.es, { 'Lösung zeigen': 'Mostrar la solución', 'Lösung ausblenden': 'Ocultar la solución', 'Prüfe den Akzent.': 'Revisa el acento.', 'Ein Buchstabe stimmt noch nicht.': 'Una letra todavía no es correcta.', 'Lücke': 'Hueco', 'Korrektur': 'Corrección', '▶ Stelle noch einmal hören': '▶ Volver a escuchar este pasaje' });
+/* Build 15 (R13-20/L15-13): Die Antwortsprache am Schreibfeld steht in derselben Sprache wie „La tua risposta“ */
+Object.assign(INSTR.it, { '(auf Deutsch)': '(in tedesco)', '(auf Italienisch)': '(in italiano)' });
+Object.assign(INSTR.en, { '(auf Deutsch)': '(in German)', '(auf Italienisch)': '(in Italian)' });
+Object.assign(INSTR.fr, { '(auf Deutsch)': '(en allemand)', '(auf Italienisch)': '(en italien)' });
+Object.assign(INSTR.es, { '(auf Deutsch)': '(en alemán)', '(auf Italienisch)': '(en italiano)' });
 let instrPref = (() => { try { return localStorage.getItem(INSTR_KEY) === 'de' ? 'de' : 'target'; } catch (e) { return 'target'; } })();
 let instrCtx = 'de';
 function setInstrPref(v) { instrPref = v === 'de' ? 'de' : 'target'; try { localStorage.setItem(INSTR_KEY, instrPref); localStorage.removeItem('daje-merkkasten-sprache-v1'); /* Einstellung gilt wieder für den Merkkasten */ } catch (e) {} }
@@ -35,8 +40,12 @@ function instrApply(html, lang) {
     instrCtx = x.language;
     // Build 9 (S9-16): Die Rückmeldung nach dem Prüfen (richtig/teilweise, Hinweise, „Lösung zeigen“) folgt der
     // Oberfläche wie die Ergebniskarte darüber; Anweisung, Optionen, Merkkasten und Erklärung bleiben in der Zielsprache.
-    const full = baseQ(x, q, i, st), cut = full.indexOf('<div class="listen-feedback');
-    const html = cut < 0 ? instrApply(full, x.language) : instrApply(full.slice(0, cut), x.language) + full.slice(cut);
+    // Build 15 (L15-14): Der Wortzähler ist Oberfläche (er wird beim Tippen auf Deutsch neu geschrieben) – nicht
+    // übersetzen, sonst stand dort erst „Ziel circa 130“, nach dem ersten Wort „Ziel ca. 130“.
+    const zaehler = [];
+    const full = baseQ(x, q, i, st).replace(/<p [^>]*class="oa-zaehler[^>]*>[^<]*<\/p>/g, m => (zaehler.push(m), '\u0000' + (zaehler.length - 1) + '\u0000')),
+      cut = full.indexOf('<div class="listen-feedback');
+    const html = (cut < 0 ? instrApply(full, x.language) : instrApply(full.slice(0, cut), x.language) + full.slice(cut)).replace(/\u0000(\d+)\u0000/g, (_, k) => zaehler[k]);
     return html.replace(/placeholder="Kurz antworten"/, 'placeholder="' + (instrFor(x.language) === 'de' ? 'Kurz antworten' : INSTR[instrFor(x.language)]['Kurz antworten']) + '"');
   };
   const baseS = solutionText;

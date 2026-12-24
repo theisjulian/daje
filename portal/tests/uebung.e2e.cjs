@@ -478,13 +478,16 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       const m = await page.evaluate(() => {
         const r = s => document.querySelector(s).getBoundingClientRect();
         const c = r('#listening-form .checkbar');
-        return { head: r('#listening-form fieldset.q .q-head').bottom, opt: r('#listening-form fieldset.q .q-options').top, cTop: c.top, cH: c.height, cBottom: c.bottom, cLeft: c.left, vh: innerHeight, vw: innerWidth };
+        return { head: r('#listening-form fieldset.q .q-head').bottom, opt: r('#listening-form fieldset.q .q-options').top, cTop: c.top, cH: c.height, cBottom: c.bottom, cLeft: c.left, cW: c.width, fW: r('#listening-form').width, dock: document.getElementById('listening-form').classList.contains('ex-dock'), vh: innerHeight, vw: innerWidth };
       });
       assert.ok(m.head < m.cTop, 'Aufgabenkopf unter der Leiste');
       assert.ok(m.opt < m.vh - 40, 'erste Antwort nicht im Bild: ' + m.opt);
       assert.ok(m.cH <= 56, 'Leiste zu hoch: ' + m.cH);
       assert.ok(m.cBottom <= m.vh, 'Leiste ragt aus dem Bild');
-      assert.ok(m.cLeft > m.vw / 2, 'Leiste nicht rechts');
+      // Build 15 (L15-08): iPhone quer behält die Kapsel rechts (weicht beim Scrollen aus); im Fenster (Stage Manager)
+      // ist die Leiste eine deckende Werkzeugleiste über die ganze Aufgabenspalte
+      if (vp.height <= 500) assert.ok(m.cLeft > m.vw / 2, 'Leiste nicht rechts');
+      else assert.ok(m.dock && m.cBottom >= m.vh - 1 && m.cW >= m.fW, 'Leiste nicht angedockt: ' + JSON.stringify(m));
       await ctx.close();
     });
 
@@ -1498,6 +1501,151 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       assert.ok(!/Schreiben/.test(await page.textContent('#vocabulary-set-dialog .mode-list')), 'kein Schreiben-Test');
       await ctx.close();
     }
+  });
+
+  /* ---------- Build 15 · Lernende UI (7k-b15-ui) ---------- */
+  for (const [name, vp, touch] of [
+    ['iPad 11″ hoch 834×1194', { width: 834, height: 1194 }, true],
+    ['iPad 11″ quer 1194×834', { width: 1194, height: 834 }, true],
+    ['iPad 13″ hoch 1032×1376', { width: 1032, height: 1376 }, true],
+    ['Laptop 1440×900', { width: 1440, height: 900 }, false],
+    ['Laptop 1920×1080', { width: 1920, height: 1080 }, false]
+  ])
+    await step(`B15 L15-08 ${name}: deckende Leiste über die ganze Aufgabenspalte, bündig unten; Lücke, Schreibfeld und Zuordnen landen über der Leiste`, async () => {
+      const { ctx, page } = await fresh({ viewport: vp, touch, storage: { 'daje-jahrgang-v1': '{"klasse":10}' } });
+      for (const id of ['g-daje-b1b2-069', 'g-it12-sprachmittlung-s2', 'g-daje-202-022']) {
+        await page.evaluate(id => openListening(id, false), id);
+        await page.waitForTimeout(250);
+        // Aufgabe so stellen, dass ihr unterer Teil unter dem Leistenbereich läge
+        await page.evaluate(() => { const q = document.querySelector('#listening-form fieldset.q'); scrollTo(0, Math.max(0, q.getBoundingClientRect().top + scrollY - innerHeight * 0.35)); });
+        await page.waitForTimeout(200);
+        const m = await page.evaluate(() => {
+          const f = document.getElementById('listening-form');
+          const bar = f.querySelector(':scope > .checkbar');
+          const b = bar.getBoundingClientRect(), fr = f.getBoundingClientRect();
+          const bg = getComputedStyle(bar).backgroundColor;
+          const alpha = /rgba?\(([^)]+)\)/.exec(bg)[1].split(/[ ,/]+/).filter(Boolean).map(Number)[3];
+          return { dock: f.classList.contains('ex-dock'), top: b.top, bottom: b.bottom, left: b.left, right: b.right, h: b.height, fl: fr.left, fr: fr.right, fb: fr.bottom, vh: innerHeight, alpha: alpha === undefined ? 1 : alpha, pos: getComputedStyle(bar).position };
+        });
+        assert.ok(m.dock, id + ': nicht angedockt');
+        assert.equal(m.pos, 'sticky', id);
+        // bündig unten – oder, wenn das Formular schon ganz im Bild ist, an seinem Ende im Fluss
+        assert.ok(m.bottom <= m.vh + 1 && (m.bottom >= m.vh - 1 || Math.abs(m.fb - m.bottom) <= 2), id + ': nicht bündig unten ' + JSON.stringify(m));
+        assert.ok(m.left <= m.fl + 1 && m.right >= m.fr - 1, id + ': Leiste schmaler als die Aufgabenspalte ' + JSON.stringify(m));
+        assert.ok(m.alpha >= 0.99, id + ': Leiste nicht deckend (' + m.alpha + ')');
+        assert.ok(m.h <= 64, id + ': Leiste zu hoch ' + m.h);
+        // Fokus auf ein Feld, das gerade unter der Leiste läge: es landet darüber (scroll-padding/-margin)
+        const r = await page.evaluate(() => {
+          const f = document.getElementById('listening-form');
+          const bar = f.querySelector(':scope > .checkbar').getBoundingClientRect();
+          const all = [...f.querySelectorAll('input[data-part]:not([type=radio]), textarea, .gc-o, [data-ix-slot]')].filter(e => e.getClientRects().length);
+          const el = all.find(e => e.getBoundingClientRect().bottom > bar.top) || all.at(-1);
+          el.focus();
+          const e = el.getBoundingClientRect(), b2 = f.querySelector(':scope > .checkbar').getBoundingClientRect();
+          return { n: all.length, eb: e.bottom, et: e.top, bt: b2.top, tag: el.tagName, sticky: getComputedStyle(f.querySelector(':scope > .checkbar')).position };
+        });
+        if (r.tag !== 'TEXTAREA') assert.ok(r.eb <= r.bt + 1, id + ': Feld nach dem Fokus unter der Leiste ' + JSON.stringify(r));
+        else assert.ok(r.et < r.bt, id + ': Schreibfeld nach dem Fokus unter der Leiste ' + JSON.stringify(r));
+        await page.evaluate(() => document.activeElement?.blur());
+      }
+      await ctx.close();
+    });
+
+  await step('B15 L15-08 Fokus-Modus iPad hoch: die Fokus-Leiste ist die angedockte Leiste, Korrigieren erst bei der letzten Aufgabe', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 834, height: 1194 }, touch: true });
+    await page.evaluate(() => { setFocusMode(true); openListening('g-daje-202-014', false); });
+    await page.waitForTimeout(300);
+    const m = await page.evaluate(() => {
+      const f = document.getElementById('listening-form');
+      const nav = f.querySelector(':scope > .focus-nav'), bar = f.querySelector(':scope > .checkbar');
+      const r = nav.getBoundingClientRect();
+      return { focus: f.classList.contains('focus'), dock: f.classList.contains('ex-dock'), barVis: !!bar && bar.getClientRects().length > 0, navBottom: Math.round(r.bottom), navW: Math.round(r.width), vw: innerWidth, vh: innerHeight, fb: Math.round(f.getBoundingClientRect().bottom) };
+    });
+    assert.ok(m.focus && m.dock, JSON.stringify(m));
+    assert.equal(m.barVis, false, 'Korrigieren-Leiste zusätzlich sichtbar');
+    assert.ok(m.navW >= m.vw - 2, 'Fokus-Leiste nicht über die ganze Breite ' + JSON.stringify(m));
+    assert.ok(Math.abs(m.navBottom - m.vh) <= 1 || Math.abs(m.navBottom - m.fb) <= 2, JSON.stringify(m));
+    await ctx.close();
+  });
+
+  await step('B15 R13-19: Werkzeuge mit Namen – iPad hoch „Merkkasten“ neben dem Symbol, iPhone Name unter dem Symbol; sehr groß nur Symbole + einmalige Sprechblase', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 834, height: 1194 }, touch: true });
+    await page.evaluate(() => openListening('g-daje-b1b2-069', false));
+    await page.waitForTimeout(300);
+    const ipad = await page.evaluate(() => { const t = document.querySelector('#ex-werkzeuge [data-ex-blatt="regel"]:not([hidden]) .ex-wz-t'); return t && { vis: getComputedStyle(t).display !== 'none' && t.getBoundingClientRect().width > 20, txt: t.textContent }; });
+    assert.deepEqual(ipad, { vis: true, txt: 'Merkkasten' });
+    await ctx.close();
+    const { ctx: c2, page: p2 } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await p2.evaluate(() => openListening('g-it12-sprachmittlung-s2', false));
+    await p2.waitForTimeout(300);
+    const ph = await p2.evaluate(() => [...document.querySelectorAll('#ex-werkzeuge .ex-wz:not([hidden])')].map(b => { const t = b.querySelector('.ex-wz-t'); const r = b.getBoundingClientRect(); return { name: b.getAttribute('aria-label'), t: getComputedStyle(t).display !== 'none' ? t.textContent : '', h: Math.round(r.height), w: Math.round(r.width) }; }));
+    assert.ok(ph.length >= 1 && ph.every(x => x.t && x.h >= 44 && x.w >= 44), JSON.stringify(ph));
+    assert.equal(await p2.evaluate(() => getComputedStyle(document.querySelector('#listening-form > .checkbar')).flexWrap), 'nowrap');
+    await c2.close();
+    const { ctx: c3, page: p3 } = await fresh({ viewport: { width: 375, height: 667 }, touch: true, storage: { 'ecco-look-v1': '{"skin":"daje","textSize":"sehrgross"}' } });
+    await p3.evaluate(() => openListening('g-it12-sprachmittlung-s2', false));
+    await p3.waitForTimeout(300);
+    await p3.evaluate(() => scrollTo(0, 300));
+    await p3.waitForTimeout(200);
+    const gross = await p3.evaluate(() => ({ eng: !!document.querySelector('#listening-form > .checkbar.wz-eng'), namen: [...document.querySelectorAll('#ex-werkzeuge .ex-wz:not([hidden])')].map(b => b.getAttribute('aria-label')), key: localStorage.getItem('daje-werkzeug-tipp-v1') }));
+    if (gross.eng) {
+      assert.ok(gross.namen.every(Boolean), 'Name fehlt');
+      assert.equal(gross.key, '1', 'Sprechblase beim ersten Mal nicht gezeigt');
+    }
+    await c3.close();
+  });
+
+  await step('B15 R13-21/L15-15: „Noch nicht fertig“ – neutraler Ring „3 von 10 ausgefüllt“; „Weiter ausfüllen“ fokussiert die erste leere Stelle mit Ring und Ansage', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 375, height: 667 }, touch: true });
+    await page.evaluate(id => { openListening(id); const s = lessonProgress(); s.answers = {}; s.checked = false; delete s.openResult; delete s.lastResult; persistPortal(); renderListening(); }, G);
+    for (let g = 1; g <= 3; g++) await page.click(`[data-part="g${g}"] [data-ix-opt]:first-of-type`);
+    await page.evaluate(() => checkListening());
+    await page.waitForTimeout(200);
+    const ring = await page.evaluate(() => { const r = document.querySelector('.result-banner.is-unfinished .result-score'); return { cls: r.className, txt: r.innerText.replace(/\s+/g, ' ').trim(), p: r.style.getPropertyValue('--p') }; });
+    assert.equal(ring.txt, '3 von 10 ausgefüllt');
+    assert.ok(/is-stand/.test(ring.cls));
+    assert.equal(ring.p, '30');
+    assert.match(await page.textContent('.result-banner.is-unfinished'), /7 Stellen sind noch leer/);
+    await page.waitForTimeout(300);
+    assert.match(await page.textContent('#sr-live'), /3 von 10 ausgefüllt/, 'Ergebnis nicht vorgelesen');
+    await page.click('.result-banner [data-portal="continue-fill"]');
+    await page.waitForTimeout(250);
+    const f = await page.evaluate(() => { const a = document.activeElement; const gc = a.closest('.gc'); return { part: gc?.dataset.part, ring: !!document.querySelector('#listening-form .ex-ziel'), live: document.getElementById('sr-live').textContent, y: Math.round(a.getBoundingClientRect().top), vh: innerHeight }; });
+    assert.equal(f.part, 'g4', JSON.stringify(f));
+    assert.ok(f.ring, 'kein sichtbarer Ring');
+    assert.match(f.live, /Weiter bei/);
+    assert.ok(f.y > 0 && f.y < f.vh - 60, 'Ziel nicht im Bild');
+    await ctx.close();
+  });
+
+  await step('B15 R13-20/L15-13 + VoiceOver: Antwortfeld in der Anweisungssprache („La tua risposta (in tedesco)“), Augenbraue „Text“; „Achte auf“ ist mit dem Feld verbunden', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    await page.evaluate(() => openListening('g-ecco3-sprachmittlung-m1', false));
+    await page.waitForTimeout(200);
+    const l1 = await page.evaluate(() => ({ lab: document.querySelector('#listening-form .oa-schreib > span').textContent.replace(/\s+/g, ' ').trim(), eb: document.querySelector('.reading-card .eyebrow').textContent }));
+    assert.equal(l1.lab, 'La tua risposta (in tedesco)');
+    assert.equal(l1.eb, 'Text');
+    await page.evaluate(() => openListening('g-it12-sprachmittlung-s2', false));
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => document.querySelector('#listening-form .oa-schreib > span').textContent.replace(/\s+/g, ' ').trim()), 'La tua risposta (in italiano)');
+    // Umformungen: den Ausgangssatz unverändert abgeben → „Achte auf“ (ersetztes Wort steht noch da)
+    const id = 'g-ecco2-pronomi-testo-m2';
+    await page.evaluate(id => openListening(id, false), id);
+    await page.waitForTimeout(200);
+    await page.evaluate(id => {
+      const q = findTask(id).questions.find(q => q.items && q.items[0]?.start !== undefined);
+      const o = {};
+      q.items.forEach(it => (o[it.id] = String(it.start).replace(/\*\*/g, '').replace(/[.?!]\s*$/, '')));
+      const s = lessonProgress();
+      s.answers[q.id] = JSON.stringify(o);
+      persistPortal();
+      checkListening();
+    }, id);
+    await page.waitForTimeout(250);
+    const v = await page.evaluate(() => [...document.querySelectorAll('#listening-form .sc-hint')].map(h => { const f = h.previousElementSibling?.querySelector('input, textarea'); return { id: h.id, ok: !!f && (f.getAttribute('aria-describedby') || '').split(' ').includes(h.id) }; }));
+    assert.ok(v.length >= 1, 'kein „Achte auf“-Hinweis erzeugt');
+    assert.ok(v.every(x => x.id && x.ok), JSON.stringify(v));
+    await ctx.close();
   });
 
   await step('Keine Seiten- oder Konsolenfehler', async () => {

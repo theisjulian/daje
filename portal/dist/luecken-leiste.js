@@ -57,7 +57,7 @@
     // Build 12: Trefferflächen 44 px hoch und ohne tote Lücke dazwischen (wie die iOS-Tastatur, UI12-10); die Position
     // („Lücke 3 von 10“) für VoiceOver immer lesbar (UI12-09); links „Text“ öffnet das Halbblatt über der Tastatur (UI12-03).
     bar.innerHTML =
-      `<button type="button" class="ll-text" data-ex-blatt="text" tabindex="-1" aria-label="Text ansehen" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14M5 9.5h14M5 14h14M5 18.5h9"/></svg></button>` +
+      `<button type="button" class="ll-text" data-ex-blatt="text" tabindex="-1" aria-label="Text ansehen" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14M5 9.5h14M5 14h14M5 18.5h9"/></svg><span class="ll-text-t" aria-hidden="true">Text</span></button>` +
       '<span class="ll-wc" aria-hidden="true"></span><div class="ll-nav"><button type="button" class="ll-step" data-ll="prev" tabindex="-1" aria-label="Vorige Lücke">‹</button>' +
       '<span class="ll-pos"><span class="ll-long"></span><span class="ll-short" aria-hidden="true"></span></span>' +
       '<button type="button" class="ll-step" data-ll="next" tabindex="-1" aria-label="Nächste Lücke">›</button></div>' +
