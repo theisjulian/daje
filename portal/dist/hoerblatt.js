@@ -157,6 +157,16 @@ const hbGaps = (q, sol, list) =>
     const g = list.find(v => v.id === id);
     return `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(list.map(v => v.acceptedAnswers[0]))}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
   });
+/* Build 35 · Druck (Runde 5): Lückentext mit mehreren Zeilen (eine Zeile je Satz/Aussage) → je Zeile ein eigener Block mit
+   gleichem Abstand; die Seitenaufteilung teilt nur zwischen den Zeilen, nie innerhalb (vorher ein Fließabsatz mit <br>:
+   ungleiche Abstände und „«Non tornare tardi!»“ auf Seite 1, „→ … di non ___ tardi.“ auf Seite 2). Ein Absatz bleibt Fließtext. */
+// Build 35: Adressen nur an „/“, „?“, „&“ umbrechen (dzUrl in worksheet.js)
+const hbUrl = h => (typeof dzUrl === 'function' ? dzUrl(h) : h);
+function hbGapBlock(html, cls = '') {
+  const items = html.split(/<br>/).map(s => s.trim()).filter(Boolean);
+  if (items.length < 2) return `<p class="hb-gap${cls}">${html}</p>`;
+  return `<div class="hb-gap hb-gis${cls}">${items.map(s => `<p class="hb-gi">${s}</p>`).join('')}</div>`;
+}
 function hbBody(q, t, sol) {
   const o = txt => `<div class="hb-o"><i class="bx"></i><span>${esc(txt)}</span></div>`;
   switch (q.type) {
@@ -185,25 +195,31 @@ function hbBody(q, t, sol) {
         return `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(q.gaps.map(v => v.acceptedAnswers[0]))}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
       });
       const bank = q.wordBank ? [...new Set([...q.gaps.map(g => g.acceptedAnswers[0]), ...(q.extraWords || [])])].sort((a, b) => a.localeCompare(b)) : [];
-      return `${bank.length ? `<div class="hb-bank">${bank.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : ''}<p class="hb-gap">${html}</p>`;
+      return `${bank.length ? `<div class="hb-bank">${bank.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : ''}${hbGapBlock(html)}`;
     }
     case 'true_false_ng':
       return `<div class="hb-tf">${[['true', t.T], ['false', t.F], ['not_given', t.NG]].map(([v, l]) => `<div class="hb-o ${sol && q.answer === v ? 'ok' : ''}"><i class="bx"></i><span>${esc(l)}</span></div>`).join('')}</div>`;
     case 'word_select':
       return `<div class="hb-words">${q.options.map(o => `<div class="hb-o ${sol && q.correctOptionIds.includes(o.id) ? 'ok' : ''}"><i class="bx"></i><span>${rich(o.text)}</span></div>`).join('')}</div>`;
     case 'gap_choice':
-      return `<p class="hb-gap">${gapHTML(q.text, id => {
-        const g = q.gaps.find(v => v.id === id);
-        // Klammern als echter Text (nicht ::before/::after): Die PDF-Ausgabe zeigte sonst „()“ vor den Möglichkeiten.
-        return `<span class="hb-gc hb-gc-t"><i class="hb-gc-p">(</i>${[...g.options].sort((a, b) => a.localeCompare(b)).map(o => `<span class="${sol && o === g.answer ? 'ok' : ''}">${esc(o)}</span>`).join('<i>/</i>')}<i class="hb-gc-p">)</i></span>`;
-      })}</p>`;
+      return hbGapBlock(
+        gapHTML(q.text, id => {
+          const g = q.gaps.find(v => v.id === id);
+          // Klammern als echter Text (nicht ::before/::after): Die PDF-Ausgabe zeigte sonst „()“ vor den Möglichkeiten.
+          return `<span class="hb-gc hb-gc-t"><i class="hb-gc-p">(</i>${[...g.options].sort((a, b) => a.localeCompare(b)).map(o => `<span class="${sol && o === g.answer ? 'ok' : ''}">${esc(o)}</span>`).join('<i>/</i>')}<i class="hb-gc-p">)</i></span>`;
+        }),
+        ' hb-gch'
+      );
     case 'note_fill':
       return `<ul class="hb-notes">${hbGaps(q, sol, q.gaps).split('\n').filter(l => l.trim()).map(l => `<li>${l}</li>`).join('')}</ul>`;
     case 'error_correction':
-      return `<p class="hb-gap hb-ec">${gapHTML(q.text, id => {
-        const e = q.errors.find(v => v.id === id);
-        return `<u>${esc(e.wrong)}</u> <span class="gp ${sol ? 'filled' : ''}"${hbGapW(q.errors.map(v => v.acceptedAnswers[0]))}>${sol ? esc(e.acceptedAnswers[0]) : ''}</span>`;
-      })}</p>`;
+      return hbGapBlock(
+        gapHTML(q.text, id => {
+          const e = q.errors.find(v => v.id === id);
+          return `<u>${esc(e.wrong)}</u> <span class="gp ${sol ? 'filled' : ''}"${hbGapW(q.errors.map(v => v.acceptedAnswers[0]))}>${sol ? esc(e.acceptedAnswers[0]) : ''}</span>`;
+        }),
+        ' hb-ec'
+      );
     case 'table_fill':
       return `<table class="hb-tbl"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
         .map(r => `<tr>${r.map(c => (typeof c === 'string' ? `<td>${esc(c)}</td>` : `<td class="blank ${sol ? 'filled' : ''}">${sol ? esc(c.acceptedAnswers[0]) : ''}</td>`)).join('')}</tr>`)
@@ -423,7 +439,7 @@ function hbHTML(x, sol) {
   <h1 lang="${esc(x.language || L)}">${esc(title)}</h1>
   ${key ? hbKeyMark(L, t, total) : ''}
   ${sol ? '' : `<div class="hb-id"><span>${esc(t.name)}</span><span>${esc(t.cls)}</span><span>${esc(t.date)}</span></div>`}
-  ${sol ? '' : `<div class="hb-box"><div class="hb-box-t"><b>${esc(t.listen)}</b>${hbOpt.link && !local && !speech ? `<span>${esc(t.online)}: ${esc(link)}</span>` : ''}${hbOpt.link && hbWeb(x) ? `<span class="hb-web">${esc(hbWebLabel(L))}: ${esc(hbWeb(x))}</span>` : ''}</div>${hbOpt.link && (hbWeb(x) || (!local && !speech)) && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(!local ? link : hbWeb(x), 'QR')}</i>` : ''}</div>`}
+  ${sol ? '' : `<div class="hb-box"><div class="hb-box-t"><b>${esc(t.listen)}</b>${hbOpt.link && !local && !speech ? `<span>${esc(t.online)}: ${hbUrl(esc(link))}</span>` : ''}${hbOpt.link && hbWeb(x) ? `<span class="hb-web">${esc(hbWebLabel(L))}: ${hbUrl(esc(hbWeb(x)))}</span>` : ''}</div>${hbOpt.link && (hbWeb(x) || (!local && !speech)) && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(!local ? link : hbWeb(x), 'QR')}</i>` : ''}</div>`}
   <ol class="hb-list${key ? ' hb-keylist' : ''}">${key ? '' : hbReading(x, Q.short.get(x.id))}${qs}</ol>
   ${sol && hbOpt.transcript && transcriptShown(x) ? `<section class="hb-tr"><h3>${esc(t.tr)}</h3>${transcriptShown(x).split(/\n+/).filter(l => l.trim()).map(l => `<p>${esc(l)}</p>`).join('')}</section>` : ''}
   ${Q.end}

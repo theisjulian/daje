@@ -776,7 +776,7 @@ if (typeof document !== 'undefined') {
           ? `<li class="hb-reading cs-text" lang="${esc(x.reading.language || x.language || 'it')}">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}${srck ? `<div class="hb-srck">${srck}</div>` : ''}</li>`
           : '';
         const href = dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id);
-        const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<br><span class="cs-link">Ascolto online: ${esc(href)}</span>` : '';
+        const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<br><span class="cs-link">Ascolto online: ${typeof dzUrl === 'function' ? dzUrl(esc(href)) : esc(href)}</span>` : '';
         // Build 34 · Druck (P4-08): QR-Code zum Hören wie im Hörblatt (nur im Aufgabenblatt)
         const qr = link && !sol && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(href, 'QR')}</i>` : '';
         const tr = sol === 1 && (TheisContent.transcriptVisible(x) || x.media?.type === 'speech') ? `<li class="hb-reading cs-tr"><h3>Trascrizione</h3>${String((TheisContent.transcriptVisible(x) && x.transcript) || x.media.text).split(/\n+/).map(l => `<p>${esc(l)}</p>`).join('')}</li>` : '';

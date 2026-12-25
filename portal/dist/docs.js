@@ -216,7 +216,7 @@ h1{font-size:20pt;margin:0 0 10pt;font-weight:bold}h2{font-size:12pt;margin:16pt
 .wl{border-bottom:.5pt solid #777;margin:0;line-height:22pt}.hb-o{margin:0 0 2pt}
 table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}table.m td{border:0;padding:1pt 6pt}table.m td.c{width:12mm;text-align:center}th{text-align:left;font-size:9pt;border-bottom:1pt solid #111;padding:3pt 6pt}td{border-bottom:.5pt solid #999;padding:3pt 6pt;vertical-align:top}td.blank{height:18pt;border-bottom:.75pt solid #000}
 .hb-kq{margin:0 0 6pt}.hb-kt{font-weight:bold}.kn{font-size:8pt;color:#555}.hb-mark{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555}
-.hb-src{border-top:.5pt solid #999;margin-top:16pt;padding-top:4pt;font-size:8pt;color:#333}.foot{margin-top:18pt;font-size:8pt;color:#555}a{color:inherit;text-decoration:none}.hb-kt{display:inline}`;
+p.hb-gap,p.hb-gi,.hb-notes>div{line-height:2;margin:0 0 4pt}.hb-gis{margin:0 0 6pt}.hb-src{border-top:.5pt solid #999;margin-top:16pt;padding-top:4pt;font-size:8pt;color:#333}.foot{margin-top:18pt;font-size:8pt;color:#555}a{color:inherit;text-decoration:none}.hb-kt{display:inline}`;
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Dokument</title><style>${css}</style></head><body>${body}</body></html>`;
   // P4-14f: Dateiname ohne doppelte Leerzeichen
   const title = (Object.assign(document.createElement('div'), { innerHTML: body }).querySelector('h1')?.textContent || 'Dokument').replace(/[^\p{L}\p{N} _-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60).trim() || 'Dokument';

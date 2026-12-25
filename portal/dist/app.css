@@ -17893,3 +17893,67 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
   min-height: calc(var(--p-body) * 1.35);
   margin-bottom: 1mm;
 }
+
+/* ===== Build 35 · Druck Runde 5 (7k-b35-druck: Lückentexte als Zeilenblöcke, einsprachige CILS-Quellen, Sichtprüfung) =====
+   Lückentexte: gleiche Zeilenhöhe in jeder Zeile (die Lücke macht die Zeile nicht höher; die Schreibhöhe kommt aus dem
+   Zeilenabstand), mehrzeilige Texte als eigene Blöcke (.hb-gi) mit gleichem Abstand, nie über eine Seite geteilt. */
+#teaching-print#teaching-print .paper :is(p.hb-gap, .hb-gis > p.hb-gi, ul.hb-notes > li) {
+  line-height: 1.95;
+}
+#teaching-print#teaching-print .paper :is(.hb-gch, .hb-gch > p.hb-gi) {
+  line-height: 1.6;
+}
+#teaching-print#teaching-print .paper :is(p.hb-gap, .hb-gis > p.hb-gi, ul.hb-notes > li) .gp:not(.filled) {
+  height: 1.1em;
+}
+#teaching-print#teaching-print .paper :is(p.hb-gap, .hb-gis > p.hb-gi, ul.hb-notes > li) .gp.filled {
+  line-height: 1.2;
+}
+#teaching-print#teaching-print .paper div.hb-gis {
+  margin: 0;
+}
+#teaching-print#teaching-print .paper .hb-gis > p.hb-gi {
+  margin: 0 0 2.4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+#teaching-print#teaching-print .paper .hb-gis > p.hb-gi:last-child {
+  margin-bottom: 0;
+}
+/* Dichtere Stufen der Seitenaufteilung (nur wenn sie eine Seite sparen): engere Abstände zwischen den Zeilen eines Lückentexts */
+#teaching-print#teaching-print .paper .hb.dense .hb-gis > p.hb-gi {
+  margin-bottom: 1.5mm;
+}
+#teaching-print#teaching-print .paper .hb.dense2 .hb-gis > p.hb-gi {
+  margin-bottom: 1mm;
+}
+#teaching-print#teaching-print .paper .hb.dense2 :is(p.hb-gap, .hb-gis > p.hb-gi, ul.hb-notes > li):not(.hb-gch, .hb-gch > p) {
+  line-height: 1.85;
+}
+/* Pfeile und Zeichen (SVG) stehen mit dem folgenden Wort zusammen; in schmalen Tabellenzellen nie allein am Zeilenende */
+#teaching-print#teaching-print .paper .pz {
+  white-space: nowrap;
+}
+/* Auftrag ohne Text (z. B. eigene Übung ohne Arbeitsanweisung): die Kopfzeile behält eine Zeile Höhe für Nummer und Punkte */
+#teaching-print#teaching-print .paper .hb-qh.has-pts {
+  min-height: calc(var(--p-task) * 1.36);
+}
+/* Adressen in den Quellen: Umbruch nur zwischen den Stücken (nach „/“, vor „?“/„&“), nie am Bindestrich */
+#teaching-print#teaching-print .paper .url > span {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+/* Ankreuzraster (Kategorien, Sprecher): Spalten gleich breit, Kopf darf umbrechen – nie zwei Spaltenköpfe ineinander */
+#teaching-print#teaching-print .paper table.hb-grid th:not(:first-child) {
+  width: 21mm;
+  min-width: 14mm;
+  padding: 1mm 1mm 1.2mm;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+/* Auswahl in Klammern: Klammern eng an den Wörtern („«(Anch’io / Hai ragione)“ statt „« ( Anch’io … ) :“) */
+#teaching-print#teaching-print .paper .hb-gc i.hb-gc-p {
+  padding: 0;
+}

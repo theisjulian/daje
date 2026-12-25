@@ -51,7 +51,7 @@ const F10 = [...F5, 'g-daje-202-032', 'g-daje-202-037', 'g-ecco1-are-presente-m2
 const F12 = ['g-it12-grammatica-m2', 'g-it12-lessico-l1', 'g-it12-lessico-s2', 'g-it12-remoto-prod-m1', 'g-it12-grammatica-s1'];
 const ABI = ['g-it13-leseverstehen-s1', 'g-it13-scrittura-s1', 'g-it13-sprachmittlung-s2'];
 // [Name, Setup, Grenze der Seitenzahl (R8) oder 0, Art: blatt|loes|key|liste]
-const CASES = [
+let CASES = [
   ['t-luecke-liste', one('g-daje-202-003', 0), 1, 'blatt'],
   ['t-wortkasten', one('g-daje-202-012', 0), 1, 'blatt'],
   ['t-zuordnen', one('g-daje-202-020', 0), 1, 'blatt'],
@@ -117,8 +117,15 @@ const CASES = [
   // Build 33 (WP12): Schulleitungsblatt und Einzelansicht einer Person (Elterngespräch, mit __mockSb)
   ['s-schule', `klSchuleDruck();`, 2, 'info'],
   ['s-einzelansicht', `(async()=>{const c=__mockSb(24);ACC.teacher='approved';klTeach=c;view='sitzung';klSolo={code:c,id:'p0'};await klDashPage();await new Promise(r=>setTimeout(r,200));klSoloDruck();})()`, 2, 'info'],
+  // Build 35 (Runde 5): Lückentext aus Zeilen (P5-01), CILS mit fremden Quellen einsprachig italienisch (P5-02/P5-03), Raster-Kopf (P5-04)
+  ['t-luecke-zeilen', one('g-it12-grammatica-m3', 0), 2, 'blatt'],
+  ['t-luecke-zeilen-loes', one('g-it12-grammatica-m3', 1), 2, 'loes'],
+  ['t-raster-leicht', `docState.design='leicht';saveDocState();setInstrPref('de');` + one('g-daje-b1b2-175', 0), 2, 'blatt', 'leicht', 'de'],
+  ['c-cils-quellen', `docCurrent={kind:'cils',solutions:0};dlgShow({title:'CILS',side:'',paper:cilsSheetHTML(${JSON.stringify(['g-it12-leseverstehen-s1', 'it-b1-gov-corri-libera', 'g-it12-grammatica-m2'])},0,'CILS B1 · Simulazione')});`, 5, 'blatt', 'leicht', 'de'],
   ['c-cils-key', `docCurrent={kind:'cils',solutions:2};dlgShow({title:'CILS',side:'',paper:cilsSheetHTML(${JSON.stringify(['g-it13-leseverstehen-s1', 'it-a2-ordine-al-bar'])},2,'CILS · Chiavi')});`, 1, 'key']
 ];
+// Build 35 · Druck Runde 5: CASES=<datei.json> ersetzt die Fälle (Prüfmatrix, Format wie oben: [Name, Setup, Grenze, Art, Gestaltung, Anweisungssprache])
+if (process.env.CASES) CASES = JSON.parse(fs.readFileSync(process.env.CASES, 'utf8'));
 // Build 33: begründete Ausnahmen von R7 (vordere Seite < 70 % bzw. letzte Seite < 20 %)
 const R7_AUSNAHMEN = {
   'm-kl12-loes': 'S.1 (65 %): danach folgt eine unteilbare Zuordnung mit 10 Paaren (Aufgabe 2), die nicht mehr passt',
@@ -359,11 +366,48 @@ function messen() {
   document.querySelectorAll('#teaching-print .pages .hb-q').forEach(q => {
     const gs = [...q.querySelectorAll('.gp:not(.filled)')].filter(g => !g.closest('.hb-sc-row'));
     const ws = gs.map(g => g.getBoundingClientRect().width / MM);
+    // Build 35 (Runde 5): Schreibhöhe kommt aus dem Zeilenabstand (≥ 7 mm), die Lücke selbst macht die Zeile nicht höher
     gs.forEach(g => {
-      const h = g.getBoundingClientRect().height / MM;
-      if (h < 7) bad('R9', `Lücke nur ${h.toFixed(1)} mm hoch`);
+      const box = g.closest('p.hb-gap, p.hb-gi, ul.hb-notes > li');
+      const h = box ? parseFloat(getComputedStyle(box).lineHeight) / MM : g.getBoundingClientRect().height / MM;
+      if (h < 7) bad('R9', `Schreibhöhe der Lücke nur ${h.toFixed(1)} mm`);
     });
     if (ws.length && (Math.max(...ws) - Math.min(...ws) > 0.5 || Math.min(...ws) < 24)) bad('R9', `Lückenbreiten ${Math.min(...ws).toFixed(1)}–${Math.max(...ws).toFixed(1)} mm`);
+  });
+  // P5-01 (Build 35): Lückentexte – jede Zeile gleich hoch (Lücke erhöht die Zeile nicht), mehrzeilige Texte als Blöcke
+  // mit gleichem Abstand, kein Block über zwei Seiten (jede .hb-gi ganz auf einer Seite, kein Fließabsatz mit <br>)
+  P.forEach((p, i) => {
+    p.querySelectorAll('p.hb-gap, p.hb-gi, ul.hb-notes > li').forEach(el => {
+      const lh = parseFloat(getComputedStyle(el).lineHeight);
+      const h = el.getBoundingClientRect().height;
+      const n = Math.max(1, Math.round(h / lh));
+      if (Math.abs(h - n * lh) > 1.5) bad('P5-01', `S.${i + 1}: ungleiche Zeilenhöhe in „${el.textContent.trim().slice(0, 30)}“ (${(h / MM).toFixed(1)} mm bei ${n} × ${(lh / MM).toFixed(1)} mm)`);
+      if (el.matches('p.hb-gap') && el.querySelector('br')) bad('P5-01', `S.${i + 1}: Lückentext mit Zeilenumbruch statt Zeilenblöcken`);
+    });
+    p.querySelectorAll('div.hb-gis').forEach(d => {
+      const its = [...d.children];
+      const gaps = its.slice(1).map((e, k) => e.getBoundingClientRect().top - its[k].getBoundingClientRect().bottom);
+      if (gaps.length && Math.max(...gaps) - Math.min(...gaps) > 0.6) bad('P5-01', `S.${i + 1}: ungleiche Abstände zwischen den Zeilen eines Lückentexts`);
+    });
+    const pb = p.querySelector(':scope > .doc-foot')?.getBoundingClientRect().top;
+    if (pb) p.querySelectorAll('p.hb-gi').forEach(e => e.getBoundingClientRect().bottom > pb + 1 && bad('P5-01', `S.${i + 1}: Zeile eines Lückentexts ragt in den Fuß`));
+  });
+  // P5-02 (Build 35): Italienisches Blatt (CILS, Anweisungen auf Italienisch) → Quellen einsprachig italienisch, «…» statt „…“
+  if (document.querySelector('#teaching-print .hb')?.dataset.l === 'it') {
+    const qt = [...document.querySelectorAll('#teaching-print .pages :is(footer.hb-src, .hb-srck)')].map(e => e.textContent).join(' ').replace(/https?:\/\/\S+/g, '');
+    const de = qt.match(/\b(?:der|die|das|und|nach|von|vom|am|ist|mit|aus|siehe|Lizenz|Bearbeitung|Bearbeitet|Version|Text|Sachangaben|abgerufen|gekürzt|wörtlich|Wörtlich|Gemeinfrei|Abschnitte?|Einleitung|Kapitel|Anfang|Ausgabe|Autorinnen|Bearbeitungsstand|Versionsgeschichte|laut|Textgrundlage|Januar|Februar|März|Mai|Juni|Juli|Oktober|Dezember|Mitte|Teil)\b/);
+    if (de) bad('P5-02', `deutsches Wort „${de[0]}“ in den Quellen: …${qt.slice(Math.max(0, de.index - 40), de.index + 30)}…`);
+    if (/[„]/.test(qt)) bad('P5-02', 'deutsche Anführungszeichen „…“ in den Quellen eines italienischen Blatts');
+  }
+  // P5-02: Kurzzeilen unter Texten mit geschlossenen Anführungszeichen (auch wenn der Titel gekürzt ist)
+  document.querySelectorAll('#teaching-print .pages .hb-srck').forEach(e => {
+    const t = e.textContent;
+    const c = re => (t.match(re) || []).length;
+    if (c(/«/g) !== c(/»/g) || c(/„/g) > c(/“/g)) bad('P5-02', `Anführungszeichen nicht geschlossen: „${t.slice(0, 80)}“`);
+  });
+  // P5-04 (Build 35): Tabellenköpfe laufen nie über ihre Spalte hinaus (z. B. „A — sostenitoriB — critici“)
+  document.querySelectorAll('#teaching-print .pages table th').forEach(th => {
+    if (th.textContent.trim() && th.scrollWidth > th.clientWidth + 1) bad('P5-04', `Spaltenkopf „${th.textContent.trim().slice(0, 30)}“ zu breit (${th.scrollWidth} > ${th.clientWidth} px)`);
   });
   // R10: Zeilennummern: Vielfache von 5, fortlaufend, auf der Mitte einer Textzeile (± 1 mm)
   const zg = {};
@@ -499,6 +543,8 @@ function messen() {
         document.body.classList.remove('previewing-teaching', 'printing-teaching');
         document.querySelectorAll('dialog[open]').forEach(x => x.close());
         hbOpt.rule = undefined;
+        hbOpt.link = true;
+        hbOpt.transcript = false;
         docState.design = d;
         Object.assign(docState, { points: true, zeilen: true, layout: 'list' });
         saveDocState();
@@ -537,6 +583,27 @@ function messen() {
     await page.emulateMedia({ media: 'print' });
     const druck = await snap();
     const m = await page.evaluate(messen);
+    // Build 35: WORD=* bzw. WORD=name,name legt zusätzlich den Word-Export (HTML-Inhalt der .doc) neben die PDF
+    if (process.env.WORD && (process.env.WORD === '*' || process.env.WORD.split(',').includes(name))) {
+      const w = await page.evaluate(() => {
+        let cap = null;
+        let fn = '';
+        const oc = URL.createObjectURL;
+        const ck = HTMLAnchorElement.prototype.click;
+        URL.createObjectURL = b => ((cap = b), 'blob:x');
+        HTMLAnchorElement.prototype.click = function () {
+          fn = this.download;
+        };
+        try {
+          docWordFile();
+        } finally {
+          URL.createObjectURL = oc;
+          HTMLAnchorElement.prototype.click = ck;
+        }
+        return cap ? cap.text().then(t => ({ t, fn })) : null;
+      });
+      if (w) fs.writeFileSync(path.join(outDir, name + '.doc.html'), w.t);
+    }
     // R1: Vorschau = Druck (Zahl der Seiten und Lage jeder Einheit)
     if (vorschau.length !== druck.length) (m.fail.R1 = m.fail.R1 || []).push(`Vorschau ${vorschau.length} Seiten, Druck ${druck.length}`);
     else
@@ -561,6 +628,9 @@ function messen() {
             const tr = t.match(/[a-zàèéìòù]*[bcdfgptv]-\n\s*[rl][aeiouàèéìòù][a-zàèéìòù]*/);
             if (tr) (m.fail['P4-02'] = m.fail['P4-02'] || []).push(`PDF S.${k}: Trennung „${tr[0].replace(/\s+/g, ' ')}“`);
           }
+          // P5-03 (Build 35): Adressen nie nach einem Bindestrich umbrochen („…/licenses/by-“ ⏎ „sa/4.0“ sieht wie eine Trennung aus)
+          const ub = t.match(/(?:https?:\/\/|www\.)\S*[\w]-\n/);
+          if (ub) (m.fail['P5-03'] = m.fail['P5-03'] || []).push(`PDF S.${k}: Adresse am Bindestrich umbrochen „${ub[0].trim().slice(-40)}“`);
           if (!t.replace(/\s+/g, ' ').includes((m.info.pn || [])[k - 1] || '§')) (m.fail.R3 = m.fail.R3 || []).push(`PDF S.${k}: Seitenzahl „${(m.info.pn || [])[k - 1]}“ fehlt`);
         }
       if (pdfFonts) {
@@ -595,7 +665,7 @@ function messen() {
   const rows = [];
   const ruleStat = {};
   let failed = 0;
-  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07'];
+  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07', 'P5-01', 'P5-02', 'P5-03', 'P5-04'];
   const ptsOf = {};
   RULES.forEach(r => (ruleStat[r] = { ok: 0, fail: 0 }));
   const pagesOf = {};

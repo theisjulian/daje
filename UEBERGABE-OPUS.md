@@ -1737,3 +1737,37 @@ letzte Seite eines Kurzschlüssels).
 **Offen (Inhaber/Gerät):** iPhone/iPad-Druck am echten Gerät; Word-Export in echtem Word; zehn Hörtexte sind für Schüler ausgeblendet
 (listeningHiddenForLearners), Druck nur durch Lehrkräfte – bewusst so?; Verlagskanäle in Video-Quellen werden weggelassen (rechtlich ok?);
 KI-Hinweis in CILS-Fassungen bleibt.
+
+### 7k-b35-druck · Build 35: Druck, Runde 5 – Lückentexte als Zeilenblöcke, einsprachige Quellen, Sichtprüfung (25.12.2026)
+
+**Lückentexte (Befund der Leitung).** Mehrzeilige Lückentexte (`gap_fill`, `gap_choice`, `error_correction` mit Zeilen im Text) werden
+nicht mehr als ein Fließabsatz mit `<br>` gesetzt, sondern als `div.hb-gap.hb-gis` mit einem `p.hb-gi` je Zeile (`hbGapBlock`, hoerblatt.js):
+gleicher Abstand zwischen den Zeilen (2,4 mm; dicht 1,5 / 1 mm), `break-inside: avoid`, und die Seitenaufteilung (`hbSplitter`, Art `kids`)
+teilt nur **zwischen** den Zeilen – „«Non tornare tardi!»“ auf Seite 1 und „→ … di non ___ tardi.“ auf Seite 2 gibt es nicht mehr.
+Ein einzelner Absatz bleibt Fließtext (Teilung an Satzgrenzen). Die Lücke macht die Zeile nicht mehr höher: `.gp` 1,1 em hoch, die Schreibhöhe
+kommt aus dem einheitlichen Zeilenabstand 1,95 (≈ 7,6 mm; Klammerwahl 1,6). Gilt auch für Lösungen (`.gp.filled`) und `note_fill`;
+Word-Export: eine Zeile je Absatz, Zeilenabstand 2. Lösungsblatt: Ordnen-Kästchen werden nie mehr zwischen „Fortsetzung“ geteilt.
+
+**Quellen einsprachig (Befund der Leitung, P4-08).** Auf italienischen Blättern (CILS und Blätter mit Anweisungen auf Italienisch)
+steht auch die vollständige Quellenliste auf Italienisch: `druckZitatIt()` + `DZ_IT` (worksheet.js) übersetzen die Bausteine der Datenpflege
+(Voce, versione … del, consultato il, Autori: vedi la cronologia della voce, Licenza, Adattamento con la stessa licenza, Pubblico dominio,
+Atto ufficiale …), Datum italienisch („29 giugno 2026“, „1º gennaio“, „dell’11“), «…» statt „…“ (innen “…”), freie Bearbeitungsvermerke knapp
+(„Testo originale, ridotto.“). Titel, Adressen, Lizenzen bleiben unverändert. Alle 137 Angaben im Bestand geprüft: kein deutsches Wort mehr.
+Kurzzeilen unter Texten ebenfalls italienisch; ein gekürzter Titel bekommt sein schließendes Anführungszeichen (`dzKurz`), Titel mit
+Zitat innen in zweiter Form (`dzInnen`: de ‚…‘, it “…”). Deutsche Blätter bleiben deutsch.
+
+**Sichtprüfung (173 Fälle, alle Gestaltungen, Blatt/Lösung/Schlüssel/Wortliste/Test/Lehrkraft/CILS/Mappen, Word).**
+Adressen brechen nur nach „/“ bzw. vor „?“, „&“, „-“, „_“ um (`dzUrl`, Stücke als unteilbare Blöcke) – nie mehr „…/licenses/by-“ am Zeilenende;
+gilt für Quellen, Hör-Links (Hörblatt, Mappe, CILS). Ankreuzraster: Spaltenköpfe gleich breit (21 mm) und umbrechend (vorher im PDF
+„A — sostenitoriB — critici“). Pfeile → stehen mit dem folgenden Wort zusammen. Klammerwahl ohne Luft in den Klammern. Kopfzeile einer
+Aufgabe ohne Auftrag behält eine Zeile Höhe (Punkte überdeckten die erste Zeile).
+
+**Test.** `druck.e2e.cjs`: neue Regeln P5-01 (gleiche Zeilenhöhe in Lückentexten, Zeilenblöcke statt `<br>`, gleiche Abstände, nichts im Fuß),
+P5-02 (italienisches Blatt: keine deutschen Quellwörter, keine „…“, Anführungszeichen geschlossen), P5-03 (PDF: Adresse nie am Bindestrich
+umbrochen), P5-04 (Tabellenkopf nie breiter als seine Spalte); R9 misst die Schreibhöhe am Zeilenabstand. Neue Fälle t-luecke-zeilen(-loes),
+t-raster-leicht, c-cils-quellen. `CASES=<json>` ersetzt die Fälle (Prüfmatrix), `WORD=*` legt den Word-Export neben die PDF.
+Matrix (scratchpad/druck6): 168/173 ohne Befund, Rest weich R7 (vordere Seite 68–69 %: Übung danach unteilbar – Zeilen eines Lückentexts
+werden bewusst nicht mehr geteilt; letzte Seite eines Kurzschlüssels 18 %).
+
+**Offen (Inhaber).** Italienische Quellen auf allen Blättern mit italienischen Anweisungen (nicht nur CILS) – so gewollt? Zeilen eines
+Lückentexts werden nie geteilt; bei sehr langen Zeilen (ganze Absätze „A — …“) bleibt dadurch auf der Seite davor mehr Platz frei.

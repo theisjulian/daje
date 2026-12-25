@@ -825,6 +825,140 @@ function druckZitat(c) {
   v = v.replace(/[,;]?\s*Apostrophe typografisch vereinheitlicht(?=[).;,])/g, '').replace(/\(\s*\)/g, '').replace(/\s+([.,;)])/g, '$1');
   return v.replace(/\s{2,}/g, ' ').trim();
 }
+/* Build 35 · Druck (Runde 5): Auf italienischen Blättern (CILS, Anweisungen auf Italienisch) steht auch die vollständige
+   Quellenangabe auf Italienisch – einsprachig (P4-08), mit «…» und italienischem Datum. Die Angaben der Datenpflege sind
+   deutsch; die Bausteine (Voce, Version, Abrufdatum, Autorschaft, Lizenz, Bearbeitung) werden übersetzt, freie Vermerke
+   zur Bearbeitung knapp zusammengefasst (Titel, Adressen, Lizenzen und Daten bleiben unverändert). */
+const DZ_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const DZ_MONATE = { Januar: 1, Februar: 2, März: 3, April: 4, Mai: 5, Juni: 6, Juli: 7, August: 8, September: 9, Oktober: 10, November: 11, Dezember: 12 };
+const dzData = (d, m, y) => `${+d === 1 ? '1º' : +d} ${DZ_MESI[m - 1]} ${y}`;
+const DZ_IT = [
+  // Daten: „4. August 2026“ / „04.11.2026“ → „4 agosto 2026“; „Dezember 2025“ → „dicembre 2025“
+  [/\b(\d{1,2})\. (Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember) (\d{4})/g, (m, d, mo, y) => dzData(d, DZ_MONATE[mo], y)],
+  [/\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/g, (m, d, mo, y) => dzData(d, +mo, y)],
+  [/\b(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember) (\d{4})/g, (m, mo, y) => `${DZ_MESI[DZ_MONATE[mo] - 1]} ${y}`],
+  // Bausteine der Wikimedia-Angaben
+  [/^Text \((Fonte [A-Z])\): /, 'Testo ($1): '],
+  [/^(?:Text nach|Text|Textgrundlage): /, 'Testo: '],
+  [/^Sachangaben nach: /, 'Dati da: '],
+  [/^Sätze nach /, 'Frasi tratte da '],
+  [/\bWikipedia – Die freie Enzyklopädie \(de\.wikipedia\.org\)/g, 'Wikipedia in tedesco (de.wikipedia.org)'],
+  [/, Bearbeitungsstand ([^,]+), Version (\d+)/g, ', versione $2 del $1'],
+  [/\bVersion (\d+) vom /g, 'versione $1 del '],
+  [/\bVersion (\d+) \(Qualität: ([^)]*)\)/g, 'versione $1 (qualità: $2)'],
+  [/\bVersion (\d+)/g, 'versione $1'],
+  [/\bAusgabe (\d{4}), versione/g, 'edizione $1, versione'],
+  [/, nach dem Digitalisat /g, ', dalla copia digitale '],
+  [/ nach dem Digitalisat /g, ' dalla copia digitale '],
+  [/,? abgerufen am ([^.,;(]+)/g, ', consultato il $1'],
+  [/Autorinnen und Autoren: siehe Versionsgeschichte der Voce\./g, 'Autori: vedi la cronologia della voce.'],
+  [/Autorinnen und Autoren: siehe Versionsgeschichte\./g, 'Autori: vedi la cronologia della voce.'],
+  [/\bGekürzt und vereinfacht\./g, 'Testo ridotto e semplificato.'],
+  [/\bWörtlich, gekürzt\./g, 'Testo originale, ridotto.'],
+  [/\bFür die Übung gekürzt und sprachlich (?:leicht )?(?:vereinfacht|bearbeitet)[^.]*?(?:\(bearbeitet\))?\.(?:[^.]*?Bearbeitet\.)?/g, 'Ridotto e adattato per l’esercizio.'],
+  [/\bBearbeitet\./g, 'Testo adattato.'],
+  [/\bLizenz: /g, 'Licenza: '],
+  [/\bBearbeitung unter derselben Lizenz\./g, 'Adattamento con la stessa licenza.'],
+  [/\bDie Premessa in diesem Paket steht unter derselben Lizenz \(Weitergabe unter gleichen Bedingungen\)\./g, 'La premessa è distribuita con la stessa licenza.'],
+  [/\(Einleitung\)/g, '(introduzione)'],
+  [/\(Einleitung und Abschnitt /g, '(introduzione e sezione '],
+  [/\(Einleitung und Anfang des Abschnitts /g, '(introduzione e inizio della sezione '],
+  [/\(Einleitung und Anfang von /g, '(introduzione e inizio di '],
+  [/\(Einleitung und /g, '(introduzione e '],
+  [/\(Einleitung, /g, '(introduzione, '],
+  [/\bAbschnitte /g, 'sezioni '],
+  [/\bAbschnitt /g, 'sezione '],
+  [/\(Abschnitt /g, '(sezione '],
+  [/ und Anfang von /g, ' e inizio di '],
+  [/\(Weiterleitung von /g, '(reindirizzamento da '],
+  [/\(Nachricht vom /g, '(notizia del '],
+  [/\bArtikel („|«)/g, 'Voce $1'],
+  [/\bEigener Text mit frei erfundener Rahmenhandlung; die Sachangaben am Anfang sind in eigenen Worten wiedergegeben\./g, 'Testo originale con cornice narrativa inventata; i dati iniziali sono riformulati.'],
+  [/\bEigener Text, Rahmenhandlung frei erfunden\./g, 'Testo originale, cornice narrativa inventata.'],
+  [/\bBesuchsbedingungen können sich ändern\./g, 'Le condizioni di visita possono cambiare.'],
+  [/\beigene Zusammenstellung \(daje\)/g, 'raccolta originale (daje)'],
+  [/\bPremessa und Worterklärungen \(Annotazioni\)/g, 'Premessa e annotazioni'],
+  [/\bWorterklärungen \(Annotazioni\)/g, 'Annotazioni'],
+  [/\bWorthilfen am Textende \([^)]*\)/g, 'Glossario a fine testo'],
+  [/\(Sammlung Galileo\)/g, '(collezione Galileo)'],
+  [/\(Welterbe seit (\d{4})\)/g, '(patrimonio mondiale dal $1)'],
+  [/\(Einführung zur Rubrik, /g, '(introduzione alla rubrica, '],
+  [/\(Pressemitteilung, /g, '(comunicato stampa, '],
+  [/, aktualisiert /g, ', aggiornato il '],
+  [/\(zuletzt aktualisiert /g, '(ultimo aggiornamento '],
+  [/\(Seite zuletzt aktualisiert ([^,]+), Listen mit Einträgen bis (\d{4})\)/g, '(pagina aggiornata il $1, elenchi fino al $2)'],
+  [/,? laut Note legali von ([\w.]+)(?: \([^)]*\))?/g, ', secondo le Note legali di $1'],
+  [/\bVideo \(Player der Seite\) und amtlicher Wortlaut auf der verlinkten Seite\./g, 'Video (lettore della pagina) e testo ufficiale nella pagina indicata.'],
+  [/\bTexte von ([\w.]+) laut Note legali unter /g, 'Testi di $1 con licenza '],
+  [/\(Mitteilung zur Vorstellung des ([^,;]+), ([^;]+); ([^)]*?) laut Seitenadresse, ohne Tagesdatum\)/g, '(comunicato di presentazione del $1, $2; $3 secondo l’indirizzo della pagina)'],
+  // Literatur und Gesetzestexte
+  [/Gemeinfrei: amtliches Werk, und ([^.;]+?) ist (\d{4}) gestorben \(mehr als 70 Jahre\) – gemeinfrei \(amtliches Werk \/ Autor † \d{4}\)/g, 'Pubblico dominio: atto ufficiale; $1 † $2 (oltre 70 anni)'],
+  [/Gemeinfrei: ([^.;]+?) ist (\d{4}) gestorben \(mehr als 70 Jahre\)/g, 'Pubblico dominio: $1 † $2 (oltre 70 anni)'],
+  [/Gemeinfrei \(([^)]+)\)/g, 'Pubblico dominio ($1)'],
+  [/Gemeinfrei/g, 'Pubblico dominio'],
+  [/; Transkription auf Wikisource unter /g, '; trascrizione su Wikisource con licenza '],
+  [/, aus: ([^,(]+) \(Novellensammlung\), Ausgabe von (\d{4})/g, ', da: $1 (raccolta di novelle), edizione del $2'],
+  [/, aus: ([^,(]+) \(Ausgabe (\d{4})\)/g, ', da: $1 (edizione del $2)'],
+  [/, aus: /g, ', da: '],
+  [/, Band ([IVXL]+)/g, ', vol. $1'],
+  [/, Kapitel ([IVXL]+), Anfang \(bis („[^“]*“)\)/g, ', capitolo $1, inizio (fino a $2)'],
+  [/, Kapitel („[^“]*“)/g, ', capitolo $1'],
+  [/\(Teil ab („[^“]*“), wie die Wikisource-Seite ihn wiedergibt\)/g, '(parte da $1, come nella pagina di Wikisource)'],
+  [/ \(Anfang\)/g, ' (inizio)'],
+  [/ \(Mitte\)/g, ' (parte centrale)'],
+  [/\. In: /g, '. In: '],
+  [/[,;] Textgrundlage /g, '; testo di base: '],
+  [/\bTextgrundlage: /g, 'Testo di base: '],
+  [/\(Gazzetta Ufficiale ([^,]+), in Kraft seit ([^,)]+)(?:, Stand: ([^)]+))?\)/g, (m, g, k, st) => `(Gazzetta Ufficiale ${g}, in vigore dal ${k}${st ? `, aggiornata a: ${st}` : ''})`],
+  [/, Absätze (\d+)–(\d+), wörtlich\./g, ', commi $1–$2, testo originale.'],
+  [/ in der Fassung der /g, ' nel testo modificato dalla '],
+  [/, wörtlich\./g, ', testo originale.'],
+  [/Amtliches Werk: Gesetzestexte sind nach Art\. (\d+) der ([^(]+?) \(italienisches Urheberrechtsgesetz\) vom Urheberrechtsschutz ausgenommen\./g, 'Atto ufficiale: i testi di legge sono esclusi dal diritto d’autore (art. $1 della $2).'],
+  [/Das Wort („[^“]*“) steht so im Verfassungstext von (\d{4})\./g, 'La parola $1 è quella del testo costituzionale del $2.'],
+  [/, Rede vom ([^,]+?) mit Zwischenrufen, nach dem amtlichen Protokoll: /g, ', discorso del $1 con interruzioni, dal resoconto ufficiale: '],
+  [/, S\. (\d+)–(\d+) und (\d+); Scan: /g, ', pp. $1–$2 e $3; scansione: '],
+  [/, Wort für Wort abgeglichen\./g, ', confrontato parola per parola.'],
+  [/^Sachangaben und Wortlaut der Premessa \([^)]*\) nach: /, 'Dati e testo della premessa da: '],
+  // Freie Bearbeitungsvermerke (Auszug, Schreibweise, Lücken) → knapp
+  [/(?:^|\s)(?:Anfang|Fortsetzung|Schluss|Auszug|Auszüge|Ausgewählte Stellen)\b[^]*?(?=\s(?:Annotazioni|Premessa e annotazioni|Licenza:|Adattamento|Glossario)|$)/, m => (/Lückentext/.test(m) ? ' Testo originale, integro; nelle lacune i verbi sono all’infinito.' : /ungekürzt/.test(m) ? ' Testo originale, integro.' : /bearbeitet|ersetzt/.test(m) ? ' Testo originale, ridotto e adattato.' : ' Testo originale, ridotto.')],
+  [/“( \([^)]*\))? und „/g, '“$1 e „'],
+  [/\bdel (8|11) /g, 'dell’$1 '],
+  [/\bil (8|11) /g, 'l’$1 '],
+  // Anführungszeichen: „…“ → «…», innen “…”
+  [/„([^„“]*)„([^“]*)“([^„“]*)“/g, '«$1“$2”$3»'],
+  [/„([^“]*)“/g, '«$1»'],
+  [/\s{2,}/g, ' ']
+];
+/* Build 35: Titel in Anführungszeichen, der selbst zitiert – innen die zweite Form (de ‚…‘, it “…”), nie „„…“ … “ */
+function dzInnen(t, L) {
+  const v = String(t);
+  if (L === 'it') return v.replace(/[«„]([^«»„“]*)[»“]/g, '“$1”');
+  if (L === 'de') return v.replace(/„([^„“]*)“/g, '‚$1‘');
+  return v;
+}
+/* Build 35: Kurzzeile höchstens ~110 Zeichen; ein angeschnittener Titel bekommt sein schließendes Anführungszeichen („Il …»“) */
+function dzKurz(k) {
+  if (k.length <= 110) return k;
+  let v = k.slice(0, k.lastIndexOf(' ', 108)) + ' …';
+  const n = (re) => (v.match(re) || []).length;
+  if (n(/«/g) > n(/»/g)) v += '»';
+  if (n(/„/g) > n(/“/g)) v += '“';
+  return v;
+}
+/* Build 35 · Druck: Adressen in Quellen nur nach „/“ oder vor „?“, „&“, „-“, „_“ umbrechen – nie nach einem Bindestrich
+   (sonst sieht „…/licenses/by-“ am Zeilenende wie eine Worttrennung aus; der Bindestrich beginnt dann die nächste Zeile). Jedes Stück ist ein unteilbarer Block (passt es nicht in eine
+   Zeile, darf es innen umbrechen). Erwartet bereits maskiertes HTML. */
+function dzUrl(html) {
+  return html.replace(/https?:\/\/[^\s<]+/g, m => {
+    const tail = (m.match(/[.,;:)»]+$/) || [''])[0];
+    const u = tail ? m.slice(0, -tail.length) : m;
+    const parts = u.split(/(?<=[^/:]\/)(?=[^/])|(?=[?_-]|&amp;)/);
+    return `<span class="url">${parts.map(x => `<span>${x}</span>`).join('<wbr>')}</span>${tail}`;
+  });
+}
+function druckZitatIt(c) {
+  return DZ_IT.reduce((v, [re, to]) => v.replace(re, to), String(c)).replace(/\.\./g, '.').trim();
+}
 /* Build 34 · Druck (P4-10): Videos auf YouTube neutral angeben – „Video «Titel» · YouTube · youtu.be/ID“. Keine Verlags- oder
    Lehrwerksnamen auf Papier (Regel des Eigentümers); andere Kanäle (Sender, Behörden, Personen) bleiben genannt. */
 const DQ_VERLAG = /Editore|Edizioni|Verlag|Loescher|Zanichelli|Hueber|Klett|Cornelsen|Mondadori|Pearson|\bAlma\b|Colibr[iì]|Corsi di lingua|Casa editrice|Publishing/i;
@@ -857,25 +991,30 @@ function druckQuellen(xs, L, extra = '') {
       }
       const yt = druckVideo(s, c, T);
       let f = yt || druckZitat(L === 'it' ? SRC_IT.reduce((v, [re, to]) => v.replace(re, to), c) : c);
+      // Build 35: italienisches Blatt → vollständige Angabe auf Italienisch
+      if (!yt && L === 'it') f = druckZitatIt(f);
       if (!yt && s.url && !f.includes(s.url) && /youtube|https?:/.test(s.url)) f += ' ' + s.url;
       let n = full.indexOf(f);
       if (n < 0) n = full.push(f) - 1;
-      if (s.kind === 'external') refs.push({ n: n + 1, s, c, yt });
+      if (s.kind === 'external') refs.push({ n: n + 1, s, c, yt, f });
     });
     if (!refs.length) return;
     // Kurzzeile: Titel und Seite aus meta, sonst der Anfang der Angabe (bis „abgerufen“, Adresse oder Bearbeitungsvermerk)
     short.set(
       x.id,
       refs
-        .map(({ n, s, c, yt }) => {
+        .map(({ n, s, c, yt, f }) => {
           // Build 34 (P4-10): Video neutral – „Video «Titel» · YouTube“
           if (yt) return `${esc(yt.replace(/ · https:\/\/\S+$/, ''))} · ${esc(T.full)} [${n}]`;
           const facts = /^Sachangaben nach:/.test(c);
           let k;
-          if (s.meta && s.meta.title) k = `${T.q[0]}${s.meta.title}${T.q[1]}${s.meta.site ? ', ' + s.meta.site : ''}`;
-          else {
+          if (s.meta && s.meta.title) k = `${T.q[0]}${dzInnen(L === 'it' ? druckZitatIt(s.meta.title) : s.meta.title, L)}${T.q[1]}${s.meta.site ? ', ' + s.meta.site : ''}`;
+          else if (L === 'it') {
+            k = f.replace(/^(?:Dati da|Testo(?: \(Fonte [A-Z]\))?|Frasi tratte da):?\s*/, '').split(/,? consultato|\. Testo originale|\. Le condizioni|: https?:|\. Licenza|\. Video \(|, versione/)[0].trim();
+            if (k.length > 110) k = dzKurz(k);
+          } else {
             k = c.replace(/^(Sachangaben nach|Text nach|Text):\s*/, '').split(/,? abgerufen|\. Eigener Text|\. Besuchsb|: https?:|\. Lizenz|\. Video \(/)[0].trim();
-            if (k.length > 110) k = k.slice(0, k.lastIndexOf(' ', 108)) + ' …';
+            if (k.length > 110) k = dzKurz(k);
           }
           const lz = lizenz(c);
           return `${esc(facts ? T.facts : T.text)}: ${esc(k)}${lz ? ' · ' + esc(lz) : ''} · ${esc(T.full)} [${n}]`;
@@ -883,7 +1022,7 @@ function druckQuellen(xs, L, extra = '') {
         .join('<br>')
     );
   });
-  const lines = full.map((f, i) => `<p><span class="qn">[${i + 1}]</span> ${esc(f)}</p>`);
+  const lines = full.map((f, i) => `<p><span class="qn">[${i + 1}]</span> ${dzUrl(esc(f))}</p>`);
   const tail = [own ? (ownText ? T.ownT : T.own) : '', extra].filter(Boolean).join(' ');
   if (tail) lines.push(`<p>${esc(tail)}</p>`);
   // Überschrift in der ersten Zeile (nie allein am Seitenende)
@@ -971,7 +1110,7 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
             // Nur eine Übung: deren Titel steht schon als Überschrift oben, kein zweiter Abschnittstitel
             const sec = !multi ? '' : `<li class="hb-phase hb-ex-title"><span class="hb-exn">${exN}</span>${xt}${x.grammar && x.grammar.topicTitle.length <= 40 ? `<small>${esc(x.grammar.topicTitle)}</small>` : ''}</li>`; // Build 29 (D28-09): langes Etikett weglassen statt auf Papier abschneiden
             const r = rule && x.grammar?.rule && !sol && !ruleShown.has(x.grammar.topic) && ruleShown.add(x.grammar.topic) ? `<li class="hb-rule" lang="${esc(x.language || 'it')}"><b lang="${esc(L)}">${esc(x.reading || /sprachmittlung|kolloquium|scrittura|leseverstehen/.test(x.id) ? WS_TIPP[L] || WS_TIPP.de : w[4])}</b>${ruleHTML(x.grammar.rule, x.language)}</li>` : '';
-            const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note${!sol && typeof qrSVG === 'function' ? ' hb-note-qr' : ''}">${!sol && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id), 'QR')}</i>` : ''}<span><b>${esc(w[3])}:</b> ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}${hbWeb(x) ? `<br><b>${esc(hbWebLabel(L))}:</b> ${esc(hbWeb(x))}` : ''}</span></li>` : '';
+            const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note${!sol && typeof qrSVG === 'function' ? ' hb-note-qr' : ''}">${!sol && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id), 'QR')}</i>` : ''}<span><b>${esc(w[3])}:</b> ${dzUrl(esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id)))}${hbWeb(x) ? `<br><b>${esc(hbWebLabel(L))}:</b> ${dzUrl(esc(hbWeb(x)))}` : ''}</span></li>` : '';
             // Build 13 (R13-14): Das Lösungsblatt wiederholt den Ausgangstext nicht (Papier), es verweist aufs Arbeitsblatt.
             const srck = Q.short.get(x.id) || '';
             const reading = sol && x.reading ? `<li class="hb-note hb-textref">${esc(WS_TEXTREF[L] || WS_TEXTREF.de)}${multi ? ` (${exN})` : ''}</li>` : hbReading(x, srck);

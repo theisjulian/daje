@@ -70,8 +70,10 @@ function druckZeichen(root) {
   for (let t = w.nextNode(); t; t = w.nextNode()) nodes.push(t);
   nodes.forEach(t => {
     const f = document.createDocumentFragment();
-    t.textContent.split(/([→†↔≈✓✗])/).forEach(part => {
+    // Build 35 · Druck: Pfeil bleibt beim folgenden Wort („scrivere / → scrissi“, nie „prendere → / presi“)
+    t.textContent.split(/([→†↔≈✓✗])/).forEach((part, i, all) => {
       if (!part) return;
+      if (/^[→↔≈]$/.test(all[i - 1] || '') && /^ \S/.test(part)) part = '\u00a0' + part.slice(1);
       if (DRUCK_ZEICHEN[part]) {
         const s = document.createElement('span');
         s.className = 'pz';
@@ -336,7 +338,8 @@ function hbSplitter(li) {
       return { kind: 'inline', n: units.length, units };
     }
     if (el.matches('table')) return { kind: 'rows', n: el.tBodies[0]?.rows.length || 0 };
-    if (el.matches('.hb-sc, .hb-notes')) return { kind: 'kids', n: el.children.length };
+    // Build 35 · Druck: Lückentext aus Zeilen (.hb-gis) nur zwischen den Zeilen teilen – eine Zeile nie über zwei Seiten
+    if (el.matches('.hb-sc, .hb-notes, .hb-gis')) return { kind: 'kids', n: el.children.length };
     return null;
   };
   const kids = [...li.children];
@@ -356,7 +359,9 @@ function hbSplitter(li) {
     kids.forEach((el, i) => {
       if (i === 0 && el.matches('.hb-qh')) return;
       if (el.matches('.hb-model')) hbInlineUnits(target(el)).forEach(html => units.push({ i, html }));
-      else units.push({ i, html: null });
+      // Build 35 · Druck: Ordnen-Kästchen (.hb-o) einer Aufgabe bleiben zusammen (nie „continua“ mitten in der Reihenfolge)
+      else if (el.matches('.hb-o') && kids[i - 1]?.matches('.hb-o') && units.length) units[units.length - 1].also.push(i);
+      else units.push({ i, html: null, also: [] });
     });
     if (units.length < 2) return null;
     return {
@@ -366,7 +371,7 @@ function hbSplitter(li) {
         const ck = [...c.children];
         ck.forEach((el, i) => {
           if (i === 0 && el.matches('.hb-qh')) return a > 0 && el.remove();
-          const mine = units.slice(a, b).filter(u => u.i === i);
+          const mine = units.slice(a, b).filter(u => u.i === i || (u.also || []).includes(i));
           if (!mine.length) return el.remove();
           if (mine[0].html !== null) {
             const t = target(el);
