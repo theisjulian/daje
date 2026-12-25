@@ -1876,3 +1876,13 @@ Einzelanweisung, Hinweis ≠ Auftrag und nicht doppelt, kein „Belegsatz“ auf
 Kurzschlüssel, Niveaus sortiert, Lücken nummeriert, kein „index.html“/„%C3“/App-Verweis, Drill-Zeilen ≥ 8,5 mm, Wortliste ≤ 5 Spalten +
 Legende, Regelkasten-Paare einzeilig, keine Doppellinie, kein doppelter Titel, Notizlinien bis zum Seitenende). WP7 kennt Quellen je Blatt.
 P5-03 auch „⏎ -…“, „⏎ )“ und „( ⏎ https“. R7-Ausnahme `mx-8-blatt` (S. 7: Regelkasten mit Aufgabe 7 unteilbar).
+`aufgabentypen.e2e`: eine Drill-Aufgabe zählt so viele Aufgaben wie sie Zeilen hat, `.hb-sc-ans` gilt als Lösung.
+Läufe: druck.e2e 68/68 (normal, IOS=1, ALLE=1 PDF=0 mit 1670 Paketen ohne Befund); Matrix runde36 126 Fälle und druck6 173 Fälle
+(alle drei Gestaltungen, Word) – offen nur drei weiche R7-Befunde aus druck6 (67–69 %, schon vorher so); e2e 40/40, gestaltung 68/68,
+lehrkraft 67/67, offline 9/9, a11y 61, beamer36 27/27, aufgabentypen (OHNE_ALLE=1) 56/56. Vorher/Nachher-Bilder:
+`scratchpad/runde36/umsetzung-druck/crops/`.
+
+**Offen (Inhaber).** 19 weitere Ordnen-Aufgaben mit **deutschem** Satz (ecco3 congiuntivo-imperfetto-m4, indiretto-passato-m3,
+ipotetico-passato-m3, ipotetico-realta-m3, statistiche-m3) – wie s3 umstellen? Zeilennummern im Lesetext (P3-4) als
+Inhaltsentscheidung; Punkte in der Mappe gemischt „%“ und „/“; Hinweis „noch nicht geprüft / zu klären“ auf dem Blatt für die
+Schulleitung (Datenbank, hier nicht geprüft); Druck aus der iOS-App (Capacitor) nicht auf einem Gerät getestet.

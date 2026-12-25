@@ -18155,6 +18155,7 @@ dialog.bm-karten::backdrop { background: var(--canvas); }
   .tdash-grid.ohne-live .tdc-cils,
   .tdash-grid.ohne-live .tdc-own,
   .tdash-grid.ohne-live .tdc-material { grid-column: span 6; }
+}
 /* ===== Build 38 · Druck Runde 6 (7k-b38-druck: Befunde P1-1 … P3-7 aus runde36/druck-review.md) =====
    Satzergänzung mit Platz für den ganzen Satz, Wortschatztest nie verdichtet, Seitenenden ohne Reste, gemeinsamer Auftrag
    für gleichartige Kurzaufgaben, lesbare Schlüssel, Quellen je Blatt, Adressen sauber umbrochen, Word-Kopf. */

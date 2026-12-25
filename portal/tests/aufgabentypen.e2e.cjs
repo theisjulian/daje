@@ -1248,10 +1248,11 @@ const submit = async (page, how) => {
             const txt = div.textContent;
             const m = txt.match(/.{0,30}(undefined|\[object Object\]|NaN).{0,30}/);
             if (m) out.push(`${x.id} [${sol}${compact ? ' kurz' : ''}]: ${m[0]}`);
-            const n = compact ? div.querySelectorAll('.hb-keylist > li.hb-kq').length : div.querySelectorAll('.hb-q').length; // Build 33: fließender Schlüssel
+            const n = compact ? div.querySelectorAll('.hb-keylist > li.hb-kq').length // Build 33: fließender Schlüssel
+              : [...div.querySelectorAll('.hb-q')].reduce((a, li) => a + (li.classList.contains('hb-drill') ? li.querySelectorAll('.hb-sc-row').length : 1), 0); // Build 38 (P1-5): gleiche Kurzaufgaben als eine Drill-Aufgabe, eine Zeile je Aufgabe
             if (n !== x.questions.length) out.push(`${x.id} [${sol}${compact ? ' kurz' : ''}]: ${n} statt ${x.questions.length} Aufgaben`);
-            if (!sol && div.querySelector('.hb-o.ok, .filled, .bx.on, .hb-sol, .hb-gc .ok')) out.push(`${x.id}: Lösung auf dem Aufgabenblatt`);
-            if (sol && !compact && x.questions.some(q => q.type !== 'open_answer') && !div.querySelector('.ok, .filled, .bx.on, .hb-sol')) out.push(`${x.id}: Lösungsblatt ohne Lösungen`);
+            if (!sol && div.querySelector('.hb-o.ok, .filled, .bx.on, .hb-sol, .hb-gc .ok, .hb-sc-ans')) out.push(`${x.id}: Lösung auf dem Aufgabenblatt`);
+            if (sol && !compact && x.questions.some(q => q.type !== 'open_answer') && !div.querySelector('.ok, .filled, .bx.on, .hb-sol, .hb-sc-ans')) out.push(`${x.id}: Lösungsblatt ohne Lösungen`); // Build 38 (P1-1): Satzergänzung mit Lösung unter dem Satz
           }
         }
         hbOpt.compact = false;
