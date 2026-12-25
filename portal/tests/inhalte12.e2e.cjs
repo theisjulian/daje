@@ -278,7 +278,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await reset(page, SM);
     const y = await page.evaluate(() => ({ a: document.querySelector('.auftrag-card')?.getBoundingClientRect().top, r: document.querySelector('.reading-card')?.getBoundingClientRect().top }));
     assert.ok(y.a != null && y.a < y.r, 'Auftrag vor Text: ' + JSON.stringify(y));
-    assert.match(await page.textContent('.auftrag-card'), /Umfang: 100–150 Wörter/);
+    assert.match(await page.textContent('.auftrag-card'), /100–150 Wörter/); // B29: Umfang nur noch einmal (im Auftrag bzw. am Zähler)
     assert.equal(await page.locator('.auftrag-card a[data-auftrag-q], .auftrag-card .auftrag-go').count() >= 1, true);
     await ctx.close();
   });
