@@ -795,11 +795,11 @@ function printSources(x, L) {
    Verweis [n]; am Ende des Dokuments die vollständigen Angaben, nummeriert und ohne Dubletten. Eigene Übungen und Texte
    von daje bekommen keine eigenen Zeilen, sondern einmal „Übungen: eigene (daje)“. Hinweise zu KI und CILS bleiben. */
 const DQ_T = {
-  it: { h: 'Fonti', text: 'Testo', facts: 'Dati da', full: 'fonte completa', own: 'Esercizi: originali daje.', ownT: 'Esercizi e testi: originali daje.', q: ['«', '»'] },
-  de: { h: 'Quellen', text: 'Text', facts: 'Sachangaben nach', full: 'vollständige Angabe', own: 'Übungen: eigene (daje).', ownT: 'Übungen und Übungstexte: eigene (daje).', q: ['„', '“'] },
-  en: { h: 'Sources', text: 'Text', facts: 'Facts from', full: 'full reference', own: 'Exercises: original (daje).', ownT: 'Exercises and texts: original (daje).', q: ['“', '”'] },
-  fr: { h: 'Sources', text: 'Texte', facts: 'Faits d’après', full: 'référence complète', own: 'Exercices : originaux (daje).', ownT: 'Exercices et textes : originaux (daje).', q: ['« ', ' »'] },
-  es: { h: 'Fuentes', text: 'Texto', facts: 'Datos de', full: 'referencia completa', own: 'Ejercicios: originales (daje).', ownT: 'Ejercicios y textos: originales (daje).', q: ['«', '»'] }
+  it: { ref: 'vedi la scheda di lavoro.', h: 'Fonti', text: 'Testo', facts: 'Dati da', full: 'fonte completa', own: 'Esercizi: originali daje.', ownT: 'Esercizi e testi: originali daje.', q: ['«', '»'] },
+  de: { ref: 'siehe Arbeitsblatt.', h: 'Quellen', text: 'Text', facts: 'Sachangaben nach', full: 'vollständige Angabe', own: 'Übungen: eigene (daje).', ownT: 'Übungen und Übungstexte: eigene (daje).', q: ['„', '“'] },
+  en: { ref: 'see the worksheet.', h: 'Sources', text: 'Text', facts: 'Facts from', full: 'full reference', own: 'Exercises: original (daje).', ownT: 'Exercises and texts: original (daje).', q: ['“', '”'] },
+  fr: { ref: 'voir la fiche de travail.', h: 'Sources', text: 'Texte', facts: 'Faits d’après', full: 'référence complète', own: 'Exercices : originaux (daje).', ownT: 'Exercices et textes : originaux (daje).', q: ['« ', ' »'] },
+  es: { ref: 'ver la ficha de trabajo.', h: 'Fuentes', text: 'Texto', facts: 'Datos de', full: 'referencia completa', own: 'Ejercicios: originales (daje).', ownT: 'Ejercicios y textos: originales (daje).', q: ['«', '»'] }
 };
 /* Build 33 · Druck (WP7): vollständige Angabe für Papier ohne Arbeitsvermerke – die Bearbeitungsnotizen der Datenpflege
    (welche Zeichen vereinheitlicht wurden …) werden zu „Gekürzt und vereinfacht.“ bzw. „Wörtlich, gekürzt.“; Titel, Seite,
@@ -948,12 +948,24 @@ function dzKurz(k) {
 /* Build 35 · Druck: Adressen in Quellen nur nach „/“ oder vor „?“, „&“, „-“, „_“ umbrechen – nie nach einem Bindestrich
    (sonst sieht „…/licenses/by-“ am Zeilenende wie eine Worttrennung aus; der Bindestrich beginnt dann die nächste Zeile). Jedes Stück ist ein unteilbarer Block (passt es nicht in eine
    Zeile, darf es innen umbrechen). Erwartet bereits maskiertes HTML. */
+/* Build 38 · Druck Runde 6 (P2-12): nie am Bindestrich (weder davor noch danach – sieht wie eine Worttrennung aus), Klammer
+   und Satzzeichen bleiben am ersten bzw. letzten Stück (nie „)“ allein am Zeilenanfang oder „(“ allein am Zeilenende),
+   Prozent-Kodierung zur Anzeige aufgelöst („gioventù“ statt „giovent%C3%B9“; Leerzeichen bleiben %20). */
 function dzUrl(html) {
-  return html.replace(/https?:\/\/[^\s<]+/g, m => {
+  return html.replace(/(\(?)(https?:\/\/[^\s<]+)/g, (m0, open, m) => {
     const tail = (m.match(/[.,;:)»]+$/) || [''])[0];
-    const u = tail ? m.slice(0, -tail.length) : m;
-    const parts = u.split(/(?<=[^/:]\/)(?=[^/])|(?=[?_-]|&amp;)/);
-    return `<span class="url">${parts.map(x => `<span>${x}</span>`).join('<wbr>')}</span>${tail}`;
+    let u = tail ? m.slice(0, -tail.length) : m;
+    // Klammer im Adressinneren („Sagra_(festa)“) gehört zur Adresse
+    if (tail.startsWith(')') && /\([^)]*$/.test(u)) return dzUrl(open + u + ')') + tail.slice(1);
+    try {
+      u = decodeURI(u).replace(/ /g, '%20').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    } catch {
+      /* ungültige Kodierung: so lassen */
+    }
+    const parts = u.split(/(?<=[^/:]\/)(?=[^/])|(?<==)(?=[^=])|(?=[?_]|&amp;)/);
+    parts[0] = open + parts[0];
+    parts[parts.length - 1] += tail;
+    return `<span class="url">${parts.map(x => `<span>${x}</span>`).join('<wbr>')}</span>`;
   });
 }
 function druckZitatIt(c) {
@@ -971,7 +983,48 @@ function druckVideo(s, c, T) {
   return `${kanal ? kanal + ': ' : ''}Video${titel ? ` ${T.q[0]}${titel}${T.q[1]}` : ''} · YouTube · https://youtu.be/${m[1]}`;
 }
 const DQ_OWN = /^(Eigene Übung|Eigene Übungssätze|[^.]{0,60}: eigene \(daje\))/;
-function druckQuellen(xs, L, extra = '') {
+/* Build 38 · Druck Runde 6 (P2-4): Autorschaft und Lizenz, die bei mehreren Angaben gleich lauten (Wikipedia: „Autori: vedi
+   la cronologia della voce. Licenza: CC BY-SA 4.0 (…). Adattamento con la stessa licenza.“), stehen einmal als eigene
+   Zeile „[1]–[4] …“ – nicht vier Mal. Titel, Version mit Adresse und Abrufdatum bleiben je Angabe vollständig. */
+const DQ_LIC = /\s*((?:Licenza|Lizenz): [^()]*?(?:\([^)]*\))?\.(?:\s*(?:Adattamento con la stessa licenza|Bearbeitung unter derselben Lizenz)\.)?)\s*$/;
+const DQ_AUT = /\s*(Autori: vedi la cronologia della voce\.|Autorinnen und Autoren: siehe Versionsgeschichte(?: der Voce)?\.)/;
+const dqNums = ns => {
+  const out = [];
+  ns.forEach(n => (out.length && out[out.length - 1][1] === n - 1 ? (out[out.length - 1][1] = n) : out.push([n, n])));
+  return out.map(([a, b]) => (a === b ? `[${a}]` : b === a + 1 ? `[${a}], [${b}]` : `[${a}]–[${b}]`)).join(', ');
+};
+function dqBundle(full) {
+  const parts = full.map(f => {
+    const m = DQ_LIC.exec(f);
+    if (!m) return null;
+    const au = DQ_AUT.exec(f);
+    const head = f.slice(0, m.index).replace(DQ_AUT, '').replace(/\s{2,}/g, ' ').trim();
+    return { key: (au ? au[1] + ' ' : '') + m[1], head };
+  });
+  const groups = {};
+  parts.forEach((p, i) => p && (groups[p.key] = groups[p.key] || []).push(i));
+  const shared = Object.entries(groups).filter(([, ix]) => ix.length > 1);
+  if (!shared.length) return { full, common: [] };
+  const out = full.slice();
+  const common = shared.map(([k, ix]) => {
+    ix.forEach(i => (out[i] = parts[i].head.replace(/[,;:]$/, '') + (/[.)»”]$/.test(parts[i].head) ? '' : '.')));
+    return { nums: dqNums(ix.map(i => i + 1)), text: k.replace('della voce.', 'di ogni voce.') };
+  });
+  return { full: out, common };
+}
+function druckQuellen(xs, L, extra = '', mode = '') {
+  // Build 38 (P2-4): Kurzschlüssel ohne Texte → nur der Verweis aufs Arbeitsblatt
+  const T0 = DQ_T[L] || DQ_T.de;
+  const refOnly = () => ({ short: new Map(), lines: [], end: `<footer class="hb-src"><p><b class="hb-src-h">${esc(T0.h)}</b> ${esc(T0.ref)}</p></footer>` });
+  if (mode === 'key') return refOnly();
+  // Lösungen: Texte stehen nur auf dem Arbeitsblatt („Testo: vedi la scheda di lavoro“) – ihre Quellen ebenso
+  const ext = x => (x.sources || []).some(s => s.kind === 'external');
+  let textRef = '';
+  if (mode === 'sol' && xs.some(x => x.reading && ext(x))) {
+    xs = xs.filter(x => !x.reading);
+    if (!xs.some(ext)) return refOnly();
+    textRef = WS_TEXTREF[L] || WS_TEXTREF.de;
+  }
   const T = DQ_T[L] || DQ_T.de;
   const full = [];
   const short = new Map();
@@ -1022,12 +1075,19 @@ function druckQuellen(xs, L, extra = '') {
         .join('<br>')
     );
   });
-  const lines = full.map((f, i) => `<p><span class="qn">[${i + 1}]</span> ${dzUrl(esc(f))}</p>`);
-  const tail = [own ? (ownText ? T.ownT : T.own) : '', extra].filter(Boolean).join(' ');
+  const B = dqBundle(full);
+  const lines = B.full.map((f, i) => `<p><span class="qn">[${i + 1}]</span> ${dzUrl(esc(f))}</p>`);
+  B.common.forEach(c => lines.push(`<p><span class="qn">${c.nums}</span> ${dzUrl(esc(c.text))}</p>`));
+  const tail = [own ? (ownText ? T.ownT : T.own) : '', extra, textRef ? textRef + '.' : ''].filter(Boolean).join(' ');
   if (tail) lines.push(`<p>${esc(tail)}</p>`);
   // Überschrift in der ersten Zeile (nie allein am Seitenende)
   if (lines.length) lines[0] = lines[0].replace('<p>', `<p><b class="hb-src-h">${esc(T.h)}</b> `);
-  return { short, end: lines.length ? `<footer class="hb-src">${lines.join('')}</footer>` : '' };
+  return { short, lines, end: lines.length ? `<footer class="hb-src">${lines.join('')}</footer>` : '' };
+}
+/* Build 38 · Druck Runde 6 (P3-3): Tabellen aus Paaren „scrivere → scrissi“ im Regelkasten – ein Paar bricht nie zwischen
+   Grundform und Form um (höchstens nach einem Komma der Formenreihe: „essere → fui, fosti, …“). */
+function wsRegelPaare(html) {
+  return String(html).replace(/(<td[^>]*>)([^<]*?\S)\s+→\s+([^\s<,]+,?)/g, (m, td, a, b) => `${td}<span class="nw">${a} → ${b}</span>`);
 }
 /* Build 34 · Druck (P4-17): Bei Lese-, Schreib- und Sprachmittlungsaufgaben ist der Kasten ein Tipp (Redemittel, Vorgehen), keine Regel */
 const WS_TIPP = { de: 'Tipp', it: 'Consigli', en: 'Tips', fr: 'Conseils', es: 'Consejos' };
@@ -1037,7 +1097,8 @@ function hbExHTML(x, q, L) {
   const sc = typeof selbstcheckHTML === 'function' ? selbstcheckHTML(x, q, { lesen: true, blatt: L === 'de' ? 'de' : L === 'it' ? 'it' : '' }) : '';
   // Build 14 (D14-11): freie Schreibaufgabe Kl. 8–11 ohne eigene Liste → Prüfliste der Textsorte (deutsch, daher nicht auf dem italienischen Blatt)
   const ts = !sc && L !== 'it' && typeof tsCheckHTML === 'function' ? tsCheckHTML(x, q, { lesen: true, blatt: 'de' }) : '';
-  return sc ? `<div class="hb-ex hb-sc-list">${sc}</div>` : `<p class="hb-ex">${rich(visibleText(q.explanation))}</p>${ts ? `<div class="hb-ex hb-sc-list">${ts}</div>` : ''}`;
+  if (!sc && typeof hbExDup === 'function' && hbExDup(q)) return '';
+  return sc ? `<div class="hb-ex hb-sc-list">${sc}</div>` : `<p class="hb-ex">${typeof hbExpl === 'function' ? hbExpl(q.explanation, L) : rich(visibleText(q.explanation))}</p>${ts ? `<div class="hb-ex hb-sc-list">${ts}</div>` : ''}`;
 }
 /* Build 14 (Ausbau 3): Läuft für diese Mappe eine Klassensitzung (Code aus klCreate, höchstens 30 Tage alt), trägt das
    Aufgabenblatt oben den QR-Code der Sitzung – Papier und iPad in einer Stunde, Abwesende haben Blatt und Link. */
@@ -1049,6 +1110,43 @@ const WS_SESSION_TXT = {
   de: ['Klassensitzung', 'QR-Code scannen: dieselben Aufgaben auf dem Tablet, Ergebnisse gehen an deine Lehrkraft.'],
   it: ['Lezione in classe', 'Scansiona il codice QR: gli stessi esercizi sul tablet, i risultati arrivano all’insegnante.']
 };
+/* Build 38 · Druck Runde 6 (P1-5): Folgen von mindestens drei Kurzantworten mit demselben Auftrag und wechselndem Wort
+   („Sostituisci con il contrario richiesto: «chiaro».“ × 13) werden auf Papier EIN Auftrag mit einer Liste der Wörter
+   (je mit Nummer und Lücke, zweispaltig, wenn es passt) – keine 13 Aufgaben mit je einer vollen Linie. Ein Satz davor in der
+   ersten Teilaufgabe („Scrivi il contrario della parola indicata.“) wird der Auftrag. Nummern und Schlüssel bleiben gleich. */
+function wsDrill(x) {
+  const de = instrFor(x.language) === 'de';
+  const qs = x.questions || [];
+  const parse = q => {
+    if (!['short_answer'].includes(q.type) || q.items || q.options) return null;
+    const pr = String((de && q.promptHelp) || q.prompt || '').replace(QUESTION_PHASE, '').replace(/^\s*(?:\*\*)?(?:Satz|Frase|Sentence|Phrase)\s+\d+(?:\*\*)?\s*:\s*/i, '');
+    const lines = pr.split('\n').map(l => l.trim()).filter(Boolean);
+    const m = /^(.*?)\s*:?\s*[«„“"]([^«»„“”"]{1,40})[»“”"]\s*[.?!]?\s*$/.exec(lines[lines.length - 1] || '');
+    if (!m || !m[1] || m[1].length > 90) return null;
+    return { pre: m[1].replace(/\s*:$/, '').trim(), word: m[2].trim(), before: lines.slice(0, -1).join(' ') };
+  };
+  const P = qs.map(parse);
+  const out = [];
+  for (let i = 0; i < qs.length; ) {
+    let j = i + 1;
+    while (P[i] && P[j] && P[j].pre === P[i].pre && !P[j].before) j++;
+    if (P[i] && j - i >= 3) {
+      const head = P[i].before || P[i].pre.replace(/[.,;]$/, '') + ':';
+      out.push({ a: i, b: j, head, words: P.slice(i, j).map(p => p.word), lang: de && qs[i].promptHelp ? 'de' : x.language || 'it' });
+      i = j;
+    } else i++;
+  }
+  return out;
+}
+/* Build 38 (P2-5): Buchstaben der Teilaufgaben ohne „l“ (in der Druckschrift kaum von „1“ zu unterscheiden): a … k, m … */
+const WS_ABC = 'abcdefghijkmnopqrstuvwxyz';
+const WS_NIV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+function wsNiveaus(xs) {
+  const v = [...new Set(xs.map(x => x.level).filter(Boolean))];
+  const k = v.map(l => WS_NIV.indexOf(String(l).slice(0, 2))).filter(i => i >= 0).sort((a, b) => a - b);
+  if (k.length !== v.length) return v.join(', ');
+  return k.length > 1 ? `${WS_NIV[k[0]]}–${WS_NIV[k[k.length - 1]]}` : WS_NIV[k[0]] || '';
+}
 function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = {}) {
   const lists = sheets.map(s => s.map(id => (typeof id === 'string' ? findTask(id) : id)).filter(Boolean)).filter(s => s.length);
   const all = lists.flat();
@@ -1066,12 +1164,17 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
   const seen = {}, count = {};
   all.forEach(x => (count[base(x)] = (count[base(x)] || 0) + 1));
   const exTitle = new Map(all.map(x => [x, count[base(x)] > 1 ? `${base(x)} (${(seen[base(x)] = (seen[base(x)] || 0) + 1)})` : base(x)]));
-  const Q = druckQuellen(all, L);
   const key = sol === 2;
+  const langName = L === 'de' ? portalLang(lang) : { it: 'Italiano', en: 'English', fr: 'Français', es: 'Español' }[lang] || portalLang(lang);
+  // Build 38 · Druck Runde 6 (P2-4): Mappe mit mehreren Blättern – Quellen je Blatt am Blattende (die Kopie wird blattweise
+  // verteilt), Zählung [1] … je Blatt. Schlüssel und Lösungen verweisen aufs Arbeitsblatt.
+  const perSheet = lists.length > 1 && !sol;
+  const QS = perSheet ? lists.map(s => druckQuellen(s, L)) : null;
+  const Q = perSheet ? { short: new Map(QS.flatMap(q => [...q.short])), end: '' } : druckQuellen(all, L, '', key ? 'key' : sol ? 'sol' : '');
   const multi = all.length > 1;
   const body = lists
     .map((items, k) => {
-      const head = lists.length > 1 ? `<li class="hb-phase hb-sheet">${esc(w[2])} ${k + 1}</li>` : '';
+      const head = lists.length > 1 ? `<li class="hb-phase hb-sheet" data-top="${esc([langName, wsNiveaus(items)].filter(Boolean).join(' · '))}">${esc(w[2])} ${k + 1}</li>` : '';
       // Nummerierung: mehrere Übungen → jede Übung eine Nummer, ihre Teilaufgaben a, b, c (je Blatt neu);
       // eine einzige Übung → Aufgaben 1, 2, 3
       let exN = 0;
@@ -1089,12 +1192,13 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
               // Schlüssel: Übungstitel mit Punkten, darunter je Teilaufgabe eine Zeile; eine Aufgabe → eine Zeile mit Titel
               // Build 34 (P4-11): aufeinanderfolgende kurze offene Antworten (a–j) als eine Fließzeile
               const kurz = [];
-              const flush = () => (kurz.length ? hbKeyLiKurz(kurz.splice(0), t, x) : '');
+              // Build 38 (P1-3): ein einzelner Eintrag ist eine normale Schlüsselzeile (Buchstabe in der Nummernspalte)
+              const flush = () => (kurz.length > 1 ? hbKeyLiKurz(kurz.splice(0), t, x) : kurz.length ? hbKeyLi(...(([q, n]) => [q, t, n])(kurz.pop())) : '');
               const rows = x.questions
                 .map((q, qi) => {
                   no++;
                   total += hbPoints(q, x);
-                  const sub = 'abcdefghijklmnopqrstuvwxyz'[qi] || qi + 1;
+                  const sub = WS_ABC[qi] || qi + 1;
                   if (!multi) return hbKeyLi(q, t, no);
                   if (x.questions.length === 1) return hbKeyLi(q, t, exN, xt);
                   const kth = qi ? '' : `<li class="hb-phase hb-ex-title hb-kth"><span class="hb-exn">${exN}</span>${xt}${pts ? `<small>${esc(t.pt(pts))}</small>` : ''}</li>`;
@@ -1109,7 +1213,7 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
             }
             // Nur eine Übung: deren Titel steht schon als Überschrift oben, kein zweiter Abschnittstitel
             const sec = !multi ? '' : `<li class="hb-phase hb-ex-title"><span class="hb-exn">${exN}</span>${xt}${x.grammar && x.grammar.topicTitle.length <= 40 ? `<small>${esc(x.grammar.topicTitle)}</small>` : ''}</li>`; // Build 29 (D28-09): langes Etikett weglassen statt auf Papier abschneiden
-            const r = rule && x.grammar?.rule && !sol && !ruleShown.has(x.grammar.topic) && ruleShown.add(x.grammar.topic) ? `<li class="hb-rule" lang="${esc(x.language || 'it')}"><b lang="${esc(L)}">${esc(x.reading || /sprachmittlung|kolloquium|scrittura|leseverstehen/.test(x.id) ? WS_TIPP[L] || WS_TIPP.de : w[4])}</b>${ruleHTML(x.grammar.rule, x.language)}</li>` : '';
+            const r = rule && x.grammar?.rule && !sol && !ruleShown.has(x.grammar.topic) && ruleShown.add(x.grammar.topic) ? `<li class="hb-rule" lang="${esc(x.language || 'it')}"><b lang="${esc(L)}">${esc(x.reading || /sprachmittlung|kolloquium|scrittura|leseverstehen/.test(x.id) ? WS_TIPP[L] || WS_TIPP.de : w[4])}</b>${wsRegelPaare(ruleHTML(x.grammar.rule, x.language))}</li>` : '';
             const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note${!sol && typeof qrSVG === 'function' ? ' hb-note-qr' : ''}">${!sol && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id), 'QR')}</i>` : ''}<span><b>${esc(w[3])}:</b> ${dzUrl(esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id)))}${hbWeb(x) ? `<br><b>${esc(hbWebLabel(L))}:</b> ${dzUrl(esc(hbWeb(x)))}` : ''}</span></li>` : '';
             // Build 13 (R13-14): Das Lösungsblatt wiederholt den Ausgangstext nicht (Papier), es verweist aufs Arbeitsblatt.
             const srck = Q.short.get(x.id) || '';
@@ -1119,32 +1223,60 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
             // Build 13 (R13-06): Sprachmittlung (ein Schreibauftrag zu einem Lesetext): erst der Auftrag, dann der Text,
             // dann die Schreiblinien – „Leggi prima il compito“.
             const auftragZuerst = !sol && x.reading && x.questions.length === 1 && x.questions[0].type === 'open_answer';
+            // Build 38 (P1-5): gleicher Auftrag mit wechselndem Wort → ein Auftrag, darunter die Wörter mit eigener Lücke
+            const groups = auftragZuerst ? [] : wsDrill(x);
+            const gEnd = {};
             const qs = x.questions
               .map((q, qi) => {
+                if (gEnd[qi]) return '';
+                const g = groups.find(z => z.a === qi);
+                if (g) {
+                  const rows = [];
+                  let gp = 0;
+                  const first = multi ? `${exN}${WS_ABC[qi] || qi + 1}` : String(no + 1);
+                  for (let j = g.a; j < g.b; j++) {
+                    no++;
+                    const qq = x.questions[j];
+                    total += hbPoints(qq, x);
+                    gp += hbPoints(qq, x);
+                    rows.push({ n: multi ? WS_ABC[j] || String(j + 1) : String(no), stem: rich(g.words[j - g.a]), ans: qq.modelAnswer || qq.acceptedAnswers?.[0] || '' });
+                    if (j > g.a) gEnd[j] = true;
+                  }
+                  const ex = sol && [...new Set(x.questions.slice(g.a, g.b).map(z => z.explanation || ''))];
+                  const exHTML = ex && ex.length === 1 && ex[0] ? hbExHTML(x, x.questions[g.a], L) : '';
+                  return `<li class="hb-q hb-drill"${` lang="${esc(x.language || 'it')}" data-no="${esc(first)}"`}><div class="hb-qh g${hbPtsOn() && gp ? ' has-pts' : ''}"><b class="n"></b><div class="hb-p" lang="${esc(g.lang)}">${rich(g.head)}</div>${hbPtsHTML(gp)}</div>${hbScRows(rows, !!sol)}${exHTML}</li>`;
+                }
                 no++;
                 total += hbPoints(q, x);
                 // Teilaufgabe: a, b, c … (bei nur einer Aufgabe in der Übung keine eigene Marke)
-                const sub = multi ? (x.questions.length > 1 ? 'abcdefghijklmnopqrstuvwxyz'[qi] || String(qi + 1) : '') : String(no);
+                const sub = multi ? (x.questions.length > 1 ? WS_ABC[qi] || String(qi + 1) : '') : String(no);
                 const m = q.prompt.match(QUESTION_PHASE);
                 const prompt = m ? q.prompt.slice(m[0].length) : q.prompt;
                 // Build 34 · Druck (P4-04): Nummer für die Marke „Fortsetzung“ auf der Folgeseite
                 const dno = esc(hbTeilB(q)?.nr || (multi ? `${exN}${sub}` : sub));
                 const ql = ` lang="${esc(x.language || 'it')}" data-no="${dno}"`;
                 // Schreiblinien nach dem Text: mit Nummer und „Deine Antwort“, damit sie auch allein auf einer Seite zuordenbar sind
-                if (auftragZuerst) return `<li class="hb-auftrag${multi && !sub ? ' hb-q-solo' : ''}"${ql}>${hbHead(x, q, sub, t, prompt)}</li>${reading}<li class="hb-q hb-schreiblinien"${ql}><div class="hb-qh hb-qh-lines"><b class="n">${hbTeilB(q)?.nr || sub || exN}</b><span class="hb-fts">${esc(hbLbl(L).ans)}</span></div>${hbBody(q, t, false)}</li>`;
+                // Build 38 (P2-2): langer Text auf Linienpapier → die Linien hier sind „Appunti“, nicht „La tua risposta“
+                if (auftragZuerst) {
+                  let lb = hbBody(q, t, false);
+                  const notes = /class="hb-paper"/.test(lb);
+                  if (notes) lb = lb.replace(/<div class="hb-notes-h"[^>]*>[^<]*<\/div>/, '');
+                  return `<li class="hb-auftrag${multi && !sub ? ' hb-q-solo' : ''}"${ql}>${hbHead(x, q, sub, t, prompt)}</li>${reading}<li class="hb-q hb-schreiblinien"${ql}><div class="hb-qh hb-qh-lines"><b class="n">${hbTeilB(q)?.nr || sub || exN}</b><span class="hb-fts">${esc(notes ? hbLbl(L).notes : hbLbl(L).ans)}</span></div>${lb}</li>`;
+                }
                 return `<li class="hb-q${multi && !sub ? ' hb-q-solo' : ''}"${ql}${multi && x.questions.length > 1 ? ` data-exg="${k}-${exN}"` : ''}>${hbHead(x, q, sub, t, prompt)}${hbBody(q, t, !!sol)}${sol && q.explanation ? hbExHTML(x, q, L) : ''}</li>`;
               })
               .join('');
             return sec + r + link + (auftragZuerst ? '' : reading) + qs + srcLi;
           })
-          .join('')
+          .join('') +
+        (QS ? QS[k].lines.map((l, i) => `<li class="hb-srcl${i ? '' : ' hb-srcl-1'}">${l}</li>`).join('') : '')
       );
     })
     .join('');
-  const levels = [...new Set(all.map(x => x.level))].join(', ');
+  // Build 38 (P2-5): Niveaus sortiert und als Spanne („A1–B2“); im Kopf eines Blatts der Mappe nur dessen eigene Niveaus
+  const levels = wsNiveaus(all);
   // Mehrere Übungen: kompakter Fließsatz (Kopierkosten), kurze Übungen bleiben beim Seitenumbruch zusammen (dialog.js)
   // Build 32 · Druck (WP4): Metazeile statt „theisapps · daje“ (die Marke steht im Fuß), keine grauen Etiketten.
-  const langName = L === 'de' ? portalLang(lang) : { it: 'Italiano', en: 'English', fr: 'Français', es: 'Español' }[lang] || portalLang(lang);
   const h1 = title && !(all.length === 1 && title === all[0].title) ? title : all.length === 1 ? exTitle.get(all[0]) : w[0];
   return `<div class="hb${key ? ' hb-compact' : ''}${multi ? ' hb-flow' : ''}" lang="${esc(L)}" data-l="${esc(L)}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([langName, levels].filter(Boolean).join(' · '))}</b><span>${esc(sol ? (key ? t.kKey : w[1]) : w[0])}</span></header>
   <h1${(() => { const hl = all.length === 1 && (h1 === exTitle.get(all[0]) || h1 === all[0].title) ? lang : h1 === w[0] ? L : ''; return hl ? ` lang="${esc(hl)}"` : ''; })()}>${esc(plainRich(h1))}</h1>

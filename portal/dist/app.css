@@ -17957,3 +17957,235 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
 #teaching-print#teaching-print .paper .hb-gc i.hb-gc-p {
   padding: 0;
 }
+/* ===== Build 38 · Druck Runde 6 (7k-b38-druck: Befunde P1-1 … P3-7 aus runde36/druck-review.md) =====
+   Satzergänzung mit Platz für den ganzen Satz, Wortschatztest nie verdichtet, Seitenenden ohne Reste, gemeinsamer Auftrag
+   für gleichartige Kurzaufgaben, lesbare Schlüssel, Quellen je Blatt, Adressen sauber umbrochen, Word-Kopf. */
+/* P1-1: Satz als Absatz, darunter volle Schreiblinie(n) */
+#teaching-print#teaching-print .paper .hb-sc-row.lng {
+  display: grid;
+  grid-template-columns: 6mm minmax(0, 1fr);
+  column-gap: 2mm;
+  align-items: baseline;
+  margin: 0 0 2.2mm;
+  line-height: 1.4;
+}
+#teaching-print#teaching-print .paper .hb-sc-row.lng > b {
+  grid-column: 1;
+  width: auto;
+}
+#teaching-print#teaching-print .paper .hb-sc-row.lng > :not(b) {
+  grid-column: 2;
+}
+#teaching-print#teaching-print .paper .hb-sc-row.lng > .hb-sc-ans {
+  margin: 0.6mm 0 0;
+  padding: 0 0 0.8mm;
+  border-bottom: 0.4pt solid var(--p-line);
+  font-weight: 600;
+  line-height: 1.45;
+}
+/* Kurzes Satzende: Lücke direkt hinter dem Satz, Zeilenabstand wie im Lückentext (Schreibhöhe ≈ 7,6 mm) */
+#teaching-print#teaching-print .paper .hb-sc-row.inl {
+  display: block;
+  margin: 0 0 1mm;
+  padding-left: 8mm;
+  text-indent: -8mm;
+  line-height: 1.95;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+#teaching-print#teaching-print .paper .hb-sc-row.inl > b {
+  display: inline-block;
+  width: 8mm;
+  text-indent: 0;
+}
+#teaching-print#teaching-print .paper .hb-sc-row.inl > .gp:not(.filled) {
+  height: 1.1em;
+  margin: 0 0 0 1mm;
+}
+#teaching-print#teaching-print .paper .hb-sc-row.inl > .gp.filled {
+  height: auto;
+  line-height: 1.2;
+  text-indent: 0;
+}
+#teaching-print#teaching-print .paper .hb-sc.cols2 {
+  columns: 2;
+  column-gap: 8mm;
+}
+/* P1-2: Wortschatztest – jede Zeile mindestens 8 mm hoch (Handschrift), auch auf langen Listen */
+#teaching-print#teaching-print .paper table.doc-table.doc-test td {
+  height: 8mm;
+}
+/* P2-8: Lücken mit Nummer (gleiche Zählung wie im Schlüssel) – hängend am Zeilenanfang oder klein vor der Lücke */
+#teaching-print#teaching-print .paper :is(p.hb-gi, p.hb-gap, ul.hb-notes > li).hb-gnl,
+#teaching-print#teaching-print .paper ul.hb-notes > li:has(> b.gn:first-child) {
+  padding-left: 7mm;
+  text-indent: -7mm;
+}
+#teaching-print#teaching-print .paper b.gn {
+  display: inline-block;
+  width: 7mm;
+  text-indent: 0;
+  font-weight: 600;
+  font-feature-settings: 'tnum' 1;
+}
+#teaching-print#teaching-print .paper sup.gn {
+  margin: 0 0.2mm 0 0;
+  font-size: var(--p-meta);
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: 0.5em;
+  color: var(--p-ink2);
+  font-feature-settings: 'tnum' 1;
+}
+#teaching-print#teaching-print .paper sup.gn + .gp {
+  margin-left: 0.2mm;
+}
+/* P2-7: Schlüssel – Etikett „Possibile soluzione“ über der Antwort, Tabelle als kleine Tabelle, Kategorien gruppiert */
+#teaching-print#teaching-print .paper .hb-kq > .hb-kl + .hb-k {
+  margin-top: 0.3mm;
+}
+#teaching-print#teaching-print .paper table.hb-ktbl {
+  width: auto;
+  margin: 0.4mm 0 0.6mm;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  line-height: 1.3;
+}
+#teaching-print#teaching-print .paper table.hb-ktbl :is(th, td) {
+  padding: 0.5mm 5mm 0.5mm 0;
+  border-bottom: 0.4pt solid var(--p-hair);
+  text-align: left;
+  vertical-align: baseline;
+}
+#teaching-print#teaching-print .paper table.hb-ktbl th {
+  font-size: var(--p-meta);
+  font-weight: 400;
+  color: var(--p-ink2);
+  border-bottom: 0.5pt solid var(--p-ink);
+}
+#teaching-print#teaching-print .paper table.hb-ktbl td:not(.ans) {
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper table.hb-ktbl td.ans {
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper .hb-k .kcat .kl {
+  font-size: inherit;
+  color: inherit;
+  font-weight: 600;
+}
+/* P2-4: Quellen je Blatt der Mappe (Zeilen als Einheiten der Liste, gesetzt wie die Quellen am Ende) */
+#teaching-print#teaching-print .paper .hb-list > li.hb-srcl {
+  margin: 0 0 0.9mm;
+  font-size: var(--p-meta);
+  line-height: 1.38;
+  color: var(--p-ink2);
+  overflow-wrap: anywhere;
+}
+#teaching-print#teaching-print .paper .hb-list > li.hb-srcl-1 {
+  margin-top: calc(2mm - var(--p-gap));
+  padding-top: 1.6mm;
+  border-top: 0.4pt solid var(--p-hair);
+}
+#teaching-print#teaching-print .paper .hb.dense .hb-list > li.hb-srcl-1 {
+  margin-top: calc(2mm - 5mm);
+}
+#teaching-print#teaching-print .paper .hb-list > li.hb-srcl :is(.hb-src-h, .qn) {
+  color: var(--p-ink);
+}
+#teaching-print#teaching-print .paper .hb-list > li.hb-srcl .hb-src-h {
+  margin-right: 1.6mm;
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper .hb-list > li.hb-srcl > p {
+  margin: 0;
+}
+#teaching-print#teaching-print .paper .hb:is(.dense, .dense2) .hb-list > li.hb-srcl {
+  margin-bottom: 0.9mm;
+}
+/* P2-9: Satzbausteine zum Ordnen in einer Zeile, Kästchen vor jedem Baustein */
+#teaching-print#teaching-print .paper .hb-ord {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm 5mm;
+  margin: 0.6mm 0 0;
+  line-height: 1.35;
+}
+#teaching-print#teaching-print .paper .hb-of {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8mm;
+}
+#teaching-print#teaching-print .paper .hb-of > .bx.num {
+  flex: none;
+  margin: 0;
+}
+#teaching-print#teaching-print .paper .hb-ord-s {
+  margin: 1.6mm 0 0;
+  font-weight: 600;
+}
+/* Hörblatt: „Nel testo:“ vor dem Beleg */
+#teaching-print#teaching-print .paper .hb-bl {
+  color: var(--p-ink2);
+}
+/* P2-10: Formen-Drill als Tabelle – Spalten ausgerichtet, Schreiblinie rechts, Zeilen 9 mm (Schreibhöhe) */
+#teaching-print#teaching-print .paper table.hb-drt {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1mm 0 0;
+}
+#teaching-print#teaching-print .paper table.hb-drt td {
+  border: 0;
+  padding: 0 4mm 0 0;
+  height: var(--p-write, 9mm);
+  vertical-align: bottom;
+  padding-bottom: 1.2mm;
+  white-space: nowrap;
+}
+#teaching-print#teaching-print .paper table.hb-drt td.n {
+  width: 7mm;
+  font-weight: 600;
+  padding-right: 2mm;
+}
+#teaching-print#teaching-print .paper table.hb-drt td.w {
+  width: 42%;
+  padding-right: 0;
+}
+#teaching-print#teaching-print .paper table.hb-drt td.w .gp {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+/* P2-11: Wortliste ab fünf Spalten – Zusatzangaben klein unter dem Eintrag, Legende der Sprachkürzel */
+#teaching-print#teaching-print .paper .doc-table .doc-xs {
+  margin-top: 1mm;
+  font-size: var(--p-meta, 8pt);
+  line-height: 1.35;
+  color: var(--p-ink2, #4d4d4d);
+}
+#teaching-print#teaching-print .paper .doc-table .doc-x {
+  display: block;
+}
+#teaching-print#teaching-print .paper .doc-table .doc-x > b {
+  font-weight: 600;
+  color: var(--p-ink, #000);
+}
+#teaching-print#teaching-print .paper .doc-legend {
+  margin: 3mm 0 0;
+  font-size: var(--p-meta, 8pt);
+  color: var(--p-ink2, #4d4d4d);
+}
+#teaching-print#teaching-print .paper .doc-table td.t {
+  hyphens: manual;
+}
+/* P3-5: Ausfülltabelle – Zeilen mit Schreibzellen ohne zusätzliche graue Zeilenlinie (sonst Doppellinie unter der Schreiblinie) */
+#teaching-print#teaching-print .paper table.hb-tbl tbody tr:has(> td.blank) {
+  border-bottom: 0;
+}
+/* P3-3 / P1-1: unteilbare Stücke (Paare im Regelkasten „scrivere → scrissi“, Hinweis „(dopo che …)“) bleiben ungeteilt –
+   auch in Zeilen, deren Spans sonst umbrechen dürfen */
+#teaching-print#teaching-print .paper .nw {
+  white-space: nowrap;
+}

@@ -1216,18 +1216,20 @@ function selbstcheckHTML(x, q, { lesen = false, blatt = '' } = {}) {
   // Build 16: Abitur-Gewichtung (40 % / 60 %) nur ab Klasse 10 – Sprachmittlung in Klasse 8/9 ist Übung, keine Prüfung.
   const sm = abiGewichtet(x) && !(Number(x.catalog?.grade) > 0 && Number(x.catalog?.grade) < 10);
   const haken = lesen ? [] : scHaken(x.id, q.id);
-  const item = (it, i) => {
-    const body = `<span lang="${esc(lang)}">${it.label ? `<b>${esc(it.label)}:</b> ` : ''}${rich(it.text)}</span>`;
+  // Build 38 (P3-6): Etikett, das nur die Gruppenüberschrift wiederholt („Lingua“ unter „Lingua“), entfällt
+  const item = (it, i, titel = '') => {
+    const lbl = it.label && it.label.trim().toLocaleLowerCase() !== titel.trim().toLocaleLowerCase() ? it.label : '';
+    const body = `<span lang="${esc(lang)}">${lbl ? `<b>${esc(lbl)}:</b> ` : ''}${rich(it.text)}</span>`;
     return lesen
       ? `<li>${body}</li>`
       : `<li><label class="oa-item"><input type="checkbox" data-oa-check="${esc(q.id)}" data-i="${i}"${haken[i] ? ' checked' : ''}>${body}</label></li>`;
   };
   const grp = (g, titel, anteil) => {
-    const li = sc.items.map((it, i) => (it.grp === g ? item(it, i) : '')).join('');
+    const li = sc.items.map((it, i) => (it.grp === g ? item(it, i, titel) : '')).join('');
     return li ? `<div class="oa-grp"><p class="oa-grp-h"><b>${titel}</b>${sm ? `<span>${itB ? 'all’esame' : 'im Abitur'} ${anteil}</span>` : ''}</p><ul>${li}</ul></div>` : '';
   };
   const grouped = sc.items.every(it => it.grp);
-  const list = grouped ? grp('inhalt', itB ? 'Contenuto e struttura' : 'Inhalt und Textstruktur', '40 %') + grp('sprache', itB ? 'Lingua' : 'Sprache', '60 %') : `<ul>${sc.items.map(item).join('')}</ul>`;
+  const list = grouped ? grp('inhalt', itB ? 'Contenuto e struttura' : 'Inhalt und Textstruktur', '40 %') + grp('sprache', itB ? 'Lingua' : 'Sprache', '60 %') : `<ul>${sc.items.map((it, i) => item(it, i)).join('')}</ul>`;
   const n = sc.items.length,
     d = sc.items.filter((_, i) => haken[i]).length;
   const other = sc === a ? q.explanationHelp : sc === h && a ? q.explanation : '';
@@ -2422,10 +2424,12 @@ function readingHTML(x) {
 function lesetextTeile(x) {
   const r = x.reading;
   let blocks = String(r.text).split(/\n\s*\n/);
-  if (blocks.length === 1) {
-    const lines = blocks[0].split('\n').filter(l => l.trim());
-    if (lines.length > 1 && lines.join('').length / lines.length > 100) blocks = lines;
-  }
+  // Absätze nur mit einfachem Zeilenumbruch (Prosa, im Mittel über 100 Zeichen je Zeile) → eigene Absätze.
+  // Build 38 (P3-5): je Block, nicht nur bei einem einzigen Block (sonst klebten die Absätze vor „Parole utili“ zusammen).
+  blocks = blocks.flatMap(b => {
+    const lines = b.split('\n').filter(l => l.trim());
+    return lines.length > 1 && !/^\*\*[^*\n]{2,40}\*\*\s*$/.test(lines[0].trim()) && lines.join('').length / lines.length > 100 ? lines : [b];
+  });
   const teile = blocks.map(b => b.trim()).filter(Boolean).map(b => {
     const m = /^\*\*([^*\n]{2,40})\*\*\s*\n([\s\S]+)$/.exec(b);
     if (m) {

@@ -3,7 +3,8 @@
    unter capacitor://localhost; dort zeigen geteilte Links auf die Webfassung (window.DAJE_WEB_URL, gesetzt von
    ios-app/web/native.js). Im Browser ist das genau die aktuelle Seite. */
 function dajeLinkBase() {
-  return new URL(window.DAJE_WEB_URL || location.origin + location.pathname);
+  // Build 38 · Druck (Runde 6): ohne „index.html“ – kürzer auf Papier und im QR-Code (der Ordner liefert dieselbe Seite)
+  return new URL(String(window.DAJE_WEB_URL || location.origin + location.pathname).replace(/\/index\.html$/, '/'));
 }
 function qrLessonURL(id) {
   const u = dajeLinkBase();

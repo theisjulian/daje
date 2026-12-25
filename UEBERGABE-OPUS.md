@@ -1771,3 +1771,68 @@ werden bewusst nicht mehr geteilt; letzte Seite eines Kurzschlüssels 18 %).
 
 **Offen (Inhaber).** Italienische Quellen auf allen Blättern mit italienischen Anweisungen (nicht nur CILS) – so gewollt? Zeilen eines
 Lückentexts werden nie geteilt; bei sehr langen Zeilen (ganze Absätze „A — …“) bleibt dadurch auf der Seite davor mehr Platz frei.
+
+### 7k-b38-druck · Build 38: Druck, Runde 6 – alle 25 Befunde des Druck-Reviews runde36 (P1-1 … P3-7) (25.12.2026)
+
+Grundlage: unabhängiges Review aller Ausdrucke (126 Fälle, drei Gestaltungen, Word). Jeder Befund an der Ursache behoben und mit einer
+Regel in `druck.e2e.cjs` abgesichert (neue Regelgruppe **R38**, Meldungen tragen die Befundnummer, z. B. „R38: P1-1: …“).
+
+**P1 – sichtbar im Unterricht.**
+- *P1-1 Satzergänzung* (`hbScRows`, hoerblatt.js; auch `hbList` und Kurzantwort-Drills): drei Formen statt „30-mm-Linie neben
+  umbrochenem Satz“: `.hb-sc-row1` (kurzer Satzanfang, Linie rechts bis zum Rand), `.hb-sc-lng` (Satz als Absatz, 1–3 volle Linien
+  darunter; Lösung `.hb-sc-ans` darunter), `.hb-sc-inl` (kurze Antwort ≤ 3 Wörter: Lücke im Satz, ab 6 Zeilen zweispaltig, wenn jede
+  Zeile in die halbe Breite passt). Ein Hinweis in Klammern am Satzende („(dopo che …)“) bricht nie in der Klammer um (`.nw`).
+- *P1-2 Wortschatztest*: Testfassung (`doc-test`) wird nie verdichtet, Zeilen ≥ 8 mm (lieber eine Seite mehr); die letzte Seite
+  trägt mindestens drei Einträge (`dlgPaginate`).
+- *P1-3 Kurzschlüssel der Mappe*: einzelne „Possibile soluzione“ behält ihren Buchstaben; Buchstaben a … k, m … (ohne „l“, `WS_ABC`).
+- *P1-4 Seitenenden* (`hbPaginate`, dialog.js): `ausgleich()` – steht am Ende eines Blatts nur Quellen, nur eine wiederholte Überschrift
+  oder weniger als ~5 Zeilen (< 50 mm), wird die Seite davor schrittweise (6 mm) knapper gesetzt, solange sie ≥ 74 % voll bleibt und die
+  Seitenzahl gleich bleibt (`opt.caps`). Lesetext: Zwischenüberschrift nie allein am Seitenfuß (auch im Rückfall), Mindestmenge je Teil
+  über die Zeilenregeln statt „2 Sätze“ (vorher zog „Parole utili“ einen ganzen Absatz mit; personaggi S. 1 jetzt 77 %). Nach dem Laden der
+  Schrift (Lora) wird jede Vorschau neu aufgeteilt (`dlgLast` → `dlgRelayout`), sonst ragte CILS S. 1 8 px in den Fuß. Schreiblinien, die
+  allein auf die letzte Seite laufen („continua“ + 3 Linien), füllen diese Seite.
+- *P1-5 Gleiche Anweisung als Einzelaufgaben* (`wsDrill`, worksheet.js): ≥ 3 Kurzantworten hintereinander mit gleichem Auftrag bis
+  zum «Wort» → eine Aufgabe („Sostituisci con il contrario richiesto:“) mit nummerierten Wörtern, zweispaltig, Punkte gleich. 172: 2 → 1 Seite.
+  „Frase 2: riordina …“ → „Riordina …“ (Großbuchstabe); `same` blendet den Auftrag nur aus, wenn die Aufgabe eigenen Inhalt hat.
+
+**P2.**
+- *P2-1* Hinweiszeile (`hbInsFor`): nie, wenn der Auftrag sie schon enthält; gleiches Verb → nur der Teil nach „:“; je Aufgabentyp nur beim
+  ersten Mal; im Markup nach dem Auftrag (Word-Reihenfolge).
+- *P2-2* Schreibraum über 150 Wörter: Hinweis „foglio a righe“, Notizlinien füllen den Rest der Seite (`.hb-fl`, nach der Aufteilung
+  gemessen); reichen die Linien dann für den ganzen Text (≈ 10 Wörter je Linie), heißt es wieder „La tua risposta“ und der Hinweis entfällt.
+- *P2-3* „Belegsatz:“ → Etikett in der Sprache des Blatts (`hbExpl`, `HB_BELEG`).
+- *P2-4* Quellen (`druckQuellen`, `dqBundle`): Autorschaft/Lizenz gleicher Art einmal („[1]–[4] Autori: … Licenza: …“); Kurzschlüssel
+  (Arbeitsblatt, Hörblatt, CILS-Chiavi) nur „Fonti vedi la scheda di lavoro.“; Lösung ohne die Lesetexte; Mappe: Quellen je Blatt am
+  Blattende (`li.hb-srcl`), WP7 prüft je Blatt.
+- *P2-5* Kopf der Mappe: Niveaus sortiert als Spanne („A1–B2“, `wsNiveaus`), je Blatt eigene Niveaus (`data-top`); CILS-Kopf sortiert.
+- *P2-6/P2-7* Schlüssel: „anche:“ ohne Dubletten/Artikelvarianten (`hbAlso`, max. 3); Mehrfachwahl-Buchstaben sortiert; Kategorien
+  gruppiert („label: 1, 4, 7“); Tabellen als Minitabelle (`.hb-ktbl`); „Possibile soluzione“ als Etikett über der Lösung.
+- *P2-8* Lücken nummeriert wie im Schlüssel (`hbGn`/`hbGapNums`): eine Lücke je Zeile → hängende Nummer, sonst hochgestellt dicht vor der
+  Lücke; entfällt bei eigener Zeilennummer oder nur einer Lücke.
+- *P2-9* Ordnen von Satzbausteinen in einer Zeile (`.hb-ord`, `hbFrag`); Lösung/Schlüssel mit dem fertigen Satz; eine Erklärung, die nur
+  den Satz wiederholt, entfällt (`hbExDup`).
+- *P2-10* Formen-Drill „n. a — b — c → [[g]]“ (≥ 6 Zeilen) als Tabelle mit ausgerichteten Spalten und Schreiblinie (`hbDrill`, `.hb-drt`, 9 mm).
+- *P2-11* Wortliste ab fünf Spalten: Hinweis/Unterscheide/Synonyme/Gegenteil/Wortfamilie/Verwandte klein unter dem Eintrag (`DOC_SIDE`),
+  Legende der Kürzel („E = Englisch · F = Französisch · L = Latein“) unter der Liste auf der letzten Seite. u6-6b: 4 → 3 Seiten.
+- *P2-12* `dzUrl`: nie am Bindestrich, Klammern/Satzzeichen am ersten bzw. letzten Stück, `decodeURI` für die Anzeige; gedruckte Links
+  ohne „index.html“ (`dajeLinkBase`, qr.js).
+- *P2-13* Word-Export: Kopfkasten als eigene Absätze, Adressen als echte Links, Richtig/Falsch und Ordnen-Bausteine in einer Zeile,
+  Hinweiszeile normal 9 pt grau, Stile für die neuen Klassen; `.pz` als eigenes Zeichen (vorher immer „→“).
+
+**P3.** Sterne als SVG (kein Type 3 mehr); typografische Anführungszeichen (it «…», „...“ → „…“); Regelkasten-Paare ungeteilt
+(`wsRegelPaare`); Ausfülltabelle ohne Doppellinie; „continua“ im Schlüssel mit Nummer; Titel des Lesetexts entfällt, wenn er dem Blatttitel
+gleicht (`hbTitelGleich`); Absätze mit einfachem Zeilenumbruch je Block als Absätze (`lesetextTeile`, gilt auch in der App);
+Prüfliste ohne Etikett, das die Gruppenüberschrift wiederholt („Lingua“ unter „Lingua“); „(außerhalb der App)“/„(fuori dall’app)“ nicht auf
+Papier (`druckAuftrag`); Kopfzeile des Lösungs-Hörblatts „Hörverstehen · Lösungen“.
+
+**Inhalt.** `g-ecco3-verbi-pronominali-s3` q1 ordnete die Teile eines **deutschen** Satzes (DE→IT, verboten) → italienische Bedeutung
+„Significato: non ho avuto il coraggio di partire da sola.“ + Erklärung (sentirsela = avere il coraggio), nur Material des Pakets
+(Quelle `werkzeuge/grammatik/anno3/unita4.txt`). `g-daje-b1b2-047`: „Trovale“ bei bereits markierten Wörtern → „… parole o espressioni
+segnate … Scrivi al loro posto quella giusta.“
+
+**Test.** `druck.e2e.cjs`: Regelgruppe R38 (je Befund eine Prüfung: Satzanfang neben Linie einzeilig, Testzeilen ≥ 7,9 mm und nie dicht,
+Nummer vor jeder Schlüsselaufgabe/Fortsetzung, keine Seite nur mit Quellen, keine Zwischenüberschrift am Fuß, keine dreifache
+Einzelanweisung, Hinweis ≠ Auftrag und nicht doppelt, kein „Belegsatz“ auf fremdsprachigen Blättern, keine vollständigen Quellen im
+Kurzschlüssel, Niveaus sortiert, Lücken nummeriert, kein „index.html“/„%C3“/App-Verweis, Drill-Zeilen ≥ 8,5 mm, Wortliste ≤ 5 Spalten +
+Legende, Regelkasten-Paare einzeilig, keine Doppellinie, kein doppelter Titel, Notizlinien bis zum Seitenende). WP7 kennt Quellen je Blatt.
+P5-03 auch „⏎ -…“, „⏎ )“ und „( ⏎ https“. R7-Ausnahme `mx-8-blatt` (S. 7: Regelkasten mit Aufgabe 7 unteilbar).
