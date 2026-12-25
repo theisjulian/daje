@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-166",
- "title": "Informazioni al centro culturale",
+ "title": "Informazioni al centro culturale: situazioni",
  "language": "it",
  "level": "A2",
- "description": "Venire, sapere e i verbi modali · Informazioni al centro culturale · livello medio.",
+ "description": "Venire, sapere e i verbi modali · Informazioni al centro culturale: situazioni · livello medio.",
  "topics": [
   "Venire, sapere e i verbi modali",
   "Grammatik"
@@ -14,7 +14,7 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Eigene Übungssätze (daje): zehn kurze Situationen im Kulturzentrum, kein Lesetext. Build 26: ersetzt den Dialog, der auch in Kl. 9 (g-daje-202-081, -187) stand.",
    "rights": "own"
   }
  ],
@@ -46,71 +46,92 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Visitatore: Buongiorno, scusi, avrei bisogno di alcune informazioni sul corso di fotografia.\nAddetta: Mi dica. [[g1]] (cercare, presente) il corso del sabato o quello serale?\nVisitatore: Quello serale. Lavoro fino alle cinque e [[g2]] (potere, presente) arrivare qui alle sei.\nAddetta: Allora [[g3]] (andare, presente) bene. Le lezioni [[g4]] (cominciare, presente) alle diciotto e trenta.\nVisitatore: Quanto dura il corso?\nAddetta: Quattro settimane, con due incontri alla settimana. Ogni incontro dura un’ora e mezza.\nVisitatore: [[g5]] (dovere, presente) portare una macchina fotografica?\nAddetta: [[g6]] (potere, presente) usare anche il telefono. Guardi, nel programma [[g7]] (trovare, presente) tutte le informazioni.\nVisitatore: Grazie. E dove si svolgono le lezioni?\nAddetta: Nella sala al primo piano. Per favore, salga dalle scale a sinistra oppure prenda l’ascensore.\nVisitatore: [[g8]] (potere, presente) iscrivermi adesso?\nAddetta: Certo. Compili questo modulo e lo [[g9]] (consegnare, imperativo formale) alla reception. Non si preoccupi se non [[g10]] (conoscere, presente) ancora tutti i termini: il corso è per principianti.\nVisitatore: Bene, allora leggo il programma e torno fra poco.\nAddetta: Va bene. Siamo qui fino alle sette. Arrivederci!",
+   "prompt": "Al centro culturale: dieci situazioni diverse. Completa le frasi con il presente dei verbi tra parentesi.",
+   "promptHelp": "Im Kulturzentrum: zehn verschiedene Situationen. Ergänze die Sätze mit dem Präsens der Verben in Klammern.",
+   "text": "1. Un visitatore chiede all’addetta: «Scusi, [[g1]] (potere, io) avere il programma dei corsi?»\n2. L’addetta risponde: «Certo. Lei [[g2]] (volere) il corso del sabato o quello della sera?»\n3. Due ragazze chiedono: «Per il corso di fotografia [[g3]] (dovere, noi) portare una macchina fotografica?»\n4. L’addetta spiega: «No, [[g4]] (potere, voi) usare anche il telefono.»\n5. Un signore dice: «Oggi mia figlia [[g5]] (venire) con me alla lezione.»\n6. Una signora chiede: «[[g6]] (sapere, Lei) dov’è la sala al primo piano?»\n7. Un ragazzo chiede: «I miei amici [[g7]] (venire) alle sei: [[g8]] (potere, loro) entrare senza biglietto?»\n8. L’addetta dice a un gruppo: «Se [[g9]] (volere, voi) iscrivervi, compilate questo modulo.»\n9. Una studentessa dice: «Non [[g10]] (sapere, io) ancora tutti i termini, ma [[g11]] (volere, io) imparare.»\n10. Due studenti dicono: «Noi [[g12]] (venire) dal liceo qui vicino e non [[g13]] (sapere) a che ora chiude il centro.»",
    "gaps": [
     {
      "id": "g1",
-     "acceptedAnswers": [
-      "Cerca"
-     ]
-    },
-    {
-     "id": "g2",
      "acceptedAnswers": [
       "posso"
      ]
     },
     {
+     "id": "g2",
+     "acceptedAnswers": [
+      "vuole"
+     ]
+    },
+    {
      "id": "g3",
      "acceptedAnswers": [
-      "va"
+      "dobbiamo"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "cominciano"
+      "potete"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "Devo"
+      "viene"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "Può"
+      "Sa"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "trova"
+      "vengono"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "Posso"
+      "possono"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "consegni"
+      "volete"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "conosce"
+      "so"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "voglio"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "veniamo"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "sappiamo"
      ]
     }
-   ]
+   ],
+   "explanation": "potere: posso, puoi, può, possiamo, potete, possono · volere: voglio, vuoi, vuole, vogliamo, volete, vogliono · dovere: devo … dobbiamo … devono · venire: vengo, vieni, viene, veniamo, venite, vengono · sapere: so, sai, sa, sappiamo, sapete, sanno. Con «Lei» (forma di cortesia) il verbo va alla terza persona: «Lei vuole», «Sa dov’è …?».",
+   "explanationHelp": "Formen im Präsens (siehe oben). Bei der Höflichkeitsform „Lei“ steht das Verb in der 3. Person Singular: „Lei vuole“, „Sa dov’è …?“."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

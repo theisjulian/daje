@@ -106,15 +106,13 @@ function hbBody(q, t, sol) {
     case 'ordering':
       return seededOrder(q.items, q.id).map(it => `<div class="hb-o"><i class="bx num ${sol ? 'filled' : ''}">${sol ? q.items.findIndex(z => z.id === it.id) + 1 : ''}</i><span>${rich(it.text)}</span></div>`).join('');
     case 'gap_fill': {
-      let html = '', last = 0, n = 0;
-      for (const m of q.text.matchAll(GAP_MARK)) {
-        const g = q.gaps.find(v => v.id === m[1]);
-        html += esc(q.text.slice(last, m.index)) + `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(g.acceptedAnswers[0])}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
-        last = m.index + m[0].length;
-        n++;
-      }
+      // Build 26: **fett**/*kursiv* im Lückentext wie in der App (gapHTML: erst escapen, dann auszeichnen)
+      const html = gapHTML(q.text, id => {
+        const g = q.gaps.find(v => v.id === id);
+        return `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(g.acceptedAnswers[0])}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
+      });
       const bank = q.wordBank ? [...new Set([...q.gaps.map(g => g.acceptedAnswers[0]), ...(q.extraWords || [])])].sort((a, b) => a.localeCompare(b)) : [];
-      return `${bank.length ? `<div class="hb-bank">${bank.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : ''}<p class="hb-gap">${html}${esc(q.text.slice(last))}</p>`;
+      return `${bank.length ? `<div class="hb-bank">${bank.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : ''}<p class="hb-gap">${html}</p>`;
     }
     case 'true_false_ng':
       return `<div class="hb-tf">${[['true', t.T], ['false', t.F], ['not_given', t.NG]].map(([v, l]) => `<div class="hb-o ${sol && q.answer === v ? 'ok' : ''}"><i class="bx"></i><span>${esc(l)}</span></div>`).join('')}</div>`;

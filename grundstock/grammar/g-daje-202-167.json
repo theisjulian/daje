@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-167",
- "title": "Due compagni, un progetto",
+ "title": "Due compagni, un progetto: Wozniak e Jobs",
  "language": "it",
  "level": "A2",
- "description": "Testi e forme: ripasso · Due compagni, un progetto · livello medio.",
+ "description": "Testi e forme: ripasso · Due compagni, un progetto: Wozniak e Jobs · livello medio.",
  "topics": [
   "Testi e forme: ripasso",
   "Grammatik"
@@ -14,13 +14,26 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben, Lösungen, Zusatzwörter und Worthilfen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Steve Wozniak“, Wikipedia (it.wikipedia.org), Version 150343069 vom 24. April 2026: https://it.wikipedia.org/w/index.php?title=Steve_Wozniak&oldid=150343069, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Steve_Wozniak&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Abschnitte „Biografia“, „Fondazione di Apple“ (u. a. rund 1300 Dollar, Prototyp bei Hewlett-Packard statt in der Garage, 1. April 1976, Apple I für 666,66 Dollar, The Byte Shop) und „Declino in Apple“ (1985, später Lehrtätigkeit); gekürzt, einfachere Sätze im presente und passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 26: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "url": "https://it.wikipedia.org/w/index.php?title=Steve_Wozniak&oldid=150343069",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Steve_Wozniak&oldid=150343069",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Steve Wozniak",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-04-24"
+   }
   }
  ],
  "estimatedMinutes": 15,
  "catalog": {
-  "origin": "own",
+  "origin": "textbook",
   "cefr": "A2",
   "foreignLanguageNo": 3,
   "textbook": {
@@ -46,13 +59,13 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Alcune parole si usano più volte. Due parole non servono.",
-   "text": "[[g1]] e Sami lavoriamo allo stesso giornale, ma affrontiamo i compiti in modo diverso. Io preparo una lista [[g2]] di cominciare; [[g3]] preferisce discutere le idee ad alta voce. [[g4]] [[g5]] siedo davanti al computer, voglio sapere [[g6]] testo devo scrivere. Sami, [[g7]], apre [[g8]] pagine, prende appunti e trova collegamenti inattesi. [[g9]] mi sorprende con una proposta molto [[g10]] che risolve un problema. Io [[g11]] ricordo le scadenze e [[g12]] mi aiuta a non fermarmi al primo errore.\nDurante le interviste, io mi occupo delle domande e lui registra. Mi preoccupo se una risposta è troppo breve; Sami mi suggerisce di aspettare e ascoltare. Spesso l’intervistato continua da solo. Quando rileggo il testo, mi accorgo di nuovi dettagli. A lui interessa soprattutto il ritmo del racconto, a me la chiarezza delle informazioni. Non siamo sempre d’accordo. Se una frase non funziona, la leggiamo a un terzo compagno e chiediamo che cosa capisce. Così la discussione non diventa una gara tra noi.\nFuori dalla redazione abbiamo interessi diversi, ma questo rende il lavoro più ricco. Sami conosce molti musicisti; io seguo le attività della biblioteca. Ci scambiamo notizie e scegliamo insieme che cosa raccontare. Non devo diventare come lui e lui non deve diventare come me. Dobbiamo soltanto imparare a usare bene le nostre differenze.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.\nParole utili: le basi = die Grundlagen · l’elettronica = die Elektronik · la stazione radio amatoriale = die Amateurfunkstation · il presidente = der Präsident · le riunioni = die Treffen · ha convinto = hat überzeugt · trasformare = verwandeln · i pezzi = die Bauteile · la calcolatrice = der Taschenrechner · il minibus = der Kleinbus · hanno raccolto = haben gesammelt · i dollari = die Dollar · i locali = die Räume · hanno fondato = haben gegründet · la zona = die Gegend · gli affari = die Geschäfte",
+   "text": "Steve Wozniak è nato a San Jose, in California. Suo padre [[g1]] ha insegnato le basi della matematica e dell’elettronica. A undici anni Wozniak ha costruito la sua [[g2]] stazione radio amatoriale; a tredici anni è diventato presidente del club di elettronica di Sunnyvale.\nNel 1975 ha lasciato l’università e ha trovato lavoro alla Hewlett-Packard. Nel tempo libero ha cominciato a costruire un personal computer: per [[g3]] il progetto è stato solo un hobby. In quel periodo è andato alle riunioni dell’Homebrew Computer Club [[g4]] a Steve Jobs, un suo vecchio amico. Jobs, cinque anni [[g5]] giovane, ha convinto l’amico a trasformare il suo hobby in un lavoro.\nPer comprare i pezzi del computer i due hanno venduto alcune cose: Wozniak la sua calcolatrice, Jobs il suo minibus Volkswagen. [[g6]] hanno raccolto circa 1300 dollari. Più tardi qualcuno ha raccontato che hanno costruito il primo computer nel garage dei genitori di Jobs, [[g7]] non è vero: l’hanno costruito nei locali della Hewlett-Packard.\nIl 1º aprile 1976 Wozniak e Jobs hanno fondato la Apple. Hanno venduto il [[g8]] primo computer, l’Apple I, a 666,66 dollari. I primi computer [[g9]] ha comprati un negozio della zona, The Byte Shop.\nNel 1985 Wozniak ha lasciato la Apple. [[g10]] ha deciso di lasciare gli affari e ha cominciato a insegnare.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "Io"
+      "gli"
      ]
     },
     {
@@ -70,64 +83,56 @@
     {
      "id": "g4",
      "acceptedAnswers": [
-      "Quando"
+      "insieme"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "mi"
+      "più"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "quale"
+      "Così",
+      "Cosi"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "invece"
+      "ma"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "molte"
+      "loro"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "Qualche volta"
+      "li"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "semplice"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "gli"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "lui"
+      "Poi",
+      "Dopo"
      ]
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Manche Wörter brauchst du mehrmals. Zwei Wörter brauchst du nicht.",
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
    "extraWords": [
-    "molti",
-    "dopo"
-   ]
+    "le",
+    "meno"
+   ],
+   "explanation": "Pronomi: «gli» (a lui) ha insegnato; «per lui»; «I primi computer li ha comprati» (li = i computer, maschile plurale; per questo «comprati»). «Jobs, cinque anni più giovane»: Jobs è il più giovane dei due. «Così» = in questo modo; «ma» introduce il contrario.",
+   "explanationHelp": "Pronomen: „gli“ (= ihm), „per lui“, „li“ (= die Computer, männlich Plural, deshalb „comprati“). Jobs war fünf Jahre jünger („più giovane“). „Così“ = auf diese Weise, „ma“ = aber."
   }
  ],
  "reviewStatus": "unchecked"

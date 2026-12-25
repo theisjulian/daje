@@ -15950,3 +15950,9 @@ html.is-beamer { scroll-padding-top: 76px; }
 /* N25-14: Buchstaben-Chips brechen auch im Handy-Streifen um (zehn Buchstaben passen in zwei Zeilen), nichts rechts außerhalb */
 :root[data-skin] .lesson-page .word-bank.is-buchstaben.is-streifen { flex-wrap: wrap; overflow-x: visible; }
 .lesson-page .word-bank.is-buchstaben .wb-chip { min-width: 44px; padding: 0 12px; font-weight: 600; }
+
+/* ===== Build 26 · offen: benutzte Wörter im Wortkasten gesperrt ===== */
+.word-bank .wb-chip[aria-disabled='true'],
+.ix-blatt .blatt-wort[aria-disabled='true'] { cursor: not-allowed; pointer-events: auto; }
+.word-bank .wb-chip[aria-disabled='true']:hover,
+.ix-blatt .blatt-wort[aria-disabled='true']:hover { transform: none; box-shadow: none; }
