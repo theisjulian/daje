@@ -1698,3 +1698,42 @@ Netz im Test: toter Proxy (bypass 127.0.0.1) + `serviceWorkers: 'block'`.
 
 **Runde 4 (offen):** Schlüssel für Wortlisten-Test (Lösungsblatt); Einzelansicht/Schulleitung in weiteren Sprachen; Word-Export am echten
 Word prüfen; Anfangsseiten bei unteilbaren Zuordnungen (m-kl12-loes S.1 65 %); Testfassung der Wortliste ggf. enger (37 Zeilen auf 1 Seite).
+
+### 7k-b34-druck · Build 34: Druck, Runde 4 von 4 – Korrektur nach der unabhängigen Prüfung (P4-01 … P4-29) (25.12.2026)
+
+**Schriften (P4-03).** Blätter nutzen statische Schnitte `'Inter Druck'` und `'Lora Druck'` (400/600, je normal und kursiv; @fontsource,
+OFL, unverändert – Lora hat einen reservierten Namen, darum keine eigenen Instanzen) in `dist/assets/fonts/*-latin-*.woff2`. Chrome bettet sie
+als TrueType ein; vorher Variable Fonts → Type 3 (unscharf in manchen Viewern). Die App selbst behält ihre Schriften. `dlgShow` lädt nur die
+Schnitte der gewählten Gestaltung und baut danach neu auf. Zeichen, die den Schnitten fehlen (→ † ↔ ≈ ✓ ✗), setzt `druckZeichen` als kleine SVG.
+Die Schriftdateien kommen über `versionen.json` automatisch in den Offline-Speicher.
+**Typografie (P4-01, P4-15, P4-22).** Tabellenziffern nur an Zahlen (`.zn, .hb-pts, .doc-pn, .n, .kn …`), Fließtext proportional; `druckTypo()`
+setzt geschützte Leerzeichen zwischen Zahl und Einheit, typografische Apostrophe und Anführungszeichen je Sprache («» it/fr/es, „“ de, “” en).
+**Sprache (P4-02).** `lang` am Blatt (Sprache der Oberfläche), `lang="it"` (bzw. Textsprache) an Aufgaben, Lesetexten, Titeln, CILS; deutsche
+Aufträge `lang="de"`. Die italienischen Trennmuster in Chrome (Windows/Linux) trennen falsch („ent-rato“, „bigli-etto“) → italienischer Text im Druck
+**ohne automatische Trennung** (Flattersatz). Deutsch weiter mit Trennung.
+**Umbrüche (P4-04, P4-06).** Fortsetzung einer geteilten Aufgabe beginnt mit Nummer + „Fortsetzung/continua“ (`hbContMark`); Schreiblinien zu
+einem Text tragen Nummer + „Deine Antwort/La tua risposta“. Schreibaufgaben werden lieber um höchstens 25 % gekürzt als geteilt; kurze
+Schreibaufträge (≤ 8 Linien) bleiben ganz; nie eine Seite mit nackten Linien. Mappen mit mehreren Blättern: je Blatt eigener Kopf mit
+Namensfeld, Seitenzahl „Blatt k · Seite i von N_k“, Lauf-Kopf „Titel · Blatt k“; der Schlüssel läuft ohne erzwungenen Umbruch durch.
+**Teil B / Punkte (P4-05, P4-23, P4-24).** B.1/B.2/B.3 als Nummer, Gewicht in % statt Punkten; Kolloquium ohne Punkte. Offene Aufgaben:
+Punkte aus `q.points`, sonst aus „N frasi/domande“, sonst aus Linienzahl (2–6). Lange Texte (> 150 Wörter) → Hinweis „Schreibe deinen Text auf
+Linienpapier“ + 6 Linien „Notizen“. Gleicher Auftrag in Teilaufgaben nur einmal (`.hb-qh.same`, mit Punkten in eigener Zeile).
+**Schlüssel/Lösungen (P4-11, P4-26).** Kurze offene Antworten im Schlüssel gesammelt in einer Zeile (`hbKeyLiKurz`); Lösungsfassung bei
+Auswahlaufgaben nur mit der richtigen Option.
+**Wortliste (P4-07).** Spaltenbreiten einmal aus dem Inhalt gemessen (nie schmaler als das längste Wort, Rest nach Textmenge) und als
+`<colgroup>` mit `table-layout: fixed` auf jede Seite übernommen; Testfassung: Schreibspalte 55 %, mind. 60 mm, nur eine Linie je Zeile.
+Lernfassung heißt jetzt „Zum Lernen und als Lösung zum Test“ (i18n `rows_b34druck.py`).
+**Inhalt (P4-09, P4-10, P4-17, P4-27).** Keine internen Vermerke/Pfade im Druck (Schulleitungsblatt verweist auf „Datenschutzerklärung,
+theisapps.de/datenschutz.html“); keine Verlagsnamen – Video-Quellen neutral „Video «Titel» · YouTube · Link“; Kasten „Tipp/Consigli“ bei
+Prüfungsformaten; Einzelansicht nennt „Gezeigt werden nur falsche und offene Antworten“. QR zu Hörtexten auf Aufgabenblatt und CILS.
+**Word (P4-14).** Leerzeichen nach Nummern, Punkte „(8 P.)“, Kästchen nicht umbrechend, Schreiblinien als Tabelle, Überschriften in Druckschrift.
+
+**Test.** `druck.e2e.cjs` neue Regeln P4-01 (Ziffern/Wortabstand), P4-02 (lang, keine Trennung im Italienischen, PDF ohne „ent-rato“),
+P4-03 (keine Type-3-Schrift), P4-04 (Fortsetzungsmarke, ≥ 3 Linien je Seite), P4-06 (Blattkopf, Seitenzahl je Blatt), P4-07 (Spalten auf allen
+Seiten gleich, Schreibspalte ≥ 60 mm), Pkt (Punkte überdecken nie Tabellen/Optionen). Ergebnis: 64/64; R7-Ausnahme `m-5` begründet.
+Prüfer-Matrix (167 Fälle, Werkzeug in scratchpad/druck5/tools): 162/167 ohne Befund, Rest weich (R7, begründet: Lesetext-Seiten vor Teil B,
+letzte Seite eines Kurzschlüssels).
+
+**Offen (Inhaber/Gerät):** iPhone/iPad-Druck am echten Gerät; Word-Export in echtem Word; zehn Hörtexte sind für Schüler ausgeblendet
+(listeningHiddenForLearners), Druck nur durch Lehrkräfte – bewusst so?; Verlagskanäle in Video-Quellen werden weggelassen (rechtlich ok?);
+KI-Hinweis in CILS-Fassungen bleibt.

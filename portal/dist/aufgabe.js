@@ -1921,10 +1921,10 @@ const klDruckZeile = ([t, b]) => `<li class="kl-dz"><b>${esc(t)}</b><div>${Strin
 function klSchuleDruck() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   docCurrent = { kind: 'schule' };
-  const paper = `<div class="hb kl-druck" data-l="de" data-name=""><header class="hb-top"><b>daje · Klassensitzungen</b><span>Information</span></header>
+  const paper = `<div class="hb kl-druck" lang="de" data-l="de" data-name=""><header class="hb-top"><b>daje · Klassensitzungen</b><span>Information</span></header>
     <h1>Informationen für Schulleitung und Datenschutz</h1>
     <ol class="hb-list"><li class="hb-note kl-dz-intro">Was daje bei Klassensitzungen verarbeitet – so, wie es die App heute tut. Keine Rechtsauskunft; bitte mit der Schulleitung bzw. der oder dem Datenschutzbeauftragten klären, ob die Schule daje freigibt.</li>${KL_SCHULE.map(klDruckZeile).join('')}</ol>
-    <footer class="hb-src"><p>Stand: ${esc(new Date().toLocaleDateString('de-DE'))} · ausführlich: uebergabe/DATENSCHUTZ-SCHULE.md · Kontakt: hallo@theisapps.de</p></footer>
+    <footer class="hb-src"><p>Stand: ${esc(new Date().toLocaleDateString('de-DE'))} · ausführlich: Datenschutzerklärung, ${esc(String(typeof LEGAL !== 'undefined' && LEGAL.datenschutz ? LEGAL.datenschutz : 'https://theisapps.de/datenschutz.html').replace(/^https:\/\//, ''))} · Kontakt: hallo@theisapps.de</p></footer>
     ${docFooter()}</div>`;
   dlgShow({ title: 'Schulleitung und Datenschutz', side: dlgBlock('Gestaltung', dlgDesigns()), paper });
 }
@@ -1947,9 +1947,9 @@ function klSoloDruck() {
       return c.outerHTML;
     })
     .join('');
-  const paper = `<div class="hb kl-druck" data-l="de" data-name=""><header class="hb-top"><b>${esc(meta)}</b><span>Einzelansicht</span></header>
+  const paper = `<div class="hb kl-druck" lang="de" data-l="de" data-name=""><header class="hb-top"><b>${esc(meta)}</b><span>Einzelansicht</span></header>
     <h1>${esc(name)}</h1>
-    <ol class="hb-list"><li class="hb-note kl-dz-intro">${esc(sum)} · Nur diese Person: keine anderen Namen, keine Werte der Klasse, kein Vergleich.</li>${tasks}</ol>
+    <ol class="hb-list"><li class="hb-note kl-dz-intro">${esc(sum)} · Gezeigt werden nur falsche und offene Antworten. · Nur diese Person: keine anderen Namen, keine Werte der Klasse, kein Vergleich.</li>${tasks}</ol>
     <footer class="hb-src"><p>Beobachtete Antworten dieser Sitzung, keine Note und keine Leistungsdiagnose.</p></footer>
     ${docFooter()}</div>`;
   dlgShow({ title: name ? 'Einzelansicht · ' + name : 'Einzelansicht', side: dlgBlock('Gestaltung', dlgDesigns()), paper });

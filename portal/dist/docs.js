@@ -60,7 +60,7 @@ function docCell(w, k, layout) {
     case 'target':
       return `<td class="t">${esc(w.target)}</td>`;
     case 'de':
-      return `<td>${esc(w.translations.join(' / '))}</td>`;
+      return `<td lang="de">${esc(w.translations.join(' / '))}</td>`;
     case 'image':
       return `<td class="img">${w.image ? `<img src="${esc(w.image)}" alt="">` : ''}</td>`;
     case 'related':
@@ -91,10 +91,12 @@ function vocabDocHTML(x) {
     .join('');
   const test = layout !== 'list';
   const meta = [portalLang(x.language), x.level && x.level !== 'A1' ? x.level : '', `${x.entries.length} Einträge`].filter(Boolean).join(' · ');
-  return `<header class="hb-top"><b>${esc(meta)}</b><span>${test ? 'Test' : 'Wortliste'}</span></header>
-  <h1>${esc(x.title.replace(/^Wortschatz · /, ''))}</h1>
-  ${test ? '<div class="hb-id"><span>Name</span><span>Klasse</span><span>Datum</span></div>' : ''}
-  <table class="doc-table${test ? ' doc-test' : ''}${order.length > 3 ? ' many' : ''}" data-name="${test ? 'Name' : ''}"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
+  // Build 34 · Druck (P4-02/P4-07): Sprache je Spalte (Deutsch „de“, sonst Zielsprache); Spaltenbreiten setzt dlgPaginate
+  // einmal für alle Seiten (colgroup), die Schreibspalte der Testfassung bekommt 55 %.
+  return `<header class="hb-top" lang="de"><b>${esc(meta)}</b><span>${test ? 'Test' : 'Wortliste'}</span></header>
+  <h1 lang="${esc(x.language || 'it')}">${esc(x.title.replace(/^Wortschatz · /, ''))}</h1>
+  ${test ? '<div class="hb-id" lang="de"><span>Name</span><span>Klasse</span><span>Datum</span></div>' : ''}
+  <table class="doc-table${test ? ' doc-test' : ''}${order.length > 3 ? ' many' : ''}" lang="${esc(x.language || 'it')}" data-name="${test ? 'Name' : ''}" data-cols="${esc(order.map(([k]) => k).join(' '))}"><thead lang="de"><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
   ${docFooter()}`;
 }
 let docCurrent = null;
@@ -131,8 +133,18 @@ function docWordHTML() {
     const mm = parseFloat(n.style.minWidth) || 30;
     rep(n, t ? `<u>${esc(t)}</u>` : '_'.repeat(Math.max(6, Math.round(mm / 2.4))));
   });
-  q('i.bx').forEach(n => rep(n, n.classList.contains('num') ? `[${n.textContent.trim() || '\u2002\u2002'}] ` : n.classList.contains('on') || n.closest('.hb-o.ok') ? '☒ ' : '☐ '));
-  q('.hb-line').forEach(n => rep(n, '<p class="wl">&nbsp;</p>'));
+  q('i.bx').forEach(n => rep(n, n.classList.contains('num') ? `<span class="nw">[${n.textContent.trim() || '\u00a0\u00a0'}]</span> ` : n.classList.contains('on') || n.closest('.hb-o.ok') ? '☒ ' : '☐ '));
+  // Build 34 · Druck (P4-14g): Schreiblinien als Tabelle mit Unterkante (Absatzrahmen zeigen Word/LibreOffice nicht verlässlich)
+  q('.hb-line').forEach(n => {
+    if (n.previousElementSibling?.matches('.hb-line')) return;
+    let k = 0;
+    for (let e = n; e && e.matches('.hb-line'); e = e.nextElementSibling) k++;
+    n.insertAdjacentHTML('beforebegin', `<table class="wl">${'<tr><td>&nbsp;</td></tr>'.repeat(k)}</table>`);
+  });
+  q('.hb-line').forEach(n => n.remove());
+  // P4-14a: Nummern mit Abstand zum Text („1 Oggi …“, nicht „1Oggi …“)
+  q('.hb-sc-row > b, .hb-o > span > b:first-child, .hb-exn').forEach(n => n.insertAdjacentHTML('beforeend', '&ensp;'));
+  q('.hb-qh-lines, .hb-qh-cont').forEach(n => n.remove());
   q('.hb-id').forEach(n => rep(n, `<p class="id">${[...n.children].map(c => esc(c.textContent) + ': ' + '_'.repeat(c === n.firstElementChild ? 28 : 14)).join('&emsp;')}</p>`));
   q('.hb-top').forEach(n => rep(n, `<p class="top">${[...n.children].map(c => esc(c.textContent)).join(' · ')}</p>`));
   q('.hb-ex-title').forEach(n => {
@@ -142,9 +154,12 @@ function docWordHTML() {
     rep(n, `<h2>${no ? esc(no) + '&emsp;' : ''}${esc(n.textContent.trim())}${sub ? ` <span class="sub">· ${esc(sub)}</span>` : ''}</h2>`);
   });
   q('.hb-phase:not(.hb-ex-title)').forEach(n => rep(n, `<h3>${esc(n.textContent.trim())}</h3>`));
+  // P4-14b: Punkte als „(8 P.)“ bzw. „(8 pt.)“ statt „(/ 8)“; Teil B bleibt „(30 %)“
+  const PL = { de: 'P.', it: 'pt.', en: 'pts', fr: 'pts', es: 'ptos' }[box.querySelector('.hb')?.dataset.l || 'de'] || 'P.';
+  const ptsTxt = t => esc(t.trim().replace(/^\/\s*(\d+)$/, `$1 ${PL}`)).replace(/ /g, '&nbsp;');
   q('.hb-qh').forEach(n => {
     const pts = n.querySelector('.hb-pts');
-    if (pts) n.querySelector('.hb-p')?.insertAdjacentHTML('beforeend', ` <span class="pts">(${esc(pts.textContent.trim()).replace(/ /g, '&nbsp;')})</span>`), pts.remove();
+    if (pts) n.querySelector('.hb-p')?.insertAdjacentHTML('beforeend', ` <span class="pts">(${ptsTxt(pts.textContent)})</span>`), pts.remove();
   });
   q('.hb-kq').forEach(n => {
     const pts = n.querySelector(':scope > .hb-pts');
@@ -158,7 +173,7 @@ function docWordHTML() {
     const rows = Array.from({ length: Math.max(L.length, R.length) }, (_, i) => {
       const l = L[i], r = R[i];
       const cell = x => (x ? `<b>${esc(x.querySelector('b')?.textContent || '')}</b>&ensp;${x.querySelector('span')?.innerHTML || ''}` : '');
-      const box = l ? `[${esc(l.querySelector('em')?.textContent.trim() || '') || '\u2002\u2002'}]` : '';
+      const box = l ? `<span class="nw">[${esc(l.querySelector('em')?.textContent.trim() || '') || '\u00a0\u00a0\u00a0'}]</span>` : '';
       return `<tr><td>${cell(l)}</td><td class="c">${box}</td><td>${cell(r)}</td></tr>`;
     });
     rep(n, `<table class="m">${rows.join('')}</table>`);
@@ -189,19 +204,22 @@ function docWordHTML() {
 }
 function docWordFile() {
   const body = docWordHTML();
-  const fam = (getComputedStyle($('teaching-print').querySelector('.paper') || document.body).fontFamily || 'Arial').replace(/"/g, "'");
+  const fam = (getComputedStyle($('teaching-print').querySelector('.paper') || document.body).fontFamily || 'Arial').replace(/"/g, "'").replace(/'(Inter|Lora) Druck'/g, '$1');
   const wf = /Lora|serif/i.test(fam) ? `${fam.split(',')[0]}, Georgia, 'Times New Roman', serif` : `${fam.split(',')[0]}, Arial, Helvetica, sans-serif`;
   const css = `@page{size:21cm 29.7cm;margin:1.4cm 1.5cm 1.4cm 2cm}body{font-family:${wf};font-size:11pt;line-height:1.4;color:#111}
 p{margin:0 0 6pt}.top{font-size:8pt;color:#555;border-bottom:.5pt solid #999;padding-bottom:3pt;margin-bottom:10pt}
+h1,h2,h3,h4{font-family:${wf};color:#000}
 h1{font-size:20pt;margin:0 0 10pt;font-weight:bold}h2{font-size:12pt;margin:16pt 0 6pt;padding-bottom:2pt;border-bottom:.75pt solid #111}h3{font-size:11pt;margin:8pt 0 4pt}
+.nw{white-space:nowrap}table.wl{margin:2pt 0 8pt}table.wl td{border:0;border-bottom:.5pt solid #777;height:22pt;padding:0}td.c{white-space:nowrap}
 .sub{font-size:8pt;font-weight:normal;color:#555}.id{margin:0 0 12pt;font-size:9pt}.pts{font-size:8pt;font-weight:normal;color:#555}
 .hb-qh{font-weight:bold;margin:10pt 0 4pt}.hb-note,.hb-hint{font-size:9pt;color:#555}.bank{border:.75pt solid #111;padding:4pt 6pt}
 .wl{border-bottom:.5pt solid #777;margin:0;line-height:22pt}.hb-o{margin:0 0 2pt}
-table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}table.m td{border:0;padding:1pt 6pt}table.m td.c{width:12mm;text-align:center}th{text-align:left;font-size:9pt;border-bottom:1pt solid #111;padding:3pt 6pt}td{border-bottom:.5pt solid #999;padding:3pt 6pt;vertical-align:top}td.blank{height:18pt}
+table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}table.m td{border:0;padding:1pt 6pt}table.m td.c{width:12mm;text-align:center}th{text-align:left;font-size:9pt;border-bottom:1pt solid #111;padding:3pt 6pt}td{border-bottom:.5pt solid #999;padding:3pt 6pt;vertical-align:top}td.blank{height:18pt;border-bottom:.75pt solid #000}
 .hb-kq{margin:0 0 6pt}.hb-kt{font-weight:bold}.kn{font-size:8pt;color:#555}.hb-mark{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555}
 .hb-src{border-top:.5pt solid #999;margin-top:16pt;padding-top:4pt;font-size:8pt;color:#333}.foot{margin-top:18pt;font-size:8pt;color:#555}a{color:inherit;text-decoration:none}.hb-kt{display:inline}`;
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Dokument</title><style>${css}</style></head><body>${body}</body></html>`;
-  const title = (Object.assign(document.createElement('div'), { innerHTML: body }).querySelector('h1')?.textContent || 'Dokument').replace(/[^\p{L}\p{N} _-]+/gu, '').trim().slice(0, 60) || 'Dokument';
+  // P4-14f: Dateiname ohne doppelte Leerzeichen
+  const title = (Object.assign(document.createElement('div'), { innerHTML: body }).querySelector('h1')?.textContent || 'Dokument').replace(/[^\p{L}\p{N} _-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60).trim() || 'Dokument';
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff', html], { type: 'application/msword' }));
   a.download = title + '.doc';

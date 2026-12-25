@@ -17683,3 +17683,213 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
     }
   }
 }
+
+/* ===== Build 34 · Druck Runde 4 (7k-b34-druck: P4-01 … P4-29 aus druck4/bericht.md) =====
+   Statische Druckschriften (P4-03): Inter und Lora als feste Schnitte 400/600 (+ Kursiv 400) aus @fontsource (OFL 1.1,
+   unverändert). Chrome bettet sie als TrueType ein (vorher Variable Fonts → Type 3). Eigene Familiennamen „Inter Druck“ und
+   „Lora Druck“, nur in den Blättern benutzt – die App selbst behält ihre Schriften; geladen wird nur, was ein Blatt zeigt. */
+@font-face {
+  font-family: 'Inter Druck';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/inter-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter Druck';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/inter-latin-400-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter Druck';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(assets/fonts/inter-latin-600-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter Druck';
+  font-style: italic;
+  font-weight: 600;
+  font-display: block;
+  src: url(assets/fonts/inter-latin-600-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lora Druck';
+  font-style: italic;
+  font-weight: 600;
+  font-display: block;
+  src: url(assets/fonts/lora-latin-600-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lora Druck';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/lora-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lora Druck';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/lora-latin-400-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lora Druck';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(assets/fonts/lora-latin-600-normal.woff2) format('woff2');
+}
+#teaching-print {
+  --p-f: 'Inter Druck', Arial, Helvetica, sans-serif;
+}
+/* P4-15: „Leicht lesbar“ ganz in Atkinson (auch Fuß, Hinweise, Quellen) */
+#teaching-print[data-design='leicht'] {
+  --p-f: Atkinson, 'Inter Druck', Arial, sans-serif;
+}
+#teaching-print[data-design='klassisch'] {
+  --p-ft: 'Lora Druck', Georgia, serif;
+  --p-fr: 'Lora Druck', Georgia, serif;
+}
+#teaching-print#teaching-print .paper .doc-foot {
+  font-family: var(--p-f);
+}
+/* P4-01: Ziffern gleicher Breite nur an Zahlenstellen – Loras „tnum“ ersetzte auch das Leerzeichen (Titel und Lesetext
+   wirkten gesperrt). Im Fließtext gelten die normalen (proportionalen) Ziffern. */
+#teaching-print#teaching-print .pages > .paper {
+  font-feature-settings: normal;
+}
+#teaching-print#teaching-print .paper :is(.zn, .hb-pts, .doc-pn, .hb-exn, .n, .kn, .qn, .abs-nr, .bx.num, .hb-m > b, .hb-r > b, .hb-sc-row > b, .hb-run-blatt) {
+  font-feature-settings: 'tnum' 1;
+}
+/* P4-21: lange Wörter im Titel mit Trennstrich (Sprache aus lang), nie ein einzelner Buchstabe allein */
+#teaching-print#teaching-print .paper :is(.hb > h1, .paper > h1) {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
+  text-wrap: balance;
+}
+#teaching-print#teaching-print .paper .hb-reading > p {
+  hyphenate-limit-chars: 6 3 3;
+}
+/* P4-04: Fortsetzung auf der Folgeseite – Nummer in der hängenden Spalte, „Fortsetzung“ 8 pt grau; ebenso „Deine Antwort“
+   über Schreiblinien nach einem Lesetext */
+#teaching-print#teaching-print .paper .hb-qh:is(.hb-qh-cont, .hb-qh-lines) {
+  display: block;
+  margin: 0 0 0.6mm;
+}
+#teaching-print#teaching-print .paper .hb-qh:is(.hb-qh-cont, .hb-qh-lines) .n {
+  line-height: var(--p-lh);
+}
+#teaching-print#teaching-print .paper .hb-fts {
+  display: block;
+  font-size: var(--p-meta);
+  line-height: calc(var(--p-task) * var(--p-lh));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-qh-cont .n {
+  color: var(--p-ink2);
+}
+/* P4-23: gleicher Auftrag in Teilaufgaben nur einmal – die Teilaufgabe zeigt Buchstabe und Inhalt */
+#teaching-print#teaching-print .paper .hb-qh.same {
+  min-height: 0;
+  margin-bottom: 0;
+}
+#teaching-print#teaching-print .paper .hb-qh.same + * {
+  margin-top: 0;
+}
+/* P4-24: langer Text auf Linienpapier, auf dem Blatt Hinweis und Linien für Notizen */
+#teaching-print#teaching-print .paper .hb-paper {
+  margin: 0 0 1.5mm;
+  font-size: var(--p-small);
+  line-height: 1.4;
+  color: var(--p-ink);
+}
+#teaching-print#teaching-print .paper .hb-notes-h {
+  margin: 2.5mm 0 0;
+  font-size: var(--p-meta);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--p-ink2);
+}
+/* P4-05: Teil B – „B.1“ in der hängenden Spalte, Gewichtung rechts */
+#teaching-print#teaching-print .paper .hb-pts.hb-pct {
+  letter-spacing: 0;
+}
+/* P4-11: kurze Musterlösungen als Fließzeile im Schlüssel */
+#teaching-print#teaching-print .paper .hb-k > .kl:first-child {
+  margin-right: 1mm;
+}
+#teaching-print#teaching-print .paper .hb-kq-kurz .hb-k {
+  row-gap: 0.6mm;
+}
+/* P4-12: Tabellen zum Ausfüllen über die ganze Breite, jede Antwortzelle mit eigener Linie (Abstand zwischen den Spalten) */
+#teaching-print#teaching-print .paper table.hb-tbl {
+  width: 100%;
+  table-layout: fixed;
+}
+#teaching-print#teaching-print .paper table.hb-tbl :is(td, th) {
+  padding-right: 0;
+  padding-left: 0;
+}
+#teaching-print#teaching-print .paper table.hb-tbl :is(td, th):not(:last-child) {
+  padding-right: 4mm;
+}
+#teaching-print#teaching-print .paper table.hb-tbl td.blank {
+  min-width: 0;
+  border-bottom: 0;
+  background: linear-gradient(var(--p-ink), var(--p-ink)) left bottom / calc(100% - 4mm) 0.5pt no-repeat;
+}
+#teaching-print#teaching-print .paper table.hb-tbl td.blank:last-child {
+  background-size: 100% 0.5pt;
+}
+#teaching-print#teaching-print .paper table.hb-tbl td:not(.blank) {
+  border-bottom: 0;
+}
+#teaching-print#teaching-print .paper table.hb-tbl tbody tr {
+  border-bottom: 0.4pt solid var(--p-hair);
+}
+/* P4-07: Wortliste mit festen Spalten (gleiche Lage auf allen Seiten); Testfassung mit breiter Schreibspalte */
+#teaching-print#teaching-print .paper table.doc-table {
+  table-layout: fixed;
+}
+#teaching-print#teaching-print .paper table.doc-table td {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+#teaching-print#teaching-print .paper table.doc-table.many td.t {
+  width: auto;
+}
+#teaching-print#teaching-print .paper table.doc-table td.blank {
+  border-bottom: 0;
+  background: linear-gradient(var(--p-ink), var(--p-ink)) left bottom / calc(100% - 3mm) 0.5pt no-repeat;
+}
+#teaching-print#teaching-print .paper table.doc-table tr:has(td.blank) td {
+  vertical-align: bottom;
+}
+/* P4-07: Testfassung – nur die Schreiblinie (schwarz) je Zeile, keine zweite graue Linie darunter */
+#teaching-print#teaching-print .paper table.doc-table.doc-test td {
+  border-bottom: 0;
+}
+#teaching-print#teaching-print .paper table.doc-table.doc-test td.blank {
+  background-size: 100% 0.5pt;
+}
+/* P4-02: Die Silbentrennung für Italienisch in Chrome (Windows/Linux: Trennmuster hyph-it) trennt falsch („ent-rato“,
+   „bigli-etto“). Italienische Texte stehen im Flattersatz und brauchen keine Trennung – lieber ganze Wörter. */
+#teaching-print#teaching-print .pages .paper :lang(it):is(p, li, td, th, h1, h2, h3, div, span, b, i, em) {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  overflow-wrap: break-word;
+}
+/* P4-23: Teilaufgabe ohne wiederholten Auftrag, aber mit Punkten – eigene Zeile, damit die Punkte nie in eine Tabellenkopfzeile ragen */
+#teaching-print#teaching-print .paper .hb-qh.same.has-pts {
+  min-height: calc(var(--p-body) * 1.35);
+  margin-bottom: 1mm;
+}

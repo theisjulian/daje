@@ -122,6 +122,7 @@ const CASES = [
 // Build 33: begründete Ausnahmen von R7 (vordere Seite < 70 % bzw. letzte Seite < 20 %)
 const R7_AUSNAHMEN = {
   'm-kl12-loes': 'S.1 (65 %): danach folgt eine unteilbare Zuordnung mit 10 Paaren (Aufgabe 2), die nicht mehr passt',
+  'm-5': 'S.2 (69 %): danach Aufgabe 4 – Lesetext mit Wortliste und erster Tabelle bleiben zusammen (Text nie ohne Aufgabe)',
   'd-leicht-m5': 'S.2 (68 %): Lesetext mit Überschrift; geteilt bliebe er mit weniger als 3 Zeilen bzw. ohne bessere Füllung'
 };
 // Punkte: Summe der „/ n“ im Aufgabenblatt = Punkte im kurzen Schlüssel
@@ -159,7 +160,10 @@ function messen() {
   };
   const sizes = new Set(), weights = new Set();
   const texts = [];
-  const lbl = /^(?:Seite (\d+) von (\d+)|Pagina (\d+) di (\d+)|Page (\d+) (?:of|sur) (\d+)|Página (\d+) de (\d+))$/;
+  const lbl = /^(?:(?:Blatt|Foglio|Sheet|Fiche|Hoja) \d+ · )?(?:Seite (\d+) von (\d+)|Pagina (\d+) di (\d+)|Page (\d+) (?:of|sur) (\d+)|Página (\d+) de (\d+))$/;
+  // Build 34 (P4-06): Mappe mit mehreren Blättern im Aufgabenblatt – Zählung je Blatt („Blatt 2 · Seite 1 von 2“)
+  const blattNr = P.map(p => +(((p.querySelector('.doc-pn')?.textContent || '').match(/^(?:Blatt|Foglio|Sheet|Fiche|Hoja) (\d+) · /) || [])[1] || 0));
+  const soll = P.map((p, i) => (blattNr[i] ? [blattNr.slice(0, i + 1).filter(b => b === blattNr[i]).length, blattNr.filter(b => b === blattNr[i]).length] : [i + 1, P.length]));
   const fills = [];
   P.forEach((p, i) => {
     const n = i + 1;
@@ -180,7 +184,9 @@ function messen() {
       const pn = (foot.querySelector('.doc-pn')?.textContent || '').trim();
       const m = pn.match(lbl);
       const nums = m ? m.slice(1).filter(Boolean).map(Number) : [];
-      if (!m || nums[0] !== n || nums[1] !== P.length) bad('R3', `S.${n}: Seitenzahl „${pn}“`);
+      if (!m || nums[0] !== soll[i][0] || nums[1] !== soll[i][1]) bad('R3', `S.${n}: Seitenzahl „${pn}“`);
+      // P4-06: jede erste Seite eines Blatts (Aufgabenblatt) mit Kopf und Namensfeld
+      if (blattNr[i] && soll[i][0] === 1 && !p.querySelector('.hb-id')) bad('P4-06', `S.${n}: Blatt ${blattNr[i]} ohne Kopf mit Namensfeld`);
       // R2: Inhalt endet über dem Fuß, rechts innerhalb des Satzspiegels (15 mm), links ab 20 mm
       let maxB = 0;
       p.querySelectorAll('*').forEach(e => {
@@ -204,8 +210,21 @@ function messen() {
     const grossRegel = last && last.matches('.hb-rule') && last.getBoundingClientRect().height > 0.4 * 272 * MM && units.length > 0 && p !== P[P.length - 1];
     if (last && !grossRegel && last.matches('.hb-phase, .hb-ex-title, .hb-auftrag, .hb-textref, .hb-note, .hb-rule, tr.doc-sec')) bad('R5', `S.${n}: endet mit ${last.className || 'Abschnitt'} „${last.textContent.trim().slice(0, 40)}“`);
     // Namensfeld ab Seite 2 (nur Aufgabenblatt)
-    if (n > 1 && p.querySelector('.hb') && p.querySelector('.hb').dataset.name && !p.querySelector('.hb-run-name')) bad('Name', `S.${n}: kein Namensfeld`);
-    if (n > 1 && p.querySelector('.hb') && !p.querySelector('.hb-run')) bad('R3', `S.${n}: kein laufender Kopf`);
+    if (n > 1 && p.querySelector('.hb') && p.querySelector('.hb').dataset.name && !p.querySelector('.hb-run-name, .hb-id')) bad('Name', `S.${n}: kein Namensfeld`);
+    if (n > 1 && p.querySelector('.hb') && !p.querySelector('.hb-run, .hb-id')) bad('R3', `S.${n}: kein laufender Kopf`);
+    // Build 34 (P4-04): Eine Fortsetzung oben auf der Seite trägt Nummer und „Fortsetzung“; Schreiblinien nie unter 3 Linien je Teil
+    const erste = p.querySelector('.hb-list > li');
+    if (erste && erste.matches('.hb-q-cont') && !erste.querySelector(':scope > .hb-qh-cont .n')) bad('P4-04', `S.${n}: Fortsetzung ohne Marke „${erste.textContent.trim().slice(0, 30)}“`);
+    if (erste && erste.matches('.hb-schreiblinien:not(.hb-q-cont)') && !erste.querySelector(':scope > .hb-qh-lines .n')) bad('P4-04', `S.${n}: Schreiblinien ohne Nummer`);
+    p.querySelectorAll('.hb-q-cont').forEach(c => {
+      const k = c.querySelectorAll(':scope > .hb-line').length;
+      if (k && k < 3) bad('P4-04', `S.${n}: Fortsetzung mit ${k} Schreiblinien`);
+    });
+    const letzte = [...p.querySelectorAll('.hb-list > li')].pop();
+    if (letzte && P[i + 1] && P[i + 1].querySelector('.hb-list > li.hb-q-cont:first-child > .hb-line')) {
+      const k = letzte.querySelectorAll(':scope > .hb-line').length;
+      if (k < 3) bad('P4-04', `S.${n}: nur ${k} Schreiblinien vor dem Seitenwechsel`);
+    }
     // Texte: Größe, Gewicht, Farbe
     const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
     for (let t = w.nextNode(); t; t = w.nextNode()) {
@@ -234,6 +253,7 @@ function messen() {
     });
   });
   out.info.fill = fills;
+  out.info.pn = P.map(p => (p.querySelector('.doc-pn')?.textContent || '').trim());
   // R7: Füllgrad. Seiten 1…N−1 ≥ 70 % (Build 33: hart, begründete Ausnahmen in R7_AUSNAHMEN), letzte Seite ≥ 20 %.
   // Eine Seite vor einem neuen Blatt der Mappe gilt als letzte Seite dieses Blatts.
   const blattEnde = i => P[i + 1] && P[i + 1].querySelector('.hb-list > li.hb-sheet:first-child');
@@ -271,21 +291,21 @@ function messen() {
   if (vermerk) bad('WP7', `Vermerk in den Quellen: „${vermerk[0]}“`);
   // Build 33 · Punkte: „/ n“ rechts an jedem Auftrag; Summe für den Abgleich mit dem Schlüssel
   out.info.pts = 0;
-  document.querySelectorAll('#teaching-print .pages .hb-qh .hb-pts').forEach(e => (out.info.pts += +(e.textContent.match(/\d+/) || [0])[0]));
+  document.querySelectorAll('#teaching-print .pages .hb-qh .hb-pts:not(.hb-pct)').forEach(e => (out.info.pts += +(e.textContent.match(/\d+/) || [0])[0]));
   document.querySelectorAll('#teaching-print .pages .hb-qh').forEach(h => {
-    if (docState.points !== false && !h.querySelector('.hb-pts') && h.closest('.hb-list') && !h.closest('.cs-q.one')) bad('Pkt', `Auftrag ohne Punkte „${h.textContent.trim().slice(0, 30)}“`);
+    if (docState.points !== false && !h.querySelector('.hb-pts') && h.closest('.hb-list') && !h.closest('.cs-q.one') && !h.matches('.hb-qh-cont, .hb-qh-lines, .no-pts')) bad('Pkt', `Auftrag ohne Punkte „${h.textContent.trim().slice(0, 30)}“`);
   });
   // Build 33 · WP8: Schlüssel – Punkte je Zeile, Summe = Angabe unter dem Titel; Überschrift nie ohne erste Zeile
   const keyRows = [...document.querySelectorAll('#teaching-print .pages .hb-keylist > li.hb-kq')];
   if (keyRows.length) {
-    const sum = keyRows.reduce((a, li) => a + +((li.querySelector(':scope > .hb-pts')?.textContent || '').match(/\d+/) || [0])[0], 0);
-    const mark = +((document.querySelector('#teaching-print .pages .hb-mark')?.textContent || '').match(/(\d+)\s*$/) || [0, -1])[1];
+    const sum = keyRows.reduce((a, li) => a + +((li.querySelector(':scope > .hb-pts:not(.hb-pct)')?.textContent || '').match(/\d+/) || [0])[0], 0);
+    const mark = +((document.querySelector('#teaching-print .pages .hb-mark')?.textContent || '').match(/(\d+)\s*$/) || [0, 0])[1]; // ohne Punktzahl (nur Teil B in Prozent, Kolloquium): 0
     out.info.keyPts = sum;
     if (sum !== mark) bad('Pkt', `Schlüssel: Zeilen ${sum} Punkte, Kopf ${mark}`);
-    keyRows.forEach(li => !li.querySelector(':scope > .hb-pts') && bad('Pkt', `Schlüsselzeile ohne Punkte „${li.textContent.slice(0, 30)}“`));
+    keyRows.forEach(li => !li.querySelector(':scope > .hb-pts') && !li.matches('.no-pts') && !li.querySelector(':scope > .hb-qh-cont') && bad('Pkt', `Schlüsselzeile ohne Punkte „${li.textContent.slice(0, 30)}“`));
     P.forEach((p, i) => {
       const lis = [...p.querySelectorAll('.hb-keylist > li')];
-      lis.forEach((li, k) => li.matches('.hb-kth, .hb-phase') && !(lis[k + 1] && lis[k + 1].matches('.hb-kq')) && bad('WP8', `S.${i + 1}: Überschrift „${li.textContent.slice(0, 30)}“ ohne erste Schlüsselzeile`));
+      lis.forEach((li, k) => li.matches('.hb-kth, .hb-phase') && !(lis[k + 1] && lis[k + 1].matches('.hb-kq, .hb-kth')) && bad('WP8', `S.${i + 1}: Überschrift „${li.textContent.slice(0, 30)}“ ohne erste Schlüsselzeile`));
     });
   }
   // Build 33 · P3-01: Titelnummern in der Reihenfolge des Blatts, kein „(parte 1/2)“
@@ -305,7 +325,8 @@ function messen() {
   const all = texts.join(' ');
   out.text = all;
   // R11, R14: keine Arbeitsnotizen, keine Marke als Text
-  const notiz = all.match(/\bBuild \d+|noch nicht ermittelt|\bTODO\b|\bFIXME\b/);
+  // Build 34 (P4-09/P4-10): auch Prüfvermerke, Repo-Pfade und Verlagsnamen
+  const notiz = all.match(/\bBuild \d+|noch nicht ermittelt|\bTODO\b|\bFIXME\b|geprüft \d|daje verlinkt|Aufgaben von theis|KI-Unterstützung, redaktionell|uebergabe\/|\.md\b|Kanal und Originaltitel|Loescher|Editore|Zanichelli|Hueber|Klett|Cornelsen/);
   if (notiz) bad('R11', `interne Notiz „${notiz[0]}“: …${all.slice(Math.max(0, notiz.index - 40), notiz.index + 30)}…`);
   if (/theisapps(?!\.de)/i.test(all)) bad('R14', '„theisapps“ als Text (außer in Adressen …@theisapps.de)');
   const parte = all.match(/\((?:parte|Teil|part|partie) \d+\/\d+\)/);
@@ -380,6 +401,52 @@ function messen() {
       });
     });
     if (Math.floor(lines / 5) !== (want - 5) / 5) bad('R10', `${lines} Zeilen, aber Nummern bis ${want - 5}`);
+  });
+  // Build 34 (P4-01): normale Wortabstände – kein „tnum“ im Fließtext; Leerzeichen in Titel und Lesetext ≤ 0,34 em
+  if (getComputedStyle(P[0]).fontFeatureSettings !== 'normal') bad('P4-01', `Blatt mit font-feature-settings ${getComputedStyle(P[0]).fontFeatureSettings}`);
+  [...document.querySelectorAll('#teaching-print .pages :is(h1, .hb-reading > p, .hb-p)')].slice(0, 6).forEach(el => {
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+      const i = t.textContent.indexOf(' ', 1);
+      if (i < 1 || i >= t.textContent.length - 1) continue;
+      const rg = document.createRange();
+      rg.setStart(t, i);
+      rg.setEnd(t, i + 1);
+      const w = rg.getBoundingClientRect().width / parseFloat(getComputedStyle(t.parentElement).fontSize);
+      if (w > 0.34) bad('P4-01', `Leerzeichen ${w.toFixed(2)} em in ${el.tagName}.${el.className} „${t.textContent.slice(0, 24)}“`);
+      break;
+    }
+  });
+  // Build 34 (P4-02): Sprache am Blatt und an jedem Lesetext (Silbentrennung nach den Regeln der Textsprache)
+  const hb0 = document.querySelector('#teaching-print .pages .hb');
+  if (hb0 && !hb0.getAttribute('lang')) bad('P4-02', 'Blatt ohne lang');
+  document.querySelectorAll('#teaching-print .pages :is(.hb-reading, .hb-annot)').forEach(li => !li.getAttribute('lang') && bad('P4-02', `Lesetext ohne lang „${li.textContent.trim().slice(0, 30)}“`));
+  document.querySelectorAll('#teaching-print .pages .hb-list > li.hb-q').forEach(li => !li.closest('[lang]') && bad('P4-02', 'Aufgabe ohne Sprache'));
+  out.info.readLang = document.querySelector('#teaching-print .pages .hb-reading')?.getAttribute('lang') || '';
+  // Build 34 (P4-23): Punkte überdecken nie Inhalt (z. B. den Kopf einer Tabelle, wenn der Auftrag nicht wiederholt wird)
+  for (const pt of document.querySelectorAll('#teaching-print .pages .hb-pts')) {
+    const r = pt.getBoundingClientRect(); const li = pt.closest('li'); if (!li || !r.width) continue;
+    const hit = [...li.querySelectorAll('th, td, .hb-o, .hb-sc-row')].find(e => { if (e.contains(pt)) return false; const q = e.getBoundingClientRect(); return q.width && q.left < r.right - 0.5 && q.right > r.left + 0.5 && q.top < r.bottom - 2 && q.bottom > r.top + 2 && e.textContent.trim(); });
+    if (hit) bad('Pkt', `Punkte „${pt.textContent.trim()}“ überdecken <${hit.tagName.toLowerCase()}> „${hit.textContent.trim().slice(0, 20)}“`);
+  }
+  // Build 34 (P4-02): italienischer Text ohne automatische Trennung (Chrome-Trennmuster für Italienisch fehlerhaft)
+  const itAuto = [...document.querySelectorAll('#teaching-print .pages :lang(it):is(p, li, td, h1)')].find(e => getComputedStyle(e).hyphens === 'auto');
+  if (itAuto) bad('P4-02', `italienischer Text mit hyphens:auto: <${itAuto.tagName.toLowerCase()}> „${itAuto.textContent.trim().slice(0, 30)}“`);
+  // Build 34 (P4-07): Wortliste – Spalten auf allen Seiten an derselben Stelle; Schreibspalte der Testfassung ≥ 60 mm
+  const tabs = [...document.querySelectorAll('#teaching-print .pages table.doc-table')];
+  const colX = t => {
+    const row = [...t.tBodies[0].rows].find(r => r.cells.length > 1 && !r.matches('.doc-sec'));
+    const pl = t.closest('.paper').getBoundingClientRect().left;
+    return row ? [...row.cells].map(c => (c.getBoundingClientRect().left - pl) / MM) : [];
+  };
+  const x0 = tabs.length ? colX(tabs[0]) : [];
+  tabs.slice(1).forEach((t, i) => {
+    const xs = colX(t);
+    if (xs.length === x0.length && xs.some((x, k) => Math.abs(x - x0[k]) > 0.5)) bad('P4-07', `S.${i + 2}: Spalten bei ${xs.map(x => x.toFixed(1)).join('/')} mm statt ${x0.map(x => x.toFixed(1)).join('/')}`);
+  });
+  document.querySelectorAll('#teaching-print .pages table.doc-table td.blank').forEach(td => {
+    const w = td.getBoundingClientRect().width / MM;
+    if (w < 60) bad('P4-07', `Schreibspalte nur ${w.toFixed(1)} mm`);
   });
   // R12: QR mindestens 18 mm
   document.querySelectorAll('#teaching-print .pages :is(.hb-qr, .hb-session-qr) svg').forEach(s => {
@@ -488,11 +555,20 @@ function messen() {
         for (let k = 1; k <= n; k++) {
           const t = String(execFileSync('pdftotext', ['-f', String(k), '-l', String(k), '-layout', file, '-']));
           if (!/© 2026/.test(t)) (m.fail.R3 = m.fail.R3 || []).push(`PDF S.${k}: ohne © 2026`);
-          if (!new RegExp(`(Seite ${k} von ${n}|Pagina ${k} di ${n}|Page ${k} (of|sur) ${n}|Página ${k} de ${n})`).test(t)) (m.fail.R3 = m.fail.R3 || []).push(`PDF S.${k}: Seitenzahl fehlt`);
+          // Build 34 (P4-02): italienischer Text nicht nach deutschen Regeln getrennt („ent-rato“ statt „en-trato“):
+          // Konsonant + r/l (muta cum liquida) bleibt im Italienischen zusammen
+          if (m.info.readLang === 'it') {
+            const tr = t.match(/[a-zàèéìòù]*[bcdfgptv]-\n\s*[rl][aeiouàèéìòù][a-zàèéìòù]*/);
+            if (tr) (m.fail['P4-02'] = m.fail['P4-02'] || []).push(`PDF S.${k}: Trennung „${tr[0].replace(/\s+/g, ' ')}“`);
+          }
+          if (!t.replace(/\s+/g, ' ').includes((m.info.pn || [])[k - 1] || '§')) (m.fail.R3 = m.fail.R3 || []).push(`PDF S.${k}: Seitenzahl „${(m.info.pn || [])[k - 1]}“ fehlt`);
         }
       if (pdfFonts) {
         const f = String(execFileSync('pdffonts', [file])).split('\n').slice(2).map(l => l.split(/\s+/)[0]).filter(Boolean);
         const fremd = f.filter(x => !/Inter|Atkinson|Lora/i.test(x));
+        // Build 34 (P4-03): keine Type-3-Schriften (statische Schnitte → TrueType/CID)
+        const t3 = String(execFileSync('pdffonts', [file])).split('\n').slice(2).filter(l => /\bType 3\b/.test(l)).map(l => l.split(/\s+/)[0]);
+        if (t3.length) (m.fail['P4-03'] = m.fail['P4-03'] || []).push('Type 3: ' + [...new Set(t3)].join(', '));
         m.info.fonts = [...new Set(f.map(x => x.replace(/^[A-Z]{6}\+/, '')))];
         if (fremd.length) (m.fail.R15 = m.fail.R15 || []).push('fremde Schriften: ' + [...new Set(fremd)].join(', '));
       }
@@ -519,7 +595,7 @@ function messen() {
   const rows = [];
   const ruleStat = {};
   let failed = 0;
-  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3'];
+  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07'];
   const ptsOf = {};
   RULES.forEach(r => (ruleStat[r] = { ok: 0, fail: 0 }));
   const pagesOf = {};

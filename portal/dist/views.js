@@ -2446,13 +2446,22 @@ function lesetextNummeriert(x, worte) {
   if (worte < 200 || tags.includes('kolloquium')) return false;
   return g >= 12 || (g === 11 && tags.some(t => ['leseverstehen', 'sprachmittlung', 'scrittura'].includes(t)));
 }
+/* Build 34 · Druck (P4-18): Zwischenüberschrift eines Lesetexts – nur Fettdruck, oder kurz (bis 120 Zeichen), fett beginnend
+   und ohne zweiten Satz („**Fonte A** – dalla voce …“). Sie bekommt keine Absatznummer. */
+function lesetextKopf(p) {
+  p = String(p || '');
+  if (/^\*\*[^*\n]+\*\*$/.test(p)) return true;
+  if (!/^\*\*[^*\n]+\*\*/.test(p) || /\n/.test(p)) return false;
+  const t = plainRich(p);
+  return t.length <= 120 && !/[.!?…]\s+\S/.test(t) && !/[.!?]$/.test(t.trim());
+}
 function lesetextHTML(T, druck) {
   let n = 0;
   return T.teile
     .map(t => {
       if (t.annot) return `<div class="annot-box"><p class="annot-h"><b>${rich(t.annot)}</b></p><dl class="annot">${t.items.map(([k, v]) => `<div>${k ? `<dt>${rich(k)}</dt>` : ''}<dd>${rich(v)}</dd></div>`).join('')}</dl></div>`;
       // Zwischenüberschrift (nur Fettdruck) zählt nicht als Absatz
-      const head = /^\*\*[^*\n]+\*\*$/.test(t.p);
+      const head = lesetextKopf(t.p);
       if (!T.nummern || head) return `<p>${readingInline(t.p)}</p>`;
       n++;
       return `<p data-abs="${n}"><span class="abs-nr" aria-hidden="true">[${n}]</span> ${readingInline(t.p)}</p>`;
@@ -2466,7 +2475,7 @@ function belegAbsatz(x, text) {
   const T = lesetextTeile(x);
   if (!T.nummern) return text;
   const norm = s => plainRich(s).replace(/[’']/g, "'").replace(/\s+/g, ' ').toLowerCase();
-  const abs = T.teile.filter(t => t.p && !/^\*\*[^*\n]+\*\*$/.test(t.p)).map(t => norm(t.p));
+  const abs = T.teile.filter(t => t.p && !lesetextKopf(t.p)).map(t => norm(t.p));
   return text.replace(/«([^«»]{6,})»(?!\s*\[\d)/g, (m, zit) => {
     const z = norm(zit).replace(/\s*(?:\[…\]|…|\.\.\.)\s*/g, '\u0000').split('\u0000').filter(Boolean)[0] || '';
     const i = z.length >= 6 ? abs.findIndex(a => a.includes(z)) : -1;

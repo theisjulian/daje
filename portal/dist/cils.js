@@ -735,11 +735,13 @@ if (typeof document !== 'undefined') {
     const xs = ids.map(id => findTask(id)).filter(Boolean);
     if (!xs.length) return '<div class="hb"><p>Keine Übungen.</p></div>';
     const t = HB_TXT.it;
-    const de = instrFor('it') === 'de';
+    // Build 34 · Druck (P4-08): Eine Prüfungssimulation ist einsprachig italienisch (wie die CILS-Hefte) – die Wahl
+    // „Anweisungen auf Deutsch“ gilt hier nicht (sonst doppelte Aufträge, deutsche Zwischenzeilen und „Seite“).
+    const de = false;
     instrCtx = 'it';
     const Q = druckQuellen(xs, de ? 'de' : 'it');
     let total = 0;
-    xs.forEach(x => x.questions.forEach(q => (total += hbPoints(q))));
+    xs.forEach(x => x.questions.forEach(q => (total += hbPoints(q, x))));
     const body = xs
       .map(x => {
         const ty = DajeCILS.TYPES.find(y => x.catalog?.tags?.includes(y.id));
@@ -757,12 +759,12 @@ if (typeof document !== 'undefined') {
             n++;
             q = q.type === 'multiple_choice' ? { ...q, options: q.options.map(o => ({ ...o, text: o.text.replace(/^[A-O]\. /, '') })) } : q;
             // Build 33 · Druck (WP8): kurzer Schlüssel wie bei den Blättern (Fließzeile mit Indizes, Punkte rechts)
-            if (sol === 2) return hbKeyLi(q, t, n);
+            if (sol === 2) return hbKeyLi(q, t, n, '', x);
             const p = strip(q.prompt).trim();
             const one = x.questions.length === 1;
             // Build 32 · Druck: Aufgabe als eigene Einheit der Seitenaufteilung (wie im Arbeitsblatt)
-            const pts = hbPtsHTML(hbPoints(q));
-            return `<li class="hb-q cs-q${one ? ' one' : ''}"><div class="hb-qh g${pts ? ' has-pts' : ''}"><b class="n">${one ? '' : n}</b><div class="hb-p">${p ? rich(p) : ''}</div>${pts}</div>${hbBody(q, t, !!sol)}</li>`;
+            const pts = hbPtsHTML(hbPoints(q, x));
+            return `<li class="hb-q cs-q${one ? ' one' : ''}" lang="it" data-no="${n}"><div class="hb-qh g${pts ? ' has-pts' : ''}"><b class="n">${one ? '' : n}</b><div class="hb-p">${p ? rich(p) : ''}</div>${pts}</div>${hbBody(q, t, !!sol)}</li>`;
           })
           .join('');
         // Build 33 · Druck (WP7): Kurz-Quelle unter dem Text, vollständige Angaben am Ende
@@ -771,19 +773,22 @@ if (typeof document !== 'undefined') {
         const kopf = `<li class="hb-phase cs-h">${esc(ty ? DajeCILS.PARTS[ty.part].label : druckTitel(x.title) || 'CILS')}${prova ? ` – Prova n. ${esc(prova)}` : ''}</li>`;
         if (sol === 2) return kopf + qs;
         const reading = x.reading
-          ? `<li class="hb-reading cs-text">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}${srck ? `<div class="hb-srck">${srck}</div>` : ''}</li>`
+          ? `<li class="hb-reading cs-text" lang="${esc(x.reading.language || x.language || 'it')}">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}${srck ? `<div class="hb-srck">${srck}</div>` : ''}</li>`
           : '';
-        const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<br><span class="cs-link">Ascolto online: ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}</span>` : '';
+        const href = dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id);
+        const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<br><span class="cs-link">Ascolto online: ${esc(href)}</span>` : '';
+        // Build 34 · Druck (P4-08): QR-Code zum Hören wie im Hörblatt (nur im Aufgabenblatt)
+        const qr = link && !sol && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(href, 'QR')}</i>` : '';
         const tr = sol === 1 && (TheisContent.transcriptVisible(x) || x.media?.type === 'speech') ? `<li class="hb-reading cs-tr"><h3>Trascrizione</h3>${String((TheisContent.transcriptVisible(x) && x.transcript) || x.media.text).split(/\n+/).map(l => `<p>${esc(l)}</p>`).join('')}</li>` : '';
         const src = srck && !x.reading ? `<li class="hb-srck-li"><div class="hb-srck">${srck}</div></li>` : '';
         // Build 32 · Druck: Prova als Folge von Einheiten (Kopf, Auftrag, Text, Quelle, Aufgaben), damit die Seitenaufteilung
         // greift: Kopf und Auftrag bleiben beim Folgenden, lange Texte werden an Satzgrenzen geteilt.
-        const consLi = instr || link ? `<li class="hb-note cs-cons">${esc(instr)}${ex && !de ? `<br><span class="cs-ex">${esc(ex)}</span>` : ''}${instr ? link : link.replace(/^<br>/, '')}</li>` : '';
+        const consLi = instr || link ? `<li class="hb-note cs-cons${qr ? ' hb-note-qr' : ''}" lang="it">${qr}${qr ? '<span>' : ''}${esc(instr)}${ex && !de ? `<br><span class="cs-ex">${esc(ex)}</span>` : ''}${instr ? link : link.replace(/^<br>/, '')}${qr ? '</span>' : ''}</li>` : '';
         return `${kopf}${consLi}${reading}${qs}${src}${tr}`;
       })
       .join('');
     const lv = [...new Set(xs.map(x => x.level))];
-    return `<div class="hb cs${sol === 2 ? ' hb-compact' : ''}" data-l="${de ? 'de' : 'it'}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([lv.map(l => DajeCILS.EXAM[l]).join(', '), 'Esercitazione · non è una prova ufficiale'].join(' · '))}</b><span>${esc(sol ? 'Chiavi' : 'Allenamento CILS')}</span></header>
+    return `<div class="hb cs${sol === 2 ? ' hb-compact' : ''}" lang="it" data-l="${de ? 'de' : 'it'}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([lv.map(l => DajeCILS.EXAM[l]).join(', '), 'Esercitazione · non è una prova ufficiale'].join(' · '))}</b><span>${esc(sol ? 'Chiavi' : 'Allenamento CILS')}</span></header>
       <h1>${esc(title)}</h1>
       ${sol ? '' : `<div class="hb-id"><span>${esc(t.name)}</span><span>${esc(t.cls)}</span><span>${esc(t.date)}</span></div>`}
       ${sol === 2 ? hbKeyMark(de ? 'de' : 'it', de ? HB_TXT.de : t, total) : ''}
