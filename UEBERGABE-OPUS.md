@@ -1393,3 +1393,36 @@ Test: `portal/tests/korrektur25.test.cjs` (in `npm test`), dazu Schritt „Wortk
   mit den Fixtures überein (siehe QUELLEN-LIZENZEN.md, Build 25).
 - **Offen:** fachliche Freigabe; scoreAnswer bewertet Lücken einzeln – in 038 würde „C“ in Platz 5 und 6 zugleich zählen (benutzte Chips werden nur
   ausgegraut, Tippen bleibt möglich); 195 g9 „restaurato“ (nur über Weltwissen ausschließbar) bleibt.
+
+### 7k-b27-darstellung · Build 27: Darstellung – Gestaltungsstufen ergänzt, Lückenliste als Spalte, Stopp bei Weblink/Hörkatalog/Fortschritt (25.12.2026)
+Grundlage: `runde26/darstellung.md` (D26-01 … D26-25). CSS nur im Block „Build 27 · Darstellung“ am Ende von `app.css`; keine alte Regel gelöscht.
+Texte: `werkzeuge/i18n/rows_b27darstellung.py`. Test: Schritte „Darstellung B27 …“ in `portal/tests/gestaltung.e2e.cjs`.
+- **Stufen** (`:root`): `--fs-cap 12px`, `--chip-h 26px`, `--btn-h-lg 50 / --btn-h 44 / --btn-h-sm 36`, `--card-pad 20 (Telefon 16) / --card-pad-y 18`,
+  Schatten `--e1` (Kachel) · `--e2 = --lift` (Karte) · `--e3` (Leiste/Blatt). Angewandt auf: Knöpfe in #main/Fenstern (44 px, 15 px; vorher 42/44, 14/15),
+  kleine Chips (Niveau, Stufe, Meta, „Noch nicht geprüft“: 26 px statt 23/25/27), Karten-Innenabstand (next-card, jg-wahl, tdc, note-card, panel …),
+  Überzeilen (650), Fußzeilen-Links (13 px). Fließtext bleibt 16 px: 17 px bricht in der Lückenliste auf dem iPhone mehr Zeilen um und verlängert den
+  Wortkasten-Lückentext um ~10 % (896 → 986 px); kein Überlauf, aber schlechter – deshalb nicht umgestellt.
+- **D26-01:** `portal.js ergebnisAbstand()` scrollt das Ergebnis unter den schlanken iPhone-Kopf (Höhe über `.ex-kopf-mass`, da der Kopf erst nach dem Scrollen erscheint).
+- **D26-02/11:** `views.js gapZeilen()` legt in der Listenform jede Zeile in `<span class="gl">` (Flex-Zeile, Feld bündig rechts, Haarlinie). Die rote Fehlerziffer
+  `sup.gap-n` sitzt als Abzeichen an der Kapselecke (Liste: absolut; Fließtext: ohne Breite im Textfluss); am Beamer ausgeblendet (dort steht `.bm-gapno`).
+- **D26-05 (Stopp):** Weblink-Player: ein Satz „Öffnet Safari · zurück oben links „◀ daje““ (nur App) und „Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.“ statt zweier Absätze (der Satz ist in hoeren21.test geschützt).
+- **D26-06 (Stopp):** Hörkatalog für Lernende: Suche/Filter erst ab 9 Hörübungen (`.page.is-wenige`), Sprach-Chip nur bei mehreren Sprachen (`einSprache()`),
+  „Noch nicht geprüft“ als Punkt in der Metazeile, Beschreibung auf dem Telefon einzeilig. Lehrkraft-Ansicht (15 Pakete) unverändert mit Suche.
+- **D26-07/08/09:** Werkzeug-Kacheln immer 3 Spalten, Symbole auf einer Höhe; Lernjahr-Reiter ab 700 px gleich breit über die Spur; Stufen-Zeile auf dem Telefon mit
+  Ausblendung; Platzhalter „Thema suchen“ / „Material suchen“.
+- **D26-10:** Wortkasten-Streifen bricht um (zwei Zeilen sichtbar, dann senkrecht scrollen), kein seitliches Scrollen mehr.
+- **D26-12:** Beamer-Leiste deckend; beim Lesen nach unten tritt sie ganz zurück (statt 30 % Deckkraft über dem Text), `#main` beginnt 64 px tiefer.
+- **D26-13 (Stopp):** „Mein Fortschritt“ leer: Überzeile, Titel, ein Satz, Knopf „Erste Übung“ (→ Grammatik); Konto-Hinweis/„keine Note“ erst mit Ergebnissen.
+- **D26-14/15:** Niveau-Karte Kl. 12/13 in einem Satz; Trennpunkt der „Für heute“-Zeile mit geschütztem Leerzeichen; Themen-Überzeile `grEyebrow()` = „Kl. 8 · La città“,
+  Stufe („Per cominciare“) als Chip unter dem Titel.
+- **D26-16/17:** Unterrichtsfenster: Beschreibung, die den Titel enthält, entfällt; eine Faktenkachel ganze Breite; Druckknöpfe auf dem Telefon 1 + 2.
+  Lehrkraft-Start „Klassensitzungen“: ein Satz + Knopf, Freischaltung/Datenschutz hinter `details.tdc-mehr` „Mehr dazu“.
+- **D26-18:** 861–1399 px in der Übung (Seitenleiste aus): einspaltige Übung mittig, 920 px, Korrigieren-Knopf innerhalb der Spalte.
+- **D26-19/20:** Zuordnen auf dem Telefon kompakter (Zeile 6 px Innenabstand, Ablage 44 px), Ablage-Spalte oben bündig. Fokus-Modus: Formular mindestens
+  Bildschirmhöhe, die Leiste dockt unten an.
+- **P3:** schlanker Kopf 97 % deckend (D26-21), alte Meldung verschwindet beim Seitenwechsel (D26-22, `nav()`; Meldungen der letzten 600 ms bleiben),
+  Aufgabennummer immer ruhig (D26-23), Segment im Dunkelmodus deutlich (D26-25).
+- **Bewusst gelassen:** „Weiter“ im Kategorien-Stapel bleibt umrandet, bis alle Wörter zugeordnet sind (S12-08), und die innere „‹ 1/10 ›“-Navigation bleibt
+  (Punktreihe wäre neue Bedienung); Weblink-Beschreibung im Kopf (Inhaltstext) nicht gekürzt; Hörkarten-Cover bleiben orange; Titel „Zahlen, Uhrzeit, Datum“ unverändert.
+- **Tests angepasst:** `e2e.test.cjs` (Katalogsuche in der Lehrkraft-Ansicht, wenn Lernende < 9 Hörübungen haben), `lehrkraft.e2e.cjs` („Mehr dazu“ öffnen),
+  `gestaltung.e2e.cjs` B9-Drücken (Textknopf in den Blick scrollen).

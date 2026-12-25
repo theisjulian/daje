@@ -268,7 +268,7 @@ function grOverview() {
     ${grTrainers()}
     ${q || !isTeacher() || typeof pruefOffenHTML !== 'function' ? '' : pruefOffenHTML()}
     ${q || isTeacher() ? '' : ggKarteHTML(ggAngebot(), 'gr-gg')}
-    <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen, z. B. Perfekt, congiuntivo, Artikel" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
+    <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
     ${q ? `<p class="small muted"><span>${plural(shown.length, 'Thema gefunden', 'Themen gefunden')}, in allen Lernjahren.</span> <button class="quiet" data-gr-clear>Suche löschen</button></p>` : bandSeg}${lvlChips}
     ${extraN ? `<p class="gr-sprung"><a href="#gr-extra-lp" data-gr-sprung>Weitere Lehrplanthemen (${extraN})</a></p>` : ''}
     ${body}
@@ -279,6 +279,14 @@ function grOverview() {
 function grFormats(x) {
   const kinds = [...new Set(x.questions.map(q => LISTENING_FORMAT_LABELS[q.type] || q.type))];
   return kinds.slice(0, 2).join(' + ') + (kinds.length > 2 ? ' …' : '');
+}
+/* Build 27 (D26-15): Überzeile höchstens zwei Teile – Klasse und Lektion („Kl. 8 · La città“); die Stufe
+   („Per cominciare“) steht als Chip unter dem Titel. */
+function grEyebrow(t, tw) {
+  const unit = String(t.unit || '').split(' · ').pop();
+  if (!t.band) return [t.series, unit].filter(Boolean).join(' · ');
+  const kl = grYear(t.band) === 5 ? (tw ? grYearName(t.band) : 'Kl. 12/13') : 'Kl. ' + (t.band + 7);
+  return [kl, unit].filter(Boolean).join(' · ');
 }
 function grTopicPage() {
   const t = grTopics().find(z => z.id === GR_STATE.topic);
@@ -315,7 +323,7 @@ function grTopicPage() {
   const formen = /-formen$/.test(t.id) ? '<p class="gr-formen" role="note"><b>Formen-Training.</b> <span>Hier übst du Formen ohne Text. Gezielter geht das im Verbtrainer.</span> <button class="quiet" data-nav="verben">Zum Verbtrainer</button></p>' : '';
   $('main').innerHTML = `<div class="page gr-page">
     <button class="quiet back-link" data-gr-home>Grammatik</button>
-    <header class="page-head"><div class="eyebrow">${esc([t.band ? (grYear(t.band) === 5 ? grYearName(t.band) + (tw ? '' : ' · Klasse ' + (t.band + 7)) : ANNO_NAMES[t.band] + ' · Kl. ' + (t.band + 7)) : t.series, t.unit, t.section].filter(Boolean).join(' · '))}</div><h1 lang="${esc(t.lang || 'it')}">${esc(t.title)}</h1>${grTopicEA(t) ? `<p class="gr-ea-zeile">${grEAchip()} <span>Prüfungsstoff nur auf erhöhtem Niveau.</span></p>` : ''}${teacher && t.curriculum ? `<p class="small muted gr-lp"><b>Lehrplan:</b> ${esc(t.curriculum)}</p>` : ''}</header>
+    <header class="page-head"><div class="eyebrow">${esc(grEyebrow(t, tw))}</div><h1 lang="${esc(t.lang || 'it')}">${esc(t.title)}</h1>${t.section ? `<p class="gr-stufe-zeile"><span class="chip-plain">${esc(t.section)}</span></p>` : ''}${grTopicEA(t) ? `<p class="gr-ea-zeile">${grEAchip()} <span>Prüfungsstoff nur auf erhöhtem Niveau.</span></p>` : ''}${teacher && t.curriculum ? `<p class="small muted gr-lp"><b>Lehrplan:</b> ${esc(t.curriculum)}</p>` : ''}</header>
     ${twinSeg}
     ${t.rule ? `<section class="rule-card is-page"><div class="eyebrow">Merkkasten</div>${ruleBodyHTML(t.rule, t.ruleHelp, t.lang)}</section>` : '<p class="gr-norule" role="note"><b>Ohne Merkkasten.</b> <span>Hier wendest du an, was du schon kennst. Die Regeln stehen bei den einzelnen Grammatikthemen.</span></p>'}
     ${teacher ? '<p class="small muted gr-teach-hint">Übung antippen zum Ansehen. „Mit Klasse teilen“ und „Beamer-Ansicht“ stehen in der geöffneten Übung.</p>' : ''}

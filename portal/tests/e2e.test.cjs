@@ -341,10 +341,17 @@ async function step(name, fn) {
   await step('Katalog: Filter und Suche aktualisieren die Karten', async () => {
     await dp.goto(base, { waitUntil: 'networkidle' });
     await dp.click('.nav-list [data-nav="hoeren"]');
+    // Build 27 (D26-06): Lernende sehen Suche und Filter erst ab 9 Hörübungen; die Lehrkraft-Ansicht (Hörmaterial) hat sie immer
+    if (listenCount < 9) {
+      assert.equal(await dp.locator('#listen-search').count(), 0, 'Suche bei wenigen Hörübungen');
+      await dp.click('button[data-audience="teach"]');
+      await dp.click('.nav-list [data-nav="hoeren"]');
+    }
     const n = await dp.locator('#catalog-grid .lcard').count();
-    assert.ok(n > 0 && n <= listenCount);
+    assert.ok(n > 0);
     await dp.fill('#listen-search', 'gelato');
     assert.ok((await dp.locator('#catalog-grid .lcard').count()) < n);
+    if (listenCount < 9) await dp.click('button[data-audience="learn"]');
   });
 
   await step('Schriftauswahl wirkt und wird gespeichert', async () => {

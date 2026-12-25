@@ -943,6 +943,10 @@ function skillsHTML() {
   const geschrieben = schreibenData();
   const row = g => `<li><span><b lang="it">${esc(g.t.title)}</b><small>${g.t.band >= 5 ? 'Klasse ' + (g.t.band + 7) + ' · ' : ''}${g.n} von ${g.total} Übungen geprüft · ${g.pc}&nbsp;% richtig${g.pc >= 80 && !g.settled ? ' · in ein paar Tagen wiederholen' : ''}</small></span><div class="skill-bar" aria-hidden="true"><i style="width:${g.pc}%"></i></div><button class="button secondary" data-lesson="${esc(g.next.id)}">Üben</button></li>`;
   const empty = !d.gram.length && !d.lcount && !d.verbs.length && !geschrieben.length;
+  // Build 27 (D26-13, „Stopp“): Leerzustand wie Merkliste/Verlauf – Titel, ein Satz, ein Knopf. Konto-Hinweis und
+  // „keine Note“ erst, wenn es Ergebnisse gibt (Konto steht außerdem in den Einstellungen).
+  if (empty)
+    return `<section class="panel glass skills is-leer"><div class="eyebrow">STÄRKEN UND SCHWÄCHEN</div><h2>Dein Überblick wächst mit jeder Übung.</h2><p class="muted">Löse und prüfe eine Übung, dann siehst du hier, was sitzt.</p><button class="button primary" data-nav="grammatik">Erste Übung</button></section>`;
   return `<section class="panel glass skills"><div class="eyebrow">STÄRKEN UND SCHWÄCHEN</div><h2>${empty ? 'Dein Überblick wächst mit jeder Übung.' : 'Das kannst du schon, hier lohnt sich Üben.'}</h2>
     ${typeof ACC !== 'undefined' && ACC.user ? '<p class="small muted">Gespeichert in deinem Konto, auf allen Geräten gleich.</p>' : '<p class="small muted">Gespeichert auf diesem Gerät. Mit einem Konto (optional) auf allen Geräten: <button class="quiet" data-acc-open>Anmelden</button></p>'}
     ${empty ? '<p class="muted">Löse ein paar Grammatik- oder Hörübungen und prüfe sie. Danach siehst du hier, was schon sitzt und was du wiederholen solltest.</p>' : ''}

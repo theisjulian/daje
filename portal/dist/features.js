@@ -909,7 +909,8 @@ function heuteKarte(due, review) {
   const first = !Object.keys(records).length,
     n = nNew + plan.fill.length || Math.min(config.count || 10, les.words.length);
   if (rm) return card(nNew ? (nNew === 1 ? '1 neue Wendung' : nNew + ' neue Wendungen') : 'Wendungen wiederholen', `${n} Wendungen · ${unit} · für Sprachmittlung und Diskussion`, first ? 'Erste Runde starten' : 'Für heute üben');
-  return card(first ? 'Deine erste Runde' : nNew ? (nNew === 1 ? '1 neues Wort' : nNew + ' neue Wörter') : 'Wörter wiederholen', `${n} Wörter · ${ANNO_NAMES[les.vol] || ''} · ${unit}`, first ? 'Erste Runde starten' : 'Für heute üben');
+  // Build 27 (D26-14): Trennpunkt am vorigen Wort festhalten (geschütztes Leerzeichen), sonst beginnt die zweite Zeile mit „· …“
+  return card(first ? 'Deine erste Runde' : nNew ? (nNew === 1 ? '1 neues Wort' : nNew + ' neue Wörter') : 'Wörter wiederholen', `${n} Wörter · ${ANNO_NAMES[les.vol] || ''} · ${unit}`.replace(/ · /g, '\u00a0· '), first ? 'Erste Runde starten' : 'Für heute üben');
 }
 /* Grund für eine Grammatik-Wiederholung: wann zuletzt geübt (alle Übungen des Themas). */
 function reviewGrund(x) {

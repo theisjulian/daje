@@ -1346,6 +1346,7 @@ async function step(name, fn) {
     const { ctx: c2, page: q } = await fresh();
     await q.evaluate(() => { ACC.user = null; view = 'start'; render(); });
     assert.match(await q.textContent('.tdc-live'), /von Hand frei; das kann dauern/);
+    await q.click('.tdc-live .tdc-mehr > summary'); // Build 27 (D26-17): Details hinter „Mehr dazu“
     await q.click('.tdc-live [data-kl-schule]');
     const t = await q.textContent('#kl-schule');
     assert.ok(!/zeigt daje nie Namen|Nur die Lehrkraft/.test(t), 'zu starke Aussage');

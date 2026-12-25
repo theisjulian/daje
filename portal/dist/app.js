@@ -114,6 +114,7 @@ function shuffle(a) {
   return b;
 }
 let toastTimer;
+let toastAt = 0;
 function toast(s) {
   if (typeof uiTranslateText === 'function') {
     const m = String(s).match(/^(Einbett-Code kopiert\. Direktlink:) (.*)$/);
@@ -130,6 +131,7 @@ function toast(s) {
       el.showPopover();
     } catch {}
   }
+  toastAt = Date.now();
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     el.hidden = true;
@@ -226,6 +228,18 @@ applyLook();
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => applyLook());
 function nav(next) {
   stopListening();
+  // Build 27 (D26-22): eine Meldung der vorigen Seite nicht über die neue legen. Gerade erst gezeigte Meldungen
+  // („Klasse 10 ist eingestellt.“ direkt vor dem Seitenwechsel) bleiben stehen.
+  {
+    const t = $('toast');
+    if (t && !t.hidden && Date.now() - toastAt > 600) {
+      clearTimeout(toastTimer);
+      t.hidden = true;
+      try {
+        if (t.matches(':popover-open')) t.hidePopover();
+      } catch {}
+    }
+  }
   view = next;
   // Eine offene Wortschatz-Runde bleibt in sessionStorage stehen: „Weitermachen“ auf der Startseite setzt sie fort.
   // Schließen (×), Ende der Runde und „Zur Auswahl“ löschen sie (leaveRound, finish).

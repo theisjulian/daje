@@ -121,7 +121,7 @@ function lessonCard(x) {
   return `<article class="lcard">
     <button class="lcard-media" data-lesson="${esc(x.id)}" data-cover tabindex="-1" aria-hidden="true">
       ${lessonCoverHTML(x)}
-      <span class="lcard-chips"><span class="chip-solid">${esc(portalLang(x.language))}</span>${levelPill(x.level)}</span>
+      <span class="lcard-chips">${einSprache() ? '' : `<span class="chip-solid">${esc(portalLang(x.language))}</span>`}${levelPill(x.level)}</span>
       <span class="lcard-kind">${MEDIA_LABELS[mediaKind(x)]}</span>
       ${x.media?.type === 'link' ? '<span class="lcard-play is-extern" aria-hidden="true">↗</span>' : '<span class="lcard-play" aria-hidden="true"></span>'}
     </button>
@@ -504,7 +504,7 @@ document.addEventListener('click', e => {
 });
 /* Build 14 (D14-06): Klasse 12/13 einmal fragen: grundlegendes oder erhöhtes Niveau? Ändern unter Einstellungen → Üben. */
 const niveauWahlHTML = () =>
-  `<section class="jg-wahl niveau-wahl glass" aria-labelledby="nv-h"><div><h2 id="nv-h">Grundlegendes oder erhöhtes Niveau?</h2><p class="small muted">Bei grundlegendem Niveau schlagen wir Stoff, der nur für das erhöhte Niveau gilt (z. B. passato remoto produktiv), nicht vor. Erreichbar bleibt alles. Ändern kannst du das in den Einstellungen.</p></div><div class="jg-knoepfe"><button class="button secondary" data-niveau="gA">grundlegend (gA)</button><button class="button secondary" data-niveau="eA">erhöht (eA)</button><button class="quiet" data-niveau="?">Weiß ich noch nicht</button></div></section>`;
+  `<section class="jg-wahl niveau-wahl glass" aria-labelledby="nv-h"><div><h2 id="nv-h">Grundlegendes oder erhöhtes Niveau?</h2><p class="small muted">Wähle dein Niveau. Ändern kannst du es in den Einstellungen.</p></div><div class="jg-knoepfe"><button class="button secondary" data-niveau="gA">grundlegend (gA)</button><button class="button secondary" data-niveau="eA">erhöht (eA)</button><button class="quiet" data-niveau="?">Weiß ich noch nicht</button></div></section>`;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-niveau]');
   if (!b || typeof setAbiNiveau !== 'function') return;
@@ -676,10 +676,10 @@ function teacherHome(list, p) {
       </div>
       ${last.length ? `<p class="tdash-last"><span>Zuletzt:</span>${last.map(t => `<button class="chip" data-gr-topic="${esc(t.id)}"><small>Kl. ${grYear(t.band) === 5 ? '12/13' : t.band + 7}</small><span>${esc(t.title)}</span></button>`).join('')}</p>` : ''}
     </header>
-    ${searchField('Material suchen: Thema, Lektion, Übung')}
+    ${searchField('Material suchen')}
     <div class="tdash-grid">
       <article class="tdc tdc-live"><header><span class="tdc-ico">${icon('klassen')}</span><div><h2>Klassensitzungen</h2><small>Wer arbeitet woran?</small></div><button class="quiet" data-nav="klassen">Alle</button></header>
-        <div id="tdash-live">${user ? '<p class="muted small">Wird geladen …</p>' : '<p class="muted small">Mit einem kostenlosen daje-Konto siehst du hier, wer gerade arbeitet, was erledigt ist und wo es hakt.</p><p class="muted small">Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei; das kann dauern (keine feste Frist). Für heute geht „Mit Klasse teilen“ ohne Anmeldung, nur ohne Übersicht.</p><div class="tdc-act"><button class="button primary" data-acc-open>Anmelden oder registrieren</button></div><p class="small"><button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p>'}</div></article>
+        <div id="tdash-live">${user ? '<p class="muted small">Wird geladen …</p>' : '<p class="muted small">Mit einem kostenlosen daje-Konto siehst du hier, wer gerade arbeitet, was erledigt ist und wo es hakt.</p><div class="tdc-act"><button class="button primary" data-acc-open>Anmelden oder registrieren</button></div><details class="tdc-mehr"><summary>Mehr dazu</summary><p class="muted small">Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei; das kann dauern (keine feste Frist). Für heute geht „Mit Klasse teilen“ ohne Anmeldung, nur ohne Übersicht.</p><p class="small"><button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p></details>'}</div></article>
       ${typeof ACC !== 'undefined' && ACC.admin ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Lehrkräfte freischalten</h2><small id="tdash-admin-n">wird geladen …</small></div></header><div id="tdash-admin"></div></article>` : ''}
       ${user && !(typeof accIsTeacher === 'function' && accIsTeacher()) ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Freischaltung als Lehrkraft</h2><small>${ACC.teacher === 'pending' ? 'Antrag liegt vor' : 'nötig für Klassensitzungen'}</small></div></header><p class="muted small">${ACC.teacher === 'pending' ? 'Die Redaktion prüft jeden Antrag von Hand; eine feste Frist und eine E-Mail dazu gibt es nicht. Sobald du freigeschaltet bist, kannst du hier Klassensitzungen starten. Alles andere funktioniert schon.' : 'Material, Mappe, Arbeitsblätter und CILS-Aufgaben kannst du sofort nutzen. Für Klassensitzungen schaltet die Redaktion dich einmal frei.'}</p>${ACC.teacher === 'pending' ? '' : '<div class="tdc-act"><button class="button primary" data-ws-link>Freischaltung beantragen</button></div>'}</article>` : ''}
       <article class="tdc tdc-mappe"><header><span class="tdc-ico">${icon('mappe')}</span><div><h2>Unterrichtsmappe</h2><small>${mappe.length ? plural(mappe.length, 'Übung', 'Übungen') : 'noch leer'}</small></div><button class="quiet" data-ws-open="1">Öffnen</button></header>
@@ -777,6 +777,8 @@ function listenLevelNote(all) {
   const high = all.some(x => x.language === 'it' && ['B2', 'C1', 'C2'].includes(x.level));
   return k >= 11 && !high ? '<p class="small muted listen-level-note">Hörübungen auf B2 gibt es noch nicht. Bis dahin passen die B1-Übungen.</p>' : '';
 }
+/* Build 27 (D26-06): Sprach-Chip auf den Karten nur, wenn es Hörübungen in mehr als einer Sprache gibt */
+const einSprache = () => new Set(contentList('listening').map(x => x.language)).size <= 1;
 function listeningCatalog() {
   const all = contentList('listening');
   const teacher = isTeacher();
@@ -784,19 +786,22 @@ function listeningCatalog() {
     all.some(x => x.language === k)
   );
   const working = isTeacher() ? all.filter(isWorkingLesson).length : 0;
-  $('main').innerHTML = `<div class="page">
+  // Build 27 (D26-06, „Stopp“): Suche und Filter erst ab 9 Hörübungen; bei wenigen Karten genügt der Blick auf die Liste.
+  // Ein gesetzter Filter oder Suchbegriff bleibt sichtbar, damit man ihn wieder lösen kann.
+  const wenige = all.length < 9 && !portalFilters.query && [portalFilters.level, portalFilters.media].every(v => !v || v === 'all');
+  $('main').innerHTML = `<div class="page${wenige ? ' is-wenige' : ''}">
     <header class="page-head place-head">
       <h1>${teacher ? 'Hörmaterial' : 'Hören'}</h1>
-      <p>${teacher ? 'Aufgaben, Lösungen und Transkripte. Filtern, ansehen, drucken oder als Link teilen.' : 'Wähle Sprache und Niveau und starte mit einer Übung.'}</p>
+      <p>${teacher ? 'Aufgaben, Lösungen und Transkripte. Filtern, ansehen, drucken oder als Link teilen.' : wenige ? 'Wähle eine Übung und starte.' : 'Wähle Sprache und Niveau und starte mit einer Übung.'}</p>
     </header>
-    <section class="filters">
+    ${wenige ? '' : `<section class="filters">
       <label class="searchbox"><span class="sr-only">Thema oder Titel</span><input id="listen-search" type="search" placeholder="Thema oder Titel, zum Beispiel città" value="${esc(portalFilters.query)}" autocomplete="off"></label>
       ${lernSwitch(languages.map(([k]) => k), 'filter')}
       ${chipRow('Niveau', 'level', [['all', 'Alle'], ...LEVELS.map(l => [l, l, !all.some(x => x.level === l)])])}
       ${/* Build 24 (L23-13): nur Medien, die es gibt (keine Computerstimme mehr → kein „Stimme“); bei nur einem Medium kein Filter */
       (kinds => (kinds.length > 1 || (portalFilters.media && portalFilters.media !== 'all') ? chipRow('Medium', 'media', [['all', 'Alle'], ...['video', 'audio', 'link', 'film', 'speech'].map(k => [k, MEDIA_LABELS[k], !kinds.includes(k)])]) : ''))([...new Set(all.map(mediaKind))])}
       ${working ? `<label class="switch"><input id="hide-working" type="checkbox" ${portalFilters.hideWorking ? 'checked' : ''}><span>Arbeitsfassungen ausblenden (${working})</span></label>` : ''}
-    </section>
+    </section>`}
     ${listenLevelNote(all)}
     <div class="catalog-count" id="catalog-count" aria-live="polite"></div>
     <div class="cards-grid" id="catalog-grid"></div>
@@ -817,7 +822,7 @@ function playerHTML(x) {
     const host = (() => { try { return new URL(x.media.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
     // Build 24 (S23-11): Dauer aus der Beschreibung („(ca. 1,5 Minuten)“) als Chip; in der iOS-App ein Satz, wie man zurückkommt
     const dauer = /\(ca\. ([\d,–-]+) Minuten\)/.exec(x.description || '');
-    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}</p>${dauer ? `<span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : ''}</div></div><a class="button primary large" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-app-hinweis">Öffnet Safari. Zurück zu daje: oben links „◀ daje“. Deine Antworten bleiben gespeichert.</p><p class="player-note">Das Audio oder Video läuft auf der Seite des Anbieters (externer Link) und wird nicht in daje eingebettet. Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
+    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}</p>${dauer ? `<span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : ''}</div></div><a class="button primary large" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-app-hinweis">Öffnet Safari · zurück oben links „◀ daje“</p><p class="player-note">Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
   }
   if (x.media.type === 'film') {
     return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Film${x.media.year ? ' · ' + x.media.year : ''}</span><b>${esc(x.media.title)}</b>${x.media.scene ? `<p>${esc(x.media.scene)}</p>` : ''}</div></div><p class="player-note">Die Szene zeigt deine Lehrkraft im Unterricht. Die Aufgaben kannst du trotzdem schon ansehen und danach lösen.</p>${x.media.trailerVideoId ? `<p class="player-note"><a href="https://www.youtube.com/watch?v=${x.media.trailerVideoId}" target="_blank" rel="noopener">Trailer ansehen</a></p>` : ''}`;
@@ -948,6 +953,9 @@ function gapListe(text) {
   const lines = String(text).split('\n').filter(l => l.trim());
   return lines.length >= 3 && lines.filter(l => /\[\[[a-z0-9-]+\]\][\s.,;:!?…)]*$/.test(l)).length >= 0.6 * lines.length;
 }
+/* Build 27 (D26-02): Listenform Zeile für Zeile in <span class="gl"> – CSS stellt die Felder bündig rechts in eine Spalte
+   (wie eine iOS-Tabelle) statt an wechselnde x-Positionen im Fließtext. Leere Zeilen fallen weg. */
+const gapZeilen = html => html.split('\n').filter(l => l.trim()).map(l => `<span class="gl">${l}</span>`).join('');
 function gapHTML(text, fn) {
   // Lücken erst durch Platzhalter ersetzen, damit Auszeichnungen auch über eine Lücke hinweg reichen dürfen
   const parts = [];
@@ -1577,7 +1585,7 @@ function questionHTML(x, q, index, state) {
     const liste = gapListe(q.text);
     // Build 12 (FD-11): „Alcune parole si usano più volte“ – benutzte Wörter nicht ausgrauen
     const reuse = q.reuse === true || /più volte|mehrmals|mehrfach|more than once|plusieurs fois/i.test(`${q.prompt} ${q.promptHelp || ''}`);
-    field = `${bank.length ? `<p class="q-hint ix-hint-breit">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><p class="q-hint ix-hint-schmal">Tippe auf eine Lücke und wähle das Wort. Du kannst auch selbst schreiben.</p><div class="word-bank${buchstaben ? ' is-buchstaben' : ''}"${reuse ? ' data-reuse' : ''} lang="${x.language}">${bank.map(w => `<button type="button" class="wb-chip" data-ix-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}<p class="gap-text${liste ? ' is-liste' : ''}" lang="${x.language}">${html}${esc(q.text.slice(last))}</p>`;
+    field = `${bank.length ? `<p class="q-hint ix-hint-breit">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><p class="q-hint ix-hint-schmal">Tippe auf eine Lücke und wähle das Wort. Du kannst auch selbst schreiben.</p><div class="word-bank${buchstaben ? ' is-buchstaben' : ''}"${reuse ? ' data-reuse' : ''} lang="${x.language}">${bank.map(w => `<button type="button" class="wb-chip" data-ix-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}<p class="gap-text${liste ? ' is-liste' : ''}" lang="${x.language}">${liste ? gapZeilen(html + esc(q.text.slice(last))) : html + esc(q.text.slice(last))}</p>`;
   } else if (q.type === 'true_false_ng')
     field = option('true', 'Richtig') + option('false', 'Falsch') + option('not_given', 'Nicht im Text');
   else if (q.type === 'word_select') {

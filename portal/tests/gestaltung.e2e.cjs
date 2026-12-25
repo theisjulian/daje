@@ -177,6 +177,7 @@ async function step(name, fn) {
     await p.evaluate(() => nav('fortschritt'));
     const quiet = await p.$('#main button.quiet:not(.button)');
     if (quiet) {
+      await quiet.scrollIntoViewIfNeeded(); // Build 27: der erste Textknopf steht jetzt weiter unten (Fortschritt leer ohne „Anmelden“)
       const b = await quiet.boundingBox();
       await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
       await p.mouse.down();
@@ -1015,6 +1016,215 @@ async function step(name, fn) {
       });
       assert.ok(r.sw <= r.cw + 1, `${vp.width}: Tabelle breiter als der Rahmen ${JSON.stringify(r)}`);
       assert.ok(r.cells.length === 6 && r.cells.every(c => c.l >= r.wl - 0.5 && c.r <= r.wr + 0.5 && c.w >= 50), `${vp.width}: Eingabefeld angeschnitten ${JSON.stringify(r)}`);
+      await ctx.close();
+    }
+  });
+
+  // ---------- Build 27 · Darstellung (D26-01 … D26-25 aus runde26/darstellung.md) ----------
+  const ANTWORT = async page => {
+    await page.evaluate(() => {
+      const f = document.getElementById('listening-form');
+      f.querySelectorAll('input.gap').forEach((t, j) => { t.value = j % 3 === 2 ? 'xx' : ['sono', 'sei', 'è', 'siamo', 'siete', 'sono', 'ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno'][j] || 'la'; t.dispatchEvent(new Event('input', { bubbles: true })); });
+      f.querySelector('.checkbar [type=submit]').click();
+    });
+    await page.waitForTimeout(400);
+  };
+  await step('Darstellung B27 (D26-01): iPhone – nach „Antworten korrigieren“ liegt der Ergebnis-Ring ganz unter dem schlanken Kopf', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    await oeffne(page, 'g-daje-202-003');
+    await ANTWORT(page);
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(() => {
+      const k = document.getElementById('ex-kopf');
+      const kb = k && !k.hidden ? k.getBoundingClientRect().bottom : 59 + 44;
+      const ring = document.querySelector('.result-banner .result-score').getBoundingClientRect();
+      return { kb, ring: ring.top, kopf: !!k && !k.hidden };
+    });
+    assert.ok(r.ring >= r.kb, 'Ring unter dem Kopf: ' + JSON.stringify(r));
+    await ctx.close();
+  });
+
+  await step('Darstellung B27 (D26-02/11): Lückenliste – Felder bündig rechts in einer Spalte (393, 820, 1440), Fehlerziffer verschiebt nichts', async () => {
+    for (const [w, h, app] of [[393, 852, 'hoch'], [820, 1180], [1440, 900]]) {
+      const { ctx, page } = await open({ app, viewport: { width: w, height: h } });
+      await oeffne(page, 'g-daje-202-003');
+      const rechts = () => page.evaluate(() => [...document.querySelectorAll('#listening-form .gap-text.is-liste .gl')].map(l => { const i = l.querySelector('input.gap').getBoundingClientRect(); return { r: Math.round(i.right), t: i.top, lt: l.getBoundingClientRect().top, lb: l.getBoundingClientRect().bottom, b: i.bottom }; }));
+      const a = await rechts();
+      assert.ok(a.length >= 10, `${w}: zu wenige Zeilen ${a.length}`);
+      const spread = Math.max(...a.map(x => x.r)) - Math.min(...a.map(x => x.r));
+      assert.ok(spread <= 2, `${w}: Felder nicht bündig (Spreizung ${spread}px)`);
+      assert.ok(a.every(x => x.t >= x.lt - 1 && x.b <= x.lb + 1), `${w}: Feld in eigene Zeile gerutscht`);
+      await ANTWORT(page);
+      const b = await rechts();
+      const spread2 = Math.max(...b.map(x => x.r)) - Math.min(...b.map(x => x.r));
+      assert.ok(spread2 <= 2, `${w}: nach dem Prüfen nicht bündig (${spread2}px)`);
+      const sup = await page.evaluate(() => [...document.querySelectorAll('#listening-form .gl sup.gap-n')].map(s => { const r = s.getBoundingClientRect(); const i = s.parentElement.querySelector('input.gap').getBoundingClientRect(); return { pos: getComputedStyle(s).position, nah: Math.abs(r.right - i.right) < 24 && Math.abs(r.top - i.top) < 24 }; }));
+      assert.ok(sup.length >= 3 && sup.every(x => x.pos === 'absolute' && x.nah), `${w}: Fehlerziffer nicht an der Kapsel ${JSON.stringify(sup)}`);
+      await ctx.close();
+    }
+  });
+
+  await step('Darstellung B27 (D26-03): Fußzeile – Impressum, Datenschutz, Quellen gleich groß', async () => {
+    for (const [w, h, app] of [[393, 852, 'hoch'], [1440, 900]]) {
+      const { ctx, page } = await open({ app, viewport: { width: w, height: h } });
+      const fs = await page.evaluate(() => { nav('sammlung'); return [...document.querySelectorAll('.foot-links :is(a, button), .legal-links :is(a, button)')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).fontSize); });
+      assert.ok(fs.length >= 3 && new Set(fs).size === 1, `${w}: Schriftgrößen ${fs}`);
+      await ctx.close();
+    }
+  });
+
+  await step('Darstellung B27 (D26-04/24): kleine Chips einheitlich 26 px; Niveau-Chip im Dunkelmodus nicht hell', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await oeffne(page, 'g-it12-scrittura-s1');
+    const r = await page.evaluate(() => ({ h: [...document.querySelectorAll('.lesson-chips > *, .lesson-page .unchecked-note')].filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().height)), theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.querySelector('.lesson-chips .lvl')).backgroundColor, uw: document.querySelector('.lesson-page .unchecked-note')?.getBoundingClientRect().width, pw: document.querySelector('.lesson-page').getBoundingClientRect().width }));
+    assert.ok(r.h.length >= 3 && r.h.every(x => x === 26), 'Chip-Höhen ' + r.h);
+    const m = /(\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?)/.exec(r.bg) || [];
+    const hell = r.theme === 'dark' && /^rgb\(/.test(r.bg) && +m[1] > 180 && +m[2] > 180;
+    assert.ok(!hell, 'Niveau-Chip hell im Dunkelmodus: ' + r.bg);
+    assert.ok(!r.uw || r.uw < r.pw * 0.8, `„Noch nicht geprüft“ zu breit: ${r.uw}/${r.pw}`);
+    await ctx.close();
+  });
+
+  await step('Darstellung B27 (D26-05/06): Weblink-Hören ohne Erklär-Absatz in Dreifachform; Hörkatalog ohne Suche/Filter und Sprach-Chip bei 5 Einträgen', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 }, noE2E: false });
+    await page.evaluate(() => { window.DAJE_E2E_ALLE_HOEREN = false; });
+    const k = await page.evaluate(() => { nav('hoeren'); return { n: contentList('listening').length, such: !!document.getElementById('listen-search'), sprache: document.querySelectorAll('#catalog-grid .lcard-chips .chip-solid').length, karten: document.querySelectorAll('#catalog-grid .lcard').length, chipFlag: [...document.querySelectorAll('#catalog-grid .flag-unchecked')].map(f => Math.round(f.getBoundingClientRect().height)) }; });
+    if (k.n < 9) assert.ok(!k.such, 'Suche bei ' + k.n + ' Hörübungen');
+    assert.equal(k.sprache, 0, 'Sprach-Chip bei nur einer Sprache');
+    assert.ok(k.chipFlag.every(h => h <= 20), 'Hinweis als Kapsel statt Punkt ' + k.chipFlag);
+    const id = await page.evaluate(() => contentList('listening').find(x => x.media?.type === 'link')?.id);
+    if (id) {
+      await oeffne(page, id);
+      const notes = await page.evaluate(() => [...document.querySelectorAll('.media-box .player-note, .lesson-page .player-note')].filter(e => e.checkVisibility()).map(e => e.textContent.trim()));
+      assert.ok(notes.length <= 2 && notes.every(t => t.length <= 90), 'Weblink-Hinweise zu lang: ' + JSON.stringify(notes));
+    }
+    await ctx.close();
+  });
+
+  await step('Darstellung B27 (D26-07/08/09): Grammatik – drei Werkzeuge in einer Reihe, Symbole auf einer Höhe; Lernjahr-Reiter füllen die Spur; kurzer Platzhalter', async () => {
+    for (const [w, h, app] of [[393, 852, 'hoch'], [820, 1180], [1440, 900]]) {
+      const { ctx, page } = await open({ app, viewport: { width: w, height: h } });
+      const r = await page.evaluate(() => {
+        nav('grammatik');
+        const t = [...document.querySelectorAll('.gr-trainer')].map(b => b.getBoundingClientRect());
+        const ico = [...document.querySelectorAll('.gr-trainer .ico')].map(i => Math.round(i.getBoundingClientRect().top));
+        const band = document.querySelector('.gr-band');
+        const bb = band.getBoundingClientRect();
+        const last = [...band.querySelectorAll('button')].pop().getBoundingClientRect();
+        const inp = document.getElementById('gr-search');
+        return { tops: t.map(x => Math.round(x.top)), ico, fill: (last.right - bb.left) / bb.width, ph: inp.placeholder, phFits: inp.scrollWidth <= inp.clientWidth + 1 };
+      });
+      assert.equal(new Set(r.tops).size, 1, `${w}: Werkzeuge nicht in einer Reihe ${r.tops}`);
+      assert.ok(Math.max(...r.ico) - Math.min(...r.ico) <= 1, `${w}: Symbole versetzt ${r.ico}`);
+      if (w >= 700) assert.ok(r.fill > 0.97, `${w}: Reiter füllen die Spur nicht (${r.fill.toFixed(2)})`);
+      assert.ok(r.ph.length <= 20, `${w}: Platzhalter zu lang „${r.ph}“`);
+      await ctx.close();
+    }
+  });
+
+  await step('Darstellung B27 (D26-10): Wortkasten auf dem iPhone ohne seitliches Scrollen, alle Wörter erreichbar', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    await oeffne(page, 'g-daje-202-012');
+    const r = await page.evaluate(() => { const b = document.querySelector('#listening-form .word-bank'); const br = b.getBoundingClientRect(); return { cls: b.className, sw: b.scrollWidth, cw: b.clientWidth, aussen: [...b.querySelectorAll('.wb-chip')].filter(c => { const r = c.getBoundingClientRect(); return r.right > br.right + 1 || r.left < br.left - 1; }).length, h: Math.round(br.height) }; });
+    assert.ok(/is-streifen/.test(r.cls), 'kein Handy-Streifen: ' + r.cls);
+    assert.ok(r.sw <= r.cw + 1 && r.aussen === 0, 'seitlich abgeschnitten ' + JSON.stringify(r));
+    assert.ok(r.h <= 110, 'Wortkasten zu hoch ' + r.h);
+    await ctx.close();
+  });
+
+  await step('Darstellung B27 (D26-12): Beamer-Leiste deckend, Inhalt beginnt darunter', async () => {
+    const { ctx, page } = await open({ viewport: { width: 1440, height: 900 } });
+    await page.evaluate(() => { setPortalAudience('teach'); refreshAudience(); });
+    await oeffne(page, 'g-daje-202-003');
+    await page.evaluate(() => document.getElementById('beamer-open')?.click());
+    await page.waitForTimeout(400);
+    const r = await page.evaluate(() => { const b = document.querySelector('.beamer-bar'); b.classList.remove('bm-ruhig'); return { op: +getComputedStyle(b).opacity, bot: b.getBoundingClientRect().bottom, pt: parseFloat(getComputedStyle(document.getElementById('main')).paddingTop), beam: document.documentElement.classList.contains('is-beamer') }; });
+    assert.ok(r.beam, 'Beamer nicht an');
+    assert.equal(r.op, 1, 'Leiste halb durchsichtig');
+    assert.ok(r.pt >= 60, 'Inhalt beginnt unter der Leiste: padding-top ' + r.pt);
+    await ctx.close();
+  });
+
+  await step('Darstellung B27 (D26-13/22): Fortschritt leer – ein Satz, ein Knopf; alte Meldung verschwindet beim Seitenwechsel', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    const r = await page.evaluate(async () => {
+      toast('Alte Meldung');
+      await new Promise(r => setTimeout(r, 800));
+      nav('fortschritt');
+      const s = document.querySelector('.skills');
+      return { leer: s.classList.contains('is-leer'), p: s.querySelectorAll('p').length, knopf: !!s.querySelector('.button[data-nav]'), toast: document.getElementById('toast').hidden };
+    });
+    assert.ok(r.leer && r.p === 1 && r.knopf, 'Leerzustand ' + JSON.stringify(r));
+    assert.ok(r.toast, 'Meldung der vorigen Seite bleibt stehen');
+    const frisch = await page.evaluate(() => { toast('Neu'); nav('start'); return document.getElementById('toast').hidden; });
+    assert.equal(frisch, false, 'gerade gezeigte Meldung beim Seitenwechsel verschluckt');
+    await ctx.close();
+  });
+
+  await step('Darstellung B27 (D26-14/15): Niveau-Karte Kl. 13 in einem Satz; Themen-Überzeile höchstens zwei Teile', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    const r = await page.evaluate(() => {
+      localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: 13 }));
+      nav('start');
+      const nw = document.querySelector('.niveau-wahl p');
+      nav('grammatik');
+      document.querySelector('[data-gr-topic]').click();
+      const eb = document.querySelector('.gr-page .page-head .eyebrow').textContent;
+      return { nw: nw ? nw.textContent.length : 0, eb };
+    });
+    assert.ok(r.nw > 0 && r.nw <= 70, 'Niveau-Text ' + r.nw);
+    assert.ok(r.eb.split(' · ').length <= 2, 'Überzeile „' + r.eb + '“');
+    await ctx.close();
+  });
+
+  await step('Darstellung B27 (D26-16/17): Unterrichtsfenster auf dem iPhone – Fakten ganze Breite, Druckknöpfe 1 + 2; Lehrkraft-Start „Klassensitzungen“ mit „Mehr dazu“', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    const r = await page.evaluate(() => {
+      setPortalAudience('teach'); refreshAudience(); ACC.user = null; nav('start');
+      const live = document.querySelector('.tdc-live');
+      const vis = [...live.querySelectorAll('p')].filter(p => p.checkVisibility()).length;
+      showTeaching('g-daje-202-003');
+      const d = document.getElementById('teaching-dialog');
+      const f = d.querySelector('.teaching-facts > div').getBoundingClientRect().width / d.querySelector('.teaching-facts').getBoundingClientRect().width;
+      const b = [...d.querySelectorAll('.teaching-print-actions .button')].map(x => x.getBoundingClientRect());
+      return { vis, mehr: !!live.querySelector('details.tdc-mehr'), f, rows: [...new Set(b.map(x => Math.round(x.top)))].length, clip: [...d.querySelectorAll('.teaching-print-actions .button')].some(x => x.scrollWidth > x.clientWidth + 1) };
+    });
+    assert.ok(r.mehr && r.vis <= 1, 'Klassensitzungen-Kachel ' + JSON.stringify(r));
+    assert.ok(r.f > 0.95, 'Faktenkachel nicht ganze Breite ' + r.f);
+    assert.ok(r.rows === 2 && !r.clip, 'Druckknöpfe ' + JSON.stringify(r));
+    await ctx.close();
+  });
+
+  await step('Darstellung B27 (D26-18): iPad quer 1180×820 – Übung mittig, Leisten-Knopf innerhalb der Spalte', async () => {
+    const { ctx, page } = await open({ viewport: { width: 1180, height: 820 } });
+    await oeffne(page, 'g-daje-202-020');
+    const r = await page.evaluate(() => { const q = document.querySelector('#listening-form fieldset.q').getBoundingClientRect(); const b = document.querySelector('#listening-form > .checkbar [type=submit]').getBoundingClientRect(); return { l: q.left, r: innerWidth - q.right, w: q.width, br: b.right, qr: q.right }; });
+    assert.ok(Math.abs(r.l - r.r) <= 24, 'nicht mittig ' + JSON.stringify(r));
+    assert.ok(r.w >= 840, 'Spalte zu schmal ' + r.w);
+    assert.ok(r.br <= r.qr + 24, 'Knopf außerhalb der Spalte ' + JSON.stringify(r));
+    await ctx.close();
+  });
+
+  await step('Darstellung B27 (D26-20): Fokus-Modus auf dem iPhone – Leiste unten angedockt, kein Loch unter der Karte', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    await oeffne(page, 'g-daje-202-001');
+    await page.evaluate(() => document.querySelector('#listening-form fieldset.q').scrollIntoView({ block: 'start' }));
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => { const n = document.querySelector('#listening-form > .focus-nav'); return n ? { bot: n.getBoundingClientRect().bottom, vh: innerHeight } : null; });
+    assert.ok(r && r.bot >= r.vh - 12, 'Leiste schwebt in der Mitte ' + JSON.stringify(r));
+    await ctx.close();
+  });
+
+  await step('Darstellung B27: kein waagerechtes Scrollen auf den geänderten Seiten (393 App, 820, 1180, 1440)', async () => {
+    for (const [w, h, app] of [[393, 852, 'hoch'], [820, 1180], [1180, 820], [1440, 900]]) {
+      const { ctx, page } = await open({ app, viewport: { width: w, height: h } });
+      for (const fn of ["nav('grammatik')", "nav('hoeren')", "nav('fortschritt')", "openListening('g-daje-202-003')", "openListening('g-daje-202-012')", "openListening('g-daje-202-020')"]) {
+        await page.evaluate(fn);
+        await page.waitForTimeout(250);
+        const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        assert.ok(o <= 1, `${w}: ${fn} scrollt seitlich (${o}px)`);
+      }
       await ctx.close();
     }
   });

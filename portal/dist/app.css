@@ -15950,3 +15950,209 @@ html.is-beamer { scroll-padding-top: 76px; }
 /* N25-14: Buchstaben-Chips brechen auch im Handy-Streifen um (zehn Buchstaben passen in zwei Zeilen), nichts rechts außerhalb */
 :root[data-skin] .lesson-page .word-bank.is-buchstaben.is-streifen { flex-wrap: wrap; overflow-x: visible; }
 .lesson-page .word-bank.is-buchstaben .wb-chip { min-width: 44px; padding: 0 12px; font-weight: 600; }
+
+/* ===== Build 27 · Darstellung (7k-b27-darstellung, D26-01 … D26-25 aus runde26/darstellung.md) =====
+   1. Gestaltungsstufen ergänzt (Chip, Knopfhöhen, Kartenabstand, drei Schattenstufen) und auf die sichtbarsten Bausteine
+      gelegt: Knöpfe, kleine Chips (Niveau/Stufe/Meta/Hinweis), Karten, Überzeilen, Fußzeile. Kein Umbau alter Blöcke.
+   2. Befunde D26-01 … D26-25 (Lückenliste als Spalte, Fehlerziffer an der Kapsel, Wortkasten umbrechen, Beamer-Leiste
+      deckend, iPad quer zentriert, Hörkatalog/Weblink/Fortschritt entschlackt …). Beamer, Druck, Dunkel und erhöhter
+      Kontrast bleiben unberührt (Farbanpassungen nur bei prefers-contrast: no-preference). */
+
+/* --- 1. Stufen --- */
+:root {
+  --fs-cap: 12px; /* Überzeile, Chip */
+  --chip-h: 26px;
+  --btn-h-lg: 50px; /* eine Hauptaktion je Bildschirm */
+  --btn-h: 44px;
+  --btn-h-sm: 36px; /* mit Trefferfläche 44 px über ::after */
+  --card-pad: 20px;
+  --card-pad-y: 18px;
+  --e1: 0 1px 2px rgb(16 24 40 / 0.05); /* Kacheln */
+  --e2: var(--lift); /* Karten */
+  --e3: 0 24px 60px -20px rgb(16 24 40 / 0.35); /* Blätter, Leisten, Meldungen */
+}
+@media (max-width: 640px) { :root { --card-pad: 16px; --card-pad-y: 16px; } }
+
+/* Knöpfe: eine Höhe, eine Schriftgröße (gemessen: 42/44 px, 14/15 px gemischt) */
+:is(#main, dialog) .button:is(.primary, .secondary):not(.large):not(.top-btn):not(.compact) { min-height: var(--btn-h); font-size: var(--fs-sm); }
+:is(#main, dialog) .button.large:is(.primary, .secondary) { min-height: var(--btn-h-lg); }
+
+/* Kleine Chips (Niveau, Stufe, Meta, Hinweis): 26 px, 12 px/650, Pille – vorher 23, 25, 27 px */
+:is(.lesson-chips, .lcard-chips, .lcard-meta, .gr-stufe-zeile) > :is(.lvl, .chip-plain, .chip-solid, .flag),
+.lesson-page .unchecked-note {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: var(--chip-h);
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-cap);
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+.lesson-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* D26-04: Niveau-Chip im Dunkelmodus nicht mehr hellblau leuchtend */
+@media (prefers-contrast: no-preference) {
+  :root[data-theme='dark'] :is(.lesson-chips, .gr-stufe-zeile) > .lvl,
+  :root[data-theme='dark'] .lvl:not(.lcard-chips .lvl) {
+    background: color-mix(in srgb, var(--blue) 24%, transparent);
+    color: color-mix(in srgb, var(--blue) 55%, white);
+  }
+}
+
+/* Karten: ein Innenabstand (vorher 14–22 px je Karte) */
+:root[data-skin] #main :is(.next-card, .jg-wahl, .tdc, .note-card, .panel, .today-panel, .week-panel) { padding: var(--card-pad-y) var(--card-pad); }
+
+/* Überzeilen: eine Stärke (vorher 600/700 gemischt) */
+#main :is(.eyebrow, .q-type) { font-size: var(--fs-cap); font-weight: 650; }
+
+/* --- D26-03: Fußzeile – Impressum (Link) so groß wie Datenschutz/Quellen (Knöpfe) --- */
+:is(.foot-links, .legal-links) :is(a, button) { font-size: var(--fs-xs) !important; font-weight: 500; line-height: 1.4; }
+
+/* --- D26-01: Ergebnis nicht unter dem schlanken Kopf (Höhe für portal.js ergebnisAbstand) --- */
+.ex-kopf-mass { position: fixed; top: 0; left: 0; width: 1px; visibility: hidden; pointer-events: none; height: calc(44px + env(safe-area-inset-top, 0px)); }
+.result-banner { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+
+/* --- D26-02: Lückenliste als bündige Spalte (views.js gapZeilen: eine <span class="gl"> je Zeile) --- */
+.lesson-page .gap-text.is-liste { white-space: normal; line-height: 1.4; }
+.lesson-page .gap-text.is-liste .gl {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  column-gap: 12px;
+  min-height: 48px;
+  padding: 2px 0;
+  border-bottom: 0.5px solid var(--hairline);
+}
+.lesson-page .gap-text.is-liste .gl:last-child { border-bottom: 0; }
+:root[data-skin] .lesson-page .q .gap-text.is-liste .gl > input.gap:not(.cell) { flex: none; margin-left: auto; margin-right: 0; }
+html.is-beamer .lesson-page .gap-text.is-liste .gl > .bm-gapno { margin-left: auto; }
+html.is-beamer[data-skin] .lesson-page .q .gap-text.is-liste .gl > .bm-gapno + input.gap:not(.cell) { margin-left: 0; }
+
+/* --- D26-11: Fehlerziffer nicht im Textfluss, sondern als kleines Abzeichen an der Ecke der Kapsel --- */
+.lesson-page .gap-text sup.gap-n {
+  position: relative;
+  z-index: 2;
+  margin: 0 calc(-1.35em - 8px) 0 0;
+  left: 4px;
+  vertical-align: 1.35em;
+  pointer-events: none;
+}
+.lesson-page .gap-text.is-liste .gl > sup.gap-n { position: absolute; top: 0; right: -6px; left: auto; margin: 0; vertical-align: baseline; }
+html.is-beamer .lesson-page .gap-text sup.gap-n { display: none; } /* am Beamer steht die Lückennummer (.bm-gapno) davor */
+
+/* --- D26-04/24: „Noch nicht geprüft“ als Chip, so breit wie sein Text --- */
+.lesson-page .unchecked-note { justify-self: start; align-self: start; width: fit-content; max-width: 100%; margin: 8px 0 0; font-weight: 500; }
+
+/* --- D26-05: Weblink-Hören – ein Satz zum Zurückkommen, klein und ruhig --- */
+.link-app-hinweis { font-weight: 400; font-size: var(--fs-xs); }
+.lesson-page .player-frame.film ~ .player-note { margin-top: 8px; }
+
+/* --- D26-06: Hörkatalog – „Noch nicht geprüft“ als Punkt in der Metazeile, Beschreibung einzeilig --- */
+.lcard-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.lcard-meta > .flag.flag-unchecked { height: auto; padding: 0; background: none; border: 0; color: var(--label-2); font-size: var(--fs-xs); font-weight: 500; gap: 6px; }
+.lcard-meta > .flag.flag-unchecked::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+.page.is-wenige .lcard-body p { -webkit-line-clamp: 2; line-clamp: 2; }
+@media (max-width: 640px) { :is(.page, .page.is-wenige) .lcard-body p { -webkit-line-clamp: 1; line-clamp: 1; } }
+.page.is-wenige > .catalog-count { margin-top: 0; }
+
+/* --- D26-07: Grammatik-Werkzeuge im 3er-Raster, Symbole auf einer Höhe --- */
+.gr-trainers { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+@media (max-width: 640px) {
+  .gr-trainer { justify-content: flex-start; padding-top: 14px; }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .gr-trainer { align-items: flex-start; padding: 14px 14px; gap: 12px; }
+  .gr-trainer b { font-size: var(--fs-base); }
+}
+
+/* --- D26-08: Lernjahr-Reiter füllen ihre Spur; Stufen-Zeile auf dem Telefon mit Ausblendung statt hartem Schnitt --- */
+@media (min-width: 700px) {
+  .gr-page .gr-band { padding-right: 3px; -webkit-mask-image: none; mask-image: none; }
+  .gr-page .gr-band button { flex: 1 1 0; min-width: 0; }
+}
+@media (max-width: 699px) {
+  .gr-page .gr-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+  .gr-page .gr-filter::-webkit-scrollbar { display: none; }
+  .gr-page .gr-filter > .chip { flex: none; }
+}
+
+/* --- D26-10: Wortkasten auf dem Telefon umbrechen (zwei Zeilen sichtbar, dann senkrecht), nicht seitlich scrollen --- */
+:root[data-skin] .lesson-page .word-bank.is-streifen {
+  flex-wrap: wrap;
+  overflow-x: hidden;
+  overflow-y: auto;
+  gap: 6px;
+  max-height: calc(2 * 40px + 6px + 16px);
+  scroll-snap-type: none;
+}
+:root[data-skin] .lesson-page .word-bank.is-streifen .wb-chip { flex: 0 0 auto; min-height: 40px; padding: 4px 13px; font-size: 15px; scroll-snap-align: none; }
+
+/* --- D26-12: Beamer-Leiste deckend; beim Lesen tritt sie ganz zurück statt halb durchsichtig über dem Text zu liegen --- */
+html.is-beamer .beamer-bar { opacity: 1; background: color-mix(in srgb, var(--glass-solid) 96%, var(--canvas)); -webkit-backdrop-filter: saturate(1.4) blur(20px); backdrop-filter: saturate(1.4) blur(20px); box-shadow: var(--e3); transition: opacity 0.2s, transform 0.2s; }
+html.is-beamer .beamer-bar.bm-ruhig:not(:hover):not(:focus-within) { opacity: 0; transform: translateY(-12px); }
+html.is-beamer #main { padding-top: 64px; }
+
+/* --- D26-13: Fortschritt leer – Titel, ein Satz, ein Knopf; Anmelden im Satz in Satzgröße --- */
+.skills.is-leer { display: grid; justify-items: start; gap: 8px; }
+.skills.is-leer > p { margin: 0 0 6px; }
+.skills p .quiet[data-acc-open] { font: inherit; padding: 0; min-height: 0; }
+
+/* --- D26-15: Stufe des Themas als Chip unter dem Titel --- */
+.gr-stufe-zeile { margin: 8px 0 0; }
+
+#teaching-dialog .teaching-facts:has(> div:only-child) { grid-template-columns: minmax(0, 1fr); }
+/* --- D26-16: „Für deinen Unterricht“ auf dem Telefon – Faktenkachel ganze Breite, Druckknöpfe 1 + 2 --- */
+@media (max-width: 640px) {
+  #teaching-dialog .teaching-print-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  #teaching-dialog .teaching-print-actions > :first-child { grid-column: 1 / -1; }
+  #teaching-dialog .teaching-print-actions > .button { width: 100%; padding-inline: 10px; }
+  #teaching-dialog .studio-actions:not(.teaching-print-actions) { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #teaching-dialog .studio-actions:not(.teaching-print-actions) > .button { width: 100%; }
+}
+
+/* --- D26-17: Lehrkraft-Start „Klassensitzungen“ – ein Satz, ein Knopf, Details hinter „Mehr dazu“ --- */
+.tdc-mehr { margin-top: 8px; }
+.tdc-mehr > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: var(--fs-sm); font-weight: 600; cursor: pointer; list-style: none; }
+.tdc-mehr > summary::-webkit-details-marker { display: none; }
+.tdc-mehr > summary::after { content: '›'; margin-left: 6px; transition: transform 0.15s; }
+.tdc-mehr[open] > summary::after { transform: rotate(90deg); }
+.tdc-mehr > p { margin: 4px 0 0; }
+
+/* --- D26-18: iPad quer (und Laptop bis 1399 px): Übung mittig, Leiste an dieselbe Breite gebunden --- */
+@media (min-width: 861px) and (max-width: 1399px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung #main > .lesson-page:has(.listening-layout.is-solo) { max-width: 920px; margin-inline: auto; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.is-solo { max-width: none; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page:has(.listening-layout.is-solo) #listening-form > .checkbar {
+    padding-inline: max(20px, calc((100vw - 920px) / 2 + 20px));
+  }
+}
+
+/* --- D26-19: Zuordnen auf dem Telefon kompakter, beide Spalten oben bündig --- */
+@container (max-width: 360px) {
+  .lesson-page .mt.is-seite .mt-row { padding: 6px 8px; gap: 2px; }
+  .lesson-page .mt.is-seite .mt-slot { min-height: 44px; }
+  .lesson-page .mt.is-seite .mt-left { line-height: 1.25; }
+}
+@media (max-width: 560px) {
+  .lesson-page .mt.is-seite > .mt-pool { padding-top: 0; }
+}
+
+/* --- D26-20: Fokus-Modus – Leiste am unteren Rand andocken, kein leerer Bereich zwischen Karte und Leiste --- */
+@media (max-width: 699px) {
+  html:not(.is-beamer) body.in-uebung #listening-form.focus { display: flex; flex-direction: column; min-height: calc(100svh - 64px); }
+  :root[data-skin]:not(.is-beamer) body.in-uebung .lesson-page #listening-form.focus > .focus-nav { margin-top: auto; }
+}
+
+/* --- D26-21: schlanker Kopf deckend genug, kein durchscheinender Text --- */
+.ex-kopf { background: color-mix(in srgb, var(--glass-solid, #fff) 97%, var(--canvas)); }
+
+/* --- D26-23: Nummer der Aufgabe immer ruhig; „aktuell“ zeigt der Kartenrand --- */
+:root[data-skin='daje'] #listening-form.focus .q.is-current:not(.is-kept) .q-num { background: color-mix(in srgb, var(--blue) 11%, transparent); color: var(--blue); box-shadow: none; }
+
+/* --- D26-25: ausgewähltes Segment in den Einstellungen im Dunkelmodus deutlich --- */
+@media (prefers-contrast: no-preference) {
+  :root[data-theme='dark'] .settings-dialog .pills .pill[aria-pressed='true'] { background: rgb(255 255 255 / 0.16); color: color-mix(in srgb, var(--blue) 45%, white); }
+}

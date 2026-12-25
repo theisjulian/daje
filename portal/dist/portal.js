@@ -475,7 +475,7 @@ function checkListening() {
     const ok = persistPortal();
     renderListening();
     const banner = document.querySelector('.result-banner');
-    if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - Math.max(84, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex-top')) || 0)), behavior: 'instant' }); // Build 15 (L15-18): unter der stehenden Kopfzeile am Laptop
+    if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - ergebnisAbstand()), behavior: 'instant' }); // Build 15 (L15-18): unter der stehenden Kopfzeile am Laptop
     if (!ok) toast('Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.');
     return;
   }
@@ -499,9 +499,23 @@ function checkListening() {
   // Abstand oben, damit die Meldung („… richtig“) die Überschrift nicht verdeckt.
   const banner = document.querySelector('.result-banner');
   banner?.classList.add('is-new'); // Ergebnis-Moment nur direkt nach dem Korrigieren animieren
-  if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - Math.max(84, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex-top')) || 0)), behavior: 'instant' }); // Build 15 (L15-18): unter der stehenden Kopfzeile am Laptop
+  if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - ergebnisAbstand()), behavior: 'instant' }); // Build 15 (L15-18): unter der stehenden Kopfzeile am Laptop
   // Das Ergebnis steht im Kasten oben (Medaille, Lob, nächster Schritt); eine Meldung nur, wenn Speichern scheitert.
   if (!ok) toast('Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.');
+}
+/* Build 27 (D26-01): Abstand oben für das Ergebnis – unter der stehenden Kopfzeile am Laptop (--ex-top, L15-18) und
+   auf dem iPhone unter dem schlanken Kopf (.ex-kopf, erscheint erst nach dem Scrollen: Höhe über .ex-kopf-mass in app.css). */
+function ergebnisAbstand() {
+  const exTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex-top')) || 0;
+  let kopf = 0;
+  if (document.body.classList.contains('in-uebung') && matchMedia('(max-width: 699px)').matches && !document.documentElement.classList.contains('is-beamer')) {
+    const m = document.createElement('div');
+    m.className = 'ex-kopf-mass';
+    document.body.append(m);
+    kopf = m.offsetHeight ? m.offsetHeight + 16 : 0;
+    m.remove();
+  }
+  return Math.max(84, exTop, kopf);
 }
 function favoritePage() {
   const p = portalProfile(),
@@ -1143,7 +1157,7 @@ function showTeaching(id) {
     const parts = x.questions.reduce((n, q) => n + TheisContent.scoreAnswer(q, '').max, 0);
     const gaps = x.questions.every(q => ['gap_fill', 'gap_choice', 'note_fill', 'table_fill'].includes(q.type) || TheisContent.scoreAnswer(q, '').max <= 1);
     return parts > x.questions.length ? ' · ' + (gaps ? plural(parts, 'Lücke', 'Lücken') : plural(parts, 'Teil', 'Teile')) : '';
-  })()}</b><span>${formats.join(' · ')}</span></div></div><p>${esc(x.description)}</p>${workingLessonNotice(x)}${x.media?.type === 'speech' ? '<div class="editor-banner">Demomaterial mit synthetischer Browserstimme. Keine redaktionell freigegebene authentische Prüfungsaufnahme.</div>' : ''}<h3>Drucken oder als PDF speichern</h3><p>In der Vorschau wählst du Design, Schrift und die Sprache der Arbeitsanweisungen.</p><div class="studio-actions"><button class="button primary" data-portal="print-questions">Aufgabenblatt</button><button class="button secondary" data-portal="print-solutions">Lösungen</button><button class="button secondary" data-portal="print-key">Kurzer Schlüssel</button></div><h3>Vor dem Einsatz</h3><p>${
+  })()}</b><span>${formats.join(' · ')}</span></div></div>${/* Build 27 (D26-16): Beschreibung, die nur den Titel wiederholt, weglassen */ x.description && !String(x.description).includes(x.title) ? `<p>${esc(x.description)}</p>` : ''}${workingLessonNotice(x)}${x.media?.type === 'speech' ? '<div class="editor-banner">Demomaterial mit synthetischer Browserstimme. Keine redaktionell freigegebene authentische Prüfungsaufnahme.</div>' : ''}<h3>Drucken oder als PDF speichern</h3><p>In der Vorschau wählst du Design, Schrift und die Sprache der Arbeitsanweisungen.</p><div class="studio-actions teaching-print-actions"><button class="button primary" data-portal="print-questions">Aufgabenblatt</button><button class="button secondary" data-portal="print-solutions">Lösungen</button><button class="button secondary" data-portal="print-key">Kurzer Schlüssel</button></div><h3>Vor dem Einsatz</h3><p>${
     x.kind === 'grammar'
       ? 'Passen Niveau und Länge zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Aufgabenblatt ausdrucken.'
       : 'Passen Niveau, Länge und Medium zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Aufgabenblatt ausdrucken und das Medium im Unterricht abspielen.'
