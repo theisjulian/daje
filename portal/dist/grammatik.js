@@ -535,7 +535,8 @@ document.addEventListener('click', e => {
   wsAutoTitle();
   wsSave();
   wsRefresh();
-  toast(neu.length === 1 ? '1 Übung in die Unterrichtsmappe gelegt.' : neu.length + ' Übungen in die Unterrichtsmappe gelegt.');
+  document.body.classList.remove('tb-min'); // Build 31 (R30-02): Zähler am Reiter „Mehr“ sichtbar, „Öffnen“ in der Meldung
+  toast(neu.length === 1 ? '1 Übung in die Unterrichtsmappe gelegt.' : neu.length + ' Übungen in die Unterrichtsmappe gelegt.', { label: 'Öffnen', attr: 'data-ws-open' });
 });
 
 /* Build 24 (S23-04): Sprungmarke zu „Extra · Lehrplanthemen“ (ohne die Adresse zu ändern) */

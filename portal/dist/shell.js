@@ -354,6 +354,29 @@ function mirrorLanguageSelect() {
   });
 })();
 
+/* Build 31 (R30-15): iPhone quer (≤ 500 px hoch) – die schwebende Tab-Leiste lag beim Öffnen einer Seite über dem ersten
+   Bedienelement (Lernjahr bei Verben, erste Karte, erste Zeile der Merkliste). Liegt in Ruhe ein Bedienelement darunter,
+   startet die Leiste eingeklappt; Hochwischen, Seitenende oder Scrollen am Seitenanfang holen sie wie gewohnt zurück. */
+(() => {
+  const tief = matchMedia('(max-height: 500px) and (orientation: landscape) and (max-width: 860px)');
+  const pruefen = () => {
+    if (!tief.matches || scrollY > 4 || document.querySelector('dialog[open]')) return;
+    const tb = document.querySelector('.tabbar');
+    if (!tb || !tb.getClientRects().length || document.body.classList.contains('tb-min')) return;
+    const r = tb.getBoundingClientRect();
+    const drunter = [...document.querySelectorAll('#main :is(button, a[href], input, select, textarea, summary, [role="button"])')].some(e => {
+      const q = e.getBoundingClientRect();
+      return q.width && q.height && q.bottom > r.top + 4 && q.top < r.bottom && q.right > r.left && q.left < r.right;
+    });
+    if (drunter) document.body.classList.add('tb-min');
+  };
+  addEventListener('DOMContentLoaded', () => {
+    const main = document.getElementById('main');
+    if (main) new MutationObserver(() => requestAnimationFrame(() => requestAnimationFrame(pruefen))).observe(main, { childList: true });
+    tief.addEventListener?.('change', pruefen);
+  });
+})();
+
 /* Tastatur (Computer, iPad mit Tastatur): Strg/⌘ + Eingabe korrigiert die geöffnete Übung. */
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !(e.metaKey || e.ctrlKey) || e.isComposing) return;
@@ -561,7 +584,29 @@ document.addEventListener('keydown', e => {
     if (!root.classList.contains('is-beamer') || view !== 'hoeruebung') return;
     const lay = main.querySelector('.listening-layout');
     const t = lay && lay.classList.contains('lay-text') ? lay.querySelector('.l-side') : main.querySelector('#listening-form fieldset.q') || main.querySelector('.l-tasks');
-    t && t.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (!t) return;
+    /* Build 31 (R30-09): Ziel unter der schwebenden Beamer-Leiste (+16 px), und keine halb angeschnittene Überschrift
+       darüber: Steht die zugehörige Überschrift (Übungstitel bzw. „Aufgaben“) nah genug, beginnt das Bild mit ihr. */
+    const bar = document.querySelector('.beamer-bar');
+    const oben = Math.max(16, bar && bar.getClientRects().length ? Math.round(bar.getBoundingClientRect().bottom) + 16 : 16);
+    const titel = main.querySelector('.lesson-head');
+    const kopf = t.classList.contains('l-side') ? null : lay && lay.querySelector('.l-tasks > .tasks-head');
+    const sicht = e => e && e.getClientRects().length;
+    const tTop = t.getBoundingClientRect().top;
+    // Kandidat passt, wenn die Aufgabe im oberen Bildteil bleibt und keine Überschrift halb angeschnitten ist.
+    const rest = shift => Math.max(0, ...[titel, kopf].filter(sicht).map(h => {
+      const r = h.getBoundingClientRect();
+      return r.top - shift < 0 && r.bottom - shift > 0 ? r.bottom - shift : 0;
+    }));
+    const passt = c => {
+      const shift = c.getBoundingClientRect().top - oben;
+      return (c === t || tTop - shift <= innerHeight * 0.5) && !rest(shift);
+    };
+    const ziel = [titel, kopf, t].filter(sicht).find(passt) || t;
+    let y = scrollY + ziel.getBoundingClientRect().top - oben;
+    const r0 = rest(ziel.getBoundingClientRect().top - oben);
+    if (r0 && r0 < oben) y += r0 + 4; // Rest einer Überschrift ganz hinausschieben
+    window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'instant' });
   };
   function sync() {
     if (busy) return;

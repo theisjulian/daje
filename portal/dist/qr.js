@@ -57,7 +57,7 @@ function showQR(id, pick) {
     ? `<div class="qr-tabs" role="tablist">${sib.map(y => `<button role="tab" aria-selected="${y.id === cur.id}" data-qr-pick="${esc(y.id)}"><b>${esc(y.levelLabel || y.level)}</b><small>${esc(y.level)}</small></button>`).join('')}<button role="tab" aria-selected="false" data-qr-series="${esc(x.series)}"><b>Alle Stufen</b><small>Auswahlseite</small></button></div>`
     : '';
   d.innerHTML = `<div class="qr-head"><span class="eyebrow">Zum Mitmachen scannen</span><button class="button secondary" data-close="qr-dialog">Schließen</button></div>
-  <h2 id="qr-title">${esc(x.seriesTitle || cur.title)}</h2>${tabs}
+  <h2 id="qr-title">${typeof titelAmbito === 'function' ? titelAmbito(x.seriesTitle || cur.title) : esc(x.seriesTitle || cur.title)}</h2>${tabs}
   <div class="qr-card">${qrSVG(url, 'QR-Code zu ' + cur.title)}</div>
   <p class="qr-sub"${(x.seriesTitle || cur.title) === cur.title ? ' hidden' : ''}>${esc(cur.title)}</p>
   <p class="qr-url">${qrUrlHTML(url)}</p>

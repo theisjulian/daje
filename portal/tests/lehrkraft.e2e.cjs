@@ -36,6 +36,8 @@ function serve() {
 }
 const results = [];
 async function step(name, fn) {
+  // Build 31: SCHRITT=<Textteil> führt nur passende Schritte aus (gezieltes Wiederholen)
+  if (process.env.SCHRITT && !name.includes(process.env.SCHRITT)) return;
   try {
     await fn();
     results.push(['ok', name]);
@@ -1516,6 +1518,242 @@ async function step(name, fn) {
     await q.evaluate(() => { setPortalAudience('learn'); refreshAudience(); nav('grammatik'); });
     assert.equal(await q.locator('.pruef-offen').count(), 0);
     await c2.close();
+  });
+
+  /* ===== Build 31 · Lehrkraft (R30-01 … R30-15, runde30/nachpruefung.md) ===== */
+  // Telefon/iPad-Kontext (Touch, mobil) in der Lehrkraft-Ansicht
+  async function geraet({ viewport, mobile = true, dark = false } = {}) {
+    const c = await browser.newContext({ viewport, locale: 'de-DE', reducedMotion: 'reduce', hasTouch: mobile, isMobile: mobile, colorScheme: dark ? 'dark' : 'light' });
+    await c.route(/supabase\.co|youtube|ytimg|openverse/, r => r.abort());
+    await c.addInitScript(() => (window.DAJE_E2E = true));
+    await c.addInitScript(MOCK);
+    const q = await c.newPage();
+    await q.addInitScript(FRAGE_JA);
+    q.on('dialog', d => d.accept());
+    q.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
+    await q.goto(base + '?intro=0', { waitUntil: 'networkidle' });
+    await q.evaluate(() => { save('daje-lehrkraft-ok', true); setPortalAudience('teach'); refreshAudience(); });
+    return { c, q };
+  }
+  const kontrast = (a, b) => {
+    const lum = s => { const [r, g, bl] = s.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+    const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+    return (x + 0.05) / (y + 0.05);
+  };
+
+  await step('B31 R30-01/R30-09: Beamer – jeder Aufgabentyp bei 1280×720, 1440×900, 1920×1080: Spalte breit, nichts abgeschnitten, Fortschritt ungekürzt, Sprungziel frei von der Leiste', async () => {
+    for (const [w, h] of [[1280, 720], [1440, 900], [1920, 1080]]) {
+      const { ctx: c2, page: q } = await fresh({ viewport: { width: w, height: h } });
+      const typen = await q.evaluate(() => {
+        const seen = {}, out = [['tabelle-3sp', 'g-ecco1-are-presente-s1']];
+        [...contentList('grammar'), ...contentList('listening')].forEach(t => (t.questions || []).forEach(x => { if (!seen[x.type]) (seen[x.type] = 1), out.push([x.type, t.id]); }));
+        return out;
+      });
+      assert.ok(typen.length >= 15, 'zu wenige Aufgabentypen: ' + typen.length);
+      for (const [typ, id] of typen) {
+        await q.evaluate(() => document.documentElement.classList.contains('is-beamer') && document.querySelector('[data-beamer="end"]')?.click());
+        await q.evaluate(id => openListening(id), id);
+        await q.waitForSelector('#beamer-open', { state: 'visible' });
+        await q.click('#beamer-open');
+        await q.waitForFunction(() => document.documentElement.classList.contains('is-beamer'));
+        await q.waitForTimeout(350);
+        const m = await q.evaluate(() => {
+          const main = document.getElementById('main');
+          const clip = [];
+          for (const e of main.querySelectorAll('*')) {
+            if (!e.getClientRects().length || e.closest('.sr-only')) continue;
+            const cs = getComputedStyle(e);
+            if (e.clientWidth > 4 && /hidden|auto|scroll|clip/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 2) clip.push((e.className || e.tagName) + ' ' + e.scrollWidth + '>' + e.clientWidth);
+          }
+          const prog = main.querySelector('.cb-prog-t');
+          const bar = document.querySelector('.beamer-bar').getBoundingClientRect();
+          const unter = [...main.querySelectorAll('h1, h2, h3, legend, .eyebrow, .q-prompt, label, .q-num')].filter(e => {
+            const r = e.getBoundingClientRect();
+            return r.width && r.height && r.bottom > bar.top + 2 && r.top < bar.bottom - 2 && r.right > bar.left && r.left < bar.right;
+          }).map(e => e.textContent.trim().slice(0, 30));
+          const halb = [main.querySelector('.lesson-head'), main.querySelector('.l-tasks > .tasks-head')].filter(e => e && e.getClientRects().length).filter(e => {
+            const r = e.getBoundingClientRect();
+            return r.top < -1 && r.bottom > 1;
+          }).map(e => e.className);
+          return { lw: main.querySelector('.listening-layout').getBoundingClientRect().width, iw: innerWidth, clip, prog: prog && prog.getClientRects().length ? prog.scrollWidth - prog.clientWidth : 0, sw: document.documentElement.scrollWidth - innerWidth, unter, halb };
+        });
+        const wo = `${w}×${h} ${typ} (${id})`;
+        assert.ok(m.lw >= Math.min(m.iw * 0.8, 1100), wo + ': Übungsspalte ' + Math.round(m.lw) + ' px');
+        assert.deepEqual(m.clip, [], wo + ': abgeschnitten');
+        assert.ok(m.prog <= 1, wo + ': Fortschritt gekürzt');
+        assert.ok(m.sw <= 1, wo + ': seitliches Scrollen');
+        assert.deepEqual(m.unter, [], wo + ': Text unter der Beamer-Leiste');
+        assert.deepEqual(m.halb, [], wo + ': Überschrift halb angeschnitten');
+      }
+      await c2.close();
+    }
+  });
+
+  await step('B31 R30-02/R30-13: Mappe beim Sammeln (iPhone): Tab-Leiste mit Zähler zurück, Meldung „In der Mappe · n Übungen“ mit „Öffnen“ (1 Tap aus Liste und Übung); Meldung nie über der Druckvorschau', async () => {
+    const { c, q } = await geraet({ viewport: { width: 393, height: 852 } });
+    await q.evaluate(() => { nav('grammatik'); GR_STATE.topic = 'ecco1-passato-prossimo-essere'; render(); });
+    await q.waitForSelector('[data-ws-add]');
+    for (let i = 0; i < 6; i++) { await q.mouse.wheel(0, 300); await q.waitForTimeout(60); }
+    await q.waitForTimeout(250);
+    const add = q.locator('[data-ws-add]').nth(3);
+    await add.scrollIntoViewIfNeeded();
+    await q.evaluate(() => document.body.classList.add('tb-min')); // Zustand beim Lesen nach unten
+    await add.tap();
+    await q.waitForTimeout(250);
+    const s = await q.evaluate(() => {
+      const t = document.getElementById('toast'), r = t.getBoundingClientRect(), tb = document.querySelector('.tabbar').getBoundingClientRect();
+      const z = document.querySelector('.tabbar [data-sheet="more"] .tab-zahl')?.getBoundingClientRect();
+      return { min: document.body.classList.contains('tb-min'), txt: t.hidden ? '' : t.querySelector('.toast-t')?.textContent, btn: !!t.querySelector('button[data-ws-open]'), role: t.getAttribute('role'), inV: r.top >= 0 && r.bottom <= innerHeight, ueberLeiste: r.bottom <= tb.top + 1, zahl: z && z.bottom <= innerHeight && z.top >= 0 };
+    });
+    assert.equal(s.min, false, 'Tab-Leiste bleibt eingeklappt');
+    assert.equal(s.txt, 'In der Mappe · 1 Übung');
+    assert.ok(s.btn && s.role === 'status' && s.inV && s.ueberLeiste && s.zahl, JSON.stringify(s));
+    await q.locator('#toast button[data-ws-open]').tap();
+    await q.waitForFunction(() => document.getElementById('ws-dialog')?.open);
+    assert.equal(await q.evaluate(() => document.getElementById('toast').hidden), true, 'Meldung bleibt nach „Öffnen“');
+    // aus der Übung: In die Mappe → „Öffnen“ = 1 Tap
+    await q.evaluate(() => { document.getElementById('ws-dialog').close(); openListening('g-daje-202-020'); });
+    await q.waitForSelector('[data-ws-add="g-daje-202-020"]', { state: 'attached' });
+    await q.evaluate(() => document.querySelector('[data-ws-add="g-daje-202-020"]').click());
+    assert.match(await q.textContent('#toast .toast-t'), /^In der Mappe · 2 Übungen$/);
+    await q.locator('#toast button[data-ws-open]').tap();
+    await q.waitForFunction(() => document.getElementById('ws-dialog')?.open);
+    // Meldung verschwindet von selbst (≤ 5 s) und mit Esc
+    await q.evaluate(() => { document.getElementById('ws-dialog').close(); toast('x', { label: 'Öffnen', attr: 'data-ws-open' }); });
+    await q.keyboard.press('Escape');
+    assert.equal(await q.evaluate(() => document.getElementById('toast').hidden), true, 'Esc schließt die Meldung nicht');
+    // R30-13: offene Meldung + Druckvorschau
+    await q.evaluate(() => { toast('In die Unterrichtsmappe gelegt.'); wsPrint(0); });
+    await q.waitForSelector('#teaching-print .paper');
+    assert.equal(await q.evaluate(() => document.getElementById('toast').hidden), true, 'Meldung liegt über der Druckvorschau');
+    await c.close();
+  });
+
+  await step('B31 R30-03/R30-11: Mappe auf dem iPhone – Liste zuerst, ein Scrollbereich, ≥ 4 Übungen (normal) bzw. ≥ 1 (sehr groß) sichtbar; „Alles leeren“ zuletzt', async () => {
+    for (const [ts, min] of [['normal', 4], ['sehrgross', 1]]) {
+      const { c, q } = await geraet({ viewport: { width: 393, height: 852 } });
+      await q.evaluate(ts => { prefs.textSize = ts; applyLook(); wsDraft = { title: '', sheets: [['g-daje-202-003', 'g-daje-202-020', 'g-daje-202-032', 'g-ecco1-a-in-m3', 'g-daje-202-037', 'g-it12-scrittura-s1']], rule: false, ruleSet: true }; wsAutoTitle(); wsSave(); wsComposer(); }, ts);
+      await q.waitForTimeout(300);
+      const m = await q.evaluate(() => {
+        const d = document.getElementById('ws-dialog'), dr = d.getBoundingClientRect(), bar = d.querySelector('.ws-bar').getBoundingClientRect();
+        const vis = [...d.querySelectorAll('.ws-item')].filter(li => { const r = li.getBoundingClientRect(); return r.top >= dr.top && r.bottom <= bar.top + 1; }).length;
+        const scroller = [d, ...d.querySelectorAll('*')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2).map(e => e.id || e.className);
+        const setup = d.querySelector('details.ws-setup');
+        const vorListe = !!setup && !!(d.querySelector('.ws-sheets').compareDocumentPosition(setup) & Node.DOCUMENT_POSITION_FOLLOWING);
+        return { vis, scroller, setup: !!setup && !setup.open && !!setup.querySelector('#ws-name') && !!setup.querySelector('[data-ws-stufen], [data-ws-diff-kern]'), vorListe };
+      });
+      assert.ok(m.vis >= min, ts + ': sichtbare Übungen ' + m.vis);
+      assert.deepEqual(m.scroller, ['ws-dialog'], ts + ': Scrollbereiche');
+      assert.ok(m.setup && m.vorListe, ts + ': „Blatt einrichten“ zugeklappt nach der Liste ' + JSON.stringify(m));
+      if (ts === 'normal') {
+        await q.click('.ws-mehr > summary');
+        const menu = await q.evaluate(() => [...document.querySelectorAll('.ws-mehr-menu > *')].map(b => ({ t: b.textContent.trim(), y: b.getBoundingClientRect().top, x: b.getBoundingClientRect().left, pl: getComputedStyle(b).paddingLeft, bt: getComputedStyle(b).borderTopWidth })).sort((a, b) => a.y - b.y));
+        assert.equal(menu[menu.length - 1].t, 'Alles leeren', JSON.stringify(menu));
+        assert.ok(menu.every(b => b.pl === menu[0].pl && Math.abs(b.x - menu[0].x) < 1), 'Einzug ungleich ' + JSON.stringify(menu));
+        assert.notEqual(menu[menu.length - 1].bt, '0px', 'Trennlinie fehlt');
+      }
+      await c.close();
+    }
+  });
+
+  await step('B31 R30-04: Sprachmittlung eingeklappt (iPhone) – Umfang bei allen 16 langen Aufträgen sichtbar, normal und sehr groß', async () => {
+    const { c, q } = await geraet({ viewport: { width: 393, height: 852 } });
+    await q.evaluate(() => { setPortalAudience('learn'); refreshAudience(); });
+    for (const ts of ['normal', 'sehrgross']) {
+      await q.evaluate(ts => { prefs.textSize = ts; applyLook(); }, ts);
+      const ids = await q.evaluate(() => [...contentList('grammar'), ...contentList('listening')].filter(x => schreibArt(x) === 'sprachmittlung').filter(x => { const z = x.questions.find(y => y.type === 'open_answer'); return z && plainRich(visibleText(z.prompt)).length > 300; }).map(x => x.id));
+      assert.ok(ids.length >= 16, 'lange Aufträge: ' + ids.length);
+      for (const id of ids) {
+        await q.evaluate(id => openListening(id), id);
+        await q.waitForSelector('.auftrag-card.is-lang');
+        await q.waitForTimeout(120);
+        const r = await q.evaluate(() => {
+          const card = document.querySelector('.auftrag-card'), el = card.querySelector('.auftrag-p');
+          const meta = card.querySelector('.auftrag-meta').textContent;
+          const re = /(?:(?:circa|etwa|ca\.)\s*\d{2,3}(?:\s*[–-]\s*\d{2,3})?|\b\d{2,3}\s*[–-]\s*\d{2,3}|(?:non più di|höchstens|al massimo|massimo)\s*\d{2,3})\s*(?:parole|Wörter)/gi;
+          const t = el.textContent;
+          let m, ziel = null;
+          while ((m = re.exec(t))) if (!/(?:testo (?:tedesco|italiano)|deutscher text|ausgangstext|text)\s*:\s*$/i.test(t.slice(Math.max(0, m.index - 30), m.index))) { ziel = m; break; }
+          if (!ziel) return { richtwert: /Richtwert[^]*Wörter/.test(meta) };
+          const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          let off = 0, n, st, en;
+          while ((n = w.nextNode())) { const L = n.data.length; if (!st && ziel.index < off + L) st = [n, ziel.index - off]; if (ziel.index + ziel[0].length <= off + L) { en = [n, ziel.index + ziel[0].length - off]; break; } off += L; }
+          const rg = document.createRange(); rg.setStart(...st); rg.setEnd(...en);
+          return { umfang: ziel[0], sichtbar: rg.getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom + 1, offen: card.classList.contains('is-offen') };
+        });
+        assert.ok(r.richtwert || (r.sichtbar && !r.offen), ts + ' ' + id + ': ' + JSON.stringify(r));
+      }
+    }
+    await c.close();
+  });
+
+  await step('B31 R30-05: QR-Fenster iPhone quer – zwei Spalten, QR, Adresse und Knopf ohne Scrollen sichtbar', async () => {
+    const { c, q } = await geraet({ viewport: { width: 852, height: 393 } });
+    await q.evaluate(() => showQR('g-it12-scrittura-s1'));
+    await q.waitForTimeout(300);
+    const m = await q.evaluate(() => {
+      const d = document.getElementById('qr-dialog'), dr = d.getBoundingClientRect();
+      const inV = s => { const r = d.querySelector(s).getBoundingClientRect(); return r.top >= Math.max(0, dr.top - 1) && r.bottom <= Math.min(innerHeight, dr.bottom + 1); };
+      const qr = d.querySelector('.qr-card').getBoundingClientRect(), h2 = d.querySelector('h2').getBoundingClientRect();
+      return { qr: inV('.qr-card'), url: inV('.qr-url'), btn: inV('[data-qr-copy]'), zweiSpalten: h2.left >= qr.right, scroll: d.scrollHeight - d.clientHeight, gross: qr.width };
+    });
+    assert.ok(m.qr && m.url && m.btn && m.zweiSpalten && m.scroll <= 1 && m.gross >= 200, JSON.stringify(m));
+    await c.close();
+  });
+
+  await step('B31 R30-06/R30-12: Zahl-Abzeichen dunkel ≥ 4,5:1 (Kopfzeile, Reiter „Mehr“, Mehr-Blatt); „Mappe“ als Wort ab 1280 px', async () => {
+    for (const [vp, sel] of [[{ width: 1280, height: 800 }, '#ws-pill .ws-zahl'], [{ width: 393, height: 852 }, '.tabbar .tab-zahl']]) {
+      for (const dark of [false, true]) {
+        const { c, q } = await geraet({ viewport: vp, mobile: vp.width < 700, dark });
+        await q.evaluate(() => { wsDraft = { title: '', sheets: [['g-daje-202-003', 'g-daje-202-020']], rule: false, ruleSet: true }; wsSave(); wsRefresh(); nav('grammatik'); });
+        await q.waitForSelector(sel);
+        const k = await q.evaluate(s => { const cs = getComputedStyle(document.querySelector(s)); return [cs.color, cs.backgroundColor]; }, sel);
+        assert.ok(kontrast(...k) >= 4.5, `${sel} ${dark ? 'dunkel' : 'hell'}: ${kontrast(...k).toFixed(2)}:1 (${k})`);
+        if (vp.width >= 1280) assert.equal(await q.isVisible('#ws-pill .btn-text'), true, '„Mappe“ fehlt am Laptop');
+        await c.close();
+      }
+    }
+  });
+
+  await step('B31 R30-10/R30-14: gleiche Namen in beiden Rollen (Merkliste, Verlauf, Mein Fortschritt); Merkliste/Verlauf mit Übungstitel als Überschrift und „heute, hh:mm“', async () => {
+    const { c, q } = await geraet({ viewport: { width: 393, height: 852 } });
+    for (const rolle of ['teach', 'learn']) {
+      await q.evaluate(r => { setPortalAudience(r); refreshAudience(); }, rolle);
+      const l = await q.evaluate(() => Object.fromEntries([...document.querySelectorAll('#more-sheet [data-nav]')].map(b => [b.dataset.nav, b.querySelector('.nav-label')?.textContent.trim()])));
+      assert.equal(l.sammlung, 'Merkliste', rolle + JSON.stringify(l));
+      assert.equal(l.verlauf, 'Verlauf', rolle + JSON.stringify(l));
+      assert.equal(l.fortschritt, 'Mein Fortschritt', rolle + JSON.stringify(l));
+      await q.evaluate(() => { portalProfile().favorites = ['listening:g-daje-202-003', 'listening:g-daje-202-020']; nav('sammlung'); });
+      assert.equal((await q.textContent('#main h1')).trim(), 'Merkliste');
+      const seg = await q.evaluate(() => [...document.querySelectorAll('.saved-switch button')].map(b => b.textContent.trim()));
+      if (seg.length) assert.deepEqual(seg, ['Merkliste', 'Verlauf']);
+    }
+    const rows = await q.evaluate(() => [...document.querySelectorAll('.saved-row')].map(r => [r.querySelector('b').textContent, r.querySelector('small')?.textContent || '']));
+    const titel = await q.evaluate(() => [findTask('g-daje-202-003').title, findTask('g-daje-202-020').title, findTask('g-daje-202-003').grammar.topicTitle]);
+    assert.deepEqual(rows.map(r => r[0]).sort(), [titel[0], titel[1]].sort());
+    assert.ok(rows.every(r => r[1].includes(titel[2])), JSON.stringify(rows));
+    assert.match(await q.evaluate(() => zeitRelativ(Date.now())), /^heute, \d\d:\d\d$/);
+    assert.match(await q.evaluate(() => zeitRelativ(Date.now() - 864e5)), /^gestern, \d\d:\d\d$/);
+    await c.close();
+  });
+
+  await step('B31 R30-15: iPhone quer – die Tab-Leiste verdeckt in Ruhe kein Bedienelement (Verben, Zahlen, Merkliste)', async () => {
+    const { c, q } = await geraet({ viewport: { width: 852, height: 393 } });
+    await q.evaluate(() => { setPortalAudience('learn'); refreshAudience(); portalProfile().favorites = ['listening:g-daje-202-003']; });
+    for (const ziel of ['verben', 'zahlen', 'sammlung']) {
+      await q.evaluate(z => { scrollTo(0, 0); nav(z); }, ziel);
+      await q.waitForTimeout(400);
+      const n = await q.evaluate(() => {
+        const tb = document.querySelector('.tabbar'), r = tb.getBoundingClientRect();
+        if (document.body.classList.contains('tb-min') || r.top >= innerHeight) return 0;
+        return [...document.querySelectorAll('#main :is(button, a[href], input, select, summary)')].filter(e => { const x = e.getBoundingClientRect(); return x.width && x.bottom > r.top + 4 && x.top < r.bottom && x.right > r.left && x.left < r.right; }).length;
+      });
+      assert.equal(n, 0, ziel + ': ' + n + ' Bedienelemente unter der Tab-Leiste');
+    }
+    // Leiste kommt beim Hochwischen zurück
+    await q.mouse.wheel(0, 300); await q.waitForTimeout(150); await q.mouse.wheel(0, -300); await q.waitForTimeout(300);
+    assert.equal(await q.evaluate(() => document.body.classList.contains('tb-min')), false);
+    await c.close();
   });
 
   await ctx.close();

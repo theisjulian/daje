@@ -1303,6 +1303,73 @@ function oaFeedbackHTML(x, q, value) {
 function imTextHTML(x, q) {
   return x.reading && q.evidence && typeof q.evidence === 'string' ? `<p class="evid-row"><button type="button" class="q-help-btn evid-text" data-im-text="${esc(q.id)}">Im Text zeigen</button></p>` : '';
 }
+/* Build 31 (R30-04): Eingeklappter langer Auftrag (Telefon) zeigt immer den Kern – bis zum Ende des Satzes mit dem Umfang
+   („scrivi un messaggio (60–80 parole).“), mindestens fünf Zeilen. Passt dann (fast) alles, wird gar nicht eingeklappt.
+   Gemessen am gerenderten Text (Schriftgröße, Breite), neu bei Größenänderung. Der Umfang steht weiterhin nur einmal. */
+const AUFTRAG_UMFANG = /(?:(?:circa|etwa|ca\.)\s*\d{2,3}(?:\s*[–-]\s*\d{2,3})?|\b\d{2,3}\s*[–-]\s*\d{2,3}|(?:non più di|höchstens|al massimo|massimo)\s*\d{2,3})\s*(?:parole|Wörter|words|mots)/gi;
+const AUFTRAG_QUELLE = /(?:testo (?:tedesco|italiano)|deutscher text|ausgangstext|text)\s*:\s*$/i;
+function auftragKlemme() {
+  const card = document.querySelector('.lesson-page .auftrag-card.is-lang');
+  const el = card && card.querySelector('.auftrag-p');
+  if (!el) return;
+  card.style.removeProperty('--auftrag-zeilen');
+  card.classList.remove('ist-kurz');
+  if (!matchMedia('(max-width: 699px)').matches || document.documentElement.classList.contains('is-beamer')) return;
+  card.classList.add('is-messen');
+  try {
+    const nodes = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let text = '';
+    for (let n; (n = w.nextNode()); ) nodes.push([n, text.length]), (text += n.data);
+    let m,
+      ziel = null;
+    AUFTRAG_UMFANG.lastIndex = 0;
+    while ((m = AUFTRAG_UMFANG.exec(text))) {
+      // Nur die Länge des Ausgangstextes („Testo tedesco: circa 450 parole“) zählt nicht: der Richtwert steht darunter.
+      if (!AUFTRAG_QUELLE.test(text.slice(Math.max(0, m.index - 30), m.index))) { ziel = m; break; }
+    }
+    const lh = parseFloat(getComputedStyle(el).lineHeight) || 23;
+    const top = el.getBoundingClientRect().top;
+    const alle = Math.round(el.scrollHeight / lh);
+    let zeilen = 5;
+    if (ziel) {
+      const rest = text.slice(ziel.index + ziel[0].length);
+      const satz = /[.!?;:](?=\s|$)/.exec(rest);
+      const ende = ziel.index + ziel[0].length + (satz && satz.index < 160 ? satz.index + 1 : 0);
+      const at = nodes.filter(([, o]) => o < ende).pop();
+      if (at) {
+        const r = document.createRange();
+        r.setStart(nodes[0][0], 0);
+        r.setEnd(at[0], Math.min(at[0].data.length, ende - at[1]));
+        const rs = r.getClientRects();
+        const unten = rs.length ? rs[rs.length - 1].bottom : top;
+        zeilen = Math.max(5, Math.ceil((unten - top) / lh - 0.2));
+      }
+    }
+    if (zeilen >= alle - 1) card.classList.add('ist-kurz');
+    else card.style.setProperty('--auftrag-zeilen', String(zeilen));
+  } finally {
+    card.classList.remove('is-messen');
+  }
+}
+{
+  let ro = null;
+  const plan = () => requestAnimationFrame(() => {
+    auftragKlemme();
+    const card = document.querySelector('.lesson-page .auftrag-card.is-lang');
+    if (card && typeof ResizeObserver === 'function') {
+      ro?.disconnect();
+      let bw = card.clientWidth;
+      ro = new ResizeObserver(() => card.clientWidth !== bw && ((bw = card.clientWidth), auftragKlemme()));
+      ro.observe(card);
+    }
+  });
+  addEventListener('DOMContentLoaded', () => {
+    const main = document.getElementById('main');
+    if (main) new MutationObserver(() => document.querySelector('.lesson-page .auftrag-card.is-lang:not([data-geklemmt])') && (document.querySelector('.lesson-page .auftrag-card.is-lang').setAttribute('data-geklemmt', ''), plan())).observe(main, { childList: true, subtree: true });
+    new MutationObserver(plan).observe(document.documentElement, { attributes: true, attributeFilter: ['data-textsize', 'data-font'] });
+  });
+}
 /* Auftrag zuerst (R13-06): auf dem iPhone (eine Spalte) steht der Auftrag vor dem langen Text; iPad und Laptop zeigen
    Text und Auftrag ohnehin nebeneinander (CSS blendet die Karte dort aus). */
 function auftragHTML(x) {

@@ -567,7 +567,8 @@ async function step(name, fn) {
     const langs = await pp.evaluate(() => [...new Set(wsAll().map(id => findTask(id).language))]);
     assert.deepEqual(langs, ['it']);
     // Mehrere Themen mit Komma: aus jedem Thema mindestens eine Übung
-    await pp.evaluate(() => document.querySelector('.ws-quick').setAttribute('open', ''));
+    // Build 31 (R30-03): auf dem Handy liegt „Schnell zusammenstellen“ hinter „Blatt einrichten“
+    await pp.evaluate(() => { document.querySelector('.ws-setup')?.setAttribute('open', ''); document.querySelector('.ws-quick').setAttribute('open', ''); });
     await pp.fill('#wsq-query', 'articolo, passato prossimo');
     await pp.click('[data-wsq-go]');
     // Suche trifft Titel, Beschreibung und Thema (wie die App selbst)
@@ -778,6 +779,7 @@ async function step(name, fn) {
     await pp.mouse.move(g.x + g.width / 2, first.y + 4, { steps: 8 });
     await pp.mouse.up();
     assert.deepEqual(await pp.evaluate(() => wsDraft.sheets[0]), [before[1], before[0]]);
+    if (await pp.locator('.ws-setup > summary').count()) await pp.click('.ws-setup > summary'); // Build 31 (R30-03): Titel unter „Blatt einrichten“
     await pp.fill('#ws-name', 'Test Mappe');
     await pp.click('[data-ws-print="0"]');
     await pp.waitForSelector('#teaching-print .paper.pg');

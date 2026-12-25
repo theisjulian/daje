@@ -1561,7 +1561,8 @@ async function step(name, fn) {
       const auf = Math.round(ap.getBoundingClientRect().height / lh);
       return { zu, auf, umfang, btn: document.querySelector('[data-auftrag-mehr]').getAttribute('aria-expanded') };
     });
-    assert.ok(r.zu <= 5 && r.auf > 5 && r.btn === 'true', 'Auftrag nicht eingeklappt ' + JSON.stringify(r));
+    // Build 31 (R30-04): eingeklappt bis zum Satz mit dem Umfang (mind. 5 Zeilen) – kürzer als offen, nie der ganze Auftrag
+    assert.ok(r.zu >= 5 && r.zu < r.auf && r.btn === 'true', 'Auftrag nicht eingeklappt ' + JSON.stringify(r));
     assert.doesNotMatch(r.umfang, /Wörter/, 'Umfang doppelt: ' + r.umfang);
     const s = await p29.evaluate(() => {
       localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: 8 }));

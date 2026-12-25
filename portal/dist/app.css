@@ -16337,6 +16337,73 @@ html.is-offline .lesson-page a.link-go { opacity: 0.45; pointer-events: none; bo
 :root[data-skin] dialog .pills > .pill { min-height: var(--btn-h); }
 :root[data-skin] dialog .pills > .pill[data-font] { font-size: var(--fs-sm); }
 
+/* ===== Build 31 · Lehrkraft (7k-b31-lehrkraft, R30-01 … R30-15 aus runde30/nachpruefung.md; R30-07/08 Druck → eigene Druck-Serie) ===== */
+/* R30-01 Beamer: die Übungsspalte nahm mit margin-inline:auto als Rasterelement nur ihre Inhaltsbreite (576 von 1440 px),
+   Tabellen wurden abgeschnitten. Jetzt volle Breite der Beamer-Fläche (bis 980 px × Zoom ≈ 92 vw). */
+html.is-beamer .listening-layout { width: 100%; }
+html.is-beamer #listening-form .checkbar .cb-prog-t { white-space: nowrap; flex: none; overflow: visible; text-overflow: clip; }
+html.is-beamer .tbl-wrap { overflow-x: visible; }
+/* R30-02: Meldung mit Aktion („In der Mappe · 4 Übungen  Öffnen“). Nur der Knopf nimmt Tipps an. */
+:root #toast#toast.has-act { display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 18px; text-align: left; }
+:root #toast#toast.has-act[hidden] { display: none; }
+#toast .toast-t { flex: 1 1 auto; }
+#toast .toast-act {
+  pointer-events: auto; flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 16px;
+  font: inherit; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.18); cursor: pointer;
+}
+#toast .toast-act:hover { background: rgba(255, 255, 255, 0.26); }
+#toast .toast-act:focus-visible { outline: 2.4px solid #a99bff; outline-offset: 2px; }
+/* R30-03 Mappe auf dem Telefon: Liste zuerst (worksheet.js), EIN Scrollbereich (das Fenster), kompakte Zeilen:
+   Titel und ↑↓✕ in einer Zeile, Angaben darunter höchstens zwei Zeilen. Einrichten hinter „Blatt einrichten“. */
+@media (max-width: 699px) {
+  #ws-dialog { padding: 20px 16px; }
+  #ws-dialog .ws-bar { margin: 12px -16px -20px; padding: 10px 16px 14px; bottom: -20px; } /* das Fenster endet schon über dem Home-Indikator */
+  #ws-dialog .dialog-head { margin-bottom: 6px; }
+  #ws-dialog .ws-sum { margin: 0 0 10px; font-size: var(--fs-sm); }
+  #ws-dialog .ws-sheets { max-height: none; overflow: visible; gap: 10px; padding: 0; }
+  #ws-dialog .ws-sheet { padding: 10px 8px; }
+  #ws-dialog .ws-items { gap: 6px; }
+  #ws-dialog .ws-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 6px; row-gap: 0; align-items: center; padding: 6px 4px 8px 8px; }
+  #ws-dialog .ws-item .ws-grip { grid-row: 1 / span 2; align-self: center; }
+  #ws-dialog .ws-item .ws-text { display: contents; }
+  #ws-dialog .ws-item .ws-text b { grid-column: 2; grid-row: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.25; }
+  #ws-dialog .ws-item .ws-text small { grid-column: 2 / 4; grid-row: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.3; font-size: var(--fs-xs); }
+  #ws-dialog .ws-item .ws-acts { grid-column: 3; grid-row: 1; width: auto; flex-wrap: nowrap; gap: 0; justify-content: flex-end; }
+  #ws-dialog .ws-items .ws-acts button { min-width: 38px; min-height: 44px; }
+  #ws-dialog .ws-item .ws-to { max-width: 92px; }
+  #ws-dialog .ws-setup { margin-top: 14px; border-top: 1px solid var(--hairline); }
+  #ws-dialog .ws-setup > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-weight: 650; cursor: pointer; list-style: none; }
+  #ws-dialog .ws-setup > summary::-webkit-details-marker { display: none; }
+  #ws-dialog .ws-setup > summary::after { content: ''; width: 9px; height: 9px; margin-right: 6px; border: solid var(--label-2); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); transition: transform 0.2s; }
+  #ws-dialog .ws-setup[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+  #ws-dialog .ws-setup > :not(summary) { margin-top: 10px; }
+}
+/* iPhone quer (niedrig): auch hier nur ein Scrollbereich */
+@media (max-height: 500px) { #ws-dialog .ws-sheets { max-height: none; overflow: visible; } }
+/* R30-11: „Alles leeren“ (löscht) zuletzt, mit Trennlinie und gleichem Innenabstand wie die anderen Einträge */
+#ws-dialog .ws-mehr-menu > [data-ws-clear] { order: 9; margin-top: 4px; padding-inline: 18px; border-top: 1px solid var(--hairline); border-radius: 0 0 var(--r-sm) var(--r-sm); }
+/* R30-04: eingeklappter Auftrag bis zum Satz mit dem Umfang (views.js auftragKlemme, mindestens fünf Zeilen) */
+@media (max-width: 699px) {
+  html:not(.is-beamer) .lesson-page .auftrag-card.is-lang:not(.is-offen) .auftrag-p { -webkit-line-clamp: var(--auftrag-zeilen, 5); line-clamp: var(--auftrag-zeilen, 5); }
+  html:not(.is-beamer) .lesson-page .auftrag-card.is-lang.is-messen .auftrag-p { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+  html:not(.is-beamer) .lesson-page .auftrag-card.is-lang.ist-kurz .auftrag-p { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+  html:not(.is-beamer) .lesson-page .auftrag-card.is-lang.ist-kurz .auftrag-mehr { display: none; }
+}
+/* R30-05 QR-Fenster bei wenig Höhe (iPhone quer): zwei Spalten – QR links in voller Höhe, Titel/Adresse/Knopf rechts */
+@media (max-height: 500px) and (orientation: landscape) {
+  #qr-dialog { width: min(94vw, 820px); max-height: calc(100dvh - 16px); padding: 14px 20px; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-content: start; text-align: left; }
+  #qr-dialog[open] { display: grid; }
+  #qr-dialog > * { grid-column: 2; }
+  #qr-dialog > .qr-card { grid-column: 1; grid-row: 1 / span 7; width: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 76px); max-width: 360px; align-self: center; }
+  #qr-dialog h2 { margin: 6px 0 8px; font-size: var(--fs-xl, 22px); }
+  #qr-dialog .qr-url { margin-block: 6px; }
+  #qr-dialog .qr-actions { justify-content: flex-start; gap: 8px; }
+}
+/* R30-06 Zahl-Abzeichen im Dunkelmodus: weiß auf #ff7ac8 ≈ 2,4:1 → dunkle Schrift auf dem hellen Rosa (≈ 7:1) */
+:root[data-theme='dark'] :is(.ws-top .ws-zahl, .tab-zahl) { color: #1b1730; }
+/* R30-12: Am Laptop (ab 1280 px) steht am Mappe-Knopf das Wort „Mappe“ neben Symbol und Zahl */
+@media (min-width: 1280px) { .topbar .top-actions > .ws-top .btn-text { display: inline; } }
+
 /* ===== Build 32 · Druck (theis Druck: ein Seitenmodell für Vorschau, Drucken und PDF; minimal, schwarz-weiß) =====
    Ersetzt die Gestaltung aller Blätter in #teaching-print (Arbeitsblatt, Mappe, Hörblatt, Lösungen, Schlüssel, CILS,
    Wortliste). Grundsatz: Innerhalb der Seiten gelten NUR diese Regeln – die älteren Druck- und Vorschauregeln werden

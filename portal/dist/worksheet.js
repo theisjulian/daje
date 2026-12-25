@@ -85,7 +85,16 @@ function wsToggle(id) {
   }
   wsAutoTitle();
   wsSave();
-  toast(at >= 0 ? 'Aus der Unterrichtsmappe genommen.' : 'In die Unterrichtsmappe gelegt.');
+  if (at >= 0) return toast('Aus der Unterrichtsmappe genommen.');
+  wsGesammelt();
+}
+/* Build 31 (R30-02): Beim Sammeln auf Telefon/iPad hoch war die Mappe nicht in Sicht (Tab-Leiste eingeklappt, Meldung
+   ohne Zahl). Jetzt: Meldung mit Zahl und „Öffnen“ (1 Tap zur Mappe), die Tab-Leiste kommt zurück und zeigt den Zähler. */
+function wsGesammelt() {
+  document.body.classList.remove('tb-min');
+  const n = wsAll().length;
+  const offen = $('ws-dialog')?.open;
+  toast(n === 1 ? 'In der Mappe · 1 Übung' : `In der Mappe · ${n} Übungen`, offen ? null : { label: 'Öffnen', attr: 'data-ws-open' });
 }
 /* Build 12 (L12): Titel aus dem Thema vorbelegen („passato prossimo con essere“, bei mehreren „Wiederholung: A, B“),
    solange die Lehrkraft keinen eigenen eingegeben hat (autoTitle). PDF-Name und Sitzung sind so später unterscheidbar. */
@@ -515,6 +524,7 @@ function wsComposer() {
     document.body.append(d);
   }
   const keepScroll = d.querySelector('.ws-sheets')?.scrollTop || 0;
+  const keepD = d.scrollTop;
   const item = (id, k, i, len) => {
     const x = findTask(id);
     if (!x) return '';
@@ -553,24 +563,27 @@ function wsComposer() {
         })
         .join('')}</ol><p class="small muted">Gesichert beim Start einer Sitzung, beim Drucken und beim Leeren; die letzten 10, auf diesem Gerät und in deinem Konto.</p></details>`
     : '';
-  d.innerHTML = `<div class="dialog-head"><h2 id="ws-title">Unterrichtsmappe</h2><button class="button secondary" data-close="ws-dialog">Schließen</button></div>
-    <details class="ws-intro"${wsHandy() ? '' : ' open'}><summary>So funktioniert die Mappe</summary><p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder eine Sitzung mit „Mit Klasse teilen“.</p></details>
-    ${n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · <span>${plural(wsKnown().reduce((t, id) => t + wsUnitCount(findTask(id)), 0), 'Teilaufgabe', 'Teilaufgaben')}</span> · ${langs.map(l => esc(portalLang(l))).join(', ')}${kl ? ` · <span>${esc(kl)}</span>` : ''}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : kl.includes('+') ? ' <span class="kl-warn">Achtung: Übungen für mehrere Klassen</span>' : ''}</p>` : ''}
-    ${used}
-    ${n && wsDraft.sheets.length > 1 && wsStufen() > 1 ? `<p class="small muted ws-diff-hint">${ki ? 'Eine Sitzung für alle Stufen: Der Kern ist Pflicht für alle, „Mehr Übung“ ist freiwillig. Lernende wählen ihre Stufe, die Übersicht zeigt die Stufe je Person.' : 'Eine Sitzung für alle Stufen: Lernende wählen dort ihre Stufe, die Übersicht zeigt die Stufe je Person.'}</p>` : ''}
-    ${wsUsedSheetsHTML()}
-    ${n && wsDraft.sheets.length === 1 && ki ? `<p class="ws-diff"><button class="button secondary" data-ws-diff-kern>Differenzieren</button><span class="small muted">Kern „${esc(ki.t.title)}“ für alle, dazu je Stufe bis zu zwei Übungen „Mehr Übung“ desselben Themas (freiwillig).</span></p>` : n && wsDraft.sheets.length === 1 && wsStufen() > 1 ? '<p class="ws-diff"><button class="button secondary" data-ws-stufen>Nach Stufe auf Blätter verteilen</button><span class="small muted">Je Stufe ein Blatt, z. B. für Basis und Plus.</span></p>' : ''}
-    ${wsQuickHTML(!n)}
-    ${oldHTML}
-    <div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsRuleWarnHTML()}</div>
-    ${wsUndo && (!n || wsUndoSplit) ? `<p class="ws-undo" role="status"><span>${wsUndoSplit === 'kern' ? 'Differenziert: Kern für alle, Mehr Übung je Stufe.' : wsUndoSplit ? 'Nach Stufe auf Blätter verteilt.' : 'Die Mappe ist geleert.'}</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : ''}
-    <div class="ws-sheets">${sheets}</div>
-    ${wsBar(n)}`;
+  const head = `<div class="dialog-head"><h2 id="ws-title">Unterrichtsmappe</h2><button class="button secondary" data-close="ws-dialog">Schließen</button></div>`;
+  const intro = `<details class="ws-intro"${wsHandy() ? '' : ' open'}><summary>So funktioniert die Mappe</summary><p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder eine Sitzung mit „Mit Klasse teilen“.</p></details>`;
+  const sum = n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · <span>${plural(wsKnown().reduce((t, id) => t + wsUnitCount(findTask(id)), 0), 'Teilaufgabe', 'Teilaufgaben')}</span> · ${langs.map(l => esc(portalLang(l))).join(', ')}${kl ? ` · <span>${esc(kl)}</span>` : ''}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : kl.includes('+') ? ' <span class="kl-warn">Achtung: Übungen für mehrere Klassen</span>' : ''}</p>` : '';
+  const diffHint = n && wsDraft.sheets.length > 1 && wsStufen() > 1 ? `<p class="small muted ws-diff-hint">${ki ? 'Eine Sitzung für alle Stufen: Der Kern ist Pflicht für alle, „Mehr Übung“ ist freiwillig. Lernende wählen ihre Stufe, die Übersicht zeigt die Stufe je Person.' : 'Eine Sitzung für alle Stufen: Lernende wählen dort ihre Stufe, die Übersicht zeigt die Stufe je Person.'}</p>` : '';
+  const diff = n && wsDraft.sheets.length === 1 && ki ? `<p class="ws-diff"><button class="button secondary" data-ws-diff-kern>Differenzieren</button><span class="small muted">Kern „${esc(ki.t.title)}“ für alle, dazu je Stufe bis zu zwei Übungen „Mehr Übung“ desselben Themas (freiwillig).</span></p>` : n && wsDraft.sheets.length === 1 && wsStufen() > 1 ? '<p class="ws-diff"><button class="button secondary" data-ws-stufen>Nach Stufe auf Blätter verteilen</button><span class="small muted">Je Stufe ein Blatt, z. B. für Basis und Plus.</span></p>' : '';
+  const opts = `<div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsRuleWarnHTML()}</div>`;
+  const undo = wsUndo && (!n || wsUndoSplit) ? `<p class="ws-undo" role="status"><span>${wsUndoSplit === 'kern' ? 'Differenziert: Kern für alle, Mehr Übung je Stufe.' : wsUndoSplit ? 'Nach Stufe auf Blätter verteilt.' : 'Die Mappe ist geleert.'}</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : '';
+  const liste = `<div class="ws-sheets">${sheets}</div>`;
+  /* Build 31 (R30-03): Telefon – die gesammelten Übungen zuerst; Verteilen, Zusammenstellen, Titel und Merkkästen
+     hinter „Blatt einrichten“ (zugeklappt, Zustand bleibt beim Neuzeichnen). Leere Mappe: Zusammenstellen sofort sichtbar. */
+  const setupOpen = d.querySelector('details.ws-setup')?.open;
+  d.innerHTML =
+    wsHandy() && n
+      ? `${head}${sum}${used}${undo}${liste}<details class="ws-setup"${setupOpen ? ' open' : ''}><summary>Blatt einrichten</summary>${diffHint}${wsUsedSheetsHTML()}${diff}${opts}${wsQuickHTML(false)}${oldHTML}${intro}</details>${wsBar(n)}`
+      : `${head}${intro}${sum}${used}${diffHint}${wsUsedSheetsHTML()}${diff}${wsQuickHTML(!n)}${oldHTML}${opts}${undo}${liste}${wsBar(n)}`;
   if (!d.open) {
     d.showModal();
     d.addEventListener('close', () => ((wsUndo = null), (wsUndoSplit = false), (wsQuickFlow = false)), { once: true });
   }
   d.querySelector('.ws-sheets').scrollTop = keepScroll;
+  if (keepD) d.scrollTop = keepD;
 }
 
 /* Ziehen mit Maus, Stift oder Finger (Pointer Events): Platzhalter folgt, beim Loslassen wird gespeichert. */
