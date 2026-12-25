@@ -952,14 +952,31 @@ const gapSize = answers => {
 const gapCh = answers => Math.max(4, Math.min(16, Math.max(...answers.map(a => String(a).length)) + 1));
 /* Lücke am Satzanfang (Text davor endet mit Satzende, Zeilenanfang, Gedankenstrich oder Anführungszeichen) */
 const SATZ_ANFANG = /(^|[.!?…:]["»”)]?\s*|\n\s*|^\s*[-–—]\s*|\n\s*[-–—]\s*|[-–—]\s+|["«“„]\s*)$/;
-/* Listenform: mindestens drei Zeilen und die meisten enden mit einer Lücke („sono → ___“) – dort mehr Zeilenabstand. */
+/* Listenform: mindestens drei Zeilen und JEDE Zeile hat genau eine Lücke, nach der nur noch Satzzeichen stehen
+   („sono → ___“). Build 28 (R28-01): vorher reichten 60 % der Zeilen – Zeilen mit zwei Lücken oder Text nach der Lücke
+   zerfielen dann in Buchstabenspalten. Alles andere bleibt Fließtext. */
 function gapListe(text) {
   const lines = String(text).split('\n').filter(l => l.trim());
-  return lines.length >= 3 && lines.filter(l => /\[\[[a-z0-9-]+\]\][\s.,;:!?…)]*$/.test(l)).length >= 0.6 * lines.length;
+  return lines.length >= 3 && lines.every(l => (l.match(/\[\[[a-z0-9-]+\]\]/g) || []).length === 1 && /\[\[[a-z0-9-]+\]\][\s.,;:!?…)»”"*]*$/.test(l));
 }
 /* Build 27 (D26-02): Listenform Zeile für Zeile in <span class="gl"> – CSS stellt die Felder bündig rechts in eine Spalte
-   (wie eine iOS-Tabelle) statt an wechselnde x-Positionen im Fließtext. Leere Zeilen fallen weg. Zeilenende: <br> (rich, Build 26) oder \n. */
-const gapZeilen = html => html.split(/<br>|\n/).filter(l => l.trim()).map(l => `<span class="gl">${l}</span>`).join('');
+   (wie eine iOS-Tabelle) statt an wechselnde x-Positionen im Fließtext. Leere Zeilen fallen weg. Zeilenende: <br> (rich, Build 26) oder \n.
+   Build 28 (R28-01): Text vor der Lücke in <span class="gl-t">, Satzzeichen danach in <span class="gl-e"> – so bleibt der Text
+   ein Block, der umbricht wie Fließtext; bei großer Schrift rutscht das Feld in die nächste Zeile statt den Text zu quetschen. */
+const gapZeilen = html =>
+  html
+    .split(/<br>|\n/)
+    .filter(l => l.trim())
+    .map(l => {
+      const at = l.search(/<sup class="gap-n"|<input class="gap/);
+      // Lücke innerhalb einer Auszeichnung (**…[[g1]]…**): Zeile nicht zerschneiden
+      const offen = l.slice(0, at).match(/<[a-z]+[\s>]/g) || [], zu = l.slice(0, at).match(/<\/[a-z]+>/g) || [];
+      if (at < 0 || offen.length !== zu.length) return `<span class="gl">${l}</span>`;
+      const end = l.indexOf('>', l.indexOf('<input', at)) + 1;
+      const rest = l.slice(end).trim();
+      return `<span class="gl"><span class="gl-t">${l.slice(0, at).trim()}</span>${l.slice(at, end)}${rest ? `<span class="gl-e">${rest}</span>` : ''}</span>`;
+    })
+    .join('');
 function gapHTML(text, fn) {
   // Lücken erst durch Platzhalter ersetzen, damit Auszeichnungen auch über eine Lücke hinweg reichen dürfen
   const parts = [];

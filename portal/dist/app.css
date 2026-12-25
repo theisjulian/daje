@@ -16178,6 +16178,28 @@ html.is-beamer #main { padding-top: 64px; }
 #main > .boot .boot-bars i { border-radius: var(--r-xs); }
 :root[data-theme='dark'] #main > .boot .boot-bars i { background: var(--fill-2); }
 
+/* ===== Build 28 · Hotfix (R28-01 Lückenliste, R28-07 Wortkasten dunkel) ===== */
+/* R28-01: Zeile darf umbrechen – der Text (.gl-t) ist ein Block, der wie Fließtext umbricht und nie unter 12ch schrumpft;
+   reicht der Platz nicht, rutscht das Feld bündig rechts in die nächste Zeile. Wörter werden nie mitten im Wort getrennt. */
+.lesson-page .gap-text.is-liste .gl { flex-wrap: wrap; row-gap: 4px; }
+.lesson-page .gap-text.is-liste .gl > .gl-t { flex: 1 1 12ch; min-width: min(12ch, 100%); overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.lesson-page .gap-text.is-liste .gl > .gl-e { flex: none; margin-left: -8px; }
+:root[data-skin] .lesson-page .q .gap-text.is-liste .gl > input.gap:not(.cell):not(.gap-short) { max-width: min(240px, 100%); }
+@media print {
+  .lesson-page .gap-text.is-liste .gl { min-height: 0; break-inside: avoid; }
+}
+/* R28-07: verbrauchtes Wort im Wortkasten/Blatt lesbar (vorher Deckkraft 0,4 → im Dunkelmodus kaum Kontrast).
+   Signal bleibt: durchgestrichen, ohne Fläche, gestrichelter Rand; Schrift in --label-2 (≥ 3:1 hell und dunkel). */
+:is(:root .word-bank .wb-chip.is-used, :root[data-skin] .lesson-page .word-bank .wb-chip.is-used, :root .ix-blatt .blatt-wort.is-used) {
+  opacity: 1;
+  color: var(--label-2);
+  background: transparent;
+  border: 1px dashed var(--label-3);
+  box-shadow: none;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
 /* ===== Build 29 · Darstellung (7k-b29-darstellung, D28-01 … D28-21 aus runde28/darstellung2.md) =====
    P1/P2 und die kleinen P3-Befunde, die Stopp-Liste (umgeordnet, nichts entfernt) und die Stufen-Treue (Ausreißer auf die
    Stufen aus Build 27). Beamer, Druck und erhöhter Kontrast bleiben, wo nicht ausdrücklich genannt, unberührt.

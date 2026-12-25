@@ -1065,6 +1065,62 @@ async function step(name, fn) {
     }
   });
 
+  await step('Hotfix B28 (R28-01): Lückenliste nur bei genau einer End-Lücke je Zeile; alle Listen-Aufgaben 393 px normal + sehr groß: Text ≥ 8ch, kein Wort zerteilt, Felder bündig', async () => {
+    const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    const liste = await page.evaluate(() => {
+      const out = [];
+      for (const p of STOCK_PACKAGES) (p.questions || []).forEach((q, i) => q.type === 'gap_fill' && gapListe(q.text) && out.push([p.id, i]));
+      return out;
+    });
+    assert.ok(liste.length >= 70 && liste.length <= 85, 'Zahl der Listen-Aufgaben ' + liste.length);
+    // die 15 Pakete aus R28-01 (zwei Lücken bzw. Text nach der Lücke) sind wieder Fließtext
+    const frei = ['g-ecco1-colori-s2', 'g-ecco1-aggettivi-m1', 'g-ecco2-superlativo-assoluto-s2', 'g-ecco2-possessivi-pronomi-m1', 'g-ecco1-data-s3', 'g-it12-modi-frase-m1'];
+    assert.deepEqual(liste.filter(([id]) => frei.includes(id)), [], 'R28-01-Pakete noch in Listenform');
+    const bad = [];
+    for (const size of ['normal', 'sehrgross']) {
+      await page.evaluate(sz => { prefs.textSize = sz; applyLook(); }, size);
+      for (const [id, qi] of liste) {
+        await page.evaluate(async ([id, qi]) => { openListening(id); await new Promise(r => setTimeout(r, 120)); if (typeof showFocus === 'function') showFocus(qi); await new Promise(r => setTimeout(r, 60)); }, [id, qi]);
+        const r = await page.evaluate(qi => {
+          const fs = document.querySelector(`#listening-form fieldset[data-index="${qi}"]`);
+          const gt = fs && fs.querySelector('.gap-text.is-liste');
+          if (!gt) return { fehlt: true };
+          const out = { schmal: [], zerteilt: [], rechts: [] };
+          for (const l of gt.querySelectorAll('.gl')) {
+            const t = l.querySelector('.gl-t');
+            const probe = document.createElement('span');
+            probe.style.cssText = 'display:inline-block;width:8ch';
+            t.appendChild(probe);
+            const ch8 = probe.getBoundingClientRect().width;
+            probe.remove();
+            const tw = t.getBoundingClientRect().width;
+            if (t.textContent.trim() && tw + 0.5 < ch8) out.schmal.push(Math.round(tw) + '<' + Math.round(ch8));
+            const walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+            for (let n; (n = walk.nextNode()); ) {
+              for (const m of n.data.matchAll(/\S+/g)) {
+                const rg = document.createRange();
+                rg.setStart(n, m.index);
+                rg.setEnd(n, m.index + m[0].length);
+                const lines = new Set([...rg.getClientRects()].filter(x => x.width > 0).map(x => Math.round(x.top)));
+                if (lines.size > 1) out.zerteilt.push(m[0]);
+              }
+            }
+            const i = l.querySelector('input.gap');
+            out.rechts.push(Math.round(i.getBoundingClientRect().right));
+          }
+          out.spread = Math.max(...out.rechts) - Math.min(...out.rechts);
+          out.seitlich = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+          return out;
+        }, qi);
+        if (r.fehlt) bad.push(`${size} ${id}#${qi}: keine Liste`);
+        else if (r.schmal.length || r.zerteilt.length || r.spread > 2 || r.seitlich > 1) bad.push(`${size} ${id}#${qi}: schmal ${r.schmal.slice(0, 2)} zerteilt ${r.zerteilt.slice(0, 3)} Spreizung ${r.spread} seitlich ${r.seitlich}`);
+      }
+    }
+    await page.evaluate(() => { prefs.textSize = 'normal'; applyLook(); });
+    assert.deepEqual(bad.slice(0, 6), [], `${bad.length} Listen-Aufgaben fehlerhaft`);
+    await ctx.close();
+  });
+
   await step('Darstellung B27 (D26-03): Fußzeile – Impressum, Datenschutz, Quellen gleich groß', async () => {
     for (const [w, h, app] of [[393, 852, 'hoch'], [1440, 900]]) {
       const { ctx, page } = await open({ app, viewport: { width: w, height: h } });

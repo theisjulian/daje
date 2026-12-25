@@ -1530,6 +1530,17 @@ Texte: `werkzeuge/i18n/rows_b27darstellung.py`. Test: Schritte „Darstellung B2
 - Ladeanzeige (F26-05 aus Build 27 · Fehler) an die Stufen gebunden: `--fs-2xl`/`--fs-sm`/`--fs-xs`, `--r-xs`, Balken im Dunkeln `--fill-2` (mit `--fill` kaum sichtbar).
 - Merge: Lückenliste (`gapZeilen`) trennt jetzt auch an `<br>` (Markdown-Lückentext aus Build 26 offen); Ergebnis-Scroll behält `ergebnisAbstand()` und ruft `resultFocus()` aus Build 27 · Fehler.
 
+### 7k-b28-hotfix · Build 28: Hotfix zweier Rückschritte aus Build 27 (R28-01 … R28-07) (25.12.2026)
+Grundlage: Nachprüfung runde28/nachpruefung.md (HEAD 781f1db).
+- **R28-01 Lückenliste:** `gapListe()` (views.js) nur noch, wenn JEDE Zeile genau eine Lücke hat und danach nur Satzzeichen stehen (vorher ≥ 60 % der Zeilen mit End-Lücke). 15 Pakete mit zwei Lücken je Zeile bzw. Text nach der Lücke sind wieder Fließtext. Listen-Aufgaben 94 → 79 (Pakete 75 → 60). `gapZeilen()` legt den Text in `.gl-t`, Satzzeichen danach in `.gl-e`; CSS-Block „Build 28 · Hotfix“: `.gl` umbricht (`flex-wrap: wrap`), `.gl-t { flex: 1 1 12ch }`, nie Trennung mitten im Wort, Feld höchstens `min(240px, 100%)` – bei „sehr groß“ rutscht das Feld bündig rechts in die nächste Zeile. Druck: gleiche Spalte, Zeile nicht über Seitenwechsel.
+- **R28-05** (Hinweis in Klammern nach der Lücke): nicht umgesetzt – einziges Paket (b1b2-021 q2) hat in Zeile 8/9 Text nach der Lücke und bleibt deshalb ohnehin Fließtext; kein anderes Paket gewinnt.
+- **R28-02 Satzergänzung:** `scTooLong` (content-contract.js) lehnt Länge allein nie mehr ab, nur zusammen mit einem Trenner (/ | ; oder bzw.), der nicht in Lösung/Mustersatz steht. Mustersatz + „ insieme ai suoi amici di scuola“: vorher 576 abgelehnt, jetzt 0 aus Längengründen (übrig nur Mustersätze mit „A. / B.“ und verbotene Wörter – gewollt).
+- **R28-03:** englisch „or“ gehört zu den schwachen Trennern (wie „o“, „oppure“): „more or less“, „or so“ zählen; „Lösung or Gegenkandidat“ weiterhin nicht.
+- **R28-04** (Ortsergänzung als „mehrere Lösungen“): bewusst belassen (P3, Kompromiss).
+- **R28-06:** b1b2-021 g9 + „tra i“, „fra i“; 202-112 g4 + „all’ingresso“ (gerades Apostroph über die Wertung). stock-data.js neu gebündelt.
+- **R28-07:** verbrauchtes Wort im Wortkasten/Blatt ohne Deckkraft-Abschwächung: Schrift `--label-2` (dunkel ≈ 8:1, hell ≈ 5:1), durchgestrichen, gestrichelter Rand, ohne Fläche.
+- Tests: `tests/hotfix28.test.cjs` (in `npm test`), `fehler27.test.cjs` angepasst (Länge ohne Trenner = richtig), gestaltung.e2e Schritt „Hotfix B28 (R28-01)“: alle Listen-Aufgaben × 393 px × normal/sehr groß – Text ≥ 8ch, kein Wort über zwei Zeilen (Range-Rechtecke), Felder bündig, kein Seitwärtsscrollen.
+
 ### 7k-b29-darstellung · Build 29: Darstellung nach Runde 28 (D28-01 … D28-21, Stopp-Liste, Stufen-Treue) (25.12.2026)
 Grundlage: `runde28/darstellung2.md`. CSS nur im Block „Build 29 · Darstellung“ am Ende von `app.css`. **Gelöscht** (veraltet, ersetzt): `.ws-pill { bottom … }` samt Media-Abfrage,
 U14-18 (`html:has(#ws-pill…)` scroll-padding / `.workspace` padding-bottom für die schwebende Mappe), `.qr-url { word-break: break-all }`, der gestrichelte Rand von `.empty`.

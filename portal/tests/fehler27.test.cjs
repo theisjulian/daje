@@ -32,9 +32,11 @@ const before = r => r.key && !r.reject && !r.missing; // Bewertung bis Build 26
   // Teilpunkte: die Aufzählung bringt für den Satz keinen Punkt
   ok(scoreAnswer(q, JSON.stringify({ s1: 'in Torino / a Torino' })).units.s1 === false, 'F26-02: scoreAnswer gibt keinen Punkt');
   ok(scoreAnswer(q, JSON.stringify({ s1: 'a Torino' })).units.s1 === true, 'F26-02: scoreAnswer: richtige Antwort zählt');
-  // Längendeckel mit Hinweis
+  // Längendeckel mit Hinweis – seit Build 28 (R28-02) nur zusammen mit einem Trenner; Länge allein lehnt nie ab
   const lang = 'a Torino ' + 'e poi tante altre parole senza senso '.repeat(3);
-  ok(!check(p, q, it, lang).ok && check(p, q, it, lang).tooLong, 'F26-02: viel zu lang → nicht automatisch richtig');
+  ok(check(p, q, it, lang).ok, 'R28-02: lang, aber ohne Trenner → bleibt richtig');
+  const langT = lang + '; in Piemonte';
+  ok(!check(p, q, it, langT).ok && check(p, q, it, langT).tooLong, 'F26-02: viel zu lang mit Trenner → nicht automatisch richtig');
 }
 // Kontrast mit „non“ bleibt richtig (g-ecco1-non-m3), Mustersatz mit Varianten „A. / B.“ ebenso
 {
