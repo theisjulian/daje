@@ -373,7 +373,7 @@ function wfPage() {
   const card = d => {
     const ok = d.ok();
     const extra = d.id === 'verbi' ? `<div class="chip-row" role="group" aria-label="Zeit">${tenses.map(([k, l]) => `<button type="button" class="chip" data-wf-tense="${k}" aria-pressed="${WF.tense === k}">${l}</button>`).join('')}</div><p class="small muted">Einfach: Presente · Mittel: gewählte Zeit · Schwer: alle Zeiten gemischt</p>` : '';
-    return `<article class="wf-card${ok ? '' : ' is-off'}"><h3 lang="it">${esc(d.title)}</h3><p class="muted">${esc(d.de)}</p>${extra}<div class="wf-levels">${WF_LEVELS.map(([k, l, s]) => `<button type="button" class="button ${k === 'leicht' ? 'primary' : 'secondary'}" data-wf-go="${d.id}" data-level="${k}" ${ok ? '' : 'disabled'}><b>${l}</b><small>${s}</small></button>`).join('')}</div></article>`;
+    return `<article class="wf-card${ok ? '' : ' is-off'}"><h3 lang="it">${esc(d.title)}</h3><p class="muted">${esc(d.de)}</p>${extra}<div class="wf-levels">${WF_LEVELS.map(([k, l, s]) => `<button type="button" class="button secondary" data-wf-go="${d.id}" data-level="${k}" ${ok ? '' : 'disabled'}><b>${l}</b><small>${s}</small></button>`).join('')}</div></article>`;
   };
   $('main').innerHTML = `<div class="page gr-page wf-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button>
     <header class="page-head"><div class="eyebrow">Grammatik</div><h1>Neu würfeln.</h1><p>Jede Runde zieht neue Wörter aus deinem Wortschatz. So übst du Artikel, Endungen und Verbformen, so oft du willst.</p></header>

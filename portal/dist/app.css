@@ -17957,3 +17957,118 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
 #teaching-print#teaching-print .paper .hb-gc i.hb-gc-p {
   padding: 0;
 }
+
+/* ===== Build 37 · Darstellung (7k-b37-darstellung, Befunde D36-01 … D36-24 aus runde36/design-review.md) =====
+   Ausgenommen (eigene Runde): Beamer, Lehrkraft-Start (D36-13), Mappe-Fenster (D36-14), Druck. */
+
+/* --- D36-06: „Kl. 8“ las sich in Inter wie „KI. 8“. Gelöst in der Schrift selbst, nicht hier: assets/inter.woff2 ist
+   neu aus der offiziellen Inter-4.001-Variable (OFL, npm inter-ui 4.1.1) untergruppiert, gleiche 230 Zeichen, und das
+   kleine l ist fest auf die Variante cv05 („l mit Haken“) gelegt. Eine Regel font-feature-settings ginge verloren: jede
+   font-Kurzschreibweise (body, Knöpfe) setzt sie zurück. Nur die Oberflächenschrift ist betroffen – Schibsted Grotesk
+   und die Druckschriften ('Inter Druck', Lora, Atkinson) bleiben unverändert. --- */
+
+/* --- D36-01: Mehrfachauswahl korrigiert – nur ✓ bzw. ✕, nicht zusätzlich das gedrehte Rahmen-Häkchen --- */
+.lesson-page :is(.opt.is-correct, .opt.is-wrong) .opt-mark.box::after,
+:root[data-skin='daje'] .lesson-page .opt:has(input:checked) .opt-mark.box::after { border: 0 !important; border-radius: 0 !important; transform: none !important; }
+
+/* --- D36-02: korrigierte Lücke so breit, dass die Antwort neben ✓/✕ ganz zu sehen ist – Breite in Zeichen aus
+   views.js gapChFest (nach dem Korrigieren: geschätzte Textbreite + Platz für ✓/✕); kurze Lücken (Endungen, „uno“)
+   ebenso, in der Listenform darf die korrigierte Lücke breiter als 240 px werden (sie rückt dann in eine eigene Zeile). --- */
+:root[data-skin] .lesson-page .q input.gap.gap-short:is(.is-correct, .is-wrong):not(.cell) { width: max(calc(3ch + 40px), calc(var(--gap-ch, 4) * 0.88ch + 18px)); max-width: 100%; }
+:root[data-skin] .lesson-page .q .gap-text.is-liste .gl > input.gap:is(.is-correct, .is-wrong):not(.cell):not(.gap-short) { max-width: 100%; }
+
+/* --- D36-04: Rückmeldung in einem Rhythmus (6 px), „Lösung zeigen“ ohne sichtbare 44-px-Fläche (Trefferfläche auf
+   Touch weiter über ::after aus dem Block „Touch: Tippflächen“), Regel-Verweis fließt als Text statt in zwei Spalten --- */
+.lesson-page .listen-feedback:is(.wrong, .partial, .correct) { row-gap: 6px; }
+.lesson-page .listen-feedback:is(.wrong, .partial, .correct) > :is(p, div, ul, ol, small, .fb-score) { margin-block: 0; }
+.lesson-page .listen-feedback .sol-reveal .sol-box { margin-top: 6px; }
+.lesson-page .listen-feedback :is(.sol-btn, .evid-btn) { min-height: 0; padding-block: 2px; position: relative; }
+.lesson-page .listen-feedback .fb-rule-btn { display: inline-block; min-height: 0; padding: 2px 0; position: relative; }
+@media (pointer: coarse) { .lesson-page .listen-feedback .fb-rule-btn::after { content: ''; position: absolute; inset: -11px -4px; } }
+
+/* --- D36-05: falsche Lücke im Fließtext – Fehlerziffer und Lücke in einer Zeile (views.js mitNr) --- */
+.lesson-page :is(.gap-text, .note-lines) .gap-paar { white-space: nowrap; }
+.lesson-page :is(.gap-text, .note-lines) .gap-paar { position: relative; }
+.lesson-page :is(.gap-text, .note-lines) .gap-paar > sup.gap-n { position: absolute; z-index: 2; left: -3px; top: -0.85em; margin: 0; vertical-align: baseline; }
+
+/* --- D36-07: Zuordnen korrigiert, Kartenvorrat leer – eine Spalte statt leerer Ablage rechts --- */
+.lesson-page .mt.is-seite:has(.mt-row:is(.is-correct, .is-wrong)):has(> .mt-pool:empty) { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: 'rows'; }
+.lesson-page .mt.is-seite:has(.mt-row:is(.is-correct, .is-wrong)) > .mt-pool:empty { display: none; }
+
+/* --- D36-08: Ordnen falsch – Bewertung nur an den Sätzen: äußerer Rahmen neutral, ✓/✕ innen rechts statt über der Kante --- */
+.lesson-page .sq .sq-line.is-wrong { border-style: solid; border-color: var(--hairline); }
+.lesson-page .sq .sq-line .sq-item:is(.is-correct, .is-wrong):not(.is-kept) { padding-right: 31px; }
+.lesson-page .sq .sq-line .sq-item:is(.is-correct, .is-wrong):not(.is-kept)::after { top: 50%; right: 7px; width: 18px; height: 18px; transform: translateY(-50%); box-shadow: none; }
+
+/* --- D36-09: Klassifizieren mit vier oder mehr Körben auf dem Telefon als 2 × 2 statt vier zweizeiliger Segmente --- */
+@media (max-width: 499px) {
+  :root[data-skin] .lesson-page .cat-row:not(.is-jetzt):not(.cat-koerbe .cat-row) > .cat-opts:has(> .cat-opt:nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; grid-auto-columns: auto; }
+  :root[data-skin] .lesson-page .cat-row:not(.is-jetzt):not(.cat-koerbe .cat-row) > .cat-opts:has(> .cat-opt:nth-child(4)) .cat-opt span { padding: 6px 4px; font-size: 14.5px; }
+}
+
+/* --- D36-10: Einstellungen dunkel – gewähltes Segment mit vollem Kontrast (wie der Kopf-Umschalter) --- */
+@media (prefers-contrast: no-preference) {
+  :root[data-theme='dark'] .settings-dialog .pills .pill[aria-pressed='true'] { color: var(--label); }
+}
+
+/* --- D36-11: Fortschritt ganz leer – Tagesziel allein in voller Breite (konto.js entfernt die Nullen-Übersicht) --- */
+.progress-layout.is-leer { grid-template-columns: minmax(0, 1fr); }
+
+/* --- D36-15: Auswahl-Lücken als kurze Liste (views.js gcListe) ab 700 px zweispaltig; Beamer unverändert --- */
+@media (min-width: 700px) {
+  html:not(.is-beamer) .lesson-page .q .gap-text.gc-liste { columns: 2 260px; column-gap: 40px; orphans: 1; widows: 1; }
+}
+
+/* --- D36-17: ein Suchfeld-Baustein – Lupe links, Rand, Fläche wie das Startfeld --- */
+#main :is(#gr-search, #listen-search, #word-search) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px 0 44px;
+  border: 1.5px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--glass-solid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6880' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") no-repeat 15px center / 19px;
+  color: var(--label);
+  font-size: 16px;
+}
+:root[data-theme='dark'] #main :is(#gr-search, #listen-search, #word-search) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9a6bd' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E"); }
+#main :is(#gr-search, #listen-search, #word-search):focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 22%, transparent); }
+
+/* --- D36-19: Start auf dem Telefon (≤ 430 px) mit Übungsstand – Ring 72 px rechts neben „Weiter geht’s.“ (einzeilig),
+   die Wochenzeile darunter in voller Breite und einer Zeile (statt einer zweizeiligen Mini-Kapsel unter dem Ring) --- */
+@media (max-width: 430px) {
+  .today:not(.is-fresh):has(.today-side .streak.woche) { grid-template-areas: 'eyebrow side' 'title side' 'woche woche' 'text text' 'switch switch'; }
+  .today:not(.is-fresh):has(.today-side .streak.woche) .today-side { display: contents; }
+  .today:not(.is-fresh):has(.today-side .streak.woche) .today-side::before { display: none; }
+  .today:not(.is-fresh):has(.today-side .streak.woche) .today-side > .today-ring { grid-area: side; align-self: center; width: 72px; height: 72px; }
+  .today:not(.is-fresh):has(.today-side .streak.woche) .today-side > .today-ring b { font-size: 22px; }
+  .today:not(.is-fresh):has(.today-side .streak.woche) .today-side > .today-ring small { font-size: 10px; max-width: 58px; }
+  .today:not(.is-fresh):has(.today-side .streak.woche) .today-side > .streak.woche { grid-area: woche; justify-self: start; max-width: 100%; margin-top: 12px; font-size: var(--fs-cap); white-space: normal; }
+  .today:not(.is-fresh):has(.today-side .streak.woche) .today-side > .streak.woche .w-text { flex-flow: row wrap; align-items: baseline; gap: 0; }
+  .today:not(.is-fresh):has(.today-side .streak.woche) .today-side > .streak.woche .w-text > .today-ex::before { content: '·'; margin: 0 6px; }
+  .today:not(.is-fresh):has(.today-side .streak.woche) .today-side > .today-ex { grid-area: woche; justify-self: start; margin-top: 12px; }
+}
+
+/* --- D36-20: lange Aufgabenstellungen leichter (590 statt 650), etwas enger gesetzt --- */
+.lesson-page .q-prompt { font-weight: 590; line-height: 1.38; text-wrap: pretty; }
+
+/* --- D36-21: Weblink – Dauer in der Adresszeile („governo.it · ca. 1,5 Min.“), keine Kapsel --- */
+.film-card .link-dauer { display: inline; margin: 0; padding: 0; border-radius: 0; background: none; font: inherit; color: inherit; }
+
+/* --- D36-22: Mit Klasse teilen – ein Satz sichtbar, Wartezeit hinter „Mehr dazu“ --- */
+.kl-login > .kl-mehr { flex: 1 0 100%; margin: -4px 0 0; }
+.kl-login > .kl-mehr > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: var(--fs-sm); font-weight: 600; cursor: pointer; list-style: none; }
+.kl-login > .kl-mehr > summary::-webkit-details-marker { display: none; }
+.kl-login > .kl-mehr > summary::after { content: '›'; margin-left: 6px; transition: transform 0.15s; }
+.kl-login > .kl-mehr[open] > summary::after { transform: rotate(90deg); }
+.kl-login > .kl-mehr .kl-login-wait { margin: 0 0 4px; }
+
+/* --- D36-23: Verb-Wähler in einer Zeile (details war eine 70-px-Rasterspalte) --- */
+.vb-pick.vb-row { display: block; }
+.vb-pick > summary .vb-pick-hint { white-space: nowrap; }
+
+/* --- D36-24: schlanker Kopf ohne zweite Fortschrittslinie, solange die Aufgaben-Leiste zu sehen ist (layout.js) --- */
+.ex-kopf.ohne-bar .ex-kopf-bar { visibility: hidden; }
+
+/* --- D36-03: Meldung gleitet mit, wenn die Tab-Leiste zurückkommt (app.js misst neu) --- */
+@media (prefers-reduced-motion: no-preference) { :root #toast#toast { transition: bottom 0.25s ease; } }

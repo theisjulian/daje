@@ -998,6 +998,20 @@ function skillsHTML() {
     const anchor = main.querySelector('.progress-layout');
     if (anchor) anchor.insertAdjacentHTML('beforebegin', skillsHTML());
     else main.querySelector('.page, div')?.insertAdjacentHTML('beforeend', skillsHTML());
+    // Build 37 (D36-11): Ganz ohne Ergebnis (keine Übung, kein Wort, kein Tag) keine Nullen-Übersicht – nur Leerzustand und
+    // Tagesziel, auf jedem Gerät gleich. Wochenbalken, Kacheln und „Was ist als Nächstes dran?“ kommen mit dem ersten Ergebnis.
+    const hist = (typeof activeProfile === 'function' && activeProfile().history) || {};
+    const leer =
+      !!main.querySelector('.skills.is-leer') &&
+      (typeof records === 'undefined' || !Object.keys(records || {}).length) &&
+      !Object.values(hist).some(h => h && (h.attempts || (h.ids && h.ids.length))) &&
+      [...main.querySelectorAll('.week-bars .day-bar b')].every(b => !parseInt(b.textContent, 10));
+    if (leer && anchor) {
+      anchor.classList.add('is-leer');
+      anchor.querySelector('.week-panel')?.remove();
+      main.querySelector('.stat-grid')?.remove();
+      main.querySelector('[data-action="due"]')?.closest('section.panel')?.remove();
+    }
     return r;
   };
 }

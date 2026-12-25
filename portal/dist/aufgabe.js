@@ -365,7 +365,7 @@ function klLinkDialog(ids, title0) {
   } else {
     d.innerHTML =
       head +
-      `<div class="kl-login"><b>Mit Anmeldung:</b> kurzer QR-Code (auch mit vielen und eigenen Übungen), Namenseingabe und Übersicht, wer wie weit ist. <span class="kl-login-wait">Nicht sofort: Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei, ohne feste Frist. Für heute nimm den Link ohne Anmeldung unten.</span> <button class="button primary" data-acc-open>Anmelden</button></div>` +
+      `<div class="kl-login"><b>Mit Anmeldung:</b> kurzer QR-Code (auch mit vielen und eigenen Übungen), Namenseingabe und Übersicht, wer wie weit ist. <button class="button primary" data-acc-open>Anmelden</button><details class="kl-mehr"><summary>Mehr dazu</summary><span class="kl-login-wait">Nicht sofort: Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei, ohne feste Frist. Für heute nimm den Link ohne Anmeldung unten.</span></details></div>` +
       noAccount() +
       '<p class="small muted kl-schule-hint">Vorher klären, ob deine Schule daje für Klassensitzungen freigibt: <button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p>';
   }

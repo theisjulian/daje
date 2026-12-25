@@ -171,6 +171,22 @@ document.addEventListener('keydown', e => {
 addEventListener('DOMContentLoaded', () => {
   new MutationObserver(() => document.body.classList.contains('previewing-teaching') && !$('toast')?.hidden && toastHide()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 });
+/* Build 37 (D36-03): Kommt die Tab-Leiste beim Hochscrollen zurück (body.tb-min weg) oder weicht sie aus, solange eine
+   Meldung steht, rückt die Meldung mit – sofort und noch einmal nach dem Einblenden der Leiste (Übergang 0,3 s). */
+addEventListener('DOMContentLoaded', () => {
+  let tb = document.body.classList.contains('tb-min'),
+    t2 = 0;
+  new MutationObserver(() => {
+    const jetzt = document.body.classList.contains('tb-min');
+    if (jetzt === tb) return;
+    tb = jetzt;
+    const el = $('toast');
+    if (!el || el.hidden) return;
+    requestAnimationFrame(() => toastPlace(el));
+    clearTimeout(t2);
+    t2 = setTimeout(() => !el.hidden && toastPlace(el), 380);
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+});
 /* Meldung als kleine Kapsel am unteren Rand, immer über den Leisten dort (Tab-Leiste, Korrigieren-Leiste,
    Wortschatz-Auswahl, Klassen- und Beamer-Leiste): misst sie beim Zeigen, verdeckt so nie Kopfzeile oder Logo. */
 function toastPlace(el) {

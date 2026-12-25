@@ -128,9 +128,9 @@ function lessonCard(x) {
     <div class="lcard-body">
       <div class="lcard-meta"><span>${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}</span>${working ? workingFlagsHTML(x) : !teacher && isUncheckedLesson(x) ? `<span class="flag flag-unchecked">${x.kind === 'grammar' ? 'Noch nicht fachlich geprüft' : 'Noch nicht am Audio geprüft'}</span>` : ''}</div>
       <h3 ${hasPhotoCover(x) ? '' : 'class="sr-only"'} lang="${esc(x.language)}"><button data-lesson="${esc(x.id)}">${esc(x.title)}</button></h3>
-      <p>${esc(visibleText(x.description))}</p>
-      ${teacher ? '' : `<div class="lcard-progress" aria-hidden="true"><i style="width:${st.percent}%"></i></div>`}
-      <div class="lcard-state">${esc(state)}</div>
+      ${teacher ? `<p>${esc(visibleText(x.description))}</p>` : '' /* Build 37 (D36-12): Lernende – Karte mit wenig Text, die Beschreibung steht in der Übung */}
+      ${teacher || !(st.done || st.answered) ? '' : `<div class="lcard-progress" aria-hidden="true"><i style="width:${st.percent}%"></i></div>`}
+      ${teacher || st.done || st.answered ? `<div class="lcard-state">${esc(state)}</div>` : ''}
       <div class="lcard-foot">
         <button class="button primary" data-lesson="${esc(x.id)}">${action}</button>
         ${teacher ? `<button class="button secondary" data-teaching="${esc(x.id)}">Aufgabenblatt</button>` : ''}
@@ -826,7 +826,7 @@ function playerHTML(x) {
     const host = (() => { try { return new URL(x.media.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
     // Build 24 (S23-11): Dauer aus der Beschreibung („(ca. 1,5 Minuten)“) als Chip; in der iOS-App ein Satz, wie man zurückkommt
     const dauer = /\(ca\. ([\d,–-]+) Minuten\)/.exec(x.description || '');
-    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}</p>${dauer ? `<span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : ''}</div></div><a class="button primary large link-go" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-offline">Braucht Internet</p><p class="player-note link-app-hinweis">Öffnet Safari · zurück oben links „◀ daje“</p><p class="player-note">Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
+    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}${dauer ? ` · <span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : '' /* Build 37 (D36-21): Dauer in der Zeile der Adresse, keine Kapsel */}</p></div></div><a class="button primary large link-go" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-offline">Braucht Internet</p><p class="player-note link-app-hinweis">Öffnet Safari · zurück oben links „◀ daje“</p><p class="player-note">Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
   }
   if (x.media.type === 'film') {
     return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Film${x.media.year ? ' · ' + x.media.year : ''}</span><b>${esc(x.media.title)}</b>${x.media.scene ? `<p>${esc(x.media.scene)}</p>` : ''}</div></div><p class="player-note">Die Szene zeigt deine Lehrkraft im Unterricht. Die Aufgaben kannst du trotzdem schon ansehen und danach lösen.</p>${x.media.trailerVideoId ? `<p class="player-note"><a href="https://www.youtube.com/watch?v=${x.media.trailerVideoId}" target="_blank" rel="noopener">Trailer ansehen</a></p>` : ''}`;
@@ -950,6 +950,13 @@ const gapSize = answers => {
 /* Build 12 (UI12-01/S12-06): sichtbare Lückenbreite in Zeichen (CSS --gap-ch), gedeckelt, damit ein Satz mit
    mehreren Lücken auf dem Handy nicht in Einzelzeilen zerfällt. */
 const gapCh = answers => Math.max(4, Math.min(16, Math.max(...answers.map(a => String(a).length)) + 1));
+/* Build 37 (D36-02): Nach dem Korrigieren steht rechts in der Lücke ✓/✕ (26 statt 8 px Innenabstand) – die eigene Antwort
+   muss trotzdem ganz zu sehen sein, auch wenn sie länger ist als die erwartete. Breite dann aus der geschätzten Textbreite
+   (breite Buchstaben m/w 1,5, schmale i/l/j/t/f/r und Satzzeichen ≈ 0,6, Großbuchstaben 1,2 Zeichen; 10 % Puffer) plus
+   2,3 Zeichen (≈ 18 px) für das Zeichen, höchstens 32 (max-width 100 % bleibt). Nur breiter, nie schmaler; vor dem
+   Korrigieren unverändert (verrät nichts). */
+const textCh = v => [...String(v)].reduce((n, c) => n + (/[mwMW]/.test(c) ? 1.5 : /[iljtfr.,;:'’ !|]/.test(c) ? 0.6 : /[A-ZÀ-Ý]/.test(c) ? 1.2 : 1), 0);
+const gapChFest = (ch, val, checked) => (checked && val ? Math.max(ch, Math.min(32, Math.ceil(textCh(val) * 1.1 + 2.3))) : ch);
 /* Lücke am Satzanfang (Text davor endet mit Satzende, Zeilenanfang, Gedankenstrich oder Anführungszeichen) */
 const SATZ_ANFANG = /(^|[.!?…:]["»”)]?\s*|\n\s*|^\s*[-–—]\s*|\n\s*[-–—]\s*|[-–—]\s+|["«“„]\s*)$/;
 /* Listenform: mindestens drei Zeilen und JEDE Zeile hat genau eine Lücke, nach der nur noch Satzzeichen stehen
@@ -977,6 +984,12 @@ const gapZeilen = html =>
       return `<span class="gl"><span class="gl-t">${l.slice(0, at).trim()}</span>${l.slice(at, end)}${rest ? `<span class="gl-e">${rest}</span>` : ''}</span>`;
     })
     .join('');
+/* Build 37 (D36-15): Auswahl-Lücken als kurze Liste – mindestens vier Zeilen, jede mit genau einer Lücke und höchstens
+   32 Zeichen Text daneben. Fließtext und Dialoge bleiben einspaltig. */
+function gcListe(text) {
+  const lines = String(text).split('\n').filter(l => l.trim());
+  return lines.length >= 4 && lines.every(l => (l.match(GAP_MARK) || []).length === 1 && plainRich(l.replace(GAP_MARK, '')).trim().length <= 32);
+}
 function gapHTML(text, fn) {
   // Lücken erst durch Platzhalter ersetzen, damit Auszeichnungen auch über eine Lücke hinweg reichen dürfen
   const parts = [];
@@ -1604,6 +1617,9 @@ function questionHTML(x, q, index, state) {
   const nearCls = id => (near[id] ? ' is-near' : '');
   // Build 9 (S9-15): nach dem Prüfen tragen falsche Lücken ihre Nummer; Lösungsliste und Hinweise („Lücke 4“) zeigen darauf.
   const gapNo = (n, ok) => (state.checked && !ok ? `<sup class="gap-n" aria-hidden="true">${n}</sup>` : '');
+  // Build 37 (D36-05): Ziffer und Lücke im Fließtext untrennbar (<span class="gap-paar">, nowrap) – vorher fiel der Umbruch
+  // dazwischen und die Ziffer stand allein am Ende der Zeile davor. Die Listenform (gapZeilen) bleibt ohne Hülle.
+  const mitNr = (n, ok, html, liste) => (state.checked && !ok ? (liste ? gapNo(n, ok) + html : `<span class="gap-paar">${gapNo(n, ok)}${html}</span>`) : html);
   let field;
   if (q.type === 'single_choice') field = optOrder(q).map(o => option(o.id, o.text)).join('');
   else if (q.type === 'true_false') field = option('true', 'Richtig') + option('false', 'Falsch');
@@ -1656,13 +1672,14 @@ function questionHTML(x, q, index, state) {
       const val = ownPart(parts, id) ? parts[id] : '';
       // Build 26: bei Ordnen mit Buchstaben zählt ein Buchstabe nur an einer Stelle (wie scoreAnswer)
       const ok = gapUnits ? !!gapUnits[id] : sameAnswer(g.acceptedAnswers, val);
-      return `${gapNo(n, ok)}<input class="gap${qShort ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}"${satz ? ' data-satz' : ''} value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${qCh}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return mitNr(n, ok, `<input class="gap${qShort ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}"${satz ? ' data-satz' : ''} value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${gapChFest(qCh, val, state.checked)}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`, gfListe);
     };
     // Build 26: Lückentext mit **fett**/*kursiv* (gapHTML: erst escapen, dann auszeichnen) statt wörtlicher Sternchen
     const satzAnf = {};
     for (const m of q.text.matchAll(GAP_MARK)) satzAnf[m[1]] = SATZ_ANFANG.test(q.text.slice(0, m.index).replace(GAP_MARK, 'x').replace(/\*/g, ''));
+    const gfListe = gapListe(q.text);
     const html = gapHTML(q.text, (id, n) => gap(id, n, satzAnf[id]));
-    const liste = gapListe(q.text);
+    const liste = gfListe;
     // Build 12 (FD-11): „Alcune parole si usano più volte“ – benutzte Wörter nicht ausgrauen
     // Build 26 (B24-offen): benutzte Wörter sind gesperrt (nicht nur grau), bis sie aus der Lücke entfernt werden
     const usedVals = q.gaps.map(g => (ownPart(parts, g.id) ? ixNorm(parts[g.id]) : '')).filter(Boolean);
@@ -1682,17 +1699,18 @@ function questionHTML(x, q, index, state) {
         .join('') +
       '</div>';
   } else if (q.type === 'gap_choice')
-    field = `<p class="gap-text" lang="${x.language}">${gapHTML(q.text, (id, n) => {
+    // Build 37 (D36-15): kurze Zeilen mit je einer Lücke („il / la / lo parco“) als Liste – ab 700 px zweispaltig (CSS .gc-liste)
+    field = `<p class="gap-text${gcListe(q.text) ? ' gc-liste' : ''}" lang="${x.language}">${gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
-      return gapNo(n, val === g.answer) + ixChoiceGap(q, id, n, val, val === g.answer, state.checked);
+      return mitNr(n, val === g.answer, ixChoiceGap(q, id, n, val, val === g.answer, state.checked));
     })}</p>`;
   else if (q.type === 'note_fill') {
     const qAns = q.gaps.flatMap(g => g.acceptedAnswers);
     const html = gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
-      return `${gapNo(n, sameAnswer(g.acceptedAnswers, val))}<input class="gap${gapSize(qAns) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${gapCh(qAns)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
+      return mitNr(n, sameAnswer(g.acceptedAnswers, val), `<input class="gap${gapSize(qAns) === 3 ? ' gap-short' : ''}${mark(sameAnswer(g.acceptedAnswers, val))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${gapChFest(gapCh(qAns), val, state.checked)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`);
     });
     field = `<ul class="note-lines" lang="${x.language}">${html.split('\n').filter(l => l.trim()).map(l => `<li>${l}</li>`).join('')}</ul>`;
   } else if (q.type === 'error_correction') {
@@ -1702,7 +1720,7 @@ function questionHTML(x, q, index, state) {
       `<p class="gap-text ec-text" lang="${x.language}">${gapHTML(q.text, (id, n) => {
         const e = q.errors.find(v => v.id === id);
         const val = ownPart(parts, id) ? parts[id] : '';
-        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(qAns) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${gapCh(qAns)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
+        return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(qAns) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${gapChFest(gapCh(qAns), val, state.checked)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
       })}</p>`;
   } else if (q.type === 'table_fill')
     field = `<div class="tbl-wrap"><table class="fill-table" lang="${x.language}"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
@@ -2079,15 +2097,16 @@ function resultBanner(x, state) {
   const perfect = r.correct === r.total;
   const open = solutionOpen(state);
   // Erstes Prüfen (Lernende): erst selbst verbessern, die Lösung liegt unter der Aufgabe (LP-5)
+  // Build 37 (D36-18): bei voller Punktzahl keine Unterzeile – „Alles richtig!“ steht schon im Titel, die Zahl im Ring
   const text = perfect
-    ? gram ? 'Alles richtig.' : 'Alles erkannt.'
+    ? ''
     : !open
       ? (r.correct < r.total / 2 ? merk : '') + 'Mit „Fehler wiederholen“ verbesserst du die roten Stellen. Die Lösung kannst du unter jeder Aufgabe aufdecken.'
       : r.correct < r.total / 2 && merk
         ? merk.trim()
         : `Unter ${gram ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.`;
   // Eine Hauptaktion: bei Fehlern „Fehler wiederholen“, sonst „Nächste Übung“ (UI8-04)
-  return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2><p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>${!perfect || nx ? `<p class="retry-row">${!perfect ? '<button type="button" class="button primary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${nx ? `<button type="button" class="button ${!perfect ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
+  return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2>${r.assisted || text ? `<p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>` : ''}${!perfect || nx ? `<p class="retry-row">${!perfect ? '<button type="button" class="button primary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${nx ? `<button type="button" class="button ${!perfect ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
 }
 
 /* „Fehler wiederholen“: falsche Antworten (bei Lückentexten usw. nur die falschen Lücken) leeren,

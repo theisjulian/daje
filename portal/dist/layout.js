@@ -735,6 +735,33 @@ document.addEventListener('keydown', e => {
       return 0;
     }
   }
+  /* Build 37 (D36-24): Die 2-px-Linie des Kopfes ist ein zweiter Fortschritt; solange die Aufgaben-Leiste (.qsteps)
+     unter dem Kopf zu sehen ist, ruht sie. Eigener IntersectionObserver, Rand oben = Kopfhöhe (.ex-kopf-mass). */
+  let stepsZiel = null,
+    stepsDa = false,
+    stepsIo = null,
+    stepsRand = -1;
+  function stepsBeobachten(page) {
+    const s = page ? page.querySelector('.qsteps') : null;
+    // Kopfhöhe samt sicherem Bereich: .ex-kopf-mass (nur wo portal.js es anlegt), sonst die Höhe des Kopfs selbst
+    const mass = document.querySelector('.ex-kopf-mass');
+    const kopf = document.querySelector('.ex-kopf');
+    const rand = Math.round((mass?.getBoundingClientRect().height || kopf?.offsetHeight || 44) + 8);
+    if (s === stepsZiel && rand === stepsRand) return;
+    stepsIo?.disconnect();
+    stepsZiel = s;
+    stepsRand = rand;
+    stepsDa = false;
+    if (!s) return;
+    stepsIo = new IntersectionObserver(
+      en => {
+        for (const e of en) stepsDa = e.isIntersecting;
+        kopfStand();
+      },
+      { rootMargin: `-${rand}px 0px 0px 0px` }
+    );
+    stepsIo.observe(s);
+  }
   function kopfStand() {
     const page = document.querySelector('#main > .lesson-page');
     const on = !!page && document.body.classList.contains('in-uebung') && KOMPAKT.matches && !document.documentElement.classList.contains('is-beamer');
@@ -760,6 +787,8 @@ document.addEventListener('keydown', e => {
       if (back && zb.title !== back.textContent.trim()) zb.title = back.textContent.trim();
       k.querySelector('.ex-kopf-bar i').style.width = stand() + '%';
     }
+    stepsBeobachten(on ? page : null);
+    k.classList.toggle('ohne-bar', zeigen && stepsDa);
     if (k.hidden === zeigen) k.hidden = !zeigen;
     document.documentElement.classList.toggle('ex-kopf-an', zeigen);
   }

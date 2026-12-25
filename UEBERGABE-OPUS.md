@@ -1771,3 +1771,46 @@ werden bewusst nicht mehr geteilt; letzte Seite eines Kurzschlüssels 18 %).
 
 **Offen (Inhaber).** Italienische Quellen auf allen Blättern mit italienischen Anweisungen (nicht nur CILS) – so gewollt? Zeilen eines
 Lückentexts werden nie geteilt; bei sehr langen Zeilen (ganze Absätze „A — …“) bleibt dadurch auf der Seite davor mehr Platz frei.
+
+### 7k-b37-darstellung · Build 37: Darstellung nach dem Design-Review Runde 36 (D36-01 … D36-24) (25.12.2026)
+
+Grundlage: `scratchpad/runde36/design-review.md`. Geprüft mit Bildschirmfotos vorher/nachher auf iPhone 393×852 (App-Nachbildung mit
+native.js/native.css), iPad 820×1180 und 1180×820, Computer 1440×900, je hell und dunkel. CSS als ein Block am Ende von `app.css`
+(„Build 37 · Darstellung“); Beamer, Druck, Lehrkraft-Start (D36-13) und Mappe-Fenster (D36-14) bewusst **nicht** angefasst.
+
+**Übungen.**
+- D36-01 Mehrfachauswahl korrigiert: nur ✓/✕, das gedrehte Rahmen-Häkchen der Ankreuzbox ist weg.
+- D36-02 Korrigierte Lücken zeigen die eigene Antwort ganz: `gapChFest()` (views.js) – nach dem Prüfen Breite = Eingabe + 3 Zeichen
+  (höchstens 32, max-width 100 %); CSS rechnet für ✓/✕ 18 px mehr (Grundbreite kannte nur 26 px Rand+Innenabstand), kurze Lücken
+  (`.gap-short`) und die Listenform (240-px-Deckel) eingeschlossen. Vor dem Prüfen unverändert (verrät nichts). Gemessen über alle
+  Lücken-Pakete auf 393 px: abgeschnitten vorher 435 (richtig) / 528 (falsch) Lücken, nachher 0 / 0.
+- D36-04 Rückmeldung in einem 6-px-Rhythmus; „Lösung zeigen“ ohne sichtbare 44-px-Fläche (Trefferfläche bleibt auf Touch), Regel-Verweis fließt.
+- D36-05 Fehlerziffer und Lücke untrennbar: `mitNr()` hüllt beide in `span.gap-paar` (nowrap), Ziffer hängt oben links an der Lücke.
+  Listenform unverändert.
+- D36-07 Zuordnen korrigiert, Vorrat leer: eine Spalte. D36-08 Ordnen falsch: äußerer Rahmen neutral, ✓/✕ innen rechts (18 px).
+- D36-09 Klassifizieren mit 4 Körben auf ≤ 499 px als 2 × 2. D36-15 Auswahl-Lücken als kurze Liste (`gcListe()`: ≥ 4 Zeilen, je eine
+  Lücke, ≤ 32 Zeichen) ab 700 px zweispaltig (`.gc-liste`, nicht im Beamer).
+- D36-18 Volle Punktzahl: keine Unterzeile „Alles richtig.“ unter „Alles richtig!“. D36-20 Aufgabenstellung 590 statt 650, Zeilenabstand 1,38.
+- D36-24 Schlanker Kopf (iPhone) ohne zweite Fortschrittslinie, solange die Aufgaben-Leiste darunter zu sehen ist (layout.js
+  `stepsBeobachten`, eigener IntersectionObserver; Rand oben = Kopfhöhe samt sicherem Bereich).
+
+**Seiten.**
+- D36-03 Meldung gleitet mit, wenn die Tab-Leiste zurückkommt (app.js beobachtet `body.tb-min` und misst `toastPlace` neu).
+- D36-06 Schrift: „Kl. 8“ las sich wie „KI. 8“. `assets/inter.woff2` ist neu aus Inter 4.001 Variable (OFL, npm `inter-ui@4.1.1`,
+  `variable/InterVariable.woff2`) mit denselben 230 Zeichen untergruppiert, das kleine l in der Zeichentabelle fest auf cv05
+  („l mit Haken“) gelegt – eine `font-feature-settings`-Regel ginge an jeder `font`-Kurzschreibweise verloren. 71,7 kB (vorher 72,9 kB),
+  Dateiname gleich, Offline-Liste (versionen.json, beim Bauen erzeugt) unverändert. Druckschriften ('Inter Druck' u. a.) unberührt.
+- D36-10 Einstellungen dunkel: gewähltes Segment in voller Schriftfarbe.
+- D36-11 Fortschritt ganz leer: nur „Stärken und Schwächen“ + Tagesziel in voller Breite, keine Nullen-Wochenleiste/-Kacheln/-„Nächstes“
+  (konto.js, nur solange wirklich nichts geübt ist). D36-12 Hörkarten für Lernende ohne Beschreibung, ohne „Noch nicht bearbeitet“ und
+  leere Leiste (erscheinen, sobald etwas bearbeitet ist; Lehrkraft unverändert).
+- D36-16 Würfeln: keine Stufe vorgewählt (alle drei gleichrangig). D36-17 Suchfelder Grammatik/Hören/Wortschatz mit Lupe wie das Startfeld.
+- D36-19 Start auf dem Telefon mit Übungsstand: „Weiter geht’s.“ einzeilig, Ring 72 px rechts, Wochenzeile darunter einzeilig.
+- D36-21 Weblink: Dauer in der Adresszeile („governo.it · ca. 1,5 Min.“). D36-22 Mit Klasse teilen (nicht angemeldet): ein Satz, Wartezeit
+  hinter „Mehr dazu“; Wortschatz-Hinweis gekürzt auf „1–2 Wochen vorher beginnen, 2–3 Runden pro Tag.“ (i18n `rows_b37darstellung.py`).
+- D36-23 Verben: „Alle“ zuerst, Wähler in einer Zeile.
+
+**Test.** `portal/tests/darstellung37.e2e.cjs` (16 Prüfungen, in `pruefen.py --browser`; gezielt `NUR=D36-02,D36-05`). Gegen den Stand
+vor Build 37 schlagen alle 16 fehl.
+
+**Zurückgestellt.** D36-13 (Lehrkraft-Start) und D36-14 (Mappe-Fenster) – eigene Runde; Beamer-Teil von D36-15 unverändert.

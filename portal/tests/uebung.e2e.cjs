@@ -485,7 +485,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       const m = await page.evaluate(() => {
         const r = s => document.querySelector(s).getBoundingClientRect();
         const c = r('#listening-form .checkbar');
-        return { head: r('#listening-form fieldset.q .q-head').bottom, opt: r('#listening-form fieldset.q .q-options').top, cTop: c.top, cH: c.height, cBottom: c.bottom, cLeft: c.left, cW: c.width, fW: r('#listening-form').width, dock: document.getElementById('listening-form').classList.contains('ex-dock'), vh: innerHeight, vw: innerWidth };
+        return { head: r('#listening-form fieldset.q .q-head').bottom, opt: r('#listening-form fieldset.q .q-options').top, cTop: c.top, cH: c.height, cBottom: c.bottom, cLeft: c.left, cW: c.width, fW: r('#listening-form').width, fBottom: r('#listening-form').bottom, dock: document.getElementById('listening-form').classList.contains('ex-dock'), vh: innerHeight, vw: innerWidth };
       });
       assert.ok(m.head < m.cTop, 'Aufgabenkopf unter der Leiste');
       assert.ok(m.opt < m.vh - 40, 'erste Antwort nicht im Bild: ' + m.opt);
@@ -494,7 +494,9 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       // Build 15 (L15-08): iPhone quer behält die Kapsel rechts (weicht beim Scrollen aus); im Fenster (Stage Manager)
       // ist die Leiste eine deckende Werkzeugleiste über die ganze Aufgabenspalte
       if (vp.height <= 500) assert.ok(m.cLeft > m.vw / 2, 'Leiste nicht rechts');
-      else assert.ok(m.dock && m.cBottom >= m.vh - 1 && m.cW >= m.fW, 'Leiste nicht angedockt: ' + JSON.stringify(m));
+      // Build 37 (D36-15): die Artikel-Liste steht ab 700 px zweispaltig – passt die Aufgabe ganz ins Bild, endet die
+      // angedockte Leiste mit dem Formular (sticky) statt am unteren Rand
+      else assert.ok(m.dock && (m.cBottom >= m.vh - 1 || m.cBottom >= m.fBottom - 1) && m.cW >= m.fW, 'Leiste nicht angedockt: ' + JSON.stringify(m));
       await ctx.close();
     });
 
