@@ -396,7 +396,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
             const scrolls = sc.scrollWidth > sc.clientWidth + 1;
             if (!scrolls && t.getBoundingClientRect().width > cw + 2) bad.push(x.grammar.topic + ': breiter als die Karte');
             for (const tr of t.querySelectorAll('tr')) {
-              if (!tr.offsetHeight) continue;
+              if (!tr.offsetHeight || tr.closest('.rt-srhead')) continue; // Build 27: unsichtbarer Kopf nur für Bildschirmleser
               if (tr.offsetHeight > 400) bad.push(x.grammar.topic + ': Zeile ' + tr.offsetHeight + ' px hoch');
               for (const td of tr.children) {
                 if (!td.textContent.trim()) continue;
@@ -1480,7 +1480,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.match(await page.textContent('.skill-list.schreiben'), /Il Castello scaligero di Sirmione.*Sprachmittlung · selbst geprüft: 2 von \d+ Punkten abgehakt/);
     // Frei nur für echtes freies Schreiben; Themen richtig einsortiert
     const ph = await page.evaluate(() => ['g-daje-202-112', 'g-daje-b1b2-085', 'g-daje-b1b2-151', 'g-daje-b1b2-176', 'g-daje-202-156', 'g-daje-202-047', 'g-daje-b1b2-144'].map(id => findTask(id).questions.map(grQPhase).join('')));
-    assert.deepEqual(ph, ['AA', 'AAAAA', 'AA', 'A', 'A', 'F', 'F']);
+    assert.deepEqual(ph, ['AB', 'AAAAA', 'AA', 'A', 'A', 'F', 'F']); // Build 27 (F26-11): 112 q2 jetzt Einzelsätze mit Lücken = Üben (B)
     assert.equal(await page.evaluate(() => grTopics().find(t => t.id === 'it11-riferimenti').unit), 'Lehrplan · Leseverstehen');
     assert.equal(await page.evaluate(() => findTask('g-daje-b1b2-143').grammar.topic), 'it11-ripasso-pronomi');
     await ctx.close();
