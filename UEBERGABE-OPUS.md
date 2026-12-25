@@ -40,6 +40,7 @@ portal/dist/            ← die gesamte App (statisch, kein Build). Nur <script 
   verbs.js              Verbmaschine (VB_DATA [inf, de, gruppe, klasse, overrides] → vbBuild)
   studio.js             Redaktion „Eigene Übungen“: anlegen/bearbeiten (Entwurf in draft, gültiges Paket in payload), Teilen per ?eigene=<z|j+base64url> (deflate-raw), empfangene Pakete in daje-geteilt-v1
   shell.js extras2.js catalog.js instr.js publish.js qr.js   Navigation (Markenzeichen DAJE_MARK), Titelbildsuche/JSON-Bearbeitung, Live stellen (GitHub, nur Betreiber), QR, Anweisungstexte
+  beamer.js             Lehrkraft am Beamer (Build 36, nach gate.js): Vergleichen, Mappe als Stundenfolge, Leiste mit „…“, Wortschatz-Karten
   i18n.js i18n-rows.js i18n-simple.js   UI-Texte (Zeilen [de,it,en,fr,it-simple]); *-simple.js für EN/FR einfach
   listening-data.js review-data.js stock-data.js listening-extra.js   Inhalte (Seeds; stock-data.js GENERIERT)
   app.css               Gestaltung, zusammengeführt aus den früheren 10 Dateien (Abschnittsköpfe zeigen die Herkunft); Reihenfolge zählt
@@ -1772,6 +1773,119 @@ werden bewusst nicht mehr geteilt; letzte Seite eines Kurzschlüssels 18 %).
 **Offen (Inhaber).** Italienische Quellen auf allen Blättern mit italienischen Anweisungen (nicht nur CILS) – so gewollt? Zeilen eines
 Lückentexts werden nie geteilt; bei sehr langen Zeilen (ganze Absätze „A — …“) bleibt dadurch auf der Seite davor mehr Platz frei.
 
+### 7k-b36-lehrkraft · Build 36: Lehrkraft am Beamer – Vergleichen, Mappe als Stundenfolge, Wortschatz abfragen (25.12.2026)
+Grundlage: Auftrag der Koordination (Freigabe des Inhabers: Lehrerfunktionen im Klassenzimmer, „absolut ausgefeilt“). Neue Datei
+`portal/dist/beamer.js` (nach `gate.js` in `index.html`; Service Worker nimmt sie automatisch mit). CSS nur im Block
+„Build 36 · Lehrkraft am Beamer“ am Ende von `app.css`. Texte: `werkzeuge/i18n/rows_b36lehrkraft.py` (47 Zeilen; Zahlen als `{n}`).
+Test: `portal/tests/beamer36.e2e.cjs` (27 Schritte; `npm run test:beamer36`, in `pruefen.py --browser` und im Workflow).
+Bewusst **nicht** gebaut: Timer, Zufallsnamen, Lärmampel, Gruppen, Umfragen, Noten.
+
+- **V1/F1 Vergleichen** (ersetzt am Beamer „Lösungen einblenden“ und „Antworten korrigieren“): Knopf „Vergleichen k / n“ (`[data-bm-vgl]`,
+  `aria-pressed`, Taste V). Alle Lösungsstellen sind verdeckt; die Nummer der Lücke ist der Deckel (`.bm-cv.is-nr`), sonst ein „?“ bzw. „Lösung“
+  (Auswahl, Ordnen, Kurzantwort, Musterlösung als ein Schritt). Tippen auf eine Stelle, Leertaste oder → deckt die nächste auf, ← verdeckt die
+  letzte, „Alle zeigen“/A alles, Esc beendet. Bild↓/Bild↑ (Presenter) erst aufdecken/verdecken, danach nächste/vorige Übung der Mappe – auch aus
+  einem Feld heraus (Leertaste im Feld schreibt weiter). Strg/⌘+↵ startet am Beamer das Vergleichen. Getippte Antworten bleiben stehen: richtig
+  leise grün, falsch mit „→ Lösung“, kein rotes ✗, kein Ergebnis-Banner, keine Korrigieren-Leiste am Beamer. Ansage je Schritt in `#bm-live`
+  („Lösung 3 von 8: abbiamo preso“). Alle Typen: Lücken, Auswahl-Lücken, Zuordnen, Ordnen, Kategorisieren (am Beamer immer als Liste, nicht als
+  Körbe – `catModus` in blatt.js), Fehlerkorrektur, Auswahl, Richtig/Falsch, Kurzantwort, offene Antwort, Tabellen, Sprecherzuordnung, Wortwahl.
+  Grundlage sind `bmPartSol`, `bmRight`, `bmShowInline` aus shell.js (`window.bmTeile`). „Lösungen am Beamer“ aus der Sitzungsübersicht öffnet
+  das Vergleichen mit allen Lösungen.
+- **F5 Kein eigener Lernstand im Lehrkraft-Modus** (ohne Klassensitzung/Aufgabenlink): Übungsstand nur bis zum Neuladen, kein „geübt“,
+  keine Wortschatz-Stufen, keine Tagesaktivität (`lessonProgress`, `rateWord`, `rateAssistedWord`, `addActivity`, `mixSeen`/`mixRecognized`).
+  „Zuletzt geöffnet“ bleibt. Offen: Verbmaschine und Zahlen-Trainer zählen weiter (eigene Speicher, nicht angefasst).
+- **V2 Mappe als Stundenfolge:** „Am Beamer zeigen“ in der Mappe (ab 768 px, nicht für Lernende) schließt die Mappe (nichts davon auf der
+  Leinwand), öffnet Übung 1 und den Beamer. Leiste „‹ 2 / 5 ›“, Bild↓/Bild↑ und N/P; Hörübungen öffnen wie sonst. In einer Klassensitzung
+  („Zur Sitzung“) gibt es keine Folge.
+- **V4 dichte Beamer-Ansicht:** kleine Titelzeile über den Aufgaben (`.bm-titel`), Kopf „Aufgaben“/Schritte ausgeblendet, „Auf Deutsch“ als
+  leiser kleiner Knopf; 1920 × 1080: „Domenica sulla neve“ mit Titel und allen 8 Lücken im ersten Bild (Lücken 390…1034 px).
+- **F7 Beamer-Leiste:** sichtbar höchstens „Zur Sitzung“/Folge, „Vergleichen“, „Alle zeigen“, „…“, „Beamer beenden“; im Menü „…“
+  (`#bm-mehr-menu`): Zur Übung, Schrift A−/A+, Dunkle Darstellung, Tastenkürzel. Esc schließt erst das Menü, dann die Hilfe, dann das
+  Vergleichen, dann den Beamer. 1180 × 820, 820 × 1180, 1366 × 1024, 1920 × 1080 ohne Überlappung.
+- **V3 Wortschatz am Beamer abfragen:** „Am Beamer abfragen“ im Wortschatz-Fenster und im Übungsart-Blatt (Lehrkraft, ab 768 px).
+  Vollbild-Karten Italienisch → Deutsch (mit Beispiel), Runden zu 10 in zufälliger Folge, Leertaste/Tippen deckt auf, →/Bild↓ weiter, ←/Bild↑
+  zurück, Ende „10 Wörter wiederholt.“ mit „Noch n“. Keine Bewertung, nichts gespeichert, hell wie der Beamer (eigene Beamer-Wahl „dunkel“ gilt);
+  das Wortschatz-Fenster bleibt darunter offen, der Fokus kehrt zum Knopf zurück.
+- **F6 Startseite ohne Konto:** Klassensitzungen als schmale Zeile am Ende („Anmelden oder registrieren“, „Mehr dazu“), die übrigen Karten
+  je halbe Breite. Schnellweg „Mit Klasse teilen · Link und QR-Code“ (vorher „Klasse starten · QR-Code für die iPads“), Suche entsprechend.
+- **Angepasste Tests:** lehrkraft.e2e (Vergleichen statt Schlüssel, Menü „…“, Startseite), werkzeuge.e2e (A+ im Menü).
+
+**Offen (Inhaber).** Auf echtem iPad/AirPlay und mit einem Presenter (Bild↓/Bild↑) nicht geprüft, nur im Browser nachgestellt.
+Hoher Kontrast: die Lückenfelder am Beamer haben (schon vor Build 36) sehr dicke Rahmen. Verbmaschine/Zahlen zählen im Lehrkraft-Modus weiter.
+
+### 7k-b38-druck · Build 38: Druck, Runde 6 – alle 25 Befunde des Druck-Reviews runde36 (P1-1 … P3-7) (25.12.2026)
+
+Grundlage: unabhängiges Review aller Ausdrucke (126 Fälle, drei Gestaltungen, Word). Jeder Befund an der Ursache behoben und mit einer
+Regel in `druck.e2e.cjs` abgesichert (neue Regelgruppe **R38**, Meldungen tragen die Befundnummer, z. B. „R38: P1-1: …“).
+
+**P1 – sichtbar im Unterricht.**
+- *P1-1 Satzergänzung* (`hbScRows`, hoerblatt.js; auch `hbList` und Kurzantwort-Drills): drei Formen statt „30-mm-Linie neben
+  umbrochenem Satz“: `.hb-sc-row1` (kurzer Satzanfang, Linie rechts bis zum Rand), `.hb-sc-lng` (Satz als Absatz, 1–3 volle Linien
+  darunter; Lösung `.hb-sc-ans` darunter), `.hb-sc-inl` (kurze Antwort ≤ 3 Wörter: Lücke im Satz, ab 6 Zeilen zweispaltig, wenn jede
+  Zeile in die halbe Breite passt). Ein Hinweis in Klammern am Satzende („(dopo che …)“) bricht nie in der Klammer um (`.nw`).
+- *P1-2 Wortschatztest*: Testfassung (`doc-test`) wird nie verdichtet, Zeilen ≥ 8 mm (lieber eine Seite mehr); die letzte Seite
+  trägt mindestens drei Einträge (`dlgPaginate`).
+- *P1-3 Kurzschlüssel der Mappe*: einzelne „Possibile soluzione“ behält ihren Buchstaben; Buchstaben a … k, m … (ohne „l“, `WS_ABC`).
+- *P1-4 Seitenenden* (`hbPaginate`, dialog.js): `ausgleich()` – steht am Ende eines Blatts nur Quellen, nur eine wiederholte Überschrift
+  oder weniger als ~5 Zeilen (< 50 mm), wird die Seite davor schrittweise (6 mm) knapper gesetzt, solange sie ≥ 74 % voll bleibt und die
+  Seitenzahl gleich bleibt (`opt.caps`). Lesetext: Zwischenüberschrift nie allein am Seitenfuß (auch im Rückfall), Mindestmenge je Teil
+  über die Zeilenregeln statt „2 Sätze“ (vorher zog „Parole utili“ einen ganzen Absatz mit; personaggi S. 1 jetzt 77 %). Nach dem Laden der
+  Schrift (Lora) wird jede Vorschau neu aufgeteilt (`dlgLast` → `dlgRelayout`), sonst ragte CILS S. 1 8 px in den Fuß. Schreiblinien, die
+  allein auf die letzte Seite laufen („continua“ + 3 Linien), füllen diese Seite.
+- *P1-5 Gleiche Anweisung als Einzelaufgaben* (`wsDrill`, worksheet.js): ≥ 3 Kurzantworten hintereinander mit gleichem Auftrag bis
+  zum «Wort» → eine Aufgabe („Sostituisci con il contrario richiesto:“) mit nummerierten Wörtern, zweispaltig, Punkte gleich. 172: 2 → 1 Seite.
+  „Frase 2: riordina …“ → „Riordina …“ (Großbuchstabe); `same` blendet den Auftrag nur aus, wenn die Aufgabe eigenen Inhalt hat.
+
+**P2.**
+- *P2-1* Hinweiszeile (`hbInsFor`): nie, wenn der Auftrag sie schon enthält; gleiches Verb → nur der Teil nach „:“; je Aufgabentyp nur beim
+  ersten Mal; im Markup nach dem Auftrag (Word-Reihenfolge).
+- *P2-2* Schreibraum über 150 Wörter: Hinweis „foglio a righe“, Notizlinien füllen den Rest der Seite (`.hb-fl`, nach der Aufteilung
+  gemessen); reichen die Linien dann für den ganzen Text (≈ 10 Wörter je Linie), heißt es wieder „La tua risposta“ und der Hinweis entfällt.
+- *P2-3* „Belegsatz:“ → Etikett in der Sprache des Blatts (`hbExpl`, `HB_BELEG`).
+- *P2-4* Quellen (`druckQuellen`, `dqBundle`): Autorschaft/Lizenz gleicher Art einmal („[1]–[4] Autori: … Licenza: …“); Kurzschlüssel
+  (Arbeitsblatt, Hörblatt, CILS-Chiavi) nur „Fonti vedi la scheda di lavoro.“; Lösung ohne die Lesetexte; Mappe: Quellen je Blatt am
+  Blattende (`li.hb-srcl`), WP7 prüft je Blatt.
+- *P2-5* Kopf der Mappe: Niveaus sortiert als Spanne („A1–B2“, `wsNiveaus`), je Blatt eigene Niveaus (`data-top`); CILS-Kopf sortiert.
+- *P2-6/P2-7* Schlüssel: „anche:“ ohne Dubletten/Artikelvarianten (`hbAlso`, max. 3); Mehrfachwahl-Buchstaben sortiert; Kategorien
+  gruppiert („label: 1, 4, 7“); Tabellen als Minitabelle (`.hb-ktbl`); „Possibile soluzione“ als Etikett über der Lösung.
+- *P2-8* Lücken nummeriert wie im Schlüssel (`hbGn`/`hbGapNums`): eine Lücke je Zeile → hängende Nummer, sonst hochgestellt dicht vor der
+  Lücke; entfällt bei eigener Zeilennummer oder nur einer Lücke.
+- *P2-9* Ordnen von Satzbausteinen in einer Zeile (`.hb-ord`, `hbFrag`); Lösung/Schlüssel mit dem fertigen Satz; eine Erklärung, die nur
+  den Satz wiederholt, entfällt (`hbExDup`).
+- *P2-10* Formen-Drill „n. a — b — c → [[g]]“ (≥ 6 Zeilen) als Tabelle mit ausgerichteten Spalten und Schreiblinie (`hbDrill`, `.hb-drt`, 9 mm).
+- *P2-11* Wortliste ab fünf Spalten: Hinweis/Unterscheide/Synonyme/Gegenteil/Wortfamilie/Verwandte klein unter dem Eintrag (`DOC_SIDE`),
+  Legende der Kürzel („E = Englisch · F = Französisch · L = Latein“) unter der Liste auf der letzten Seite. u6-6b: 4 → 3 Seiten.
+- *P2-12* `dzUrl`: nie am Bindestrich, Klammern/Satzzeichen am ersten bzw. letzten Stück, `decodeURI` für die Anzeige; gedruckte Links
+  ohne „index.html“ (`dajeLinkBase`, qr.js).
+- *P2-13* Word-Export: Kopfkasten als eigene Absätze, Adressen als echte Links, Richtig/Falsch und Ordnen-Bausteine in einer Zeile,
+  Hinweiszeile normal 9 pt grau, Stile für die neuen Klassen; `.pz` als eigenes Zeichen (vorher immer „→“).
+
+**P3.** Sterne als SVG (kein Type 3 mehr); typografische Anführungszeichen (it «…», „...“ → „…“); Regelkasten-Paare ungeteilt
+(`wsRegelPaare`); Ausfülltabelle ohne Doppellinie; „continua“ im Schlüssel mit Nummer; Titel des Lesetexts entfällt, wenn er dem Blatttitel
+gleicht (`hbTitelGleich`); Absätze mit einfachem Zeilenumbruch je Block als Absätze (`lesetextTeile`, gilt auch in der App);
+Prüfliste ohne Etikett, das die Gruppenüberschrift wiederholt („Lingua“ unter „Lingua“); „(außerhalb der App)“/„(fuori dall’app)“ nicht auf
+Papier (`druckAuftrag`); Kopfzeile des Lösungs-Hörblatts „Hörverstehen · Lösungen“.
+
+**Inhalt.** `g-ecco3-verbi-pronominali-s3` q1 ordnete die Teile eines **deutschen** Satzes (DE→IT, verboten) → italienische Bedeutung
+„Significato: non ho avuto il coraggio di partire da sola.“ + Erklärung (sentirsela = avere il coraggio), nur Material des Pakets
+(Quelle `werkzeuge/grammatik/anno3/unita4.txt`). `g-daje-b1b2-047`: „Trovale“ bei bereits markierten Wörtern → „… parole o espressioni
+segnate … Scrivi al loro posto quella giusta.“
+
+**Test.** `druck.e2e.cjs`: Regelgruppe R38 (je Befund eine Prüfung: Satzanfang neben Linie einzeilig, Testzeilen ≥ 7,9 mm und nie dicht,
+Nummer vor jeder Schlüsselaufgabe/Fortsetzung, keine Seite nur mit Quellen, keine Zwischenüberschrift am Fuß, keine dreifache
+Einzelanweisung, Hinweis ≠ Auftrag und nicht doppelt, kein „Belegsatz“ auf fremdsprachigen Blättern, keine vollständigen Quellen im
+Kurzschlüssel, Niveaus sortiert, Lücken nummeriert, kein „index.html“/„%C3“/App-Verweis, Drill-Zeilen ≥ 8,5 mm, Wortliste ≤ 5 Spalten +
+Legende, Regelkasten-Paare einzeilig, keine Doppellinie, kein doppelter Titel, Notizlinien bis zum Seitenende). WP7 kennt Quellen je Blatt.
+P5-03 auch „⏎ -…“, „⏎ )“ und „( ⏎ https“. R7-Ausnahme `mx-8-blatt` (S. 7: Regelkasten mit Aufgabe 7 unteilbar).
+`aufgabentypen.e2e`: eine Drill-Aufgabe zählt so viele Aufgaben wie sie Zeilen hat, `.hb-sc-ans` gilt als Lösung.
+Läufe: druck.e2e 68/68 (normal, IOS=1, ALLE=1 PDF=0 mit 1670 Paketen ohne Befund); Matrix runde36 126 Fälle und druck6 173 Fälle
+(alle drei Gestaltungen, Word) – offen nur drei weiche R7-Befunde aus druck6 (67–69 %, schon vorher so); e2e 40/40, gestaltung 68/68,
+lehrkraft 67/67, offline 9/9, a11y 61, beamer36 27/27, aufgabentypen (OHNE_ALLE=1) 56/56. Vorher/Nachher-Bilder:
+`scratchpad/runde36/umsetzung-druck/crops/`.
+
+**Offen (Inhaber).** 19 weitere Ordnen-Aufgaben mit **deutschem** Satz (ecco3 congiuntivo-imperfetto-m4, indiretto-passato-m3,
+ipotetico-passato-m3, ipotetico-realta-m3, statistiche-m3) – wie s3 umstellen? Zeilennummern im Lesetext (P3-4) als
+Inhaltsentscheidung; Punkte in der Mappe gemischt „%“ und „/“; Hinweis „noch nicht geprüft / zu klären“ auf dem Blatt für die
+Schulleitung (Datenbank, hier nicht geprüft); Druck aus der iOS-App (Capacitor) nicht auf einem Gerät getestet.
 ### 7k-b37-darstellung · Build 37: Darstellung nach dem Design-Review Runde 36 (D36-01 … D36-24) (25.12.2026)
 
 Grundlage: `scratchpad/runde36/design-review.md`. Geprüft mit Bildschirmfotos vorher/nachher auf iPhone 393×852 (App-Nachbildung mit

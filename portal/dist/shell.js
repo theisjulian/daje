@@ -419,12 +419,19 @@ document.addEventListener('keydown', e => {
     bar.className = 'beamer-bar';
     bar.setAttribute('role', 'toolbar');
     bar.setAttribute('aria-label', 'Beamer-Ansicht');
+    /* Build 36 (F7): höchstens 6 sichtbare Knöpfe. Sichtbar: Vergleichen (statt „Lösungen einblenden“), beim Vergleichen
+       „Alle zeigen“, „…“ und Beenden; Schrift, Dunkel, Tastenkürzel und „Zur Übung“ liegen im Menü „…“ (beamer.js ordnet ein). */
     bar.innerHTML =
+      '<button type="button" data-bm-vgl class="is-key" hidden aria-pressed="false" aria-keyshortcuts="V">Vergleichen</button>' +
+      '<button type="button" data-bm-alle hidden aria-keyshortcuts="A">Alle zeigen</button>' +
+      '<div class="bm-mehr"><button type="button" data-bm-mehr aria-expanded="false" aria-controls="bm-mehr-menu" aria-label="Weitere Einstellungen" title="Weitere Einstellungen">…</button>' +
+      '<div id="bm-mehr-menu" class="bm-mehr-menu" role="group" aria-label="Weitere Einstellungen" hidden>' +
+      '<div class="bm-schrift" role="group" aria-label="Schriftgröße"><span aria-hidden="true">Schrift</span>' +
       '<button type="button" data-beamer="minus" aria-label="Schrift kleiner" title="Schrift kleiner">A−</button>' +
-      '<button type="button" data-beamer="plus" aria-label="Schrift größer" title="Schrift größer">A+</button>' +
-      '<button type="button" data-portal="toggle-key" class="is-key" hidden>Lösungen einblenden</button>' +
-      // Build 13 (UI13-10): Tastenkürzel nicht mehr auf der Projektion, sondern hinter „?“ (nur für die Lehrkraft)
-      '<button type="button" data-beamer="hilfe" class="is-hilfe" aria-label="Tastenkürzel zeigen" title="Tastenkürzel" aria-expanded="false" aria-controls="beamer-hilfe">?</button>' +
+      '<button type="button" data-beamer="plus" aria-label="Schrift größer" title="Schrift größer">A+</button></div>' +
+      // Build 13 (UI13-10): Tastenkürzel nicht auf der Projektion, sondern auf Abruf (nur für die Lehrkraft)
+      '<button type="button" data-beamer="hilfe" class="is-hilfe" aria-expanded="false" aria-controls="beamer-hilfe">Tastenkürzel</button>' +
+      '</div></div>' +
       '<button type="button" data-beamer="end" class="is-end">Beamer beenden</button>' +
       '<div id="beamer-hilfe" class="beamer-hilfe" role="group" aria-label="Tastenkürzel" hidden></div>';
     document.body.append(bar);
@@ -433,17 +440,10 @@ document.addEventListener('keydown', e => {
   }
   const sync = () => {
     if (!bar) return;
-    // „Lösungen einblenden“ der Übung (Lehrkräfte-Leiste ist in der Beamer-Ansicht ausgeblendet)
-    const key = bar.querySelector('.is-key');
-    const has = !!document.querySelector('#main [data-portal="toggle-key"]');
-    key.hidden = !has;
-    if (has) {
-      const on = typeof teacherKeyVisible !== 'undefined' && teacherKeyVisible;
-      key.setAttribute('aria-pressed', String(on));
-      key.textContent = on ? 'Lösungen ausblenden' : 'Lösungen einblenden';
-    }
+    // „Vergleichen“, „Alle zeigen“, Stundenfolge und Menü „…“: beamer.js (Build 36)
     bar.querySelector('[data-beamer="minus"]').disabled = level === 0;
     bar.querySelector('[data-beamer="plus"]').disabled = level === ZOOM.length - 1;
+    if (typeof window.bmLeiste === 'function') window.bmLeiste();
   };
   // ab 768 px: auch iPad hochkant (AirPlay-Spiegelung am Ständer)
   const wide = matchMedia('(min-width: 768px)');
@@ -499,15 +499,18 @@ document.addEventListener('keydown', e => {
       btn = bar?.querySelector('[data-beamer="hilfe"]');
     if (!box) return;
     if (on) {
-      const x = typeof currentLesson === 'function' && document.getElementById('listening-form') ? currentLesson() : null;
+      // Build 36: am Beamer wird nicht korrigiert (kein Strg+↵), dafür Vergleichen und Stundenfolge (beamer.js)
       box.innerHTML =
         '<b>Tastenkürzel</b>' +
-        (x && typeof exKuerzelHTML === 'function' ? exKuerzelHTML(x) : '') +
+        (typeof window.bmHilfeHTML === 'function' ? window.bmHilfeHTML() : '') +
         '<small class="ex-kuerzel"><span><kbd>Esc</kbd> <span>Beamer beenden</span></span></small>';
+      bar.querySelector('#bm-mehr-menu')?.setAttribute('hidden', '');
+      bar.querySelector('[data-bm-mehr]')?.setAttribute('aria-expanded', 'false');
     }
     box.hidden = !on;
     btn.setAttribute('aria-expanded', String(!!on));
-    if (!on && fokus) btn.focus({ preventScroll: true });
+    // Der Knopf liegt im Menü „…“: ist es zu, bekommt „…“ den Fokus zurück
+    if (!on && fokus) (btn.getClientRects().length ? btn : bar.querySelector('[data-bm-mehr]') || btn).focus({ preventScroll: true });
   }
   document.addEventListener('click', e => {
     if (bar && !bar.contains(e.target) && !bar.querySelector('#beamer-hilfe').hidden) hilfe(false);
@@ -618,14 +621,17 @@ document.addEventListener('keydown', e => {
         jumped = openedKey();
         requestAnimationFrame(() => requestAnimationFrame(window.bmZurAufgabe));
       }
-      const on = keyOn();
       const x = typeof openedListening !== 'undefined' && typeof findTask === 'function' && view === 'hoeruebung' ? findTask(openedListening) : null;
+      // Build 36 (V1): „Vergleichen“ am Beamer zeigt die Lösungen Stelle für Stelle (beamer.js); dann bleibt „alles“ hier aus.
+      const vgl = !!(beam && x && window.bmVgl && window.bmVgl.aktiv(x));
+      const on = keyOn() && !vgl;
       main.querySelectorAll('#listening-form input.gap[data-listen-part][data-part]').forEach(inp => {
         // Nummer vor der Lücke (wie „1: …“ im Lösungskasten), nur am Beamer sichtbar (CSS)
         const n = (/(\d+)/.exec(inp.getAttribute('aria-label') || '') || [])[1];
         if (beam && n && !(inp.previousElementSibling && inp.previousElementSibling.classList.contains('bm-gapno'))) inp.insertAdjacentHTML('beforebegin', `<span class="bm-gapno" aria-hidden="true">${n}</span>`);
         const q = x && x.questions.find(z => z.id === inp.dataset.listenPart);
         const sol = q ? bmPartSol(q, inp.dataset.part) : '';
+        if (vgl) return; // Platzhalter setzt beamer.js je aufgedeckter Stelle
         if (beam && on && sol) {
           if (!inp.hasAttribute('data-bm-ph')) inp.setAttribute('data-bm-ph', inp.getAttribute('placeholder') || '');
           inp.setAttribute('placeholder', sol);
@@ -648,12 +654,13 @@ document.addEventListener('keydown', e => {
         });
       });
       // Build 12 (L1): auch Auswahl, Zuordnen, Kategorisieren und Auswahl-Lücken zeigen die Lösung in der Aufgabe
-      if (x) bmShowInline(x, beam && on);
+      if (x && !vgl) bmShowInline(x, beam && on);
+      if (vgl) window.bmVgl.zeigen(x);
       // Build 15 (L15-11): Lösungen am Beamer – die Korrigieren-Leiste der Lernenden hat dort keine Aufgabe und verdeckte Zeilen
-      root.classList.toggle('bm-key-on', !!(beam && on && x));
+      root.classList.toggle('bm-key-on', !!(beam && (on || vgl) && x));
       // Kein widersprüchlicher Hinweis, solange die Lösungen eingeblendet sind
       const hint = document.getElementById('check-hint');
-      if (hint) {
+      if (hint && !vgl) {
         if (on && hint.textContent !== HINT_ON && !hint.hasAttribute('data-bm-was')) {
           hint.setAttribute('data-bm-was', hint.textContent);
           hint.textContent = HINT_ON;
@@ -753,6 +760,8 @@ document.addEventListener('keydown', e => {
         });
     });
   }
+  // Build 36: für „Vergleichen“ (beamer.js) dieselben Bausteine
+  window.bmTeile = { bmPartSol, bmRight, tag, INLINE, sync };
   new MutationObserver(sync).observe(main, { childList: true, subtree: true });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('click', e => {

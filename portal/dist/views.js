@@ -675,15 +675,15 @@ function teacherHome(list, p) {
       <div class="tdash-hello"><div class="eyebrow">Mein Unterricht · ${esc(today)}</div><h1>${hello}${first ? ', ' + esc(first) : ''}.</h1><p>Stunde vorbereiten, Klasse starten, Ergebnisse im Blick.</p></div>
       <div class="tdash-quick">
         <button class="tq" data-ws-open="1">${icon('mappe')}<span><b>Stunde planen</b><small>Unterrichtsmappe</small></span></button>
-        <button class="tq" data-ws-link>${icon('qr')}<span><b>Klasse starten</b><small>QR-Code für die iPads</small></span></button>
+        <button class="tq" data-ws-link>${icon('qr')}<span><b>Mit Klasse teilen</b><small>Link und QR-Code</small></span></button>
         <button class="tq" data-ws-vertretung>${icon('verlauf')}<span><b>Vertretungsstunde</b><small>Blatt, Lösung und QR-Code</small></span></button>
       </div>
       ${last.length ? `<p class="tdash-last"><span>Zuletzt:</span>${last.map(t => `<button class="chip" data-gr-topic="${esc(t.id)}"><small>Kl. ${grYear(t.band) === 5 ? '12/13' : t.band + 7}</small><span>${esc(t.title)}</span></button>`).join('')}</p>` : ''}
     </header>
     ${searchField('Material suchen')}
-    <div class="tdash-grid">
-      <article class="tdc tdc-live"><header><span class="tdc-ico">${icon('klassen')}</span><div><h2>Klassensitzungen</h2><small>Wer arbeitet woran?</small></div><button class="quiet" data-nav="klassen">Alle</button></header>
-        <div id="tdash-live">${user ? '<p class="muted small">Wird geladen …</p>' : '<p class="muted small">Mit einem kostenlosen daje-Konto siehst du hier, wer gerade arbeitet, was erledigt ist und wo es hakt.</p><div class="tdc-act"><button class="button primary" data-acc-open>Anmelden oder registrieren</button></div><details class="tdc-mehr"><summary>Mehr dazu</summary><p class="muted small">Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei; das kann dauern (keine feste Frist). Für heute geht „Mit Klasse teilen“ ohne Anmeldung, nur ohne Übersicht.</p><p class="small"><button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p></details>'}</div></article>
+    <div class="tdash-grid${user ? '' : ' ohne-live'}">
+      ${user ? `<article class="tdc tdc-live"><header><span class="tdc-ico">${icon('klassen')}</span><div><h2>Klassensitzungen</h2><small>Wer arbeitet woran?</small></div><button class="quiet" data-nav="klassen">Alle</button></header>
+        <div id="tdash-live"><p class="muted small">Wird geladen …</p></div></article>` : ''}
       ${typeof ACC !== 'undefined' && ACC.admin ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Lehrkräfte freischalten</h2><small id="tdash-admin-n">wird geladen …</small></div></header><div id="tdash-admin"></div></article>` : ''}
       ${user && !(typeof accIsTeacher === 'function' && accIsTeacher()) ? `<article class="tdc tdc-admin"><header><span class="tdc-ico">${icon('account')}</span><div><h2>Freischaltung als Lehrkraft</h2><small>${ACC.teacher === 'pending' ? 'Antrag liegt vor' : 'nötig für Klassensitzungen'}</small></div></header><p class="muted small">${ACC.teacher === 'pending' ? 'Die Redaktion prüft jeden Antrag von Hand; eine feste Frist und eine E-Mail dazu gibt es nicht. Sobald du freigeschaltet bist, kannst du hier Klassensitzungen starten. Alles andere funktioniert schon.' : 'Material, Mappe, Arbeitsblätter und CILS-Aufgaben kannst du sofort nutzen. Für Klassensitzungen schaltet die Redaktion dich einmal frei.'}</p>${ACC.teacher === 'pending' ? '' : '<div class="tdc-act"><button class="button primary" data-ws-link>Freischaltung beantragen</button></div>'}</article>` : ''}
       <article class="tdc tdc-mappe"><header><span class="tdc-ico">${icon('mappe')}</span><div><h2>Unterrichtsmappe</h2><small>${mappe.length ? plural(mappe.length, 'Übung', 'Übungen') : 'noch leer'}</small></div><button class="quiet" data-ws-open="1">Öffnen</button></header>
@@ -697,6 +697,7 @@ function teacherHome(list, p) {
         <div class="tdc-body">${lernSwitch()}
 </div>
         <div class="tdc-chips"><button class="chip" data-nav="grammatik">Grammatik</button><button class="chip" data-nav="vokabeln">Wortschatz</button><button class="chip" data-nav="hoeren">Hörverstehen</button><button class="chip" data-nav="verben">Verben</button><button class="chip" data-nav="wuerfeln">Neu würfeln</button></div></article>
+      ${/* Build 36 (F6): ohne Konto ist die Klassensitzung (noch) nicht nutzbar – eine Zeile statt der größten Karte */ user ? '' : `<div class="tdc-live tdc-zeile"><span class="tdc-ico">${icon('klassen')}</span><p><b>Klassensitzungen</b> <span class="muted">mit Übersicht, wer woran arbeitet: kostenloses Konto und Freischaltung nötig.</span></p><button class="quiet" data-acc-open>Anmelden oder registrieren</button><details class="tdc-mehr"><summary>Mehr dazu</summary><p class="muted small">Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei; das kann dauern (keine feste Frist). Für heute geht „Mit Klasse teilen“ ohne Anmeldung, nur ohne Übersicht.</p><p class="small"><button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p></details></div>`}
     </div>
   </section>`;
 }
@@ -1229,18 +1230,20 @@ function selbstcheckHTML(x, q, { lesen = false, blatt = '' } = {}) {
   // Build 16: Abitur-Gewichtung (40 % / 60 %) nur ab Klasse 10 – Sprachmittlung in Klasse 8/9 ist Übung, keine Prüfung.
   const sm = abiGewichtet(x) && !(Number(x.catalog?.grade) > 0 && Number(x.catalog?.grade) < 10);
   const haken = lesen ? [] : scHaken(x.id, q.id);
-  const item = (it, i) => {
-    const body = `<span lang="${esc(lang)}">${it.label ? `<b>${esc(it.label)}:</b> ` : ''}${rich(it.text)}</span>`;
+  // Build 38 (P3-6): Etikett, das nur die Gruppenüberschrift wiederholt („Lingua“ unter „Lingua“), entfällt
+  const item = (it, i, titel = '') => {
+    const lbl = it.label && it.label.trim().toLocaleLowerCase() !== titel.trim().toLocaleLowerCase() ? it.label : '';
+    const body = `<span lang="${esc(lang)}">${lbl ? `<b>${esc(lbl)}:</b> ` : ''}${rich(it.text)}</span>`;
     return lesen
       ? `<li>${body}</li>`
       : `<li><label class="oa-item"><input type="checkbox" data-oa-check="${esc(q.id)}" data-i="${i}"${haken[i] ? ' checked' : ''}>${body}</label></li>`;
   };
   const grp = (g, titel, anteil) => {
-    const li = sc.items.map((it, i) => (it.grp === g ? item(it, i) : '')).join('');
+    const li = sc.items.map((it, i) => (it.grp === g ? item(it, i, titel) : '')).join('');
     return li ? `<div class="oa-grp"><p class="oa-grp-h"><b>${titel}</b>${sm ? `<span>${itB ? 'all’esame' : 'im Abitur'} ${anteil}</span>` : ''}</p><ul>${li}</ul></div>` : '';
   };
   const grouped = sc.items.every(it => it.grp);
-  const list = grouped ? grp('inhalt', itB ? 'Contenuto e struttura' : 'Inhalt und Textstruktur', '40 %') + grp('sprache', itB ? 'Lingua' : 'Sprache', '60 %') : `<ul>${sc.items.map(item).join('')}</ul>`;
+  const list = grouped ? grp('inhalt', itB ? 'Contenuto e struttura' : 'Inhalt und Textstruktur', '40 %') + grp('sprache', itB ? 'Lingua' : 'Sprache', '60 %') : `<ul>${sc.items.map((it, i) => item(it, i)).join('')}</ul>`;
   const n = sc.items.length,
     d = sc.items.filter((_, i) => haken[i]).length;
   const other = sc === a ? q.explanationHelp : sc === h && a ? q.explanation : '';
@@ -1768,7 +1771,7 @@ function questionHTML(x, q, index, state) {
   else
     field = `<label class="field answer-field"><span>Deine Antwort</span><input class="${near._ ? 'is-near' : ''}" data-listen-answer="${q.id}" value="${esc(value)}" maxlength="1000" lang="${x.language}" autocomplete="off" autocorrect="off" placeholder="Kurz antworten"></label>`;
   const key =
-    isTeacher() && teacherKeyVisible
+    isTeacher() && (teacherKeyVisible || (window.bmVgl && window.bmVgl.aktiv(x))) // Build 36: beim Vergleichen am Beamer verdeckt bis zum Aufdecken
       ? q.type === 'open_answer' && schreibArt(x)
         ? // Build 13 (R13-12): Musterlösung und Prüfpunkte direkt unter dem Auftrag, gesetzt wie in der App
           `<div class="q-key oa-key"><b>Mögliche Lösung</b><div lang="${esc(q.answerLanguage || x.language)}">${rich(belegAbsatz(x, q.modelAnswer) || '–')}</div>${selbstcheckHTML(x, q, { lesen: true })}</div>`
@@ -2441,10 +2444,12 @@ function readingHTML(x) {
 function lesetextTeile(x) {
   const r = x.reading;
   let blocks = String(r.text).split(/\n\s*\n/);
-  if (blocks.length === 1) {
-    const lines = blocks[0].split('\n').filter(l => l.trim());
-    if (lines.length > 1 && lines.join('').length / lines.length > 100) blocks = lines;
-  }
+  // Absätze nur mit einfachem Zeilenumbruch (Prosa, im Mittel über 100 Zeichen je Zeile) → eigene Absätze.
+  // Build 38 (P3-5): je Block, nicht nur bei einem einzigen Block (sonst klebten die Absätze vor „Parole utili“ zusammen).
+  blocks = blocks.flatMap(b => {
+    const lines = b.split('\n').filter(l => l.trim());
+    return lines.length > 1 && !/^\*\*[^*\n]{2,40}\*\*\s*$/.test(lines[0].trim()) && lines.join('').length / lines.length > 100 ? lines : [b];
+  });
   const teile = blocks.map(b => b.trim()).filter(Boolean).map(b => {
     const m = /^\*\*([^*\n]{2,40})\*\*\s*\n([\s\S]+)$/.exec(b);
     if (m) {

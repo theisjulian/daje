@@ -739,7 +739,8 @@ if (typeof document !== 'undefined') {
     // „Anweisungen auf Deutsch“ gilt hier nicht (sonst doppelte Aufträge, deutsche Zwischenzeilen und „Seite“).
     const de = false;
     instrCtx = 'it';
-    const Q = druckQuellen(xs, de ? 'de' : 'it');
+    // Build 38 (P2-4): Chiavi nur mit Verweis auf das Heft
+    const Q = druckQuellen(xs, de ? 'de' : 'it', '', sol === 2 ? 'key' : '');
     let total = 0;
     xs.forEach(x => x.questions.forEach(q => (total += hbPoints(q, x))));
     const body = xs
@@ -787,7 +788,8 @@ if (typeof document !== 'undefined') {
         return `${kopf}${consLi}${reading}${qs}${src}${tr}`;
       })
       .join('');
-    const lv = [...new Set(xs.map(x => x.level))];
+    // Build 38 (P2-5): Niveaus aufsteigend (A1, A2, UNO-B1, DUE-B2 …)
+    const lv = [...new Set(xs.map(x => x.level))].sort();
     return `<div class="hb cs${sol === 2 ? ' hb-compact' : ''}" lang="it" data-l="${de ? 'de' : 'it'}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([lv.map(l => DajeCILS.EXAM[l]).join(', '), 'Esercitazione · non è una prova ufficiale'].join(' · '))}</b><span>${esc(sol ? 'Chiavi' : 'Allenamento CILS')}</span></header>
       <h1>${esc(title)}</h1>
       ${sol ? '' : `<div class="hb-id"><span>${esc(t.name)}</span><span>${esc(t.cls)}</span><span>${esc(t.date)}</span></div>`}

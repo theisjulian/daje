@@ -47,8 +47,10 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in ordine: „Ich habe es mir nicht zugetraut, allein wegzufahren.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti in ordine la frase. Significato: non ho avuto il coraggio di partire da sola.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Bedeutung steht auf Italienisch dabei.",
+   "explanation": "**Sentirsela** = avere il coraggio: _Non me la sono sentita_ (passato prossimo con **essere**, participio in **-a**).",
+   "explanationHelp": "**Sentirsela** = sich etwas zutrauen: _Non me la sono sentita_ (passato prossimo mit **essere**, Partizip auf **-a**).",
    "type": "ordering",
    "items": [
     {

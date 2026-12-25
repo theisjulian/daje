@@ -214,7 +214,7 @@ let wsBook = { get: () => null, set() {} };
       <button class="mode mode-main" data-ws="go" data-training-mode="mix"><span class="mode-tag">Empfohlen</span><b>Gemischt</b><small>Ansehen, erkennen, erinnern – Italienisch → Bedeutung, mit Beispielsatz</small></button>
       ${fast >= SCHNELL_MIN ? `<div class="mode-list mode-extra"><button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · zwei Bedeutungen zur Wahl · nur zum Spaß</small></button></div>` : ''}
       <h3 class="mode-sub">Einzelne Übungsarten</h3>
-      <div class="mode-list">${[['cards', 'Karten', 'Bedeutung erinnern und selbst einschätzen'], ['match', 'Zuordnen', 'Wendungen und Bedeutungen verbinden']].map(mode).join('')}</div>`;
+      <div class="mode-list">${[['cards', 'Karten', 'Bedeutung erinnern und selbst einschätzen'], ['match', 'Zuordnen', 'Wendungen und Bedeutungen verbinden']].map(mode).join('')}</div>${beamerKnopf(label)}`;
       d.showModal();
       return;
     }
@@ -224,9 +224,15 @@ let wsBook = { get: () => null, set() {} };
       <div class="mode-list mode-extra"><button class="mode" data-ws="ganz" data-training-mode="ganz"><b>${lesson ? 'Ganze Lektion abfragen' : 'Alles abfragen'}</b><small>${g ? `${g.right.length} / ${g.total} schon richtig – weiter, wo du aufgehört hast` : 'Vor einem Test: jedes Wort selbst schreiben, Fehler kommen wieder, bis alles sitzt'}</small>${runden >= 3 ? '<small class="ganz-verteilen">1–2 Wochen vorher beginnen, 2–3 Runden pro Tag.</small>' : ''}</button>${fast >= SCHNELL_MIN ? `<button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · ${plural(fast, 'bekanntes Wort', 'bekannte Wörter')}, zwei Bedeutungen zur Wahl · nur zum Spaß</small></button>` : ''}</div>
       <label class="field">Richtung beim Schreiben<select id="ws-direction"><option value="de-it">Deutsch → Italienisch</option><option value="it-de">Italienisch → Deutsch</option></select></label>
       <h3 class="mode-sub">Einzelne Übungsarten</h3>
-      <div class="mode-list">${[['cards', 'Karten', 'Erinnern und selbst einschätzen'], ['write', 'Schreiben', 'Antworten selbst eingeben'], ['match', 'Zuordnen', 'Wörter wiedererkennen'], ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden']].map(mode).join('')}</div>`;
+      <div class="mode-list">${[['cards', 'Karten', 'Erinnern und selbst einschätzen'], ['write', 'Schreiben', 'Antworten selbst eingeben'], ['match', 'Zuordnen', 'Wörter wiedererkennen'], ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden']].map(mode).join('')}</div>${beamerKnopf(label)}`;
     d.showModal();
   }
+  // Build 36 (V3): Lehrkräfte – „Am Beamer abfragen“ (beamer.js), mit den Wörtern dieses Blatts
+  const beamerKnopf = label => (typeof window.bmKartenKnopf === 'function' ? window.bmKartenKnopf('data-bm-karten="ws"', label) : '');
+  window.wsDialogWoerter = () => {
+    const d = $('ws-train-dialog');
+    return d && d._secs ? d._secs.flatMap(secWords) : [];
+  };
 
   /* ---------- Ganze Lektion abfragen (S9-12): alle Wörter in Runden zu config.count, ohne Wiederholung, falsche kommen ans Ende,
      bis jedes Wort einmal richtig war. Geübt wird „Gemischt“ mit Schreiben (gemischt.js mixPlan ganz, R10-04): ein Wort ist

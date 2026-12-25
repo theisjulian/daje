@@ -76,19 +76,43 @@ const DOC_LAYOUTS = x => [
   ['test-de', `Test: ${portalLang(x.language)} eintragen`],
   ['test-it', 'Test: Deutsch eintragen']
 ];
+/* Build 38 · Druck Runde 6 (P2-11): Ab fünf Spalten werden die Zusatzangaben (Hinweis, Unterscheide, Synonyme, Gegenteil,
+   Wortfamilie, Verwandte Wörter) keine eigenen schmalen Spalten mehr, sondern stehen klein unter dem Eintrag in der letzten
+   Hauptspalte („Hinweis: …“) – sonst läuft ein Hinweis über 25 Zeilen. Kürzel der verwandten Wörter (E, F, L) erklärt eine
+   Legende unter der Liste. */
+const DOC_SIDE = ['usage', 'contrast', 'synonyms', 'antonyms', 'family', 'related'];
+const DOC_REL = { E: 'Englisch', F: 'Französisch', L: 'Latein', S: 'Spanisch', D: 'Deutsch' };
 function vocabDocHTML(x) {
   const cols = docColumnsFor(x).filter(([k]) => docState.cols.includes(k) || k === 'target');
-  const order = cols.length ? cols : [['target', portalLang(x.language)], ['de', 'Deutsch']];
+  let order = cols.length ? cols : [['target', portalLang(x.language)], ['de', 'Deutsch']];
   const layout = order.some(([k]) => k === 'de') ? docState.layout : 'list';
+  // Zusatzangaben unter den Eintrag (nur Wortliste; die Testfassung zeigt sie wie gewählt)
+  const side = layout === 'list' && order.length >= 5 ? order.filter(([k]) => DOC_SIDE.includes(k)) : [];
+  if (side.length && order.length - side.length >= 2) order = order.filter(([k]) => !DOC_SIDE.includes(k));
+  else side.length = 0;
+  const sideHTML = w => {
+    const xs = side.map(([k, l]) => {
+      const v = k === 'related' ? String(w.related || '').replace(/;\s*/g, ' · ') : w[k] || '';
+      return v ? `<span class="doc-x"><b lang="de">${esc(l.replace(/\s*\(.\)$/, ''))}:</b> ${esc(v)}</span>` : '';
+    }).filter(Boolean);
+    return xs.length ? `<div class="doc-xs">${xs.join('')}</div>` : '';
+  };
   const head = order.map(([, l]) => `<th>${esc(l)}</th>`).join('');
   let last = null;
   const rows = x.entries
     .map(w => {
       const sec = w.group && w.group !== last ? `<tr class="doc-sec"><th colspan="${order.length}">${esc(w.group)}</th></tr>` : '';
       last = w.group || last;
-      return sec + `<tr>${order.map(([k]) => docCell(w, k, layout)).join('')}</tr>`;
+      const cells = order.map(([k]) => docCell(w, k, layout));
+      const xs = side.length ? sideHTML(w) : '';
+      if (xs) cells[cells.length - 1] = cells[cells.length - 1].replace(/<\/td>$/, xs + '</td>');
+      return sec + `<tr>${cells.join('')}</tr>`;
     })
     .join('');
+  // Legende der Sprachkürzel, wenn verwandte Wörter gedruckt werden
+  const relShown = order.some(([k]) => k === 'related') || side.some(([k]) => k === 'related');
+  const used = relShown ? [...new Set(x.entries.flatMap(w => String(w.related || '').split(/;\s*/).map(p => (p.match(/^([A-Z](?:\/[A-Z])*)\s/) || [])[1] || '').join('/').split('/')).filter(k => DOC_REL[k]))] : [];
+  const legend = used.length ? `<p class="doc-legend" lang="de">${used.sort().map(k => `${k} = ${DOC_REL[k]}`).join(' · ')}</p>` : '';
   const test = layout !== 'list';
   const meta = [portalLang(x.language), x.level && x.level !== 'A1' ? x.level : '', `${x.entries.length} Einträge`].filter(Boolean).join(' · ');
   // Build 34 · Druck (P4-02/P4-07): Sprache je Spalte (Deutsch „de“, sonst Zielsprache); Spaltenbreiten setzt dlgPaginate
@@ -97,7 +121,7 @@ function vocabDocHTML(x) {
   <h1 lang="${esc(x.language || 'it')}">${esc(x.title.replace(/^Wortschatz · /, ''))}</h1>
   ${test ? '<div class="hb-id" lang="de"><span>Name</span><span>Klasse</span><span>Datum</span></div>' : ''}
   <table class="doc-table${test ? ' doc-test' : ''}${order.length > 3 ? ' many' : ''}" lang="${esc(x.language || 'it')}" data-name="${test ? 'Name' : ''}" data-cols="${esc(order.map(([k]) => k).join(' '))}"><thead lang="de"><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
-  ${docFooter()}`;
+  ${legend}${docFooter()}`;
 }
 let docCurrent = null;
 function openVocabDoc(id) {
@@ -127,7 +151,8 @@ function docWordHTML() {
   const q = sel => [...box.querySelectorAll(sel)];
   const rep = (n, html) => n.replaceWith(Object.assign(document.createElement('template'), { innerHTML: html }).content);
   q('.print-controls,.doc-options,.dlg-head,.dlg-side,img,.doc-pn,.zn,.hb-run,.doc-foot,.hb-cut').forEach(n => n.remove());
-  q('.pz').forEach(n => rep(n, '→'));
+  // Build 38 (Runde 6): jedes Zeichen als es selbst (vorher wurde jedes Zeichen zu „→“)
+  q('.pz').forEach(n => rep(n, esc(n.getAttribute('aria-label') || '→')));
   q('.gp').forEach(n => {
     const t = n.textContent.trim();
     const mm = parseFloat(n.style.minWidth) || 30;
@@ -192,6 +217,22 @@ function docWordHTML() {
     });
     n.replaceWith(d);
   });
+  /* Build 38 · Druck Runde 6 (P2-13): Kopfkasten des Hörblatts als eigene Absätze (Anweisung, Hör-Link, Video-Link),
+     Adressen als echte Links (in Word anklickbar); Richtig/Falsch nebeneinander; Ordnen-Bausteine in einer Zeile. */
+  q('.hb-box-t > b, .hb-box-t > span').forEach(n => {
+    const p = document.createElement('p');
+    p.className = n.tagName === 'B' ? 'boxh' : 'boxl';
+    p.innerHTML = n.tagName === 'B' ? `<b>${n.innerHTML}</b>` : n.innerHTML;
+    n.replaceWith(p);
+  });
+  q('.hb-qr').forEach(n => n.remove());
+  q('span.url').forEach(n => {
+    const t = n.textContent.replace(/\s+/g, '');
+    const m = /^(\(?)(https?:\/\/.*?)([).,;:»]*)$/.exec(t);
+    if (m) rep(n, `${esc(m[1])}<a href="${esc(m[2])}">${esc(m[2])}</a>${esc(m[3])}`);
+  });
+  q('.hb-tf').forEach(n => rep(n, `<p class="tf">${[...n.children].map(o => o.innerHTML).join('&emsp;&emsp;')}</p>`));
+  q('.hb-ord').forEach(n => rep(n, `<p class="ord">${[...n.children].map(o => o.innerHTML).join('&emsp;')}</p>`));
   q('svg').forEach(n => n.remove()); // QR-Code und Zeichen: in Word nur die Adresse
   q('.hb-qh > div.hb-p').forEach(n => {
     const x = document.createElement('span');
@@ -215,7 +256,11 @@ h1{font-size:20pt;margin:0 0 10pt;font-weight:bold}h2{font-size:12pt;margin:16pt
 .hb-qh{font-weight:bold;margin:10pt 0 4pt}.hb-note,.hb-hint{font-size:9pt;color:#555}.bank{border:.75pt solid #111;padding:4pt 6pt}
 .wl{border-bottom:.5pt solid #777;margin:0;line-height:22pt}.hb-o{margin:0 0 2pt}
 table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}table.m td{border:0;padding:1pt 6pt}table.m td.c{width:12mm;text-align:center}th{text-align:left;font-size:9pt;border-bottom:1pt solid #111;padding:3pt 6pt}td{border-bottom:.5pt solid #999;padding:3pt 6pt;vertical-align:top}td.blank{height:18pt;border-bottom:.75pt solid #000}
-.hb-kq{margin:0 0 6pt}.hb-kt{font-weight:bold}.kn{font-size:8pt;color:#555}.hb-mark{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555}
+.hb-kq{margin:0 0 6pt}.hb-kt{font-weight:bold}
+.hb-box{border:.75pt solid #111;padding:4pt 6pt;margin:0 0 10pt}.boxh{margin:0 0 3pt}.boxl{font-size:9pt;margin:0 0 2pt}
+.hb-ins{display:block;font-weight:normal;font-size:9pt;color:#555;margin:2pt 0 0}.tf,.ord{margin:2pt 0 6pt}
+.hb-sc-ans{font-weight:bold}.hb-ord-s{font-weight:bold}.gn{font-size:8pt;font-weight:bold}.hb-kl{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555;margin:2pt 0 0}
+table.hb-ktbl td{padding:1pt 6pt}table.hb-ktbl td.ans{font-weight:bold}.hb-srcl{font-size:8pt;color:#333}.hb-srcl-1{border-top:.5pt solid #999;margin-top:12pt;padding-top:4pt}.hb-bl{font-size:8pt;color:#555}.kn{font-size:8pt;color:#555}.hb-mark{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555}
 p.hb-gap,p.hb-gi,.hb-notes>div{line-height:2;margin:0 0 4pt}.hb-gis{margin:0 0 6pt}.hb-src{border-top:.5pt solid #999;margin-top:16pt;padding-top:4pt;font-size:8pt;color:#333}.foot{margin-top:18pt;font-size:8pt;color:#555}a{color:inherit;text-decoration:none}.hb-kt{display:inline}`;
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Dokument</title><style>${css}</style></head><body>${body}</body></html>`;
   // P4-14f: Dateiname ohne doppelte Leerzeichen

@@ -130,7 +130,10 @@ if (process.env.CASES) CASES = JSON.parse(fs.readFileSync(process.env.CASES, 'ut
 const R7_AUSNAHMEN = {
   'm-kl12-loes': 'S.1 (65 %): danach folgt eine unteilbare Zuordnung mit 10 Paaren (Aufgabe 2), die nicht mehr passt',
   'm-5': 'S.2 (69 %): danach Aufgabe 4 – Lesetext mit Wortliste und erster Tabelle bleiben zusammen (Text nie ohne Aufgabe)',
-  'd-leicht-m5': 'S.2 (68 %): Lesetext mit Überschrift; geteilt bliebe er mit weniger als 3 Zeilen bzw. ohne bessere Füllung'
+  'd-leicht-m5': 'S.2 (68 %): Lesetext mit Überschrift; geteilt bliebe er mit weniger als 3 Zeilen bzw. ohne bessere Füllung',
+  // Build 38 (Prüfmatrix runde36): Zwischenüberschrift „Ferragosto“ steht nicht mehr allein am Seitenfuß (P1-4); danach folgt
+  // Aufgabe 7 mit Regelkasten (zusammen ~170 mm, Kasten nie ohne seine Aufgabe)
+  'mx-8-blatt': 'S.7 (52 %): danach Regelkasten mit Aufgabe 7, zusammen unteilbar'
 };
 // Punkte: Summe der „/ n“ im Aufgabenblatt = Punkte im kurzen Schlüssel
 const KEYPAIRS = [['m-pp7', 'm-pp7-key'], ['m-10', 'm-10-key'], ['h-bar', 'h-bar-key'], ['r-lesev-kl13', 'r-lesev-kl13-key']];
@@ -277,6 +280,31 @@ function messen() {
   const srcPs = [...document.querySelectorAll('#teaching-print .pages footer.hb-src > p')];
   const srcTexts = srcPs.map(p => p.textContent.replace(/^(Fonti|Quellen|Sources|Fuentes)\s*/, '').trim());
   if (new Set(srcTexts).size !== srcTexts.length) bad('WP7', 'Quellenangabe doppelt');
+  // Build 38 · Druck Runde 6 (P2-4): Mappe mit mehreren Blättern – Quellen je Blatt am Ende des Blatts (li.hb-srcl);
+  // je Blatt: keine Angabe doppelt, jede Nummer [n] der Kurzzeilen des Blatts steht in seiner Liste, nach den Quellen
+  // eines Blatts folgt nur das nächste Blatt.
+  const allLi = [...document.querySelectorAll('#teaching-print .pages .hb-list > li')];
+  const perSheet = allLi.some(li => li.matches('.hb-srcl'));
+  if (perSheet) {
+    const groups = [];
+    allLi.forEach(li => {
+      if (li.matches('.hb-sheet') || !groups.length) groups.push([]);
+      groups[groups.length - 1].push(li);
+    });
+    groups.forEach((g, gi) => {
+      const sl = g.filter(li => li.matches('.hb-srcl'));
+      const tx = sl.map(li => li.textContent.replace(/^(Fonti|Quellen|Sources|Fuentes)\s*/, '').trim());
+      if (!sl.length) return bad('WP7', `Blatt ${gi + 1}: ohne Quellen`);
+      if (new Set(tx).size !== tx.length) bad('WP7', `Blatt ${gi + 1}: Quellenangabe doppelt`);
+      const first = g.indexOf(sl[0]);
+      if (g.slice(first).some(li => !li.matches('.hb-srcl'))) bad('WP7', `Blatt ${gi + 1}: nach den Quellen folgt noch Inhalt`);
+      g.forEach(li => li.querySelectorAll('.hb-srck').forEach(k => (k.textContent.match(/\[(\d+)\]/g) || []).forEach(m => {
+        if (!tx.some(t => t.startsWith(m))) bad('WP7', `Blatt ${gi + 1}: Verweis ${m} fehlt in den Quellen des Blatts`);
+      })));
+      if (tx.filter(t => /originali daje|eigene \(daje\)|original \(daje\)|originaux \(daje\)|originales \(daje\)/.test(t)).length > 1) bad('WP7', `Blatt ${gi + 1}: Zeile „eigene Übungen“ mehrfach`);
+    });
+    if (srcPs.length) bad('WP7', 'Quellen je Blatt und zusätzlich am Ende');
+  }
   const ends = P.map((p, i) => (p.querySelector('footer.hb-src') ? i : -1)).filter(i => i >= 0);
   if (ends.length && ends[0] < P.length - 2) bad('WP7', `Quellen nicht am Ende (S.${ends[0] + 1})`);
   P.forEach((p, i) => {
@@ -287,7 +315,7 @@ function messen() {
       const li = k.closest('li');
       const prev = li && (li.matches('.hb-srck-li') ? li.previousElementSibling : li);
       if (!prev) bad('WP7', `S.${i + 1}: Kurz-Quelle ohne Text davor („${k.textContent.slice(0, 30)}“)`);
-      (k.textContent.match(/\[(\d+)\]/g) || []).forEach(m => {
+      if (!perSheet) (k.textContent.match(/\[(\d+)\]/g) || []).forEach(m => {
         if (!srcTexts.some(t => t.startsWith(m))) bad('WP7', `Verweis ${m} fehlt in den Quellen`);
       });
     });
@@ -497,6 +525,91 @@ function messen() {
     const w = s.getBoundingClientRect().width / MM;
     if (w < 18) bad('R12', `QR ${w.toFixed(1)} mm`);
   });
+  /* Build 38 · Druck Runde 6 (Review runde36): je Befund eine Regel, damit er nicht wiederkommt. */
+  const ALL = sel => [...document.querySelectorAll('#teaching-print .pages ' + sel)];
+  const lineH = el => parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
+  // P1-1: Satzergänzung – Linie rechts nur bei einzeiligem Satzanfang; lange Satzanfänge als Absatz mit Linien darunter
+  ALL('.hb-sc-row1 > .hb-sc-row > span:not(.gp)').forEach(sp => {
+    if (sp.getBoundingClientRect().height > lineH(sp) * 1.5) bad('R38', `P1-1: Satzanfang umbrochen neben der Linie „${sp.textContent.trim().slice(0, 30)}“`);
+  });
+  ALL('.hb-sc-row.lng').forEach(r => {
+    if (!r.querySelector('.hb-line, .hb-sc-ans')) bad('R38', `P1-1: langer Satzanfang ohne Linie darunter „${r.textContent.trim().slice(0, 30)}“`);
+  });
+  ALL('.hb-sc-row.inl > .gp').forEach(g => {
+    if (g.getBoundingClientRect().right > g.closest('.paper').getBoundingClientRect().right - 14 * MM) bad('R38', 'P1-1: Lücke ragt über den Satzspiegel');
+  });
+  // P1-2: Wortschatztest – Schreibzeilen mindestens 8 mm, nie verdichtet
+  ALL('table.doc-test tbody tr:not(.doc-sec)').forEach(tr => {
+    const h = tr.getBoundingClientRect().height / MM;
+    if (h < 7.9) bad('R38', `P1-2: Zeile im Wortschatztest nur ${h.toFixed(1)} mm`);
+  });
+  if (ALL('table.doc-test.dense').length) bad('R38', 'P1-2: Wortschatztest verdichtet');
+  // P1-3 / P3-5: Nummer bzw. Buchstabe vor jeder Aufgabe im Schlüssel und vor jeder Fortsetzung („continua“)
+  // (Sammelzeile mehrerer Kurzantworten: die Buchstaben stehen je Antwort in .kn)
+  ALL('li.hb-kq > b.n, .hb-qh-cont > b.n').forEach(n => !n.textContent.trim() && !n.parentElement.querySelector('.kn') && bad('R38', `P1-3: ohne Nummer „${n.parentElement.textContent.trim().slice(0, 30)}“`));
+  // P1-4: keine Seite nur mit Quellen; eine Zwischenüberschrift im Lesetext steht nie allein am Seitenende
+  P.forEach((p, i) => {
+    if (!i || !p.querySelector('.hb-list, .hb-key')) return;
+    const content = [...p.querySelectorAll('.hb-list > li, .hb-key > *')].filter(li => !li.matches('.hb-srcl, .hb-srck-li, footer, .hb-src'));
+    if (!content.length) bad('R38', `P1-4: S.${i + 1} nur Quellen`);
+    const r = [...p.querySelectorAll('.hb-reading')].pop();
+    const lastP = r && [...r.querySelectorAll(':scope > p')].pop();
+    if (lastP && lastP.firstElementChild?.tagName === 'B' && lastP.textContent.trim() === lastP.firstElementChild.textContent.trim() && r.nextElementSibling === null && P[i + 1]?.querySelector('.hb-reading-cont'))
+      bad('R38', `P1-4: S.${i + 1} Zwischenüberschrift „${lastP.textContent.trim()}“ allein am Seitenende`);
+  });
+  // P1-5: gleiche Arbeitsanweisung nicht dreimal hintereinander als Einzelaufgabe
+  // (nur Kurzantworten: Auftrag + Linie; Aufgaben mit eigenen Optionen sind echte Einzelaufgaben)
+  const heads = ALL('.hb-list > li.hb-q:not(.hb-drill)').map(li => (li.querySelectorAll(':scope > .hb-line').length === 1 && !li.querySelector('.hb-o, .hb-gap, table') ? (li.querySelector(':scope > .hb-qh .hb-p')?.textContent || '').trim().replace(/«[^»]*»|„[^“]*“/g, '«»') : ''));
+  for (let k = 2; k < heads.length; k++) if (heads[k] && heads[k] === heads[k - 1] && heads[k] === heads[k - 2] && /«»/.test(heads[k])) { bad('R38', `P1-5: Anweisung dreimal einzeln „${heads[k].slice(0, 40)}“`); break; }
+  // P2-1: Hinweiszeile nie zweimal gleich hintereinander; nie identisch mit dem Auftrag
+  const ins = ALL('.hb-qh :is(.hb-ins, .hb-hint)');
+  ins.forEach((e, k) => {
+    const pr = e.closest('.hb-qh').querySelector('.hb-p');
+    if (pr && pr.textContent.trim() === e.textContent.trim()) bad('R38', `P2-1: Hinweis wiederholt den Auftrag „${e.textContent.trim().slice(0, 30)}“`);
+    if (k && ins[k - 1].textContent.trim() === e.textContent.trim() && ins[k - 1].closest('li')?.nextElementSibling === e.closest('li')) bad('R38', `P2-1: gleicher Hinweis zweimal „${e.textContent.trim().slice(0, 30)}“`);
+  });
+  // P2-3: kein „Belegsatz:“ auf einem nicht deutschen Blatt
+  const L0 = hb0?.getAttribute('lang') || 'de';
+  if (L0 !== 'de' && /Belegsatz/.test(P.map(p => p.textContent).join(' '))) bad('R38', 'P2-3: „Belegsatz“ auf einem fremdsprachigen Blatt');
+  // P2-4: Schlüssel ohne vollständige Quellen (Verweis aufs Blatt)
+  if (ALL('li.hb-kq').length && !ALL('li.hb-q:not(.hb-kq)').length && /https?:\/\//.test(ALL('footer.hb-src').map(f => f.textContent).join(' '))) bad('R38', 'P2-4: vollständige Quellen im Kurzschlüssel');
+  // P2-5: Niveaus im Kopf sortiert
+  ALL('.hb-top > b').forEach(b => {
+    const lv = (b.textContent.match(/\b[ABC][12]\b/g) || []);
+    if (lv.join() !== [...lv].sort().join()) bad('R38', `P2-5: Niveaus unsortiert „${b.textContent.trim()}“`);
+  });
+  // P2-8: Lückentext mit mehreren Lücken – Lücken nummeriert (oder Zeilen tragen eigene Nummern)
+  ALL('.hb-list > li.hb-q:not(.hb-kq) :is(div.hb-gis, p.hb-gap:not(.hb-gi))').forEach(g => {
+    if (g.closest('.hb-gis') && g.matches('p')) return;
+    const n = g.querySelectorAll('.gp').length;
+    if (n >= 2 && !g.querySelector('.gn') && !/^\s*\d+[.)]\s/.test(g.textContent) && !g.closest('.hb-q-cont')) bad('R38', `P2-8: ${n} Lücken ohne Nummern „${g.textContent.trim().slice(0, 30)}“`);
+  });
+  // P2-12 / P3-6: keine „index.html“-Adresse, keine Prozent-Kodierung, kein Verweis auf die App auf Papier
+  const allT = P.map(p => p.textContent).join(' ');
+  if (/index\.html\?/.test(allT)) bad('R38', 'P2-12: gedruckter Link mit „index.html“');
+  if (/%C3|%E2/.test(allT)) bad('R38', 'P2-12: Adresse mit Prozent-Kodierung');
+  const appRef = allT.match(/\((?:außerhalb der App|fuori dall[’']app)\)/);
+  if (appRef) bad('R38', `P3-6: „${appRef[0]}“ auf Papier`);
+  // P2-10: Formen-Drill als Tabelle mit Schreibhöhe
+  ALL('table.hb-drt tbody tr').forEach(tr => tr.getBoundingClientRect().height / MM < 8.5 && bad('R38', 'P2-10: Drill-Zeile unter 8,5 mm'));
+  // P2-11: Wortliste ab fünf Spalten – Zusatzangaben unter dem Eintrag; Legende, wenn Kürzel E/F/L gedruckt werden
+  if (ALL('table.doc-table:not(.doc-test)').some(t => t.querySelectorAll('thead th').length > 5)) bad('R38', 'P2-11: Wortliste mit mehr als fünf Spalten');
+  if (/(?:^|[\s·])[EFL] \p{L}/u.test(ALL('table.doc-table :is(td.rel, .doc-x)').map(e => e.textContent).join(' · ')) && !ALL('.doc-legend').length) bad('R38', 'P2-11: Kürzel E/F/L ohne Legende');
+  // P3-3: Paare im Regelkasten ungeteilt
+  ALL('.hb-rule td .nw').forEach(e => e.getBoundingClientRect().height > lineH(e.parentElement) * 1.4 && bad('R38', `P3-3: Paar umbrochen „${e.textContent.trim()}“`));
+  // P3-5: Ausfülltabelle ohne Doppellinie; Titel des Lesetexts nicht gleich der Überschrift
+  ALL('table.hb-tbl tbody tr').forEach(tr => tr.querySelector('td.blank') && parseFloat(getComputedStyle(tr).borderBottomWidth) > 0 && bad('R38', 'P3-5: Doppellinie in der Ausfülltabelle'));
+  const h1t = ALL('h1')[0]?.textContent.trim().toLocaleLowerCase();
+  ALL('.hb-reading > h3').forEach(h => h1t && h.textContent.trim().toLocaleLowerCase() === h1t && bad('R38', `P3-5: Titel des Lesetexts wiederholt die Überschrift „${h1t.slice(0, 30)}“`));
+  // P2-2: Notizlinien zu einem langen Text füllen ihre Seite (kein leerer Raum unter sechs Linien)
+  P.forEach((p, i) => {
+    const fl = [...p.querySelectorAll('.hb-line.hb-fl')].pop();
+    const ft = p.querySelector(':scope > .doc-foot');
+    if (fl && ft && p.querySelectorAll('.hb-list > li').length && fl.closest('li') === [...p.querySelectorAll('.hb-list > li')].filter(li => !li.matches('.hb-srcl, .hb-srck-li')).pop()) {
+      const rest = (ft.getBoundingClientRect().top - Math.max(...[...p.querySelector('.hb').children].map(c => c.getBoundingClientRect().bottom))) / MM;
+      if (rest > 25) bad('R38', `P2-2: S.${i + 1} ${rest.toFixed(0)} mm leer unter den Notizlinien`);
+    }
+  });
   return out;
 }
 
@@ -631,6 +744,9 @@ function messen() {
           // P5-03 (Build 35): Adressen nie nach einem Bindestrich umbrochen („…/licenses/by-“ ⏎ „sa/4.0“ sieht wie eine Trennung aus)
           const ub = t.match(/(?:https?:\/\/|www\.)\S*[\w]-\n/);
           if (ub) (m.fail['P5-03'] = m.fail['P5-03'] || []).push(`PDF S.${k}: Adresse am Bindestrich umbrochen „${ub[0].trim().slice(-40)}“`);
+          // Build 38 (P2-12): auch nicht vor einem Bindestrich („…del ⏎ -presidente“) und nie „)“ am Zeilenanfang bzw. „(“ am Zeilenende einer Adresse
+          const ub2 = t.match(/(?:https?:\/\/|www\.)\S*\n\s*-\S/) || t.match(/(?:https?:\/\/|www\.)\S*\n\s*\)/) || t.match(/\(\s*\n\s*https?:/);
+          if (ub2) (m.fail['P5-03'] = m.fail['P5-03'] || []).push(`PDF S.${k}: Adresse ungünstig umbrochen „${ub2[0].replace(/\s+/g, ' ').slice(-40)}“`);
           if (!t.replace(/\s+/g, ' ').includes((m.info.pn || [])[k - 1] || '§')) (m.fail.R3 = m.fail.R3 || []).push(`PDF S.${k}: Seitenzahl „${(m.info.pn || [])[k - 1]}“ fehlt`);
         }
       if (pdfFonts) {
@@ -665,7 +781,7 @@ function messen() {
   const rows = [];
   const ruleStat = {};
   let failed = 0;
-  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07', 'P5-01', 'P5-02', 'P5-03', 'P5-04'];
+  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07', 'P5-01', 'P5-02', 'P5-03', 'P5-04', 'R38'];
   const ptsOf = {};
   RULES.forEach(r => (ruleStat[r] = { ok: 0, fail: 0 }));
   const pagesOf = {};
