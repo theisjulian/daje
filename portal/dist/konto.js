@@ -60,9 +60,24 @@ function dajeSb() {
   return sbLaden;
 }
 /* Gespeicherte Anmeldung (auch einer anderen theis-App mit demselben Schlüssel) oder Anmelde-Rückkehr in der Adresse. */
+/* Build 27 (F26-01/F26-12): Nur eine gespeicherte Anmeldung mit gültiger Form zählt. Ein kaputter Wert in daje-auth-v1
+   (Zahl, Text, Liste – keine Anmeldung, nur Datenmüll) wird entfernt; sonst lud daje die Bibliothek, sprach mit dem
+   Server und die Bibliothek warf „Cannot create property 'user' on number“. Schlüssel anderer theis-Apps bleiben. */
+const sbSitzungOk = v => {
+  try {
+    const x = JSON.parse(v);
+    return !!x && typeof x === 'object' && !Array.isArray(x) && (typeof x.refresh_token === 'string' || typeof x.access_token === 'string' || !!x.currentSession);
+  } catch (e) {
+    return false;
+  }
+};
+try {
+  const v = localStorage.getItem('daje-auth-v1');
+  if (v !== null && !sbSitzungOk(v)) localStorage.removeItem('daje-auth-v1');
+} catch (e) {}
 const sbGleichNoetig = () => {
   try {
-    if (Object.keys(localStorage).some(k => (k === 'daje-auth-v1' || /^sb-[a-z0-9]+-auth-token$/.test(k)) && localStorage.getItem(k))) return true;
+    if (Object.keys(localStorage).some(k => (k === 'daje-auth-v1' || /^sb-[a-z0-9]+-auth-token$/.test(k)) && sbSitzungOk(localStorage.getItem(k)))) return true;
   } catch (e) {}
   return /[#&?](access_token|refresh_token|error_description|token_hash|code)=|type=(recovery|signup|invite|magiclink)/.test(location.hash + location.search);
 };
@@ -128,11 +143,27 @@ async function syncPush() {
   syncMetaSave({ user: ACC.user.id, at: updated_at, dirty: false });
   accRefresh();
 }
+/* Build 27 (F26-01): Form je Schlüssel. Ein Wert aus dem Konto, der nicht passt (kein JSON, Zahl statt Liste …), wird nicht
+   übernommen – der Stand auf dem Gerät bleibt dann, wie er ist (nichts überschrieben, nichts gelöscht). */
+const SYNC_LISTEN = ['daje-geteilt-v1', 'daje-mappen-frueher-v1'];
+const syncFormOk = (k, s) => {
+  try {
+    const v = JSON.parse(s);
+    if (!v || typeof v !== 'object') return false;
+    return SYNC_LISTEN.includes(k) ? Array.isArray(v) : !Array.isArray(v);
+  } catch (e) {
+    return false;
+  }
+};
 function syncApply(data) {
   const set = Storage.prototype.setItem;
+  if (!data || typeof data !== 'object') return;
   SYNC_KEYS.forEach(k => {
-    if (typeof data[k] === 'string') set.call(localStorage, k, data[k]);
-    else if (!SYNC_KEYS_NEU.includes(k)) localStorage.removeItem(k);
+    if (typeof data[k] === 'string') {
+      if (syncFormOk(k, data[k])) set.call(localStorage, k, data[k]);
+    } else if (data[k] === undefined || data[k] === null) {
+      if (!SYNC_KEYS_NEU.includes(k)) localStorage.removeItem(k);
+    }
   });
 }
 /* Nach dem Anmelden: Konto und Gerät zusammenführen, ohne etwas ungefragt zu überschreiben. */

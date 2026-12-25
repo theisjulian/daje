@@ -15950,3 +15950,10 @@ html.is-beamer { scroll-padding-top: 76px; }
 /* N25-14: Buchstaben-Chips brechen auch im Handy-Streifen um (zehn Buchstaben passen in zwei Zeilen), nichts rechts außerhalb */
 :root[data-skin] .lesson-page .word-bank.is-buchstaben.is-streifen { flex-wrap: wrap; overflow-x: visible; }
 .lesson-page .word-bank.is-buchstaben .wb-chip { min-width: 44px; padding: 0 12px; font-weight: 600; }
+
+/* ===== Build 27 · Fehler (F26-08 Merkkasten-Kopfzellen, F26-06 Ergebnis-Fokus, F26-05 Ladeskelett) ===== */
+/* F26-08: unsichtbarer Tabellenkopf nur für Bildschirmleser – bleibt in allen Merkkasten-Layouts (Stapeln, Seitenspalte, Druck) unsichtbar */
+.rule-table thead.rt-srhead { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+/* F26-06: Ergebnis bekommt nach dem Korrigieren den Fokus; Ring nur bei Tastatur (wie die übrigen Fokusringe) */
+.result-banner[tabindex='-1']:focus { outline: none; }
+.result-banner[tabindex='-1']:focus-visible { outline: 3px solid var(--focus, var(--blue)); outline-offset: 3px; }

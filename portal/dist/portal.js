@@ -441,6 +441,16 @@ document.addEventListener('click', e => {
   } else if (x.media?.type === 'youtube') loadYouTube(x, from);
   document.querySelector('.media-box')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
+/* Build 27 (F26-06): Nach dem Korrigieren ist der alte Knopf ersetzt – der Fokus fiel auf <body>, das nächste Tab sprang
+   an den Seitenanfang. Jetzt bekommt das Ergebnis den Fokus (ohne zu scrollen; VoiceOver liest es vor), Tab geht von dort
+   zu „Fehler wiederholen“/„Nächste Übung“. */
+function resultFocus(banner) {
+  if (!banner) return;
+  banner.tabIndex = -1;
+  try {
+    banner.focus({ preventScroll: true });
+  } catch (e) {}
+}
 function checkListening() {
   const x = currentLesson(),
     s = lessonProgress();
@@ -476,6 +486,7 @@ function checkListening() {
     renderListening();
     const banner = document.querySelector('.result-banner');
     if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - Math.max(84, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex-top')) || 0)), behavior: 'instant' }); // Build 15 (L15-18): unter der stehenden Kopfzeile am Laptop
+    resultFocus(banner);
     if (!ok) toast('Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.');
     return;
   }
@@ -500,6 +511,7 @@ function checkListening() {
   const banner = document.querySelector('.result-banner');
   banner?.classList.add('is-new'); // Ergebnis-Moment nur direkt nach dem Korrigieren animieren
   if (banner) window.scrollTo({ top: Math.max(0, banner.getBoundingClientRect().top + scrollY - Math.max(84, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex-top')) || 0)), behavior: 'instant' }); // Build 15 (L15-18): unter der stehenden Kopfzeile am Laptop
+  resultFocus(banner);
   // Das Ergebnis steht im Kasten oben (Medaille, Lob, nächster Schritt); eine Meldung nur, wenn Speichern scheitert.
   if (!ok) toast('Speichern hat nicht geklappt. Sichere deinen Lernstand als Datei.');
 }
@@ -875,7 +887,17 @@ function setupPortal() {
     }
     if (e.target.id === 'listening-form') {
       e.preventDefault();
-      checkListening();
+      // Build 27 (F26-10): Knöpfe des alten Formulars sperren, solange korrigiert wird – ein zweiter schneller Klick auf
+      // den schon ersetzten Knopf löste sonst „Form submission canceled because the form is not connected“ aus.
+      // Bleibt das Formular stehen (z. B. „Noch nichts ausgefüllt“), sind die Knöpfe gleich wieder frei.
+      const form = e.target;
+      const knoepfe = [...form.querySelectorAll('button[type=submit], input[type=submit]')].filter(b => !b.disabled);
+      knoepfe.forEach(b => (b.disabled = true));
+      try {
+        checkListening();
+      } finally {
+        if (form.isConnected) knoepfe.forEach(b => b.isConnected && (b.disabled = false));
+      }
     }
     if (e.target.id === 'studio-edit-form') {
       e.preventDefault();

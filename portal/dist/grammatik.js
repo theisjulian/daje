@@ -35,7 +35,8 @@ const GR_RECENT_KEY = 'daje-lehrkraft-zuletzt-v1';
 function grRemember(id) {
   if (!id || typeof isTeacher !== 'function' || !isTeacher()) return;
   try {
-    const list = (JSON.parse(localStorage.getItem(GR_RECENT_KEY) || '[]') || []).filter(t => t && t !== id);
+    const old = JSON.parse(localStorage.getItem(GR_RECENT_KEY) || '[]');
+    const list = (Array.isArray(old) ? old : []).filter(t => typeof t === 'string' && t && t !== id);
     localStorage.setItem(GR_RECENT_KEY, JSON.stringify([id, ...list].slice(0, 6)));
   } catch (e) {}
 }
@@ -44,6 +45,7 @@ function grRecent(n = 3) {
   try {
     ids = JSON.parse(localStorage.getItem(GR_RECENT_KEY) || '[]') || [];
   } catch (e) {}
+  if (!Array.isArray(ids)) ids = []; // Build 27 (F26-01): kaputter Eintrag → wie leer
   const hist = (typeof portalProfile === 'function' ? portalProfile().history || [] : []).map(h => findTask(h.id)?.grammar?.topic).filter(Boolean);
   const all = grTopics();
   return [...new Set([...ids, ...hist])].map(id => all.find(t => t.id === id)).filter(t => t && t.band).slice(0, n);

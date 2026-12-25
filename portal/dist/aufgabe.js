@@ -60,11 +60,12 @@ function klStorePackages(list) {
   const got = (Array.isArray(list) ? list : []).map(x => TheisContent.validatePackage(x)).filter(v => v.ok).map(v => v.value);
   if (!got.length) return;
   const ids = new Set(got.map(p => p.id));
-  const keep = read('daje-geteilt-v1', []).filter(x => !ids.has(x.payload?.id));
+  const keep = read('daje-geteilt-v1', []).filter(x => x && typeof x === 'object' && !ids.has(x.payload?.id));
   save('daje-geteilt-v1', [...got.map(p => ({ payload: p, at: new Date().toISOString() })), ...keep].slice(0, 60));
 }
 function hwInbox() {
-  return read(HW_INBOX, []);
+  // Build 27 (F26-01): nur vollständige Einträge (Code + Liste) – ein kaputter Eintrag soll den Start nicht leeren.
+  return read(HW_INBOX, []).filter(x => x && typeof x === 'object' && typeof x.code === 'string' && Array.isArray(x.i));
 }
 function hwReceive(a) {
   const list = hwInbox().filter(x => x.code !== a.code);
@@ -153,7 +154,13 @@ function hwPage() {
 }
 
 /* ---------- Klassensitzung (Lernende) ---------- */
-const klStore = () => read(KL_KEY, { sessions: {} });
+const klStore = () => {
+  // Build 27 (F26-01): sessions muss ein Objekt aus Objekten sein (sonst wirft Object.entries beim Start).
+  const s = read(KL_KEY, { sessions: {} });
+  if (!s.sessions || typeof s.sessions !== 'object' || Array.isArray(s.sessions)) s.sessions = {};
+  for (const k of Object.keys(s.sessions)) if (!s.sessions[k] || typeof s.sessions[k] !== 'object') delete s.sessions[k];
+  return s;
+};
 const klSaveStore = s => save(KL_KEY, s);
 async function klOpen(code) {
   code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
@@ -220,7 +227,7 @@ async function klJoin() {
   }
 }
 /* Ergebnis an die Lehrkraft melden (nach jeder Korrektur, und „begonnen“ beim ersten Öffnen). */
-const klQueue = () => read('daje-klasse-queue-v1', []);
+const klQueue = () => read('daje-klasse-queue-v1', []).filter(b => b && typeof b === 'object');
 /* Build 24 (L23-14, L23-03): ehrliche Hinweise beim Teilen – freie Texte kommen nicht an; Hörübungen ohne Freigabe
    sind für Lernende ausgeblendet und öffnen sich bei ihnen nicht. */
 function klTeilenHinweise(keys) {
@@ -1722,7 +1729,7 @@ document.addEventListener('click', async e => {
 /* ===== Build 14 · Unterricht (7k-b14-unterricht) ===== */
 // Aufgaben einer Klassensitzung für diese Person: mit gewählter Stufe nur diese Stufe und Übungen ohne Stufe (U14-11)
 function klMyItems(me) {
-  const items = (me && me.items) || [];
+  const items = Array.isArray(me?.items) ? me.items.filter(k => typeof k === 'string') : [];
   const st = me && me.stufe;
   if (!st || !klAlleStufen(me.title)) return items;
   const { kern } = klKernTeile(items, me.title);

@@ -5,9 +5,16 @@ const esc = s =>
     /[&<>"']/g,
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
+/* Build 27 (F26-01): Passt der gespeicherte Wert nicht zur Art des Ersatzwerts (Liste/Objekt/Text/Zahl), gilt der
+   Ersatzwert – ein kaputter oder falsch zurückgeholter Eintrag darf keine Ansicht leer lassen. Der Eintrag selbst bleibt
+   unverändert liegen (nichts wird gelöscht); erst das nächste normale Speichern ersetzt ihn. */
+const readKind = v => (v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v);
 const read = (key, fallback) => {
   try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    const v = JSON.parse(localStorage.getItem(key));
+    if (v === null || v === undefined) return fallback;
+    if (fallback !== null && fallback !== undefined && readKind(v) !== readKind(fallback)) return fallback;
+    return v;
   } catch {
     return fallback;
   }

@@ -77,11 +77,71 @@
   },
   {
    "id": "q2",
-   "type": "open_answer",
-   "prompt": "Forma e riconosci i superlativi, mantenendo il genere richiesto.\n1. molto lungo → superlativo assoluto, maschile singolare\n2. molto intensa → superlativo assoluto, femminile singolare\n3. molto tranquille → superlativo assoluto, femminile plurale\n4. molto utili → superlativo assoluto, plurale\n5. La stanza più luminosa della casa: relativo o assoluto?\n6. Un armadio grandissimo: relativo o assoluto?\n7. Il luogo meno rumoroso del quartiere: relativo o assoluto?\n8. Completa: È la stanza più piccola ___ casa.\n9. Completa: È il più giovane ___ coinquilini.",
-   "modelAnswer": "1. lunghissimo\n2. intensissima\n3. tranquillissime\n4. utilissimi / utilissime, secondo il genere del nome\n5. Superlativo relativo di maggioranza.\n6. Superlativo assoluto.\n7. Superlativo relativo di minoranza.\n8. della\n9. dei",
-   "lines": 10,
+   "type": "gap_fill",
+   "prompt": "Forma e riconosci i superlativi, mantenendo il genere richiesto.",
+   "text": "1. molto lungo → [[g1]] (superlativo assoluto, maschile singolare)\n2. molto intensa → [[g2]] (superlativo assoluto, femminile singolare)\n3. molto tranquille → [[g3]] (superlativo assoluto, femminile plurale)\n4. molto utili → [[g4]] (superlativo assoluto, plurale)\n5. La stanza più luminosa della casa: superlativo [[g5]] (relativo o assoluto?)\n6. Un armadio grandissimo: superlativo [[g6]] (relativo o assoluto?)\n7. Il luogo meno rumoroso del quartiere: superlativo [[g7]] (relativo o assoluto?)\n8. È la stanza più piccola [[g8]] casa.\n9. È il più giovane [[g9]] coinquilini.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "lunghissimo"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "intensissima"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "tranquillissime"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "utilissimi",
+      "utilissime"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "relativo",
+      "relativo di maggioranza"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "assoluto"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "relativo",
+      "relativo di minoranza"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "della"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "dei"
+     ]
+    }
+   ],
+   "explanation": "4: utilissimi oppure utilissime, secondo il genere del nome. 5 e 7: superlativo relativo (di maggioranza / di minoranza), perché c’è un confronto con un gruppo (della casa, del quartiere). 6: superlativo assoluto, senza confronto.",
    "promptHelp": "Bilde und erkenne die Superlative und behalte dabei das verlangte Genus bei."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

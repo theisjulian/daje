@@ -656,7 +656,101 @@
     }
     return false;
   }
-  function completionCheck(it, given) {
+  /* Build 27 (F26-02): „Mehrere Lösungen hinschreiben“ zählt nicht. Wer „in Torino / a Torino“ oder „a o in“ schreibt,
+     hat nicht entschieden. Geprüft wird in Wörtern (Akzente, Groß/klein egal): Die gefundene Lösung wird ausgeblendet,
+     der Rest an Trennern zerlegt (/ | ; oder bzw. or immer; „,“ „o“ „oppure“ nur zusammen mit einem Gegenkandidaten).
+     Ein Teil gilt als Gegenkandidat, wenn er
+       – bei / | oder bzw. or: irgendein weiteres Wort enthält (dort schreibt niemand einen italienischen Satz weiter);
+       – sonst genau die Lösung mit einem anderen Wort ist („in Torino“ ↔ „a Torino“), genau die Lösung eines anderen Satzes
+         der Aufgabe oder (Ein-Wort-Lösungen) ein Wort aus den Lösungen der anderen Sätze („a o in“).
+     Ein Kontrast mit „non …“ („non abita a Lecce, abita a Torino“) bleibt richtig. Dazu ein Längendeckel: deutlich länger
+     als Lösung und Mustersatz → nicht automatisch richtig („zu lang – bitte nur eine Lösung“). */
+  const SC_STRONG = new Set(['/', '|', ';', 'oder', 'bzw', 'or']);
+  const SC_WEAK = new Set([',', 'o', 'oppure']);
+  const scToks = x =>
+    normAnswer(x)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .normalize('NFC')
+      .replace(/\bbzw\./g, ' bzw ')
+      .replace(/[/|;,]/g, m => ' ' + m + ' ')
+      .replace(/[.!?:…«»"“”„()]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+  const scWords = x => scToks(x).filter(t => !SC_STRONG.has(t) && !SC_WEAK.has(t));
+  // Fundstelle der Lösung; wie keyAt nicht direkt nach „non“ („c’è“ steckt nicht in „non c’è“)
+  function scFind(T, K) {
+    if (!K.length) return -1;
+    outer: for (let i = 0; i + K.length <= T.length; i++) {
+      for (let j = 0; j < K.length; j++) if (T[i + j] !== K[j]) continue outer;
+      if (i > 0 && T[i - 1] === 'non' && K[0] !== 'non') continue;
+      return i;
+    }
+    return -1;
+  }
+  function scStuffed(it, given, q) {
+    const T = scToks(given);
+    // genau der Mustersatz (auch mit seinen Varianten „A. / B.“) ist nie „mehrere Lösungen“
+    if (it.modelAnswer && scWords(given).join(' ') === scWords(it.modelAnswer).join(' ')) return false;
+    const keys = (it.acceptedAnswers || []).map(scToks).filter(k => k.length);
+    let at = -1, K = null;
+    for (const k of keys.slice().sort((a, b) => b.length - a.length)) if ((at = scFind(T, k)) !== -1) { K = k; break; }
+    if (!K) return false;
+    const isSep = t => SC_STRONG.has(t) || SC_WEAK.has(t);
+    // eigene Lösungen, dazu die Varianten des Mustersatzes („È mio. / È il mio.“ – beide richtig)
+    const modelAlts = String(it.modelAnswer || '').split(/\s\/\s|\s\|\s/).map(scToks);
+    const own = new Set([...keys, ...modelAlts].map(k => k.filter(t => !isSep(t)).join(' ')).filter(Boolean));
+    const others = ((q && q.items) || [])
+      .filter(o => o !== it && o.id !== it.id)
+      .flatMap(o => o.acceptedAnswers || [])
+      .map(scToks)
+      .filter(k => k.length && !own.has(k.filter(t => !isSep(t)).join(' ')));
+    const keySeps = new Set(keys.flat().filter(t => SC_STRONG.has(t)));
+    const pre = T.slice(0, at), post = T.slice(at + K.length);
+    const rest = [...pre, ...post];
+    if (!rest.some(isSep)) return false; // ohne Trenner keine Aufzählung
+    // 1. Die vollständige Lösung eines anderen Satzes steht zusätzlich da (mindestens zwei Wörter).
+    const ownText = keys.map(k => k.join(' '));
+    for (const o of others) if (o.filter(t => !isSep(t)).length >= 2 && (scFind(pre, o) !== -1 || scFind(post, o) !== -1) && !ownText.some(k => (' ' + k + ' ').includes(' ' + o.join(' ') + ' '))) return true;
+    // 2. Teile an den Trennern: Gegenkandidat direkt neben der Lösung?
+    const segs = [];
+    const cut = (arr, side) => {
+      let cur = [], before = side === 'post' ? 'KEY' : null;
+      for (const t of arr) {
+        if ((SC_STRONG.has(t) && !keySeps.has(t)) || SC_WEAK.has(t)) {
+          if (cur.length) segs.push({ w: cur, seps: [before, t], side });
+          cur = [];
+          before = t;
+        } else cur.push(t);
+      }
+      if (cur.length) segs.push({ w: cur, seps: [before, side === 'pre' ? 'KEY' : null], side });
+    };
+    cut(pre, 'pre');
+    cut(post, 'post');
+    const KW = K.filter(t => !isSep(t));
+    const otherWords = new Set(others.filter(o => o.length === 1).map(o => o[0]));
+    for (const s of segs) {
+      const seps = s.seps.filter(x => x && x !== 'KEY');
+      if (!seps.length) continue;
+      const text = s.w.join(' ');
+      if (own.has(text)) continue;
+      if (seps.some(x => SC_STRONG.has(x))) return true;
+      // Kontrast „non abita a Lecce, abita a Torino“ (Verneinung vor der Lösung, mit Komma) bleibt richtig
+      if (s.side === 'pre' && s.w[0] === 'non' && seps.every(x => x === ',')) continue;
+      if (s.w.length === KW.length && KW.length >= 2 && s.w.filter((t, n) => t !== KW[n]).length === 1) return true;
+      if (others.some(o => o.join(' ') === text)) return true;
+      if (KW.length === 1 && s.w.length === 1 && s.w[0] !== KW[0] && otherWords.has(s.w[0])) return true;
+    }
+    return false;
+  }
+  function scTooLong(it, given) {
+    const keyLen = Math.max(0, ...(it.acceptedAnswers || []).map(a => normAnswer(a).length));
+    // Satzanfang mit abgeschrieben („She is not afraid of dying because …“) ist erlaubt: nur der Teil nach → – = ?
+    const stem = normAnswer(String(it.start || '').split(/[→–=?]/).pop().replace(/\([^)]*\)/g, ' ').replace(/…|\.\.\./g, ' ')).length;
+    const cap = Math.max(2 * keyLen + 25, normAnswer(it.modelAnswer || '').length + 25, stem + keyLen + 25);
+    return normAnswer(given).length > cap;
+  }
+  function completionCheck(it, given, q) {
     const umf = !!(it.reject || it.require || it.hint);
     const G = umf ? umfCanon(given) : given;
     const C = umf ? umfCanon : x => x;
@@ -665,7 +759,9 @@
     // missingPart: der erste fehlende Pflichtteil (für den passenden Tipp, nicht für die Bewertung)
     const missingPart = (it.require || []).find(r => !String(r).split('|').some(alt => wordIn(G, C(alt.trim())) || agentIn(G, alt.trim()))) || null;
     const missing = !!missingPart;
-    return { ok: key && !reject && !missing, key, reject, missing, missingPart };
+    const tooLong = key && scTooLong(it, given);
+    const stuffed = key && !tooLong && scStuffed(it, given, q);
+    return { ok: key && !reject && !missing && !tooLong && !stuffed, key, reject, missing, missingPart, tooLong, stuffed };
   }
   function keyAt(given, key, start) {
     const negGiven = /(^|\s)non(\s|$)/.test(looseText(start || ''));
@@ -787,7 +883,7 @@
       const v = parts();
       {
         // Satzzeichen zählen beim Ergänzen nicht: „No non sono di Roma“ = „No, non sono di Roma.“
-        return q.items.every(it => has(v, it.id) && completionCheck(it, v[it.id]).ok);
+        return q.items.every(it => has(v, it.id) && completionCheck(it, v[it.id], q).ok);
       }
     }
     // Offene Antwort: keine automatische Bewertung; zählt als erledigt, sobald etwas geschrieben ist.
@@ -820,7 +916,7 @@
       };
       list = q.pairs.map(p => [p.id, has(p.id) && textOf(v[p.id]) !== undefined && norm(textOf(v[p.id])) === norm(p.right)]);
     } else if (q.type === 'sentence_completion') {
-      list = q.items.map(it => [it.id, has(it.id) && completionCheck(it, v[it.id]).ok]);
+      list = q.items.map(it => [it.id, has(it.id) && completionCheck(it, v[it.id], q).ok]);
     } else if (q.type === 'ordering') {
       // Build 12 (S12-03): ein Punkt je Teil an der richtigen Stelle, wie die grüne/rote Markierung nach dem Prüfen.
       // Vorher zählte die ganze Reihenfolge als ein Punkt („0 von 1“ bei nur einem Tausch). Gleich lautende Teile

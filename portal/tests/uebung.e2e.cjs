@@ -100,7 +100,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
             tables++;
             const want = b.filter(l => !/^\s*\|[\s:|-]*-[\s:|-]*$/.test(l)).length;
             // Build 9: Eine fette erste Zeile (Spaltennamen) darf beim Stapeln verschwinden, wenn ihr Text als Etikett an den Zellen steht.
-            const vis = [...tbs[i].querySelectorAll('tr')].filter(tr => (tr.offsetHeight > 0 && getComputedStyle(tr.parentElement).display !== 'none') || (tr.classList.contains('rt-headrow') && tbs[i].querySelector('td[data-label]'))).length;
+            const vis = [...tbs[i].querySelectorAll('tr')].filter(tr => !tr.closest('.rt-srhead')).filter(tr => (tr.offsetHeight > 0 && getComputedStyle(tr.parentElement).display !== 'none') || (tr.classList.contains('rt-headrow') && tbs[i].querySelector('td[data-label]'))).length;
             if (vis !== want) bad.push(x.id);
           });
         }

@@ -455,6 +455,7 @@ document.addEventListener('click', e => {
 /* Lernende: geteilte Übung aus dem Link übernehmen und öffnen. */
 function sharedPackages() {
   return read('daje-geteilt-v1', [])
+    .filter(x => x && typeof x === 'object')
     .map(x => TheisContent.validatePackage(x.payload))
     .filter(v => v.ok)
     .map(v => ({
@@ -466,7 +467,7 @@ async function receiveShared(code) {
   try {
     const v = TheisContent.validatePackage(await edUnpack(code));
     if (!v.ok) throw new Error('ungültig');
-    const list = read('daje-geteilt-v1', []).filter(x => x.payload?.id !== v.value.id);
+    const list = read('daje-geteilt-v1', []).filter(x => x && typeof x === 'object' && x.payload?.id !== v.value.id);
     list.unshift({ payload: v.value, at: new Date().toISOString() });
     save('daje-geteilt-v1', list.slice(0, 40));
     if (v.value.kind === 'listening' || v.value.kind === 'grammar') openListening(v.value.id);

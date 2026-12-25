@@ -237,14 +237,27 @@ const dajeSuche = (() => {
     if (!session && view === 'suche') return page();
     return baseRender.apply(this, arguments);
   };
+  /* Build 27 (F26-07): Treffer erst nach einer kurzen Tipp-Pause (150 ms) neu zeichnen – jede Taste zeichnete alle Treffer
+     neu (4× gedrosselt 300–350 ms je Taste, Ruckeln auf älteren iPhones). Leeren und „Suchen“ (Enter) zeichnen sofort.
+     Die Treffer selbst sind dieselben: es zählt immer der letzte Stand des Felds. */
+  let suTimer = 0;
+  const suFlush = () => {
+    clearTimeout(suTimer);
+    suTimer = 0;
+    const r = $('su-res');
+    if (r) r.innerHTML = results(query);
+  };
   document.addEventListener('input', e => {
     if (e.target.id !== 'su-q') return;
     query = e.target.value;
-    $('su-res').innerHTML = results(query);
+    clearTimeout(suTimer);
+    if (!query.trim()) return suFlush();
+    suTimer = setTimeout(suFlush, 150);
   });
   document.addEventListener('submit', e => {
     if (!e.target.matches('[data-su-form]')) return;
     e.preventDefault();
+    if (suTimer) suFlush();
     e.target.querySelector('input')?.blur(); // Tastatur weg, Treffer sichtbar
   });
   document.addEventListener('click', e => {
@@ -252,6 +265,8 @@ const dajeSuche = (() => {
     if (!b) return;
     if (b.hasAttribute('data-su-open')) return open();
     if (b.dataset.suQ) {
+      clearTimeout(suTimer);
+      suTimer = 0;
       query = b.dataset.suQ;
       $('su-q').value = query;
       $('su-res').innerHTML = results(query);
