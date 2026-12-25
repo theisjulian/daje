@@ -219,7 +219,7 @@ const dajeSuche = (() => {
     $('breadcrumb').textContent = 'Suche';
     $('main').innerHTML = `<div class="page su-page">
       <header class="page-head"><div class="eyebrow">Suche</div><h1>Was suchst du?</h1><p>Grammatik, Wortschatz, Hörübungen und Bereiche, auf Deutsch oder Italienisch.</p></header>
-      <form class="su-form" role="search" data-su-form><label class="searchbox su-box"><span class="sr-only">Suchbegriff</span><input id="su-q" type="search" enterkeyhint="search" placeholder="z. B. Perfekt, congiuntivo, Lektion 3" value="${esc(query)}" autocomplete="off" autocapitalize="none" spellcheck="false"></label></form>
+      <form class="su-form" role="search" data-su-form><label class="searchbox su-box">${typeof icon === 'function' ? icon('suche') : ''}<span class="sr-only">Suchbegriff</span><input id="su-q" type="search" enterkeyhint="search" placeholder="z. B. Perfekt, congiuntivo, Lektion 3" value="${esc(query)}" autocomplete="off" autocapitalize="none" spellcheck="false"></label></form>
       <div id="su-res" class="su-res">${results(query)}</div>
     </div>`;
   }

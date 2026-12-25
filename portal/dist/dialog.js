@@ -354,7 +354,13 @@ function hbPaginate() {
     if (dense.out.length < plan.out.length) plan = dense;
     else hb.classList.remove('dense');
   }
-  const title = esc(hb.querySelector('h1')?.textContent || '');
+  // Build 29 (D28-09): laufender Kopf in einer Zeile – lange Titel an einer Trennstelle („, “ „ · “ „: “) bzw. am Wortende kürzen, ohne „…“
+  const kurzTitel = t => {
+    if (t.length <= 60) return t;
+    const cut = Math.max(t.lastIndexOf(', ', 60), t.lastIndexOf(' · ', 60), t.lastIndexOf(': ', 60));
+    return (cut > 20 ? t.slice(0, cut) : t.slice(0, t.lastIndexOf(' ', 60) > 20 ? t.lastIndexOf(' ', 60) : 60)).replace(/[\s,:·]+$/, '');
+  };
+  const title = esc(kurzTitel((hb.querySelector('h1')?.textContent || '').trim()));
   const kind = esc(hb.querySelector('.hb-top span')?.textContent || '');
   const N = plan.out.length;
   const made = plan.out.map((units, n) => {

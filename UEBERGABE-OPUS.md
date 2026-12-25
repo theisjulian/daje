@@ -1529,3 +1529,32 @@ Texte: `werkzeuge/i18n/rows_b27darstellung.py`. Test: Schritte „Darstellung B2
 - K27: Bei 393 px mit Maus/Trackpad standen die Tastenkürzel in der einzeiligen Korrigieren-Leiste und drückten „Korrigieren“ links ab (g-daje-202-018). ≤699 px: `.ex-kuerzel` in der Leiste aus, Hauptaktion `flex-shrink: 0; min-width: max-content`. Test: gestaltung „Darstellung B27 (K27)“ (393 Maus, 393/375 App, sehr große Schrift; 018/003/012).
 - Ladeanzeige (F26-05 aus Build 27 · Fehler) an die Stufen gebunden: `--fs-2xl`/`--fs-sm`/`--fs-xs`, `--r-xs`, Balken im Dunkeln `--fill-2` (mit `--fill` kaum sichtbar).
 - Merge: Lückenliste (`gapZeilen`) trennt jetzt auch an `<br>` (Markdown-Lückentext aus Build 26 offen); Ergebnis-Scroll behält `ergebnisAbstand()` und ruft `resultFocus()` aus Build 27 · Fehler.
+
+### 7k-b29-darstellung · Build 29: Darstellung nach Runde 28 (D28-01 … D28-21, Stopp-Liste, Stufen-Treue) (25.12.2026)
+Grundlage: `runde28/darstellung2.md`. CSS nur im Block „Build 29 · Darstellung“ am Ende von `app.css`. **Gelöscht** (veraltet, ersetzt): `.ws-pill { bottom … }` samt Media-Abfrage,
+U14-18 (`html:has(#ws-pill…)` scroll-padding / `.workspace` padding-bottom für die schwebende Mappe), `.qr-url { word-break: break-all }`, der gestrichelte Rand von `.empty`.
+Texte: `werkzeuge/i18n/rows_b29darstellung.py` (6 Zeilen). Test: Schritte „Darstellung B29 …“ in `portal/tests/gestaltung.e2e.cjs` (12 Schritte, messbar).
+- **D28-01 (P1):** Druckvorschau (`#teaching-print.dlg-mode`) mit `env(safe-area-inset-*)`-Innenabstand oben/links/rechts, Vorschau/Seitenleiste unten mit Home-Indikator; beim Drucken 0.
+- **D28-02 (P1, Stopp):** Mappe ≤ 699 px: Einleitung hinter `details.ws-intro` „So funktioniert die Mappe“; Fußleiste „Arbeitsblatt (PDF)“ ganze Breite, darunter „Mit Klasse teilen“ + „…“
+  (`details.ws-mehr`: Lösungsblatt, + Neues Blatt, Alles leeren). Computer: alle Knöpfe wie bisher (`worksheet.js wsBar()`, `wsHandy()`).
+- **D28-03 (P2):** keine schwebende Mappe-Kapsel mehr: Computer `#ws-pill` als Kopfzeilen-Knopf (Symbol + Zahl), Telefon/iPad hoch Zähler `.tab-zahl` am Reiter „Mehr“
+  und Knopf „Mappe“ oben im Mehr-Blatt (`[data-ws-open]` schließt das Blatt).
+- **D28-04 (P2):** Merkliste (Grammatik/Hören) und Verlauf in einer Zeilenform `portal.js savedRow()` (Überzeile, Titel 16 px, Untertitel · Datum); Wortschatz-Merkliste bleibt Kachel.
+- **D28-05 (P2):** iPhone quer (≤ 500 px hoch): Übung einspaltig, Fragen-Karte vor dem Text, Seitenspalte und Aufgabenleiste nicht klebend.
+- **D28-06/07 (P2):** iPad: Zahlen-, Verben-Karte und Klassensitzungs-Leiste ohne max-width; Lernjahr-Segment füllt; Verben-Kacheln 700–1100 px 3 Spalten, keine Silbentrennung.
+- **D28-08 (P2):** QR: Adresse ohne `https://`, `<wbr>` nach `/ ? = &` (`qr.js qrUrlHTML`), Untertitel aus, wenn gleich dem Titel.
+- **D28-09 (P2):** PDF: laufender Kopf `kurzTitel()` ≤ 60 Zeichen an Trennstelle, einzeilig; Abschnitts-Etikett nur bei ≤ 40 Zeichen, sonst weg (nie „…“);
+  automatischer Mappentitel höchstens zwei Themen + „ …“.
+- **D28-10:** Beamer zeigt „Zuerst die Fragen lesen“ ungekürzt. **D28-11 (Stopp):** Wortschatz-Ergebnis „alles neu“ mit `ergebnisMedaille()`; ein Hauptknopf, „Noch eine Runde“/„Fertig“
+  als Textknöpfe in einer Zeile; Überzeile „Wortschatz“ doppelt entfernt (D28-18).
+- **D28-12:** Weblink offline: `a.link-go` ruht, Hinweis „Braucht Internet“. **D28-13:** Karten aus dem `--lift`-System auf `--e2` (im daje-Stil `--r3-depth`); Kontrast-Modus unverändert.
+- **D28-14/15/16/17/19/20 (P3):** Prüfen + Tipp in einer Zeile (Wortschatz, Verben), Leerzustand ohne Rahmen, Suchfeld mit Lupe, Sprachmittlung im Druck normal stark,
+  abgegeben nur „✓“ im Ring (Wort `sr-only`), Textgrößen-Knöpfe in 15/17/19 px, Atkinson nicht fetter.
+- **Stopp-Liste:** Sprachmittlung/Kolloquium: Auftrag > 300 Zeichen auf dem Telefon nach 5 Zeilen eingeklappt („Ganzen Auftrag lesen“), Umfang nur noch am Antwortfeld-Zähler
+  (`uebung.e2e` angepasst); Start: „heute n Übungen“ in der Wochenzeile; Lehrkraft-Übung: Unterzeile weg, Bearbeiten/Live-Bearbeiten im „…“-Menü (`details.tb-mehr`), Lösungen-Knopf bleibt sichtbar.
+- **Stufen-Treue:** Ausreißer der Messung auf die Stufen gebracht (Schrift `--fs-*`, Radius `--r-*`, Knopfhöhe `--btn-h`), Liste am Blockende; Beamer/Druck ausgenommen.
+- **Flaky „393×852 Zuordnen (kurze Paare)“** (`aufgabentypen.e2e.cjs`): Ursache war `verlauf.js` – nach dem Schließen eines Fensters ruft es per `setTimeout(0)` `history.back()`;
+  lief das während `page.goto()` des nächsten Schritts, landete die Seite wieder bei der vorigen Übung (Nachstellung: 9/30 falsch, mit Warten 0/30). `oeffne()` wartet jetzt,
+  bis kein Fenster offen und `history.state.d` weg ist, und danach, bis `?hoeren=<id>` mit Formular steht. Behauptungen unverändert. Neu: `SCHRITT=` / `WDH=` zum gezielten Wiederholen.
+- **Bewusst gelassen:** Chip-Schatten, Segment-Radien, Höhe der Zurück-Links, `q-help-btn`, Chip „Noch nicht fachlich geprüft“; D28-21 („d“ allein im Intro) ist der gewollte
+  gestaffelte Buchstabenaufbau (55 ms je Buchstabe), kein Fehler – Einzelbilder 200–2000 ms geprüft. Lückenliste, Satzlängen-Grenze und Wortkasten-Kontrast (Hotfix) nicht angefasst.

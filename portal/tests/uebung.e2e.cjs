@@ -1468,7 +1468,10 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     if (await page.$('[data-focus="off"]')) await page.click('[data-focus="off"]');
     assert.ok(await page.isVisible('.auftrag-card'));
     assert.equal(await page.isVisible('fieldset.q .q-prompt'), false);
-    assert.match(await page.textContent('.auftrag-ref'), /Auftrag oben · 70–100 Wörter/);
+    // Build 29 (Stopp-Liste): Umfang nur einmal – im Wortzähler am Feld, nicht im Verweis und nicht in der Auftragskarte
+    assert.equal((await page.textContent('.auftrag-ref')).trim().replace(/\s+/g, ' '), 'Auftrag oben Ganzer Auftrag');
+    assert.match(await page.textContent('fieldset.q .oa-zaehler'), /70–100 Wörter/);
+    assert.doesNotMatch(await page.textContent('.auftrag-meta'), /Umfang/);
     // L15-11: geschrieben + selbst geprüft erscheint unter „Mein Fortschritt“ (ohne Punktzahl)
     await page.fill('textarea[data-listen-answer]', Array(40).fill('parola').join(' '));
     await page.evaluate(() => document.querySelector('#listening-form [type=submit]').click());

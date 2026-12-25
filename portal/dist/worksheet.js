@@ -96,8 +96,21 @@ function wsAutoTitle() {
   const xs = wsKnown().map(findTask).filter(Boolean);
   const abi = x => +x.catalog?.grade >= 11 && (x.catalog?.tags || []).some(t => ['scrittura', 'sprachmittlung', 'leseverstehen', 'kolloquium'].includes(t));
   const pre = xs.some(abi) && xs.every(x => abi(x) || (x.kind === 'listening' && /^[BC]/.test(x.level || ''))) ? 'Abitur-Training: ' : 'Wiederholung: ';
-  wsDraft.title = !names.length ? '' : names.length === 1 ? names[0] : pre + names.slice(0, 3).join(', ') + (names.length > 3 ? ' …' : '');
+  wsDraft.title = !names.length ? '' : names.length === 1 ? names[0] : pre + names.slice(0, 2).join(', ') + (names.length > 2 ? ' …' : ''); // Build 29 (D28-09): höchstens zwei Themen
   wsDraft.autoTitle = !!wsDraft.title;
+}
+/* Build 29 (D28-02, Stopp): Auf dem Handy zeigt die Fußleiste der Mappe nur die Hauptaktion „Arbeitsblatt (PDF)“ (ganze Breite)
+   und „Mit Klasse teilen“; Lösungsblatt, „+ Neues Blatt“ und „Alles leeren“ liegen im „…“-Menü. Am Computer unverändert. */
+const wsHandy = () => matchMedia('(max-width: 699px)').matches;
+function wsBar(n) {
+  const neu = '<button class="button secondary" data-ws-new>+ Neues Blatt</button>';
+  if (!n) return `<div class="ws-bar">${neu}</div>`;
+  const leeren = '<button class="quiet danger" data-ws-clear>Alles leeren</button>';
+  const teilen = wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 && wsStufen() > 1 ? '<button class="button secondary" data-ws-alle-stufen>Mit Klasse teilen</button>' : '<button class="button secondary" data-ws-link>Mit Klasse teilen</button>';
+  const loesung = '<button class="button secondary" data-ws-print="1">Lösungsblatt</button>';
+  const blatt = '<button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>';
+  if (!wsHandy()) return `<div class="ws-bar">${neu}<span class="ws-sp"></span>${leeren}${teilen}${loesung}${blatt}</div>`;
+  return `<div class="ws-bar is-kompakt">${blatt}${teilen}<details class="ws-mehr"><summary class="button secondary" aria-label="Weitere Aktionen">…</summary><div class="ws-mehr-menu">${loesung}${neu}${leeren}</div></details></div>`;
 }
 function wsRefresh() {
   document.querySelectorAll('[data-ws-add]').forEach(b => {
@@ -107,16 +120,52 @@ function wsRefresh() {
   });
   let pill = $('ws-pill');
   const n = wsKnown().length;
-  if (!isTeacher() || !n || EMBED) return pill?.remove();
+  // Build 29 (D28-03): kein schwebender Knopf mehr über dem Inhalt. Computer (Kopfzeile mit Aktionen): „Mappe n“ oben rechts;
+  // Handy und iPad hochkant (Tab-Leiste): Zähler am Reiter „Mehr“ und „Mappe“ als erster Eintrag im Mehr-Blatt.
+  const more = document.querySelector('.tabbar [data-sheet="more"]');
+  const grid = document.querySelector('#more-sheet .sheet-grid');
+  let inSheet = grid?.querySelector('[data-ws-open]');
+  if (!isTeacher() || !n || EMBED) {
+    more?.querySelector('.tab-zahl')?.remove();
+    more?.removeAttribute('aria-label');
+    inSheet?.remove();
+    return pill?.remove();
+  }
+  const label = 'Unterrichtsmappe öffnen: ' + plural(n, 'Übung', 'Übungen');
+  const top = document.querySelector('.topbar .top-actions');
   if (!pill) {
     pill = document.createElement('button');
     pill.id = 'ws-pill';
-    pill.className = 'hw-pill ws-pill';
+    pill.type = 'button';
     pill.dataset.wsOpen = '1';
-    document.body.append(pill);
   }
-  pill.innerHTML = `Mappe <b>${n}</b>`;
-  pill.setAttribute('aria-label', 'Unterrichtsmappe öffnen: ' + plural(n, 'Übung', 'Übungen'));
+  pill.className = top ? 'top-btn ws-pill ws-top' : 'hw-pill ws-pill';
+  if (top && pill.parentNode !== top) top.prepend(pill);
+  else if (!top && !pill.isConnected) document.body.append(pill);
+  pill.innerHTML = top ? `${icon('mappe')}<span class="btn-text">Mappe</span><b class="ws-zahl">${n}</b>` : `Mappe <b>${n}</b>`;
+  pill.setAttribute('aria-label', label);
+  if (more) {
+    let z = more.querySelector('.tab-zahl');
+    if (!z) {
+      z = document.createElement('b');
+      z.className = 'tab-zahl';
+      z.setAttribute('aria-hidden', 'true');
+      more.append(z);
+    }
+    z.textContent = n;
+    more.setAttribute('aria-label', 'Mehr · Mappe: ' + plural(n, 'Übung', 'Übungen'));
+  }
+  if (grid) {
+    if (!inSheet) {
+      inSheet = document.createElement('button');
+      inSheet.type = 'button';
+      inSheet.dataset.wsOpen = '1';
+      inSheet.className = 'ws-sheet-btn';
+      grid.prepend(inSheet);
+    }
+    inSheet.innerHTML = `${icon('mappe')}<span class="nav-label">Mappe</span><b class="tab-zahl" aria-hidden="true">${n}</b>`;
+    inSheet.setAttribute('aria-label', label);
+  }
 }
 
 /* ---------- Schnell zusammenstellen: fünf passende Übungen zufällig ---------- */
@@ -505,7 +554,7 @@ function wsComposer() {
         .join('')}</ol><p class="small muted">Gesichert beim Start einer Sitzung, beim Drucken und beim Leeren; die letzten 10, auf diesem Gerät und in deinem Konto.</p></details>`
     : '';
   d.innerHTML = `<div class="dialog-head"><h2 id="ws-title">Unterrichtsmappe</h2><button class="button secondary" data-close="ws-dialog">Schließen</button></div>
-    <p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder eine Sitzung mit „Mit Klasse teilen“.</p>
+    <details class="ws-intro"${wsHandy() ? '' : ' open'}><summary>So funktioniert die Mappe</summary><p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder eine Sitzung mit „Mit Klasse teilen“.</p></details>
     ${n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · <span>${plural(wsKnown().reduce((t, id) => t + wsUnitCount(findTask(id)), 0), 'Teilaufgabe', 'Teilaufgaben')}</span> · ${langs.map(l => esc(portalLang(l))).join(', ')}${kl ? ` · <span>${esc(kl)}</span>` : ''}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : kl.includes('+') ? ' <span class="kl-warn">Achtung: Übungen für mehrere Klassen</span>' : ''}</p>` : ''}
     ${used}
     ${n && wsDraft.sheets.length > 1 && wsStufen() > 1 ? `<p class="small muted ws-diff-hint">${ki ? 'Eine Sitzung für alle Stufen: Der Kern ist Pflicht für alle, „Mehr Übung“ ist freiwillig. Lernende wählen ihre Stufe, die Übersicht zeigt die Stufe je Person.' : 'Eine Sitzung für alle Stufen: Lernende wählen dort ihre Stufe, die Übersicht zeigt die Stufe je Person.'}</p>` : ''}
@@ -516,7 +565,7 @@ function wsComposer() {
     <div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsRuleWarnHTML()}</div>
     ${wsUndo && (!n || wsUndoSplit) ? `<p class="ws-undo" role="status"><span>${wsUndoSplit === 'kern' ? 'Differenziert: Kern für alle, Mehr Übung je Stufe.' : wsUndoSplit ? 'Nach Stufe auf Blätter verteilt.' : 'Die Mappe ist geleert.'}</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : ''}
     <div class="ws-sheets">${sheets}</div>
-    <div class="ws-bar"><button class="button secondary" data-ws-new>+ Neues Blatt</button><span class="ws-sp"></span>${n ? '<button class="quiet danger" data-ws-clear>Alles leeren</button>' + (wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 && wsStufen() > 1 ? '<button class="button secondary" data-ws-alle-stufen>Mit Klasse teilen</button>' : '<button class="button secondary" data-ws-link>Mit Klasse teilen</button>') + '<button class="button secondary" data-ws-print="1">Lösungsblatt</button><button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>' : ''}</div>`;
+    ${wsBar(n)}`;
   if (!d.open) {
     d.showModal();
     d.addEventListener('close', () => ((wsUndo = null), (wsUndoSplit = false), (wsQuickFlow = false)), { once: true });
@@ -587,7 +636,11 @@ document.addEventListener('click', e => {
     if ($('ws-dialog')?.open) wsComposer();
     return;
   }
-  if (t.dataset.wsOpen) return wsComposer();
+  if (t.dataset.wsOpen) {
+    const ms = $('more-sheet');
+    if (ms?.open) ms.close();
+    return wsComposer();
+  }
   if (t.dataset.wsMove) {
     const k = wsDraft.sheets.findIndex(s => s.includes(t.dataset.wsMove));
     // Nachbar unter den sichtbaren Übungen (gelöschte Pakete überspringen)
@@ -769,7 +822,7 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
             exN++;
             hbBelegCtx = x;
             // Nur eine Übung: deren Titel steht schon als Überschrift oben, kein zweiter Abschnittstitel
-            const sec = all.length === 1 ? '' : `<li class="hb-phase hb-ex-title"><span class="hb-exn">${exN}</span>${esc(plainRich(x.title))}${x.grammar ? `<small>${esc(x.grammar.topicTitle)}</small>` : ''}</li>`;
+            const sec = all.length === 1 ? '' : `<li class="hb-phase hb-ex-title"><span class="hb-exn">${exN}</span>${esc(plainRich(x.title))}${x.grammar && x.grammar.topicTitle.length <= 40 ? `<small>${esc(x.grammar.topicTitle)}</small>` : ''}</li>`; // Build 29 (D28-09): langes Etikett weglassen statt auf Papier abschneiden
             const r = rule && x.grammar?.rule && !sol && !ruleShown.has(x.grammar.topic) && ruleShown.add(x.grammar.topic) ? `<li class="hb-rule"><b>${esc(w[4])}</b>${ruleHTML(x.grammar.rule, x.language)}</li>` : '';
             const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note${hbWeb(x) && !sol && typeof qrSVG === 'function' ? ' hb-note-qr' : ''}">${hbWeb(x) && !sol && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(hbWeb(x), 'QR')}</i>` : ''}<span><b>${esc(w[3])}:</b> ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}${hbWeb(x) ? `<br><b>${esc(hbWebLabel(L))}:</b> ${esc(hbWeb(x))}` : ''}</span></li>` : '';
             // Build 13 (R13-14): Das Lösungsblatt wiederholt den Ausgangstext nicht (Papier), es verweist aufs Arbeitsblatt.

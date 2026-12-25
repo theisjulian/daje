@@ -4256,7 +4256,6 @@ body.previewing-teaching #teaching-print {
 .qr-card { width: min(78vw, 64dvh, 460px); aspect-ratio: 1; margin: 0 auto; padding: 0; background: #fff; border-radius: 18px; box-shadow: 0 6px 30px rgba(0,0,0,.14); overflow: hidden; }
 .qr-svg { display: block; width: 100%; height: 100%; }
 .qr-sub { margin: 14px 0 2px; font-weight: 650; }
-.qr-url { margin: 0 0 14px; font-size: 13px; opacity: .65; word-break: break-all; }
 .share-qr { width: 200px; max-width: 70%; margin: 12px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.14); }
 .hb-qr { display: block; width: 74px; height: 74px; margin-left: auto; flex: none; }
 .hb-box:has(.hb-qr) { display: flex; align-items: center; gap: 12px; }
@@ -5105,7 +5104,6 @@ h3 {
   text-align: center;
   border-radius: var(--r-lg);
   background: var(--glass);
-  border: 0.5px dashed var(--hairline);
   grid-column: 1 / -1;
 }
 .empty h2 {
@@ -8048,8 +8046,6 @@ img.yt-thumb.yt-box {
 .nu-dot{fill:var(--label)}
 .gap-text{white-space:pre-line}
 /* Arbeitsblatt-Mappe */
-.ws-pill{bottom:calc(76px + env(safe-area-inset-bottom))}
-@media (max-width:899px){.ws-pill{bottom:calc(144px + env(safe-area-inset-bottom))}}
 .ws-add[aria-pressed='true']{background:color-mix(in srgb,var(--accent2,var(--blue)) 14%,transparent);color:var(--accent2,var(--blue))}
 .ws-dialog{width:min(760px,96vw)}
 .ws-opts{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin:10px 0}
@@ -15548,9 +15544,6 @@ html.is-beamer .kl-live.is-beam .kl-ov-box, html.is-beamer .kl-beam-join { borde
 @media (pointer: coarse) {
   .kl-controls .pill, .kl-viewbar .pill, .kl-jump .pill, .kl-ov .kl-to-ex, .kl-hard-task > .kl-to-ex, .kl-sol-cover { min-height: 44px; }
 }
-/* U14-18: Die schwebende „Mappe“ verdeckt am Seitenende nicht mehr „In die Mappe“ der letzten Karte */
-html:has(#ws-pill:not([hidden])) { scroll-padding-bottom: 96px; }
-body:has(#ws-pill:not([hidden])) .workspace { padding-bottom: 104px; }
 
 /* ===== Build 14 · Didaktik (D14-01 Hinweis, D14-16/-08 Kern und Phasen, D14-06 nur eA, D14-02 Formen-Training, D14-07 Gemischt) ===== */
 .sc-hint { margin: 4px 0 10px; padding: 6px 10px; border-radius: 10px; font-size: 0.88rem; line-height: 1.45; color: var(--label); background: color-mix(in srgb, var(--orange, #d97706) 12%, transparent); }
@@ -16184,3 +16177,202 @@ html.is-beamer #main { padding-top: 64px; }
 #main > .boot .boot-slow { font-size: var(--fs-xs); }
 #main > .boot .boot-bars i { border-radius: var(--r-xs); }
 :root[data-theme='dark'] #main > .boot .boot-bars i { background: var(--fill-2); }
+
+/* ===== Build 29 · Darstellung (7k-b29-darstellung, D28-01 … D28-21 aus runde28/darstellung2.md) =====
+   P1/P2 und die kleinen P3-Befunde, die Stopp-Liste (umgeordnet, nichts entfernt) und die Stufen-Treue (Ausreißer auf die
+   Stufen aus Build 27). Beamer, Druck und erhöhter Kontrast bleiben, wo nicht ausdrücklich genannt, unberührt.
+   Gelöscht (veraltet): .ws-pill-Abstände (8051/8052) und U14-18 (scroll-padding/.workspace für die schwebende Mappe),
+   .qr-url { word-break: break-all }, gestrichelter Rand von .empty. */
+
+/* --- D28-01 (P1): Druckvorschau in der iOS-App unter Statusleiste/Dynamic Island und Kamera-Aussparung (hoch und quer) --- */
+body.previewing-teaching #teaching-print.dlg-mode {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+  box-sizing: border-box;
+}
+body.previewing-teaching #teaching-print.dlg-mode .dlg-prev { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+body.previewing-teaching #teaching-print.dlg-mode .dlg-side { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+@media print { body.printing-teaching > #teaching-print.dlg-mode { padding: 0 !important; } }
+
+/* --- D28-02 (P1, Stopp): Unterrichtsmappe auf dem Handy – Einleitung hinter „So funktioniert die Mappe“,
+       Fußleiste: Arbeitsblatt (PDF) ganze Breite, darunter „Mit Klasse teilen“ und „…“ (Lösungsblatt, Neues Blatt, Leeren) --- */
+.ws-intro > summary { display: none; }
+.ws-intro > p { margin-top: 0; }
+@media (max-width: 699px) {
+  .ws-intro > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--blue); font-size: var(--fs-sm); font-weight: 600; cursor: pointer; list-style: none; }
+  .ws-intro > summary::-webkit-details-marker { display: none; }
+  .ws-intro > summary::before { content: 'i'; position: static; inset: auto; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font: 700 12px/1 var(--ui); }
+  .ws-intro[open] > summary { color: var(--label-2); }
+}
+#ws-dialog .ws-bar.is-kompakt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+#ws-dialog .ws-bar.is-kompakt > [data-ws-print='0'] { grid-column: 1 / -1; width: 100%; min-height: var(--btn-h-lg); }
+#ws-dialog .ws-bar.is-kompakt > :is([data-ws-link], [data-ws-alle-stufen]) { width: 100%; }
+.ws-mehr, .tb-mehr { position: relative; }
+:is(.ws-mehr, .tb-mehr) > summary { list-style: none; min-width: var(--btn-h); padding-inline: 14px; font-size: var(--fs-lg); line-height: 1; letter-spacing: 0.05em; }
+:is(.ws-mehr, .tb-mehr) > summary::-webkit-details-marker { display: none; }
+:is(.ws-mehr, .tb-mehr) > summary.button { height: var(--btn-h); }
+.ws-mehr-menu, .tb-mehr-menu {
+  position: absolute;
+  right: 0;
+  z-index: 5;
+  display: grid;
+  gap: 4px;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: var(--r-md);
+  background: var(--glass-solid, var(--canvas));
+  box-shadow: 0 0 0 0.5px var(--hairline), var(--e3);
+}
+.ws-mehr-menu { bottom: calc(100% + 8px); }
+.tb-mehr-menu { top: calc(100% + 8px); }
+:is(.ws-mehr-menu, .tb-mehr-menu) > :is(.button, button) { width: 100%; justify-content: flex-start; text-align: left; min-height: var(--btn-h); border-radius: var(--r-sm); background: transparent; box-shadow: none; }
+:is(.ws-mehr-menu, .tb-mehr-menu) > :is(.button, button):hover { background: var(--fill); }
+.ws-mehr-menu > [data-ws-clear] { order: 9; color: var(--red); }
+
+/* --- D28-03 (P2): keine schwebende „Mappe“ mehr. Computer: in der Kopfzeile; Handy/iPad hoch: Zähler am Reiter „Mehr“ --- */
+.topbar .top-actions > .ws-top { gap: 6px; }
+.ws-top .ws-zahl, .tab-zahl {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: var(--r-pill);
+  background: var(--accent2, var(--blue));
+  color: #fff;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tabbar [data-sheet='more'] { position: relative; }
+.tabbar [data-sheet='more'] > .tab-zahl { position: absolute; top: 2px; left: calc(50% + 6px); box-shadow: 0 0 0 2px var(--glass-solid, var(--canvas)); }
+#more-sheet .sheet-grid > .ws-sheet-btn > .tab-zahl { margin-left: auto; }
+html.is-beamer .tab-zahl { display: none; }
+
+/* --- D28-04 (P2): Merkliste und Verlauf in einer Zeilenform (next-card), ohne Cover-Karte und ohne 21-px-Titel --- */
+#main .saved-list { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 861px) { #main .saved-list { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); } }
+#main .saved-row > .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+#main .saved-row > b { font-size: var(--fs-base); font-weight: 650; }
+#main .saved-row > small { font-size: var(--fs-xs); }
+#main .history-list.saved-list { margin-top: 12px; }
+
+/* --- D28-05 (P2): iPhone quer – Lesetext und Aufgaben untereinander, ein Scrollweg; Aufgabenleiste nicht über dem Feld --- */
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 999px) {
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text { grid-template-columns: minmax(0, 1fr); }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout:is(.lay-text, .lay-regel) > .l-side { position: static; max-height: none; overflow: visible; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page #listening-form > .focus-nav { position: static; }
+  html:not(.is-beamer):not([data-embed]) body.in-uebung .lesson-page .listening-layout.lay-text .auftrag-card { display: block; } /* wie hochkant: Auftrag/Fragen vor dem langen Text */
+}
+
+/* --- D28-06/07 (P2): iPad – Zahlen, Verben und Klassensitzung über die ganze Breite; Verben-Kacheln 3 je Zeile --- */
+@media (min-width: 700px) {
+  #main :is(.vb-card, .nu-card, .kl-bar-wrap) { max-width: none; }
+  #main :is(.ws-seg.vb-band, .ws-seg.nu-level) { max-width: none; display: flex; }
+  #main :is(.ws-seg.vb-band, .ws-seg.nu-level) > button { flex: 1 1 0; min-width: 0; }
+}
+@media (min-width: 700px) and (max-width: 1100px) {
+  #main .vb-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#main .vb-mode-btn small { hyphens: manual; -webkit-hyphens: manual; }
+
+/* --- D28-08 (P2): QR-Fenster – Adresse nur an Trennstellen umbrechen (qr.js setzt <wbr>), Titel nicht doppelt --- */
+.qr-url { margin: 0 0 14px; font-size: var(--fs-xs); line-height: 1.35; opacity: 0.65; word-break: normal; overflow-wrap: normal; hyphens: none; }
+
+/* --- D28-09 (P2): Arbeitsblatt-PDF – laufender Kopf einzeilig, Etikett im Abschnittskopf nie mit „…“ --- */
+#teaching-print .hb-run { align-items: baseline; }
+#teaching-print .hb-run > span { white-space: nowrap; }
+#teaching-print .hb-run > span:first-child { min-width: 0; overflow: hidden; }
+#teaching-print .hb-run > span:last-child { flex: none; }
+#teaching-print .hb.hb-flow .hb-ex-title small { overflow: visible; text-overflow: clip; white-space: normal; }
+
+/* --- D28-10 (P2): Beamer – „Zuerst die Fragen lesen“ zeigt die Fragen ganz --- */
+html.is-beamer .lesson-page .auftrag-q > span { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+
+/* --- D28-11 (P2, Stopp): Wortschatz-Rundenergebnis – Medaille, ein Hauptknopf, darunter zwei Textknöpfe in einer Zeile --- */
+.round-result .session-actions.erg-acts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; justify-items: stretch; }
+.round-result .erg-acts > .button.primary { width: 100%; }
+.round-result .erg-zweit { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; }
+.round-result .session-actions .erg-zweit > .button.quiet { flex: 0 0 auto; width: auto; min-height: var(--btn-h); border-radius: var(--r-pill); padding-block: 0; padding-inline: 10px; font-size: var(--fs-sm); font-weight: 600; color: var(--blue); background: none; box-shadow: none; }
+.round-result .erg-zweit > .button.quiet + .button.quiet::before { content: none; }
+
+/* --- D28-12 (P2): Weblink-Hörübung offline – „Beim Anbieter öffnen“ ruht, Hinweis „Braucht Internet“ --- */
+.lesson-page .link-offline { display: none; }
+html.is-offline .lesson-page .link-offline { display: block; margin-top: 6px; color: var(--orange, #c2410c); font-weight: 600; font-size: var(--fs-xs); text-align: center; }
+html.is-offline .lesson-page a.link-go { opacity: 0.45; pointer-events: none; box-shadow: none; }
+
+/* --- D28-13 (P2): eine Kartenschwelle – Karten aus dem --lift-System auf --e2 (= --r3-depth im daje-Stil) --- */
+:root[data-skin='daje'] { --e2: var(--r3-depth); }
+@media (prefers-contrast: no-preference) {
+  :root[data-skin='daje'] #main :is(.ws-coll, .lookup-card, .ws-row, .recommendation, .next-card):not(:hover):not(:active),
+  :root[data-skin='daje'] dialog :is(.set-card) { box-shadow: var(--e2); }
+}
+
+/* --- D28-14 (P3): Trainer-Eingabe einheitlich – Prüfen und Tipp in einer Zeile, gleiche Höhe (Wortschatz und Verben) --- */
+.flashcard .answer-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.flashcard .answer-form > :not(.button) { grid-column: 1 / -1; }
+.flashcard .answer-form > .button { margin: 0; width: 100%; min-height: var(--btn-h); }
+.vb-quiz:not(.erg) .vb-actions:has(> [type='submit']) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; }
+.vb-quiz:not(.erg) .vb-actions:has(> [type='submit']) > .button.primary { width: 100%; min-height: var(--btn-h); margin: 0; }
+.vb-quiz:not(.erg) .vb-actions > [data-vb='hint'] { min-height: var(--btn-h); padding: 0 18px; border-radius: var(--r-pill); border: 1.5px solid var(--hairline); background: var(--glass-solid, transparent); color: var(--label); font-weight: 600; font-size: var(--fs-sm); }
+#main .vb-key { font-size: var(--fs-md); }
+
+/* --- D28-15 (P3): Leerzustände ohne Ablagefeld-Optik --- */
+#main .empty.has-ico { background: transparent; border: 0; box-shadow: none; }
+
+/* --- D28-16 (P3): Suchfeld der Suchseite wie das Startfeld (Lupe links, Löschen-× von type=search) --- */
+.su-box { position: relative; align-items: center; }
+.su-box > .ico { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--label-2); pointer-events: none; }
+.su-box > input#su-q { min-height: 52px; padding-left: 46px; border-radius: var(--r-md); }
+
+/* --- D28-17 (P3): Sprachmittlung im Druck – Auftrag in normaler Stärke, fett nur Hervorhebungen („Sprachmittlung:“) --- */
+#teaching-print .hb-auftrag .hb-p { font-weight: 400; }
+#teaching-print .hb-auftrag .hb-p :is(b, strong) { font-weight: 700; }
+
+/* --- D28-19 (P3): offene Aufgabe abgegeben – nur ✓ im Ring (Wort für Bildschirmleser); Medaillen-Text auf der Stufe --- */
+.erg-medal span { font-size: var(--fs-2xs); }
+
+/* --- D28-20 (P3): Textgröße zeigt ihre Größe, Atkinson im Knopf nicht fetter als die anderen Schriften --- */
+:root[data-skin] dialog .pills > .pill[data-set-textsize='normal'] { font-size: var(--fs-sm); }
+:root[data-skin] dialog .pills > .pill[data-set-textsize='gross'] { font-size: 17px; }
+:root[data-skin] dialog .pills > .pill[data-set-textsize='sehrgross'] { font-size: var(--fs-md); }
+:root[data-skin] dialog .pills > .pill[data-font='atkinson'] { font-weight: 450; }
+:root[data-skin] dialog .pills > .pill[data-font='atkinson'][aria-pressed='true'] { font-weight: 600; }
+
+/* --- Stopp-Liste: Sprachmittlung/Kolloquium – langer Auftrag auf dem Handy nach fünf Zeilen eingeklappt --- */
+.lesson-page .auftrag-mehr { display: none; }
+@media (max-width: 699px) {
+  html:not(.is-beamer) .lesson-page .auftrag-card.is-lang:not(.is-offen) .auftrag-p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  html:not(.is-beamer) .lesson-page .auftrag-card.is-lang .auftrag-mehr { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--blue); font: inherit; font-size: var(--fs-sm); font-weight: 650; cursor: pointer; }
+}
+.lesson-page .auftrag-meta:not(:has(span, .auftrag-mehr)) { justify-content: flex-end; }
+
+/* --- Stopp-Liste: Start – „heute n Übungen“ in der Wochenzeile statt als dritte Angabe --- */
+.streak.woche .w-text { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.25; }
+.streak.woche .w-text > .today-ex { display: inline; margin: 0; font-size: inherit; font-weight: 600; text-align: left; color: var(--label-2); }
+
+/* --- Stopp-Liste: Lehrkraft-Übungsseite – Bearbeiten im „…“-Menü, keine Unterzeile --- */
+.teacher-actions > .tb-mehr > summary.button { min-height: var(--btn-h); }
+
+/* --- Stufen-Treue (Messung runde28): Ausreißer auf die Stufen (Schrift, Radius, Knopfhöhe) --- */
+:root[data-skin] .appname > a { font-size: var(--fs-lg); }
+:root[data-skin] .tasks-head > h2 { font-size: var(--fs-lg); }
+:root[data-skin] :is(.tasks-head > span, .session-top > .session-count, .q-options > .oa-zaehler, label.field > span) { font-size: var(--fs-xs); }
+:root[data-skin] .tool-card > p { font-size: var(--fs-sm); }
+:root[data-skin] :is(.reading-card > h3) { font-size: var(--fs-md); }
+@media (min-width: 861px) { :root[data-skin] #main .page-head > p { font-size: var(--fs-base); } }
+:root[data-skin] #main .next-card > b { font-size: var(--fs-base); }
+:root[data-skin] #main .vb-card > h2 { font-size: var(--fs-2xl); }
+:root[data-skin] #main .vb-card > .vb-person { font-size: var(--fs-xl); }
+:root[data-skin] .nav-list > button { border-radius: var(--r-sm); }
+:root[data-skin] .q-head > .q-num { border-radius: var(--r-sm); }
+:root[data-skin] .session > .flashcard { border-radius: var(--r-xl); }
+:root[data-skin] .l-side > .auftrag-card { border-radius: var(--r-lg); }
+:root[data-skin] label.history-toggle { border-radius: var(--r-md); }
+:root[data-skin] .set-skins > .skin-pill { border-radius: var(--r-md); }
+:root[data-skin] :is(label.field > input, label.field > select) { border-radius: var(--r-sm); }
+@media (min-width: 861px) { :root[data-skin] .topbar .top-actions > :is(.top-btn, .button) { min-height: var(--btn-h); } }
+:root[data-skin] #main :is(.ws-seg > button, .vb-chips > .vb-chip, .subchapters > button) { min-height: var(--btn-h); }
+:root[data-skin] dialog .pills > .pill { min-height: var(--btn-h); }
+:root[data-skin] dialog .pills > .pill[data-font] { font-size: var(--fs-sm); }

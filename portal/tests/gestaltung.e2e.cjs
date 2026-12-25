@@ -1250,6 +1250,294 @@ async function step(name, fn) {
     }
   });
 
+  // ---------- Build 29 · Darstellung (D28-01 … D28-21, Stopp-Liste) ----------
+  const MAPPE4 = ['g-daje-202-003', 'g-daje-202-012', 'g-daje-202-020', 'g-it12-scrittura-s1'];
+  const { ctx: ctx29, page: p29 } = await open({ app: 'hoch' });
+  const mappeFuellen = page => page.evaluate(ids => { save('daje-lehrkraft-ok', true); setPortalAudience('teach'); refreshAudience(); ids.forEach(id => { if (!wsAll().includes(id)) wsToggle(id); }); }, MAPPE4);
+
+  await step('Darstellung B29 (D28-01): Druckvorschau in der App unter Statusleiste/Insel (hoch) und neben der Kamera-Aussparung (quer)', async () => {
+    for (const [lage, w, h] of [['hoch', 393, 852], ['quer', 852, 393]]) {
+      const { ctx, page } = await open({ app: lage, viewport: { width: w, height: h } });
+      await mappeFuellen(page);
+      await page.evaluate(() => wsPrint(0));
+      await page.waitForSelector('body.previewing-teaching #teaching-print.dlg-mode .dlg-head');
+      const r = await page.evaluate(() => {
+        const t = document.getElementById('teaching-print');
+        const c = getComputedStyle(t);
+        const links = [...t.querySelectorAll('.dlg-head .dlg-link')].filter(b => b.checkVisibility()).map(b => b.getBoundingClientRect());
+        const prev = getComputedStyle(t.querySelector('.dlg-prev'));
+        return { pt: parseFloat(c.paddingTop), pl: parseFloat(c.paddingLeft), pr: parseFloat(c.paddingRight), top: Math.min(...links.map(b => b.top)), left: Math.min(...links.map(b => b.left)), right: Math.max(...links.map(b => b.right)), pb: parseFloat(prev.paddingBottom), vw: innerWidth };
+      });
+      if (lage === 'hoch') assert.ok(r.pt === 59 && r.top >= 59, 'hoch: Kopf unter der Statusleiste ' + JSON.stringify(r));
+      else assert.ok(r.pl === 59 && r.pr === 59 && r.left >= 59 && r.right <= r.vw - 59, 'quer: Knöpfe unter der Aussparung ' + JSON.stringify(r));
+      assert.ok(r.pb >= 60 + (lage === 'hoch' ? 34 : 21), 'Vorschau unten ohne sicheren Bereich ' + r.pb);
+      // Drucken selbst ohne Innenabstand
+      await page.emulateMedia({ media: 'print' });
+      await page.evaluate(() => document.body.classList.add('printing-teaching'));
+      assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('teaching-print')).paddingTop), '0px', 'Druck mit Abstand');
+      await ctx.close();
+    }
+  });
+
+  await step('Darstellung B29 (D28-02, Stopp): Mappe auf dem iPhone – Einleitung eingeklappt, Fußleiste PDF + Teilen + „…“; am Laptop alles sichtbar', async () => {
+    let { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
+    await mappeFuellen(page);
+    await page.evaluate(() => wsComposer());
+    const sicht = () => page.evaluate(() => [...document.querySelectorAll('#ws-dialog .ws-bar button, #ws-dialog .ws-bar summary')].filter(b => b.checkVisibility()).map(b => b.textContent.trim()));
+    assert.deepEqual(await sicht(), ['Arbeitsblatt (PDF)', 'Mit Klasse teilen', '…']);
+    const r = await page.evaluate(() => {
+      const bar = document.querySelector('#ws-dialog .ws-bar'), pdf = bar.querySelector('[data-ws-print="0"]');
+      const tops = [...bar.querySelectorAll('button, summary')].filter(b => b.checkVisibility()).map(b => Math.round(b.getBoundingClientRect().top));
+      return { intro: document.querySelector('#ws-dialog .ws-intro > p').checkVisibility(), voll: pdf.getBoundingClientRect().width / bar.getBoundingClientRect().width, zeilen: new Set(tops).size };
+    });
+    assert.ok(!r.intro, 'Einleitungsabsatz sichtbar');
+    assert.ok(r.voll > 0.85, 'Arbeitsblatt nicht ganze Breite ' + r.voll);
+    assert.equal(r.zeilen, 2, 'Fußleiste nicht in zwei Zeilen ' + JSON.stringify(r)); // vorher drei Zeilen mit fünf Knöpfen
+    await page.click('#ws-dialog .ws-mehr > summary');
+    assert.deepEqual((await sicht()).slice(3), ['Lösungsblatt', '+ Neues Blatt', 'Alles leeren']);
+    await page.click('#ws-dialog .ws-mehr [data-ws-print="1"]');
+    await page.waitForSelector('body.previewing-teaching #teaching-print.dlg-mode');
+    assert.equal(await page.evaluate(() => docCurrent && docCurrent.solutions), 1, 'Lösungsblatt nicht geöffnet');
+    await page.tap('#ws-dialog .ws-intro > summary').catch(() => {});
+    await ctx.close();
+    ({ ctx, page } = await open({ viewport: { width: 1440, height: 900 } }));
+    await mappeFuellen(page);
+    await page.evaluate(() => wsComposer());
+    assert.equal((await sicht()).length, 5, 'Laptop: nicht alle Knöpfe sichtbar');
+    assert.ok(await page.evaluate(() => document.querySelector('#ws-dialog .ws-intro > p').checkVisibility()), 'Laptop: Einleitung fehlt');
+    await ctx.close();
+  });
+
+  await step('Darstellung B29 (D28-03): keine schwebende „Mappe“ über Inhalt – Laptop in der Kopfzeile, iPhone/iPad hoch als Zähler an „Mehr“', async () => {
+    for (const [w, h, app] of [[1440, 900], [393, 852, 'hoch'], [820, 1180]]) {
+      const { ctx, page } = await open({ app, viewport: { width: w, height: h } });
+      await mappeFuellen(page);
+      await page.evaluate(() => { nav('cils'); window.scrollTo(0, 400); });
+      await page.waitForTimeout(150);
+      const r = await page.evaluate(() => {
+        const fixed = [...document.querySelectorAll('body *')].filter(e => /Mappe/.test(e.textContent) && e.children.length < 4 && getComputedStyle(e).position === 'fixed' && e.checkVisibility() && !e.closest('.tabbar, dialog, .toast, #toast'));
+        const pill = document.getElementById('ws-pill');
+        return { fixed: fixed.map(e => e.className), inTop: !!pill?.closest('.topbar .top-actions'), pillVis: !!pill?.checkVisibility(), zahl: document.querySelector('.tabbar [data-sheet="more"] .tab-zahl')?.textContent || '', tabVis: !!document.querySelector('.tabbar')?.checkVisibility() };
+      });
+      assert.deepEqual(r.fixed, [], `${w}: schwebender Mappe-Knopf`);
+      if (w > 860) assert.ok(r.inTop && r.pillVis, 'Laptop: Mappe nicht in der Kopfzeile ' + JSON.stringify(r));
+      else {
+        assert.ok(r.tabVis && r.zahl === '4', `${w}: Zähler am Reiter „Mehr“ fehlt ` + JSON.stringify(r));
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(300);
+        await page.click('.tabbar [data-sheet="more"]');
+        await page.click('#more-sheet .sheet-grid [data-ws-open]');
+        assert.ok(await page.evaluate(() => document.getElementById('ws-dialog')?.open && !document.getElementById('more-sheet').open), `${w}: „Mappe“ im Mehr-Blatt öffnet die Mappe nicht`);
+      }
+      await ctx.close();
+    }
+  });
+
+  await step('Darstellung B29 (D28-04): Merkliste und Verlauf in einer Zeilenform (gleiche Titelgröße, Überzeile einzeilig, keine Cover-Karte)', async () => {
+    const r = await p29.evaluate(() => {
+      const pr = portalProfile();
+      ['g-daje-202-003', 'g-it12-scrittura-s1', 'it-b1-gov-corri-libera'].forEach(k => pr.favorites.includes('listening:' + k) || pr.favorites.push('listening:' + k));
+      pr.recordHistory = true;
+      pr.history = [{ id: 'g-daje-202-003', at: Date.now() - 6e4 }, { id: 'g-it12-scrittura-s1', at: Date.now() - 864e5 }, { id: 'it-b1-gov-corri-libera', at: Date.now() - 3 * 864e5 }];
+      persistPortal();
+      const mess = v => {
+        nav(v);
+        const rows = [...document.querySelectorAll('#main .saved-row')];
+        return { n: rows.length, fs: [...new Set(rows.map(x => getComputedStyle(x.querySelector('b')).fontSize))], eb: Math.max(...rows.map(x => x.querySelector('.eyebrow').getClientRects().length && x.querySelector('.eyebrow').getBoundingClientRect().height)), cover: document.querySelectorAll('#main .lcard').length, h3: document.querySelectorAll('#main .history-row').length };
+      };
+      return { merk: mess('sammlung'), verl: mess('verlauf') };
+    });
+    assert.ok(r.merk.n >= 3 && r.verl.n === 3, JSON.stringify(r));
+    assert.deepEqual(r.merk.fs, r.verl.fs, 'Titelgröße verschieden ' + JSON.stringify(r));
+    assert.ok(r.merk.eb <= 20 && r.verl.eb <= 20, 'Überzeile bricht um ' + JSON.stringify(r));
+    assert.equal(r.merk.cover + r.verl.h3, 0, 'Cover-Karte bzw. alte Verlaufszeile');
+  });
+
+  await step('Darstellung B29 (D28-05): iPhone quer 852×393 – Lesetext über den Aufgaben, Aufgabenleiste nicht über dem Feld', async () => {
+    const { ctx, page } = await open({ app: 'quer', viewport: { width: 852, height: 393 } });
+    await oeffne(page, 'g-it12-scrittura-s1');
+    const r = await page.evaluate(() => {
+      const s = document.querySelector('.listening-layout > .l-side').getBoundingClientRect(), t = document.querySelector('.listening-layout > .l-tasks').getBoundingClientRect();
+      return { sideBottom: s.bottom, tasksTop: t.top, sw: s.width, tw: t.width, nav: getComputedStyle(document.querySelector('#listening-form > .focus-nav') || document.body).position };
+    });
+    assert.ok(r.tasksTop >= r.sideBottom - 1 && Math.abs(r.sw - r.tw) < 2, 'nicht untereinander ' + JSON.stringify(r));
+    assert.notEqual(r.nav, 'sticky', 'Aufgabenleiste klebt');
+    await ctx.close();
+  });
+
+  await step('Darstellung B29 (D28-06/07): iPad hoch 820 – Zahlen, Verben, Klassensitzung volle Breite; Verben-Kacheln 3 je Zeile ohne Silbentrennung', async () => {
+    const { ctx, page } = await open({ viewport: { width: 820, height: 1180 } });
+    const r = await page.evaluate(() => {
+      const breit = sel => { const e = document.querySelector(sel), pg = e.closest('.page') || document.getElementById('main'); return e.getBoundingClientRect().width / pg.getBoundingClientRect().width; };
+      nav('verben');
+      const vb = { card: breit('#main .vb-card'), band: breit('#main .ws-seg.vb-band'), cols: getComputedStyle(document.querySelector('.vb-modes')).gridTemplateColumns.split(' ').length, hy: getComputedStyle(document.querySelector('.vb-mode-btn small')).hyphens };
+      nav('zahlen');
+      document.querySelector('[data-nu="start"]')?.click();
+      return { vb, nu: breit('#main .nu-card') };
+    });
+    assert.ok(r.vb.card > 0.97 && r.nu > 0.97, 'Karte nicht volle Breite ' + JSON.stringify(r));
+    assert.ok(r.vb.band > 0.97, 'Lernjahr-Segment endet früher ' + JSON.stringify(r));
+    assert.ok(r.vb.cols === 3 && r.vb.hy === 'manual', 'Verben-Kacheln ' + JSON.stringify(r));
+    await ctx.close();
+  });
+
+  await step('Darstellung B29 (D28-08): QR-Fenster – Titel einmal, Adresse nur an / ? = - umbrochen', async () => {
+    const r = await p29.evaluate(() => {
+      nav('start');
+      showQR('it-b1-gov-colletta-alimentare');
+      const u = document.querySelector('#qr-dialog .qr-url'), tn = [];
+      const w = document.createTreeWalker(u, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) tn.push(w.currentNode);
+      let prev = null, prevC = '', brueche = [];
+      for (const n of tn) for (let i = 0; i < n.length; i++) {
+        const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
+        const top = Math.round(r.getBoundingClientRect().top);
+        if (prev !== null && top > prev + 4) brueche.push(prevC);
+        prev = top;
+        prevC = n.data[i];
+      }
+      const sub = document.querySelector('#qr-dialog .qr-sub');
+      return { brueche, lines: brueche.length + 1, sub: sub.checkVisibility(), h2: document.getElementById('qr-title').textContent, subT: sub.textContent };
+    });
+    assert.ok(r.brueche.every(c => '/?=&-'.includes(c)), 'Adresse mitten im Wort umbrochen nach: ' + JSON.stringify(r.brueche));
+    assert.ok(!(r.sub && r.subT === r.h2), 'Titel doppelt');
+    await p29.evaluate(() => document.getElementById('qr-dialog').close());
+  });
+
+  await step('Darstellung B29 (D28-09): Arbeitsblatt – laufender Kopf einzeilig, Etiketten ohne „…“, Mappentitel höchstens zwei Themen', async () => {
+    const { ctx, page } = await open({ viewport: { width: 1440, height: 900 } });
+    await page.evaluate(() => { wsDraft = { title: '', sheets: [[]], rule: false }; wsSave(); });
+    await mappeFuellen(page);
+    const titel = await page.evaluate(() => wsDraft.title);
+    assert.ok((titel.match(/, /g) || []).length <= 1 && / …$/.test(titel), 'Automatischer Titel: ' + titel);
+    await page.evaluate(() => wsPrint(0));
+    await page.waitForSelector('#teaching-print .paper .hb-run');
+    const r = await page.evaluate(() => {
+      const runs = [...document.querySelectorAll('#teaching-print .paper .hb-run')];
+      const zeilen = el => { const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.3; return Math.round(el.getBoundingClientRect().height / lh); };
+      const smalls = [...document.querySelectorAll('#teaching-print .paper .hb-ex-title small')];
+      return {
+        n: runs.length,
+        lines: runs.map(x => [...x.children].map(zeilen)),
+        clip: runs.some(x => [...x.children].some(s => s.scrollWidth > s.clientWidth + 1)),
+        len: runs.map(x => x.firstElementChild.textContent.length),
+        ell: [...runs, ...smalls].some(x => /…$/.test(x.textContent.trim()) && !/ …$/.test(x.textContent.trim())) || smalls.some(s => getComputedStyle(s).textOverflow === 'ellipsis' && s.scrollWidth > s.clientWidth + 1)
+      };
+    });
+    assert.ok(r.n >= 1, 'kein laufender Kopf');
+    assert.ok(r.lines.every(l => l.every(n => n <= 1)), 'laufender Kopf mehrzeilig ' + JSON.stringify(r));
+    assert.ok(!r.clip && r.len.every(n => n <= 60), 'laufender Kopf abgeschnitten/zu lang ' + JSON.stringify(r));
+    assert.ok(!r.ell, 'Etikett endet mit „…“');
+    await ctx.close();
+  });
+
+  await step('Darstellung B29 (D28-10/11/12): Beamer-Fragen ungekürzt; Wortschatz-Ergebnis mit Medaille und einem Hauptknopf; Weblink offline ruhig', async () => {
+    const { ctx, page } = await open({ viewport: { width: 1440, height: 900 } });
+    await page.evaluate(() => { save('daje-lehrkraft-ok', true); setPortalAudience('teach'); refreshAudience(); });
+    await oeffne(page, 'g-it12-scrittura-s1');
+    await page.click('#beamer-open');
+    await page.waitForFunction(() => document.documentElement.classList.contains('is-beamer'));
+    const cut = await page.evaluate(() => [...document.querySelectorAll('.lesson-page .auftrag-q > span')].filter(s => s.checkVisibility()).map(s => s.scrollHeight - s.clientHeight));
+    assert.ok(cut.length && cut.every(d => d <= 1), 'Beamer kürzt Fragen ' + JSON.stringify(cut));
+    await page.click('[data-beamer="end"]').catch(() => page.evaluate(() => document.querySelector('[data-beamer="end"]')?.click()));
+    await page.evaluate(() => { setPortalAudience('learn'); refreshAudience(); nav('lernen'); config.mode = 'cards'; config.count = 5; document.querySelector('[data-action="start"]').click(); for (let i = 0; i < 12; i++) { document.querySelector('[data-action="flip"]')?.click(); document.querySelectorAll('[data-rate]')[i % 2]?.click(); } });
+    const e = await page.evaluate(() => {
+      const acts = document.querySelector('.round-result .session-actions');
+      const zw = [...acts.querySelectorAll('.erg-zweit .button')].map(b => Math.round(b.getBoundingClientRect().top));
+      return { medal: !!document.querySelector('.round-result .erg-medal span'), prim: acts.querySelectorAll('.button.primary').length, zw: zw.length, zeilen: new Set(zw).size };
+    });
+    assert.ok(e.medal && e.prim === 1 && e.zw >= 1 && e.zeilen === 1, 'Rundenergebnis ' + JSON.stringify(e));
+    await ctx.setOffline(true);
+    await page.evaluate(() => { dispatchEvent(new Event('offline')); openListening('it-b1-gov-corri-libera'); });
+    await page.waitForTimeout(200);
+    const o = await page.evaluate(() => ({ pe: getComputedStyle(document.querySelector('a.link-go')).pointerEvents, hint: document.querySelector('.link-offline').checkVisibility() }));
+    assert.ok(o.pe === 'none' && o.hint, 'Weblink offline aktiv ' + JSON.stringify(o));
+    await ctx.setOffline(false);
+    await page.evaluate(() => dispatchEvent(new Event('online')));
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('a.link-go')).pointerEvents), 'auto');
+    await ctx.close();
+  });
+
+  await step('Darstellung B29 (D28-13/14/15/16/19/20): ein Kartenschatten, Prüfen + Tipp in einer Zeile, Leerzustand ohne Rahmen, Suchfeld mit Lupe, „abgegeben“ ohne Wort im Ring, Textgrößen-Vorschau', async () => {
+    const r = await p29.evaluate(async () => {
+      const out = {};
+      nav('lernen');
+      out.sh = [getComputedStyle(document.querySelector('#main .recommendation') || document.body).boxShadow, getComputedStyle(document.querySelector('#main .panel') || document.body).boxShadow];
+      const reihe = form => { const b = [...form.querySelectorAll(':scope > .button, :scope > [data-vb="hint"]')].map(x => x.getBoundingClientRect()); return { n: b.length, tops: new Set(b.map(x => Math.round(x.top))).size, hs: new Set(b.map(x => Math.round(x.height))).size }; };
+      config.mode = 'write'; document.querySelector('[data-action="start"]').click();
+      out.vok = reihe(document.querySelector('.answer-form'));
+      VB_STATE.mode = 'quiz'; nav('verben'); document.querySelector('[data-vb="quiz-start"]')?.click();
+      out.vb = reihe(document.querySelector('.vb-actions'));
+      out.key = getComputedStyle(document.querySelector('.vb-key')).fontSize;
+      const pr = portalProfile(); pr.history = []; persistPortal(); nav('verlauf');
+      const em = getComputedStyle(document.querySelector('#main .empty'));
+      out.empty = em.borderTopStyle + ' ' + em.borderTopWidth;
+      nav('suche');
+      const i = document.getElementById('su-q');
+      out.su = { ico: !!document.querySelector('.su-box > svg.ico'), pl: parseFloat(getComputedStyle(i).paddingLeft), type: i.type };
+      openSettings();
+      out.ts = [...document.querySelectorAll('dialog[open] [data-set-textsize]')].map(b => parseFloat(getComputedStyle(b).fontSize));
+      document.querySelector('dialog[open]').close();
+      return out;
+    });
+    assert.equal(r.sh[0], r.sh[1], 'zwei Kartenschatten ' + JSON.stringify(r.sh));
+    for (const k of ['vok', 'vb']) assert.ok(r[k].n === 2 && r[k].tops === 1 && r[k].hs === 1, k + ': Prüfen/Tipp nicht in einer Zeile ' + JSON.stringify(r[k]));
+    assert.equal(r.key, '19px');
+    assert.ok(/none|0px/.test(r.empty), 'Leerzustand gerahmt ' + r.empty);
+    assert.ok(r.su.ico && r.su.pl >= 40 && r.su.type === 'search', 'Suchfeld ' + JSON.stringify(r.su));
+    assert.ok(r.ts.length === 3 && r.ts[0] < r.ts[1] && r.ts[1] < r.ts[2], 'Textgrößen ohne Vorschau ' + JSON.stringify(r.ts));
+    await oeffne(p29, 'g-it12-scrittura-s1');
+    await p29.evaluate(() => { const f = document.getElementById('listening-form'); f.querySelectorAll('textarea').forEach(t => { t.value = Array(80).fill('parola').join(' '); t.dispatchEvent(new Event('input', { bubbles: true })); }); f.querySelector('[type=submit]').click(); });
+    await p29.waitForSelector('.result-score.is-abgegeben');
+    const a = await p29.evaluate(() => { const s = document.querySelector('.result-score.is-abgegeben'); return { txt: s.textContent.replace(/\s+/g, ' ').trim(), vis: [...s.children].filter(c => c.checkVisibility() && c.getBoundingClientRect().width > 2).map(c => c.textContent) }; });
+    assert.ok(a.txt === '✓abgegeben' || a.txt === '✓ abgegeben', a.txt);
+    assert.deepEqual(a.vis, ['✓'], 'Wort im Ring sichtbar');
+  });
+
+  await step('Darstellung B29 (Stopp-Liste): Sprachmittlung – Auftrag nach fünf Zeilen eingeklappt, Umfang einmal; Start ohne dritte Angabe; Lehrkraft-Übung mit „…“', async () => {
+    await oeffne(p29, 'g-ecco3-sprachmittlung-m1');
+    const r = await p29.evaluate(() => {
+      const ap = document.querySelector('.auftrag-card .auftrag-p');
+      const lh = parseFloat(getComputedStyle(ap).lineHeight);
+      const zu = Math.round(ap.getBoundingClientRect().height / lh);
+      const umfang = [...document.querySelectorAll('.auftrag-meta, .auftrag-ref')].filter(e => e.checkVisibility()).map(e => e.textContent).join(' ');
+      document.querySelector('[data-auftrag-mehr]').click();
+      const auf = Math.round(ap.getBoundingClientRect().height / lh);
+      return { zu, auf, umfang, btn: document.querySelector('[data-auftrag-mehr]').getAttribute('aria-expanded') };
+    });
+    assert.ok(r.zu <= 5 && r.auf > 5 && r.btn === 'true', 'Auftrag nicht eingeklappt ' + JSON.stringify(r));
+    assert.doesNotMatch(r.umfang, /Wörter/, 'Umfang doppelt: ' + r.umfang);
+    const s = await p29.evaluate(() => {
+      localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: 8 }));
+      const d = new Date().toISOString().slice(0, 10);
+      nav('start');
+      const side = document.querySelector('.today-side');
+      return side ? { kinder: [...side.children].filter(c => c.checkVisibility()).length, ex: !!side.querySelector('.today-ex') && !!side.querySelector('.streak.woche .today-ex') === !!side.querySelector('.streak.woche') } : null;
+    });
+    if (s) assert.ok(s.kinder <= 2 && s.ex, 'Start: drei Angaben neben dem Ring ' + JSON.stringify(s));
+    const { ctx, page } = await open({ viewport: { width: 1440, height: 900 } });
+    await page.evaluate(() => { save('daje-lehrkraft-ok', true); setPortalAudience('teach'); refreshAudience(); });
+    await oeffne(page, 'g-it13-kolloquium-m1');
+    const t = await page.evaluate(() => ({ vis: [...document.querySelectorAll('.teacher-actions > .button, .teacher-actions > button')].filter(b => b.checkVisibility()).length, edit: !!document.querySelector('.teacher-actions .tb-mehr [data-ed-copy], .teacher-actions .tb-mehr [data-ed-edit]'), key: document.querySelector('.teacher-actions [data-portal="toggle-key"]').checkVisibility() }));
+    assert.ok(t.edit && t.key && t.vis <= 5, 'Lehrkraft-Kasten ' + JSON.stringify(t));
+    await ctx.close();
+  });
+
+  await step('Darstellung B29: kein waagerechtes Scrollen auf den geänderten Seiten (393 App, 852 quer, 820, 1440)', async () => {
+    for (const [w, h, app] of [[393, 852, 'hoch'], [852, 393, 'quer'], [820, 1180], [1440, 900]]) {
+      const { ctx, page } = await open({ app, viewport: { width: w, height: h } });
+      await mappeFuellen(page);
+      for (const fn of ["nav('sammlung')", "nav('verlauf')", "nav('suche')", "nav('verben')", "nav('zahlen')", "openListening('g-ecco3-sprachmittlung-m1')", "openListening('g-it12-scrittura-s1')", "openListening('it-b1-gov-corri-libera')"]) {
+        await page.evaluate(fn);
+        await page.waitForTimeout(200);
+        const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        assert.ok(o <= 1, `${w}: ${fn} scrollt seitlich (${o}px)`);
+      }
+      await ctx.close();
+    }
+  });
+  await ctx29.close();
+
   await browser.close();
   server.close();
   if (problems.length) console.log('Seitenfehler:\n  ' + problems.slice(0, 8).join('\n  '));

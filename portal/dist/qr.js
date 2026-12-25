@@ -37,6 +37,8 @@ function qrEntries(x) {
   sib.sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level) || a.title.localeCompare(b.title));
   return sib;
 }
+/* Build 29 (D28-08): Adresse nur an Trennstellen umbrechen (nach / ? = & und am Bindestrich), nie mitten im Wort. */
+const qrUrlHTML = url => esc(url.replace(/^https?:\/\//, '')).replace(/(&amp;|[/?=])/g, '$1<wbr>');
 function showQR(id, pick) {
   const x = findTask(id);
   if (!x) return;
@@ -57,8 +59,8 @@ function showQR(id, pick) {
   d.innerHTML = `<div class="qr-head"><span class="eyebrow">Zum Mitmachen scannen</span><button class="button secondary" data-close="qr-dialog">Schließen</button></div>
   <h2 id="qr-title">${esc(x.seriesTitle || cur.title)}</h2>${tabs}
   <div class="qr-card">${qrSVG(url, 'QR-Code zu ' + cur.title)}</div>
-  <p class="qr-sub">${esc(cur.title)}</p>
-  <p class="qr-url">${esc(url.replace(/^https?:\/\//, ''))}</p>
+  <p class="qr-sub"${(x.seriesTitle || cur.title) === cur.title ? ' hidden' : ''}>${esc(cur.title)}</p>
+  <p class="qr-url">${qrUrlHTML(url)}</p>
   <div class="qr-actions"><button class="button primary" data-qr-copy="${esc(url)}">Link kopieren</button></div>`;
   if (!d.open) d.showModal();
 }
@@ -67,7 +69,8 @@ function showSeriesQR(series, title) {
   const url = qrSeriesURL(series);
   d.querySelector('.qr-card').innerHTML = qrSVG(url, 'QR-Code zur Auswahl aller Stufen');
   d.querySelector('.qr-sub').textContent = 'Alle Stufen zur Auswahl';
-  d.querySelector('.qr-url').textContent = url.replace(/^https?:\/\//, '');
+  d.querySelector('.qr-sub').hidden = false;
+  d.querySelector('.qr-url').innerHTML = qrUrlHTML(url);
   d.querySelector('[data-qr-copy]').dataset.qrCopy = url;
   d.querySelectorAll('[role=tab]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.qrSeries === series)));
 }

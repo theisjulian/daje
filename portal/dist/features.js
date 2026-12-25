@@ -924,7 +924,7 @@ function reviewGrund(x) {
   return `vor ${d} ${d === 1 ? 'Tag' : 'Tagen'} geübt · nochmal sichern`;
 }
 /* Woche statt Serie: an wie vielen der letzten 7 Tage geübt wurde, mit 7 Punkten (wie „Mein Fortschritt“, EMPIRIE W8). */
-function wocheHTML() {
+function wocheHTML(heute = '') {
   const act = activeDays(),
     days = Array.from({ length: 7 }, (_, i) => {
       const d = new Date();
@@ -933,5 +933,5 @@ function wocheHTML() {
     }),
     n = days.filter(Boolean).length;
   if (!n) return '';
-  return `<button class="streak woche" data-nav="fortschritt" aria-label="An ${n} von 7 Tagen geübt"><span class="w7" aria-hidden="true">${days.map(x => `<i${x ? ' class="on"' : ''}></i>`).join('')}</span><span aria-hidden="true">an ${n} von 7 Tagen</span></button>`;
+  return `<button class="streak woche" data-nav="fortschritt" aria-label="An ${n} von 7 Tagen geübt"><span class="w7" aria-hidden="true">${days.map(x => `<i${x ? ' class="on"' : ''}></i>`).join('')}</span><span class="w-text"><span aria-hidden="true">an ${n} von 7 Tagen</span>${heute}</span></button>`;
 }

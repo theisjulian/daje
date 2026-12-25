@@ -4,6 +4,8 @@
  * (CHROMIUM_PATH=<Pfad> nutzt einen vorinstallierten Browser.) Dauer etwa 8 Minuten.
  * OHNE_ALLE=1 überspringt den Durchlauf über alle Pakete, NUR_BEREICHE=1 prüft nur Teil 3 und 4.
  * NUR=id1,id2,… (Build 17): Teil 1 nur für diese Pakete (z. B. die in einer Runde geänderten), auch zusammen mit OHNE_ALLE.
+ * SCHRITT=<Textteil> (Build 29): in Teil 2–4 nur Schritte, deren Name den Text enthält; WDH=n wiederholt jeden davon n-mal
+ *   (Nachweis gegen wackelnde Schritte, z. B. SCHRITT="kurze Paare" WDH=8 OHNE_ALLE=1).
  *
  * 1. Durchlauf über ALLE Hör- und Grammatikpakete: jede Aufgabe hat ein bedienbares Eingabeelement,
  *    die Musterlösung über die Oberfläche eingegeben ergibt die volle Punktzahl, ohne rote Markierung,
@@ -44,7 +46,14 @@ function serve() {
 }
 
 const results = [];
+const SCHRITT = process.env.SCHRITT || '';
+const WDH = Math.max(1, +process.env.WDH || 1);
 async function step(name, fn) {
+  if (SCHRITT && !name.includes(SCHRITT)) return;
+  for (let i = 1; i < WDH; i++) await step1(name + ' [' + i + '/' + WDH + ']', fn);
+  return step1(name + (WDH > 1 ? ' [' + WDH + '/' + WDH + ']' : ''), fn);
+}
+async function step1(name, fn) {
   const t = Date.now();
   try {
     await fn();
@@ -778,6 +787,11 @@ const submit = async (page, how) => {
       });
     const oeffne = async (page, id) => {
       const url = base + '?hoeren=' + encodeURIComponent(id);
+      // Build 29 (wackelnder Schritt „kurze Paare“, etwa jeder vierte Lauf „0 !== 1“): Ein eben geschlossenes Fenster (hier das
+      // Kartenblatt des Schritts davor, per Esc) nimmt seinen Verlaufseintrag per history.back() zurück (verlauf.js, setTimeout 0).
+      // Kam page.goto dazwischen, lief die Seite danach auf die vorige Übung zurück – #q-… fehlte. Erst navigieren, wenn kein
+      // Fenster mehr offen und der Fenster-Eintrag aus dem Verlauf genommen ist (nachgestellt: scratchpad b29-darstellung/race.cjs).
+      await page.waitForFunction(() => !document.querySelector('dialog[open]') && !(history.state && history.state.d), null, { timeout: 5000 });
       await page.goto(url, { waitUntil: 'networkidle' }).catch(async e => {
         if (!/ERR_ABORTED/.test(e.message)) throw e;
         await page.waitForTimeout(300); // die Seite hat sich selbst neu geladen: noch einmal
@@ -790,6 +804,8 @@ const submit = async (page, how) => {
         renderListening();
       });
       await page.waitForTimeout(120);
+      // dieselbe Übung, die angefordert wurde (kein späteres Zurückspringen)
+      await page.waitForFunction(id => new URLSearchParams(location.search).get('hoeren') === id && !!document.querySelector('#listening-form fieldset.q'), id, { timeout: 5000 });
       return page.evaluate(id => findTask(id), id);
     };
     const voll = async (page, x, how = 'tap') => {

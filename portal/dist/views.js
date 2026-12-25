@@ -628,8 +628,12 @@ function learnerHome(list, p) {
           ? ''
           : `<div class="today-side">
         <button class="today-ring${doneToday >= goal ? ' is-done' : ''}" data-nav="fortschritt" style="--p:${percent}" aria-label="Tagesziel: ${doneToday} von ${goal} Wörtern"><b>${doneToday >= goal ? '<span class="ring-ok" aria-hidden="true">✓</span>' : ''}${doneToday}</b> <small>${doneToday >= goal ? 'heute' : `von ${goal} Wörtern`}</small></button>
-        ${exToday ? `<span class="today-ex">heute ${plural(exToday, 'Übung', 'Übungen')}</span>` : ''}
-        ${typeof wocheHTML === 'function' ? wocheHTML() : ''}
+        ${(() => {
+          // Build 29 (Stopp-Liste Start): „heute n Übungen“ steht in der Wochenzeile statt als eigene dritte Angabe neben dem Ring
+          const ex = exToday ? `<span class="today-ex">heute ${plural(exToday, 'Übung', 'Übungen')}</span>` : '';
+          const w = typeof wocheHTML === 'function' ? wocheHTML(ex) : '';
+          return w || ex;
+        })()}
       </div>`
       }
     </section>
@@ -822,7 +826,7 @@ function playerHTML(x) {
     const host = (() => { try { return new URL(x.media.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
     // Build 24 (S23-11): Dauer aus der Beschreibung („(ca. 1,5 Minuten)“) als Chip; in der iOS-App ein Satz, wie man zurückkommt
     const dauer = /\(ca\. ([\d,–-]+) Minuten\)/.exec(x.description || '');
-    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}</p>${dauer ? `<span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : ''}</div></div><a class="button primary large" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-app-hinweis">Öffnet Safari · zurück oben links „◀ daje“</p><p class="player-note">Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
+    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}</p>${dauer ? `<span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : ''}</div></div><a class="button primary large link-go" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-offline">Braucht Internet</p><p class="player-note link-app-hinweis">Öffnet Safari · zurück oben links „◀ daje“</p><p class="player-note">Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
   }
   if (x.media.type === 'film') {
     return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Film${x.media.year ? ' · ' + x.media.year : ''}</span><b>${esc(x.media.title)}</b>${x.media.scene ? `<p>${esc(x.media.scene)}</p>` : ''}</div></div><p class="player-note">Die Szene zeigt deine Lehrkraft im Unterricht. Die Aufgaben kannst du trotzdem schon ansehen und danach lösen.</p>${x.media.trailerVideoId ? `<p class="player-note"><a href="https://www.youtube.com/watch?v=${x.media.trailerVideoId}" target="_blank" rel="noopener">Trailer ansehen</a></p>` : ''}`;
@@ -1293,7 +1297,10 @@ function auftragHTML(x) {
     if (!q) return '';
     const z = wortZiel(q);
     const p = de && q.promptHelp ? q.promptHelp : q.prompt;
-    return `<section class="auftrag-card" aria-labelledby="auftrag-h"><h2 class="eyebrow" id="auftrag-h">Zuerst den Auftrag lesen</h2><div class="auftrag-p" lang="${de && q.promptHelp ? 'de' : esc(x.language)}">${rich(p)}</div><p class="auftrag-meta">${z ? `<span>${z.drittel ? 'Richtwert (etwa ein Drittel des Textes)' : 'Umfang'}: ${z.min === z.max ? 'ca. ' + z.min : z.min + '–' + z.max} Wörter</span>` : ''}<a class="auftrag-go" href="#q-${esc(q.id)}" data-auftrag-q="${x.questions.indexOf(q)}">Zum Antwortfeld</a></p>${q.promptHelp && !de ? helpToggleHTML(q.promptHelp) : ''}</section>`;
+    // Build 29 (Stopp-Liste Sprachmittlung/Kolloquium): langer Auftrag auf dem Handy nach fünf Zeilen eingeklappt („Ganzen Auftrag lesen“);
+    // der Umfang steht nur noch am Antwortfeld (Verweis und Wortzähler) – hier nur der besondere Richtwert „ein Drittel des Textes“.
+    const lang = plainRich(visibleText(p)).length > 300;
+    return `<section class="auftrag-card${lang ? ' is-lang' : ''}" aria-labelledby="auftrag-h"><h2 class="eyebrow" id="auftrag-h">Zuerst den Auftrag lesen</h2><div class="auftrag-p" id="auftrag-p" lang="${de && q.promptHelp ? 'de' : esc(x.language)}">${rich(p)}</div><p class="auftrag-meta">${z && z.drittel ? `<span>Richtwert (etwa ein Drittel des Textes): ${z.min === z.max ? 'ca. ' + z.min : z.min + '–' + z.max} Wörter</span>` : ''}${lang ? '<button type="button" class="auftrag-mehr" data-auftrag-mehr aria-controls="auftrag-p" aria-expanded="false">Ganzen Auftrag lesen</button>' : ''}<a class="auftrag-go" href="#q-${esc(q.id)}" data-auftrag-q="${x.questions.indexOf(q)}">Zum Antwortfeld</a></p>${q.promptHelp && !de ? helpToggleHTML(q.promptHelp) : ''}</section>`;
   }
   const qs = x.questions;
   if (qs.length < 2) return '';
@@ -1420,9 +1427,17 @@ document.addEventListener('click', e => {
     return;
   }
   // Build 15 (L15-10): „Ganzer Auftrag“ in der Aufgabe springt zur Auftragskarte oben (kein Hash-Wechsel)
+  const mehr = e.target.closest?.('[data-auftrag-mehr]');
+  if (mehr) {
+    const offen = mehr.closest('.auftrag-card').classList.toggle('is-offen');
+    mehr.setAttribute('aria-expanded', String(offen));
+    mehr.textContent = offen ? 'Auftrag einklappen' : 'Ganzen Auftrag lesen';
+    return;
+  }
   if (e.target.closest?.('[data-auftrag-oben]')) {
     e.preventDefault();
     const card = document.querySelector('.lesson-page .auftrag-card');
+    if (card?.classList.contains('is-lang') && !card.classList.contains('is-offen')) card.querySelector('[data-auftrag-mehr]')?.click();
     card?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     if (card) card.setAttribute('tabindex', '-1'), card.focus({ preventScroll: true });
     return;
@@ -1703,8 +1718,8 @@ function questionHTML(x, q, index, state) {
   // dann nur ein kurzer Verweis „Auftrag oben · 70–100 Wörter“; wo die Karte fehlt (iPad/Laptop mit Textspalte), bleibt der
   // ganze Auftrag hier (CSS „Build 15 · Lernpfad“).
   const ref = schreibArt(x) === 'sprachmittlung' && q.type === 'open_answer' && x.questions.find(z => z.type === 'open_answer') === q;
-  const zRef = ref ? wortZiel(q) : null;
-  const refHTML = ref ? `<p class="auftrag-ref"><span>Auftrag oben${zRef ? ` · ${zRef.min === zRef.max ? 'ca. ' + zRef.min : zRef.min + '–' + zRef.max} Wörter` : ''}</span> <a href="#auftrag-h" data-auftrag-oben>Ganzer Auftrag</a></p>` : '';
+  // Build 29 (Stopp-Liste): der Umfang steht einmal – im Wortzähler am Feld („0 / 70–100 Wörter“), nicht noch im Verweis
+  const refHTML = ref ? `<p class="auftrag-ref"><span>Auftrag oben</span> <a href="#auftrag-h" data-auftrag-oben>Ganzer Auftrag</a></p>` : '';
   return `<fieldset class="q${index === focusIndex ? ' is-current' : ''}${ref ? ' hat-auftrag' : ''}" id="q-${esc(q.id)}" data-index="${index}"><legend class="sr-only">Frage ${index + 1}: ${deFirst ? `<span lang="de">${esc(q.promptHelp)}</span>` : `<span lang="${esc(x.language)}">${esc(plainRich(q.prompt))}</span>`}</legend>
     <div class="q-head" aria-hidden="true"><span class="q-num">${index + 1}</span><div><div class="q-type">${phase ? `<span class="q-phase">${esc(phase[1])}</span>` : ''}${LISTENING_FORMAT_LABELS[q.type]}</div>${promptHTML}</div></div>${refHTML}
     ${q.promptHelp && !deFirst ? helpToggleHTML(q.promptHelp) : ''}${q.type === 'open_answer' ? key : ''}<div class="q-options">${field}</div>${q.type === 'open_answer' ? '' : key}${feedback}</fieldset>`;
@@ -1995,7 +2010,7 @@ function resultBanner(x, state) {
   const nx = nextInTopic(x);
   // Build 24 (S23-01): auch nach rein offenen Aufgaben (Teil B, Kolloquium, Sprachmittlung) ein nächster Schritt
   if (!r.total)
-    return `<section class="result-banner" role="status"><div class="result-score"><b>✓</b><span>abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p>${offenWeiterHTML(x, nx)}</div></section>`;
+    return `<section class="result-banner" role="status"><div class="result-score is-abgegeben"><b aria-hidden="true">✓</b><span class="sr-only">abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p>${offenWeiterHTML(x, nx)}</div></section>`;
   const gram = x.kind === 'grammar';
   // Build 12 (S12-03): „Schau dir den Merkkasten an“ nur, wenn es zu dieser Übung einen Merkkasten gibt
   const merk = gram ? (x.grammar && grammarRuleOf(x) ? 'Schau dir den Merkkasten noch einmal an. ' : '') : 'Hör noch einmal hin. ';
@@ -2526,7 +2541,7 @@ function renderListening(preview = false) {
       <section class="l-tasks">
         ${
           teacher && !preview
-            ? `<section class="teacher-bar${tbCollapsed() ? ' is-collapsed' : ''}"><div><b>Für den Unterricht</b><span>Aufgabenblatt, Lösungsschlüssel und Link</span><button type="button" class="quiet tb-toggle" data-tb-toggle aria-expanded="${!tbCollapsed()}">${tbCollapsed() ? 'Werkzeuge zeigen' : 'Werkzeuge ausblenden'}</button></div><div class="teacher-actions"><button class="button secondary" data-teaching="${esc(x.id)}">Material und Druck</button>${typeof hwButton === 'function' ? hwButton((gram ? 'g:' : 'l:') + x.id) : ''}${typeof wsButton === 'function' ? wsButton(x.id) : ''}${editorState.items.some(i => edId(i) === x.id) ? `<button class="button secondary" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>` : `<button class="button secondary" data-ed-copy="${esc(x.id)}">Als eigene Übung bearbeiten</button>`}${typeof liveEditButton === 'function' ? liveEditButton(x.id) : ''}<button class="button secondary" data-portal="toggle-key" aria-pressed="${teacherKeyVisible}">${teacherKeyVisible ? 'Lösungen ausblenden' : 'Lösungen einblenden'}</button></div></section>`
+            ? `<section class="teacher-bar${tbCollapsed() ? ' is-collapsed' : ''}"><div><b>Für den Unterricht</b><button type="button" class="quiet tb-toggle" data-tb-toggle aria-expanded="${!tbCollapsed()}">${tbCollapsed() ? 'Werkzeuge zeigen' : 'Werkzeuge ausblenden'}</button></div><div class="teacher-actions"><button class="button secondary" data-teaching="${esc(x.id)}">Material und Druck</button>${typeof hwButton === 'function' ? hwButton((gram ? 'g:' : 'l:') + x.id) : ''}${typeof wsButton === 'function' ? wsButton(x.id) : ''}<button class="button secondary" data-portal="toggle-key" aria-pressed="${teacherKeyVisible}">${teacherKeyVisible ? 'Lösungen ausblenden' : 'Lösungen einblenden'}</button><details class="tb-mehr"><summary class="button secondary" aria-label="Weitere Aktionen">…</summary><div class="tb-mehr-menu">${editorState.items.some(i => edId(i) === x.id) ? `<button class="button secondary" data-ed-edit="${esc(x.id)}">In der Redaktion bearbeiten</button>` : `<button class="button secondary" data-ed-copy="${esc(x.id)}">Als eigene Übung bearbeiten</button>`}${typeof liveEditButton === 'function' ? liveEditButton(x.id) : ''}</div></details></div></section>`
             : ''
         }
         ${teacher && !preview ? teacherNotesHTML(x) : ''}

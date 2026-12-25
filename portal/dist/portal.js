@@ -529,6 +529,14 @@ function ergebnisAbstand() {
   }
   return Math.max(84, exTop, kopf);
 }
+/* Build 29 (D28-04): Merkliste und Verlauf zeigen Übungen in derselben Zeilenform (wie „Als Nächstes“): Überzeile,
+   Titel, eine Zeile darunter (Übung bzw. Datum). Grammatik und Hörübungen gleich, keine große Cover-Karte mehr. */
+function savedRow(x, zeit) {
+  const gram = x.kind === 'grammar';
+  const stufe = gram ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : x.level || '';
+  const sub = [gram ? `<span lang="${x.language}">${esc(x.title)}</span>` : '', zeit ? `<span>${esc(zeit)}</span>` : ''].filter(Boolean).join(' · ');
+  return `<button class="next-card saved-row" data-lesson="${esc(x.id)}"><span class="eyebrow">${gram ? 'Grammatik' : 'Hörverstehen'}${stufe ? ' · ' + esc(stufe) : ''}</span><b lang="${x.language}">${esc(gram ? x.grammar.topicTitle : x.title)}</b>${sub ? `<small>${sub}</small>` : ''}</button>`;
+}
 function favoritePage() {
   const p = portalProfile(),
     items = contentList('listening').filter(x => isFavorite('listening', x.id)),
@@ -536,18 +544,18 @@ function favoritePage() {
     gram = contentList('grammar').filter(x => isFavorite('listening', x.id)),
     vocab = contentList('vocabulary').filter(x => isFavorite('vocabulary', x.id));
   $('main').innerHTML =
-    `<div class="page-title place-head"><h1>${portalAudience === 'teach' ? 'Meine Sammlung' : 'Merkliste'}</h1><p>Alles, was du mit „Merken“ markiert hast.</p></div>${!p.favorites.length ? emptyPortal('Deine Merkliste ist noch leer.', 'Tippe bei einer Übung oder Wortliste auf „Merken“. Du findest sie dann hier wieder.', 'start', 'Etwas zum Üben finden', 'sammlung') : `${gram.length ? `<div class="next-grid">${gram.map(x => `<button class="next-card" data-lesson="${esc(x.id)}"><span class="eyebrow">Grammatik · ${esc(GRAMMAR_LEVELS[x.grammar.difficulty] || '')}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small lang="${x.language}">${esc(x.title)}</small></button>`).join('')}</div>` : ''}<div class="lesson-grid">${items.map(lessonCard).join('')}${isFavorite('vocabulary', 'ecco-piu-1') ? baseVocabCard() : ''}${vocab.map(vocabCard).join('')}</div>${!items.length && !gram.length && !vocab.length && !isFavorite('vocabulary', 'ecco-piu-1') ? '<p class="muted">Gemerkte Inhalte sind in diesem Browser nicht mehr verfügbar. Importierte Inhalte müssen hier ebenfalls vorhanden sein.</p>' : ''}`}`;
+    `<div class="page-title place-head"><h1>${portalAudience === 'teach' ? 'Meine Sammlung' : 'Merkliste'}</h1><p>Alles, was du mit „Merken“ markiert hast.</p></div>${!p.favorites.length ? emptyPortal('Deine Merkliste ist noch leer.', 'Tippe bei einer Übung oder Wortliste auf „Merken“. Du findest sie dann hier wieder.', 'start', 'Etwas zum Üben finden', 'sammlung') : `${gram.length || items.length ? `<div class="next-grid saved-list">${[...gram, ...items].map(x => savedRow(x)).join('')}</div>` : ''}${isFavorite('vocabulary', 'ecco-piu-1') || vocab.length ? `<div class="lesson-grid">${isFavorite('vocabulary', 'ecco-piu-1') ? baseVocabCard() : ''}${vocab.map(vocabCard).join('')}</div>` : ''}${!items.length && !gram.length && !vocab.length && !isFavorite('vocabulary', 'ecco-piu-1') ? '<p class="muted">Gemerkte Inhalte sind in diesem Browser nicht mehr verfügbar. Importierte Inhalte müssen hier ebenfalls vorhanden sein.</p>' : ''}`}`;
 }
 function historyPage() {
   const p = portalProfile(),
     list = [...contentList('listening'), ...contentList('grammar')];
   $('main').innerHTML =
-    `<div class="page-title place-head"><h1>Verlauf</h1><p>Geöffnete Übungen, die zuletzt geöffnete zuerst.</p></div><label class="history-toggle glass"><input id="record-history" type="checkbox" ${p.recordHistory ? 'checked' : ''}> Besuche in diesem Lernprofil merken</label><div class="history-list">${
+    `<div class="page-title place-head"><h1>Verlauf</h1><p>Geöffnete Übungen, die zuletzt geöffnete zuerst.</p></div><label class="history-toggle glass"><input id="record-history" type="checkbox" ${p.recordHistory ? 'checked' : ''}> Besuche in diesem Lernprofil merken</label><div class="history-list next-grid saved-list">${
       p.history
         .map(h => {
           const x = list.find(x => x.id === h.id);
           if (!x) return '';
-          return `<article class="history-row glass"><div><span class="eyebrow">${x.kind === 'grammar' ? 'Grammatik · ' + esc(x.grammar.topicTitle) : 'Hörverstehen · ' + x.level}</span><h3>${esc(x.title)}</h3><small>${new Date(h.at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</small></div><button class="button secondary" data-lesson="${x.id}">Öffnen</button></article>`;
+          return savedRow(x, new Date(h.at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }));
         })
         .join('') ||
       emptyPortal(

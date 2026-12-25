@@ -325,7 +325,7 @@ function home() {
   const total = pool().length,
     eligible = available().length;
   $('main').innerHTML =
-    `<button class="quiet back-link" data-nav="vokabeln">Wortschatz</button><header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Heute üben</h1></header>
+    `<button class="quiet back-link" data-nav="vokabeln">Wortschatz</button><header class="page-head"><h1>Heute üben</h1></header>
  ${recommendationHTML()}<div class="training-layout"><section class="panel glass"><h3>Dein Lernstoff</h3><button class="chapter-choice chapter-row ${config.chapter === 'ciao' ? 'selected' : ''}" data-chapter="ciao" aria-pressed="${config.chapter === 'ciao'}"><span class="chapter-num">Ciao</span><span><b>Die ersten Worte</b><small>Ciao! · ${WORDS.filter(w => w.group === 'ciao').length} Einträge</small></span><span class="chapter-check" aria-hidden="true"></span></button><button class="chapter-choice chapter-row ${config.chapter !== 'ciao' ? 'selected' : ''}" data-chapter="1" aria-pressed="${config.chapter !== 'ciao'}"><span class="chapter-num">1</span><span><b>Benvenuti a Torino</b><small>Unità 1 · ${WORDS.filter(w => w.order > 0).length} Einträge</small></span><span class="chapter-check" aria-hidden="true"></span></button><div class="subchapters" aria-label="Teilkapitel">${[
    ['1', 'Gesamt'],
    ['approccio', 'Approccio'],
@@ -382,7 +382,7 @@ function collection(query = '') {
     $('word-results').innerHTML = results;
     return;
   }
-  $('main').innerHTML = `<div class="page"><button class="quiet back-link" data-nav="vokabeln">Wortschatz</button><header class="page-head"><div class="eyebrow">Wortschatz</div><h1>Wörter nachschlagen</h1><p>${total} Einträge aus ${lists.length} Listen.</p></header><div class="collection-tools"><input class="search" id="word-search" type="search" aria-label="Wortschatz durchsuchen" placeholder="z. B. stazione oder Bahnhof" value="${esc(query)}" autocomplete="off" autocapitalize="none" spellcheck="false"></div><div class="word-list" id="word-results">${results}</div></div>`;
+  $('main').innerHTML = `<div class="page"><button class="quiet back-link" data-nav="vokabeln">Wortschatz</button><header class="page-head"><h1>Wörter nachschlagen</h1><p>${total} Einträge aus ${lists.length} Listen.</p></header><div class="collection-tools"><input class="search" id="word-search" type="search" aria-label="Wortschatz durchsuchen" placeholder="z. B. stazione oder Bahnhof" value="${esc(query)}" autocomplete="off" autocapitalize="none" spellcheck="false"></div><div class="word-list" id="word-results">${results}</div></div>`;
 }
 function progress() {
   progressV2();
@@ -949,7 +949,8 @@ function finish() {
   if (newN && !written) {
     // Erste Begegnung mit neuen Wörtern: sachlich zählen statt „auf Anhieb“ bewerten (LP-7); Medaille nur für Wiederholtes
     const h = newN === 1 ? '1 neues Wort kennengelernt' : newN + ' neue Wörter kennengelernt';
-    head = knownWords.length ? `${ergebnisMedaille(knownGood, knownWords.length)}<h1>${h}</h1>` : `<div class="erg-new" aria-hidden="true">${newN}</div><h1>${h}</h1>`;
+    // Build 29 (D28-11): auch hier die Medaille „x von n“ (wie Grammatik, Zahlen, Verben) statt einer Zahl ohne Bezug
+    head = knownWords.length ? `${ergebnisMedaille(knownGood, knownWords.length)}<h1>${h}</h1>` : `${ergebnisMedaille(Math.max(0, n - needN), n)}<h1>${h}</h1>`;
     sub = knownWords.length
       ? knownWords.length === 1
         ? knownGood
@@ -984,7 +985,7 @@ function finish() {
   // Tagesziel in dieser Runde erreicht: als Teil der Ergebnis-Karte statt als Meldung über den Knöpfen (S9-06)
   const goal = s.goalHit ? `<p class="erg-goal">Tagesziel geschafft</p>` : '';
   $('main').innerHTML =
-    `<section class="round-result erg glass" style="border-radius:26px" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${goal}${head}${sub ? `<p class="muted">${sub}</p>` : ''}${ganzHTML}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Tipp: Es kommt bald wieder.' : s.assisted + ' Wörter mit Tipp: Sie kommen bald wieder.'}</p>` : ''}${need}<div class="session-actions">${acts.map(([a, t], i) => `<button class="button ${i ? 'secondary' : 'primary'}" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result erg glass" style="border-radius:var(--r-xl, 28px)" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${goal}${head}${sub ? `<p class="muted">${sub}</p>` : ''}${ganzHTML}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Tipp: Es kommt bald wieder.' : s.assisted + ' Wörter mit Tipp: Sie kommen bald wieder.'}</p>` : ''}${need}<div class="session-actions erg-acts">${acts.length > 1 ? `<button class="button primary" ${acts[0][0]}>${acts[0][1]}</button><div class="erg-zweit">${acts.slice(1).map(([a, t]) => `<button class="button quiet" ${a}>${t}</button>`).join('')}</div>` : acts.map(([a, t]) => `<button class="button primary" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 document.addEventListener('click', e => {
