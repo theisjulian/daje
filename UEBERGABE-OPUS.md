@@ -2004,6 +2004,9 @@ Zeile**; eingetragen und falsch: „→ Lösung“ unter der Zeile. Der Lösungs
 dann je Druck die nächste Lösung; nach der letzten → nächste Übung der Mappe (ohne Mappe: Ansage „Alle n Lösungen sind aufgedeckt.“).
 Bild↑: letzte Lösung verdecken, davor vorige Übung – eine schon verglichene Übung erscheint dann **ganz aufgedeckt** (wie „zurück“ in
 Folien). N/P und ‹ › springen weiter direkt zwischen den Übungen. Tastenkürzel-Hilfe erklärt es je nach Lage.
+Lesen geht vor: steht die erste Stelle noch unter dem Bildschirm (Lesetext, Worterklärungen), blättert Bild↓ erst eine Seite weiter;
+sind ohne Mappe alle Lösungen auf, blättert Bild↓ bis zum Seitenende und sagt erst dann „Alle n Lösungen sind aufgedeckt.“
+(`lehrkraft.e2e` B24 L23-01 „Bild ab erreicht die Worterklärungen“). Der Sprung zur Aufgabe hält die Leiste nur bis `scrollend` sichtbar.
 
 **P2-2** Hörübungen am Beamer ohne „Arbeitsfassung … Redaktion“ und „← Alle Hörübungen“ (`.draftbar`, `.back-link` am Beamer aus).
 **P2-3** Unsichtbare Leiste auf Touch-Geräten: `pointer-events: none` (nur `hover: none`); ein Tipp in ihren Bereich holt sie zurück und
@@ -2026,7 +2029,7 @@ Nebenbei: doppelte Zeile „In 11ª classe gerundio composto …“ in der Regel
 Zeile (`hbSaetze`, `hbHead`). **P3-7** Lange korrigierte Eingabe endet sichtbar mit „…“ (statt hart abgeschnitten).
 **P3-8 offen:** Wortschatztest „test-de“ (DE vorgegeben, IT schreiben) – unverändert, Entscheidung des Inhabers.
 
-**i18n:** `werkzeuge/i18n/rows_b40.py` (7 Zeilen). **Tests:** `portal/tests/nachpruefung40.e2e.cjs` (22 Schritte; `pruefen.py --browser`,
+**i18n:** `werkzeuge/i18n/rows_b40.py` (7 Zeilen). **Tests:** `portal/tests/nachpruefung40.e2e.cjs` (23 Schritte; `pruefen.py --browser`,
 `npm run test:nachpruefung40`, CI-Workflow); `beamer36.e2e` V2 an Bild↓-Ablauf angepasst; `korrektur22.test`/`nacharbeit39.test` an
 neue Aufträge; `gestaltung.e2e` B10 misst das erste sichtbare Bedienelement (Zurück-Link am Beamer aus).
 Nebenbei (Chromium 161): Startseite ohne Konto bei 820 px – „Mehr dazu“ rutschte in der Zeile „Klassensitzungen“ in eine zweite Reihe

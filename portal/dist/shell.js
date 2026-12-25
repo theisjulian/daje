@@ -586,9 +586,11 @@ document.addEventListener('keydown', e => {
   let ruhY = 0,
     sprungBis = 0;
   // Build 40: Der Sprung zur Aufgabe (Beamer an, andere Übung) ist kein Lesen nach unten – die Leiste bleibt dabei sichtbar
+  // Ende: sobald der Sprung fertig gescrollt hat (scrollend), sonst spätestens nach 500 ms
   window.bmSprung = () => {
     sprungBis = performance.now() + 500;
     bar?.classList.remove('bm-ruhig');
+    addEventListener('scrollend', () => (sprungBis = 0), { once: true });
   };
   addEventListener(
     'scroll',

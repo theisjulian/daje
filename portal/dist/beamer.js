@@ -779,9 +779,20 @@
      Ohne Vergleichen bleiben alle Knöpfe, wie sie sind (Leertaste löst aus, Pfeile wandern in der Leiste). */
   const FELD = 'input, textarea, select, [contenteditable="true"], [contenteditable=""]';
   // Presenter (Bild↓): erst Vergleichen starten und Stelle 1 zeigen, dann Stelle für Stelle, danach die nächste Übung
+  // Presenter wie beim Lesen: steht die nächste verdeckte Stelle noch unter dem Bildschirm (langer Lesetext, Worterklärungen
+  // davor), blättert Bild↓ erst die Seite weiter; aufgedeckt wird, sobald die Stelle im Bild ist.
+  function nochLesen(x) {
+    if (vglAktiv(x)) return false;
+    const s = stellen(x)[0];
+    const el = s && (s.el || s.fs);
+    if (!el) return false;
+    const unten = document.documentElement.scrollHeight - innerHeight - scrollY > 2;
+    return unten && el.getBoundingClientRect().top > innerHeight * 0.85;
+  }
   function weiter() {
     const x = aufgabe();
     if (x) {
+      if (nochLesen(x) && (!erledigt.has(x.id) || !folgePos() || zurSitzung())) return 'lesen';
       // In der Stundenfolge gilt eine fertig verglichene Übung als erledigt (Bild↓ geht weiter); ohne Folge beginnt das
       // Vergleichen von vorn.
       if (!vglAktiv(x) && stellen(x).length && (!erledigt.has(x.id) || !folgePos() || zurSitzung())) {
@@ -859,7 +870,11 @@
       }
       if (k === 'PageDown') {
         if (menuAuf) menue(false);
-        if (weiter()) return stop();
+        const w = weiter();
+        if (w === 'lesen') return stop(), scrollBy(0, Math.round(innerHeight * 0.8)); // eine Bildschirmseite weiter (auch aus einem Feld)
+        if (w) return stop();
+        // alles aufgedeckt, keine weitere Übung: erst zu Ende blättern, dann ansagen
+        if (an && document.documentElement.scrollHeight - innerHeight - scrollY > 2) return stop(), scrollBy(0, Math.round(innerHeight * 0.8));
         if (an) return stop(), ansage(`Alle ${stellen(x).length} Lösungen sind aufgedeckt.`);
         return;
       }

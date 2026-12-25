@@ -289,11 +289,30 @@ const HOER = 'it-a2-conoscere-italia'; // Hörübung (Arbeitsfassung)
     await oeffnen(p, M1);
     await p.keyboard.press('PageDown');
     assert.equal(await auf(p), 1);
-    for (let i = 0; i < 8; i++) await p.keyboard.press('PageDown');
+    for (let i = 0; i < 7; i++) await p.keyboard.press('PageDown');
     assert.equal(await auf(p), 8);
+    // danach blättert Bild↓ bis zum Seitenende, dort Ansage statt Sprung
+    for (let i = 0; i < 12; i++) await p.keyboard.press('PageDown');
+    assert.ok(await p.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY <= 2), 'nicht bis zum Seitenende geblättert');
     assert.match(await p.textContent('#bm-live'), /Alle 8 Lösungen sind aufgedeckt/);
     await p.keyboard.press('PageUp');
     assert.equal(await auf(p), 7);
+    await ctx.close();
+  });
+  await step('P2-1 Lesetext: Bild↓ blättert erst die Seite (Text, Worterklärungen), deckt erst auf, wenn die erste Stelle im Bild ist', async () => {
+    const { ctx, page: p } = await fresh({ viewport: { width: 1280, height: 720 } });
+    const id = await p.evaluate(() => contentList('listening').concat(contentList('grammar')).find(x => x.reading && (x.reading.text || '').length > 1500 && (x.questions || []).length).id);
+    await p.evaluate(i => openListening(i, false), id);
+    await beamerAn(p);
+    await p.waitForTimeout(300);
+    await p.evaluate(() => scrollTo(0, 0));
+    const y0 = await p.evaluate(() => scrollY);
+    await p.keyboard.press('PageDown');
+    assert.equal(await auf(p), null, 'Bild↓ startet Vergleichen, obwohl die erste Stelle noch nicht im Bild ist');
+    assert.ok((await p.evaluate(() => scrollY)) > y0, 'Bild↓ blättert nicht');
+    let n = 0;
+    while ((await auf(p)) === null && n++ < 40) await p.keyboard.press('PageDown');
+    assert.equal(await auf(p), 1, 'Vergleichen beginnt nie');
     await ctx.close();
   });
 
