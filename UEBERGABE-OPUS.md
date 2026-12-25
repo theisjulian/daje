@@ -1564,6 +1564,7 @@ Texte: `werkzeuge/i18n/rows_b29darstellung.py` (6 Zeilen). Test: Schritte „Dar
 - **Stopp-Liste:** Sprachmittlung/Kolloquium: Auftrag > 300 Zeichen auf dem Telefon nach 5 Zeilen eingeklappt („Ganzen Auftrag lesen“), Umfang nur noch am Antwortfeld-Zähler
   (`uebung.e2e` angepasst); Start: „heute n Übungen“ in der Wochenzeile; Lehrkraft-Übung: Unterzeile weg, Bearbeiten/Live-Bearbeiten im „…“-Menü (`details.tb-mehr`), Lösungen-Knopf bleibt sichtbar.
 - **Stufen-Treue:** Ausreißer der Messung auf die Stufen gebracht (Schrift `--fs-*`, Radius `--r-*`, Knopfhöhe `--btn-h`), Liste am Blockende; Beamer/Druck ausgenommen.
+- **Tests angepasst:** `e2e.test.cjs` Mappe auf dem Handy über Reiter „Mehr“ → „Mappe“ und „…“ → „+ Neues Blatt“; `uebung.e2e.cjs` Auftrag-Verweis ohne Umfang.
 - **Flaky „393×852 Zuordnen (kurze Paare)“** (`aufgabentypen.e2e.cjs`): Ursache war `verlauf.js` – nach dem Schließen eines Fensters ruft es per `setTimeout(0)` `history.back()`;
   lief das während `page.goto()` des nächsten Schritts, landete die Seite wieder bei der vorigen Übung (Nachstellung: 9/30 falsch, mit Warten 0/30). `oeffne()` wartet jetzt,
   bis kein Fenster offen und `history.state.d` weg ist, und danach, bis `?hoeren=<id>` mit Formular steht. Behauptungen unverändert. Neu: `SCHRITT=` / `WDH=` zum gezielten Wiederholen.

@@ -755,8 +755,14 @@ async function step(name, fn) {
     await pp.click('[data-gr-topic="ecco1-are-presente"]');
     const adds = await pp.$$('[data-ws-add]');
     for (const b of adds.slice(0, 3)) await b.click();
+    // Build 29 (D28-03): auf dem Handy keine schwebende Kapsel mehr – Zähler am Reiter „Mehr“, „Mappe“ im Mehr-Blatt
     assert.match(await pp.textContent('#ws-pill'), /3/);
-    await pp.click('#ws-pill');
+    assert.equal(await pp.textContent('.tabbar [data-sheet="more"] .tab-zahl'), '3');
+    await pp.evaluate(() => window.scrollTo(0, 0)); // Tab-Leiste kommt beim Hochscrollen zurück
+    await pp.waitForFunction(() => !document.body.classList.contains('tb-min'));
+    await pp.click('.tabbar [data-sheet="more"]');
+    await pp.click('#more-sheet [data-ws-open]');
+    await pp.click('#ws-dialog .ws-mehr > summary'); // Build 29 (D28-02): „+ Neues Blatt“ im „…“-Menü
     await pp.click('[data-ws-new]');
     const last = await pp.evaluate(() => wsDraft.sheets[0][2]);
     await pp.selectOption(`[data-ws-to="${last}"]`, '1');
