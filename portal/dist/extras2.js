@@ -229,7 +229,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Merkliste mit Verlauf ---------- */
 function savedSwitch(active) {
-  return `<div class="tseg saved-switch" role="group" aria-label="Ansicht"><button data-saved="sammlung" aria-pressed="${active === 'sammlung'}">Gemerkt</button><button data-saved="verlauf" aria-pressed="${active === 'verlauf'}">Zuletzt geöffnet</button></div>`;
+  return `<div class="tseg saved-switch" role="group" aria-label="Ansicht"><button data-saved="sammlung" aria-pressed="${active === 'sammlung'}">Merkliste</button><button data-saved="verlauf" aria-pressed="${active === 'verlauf'}">Verlauf</button></div>`;
 }
 {
   const favBase = favoritePage,

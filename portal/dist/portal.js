@@ -534,8 +534,19 @@ function ergebnisAbstand() {
 function savedRow(x, zeit) {
   const gram = x.kind === 'grammar';
   const stufe = gram ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : x.level || '';
-  const sub = [gram ? `<span lang="${x.language}">${esc(x.title)}</span>` : '', zeit ? `<span>${esc(zeit)}</span>` : ''].filter(Boolean).join(' · ');
-  return `<button class="next-card saved-row" data-lesson="${esc(x.id)}"><span class="eyebrow">${gram ? 'Grammatik' : 'Hörverstehen'}${stufe ? ' · ' + esc(stufe) : ''}</span><b lang="${x.language}">${esc(gram ? x.grammar.topicTitle : x.title)}</b>${sub ? `<small>${sub}</small>` : ''}</button>`;
+  // Build 31 (R30-14): der Übungstitel ist die Überschrift (zwei Übungen desselben Themas unterscheidbar), das Thema darunter
+  const sub = [gram ? `<span lang="${x.language}">${esc(x.grammar.topicTitle)}</span>` : '', zeit ? `<span>${esc(zeit)}</span>` : ''].filter(Boolean).join(' · ');
+  return `<button class="next-card saved-row" data-lesson="${esc(x.id)}"><span class="eyebrow">${gram ? 'Grammatik' : 'Hörverstehen'}${stufe ? ' · ' + esc(stufe) : ''}</span><b lang="${x.language}">${esc(x.title)}</b>${sub ? `<small>${sub}</small>` : ''}</button>`;
+}
+/* Build 31 (R30-14): „heute, 06:36“, „gestern, 18:10“, sonst Datum und Uhrzeit */
+function zeitRelativ(at, now = new Date()) {
+  const d = new Date(at);
+  const uhr = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  const tag = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((tag(now) - tag(d)) / 864e5);
+  if (diff === 0) return 'heute, ' + uhr;
+  if (diff === 1) return 'gestern, ' + uhr;
+  return d.toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
 }
 function favoritePage() {
   const p = portalProfile(),
@@ -544,7 +555,7 @@ function favoritePage() {
     gram = contentList('grammar').filter(x => isFavorite('listening', x.id)),
     vocab = contentList('vocabulary').filter(x => isFavorite('vocabulary', x.id));
   $('main').innerHTML =
-    `<div class="page-title place-head"><h1>${portalAudience === 'teach' ? 'Meine Sammlung' : 'Merkliste'}</h1><p>Alles, was du mit „Merken“ markiert hast.</p></div>${!p.favorites.length ? emptyPortal('Deine Merkliste ist noch leer.', 'Tippe bei einer Übung oder Wortliste auf „Merken“. Du findest sie dann hier wieder.', 'start', 'Etwas zum Üben finden', 'sammlung') : `${gram.length || items.length ? `<div class="next-grid saved-list">${[...gram, ...items].map(x => savedRow(x)).join('')}</div>` : ''}${isFavorite('vocabulary', 'ecco-piu-1') || vocab.length ? `<div class="lesson-grid">${isFavorite('vocabulary', 'ecco-piu-1') ? baseVocabCard() : ''}${vocab.map(vocabCard).join('')}</div>` : ''}${!items.length && !gram.length && !vocab.length && !isFavorite('vocabulary', 'ecco-piu-1') ? '<p class="muted">Gemerkte Inhalte sind in diesem Browser nicht mehr verfügbar. Importierte Inhalte müssen hier ebenfalls vorhanden sein.</p>' : ''}`}`;
+    `<div class="page-title place-head"><h1>Merkliste</h1><p>Alles, was du mit „Merken“ markiert hast.</p></div>${!p.favorites.length ? emptyPortal('Deine Merkliste ist noch leer.', 'Tippe bei einer Übung oder Wortliste auf „Merken“. Du findest sie dann hier wieder.', 'start', 'Etwas zum Üben finden', 'sammlung') : `${gram.length || items.length ? `<div class="next-grid saved-list">${[...gram, ...items].map(x => savedRow(x)).join('')}</div>` : ''}${isFavorite('vocabulary', 'ecco-piu-1') || vocab.length ? `<div class="lesson-grid">${isFavorite('vocabulary', 'ecco-piu-1') ? baseVocabCard() : ''}${vocab.map(vocabCard).join('')}</div>` : ''}${!items.length && !gram.length && !vocab.length && !isFavorite('vocabulary', 'ecco-piu-1') ? '<p class="muted">Gemerkte Inhalte sind in diesem Browser nicht mehr verfügbar. Importierte Inhalte müssen hier ebenfalls vorhanden sein.</p>' : ''}`}`;
 }
 function historyPage() {
   const p = portalProfile(),
@@ -555,7 +566,7 @@ function historyPage() {
         .map(h => {
           const x = list.find(x => x.id === h.id);
           if (!x) return '';
-          return savedRow(x, new Date(h.at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }));
+          return savedRow(x, zeitRelativ(h.at));
         })
         .join('') ||
       emptyPortal(
@@ -744,9 +755,10 @@ function applyAudienceLabels() {
   const titles = {
     start: teacher ? 'Mein Unterricht' : 'Mein Lernbereich',
     hoeren: teacher ? 'Hörmaterial' : 'Hörverstehen',
-    sammlung: teacher ? 'Meine Sammlung' : 'Merkliste',
-    verlauf: teacher ? 'Zuletzt angesehen' : 'Verlauf',
-    fortschritt: teacher ? 'Lernübersicht' : 'Mein Fortschritt'
+    // Build 31 (R30-10): ein Name je Funktion in beiden Rollen (Seite, Reiter, Mehr-Blatt, Suche)
+    sammlung: 'Merkliste',
+    verlauf: 'Verlauf',
+    fortschritt: 'Mein Fortschritt'
   };
   // Seitenleiste und „Mehr“-Blatt (Handy) mit denselben Namen
   document.querySelectorAll('.nav-list [data-nav], #more-sheet [data-nav]').forEach(b => {
@@ -757,7 +769,7 @@ function applyAudienceLabels() {
     start: teacher ? 'Unterricht' : 'Start',
     hoeren: 'Hören',
     vokabeln: 'Wortschatz',
-    sammlung: teacher ? 'Sammlung' : 'Merkliste'
+    sammlung: 'Merkliste'
   };
   document.querySelectorAll('.tabbar [data-nav]').forEach(b => {
     const label = b.querySelector('.nav-label');

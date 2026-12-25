@@ -122,13 +122,23 @@ function shuffle(a) {
 }
 let toastTimer;
 let toastAt = 0;
-function toast(s) {
+/* Build 31 (R30-02): optional mit einer Aktion, z. B. toast('In der Mappe · 4 Übungen', { label: 'Öffnen', attr: 'data-ws-open' }).
+   Der Knopf ist antippbar (sonst nimmt die Meldung keine Tipps an), die Meldung verschwindet nach 5 s, beim Tippen
+   auf den Knopf, mit Esc und beim Öffnen einer Druckvorschau (R30-13). */
+function toast(s, act) {
   if (typeof uiTranslateText === 'function') {
     const m = String(s).match(/^(Einbett-Code kopiert\. Direktlink:) (.*)$/);
     s = m ? uiTranslateText(m[1]) + ' ' + m[2] : uiTranslateText(String(s));
   }
   const el = $('toast');
-  el.textContent = s;
+  if (act && act.label && act.attr) {
+    const label = typeof uiTranslateText === 'function' ? uiTranslateText(act.label) : act.label;
+    el.innerHTML = `<span class="toast-t">${esc(s)}</span><button type="button" class="toast-act" ${act.attr}="${esc(act.value || '1')}">${esc(label)}</button>`;
+    el.classList.add('has-act');
+  } else {
+    el.textContent = s;
+    el.classList.remove('has-act');
+  }
   toastPlace(el);
   el.hidden = false;
   // Popover (oberste Ebene): bleibt auch über einem gerade geöffneten Fenster sichtbar. Ohne Popover-Unterstützung wie bisher.
@@ -140,13 +150,27 @@ function toast(s) {
   }
   toastAt = Date.now();
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    el.hidden = true;
-    try {
-      if (el.matches(':popover-open')) el.hidePopover();
-    } catch {}
-  }, 4000);
+  toastTimer = setTimeout(toastHide, act ? 5000 : 4000);
 }
+function toastHide() {
+  const el = $('toast');
+  if (!el) return;
+  clearTimeout(toastTimer);
+  el.hidden = true;
+  try {
+    if (el.matches(':popover-open')) el.hidePopover();
+  } catch {}
+}
+document.addEventListener('click', e => {
+  if (e.target.closest?.('#toast .toast-act')) setTimeout(toastHide);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('toast')?.hidden && $('toast')?.classList.contains('has-act')) toastHide();
+});
+// R30-13: Eine offene Meldung liegt nicht über der Druckvorschau.
+addEventListener('DOMContentLoaded', () => {
+  new MutationObserver(() => document.body.classList.contains('previewing-teaching') && !$('toast')?.hidden && toastHide()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+});
 /* Meldung als kleine Kapsel am unteren Rand, immer über den Leisten dort (Tab-Leiste, Korrigieren-Leiste,
    Wortschatz-Auswahl, Klassen- und Beamer-Leiste): misst sie beim Zeigen, verdeckt so nie Kopfzeile oder Logo. */
 function toastPlace(el) {

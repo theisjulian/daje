@@ -1570,3 +1570,33 @@ Texte: `werkzeuge/i18n/rows_b29darstellung.py` (6 Zeilen). Test: Schritte „Dar
   bis kein Fenster offen und `history.state.d` weg ist, und danach, bis `?hoeren=<id>` mit Formular steht. Behauptungen unverändert. Neu: `SCHRITT=` / `WDH=` zum gezielten Wiederholen.
 - **Bewusst gelassen:** Chip-Schatten, Segment-Radien, Höhe der Zurück-Links, `q-help-btn`, Chip „Noch nicht fachlich geprüft“; D28-21 („d“ allein im Intro) ist der gewollte
   gestaffelte Buchstabenaufbau (55 ms je Buchstabe), kein Fehler – Einzelbilder 200–2000 ms geprüft. Lückenliste, Satzlängen-Grenze und Wortkasten-Kontrast (Hotfix) nicht angefasst.
+
+### 7k-b31-lehrkraft · Build 31: Lehrkraft nach Runde 30 (R30-01 … R30-15) (25.12.2026)
+Grundlage: `runde30/nachpruefung.md`. CSS nur im Block „Build 31 · Lehrkraft“ am Ende von `app.css`. Texte: `werkzeuge/i18n/rows_b31lehrkraft.py` (5 Zeilen).
+Test: Schritte „B31 …“ in `portal/tests/lehrkraft.e2e.cjs` (9 Schritte, messbar; `SCHRITT=B31` führt nur sie aus).
+- **R30-01 (P1) Beamer:** Die Übungsspalte war als Rasterelement mit `margin-inline: auto` nur so breit wie ihr Inhalt (576 von 1440 px), Tabellen
+  wurden abgeschnitten. `html.is-beamer .listening-layout { width: 100% }` → 92 % der Breite (1920: 1600 px, Grenze `#main` 1500/zoom).
+  Fortschritt `cb-prog-t` einzeilig ohne Kürzung, `.tbl-wrap` im Beamer ohne eigenes Scrollen. Test: jeder Aufgabentyp (16 + 3-Spalten-Tabelle) × 1280×720/1440×900/1920×1080.
+- **R30-09 Beamer-Sprungziel:** `bmZurAufgabe()` (shell.js) scrollt unter die Leiste (+16 px). Liegt der Übungstitel bzw. „Aufgaben“ nah genug
+  (Aufgabe bleibt in der oberen Bildhälfte), beginnt das Bild mit dem Titel; ein Titelrest oben wird ganz hinausgeschoben. Keine halb angeschnittene Überschrift, kein Text unter der Leiste.
+- **R30-02 Mappe beim Sammeln (Telefon/iPad hoch):** `toast(text, { label, attr })` (app.js) – Meldung mit Knopf; „In der Mappe · n Übungen [Öffnen]“
+  (`wsGesammelt()`, auch „Kern in die Mappe“), 5 s, Esc, Tippen auf „Öffnen“ schließt; `role=status` bleibt. Beim Hinzufügen wird `tb-min` aufgehoben →
+  Zähler am Reiter „Mehr“ sichtbar. Aus Liste und Übung je 1 Tap zur Mappe (vorher 1 Geste + 2 Taps bzw. 3 Taps).
+- **R30-13:** Offene Meldung verschwindet beim Öffnen jeder Druckvorschau (Beobachter auf `body.previewing-teaching`).
+- **R30-03 Mappe (≤ 699 px):** Reihenfolge Kopf → Zusammenfassung → Liste → `details.ws-setup` „Blatt einrichten“ (Verteilen/Differenzieren, Titel,
+  Merkkästen, Schnell zusammenstellen, Frühere Mappen, Einleitung); leere Mappe wie bisher. Ein Scrollbereich (`.ws-sheets` ohne max-height, auch
+  bei ≤ 500 px Höhe), Zeile: Titel (2 Zeilen) + ↑↓✕ rechts, Angaben 2 Zeilen. 393×852: 4 Übungen sichtbar (vorher 0), sehr groß 3 (vorher 0). Computer unverändert.
+- **R30-11:** „Alles leeren“ zuletzt (die alte Regel `#ws-dialog .ws-bar [data-ws-clear] { order: -1 }` gewann), Trennlinie, gleicher Einzug.
+- **R30-04 Sprachmittlung eingeklappt:** `auftragKlemme()` (views.js) misst den Auftrag und klemmt bis zum Ende des Satzes mit dem Umfang
+  (mind. 5 Zeilen; passt fast alles → nicht eingeklappt). Der Umfang steht weiter nur einmal (Build-29-Regel bleibt). Alle 16 langen Aufträge: Umfang
+  eingeklappt sichtbar, normal und sehr groß; Kl. 13 s3 (nur Länge des Ausgangstextes) zeigt den Richtwert in der Meta-Zeile.
+- **R30-05 QR iPhone quer:** ≤ 500 px Höhe zwei Spalten (QR links in Fensterhöhe, rechts Titel mit `titelAmbito()`, Adresse, Knöpfe), kein Scrollen.
+- **R30-06:** Zahl-Abzeichen dunkel `#1b1730` auf `#ff7ac8` (≈ 7:1). **R30-12:** „Mappe“ als Wort am Kopfzeilen-Knopf ab 1280 px.
+- **R30-07/R30-08 (Druck): nicht umgesetzt** – auf Anweisung der Koordination an die eigene Druck-Serie übergeben (dort wird die gesamte PDF-Ausgabe neu gestaltet).
+  Messung für diese Serie: Mappe mit 5 Übungen (003, 012, 020, it12-scrittura-s1, colori-s2) = 6 Seiten Arbeitsblatt und 6 Seiten Lösungsblatt; Ursache: `hbSplitter` (dialog.js) kann
+  einen Lückentext-Absatz ohne Zeilenumbrüche und Musterlösungen (`.hb-sol.hb-model`) nicht teilen → ganze Aufgabe auf die nächste Seite. B.3 im Druck: `hbHead` (hoerblatt.js) nutzt `rich()` statt `promptWahlHTML()`.
+- **R30-10:** Ein Name je Funktion in beiden Rollen: „Merkliste“, „Verlauf“, „Mein Fortschritt“ (Mehr-Blatt, Seitenleiste, Reiter, Seitentitel);
+  Umschalter „Merkliste | Verlauf“ statt „Gemerkt | Zuletzt geöffnet“. „Meine Sammlung“ war dieselbe Funktion (Favoriten) und entfällt.
+- **R30-14:** Merkliste/Verlauf-Zeile: Übungstitel als Überschrift, Thema darunter; Datum `zeitRelativ()` „heute, 06:36“ / „gestern, 18:10“.
+- **R30-15 iPhone quer:** Liegt beim Öffnen einer Seite ein Bedienelement unter der schwebenden Tab-Leiste, startet sie eingeklappt (`tb-min`);
+  Scrollen holt sie wie gewohnt zurück.
