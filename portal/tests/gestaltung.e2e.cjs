@@ -1359,7 +1359,9 @@ async function step(name, fn) {
     ({ ctx, page } = await open({ viewport: { width: 1440, height: 900 } }));
     await mappeFuellen(page);
     await page.evaluate(() => wsComposer());
-    assert.equal((await sicht()).length, 5, 'Laptop: nicht alle Knöpfe sichtbar');
+    // Build 36 (V2): dazu „Am Beamer zeigen“ (nur ab 768 px, nicht auf dem iPhone)
+    assert.equal((await sicht()).length, 6, 'Laptop: nicht alle Knöpfe sichtbar');
+    assert.ok((await sicht()).includes('Am Beamer zeigen'), 'Laptop: „Am Beamer zeigen“ fehlt');
     assert.ok(await page.evaluate(() => document.querySelector('#ws-dialog .ws-intro > p').checkVisibility()), 'Laptop: Einleitung fehlt');
     await ctx.close();
   });

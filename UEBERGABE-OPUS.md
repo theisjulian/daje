@@ -40,6 +40,7 @@ portal/dist/            ← die gesamte App (statisch, kein Build). Nur <script 
   verbs.js              Verbmaschine (VB_DATA [inf, de, gruppe, klasse, overrides] → vbBuild)
   studio.js             Redaktion „Eigene Übungen“: anlegen/bearbeiten (Entwurf in draft, gültiges Paket in payload), Teilen per ?eigene=<z|j+base64url> (deflate-raw), empfangene Pakete in daje-geteilt-v1
   shell.js extras2.js catalog.js instr.js publish.js qr.js   Navigation (Markenzeichen DAJE_MARK), Titelbildsuche/JSON-Bearbeitung, Live stellen (GitHub, nur Betreiber), QR, Anweisungstexte
+  beamer.js             Lehrkraft am Beamer (Build 36, nach gate.js): Vergleichen, Mappe als Stundenfolge, Leiste mit „…“, Wortschatz-Karten
   i18n.js i18n-rows.js i18n-simple.js   UI-Texte (Zeilen [de,it,en,fr,it-simple]); *-simple.js für EN/FR einfach
   listening-data.js review-data.js stock-data.js listening-extra.js   Inhalte (Seeds; stock-data.js GENERIERT)
   app.css               Gestaltung, zusammengeführt aus den früheren 10 Dateien (Abschnittsköpfe zeigen die Herkunft); Reihenfolge zählt
@@ -1771,6 +1772,45 @@ werden bewusst nicht mehr geteilt; letzte Seite eines Kurzschlüssels 18 %).
 
 **Offen (Inhaber).** Italienische Quellen auf allen Blättern mit italienischen Anweisungen (nicht nur CILS) – so gewollt? Zeilen eines
 Lückentexts werden nie geteilt; bei sehr langen Zeilen (ganze Absätze „A — …“) bleibt dadurch auf der Seite davor mehr Platz frei.
+
+### 7k-b36-lehrkraft · Build 36: Lehrkraft am Beamer – Vergleichen, Mappe als Stundenfolge, Wortschatz abfragen (25.12.2026)
+Grundlage: Auftrag der Koordination (Freigabe des Inhabers: Lehrerfunktionen im Klassenzimmer, „absolut ausgefeilt“). Neue Datei
+`portal/dist/beamer.js` (nach `gate.js` in `index.html`; Service Worker nimmt sie automatisch mit). CSS nur im Block
+„Build 36 · Lehrkraft am Beamer“ am Ende von `app.css`. Texte: `werkzeuge/i18n/rows_b36lehrkraft.py` (47 Zeilen; Zahlen als `{n}`).
+Test: `portal/tests/beamer36.e2e.cjs` (27 Schritte; `npm run test:beamer36`, in `pruefen.py --browser` und im Workflow).
+Bewusst **nicht** gebaut: Timer, Zufallsnamen, Lärmampel, Gruppen, Umfragen, Noten.
+
+- **V1/F1 Vergleichen** (ersetzt am Beamer „Lösungen einblenden“ und „Antworten korrigieren“): Knopf „Vergleichen k / n“ (`[data-bm-vgl]`,
+  `aria-pressed`, Taste V). Alle Lösungsstellen sind verdeckt; die Nummer der Lücke ist der Deckel (`.bm-cv.is-nr`), sonst ein „?“ bzw. „Lösung“
+  (Auswahl, Ordnen, Kurzantwort, Musterlösung als ein Schritt). Tippen auf eine Stelle, Leertaste oder → deckt die nächste auf, ← verdeckt die
+  letzte, „Alle zeigen“/A alles, Esc beendet. Bild↓/Bild↑ (Presenter) erst aufdecken/verdecken, danach nächste/vorige Übung der Mappe – auch aus
+  einem Feld heraus (Leertaste im Feld schreibt weiter). Strg/⌘+↵ startet am Beamer das Vergleichen. Getippte Antworten bleiben stehen: richtig
+  leise grün, falsch mit „→ Lösung“, kein rotes ✗, kein Ergebnis-Banner, keine Korrigieren-Leiste am Beamer. Ansage je Schritt in `#bm-live`
+  („Lösung 3 von 8: abbiamo preso“). Alle Typen: Lücken, Auswahl-Lücken, Zuordnen, Ordnen, Kategorisieren (am Beamer immer als Liste, nicht als
+  Körbe – `catModus` in blatt.js), Fehlerkorrektur, Auswahl, Richtig/Falsch, Kurzantwort, offene Antwort, Tabellen, Sprecherzuordnung, Wortwahl.
+  Grundlage sind `bmPartSol`, `bmRight`, `bmShowInline` aus shell.js (`window.bmTeile`). „Lösungen am Beamer“ aus der Sitzungsübersicht öffnet
+  das Vergleichen mit allen Lösungen.
+- **F5 Kein eigener Lernstand im Lehrkraft-Modus** (ohne Klassensitzung/Aufgabenlink): Übungsstand nur bis zum Neuladen, kein „geübt“,
+  keine Wortschatz-Stufen, keine Tagesaktivität (`lessonProgress`, `rateWord`, `rateAssistedWord`, `addActivity`, `mixSeen`/`mixRecognized`).
+  „Zuletzt geöffnet“ bleibt. Offen: Verbmaschine und Zahlen-Trainer zählen weiter (eigene Speicher, nicht angefasst).
+- **V2 Mappe als Stundenfolge:** „Am Beamer zeigen“ in der Mappe (ab 768 px, nicht für Lernende) schließt die Mappe (nichts davon auf der
+  Leinwand), öffnet Übung 1 und den Beamer. Leiste „‹ 2 / 5 ›“, Bild↓/Bild↑ und N/P; Hörübungen öffnen wie sonst. In einer Klassensitzung
+  („Zur Sitzung“) gibt es keine Folge.
+- **V4 dichte Beamer-Ansicht:** kleine Titelzeile über den Aufgaben (`.bm-titel`), Kopf „Aufgaben“/Schritte ausgeblendet, „Auf Deutsch“ als
+  leiser kleiner Knopf; 1920 × 1080: „Domenica sulla neve“ mit Titel und allen 8 Lücken im ersten Bild (Lücken 390…1034 px).
+- **F7 Beamer-Leiste:** sichtbar höchstens „Zur Sitzung“/Folge, „Vergleichen“, „Alle zeigen“, „…“, „Beamer beenden“; im Menü „…“
+  (`#bm-mehr-menu`): Zur Übung, Schrift A−/A+, Dunkle Darstellung, Tastenkürzel. Esc schließt erst das Menü, dann die Hilfe, dann das
+  Vergleichen, dann den Beamer. 1180 × 820, 820 × 1180, 1366 × 1024, 1920 × 1080 ohne Überlappung.
+- **V3 Wortschatz am Beamer abfragen:** „Am Beamer abfragen“ im Wortschatz-Fenster und im Übungsart-Blatt (Lehrkraft, ab 768 px).
+  Vollbild-Karten Italienisch → Deutsch (mit Beispiel), Runden zu 10 in zufälliger Folge, Leertaste/Tippen deckt auf, →/Bild↓ weiter, ←/Bild↑
+  zurück, Ende „10 Wörter wiederholt.“ mit „Noch n“. Keine Bewertung, nichts gespeichert, hell wie der Beamer (eigene Beamer-Wahl „dunkel“ gilt);
+  das Wortschatz-Fenster bleibt darunter offen, der Fokus kehrt zum Knopf zurück.
+- **F6 Startseite ohne Konto:** Klassensitzungen als schmale Zeile am Ende („Anmelden oder registrieren“, „Mehr dazu“), die übrigen Karten
+  je halbe Breite. Schnellweg „Mit Klasse teilen · Link und QR-Code“ (vorher „Klasse starten · QR-Code für die iPads“), Suche entsprechend.
+- **Angepasste Tests:** lehrkraft.e2e (Vergleichen statt Schlüssel, Menü „…“, Startseite), werkzeuge.e2e (A+ im Menü).
+
+**Offen (Inhaber).** Auf echtem iPad/AirPlay und mit einem Presenter (Bild↓/Bild↑) nicht geprüft, nur im Browser nachgestellt.
+Hoher Kontrast: die Lückenfelder am Beamer haben (schon vor Build 36) sehr dicke Rahmen. Verbmaschine/Zahlen zählen im Lehrkraft-Modus weiter.
 
 ### 7k-b38-druck · Build 38: Druck, Runde 6 – alle 25 Befunde des Druck-Reviews runde36 (P1-1 … P3-7) (25.12.2026)
 

@@ -358,6 +358,8 @@
   const gewaehlt = row => row.querySelector('input[type=radio]:checked')?.value || '';
   function catModus(fs, opts) {
     const cats = opts.querySelector('.cat-row').querySelectorAll('.cat-opt').length;
+    // Build 36: am Beamer immer als Liste – jedes Wort mit seinen Körben in einer Zeile, Lösung Wort für Wort sichtbar
+    if (document.documentElement.classList.contains('is-beamer')) return 'liste';
     const w = breite(fs);
     if (w < 420 && fingerSchmal(fs)) return lessonProgress().checked ? 'liste' : 'stapel';
     // Build 12: lange Sätze („Chi lo dice?“) brauchen breitere Körbe, sonst bricht jedes Wort einzeln um → dann Liste
