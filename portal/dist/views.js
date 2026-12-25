@@ -986,28 +986,6 @@ function gapHTML(text, fn) {
 }
 const sameAnswer = (list, v) => list.some(a => TheisContent.sameText(a, v));
 
-/* Leeres Aufgabenblatt für den Druck */
-function printBody(q) {
-  switch (q.type) {
-    case 'single_choice':
-    case 'multiple_choice':
-      return optOrder(q).map(o => `<p>□ ${rich(o.text)}</p>`).join('');
-    case 'true_false':
-      return '<p>□ Richtig &nbsp; □ Falsch</p>';
-    case 'matching': {
-      const right = seededOrder([...q.pairs.map(p => p.right), ...q.distractors], q.id);
-      return `<p>${q.pairs.map((p, i) => `${i + 1}. ${rich(p.left)} → ____`).join('<br>')}</p><p>${right.map((t, i) => `${String.fromCharCode(65 + i)}) ${rich(t)}`).join('<br>')}</p>`;
-    }
-    case 'ordering':
-      return `<p>${seededOrder(q.items, q.id)
-        .map(it => `□ ${rich(it.text)}`)
-        .join('<br>')}</p><p>Reihenfolge: ____ ____ ____</p>`;
-    case 'gap_fill':
-      return `<p>${gapHTML(q.text, () => '________')}</p>`;
-    default:
-      return '<div class="print-lines"></div>';
-  }
-}
 
 /* ---------- Rückmeldung nach dem Korrigieren (Lernende): erst Hinweis, dann Lösung (LP-5, S4) ----------
    Beim ersten Prüfen: richtig/falsch je Lücke, Hinweise (Akzent, ein Buchstabe) und die Erklärung; die Lösung liegt

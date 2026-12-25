@@ -735,7 +735,7 @@ function klSoloHTML(l, p, tasks, res) {
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-kl-solo-off],[data-kl-solo-print]');
   if (!b) return;
-  if (b.hasAttribute('data-kl-solo-print')) return window.print();
+  if (b.hasAttribute('data-kl-solo-print')) return klSoloDruck();
   klSolo = null;
   klDashPage();
 });
@@ -1915,20 +1915,50 @@ function klSchuleDialog() {
     <div class="kl-row-act kl-schule-act"><button type="button" class="button secondary" data-kl-schule-druck>Drucken</button></div>`;
   if (!d.open) d.showModal();
 }
-// Drucken: nur dieses Blatt (eigener Druckbereich, wie die Einzelansicht einer Person)
+/* Build 33 · Druck (WP12): Schulleitungsblatt und Einzelansicht (Elterngespräch) im theis-Druck – dieselbe Vorschau wie die
+   Arbeitsblätter (A4-Seiten, theis-Logo und © 2026 unten, „Seite n von N“, schwarz-weiß, ohne Emoji), mit Drucken/PDF/Word. */
+const klDruckZeile = ([t, b]) => `<li class="kl-dz"><b>${esc(t)}</b><div>${String(b).replace(/\s*\(✋\)/g, ' (Handzeichen)').replace(/✋/g, 'Handzeichen')}</div></li>`;
+function klSchuleDruck() {
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  docCurrent = { kind: 'schule' };
+  const paper = `<div class="hb kl-druck" data-l="de" data-name=""><header class="hb-top"><b>daje · Klassensitzungen</b><span>Information</span></header>
+    <h1>Informationen für Schulleitung und Datenschutz</h1>
+    <ol class="hb-list"><li class="hb-note kl-dz-intro">Was daje bei Klassensitzungen verarbeitet – so, wie es die App heute tut. Keine Rechtsauskunft; bitte mit der Schulleitung bzw. der oder dem Datenschutzbeauftragten klären, ob die Schule daje freigibt.</li>${KL_SCHULE.map(klDruckZeile).join('')}</ol>
+    <footer class="hb-src"><p>Stand: ${esc(new Date().toLocaleDateString('de-DE'))} · ausführlich: uebergabe/DATENSCHUTZ-SCHULE.md · Kontakt: hallo@theisapps.de</p></footer>
+    ${docFooter()}</div>`;
+  dlgShow({ title: 'Schulleitung und Datenschutz', side: dlgBlock('Gestaltung', dlgDesigns()), paper });
+}
 document.addEventListener('click', e => {
   if (!e.target.closest?.('[data-kl-schule-druck]')) return;
-  $('kl-schule-print')?.remove();
-  const el = document.createElement('div');
-  el.id = 'kl-schule-print';
-  el.innerHTML = `<h1>daje · Klassensitzungen: Informationen für Schulleitung und Datenschutz</h1>${klSchuleHTML()}<p class="small">Stand: ${new Date().toLocaleDateString('de-DE')} · ausführlich im Quelltext unter uebergabe/DATENSCHUTZ-SCHULE.md · theis · © 2026</p>`;
-  document.body.append(el);
-  document.body.classList.add('printing-schule');
-  const done = () => {
-    document.body.classList.remove('printing-schule');
-    el.remove();
-    removeEventListener('afterprint', done);
-  };
-  addEventListener('afterprint', done);
-  window.print();
+  klSchuleDruck();
 });
+/* Einzelansicht einer Person drucken: Inhalt der Ansicht (nur diese Person) als Blatt */
+function klSoloDruck() {
+  const v = document.querySelector('#main .kl-solo');
+  if (!v) return window.print();
+  docCurrent = { kind: 'solo' };
+  const name = v.querySelector('.kl-head h1')?.textContent || '';
+  const meta = v.querySelector('.kl-head .eyebrow')?.textContent.replace(/^Einzelansicht · /, '') || '';
+  const sum = v.querySelector('.kl-summary')?.textContent || '';
+  const tasks = [...v.querySelectorAll('.kl-solo-task')]
+    .map(li => {
+      const c = li.cloneNode(true);
+      c.className = 'kl-dt';
+      return c.outerHTML;
+    })
+    .join('');
+  const paper = `<div class="hb kl-druck" data-l="de" data-name=""><header class="hb-top"><b>${esc(meta)}</b><span>Einzelansicht</span></header>
+    <h1>${esc(name)}</h1>
+    <ol class="hb-list"><li class="hb-note kl-dz-intro">${esc(sum)} · Nur diese Person: keine anderen Namen, keine Werte der Klasse, kein Vergleich.</li>${tasks}</ol>
+    <footer class="hb-src"><p>Beobachtete Antworten dieser Sitzung, keine Note und keine Leistungsdiagnose.</p></footer>
+    ${docFooter()}</div>`;
+  dlgShow({ title: name ? 'Einzelansicht · ' + name : 'Einzelansicht', side: dlgBlock('Gestaltung', dlgDesigns()), paper });
+}
+{
+  const relayout = dlgRelayout;
+  dlgRelayout = function () {
+    if (docCurrent && docCurrent.kind === 'schule') return klSchuleDruck();
+    if (docCurrent && docCurrent.kind === 'solo') return klSoloDruck();
+    return relayout.apply(this, arguments);
+  };
+}

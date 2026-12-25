@@ -791,6 +791,83 @@ function printSources(x, L) {
     .filter(Boolean)
     .map(c => (L === 'it' ? SRC_IT.reduce((t, [re, to]) => t.replace(re, to), c) : c.replace(/^Eigene Übung \(daje\)\.?/, 'Übung von daje')));
 }
+/* Build 33 · Druck (WP7): Quellen auf Papier. Unter einem fremden Text steht eine Kurzzeile (Titel, Seite, Lizenz) mit
+   Verweis [n]; am Ende des Dokuments die vollständigen Angaben, nummeriert und ohne Dubletten. Eigene Übungen und Texte
+   von daje bekommen keine eigenen Zeilen, sondern einmal „Übungen: eigene (daje)“. Hinweise zu KI und CILS bleiben. */
+const DQ_T = {
+  it: { h: 'Fonti', text: 'Testo', facts: 'Dati da', full: 'fonte completa', own: 'Esercizi: originali daje.', ownT: 'Esercizi e testi: originali daje.', q: ['«', '»'] },
+  de: { h: 'Quellen', text: 'Text', facts: 'Sachangaben nach', full: 'vollständige Angabe', own: 'Übungen: eigene (daje).', ownT: 'Übungen und Übungstexte: eigene (daje).', q: ['„', '“'] },
+  en: { h: 'Sources', text: 'Text', facts: 'Facts from', full: 'full reference', own: 'Exercises: original (daje).', ownT: 'Exercises and texts: original (daje).', q: ['“', '”'] },
+  fr: { h: 'Sources', text: 'Texte', facts: 'Faits d’après', full: 'référence complète', own: 'Exercices : originaux (daje).', ownT: 'Exercices et textes : originaux (daje).', q: ['« ', ' »'] },
+  es: { h: 'Fuentes', text: 'Texto', facts: 'Datos de', full: 'referencia completa', own: 'Ejercicios: originales (daje).', ownT: 'Ejercicios y textos: originales (daje).', q: ['«', '»'] }
+};
+/* Build 33 · Druck (WP7): vollständige Angabe für Papier ohne Arbeitsvermerke – die Bearbeitungsnotizen der Datenpflege
+   (welche Zeichen vereinheitlicht wurden …) werden zu „Gekürzt und vereinfacht.“ bzw. „Wörtlich, gekürzt.“; Titel, Seite,
+   Version mit Adresse, Abrufdatum, Autorschaft und Lizenz mit Adresse bleiben vollständig. */
+function druckZitat(c) {
+  let v = String(c)
+    .replace(/\s*\(https?:\/\/\S*?action=history\)/g, '') // auch bei Klammern im Titel („Sagra_(festa)“)
+    .replace(/\s*\(nur [^)]*nutzt [^)]*\)/g, '')
+    .replace(/[.;]\s*[Dd]er (?:bearbeitete )?(?:Lese)?[tT]ext(?: in diesem Paket)? steht unter derselben Lizenz(?: \(Weitergabe unter gleichen Bedingungen\))?\./g, '. Bearbeitung unter derselben Lizenz.');
+  v = v.replace(/(^|[.;)]\s)((?:Wörtliche?r?|Bearbeitet|Nach Wikipedia bearbeitet|Apostrophe|Ausgelassen|Aufzählungspunkte|Beispielsätze|Text bearbeitet|Zusammengeführt)\b[\s\S]*?)(?=\s(?:Lizenz:|Gemeinfrei|Bearbeitung unter derselben)|$)/, (m, pre, note) => {
+    const kurz = /vereinfacht/.test(note) ? 'Gekürzt und vereinfacht.' : /[Ww]örtlich/.test(note) ? 'Wörtlich, gekürzt.' : 'Bearbeitet.';
+    return pre + kurz;
+  });
+  // Satzzeichen-Vermerk der Datenpflege („Apostrophe typografisch vereinheitlicht“) auch mitten im Satz streichen
+  v = v.replace(/[,;]?\s*Apostrophe typografisch vereinheitlicht(?=[).;,])/g, '').replace(/\(\s*\)/g, '').replace(/\s+([.,;)])/g, '$1');
+  return v.replace(/\s{2,}/g, ' ').trim();
+}
+const DQ_OWN = /^(Eigene Übung|Eigene Übungssätze|[^.]{0,60}: eigene \(daje\))/;
+function druckQuellen(xs, L, extra = '') {
+  const T = DQ_T[L] || DQ_T.de;
+  const full = [];
+  const short = new Map();
+  let own = false, ownText = false;
+  const lizenz = c => (c.match(/Lizenz: (CC [A-Z-]+(?: \d\.\d)?|[^.(;]{3,40}?)(?: \(|[.;])/) || [])[1] || '';
+  xs.forEach(x => {
+    let list = x.sources || [];
+    if (x.catalog?.tags?.includes('cils') && list.some(s => s.kind === 'external')) list = list.filter(s => s.kind === 'external');
+    const refs = [];
+    list.forEach(s => {
+      const c = visibleText(s.citation || '').trim();
+      if (!c) return;
+      if (s.kind === 'own' && DQ_OWN.test(c) && !/KI-|CILS/.test(c)) {
+        own = true;
+        if (x.reading && (x.reading.origin === 'own' || !list.some(z => z.kind === 'external'))) ownText = true;
+        return;
+      }
+      let f = druckZitat(L === 'it' ? SRC_IT.reduce((v, [re, to]) => v.replace(re, to), c) : c);
+      if (s.url && !f.includes(s.url) && /youtube|https?:/.test(s.url)) f += ' ' + s.url;
+      let n = full.indexOf(f);
+      if (n < 0) n = full.push(f) - 1;
+      if (s.kind === 'external') refs.push({ n: n + 1, s, c });
+    });
+    if (!refs.length) return;
+    // Kurzzeile: Titel und Seite aus meta, sonst der Anfang der Angabe (bis „abgerufen“, Adresse oder Bearbeitungsvermerk)
+    short.set(
+      x.id,
+      refs
+        .map(({ n, s, c }) => {
+          const facts = /^Sachangaben nach:/.test(c);
+          let k;
+          if (s.meta && s.meta.title) k = `${T.q[0]}${s.meta.title}${T.q[1]}${s.meta.site ? ', ' + s.meta.site : ''}`;
+          else {
+            k = c.replace(/^(Sachangaben nach|Text nach|Text):\s*/, '').split(/,? abgerufen|\. Eigener Text|\. Besuchsb|: https?:|\. Lizenz|\. Video \(/)[0].trim();
+            if (k.length > 110) k = k.slice(0, k.lastIndexOf(' ', 108)) + ' …';
+          }
+          const lz = lizenz(c);
+          return `${esc(facts ? T.facts : T.text)}: ${esc(k)}${lz ? ' · ' + esc(lz) : ''} · ${esc(T.full)} [${n}]`;
+        })
+        .join('<br>')
+    );
+  });
+  const lines = full.map((f, i) => `<p><span class="qn">[${i + 1}]</span> ${esc(f)}</p>`);
+  const tail = [own ? (ownText ? T.ownT : T.own) : '', extra].filter(Boolean).join(' ');
+  if (tail) lines.push(`<p>${esc(tail)}</p>`);
+  // Überschrift in der ersten Zeile (nie allein am Seitenende)
+  if (lines.length) lines[0] = lines[0].replace('<p>', `<p><b class="hb-src-h">${esc(T.h)}</b> `);
+  return { short, end: lines.length ? `<footer class="hb-src">${lines.join('')}</footer>` : '' };
+}
 const WS_TEXTREF = { it: 'Testo: vedi la scheda di lavoro', en: 'Text: see the worksheet', fr: 'Texte : voir la fiche de travail', es: 'Texto: ver la ficha de trabajo', de: 'Text: siehe Arbeitsblatt' };
 /* Build 13 (R13-03): Erklärung im Lösungsblatt gesetzt wie in der App (**fett** → fett), Prüfpunkte als Liste. */
 function hbExHTML(x, q, L) {
@@ -819,14 +896,21 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
   const w = WS_T[L] || WS_T.de;
   instrCtx = lang;
   let no = 0, total = 0;
-  const keyRows = [];
   const ruleShown = new Set();
+  // Build 33 · Druck (P3-01): Titel ohne „(2)“; stehen mehrere Teile mit gleichem Titel auf dem Blatt, zählen sie in der
+  // Reihenfolge des Blatts (1), (2) … – nie „(2)“ vor „(1)“.
+  const base = x => druckTitel(plainRich(x.title));
+  const seen = {}, count = {};
+  all.forEach(x => (count[base(x)] = (count[base(x)] || 0) + 1));
+  const exTitle = new Map(all.map(x => [x, count[base(x)] > 1 ? `${base(x)} (${(seen[base(x)] = (seen[base(x)] || 0) + 1)})` : base(x)]));
+  const Q = druckQuellen(all, L);
+  const key = sol === 2;
+  const multi = all.length > 1;
   const body = lists
     .map((items, k) => {
       const head = lists.length > 1 ? `<li class="hb-phase hb-sheet">${esc(w[2])} ${k + 1}</li>` : '';
       // Nummerierung: mehrere Übungen → jede Übung eine Nummer, ihre Teilaufgaben a, b, c (je Blatt neu);
       // eine einzige Übung → Aufgaben 1, 2, 3
-      const multi = all.length > 1;
       let exN = 0;
       return (
         head +
@@ -834,12 +918,29 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
           .map(x => {
             exN++;
             hbBelegCtx = x;
+            const xt = esc(exTitle.get(x));
+            const pts = x.questions.reduce((s, q) => s + hbPoints(q), 0);
+            if (key) {
+              // Schlüssel: Übungstitel mit Punkten, darunter je Teilaufgabe eine Zeile; eine Aufgabe → eine Zeile mit Titel
+              return x.questions
+                .map((q, qi) => {
+                  no++;
+                  total += hbPoints(q);
+                  if (!multi) return hbKeyLi(q, t, no);
+                  if (x.questions.length === 1) return hbKeyLi(q, t, exN, xt);
+                  return (qi ? '' : `<li class="hb-phase hb-ex-title hb-kth"><span class="hb-exn">${exN}</span>${xt}<small>${esc(t.pt(pts))}</small></li>`) + hbKeyLi(q, t, 'abcdefghijklmnopqrstuvwxyz'[qi] || qi + 1);
+                })
+                .join('');
+            }
             // Nur eine Übung: deren Titel steht schon als Überschrift oben, kein zweiter Abschnittstitel
-            const sec = all.length === 1 ? '' : `<li class="hb-phase hb-ex-title"><span class="hb-exn">${exN}</span>${esc(plainRich(x.title))}${x.grammar && x.grammar.topicTitle.length <= 40 ? `<small>${esc(x.grammar.topicTitle)}</small>` : ''}</li>`; // Build 29 (D28-09): langes Etikett weglassen statt auf Papier abschneiden
+            const sec = !multi ? '' : `<li class="hb-phase hb-ex-title"><span class="hb-exn">${exN}</span>${xt}${x.grammar && x.grammar.topicTitle.length <= 40 ? `<small>${esc(x.grammar.topicTitle)}</small>` : ''}</li>`; // Build 29 (D28-09): langes Etikett weglassen statt auf Papier abschneiden
             const r = rule && x.grammar?.rule && !sol && !ruleShown.has(x.grammar.topic) && ruleShown.add(x.grammar.topic) ? `<li class="hb-rule"><b>${esc(w[4])}</b>${ruleHTML(x.grammar.rule, x.language)}</li>` : '';
             const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<li class="hb-note${hbWeb(x) && !sol && typeof qrSVG === 'function' ? ' hb-note-qr' : ''}">${hbWeb(x) && !sol && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(hbWeb(x), 'QR')}</i>` : ''}<span><b>${esc(w[3])}:</b> ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}${hbWeb(x) ? `<br><b>${esc(hbWebLabel(L))}:</b> ${esc(hbWeb(x))}` : ''}</span></li>` : '';
             // Build 13 (R13-14): Das Lösungsblatt wiederholt den Ausgangstext nicht (Papier), es verweist aufs Arbeitsblatt.
-            const reading = sol === 2 ? '' : sol && x.reading ? `<li class="hb-note hb-textref">${esc(WS_TEXTREF[L] || WS_TEXTREF.de)}${multi ? ` (${exN})` : ''}</li>` : hbReading(x);
+            const srck = Q.short.get(x.id) || '';
+            const reading = sol && x.reading ? `<li class="hb-note hb-textref">${esc(WS_TEXTREF[L] || WS_TEXTREF.de)}${multi ? ` (${exN})` : ''}</li>` : hbReading(x, srck);
+            // Kurz-Quelle eines Lückentexts ohne eigenen Lesetext: direkt unter der Übung (bleibt bei ihr)
+            const srcLi = srck && !x.reading && !sol ? `<li class="hb-srck-li"><div class="hb-srck">${srck}</div></li>` : '';
             // Build 13 (R13-06): Sprachmittlung (ein Schreibauftrag zu einem Lesetext): erst der Auftrag, dann der Text,
             // dann die Schreiblinien – „Leggi prima il compito“.
             const auftragZuerst = !sol && x.reading && x.questions.length === 1 && x.questions[0].type === 'open_answer';
@@ -849,34 +950,30 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
                 total += hbPoints(q);
                 // Teilaufgabe: a, b, c … (bei nur einer Aufgabe in der Übung keine eigene Marke)
                 const sub = multi ? (x.questions.length > 1 ? 'abcdefghijklmnopqrstuvwxyz'[qi] || String(qi + 1) : '') : String(no);
-                if (sol === 2) keyRows.push({ no: multi ? exN + sub : no, q });
                 const m = q.prompt.match(QUESTION_PHASE);
                 const prompt = m ? q.prompt.slice(m[0].length) : q.prompt;
                 if (auftragZuerst) return `<li class="hb-auftrag${multi && !sub ? ' hb-q-solo' : ''}">${hbHead(x, q, sub, t, prompt)}</li>${reading}<li class="hb-q hb-schreiblinien">${hbBody(q, t, false)}</li>`;
                 return `<li class="hb-q${multi && !sub ? ' hb-q-solo' : ''}"${multi && x.questions.length > 1 ? ` data-exg="${k}-${exN}"` : ''}>${hbHead(x, q, sub, t, prompt)}${hbBody(q, t, !!sol)}${sol && q.explanation ? hbExHTML(x, q, L) : ''}</li>`;
               })
               .join('');
-            return sol === 2 ? '' : sec + r + link + (auftragZuerst ? '' : reading) + qs;
+            return sec + r + link + (auftragZuerst ? '' : reading) + qs + srcLi;
           })
           .join('')
       );
     })
     .join('');
-  const key =
-    sol === 2
-      ? `<table class="hb-key"><thead><tr><th>${esc(t.kNo)}</th><th>${esc(t.kAns)}</th></tr></thead><tbody>${keyRows.map(({ no: n, q }) => `<tr><td>${n}</td><td>${hbAnswer(q, t)}</td></tr>`).join('')}</tbody></table>`
-      : '';
   const levels = [...new Set(all.map(x => x.level))].join(', ');
-  const sources = [...new Set(all.flatMap(x => printSources(x, L)))];
   // Mehrere Übungen: kompakter Fließsatz (Kopierkosten), kurze Übungen bleiben beim Seitenumbruch zusammen (dialog.js)
   // Build 32 · Druck (WP4): Metazeile statt „theisapps · daje“ (die Marke steht im Fuß), keine grauen Etiketten.
   const langName = L === 'de' ? portalLang(lang) : { it: 'Italiano', en: 'English', fr: 'Français', es: 'Español' }[lang] || portalLang(lang);
-  return `<div class="hb${sol === 2 ? ' hb-compact' : ''}${all.length > 1 ? ' hb-flow' : ''}" data-l="${esc(L)}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([langName, levels].filter(Boolean).join(' · '))}</b><span>${esc(sol ? w[1] : w[0])}</span></header>
-  <h1>${esc(plainRich(title || (all.length === 1 ? all[0].title : w[0])))}</h1>
+  const h1 = title && !(all.length === 1 && title === all[0].title) ? title : all.length === 1 ? exTitle.get(all[0]) : w[0];
+  return `<div class="hb${key ? ' hb-compact' : ''}${multi ? ' hb-flow' : ''}" data-l="${esc(L)}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([langName, levels].filter(Boolean).join(' · '))}</b><span>${esc(sol ? (key ? t.kKey : w[1]) : w[0])}</span></header>
+  <h1>${esc(plainRich(h1))}</h1>
+  ${key ? hbKeyMark(L, t, total) : ''}
   ${sol ? '' : `<div class="hb-id"><span>${esc(t.name)}</span><span>${esc(t.cls)}</span><span>${esc(t.date)}</span></div>`}
   ${!sol && session && typeof qrSVG === 'function' ? `<div class="hb-session"><div class="hb-session-qr">${qrSVG(klLink(session.code), 'QR-Code zur Klassensitzung')}</div><p><b>${esc((WS_SESSION_TXT[L] || WS_SESSION_TXT.de)[0])}</b><span>${esc((WS_SESSION_TXT[L] || WS_SESSION_TXT.de)[1])}</span><span class="hb-session-url">${esc(klLink(session.code).replace(/^https?:\/\//, ''))}</span></p></div>` : ''}
-  ${sol === 2 ? key : `<ol class="hb-list">${body}</ol>`}
-  <footer class="hb-src"><b>${esc(t.src)}</b> ${sources.map(esc).join(' · ')}</footer>
+  <ol class="hb-list${key ? ' hb-keylist' : ''}">${body}</ol>
+  ${Q.end}
   ${docFooter()}</div>`;
 }
 function wsPrint(sol) {
@@ -884,10 +981,16 @@ function wsPrint(sol) {
   docCurrent = { kind: 'worksheet', solutions: sol };
   wsArchive('pdf');
   const side =
-    dlgBlock('Ausgabe', dlgSeg('data-ws-mode', 'ws-mode', [[0, 'Aufgabenblatt'], [1, 'Lösungen'], [2, 'Kurzer Schlüssel']], sol)) +
+    dlgBlock('Ausgabe', dlgAusgabe('data-ws-mode', 'ws-mode', sol)) +
     dlgBlock('Sprache der Anweisungen', dlgSeg('data-instr="pref"', 'instr', [['target', 'Zielsprache'], ['de', 'Deutsch']], instrPref)) +
-    dlgBlock('Zusätze', `<label class="dlg-check"><input type="checkbox" data-ws-opt="rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsSession() ? `<label class="dlg-check"><input type="checkbox" data-ws-opt="sqr" ${wsDraft.sessionQr !== false ? 'checked' : ''}><span>QR-Code der Klassensitzung <small class="muted">(${esc(wsSession().title || '')})</small></span></label>` : ''}<button class="button secondary" data-ws-open="1">Zusammenstellung ändern</button>`) +
-    dlgBlock('Gestaltung', dlgDesigns());
+    dlgBlock('Gestaltung', dlgDesigns()) +
+    dlgBlock(
+      'Zusätze',
+      dlgZusaetze(
+        wsKnown().map(findTask),
+        `${wsKnown().some(id => findTask(id)?.grammar?.rule) ? `<label class="dlg-check"><input type="checkbox" data-ws-opt="rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>` : ''}${wsSession() ? `<label class="dlg-check"><input type="checkbox" data-ws-opt="sqr" ${wsDraft.sessionQr !== false ? 'checked' : ''}><span>QR-Code der Klassensitzung <small class="muted">(${esc(wsSession().title || '')})</small></span></label>` : ''}`
+      ) + '<button class="button secondary dlg-wide" data-ws-open="1">Zusammenstellung ändern</button>'
+    );
   dlgShow({ title: wsDraft.title || 'Arbeitsblatt', side, paper: wsSheetHTML(wsDraft.sheets, sol, { title: wsDraft.title, rule: wsDraft.rule, session: wsDraft.sessionQr !== false ? wsSession() : null }) });
 }
 /* Einzelne Grammatikübung (Material und Druck): gleiches Layout wie die Mappe. */
@@ -1083,6 +1186,7 @@ document.addEventListener('click', e => {
 function hbZeilen() {
   const sheet = $('teaching-print');
   if (!sheet) return;
+  if (typeof docState !== 'undefined' && docState.zeilen === false) return; // Build 33 · Druck (WP10): abgeschaltet
   const groups = {};
   sheet.querySelectorAll('.hb-reading[data-zn]').forEach(li => (groups[li.dataset.zn] = groups[li.dataset.zn] || []).push(li));
   Object.values(groups).forEach(lis => zeilenNummern(lis));

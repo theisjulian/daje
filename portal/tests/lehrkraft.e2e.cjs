@@ -1360,11 +1360,15 @@ async function step(name, fn) {
     assert.ok(!/zeigt daje nie Namen|Nur die Lehrkraft/.test(t), 'zu starke Aussage');
     for (const re of [/In der Beamer-Ansicht zeigt daje keine Namen/, /gespiegelt/, /Betreiber \(Administration der Datenbank\) und der Hoster Supabase/, /GitHub Pages/, /IP-Adresse/, /Hoster/, /Firmensitz .* zu klären/, /Konten für Lernende/, /Unter 16/, /Rechte der Betroffenen/, /Löschung nach 30 Tagen vorgesehen/, /noch nicht geprüft/, /Frankfurt/])
       assert.match(t, re);
-    await q.evaluate(() => { window.print = () => (window.__druck = document.body.classList.contains('printing-schule') && !!document.getElementById('kl-schule-print')); });
+    // Build 33 (WP12): Drucken öffnet die Druckvorschau im theis-Druck (A4, Logo, Seitenzahlen, ohne Emoji)
     await q.click('#kl-schule [data-kl-schule-druck]');
-    assert.equal(await q.evaluate(() => window.__druck), true);
-    await q.evaluate(() => dispatchEvent(new Event('afterprint')));
-    assert.equal(await q.locator('#kl-schule-print').count(), 0);
+    await q.waitForSelector('#teaching-print .paper .kl-druck');
+    const dt = await q.textContent('#teaching-print .pages');
+    assert.match(dt, /Informationen für Schulleitung und Datenschutz/);
+    assert.match(dt, /Rechte der Betroffenen/);
+    assert.ok(!/✋/.test(dt), 'Emoji im Druck');
+    assert.ok((await q.locator('#teaching-print .paper .doc-foot').count()) >= 1);
+    await q.evaluate(() => document.body.classList.remove('previewing-teaching'));
     await q.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); nav('quellen'); });
     await q.click('.legal-actions [data-kl-schule]');
     await q.waitForSelector('#kl-schule[open]');

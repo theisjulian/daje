@@ -15545,15 +15545,6 @@ html.is-beamer.bm-key-on :is(#listening-form .checkbar, .listen-checkbar, .ll-ba
 .kl-login-wait { display: block; margin: 6px 0 8px; font-weight: 400; color: var(--label-2); }
 /* L15-15: Blatt für Schulen drucken */
 .kl-schule-act { margin-top: 14px; }
-#kl-schule-print { display: none; }
-@media print {
-  html:has(body.printing-schule), body.printing-schule { height: auto !important; min-height: 0 !important; overflow: visible !important; position: static !important; }
-  body.printing-schule > * { display: none !important; }
-  body.printing-schule > #kl-schule-print { display: block !important; color: #111; background: #fff; font: 10.5pt/1.5 Arial, sans-serif; }
-  #kl-schule-print h1 { font-size: 15pt; margin: 0 0 8pt; }
-  #kl-schule-print .kl-schule-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 2pt 10pt; padding: 5pt 0; border-top: 0.5pt solid #bbb; break-inside: avoid; }
-  #kl-schule-print a { color: inherit; }
-}
 
 /* ===== Build 15 · Lernpfad (7k-b15-lernpfad): Umformungsfeld wächst mit (L15-09), Wortzähler für alle freien Aufgaben (L15-05),
    Auftrag-Verweis in der Sprachmittlung (L15-10), Startseite mit einer Empfehlung (L15-03/-04/-07), Fortschritt „Geschrieben“ (L15-11) ===== */
@@ -17387,4 +17378,308 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
 }
 #teaching-print .dlg-chip-klassisch {
   font-family: Lora, Georgia, serif;
+}
+
+/* ===== Build 33 · Druck Runde 3 (7k-b33-druck: Quellen WP7, Schlüssel WP8, Wortliste WP9, Anpassen WP10, Punkte, P3-01) ===== */
+/* Punkte rechts neben dem Auftrag („/ 10“), 8 pt grau; der Auftrag hält Abstand */
+#teaching-print#teaching-print .paper .hb-qh.has-pts .hb-p {
+  padding-right: 13mm;
+}
+#teaching-print#teaching-print .paper .hb-pts {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: var(--p-meta);
+  font-weight: 400;
+  line-height: calc(var(--p-task) * 1.36);
+  color: var(--p-ink2);
+  white-space: nowrap;
+}
+/* Kurz-Quelle direkt unter dem Text: 8 pt grau */
+#teaching-print#teaching-print .paper .hb-srck {
+  display: block;
+  margin: 1.8mm 0 0;
+  font-family: var(--p-f);
+  font-size: var(--p-meta);
+  line-height: 1.35;
+  color: var(--p-ink2);
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+#teaching-print#teaching-print .paper .hb-list > li.hb-srck-li {
+  margin-top: calc(1.8mm - var(--p-gap));
+  padding-left: var(--p-gut);
+}
+#teaching-print#teaching-print .paper .hb.dense .hb-list > li.hb-srck-li {
+  margin-top: calc(1.8mm - 5mm);
+}
+#teaching-print#teaching-print .paper .hb-srck-li .hb-srck {
+  margin: 0;
+}
+/* Quellen am Ende: nummeriert, Überschrift in der ersten Zeile */
+#teaching-print#teaching-print .paper footer.hb-src {
+  margin: 2mm 0 0;
+  padding: 1.6mm 0 0;
+  border-top: 0.4pt solid var(--p-hair);
+}
+#teaching-print#teaching-print .paper footer.hb-src > p {
+  margin: 0 0 0.9mm;
+}
+#teaching-print#teaching-print .paper footer.hb-src .hb-src-h {
+  margin-right: 1.6mm;
+  font-weight: 600;
+  color: var(--p-ink);
+}
+#teaching-print#teaching-print .paper footer.hb-src .qn {
+  color: var(--p-ink);
+}
+/* Kompakter Schlüssel (Konzept S. 7): Marke unter dem Titel, je Aufgabe eine Fließzeile mit Indizes, Punkte rechts */
+#teaching-print#teaching-print .paper .hb-mark {
+  margin: -3mm 0 7mm;
+  font-size: var(--p-meta);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-keylist > li.hb-kq {
+  position: relative;
+  margin: 0 0 2.6mm;
+  padding: 0 15mm 0 var(--p-gut);
+  font-size: 10pt;
+  line-height: 1.38;
+}
+#teaching-print#teaching-print .paper .hb.dense .hb-keylist > li.hb-kq {
+  margin-bottom: 1.6mm;
+}
+#teaching-print#teaching-print .paper .hb-kq > .n {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper .hb-kq > .hb-pts {
+  line-height: calc(10pt * 1.38);
+}
+#teaching-print#teaching-print .paper .hb-kt {
+  margin: 0 0 0.6mm;
+  font-family: var(--p-ft);
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper .hb-k {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 4.6mm;
+  row-gap: 0.3mm;
+}
+#teaching-print#teaching-print .paper .hb-k .kn {
+  margin-right: 1.1mm;
+  font-size: var(--p-meta);
+  font-weight: 400;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-k .kl {
+  font-size: var(--p-small);
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-k s {
+  margin-right: 1mm;
+  color: var(--p-ink2);
+  text-decoration: line-through;
+  text-decoration-thickness: 0.5pt;
+}
+#teaching-print#teaching-print .paper .hb-kl {
+  font-size: var(--p-meta);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-list.hb-keylist > li.hb-kth {
+  margin: 0 0 1.4mm;
+  padding: 0;
+  border: 0;
+  font-size: 10pt;
+}
+#teaching-print#teaching-print .paper .hb-kt {
+  font-size: 10pt;
+}
+#teaching-print#teaching-print .paper .hb-keylist > li.hb-kth small {
+  color: var(--p-ink2);
+}
+/* Wortliste: laufender Kopf ab Seite 2 und Felder der Testfassung */
+#teaching-print#teaching-print .paper > .hb-run {
+  margin-bottom: 5mm;
+}
+#teaching-print#teaching-print .paper > .hb-id {
+  margin: -2mm 0 6mm;
+}
+#teaching-print#teaching-print .paper table.doc-table td.blank {
+  border-bottom: 0.5pt solid var(--p-ink);
+}
+/* Anpassen-Dialog: Ausgabe als Liste mit Kurzbeschreibung, drei Gestaltungen in einer Reihe */
+#teaching-print .dlg-seg.dlg-seg-v {
+  flex-direction: column;
+}
+#teaching-print .dlg-seg.dlg-seg-v span {
+  text-align: left;
+  padding: 8px 12px;
+}
+#teaching-print .dlg-seg.dlg-seg-v small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted, #6b6b72);
+}
+#teaching-print .dlg-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+#teaching-print .dlg-chip span {
+  padding: 9px 6px;
+  text-align: center;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#teaching-print#teaching-print .paper table.doc-table.many {
+  font-size: 9pt;
+}
+#teaching-print#teaching-print .paper table.doc-table.many td {
+  padding-right: 3mm;
+  line-height: 1.28;
+}
+#teaching-print#teaching-print .paper table.doc-table.many td.t {
+  width: 17%;
+}
+#teaching-print#teaching-print .paper table.doc-table.dense td {
+  height: 5.4mm;
+  padding-top: 0.45mm;
+  padding-bottom: 0.45mm;
+  line-height: 1.22;
+}
+/* Engste Stufe der Seitenaufteilung (nur wenn sie eine Seite spart): kleinere Abstände zwischen den Aufgaben */
+#teaching-print#teaching-print .paper .hb.dense2 .hb-list > li {
+  margin-bottom: 3.6mm;
+}
+#teaching-print#teaching-print .paper .hb.dense2 .hb-qh {
+  margin-bottom: 1.6mm;
+}
+#teaching-print#teaching-print .paper .hb.dense2 .hb-list > li.hb-srck-li {
+  margin-top: calc(1.8mm - 3.6mm);
+}
+/* Schulleitungsblatt und Einzelansicht (Elterngespräch) im theis-Druck */
+#teaching-print#teaching-print .paper .kl-druck a {
+  color: inherit;
+  text-decoration: none;
+}
+#teaching-print#teaching-print .paper .hb-list > li.kl-dz {
+  display: grid;
+  grid-template-columns: 42mm 1fr;
+  column-gap: 5mm;
+  margin: 0;
+  padding: 2.2mm 0 2.4mm;
+  border-top: 0.4pt solid var(--p-hair);
+  font-size: 10pt;
+  line-height: 1.42;
+}
+#teaching-print#teaching-print .paper .hb-list > li.kl-dz-intro {
+  margin: 0 0 4mm;
+  padding: 0;
+  font-size: var(--p-small);
+}
+#teaching-print#teaching-print .paper .hb-list > li.kl-dt {
+  margin: 0;
+  padding: 2.6mm 0 3mm;
+  border-top: 0.4pt solid var(--p-hair);
+  font-size: 10pt;
+  line-height: 1.4;
+}
+#teaching-print#teaching-print .paper .kl-dt h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin: 0 0 0.8mm;
+  font-family: var(--p-ft);
+  font-size: var(--p-task);
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper .kl-dt h3 small {
+  margin-left: auto;
+  font-size: var(--p-meta);
+  font-weight: 400;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .kl-dt .kl-solo-no {
+  min-width: 6mm;
+}
+#teaching-print#teaching-print .paper .kl-dt :is(.kl-solo-state, .kl-hard-where) {
+  margin: 0;
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper .kl-dt ul.kl-solo-wrong {
+  display: block;
+  margin: 1.2mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+#teaching-print#teaching-print .paper .kl-dt ul.kl-solo-wrong > li {
+  display: grid;
+  grid-template-columns: 16mm 1fr;
+  column-gap: 3mm;
+  margin: 0 0 1.4mm;
+  padding: 0 0 0 3mm;
+  border-left: 0.75pt solid var(--p-ink);
+  break-inside: avoid;
+}
+#teaching-print#teaching-print .paper .kl-dt ul.kl-solo-wrong > li > .kl-hard-where {
+  grid-row: span 2;
+  font-weight: 400;
+}
+#teaching-print#teaching-print .paper .kl-dt :is(.kl-hard-where, .kl-solo-ans, .muted) {
+  font-size: var(--p-small);
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .kl-dt p {
+  margin: 0;
+}
+/* Die Druckvorschau der Einzelansicht druckt nur die Blätter (nicht die Ansicht dahinter) */
+@media print {
+  body.previewing-teaching:has(#main .kl-solo) .app-shell,
+  body.printing-teaching:has(#main .kl-solo) .app-shell {
+    display: none !important;
+  }
+}
+/* iPhone/iPad (Safari und App) – robuste Ersatzregeln. WebKit auf iOS setzt beim Drucken eigene Ränder (je nach Gerät und
+   Drucker etwa 6–20 mm) und beachtet @page-Ränder nicht verlässlich. Damit kein Blatt auf eine zweite Seite rutscht:
+   jedes Blatt als Block in Höhe seines Inhalts (Satzspiegel ≤ 272 mm), um 6 % verkleinert (≤ 256 mm × 165 mm – passt
+   auch bei 20 mm Rand oben und unten), nie in sich geteilt, danach immer ein Seitenwechsel; nichts abgeschnitten.
+   Geprüft in Chromium mit nachgestellten Rändern von 6, 12, 15 und 20 mm (tests/druck.e2e.cjs, IOS=1); WebKit selbst
+   ist in dieser Umgebung nicht verfügbar. */
+@supports (-webkit-touch-callout: none) {
+  @media print {
+    html:has(body.printing-teaching),
+    body.printing-teaching {
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+    #teaching-print#teaching-print .pages > .paper,
+    #teaching-print#teaching-print .pages > .paper.pg {
+      display: block !important;
+      zoom: 0.94 !important;
+      overflow: visible !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      break-after: page !important;
+      page-break-after: always !important;
+    }
+    #teaching-print#teaching-print .pages > .paper:last-child {
+      break-after: auto !important;
+      page-break-after: auto !important;
+    }
+    #teaching-print#teaching-print .pages > .paper > .doc-foot {
+      margin-top: 5mm !important;
+    }
+  }
 }

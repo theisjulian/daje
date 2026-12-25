@@ -306,7 +306,7 @@ async function step(name, fn) {
     await dp.evaluate(() => printTeaching(1));
     assert.ok((await dp.textContent('#teaching-print .hb')).length > sheet, 'Lösungsfassung enthält mehr als das Aufgabenblatt');
     await dp.evaluate(() => printTeaching(2));
-    assert.equal(await dp.locator('#teaching-print .hb-key tbody tr').count(), await dp.evaluate(() => findTask('it-a2-cucina-tiramisu').questions.length));
+    assert.equal(await dp.locator('#teaching-print .hb-keylist > li.hb-kq').count(), await dp.evaluate(() => findTask('it-a2-cucina-tiramisu').questions.length));
     // Echte A4-Seiten: Inhalt nie über die Fußzeile, Seitenzahl auf jeder Seite.
     for (const id of ['it-a2-cucina-tiramisu', 'it-a2-tempo-libero-cinema'])
       for (const m of [0, 1, 2]) {

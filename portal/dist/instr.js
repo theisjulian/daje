@@ -53,26 +53,5 @@ function instrApply(html, lang) {
     if (q.type === 'true_false') { const t = INSTR[instrFor(instrCtx)] || {}; return q.answer ? t['Richtig'] || 'Richtig' : t['Falsch'] || 'Falsch'; }
     return baseS(q);
   };
-  const baseP = printTeaching;
-  printTeaching = function (solutions) {
-    const x = findTask(teacherLessonId);
-    instrCtx = x ? x.language : 'de';
-    baseP(solutions);
-    const sheet = $('teaching-print');
-    if (!sheet || !x) return;
-    const body = [...sheet.children].filter(n => !n.classList.contains('print-controls'));
-    body.forEach(n => { if (n.tagName !== 'OL' && !n.classList.contains('doc-foot')) n.innerHTML = instrApply(n.innerHTML, x.language); });
-    sheet.querySelectorAll('ol li').forEach(li => { li.innerHTML = instrApply(li.innerHTML, x.language); });
-    sheet.querySelectorAll('footer h3').forEach(h => { h.innerHTML = instrApply(h.innerHTML, x.language); });
-    const pick = sheet.querySelector('.doc-actions');
-    if (pick && !pick.querySelector('[data-instr]'))
-      pick.insertAdjacentHTML('afterbegin', `<label class="doc-design">Anweisungen <select data-instr="pref"><option value="target" ${instrPref === 'target' ? 'selected' : ''}>in der Zielsprache</option><option value="de" ${instrPref === 'de' ? 'selected' : ''}>auf Deutsch</option></select></label>`);
-  };
-  document.addEventListener('change', e => {
-    const s = e.target.closest('select[data-instr]');
-    if (!s) return;
-    setInstrPref(s.value);
-    if (docCurrent && docCurrent.kind === 'listening') printTeaching(docCurrent.solutions);
-    else if (typeof renderListening === 'function' && document.getElementById('listening-form')) renderListening();
-  });
+  // Build 33 · Druck: Der frühere Druckweg (printTeaching mit Auswahlfeld) ist entfernt – die Vorschau baut dialog.js.
 }

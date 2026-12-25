@@ -737,7 +737,9 @@ if (typeof document !== 'undefined') {
     const t = HB_TXT.it;
     const de = instrFor('it') === 'de';
     instrCtx = 'it';
-    const keys = [];
+    const Q = druckQuellen(xs, de ? 'de' : 'it');
+    let total = 0;
+    xs.forEach(x => x.questions.forEach(q => (total += hbPoints(q))));
     const body = xs
       .map(x => {
         const ty = DajeCILS.TYPES.find(y => x.catalog?.tags?.includes(y.id));
@@ -754,33 +756,39 @@ if (typeof document !== 'undefined') {
           .map(q => {
             n++;
             q = q.type === 'multiple_choice' ? { ...q, options: q.options.map(o => ({ ...o, text: o.text.replace(/^[A-O]\. /, '') })) } : q;
-            if (sol === 2) {
-              keys.push(`<tr><td>${esc(prova ? ty.part.slice(0, 3).toUpperCase() + ' ' + prova : '')}</td><td>${n}</td><td>${hbAnswer(q, t)}</td></tr>`);
-              return '';
-            }
+            // Build 33 · Druck (WP8): kurzer Schlüssel wie bei den Blättern (Fließzeile mit Indizes, Punkte rechts)
+            if (sol === 2) return hbKeyLi(q, t, n);
             const p = strip(q.prompt).trim();
             const one = x.questions.length === 1;
             // Build 32 · Druck: Aufgabe als eigene Einheit der Seitenaufteilung (wie im Arbeitsblatt)
-            return `<li class="hb-q cs-q${one ? ' one' : ''}"><div class="hb-qh g"><b class="n">${one ? '' : n}</b><div class="hb-p">${p ? rich(p) : ''}</div></div>${hbBody(q, t, !!sol)}</li>`;
+            const pts = hbPtsHTML(hbPoints(q));
+            return `<li class="hb-q cs-q${one ? ' one' : ''}"><div class="hb-qh g${pts ? ' has-pts' : ''}"><b class="n">${one ? '' : n}</b><div class="hb-p">${p ? rich(p) : ''}</div>${pts}</div>${hbBody(q, t, !!sol)}</li>`;
           })
           .join('');
-        if (sol === 2) return '';
+        // Build 33 · Druck (WP7): Kurz-Quelle unter dem Text, vollständige Angaben am Ende
+        const srck = Q.short.get(x.id) || '';
+        // Build 33 · Druck: Übungen ohne CILS-Prüfungsteil tragen ihren eigenen Titel statt eines leeren „CILS“
+        const kopf = `<li class="hb-phase cs-h">${esc(ty ? DajeCILS.PARTS[ty.part].label : druckTitel(x.title) || 'CILS')}${prova ? ` – Prova n. ${esc(prova)}` : ''}</li>`;
+        if (sol === 2) return kopf + qs;
         const reading = x.reading
-          ? `<li class="hb-reading cs-text">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</li>`
+          ? `<li class="hb-reading cs-text">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}${srck ? `<div class="hb-srck">${srck}</div>` : ''}</li>`
           : '';
         const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<br><span class="cs-link">Ascolto online: ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}</span>` : '';
         const tr = sol === 1 && (TheisContent.transcriptVisible(x) || x.media?.type === 'speech') ? `<li class="hb-reading cs-tr"><h3>Trascrizione</h3>${String((TheisContent.transcriptVisible(x) && x.transcript) || x.media.text).split(/\n+/).map(l => `<p>${esc(l)}</p>`).join('')}</li>` : '';
-        const src = (x.sources || []).some(z => z.kind === 'external') ? `<li class="hb-note cs-src">${printSources(x, de ? 'de' : 'it').map(esc).join('<br>')}</li>` : '';
+        const src = srck && !x.reading ? `<li class="hb-srck-li"><div class="hb-srck">${srck}</div></li>` : '';
         // Build 32 · Druck: Prova als Folge von Einheiten (Kopf, Auftrag, Text, Quelle, Aufgaben), damit die Seitenaufteilung
         // greift: Kopf und Auftrag bleiben beim Folgenden, lange Texte werden an Satzgrenzen geteilt.
-        return `<li class="hb-phase cs-h">${esc(ty ? DajeCILS.PARTS[ty.part].label : 'CILS')}${prova ? ` – Prova n. ${esc(prova)}` : ''}</li><li class="hb-note cs-cons">${esc(instr)}${ex && !de ? `<br><span class="cs-ex">${esc(ex)}</span>` : ''}${link}</li>${reading}${src}${qs}${tr}`;
+        const consLi = instr || link ? `<li class="hb-note cs-cons">${esc(instr)}${ex && !de ? `<br><span class="cs-ex">${esc(ex)}</span>` : ''}${instr ? link : link.replace(/^<br>/, '')}</li>` : '';
+        return `${kopf}${consLi}${reading}${qs}${src}${tr}`;
       })
       .join('');
     const lv = [...new Set(xs.map(x => x.level))];
     return `<div class="hb cs${sol === 2 ? ' hb-compact' : ''}" data-l="${de ? 'de' : 'it'}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([lv.map(l => DajeCILS.EXAM[l]).join(', '), 'Esercitazione · non è una prova ufficiale'].join(' · '))}</b><span>${esc(sol ? 'Chiavi' : 'Allenamento CILS')}</span></header>
       <h1>${esc(title)}</h1>
       ${sol ? '' : `<div class="hb-id"><span>${esc(t.name)}</span><span>${esc(t.cls)}</span><span>${esc(t.date)}</span></div>`}
-      ${sol === 2 ? `<table class="hb-key"><thead><tr><th>Prova</th><th>${esc(t.kNo)}</th><th>${esc(t.kAns)}</th></tr></thead><tbody>${keys.join('')}</tbody></table>` : `<ol class="hb-list">${body}</ol>`}
+      ${sol === 2 ? hbKeyMark(de ? 'de' : 'it', de ? HB_TXT.de : t, total) : ''}
+      <ol class="hb-list${sol === 2 ? ' hb-keylist' : ''}">${body}</ol>
+      ${Q.end}
       ${docFooter()}</div>`;
   }
 
@@ -791,9 +799,10 @@ if (typeof document !== 'undefined') {
     const t = st.type && DajeCILS.typeById(st.type);
     const title = st.title || (DajeCILS.EXAM[st.level] || 'CILS ' + st.level) + (t ? ' · ' + t.it : '') + (st.tema ? ' · ' + st.tema : '');
     const side =
-      dlgBlock('Ausgabe', dlgSeg('data-cils-mode', 'cils-mode', [[0, 'Aufgaben'], [1, 'Lösungen und Transkripte'], [2, 'Kurzer Schlüssel']], sol)) +
+      dlgBlock('Ausgabe', dlgAusgabe('data-cils-mode', 'cils-mode', sol, 'Aufgaben', 'Lösungen und Transkripte')) +
       dlgBlock('Sprache der Anweisungen', dlgSeg('data-instr="pref"', 'instr', [['target', 'Italienisch (wie im Heft)'], ['de', 'Deutsch']], instrPref)) +
-      dlgBlock('Gestaltung', dlgDesigns());
+      dlgBlock('Gestaltung', dlgDesigns()) +
+      dlgBlock('Zusätze', dlgZusaetze(ids.map(findTask)));
     dlgShow({ title, side, paper: cilsSheetHTML(ids, sol, title) });
   }
   window.cilsSheetHTML = cilsSheetHTML;

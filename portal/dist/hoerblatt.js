@@ -25,13 +25,24 @@ const hbLetters = 'ABCDEFGHIJKLMNOP';
 // Lesetext auf dem Blatt: vor den Aufgaben, als eigener Kasten (wird beim Seitenumbruch nicht geteilt, wenn möglich)
 // Build 24 (L23-02/L23-06): gleiche Absätze wie in der App (lesetextTeile), Oberstufen-Texte mit Absatznummern und
 // Zeilennummern (dialog.js → zeilenNummern nach dem Seitenumbruch); Worterklärungen als eigener Kasten mit Liste.
-const hbReading = x => {
+// Build 33 · Druck (WP7): kein Herkunftsvermerk im Text („Übungstext (eigener Text)“ steht in den Quellen am Ende);
+// die Kurz-Quelle (srck) steht direkt unter dem Text, die vollständige Angabe am Ende des Dokuments.
+const hbReading = (x, srck = '') => {
   if (!x.reading) return '';
   const T = lesetextTeile(x);
   const text = { ...T, teile: T.teile.filter(t => t.p) };
   const annot = T.teile.filter(t => t.annot);
-  return `<li class="hb-reading${T.nummern ? ' hb-zn' : ''}"${T.nummern ? ` data-zn="${esc(x.id)}"` : ''}${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${x.reading.origin === 'own' ? '<p class="text-herkunft">Übungstext (eigener Text)</p>' : ''}${lesetextHTML(text)}</li>${annot.length ? `<li class="hb-annot"${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${lesetextHTML({ teile: annot })}</li>` : ''}`;
+  const k = srck ? `<div class="hb-srck">${srck}</div>` : '';
+  return `<li class="hb-reading${T.nummern ? ' hb-zn' : ''}"${T.nummern ? ` data-zn="${esc(x.id)}"` : ''}${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${lesetextHTML(text)}${annot.length ? '' : k}</li>${annot.length ? `<li class="hb-annot"${x.reading.language ? ` lang="${esc(x.reading.language)}"` : ''}>${lesetextHTML({ teile: annot })}${k}</li>` : ''}`;
 };
+/* Build 33 · Druck (P3-01): Titel und Aufträge auf Papier ohne Teil-Zähler. „(2)“ am Titelende entfällt (steht nur ein
+   Teil auf dem Blatt) bzw. wird in der Reihenfolge des Blatts neu gezählt (wsSheetHTML); „(parte 1/2)“ im Auftrag entfällt,
+   die Teilaufgaben tragen ohnehin a, b, c. */
+const druckTitel = t => String(t || '').replace(/\s*\(\d+\)\s*$/, '');
+const druckAuftrag = p => String(p || '').replace(/\s*\((?:parte|Teil|part|partie)\s+\d+\s*\/\s*\d+\)/gi, '');
+/* Build 33 · Druck: Punkte rechts neben dem Auftrag („/ 10“), abschaltbar im Anpassen-Dialog (docState.points). */
+const hbPtsOn = () => typeof docState === 'undefined' || docState.points !== false;
+const hbPtsHTML = n => (n && hbPtsOn() ? `<span class="hb-pts">/ ${n}</span>` : '');
 const HB_PAPER_HINT = new Set(['matching', 'ordering', 'categorize', 'error_correction', 'speaker_match']);
 /* Build 10 (L8): Offene Aufgabe mit nummerierter Liste im Auftrag („1. prendili … 10. scegli“): Auf Papier steht hinter
    jedem Eintrag die eigene Schreiblinie (wie bei Satzergänzungen), statt Einträge oben und lose Linien darunter. */
@@ -56,14 +67,15 @@ function hbHead(x, q, no, t, prompt) {
   const de = instrFor(x.language) === 'de';
   const list = hbList(q);
   if (list) prompt = prompt.split('\n').slice(0, -list.items.length).join('\n').trim();
-  const p = de && q.promptHelp ? q.promptHelp : prompt;
+  const p = druckAuftrag(de && q.promptHelp ? q.promptHelp : prompt);
   const ins = (t.ins[q.type] || '').replace('{n}', q.items ? q.items.length : '');
+  const pts = hbPtsHTML(hbPoints(q));
   if (x.kind === 'grammar') {
     const hint = HB_PAPER_HINT.has(q.type) && ins ? `<div class="hb-hint">${esc(ins)}</div>` : '';
     // Build 32 · Druck (R30-08): Wahlaufgabe B.3 mit 3.1/3.2 als hängende Teile (wie in der App, promptWahlHTML)
-    return `<div class="hb-qh g"><b class="n">${no}</b><div class="hb-p">${typeof promptWahlHTML === 'function' ? promptWahlHTML(p) : rich(p)}</div>${hint}</div>`;
+    return `<div class="hb-qh g${pts ? ' has-pts' : ''}"><b class="n">${no}</b><div class="hb-p">${typeof promptWahlHTML === 'function' ? promptWahlHTML(p) : rich(p)}</div>${hint}${pts}</div>`;
   }
-  return `<div class="hb-qh"><b class="n">${no}</b><div class="hb-ins">${esc(ins)}</div><div class="hb-p">${rich(p)}</div></div>`;
+  return `<div class="hb-qh${pts ? ' has-pts' : ''}"><b class="n">${no}</b><div class="hb-ins">${esc(ins)}</div><div class="hb-p">${rich(p)}</div>${pts}</div>`;
 }
 
 function hbPoints(q) {
@@ -216,6 +228,67 @@ function hbAnswer(q, t) {
     }
   }
 }
+/* Build 33 · Druck (WP8): kompakter Schlüssel für Lehrkräfte (Konzept S. 7). Je Aufgabe eine Zeile: Nummer in der
+   hängenden Spalte, die Lösungen als Fließzeile mit kleinen grauen Indizes (gleiche Nummern wie auf dem Blatt), rechts
+   die Punkte. Offene Aufgaben: Musterlösung kompakt mit linker Linie. Keine Erklärungen (die stehen in „Lösungen“). */
+function hbKeyHTML(q, t) {
+  const it = (n, v) => `<span class="kk"><span class="kn">${n}</span>${v}</span>`;
+  const list = arr => arr.map(([n, v]) => it(n, v)).join('');
+  const letter = id => hbLetters[(q.options ? optOrder(q) : []).findIndex(o => o.id === id)];
+  switch (q.type) {
+    case 'single_choice':
+      return it(letter(q.correctOptionId), rich(q.options.find(o => o.id === q.correctOptionId).text));
+    case 'multiple_choice':
+      return list(q.correctOptionIds.map(id => [letter(id), rich(q.options.find(o => o.id === id).text)]));
+    case 'true_false':
+      return `<span class="kk">${esc(q.answer ? t.T : t.F)}</span>`;
+    case 'true_false_ng':
+      return `<span class="kk">${esc({ true: t.T, false: t.F, not_given: t.NG }[q.answer])}</span>`;
+    case 'matching': {
+      const right = hbMatchRight(q);
+      return list(q.pairs.map((p, i) => [i + 1, hbLetters[right.findIndex(r => r.ids.includes(p.id))]]));
+    }
+    case 'ordering':
+      return `<span class="kk"><span class="kl">${esc(t.kDown)}</span> ${seededOrder(q.items, q.id).map(x => q.items.findIndex(z => z.id === x.id) + 1).join(' · ')}</span>`;
+    case 'gap_fill':
+    case 'note_fill':
+      return list(q.gaps.map((g, i) => [i + 1, esc(g.acceptedAnswers[0])]));
+    case 'gap_choice':
+      return list(q.gaps.map((g, i) => [i + 1, esc(g.answer)]));
+    case 'error_correction':
+      return list(q.errors.map((e, i) => [i + 1, `<s>${esc(e.wrong)}</s> ${esc(e.acceptedAnswers[0])}`]));
+    case 'table_fill':
+      return list(q.rows.flat().filter(c => typeof c === 'object').map((g, i) => [i + 1, esc(g.acceptedAnswers[0])]));
+    case 'categorize':
+    case 'speaker_match': {
+      const items = q.type === 'categorize' ? seededOrder(q.items, q.id) : q.items;
+      return list(items.map((x, i) => [i + 1, esc(q.categories.find(c => c.id === x.category).label)]));
+    }
+    case 'word_select':
+      return q.options.filter(o => q.correctOptionIds.includes(o.id)).map(o => `<span class="kk">${rich(o.text)}</span>`).join('');
+    case 'sentence_completion':
+      return list(q.items.map((x, i) => [i + 1, esc(x.modelAnswer || x.acceptedAnswers[0])]));
+    case 'open_answer': {
+      const L = hbList(q);
+      if (L && Object.keys(L.model).length) return list(L.items.map(x => [esc(x.n), esc(L.model[x.n] || '–')]));
+      return '';
+    }
+    default: {
+      const more = (q.acceptedAnswers || []).filter(a => a !== q.modelAnswer);
+      return `<span class="kk">${esc(q.modelAnswer || q.acceptedAnswers?.[0] || '')}${more.length ? ` <span class="kl">${esc(t.kAlso)}: ${esc(more.join(' / '))}</span>` : ''}</span>`;
+    }
+  }
+}
+/* Eine Zeile des Schlüssels (Einheit der Seitenaufteilung); kt: Übungstitel davor (Mappe, Übung mit nur einer Aufgabe) */
+function hbKeyLi(q, t, no, kt = '') {
+  const k = hbKeyHTML(q, t);
+  const pts = hbPoints(q);
+  const model = !k && q.type === 'open_answer' ? `<div class="hb-sol hb-model hb-kmodel"${q.answerLanguage ? ` lang="${esc(q.answerLanguage)}"` : ''}>${rich(belegAbsatz(hbBelegCtx, q.modelAnswer) || '–')}</div>` : '';
+  return `<li class="hb-q hb-kq"><b class="n">${esc(String(no))}</b>${pts ? `<span class="hb-pts">${esc(t.pt(pts))}</span>` : ''}${kt ? `<div class="hb-kt">${kt}</div>` : ''}${model ? `<div class="hb-kl">${esc(t.model)}</div>${model}` : `<div class="hb-k">${k}</div>`}</li>`;
+}
+/* Kopfzeile des Schlüssels unter dem Titel: „Solo per l’insegnante · Punti: 46“ */
+const HB_LK = { it: 'Solo per l’insegnante', de: 'Nur für Lehrkräfte', en: 'For teachers only', fr: 'Réservé à l’enseignant', es: 'Solo para el profesorado' };
+const hbKeyMark = (L, t, total) => `<p class="hb-mark">${esc(HB_LK[L] || HB_LK.de)}${total ? ` · ${esc(t.pts)}: ${total}` : ''}</p>`;
 function hbKeyTable(x, t) {
   return `<table class="hb-key"><thead><tr><th>${esc(t.kNo)}</th><th>${esc(t.kAns)}</th></tr></thead><tbody>${x.questions
     .map((q, i) => `<tr><td>${i + 1}</td><td>${hbAnswer(q, t)}${q.explanation ? `<small>${rich(visibleText(q.explanation))}</small>` : ''}</td></tr>`)
@@ -231,6 +304,7 @@ function hbHTML(x, sol) {
   const link = dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id);
   instrCtx = x.language;
   hbBelegCtx = x;
+  const key = sol && hbOpt.compact;
   // Abschnitte („Prima dell’ascolto: …“) werden als Zwischenüberschrift gedruckt, nicht in jeder Frage.
   let phase = '';
   const qs = x.questions.map((q, i) => {
@@ -238,36 +312,25 @@ function hbHTML(x, sol) {
     const head = m && m[1] !== phase ? `<li class="hb-phase">${esc(m[1])}</li>` : '';
     if (m) phase = m[1];
     const prompt = m ? q.prompt.slice(m[0].length) : q.prompt;
+    if (key) return head + hbKeyLi(q, t, i + 1);
     return `${head}<li class="hb-q">${hbHead(x, q, i + 1, t, prompt)}${hbBody(q, t, sol)}${sol && q.explanation ? `<p class="hb-ex">${rich(visibleText(q.explanation))}</p>` : ''}</li>`;
   }).join('');
   const speech = x.media?.type === 'speech';
+  // Build 33 · Druck (WP7): Quellen gesammelt am Ende (vollständig, ohne Dubletten)
+  const Q = druckQuellen([x], L, speech ? t.demo : '');
+  const title = druckTitel(x.title);
   // Build 32 · Druck (WP4): Kopf mit Metazeile (Sprache · Niveau | Art des Blatts), Titel und Feldern Name/Klasse/Datum.
-  return `<div class="hb${sol && hbOpt.compact ? ' hb-compact' : ''}" data-l="${esc(L)}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([lang, x.level].filter(Boolean).join(' · '))}</b><span>${esc(sol ? (hbOpt.compact ? t.kKey : t.key) : t.sheet)}</span></header>
-  <h1>${esc(x.title)}</h1>
+  return `<div class="hb${key ? ' hb-compact' : ''}" data-l="${esc(L)}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([lang, x.level].filter(Boolean).join(' · '))}</b><span>${esc(sol ? (key ? t.kKey : t.key) : t.sheet)}</span></header>
+  <h1>${esc(title)}</h1>
+  ${key ? hbKeyMark(L, t, total) : ''}
   ${sol ? '' : `<div class="hb-id"><span>${esc(t.name)}</span><span>${esc(t.cls)}</span><span>${esc(t.date)}</span></div>`}
   ${sol ? '' : `<div class="hb-box"><div class="hb-box-t"><b>${esc(t.listen)}</b>${hbOpt.link && !local && !speech ? `<span>${esc(t.online)}: ${esc(link)}</span>` : ''}${hbOpt.link && hbWeb(x) ? `<span class="hb-web">${esc(hbWebLabel(L))}: ${esc(hbWeb(x))}</span>` : ''}</div>${hbOpt.link && (hbWeb(x) || (!local && !speech)) && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(hbWeb(x) || link, 'QR')}</i>` : ''}</div>`}
-  ${sol && hbOpt.compact ? hbKeyTable(x, t) : `<ol class="hb-list">${hbReading(x)}${qs}</ol>`}
+  <ol class="hb-list${key ? ' hb-keylist' : ''}">${key ? '' : hbReading(x, Q.short.get(x.id))}${qs}</ol>
   ${sol && hbOpt.transcript && transcriptShown(x) ? `<section class="hb-tr"><h3>${esc(t.tr)}</h3>${transcriptShown(x).split(/\n+/).filter(l => l.trim()).map(l => `<p>${esc(l)}</p>`).join('')}</section>` : ''}
-  <footer class="hb-src"><b>${esc(t.src)}</b> ${x.sources.map(s => esc(sol ? s.citation : visibleText(s.citation))).filter(Boolean).join(' · ')}${speech ? ' · ' + esc(t.demo) : ''}</footer>
+  ${Q.end}
   ${docFooter()}</div>`;
 }
-printTeaching = function (solutions) {
-  const x = findTask(teacherLessonId);
-  if (!x) return;
-  hbOpt.solutions = !!solutions;
-  docCurrent = { kind: 'listening', solutions: !!solutions };
-  let sheet = $('teaching-print');
-  if (!sheet) { sheet = document.createElement('section'); sheet.id = 'teaching-print'; document.body.append(sheet); }
-  sheet.dataset.design = docState.design;
-  sheet.classList.add('hb-mode');
-  sheet.style.setProperty('--doc-ac', getComputedStyle(document.documentElement).getPropertyValue('--blue').trim() || '#1a6dff');
-  const pick = `<label class="doc-design">Ausgabe <select data-hb="mode"><option value="0" ${solutions ? '' : 'selected'}>Aufgabenblatt</option><option value="1" ${solutions ? 'selected' : ''}>Lösungsschlüssel</option></select></label>
-    <label class="doc-design">Anweisungen <select data-instr="pref"><option value="target" ${instrPref === 'target' ? 'selected' : ''}>in der Zielsprache</option><option value="de" ${instrPref === 'de' ? 'selected' : ''}>auf Deutsch</option></select></label>`;
-  const opts = `<div class="doc-options"><label><input type="checkbox" data-hb-opt="link" ${hbOpt.link ? 'checked' : ''}>Link zum Anhören aufdrucken</label>${transcriptShown(x) ? `<label><input type="checkbox" data-hb-opt="transcript" ${hbOpt.transcript ? 'checked' : ''}>Transkript im Lösungsschlüssel</label>` : ''}</div>`;
-  sheet.innerHTML = docControls(designPicker() + pick) + opts + hbHTML(x, !!solutions);
-  if ($('teaching-dialog')?.open) $('teaching-dialog').close();
-  document.body.classList.add('previewing-teaching');
-};
+/* Build 33 · Druck: Die Druckvorschau baut dialog.js (printTeaching); hier nur die Zusätze (Link, Transkript, Merkkasten). */
 document.addEventListener('change', e => {
     const o = e.target.closest('[data-hb-opt]');
   if (o) { hbOpt[o.dataset.hbOpt] = o.checked; printTeaching(hbOpt.compact ? 2 : hbOpt.solutions); }

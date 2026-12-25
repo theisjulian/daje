@@ -1642,3 +1642,59 @@ nur Inter/Atkinson/Lora im PDF (pdffonts). `ALLE=1` prüft alle Grammatik- und H
 erzwingt, greift die Rückfallregel `@supports (-webkit-touch-callout: none)` (Blatt 175 mm breit, Höhe frei). Nicht am echten Gerät getestet.
 **Runde 3/4:** kurze Quellenzeile unter Texten + vollständige Angabe am Ende (WP7), kompakte Lösungsschlüssel (WP8), Wortliste mit laufendem
 Kopf/Testfassung (WP9), Anpassen-Dialog (WP10), Punkte „/ 10“, Titel mit „(2)“ (P3-01), Word-Export, Druckwege Schulleitung/Elterngespräch.
+
+### 7k-b33-druck · Build 33: Druck, Runde 3 von 4 – Quellen, Schlüssel, Punkte, Wortliste, Anpassen, weitere Druckwege (25.12.2026)
+
+**Quellen (WP7).** `druckQuellen(xs, L, extra)` in `worksheet.js` liefert je Übung eine **Kurzzeile** (Titel/Website · Lizenz · „vollständige
+Angabe [n]“), die direkt unter dem Text steht (`.hb-srck`, im Lese-Block oder als `li.hb-srck-li` nach einer Lückenübung, in der Seitenaufteilung
+„stick“), und am Ende **eine** Liste „Quellen/Fonti/Sources/Fuentes“ (`footer.hb-src`, je Angabe ein `<p>`, dedupliziert). Eigene Übungen nur
+noch als eine neutrale Zeile („Übungen: eigene (daje).“ bzw. „Esercizi: originali daje.“), keine Lehrwerksnamen. `druckZitat()` kürzt lange
+Zitate (Versionslink `action=history`, Lizenz-Nachsatz → „Bearbeitung unter derselben Lizenz.“, Bearbeitungsvermerke → „Gekürzt und
+vereinfacht.“ / „Wörtlich, gekürzt.“, „Apostrophe typografisch vereinheitlicht“ gestrichen, Versionslinks auch mit Klammern im Titel): Gesamtlänge der Fremdzitate 100 057 → 62 666 Zeichen. „Übungstext (eigener Text)“ entfällt im Druck.
+
+**Kurzer Schlüssel (WP8).** `hbKeyHTML/hbKeyLi/hbKeyMark` (hoerblatt.js): fließende Zeile mit kleinen Indizes (`1 sono  2 sei …`), Punkte je
+Aufgabe rechts, Kopf „Nur für Lehrkräfte · Punkte: N“; Fehlerkorrektur als ~~falsch~~ richtig, Ordnen „von oben nach unten 1 · 6 …“,
+offene Aufgaben mit kompakter Musterlösung. Übungsüberschriften im Schlüssel (`li.hb-kth`) kleben an ihrer ersten Zeile. Gilt für Mappen,
+Hörblätter und CILS (`cils.js`). m-10-key, m-pp7-key, c-cils-key: je 1 Seite.
+
+**Punkte (/ n).** Rechts an jedem Auftrag (`.hb-pts`, `hbPoints`), abschaltbar („Punkte je Aufgabe“). Der Drucktest vergleicht die Summe im
+Blatt mit dem Schlüssel (m-pp7 56/56, m-10 95/95, h-bar 18/18, r-lesev-kl13 7/7).
+
+**Titel (P3-01).** `druckTitel()` entfernt „(2)“-Endungen; gleiche Titel in einer Mappe werden in Blattreihenfolge neu nummeriert „(1), (2)“;
+`druckAuftrag()` streicht „(parte 1/2)“ u. ä. aus Aufträgen. h1 entfällt, wenn es dem einzigen Aufgabentitel gleicht.
+
+**Wortliste (WP9).** `vocabDocHTML` neu: Kopf „Sprache · N Einträge | Wortliste/Test“, laufender Kopf ab Seite 2 (`.hb-run`, im Test mit
+Namensfeld), bis 37+ Zeilen je Seite (`.many`, dichte Stufe `.dense`, wenn sie eine Seite spart). **Testfassung**: Zielsprache oder Deutsch
+leer (`docState.layout = test-de | test-it`), mit Name/Klasse/Datum. Testfassung hat bewusst höhere Zeilen (Schreibraum): 37 Einträge = 2 Seiten.
+
+**Anpassen (WP10).** `dlgAusgabe()` mit Beschreibung je Wahl („Für die Klasse, mit Namensfeld“ / „Ausgefüllt, mit Erklärungen“ / „Kompakt
+zum Korrigieren, mit Punkten“), `dlgZusaetze()` nur mit vorhandenen Funktionen (Punkte, Zeilennummern nur bei Lesetexten, Regel nur bei
+Grammatik mit Regel, QR nur bei Sitzung). Jede Änderung → `saveDocState()` + `dlgRelayout()` (Vorschau sofort). i18n:
+`werkzeuge/i18n/rows_b33druck.py`.
+
+**Seitenfüllung.** `hbPaginate` probiert nach dem Normalplan Varianten (dicht / Lesetext teilen / Stufe 2 `dense2`) und nimmt die mit weniger
+Seiten oder besser gefüllten vorderen Seiten (Seiten vor einem Blattwechsel zählen als voll); zuletzt kürzt es höchstens zwei Schreiblinien
+einer langen Schreibaufgabe, wenn das eine Seite spart. Lesetexte werden nur geteilt, wenn auf beiden Seiten ≥ 3 Zeilen stehen; Schreiblinien nur mit ≥ 2 Linien je Seite (auch bei 4–5 Linien).
+Seiten gesamt über die 60 alten Fälle: 171 → 161 (u. a. m-pp7 4→3, m-10 7→6, m-5-merk 5→4, m-kl12 5→4, t-rf-kurz/t-auswahl 2→1).
+
+**Weitere Druckwege (WP12).** Schulleitungsblatt (`klSchuleDruck`, aufgabe.js) und Einzelansicht/Elterngespräch (`klSoloDruck`) laufen jetzt
+durch die normale Druckvorschau: A4, theis-Logo, © 2026, „Seite n von N“, kein Emoji (✋ → „Handzeichen“), Gestaltungswahl. Alte Wege
+(`#kl-schule-print`, `body.printing-schule`, `window.print()` der Ansicht) sind ersetzt, ihre CSS-Regeln gelöscht.
+**Word** (`docWordHTML/docWordFile`, docs.js): gleiche Gliederung wie das PDF, Lücken als Unterstriche, Kästchen ☐/☒, Zuordnen als Tabelle,
+Schreiblinien, Schlüssel als Fließzeile, Quellen am Ende, „theis · © 2026“, Schrift wie gewählt mit Arial/Georgia als Ersatz, schwarz-weiß.
+**CILS**: Übungen ohne Prüfungsteil tragen ihren Titel statt „CILS“, kein leerer Auftrag. **Toter Code entfernt:** `printTeaching` in
+portal.js/instr.js/docs.js/hoerblatt.js (nur noch dialog.js), `printBody` (views.js), `docControls/designPicker/showDoc` (docs.js).
+
+**iOS/Safari.** WebKit ist hier nicht verfügbar (nur Chromium). Die Ersatzregeln in `@supports (-webkit-touch-callout: none)` sind jetzt robust:
+Blatt als Block in Inhaltshöhe, `zoom: 0.94` (≤ 256 × 165 mm), nie geteilt, danach Seitenwechsel, nichts abgeschnitten. `IOS=1 node
+tests/druck.e2e.cjs` druckt diese Regeln in Chromium mit 6/12/15/20 mm Geräterand nach – gleiche Seitenzahl wie die Vorschau.
+**Bitte am echten iPhone/iPad prüfen.**
+
+**Test.** `druck.e2e.cjs` jetzt 64 Fälle (neu: v-liste-test, d-ohne-punkte-zeilen, s-schule, s-einzelansicht mit `__mockSb`) und Regeln
+WP7 (Kurzzeile am Text, Verweise [n] vorhanden, Liste am Ende, keine Dubletten/Vermerke), WP8 (Überschrift nie ohne erste Schlüsselzeile),
+Pkt (Punkte an jedem Auftrag, Summe Kopf = Zeilen, Blatt = Schlüssel), P3 (Titelnummern in Reihenfolge, kein „(parte“), R6 (Lesetext ≥ 3
+Zeilen nach Umbruch), R7 hart (vordere Seiten ≥ 70 %, letzte ≥ 20 %, Seite vor Blattwechsel = letzte; begründete Ausnahmen `R7_AUSNAHMEN`).
+Netz im Test: toter Proxy (bypass 127.0.0.1) + `serviceWorkers: 'block'`.
+
+**Runde 4 (offen):** Schlüssel für Wortlisten-Test (Lösungsblatt); Einzelansicht/Schulleitung in weiteren Sprachen; Word-Export am echten
+Word prüfen; Anfangsseiten bei unteilbaren Zuordnungen (m-kl12-loes S.1 65 %); Testfassung der Wortliste ggf. enger (37 Zeilen auf 1 Seite).

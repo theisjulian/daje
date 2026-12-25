@@ -1207,28 +1207,7 @@ function showTeaching(id) {
   }</p><div class="studio-actions"><button class="button primary" data-kl-one="${esc(x.id)}">Mit Klasse teilen</button><button class="button secondary" data-portal="back-lesson">${x.kind === 'grammar' ? 'Übung ansehen' : 'Hörübung ansehen'}</button><button class="button secondary" data-portal="copy-embed" data-id="${esc(x.id)}">Einbett-Code kopieren</button></div>`;
   dialog.showModal();
 }
-function printTeaching(solutions) {
-  const x = findTask(teacherLessonId);
-  if (!x) return;
-  let sheet = $('teaching-print');
-  if (!sheet) {
-    sheet = document.createElement('section');
-    sheet.id = 'teaching-print';
-    document.body.append(sheet);
-  }
-  sheet.innerHTML = `<div class="print-controls"><button class="button secondary" data-portal="close-print">Zurück zur Hörübung</button><button class="button primary" data-portal="do-print">Drucken / als PDF speichern</button></div><header><b>theisapps · daje</b><span>${solutions ? 'Lösungsschlüssel' : 'Aufgabenblatt'}</span></header><h1>${esc(x.title)}</h1><p>${portalLang(x.language)} · ${x.level}</p>${!solutions ? '<p>Name: ______________________________ &nbsp; Datum: ______________</p>' : ''}${x.media.type === 'speech' ? '<p class="print-demo">Demo mit synthetischer Browserstimme; keine authentische Aufnahme.</p>' : ''}<ol>${x.questions
-    .map(q => {
-      const answer = solutionText(q);
-      // Build 26: **fett**/*kursiv* auch im Druckblatt auszeichnen (rich escapt zuerst)
-      return `<li><h3>${rich(q.prompt)}</h3>${solutions ? `<p><b>${esc(answer)}</b></p><p>${rich(q.explanation || '')}</p>${q.type === 'short_answer' ? `<p>Weitere hinterlegte Varianten: ${esc(q.acceptedAnswers.join(' / '))}</p>` : ''}` : printBody(q)}</li>`;
-    })
-    .join(
-      ''
-    )}</ol><footer><h3>Medium und Quelle</h3>${x.sources.map(s => `<p>${esc(s.citation)}${s.url ? '<br>' + esc(s.url) : ''}</p>`).join('')}<p>${x.media.type === 'audio' ? esc(x.media.url) : x.media.type === 'youtube' ? 'https://www.youtube.com/watch?v=' + x.media.videoId : x.media.type === 'link' ? x.media.url : x.media.type === 'film' ? 'Film: ' + x.media.title + (x.media.year ? ' (' + x.media.year + ')' : '') + ' – Szene wird im Unterricht gezeigt.' : 'Browser-Sprachausgabe des eigenen Übungstextes im Portal.'}</p></footer>`;
-  if ($('teaching-dialog')?.open) $('teaching-dialog').close();
-  document.body.classList.add('previewing-teaching');
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}
+/* printTeaching: Druckvorschau mit Anpassen-Dialog in dialog.js (Build 33 · Druck: alter Druckweg entfernt) */
 
 function showVocabularySet(id) {
   const x = contentList('vocabulary').find(x => x.id === id);

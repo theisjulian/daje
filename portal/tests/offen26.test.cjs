@@ -90,11 +90,13 @@ const read = f => fs.readFileSync(path.join(dist, f), 'utf8');
   ok(ctx.gapHTML('**[[g1]]** e [[g2]]', id => '[' + id + ']') === '<b>[g1]</b> e [g2]', 'gapHTML: Fettdruck über eine Lücke');
   ok(ctx.rich('2 * 3 = 6 e 4*5') === '2 * 3 = 6 e 4*5', 'rich: einzelne Sternchen (Rechnung) bleiben');
   ok(/const html = gapHTML\(q\.text, \(id, n\) => gap\(id, n, satzAnf\[id\]\)\)/.test(V) && !/esc\(q\.text\.slice\(last/.test(V), 'views: Lückentext über gapHTML');
-  ok(/gapHTML\(q\.text, \(\) => '________'\)/.test(V), 'views: Druckblatt über gapHTML');
+  // Build 33 (Druck): das alte Druckblatt printBody war toter Code und ist entfernt; gedruckt wird über hoerblatt.js (gapHTML, s. u.)
+  ok(!/function printBody\(/.test(V), 'views: kein totes Druckblatt printBody mehr');
   ok(/const html = gapHTML\(q\.text, id =>/.test(read('hoerblatt.js')) && !/esc\(q\.text\.slice/.test(read('hoerblatt.js')), 'hoerblatt: Lückentext über gapHTML');
   ok(/<div class="q-prompt" lang="de">\$\{rich\(q\.promptHelp\)\}/.test(V), 'views: deutsche Anweisung zuerst mit rich');
   ok(/<li>\$\{rich\(i\)\}<\/li>/.test(V), 'views: Unterrichtsnotizen mit rich');
-  ok(/<h3>\$\{rich\(q\.prompt\)\}<\/h3>/.test(read('portal.js')), 'portal: Druck-Lösungsblatt mit rich');
+  // Build 33: toter Druckweg in portal.js entfernt; Aufträge im Druck über hbHead mit rich (hoerblatt.js)
+  ok(!/function printTeaching\(/.test(read('portal.js')) && /rich\(/.test(read('hoerblatt.js')), 'portal: kein toter Druckweg, Druck mit rich');
   // Daten: Felder, die die App ohne Auszeichnung zeigt (Titel, Beschreibung, Optionen von Zuordnungen …), enthalten keine **
   const ohneRich = [];
   for (const p of stock) {

@@ -26,13 +26,14 @@ const DOC_COLUMNS = [
   ['related', 'Verwandte Wörter'],
   ['image', 'Bild']
 ];
-let docState = { design: 'schlicht', font: 'auto', accent: 'schwarz', layout: 'list', cols: ['target', 'de'] }; // font/accent: nur noch gespeichert (Build 32)
+// font/accent: nur noch gespeichert (Build 32); points/zeilen: Zusätze im Anpassen-Dialog (Build 33); layout: Wortliste oder Testfassung
+let docState = { design: 'schlicht', font: 'auto', accent: 'schwarz', layout: 'list', cols: ['target', 'de'], points: true, zeilen: true };
 try {
   Object.assign(docState, JSON.parse(localStorage.getItem('ripassa-doc-v1') || '{}'));
 } catch {
   /* ohne Speicher */
 }
-docState.layout = 'list';
+if (!['list', 'test-de', 'test-it'].includes(docState.layout)) docState.layout = 'list';
 if (!DOC_DESIGNS.some(d => d[0] === docState.design)) docState.design = 'schlicht';
 const saveDocState = () => {
   try {
@@ -68,10 +69,17 @@ function docCell(w, k, layout) {
       return `<td>${esc(w[k] || '')}</td>`;
   }
 }
+/* Build 33 · Druck (WP9): Wortliste wie die Blätter – Metazeile, Titel, in der Testfassung Name/Klasse/Datum und eine
+   leere Spalte mit Schreiblinie; ab Seite 2 laufender Kopf (dlgPaginate). Keine Lehrwerk- oder Verlagsnamen. */
+const DOC_LAYOUTS = x => [
+  ['list', 'Wortliste'],
+  ['test-de', `Test: ${portalLang(x.language)} eintragen`],
+  ['test-it', 'Test: Deutsch eintragen']
+];
 function vocabDocHTML(x) {
   const cols = docColumnsFor(x).filter(([k]) => docState.cols.includes(k) || k === 'target');
   const order = cols.length ? cols : [['target', portalLang(x.language)], ['de', 'Deutsch']];
-  const layout = docState.layout;
+  const layout = order.some(([k]) => k === 'de') ? docState.layout : 'list';
   const head = order.map(([, l]) => `<th>${esc(l)}</th>`).join('');
   let last = null;
   const rows = x.entries
@@ -81,32 +89,13 @@ function vocabDocHTML(x) {
       return sec + `<tr>${order.map(([k]) => docCell(w, k, layout)).join('')}</tr>`;
     })
     .join('');
-  const book = x.catalog?.textbook?.series ? ' · ' + esc(x.catalog.textbook.series) + (x.catalog.textbook.volume ? ' ' + esc(x.catalog.textbook.volume) : '') : '';
-  const test = layout === 'test-de' ? 'Test: auf ' + portalLang(x.language) + ' schreiben' : layout === 'test-it' ? 'Test: auf Deutsch schreiben' : '';
-  return `<h1>${esc(x.title.replace(/^Wortschatz · /, ''))}</h1>
-  <p class="doc-meta">${esc(portalLang(x.language))}${x.level && x.level !== 'A1' ? ' · ' + esc(x.level) : ''} · ${x.entries.length} Einträge${book}${test ? ' · ' + esc(test) : ''}</p>
-  ${layout !== 'list' ? '<p class="doc-name">Name: ______________________________ &nbsp; Datum: ______________</p>' : ''}
-  <table class="doc-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
+  const test = layout !== 'list';
+  const meta = [portalLang(x.language), x.level && x.level !== 'A1' ? x.level : '', `${x.entries.length} Einträge`].filter(Boolean).join(' · ');
+  return `<header class="hb-top"><b>${esc(meta)}</b><span>${test ? 'Test' : 'Wortliste'}</span></header>
+  <h1>${esc(x.title.replace(/^Wortschatz · /, ''))}</h1>
+  ${test ? '<div class="hb-id"><span>Name</span><span>Klasse</span><span>Datum</span></div>' : ''}
+  <table class="doc-table${test ? ' doc-test' : ''}${order.length > 3 ? ' many' : ''}" data-name="${test ? 'Name' : ''}"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
   ${docFooter()}`;
-}
-function docControls(extra = '') {
-  return `<div class="print-controls"><button class="button secondary" data-portal="close-print">Zurück</button><span class="doc-actions">${extra}<button class="button secondary" data-doc="word">Word-Datei</button><button class="button primary" data-portal="do-print">Drucken / als PDF</button></span></div>`;
-}
-function designPicker() {
-  return `<label class="doc-design">Design <select data-doc="design">${DOC_DESIGNS.map(([k, l]) => `<option value="${k}" ${docState.design === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
-}
-function showDoc(inner, extraControls) {
-  let sheet = $('teaching-print');
-  if (!sheet) {
-    sheet = document.createElement('section');
-    sheet.id = 'teaching-print';
-    document.body.append(sheet);
-  }
-  sheet.dataset.design = docState.design;
-  sheet.style.setProperty('--doc-ac', getComputedStyle(document.documentElement).getPropertyValue('--blue').trim() || '#1a6dff');
-  sheet.innerHTML = docControls(designPicker() + (extraControls || '')) + `<div class="doc-body">${inner}</div>`;
-  document.body.classList.add('previewing-teaching');
-  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 let docCurrent = null;
 function openVocabDoc(id) {
@@ -115,60 +104,106 @@ function openVocabDoc(id) {
   docCurrent = { kind: 'vocab', id };
   renderVocabDoc();
 }
-function renderVocabDoc() {
-  const x = contentList('vocabulary').find(x => x.id === docCurrent.id);
-  const avail = docColumnsFor(x);
-  const options = `<div class="doc-options"><div class="doc-opt-group"><b>Spalten</b>${avail
-    .map(([k, l]) => `<label><input type="checkbox" data-doc-col="${k}" ${docState.cols.includes(k) ? 'checked' : ''} ${k === 'target' ? 'disabled checked' : ''}>${l}</label>`)
-    .join('')}</div><div class="doc-opt-group"><b>Aufbau</b>${[
-    ['list', 'Wortliste'],
-    ['test-de', 'Test: Italienisch ausfüllen'],
-    ['test-it', 'Test: Deutsch ausfüllen']
-  ]
-    .map(([k, l]) => `<label><input type="radio" name="doc-layout" data-doc-layout="${k}" ${docState.layout === k ? 'checked' : ''}>${l}</label>`)
-    .join('')}</div></div>`;
-  showDoc(vocabDocHTML(x), '');
-  $('teaching-print').querySelector('.print-controls').insertAdjacentHTML('afterend', options);
-}
-/* Aufgabenblatt: Design und Word ergänzen */
-{
-  const base = printTeaching;
-  printTeaching = function (solutions) {
-    base(solutions);
-    const sheet = $('teaching-print');
-    if (!sheet) return;
-    docCurrent = { kind: 'listening', solutions };
-    sheet.dataset.design = docState.design;
-    sheet.style.setProperty('--doc-ac', getComputedStyle(document.documentElement).getPropertyValue('--blue').trim() || '#1a6dff');
-    const controls = sheet.querySelector('.print-controls');
-    controls.innerHTML = docControls(designPicker()).replace(/^<div class="print-controls">|<\/div>$/g, '');
-    if (!sheet.querySelector('.doc-foot')) sheet.insertAdjacentHTML('beforeend', docFooter());
-  };
+/* renderVocabDoc: dialog.js (Vorschau mit Anpassen-Dialog) */
+function renderVocabDoc() {}
+/* Build 33 · Druck (WP12): Word-Export mit derselben Gliederung wie das PDF – Kopfzeile, Titel, nummerierte Aufgaben mit
+   Punkten, Lücken als Unterstriche, Kästchen als ☐/☒, Schreiblinien, Schlüssel als fließende Zeile, Quellen am Ende,
+   theis · © 2026. Schrift wie im Druck (mit Arial/Georgia als Ersatz), schwarz-weiß. Word teilt selbst in Seiten. */
+function docWordHTML() {
+  const src = $('teaching-print');
+  const box = document.createElement('div');
+  // Hörblatt/Arbeitsblatt: die ungeteilte Fassung; Wortliste: alle Seiten zu einer Tabelle
+  if (src.querySelector('.hbp') && typeof hbFlatHTML === 'string' && hbFlatHTML) box.innerHTML = hbFlatHTML;
+  else {
+    const pgs = [...src.querySelectorAll('.pages > .paper')].map(p => p.cloneNode(true));
+    const first = pgs[0];
+    if (!first) return '';
+    const tb = first.querySelector('tbody');
+    pgs.slice(1).forEach(p => p.querySelectorAll('tbody tr').forEach(r => tb?.append(r)));
+    box.append(...first.childNodes);
+  }
+  const q = sel => [...box.querySelectorAll(sel)];
+  const rep = (n, html) => n.replaceWith(Object.assign(document.createElement('template'), { innerHTML: html }).content);
+  q('.print-controls,.doc-options,.dlg-head,.dlg-side,img,.doc-pn,.zn,.hb-run,.doc-foot,.hb-cut').forEach(n => n.remove());
+  q('.pz').forEach(n => rep(n, '→'));
+  q('.gp').forEach(n => {
+    const t = n.textContent.trim();
+    const mm = parseFloat(n.style.minWidth) || 30;
+    rep(n, t ? `<u>${esc(t)}</u>` : '_'.repeat(Math.max(6, Math.round(mm / 2.4))));
+  });
+  q('i.bx').forEach(n => rep(n, n.classList.contains('num') ? `[${n.textContent.trim() || '\u2002\u2002'}] ` : n.classList.contains('on') || n.closest('.hb-o.ok') ? '☒ ' : '☐ '));
+  q('.hb-line').forEach(n => rep(n, '<p class="wl">&nbsp;</p>'));
+  q('.hb-id').forEach(n => rep(n, `<p class="id">${[...n.children].map(c => esc(c.textContent) + ': ' + '_'.repeat(c === n.firstElementChild ? 28 : 14)).join('&emsp;')}</p>`));
+  q('.hb-top').forEach(n => rep(n, `<p class="top">${[...n.children].map(c => esc(c.textContent)).join(' · ')}</p>`));
+  q('.hb-ex-title').forEach(n => {
+    const no = n.querySelector('.hb-exn')?.textContent || '';
+    const sub = n.querySelector('small')?.textContent || '';
+    n.querySelectorAll('.hb-exn, small').forEach(x => x.remove());
+    rep(n, `<h2>${no ? esc(no) + '&emsp;' : ''}${esc(n.textContent.trim())}${sub ? ` <span class="sub">· ${esc(sub)}</span>` : ''}</h2>`);
+  });
+  q('.hb-phase:not(.hb-ex-title)').forEach(n => rep(n, `<h3>${esc(n.textContent.trim())}</h3>`));
+  q('.hb-qh').forEach(n => {
+    const pts = n.querySelector('.hb-pts');
+    if (pts) n.querySelector('.hb-p')?.insertAdjacentHTML('beforeend', ` <span class="pts">(${esc(pts.textContent.trim()).replace(/ /g, '&nbsp;')})</span>`), pts.remove();
+  });
+  q('.hb-kq').forEach(n => {
+    const pts = n.querySelector(':scope > .hb-pts');
+    if (pts) pts.replaceWith(Object.assign(document.createElement('span'), { className: 'pts', textContent: ' · ' + pts.textContent.trim() + ' ' }));
+  });
+  q('.hb-k .kk').forEach((n, i, all) => n.insertAdjacentHTML('beforeend', n.nextElementSibling ? '&emsp;' : ''));
+  q('.kn').forEach(n => n.insertAdjacentHTML('beforeend', '&nbsp;'));
+  // Zuordnen: zwei Spalten als Tabelle (Word kennt kein Grid)
+  q('.hb-match').forEach(n => {
+    const [L, R] = [...n.children].map(c => [...c.children]);
+    const rows = Array.from({ length: Math.max(L.length, R.length) }, (_, i) => {
+      const l = L[i], r = R[i];
+      const cell = x => (x ? `<b>${esc(x.querySelector('b')?.textContent || '')}</b>&ensp;${x.querySelector('span')?.innerHTML || ''}` : '');
+      const box = l ? `[${esc(l.querySelector('em')?.textContent.trim() || '') || '\u2002\u2002'}]` : '';
+      return `<tr><td>${cell(l)}</td><td class="c">${box}</td><td>${cell(r)}</td></tr>`;
+    });
+    rep(n, `<table class="m">${rows.join('')}</table>`);
+  });
+  q('.hb-bank').forEach(n => rep(n, `<p class="bank">${[...n.children].map(c => esc(c.textContent)).join(' · ')}</p>`));
+  // Listen ohne Word-Nummerierung (die Nummern stehen im Text)
+  q('ol, ul').forEach(n => {
+    const d = document.createElement('div');
+    d.className = n.className;
+    [...n.children].forEach(li => {
+      if (li.tagName !== 'LI') return d.append(li);
+      const x = document.createElement('div');
+      x.className = li.className;
+      x.append(...li.childNodes);
+      d.append(x);
+    });
+    n.replaceWith(d);
+  });
+  q('svg').forEach(n => n.remove()); // QR-Code und Zeichen: in Word nur die Adresse
+  q('.hb-qh > div.hb-p').forEach(n => {
+    const x = document.createElement('span');
+    x.innerHTML = n.innerHTML;
+    n.replaceWith(x);
+  });
+  q('b.n').forEach(n => n.textContent.trim() ? n.insertAdjacentHTML('beforeend', '&ensp;') : n.remove());
+  box.querySelector('.hb')?.removeAttribute('style');
+  return box.innerHTML + '<p class="foot">theis · © 2026</p>';
 }
 function docWordFile() {
-  const sheet = $('teaching-print').cloneNode(true);
-  // Hörblatt: für Word die ungeteilte Fassung (Word teilt selbst in Seiten).
-  if (sheet.querySelector('.hbp') && typeof hbFlatHTML === 'string' && hbFlatHTML) sheet.querySelector('.pages').innerHTML = '<div class="paper">' + hbFlatHTML + '</div>';
-  sheet.querySelectorAll('.paper').forEach(p => (p.style.zoom = ''));
-  sheet.querySelectorAll('.print-controls,.doc-options,.dlg-head,.dlg-side,img,.doc-pn,.zn').forEach(n => n.remove());
-  const pgs = [...sheet.querySelectorAll('.pg')];
-  if (pgs.length > 1) {
-    const tb = pgs[0].querySelector('tbody');
-    pgs.slice(1).forEach((p, i) => {
-      p.querySelectorAll('tbody tr').forEach(r => tb.append(r));
-      if (i < pgs.length - 2) p.remove();
-    });
-    pgs[0].querySelector('.doc-foot')?.remove();
-    pgs[pgs.length - 1].querySelectorAll('.doc-table').forEach(t => t.remove());
-  }
-  sheet.querySelectorAll('.doc-logo').forEach(n => (n.textContent = 'theis'));
-  const ac = '#111'; // Build 32 · Druck: schwarz-weiß
-  const wf = (getComputedStyle($('teaching-print').querySelector('.paper') || document.body).fontFamily || 'Calibri, Arial, sans-serif').replace(/"/g, "'");
-  const css = `body{font-family:${wf};font-size:11pt;color:#111}h1{font-size:22pt;color:${ac}}h3{font-size:12pt;margin:0}table{border-collapse:collapse;width:100%}th{background:#eef2f8;text-align:left;border:1px solid #bbb;padding:6px}td{border:1px solid #ccc;padding:6px}td.blank{height:26pt}header{border-bottom:2px solid ${ac};margin-bottom:12pt}footer{border-top:1px solid #bbb;margin-top:18pt;padding-top:6pt;font-size:9pt}li{margin:12pt 0}`;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Dokument</title><style>${css}</style></head><body>${sheet.innerHTML}</body></html>`;
-  const title = (sheet.querySelector('h1')?.textContent || 'Dokument').replace(/[^\p{L}\p{N} _-]+/gu, '').trim().slice(0, 60);
+  const body = docWordHTML();
+  const fam = (getComputedStyle($('teaching-print').querySelector('.paper') || document.body).fontFamily || 'Arial').replace(/"/g, "'");
+  const wf = /Lora|serif/i.test(fam) ? `${fam.split(',')[0]}, Georgia, 'Times New Roman', serif` : `${fam.split(',')[0]}, Arial, Helvetica, sans-serif`;
+  const css = `@page{size:21cm 29.7cm;margin:1.4cm 1.5cm 1.4cm 2cm}body{font-family:${wf};font-size:11pt;line-height:1.4;color:#111}
+p{margin:0 0 6pt}.top{font-size:8pt;color:#555;border-bottom:.5pt solid #999;padding-bottom:3pt;margin-bottom:10pt}
+h1{font-size:20pt;margin:0 0 10pt;font-weight:bold}h2{font-size:12pt;margin:16pt 0 6pt;padding-bottom:2pt;border-bottom:.75pt solid #111}h3{font-size:11pt;margin:8pt 0 4pt}
+.sub{font-size:8pt;font-weight:normal;color:#555}.id{margin:0 0 12pt;font-size:9pt}.pts{font-size:8pt;font-weight:normal;color:#555}
+.hb-qh{font-weight:bold;margin:10pt 0 4pt}.hb-note,.hb-hint{font-size:9pt;color:#555}.bank{border:.75pt solid #111;padding:4pt 6pt}
+.wl{border-bottom:.5pt solid #777;margin:0;line-height:22pt}.hb-o{margin:0 0 2pt}
+table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}table.m td{border:0;padding:1pt 6pt}table.m td.c{width:12mm;text-align:center}th{text-align:left;font-size:9pt;border-bottom:1pt solid #111;padding:3pt 6pt}td{border-bottom:.5pt solid #999;padding:3pt 6pt;vertical-align:top}td.blank{height:18pt}
+.hb-kq{margin:0 0 6pt}.hb-kt{font-weight:bold}.kn{font-size:8pt;color:#555}.hb-mark{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555}
+.hb-src{border-top:.5pt solid #999;margin-top:16pt;padding-top:4pt;font-size:8pt;color:#333}.foot{margin-top:18pt;font-size:8pt;color:#555}a{color:inherit;text-decoration:none}.hb-kt{display:inline}`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Dokument</title><style>${css}</style></head><body>${body}</body></html>`;
+  const title = (Object.assign(document.createElement('div'), { innerHTML: body }).querySelector('h1')?.textContent || 'Dokument').replace(/[^\p{L}\p{N} _-]+/gu, '').trim().slice(0, 60) || 'Dokument';
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['﻿', html], { type: 'application/msword' }));
+  a.href = URL.createObjectURL(new Blob(['\ufeff', html], { type: 'application/msword' }));
   a.download = title + '.doc';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -195,13 +230,6 @@ document.addEventListener('click', e => {
     saveDocState();
     renderVocabDoc();
   }
-});
-document.addEventListener('change', e => {
-  const d = e.target.closest('select[data-doc="design"]');
-  if (!d) return;
-  docState.design = d.value;
-  saveDocState();
-  $('teaching-print').dataset.design = d.value;
 });
 {
   const base = showVocabularySet;

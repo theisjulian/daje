@@ -5,6 +5,7 @@
  *   ALLE=1          zusätzlich JEDES Grammatik- und Hörpaket als Einzelblatt (schnell, nur DOM-Regeln, kein PDF)
  *   NUR=id,id       mit ALLE=1: nur diese Pakete
  *   PDF=0           ohne page.pdf (nur DOM im Druckmodus)
+ *   IOS=1           zusätzlich die iOS-Ersatzregeln mit 6/12/15/20 mm Geräterand drucken (gleiche Seitenzahl?)
  *   AUS=<Ordner>    PDFs der Fälle dorthin schreiben (sonst temporär)
  *
  * Ablauf je Fall: App als Lehrkraft (Supabase-Hosts gesperrt, kein Netz nach außen), Ausgabe öffnen, Schriften laden,
@@ -102,6 +103,8 @@ const CASES = [
   ['m-hoeren-gemischt', ws(['it-a2-ordine-al-bar', 'g-daje-202-012'], 0, 'Hören und Grammatik'), 3, 'blatt'],
   ['v-liste', `docState.cols=['target','de'];saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');`, 1, 'liste'],
   ['v-liste-voll', `docState.cols=['target','de','definition','example','usage','related'];saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');`, 4, 'liste'],
+  ['v-liste-test', `docState.cols=['target','de'];docState.layout='test-de';saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');`, 2, 'liste'],
+  ['d-ohne-punkte-zeilen', `docState.points=false;docState.zeilen=false;saveDocState();` + one('g-it13-leseverstehen-s1', 0), 3, 'blatt'],
   ['v-redemittel', `docState.cols=['target','de'];saveDocState();openVocabDoc('it-redemittel-referat');`, 1, 'liste'],
   // Gestaltungen, deutsche Anweisungen, CILS-Satz (R16)
   ['d-leicht-m5', `docState.design='leicht';saveDocState();` + ws(F5, 0, 'Leicht lesbar'), 5, 'blatt', 'leicht'],
@@ -111,8 +114,32 @@ const CASES = [
   ['d-deutsch-m10', `setInstrPref('de');` + ws(F10, 0, 'Deutsch'), 7, 'blatt', '', 'de'],
   ['d-deutsch-hbar-loes', `setInstrPref('de');` + one('it-a2-ordine-al-bar', 1), 3, 'loes', '', 'de'],
   ['c-cils', `docCurrent={kind:'cils',solutions:0};dlgShow({title:'CILS',side:'',paper:cilsSheetHTML(${JSON.stringify(['g-it13-leseverstehen-s1', 'it-a2-ordine-al-bar', 'g-daje-202-012'])},0,'CILS · Prova di prova')});`, 5, 'blatt'],
+  // Build 33 (WP12): Schulleitungsblatt und Einzelansicht einer Person (Elterngespräch, mit __mockSb)
+  ['s-schule', `klSchuleDruck();`, 2, 'info'],
+  ['s-einzelansicht', `(async()=>{const c=__mockSb(24);ACC.teacher='approved';klTeach=c;view='sitzung';klSolo={code:c,id:'p0'};await klDashPage();await new Promise(r=>setTimeout(r,200));klSoloDruck();})()`, 2, 'info'],
   ['c-cils-key', `docCurrent={kind:'cils',solutions:2};dlgShow({title:'CILS',side:'',paper:cilsSheetHTML(${JSON.stringify(['g-it13-leseverstehen-s1', 'it-a2-ordine-al-bar'])},2,'CILS · Chiavi')});`, 1, 'key']
 ];
+// Build 33: begründete Ausnahmen von R7 (vordere Seite < 70 % bzw. letzte Seite < 20 %)
+const R7_AUSNAHMEN = {
+  'm-kl12-loes': 'S.1 (65 %): danach folgt eine unteilbare Zuordnung mit 10 Paaren (Aufgabe 2), die nicht mehr passt',
+  'd-leicht-m5': 'S.2 (68 %): Lesetext mit Überschrift; geteilt bliebe er mit weniger als 3 Zeilen bzw. ohne bessere Füllung'
+};
+// Punkte: Summe der „/ n“ im Aufgabenblatt = Punkte im kurzen Schlüssel
+const KEYPAIRS = [['m-pp7', 'm-pp7-key'], ['m-10', 'm-10-key'], ['h-bar', 'h-bar-key'], ['r-lesev-kl13', 'r-lesev-kl13-key']];
+// Inhalt aller @supports (-webkit-touch-callout: none)-Blöcke aus app.css, ohne die Bedingung (für IOS=1)
+const IOS_CSS = (() => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'dist', 'app.css'), 'utf8');
+  let out = '';
+  let i = 0;
+  while ((i = css.indexOf('@supports (-webkit-touch-callout: none) {', i)) >= 0) {
+    let k = css.indexOf('{', i) + 1;
+    const a = k;
+    for (let d = 1; d > 0; k++) d += css[k] === '{' ? 1 : css[k] === '}' ? -1 : 0;
+    out += css.slice(a, k - 1);
+    i = k;
+  }
+  return out;
+})();
 const PAIRS = [['m-pp7', 'm-pp7-loes'], ['m-5', 'm-5-loes'], ['m-10', 'm-10-loes'], ['m-kl12', 'm-kl12-loes'], ['m-abi', 'm-abi-loes'], ['h-bar', 'h-bar-loes'], ['r-teilB-kl13', 'r-teilB-kl13-loes']];
 
 /* ---------- Messung im Browser (läuft in der Seite) ---------- */
@@ -207,12 +234,70 @@ function messen() {
     });
   });
   out.info.fill = fills;
-  // R7 (weich): Füllgrad
+  // R7: Füllgrad. Seiten 1…N−1 ≥ 70 % (Build 33: hart, begründete Ausnahmen in R7_AUSNAHMEN), letzte Seite ≥ 20 %.
+  // Eine Seite vor einem neuen Blatt der Mappe gilt als letzte Seite dieses Blatts.
+  const blattEnde = i => P[i + 1] && P[i + 1].querySelector('.hb-list > li.hb-sheet:first-child');
+  out.info.low = [];
   fills.forEach((f, i) => {
-    if (i < fills.length - 1 && f < 70) soft('R7', `S.${i + 1}: ${f} %`);
-    if (i < fills.length - 1 && f < 40) bad('R7', `S.${i + 1}: nur ${f} % gefüllt`);
+    const letzte = i === fills.length - 1 || blattEnde(i);
+    if (!letzte && f < 70) out.info.low.push(i + 1), soft('R7', `S.${i + 1}: ${f} %`);
+    if (!letzte && f < 40) bad('R7', `S.${i + 1}: nur ${f} % gefüllt`);
+    if (letzte && fills.length > 1 && f < 20) out.info.lastLow = f;
   });
   if (fills.length > 1 && fills[fills.length - 1] < 25) soft('R7', `letzte Seite ${fills[fills.length - 1]} %`);
+  // Build 33 · WP7: Quellen. Kurzzeile direkt am Text (gleiche Seite wie der Text davor), vollständige Liste am Ende,
+  // jede Nummer [n] der Kurzzeilen steht in der Liste, keine Angabe doppelt, keine Arbeitsvermerke der Datenpflege.
+  const srcPs = [...document.querySelectorAll('#teaching-print .pages footer.hb-src > p')];
+  const srcTexts = srcPs.map(p => p.textContent.replace(/^(Fonti|Quellen|Sources|Fuentes)\s*/, '').trim());
+  if (new Set(srcTexts).size !== srcTexts.length) bad('WP7', 'Quellenangabe doppelt');
+  const ends = P.map((p, i) => (p.querySelector('footer.hb-src') ? i : -1)).filter(i => i >= 0);
+  if (ends.length && ends[0] < P.length - 2) bad('WP7', `Quellen nicht am Ende (S.${ends[0] + 1})`);
+  P.forEach((p, i) => {
+    const f = p.querySelector('footer.hb-src');
+    if (f && f.nextElementSibling && !f.nextElementSibling.matches('.doc-foot')) bad('WP7', `S.${i + 1}: nach den Quellen folgt noch Inhalt`);
+    if (f && P[i + 1] && P[i + 1].querySelector('.hb-list > li')) bad('WP7', `S.${i + 1}: nach den Quellen folgen Aufgaben`);
+    p.querySelectorAll('.hb-srck').forEach(k => {
+      const li = k.closest('li');
+      const prev = li && (li.matches('.hb-srck-li') ? li.previousElementSibling : li);
+      if (!prev) bad('WP7', `S.${i + 1}: Kurz-Quelle ohne Text davor („${k.textContent.slice(0, 30)}“)`);
+      (k.textContent.match(/\[(\d+)\]/g) || []).forEach(m => {
+        if (!srcTexts.some(t => t.startsWith(m))) bad('WP7', `Verweis ${m} fehlt in den Quellen`);
+      });
+    });
+  });
+  if (srcTexts.filter(t => /originali daje|eigene \(daje\)|original \(daje\)|originaux \(daje\)|originales \(daje\)/.test(t)).length > 1) bad('WP7', 'Zeile „eigene Übungen“ mehrfach');
+  const qtxt = srcPs.map(p => p.textContent).join(' ');
+  const vermerk = qtxt.match(/siehe nächste Quelle|Esercizio originale daje|Eigene Übung \(daje\)|Apostrophe typografisch|nutzt andere|action=history/);
+  if (vermerk) bad('WP7', `Vermerk in den Quellen: „${vermerk[0]}“`);
+  // Build 33 · Punkte: „/ n“ rechts an jedem Auftrag; Summe für den Abgleich mit dem Schlüssel
+  out.info.pts = 0;
+  document.querySelectorAll('#teaching-print .pages .hb-qh .hb-pts').forEach(e => (out.info.pts += +(e.textContent.match(/\d+/) || [0])[0]));
+  document.querySelectorAll('#teaching-print .pages .hb-qh').forEach(h => {
+    if (docState.points !== false && !h.querySelector('.hb-pts') && h.closest('.hb-list') && !h.closest('.cs-q.one')) bad('Pkt', `Auftrag ohne Punkte „${h.textContent.trim().slice(0, 30)}“`);
+  });
+  // Build 33 · WP8: Schlüssel – Punkte je Zeile, Summe = Angabe unter dem Titel; Überschrift nie ohne erste Zeile
+  const keyRows = [...document.querySelectorAll('#teaching-print .pages .hb-keylist > li.hb-kq')];
+  if (keyRows.length) {
+    const sum = keyRows.reduce((a, li) => a + +((li.querySelector(':scope > .hb-pts')?.textContent || '').match(/\d+/) || [0])[0], 0);
+    const mark = +((document.querySelector('#teaching-print .pages .hb-mark')?.textContent || '').match(/(\d+)\s*$/) || [0, -1])[1];
+    out.info.keyPts = sum;
+    if (sum !== mark) bad('Pkt', `Schlüssel: Zeilen ${sum} Punkte, Kopf ${mark}`);
+    keyRows.forEach(li => !li.querySelector(':scope > .hb-pts') && bad('Pkt', `Schlüsselzeile ohne Punkte „${li.textContent.slice(0, 30)}“`));
+    P.forEach((p, i) => {
+      const lis = [...p.querySelectorAll('.hb-keylist > li')];
+      lis.forEach((li, k) => li.matches('.hb-kth, .hb-phase') && !(lis[k + 1] && lis[k + 1].matches('.hb-kq')) && bad('WP8', `S.${i + 1}: Überschrift „${li.textContent.slice(0, 30)}“ ohne erste Schlüsselzeile`));
+    });
+  }
+  // Build 33 · P3-01: Titelnummern in der Reihenfolge des Blatts, kein „(parte 1/2)“
+  const tnum = {};
+  document.querySelectorAll('#teaching-print .pages :is(.hb-ex-title, .hb-kt)').forEach(t => {
+    const m = t.textContent.replace(/^\d+/, '').match(/^(.*?) \((\d+)\)/);
+    if (!m) return;
+    if (+m[2] !== (tnum[m[1]] || 0) + 1) bad('P3', `Titel „${m[1]} (${m[2]})“ außer der Reihe`);
+    tnum[m[1]] = +m[2];
+  });
+  const h1 = document.querySelector('#teaching-print .pages h1')?.textContent || '';
+  if (/\(\d+\)\s*$/.test(h1) && !document.querySelector('#teaching-print .pages .hb-ex-title')) bad('P3', `Titel mit Teilnummer „${h1}“`);
   out.info.sizes = [...sizes].sort((a, b) => a - b);
   out.info.weights = [...weights];
   if (sizes.size > 8) soft('R4', `${sizes.size} Schriftgrade: ${out.info.sizes.join('/')}`);
@@ -222,12 +307,19 @@ function messen() {
   // R11, R14: keine Arbeitsnotizen, keine Marke als Text
   const notiz = all.match(/\bBuild \d+|noch nicht ermittelt|\bTODO\b|\bFIXME\b/);
   if (notiz) bad('R11', `interne Notiz „${notiz[0]}“: …${all.slice(Math.max(0, notiz.index - 40), notiz.index + 30)}…`);
-  if (/theisapps/i.test(all)) bad('R14', '„theisapps“ als Text');
+  if (/theisapps(?!\.de)/i.test(all)) bad('R14', '„theisapps“ als Text (außer in Adressen …@theisapps.de)');
+  const parte = all.match(/\((?:parte|Teil|part|partie) \d+\/\d+\)/);
+  if (parte) bad('P3', `„${parte[0]}“ im Auftrag`);
   // R6: Unteilbares nie geteilt; geteilte Teile mit mindestens 2 Zeilen
   document.querySelectorAll('#teaching-print .hb-q-cont, #teaching-print .hb-reading-cont').forEach(c => {
     if (c.querySelector('.hb-match, .hb-opts, .hb-tf, .hb-words') || c.querySelector(':scope > .hb-o')) bad('R6', `Zuordnen/Auswahl/Ordnen geteilt (${c.textContent.trim().slice(0, 30)})`);
     const h = c.getBoundingClientRect().height;
     if (h < 2 * 14) bad('R6', `Fortsetzung mit weniger als 2 Zeilen (${Math.round(h)}px) „${c.textContent.trim().slice(0, 30)}“`);
+  });
+  // R6 (Build 33): angeschnittener Absatz eines Lesetexts mit mindestens 3 Zeilen auf beiden Seiten
+  document.querySelectorAll('#teaching-print .pages .hb-reading-cont > p.hb-p-cont').forEach(p => {
+    const lh = parseFloat(getComputedStyle(p).lineHeight) || 22;
+    if (p.getBoundingClientRect().height < 3 * lh - 3) bad('R6', `Lesetext: nur ${Math.round(p.getBoundingClientRect().height / lh)} Zeilen nach dem Seitenwechsel „${p.textContent.slice(0, 30)}“`);
   });
   // R6: Schreiblinien-Block nicht unter 2 Linien zerteilt
   P.forEach((p, i) => {
@@ -255,7 +347,9 @@ function messen() {
   // R10: Zeilennummern: Vielfache von 5, fortlaufend, auf der Mitte einer Textzeile (± 1 mm)
   const zg = {};
   document.querySelectorAll('#teaching-print .pages .hb-reading[data-zn]').forEach(li => (zg[li.dataset.zn] = zg[li.dataset.zn] || []).push(li));
-  Object.values(zg).forEach(lis => {
+  if (docState.zeilen === false) {
+    if (document.querySelector('#teaching-print .pages .zn')) bad('R10', 'Zeilennummern trotz „aus“');
+  } else Object.values(zg).forEach(lis => {
     let want = 5;
     let lines = 0;
     lis.forEach(li => {
@@ -301,6 +395,8 @@ function messen() {
   const base = 'http://127.0.0.1:' + server.address().port + '/';
   const browser = await chromium.launch({
     ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+    // Kein Netz nach außen (auch nicht über einen System-Proxy): nur der lokale Testserver ist erreichbar
+    proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1,localhost' },
     args: ['--host-resolver-rules=MAP *.supabase.co ~NOTFOUND, MAP *.youtube.com ~NOTFOUND, MAP *.youtube-nocookie.com ~NOTFOUND, MAP *.ytimg.com ~NOTFOUND']
   });
   const withPdf = process.env.PDF !== '0' && has('pdfinfo');
@@ -310,8 +406,10 @@ function messen() {
   fs.mkdirSync(outDir, { recursive: true });
   const problems = [];
   async function open() {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'de-DE', reducedMotion: 'reduce' });
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'de-DE', reducedMotion: 'reduce', serviceWorkers: 'block' });
     await ctx.route(/supabase\.co|youtube|ytimg|openverse|googleapis|gstatic|theisapps\.de/, r => r.abort());
+    // Nachgebauter Supabase-Client (nur Testdaten) für die Einzelansicht einer Person – kein Datenbankzugriff
+    await ctx.addInitScript(fs.readFileSync(path.join(__dirname, 'fixtures', 'klasse-mock.js'), 'utf8'));
     await ctx.addInitScript(() => {
       window.DAJE_E2E = true;
       window.DAJE_E2E_ALLE_HOEREN = true;
@@ -335,6 +433,7 @@ function messen() {
         document.querySelectorAll('dialog[open]').forEach(x => x.close());
         hbOpt.rule = undefined;
         docState.design = d;
+        Object.assign(docState, { points: true, zeilen: true, layout: 'list' });
         saveDocState();
         setInstrPref(i);
       },
@@ -398,6 +497,19 @@ function messen() {
         if (fremd.length) (m.fail.R15 = m.fail.R15 || []).push('fremde Schriften: ' + [...new Set(fremd)].join(', '));
       }
     }
+    // IOS=1 (Build 33): die iOS-Ersatzregeln aus app.css (sonst nur in WebKit aktiv) mit nachgestellten Geräterändern
+    // 6/12/15/20 mm drucken – jedes Blatt muss auf genau eine Seite passen (gleiche Seitenzahl wie die Vorschau).
+    if (pdf && process.env.IOS) {
+      for (const rand of [6, 12, 15, 20]) {
+        const h = await page.addStyleTag({ content: IOS_CSS + `@page{margin:${rand}mm !important}@page theisblatt{margin:${rand}mm !important}` });
+        const file = path.join(outDir, name + '-ios' + rand + '.pdf');
+        await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
+        const n = +String(execFileSync('pdfinfo', [file])).match(/Pages:\s+(\d+)/)[1];
+        if (n !== m.pages) (m.fail.R1 = m.fail.R1 || []).push(`iOS-Ersatz (${rand} mm Rand): PDF ${n} Seiten, Vorschau ${m.pages}`);
+        await h.evaluate(e => e.remove());
+        if (rand !== 12) fs.unlinkSync(file);
+      }
+    }
     await page.emulateMedia({ media: 'screen' });
     await page.evaluate(() => document.body.classList.remove('printing-teaching', 'previewing-teaching'));
     return m;
@@ -407,7 +519,8 @@ function messen() {
   const rows = [];
   const ruleStat = {};
   let failed = 0;
-  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name'];
+  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3'];
+  const ptsOf = {};
   RULES.forEach(r => (ruleStat[r] = { ok: 0, fail: 0 }));
   const pagesOf = {};
   for (const [name, js, max, art, design, instr] of CASES) {
@@ -421,6 +534,12 @@ function messen() {
       ({ ctx, page } = await open());
     }
     pagesOf[name] = m.pages;
+    ptsOf[name] = art === 'key' ? m.info.keyPts : m.info.pts;
+    // R7 hart (Build 33): vordere Seiten ≥ 70 %, letzte ≥ 20 % – außer bei begründeten Ausnahmen
+    if (!R7_AUSNAHMEN[name] && art !== 'liste') {
+      if ((m.info.low || []).length) (m.fail.R7 = m.fail.R7 || []).push(`vordere Seite unter 70 %: S.${m.info.low.join(', S.')}`);
+      if (m.info.lastLow !== undefined) (m.fail.R7 = m.fail.R7 || []).push(`letzte Seite nur ${m.info.lastLow} %`);
+    }
     if (max && m.pages > max) (m.fail.R8 = m.fail.R8 || []).push(`${m.pages} Seiten, erlaubt ${max}`);
     const ok = !Object.keys(m.fail).length;
     RULES.forEach(r => (m.fail[r] ? ruleStat[r].fail++ : ruleStat[r].ok++));
@@ -435,6 +554,15 @@ function messen() {
       failed++;
       ruleStat.R8.fail++;
       console.log(`FAIL R8 ${b}: Lösungen ${pagesOf[b]} Seiten > Aufgabenblatt ${pagesOf[a]}`);
+    }
+
+  const pp = KEYPAIRS.filter(([a, b]) => ptsOf[a] !== undefined && ptsOf[b] !== undefined).map(([a, b]) => `${a} ${ptsOf[a]}/${ptsOf[b]}`);
+  if (pp.length) console.log('Punkte Blatt/Schlüssel: ' + pp.join(' · '));
+  for (const [a, b] of KEYPAIRS)
+    if (ptsOf[a] !== undefined && ptsOf[b] !== undefined && ptsOf[a] !== ptsOf[b]) {
+      failed++;
+      ruleStat.Pkt.fail++;
+      console.log(`FAIL Pkt ${a}: Blatt ${ptsOf[a]} Punkte, Schlüssel ${b} ${ptsOf[b]}`);
     }
 
   // ALLE=1: jedes Grammatik- und Hörpaket als Einzelblatt (nur DOM, ohne PDF)

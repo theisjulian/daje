@@ -1248,7 +1248,7 @@ const submit = async (page, how) => {
             const txt = div.textContent;
             const m = txt.match(/.{0,30}(undefined|\[object Object\]|NaN).{0,30}/);
             if (m) out.push(`${x.id} [${sol}${compact ? ' kurz' : ''}]: ${m[0]}`);
-            const n = compact ? div.querySelectorAll('.hb-key tbody tr').length : div.querySelectorAll('.hb-q').length;
+            const n = compact ? div.querySelectorAll('.hb-keylist > li.hb-kq').length : div.querySelectorAll('.hb-q').length; // Build 33: fließender Schlüssel
             if (n !== x.questions.length) out.push(`${x.id} [${sol}${compact ? ' kurz' : ''}]: ${n} statt ${x.questions.length} Aufgaben`);
             if (!sol && div.querySelector('.hb-o.ok, .filled, .bx.on, .hb-sol, .hb-gc .ok')) out.push(`${x.id}: Lösung auf dem Aufgabenblatt`);
             if (sol && !compact && x.questions.some(q => q.type !== 'open_answer') && !div.querySelector('.ok, .filled, .bx.on, .hb-sol')) out.push(`${x.id}: Lösungsblatt ohne Lösungen`);
