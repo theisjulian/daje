@@ -78,7 +78,7 @@
     },
     {
      "id": "p8",
-     "text": "diciassette"
+     "text": "diciassette."
     }
    ],
    "explanation": "La biblioteca rimane aperta dalle nove alle diciassette.",
@@ -109,7 +109,7 @@
     },
     {
      "id": "p5",
-     "text": "giardino"
+     "text": "giardino."
     }
    ],
    "explanation": "L’ingresso provvisorio è dal giardino.",
@@ -151,7 +151,7 @@
     },
     {
      "id": "p8",
-     "text": "verde"
+     "text": "verde."
     }
    ],
    "explanation": "Le attività del mattino sono nella sala verde.",
@@ -165,27 +165,19 @@
    "items": [
     {
      "id": "p1",
-     "text": "Sabato"
+     "text": "Sabato tutti i"
     },
     {
      "id": "p2",
-     "text": "tutti"
-    },
-    {
-     "id": "p3",
-     "text": "i"
-    },
-    {
-     "id": "p4",
      "text": "servizi"
     },
     {
-     "id": "p5",
+     "id": "p3",
      "text": "riprendono"
     },
     {
-     "id": "p6",
-     "text": "normalmente"
+     "id": "p4",
+     "text": "normalmente."
     }
    ],
    "explanation": "Sabato tutti i servizi riprendono normalmente.",

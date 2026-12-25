@@ -329,7 +329,7 @@ A Sara, [la=>le] ho regalato un libro.
 %übung schwer | Dillo con più forza
 ?ergaenzen | Trasforma. (a) = È stato/-a … / Sono stati/-e … a + infinito · (d) = dislocazione a sinistra con il pronome. || Forme um. (a) = È stato/-a … a + Infinitiv · (d) = dislocazione nach links mit Pronomen.
 Dante ha scritto la Divina Commedia. (a) | È stato Dante a scrivere | È stato Dante a scrivere la Divina Commedia.
-Mia madre mi ha insegnato a nuotare. (a) | È stata mia madre a insegnarmi | È stata mia madre a insegnarmi a nuotare.
+Mia madre mi ha insegnato a nuotare. (a) | È stata mia madre a insegnarmi/È stata mia madre ad insegnarmi | È stata mia madre a insegnarmi a nuotare.
 I miei nonni hanno comprato questa casa. (a) | Sono stati i miei nonni a comprare | Sono stati i miei nonni a comprare questa casa.
 Le mie amiche hanno trovato la soluzione. (a) | Sono state le mie amiche a trovare | Sono state le mie amiche a trovare la soluzione.
 Compro io il pane. (d) | Il pane lo compro io | Il pane, lo compro io.
@@ -411,7 +411,7 @@ Le ragioni per [le quali] molti giovani vanno all’estero sono diverse.
 Luca non ha salutato nessuno, [il che] mi ha sorpreso molto.
 [Chi] vuole partecipare deve iscriversi entro venerdì.
 [Coloro] che hanno già il biglietto possono entrare subito.
-[Colui] che ha scritto questo articolo conosce bene il tema. (stile formale) (stile formale)
+[Colui] che ha scritto questo articolo conosce bene il tema. (stile formale)
 + dove, cosa
 ! il quale concorda con il nome prima (la collega → la quale). chi + verbo al singolare, coloro che + verbo al plurale. Colui che / coloro che sono formali; nella lingua di tutti i giorni si dice chi o quelli che. || il quale richtet sich nach dem Bezugswort. chi + Verb im Singular, coloro che + Verb im Plural. Colui che / coloro che sind förmlich; im Alltag sagt man chi oder quelli che.
 

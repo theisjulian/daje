@@ -95,7 +95,9 @@
      "wrong": "Neanche io non ho",
      "acceptedAnswers": [
       "Neanche io ho",
-      "Neanch’io ho"
+      "Neanch’io ho",
+      "Non ho neanche io",
+      "Non ho neanch’io"
      ]
     },
     {
@@ -109,7 +111,8 @@
      "id": "g8",
      "wrong": "Niente non è",
      "acceptedAnswers": [
-      "Niente è"
+      "Niente è",
+      "Nulla è"
      ]
     },
     {

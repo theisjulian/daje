@@ -119,9 +119,9 @@ Nessuno [non ha=>ha] risposto al mio messaggio.
 Non ho [niente capito=>capito niente/capito nulla] del video.
 Non [ancora ho=>ho ancora] scaricato l’app.
 Non uso né la chat [o=>né] le mail.
-[Neanche io non ho=>Neanche io ho/Neanch’io ho] un profilo su quel social.
+[Neanche io non ho=>Neanche io ho/Neanch’io ho/Non ho neanche io/Non ho neanch’io] un profilo su quel social.
 Da un anno non [più uso=>uso più] quella chat.
-[Niente non è=>Niente è] cambiato dopo l’aggiornamento.
+[Niente non è=>Niente è/Nulla è] cambiato dopo l’aggiornamento.
 Non conosco [niente=>nessuno] dei tuoi amici online.
 ! Nessuno / niente / neanche all’inizio: senza non. Dopo il verbo: sempre con non. || Nessuno / niente / neanche am Satzanfang: ohne non. Nach dem Verb: immer mit non.
 

@@ -46,7 +46,7 @@
   {
    "id": "q1s1",
    "type": "ordering",
-   "prompt": "Riordina i segmenti di ogni frase. Conserva maiuscole, punteggiatura e legami sintattici; sono accettabili varianti grammaticali che mantengono il significato.",
+   "prompt": "Riordina i segmenti di ogni frase. Fai attenzione a maiuscole, punteggiatura e legami sintattici.",
    "items": [
     {
      "id": "p1",
@@ -67,7 +67,7 @@
    ],
    "explanation": "Milo: Ho finito il testo, ma non so se mandarlo subito alla redazione.",
    "explanationHelp": "Milo: Ich habe den Text fertig, weiß aber nicht, ob ich ihn gleich an die Redaktion schicken soll.",
-   "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt."
+   "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau."
   },
   {
    "id": "q1s2",

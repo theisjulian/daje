@@ -279,7 +279,7 @@ volta > q
 libro > q
 giorni > a
 amiche > a
-due foto > a
+foto (plurale) > a
 volte > a
 libri > a
 

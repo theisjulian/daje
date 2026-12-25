@@ -33,7 +33,7 @@ const item = (q, s, v) => completionCheck(q.items.find(i => i.id === s), v).ok =
   const r = scoreAnswer(q, JSON.stringify(alle));
   ok(r.got === r.max && r.max === 7, 'N19-01: Varianten der Nachprüfung → volle Punktzahl, war ' + r.got + '/' + r.max);
   ok(!gap(q, 'g7', 'crede') && !gap(q, 'g2', 'studia'), 'N19-01: Präsens bleibt falsch');
-  ok(/vanno bene anche l’altro tempo \(studiava, lavorava, ha creduto\)/.test(q.explanation), 'N19-01: Erklärung nennt die andere Zeit');
+  ok(/va bene anche l’altro tempo \(studiava, lavorava, ha creduto\)/.test(q.explanation), 'N19-01: Erklärung nennt die andere Zeit');
 }
 
 // N19-02: Satz ohne Beleg in der Quelle („controllato con rigore“) ist aus Text, Fragen und Erklärungen verschwunden.

@@ -64,7 +64,8 @@
      "id": "s2",
      "start": "Mia madre mi ha insegnato a nuotare. (a)",
      "acceptedAnswers": [
-      "È stata mia madre a insegnarmi"
+      "È stata mia madre a insegnarmi",
+      "È stata mia madre ad insegnarmi"
      ],
      "modelAnswer": "È stata mia madre a insegnarmi a nuotare."
     },

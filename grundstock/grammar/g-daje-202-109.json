@@ -80,7 +80,9 @@
    "acceptedAnswers": [
     "2001",
     "Nel 2001",
-    "Sono nati nel 2001"
+    "Sono nati nel 2001",
+    "I primi piedibus sono nati nel 2001",
+    "I primi piedibus in Italia sono nati nel 2001"
    ],
    "modelAnswer": "Nel 2001.",
    "promptHelp": "In welchem Jahr sind die ersten Piedibus in Italien entstanden?"
@@ -128,7 +130,8 @@
     "L’ha inventato David Engwicht",
     "L’ha inventata David Engwicht",
     "È stato David Engwicht",
-    "L’ambientalista australiano David Engwicht"
+    "L’ambientalista australiano David Engwicht",
+    "David Engwicht ha inventato il piedibus"
    ],
    "promptHelp": "Wer hat den Piedibus erfunden?"
   },

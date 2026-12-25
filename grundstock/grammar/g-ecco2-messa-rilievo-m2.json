@@ -58,7 +58,9 @@
      "start": "Marco ha rotto la finestra. (Marco)",
      "acceptedAnswers": [
       "È Marco che ha rotto la finestra",
-      "È stato Marco a rompere la finestra"
+      "È stato Marco a rompere la finestra",
+      "È Marco ad aver rotto la finestra",
+      "È Marco ad avere rotto la finestra"
      ],
      "modelAnswer": "È Marco che ha rotto la finestra."
     },
@@ -94,7 +96,8 @@
      "acceptedAnswers": [
       "È Sara che ha scritto questa canzone",
       "È stata Sara a scrivere questa canzone",
-      "È Sara ad aver scritto questa canzone"
+      "È Sara ad aver scritto questa canzone",
+      "È Sara ad avere scritto questa canzone"
      ],
      "modelAnswer": "È Sara che ha scritto questa canzone."
     },
@@ -113,7 +116,9 @@
      "acceptedAnswers": [
       "Siamo noi che abbiamo dipinto il muro",
       "Siamo stati noi a dipingere il muro",
-      "Siamo state noi a dipingere il muro"
+      "Siamo state noi a dipingere il muro",
+      "Siamo noi ad aver dipinto il muro",
+      "Siamo noi ad avere dipinto il muro"
      ],
      "modelAnswer": "Siamo noi che abbiamo dipinto il muro."
     },
@@ -142,7 +147,9 @@
       "Sei stato tu ad avere l’idea",
       "Sei stata tu ad avere l’idea",
       "Sei stato tu a avere l’idea",
-      "Sei stata tu a avere l’idea"
+      "Sei stata tu a avere l’idea",
+      "Sei tu ad aver avuto l’idea",
+      "Sei tu ad avere avuto l’idea"
      ],
      "modelAnswer": "Sei tu che hai avuto l’idea."
     }

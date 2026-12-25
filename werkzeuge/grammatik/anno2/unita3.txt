@@ -71,15 +71,15 @@ Adesso sono (stanco) [stanchissimo], ma sto (bene) [benissimo]. A presto, Davide
 
 %übung mittel | Dillo con una parola
 ?ergaenzen | Sostituisci molto + aggettivo / avverbio con una forma in -issimo. || Ersetze molto + Adjektiv / Adverb durch eine Form auf -issimo.
-Il Pantheon è molto antico. → Il Pantheon è … | antichissimo | Il Pantheon è antichissimo.
-La cupola è molto alta. → La cupola è … | altissima | La cupola è altissima.
-I biglietti sono molto cari. → I biglietti sono … | carissimi | I biglietti sono carissimi.
-Le piazze di Roma sono molto famose. → Le piazze di Roma sono … | famosissime | Le piazze di Roma sono famosissime.
-Il viaggio in treno è molto lungo. → Il viaggio in treno è … | lunghissimo | Il viaggio in treno è lunghissimo.
-Le guide sono molto simpatiche. → Le guide sono … | simpaticissime | Le guide sono simpaticissime.
-Ho dormito molto male. → Ho dormito … | malissimo | Ho dormito malissimo.
-La gita è andata molto bene. → La gita è andata … | benissimo | La gita è andata benissimo.
-Siamo molto stanchi. → Siamo … | stanchissimi | Siamo stanchissimi.
+Il Pantheon è molto antico. → Il Pantheon è … | antichissimo | Il Pantheon è antichissimo. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+La cupola è molto alta. → La cupola è … | altissima | La cupola è altissima. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+I biglietti sono molto cari. → I biglietti sono … | carissimi | I biglietti sono carissimi. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+Le piazze di Roma sono molto famose. → Le piazze di Roma sono … | famosissime | Le piazze di Roma sono famosissime. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+Il viaggio in treno è molto lungo. → Il viaggio in treno è … | lunghissimo | Il viaggio in treno è lunghissimo. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+Le guide sono molto simpatiche. → Le guide sono … | simpaticissime | Le guide sono simpaticissime. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+Ho dormito molto male. → Ho dormito … | malissimo | Ho dormito malissimo. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+La gita è andata molto bene. → La gita è andata … | benissimo | La gita è andata benissimo. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+Siamo molto stanchi. → Siamo … | stanchissimi | Siamo stanchissimi. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
 
 %übung mittel | -chissimo e -ghissimo
 ?tabelle | Completa la tabella. || Ergänze die Tabelle.
@@ -260,13 +260,13 @@ Così abbiamo mangiato molto [meglio].
 %übung schwer | Dillo in un altro modo
 ?ergaenzen | Completa la seconda frase: il significato non cambia. || Ergänze den zweiten Satz: Die Bedeutung bleibt gleich.
 Luca è più alto di Marco. → Marco è … | meno alto di Luca/più basso di Luca | Marco è meno alto di Luca. (Anche: Marco è più basso di Luca.)
-Il treno è più caro dell’autobus. → L’autobus è … | meno caro del treno/più economico del treno | L’autobus è meno caro del treno. (Anche: più economico del treno.)
-Sara canta meglio di me. → Io canto … | peggio di Sara | Io canto peggio di Sara.
-Il primo film è migliore del secondo. → Il secondo film è … | peggiore del primo/meno buono del primo | Il secondo film è peggiore del primo. (Anche: meno buono del primo.)
+Il treno è più caro dell’autobus. → L’autobus è … | meno caro del treno/più economico del treno/meno costoso del treno | L’autobus è meno caro del treno. (Anche: più economico del treno, meno costoso del treno.)
+Sara canta meglio di me. → Io canto … | peggio di Sara/meno bene di Sara | Io canto peggio di Sara. (Anche: meno bene di Sara.) | nicht: più peggio | tipp: più peggio → senza più
+Il primo film è migliore del secondo. → Il secondo film è … | peggiore del primo/meno buono del primo/meno bello del primo | Il secondo film è peggiore del primo. (Anche: meno buono del primo, meno bello del primo.) | nicht: più peggiore | tipp: più peggiore → senza più
 Giulia è alta 1,65 m e anche Chiara è alta 1,65 m. → Giulia è … | alta come Chiara/alta quanto Chiara | Giulia è alta come Chiara. (Anche: alta quanto Chiara.)
 Mi piace leggere, ma mi piace di più viaggiare. → Mi piace più viaggiare … | che leggere | Mi piace più viaggiare che leggere.
 A Roma ci sono 30 gradi, a Monaco 22. → A Roma fa più caldo … | che a Monaco | A Roma fa più caldo che a Monaco.
-Paolo ha 20 anni, Tommaso ha 8 anni. → Paolo è … | maggiore di Tommaso/più grande di Tommaso/più vecchio di Tommaso | Paolo è maggiore di Tommaso. (Anche: più grande di Tommaso, più vecchio di Tommaso.)
+Paolo ha 20 anni, Tommaso ha 8 anni. → Paolo è … | maggiore di Tommaso/più grande di Tommaso/più vecchio di Tommaso | Paolo è maggiore di Tommaso. (Anche: più grande di Tommaso, più vecchio di Tommaso.) | nicht: più maggiore | tipp: più maggiore → senza più
 In classe ci sono 15 ragazze e 10 ragazzi. → Ci sono più ragazze … | che ragazzi | Ci sono più ragazze che ragazzi.
 
 %übung schwer | Due città a confronto
@@ -340,7 +340,7 @@ Davide è il meno puntuale del gruppo. > r
 ?ergaenzen | Scrivi una frase con il superlativo relativo (+ = più, – = meno). || Schreibe einen Satz mit dem relativen Superlativ (+ = più, – = meno).
 (Roma / città / + grande / l’Italia) | la città più grande d’Italia/la più grande città d’Italia | Roma è la città più grande d’Italia. (Anche: Roma è la più grande città d’Italia.)
 (il Po / fiume / + lungo / l’Italia) | il fiume più lungo d’Italia/il più lungo fiume d’Italia | Il Po è il fiume più lungo d’Italia. (Anche: Il Po è il più lungo fiume d’Italia.)
-(febbraio / mese / + corto / l’anno) | il mese più corto dell’anno | Febbraio è il mese più corto dell’anno.
+(febbraio / mese / + corto / l’anno) | il mese più corto dell’anno/il più corto mese dell’anno | Febbraio è il mese più corto dell’anno.
 (la Sicilia / isola / + grande / il Mediterraneo) | l’isola più grande del Mediterraneo/la più grande isola del Mediterraneo | La Sicilia è l’isola più grande del Mediterraneo. (Anche: La Sicilia è la più grande isola del Mediterraneo.)
 (Malta / Paese / + piccolo / l’Unione europea) | il Paese più piccolo dell’Unione europea/il più piccolo Paese dell’Unione europea | Malta è il Paese più piccolo dell’Unione europea. (Anche: Malta è il più piccolo Paese dell’Unione europea.)
 (Sara / ragazza / + sportiva / la classe) | la ragazza più sportiva della classe | Sara è la ragazza più sportiva della classe.
@@ -391,7 +391,7 @@ di Roma
 Roma è [la città la più grande=>la città più grande/la più grande città] d’Italia.
 Questo ristorante è [il più migliore=>il migliore/il più buono] del quartiere.
 Le mie amiche sono [la più simpatiche=>le più simpatiche] della scuola.
-Febbraio è [più corto mese=>il mese più corto] dell’anno.
+Febbraio è [più corto mese=>il mese più corto/il più corto mese] dell’anno.
 Luca è il più alto [di la=>della] classe.
 Il Monte Bianco è la montagna [altissima=>più alta] delle Alpi.
 Chiara è [la meglio=>la migliore/la più brava] della squadra.
@@ -400,13 +400,13 @@ Chiara è [la meglio=>la migliore/la più brava] della squadra.
 
 %übung schwer | Nessuno è più …
 ?ergaenzen | Completa la seconda frase con il superlativo relativo: il significato non cambia. || Ergänze den zweiten Satz mit dem relativen Superlativ: Die Bedeutung bleibt gleich.
-Nessun fiume italiano è più lungo del Po. → Il Po è … | il fiume più lungo d’Italia/il fiume italiano più lungo/il più lungo fiume d’Italia | Il Po è il fiume più lungo d’Italia. (Anche: il fiume italiano più lungo, il più lungo fiume d’Italia.)
-Nessuna città italiana è più grande di Roma. → Roma è … | la città più grande d’Italia/la città italiana più grande/la più grande città d’Italia | Roma è la città più grande d’Italia. (Anche: la città italiana più grande, la più grande città d’Italia.)
-Nella classe nessuno è più alto di Davide. → Davide è … | il più alto della classe | Davide è il più alto della classe.
-Nessun mese è più corto di febbraio. → Febbraio è … | il mese più corto/il più corto dell’anno/il più corto di tutti | Febbraio è il mese più corto dell’anno. (Anche: il più corto dell’anno, il più corto di tutti.)
-Nella squadra nessuna gioca meglio di Giulia. → Giulia è … | la migliore della squadra/la più brava della squadra/la giocatrice migliore della squadra/la giocatrice più brava della squadra | Giulia è la migliore della squadra. (Anche: la più brava della squadra, la giocatrice migliore della squadra, la giocatrice più brava della squadra.)
-Tutti gli altri alberghi della città sono più cari di questo. → Questo è … | l’albergo meno caro della città/il meno caro della città | Questo è l’albergo meno caro della città. (Anche: il meno caro della città.)
-Nessuna montagna del mondo è più alta dell’Everest. → L’Everest è … | la montagna più alta del mondo/la più alta montagna del mondo/la più alta del mondo | L’Everest è la montagna più alta del mondo. (Anche: la più alta montagna del mondo, la più alta del mondo.)
+Nessun fiume italiano è più lungo del Po. → Il Po è … | il fiume più lungo d’Italia/il fiume italiano più lungo/il più lungo fiume d’Italia/il più lungo d’Italia | Il Po è il fiume più lungo d’Italia. (Anche: il fiume italiano più lungo, il più lungo fiume d’Italia, il più lungo d’Italia.) | nicht: fiume il, fiume italiano il | tipp: fiume il, fiume italiano il → l’articolo c’è una sola volta
+Nessuna città italiana è più grande di Roma. → Roma è … | la città più grande d’Italia/la città italiana più grande/la più grande città d’Italia/la più grande d’Italia | Roma è la città più grande d’Italia. (Anche: la città italiana più grande, la più grande città d’Italia, la più grande d’Italia.) | nicht: città la, città italiana la | tipp: città la, città italiana la → l’articolo c’è una sola volta
+Nella classe nessuno è più alto di Davide. → Davide è … | il più alto della classe/il ragazzo più alto della classe/lo studente più alto della classe/l’alunno più alto della classe | Davide è il più alto della classe. (Anche: il ragazzo più alto della classe, lo studente più alto della classe.) | nicht: ragazzo il, studente il, alunno il | tipp: ragazzo il, studente il, alunno il → l’articolo c’è una sola volta
+Nessun mese è più corto di febbraio. → Febbraio è … | il mese più corto/il più corto dell’anno/il più corto di tutti/il più corto mese dell’anno | Febbraio è il mese più corto dell’anno. (Anche: il più corto dell’anno, il più corto di tutti.) | nicht: mese il | tipp: mese il → l’articolo c’è una sola volta
+Nella squadra nessuna gioca meglio di Giulia. → Giulia è … | la migliore della squadra/la più brava della squadra/la giocatrice migliore della squadra/la giocatrice più brava della squadra | Giulia è la migliore della squadra. (Anche: la più brava della squadra, la giocatrice migliore della squadra, la giocatrice più brava della squadra.) | nicht: giocatrice la | tipp: giocatrice la → l’articolo c’è una sola volta
+Tutti gli altri alberghi della città sono più cari di questo. → Questo è … | l’albergo meno caro della città/il meno caro della città | Questo è l’albergo meno caro della città. (Anche: il meno caro della città.) | nicht: albergo il | tipp: albergo il → l’articolo c’è una sola volta
+Nessuna montagna del mondo è più alta dell’Everest. → L’Everest è … | la montagna più alta del mondo/la più alta montagna del mondo/la più alta del mondo | L’Everest è la montagna più alta del mondo. (Anche: la più alta montagna del mondo, la più alta del mondo.) | nicht: montagna la | tipp: montagna la → l’articolo c’è una sola volta
 Tutti i miei amici sono più puntuali di Luca. → Luca è … | il meno puntuale | Luca è il meno puntuale dei miei amici.
 
 %übung schwer | Un messaggio da Roma

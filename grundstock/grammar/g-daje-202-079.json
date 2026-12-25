@@ -70,7 +70,7 @@
     },
     {
      "id": "p6",
-     "text": "dopo"
+     "text": "dopo?"
     }
    ],
    "explanation": "Ti va di mangiare qualcosa dopo?",
@@ -105,7 +105,7 @@
     },
     {
      "id": "p6",
-     "text": "dividerla"
+     "text": "dividerla."
     }
    ],
    "explanation": "Possiamo prendere una pizza e dividerla.",
@@ -131,7 +131,7 @@
     },
     {
      "id": "p4",
-     "text": "all’ingresso"
+     "text": "all’ingresso."
     }
    ],
    "explanation": "Ci vediamo davanti all’ingresso.",
@@ -165,7 +165,7 @@
     },
     {
      "id": "p6",
-     "text": "arrivo"
+     "text": "arrivo."
     }
    ],
    "explanation": "Ti mando un messaggio quando arrivo.",

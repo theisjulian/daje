@@ -51,7 +51,7 @@
    "explanation": "il quale concorda con il nome prima (la collega → la quale). chi + verbo al singolare, coloro che + verbo al plurale. Colui che / coloro che sono formali; nella lingua di tutti i giorni si dice chi o quelli che.",
    "explanationHelp": "il quale richtet sich nach dem Bezugswort. chi + Verb im Singular, coloro che + Verb im Plural. Colui che / coloro che sind förmlich; im Alltag sagt man chi oder quelli che.",
    "type": "gap_fill",
-   "text": "La collega con [[g1]] lavoro è simpaticissima.\nIl motivo per [[g2]] ho cambiato scuola è semplice.\nGli amici con [[g3]] vado in vacanza sono di Verona.\nLe ragioni per [[g4]] molti giovani vanno all’estero sono diverse.\nLuca non ha salutato nessuno, [[g5]] mi ha sorpreso molto.\n[[g6]] vuole partecipare deve iscriversi entro venerdì.\n[[g7]] che hanno già il biglietto possono entrare subito.\n[[g8]] che ha scritto questo articolo conosce bene il tema. (stile formale) (stile formale)",
+   "text": "La collega con [[g1]] lavoro è simpaticissima.\nIl motivo per [[g2]] ho cambiato scuola è semplice.\nGli amici con [[g3]] vado in vacanza sono di Verona.\nLe ragioni per [[g4]] molti giovani vanno all’estero sono diverse.\nLuca non ha salutato nessuno, [[g5]] mi ha sorpreso molto.\n[[g6]] vuole partecipare deve iscriversi entro venerdì.\n[[g7]] che hanno già il biglietto possono entrare subito.\n[[g8]] che ha scritto questo articolo conosce bene il tema. (stile formale)",
    "gaps": [
     {
      "id": "g1",

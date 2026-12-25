@@ -109,7 +109,11 @@
     "La sua sorella",
     "Con sua sorella",
     "Va con sua sorella",
-    "Accompagna sua sorella"
+    "Accompagna sua sorella",
+    "Lo accompagna sua sorella",
+    "L’accompagna sua sorella",
+    "Sua sorella accompagna Karim",
+    "Karim accompagna sua sorella"
    ],
    "modelAnswer": "Sua sorella.",
    "promptHelp": "Wer begleitet Karim in die Bibliothek?"

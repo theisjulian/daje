@@ -75,7 +75,8 @@
      "id": "s3",
      "start": "(febbraio / mese / + corto / l’anno)",
      "acceptedAnswers": [
-      "il mese più corto dell’anno"
+      "il mese più corto dell’anno",
+      "il più corto mese dell’anno"
      ],
      "modelAnswer": "Febbraio è il mese più corto dell’anno."
     },

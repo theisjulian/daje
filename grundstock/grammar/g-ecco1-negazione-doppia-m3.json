@@ -49,7 +49,7 @@
    "id": "q1",
    "prompt": "Scrivi il contrario con la doppia negazione.",
    "promptHelp": "Schreibe das Gegenteil mit doppelter Verneinung.",
-   "explanation": "sempre ↔ non … mai · qualcuno ↔ non … nessuno · qualcosa ↔ non … niente · ancora ↔ non … più.",
+   "explanation": "sempre ↔ non … mai · qualcuno ↔ non … nessuno · qualcosa ↔ non … niente (o nulla) · ancora ↔ non … più.",
    "explanationHelp": "Gegensätze merken.",
    "type": "sentence_completion",
    "items": [
@@ -73,9 +73,10 @@
      "id": "s3",
      "start": "Vedo qualcosa. → …",
      "acceptedAnswers": [
-      "Non vedo niente"
+      "Non vedo niente",
+      "Non vedo nulla"
      ],
-     "modelAnswer": "Non vedo niente."
+     "modelAnswer": "Non vedo niente. (Anche: Non vedo nulla.)"
     },
     {
      "id": "s4",
@@ -105,9 +106,10 @@
      "id": "s7",
      "start": "Compro qualcosa. → …",
      "acceptedAnswers": [
-      "Non compro niente"
+      "Non compro niente",
+      "Non compro nulla"
      ],
-     "modelAnswer": "Non compro niente."
+     "modelAnswer": "Non compro niente. (Anche: Non compro nulla.)"
     },
     {
      "id": "s8",

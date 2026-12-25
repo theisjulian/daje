@@ -54,7 +54,9 @@
     "La sala verde",
     "Nella sala verde al piano terra",
     "Nella sala verde, al piano terra",
-    "Al piano terra"
+    "Al piano terra",
+    "Si svolgono nella sala verde",
+    "Le attività del mattino si svolgono nella sala verde"
    ],
    "modelAnswer": "Nella sala verde.",
    "promptHelp": "Lies den Text und antworte mit wenigen Worten. Wo finden die Vormittagsangebote während der Bauarbeiten statt?"
@@ -68,7 +70,10 @@
     "Il laboratorio di scrittura",
     "Laboratorio di scrittura",
     "Il laboratorio di scrittura del giovedì sera",
-    "Quello di scrittura"
+    "Quello di scrittura",
+    "Il laboratorio di scrittura continua online",
+    "Continua online il laboratorio di scrittura",
+    "Il laboratorio di scrittura del giovedì continua online"
    ],
    "modelAnswer": "Il laboratorio di scrittura del giovedì.",
    "promptHelp": "Welcher Abendkurs läuft online weiter?"
@@ -90,7 +95,10 @@
     "Nella cassetta",
     "La cassetta accanto al cancello",
     "Accanto al cancello",
-    "Nella cassetta vicino al cancello"
+    "Nella cassetta vicino al cancello",
+    "Si restituiscono nella cassetta",
+    "Si restituiscono nella cassetta accanto al cancello",
+    "I libri si restituiscono nella cassetta accanto al cancello"
    ],
    "modelAnswer": "Nella cassetta accanto al cancello.",
    "promptHelp": "Wo gibt man die Bücher nach 17 Uhr zurück?"

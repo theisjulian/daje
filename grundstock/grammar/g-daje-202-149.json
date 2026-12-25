@@ -61,7 +61,9 @@
     "2",
     "Due accompagnatori",
     "C’erano due accompagnatori",
-    "2 accompagnatori"
+    "2 accompagnatori",
+    "Gli accompagnatori erano due",
+    "C’erano 2 accompagnatori"
    ],
    "modelAnswer": "Due.",
    "promptHelp": "Wie viele Begleitpersonen waren dabei?"
@@ -77,7 +79,13 @@
     "Alle 9",
     "Le nove",
     "Verso le 9:00",
-    "Alle 9:00"
+    "Alle 9:00",
+    "Partiva verso le nove",
+    "Partiva alle nove",
+    "Il gruppo partiva verso le nove",
+    "Il gruppo partiva alle nove",
+    "Partiva verso le 9",
+    "Partiva alle 9"
    ],
    "modelAnswer": "Verso le nove.",
    "promptHelp": "Um wie viel Uhr fuhr die Gruppe normalerweise los?"

@@ -94,7 +94,8 @@
      "id": "s5",
      "start": "… ? – Sì, ho un cellulare nuovo.",
      "acceptedAnswers": [
-      "Hai un cellulare"
+      "Hai un cellulare",
+      "Hai il cellulare"
      ],
      "modelAnswer": "Hai un cellulare nuovo?"
     },
@@ -120,7 +121,9 @@
      "start": "… ? – No, Marco non ha fratelli.",
      "acceptedAnswers": [
       "Marco ha fratelli",
-      "Ha fratelli Marco"
+      "Ha fratelli Marco",
+      "Marco ha dei fratelli",
+      "Ha dei fratelli Marco"
      ],
      "modelAnswer": "Marco ha fratelli?"
     }

@@ -857,7 +857,7 @@ Voi abitate qui. → … | Voi non abitate qui/Non abitate qui | Voi non abitate
 %übung mittel | No, non …
 ?ergaenzen | Rispondi con «No, non …». || Antworte mit „No, non …“.
 Sei di Roma? | No, non sono di Roma | No, non sono di Roma.
-Parli spagnolo? | No, non parlo spagnolo | No, non parlo spagnolo.
+Parli spagnolo? | No, non parlo spagnolo/No, non parlo lo spagnolo | No, non parlo spagnolo.
 Abitate in centro? | No, non abitiamo in centro | No, non abitiamo in centro.
 Luca è a casa? | No, non è a casa/No, Luca non è a casa | No, Luca non è a casa.
 Giochi a tennis? | No, non gioco a tennis | No, non gioco a tennis.
@@ -884,23 +884,23 @@ Giulia
 non
 abita
 a
-Torino
+Torino.
 ?ordnen | – Parli inglese? Rispondi di no. Metti in ordine. || – Sprichst du Englisch? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 No,
 non
 parlo
-inglese
+inglese.
 ?ordnen | È domenica. – I ragazzi sono a scuola oggi? Rispondi. Metti in ordine. || Es ist Sonntag. Sind die Jungen heute in der Schule? Antworte. Bringe die Teile in die richtige Reihenfolge.
 Oggi
 i ragazzi
 non
 sono
-a scuola
+a scuola.
 ?ordnen | Andate a scuola a piedi. Che cosa non fate? Metti in ordine. || Ihr geht zu Fuß zur Schule. Was macht ihr nicht? Bringe die Teile in die richtige Reihenfolge.
 Noi
 non
 prendiamo
-l’autobus
+l’autobus.
 
 %übung schwer | Il profilo: vero o falso?
 ?luecke | Leggi il profilo. Scrivi il verbo nella forma giusta: con non se la frase non è vera, senza non se è vera. || Lies den Steckbrief. Schreibe das Verb in der richtigen Form: mit non, wenn die Aussage nicht stimmt, ohne non, wenn sie stimmt.
@@ -921,10 +921,10 @@ Come stai? Stai male? (bene) | No, non sto male. Sto bene | No, non sto male. St
 Abitate a Milano? (Torino) | No, non abitiamo a Milano. Abitiamo a Torino | No, non abitiamo a Milano. Abitiamo a Torino.
 Ti chiami Marco? (Filippo) | No, non mi chiamo Marco. Mi chiamo Filippo | No, non mi chiamo Marco. Mi chiamo Filippo.
 Siete di Roma? (Napoli) | No, non siamo di Roma. Siamo di Napoli | No, non siamo di Roma. Siamo di Napoli.
-Parli francese? (inglese) | No, non parlo francese. Parlo inglese | No, non parlo francese. Parlo inglese.
+Parli francese? (inglese) | No, non parlo francese. Parlo inglese/No, non parlo il francese. Parlo l’inglese/No, non parlo il francese. Parlo inglese/No, non parlo francese. Parlo l’inglese | No, non parlo francese. Parlo inglese.
 Prendi il tram? (la bici) | No, non prendo il tram. Prendo la bici | No, non prendo il tram. Prendo la bici.
 Guardate la TV? (un film) | No, non guardiamo la TV. Guardiamo un film | No, non guardiamo la TV. Guardiamo un film.
-Studi tedesco? (italiano) | No, non studio tedesco. Studio italiano | No, non studio tedesco. Studio italiano.
+Studi tedesco? (italiano) | No, non studio tedesco. Studio italiano/No, non studio il tedesco. Studio l’italiano/No, non studio il tedesco. Studio italiano/No, non studio tedesco. Studio l’italiano | No, non studio tedesco. Studio italiano.
 ! Rispondi con io (domanda con tu) o con noi (domanda con voi). || Antworte mit io (Frage mit tu) oder mit noi (Frage mit voi).
 
 %übung schwer | Vero o falso? Il gioco «Non sono io!»
