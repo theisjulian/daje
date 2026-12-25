@@ -176,7 +176,7 @@
    "id": "q2",
    "type": "gap_fill",
    "prompt": "Usa la stessa struttura in frasi nuove.",
-   "text": "Scelgo il racconto vicino a me: scelgo __ racconto. (questo / quello) → [[g1]]\nNon so __ storia leggere. (quale / quella) → [[g2]]\nLe storie sono interessanti: __ leggo volentieri. (le / gli) → [[g3]]",
+   "text": "Scelgo il racconto vicino a me: scelgo [[g1]] racconto. (questo / quello)\nNon so [[g2]] storia leggere. (quale / quella)\nLe storie sono interessanti: [[g3]] leggo volentieri. (le / gli)",
    "gaps": [
     {
      "id": "g1",

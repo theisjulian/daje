@@ -1012,6 +1012,9 @@ function nearMap(q, parts, value) {
 /* Build 14 (D14-01): Hinweis zur Selbstkorrektur bei Umformungen – nur wenn der Schlüssel stimmt, aber das Geübte
    (Zeitangabe, Demonstrativ, Agens, ersetztes Nomen) nicht. Nennt die Regel, nicht die ganze Lösung (erst Hinweis, dann Lösung). */
 function scHintHTML(it, chk, lang) {
+  // Build 27 (F26-02): mehrere Lösungen aufgezählt bzw. viel zu lang → klarer Hinweis statt „falsch“ ohne Grund
+  if (chk.tooLong) return '<p class="sc-hint"><b>Achte auf:</b> <span>Zu lang – bitte nur eine Lösung.</span></p>';
+  if (chk.stuffed) return '<p class="sc-hint"><b>Achte auf:</b> <span>Bitte nur eine Lösung – mehrere Möglichkeiten zählen nicht.</span></p>';
   if (!chk.reject && !chk.missing) return '';
   // Build 15 (L15-01): Der Tipp nennt eine Regel. Er erscheint nur, wenn genau sie verletzt ist – bei einem verbotenen
   // Wort nur, wenn der Tipp dieses Wort nennt („domani → il giorno dopo“), bei einem fehlenden Pflichtteil nur, wenn der
@@ -1651,7 +1654,7 @@ function questionHTML(x, q, index, state) {
       .map((it, n) => {
         const val = ownPart(parts, it.id) ? parts[it.id] : '';
         // Build 14 (D14-01): auch verbotene/fehlende Teile (domani → il giorno dopo, Agens mit „da“) zählen
-        const chk = TheisContent.completionCheck ? TheisContent.completionCheck(it, val) : { ok: it.acceptedAnswers.some(a => TheisContent.containsKey(val, a, it.start)) };
+        const chk = TheisContent.completionCheck ? TheisContent.completionCheck(it, val, q) : { ok: it.acceptedAnswers.some(a => TheisContent.containsKey(val, a, it.start)) };
         return `<label class="sc-row${mark(chk.ok)}"><span class="sc-start" lang="${x.language}">${rich(it.start)}</span><textarea class="sc-input" rows="1" data-listen-part="${q.id}" data-part="${it.id}" maxlength="200" lang="${x.language}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Satz ${n + 1} ergänzen">${esc(val)}</textarea></label>${state.checked && !chk.ok && val ? scHintHTML(it, chk, x.language) : ''}`;
       })
       .join('');
@@ -2248,8 +2251,20 @@ function ruleHTML(text, lang) {
           rows[0].every(c => !/[*_]/.test(c) && plain(c).length <= 20) && rows[0].some(c => HEADWORD.test(plain(c)));
         const labels = head || boldHead || wordHead ? rows[0].map(plain) : null;
         const cls = ['rule-table', 'rt-c' + Math.min(cols, 5), long ? 'rt-long' : '', key ? 'rt-key' : '', cols === 2 && !key ? 'rt-pair' : '', labels ? 'rt-labelled' : ''].filter(Boolean).join(' ');
+        // Build 27 (F26-08): Kopfzellen für Bildschirmleser, ohne das Aussehen zu ändern (die Merkkasten-Gestaltung hängt
+        // an <td>: Stapeln, Etiketten, Spalten). Ist die erste Zeile Spaltenname (fett, typische Namen oder leere Ecke
+        // „| | io | tu |“), steht sie zusätzlich als unsichtbarer <thead> mit <th scope="col"> da; die sichtbare Zeile ist für
+        // Bildschirmleser ausgeblendet (kein Doppeltes). Bei leerer Ecke ist die erste Spalte Zeilenname (dare/dire).
+        const corner = !head && !boldHead && !wordHead && rows.length > 1 && cols > 2 && plain(rows[0][0]) === '' && rows[0].slice(1).every(c => plain(c)) && rows.slice(1).every(r => plain(r[0]));
+        const srHead = boldHead || wordHead || corner;
         const td = (c, i) => `<td lang="${lang}"${labels && labels[i] ? ` data-label="${esc(labels[i])}"` : ''}>${inline(c)}</td>`;
-        return `<div class="rule-scroll" tabindex="0"><table class="${cls}">${head ? `<thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${body.map((r, ri) => `<tr${(boldHead || wordHead) && ri === 0 ? ' class="rt-headrow"' : ''}>${r.map(td).join('')}</tr>`).join('')}</tbody></table></div>`;
+        const rowTd = (c, i) => (i === 0 ? td(c, i).replace('<td ', '<td role="rowheader" ') : td(c, i));
+        const thead = head
+          ? `<thead><tr>${rows[0].map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead>`
+          : srHead
+            ? `<thead class="sr-only rt-srhead"><tr>${rows[0].map(c => (plain(c) ? `<th scope="col" lang="${lang}">${inline(c)}</th>` : '<td></td>')).join('')}</tr></thead>`
+            : '';
+        return `<div class="rule-scroll" tabindex="0"><table class="${cls}">${thead}<tbody>${body.map((r, ri) => `<tr${(boldHead || wordHead) && ri === 0 ? ' class="rt-headrow"' : ''}${srHead && ri === 0 ? ' aria-hidden="true"' : ''}>${r.map(corner && ri > 0 ? rowTd : td).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
       if (lines.every(l => /^\s*- /.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('')}</ul>`;
       return `<p>${lines.map(inline).join('<br>')}</p>`;

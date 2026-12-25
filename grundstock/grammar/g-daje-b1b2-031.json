@@ -110,7 +110,7 @@
    "id": "q2",
    "type": "gap_fill",
    "prompt": "Completa le forme o le trasformazioni indicate.",
-   "text": "La proposta viene ___ gruppi. (da + i) → [[g1]]\nRaccogliamo le opinioni ___ lettori. (di + i) → [[g2]]\nL’avviso compare ___ sito. (su + il) → [[g3]]",
+   "text": "La proposta viene [[g1]] gruppi. (da + i)\nRaccogliamo le opinioni [[g2]] lettori. (di + i)\nL’avviso compare [[g3]] sito. (su + il)",
    "gaps": [
     {
      "id": "g1",
@@ -133,5 +133,6 @@
    ],
    "promptHelp": "Ergänze die angegebenen Formen bzw. Umformungen."
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

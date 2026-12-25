@@ -101,7 +101,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
             tables++;
             const want = b.filter(l => !/^\s*\|[\s:|-]*-[\s:|-]*$/.test(l)).length;
             // Build 9: Eine fette erste Zeile (Spaltennamen) darf beim Stapeln verschwinden, wenn ihr Text als Etikett an den Zellen steht.
-            const vis = [...tbs[i].querySelectorAll('tr')].filter(tr => (tr.offsetHeight > 0 && getComputedStyle(tr.parentElement).display !== 'none') || (tr.classList.contains('rt-headrow') && tbs[i].querySelector('td[data-label]'))).length;
+            const vis = [...tbs[i].querySelectorAll('tr')].filter(tr => !tr.closest('.rt-srhead')).filter(tr => (tr.offsetHeight > 0 && getComputedStyle(tr.parentElement).display !== 'none') || (tr.classList.contains('rt-headrow') && tbs[i].querySelector('td[data-label]'))).length;
             if (vis !== want) bad.push(x.id);
           });
         }
@@ -396,7 +396,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
             const scrolls = sc.scrollWidth > sc.clientWidth + 1;
             if (!scrolls && t.getBoundingClientRect().width > cw + 2) bad.push(x.grammar.topic + ': breiter als die Karte');
             for (const tr of t.querySelectorAll('tr')) {
-              if (!tr.offsetHeight) continue;
+              if (!tr.offsetHeight || tr.closest('.rt-srhead')) continue; // Build 27: unsichtbarer Kopf nur für Bildschirmleser
               if (tr.offsetHeight > 400) bad.push(x.grammar.topic + ': Zeile ' + tr.offsetHeight + ' px hoch');
               for (const td of tr.children) {
                 if (!td.textContent.trim()) continue;
@@ -1480,7 +1480,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.match(await page.textContent('.skill-list.schreiben'), /Il Castello scaligero di Sirmione.*Sprachmittlung · selbst geprüft: 2 von \d+ Punkten abgehakt/);
     // Frei nur für echtes freies Schreiben; Themen richtig einsortiert
     const ph = await page.evaluate(() => ['g-daje-202-112', 'g-daje-b1b2-085', 'g-daje-b1b2-151', 'g-daje-b1b2-176', 'g-daje-202-156', 'g-daje-202-047', 'g-daje-b1b2-144'].map(id => findTask(id).questions.map(grQPhase).join('')));
-    assert.deepEqual(ph, ['AA', 'AAAAA', 'AA', 'A', 'A', 'F', 'F']);
+    assert.deepEqual(ph, ['AB', 'AAAAA', 'AA', 'A', 'A', 'F', 'F']); // Build 27 (F26-11): 112 q2 jetzt Einzelsätze mit Lücken = Üben (B)
     assert.equal(await page.evaluate(() => grTopics().find(t => t.id === 'it11-riferimenti').unit), 'Lehrplan · Leseverstehen');
     assert.equal(await page.evaluate(() => findTask('g-daje-b1b2-143').grammar.topic), 'it11-ripasso-pronomi');
     await ctx.close();
@@ -1966,6 +1966,27 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.evaluate(() => openListening('g-ecco1-condizionale-regolare-l1'));
     await page.waitForTimeout(100);
     assert.ok(await page.evaluate(() => [...document.querySelectorAll('li i')].some(e => /Al posto tuo/.test(e.textContent))), 'condizionale-regolare-l1: „Al posto tuo …“ kursiv');
+    await ctx.close();
+  });
+
+  await step('B27 Quelle: Pakete ohne Lesetext (018/041/121/167/181) zeigen „da Wikipedia, adattato“ im Auftrag, die Quellenzeile mit oldid unter „Quelle und Hinweise“; 084 ohne ergänzte Ortsangaben', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":8}' } });
+    for (const n of ['018', '041', '121', '167', '181', '084']) {
+      await page.evaluate(id => openListening(id), 'g-daje-202-' + n);
+      await page.waitForTimeout(150);
+      const r = await page.evaluate(() => {
+        const d = document.querySelector('details.listen-sources');
+        d.open = true;
+        const vis = e => !!e && e.getClientRects().length > 0;
+        const prompt = [...document.querySelectorAll('#listening-form .q-prompt, #listening-form h3, .reading h3, h3')].filter(vis).map(e => e.innerText).join(' | ');
+        return { prompt, quelle: d.innerText, link: [...d.querySelectorAll('a')].map(a => a.href).find(h => /oldid=\d+/.test(h)) || '', text: document.body.innerText };
+      });
+      assert.match(r.prompt, /da Wikipedia, adattato/, n + ': Hinweis sichtbar: ' + r.prompt.slice(0, 160));
+      assert.match(r.quelle, /Wikipedia \(it\.wikipedia\.org\), Version \d+/, n + ': Quellenzeile');
+      assert.match(r.quelle, /CC BY-SA 4\.0/, n + ': Lizenz');
+      assert.ok(r.link, n + ': Link mit oldid');
+      if (n === '084') assert.ok(!/Francia|Atlanta, negli Stati Uniti/.test(r.text) && /nel cimitero americano/.test(r.text), '084: Ortsangaben wie in der Voce');
+    }
     await ctx.close();
   });
 

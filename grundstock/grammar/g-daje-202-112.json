@@ -131,10 +131,48 @@
   },
   {
    "id": "q2",
-   "type": "open_answer",
-   "prompt": "Completa le frasi con una preposizione semplice o articolata.\n1. La classe viaggia __ treno.\n2. Metto il biglietto __ zaino.\n3. Scarico la mappa __ sito del museo.\n4. Ci incontriamo __ ingresso alle nove.\n5. Scrivo le domande __ quaderno.\n6. Il pannello racconta una parte __ storia della città.",
-   "modelAnswer": "1. in\n2. nello\n3. dal\n4. all’\n5. nel\n6. della",
-   "lines": 6,
+   "type": "gap_fill",
+   "prompt": "Completa le frasi con una preposizione semplice o articolata.",
+   "text": "1. La classe viaggia [[g1]] treno.\n2. Metto il biglietto [[g2]] zaino.\n3. Scarico la mappa [[g3]] sito del museo.\n4. Ci incontriamo [[g4]]ingresso alle nove.\n5. Scrivo le domande [[g5]] quaderno.\n6. Il pannello racconta una parte [[g6]] storia della città.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "in"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "nello"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "dal"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "all’"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "nel",
+      "sul"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "della"
+     ]
+    }
+   ],
    "promptHelp": "Ergänze die Sätze mit einer einfachen Präposition oder einer Präposition mit Artikel."
   }
  ],

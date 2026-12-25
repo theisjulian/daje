@@ -59,7 +59,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono. Attenzione: singolare o plurale?\nParole utili: gli artigiani = die Handwerker · gli apprendisti = die Lehrlinge · il Rinascimento = die Renaissance · il maestro = der Meister · sviluppare il talento = das Talent entwickeln · le fasi = die Schritte · la disciplina = das Fach · le basi = die Grundlagen · l’Ottocento = das 19. Jahrhundert · è cresciuta = ist gewachsen · la salumeria = das Wurst- und Feinkostgeschäft · il falegname = der Schreiner · scomparire, scomparse = verschwinden, verschwunden · i calzolai = die Schuster · i sarti = die Schneider",
+   "prompt": "Completa il testo (da Wikipedia, adattato) con le parole date. Usa ogni parola una volta. Due parole non servono. Attenzione: singolare o plurale?\nParole utili: gli artigiani = die Handwerker · gli apprendisti = die Lehrlinge · il Rinascimento = die Renaissance · il maestro = der Meister · sviluppare il talento = das Talent entwickeln · le fasi = die Schritte · la disciplina = das Fach · le basi = die Grundlagen · l’Ottocento = das 19. Jahrhundert · è cresciuta = ist gewachsen · la salumeria = das Wurst- und Feinkostgeschäft · il falegname = der Schreiner · scomparire, scomparse = verschwinden, verschwunden · i calzolai = die Schuster · i sarti = die Schneider",
    "text": "Una [[g1]] è un piccolo negozio sulla strada. Spesso accanto al negozio c’è un [[g2]]: qui gli artigiani lavorano le [[g3]]. La parola «bottega» indica anche il luogo di lavoro di un [[g4]] e dei suoi apprendisti.\nNel Rinascimento molte famiglie hanno mandato i loro [[g5]] «a bottega» da un maestro d’arte: così i ragazzi hanno potuto sviluppare il loro talento. Leonardo da Vinci e Botticelli, per esempio, sono andati a bottega dal Verrocchio, Michelangelo dal Ghirlandaio. Nella bottega i giovani artisti hanno studiato e hanno imparato tutte le fasi del lavoro. Ognuno ha scelto poi una disciplina, ma per tutti è stato importante imparare le basi del [[g6]].\nDall’Ottocento l’industria è cresciuta e le botteghe sono cambiate: alcune sono diventate soprattutto negozi, altre soprattutto laboratori. Per questo oggi chiamiamo «bottega» sia una salumeria sia il laboratorio di un falegname. Dopo la seconda guerra mondiale, con l’industria e i supermercati, quasi tutte le botteghe sono scomparse. Nelle città italiane di oggi restano soprattutto le botteghe di piccoli artigiani, come [[g7]], calzolai e sarti. Nel 2008 la Regione Toscana ha creato con una legge la «Bottega Scuola»: qui un maestro artigiano insegna ai giovani tecniche che oggi rischiano di scomparire.",
    "gaps": [
     {
@@ -106,13 +106,13 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achtung: Einzahl oder Mehrzahl?",
+   "promptHelp": "Ergänze den Text (nach Wikipedia, bearbeitet) mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achtung: Einzahl oder Mehrzahl?",
    "extraWords": [
     "botteghe",
     "artisti"
    ],
-   "explanation": "Guarda l’articolo e le parole vicine: «Una bottega» e «un artista» sono al singolare; «le merci», «i loro figli» sono al plurale. «botteghe» e «artisti» non servono: nel testo c’è sempre «una» o «un».",
-   "explanationHelp": "Achte auf den Artikel und die Wörter daneben: „Una bottega“, „un artista“ (Einzahl), „le merci“, „i loro figli“ (Mehrzahl)."
+   "explanation": "Guarda l’articolo e le parole vicine: «Una bottega» e «un artista» sono al singolare; «le merci», «i loro figli» sono al plurale. «botteghe» e «artisti» non servono: prima di «bottega» c’è «Una» e prima di «artista» c’è «un»: ci vuole il singolare.",
+   "explanationHelp": "Achte auf den Artikel und die Wörter daneben: „Una bottega“, „un artista“ (Einzahl), „le merci“, „i loro figli“ (Mehrzahl). „botteghe“ und „artisti“ brauchst du nicht: Vor „bottega“ steht „Una“, vor „artista“ steht „un“ – also Einzahl."
   }
  ],
  "reviewStatus": "unchecked"

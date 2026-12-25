@@ -1420,9 +1420,77 @@ Test: `portal/tests/offen26.test.cjs` (in `npm test`), dazu in `tests/uebung.e2e
   keinen Lesetext mehr, sondern zehn eigene Einzelsituationen – ein echter Dialog im Kl.-8-Profil war nicht zu finden. IDs, Aufgabentypen und
   Grammatikschwerpunkte bleiben; Titel nennen das neue Thema; alle `reviewStatus: unchecked`. Quellen: `uebergabe/QUELLEN-LIZENZEN.md`, Build 26;
   Klartext der Abschnitte in `portal/tests/fixtures/offen26-quellen.json` (Test: jede Zahl und jeder Name des Textes steht in der Quelle;
-  Ortsangaben wie „in Francia“, „negli Stati Uniti“ und „Verrocchio“ statt der Schreibung „Verocchio“ sind benannt).
+  benannt sind „negli Stati Uniti“ (nur zu Boston, steht in der Voce) und „Verrocchio“ statt der Schreibung „Verocchio“; Build 27:
+  „in Francia“ und „Atlanta, negli Stati Uniti“ entfernt, Normandie „nel cimitero americano“ wie in der Voce, siehe 7k-b27-korrektur).
 - **Offen:** fachliche Freigabe der 8 Pakete; im Handy-Blatt lässt sich ein gesperrtes Wort nicht direkt umsetzen (erst die andere Lücke mit
   einem anderen Wort füllen oder „Selbst schreiben“); `werkzeuge/gpt_import.py` würde die 202-Pakete bei einem Neuimport überschreiben.
+
+### 7k-b27-korrektur · Build 27: Korrektur nach der Nachprüfung von Build 26 (N27-01 … N27-16) (25.12.2026)
+
+Nur Inhalte der 8 neu geschriebenen Pakete (grundstock/grammar/g-daje-202-*.json → `bundle_stock.cjs`); IDs, Aufgabentypen und
+`reviewStatus: unchecked` bleiben; `content-contract.js`/`sameText` unverändert (Varianten je Lücke in den Daten).
+- **N27-01/02 (P1) 084 + 121:** „Atlanta, negli Stati Uniti,“ → „Atlanta“; „In Normandia, in Francia,“ → „In Normandia, nel cimitero
+  americano,“ (Voce: „Cimitero e monumento alla memoria americano in Normandia“), Worthilfe „il cimitero = der Friedhof“. QUELLEN-LIZENZEN-Zeile
+  angepasst („negli Stati Uniti“ nur zu Boston, aus der Voce). `offen26.test.cjs`: „Francia“ nicht mehr in der Allgemeinwissen-Liste,
+  Fixture-Liste `_nicht_in_der_quelle` (Test: diese Wendungen fehlen im Text). 121: Worthilfe „il sacerdote (pl. i sacerdoti)“ gekürzt (Auftrag ≤ 1000 Zeichen).
+- **N27-03/09 018:** g9 nur „antico“ („dell’interno giardino“ falsch), g8 behält interno/antico; „la Virtus Bologna“ → „la squadra di pallacanestro Virtus“.
+- **N27-04/05/06 109:** zusätzliche richtige Antworten (q1r4 Jacken, q1r6 „L’ha inventata …“/„È stato …“, q1r10 „con i piedi“/„Vuol dire …“).
+- **N27-07 084:** je Lücke „inf (tempo)“, „inf – tempo“, „inf — tempo“; g9/g10 zusätzlich „presente indicativo“/„indicativo presente“.
+- **N27-08/10/11/16 166:** Satz 9 „sapere + Infinitiv“ (usare bene la macchina fotografica), Satz 6 „la sala del corso di fotografia“,
+  Satz 4 „il cellulare“, Satz 8 „Se volete fare il corso“; Lösungen unverändert.
+- **N27-12/14 181:** g4/g6 grandi ↔ famosi beide richtig; Worthilfen „il Cinquecento“, „il Settecento“, „la metà“ – bewusst ohne
+  „la seconda metà …“ aus dem Vorschlag, weil das die Lösung von g13 („seconda“) verraten würde.
+- **N27-13 041:** Erklärung (it/de) nennt „Una bottega“/„un artista“ statt „sempre «una» o «un»“.
+- **Quellenzeile sichtbar:** 018/041/121/167/181 (kein Lesetext) haben die volle Angabe nur unter „Quelle und Hinweise“ (zugeklappt);
+  jetzt steht im Auftrag „Completa il testo (da Wikipedia, adattato) …“ / „Ergänze den Text (nach Wikipedia, bearbeitet) …“.
+- **N27-15** (084 ↔ 121 gleicher Text, 084 nennt die Formen von 121): nur Hinweis, nicht geändert (Sequenz Erkennen → Bilden).
+- Tests: `tests/korrektur27.test.cjs` (npm test, scoreAnswer/assessAnswer für alle neuen Varianten, „interno“ in 018 g9 abgelehnt),
+  `offen26.test.cjs` (Abwesenheit der Ortsangaben), `uebung.e2e.cjs` Schritt „B27 Quelle“ (Browser, 393×852).
+- **Offen:** fachliche Freigabe der 8 Pakete.
+
+### 7k-b27-fehler · Build 27: Fehler aus der QA-Runde 26 (F26-01, -02, -05 … -12) (25.12.2026)
+Grundlage: `scratchpad/runde26/fehler.md`; Skripte/Messungen dieser Runde: `scratchpad/b27fehler/`. Kein DB-Zugriff. Speicher-Schlüssel unverändert.
+- **F26-01 Speicher robust:** `read(key, fallback)` (app.js) liefert den Ersatzwert, wenn die Art nicht passt (Liste/Objekt/Text/Zahl/Wahrheitswert;
+  Ersatz `null` = ohne Prüfung). Der Eintrag selbst bleibt liegen, nichts wird gelöscht. Zusätzlich: `sharedPackages`/`klStorePackages`/`receiveShared`
+  überspringen Nicht-Objekte, `hwInbox` nur Einträge mit Code + Liste, `klStore` sorgt für `sessions` als Objekt aus Objekten, `klMyItems` nur Text-IDs,
+  `klQueue` nur Objekte, `grRecent`/`grRemember` nur Listen. `daje-auth-v1` mit Datenmüll (Zahl/Text/Liste/kein JSON) wird beim Start entfernt
+  (`sbSitzungOk`, konto.js) – vorher lud das die Supabase-Bibliothek und warf. Konto-Abgleich `syncApply`: Werte mit falscher Form (`syncFormOk`:
+  `daje-geteilt-v1`/`daje-mappen-frueher-v1` Liste, alle anderen Objekt) werden nicht übernommen, der Gerätestand bleibt.
+- **F26-02 Satzergänzung „mehrere Lösungen“:** `completionCheck(it, given, q)` (content-contract.js) mit `scStuffed`/`scTooLong`: Aufzählungen mit
+  / | ; oder bzw. or zählen nie; mit „,“ „o“ „oppure“ nur, wenn daneben ein Gegenkandidat steht (gleiche Lösung mit einem anderen Wort, Lösung eines
+  anderen Satzes, bei Ein-Wort-Lösungen ein Wort aus den anderen Lösungen). Ausnahmen: Kontrast „non …, …“, genau der Mustersatz (auch „A. / B.“),
+  weitere eigene Lösungen. Längendeckel max(2× längste Lösung + 25, Mustersatz + 25, Satzanfang + Lösung + 25) Zeichen. Rückmeldung am Satz
+  („Bitte nur eine Lösung …“ / „Zu lang …“, i18n `rows_b27fehler.py`). Test `tests/fehler27.test.cjs` (in `npm test`): 5.800 richtige Antworten
+  bleiben richtig, Aufzählungen der 174 Befund-Pakete (`tests/fixtures/sc-stuffing-ids.txt`) zählen nicht.
+- **F26-05 Ladeanzeige:** `index.html` hat in `<main>` eine kleine Ladeanzeige (`.boot`: „daje“, „Wird geladen …“, drei ruhige Balken, nach 8 s ein Satz
+  zum langsamen Netz; Stil inline im `<head>`), die die erste Ansicht ersetzt. Ein Inline-Skript setzt Hell/Dunkel vor dem ersten Bild wie in den
+  Einstellungen (`ecco-look-v1`, sonst System). Rahmen (Seitenleiste/Kopf/Fuß) bleiben unsichtbar, solange die Ladeanzeige steht (Notfall nach 30 s
+  statt 2,5 s – kein Aufblitzen des alten Fußes). Gemessen (slow 4G + 4× CPU, gzip, iPhone): FCP 6,5 s → 4,0–4,5 s (Ladeanzeige), first-paint 3,6 s
+  (gleich, app.css bestimmt ihn), shell-ready ≈ 14 s (gleich; wartet auf stock-data.js, 1,2 MB gz). **stock-data.js** ist schon `defer`; `async` oder
+  nach dem ersten Bild laden geht nicht ohne Verhaltensänderung (acht Aufrufer lesen `STOCK_PACKAGES` synchron beim Start, siehe 7k-b13) – nur mit
+  dem großen Umbau (Index + Teile je Lernjahr, `await`).
+- **F26-06 Fokus:** Nach „Antworten korrigieren“ bekommt das Ergebnis (`.result-banner`, `tabIndex -1`) den Fokus ohne Scrollen (`resultFocus`,
+  portal.js); Ring nur bei Tastatur.
+- **F26-07 Suche:** Treffer nach 150 ms Tipp-Pause (`suFlush`), Leeren/Enter/Vorschlag sofort; Ergebnis identisch.
+- **F26-08 Merkkasten-Tabellen:** Ist die erste Zeile Spaltenname (fett, typische Namen oder leere Ecke „| | io | tu |“), steht sie zusätzlich als
+  unsichtbarer `<thead class="sr-only rt-srhead">` mit `<th scope="col">`; die sichtbare Zeile hat `aria-hidden`. Bei leerer Ecke tragen die ersten
+  Zellen der Zeilen `role="rowheader"`. Sichtbare Gestaltung unverändert (alle Layout-Regeln hängen an `<td>`; deshalb keine `<td>`→`<th>`-Umstellung).
+- **F26-09:** „Quelle und Hinweise“ wird übersetzt (i18n-Ausnahme jetzt `.listen-sources > :not(summary)`; Quellenangaben bleiben im Original).
+  „Deine Notiz zu dieser Übung“ war in EN schon übersetzt (Lehrkraft: „Note for lesson planning“).
+- **F26-10:** Absende-Knöpfe des Übungsformulars sind während der Korrektur gesperrt (kein „Form submission canceled …“ beim Doppelklick);
+  bleibt das Formular stehen (z. B. leer abgegeben), sind sie sofort wieder frei.
+- **F26-11 Inhalt:** g-daje-202-112 q2 und g-daje-b1b2-021 q2 von `open_answer` zu `gap_fill` (Schlüssel aus der Musterlösung; 112 g5 zusätzlich
+  „sul“ quaderno, 021 g4 utilissimi/utilissime, g5/g7 „relativo“ oder „relativo di maggioranza/minoranza“); g-daje-202-200 q2 und g-daje-b1b2-031 q2:
+  Lücke steht jetzt im Satz statt „__ … → ___“. IDs gleich, alle vier `reviewStatus: unchecked`.
+- **F26-12 Supabase beim Start:** Geprüft mit umgeleitetem DNS (alle Verbindungen zu *.supabase.co gezählt, auch an Playwright vorbei): ohne Konto
+  geht beim Start genau **eine** Anfrage raus – die Korrekturen der Redaktion (`ovrFetch`, im Leerlauf, ≤ 1×/6 h, ohne SDK/Cookies/Referrer, 7k-b13).
+  Kein preconnect, kein SDK, kein Service Worker. Der einzige ungewollte Weg (kaputtes `daje-auth-v1` → SDK + Anfrage) ist behoben.
+  **Offen (Entscheidung Inhaberin):** auch die Korrekturen-Abfrage erst nach einer Konto-/Klassenaktion? Dann erreichen Korrekturen/Entfernungen
+  der Redaktion Lernende ohne Konto erst mit der nächsten Veröffentlichung (Alternative: Korrekturen beim Veröffentlichen als Datei mitliefern).
+- **Tests:** neu `tests/robust27.e2e.cjs` (kaputter Speicher: alle 61 Schlüssel × 8 Werte zugleich + anfällige Schlüssel einzeln, `VOLL=1` ganze Matrix;
+  gültige Daten unverändert; Konto-Abgleich; Auth-Müll; Supabase beim Start; Fokus; Doppelklick; Satzergänzung im Browser; Suche; Kopfzellen;
+  EN-Übersetzung; Ladeanzeige hell/dunkel) und `tests/fehler27.test.cjs`. Angepasst: `gestaltung.e2e` (Suche wartet auf Treffer), `rundgang.e2e`
+  (Suche mit Enter), `uebung.e2e` (Zeilenzählung ohne unsichtbaren Kopf).
 
 ### 7k-b27-darstellung · Build 27: Darstellung – Gestaltungsstufen ergänzt, Lückenliste als Spalte, Stopp bei Weblink/Hörkatalog/Fortschritt (25.12.2026)
 Grundlage: `runde26/darstellung.md` (D26-01 … D26-25). CSS nur im Block „Build 27 · Darstellung“ am Ende von `app.css`; keine alte Regel gelöscht.
@@ -1456,3 +1524,8 @@ Texte: `werkzeuge/i18n/rows_b27darstellung.py`. Test: Schritte „Darstellung B2
   (Punktreihe wäre neue Bedienung); Weblink-Beschreibung im Kopf (Inhaltstext) nicht gekürzt; Hörkarten-Cover bleiben orange; Titel „Zahlen, Uhrzeit, Datum“ unverändert.
 - **Tests angepasst:** `e2e.test.cjs` (Katalogsuche in der Lehrkraft-Ansicht, wenn Lernende < 9 Hörübungen haben), `lehrkraft.e2e.cjs` („Mehr dazu“ öffnen),
   `gestaltung.e2e.cjs` B9-Drücken (Textknopf in den Blick scrollen).
+
+**Nachträge 7k-b27-darstellung (nach Koordination):**
+- K27: Bei 393 px mit Maus/Trackpad standen die Tastenkürzel in der einzeiligen Korrigieren-Leiste und drückten „Korrigieren“ links ab (g-daje-202-018). ≤699 px: `.ex-kuerzel` in der Leiste aus, Hauptaktion `flex-shrink: 0; min-width: max-content`. Test: gestaltung „Darstellung B27 (K27)“ (393 Maus, 393/375 App, sehr große Schrift; 018/003/012).
+- Ladeanzeige (F26-05 aus Build 27 · Fehler) an die Stufen gebunden: `--fs-2xl`/`--fs-sm`/`--fs-xs`, `--r-xs`, Balken im Dunkeln `--fill-2` (mit `--fill` kaum sichtbar).
+- Merge: Lückenliste (`gapZeilen`) trennt jetzt auch an `<br>` (Markdown-Lückentext aus Build 26 offen); Ergebnis-Scroll behält `ergebnisAbstand()` und ruft `resultFocus()` aus Build 27 · Fehler.

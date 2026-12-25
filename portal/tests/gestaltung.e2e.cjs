@@ -168,7 +168,8 @@ async function step(name, fn) {
       i.value = 'xqzw';
       i.dispatchEvent(new Event('input', { bubbles: true }));
     });
-    assert.ok(await p.$('#su-res .empty.has-ico .empty-ico svg'), 'Suche ohne Treffer ohne Symbol');
+    // Build 27 (F26-07): Treffer kommen nach einer kurzen Tipp-Pause
+    assert.ok(await p.waitForSelector('#su-res .empty.has-ico .empty-ico svg', { timeout: 3000 }).catch(() => null), 'Suche ohne Treffer ohne Symbol');
     await p.click('#su-res .empty [data-su-q="congiuntivo"]');
     await p.waitForFunction(() => !document.querySelector('#su-res .empty') && document.getElementById('su-q').value === 'congiuntivo');
   });

@@ -59,7 +59,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.\nParole utili: le basi = die Grundlagen · l’elettronica = die Elektronik · la stazione radio amatoriale = die Amateurfunkstation · il presidente = der Präsident · le riunioni = die Treffen · ha convinto = hat überzeugt · trasformare = verwandeln · i pezzi = die Bauteile · la calcolatrice = der Taschenrechner · il minibus = der Kleinbus · hanno raccolto = haben gesammelt · i dollari = die Dollar · i locali = die Räume · hanno fondato = haben gegründet · la zona = die Gegend · gli affari = die Geschäfte",
+   "prompt": "Completa il testo (da Wikipedia, adattato) con le parole date. Usa ogni parola una volta. Due parole non servono.\nParole utili: le basi = die Grundlagen · l’elettronica = die Elektronik · la stazione radio amatoriale = die Amateurfunkstation · il presidente = der Präsident · le riunioni = die Treffen · ha convinto = hat überzeugt · trasformare = verwandeln · i pezzi = die Bauteile · la calcolatrice = der Taschenrechner · il minibus = der Kleinbus · hanno raccolto = haben gesammelt · i dollari = die Dollar · i locali = die Räume · hanno fondato = haben gegründet · la zona = die Gegend · gli affari = die Geschäfte",
    "text": "Steve Wozniak è nato a San Jose, in California. Suo padre [[g1]] ha insegnato le basi della matematica e dell’elettronica. A undici anni Wozniak ha costruito la sua [[g2]] stazione radio amatoriale; a tredici anni è diventato presidente del club di elettronica di Sunnyvale.\nNel 1975 ha lasciato l’università e ha trovato lavoro alla Hewlett-Packard. Nel tempo libero ha cominciato a costruire un personal computer: per [[g3]] il progetto è stato solo un hobby. In quel periodo è andato alle riunioni dell’Homebrew Computer Club [[g4]] a Steve Jobs, un suo vecchio amico. Jobs, cinque anni [[g5]] giovane, ha convinto l’amico a trasformare il suo hobby in un lavoro.\nPer comprare i pezzi del computer i due hanno venduto alcune cose: Wozniak la sua calcolatrice, Jobs il suo minibus Volkswagen. [[g6]] hanno raccolto circa 1300 dollari. Più tardi qualcuno ha raccontato che hanno costruito il primo computer nel garage dei genitori di Jobs, [[g7]] non è vero: l’hanno costruito nei locali della Hewlett-Packard.\nIl 1º aprile 1976 Wozniak e Jobs hanno fondato la Apple. Hanno venduto il [[g8]] primo computer, l’Apple I, a 666,66 dollari. I primi computer [[g9]] ha comprati un negozio della zona, The Byte Shop.\nNel 1985 Wozniak ha lasciato la Apple. [[g10]] ha deciso di lasciare gli affari e ha cominciato a insegnare.",
    "gaps": [
     {
@@ -126,7 +126,7 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "promptHelp": "Ergänze den Text (nach Wikipedia, bearbeitet) mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
    "extraWords": [
     "le",
     "meno"

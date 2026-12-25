@@ -854,7 +854,7 @@ function uiTranslateText(source) {
 }
 function translateUI() {
   const skip =
-    '.studio-editor,.studio-import,.studio-paste,.studio-inventory,.word-display,.card-example,.match-tile,.lesson-body h3,.vocabulary-card h3,.listen-transcript p,.listen-sources,#teaching-print .paper,script,style,textarea,option[data-no-translate]';
+    '.studio-editor,.studio-import,.studio-paste,.studio-inventory,.word-display,.card-example,.match-tile,.lesson-body h3,.vocabulary-card h3,.listen-transcript p,.listen-sources > :not(summary),#teaching-print .paper,script,style,textarea,option[data-no-translate]';
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let n;
   while ((n = walker.nextNode())) {

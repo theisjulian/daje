@@ -73,7 +73,7 @@ const DEVICES = [
 // Ansichten: [Name, Funktion im Browser (öffnet die Ansicht), nur für Lehrkräfte?, nur auf breiten Geräten?]
 const VIEWS = [
   ['start', () => nav('start')],
-  ['suche', () => { nav('suche'); const i = document.querySelector('#main input[type=search]'); if (i) { i.value = 'Perfekt'; i.dispatchEvent(new Event('input', { bubbles: true })); } }],
+  ['suche', () => { nav('suche'); const i = document.querySelector('#main input[type=search]'); if (i) { i.value = 'Perfekt'; i.dispatchEvent(new Event('input', { bubbles: true })); i.form?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); /* Build 27: Treffer sofort (sonst nach 150 ms Tipp-Pause) */ } }],
   ['grammatik', () => nav('grammatik')],
   ['grammatik-thema', () => { nav('grammatik'); document.querySelector('[data-gr-topic]')?.click(); }],
   ['grammatik-uebung', () => openListening('g-ecco1-artikel-sg-l1')],

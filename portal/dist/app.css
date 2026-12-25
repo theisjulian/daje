@@ -15957,6 +15957,13 @@ html.is-beamer { scroll-padding-top: 76px; }
 .word-bank .wb-chip[aria-disabled='true']:hover,
 .ix-blatt .blatt-wort[aria-disabled='true']:hover { transform: none; box-shadow: none; }
 
+/* ===== Build 27 · Fehler (F26-08 Merkkasten-Kopfzellen, F26-06 Ergebnis-Fokus, F26-05 Ladeskelett) ===== */
+/* F26-08: unsichtbarer Tabellenkopf nur für Bildschirmleser – bleibt in allen Merkkasten-Layouts (Stapeln, Seitenspalte, Druck) unsichtbar */
+.rule-table thead.rt-srhead { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+/* F26-06: Ergebnis bekommt nach dem Korrigieren den Fokus; Ring nur bei Tastatur (wie die übrigen Fokusringe) */
+.result-banner[tabindex='-1']:focus { outline: none; }
+.result-banner[tabindex='-1']:focus-visible { outline: 3px solid var(--focus, var(--blue)); outline-offset: 3px; }
+
 /* ===== Build 27 · Darstellung (7k-b27-darstellung, D26-01 … D26-25 aus runde26/darstellung.md) =====
    1. Gestaltungsstufen ergänzt (Chip, Knopfhöhen, Kartenabstand, drei Schattenstufen) und auf die sichtbarsten Bausteine
       gelegt: Knöpfe, kleine Chips (Niveau/Stufe/Meta/Hinweis), Karten, Überzeilen, Fußzeile. Kein Umbau alter Blöcke.
@@ -16169,3 +16176,11 @@ html.is-beamer #main { padding-top: 64px; }
   :root[data-skin] .lesson-page #listening-form > .checkbar .ex-kuerzel { display: none !important; }
   :root[data-skin] .lesson-page #listening-form > :is(.checkbar, .focus-nav) > .button { flex-shrink: 0; min-width: max-content; }
 }
+
+/* --- Build 27 · Darstellung: Ladeanzeige (F26-05, index.html) an die Gestaltungsstufen gebunden – Schriftstufen,
+       Radius --r-xs, Balken im Dunkeln mit --fill-2 (mit --fill kaum sichtbar) --- */
+#main > .boot { font-size: var(--fs-sm); }
+#main > .boot .boot-mark { font-size: var(--fs-2xl); letter-spacing: -0.02em; }
+#main > .boot .boot-slow { font-size: var(--fs-xs); }
+#main > .boot .boot-bars i { border-radius: var(--r-xs); }
+:root[data-theme='dark'] #main > .boot .boot-bars i { background: var(--fill-2); }
