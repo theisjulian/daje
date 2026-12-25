@@ -760,26 +760,27 @@ if (typeof document !== 'undefined') {
             }
             const p = strip(q.prompt).trim();
             const one = x.questions.length === 1;
-            return `<li class="cs-q${one ? ' one' : ''}">${one ? '' : `<b class="cs-n">${n}</b>`}<div>${p ? `<p class="cs-p">${rich(p)}</p>` : ''}${hbBody(q, t, !!sol)}</div></li>`;
+            // Build 32 · Druck: Aufgabe als eigene Einheit der Seitenaufteilung (wie im Arbeitsblatt)
+            return `<li class="hb-q cs-q${one ? ' one' : ''}"><div class="hb-qh g"><b class="n">${one ? '' : n}</b><div class="hb-p">${p ? rich(p) : ''}</div></div>${hbBody(q, t, !!sol)}</li>`;
           })
           .join('');
         if (sol === 2) return '';
         const reading = x.reading
-          ? `<div class="cs-text">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</div>`
+          ? `<li class="hb-reading cs-text">${x.reading.title ? `<h3>${rich(x.reading.title)}</h3>` : ''}${String(x.reading.text).split(/\n{2,}/).map(p => `<p>${readingInline(p)}</p>`).join('')}</li>`
           : '';
-        const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<p class="cs-link">Ascolto online: ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}</p>` : '';
-        const tr = sol === 1 && (TheisContent.transcriptVisible(x) || x.media?.type === 'speech') ? `<div class="cs-tr"><b>Trascrizione</b>${String((TheisContent.transcriptVisible(x) && x.transcript) || x.media.text).split(/\n+/).map(l => `<p>${esc(l)}</p>`).join('')}</div>` : '';
-        const src = (x.sources || []).some(z => z.kind === 'external') ? printSources(x, de ? 'de' : 'it').map(c => `<p class="cs-src">${esc(c)}</p>`).join('') : '';
-        return `<section class="cs-prova"><header class="cs-h">${esc(ty ? DajeCILS.PARTS[ty.part].label : 'CILS')}${prova ? ` – Prova n. ${esc(prova)}` : ''}</header>
-          <p class="cs-cons">${esc(instr)}</p>${ex && !de ? `<p class="cs-ex">${esc(ex)}</p>` : ''}${link}${reading}${src}<ol class="cs-qs">${qs}</ol>${tr}</section>`;
+        const link = x.kind === 'listening' && x.media?.type !== 'speech' ? `<br><span class="cs-link">Ascolto online: ${esc(dajeLinkBase().href + '?hoeren=' + encodeURIComponent(x.id))}</span>` : '';
+        const tr = sol === 1 && (TheisContent.transcriptVisible(x) || x.media?.type === 'speech') ? `<li class="hb-reading cs-tr"><h3>Trascrizione</h3>${String((TheisContent.transcriptVisible(x) && x.transcript) || x.media.text).split(/\n+/).map(l => `<p>${esc(l)}</p>`).join('')}</li>` : '';
+        const src = (x.sources || []).some(z => z.kind === 'external') ? `<li class="hb-note cs-src">${printSources(x, de ? 'de' : 'it').map(esc).join('<br>')}</li>` : '';
+        // Build 32 · Druck: Prova als Folge von Einheiten (Kopf, Auftrag, Text, Quelle, Aufgaben), damit die Seitenaufteilung
+        // greift: Kopf und Auftrag bleiben beim Folgenden, lange Texte werden an Satzgrenzen geteilt.
+        return `<li class="hb-phase cs-h">${esc(ty ? DajeCILS.PARTS[ty.part].label : 'CILS')}${prova ? ` – Prova n. ${esc(prova)}` : ''}</li><li class="hb-note cs-cons">${esc(instr)}${ex && !de ? `<br><span class="cs-ex">${esc(ex)}</span>` : ''}${link}</li>${reading}${src}${qs}${tr}`;
       })
       .join('');
     const lv = [...new Set(xs.map(x => x.level))];
-    return `<div class="hb cs${sol === 2 ? ' hb-compact' : ''}"><header class="hb-top"><b>theisapps · ${DOC_BRAND}</b><span>${esc(sol ? 'Chiavi' : 'Allenamento CILS')}</span></header>
+    return `<div class="hb cs${sol === 2 ? ' hb-compact' : ''}" data-l="${de ? 'de' : 'it'}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([lv.map(l => DajeCILS.EXAM[l]).join(', '), 'Esercitazione · non è una prova ufficiale'].join(' · '))}</b><span>${esc(sol ? 'Chiavi' : 'Allenamento CILS')}</span></header>
       <h1>${esc(title)}</h1>
-      <div class="hb-meta"><span>${esc(lv.map(l => DajeCILS.EXAM[l]).join(', '))}</span><span>Esercitazione · non è una prova ufficiale</span></div>
-      ${sol ? '' : `<table class="hb-id"><tr><td>${esc(t.name)}</td><td>${esc(t.cls)}</td><td>${esc(t.date)}</td></tr></table>`}
-      ${sol === 2 ? `<table class="hb-key"><thead><tr><th>Prova</th><th>${esc(t.kNo)}</th><th>${esc(t.kAns)}</th></tr></thead><tbody>${keys.join('')}</tbody></table>` : body}
+      ${sol ? '' : `<div class="hb-id"><span>${esc(t.name)}</span><span>${esc(t.cls)}</span><span>${esc(t.date)}</span></div>`}
+      ${sol === 2 ? `<table class="hb-key"><thead><tr><th>Prova</th><th>${esc(t.kNo)}</th><th>${esc(t.kAns)}</th></tr></thead><tbody>${keys.join('')}</tbody></table>` : `<ol class="hb-list">${body}</ol>`}
       ${docFooter()}</div>`;
   }
 
@@ -792,7 +793,7 @@ if (typeof document !== 'undefined') {
     const side =
       dlgBlock('Ausgabe', dlgSeg('data-cils-mode', 'cils-mode', [[0, 'Aufgaben'], [1, 'Lösungen und Transkripte'], [2, 'Kurzer Schlüssel']], sol)) +
       dlgBlock('Sprache der Anweisungen', dlgSeg('data-instr="pref"', 'instr', [['target', 'Italienisch (wie im Heft)'], ['de', 'Deutsch']], instrPref)) +
-      dlgBlock('Design', dlgDesigns()) + dlgBlock('Schrift', dlgFonts()) + dlgBlock('Farbe', dlgAccents());
+      dlgBlock('Gestaltung', dlgDesigns());
     dlgShow({ title, side, paper: cilsSheetHTML(ids, sol, title) });
   }
   window.cilsSheetHTML = cilsSheetHTML;

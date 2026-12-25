@@ -4,32 +4,14 @@
  * mit wählbaren Spalten und Dokument-Designs.
  */
 const DOC_BRAND = 'daje';
-// Drei Designs, die sich im Druck klar unterscheiden (die übrigen Stile bleiben im CSS für alte Einstellungen)
+// Build 32 · Druck: drei Gestaltungen, nur mitgelieferte Schriften (Inter, Atkinson Hyperlegible, Lora), schwarz-weiß.
+// Schlüssel bleiben (gespeicherte Wahl „schlicht“/„klassisch“ wirkt weiter); „heft“ und Altwerte → Standard.
 const DOC_DESIGNS = [
-  ['schlicht', 'Schlicht', 'Serifenlos, schwarz-weiß, sparsam im Druck'],
-  ['klassisch', 'Klassisch', 'Serifenschrift wie im Buch'],
-  ['heft', 'Heft', 'Farbige Marker und Linien']
+  ['schlicht', 'Standard', 'Inter, sachlich und kompakt'],
+  ['leicht', 'Leicht lesbar', 'Atkinson Hyperlegible, etwas größer, mehr Zeilenabstand'],
+  ['klassisch', 'Klassisch', 'Lora für Titel und Lesetexte, wie im Buch']
 ];
-const DOC_FONTS = [
-  ['auto', 'Passend zum Design', 'inherit'],
-  ['app', 'Schrift der App', 'var(--ui)'],
-  ['arial', 'Arial', 'Arial, Helvetica, sans-serif'],
-  ['verdana', 'Verdana', 'Verdana, Geneva, sans-serif'],
-  ['trebuchet', 'Trebuchet', '"Trebuchet MS", Tahoma, sans-serif'],
-  ['georgia', 'Georgia', 'Georgia, "Times New Roman", serif'],
-  ['palatino', 'Palatino', '"Palatino Linotype", Palatino, "Book Antiqua", serif'],
-  ['schreib', 'Schreibmaschine', '"Courier New", Courier, monospace'],
-  ['hand', 'Handschriftlich', '"Chalkboard SE", "Comic Sans MS", "Marker Felt", cursive']
-];
-const DOC_ACCENTS = [
-  ['auto', 'Wie die App', ''],
-  ['blau', 'Blau', '#1a6dff'],
-  ['gruen', 'Grün', '#1f8a5b'],
-  ['koralle', 'Koralle', '#e5533f'],
-  ['violett', 'Violett', '#7a4fd6'],
-  ['orange', 'Orange', '#d97a00'],
-  ['schwarz', 'Schwarz', '#111111']
-];
+// Nicht mehr wählbar (Build 32): Die Seitenaufteilung soll auf jedem Gerät gleich sein; Systemschriften fehlen oft.
 const DOC_COLUMNS = [
   ['target', 'Zielsprache'],
   ['de', 'Deutsch'],
@@ -44,7 +26,7 @@ const DOC_COLUMNS = [
   ['related', 'Verwandte Wörter'],
   ['image', 'Bild']
 ];
-let docState = { design: 'schlicht', font: 'auto', accent: 'schwarz', layout: 'list', cols: ['target', 'de'] };
+let docState = { design: 'schlicht', font: 'auto', accent: 'schwarz', layout: 'list', cols: ['target', 'de'] }; // font/accent: nur noch gespeichert (Build 32)
 try {
   Object.assign(docState, JSON.parse(localStorage.getItem('ripassa-doc-v1') || '{}'));
 } catch {
@@ -62,7 +44,8 @@ const saveDocState = () => {
 
 function docFooter() {
   const logo = $('brand-logo')?.innerHTML || 'theisapps';
-  return `<footer class="doc-foot"><span>© 2026</span><span class="doc-logo">${logo}</span></footer>`;
+  // Build 32 · Druck: links das theis-Logo und „© 2026“, rechts die Seitenzahl (fügt die Seitenaufteilung an)
+  return `<footer class="doc-foot"><span class="doc-marke"><span class="doc-logo">${logo}</span><span class="doc-c">© 2026</span></span></footer>`;
 }
 function docColumnsFor(x) {
   const has = k =>
@@ -179,7 +162,7 @@ function docWordFile() {
     pgs[pgs.length - 1].querySelectorAll('.doc-table').forEach(t => t.remove());
   }
   sheet.querySelectorAll('.doc-logo').forEach(n => (n.textContent = 'theis'));
-  const ac = sheet.style.getPropertyValue('--doc-ac') || '#1a6dff';
+  const ac = '#111'; // Build 32 · Druck: schwarz-weiß
   const wf = (getComputedStyle($('teaching-print').querySelector('.paper') || document.body).fontFamily || 'Calibri, Arial, sans-serif').replace(/"/g, "'");
   const css = `body{font-family:${wf};font-size:11pt;color:#111}h1{font-size:22pt;color:${ac}}h3{font-size:12pt;margin:0}table{border-collapse:collapse;width:100%}th{background:#eef2f8;text-align:left;border:1px solid #bbb;padding:6px}td{border:1px solid #ccc;padding:6px}td.blank{height:26pt}header{border-bottom:2px solid ${ac};margin-bottom:12pt}footer{border-top:1px solid #bbb;margin-top:18pt;padding-top:6pt;font-size:9pt}li{margin:12pt 0}`;
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Dokument</title><style>${css}</style></head><body>${sheet.innerHTML}</body></html>`;

@@ -219,7 +219,7 @@ const OFFEN = [];
   for (const id of ids24) {
     const p = byId(id), F = FX24[id];
     const s = p.sources.find(x => x.kind === 'external');
-    ok(s && s.url === F.url && s.citation.includes(F.lizenz) && /Build 24/.test(s.citation), id + ': Quelle mit Version und Lizenz');
+    ok(s && s.url === F.url && s.citation.includes(F.lizenz) && !/Build \d+/.test(s.citation), id + ': Quelle mit Version und Lizenz, ohne interne Build-Notiz (Build 32)');
     ok(/oldid=\d+/.test(s.url), id + ': Quelle mit oldid');
     ok(!/Rahmenhandlung frei erfunden|Eigener Text/.test(JSON.stringify(p.sources)), id + ': kein eigener Text mehr');
     // Lesetext (bei Ordnungsaufgaben ohne die Buchstaben „A — “)

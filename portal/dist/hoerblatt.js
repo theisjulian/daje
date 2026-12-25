@@ -60,7 +60,8 @@ function hbHead(x, q, no, t, prompt) {
   const ins = (t.ins[q.type] || '').replace('{n}', q.items ? q.items.length : '');
   if (x.kind === 'grammar') {
     const hint = HB_PAPER_HINT.has(q.type) && ins ? `<div class="hb-hint">${esc(ins)}</div>` : '';
-    return `<div class="hb-qh g"><b class="n">${no}</b><div class="hb-p">${rich(p)}</div>${hint}</div>`;
+    // Build 32 · Druck (R30-08): Wahlaufgabe B.3 mit 3.1/3.2 als hängende Teile (wie in der App, promptWahlHTML)
+    return `<div class="hb-qh g"><b class="n">${no}</b><div class="hb-p">${typeof promptWahlHTML === 'function' ? promptWahlHTML(p) : rich(p)}</div>${hint}</div>`;
   }
   return `<div class="hb-qh"><b class="n">${no}</b><div class="hb-ins">${esc(ins)}</div><div class="hb-p">${rich(p)}</div></div>`;
 }
@@ -76,18 +77,18 @@ function hbPoints(q) {
   if (q.type === 'sentence_completion') return q.items.length;
   return 1;
 }
-/* Build 9 (N12): Schreiblinie nach der erwarteten Antwort. Handschrift braucht deutlich mehr Platz als Druckschrift:
-   ab 3,5 cm bei Antworten mit Leerzeichen oder mehr als 6 Zeichen (z. B. „abbiamo mangiato“ ≈ 5 cm), sonst 2,8 cm;
-   höchstens 9 cm. Lösungsblatt mit derselben Breite (gleiches Seitenbild zum Vergleichen). */
-const hbGapW = ans => {
-  const a = String(ans || '').trim();
-  const cm = Math.min(9, Math.max(/\s/.test(a) || a.length > 6 ? 3.5 : 2.8, a.length * 0.32));
-  return ` style="min-width:${cm.toFixed(1)}cm"`;
+/* Build 32 · Druck (P2-03): Alle Lücken einer Aufgabe gleich breit – die Breite richtet sich nach der längsten Lösung
+   der Aufgabe (2,6 mm je Zeichen + 8 mm für die Handschrift, 28–60 mm) und verrät so keine einzelne Antwort.
+   Lösungsblatt mit derselben Mindestbreite (gleiches Seitenbild zum Vergleichen). */
+const hbGapMM = answers => {
+  const n = Math.max(0, ...answers.map(a => String(a || '').trim().length));
+  return Math.round(Math.min(60, Math.max(28, n * 2.6 + 8)));
 };
+const hbGapW = answers => ` style="min-width:${hbGapMM([].concat(answers))}mm"`;
 const hbGaps = (q, sol, list) =>
   gapHTML(q.text, id => {
     const g = list.find(v => v.id === id);
-    return `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(g?.acceptedAnswers[0])}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
+    return `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(list.map(v => v.acceptedAnswers[0]))}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
   });
 function hbBody(q, t, sol) {
   const o = txt => `<div class="hb-o"><i class="bx"></i><span>${esc(txt)}</span></div>`;
@@ -109,7 +110,7 @@ function hbBody(q, t, sol) {
       // Build 26: **fett**/*kursiv* im Lückentext wie in der App (gapHTML: erst escapen, dann auszeichnen)
       const html = gapHTML(q.text, id => {
         const g = q.gaps.find(v => v.id === id);
-        return `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(g.acceptedAnswers[0])}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
+        return `<span class="gp ${sol ? 'filled' : ''}"${hbGapW(q.gaps.map(v => v.acceptedAnswers[0]))}>${sol ? esc(g.acceptedAnswers[0]) : ''}</span>`;
       });
       const bank = q.wordBank ? [...new Set([...q.gaps.map(g => g.acceptedAnswers[0]), ...(q.extraWords || [])])].sort((a, b) => a.localeCompare(b)) : [];
       return `${bank.length ? `<div class="hb-bank">${bank.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : ''}<p class="hb-gap">${html}</p>`;
@@ -129,7 +130,7 @@ function hbBody(q, t, sol) {
     case 'error_correction':
       return `<p class="hb-gap hb-ec">${gapHTML(q.text, id => {
         const e = q.errors.find(v => v.id === id);
-        return `<u>${esc(e.wrong)}</u> <span class="gp ${sol ? 'filled' : ''}"${hbGapW(e.acceptedAnswers[0])}>${sol ? esc(e.acceptedAnswers[0]) : ''}</span>`;
+        return `<u>${esc(e.wrong)}</u> <span class="gp ${sol ? 'filled' : ''}"${hbGapW(q.errors.map(v => v.acceptedAnswers[0]))}>${sol ? esc(e.acceptedAnswers[0]) : ''}</span>`;
       })}</p>`;
     case 'table_fill':
       return `<table class="hb-tbl"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
@@ -240,10 +241,10 @@ function hbHTML(x, sol) {
     return `${head}<li class="hb-q">${hbHead(x, q, i + 1, t, prompt)}${hbBody(q, t, sol)}${sol && q.explanation ? `<p class="hb-ex">${rich(visibleText(q.explanation))}</p>` : ''}</li>`;
   }).join('');
   const speech = x.media?.type === 'speech';
-  return `<div class="hb${sol && hbOpt.compact ? ' hb-compact' : ''}"><header class="hb-top"><b>theisapps · ${DOC_BRAND}</b><span>${esc(sol ? (hbOpt.compact ? t.kKey : t.key) : t.sheet)}</span></header>
+  // Build 32 · Druck (WP4): Kopf mit Metazeile (Sprache · Niveau | Art des Blatts), Titel und Feldern Name/Klasse/Datum.
+  return `<div class="hb${sol && hbOpt.compact ? ' hb-compact' : ''}" data-l="${esc(L)}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([lang, x.level].filter(Boolean).join(' · '))}</b><span>${esc(sol ? (hbOpt.compact ? t.kKey : t.key) : t.sheet)}</span></header>
   <h1>${esc(x.title)}</h1>
-  <div class="hb-meta"><span>${esc(lang)}</span><span>${esc(x.level)}</span></div>
-  ${sol ? '' : `<table class="hb-id"><tr><td>${esc(t.name)}</td><td>${esc(t.cls)}</td><td>${esc(t.date)}</td></tr></table>`}
+  ${sol ? '' : `<div class="hb-id"><span>${esc(t.name)}</span><span>${esc(t.cls)}</span><span>${esc(t.date)}</span></div>`}
   ${sol ? '' : `<div class="hb-box"><div class="hb-box-t"><b>${esc(t.listen)}</b>${hbOpt.link && !local && !speech ? `<span>${esc(t.online)}: ${esc(link)}</span>` : ''}${hbOpt.link && hbWeb(x) ? `<span class="hb-web">${esc(hbWebLabel(L))}: ${esc(hbWeb(x))}</span>` : ''}</div>${hbOpt.link && (hbWeb(x) || (!local && !speech)) && typeof qrSVG === 'function' ? `<i class="hb-qr">${qrSVG(hbWeb(x) || link, 'QR')}</i>` : ''}</div>`}
   ${sol && hbOpt.compact ? hbKeyTable(x, t) : `<ol class="hb-list">${hbReading(x)}${qs}</ol>`}
   ${sol && hbOpt.transcript && transcriptShown(x) ? `<section class="hb-tr"><h3>${esc(t.tr)}</h3>${transcriptShown(x).split(/\n+/).filter(l => l.trim()).map(l => `<p>${esc(l)}</p>`).join('')}</section>` : ''}

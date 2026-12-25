@@ -856,10 +856,11 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
   const levels = [...new Set(all.map(x => x.level))].join(', ');
   const sources = [...new Set(all.flatMap(x => printSources(x, L)))];
   // Mehrere Übungen: kompakter Fließsatz (Kopierkosten), kurze Übungen bleiben beim Seitenumbruch zusammen (dialog.js)
-  return `<div class="hb${sol === 2 ? ' hb-compact' : ''}${all.length > 1 ? ' hb-flow' : ''}"><header class="hb-top"><b>theisapps · ${DOC_BRAND}</b><span>${esc(sol ? w[1] : w[0])}</span></header>
+  // Build 32 · Druck (WP4): Metazeile statt „theisapps · daje“ (die Marke steht im Fuß), keine grauen Etiketten.
+  const langName = L === 'de' ? portalLang(lang) : { it: 'Italiano', en: 'English', fr: 'Français', es: 'Español' }[lang] || portalLang(lang);
+  return `<div class="hb${sol === 2 ? ' hb-compact' : ''}${all.length > 1 ? ' hb-flow' : ''}" data-l="${esc(L)}" data-name="${sol ? '' : esc(t.name)}"><header class="hb-top"><b>${esc([langName, levels].filter(Boolean).join(' · '))}</b><span>${esc(sol ? w[1] : w[0])}</span></header>
   <h1>${esc(plainRich(title || (all.length === 1 ? all[0].title : w[0])))}</h1>
-  <div class="hb-meta"><span>${esc(L === 'de' ? portalLang(lang) : { it: 'Italiano', en: 'English', fr: 'Français', es: 'Español' }[lang] || portalLang(lang))}</span><span>${esc(levels)}</span></div>
-  ${sol ? '' : `<table class="hb-id"><tr><td>${esc(t.name)}</td><td>${esc(t.cls)}</td><td>${esc(t.date)}</td></tr></table>`}
+  ${sol ? '' : `<div class="hb-id"><span>${esc(t.name)}</span><span>${esc(t.cls)}</span><span>${esc(t.date)}</span></div>`}
   ${!sol && session && typeof qrSVG === 'function' ? `<div class="hb-session"><div class="hb-session-qr">${qrSVG(klLink(session.code), 'QR-Code zur Klassensitzung')}</div><p><b>${esc((WS_SESSION_TXT[L] || WS_SESSION_TXT.de)[0])}</b><span>${esc((WS_SESSION_TXT[L] || WS_SESSION_TXT.de)[1])}</span><span class="hb-session-url">${esc(klLink(session.code).replace(/^https?:\/\//, ''))}</span></p></div>` : ''}
   ${sol === 2 ? key : `<ol class="hb-list">${body}</ol>`}
   <footer class="hb-src"><b>${esc(t.src)}</b> ${sources.map(esc).join(' · ')}</footer>
@@ -873,7 +874,7 @@ function wsPrint(sol) {
     dlgBlock('Ausgabe', dlgSeg('data-ws-mode', 'ws-mode', [[0, 'Aufgabenblatt'], [1, 'Lösungen'], [2, 'Kurzer Schlüssel']], sol)) +
     dlgBlock('Sprache der Anweisungen', dlgSeg('data-instr="pref"', 'instr', [['target', 'Zielsprache'], ['de', 'Deutsch']], instrPref)) +
     dlgBlock('Zusätze', `<label class="dlg-check"><input type="checkbox" data-ws-opt="rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsSession() ? `<label class="dlg-check"><input type="checkbox" data-ws-opt="sqr" ${wsDraft.sessionQr !== false ? 'checked' : ''}><span>QR-Code der Klassensitzung <small class="muted">(${esc(wsSession().title || '')})</small></span></label>` : ''}<button class="button secondary" data-ws-open="1">Zusammenstellung ändern</button>`) +
-    dlgBlock('Design', dlgDesigns()) + dlgBlock('Schrift', dlgFonts()) + dlgBlock('Farbe', dlgAccents());
+    dlgBlock('Gestaltung', dlgDesigns());
   dlgShow({ title: wsDraft.title || 'Arbeitsblatt', side, paper: wsSheetHTML(wsDraft.sheets, sol, { title: wsDraft.title, rule: wsDraft.rule, session: wsDraft.sessionQr !== false ? wsSession() : null }) });
 }
 /* Einzelne Grammatikübung (Material und Druck): gleiches Layout wie die Mappe. */

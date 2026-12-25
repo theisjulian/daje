@@ -1570,3 +1570,45 @@ Texte: `werkzeuge/i18n/rows_b29darstellung.py` (6 Zeilen). Test: Schritte „Dar
   bis kein Fenster offen und `history.state.d` weg ist, und danach, bis `?hoeren=<id>` mit Formular steht. Behauptungen unverändert. Neu: `SCHRITT=` / `WDH=` zum gezielten Wiederholen.
 - **Bewusst gelassen:** Chip-Schatten, Segment-Radien, Höhe der Zurück-Links, `q-help-btn`, Chip „Noch nicht fachlich geprüft“; D28-21 („d“ allein im Intro) ist der gewollte
   gestaffelte Buchstabenaufbau (55 ms je Buchstabe), kein Fehler – Einzelbilder 200–2000 ms geprüft. Lückenliste, Satzlängen-Grenze und Wortkasten-Kontrast (Hotfix) nicht angefasst.
+
+### 7k-b32-druck · Build 32: Druck, Runde 2 von 4 – neue Gestaltung, ein Seitenmodell, Drucktest (25.12.2026)
+
+**Ein Seitenmodell (WP2).** Vorschau = Druck = PDF: Blatt 210 × 297 mm, Ränder oben 14 / rechts 15 / unten 11 / **links 20 mm (Lochung)**,
+Satzspiegel 272 mm inkl. Fußzeile (`DRUCK_MM`, `hbPageMM = 272` in `dialog.js`). `@page theisblatt { size: A4; margin: 0 }`; zusätzlich setzt
+`dlgPageRule()` (`<style id="druck-seite">`) die randlose Seite nur, solange die Druckvorschau offen ist (bei `beforeprint` und „Drucken“),
+damit andere Drucke ihre Ränder behalten. **Entfernt:** `hbRepaginate(240)` (Neuaufteilung beim Drucken), `hbPageMM = 265`.
+Vorher wichen in 11 von 52 Fällen PDF-Seitenzahl und Vorschau ab, jetzt in keinem.
+
+**Gestaltung (WP1/WP4/WP5).** Ein Block „Build 32 · Druck“ am Ende von `app.css`: isoliert über `#teaching-print#teaching-print` und
+`.pages :where(:not(svg, svg *)) { all: revert }`, eigene Tokens (`--p-*`), nur Schwarz/Grautöne, keine Flächen. Drei Gestaltungen:
+**Standard** (Inter), **Leicht lesbar** (Atkinson Hyperlegible, 11,5 pt, mehr Zeilenabstand), **Klassisch** (Lora für Titel und Lesetexte).
+Schrift- und Farbwahl entfallen (alte Werte bleiben im Speicher `ripassa-doc-v1`, unbekannte Gestaltungen → Standard). Kopf: Sprache · Niveau |
+Blattart, Titel, Name/Klasse/Datum als Linien; ab Seite 2 laufender Kopf mit Titel und Namensfeld. Fuß: theis-Logo, © 2026, „Seite n von N“
+in der Blattsprache (de/it/en/fr/es). Lücken je Aufgabe gleich breit (aus der längsten Lösung, 28–60 mm), Schreiblinien 9 mm, Tabellen nur
+mit waagerechten Linien, Kästchen mit Kreuz bei Lösungen. B.3-Wahlaufgabe zeigt jetzt die Themen (`promptWahlHTML`, R30-08).
+`→` und `†` fehlen in den mitgelieferten Schriften – sie werden in der Vorschau als kleine SVG gesetzt (`druckZeichen()`, `.pz` mit
+`aria-label`), sonst bettete Chrome „LiberationSans“ ein. CILS-Blätter (`cils.js`) nutzen jetzt dieselbe Listenstruktur und Seitenteilung.
+
+**Teilen langer Einheiten (WP6).** `hbSplitter` teilt Lückentexte ohne Zeilenumbruch an Satzgrenzen (`hbInlineUnits`) und Lösungen mit langer
+Musterlösung + Prüfliste zwischen den Teilen und innerhalb der Musterlösung; Fortsetzung nie kürzer als zwei Zeilen; die Quellenzeile bleibt
+an der letzten Einheit, wandert aber mit, wenn sie sonst nicht passt.
+
+**PDF.** „PDF speichern“ im Browser geht jetzt über den Druckdialog (Text-PDF, markierbar) mit Hinweis „Als PDF sichern“.
+Nur in der iOS-App (`DAJE_NATIVE`) bleibt das Bild-PDF über html2canvas (Teilen-Menü).
+
+**Daten (P1-08).** Interne Notizen aus Quellenangaben entfernt: „Kanal und Originaltitel noch nicht ermittelt“ → „… unbekannt“
+(2 Hörpakete, `review-data.js`), „Build NN: ersetzt …“-Sätze in 37 Grammatik-/Wortschatz-Zitaten gestrichen, `stock-data.js` neu gebündelt.
+
+**Tote Regeln gelöscht.** 62 einzeilige Regeln `#teaching-print[data-design='modern|kontrast|heft|pastell|elegant|minimal|schulbuch']` in
+`app.css` (diese Gestaltungen gibt es nicht mehr). Ältere Druckregeln ohne Gestaltungsbezug sind geblieben; der neue Block überschreibt sie.
+
+**Test.** Neu `portal/tests/druck.e2e.cjs`: 60 Fälle (Mappen, Lesen, Hören, Wortlisten, Gestaltungen, deutsch, CILS, Lösungen) mit R1–R15:
+Vorschau = Druck (Einheiten ±1 px) = PDF-Seitenzahl, Blattgröße/Ränder, Fuß mit Logo/©/Seitenzahl, Schriftgröße ≥ 8 pt, keine Überschrift
+am Seitenende, keine geteilten Zuordnungen, Linien 9 mm, gleiche Lückenbreiten, Zeilenzähler, QR ≥ 18 mm, Kontrast, keine internen Notizen,
+nur Inter/Atkinson/Lora im PDF (pdffonts). `ALLE=1` prüft alle Grammatik- und Hörpakete (nur DOM), `FALL=`, `PDF=0`, `AUS=`.
+`lehrkraft.e2e` B12 L3 neu: Drucken nutzt genau die Seiten der Vorschau.
+
+**Offen (bitte am Gerät prüfen):** iPad/iPhone-Safari und die App: randlose `@page` mit `margin: 0` – falls das Gerät eigene Ränder
+erzwingt, greift die Rückfallregel `@supports (-webkit-touch-callout: none)` (Blatt 175 mm breit, Höhe frei). Nicht am echten Gerät getestet.
+**Runde 3/4:** kurze Quellenzeile unter Texten + vollständige Angabe am Ende (WP7), kompakte Lösungsschlüssel (WP8), Wortliste mit laufendem
+Kopf/Testfassung (WP9), Anpassen-Dialog (WP10), Punkte „/ 10“, Titel mit „(2)“ (P3-01), Word-Export, Druckwege Schulleitung/Elterngespräch.

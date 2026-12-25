@@ -50,7 +50,7 @@ ok(seeds.every(x => x.sources.every(s => s.citation !== 'Video auf YouTube')), '
 for (const id of ['eigen-roma-monumenti-e-luoghi-fa-4c9x', 'eigen-interview-with-a-101-year--k5lj']) {
   const x = byId(id);
   ok(x && x.sources[0].rights === 'needs_review', id + ': Rechte offen, solange Kanal/Titel fehlen');
-  ok(/Kanal und Originaltitel noch nicht ermittelt/.test(x.sources[0].citation), id + ': ehrliche Angabe');
+  ok(/Kanal und Originaltitel unbekannt/.test(x.sources[0].citation), id + ': ehrliche Angabe');
 }
 ok(!stock.some(x => x.sources.some(s => s.kind === 'external' && s.rights === 'cleared' && !s.url && !/\b[a-z0-9-]+\.(?:[a-z0-9-]+\.)*[a-z]{2,}\b/i.test(s.citation))), 'keine fremde Quelle „cleared“ ohne Fundstelle');
 

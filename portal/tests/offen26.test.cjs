@@ -124,7 +124,7 @@ const read = f => fs.readFileSync(path.join(dist, f), 'utf8');
     const p = byId(id), F = FX[id], S = norm(F.text);
     const s = p.sources.find(x => x.kind === 'external' && x.url === F.url);
     ok(s && /oldid=\d+/.test(s.url) && /CC BY-SA 4\.0/.test(s.citation) && /steht unter derselben Lizenz/.test(s.citation) && /bearbeitet für die Übung/.test(s.citation) && /Versionsgeschichte \(https:/.test(s.citation), id + ': Quelle mit oldid, Lizenz, Bearbeitung');
-    ok(/Build 26/.test(JSON.stringify(p.sources)) && !/Eigene Übung \(daje\)\.$/.test(p.sources[0].citation), id + ': Build-26-Hinweis, kein „eigener Text“ mehr');
+    ok(!/Build \d+/.test(JSON.stringify(p.sources)) && !/Eigene Übung \(daje\)\.$/.test(p.sources[0].citation), id + ': kein „eigener Text“ mehr, keine interne Build-Notiz (Build 32)');
     ok(!p.reading || (!p.reading.origin && /\(da Wikipedia, adattato\)$/.test(p.reading.title)), id + ': Lesetext ohne origin „own“, Titel nennt Bearbeitung');
     ok(p.reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
     ok(validatePackage(JSON.parse(JSON.stringify(p))).ok, id + ': validatePackage');

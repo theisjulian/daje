@@ -2,22 +2,16 @@
 function dlgSeg(attr, name, opts, cur) {
   return `<div class="dlg-seg">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" ${attr} value="${v}" ${String(cur) === String(v) ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
 }
+/* Build 32 · Druck: drei Gestaltungen mit mitgelieferten Schriften (Seitenaufteilung auf jedem Gerät gleich),
+   schwarz-weiß ohne Farbflächen. Die frühere Wahl von Schrift und Farbe entfällt (gespeicherte Werte bleiben, wirken nicht). */
 function dlgDesigns() {
-  return `<div class="dlg-chips">${DOC_DESIGNS.map(([k, l, d]) => `<label class="dlg-chip" title="${d}"><input type="radio" name="dz" data-doc="design" value="${k}" ${docState.design === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
-}
-function dlgFonts() {
-  return `<div class="dlg-fonts">${DOC_FONTS.map(([k, l, f]) => `<label class="dlg-font"><input type="radio" name="dfont" data-doc="font" value="${k}" ${docState.font === k ? 'checked' : ''}><span style="font-family:${k === 'auto' ? 'var(--ui)' : f}">${l}</span></label>`).join('')}</div>`;
-}
-function dlgAccents() {
-  return `<div class="dlg-accents">${DOC_ACCENTS.map(([k, l, c]) => `<label class="dlg-acc" title="${l}"><input type="radio" name="dacc" data-doc="accent" value="${k}" ${docState.accent === k ? 'checked' : ''}><i style="background:${c || 'var(--blue)'}"></i><small>${l}</small></label>`).join('')}</div>`;
+  return `<div class="dlg-chips">${DOC_DESIGNS.map(([k, l, d]) => `<label class="dlg-chip" title="${d}"><input type="radio" name="dz" data-doc="design" value="${k}" ${docState.design === k ? 'checked' : ''}><span class="dlg-chip-${k}">${l}</span></label>`).join('')}</div>`;
 }
 function dlgStyle(sheet) {
   sheet.dataset.design = docState.design;
-  sheet.dataset.font = docState.font;
-  const f = DOC_FONTS.find(z => z[0] === docState.font);
-  if (f && docState.font !== 'auto') sheet.style.setProperty('--doc-font', f[2]); else sheet.style.removeProperty('--doc-font');
-  const a = DOC_ACCENTS.find(z => z[0] === docState.accent);
-  sheet.style.setProperty('--doc-ac', (a && a[2]) || getComputedStyle(document.documentElement).getPropertyValue('--blue').trim() || '#1a6dff');
+  delete sheet.dataset.font;
+  sheet.style.removeProperty('--doc-font');
+  sheet.style.removeProperty('--doc-ac');
 }
 function dlgShow({ title, side, paper }) {
   let sheet = $('teaching-print');
@@ -26,18 +20,49 @@ function dlgShow({ title, side, paper }) {
   sheet.dataset.title = title;
   dlgStyle(sheet);
   const keepScroll = sheet.querySelector('.dlg-prev')?.scrollTop || 0;
-  sheet.innerHTML = `<div class="dlg-head"><button class="dlg-link" data-portal="close-print">Abbrechen</button><b>${esc(title)}</b><span class="dlg-acts"><button class="dlg-link dlg-tune" data-dlg-side aria-expanded="false">Anpassen</button><button class="dlg-link" data-doc="word">Word<span class="hide-m">-Datei</span></button><button class="dlg-link" data-portal="do-print" title="Drucken oder im Druckdialog als PDF mit markierbarem Text sichern">Drucken</button><button class="dlg-link strong" data-dlg-pdf title="PDF als Bild mit festem Dateinamen. Für markierbaren Text: „Drucken“, dann „Als PDF sichern“.">PDF<span class="hide-m"> speichern</span></button></span></div>
+  sheet.innerHTML = `<div class="dlg-head"><button class="dlg-link" data-portal="close-print">Abbrechen</button><b>${esc(title)}</b><span class="dlg-acts"><button class="dlg-link dlg-tune" data-dlg-side aria-expanded="false">Anpassen</button><button class="dlg-link" data-doc="word">Word<span class="hide-m">-Datei</span></button><button class="dlg-link" data-portal="do-print" title="Drucken oder im Druckdialog als PDF mit markierbarem Text sichern">Drucken</button><button class="dlg-link strong" data-dlg-pdf title="${window.DAJE_NATIVE ? 'PDF der Vorschau über das Teilen-Menü sichern. Für markierbaren Text: „Drucken“, dann „Als PDF sichern“.' : 'PDF mit markierbarem Text: Im Druckdialog „Als PDF sichern“ wählen.'}">PDF<span class="hide-m"> speichern</span></button></span></div>
   <div class="dlg-grid"><aside class="dlg-side">${side}</aside><div class="dlg-prev"><div class="pages"><div class="paper">${paper}</div></div></div>`;
   document.body.classList.add('previewing-teaching');
+  sheet.querySelectorAll('.pages > .paper').forEach(druckZeichen);
   dlgPaginate();
-  hbPageMM = 265;
   hbPaginate();
+  // Build 32 · Druck: Schrift der Gestaltung (Atkinson, Lora) wird erst bei Bedarf geladen – danach neu aufteilen.
+  const fam = { leicht: 'Atkinson', klassisch: 'Lora' }[docState.design] || 'Inter';
+  if (document.fonts && document.fonts.load && !document.fonts.check(`11pt ${fam}`))
+    Promise.all([document.fonts.load(`400 11pt ${fam}`), document.fonts.load(`700 11pt ${fam}`)]).then(() => document.body.classList.contains('previewing-teaching') && dlgRelayout()).catch(() => {});
   dlgFit();
   // Schriften laden nach: danach neu messen, sonst stimmt die Seitenaufteilung nicht.
   if (document.fonts && document.fonts.status === 'loading')
     document.fonts.ready.then(() => document.body.classList.contains('previewing-teaching') && dlgRelayout());
   const pv = sheet.querySelector('.dlg-prev');
   if (pv) pv.scrollTop = keepScroll;
+}
+/* Build 32 · Druck (R15): Zeichen, die in den mitgelieferten Schriften fehlen (→, †), als kleine Zeichnung setzen –
+   sonst wählt jedes Gerät eine andere Ersatzschrift (andere Breite, andere Seitenaufteilung). */
+const DRUCK_ZEICHEN = {
+  '→': '<svg viewBox="0 0 16 10" width="0.92em" height="0.6em" aria-hidden="true"><path d="M1 5h13M10 1.2 14 5l-4 3.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  '†': '<svg viewBox="0 0 10 16" width="0.5em" height="0.8em" aria-hidden="true"><path d="M5 1v14M1.6 5h6.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
+};
+function druckZeichen(root) {
+  const re = /[→†]/;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: t => (re.test(t.textContent) && !t.parentElement.closest('svg') ? 1 : 2) });
+  const nodes = [];
+  for (let t = w.nextNode(); t; t = w.nextNode()) nodes.push(t);
+  nodes.forEach(t => {
+    const f = document.createDocumentFragment();
+    t.textContent.split(/([→†])/).forEach(part => {
+      if (!part) return;
+      if (DRUCK_ZEICHEN[part]) {
+        const s = document.createElement('span');
+        s.className = 'pz';
+        s.setAttribute('role', 'img');
+        s.setAttribute('aria-label', part);
+        s.innerHTML = DRUCK_ZEICHEN[part];
+        f.append(s);
+      } else f.append(part);
+    });
+    t.replaceWith(f);
+  });
 }
 function dlgFit() {
   const pv = document.querySelector('#teaching-print .dlg-prev'), p = pv && pv.querySelector('.pages');
@@ -50,13 +75,11 @@ function dlgPaginate() {
   if (!table) return;
   const pages = paper.parentElement;
   pages.style.zoom = 1;
-  const cs = getComputedStyle(paper), padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-  // Druckfläche: sichere 235 mm (A4 297 mm minus @page-Rand, mit Reserve für Safari/iPad); Breite 180 mm = 680 px entspricht
-  // genau der Bildschirmseite (794 px minus 2 × 15 mm), daher stimmen die gemessenen Zeilenhöhen. 10 px Reserve.
-  const inner = Math.floor((235 * 96) / 25.4) - 10;
-  void padY;
+  const cs = getComputedStyle(paper);
+  // Build 32 · Druck: Satzspiegel wie bei den Blättern (272 mm inkl. Fuß), gemessen in denselben Regeln wie der Druck.
+  const inner = Math.floor(mmPx(hbPageMM)) - 3;
   const foot = paper.querySelector('.doc-foot'), thead = table.tHead;
-  const footH = (foot ? foot.offsetHeight : 0) + 30;
+  const footH = (foot ? foot.getBoundingClientRect().height : 0) + mmPx(DRUCK_MM.fussAbstand);
   const topH = table.getBoundingClientRect().top - paper.getBoundingClientRect().top - parseFloat(cs.paddingTop);
   const headH = thead.offsetHeight;
   const rows = [...table.tBodies[0].rows], hs = rows.map(r => r.offsetHeight);
@@ -88,7 +111,7 @@ function dlgPaginate() {
     pg.append(t);
     if (foot) {
       const f = foot.cloneNode(true);
-      f.insertAdjacentHTML('afterbegin', `<span class="doc-pn">Seite ${n + 1} von ${chunks.length}</span>`);
+      f.insertAdjacentHTML('beforeend', `<span class="doc-pn">${druckSeite('de', n + 1, chunks.length)}</span>`);
       pg.append(f);
     }
     return pg;
@@ -102,6 +125,26 @@ function dlgPaginate() {
 let hbFlatHTML = '';
 /* Teilbare Aufgabe: Zeilen eines Lückentexts, Zeilen von Tabellen und Satzlisten, Antwortzeilen.
    make(a, b) liefert eine Kopie mit den Zeilen a … b−1; Fortsetzungen ohne Kopf, Wortkasten und Erklärung. */
+/* Inline-Inhalt eines Absatzes in Einheiten zerlegen: Schnitt nach jedem <br> und nach jedem Satzende im Text.
+   Die Einheiten ergeben zusammen genau das ursprüngliche HTML. */
+function hbInlineUnits(p) {
+  const escT = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const units = [];
+  let cur = '';
+  p.childNodes.forEach(nd => {
+    if (nd.nodeType === 3) {
+      (nd.textContent.match(/[^.!?…]*[.!?…]+["»”’)\]]*\s*|[^.!?…]+$/g) || []).forEach(t => {
+        cur += escT(t);
+        if (/[.!?…]["»”’)\]]*\s+$/.test(t)) units.push(cur), (cur = '');
+      });
+      return;
+    }
+    cur += nd.outerHTML || '';
+    if (nd.nodeName === 'BR') units.push(cur), (cur = '');
+  });
+  if (cur.trim() || !units.length) units.push(cur);
+  return units;
+}
 function hbSplitter(li) {
   // Lesetext: an Satzgrenzen teilen (auch mitten im Absatz, sonst läuft ein langer Absatz über die Seite);
   // die Fortsetzung ohne Überschrift, ein angeschnittener Absatz läuft ohne Abstand weiter.
@@ -154,7 +197,11 @@ function hbSplitter(li) {
     };
   }
   const rowsOf = el => {
-    if (el.matches('p.hb-gap')) return { kind: 'lines', n: el.innerHTML.split('\n').length };
+    // Build 32 · Druck (P1-01): Lückentext an Zeilenumbrüchen (<br>) und Satzgrenzen teilen – auch Fließtext ohne Umbrüche.
+    if (el.matches('p.hb-gap')) {
+      const units = hbInlineUnits(el);
+      return { kind: 'inline', n: units.length, units };
+    }
     if (el.matches('table')) return { kind: 'rows', n: el.tBodies[0]?.rows.length || 0 };
     if (el.matches('.hb-sc, .hb-notes')) return { kind: 'kids', n: el.children.length };
     return null;
@@ -168,6 +215,38 @@ function hbSplitter(li) {
     const run = kids.filter(el => el.matches('.hb-line'));
     if (run.length > 1) info = { kind: 'direct', n: run.length };
   }
+  // Build 32 · Druck: Lösungsblatt mit langer Musterlösung und Prüfliste – zwischen den Teilen und innerhalb der
+  // Musterlösung an Zeilen- und Satzgrenzen teilen (der Kopf bleibt beim ersten Teil).
+  if ((!info || info.n < 2) && kids.length >= 2 && kids.some(el => el.matches('.hb-sol, .hb-ex'))) {
+    const target = el => (el.matches('.hb-model') && el.children.length && el.lastElementChild.matches('div[lang]') ? el.lastElementChild : el);
+    const units = [];
+    kids.forEach((el, i) => {
+      if (i === 0 && el.matches('.hb-qh')) return;
+      if (el.matches('.hb-model')) hbInlineUnits(target(el)).forEach(html => units.push({ i, html }));
+      else units.push({ i, html: null });
+    });
+    if (units.length < 2) return null;
+    return {
+      n: units.length,
+      make(a, b) {
+        const c = li.cloneNode(true);
+        const ck = [...c.children];
+        ck.forEach((el, i) => {
+          if (i === 0 && el.matches('.hb-qh')) return a > 0 && el.remove();
+          const mine = units.slice(a, b).filter(u => u.i === i);
+          if (!mine.length) return el.remove();
+          if (mine[0].html !== null) {
+            const t = target(el);
+            t.innerHTML = mine.map(u => u.html).join('').replace(/^(\s|<br>)+/, '');
+            // Fortsetzung der Musterlösung ohne erneutes Etikett
+            if (units.findIndex(u => u.i === i) < a && t === el) el.querySelector(':scope > span:first-child')?.remove();
+          }
+        });
+        if (a > 0) c.classList.add('hb-q-cont');
+        return c;
+      }
+    };
+  }
   if (!info || info.n < 2) return null;
   const idx = body ? kids.indexOf(body) : -1;
   return {
@@ -178,7 +257,7 @@ function hbSplitter(li) {
       if (info.kind === 'direct') ck.filter(el => el.matches('.hb-line')).forEach((el, i) => (i < a || i >= b) && el.remove());
       else {
         const cb = ck[idx];
-        if (info.kind === 'lines') cb.innerHTML = cb.innerHTML.split('\n').slice(a, b).join('\n');
+        if (info.kind === 'inline') cb.innerHTML = info.units.slice(a, b).join('').replace(/^(\s|<br>)+/, '');
         else if (info.kind === 'rows') [...cb.tBodies[0].rows].forEach((r, i) => (i < a || i >= b) && r.remove());
         else [...cb.children].forEach((r, i) => (i < a || i >= b) && r.remove());
       }
@@ -191,92 +270,92 @@ function hbSplitter(li) {
     }
   };
 }
-/* Build 12 (L3): Vorschau, „PDF speichern“ (Bild der Vorschau) und Word nutzen die ganze A4-Fläche der Vorschau
-   (297 mm − 28 mm Rand = 269 mm; 265 mm mit Reserve). Nur „Drucken“ im Browser braucht wegen der Safari-Druckränder
-   240 mm: Dafür wird vor dem Druck neu aufgeteilt und danach zurück. */
-let hbPageMM = 265;
-function hbRepaginate(mm) {
-  const pages = document.querySelector('#teaching-print .pages');
-  if (!pages || !pages.querySelector('.hbp') || !hbFlatHTML || hbPageMM === mm) return;
-  hbPageMM = mm;
-  pages.innerHTML = '<div class="paper">' + hbFlatHTML + '</div>';
-  hbPaginate();
-  dlgFit();
-}
-document.addEventListener(
-  'click',
-  e => {
-    if (!e.target.closest?.('#teaching-print [data-portal="do-print"]')) return;
-    hbRepaginate(240);
-    const back = () => {
-      window.removeEventListener('afterprint', back);
-      setTimeout(() => document.body.classList.contains('printing-teaching') ? setTimeout(back, 800) : hbRepaginate(265), 200);
-    };
-    window.addEventListener('afterprint', back);
-  },
-  true
-);
+/* Build 32 · Druck (WP2): EIN Seitenmodell für Vorschau, „Drucken“ und PDF. Jede Seite ist ein A4-Blatt (210 × 297 mm,
+   Innenrand oben 14, rechts 15, unten 11, links 20 mm für die Lochung; @page ohne Rand). Vorschau und Druck nutzen
+   dieselben Regeln (app.css, Block „Build 32 · Druck“), deshalb gilt die hier gemessene Aufteilung auch auf Papier.
+   Die frühere zweite Aufteilung mit 240 mm vor dem Drucken (hbRepaginate) entfällt. */
+const DRUCK_MM = { w: 210, h: 297, top: 14, right: 15, bottom: 11, left: 20, fussAbstand: 4 };
+const mmPx = mm => (mm * 96) / 25.4;
+/* Seitenzahl in der Sprache des Blatts („Seite 1 von 3“, „Pagina 1 di 3“ …) */
+const DRUCK_SEITE = { de: (n, N) => `Seite ${n} von ${N}`, it: (n, N) => `Pagina ${n} di ${N}`, en: (n, N) => `Page ${n} of ${N}`, fr: (n, N) => `Page ${n} sur ${N}`, es: (n, N) => `Página ${n} de ${N}` };
+const druckSeite = (L, n, N) => (DRUCK_SEITE[L] || DRUCK_SEITE.de)(n, N);
+let hbPageMM = DRUCK_MM.h - DRUCK_MM.top - DRUCK_MM.bottom; // Satzspiegel 272 mm (Kopf, Inhalt und Fuß)
 function hbPaginate() {
   const sheet = $('teaching-print'), pages = sheet && sheet.querySelector('.pages');
   const paper = pages && pages.querySelector(':scope > .paper'), hb = paper && paper.querySelector(':scope > .hb');
   if (!hb) return;
   hbFlatHTML = paper.innerHTML;
   pages.style.zoom = 1;
-  // Seitenhöhe: 265 mm in Vorschau/PDF, 240 mm beim Browser-Druck (Safari-Ränder), je 6 px Reserve.
-  const INNER = Math.floor((hbPageMM * 96) / 25.4) - 6;
   const y = el => el.getBoundingClientRect().top;
   const list = hb.querySelector(':scope > .hb-list'), key = hb.querySelector(':scope > .hb-key');
   const tr = hb.querySelector(':scope > .hb-tr'), src = hb.querySelector(':scope > .hb-src'), foot = hb.querySelector(':scope > .doc-foot');
   const body = list || key;
   if (!body) return;
+  const L = hb.dataset.l || 'de';
+  // Fuß aus dem Fluss nehmen: Er steht auf jeder Seite unten im Blatt (eigener Platz, siehe footH).
+  if (foot) foot.remove();
   const head = [...hb.children].slice(0, [...hb.children].indexOf(body));
-  const after = el => el.nextElementSibling || foot;
+  const after = el => el.nextElementSibling;
+  const endY = el => {
+    const n = after(el);
+    return n ? y(n) : hb.getBoundingClientRect().bottom;
+  };
+  // Einheiten, die mit der folgenden zusammenbleiben (nie allein am Seitenende): Abschnitts- und Übungstitel, Auftrag vor
+  // dem Text, Verweis auf den Text, Link- und Hinweiszeilen.
+  const GLUE = '.hb-phase, .hb-auftrag, .hb-note, .hb-rule';
   const measure = () => {
     const u = [];
-    if (list) [...list.children].forEach((li, i, a) => u.push({ box: 'list', node: li, h: y(a[i + 1] || after(list)) - y(li), glue: li.classList.contains('hb-phase'), brk: li.classList.contains('hb-sheet') }));
+    if (list) [...list.children].forEach((li, i, a) => u.push({ box: 'list', node: li, h: (a[i + 1] ? y(a[i + 1]) : endY(list)) - y(li), glue: li.matches(GLUE), brk: li.classList.contains('hb-sheet') }));
     if (key) {
       const rows = [...key.tBodies[0].rows], tf = key.tFoot;
-      rows.forEach((r, i) => u.push({ box: 'key', node: r, h: y(rows[i + 1] || tf || after(key)) - y(r) }));
-      if (tf) u.push({ box: 'keyfoot', node: tf, h: y(after(key)) - y(tf), stick: true });
+      rows.forEach((r, i) => u.push({ box: 'key', node: r, h: (rows[i + 1] || tf ? y(rows[i + 1] || tf) : key.getBoundingClientRect().bottom) - y(r) }));
+      if (tf) u.push({ box: 'keyfoot', node: tf, h: endY(key) - y(tf), stick: true });
     }
     if (tr) {
       const ps = [...tr.children];
-      ps.forEach((p, i) => u.push({ box: 'tr', node: p, h: y(ps[i + 1] || after(tr)) - (i ? y(p) : y(tr)), glue: i === 0 }));
+      ps.forEach((p, i) => u.push({ box: 'tr', node: p, h: (ps[i + 1] ? y(ps[i + 1]) : endY(tr)) - (i ? y(p) : y(tr)), glue: i === 0 }));
     }
-    if (src) u.push({ box: 'flow', node: src, h: (foot ? y(foot) : src.getBoundingClientRect().bottom + 8) - y(src), stick: true });
+    if (src) u.push({ box: 'flow', node: src, h: endY(src) - y(src), stick: true });
     // Zusammengehöriges zu Blöcken: Titel mit Folgeelement, Quellenzeile/Tabellenfuß mit Vorgänger.
     // Build 9 (N12): Teilaufgaben a, b, c … einer kurzen Übung der Mappe (data-exg, zusammen höchstens 45 % einer Seite)
     // bleiben beieinander, statt nach Teil a umzubrechen.
     const exg = x => (x.box === 'list' && x.node.dataset ? x.node.dataset.exg : '') || '';
     const exH = {};
     u.forEach(x => exg(x) && (exH[exg(x)] = (exH[exg(x)] || 0) + x.h));
-    const exShort = g => g && exH[g] <= (INNER - footH - runH) * 0.45;
+    const exShort = g => g && exH[g] <= capRun * 0.45;
     const blocks = [];
     u.forEach((x, i) => {
       const prev = u[i - 1];
-      if (blocks.length && (x.stick || (prev && prev.glue) || (prev && exShort(exg(x)) && exg(prev) === exg(x)))) blocks[blocks.length - 1].push(x);
+      if (blocks.length && (x.stick || (prev && prev.glue && !x.brk) || (prev && exShort(exg(x)) && exg(prev) === exg(x)))) blocks[blocks.length - 1].push(x);
       else blocks.push([x]);
     });
     return { headH: y(body) - y(hb), blocks };
   };
+  // Höhe des laufenden Kopfs ab Seite 2 und des Fußes: an echten Elementen gemessen (gleiche Regeln wie im Druck).
   const probe = document.createElement('div');
   probe.className = 'hb-run';
-  probe.innerHTML = '<span>x</span>';
+  probe.innerHTML = '<span>x</span><span class="hb-run-name">x<i></i></span>';
   hb.prepend(probe);
-  const runH = probe.offsetHeight + parseFloat(getComputedStyle(probe).marginBottom);
+  const runH = probe.getBoundingClientRect().height + parseFloat(getComputedStyle(probe).marginBottom);
   probe.remove();
-  const footH = (foot ? foot.offsetHeight : 30) + 10;
+  const fprobe = document.createElement('div');
+  fprobe.innerHTML = docFooter();
+  paper.append(fprobe);
+  const footH = fprobe.firstElementChild.getBoundingClientRect().height + mmPx(DRUCK_MM.fussAbstand);
+  fprobe.remove();
+  const INNER = Math.floor(mmPx(hbPageMM)) - 3; // 3 px Reserve für Rundung
+  const capRun = INNER - footH - runH;
   // Höhe eines (abgetrennten) Aufgabenteils in der fortlaufenden Liste messen.
   const hOf = node => {
     const end = document.createElement('li');
-    end.style.cssText = 'margin:0;padding:0;height:0;border:0;list-style:none';
+    end.style.cssText = 'margin:0;padding:0;height:0;border:0;list-style:none;display:block';
     list.append(node, end);
     const h = y(end) - y(node);
     node.remove();
     end.remove();
     return h;
   };
-  // Lange Aufgabe an Zeilengrenzen teilen, damit keine halbleeren Seiten entstehen.
+  // Lange Aufgabe an Zeilen- oder Satzgrenzen teilen; je Teil mindestens 2 Einheiten (keine einzelne Zeile allein).
   const splitQ = (u, room) => {
     const sp = hbSplitter(u.node);
     if (!sp || sp.n < 2) return null;
@@ -286,9 +365,31 @@ function hbPaginate() {
         if (!sp.bad?.(i)) k = i;
       } else break;
     }
-    if (!k) return null;
+    const minU = sp.n >= 6 ? 2 : 1;
+    if (k && k < minU) k = 0;
+    if (k && sp.n - k < minU) k = sp.n - minU;
+    // Fortsetzung nie nur eine Zeile: notfalls weitere Einheiten mitnehmen
+    const hBox = node => {
+      list.append(node);
+      const h = node.getBoundingClientRect().height;
+      node.remove();
+      return h;
+    };
+    const zwei = 2 * (parseFloat(getComputedStyle(u.node).lineHeight) || 16) - 2;
+    while (k > 1 && hBox(sp.make(k, sp.n)) < zwei) k--;
+    if (k <= 0 || hBox(sp.make(k, sp.n)) < zwei) return null;
     const a = sp.make(0, k), b = sp.make(k, sp.n);
     return [{ ...u, node: a, h: hOf(a) }, { ...u, node: b, h: hOf(b), glue: false }];
+  };
+  const splittable = x => x && x.box === 'list' && (x.node.classList?.contains('hb-q') || x.node.classList?.contains('hb-reading'));
+  // Teilbare Einheit eines Blocks: die letzte Aufgabe/der letzte Lesetext; danach angeheftete Einheiten (Quellenzeile).
+  const cut = (b, room) => {
+    let idx = -1;
+    for (let i = b.length - 1; i >= 0; i--) if (splittable(b[i])) { idx = i; break; }
+    if (idx < 0) return null;
+    const pre = b.slice(0, idx).reduce((s, x) => s + x.h, 0);
+    const parts = splitQ(b[idx], room - pre);
+    return parts && { head: [...b.slice(0, idx), parts[0]], rest: [parts[1], ...b.slice(idx + 1)], last: b[idx] };
   };
   const split = ({ headH, blocks }) => {
     const out = [];
@@ -297,18 +398,17 @@ function hbPaginate() {
     for (let bi = 0; bi < blocks.length; bi++) {
       let b = blocks[bi];
       let bh = b.reduce((s, x) => s + x.h, 0);
-      // Passt die Aufgabe nicht mehr, aber ist noch viel Platz (oder ist sie länger als eine Seite)? Dann teilen.
-      const last = b[b.length - 1];
-      if (list && used + bh > cap && last.box === 'list' && (last.node.classList?.contains('hb-q') || last.node.classList?.contains('hb-reading')) && !b[0].brk) {
-        const pre = b.slice(0, -1).reduce((s, x) => s + x.h, 0);
-        const room = cap - used - pre;
+      // Passt der Block nicht mehr, ist aber noch viel Platz (oder ist er länger als eine Seite)? Dann teilen.
+      if (list && used + bh > cap && !b[0].brk) {
+        const room = cap - used;
+        const big = b.find(splittable);
         // Kurze Übungen (bis knapp die Hälfte einer Seite) bleiben zusammen: lieber auf die nächste Seite als zerteilt.
-        const short = last.h <= (INNER - footH - runH) * 0.45;
-        if ((room > Math.max(90, cap * 0.18) && !short) || bh > cap * 0.9) {
-          const parts = splitQ(last, cur.length || used ? room : cap - pre);
-          if (parts) {
-            b = [...b.slice(0, -1), parts[0]];
-            blocks.splice(bi + 1, 0, [parts[1]]);
+        const short = big && big.h <= capRun * 0.45;
+        if (big && ((room > Math.max(mmPx(30), cap * 0.18) && !short) || bh > capRun * 0.9)) {
+          const c = cut(b, cur.length || used ? room : cap);
+          if (c) {
+            b = c.head;
+            blocks.splice(bi + 1, 0, c.rest);
             bh = b.reduce((s, x) => s + x.h, 0);
           }
         }
@@ -318,28 +418,48 @@ function hbPaginate() {
         out.push(cur);
         cur = [];
         used = 0;
-        cap = INNER - footH - runH;
-        // Abschnitt läuft auf der neuen Seite weiter: Überschrift wiederholen.
+        cap = capRun;
+        // Abschnitt (Hörblatt) läuft auf der neuen Seite weiter: Überschrift ohne Zusatz wiederholen.
         if (phase && b[0].box === 'list' && !b[0].glue && !b[0].brk) {
           cur.push({ ...phase, repeat: true });
           used += phase.h;
         }
       }
-      // Auch auf einer frischen Seite zu lang (z. B. Überschrift + langer Lesetext): hier teilen,
-      // sonst schiebt der Drucker den Block weiter und lässt eine fast leere Seite zurück.
-      {
-        const tail = b[b.length - 1];
-        if (list && used + bh > cap && tail.box === 'list' && (tail.node.classList?.contains('hb-q') || tail.node.classList?.contains('hb-reading'))) {
-          const pre = b.slice(0, -1).reduce((acc, x) => acc + x.h, 0);
-          const parts = splitQ(tail, cap - used - pre);
-          if (parts) {
-            b = [...b.slice(0, -1), parts[0]];
-            blocks.splice(bi + 1, 0, [parts[1]]);
-            bh = b.reduce((acc, x) => acc + x.h, 0);
-          }
+      // Auch auf einer frischen Seite zu lang (z. B. Überschrift + langer Lesetext): hier teilen.
+      if (list && used + bh > cap) {
+        const c = cut(b, cap - used);
+        if (c) {
+          b = c.head;
+          blocks.splice(bi + 1, 0, c.rest);
+          bh = b.reduce((acc, x) => acc + x.h, 0);
         }
       }
-      for (const x of b) if (x.box === 'list' && x.glue) phase = x;
+      // Passt es dann noch immer nicht: angeheftete Einheiten am Ende (Quellenblock, Tabellenfuß) lösen und auf die
+      // nächste Seite geben – nie über den Seitenrand hinaus (P1-03).
+      if (used + bh > cap && b.length > 1 && b[b.length - 1].stick) {
+        let k = b.length;
+        while (k > 1 && b[k - 1].stick && used + b.slice(0, k).reduce((acc, x) => acc + x.h, 0) > cap) k--;
+        while (k > 1 && b[k - 1].stick) k--;
+        if (k < b.length) {
+          blocks.splice(bi + 1, 0, b.slice(k).map((x, i) => (i ? x : { ...x, stick: false })));
+          b = b.slice(0, k);
+          bh = b.reduce((acc, x) => acc + x.h, 0);
+        }
+      }
+      // Immer noch zu lang (z. B. großer Merkkasten + unteilbare Zuordnung): die Klammer lösen – vorne, was passt
+      // (nie mit einer Überschrift am Seitenende), der Rest auf die nächste Seite.
+      if (used + bh > cap && b.length > 1) {
+        const heading = x => x.node.classList?.contains('hb-phase') || x.node.classList?.contains('hb-auftrag');
+        let k = b.length - 1;
+        while (k > 0 && (used + b.slice(0, k).reduce((acc, x) => acc + x.h, 0) > cap || heading(b[k - 1]))) k--;
+        if (k > 0) {
+          blocks.splice(bi + 1, 0, b.slice(k).map((x, i) => (i ? x : { ...x, glue: false, stick: false })));
+          b = b.slice(0, k);
+          bh = b.reduce((acc, x) => acc + x.h, 0);
+        }
+      }
+      for (const x of b) if (x.box === 'list' && x.node.classList?.contains('hb-phase') && !x.node.classList.contains('hb-ex-title') && !x.node.classList.contains('hb-sheet')) phase = x;
+      for (const x of b) if (x.box === 'list' && x.node.classList?.contains('hb-sheet')) phase = null;
       cur.push(...b);
       used += bh;
     }
@@ -361,6 +481,8 @@ function hbPaginate() {
     return (cut > 20 ? t.slice(0, cut) : t.slice(0, t.lastIndexOf(' ', 60) > 20 ? t.lastIndexOf(' ', 60) : 60)).replace(/[\s,:·]+$/, '');
   };
   const title = esc(kurzTitel((hb.querySelector('h1')?.textContent || '').trim()));
+  // Ab Seite 2: Kurztitel links, rechts das Namensfeld (lose Blätter bleiben zuordenbar); Lösungen ohne Namensfeld.
+  const nameLbl = hb.dataset.name || '';
   const kind = esc(hb.querySelector('.hb-top span')?.textContent || '');
   const N = plan.out.length;
   const made = plan.out.map((units, n) => {
@@ -369,7 +491,7 @@ function hbPaginate() {
     const h = hb.cloneNode(false);
     pg.append(h);
     if (n === 0) head.forEach(e => h.append(e.cloneNode(true)));
-    else h.insertAdjacentHTML('beforeend', `<div class="hb-run"><span>${title}</span><span>${kind}</span></div>`);
+    else h.insertAdjacentHTML('beforeend', `<div class="hb-run"><span>${title}</span>${nameLbl ? `<span class="hb-run-name">${esc(nameLbl)}<i></i></span>` : `<span>${kind}</span>`}</div>`);
     let box = '', cont = null, table = null;
     for (const x of units) {
       if (x.box === 'keyfoot') { table.append(x.node.cloneNode(true)); continue; }
@@ -388,12 +510,26 @@ function hbPaginate() {
       cont.append(c);
     }
     pg.insertAdjacentHTML('beforeend', docFooter());
-    pg.lastElementChild.insertAdjacentHTML('afterbegin', `<span class="doc-pn">${n + 1} / ${N}</span>`);
+    pg.lastElementChild.insertAdjacentHTML('beforeend', `<span class="doc-pn">${druckSeite(L, n + 1, N)}</span>`);
     return pg;
   });
   pages.replaceChildren(...made);
 }
 window.addEventListener('resize', dlgFit);
+/* Build 32 · Druck: Seitenränder 0 nur für die Blätter (jedes Blatt bringt seinen Rand mit). Die Regel gilt nur, solange
+   die Vorschau offen ist – andere Drucke (Schulleitung, Elterngespräch) behalten ihre @page-Ränder. Chromium und Firefox
+   nutzen zusätzlich die benannte Seite „theisblatt“ aus app.css. */
+function dlgPageRule() {
+  let st = document.getElementById('druck-seite');
+  if (!st) {
+    st = document.createElement('style');
+    st.id = 'druck-seite';
+    document.head.append(st);
+  }
+  const on = document.body.classList.contains('previewing-teaching') || document.body.classList.contains('printing-teaching');
+  st.textContent = on && document.querySelector('#teaching-print .pages > .paper.pg') ? '@page { size: A4; margin: 0; }' : '';
+}
+window.addEventListener('beforeprint', dlgPageRule);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-dlg-side]');
   const sheet = document.getElementById('teaching-print');
@@ -413,7 +549,7 @@ renderVocabDoc = function () {
   const L = portalLang(x.language);
   const side =
     dlgBlock('Spalten', avail.map(([k, l]) => `<label class="dlg-check"><input type="checkbox" data-doc-col="${k}" ${docState.cols.includes(k) || k === 'target' ? 'checked' : ''} ${k === 'target' ? 'disabled' : ''}><span>${l}</span></label>`).join('')) +
-    dlgBlock('Design', dlgDesigns()) + dlgBlock('Schrift', dlgFonts()) + dlgBlock('Farbe', dlgAccents());
+    dlgBlock('Gestaltung', dlgDesigns());
   dlgShow({ title: x.title.replace(/^Wortschatz · /, ''), side, paper: vocabDocHTML(x) });
 };
 printTeaching = function (solutions) {
@@ -425,7 +561,7 @@ printTeaching = function (solutions) {
   const side =
     dlgBlock('Ausgabe', dlgSeg('data-hb="mode"', 'hb-mode', [[0, 'Aufgabenblatt'], [1, 'Lösungen'], [2, 'Kurzer Schlüssel']], solutions === 2 ? 2 : solutions ? 1 : 0)) +
     dlgBlock('Sprache der Anweisungen', dlgSeg('data-instr="pref"', 'instr', [['target', 'Zielsprache'], ['de', 'Deutsch']], instrPref)) +
-    dlgBlock('Design', dlgDesigns()) + dlgBlock('Schrift', dlgFonts()) + dlgBlock('Farbe', dlgAccents()) +
+    dlgBlock('Gestaltung', dlgDesigns()) +
     dlgBlock('Zusätze', x.kind === 'grammar' ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="rule" ${(typeof hbRuleOn === 'function' ? hbRuleOn(x) : hbOpt.rule !== false) ? 'checked' : ''}><span>Merkkasten mitdrucken</span></label>` : `<label class="dlg-check"><input type="checkbox" data-hb-opt="link" ${hbOpt.link ? 'checked' : ''}><span>Link zum Anhören aufdrucken</span></label>${transcriptShown(x) ? `<label class="dlg-check"><input type="checkbox" data-hb-opt="transcript" ${hbOpt.transcript ? 'checked' : ''}><span>Transkript bei den Lösungen</span></label>` : ''}`);
   if ($('teaching-dialog')?.open) $('teaching-dialog').close();
   dlgShow({ title: x.title, side, paper: hbHTML(x, !!solutions) });
@@ -434,10 +570,6 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.matches('input[data-doc="design"]')) {
     docState.design = t.value; saveDocState(); dlgRelayout();
-  } else if (t.matches('input[data-doc="font"]')) {
-    docState.font = t.value; saveDocState(); dlgRelayout();
-  } else if (t.matches('input[data-doc="accent"]')) {
-    docState.accent = t.value; saveDocState(); dlgStyle($('teaching-print'));
   } else if (t.matches('input[data-hb="mode"]')) printTeaching(Number(t.value));
   else if (t.matches('input[data-instr="pref"]')) { setInstrPref(t.value); printTeaching(docCurrent && docCurrent.solutions); }
 });
@@ -473,6 +605,13 @@ const dlgLoad = src =>
 /* PDF direkt speichern, ohne Druckdialog: jede A4-Seite der Vorschau wird als Bild in hoher Auflösung
    in eine PDF übernommen (gleiches Aussehen wie die Vorschau; Text nicht markierbar). */
 async function dlgSavePdf(btn) {
+  // Build 32 · Druck: Im Browser entsteht das PDF über den Druckweg – mit markierbarem, scharfem Text und genau den
+  // Seiten der Vorschau. Nur in der iPhone-/iPad-App (WKWebView, Druckränder des Geräts) bleibt das Bild der Vorschau.
+  if (!window.DAJE_NATIVE) {
+    toast('Im Druckdialog „Als PDF sichern“ bzw. „Ziel: Als PDF speichern“ wählen.');
+    document.querySelector('#teaching-print [data-portal="do-print"]')?.click();
+    return;
+  }
   const sheet = $('teaching-print');
   const wrap = sheet && sheet.querySelector('.pages');
   if (!wrap) return;

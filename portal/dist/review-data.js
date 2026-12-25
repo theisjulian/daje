@@ -23,7 +23,7 @@ const LISTENING_REVIEW_SEEDS = [
       {
         kind: 'external',
         citation:
-          'Video auf YouTube (Kanal und Originaltitel noch nicht ermittelt).',
+          'Video auf YouTube (Kanal und Originaltitel unbekannt).',
         url: 'https://www.youtube.com/watch?v=DRzHA4LuFC0',
         rights: 'needs_review'
       }
@@ -141,7 +141,7 @@ const LISTENING_REVIEW_SEEDS = [
       {
         kind: 'external',
         citation:
-          'Video auf YouTube (Kanal und Originaltitel noch nicht ermittelt).',
+          'Video auf YouTube (Kanal und Originaltitel unbekannt).',
         url: 'https://www.youtube.com/watch?v=wPkbySTrndI',
         rights: 'needs_review'
       }
@@ -243,7 +243,7 @@ const LISTENING_REVIEW_SEEDS = [
       {
         kind: 'external',
         citation:
-          'Video auf YouTube (Kanal und Originaltitel noch nicht ermittelt).',
+          'Video auf YouTube (Kanal und Originaltitel unbekannt).',
         url: 'https://www.youtube.com/watch?v=DFo5qBbF_TU',
         rights: 'needs_review'
       }
@@ -368,7 +368,7 @@ const LISTENING_REVIEW_SEEDS = [
       {
         kind: 'external',
         citation:
-          'Video auf YouTube (Kanal und Originaltitel noch nicht ermittelt).',
+          'Video auf YouTube (Kanal und Originaltitel unbekannt).',
         url: 'https://www.youtube.com/watch?v=oLfYx4cgTMg',
         rights: 'needs_review'
       }

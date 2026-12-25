@@ -416,7 +416,7 @@ async function step(name, fn) {
       pdfBytes.push(sol);
       await p.evaluate(() => document.body.classList.remove('previewing-teaching'));
     }
-    assert.match(await p.evaluate(() => { wsPrint(1); const b = document.querySelector('[data-dlg-pdf]').title; document.body.classList.remove('previewing-teaching'); return b; }), /markierbaren Text/);
+    assert.match(await p.evaluate(() => { wsPrint(1); const b = document.querySelector('[data-dlg-pdf]').title; document.body.classList.remove('previewing-teaching'); return b; }), /markierbare[nm] Text/);
   });
 
   await step('B9 N10/N18/N14: Freischaltung ehrlich (ohne Frist/E-Mail), CILS-Knopf eindeutig, Kasten einklappbar', async () => {
@@ -592,7 +592,7 @@ async function step(name, fn) {
     assert.equal(new Set(right).size, right.length, 'doppelte rechte Werte: ' + right.join(','));
     // L8: Liste mit Schreiblinie je Eintrag
     assert.ok((await p.locator('#teaching-print .hb-entries .hb-sc-row').count()) >= 10);
-    assert.match(await p.textContent('#teaching-print .hb-entries'), /prendili →/);
+    assert.match(await p.evaluate(() => { const c = document.querySelector('#teaching-print .hb-entries').cloneNode(true); c.querySelectorAll('.pz').forEach(z => z.replaceWith(z.getAttribute('aria-label'))); return c.textContent; }), /prendili →/);
     // L16: Dateiname nur ASCII
     assert.equal(await p.evaluate(() => dlgFileName()), 'daje - Kl. 8 - Lueckentext fuer 8b - Scheda di lavoro');
     // Merkkasten an: nur im Aufgabenblatt; Tabelle ohne Rand-Schatten
@@ -607,7 +607,7 @@ async function step(name, fn) {
     const L = Object.fromEntries(sol);
     assert.equal(L['noi'], L['Marco e io'], 'noi und Marco e io: gleicher Buchstabe');
     assert.equal(L['voi'], L['tu e Sara']);
-    assert.match(await p.textContent('#teaching-print .hb-entries'), /prendili →\s*prendere \+ li/);
+    assert.match(await p.evaluate(() => { const c = document.querySelector('#teaching-print .hb-entries').cloneNode(true); c.querySelectorAll('.pz').forEach(z => z.replaceWith(z.getAttribute('aria-label'))); return c.textContent; }), /prendili →\s*prendere \+ li/);
     await p.evaluate(() => document.body.classList.remove('previewing-teaching'));
   });
 
@@ -754,7 +754,7 @@ async function step(name, fn) {
     await c2.close();
   });
 
-  await step('B12 L3: Mappe mit 4 kurzen Übungen auf 2 Seiten (Vorschau/PDF 265 mm); Drucken teilt für 240 mm neu und zurück', async () => {
+  await step('B12 L3 / B32 Druck: Mappe mit 4 kurzen Übungen auf 2 Seiten; Drucken nutzt genau die Seiten der Vorschau (ein Seitenmodell, keine Neuaufteilung)', async () => {
     const { ctx: c2, page: q } = await fresh();
     await q.evaluate(() => {
       wsDraft = { title: 'Test', sheets: [['l1', 'l2', 'l3', 'm1'].map(i => 'g-ecco1-passato-prossimo-essere-' + i)], rule: false, ruleSet: true };
@@ -763,15 +763,21 @@ async function step(name, fn) {
     });
     await q.waitForSelector('#teaching-print .paper.pg');
     await q.waitForTimeout(300);
-    const n265 = await q.locator('#teaching-print .paper.pg').count();
-    assert.ok(n265 <= 2, 'Seiten: ' + n265);
-    await q.evaluate(() => { window.print = () => { window.__printed = document.querySelectorAll('#teaching-print .paper.pg').length; }; });
+    const vorher = await q.evaluate(() => [...document.querySelectorAll('#teaching-print .paper.pg')].map(p => p.textContent));
+    assert.ok(vorher.length <= 2, 'Seiten: ' + vorher.length);
+    await q.evaluate(() => { window.print = () => { window.__printed = [...document.querySelectorAll('#teaching-print .paper.pg')].map(p => p.textContent); }; });
     await q.click('#teaching-print [data-portal="do-print"]');
     await q.waitForFunction(() => window.__printed);
-    const n240 = await q.evaluate(() => window.__printed);
-    assert.ok(n240 >= n265, 'Druck-Aufteilung ' + n240 + ' < ' + n265);
-    await q.evaluate(() => { document.body.classList.remove('printing-teaching'); dispatchEvent(new Event('afterprint')); });
-    await q.waitForFunction(n => document.querySelectorAll('#teaching-print .paper.pg').length === n, n265);
+    assert.deepEqual(await q.evaluate(() => window.__printed), vorher, 'Druck teilt anders auf als die Vorschau');
+    // @page ohne Rand nur, solange die Blätter offen sind
+    assert.match(await q.evaluate(() => document.getElementById('druck-seite')?.textContent || ''), /margin: 0/);
+    await q.evaluate(() => { document.body.classList.remove('printing-teaching', 'previewing-teaching'); dispatchEvent(new Event('beforeprint')); });
+    assert.equal(await q.evaluate(() => document.getElementById('druck-seite').textContent), '', '@page-Regel bleibt nach dem Schließen');
+    // „PDF speichern“ im Browser: Druckweg (Text-PDF), kein Bild-PDF
+    await q.evaluate(() => { wsPrint(0); window.__printed = null; });
+    await q.click('#teaching-print [data-dlg-pdf]');
+    await q.waitForFunction(() => window.__printed);
+    assert.equal(await q.evaluate(() => document.querySelectorAll('script[data-lib*="html2canvas"]').length), 0, 'Bild-PDF geladen');
     await c2.close();
   });
 
@@ -1430,7 +1436,7 @@ async function step(name, fn) {
       const teach = contentList('listening').map(x => x.id);
       setPortalAudience('learn');
       const learn = contentList('listening');
-      return { teach, learn: learn.map(x => x.id), bad: learn.filter(x => lessonRightsOpen(x) || LISTENING_REVIEW_SEEDS.some(s => s.id === x.id) || /KI-Unterstützung|noch nicht ermittelt|Keine Freigabe/.test(JSON.stringify([x.sources, x.reviewNotes]))).map(x => x.id), seeds: LISTENING_REVIEW_SEEDS.length, vocab: contentList('vocabulary').some(v => v.id === 'it-a2-roma-citta') };
+      return { teach, learn: learn.map(x => x.id), bad: learn.filter(x => lessonRightsOpen(x) || LISTENING_REVIEW_SEEDS.some(s => s.id === x.id) || /KI-Unterstützung|noch nicht ermittelt|Originaltitel unbekannt|Keine Freigabe/.test(JSON.stringify([x.sources, x.reviewNotes]))).map(x => x.id), seeds: LISTENING_REVIEW_SEEDS.length, vocab: contentList('vocabulary').some(v => v.id === 'it-a2-roma-citta') };
     });
     assert.deepEqual(r.bad, []);
     assert.ok(!r.learn.includes('eigen-roma-monumenti-e-luoghi-fa-4c9x') && !r.learn.includes('it-a2-roma-citta'));

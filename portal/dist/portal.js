@@ -110,7 +110,7 @@ function listeningHiddenForLearners(x) {
     !!x &&
     (lessonRightsOpen(x) ||
       LISTENING_REVIEW_SEEDS.some(item => item.id === x.id) ||
-      /Keine Freigabe|KI-Unterstützung|noch nicht ermittelt/.test(JSON.stringify([x.sources || [], x.reviewNotes || [], x.media?.channel || ''])))
+      /Keine Freigabe|KI-Unterstützung|noch nicht ermittelt|Originaltitel unbekannt/.test(JSON.stringify([x.sources || [], x.reviewNotes || [], x.media?.channel || ''])))
   );
 }
 function activityVocabularyPackage(x) {
@@ -993,6 +993,7 @@ function portalClick(e) {
     // sonst wird nur die erste Seite (Bildschirmhöhe) erfasst.
     const body = document.body;
     body.classList.add('printing-teaching');
+    if (typeof dlgPageRule === 'function') dlgPageRule(); // Build 32 · Druck: Blätter ohne @page-Rand
     // Der Seitentitel wird im Druckdialog als Dateiname vorgeschlagen („Als PDF sichern“)
     const oldTitle = document.title;
     if (typeof dlgFileName === 'function' && $('teaching-print')?.dataset.title) document.title = dlgFileName();

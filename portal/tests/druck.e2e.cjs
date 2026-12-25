@@ -1,0 +1,474 @@
+/* Browsertest Druck (Build 32 · Druck, Prüfregeln R1–R16 aus druck1/bericht.md).
+ *
+ * Start (im Ordner portal):  CHROMIUM_PATH=/opt/pw-browsers/chromium node tests/druck.e2e.cjs
+ *   FALL=<RegExp>   nur passende Fälle
+ *   ALLE=1          zusätzlich JEDES Grammatik- und Hörpaket als Einzelblatt (schnell, nur DOM-Regeln, kein PDF)
+ *   NUR=id,id       mit ALLE=1: nur diese Pakete
+ *   PDF=0           ohne page.pdf (nur DOM im Druckmodus)
+ *   AUS=<Ordner>    PDFs der Fälle dorthin schreiben (sonst temporär)
+ *
+ * Ablauf je Fall: App als Lehrkraft (Supabase-Hosts gesperrt, kein Netz nach außen), Ausgabe öffnen, Schriften laden,
+ * Seiten der Vorschau messen; dann Druckmodus (emulateMedia print + body.printing-teaching) und alles noch einmal messen;
+ * page.pdf() (preferCSSPageSize) und – falls pdfinfo/pdftotext/pdffonts vorhanden – die PDF auswerten.
+ * Harte Regeln (Fehler): R1 R2 R3 R4(≥ 8 pt) R5 R6 R9 R10 R11 R12 R13 R14 R15, Namensfeld ab Seite 2, Grenzen R8.
+ * Weiche Regeln (nur Bericht): Füllgrad R7 (Seiten 1…N−1 ≥ 70 %), Zahl der Schriftgrade/Gewichte.
+ */
+const http = require('node:http');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { chromium } = require('playwright');
+
+const DIST = path.resolve(path.join(__dirname, '..', 'dist'));
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json' };
+function serve() {
+  const server = http.createServer((req, res) => {
+    const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const file = path.join(DIST, rel === '/' ? 'index.html' : rel);
+    if (!file.startsWith(DIST) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return res.writeHead(404).end('not found');
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+const has = bin => {
+  try {
+    execFileSync('which', [bin], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/* ---------- Fälle (kompakt aus druck1/tools/cases.cjs, ergänzt um Gestaltungen, Deutsch, CILS) ---------- */
+const ws = (ids, sol, title = '', rule = false) => `wsDraft={title:${JSON.stringify(title)},sheets:${JSON.stringify(Array.isArray(ids[0]) ? ids : [ids])},rule:${rule},ruleSet:true};wsSave();wsPrint(${sol});`;
+const one = (id, sol) => `showTeaching(${JSON.stringify(id)});printTeaching(${sol});`;
+const PP = ['l1', 'l3', 'm1', 'm2', 's1', 's2', 's4'].map(k => 'g-ecco1-passato-prossimo-essere-' + k);
+const F5 = ['g-daje-202-003', 'g-daje-202-012', 'g-daje-202-020', 'g-daje-202-001', 'g-ecco1-are-presente-s1'];
+const F10 = [...F5, 'g-daje-202-032', 'g-daje-202-037', 'g-ecco1-are-presente-m2', 'g-ecco1-a-in-l1', 'g-ecco1-a-in-s1'];
+const F12 = ['g-it12-grammatica-m2', 'g-it12-lessico-l1', 'g-it12-lessico-s2', 'g-it12-remoto-prod-m1', 'g-it12-grammatica-s1'];
+const ABI = ['g-it13-leseverstehen-s1', 'g-it13-scrittura-s1', 'g-it13-sprachmittlung-s2'];
+// [Name, Setup, Grenze der Seitenzahl (R8) oder 0, Art: blatt|loes|key|liste]
+const CASES = [
+  ['t-luecke-liste', one('g-daje-202-003', 0), 1, 'blatt'],
+  ['t-wortkasten', one('g-daje-202-012', 0), 1, 'blatt'],
+  ['t-zuordnen', one('g-daje-202-020', 0), 1, 'blatt'],
+  ['t-kategorien', one('g-daje-202-001', 0), 2, 'blatt'],
+  ['t-tabelle', one('g-ecco1-are-presente-s1', 0), 1, 'blatt'],
+  ['t-ordnen', one('g-daje-202-032', 0), 1, 'blatt'],
+  ['t-rf-kurz', one('g-daje-202-037', 0), 2, 'blatt'],
+  ['t-auswahl', one('g-daje-202-046', 0), 2, 'blatt'],
+  ['t-satzergaenzung', one('g-ecco1-are-presente-m2', 0), 1, 'blatt'],
+  ['t-klammerwahl', one('g-ecco1-a-in-l1', 0), 1, 'blatt'],
+  ['t-fehler', one('g-ecco1-a-in-s1', 0), 1, 'blatt'],
+  ['t-offen-liste', one('g-daje-202-009', 0), 1, 'blatt'],
+  ['t-offen-liste-loes', one('g-daje-202-009', 1), 1, 'loes'],
+  ['t-luecke-kl12', one('g-daje-b1b2-102', 0), 2, 'blatt'],
+  ['r-lesev-kl13', one('g-it13-leseverstehen-s1', 0), 3, 'blatt'],
+  ['r-lesev-kl13-loes', one('g-it13-leseverstehen-s1', 1), 2, 'loes'],
+  ['r-lesev-kl13-key', one('g-it13-leseverstehen-s1', 2), 1, 'key'],
+  ['r-lesev-kl10', one('g-ecco3-leseverstehen-m1', 0), 3, 'blatt'],
+  ['r-teilB-kl13', one('g-it13-scrittura-s4', 0), 5, 'blatt'],
+  ['r-teilB-kl13-loes', one('g-it13-scrittura-s4', 1), 3, 'loes'],
+  ['r-teilB-kl12', one('g-it12-scrittura-s1', 0), 4, 'blatt'],
+  ['r-sm-de-it-kl12', one('g-it12-sprachmittlung-s2', 0), 2, 'blatt'],
+  ['r-sm-de-it-kl12-loes', one('g-it12-sprachmittlung-s2', 1), 1, 'loes'],
+  ['r-sm-it-de-kl11', one('g-it11-sprachmittlung-m1', 0), 2, 'blatt'],
+  ['r-sm-de-it-kl8', one('g-ecco1-sprachmittlung-m1', 0), 2, 'blatt'],
+  ['r-kolloquium', one('g-it13-kolloquium-m4', 0), 2, 'blatt'],
+  ['r-kolloquium-loes', one('g-it13-kolloquium-m4', 1), 2, 'loes'],
+  ['r-text-g8-182', one('g-daje-b1b2-182', 0), 3, 'blatt'],
+  ['h-bar', one('it-a2-ordine-al-bar', 0), 3, 'blatt'],
+  ['h-bar-loes', one('it-a2-ordine-al-bar', 1), 3, 'loes'],
+  ['h-bar-key', one('it-a2-ordine-al-bar', 2), 1, 'key'],
+  ['h-colletta', one('it-b1-gov-colletta-alimentare', 0), 2, 'blatt'],
+  ['h-colletta-loes', one('it-b1-gov-colletta-alimentare', 1), 2, 'loes'],
+  ['h-roma-eigen', one('eigen-roma-monumenti-e-luoghi-fa-4c9x', 0), 3, 'blatt'],
+  ['m-pp7', ws(PP, 0, 'Passato prossimo'), 4, 'blatt'],
+  ['m-pp7-loes', ws(PP, 1, 'Passato prossimo'), 4, 'loes'],
+  ['m-pp7-key', ws(PP, 2, 'Passato prossimo'), 1, 'key'],
+  ['m-5', ws(F5, 0, 'Kl. 8 · Wiederholung'), 4, 'blatt'],
+  ['m-5-loes', ws(F5, 1, 'Kl. 8 · Wiederholung'), 4, 'loes'],
+  ['m-10', ws(F10, 0, 'Kl. 8 · Mappe mit zehn Übungen'), 7, 'blatt'],
+  ['m-10-loes', ws(F10, 1, 'Kl. 8 · Mappe mit zehn Übungen'), 6, 'loes'],
+  ['m-10-key', ws(F10, 2, 'Kl. 8 · Mappe mit zehn Übungen'), 1, 'key'],
+  ['m-10-2blatt', ws([F10.slice(0, 5), F10.slice(5)], 0, 'Zwei Blätter'), 8, 'blatt'],
+  ['m-5-merk', ws(F5, 0, 'Mit Merkkästen', true), 5, 'blatt'],
+  ['m-kl12', ws(F12, 0, 'Kl. 12 · Grammatik und Wortschatz'), 5, 'blatt'],
+  ['m-kl12-loes', ws(F12, 1, 'Kl. 12 · Grammatik und Wortschatz'), 5, 'loes'],
+  ['m-abi', ws(ABI, 0, 'Abitur-Training: Teil A und B'), 8, 'blatt'],
+  ['m-abi-loes', ws(ABI, 1, 'Abitur-Training: Teil A und B'), 7, 'loes'],
+  ['m-hoeren-gemischt', ws(['it-a2-ordine-al-bar', 'g-daje-202-012'], 0, 'Hören und Grammatik'), 3, 'blatt'],
+  ['v-liste', `docState.cols=['target','de'];saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');`, 1, 'liste'],
+  ['v-liste-voll', `docState.cols=['target','de','definition','example','usage','related'];saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');`, 4, 'liste'],
+  ['v-redemittel', `docState.cols=['target','de'];saveDocState();openVocabDoc('it-redemittel-referat');`, 1, 'liste'],
+  // Gestaltungen, deutsche Anweisungen, CILS-Satz (R16)
+  ['d-leicht-m5', `docState.design='leicht';saveDocState();` + ws(F5, 0, 'Leicht lesbar'), 5, 'blatt', 'leicht'],
+  ['d-leicht-lesev', `docState.design='leicht';saveDocState();` + one('g-it13-leseverstehen-s1', 0), 4, 'blatt', 'leicht'],
+  ['d-klassisch-abi', `docState.design='klassisch';saveDocState();` + ws(ABI, 0, 'Klassisch'), 8, 'blatt', 'klassisch'],
+  ['d-klassisch-hbar', `docState.design='klassisch';saveDocState();` + one('it-a2-ordine-al-bar', 0), 3, 'blatt', 'klassisch'],
+  ['d-deutsch-m10', `setInstrPref('de');` + ws(F10, 0, 'Deutsch'), 7, 'blatt', '', 'de'],
+  ['d-deutsch-hbar-loes', `setInstrPref('de');` + one('it-a2-ordine-al-bar', 1), 3, 'loes', '', 'de'],
+  ['c-cils', `docCurrent={kind:'cils',solutions:0};dlgShow({title:'CILS',side:'',paper:cilsSheetHTML(${JSON.stringify(['g-it13-leseverstehen-s1', 'it-a2-ordine-al-bar', 'g-daje-202-012'])},0,'CILS · Prova di prova')});`, 5, 'blatt'],
+  ['c-cils-key', `docCurrent={kind:'cils',solutions:2};dlgShow({title:'CILS',side:'',paper:cilsSheetHTML(${JSON.stringify(['g-it13-leseverstehen-s1', 'it-a2-ordine-al-bar'])},2,'CILS · Chiavi')});`, 1, 'key']
+];
+const PAIRS = [['m-pp7', 'm-pp7-loes'], ['m-5', 'm-5-loes'], ['m-10', 'm-10-loes'], ['m-kl12', 'm-kl12-loes'], ['m-abi', 'm-abi-loes'], ['h-bar', 'h-bar-loes'], ['r-teilB-kl13', 'r-teilB-kl13-loes']];
+
+/* ---------- Messung im Browser (läuft in der Seite) ---------- */
+function messen() {
+  const MM = 96 / 25.4;
+  const P = [...document.querySelectorAll('#teaching-print .pages > .paper')];
+  const out = { pages: P.length, paged: P.every(p => p.classList.contains('pg')), fail: {}, soft: {}, info: {} };
+  const bad = (r, msg) => (out.fail[r] = out.fail[r] || []).push(msg);
+  const soft = (r, msg) => (out.soft[r] = out.soft[r] || []).push(msg);
+  if (!P.length) return bad('R1', 'keine Seiten'), out;
+  if (!out.paged) bad('R1', 'Seiten nicht aufgeteilt');
+  const lum = c => {
+    const m = String(c).match(/[\d.]+/g);
+    if (!m) return 1;
+    const f = v => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(+m[0]) + 0.7152 * f(+m[1]) + 0.0722 * f(+m[2]);
+  };
+  const sizes = new Set(), weights = new Set();
+  const texts = [];
+  const lbl = /^(?:Seite (\d+) von (\d+)|Pagina (\d+) di (\d+)|Page (\d+) (?:of|sur) (\d+)|Página (\d+) de (\d+))$/;
+  const fills = [];
+  P.forEach((p, i) => {
+    const n = i + 1;
+    const r = p.getBoundingClientRect();
+    // R2: Seite 210 × 297 mm, nichts abgeschnitten, nichts unter dem Fuß oder rechts aus dem Satzspiegel
+    if (Math.abs(r.width / MM - 210) > 0.6 || Math.abs(r.height / MM - 297) > 0.6) bad('R2', `S.${n}: Blatt ${(r.width / MM).toFixed(1)}×${(r.height / MM).toFixed(1)} mm`);
+    if (p.scrollHeight > p.clientHeight + 1) bad('R2', `S.${n}: ${p.scrollHeight - p.clientHeight}px abgeschnitten`);
+    const foot = p.querySelector(':scope > .doc-foot');
+    // R3: Fuß mit Logo, © 2026, Seitenzahl
+    if (!foot) bad('R3', `S.${n}: kein Fuß`);
+    else {
+      const ft = foot.getBoundingClientRect();
+      if (ft.bottom > r.bottom - 10.5 * MM + 0.5) bad('R3', `S.${n}: Fuß im unteren Rand (${((r.bottom - ft.bottom) / MM).toFixed(1)} mm)`);
+      const svg = foot.querySelector('.doc-logo svg');
+      const sr = svg && svg.getBoundingClientRect();
+      if (!svg || sr.width < 5 || sr.left < r.left || sr.right > r.right || sr.top < r.top || sr.bottom > r.bottom) bad('R3', `S.${n}: Logo fehlt oder beschnitten`);
+      if (!/© 2026/.test(foot.textContent)) bad('R3', `S.${n}: ohne © 2026`);
+      const pn = (foot.querySelector('.doc-pn')?.textContent || '').trim();
+      const m = pn.match(lbl);
+      const nums = m ? m.slice(1).filter(Boolean).map(Number) : [];
+      if (!m || nums[0] !== n || nums[1] !== P.length) bad('R3', `S.${n}: Seitenzahl „${pn}“`);
+      // R2: Inhalt endet über dem Fuß, rechts innerhalb des Satzspiegels (15 mm), links ab 20 mm
+      let maxB = 0;
+      p.querySelectorAll('*').forEach(e => {
+        if (e.closest('.doc-foot') || e === p) return;
+        const b = e.getBoundingClientRect();
+        if (!b.width && !b.height) return;
+        if (getComputedStyle(e).visibility === 'hidden') return;
+        if (e.matches('.hb, .hb-list, li, table, tbody, thead, tr') && !e.matches('li') && !e.matches('tr')) return;
+        maxB = Math.max(maxB, b.bottom);
+        if (b.bottom > ft.top + 0.5) bad('R2', `S.${n}: ${e.tagName}.${e.className} ragt in den Fuß (${(b.bottom - ft.top).toFixed(0)}px)`);
+        if (b.right > r.right - 15 * MM + 1) bad('R2', `S.${n}: ${e.tagName}.${e.className} rechts über den Satzspiegel (${((b.right - r.right + 15 * MM) / MM).toFixed(1)} mm)`);
+        if (b.left < r.left + 20 * MM - 1) bad('R2', `S.${n}: ${e.tagName}.${e.className} im linken Rand`);
+      });
+      const top = r.top + 14 * MM, h = ft.top - top;
+      fills.push(Math.round((100 * (maxB - top)) / h));
+    }
+    // R5: keine Überschrift/kein Verweis allein am Seitenende
+    const units = [...p.querySelectorAll('.hb-list > li, .doc-table tbody > tr')];
+    const last = units[units.length - 1];
+    // Ein großer Merkkasten (> 40 % des Satzspiegels) darf eine Seite schließen, wenn er mit der folgenden Aufgabe nicht auf eine Seite passt.
+    const grossRegel = last && last.matches('.hb-rule') && last.getBoundingClientRect().height > 0.4 * 272 * MM && units.length > 0 && p !== P[P.length - 1];
+    if (last && !grossRegel && last.matches('.hb-phase, .hb-ex-title, .hb-auftrag, .hb-textref, .hb-note, .hb-rule, tr.doc-sec')) bad('R5', `S.${n}: endet mit ${last.className || 'Abschnitt'} „${last.textContent.trim().slice(0, 40)}“`);
+    // Namensfeld ab Seite 2 (nur Aufgabenblatt)
+    if (n > 1 && p.querySelector('.hb') && p.querySelector('.hb').dataset.name && !p.querySelector('.hb-run-name')) bad('Name', `S.${n}: kein Namensfeld`);
+    if (n > 1 && p.querySelector('.hb') && !p.querySelector('.hb-run')) bad('R3', `S.${n}: kein laufender Kopf`);
+    // Texte: Größe, Gewicht, Farbe
+    const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    for (let t = w.nextNode(); t; t = w.nextNode()) {
+      if (!t.textContent.trim()) continue;
+      const e = t.parentElement;
+      if (e.closest('svg, .sr-only')) continue;
+      const s = getComputedStyle(e);
+      if (s.display === 'none' || s.visibility === 'hidden') continue;
+      const pt = parseFloat(s.fontSize) * 0.75;
+      sizes.add(pt.toFixed(1));
+      weights.add(s.fontWeight);
+      if (pt < 7.95) bad('R4', `S.${n}: ${pt.toFixed(1)} pt „${t.textContent.trim().slice(0, 24)}“ (${e.className})`);
+      const cr = 1.05 / (lum(s.color) + 0.05);
+      if (cr < 7) bad('R13', `S.${n}: Text zu hell ${s.color} „${t.textContent.trim().slice(0, 20)}“`);
+      texts.push(t.textContent);
+    }
+    // R13: keine Flächen
+    p.querySelectorAll('*').forEach(e => {
+      if (e.closest('svg') || e.matches('.bx')) return;
+      const bg = getComputedStyle(e).backgroundColor;
+      const m = bg.match(/[\d.]+/g);
+      if (!m || (m[3] !== undefined && +m[3] === 0)) return;
+      if (lum(bg) > 0.87) return;
+      const b = e.getBoundingClientRect();
+      if (b.width * b.height > 0.002 * r.width * r.height) bad('R13', `S.${n}: Fläche ${bg} (${e.className})`);
+    });
+  });
+  out.info.fill = fills;
+  // R7 (weich): Füllgrad
+  fills.forEach((f, i) => {
+    if (i < fills.length - 1 && f < 70) soft('R7', `S.${i + 1}: ${f} %`);
+    if (i < fills.length - 1 && f < 40) bad('R7', `S.${i + 1}: nur ${f} % gefüllt`);
+  });
+  if (fills.length > 1 && fills[fills.length - 1] < 25) soft('R7', `letzte Seite ${fills[fills.length - 1]} %`);
+  out.info.sizes = [...sizes].sort((a, b) => a - b);
+  out.info.weights = [...weights];
+  if (sizes.size > 8) soft('R4', `${sizes.size} Schriftgrade: ${out.info.sizes.join('/')}`);
+  if (weights.size > 2) soft('R4', `Gewichte ${out.info.weights.join('/')}`);
+  const all = texts.join(' ');
+  out.text = all;
+  // R11, R14: keine Arbeitsnotizen, keine Marke als Text
+  const notiz = all.match(/\bBuild \d+|noch nicht ermittelt|\bTODO\b|\bFIXME\b/);
+  if (notiz) bad('R11', `interne Notiz „${notiz[0]}“: …${all.slice(Math.max(0, notiz.index - 40), notiz.index + 30)}…`);
+  if (/theisapps/i.test(all)) bad('R14', '„theisapps“ als Text');
+  // R6: Unteilbares nie geteilt; geteilte Teile mit mindestens 2 Zeilen
+  document.querySelectorAll('#teaching-print .hb-q-cont, #teaching-print .hb-reading-cont').forEach(c => {
+    if (c.querySelector('.hb-match, .hb-opts, .hb-tf, .hb-words') || c.querySelector(':scope > .hb-o')) bad('R6', `Zuordnen/Auswahl/Ordnen geteilt (${c.textContent.trim().slice(0, 30)})`);
+    const h = c.getBoundingClientRect().height;
+    if (h < 2 * 14) bad('R6', `Fortsetzung mit weniger als 2 Zeilen (${Math.round(h)}px) „${c.textContent.trim().slice(0, 30)}“`);
+  });
+  // R6: Schreiblinien-Block nicht unter 2 Linien zerteilt
+  P.forEach((p, i) => {
+    p.querySelectorAll('.hb-q').forEach(q => {
+      const lines = q.querySelectorAll(':scope > .hb-line').length;
+      const cont = q.classList.contains('hb-q-cont');
+      const next = P[i + 1] && P[i + 1].querySelector('.hb-list > li.hb-q-cont');
+      if (lines === 1 && (cont || (next && q === [...p.querySelectorAll('.hb-list > li')].pop() && next.querySelector(':scope > .hb-line')))) bad('R6', `S.${i + 1}: einzelne Schreiblinie abgetrennt`);
+    });
+  });
+  // R9: Linien 8,5–9,5 mm, Lücken ≥ 7 mm hoch, je Aufgabe gleich breit, ≥ 24 mm
+  document.querySelectorAll('#teaching-print .pages .hb-line').forEach(l => {
+    const h = l.getBoundingClientRect().height / MM;
+    if (h < 8.5 || h > 9.5) bad('R9', `Schreiblinie ${h.toFixed(1)} mm`);
+  });
+  document.querySelectorAll('#teaching-print .pages .hb-q').forEach(q => {
+    const gs = [...q.querySelectorAll('.gp:not(.filled)')].filter(g => !g.closest('.hb-sc-row'));
+    const ws = gs.map(g => g.getBoundingClientRect().width / MM);
+    gs.forEach(g => {
+      const h = g.getBoundingClientRect().height / MM;
+      if (h < 7) bad('R9', `Lücke nur ${h.toFixed(1)} mm hoch`);
+    });
+    if (ws.length && (Math.max(...ws) - Math.min(...ws) > 0.5 || Math.min(...ws) < 24)) bad('R9', `Lückenbreiten ${Math.min(...ws).toFixed(1)}–${Math.max(...ws).toFixed(1)} mm`);
+  });
+  // R10: Zeilennummern: Vielfache von 5, fortlaufend, auf der Mitte einer Textzeile (± 1 mm)
+  const zg = {};
+  document.querySelectorAll('#teaching-print .pages .hb-reading[data-zn]').forEach(li => (zg[li.dataset.zn] = zg[li.dataset.zn] || []).push(li));
+  Object.values(zg).forEach(lis => {
+    let want = 5;
+    let lines = 0;
+    lis.forEach(li => {
+      const centers = [];
+      li.querySelectorAll('p[data-abs], p.hb-p-cont').forEach(p => {
+        const rg = document.createRange();
+        const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: t => (t.parentElement.closest('.abs-nr') || !t.textContent.trim() ? 2 : 1) });
+        const tops = [];
+        for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+          rg.selectNodeContents(t);
+          [...rg.getClientRects()].forEach(x => x.width > 0.5 && tops.push([x.top, x.bottom]));
+        }
+        tops.sort((a, b) => a[0] - b[0]);
+        let last = -1e9;
+        tops.forEach(([t, b]) => {
+          if (t - last > 8) centers.push((t + b) / 2), (last = t);
+        });
+      });
+      lines += centers.length;
+      li.querySelectorAll(':scope > .zn').forEach(z => {
+        const v = +z.textContent;
+        if (v !== want) bad('R10', `Zeilennummer ${v}, erwartet ${want}`);
+        want = v + 5;
+        const b = z.getBoundingClientRect();
+        const c = (b.top + b.bottom) / 2;
+        const d = Math.min(...centers.map(x => Math.abs(x - c))) / MM;
+        if (!(d <= 1)) bad('R10', `Zeilennummer ${v} ${d.toFixed(2)} mm neben der Zeilenmitte`);
+      });
+    });
+    if (Math.floor(lines / 5) !== (want - 5) / 5) bad('R10', `${lines} Zeilen, aber Nummern bis ${want - 5}`);
+  });
+  // R12: QR mindestens 18 mm
+  document.querySelectorAll('#teaching-print .pages :is(.hb-qr, .hb-session-qr) svg').forEach(s => {
+    const w = s.getBoundingClientRect().width / MM;
+    if (w < 18) bad('R12', `QR ${w.toFixed(1)} mm`);
+  });
+  return out;
+}
+
+(async () => {
+  const t0 = Date.now();
+  const server = await serve();
+  const base = 'http://127.0.0.1:' + server.address().port + '/';
+  const browser = await chromium.launch({
+    ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+    args: ['--host-resolver-rules=MAP *.supabase.co ~NOTFOUND, MAP *.youtube.com ~NOTFOUND, MAP *.youtube-nocookie.com ~NOTFOUND, MAP *.ytimg.com ~NOTFOUND']
+  });
+  const withPdf = process.env.PDF !== '0' && has('pdfinfo');
+  const pdfText = withPdf && has('pdftotext');
+  const pdfFonts = withPdf && has('pdffonts');
+  const outDir = process.env.AUS || fs.mkdtempSync(path.join(os.tmpdir(), 'druck-'));
+  fs.mkdirSync(outDir, { recursive: true });
+  const problems = [];
+  async function open() {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'de-DE', reducedMotion: 'reduce' });
+    await ctx.route(/supabase\.co|youtube|ytimg|openverse|googleapis|gstatic|theisapps\.de/, r => r.abort());
+    await ctx.addInitScript(() => {
+      window.DAJE_E2E = true;
+      window.DAJE_E2E_ALLE_HOEREN = true;
+    });
+    const page = await ctx.newPage();
+    page.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
+    await page.goto(base + 'index.html?intro=0');
+    await page.waitForFunction(() => typeof wsPrint === 'function' && typeof contentList === 'function' && typeof hbPaginate === 'function');
+    await page.evaluate(() => {
+      save('daje-lehrkraft-ok', true);
+      setPortalAudience('teach');
+      refreshAudience();
+    });
+    return { ctx, page };
+  }
+  let { ctx, page } = await open();
+  const reset = (design = 'schlicht', instr = 'target') =>
+    page.evaluate(
+      ([d, i]) => {
+        document.body.classList.remove('previewing-teaching', 'printing-teaching');
+        document.querySelectorAll('dialog[open]').forEach(x => x.close());
+        hbOpt.rule = undefined;
+        docState.design = d;
+        saveDocState();
+        setInstrPref(i);
+      },
+      [design, instr]
+    );
+  // Einen Fall öffnen und messen: Vorschau (Bildschirm) und Druck (print) – gleiche Seiten, gleiche Lage
+  async function pruefe(name, js, { design = 'schlicht', instr = 'target', pdf = withPdf } = {}) {
+    await reset(design, instr);
+    await page.evaluate(js);
+    await page.waitForFunction(() => document.querySelector('#teaching-print .pages > .paper'));
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(80);
+    // Schrift nachgeladen (Leicht lesbar, Klassisch)? dann wurde neu aufgeteilt
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(40);
+    const snap = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('#teaching-print .pages > .paper')].map(p => {
+          const r = p.getBoundingClientRect();
+          const z = parseFloat(getComputedStyle(p.parentElement).zoom) || 1;
+          const kids = [...p.querySelectorAll('.hb-list > li, tbody > tr, .doc-foot')].map(e => Math.round(((e.getBoundingClientRect().top - r.top) / 1) * 10) / 10);
+          return { z, kids, text: p.textContent.length };
+        })
+      );
+    // Vorschau ohne Zoom vergleichen
+    const zoom = await page.evaluate(() => document.querySelector('#teaching-print .pages').style.zoom);
+    await page.evaluate(() => (document.querySelector('#teaching-print .pages').style.zoom = 1));
+    const vorschau = await snap();
+    await page.evaluate(z => (document.querySelector('#teaching-print .pages').style.zoom = z), zoom);
+    await page.evaluate(() => {
+      document.body.classList.add('printing-teaching');
+      if (typeof dlgPageRule === 'function') dlgPageRule();
+    });
+    await page.emulateMedia({ media: 'print' });
+    const druck = await snap();
+    const m = await page.evaluate(messen);
+    // R1: Vorschau = Druck (Zahl der Seiten und Lage jeder Einheit)
+    if (vorschau.length !== druck.length) (m.fail.R1 = m.fail.R1 || []).push(`Vorschau ${vorschau.length} Seiten, Druck ${druck.length}`);
+    else
+      vorschau.forEach((v, i) => {
+        const d = druck[i];
+        const diff = v.kids.length !== d.kids.length ? 99 : Math.max(0, ...v.kids.map((y, k) => Math.abs(y - d.kids[k])));
+        if (diff > 1) (m.fail.R1 = m.fail.R1 || []).push(`S.${i + 1}: Lage weicht im Druck um ${diff}px ab`);
+      });
+    if (pdf) {
+      const file = path.join(outDir, name + '.pdf');
+      await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
+      const n = +String(execFileSync('pdfinfo', [file])).match(/Pages:\s+(\d+)/)[1];
+      m.info.pdfPages = n;
+      if (n !== m.pages) (m.fail.R1 = m.fail.R1 || []).push(`PDF ${n} Seiten, Vorschau ${m.pages}`);
+      if (pdfText)
+        for (let k = 1; k <= n; k++) {
+          const t = String(execFileSync('pdftotext', ['-f', String(k), '-l', String(k), '-layout', file, '-']));
+          if (!/© 2026/.test(t)) (m.fail.R3 = m.fail.R3 || []).push(`PDF S.${k}: ohne © 2026`);
+          if (!new RegExp(`(Seite ${k} von ${n}|Pagina ${k} di ${n}|Page ${k} (of|sur) ${n}|Página ${k} de ${n})`).test(t)) (m.fail.R3 = m.fail.R3 || []).push(`PDF S.${k}: Seitenzahl fehlt`);
+        }
+      if (pdfFonts) {
+        const f = String(execFileSync('pdffonts', [file])).split('\n').slice(2).map(l => l.split(/\s+/)[0]).filter(Boolean);
+        const fremd = f.filter(x => !/Inter|Atkinson|Lora/i.test(x));
+        m.info.fonts = [...new Set(f.map(x => x.replace(/^[A-Z]{6}\+/, '')))];
+        if (fremd.length) (m.fail.R15 = m.fail.R15 || []).push('fremde Schriften: ' + [...new Set(fremd)].join(', '));
+      }
+    }
+    await page.emulateMedia({ media: 'screen' });
+    await page.evaluate(() => document.body.classList.remove('printing-teaching', 'previewing-teaching'));
+    return m;
+  }
+
+  const filt = process.env.FALL ? new RegExp(process.env.FALL) : null;
+  const rows = [];
+  const ruleStat = {};
+  let failed = 0;
+  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name'];
+  RULES.forEach(r => (ruleStat[r] = { ok: 0, fail: 0 }));
+  const pagesOf = {};
+  for (const [name, js, max, art, design, instr] of CASES) {
+    if (filt && !filt.test(name)) continue;
+    let m;
+    try {
+      m = await pruefe(name, js, { design: design || 'schlicht', instr: instr || 'target' });
+    } catch (e) {
+      m = { pages: 0, fail: { R1: ['Fehler: ' + e.message.split('\n')[0]] }, soft: {}, info: {} };
+      await ctx.close().catch(() => {});
+      ({ ctx, page } = await open());
+    }
+    pagesOf[name] = m.pages;
+    if (max && m.pages > max) (m.fail.R8 = m.fail.R8 || []).push(`${m.pages} Seiten, erlaubt ${max}`);
+    const ok = !Object.keys(m.fail).length;
+    RULES.forEach(r => (m.fail[r] ? ruleStat[r].fail++ : ruleStat[r].ok++));
+    if (!ok) failed++;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${name.padEnd(22)} ${String(m.pages).padStart(2)} S.  Füllung ${JSON.stringify(m.info.fill || [])}${Object.keys(m.soft).length ? '  (weich: ' + Object.entries(m.soft).map(([k, v]) => k + ' ' + v.join('; ')).join(' | ') + ')' : ''}`);
+    if (!ok) Object.entries(m.fail).forEach(([k, v]) => console.log(`       ${k}: ${[...new Set(v)].slice(0, 4).join(' | ')}${v.length > 4 ? ` (+${v.length - 4})` : ''}`));
+    rows.push({ name, pages: m.pages, fail: m.fail, soft: m.soft, info: { ...m.info } });
+  }
+  // R8: Lösungen höchstens so viele Seiten wie das Aufgabenblatt
+  for (const [a, b] of PAIRS)
+    if (pagesOf[a] && pagesOf[b] && pagesOf[b] > pagesOf[a]) {
+      failed++;
+      ruleStat.R8.fail++;
+      console.log(`FAIL R8 ${b}: Lösungen ${pagesOf[b]} Seiten > Aufgabenblatt ${pagesOf[a]}`);
+    }
+
+  // ALLE=1: jedes Grammatik- und Hörpaket als Einzelblatt (nur DOM, ohne PDF)
+  if (process.env.ALLE) {
+    const ids = await page.evaluate(() => [...contentList('grammar'), ...contentList('listening')].filter(x => x.questions?.length).map(x => x.id)).then(a => (process.env.NUR ? a.filter(id => process.env.NUR.split(',').includes(id)) : a));
+    let n = 0, bad = 0;
+    const perRule = {};
+    for (const id of ids) {
+      let m;
+      try {
+        m = await pruefe('alle-' + id, one(id, 0), { pdf: false });
+      } catch (e) {
+        m = { fail: { R1: ['Fehler: ' + e.message.split('\n')[0]] } };
+        await ctx.close().catch(() => {});
+        ({ ctx, page } = await open());
+      }
+      n++;
+      delete m.fail.R7; // Füllgrad bei Einzelblättern nur weich
+      if (Object.keys(m.fail).length) {
+        bad++;
+        Object.keys(m.fail).forEach(k => (perRule[k] = (perRule[k] || 0) + 1));
+        console.log(`FAIL alle ${id}: ` + Object.entries(m.fail).map(([k, v]) => `${k} ${[...new Set(v)].slice(0, 2).join(' | ')}`).join(' ║ '));
+      }
+      if (n % 100 === 0) console.log(`… ${n}/${ids.length} Pakete, ${bad} mit Befund`);
+    }
+    console.log(`ALLE: ${n - bad}/${n} Pakete ohne Befund; je Regel: ${JSON.stringify(perRule)}`);
+    if (bad) failed++;
+  }
+
+  await browser.close();
+  server.close();
+  console.log('\nJe Regel (Fälle ok / mit Befund): ' + RULES.map(r => `${r} ${ruleStat[r].ok}/${ruleStat[r].fail}`).join(' · '));
+  if (process.env.BERICHT) fs.writeFileSync(process.env.BERICHT, JSON.stringify({ rows, ruleStat }, null, 1));
+  if (problems.length) console.log('Seitenfehler:\n  ' + [...new Set(problems)].slice(0, 8).join('\n  '));
+  console.log(`\n${rows.length - rows.filter(r => Object.keys(r.fail).length).length}/${rows.length} Fälle ohne Befund · ${((Date.now() - t0) / 1000).toFixed(0)} s${withPdf ? '' : ' (ohne PDF-Auswertung)'}`);
+  process.exit(failed || problems.length ? 1 : 0);
+})();

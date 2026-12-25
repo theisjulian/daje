@@ -7330,24 +7330,12 @@ body.in-session .flashcard {
 .doc-logo { display: inline-flex; align-items: center; height: 26px; overflow: visible; }
 .doc-logo svg, .doc-logo img { height: 22px; width: auto; display: block; overflow: visible; }
 /* modern */
-#teaching-print[data-design='modern'] header { border-bottom: 3px solid var(--ac); }
-#teaching-print[data-design='modern'] h1 { color: var(--ac); }
-#teaching-print[data-design='modern'] .doc-table th { background: color-mix(in srgb, var(--ac) 14%, white); color: #111; border-radius: 6px 6px 0 0; }
-#teaching-print[data-design='modern'] .doc-table td { border-bottom: 1px solid #e3e6ec; }
 /* klassisch */
 #teaching-print[data-design='klassisch'] h1 { font-family: Georgia, serif; font-weight: 700; color: #111; }
 #teaching-print[data-design='klassisch'] .doc-table th { border-bottom: 2px solid #111; font-variant: small-caps; }
 #teaching-print[data-design='klassisch'] .doc-table td { border-bottom: 1px solid #bbb; }
 /* heft */
-#teaching-print[data-design='heft'] h1 { display: inline; background: linear-gradient(transparent 58%, #ffe066 58%); }
-#teaching-print[data-design='heft'] .doc-table td { border-bottom: 1px dashed #8aa4d6; height: 38px; }
-#teaching-print[data-design='heft'] .doc-table th { border-bottom: 2px solid #c94b4b; }
-#teaching-print[data-design='heft'] .doc-table td.t { font-style: italic; }
 /* kontrast */
-#teaching-print[data-design='kontrast'] { font-size: 1.05em; }
-#teaching-print[data-design='kontrast'] h1 { font-weight: 900; }
-#teaching-print[data-design='kontrast'] .doc-table th { background: #111; color: #fff; }
-#teaching-print[data-design='kontrast'] .doc-table td { border: 2px solid #111; }
 @media print {
   #teaching-print .doc-options { display: none !important; }
   .doc-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -7396,14 +7384,6 @@ body.previewing-teaching #teaching-print.hb-mode{max-width:none;background:trans
 #teaching-print[data-design='klassisch'] .hb-qh .n{background:#fff;color:#111;border:1.5px solid #111;border-radius:2px}
 #teaching-print[data-design='klassisch'] .hb-top{border-bottom:1px solid #111}
 #teaching-print[data-design='klassisch'] .hb-box{background:#fff;border-left:0;border-top:1px solid #111;border-bottom:1px solid #111}
-#teaching-print[data-design='heft'] .hb h1{display:inline;background:linear-gradient(transparent 58%,#ffe066 58%)}
-#teaching-print[data-design='heft'] .hb-line{border-bottom:1px dashed #6f8fd0}
-#teaching-print[data-design='heft'] .hb-qh .n{background:#c94b4b;border-radius:6px}
-#teaching-print[data-design='kontrast'] .hb{font-size:11.5pt}
-#teaching-print[data-design='kontrast'] .hb-qh .n{background:#111;border-radius:0}
-#teaching-print[data-design='kontrast'] .bx{border-width:2.5px}
-#teaching-print[data-design='kontrast'] .hb-top{border-bottom:4px solid #111}
-#teaching-print[data-design='kontrast'] .hb h1{color:#111;font-weight:900}
 @media print{
   body.printing-teaching>#teaching-print.hb-mode{font:inherit;padding:0}
   #teaching-print .hb{box-shadow:none;border-radius:0;padding:0;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -7413,8 +7393,6 @@ body.previewing-teaching #teaching-print.hb-mode{max-width:none;background:trans
 #teaching-print .hb-id{table-layout:fixed}
 #teaching-print .hb-id td{box-sizing:border-box}
 #teaching-print .hb-id td.pts{width:19%}
-#teaching-print[data-design='heft'] .hb h1{color:#111;padding:0 2px}
-#teaching-print[data-design='heft'] .hb-meta{margin-top:10px}
 #teaching-print.hb-mode .print-controls{background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 2px 12px #0001;gap:12px 16px}
 #teaching-print.hb-mode .doc-design select{min-height:36px;border:1px solid #cfd4dc;border-radius:8px;padding:0 8px;background:#fff;font:inherit}
 #teaching-print .hb-id{width:calc(100% - 2px);margin-right:2px}
@@ -7459,9 +7437,6 @@ body.previewing-teaching #teaching-print.dlg-mode{position:fixed;inset:0;z-index
 /* Schrift */
 #teaching-print .paper{font-family:var(--doc-font,var(--ui,Arial,sans-serif))}
 #teaching-print[data-design='klassisch'][data-font='auto'] .paper{font-family:Georgia,'Times New Roman',serif}
-#teaching-print[data-design='elegant'][data-font='auto'] .paper{font-family:Palatino,'Palatino Linotype','Book Antiqua',serif}
-#teaching-print[data-design='schulbuch'][data-font='auto'] .paper{font-family:Arial,Helvetica,sans-serif}
-#teaching-print[data-design='minimal'][data-font='auto'] .paper{font-family:Arial,Helvetica,sans-serif}
 .dlg-fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dlg-font{position:relative;cursor:pointer}.dlg-font input{position:absolute;opacity:0;pointer-events:none}
 .dlg-font span{display:block;padding:11px 10px;border:2px solid var(--hairline);border-radius:12px;background:var(--tile);font-size:15px;line-height:1.2;min-height:20px}
@@ -7477,39 +7452,7 @@ body.previewing-teaching #teaching-print.dlg-mode{position:fixed;inset:0;z-index
 .dz-elegant i{text-align:center}.dz-elegant u:first-child{margin:0 auto 5px;width:50%;background:#444;height:3px}.dz-elegant u{margin-left:auto;margin-right:auto;width:80%;background:#d3d6dc}
 .dz-minimal u:first-child{background:#111;height:3px;width:40%}.dz-minimal u{background:#e0e2e6}
 /* weitere Designs: Hörblatt */
-#teaching-print[data-design='schulbuch'] .hb-top{background:#eef0f3;border:0;border-left:6px solid var(--ac);padding:8px 12px;border-radius:2px}
-#teaching-print[data-design='schulbuch'] .hb h1{color:#111;font-weight:800}
-#teaching-print[data-design='schulbuch'] .hb-qh .n{border-radius:5px}
-#teaching-print[data-design='schulbuch'] .hb-q{border-bottom:1px solid #d7dbe1}
-#teaching-print[data-design='pastell'] .hb-q{background:color-mix(in srgb,var(--ac) 7%,#fff);border:0;border-radius:12px;padding:12px 14px;margin-bottom:10px}
-#teaching-print[data-design='pastell'] .hb-top{border-bottom:0}
-#teaching-print[data-design='pastell'] .hb-qh .n{border-radius:8px}
-#teaching-print[data-design='pastell'] .bx{background:#fff}
-#teaching-print[data-design='elegant'] .hb-top{border-bottom:1px solid #444;justify-content:center;gap:24px;font-variant:small-caps;letter-spacing:.06em}
-#teaching-print[data-design='elegant'] .hb h1{text-align:center;color:#111;font-weight:500;margin-top:14px}
-#teaching-print[data-design='elegant'] .hb-meta{justify-content:center}
-#teaching-print[data-design='elegant'] .hb-meta span{background:none;border:1px solid #bbb;border-radius:2px}
-#teaching-print[data-design='elegant'] .hb-qh .n{background:none;color:var(--ac);border:1px solid var(--ac);border-radius:50%}
-#teaching-print[data-design='elegant'] .hb-box{background:none;border:0;border-top:1px solid #444;border-bottom:1px solid #444;text-align:center}
-#teaching-print[data-design='minimal'] .hb-top{border-bottom:1px solid #000}
-#teaching-print[data-design='minimal'] .hb h1{color:#000;font-size:18pt}
-#teaching-print[data-design='minimal'] .hb-meta span{background:none;padding:0;border-radius:0}
-#teaching-print[data-design='minimal'] .hb-meta span+span::before{content:'· ';margin-left:-2px}
-#teaching-print[data-design='minimal'] .hb-qh .n{background:none;color:#000;width:auto;height:auto;justify-content:flex-start;border-radius:0;font-size:12pt}
-#teaching-print[data-design='minimal'] .hb-box{background:none;border-left:2px solid #000}
-#teaching-print[data-design='minimal'] .hb-o b,#teaching-print[data-design='minimal'] .hb-m b,#teaching-print[data-design='minimal'] .hb-r b{color:#000}
 /* weitere Designs: Wortliste */
-#teaching-print[data-design='schulbuch'] .doc-table th{background:var(--ac);color:#fff}
-#teaching-print[data-design='schulbuch'] .doc-table td{border-bottom:1px solid #d7dbe1}
-#teaching-print[data-design='schulbuch'] h1{color:#111}
-#teaching-print[data-design='pastell'] .doc-table th{background:color-mix(in srgb,var(--ac) 18%,white);border-radius:8px 8px 0 0}
-#teaching-print[data-design='pastell'] .doc-table tr:nth-child(even) td{background:color-mix(in srgb,var(--ac) 6%,white)}
-#teaching-print[data-design='elegant'] h1{text-align:center;font-weight:500;color:#111}
-#teaching-print[data-design='elegant'] .doc-table th{border-top:1px solid #444;border-bottom:1px solid #444;font-variant:small-caps;background:none}
-#teaching-print[data-design='elegant'] .doc-table td{border-bottom:1px solid #ddd}
-#teaching-print[data-design='minimal'] h1{color:#000;font-size:18pt}
-#teaching-print[data-design='minimal'] .doc-table th{background:none;border-bottom:2px solid #000}
-#teaching-print[data-design='minimal'] .doc-table td{border-bottom:1px solid #ccc}
 #teaching-print .paper :is(h1, h2, h3, header, footer, th, td, b){font-family:inherit}
 
 /* Schlicht: nüchterner Standard; Akzentfarbe nur als dünne Linie */
@@ -7526,12 +7469,7 @@ body.previewing-teaching #teaching-print.dlg-mode{position:fixed;inset:0;z-index
 #teaching-print[data-design='schlicht'] .doc-logo svg, #teaching-print[data-design='schlicht'] .doc-logo img { height: 14px; }
 .dz-schlicht i u:first-child { background: #222; height: 3px; }
 /* Akzentfarbe wirkt in allen Designs sichtbar */
-#teaching-print[data-design='heft'] h1 { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--ac) 35%, white) 58%); }
-#teaching-print[data-design='heft'] .doc-table th { border-bottom-color: var(--ac); }
-#teaching-print[data-design='heft'] .doc-table td { border-bottom-color: color-mix(in srgb, var(--ac) 55%, white); }
 #teaching-print[data-design='klassisch'] .doc-table th { border-bottom-color: var(--ac); }
-#teaching-print[data-design='kontrast'] .doc-table th { background: var(--ac); }
-#teaching-print[data-design='kontrast'] .doc-table td { border-color: var(--ac); }
 .dlg-note { margin: 6px 2px 0; font-size: 12px; color: #777; }
 
 /* Seiten */
@@ -16398,3 +16336,988 @@ html.is-offline .lesson-page a.link-go { opacity: 0.45; pointer-events: none; bo
 :root[data-skin] #main :is(.ws-seg > button, .vb-chips > .vb-chip, .subchapters > button) { min-height: var(--btn-h); }
 :root[data-skin] dialog .pills > .pill { min-height: var(--btn-h); }
 :root[data-skin] dialog .pills > .pill[data-font] { font-size: var(--fs-sm); }
+
+/* ===== Build 32 · Druck (theis Druck: ein Seitenmodell für Vorschau, Drucken und PDF; minimal, schwarz-weiß) =====
+   Ersetzt die Gestaltung aller Blätter in #teaching-print (Arbeitsblatt, Mappe, Hörblatt, Lösungen, Schlüssel, CILS,
+   Wortliste). Grundsatz: Innerhalb der Seiten gelten NUR diese Regeln – die älteren Druck- und Vorschauregeln werden
+   zurückgesetzt (all: revert) und hier vollständig neu gesetzt, für Bildschirm und Druck gleich. Darum stimmt die in der
+   Vorschau gemessene Seitenaufteilung (dialog.js hbPaginate) genau mit dem Druck überein.
+   Seite: A4 210 × 297 mm, Innenrand oben 14, rechts 15, unten 11, links 20 mm (Lochung); Satzspiegel 175 × 272 mm mit
+   Fußzeile. @page ohne Rand setzt dialog.js nur, solange die Vorschau offen ist (andere Drucke behalten ihre Ränder).
+   Schriften: nur mitgelieferte (Inter, Atkinson Hyperlegible, Lora). Grade: Titel 17 · Aufgabe/Text 11 · Hinweis 9 ·
+   Meta/Fuß/Quellen 8 pt. Gewichte 400/600. Farben: Schwarz und ein Grau (#4d4d4d). Keine Flächen.
+   Selektor „#teaching-print#teaching-print“: doppelte ID, damit diese Regeln die älteren sicher überstimmen. */
+#teaching-print {
+  --p-ink: #000;
+  --p-ink2: #4d4d4d;
+  --p-hair: #b3b3b3;
+  --p-line: #8c8c8c;
+  --p-f: Inter, Arial, Helvetica, sans-serif;
+  --p-ft: var(--p-f);
+  --p-fr: var(--p-f);
+  --p-title: 17pt;
+  --p-task: 11pt;
+  --p-body: 11pt;
+  --p-small: 9pt;
+  --p-meta: 8pt;
+  --p-lh: 1.42;
+  --p-lh-read: 16.5pt;
+  --p-write: 9mm;
+  --p-gut: 9mm;
+  --p-gap: 7mm;
+}
+#teaching-print[data-design='leicht'] {
+  --p-f: Atkinson, Inter, Arial, sans-serif;
+  --p-task: 11.5pt;
+  --p-body: 11.5pt;
+  --p-lh: 1.5;
+  --p-lh-read: 17.5pt;
+}
+#teaching-print[data-design='klassisch'] {
+  --p-ft: Lora, Georgia, serif;
+  --p-fr: Lora, Georgia, serif;
+  --p-lh-read: 16.8pt;
+}
+/* Zurücksetzen: alles in den Seiten außer SVG (Logo, QR-Codes behalten ihre Attribute) */
+#teaching-print#teaching-print .pages :where(:not(svg, svg *)),
+#teaching-print#teaching-print .pages :where(:not(svg, svg *))::before,
+#teaching-print#teaching-print .pages :where(:not(svg, svg *))::after {
+  all: revert;
+}
+#teaching-print#teaching-print .pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8mm;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  width: auto;
+  max-width: none;
+}
+/* Blatt (vor der Aufteilung fortlaufend, danach je Seite 297 mm hoch) */
+#teaching-print#teaching-print .pages > .paper {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  width: 210mm;
+  min-width: 210mm;
+  margin: 0;
+  padding: 14mm 15mm 11mm 20mm;
+  background: #fff;
+  color: var(--p-ink);
+  font-family: var(--p-f);
+  font-size: var(--p-body);
+  font-weight: 400;
+  line-height: var(--p-lh);
+  letter-spacing: 0;
+  text-align: left;
+  font-feature-settings: 'tnum' 1;
+  font-kerning: normal;
+  overflow-wrap: break-word;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), 0 6px 22px rgba(0, 0, 0, 0.1);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  zoom: 1;
+}
+#teaching-print#teaching-print .pages > .paper.pg {
+  height: 297mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#teaching-print#teaching-print .paper * {
+  box-sizing: border-box;
+}
+#teaching-print#teaching-print .paper.pg > .hb {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: block;
+}
+#teaching-print#teaching-print .paper :is(b, strong, th) {
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper i:not(.bx),
+#teaching-print#teaching-print .paper em:not(:empty) {
+  font-style: italic;
+}
+#teaching-print#teaching-print .paper .sr-only {
+  display: none;
+}
+#teaching-print#teaching-print .paper p {
+  margin: 0;
+}
+#teaching-print#teaching-print .paper :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+#teaching-print#teaching-print .paper table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: inherit;
+  line-height: 1.3;
+}
+
+/* Fuß auf jeder Seite: links theis-Logo und © 2026, rechts „Seite n von N“; Haarlinie darüber */
+#teaching-print#teaching-print .paper .doc-foot {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: auto 0 0;
+  padding: 2.2mm 0 0;
+  border-top: 0.5pt solid var(--p-hair);
+  font-family: Inter, Arial, sans-serif;
+  font-size: var(--p-meta);
+  line-height: 1.2;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .doc-marke {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+}
+#teaching-print#teaching-print .paper .doc-logo {
+  display: block;
+  color: var(--p-ink);
+  line-height: 0;
+}
+#teaching-print#teaching-print .paper .doc-logo svg {
+  display: block;
+  height: 3.4mm !important;
+  width: auto !important;
+  overflow: visible;
+}
+
+/* Kopf Seite 1: Metazeile, Titel, Felder Name/Klasse/Datum als Linien */
+#teaching-print#teaching-print .paper .hb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6mm;
+  margin: 0 0 2.6mm;
+  font-size: var(--p-meta);
+  line-height: 1.3;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-top b {
+  font-weight: 400;
+}
+#teaching-print#teaching-print .paper :is(.hb > h1, .paper > h1) {
+  display: block;
+  margin: 0 0 6.5mm;
+  font-family: var(--p-ft);
+  font-size: var(--p-title);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--p-ink);
+  overflow-wrap: break-word;
+}
+#teaching-print#teaching-print .paper .hb-id {
+  display: grid;
+  grid-template-columns: 1fr 40mm 40mm;
+  column-gap: 6mm;
+  margin: -2mm 0 8mm;
+}
+#teaching-print#teaching-print .paper .hb-id > span {
+  display: block;
+  height: 8mm;
+  padding: 4.6mm 0 0;
+  font-size: var(--p-meta);
+  line-height: 1;
+  color: var(--p-ink2);
+  border-bottom: 0.5pt solid var(--p-ink);
+}
+/* Laufender Kopf ab Seite 2: Kurztitel links, Namensfeld rechts */
+#teaching-print#teaching-print .paper .hb-run {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 6mm;
+  margin: 0 0 6mm;
+  padding: 0 0 1.6mm;
+  border-bottom: 0.5pt solid var(--p-hair);
+  font-size: var(--p-meta);
+  line-height: 1.3;
+  color: var(--p-ink2);
+  white-space: nowrap;
+}
+#teaching-print#teaching-print .paper .hb-run > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+}
+#teaching-print#teaching-print .paper .hb-run-name i {
+  display: inline-block;
+  width: 52mm;
+  height: 3.6mm;
+  margin-left: 2mm;
+  vertical-align: bottom;
+  border-bottom: 0.5pt solid var(--p-ink);
+}
+/* Hörblatt: Hinweis „Erst lesen, dann hören“, Link und QR-Code (20 mm, weiße Ruhezone) */
+#teaching-print#teaching-print .paper :is(.hb-box, .hb-session) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6mm;
+  margin: -1mm 0 7mm;
+}
+#teaching-print#teaching-print .paper .hb-box-t,
+#teaching-print#teaching-print .paper .hb-session p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8mm;
+  min-width: 0;
+  font-size: var(--p-meta);
+  line-height: 1.35;
+  color: var(--p-ink2);
+  overflow-wrap: anywhere;
+}
+#teaching-print#teaching-print .paper .hb-box-t b,
+#teaching-print#teaching-print .paper .hb-session p b {
+  font-size: var(--p-task);
+  color: var(--p-ink);
+}
+#teaching-print#teaching-print .paper :is(.hb-qr, .hb-session-qr) {
+  display: block;
+  flex: none;
+  width: 22mm;
+  height: 22mm;
+  padding: 1mm;
+  background: #fff;
+}
+#teaching-print#teaching-print .paper :is(.hb-qr, .hb-session-qr) svg {
+  display: block;
+  width: 20mm !important;
+  height: 20mm !important;
+}
+
+/* Liste der Einheiten */
+#teaching-print#teaching-print .paper ol.hb-list {
+  display: block;
+  list-style: none;
+}
+#teaching-print#teaching-print .paper .hb-list > li {
+  display: block;
+  margin: 0 0 var(--p-gap);
+  padding: 0;
+  list-style: none;
+}
+#teaching-print#teaching-print .paper .hb.dense .hb-list > li {
+  margin-bottom: 5mm;
+}
+/* Abschnitt (Hörblatt-Phase, Blatt der Mappe, CILS-Teil): kleine Versalien mit Linie */
+#teaching-print#teaching-print .paper .hb-list > li.hb-phase {
+  margin: 0 0 4.5mm;
+  padding: 0 0 1mm;
+  border-bottom: 0.75pt solid var(--p-ink);
+  font-size: var(--p-small);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* Übungstitel der Mappe: Nummer in der hängenden Spalte, Titel, rechts das Thema */
+#teaching-print#teaching-print .paper .hb-list > li.hb-ex-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  margin: 0 0 4mm;
+  padding: 0 0 1.2mm;
+  border-bottom: 0.75pt solid var(--p-ink);
+  font-family: var(--p-ft);
+  font-size: var(--p-task);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#teaching-print#teaching-print .paper .hb-exn {
+  flex: none;
+  width: var(--p-gut);
+}
+#teaching-print#teaching-print .paper .hb-ex-title small {
+  margin-left: auto;
+  padding-left: 5mm;
+  font-family: var(--p-f);
+  font-size: var(--p-meta);
+  font-weight: 400;
+  color: var(--p-ink2);
+  white-space: nowrap;
+}
+#teaching-print#teaching-print .paper .hb-list > li.hb-sheet {
+  font-size: var(--p-small);
+}
+/* Merkkasten: Rahmen 0,5 pt, keine Fläche */
+#teaching-print#teaching-print .paper .hb-list > li.hb-rule {
+  margin-left: var(--p-gut);
+  padding: 2.6mm 3.5mm 3mm;
+  border: 0.5pt solid var(--p-ink);
+  font-size: 10pt;
+  line-height: 1.4;
+}
+#teaching-print#teaching-print .paper .hb-rule > b:first-child {
+  display: block;
+  margin: 0 0 1.2mm;
+  font-size: var(--p-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-rule :is(p, ul) {
+  margin: 0 0 1.2mm;
+}
+#teaching-print#teaching-print .paper .hb-rule ul {
+  padding-left: 4.5mm;
+  list-style: disc;
+}
+#teaching-print#teaching-print .paper .hb-rule li {
+  display: list-item;
+  margin: 0 0 0.5mm;
+}
+#teaching-print#teaching-print .paper .rule-scroll {
+  display: block;
+  margin: 1.2mm 0 1.6mm;
+}
+#teaching-print#teaching-print .paper table.rule-table {
+  width: auto;
+  min-width: 50%;
+}
+#teaching-print#teaching-print .paper table.rule-table td,
+#teaching-print#teaching-print .paper table.rule-table th {
+  padding: 0.9mm 5mm 0.9mm 0;
+  border-bottom: 0.4pt solid var(--p-hair);
+  text-align: left;
+  vertical-align: baseline;
+}
+#teaching-print#teaching-print .paper table.rule-table tr.rt-headrow td {
+  font-size: var(--p-small);
+  font-weight: 600;
+  border-bottom: 0.75pt solid var(--p-ink);
+}
+/* Hinweis- und Verweiszeilen (Link zum Hören, „Text: siehe Arbeitsblatt“, CILS-Auftrag) */
+#teaching-print#teaching-print .paper .hb-list > li.hb-note {
+  margin: 0 0 3.5mm;
+  padding-left: var(--p-gut);
+  font-size: var(--p-small);
+  line-height: 1.4;
+  color: var(--p-ink2);
+  overflow-wrap: anywhere;
+}
+#teaching-print#teaching-print .paper .hb-list > li.hb-note-qr {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+}
+#teaching-print#teaching-print .paper .hb-list > li.cs-cons {
+  font-size: var(--p-task);
+  font-weight: 600;
+  color: var(--p-ink);
+  overflow-wrap: break-word;
+}
+#teaching-print#teaching-print .paper .cs-cons :is(.cs-ex, .cs-link) {
+  font-size: var(--p-small);
+  font-weight: 400;
+  color: var(--p-ink2);
+}
+
+/* Aufgabe: Nummer fett in der hängenden Spalte, genau ein fetter Auftrag, Papierhinweis 9 pt grau */
+#teaching-print#teaching-print .paper .hb-list > li:is(.hb-q, .hb-auftrag) {
+  position: relative;
+  padding-left: var(--p-gut);
+}
+#teaching-print#teaching-print .paper .hb-qh {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 2.4mm;
+}
+#teaching-print#teaching-print .paper .hb-qh .n {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: var(--p-task);
+  font-weight: 600;
+  line-height: var(--p-lh);
+}
+#teaching-print#teaching-print .paper .hb-qh .hb-p {
+  order: 1;
+  font-size: var(--p-task);
+  font-weight: 600;
+  line-height: 1.36;
+}
+#teaching-print#teaching-print .paper .hb-qh .hb-p b {
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper .hb-qh :is(.hb-ins, .hb-hint) {
+  order: 2;
+  margin-top: 0.8mm;
+  font-size: var(--p-small);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-q-cont > :first-child {
+  margin-top: 0;
+}
+
+/* Lücken: Unterstrich 0,5 pt, je Aufgabe gleich breit (Inline-Stil min-width), 8 mm hoch für die Handschrift.
+   Nur Zeilen mit Lücke werden höher, Fließtext bleibt bei 1,5. */
+#teaching-print#teaching-print .paper p.hb-gap {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#teaching-print#teaching-print .paper .gp {
+  display: inline-block;
+  height: 8mm;
+  margin: 0 0.8mm;
+  vertical-align: baseline;
+  border-bottom: 0.5pt solid var(--p-ink);
+}
+#teaching-print#teaching-print .paper .gp.filled {
+  height: auto;
+  padding: 0 1mm;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+}
+#teaching-print#teaching-print .paper .hb-ec u {
+  text-decoration: underline;
+  text-decoration-thickness: 0.75pt;
+  text-underline-offset: 0.6mm;
+}
+/* Wortkasten: Rahmen 0,5 pt, linksbündig, gleiche Wortabstände */
+#teaching-print#teaching-print .paper .hb-bank {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 5.5mm;
+  row-gap: 0.6mm;
+  margin: 0 0 3mm;
+  padding: 2mm 3.2mm;
+  border: 0.5pt solid var(--p-ink);
+  line-height: 1.4;
+}
+/* Kästchen 3,6 mm; Lösung als Kreuz (schwarz-weiß) */
+#teaching-print#teaching-print .paper .bx {
+  display: inline-block;
+  flex: none;
+  width: 3.6mm;
+  height: 3.6mm;
+  border: 0.5pt solid var(--p-ink);
+  vertical-align: -0.5mm;
+  font-style: normal;
+}
+#teaching-print#teaching-print .paper :is(.hb-o.ok .bx, .bx.on) {
+  background:
+    linear-gradient(45deg, transparent 44%, #000 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #000 44% 56%, transparent 56%);
+}
+#teaching-print#teaching-print .paper .hb-o.ok > span {
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper .hb-opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 1.2mm;
+}
+#teaching-print#teaching-print .paper .hb-opts.cols2 {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8mm;
+}
+#teaching-print#teaching-print .paper .hb-o {
+  display: grid;
+  grid-template-columns: 6mm 1fr;
+  align-items: baseline;
+  margin: 0;
+  line-height: 1.38;
+}
+#teaching-print#teaching-print .paper .hb-o > span > b:first-child {
+  display: inline-block;
+  min-width: 5mm;
+}
+#teaching-print#teaching-print .paper .hb-tf {
+  display: flex;
+  gap: 9mm;
+}
+#teaching-print#teaching-print .paper .hb-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4mm 7mm;
+}
+/* Ordnen: Nummernkästchen 6 mm */
+#teaching-print#teaching-print .paper .hb-q > .hb-o {
+  grid-template-columns: 9mm 1fr;
+  align-items: center;
+  min-height: 7.5mm;
+}
+#teaching-print#teaching-print .paper .bx.num {
+  width: 6mm;
+  height: 6mm;
+  text-align: center;
+  font-weight: 600;
+  line-height: 6mm;
+  vertical-align: middle;
+}
+/* Zuordnen: zwei Spalten, links Nummer, Begriff und Antwortkästchen, rechts A–H */
+#teaching-print#teaching-print .paper .hb-match {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 10mm;
+}
+#teaching-print#teaching-print .paper :is(.hb-m, .hb-r) {
+  display: grid;
+  align-items: center;
+  min-height: 7.5mm;
+  line-height: 1.3;
+}
+#teaching-print#teaching-print .paper .hb-m {
+  grid-template-columns: 6mm 1fr 8mm;
+  column-gap: 1.5mm;
+}
+#teaching-print#teaching-print .paper .hb-r {
+  grid-template-columns: 6mm 1fr;
+}
+#teaching-print#teaching-print .paper .hb-m em {
+  display: block;
+  width: 7mm;
+  height: 6mm;
+  border: 0.5pt solid var(--p-ink);
+  font-style: normal;
+  font-weight: 600;
+  text-align: center;
+  line-height: 6mm;
+}
+/* Tabellen: nur waagrechte Linien (Kopf 0,75 pt schwarz, Zeilen 0,4 pt grau), Lückenzellen mit Schreiblinie */
+#teaching-print#teaching-print .paper :is(table.hb-tbl, table.hb-grid, table.hb-key, table.doc-table) th {
+  padding: 1mm 3mm 1.2mm 0;
+  font-size: var(--p-small);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+  border-bottom: 0.75pt solid var(--p-ink);
+}
+#teaching-print#teaching-print .paper table.hb-tbl {
+  width: auto;
+  min-width: 60%;
+}
+#teaching-print#teaching-print .paper table.hb-tbl td {
+  height: 8.5mm;
+  padding: 0 4mm 1.2mm 0;
+  vertical-align: bottom;
+  border-bottom: 0.4pt solid var(--p-hair);
+}
+#teaching-print#teaching-print .paper table.hb-tbl td.blank {
+  min-width: 32mm;
+  border-bottom: 0.5pt solid var(--p-ink);
+}
+#teaching-print#teaching-print .paper table.hb-tbl td.blank.filled {
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper table.hb-grid {
+  width: 100%;
+}
+#teaching-print#teaching-print .paper table.hb-grid th:not(:first-child) {
+  padding-right: 0;
+  text-align: center;
+}
+#teaching-print#teaching-print .paper table.hb-grid td {
+  height: 7mm;
+  padding: 0.6mm 2mm 0.6mm 0;
+  vertical-align: middle;
+  border-bottom: 0.4pt solid var(--p-hair);
+}
+#teaching-print#teaching-print .paper table.hb-grid td > b:first-child {
+  display: inline-block;
+  min-width: 6mm;
+}
+#teaching-print#teaching-print .paper table.hb-grid td.c {
+  padding-right: 0;
+  text-align: center;
+}
+/* Satzergänzung und Einträge mit eigener Linie */
+#teaching-print#teaching-print .paper .hb-sc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin: 0 0 1mm;
+  line-height: 1.4;
+}
+#teaching-print#teaching-print .paper .hb-sc-row > b {
+  flex: none;
+  width: 6mm;
+}
+#teaching-print#teaching-print .paper .hb-sc-row > .gp {
+  flex: 1 1 30mm;
+  min-width: 30mm;
+  margin: 0;
+}
+#teaching-print#teaching-print .paper .hb-sc-row > .gp.filled {
+  text-align: left;
+}
+#teaching-print#teaching-print .paper ul.hb-notes {
+  list-style: none;
+  line-height: 1.5;
+}
+#teaching-print#teaching-print .paper ul.hb-notes > li {
+  display: block;
+  margin: 0 0 0.6mm;
+}
+/* Auswahl in Klammern */
+#teaching-print#teaching-print .paper .hb-gc i {
+  font-style: normal;
+  padding: 0 0.6mm;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-gc .ok {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.75pt;
+}
+/* Schreiblinien 9 mm, 0,4 pt grau */
+#teaching-print#teaching-print .paper .hb-line {
+  display: block;
+  height: var(--p-write);
+  border-bottom: 0.4pt solid var(--p-line);
+}
+/* Lösungen */
+#teaching-print#teaching-print .paper .hb-sol {
+  font-size: 10pt;
+  line-height: 1.4;
+}
+#teaching-print#teaching-print .paper .hb-sol.hb-model {
+  margin: 0.6mm 0 0;
+  padding-left: 3mm;
+  border-left: 0.75pt solid var(--p-ink);
+  font-size: 9.5pt;
+  line-height: 1.42;
+}
+#teaching-print#teaching-print .paper .hb-model > span:first-child {
+  display: block;
+  margin: 0 0 0.6mm;
+  font-size: var(--p-meta);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-ex {
+  display: block;
+  margin: 1.6mm 0 0;
+  font-size: var(--p-small);
+  line-height: 1.4;
+  color: var(--p-ink);
+}
+#teaching-print#teaching-print .paper .hb-also {
+  font-size: var(--p-small);
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-sc-list h4 {
+  margin: 0 0 0.8mm;
+  font-size: var(--p-meta);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-sc-list .oa-grp-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  margin: 1mm 0 0.4mm;
+}
+#teaching-print#teaching-print .paper .hb-sc-list .oa-grp-h span {
+  font-size: var(--p-meta);
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-sc-list ul {
+  padding-left: 4.5mm;
+  list-style: disc;
+}
+#teaching-print#teaching-print .paper .hb-sc-list li {
+  display: list-item;
+  margin: 0 0 0.4mm;
+}
+#teaching-print#teaching-print .paper .hb-sc-list .oa-note {
+  margin-top: 0.8mm;
+  color: var(--p-ink2);
+}
+/* Kurzer Schlüssel: linksbündig, Nummer schmal */
+#teaching-print#teaching-print .paper table.hb-key {
+  width: 100%;
+}
+#teaching-print#teaching-print .paper table.hb-key td {
+  padding: 1.3mm 3mm 1.3mm 0;
+  vertical-align: top;
+  border-bottom: 0.4pt solid var(--p-hair);
+  line-height: 1.38;
+}
+#teaching-print#teaching-print .paper table.hb-key td:first-child:not(:last-child) {
+  width: 11mm;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#teaching-print#teaching-print .paper table.hb-key small {
+  display: block;
+  margin-top: 0.4mm;
+  font-size: var(--p-small);
+  color: var(--p-ink2);
+}
+
+/* Lesetext: ohne Kasten, Zeilennummern jede 5. Zeile in der hängenden Spalte, Absatzmarken [1] grau */
+#teaching-print#teaching-print .paper .hb-list > li:is(.hb-reading, .hb-annot) {
+  position: relative;
+  padding-left: var(--p-gut);
+}
+#teaching-print#teaching-print .paper .hb-reading > h3 {
+  display: block;
+  margin: 0 0 2mm;
+  font-family: var(--p-ft);
+  font-size: var(--p-task);
+  font-weight: 600;
+  line-height: 1.3;
+}
+#teaching-print#teaching-print .paper .hb-reading > p {
+  margin: 0 0 2.2mm;
+  font-family: var(--p-fr);
+  font-size: var(--p-body);
+  line-height: var(--p-lh-read);
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+#teaching-print#teaching-print .paper .hb-reading > p:last-of-type {
+  margin-bottom: 0;
+}
+#teaching-print#teaching-print .paper .hb-reading > p.text-herkunft {
+  margin: -1.4mm 0 2mm;
+  font-family: var(--p-f);
+  font-size: var(--p-meta);
+  line-height: 1.3;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-reading .abs-nr {
+  font-family: var(--p-f);
+  font-size: var(--p-meta);
+  font-weight: 600;
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .hb-reading > .zn {
+  position: absolute;
+  left: 0;
+  width: 6.5mm;
+  text-align: right;
+  font-family: var(--p-f);
+  font-size: var(--p-meta);
+  line-height: calc(var(--p-body) * 1.21);
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper .annot-box {
+  display: block;
+  font-size: var(--p-small);
+  line-height: 1.4;
+}
+#teaching-print#teaching-print .paper .annot-h {
+  margin: 0 0 0.8mm;
+}
+#teaching-print#teaching-print .paper dl.annot {
+  display: block;
+  margin: 0;
+}
+#teaching-print#teaching-print .paper dl.annot > div {
+  display: inline;
+}
+#teaching-print#teaching-print .paper dl.annot > div:not(:last-child)::after {
+  content: ' · ';
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper dl.annot :is(dt, dd) {
+  display: inline;
+  margin: 0;
+}
+#teaching-print#teaching-print .paper dl.annot dt {
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper dl.annot dt::after {
+  content: ' = ';
+  font-weight: 400;
+}
+/* Transkript in den Lösungen */
+#teaching-print#teaching-print .paper .hb-tr {
+  display: block;
+  margin: 2mm 0 0;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+#teaching-print#teaching-print .paper .hb-tr > h3 {
+  margin: 0 0 1.5mm;
+  padding: 0 0 1mm;
+  border-bottom: 0.75pt solid var(--p-ink);
+  font-size: var(--p-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#teaching-print#teaching-print .paper .hb-tr > p {
+  margin: 0 0 1mm;
+}
+/* Quellen am Ende: 8 pt, vollständig, lange Adressen umbrechen */
+#teaching-print#teaching-print .paper footer.hb-src {
+  display: block;
+  margin: 1mm 0 0;
+  padding: 0;
+  font-size: var(--p-meta);
+  line-height: 1.38;
+  color: var(--p-ink2);
+  overflow-wrap: anywhere;
+}
+#teaching-print#teaching-print .paper footer.hb-src b {
+  color: var(--p-ink);
+}
+
+/* Wortliste: Tabelle mit Linien, 10,5 pt, Zeilen ≈ 6 mm; Abschnitte als Marke */
+#teaching-print#teaching-print .paper > .doc-meta {
+  margin: -4.5mm 0 6mm;
+  font-size: var(--p-meta);
+  color: var(--p-ink2);
+}
+#teaching-print#teaching-print .paper > .doc-name {
+  margin: 0 0 6mm;
+  font-size: var(--p-meta);
+}
+#teaching-print#teaching-print .paper table.doc-table {
+  width: 100%;
+  font-size: 10.5pt;
+}
+#teaching-print#teaching-print .paper table.doc-table td {
+  height: 6mm;
+  padding: 0.7mm 4mm 0.7mm 0;
+  vertical-align: top;
+  border-bottom: 0.4pt solid var(--p-hair);
+  line-height: 1.3;
+}
+#teaching-print#teaching-print .paper table.doc-table td.t {
+  font-weight: 600;
+}
+#teaching-print#teaching-print .paper table.doc-table td.blank {
+  height: 8mm;
+}
+#teaching-print#teaching-print .paper table.doc-table td.img img {
+  display: block;
+  max-height: 14mm;
+  max-width: 22mm;
+}
+#teaching-print#teaching-print .paper table.doc-table tr.doc-sec th {
+  padding: 3.5mm 0 1mm;
+  font-size: var(--p-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Bildschirm: Vorschau zeigt die Blätter in echter Größe (dlgFit zoomt nur die Darstellung) */
+@media screen {
+  #teaching-print#teaching-print .dlg-prev .pages {
+    padding: 0 0 4mm;
+  }
+}
+/* Druck: dieselben Blätter, ohne Schatten und Zwischenraum, je Blatt eine Seite */
+@media print {
+  body.printing-teaching > #teaching-print#teaching-print,
+  body.previewing-teaching > #teaching-print#teaching-print {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+  }
+  #teaching-print#teaching-print .pages {
+    display: block !important;
+    zoom: 1 !important;
+    gap: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #teaching-print#teaching-print .pages > .paper {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 210mm !important;
+    padding: 14mm 15mm 11mm 20mm !important;
+    zoom: 1 !important;
+  }
+  #teaching-print#teaching-print .pages > .paper.pg {
+    display: flex !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page: theisblatt;
+  }
+  #teaching-print#teaching-print .pages > .paper.pg:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+@page theisblatt {
+  size: A4;
+  margin: 0;
+}
+/* iPhone/iPad (Safari und App): Dort setzt das Gerät eigene Druckränder. Damit nichts überläuft, druckt jedes Blatt
+   nur seinen Satzspiegel (175 mm breit, höchstens 272 mm hoch) – gleiche Zeilen wie in der Vorschau, Fuß unter dem Inhalt. */
+@supports (-webkit-touch-callout: none) {
+  @media print {
+    #teaching-print#teaching-print .pages > .paper,
+    #teaching-print#teaching-print .pages > .paper.pg {
+      width: 175mm !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      padding: 0 !important;
+      margin: 0 auto !important;
+      overflow: visible !important;
+    }
+  }
+}
+/* Wahlaufgabe (B.3: 3.1 / 3.2) als hängende Teile, normal gewichtet unter dem fetten Auftrag */
+#teaching-print#teaching-print .paper .hb-qh ul.q-wahl {
+  display: block;
+  margin: 1.4mm 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 400;
+}
+#teaching-print#teaching-print .paper .hb-qh ul.q-wahl > li {
+  display: block;
+  margin: 0 0 1.2mm;
+  padding-left: 9mm;
+  text-indent: -9mm;
+}
+#teaching-print#teaching-print .paper .hb-qh ul.q-wahl > li > b:first-child {
+  display: inline-block;
+  width: 9mm;
+  text-indent: 0;
+}
+/* Zeichen ohne Glyphe in den Druckschriften (→, †) als Zeichnung, auf der Grundlinie */
+#teaching-print#teaching-print .paper .pz {
+  display: inline;
+  white-space: nowrap;
+}
+#teaching-print#teaching-print .paper .pz svg {
+  display: inline-block;
+  vertical-align: 0.02em;
+  overflow: visible;
+}
+/* Gestaltungswahl im Anpassen-Dialog zeigt ihre Schrift */
+#teaching-print .dlg-chip-leicht {
+  font-family: Atkinson, Inter, sans-serif;
+}
+#teaching-print .dlg-chip-klassisch {
+  font-family: Lora, Georgia, serif;
+}
