@@ -1420,9 +1420,33 @@ Test: `portal/tests/offen26.test.cjs` (in `npm test`), dazu in `tests/uebung.e2e
   keinen Lesetext mehr, sondern zehn eigene Einzelsituationen – ein echter Dialog im Kl.-8-Profil war nicht zu finden. IDs, Aufgabentypen und
   Grammatikschwerpunkte bleiben; Titel nennen das neue Thema; alle `reviewStatus: unchecked`. Quellen: `uebergabe/QUELLEN-LIZENZEN.md`, Build 26;
   Klartext der Abschnitte in `portal/tests/fixtures/offen26-quellen.json` (Test: jede Zahl und jeder Name des Textes steht in der Quelle;
-  Ortsangaben wie „in Francia“, „negli Stati Uniti“ und „Verrocchio“ statt der Schreibung „Verocchio“ sind benannt).
+  benannt sind „negli Stati Uniti“ (nur zu Boston, steht in der Voce) und „Verrocchio“ statt der Schreibung „Verocchio“; Build 27:
+  „in Francia“ und „Atlanta, negli Stati Uniti“ entfernt, Normandie „nel cimitero americano“ wie in der Voce, siehe 7k-b27-korrektur).
 - **Offen:** fachliche Freigabe der 8 Pakete; im Handy-Blatt lässt sich ein gesperrtes Wort nicht direkt umsetzen (erst die andere Lücke mit
   einem anderen Wort füllen oder „Selbst schreiben“); `werkzeuge/gpt_import.py` würde die 202-Pakete bei einem Neuimport überschreiben.
+
+### 7k-b27-korrektur · Build 27: Korrektur nach der Nachprüfung von Build 26 (N27-01 … N27-16) (25.12.2026)
+
+Nur Inhalte der 8 neu geschriebenen Pakete (grundstock/grammar/g-daje-202-*.json → `bundle_stock.cjs`); IDs, Aufgabentypen und
+`reviewStatus: unchecked` bleiben; `content-contract.js`/`sameText` unverändert (Varianten je Lücke in den Daten).
+- **N27-01/02 (P1) 084 + 121:** „Atlanta, negli Stati Uniti,“ → „Atlanta“; „In Normandia, in Francia,“ → „In Normandia, nel cimitero
+  americano,“ (Voce: „Cimitero e monumento alla memoria americano in Normandia“), Worthilfe „il cimitero = der Friedhof“. QUELLEN-LIZENZEN-Zeile
+  angepasst („negli Stati Uniti“ nur zu Boston, aus der Voce). `offen26.test.cjs`: „Francia“ nicht mehr in der Allgemeinwissen-Liste,
+  Fixture-Liste `_nicht_in_der_quelle` (Test: diese Wendungen fehlen im Text). 121: Worthilfe „il sacerdote (pl. i sacerdoti)“ gekürzt (Auftrag ≤ 1000 Zeichen).
+- **N27-03/09 018:** g9 nur „antico“ („dell’interno giardino“ falsch), g8 behält interno/antico; „la Virtus Bologna“ → „la squadra di pallacanestro Virtus“.
+- **N27-04/05/06 109:** zusätzliche richtige Antworten (q1r4 Jacken, q1r6 „L’ha inventata …“/„È stato …“, q1r10 „con i piedi“/„Vuol dire …“).
+- **N27-07 084:** je Lücke „inf (tempo)“, „inf – tempo“, „inf — tempo“; g9/g10 zusätzlich „presente indicativo“/„indicativo presente“.
+- **N27-08/10/11/16 166:** Satz 9 „sapere + Infinitiv“ (usare bene la macchina fotografica), Satz 6 „la sala del corso di fotografia“,
+  Satz 4 „il cellulare“, Satz 8 „Se volete fare il corso“; Lösungen unverändert.
+- **N27-12/14 181:** g4/g6 grandi ↔ famosi beide richtig; Worthilfen „il Cinquecento“, „il Settecento“, „la metà“ – bewusst ohne
+  „la seconda metà …“ aus dem Vorschlag, weil das die Lösung von g13 („seconda“) verraten würde.
+- **N27-13 041:** Erklärung (it/de) nennt „Una bottega“/„un artista“ statt „sempre «una» o «un»“.
+- **Quellenzeile sichtbar:** 018/041/121/167/181 (kein Lesetext) haben die volle Angabe nur unter „Quelle und Hinweise“ (zugeklappt);
+  jetzt steht im Auftrag „Completa il testo (da Wikipedia, adattato) …“ / „Ergänze den Text (nach Wikipedia, bearbeitet) …“.
+- **N27-15** (084 ↔ 121 gleicher Text, 084 nennt die Formen von 121): nur Hinweis, nicht geändert (Sequenz Erkennen → Bilden).
+- Tests: `tests/korrektur27.test.cjs` (npm test, scoreAnswer/assessAnswer für alle neuen Varianten, „interno“ in 018 g9 abgelehnt),
+  `offen26.test.cjs` (Abwesenheit der Ortsangaben), `uebung.e2e.cjs` Schritt „B27 Quelle“ (Browser, 393×852).
+- **Offen:** fachliche Freigabe der 8 Pakete.
 
 ### 7k-b27-fehler · Build 27: Fehler aus der QA-Runde 26 (F26-01, -02, -05 … -12) (25.12.2026)
 Grundlage: `scratchpad/runde26/fehler.md`; Skripte/Messungen dieser Runde: `scratchpad/b27fehler/`. Kein DB-Zugriff. Speicher-Schlüssel unverändert.

@@ -72,9 +72,9 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono. Attenzione alla forma (maschile o femminile, singolare o plurale) e al posto dell’aggettivo.\nParole utili: lo scaffale = das Regal · il pavimento = der Fußboden · i resti = die Überreste · le fondazioni = die Fundamente · gli audiolibri = die Hörbücher · i fumetti = die Comics · ognuno = jeder · la piazza coperta = der überdachte Platz · gli archeologi = die Archäologen · l’orto botanico = der botanische Garten · la ghisa = das Gusseisen · il vetro = das Glas · la seconda guerra mondiale = der Zweite Weltkrieg · il palazzetto dello sport = die Sporthalle · la pallacanestro = der Basketball",
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achte auf die Form (männlich oder weiblich, Einzahl oder Mehrzahl) und auf die Stellung des Adjektivs.",
-   "text": "La Biblioteca Salaborsa è una biblioteca [[g1]] di Bologna. Ha aperto il 12 dicembre 2001 nella Sala Borsa, una parte di Palazzo d’Accursio, in Piazza Nettuno. È una [[g2]] biblioteca [[g3]] e multimediale: qui ci sono libri, audiolibri, giornali, fumetti, riviste, mappe, video e DVD. Oggi ha più di 255.000 libri, e 55.000 sono per bambini e ragazzi. Tutti i libri sono su scaffali [[g4]]: ognuno li può prendere da solo. Nel 2019 più di 1.200.000 persone hanno visitato la biblioteca.\nLa biblioteca ha una grande piazza coperta. Qui il pavimento è [[g5]]: sotto si vedono i resti di città [[g6]], la Felsina degli Etruschi e la Bononia dei Romani. In questo posto gli archeologi hanno trovato le fondazioni di un grande edificio [[g7]] romano.\nIl palazzo ha una lunga storia. Nel 1568 Ulisse Aldrovandi ha trasformato il giardino [[g8]] in un orto botanico, con piante di tutti i continenti. Tra il 1883 e il 1886, al posto dell’[[g9]] giardino, hanno costruito la [[g10]] Sala Borsa: una sala di ghisa e vetro, molto innovativa per quel tempo. Dopo la seconda guerra mondiale la piazza coperta è diventata anche un palazzetto dello sport: qui ha giocato a pallacanestro la Virtus Bologna.",
+   "prompt": "Completa il testo (da Wikipedia, adattato) con le parole date. Usa ogni parola una volta. Due parole non servono. Attenzione alla forma (maschile o femminile, singolare o plurale) e al posto dell’aggettivo.\nParole utili: lo scaffale = das Regal · il pavimento = der Fußboden · i resti = die Überreste · le fondazioni = die Fundamente · gli audiolibri = die Hörbücher · i fumetti = die Comics · ognuno = jeder · la piazza coperta = der überdachte Platz · gli archeologi = die Archäologen · l’orto botanico = der botanische Garten · la ghisa = das Gusseisen · il vetro = das Glas · la seconda guerra mondiale = der Zweite Weltkrieg · il palazzetto dello sport = die Sporthalle · la pallacanestro = der Basketball",
+   "promptHelp": "Ergänze den Text (nach Wikipedia, bearbeitet) mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achte auf die Form (männlich oder weiblich, Einzahl oder Mehrzahl) und auf die Stellung des Adjektivs.",
+   "text": "La Biblioteca Salaborsa è una biblioteca [[g1]] di Bologna. Ha aperto il 12 dicembre 2001 nella Sala Borsa, una parte di Palazzo d’Accursio, in Piazza Nettuno. È una [[g2]] biblioteca [[g3]] e multimediale: qui ci sono libri, audiolibri, giornali, fumetti, riviste, mappe, video e DVD. Oggi ha più di 255.000 libri, e 55.000 sono per bambini e ragazzi. Tutti i libri sono su scaffali [[g4]]: ognuno li può prendere da solo. Nel 2019 più di 1.200.000 persone hanno visitato la biblioteca.\nLa biblioteca ha una grande piazza coperta. Qui il pavimento è [[g5]]: sotto si vedono i resti di città [[g6]], la Felsina degli Etruschi e la Bononia dei Romani. In questo posto gli archeologi hanno trovato le fondazioni di un grande edificio [[g7]] romano.\nIl palazzo ha una lunga storia. Nel 1568 Ulisse Aldrovandi ha trasformato il giardino [[g8]] in un orto botanico, con piante di tutti i continenti. Tra il 1883 e il 1886, al posto dell’[[g9]] giardino, hanno costruito la [[g10]] Sala Borsa: una sala di ghisa e vetro, molto innovativa per quel tempo. Dopo la seconda guerra mondiale la piazza coperta è diventata anche un palazzetto dello sport: qui ha giocato la squadra di pallacanestro Virtus.",
    "gaps": [
     {
      "id": "g1",
@@ -131,8 +131,7 @@
     {
      "id": "g9",
      "acceptedAnswers": [
-      "antico",
-      "interno"
+      "antico"
      ]
     },
     {

@@ -115,8 +115,9 @@ const read = f => fs.readFileSync(path.join(dist, f), 'utf8');
   ok(/const OFFEN = \[\];/.test(rest23), 'rest23: OFFEN-Liste leer (14 → 0)');
   const norm = s => String(s).replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
   const textOf = p => (p.reading ? p.reading.text.split(/\n\n\*\*Parole utili/)[0] : p.questions[0].text.replace(/\[\[(g\d+)\]\](?: \([^)]*\))?/g, (m, g) => p.questions[0].gaps.find(x => x.id === g).acceptedAnswers[0]));
-  // Namen und Länder, die nicht wörtlich in der Voce stehen, aber Allgemeinwissen sind (Ortsangabe zu einem Ort der Voce)
-  const ALLGEMEIN = new Set(['Stati', 'Uniti', 'Francia', 'Inghilterra', 'Italia', 'Europa', 'Carnevale', 'Etruschi', 'Romani', 'Bologna', 'Rinascimento', 'Ottocento', 'Cinquecento', 'Settecento', 'Regione', 'Scuola', 'Bottega', 'Apple', 'Volkswagen', 'Danimarca', 'Australia', 'Gran', 'Bretagna',
+  // Namen und Länder, die nicht wörtlich in der Voce stehen, aber Allgemeinwissen sind (Ortsangabe zu einem Ort der Voce).
+  // Build 27 (N27-01/02): „Francia“ (Normandie) ist nicht mehr dabei; „Stati Uniti“ steht in der Voce (Boston), Atlanta hat keine Landesangabe mehr.
+  const ALLGEMEIN = new Set(['Stati', 'Uniti', 'Inghilterra', 'Italia', 'Europa', 'Carnevale', 'Etruschi', 'Romani', 'Bologna', 'Rinascimento', 'Ottocento', 'Cinquecento', 'Settecento', 'Regione', 'Scuola', 'Bottega', 'Apple', 'Volkswagen', 'Danimarca', 'Australia', 'Gran', 'Bretagna',
     'Lecco' /* „Provincia di Lecco|LC“ */, 'Trenta' /* anni '30 */, 'Novanta' /* anni 1990 */, 'Napoli', 'Lecce' /* „arte napoletana e leccese“ */,
     'Verrocchio' /* Voce: „[[Andrea del Verrocchio|Verocchio]]“ – Schreibweise des Linkziels, in der Quellenzeile genannt */]);
   for (const id of Object.keys(FX).filter(k => k.startsWith('g-'))) {
@@ -144,6 +145,18 @@ const read = f => fs.readFileSync(path.join(dist, f), 'utf8');
       if (/una volta/.test(q.prompt)) ok(!/più volte/.test(q.prompt) && new Set(q.gaps.map(g => g.acceptedAnswers[0].toLowerCase())).size === q.gaps.length, id + ': „una volta“ – jedes Wort genau einmal');
     }
   }
+  // Build 27 (N27-01/02/09): Ortsangaben und Namen, die nicht in der Voce stehen, kommen im Text nicht vor
+  for (const [id, liste] of Object.entries(FX._nicht_in_der_quelle).filter(([k]) => k.startsWith('g-'))) {
+    const t = norm(textOf(byId(id)));
+    for (const w of liste) ok(!t.includes(norm(w)), id + ': nicht in der Quelle, nicht im Text: ' + w);
+  }
+  for (const id of ['g-daje-202-084', 'g-daje-202-121']) {
+    const t = textOf(byId(id));
+    ok(t.includes('Nel 1936 la Oglethorpe University di Atlanta ha preparato una «cripta della civiltà»'), id + ': „Oglethorpe University di Atlanta“ ohne Landesangabe');
+    ok(t.includes('In Normandia, nel cimitero americano, una capsula resta chiusa fino al 6 giugno 2044') && FX['g-daje-202-084'].text.includes('Cimitero e monumento alla memoria americano in Normandia'), id + ': Normandie wie in der Voce (Cimitero … americano in Normandia)');
+    ok(t.includes('A Boston, negli Stati Uniti,') && FX['g-daje-202-084'].text.includes('conosciuta negli Stati Uniti'), id + ': „negli Stati Uniti“ nur noch zu Boston (aus der Voce)');
+  }
+  ok(QUELLEN.includes('„negli Stati Uniti“ nur zu Boston') && !/„in Francia“ zur Normandie/.test(QUELLEN), 'QUELLEN-LIZENZEN: 084/121 ohne ergänzte Ortsangaben');
   // 084 und 121: dieselben Formen; 084 nennt sie aus dem Lesetext, 121 lässt sie einsetzen
   const p84 = byId('g-daje-202-084'), p121 = byId('g-daje-202-121');
   for (const zeile of p84.questions[0].text.split('\n')) ok(p84.reading.text.includes(zeile.split(' → ')[0]), '084: Form steht im Text: ' + zeile);
