@@ -12,7 +12,9 @@ Aufruf im Repo-Wurzelverzeichnis:
                                 uebung.e2e.cjs: Übungsseite, Rückmeldung, Merkkasten, Hören, Fortschritt,
                                 gestaltung.e2e.cjs: Querformat, Drücken, Titelstufen, Farbwelten, Textgröße, offline,
                                 beamer36.e2e.cjs: Lehrkraft am Beamer – Vergleichen, Mappe als Folge, Wortschatz,
-                                darstellung37.e2e.cjs: Build 37 – Lücken, Korrekturzeichen, Start, Fortschritt, Schrift)
+                                darstellung37.e2e.cjs: Build 37 – Lücken, Korrekturzeichen, Start, Fortschritt, Schrift,
+                                nacharbeit39.e2e.cjs: Build 39 – Trainer im Lehrkraft-Modus, Kontrast und Listen am Beamer,
+                                Lehrkraft-Start, Mappe-Fußleiste, Word-Export)
 Für den Browser-Test einen vorhandenen Chromium über CHROMIUM_PATH angeben, falls die
 Playwright-Version nicht zum installierten Browser passt.
 """
@@ -47,6 +49,7 @@ if '--browser' in sys.argv:
     subprocess.run(['node', 'tests/gestaltung.e2e.cjs'], cwd=src, check=True, env=env)
     subprocess.run(['node', 'tests/beamer36.e2e.cjs'], cwd=src, check=True, env=env)
     subprocess.run(['node', 'tests/darstellung37.e2e.cjs'], cwd=src, check=True, env=env)
+    subprocess.run(['node', 'tests/nacharbeit39.e2e.cjs'], cwd=src, check=True, env=env)
 else:
     print('Browser-Test übersprungen (mit  python3 pruefen.py --browser  einschalten; braucht Playwright).')
 print('Quellstand, JavaScript-Syntax, Tests und Inhaltsinventar erfolgreich geprüft.')

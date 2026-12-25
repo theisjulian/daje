@@ -240,6 +240,12 @@ function docWordHTML() {
     n.replaceWith(x);
   });
   q('b.n').forEach(n => n.textContent.trim() ? n.insertAdjacentHTML('beforeend', '&ensp;') : n.remove());
+  // Build 39 · Nacharbeit: Word/LibreOffice kennen kein white-space: nowrap – Hinweise in Klammern („(dopo che …)“),
+  // Ankreuzfelder und Punkte bleiben durch geschützte Leerzeichen zusammen; vor „…“ und „)“ kein Umbruch.
+  q('.nw').forEach(n => {
+    const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+    for (let t; (t = tw.nextNode()); ) t.data = t.data.replace(/[ \t\n]+/g, '\u00a0');
+  });
   box.querySelector('.hb')?.removeAttribute('style');
   return box.innerHTML + '<p class="foot">theis · © 2026</p>';
 }

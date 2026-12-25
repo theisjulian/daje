@@ -46,8 +46,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parti in ordine: «Obwohl sie sehr müde waren, haben die Jugendlichen das Projekt beendet.»",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine: «Benché fossero molto stanchi, i ragazzi hanno finito il progetto.» → in forma implicita.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: derselbe Satz in impliziter Form (Gerundium oder Partizip).",
    "type": "ordering",
    "items": [
     {
@@ -70,8 +70,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parti in ordine: «Da ich ihn schon gesehen habe, will ich diesen Film nicht noch einmal sehen.»",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine: «Poiché l’ho già visto, non voglio rivedere quel film.» → in forma implicita.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: derselbe Satz in impliziter Form (Gerundium oder Partizip).",
    "type": "ordering",
    "items": [
     {
@@ -94,8 +94,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parti in ordine: «Nachdem das Spiel zu Ende war, sind die Fans nach Hause gegangen.»",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine: «Dopo che la partita era finita, i tifosi sono tornati a casa.» → in forma implicita.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: derselbe Satz in impliziter Form (Gerundium oder Partizip).",
    "type": "ordering",
    "items": [
     {
@@ -118,8 +118,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parti in ordine: «Eine Fremdsprache lernt man besser, wenn man sie jeden Tag spricht.»",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine: «Una lingua straniera si impara meglio se la si parla ogni giorno.» → in forma implicita.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: derselbe Satz in impliziter Form (Gerundium oder Partizip).",
    "type": "ordering",
    "items": [
     {

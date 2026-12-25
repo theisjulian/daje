@@ -85,23 +85,23 @@ Il numero sale. = Il numero è in … | aumento/crescita | Il numero è in aumen
 Il numero scende. = Il numero è in … | calo/diminuzione | Il numero è in calo. (anche: in diminuzione)
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parole in ordine: „Die Hälfte der Klasse feiert Weihnachten mit den Großeltern.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine. Il sondaggio dice: 50 % della classe – Natale con i nonni. || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
 La metà
 della classe
 festeggia
 il Natale con i nonni.
-?ordnen | Metti le parole in ordine: „Einer von drei Schülern kennt diese Tradition nicht.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine. Il sondaggio dice: circa il 33 % degli studenti non conosce questa tradizione. || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
 Uno studente
 su tre
 non conosce
 questa tradizione.
-?ordnen | Metti le parole in ordine: „Nur 10 Prozent der Befragten haben Ferragosto gewählt.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine. Il sondaggio dice: Ferragosto – 10 % degli intervistati. È poco! || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
 Solo
 il 10 per cento
 degli intervistati
 ha scelto
 il Ferragosto.
-?ordnen | Metti le parole in ordine: „Im Vergleich zum letzten Jahr steigt die Zahl der Antworten.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine. Il sondaggio dice: quest’anno ci sono più risposte dell’anno scorso. || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
 Rispetto
 all’anno scorso,
 il numero delle risposte
@@ -521,22 +521,22 @@ Mi sembrava che quella notte (essere) [fosse] magica.
 ! Dopo vorrei che, mi piacerebbe che e magari → congiuntivo imperfetto. || Nach vorrei che, mi piacerebbe che und magari → congiuntivo imperfetto.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parole in ordine: „Ich dachte, du wärst schon abgereist.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine. Situazione: incontri un amico in centro. Credevi che fosse già in vacanza. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
 Pensavo
 che tu
 fossi
 già partito.
-?ordnen | Metti le parole in ordine: „Ich möchte, dass meine Cousins uns besuchen kommen.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine. Situazione: i tuoi cugini abitano lontano. Esprimi un desiderio: una loro visita. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
 Vorrei
 che i miei cugini
 venissero
 a trovarci.
-?ordnen | Metti le parole in ordine: „Mein Bruder redet, als ob er alles wüsste.“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine. Situazione: tuo fratello parla di tutto, ma in realtà non sa molto. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
 Mio fratello
 parla
 come se
 sapesse tutto.
-?ordnen | Metti le parole in ordine: „Könnten wir doch noch eine Woche bleiben!“ || Bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Metti le parole in ordine. Situazione: domani finisce la vacanza, ma voi vorreste restare ancora sette giorni. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
 Magari
 potessimo
 restare

@@ -1928,3 +1928,48 @@ native.js/native.css), iPad 820×1180 und 1180×820, Computer 1440×900, je hell
 vor Build 37 schlagen alle 16 fehl.
 
 **Zurückgestellt.** D36-13 (Lehrkraft-Start) und D36-14 (Mappe-Fenster) – eigene Runde; Beamer-Teil von D36-15 unverändert.
+
+### 7k-b39-nacharbeit · Build 39: Nacharbeit nach Build 36–38 – Inhalt, Druck, Lehrkraft-Start, Mappe, Beamer (25.12.2026)
+
+**Inhalt (Regel: keine Übersetzung DE → IT).** 35 Ordnen-Aufgaben ließen einen *deutschen* Satz auf Italienisch ordnen – im Kern eine
+Übersetzung. Umgestellt wie `verbi-pronominali-s3` in Build 38: italienischer Auftrag aus dem Material des Pakets, Teile und Lösung
+unverändert. 19 in ecco3 (`statistiche-m3` 4 · Umfrageergebnis, `congiuntivo-imperfetto-m4` 4 · Situation, `ipotetico-realta-m3` 4 ·
+Situation, `ipotetico-passato-m3` 4 · „Realtà: …“ wie die Übung davor, `indiretto-passato-m3` 3 · direkte Frage „Riferisci la domanda“),
+dazu beim Durchsuchen des ganzen Grundstocks 16 in it11 (`passivo-andare-m3` · „Bisogna …“ → andare + participio, `causativi-m3` ·
+Situation, `implicite-m4` · explizite Form → „in forma implicita“, `focalizzazione-m3` · „Metti in rilievo …“). Quellen:
+`werkzeuge/grammatik/anno3/unita1–4.txt`, `anno4/mezzi1.txt`, `mezzi2.txt`; neu gebaut mit `grammatik.py` + `bundle_stock.cjs`.
+Nicht geändert (Absicht): Sprachmittlung (erlaubt), Zuordnen „Abbina … alla traduzione“ (Erkennen IT → DE, 15 Pakete),
+`causativi-l2` (deutsche „lassen“-Sätze nach fare/lasciare sortieren – Sprachvergleich, keine Übersetzung; offene Frage an den Inhaber).
+Test: `portal/tests/nacharbeit39.test.cjs` (in `npm test`): die 35 Aufgaben, Stichproben der Lösungen und **im ganzen Grundstock kein
+Ordnen-Auftrag mit deutschem Satz in Anführungszeichen**. `korrektur22.test.cjs` prüfte noch den alten deutschen Satz → angepasst.
+
+**Druck.** Der Hinweis „(dopo che …)“ blieb im PDF schon seit Build 38 zusammen (`.nw` in `hbScRows`); im **Word-Export** galt
+`white-space: nowrap` nicht → `docWordHTML` setzt in `.nw` geschützte Leerzeichen. Neue Regel **R39** in `druck.e2e.cjs`
+(jede Klammer einer Satzergänzung auf einer Zeile, per Range gemessen; schlägt ohne `.nw` an) und Fall `t-satz-klammer-kl13`
+(`g-it13-lessico-s4`).
+
+**Lehrkraft-Modus (F5-Rest).** Verbmaschine und Zahlen-Trainer zählten weiter: `beamer.js` umhüllt `window.dajeUebung`
+(Übungstage, Wochenbalken, Serie) und `vbMark` (Fehlergewichtung `daje-verben-fehler-v1`) – im Lehrkraft-Modus ohne Wirkung.
+Gewählte Übungsart/Stufe (`daje-verben-v1`, `daje-zahlen-v1`) und „Zuletzt geöffnet“ bleiben (Einstellungen, kein Lernstand).
+
+**Hoher Kontrast (forced-colors).** Lückenfelder hatten `border: 7px solid transparent !important` (Platz für die box-shadow-Umrandung);
+im Kontrastmodus wurde der Rand schwarz und am Beamer (Zoom 2,6) überlappten die Felder die Nachbarzeilen. Jetzt `forced-color-adjust: none`
+nur für diese Felder: Rand durchsichtig, Fläche `Canvas` nur im Feld, Linie 2 px `CanvasText`, Fokus 3 px `Highlight`, korrigiert ohne
+Rot/Grün (Systemfarben; Nummern und Rückmeldung zeigen falsch/richtig).
+
+**Design (aus runde36/design-review.md).**
+- D36-13 Lehrkraft-Start: drei Schnellstart-Kacheln ab 740 px in einer Reihe (vorher 2 + 1 bis 1100 px); Kartentitel und Kacheln ab 740 px
+  ohne automatische Trennung; Knöpfe in den Karten ab 700 px einzeilig; mit Konto zwischen 1101 und 1279 px (iPad quer) zwei gleich breite
+  Spalten statt 8 + 4 und einer Dreierreihe, „Material“ allein in der letzten Reihe über die volle Breite.
+- D36-14 Mappe: Fenster am Computer 980 px; Fußleiste links „Alles leeren“ · „+ Neues Blatt“, rechts als Gruppe `.ws-bar-akt`
+  „Am Beamer zeigen“ · „Mit Klasse teilen“ · „Lösungsblatt“ · **„Arbeitsblatt (PDF)“ rechts außen**. Reicht die Breite nicht (iPad hoch),
+  rückt die Gruppe als Ganzes rechtsbündig in die zweite Zeile – die Hauptaktion steht nie allein. Einleitung/Zeilenangaben 14 px.
+- D36-15 Beamer: gemessen bei 1920 × 1080 (Zoom 2,63, Textbreite 559 px) und 1180 × 820 (1,75, 571 px): nur 6 der 87 Auswahl-Listen
+  haben Zeilen ≤ halbe Breite; feste zwei Spalten würden die übrigen 81 mitten in der Zeile umbrechen. Deshalb misst `beamer.js`
+  (`bmSpalten`) bei neuem Inhalt, Beamer an/aus, Schriftstufe und Fenstergröße und setzt `.bm-2sp` nur, wenn jede Zeile passt.
+  „il / la / lo parco“ (10 Zeilen) passt damit bei 1920 × 1080 ganz ins Bild (vorher bis 1207 px, also scrollen).
+
+**Tests.** `portal/tests/nacharbeit39.e2e.cjs` (16 Schritte, in `pruefen.py --browser`, `npm run test:nacharbeit39`): Trainer im
+Lehrkraft-Modus mit Gegenprobe als Lernende, Kontrast am Beamer (zwei Größen) und am iPhone nach dem Korrigieren, Listen am Beamer
+(zwei Größen, Vergleichen), Start (820/1180/1440, mit Konto), Mappe (1920/1440/1180/820), Word-Export.
+Bildschirmfotos vorher/nachher: Sitzungsordner `runde39/vorher`, `runde39/nachher`.

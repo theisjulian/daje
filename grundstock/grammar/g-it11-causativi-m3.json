@@ -46,8 +46,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: «Ich lasse mir die Haare schneiden.»",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Metti le parole in ordine. Situazione: sei dal parrucchiere. Non ti tagli i capelli da solo, li taglia lui.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
    "type": "ordering",
    "items": [
     {
@@ -70,8 +70,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: «Lass es mich bald wissen!»",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Metti le parole in ordine. Situazione: un amico non sa ancora se viene alla festa. Chiedigli di dirtelo presto.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
    "type": "ordering",
    "items": [
     {
@@ -90,8 +90,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: «Meine Eltern lassen mich nicht allein verreisen.»",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Metti le parole in ordine. Situazione: vorresti fare un viaggio da sola, ma i tuoi genitori non te lo permettono.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
    "type": "ordering",
    "items": [
     {
@@ -122,8 +122,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: «Wir haben das Auto vom Mechaniker reparieren lassen.»",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.",
+   "prompt": "Metti le parole in ordine. Situazione: la vostra macchina era rotta. Non l’avete riparata voi, ma il meccanico.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
    "type": "ordering",
    "items": [
     {

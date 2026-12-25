@@ -46,8 +46,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parti in ordine: «Es war die Lehrerin, die den Ausflug nach Turin vorgeschlagen hat.»",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine: «La professoressa ha proposto la gita a Torino.» Metti in rilievo «la professoressa».",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: Hebe „la professoressa“ hervor.",
    "type": "ordering",
    "items": [
     {
@@ -70,8 +70,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parti in ordine: «Es sind die jungen Leute, die mehr Aufmerksamkeit für das Klima fordern.»",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine: «I giovani chiedono più attenzione per il clima.» Metti in rilievo «i giovani».",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: Hebe „i giovani“ hervor.",
    "type": "ordering",
    "items": [
     {
@@ -94,8 +94,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parti in ordine: «Die Fahrkarte habe ich schon im Internet gekauft.»",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine: «Ho già comprato il biglietto su Internet.» Metti in rilievo «il biglietto».",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: Hebe „il biglietto“ hervor.",
    "type": "ordering",
    "items": [
     {
@@ -118,8 +118,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parti in ordine: «Deshalb benutze ich die sozialen Netzwerke nicht mehr.»",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine: «Per questo non uso più i social.» Metti in rilievo «per questo».",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: Hebe „per questo“ hervor.",
    "type": "ordering",
    "items": [
     {

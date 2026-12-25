@@ -93,6 +93,23 @@
       return base.apply(this, arguments);
     };
   }
+  // Build 39 · Nacharbeit: Verbmaschine und Zahlen-Trainer wie die übrigen Übungen – im Lehrkraft-Modus keine
+  // Tagesaktivität (Wochenbalken, Serie) und keine Fehlergewichtung der Verben (daje-verben-fehler-v1).
+  // Gewählte Stufe/Übungsart und „Zuletzt geöffnet“ bleiben (Einstellungen, kein Lernstand).
+  if (typeof window.dajeUebung === 'function') {
+    const base = window.dajeUebung;
+    window.dajeUebung = function () {
+      if (lehrkraft()) return;
+      return base.apply(this, arguments);
+    };
+  }
+  if (typeof vbMark === 'function') {
+    const base = vbMark;
+    vbMark = function () {
+      if (lehrkraft()) return;
+      return base.apply(this, arguments);
+    };
+  }
   // Am Beamer wird nicht korrigiert (kein Urteil an der Wand): Strg+↵ startet stattdessen „Vergleichen“.
   if (typeof checkListening === 'function') {
     const base = checkListening;
@@ -568,6 +585,33 @@
       window.scrollTo({ top: Math.max(0, Math.round(scrollY + tr.top - oben)), behavior: 'instant' });
     };
   }
+  /* Build 39 · Nacharbeit (D36-15, Beamer): Auswahl-Listen („il / la / lo parco“) zweispaltig, aber nur wenn jede Zeile
+     in eine halbe Breite passt – gemessen bei der aktuellen Beamer-Vergrößerung. Lange Zeilen würden in der Spalte
+     umbrechen; dann bleibt die Liste einspaltig. Neu gemessen bei neuem Inhalt, Beamer an/aus, Schriftstufe, Fenstergröße. */
+  const SPALTE = 32; // column-gap in app.css (Build 39 · Nacharbeit)
+  function spalten() {
+    main.querySelectorAll('.gap-text.gc-liste').forEach(t => {
+      if (!beam()) return t.classList.remove('bm-2sp');
+      t.classList.remove('bm-2sp');
+      const W = t.clientWidth;
+      const box = t.getBoundingClientRect();
+      const z = t.offsetWidth ? box.width / t.offsetWidth : 1;
+      const rg = document.createRange();
+      rg.selectNodeContents(t);
+      const breit = Math.max(0, ...[...rg.getClientRects()].map(r => r.right - box.left)) / (z || 1);
+      if (W > 0 && breit > 0 && breit <= (W - SPALTE) / 2 - 2) t.classList.add('bm-2sp');
+    });
+  }
+  window.bmSpalten = spalten; // Tests
+  let spaltenAuf = 0;
+  const spaltenBald = () => {
+    if (spaltenAuf) return;
+    spaltenAuf = requestAnimationFrame(() => ((spaltenAuf = 0), spalten()));
+  };
+  new MutationObserver(recs => recs.some(r => r.type === 'childList') && spaltenBald()).observe(main, { childList: true, subtree: true });
+  new MutationObserver(spaltenBald).observe(root, { attributes: true, attributeFilter: ['class', 'style', 'data-textsize'] });
+  addEventListener('resize', spaltenBald);
+
   let warBeam = beam();
   new MutationObserver(() => {
     if (!beam()) {

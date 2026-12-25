@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parti in ordine: „Wenn ich von dem Fest gewusst hätte, hätte ich einen Kuchen mitgebracht.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine. Realtà: non sapevo della festa, quindi non ho portato una torta.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.",
    "type": "ordering",
    "items": [
     {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parti in ordine: „Wenn Sara früher losgefahren wäre, hätte sie den Zug nicht verpasst.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine. Realtà: Sara è partita tardi, quindi ha perso il treno.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.",
    "type": "ordering",
    "items": [
     {
@@ -95,8 +95,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parti in ordine: „Wenn ihr die Schlüssel nicht vergessen hättet, wären wir sofort hineingegangen.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine. Realtà: avete dimenticato le chiavi, quindi non siamo entrati subito.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.",
    "type": "ordering",
    "items": [
     {
@@ -119,8 +119,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parti in ordine: „Wenn sie uns um Hilfe gebeten hätten, hätten wir ihnen gern geholfen.“",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Metti le parti in ordine. Realtà: non ci hanno chiesto aiuto, quindi non li abbiamo aiutati.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.",
    "type": "ordering",
    "items": [
     {

@@ -61,6 +61,7 @@ let CASES = [
   ['t-rf-kurz', one('g-daje-202-037', 0), 2, 'blatt'],
   ['t-auswahl', one('g-daje-202-046', 0), 2, 'blatt'],
   ['t-satzergaenzung', one('g-ecco1-are-presente-m2', 0), 1, 'blatt'],
+  ['t-satz-klammer-kl13', one('g-it13-lessico-s4', 0), 2, 'blatt'], // Build 39: Hinweis „(dopo che …)“ ungeteilt (R39)
   ['t-klammerwahl', one('g-ecco1-a-in-l1', 0), 1, 'blatt'],
   ['t-fehler', one('g-ecco1-a-in-s1', 0), 1, 'blatt'],
   ['t-offen-liste', one('g-daje-202-009', 0), 1, 'blatt'],
@@ -535,6 +536,23 @@ function messen() {
   ALL('.hb-sc-row.lng').forEach(r => {
     if (!r.querySelector('.hb-line, .hb-sc-ans')) bad('R38', `P1-1: langer Satzanfang ohne Linie darunter „${r.textContent.trim().slice(0, 30)}“`);
   });
+  /* Build 39 · Nacharbeit (R39): Hinweis in Klammern am Satzende („(dopo che …)“) nie in der Klammer umbrochen –
+     jede Klammer einer Satzergänzung liegt auf genau einer Zeile. */
+  ALL('.hb-sc-row').forEach(row => {
+    const tw = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let t, txt = '';
+    while ((t = tw.nextNode())) nodes.push([t, txt.length]), (txt += t.data);
+    const at = k => nodes.reduce((a, x) => (x[1] <= k ? x : a), nodes[0]);
+    for (const m of txt.matchAll(/\([^()]{1,40}\)/g)) {
+      const [a, ao] = at(m.index), [b, bo] = at(m.index + m[0].length - 1);
+      const r = document.createRange();
+      r.setStart(a, m.index - ao);
+      r.setEnd(b, m.index + m[0].length - bo);
+      const zeilen = new Set([...r.getClientRects()].filter(x => x.width > 0.5).map(x => Math.round(x.bottom)));
+      if (zeilen.size > 1) bad('R39', `Klammer umbrochen „${m[0]}“`);
+    }
+  });
   ALL('.hb-sc-row.inl > .gp').forEach(g => {
     if (g.getBoundingClientRect().right > g.closest('.paper').getBoundingClientRect().right - 14 * MM) bad('R38', 'P1-1: Lücke ragt über den Satzspiegel');
   });
@@ -781,7 +799,7 @@ function messen() {
   const rows = [];
   const ruleStat = {};
   let failed = 0;
-  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07', 'P5-01', 'P5-02', 'P5-03', 'P5-04', 'R38'];
+  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07', 'P5-01', 'P5-02', 'P5-03', 'P5-04', 'R38', 'R39'];
   const ptsOf = {};
   RULES.forEach(r => (ruleStat[r] = { ok: 0, fail: 0 }));
   const pagesOf = {};

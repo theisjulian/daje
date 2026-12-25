@@ -118,7 +118,9 @@ function wsBar(n) {
   const teilen = wsDraft.sheets.filter(x => x.some(id => findTask(id))).length > 1 && wsStufen() > 1 ? '<button class="button secondary" data-ws-alle-stufen>Mit Klasse teilen</button>' : '<button class="button secondary" data-ws-link>Mit Klasse teilen</button>';
   const loesung = '<button class="button secondary" data-ws-print="1">Lösungsblatt</button>';
   const blatt = '<button class="button primary" data-ws-print="0">Arbeitsblatt (PDF)</button>';
-  if (!wsHandy()) return `<div class="ws-bar">${neu}<span class="ws-sp"></span>${leeren}${teilen}${loesung}${blatt}</div>`;
+  // Build 39 · Nacharbeit (D36-14): links Aufräumen, rechts die Aktionen als Gruppe mit der Hauptaktion ganz rechts.
+  // Reicht die Breite nicht, rückt die Gruppe als Ganzes (rechtsbündig) in die zweite Zeile – nie die Hauptaktion allein.
+  if (!wsHandy()) return `<div class="ws-bar">${leeren}${neu}<span class="ws-bar-akt">${teilen}${loesung}${blatt}</span></div>`;
   return `<div class="ws-bar is-kompakt">${blatt}${teilen}<details class="ws-mehr"><summary class="button secondary" aria-label="Weitere Aktionen">…</summary><div class="ws-mehr-menu">${loesung}${neu}${leeren}</div></details></div>`;
 }
 function wsRefresh() {
