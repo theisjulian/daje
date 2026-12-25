@@ -15951,6 +15951,12 @@ html.is-beamer { scroll-padding-top: 76px; }
 :root[data-skin] .lesson-page .word-bank.is-buchstaben.is-streifen { flex-wrap: wrap; overflow-x: visible; }
 .lesson-page .word-bank.is-buchstaben .wb-chip { min-width: 44px; padding: 0 12px; font-weight: 600; }
 
+/* ===== Build 26 · offen: benutzte Wörter im Wortkasten gesperrt ===== */
+.word-bank .wb-chip[aria-disabled='true'],
+.ix-blatt .blatt-wort[aria-disabled='true'] { cursor: not-allowed; pointer-events: auto; }
+.word-bank .wb-chip[aria-disabled='true']:hover,
+.ix-blatt .blatt-wort[aria-disabled='true']:hover { transform: none; box-shadow: none; }
+
 /* ===== Build 27 · Fehler (F26-08 Merkkasten-Kopfzellen, F26-06 Ergebnis-Fokus, F26-05 Ladeskelett) ===== */
 /* F26-08: unsichtbarer Tabellenkopf nur für Bildschirmleser – bleibt in allen Merkkasten-Layouts (Stapeln, Seitenspalte, Druck) unsichtbar */
 .rule-table thead.rt-srhead { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }

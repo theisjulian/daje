@@ -213,8 +213,17 @@ function ixBankRefresh(fs) {
   // Build 12 (FD-11): Darf ein Wort mehrmals vorkommen, sieht es nach dem Einsetzen nicht „verbraucht“ aus.
   const reuse = !!fs.querySelector('.word-bank[data-reuse]');
   const vals = [...fs.querySelectorAll('input.gap')].map(i => ixNorm(i.value)).filter(Boolean);
-  fs.querySelectorAll('[data-ix-word]').forEach(c => c.classList.toggle('is-used', !reuse && vals.includes(ixNorm(c.dataset.ixWord))));
+  // Build 26 (B24-offen): ein benutztes Wort ist gesperrt (aria-disabled, kein Antippen/Ziehen), bis es aus der Lücke
+  // entfernt wird. Kommt ein Wort mehrfach im Kasten vor (data-ix-n), ist es erst nach so vielen Einsätzen gesperrt.
+  fs.querySelectorAll('[data-ix-word]').forEach(c => {
+    const w = ixNorm(c.dataset.ixWord);
+    const used = !reuse && vals.filter(v => v === w).length >= (Number(c.dataset.ixN) || 1);
+    c.classList.toggle('is-used', used);
+    if (used) c.setAttribute('aria-disabled', 'true');
+    else c.removeAttribute('aria-disabled');
+  });
 }
+const ixWordLocked = el => el?.getAttribute('aria-disabled') === 'true';
 function ixFill(input, word) {
   // Build 12 (FD-01): Im Kasten steht das Wort klein; am Satzanfang wird es beim Einsetzen großgeschrieben.
   input.value = input.hasAttribute('data-satz') ? String(word).charAt(0).toLocaleUpperCase('it') + String(word).slice(1) : word;
@@ -264,6 +273,7 @@ document.addEventListener('click', e => {
   // Wortkasten
   const word = e.target.closest('[data-ix-word]');
   if (word) {
+    if (ixWordLocked(word)) return; // Build 26: schon eingesetzt
     const fs = word.closest('fieldset');
     const inputs = [...fs.querySelectorAll('input.gap')];
     const last = inputs.find(i => i === ixLastGap[fs.id]);
@@ -462,6 +472,7 @@ window.dajeZoom = dajeZoom;
     if (e.button > 0) return;
     const el = e.target.closest(DRAG);
     if (!el || !el.closest('#listening-form')) return;
+    if (el.matches('[data-ix-word]') && ixWordLocked(el)) return; // Build 26: benutztes Wort lässt sich nicht ziehen
     // Build 12: feste Plätze nach „Fehler wiederholen“ nur antippen (Ziehen würde die richtigen Teile verschieben)
     if (el.matches('[data-ix-item]') && (el.disabled || el.closest('[data-slots]'))) return;
     // Lange Listeneinträge mit dem Finger nur am Griff ziehen, damit die Seite scrollbar bleibt.
@@ -558,7 +569,7 @@ window.dajeZoom = dajeZoom;
     if (!under) return;
     if (was.el.matches('[data-ix-word]')) {
       const input = under.closest('input.gap');
-      if (input && was.box.contains(input)) ixFill(input, was.el.dataset.ixWord);
+      if (input && was.box.contains(input) && !ixWordLocked(was.el)) ixFill(input, was.el.dataset.ixWord);
       return;
     }
     const slot = under.closest('[data-ix-slot]');

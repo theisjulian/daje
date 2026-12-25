@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-084",
- "title": "La scatola ritrovata (1)",
+ "title": "La scatola ritrovata: le capsule del tempo (1)",
  "language": "it",
  "level": "A2",
- "description": "Il passato prossimo con avere · La scatola ritrovata (1) · livello medio.",
+ "description": "Il passato prossimo con avere · La scatola ritrovata: le capsule del tempo (1) · livello medio.",
  "topics": [
   "Il passato prossimo con avere",
   "Grammatik"
@@ -14,13 +14,25 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben, Lösungen und Worthilfen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Capsula del tempo“, Wikipedia (it.wikipedia.org), Version 151101014 vom 12. Juni 2026: https://it.wikipedia.org/w/index.php?title=Capsula_del_tempo&oldid=151101014, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Capsula_del_tempo&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung, „Storia“ (Oglethorpe University 1936), „Caratteristiche“ und „Le prime capsule“ (Sotillo de la Ribera 1777/2017, Massachusetts State House 1795/1855/2014/2015, Esztergom 1845/2021, Normandie 2044); gekürzt, einfachere Sätze im presente und passato prossimo; Fakten unverändert, Daten und Namen wie in der Voce. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 26: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "url": "https://it.wikipedia.org/w/index.php?title=Capsula_del_tempo&oldid=151101014",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Capsula_del_tempo&oldid=151101014",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Capsula del tempo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-06-12"
+   }
   }
  ],
  "estimatedMinutes": 15,
  "catalog": {
-  "origin": "own",
   "cefr": "A2",
   "foreignLanguageNo": 3,
   "textbook": {
@@ -33,7 +45,8 @@
   "tags": [
    "grammatik"
   ],
-  "curriculum": "It8 1.2 Grammatik"
+  "curriculum": "It8 1.2 Grammatik",
+  "origin": "textbook"
  },
  "grammar": {
   "topic": "ecco1-passato-prossimo-avere",
@@ -46,115 +59,63 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente).",
-   "text": "ha visitato → [[g1]]\nsono arrivati → [[g2]]\nha chiesto → [[g3]]\nsono tornati → [[g4]]\nha ricordato → [[g5]]\nHa telefonato → [[g6]]\nha spiegato → [[g7]]\nha guardato → [[g8]]\nha trovato → [[g9]]\nha detto → [[g10]]",
+   "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo: non tutte le forme sono al passato prossimo. Scrivi così: infinito; tempo (esempio: andare; presente).",
+   "text": "ha preparato → [[g1]]\nha scoperto → [[g2]]\nha scritto → [[g3]]\nhanno lavorato → [[g4]]\nhanno trovato → [[g5]]\nhanno visto → [[g6]]\nsono arrivati → [[g7]]\nha aggiunto → [[g8]]\naspettano → [[g9]]\nresta → [[g10]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "visitare; passato prossimo",
-      "visitare, passato prossimo",
-      "visitare passato prossimo",
-      "visitare - passato prossimo",
-      "visitare: passato prossimo",
-      "visitare;passato prossimo",
-      "visitare,passato prossimo",
-      "visitare / passato prossimo"
+      "preparare; passato prossimo",
+      "preparare, passato prossimo",
+      "preparare passato prossimo",
+      "preparare - passato prossimo",
+      "preparare: passato prossimo",
+      "preparare;passato prossimo",
+      "preparare,passato prossimo",
+      "preparare / passato prossimo"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "arrivare; passato prossimo",
-      "arrivare, passato prossimo",
-      "arrivare passato prossimo",
-      "arrivare - passato prossimo",
-      "arrivare: passato prossimo",
-      "arrivare;passato prossimo",
-      "arrivare,passato prossimo",
-      "arrivare / passato prossimo"
+      "scoprire; passato prossimo",
+      "scoprire, passato prossimo",
+      "scoprire passato prossimo",
+      "scoprire - passato prossimo",
+      "scoprire: passato prossimo",
+      "scoprire;passato prossimo",
+      "scoprire,passato prossimo",
+      "scoprire / passato prossimo"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "chiedere; passato prossimo",
-      "chiedere, passato prossimo",
-      "chiedere passato prossimo",
-      "chiedere - passato prossimo",
-      "chiedere: passato prossimo",
-      "chiedere;passato prossimo",
-      "chiedere,passato prossimo",
-      "chiedere / passato prossimo"
+      "scrivere; passato prossimo",
+      "scrivere, passato prossimo",
+      "scrivere passato prossimo",
+      "scrivere - passato prossimo",
+      "scrivere: passato prossimo",
+      "scrivere;passato prossimo",
+      "scrivere,passato prossimo",
+      "scrivere / passato prossimo"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "tornare; passato prossimo",
-      "tornare, passato prossimo",
-      "tornare passato prossimo",
-      "tornare - passato prossimo",
-      "tornare: passato prossimo",
-      "tornare;passato prossimo",
-      "tornare,passato prossimo",
-      "tornare / passato prossimo"
+      "lavorare; passato prossimo",
+      "lavorare, passato prossimo",
+      "lavorare passato prossimo",
+      "lavorare - passato prossimo",
+      "lavorare: passato prossimo",
+      "lavorare;passato prossimo",
+      "lavorare,passato prossimo",
+      "lavorare / passato prossimo"
      ]
     },
     {
      "id": "g5",
-     "acceptedAnswers": [
-      "ricordare; passato prossimo",
-      "ricordare, passato prossimo",
-      "ricordare passato prossimo",
-      "ricordare - passato prossimo",
-      "ricordare: passato prossimo",
-      "ricordare;passato prossimo",
-      "ricordare,passato prossimo",
-      "ricordare / passato prossimo"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "telefonare; passato prossimo",
-      "telefonare, passato prossimo",
-      "telefonare passato prossimo",
-      "telefonare - passato prossimo",
-      "telefonare: passato prossimo",
-      "telefonare;passato prossimo",
-      "telefonare,passato prossimo",
-      "telefonare / passato prossimo"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "spiegare; passato prossimo",
-      "spiegare, passato prossimo",
-      "spiegare passato prossimo",
-      "spiegare - passato prossimo",
-      "spiegare: passato prossimo",
-      "spiegare;passato prossimo",
-      "spiegare,passato prossimo",
-      "spiegare / passato prossimo"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "guardare; passato prossimo",
-      "guardare, passato prossimo",
-      "guardare passato prossimo",
-      "guardare - passato prossimo",
-      "guardare: passato prossimo",
-      "guardare;passato prossimo",
-      "guardare,passato prossimo",
-      "guardare / passato prossimo"
-     ]
-    },
-    {
-     "id": "g9",
      "acceptedAnswers": [
       "trovare; passato prossimo",
       "trovare, passato prossimo",
@@ -167,25 +128,79 @@
      ]
     },
     {
+     "id": "g6",
+     "acceptedAnswers": [
+      "vedere; passato prossimo",
+      "vedere, passato prossimo",
+      "vedere passato prossimo",
+      "vedere - passato prossimo",
+      "vedere: passato prossimo",
+      "vedere;passato prossimo",
+      "vedere,passato prossimo",
+      "vedere / passato prossimo"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "arrivare; passato prossimo",
+      "arrivare, passato prossimo",
+      "arrivare passato prossimo",
+      "arrivare - passato prossimo",
+      "arrivare: passato prossimo",
+      "arrivare;passato prossimo",
+      "arrivare,passato prossimo",
+      "arrivare / passato prossimo"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "aggiungere; passato prossimo",
+      "aggiungere, passato prossimo",
+      "aggiungere passato prossimo",
+      "aggiungere - passato prossimo",
+      "aggiungere: passato prossimo",
+      "aggiungere;passato prossimo",
+      "aggiungere,passato prossimo",
+      "aggiungere / passato prossimo"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "aspettare; presente",
+      "aspettare, presente",
+      "aspettare presente",
+      "aspettare - presente",
+      "aspettare: presente",
+      "aspettare;presente",
+      "aspettare,presente",
+      "aspettare / presente"
+     ]
+    },
+    {
      "id": "g10",
      "acceptedAnswers": [
-      "dire; passato prossimo",
-      "dire, passato prossimo",
-      "dire passato prossimo",
-      "dire - passato prossimo",
-      "dire: passato prossimo",
-      "dire;passato prossimo",
-      "dire,passato prossimo",
-      "dire / passato prossimo"
+      "restare; presente",
+      "restare, presente",
+      "restare presente",
+      "restare - presente",
+      "restare: presente",
+      "restare;presente",
+      "restare,presente",
+      "restare / presente"
      ]
     }
    ],
-   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente)."
+   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text: Nicht alle Formen stehen im passato prossimo. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente).",
+   "explanation": "Il passato prossimo ha due parti: avere o essere al presente + participio (ha preparato, sono arrivati). Con essere il participio cambia: «I documenti sono arrivati». «aspettano» e «resta» sono al presente: le capsule aspettano ancora oggi.",
+   "explanationHelp": "Das passato prossimo hat zwei Teile: avere oder essere im Präsens + Partizip. Mit essere wird das Partizip angeglichen („I documenti sono arrivati“). „aspettano“ und „resta“ stehen im Präsens: Diese Kapseln warten heute noch."
   }
  ],
  "reading": {
-  "text": "Ieri pomeriggio una classe ha visitato il centro culturale per preparare una mostra. Gli studenti hanno portato fotografie, disegni e una scatola di vecchie cartoline. Quando sono arrivati nella sala, però, non hanno trovato la scatola. La professoressa ha chiesto a tutti di controllare le borse. Due ragazzi sono tornati all’ingresso e gli altri hanno cercato vicino ai tavoli. Una volontaria ha ricordato che un altro gruppo ha usato una scatola simile. Ha telefonato al responsabile e gli ha spiegato il problema. Il responsabile ha guardato nel suo ufficio e ha trovato due scatole sullo scaffale. Ha aperto le scatole: in una ha visto fogli bianchi, nell’altra le cartoline della classe. Un collega ha detto: «Ho spostato la scatola per liberare il passaggio». La volontaria è scesa nella sala e ha consegnato le cartoline agli studenti. Tutti hanno controllato il contenuto: nessuna cartolina è andata persa. Prima di cominciare il lavoro, una studentessa ha scritto il nome della classe su un’etichetta. Alla fine del pomeriggio gli studenti hanno finito la mostra. La professoressa ha ringraziato i volontari e gli studenti hanno fotografato il loro lavoro.\n\n**Parole utili:** la scatola / le scatole = die Schachtel / die Schachteln · la mostra = die Ausstellung · l’etichetta = das Etikett · liberare il passaggio = den Durchgang frei machen",
-  "origin": "own"
+  "title": "Le capsule del tempo (da Wikipedia, adattato)",
+  "text": "Una capsula del tempo è un contenitore per conservare oggetti o informazioni. Qualcuno la prepara oggi, ma la deve trovare una persona del futuro. Dentro ci sono, per esempio, giornali, fotografie, monete o registrazioni. Una capsula del tempo può essere un piccolo barattolo o anche una stanza intera.\nNel 1936 la Oglethorpe University di Atlanta, negli Stati Uniti, ha preparato una «cripta della civiltà»: una stanza chiusa con molti oggetti degli anni Trenta, per esempio vestiti, radio e grammofoni.\nAlcune capsule del tempo sono già tornate alla luce. Il 30 novembre 2017, in Spagna, qualcuno ha scoperto una capsula del 1777 dentro una statua di legno. Nella statua c’è un documento con informazioni su economia, politica e cultura: lo ha scritto un sacerdote, Joaquín Mínguez.\nNel 2021, in Ungheria, alcuni restauratori hanno lavorato nella cattedrale di Esztergom, la chiesa più grande del paese. Nella croce sopra la cupola hanno trovato un contenitore di rame del 1845. Dentro hanno visto documenti sulla costruzione della chiesa e un libro con i nomi di sacerdoti e parrocchie. I documenti sono arrivati fino a noi quasi intatti.\nA Boston, negli Stati Uniti, c’è una capsula del tempo del 1795 nella pietra angolare della Massachusetts State House. Qualcuno l’ha già aperta nel 1855 e ha aggiunto alcuni oggetti. Nel 2014 l’hanno tolta per un po’ dalla pietra e nel gennaio 2015 l’hanno aperta di nuovo al Museum of Fine Arts di Boston.\nAltre capsule del tempo aspettano ancora. In Normandia, in Francia, una capsula resta chiusa fino al 6 giugno 2044: cento anni dopo lo sbarco degli Alleati.\n\n**Parole utili:** la capsula del tempo, le capsule del tempo = die Zeitkapsel, die Zeitkapseln · il contenitore = der Behälter · conservare = aufbewahren · il futuro = die Zukunft · dentro = darin · il barattolo = die Dose · una stanza intera = ein ganzes Zimmer · la cripta della civiltà = die „Krypta der Zivilisation“ · i grammofoni = die Grammophone · tornare alla luce = wieder auftauchen · la statua di legno = die Holzfigur · il sacerdote, i sacerdoti = der Priester, die Priester · i restauratori = die Restauratoren · la cattedrale = der Dom · sopra = über · la croce = das Kreuz · la cupola = die Kuppel · il rame = das Kupfer · la costruzione = der Bau · le parrocchie = die Pfarreien · intatti = unbeschädigt · la pietra angolare = der Grundstein · l’hanno tolta = sie haben sie herausgenommen · lo sbarco degli Alleati = die Landung der Alliierten"
  },
  "reviewStatus": "unchecked"
 }

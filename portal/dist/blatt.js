@@ -283,7 +283,7 @@
   }
   /* Satzumgebung der Lücke für den Blattkopf: „… vor ___ nach …“ */
   function umgebung(inp) {
-    const txt = n => (n.nodeType === 3 ? n.textContent : n.matches?.('input.gap') ? n.value || '…' : n.matches?.('sup') ? '' : n.textContent || '');
+    const txt = n => (n.nodeType === 3 ? n.textContent : n.matches?.('input.gap') ? n.value || '…' : n.matches?.('sup') ? '' : n.matches?.('br') ? '\n' : n.textContent || '');
     let vor = '', nach = '';
     for (let n = inp.previousSibling; n && vor.length < 70; n = n.previousSibling) vor = txt(n) + vor;
     for (let n = inp.nextSibling; n && nach.length < 50; n = n.nextSibling) nach += txt(n);
@@ -316,14 +316,14 @@
       cur.classList.add('is-target');
       b.unter(umgebung(cur));
       b.inhalt.innerHTML = [...bank.querySelectorAll('[data-ix-word]')]
-        .map(c => `<button type="button" class="blatt-wort${c.classList.contains('is-used') ? ' is-used' : ''}" data-blatt-wort="${esc(c.dataset.ixWord)}">${esc(c.dataset.ixWord)}</button>`)
+        .map(c => `<button type="button" class="blatt-wort${c.classList.contains('is-used') ? ' is-used" aria-disabled="true' : ''}" data-blatt-wort="${esc(c.dataset.ixWord)}">${esc(c.dataset.ixWord)}</button>`)
         .join('');
       zeige(cur, b);
       if (taste) b.inhalt.querySelector('button:not(.is-used)')?.focus({ preventScroll: true });
     };
     b.inhalt.addEventListener('click', ev => {
       const w = ev.target.closest('[data-blatt-wort]');
-      if (!w) return;
+      if (!w || w.getAttribute('aria-disabled') === 'true') return; // Build 26: schon eingesetzt
       ixFill(cur, w.dataset.blattWort);
       window.dajeHaptik?.('auswahl'); // UI12-14
       const all = [...fs.querySelectorAll('input.gap:not(:disabled)')];

@@ -243,3 +243,22 @@ Abschnitt J); 170 „diventata“ (siehe oben); 102/182 Link zur Versionsgeschic
 Wikisource (Cuore 3681340, 3681250, 3681323; Pinocchio 3720659) am 24.12.2026 über `index.php?oldid=…&action=render` live abgerufen
 (API weiter HTTP 429) und mit `portal/tests/fixtures/rest2{3,4}-quellen.json` verglichen: alle Satzstücke gleich; Abweichungen nur durch
 Seitenmarken („6 modifica]“) und bei Pinocchio eine Bildunterschrift mitten im Satz der Wikisource-Seite.
+
+## Build 26 · Kl. 8 ↔ 9: die letzten 14 Doppeltextpaare aufgelöst (25.12.2026)
+
+Abgerufen am 25.12.2026 mit User-Agent „daje-lizenzpruefung/1.0 (Bildungs-App)“: Versionsnummer aus der Artikelansicht (`wgRevisionId`),
+Wikitext über `index.php?title=…&oldid=…&action=raw`, Datum der Version über `action=info`. Anders als in Build 24 (wörtliche Auszüge)
+sind die Texte wie in Build 18 **für Kl. 8/9 vereinfacht** (Auswahl, kürzere Sätze, Kl. 8 nur presente/passato prossimo, Kl. 9 dazu
+imperfetto); Fakten, Zahlen und Namen unverändert. Zitierzeile „Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje)“; bearbeitete
+Texte unter derselben Lizenz. Lücken, Zusatzwörter, Worthilfen, Aufgaben und Erklärungen: eigene (daje). Klartext der genutzten Abschnitte:
+`portal/tests/fixtures/offen26-quellen.json` (Test `offen26.test.cjs` prüft jede Zahl und jeden Namen der Texte dagegen).
+
+| Paket | Quelle | Lizenz | Art der Nutzung |
+|---|---|---|---|
+| 202-084, 202-121 (Kl. 8) | it.wikipedia „Capsula del tempo“, oldid 151101014 (12.06.2026): Einleitung, „Storia“, „Caratteristiche“, „Le prime capsule“ | CC BY-SA 4.0 | ersetzt den eigenen Text „La scatola ritrovata“ (stand auch in Kl. 9: 134, 177); passato prossimo; 084 Formen bestimmen (zwei Präsensformen zum Vergleich), 121 Formen einsetzen; „in Francia“ zur Normandie und „negli Stati Uniti“ zu Atlanta/Boston als Ortsangabe ergänzt |
+| 202-018 (Kl. 8) | it.wikipedia „Biblioteca Salaborsa“, oldid 151904474 (04.08.2026), und „Sala Borsa“, oldid 153786691 (12.12.2026) | CC BY-SA 4.0 | ersetzt den eigenen Brief aus Bologna (stand auch in Kl. 9: 164); Adjektive als Lücken (Angleichung, Stellung), zwei eigene Zusatzwörter |
+| 202-041 (Kl. 8) | it.wikipedia „Bottega“, oldid 147983311 (17.11.2025): Einleitung, „Evoluzione storica“, „Italia“ | CC BY-SA 4.0 | ersetzt den eigenen Text „Dal disegno alla bottega“ über eine erfundene Handwerkerin (stand auch in Kl. 9: 192); Nomen als Lücken (Einzahl/Mehrzahl), zwei eigene Zusatzwörter; „GDO“ als „i supermercati“ vereinfacht |
+| 202-181 (Kl. 8), Aufgabe 1 | it.wikipedia „Cartapesta“, oldid 153933622 (22.12.2026): Einleitung, „Realizzazione“, „Storia“ | CC BY-SA 4.0 | ersetzt den eigenen Text über ein Papierlabor (stand auch in Kl. 9: 189); Adjektive als Lücken, zwei eigene Zusatzwörter; Aufgabe 2 (Einzelsätze) unverändert |
+| 202-167 (Kl. 8) | it.wikipedia „Steve Wozniak“, oldid 150343069 (24.04.2026): „Biografia“, „Fondazione di Apple“, „Declino in Apple“ | CC BY-SA 4.0 | ersetzt den eigenen Text „Due compagni, un progetto“ (stand auch in Kl. 9: 137, 145, 168); Funktionswörter (Pronomen, Konnektoren) als Lücken, zwei eigene Zusatzwörter; die „blue box“ der Voce ist bewusst weggelassen |
+| 202-109 (Kl. 9) | it.wikipedia „Piedibus“, oldid 151063880 (09.06.2026): Einleitung, „Storia“, „Caratteristiche“, „Finalità“, „Nome“ | CC BY-SA 4.0 | ersetzt die eigene Nachricht „Il messaggio della responsabile“ (steht weiter in Kl. 8: 110, 111, 116); zehn eigene Leseaufgaben, IDs wie bisher |
+| 202-166 (Kl. 8) | – | eigen | kein Lesetext mehr: zehn kurze eigene Situationen im Kulturzentrum (Modalverben, venire, sapere) statt des Dialogs, der auch in Kl. 9 stand (081, 187); kein echter Dialog im Kl.-8-Profil gefunden |

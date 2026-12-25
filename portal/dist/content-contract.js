@@ -413,6 +413,10 @@
             if (typeof q.wordBank !== 'boolean') fail(path + '.wordBank', 'true oder false erwartet');
             else if (q.wordBank) z.wordBank = true;
           }
+          if (q.type === 'gap_fill' && q.singleUse !== undefined) {
+            if (typeof q.singleUse !== 'boolean') fail(path + '.singleUse', 'true oder false erwartet');
+            else z.singleUse = q.singleUse;
+          }
           if (q.type === 'gap_fill' && q.extraWords !== undefined)
             z.extraWords = arr(q.extraWords, path + '.extraWords', 0, 8).map((w, k) => str(w, path + '.extraWords[' + k + ']', 80));
         } else if (q.type === 'table_fill') {
@@ -810,6 +814,32 @@
     if (list.some(a => oneEditOff(normAnswer(a), V) || oneEditOff(plainAnswer(a), plainAnswer(val)))) return 'typo';
     return '';
   }
+  /* Build 26 (B24-offen): Lücken, deren Lösungen eine Permutation sind (Ordnen mit Buchstaben A–J: jede Lösung ein einzelner
+     Großbuchstabe, die ersten Lösungen alle verschieden) oder die als singleUse markiert sind: jede Antwort darf nur so oft
+     zählen, wie sie unter den ersten Lösungen vorkommt (bei Buchstaben: einmal). Weitere Einsätze derselben Antwort zählen als
+     falsch – zuerst zählt die erste richtige Stelle. Normale Wortkästen mit mehrfach nutzbaren Wörtern bleiben unverändert. */
+  function singleUseGaps(q) {
+    if (!q || q.type !== 'gap_fill' || !Array.isArray(q.gaps) || q.gaps.length < 2 || q.singleUse === false || q.reuse === true) return false;
+    if (q.singleUse === true) return true;
+    const first = q.gaps.map(g => (g.acceptedAnswers || [])[0]);
+    return q.gaps.every(g => (g.acceptedAnswers || []).length > 0 && g.acceptedAnswers.every(a => /^\p{Lu}$/u.test(String(a).trim()))) && new Set(first).size === first.length;
+  }
+  function gapUnits(q, v) {
+    const has = k => Object.prototype.hasOwnProperty.call(v, k);
+    const single = singleUseGaps(q);
+    const quota = new Map();
+    if (single) for (const g of q.gaps) { const k = normAnswer(g.acceptedAnswers[0]); quota.set(k, (quota.get(k) || 0) + 1); }
+    return q.gaps.map(g => {
+      let ok = has(g.id) && g.acceptedAnswers.some(a => sameText(a, v[g.id]));
+      if (ok && single) {
+        const k = normAnswer(v[g.id]);
+        const left = quota.has(k) ? quota.get(k) : 1;
+        if (left <= 0) ok = false;
+        else quota.set(k, left - 1);
+      }
+      return [g.id, ok];
+    });
+  }
   function assessAnswer(q, raw) {
     const norm = normAnswer;
     if (q.type === 'single_choice') return raw === q.correctOptionId;
@@ -852,9 +882,7 @@
     }
     if (q.type === 'gap_fill' || q.type === 'note_fill') {
       const v = parts();
-      return q.gaps.every(
-        g => has(v, g.id) && g.acceptedAnswers.some(a => sameText(a, v[g.id]))
-      );
+      return gapUnits(q, v).every(x => x[1]);
     }
     if (q.type === 'true_false_ng') return raw === q.answer;
     if (q.type === 'word_select') {
@@ -902,7 +930,7 @@
     const has = k => Object.prototype.hasOwnProperty.call(v, k);
     const some = (g, k) => has(k) && g.acceptedAnswers.some(a => sameText(a, v[k]));
     let list = null;
-    if (q.type === 'gap_fill' || q.type === 'note_fill') list = q.gaps.map(g => [g.id, some(g, g.id)]);
+    if (q.type === 'gap_fill' || q.type === 'note_fill') list = gapUnits(q, v);
     else if (q.type === 'gap_choice') list = q.gaps.map(g => [g.id, has(g.id) && v[g.id] === g.answer]);
     else if (q.type === 'error_correction') list = q.errors.map(g => [g.id, has(g.id) && fixedError(g, v[g.id])]);
     else if (q.type === 'table_fill') list = q.rows.flat().filter(c => typeof c === 'object').map(g => [g.id, some(g, g.id)]);
@@ -942,7 +970,7 @@
     const t = x.media && x.media.type;
     return !(t === 'youtube' || t === 'film' || t === 'link');
   }
-  const api = { validatePackage, transcriptVisible, assessAnswer, scoreAnswer, nearMiss, containsKey, completionCheck, phraseHas: containsKey, sameFix: fixedError, normAnswer, sameText, LANGUAGES, QUESTION_TYPES };
+  const api = { validatePackage, transcriptVisible, assessAnswer, scoreAnswer, singleUseGaps, nearMiss, containsKey, completionCheck, phraseHas: containsKey, sameFix: fixedError, normAnswer, sameText, LANGUAGES, QUESTION_TYPES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TheisContent = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

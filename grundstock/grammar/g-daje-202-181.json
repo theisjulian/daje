@@ -14,8 +14,21 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben, Lösungen, Zusatzwörter und Worthilfen: eigene (daje). Text von Aufgabe 1: siehe nächste Quelle; Aufgabe 2: eigene Übungssätze.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Cartapesta“, Wikipedia (it.wikipedia.org), Version 153933622 vom 22. Dezember 2026: https://it.wikipedia.org/w/index.php?title=Cartapesta&oldid=153933622, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Cartapesta&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung (Material, kleine Gegenstände, „carta da calco“ für Faschingswagen, Antonio D’Arliano 1925 in Viareggio, Faschingsorte, leichte getrocknete Pappmaché, Neapel und Lecce), „Realizzazione“ (Arbeitsschritte) und „Storia“ (Cinquecento, England ab der zweiten Hälfte des Settecento, Tabletts und Möbel); gekürzt, einfachere Sätze im presente und passato prossimo; nur Aufgabe 1. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 26: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "url": "https://it.wikipedia.org/w/index.php?title=Cartapesta&oldid=153933622",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Cartapesta&oldid=153933622",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Cartapesta",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-22"
+   }
   }
  ],
  "estimatedMinutes": 11,
@@ -46,116 +59,96 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Alcune parole si usano più volte. Due parole non servono.",
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Manche Wörter brauchst du mehrmals. Zwei Wörter brauchst du nicht.",
-   "text": "Nel [[g1]] centro [[g2]] un laboratorio insegna a costruire [[g3]] oggetti di carta. Il percorso non offre un titolo [[g4]]: permette di conoscere materiali e tecniche di base. L’iscrizione comprende quattro incontri, una [[g5]] raccolta di istruzioni e il materiale [[g6]] per gli esercizi. La preparazione comincia con l’osservazione di oggetti [[g7]]. Gli studenti confrontano forme [[g8]] e discutono la funzione di ogni parte. Poi passano al disegno e alla costruzione.\nGli insegnanti spiegano lentamente i passaggi più [[g9]] e mostrano concretamente come controllare le misure. La precisione è [[g10]], ma non si cerca la perfezione al [[g11]] tentativo. Un errore può suggerire una soluzione [[g12]]. Le attività [[g13]] si alternano a momenti di riflessione. Ogni partecipante descrive il procedimento e ascolta i commenti del gruppo. La collaborazione aiuta soprattutto quando un progetto richiede più mani.\nAlla fine si prepara una [[g14]] esposizione. I cartelli presentano chiaramente i materiali, la durata del lavoro e le difficoltà incontrate. Le persone interessate possono fare domande direttamente agli autori. La valutazione riguarda la comprensione dei passaggi, la cura degli strumenti e la capacità di spiegare le scelte. Non basta avere un oggetto [[g15]]: conta anche sapere come è stato realizzato. Chi desidera continuare riceve indicazioni per esercitarsi autonomamente con materiali [[g16]]. Il laboratorio invita a usare le risorse responsabilmente e a conservare gli scarti che possono servire per altri progetti.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono. Attenzione alla forma dell’aggettivo.\nParole utili: la cartapesta = das Pappmaché · gli stracci = die Lumpen · la colla = der Kleber · la carta da pane = das Bäckerpapier · le maschere = die Masken · i carri di Carnevale = die Faschingswagen · i costruttori = die Erbauer · la carta da calco = das Pauspapier · i maestri = die Meister · i burattini = die Handpuppen · le statuette = die Figürchen · le fasi = die Arbeitsschritte · la scultura = die Skulptur · la creta = der Ton · il gesso = der Gips · asciuga = trocknet · monta = baut auf · la struttura = das Gerüst · lucida = poliert · il legno = das Holz · i vassoi = die Tabletts · i mobili = die Möbel",
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achte auf die Form des Adjektivs.",
+   "text": "La cartapesta è una tecnica [[g1]]: per prepararla servono soprattutto carta di giornale, stracci e colla. Per gli oggetti [[g2]], come le maschere, è meglio usare carta [[g3]] o carta da pane. Per i [[g4]] carri di Carnevale, invece, i costruttori usano un’altra tecnica, la carta da calco. Il [[g5]] a usarla è stato Antonio D’Arliano, per il Carnevale di Viareggio del 1925. I maestri della cartapesta sono i costruttori dei carri dei [[g6]] carnevali di Viareggio, Putignano, Acireale e di altre città.\nQuando è [[g7]], la cartapesta diventa molto [[g8]]. Con carta e colla si possono fare anche burattini e statuette, [[g9]] nell’arte di Napoli e di Lecce.\nLe fasi [[g10]] del lavoro sono queste: prima l’idea e un disegno su carta, poi una scultura di creta e una forma di gesso. Nella forma l’artista mette la carta. Poi la scultura asciuga; alla fine l’artista la monta sulla struttura [[g11]], la colora e la lucida.\nIn Italia gli artisti hanno usato la cartapesta già nel Cinquecento: hanno fatto statue [[g12]], simili alle statue di legno. In Inghilterra la cartapesta ha avuto molto successo dalla [[g13]] metà del Settecento: con questo materiale gli artigiani hanno fatto anche vassoi e perfino mobili.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "nostro"
+      "povera"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "culturale"
+      "piccoli"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "semplici",
-      "comuni"
+      "riciclata"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "professionale"
+      "grandi"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "piccola"
+      "primo"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "necessario"
+      "famosi"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "comuni",
-      "semplici"
+      "secca"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "diverse"
+      "leggera"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "difficili"
+      "famose"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "importante"
+      "principali"
      ]
     },
     {
      "id": "g11",
      "acceptedAnswers": [
-      "primo"
+      "definitiva"
      ]
     },
     {
      "id": "g12",
      "acceptedAnswers": [
-      "nuova"
+      "sacre"
      ]
     },
     {
      "id": "g13",
      "acceptedAnswers": [
-      "pratiche"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "piccola"
-     ]
-    },
-    {
-     "id": "g15",
-     "acceptedAnswers": [
-      "bello"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "economici",
-      "semplici",
-      "comuni"
+      "seconda"
      ]
     }
    ],
    "wordBank": true,
    "extraWords": [
-    "nostri",
-    "primi"
-   ]
+    "piccole",
+    "leggero"
+   ],
+   "explanation": "L’aggettivo prende genere e numero del nome: «oggetti piccoli», «carta riciclata», «famosi carnevali», «statuette famose», «statue sacre». «piccole» e «leggero» non servono: «la cartapesta» è femminile singolare.",
+   "explanationHelp": "Das Adjektiv übernimmt Geschlecht und Zahl des Nomens („oggetti piccoli“, „carta riciclata“, „statuette famose“). „piccole“ und „leggero“ brauchst du nicht."
   },
   {
    "id": "q2",
@@ -202,5 +195,6 @@
     }
    ]
   }
- ]
+ ],
+ "reviewStatus": "unchecked"
 }

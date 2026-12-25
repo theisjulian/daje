@@ -34,6 +34,7 @@ function serve() {
 }
 const results = [];
 async function step(name, fn) {
+  if (process.env.NUR && !process.env.NUR.split(',').some(n => name.includes(n))) return; // Build 26: nur einzelne Prüfungen, z. B. NUR="B26"
   try {
     await fn();
     results.push(['ok', name]);
@@ -1233,7 +1234,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.waitForTimeout(250);
     assert.equal(await page.evaluate(() => document.body.classList.contains('kb-open')), false, 'kb-open bei inputmode=none');
     for (let i = 0; i < 3; i++) {
-      await page.locator('dialog.ix-blatt[open] [data-blatt-wort]:not([disabled])').first().tap();
+      await page.locator('dialog.ix-blatt[open] [data-blatt-wort]:not([disabled]):not([aria-disabled="true"])').first().tap();
       await page.waitForTimeout(200);
     }
     const r = await page.evaluate(() => {
@@ -1844,6 +1845,127 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       return { cls: bank.className, w: [...bank.querySelectorAll('.wb-chip')].map(c => c.textContent) };
     });
     assert.ok(!/is-buchstaben/.test(n.cls) && n.w.includes('in sostanza') && !n.w.includes('In sostanza'), 'normaler Wortkasten: ' + JSON.stringify(n));
+    await ctx.close();
+  });
+
+  await step('Wortkasten 393×852: benutzter Buchstabe gesperrt (Antippen, Blatt, Ziehen), frei nach dem Entfernen; doppelt zählt nicht (B26)', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":10}' } });
+    await page.evaluate(id => openListening(id), 'g-daje-b1b2-038');
+    await page.waitForTimeout(300);
+    const F = '#listening-form';
+    const chip = w => page.locator(`${F} .word-bank [data-ix-word="${w}"]`);
+    const werte = () => page.evaluate(() => [...document.querySelectorAll('#listening-form input.gap')].map(i => i.value));
+    await chip('C').tap();
+    assert.equal((await werte())[0], 'C', 'C in Lücke 1');
+    assert.equal(await chip('C').getAttribute('aria-disabled'), 'true', 'C nicht gesperrt');
+    assert.match(await chip('C').getAttribute('class'), /is-used/);
+    // nochmal antippen (erzwungen, Playwright wartet sonst auf „enabled“): nichts passiert
+    await chip('C').tap({ force: true });
+    assert.deepEqual((await werte()).filter(Boolean), ['C'], 'gesperrter Buchstabe eingesetzt');
+    // Ziehen eines gesperrten Chips setzt nichts ein
+    const r = await chip('C').boundingBox(), z = await page.locator(`${F} input.gap`).nth(3).boundingBox();
+    await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(z.x + 10, z.y + 10, { steps: 8 });
+    await page.mouse.up();
+    assert.deepEqual((await werte()).filter(Boolean), ['C'], 'gesperrter Buchstabe gezogen');
+    // Blatt (Lücke antippen): C gesperrt, Antippen tut nichts
+    await page.locator(`${F} input.gap`).nth(1).tap();
+    const sheet = page.locator('dialog.ix-blatt.blatt-woerter[open]');
+    await sheet.waitFor();
+    assert.equal(await sheet.locator('[data-blatt-wort="C"]').getAttribute('aria-disabled'), 'true', 'Blatt: C nicht gesperrt');
+    await sheet.locator('[data-blatt-wort="C"]').tap({ force: true });
+    assert.equal((await werte())[1], '', 'Blatt: gesperrtes C eingesetzt');
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/iphone-038-gesperrt.png' });
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => document.querySelector('dialog.ix-blatt[open]')?.close());
+    // entfernen → wieder frei
+    await page.evaluate(() => {
+      const i = document.querySelector('#listening-form input.gap');
+      i.value = '';
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    assert.equal(await chip('C').getAttribute('aria-disabled'), null, 'C nach dem Entfernen noch gesperrt');
+    // Bewertung: C in Lücke 5 und 6 (beide „richtig“ möglich) zählt nur einmal
+    const r2 = await page.evaluate(() => {
+      const q = TheisContent.singleUseGaps;
+      const x = STOCK_PACKAGES.find(p => p.id === 'g-daje-b1b2-038').questions[0];
+      const a = Object.fromEntries(x.gaps.map(g => [g.id, g.acceptedAnswers[0]]));
+      a.g5 = 'C';
+      a.g6 = 'C';
+      return { single: q(x), got: TheisContent.scoreAnswer(x, JSON.stringify(a)).got, all: TheisContent.assessAnswer(x, JSON.stringify(a)) };
+    });
+    assert.deepEqual(r2, { single: true, got: 9, all: false });
+    // nach dem Prüfen: Lücke 6 (zweites C) rot, Lücke 5 grün – wie die Wertung
+    await page.evaluate(() => {
+      const x = STOCK_PACKAGES.find(p => p.id === 'g-daje-b1b2-038').questions[0];
+      document.querySelectorAll('#listening-form input.gap').forEach(i => {
+        const g = x.gaps.find(v => v.id === i.dataset.part);
+        i.value = g.id === 'g5' || g.id === 'g6' ? 'C' : g.acceptedAnswers[0];
+        i.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+    await page.click('#listening-form .checkbar [type=submit]');
+    await page.waitForTimeout(200);
+    const cls = await page.evaluate(() => Object.fromEntries(['g5', 'g6'].map(g => [g, document.querySelector(`#listening-form input.gap[data-part="${g}"]`).className])));
+    assert.match(cls.g5, /is-correct/, 'Lücke 5: ' + cls.g5);
+    assert.match(cls.g6, /is-wrong/, 'Lücke 6: ' + cls.g6);
+    await ctx.close();
+  });
+
+  await step('B26 Fettdruck: **…** im Lückentext (remoto-m1), in der deutschen Anweisung und in der Unterrichtsnotiz als <b>, nie wörtlich', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":11}' } });
+    await page.evaluate(id => openListening(id), 'g-it11-remoto-m1');
+    await page.waitForTimeout(200);
+    const a = await page.evaluate(() => {
+      const t = document.querySelector('#listening-form .gap-text');
+      return { b: [...t.querySelectorAll('b')].map(b => b.textContent).slice(0, 3), stern: /\*/.test(t.innerText), gaps: t.querySelectorAll('input.gap').length };
+    });
+    assert.deepEqual(a.b, ['nacque', 'scrisse', 'Ebbe'], 'fett im Lückentext: ' + JSON.stringify(a));
+    assert.equal(a.stern, false, 'Sternchen im Lückentext sichtbar');
+    assert.ok(a.gaps >= 10, 'Lücken fehlen');
+    // deutsche Anweisung zuerst (Einstellung) mit **lo**
+    await page.evaluate(() => { setInstrPref('de'); openListening('g-ecco2-pronomi-testo-l1'); });
+    await page.waitForTimeout(200);
+    const b = await page.evaluate(() => [...document.querySelectorAll('#listening-form .q-prompt[lang="de"]')].map(e => ({ t: e.innerText, b: e.querySelectorAll('b').length })));
+    assert.ok(b.length && b.every(x => !/\*/.test(x.t)) && b.some(x => x.b > 0), 'deutsche Anweisung: ' + JSON.stringify(b.slice(0, 2)));
+    await page.evaluate(() => setInstrPref('target'));
+    // Unterrichtsnotiz „Zum Einstieg“ (Lehrkraft)
+    await page.evaluate(() => { setPortalAudience('teach'); openListening('g-ecco2-infinito-verbi-l1'); });
+    await page.waitForTimeout(200);
+    const c = await page.evaluate(() => { const n = document.querySelector('.learn-note'); return n ? { t: n.innerText, b: n.querySelectorAll('b').length } : null; });
+    assert.ok(c && !/\*/.test(c.t) && c.b >= 4, 'Unterrichtsnotiz: ' + JSON.stringify(c));
+    await ctx.close();
+  });
+
+  await step('B26 Markdown (QA F26-03/04): in den 39 gemeldeten Paketen nirgends wörtliche **, __ oder _kursiv_ – Lernende und Lehrkraft, 393×852', async () => {
+    const ids = fs.readFileSync(path.join(__dirname, 'fixtures', 'offen26-markdown-ids.txt'), 'utf8').trim().split(/\s+/);
+    assert.equal(ids.length, 39);
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true });
+    const roh = /\*\*|__|(^|[\s(«„“"'’—–-])_[^\s_][^_\n]*_(?=[\s.,;:!?)»“"'’—–-]|$)|(^|[\s(«„“])\*[^\s*][^*\n]*\*(?=[\s.,;:!?)»“]|$)/m;
+    const fehler = [], notiz = {};
+    for (const who of ['learn', 'teach']) {
+      await page.evaluate(w => setPortalAudience(w), who);
+      for (const id of ids) {
+        await page.evaluate(i => openListening(i), id);
+        await page.waitForTimeout(60);
+        const t = await page.evaluate(() => {
+          const m = document.querySelector('#listening-form')?.closest('main, .view, section') || document.body;
+          return { t: m.innerText, notiz: document.querySelectorAll('.learn-note li, .teacher-notes li').length };
+        }).then(r => ((notiz[who + id] = r.notiz), r.t));
+        const hit = roh.exec(t);
+        if (hit) fehler.push(who + ' ' + id + ': „' + t.slice(Math.max(0, hit.index - 20), hit.index + 30).replace(/\n/g, ' ') + '“');
+        else if (!notiz[who + id] && /ecco|modi-frase/.test(id)) fehler.push(who + ' ' + id + ': keine Unterrichtsnotiz geprüft');
+      }
+    }
+    assert.deepEqual(fehler, []);
+    // die drei Stellen sichtbar ausgezeichnet
+    await page.evaluate(() => { setPortalAudience('learn'); openListening('g-it13-remoto-prod-m3'); });
+    await page.waitForTimeout(100);
+    assert.ok(await page.evaluate(() => [...document.querySelectorAll('#listening-form .gap-text i')].some(e => /Divina Commedia/.test(e.textContent))), 'it13-remoto-prod-m3: Divina Commedia kursiv');
+    await page.evaluate(() => openListening('g-ecco1-condizionale-regolare-l1'));
+    await page.waitForTimeout(100);
+    assert.ok(await page.evaluate(() => [...document.querySelectorAll('li i')].some(e => /Al posto tuo/.test(e.textContent))), 'condizionale-regolare-l1: „Al posto tuo …“ kursiv');
     await ctx.close();
   });
 
