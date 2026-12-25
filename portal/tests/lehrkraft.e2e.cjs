@@ -146,11 +146,13 @@ async function step(name, fn) {
   await step('Beamer in der Übung: Lösungen in nummerierten Lücken, kein Widerspruch, keine private Notiz', async () => {
     await p.evaluate(() => openListening('g-ecco1-passato-prossimo-essere-m1'));
     await p.click('#beamer-open');
+    // Build 36 (V1): „Vergleichen“ ersetzt „Lösungen einblenden“; erst verdeckt, „Alle zeigen“ blendet alles ein
     await p.click('.beamer-bar .is-key');
+    await p.click('.beamer-bar [data-bm-alle]');
     await p.waitForTimeout(150);
     const gaps = await p.$$eval('#listening-form input.gap', l => l.slice(0, 2).map(i => [i.previousElementSibling?.textContent, i.placeholder]));
     assert.deepEqual(gaps, [['1', 'è andato'], ['2', 'è venuta']]);
-    assert.equal(await p.textContent('#check-hint'), 'Lösungen sind eingeblendet.');
+    assert.match(await p.textContent('#bm-live'), /Alle 8 Lösungen sind aufgedeckt/);
     assert.equal(await p.evaluate(() => !!document.querySelector('.note-card')?.offsetParent), false);
     await p.hover('.beamer-bar .is-key');
     assert.notEqual(await p.evaluate(() => getComputedStyle(document.querySelector('.beamer-bar .is-key')).backgroundColor), 'rgba(0, 0, 0, 0)');
@@ -287,9 +289,13 @@ async function step(name, fn) {
     assert.equal(await q.evaluate(() => document.documentElement.dataset.theme), 'light', 'Beamer nicht hell');
     assert.equal(await q.getAttribute('.beamer-bar [data-beamer="end"]', 'aria-keyshortcuts'), 'Escape');
     assert.match(await q.getAttribute('.beamer-bar [data-beamer="end"]', 'title'), /Esc/);
+    // Build 36 (F7): „Dunkle Darstellung“ im Menü „…“; Esc schließt erst das Menü, dann den Beamer
+    await q.click('.beamer-bar [data-bm-mehr]');
     await q.click('[data-bm-dark]');
     assert.equal(await q.evaluate(() => document.documentElement.dataset.theme), 'dark');
     await q.click('[data-bm-dark]');
+    await q.keyboard.press('Escape');
+    assert.equal(await q.evaluate(() => document.documentElement.classList.contains('is-beamer')), true, 'Esc schließt erst das Menü');
     await q.keyboard.press('Escape');
     await q.waitForFunction(() => !document.documentElement.classList.contains('is-beamer'));
     assert.equal(await q.evaluate(() => document.documentElement.dataset.theme), 'dark', 'Gerätedarstellung nicht zurück');
@@ -455,7 +461,7 @@ async function step(name, fn) {
     const { ctx: c2, page: q } = await fresh();
     await q.evaluate(() => nav('start'));
     assert.equal(await q.locator('.tdash-quick .tq').count(), 3);
-    assert.deepEqual(await q.$$eval('.tdash-quick .tq b', b => b.map(x => x.textContent)), ['Stunde planen', 'Klasse starten', 'Vertretungsstunde']);
+    assert.deepEqual(await q.$$eval('.tdash-quick .tq b', b => b.map(x => x.textContent)), ['Stunde planen', 'Mit Klasse teilen', 'Vertretungsstunde']);
     assert.equal(await q.locator('.kpi-login').count(), 0, 'zweite Konto-Karte');
     assert.equal(await q.locator('[data-acc-open]').filter({ hasText: 'Anmelden oder registrieren' }).count(), 1);
     assert.equal(await q.locator('.tdc-recent').count(), 0);
@@ -625,7 +631,9 @@ async function step(name, fn) {
       for (const [id, sel] of cases) {
         await q.evaluate(i => openListening(i), id);
         await q.click('#beamer-open');
+        // Build 36 (V1): „Vergleichen“ startet verdeckt; „Alle zeigen“ blendet alle Lösungen ein
         await q.click('.beamer-bar .is-key');
+        await q.click('.beamer-bar [data-bm-alle]');
         await q.waitForTimeout(200);
         const r = await q.evaluate(([i, sel]) => {
           const x = findTask(i), q0 = x.questions[0];
@@ -664,6 +672,7 @@ async function step(name, fn) {
         ixMatchSave(box);
       });
       await q.click('.beamer-bar .is-key');
+      await q.click('.beamer-bar [data-bm-alle]');
       await q.waitForTimeout(200);
       assert.equal(await q.locator('#listening-form .mt-row .bm-soltag').count(), 1, 'falsche Karte ohne Hinweis');
       await q.click('.beamer-bar .is-key');
@@ -783,7 +792,7 @@ async function step(name, fn) {
     await c2.close();
   });
 
-  await step('B13 UI13-10: Beamer 1280×720 – Korrigieren-Leiste einzeilig ≤ 64 px, ohne Bedienhinweise; Tastenkürzel hinter „?“, Esc schließt erst die Hilfe', async () => {
+  await step('B13 UI13-10 + B36: Beamer 1280×720 – keine Korrigieren-Leiste (Vergleichen), Tastenkürzel hinter „…“, Esc schließt erst die Hilfe', async () => {
     const { ctx: c, page: q } = await fresh({ viewport: { width: 1280, height: 720 } });
     for (const id of ['g-daje-202-015', 'g-daje-202-022']) {
       await q.evaluate(id => openListening(id, false), id);
@@ -796,21 +805,19 @@ async function step(name, fn) {
         const f = document.querySelector('#listening-form fieldset.q');
         scrollTo(0, f.getBoundingClientRect().top + scrollY - 200);
       });
+      // Build 36 (V1): am Beamer wird nicht korrigiert – keine Korrigieren-Leiste, stattdessen „Vergleichen“ in der Leiste
       const r = await q.evaluate(() => {
         const cb = document.querySelector('#listening-form .checkbar');
-        const vis = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
-        const b = cb.getBoundingClientRect();
-        const btn = cb.querySelector('[type=submit]').getBoundingClientRect();
-        return { h: Math.round(b.height), hint: vis(cb.querySelector('#check-hint')), kuerzel: vis(cb.querySelector('.ex-kuerzel')), btnInBar: btn.top >= b.top - 1 && btn.bottom <= b.bottom + 1, unten: Math.round(innerHeight - b.bottom) };
+        return { leiste: !!cb && cb.getClientRects().length > 0, vgl: !document.querySelector('.beamer-bar [data-bm-vgl]').hidden };
       });
-      assert.ok(r.h <= 64, id + ': Leiste ' + r.h + ' px');
-      assert.deepEqual([r.hint, r.kuerzel, r.btnInBar], [false, false, true], id + ' ' + JSON.stringify(r));
-      assert.ok(r.unten >= 0, id + ': Leiste ragt aus dem Bild ' + JSON.stringify(r));
-      // Hilfe „?“: dieselben Kürzel, nur für die Lehrkraft
+      assert.deepEqual(r, { leiste: false, vgl: true }, id);
+      // Tastenkürzel hinter „…“: Kürzel der Übung ohne „korrigieren“, dazu Vergleichen
+      await q.click('.beamer-bar [data-bm-mehr]');
       await q.click('.beamer-bar [data-beamer="hilfe"]');
       const t = await q.textContent('#beamer-hilfe');
       assert.match(t, /Tastenkürzel/);
-      assert.match(t, /korrigieren/);
+      assert.doesNotMatch(t, /korrigieren/);
+      assert.match(t, /nächste Lösung aufdecken/);
       assert.match(t, /Esc\s*Beamer beenden/);
       assert.equal(await q.getAttribute('.beamer-bar [data-beamer="hilfe"]', 'aria-expanded'), 'true');
       await q.keyboard.press('Escape');
@@ -953,7 +960,8 @@ async function step(name, fn) {
       assert.equal(r.open, false, `${vp.width}: Merkkasten am Beamer offen`);
       assert.ok(r.q >= 0 && r.q < vp.height * 0.5, `${vp.width}: Aufgabe nicht oben im ersten Bild (${r.q})`);
       assert.ok(r.gap < vp.height - 60, `${vp.width}: erste Lücke nicht im ersten Bild (${r.gap})`);
-      // A+ bis zur vierten Stufe
+      // A+ bis zur vierten Stufe (Build 36: im Menü „…“)
+      await q.click('.beamer-bar [data-bm-mehr]');
       await q.click('.beamer-bar [data-beamer="plus"]');
       assert.ok(await q.evaluate(() => document.querySelector('.beamer-bar [data-beamer="plus"]').disabled), 'keine vierte Stufe');
       await c2.close();
@@ -998,8 +1006,9 @@ async function step(name, fn) {
     await q.click('.kl-hard [data-kl-ex][data-kl-key] >> nth=0');
     await q.waitForSelector('#listening-form');
     await q.waitForTimeout(300);
-    const r = await q.evaluate(() => ({ view, key: teacherKeyVisible, beam: document.documentElement.classList.contains('is-beamer'), sol: document.querySelectorAll('input.bm-sol, .bm-ok').length, back: !!document.querySelector('.beamer-bar [data-kl-back]') }));
-    assert.deepEqual([r.view, r.key, r.beam, r.sol > 0, r.back], ['hoeruebung', true, true, true, true], JSON.stringify(r));
+    // Build 36 (V1): „Lösungen am Beamer“ öffnet „Vergleichen“ mit allen Lösungen aufgedeckt (statt des alten Schlüssels)
+    const r = await q.evaluate(() => ({ view, vgl: !!window.bmVgl.stand() && window.bmVgl.stand().auf.length === window.bmStellen().length, beam: document.documentElement.classList.contains('is-beamer'), sol: document.querySelectorAll('input.bm-sol, .bm-ok').length, back: !!document.querySelector('.beamer-bar [data-kl-back]') }));
+    assert.deepEqual([r.view, r.vgl, r.beam, r.sol > 0, r.back], ['hoeruebung', true, true, true, true], JSON.stringify(r));
     await q.click('.beamer-bar [data-kl-back]');
     await q.waitForSelector('.kl-live.is-beam');
     assert.equal(await q.evaluate(() => teacherKeyVisible), false);
@@ -1344,8 +1353,12 @@ async function step(name, fn) {
     await q.waitForSelector('html.is-beamer #listening-form');
     await q.waitForFunction(() => document.documentElement.classList.contains('bm-key-on'));
     assert.equal(await q.evaluate(() => getComputedStyle(document.querySelector('#listening-form .checkbar')).display), 'none');
-    await q.click('.beamer-bar [data-portal="toggle-key"]');
+    // Build 36 (V1): Vergleichen beenden – am Beamer bleibt die Korrigieren-Leiste trotzdem weg (kein Urteil an der Wand)
+    await q.click('.beamer-bar [data-bm-vgl]');
     await q.waitForFunction(() => !document.documentElement.classList.contains('bm-key-on'));
+    assert.equal(await q.evaluate(() => getComputedStyle(document.querySelector('#listening-form .checkbar')).display), 'none');
+    await q.click('.beamer-bar [data-beamer="end"]');
+    await q.waitForFunction(() => !document.documentElement.classList.contains('is-beamer'));
     assert.notEqual(await q.evaluate(() => getComputedStyle(document.querySelector('#listening-form .checkbar')).display), 'none');
     await c2.close();
   });

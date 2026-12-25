@@ -17957,3 +17957,202 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
 #teaching-print#teaching-print .paper .hb-gc i.hb-gc-p {
   padding: 0;
 }
+
+/* ===== Build 36 · Lehrkraft am Beamer (7k-b36-lehrkraft) =====
+   Vergleichen Stelle für Stelle, Stundenfolge der Mappe, Beamer-Leiste mit Menü „…“, dichteres Beamer-Bild,
+   Wortschatz-Karten am Beamer, Startseite ohne Konto mit Klassensitzungen als Zeile. JS: beamer.js. */
+
+/* --- F7: Beamer-Leiste – höchstens 6 sichtbare Knöpfe, der Rest im Menü „…“ --- */
+html.is-beamer .beamer-bar { align-items: center; max-width: calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+.beamer-bar .bm-mehr { position: relative; display: flex; }
+.beamer-bar [data-bm-mehr] { min-width: 48px; padding: 0 12px; font-size: 1.15rem; line-height: 1; letter-spacing: 0.04em; }
+.beamer-bar [data-bm-mehr][aria-expanded='true'] { background: var(--label); color: var(--canvas); }
+.beamer-bar .bm-mehr-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -6px;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  min-width: 248px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--glass-solid, var(--canvas));
+  border: 0.5px solid var(--hairline);
+  box-shadow: var(--e3, 0 10px 30px -12px rgba(0, 0, 0, 0.35));
+}
+.beamer-bar .bm-mehr-menu[hidden] { display: none; }
+.beamer-bar .bm-mehr-menu > button { justify-content: flex-start; width: 100%; text-align: left; background: transparent; border-radius: 12px; padding: 0 14px; }
+.beamer-bar .bm-mehr-menu > button[hidden] { display: none; }
+.beamer-bar .bm-mehr-menu > button:not(:disabled):hover { background: var(--fill, rgba(127, 127, 127, 0.12)); }
+.beamer-bar .bm-mehr-menu > button[data-bm-dark][aria-pressed='true'] { background: var(--fill, rgba(127, 127, 127, 0.12)); color: var(--label); }
+.beamer-bar .bm-mehr-menu > button[data-bm-dark][aria-pressed='true']::after { content: ' ✓'; }
+.beamer-bar .bm-mehr-menu > button.is-hilfe[aria-expanded='true'] { background: var(--fill, rgba(127, 127, 127, 0.12)); color: var(--label); }
+.beamer-bar .bm-schrift { display: flex; align-items: center; gap: 6px; padding: 2px 2px 6px 14px; margin-bottom: 2px; border-bottom: 0.5px solid var(--hairline); font-weight: 600; color: var(--label-2, var(--label)); }
+.beamer-bar .bm-schrift > span { flex: 1; }
+.beamer-bar .bm-folge { display: inline-flex; align-items: center; gap: 2px; padding: 0 2px; }
+.beamer-bar .bm-folge > button { min-width: 44px; padding: 0; font-size: 1.35rem; line-height: 1; }
+.beamer-bar .bm-folge-n { min-width: 4.2em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.beamer-bar .bm-zahl { margin-left: 6px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.beamer-bar button[data-bm-vgl], .beamer-bar button[data-bm-alle] { white-space: nowrap; }
+html.is-beamer .beamer-bar button[data-bm-vgl][aria-pressed='true'],
+html.is-beamer .beamer-bar button[data-bm-vgl][aria-pressed='true']:hover { background: var(--blue); color: #fff; }
+:root[data-theme='dark'].is-beamer .beamer-bar button[data-bm-vgl][aria-pressed='true'] { background: color-mix(in srgb, var(--blue) 58%, #000); }
+/* Menü oder Hilfe offen: Leiste bleibt sichtbar, auch beim Lesen nach unten */
+html.is-beamer .beamer-bar:has(#bm-mehr-menu:not([hidden]), #beamer-hilfe:not([hidden])) { opacity: 1 !important; transform: none !important; }
+/* iPad hoch (820) und schmale Beamer: Leiste kompakter, Text bleibt ganz */
+@media (max-width: 1000px) {
+  html.is-beamer .beamer-bar { gap: 4px; padding: 5px; }
+  html.is-beamer .beamer-bar > button, html.is-beamer .beamer-bar .bm-mehr > button { padding: 0 11px; }
+  html.is-beamer .beamer-bar .bm-folge-n { min-width: 3.4em; }
+}
+
+/* --- F1/V1: am Beamer kein Korrigieren, kein Ergebnis, keine rote Markierung; Vergleichen Stelle für Stelle --- */
+html.is-beamer #listening-form .checkbar,
+html.is-beamer .lesson-page .result-banner { display: none !important; }
+html.is-beamer.bm-vgl #listening-form fieldset.q:not(.bm-auf) .q-key { display: none !important; }
+html.is-beamer.bm-vgl #listening-form fieldset.q.bm-auf:not(.bm-inline) .q-key { display: block; }
+.bm-cv { display: none; }
+html.is-beamer .bm-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  min-width: 2.6em;
+  min-height: 1.7em;
+  margin: 0 0.15em 0 0.35em;
+  padding: 0 0.5em;
+  border: 2px dashed color-mix(in srgb, var(--label) 30%, transparent);
+  border-radius: 0.5em;
+  background: color-mix(in srgb, var(--label) 7%, var(--canvas));
+  color: color-mix(in srgb, var(--label) 55%, transparent);
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Lücke: Nummer als verdeckte Fläche (ersetzt .bm-gapno, solange die Lösung verdeckt ist) */
+html.is-beamer .bm-cv.is-nr { min-width: 1.55em; min-height: 1.45em; margin: 0 0.3em 0 0; padding: 0 0.3em; font-size: 0.8em; border-radius: 0.38em; border-width: 2px; }
+html.is-beamer .bm-cv.is-nr + .bm-gapno { display: none; }
+html.is-beamer .bm-cv.is-gross { display: flex; width: fit-content; min-width: 7em; min-height: 2.2em; margin: 12px 0 0; padding: 0 1em; font-size: 0.9em; }
+html.is-beamer .bm-cv.is-next { border-style: solid; border-color: var(--blue); color: var(--blue); background: color-mix(in srgb, var(--blue) 9%, var(--canvas)); }
+html.is-beamer .bm-cv:hover { border-color: var(--blue); }
+html.is-beamer .bm-cv:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+/* Körbe und Zuordnen: die Fläche steht rechts in der Zeile des Worts (keine zusätzliche Zeile) */
+html.is-beamer #listening-form :is(.cat-row, .mt-row):has(> .bm-cv) { position: relative; }
+html.is-beamer #listening-form :is(.cat-row, .mt-row) > .bm-cv { position: absolute; top: 10px; right: 12px; margin: 0; }
+html.is-beamer #listening-form .cat-row:has(> .bm-cv) > .cat-text,
+html.is-beamer #listening-form .mt-row:has(> .bm-cv) > .mt-left { padding-right: 3.4em; }
+/* richtig Eingetragenes: leise grün (kein Urteil über die Klasse, nur der Abgleich) */
+html.is-beamer[data-skin] .lesson-page .q input.gap.bm-richtig,
+html.is-beamer .lesson-page .q input.gap.bm-richtig { --gap-rand: var(--green); --gap-linie: var(--green); border-color: var(--green); }
+@media (prefers-reduced-motion: no-preference) {
+  html.is-beamer :is(input.gap.bm-sol, .bm-soltag, .mt-ph.bm-sol-ph, .bm-ok, fieldset.bm-auf .q-key) { animation: bm36-auf 0.22s ease-out; }
+}
+@keyframes bm36-auf { from { opacity: 0.35; } }
+@media (forced-colors: active) {
+  html.is-beamer .bm-cv { border: 2px dashed CanvasText; color: CanvasText; background: Canvas; forced-color-adjust: none; }
+  html.is-beamer .bm-cv.is-next { border: 3px solid Highlight; }
+  html.is-beamer .bm-soltag { border: 1px solid CanvasText; }
+  html.is-beamer input.gap.bm-richtig { border: 2px solid CanvasText; }
+}
+
+/* --- V4: dichteres Beamer-Bild – kleine Titelzeile statt „Aufgaben“ und Fortschrittslinie, ruhiges „Auf Deutsch“ --- */
+.bm-titel { display: none; }
+html.is-beamer .l-tasks > .bm-titel { display: block; width: fit-content; max-width: 100%; margin: 0; font-size: 15px; font-weight: 650; line-height: 1.35; letter-spacing: -0.005em; color: var(--label-2, var(--label)); }
+html.is-beamer .l-tasks:has(> .bm-titel) > :is(.tasks-head, #qsteps, .qsteps) { display: none; }
+html.is-beamer .l-tasks:has(> .bm-titel) { row-gap: 6px; }
+html.is-beamer #listening-form fieldset.q { padding-top: 14px; padding-bottom: 14px; }
+html.is-beamer #listening-form .q-type:not(:has(.q-phase)) { display: none; }
+html.is-beamer #listening-form .q-head { margin-bottom: 6px; align-items: center; }
+html.is-beamer #listening-form .q-help-row { margin: -2px 0 6px; }
+html.is-beamer #listening-form .q-help-row .q-help-btn { font-size: 11.5px; font-weight: 600; color: var(--label-2, var(--label)); text-decoration: none; padding: 1px 8px; border-radius: 999px; background: var(--fill, rgba(127, 127, 127, 0.1)); }
+html.is-beamer #listening-form .q-help-row .q-help-btn:hover { color: var(--label); }
+
+/* --- V2: Mappe – „Am Beamer zeigen“ nur dort, wo es die Beamer-Ansicht gibt --- */
+@media (max-width: 767px) { [data-bm-mappe], .bm-karten-start { display: none !important; } }
+
+/* --- V3: Wortschatz am Beamer – große Karte Italienisch → Deutsch --- */
+dialog.bm-karten {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: calc(16px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+  border: 0;
+  border-radius: 0;
+  background: var(--canvas);
+  color: var(--label);
+  display: none;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+}
+dialog.bm-karten[open] {
+  display: grid;
+  inset: 0 !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  box-sizing: border-box;
+}
+[data-doc-open="vocab"] + .bm-karten-start { margin-left: 10px; }
+dialog.bm-karten > .bmk-in { display: contents; }
+dialog.bm-karten::backdrop { background: var(--canvas); }
+.bm-karten .bmk-kopf { display: flex; align-items: center; gap: 16px; }
+.bm-karten .bmk-kopf h2 { flex: 1; min-width: 0; margin: 0; font-size: clamp(1rem, 2.2vmin, 1.5rem); font-weight: 650; color: var(--label-2, var(--label)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bm-karten .bmk-n { font-size: clamp(1rem, 2.4vmin, 1.6rem); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--label-2, var(--label)); }
+.bm-karten .bmk-ende { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--label); color: var(--canvas); font: inherit; font-weight: 700; cursor: pointer; }
+.bm-karten .bmk-flaeche {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4vmin;
+  min-height: 0;
+  padding: 3vmin 4vmin;
+  border-radius: 28px;
+  background: var(--glass-solid, var(--canvas));
+  border: 1px solid var(--hairline);
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.bm-karten .bmk-flaeche:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 45%, transparent); }
+.bm-karten .bmk-flaeche.is-ende { cursor: default; }
+.bm-karten .bmk-it { margin: 0; font-size: clamp(2.4rem, 10vmin, 8rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.bm-karten .bmk-de { display: grid; gap: 1.6vmin; padding-top: 2.4vmin; border-top: 2px solid var(--hairline); min-width: min(60%, 28ch); }
+.bm-karten .bmk-de[hidden] { display: none; }
+.bm-karten .bmk-de > p { margin: 0; font-size: clamp(1.6rem, 6vmin, 4.6rem); font-weight: 600; line-height: 1.15; color: color-mix(in srgb, var(--green) 70%, var(--label)); overflow-wrap: anywhere; }
+.bm-karten .bmk-de > p.bmk-bsp { font-size: clamp(1.05rem, 3vmin, 2.2rem); font-weight: 500; font-style: italic; color: var(--label-2, var(--label)); }
+.bm-karten .bmk-fertig { margin: 0; font-size: clamp(1.8rem, 6vmin, 4rem); font-weight: 700; }
+.bm-karten .bmk-fuss { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.bm-karten .bmk-fuss .button { min-width: 11em; }
+@media (prefers-reduced-motion: no-preference) {
+  .bm-karten .bmk-de:not([hidden]) { animation: bm36-auf 0.22s ease-out; }
+}
+@media (forced-colors: active) {
+  .bm-karten .bmk-flaeche { border: 2px solid CanvasText; }
+  .bm-karten .bmk-de > p { color: CanvasText; }
+}
+@media print { dialog.bm-karten { display: none !important; } }
+
+/* --- F6: Startseite ohne Konto – Klassensitzungen als Zeile, die Mappe bekommt die Breite --- */
+.tdash-grid .tdc-live.tdc-zeile { grid-column: 1 / -1; grid-row: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-radius: var(--r-lg, 18px); border: 1px solid var(--hairline); background: color-mix(in srgb, var(--glass-solid) 60%, transparent); font-size: 0.92rem; }
+.tdc-zeile .tdc-ico { flex: none; width: 32px; height: 32px; }
+.tdc-zeile > p { flex: 1 1 22em; margin: 0; line-height: 1.4; }
+.tdc-zeile > button.quiet { flex: none; font-weight: 600; }
+.tdc-zeile > .tdc-mehr { flex: 1 1 100%; }
+.tdc-zeile > .tdc-mehr:not([open]) { flex: none; }
+@media (max-width: 560px) { .tdc-zeile .tdc-ico { display: none; } }
+@media (min-width: 1101px) {
+  .tdash-grid.ohne-live .tdc-mappe,
+  .tdash-grid.ohne-live .tdc-cils,
+  .tdash-grid.ohne-live .tdc-own,
+  .tdash-grid.ohne-live .tdc-material { grid-column: span 6; }
+}

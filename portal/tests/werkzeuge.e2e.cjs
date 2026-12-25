@@ -272,7 +272,9 @@ async function step(name, fn) {
     await step('Ziehen in der Beamer-Ansicht (größte Stufe, zusammen mit Textgröße): Schatten und Einfügen stimmen', async () => {
       await z.page.evaluate(() => { save('daje-lehrkraft-ok', true); setPortalAudience('teach'); refreshAudience(); nav('grammatik'); });
       await z.page.evaluate(() => document.getElementById('beamer-open').click());
+      await z.page.click('.beamer-bar [data-bm-mehr]'); // Build 36: Schrift im Menü „…“
       await z.page.click('[data-beamer="plus"]');
+      await z.page.keyboard.press('Escape');
       // Beamer-Stufe gilt auch bei gewählter Textgröße (Build 14: vier Stufen, größte 2,05 bei 1280 px Bildbreite)
       assert.equal(await z.page.evaluate(() => getComputedStyle(document.getElementById('main')).zoom), '2.05');
       await zoomDrag(z.page, 'Beamer');
