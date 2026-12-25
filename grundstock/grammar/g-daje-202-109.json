@@ -96,7 +96,13 @@
     "Giacche fluorescenti dello stesso colore",
     "Portano giacche fluorescenti",
     "Una giacca fluorescente",
-    "Giacche gialle o arancioni"
+    "Giacche gialle o arancioni",
+    "Portano delle giacche fluorescenti",
+    "Delle giacche fluorescenti dello stesso colore",
+    "Portano giacche fluorescenti dello stesso colore",
+    "Giacche fluorescenti gialle o arancioni",
+    "Delle giacche gialle o arancioni",
+    "Giacchette fluorescenti"
    ],
    "promptHelp": "Was tragen Kinder und Erwachsene oft, damit man sie gut sieht?"
   },
@@ -119,7 +125,10 @@
     "Engwicht",
     "L’ambientalista David Engwicht",
     "Un ambientalista, David Engwicht",
-    "L’ha inventato David Engwicht"
+    "L’ha inventato David Engwicht",
+    "L’ha inventata David Engwicht",
+    "È stato David Engwicht",
+    "L’ambientalista australiano David Engwicht"
    ],
    "promptHelp": "Wer hat den Piedibus erfunden?"
   },
@@ -160,7 +169,13 @@
     "A piedi, con i piedi",
     "Significa a piedi",
     "Significa «a piedi»",
-    "«a piedi»"
+    "«a piedi»",
+    "Significa a piedi o con i piedi",
+    "Significa «con i piedi»",
+    "«con i piedi»",
+    "Vuol dire a piedi",
+    "Vuol dire «a piedi»",
+    "A piedi o con i piedi"
    ],
    "promptHelp": "Was bedeutet das lateinische Wort „pedibus“?"
   }

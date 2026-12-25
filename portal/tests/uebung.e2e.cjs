@@ -1969,6 +1969,27 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await ctx.close();
   });
 
+  await step('B27 Quelle: Pakete ohne Lesetext (018/041/121/167/181) zeigen „da Wikipedia, adattato“ im Auftrag, die Quellenzeile mit oldid unter „Quelle und Hinweise“; 084 ohne ergänzte Ortsangaben', async () => {
+    const { ctx, page } = await fresh({ viewport: { width: 393, height: 852 }, touch: true, storage: { 'daje-jahrgang-v1': '{"klasse":8}' } });
+    for (const n of ['018', '041', '121', '167', '181', '084']) {
+      await page.evaluate(id => openListening(id), 'g-daje-202-' + n);
+      await page.waitForTimeout(150);
+      const r = await page.evaluate(() => {
+        const d = document.querySelector('details.listen-sources');
+        d.open = true;
+        const vis = e => !!e && e.getClientRects().length > 0;
+        const prompt = [...document.querySelectorAll('#listening-form .q-prompt, #listening-form h3, .reading h3, h3')].filter(vis).map(e => e.innerText).join(' | ');
+        return { prompt, quelle: d.innerText, link: [...d.querySelectorAll('a')].map(a => a.href).find(h => /oldid=\d+/.test(h)) || '', text: document.body.innerText };
+      });
+      assert.match(r.prompt, /da Wikipedia, adattato/, n + ': Hinweis sichtbar: ' + r.prompt.slice(0, 160));
+      assert.match(r.quelle, /Wikipedia \(it\.wikipedia\.org\), Version \d+/, n + ': Quellenzeile');
+      assert.match(r.quelle, /CC BY-SA 4\.0/, n + ': Lizenz');
+      assert.ok(r.link, n + ': Link mit oldid');
+      if (n === '084') assert.ok(!/Francia|Atlanta, negli Stati Uniti/.test(r.text) && /nel cimitero americano/.test(r.text), '084: Ortsangaben wie in der Voce');
+    }
+    await ctx.close();
+  });
+
   await step('Keine Seiten- oder Konsolenfehler', async () => {
     assert.deepEqual(problems, []);
   });
