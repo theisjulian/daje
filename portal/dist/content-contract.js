@@ -662,15 +662,16 @@
   }
   /* Build 27 (F26-02): „Mehrere Lösungen hinschreiben“ zählt nicht. Wer „in Torino / a Torino“ oder „a o in“ schreibt,
      hat nicht entschieden. Geprüft wird in Wörtern (Akzente, Groß/klein egal): Die gefundene Lösung wird ausgeblendet,
-     der Rest an Trennern zerlegt (/ | ; oder bzw. or immer; „,“ „o“ „oppure“ nur zusammen mit einem Gegenkandidaten).
+     der Rest an Trennern zerlegt (/ | ; oder bzw. immer; „,“ „o“ „oppure“ „or“ nur zusammen mit einem Gegenkandidaten).
      Ein Teil gilt als Gegenkandidat, wenn er
-       – bei / | oder bzw. or: irgendein weiteres Wort enthält (dort schreibt niemand einen italienischen Satz weiter);
+       – bei / | oder bzw.: irgendein weiteres Wort enthält (dort schreibt niemand einen italienischen Satz weiter);
        – sonst genau die Lösung mit einem anderen Wort ist („in Torino“ ↔ „a Torino“), genau die Lösung eines anderen Satzes
          der Aufgabe oder (Ein-Wort-Lösungen) ein Wort aus den Lösungen der anderen Sätze („a o in“).
      Ein Kontrast mit „non …“ („non abita a Lecce, abita a Torino“) bleibt richtig. Dazu ein Längendeckel: deutlich länger
-     als Lösung und Mustersatz → nicht automatisch richtig („zu lang – bitte nur eine Lösung“). */
-  const SC_STRONG = new Set(['/', '|', ';', 'oder', 'bzw', 'or']);
-  const SC_WEAK = new Set([',', 'o', 'oppure']);
+     als Lösung und Mustersatz UND ein Trenner → nicht automatisch richtig („zu lang – bitte nur eine Lösung“; Build 28). */
+  /* Build 28 (R28-03): englisch „or“ wie „o“ – nur mit Gegenkandidat („more or less“, „or so“ bleiben richtig) */
+  const SC_STRONG = new Set(['/', '|', ';', 'oder', 'bzw']);
+  const SC_WEAK = new Set([',', 'o', 'oppure', 'or']);
   const scToks = x =>
     normAnswer(x)
       .normalize('NFD')
@@ -747,12 +748,17 @@
     }
     return false;
   }
+  /* Build 28 (R28-02): Länge allein lehnt nie ab – ein langer, richtiger Satz („Luca abita a Torino con la sua famiglia
+     e il suo cane.“) bleibt richtig. „Zu lang“ nur, wenn zusätzlich ein Trenner (/ | ; oder bzw.) im Rest steht, der nicht
+     schon zur Lösung gehört. */
   function scTooLong(it, given) {
     const keyLen = Math.max(0, ...(it.acceptedAnswers || []).map(a => normAnswer(a).length));
     // Satzanfang mit abgeschrieben („She is not afraid of dying because …“) ist erlaubt: nur der Teil nach → – = ?
     const stem = normAnswer(String(it.start || '').split(/[→–=?]/).pop().replace(/\([^)]*\)/g, ' ').replace(/…|\.\.\./g, ' ')).length;
     const cap = Math.max(2 * keyLen + 25, normAnswer(it.modelAnswer || '').length + 25, stem + keyLen + 25);
-    return normAnswer(given).length > cap;
+    if (normAnswer(given).length <= cap) return false;
+    const own = new Set([...(it.acceptedAnswers || []), it.modelAnswer || ''].flatMap(scToks).filter(t => SC_STRONG.has(t)));
+    return scToks(given).some(t => SC_STRONG.has(t) && !own.has(t));
   }
   function completionCheck(it, given, q) {
     const umf = !!(it.reject || it.require || it.hint);
