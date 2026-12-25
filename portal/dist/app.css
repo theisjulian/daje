@@ -18560,3 +18560,7 @@ html.is-beamer .lesson-page .q .gap-text.gc-liste.bm-2sp { columns: 2; column-ga
   html.is-beamer .lesson-page .q input.gap.bm-richtig:not(.cell),
   html.is-beamer .lesson-page .q input.gap.bm-sol:not(.cell) { --gap-rand: CanvasText; --gap-linie: CanvasText; --gap-d: 3px; }
 }
+
+/* Hotfix (CI, Chromium 161): lange Chips im Übungskopf (z. B. Lernjahr · Kapitel) schrumpfen bei „sehr groß“, ihr Text lief aber
+   über den Chip hinaus und erzeugte 2 px seitliches Scrollen. Text bleibt im Chip, abgeschnitten mit „…“ (voller Text im title). */
+:is(.lesson-chips, .lcard-chips, .lcard-meta, .gr-stufe-zeile) > :is(.lvl, .chip-plain, .chip-solid, .flag) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
