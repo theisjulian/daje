@@ -1394,6 +1394,36 @@ Test: `portal/tests/korrektur25.test.cjs` (in `npm test`), dazu Schritt „Wortk
 - **Offen:** fachliche Freigabe; scoreAnswer bewertet Lücken einzeln – in 038 würde „C“ in Platz 5 und 6 zugleich zählen (benutzte Chips werden nur
   ausgegraut, Tippen bleibt möglich); 195 g9 „restaurato“ (nur über Weltwissen ausschließbar) bleibt.
 
+### 7k-b26-offen · Build 26: offene Punkte aus 7k-b24-doppelt und 7k-b25-korrektur (25.12.2026)
+Test: `portal/tests/offen26.test.cjs` (in `npm test`), dazu in `tests/uebung.e2e.cjs` die Schritte „B26“ (393×852; einzeln mit `NUR="B26"`).
+- **Wortkasten: benutztes Wort gesperrt.** Ein eingesetztes Wort ist `aria-disabled` (grau, durchgestrichen, `cursor: not-allowed`) und
+  reagiert weder auf Antippen noch auf Ziehen noch im Handy-Blatt; es wird frei, sobald es aus der Lücke entfernt wird. Steht ein Wort
+  mehrfach im Kasten (Lösungen + Zusatzwörter, `data-ix-n`), ist es erst nach so vielen Einsätzen gesperrt; „più volte/mehrmals“-Kästen
+  (`data-reuse`) sperren nie. Der Zustand wird schon beim Aufbau gesetzt (gespeicherte Antworten). Ordnen-Aufgaben (`ordering`, Zuordnen)
+  verschieben Karten ohnehin und brauchten keine Änderung. Selbst tippen bleibt möglich.
+- **Wertung Ordnen mit Buchstaben** (`singleUseGaps` in `content-contract.js`): Sind alle Lösungen einzelne Großbuchstaben und die ersten
+  Lösungen verschieden (10 Pakete: 202-126, 202-175, b1b2-001, -038, -051, -067, -083, -162, -187, -196) oder ist `singleUse: true` gesetzt
+  (neu im Vertrag), zählt jede Antwort nur so oft, wie sie unter den ersten Lösungen steht – bei Buchstaben einmal, die erste richtige Stelle.
+  038 „C“ in Platz 5 und 6 → 9/10, Platz 6 rot. `assessAnswer`, `scoreAnswer` und die Markierung je Lücke nutzen dieselbe Funktion.
+  Normale Wortkästen sind unverändert.
+- **\*\*fett\*\*/\*kursiv\***: Lückentexte (`gap_fill`) laufen jetzt wie `gap_choice` über `gapHTML` (erst escapen, dann auszeichnen) – App,
+  Druckblatt und Hörblatt; außerdem die deutsche Anweisung bei „Anweisungen: Deutsch“, Unterrichtsnotizen („Zum Einstieg“) und das
+  Lösungsblatt im Druck. Browser-Durchlauf aller Pakete mit Sternchen (Lehrkraft, geprüft): danach keine wörtlichen ** mehr (vorher:
+  it11-remoto-m1/-l2 im Lückentext, ecco2-infinito-verbi-* in der Notiz). Daten blieben unverändert. Deckt auch QA-Runde 26 F26-03
+  (`noteList`: „_Al posto tuo …_“, 37 Pakete) und F26-04 (gap_fill, it11-remoto-m1, it13-remoto-prod-m3 „_Divina Commedia_“) ab:
+  Schritt „B26 Markdown“ öffnet alle 39 gemeldeten Pakete (`tests/fixtures/offen26-markdown-ids.txt`) als Lernende und Lehrkraft und
+  findet keine wörtlichen `**`, `__`, `_…_`, `*…*` (mit `esc` statt `rich` in `noteList` schlägt er fehl – gegengeprüft).
+- **Kl. 8 ↔ 9: OFFEN-Liste 14 → 0** (`rest23.test.cjs`). Je Gruppe wurde eine Seite ersetzt, so dass kein Paar mehr gemeinsame Sätze hat:
+  084 + 121 „Capsula del tempo“, 018 „Biblioteca Salaborsa“/„Sala Borsa“, 041 „Bottega“, 181 (Aufgabe 1) „Cartapesta“, 167 „Steve Wozniak“
+  (alle Kl. 8, nach Wikipedia vereinfacht: presente/passato prossimo, Worthilfen, Wortschatzprofil 5–8 %, 041 14 % mit Lösungswörtern),
+  109 (Kl. 9) „Piedibus“ mit zehn neuen Leseaufgaben (IDs q1r1–q1r10 wie bisher). 166 (Modalverben, Dialog im Kulturzentrum) hat jetzt
+  keinen Lesetext mehr, sondern zehn eigene Einzelsituationen – ein echter Dialog im Kl.-8-Profil war nicht zu finden. IDs, Aufgabentypen und
+  Grammatikschwerpunkte bleiben; Titel nennen das neue Thema; alle `reviewStatus: unchecked`. Quellen: `uebergabe/QUELLEN-LIZENZEN.md`, Build 26;
+  Klartext der Abschnitte in `portal/tests/fixtures/offen26-quellen.json` (Test: jede Zahl und jeder Name des Textes steht in der Quelle;
+  Ortsangaben wie „in Francia“, „negli Stati Uniti“ und „Verrocchio“ statt der Schreibung „Verocchio“ sind benannt).
+- **Offen:** fachliche Freigabe der 8 Pakete; im Handy-Blatt lässt sich ein gesperrtes Wort nicht direkt umsetzen (erst die andere Lücke mit
+  einem anderen Wort füllen oder „Selbst schreiben“); `werkzeuge/gpt_import.py` würde die 202-Pakete bei einem Neuimport überschreiben.
+
 ### 7k-b27-darstellung · Build 27: Darstellung – Gestaltungsstufen ergänzt, Lückenliste als Spalte, Stopp bei Weblink/Hörkatalog/Fortschritt (25.12.2026)
 Grundlage: `runde26/darstellung.md` (D26-01 … D26-25). CSS nur im Block „Build 27 · Darstellung“ am Ende von `app.css`; keine alte Regel gelöscht.
 Texte: `werkzeuge/i18n/rows_b27darstellung.py`. Test: Schritte „Darstellung B27 …“ in `portal/tests/gestaltung.e2e.cjs`.

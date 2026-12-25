@@ -1176,7 +1176,8 @@ function printTeaching(solutions) {
   sheet.innerHTML = `<div class="print-controls"><button class="button secondary" data-portal="close-print">Zurück zur Hörübung</button><button class="button primary" data-portal="do-print">Drucken / als PDF speichern</button></div><header><b>theisapps · daje</b><span>${solutions ? 'Lösungsschlüssel' : 'Aufgabenblatt'}</span></header><h1>${esc(x.title)}</h1><p>${portalLang(x.language)} · ${x.level}</p>${!solutions ? '<p>Name: ______________________________ &nbsp; Datum: ______________</p>' : ''}${x.media.type === 'speech' ? '<p class="print-demo">Demo mit synthetischer Browserstimme; keine authentische Aufnahme.</p>' : ''}<ol>${x.questions
     .map(q => {
       const answer = solutionText(q);
-      return `<li><h3>${esc(q.prompt)}</h3>${solutions ? `<p><b>${esc(answer)}</b></p><p>${esc(q.explanation)}</p>${q.type === 'short_answer' ? `<p>Weitere hinterlegte Varianten: ${esc(q.acceptedAnswers.join(' / '))}</p>` : ''}` : printBody(q)}</li>`;
+      // Build 26: **fett**/*kursiv* auch im Druckblatt auszeichnen (rich escapt zuerst)
+      return `<li><h3>${rich(q.prompt)}</h3>${solutions ? `<p><b>${esc(answer)}</b></p><p>${rich(q.explanation || '')}</p>${q.type === 'short_answer' ? `<p>Weitere hinterlegte Varianten: ${esc(q.acceptedAnswers.join(' / '))}</p>` : ''}` : printBody(q)}</li>`;
     })
     .join(
       ''

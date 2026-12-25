@@ -466,7 +466,8 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   assert.equal(validatePackage(base).value.reading.origin, 'own', 'origin „own“ bleibt erhalten');
   const falsch = JSON.parse(JSON.stringify(base)); falsch.reading.origin = 'echt';
   assert.equal(validatePackage(falsch).ok, false, 'unbekannte Herkunft abgelehnt');
-  assert.ok(eigen >= 70 && echt >= 30, 'Zählung eigen ' + eigen + ' / echt ' + echt);
+  // Build 26: weitere eigene Texte durch echte ersetzt (202-084, -109) – Untergrenze für „eigen“ gesenkt, echte Texte nehmen zu
+  assert.ok(eigen >= 60 && echt >= 100, 'Zählung eigen ' + eigen + ' / echt ' + echt);
   console.log('Lesetexte: ' + echt + ' echte (Quelle + Lizenz), ' + eigen + ' als „Übungstext (eigener Text)“ gekennzeichnet; ' + ERSETZT13.length + ' in Build 13 ersetzt passed.');
 }
 // Build 14 (D14-01): Umformungen werten das Geübte – „domani“ bleibt stehen bzw. Passiv ohne „da“ ist nicht mehr „richtig“.

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-109",
- "title": "Il messaggio della responsabile",
+ "title": "Il piedibus: a scuola a piedi",
  "language": "it",
  "level": "A2",
- "description": "Leggere, collegare e riformulare · Il messaggio della responsabile · livello medio.",
+ "description": "Leggere, collegare e riformulare · Il piedibus: a scuola a piedi · livello medio.",
  "topics": [
   "Leggere, collegare e riformulare",
   "Grammatik"
@@ -14,13 +14,26 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Fragen, Lösungen und Worthilfen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Piedibus“, Wikipedia (it.wikipedia.org), Version 151063880 vom 9. Juni 2026: https://it.wikipedia.org/w/index.php?title=Piedibus&oldid=151063880, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Piedibus&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung, „Storia“ (David Engwicht, Australien 1992; Dänemark in den 1990er-Jahren; Großbritannien 1998; Italien 2001 in Missaglia und Calolziocorte), „Caratteristiche“, „Finalità“ und „Nome“; gekürzt, einfachere Sätze (presente, passato prossimo, imperfetto). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 26: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "url": "https://it.wikipedia.org/w/index.php?title=Piedibus&oldid=151063880",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Piedibus&oldid=151063880",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Piedibus",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-06-09"
+   }
   }
  ],
  "estimatedMinutes": 15,
  "catalog": {
-  "origin": "own",
+  "origin": "textbook",
   "cefr": "A2",
   "foreignLanguageNo": 3,
   "textbook": {
@@ -46,112 +59,115 @@
   {
    "id": "q1r1",
    "type": "open_answer",
-   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nPerché Silvia è uscita prima?",
-   "modelAnswer": "Perché l’hanno chiamata dalla scuola.",
-   "lines": 3,
-   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Warum ist Silvia früher gegangen?"
+   "prompt": "Leggi il testo e rispondi alle domande. Puoi usare parole tue.\nChe cos’è il piedibus e come funziona?",
+   "promptHelp": "Lies den Text und beantworte die Fragen. Du kannst eigene Worte verwenden. Was ist der Piedibus und wie funktioniert er?",
+   "modelAnswer": "È un modo di andare a scuola a piedi, in gruppo. Funziona come uno scuolabus, con linee, fermate e orari: i bambini aspettano alla fermata e camminano fino a scuola con alcuni adulti.",
+   "lines": 3
   },
   {
    "id": "q1r2",
    "type": "true_false",
-   "prompt": "Rocco deve appendere subito i cartelloni.",
+   "prompt": "Il piedibus è nato in Italia.",
    "answer": false,
-   "evidence": "non appenderli ancora",
-   "promptHelp": "Richtig oder falsch? Rocco soll die Plakate sofort aufhängen.",
-   "explanation": "Falso. Nel testo: «non appenderli ancora». Deve metterli vicino alla parete."
+   "evidence": "L’idea è nata in Australia nel 1992",
+   "promptHelp": "Richtig oder falsch? Der Piedibus ist in Italien entstanden.",
+   "explanation": "Falso. Nel testo: «L’idea è nata in Australia nel 1992». In Italia è arrivato nel 2001."
   },
   {
    "id": "q1r3",
    "type": "short_answer",
-   "prompt": "Dove sono le forbici nuove?",
+   "prompt": "In che anno sono nati i primi piedibus in Italia?",
    "acceptedAnswers": [
-    "Nella scatola blu",
-    "Scatola blu",
-    "La scatola blu",
-    "Sono nella scatola blu"
+    "2001",
+    "Nel 2001",
+    "Sono nati nel 2001"
    ],
-   "modelAnswer": "Nella scatola blu.",
-   "promptHelp": "Wo ist die neue Schere?"
+   "modelAnswer": "Nel 2001.",
+   "promptHelp": "In welchem Jahr sind die ersten Piedibus in Italien entstanden?"
   },
   {
    "id": "q1r4",
    "type": "short_answer",
-   "prompt": "Dove lavorerà il gruppo di Emma?",
+   "prompt": "Che cosa portano spesso bambini e adulti per essere visti bene?",
+   "modelAnswer": "Giacche fluorescenti dello stesso colore.",
    "acceptedAnswers": [
-    "Vicino alla finestra",
-    "Accanto alla finestra",
-    "Alla finestra",
-    "Lavorerà vicino alla finestra"
+    "Giacche fluorescenti",
+    "Delle giacche fluorescenti",
+    "Giacche fluorescenti dello stesso colore",
+    "Portano giacche fluorescenti",
+    "Una giacca fluorescente",
+    "Giacche gialle o arancioni"
    ],
-   "modelAnswer": "Vicino alla finestra.",
-   "promptHelp": "Wo wird Emmas Gruppe arbeiten?"
+   "promptHelp": "Was tragen Kinder und Erwachsene oft, damit man sie gut sieht?"
   },
   {
    "id": "q1r5",
    "type": "true_false",
-   "prompt": "Rocco deve spostare la pianta.",
+   "prompt": "Per il piedibus le famiglie pagano un biglietto.",
    "answer": false,
-   "evidence": "Non spostare la pianta",
-   "promptHelp": "Richtig oder falsch? Rocco soll die Pflanze umstellen.",
-   "explanation": "Falso. Nel testo: «Non spostare la pianta». Lì riceve più luce."
+   "evidence": "Il servizio è sempre gratuito",
+   "promptHelp": "Richtig oder falsch? Für den Piedibus zahlen die Familien eine Fahrkarte.",
+   "explanation": "Falso. Nel testo: «Il servizio è sempre gratuito». Lo organizzano comuni, scuole o associazioni."
   },
   {
    "id": "q1r6",
    "type": "short_answer",
-   "prompt": "Quali libri deve scegliere Rocco?",
+   "prompt": "Chi ha inventato il piedibus?",
+   "modelAnswer": "L’ambientalista David Engwicht.",
    "acceptedAnswers": [
-    "Quelli con le immagini grandi",
-    "I libri con le immagini grandi",
-    "Con le immagini grandi",
-    "Libri con immagini grandi",
-    "Quelli con immagini grandi",
-    "I libri con immagini grandi"
+    "David Engwicht",
+    "Engwicht",
+    "L’ambientalista David Engwicht",
+    "Un ambientalista, David Engwicht",
+    "L’ha inventato David Engwicht"
    ],
-   "modelAnswer": "Quelli con le immagini grandi.",
-   "promptHelp": "Welche Bücher soll Rocco auswählen?"
+   "promptHelp": "Wer hat den Piedibus erfunden?"
   },
   {
    "id": "q1r7",
    "type": "open_answer",
-   "prompt": "Quando deve scrivere a Silvia?",
-   "promptHelp": "Wann soll Rocco Silvia schreiben?",
-   "modelAnswer": "Se c’è un problema urgente.",
+   "prompt": "Perché il piedibus è importante per i genitori?",
+   "promptHelp": "Warum ist der Piedibus für die Eltern wichtig?",
+   "modelAnswer": "Per la sicurezza: i figli vanno a scuola in compagnia e qualcuno li controlla.",
    "lines": 3
   },
   {
    "id": "q1r8",
    "type": "true_false",
-   "prompt": "È indispensabile finire tutto.",
-   "answer": false,
-   "evidence": "non preoccuparti se non finite tutto",
-   "promptHelp": "Richtig oder falsch? Es ist unbedingt nötig, alles fertig zu machen.",
-   "explanation": "Falso. Nel testo: «non preoccuparti se non finite tutto». Per Silvia conta che tutti partecipino."
+   "prompt": "Secondo gli insegnanti, il piedibus protegge i bambini anche dal bullismo.",
+   "answer": true,
+   "evidence": "li protegge anche dal bullismo",
+   "promptHelp": "Richtig oder falsch? Nach Meinung der Lehrkräfte schützt der Piedibus die Kinder auch vor Mobbing.",
+   "explanation": "Vero. Nel testo: «il piedibus aiuta i bambini a stare insieme e li protegge anche dal bullismo»."
   },
   {
    "id": "q1r9",
    "type": "open_answer",
-   "prompt": "Che cosa deve fare con gli strumenti alla fine?",
-   "promptHelp": "Was soll Rocco am Ende mit den Werkzeugen machen?",
-   "modelAnswer": "Raccoglierli, contarli e riporli nella scatola.",
+   "prompt": "Qual era lo scopo del progetto all’inizio? E che cosa dicono le associazioni ambientaliste?",
+   "promptHelp": "Was war am Anfang das Ziel des Projekts? Und was sagen die Umweltverbände?",
+   "modelAnswer": "All’inizio il progetto voleva far muovere i bambini e combattere l’obesità infantile. Le associazioni ambientaliste ricordano che ci sono meno auto davanti alle scuole.",
    "lines": 3
   },
   {
    "id": "q1r10",
    "type": "short_answer",
-   "prompt": "Dove deve lasciare la chiave?",
+   "prompt": "Che cosa significa la parola latina «pedibus»?",
+   "modelAnswer": "A piedi (con i piedi).",
    "acceptedAnswers": [
-    "Alla reception",
-    "In reception",
-    "La deve lasciare alla reception",
-    "Deve lasciarla alla reception"
+    "A piedi",
+    "Con i piedi",
+    "A piedi (con i piedi)",
+    "A piedi, con i piedi",
+    "Significa a piedi",
+    "Significa «a piedi»",
+    "«a piedi»"
    ],
-   "modelAnswer": "Alla reception.",
-   "promptHelp": "Wo soll Rocco den Schlüssel abgeben?"
+   "promptHelp": "Was bedeutet das lateinische Wort „pedibus“?"
   }
  ],
  "reading": {
-  "text": "Ciao Rocco, sono uscita prima del previsto perché mi hanno chiamata dalla scuola. Ti lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: prendili e mettili vicino alla parete, ma non appenderli ancora. La colla è nell’armadio; usala soltanto sui fogli di prova. Ho comprato nuove forbici: le trovi nella scatola blu. Controllale prima di distribuirle. Se arriva Emma, dille che il suo gruppo lavorerà vicino alla finestra. Ho già telefonato a suo padre e gli ho spiegato l’orario.\nPer favore, prepara i tavoli e lascia libero il passaggio. Non spostare la pianta: ieri l’ho sistemata lì perché riceve più luce. I libri li ho messi sullo scaffale; scegli quelli con le immagini grandi e portali al gruppo. Se qualcuno ti chiede un foglio, dagli quelli nel primo cassetto. Ricordati di fare una pausa e non preoccuparti se non finite tutto. Mi interessa che tutti partecipino. Scrivimi soltanto se c’è un problema urgente; altrimenti ci sentiamo quando torno. Alla fine raccogli gli strumenti, contali e riponili nella scatola. Chiudi le finestre, spegni le luci e lascia la chiave alla reception. Grazie per il tuo aiuto, Silvia.\n\n**Parole utili:** i cartelloni = die Plakate · appenderli = sie aufhängen · le forbici = die Schere · la scatola = die Schachtel · il cassetto = die Schublade · non preoccuparti = mach dir keine Sorgen · riponili = räum sie weg · spegni = mach aus · urgente = dringend · altrimenti = sonst · soltanto = nur",
-  "origin": "own"
+  "title": "Il piedibus (da Wikipedia, adattato)",
+  "text": "Il piedibus, o pedibus, è un modo di andare a scuola a piedi, pensato per gli alunni delle elementari e delle medie. Funziona come uno scuolabus: ci sono linee, fermate e orari. Invece di prendere l’autobus, i bambini aspettano alla fermata più vicina a casa e poi camminano fino a scuola in gruppo, con alcuni adulti che li accompagnano. Dopo la scuola fanno lo stesso percorso al contrario e tornano a casa.\n\nL’idea è nata in Australia nel 1992: l’ha inventata l’ambientalista David Engwicht. In inglese si chiama «walking bus», cioè «autobus a piedi». In Europa il piedibus è arrivato negli anni Novanta, prima in Danimarca; in Gran Bretagna il primo è partito nel 1998. In Italia i primi piedibus sono nati nel 2001 in due comuni della provincia di Lecco, Missaglia e Calolziocorte.\n\nLe fermate hanno cartelli speciali. Gli accompagnatori sono di solito volontari: come su un vero autobus ci sono un «autista» e un «controllore». Bambini e adulti portano spesso giacche fluorescenti dello stesso colore, per esempio gialle o arancioni, così tutti li vedono bene. Spesso la polizia locale controlla gli attraversamenti delle strade. Il servizio è sempre gratuito: lo organizzano comuni, scuole o associazioni di genitori e di volontari.\n\nAll’inizio il progetto voleva soprattutto far muovere i bambini e combattere l’obesità infantile. Poi sono arrivati altri motivi. Per i genitori è importante la sicurezza: i figli vanno a scuola in compagnia e qualcuno li controlla. Le associazioni ambientaliste ricordano che con il piedibus ci sono meno auto davanti alle scuole. Secondo gli insegnanti, il piedibus aiuta i bambini a stare insieme e li protegge anche dal bullismo.\n\nIl nome «pedibus» viene dal latino e significa «a piedi», «con i piedi». È nato in analogia con «omnibus», una parola latina che significa «per tutti»: da «omnibus» viene la parola «bus».\n\n**Parole utili:** gli alunni = die Schülerinnen und Schüler · lo scuolabus = der Schulbus · la fermata = die Haltestelle · al contrario = in umgekehrter Richtung · accompagnare = begleiten · l’ambientalista = der Umweltschützer, die Umweltschützerin · i cartelli = die Schilder · gli accompagnatori = die Begleiter · l’autista = der Fahrer · i volontari = die Ehrenamtlichen · il controllore = der Kontrolleur · fluorescenti = leuchtend (Warn-) · la polizia locale = die Ortspolizei · gli attraversamenti = die Übergänge · gratuito = kostenlos · le associazioni = die Vereine · muovere = bewegen · combattere = bekämpfen · l’obesità infantile = das Übergewicht bei Kindern · la sicurezza = die Sicherheit · in compagnia = gemeinsam · il bullismo = das Mobbing · in analogia con = nach dem Vorbild von"
  },
  "reviewStatus": "unchecked"
 }

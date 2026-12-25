@@ -15951,6 +15951,12 @@ html.is-beamer { scroll-padding-top: 76px; }
 :root[data-skin] .lesson-page .word-bank.is-buchstaben.is-streifen { flex-wrap: wrap; overflow-x: visible; }
 .lesson-page .word-bank.is-buchstaben .wb-chip { min-width: 44px; padding: 0 12px; font-weight: 600; }
 
+/* ===== Build 26 · offen: benutzte Wörter im Wortkasten gesperrt ===== */
+.word-bank .wb-chip[aria-disabled='true'],
+.ix-blatt .blatt-wort[aria-disabled='true'] { cursor: not-allowed; pointer-events: auto; }
+.word-bank .wb-chip[aria-disabled='true']:hover,
+.ix-blatt .blatt-wort[aria-disabled='true']:hover { transform: none; box-shadow: none; }
+
 /* ===== Build 27 · Darstellung (7k-b27-darstellung, D26-01 … D26-25 aus runde26/darstellung.md) =====
    1. Gestaltungsstufen ergänzt (Chip, Knopfhöhen, Kartenabstand, drei Schattenstufen) und auf die sichtbarsten Bausteine
       gelegt: Knöpfe, kleine Chips (Niveau/Stufe/Meta/Hinweis), Karten, Überzeilen, Fußzeile. Kein Umbau alter Blöcke.
@@ -16155,4 +16161,11 @@ html.is-beamer #main { padding-top: 64px; }
 /* --- D26-25: ausgewähltes Segment in den Einstellungen im Dunkelmodus deutlich --- */
 @media (prefers-contrast: no-preference) {
   :root[data-theme='dark'] .settings-dialog .pills .pill[aria-pressed='true'] { background: rgb(255 255 255 / 0.16); color: color-mix(in srgb, var(--blue) 45%, white); }
+}
+
+/* --- K27 (Nachtrag Koordination): 393 px mit Maus/Trackpad – Tastenkürzel nicht in der einzeiligen Korrigieren-Leiste,
+       die Hauptaktion wird nie schmaler als ihr Text („Korrigieren“ war links abgeschnitten, g-daje-202-018) --- */
+@media (max-width: 699px) {
+  :root[data-skin] .lesson-page #listening-form > .checkbar .ex-kuerzel { display: none !important; }
+  :root[data-skin] .lesson-page #listening-form > :is(.checkbar, .focus-nav) > .button { flex-shrink: 0; min-width: max-content; }
 }

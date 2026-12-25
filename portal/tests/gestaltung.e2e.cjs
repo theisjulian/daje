@@ -1216,6 +1216,26 @@ async function step(name, fn) {
     await ctx.close();
   });
 
+  await step('Darstellung B27 (K27): Korrigieren-Leiste – Hauptaktion nie abgeschnitten (393 Maus, 393/375 App, sehr große Schrift; g-daje-202-018, 003, 012)', async () => {
+    for (const [w, h, app, gross] of [[393, 852, ''], [393, 852, 'hoch'], [375, 667, 'hoch'], [375, 667, 'hoch', 1]]) {
+      const { ctx, page } = await open({ app: app || undefined, viewport: { width: w, height: h } });
+      if (gross) await page.evaluate(() => (document.documentElement.dataset.textsize = 'sehrgross'));
+      for (const id of ['g-daje-202-018', 'g-daje-202-003', 'g-daje-202-012']) {
+        await oeffne(page, id);
+        await page.evaluate(() => document.querySelector('#listening-form fieldset.q').scrollIntoView({ block: 'start' }));
+        await page.waitForTimeout(150);
+        const r = await page.evaluate(() => {
+          const b = document.querySelector('#listening-form > .checkbar [type=submit]');
+          const br = b.getBoundingClientRect();
+          return { clip: b.scrollWidth > b.clientWidth + 1, l: br.left, r: br.right, vw: innerWidth, kz: [...document.querySelectorAll('#listening-form > .checkbar .ex-kuerzel')].some(k => k.checkVisibility()) };
+        });
+        assert.ok(!r.clip && r.l >= 0 && r.r <= r.vw + 0.5, `${w}${app ? ' App' : ''}${gross ? ' groß' : ''} ${id}: Knopf abgeschnitten ${JSON.stringify(r)}`);
+        assert.ok(!r.kz, `${w} ${id}: Tastenkürzel in der schmalen Leiste`);
+      }
+      await ctx.close();
+    }
+  });
+
   await step('Darstellung B27: kein waagerechtes Scrollen auf den geänderten Seiten (393 App, 820, 1180, 1440)', async () => {
     for (const [w, h, app] of [[393, 852, 'hoch'], [820, 1180], [1180, 820], [1440, 900]]) {
       const { ctx, page } = await open({ app, viewport: { width: w, height: h } });

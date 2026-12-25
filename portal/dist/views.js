@@ -954,8 +954,8 @@ function gapListe(text) {
   return lines.length >= 3 && lines.filter(l => /\[\[[a-z0-9-]+\]\][\s.,;:!?…)]*$/.test(l)).length >= 0.6 * lines.length;
 }
 /* Build 27 (D26-02): Listenform Zeile für Zeile in <span class="gl"> – CSS stellt die Felder bündig rechts in eine Spalte
-   (wie eine iOS-Tabelle) statt an wechselnde x-Positionen im Fließtext. Leere Zeilen fallen weg. */
-const gapZeilen = html => html.split('\n').filter(l => l.trim()).map(l => `<span class="gl">${l}</span>`).join('');
+   (wie eine iOS-Tabelle) statt an wechselnde x-Positionen im Fließtext. Leere Zeilen fallen weg. Zeilenende: <br> (rich, Build 26) oder \n. */
+const gapZeilen = html => html.split(/<br>|\n/).filter(l => l.trim()).map(l => `<span class="gl">${l}</span>`).join('');
 function gapHTML(text, fn) {
   // Lücken erst durch Platzhalter ersetzen, damit Auszeichnungen auch über eine Lücke hinweg reichen dürfen
   const parts = [];
@@ -982,7 +982,7 @@ function printBody(q) {
         .map(it => `□ ${rich(it.text)}`)
         .join('<br>')}</p><p>Reihenfolge: ____ ____ ____</p>`;
     case 'gap_fill':
-      return `<p>${esc(q.text).replace(GAP_MARK, '________')}</p>`;
+      return `<p>${gapHTML(q.text, () => '________')}</p>`;
     default:
       return '<div class="print-lines"></div>';
   }
@@ -1551,6 +1551,7 @@ function questionHTML(x, q, index, state) {
     // Build 12 (FD-01): Wörter am Satzanfang stehen im Kasten klein (sonst verraten Großbuchstaben Lösung und Ablenker);
     // Eigennamen und Abkürzungen bleiben groß (ixKlein). Bewertung unverändert (ohne Groß-/Kleinschreibung).
     const bankMap = new Map();
+    const bankN = new Map(); // Build 26: wie oft ein Wort im Kasten vorkommt (Lösungen + Zusatzwörter) – so oft darf es eingesetzt werden
     // Build 25 (N25-14): Ordnen mit Buchstaben (nur einzelne Großbuchstaben A–J) – Chips groß wie die Abschnitte, Zeile bricht um
     const bankAll = q.wordBank ? [...q.gaps.map(g => g.acceptedAnswers[0]), ...(q.extraWords || [])] : [];
     const buchstaben = bankAll.length > 1 && bankAll.every(w => /^\p{Lu}$/u.test(w));
@@ -1558,6 +1559,7 @@ function questionHTML(x, q, index, state) {
       bankAll.forEach(w0 => {
         const w = buchstaben ? w0 : ixKlein(w0, x);
         const k = w.toLocaleLowerCase();
+        bankN.set(k, (bankN.get(k) || 0) + 1);
         if (!bankMap.has(k) || (bankMap.get(k) !== k && w === k)) bankMap.set(k, w);
       });
     const bank = [...bankMap.values()].sort((a, b) => a.localeCompare(b));
@@ -1568,24 +1570,24 @@ function questionHTML(x, q, index, state) {
     const qAns = q.gaps.flatMap(g => g.acceptedAnswers);
     const qCh = bankCh || gapCh(qAns);
     const qShort = !bank.length && gapSize(qAns) === 3;
+    const gapUnits = TheisContent.singleUseGaps?.(q) ? TheisContent.scoreAnswer(q, JSON.stringify(parts)).units : null;
     const gap = (id, n, satz) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
-      const ok = sameAnswer(g.acceptedAnswers, val);
+      // Build 26: bei Ordnen mit Buchstaben zählt ein Buchstabe nur an einer Stelle (wie scoreAnswer)
+      const ok = gapUnits ? !!gapUnits[id] : sameAnswer(g.acceptedAnswers, val);
       return `${gapNo(n, ok)}<input class="gap${qShort ? ' gap-short' : ''}${mark(ok)}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}"${satz ? ' data-satz' : ''} value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${qCh}" lang="${x.language}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Lücke ${n}">`;
     };
-    let n = 0;
-    let html = '';
-    let last = 0;
-    for (const m of q.text.matchAll(GAP_MARK)) {
-      const before = q.text.slice(0, m.index).replace(GAP_MARK, 'x');
-      html += esc(q.text.slice(last, m.index)) + gap(m[1], ++n, SATZ_ANFANG.test(before));
-      last = m.index + m[0].length;
-    }
+    // Build 26: Lückentext mit **fett**/*kursiv* (gapHTML: erst escapen, dann auszeichnen) statt wörtlicher Sternchen
+    const satzAnf = {};
+    for (const m of q.text.matchAll(GAP_MARK)) satzAnf[m[1]] = SATZ_ANFANG.test(q.text.slice(0, m.index).replace(GAP_MARK, 'x').replace(/\*/g, ''));
+    const html = gapHTML(q.text, (id, n) => gap(id, n, satzAnf[id]));
     const liste = gapListe(q.text);
     // Build 12 (FD-11): „Alcune parole si usano più volte“ – benutzte Wörter nicht ausgrauen
+    // Build 26 (B24-offen): benutzte Wörter sind gesperrt (nicht nur grau), bis sie aus der Lücke entfernt werden
+    const usedVals = q.gaps.map(g => (ownPart(parts, g.id) ? ixNorm(parts[g.id]) : '')).filter(Boolean);
     const reuse = q.reuse === true || /più volte|mehrmals|mehrfach|more than once|plusieurs fois/i.test(`${q.prompt} ${q.promptHelp || ''}`);
-    field = `${bank.length ? `<p class="q-hint ix-hint-breit">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><p class="q-hint ix-hint-schmal">Tippe auf eine Lücke und wähle das Wort. Du kannst auch selbst schreiben.</p><div class="word-bank${buchstaben ? ' is-buchstaben' : ''}"${reuse ? ' data-reuse' : ''} lang="${x.language}">${bank.map(w => `<button type="button" class="wb-chip" data-ix-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}<p class="gap-text${liste ? ' is-liste' : ''}" lang="${x.language}">${liste ? gapZeilen(html + esc(q.text.slice(last))) : html + esc(q.text.slice(last))}</p>`;
+    field = `${bank.length ? `<p class="q-hint ix-hint-breit">Tippe ein Wort an oder ziehe es in die Lücke. Du kannst auch selbst schreiben.</p><p class="q-hint ix-hint-schmal">Tippe auf eine Lücke und wähle das Wort. Du kannst auch selbst schreiben.</p><div class="word-bank${buchstaben ? ' is-buchstaben' : ''}"${reuse ? ' data-reuse' : ''} lang="${x.language}">${bank.map(w => { const nW = bankN.get(w.toLocaleLowerCase()) || 1; const used = !reuse && usedVals.filter(v => v === ixNorm(w)).length >= nW; return `<button type="button" class="wb-chip${used ? ' is-used' : ''}" data-ix-word="${esc(w)}" data-ix-n="${nW}"${used ? ' aria-disabled="true"' : ''}>${esc(w)}</button>`; }).join('')}</div>` : ''}<p class="gap-text${liste ? ' is-liste' : ''}" lang="${x.language}">${liste ? gapZeilen(html) : html}</p>`;
   } else if (q.type === 'true_false_ng')
     field = option('true', 'Richtig') + option('false', 'Falsch') + option('not_given', 'Nicht im Text');
   else if (q.type === 'word_select') {
@@ -1692,7 +1694,7 @@ function questionHTML(x, q, index, state) {
   // als Hauptanweisung da, die italienische klein darunter (kein „Auf Deutsch“-Knopf mehr nötig).
   const deFirst = !!q.promptHelp && typeof instrPref !== 'undefined' && instrPref === 'de';
   const promptHTML = deFirst
-    ? `<div class="q-prompt" lang="de">${esc(q.promptHelp)}</div><div class="q-prompt-ziel" lang="${esc(x.language)}">${rich(prompt)}</div>`
+    ? `<div class="q-prompt" lang="de">${rich(q.promptHelp)}</div><div class="q-prompt-ziel" lang="${esc(x.language)}">${rich(prompt)}</div>`
     : `<div class="q-prompt">${promptWahlHTML(prompt)}</div>`;
   // Build 15 (L15-10): Sprachmittlung – der Auftrag steht auf dem iPhone schon ganz oben (auftragHTML). In der Aufgabe
   // dann nur ein kurzer Verweis „Auftrag oben · 70–100 Wörter“; wo die Karte fehlt (iPad/Laptop mit Textspalte), bleibt der
@@ -2172,7 +2174,8 @@ function seriesSwitcher(x) {
     .join('')}</div></nav>`;
 }
 function noteList(h, a) {
-  return a && a.length ? `${h ? `<h4>${h}</h4>` : ''}<ul>${a.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
+  // Build 26: **fett** in Unterrichtsnotizen (z. B. „**a** – **di** – **ohne**“) wie im übrigen Text auszeichnen (rich escapt zuerst)
+  return a && a.length ? `${h ? `<h4>${h}</h4>` : ''}<ul>${a.map(i => `<li>${rich(i)}</li>`).join('')}</ul>` : '';
 }
 function teacherNotesHTML(x) {
   const t = x.teacherNotes;

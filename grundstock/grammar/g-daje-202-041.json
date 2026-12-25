@@ -14,13 +14,26 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben, Lösungen, Zusatzwörter und Worthilfen: eigene (daje). Text: siehe nächste Quelle.",
    "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Bottega“, Wikipedia (it.wikipedia.org), Version 147983311 vom 17. November 2025: https://it.wikipedia.org/w/index.php?title=Bottega&oldid=147983311, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Bottega&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung, „Evoluzione storica“ und „Italia“ (Legge Regionale 22 ottobre 2008, n. 53, „Bottega Scuola“); „GDO“ als „i supermercati“ vereinfacht; „Verrocchio“ wie im Linkziel (Text: „Verocchio“); gekürzt, einfachere Sätze im presente und passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 26: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "url": "https://it.wikipedia.org/w/index.php?title=Bottega&oldid=147983311",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Bottega&oldid=147983311",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Bottega",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2025-11-17"
+   }
   }
  ],
  "estimatedMinutes": 15,
  "catalog": {
-  "origin": "own",
+  "origin": "textbook",
   "cefr": "A1",
   "foreignLanguageNo": 3,
   "textbook": {
@@ -46,58 +59,60 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "La [[g1]] si chiama Miriam Riva e costruisce piccoli [[g2]] di legno. È nata in una [[g3]] di pianura, dove i suoi [[g4]] hanno ancora oggi un [[g5]]. Da bambina ha passato molte ore a guardare le persone che lavorano con le mani. Dopo la scuola ha seguito un [[g6]] di [[g7]] e ha cercato un impiego in un laboratorio. Ha cominciato preparando scatole e cornici; poi ha imparato a riparare mobili. Nel suo primo anno ha fatto molti errori, ma ha chiesto consigli e ha continuato a esercitarsi. Alcuni anni dopo ha aperto una bottega con due colleghi. Oggi il gruppo progetta oggetti per biblioteche e scuole. Miriam dice che un buon prodotto deve essere utile, resistente e facile da riparare. Non vuole produrre grandi quantità: preferisce conoscere chi usa gli oggetti. La bottega organizza anche incontri per ragazzi. Durante gli incontri, Miriam mostra come nasce un progetto e spiega perché sceglie un materiale invece di un altro. Ha ricevuto inviti da diverse scuole e ha raccontato il suo percorso agli studenti. Adesso prepara un nuovo laboratorio dedicato agli oggetti che durano nel tempo.",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono. Attenzione: singolare o plurale?\nParole utili: gli artigiani = die Handwerker · gli apprendisti = die Lehrlinge · il Rinascimento = die Renaissance · il maestro = der Meister · sviluppare il talento = das Talent entwickeln · le fasi = die Schritte · la disciplina = das Fach · le basi = die Grundlagen · l’Ottocento = das 19. Jahrhundert · è cresciuta = ist gewachsen · la salumeria = das Wurst- und Feinkostgeschäft · il falegname = der Schreiner · scomparire, scomparse = verschwinden, verschwunden · i calzolai = die Schuster · i sarti = die Schneider",
+   "text": "Una [[g1]] è un piccolo negozio sulla strada. Spesso accanto al negozio c’è un [[g2]]: qui gli artigiani lavorano le [[g3]]. La parola «bottega» indica anche il luogo di lavoro di un [[g4]] e dei suoi apprendisti.\nNel Rinascimento molte famiglie hanno mandato i loro [[g5]] «a bottega» da un maestro d’arte: così i ragazzi hanno potuto sviluppare il loro talento. Leonardo da Vinci e Botticelli, per esempio, sono andati a bottega dal Verrocchio, Michelangelo dal Ghirlandaio. Nella bottega i giovani artisti hanno studiato e hanno imparato tutte le fasi del lavoro. Ognuno ha scelto poi una disciplina, ma per tutti è stato importante imparare le basi del [[g6]].\nDall’Ottocento l’industria è cresciuta e le botteghe sono cambiate: alcune sono diventate soprattutto negozi, altre soprattutto laboratori. Per questo oggi chiamiamo «bottega» sia una salumeria sia il laboratorio di un falegname. Dopo la seconda guerra mondiale, con l’industria e i supermercati, quasi tutte le botteghe sono scomparse. Nelle città italiane di oggi restano soprattutto le botteghe di piccoli artigiani, come [[g7]], calzolai e sarti. Nel 2008 la Regione Toscana ha creato con una legge la «Bottega Scuola»: qui un maestro artigiano insegna ai giovani tecniche che oggi rischiano di scomparire.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "protagonista"
+      "bottega"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "oggetti"
+      "laboratorio"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "città"
+      "merci"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "genitori"
+      "artista"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "negozio"
+      "figli"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "corso"
+      "disegno"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "disegno"
+      "fornai"
      ]
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achtung: Einzahl oder Mehrzahl?",
    "extraWords": [
-    "corsi",
-    "genitore"
-   ]
+    "botteghe",
+    "artisti"
+   ],
+   "explanation": "Guarda l’articolo e le parole vicine: «Una bottega» e «un artista» sono al singolare; «le merci», «i loro figli» sono al plurale. «botteghe» e «artisti» non servono: nel testo c’è sempre «una» o «un».",
+   "explanationHelp": "Achte auf den Artikel und die Wörter daneben: „Una bottega“, „un artista“ (Einzahl), „le merci“, „i loro figli“ (Mehrzahl)."
   }
  ],
  "reviewStatus": "unchecked"

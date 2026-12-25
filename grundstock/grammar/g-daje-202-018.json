@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-018",
- "title": "Una visita a Bologna",
+ "title": "Una visita a Bologna: la Biblioteca Salaborsa",
  "language": "it",
  "level": "A1",
- "description": "Gli aggettivi e la loro posizione · Una visita a Bologna · livello medio.",
+ "description": "Gli aggettivi e la loro posizione · Una visita a Bologna: la Biblioteca Salaborsa · livello medio.",
  "topics": [
   "Gli aggettivi e la loro posizione",
   "Grammatik"
@@ -14,19 +14,39 @@
  "sources": [
   {
    "kind": "own",
-   "citation": "Eigene Übung (daje).",
+   "citation": "Aufgaben, Lösungen, Zusatzwörter und Worthilfen: eigene (daje). Text: siehe nächste Quellen.",
    "rights": "own"
   },
   {
    "kind": "external",
-   "citation": "Sachangaben nach: Biblioteca Salaborsa (Comune di Bologna): Storia & missione. bibliotecasalaborsa.it, abgerufen am 22.12.2026. Eigener Text, Rahmenhandlung frei erfunden.",
-   "url": "https://www.bibliotecasalaborsa.it/documents/storia",
-   "rights": "cleared"
+   "citation": "Text nach: Voce „Biblioteca Salaborsa“, Wikipedia (it.wikipedia.org), Version 151904474 vom 4. August 2026: https://it.wikipedia.org/w/index.php?title=Biblioteca_Salaborsa&oldid=151904474, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Biblioteca_Salaborsa&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung, „Storia“ (Eröffnung 12. Dezember 2001), „Descrizione“, „Statistiche“ (2019) und „Patrimonio“ (255.000 Bände, 55.000 für Kinder und Jugendliche, Freihand); gekürzt, einfachere Sätze im presente und passato prossimo; zusammengeführt mit der Voce „Sala Borsa“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz. Build 26: ersetzt einen eigenen Übungstext, der auch in einer anderen Klasse stand.",
+   "url": "https://it.wikipedia.org/w/index.php?title=Biblioteca_Salaborsa&oldid=151904474",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Biblioteca_Salaborsa&oldid=151904474",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Biblioteca Salaborsa",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-08-04"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Sala Borsa“, Wikipedia (it.wikipedia.org), Version 153786691 vom 12. Dezember 2026: https://it.wikipedia.org/w/index.php?title=Sala_Borsa&oldid=153786691, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Sala_Borsa&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung und „Storia“: durchsichtiger Boden mit Funden aus Felsina und Bononia, Fundamente eines öffentlichen Gebäudes, botanischer Garten Aldrovandis (1568), neue Sala Borsa aus Gusseisen und Glas (1883–1886), Sporthalle der Virtus nach dem Krieg; gekürzt, einfachere Sätze im presente und passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz.",
+   "url": "https://it.wikipedia.org/w/index.php?title=Sala_Borsa&oldid=153786691",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Sala_Borsa&oldid=153786691",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Sala Borsa",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-12"
+   }
   }
  ],
  "estimatedMinutes": 10,
  "catalog": {
-  "origin": "own",
+  "origin": "textbook",
   "textbook": {
    "series": "Corso daje",
    "volume": "1",
@@ -52,83 +72,84 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
-   "text": "Cara Bea, oggi ti scrivo da Bologna. Ho una [[g1]] notizia: questa mattina ho visitato Salaborsa. È una biblioteca dentro Palazzo d’Accursio, vicino a Piazza Maggiore. La biblioteca ha aperto nel dicembre del 2001. Nella Piazza Coperta c’è un pavimento di vetro: sotto si vedono tracce della storia della città. È uno spazio [[g2]] perché permette di osservare insieme una biblioteca [[g3]] e resti del passato. Qui si trovano libri, giornali, riviste e altri materiali.\nQueste informazioni vengono dal sito della biblioteca; il [[g4]] itinerario, invece, è un progetto [[g5]] per la classe. Noi arriviamo in treno, lasciamo le borse in albergo e raggiungiamo il centro a piedi. Due compagni cercano una guida della città; una compagna prepara domande per il gruppo. Dopo la visita facciamo una pausa in una piazza [[g6]]. Io porto una [[g7]] macchina fotografica, ma [[g8]] di fare fotografie dentro gli edifici chiedo sempre se è possibile. Nel pomeriggio ognuno sceglie un dettaglio da disegnare. Il [[g9]] disegno rappresenta una [[g10]] finestra; i tuoi amici preferiscono le porte antiche. Domani raccogliamo tutti i lavori in un unico quaderno. Un saluto dal nostro gruppo!",
+   "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono. Attenzione alla forma (maschile o femminile, singolare o plurale) e al posto dell’aggettivo.\nParole utili: lo scaffale = das Regal · il pavimento = der Fußboden · i resti = die Überreste · le fondazioni = die Fundamente · gli audiolibri = die Hörbücher · i fumetti = die Comics · ognuno = jeder · la piazza coperta = der überdachte Platz · gli archeologi = die Archäologen · l’orto botanico = der botanische Garten · la ghisa = das Gusseisen · il vetro = das Glas · la seconda guerra mondiale = der Zweite Weltkrieg · il palazzetto dello sport = die Sporthalle · la pallacanestro = der Basketball",
+   "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achte auf die Form (männlich oder weiblich, Einzahl oder Mehrzahl) und auf die Stellung des Adjektivs.",
+   "text": "La Biblioteca Salaborsa è una biblioteca [[g1]] di Bologna. Ha aperto il 12 dicembre 2001 nella Sala Borsa, una parte di Palazzo d’Accursio, in Piazza Nettuno. È una [[g2]] biblioteca [[g3]] e multimediale: qui ci sono libri, audiolibri, giornali, fumetti, riviste, mappe, video e DVD. Oggi ha più di 255.000 libri, e 55.000 sono per bambini e ragazzi. Tutti i libri sono su scaffali [[g4]]: ognuno li può prendere da solo. Nel 2019 più di 1.200.000 persone hanno visitato la biblioteca.\nLa biblioteca ha una grande piazza coperta. Qui il pavimento è [[g5]]: sotto si vedono i resti di città [[g6]], la Felsina degli Etruschi e la Bononia dei Romani. In questo posto gli archeologi hanno trovato le fondazioni di un grande edificio [[g7]] romano.\nIl palazzo ha una lunga storia. Nel 1568 Ulisse Aldrovandi ha trasformato il giardino [[g8]] in un orto botanico, con piante di tutti i continenti. Tra il 1883 e il 1886, al posto dell’[[g9]] giardino, hanno costruito la [[g10]] Sala Borsa: una sala di ghisa e vetro, molto innovativa per quel tempo. Dopo la seconda guerra mondiale la piazza coperta è diventata anche un palazzetto dello sport: qui ha giocato a pallacanestro la Virtus Bologna.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "bella",
-      "grande"
+      "pubblica",
+      "moderna"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "interessante"
+      "grande",
+      "nuova"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "moderna"
+      "moderna",
+      "pubblica"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "nostro",
-      "mio"
+      "aperti"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "comune"
+      "trasparente"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "tranquilla"
+      "antiche"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "piccola",
-      "grande",
-      "bella"
+      "pubblico"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "prima"
+      "interno",
+      "antico"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "mio",
-      "nostro"
+      "antico",
+      "interno"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "grande",
-      "bella",
-      "piccola"
+      "nuova",
+      "grande"
      ]
     }
    ],
    "wordBank": true,
    "extraWords": [
-    "mie",
-    "piccole"
-   ]
+    "trasparenti",
+    "interna"
+   ],
+   "explanation": "L’aggettivo si accorda con il nome: «scaffali aperti», «città antiche», «edificio pubblico». Di solito sta dopo il nome; alcuni aggettivi brevi e frequenti come grande, nuovo, antico stanno spesso prima: «una grande biblioteca», «la nuova Sala Borsa», «dell’antico giardino».",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen („scaffali aperti“, „città antiche“). Meist steht es nach dem Nomen; einige kurze, häufige Adjektive wie grande, nuovo, antico stehen oft davor."
   }
  ],
  "reviewStatus": "unchecked"
