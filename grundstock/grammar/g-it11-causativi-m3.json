@@ -46,7 +46,7 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine. Situazione: sei dal parrucchiere. Non ti tagli i capelli da solo, li taglia lui.",
+   "prompt": "Metti le parole in ordine. Situazione: sei dal parrucchiere. Non ti tagli i capelli tu, te li taglia il parrucchiere.",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
    "type": "ordering",
    "items": [
@@ -90,13 +90,13 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine. Situazione: vorresti fare un viaggio da sola, ma i tuoi genitori non te lo permettono.",
+   "prompt": "Metti le parole in ordine. Situazione: Sara vorrebbe fare un viaggio da sola, ma i suoi genitori non glielo permettono.",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
    "type": "ordering",
    "items": [
     {
      "id": "i1",
-     "text": "I miei genitori"
+     "text": "I suoi genitori"
     },
     {
      "id": "i2",
@@ -104,7 +104,7 @@
     },
     {
      "id": "i3",
-     "text": "mi"
+     "text": "la"
     },
     {
      "id": "i4",

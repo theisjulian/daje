@@ -91,7 +91,7 @@ perdiamo
 l’autobus,
 andiamo
 a piedi.
-?ordnen | Metti le parole in ordine. Situazione: un amico pensa di restare in Irlanda. Fai una previsione sul suo inglese. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: un amico pensa di restare in Irlanda. Fai una previsione: come sarà il suo inglese? || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
 Se
 resti
 in Irlanda,

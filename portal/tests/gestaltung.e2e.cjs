@@ -555,7 +555,8 @@ async function step(name, fn) {
       scrollTo(0, 0);
       await new Promise(r => setTimeout(r, 50));
       const bar = document.querySelector('.beamer-bar').getBoundingClientRect();
-      const back = document.querySelector('#main .back, #main [data-portal="back"], #main .crumb, #main a, #main button').getBoundingClientRect();
+      // Build 40 (P2-2): am Beamer ist der Zurück-Link ausgeblendet – geprüft wird das erste sichtbare Bedienelement
+      const back = [...document.querySelectorAll('#main .back, #main [data-portal="back"], #main .crumb, #main a, #main button')].find(e => e.checkVisibility()).getBoundingClientRect();
       return { bar: bar.bottom, back: back.top };
     });
     assert.ok(r.back >= r.bar, `Zurück-Link (${r.back}) unter der Beamer-Leiste (${r.bar})`);

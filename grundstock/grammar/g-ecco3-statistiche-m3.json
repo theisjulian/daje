@@ -95,7 +95,7 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine. Il sondaggio dice: Ferragosto – 10 % degli intervistati. È poco!",
+   "prompt": "Metti le parole in ordine. Il sondaggio dice: Ferragosto – 10 % degli intervistati. È poco!",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.",
    "type": "ordering",
    "items": [

@@ -818,7 +818,7 @@ async function step(name, fn) {
       assert.match(t, /Tastenkürzel/);
       assert.doesNotMatch(t, /korrigieren/);
       assert.match(t, /nächste Lösung aufdecken/);
-      assert.match(t, /Esc\s*Beamer beenden/);
+      assert.match(t, /Esc\s*einen Schritt zurück, zuletzt Beamer beenden/);
       assert.equal(await q.getAttribute('.beamer-bar [data-beamer="hilfe"]', 'aria-expanded'), 'true');
       await q.keyboard.press('Escape');
       assert.deepEqual(await q.evaluate(() => [document.getElementById('beamer-hilfe').hidden, document.documentElement.classList.contains('is-beamer')]), [true, true]);
@@ -912,8 +912,8 @@ async function step(name, fn) {
       window.__mockApply = true;
       if (m) m.split(';').filter(Boolean).forEach(x => new Function(x)());
       klTeach = c;
-      view = 'sitzung';
-      render();
+      // Build 40 (P2-6): wie in der App über nav() (Verlaufseintrag der Sitzung), nicht view/render von Hand
+      nav('sitzung');
     }, more || '');
     await q.waitForSelector('.kl-live .kl-hard');
   };

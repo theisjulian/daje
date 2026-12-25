@@ -1973,3 +1973,62 @@ Rot/Grün (Systemfarben; Nummern und Rückmeldung zeigen falsch/richtig).
 Lehrkraft-Modus mit Gegenprobe als Lernende, Kontrast am Beamer (zwei Größen) und am iPhone nach dem Korrigieren, Listen am Beamer
 (zwei Größen, Vergleichen), Start (820/1180/1440, mit Konto), Mappe (1920/1440/1180/820), Word-Export.
 Bildschirmfotos vorher/nachher: Sitzungsordner `runde39/vorher`, `runde39/nachher`.
+
+### 7k-b40-nachpruefung · Build 40: Nachprüfung von Build 39 – Beamer-Tastatur, Vollbild, Presenter, Sätze ergänzen, Inhalt, Druck (25.12.2026)
+
+Grundlage: unabhängige Nachprüfung `runde40/nachpruefung.md` (3 × P1, 8 × P2, 8 × P3). Alle behoben außer P3-8 (offene Frage an den Inhaber).
+
+**P1-1 Tastatur am Beamer (`beamer.js`, Keydown).** Läuft das Vergleichen, gehören Leertaste, → und ← dem Aufdecken – auch mit Fokus auf
+einem Knopf der Leiste, im Menü „…“ oder auf einem Deckel (`frei = !knopf || (an && (inLeiste || deckelFokus …))`); Eingabe löst Knöpfe
+weiter aus (Eingabe auf „Vergleichen“ beendet). Ohne laufendes Vergleichen bleiben Knöpfe Knöpfe (Leertaste auf „…“ öffnet das Menü).
+Fokusführung: „Vergleichen“ per Tastatur bzw. V aus der Leiste → Fokus auf die nächste verdeckte Stelle (`fokusInsBild`, mit zweitem
+Versuch nach zwei Frames, weil `shell.js` den Deckel umhängt); nach dem Aufdecken eines fokussierten Deckels → nächster Deckel
+(`fokusWeiter`); „A“/„Alle zeigen“ → Fokus auf „Vergleichen“; Esc auf einem Deckel → Fokus auf „Vergleichen“; Esc im Menü → Fokus auf „…“.
+Gehaltenes Esc (`e.repeat`) wird überall ignoriert.
+
+**P1-2 Vollbild und Esc (`shell.js`).** Im Vollbild nimmt der Browser das erste Esc. Deshalb:
+- Chrome/Edge: nach `requestFullscreen` `navigator.keyboard.lock(['Escape'])` → Esc kommt bei der Seite an, die Esc-Reihenfolge gilt auch
+  im Vollbild: Menü → Hilfe → Vergleichen → Beamer beenden („einen Schritt zurück, zuletzt Beamer beenden“).
+- Andere Browser (oder langes Esc): endet das Vollbild, nimmt `onFs` genau **einen** Schritt zurück (Hilfe zu / `bmSchrittZurueck()`:
+  Menü zu, sonst Vergleichen beenden) und der Beamer läuft **im Fenster** weiter; ist nichts offen, endet der Beamer wie bisher. Kam
+  im selben Moment ein Esc bei der Seite an (< 700 ms bzw. gedrückt), hat der Keydown den Schritt schon genommen → kein zweiter.
+- Neuer Menüpunkt „…“ → **„Vollbild“** (`data-beamer="vollbild"`, `aria-pressed`, nur bei feinem Zeiger und verfügbarer API) holt das
+  Vollbild zurück oder verlässt es. Wortschatz-Karten im Vollbild sperren Esc ebenso.
+- Nicht am echten Gerät geprüft (nur Headless-Chromium 159/161 und Simulation): Verhalten von Safari/Firefox beim Vollbild-Esc.
+
+**P1-3 Sätze ergänzen (173 Pakete) am Beamer.** Je Zeile (`.sc-row textarea[data-part]`) eine Stelle (Art `satz`), Zeilen nummeriert
+(`.bm-gapno` in `.sc-start`), Deckel an der Zeile, Lösung (`modelAnswer` bzw. erste akzeptierte Antwort) als grüner Platzhalter **in der
+Zeile**; eingetragen und falsch: „→ Lösung“ unter der Zeile. Der Lösungsblock am Ende bleibt am Beamer verborgen.
+
+**P2-1 Presenter allein (Bild↓/Bild↑).** Bild↓: läuft kein Vergleichen und hat die Übung Stellen → Vergleichen starten und Lösung 1 zeigen;
+dann je Druck die nächste Lösung; nach der letzten → nächste Übung der Mappe (ohne Mappe: Ansage „Alle n Lösungen sind aufgedeckt.“).
+Bild↑: letzte Lösung verdecken, davor vorige Übung – eine schon verglichene Übung erscheint dann **ganz aufgedeckt** (wie „zurück“ in
+Folien). N/P und ‹ › springen weiter direkt zwischen den Übungen. Tastenkürzel-Hilfe erklärt es je nach Lage.
+
+**P2-2** Hörübungen am Beamer ohne „Arbeitsfassung … Redaktion“ und „← Alle Hörübungen“ (`.draftbar`, `.back-link` am Beamer aus).
+**P2-3** Unsichtbare Leiste auf Touch-Geräten: `pointer-events: none` (nur `hover: none`); ein Tipp in ihren Bereich holt sie zurück und
+wird verschluckt (löst weder „Beamer beenden“ noch darunter etwas aus). Beim programmierten Sprung zur Aufgabe bleibt sie sichtbar (`bmSprung`).
+**P2-4** Ordnen: Lösung als fertiger Satz (`window.dajeOrdSatz`, aus `hbSatz`), auch im Lösungsschlüssel der Lehrkraft.
+**P2-5** Hoher Kontrast: aufgedeckte Lösung in `CanvasText`, fett, Rand `CanvasText` (vorher GrayText = im Emulator Dunkelrot).
+**P2-6** `verlauf.js`: zwei kurz nacheinander geschlossene Dialoge lösen nur ein `history.back()` aus (`dialogBack` synchron gesetzt,
+im popstate ggf. Dialog-Eintrag neu angelegt). `lehrkraft.e2e` B15 (L15-02/L15-10) danach 5 × grün; `dash()` im Test nutzt `nav()`.
+**P2-7/P3-6 Inhalt** (`anno4/mezzi1.txt`, `mezzi2.txt`, `anno3/unita1/2/4.txt`, neu gebaut): Sara statt „tu … da sola“, Luca statt
+„mi … sarei tornato“, „Parla Anna“ bei einer weiteren Ich-Aufgabe mit fester Endung; Aufträge als ganze Sätze („Riscrivi con andare +
+participio e metti le parole in ordine.“, „Riscrivi in forma implicita e metti le parti in ordine.“), „finiscono le vacanze, ma tu e la tua
+famiglia vorreste …“, „Fai una previsione: come sarà il suo inglese?“, „10 % … È poco“ mit geschützten Leerzeichen.
+Nebenbei: doppelte Zeile „In 11ª classe gerundio composto …“ in der Regel von `g-it11-implicite-*` (mezzi2.txt) entfernt (im Druck sichtbar).
+**P2-8** Auswahl-Lücke: Nummer und Deckel stehen **vor** der Wahl in einer nicht umbrechenden Klammer `.bm-wahl-paar`.
+**P3-1** Kategorisieren am Beamer: eine kompakte Zeile je Wort (Subgrid: Wort · Korb-Chips · Deckel), bei 1920 × 1080 etwa 7 Wörter je Bild (vorher 3), 20 Wörter auf ≤ 3 statt 7 Bildschirmen.
+**P3-2** Wortschatz-Endkarte: nur ein „Beenden“, Bild↓/→ = „Noch n“; nach der letzten Runde „Neu mischen“.
+**P3-3** Neu laden am Beamer: Beamer (ohne Vollbild, das braucht eine Geste) und Stundenfolge laufen weiter (`sessionStorage`
+`daje-beamer-lauf-v1`, `daje-beamer-folge-v1`, nur dieser Tab; nach „Beamer beenden“ gelöscht). Keine localStorage-Schlüssel geändert.
+**P3-4** Tastenkürzel: „⌘/Strg ↵ Vergleichen aus einem Feld heraus“. **P3-5** Druck Ordnen: gemeinsamer Auftragsanfang nur in der ersten
+Zeile (`hbSaetze`, `hbHead`). **P3-7** Lange korrigierte Eingabe endet sichtbar mit „…“ (statt hart abgeschnitten).
+**P3-8 offen:** Wortschatztest „test-de“ (DE vorgegeben, IT schreiben) – unverändert, Entscheidung des Inhabers.
+
+**i18n:** `werkzeuge/i18n/rows_b40.py` (7 Zeilen). **Tests:** `portal/tests/nachpruefung40.e2e.cjs` (22 Schritte; `pruefen.py --browser`,
+`npm run test:nachpruefung40`, CI-Workflow); `beamer36.e2e` V2 an Bild↓-Ablauf angepasst; `korrektur22.test`/`nacharbeit39.test` an
+neue Aufträge; `gestaltung.e2e` B10 misst das erste sichtbare Bedienelement (Zurück-Link am Beamer aus).
+Nebenbei (Chromium 161): Startseite ohne Konto bei 820 px – „Mehr dazu“ rutschte in der Zeile „Klassensitzungen“ in eine zweite Reihe
+(`beamer36` F6 schlug unter 161 schon vor Build 40 fehl); Text darf schmaler beginnen (`flex: 1 1 15em`).
+Bildschirmfotos: Sitzungsordner `runde40/umsetzung`.

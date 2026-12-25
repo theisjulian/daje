@@ -99,7 +99,7 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine. Situazione: un amico pensa di restare in Irlanda. Fai una previsione sul suo inglese.",
+   "prompt": "Metti le parole in ordine. Situazione: un amico pensa di restare in Irlanda. Fai una previsione: come sarà il suo inglese?",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
    "type": "ordering",
    "items": [

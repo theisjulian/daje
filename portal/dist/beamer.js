@@ -142,12 +142,16 @@
       else if (q.type === 'gap_choice') fs.querySelectorAll('.gc[data-part]').forEach(g => (q.gaps || []).some(z => z.id === g.dataset.part) && add(g.dataset.part, g, 'wahl'));
       else if (q.type === 'matching') fs.querySelectorAll('.mt-slot[data-ix-slot]').forEach(s => (q.pairs || []).some(z => z.id === s.dataset.ixSlot) && add(s.dataset.ixSlot, s, 'paar'));
       else if (q.type === 'categorize' || q.type === 'speaker_match') fs.querySelectorAll('[data-cat-item]').forEach(r => (q.items || []).some(z => z.id === r.dataset.catItem) && add(r.dataset.catItem, r, 'korb'));
+      // Build 40 (P1-3): Sätze ergänzen – jede Zeile eine Stelle, die Lösung steht in ihrer Zeile (nicht als Block am Ende)
+      else if (q.type === 'sentence_completion') fs.querySelectorAll('.sc-row textarea[data-part]').forEach(t => scItem(q, t.dataset.part) && add(t.dataset.part, t, 'satz'));
       else if (bmRight(q)) add('q', fs, 'auswahl');
       else if (q.type === 'open_answer' ? !!q.modelAnswer : hatSchluessel(q)) add('q', fs, 'schluessel');
     });
     return out;
   }
-  // Ordnen, Kurzantwort, Sätze ergänzen: Lösung als ein Schritt (Schlüssel wie in der Lehrkraft-Ansicht)
+  const scItem = (q, id) => (q.items || []).find(z => z.id === id) || null;
+  const scLoes = it => (it ? String(it.modelAnswer || (it.acceptedAnswers || [])[0] || '').trim() : '');
+  // Ordnen, Kurzantwort: Lösung als ein Schritt (Schlüssel wie in der Lehrkraft-Ansicht)
   function hatSchluessel(q) {
     try {
       return typeof solutionText === 'function' && !!String(solutionText(q) || '').replace(/^[–-]$/, '').trim();
@@ -156,11 +160,19 @@
     }
   }
   window.bmStellen = () => stellen(aufgabe()).map(s => s.key); // Tests
+  // Build 40 (P2-4): Ordnen von Satzbausteinen – Lösung als fertiger Satz (wie im Druck, hoerblatt.js hbFrag/hbSatz)
+  window.dajeOrdSatz = q => {
+    try {
+      return q && q.type === 'ordering' && typeof hbFrag === 'function' && hbFrag(q) ? ohneSterne(hbSatz(q)) : '';
+    } catch {
+      return '';
+    }
+  };
   // Was die Lehrkraft eingetragen hat, aus dem Feld (nicht aus dem Speicher): Teilpunkt der Stelle
   function richtig(s) {
     try {
       const parts = {};
-      s.fs.querySelectorAll('input.gap[data-part]').forEach(i => (parts[i.dataset.part] = i.value));
+      s.fs.querySelectorAll('input.gap[data-part], textarea.sc-input[data-part]').forEach(i => (parts[i.dataset.part] = i.value));
       const r = TheisContent.scoreAnswer(s.q, JSON.stringify(parts));
       return !!(r && r.units && r.units[s.teil]);
     } catch {
@@ -170,6 +182,8 @@
   const loesText = s => {
     const q = s.q;
     if (s.art === 'luecke') return T().bmPartSol(q, s.teil);
+    if (s.art === 'satz') return scLoes(scItem(q, s.teil));
+    if (q.type === 'ordering' && typeof window.dajeOrdSatz === 'function' && window.dajeOrdSatz(q)) return window.dajeOrdSatz(q);
     if (s.art === 'wahl') return q.gaps.find(z => z.id === s.teil)?.answer || '';
     if (s.art === 'paar') return ohneSterne(q.pairs.find(z => z.id === s.teil)?.right);
     if (s.art === 'korb') {
@@ -187,7 +201,7 @@
       const n = after ? el.nextElementSibling : null;
       if (n && n.classList.contains('bm-soltag')) n.remove();
     };
-    if (s.art === 'luecke') {
+    if (s.art === 'luecke' || s.art === 'satz') {
       const sol = loesText(s);
       const leer = !el.value.trim();
       if (offen && leer) {
@@ -256,7 +270,16 @@
     const gross = s.art === 'auswahl' || s.art === 'schluessel';
     const label = `Lösung ${i + 1} von ${n} aufdecken`;
     // Lücke: die Nummer vor dem Feld wird zur verdeckten Fläche (keine zusätzliche Breite, kein Umbruch)
-    const nr = s.art === 'luecke' && s.el.previousElementSibling?.classList.contains('bm-gapno') ? s.el.previousElementSibling : null;
+    const nr =
+      s.art === 'luecke'
+        ? s.el.previousElementSibling?.classList.contains('bm-gapno')
+          ? s.el.previousElementSibling
+          : null
+        : s.art === 'satz'
+        ? s.el.closest('.sc-row')?.querySelector('.sc-start > .bm-gapno') || null
+        : s.art === 'wahl'
+        ? paar(s.el).querySelector(':scope > .bm-gapno')
+        : null;
     if (!d) {
       d = document.createElement('button');
       d.type = 'button';
@@ -264,7 +287,9 @@
       d.dataset.bmKey = s.key;
       d.innerHTML = gross ? '<span>Lösung</span>' : `<span aria-hidden="true">${nr ? escH(nr.textContent) : '?'}</span>`;
       if (nr) nr.before(d);
-      else if (s.art === 'luecke' || s.art === 'wahl' || s.art === 'paar') s.el.after(d);
+      // Build 40 (P2-8): Auswahl-Lücke – der Deckel steht vor der Wahl und bricht nicht von ihr weg
+      else if (s.art === 'wahl') paar(s.el).prepend(d);
+      else if (s.art === 'luecke' || s.art === 'paar') s.el.after(d);
       else if (s.art === 'korb') s.el.append(d);
       else {
         const key = s.fs.querySelector(':scope > .q-key');
@@ -276,16 +301,46 @@
       // Die Nummer kam erst nach dem Deckel (shell.js): Deckel an ihre Stelle
       d.className = 'bm-cv is-nr';
       d.innerHTML = `<span aria-hidden="true">${escH(nr.textContent)}</span>`;
+      const hatte = document.activeElement === d;
       nr.before(d);
+      if (hatte) d.focus({ preventScroll: true }); // Verschieben im DOM nimmt den Fokus (Tastatur bliebe sonst im Leeren)
     }
     if (d.getAttribute('aria-label') !== label) d.setAttribute('aria-label', label);
     d.classList.toggle('is-next', !!naechste);
+  }
+  /* Build 40 (P1-3, P2-8): Nummern am Beamer auch für „Sätze ergänzen“ (am Zeilenanfang, wie „1:“ im Lösungskasten) und
+     für Auswahl-Lücken (vor der Wahl, mit ihr in einer untrennbaren Klammer .bm-wahl-paar). Außerhalb des Beamers
+     blendet CSS die Nummer aus; die Klammer ändert dort nichts. */
+  const nrAus = t => (/(\d+)/.exec(t || '') || [])[1] || '';
+  function paar(gc) {
+    let w = gc.parentElement;
+    if (w && w.classList.contains('bm-wahl-paar')) return w;
+    const n = nrAus(gc.getAttribute('aria-label') || gc.dataset.gapName || gc.querySelector('.gc-pick')?.getAttribute('aria-label'));
+    w = document.createElement('span');
+    w.className = 'bm-wahl-paar';
+    gc.before(w);
+    if (n) w.insertAdjacentHTML('beforeend', `<span class="bm-gapno" aria-hidden="true">${n}</span>`);
+    const fokus = gc.contains(document.activeElement) ? document.activeElement : null;
+    w.append(gc);
+    if (fokus) fokus.focus({ preventScroll: true });
+    return w;
+  }
+  function nummern() {
+    const form = beam() && main.querySelector('#listening-form');
+    if (!form) return;
+    form.querySelectorAll('.sc-row textarea.sc-input[data-part]').forEach(t => {
+      const st = t.closest('.sc-row')?.querySelector('.sc-start');
+      const n = nrAus(t.getAttribute('aria-label'));
+      if (st && n && !st.querySelector(':scope > .bm-gapno')) st.insertAdjacentHTML('afterbegin', `<span class="bm-gapno" aria-hidden="true">${n}</span>`);
+    });
+    form.querySelectorAll('.gc[data-part]').forEach(paar);
   }
   let busy = false;
   function zeigen(x) {
     if (busy || !vglAktiv(x)) return;
     busy = true;
     try {
+      nummern();
       const list = stellen(x);
       const auf = new Set(vgl.auf);
       const next = list.find(s => !auf.has(s.key));
@@ -316,7 +371,7 @@
     titelZeile(aufgabe());
     if (Math.abs(scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' });
   }
-  function starten(x, alle) {
+  function starten(x, alle, still) {
     if (!x || !beam()) return;
     if (typeof teacherKeyVisible !== 'undefined') teacherKeyVisible = false;
     vgl = { id: x.id, auf: [] };
@@ -325,7 +380,8 @@
     if (alle) vgl.auf = stellen(x).map(s => s.key);
     zeigen(x);
     const n = stellen(x).length;
-    ansage(alle ? `Alle ${n} Lösungen sind aufgedeckt.` : `Vergleichen: ${n} Lösungen verdeckt. Leertaste deckt die nächste auf.`);
+    if (alle) fertig(x);
+    if (!still) ansage(alle ? `Alle ${n} Lösungen sind aufgedeckt.` : `Vergleichen: ${n} Lösungen verdeckt. Leertaste deckt die nächste auf.`);
   }
   function beenden(still) {
     if (!vgl) return;
@@ -343,6 +399,7 @@
     const s = key ? list.find(z => z.key === key) : list.find(z => !vgl.auf.includes(z.key));
     if (!s || vgl.auf.includes(s.key)) return false;
     vgl.auf.push(s.key);
+    if (vgl.auf.length >= list.length) fertig(x);
     zeigen(x);
     sichtbar(s.art === 'auswahl' || s.art === 'schluessel' ? s.fs.querySelector('.q-key, .bm-ok') || s.el : s.el);
     const i = list.indexOf(s);
@@ -365,6 +422,7 @@
     if (!vglAktiv(x)) return starten(x, true);
     const list = stellen(x);
     list.forEach(s => !vgl.auf.includes(s.key) && vgl.auf.push(s.key));
+    fertig(x);
     zeigen(x);
     ansage(`Alle ${list.length} Lösungen sind aufgedeckt.`);
   }
@@ -385,6 +443,20 @@
 
   /* ---------- 3 · Stundenfolge der Mappe (V2) ---------- */
   let folge = null; // { ids, i } – zuletzt angesteuerte Stelle (für doppelte Übungen in der Mappe)
+  // Build 40 (P3-3): Stundenfolge übersteht ein versehentliches Neuladen am Beamer (nur dieser Tab, sessionStorage)
+  const FOLGE = 'daje-beamer-folge-v1';
+  function folgeSetzen(f) {
+    folge = f;
+    try {
+      if (f) sessionStorage.setItem(FOLGE, JSON.stringify(f));
+      else sessionStorage.removeItem(FOLGE);
+    } catch {}
+  }
+  // Build 40 (P2-1): Übungen, deren Lösungen in dieser Beamer-Stunde schon alle aufgedeckt waren (Bild↑ zeigt sie wieder so)
+  const erledigt = new Set();
+  function fertig(x) {
+    if (x) erledigt.add(x.id);
+  }
   const mappe = () => (typeof wsKnown === 'function' ? wsKnown() : []);
   function folgePos() {
     const x = aufgabe();
@@ -395,7 +467,7 @@
     return i < 0 ? null : { ids, i };
   }
   const zurSitzung = () => !!document.querySelector('.beamer-bar [data-kl-back]');
-  function folgeGehen(d) {
+  function folgeGehen(d, wieFolien) {
     const p = folgePos();
     if (!p || zurSitzung()) return false;
     const j = p.i + d;
@@ -404,11 +476,17 @@
       return true;
     }
     folgeOeffnen(p.ids, j);
+    // Presenter rückwärts (Bild↑) wie bei Folien: eine schon verglichene Übung erscheint mit allen Lösungen, das nächste
+    // Bild↑ verdeckt dort wieder Stelle für Stelle. Noch nicht verglichene Übungen bleiben verdeckt (nichts vorwegnehmen).
+    if (wieFolien && d < 0 && erledigt.has(p.ids[j])) {
+      const x = aufgabe();
+      if (x && x.id === p.ids[j] && stellen(x).length) starten(x, true, true);
+    }
     return true;
   }
   function folgeOeffnen(ids, j) {
     const fokus = document.activeElement?.closest?.('[data-bm-folge]')?.dataset.bmFolge;
-    folge = { ids: ids.slice(), i: j };
+    folgeSetzen({ ids: ids.slice(), i: j });
     if (vgl) beenden(true);
     if (typeof teacherKeyVisible !== 'undefined') teacherKeyVisible = false;
     openListening(ids[j]);
@@ -438,13 +516,28 @@
     const ids = mappe();
     if (!ids.length) return;
     document.querySelectorAll('dialog[open]').forEach(d => d.close()); // Mappe nicht mitprojizieren
-    folge = { ids: ids.slice(), i: 0 };
+    folgeSetzen({ ids: ids.slice(), i: 0 });
     if (typeof teacherKeyVisible !== 'undefined') teacherKeyVisible = false;
     openListening(ids[0]);
     if (!beam()) document.getElementById('beamer-open')?.click();
     const x = findTask(ids[0]);
     ansage(`${tr(`Übung 1 von ${ids.length}`)}: ${x ? ohneSterne(x.title) : ''}`);
   });
+  // Neu geladen mitten in der Stunde: Beamer (shell.js) und Stundenfolge wieder aufnehmen, wenn die Übung dieselbe ist
+  function fortsetzen() {
+    let f = null;
+    try {
+      f = JSON.parse(sessionStorage.getItem(FOLGE) || 'null');
+    } catch {}
+    const x = aufgabe();
+    if (!x || !lehrkraft() || typeof window.dajeBeamerFortsetzen !== 'function' || !window.dajeBeamerFortsetzen()) return;
+    if (f && Array.isArray(f.ids) && f.ids[f.i] === x.id && f.ids.join() === mappe().join()) folge = f;
+    else folgeSetzen(null);
+    leiste();
+    ansage(folge ? `${tr(`Übung ${folge.i + 1} von ${folge.ids.length}`)}: ${ohneSterne(x.title)}` : ohneSterne(x.title));
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => setTimeout(fortsetzen, 0));
+  else setTimeout(fortsetzen, 0);
 
   /* ---------- 4 · Beamer-Leiste: Ordnung, Menü „…“, Zustand ---------- */
   let ordnet = false;
@@ -456,7 +549,7 @@
     try {
       // Ins Menü: Zur Übung, Schrift, Dunkel, Tastenkürzel
       const schrift = menu.querySelector('.bm-schrift');
-      const ins = [bar.querySelector('[data-bm-jump]'), schrift, bar.querySelector('[data-bm-dark]'), bar.querySelector('[data-beamer="hilfe"]')].filter(Boolean);
+      const ins = [bar.querySelector('[data-bm-jump]'), schrift, bar.querySelector('[data-bm-dark]'), bar.querySelector('[data-beamer="vollbild"]'), bar.querySelector('[data-beamer="hilfe"]')].filter(Boolean);
       ins.forEach((el, i) => menu.children[i] !== el && menu.insertBefore(el, menu.children[i] || null));
       const dark = menu.querySelector('[data-bm-dark]');
       if (dark && dark.textContent !== 'Dunkle Darstellung') dark.textContent = 'Dunkle Darstellung';
@@ -496,6 +589,7 @@
     }
     ordnen(bar);
     const x = aufgabe();
+    if (x && beam() && !busy) nummern();
     // Übung gewechselt oder Beamer aus: Vergleichen endet still
     if (vgl && (!x || x.id !== vgl.id || !beam())) {
       vgl = null;
@@ -555,6 +649,13 @@
     } else rootKl('bm-in-folge', false);
   }
   window.bmLeiste = leiste;
+  // Build 40 (P1-2): Vollbild endete (Esc im Browser): genau einen Schritt zurücknehmen – Menü, sonst Vergleichen
+  window.bmSchrittZurueck = () => {
+    const m = document.querySelector('.beamer-bar #bm-mehr-menu');
+    if (m && !m.hidden) return menue(false, true), true;
+    if (vgl) return beenden(), true;
+    return false;
+  };
 
   /* ---------- V4 · Dichteres Beamer-Bild ----------
      Statt großem Kopf, „Aufgaben“ und Fortschrittslinie steht über der ersten Aufgabe eine kleine Titelzeile; der Sprung
@@ -582,6 +683,7 @@
       const br = bar && bar.getClientRects().length ? bar.getBoundingClientRect() : null;
       const tr = t.getBoundingClientRect();
       const oben = br && tr.right > br.left - 12 ? Math.round(br.bottom) + 12 : 16;
+      window.bmSprung?.();
       window.scrollTo({ top: Math.max(0, Math.round(scrollY + tr.top - oben)), behavior: 'instant' });
     };
   }
@@ -617,7 +719,8 @@
     if (!beam()) {
       menue(false);
       if (vgl) beenden(true);
-      folge = null;
+      if (folge) folgeSetzen(null);
+      erledigt.clear();
     }
     // Beamer an/aus: Körbe ↔ Liste beim Kategorisieren neu aufbauen (am Beamer immer Liste)
     if (warBeam !== beam()) {
@@ -648,20 +751,54 @@
     if (!b) return;
     const x = aufgabe();
     if (b.hasAttribute('data-bm-mehr')) return menue(b.getAttribute('aria-expanded') !== 'true');
-    if (b.hasAttribute('data-bm-vgl')) return vglAktiv(x) ? beenden() : starten(x);
-    if (b.hasAttribute('data-bm-alle')) return alleZeigen();
+    const tast = e.detail === 0; // Eingabetaste/Leertaste (kein Zeiger)
+    if (b.hasAttribute('data-bm-vgl')) {
+      if (vglAktiv(x)) return beenden();
+      starten(x);
+      if (tast) fokusInsBild();
+      return;
+    }
+    if (b.hasAttribute('data-bm-alle')) {
+      alleZeigen();
+      if (tast) fokusNachAlle(b);
+      return;
+    }
     if (b.dataset.bmFolge) return folgeGehen(Number(b.dataset.bmFolge));
     if (b.classList.contains('bm-cv')) {
-      const tast = e.detail === 0;
       aufdecken(b.dataset.bmKey);
-      // Tastatur: weiter zur nächsten verdeckten Stelle
-      if (tast) requestAnimationFrame(() => (main.querySelector('#listening-form .bm-cv.is-next') || main.querySelector('#listening-form') || main).focus({ preventScroll: true }));
+      // Tastatur: weiter zur nächsten verdeckten Stelle; nach der letzten auf „Vergleichen n / n“ (nicht ins Leere)
+      if (tast) fokusWeiter();
     }
   });
 
-  /* Tastatur am Beamer: Leertaste/→ nächste Lösung, ← verdecken, A alle, V Vergleichen, Esc beenden;
-     Bild↓/Bild↑ (Presenter) erst aufdecken, dann nächste Übung – wie Folien mit Animationen; N/P nur Übung. */
+  /* Tastatur am Beamer: Leertaste/→ nächste Lösung, ← verdecken, A alle, V Vergleichen, Esc einen Schritt zurück;
+     Bild↓/Bild↑ (Presenter) erst aufdecken, dann nächste Übung – wie Folien mit Animationen; N/P nur Übung.
+     Build 40 (P1-1) · Fokus: Beim Vergleichen gelten Leertaste, → und ← auch dann als Aufdeck-Tasten, wenn ein Knopf der
+     Beamer-Leiste den Fokus hat (dort lösen Eingabetaste bzw. Klick den Knopf aus). Ausnahmen: Schreibfelder, das offene
+     Menü „…“ und die Tastenkürzel (dort bleiben Tasten wie gewohnt), Deckel: Leertaste/Eingabe deckt genau diesen auf.
+     Ohne Vergleichen bleiben alle Knöpfe, wie sie sind (Leertaste löst aus, Pfeile wandern in der Leiste). */
   const FELD = 'input, textarea, select, [contenteditable="true"], [contenteditable=""]';
+  // Presenter (Bild↓): erst Vergleichen starten und Stelle 1 zeigen, dann Stelle für Stelle, danach die nächste Übung
+  function weiter() {
+    const x = aufgabe();
+    if (x) {
+      // In der Stundenfolge gilt eine fertig verglichene Übung als erledigt (Bild↓ geht weiter); ohne Folge beginnt das
+      // Vergleichen von vorn.
+      if (!vglAktiv(x) && stellen(x).length && (!erledigt.has(x.id) || !folgePos() || zurSitzung())) {
+        starten(x, false, true);
+        aufdecken();
+        return true;
+      }
+      if (vglAktiv(x) && aufdecken()) return true;
+    }
+    return folgeGehen(1, true);
+  }
+  function zurueck() {
+    const x = aufgabe();
+    if (vglAktiv(x) && verdecken()) return true;
+    return folgeGehen(-1, true);
+  }
+  window.bmPresenter = { weiter, zurueck }; // Tests
   addEventListener(
     'keydown',
     e => {
@@ -687,9 +824,16 @@
         e.stopImmediatePropagation();
       };
       if (e.key === 'Escape') {
+        if (e.repeat) return stop(); // gehaltenes Esc (Vollbild mit Keyboard-Lock): nur ein Schritt
         if (menuAuf) return stop(), menue(false, true);
         if (bar && !bar.querySelector('#beamer-hilfe')?.hidden) return; // shell.js schließt die Hilfe
-        if (vgl) return stop(), beenden();
+        if (vgl) {
+          stop();
+          const warDeckel = !!(t && t.closest('.bm-cv'));
+          beenden();
+          // Fokus lag auf einem Deckel (die es jetzt nicht mehr gibt): auf „Vergleichen“, nicht ins Leere
+          if (warDeckel) bar?.querySelector('[data-bm-vgl]:not([hidden])')?.focus({ preventScroll: true });
+        }
         return;
       }
       const feld = t && t.closest(FELD);
@@ -697,36 +841,70 @@
       if (feld && !((e.key === 'PageDown' || e.key === 'PageUp') && !feld.matches('textarea'))) return;
       if (feld) t.blur();
       const knopf = t && t.closest('button, a[href], summary, label, [role="button"]');
+      const imMenue = !!(t && t.closest('#bm-mehr-menu, #beamer-hilfe'));
+      const inLeiste = !!(t && bar && bar.contains(t)) && !imMenue;
+      const deckelFokus = !!(t && t.closest('.bm-cv'));
       const x = aufgabe();
       const an = vglAktiv(x);
       const k = e.key;
-      if ((k === ' ' || k === 'ArrowRight') && !knopf && !e.shiftKey) {
-        if (an) return stop(), aufdecken();
+      // Aufdeck-Tasten: ohne Knopf im Fokus, beim Vergleichen auch auf Knöpfen der Leiste und (nur Pfeile) auf Deckeln
+      const frei = !knopf || (an && (inLeiste || (deckelFokus && k !== ' ')));
+      if ((k === ' ' || k === 'ArrowRight') && frei && !e.shiftKey) {
+        if (an) return stop(), aufdecken(), deckelFokus && fokusWeiter();
         return;
       }
-      if (k === 'ArrowLeft' && !knopf && !e.shiftKey) {
-        if (an) return stop(), verdecken();
+      if (k === 'ArrowLeft' && frei && !e.shiftKey) {
+        if (an) return stop(), verdecken(), deckelFokus && fokusWeiter();
         return;
       }
       if (k === 'PageDown') {
-        if (an && aufdecken()) return stop();
-        if (folgeGehen(1)) return stop();
+        if (menuAuf) menue(false);
+        if (weiter()) return stop();
+        if (an) return stop(), ansage(`Alle ${stellen(x).length} Lösungen sind aufgedeckt.`);
         return;
       }
       if (k === 'PageUp') {
-        if (an && verdecken()) return stop();
-        if (folgeGehen(-1)) return stop();
+        if (menuAuf) menue(false);
+        if (zurueck()) return stop();
         return;
       }
       // Buchstaben auch mit Fokus auf einem Knopf (Knöpfe reagieren nur auf Leertaste und Eingabe)
       if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
       const l = k.toLowerCase();
       if ((l === 'n' || l === 'p') && folgePos() && !zurSitzung()) return stop(), folgeGehen(l === 'n' ? 1 : -1);
-      if (l === 'v' && x && stellen(x).length) return stop(), an ? beenden() : starten(x);
-      if (l === 'a' && x && stellen(x).length) return stop(), alleZeigen();
+      if (l === 'v' && x && stellen(x).length) {
+        stop();
+        if (an) return beenden();
+        starten(x);
+        if (inLeiste || imMenue) fokusInsBild();
+        return;
+      }
+      if (l === 'a' && x && stellen(x).length) {
+        stop();
+        const vorher = document.activeElement;
+        alleZeigen();
+        return fokusNachAlle(vorher);
+      }
     },
     true
   );
+  // Nach dem Start über die Tastatur: Fokus auf die nächste verdeckte Stelle (Leertaste/Eingabe deckt sie auf, Tab geht
+  // von dort durch die Übung), nicht auf dem Knopf, der gerade ausgelöst wurde.
+  function fokusInsBild() {
+    const hin = () => main.querySelector('#listening-form .bm-cv.is-next')?.focus({ preventScroll: true });
+    hin();
+    // Nummern und Deckel setzt shell.js im selben Bild noch einmal an ihre Stelle: danach erneut
+    requestAnimationFrame(() => requestAnimationFrame(() => document.activeElement?.matches?.('.bm-cv') || hin()));
+  }
+  // Fokus lag auf einem Deckel, der gerade aufgedeckt (entfernt) wurde: zur nächsten verdeckten Stelle bzw. auf „Vergleichen“
+  function fokusWeiter() {
+    requestAnimationFrame(() => (main.querySelector('#listening-form .bm-cv.is-next') || document.querySelector('.beamer-bar [data-bm-vgl]:not([hidden])') || main).focus({ preventScroll: true }));
+  }
+  // „Alle zeigen“ verschwindet nach dem Auslösen: der Fokus bleibt in der Leiste („Vergleichen n / n“)
+  function fokusNachAlle(vorher) {
+    const a = vorher || document.activeElement;
+    if (a && a.matches?.('[data-bm-alle], .bm-cv')) document.querySelector('.beamer-bar [data-bm-vgl]:not([hidden])')?.focus({ preventScroll: true });
+  }
 
   /* Tastenkürzel hinter „…“ → „Tastenkürzel“ (shell.js hilfe) */
   window.bmHilfeHTML = () => {
@@ -737,14 +915,24 @@
       box.innerHTML = exKuerzelHTML(x);
       box.querySelectorAll('.ex-kuerzel > span:not([aria-hidden])').forEach(s => !/korrigieren/.test(s.textContent) && zeilen.push(s.outerHTML));
     }
-    if (x && stellen(x).length)
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+    const inFolge = !!folgePos() && !zurSitzung();
+    if (x && stellen(x).length) {
       zeilen.push(
         '<span><kbd>V</kbd> <span>Vergleichen</span></span>',
+        // Build 40 (P3-4): aus einem Feld heraus (V schriebe ein „v“ ins Feld)
+        `<span><kbd>${mac ? '⌘' : 'Strg'}</kbd> <kbd>↵</kbd> <span>Vergleichen aus einem Feld heraus</span></span>`,
         '<span><kbd>Leertaste</kbd> <kbd>→</kbd> <span>nächste Lösung aufdecken</span></span>',
         '<span><kbd>←</kbd> <span>Lösung wieder verdecken</span></span>',
         '<span><kbd>A</kbd> <span>alle Lösungen zeigen</span></span>'
       );
-    if (folgePos() && !zurSitzung()) zeilen.push('<span><kbd>Bild↓</kbd> <kbd>N</kbd> <span>nächste Übung der Mappe</span></span>', '<span><kbd>Bild↑</kbd> <kbd>P</kbd> <span>vorige Übung der Mappe</span></span>');
+      // Build 40 (P2-1): Presenter – erst die Lösungen, dann die nächste Übung
+      zeilen.push(
+        inFolge ? '<span><kbd>Bild↓</kbd> <span>nächste Lösung, danach nächste Übung</span></span>' : '<span><kbd>Bild↓</kbd> <span>nächste Lösung aufdecken</span></span>',
+        inFolge ? '<span><kbd>Bild↑</kbd> <span>Lösung verdecken, davor vorige Übung</span></span>' : '<span><kbd>Bild↑</kbd> <span>Lösung wieder verdecken</span></span>'
+      );
+    } else if (inFolge) zeilen.push('<span><kbd>Bild↓</kbd> <kbd>Bild↑</kbd> <span>nächste bzw. vorige Übung</span></span>');
+    if (inFolge) zeilen.push('<span><kbd>N</kbd> <span>nächste Übung der Mappe</span></span>', '<span><kbd>P</kbd> <span>vorige Übung der Mappe</span></span>');
     return zeilen.length ? `<small class="ex-kuerzel">${zeilen.join('')}</small>` : '';
   };
 
@@ -801,7 +989,15 @@
       try {
         const r = d.requestFullscreen();
         vollbild = true;
-        r?.catch?.(() => (vollbild = false));
+        // Build 40 (P1-2): Esc schließt die Karten mit einem Druck (sonst nimmt der Browser das erste Esc fürs Vollbild)
+        r?.then?.(
+          () => {
+            try {
+              navigator.keyboard?.lock?.(['Escape'])?.catch?.(() => {});
+            } catch {}
+          },
+          () => (vollbild = false)
+        );
       } catch {
         vollbild = false;
       }
@@ -809,6 +1005,11 @@
   }
   window.bmKarten = karten;
   function kartenZu() {
+    if (vollbild) {
+      try {
+        navigator.keyboard?.unlock?.();
+      } catch {}
+    }
     if (vollbild && document.fullscreenElement) document.exitFullscreen?.().catch?.(() => {});
     vollbild = false;
     if (vorherTheme !== null) {
@@ -827,9 +1028,12 @@
     if (!d || !kr) return;
     const runde = kr.woerter.slice(kr.start, kr.start + RUNDE);
     const rest = kr.woerter.length - kr.start - runde.length;
-    const kopf = `<div class="bmk-kopf"><h2 id="bmk-h">${escH(kr.titel)}</h2>${kr.fertig ? '' : `<span class="bmk-n" aria-label="Karte ${kr.i + 1} von ${runde.length}">${kr.i + 1} / ${runde.length}</span>`}<button type="button" class="bmk-ende" data-bmk="ende">Beenden</button></div>`;
+    // Build 40 (P3-2): auf der Endkarte nur ein „Beenden“ (unten, bei den anderen Wegen), nicht zusätzlich im Kopf
+    const kopf = `<div class="bmk-kopf"><h2 id="bmk-h">${escH(kr.titel)}</h2>${kr.fertig ? '' : `<span class="bmk-n" aria-label="Karte ${kr.i + 1} von ${runde.length}">${kr.i + 1} / ${runde.length}</span><button type="button" class="bmk-ende" data-bmk="ende">Beenden</button>`}</div>`;
     if (kr.fertig) {
-      d.innerHTML = `${kopf}<div class="bmk-flaeche is-ende" tabindex="-1"><p class="bmk-fertig">${runde.length === 1 ? '1 Wort' : runde.length + ' Wörter'} wiederholt.</p></div><div class="bmk-fuss">${rest > 0 ? `<button type="button" class="button primary large" data-bmk="noch">Noch ${Math.min(RUNDE, rest)}</button>` : ''}<button type="button" class="button ${rest > 0 ? 'secondary' : 'primary'} large" data-bmk="ende">Beenden</button></div>`;
+      // Weitere Wörter: „Noch n“ (auch Bild↓/→ vom Presenter); alle durch: „Neu mischen“ beginnt die Wörter von vorn
+      const weg = rest > 0 ? `<button type="button" class="button primary large" data-bmk="noch" aria-keyshortcuts="PageDown ArrowRight">Noch ${Math.min(RUNDE, rest)}</button>` : `<button type="button" class="button secondary large" data-bmk="mischen">Neu mischen</button>`;
+      d.innerHTML = `${kopf}<div class="bmk-flaeche is-ende" tabindex="-1"><p class="bmk-fertig">${runde.length === 1 ? '1 Wort' : runde.length + ' Wörter'} wiederholt.</p></div><div class="bmk-fuss">${weg}<button type="button" class="button ${rest > 0 ? 'secondary' : 'primary'} large" data-bmk="ende">Beenden</button></div>`;
       sage(`${runde.length === 1 ? '1 Wort' : runde.length + ' Wörter'} wiederholt.`);
       d.querySelector(fokus === 'ende' ? '[data-bmk="ende"].large' : '.bmk-fuss .button')?.focus({ preventScroll: true });
       return;
@@ -867,9 +1071,9 @@
     const t = e.target instanceof Element ? e.target : null;
     const knopf = t && t.closest('button');
     const k = e.key;
-    if (k === 'PageDown' || (!knopf && (k === ' ' || k === 'Enter' || k === 'ArrowRight'))) {
+    if (k === 'PageDown' || (!knopf && (k === ' ' || k === 'Enter' || k === 'ArrowRight')) || (kr.fertig && k === 'ArrowRight')) {
       e.preventDefault();
-      if (kr.fertig) return;
+      if (kr.fertig) return kr.woerter.length - kr.start > RUNDE ? kartenNoch() : sage(tr('Alle Wörter wiederholt.'));
       return kartenSchritt(1);
     }
     if (k === 'PageUp' || (!knopf && k === 'ArrowLeft')) {
@@ -885,13 +1089,22 @@
     if (a === 'tipp') return !kr.fertig && kartenSchritt(1);
     if (a === 'weiter') return kartenSchritt(1, 'weiter');
     if (a === 'zurueck') return kartenSchritt(-1, 'zurueck');
-    if (a === 'noch') {
-      kr.start += RUNDE;
+    if (a === 'noch') return kartenNoch();
+    if (a === 'mischen') {
+      kr.woerter = mischen(kr.woerter);
+      kr.start = 0;
       kr.i = 0;
       kr.offen = false;
       kr.fertig = false;
       return kartenZeichnen(undefined, true);
     }
+  }
+  function kartenNoch() {
+    kr.start += RUNDE;
+    kr.i = 0;
+    kr.offen = false;
+    kr.fertig = false;
+    kartenZeichnen(undefined, true);
   }
   const kartenKnopf = (attr, title) => (lehrkraft() && breit.matches ? `<button class="button secondary bm-karten-start" ${attr} data-titel="${escH(title)}">Am Beamer abfragen</button>` : '');
   if (typeof showVocabularySet === 'function') {

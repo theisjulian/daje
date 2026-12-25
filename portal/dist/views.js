@@ -1777,6 +1777,12 @@ function questionHTML(x, q, index, state) {
           `<div class="q-key oa-key"><b>Mögliche Lösung</b><div lang="${esc(q.answerLanguage || x.language)}">${rich(belegAbsatz(x, q.modelAnswer) || '–')}</div>${selbstcheckHTML(x, q, { lesen: true })}</div>`
         : q.type === 'open_answer' && textsorte(x, q)
         ? `<div class="q-key oa-key"><b>Mögliche Lösung</b><div lang="${esc(q.answerLanguage || x.language)}">${rich(belegAbsatz(x, q.modelAnswer) || '–')}</div>${tsCheckHTML(x, q, { lesen: true })}</div>`
+        : q.type === 'ordering' && window.dajeOrdSatz && window.dajeOrdSatz(q)
+        ? // Build 40 (P2-4): Satzbausteine – der fertige Satz statt „1. Giulia · 2. è · …“ (Lehrkraft-Ansicht und Beamer)
+          `<div class="q-key"><b>Lösung:</b> <span lang="${esc(x.language)}">${esc(window.dajeOrdSatz(q))}</span></div>`
+        : q.type === 'ordering'
+        ? // Textabschnitte: eine Zeile je Abschnitt, in der richtigen Reihenfolge
+          `<div class="q-key"><b>Lösung:</b><ol class="q-key-ord" lang="${esc(x.language)}">${q.items.map(it => `<li>${esc(String(it.text).replace(/\*\*/g, ''))}</li>`).join('')}</ol></div>`
         : `<div class="q-key"><b>Lösung:</b> ${esc(solutionText(q))}${q.type === 'short_answer' ? `<br><span class="muted">Weitere Varianten: ${esc(q.acceptedAnswers.join(' / '))}</span>` : ''}</div>`
       : '';
   // Hören: Die Erklärung nennt meist die Belegstelle, also die Lösung – beim ersten Prüfen mit hinter „Lösung zeigen“.

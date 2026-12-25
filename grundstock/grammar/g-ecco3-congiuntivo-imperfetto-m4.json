@@ -119,7 +119,7 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine. Situazione: domani finisce la vacanza, ma voi vorreste restare ancora sette giorni.",
+   "prompt": "Metti le parole in ordine. Situazione: domani finiscono le vacanze, ma tu e la tua famiglia vorreste restare ancora sette giorni.",
    "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
    "type": "ordering",
    "items": [

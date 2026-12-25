@@ -126,6 +126,25 @@ function hbInsFor(prompt, ins) {
   }
   return ins;
 }
+/* Build 40 (P3-5): Auftrag in Sätze teilen – nicht innerhalb von «…» bzw. „…“ (Ausgangssätze mit eigenem Punkt) */
+function hbSaetze(t) {
+  const out = [];
+  let cur = '',
+    tief = 0;
+  const s = String(t || '');
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    cur += c;
+    if (c === '«' || c === '„') tief++;
+    else if ((c === '»' || c === '“') && tief) tief--;
+    if (!tief && /[.!?]/.test(c) && /\s/.test(s[i + 1] || '') && !/\d/.test(s[i - 1] || '')) {
+      out.push(cur.trim());
+      cur = '';
+    }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
 function hbHead(x, q, no, t, prompt) {
   const de = instrFor(x.language) === 'de';
   const L = de ? 'de' : x.language;
@@ -156,7 +175,18 @@ function hbHead(x, q, no, t, prompt) {
     const insP = HB_PAPER_HINT.has(q.type) ? hbInsFor(same ? hbHeadCtx.full : p, ins) : '';
     const showHint = insP && !hbHeadCtx.hints.has(q.type);
     if (showHint) hbHeadCtx.hints.add(q.type);
-    if (!same) hbHeadCtx.full = p;
+    const voll = p;
+    // Build 40 (P3-5): Gleicher Auftrag am Anfang wie bei der Teilaufgabe davor („Metti le parole in ordine. Il sondaggio
+    // dice: …“ 4×) – der gemeinsame Satz steht nur beim ersten Mal, danach nur der eigene Teil („Il sondaggio dice: …“).
+    if (!same && hbHeadCtx.t === q.type && hbHeadCtx.full) {
+      const a = hbSaetze(p),
+        b = hbSaetze(hbHeadCtx.full);
+      let k = 0;
+      while (k < a.length - 1 && k < b.length && a[k] === b[k]) k++;
+      if (k) p = a.slice(k).join(' ');
+    }
+    if (!same) hbHeadCtx.full = voll;
+    hbHeadCtx.t = q.type;
     const hint = showHint ? `<div class="hb-hint" lang="${esc(L)}">${esc(insP)}</div>` : '';
     // Build 32 · Druck (R30-08): Wahlaufgabe B.3 mit 3.1/3.2 als hängende Teile (wie in der App, promptWahlHTML)
     return `<div class="hb-qh g${pts ? ' has-pts' : ''}${noPts}${same ? ' same' : ''}"><b class="n">${no}</b>${same ? '' : `<div class="hb-p" lang="${esc(pl)}">${typeof promptWahlHTML === 'function' ? promptWahlHTML(p) : rich(p)}</div>`}${hint}${pts}</div>`;

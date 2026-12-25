@@ -57,7 +57,7 @@ const LOESUNG_M1 = ['è andato', 'è venuta', 'abbiamo preso', 'è caduto', 'è 
     await ctx.addInitScript(MOCK);
     const page = await ctx.newPage();
     page.on('dialog', d => d.accept());
-    page.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
+    page.on('pageerror', e => (problems.push('Seitenfehler: ' + e.message), process.env.FEHLERSTAPEL && console.log('PAGEERROR', e.stack)));
     await page.goto(base + '?intro=0', { waitUntil: 'networkidle' });
     if (!opts.lernend)
       await page.evaluate(() => {
@@ -390,7 +390,12 @@ const LOESUNG_M1 = ['è andato', 'è venuta', 'abbiamo preso', 'è caduto', 'è 
     let s = await st();
     assert.deepEqual([s.dlg, s.beam, s.i, s.n, s.prev, s.next], [0, true, 0, '1 / 3', true, false]);
     assert.match(await p.textContent('#bm-live'), /Übung 1 von 3: Domenica sulla neve/);
+    // Build 40 (P2-1): Bild↓ ohne laufendes Vergleichen startet es und deckt Lösung 1 auf (Presenter allein); N geht weiter
     await p.keyboard.press('PageDown');
+    await p.waitForTimeout(200);
+    assert.equal((await st()).i, 0);
+    assert.equal(await p.evaluate(() => window.bmVgl.stand()?.auf.length), 1);
+    await p.keyboard.press('n');
     await p.waitForTimeout(200);
     assert.equal((await st()).i, 1);
     await p.click('[data-bm-folge="1"]');
@@ -399,7 +404,7 @@ const LOESUNG_M1 = ['è andato', 'è venuta', 'abbiamo preso', 'è caduto', 'è 
     assert.deepEqual([s.i, s.n, s.next], [2, '3 / 3', true]);
     assert.equal(await p.evaluate(() => document.activeElement?.dataset.bmFolge), '-1', 'Fokus bleibt in der Leiste');
     assert.ok(await p.evaluate(() => document.querySelector('main h1')?.textContent.length > 2), 'Höraufgabe nicht geöffnet');
-    await p.keyboard.press('PageDown');
+    await p.keyboard.press('n');
     assert.match(await p.textContent('#bm-live'), /letzte Übung der Mappe/);
     await p.keyboard.press('p');
     await p.waitForTimeout(200);

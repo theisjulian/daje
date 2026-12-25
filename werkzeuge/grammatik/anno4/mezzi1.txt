@@ -205,23 +205,23 @@ Bisogna prenotare il colloquio. → Il colloquio … | va prenotato | Il colloqu
 ! bisogna + infinito = andare + participio: Bisogna firmare il contratto. = Il contratto va firmato. || bisogna + Infinitiv = andare + Partizip.
 
 %übung mittel | Costruisci la regola
-?ordnen | Metti le parole in ordine: «Bisogna compilare il modulo in stampatello.» → con andare + participio. || Bringe die Wörter in die richtige Reihenfolge: derselbe Satz mit andare + Partizip.
+?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Bisogna compilare il modulo in stampatello.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.
 Il modulo
 va
 compilato
 in stampatello.
-?ordnen | Metti le parole in ordine: «Non bisogna prendere queste medicine a stomaco vuoto.» → con andare + participio. || Bringe die Wörter in die richtige Reihenfolge: derselbe Satz mit andare + Partizip.
+?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Non bisogna prendere queste medicine a stomaco vuoto.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.
 Queste medicine
 non
 vanno
 prese
 a stomaco vuoto.
-?ordnen | Metti le parole in ordine: «Bisognava presentare la domanda entro ieri.» → con andare + participio. || Bringe die Wörter in die richtige Reihenfolge: derselbe Satz mit andare + Partizip.
+?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Bisognava presentare la domanda entro ieri.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.
 La domanda
 andava
 presentata
 entro ieri.
-?ordnen | Metti le parole in ordine: «Bisogna spegnere i telefoni durante l’esame.» → con andare + participio. || Bringe die Wörter in die richtige Reihenfolge: derselbe Satz mit andare + Partizip.
+?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Bisogna spegnere i telefoni durante l’esame.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.
 I telefoni
 vanno
 spenti
@@ -489,7 +489,7 @@ Fai controllare i compiti alla prof? – Sì, … | glieli faccio controllare | 
 ! I pronomi stanno prima di fare / lasciare: gliele faccio vedere (non: faccio vederle a lei). || Die Pronomen stehen vor fare / lasciare.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parole in ordine. Situazione: sei dal parrucchiere. Non ti tagli i capelli da solo, li taglia lui. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: sei dal parrucchiere. Non ti tagli i capelli tu, te li taglia il parrucchiere. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
 Mi
 faccio
 tagliare
@@ -498,10 +498,10 @@ i capelli.
 Fammelo
 sapere
 presto!
-?ordnen | Metti le parole in ordine. Situazione: vorresti fare un viaggio da sola, ma i tuoi genitori non te lo permettono. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
-I miei genitori
+?ordnen | Metti le parole in ordine. Situazione: Sara vorrebbe fare un viaggio da sola, ma i suoi genitori non glielo permettono. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+I suoi genitori
 non
-mi
+la
 lasciano
 viaggiare
 da sola.

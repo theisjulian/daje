@@ -47,10 +47,10 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in ordine la frase. Significato: non ho avuto il coraggio di partire da sola.",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Bedeutung steht auf Italienisch dabei.",
-   "explanation": "**Sentirsela** = avere il coraggio: _Non me la sono sentita_ (passato prossimo con **essere**, participio in **-a**).",
-   "explanationHelp": "**Sentirsela** = sich etwas zutrauen: _Non me la sono sentita_ (passato prossimo mit **essere**, Partizip auf **-a**).",
+   "prompt": "Metti in ordine la frase. Parla Anna. Significato: non ho avuto il coraggio di partire da sola.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Anna spricht; die Bedeutung steht auf Italienisch dabei.",
+   "explanation": "**Sentirsela** = avere il coraggio: _Non me la sono sentita_ (passato prossimo con **essere**, participio in **-a**: parla Anna).",
+   "explanationHelp": "**Sentirsela** = sich etwas zutrauen: _Non me la sono sentita_ (passato prossimo mit **essere**, Partizip auf **-a**: Anna spricht).",
    "type": "ordering",
    "items": [
     {

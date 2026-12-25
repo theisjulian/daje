@@ -95,17 +95,17 @@
   },
   {
    "id": "q3",
-   "prompt": "I miei cugini mi hanno chiesto: «Quando tornerai in Sicilia?» Riferisci la domanda. Metti in ordine.",
-   "promptHelp": "Deine Cousins haben dich gefragt: „Quando tornerai in Sicilia?“ Gib die Frage wieder. Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "I cugini hanno chiesto a Luca: «Quando tornerai in Sicilia?» Riferisci la domanda. Metti in ordine.",
+   "promptHelp": "Die Cousins haben Luca gefragt: „Quando tornerai in Sicilia?“ Gib die Frage wieder. Bringe die Teile in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
      "id": "i1",
-     "text": "I miei cugini"
+     "text": "I cugini"
     },
     {
      "id": "i2",
-     "text": "mi hanno chiesto"
+     "text": "gli hanno chiesto"
     },
     {
      "id": "i3",
@@ -113,7 +113,7 @@
     },
     {
      "id": "i4",
-     "text": "sarei tornato"
+     "text": "sarebbe tornato"
     },
     {
      "id": "i5",

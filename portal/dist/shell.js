@@ -431,6 +431,8 @@ document.addEventListener('keydown', e => {
       '<button type="button" data-beamer="plus" aria-label="Schrift größer" title="Schrift größer">A+</button></div>' +
       // Build 13 (UI13-10): Tastenkürzel nicht auf der Projektion, sondern auf Abruf (nur für die Lehrkraft)
       '<button type="button" data-beamer="hilfe" class="is-hilfe" aria-expanded="false" aria-controls="beamer-hilfe">Tastenkürzel</button>' +
+      // Build 40 (P1-2): Vollbild wieder an bzw. aus (nur am Computer; Esc im Vollbild kann es beenden, der Beamer bleibt)
+      '<button type="button" data-beamer="vollbild" aria-pressed="false" hidden>Vollbild</button>' +
       '</div></div>' +
       '<button type="button" data-beamer="end" class="is-end">Beamer beenden</button>' +
       '<div id="beamer-hilfe" class="beamer-hilfe" role="group" aria-label="Tastenkürzel" hidden></div>';
@@ -443,10 +445,61 @@ document.addEventListener('keydown', e => {
     // „Vergleichen“, „Alle zeigen“, Stundenfolge und Menü „…“: beamer.js (Build 36)
     bar.querySelector('[data-beamer="minus"]').disabled = level === 0;
     bar.querySelector('[data-beamer="plus"]').disabled = level === ZOOM.length - 1;
+    vollSync();
     if (typeof window.bmLeiste === 'function') window.bmLeiste();
   };
   // ab 768 px: auch iPad hochkant (AirPlay-Spiegelung am Ständer)
   const wide = matchMedia('(min-width: 768px)');
+  /* Build 40 (P1-2) · Vollbild und Esc.
+     Im Vollbild nehmen Chrome, Edge, Firefox und Safari die Esc-Taste selbst (die Seite bekommt kein keydown).
+     1. Wo es die Keyboard-Lock-API gibt (Chrome, Edge), wird Esc im Vollbild für die Seite gesperrt: Esc nimmt dann wie
+        im Fenster genau einen Schritt zurück (Menü → Tastenkürzel → Vergleichen → Beamer). Langes Drücken von Esc beendet
+        das Vollbild weiter (Browser-Regel).
+     2. Endet das Vollbild trotzdem (Firefox/Safari beim ersten Esc, langes Esc, Browser-Knopf), gilt das als ein Schritt:
+        Ist Menü, Tastenkürzel oder Vergleichen offen, wird nur das geschlossen und der Beamer läuft im Fenster weiter
+        („…“ → „Vollbild“ holt es zurück). Ist nichts offen, endet der Beamer wie bisher.
+     Kam zum Vollbild-Ende auch ein Esc-keydown durch (manche Browser), wird kein zweiter Schritt zurückgenommen. */
+  const fein = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const kannVoll = () => !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) && (root.requestFullscreen || root.webkitRequestFullscreen));
+  // Esc als keydown bei der Seite angekommen (Schritt schon getan) bzw. noch gedrückt (langes Esc mit Keyboard-Lock)
+  let escZeit = -1e9,
+    escUnten = false;
+  addEventListener('keydown', e => e.key === 'Escape' && ((escZeit = performance.now()), (escUnten = true)), true);
+  addEventListener('keyup', e => e.key === 'Escape' && (escUnten = false), true);
+  addEventListener('blur', () => (escUnten = false));
+  function sperre(an) {
+    const kb = navigator.keyboard;
+    try {
+      if (an && kb && typeof kb.lock === 'function') kb.lock(['Escape'])?.catch?.(() => {});
+      else if (!an && kb && typeof kb.unlock === 'function') kb.unlock();
+    } catch {}
+  }
+  function vollAn() {
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!req || fsEl()) return;
+    try {
+      const r = req.call(root);
+      viaFullscreen = true;
+      if (r && r.then) r.then(() => (sperre(true), vollSync()), () => ((viaFullscreen = false), vollSync()));
+      else sperre(true);
+    } catch {
+      viaFullscreen = false;
+    }
+  }
+  function vollAus() {
+    viaFullscreen = false; // kein Schritt zurück: das Vollbild endet hier gewollt
+    sperre(false);
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
+  }
+  function vollSync() {
+    const b = bar && bar.querySelector('[data-beamer="vollbild"]');
+    if (!b) return;
+    const zeig = kannVoll() && fein();
+    if (b.hidden === zeig) b.hidden = !zeig;
+    const p = String(!!fsEl());
+    if (b.getAttribute('aria-pressed') !== p) b.setAttribute('aria-pressed', p);
+  }
   function enter() {
     if (root.classList.contains('is-beamer') || !wide.matches) return;
     apply();
@@ -455,27 +508,38 @@ document.addEventListener('keydown', e => {
     sync();
     window.scrollTo({ top: 0, behavior: 'instant' });
     viaFullscreen = false;
-    const el = root;
-    const req = el.requestFullscreen || el.webkitRequestFullscreen;
-    if (req && !document.fullscreenElement && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      try {
-        const r = req.call(el);
-        viaFullscreen = true;
-        if (r && r.catch) r.catch(() => (viaFullscreen = false));
-      } catch {
-        viaFullscreen = false;
-      }
-    }
+    if (!fsEl() && fein()) vollAn();
+    merken();
   }
   function leave() {
     if (!root.classList.contains('is-beamer')) return;
     root.classList.remove('is-beamer');
     hilfe(false);
-    const fs = document.fullscreenElement || document.webkitFullscreenElement;
-    if (fs) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
-    viaFullscreen = false;
+    vollAus();
+    merken();
     document.getElementById('beamer-open')?.focus({ preventScroll: true });
   }
+  /* Build 40 (P3-3): versehentliches Neuladen (F5) am Beamer – der Beamer läuft in diesem Tab weiter (sessionStorage,
+     nur dieser Tab, endet mit „Beamer beenden“). Vollbild braucht nach dem Laden einen Klick („…“ → „Vollbild“). */
+  const LAUF = 'daje-beamer-lauf-v1';
+  function merken() {
+    try {
+      if (root.classList.contains('is-beamer')) sessionStorage.setItem(LAUF, '1');
+      else sessionStorage.removeItem(LAUF);
+    } catch {}
+  }
+  window.dajeBeamerFortsetzen = () => {
+    let an = false;
+    try {
+      an = sessionStorage.getItem(LAUF) === '1';
+    } catch {}
+    if (!an || root.classList.contains('is-beamer') || !wide.matches || root.dataset.audience !== 'teach') return false;
+    apply();
+    root.classList.add('is-beamer');
+    if (!bar) makeBar();
+    sync();
+    return true;
+  };
   document.addEventListener('click', e => {
     const b = e.target.closest?.('#beamer-open, [data-beamer]');
     if (!b) return;
@@ -483,6 +547,7 @@ document.addEventListener('keydown', e => {
     const a = b.dataset.beamer;
     if (a === 'end') return leave();
     if (a === 'hilfe') return hilfe(b.getAttribute('aria-expanded') !== 'true');
+    if (a === 'vollbild') return fsEl() ? (vollAus(), setTimeout(vollSync, 0)) : vollAn();
     level = Math.max(0, Math.min(ZOOM.length - 1, level + (a === 'plus' ? 1 : -1)));
     apply();
     store();
@@ -490,6 +555,7 @@ document.addEventListener('keydown', e => {
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !root.classList.contains('is-beamer') || document.querySelector('dialog[open]')) return;
+    if (e.repeat) return; // gehaltenes Esc (Keyboard-Lock im Vollbild) nimmt nur einen Schritt zurück
     if (bar && !bar.querySelector('#beamer-hilfe').hidden) return hilfe(false, true); // erst die Hilfe schließen
     leave();
   });
@@ -503,7 +569,7 @@ document.addEventListener('keydown', e => {
       box.innerHTML =
         '<b>Tastenkürzel</b>' +
         (typeof window.bmHilfeHTML === 'function' ? window.bmHilfeHTML() : '') +
-        '<small class="ex-kuerzel"><span><kbd>Esc</kbd> <span>Beamer beenden</span></span></small>';
+        '<small class="ex-kuerzel"><span><kbd>Esc</kbd> <span>einen Schritt zurück, zuletzt Beamer beenden</span></span></small>';
       bar.querySelector('#bm-mehr-menu')?.setAttribute('hidden', '');
       bar.querySelector('[data-bm-mehr]')?.setAttribute('aria-expanded', 'false');
     }
@@ -517,7 +583,13 @@ document.addEventListener('keydown', e => {
   });
   /* Beim Lesen nach unten tritt die Leiste zurück (sie liegt oben rechts über dem Inhalt); Maus, Tastatur oder
      Hochscrollen holen sie wieder (Build 13, UI13-10). */
-  let ruhY = 0;
+  let ruhY = 0,
+    sprungBis = 0;
+  // Build 40: Der Sprung zur Aufgabe (Beamer an, andere Übung) ist kein Lesen nach unten – die Leiste bleibt dabei sichtbar
+  window.bmSprung = () => {
+    sprungBis = performance.now() + 500;
+    bar?.classList.remove('bm-ruhig');
+  };
   addEventListener(
     'scroll',
     () => {
@@ -525,6 +597,7 @@ document.addEventListener('keydown', e => {
         vorher = ruhY;
       ruhY = y; // auch außerhalb der Beamer-Ansicht mitführen, sonst vergleicht der erste Schritt mit einem alten Stand
       if (!bar || !root.classList.contains('is-beamer')) return;
+      if (performance.now() < sprungBis) return bar.classList.remove('bm-ruhig');
       bar.classList.toggle('bm-ruhig', y > 60 && y >= vorher && bar.querySelector('#beamer-hilfe').hidden);
     },
     { passive: true }
@@ -542,8 +615,44 @@ document.addEventListener('keydown', e => {
     },
     { passive: true }
   );
+  /* Build 40 (P2-3): Ist die Leiste unsichtbar (.bm-ruhig, pointer-events: none), holt ein Tipp in ihre Zone sie nur zurück –
+     er löst weder einen Leistenknopf noch etwas darunter aus. Der nächste Tipp trifft dann den Knopf. */
+  let schluck = 0;
+  document.addEventListener(
+    'pointerdown',
+    e => {
+      if (e.pointerType === 'mouse' || !bar || !root.classList.contains('is-beamer') || !bar.classList.contains('bm-ruhig') || bar.matches(':focus-within')) return;
+      const r = bar.getBoundingClientRect();
+      // Die versteckte Leiste ist 12 px nach oben verschoben: Zone großzügig um ihre Ruhelage
+      if (e.clientX < r.left - 12 || e.clientX > r.right + 12 || e.clientY < r.top - 12 || e.clientY > r.bottom + 24) return;
+      bar.classList.remove('bm-ruhig');
+      schluck = performance.now();
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+    true
+  );
+  document.addEventListener(
+    'click',
+    e => {
+      if (!schluck) return;
+      const frisch = performance.now() - schluck < 1000;
+      schluck = 0;
+      if (frisch) e.preventDefault(), e.stopImmediatePropagation();
+    },
+    true
+  );
   const onFs = () => {
-    if (viaFullscreen && !(document.fullscreenElement || document.webkitFullscreenElement)) leave();
+    vollSync();
+    if (fsEl() || !viaFullscreen) return;
+    viaFullscreen = false;
+    sperre(false);
+    if (!root.classList.contains('is-beamer')) return;
+    // Esc kam auch als keydown an (der Schritt ist schon getan) oder wird lang gehalten: im Fenster weiter, kein zweiter Schritt
+    if (escUnten || performance.now() - escZeit < 700) return;
+    if (bar && !bar.querySelector('#beamer-hilfe').hidden) return hilfe(false, true);
+    if (typeof window.bmSchrittZurueck === 'function' && window.bmSchrittZurueck()) return;
+    leave();
   };
   wide.addEventListener?.('change', () => !wide.matches && leave());
   document.addEventListener('fullscreenchange', onFs);
@@ -609,6 +718,7 @@ document.addEventListener('keydown', e => {
     let y = scrollY + ziel.getBoundingClientRect().top - oben;
     const r0 = rest(ziel.getBoundingClientRect().top - oben);
     if (r0 && r0 < oben) y += r0 + 4; // Rest einer Überschrift ganz hinausschieben
+    window.bmSprung?.();
     window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'instant' });
   };
   function sync() {

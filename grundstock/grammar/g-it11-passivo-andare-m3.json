@@ -46,8 +46,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti le parole in ordine: «Bisogna compilare il modulo in stampatello.» → con andare + participio.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge: derselbe Satz mit andare + Partizip.",
+   "prompt": "Riscrivi con andare + participio e metti le parole in ordine. «Bisogna compilare il modulo in stampatello.»",
+   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -70,8 +70,8 @@
   },
   {
    "id": "q2",
-   "prompt": "Metti le parole in ordine: «Non bisogna prendere queste medicine a stomaco vuoto.» → con andare + participio.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge: derselbe Satz mit andare + Partizip.",
+   "prompt": "Riscrivi con andare + participio e metti le parole in ordine. «Non bisogna prendere queste medicine a stomaco vuoto.»",
+   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -98,8 +98,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Metti le parole in ordine: «Bisognava presentare la domanda entro ieri.» → con andare + participio.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge: derselbe Satz mit andare + Partizip.",
+   "prompt": "Riscrivi con andare + participio e metti le parole in ordine. «Bisognava presentare la domanda entro ieri.»",
+   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {
@@ -122,8 +122,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Metti le parole in ordine: «Bisogna spegnere i telefoni durante l’esame.» → con andare + participio.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge: derselbe Satz mit andare + Partizip.",
+   "prompt": "Riscrivi con andare + participio e metti le parole in ordine. «Bisogna spegnere i telefoni durante l’esame.»",
+   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.",
    "type": "ordering",
    "items": [
     {

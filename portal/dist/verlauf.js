@@ -103,8 +103,11 @@
           history.pushState({ ...snapshot(), d: true }, '', location.href);
       } else if (!closingByHistory) {
         // Per Knopf geschlossen: den Dialog-Eintrag wieder entfernen, falls kein anderer Dialog offen ist.
+        // Build 40 (P2-6): history.back() ist asynchron, history.state bleibt bis zum popstate „d“. Schließen zwei Dialoge
+        // kurz nacheinander, wären zwei Zeitgeber fällig → zweimal back(), eine Seite zu weit (Sitzung → Start).
+        // dialogBack wird deshalb sofort beim Aufruf gesetzt; nur ein Zeitgeber ruft back(), popstate setzt es zurück.
         setTimeout(() => {
-          if (!openDialogs().length && history.state && history.state.d) {
+          if (!dialogBack && !openDialogs().length && history.state && history.state.d) {
             dialogBack = true;
             history.back();
           }
@@ -116,6 +119,9 @@
   window.addEventListener('popstate', e => {
     if (dialogBack) {
       dialogBack = false;
+      // Inzwischen wieder ein Dialog offen (geöffnet, bevor das popstate kam): Eintrag neu anlegen, sonst schlösse Zurück
+      // nicht den Dialog, sondern verließe die Seite.
+      if (openDialogs().length && !(history.state && history.state.d)) history.pushState({ ...snapshot(), d: true }, '', location.href);
       return;
     }
     const st = e.state || { v: 'start' };

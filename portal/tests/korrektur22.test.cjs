@@ -235,7 +235,7 @@ for (const id of ['g-daje-b1b2-128', 'g-daje-b1b2-169', 'g-daje-b1b2-171']) {
 {
   ok(/«Lassen»: fare o lasciare\?/.test(byId('g-it11-causativi-l2').title), 'Kl. 11: «Lassen»');
   // Build 39 · Nacharbeit: kein deutscher Ordnungssatz mehr (Regel: keine Übersetzung DE → IT); Vorlage italienisch in «…»
-  ok(/Metti le parole in ordine: «Bisogna compilare il modulo in stampatello\.»/.test(byId('g-it11-passivo-andare-m3').questions[0].prompt), 'Kl. 11: italienische Vorlage in «…»');
+  ok(/Riscrivi con andare \+ participio e metti le parole in ordine\. «Bisogna compilare il modulo in stampatello\.»/.test(byId('g-it11-passivo-andare-m3').questions[0].prompt), 'Kl. 11: italienische Vorlage in «…»');
   ok(/„lassen“/.test(byId('g-it11-causativi-l2').questions[0].promptHelp || ''), 'Kl. 11: deutsche Hilfe behält „…“');
   ok(/„Kannst du/.test(byId('g-it11-sprachmittlung-m1').questions[0].prompt), 'IT → DE: deutsche Aufgabe behält „…“');
   ok(/come «Commedia italiana»/.test(byId('g-it11-arte-s1').reading.text) && /Anführungszeichen \(«…»\) typografisch/.test(JSON.stringify(byId('g-it11-arte-s1').sources)), 'Kl. 11: Lesetext «…», in der Quelle genannt');

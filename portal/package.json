@@ -8,6 +8,7 @@
     "test:browser": "node tests/e2e.test.cjs",
     "test:beamer36": "node tests/beamer36.e2e.cjs",
     "test:nacharbeit39": "node tests/nacharbeit39.e2e.cjs",
+    "test:nachpruefung40": "node tests/nachpruefung40.e2e.cjs",
     "format": "prettier --write \"dist/*.js\" \"dist/*.css\""
   },
   "devDependencies": {

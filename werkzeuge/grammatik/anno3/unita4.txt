@@ -98,11 +98,11 @@ Il professore ha chiesto a Sara
 da quanto tempo
 abitava
 a Verona.
-?ordnen | I miei cugini mi hanno chiesto: «Quando tornerai in Sicilia?» Riferisci la domanda. Metti in ordine. || Deine Cousins haben dich gefragt: „Quando tornerai in Sicilia?“ Gib die Frage wieder. Bringe die Teile in die richtige Reihenfolge.
-I miei cugini
-mi hanno chiesto
+?ordnen | I cugini hanno chiesto a Luca: «Quando tornerai in Sicilia?» Riferisci la domanda. Metti in ordine. || Die Cousins haben Luca gefragt: „Quando tornerai in Sicilia?“ Gib die Frage wieder. Bringe die Teile in die richtige Reihenfolge.
+I cugini
+gli hanno chiesto
 quando
-sarei tornato
+sarebbe tornato
 in Sicilia.
 ?auswahl | Se, che, di o una parola interrogativa? Scegli. || Se, che, di oder ein Fragewort? Wähle aus.
 Il turista ha chiesto {se*|che|di} il museo era aperto la domenica.
@@ -606,12 +606,12 @@ ma (tenerci, io) [ci tengo] troppo ai miei amici di qui per (andarsene) [andarme
 E a giugno ho dato l’ultimo esame dell’anno: anche questa volta (farcela) [ce l’ho fatta]!
 
 %übung schwer | Ce l’ho fatta!
-?ordnen | Metti in ordine la frase. Significato: non ho avuto il coraggio di partire da sola. || Bringe die Teile in die richtige Reihenfolge. Die Bedeutung steht auf Italienisch dabei.
+?ordnen | Metti in ordine la frase. Parla Anna. Significato: non ho avuto il coraggio di partire da sola. || Bringe die Teile in die richtige Reihenfolge. Anna spricht; die Bedeutung steht auf Italienisch dabei.
 Non
 me la
 sono sentita
 di partire da sola.
-! **Sentirsela** = avere il coraggio: _Non me la sono sentita_ (passato prossimo con **essere**, participio in **-a**). || **Sentirsela** = sich etwas zutrauen: _Non me la sono sentita_ (passato prossimo mit **essere**, Partizip auf **-a**).
+! **Sentirsela** = avere il coraggio: _Non me la sono sentita_ (passato prossimo con **essere**, participio in **-a**: parla Anna). || **Sentirsela** = sich etwas zutrauen: _Non me la sono sentita_ (passato prossimo mit **essere**, Partizip auf **-a**: Anna spricht).
 ?frei | Racconta una situazione difficile (a scuola, nello sport, in viaggio) in cui alla fine ce l’hai fatta. Usa almeno 4 verbi pronominali (farcela, cavarsela, mettercela tutta, prendersela, andarsene, volerci …). || Erzähle von einer schwierigen Situation (Schule, Sport, Reise), die du am Ende gemeistert hast. Verwende mindestens 4 Pronominalverben.
 L’anno scorso ho fatto una gara di nuoto. All’inizio non me la sentivo e volevo andarmene. La mia allenatrice mi ha detto: «Non te la prendere se non vinci, ma metticela tutta!» Ci sono voluti tre mesi di allenamento. Il giorno della gara ce l’ho messa tutta e alla fine ce l’ho fatta: sono arrivata terza. Me la sono cavata bene!
 Zeilen: 6

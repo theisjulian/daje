@@ -95,7 +95,7 @@ Uno studente
 su tre
 non conosce
 questa tradizione.
-?ordnen | Metti le parole in ordine. Il sondaggio dice: Ferragosto – 10 % degli intervistati. È poco! || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Il sondaggio dice: Ferragosto – 10 % degli intervistati. È poco! || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
 Solo
 il 10 per cento
 degli intervistati
@@ -536,7 +536,7 @@ Mio fratello
 parla
 come se
 sapesse tutto.
-?ordnen | Metti le parole in ordine. Situazione: domani finisce la vacanza, ma voi vorreste restare ancora sette giorni. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: domani finiscono le vacanze, ma tu e la tua famiglia vorreste restare ancora sette giorni. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
 Magari
 potessimo
 restare
