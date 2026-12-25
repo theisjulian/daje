@@ -18504,6 +18504,9 @@ dialog.bm-karten::backdrop { background: var(--canvas); }
 /* --- D36-03: Meldung gleitet mit, wenn die Tab-Leiste zurückkommt (app.js misst neu) --- */
 @media (prefers-reduced-motion: no-preference) { :root #toast#toast { transition: bottom 0.25s ease; } }
 
+/* Hotfix nach Build 37 (CI-Rundgang): Buchdeckel im Wortschatz wachsen mit ihrem Inhalt, statt bei anderer Schriftmetrik abzuschneiden. */
+.ws-cover { overflow: clip; } /* clip statt hidden: kein Scroll-Container, daher wächst der Deckel über das Seitenverhältnis hinaus, wenn der Text mehr Platz braucht */
+
 /* ===== Build 39 · Nacharbeit (7k-b39-nacharbeit: D36-13, D36-14, Beamer-Teil von D36-15, Lücken im hohen Kontrast) ===== */
 /* --- D36-13: Lehrkraft-Start – drei Schnellstart-Kacheln ab 740 px in einer Reihe (vorher 2 + 1 auf dem iPad hoch);
    Kartentitel ohne automatische Silbentrennung („Unterrichts-mappe“), Knöpfe in den Karten einzeilig --- */
