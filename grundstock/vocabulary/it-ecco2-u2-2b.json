@@ -81,7 +81,16 @@
     "der Einsatz"
    ],
    "definition": "Lavoro che si deve fare; serietà nel farlo.",
-   "example": "Studio con impegno."
+   "example": "Studio con impegno.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2b-005",
@@ -201,7 +210,16 @@
     "die Tätigkeit"
    ],
    "definition": "Cosa che si fa.",
-   "example": "Le attività sono divertenti."
+   "example": "Le attività sono divertenti.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2b-015",
@@ -211,7 +229,16 @@
    ],
    "definition": "Persona che arriva in un paese per viverci.",
    "example": "Gli immigrati cercano lavoro.",
-   "related": "E immigrant"
+   "related": "E immigrant",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2b-016",
@@ -252,7 +279,16 @@
    "definition": "Idea che ci si fa di qualcosa.",
    "example": "Ho una buona impressione di lui.",
    "related": "E impression; F l’impression",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2b-019",

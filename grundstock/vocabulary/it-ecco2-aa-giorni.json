@@ -29,7 +29,8 @@
    "id": "aa-giorni-001",
    "target": "il lunedì",
    "translations": [
-    "der Montag, montags"
+    "der Montag",
+    "montags"
    ],
    "grammar": {
     "partOfSpeech": "noun",
@@ -45,7 +46,8 @@
    "id": "aa-giorni-002",
    "target": "il martedì",
    "translations": [
-    "der Dienstag, dienstags"
+    "der Dienstag",
+    "dienstags"
    ],
    "grammar": {
     "partOfSpeech": "noun",
@@ -61,7 +63,8 @@
    "id": "aa-giorni-003",
    "target": "il mercoledì",
    "translations": [
-    "der Mittwoch, mittwochs"
+    "der Mittwoch",
+    "mittwochs"
    ],
    "grammar": {
     "partOfSpeech": "noun",
@@ -77,7 +80,8 @@
    "id": "aa-giorni-004",
    "target": "il giovedì",
    "translations": [
-    "der Donnerstag, donnerstags"
+    "der Donnerstag",
+    "donnerstags"
    ],
    "grammar": {
     "partOfSpeech": "noun",
@@ -93,7 +97,8 @@
    "id": "aa-giorni-005",
    "target": "il venerdì",
    "translations": [
-    "der Freitag, freitags"
+    "der Freitag",
+    "freitags"
    ],
    "grammar": {
     "partOfSpeech": "noun",
@@ -109,7 +114,9 @@
    "id": "aa-giorni-006",
    "target": "il sabato",
    "translations": [
-    "der Samstag/Sonnabend, samstags"
+    "der Samstag",
+    "der Sonnabend",
+    "samstags"
    ],
    "grammar": {
     "partOfSpeech": "noun",
@@ -125,7 +132,8 @@
    "id": "aa-giorni-007",
    "target": "la domenica",
    "translations": [
-    "der Sonntag, sonntags"
+    "der Sonntag",
+    "sonntags"
    ],
    "grammar": {
     "partOfSpeech": "noun",

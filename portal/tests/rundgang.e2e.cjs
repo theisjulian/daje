@@ -209,7 +209,8 @@ function inspectDialog([safeTop, safeBottom]) {
   if (r.left < -0.5 || r.right > W + 0.5) out.push(`Fenster breiter als der Bildschirm`);
   const scrollers = [d, ...d.querySelectorAll('*')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1);
   scrollers.forEach(e => (e.scrollTop = e.scrollHeight));
-  const vis = el => { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return false; const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+  // Inhalt zugeklappter <details> ist nicht zu sehen, hat in Chromium aber Maße (content-visibility)
+  const vis = el => { if (el.closest('details:not([open])') && !el.closest('summary')) return false; const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return false; const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
   const els = [...d.querySelectorAll('h2, h3, p, small, button, a, label, input, select, textarea, li')].filter(vis);
   let edge = 0, cut = 0;
   for (const el of els) {

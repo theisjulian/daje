@@ -75,7 +75,7 @@ function lessonStatus(x) {
     progress,
     answered,
     done: !!progress?.lastResult,
-    percent: progress?.lastResult
+    percent: progress?.lastResult?.total
       ? Math.round((100 * progress.lastResult.correct) / progress.lastResult.total)
       : Math.round((100 * answered) / x.questions.length)
   };
@@ -114,7 +114,7 @@ function lessonCard(x) {
   const state = teacher
     ? plural(x.questions.length, 'Aufgabe', 'Aufgaben') + ' mit Lösungen'
     : st.done
-      ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} erkannt`
+      ? st.progress.lastResult.total ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} erkannt` : 'Geschrieben'
       : st.answered
         ? `${st.answered} von ${x.questions.length} beantwortet`
         : 'Noch nicht bearbeitet';
@@ -555,7 +555,7 @@ function abiturKarteHTML(lang) {
     ? `<button type="button" class="abi-weg" data-abi-hoeren><b>Hörverstehen</b><small>${hoer.filter(x => lessonStatus(x).done).length} von ${plural(hoer.length, 'Übung', 'Übungen')}${hoerLink ? ' · Weblink' : ''}</small></button>`
     : '';
   return `<section class="abi-karte glass" aria-labelledby="abi-h"><div class="abi-kopf"><div class="eyebrow">Klasse ${lj + 7}</div><h2 id="abi-h">Abitur-Training</h2><p class="small muted">${text}</p></div><div class="abi-wege">${ts
-    .map(t => `<button type="button" class="abi-weg" data-gr-topic="${esc(t.id)}"><b>${abiName(t.id)}</b><small>${done(t.items)} von ${plural(t.items.length, 'Übung', 'Übungen')}</small></button>`)
+    .map(t => `<button type="button" class="abi-weg" data-gr-topic="${esc(t.id)}"><b>${abiName(t.id).replace(' B)', '\u00a0B)')}</b><small>${done(t.items)} von ${plural(t.items.length, 'Übung', 'Übungen')}</small></button>`)
     .join('')}${hoerWeg}</div></section>`;
 }
 /* Startseite Lernende (Build 7): oben Begrüßung mit Tagesziel-Ring (Zahl nur dort), darunter genau eine Hauptaktion
@@ -827,7 +827,7 @@ function playerHTML(x) {
     const host = (() => { try { return new URL(x.media.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
     // Build 24 (S23-11): Dauer aus der Beschreibung („(ca. 1,5 Minuten)“) als Chip; in der iOS-App ein Satz, wie man zurückkommt
     const dauer = /\(ca\. ([\d,–-]+) Minuten\)/.exec(x.description || '');
-    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}${dauer ? ` · <span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : '' /* Build 37 (D36-21): Dauer in der Zeile der Adresse, keine Kapsel */}</p></div></div><a class="button primary large link-go" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-offline">Braucht Internet</p><p class="player-note link-app-hinweis">Öffnet Safari · zurück oben links „◀ daje“</p><p class="player-note">Lies zuerst die Aufgaben. Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
+    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}${dauer ? ` · <span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : '' /* Build 37 (D36-21): Dauer in der Zeile der Adresse, keine Kapsel */}</p></div></div><a class="button primary large link-go" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-offline">Braucht Internet</p><p class="player-note link-app-hinweis">Öffnet Safari · zurück oben links „◀ daje“</p><p class="player-note">${hoerVorherHTML(x) ? '' : 'Lies zuerst die Aufgaben. ' /* Build 42 (L41-21): sonst sagt es schon der Kasten darunter */}Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
   }
   if (x.media.type === 'film') {
     return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Film${x.media.year ? ' · ' + x.media.year : ''}</span><b>${esc(x.media.title)}</b>${x.media.scene ? `<p>${esc(x.media.scene)}</p>` : ''}</div></div><p class="player-note">Die Szene zeigt deine Lehrkraft im Unterricht. Die Aufgaben kannst du trotzdem schon ansehen und danach lösen.</p>${x.media.trailerVideoId ? `<p class="player-note"><a href="https://www.youtube.com/watch?v=${x.media.trailerVideoId}" target="_blank" rel="noopener">Trailer ansehen</a></p>` : ''}`;
@@ -1924,10 +1924,18 @@ function focusMode() {
   } catch {}
   return matchMedia('(max-width: 899px)').matches;
 }
+let bannerKlein = false; // Ergebnis auf eine Zeile verkleinert (Build 42, L41-07); nach jeder Korrektur wieder groß
 function setFocusMode(on) {
   try {
     localStorage.setItem('daje-fokus-v1', on ? '1' : '0');
   } catch {}
+}
+/* Build 42 (L41-08): Beim Verbessern („Fehler wiederholen“) führen Weiter/Zurück nur zu den Aufgaben, die noch nicht stimmen.
+   Sonst alle Aufgaben der Reihe nach. */
+function focusZiel(x, von, richtung) {
+  const k = retryKept(x, lessonProgress());
+  for (let i = von + richtung; i >= 0 && i < x.questions.length; i += richtung) if (!k || (GRADED(x.questions[i]) && !k.whole.includes(x.questions[i].id))) return i;
+  return -1;
 }
 function focusNavHTML(x) {
   const n = x.questions.length;
@@ -1935,13 +1943,13 @@ function focusNavHTML(x) {
   const open = x.questions.findIndex(q => !String(answers[q.id] ?? '').trim());
   const openCount = x.questions.filter(q => !String(answers[q.id] ?? '').trim()).length;
   const hint =
-    focusIndex === n - 1 && open >= 0 && open !== focusIndex
+    focusIndex === n - 1 && open >= 0 && open !== focusIndex && !retryKept(x, lessonProgress())
       ? `<button type="button" class="quiet focus-open" data-focus-go="${open}">${plural(openCount, 'Aufgabe', 'Aufgaben')} noch offen · zur ersten</button>`
       : '';
   // Build 13 (UI13-02/06): Die Aufgaben-Navigation ist im Fokus-Modus selbst die mitlaufende untere Leiste
   // [Text][Merkkasten] ‹ Aufgabe 2 von 6 [Weiter] (Werkzeuge setzt layout.js davor). Position heißt immer
   // „Aufgabe n von m“ (ohne Balken), der Stand „3/10“ steht nur mit Balken in der Korrigieren-Leiste.
-  return `${hint}<div class="focus-nav" role="group" aria-label="Aufgaben"><button type="button" class="button secondary fn-prev" data-focus="prev" ${focusIndex === 0 ? 'disabled' : ''}><span class="fn-pfeil" aria-hidden="true">‹</span><span class="fn-t">Zurück</span></button><span class="focus-count"><span class="fn-lang">Aufgabe ${focusIndex + 1} von ${n}</span><span class="fn-kurz" aria-hidden="true"><b>${focusIndex + 1}</b> von ${n}</span></span><button type="button" class="button primary" data-focus="next" ${focusIndex >= n - 1 ? 'hidden' : ''}>Weiter</button></div>`;
+  return `${hint}<div class="focus-nav" role="group" aria-label="Aufgaben"><button type="button" class="button secondary fn-prev" data-focus="prev" ${focusZiel(x, focusIndex, -1) < 0 ? 'disabled' : ''}><span class="fn-pfeil" aria-hidden="true">‹</span><span class="fn-t">Zurück</span></button><span class="focus-count"><span class="fn-lang">Aufgabe ${focusIndex + 1} von ${n}</span><span class="fn-kurz" aria-hidden="true"><b>${focusIndex + 1}</b> von ${n}</span></span><button type="button" class="button primary" data-focus="next" ${focusZiel(x, focusIndex, 1) < 0 ? 'hidden' : ''}>Weiter</button></div>`;
 }
 function refreshFocusNav(x) {
   const nav = document.querySelector('.focus-nav');
@@ -1966,7 +1974,10 @@ function showFocus(i) {
   );
   refreshFocusNav(x);
   const form = $('listening-form');
-  form?.classList.toggle('at-end', focusIndex === x.questions.length - 1);
+  form?.classList.toggle('at-end', focusZiel(x, focusIndex, 1) < 0);
+  // Build 42 (L41-07): Beim Durchgehen der Aufgaben schrumpft das Ergebnis auf eine Zeile
+  bannerKlein = true;
+  document.querySelector('.lesson-page .result-banner')?.classList.add('is-klein');
   document.querySelectorAll('.qstep').forEach((a, k) => a.classList.toggle('is-current', k === focusIndex));
   const head = document.querySelector('.tasks-head');
   if (head && head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: 'start' });
@@ -1976,13 +1987,20 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-focus]');
   if (b) {
     const a = b.dataset.focus;
-    if (a === 'prev') return showFocus(focusIndex - 1);
-    if (a === 'next') return showFocus(focusIndex + 1);
+    if (a === 'prev' || a === 'next') {
+      const i = focusZiel(currentLesson(), focusIndex, a === 'next' ? 1 : -1);
+      return i < 0 ? undefined : showFocus(i);
+    }
     setFocusMode(a === 'on');
     return renderListening();
   }
   const go = e.target.closest('[data-focus-go]');
-  if (go) return showFocus(Number(go.dataset.focusGo));
+  if (go) {
+    const i = Number(go.dataset.focusGo);
+    if ($('listening-form')?.classList.contains('focus')) showFocus(i);
+    if (go.closest('.result-banner')) document.querySelector(`#listening-form fieldset.q[data-index="${i}"]`)?.scrollIntoView({ block: 'start' });
+    return;
+  }
   const step = e.target.closest('.qstep');
   if (step) {
     // Kein Seitenwechsel über den Anker: im Fokus-Modus zur Aufgabe wechseln, sonst hinscrollen
@@ -2060,16 +2078,26 @@ function nextInTopic(x) {
   const i = items.findIndex(y => y.id === x.id);
   return i >= 0 ? items[i + 1] || null : null;
 }
-/* Build 24 (S23-01): Weiter nach einer Abgabe ohne Bewertung – nächste Übung im Thema, sonst zurück zum Thema bzw. zur Hörliste.
+/* Build 24 (S23-01): Weiter nach einer Abgabe – nächste Übung im Thema, sonst zurück zum Thema bzw. zur Hörliste.
+   Build 42 (L41-06): auch nach bewerteten Übungen; steht „Fehler wiederholen“ davor, ist dieser Knopf der zweite.
    In Klassensitzung/Aufgabe hängt aufgabe.js „Nächste Aufgabe“ an; dort kein eigener Knopf. */
-function offenWeiterHTML(x, nx) {
+function weiterKnopf(x, nx, klasse = 'primary') {
+  const knopf = (attr, text) => `<button type="button" class="button ${klasse}" ${attr}>${text}</button>`;
+  if (nx) return knopf(`data-lesson="${esc(nx.id)}"`, 'Nächste Übung');
   if (EMBED || (typeof klCur !== 'undefined' && klCur) || (typeof hwCurrent !== 'undefined' && hwCurrent)) return '';
-  if (nx) return `<p class="retry-row"><button type="button" class="button primary" data-lesson="${esc(nx.id)}">Nächste Übung</button></p>`;
-  if (x.kind === 'grammar' && x.grammar?.topic && x.catalog?.tags?.includes('cils')) return '';
-  if (x.kind === 'grammar' && x.grammar?.topic) return `<p class="retry-row"><button type="button" class="button primary" data-gr-topic="${esc(x.grammar.topic)}">Zurück zum Thema</button></p>`;
-  if (x.kind !== 'grammar') return `<p class="retry-row"><button type="button" class="button primary" data-nav="hoeren">Alle Hörübungen</button></p>`;
-  return '';
+  if (/^wf-/.test(x.id) || x.catalog?.tags?.includes('cils')) return ''; // „Neu würfeln“ bzw. Prüfungstraining haben eigene Knöpfe
+  if (x.kind !== 'grammar') return knopf('data-nav="hoeren"', 'Alle Hörübungen');
+  if (typeof GG_ID !== 'undefined' && x.id === GG_ID) return knopf('data-gr-home', 'Zur Grammatik'); // „Gemischt“ hat keine Themenseite
+  return x.grammar?.topic ? knopf(`data-gr-topic="${esc(x.grammar.topic)}"`, 'Zurück zum Thema') : '';
 }
+/* Build 42 (L41-14): Offene Aufgaben zählen nicht zur Punktzahl. Ist eine leer geblieben, sagt das Ergebnis es – mit Sprung dorthin. */
+function leerHTML(x, state) {
+  const leer = x.questions.map((q, i) => i).filter(i => !GRADED(x.questions[i]) && !String(state.answers[x.questions[i].id] ?? '').trim());
+  if (!leer.length || x.questions.length < 2) return '';
+  return `<p class="rb-leer"><span>${leer.length === 1 ? `Aufgabe ${leer[0] + 1} ist noch leer.` : `${leer.length} Aufgaben sind noch leer.`}</span> <button type="button" class="quiet" data-focus-go="${leer[0]}">${leer.length === 1 ? 'Zur Aufgabe' : 'Zur ersten'}</button></p>`;
+}
+/* Build 42 (L41-08): Welche Aufgaben stimmen noch nicht? Indizes der bewerteten Aufgaben mit Fehlern. */
+const falscheAufgaben = (x, state) => x.questions.map((q, i) => i).filter(i => GRADED(x.questions[i]) && !TheisContent.assessAnswer(x.questions[i], state.answers[x.questions[i].id]));
 /* ---------- Ergebnis, überall gleich aufgebaut (Übung, Wortschatz-Runde, Verben, Zahlen) ----------
    Medaille mit dem Anteil als Ring, ein kurzes Lob passend zum Ergebnis, Fehler, ein klarer nächster Schritt. */
 function ergebnisLob(good, total) {
@@ -2099,7 +2127,7 @@ function resultBanner(x, state) {
   const nx = nextInTopic(x);
   // Build 24 (S23-01): auch nach rein offenen Aufgaben (Teil B, Kolloquium, Sprachmittlung) ein nächster Schritt
   if (!r.total)
-    return `<section class="result-banner" role="status"><div class="result-score is-abgegeben"><b aria-hidden="true">✓</b><span class="sr-only">abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p>${offenWeiterHTML(x, nx)}</div></section>`;
+    return `<section class="result-banner" role="status"><div class="result-score is-abgegeben"><b aria-hidden="true">✓</b><span class="sr-only">abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p>${leerHTML(x, state)}${(b => (b ? `<p class="retry-row">${b}</p>` : ''))(weiterKnopf(x, nx))}</div></section>`;
   const gram = x.kind === 'grammar';
   // Build 12 (S12-03): „Schau dir den Merkkasten an“ nur, wenn es zu dieser Übung einen Merkkasten gibt
   const merk = gram ? (x.grammar && grammarRuleOf(x) ? 'Schau dir den Merkkasten noch einmal an. ' : '') : 'Hör noch einmal hin. ';
@@ -2114,8 +2142,11 @@ function resultBanner(x, state) {
       : r.correct < r.total / 2 && merk
         ? merk.trim()
         : `Unter ${gram ? 'jeder Aufgabe' : 'jeder Frage'} stehen Lösung und Erklärung.`;
+  const weiter = weiterKnopf(x, nx, perfect ? 'primary' : 'secondary');
+  const falsch = perfect || x.questions.length < 2 ? [] : falscheAufgaben(x, state);
+  const wo = falsch.length && falsch.length <= 6 ? `<p class="rb-falsch"><span>Noch nicht richtig: Aufgabe</span> <b>${falsch.map(i => i + 1).join(', ')}</b></p>` : '';
   // Eine Hauptaktion: bei Fehlern „Fehler wiederholen“, sonst „Nächste Übung“ (UI8-04)
-  return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2>${r.assisted || text ? `<p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>` : ''}${!perfect || nx ? `<p class="retry-row">${!perfect ? '<button type="button" class="button primary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${nx ? `<button type="button" class="button ${!perfect ? 'secondary' : 'primary'}" data-lesson="${esc(nx.id)}">Nächste Übung</button>` : ''}</p>` : ''}</div></section>`;
+  return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2>${r.assisted || text ? `<p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>` : ''}${wo}${leerHTML(x, state)}${!perfect || weiter ? `<p class="retry-row">${!perfect ? '<button type="button" class="button primary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${weiter}</p>` : ''}</div></section>`;
 }
 
 /* „Fehler wiederholen“: falsche Antworten (bei Lückentexten usw. nur die falschen Lücken) leeren,
@@ -2232,10 +2263,11 @@ function stepsHTML(x, state) {
   }
   // Build 15 (L15-17): Segmente nur als Anzeige (Leiste aria-hidden, Segmente nicht per Tab erreichbar) – keine 5-px-Links
   // für VoiceOver; ein Mausklick springt weiter, die Navigation läuft über ‹ ›.
+  const falsch = state.checked ? falscheAufgaben(x, state) : []; // Build 42 (L41-08): rot, was noch nicht stimmt
   return x.questions
     .map(
       (q, i) =>
-        `<a class="qstep ${String(state.answers[q.id] ?? '').trim() ? 'is-done' : ''}${i === focusIndex ? ' is-current' : ''}" href="#q-${esc(q.id)}" tabindex="-1" aria-label="Aufgabe ${i + 1}"></a>`
+        `<a class="qstep ${String(state.answers[q.id] ?? '').trim() ? 'is-done' : ''}${falsch.includes(i) ? ' is-falsch' : ''}${i === focusIndex ? ' is-current' : ''}" href="#q-${esc(q.id)}" tabindex="-1" aria-label="Aufgabe ${i + 1}"></a>`
     )
     .join('');
 }
@@ -2615,6 +2647,7 @@ function renderListening(preview = false) {
   if (focusLesson !== x.id) {
     focusLesson = x.id;
     focusIndex = 0;
+    bannerKlein = false;
   }
   focusIndex = Math.min(focusIndex, x.questions.length - 1);
   const kept = retryKept(x, state);
@@ -2650,7 +2683,7 @@ function renderListening(preview = false) {
         ${!teacher && x.questions.length > 1 ? `<div class="view-switch" role="group" aria-label="Darstellung der Aufgaben"><button type="button" data-focus="on" aria-pressed="${focus}">Eine nach der anderen</button><button type="button" data-focus="off" aria-pressed="${!focus}">Alle auf einmal</button></div>` : ''}
         <div class="qsteps${x.questions.length < 2 ? ' is-single' : ''}" id="qsteps" aria-hidden="true">${stepsHTML(x, state)}</div>
         ${resultBanner(x, state)}
-        <form id="listening-form" class="${focus ? 'focus' : ''}${focus && focusIndex === x.questions.length - 1 ? ' at-end' : ''}" novalidate>
+        <form id="listening-form" class="${focus ? 'focus' : ''}${focus && focusZiel(x, focusIndex, 1) < 0 ? ' at-end' : ''}" novalidate>
           ${(() => {
             // Zwischenüberschrift, sobald ein neuer Abschnitt beginnt (z. B. „Primo ascolto“), nicht im Fokus-Modus.
             let last = '';
@@ -2673,6 +2706,7 @@ function renderListening(preview = false) {
     </div>
     ${EMBED ? `<footer class="embed-foot"><a class="brandmark" href="${esc(dajeLinkBase().href)}" target="_blank" rel="noopener">daje · © 2026 <span class="embed-logo">theisapps</span></a></footer>` : ''}
   </div>`;
+  if (focus && bannerKlein) document.querySelector('.lesson-page .result-banner')?.classList.add('is-klein');
   applyRetryKeep(x, state);
   afterCheckBar(state);
   const audio = $('listening-audio');

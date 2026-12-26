@@ -299,7 +299,10 @@ WORDS.forEach(w => {
 });
 
 // Explicit grammar metadata; no gender guessed from an unknown ending.
+// Build 42 (L41-03): „l’“ verrät das Geschlecht nicht, deshalb hier ausdrücklich (Wörterbuch)
+const L_GENUS = { 'l’italiano': 'm', 'l’inglese': 'm', 'l’arabo': 'm', 'l’industria': 'f', 'l’amico': 'm', 'l’amica': 'f', 'l’attrazione': 'f', 'l’edificio': 'm' };
 WORDS.forEach(w => {
+  if (L_GENUS[w.target]) w.grammar = { partOfSpeech: 'noun', gender: L_GENUS[w.target] === 'f' ? 'feminine' : 'masculine', article: 'l’' };
   const article = w.target.match(/^(il|lo|la|gli|le|i) /)?.[1];
   if (article) {
     w.grammar = {

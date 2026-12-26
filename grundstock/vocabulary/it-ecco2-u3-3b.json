@@ -270,7 +270,16 @@
     "Wasser mit Kohlensäure"
    ],
    "definition": "Liquido da bere con le bollicine.",
-   "example": "Preferisco l’acqua frizzante."
+   "example": "Preferisco l’acqua frizzante.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3b-020",
@@ -481,7 +490,16 @@
     "stilles Wasser"
    ],
    "definition": "Liquido da bere senza bollicine.",
-   "example": "Prendo l’acqua naturale."
+   "example": "Prendo l’acqua naturale.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3b-037",
@@ -539,6 +557,9 @@
    "target": "il/la coetaneo/-a, le coetanee",
    "translations": [
     "der/die Alters-/Zeitgenosse/-in"
+   ],
+   "acceptedTranslations": [
+    "der/die Altersgenosse/-in"
    ],
    "definition": "Persona della stessa età.",
    "example": "I miei coetanei ascoltano questa musica.",

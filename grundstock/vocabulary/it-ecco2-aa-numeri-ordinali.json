@@ -87,7 +87,16 @@
    "translations": [
     "der/die Achte"
    ],
-   "usage": "8°"
+   "usage": "8°",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "aa-numeri-ordinali-009",

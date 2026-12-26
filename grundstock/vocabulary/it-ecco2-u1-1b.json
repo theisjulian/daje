@@ -73,7 +73,16 @@
    ],
    "definition": "Esperienza insolita e emozionante.",
    "example": "Che avventura è stata la gita!",
-   "related": "E adventure; F l’aventure"
+   "related": "E adventure; F l’aventure",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1b-004",
@@ -380,7 +389,16 @@
    ],
    "definition": "Un tempo brevissimo.",
    "example": "In un attimo è finito tutto.",
-   "synonyms": "il momento"
+   "synonyms": "il momento",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1b-029",
@@ -473,7 +491,16 @@
    ],
    "definition": "Saluto di chi parte per sempre.",
    "example": "Un triste addio alla stazione.",
-   "usage": "pl. gli addii"
+   "usage": "pl. gli addii",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1b-035",

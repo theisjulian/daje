@@ -63,7 +63,12 @@
         "die Gemeinschaft der italienischsprachigen Länder und Menschen"
       ],
       "acceptedAnswers": [],
-      "example": "La Comunità dell’Italofonia."
+      "example": "La Comunità dell’Italofonia.",
+      "grammar": {
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "article": "l’"
+      }
     },
     {
       "id": "w2",

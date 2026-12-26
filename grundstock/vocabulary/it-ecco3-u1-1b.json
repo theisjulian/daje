@@ -165,7 +165,16 @@
    ],
    "definition": "Il profilo personale su un sito o un’app.",
    "example": "Ho creato un nuovo account per il gioco.",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1b-012",
@@ -233,7 +242,16 @@
     "die Atmosphäre"
    ],
    "definition": "Lo stato d’animo che si sente in un luogo.",
-   "example": "In questo locale c’è un’atmosfera piacevole."
+   "example": "In questo locale c’è un’atmosfera piacevole.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1b-018",
@@ -632,7 +650,16 @@
    ],
    "definition": "Quando una persona diventa parte di un gruppo o di una società.",
    "example": "La scuola aiuta l’integrazione dei ragazzi stranieri.",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1b-048",

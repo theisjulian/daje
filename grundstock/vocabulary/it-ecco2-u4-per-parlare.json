@@ -228,7 +228,16 @@
    ],
    "definition": "Persona che crea opere d’arte.",
    "example": "L’artista dipinge un quadro.",
-   "usage": "m./f."
+   "usage": "m./f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-per-parlare-021",
@@ -248,7 +257,16 @@
    "definition": "Persona che insegna.",
    "example": "L’insegnante spiega la lezione.",
    "related": "F enseignant",
-   "synonyms": "il/la prof(essore/-ssa)"
+   "synonyms": "il/la prof(essore/-ssa)",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-per-parlare-023",
@@ -257,7 +275,16 @@
     "der Anwalt / die Anwältin"
    ],
    "definition": "Persona che difende qualcuno in tribunale.",
-   "example": "L’avvocato difende il cliente."
+   "example": "L’avvocato difende il cliente.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-per-parlare-024",
@@ -266,7 +293,16 @@
     "der/die Architekt/in"
    ],
    "definition": "Persona che progetta case e edifici.",
-   "example": "L’architetto progetta una casa."
+   "example": "L’architetto progetta una casa.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-per-parlare-025",
@@ -275,7 +311,16 @@
     "der Ingenieur"
    ],
    "definition": "Persona che progetta macchine e costruzioni.",
-   "example": "L’ingegnere costruisce un ponte."
+   "example": "L’ingegnere costruisce un ponte.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-per-parlare-026",

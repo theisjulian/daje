@@ -101,7 +101,16 @@
    "definition": "La lingua che si parla in Italia.",
    "example": "L’italiano è una lingua molto musicale.",
    "related": "E Italian; F italien",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "ciao-008",
@@ -159,7 +168,16 @@
    "definition": "La lingua più usata nel mondo per comunicare.",
    "example": "L’inglese è la mia seconda lingua.",
    "related": "E English",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "ciao-012",
@@ -210,7 +228,16 @@
    ],
    "definition": "Lingua parlata in Marocco, Egitto e in molti altri paesi.",
    "example": "Karim parla arabo e italiano.",
-   "related": "F arabe"
+   "related": "F arabe",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "ciao-016",

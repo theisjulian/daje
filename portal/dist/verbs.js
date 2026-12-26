@@ -582,6 +582,12 @@ function vbDiagnose(forms, raw, ctx) {
     const other = ctx.verb.tenses[ctx.tense].findIndex((f, i) => i !== ctx.p && f.some(x => vbNorm(x) === v));
     if (other >= 0) return { kind: 'person', msg: `Das ist die Form für „${persons[other]}“ – gesucht: „${persons[ctx.p]}“.`, html: `Das ist die Form für<i lang="it"> ${persons[other]}</i> – gesucht:<i lang="it"> ${persons[ctx.p]}</i>` };
   }
+  // Build 42 (L41-22): Stimmt der Stamm und nur die Endung nicht (parlono statt parlano), ist es die Endung, kein Tippfehler
+  if (ctx && ctx.verb && ctx.verb.tenses?.[ctx.tense] && !compound) {
+    const stamm = String(ctx.verb.inf || '').replace(/(?:arsi|ersi|irsi|are|ere|ire)$/, '');
+    if (stamm.length >= 2 && fs.some(f => f.startsWith(stamm) && v.startsWith(stamm) && f !== v) && v.length > stamm.length)
+      return { kind: 'ending', msg: `Prüfe die Endung für „${vbPersons(ctx.tense)[ctx.p]}“.` };
+  }
   if (fs.some(f => vbNear(f, v))) return { kind: 'typo', msg: 'Fast: Ein Buchstabe ist falsch, fehlt oder ist vertauscht.' };
   if (fs.some(f => { let i = 0; while (i < f.length && f[i] === v[i]) i++; return i >= 3 && i >= f.length - 3 && Math.abs(f.length - v.length) <= 2; }))
     return { kind: 'ending', msg: 'Der Stamm stimmt. Prüfe die Endung.' };
@@ -634,7 +640,7 @@ const vbFeedback = (st, forms, raw, ctx) => {
   if (st === 'ok' || st === 'apos' || st === 'accent' || raw === undefined || !vbNorm(raw)) return st === 'ok' ? 'Richtig' : st === 'apos' ? 'Richtig. Mit Akzent:' + f(forms[0]) : st === 'accent' ? 'Fast: Prüfe den Akzent.' + f(forms[0]) : 'Lösung:' + f(forms.join(' / '));
   // Falsch (Build 9, S9-09): eigene Antwort, Lösung und – wenn erkennbar – woran es lag, wie im Wortschatz
   const d = vbDiagnose(forms, raw, ctx);
-  return `<span class="vb-fb-sol">Lösung:${f(forms.join(' / '))}</span> <span class="vb-fb-yours">Deine Antwort: <s lang="it">${esc(raw)}</s></span>${d ? ` <span class="vb-fb-why">${d.html || esc(d.msg)}</span>` : ''}`;
+  return `<span class="vb-fb-sol">Lösung:${f(forms.join(' / '))}</span>${ctx && ctx.tabelle ? '' /* steht im Feld daneben */ : ` <span class="vb-fb-yours">Deine Antwort: <s lang="it">${esc(raw)}</s></span>`}${d ? ` <span class="vb-fb-why">${d.html || esc(d.msg)}</span>` : ''}`;
 };
 /* CSS-Klasse der Rückmeldung (Apostroph statt Akzent zählt als richtig). */
 const vbCls = st => (st === 'apos' ? 'ok' : st);
@@ -680,7 +686,7 @@ function vbTable() {
     persons = vbPersons(VB_STATE.tense);
   const rows = persons.map((p, i) => {
     const st = VB_STATE.checked ? vbJudge(forms[i], VB_STATE.answers[i] || '') : '';
-    const msg = !VB_STATE.checked ? '' : vbFeedback(st, forms[i], VB_STATE.answers[i] || '', { verb: v, tense: VB_STATE.tense, p: i });
+    const msg = !VB_STATE.checked ? '' : vbFeedback(st, forms[i], VB_STATE.answers[i] || '', { verb: v, tense: VB_STATE.tense, p: i, tabelle: true });
     return `<tr class="vb-r ${vbCls(st)}"><th scope="row">${p}</th><td><input class="vb-in" data-vb-in="${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(VB_STATE.answers[i] || '')}" ${VB_STATE.checked ? 'readonly' : ''} aria-label="${p}"></td><td class="vb-fb" role="status">${msg}</td></tr>`;
   }).join('');
   const ok = VB_STATE.checked ? persons.filter((_, i) => vbOk(vbJudge(forms[i], VB_STATE.answers[i] || ''))).length : 0;

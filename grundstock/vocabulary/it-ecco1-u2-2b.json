@@ -173,7 +173,16 @@
    ],
    "definition": "Firma di una persona famosa.",
    "example": "Ho l’autografo di un cantante.",
-   "related": "F l’autographe"
+   "related": "F l’autographe",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2b-011",
@@ -641,7 +650,16 @@
    ],
    "definition": "Pensiero nuovo che viene in mente.",
    "example": "Ho un’idea!",
-   "usage": "pl. le idee"
+   "usage": "pl. le idee",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2b-044",

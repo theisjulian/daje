@@ -482,6 +482,7 @@ function checkListening() {
     s.tries = (s.tries || 0) + 1;
     solShown.clear();
     focusIndex = 0;
+    bannerKlein = false;
     const ok = persistPortal();
     renderListening();
     const banner = document.querySelector('.result-banner');
@@ -503,7 +504,9 @@ function checkListening() {
   solShown.clear();
   uebLogCheck(x);
   if (graded.length) window.dajeHaptik?.(correct === total ? 'richtig' : correct ? 'teilweise' : 'falsch'); // nur iOS-App
-  focusIndex = 0; // im Fokus-Modus die Rückmeldung von vorn durchgehen
+  // Im Fokus-Modus bei der ersten Aufgabe beginnen, die noch nicht stimmt (Build 42, L41-08), sonst von vorn
+  focusIndex = Math.max(0, falscheAufgaben(x, s)[0] ?? 0);
+  bannerKlein = false;
   const ok = persistPortal();
   renderListening();
   // Ergebnis mit „Fehler wiederholen“ und „Nächste Übung“ in den Blick holen (sonst bleibt es oberhalb verborgen);
@@ -577,43 +580,6 @@ function historyPage() {
         'verlauf'
       )
     }</div>${p.history.length ? '<button class="quiet small" data-portal="clear-history">Verlauf leeren</button>' : ''}`;
-}
-function startVocabularySet(id, mode = 'write') {
-  const x = contentList('vocabulary').find(x => x.id === id);
-  if (!x) return;
-  config.language = x.language;
-  config.direction = /^it-redemittel-/.test(id) ? 'it-de' : $('set-direction')?.value || 'de-it';
-  config.mode = mode;
-  const words = x.entries.map(w => ({
-    id: x.id + '-' + w.id,
-    target: w.target,
-    translations: w.translations,
-    acceptedAnswers: w.acceptedAnswers,
-    grammar: w.grammar,
-    answerPolicy: w.answerPolicy,
-    language: x.language,
-    label: x.section === x.title ? x.title : x.title + ' · ' + x.section,
-    def: w.definition,
-    example: w.example,
-    related: w.related,
-    synonyms: w.synonyms,
-    antonyms: w.antonyms,
-    family: w.family,
-    usage: w.usage,
-    contrast: w.contrast,
-    say: w.say,
-    ipa: w.ipa,
-    audio: w.audio,
-    image: w.image
-  }));
-  if ($('vocabulary-set-dialog')?.open) $('vocabulary-set-dialog').close();
-  // „Weitermachen“: Abschnitt (Lektion · Teil) und Buch statt des langen Listentitels
-  const tb = x.catalog?.textbook || {};
-  const unit = /^\d/.test(tb.unit || '') ? 'Lektion ' + tb.unit : tb.unit || '';
-  const meta = tb.section ? { label: [unit, tb.section].filter(Boolean).join(' · '), sub: [(isCourseSeries(tb.series) && ANNO_NAMES[Number(tb.volume)]) || [tb.series, tb.volume].filter(Boolean).join(' '), x.catalog?.grade ? 'Klasse ' + x.catalog.grade : ''].filter(Boolean).join(' · ') } : { label: x.title, sub: x.collection || '' };
-  start(mode === 'definition' ? words.filter(w => w.def) : words, mode, meta);
-  view = 'lernen';
-  markPortalNav('vokabeln');
 }
 function showTheisAccount() {
   let dialog = $('theis-account-dialog');
@@ -958,7 +924,6 @@ function portalClick(e) {
   if (b.dataset.teaching) return showTeaching(b.dataset.teaching);
   if (b.dataset.lesson) return openListening(b.dataset.lesson);
   if (b.dataset.vocabSet) return showVocabularySet(b.dataset.vocabSet);
-  if (b.dataset.vocabTrain) return startVocabularySet(b.dataset.vocabTrain, b.dataset.trainingMode);
   if (b.dataset.favoriteId) {
     const p = portalProfile(),
       k = favoriteKey(b.dataset.favoriteKind, b.dataset.favoriteId);
@@ -1209,39 +1174,9 @@ function showTeaching(id) {
 }
 /* printTeaching: Druckvorschau mit Anpassen-Dialog in dialog.js (Build 33 · Druck: alter Druckweg entfernt) */
 
+/* Build 42 (L41-09): eine einzelne Liste öffnet dasselbe Übungsart-Blatt wie eine ganze Lektion (wortschatz.js trainDialog). */
 function showVocabularySet(id) {
-  const x = contentList('vocabulary').find(x => x.id === id);
-  if (!x) return;
-  let dialog = $('vocabulary-set-dialog');
-  if (!dialog) {
-    dialog = document.createElement('dialog');
-    dialog.id = 'vocabulary-set-dialog';
-    dialog.setAttribute('aria-labelledby', 'vocabulary-set-title');
-    document.body.append(dialog);
-  }
-  // Build 15 (L15-06): Redemittel als Wendungen wiedererkennen (Italienisch → Bedeutung), nicht Deutsch → Italienisch schreiben
-  const wendung = /^it-redemittel-/.test(x.id);
-  dialog.innerHTML = `<div class="dialog-head"><h2 id="vocabulary-set-title">${esc(x.title)}</h2><button class="button secondary" data-close="vocabulary-set-dialog">Schließen</button></div><p>${portalLang(x.language)} · ${x.level} · ${x.entries.length} ${wendung ? 'Wendungen' : 'Wörter'}</p><details class="activity-word-preview"><summary>${wendung ? 'Wendungen ansehen' : 'Wörter ansehen'}</summary>${x.entries.map(w => `<p><b>${esc(w.target)}</b><span>${esc(w.translations.join(' / '))}</span></p>`).join('')}</details>${wendung ? '<p class="small muted wendung-note">Wendungen lernst du im Zusammenhang: Du siehst die italienische Wendung mit Beispielsatz und erkennst ihre Bedeutung.</p>' : `<label class="field">Abfragerichtung<select id="set-direction"><option value="de-it">Deutsch → ${portalLang(x.language)}</option><option value="it-de">${portalLang(x.language)} → Deutsch</option></select></label>`}<div class="mode-list">${(wendung
-    ? [
-        ['mix', 'Gemischt', 'Ansehen, erkennen, erinnern im Wechsel'],
-        ['cards', 'Karten', 'Bedeutung erinnern und selbst einschätzen'],
-        ['match', 'Zuordnen', 'Wendungen und Bedeutungen verbinden']
-      ]
-    : [
-    ['cards', 'Karten', 'Erinnern und selbst einschätzen'],
-    ['write', 'Schreiben', 'Antworten selbst eingeben'],
-    ['match', 'Zuordnen', 'Wörter wiedererkennen'],
-    ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden'],
-    ['mix', 'Gemischt', 'Erkennen, erinnern, schreiben im Wechsel']
-  ])
-    .map(
-      ([mode, title, desc]) =>
-        `<button class="mode" data-vocab-train="${id}" data-training-mode="${mode}" ${mode === 'definition' && !x.entries.some(w => w.definition) ? 'disabled' : ''}><b>${title}</b><small>${desc}</small></button>`
-    )
-    .join(
-      ''
-    )}</div><p class="small muted">Eine Runde hat bis zu ${config.count} ${wendung ? 'Wendungen' : 'Wörter'}.</p>`;
-  dialog.showModal();
+  if (typeof window.wsListeUeben === 'function') window.wsListeUeben(id);
 }
 
 function allTrainingWords() {
@@ -1253,6 +1188,7 @@ function allTrainingWords() {
         target: w.target,
         translations: w.translations,
         acceptedAnswers: w.acceptedAnswers,
+        acceptedTranslations: w.acceptedTranslations,
         grammar: w.grammar,
         answerPolicy: w.answerPolicy,
         language: x.language,

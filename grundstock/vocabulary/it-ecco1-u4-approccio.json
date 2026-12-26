@@ -101,7 +101,16 @@
    ],
    "definition": "Casa in un edificio con più piani.",
    "example": "Abito in un appartamento al terzo piano.",
-   "related": "E apartment; F l’appartement"
+   "related": "E apartment; F l’appartement",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-007",
@@ -295,7 +304,16 @@
    ],
    "definition": "Stagione fredda dopo l’autunno.",
    "example": "D’inverno c’è la neve.",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-021",
@@ -335,7 +353,16 @@
    ],
    "definition": "Attività che si fa per piacere nel tempo libero.",
    "example": "Qual è il tuo hobby? – Suono il flauto.",
-   "usage": "pl. gli hobby"
+   "usage": "pl. gli hobby",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-024",
@@ -455,7 +482,16 @@
     "das Training"
    ],
    "definition": "Preparazione fisica per uno sport.",
-   "example": "Gioco a calcio. Vado all’allenamento il mercoledì."
+   "example": "Gioco a calcio. Vado all’allenamento il mercoledì.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-033",
@@ -492,7 +528,16 @@
     "der Applaus"
    ],
    "definition": "Battere le mani per dire bravo.",
-   "example": "Amo l’applauso quando ballo."
+   "example": "Amo l’applauso quando ballo.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-036",
@@ -563,7 +608,16 @@
    "example": "D’estate vado in spiaggia.",
    "antonyms": "l’inverno",
    "related": "F l’été",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   }
  ],
  "catalog": {

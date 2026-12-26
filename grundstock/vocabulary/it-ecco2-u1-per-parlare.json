@@ -144,7 +144,16 @@
     "die Autobahn"
    ],
    "definition": "Strada veloce per auto fuori dalle città.",
-   "example": "Prendiamo l’autostrada per Milano."
+   "example": "Prendiamo l’autostrada per Milano.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-per-parlare-008",
@@ -407,7 +416,16 @@
    "definition": "Persona che vive in una città o in un paese.",
    "example": "Questa città ha centomila abitanti.",
    "family": "abitare",
-   "related": "E inhabitant; F l’habitant"
+   "related": "E inhabitant; F l’habitant",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-per-parlare-024",

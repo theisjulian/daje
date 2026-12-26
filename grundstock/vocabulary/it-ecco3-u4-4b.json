@@ -163,7 +163,16 @@
    "definition": "Una persona che fa sport a livello alto.",
    "example": "Gli atleti si allenano ogni giorno.",
    "related": "E athlete",
-   "usage": "m./f."
+   "usage": "m./f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-011",
@@ -204,7 +213,16 @@
    ],
    "definition": "Una persona famosa che molti ammirano.",
    "example": "Il mio idolo è un cantante italiano.",
-   "related": "E idol"
+   "related": "E idol",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-014",
@@ -283,7 +301,16 @@
    ],
    "definition": "Una persona molto coraggiosa e ammirata.",
    "example": "Per me i medici sono eroi.",
-   "related": "E hero; F héros/héroïne"
+   "related": "E hero; F héros/héroïne",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-020",
@@ -295,7 +322,16 @@
    "definition": "Una persona; un maschio adulto.",
    "example": "Quell’uomo è il mio allenatore.",
    "related": "E human; F homme; L homo",
-   "usage": "pl. gli uomini"
+   "usage": "pl. gli uomini",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-021",

@@ -119,7 +119,12 @@
         "die Fälschung"
       ],
       "acceptedAnswers": [],
-      "example": "Proteggere i prodotti da imitazioni."
+      "example": "Proteggere i prodotti da imitazioni.",
+      "grammar": {
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "article": "l’"
+      }
     },
     {
       "id": "w8",

@@ -62,7 +62,16 @@
     "die Expertin"
    ],
    "definition": "Persona che conosce molto bene qualcosa.",
-   "example": "È un esperto di computer."
+   "example": "È un esperto di computer.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4a-004",
@@ -128,7 +137,16 @@
    ],
    "definition": "Proposta di vendita; qualcosa che si dà.",
    "example": "C’è un’offerta speciale.",
-   "related": "E offer"
+   "related": "E offer",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4a-009",
@@ -344,7 +362,16 @@
    ],
    "definition": "Evento improvviso e spiacevole.",
    "example": "C’è stato un incidente sulla strada.",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4a-027",

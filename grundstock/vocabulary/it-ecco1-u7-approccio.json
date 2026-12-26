@@ -106,7 +106,16 @@
    "definition": "Verifica importante.",
    "example": "Sono nervoso – domani ho l’esame.",
    "related": "E exam",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u7-approccio-008",
@@ -116,7 +125,16 @@
    ],
    "definition": "Prova da ripetere a settembre dopo un’insufficienza.",
    "example": "Dopo le vacanze ho l’esame di riparazione.",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u7-approccio-009",
@@ -251,7 +269,16 @@
    ],
    "definition": "Edificio dove si dorme viaggiando.",
    "example": "In vacanza prendiamo una camera in albergo.",
-   "usage": "pl. gli alberghi"
+   "usage": "pl. gli alberghi",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u7-approccio-020",

@@ -475,7 +475,16 @@
    ],
    "definition": "Albergo economico per giovani.",
    "example": "Gli alberghi costano troppo. Abbiamo cercato un ostello.",
-   "related": "E hostel"
+   "related": "E hostel",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m3-la-toscana-026",

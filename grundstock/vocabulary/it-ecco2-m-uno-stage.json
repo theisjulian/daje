@@ -130,7 +130,16 @@
     "fakultativ"
    ],
    "definition": "Argomento di un’e-mail o di una lettera.",
-   "example": "L’oggetto della mail è “Richiesta”."
+   "example": "L’oggetto della mail è “Richiesta”.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-uno-stage-008",
@@ -166,7 +175,16 @@
     "fakultativ"
    ],
    "definition": "Messaggio pubblicato per offrire o cercare qualcosa.",
-   "example": "Leggo un annuncio di lavoro."
+   "example": "Leggo un annuncio di lavoro.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-uno-stage-011",
@@ -353,7 +371,16 @@
    "example": "L’organizzazione è perfetta.",
    "family": "organizzare",
    "related": "E organisation",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-uno-stage-023",
@@ -415,7 +442,16 @@
    ],
    "definition": "Capacità.",
    "example": "Ha molta abilità.",
-   "related": "E ability"
+   "related": "E ability",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-uno-stage-027",
@@ -428,7 +464,16 @@
    ],
    "definition": "Conoscenza che nasce dalla pratica.",
    "example": "Ho molta esperienza.",
-   "related": "E experience"
+   "related": "E experience",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-uno-stage-028",
@@ -505,7 +550,16 @@
    ],
    "definition": "Grande energia e gioia.",
    "example": "Ha molto entusiasmo.",
-   "related": "E enthusiasm"
+   "related": "E enthusiasm",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-uno-stage-033",
@@ -698,7 +752,16 @@
    "definition": "App per telefono o computer.",
    "example": "Scarico un’applicazione.",
    "related": "E application",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-uno-stage-046",
@@ -732,7 +795,16 @@
     "fakultativ"
    ],
    "definition": "File unito a una mail.",
-   "example": "Trovi il CV in allegato."
+   "example": "Trovi il CV in allegato.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-uno-stage-048",
@@ -771,7 +843,16 @@
    ],
    "definition": "Formazione scolastica.",
    "example": "L’istruzione è importante.",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   }
  ],
  "catalog": {

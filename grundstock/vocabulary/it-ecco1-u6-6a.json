@@ -79,6 +79,9 @@
    "translations": [
     "hinausgehen/-kommen"
    ],
+   "acceptedTranslations": [
+    "ausgehen"
+   ],
    "definition": "Andare fuori da un luogo.",
    "example": "Il ragazzo esce dal negozio.",
    "antonyms": "entrare",
@@ -97,7 +100,16 @@
    "definition": "Organo della vista.",
    "example": "Vedo con gli occhi.",
    "related": "L oculus",
-   "usage": "pl. gli occhi"
+   "usage": "pl. gli occhi",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-007",
@@ -176,7 +188,16 @@
     "fakultativ"
    ],
    "definition": "Dispositivo per conservare dati, da collegare al computer.",
-   "example": "Salvo le foto sull’hard disk esterno."
+   "example": "Salvo le foto sull’hard disk esterno.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-013",

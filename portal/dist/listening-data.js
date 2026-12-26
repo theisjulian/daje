@@ -446,7 +446,12 @@ const LISTENING_SEEDS = [
           "die Anmeldung"
         ],
         "acceptedAnswers": [],
-        "example": "L’iscrizione è obbligatoria."
+        "example": "L’iscrizione è obbligatoria.",
+        "grammar": {
+          "partOfSpeech": "noun",
+          "gender": "feminine",
+          "article": "l’"
+        }
       },
       {
         "id": "w5",
@@ -755,7 +760,12 @@ const LISTENING_SEEDS = [
           "die Fälschung"
         ],
         "acceptedAnswers": [],
-        "example": "Proteggere i prodotti da imitazioni."
+        "example": "Proteggere i prodotti da imitazioni.",
+        "grammar": {
+          "partOfSpeech": "noun",
+          "gender": "feminine",
+          "article": "l’"
+        }
       },
       {
         "id": "w8",
@@ -987,7 +997,12 @@ const LISTENING_SEEDS = [
           "die Gemeinschaft der italienischsprachigen Länder und Menschen"
         ],
         "acceptedAnswers": [],
-        "example": "La Comunità dell’Italofonia."
+        "example": "La Comunità dell’Italofonia.",
+        "grammar": {
+          "partOfSpeech": "noun",
+          "gender": "feminine",
+          "article": "l’"
+        }
       },
       {
         "id": "w2",

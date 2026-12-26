@@ -87,7 +87,16 @@
     "das Hotel"
    ],
    "definition": "Edificio dove si dorme viaggiando.",
-   "example": "L’albergo è vicino al mare."
+   "example": "L’albergo è vicino al mare.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-per-parlare-008",
@@ -97,7 +106,16 @@
     "die Ferienwohnung"
    ],
    "definition": "Casa in un palazzo.",
-   "example": "Affitto un appartamento."
+   "example": "Affitto un appartamento.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-per-parlare-009",
@@ -179,7 +197,16 @@
     "die Jugendherberge"
    ],
    "definition": "Alloggio economico per giovani.",
-   "example": "Dormo in un ostello."
+   "example": "Dormo in un ostello.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-per-parlare-014",
@@ -383,7 +410,16 @@
     "Ausflug mit dem Pferd"
    ],
    "definition": "Gita fatta in sella a un animale.",
-   "example": "Domani facciamo un’escursione a cavallo."
+   "example": "Domani facciamo un’escursione a cavallo.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-per-parlare-026",

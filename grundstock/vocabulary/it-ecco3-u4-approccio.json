@@ -206,7 +206,16 @@
    "definition": "L’insieme di produzione, lavoro e soldi di un paese.",
    "example": "L’economia italiana dipende molto dalle esportazioni.",
    "related": "E economy; F économie",
-   "usage": "pl. le economie"
+   "usage": "pl. le economie",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-014",
@@ -292,7 +301,16 @@
     "die Infrastruktur"
    ],
    "definition": "Strade, treni, reti: le strutture di base di un paese.",
-   "example": "Al Sud mancano ancora molte infrastrutture."
+   "example": "Al Sud mancano ancora molte infrastrutture.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-020",
@@ -313,7 +331,16 @@
     "die Autobahn"
    ],
    "definition": "Una strada grande e veloce tra le città.",
-   "example": "In autostrada c’è sempre traffico ad agosto."
+   "example": "In autostrada c’è sempre traffico ad agosto.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-022",
@@ -387,7 +414,16 @@
     "die Wirksamkeit"
    ],
    "definition": "La capacità di fare bene un lavoro senza sprecare tempo.",
-   "example": "L’efficienza dei treni tedeschi è famosa."
+   "example": "L’efficienza dei treni tedeschi è famosa.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-027",

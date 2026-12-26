@@ -99,7 +99,16 @@
    "example": "L’arrivo del treno è alle otto.",
    "family": "arrivare",
    "related": "E arrival; F l’arrivée",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m1-giro-ditalia-006",

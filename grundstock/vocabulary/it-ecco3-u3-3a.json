@@ -36,7 +36,16 @@
    "definition": "Una paura fortissima davanti a una cosa terribile.",
    "example": "Che orrore vedere le case distrutte!",
    "related": "E horror; F horreur",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3a-002",
@@ -442,7 +451,16 @@
    "definition": "Il posto dove si curano i malati.",
    "example": "Mia zia lavora in ospedale.",
    "related": "E hospital; F hôpital",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3a-035",
@@ -542,7 +560,8 @@
    "id": "u3-3a-043",
    "target": "distribuire",
    "translations": [
-    "aus-, verteilen"
+    "austeilen",
+    "verteilen"
    ],
    "definition": "Dare una parte a ciascuno.",
    "example": "I volontari distribuiscono acqua e cibo.",
@@ -592,7 +611,16 @@
     "die Notunterkunft"
    ],
    "definition": "Un posto dove dormire dopo un disastro.",
-   "example": "Il comune ha preparato alloggi di emergenza."
+   "example": "Il comune ha preparato alloggi di emergenza.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3a-047",

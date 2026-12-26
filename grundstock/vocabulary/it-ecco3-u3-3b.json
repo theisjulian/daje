@@ -79,7 +79,16 @@
    ],
    "definition": "Quando un vulcano butta fuori fuoco e lava.",
    "example": "L’ultima eruzione del Vesuvio è stata nel 1944.",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3b-005",
@@ -119,7 +128,16 @@
    ],
    "definition": "Una situazione di pericolo improvviso.",
    "example": "In caso di emergenza chiama il 112.",
-   "related": "E emergency"
+   "related": "E emergency",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3b-008",
@@ -164,7 +182,16 @@
    ],
    "definition": "Una zona.",
    "example": "Quest’area è pericolosa per le frane.",
-   "related": "E area"
+   "related": "E area",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3b-012",
@@ -190,6 +217,9 @@
    "target": "colorato/-a",
    "translations": [
     "farbenfroh"
+   ],
+   "acceptedTranslations": [
+    "bunt"
    ],
    "definition": "Pieno di tinte vivaci.",
    "example": "Le case di Procida sono molto colorate.",
@@ -261,7 +291,16 @@
    ],
    "definition": "Quando l’acqua di un fiume copre la terra e le case.",
    "example": "L’alluvione ha distrutto molte strade.",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3b-021",

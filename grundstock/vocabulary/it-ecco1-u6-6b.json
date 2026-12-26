@@ -72,7 +72,16 @@
    ],
    "definition": "Cento grammi.",
    "example": "Vorrei un etto di prosciutto.",
-   "usage": "un etto – 100 Gramm; due etti – 200 Gramm; tre etti – 300 Gramm etc."
+   "usage": "un etto – 100 Gramm; due etti – 200 Gramm; tre etti – 300 Gramm etc.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-004",
@@ -109,13 +118,26 @@
     "die Orangenlimonade"
    ],
    "definition": "Bibita gassata e dolce fatta con il succo di un agrume.",
-   "example": "Da bere ho portato una bottiglia di aranciata."
+   "example": "Da bere ho portato una bottiglia di aranciata.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-007",
    "target": "la busta",
    "translations": [
     "die Tüte"
+   ],
+   "acceptedTranslations": [
+    "der Umschlag",
+    "der Briefumschlag"
    ],
    "definition": "Sacchetto di carta o di plastica.",
    "example": "Per la spesa prendo una busta.",
@@ -175,7 +197,16 @@
    "definition": "Cibo che fa la gallina.",
    "example": "A Pasqua mangio le uova.",
    "related": "F l’œuf",
-   "usage": "m.; pl. le uova f."
+   "usage": "m.; pl. le uova f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-011",
@@ -268,7 +299,16 @@
     "der Salat"
    ],
    "definition": "Piatto di verdure crude.",
-   "example": "Anna prepara un’insalata di pomodori."
+   "example": "Anna prepara un’insalata di pomodori.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-017",
@@ -421,7 +461,16 @@
    ],
    "definition": "Piccola pianta con spicchi dal sapore forte.",
    "example": "Metto l’aglio nel sugo.",
-   "related": "F l’ail"
+   "related": "F l’ail",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-028",
@@ -471,7 +520,16 @@
    "acceptedAnswers": [
     "l’acqua",
     "l’acqua minerale"
-   ]
+   ],
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-031",

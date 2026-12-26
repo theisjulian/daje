@@ -88,7 +88,12 @@
         "die Anmeldung"
       ],
       "acceptedAnswers": [],
-      "example": "L’iscrizione è obbligatoria."
+      "example": "L’iscrizione è obbligatoria.",
+      "grammar": {
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "article": "l’"
+      }
     },
     {
       "id": "w5",

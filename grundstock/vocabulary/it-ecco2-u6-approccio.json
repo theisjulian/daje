@@ -96,7 +96,16 @@
     "l’auto",
     "l’automobile"
    ],
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-approccio-005",
@@ -181,7 +190,16 @@
    ],
    "definition": "Coltivazione della terra.",
    "example": "L’agricoltura è importante.",
-   "related": "E agriculture"
+   "related": "E agriculture",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-approccio-010",
@@ -191,7 +209,16 @@
     "die Tierzucht"
    ],
    "definition": "Attività di crescere animali.",
-   "example": "L’allevamento dei maiali è diffuso."
+   "example": "L’allevamento dei maiali è diffuso.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-approccio-011",
@@ -244,7 +271,16 @@
     "der Apennin (Gebirge)"
    ],
    "definition": "Catena montuosa che attraversa l’Italia.",
-   "example": "L’Appennino divide l’Italia in due."
+   "example": "L’Appennino divide l’Italia in due.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-approccio-015",
@@ -265,7 +301,16 @@
    ],
    "definition": "Possibilità di entrare.",
    "example": "L’accesso al museo è gratuito.",
-   "related": "E access"
+   "related": "E access",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-approccio-017",
@@ -471,7 +516,16 @@
    "definition": "Valore o peso di qualcosa.",
    "example": "L’importanza della salute è grande.",
    "family": "importante",
-   "related": "E importance"
+   "related": "E importance",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-approccio-030",

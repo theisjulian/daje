@@ -388,7 +388,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.evaluate(() => { GR_STATE.topic = null; GR_STATE.band = 5; GR_STATE.query = ''; nav('grammatik'); });
     await page.waitForTimeout(200);
     // Build 16: dazu Schreiben (Teil B) und Kolloquium (Kl. 12/13 zusammen)
-    assert.equal(await page.evaluate(() => document.querySelector('.gr-unit .sec-head h2')?.textContent), 'Abitur-Training: Sprachmittlung · Schreiben (Teil B) · Leseverstehen · Kolloquium');
+    assert.equal(await page.evaluate(() => document.querySelector('.gr-unit .sec-head h2')?.textContent.replace(/\u00a0/g, ' ')), 'Abitur-Training: Sprachmittlung · Schreiben (Teil B) · Leseverstehen · Kolloquium');
     await ctx.close();
     const { ctx: c2, page: p2 } = await fresh({ storage: { 'daje-jahrgang-v1': JSON.stringify({ klasse: 8 }) } });
     await p2.evaluate(() => nav('start'));
@@ -404,7 +404,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     const t = await page.textContent('.abi-karte');
     // Build 24 (S23-07): statt „noch im Aufbau“ ehrlich die zwei B2-Weblink-Pakete (noch nicht am Audio geprüft) mit Kachel
     assert.match(t, /Klasse 13.*Abitur-Training.*Hörverstehen: 2 Hörtexte als Weblink \(noch nicht am Audio geprüft\)\./s);
-    assert.deepEqual(await page.$$eval('.abi-weg b', b => b.map(x => x.textContent)), ['Sprachmittlung', 'Schreiben (Teil B)', 'Leseverstehen', 'Kolloquium', 'Hörverstehen']);
+    assert.deepEqual(await page.$$eval('.abi-weg b', b => b.map(x => x.textContent.replace(/\u00a0/g, ' '))), ['Sprachmittlung', 'Schreiben (Teil B)', 'Leseverstehen', 'Kolloquium', 'Hörverstehen']);
     assert.doesNotMatch(await page.textContent('main'), /Hörverstehen für dich/);
     await page.click('.abi-weg:nth-child(2)');
     await page.waitForTimeout(200);

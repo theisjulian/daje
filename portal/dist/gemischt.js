@@ -144,7 +144,7 @@ function mixChoiceHTML(s, w) {
   const c = s.choice,
     lang = w.language || config.language;
   const opt = (o, i) =>
-    `<button type="button" class="vb-opt ${s.checked ? (o.id === w.id ? 'ok' : o.id === c.pick ? 'wrong' : '') : ''}" data-mix-pick="${esc(o.id)}" ${s.checked ? 'disabled' : ''} aria-keyshortcuts="${i + 1}">${esc(o.translations[0])}</button>`;
+    `<button type="button" class="vb-opt ${s.checked ? (o.id === w.id ? 'ok' : o.id === c.pick ? 'wrong' : '') : ''}" data-mix-pick="${esc(o.id)}" ${s.checked ? 'disabled' : ''} aria-keyshortcuts="${i + 1}">${esc(promptDe(o))}</button>`;
   // Falsch gewählt: auch zeigen, was die gewählte Bedeutung auf Italienisch heißt (Unterschied bemerken), dazu der Beispielsatz
   const picked = s.checked && !s.correct && c.pick ? c.opts.find(o => o.id === c.pick) : null;
   const feedback = s.checked

@@ -1513,10 +1513,10 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       assert.match(await page.$eval('main', e => e.innerText.replace(/\s+/g, ' ')), /neue Wendungen.*Redemittel Oberstufe/);
       await page.evaluate(() => showVocabularySet('it-redemittel-discussione'));
       await page.waitForTimeout(200);
-      const dlg = await page.textContent('#vocabulary-set-dialog');
+      const dlg = await page.textContent('#ws-train-dialog');
       assert.match(dlg, /Wendungen/);
-      assert.equal(await page.$('#set-direction'), null, 'keine Richtung Deutsch → Italienisch');
-      assert.ok(!/Schreiben/.test(await page.textContent('#vocabulary-set-dialog .mode-list')), 'kein Schreiben-Test');
+      assert.equal(await page.$('#ws-direction'), null, 'keine Richtung Deutsch → Italienisch');
+      assert.ok(!/Schreiben/.test(await page.textContent('#ws-train-dialog .mode-list')), 'kein Schreiben-Test');
       await ctx.close();
     }
   });

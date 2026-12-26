@@ -784,6 +784,12 @@ function uiExact(source) {
 }
 function uiTranslateText(source) {
   if (uiLocale === 'de') return source;
+  // Geschützte Leerzeichen („Teil B“) sind für die Suche normale
+  if (source.includes('\u00a0')) {
+    const s = source.replace(/\u00a0/g, ' '),
+      t = uiTranslateText(s);
+    return t === s ? source : t;
+  }
   const exact = uiExact(source);
   if (exact !== null) return exact;
   // Vorsatz „+ “ (Knöpfe) und „· “ (Aufzählung) abtrennen und den Rest übersetzen.

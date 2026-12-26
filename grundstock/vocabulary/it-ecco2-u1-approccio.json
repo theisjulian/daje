@@ -116,7 +116,16 @@
    "example": "Questa città ha centomila abitanti.",
    "family": "abitare",
    "related": "E inhabitant; F l’habitant",
-   "usage": "m./f."
+   "usage": "m./f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-006",
@@ -146,7 +155,16 @@
    ],
    "definition": "Grande pianta con tronco e foglie.",
    "example": "Un albero cresce nel giardino.",
-   "related": "F l’arbre"
+   "related": "F l’arbre",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-008",
@@ -186,7 +204,16 @@
    ],
    "definition": "Zona dove non arriva il sole.",
    "example": "D’estate stiamo all’ombra.",
-   "related": "F l’ombre"
+   "related": "F l’ombre",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-011",
@@ -335,7 +362,16 @@
    ],
    "definition": "Sovrano di un grande stato con molti popoli, come Augusto a Roma.",
    "example": "L’imperatore romano abitava a Roma.",
-   "related": "E emperor; F l’empereur"
+   "related": "E emperor; F l’empereur",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-022",
@@ -419,7 +455,16 @@
    ],
    "definition": "Liquido grasso che si usa per cucinare.",
    "example": "Condisco l’insalata con olio e sale.",
-   "related": "E oil"
+   "related": "E oil",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-028",
@@ -428,7 +473,16 @@
     "die Olive"
    ],
    "definition": "Piccolo frutto verde o nero da cui si spreme un condimento.",
-   "example": "Mangio le olive con il pane."
+   "example": "Mangio le olive con il pane.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-029",
@@ -561,7 +615,16 @@
    "definition": "Caso che aiuta a capire una regola.",
    "example": "Dammi un esempio, per favore.",
    "related": "E example",
-   "usage": "pl. gli esempi"
+   "usage": "pl. gli esempi",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-038",

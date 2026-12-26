@@ -142,7 +142,16 @@
    "definition": "Momento in cui due persone si vedono.",
    "example": "L’incontro è alle cinque.",
    "family": "incontrare",
-   "related": "E encounter; F la rencontre"
+   "related": "E encounter; F la rencontre",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-approccio-009",
@@ -213,7 +222,16 @@
    ],
    "definition": "Grande stato dell’antica Roma.",
    "example": "L’Impero Romano era molto vasto.",
-   "related": "L Imperium Romanum"
+   "related": "L Imperium Romanum",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-approccio-014",
@@ -276,7 +294,16 @@
    "definition": "Cabina che porta ai piani di un palazzo.",
    "example": "Prendo l’ascensore per salire al quinto piano.",
    "related": "F l’ascenseur (m.)",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-approccio-018",
@@ -406,7 +433,16 @@
     "der Berufsverkehr"
    ],
    "definition": "Momento della giornata con più traffico.",
-   "example": "All’ora di punta il bus è pieno."
+   "example": "All’ora di punta il bus è pieno.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-approccio-026",
@@ -425,7 +461,16 @@
     "die Ecke"
    ],
    "definition": "Punto dove due strade o due pareti si incontrano.",
-   "example": "Ci vediamo all’angolo."
+   "example": "Ci vediamo all’angolo.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   }
  ],
  "catalog": {

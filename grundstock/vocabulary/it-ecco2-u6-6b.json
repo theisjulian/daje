@@ -79,7 +79,16 @@
     "hier: der Auftritt"
    ],
    "definition": "Momento in cui qualcuno compare in scena.",
-   "example": "L’entrata del cantante è molto attesa."
+   "example": "L’entrata del cantante è molto attesa.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-005",
@@ -126,7 +135,16 @@
    ],
    "definition": "Periodo tra infanzia ed età adulta.",
    "example": "L’adolescenza è un periodo di cambiamento.",
-   "related": "E adolescence; L adulescentia"
+   "related": "E adolescence; L adulescentia",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-008",
@@ -136,7 +154,16 @@
    ],
    "definition": "Attenzione per qualcosa.",
    "example": "Ho interesse per la musica.",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-009",
@@ -206,7 +233,16 @@
    ],
    "definition": "Periodo storico.",
    "example": "È l’epoca di internet.",
-   "usage": "pl. le epoche"
+   "usage": "pl. le epoche",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-014",
@@ -249,7 +285,16 @@
    ],
    "definition": "Lavoro artistico o spettacolo cantato.",
    "example": "L’opera dura tre ore.",
-   "related": "E opera"
+   "related": "E opera",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-017",
@@ -377,7 +422,16 @@
    ],
    "definition": "Qualità molto alta.",
    "example": "Questo ristorante è un’eccellenza.",
-   "related": "E excellence"
+   "related": "E excellence",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-026",
@@ -386,7 +440,16 @@
     "die Architektur"
    ],
    "definition": "Arte di progettare edifici.",
-   "example": "Studio architettura."
+   "example": "Studio architettura.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-027",
@@ -432,7 +495,16 @@
     "die Kindheit"
    ],
    "definition": "Periodo della vita da bambino.",
-   "example": "Ho ricordi belli dell’infanzia."
+   "example": "Ho ricordi belli dell’infanzia.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-031",
@@ -610,7 +682,16 @@
    ],
    "definition": "Conoscenza che nasce dalla pratica.",
    "example": "Ho molta esperienza.",
-   "related": "E experience"
+   "related": "E experience",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6b-043",

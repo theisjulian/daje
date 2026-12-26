@@ -80,7 +80,16 @@
     "die Schulpflicht"
    ],
    "definition": "Dovere di frequentare la scuola fino a una certa età.",
-   "example": "L’obbligo scolastico dura dieci anni."
+   "example": "L’obbligo scolastico dura dieci anni.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-005",
@@ -167,7 +176,16 @@
     "die Berufsfachschule (Sekundarstufe II)"
    ],
    "definition": "Scuola superiore che prepara a un mestiere.",
-   "example": "Frequento l’istituto professionale."
+   "example": "Frequento l’istituto professionale.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-010",
@@ -176,7 +194,16 @@
     "die Fachoberschule (Sekundarstufe II)"
    ],
    "definition": "Scuola superiore che prepara a lavori nell’industria, nell’informatica o nell’edilizia.",
-   "example": "Mio fratello va all’istituto tecnico."
+   "example": "Mio fratello va all’istituto tecnico.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-011",
@@ -372,7 +399,16 @@
    "definition": "Luogo dove si lavora con carte e computer.",
    "example": "Lavoro in un ufficio.",
    "related": "E office",
-   "usage": "pl. gli uffici"
+   "usage": "pl. gli uffici",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-025",
@@ -394,7 +430,16 @@
    "acceptedAnswers": [
     "l’azienda",
     "l’azienda di export"
-   ]
+   ],
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-027",
@@ -414,7 +459,16 @@
     "der Kindergarten"
    ],
    "definition": "Scuola per bambini piccoli.",
-   "example": "Mia sorella va all’asilo."
+   "example": "Mia sorella va all’asilo.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-approccio-029",

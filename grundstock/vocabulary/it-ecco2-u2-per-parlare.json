@@ -190,7 +190,16 @@
     "der/die Schauspieler/in"
    ],
    "definition": "Persona che recita in un film o a teatro.",
-   "example": "L’attrice è molto brava."
+   "example": "L’attrice è molto brava.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-per-parlare-011",
@@ -199,7 +208,16 @@
     "der Fernsehsender"
    ],
    "definition": "Canale che manda in onda programmi TV.",
-   "example": "Rai Uno è un’emittente televisiva."
+   "example": "Rai Uno è un’emittente televisiva.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-per-parlare-012",
@@ -208,7 +226,16 @@
     "der Radiosender"
    ],
    "definition": "Stazione che trasmette programmi radio.",
-   "example": "Ascolto un’emittente radiofonica locale."
+   "example": "Ascolto un’emittente radiofonica locale.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-per-parlare-013",
@@ -275,7 +302,16 @@
    ],
    "definition": "Conversazione fatta per raccogliere informazioni.",
    "example": "Il giornalista fa un’intervista al cantante.",
-   "related": "E interview; F l’interview"
+   "related": "E interview; F l’interview",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-per-parlare-017",
@@ -284,7 +320,16 @@
     "das Horoskop"
    ],
    "definition": "Previsione astrologica basata sul segno zodiacale.",
-   "example": "Leggo l’oroscopo sul giornale."
+   "example": "Leggo l’oroscopo sul giornale.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-per-parlare-018",
@@ -293,7 +338,16 @@
     "die Anzeige"
    ],
    "definition": "Messaggio pubblicato per offrire o cercare qualcosa.",
-   "example": "Leggo un annuncio di lavoro."
+   "example": "Leggo un annuncio di lavoro.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   }
  ],
  "catalog": {

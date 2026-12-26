@@ -33,7 +33,16 @@
     "der/die Unternehmer/in"
    ],
    "definition": "Persona che gestisce un’azienda.",
-   "example": "L’imprenditrice ha tre negozi."
+   "example": "L’imprenditrice ha tre negozi.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-002",
@@ -70,7 +79,16 @@
    ],
    "definition": "Ufficio che offre servizi, come viaggi.",
    "example": "Prenoto il viaggio in un’agenzia.",
-   "related": "E agency"
+   "related": "E agency",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-005",
@@ -139,6 +157,9 @@
    "target": "la guida (turistica)",
    "translations": [
     "der Reise-/Fremdenführer"
+   ],
+   "acceptedTranslations": [
+    "der/die Reiseführer/in"
    ],
    "definition": "Persona che accompagna i turisti; anche il libro.",
    "example": "La guida racconta la storia della città.",
@@ -209,7 +230,16 @@
    ],
    "definition": "Azienda, attività economica.",
    "example": "Mio padre ha un’impresa.",
-   "family": "imprenditore/imprenditrice"
+   "family": "imprenditore/imprenditrice",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-015",
@@ -262,7 +292,16 @@
     "der/die Angestellte"
    ],
    "definition": "Persona che lavora in un ufficio.",
-   "example": "Mia madre è impiegata."
+   "example": "Mia madre è impiegata.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-019",
@@ -300,7 +339,16 @@
    ],
    "definition": "Conversazione fatta per raccogliere informazioni.",
    "example": "Il giornalista fa un’intervista al cantante.",
-   "related": "E interview; F l’interview"
+   "related": "E interview; F l’interview",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-022",
@@ -496,7 +544,16 @@
     "Osteuropa"
    ],
    "definition": "Parte orientale del continente, con paesi come Polonia e Romania.",
-   "example": "Viaggio nell’Europa dell’Est."
+   "example": "Viaggio nell’Europa dell’Est.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-035",
@@ -506,7 +563,16 @@
    ],
    "definition": "Scienza dei computer.",
    "example": "Studio informatica.",
-   "related": "E informatics; F l’informatique"
+   "related": "E informatics; F l’informatique",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-036",
@@ -518,7 +584,16 @@
    "definition": "Momento favorevole.",
    "example": "È un’occasione da non perdere.",
    "related": "E occasion; L occasio",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-037",

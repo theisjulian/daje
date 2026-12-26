@@ -1122,27 +1122,10 @@
     kartenZeichnen(undefined, true);
   }
   const kartenKnopf = (attr, title) => (lehrkraft() && breit.matches ? `<button class="button secondary bm-karten-start" ${attr} data-titel="${escH(title)}">Am Beamer abfragen</button>` : '');
-  if (typeof showVocabularySet === 'function') {
-    const base = showVocabularySet;
-    showVocabularySet = function (id) {
-      const r = base.apply(this, arguments);
-      const d = document.getElementById('vocabulary-set-dialog');
-      const x = contentList('vocabulary').find(z => z.id === id);
-      const k = x && kartenKnopf(`data-bm-karten="set" data-id="${escH(id)}"`, x.title);
-      if (d && k && !d.querySelector('[data-bm-karten]')) {
-        const ort = d.querySelector('[data-doc-open="vocab"]') || d.querySelector('.mode-list');
-        ort?.insertAdjacentHTML('afterend', k);
-      }
-      return r;
-    };
-  }
   window.bmKartenKnopf = kartenKnopf; // wortschatz.js (Übungsart-Blatt)
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-bm-karten]');
     if (!b) return;
-    let ws = [];
-    if (b.dataset.bmKarten === 'set') ws = (contentList('vocabulary').find(z => z.id === b.dataset.id)?.entries || []).filter(w => !(w.tags || []).includes('fakultativ'));
-    else if (typeof window.wsDialogWoerter === 'function') ws = window.wsDialogWoerter();
-    karten(ws, b.dataset.titel || 'Wortschatz');
+    karten(typeof window.wsDialogWoerter === 'function' ? window.wsDialogWoerter() : [], b.dataset.titel || 'Wortschatz');
   });
 })();

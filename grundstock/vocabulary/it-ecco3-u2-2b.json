@@ -63,7 +63,16 @@
     "die Unterkunft"
    ],
    "definition": "Un posto dove dormire e vivere.",
-   "example": "Gli studenti cercano un alloggio vicino all’università."
+   "example": "Gli studenti cercano un alloggio vicino all’università.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2b-004",

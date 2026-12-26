@@ -235,7 +235,16 @@
    ],
    "definition": "Terra circondata dal mare.",
    "example": "La Sicilia è un’isola.",
-   "related": "L insula"
+   "related": "L insula",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-approccio-016",
@@ -245,7 +254,16 @@
    ],
    "definition": "Gita breve in luoghi naturali.",
    "example": "Facciamo un’escursione in montagna.",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-approccio-017",
@@ -255,7 +273,16 @@
     "Urlaub auf dem Bauernhof"
    ],
    "definition": "Azienda agricola che accoglie turisti.",
-   "example": "Passiamo il weekend in un agriturismo."
+   "example": "Passiamo il weekend in un agriturismo.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-approccio-018",
@@ -264,7 +291,16 @@
     "der Olivenhain"
    ],
    "definition": "Terreno con ulivi.",
-   "example": "Il casale è in mezzo a un uliveto."
+   "example": "Il casale è in mezzo a un uliveto.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-approccio-019",
@@ -598,7 +634,16 @@
     "das Flugzeug"
    ],
    "definition": "Veicolo che vola.",
-   "example": "L’aereo parte alle dieci."
+   "example": "L’aereo parte alle dieci.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-approccio-042",

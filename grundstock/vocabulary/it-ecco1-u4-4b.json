@@ -64,6 +64,9 @@
    "translations": [
     "probieren (etw. zu tun)"
    ],
+   "acceptedTranslations": [
+    "versuchen (etw. zu tun)"
+   ],
    "definition": "Fare un tentativo.",
    "example": "Provo a nuotare.",
    "related": "L probare",
@@ -393,7 +396,16 @@
     "Halbzeitpause"
    ],
    "definition": "Pausa tra due momenti, a scuola o in una partita.",
-   "example": "Dopo l’intervallo l’Inter ha segnato."
+   "example": "Dopo l’intervallo l’Inter ha segnato.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4b-029",

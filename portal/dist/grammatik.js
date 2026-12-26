@@ -226,7 +226,7 @@ function grOverview() {
   // Build 13 (R13-11): Sprachmittlung und Leseverstehen (ab Klasse 10) oben als eigener Abschnitt statt ganz unten
   // Build 16: dazu Schreiben (Teil B) und Kolloquium; der Titel nennt nur, was es in diesem Lernjahr gibt
   const abi = q || GR_STATE.band < 3 ? [] : shown.filter(t => ABI_THEMA.test(t.id)).sort((a, b) => abiRang(a.id) - abiRang(b.id));
-  if (abi.length) units.push({ key: 'Abitur-Training: ' + [...new Set(abi.map(t => (typeof abiName === 'function' ? abiName(t.id) : ABI_TEILE[abiTeil(t.id)])))].join(' · '), topics: abi, abi: true });
+  if (abi.length) units.push({ key: 'Abitur-Training: ' + [...new Set(abi.map(t => (typeof abiName === 'function' ? abiName(t.id) : ABI_TEILE[abiTeil(t.id)])))].join(' · ').replace(/ (·|B\))/g, '\u00a0$1'), topics: abi, abi: true }); // Build 42 (L41-20): kein Punkt und kein „B)“ am Zeilenanfang
   shown.forEach(t => {
     if (abi.includes(t)) return;
     const key = q && t.band ? (t.twins || grYear(t.band) === 5 ? grYearGrade(t.band) : ANNO_NAMES[t.band]) + ' · ' + t.unit : t.unit;
@@ -275,6 +275,18 @@ function grOverview() {
     ${extraN ? `<p class="gr-sprung"><a href="#gr-extra-lp" data-gr-sprung>Weitere Lehrplanthemen (${extraN})</a></p>` : ''}
     ${body}
   </div>`;
+  grBandMitte();
+}
+/* Build 42 (L41-11): Am Handy ist die Reihe der Lernjahre breiter als der Bildschirm – das gewählte steht in der Mitte
+   (nur waagrecht, ohne Bewegung). .hat-links blendet auch den linken Rand aus. */
+function grBandMitte() {
+  const band = document.querySelector('.gr-band');
+  const on = band?.querySelector('[aria-selected="true"]');
+  if (!on || band.scrollWidth <= band.clientWidth) return;
+  const rand = () => band.classList.toggle('hat-links', band.scrollLeft > 4);
+  band.addEventListener('scroll', rand, { passive: true });
+  band.scrollLeft += on.getBoundingClientRect().left + on.offsetWidth / 2 - (band.getBoundingClientRect().left + band.clientWidth / 2);
+  rand();
 }
 
 /* Was erwartet mich? Die Aufgabenarten einer Übung (höchstens zwei genannt) statt der bloßen Zahl „1 Aufgabe“. */
@@ -303,7 +315,8 @@ function grTopicPage() {
   const twinSeg = tw ? `<div class="ws-seg gr-twin" role="tablist" aria-label="Jahrgangsstufe">${[t, tw].sort((a, b) => a.band - b.band).map(z => `<button role="tab" aria-selected="${z === t}" data-gr-topic="${esc(z.id)}">Klasse ${z.band + 7}<small class="band-grade">${esc(ANNO_NAMES[z.band])} · ${plural(z.items.length, 'Übung', 'Übungen')}</small></button>`).join('')}</div>` : '';
   const row = x => {
     const st = lessonStatus(x);
-    const state = st.done ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} richtig` : st.answered ? 'Angefangen' : 'Noch nicht geübt';
+    // Build 42 (L41-05): nur offene Aufgaben (Teil B, Kolloquium) haben keine Punkte – „Geschrieben“ statt „0 von 0 richtig“
+    const state = st.done && !st.progress.lastResult.total ? 'Geschrieben' : st.done ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} richtig` : st.answered ? 'Angefangen' : 'Noch nicht geübt';
     return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${typeof titelAmbito === 'function' ? titelAmbito(x.title) : esc(x.title)}</b><small>${teacher ? grPhChip(x) + ' ' + grNiveauChip(x) : ''}${grEA(x) && !grTopicEA(t) && !(teacher && grNiveauChip(x)) ? grEAchip() + ' ' : ''}${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}${teacher && x.reading?.origin === 'own' ? ' · <span class="text-herkunft">Übungstext (eigener Text)</span>' : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
   };
   // Build 14 (D14-16/-08): Kern (Erkennen → Bilden → Anwenden → Frei) oben, der Rest eingeklappt nach Stufen.
@@ -353,6 +366,8 @@ document.addEventListener('click', e => {
 /* Die Startseite nennt Grammatikthemen; beim ersten Aufbau war dieses Skript noch nicht geladen. */
 addEventListener('DOMContentLoaded', () => {
   if (view === 'start' && !session) render();
+  // Build 42 (L41-06): dasselbe gilt für eine neu geladene, schon korrigierte Übung – „Nächste Übung“ kennt erst dieses Skript
+  else if (view === 'hoeruebung' && !session && currentLesson()?.kind === 'grammar' && document.querySelector('.result-banner')) renderListening();
 });
 
 /* Grammatiksuche: Liste verkürzt sich beim Tippen, Eingabefeld bleibt aktiv. */

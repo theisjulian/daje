@@ -20,7 +20,7 @@ rateWord() erhöht nach Erfolg an einem anderen Tag die Stufe bis maximal 4. Bei
 
 ## Zwei unterschiedliche Antwortprüfungen
 
-TheisGrading.compare() prüft Vokabeln. Unicode, Großschreibung, Leerzeichen und abschließende .!? werden normalisiert. Gepflegte acceptedAnswers ergänzen die Wortform. Artikel dürfen nur nach entsprechender answerPolicy fehlen. Genus-, Akzent- und konservative Tippfehlererkennung erzeugen Hinweise statt automatischer Freigabe. oneEdit verwendet Mindestlänge und begrenzte Zeichenabweichung; keine semantische KI-Bewertung. Italienisch, Französisch, Spanisch und Englisch haben einfache Artikelmuster, keine vollständige Morphologie. Rückrichtung verwendet translations.
+TheisGrading.compare() prüft Vokabeln. Unicode, Großschreibung, Leerzeichen und abschließende .!? werden normalisiert. Gepflegte acceptedAnswers ergänzen die Wortform. Artikel dürfen nur nach entsprechender answerPolicy fehlen. Genus-, Akzent- und konservative Tippfehlererkennung erzeugen Hinweise statt automatischer Freigabe. oneEdit verwendet Mindestlänge und begrenzte Zeichenabweichung; keine semantische KI-Bewertung. Italienisch, Französisch, Spanisch und Englisch haben einfache Artikelmuster, keine vollständige Morphologie. Rückrichtung verwendet translations und acceptedTranslations; mehrere Bedeutungen in einer Eingabe siehe UEBERGABE-OPUS.md 7k-b42-lernweg.
 
 TheisContent.assessAnswer() prüft Hörfragen. Single Choice vergleicht Options-ID, Wahr/Falsch den gespeicherten booleschen Schlüssel mit Eingabetext true/false, Kurzantworten eine normalisierte Gleichheit mit acceptedAnswers. Kein allgemeines semantisches Verständnis und keine automatische Teilantwortbewertung. Das Sprachmodell läuft nicht beim Korrigieren.
 
@@ -36,7 +36,7 @@ Listening: estimatedMinutes 1–90, media, optional transcript bis 16000 Zeichen
 - true_false: id, prompt, explanation, answer als Boolean.
 - short_answer: id, prompt, explanation, acceptedAnswers, modelAnswer.
 
-Eigenständiger Wortschatz: translationLanguage de, collection, section, entries mit 1–1000 Einträgen. Ein Eintrag hat id, target, translations; optional acceptedAnswers, example, definition, grammar und answerPolicy. grammar.partOfSpeech noun/verb/adjective/phrase/other, optional gender masculine/feminine/neuter/common/unknown und article. answerPolicy.article required/optional, typo hint/strict. Bei vorhandener answerPolicy beide Werte liefern. Wortübersetzungen sind derzeit Deutsch, unabhängig von der gewählten UI-Sprache.
+Eigenständiger Wortschatz: translationLanguage de, collection, section, entries mit 1–1000 Einträgen. Ein Eintrag hat id, target, translations; optional acceptedAnswers, acceptedTranslations (weitere richtige deutsche Bedeutungen, nur Wertung, nicht angezeigt), example, definition, grammar und answerPolicy. grammar.partOfSpeech noun/verb/adjective/phrase/other, optional gender masculine/feminine/neuter/common/unknown und article. answerPolicy.article required/optional, typo hint/strict. Bei vorhandener answerPolicy beide Werte liefern. Wortübersetzungen sind derzeit Deutsch, unabhängig von der gewählten UI-Sprache.
 
 Listening 1.1 kann vocabulary mit 1–60 solchen Einträgen enthalten. Kein weiteres Paketobjekt darin verschachteln. In 1.0 wird dieses Feld abgewiesen. Das Paket wird atomar validiert; ein defektes Wort verhindert den Import. Die Vokabelansicht wird daraus erzeugt; keine manuelle zweite Wortliste nötig. Referenzen in vocabularyIds und Inline-Wortschatz nicht unbedacht mischen.
 

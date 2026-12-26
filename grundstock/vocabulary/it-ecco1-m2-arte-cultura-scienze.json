@@ -71,6 +71,10 @@
    "translations": [
     "deshalb"
    ],
+   "acceptedTranslations": [
+    "deswegen",
+    "darum"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -99,7 +103,16 @@
     "fakultativ"
    ],
    "definition": "Il mondo dopo la morte, secondo la fede.",
-   "example": "Il libro di Dante parla di un viaggio nell’Aldilà."
+   "example": "Il libro di Dante parla di un viaggio nell’Aldilà.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m2-arte-cultura-scienze-006",
@@ -113,7 +126,16 @@
    ],
    "definition": "Periodo storico.",
    "example": "Mia nonna ha libri di molte epoche.",
-   "usage": "pl. le epoche"
+   "usage": "pl. le epoche",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m2-arte-cultura-scienze-007",
@@ -285,6 +307,10 @@
    "translations": [
     "ungefähr"
    ],
+   "acceptedTranslations": [
+    "etwa",
+    "circa"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -325,7 +351,16 @@
    ],
    "definition": "Velivolo con le eliche sopra.",
    "example": "L’elicottero vola sopra la città.",
-   "related": "E helicopter; F l’hélicoptère"
+   "related": "E helicopter; F l’hélicoptère",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m2-arte-cultura-scienze-020",
@@ -408,7 +443,16 @@
    ],
    "definition": "Persona dei Paesi Bassi.",
    "example": "Alla partita di calcio sono venuti molti olandesi.",
-   "usage": "m./f."
+   "usage": "m./f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m2-arte-cultura-scienze-025",
@@ -479,7 +523,16 @@
     "fakultativ"
    ],
    "definition": "Ciò che si dà a chi ha bisogno.",
-   "example": "Ho bisogno di aiuto con i compiti."
+   "example": "Ho bisogno di aiuto con i compiti.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m2-arte-cultura-scienze-029",
@@ -493,7 +546,16 @@
    ],
    "definition": "Tutto lo spazio con le stelle.",
    "example": "La terra non è al centro dell’universo.",
-   "related": "E universe"
+   "related": "E universe",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m2-arte-cultura-scienze-030",
@@ -538,7 +600,16 @@
     "fakultativ"
    ],
    "definition": "Canzone ufficiale di un paese.",
-   "example": "Sai cantare l’inno nazionale italiano?"
+   "example": "Sai cantare l’inno nazionale italiano?",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m2-arte-cultura-scienze-033",
@@ -563,7 +634,16 @@
     "fakultativ"
    ],
    "definition": "Lavoro teatrale cantato con orchestra.",
-   "example": "«La Traviata» è un’opera di Verdi."
+   "example": "«La Traviata» è un’opera di Verdi.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m2-arte-cultura-scienze-035",

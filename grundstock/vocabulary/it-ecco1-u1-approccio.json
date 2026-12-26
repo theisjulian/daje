@@ -149,7 +149,16 @@
    ],
    "definition": "Attività dove si producono molte merci con le macchine.",
    "example": "A Torino c’è un’industria di automobili.",
-   "related": "E industry"
+   "related": "E industry",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-010",
@@ -282,7 +291,16 @@
    ],
    "definition": "Persona che conosci bene e con cui stai volentieri.",
    "example": "Anna è la mia migliore amica.",
-   "related": "F l’ami/e"
+   "related": "F l’ami/e",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-020",

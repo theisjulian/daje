@@ -68,7 +68,7 @@ console.log('Toleranz und Hinweise passed.');
   assert.strictEqual(G.compare(negozio, 'negozio').kind, 'article');
   const amico = { target: "l'amico", language: 'it', grammar: { partOfSpeech: 'noun', article: "l'", gender: 'masculine' }, answerPolicy: { article: 'required' } };
   assert(ok(G.compare(amico, 'un amico'), 'article_indef'));
-  assert.strictEqual(G.compare(amico, "un'amico").kind, 'article_wrong');
+  assert.strictEqual(G.compare(amico, "un'amico").kind, 'article_un_m'); // Build 42: eigene Erklärung statt article_wrong
   const adesso = { target: 'adesso', language: 'it' };
   assert(ok(G.compare(adesso, 'ora', false, ['ora']), 'synonym'));
   assert.strictEqual(G.compare(adesso, 'ora').status, 'wrong');

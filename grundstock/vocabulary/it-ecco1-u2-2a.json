@@ -469,7 +469,16 @@
     "das Handtuch"
    ],
    "definition": "Telo per asciugarsi dopo il bagno.",
-   "example": "L’asciugamano è nel bagno."
+   "example": "L’asciugamano è nel bagno.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2a-029",
@@ -677,7 +686,16 @@
    "definition": "Grande mobile dove si tengono i vestiti.",
    "example": "Il cappotto è nell’armadio.",
    "related": "F l’armoire",
-   "usage": "pl. gli armadi"
+   "usage": "pl. gli armadi",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2a-042",

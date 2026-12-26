@@ -387,7 +387,16 @@
    "definition": "Un sentimento forte per una persona.",
    "example": "L’amore per la musica ci unisce.",
    "related": "F amour; L amor",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-approccio-026",
@@ -557,6 +566,9 @@
    "translations": [
     "ernsthaft"
    ],
+   "acceptedTranslations": [
+    "ernst"
+   ],
    "definition": "Che non scherza; importante.",
    "example": "Questo è un problema serio.",
    "related": "E serious; F sérieux"
@@ -586,7 +598,16 @@
     "die (Umwelt-)Verschmutzung"
    ],
    "definition": "Quando aria, acqua o terra diventano sporche.",
-   "example": "L’inquinamento dell’aria è alto in città."
+   "example": "L’inquinamento dell’aria è alto in città.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   }
  ],
  "catalog": {

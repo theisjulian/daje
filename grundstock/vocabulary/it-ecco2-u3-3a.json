@@ -147,7 +147,16 @@
     "Europa"
    ],
    "definition": "Continente dove si trova l’Italia.",
-   "example": "L’Europa ha molti stati."
+   "example": "L’Europa ha molti stati.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3a-010",

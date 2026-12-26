@@ -174,7 +174,7 @@ const dajeSuche = (() => {
     const gramMore = topics.length > 10 ? `<button class="quiet su-more" data-su-gr="${esc(q)}">Alle ${topics.length} Themen in der Grammatik</button>` : '';
     // Wortschatz: Lektionen („Lektion 3“, „Unità 3“ oder Titelwort) und einzelne Wörter
     const num = nq.match(/^(?:lektion|unita|unit|kapitel|lezione)\s*(\d+)$/);
-    const units = it && typeof wsUnits === 'function' ? wsUnits().filter(u => (num ? new RegExp('^' + num[1] + '\\b').test(u.unit) : match(u.unit + ' ' + u.book, q, ''))) : [];
+    const units = it && typeof wsLektionen === 'function' ? wsLektionen().filter(u => (num ? new RegExp('^' + num[1] + '\\b').test(u.unit) : match(u.unit + ' ' + u.book, q, ''))).sort((a, b) => (b.grade === lj + 7) - (a.grade === lj + 7)) : []; // eigenes Lernjahr zuerst
     const vocab = units.slice(0, 6).map(u => item(`data-su-unit="${esc(u.coll)}" data-su-u="${esc(u.unit)}"`, 'vokabeln', u.book + ' · ' + u.unit, [u.grade ? 'Klasse ' + u.grade : u.sub, plural(u.n, 'Wort', 'Wörter')].filter(Boolean).join(' · '), 'it'));
     let words = 0;
     if (!num && nq.length >= 3)

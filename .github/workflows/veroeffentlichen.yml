@@ -52,6 +52,7 @@ jobs:
           node tests/gestaltung.e2e.cjs
           node tests/beamer36.e2e.cjs
           node tests/nachpruefung40.e2e.cjs
+          node tests/lernweg42.e2e.cjs
   build:
     needs: pruefen
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

@@ -134,7 +134,16 @@
     "das Abonnement"
    ],
    "definition": "Un contratto per usare un servizio per un certo tempo.",
-   "example": "Ho un abbonamento per lo streaming di musica."
+   "example": "Ho un abbonamento per lo streaming di musica.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-approccio-009",
@@ -193,7 +202,16 @@
    ],
    "definition": "Una cosa che si vende in un negozio.",
    "example": "Questo articolo è in offerta.",
-   "related": "E article; F article"
+   "related": "E article; F article",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-approccio-014",
@@ -253,7 +271,16 @@
    ],
    "definition": "Una cosa che hai comprato.",
    "example": "Le scarpe nuove sono state un buon acquisto.",
-   "family": "acquistare"
+   "family": "acquistare",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-approccio-019",

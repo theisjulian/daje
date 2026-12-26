@@ -98,7 +98,8 @@ const ok = (cond, msg) => (assert.ok(cond, msg), n++);
   /* ---------- 3. Ehrliche Hinweise bleiben ---------- */
   const views = fs.readFileSync(path.join(dist, 'views.js'), 'utf8');
   ok(/Hörverstehen im Abiturformat ist noch im Aufbau/.test(views), 'Abitur-Karte: Hörverstehen weiter „im Aufbau“');
-  ok(/Lies zuerst die Aufgaben\. Steht dort auch der Text, lies ihn erst nach dem Lösen\./.test(views), 'Hinweis am Link');
+  // Build 42 (L41-21): „Lies zuerst die Aufgaben“ nur noch ohne den Kasten „Zuerst die Fragen lesen“
+  ok(/Steht dort auch der Text, lies ihn erst nach dem Lösen\./.test(views) && /Lies zuerst die Aufgaben\. /.test(views), 'Hinweis am Link');
   ok(!fs.existsSync(path.join(dist, 'assets', 'hoeren')), 'keine erzeugten oder eingelesenen Audiodateien');
   const rows = fs.readFileSync(path.join(dist, 'i18n-rows-2.js'), 'utf8');
   ok(rows.includes('Keine Mitschrift in daje. Alle Aufgaben lassen sich mit dem Audio oder Video auf der verlinkten Seite lösen.'), 'i18n');

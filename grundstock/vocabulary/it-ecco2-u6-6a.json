@@ -73,7 +73,16 @@
    ],
    "definition": "Somma da pagare per usare una casa.",
    "example": "L’affitto è caro.",
-   "family": "affittare"
+   "family": "affittare",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-005",
@@ -188,7 +197,16 @@
     "das Event"
    ],
    "definition": "Fatto importante.",
-   "example": "È un evento unico."
+   "example": "È un evento unico.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-013",
@@ -299,7 +317,16 @@
     "die Investition"
    ],
    "definition": "Uso di soldi per guadagnare.",
-   "example": "È un buon investimento."
+   "example": "È un buon investimento.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-021",
@@ -321,7 +348,16 @@
     "das Ausland"
    ],
    "definition": "Paesi diversi dal proprio.",
-   "example": "Vivo all’estero."
+   "example": "Vivo all’estero.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-023",
@@ -417,7 +453,16 @@
     "die Ingenieurwissenschaft"
    ],
    "definition": "Studio per costruire macchine e strutture.",
-   "example": "Studio ingegneria."
+   "example": "Studio ingegneria.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-029",
@@ -470,7 +515,16 @@
    ],
    "definition": "Ciò che ci circonda.",
    "example": "Dobbiamo proteggere l’ambiente.",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-032",
@@ -603,7 +657,16 @@
    "definition": "Punto di partenza.",
    "example": "L’origine della festa è antica.",
    "related": "E origin; L origo",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-042",
@@ -631,7 +694,16 @@
     "der/die Immatrikulierte"
    ],
    "definition": "Persona registrata.",
-   "example": "Gli iscritti sono cento."
+   "example": "Gli iscritti sono cento.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-6a-044",

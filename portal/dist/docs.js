@@ -280,7 +280,7 @@ p.hb-gap,p.hb-gi,.hb-notes>div{line-height:2;margin:0 0 4pt}.hb-gis{margin:0 0 6
 document.addEventListener('click', e => {
   const open = e.target.closest('[data-doc-open]');
   if (open) {
-    $('vocabulary-set-dialog')?.close();
+    $('ws-train-dialog')?.close();
     openVocabDoc(open.dataset.id);
     return;
   }
@@ -300,12 +300,3 @@ document.addEventListener('click', e => {
     renderVocabDoc();
   }
 });
-{
-  const base = showVocabularySet;
-  showVocabularySet = function (id) {
-    base(id);
-    $('vocabulary-set-dialog')
-      ?.querySelector('.mode-list')
-      ?.insertAdjacentHTML('afterend', `<button class="button secondary" data-doc-open="vocab" data-id="${esc(id)}">Als Liste drucken oder Word</button>`);
-  };
-}

@@ -36,7 +36,16 @@
    "definition": "Tabella con le ore delle lezioni.",
    "example": "Abbiamo un nuovo orario.",
    "related": "F l’horaire",
-   "usage": "pl. gli orari"
+   "usage": "pl. gli orari",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-approccio-002",
@@ -66,7 +75,16 @@
    ],
    "definition": "Sessanta minuti.",
    "example": "La terza ora ho storia.",
-   "related": "F l’heure; L hora"
+   "related": "F l’heure; L hora",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-approccio-004",
@@ -213,7 +231,16 @@
    "definition": "Materia in cui si fa ginnastica e sport.",
    "example": "L’educazione fisica è la mia materia preferita.",
    "related": "E physical education",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-approccio-012",
@@ -224,7 +251,16 @@
    "definition": "Materia che si occupa di pittura e disegno.",
    "example": "L’arte è la mia passione.",
    "related": "E art; F l’art",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-approccio-013",
@@ -268,6 +304,9 @@
    "target": "presto",
    "translations": [
     "früh"
+   ],
+   "acceptedTranslations": [
+    "bald"
    ],
    "definition": "Di buon’ora, prima del tempo normale.",
    "example": "La prima ora è troppo presto!",
@@ -405,6 +444,9 @@
     "früher",
     "vorher"
    ],
+   "acceptedTranslations": [
+    "zuerst"
+   ],
    "definition": "In un momento precedente.",
    "example": "Lisa! Parti da casa prima!",
    "usage": "avv."
@@ -425,6 +467,9 @@
    "target": "allora",
    "translations": [
     "also"
+   ],
+   "acceptedTranslations": [
+    "dann"
    ],
    "definition": "Parola che introduce una conseguenza.",
    "example": "Sei stanco? Allora riposa.",

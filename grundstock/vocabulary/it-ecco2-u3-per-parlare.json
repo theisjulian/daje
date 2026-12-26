@@ -262,7 +262,16 @@
     "die Vorspeise"
    ],
    "definition": "Piccolo piatto che si mangia all’inizio del pasto.",
-   "example": "Come antipasto prendo il prosciutto."
+   "example": "Come antipasto prendo il prosciutto.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-per-parlare-024",
@@ -398,11 +407,20 @@
     "der Salat"
    ],
    "definition": "Piatto di verdure crude.",
-   "example": "Condisco l’insalata con olio."
+   "example": "Condisco l’insalata con olio.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-per-parlare-033",
-   "target": "la zuppa, la minestra",
+   "target": "la zuppa / la minestra",
    "translations": [
     "die Suppe"
    ],

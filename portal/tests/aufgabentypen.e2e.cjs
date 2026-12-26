@@ -756,8 +756,9 @@ const submit = async (page, how) => {
       const q = await page.evaluate(id => findTask(id).questions[0], id);
       await solveReal(page, q, 'tap', 'right');
       await page.locator('.back-link').tap();
-      assert.equal(await page.evaluate(() => view), 'grammatik');
-      await page.goBack();
+      // Build 42 (L41-12): „← Thema“ geht im Verlauf wirklich zurück (alte Stelle); zur Übung führt dann „Vor“
+      await page.waitForFunction(() => view === 'grammatik');
+      await page.goForward();
       assert.equal(await page.evaluate(() => view + ':' + openedListening), 'hoeruebung:' + id);
       await page.goBack();
       assert.equal(await page.evaluate(() => view), 'grammatik');

@@ -201,7 +201,16 @@
    ],
    "definition": "Luogo da cui partono gli aerei.",
    "example": "All’aeroporto ci sono molti aerei.",
-   "related": "E airport; F l’aéroport"
+   "related": "E airport; F l’aéroport",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-5b-013",
@@ -211,7 +220,16 @@
    ],
    "definition": "Mezzo pubblico per la città.",
    "example": "Abbiamo perso l’autobus.",
-   "usage": "pl. gli autobus"
+   "usage": "pl. gli autobus",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u5-5b-014",

@@ -54,7 +54,16 @@
    "definition": "Una persona invitata a casa o in un programma.",
    "example": "Oggi in radio c’è un ospite famoso.",
    "related": "L hospes",
-   "usage": "m./f., pl. gli ospiti"
+   "usage": "m./f., pl. gli ospiti",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2a-003",
@@ -388,7 +397,16 @@
    ],
    "definition": "Un’idea o un progetto che qualcuno comincia.",
    "example": "La classe ha preso l’iniziativa di pulire il parco.",
-   "family": "l’inizio"
+   "family": "l’inizio",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2a-029",

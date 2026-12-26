@@ -258,6 +258,9 @@
     "böse",
     "gemein"
    ],
+   "acceptedTranslations": [
+    "schlecht"
+   ],
    "definition": "Che fa del male.",
    "example": "Il lupo è cattivo.",
    "antonyms": "buono/-a",
@@ -368,7 +371,16 @@
    "definition": "Persona che insegna.",
    "example": "L’insegnante spiega la lezione.",
    "related": "F enseignant",
-   "synonyms": "il/la prof(essore/-ssa)"
+   "synonyms": "il/la prof(essore/-ssa)",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2a-029",
@@ -424,7 +436,16 @@
    ],
    "definition": "Modo di utilizzare qualcosa.",
    "example": "L’uso del telefono è vietato.",
-   "related": "E use; F l’usage"
+   "related": "E use; F l’usage",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-2a-034",

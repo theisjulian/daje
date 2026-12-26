@@ -101,7 +101,16 @@
    ],
    "definition": "Numero di anni che una persona ha vissuto.",
    "example": "Marta e Luca hanno la stessa età.",
-   "related": "L aetas"
+   "related": "L aetas",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-approccio-006",
@@ -122,7 +131,16 @@
    ],
    "definition": "Periodo di dodici mesi.",
    "example": "L’anno ha dodici mesi.",
-   "related": "F l’an; L annus"
+   "related": "F l’an; L annus",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-approccio-008",
@@ -140,7 +158,16 @@
     "die Adresse"
    ],
    "definition": "Via e numero della casa dove abiti.",
-   "example": "Qual è il tuo indirizzo?"
+   "example": "Qual è il tuo indirizzo?",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-approccio-010",
@@ -167,6 +194,9 @@
    "target": "il cellulare",
    "translations": [
     "das Handy"
+   ],
+   "acceptedTranslations": [
+    "das Mobiltelefon"
    ],
    "definition": "Piccolo telefono che porti con te.",
    "example": "Il mio cellulare è nuovo.",
@@ -267,6 +297,9 @@
    "translations": [
     "das Schulfach"
    ],
+   "acceptedTranslations": [
+    "das Fach"
+   ],
    "definition": "Disciplina che si studia a scuola, come la matematica.",
    "example": "La mia materia preferita è l’italiano.",
    "grammar": {
@@ -362,6 +395,9 @@
    "translations": [
     "das Haus"
    ],
+   "acceptedTranslations": [
+    "die Wohnung"
+   ],
    "definition": "Edificio dove si abita.",
    "example": "La mia famiglia ha una casa a Lecce.",
    "contrast": "Sono a casa. – Ich bin zu Hause. / Torno a casa. – Ich komme nach Hause zurück.",
@@ -383,7 +419,16 @@
    ],
    "definition": "Situazione in cui ogni cosa è al suo posto.",
    "example": "In camera mia c’è ordine.",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u2-approccio-025",

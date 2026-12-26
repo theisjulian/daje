@@ -303,7 +303,16 @@
    ],
    "definition": "Incontro fissato per un’ora precisa.",
    "example": "Ho un appuntamento dal dentista.",
-   "related": "E appointment"
+   "related": "E appointment",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1a-024",

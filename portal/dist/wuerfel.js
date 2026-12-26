@@ -78,7 +78,7 @@ function wfNounOf(e) {
     if (!['il', 'lo', 'la', "l'", 'l’'].includes(g.article)) return null;
     m = target.match(/^(il|lo|la)\s+(.+)$/) || target.match(/^(l['’])\s*(.+)$/);
   } else if (!e.grammar) {
-    // Nomen mit l’ stehen ohne grammar-Objekt in den Wortlisten
+    // Nomen mit l’ ohne Angabe des Geschlechts (eigene Listen; der Grundstock nennt es seit Build 42)
     if (/\b(avv|agg|prep|pron)\./.test(usage)) return null;
     m = target.match(/^(l['’])\s*(.+)$/);
   }
@@ -88,6 +88,7 @@ function wfNounOf(e) {
   if (!noun || /[()/…;,.!?\s]|\d/.test(noun) || noun[0] !== noun[0].toLocaleLowerCase()) return null;
   const de = (e.translations || [])[0] || '';
   if (wfBothGenders(noun, usage, de)) return null;
+  if (g.gender === 'common') return null; // beide Geschlechter: keine eindeutige Lösung (Build 42)
   const gender = g.gender ? (g.gender === 'feminine' ? 'f' : 'm') : wfGuessGender(noun, usage);
   if (!gender) return null;
   // Plural nur bei zählbaren deutschen Entsprechungen mit Artikel, ohne Schulfächer

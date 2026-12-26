@@ -517,6 +517,8 @@
           example: str(w.example, path + '.example', 1000, true),
           definition: str(w.definition, path + '.definition', 1000, true)
         };
+        // Build 42: weitere richtige deutsche Bedeutungen, nur für die Wertung (nicht angezeigt)
+        if (w.acceptedTranslations !== undefined) z.acceptedTranslations = arr(w.acceptedTranslations, path + '.acceptedTranslations', 0, 20).map((s, j) => str(s, path + '.acceptedTranslations[' + j + ']', 500));
         if (w.usage !== undefined && w.usage !== '') z.usage = str(w.usage, path + '.usage', 500);
         if (w.contrast !== undefined && w.contrast !== '') z.contrast = str(w.contrast, path + '.contrast', 500);
         if (w.tags !== undefined) z.tags = strings(w.tags, path + '.tags', 8);

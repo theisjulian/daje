@@ -292,7 +292,16 @@
     "fakultativ"
    ],
    "definition": "Strofa di 8 versi, tipica dei poemi cavallereschi e del canto popolare toscano.",
-   "example": "L’ottava rima è tipica della Toscana."
+   "example": "L’ottava rima è tipica della Toscana.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-musica-017",
@@ -464,6 +473,9 @@
    "translations": [
     "der/die Sieger/in"
    ],
+   "acceptedTranslations": [
+    "der/die Gewinner/in"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -551,7 +563,16 @@
     "fakultativ"
    ],
    "definition": "Singola volta in cui un evento si svolge.",
-   "example": "È la settantesima edizione."
+   "example": "È la settantesima edizione.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-musica-030",
@@ -598,7 +619,16 @@
    ],
    "definition": "Gruppo di musicisti che suonano insieme.",
    "example": "L’orchestra suona Verdi.",
-   "related": "E orchestra"
+   "related": "E orchestra",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m-musica-033",

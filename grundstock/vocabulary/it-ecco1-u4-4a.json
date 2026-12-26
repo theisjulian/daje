@@ -382,7 +382,16 @@
    "example": "L’artista dipinge un quadro.",
    "family": "l’arte",
    "related": "E artist; F l’artiste",
-   "usage": "m./f.; pl. gli artisti m."
+   "usage": "m./f.; pl. gli artisti m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4a-028",

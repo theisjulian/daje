@@ -34,7 +34,16 @@
    ],
    "definition": "Persona grande, non più ragazzo.",
    "example": "L’adulto accompagna il bambino.",
-   "related": "E adult; F l’adulte"
+   "related": "E adult; F l’adulte",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u7-7b-002",
@@ -52,6 +61,9 @@
    "translations": [
     "die Sehenswürdigkeit",
     "das Monument"
+   ],
+   "acceptedTranslations": [
+    "das Denkmal"
    ],
    "definition": "Costruzione importante per la storia.",
    "example": "Il Colosseo è un monumento famoso.",
@@ -247,7 +259,16 @@
     "die Orientierung"
    ],
    "definition": "Capacità di trovare la direzione.",
-   "example": "Il GPS è per l’orientamento."
+   "example": "Il GPS è per l’orientamento.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u7-7b-017",
@@ -563,7 +584,16 @@
    ],
    "definition": "Punto dove due strade si incontrano.",
    "example": "All’incrocio girate a sinistra.",
-   "usage": "pl. gli incroci"
+   "usage": "pl. gli incroci",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u7-7b-041",

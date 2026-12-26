@@ -243,6 +243,9 @@
     "ansehen",
     "schauen"
    ],
+   "acceptedTranslations": [
+    "anschauen"
+   ],
    "definition": "Usare gli occhi per vedere con attenzione.",
    "example": "Guardo un film."
   },
@@ -513,7 +516,16 @@
    ],
    "definition": "Luogo o cosa che interessa molto i turisti.",
    "example": "La torre è un’attrazione famosa.",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1b-035",
@@ -524,7 +536,16 @@
    "definition": "Costruzione grande, come una casa o una scuola.",
    "example": "L’edificio ha cinque piani.",
    "related": "F l’édifice; L aedificium",
-   "usage": "pl. gli edifici"
+   "usage": "pl. gli edifici",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1b-036",

@@ -205,7 +205,16 @@
     "die Identität"
    ],
    "definition": "Chi sei, quello che ti rende diverso dagli altri.",
-   "example": "La lingua è una parte importante della nostra identità."
+   "example": "La lingua è una parte importante della nostra identità.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1a-015",
@@ -233,7 +242,16 @@
     "das Element"
    ],
    "definition": "Una parte di un insieme.",
-   "example": "La musica è un elemento importante della festa."
+   "example": "La musica è un elemento importante della festa.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1a-017",
@@ -313,7 +331,16 @@
     "die Hilfe"
    ],
    "definition": "Quello che fai per una persona che ha un problema.",
-   "example": "Grazie per il tuo aiuto!"
+   "example": "Grazie per il tuo aiuto!",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1a-023",
@@ -324,7 +351,16 @@
    "definition": "Quello che una persona pensa di una cosa.",
    "example": "Qual è la tua opinione su questo film?",
    "related": "E opinion",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1a-024",
@@ -458,6 +494,9 @@
     "annehmen",
     "gelten lassen"
    ],
+   "acceptedTranslations": [
+    "akzeptieren"
+   ],
    "definition": "Dire di sì a una cosa.",
    "example": "Ho accettato l’invito di Giulia.",
    "related": "E to accept"
@@ -471,7 +510,16 @@
    "definition": "Una frase con cui dici che una cosa è vera.",
    "example": "La sua affermazione non è vera.",
    "family": "affermare",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-1a-037",

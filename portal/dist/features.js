@@ -359,7 +359,6 @@ function renderMatching() {
   (same || tiles(m.last[0])[0] || tiles(m.last[0] === 'left' ? 'right' : 'left')[0])?.focus({ preventScroll: true });
 }
 let profileState = null,
-  tipFilter = 'Alle';
 function newProfileId() {
   return typeof crypto.randomUUID === 'function'
     ? crypto.randomUUID()
@@ -654,23 +653,6 @@ function tipVisual(t) {
       return '';
   }
 }
-function helpV2() {
-  const tips = LEARNING_TIPS.filter(t => tipFilter === 'Alle' || t.category === tipFilter);
-  $('main').innerHTML =
-    `<div class="page-title"><div class="eyebrow">HILFE · FORSCHUNG PRAKTISCH UMGESETZT</div><h1>Kleine Schritte. Besser lernen.</h1><p>Neun kurze Ideen für deine nächste Runde. Die Studien und ihre Grenzen stehen jeweils zum Aufklappen dabei.</p></div><section class="routine-strip glass"><div><div class="eyebrow">SO KÖNNTE EINE KURZE RUNDE AUSSEHEN</div><h2>Erinnern. Prüfen. Wiederkommen.</h2></div><ol><li><b>1</b><span>Wenige Wörter<br>selbst abrufen</span></li><li><b>2</b><span>Antworten prüfen<br>und Fehler ansehen</span></li><li><b>3</b><span>An einem anderen<br>Tag wiederholen</span></li></ol></section><div class="tip-filters" aria-label="Lerntipps filtern">${['Alle', 'Erinnern', 'Wiederholen', 'Schreiben', 'Bilder'].map(f => `<button class="button secondary" data-tip-filter="${f}" aria-pressed="${tipFilter === f}">${f}</button>`).join('')}</div><div class="tips-grid">${tips
-      .map(
-        t =>
-          `<article class="tip-card glass"><div class="eyebrow">${t.category}${t.practical ? ' · praktische Auswahl' : ''}</div><h2>${t.title}</h2><div class="tip-visual">${tipVisual(t)}</div><p>${t.text}</p><button class="quiet tip-action" data-tip-action="${t.id}">${t.action}</button><details class="tip-evidence"><summary>Warum das helfen kann</summary>${t.sources
-            .map(id => {
-              const s = TIP_SOURCES[id];
-              return `<div><b>${s.label}</b><p>${s.note}</p><p class="citation">${s.citation}</p><a href="${s.url}" target="_blank" rel="noopener">Studie lesen</a></div>`;
-            })
-            .join('')}</details></article>`
-      )
-      .join(
-        ''
-      )}</div><p class="small muted" style="margin-top:22px">Studien untersuchen bestimmte Gruppen und Aufgaben. Die Tipps sind begründete Anregungen, keine Garantie im Einzelfall. Dein Tagesziel wählst du selbst.</p>`;
-}
 function setupExtras() {
   initProfiles();
   document.title = 'daje · Sprachen lernen · theis';
@@ -725,10 +707,6 @@ function setupExtras() {
       applyAudienceLabels();
       $('profiles-dialog').close();
       nav('start');
-    }
-    if (b.dataset.tipFilter) {
-      tipFilter = b.dataset.tipFilter;
-      helpV2();
     }
     if (b.dataset.tipAction) {
       const t = LEARNING_TIPS.find(t => t.id === b.dataset.tipAction);
@@ -900,7 +878,7 @@ function heuteKarte(due, review) {
   const card = (title, sub, button, extra) => ({ eyebrow: 'Für heute · Wortschatz', kind: 'Wortschatz', title, sub, attr: extra ? 'data-weiter="heute-extra"' : 'data-weiter="heute"', button });
   const restText = plan.rest > 0 && nDue >= plan.budget ? (plan.rest === 1 ? ' · 1 weiteres wartet bis morgen' : ` · weitere ${plan.rest} warten bis morgen`) : '';
   if (due && plan.done) return card('Für heute geschafft', plan.rest === 1 ? '1 weiteres Wort wartet – morgen geht’s weiter.' : `Weitere ${plan.rest} warten – morgen geht’s weiter.`, 'Noch eine Runde', true);
-  if (nDue && nNew) return card(`${nDue} wiederholen, ${nNew} ${rm ? (nNew === 1 ? 'neue Wendung' : 'neue Wendungen') : 'neue'}`, `Die von früher zuerst · neue aus ${unit}${restText}`, 'Für heute üben');
+  if (nDue && nNew) return card(`${nDue} wiederholen, ${nNew} ${rm ? (nNew === 1 ? 'neue Wendung' : 'neue Wendungen') : 'neue'}`, `neue aus ${unit}${restText}`, 'Für heute üben');
   if (nDue) return card(nDue === 1 ? '1 Wort wiederholen' : nDue + ' Wörter wiederholen', 'Die von früher zuerst, gemischt geübt' + restText, 'Für heute üben');
   if (review)
     return { eyebrow: 'Wiederholen · Grammatik', kind: 'Grammatik', title: review.grammar.topicTitle, sub: reviewGrund(review), task: review, subDe: true, review: true, attr: `data-lesson="${esc(review.id)}"`, button: 'Wiederholen' };

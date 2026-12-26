@@ -124,7 +124,16 @@
     "fakultativ"
    ],
    "definition": "Riunione di persone.",
-   "example": "Oggi abbiamo un incontro con il nostro prof."
+   "example": "Oggi abbiamo un incontro con il nostro prof.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "m4-incontro-con-liga-007",
@@ -291,6 +300,10 @@
    "target": "bastare",
    "translations": [
     "genügen"
+   ],
+   "acceptedTranslations": [
+    "reichen",
+    "ausreichen"
    ],
    "tags": [
     "fakultativ"

@@ -56,11 +56,37 @@
     const s = q.toString();
     return location.pathname + (s ? '?' + s : '');
   }
+  /* Build 42 (L41-12): Jeder Eintrag merkt sich in p, welche Ansicht direkt unter ihm liegt (mit Stelle y). Knöpfe wie
+     „← Grammatik“ oder das ✕ einer Runde gehen dann wirklich zurück, statt dieselbe Ansicht oben neu zu öffnen. */
+  const darunter = () => {
+    const h = history.state;
+    if (!h || !h.v) return undefined;
+    if (h.d) return h.p; // Dialog-Eintrag: darunter liegt die Seite, über der er offen ist
+    return { v: h.v, l: h.l, b: h.b, a: h.a, k: h.k, s: h.s, y: curY };
+  };
+  const merkeStelle = () => {
+    if (history.state && !history.state.d && history.state.y !== curY) history.replaceState({ ...history.state, y: curY }, '', location.href);
+  };
+  const dialogEintrag = () => {
+    const p = darunter();
+    merkeStelle();
+    history.pushState({ ...snapshot(), d: true, p }, '', location.href);
+  };
+  /* Liegt das Ziel direkt darunter? Dann zurück im Verlauf (true), sonst false. Ohne b/l im Ziel zählt nur die Ansicht. */
+  window.verlaufZurueck = ziel => {
+    const h = history.state,
+      p = h && !h.d && !openDialogs().length ? h.p : null;
+    if (!p || p.s || !ziel || p.v !== ziel.v) return false;
+    for (const k of ['b', 'l']) if (ziel[k] !== undefined && (p[k] || null) !== (ziel[k] || null)) return false;
+    history.back();
+    return true;
+  };
   function record() {
     if (restoring) return;
     const st = snapshot();
     if (same(history.state, st) && !history.state.d) return;
-    if (history.state && !history.state.d && history.state.y !== curY) history.replaceState({ ...history.state, y: curY }, '', location.href);
+    st.p = darunter();
+    merkeStelle();
     // Ein offener Dialog-Eintrag wird ersetzt, damit Zurück nicht zweimal dieselbe Seite zeigt.
     if (history.state && history.state.d) history.replaceState(st, '', urlOf(st));
     else history.pushState(st, '', urlOf(st));
@@ -91,6 +117,29 @@
     if (e.target.closest('[data-ws="open"],[data-ws="home"]')) record();
   });
 
+  // Build 42 (L41-12): Rückweg-Knöpfe oben auf der Seite
+  document.addEventListener(
+    'click',
+    e => {
+      const b = e.target.closest('.back-link');
+      if (!b || session) return;
+      const d = b.dataset;
+      const ziel = d.grHome !== undefined || (d.grTopic && typeof GG_ID !== 'undefined' && d.grTopic === GG_ID)
+        ? { v: 'grammatik', b: null }
+        : d.grTopic
+          ? { v: 'grammatik', b: d.grTopic }
+          : d.ws === 'home'
+            ? { v: 'vokabeln', b: null }
+            : ['grammatik', 'vokabeln', 'hoeren'].includes(d.nav)
+              ? { v: d.nav, b: null }
+              : null;
+      if (!ziel || !verlaufZurueck(ziel)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+    true
+  );
+
   // Dialoge und Blätter: Öffnen legt einen Eintrag an, Zurück schließt nur den Dialog.
   let dialogBack = false,
     closingByHistory = false;
@@ -99,8 +148,7 @@
     for (const m of list) {
       if (m.target.tagName !== 'DIALOG') continue;
       if (m.target.open) {
-        if (!(history.state && history.state.d))
-          history.pushState({ ...snapshot(), d: true }, '', location.href);
+        if (!(history.state && history.state.d)) dialogEintrag();
       } else if (!closingByHistory) {
         // Per Knopf geschlossen: den Dialog-Eintrag wieder entfernen, falls kein anderer Dialog offen ist.
         // Build 40 (P2-6): history.back() ist asynchron, history.state bleibt bis zum popstate „d“. Schließen zwei Dialoge
@@ -121,7 +169,7 @@
       dialogBack = false;
       // Inzwischen wieder ein Dialog offen (geöffnet, bevor das popstate kam): Eintrag neu anlegen, sonst schlösse Zurück
       // nicht den Dialog, sondern verließe die Seite.
-      if (openDialogs().length && !(history.state && history.state.d)) history.pushState({ ...snapshot(), d: true }, '', location.href);
+      if (openDialogs().length && !(history.state && history.state.d)) dialogEintrag();
       return;
     }
     const st = e.state || { v: 'start' };
@@ -173,5 +221,8 @@
       restoring = false;
     }
   }
-  history.replaceState(snapshot(), '', location.href);
+  const jetzt = snapshot();
+  // Neu geladen: was unter dem Eintrag liegt, bleibt bekannt
+  if (before && before.p && same(before, jetzt)) jetzt.p = before.p;
+  history.replaceState(jetzt, '', location.href);
 }

@@ -73,7 +73,16 @@
    "definition": "Una persona che lavora con le idee, per esempio scrittori e filosofi.",
    "example": "Molti intellettuali scrivono articoli sui giornali.",
    "related": "E intellectual; F intellectuel(le)",
-   "usage": "m./f."
+   "usage": "m./f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-004",
@@ -159,7 +168,16 @@
    "definition": "Il lavoro per preparare bene un testo o un progetto.",
    "example": "L’elaborazione della presentazione ci ha preso tre giorni.",
    "family": "elaborare",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-010",
@@ -312,7 +330,16 @@
    "definition": "Un essere vivente che non è una pianta né una persona.",
    "example": "Il cane è il mio animale preferito.",
    "related": "E animal; F animal",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u1-approccio-020",

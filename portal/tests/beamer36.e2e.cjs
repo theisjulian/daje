@@ -449,8 +449,8 @@ const LOESUNG_M1 = ['è andato', 'è venuta', 'abbiamo preso', 'è caduto', 'è 
     const vor = await speicher(p);
     const set = await p.evaluate(() => contentList('vocabulary')[0].id);
     await p.evaluate(id => showVocabularySet(id), set);
-    await p.waitForSelector('#vocabulary-set-dialog [data-bm-karten]');
-    await p.click('#vocabulary-set-dialog [data-bm-karten]');
+    await p.waitForSelector('#ws-train-dialog [data-bm-karten]');
+    await p.click('#ws-train-dialog [data-bm-karten]');
     await p.waitForSelector('#bm-karten[open]');
     const st = () =>
       p.evaluate(() => {
@@ -483,7 +483,7 @@ const LOESUNG_M1 = ['è andato', 'è venuta', 'abbiamo preso', 'è caduto', 'è 
     assert.equal(await p.locator('#bm-karten [data-bmk-rate], #bm-karten .rate, #bm-karten [data-rate]').count(), 0, 'keine Bewertung');
     await p.keyboard.press('Escape');
     assert.equal(await p.evaluate(() => document.getElementById('bm-karten').open), false);
-    assert.equal(await p.evaluate(() => document.getElementById('vocabulary-set-dialog')?.open), true, 'Wortschatz-Dialog bleibt darunter offen');
+    assert.equal(await p.evaluate(() => document.getElementById('ws-train-dialog')?.open), true, 'Wortschatz-Dialog bleibt darunter offen');
     assert.equal(await p.evaluate(() => document.activeElement?.matches('[data-bm-karten]')), true, 'Fokus zurück auf „Am Beamer abfragen“');
     assert.equal(await speicher(p), vor, 'localStorage verändert');
     await ctx.close();

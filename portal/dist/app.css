@@ -18625,3 +18625,44 @@ html.is-beamer #listening-form fieldset.q .q-options > .cat-row > .bm-cv { grid-
 /* --- Startseite ohne Konto, Zeile „Klassensitzungen“ (iPad hoch 820): mit etwas breiterer Schrift (Chromium 161) rutschte
    „Mehr dazu“ in eine zweite Reihe. Der Text darf schmaler beginnen; Knopf und „Mehr dazu“ bleiben in derselben Reihe --- */
 .tdc-zeile > p { flex: 1 1 15em; min-width: 12em; }
+
+/* ===== Build 42 · Lernweg ===== */
+/* L41-17: Lösung mit Lautsprecher in einer Zeile, auch bei „Richtig“ */
+.session .feedback div.fb-sol { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; }
+.session .feedback div.fb-sol > b { display: inline; margin: 0; }
+.session .feedback div.fb-sol .speak-row { display: inline-flex; margin: 0; }
+
+/* L41-09: ein einzelner Abschnitt – leise Zeile unter den Übungsarten */
+#ws-train-dialog .ws-train-liste { margin-top: 16px; }
+#ws-train-dialog .ws-train-liste > .activity-word-preview { margin: 0 0 6px; padding: 0; }
+#ws-train-dialog .ws-train-liste summary { display: list-item; padding-block: 12px; font-size: 15px; }
+#ws-train-dialog .ws-train-liste .activity-word-preview p { margin: 0; padding: 7px 0; font-size: 15px; border-top: 0.5px solid var(--hairline); }
+#ws-train-dialog .ws-train-liste .activity-word-preview p > * { min-width: 0; overflow-wrap: anywhere; }
+#ws-train-dialog .ws-train-liste .activity-word-preview p > span { text-align: right; }
+#ws-train-dialog .ws-train-liste > .quiet { min-height: 44px; padding-inline: 0; }
+
+/* L41-08: welche Aufgabe stimmt noch nicht (Leiste über den Aufgaben und Zeile im Ergebnis) */
+:root[data-skin] .lesson-page .qstep.is-falsch { background: var(--red, #d92d3a); }
+.result-banner .rb-falsch b { font-variant-numeric: tabular-nums; }
+.result-banner :is(.rb-falsch, .rb-leer) { margin-top: 6px; }
+.result-banner .rb-leer .quiet { min-height: 44px; margin-block: -10px; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* L41-07: „Eine nach der anderen“ – ab dem ersten Weiter ist das Ergebnis eine Zeile */
+:root[data-skin] .lesson-page .result-banner.is-klein { display: flex; flex-flow: row nowrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding: 8px 8px 8px 16px; text-align: left; animation: none; }
+:root[data-skin] .lesson-page .result-banner.is-klein > .result-score { display: flex; flex: none; align-items: baseline; gap: 5px; width: auto; height: auto; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--label); animation: none; }
+:root[data-skin] .lesson-page .result-banner.is-klein > .result-score::before,
+:root[data-skin] .lesson-page .result-banner.is-klein > .result-score::after { display: none; }
+:root[data-skin] .lesson-page .result-banner.is-klein > .result-score > * { margin: 0; font-size: 16px; line-height: 1.3; color: inherit; }
+:root[data-skin] .lesson-page .result-banner.is-klein :is(h2, p:not(.retry-row), .rs-was, .hw-next > span) { display: none; }
+:root[data-skin] .lesson-page .result-banner.is-klein > div:not(.result-score) { display: flex; flex: 0 1 auto; justify-content: flex-end; width: auto; min-width: 0; margin: 0; }
+:root[data-skin] .lesson-page .result-banner.is-klein .retry-row { flex-flow: row nowrap; margin: 0; }
+:root[data-skin] .lesson-page .result-banner.is-klein .retry-row .button { width: auto; min-height: 44px; padding: 0 16px; font-size: 15px; box-shadow: none; }
+:root[data-skin] .lesson-page .result-banner.is-klein :is(.retry-row .button:not(:first-child), .hw-next .button.secondary) { display: none; }
+
+/* L41-11: gewähltes Lernjahr in der Mitte – links ausgeblendet, wenn dort noch Reiter liegen */
+@media (max-width: 560px) {
+  .gr-page .gr-band.hat-links { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 28px calc(100% - 28px), transparent); }
+}
+
+/* L41-19: Unterlängen von „Noch nicht am Audio geprüft“ */
+.lcard-meta > .flag.flag-unchecked { line-height: 1.35; }

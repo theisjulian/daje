@@ -33,7 +33,16 @@
     "der/die Schauspieler/in"
    ],
    "definition": "Persona che recita in un film o a teatro.",
-   "example": "L’attrice è molto brava."
+   "example": "L’attrice è molto brava.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-per-parlare-002",
@@ -78,7 +87,16 @@
     "der/die Unternehmer/in"
    ],
    "definition": "Persona che gestisce una ditta.",
-   "example": "L’imprenditore ha cento dipendenti."
+   "example": "L’imprenditore ha cento dipendenti.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-per-parlare-007",
@@ -133,7 +151,16 @@
    ],
    "definition": "Persona che crea opere d’arte.",
    "example": "L’artista dipinge un quadro.",
-   "usage": "m./f."
+   "usage": "m./f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-per-parlare-011",
@@ -169,7 +196,16 @@
     "der/die Entertainer/in"
    ],
    "definition": "Persona che diverte il pubblico.",
-   "example": "L’intrattenitore fa ridere tutti."
+   "example": "L’intrattenitore fa ridere tutti.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "common"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u6-per-parlare-015",

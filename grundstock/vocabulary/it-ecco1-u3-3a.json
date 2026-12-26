@@ -33,7 +33,16 @@
     "das Klassenzimmer"
    ],
    "definition": "Stanza di una scuola dove si fa lezione.",
-   "example": "Alle 8 entriamo in aula."
+   "example": "Alle 8 entriamo in aula.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3a-002",
@@ -150,6 +159,9 @@
     "eilen",
     "rennen"
    ],
+   "acceptedTranslations": [
+    "laufen"
+   ],
    "definition": "Muoversi molto velocemente a piedi.",
    "example": "Sei in ritardo. Corri un po’!",
    "related": "F courir; L currere"
@@ -193,7 +205,16 @@
    "definition": "Verifica orale a scuola.",
    "example": "Leo è nervoso per l’interrogazione.",
    "related": "F l’interrogation",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3a-015",
@@ -457,6 +478,9 @@
     "zufrieden",
     "froh"
    ],
+   "acceptedTranslations": [
+    "glücklich"
+   ],
    "definition": "Soddisfatto e felice.",
    "example": "Khalid non è contento del suo voto.",
    "related": "E/F content"
@@ -544,7 +568,16 @@
    "definition": "Notizia che serve per sapere qualcosa.",
    "example": "Cerco un’informazione in Internet.",
    "related": "E information",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3a-039",
@@ -573,7 +606,16 @@
    "definition": "Lavoro per imparare e allenarsi.",
    "example": "Faccio un esercizio di grammatica.",
    "related": "E exercise; F l’exercice",
-   "usage": "pl. gli esercizi"
+   "usage": "pl. gli esercizi",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u3-3a-041",

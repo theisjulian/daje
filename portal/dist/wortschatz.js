@@ -1,3 +1,4 @@
+'use strict';
 /* Wortschatz: Übersicht nach Büchern und Themenlisten, darin „Nach Lektion“ oder „Nach Seiten“.
    Neue Bücher oder einzelne Listen (z. B. „Politik Oberstufe“) erscheinen automatisch als eigene Karte. */
 let wsSynth = null;
@@ -185,7 +186,7 @@ let wsBook = { get: () => null, set() {} };
     if (s.base) return WORDS.filter(w => w.group === s.base);
     const x = contentList('vocabulary').find(z => z.id === s.id);
     return x
-      ? x.entries.filter(w => ws.opt || !(w.tags || []).includes('fakultativ')).map(w => ({ id: x.id + '-' + w.id, target: w.target, translations: w.translations, acceptedAnswers: w.acceptedAnswers, grammar: w.grammar, answerPolicy: w.answerPolicy, language: x.language, label: x.title, def: w.definition, example: w.example, related: w.related, synonyms: w.synonyms, antonyms: w.antonyms, family: w.family, usage: w.usage, contrast: w.contrast, say: w.say, ipa: w.ipa, audio: w.audio, image: w.image }))
+      ? x.entries.filter(w => ws.opt || !(w.tags || []).includes('fakultativ')).map(w => ({ id: x.id + '-' + w.id, target: w.target, translations: w.translations, acceptedAnswers: w.acceptedAnswers, acceptedTranslations: w.acceptedTranslations, grammar: w.grammar, answerPolicy: w.answerPolicy, language: x.language, label: x.title, def: w.definition, example: w.example, related: w.related, synonyms: w.synonyms, antonyms: w.antonyms, family: w.family, usage: w.usage, contrast: w.contrast, say: w.say, ipa: w.ipa, audio: w.audio, image: w.image }))
       : [];
   };
   const allSecs = c => (chosen(c).length ? [...earlierVolumes(c).flatMap(z => z.secs), ...chosen(c)] : []);
@@ -197,10 +198,11 @@ let wsBook = { get: () => null, set() {} };
   function trainDialog(secs, label, meta) {
     const n = secs.reduce((s, z) => s + z.n, 0);
     let d = $('ws-train-dialog');
-    if (!d) { d = document.createElement('dialog'); d.id = 'ws-train-dialog'; document.body.append(d); }
+    if (!d) { d = document.createElement('dialog'); d.id = 'ws-train-dialog'; d.setAttribute('aria-label', 'Übungsart wählen'); document.body.append(d); }
     d._secs = secs;
     d._meta = meta || { label, sub: '' };
-    const lesson = /^Lektion /.test(d._meta.label || '');
+    const lesson = !d._meta.liste && /^Lektion /.test(d._meta.label || '');
+    const lang = portalLang(d._meta.lang || 'it');
     const fast = schnellWords(secs).length;
     const runden = Math.max(1, Math.ceil(n / (config.count || 10)));
     // offene „Ganze Lektion abfragen“ derselben Auswahl (auch nach Neustart der App, R10-12)
@@ -214,7 +216,7 @@ let wsBook = { get: () => null, set() {} };
       <button class="mode mode-main" data-ws="go" data-training-mode="mix"><span class="mode-tag">Empfohlen</span><b>Gemischt</b><small>Ansehen, erkennen, erinnern – Italienisch → Bedeutung, mit Beispielsatz</small></button>
       ${fast >= SCHNELL_MIN ? `<div class="mode-list mode-extra"><button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · zwei Bedeutungen zur Wahl · nur zum Spaß</small></button></div>` : ''}
       <h3 class="mode-sub">Einzelne Übungsarten</h3>
-      <div class="mode-list">${[['cards', 'Karten', 'Bedeutung erinnern und selbst einschätzen'], ['match', 'Zuordnen', 'Wendungen und Bedeutungen verbinden']].map(mode).join('')}</div>${beamerKnopf(label)}`;
+      <div class="mode-list">${[['cards', 'Karten', 'Bedeutung erinnern und selbst einschätzen'], ['match', 'Zuordnen', 'Wendungen und Bedeutungen verbinden']].map(mode).join('')}</div>${beamerKnopf(label)}${listeHTML(d._meta.liste)}`;
       d.showModal();
       return;
     }
@@ -222,11 +224,28 @@ let wsBook = { get: () => null, set() {} };
     d.innerHTML = `<div class="dialog-head"><h2>${esc(label).replace(/ · /g, '&nbsp;· ')}</h2><button class="button secondary" data-close="ws-train-dialog">Schließen</button></div><p>${plural(n, 'Wort', 'Wörter')} · ${runden === 1 ? 'eine Runde' : 'etwa ' + runden + ' Runden'}</p>
       <button class="mode mode-main" data-ws="go" data-training-mode="mix"><span class="mode-tag">Empfohlen</span><b>Gemischt</b><small>Erkennen, erinnern, schreiben im Wechsel – passend zu deinem Lernstand</small></button>
       <div class="mode-list mode-extra"><button class="mode" data-ws="ganz" data-training-mode="ganz"><b>${lesson ? 'Ganze Lektion abfragen' : 'Alles abfragen'}</b><small>${g ? `${g.right.length} / ${g.total} schon richtig – weiter, wo du aufgehört hast` : 'Vor einem Test: jedes Wort selbst schreiben, Fehler kommen wieder, bis alles sitzt'}</small>${runden >= 3 ? '<small class="ganz-verteilen">1–2 Wochen vorher beginnen, 2–3 Runden pro Tag.</small>' : ''}</button>${fast >= SCHNELL_MIN ? `<button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · ${plural(fast, 'bekanntes Wort', 'bekannte Wörter')}, zwei Bedeutungen zur Wahl · nur zum Spaß</small></button>` : ''}</div>
-      <label class="field">Richtung beim Schreiben<select id="ws-direction"><option value="de-it">Deutsch → Italienisch</option><option value="it-de">Italienisch → Deutsch</option></select></label>
+      <label class="field">Richtung beim Schreiben<select id="ws-direction"><option value="de-it">Deutsch → ${lang}</option><option value="it-de">${lang} → Deutsch</option></select></label>
       <h3 class="mode-sub">Einzelne Übungsarten</h3>
-      <div class="mode-list">${[['cards', 'Karten', 'Erinnern und selbst einschätzen'], ['write', 'Schreiben', 'Antworten selbst eingeben'], ['match', 'Zuordnen', 'Wörter wiedererkennen'], ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden']].map(mode).join('')}</div>${beamerKnopf(label)}`;
+      <div class="mode-list">${[['cards', 'Karten', 'Erinnern und selbst einschätzen'], ['write', 'Schreiben', 'Antworten selbst eingeben'], ['match', 'Zuordnen', 'Wörter wiedererkennen'], ['definition', 'Erklärungen', 'Begriffe aus Beschreibungen finden']].filter(([m]) => m !== 'definition' || secs.flatMap(secWords).some(w => w.def)).map(mode).join('')}</div>${beamerKnopf(label)}${listeHTML(d._meta.liste)}`;
     d.showModal();
   }
+  /* Build 42 (L41-09): ein einzelner Abschnitt bzw. eine einzelne Liste – dasselbe Blatt, unten leise „Wörter ansehen“ und Drucken */
+  function listeHTML(id) {
+    const x = id && contentList('vocabulary').find(z => z.id === id);
+    if (!x) return '';
+    return `<div class="ws-train-liste"><details class="activity-word-preview"><summary>${/^it-redemittel-/.test(id) ? 'Wendungen ansehen' : 'Wörter ansehen'}</summary>${x.entries.map(w => `<p><b lang="${esc(x.language)}">${esc(w.target)}</b><span>${esc(w.translations.join(' / '))}</span></p>`).join('')}</details><button class="quiet" data-doc-open="vocab" data-id="${esc(id)}">Als Liste drucken oder Word</button></div>`;
+  }
+  function trainListe(s, c) {
+    const x = contentList('vocabulary').find(z => z.id === s.id);
+    const label = s.unit ? [unitName(s.unit), s.title].filter(Boolean).join(' · ') : (x && x.title) || s.title;
+    trainDialog([s], label, { label, sub: s.unit || (x && !x.title.includes(c.title)) ? [c.title, c.grade ? 'Klasse ' + c.grade : ''].filter(Boolean).join(' · ') : '', liste: s.id, lang: x?.language });
+  }
+  window.wsListeUeben = id => {
+    for (const c of sections()) {
+      const s = c.secs.find(z => z.id === id);
+      if (s) return trainListe(s, c);
+    }
+  };
   // Build 36 (V3): Lehrkräfte – „Am Beamer abfragen“ (beamer.js), mit den Wörtern dieses Blatts
   const beamerKnopf = label => (typeof window.bmKartenKnopf === 'function' ? window.bmKartenKnopf('data-bm-karten="ws"', label) : '');
   window.wsDialogWoerter = () => {
@@ -279,7 +298,7 @@ let wsBook = { get: () => null, set() {} };
     }
     const words = [...new Map(secs.flatMap(secWords).map(w => [w.id, w])).values()];
     if (!words.length) return;
-    ganz = { pid: activeProfile().id, day: nowDate(), dir: config.direction, secs: secs.map(z => z.key), opt: ws.opt, label: meta.label || '', sub: meta.sub || '', total: words.length, right: [], queue: shuffle(words.map(w => w.id)), cur: [] };
+    ganz = { pid: activeProfile().id, day: nowDate(), dir: config.direction, secs: secs.map(z => z.key), opt: ws.opt, label: meta.label || '', sub: meta.sub || '', art: meta.liste ? 'Alles abfragen' : 'Ganze Lektion abfragen', total: words.length, right: [], queue: shuffle(words.map(w => w.id)), cur: [] };
     ganzNext();
   }
   function ganzNext() {
@@ -297,7 +316,7 @@ let wsBook = { get: () => null, set() {} };
     config.language = 'it';
     config.mode = 'mix';
     if (ganz.dir === 'de-it' || ganz.dir === 'it-de') config.direction = ganz.dir;
-    start(ids.map(id => all.get(id)), 'mix', { label: ganz.label, sub: 'Ganze Lektion abfragen', src: { secs: ganz.secs, opt: ganz.opt, ganz: 1 } });
+    start(ids.map(id => all.get(id)), 'mix', { label: ganz.label, sub: ganz.art || 'Ganze Lektion abfragen', src: { secs: ganz.secs, opt: ganz.opt, ganz: 1 } });
     if (session) session.pool = [...all.values()];
     view = 'lernen';
     markPortalNav('vokabeln');
@@ -440,7 +459,7 @@ let wsBook = { get: () => null, set() {} };
   function go(mode) {
     const d = $('ws-train-dialog');
     const words = d._secs.flatMap(secWords);
-    config.language = 'it';
+    config.language = d._meta.lang || 'it';
     config.direction = $('ws-direction')?.value || (words.length && words.every(w => /^it-redemittel-/.test(w.id)) ? 'it-de' : 'de-it');
     config.mode = mode;
     d.close();
@@ -503,7 +522,8 @@ let wsBook = { get: () => null, set() {} };
       ws.opt = keep;
     }
   };
-  window.wsUnits = () =>
+  // Lektionen für die Suche (Build 42, L41-04: hieß wsUnits und wurde von worksheet.js überschrieben – „Lektion 3“ fand nichts)
+  window.wsLektionen = () =>
     sections()
       .filter(c => c.kind === 'Lehrwerk')
       .flatMap(c => [...new Set(c.secs.map(s => s.unit).filter(Boolean))].map(u => ({ coll: c.id, book: c.title, sub: c.sub || '', grade: c.grade || 0, unit: u, n: c.secs.filter(s => s.unit === u).reduce((n, s) => n + s.n, 0) })));
@@ -536,21 +556,7 @@ let wsBook = { get: () => null, set() {} };
       return nav('vokabeln');
     }
     if (a === 'ganz-weiter') return ganzNext();
-    const c = current();
-    if (!c) return;
-    if (a === 'one') {
-      const s = c.secs.find(z => z.key === b.dataset.key);
-      if (s.base) { return nav('lernen'); }
-      return showVocabularySet(s.id);
-    }
-    if (a === 'train') {
-      const secs = allSecs(c), own = chosen(c), units = [...new Set(own.map(z => z.unit))];
-      const label = own.length === 1 ? [unitName(own[0].unit), own[0].title].filter(Boolean).join(' · ') : units.length === 1 && units[0] ? unitName(units[0]) + ' · ' + plural(own.length, 'Abschnitt', 'Abschnitte') : 'Auswahl · ' + plural(own.length, 'Abschnitt', 'Abschnitte');
-      return trainDialog(secs, c.title, { label, sub: [c.title, c.grade ? 'Klasse ' + c.grade : '', secs.length > own.length ? 'mit früheren Lernjahren' : ''].filter(Boolean).join(' · ') });
-    }
-    // Eine ganze Lektion üben: nur ihre Abschnitte, ohne frühere Lernjahre und ohne die Auswahl darüber
-    if (a === 'unit') return trainDialog(c.secs.filter(s => s.unit === b.dataset.unit), c.title + ' · ' + b.dataset.unit, { label: unitName(b.dataset.unit), sub: [c.title, c.grade ? 'Klasse ' + c.grade : ''].filter(Boolean).join(' · ') });
-    if (a === 'print') return printSel(c);
+    // Übungsart-Blatt: geht auch außerhalb des Buchs auf (Suche, Klassensitzung, Hörübung)
     if (a === 'go') return go(b.dataset.trainingMode);
     if (a === 'ganz') {
       const d = $('ws-train-dialog');
@@ -563,6 +569,21 @@ let wsBook = { get: () => null, set() {} };
       d.close();
       return schnellStart(d._secs);
     }
+    const c = current();
+    if (!c) return;
+    if (a === 'one') {
+      const s = c.secs.find(z => z.key === b.dataset.key);
+      if (s.base) { return nav('lernen'); }
+      return trainListe(s, c);
+    }
+    if (a === 'train') {
+      const secs = allSecs(c), own = chosen(c), units = [...new Set(own.map(z => z.unit))];
+      const label = own.length === 1 ? [unitName(own[0].unit), own[0].title].filter(Boolean).join(' · ') : units.length === 1 && units[0] ? unitName(units[0]) + ' · ' + plural(own.length, 'Abschnitt', 'Abschnitte') : 'Auswahl · ' + plural(own.length, 'Abschnitt', 'Abschnitte');
+      return trainDialog(secs, c.title, { label, sub: [c.title, c.grade ? 'Klasse ' + c.grade : '', secs.length > own.length ? 'mit früheren Lernjahren' : ''].filter(Boolean).join(' · ') });
+    }
+    // Eine ganze Lektion üben: nur ihre Abschnitte, ohne frühere Lernjahre und ohne die Auswahl darüber
+    if (a === 'unit') return trainDialog(c.secs.filter(s => s.unit === b.dataset.unit), c.title + ' · ' + b.dataset.unit, { label: unitName(b.dataset.unit), sub: [c.title, c.grade ? 'Klasse ' + c.grade : ''].filter(Boolean).join(' · ') });
+    if (a === 'print') return printSel(c);
   });
   document.addEventListener('change', e => {
     const t = e.target.closest && e.target.closest('[data-ws]');

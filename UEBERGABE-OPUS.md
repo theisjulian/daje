@@ -2035,3 +2035,34 @@ neue Aufträge; `gestaltung.e2e` B10 misst das erste sichtbare Bedienelement (Zu
 Nebenbei (Chromium 161): Startseite ohne Konto bei 820 px – „Mehr dazu“ rutschte in der Zeile „Klassensitzungen“ in eine zweite Reihe
 (`beamer36` F6 schlug unter 161 schon vor Build 40 fehl); Text darf schmaler beginnen (`flex: 1 1 15em`).
 Bildschirmfotos: Sitzungsordner `runde40/umsetzung`.
+
+### 7k-b42-lernweg · Build 42 · Lernweg und Wertung im Wortschatz
+
+Grundlage: `runde41/lernweg.md` (L41-01 … L41-22) und die Bewertungs-Abschnitte S1–S4 aus `runde42/wortschatz-erklaerungen.md`.
+
+**Wertung (`grading.js`, beide Richtungen).** Zuerst wird die ganze Eingabe verglichen. Ist sie nicht richtig, wird sie an `, ; /`, „oder“
+(„o“, „oppure“) zerlegt (`compare` → `compareOne` je Teil; ein Trennzeichen darf zur Lösung gehören):
+- alle Teile richtig → **richtig**, Reihenfolge und Trennzeichen egal; eine Bedeutung genügt weiterhin;
+- ein Teil falsch, aber mindestens so viele richtige wie falsche → **kein „Richtig“**, sondern Hinweis `mixed` („Ein Teil stimmt. Das passt nicht: …“), zählt danach „mit Tipp“;
+- mehr falsche als richtige → **falsch** (kein Durchprobieren);
+- nur Ungenaues (Tippfehler, Umlaut, Artikel) neben Richtigem → dessen Hinweis.
+
+Weiter: „il lago, i laghi“ nimmt die Grundform (S1; ganze Sätze ausgenommen), ß = ss, ä = ae …, „Kuche“ = Hinweis `umlaut`; „jemandem“ = „jdm“,
+„etwas“ = „etw.“, „qualcosa“ = „qs“; „weggehen/-fahren“ → „wegfahren“ (`TRENNBAR`) (S4). Artikel: `article_un_m`/`article_un_f` (un’armadio, un amica),
+`article_accent(_wrong)` (citta), `apostrophe_missing` (l armadio); unbekanntes Geschlecht → `article_unsure` statt Lob. Tipp: Artikel sofort, je Tipp ein Buchstabe.
+IT → DE kennt die Bedeutungen desselben Stichworts in anderen Listen (`app.js` `gleicheStichwoerter`, S3): „Auch richtig! Hier gesucht: …“.
+Getrennt bleibt, was sich in Artikel, Geschlecht, Groß-/Kleinschreibung oder ! ? unterscheidet (il/la finale, Natale/natale, Perché?/perché).
+
+**Daten** (`grundstock/vocabulary`, ids und Lektionen unverändert; Schlüssel des Lernstands = Paket-id + Eintrags-id, daher keine Umstellung):
+Wörter mit l’ haben `grammar.gender` (`common` = beide); 10 Einträge mit Komma-Übersetzung aufgeteilt; „la zuppa / la minestra“;
+neues optionales Feld **`acceptedTranslations`** (nur Wertung IT → DE, nie angezeigt; `content-contract.js`) bei 27 Einträgen.
+
+**Oberfläche.** Ein Übungsart-Blatt für Lektion und einzelnen Abschnitt (`wsListeUeben`; `#vocabulary-set-dialog` gibt es nicht mehr);
+Lösung mit Lautsprecher auch bei „Richtig.“; Zähler „Neu 3 / 10“; Suche „Lektion 3“ (`wsLektionen`, vorher von `wsUnits` aus worksheet.js überschrieben);
+`weiterKnopf` (auch nach bewerteten Übungen „Zurück zum Thema“/„Alle Hörübungen“, nach Neuladen über DOMContentLoaded in grammatik.js);
+Ergebnis nennt falsche und leere Aufgaben, wird beim Blättern eine Zeile (`.is-klein`); „Fehler wiederholen“ springt nur zu Falschem (`focusZiel`);
+Lernjahr in der Mitte (`grBandMitte`); Rückweg an die alte Stelle: Verlaufseinträge merken sich in `p`, was darunter liegt (`verlaufZurueck`).
+
+**Namenskollisionen:** `lernweg42.test` bricht ab, wenn zwei global geladene Skripte denselben Namen anlegen; gewollte Umhüllungen stehen mit Grund in `ABSICHT`.
+**i18n:** `rows_b42.py`. **Tests:** `lernweg42.test.cjs` (alle Einträge, beide Richtungen), `lernweg42.e2e.cjs` (16 Schritte; `pruefen.py --browser`,
+`npm run test:lernweg42`, CI). Bildschirmfotos: Sitzungsordner `runde42/lernweg`.

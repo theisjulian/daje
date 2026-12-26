@@ -53,7 +53,16 @@
    ],
    "definition": "L’arrivo di persone da altri paesi.",
    "example": "L’immigrazione cambia la società italiana.",
-   "usage": "f."
+   "usage": "f.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4a-003",
@@ -227,7 +236,16 @@
    ],
    "definition": "Tutte le parti considerate insieme.",
    "example": "L’insieme dei dati mostra un problema.",
-   "usage": "m."
+   "usage": "m.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4a-015",
@@ -311,7 +329,16 @@
     "die Antimafia"
    ],
    "definition": "La lotta organizzata contro Cosa Nostra e le altre organizzazioni criminali.",
-   "example": "L’antimafia lavora con la polizia e i giudici."
+   "example": "L’antimafia lavora con la polizia e i giudici.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "feminine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4a-021",
@@ -351,7 +378,16 @@
     "die Nutzung"
    ],
    "definition": "L’uso.",
-   "example": "L’utilizzo del cellulare in classe è vietato."
+   "example": "L’utilizzo del cellulare in classe è vietato.",
+   "grammar": {
+    "partOfSpeech": "noun",
+    "article": "l’",
+    "gender": "masculine"
+   },
+   "answerPolicy": {
+    "article": "required",
+    "typo": "hint"
+   }
   },
   {
    "id": "u4-4a-025",

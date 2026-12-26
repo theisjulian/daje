@@ -601,6 +601,8 @@ function leaveRound() {
   const f = session?.from || {};
   forgetRound();
   session = null;
+  // Build 42 (L41-12): liegt die Ausgangsseite direkt darunter im Verlauf, dorthin zurück – mit der Stelle, an der du warst
+  if (typeof verlaufZurueck === 'function' && verlaufZurueck({ v: f.v, b: f.v === 'vokabeln' ? f.coll : undefined, l: f.l || undefined })) return;
   if (f.v === 'vokabeln' && f.coll && typeof wsOpenUnit === 'function') return wsOpenUnit(f.coll);
   if (f.v === 'hoeruebung' && f.l && typeof openListening === 'function') return openListening(f.l);
   return nav(['start', 'vokabeln', 'lernen', 'wortschatz', 'fortschritt', 'hilfe', 'sammlung', 'grammatik', 'hoeren', 'suche'].includes(f.v) ? f.v : 'vokabeln');
@@ -623,7 +625,7 @@ function renderSession() {
     photo = kind === 'photo',
     def = kind === 'definition',
     cards = kind === 'cards' || kind === 'kennen',
-    prompt = def ? w.def : reverse ? w.target : w.translations[0],
+    prompt = def ? w.def : reverse ? w.target : promptDe(w),
     answer = photo || def || !reverse ? w.target : w.translations.join(' / ');
   $('breadcrumb').textContent = `${modeNames[s.mode]} · ${w.label}`;
   const feedback = s.checked
@@ -641,7 +643,7 @@ function renderSession() {
     ? choice.content
     : photo
     ? `<div class="flashcard photo-card"><img src="${PHOTOS[w.photo].file}" alt="${PHOTOS[w.photo].alt}"><div class="photo-content"><div class="eyebrow">Auf Italienisch?</div>${s.checked ? `<div class="word-display" lang="${config.language}">${esc(answer)}</div>${speakHTML(w)}` : ''}${form}${feedback}</div></div>`
-    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? (kind === 'kennen' ? 'Bedeutung' : 'Lösung') : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}${cards && s.flipped ? `<p class="card-question" ${reverse ? `lang="${config.language}"` : ''}>${esc(prompt)}</p>` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${(s.flipped ? !reverse : reverse) || def ? `lang="${config.language}"` : ''}>${wordHTML(cards && s.flipped ? answer : prompt)}</div>${cards && s.flipped ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
+    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? (kind === 'kennen' ? 'Bedeutung' : 'Lösung') : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}${cards && s.flipped ? `<p class="card-question" ${reverse ? `lang="${config.language}"` : ''}>${esc(prompt)}</p>` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${(s.flipped ? !reverse : reverse) || def ? `lang="${config.language}"` : ''}>${wordHTML(cards && s.flipped ? answer : prompt)}</div>${(cards && s.flipped) || (!cards && !def && reverse && s.checked) ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
   const actions = choice
     ? choice.actions
     : cards
@@ -701,11 +703,16 @@ const wordChunk = t => Math.max(0, ...String(t ?? '').split(/\s+|\/(?!-)|(?<=[)\
    Beispielsatz aus der Wortliste, Hinweis, wenn das Wort in dieser Runde noch einmal kommt. */
 function wordFeedbackHTML(s, w, answer, ansLang) {
   const lang = w.language || config.language;
-  const sol = !s.correct || s.showAnswer;
+  // Build 42 (L41-17): das Wort steht auch bei „Richtig“ da, mit Lautsprecher (außer bei Fotos, dort zeigt es die Karte)
+  const foto = sessionKind(s) === 'photo';
+  const sol = !s.correct || s.showAnswer || !foto;
+  const ton = ansLang !== 'de' && !foto ? speakHTML(w) : '';
   const yours = !s.correct && s.wrongInput ? `<p class="fb-yours"><span>Deine Antwort:</span> <s lang="${ansLang}">${esc(s.wrongInput)}</s></p>` : '';
-  const solHTML = sol ? `<p class="fb-sol">${s.wrongInput && !s.correct ? '<span>Richtig:</span> ' : ''}<b lang="${ansLang}">${esc(answer)}</b></p>` : '';
+  const solHTML = sol ? `<div class="fb-sol">${s.wrongInput && !s.correct ? '<span>Richtig:</span> ' : ''}<b lang="${ansLang}">${esc(answer)}</b>${ton}</div>` : '';
   return `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status"><p class="fb-head">${esc(s.feedback)}</p>${yours}${solHTML}${exampleHTML(w, lang)}${againHTML(s)}</div>`;
 }
+/* Deutsche Vorgabe: die erste Bedeutung; sehr kurze („in“ für a) sind allein nicht eindeutig → alle zeigen (Build 42, L41-02) */
+const promptDe = w => (String(w.translations[0]).length < 3 ? w.translations.join(' / ') : w.translations[0]);
 const exampleHTML = (w, lang) => (w.example ? `<p class="fb-example" lang="${lang}">${esc(w.example)}</p>` : '');
 const againHTML = s => (s.againNow ? '<p class="fb-again">Kommt gleich noch einmal.</p>' : '');
 /* Falsch oder „Weiß ich nicht“: Das Wort kommt in dieser Runde einmal wieder, etwa 3–4 Karten später (Build 8, LP-2).
@@ -746,8 +753,11 @@ function sessionCountHTML(s, n) {
   const rep = s.rep || [],
     total = s.words.length,
     base = s.words.filter((w, i) => !rep[i]).length,
-    extra = total - base,
+    extra = rep.filter(r => r === 1).length,
     pos = s.words.slice(0, Math.min(n, total)).filter((w, i) => !rep[i]).length;
+  // Build 42 (L41-10): Vorschau neuer Wörter („Ganze Lektion abfragen“) zählt für sich, danach 1 / 10 fürs Schreiben
+  const neu = Math.min(n, total);
+  if (rep[neu - 1] === 2) return `<span>Neu</span> ${rep.slice(0, neu).filter(r => r === 2).length} / ${rep.filter(r => r === 2).length}`;
   return `${Math.max(1, pos)} / ${base}${extra ? `<small class="session-rep" title="Wiederholungen in dieser Runde"> +${extra}</small>` : ''}`;
 }
 const sessionKind = s => (s.mode === 'mix' ? s.kinds?.[s.index] || 'cards' : s.mode);
@@ -856,10 +866,35 @@ function siblingsOf(w) {
       if (e.w.id === w.id || e.w.language !== w.language || noun(e.w) !== noun(w)) return;
       if (!(i === 0 || e.first)) return;
       if (TheisGrading.norm(e.w.target) === TheisGrading.norm(w.target)) return;
-      out.set(e.w.id, e.w.target);
+      out.set(e.w.id, { target: e.w.target, grammar: e.w.grammar });
     })
   );
   return [...out.values()];
+}
+/* Italienisch → Deutsch (Build 42, S3): Einträge mit demselben Stichwort in anderen Listen. Gefragt wird nur mit dem Wort, also gilt
+   jede seiner Bedeutungen aus den Listen. Verschieden bleibt, was sich im Artikel (il finale / la finale), im Geschlecht, in Groß- und
+   Kleinschreibung (Natale / natale) oder im Satzzeichen (Perché? / perché) unterscheidet. */
+let stichCache = { sig: '', map: null };
+function stichwort(t) {
+  let k = String(t).normalize('NFC').replace(/[’‘`´]/g, "'").replace(/\s*\([^)]*\)/g, '').trim();
+  if (/^[^,!?]+,? …$/.test(k)) k = (k[0].toLocaleLowerCase() + k.slice(1)).replace(/,? …$/, ''); // „Infine, …“ = infine
+  if (!/[!?…]|\.$/.test(k)) k = k.split(', ')[0]; // „il lago, i laghi“ = il lago
+  return k.replace(/\s+/g, ' ').trim();
+}
+function gleicheStichwoerter(w) {
+  const all = allTrainingWords(),
+    sig = all.length + ':' + w.language;
+  if (stichCache.sig !== sig) {
+    const map = new Map();
+    all.forEach(x => {
+      const k = x.language + '|' + stichwort(x.target);
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push(x);
+    });
+    stichCache = { sig, map };
+  }
+  const art = x => (['masculine', 'feminine'].includes(x.grammar?.gender) ? x.grammar.gender : '');
+  return (stichCache.map.get(w.language + '|' + stichwort(w.target)) || []).filter(x => x.id !== w.id && !(art(x) && art(w) && art(x) !== art(w)));
 }
 // Synonyme, Gegenteil, Wortfamilie (wie die dritte Spalte im Schulbuch)
 function wordLinksHTML(w, lang) {
@@ -889,10 +924,10 @@ function checkAnswer() {
   s.draft = raw;
   const kind = sessionKind(s);
   const rev = istWendung(w) || !(kind === 'photo' || kind === 'definition' || config.direction === 'de-it');
-  const result = TheisGrading.compare(w, raw, rev, rev ? [] : siblingsOf(w));
+  const result = TheisGrading.compare(w, raw, rev, rev ? gleicheStichwoerter(w) : siblingsOf(w));
   if (result.status === 'hint') {
     s.usedHint = true;
-    s.hint = TheisGrading.hint(w, result.kind, rev);
+    s.hint = TheisGrading.hint(w, result.kind, rev, 1, result);
     renderSession();
     return;
   }
@@ -902,12 +937,12 @@ function checkAnswer() {
   s.feedback = s.correct
     ? s.usedHint
       ? 'Richtig – mit Tipp.'
-      : 'Richtig. Gut erinnert!'
+      : 'Richtig.'
     : 'Noch nicht richtig.';
   if (result.kind === 'article_optional')
     s.feedback = 'Das Wort stimmt. In dieser Liste ist der Artikel optional.';
-  if (result.kind === 'article_indef') s.feedback = 'Richtig. Im Buch steht: ' + w.target;
-  if (result.kind === 'synonym') s.feedback = 'Auch richtig! Im Buch steht: ' + w.target;
+  if (result.kind === 'article_indef') s.feedback = 'Richtig. Im Buch steht:';
+  if (result.kind === 'synonym') s.feedback = rev ? 'Auch richtig! Hier gesucht:' : 'Auch richtig! Im Buch steht:';
   s.showAnswer = result.kind === 'apostrophe';
   if (s.showAnswer) s.feedback = 'Richtig. Mit Akzent:';
   s.checked = true;
