@@ -352,11 +352,17 @@ function docWordHTML() {
 }
 function docWordFile() {
   const body = docWordHTML();
-  const fam = (getComputedStyle($('teaching-print').querySelector('.paper') || document.body).fontFamily || 'Arial').replace(/"/g, "'").replace(/'(Inter|Lora) Druck'/g, '$1');
-  const wf = /^\s*'?Lora/i.test(fam) /* Build 47 (D47-05): nur die erste Schrift zählt, „sans-serif“ ist keine Serifenschrift */ ? `${fam.split(',')[0]}, Georgia, 'Times New Roman', serif` : `${fam.split(',')[0]}, Arial, Helvetica, sans-serif`;
+  // Build 47 (D47-05): nur die erste Schrift zählt („sans-serif“ ist keine Serifenschrift); Titel in der Schrift der Gestaltung
+  const blatt = $('teaching-print').querySelector('.paper');
+  const schrift = e => {
+    const f = (getComputedStyle(e || document.body).fontFamily || 'Arial').replace(/"/g, "'").replace(/'(Inter|Lora) Druck'/g, '$1').split(',')[0];
+    return f + (/^\s*'?Lora/i.test(f) ? ", Georgia, 'Times New Roman', serif" : ', Arial, Helvetica, sans-serif');
+  };
+  const wf = schrift(blatt);
+  const wt = schrift(blatt?.querySelector('h1') || blatt);
   const css = `@page{size:21cm 29.7cm;margin:1.4cm 1.5cm 1.4cm 2cm}body{font-family:${wf};font-size:11pt;line-height:1.4;color:#111}
 p{margin:0 0 6pt}.top{font-size:8pt;color:#555;border-bottom:.5pt solid #999;padding-bottom:3pt;margin-bottom:10pt}
-h1,h2,h3,h4{font-family:${wf};color:#000}
+h1,h2,h3,h4{font-family:${wt};color:#000}
 h1{font-size:20pt;margin:0 0 10pt;font-weight:bold}h2{font-size:12pt;margin:16pt 0 6pt;padding-bottom:2pt;border-bottom:.75pt solid #111}h3{font-size:11pt;margin:8pt 0 4pt}
 .nw{white-space:nowrap}table.wl{margin:2pt 0 8pt}table.wl td{border:0;border-bottom:.5pt solid #777;height:22pt;padding:0}td.c{white-space:nowrap}
 .sub{font-size:8pt;font-weight:normal;color:#555}.id{margin:0 0 12pt;font-size:9pt}.pts{font-size:8pt;font-weight:normal;color:#555}

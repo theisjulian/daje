@@ -1046,7 +1046,7 @@ function messen() {
     await reset();
     await page.evaluate(`UEBERSETZT=${JSON.stringify(inhalt.UEBERSETZT)};inhaltN=${inhalt.inhaltN};inhaltSaetze=${inhalt.inhaltSaetze};${['inhaltKoerper', 'inhaltVorgaben', 'inhaltPruefen', 'inhaltDaten'].map(k => `window.${k}=${inhalt[k]}`).join(';')};void 0`);
     // D47-05: Word – die Schrift der Gestaltung, nicht Georgia („sans-serif“ ist keine Serifenschrift)
-    for (const [design, soll] of [['schlicht', /font-family:'?Inter/], ['leicht', /font-family:'?Atkinson/], ['klassisch', /font-family:'?Lora'?, Georgia/]]) {
+    for (const [design, soll] of [['schlicht', /^body\{font-family:'?Inter.*h4\{font-family:'?Inter/], ['leicht', /^body\{font-family:'?Atkinson/], ['klassisch', /^body\{font-family:'?Inter.*h4\{font-family:'?Lora'?, Georgia/]]) {
       await reset(design);
       await page.evaluate(one('g-daje-202-003', 0));
       const css = await page.evaluate(() => {
@@ -1055,7 +1055,7 @@ function messen() {
         URL.createObjectURL = x => ((b = x), 'blob:x');
         HTMLAnchorElement.prototype.click = () => {};
         try { docWordFile(); } finally { (URL.createObjectURL = oc), (HTMLAnchorElement.prototype.click = ck); }
-        return b.text().then(t => t.match(/body\{[^}]*\}/)[0]);
+        return b.text().then(t => t.match(/body\{[^}]*\}/)[0] + t.match(/h1,h2,h3,h4\{[^}]*\}/)[0]);
       });
       if (!soll.test(css) || (design !== 'klassisch' && /Georgia/.test(css))) (failed++, console.log(`FAIL Word-Schrift ${design}: ${css}`));
     }
