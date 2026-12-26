@@ -68,7 +68,11 @@
       "potrebbe mandarmi",
       "mi potrebbe mandare"
      ],
-     "modelAnswer": "Potrebbe mandarmi il programma? (Anche: Mi potrebbe mandare il programma?)"
+     "modelAnswer": "Potrebbe mandarmi il programma? (Anche: Mi potrebbe mandare il programma?)",
+     "reject": [
+      "mi potrebbe mandarmi"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s3",

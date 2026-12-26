@@ -326,15 +326,15 @@ Così (vivere) [si vive] meglio, no?
 
 %übung mittel | La gente → si
 ?ergaenzen | Riscrivi le frasi con si. || Schreibe die Sätze mit si.
-In Germania la gente cena presto. → In Germania … | si cena presto | In Germania si cena presto.
-A Natale la gente mangia il panettone. → A Natale … | si mangia il panettone | A Natale si mangia il panettone.
-In questa scuola tutti studiano due lingue. → In questa scuola … | si studiano due lingue | In questa scuola si studiano due lingue.
-In montagna la gente si alza presto. → In montagna … | ci si alza presto | In montagna ci si alza presto.
-Oggi tutti leggono le notizie online. → Oggi … | si leggono le notizie online | Oggi si leggono le notizie online.
-Quando uno è stanco, dorme male. → Quando …, si dorme male. | si è stanchi | Quando si è stanchi, si dorme male.
-In Italia la gente si saluta con due baci. → In Italia … | ci si saluta con due baci | In Italia ci si saluta con due baci.
-Sui social le persone condividono troppe foto. → Sui social … | si condividono troppe foto | Sui social si condividono troppe foto.
-Quando uno è giovane, vuole cambiare il mondo. → Quando …, si vuole cambiare il mondo. | si è giovani | Quando si è giovani, si vuole cambiare il mondo.
+In Germania la gente cena presto. → In Germania … | si cena presto | In Germania si cena presto. | nicht: la gente | tipp: si = la gente, tutti, uno: usa solo si
+A Natale la gente mangia il panettone. → A Natale … | si mangia il panettone | A Natale si mangia il panettone. | nicht: la gente | tipp: si = la gente, tutti, uno: usa solo si
+In questa scuola tutti studiano due lingue. → In questa scuola … | si studiano due lingue | In questa scuola si studiano due lingue. | nicht: tutti | tipp: si = la gente, tutti, uno: usa solo si
+In montagna la gente si alza presto. → In montagna … | ci si alza presto | In montagna ci si alza presto. | nicht: la gente | tipp: si = la gente, tutti, uno: usa solo si
+Oggi tutti leggono le notizie online. → Oggi … | si leggono le notizie online | Oggi si leggono le notizie online. | nicht: tutti | tipp: si = la gente, tutti, uno: usa solo si
+Quando uno è stanco, dorme male. → Quando …, si dorme male. | si è stanchi | Quando si è stanchi, si dorme male. | nicht: uno | tipp: si = la gente, tutti, uno: usa solo si
+In Italia la gente si saluta con due baci. → In Italia … | ci si saluta con due baci | In Italia ci si saluta con due baci. | nicht: la gente | tipp: si = la gente, tutti, uno: usa solo si
+Sui social le persone condividono troppe foto. → Sui social … | si condividono troppe foto | Sui social si condividono troppe foto. | nicht: le persone | tipp: si = la gente, tutti, uno: usa solo si
+Quando uno è giovane, vuole cambiare il mondo. → Quando …, si vuole cambiare il mondo. | si è giovani | Quando si è giovani, si vuole cambiare il mondo. | nicht: uno | tipp: si = la gente, tutti, uno: usa solo si
 
 %übung mittel | Quale frase è giusta?
 ?mc | Quale frase è corretta? || Welcher Satz ist richtig? (Bedeutung: „Wenn man müde ist, arbeitet man schlecht.“)
@@ -624,14 +624,14 @@ E oggi i nonni dicono che in tutti questi anni (divertirsi) [si sono divertiti] 
 
 %übung mittel | Con dovere, potere, volere
 ?ergaenzen | Scrivi la frase al passato prossimo. Ci sono due soluzioni giuste: basta scriverne una. || Schreibe den Satz im passato prossimo. Es gibt zwei richtige Lösungen: eine genügt.
-Luca: «Devo alzarmi alle cinque.» → Luca: «Ieri …» | mi sono dovuto alzare/ho dovuto alzarmi | Mi sono dovuto alzare alle cinque. / Ho dovuto alzarmi alle cinque.
-Sara: «Non posso fermarmi.» → Sara: «Ieri …» | non mi sono potuta fermare/non ho potuto fermarmi | Non mi sono potuta fermare. / Non ho potuto fermarmi.
-Davide: «Voglio iscrivermi al corso.» → Davide: «Ieri …» | mi sono voluto iscrivere/ho voluto iscrivermi | Mi sono voluto iscrivere al corso. / Ho voluto iscrivermi al corso.
-Chiara e Giulia: «Dobbiamo prepararci in fretta.» → Chiara e Giulia: «Ieri …» | ci siamo dovute preparare/abbiamo dovuto prepararci | Ci siamo dovute preparare in fretta. / Abbiamo dovuto prepararci in fretta.
-I ragazzi non possono addormentarsi. → Ieri i ragazzi … | non si sono potuti addormentare/non hanno potuto addormentarsi | Ieri i ragazzi non si sono potuti addormentare. / Ieri i ragazzi non hanno potuto addormentarsi.
-Matteo deve scusarsi con la prof. → Ieri Matteo … | si è dovuto scusare/ha dovuto scusarsi | Ieri Matteo si è dovuto scusare con la prof. / Ieri Matteo ha dovuto scusarsi con la prof.
-Giulia vuole riposarsi un po’. → Ieri Giulia … | si è voluta riposare/ha voluto riposarsi | Ieri Giulia si è voluta riposare un po’. / Ieri Giulia ha voluto riposarsi un po’.
-Marco, devi svegliarti presto. → Marco, ieri … | ti sei dovuto svegliare/hai dovuto svegliarti | Marco, ieri ti sei dovuto svegliare presto. / Marco, ieri hai dovuto svegliarti presto.
+Luca: «Devo alzarmi alle cinque.» → Luca: «Ieri …» | mi sono dovuto alzare/ho dovuto alzarmi | Mi sono dovuto alzare alle cinque. / Ho dovuto alzarmi alle cinque. | nicht: mi ho | tipp: pronome attaccato all’infinito → avere, senza un altro pronome: ho dovuto alzarmi
+Sara: «Non posso fermarmi.» → Sara: «Ieri …» | non mi sono potuta fermare/non ho potuto fermarmi | Non mi sono potuta fermare. / Non ho potuto fermarmi. | nicht: mi ho | tipp: pronome attaccato all’infinito → avere, senza un altro pronome: ho dovuto alzarmi
+Davide: «Voglio iscrivermi al corso.» → Davide: «Ieri …» | mi sono voluto iscrivere/ho voluto iscrivermi | Mi sono voluto iscrivere al corso. / Ho voluto iscrivermi al corso. | nicht: mi ho | tipp: pronome attaccato all’infinito → avere, senza un altro pronome: ho dovuto alzarmi
+Chiara e Giulia: «Dobbiamo prepararci in fretta.» → Chiara e Giulia: «Ieri …» | ci siamo dovute preparare/abbiamo dovuto prepararci | Ci siamo dovute preparare in fretta. / Abbiamo dovuto prepararci in fretta. | nicht: ci abbiamo | tipp: pronome attaccato all’infinito → avere, senza un altro pronome: ho dovuto alzarmi
+I ragazzi non possono addormentarsi. → Ieri i ragazzi … | non si sono potuti addormentare/non hanno potuto addormentarsi | Ieri i ragazzi non si sono potuti addormentare. / Ieri i ragazzi non hanno potuto addormentarsi. | nicht: si hanno | tipp: pronome attaccato all’infinito → avere, senza un altro pronome: ho dovuto alzarmi
+Matteo deve scusarsi con la prof. → Ieri Matteo … | si è dovuto scusare/ha dovuto scusarsi | Ieri Matteo si è dovuto scusare con la prof. / Ieri Matteo ha dovuto scusarsi con la prof. | nicht: si ha | tipp: pronome attaccato all’infinito → avere, senza un altro pronome: ho dovuto alzarmi
+Giulia vuole riposarsi un po’. → Ieri Giulia … | si è voluta riposare/ha voluto riposarsi | Ieri Giulia si è voluta riposare un po’. / Ieri Giulia ha voluto riposarsi un po’. | nicht: si ha | tipp: pronome attaccato all’infinito → avere, senza un altro pronome: ho dovuto alzarmi
+Marco, devi svegliarti presto. → Marco, ieri … | ti sei dovuto svegliare/hai dovuto svegliarti | Marco, ieri ti sei dovuto svegliare presto. / Marco, ieri hai dovuto svegliarti presto. | nicht: ti hai | tipp: pronome attaccato all’infinito → avere, senza un altro pronome: ho dovuto alzarmi
 ! Pronome prima del verbo modale → essere + concordanza (mi sono dovuta alzare); pronome attaccato all’infinito → avere (ho dovuto alzarmi). || Pronomen vor dem Modalverb → essere + Angleichung; Pronomen am Infinitiv → avere.
 
 %übung mittel | Tedesco – italiano

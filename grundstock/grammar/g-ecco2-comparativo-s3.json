@@ -104,7 +104,12 @@
       "alta come Chiara",
       "alta quanto Chiara"
      ],
-     "modelAnswer": "Giulia è alta come Chiara. (Anche: alta quanto Chiara.)"
+     "modelAnswer": "Giulia è alta come Chiara. (Anche: alta quanto Chiara.)",
+     "reject": [
+      "più",
+      "meno"
+     ],
+     "hint": "più / meno … di, ma: … come (uguale), senza più"
     },
     {
      "id": "s6",

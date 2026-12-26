@@ -59,7 +59,11 @@
      "acceptedAnswers": [
       "Chi ama la musica viene qui"
      ],
-     "modelAnswer": "Chi ama la musica viene qui."
+     "modelAnswer": "Chi ama la musica viene qui.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s2",
@@ -67,7 +71,11 @@
      "acceptedAnswers": [
       "Chi non ha il biglietto non entra"
      ],
-     "modelAnswer": "Chi non ha il biglietto non entra."
+     "modelAnswer": "Chi non ha il biglietto non entra.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s3",
@@ -75,7 +83,11 @@
      "acceptedAnswers": [
       "Chi arriva presto trova posto"
      ],
-     "modelAnswer": "Chi arriva presto trova posto."
+     "modelAnswer": "Chi arriva presto trova posto.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s4",
@@ -83,7 +95,11 @@
      "acceptedAnswers": [
       "Chi vuole dipingere porta i colori"
      ],
-     "modelAnswer": "Chi vuole dipingere porta i colori."
+     "modelAnswer": "Chi vuole dipingere porta i colori.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s5",
@@ -91,7 +107,11 @@
      "acceptedAnswers": [
       "Chi abita in centro va a piedi"
      ],
-     "modelAnswer": "Chi abita in centro va a piedi."
+     "modelAnswer": "Chi abita in centro va a piedi.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s6",
@@ -99,7 +119,11 @@
      "acceptedAnswers": [
       "Chi fa sport sta meglio"
      ],
-     "modelAnswer": "Chi fa sport sta meglio."
+     "modelAnswer": "Chi fa sport sta meglio.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     }
    ]
   },

@@ -59,7 +59,14 @@
      "acceptedAnswers": [
       "Mi piace la pizza, ma non mi piace il pesce"
      ],
-     "modelAnswer": "Mi piace la pizza, ma non mi piace il pesce."
+     "modelAnswer": "Mi piace la pizza, ma non mi piace il pesce.",
+     "reject": [
+      "a me mi",
+      "io mi",
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s2",
@@ -67,7 +74,14 @@
      "acceptedAnswers": [
       "Mi piacciono i gatti, ma non mi piacciono i cani"
      ],
-     "modelAnswer": "Mi piacciono i gatti, ma non mi piacciono i cani."
+     "modelAnswer": "Mi piacciono i gatti, ma non mi piacciono i cani.",
+     "reject": [
+      "a me mi",
+      "io mi",
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s3",
@@ -75,7 +89,14 @@
      "acceptedAnswers": [
       "Mi piace nuotare, ma non mi piace correre"
      ],
-     "modelAnswer": "Mi piace nuotare, ma non mi piace correre."
+     "modelAnswer": "Mi piace nuotare, ma non mi piace correre.",
+     "reject": [
+      "a me mi",
+      "io mi",
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s4",
@@ -83,7 +104,14 @@
      "acceptedAnswers": [
       "Mi piace la storia, ma non mi piacciono le scienze"
      ],
-     "modelAnswer": "Mi piace la storia, ma non mi piacciono le scienze."
+     "modelAnswer": "Mi piace la storia, ma non mi piacciono le scienze.",
+     "reject": [
+      "a me mi",
+      "io mi",
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s5",
@@ -91,7 +119,14 @@
      "acceptedAnswers": [
       "Mi piacciono le vacanze, ma non mi piacciono i compiti"
      ],
-     "modelAnswer": "Mi piacciono le vacanze, ma non mi piacciono i compiti."
+     "modelAnswer": "Mi piacciono le vacanze, ma non mi piacciono i compiti.",
+     "reject": [
+      "a me mi",
+      "io mi",
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s6",
@@ -99,7 +134,14 @@
      "acceptedAnswers": [
       "Mi piace il rock, ma non mi piace il rap"
      ],
-     "modelAnswer": "Mi piace il rock, ma non mi piace il rap."
+     "modelAnswer": "Mi piace il rock, ma non mi piace il rap.",
+     "reject": [
+      "a me mi",
+      "io mi",
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s7",
@@ -107,7 +149,14 @@
      "acceptedAnswers": [
       "Mi piacciono le fragole, ma non mi piacciono le banane"
      ],
-     "modelAnswer": "Mi piacciono le fragole, ma non mi piacciono le banane."
+     "modelAnswer": "Mi piacciono le fragole, ma non mi piacciono le banane.",
+     "reject": [
+      "a me mi",
+      "io mi",
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s8",
@@ -115,7 +164,14 @@
      "acceptedAnswers": [
       "Mi piace ballare, ma non mi piace cantare"
      ],
-     "modelAnswer": "Mi piace ballare, ma non mi piace cantare."
+     "modelAnswer": "Mi piace ballare, ma non mi piace cantare.",
+     "reject": [
+      "a me mi",
+      "io mi",
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     }
    ]
   }

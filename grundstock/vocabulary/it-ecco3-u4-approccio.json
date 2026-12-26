@@ -479,10 +479,12 @@
    "id": "u4-approccio-033",
    "target": "la forza lavoro",
    "translations": [
+    "die Arbeitskräfte",
+    "die Erwerbsbevölkerung",
     "die Arbeitskraft"
    ],
    "definition": "Tutte le persone occupate o in cerca di occupazione.",
-   "example": "Le donne sono metà della forza lavoro.",
+   "example": "Le donne sono una parte importante della forza lavoro.",
    "grammar": {
     "partOfSpeech": "noun",
     "article": "la",

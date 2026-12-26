@@ -82,7 +82,12 @@
       "simpatico come Matteo",
       "simpatico quanto Matteo"
      ],
-     "modelAnswer": "Luca è simpatico come Matteo. (Anche: Luca è simpatico quanto Matteo.)"
+     "modelAnswer": "Luca è simpatico come Matteo. (Anche: Luca è simpatico quanto Matteo.)",
+     "reject": [
+      "più",
+      "meno"
+     ],
+     "hint": "più / meno … di, ma: … come (uguale), senza più"
     },
     {
      "id": "s5",
@@ -115,7 +120,12 @@
       "interessanti come le chiese",
       "interessanti quanto le chiese"
      ],
-     "modelAnswer": "I musei sono interessanti come le chiese. (Anche: I musei sono interessanti quanto le chiese.)"
+     "modelAnswer": "I musei sono interessanti come le chiese. (Anche: I musei sono interessanti quanto le chiese.)",
+     "reject": [
+      "più",
+      "meno"
+     ],
+     "hint": "più / meno … di, ma: … come (uguale), senza più"
     },
     {
      "id": "s9",

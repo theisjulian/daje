@@ -112,7 +112,7 @@
    "definition": "Piccola parola che introduce una frase.",
    "example": "La nonna, che ha 82 anni, ha ballato.",
    "related": "F qui/que",
-   "usage": "pron. rel. Das Wort che hat verschiedene Verwendungen: Che lingue parli? – Welche Sprachen sprichst du? / Che buono! – Wie lecker! / Che fortuna! – Was für ein Glück! / Che cosa ti piace? – Was gefällt dir? / Sappiamo che è così. – Wir wissen, dass es so ist. / Che ore sono? – Wieviel Uhr ist es? / Il ragazzo che vedi è Khalid. – Der Junge, den du siehst, ist Khalid."
+   "usage": "pron. rel. Das Wort che hat verschiedene Verwendungen: Che lingue parli? – Welche Sprachen sprichst du? / Che buono! – Wie lecker! / Che fortuna! – Was für ein Glück! / Che cosa ti piace? – Was gefällt dir? / Sappiamo che è così. – Wir wissen, dass es so ist. / Che ore sono? – Wie viel Uhr ist es? / Il ragazzo che vedi è Khalid. – Der Junge, den du siehst, ist Khalid."
   },
   {
    "id": "u5-5a-008",
@@ -239,7 +239,8 @@
    "id": "u5-5a-016",
    "target": "alla sua età",
    "translations": [
-    "für sein/ihr Alter"
+    "für sein/ihr Alter",
+    "in seinem/ihrem Alter"
    ],
    "definition": "Considerata l’età di una persona.",
    "example": "Mia nonna è molto vivace alla sua età."

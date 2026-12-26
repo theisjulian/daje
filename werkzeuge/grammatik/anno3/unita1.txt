@@ -173,7 +173,7 @@ Peccato che tu non {sia*|abbia} venuto al Carnevale!
 Temo che i bambini {abbiano*|siano} mangiato troppi dolci.
 Sono contenta che vi {siate*|abbiate} divertiti.
 Penso che la Befana {abbia*|sia} portato il carbone a mio fratello!
-! Come al passato prossimo: verbi di movimento, rimanere / restare, riflessivi e anche cominciare / finire senza oggetto (la festa è cominciata) → essere; gli altri → avere. || Wie im passato prossimo: Bewegungsverben, rimanere / restare, reflexive Verben und auch cominciare / finire ohne Objekt (la festa è cominciata) → essere; die anderen → avere.
+! Come al passato prossimo: verbi con una direzione (andare, partire, arrivare), rimanere / restare, riflessivi e anche cominciare / finire senza oggetto (la festa è cominciata) → essere; preparare, vedere, mangiare … → avere, e anche camminare, viaggiare, ballare, nuotare → avere. || Wie im passato prossimo: Verben mit einer Richtung (andare, partire, arrivare), rimanere / restare, reflexive Verben und auch cominciare / finire ohne Objekt (la festa è cominciata) → essere; preparare, vedere, mangiare … → avere, und auch camminare, viaggiare, ballare, nuotare → avere.
 
 %übung leicht | Presente o passato?
 ?sortieren | Congiuntivo presente o congiuntivo passato? || Congiuntivo presente oder congiuntivo passato?
@@ -515,7 +515,7 @@ Mi sembrava che quella notte (essere) [fosse] magica.
 (la nonna / fare le lasagne) Vorrei che … | la nonna facesse le lasagne | Vorrei che la nonna facesse le lasagne.
 (domani / esserci il sole) Magari domani … | ci fosse il sole | Magari domani ci fosse il sole!
 (i miei amici / stare qui per le feste) Mi piacerebbe che … | i miei amici stessero qui per le feste | Mi piacerebbe che i miei amici stessero qui per le feste.
-(mio fratello / dire la verità) Vorrei che … | mio fratello dicesse la verità | Vorrei che mio fratello dicesse la verità.
+(mio fratello / dire la verità) Vorrei che … | mio fratello dicesse la verità | Vorrei che mio fratello dicesse la verità. | nicht: il mio fratello | tipp: un solo parente: senza articolo
 (noi / avere più giorni di vacanza) Magari … | avessimo più giorni di vacanza | Magari avessimo più giorni di vacanza!
 (tu / darmi una mano in cucina) Vorrei che tu … | mi dessi una mano in cucina | Vorrei che tu mi dessi una mano in cucina.
 ! Dopo vorrei che, mi piacerebbe che e magari → congiuntivo imperfetto. || Nach vorrei che, mi piacerebbe che und magari → congiuntivo imperfetto.

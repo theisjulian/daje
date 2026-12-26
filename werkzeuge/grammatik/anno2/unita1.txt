@@ -115,16 +115,16 @@ Il lago è proprio [bel=>bello] di sera.
 
 %übung schwer | Che bello!
 ?ergaenzen | Trasforma in un’esclamazione con che + bello + nome. || Forme in einen Ausruf mit che + bello + Nomen um.
-Il panorama è bello. → Che … | bel panorama | Che bel panorama!
-L’albergo è bello. → Che … | bell’albergo | Che bell’albergo!
-Lo zaino è bello. → Che … | bello zaino | Che bello zaino!
-Gli occhi sono belli. → Che … | begli occhi | Che begli occhi!
-I colori sono belli. → Che … | bei colori | Che bei colori!
-La spiaggia è bella. → Che … | bella spiaggia | Che bella spiaggia!
-Le canzoni sono belle. → Che … | belle canzoni | Che belle canzoni!
-Lo spettacolo è bello. → Che … | bello spettacolo | Che bello spettacolo!
-Gli stivali sono belli. → Che … | begli stivali | Che begli stivali!
-L’orologio è bello. → Che … | bell’orologio | Che bell’orologio!
+Il panorama è bello. → Che … | bel panorama | Che bel panorama! | nicht: un, uno | tipp: dopo che non serve l’articolo: Che bel … !
+L’albergo è bello. → Che … | bell’albergo | Che bell’albergo! | nicht: un, uno | tipp: dopo che non serve l’articolo: Che bel … !
+Lo zaino è bello. → Che … | bello zaino | Che bello zaino! | nicht: un, uno | tipp: dopo che non serve l’articolo: Che bel … !
+Gli occhi sono belli. → Che … | begli occhi | Che begli occhi! | nicht: dei, degli | tipp: dopo che non serve l’articolo: Che bel … !
+I colori sono belli. → Che … | bei colori | Che bei colori! | nicht: dei, degli | tipp: dopo che non serve l’articolo: Che bel … !
+La spiaggia è bella. → Che … | bella spiaggia | Che bella spiaggia! | nicht: una | tipp: dopo che non serve l’articolo: Che bel … !
+Le canzoni sono belle. → Che … | belle canzoni | Che belle canzoni! | nicht: delle | tipp: dopo che non serve l’articolo: Che bel … !
+Lo spettacolo è bello. → Che … | bello spettacolo | Che bello spettacolo! | nicht: un, uno | tipp: dopo che non serve l’articolo: Che bel … !
+Gli stivali sono belli. → Che … | begli stivali | Che begli stivali! | nicht: dei, degli | tipp: dopo che non serve l’articolo: Che bel … !
+L’orologio è bello. → Che … | bell’orologio | Che bell’orologio! | nicht: un, uno | tipp: dopo che non serve l’articolo: Che bel … !
 
 %übung schwer | Un bel ricordo
 ?luecke | Attenzione al genere dei nomi! Completa con la forma giusta di bello. || Achte auf das Geschlecht der Nomen! Ergänze die richtige Form von bello.
@@ -270,7 +270,7 @@ L’Italia ha vinto i Mondiali nel 2006: nel [duemilasei].
 %übung schwer | Fai i conti
 ?ergaenzen | Leggi, fai il conto e scrivi il risultato in lettere. || Lies, rechne und schreibe das Ergebnis in Buchstaben.
 Un biglietto per il concerto costa cinquanta euro. Quanto costano quattro biglietti? … euro | duecento | duecento euro
-Il paese ha novecento abitanti. Arrivano cento persone nuove. Quanti abitanti ha adesso? | mille | mille abitanti
+Il paese ha novecento abitanti. Arrivano cento persone nuove. Quanti abitanti ha adesso? | mille | mille abitanti | nicht: un, uno | tipp: mille: senza un
 Il motorino costa mille euro. Marta ha già settecento euro. Quanti euro mancano? | trecento | trecento euro
 Lo stadio ha diecimila posti. Oggi ci sono ottomila persone. Quanti posti sono liberi? | duemila | duemila posti
 Due città hanno cinquecentomila abitanti ciascuna. Quanti abitanti hanno insieme? | un milione | un milione di abitanti
@@ -429,14 +429,14 @@ E la domenica (vedere) [si vedono] i nonni.
 
 %übung mittel | La gente, tutti … si!
 ?ergaenzen | Riscrivi la frase con si. || Schreibe den Satz mit si neu.
-In Italia la gente beve molto caffè. → In Italia … | si beve | In Italia si beve molto caffè.
-In Germania la gente mangia molte patate. → In Germania … | si mangiano | In Germania si mangiano molte patate.
-A scuola tutti rispettano le regole. → A scuola … | si rispettano | A scuola si rispettano le regole.
-In montagna la gente va a letto presto. → In montagna … | si va a letto | In montagna si va a letto presto.
-In questo bar la gente paga alla cassa. → In questo bar … | si paga alla cassa | In questo bar si paga alla cassa.
-In Italia la gente compra i biglietti dell’autobus in tabaccheria. → In Italia … | si comprano | In Italia si comprano i biglietti dell’autobus in tabaccheria.
-A casa mia tutti parlano italiano. → A casa mia … | si parla italiano | A casa mia si parla italiano.
-D’estate la gente fa molte feste in piazza. → D’estate … | si fanno | D’estate si fanno molte feste in piazza.
+In Italia la gente beve molto caffè. → In Italia … | si beve | In Italia si beve molto caffè. | nicht: la gente | tipp: si = la gente, tutti: usa solo si
+In Germania la gente mangia molte patate. → In Germania … | si mangiano | In Germania si mangiano molte patate. | nicht: la gente | tipp: si = la gente, tutti: usa solo si
+A scuola tutti rispettano le regole. → A scuola … | si rispettano | A scuola si rispettano le regole. | nicht: tutti | tipp: si = la gente, tutti: usa solo si
+In montagna la gente va a letto presto. → In montagna … | si va a letto | In montagna si va a letto presto. | nicht: la gente | tipp: si = la gente, tutti: usa solo si
+In questo bar la gente paga alla cassa. → In questo bar … | si paga alla cassa | In questo bar si paga alla cassa. | nicht: la gente | tipp: si = la gente, tutti: usa solo si
+In Italia la gente compra i biglietti dell’autobus in tabaccheria. → In Italia … | si comprano | In Italia si comprano i biglietti dell’autobus in tabaccheria. | nicht: la gente | tipp: si = la gente, tutti: usa solo si
+A casa mia tutti parlano italiano. → A casa mia … | si parla italiano | A casa mia si parla italiano. | nicht: tutti | tipp: si = la gente, tutti: usa solo si
+D’estate la gente fa molte feste in piazza. → D’estate … | si fanno | D’estate si fanno molte feste in piazza. | nicht: la gente | tipp: si = la gente, tutti: usa solo si
 ! la gente / tutti + verbo → si + verbo; con un nome plurale il verbo va al plurale. || la gente / tutti + Verb → si + Verb; bei einem Nomen im Plural steht das Verb im Plural.
 
 %übung mittel | Metti in ordine

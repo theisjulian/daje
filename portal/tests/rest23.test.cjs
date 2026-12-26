@@ -214,7 +214,7 @@ const OFFEN = [];
 // 6 · Build 24: Texte nur in einer Klasse – Pakete aus der OFFEN-Liste mit echtem Text (Wortlaut in fixtures/rest24-quellen.json)
 {
   const FX24 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'rest24-quellen.json'), 'utf8'));
-  const BERICHTIGT = { 'g-daje-b1b2-195': [['il sestiere di San Marco', 'i sestieri di San Marco']] };
+  const BERICHTIGT = { 'g-daje-b1b2-195': [['il sestiere di San Marco', 'i sestieri di San Marco']], 'g-daje-b1b2-081': [['a metà dicembre', 'alla metà dicembre']] };
   const ids24 = Object.keys(FX24).filter(k => k.startsWith('g-'));
   ok(ids24.length >= 20, 'Build 24: Pakete mit Fixture (' + ids24.length + ')');
   for (const id of ids24) {

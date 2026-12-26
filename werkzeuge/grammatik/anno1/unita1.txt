@@ -939,13 +939,13 @@ Zeilen: 5
 #regel
 | articolo | quando? | esempio |
 | un | maschile (anche + vocale) | un ragazzo, un amico |
-| uno | maschile + s + consonante, z | uno stadio, uno zaino |
+| uno | maschile + s + consonante, z, ps, gn, y | uno stadio, uno zaino |
 | una | femminile + consonante | una città, una ragazza |
 | un’ | femminile + vocale | un’amica, un’idea |
 
 **Attenzione:** _un amico_ (maschile, senza apostrofo), ma _un’amica_ (femminile, con apostrofo).
 #regel-de
-un: männlich (auch vor Vokal) · uno: männlich vor s + Konsonant, z · una: weiblich vor Konsonant · un’: weiblich vor Vokal.
+un: männlich (auch vor Vokal) · uno: männlich vor s + Konsonant, z, ps, gn, y (wie lo) · una: weiblich vor Konsonant · un’: weiblich vor Vokal.
 **Achtung:** _un amico_ (männlich, ohne Apostroph), aber _un’amica_ (weiblich, mit Apostroph).
 
 %übung leicht | Un, uno, una, un’?
@@ -1036,7 +1036,7 @@ Questo è [un] ponte importante.
 Leo ha [uno] zaino rosso.
 È [un’]idea fantastica!
 Paolo è [uno] studente di Lecce.
-! uno con s + consonante e z; un’ solo con parole femminili + vocale. || uno vor s + Konsonant; un’ nur bei weiblichen Wörtern vor Vokal.
+! uno con s + consonante e z; un’ solo con parole femminili + vocale. || uno vor s + Konsonant und z; un’ nur bei weiblichen Wörtern vor Vokal.
 
 %übung schwer | Apostrofo o no?
 ?fehler | In nove parole l’articolo è sbagliato. Correggi. || Bei neun Wörtern stimmt der Artikel nicht. Korrigiere.

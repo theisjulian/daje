@@ -57,7 +57,12 @@
      "acceptedAnswers": [
       "Mi piace la musica"
      ],
-     "modelAnswer": "Mi piace la musica."
+     "modelAnswer": "Mi piace la musica.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s2",
@@ -65,7 +70,12 @@
      "acceptedAnswers": [
       "Non mi piacciono i compiti"
      ],
-     "modelAnswer": "Non mi piacciono i compiti."
+     "modelAnswer": "Non mi piacciono i compiti.",
+     "reject": [
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s3",
@@ -73,7 +83,12 @@
      "acceptedAnswers": [
       "Mi piace ballare"
      ],
-     "modelAnswer": "Mi piace ballare."
+     "modelAnswer": "Mi piace ballare.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s4",
@@ -81,7 +96,12 @@
      "acceptedAnswers": [
       "Mi piacciono le vacanze"
      ],
-     "modelAnswer": "Mi piacciono le vacanze."
+     "modelAnswer": "Mi piacciono le vacanze.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s5",
@@ -89,7 +109,12 @@
      "acceptedAnswers": [
       "Non mi piace il freddo"
      ],
-     "modelAnswer": "Non mi piace il freddo."
+     "modelAnswer": "Non mi piace il freddo.",
+     "reject": [
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s6",
@@ -97,7 +122,12 @@
      "acceptedAnswers": [
       "Mi piacciono i gatti"
      ],
-     "modelAnswer": "Mi piacciono i gatti."
+     "modelAnswer": "Mi piacciono i gatti.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s7",
@@ -105,7 +135,12 @@
      "acceptedAnswers": [
       "Non mi piace alzarmi presto"
      ],
-     "modelAnswer": "Non mi piace alzarmi presto."
+     "modelAnswer": "Non mi piace alzarmi presto.",
+     "reject": [
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s8",
@@ -113,7 +148,12 @@
      "acceptedAnswers": [
       "Mi piace la mia camera"
      ],
-     "modelAnswer": "Mi piace la mia camera."
+     "modelAnswer": "Mi piace la mia camera.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     }
    ]
   }

@@ -76,7 +76,11 @@
       "Potresti aiutarmi",
       "Mi potresti aiutare"
      ],
-     "modelAnswer": "Potresti aiutarmi?"
+     "modelAnswer": "Potresti aiutarmi?",
+     "reject": [
+      "mi potresti aiutarmi"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s4",
@@ -101,7 +105,11 @@
       "Potrebbe dirmi l’ora",
       "Mi potrebbe dire l’ora"
      ],
-     "modelAnswer": "Potrebbe dirmi l’ora?"
+     "modelAnswer": "Potrebbe dirmi l’ora?",
+     "reject": [
+      "mi potrebbe dirmi"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s7",
@@ -110,7 +118,11 @@
       "Potresti prestarmi il libro",
       "Mi potresti prestare il libro"
      ],
-     "modelAnswer": "Potresti prestarmi il libro?"
+     "modelAnswer": "Potresti prestarmi il libro?",
+     "reject": [
+      "mi potresti prestarmi"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s8",

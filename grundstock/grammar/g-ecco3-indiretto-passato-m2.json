@@ -91,7 +91,11 @@
      "acceptedAnswers": [
       "sua zia abitava a Napoli"
      ],
-     "modelAnswer": "Giulia ha detto che sua zia abitava a Napoli."
+     "modelAnswer": "Giulia ha detto che sua zia abitava a Napoli.",
+     "reject": [
+      "la sua zia"
+     ],
+     "hint": "sua zia: un solo parente, senza articolo"
     },
     {
      "id": "s6",

@@ -410,6 +410,7 @@
    "id": "u2-2a-024",
    "target": "il fon",
    "translations": [
+    "der Föhn",
     "der Fön"
    ],
    "definition": "Apparecchio che asciuga i capelli con aria calda.",
@@ -704,7 +705,7 @@
    "translations": [
     "das Regal"
    ],
-   "definition": "Ripiano dove si mettono libri o oggetti.",
+   "definition": "Mobile con ripiani dove si mettono libri o oggetti.",
    "example": "Le riviste sono sullo scaffale.",
    "grammar": {
     "partOfSpeech": "noun",

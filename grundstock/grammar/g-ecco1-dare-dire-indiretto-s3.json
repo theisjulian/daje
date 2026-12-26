@@ -59,7 +59,11 @@
      "acceptedAnswers": [
       "Le regalo un libro"
      ],
-     "modelAnswer": "Le regalo un libro."
+     "modelAnswer": "Le regalo un libro.",
+     "reject": [
+      "madre"
+     ],
+     "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
     {
      "id": "s2",
@@ -67,7 +71,11 @@
      "acceptedAnswers": [
       "Gli regalo una felpa"
      ],
-     "modelAnswer": "Gli regalo una felpa."
+     "modelAnswer": "Gli regalo una felpa.",
+     "reject": [
+      "padre"
+     ],
+     "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
     {
      "id": "s3",
@@ -75,7 +83,11 @@
      "acceptedAnswers": [
       "Le dico buongiorno"
      ],
-     "modelAnswer": "Le dico buongiorno."
+     "modelAnswer": "Le dico buongiorno.",
+     "reject": [
+      "prof"
+     ],
+     "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
     {
      "id": "s4",
@@ -84,7 +96,12 @@
       "Gli diamo una foto",
       "Diamo loro una foto"
      ],
-     "modelAnswer": "Gli diamo una foto."
+     "modelAnswer": "Gli diamo una foto.",
+     "reject": [
+      "nonni",
+      "gli diamo loro"
+     ],
+     "hint": "gli o loro, senza «ai nonni»"
     },
     {
      "id": "s5",
@@ -92,7 +109,11 @@
      "acceptedAnswers": [
       "Ti do un gelato"
      ],
-     "modelAnswer": "Ti do un gelato."
+     "modelAnswer": "Ti do un gelato.",
+     "reject": [
+      "a te"
+     ],
+     "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
     {
      "id": "s6",
@@ -100,7 +121,11 @@
      "acceptedAnswers": [
       "Vi diciamo una cosa importante"
      ],
-     "modelAnswer": "Vi diciamo una cosa importante."
+     "modelAnswer": "Vi diciamo una cosa importante.",
+     "reject": [
+      "a voi"
+     ],
+     "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
     {
      "id": "s7",
@@ -108,7 +133,11 @@
      "acceptedAnswers": [
       "Le scrivo un messaggio"
      ],
-     "modelAnswer": "Le scrivo un messaggio."
+     "modelAnswer": "Le scrivo un messaggio.",
+     "reject": [
+      "Giulia"
+     ],
+     "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
     {
      "id": "s8",
@@ -116,7 +145,11 @@
      "acceptedAnswers": [
       "Gli porto i compiti"
      ],
-     "modelAnswer": "Gli porto i compiti."
+     "modelAnswer": "Gli porto i compiti.",
+     "reject": [
+      "amico"
+     ],
+     "hint": "il pronome sostituisce la persona: non ripetere la persona"
     }
    ]
   }

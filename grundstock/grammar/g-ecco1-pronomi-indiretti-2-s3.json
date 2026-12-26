@@ -84,8 +84,10 @@
      ],
      "modelAnswer": "Gli telefono.",
      "reject": [
-      "nonni"
-     ]
+      "nonni",
+      "gli telefono loro"
+     ],
+     "hint": "gli o loro, non tutti e due"
     },
     {
      "id": "s4",
@@ -93,7 +95,11 @@
      "acceptedAnswers": [
       "Ti scrivo una mail"
      ],
-     "modelAnswer": "Ti scrivo una mail."
+     "modelAnswer": "Ti scrivo una mail.",
+     "reject": [
+      "a te"
+     ],
+     "hint": "ti = a te, ci = a noi, vi = a voi: basta il pronome"
     },
     {
      "id": "s5",
@@ -124,7 +130,11 @@
      "acceptedAnswers": [
       "Vi rispondo domani"
      ],
-     "modelAnswer": "Vi rispondo domani."
+     "modelAnswer": "Vi rispondo domani.",
+     "reject": [
+      "a voi"
+     ],
+     "hint": "ti = a te, ci = a noi, vi = a voi: basta il pronome"
     },
     {
      "id": "s8",
@@ -133,7 +143,11 @@
       "Ci piace il gelato",
       "Il gelato ci piace"
      ],
-     "modelAnswer": "Ci piace il gelato."
+     "modelAnswer": "Ci piace il gelato.",
+     "reject": [
+      "a noi"
+     ],
+     "hint": "ti = a te, ci = a noi, vi = a voi: basta il pronome"
     }
    ]
   }

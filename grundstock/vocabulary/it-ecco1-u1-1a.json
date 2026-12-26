@@ -40,7 +40,9 @@
    "id": "u1-1a-002",
    "target": "a",
    "translations": [
-    "in, an, bei"
+    "in",
+    "an",
+    "bei"
    ],
    "definition": "Piccola parola che indica luogo o direzione.",
    "example": "Vado a Roma.",
@@ -50,7 +52,8 @@
    "id": "u1-1a-003",
    "target": "lì/là",
    "translations": [
-    "da, dort"
+    "da",
+    "dort"
    ],
    "definition": "In un posto lontano da chi parla.",
    "example": "Là c’è la stazione.",

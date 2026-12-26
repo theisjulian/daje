@@ -86,7 +86,12 @@
       "mi piaceva il mare",
       "mi piacesse il mare"
      ],
-     "modelAnswer": "Mi ha chiesto se mi piaceva il mare."
+     "modelAnswer": "Mi ha chiesto se mi piaceva il mare.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     }
    ]
   },

@@ -109,15 +109,15 @@ Non {avendo visto*|vedendo|essendo visto} il messaggio, Davide non è venuto all
 
 %übung mittel | Finita la lezione …
 ?ergaenzen | Trasforma: comincia la frase con il participio passato. || Forme um: Beginne den Satz mit dem Partizip Perfekt.
-Dopo che la lezione era finita, siamo andati al bar. → … | Finita la lezione | Finita la lezione, siamo andati al bar.
-Dopo essere arrivati a casa, abbiamo cenato. → … | Arrivati a casa | Arrivati a casa, abbiamo cenato.
-Dopo aver letto il libro, Sara l’ha prestato a un’amica. → … | Letto il libro | Letto il libro, Sara l’ha prestato a un’amica.
-Quando gli esami sono finiti, gli studenti hanno fatto una festa. → … | Finiti gli esami | Finiti gli esami, gli studenti hanno fatto una festa.
-Dopo essere tornata dall’Italia, Giulia ha cominciato un corso di cucina. → … | Tornata dall’Italia | Tornata dall’Italia, Giulia ha cominciato un corso di cucina.
-Dopo aver chiuso la porta, Marco è sceso in strada. → … | Chiusa la porta | Chiusa la porta, Marco è sceso in strada.
-Dopo che le vacanze erano passate, è ricominciata la scuola. → … | Passate le vacanze | Passate le vacanze, è ricominciata la scuola.
-Dopo essere usciti dal cinema, i ragazzi hanno discusso del film. → … | Usciti dal cinema | Usciti dal cinema, i ragazzi hanno discusso del film.
-Dopo aver fatto i compiti, Luca ha guardato una serie. → … | Fatti i compiti | Fatti i compiti, Luca ha guardato una serie.
+Dopo che la lezione era finita, siamo andati al bar. → … | Finita la lezione | Finita la lezione, siamo andati al bar. | nicht: dopo, quando | tipp: comincia con il participio: senza dopo o quando
+Dopo essere arrivati a casa, abbiamo cenato. → … | Arrivati a casa | Arrivati a casa, abbiamo cenato. | nicht: dopo, quando | tipp: comincia con il participio: senza dopo o quando
+Dopo aver letto il libro, Sara l’ha prestato a un’amica. → … | Letto il libro | Letto il libro, Sara l’ha prestato a un’amica. | nicht: dopo, quando | tipp: comincia con il participio: senza dopo o quando
+Quando gli esami sono finiti, gli studenti hanno fatto una festa. → … | Finiti gli esami | Finiti gli esami, gli studenti hanno fatto una festa. | nicht: dopo, quando | tipp: comincia con il participio: senza dopo o quando
+Dopo essere tornata dall’Italia, Giulia ha cominciato un corso di cucina. → … | Tornata dall’Italia | Tornata dall’Italia, Giulia ha cominciato un corso di cucina. | nicht: dopo, quando | tipp: comincia con il participio: senza dopo o quando
+Dopo aver chiuso la porta, Marco è sceso in strada. → … | Chiusa la porta | Chiusa la porta, Marco è sceso in strada. | nicht: dopo, quando | tipp: comincia con il participio: senza dopo o quando
+Dopo che le vacanze erano passate, è ricominciata la scuola. → … | Passate le vacanze | Passate le vacanze, è ricominciata la scuola. | nicht: dopo, quando | tipp: comincia con il participio: senza dopo o quando
+Dopo essere usciti dal cinema, i ragazzi hanno discusso del film. → … | Usciti dal cinema | Usciti dal cinema, i ragazzi hanno discusso del film. | nicht: dopo, quando | tipp: comincia con il participio: senza dopo o quando
+Dopo aver fatto i compiti, Luca ha guardato una serie. → … | Fatti i compiti | Fatti i compiti, Luca ha guardato una serie. | nicht: dopo, quando | tipp: comincia con il participio: senza dopo o quando
 ! Il participio concorda: con l’oggetto (chiusa la porta, fatti i compiti) o, con i verbi con essere, con il soggetto (arrivati, tornata). || Das Partizip richtet sich nach dem Objekt (chiusa la porta) oder, bei Verben mit essere, nach dem Subjekt (arrivati, tornata).
 
 %übung mittel | Costruisci la frase
@@ -160,15 +160,15 @@ Si impara molto [viaggiato=>viaggiando].
 %übung schwer | Dalla frase esplicita al gerundio
 #pruefstand unchecked
 ?ergaenzen | Approfondimento (il gerundio composto: per ora basta riconoscerlo): trasforma la parte in corsivo in una frase con il gerundio (semplice o composto; _anche se_ → pur + gerundio). || Vertiefung (das gerundio composto musst du in Klasse 11 nur erkennen): Forme den kursiven Teil in einen Gerundium-Satz um (einfach oder zusammengesetzt; _anche se_ → pur + Gerundium).
-_Siccome non aveva la patente_, Davide andava al lavoro in bici. | Non avendo la patente | Non avendo la patente, Davide andava al lavoro in bici.
-_Mentre aspettavo l’autobus_, ho letto le notizie sul cellulare. | Aspettando l’autobus | Aspettando l’autobus, ho letto le notizie sul cellulare.
-_Se usi meno la macchina_, inquini di meno. | Usando meno la macchina | Usando meno la macchina, inquini di meno.
-_Anche se abita lontano_, Sara viene sempre a piedi. | Pur abitando lontano | Pur abitando lontano, Sara viene sempre a piedi.
-_Poiché aveva già visto il film_, Luca è rimasto a casa. | Avendo già visto il film | Avendo già visto il film, Luca è rimasto a casa.
-_Siccome era arrivata troppo presto_, Chiara ha fatto un giro in centro. | Essendo arrivata troppo presto | Essendo arrivata troppo presto, Chiara ha fatto un giro in centro.
-_Se lo leggi con attenzione_, capirai l’articolo. | Leggendolo con attenzione | Leggendolo con attenzione, capirai l’articolo.
-_Anche se aveva studiato tutta la notte_, Matteo non ricordava niente. | Pur avendo studiato tutta la notte | Pur avendo studiato tutta la notte, Matteo non ricordava niente.
-_Dato che conosce bene l’inglese_, Giulia ha trovato subito uno stage. | Conoscendo bene l’inglese | Conoscendo bene l’inglese, Giulia ha trovato subito uno stage.
+_Siccome non aveva la patente_, Davide andava al lavoro in bici. | Non avendo la patente | Non avendo la patente, Davide andava al lavoro in bici. | nicht: siccome | tipp: il gerundio sostituisce già la congiunzione
+_Mentre aspettavo l’autobus_, ho letto le notizie sul cellulare. | Aspettando l’autobus | Aspettando l’autobus, ho letto le notizie sul cellulare. | nicht: mentre | tipp: il gerundio sostituisce già la congiunzione
+_Se usi meno la macchina_, inquini di meno. | Usando meno la macchina | Usando meno la macchina, inquini di meno. | nicht: se | tipp: il gerundio sostituisce già la congiunzione
+_Anche se abita lontano_, Sara viene sempre a piedi. | Pur abitando lontano | Pur abitando lontano, Sara viene sempre a piedi. | nicht: anche se | tipp: il gerundio sostituisce già la congiunzione
+_Poiché aveva già visto il film_, Luca è rimasto a casa. | Avendo già visto il film | Avendo già visto il film, Luca è rimasto a casa. | nicht: poiché | tipp: il gerundio sostituisce già la congiunzione
+_Siccome era arrivata troppo presto_, Chiara ha fatto un giro in centro. | Essendo arrivata troppo presto | Essendo arrivata troppo presto, Chiara ha fatto un giro in centro. | nicht: siccome | tipp: il gerundio sostituisce già la congiunzione
+_Se lo leggi con attenzione_, capirai l’articolo. | Leggendolo con attenzione | Leggendolo con attenzione, capirai l’articolo. | nicht: se | tipp: il gerundio sostituisce già la congiunzione
+_Anche se aveva studiato tutta la notte_, Matteo non ricordava niente. | Pur avendo studiato tutta la notte | Pur avendo studiato tutta la notte, Matteo non ricordava niente. | nicht: anche se | tipp: il gerundio sostituisce già la congiunzione
+_Dato che conosce bene l’inglese_, Giulia ha trovato subito uno stage. | Conoscendo bene l’inglese | Conoscendo bene l’inglese, Giulia ha trovato subito uno stage. | nicht: dato che | tipp: il gerundio sostituisce già la congiunzione
 ! Stesso momento → gerundio semplice; azione precedente (aveva visto, era arrivata) → gerundio composto. || Gleichzeitig → gerundio semplice; vorzeitig (aveva visto, era arrivata) → gerundio composto.
 
 %übung schwer | Uno stage in redazione
@@ -446,13 +446,13 @@ Gli attori, [i cui] nomi non conoscevo, sono bravissimi.
 %übung mittel | Una frase sola
 ?ergaenzen | Unisci le due frasi con il relativo tra parentesi. Scrivi la frase relativa. || Verbinde die zwei Sätze mit dem Relativpronomen in Klammern. Schreibe den Relativsatz.
 Ho un’amica. Suo padre è medico. (cui) → Ho un’amica … | il cui padre è medico | Ho un’amica il cui padre è medico.
-Questo è il libro. Ti ho parlato di questo libro. (cui) → Questo è il libro … | di cui ti ho parlato | Questo è il libro di cui ti ho parlato.
+Questo è il libro. Ti ho parlato di questo libro. (cui) → Questo è il libro … | di cui ti ho parlato | Questo è il libro di cui ti ho parlato. | nicht: del libro, di questo libro | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
 Conosco un ragazzo. Le sue sorelle giocano a pallavolo. (cui) → Conosco un ragazzo … | le cui sorelle giocano a pallavolo | Conosco un ragazzo le cui sorelle giocano a pallavolo.
 Sara è arrivata in ritardo. Questo ha irritato il professore. (il che) → Sara è arrivata in ritardo, … | il che ha irritato il professore | Sara è arrivata in ritardo, il che ha irritato il professore.
-Ecco la collega. Lavoro con lei. (la quale) → Ecco la collega … | con la quale lavoro | Ecco la collega con la quale lavoro.
+Ecco la collega. Lavoro con lei. (la quale) → Ecco la collega … | con la quale lavoro | Ecco la collega con la quale lavoro. | nicht: con lei | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
 È uno scrittore. I suoi libri hanno molto successo. (cui) → È uno scrittore … | i cui libri hanno molto successo | È uno scrittore i cui libri hanno molto successo.
 Abbiamo visitato una città. La sua piazza è famosa. (cui) → Abbiamo visitato una città … | la cui piazza è famosa | Abbiamo visitato una città la cui piazza è famosa.
-Sono gli amici. Esco spesso con loro. (i quali) → Sono gli amici … | con i quali esco spesso/coi quali esco spesso | Sono gli amici con i quali esco spesso. (anche: coi quali esco spesso)
+Sono gli amici. Esco spesso con loro. (i quali) → Sono gli amici … | con i quali esco spesso/coi quali esco spesso | Sono gli amici con i quali esco spesso. (anche: coi quali esco spesso) | nicht: con loro | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
 Matteo non ha studiato niente. Questo non mi sorprende. (il che) → Matteo non ha studiato niente, … | il che non mi sorprende | Matteo non ha studiato niente, il che non mi sorprende.
 ! suo / sua / suoi / sue → il cui / la cui / i cui / le cui (senza suo!). || suo / sua / suoi / sue → il cui / la cui / i cui / le cui (ohne suo!).
 

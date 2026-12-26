@@ -33,7 +33,7 @@
     "der Schritt"
    ],
    "definition": "Movimento di un piede quando si cammina.",
-   "example": "Faccio due passi.",
+   "example": "Faccio un passo avanti.",
    "related": "L passus",
    "grammar": {
     "partOfSpeech": "noun",
@@ -121,7 +121,8 @@
     "der/die (Körper-)Behinderte"
    ],
    "definition": "Persona con una disabilità.",
-   "example": "Il bagno è per portatori di handicap."
+   "example": "Il bagno è per portatori di handicap.",
+   "usage": "heute üblicher: la persona con disabilità (der Mensch mit Behinderung)"
   },
   {
    "id": "u5-approccio-008",
@@ -397,13 +398,16 @@
   },
   {
    "id": "u5-approccio-027",
-   "target": "ci vuole/vogliono + sg.",
+   "target": "ci vuole + sg. / ci vogliono + pl.",
    "translations": [
     "man braucht"
    ],
    "definition": "Dice che serve una certa quantità.",
    "example": "Ci vogliono tre ore per arrivare.",
-   "contrast": "ci vuole (man braucht) – bisogna (man muss) – ho bisogno di / mi serve (ich brauche)"
+   "contrast": "ci vuole (man braucht) – bisogna (man muss) – ho bisogno di / mi serve (ich brauche)",
+   "acceptedAnswers": [
+    "ci vuole/vogliono"
+   ]
   },
   {
    "id": "u5-approccio-028",
@@ -649,7 +653,8 @@
    "id": "u5-approccio-046",
    "target": "in anticipo",
    "translations": [
-    "im Voraus"
+    "im Voraus",
+    "zu früh"
    ],
    "definition": "Prima del tempo previsto.",
    "example": "Arrivo in anticipo."

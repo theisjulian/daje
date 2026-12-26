@@ -57,7 +57,11 @@
      "acceptedAnswers": [
       "da due anni"
      ],
-     "modelAnswer": "Lo studio da due anni."
+     "modelAnswer": "Lo studio da due anni.",
+     "reject": [
+      "fa"
+     ],
+     "hint": "da + tempo: senza fa"
     },
     {
      "id": "s2",
@@ -73,7 +77,14 @@
      "acceptedAnswers": [
       "tre giorni fa"
      ],
-     "modelAnswer": "Sono arrivato tre giorni fa."
+     "modelAnswer": "Sono arrivato tre giorni fa.",
+     "reject": [
+      "da",
+      "prima",
+      "in",
+      "per"
+     ],
+     "hint": "tempo + fa: senza un’altra parola prima"
     },
     {
      "id": "s4",

@@ -138,7 +138,8 @@
    "id": "u4-4b-010",
    "target": "la guida (turistica)",
    "translations": [
-    "der Reise-/Fremdenführer"
+    "der Reiseführer",
+    "der Fremdenführer"
    ],
    "definition": "Persona che accompagna i turisti; anche il libro.",
    "example": "La guida racconta la storia della città.",
@@ -178,7 +179,7 @@
    "definition": "In origine.",
    "example": "Originalmente era una chiesa.",
    "related": "E originally",
-   "usage": "avv."
+   "usage": "avv.; häufiger: originariamente"
   },
   {
    "id": "u4-4b-013",

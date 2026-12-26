@@ -2062,3 +2062,23 @@ sonst an den Canal Grande) → Westufer. Die Angabe ist im Zitat mit […] ausge
 
 **Bewusst nicht ergänzt:** «dell’Italia» beim Superlativ (üblich ist «d’Italia», Merkkasten); «nulla» bei vorgegebenem «niente» (9 Stellen);
 Sprachnamen mit Artikel bei reiner Umformung (Vorlage ohne Artikel).
+
+### 7k-b45-inhalt · Build 45: Wortschatz, Regelkästen, Lesetexte 202/b1b2, Sperren in Satzergänzungen (26.12.2026)
+
+Grundlage: `runde42/wortschatz-erklaerungen.md` (Abschnitte 2, 4, 5; S1–S4 und Synonyme: Build 42). Test: `portal/tests/inhalt45.test.cjs` (in `npm test`).
+
+**Wortschatz:** Übersetzungen, Beispiele und Hinweise in 37 Einträgen berichtigt. Keine id, Lektion oder Reihenfolge geändert; der Lernstand hängt an
+`Paket-id-Eintrags-id`, eine Umstellung war deshalb nicht nötig. Nur ein Stichwort neu geschrieben (`it-ecco2-u5-approccio` 027: „ci vuole + sg. / ci
+vogliono + pl.“, alte Schreibung zählt weiter). Grundsatz: Eine nur ungenaue Buchübersetzung bleibt als weitere Lösung stehen, die treffendere kommt davor
+(basare su, fortunato, professionista). Gestrichen ist nur „Zeitgenosse“ (= contemporaneo). `schifo!` und „das Finale“ prüft die Eigentümerseite am Buch.
+
+**Regeln:** -co → -chissimo oder -cissimo nach dem männlichen Plural (bianchi/simpatici) · camminare, viaggiare, ballare, nuotare mit avere ·
+ci: Ort, an dem man ist oder wohin man geht (da nur mit Person), nicht Herkunft · Verdopplung im Imperativ nicht bei gli · uno wie lo auch vor ps, gn, y.
+
+**Maxiprocesso:** Die Quellen nennen für den 16.12.1987 verschiedene Zahlen (342, 346, 360) → überall „più di 300 condanne“, Vermerk in der Quelle.
+
+**Sperren (`nicht:`), neue Regel für Satzergänzungen:** Der Schlüssel wird IN der Antwort gesucht. Kann der geübte Fehler um den Schlüssel herum stehen
+(«**la** voglio comprarla», «**la** mia madre», «**la gente** si beve», «con cui esco **con lei**», «da due anni **fa**»), muss er gesperrt sein, mit `tipp:`.
+326 Sperren in 226 Sätzen (50 Übungen) ergänzt. Lücken und Kurzantworten vergleichen ganz und sind nicht betroffen. Falsches Hilfsverb und falsche
+Angleichung waren schon dicht. Nebenwirkung einer Sperre: Der Satz gilt als „Umformung“, lo/la vor Vokal zählt dann auch ohne Elision (la una = l’una).
+**Bewusst nicht gesperrt:** Wiederholung mit Komma, wo Pronomen nicht das Thema sind («non l’ho ancora visto, il film» ist gesprochenes Italienisch).

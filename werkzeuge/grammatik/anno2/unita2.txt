@@ -250,7 +250,7 @@ Secondo me, Sara ha troppe app. → Mi sembra che … | Sara abbia troppe app | 
 Secondo me, dovete cambiare password. → Penso che … | dobbiate cambiare | Penso che dobbiate cambiare password.
 Secondo me, Luca sa usare bene il computer. → Credo che … | Luca sappia usare bene il computer | Credo che Luca sappia usare bene il computer.
 Secondo me, i social fanno perdere tempo. → Penso che … | i social facciano perdere tempo | Penso che i social facciano perdere tempo.
-Secondo me, puoi fidarti di lei. → Credo che … | possa fidarti/ti possa fidare | Credo che tu possa fidarti di lei.
+Secondo me, puoi fidarti di lei. → Credo che … | possa fidarti/ti possa fidare | Credo che tu possa fidarti di lei. | nicht: ti possa fidarti | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Secondo me, questa app non serve a niente. → Mi sembra che … | questa app non serva a niente | Mi sembra che questa app non serva a niente.
 ! secondo me + indicativo → penso / credo / mi sembra che + congiuntivo. || secondo me + Indikativ → penso / credo / mi sembra che + congiuntivo.
 
@@ -661,8 +661,8 @@ Carico **le foto** stasera. → … | Le carico | Le carico stasera. | nicht: fo
 Vado **in biblioteca** ogni lunedì. → … | Ci vado | Ci vado ogni lunedì. | nicht: biblioteca | muss: ogni lunedì
 Uso **la password** solo a casa. → … | La uso | La uso solo a casa. | nicht: password | muss: solo, a casa
 Ho tre **profili**. → … | Ne ho tre | Ne ho tre. | nicht: profili
-Voglio vedere **il film**. → … | Lo voglio vedere/Voglio vederlo | Lo voglio vedere. (Anche: Voglio vederlo.) | nicht: film
-Telefono **ai nonni** la domenica. → … | Gli telefono/Telefono loro | Gli telefono la domenica. (Anche: Telefono loro la domenica.) | nicht: nonni | muss: la domenica
+Voglio vedere **il film**. → … | Lo voglio vedere/Voglio vederlo | Lo voglio vedere. (Anche: Voglio vederlo.) | nicht: film, lo voglio vederlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Telefono **ai nonni** la domenica. → … | Gli telefono/Telefono loro | Gli telefono la domenica. (Anche: Telefono loro la domenica.) | nicht: nonni, gli telefono loro | muss: la domenica | tipp: gli o loro, non tutti e due
 ! Il pronome sta prima del verbo coniugato; con volere + infinito anche dopo l’infinito: voglio vederlo. || Das Pronomen steht vor dem konjugierten Verb; bei volere + Infinitiv auch am Infinitiv: voglio vederlo.
 
 %übung schwer | Il telefono perso

@@ -290,7 +290,7 @@ Leonardo: «Io [sono nato] (nascere) ad Anchiano nel 1452. A Milano [ho dipinto]
 Galileo: «Nel 1609 [ho guardato] (guardare) il cielo con il cannocchiale. Poi [ho scoperto] (scoprire) i satelliti di Giove.»
 Dante: «Io [ho scritto] (scrivere) la Commedia. Nel 1302 Firenze mi [ha condannato] (condannare) all’esilio.»
 Verdi: «Nel 1842 il mio Nabucco [ha avuto] (avere) un grande successo alla Scala.»
-! Movimento e nascita con essere (sono nato, sono andato); gli altri verbi con avere. Participi irregolari: dipinto, scoperto, scritto. «Firenze mi ha condannato»: il soggetto è Firenze. || Bewegung und Geburt mit essere (sono nato, sono andato), die anderen mit avere. Unregelmäßig: dipinto, scoperto, scritto. Bei „Firenze mi ha condannato“ ist Florenz das Subjekt.
+! Andare e nascere con essere (sono nato, sono andato); gli altri verbi del testo con avere. Participi irregolari: dipinto, scoperto, scritto. «Firenze mi ha condannato»: il soggetto è Firenze. || andare und nascere mit essere (sono nato, sono andato), die anderen Verben im Text mit avere. Unregelmäßig: dipinto, scoperto, scritto. Bei „Firenze mi ha condannato“ ist Florenz das Subjekt.
 
 %übung schwer | Indovina chi sono!
 #text Quattro grandi italiani (da Wikipedia, adattato)

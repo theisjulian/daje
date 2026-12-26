@@ -81,7 +81,11 @@
      "acceptedAnswers": [
       "Ti"
      ],
-     "modelAnswer": "Ti do il libro."
+     "modelAnswer": "Ti do il libro.",
+     "reject": [
+      "a te"
+     ],
+     "hint": "ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome"
     },
     {
      "id": "s4",
@@ -89,7 +93,11 @@
      "acceptedAnswers": [
       "ci"
      ],
-     "modelAnswer": "La prof ci dà i compiti."
+     "modelAnswer": "La prof ci dà i compiti.",
+     "reject": [
+      "a noi"
+     ],
+     "hint": "ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome"
     },
     {
      "id": "s5",
@@ -97,7 +105,11 @@
      "acceptedAnswers": [
       "Vi"
      ],
-     "modelAnswer": "Vi dico la verità."
+     "modelAnswer": "Vi dico la verità.",
+     "reject": [
+      "a voi"
+     ],
+     "hint": "ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome"
     },
     {
      "id": "s6",
@@ -127,7 +139,11 @@
      "acceptedAnswers": [
       "mi"
      ],
-     "modelAnswer": "Mamma mi dà un bacio."
+     "modelAnswer": "Mamma mi dà un bacio.",
+     "reject": [
+      "a me"
+     ],
+     "hint": "ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome"
     }
    ]
   }

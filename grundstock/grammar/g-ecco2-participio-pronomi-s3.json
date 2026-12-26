@@ -57,7 +57,11 @@
      "acceptedAnswers": [
       "L’ho cercata"
      ],
-     "modelAnswer": "L’ho cercata dappertutto."
+     "modelAnswer": "L’ho cercata dappertutto.",
+     "reject": [
+      "cercata la chiave"
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -65,7 +69,11 @@
      "acceptedAnswers": [
       "Li abbiamo pagati"
      ],
-     "modelAnswer": "Li abbiamo pagati online."
+     "modelAnswer": "Li abbiamo pagati online.",
+     "reject": [
+      "pagati i biglietti"
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -73,7 +81,11 @@
      "acceptedAnswers": [
       "Le ha mandate"
      ],
-     "modelAnswer": "Le ha mandate alla nonna."
+     "modelAnswer": "Le ha mandate alla nonna.",
+     "reject": [
+      "mandate le foto"
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -81,7 +93,11 @@
      "acceptedAnswers": [
       "Non l’ho capito"
      ],
-     "modelAnswer": "Non l’ho capito."
+     "modelAnswer": "Non l’ho capito.",
+     "reject": [
+      "capito il messaggio"
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -89,7 +105,11 @@
      "acceptedAnswers": [
       "L’hanno scelta"
      ],
-     "modelAnswer": "L’hanno scelta per la cena."
+     "modelAnswer": "L’hanno scelta per la cena.",
+     "reject": [
+      "scelta la trattoria"
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s6",
@@ -97,7 +117,11 @@
      "acceptedAnswers": [
       "Le ho spedite"
      ],
-     "modelAnswer": "Le ho spedite stamattina."
+     "modelAnswer": "Le ho spedite stamattina.",
+     "reject": [
+      "spedite le mail"
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -105,7 +129,11 @@
      "acceptedAnswers": [
       "Li abbiamo fotografati"
      ],
-     "modelAnswer": "Li abbiamo fotografati."
+     "modelAnswer": "Li abbiamo fotografati.",
+     "reject": [
+      "fotografati i gladiatori"
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -113,7 +141,11 @@
      "acceptedAnswers": [
       "Ne ho spedite tre"
      ],
-     "modelAnswer": "Ne ho spedite tre."
+     "modelAnswer": "Ne ho spedite tre.",
+     "reject": [
+      "tre cartoline"
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s9",
@@ -121,7 +153,11 @@
      "acceptedAnswers": [
       "Ne ha mangiata"
      ],
-     "modelAnswer": "Ne ha mangiata solo una."
+     "modelAnswer": "Ne ha mangiata solo una.",
+     "reject": [
+      "una pizza"
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }

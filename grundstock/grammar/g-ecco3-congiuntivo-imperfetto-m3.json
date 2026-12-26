@@ -99,7 +99,11 @@
      "acceptedAnswers": [
       "mio fratello dicesse la verità"
      ],
-     "modelAnswer": "Vorrei che mio fratello dicesse la verità."
+     "modelAnswer": "Vorrei che mio fratello dicesse la verità.",
+     "reject": [
+      "il mio fratello"
+     ],
+     "hint": "un solo parente: senza articolo"
     },
     {
      "id": "s7",
