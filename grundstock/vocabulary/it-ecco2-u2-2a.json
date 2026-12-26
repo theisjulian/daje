@@ -73,6 +73,9 @@
     "vergangen",
     "vorig"
    ],
+   "acceptedTranslations": [
+    "letzte(r, s)"
+   ],
    "definition": "Appena passato.",
    "example": "La settimana scorsa ho giocato a calcio."
   },
@@ -81,6 +84,10 @@
    "target": "informare",
    "translations": [
     "informieren"
+   ],
+   "acceptedTranslations": [
+    "benachrichtigen",
+    "Bescheid geben"
    ],
    "definition": "Dare notizie a qualcuno.",
    "example": "Informo i miei genitori del voto.",
@@ -102,6 +109,10 @@
     "abgeben",
     "übergeben"
    ],
+   "acceptedTranslations": [
+    "überreichen",
+    "aushändigen"
+   ],
    "definition": "Dare nelle mani di qualcuno.",
    "example": "Consegno il compito all’insegnante."
   },
@@ -110,6 +121,10 @@
    "target": "permettere, permesso",
    "translations": [
     "erlauben"
+   ],
+   "acceptedTranslations": [
+    "gestatten",
+    "zulassen"
    ],
    "definition": "Lasciar fare.",
    "example": "Mamma non mi permette di uscire.",
@@ -151,6 +166,10 @@
    "translations": [
     "derartig"
    ],
+   "acceptedTranslations": [
+    "dieser Art",
+    "solche(r, s)"
+   ],
    "definition": "Di quel tipo.",
    "example": "Non voglio una cosa del genere.",
    "related": "L genus"
@@ -160,6 +179,9 @@
    "target": "evitare",
    "translations": [
     "vermeiden"
+   ],
+   "acceptedTranslations": [
+    "meiden"
    ],
    "definition": "Cercare di non incontrare un problema.",
    "example": "Evito il traffico.",
@@ -247,6 +269,10 @@
    "translations": [
     "wenn"
    ],
+   "acceptedTranslations": [
+    "falls",
+    "ob"
+   ],
    "definition": "Parola che introduce una condizione.",
    "example": "Se piove, resto a casa.",
    "related": "F si"
@@ -272,6 +298,11 @@
    "translations": [
     "scheinen"
    ],
+   "acceptedTranslations": [
+    "aussehen",
+    "wirken",
+    "erscheinen"
+   ],
    "definition": "Dare l’impressione di essere.",
    "example": "Sembri stanco."
   },
@@ -290,6 +321,11 @@
    "translations": [
     "selbst"
    ],
+   "acceptedTranslations": [
+    "gleiche(r, s)",
+    "derselbe",
+    "der gleiche"
+   ],
    "definition": "Proprio lui o lei, in persona; rafforza un nome o un pronome.",
    "example": "Il preside stesso parla con i genitori."
   },
@@ -299,6 +335,10 @@
    "translations": [
     "daraufhin",
     "später"
+   ],
+   "acceptedTranslations": [
+    "danach",
+    "anschließend"
    ],
    "definition": "Dopo, successivamente.",
    "example": "In seguito ho capito tutto."
@@ -329,6 +369,9 @@
    "translations": [
     "die Situation"
    ],
+   "acceptedTranslations": [
+    "die Lage"
+   ],
    "definition": "Come stanno le cose in un momento.",
    "example": "La situazione è difficile.",
    "grammar": {
@@ -348,6 +391,9 @@
     "notwendig",
     "nötig"
    ],
+   "acceptedTranslations": [
+    "erforderlich"
+   ],
    "definition": "Che serve assolutamente.",
    "example": "È necessario studiare.",
    "related": "E necessary; F nécessaire; L necessarius"
@@ -357,6 +403,9 @@
    "target": "vietare",
    "translations": [
     "verbieten"
+   ],
+   "acceptedTranslations": [
+    "untersagen"
    ],
    "definition": "Non permettere.",
    "example": "La scuola vieta l’uso del telefono in classe.",
@@ -387,6 +436,9 @@
    "target": "inevitabile",
    "translations": [
     "unvermeidbar"
+   ],
+   "acceptedTranslations": [
+    "unvermeidlich"
    ],
    "definition": "Che deve succedere per forza.",
    "example": "È un problema inevitabile."
@@ -453,6 +505,10 @@
    "translations": [
     "dumm"
    ],
+   "acceptedTranslations": [
+    "blöd",
+    "doof"
+   ],
    "definition": "Poco intelligente.",
    "example": "È un’idea stupida.",
    "related": "E stupid; F stupide"
@@ -472,6 +528,9 @@
    "translations": [
     "wahr",
     "echt"
+   ],
+   "acceptedTranslations": [
+    "richtig"
    ],
    "definition": "Conforme alla realtà.",
    "example": "È una storia vera.",
@@ -520,6 +579,10 @@
     "drinnen",
     "hinein"
    ],
+   "acceptedTranslations": [
+    "im Inneren",
+    "drin"
+   ],
    "definition": "All’interno di un luogo.",
    "example": "Il gatto è dentro casa.",
    "antonyms": "fuori",
@@ -567,6 +630,9 @@
     "die Folge",
     "die Konsequenz",
     "das Nachspiel"
+   ],
+   "acceptedTranslations": [
+    "die Auswirkung"
    ],
    "definition": "Effetto di un’azione.",
    "example": "La conseguenza è una nota.",

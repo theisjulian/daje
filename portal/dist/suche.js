@@ -63,11 +63,12 @@ const dajeSuche = (() => {
     [['reflexiv', 'rückbezüglich', 'pronominal', 'reflexives Verb', 'Reflexivverb', 'Reflexivpronomen'], ['i verbi riflessivi', 'mi sono alzato', 'verbi riflessivi', 'farcela']],
     [['unpersönlich', 'man', 'Man-Form'], ['qui si mangia', 'si impersonale']],
     [['gefallen', 'mögen', 'piacere'], ['(non) mi piace']],
-    [['es gibt', 'da ist', 'da sind'], ['c’è e ci sono']],
+    [['es gibt', 'da ist', 'da sind', 'c’è', 'ci sono'], ['c’è e ci sono']],
     [['Kausativ', 'veranlassen'], ['fare e lasciare']],
     [['Verb mit Infinitiv', 'Verb mit Präposition'], ['cominciare a']],
     // Artikel, Nomen, Adjektiv, Adverb
     [['Artikel', 'Begleiter'], ['l’articolo determinativo', 'l’articolo indeterminativo', 'il plurale: articolo', 'l’articolo partitivo', 'tutto + articolo', 'le preposizioni articolate', 'articoli']],
+    [['Artikel vor Vokal', 'Vokal'], ['l’articolo determinativo singolare', 'l’articolo determinativo', 'l’articolo indeterminativo']],
     [['bestimmter Artikel', 'definiter Artikel', 'articolo determinativo'], ['l’articolo determinativo', 'il plurale: articolo', 'ripasso: articoli']],
     [['unbestimmter Artikel', 'indefiniter Artikel', 'articolo indeterminativo'], ['l’articolo indeterminativo', 'ripasso: articoli']],
     [['Teilungsartikel', 'Partitiv', 'partitive'], ['l’articolo partitivo', 'qualche e alcuni', 'le quantità']],
@@ -75,6 +76,7 @@ const dajeSuche = (() => {
     [['Nomen', 'Substantiv', 'Hauptwort', 'Genus', 'Geschlecht'], ['il plurale: articolo e nome', 'l’articolo determinativo', 'l’articolo indeterminativo']],
     [['Adjektiv', 'Eigenschaftswort'], ['gli aggettivi e la loro posizione', 'bello e la posizione', 'gli aggettivi', 'aggettivi, avverbi', 'bellissimo', 'articoli e accordo degli aggettivi']],
     [['Angleichung', 'Übereinstimmung', 'Kongruenz', 'accordo', 'concordanza'], ['l’accordo del participio', 'gli aggettivi e la loro posizione', 'ripasso: articoli e accordo', 'il passato prossimo con essere', 'accordo']],
+    [['noch nicht', 'schon', 'bereits', 'schon einmal'], ['già e']],
     [['Adverb', 'Umstandswort'], ['aggettivi, avverbi', 'confrontare con gli avverbi', 'già e', 'molto, poco', 'buono e bene']],
     [['Steigerung', 'Komparativ', 'Vergleich', 'comparativo'], ['il comparativo', 'confrontare con gli avverbi', 'il superlativo relativo', 'il superlativo assoluto', 'descrivere e confrontare']],
     [['Superlativ'], ['il superlativo relativo', 'il superlativo assoluto', 'bellissimo']],
@@ -108,6 +110,7 @@ const dajeSuche = (() => {
     [['Uhrzeit', 'Uhr', 'Wochentag'], ['l’ora e i giorni']],
     [['Datum', 'Jahreszahl', 'Monat'], ['la data', 'date e anni']],
     [['Zahl', 'Grundzahl', 'Zahlwort', 'Kardinalzahl'], ['numeri e quantità', 'i numeri oltre cento', 'una decina', 'gli ordinali']],
+    [['Zahlen bis 100', 'Zahlen bis 20'], ['numeri e quantità']],
     [['Ordnungszahl', 'Ordinalzahl'], ['gli ordinali']],
     [['Farbe', 'Farbadjektiv'], ['i colori']],
     [['Wortbildung', 'Vorsilbe', 'Nachsilbe', 'Suffix', 'Präfix'], ['aggettivi, avverbi e formazione', 'riconoscere la formazione', 'cameretta', 'cambiamento', 'un gattino', 'lessico, sinonimi']],
@@ -145,7 +148,7 @@ const dajeSuche = (() => {
     [['Freizeit', 'Hobby'], ['tempo libero']],
     [['Arbeit', 'Beruf', 'Berufswelt'], ['lavoro']],
     [['Umwelt', 'Nachhaltigkeit', 'Klima'], ['sostenibilita']],
-    [['Migration', 'Auswanderung', 'Einwanderung'], ['emigrazione', 'estero']],
+    [['Migration', 'Emigration', 'Auswanderung', 'Einwanderung'], ['emigrazione', 'estero']],
     [['Internet', 'soziale Medien', 'Medien'], ['online', 'media', 'digitale']],
     [['Weihnachten'], ['natale']],
     [['Fest', 'Feste', 'Feiertag'], ['feste', 'tradizioni']],
@@ -161,10 +164,17 @@ const dajeSuche = (() => {
   ];
 
   /* Wörter, die nichts eingrenzen („Perfekt mit essere“, „Imperfekt oder Perfekt“) */
-  const FUELL = new Set('oder und mit auf der die das den dem des ein eine einen einem einer eines fur bei zum zur vom von nach im am zu ohne als uber'.split(' '));
+  const FUELL = new Set('oder und mit auf der die das den dem des ein eine einen einem einer eines fur bei zum zur vom von nach im am zu ohne als uber bis'.split(' '));
   const ohneUmlaut = w => w.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
-  // Wörter eines Textes; Satzzeichen trennen („si-Satz“, „l’ora“, „stare + gerundio“), „e“ zählt nicht („Ci e ne“)
-  const woerter = s => norm(s).split(/[^\p{L}\p{N}]+/u).filter(w => w && w !== 'e');
+  /* Wörter eines Textes; Satzzeichen trennen („si-Satz“, „l’ora“, „stare + gerundio“), „e“ zählt nicht („Ci e ne“).
+     Build 46 (N45-03): Mit „è“ verkürzte Wörter sind EIN Wort: „c’è“, „c'e“, „c e“ → ce, „dov’è“ → dove. Vorher blieb von „c’è“ nur „c“. */
+  const woerter = s =>
+    norm(s)
+      .replace(/(^|[^\p{L}])c ?'? ?e(?!\p{L})/gu, '$1ce')
+      .replace(/(^|[^\p{L}])cos'e(?!\p{L})/gu, '$1cosa')
+      .replace(/(^|[^\p{L}])(\p{L}{1,4})'e(?!\p{L})/gu, '$1$2e')
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(w => w && w !== 'e');
   /* Grobe Grundform: Mehrzahl und Beugung ab, mindestens vier Buchstaben bleiben („Modalverben“ → modalverb) */
   const stamm = w => {
     const e = w.length > 4 && /^(.{4,}?)(?:ien|ie|ern|em|en|er|es|e|n|s)$/.exec(w);
@@ -365,7 +375,7 @@ const dajeSuche = (() => {
   // Bereiche und Seiten: Stichwörter → Ziel (vorhandene Knöpfe/Handler)
   const AREAS = [
     { t: 'Verben', s: 'Alle Zeiten üben, gestaffelt nach Lernjahr', i: 'verben', a: 'data-nav="verben"', k: 'verben verb konjugation konjugieren verbtabelle zeiten zeitformen verbformen coniugazione verbi' },
-    { t: 'Zahlen, Uhrzeit, Datum', s: 'Hören, lesen, schreiben', i: 'zahlen', a: 'data-nav="zahlen"', k: 'zahlen uhrzeit datum numeri ora wie spät' },
+    { t: 'Zahlen, Uhrzeit, Datum', s: 'Hören, lesen, schreiben', i: 'zahlen', a: 'data-nav="zahlen"', k: 'zahlen uhrzeit datum numeri ora wie spät 20 100 1000' },
     { t: 'Neu würfeln', s: 'Artikel, Plural, Endungen mit immer neuen Wörtern', i: 'wuerfeln', a: 'data-nav="wuerfeln"', k: 'wurfeln würfeln artikel plural endungen' },
     { t: 'Wortschatz', s: 'Vokabeln nach Lernjahr und Lektion', i: 'vokabeln', a: 'data-nav="vokabeln"', k: 'wortschatz vokabeln wörter wortliste lehrbuch buch lektion unita vocaboli lessico vokabeltest wortschatztest wörtertest vokabelabfrage test abfragen' },
     { t: 'Wörter nachschlagen', s: 'In allen Listen suchen', i: 'vokabeln', a: 'data-nav="wortschatz"', k: 'nachschlagen worterbuch wörterbuch ubersetzen übersetzen bedeutung' },
@@ -378,7 +388,7 @@ const dajeSuche = (() => {
     { t: 'Einstellungen', s: 'Schrift, Textgröße, Farbe, Sprache, Tagesziel', i: 'einstellungen', a: 'data-settings-open', k: 'einstellungen schrift schriftart schriftgrosse schriftgröße textgrosse textgröße grosser größer farbe farbwelt dunkel hell dark modus sprache oberflache oberfläche tagesziel darstellung anweisungen' },
     { t: 'Konto', s: 'Anmelden, Lernstand auf allen Geräten', i: 'account', a: 'data-acc-open', k: 'konto anmelden registrieren passwort abmelden login profil' },
     { t: 'Rechtliches und Quellen', s: 'Impressum, Datenschutz, Lizenzen, Bildnachweise', i: 'quellen', a: 'data-legal=""', k: 'quellen lizenzen lizenz impressum datenschutz bildnachweise urheber copyright rechtliches open source' },
-    { t: 'Unterrichtsmappe', s: 'Übungen sammeln, Arbeitsblatt und Lösung drucken', i: 'mappe', a: 'data-ws-open="1"', k: 'mappe unterrichtsmappe arbeitsblatt lösungsblatt drucken druck pdf word lösung lösungen stunde stundenplanung planen differenzierung differenzieren niveaus stufen beamer projektor schulaufgabe stegreifaufgabe extemporale ex wiederholung', teach: true },
+    { t: 'Unterrichtsmappe', s: 'Übungen sammeln, Arbeitsblatt und Lösung drucken', i: 'mappe', a: 'data-ws-open="1"', k: 'mappe unterrichtsmappe arbeitsblatt lösungsblatt drucken druck pdf word lösung lösungen stunde stundenplanung planen differenzierung differenzieren niveaus stufen beamer projektor schulaufgabe stegreifaufgabe extemporale ex klausur kurzarbeit klassenarbeit wiederholung', teach: true },
     { t: 'Vertretungsstunde', s: 'Blatt, Lösung und QR-Code', i: 'verlauf', a: 'data-ws-vertretung', k: 'vertretung vertretungsstunde vertreten', teach: true },
     { t: 'Mit Klasse teilen', s: 'Link und QR-Code für die Mappe', i: 'qr', a: 'data-ws-link', k: 'klasse starten klassenlink link qr qr-code teilen sitzung klassensitzung', teach: true },
     { t: 'Klassensitzungen', s: 'Wer arbeitet woran?', i: 'klassen', a: 'data-nav="klassen"', k: 'klassensitzungen sitzungen ergebnisse live klasse', teach: true },
@@ -435,8 +445,10 @@ const dajeSuche = (() => {
     const gramMore = topics.length > 10 ? `<button class="quiet su-more" data-su-gr="${esc(q)}">Alle ${topics.length} Themen in der Grammatik</button>` : '';
     // Wortschatz: Lektionen („Lektion 3“, „Unità 3“, „Klasse 9“ oder Titelwort) und einzelne Wörter
     const jahrVon = u => (u.grade ? u.grade - 7 : 0);
+    // Build 46 (N45-14): „Wörter Lektion 2 Klasse 9“ – das Wort „Wörter“ grenzt eine Lektion nicht ein
+    const u0 = a.jahre || a.lektion !== null ? { ...a, gruppen: a.gruppen.filter(g => !/^(wort|worter|wortschatz|vokabeln?|vocaboli|lessico)$/.test(g.wort)) } : a;
     const units = (it && typeof wsLektionen === 'function' ? wsLektionen() : [])
-      .filter(u => u && u.unit && (!a.jahre || a.jahre.includes(jahrVon(u))) && (a.lektion === null || lektionVon(u.unit) === a.lektion) && (a.gruppen.length ? passt(a, u.unit + ' ' + u.book) : a.jahre || a.lektion !== null))
+      .filter(u => u && u.unit && (!a.jahre || a.jahre.includes(jahrVon(u))) && (a.lektion === null || lektionVon(u.unit) === a.lektion) && (u0.gruppen.length ? passt(u0, u.unit + ' ' + u.book) : a.jahre || a.lektion !== null))
       .map((u, i) => [u, i])
       .sort(([x, i], [y, j]) => (jahrVon(y) === lj) - (jahrVon(x) === lj) || i - j)
       .map(([u]) => u);

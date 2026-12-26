@@ -32,6 +32,9 @@
    "translations": [
     "teilnehmen an"
    ],
+   "acceptedTranslations": [
+    "mitmachen bei"
+   ],
    "definition": "Prendere parte a un’attività.",
    "example": "Partecipo a un corso di teatro.",
    "related": "E to participate"
@@ -41,6 +44,9 @@
    "target": "la discussione",
    "translations": [
     "die Diskussion"
+   ],
+   "acceptedTranslations": [
+    "die Auseinandersetzung"
    ],
    "definition": "Conversazione con opinioni diverse.",
    "example": "La discussione è molto animata.",
@@ -97,6 +103,9 @@
    "target": "sociale",
    "translations": [
     "sozial"
+   ],
+   "acceptedTranslations": [
+    "gesellschaftlich"
    ],
    "definition": "Che riguarda la società.",
    "example": "È un progetto sociale."
@@ -158,6 +167,9 @@
    "translations": [
     "präsentieren"
    ],
+   "acceptedTranslations": [
+    "vorstellen"
+   ],
    "definition": "Far conoscere o mostrare.",
    "example": "Presento il mio lavoro alla classe."
   },
@@ -176,6 +188,9 @@
    "target": "disposto/-a a + inf.",
    "translations": [
     "bereit (etw. zu tun)"
+   ],
+   "acceptedTranslations": [
+    "bereit sein (etw. zu tun)"
    ],
    "definition": "Pronto a fare qualcosa.",
    "example": "Sono disposto ad aiutarti.",
@@ -226,6 +241,10 @@
    "target": "l’immigrato/-a",
    "translations": [
     "der/die Einwanderer/-in"
+   ],
+   "acceptedTranslations": [
+    "der/die Immigrant/in",
+    "der/die Zuwanderer/in"
    ],
    "definition": "Persona che arriva in un paese per viverci.",
    "example": "Gli immigrati cercano lavoro.",
@@ -311,6 +330,10 @@
    "translations": [
     "teilweise"
    ],
+   "acceptedTranslations": [
+    "zum Teil",
+    "teils"
+   ],
    "definition": "Non del tutto.",
    "example": "Sono d’accordo in parte."
   },
@@ -334,6 +357,9 @@
    "translations": [
     "erfordern",
     "verlangen"
+   ],
+   "acceptedTranslations": [
+    "benötigen"
    ],
    "definition": "Avere bisogno di qualcosa; anche domandare con forza.",
    "example": "Questo lavoro richiede tempo.",
@@ -408,6 +434,9 @@
     "ansonsten",
     "sonst"
    ],
+   "acceptedTranslations": [
+    "andernfalls"
+   ],
    "definition": "Se no, in caso contrario.",
    "example": "Sbrigati, altrimenti perdi il treno."
   },
@@ -429,6 +458,9 @@
    "translations": [
     "sinnvoll"
    ],
+   "acceptedTranslations": [
+    "vernünftig"
+   ],
    "definition": "Ragionevole, che ha senso.",
    "example": "È una proposta sensata.",
    "related": "F sensé"
@@ -447,6 +479,11 @@
    "target": "raccogliere (raccolgo), raccolto",
    "translations": [
     "(auf-/ein-)sammeln"
+   ],
+   "acceptedTranslations": [
+    "pflücken",
+    "ernten",
+    "aufheben"
    ],
    "definition": "Prendere qualcosa da terra o da più posti.",
    "example": "Raccolgo le mele nel frutteto.",
@@ -512,6 +549,9 @@
    "translations": [
     "bezweifeln"
    ],
+   "acceptedTranslations": [
+    "zweifeln"
+   ],
    "definition": "Non essere sicuri.",
    "example": "Dubito che arrivi in tempo.",
    "related": "E to doubt; F douter; L dubitare"
@@ -521,6 +561,9 @@
    "target": "valere (valgo), valso",
    "translations": [
     "gelten"
+   ],
+   "acceptedTranslations": [
+    "wert sein"
    ],
    "definition": "Essere valido; anche avere un certo valore.",
    "example": "Questa regola vale per tutti.",
@@ -535,6 +578,9 @@
    "target": "la gente",
    "translations": [
     "die Leute"
+   ],
+   "acceptedTranslations": [
+    "die Menschen"
    ],
    "definition": "Insieme di persone.",
    "example": "C’è molta gente in piazza.",
@@ -565,6 +611,10 @@
    "translations": [
     "meinen",
     "beabsichtigen etw. zu tun"
+   ],
+   "acceptedTranslations": [
+    "vorhaben",
+    "verstehen"
    ],
    "definition": "Voler dire, avere in mente.",
    "example": "Che cosa intendi con questo?",

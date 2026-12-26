@@ -105,6 +105,9 @@
     "die Wohnung",
     "die Ferienwohnung"
    ],
+   "acceptedTranslations": [
+    "das Apartment"
+   ],
    "definition": "Casa in un palazzo.",
    "example": "Affitto un appartamento.",
    "grammar": {
@@ -214,6 +217,9 @@
    "translations": [
     "das Zimmer"
    ],
+   "acceptedTranslations": [
+    "der Raum"
+   ],
    "definition": "Parte di un appartamento.",
    "example": "La mia stanza è grande.",
    "grammar": {
@@ -298,6 +304,11 @@
    "target": "la piscina",
    "translations": [
     "der Pool"
+   ],
+   "acceptedTranslations": [
+    "das Freibad",
+    "das Hallenbad",
+    "das Schwimmbecken"
    ],
    "definition": "Grande vasca per nuotare.",
    "example": "D’estate vado in piscina.",

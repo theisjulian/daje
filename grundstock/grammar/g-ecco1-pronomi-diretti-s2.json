@@ -62,7 +62,8 @@
      "modelAnswer": "Lo compro.",
      "reject": [
       "pane"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -73,7 +74,8 @@
      "modelAnswer": "La prendo.",
      "reject": [
       "mozzarella"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -84,7 +86,8 @@
      "modelAnswer": "Li mangiamo.",
      "reject": [
       "biscotti"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -95,7 +98,8 @@
      "modelAnswer": "Sara le prova.",
      "reject": [
       "scarpe"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -106,7 +110,8 @@
      "modelAnswer": "Non lo vedo.",
      "reject": [
       "Marco"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s6",
@@ -117,7 +122,8 @@
      "modelAnswer": "Le chiamiamo.",
      "reject": [
       "nonne"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -127,9 +133,11 @@
       "L’aspetto"
      ],
      "modelAnswer": "L’aspetto.",
+     "elision": "la",
      "reject": [
       "Giulia"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -140,7 +148,8 @@
      "modelAnswer": "Li invitate?",
      "reject": [
       "amici"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }

@@ -1041,18 +1041,17 @@ function scHintHTML(it, chk, lang) {
   if (chk.tooLong) return '<p class="sc-hint"><b>Achte auf:</b> <span>Zu lang – bitte nur eine Lösung.</span></p>';
   if (chk.stuffed) return '<p class="sc-hint"><b>Achte auf:</b> <span>Bitte nur eine Lösung – mehrere Möglichkeiten zählen nicht.</span></p>';
   if (!chk.reject && !chk.missing) return '';
-  // Build 15 (L15-01): Der Tipp nennt eine Regel. Er erscheint nur, wenn genau sie verletzt ist – bei einem verbotenen
-  // Wort nur, wenn der Tipp dieses Wort nennt („domani → il giorno dopo“), bei einem fehlenden Pflichtteil nur, wenn der
-  // Tipp diesen Teil nennt bzw. (Agens „da …“) von „da“ spricht. Sonst die neutrale, genaue Angabe.
+  // Build 46 (N45-02): Jede Sperre zeigt ihren Tipp (rejectHints, sonst hint des Satzes). Build 15 (L15-01): bei einem fehlenden
+  // Pflichtteil nur, wenn der Tipp diesen Teil nennt bzw. (Agens „da …“) von „da“ spricht. Sonst die neutrale, genaue Angabe.
   const bareW = s => String(s || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, "'");
   const nennt = w => new RegExp('(^|[^\\p{L}])' + bareW(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^\\p{L}]|$)', 'u').test(bareW(it.hint));
   const teil = chk.missingPart ? String(chk.missingPart).split('|').map(t => t.trim()) : [];
   const agens = teil.some(t => /^(da|dal|dallo|dalla|dall|dai|dagli|dalle)\b/i.test(bareW(t)));
-  const tippPasst = !!it.hint && (chk.reject ? nennt(chk.reject) : teil.some(nennt) || (agens && nennt('da')));
-  const was = tippPasst
-    ? `<span lang="${esc(lang)}">${rich(it.hint)}</span>`
+  const tipp = chk.reject ? it.rejectHints?.[chk.reject] || it.hint : it.hint && (teil.some(nennt) || (agens && nennt('da'))) ? it.hint : '';
+  const was = tipp
+    ? `<span lang="${esc(lang)}">${rich(tipp)}</span>`
     : chk.reject
-      ? `<span lang="${esc(lang)}">«${esc(chk.reject)}»</span> <span>passt im umgeformten Satz nicht mehr.</span>`
+      ? `<span lang="${esc(lang)}">«${esc(chk.reject)}»</span> <span>passt hier nicht.</span>`
       : teil.length && !agens
         ? `<span lang="${esc(lang)}">«${esc(teil[0])}»</span> <span>gehört auch in den Satz.</span>`
         : '<span>Ein Teil der Umformung fehlt noch.</span>';

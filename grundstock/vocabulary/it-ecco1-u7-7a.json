@@ -99,6 +99,9 @@
    "translations": [
     "aufwachen"
    ],
+   "acceptedTranslations": [
+    "wach werden"
+   ],
    "definition": "Smettere di dormire.",
    "example": "Durante le vacanze Filippo si sveglia tardi."
   },
@@ -154,6 +157,9 @@
    "translations": [
     "die Pause"
    ],
+   "acceptedTranslations": [
+    "die Unterbrechung"
+   ],
    "definition": "Momento di riposo.",
    "example": "Sono stanca. Adesso faccio una pausa.",
    "grammar": {
@@ -171,6 +177,9 @@
    "target": "riposarsi",
    "translations": [
     "sich ausruhen"
+   ],
+   "acceptedTranslations": [
+    "sich erholen"
    ],
    "definition": "Fermarsi per recuperare le energie.",
    "example": "Dopo il lavoro mi riposo.",
@@ -228,7 +237,8 @@
     "erhalten"
    ],
    "acceptedTranslations": [
-    "bekommen"
+    "bekommen",
+    "kriegen"
    ],
    "definition": "Ottenere qualcosa che viene mandato.",
    "example": "Anna riceve un messaggio da Leo.",
@@ -267,6 +277,10 @@
    "target": "la chiamata",
    "translations": [
     "der Anruf"
+   ],
+   "acceptedTranslations": [
+    "das Telefonat",
+    "das Telefongespräch"
    ],
    "definition": "Telefonata.",
    "example": "Aspetto una chiamata importante.",
@@ -308,6 +322,9 @@
    "target": "trovarsi",
    "translations": [
     "sich befinden"
+   ],
+   "acceptedTranslations": [
+    "liegen"
    ],
    "definition": "Essere in un luogo.",
    "example": "La Mole Antonelliana si trova a Torino."
@@ -462,6 +479,9 @@
    "translations": [
     "das Tretboot"
    ],
+   "acceptedTranslations": [
+    "das Pedalo"
+   ],
    "definition": "Piccola barca che si muove con la forza delle gambe; si noleggia in spiaggia.",
    "example": "In spiaggia abbiamo preso un pedalò.",
    "usage": "pl. i pedalò",
@@ -482,6 +502,9 @@
     "sich vergnügen",
     "Spaß haben"
    ],
+   "acceptedTranslations": [
+    "sich amüsieren"
+   ],
    "definition": "Passare un tempo piacevole.",
    "example": "Mi diverto con gli amici."
   },
@@ -490,6 +513,9 @@
    "target": "fare male",
    "translations": [
     "wehtun"
+   ],
+   "acceptedTranslations": [
+    "schmerzen"
    ],
    "definition": "Provocare dolore.",
    "example": "Sono caduta. Mi fa male il piede.",
@@ -519,6 +545,10 @@
    "translations": [
     "eklig sein",
     "abscheulich sein"
+   ],
+   "acceptedTranslations": [
+    "ekelhaft sein",
+    "widerlich sein"
    ],
    "definition": "Essere disgustoso.",
    "example": "Il caffè non è abbastanza caldo. Così fa schifo!",
@@ -623,6 +653,10 @@
     "jammern",
     "sich beschweren"
    ],
+   "acceptedTranslations": [
+    "klagen",
+    "sich beklagen"
+   ],
    "definition": "Dire che qualcosa non va.",
    "example": "A Leo fa male la schiena. Si lamenta tutto il tempo."
   },
@@ -633,6 +667,10 @@
     "schlimm",
     "schwerwiegend"
    ],
+   "acceptedTranslations": [
+    "ernst",
+    "schwer"
+   ],
    "definition": "Molto serio.",
    "example": "È un problema grave.",
    "related": "F grave; L gravis/-e"
@@ -642,6 +680,9 @@
    "target": "il mal di testa",
    "translations": [
     "die Kopfschmerzen"
+   ],
+   "acceptedTranslations": [
+    "das Kopfweh"
    ],
    "definition": "Dolore al capo.",
    "example": "Ho studiato troppo: ho mal di testa.",
@@ -662,6 +703,10 @@
    "translations": [
     "schließen",
     "hier: aufhören"
+   ],
+   "acceptedTranslations": [
+    "zumachen",
+    "zusperren"
    ],
    "definition": "Contrario di aprire.",
    "example": "Chiudo la finestra.",

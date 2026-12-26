@@ -90,6 +90,9 @@
    "translations": [
     "andere(r, s)"
    ],
+   "acceptedTranslations": [
+    "weitere(r, s)"
+   ],
    "definition": "Diverso da quello già detto.",
    "example": "Voglio un altro gelato.",
    "related": "F autre; L alter"
@@ -147,6 +150,12 @@
     "weggehen/-fahren",
     "abreisen"
    ],
+   "acceptedTranslations": [
+    "losfahren",
+    "losgehen",
+    "aufbrechen",
+    "abfahren"
+   ],
    "definition": "Lasciare un luogo per andare in un altro.",
    "example": "Parto da casa alle sette.",
    "related": "F partir",
@@ -160,7 +169,9 @@
     "rennen"
    ],
    "acceptedTranslations": [
-    "laufen"
+    "laufen",
+    "sich beeilen",
+    "schnell laufen"
    ],
    "definition": "Muoversi molto velocemente a piedi.",
    "example": "Sei in ritardo. Corri un po’!",
@@ -172,6 +183,10 @@
    "translations": [
     "der Platz",
     "der Ort"
+   ],
+   "acceptedTranslations": [
+    "die Stelle",
+    "der Sitzplatz"
    ],
    "definition": "Luogo dove ci si siede o dove si trova qualcosa.",
    "example": "Il corridoio è il mio posto preferito.",
@@ -192,6 +207,9 @@
    "translations": [
     "nervös"
    ],
+   "acceptedTranslations": [
+    "aufgeregt"
+   ],
    "definition": "Agitato, che non sta tranquillo.",
    "example": "Sono nervoso prima dell’esame."
   },
@@ -201,6 +219,9 @@
    "translations": [
     "die Abfrage",
     "die mündliche Prüfung"
+   ],
+   "acceptedTranslations": [
+    "das Abfragen"
    ],
    "definition": "Verifica orale a scuola.",
    "example": "Leo è nervoso per l’interrogazione.",
@@ -241,6 +262,9 @@
    "translations": [
     "denken"
    ],
+   "acceptedTranslations": [
+    "nachdenken"
+   ],
    "definition": "Usare la mente per riflettere.",
    "example": "Penso spesso alle vacanze.",
    "related": "F penser"
@@ -250,6 +274,9 @@
    "target": "spiegare (-ghi-)",
    "translations": [
     "erklären"
+   ],
+   "acceptedTranslations": [
+    "erläutern"
    ],
    "definition": "Far capire qualcosa a qualcuno.",
    "example": "Il prof non spiega bene. Non capisco i compiti.",
@@ -294,6 +321,11 @@
    "target": "la sciocchezza",
    "translations": [
     "der Blödsinn"
+   ],
+   "acceptedTranslations": [
+    "die Dummheit",
+    "der Unsinn",
+    "der Quatsch"
    ],
    "definition": "Cosa stupida o senza importanza.",
    "example": "Non dire sciocchezze!",
@@ -371,6 +403,10 @@
    "translations": [
     "zurückgeben"
    ],
+   "acceptedTranslations": [
+    "wiedergeben",
+    "zurückbringen"
+   ],
    "definition": "Dare indietro una cosa che si è avuta.",
    "example": "Il prof restituisce i compiti.",
    "acceptedAnswers": [
@@ -403,6 +439,10 @@
    "translations": [
     "die interaktive Tafel",
     "das Whiteboard"
+   ],
+   "acceptedTranslations": [
+    "das Smartboard",
+    "das interaktive Whiteboard"
    ],
    "tags": [
     "fakultativ"
@@ -448,6 +488,9 @@
    "translations": [
     "hingegen",
     "dagegen"
+   ],
+   "acceptedTranslations": [
+    "stattdessen"
    ],
    "definition": "Parola che esprime una differenza.",
    "example": "Mi piace l’arte. La storia invece non mi piace.",
@@ -541,6 +584,11 @@
     "beenden",
     "enden"
    ],
+   "acceptedTranslations": [
+    "aufhören",
+    "fertig machen",
+    "zu Ende gehen"
+   ],
    "definition": "Arrivare alla fine di qualcosa.",
    "example": "La scuola finisce all’una.",
    "antonyms": "cominciare",
@@ -585,6 +633,9 @@
    "translations": [
     "das Referat"
    ],
+   "acceptedTranslations": [
+    "der Vortrag"
+   ],
    "definition": "Testo o discorso su un argomento studiato.",
    "example": "I ragazzi ascoltano la relazione di Giorgia.",
    "grammar": {
@@ -602,6 +653,9 @@
    "target": "l’esercizio",
    "translations": [
     "die Übung"
+   ],
+   "acceptedTranslations": [
+    "die Aufgabe"
    ],
    "definition": "Lavoro per imparare e allenarsi.",
    "example": "Faccio un esercizio di grammatica.",

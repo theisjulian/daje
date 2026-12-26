@@ -33,6 +33,10 @@
     "damals",
     "dann"
    ],
+   "acceptedTranslations": [
+    "nun",
+    "na dann"
+   ],
    "definition": "In quel tempo del passato.",
    "example": "Allora non c’erano i telefonini.",
    "related": "F alors"
@@ -44,6 +48,9 @@
     "anders",
     "verschieden"
    ],
+   "acceptedTranslations": [
+    "unterschiedlich"
+   ],
    "definition": "Che non è uguale.",
    "example": "I miei gusti sono diversi dai tuoi.",
    "related": "L diversus"
@@ -54,6 +61,9 @@
    "translations": [
     "leben",
     "erleben"
+   ],
+   "acceptedTranslations": [
+    "wohnen"
    ],
    "definition": "Abitare o passare la propria vita in un posto.",
    "example": "Vivo a Monaco.",
@@ -68,6 +78,9 @@
     "das Dorf",
     "der Ort",
     "das Land"
+   ],
+   "acceptedTranslations": [
+    "die Ortschaft"
    ],
    "definition": "Piccolo centro abitato; anche una nazione.",
    "example": "Il mio paese è piccolo.",
@@ -104,6 +117,9 @@
    "target": "quanto",
    "translations": [
     "wie (sehr)"
+   ],
+   "acceptedTranslations": [
+    "wie viel"
    ],
    "definition": "Parola per esprimere intensità.",
    "example": "Quanto sei gentile!",
@@ -155,6 +171,9 @@
    "translations": [
     "anstrengend",
     "mühsam"
+   ],
+   "acceptedTranslations": [
+    "ermüdend"
    ],
    "definition": "Che richiede molto sforzo.",
    "example": "Il lavoro è faticoso.",
@@ -261,6 +280,10 @@
    "translations": [
     "sich treffen"
    ],
+   "acceptedTranslations": [
+    "einander treffen",
+    "sich begegnen"
+   ],
    "definition": "Vedersi in un luogo.",
    "example": "Ci incontriamo davanti al cinema."
   },
@@ -289,6 +312,11 @@
    "translations": [
     "sich abstimmen",
     "sich einigen"
+   ],
+   "acceptedTranslations": [
+    "sich verständigen",
+    "etw. vereinbaren",
+    "sich absprechen"
    ],
    "definition": "Decidere insieme.",
    "example": "Ci mettiamo d’accordo sull’orario.",
@@ -329,6 +357,11 @@
    "translations": [
     "sicher",
     "gewiss"
+   ],
+   "acceptedTranslations": [
+    "natürlich",
+    "selbstverständlich",
+    "bestimmt"
    ],
    "definition": "Senza dubbio.",
    "example": "Certamente vengo!"
@@ -397,6 +430,9 @@
     "die Reihe",
     "die Schlange (beim Anstehen)"
    ],
+   "acceptedTranslations": [
+    "die Warteschlange"
+   ],
    "definition": "Fila di persone che aspettano.",
    "example": "C’è una lunga coda alla cassa.",
    "grammar": {
@@ -426,6 +462,9 @@
     "bequem",
     "komfortabel"
    ],
+   "acceptedTranslations": [
+    "gemütlich"
+   ],
    "definition": "Che dà agio e non stanca.",
    "example": "Il divano è molto comodo.",
    "related": "E comfortable; F confortable"
@@ -445,6 +484,9 @@
    "target": "la televisione",
    "translations": [
     "das Fernsehen"
+   ],
+   "acceptedTranslations": [
+    "der Fernseher"
    ],
    "definition": "Apparecchio e mezzo di comunicazione con immagini e suoni.",
    "example": "Guardo la televisione la sera.",
@@ -478,6 +520,9 @@
    "translations": [
     "eventuell",
     "vielleicht"
+   ],
+   "acceptedTranslations": [
+    "falls nötig"
    ],
    "definition": "Se per caso succede qualcosa.",
    "example": "Casomai chiamami."
@@ -522,6 +567,10 @@
     "der Scherz",
     "der Witz"
    ],
+   "acceptedTranslations": [
+    "der Spaß",
+    "der Streich"
+   ],
    "definition": "Cosa detta o fatta per ridere.",
    "example": "Era solo uno scherzo!",
    "grammar": {
@@ -540,6 +589,9 @@
    "translations": [
     "schnelllebig",
     "hektisch"
+   ],
+   "acceptedTranslations": [
+    "stressig"
    ],
    "definition": "Pieno di movimento e fretta.",
    "example": "La vita in città è frenetica."

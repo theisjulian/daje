@@ -51,6 +51,9 @@
    "translations": [
     "frisch"
    ],
+   "acceptedTranslations": [
+    "kühl"
+   ],
    "definition": "Un po’ freddo; appena preparato.",
    "example": "La neve è fresca.",
    "related": "E fresh; F frais, fraîche",
@@ -99,6 +102,10 @@
    "translations": [
     "nach"
    ],
+   "acceptedTranslations": [
+    "später",
+    "hinterher"
+   ],
    "definition": "In un momento successivo.",
    "example": "Dopo la scuola vado a casa."
   },
@@ -126,6 +133,9 @@
    "target": "aperto/-a",
    "translations": [
     "offen"
+   ],
+   "acceptedTranslations": [
+    "geöffnet"
    ],
    "definition": "Non chiuso.",
    "example": "La porta è aperta."
@@ -197,6 +207,10 @@
    "translations": [
     "vorbereiten"
    ],
+   "acceptedTranslations": [
+    "zubereiten",
+    "machen"
+   ],
    "definition": "Rendere pronto qualcosa.",
    "example": "Preparo la cena.",
    "related": "E to prepare; F préparer"
@@ -206,6 +220,9 @@
    "target": "la pista",
    "translations": [
     "die Piste"
+   ],
+   "acceptedTranslations": [
+    "die Skipiste"
    ],
    "definition": "Percorso per sciare, correre o pattinare.",
    "example": "In montagna ci sono le piste da sci.",
@@ -319,6 +336,10 @@
     "jedenfalls",
     "trotzdem"
    ],
+   "acceptedTranslations": [
+    "auf jeden Fall",
+    "sowieso"
+   ],
    "definition": "In ogni caso.",
    "example": "Comunque è stata una bella partita.",
    "usage": "avv."
@@ -328,6 +349,9 @@
    "target": "prossimo/-a",
    "translations": [
     "nächste(r, s)"
+   ],
+   "acceptedTranslations": [
+    "kommende(r, s)"
    ],
    "definition": "Quello che viene dopo.",
    "example": "Il prossimo treno parte alle otto.",
@@ -574,6 +598,10 @@
    "translations": [
     "notfalls"
    ],
+   "acceptedTranslations": [
+    "im Notfall",
+    "zur Not"
+   ],
    "definition": "Se non c’è altra soluzione.",
    "example": "Al limite possiamo andare domani.",
    "usage": "avv."
@@ -608,6 +636,11 @@
     "sicher",
     "natürlich"
    ],
+   "acceptedTranslations": [
+    "klar",
+    "selbstverständlich",
+    "gewiss"
+   ],
    "definition": "Sicuro, senza dubbio.",
    "example": "Vuoi venire anche tu? – Sì, certo!",
    "usage": "avv."
@@ -633,6 +666,10 @@
     "bringen",
     "mitbringen"
    ],
+   "acceptedTranslations": [
+    "mitnehmen",
+    "anhaben"
+   ],
    "definition": "Avere qualcosa con sé e spostarlo.",
    "example": "A scuola dobbiamo portare i libri.",
    "related": "F porter; L portare"
@@ -642,6 +679,9 @@
    "target": "assolutamente",
    "translations": [
     "absolut"
+   ],
+   "acceptedTranslations": [
+    "unbedingt"
    ],
    "definition": "In modo completo, senza dubbio.",
    "example": "Dovete assolutamente venire!",

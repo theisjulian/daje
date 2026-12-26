@@ -52,6 +52,10 @@
     "unglaublich",
     "verrückt"
    ],
+   "acceptedTranslations": [
+    "irre",
+    "wahnsinnig"
+   ],
    "definition": "Incredibile, fuori dal normale.",
    "example": "Ho una novità pazzesca!",
    "usage": "pl. pazzeschi/-che"
@@ -61,6 +65,9 @@
    "target": "l’inizio",
    "translations": [
     "der Anfang"
+   ],
+   "acceptedTranslations": [
+    "der Beginn"
    ],
    "definition": "Il momento in cui comincia qualcosa.",
    "example": "Partiamo dall’inizio.",
@@ -94,6 +101,9 @@
    "target": "il parente",
    "translations": [
     "der/die Verwandte"
+   ],
+   "acceptedTranslations": [
+    "der Angehörige"
    ],
    "definition": "Persona della stessa famiglia.",
    "example": "Alla festa vengono tutti i parenti.",
@@ -139,6 +149,10 @@
     "normalerweise",
     "meistens"
    ],
+   "acceptedTranslations": [
+    "gewöhnlich",
+    "üblicherweise"
+   ],
    "definition": "Quasi sempre, in genere.",
    "example": "Mia cugina di solito è simpatica.",
    "usage": "avv."
@@ -149,6 +163,11 @@
    "translations": [
     "kaputt machen",
     "hier: nerven"
+   ],
+   "acceptedTranslations": [
+    "zerbrechen",
+    "brechen",
+    "zerstören"
    ],
    "definition": "Fare in pezzi un oggetto.",
    "example": "Ho rotto un bicchiere.",
@@ -161,6 +180,9 @@
    "translations": [
     "bewahren",
     "aufrechterhalten"
+   ],
+   "acceptedTranslations": [
+    "halten"
    ],
    "definition": "Conservare qualcosa nel tempo.",
    "example": "Puoi mantenere un segreto?",
@@ -249,6 +271,9 @@
    "translations": [
     "lebhaft"
    ],
+   "acceptedTranslations": [
+    "lebendig"
+   ],
    "definition": "Pieno di energia.",
    "example": "Il bambino è molto vivace.",
    "family": "la vita"
@@ -268,6 +293,9 @@
    "target": "sincero/-a",
    "translations": [
     "ehrlich"
+   ],
+   "acceptedTranslations": [
+    "aufrichtig"
    ],
    "definition": "Che dice la verità.",
    "example": "Sii sincero con me.",
@@ -347,6 +375,9 @@
    "translations": [
     "der Kellner"
    ],
+   "acceptedTranslations": [
+    "der Ober"
+   ],
    "definition": "Persona che serve ai tavoli di un ristorante.",
    "example": "Il cameriere del ristorante porta la cena.",
    "usage": "f. la cameriera",
@@ -408,6 +439,9 @@
    "translations": [
     "öffnen"
    ],
+   "acceptedTranslations": [
+    "aufmachen"
+   ],
    "definition": "Rendere accessibile qualcosa.",
    "example": "Il cameriere apre la bottiglia.",
    "family": "aperto/-a",
@@ -439,6 +473,9 @@
    "translations": [
     "(ab)waschen"
    ],
+   "acceptedTranslations": [
+    "putzen"
+   ],
    "definition": "Pulire con l’acqua.",
    "example": "Mi lavo le mani prima di mangiare.",
    "related": "F laver; L lavare"
@@ -458,6 +495,9 @@
    "target": "improvvisamente",
    "translations": [
     "plötzlich"
+   ],
+   "acceptedTranslations": [
+    "auf einmal"
    ],
    "definition": "All’improvviso, senza avvisare.",
    "example": "Improvvisamente la porta si apre.",
@@ -489,6 +529,9 @@
    "target": "riconoscere",
    "translations": [
     "wiedererkennen"
+   ],
+   "acceptedTranslations": [
+    "erkennen"
    ],
    "definition": "Capire chi è una persona che già si conosce.",
    "example": "Ti riconosco dalla voce.",
@@ -575,6 +618,9 @@
    "translations": [
     "humorvoll",
     "witzig"
+   ],
+   "acceptedTranslations": [
+    "geistreich"
    ],
    "definition": "Che fa ridere con le parole.",
    "example": "Mio zio è molto divertente e spiritoso."
@@ -715,6 +761,9 @@
    "translations": [
     "der Rat",
     "Tipp"
+   ],
+   "acceptedTranslations": [
+    "der Ratschlag"
    ],
    "definition": "Suggerimento per aiutare qualcuno.",
    "example": "Hai un consiglio per me?",

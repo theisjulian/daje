@@ -91,6 +91,9 @@
     "die Gesellschaft",
     "die Kultur"
    ],
+   "acceptedTranslations": [
+    "die Zivilisation"
+   ],
    "definition": "Il modo di vivere, l’arte e le regole di un popolo.",
    "example": "A scuola studiamo la civiltà degli antichi Romani.",
    "grammar": {
@@ -279,6 +282,9 @@
    "translations": [
     "charakteristisch"
    ],
+   "acceptedTranslations": [
+    "typisch"
+   ],
    "definition": "Tipico di un luogo o di una persona.",
    "example": "Il Palio è una festa caratteristica di Siena."
   },
@@ -397,6 +403,10 @@
    "translations": [
     "steigen",
     "wachsen"
+   ],
+   "acceptedTranslations": [
+    "zunehmen",
+    "ansteigen"
    ],
    "definition": "Diventare di più o più grande.",
    "example": "Il numero dei turisti aumenta ogni anno."

@@ -2080,8 +2080,34 @@ ci: Ort, an dem man ist oder wohin man geht (da nur mit Person), nicht Herkunft 
 **Sperren (`nicht:`), neue Regel für Satzergänzungen:** Der Schlüssel wird IN der Antwort gesucht. Kann der geübte Fehler um den Schlüssel herum stehen
 («**la** voglio comprarla», «**la** mia madre», «**la gente** si beve», «con cui esco **con lei**», «da due anni **fa**»), muss er gesperrt sein, mit `tipp:`.
 326 Sperren in 226 Sätzen (50 Übungen) ergänzt. Lücken und Kurzantworten vergleichen ganz und sind nicht betroffen. Falsches Hilfsverb und falsche
-Angleichung waren schon dicht. Nebenwirkung einer Sperre: Der Satz gilt als „Umformung“, lo/la vor Vokal zählt dann auch ohne Elision (la una = l’una).
+Angleichung waren schon dicht. Die Nebenwirkung einer Sperre (Satz gilt als „Umformung“, la una = l’una) war ein Fehler und ist seit Build 46 weg.
 **Bewusst nicht gesperrt:** Wiederholung mit Komma, wo Pronomen nicht das Thema sind («non l’ho ancora visto, il film» ist gesprochenes Italienisch).
+
+### 7k-b46-nachpruefung · Build 46: Nachprüfung von Build 41–45 (26.12.2026)
+
+Grundlage: `runde45/nachpruefung.md` (N45-01 … N45-15), alle umgesetzt. Tests: `portal/tests/nachpruefung46.test.cjs` (`npm test`) und
+`portal/tests/nachpruefung46.e2e.cjs` (9 Schritte; `pruefen.py --browser`, `npm run test:nachpruefung46`, CI-Workflow).
+
+**N45-01 Wertung.** „Umformung“ (Zeitangaben und Agens gleichwertig) ist ein Satz nur noch mit `require`, nicht mehr durch `reject` oder `hint`.
+Ausgeschriebenes lo/la vor Vokal zählt nur mit dem neuen Feld `elision` („lo“ **oder** „la“; `elision:` in der Textquelle, 11 Sätze mit
+Objektpronomen). Vorher galten beide überall: «lo ho cercata», «la una», «lo albergo». „l’ ora“ mit Leerzeichen zählt nur bei `require`/`elision`.
+**N45-02 Tipps.** In der Textquelle gehört ein `tipp:` zu den `nicht:` davor, mehrere Paare je Satz sind möglich:
+`| nicht: la maglietta | tipp: … | nicht: l’ho comprato | tipp: …`. Daraus entsteht `rejectHints` ({Sperre: Tipp}), wo der Tipp von `hint` abweicht.
+Jede Sperre braucht einen Tipp (Test). Meldung ohne Tipp: „«…» passt hier nicht.“
+**N45-09/10 Sperren.** Ganze Wortfolgen sperren, nicht einzelne Wörter («alla prof», nicht «prof»; «in tre giorni», nicht «in»); beim doppelten Pronomen
+auch den ganzen Satzanfang («lo voglio comprarlo»). Betontes «al cinema ci vado» bleibt gesperrt, der Tipp sagt, dass man es so spricht.
+**N45-03/14 Suche.** `woerter()` macht aus c’è, c'e, c´è, „c e“ dasselbe Wort, ebenso cos’è und dov’è. Der Test sucht jeden Thementitel in sechs Schreibungen.
+**N45-04 Aufgabenlink.** `hwListe()` (aufgabe.js) ist die eine Quelle für Pflicht, Freiwilliges und Stufe in Ergebnis und Rundenende. Ohne gewählte Stufe
+führt nach dem Kern nur „Zur Aufgabenliste“ weiter.
+**N45-06 Bedeutungen.** Ganzer Wortschatz durchgesehen: gut 540 Stichwörter mit weiteren deutschen Bedeutungen (`acceptedTranslations`, nur Wertung). Bei gleichen
+Stichwörtern in allen Listen. Angezeigte Übersetzungen, ids und Lektionen unverändert. **N45-07** „und“/„e“/„ed“ trennen Bedeutungen wie „oder“.
+**N45-08** `istNomen()` (app.js): ohne Angabe zur Wortart zählt der Artikel in beiden Sprachen (lo sportivo = l’atleta).
+**N45-12 Teilen.** Hörübungen, die Lernende nicht öffnen können: kein Link, kein QR-Code, kein „Mit Klasse teilen“ (`hwTeilbar`), nur der Hinweis; die Beamer-Ansicht
+bleibt. Ein alter Link meldet Lernenden „Diese Hörübung zeigt dir deine Lehrkraft im Unterricht.“
+**Darstellung** (Block „Build 46“ am Ende von app.css): N45-05 Lernjahre behalten ihre Breite, dazu Würfeln und Verben ohne waagrechtes Schieben bei 320 px;
+N45-13 Druckfenster dunkel; N45-15 Übungsart-Blatt einspaltig, wenn es eng wird, Stufenwahl in einer Zeile, „Lektion 1“ ungetrennt, Luft auf dem Buchdeckel.
+
+**i18n:** `rows_b46.py`.
 
 ### 7k-b43-vorbereitung · Build 43: Vorbereitung der Lehrkraft – Suche, Wortschatztest, Teilen, Aufgabenlink mit Stufen, Sitzung am Beamer (25.12.2026)
 

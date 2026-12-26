@@ -173,6 +173,11 @@
     "bilden",
     "erschaffen"
    ],
+   "acceptedTranslations": [
+    "schaffen",
+    "erstellen",
+    "kreieren"
+   ],
    "definition": "Fare qualcosa che prima non c’era.",
    "example": "Gli studenti creano un poster.",
    "related": "E create; F créer"
@@ -279,6 +284,9 @@
    "translations": [
     "tatsächlich"
    ],
+   "acceptedTranslations": [
+    "in der Tat"
+   ],
    "definition": "Parola che conferma quello che si è detto.",
    "example": "Luca è stanco: infatti ha dormito poco.",
    "related": "E in fact; F en effet"
@@ -345,6 +353,9 @@
    "target": "medi(o)evale",
    "translations": [
     "mittelalterlich"
+   ],
+   "acceptedTranslations": [
+    "aus dem Mittelalter"
    ],
    "definition": "Dell’età di mezzo, tra l’antichità e l’età moderna (circa 500–1500).",
    "example": "Visitiamo una città medievale.",
@@ -546,6 +557,9 @@
    "translations": [
     "(an-)bieten"
    ],
+   "acceptedTranslations": [
+    "spendieren"
+   ],
    "definition": "Mettere a disposizione o regalare.",
    "example": "L’hotel offre la colazione.",
    "related": "E offer; F offrir; L offerre",
@@ -576,6 +590,9 @@
     "die Klippe",
     "der Felsen (im Meer)"
    ],
+   "acceptedTranslations": [
+    "der Fels"
+   ],
    "definition": "Grande pietra che esce dal mare.",
    "example": "I gabbiani sono sullo scoglio.",
    "grammar": {
@@ -602,6 +619,9 @@
    "target": "pulito/-a",
    "translations": [
     "sauber"
+   ],
+   "acceptedTranslations": [
+    "rein"
    ],
    "definition": "Senza sporco.",
    "example": "La camera è pulita."

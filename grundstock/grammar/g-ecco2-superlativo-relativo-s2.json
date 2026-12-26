@@ -65,7 +65,7 @@
       "fiume il",
       "fiume italiano il"
      ],
-     "hint": "fiume il, fiume italiano il → l’articolo c’è una sola volta"
+     "hint": "l’articolo sta solo davanti al nome: non ripeterlo prima di più, meno o migliore"
     },
     {
      "id": "s2",
@@ -81,7 +81,7 @@
       "città la",
       "città italiana la"
      ],
-     "hint": "città la, città italiana la → l’articolo c’è una sola volta"
+     "hint": "l’articolo sta solo davanti al nome: non ripeterlo prima di più, meno o migliore"
     },
     {
      "id": "s3",
@@ -98,7 +98,7 @@
       "studente il",
       "alunno il"
      ],
-     "hint": "ragazzo il, studente il, alunno il → l’articolo c’è una sola volta"
+     "hint": "l’articolo sta solo davanti al nome: non ripeterlo prima di più, meno o migliore"
     },
     {
      "id": "s4",
@@ -113,7 +113,7 @@
      "reject": [
       "mese il"
      ],
-     "hint": "mese il → l’articolo c’è una sola volta"
+     "hint": "l’articolo sta solo davanti al nome: non ripeterlo prima di più, meno o migliore"
     },
     {
      "id": "s5",
@@ -128,7 +128,7 @@
      "reject": [
       "giocatrice la"
      ],
-     "hint": "giocatrice la → l’articolo c’è una sola volta"
+     "hint": "l’articolo sta solo davanti al nome: non ripeterlo prima di più, meno o migliore"
     },
     {
      "id": "s6",
@@ -141,7 +141,7 @@
      "reject": [
       "albergo il"
      ],
-     "hint": "albergo il → l’articolo c’è una sola volta"
+     "hint": "l’articolo sta solo davanti al nome: non ripeterlo prima di più, meno o migliore"
     },
     {
      "id": "s7",
@@ -155,7 +155,7 @@
      "reject": [
       "montagna la"
      ],
-     "hint": "montagna la → l’articolo c’è una sola volta"
+     "hint": "l’articolo sta solo davanti al nome: non ripeterlo prima di più, meno o migliore"
     },
     {
      "id": "s8",

@@ -18765,6 +18765,39 @@ html.is-beamer .l-tasks > .bm-titel { white-space: nowrap; overflow: hidden; tex
   border: 0.065em solid currentColor;
   box-sizing: border-box;
 }
+
+/* ===== Build 46 · Nachprüfung ===== */
+/* N45-05: Lernjahre bleiben bei jeder Schriftgröße so breit wie ihr Text; passt die Reihe nicht, wird sie waagrecht gewischt. */
+:root .gr-page .ws-seg.gr-band > button,
+:root:not([data-textsize='normal']) #main .ws-seg.gr-band > button { flex: 1 0 auto; min-width: max-content; white-space: nowrap; }
+@media (min-width: 700px) and (max-width: 860px) { :root[data-textsize='sehrgross'] #main .ws-seg.gr-band > button { padding-inline: 8px; } }
+@media (max-width: 400px) { :root[data-textsize='sehrgross'] #main .ws-seg.nu-level > button { padding-inline: 4px; } }
+
+/* „Neu würfeln“ und Verben bei großer Schrift und 320 px: Karten nie breiter als der Platz (vorher ließ sich die Seite waagrecht schieben) */
+.wf-grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.wf-levels .button { min-width: 0; }
+.vb-ctrl, .vb-ctrl .vb-row { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 561px) { .vb-ctrl .vb-row { grid-template-columns: 70px minmax(0, 1fr); } }
+@media (max-width: 400px) { .vb-ctrl .vb-pick > summary { flex-wrap: wrap; } }
+
+/* N45-13: Druckfenster dunkel – das Gewählte auf der helleren Fläche wie „Lernende | Lehrkräfte“ (nur das Fenster, nicht das Blatt) */
+:root[data-theme='dark'] #teaching-print .dlg-seg input:checked + span { background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.14); }
+:root[data-theme='dark'] #teaching-print .dlg-seg input:checked + span small { color: var(--label); }
+
+/* N45-15: Übungsart-Blatt – Kacheln so schmal wie ihr längstes Wort, sonst untereinander (320 px, große Schrift) */
+#ws-train-dialog .mode { min-width: 0; }
+#ws-train-dialog .mode :is(b, small) { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  #ws-train-dialog .mode-list { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+  /* Stufenwahl im Aufgabenlink: Beschriftung in eigener Zeile, die Knöpfe zusammen darunter */
+  .hw-stufen { gap: 8px 6px; }
+  .hw-stufen > span { flex-basis: 100%; margin: 0; }
+  .hw-stufen .pill { flex: 0 1 auto; padding-inline: 10px; white-space: nowrap; }
+}
+/* Buchdeckel mit sehr großer Schrift: Luft zwischen zweizeiligem Titel und Ziffer */
+.ws-cover .wc-series { padding-bottom: 0.25em; }
+/* „Stufe 1“ in der Aufgabenliste nie getrennt */
+.hw-stufe { white-space: nowrap; }
 /* ===== Build 47 · Druck Runde 8 (7k-b47-druck) ===== */
 /* c / D47-06: Schreiblinien im Wortschatztest und in Ausfülltabellen wie .hb-line: echte Linie, gleiche Farbe und Stärke. Sie
    endet 4 mm vor der nächsten Spalte (in der letzten Spalte am Rand). */

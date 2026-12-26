@@ -87,6 +87,9 @@
    "translations": [
     "bekannt"
    ],
+   "acceptedTranslations": [
+    "berühmt"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -110,6 +113,9 @@
    "target": "conosciuto/-a",
    "translations": [
     "bekannt"
+   ],
+   "acceptedTranslations": [
+    "berühmt"
    ],
    "tags": [
     "fakultativ"
@@ -248,6 +254,11 @@
     "benutzen",
     "anwenden"
    ],
+   "acceptedTranslations": [
+    "verwenden",
+    "nutzen",
+    "gebrauchen"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -259,6 +270,9 @@
    "target": "abituale",
    "translations": [
     "gewöhnlich"
+   ],
+   "acceptedTranslations": [
+    "üblich"
    ],
    "tags": [
     "fakultativ"
@@ -402,6 +416,9 @@
     "realisieren",
     "verwirklichen"
    ],
+   "acceptedTranslations": [
+    "umsetzen"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -413,6 +430,9 @@
    "target": "la presentazione",
    "translations": [
     "die Präsentation"
+   ],
+   "acceptedTranslations": [
+    "die Vorstellung"
    ],
    "tags": [
     "fakultativ"
@@ -511,6 +531,9 @@
    "translations": [
     "zufriedenstellend"
    ],
+   "acceptedTranslations": [
+    "befriedigend"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -522,6 +545,9 @@
    "target": "il periodo",
    "translations": [
     "der Zeitraum"
+   ],
+   "acceptedTranslations": [
+    "die Zeit"
    ],
    "tags": [
     "fakultativ"
@@ -544,6 +570,9 @@
    "target": "l’entusiasmo",
    "translations": [
     "die Begeisterung"
+   ],
+   "acceptedTranslations": [
+    "der Enthusiasmus"
    ],
    "tags": [
     "fakultativ"
@@ -578,6 +607,9 @@
    "target": "cortese",
    "translations": [
     "freundlich"
+   ],
+   "acceptedTranslations": [
+    "höflich"
    ],
    "tags": [
     "fakultativ"
@@ -626,6 +658,9 @@
    "target": "cordiale",
    "translations": [
     "herzlich"
+   ],
+   "acceptedTranslations": [
+    "freundlich"
    ],
    "tags": [
     "fakultativ"
@@ -681,6 +716,11 @@
    "target": "conseguire",
    "translations": [
     "erreichen"
+   ],
+   "acceptedTranslations": [
+    "erlangen",
+    "erwerben",
+    "erhalten"
    ],
    "tags": [
     "fakultativ"
@@ -769,6 +809,9 @@
    "translations": [
     "die Unterstützung"
    ],
+   "acceptedTranslations": [
+    "die Hilfe"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -811,6 +854,9 @@
    "target": "il curriculum (vitae)",
    "translations": [
     "der Lebenslauf"
+   ],
+   "acceptedTranslations": [
+    "der CV"
    ],
    "tags": [
     "fakultativ"

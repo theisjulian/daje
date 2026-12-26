@@ -119,7 +119,8 @@ for (const [s, r, f] of SUP) pruefe('g-ecco2-superlativo-relativo-s2', 'q1', s, 
   const q = frage('g-ecco2-superlativo-relativo-s2', 'q1');
   for (const it of q.items) {
     ok(completionCheck(it, it.modelAnswer.replace(/\s*\(Anche:.*$/, ''), q).ok, `superlativo-s2 ${it.id}: Mustersatz zählt`);
-    for (const w of it.reject || []) ok(it.hint.includes(w), `superlativo-s2 ${it.id}: Tipp nennt „${w}“`);
+    // Build 46 (N45-02): das gesperrte Wort nennt die Meldung selbst; der Tipp sagt die Regel zu genau dieser Sperre
+    for (const w of it.reject || []) ok(/articolo/.test(it.rejectHints?.[w] || it.hint), `superlativo-s2 ${it.id}: Tipp zu „${w}“ erklärt den Artikel`);
   }
 }
 pruefe('g-ecco2-superlativo-relativo-s1', 'q1', 'g4', ['il mese più corto', 'il più corto mese'], ['più corto mese', 'il mese il più corto']);

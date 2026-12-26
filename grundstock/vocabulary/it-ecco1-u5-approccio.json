@@ -31,6 +31,10 @@
    "translations": [
     "das Fest"
    ],
+   "acceptedTranslations": [
+    "die Party",
+    "die Feier"
+   ],
    "definition": "Occasione per stare insieme e divertirsi.",
    "example": "Per il mio compleanno faccio una festa.",
    "grammar": {
@@ -154,6 +158,9 @@
    "translations": [
     "das Restaurant"
    ],
+   "acceptedTranslations": [
+    "das Lokal"
+   ],
    "definition": "Locale dove si mangia pagando.",
    "example": "Stasera andiamo al ristorante.",
    "grammar": {
@@ -191,6 +198,10 @@
    "translations": [
     "binnen",
     "bis spätestens"
+   ],
+   "acceptedTranslations": [
+    "innerhalb von",
+    "bis"
    ],
    "definition": "Prima della fine di un certo periodo; non più tardi di una certa data.",
    "example": "Si prega di rispondere entro il primo marzo.",

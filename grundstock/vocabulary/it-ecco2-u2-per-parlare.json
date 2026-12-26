@@ -113,6 +113,9 @@
    "translations": [
     "die Werbung"
    ],
+   "acceptedTranslations": [
+    "die Reklame"
+   ],
    "definition": "Messaggio che serve a far comprare un prodotto.",
    "example": "La pubblicità interrompe il film.",
    "grammar": {
@@ -170,6 +173,9 @@
    "target": "la commedia",
    "translations": [
     "die Komödie"
+   ],
+   "acceptedTranslations": [
+    "das Lustspiel"
    ],
    "definition": "Film o spettacolo che fa ridere.",
    "example": "Guardiamo una commedia italiana.",

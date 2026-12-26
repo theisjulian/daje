@@ -32,6 +32,9 @@
    "translations": [
     "sich erstrecken"
    ],
+   "acceptedTranslations": [
+    "sich ausdehnen"
+   ],
    "definition": "Occupare un grande spazio.",
    "example": "La pianura si estende fino al mare.",
    "related": "F s’étendre",
@@ -212,6 +215,10 @@
    "translations": [
     "wunderbar"
    ],
+   "acceptedTranslations": [
+    "wundervoll",
+    "herrlich"
+   ],
    "definition": "Che suscita grande ammirazione.",
    "example": "Che panorama meraviglioso!",
    "related": "F merveilleux"
@@ -362,6 +369,10 @@
     "umwandeln",
     "umbauen"
    ],
+   "acceptedTranslations": [
+    "verwandeln",
+    "umformen"
+   ],
    "definition": "Cambiare forma o aspetto.",
    "example": "Trasformano la stanza in uno studio.",
    "synonyms": "cambiare",
@@ -414,6 +425,9 @@
    "translations": [
     "werfen"
    ],
+   "acceptedTranslations": [
+    "wegwerfen"
+   ],
    "definition": "Buttare, lanciare.",
    "example": "Getto la moneta nella fontana.",
    "related": "F jeter"
@@ -434,6 +448,9 @@
    "target": "guadagnare",
    "translations": [
     "verdienen"
+   ],
+   "acceptedTranslations": [
+    "Geld verdienen"
    ],
    "definition": "Ricevere soldi per un lavoro.",
    "example": "Guadagno poco.",

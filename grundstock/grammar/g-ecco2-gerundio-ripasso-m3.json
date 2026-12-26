@@ -65,7 +65,10 @@
       "libro",
       "lo sto leggendolo"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "libro": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s2",
@@ -79,7 +82,10 @@
       "partita",
       "la stiamo guardandola"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "partita": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s3",
@@ -93,7 +99,10 @@
       "compiti",
       "li sta facendoli"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "compiti": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s4",
@@ -107,7 +116,10 @@
       "chiavi",
       "le stavo cercandole"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "chiavi": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s5",
@@ -121,7 +133,10 @@
       "muro",
       "lo stanno dipingendolo"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "muro": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s6",
@@ -135,7 +150,10 @@
       "Luca",
       "gli stai scrivendogli"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "Luca": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s7",
@@ -149,7 +167,10 @@
       "Giulia",
       "la stavamo aspettandola"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "Giulia": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s8",
@@ -163,7 +184,10 @@
       "caffè",
       "lo sto bevendolo"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "caffè": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s9",
@@ -177,7 +201,10 @@
       "canzone",
       "la state ascoltandola"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "canzone": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     }
    ]
   }

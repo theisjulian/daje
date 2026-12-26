@@ -130,6 +130,11 @@
    "translations": [
     "wunderbar"
    ],
+   "acceptedTranslations": [
+    "herrlich",
+    "wunderschön",
+    "großartig"
+   ],
    "definition": "Bellissimo, magnifico.",
    "example": "Che vista stupenda!"
   },
@@ -138,6 +143,9 @@
    "target": "l’incontro",
    "translations": [
     "das Treffen"
+   ],
+   "acceptedTranslations": [
+    "die Begegnung"
    ],
    "definition": "Momento in cui due persone si vedono.",
    "example": "L’incontro è alle cinque.",
@@ -158,6 +166,9 @@
    "target": "la fontana",
    "translations": [
     "der Brunnen"
+   ],
+   "acceptedTranslations": [
+    "der Springbrunnen"
    ],
    "definition": "Struttura con acqua che esce, in una piazza.",
    "example": "La fontana di Trevi è a Roma.",
@@ -291,6 +302,9 @@
     "der Fahrstuhl",
     "der Aufzug"
    ],
+   "acceptedTranslations": [
+    "der Lift"
+   ],
    "definition": "Cabina che porta ai piani di un palazzo.",
    "example": "Prendo l’ascensore per salire al quinto piano.",
    "related": "F l’ascenseur (m.)",
@@ -310,6 +324,10 @@
    "target": "le scale",
    "translations": [
     "die Treppe"
+   ],
+   "acceptedTranslations": [
+    "die Treppen",
+    "die Stufen"
    ],
    "definition": "Gradini che collegano i piani.",
    "example": "Faccio le scale a piedi.",
@@ -348,6 +366,9 @@
    "translations": [
     "die Metro",
     "die U-Bahn"
+   ],
+   "acceptedTranslations": [
+    "die Untergrundbahn"
    ],
    "definition": "Treno sotterraneo di una città.",
    "example": "Prendo la metro per andare a scuola.",
@@ -431,6 +452,10 @@
    "translations": [
     "die Hauptverkehrszeit",
     "der Berufsverkehr"
+   ],
+   "acceptedTranslations": [
+    "die Stoßzeit",
+    "die Rushhour"
    ],
    "definition": "Momento della giornata con più traffico.",
    "example": "All’ora di punta il bus è pieno.",

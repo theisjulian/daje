@@ -62,7 +62,8 @@
      "modelAnswer": "Gli scrivo.",
      "reject": [
       "Luca"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -73,7 +74,8 @@
      "modelAnswer": "Le do un libro.",
      "reject": [
       "Sara"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -120,7 +122,8 @@
      "modelAnswer": "Le rispondo.",
      "reject": [
       "signora"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -131,7 +134,8 @@
      "modelAnswer": "Gli mando un messaggio.",
      "reject": [
       "Paolo"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",

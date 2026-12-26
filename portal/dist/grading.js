@@ -348,7 +348,7 @@
        - eine fast richtig (Tippfehler, Umlaut, Artikel), sonst nichts falsch → der passende Hinweis.
      Zuerst zählt immer die ganze Eingabe: Lösungen mit eigenem Komma („Ich denke, dass …“) werden nicht zerschnitten; auch beim
      Zerlegen darf ein Trennzeichen zur Lösung gehören („der/die Lehrer/in, der Dozent“). */
-  const SEPS = /(\s*[,;\/]\s*|\s+(?:oder|oppure|o)\s+)/i;
+  const SEPS = /(\s*[,;\/]\s*|\s+(?:oder|und|oppure|o|e|ed)\s+)/i;
   function compare(word, raw, reverse = false, siblings = []) {
     const whole = compareOne(word, raw, reverse, siblings);
     if (whole.status === 'correct') return whole;

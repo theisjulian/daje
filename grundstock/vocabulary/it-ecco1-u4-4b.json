@@ -54,6 +54,11 @@
    "translations": [
     "fallen"
    ],
+   "acceptedTranslations": [
+    "stürzen",
+    "hinfallen",
+    "umfallen"
+   ],
    "definition": "Andare giù e finire a terra.",
    "example": "Filippo cade con lo snowboard.",
    "related": "L cadere"
@@ -65,7 +70,9 @@
     "probieren (etw. zu tun)"
    ],
    "acceptedTranslations": [
-    "versuchen (etw. zu tun)"
+    "versuchen (etw. zu tun)",
+    "ausprobieren",
+    "anprobieren"
    ],
    "definition": "Fare un tentativo.",
    "example": "Provo a nuotare.",
@@ -177,6 +184,10 @@
    "translations": [
     "entscheiden (etw. zu tun)"
    ],
+   "acceptedTranslations": [
+    "beschließen",
+    "sich entscheiden"
+   ],
    "definition": "Scegliere tra più possibilità.",
    "example": "Decido di studiare.",
    "related": "E to decide; F décider",
@@ -190,6 +201,10 @@
    "target": "il messaggio",
    "translations": [
     "die Nachricht"
+   ],
+   "acceptedTranslations": [
+    "die Botschaft",
+    "die SMS"
    ],
    "definition": "Testo breve che si manda con il telefono.",
    "example": "Anna scrive un messaggio.",
@@ -211,6 +226,9 @@
     "eben",
     "gerade (erst)"
    ],
+   "acceptedTranslations": [
+    "soeben"
+   ],
    "definition": "Da pochissimo.",
    "example": "Ho appena visto il tuo messaggio.",
    "usage": "avv."
@@ -220,6 +238,9 @@
    "target": "il risultato",
    "translations": [
     "das Ergebnis"
+   ],
+   "acceptedTranslations": [
+    "das Resultat"
    ],
    "definition": "Punteggio finale o esito di qualcosa.",
    "example": "Qual è il risultato della partita?",
@@ -274,6 +295,11 @@
     "zulassen",
     "verlassen"
    ],
+   "acceptedTranslations": [
+    "zurücklassen",
+    "dalassen",
+    "liegen lassen"
+   ],
    "definition": "Non portare con sé; abbandonare.",
    "example": "Lascio lo zaino a casa.",
    "related": "F laisser"
@@ -292,6 +318,9 @@
    "target": "vicino a",
    "translations": [
     "in der Nähe von"
+   ],
+   "acceptedTranslations": [
+    "nahe bei"
    ],
    "definition": "A poca distanza da qualcosa.",
    "example": "Anna abita vicino al centro."
@@ -344,6 +373,10 @@
    "translations": [
     "die Straßenbahn"
    ],
+   "acceptedTranslations": [
+    "die Tram",
+    "die Trambahn"
+   ],
    "definition": "Mezzo pubblico elettrico che corre sui binari della città.",
    "example": "Per arrivare in centro puoi prendere il tram.",
    "usage": "pl. i tram",
@@ -362,6 +395,9 @@
    "target": "per niente",
    "translations": [
     "überhaupt nicht"
+   ],
+   "acceptedTranslations": [
+    "gar nicht"
    ],
    "definition": "Assolutamente no.",
    "example": "Non abbiamo studiato per niente!",
@@ -384,6 +420,9 @@
    "target": "segnare",
    "translations": [
     "hier: ein Tor schießen"
+   ],
+   "acceptedTranslations": [
+    "ein Tor machen"
    ],
    "definition": "Mettere la palla in rete e fare un punto.",
    "example": "La Juve ha segnato."
@@ -443,6 +482,10 @@
     "absteigen",
     "aussteigen"
    ],
+   "acceptedTranslations": [
+    "heruntergehen",
+    "hinuntergehen"
+   ],
    "definition": "Andare giù; uscire da un mezzo.",
    "example": "Sono arrivata. Devo scendere dal tram.",
    "related": "F descendre; L descendere",
@@ -453,6 +496,9 @@
    "target": "la classifica",
    "translations": [
     "die Rangliste"
+   ],
+   "acceptedTranslations": [
+    "die Tabelle"
    ],
    "definition": "Elenco ordinato dei risultati.",
    "example": "La Juve è scesa in classifica.",
@@ -512,6 +558,11 @@
     "lustig",
     "unterhaltsam"
    ],
+   "acceptedTranslations": [
+    "amüsant",
+    "witzig",
+    "unterhaltend"
+   ],
    "definition": "Che fa ridere o passare un bel momento.",
    "example": "Il fine settimana è stato divertente."
   },
@@ -555,6 +606,9 @@
     "freundlich",
     "nett"
    ],
+   "acceptedTranslations": [
+    "höflich"
+   ],
    "definition": "Che si comporta con cortesia.",
    "example": "I genitori di Leo sono gentili.",
    "related": "F gentil/-le"
@@ -573,6 +627,9 @@
    "target": "Mi dispiace.",
    "translations": [
     "Es tut mir leid."
+   ],
+   "acceptedTranslations": [
+    "Tut mir leid."
    ],
    "definition": "Frase per esprimere rammarico o per scusarsi.",
    "example": "Mi dispiace, non posso venire."

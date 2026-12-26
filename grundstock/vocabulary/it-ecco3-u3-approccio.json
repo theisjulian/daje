@@ -159,6 +159,9 @@
     "das Dorf",
     "das Viertel"
    ],
+   "acceptedTranslations": [
+    "die Ortschaft"
+   ],
    "definition": "Un piccolo paese antico.",
    "example": "In Umbria ci sono tanti borghi medievali.",
    "usage": "pl. i borghi",
@@ -196,6 +199,9 @@
    "target": "efficace",
    "translations": [
     "wirksam"
+   ],
+   "acceptedTranslations": [
+    "effektiv"
    ],
    "definition": "Che funziona bene.",
    "example": "Questo metodo di studio è molto efficace."
@@ -245,6 +251,9 @@
    "translations": [
     "der Bau",
     "die Errichtung"
+   ],
+   "acceptedTranslations": [
+    "die Konstruktion"
    ],
    "definition": "Il lavoro per fare un edificio.",
    "example": "La costruzione del nuovo stadio dura due anni.",
@@ -365,6 +374,10 @@
    "translations": [
     "wunderbar"
    ],
+   "acceptedTranslations": [
+    "herrlich",
+    "prächtig"
+   ],
    "definition": "Bellissimo.",
    "example": "Oggi è una giornata splendida."
   },
@@ -374,6 +387,10 @@
    "translations": [
     "klar",
     "offensichtlich"
+   ],
+   "acceptedTranslations": [
+    "hell",
+    "deutlich"
    ],
    "definition": "Facile da capire, evidente.",
    "example": "È chiaro che non vuole venire."
@@ -431,6 +448,9 @@
    "translations": [
     "magisch"
    ],
+   "acceptedTranslations": [
+    "zauberhaft"
+   ],
    "definition": "Che sembra fuori dalla realtà, bellissimo.",
    "example": "Il tramonto sul mare era magico.",
    "usage": "pl. magici/-iche"
@@ -459,6 +479,9 @@
    "translations": [
     "anziehen"
    ],
+   "acceptedTranslations": [
+    "anlocken"
+   ],
    "definition": "Fare venire, interessare.",
    "example": "Le spiagge attirano molti turisti.",
    "related": "F attirer"
@@ -477,6 +500,9 @@
    "target": "proibito/-a",
    "translations": [
     "verboten"
+   ],
+   "acceptedTranslations": [
+    "untersagt"
    ],
    "definition": "Che non si può fare.",
    "example": "È proibito fumare a scuola.",
@@ -535,6 +561,10 @@
    "translations": [
     "verbrennen"
    ],
+   "acceptedTranslations": [
+    "anbrennen",
+    "brennen"
+   ],
    "definition": "Distruggere con il fuoco.",
    "example": "Non si devono bruciare i rifiuti."
   },
@@ -567,7 +597,8 @@
     "ernsthaft"
    ],
    "acceptedTranslations": [
-    "ernst"
+    "ernst",
+    "seriös"
    ],
    "definition": "Che non scherza; importante.",
    "example": "Questo è un problema serio.",
@@ -596,6 +627,9 @@
    "target": "l’inquinamento",
    "translations": [
     "die (Umwelt-)Verschmutzung"
+   ],
+   "acceptedTranslations": [
+    "die Umweltverschmutzung"
    ],
    "definition": "Quando aria, acqua o terra diventano sporche.",
    "example": "L’inquinamento dell’aria è alto in città.",

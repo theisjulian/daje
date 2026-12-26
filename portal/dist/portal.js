@@ -353,7 +353,8 @@ function openListening(id, preview = false) {
     (preview ? editorState.items.find(x => x.payload?.id === id)?.payload : null);
   if (!x) {
     nav('hoeren');
-    return toast('Diese Übung ist hier nicht verfügbar.');
+    // Build 46 (N45-12): vorhanden, aber für Lernende ausgeblendet → sagen, wo es sie gibt
+    return toast(hoerenVerborgen(id) ? 'Diese Hörübung zeigt dir deine Lehrkraft im Unterricht.' : 'Diese Übung ist hier nicht verfügbar.');
   }
   openedListening = id;
   view = 'hoeruebung';
@@ -1174,7 +1175,7 @@ function showTeaching(id) {
     x.kind === 'grammar'
       ? 'Passen Niveau und Länge zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Arbeitsblatt ausdrucken.'
       : 'Passen Niveau, Länge und Medium zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Arbeitsblatt ausdrucken und das Medium im Unterricht abspielen.'
-  }</p><div class="studio-actions"><button class="button primary" data-kl-one="${esc(x.id)}">Mit Klasse teilen</button><button class="button secondary" data-portal="back-lesson">${x.kind === 'grammar' ? 'Übung ansehen' : 'Hörübung ansehen'}</button><button class="button secondary" data-portal="copy-embed" data-id="${esc(x.id)}">Einbett-Code kopieren</button></div>`;
+  }</p><div class="studio-actions">${typeof hwTeilbar === 'function' && !hwTeilbar('l:' + x.id) ? '' : `<button class="button primary" data-kl-one="${esc(x.id)}">Mit Klasse teilen</button>`}<button class="button secondary" data-portal="back-lesson">${x.kind === 'grammar' ? 'Übung ansehen' : 'Hörübung ansehen'}</button><button class="button secondary" data-portal="copy-embed" data-id="${esc(x.id)}">Einbett-Code kopieren</button></div>`;
   dialog.showModal();
 }
 /* printTeaching: Druckvorschau mit Anpassen-Dialog in dialog.js (Build 33 · Druck: alter Druckweg entfernt) */

@@ -148,6 +148,9 @@
     "sich erholen",
     "sich entspannen"
    ],
+   "acceptedTranslations": [
+    "sich ausruhen"
+   ],
    "definition": "Riposarsi e distendersi.",
    "example": "Mi rilasso ascoltando musica."
   },
@@ -157,6 +160,9 @@
    "translations": [
     "heute früh",
     "heute Morgen"
+   ],
+   "acceptedTranslations": [
+    "heute Vormittag"
    ],
    "definition": "Questa mattina.",
    "example": "Stamattina ho fatto colazione presto.",
@@ -240,6 +246,9 @@
    "translations": [
     "ausgeben"
    ],
+   "acceptedTranslations": [
+    "Geld ausgeben"
+   ],
    "definition": "Usare i soldi per comprare.",
    "example": "Spendo troppo per i vestiti.",
    "usage": "p.p. speso"
@@ -306,6 +315,9 @@
    "translations": [
     "vorbestellen",
     "reservieren"
+   ],
+   "acceptedTranslations": [
+    "buchen"
    ],
    "definition": "Riservare un posto in anticipo.",
    "example": "Prenoto un tavolo per quattro."
@@ -382,6 +394,10 @@
     "also",
     "daher"
    ],
+   "acceptedTranslations": [
+    "deshalb",
+    "folglich"
+   ],
    "definition": "Per questa ragione.",
    "example": "Piove, quindi resto a casa."
   },
@@ -428,6 +444,11 @@
    "translations": [
     "weit"
    ],
+   "acceptedTranslations": [
+    "fern",
+    "weit weg",
+    "entfernt"
+   ],
    "definition": "A grande distanza.",
    "example": "La stazione è lontana.",
    "antonyms": "vicino/-a",
@@ -458,6 +479,11 @@
    "translations": [
     "seltsam",
     "merkwürdig"
+   ],
+   "acceptedTranslations": [
+    "komisch",
+    "sonderbar",
+    "eigenartig"
    ],
    "definition": "Che non è normale.",
    "example": "Che rumore strano!",
@@ -538,6 +564,9 @@
    "translations": [
     "überraschend",
     "erstaunlich"
+   ],
+   "acceptedTranslations": [
+    "verblüffend"
    ],
    "definition": "Che stupisce.",
    "example": "È un risultato sorprendente."

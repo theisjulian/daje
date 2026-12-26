@@ -52,6 +52,10 @@
     "das Brötchen",
     "die Semmel"
    ],
+   "acceptedTranslations": [
+    "das Sandwich",
+    "das belegte Brötchen"
+   ],
    "definition": "Piccolo pane con dentro prosciutto o formaggio.",
    "example": "A scuola mangio un panino.",
    "grammar": {
@@ -117,6 +121,10 @@
    "translations": [
     "die Orangenlimonade"
    ],
+   "acceptedTranslations": [
+    "die Limonade",
+    "die Orangenlimo"
+   ],
    "definition": "Bibita gassata e dolce fatta con il succo di un agrume.",
    "example": "Da bere ho portato una bottiglia di aranciata.",
    "grammar": {
@@ -156,6 +164,9 @@
    "target": "le patatine",
    "translations": [
     "die Chips"
+   ],
+   "acceptedTranslations": [
+    "die Kartoffelchips"
    ],
    "definition": "Fettine sottili di tubero, fritte e croccanti, da mangiare con le dita.",
    "example": "Amo mangiare le patatine davanti alla tv.",
@@ -269,6 +280,9 @@
    "translations": [
     "das Obst"
    ],
+   "acceptedTranslations": [
+    "die Früchte"
+   ],
    "definition": "Mele, pere, arance...",
    "example": "La frutta è sana.",
    "related": "E fruit; F le fruit",
@@ -333,6 +347,9 @@
    "target": "il maiale",
    "translations": [
     "das Schwein"
+   ],
+   "acceptedTranslations": [
+    "das Schweinefleisch"
    ],
    "definition": "Animale da cui si ricava il prosciutto.",
    "example": "Khalid non mangia la carne di maiale.",
@@ -420,6 +437,10 @@
     "schicken",
     "senden"
    ],
+   "acceptedTranslations": [
+    "verschicken",
+    "zuschicken"
+   ],
    "definition": "Far arrivare qualcosa a una persona.",
    "example": "Anna manda un messaggio a Leo.",
    "related": "L mandare"
@@ -444,6 +465,9 @@
    "translations": [
     "jdn/etw. brauchen",
     "benötigen"
+   ],
+   "acceptedTranslations": [
+    "jdn/etw. nötig haben"
    ],
    "definition": "Aver necessità di qualcosa.",
    "example": "Ho bisogno di pane per la cena.",
@@ -589,6 +613,9 @@
    "translations": [
     "perfekt"
    ],
+   "acceptedTranslations": [
+    "vollkommen"
+   ],
    "definition": "Senza difetti.",
    "example": "La pizza è perfetta!"
   },
@@ -607,6 +634,13 @@
    "translations": [
     "bitte"
    ],
+   "acceptedTranslations": [
+    "bitteschön",
+    "bitte schön",
+    "bitte sehr",
+    "gern geschehen",
+    "gerne geschehen"
+   ],
    "definition": "Risposta a “grazie”.",
    "example": "Grazie! – Prego!",
    "antonyms": "grazie",
@@ -618,6 +652,10 @@
    "translations": [
     "ich möchte",
     "ich hätte gerne"
+   ],
+   "acceptedTranslations": [
+    "ich würde gerne",
+    "ich hätte gern"
    ],
    "definition": "Forma gentile per chiedere qualcosa.",
    "example": "Vorrei un etto di prosciutto."
@@ -673,6 +711,11 @@
    "target": "Basta!",
    "translations": [
     "Es reicht!"
+   ],
+   "acceptedTranslations": [
+    "Genug!",
+    "Schluss!",
+    "Es reicht jetzt!"
    ],
    "definition": "Esclamazione per dire che non vuoi più.",
    "example": "Basta, non voglio più giocare!"
@@ -759,6 +802,10 @@
     "die Süßspeise",
     "der Nachtisch"
    ],
+   "acceptedTranslations": [
+    "die Nachspeise",
+    "die Süßigkeit"
+   ],
    "definition": "Cibo con molto zucchero.",
    "example": "La torta è un dolce.",
    "related": "L dulcis/-e",
@@ -811,6 +858,9 @@
    "translations": [
     "der Duft",
     "das Parfüm"
+   ],
+   "acceptedTranslations": [
+    "der Geruch"
    ],
    "definition": "Odore piacevole.",
    "example": "Che buon profumo!",

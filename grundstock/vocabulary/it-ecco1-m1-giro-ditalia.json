@@ -194,6 +194,11 @@
    "translations": [
     "momentan"
    ],
+   "acceptedTranslations": [
+    "im Moment",
+    "zurzeit",
+    "gerade"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -205,6 +210,9 @@
    "target": "nessuno/-a",
    "translations": [
     "niemand"
+   ],
+   "acceptedTranslations": [
+    "keiner"
    ],
    "tags": [
     "fakultativ"
@@ -241,6 +249,10 @@
    "target": "se no",
    "translations": [
     "ansonsten"
+   ],
+   "acceptedTranslations": [
+    "sonst",
+    "andernfalls"
    ],
    "tags": [
     "fakultativ"

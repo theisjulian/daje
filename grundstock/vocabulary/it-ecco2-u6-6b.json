@@ -32,6 +32,9 @@
    "translations": [
     "das Gesicht"
    ],
+   "acceptedTranslations": [
+    "das Antlitz"
+   ],
    "definition": "Faccia.",
    "example": "Ha un volto sereno.",
    "grammar": {
@@ -514,6 +517,9 @@
     "lehren",
     "unterrichten"
    ],
+   "acceptedTranslations": [
+    "beibringen"
+   ],
    "definition": "Trasmettere conoscenze.",
    "example": "Insegno italiano."
   },
@@ -632,6 +638,10 @@
     "das Gehalt",
     "das Arbeitsentgelt"
    ],
+   "acceptedTranslations": [
+    "der Verdienst",
+    "das Einkommen"
+   ],
    "definition": "Soldi che si ricevono ogni mese.",
    "example": "Lo stipendio arriva a fine mese.",
    "usage": "pl. gli stipendi",
@@ -662,6 +672,9 @@
     "die Peripherie",
     "der Stadtrand",
     "die Vorstadt"
+   ],
+   "acceptedTranslations": [
+    "der Außenbezirk"
    ],
    "definition": "Zona lontana dal centro di una città.",
    "example": "Abito in periferia.",

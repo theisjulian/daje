@@ -41,6 +41,9 @@
     "in letzter Zeit",
     "neuerdings"
    ],
+   "acceptedTranslations": [
+    "in der letzten Zeit"
+   ],
    "definition": "In questi ultimi tempi.",
    "example": "Ultimamente studio molto.",
    "family": "ultimo/-a",
@@ -160,6 +163,10 @@
     "günstig",
     "billig"
    ],
+   "acceptedTranslations": [
+    "preiswert",
+    "preisgünstig"
+   ],
    "definition": "Che costa poco.",
    "example": "Ho comprato la giacca a buon prezzo."
   },
@@ -168,6 +175,9 @@
    "target": "comprare",
    "translations": [
     "kaufen"
+   ],
+   "acceptedTranslations": [
+    "einkaufen"
    ],
    "definition": "Prendere qualcosa pagando.",
    "example": "Compro un vestito al negozio.",
@@ -179,6 +189,12 @@
    "translations": [
     "die Fahrkarte",
     "das Ticket"
+   ],
+   "acceptedTranslations": [
+    "die Karte",
+    "die Eintrittskarte",
+    "der Fahrschein",
+    "das Flugticket"
    ],
    "definition": "Pezzetto di carta per viaggiare o per entrare.",
    "example": "Filippo compra i biglietti per il volo.",
@@ -256,6 +272,9 @@
    "translations": [
     "sofort"
    ],
+   "acceptedTranslations": [
+    "gleich"
+   ],
    "definition": "Immediatamente.",
    "example": "Vieni subito!",
    "usage": "avv."
@@ -306,6 +325,9 @@
     "kontrollieren",
     "(über)prüfen"
    ],
+   "acceptedTranslations": [
+    "nachsehen"
+   ],
    "definition": "Verificare che tutto sia a posto.",
    "example": "Devo controllare l’orario dell’autobus.",
    "related": "E to control"
@@ -316,6 +338,9 @@
    "translations": [
     "der Zug",
     "die Bahn"
+   ],
+   "acceptedTranslations": [
+    "die Eisenbahn"
    ],
    "definition": "Mezzo che corre sui binari.",
    "example": "Prendiamo il treno per il centro.",
@@ -375,6 +400,9 @@
     "viel",
     "eine Menge"
    ],
+   "acceptedTranslations": [
+    "jede Menge"
+   ],
    "definition": "Espressione informale per dire: moltissimo.",
    "example": "Il taxi costa un sacco! Ho un sacco di compiti per domani.",
    "usage": "fam."
@@ -433,6 +461,9 @@
     "das Auto",
     "die Maschine"
    ],
+   "acceptedTranslations": [
+    "der Wagen"
+   ],
    "definition": "Veicolo con quattro ruote.",
    "example": "Vado all’aeroporto in macchina.",
    "grammar": {
@@ -463,6 +494,9 @@
     "hinaufgehen",
     "einsteigen"
    ],
+   "acceptedTranslations": [
+    "hochgehen"
+   ],
    "definition": "Andare verso l’alto o entrare in un mezzo.",
    "example": "Il treno parte. Devo salire.",
    "antonyms": "scendere",
@@ -478,6 +512,9 @@
     "gleich",
     "in Kürze"
    ],
+   "acceptedTranslations": [
+    "bald"
+   ],
    "definition": "Fra pochissimo tempo.",
    "example": "Tra poco arriviamo."
   },
@@ -487,6 +524,10 @@
    "translations": [
     "laufen",
     "gehen"
+   ],
+   "acceptedTranslations": [
+    "zu Fuß gehen",
+    "wandern"
    ],
    "definition": "Muoversi a piedi.",
    "example": "Dalla stazione dobbiamo camminare un po’.",

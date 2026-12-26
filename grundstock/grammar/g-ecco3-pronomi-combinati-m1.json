@@ -62,7 +62,8 @@
      "modelAnswer": "Sì, te lo presto.",
      "reject": [
       "costume"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -74,7 +75,8 @@
      "reject": [
       "foto",
       "Giulia"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -85,7 +87,8 @@
      "modelAnswer": "Sì, ve li porto.",
      "reject": [
       "cannoli"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -97,7 +100,8 @@
      "reject": [
       "ricetta",
       "fratello"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -108,7 +112,8 @@
      "modelAnswer": "Sì, te le compro.",
      "reject": [
       "castagne"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s6",
@@ -120,7 +125,8 @@
      "reject": [
       "fiori",
       "nonna"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -131,7 +137,8 @@
      "modelAnswer": "Sì, ve la racconto.",
      "reject": [
       "leggenda"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -143,7 +150,8 @@
      "reject": [
       "gioco",
       "bambini"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s9",
@@ -155,7 +163,8 @@
      "modelAnswer": "Sì, te ne do due.",
      "reject": [
       "biscotti"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }

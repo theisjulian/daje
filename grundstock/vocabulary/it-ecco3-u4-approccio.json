@@ -110,6 +110,11 @@
     "ortsansässig",
     "heimisch"
    ],
+   "acceptedTranslations": [
+    "lokal",
+    "örtlich",
+    "einheimisch"
+   ],
    "definition": "Del posto.",
    "example": "Compro frutta e verdura dai contadini locali.",
    "related": "E local"
@@ -119,6 +124,10 @@
    "target": "riutilizzare",
    "translations": [
     "weiterverwenden"
+   ],
+   "acceptedTranslations": [
+    "wiederverwenden",
+    "erneut verwenden"
    ],
    "definition": "Usare di nuovo.",
    "example": "Riutilizziamo le bottiglie di vetro."
@@ -166,6 +175,9 @@
    "translations": [
     "das Einkaufszentrum"
    ],
+   "acceptedTranslations": [
+    "das Einkaufscenter"
+   ],
    "definition": "Un grande edificio con tanti negozi.",
    "example": "Sabato andiamo al centro commerciale.",
    "grammar": {
@@ -202,6 +214,9 @@
    "target": "l’economia",
    "translations": [
     "die Wirtschaft"
+   ],
+   "acceptedTranslations": [
+    "die Ökonomie"
    ],
    "definition": "L’insieme di produzione, lavoro e soldi di un paese.",
    "example": "L’economia italiana dipende molto dalle esportazioni.",
@@ -241,6 +256,9 @@
    "target": "formare",
    "translations": [
     "bilden"
+   ],
+   "acceptedTranslations": [
+    "gründen"
    ],
    "definition": "Creare, fare nascere un gruppo o una cosa.",
    "example": "Abbiamo formato una band."
@@ -319,6 +337,9 @@
     "mehrdeutig",
     "uneinheitlich",
     "unklar"
+   ],
+   "acceptedTranslations": [
+    "zweideutig"
    ],
    "definition": "Che si può capire in modi diversi.",
    "example": "La sua risposta era ambigua.",
@@ -403,6 +424,9 @@
     "darstellen",
     "verkörpern"
    ],
+   "acceptedTranslations": [
+    "repräsentieren"
+   ],
    "definition": "Essere il simbolo di qualcosa; mostrare.",
    "example": "Il Colosseo rappresenta la storia di Roma."
   },
@@ -412,6 +436,9 @@
    "translations": [
     "die Leistungsfähigkeit",
     "die Wirksamkeit"
+   ],
+   "acceptedTranslations": [
+    "die Effizienz"
    ],
    "definition": "La capacità di fare bene un lavoro senza sprecare tempo.",
    "example": "L’efficienza dei treni tedeschi è famosa.",
@@ -489,6 +516,9 @@
     "bewirken",
     "hervorrufen"
    ],
+   "acceptedTranslations": [
+    "verursachen"
+   ],
    "definition": "Essere la causa di una cosa.",
    "example": "Il traffico provoca inquinamento."
   },
@@ -497,6 +527,9 @@
    "target": "la mancanza",
    "translations": [
     "der Mangel"
+   ],
+   "acceptedTranslations": [
+    "das Fehlen"
    ],
    "definition": "Il fatto che una cosa non c’è.",
    "example": "La mancanza di lavoro spinge molti giovani a partire.",

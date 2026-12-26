@@ -59,7 +59,7 @@
      ],
      "modelAnswer": "Lo studio da due anni.",
      "reject": [
-      "fa"
+      "anni fa"
      ],
      "hint": "da + tempo: senza fa"
     },
@@ -79,10 +79,10 @@
      ],
      "modelAnswer": "Sono arrivato tre giorni fa.",
      "reject": [
-      "da",
-      "prima",
-      "in",
-      "per"
+      "da tre giorni",
+      "in tre giorni",
+      "per tre giorni",
+      "prima tre giorni"
      ],
      "hint": "tempo + fa: senza un’altra parola prima"
     },

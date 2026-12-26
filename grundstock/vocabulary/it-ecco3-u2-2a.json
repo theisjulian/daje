@@ -32,6 +32,9 @@
    "translations": [
     "die Folge"
    ],
+   "acceptedTranslations": [
+    "die Episode"
+   ],
    "definition": "Una parte di una serie o di un programma.",
    "example": "Stasera esce la nuova puntata della mia serie preferita.",
    "usage": "Fernsehen, Rundfunk",
@@ -72,6 +75,9 @@
     "unterdessen",
     "währenddessen",
     "zunächst einmal"
+   ],
+   "acceptedTranslations": [
+    "inzwischen"
    ],
    "definition": "Nello stesso momento; per ora.",
    "example": "Tu prepari la pasta, io intanto apparecchio.",
@@ -229,6 +235,9 @@
     "aufmunternd",
     "ermutigend"
    ],
+   "acceptedTranslations": [
+    "motivierend"
+   ],
    "definition": "Che dà coraggio e speranza.",
    "example": "La prof mi ha scritto un commento incoraggiante.",
    "family": "il coraggio",
@@ -271,6 +280,10 @@
    "translations": [
     "derartig",
     "ähnlich"
+   ],
+   "acceptedTranslations": [
+    "dieser Art",
+    "solche(r, s)"
    ],
    "definition": "Di questo tipo.",
    "example": "Non ho mai visto una cosa del genere."
@@ -385,6 +398,9 @@
    "translations": [
     "unterstützen"
    ],
+   "acceptedTranslations": [
+    "behaupten"
+   ],
    "definition": "Aiutare qualcuno, stare dalla sua parte.",
    "example": "I miei genitori mi sostengono sempre.",
    "family": "tenere",
@@ -436,6 +452,9 @@
    "target": "il limite",
    "translations": [
     "die Grenze"
+   ],
+   "acceptedTranslations": [
+    "das Limit"
    ],
    "definition": "Il punto che non si deve superare.",
    "example": "Anche la pazienza ha un limite!",
@@ -566,6 +585,9 @@
    "translations": [
     "baden"
    ],
+   "acceptedTranslations": [
+    "schwimmen (gehen)"
+   ],
    "definition": "Entrare nell’acqua del mare o della vasca.",
    "example": "Al lago abbiamo fatto il bagno."
   },
@@ -583,6 +605,9 @@
    "target": "fare male",
    "translations": [
     "wehtun"
+   ],
+   "acceptedTranslations": [
+    "schmerzen"
    ],
    "definition": "Causare dolore.",
    "example": "Mi fa male la testa."
@@ -602,6 +627,10 @@
    "target": "fare schifo",
    "translations": [
     "eklig sein"
+   ],
+   "acceptedTranslations": [
+    "ekelhaft sein",
+    "widerlich sein"
    ],
    "definition": "Essere molto brutto o cattivo.",
    "example": "Questa minestra fa schifo!",
@@ -704,6 +733,9 @@
    "translations": [
     "gewisse/-r/-s",
     "sicher"
+   ],
+   "acceptedTranslations": [
+    "bestimmte(r, s)"
    ],
    "definition": "Sicuro; anche: alcuni, non tutti.",
    "example": "Certe persone parlano troppo.",

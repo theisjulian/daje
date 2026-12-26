@@ -480,14 +480,14 @@ Le canzoni italiane (ballare) [fanno ballare] tutti!
 
 %übung mittel | Sì, te lo faccio vedere
 ?ergaenzen | Rispondi con i pronomi. || Antworte mit Pronomen.
-Fai vedere le foto a Giulia? – Sì, … | gliele faccio vedere | Sì, gliele faccio vedere. | nicht: foto, Giulia
-Fai riparare la bici? – Sì, … | la faccio riparare | Sì, la faccio riparare. | nicht: bici
-Lasci guidare tuo fratello? – No, … | non lo lascio guidare | No, non lo lascio guidare. | nicht: fratello
-Mi fai sapere l’orario? – Sì, … | te lo faccio sapere | Sì, te lo faccio sapere. | nicht: orario
-Fate leggere l’articolo agli studenti? – Sì, … | glielo facciamo leggere | Sì, glielo facciamo leggere. | nicht: articolo, studenti
-Ci fai sentire la canzone? – Sì, … | ve la faccio sentire | Sì, ve la faccio sentire. | nicht: canzone
+Fai vedere le foto a Giulia? – Sì, … | gliele faccio vedere | Sì, gliele faccio vedere. | nicht: foto, Giulia | tipp: il pronome sostituisce il nome: non ripetere il nome
+Fai riparare la bici? – Sì, … | la faccio riparare | Sì, la faccio riparare. | nicht: bici | tipp: il pronome sostituisce il nome: non ripetere il nome
+Lasci guidare tuo fratello? – No, … | non lo lascio guidare | No, non lo lascio guidare. | nicht: fratello | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mi fai sapere l’orario? – Sì, … | te lo faccio sapere | Sì, te lo faccio sapere. | nicht: orario | tipp: il pronome sostituisce il nome: non ripetere il nome
+Fate leggere l’articolo agli studenti? – Sì, … | glielo facciamo leggere | Sì, glielo facciamo leggere. | nicht: articolo, studenti | tipp: il pronome sostituisce il nome: non ripetere il nome
+Ci fai sentire la canzone? – Sì, … | ve la faccio sentire | Sì, ve la faccio sentire. | nicht: canzone | tipp: il pronome sostituisce il nome: non ripetere il nome
 I tuoi genitori ti lasciano uscire? – Sì, … | mi lasciano uscire | Sì, mi lasciano uscire.
-Fai controllare i compiti alla prof? – Sì, … | glieli faccio controllare | Sì, glieli faccio controllare. | nicht: compiti, prof
+Fai controllare i compiti alla prof? – Sì, … | glieli faccio controllare | Sì, glieli faccio controllare. | nicht: compiti, prof | tipp: il pronome sostituisce il nome: non ripetere il nome
 ! I pronomi stanno prima di fare / lasciare: gliele faccio vedere (non: faccio vederle a lei). || Die Pronomen stehen vor fare / lasciare.
 
 %übung mittel | Costruisci la frase

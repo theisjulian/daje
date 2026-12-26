@@ -60,9 +60,11 @@
       "L’aiuto"
      ],
      "modelAnswer": "Lo aiuto.",
+     "elision": "lo",
      "reject": [
       "Paolo"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -73,7 +75,8 @@
      "modelAnswer": "Le telefono.",
      "reject": [
       "Marta"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -85,7 +88,8 @@
      "modelAnswer": "Gli chiedo l’ora.",
      "reject": [
       "ragazzo"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -96,7 +100,8 @@
      "modelAnswer": "Li ascoltiamo.",
      "reject": [
       "nonni"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -110,7 +115,10 @@
       "amici",
       "gli telefonate loro"
      ],
-     "hint": "gli o loro, non tutti e due"
+     "hint": "gli o loro, non tutti e due",
+     "rejectHints": {
+      "amici": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s6",
@@ -121,7 +129,8 @@
      "modelAnswer": "La chiami?",
      "reject": [
       "amica"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -133,7 +142,8 @@
      "modelAnswer": "Le domando un esempio.",
      "reject": [
       "prof"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -143,9 +153,11 @@
       "L’aiutate"
      ],
      "modelAnswer": "La aiutate?",
+     "elision": "la",
      "reject": [
       "mamma"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }

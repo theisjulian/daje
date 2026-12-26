@@ -87,7 +87,9 @@ function hwShow(code) {
 }
 /* „Link für die Klasse“ im Kasten „Für den Unterricht“ einer Übung (Hausaufgabe oder Stunde): öffnet das
    Klassenlink-Fenster nur für diese Übung; die Unterrichtsmappe bleibt unberührt. */
-const hwButton = key => (typeof isTeacher === 'function' && isTeacher() && !(typeof EMBED !== 'undefined' && EMBED) && /^[lg]:/.test(key || '') ? `<button class="button primary kl-one" data-kl-one="${esc(key.slice(2))}">Mit Klasse teilen</button><button class="button secondary bm-enter" data-bm-enter="${esc(key.slice(2))}">Beamer-Ansicht</button>` : '');
+/* Build 46 (N45-12): eine Hörübung, die Lernende nicht öffnen können, wird nicht einzeln geteilt (Beamer bleibt) */
+const hwTeilbar = key => key[0] !== 'l' || !listeningHiddenForLearners(findTask(key.slice(2)));
+const hwButton = key => (typeof isTeacher === 'function' && isTeacher() && !(typeof EMBED !== 'undefined' && EMBED) && /^[lg]:/.test(key || '') ? `${hwTeilbar(key) ? `<button class="button primary kl-one" data-kl-one="${esc(key.slice(2))}">Mit Klasse teilen</button>` : ''}<button class="button secondary bm-enter" data-bm-enter="${esc(key.slice(2))}">Beamer-Ansicht</button>` : '');
 /* „Beamer-Ansicht“ einer Übung (Kasten „Für den Unterricht“, auch auf iPad hochkant ohne Kopfzeilen-Knopf, und Karten der
    Themenseite, Build 9 N5): erst die Übung öffnen, dann den Beamer – nie die Themenliste an den Beamer. */
 document.addEventListener('click', e => {
@@ -138,7 +140,7 @@ function taskListHTML(rows, { title, name, extra = '', pick = null, kern = new S
     const sub = r.kind === 'grammar' && r.x.grammar ? `<small class="hw-topic" lang="${esc(r.x.language)}">${esc(r.x.grammar.topicTitle)}</small>` : '';
     const words = r.kind === 'vocabulary' ? hwWords(r.x) : null;
     const wbar = words ? `<span class="hw-words"><span class="hw-wbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round((100 * words.seen) / (words.need || 1)))}%"></i></span><small>${words.seen} von ${words.total} Wörtern geübt · erledigt ab ${words.need}</small></span>` : '';
-    return `<li class="${ok ? 'is-done' : ''}"><span class="hw-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="hw-text"><b>${esc(r.x.title)}</b>${sub}<small><span>${HW_KIND[r.kind]}</span>${multiSt && stOf(r) ? ` · <span class="hw-stufe">Stufe ${stOf(r)}</span>` : ''} · ${esc(portalLang(r.x.language))} · ${esc(r.x.level)}${ok ? ' · <span>erledigt</span>' : ''}</small>${wbar}</span>${action}</li>`;
+    return `<li class="${ok ? 'is-done' : ''}"><span class="hw-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="hw-text"><b>${esc(r.x.title)}</b>${sub}<small><span>${HW_KIND[r.kind]}</span>${multiSt && stOf(r) ? `&nbsp;· <span class="hw-stufe">Stufe ${stOf(r)}</span>` : ''}&nbsp;· ${esc(portalLang(r.x.language))}&nbsp;· ${esc(r.x.level)}${ok ? '&nbsp;· <span>erledigt</span>' : ''}</small>${wbar}</span>${action}</li>`;
   };
   return `<div class="page">
     <header class="page-head"><div class="eyebrow">${name ? 'Klassensitzung · ' + esc(name) : 'Aufgaben für die Stunde'}</div><h1>${esc(title || 'Deine Aufgaben')}</h1>${must.length || !link ? `<p>${done} von ${must.length} erledigt.</p>
@@ -1287,20 +1289,31 @@ async function tdashLoad() {
     }
     return r;
   };
+  /* Build 46 (N45-04): Liste, aus der gerade geübt wird – Klassensitzung und Aufgabenlink zählen gleich wie ihre Aufgabenliste:
+     gewählte Stufe, Kern als Pflicht, „Mehr Übung“ freiwillig (opt). wahl: Es gibt Stufen, aber noch keine ist gewählt. */
+  const hwListe = () => {
+    const kl = klActive === 'klasse' && klCur, hw = klActive === 'aufgabe' && hwCurrent;
+    if (!kl && !hw) return null;
+    const me = kl ? klCur : { items: hwCurrent.i, title: hwCurrent.t, stufe: hwStufe(hwCurrent.code) };
+    const items = klMyItems(me);
+    const opt = new Set([...klKernTeile(me.items, me.title).mehr, ...((kl && klCur.zusatz) || [])]);
+    const rows = items.map(hwResolve).filter(Boolean);
+    const stufen = new Set(rows.filter(r => opt.has(r.x.id)).map(r => r.x.grammar?.difficulty).filter(Boolean));
+    return { rows, opt, must: rows.filter(r => !opt.has(r.x.id)), wahl: !!hw && klAlleStufen(me.title) && !me.stufe && stufen.size > 1 };
+  };
   // „Nächste Aufgabe“ nach der Korrektur, wenn die Übung aus der Liste geöffnet wurde
   const baseBanner = resultBanner;
   resultBanner = function (x) {
     const html = baseBanner.apply(this, arguments);
-    const list = klActive === 'klasse' && klCur ? klMyItems(klCur) : klActive === 'aufgabe' && hwCurrent ? hwCurrent.i : null;
-    if (!html || !list) return html;
-    const rows = list.map(hwResolve).filter(Boolean);
+    const list = html && hwListe();
+    if (!list) return html;
+    const { rows, opt, must, wahl } = list;
     const i = rows.findIndex(r => r.x.id === x.id);
     if (i < 0) return html;
     // Build 15: freiwillige Übungen (Mehr Übung, Zusatz) zählen nicht mit und kommen erst nach den Pflichtübungen
-    const opt = klActive === 'klasse' && klCur ? new Set([...klKernTeile(klCur.items, klCur.title).mehr, ...(klCur.zusatz || [])]) : new Set();
-    const must = rows.filter(r => !opt.has(r.x.id));
+    // Build 46 (N45-04): ohne gewählte Stufe führt nach dem Kern nur „Zur Aufgabenliste“ weiter (dort steht die Wahl)
     const order = rows.slice(i + 1).concat(rows.slice(0, i));
-    const next = order.find(r => !hwDone(r) && !opt.has(r.x.id)) || order.find(r => !hwDone(r));
+    const next = order.find(r => !hwDone(r) && !opt.has(r.x.id)) || (wahl ? null : order.find(r => !hwDone(r)));
     const btn = next ? (next.kind === 'vocabulary' ? `<button class="button primary" data-vocab-set="${esc(next.x.id)}">Nächste Aufgabe</button>` : `<button class="button primary" data-lesson="${esc(next.x.id)}">Nächste Aufgabe</button>`) : '';
     return html.replace('</section>', `<div class="hw-next"><span>${must.filter(hwDone).length} von ${must.length} erledigt</span>${btn}<button class="button secondary" data-kl-list>Zur Aufgabenliste</button></div></section>`);
   };
@@ -1315,8 +1328,8 @@ async function tdashLoad() {
     const setId = f && String(session.words[0]?.id || '').replace(/-[^-]+$/, '');
     const r = baseFinish.apply(this, arguments);
     if (!f) return r;
-    const list = f === 'klasse' ? klCur.items : hwCurrent.i;
-    const rows = list.map(hwResolve).filter(Boolean);
+    const { rows, must } = hwListe() || { rows: (f === 'klasse' ? klCur.items : hwCurrent.i).map(hwResolve).filter(Boolean) };
+    const zahl = must || rows;
     const me = rows.find(z => z.kind === 'vocabulary' && (z.x.id === setId || z.x.entries.some(w => session?.words?.[0]?.id === z.x.id + '-' + w.id)));
     const box = document.querySelector('.round-result .session-actions');
     if (!box) return r;
@@ -1324,7 +1337,7 @@ async function tdashLoad() {
     if (leave) leave.textContent = 'Zur Aufgabenliste';
     if (me) {
       const w = hwWords(me.x);
-      box.insertAdjacentHTML('beforebegin', `<div class="hw-next hw-next-words"><span>${esc(me.x.title)}: ${w.seen} von ${w.total} Wörtern geübt${w.seen >= w.need ? ' · erledigt' : ' · erledigt ab ' + w.need}</span><span>${rows.filter(hwDone).length} von ${rows.length} Aufgaben erledigt</span></div>`);
+      box.insertAdjacentHTML('beforebegin', `<div class="hw-next hw-next-words"><span>${esc(me.x.title)}: ${w.seen} von ${w.total} Wörtern geübt${w.seen >= w.need ? ' · erledigt' : ' · erledigt ab ' + w.need}</span><span>${zahl.filter(hwDone).length} von ${zahl.length} Aufgaben erledigt</span></div>`);
     }
     return r;
   };

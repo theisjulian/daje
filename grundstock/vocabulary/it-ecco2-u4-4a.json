@@ -92,6 +92,9 @@
    "translations": [
     "jdm helfen"
    ],
+   "acceptedTranslations": [
+    "jdm zur Hand gehen"
+   ],
    "definition": "Aiutare qualcuno.",
    "example": "Mi dai una mano con i compiti?",
    "acceptedAnswers": [
@@ -104,6 +107,9 @@
    "target": "rompersi, rotto",
    "translations": [
     "kaputtgehen"
+   ],
+   "acceptedTranslations": [
+    "zerbrechen"
    ],
    "definition": "Diventare inutilizzabile, andare in pezzi.",
    "example": "Il telefono si è rotto.",
@@ -181,6 +187,9 @@
    "translations": [
     "gebraucht"
    ],
+   "acceptedTranslations": [
+    "benutzt"
+   ],
    "definition": "Già utilizzato da altri.",
    "example": "Compro un libro usato.",
    "antonyms": "nuovo",
@@ -250,6 +259,9 @@
    "translations": [
     "jemand"
    ],
+   "acceptedTranslations": [
+    "irgendjemand"
+   ],
    "definition": "Una persona non precisata.",
    "example": "Qualcuno bussa alla porta."
   },
@@ -269,6 +281,9 @@
    "translations": [
     "kaputt",
     "gebrochen"
+   ],
+   "acceptedTranslations": [
+    "zerbrochen"
    ],
    "definition": "Danneggiato, non funziona.",
    "example": "Il vaso è rotto."
@@ -300,6 +315,9 @@
     "im Ernst",
     "ernsthaft"
    ],
+   "acceptedTranslations": [
+    "wirklich"
+   ],
    "definition": "Senza scherzare.",
    "example": "Dici sul serio?"
   },
@@ -321,6 +339,9 @@
    "target": "costoso/-a",
    "translations": [
     "teuer"
+   ],
+   "acceptedTranslations": [
+    "kostspielig"
    ],
    "definition": "Che costa molto.",
    "example": "È un orologio molto costoso."

@@ -43,6 +43,9 @@
     "die Wahl",
     "die Entscheidung"
    ],
+   "acceptedTranslations": [
+    "die Auswahl"
+   ],
    "definition": "Il fatto di scegliere tra più cose.",
    "example": "Dopo la scuola devo fare una scelta importante.",
    "family": "scegliere",
@@ -89,6 +92,9 @@
    "translations": [
     "die Mischung",
     "das Durcheinander"
+   ],
+   "acceptedTranslations": [
+    "der Mix"
    ],
    "definition": "Un insieme di cose diverse.",
    "example": "Nella mia classe c’è un mix di culture.",
@@ -266,6 +272,9 @@
    "translations": [
     "bemerken"
    ],
+   "acceptedTranslations": [
+    "merken"
+   ],
    "definition": "Vedere, accorgersi di una cosa.",
    "example": "Hai notato il nuovo taglio di capelli di Sara?",
    "related": "E to notice; F noter"
@@ -352,6 +361,10 @@
     "so",
     "derart"
    ],
+   "acceptedTranslations": [
+    "dermaßen",
+    "so sehr"
+   ],
    "definition": "In modo così forte.",
    "example": "Ero talmente stanco che mi sono addormentato."
   },
@@ -402,6 +415,9 @@
     "steif",
     "starr"
    ],
+   "acceptedTranslations": [
+    "streng"
+   ],
    "definition": "Duro, che non si piega; anche: severo.",
    "example": "Le regole di questa scuola sono rigide.",
    "related": "F rigide"
@@ -412,6 +428,10 @@
    "translations": [
     "zurückkehren"
    ],
+   "acceptedTranslations": [
+    "heimkehren",
+    "zurückkommen"
+   ],
    "definition": "Tornare a casa o nel proprio paese.",
    "example": "Siamo rientrati in Italia ieri sera."
   },
@@ -421,6 +441,10 @@
    "translations": [
     "erweitern",
     "vergrößern"
+   ],
+   "acceptedTranslations": [
+    "steigern",
+    "vermehren"
    ],
    "definition": "Fare diventare più grande.",
    "example": "Un anno all’estero accresce le tue competenze.",

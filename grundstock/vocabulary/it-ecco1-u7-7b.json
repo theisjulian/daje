@@ -51,6 +51,10 @@
    "translations": [
     "einige"
    ],
+   "acceptedTranslations": [
+    "ein paar",
+    "manche"
+   ],
    "definition": "Un piccolo numero di persone o cose.",
    "example": "Alcuni amici vengono.",
    "usage": "Alcune persone sono in spiaggia e altre sono in piazza a prendere un caffè. – Einige Leute sind am Strand, andere sind auf dem Platz, um einen Kaffee zu trinken."
@@ -83,6 +87,9 @@
    "target": "storico/-a",
    "translations": [
     "historisch"
+   ],
+   "acceptedTranslations": [
+    "geschichtlich"
    ],
    "definition": "Che appartiene al passato o ha importanza nella storia.",
    "example": "Il centro storico di Sanremo è molto bello.",
@@ -149,6 +156,9 @@
    "translations": [
     "der Imbiss"
    ],
+   "acceptedTranslations": [
+    "der Snack"
+   ],
    "definition": "Piccolo pasto veloce.",
    "example": "Faccio uno spuntino alle dieci.",
    "grammar": {
@@ -197,6 +207,10 @@
     "der Kassenbon",
     "Kassenzettel"
    ],
+   "acceptedTranslations": [
+    "der Beleg",
+    "die Quittung"
+   ],
    "definition": "Foglio che si riceve dopo aver pagato.",
    "example": "Al bar prendiamo lo scontrino alla cassa.",
    "grammar": {
@@ -214,6 +228,10 @@
    "target": "sedersi (mi siedo)",
    "translations": [
     "sich setzen"
+   ],
+   "acceptedTranslations": [
+    "sich hinsetzen",
+    "Platz nehmen"
    ],
    "definition": "Mettersi su una sedia.",
    "example": "Leo si siede sulla sedia.",
@@ -276,6 +294,10 @@
    "translations": [
     "jdm/(auf) etw. vertrauen"
    ],
+   "acceptedTranslations": [
+    "jdm trauen",
+    "sich auf jdn/etw. verlassen"
+   ],
    "definition": "Avere fiducia in qualcuno.",
    "example": "Io non mi fido del GPS.",
    "acceptedAnswers": [
@@ -317,6 +339,9 @@
    "translations": [
     "der Ort"
    ],
+   "acceptedTranslations": [
+    "die Stelle"
+   ],
    "definition": "Posto preciso.",
    "example": "Sanremo è un luogo dove molte persone si divertono.",
    "usage": "pl. i luoghi",
@@ -355,6 +380,11 @@
    "translations": [
     "im + Monatsnamen"
    ],
+   "acceptedTranslations": [
+    "nach",
+    "zu",
+    "um"
+   ],
    "definition": "Piccola parola che, davanti al nome di un mese, indica quando succede qualcosa.",
    "example": "A luglio vado in Italia."
   },
@@ -383,6 +413,9 @@
    "translations": [
     "unterschreiben"
    ],
+   "acceptedTranslations": [
+    "signieren"
+   ],
    "definition": "Mettere il proprio nome in fondo a un documento.",
    "example": "Ligabue firma degli autografi per i suoi fan."
   },
@@ -391,6 +424,9 @@
    "target": "perfino",
    "translations": [
     "sogar"
+   ],
+   "acceptedTranslations": [
+    "selbst"
    ],
    "definition": "Anche, addirittura.",
    "example": "Amo Liga. Ho perfino un autografo.",
@@ -425,6 +461,9 @@
    "translations": [
     "einige"
    ],
+   "acceptedTranslations": [
+    "ein paar"
+   ],
    "definition": "Un piccolo numero di persone o cose.",
    "example": "A Roma faccio qualche foto.",
    "related": "F quelque"
@@ -452,6 +491,9 @@
    "target": "accorgersi di qn/qs",
    "translations": [
     "jdn/etw. bemerken"
+   ],
+   "acceptedTranslations": [
+    "etw. merken"
    ],
    "definition": "Notare qualcosa che prima non si vedeva.",
    "example": "Giorgia si accorge di essere in ritardo.",
@@ -493,6 +535,10 @@
    "translations": [
     "leer (Batterie, Akku)"
    ],
+   "acceptedTranslations": [
+    "entladen",
+    "nicht aufgeladen"
+   ],
    "definition": "Senza energia: non funziona più.",
    "example": "Il mio cellulare è scarico.",
    "usage": "pl. scarichi/-che"
@@ -522,6 +568,9 @@
    "translations": [
     "richtig",
     "gerecht"
+   ],
+   "acceptedTranslations": [
+    "korrekt"
    ],
    "definition": "Corretto, senza errore.",
    "example": "La risposta è giusta.",
@@ -561,6 +610,9 @@
    "translations": [
     "drehen",
     "abbiegen"
+   ],
+   "acceptedTranslations": [
+    "umdrehen"
    ],
    "definition": "Cambiare direzione.",
    "example": "Dovete girare a sinistra."
@@ -613,6 +665,10 @@
    "translations": [
     "unbedingt"
    ],
+   "acceptedTranslations": [
+    "auf jeden Fall",
+    "zwangsläufig"
+   ],
    "definition": "Obbligatoriamente.",
    "example": "Devi per forza venire!"
   },
@@ -621,6 +677,9 @@
    "target": "la pista ciclabile",
    "translations": [
     "der Fahrradweg"
+   ],
+   "acceptedTranslations": [
+    "der Radweg"
    ],
    "definition": "Strada riservata alle biciclette.",
    "example": "In Liguria c’è una pista ciclabile lunga.",
@@ -640,6 +699,10 @@
    "translations": [
     "ausgezeichnet",
     "sehr gut"
+   ],
+   "acceptedTranslations": [
+    "hervorragend",
+    "super"
    ],
    "definition": "Molto buono.",
    "example": "Andiamo in bici. – Ottima idea!",

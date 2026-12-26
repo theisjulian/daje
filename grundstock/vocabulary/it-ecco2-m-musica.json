@@ -48,6 +48,10 @@
     "Volks-",
     "populär"
    ],
+   "acceptedTranslations": [
+    "beliebt",
+    "volkstümlich"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -83,6 +87,9 @@
    "target": "conosciuto/-a",
    "translations": [
     "bekannt"
+   ],
+   "acceptedTranslations": [
+    "berühmt"
    ],
    "tags": [
     "fakultativ"
@@ -155,6 +162,9 @@
    "target": "rispecchiare",
    "translations": [
     "widerspiegeln"
+   ],
+   "acceptedTranslations": [
+    "spiegeln"
    ],
    "tags": [
     "fakultativ"
@@ -413,6 +423,9 @@
    "translations": [
     "die (Musik-)Platte"
    ],
+   "acceptedTranslations": [
+    "die Schallplatte"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -436,6 +449,9 @@
    "translations": [
     "die Art",
     "die Sorte"
+   ],
+   "acceptedTranslations": [
+    "das Genre"
    ],
    "tags": [
     "fakultativ"
@@ -514,6 +530,10 @@
    "translations": [
     "der Saal"
    ],
+   "acceptedTranslations": [
+    "die Halle",
+    "der Raum"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -535,6 +555,10 @@
    "target": "il casinò, i casinò",
    "translations": [
     "das Kasino"
+   ],
+   "acceptedTranslations": [
+    "das Spielcasino",
+    "das Casino"
    ],
    "tags": [
     "fakultativ"

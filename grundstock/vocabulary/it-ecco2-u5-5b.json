@@ -70,6 +70,9 @@
     "der Lauf",
     "das Rennen"
    ],
+   "acceptedTranslations": [
+    "das Wettrennen"
+   ],
    "definition": "Gara di velocità.",
    "example": "La corsa è molto veloce.",
    "grammar": {
@@ -87,6 +90,9 @@
    "target": "l’origine",
    "translations": [
     "die Herkunft"
+   ],
+   "acceptedTranslations": [
+    "die Abstammung"
    ],
    "definition": "Punto di partenza.",
    "example": "L’origine della festa è antica.",
@@ -205,6 +211,9 @@
     "anhaben",
     "tragen (Kleidung)"
    ],
+   "acceptedTranslations": [
+    "anziehen"
+   ],
    "definition": "Mettere addosso.",
    "example": "Indosso una giacca."
   },
@@ -233,6 +242,10 @@
    "target": "azzurro/-a",
    "translations": [
     "blau"
+   ],
+   "acceptedTranslations": [
+    "himmelblau",
+    "hellblau"
    ],
    "definition": "Colore del cielo sereno.",
    "example": "Il mare è azzurro.",
@@ -353,6 +366,9 @@
     "ziemlich",
     "lieber"
    ],
+   "acceptedTranslations": [
+    "vielmehr"
+   ],
    "definition": "In modo abbastanza intenso.",
    "example": "È piuttosto difficile.",
    "usage": "avv."
@@ -438,6 +454,9 @@
     "alt",
     "betagt"
    ],
+   "acceptedTranslations": [
+    "älter"
+   ],
    "definition": "Che ha un’età avanzata.",
    "example": "La nonna è anziana.",
    "synonyms": "vecchio/-a",
@@ -508,6 +527,9 @@
    "translations": [
     "senkrecht"
    ],
+   "acceptedTranslations": [
+    "vertikal"
+   ],
    "definition": "Dritto dall’alto in basso.",
    "example": "La parete è verticale.",
    "related": "E vertical"
@@ -518,6 +540,9 @@
    "translations": [
     "der Weg",
     "die Strecke"
+   ],
+   "acceptedTranslations": [
+    "die Route"
    ],
    "definition": "Strada che si fa.",
    "example": "Il percorso è lungo.",
@@ -539,6 +564,11 @@
     "ganz",
     "gesamt"
    ],
+   "acceptedTranslations": [
+    "total",
+    "völlig",
+    "komplett"
+   ],
    "definition": "Completo.",
    "example": "La spesa totale è di dieci euro.",
    "related": "E total"
@@ -549,6 +579,9 @@
    "translations": [
     "der Wettbewerb",
     "Wettkampf"
+   ],
+   "acceptedTranslations": [
+    "das Rennen"
    ],
    "definition": "Competizione tra più persone.",
    "example": "La gara è domani.",

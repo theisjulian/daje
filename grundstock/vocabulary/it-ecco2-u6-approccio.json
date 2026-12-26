@@ -378,6 +378,9 @@
    "translations": [
     "anziehen"
    ],
+   "acceptedTranslations": [
+    "anlocken"
+   ],
    "definition": "Tirare a sé, attirare.",
    "example": "La città attrae molti turisti.",
    "related": "E to attract",
@@ -502,6 +505,9 @@
     "besonderer",
     "besondere/-s"
    ],
+   "acceptedTranslations": [
+    "speziell"
+   ],
    "definition": "Speciale.",
    "example": "Ha una caratteristica particolare.",
    "related": "E particular"
@@ -550,6 +556,9 @@
    "target": "il guadagno",
    "translations": [
     "der Verdienst"
+   ],
+   "acceptedTranslations": [
+    "der Gewinn"
    ],
    "definition": "Quanto si riceve per un lavoro.",
    "example": "Il guadagno è buono.",

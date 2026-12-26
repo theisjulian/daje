@@ -60,6 +60,10 @@
    "translations": [
     "das Unternehmen"
    ],
+   "acceptedTranslations": [
+    "die Firma",
+    "der Betrieb"
+   ],
    "definition": "Un’organizzazione che produce o vende qualcosa.",
    "example": "Nella scuola italiana la formazione scuola-lavoro (FSL, prima chiamata «alternanza scuola-lavoro» e poi PCTO) permette agli studenti di unire le lezioni in classe a periodi di formazione presso imprese o enti pubblici e privati, ma anche nei laboratori della scuola.",
    "grammar": {
@@ -217,6 +221,10 @@
    "translations": [
     "unentgeltlich",
     "kostenlos"
+   ],
+   "acceptedTranslations": [
+    "gratis",
+    "umsonst"
    ],
    "definition": "Senza pagare, gratis.",
    "example": "Attenzione: per legge questi periodi non sono un vero rapporto di lavoro, e le aziende ospitano gli studenti gratuitamente."

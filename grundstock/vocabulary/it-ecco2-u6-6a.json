@@ -196,6 +196,10 @@
    "translations": [
     "das Event"
    ],
+   "acceptedTranslations": [
+    "das Ereignis",
+    "die Veranstaltung"
+   ],
    "definition": "Fatto importante.",
    "example": "È un evento unico.",
    "grammar": {
@@ -440,6 +444,9 @@
     "jdn/etw. anfeuern",
     "zu jdm/etw. halten"
    ],
+   "acceptedTranslations": [
+    "Fan sein von jdm"
+   ],
    "definition": "Sostenere una squadra.",
    "example": "Tifo per l’Inter.",
    "acceptedAnswers": [
@@ -562,6 +569,9 @@
     "aus etw. kommen",
     "herkommen"
    ],
+   "acceptedTranslations": [
+    "stammen aus"
+   ],
    "definition": "Venire da un luogo.",
    "example": "Provengo dalla Francia.",
    "acceptedAnswers": [
@@ -575,6 +585,9 @@
    "translations": [
     "glücklich (im Sinn von: Glück habend)",
     "vom Glück begünstigt"
+   ],
+   "acceptedTranslations": [
+    "Glück haben"
    ],
    "definition": "Che ha la buona sorte dalla sua parte.",
    "example": "Sei fortunato!",
@@ -656,6 +669,9 @@
     "die Herkunft",
     "der Ursprung",
     "die Quelle"
+   ],
+   "acceptedTranslations": [
+    "die Abstammung"
    ],
    "definition": "Punto di partenza.",
    "example": "L’origine della festa è antica.",

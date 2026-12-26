@@ -62,7 +62,8 @@
      "modelAnswer": "Lo guardo.",
      "reject": [
       "video"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -73,7 +74,8 @@
      "modelAnswer": "Le scrivo.",
      "reject": [
       "Marta"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -84,7 +86,8 @@
      "modelAnswer": "Non li conosco.",
      "reject": [
       "ragazzi"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -96,7 +99,8 @@
      "modelAnswer": "Gli mando una mail.",
      "reject": [
       "professore"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -108,6 +112,7 @@
      "reject": [
       "foto"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "stasera"
      ]
@@ -122,6 +127,7 @@
      "reject": [
       "biblioteca"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "ogni lunedì"
      ]
@@ -130,12 +136,14 @@
      "id": "s7",
      "start": "Uso **la password** solo a casa. → …",
      "acceptedAnswers": [
-      "La uso"
+      "La uso",
+      "L’uso"
      ],
      "modelAnswer": "La uso solo a casa.",
      "reject": [
       "password"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "solo",
       "a casa"
@@ -150,7 +158,8 @@
      "modelAnswer": "Ne ho tre.",
      "reject": [
       "profili"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s9",
@@ -164,7 +173,10 @@
       "film",
       "lo voglio vederlo"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "film": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s10",

@@ -63,6 +63,10 @@
     "ziemlich",
     "genug"
    ],
+   "acceptedTranslations": [
+    "recht",
+    "genügend"
+   ],
    "definition": "Quanto basta; piuttosto.",
    "example": "In italiano vado abbastanza bene.",
    "usage": "avv."
@@ -134,6 +138,10 @@
    "translations": [
     "manchmal"
    ],
+   "acceptedTranslations": [
+    "ab und zu",
+    "hin und wieder"
+   ],
    "definition": "In alcune occasioni, non sempre.",
    "example": "Qualche volta leggo libri, ma non spesso.",
    "antonyms": "spesso",
@@ -172,6 +180,9 @@
    "translations": [
     "zum Glück",
     "umso besser"
+   ],
+   "acceptedTranslations": [
+    "Gott sei Dank"
    ],
    "definition": "Espressione di sollievo.",
    "example": "Il latino è pesante. Meno male che il prof è bravo."
@@ -233,6 +244,9 @@
     "genau",
     "wirklich"
    ],
+   "acceptedTranslations": [
+    "echt"
+   ],
    "definition": "Parola per rafforzare: davvero.",
    "example": "Il rock è proprio la mia musica.",
    "usage": "avv."
@@ -269,6 +283,9 @@
     "hoch",
     "hier: gut"
    ],
+   "acceptedTranslations": [
+    "groß"
+   ],
    "definition": "Di grande altezza o di buon livello.",
    "example": "Evviva! Ho preso un voto alto.",
    "related": "L altus"
@@ -281,7 +298,8 @@
     "sobald"
    ],
    "acceptedTranslations": [
-    "als"
+    "als",
+    "wann"
    ],
    "definition": "Parola per indicare un momento.",
    "example": "Quando il De Carli arriva, Khalid non c’è."
@@ -304,6 +322,10 @@
    "translations": [
     "schreien"
    ],
+   "acceptedTranslations": [
+    "rufen",
+    "brüllen"
+   ],
    "definition": "Parlare a voce molto alta.",
    "example": "Khalid grida: aiuto!"
   },
@@ -312,6 +334,10 @@
    "target": "il mistero",
    "translations": [
     "das Geheimnis"
+   ],
+   "acceptedTranslations": [
+    "das Rätsel",
+    "das Mysterium"
    ],
    "definition": "Cosa che non si spiega.",
    "example": "Il mistero del castello.",
@@ -352,6 +378,9 @@
    "translations": [
     "langweilig"
    ],
+   "acceptedTranslations": [
+    "öde"
+   ],
    "definition": "Che annoia; che non interessa.",
    "example": "Secondo me storia è noiosa. Dormo sempre."
   },
@@ -360,6 +389,9 @@
    "target": "parlare",
    "translations": [
     "sprechen"
+   ],
+   "acceptedTranslations": [
+    "reden"
    ],
    "definition": "Usare la voce per comunicare.",
    "example": "Parlo con la mia amica.",
@@ -393,6 +425,10 @@
     "hübsch",
     "nett"
    ],
+   "acceptedTranslations": [
+    "süß",
+    "lieb"
+   ],
    "definition": "Gentile e piacevole da guardare.",
    "example": "Che cane carino!"
   },
@@ -401,6 +437,10 @@
    "target": "alla moda",
    "translations": [
     "modisch"
+   ],
+   "acceptedTranslations": [
+    "in Mode",
+    "modern"
    ],
    "definition": "Secondo quello che piace in questo periodo.",
    "example": "La prof ha sempre vestiti alla moda.",
@@ -421,6 +461,10 @@
    "target": "davvero",
    "translations": [
     "wirklich"
+   ],
+   "acceptedTranslations": [
+    "tatsächlich",
+    "echt"
    ],
    "definition": "Veramente, senza dubbio.",
    "example": "Questo prof è davvero bravo.",
@@ -512,6 +556,9 @@
     "wenigstens",
     "zumindest"
    ],
+   "acceptedTranslations": [
+    "mindestens"
+   ],
    "definition": "Come minimo.",
    "example": "Almeno io capisco matematica.",
    "usage": "avv."
@@ -553,6 +600,10 @@
    "translations": [
     "gebrauchen",
     "(be)nutzen"
+   ],
+   "acceptedTranslations": [
+    "verwenden",
+    "benützen"
    ],
    "definition": "Servirsi di qualcosa.",
    "example": "Greta usa molto i nuovi media.",

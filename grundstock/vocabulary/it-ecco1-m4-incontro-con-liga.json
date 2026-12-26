@@ -33,6 +33,9 @@
     "einigermaßen gut",
     "so lala"
    ],
+   "acceptedTranslations": [
+    "mittelmäßig"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -44,6 +47,9 @@
    "target": "non … nemmeno",
    "translations": [
     "nicht einmal"
+   ],
+   "acceptedTranslations": [
+    "auch nicht"
    ],
    "tags": [
     "fakultativ"
@@ -120,6 +126,9 @@
    "translations": [
     "das Treffen"
    ],
+   "acceptedTranslations": [
+    "die Begegnung"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -141,6 +150,9 @@
    "translations": [
     "nämlich",
     "tatsächlich"
+   ],
+   "acceptedTranslations": [
+    "in der Tat"
    ],
    "tags": [
     "fakultativ"
@@ -165,6 +177,9 @@
    "target": "qualcuno",
    "translations": [
     "jemand"
+   ],
+   "acceptedTranslations": [
+    "irgendjemand"
    ],
    "tags": [
     "fakultativ"
@@ -317,6 +332,9 @@
    "translations": [
     "der Lärm"
    ],
+   "acceptedTranslations": [
+    "der Krach"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -337,6 +355,10 @@
    "target": "la sala",
    "translations": [
     "der Saal"
+   ],
+   "acceptedTranslations": [
+    "die Halle",
+    "der Raum"
    ],
    "tags": [
     "fakultativ"

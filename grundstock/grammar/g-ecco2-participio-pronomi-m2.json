@@ -58,9 +58,11 @@
       "l’ho visto"
      ],
      "modelAnswer": "Sì, l’ho visto.",
+     "elision": "lo",
      "reject": [
       "Pantheon"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -69,10 +71,15 @@
       "l’abbiamo visitata"
      ],
      "modelAnswer": "Sì, l’abbiamo visitata.",
+     "elision": "la",
      "reject": [
       "Basilica",
       "visitato"
-     ]
+     ],
+     "hint": "con lo, la, li, le prima del verbo il participio concorda: visto, vista, visti, viste",
+     "rejectHints": {
+      "Basilica": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s3",
@@ -84,7 +91,11 @@
      "reject": [
       "foto",
       "fatto"
-     ]
+     ],
+     "hint": "con lo, la, li, le prima del verbo il participio concorda: visto, vista, visti, viste",
+     "rejectHints": {
+      "foto": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s4",
@@ -96,7 +107,11 @@
      "reject": [
       "souvenir",
       "comprato"
-     ]
+     ],
+     "hint": "con lo, la, li, le prima del verbo il participio concorda: visto, vista, visti, viste",
+     "rejectHints": {
+      "souvenir": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s5",
@@ -105,10 +120,15 @@
       "l’ho scritta"
      ],
      "modelAnswer": "Sì, l’ho scritta.",
+     "elision": "la",
      "reject": [
       "mail",
       "scritto"
-     ]
+     ],
+     "hint": "con lo, la, li, le prima del verbo il participio concorda: visto, vista, visti, viste",
+     "rejectHints": {
+      "mail": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s6",
@@ -120,7 +140,11 @@
      "reject": [
       "chiavi",
       "trovato"
-     ]
+     ],
+     "hint": "con lo, la, li, le prima del verbo il participio concorda: visto, vista, visti, viste",
+     "rejectHints": {
+      "chiavi": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s7",
@@ -129,9 +153,11 @@
       "l’hanno preso"
      ],
      "modelAnswer": "Sì, l’hanno preso.",
+     "elision": "lo",
      "reject": [
       "tram"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -143,7 +169,11 @@
      "reject": [
       "supplì",
       "assaggiato"
-     ]
+     ],
+     "hint": "con lo, la, li, le prima del verbo il participio concorda: visto, vista, visti, viste",
+     "rejectHints": {
+      "supplì": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s9",
@@ -152,10 +182,15 @@
       "l’abbiamo chiamata"
      ],
      "modelAnswer": "Sì, l’abbiamo chiamata.",
+     "elision": "la",
      "reject": [
       "prof",
       "chiamato"
-     ]
+     ],
+     "hint": "con lo, la, li, le prima del verbo il participio concorda: visto, vista, visti, viste",
+     "rejectHints": {
+      "prof": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     }
    ]
   }

@@ -62,7 +62,8 @@
      "modelAnswer": "Sì, la compro.",
      "reject": [
       "maglietta"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -73,7 +74,8 @@
      "modelAnswer": "Sì, li prendo.",
      "reject": [
       "jeans"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -84,7 +86,8 @@
      "modelAnswer": "Sì, le provo.",
      "reject": [
       "scarpe"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -95,7 +98,8 @@
      "modelAnswer": "No, non lo vedo.",
      "reject": [
       "cappello"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -105,9 +109,11 @@
       "l’aspetto"
      ],
      "modelAnswer": "Sì, l’aspetto.",
+     "elision": "la",
      "reject": [
       "Sara"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s6",
@@ -118,7 +124,8 @@
      "modelAnswer": "Sì, li chiamo.",
      "reject": [
       "nonni"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -129,7 +136,8 @@
      "modelAnswer": "No, non la mangio.",
      "reject": [
       "pasta"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -140,7 +148,8 @@
      "modelAnswer": "Sì, le invito.",
      "reject": [
       "amiche"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }

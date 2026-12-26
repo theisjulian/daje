@@ -675,15 +675,15 @@ Dai il carbone dolce ai bambini? – Sì, {glielo*|gliela|ce lo} do.
 
 %übung mittel | Sì, certo!
 ?ergaenzen | Rispondi con un pronome combinato. || Antworte mit einem kombinierten Pronomen.
-Mi presti il costume? – Sì, … | te lo presto | Sì, te lo presto. | nicht: costume
-Mandi le foto a Giulia? – Sì, … | gliele mando | Sì, gliele mando. | nicht: foto, Giulia
-Ci porti i cannoli? – Sì, … | ve li porto | Sì, ve li porto. | nicht: cannoli
-Dai la ricetta a tuo fratello? – Sì, … | gliela do | Sì, gliela do. | nicht: ricetta, fratello
-Mi compri le castagne? – Sì, … | te le compro | Sì, te le compro. | nicht: castagne
-Regali i fiori alla nonna? – Sì, … | glieli regalo | Sì, glieli regalo. | nicht: fiori, nonna
-Ci racconti la leggenda? – Sì, … | ve la racconto | Sì, ve la racconto. | nicht: leggenda
-Spieghi il gioco ai bambini? – Sì, … | glielo spiego | Sì, glielo spiego. | nicht: gioco, bambini
-Mi dai due biscotti? – Sì, … | te ne do due/te ne do | Sì, te ne do due. | nicht: biscotti
+Mi presti il costume? – Sì, … | te lo presto | Sì, te lo presto. | nicht: costume | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mandi le foto a Giulia? – Sì, … | gliele mando | Sì, gliele mando. | nicht: foto, Giulia | tipp: il pronome sostituisce il nome: non ripetere il nome
+Ci porti i cannoli? – Sì, … | ve li porto | Sì, ve li porto. | nicht: cannoli | tipp: il pronome sostituisce il nome: non ripetere il nome
+Dai la ricetta a tuo fratello? – Sì, … | gliela do | Sì, gliela do. | nicht: ricetta, fratello | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mi compri le castagne? – Sì, … | te le compro | Sì, te le compro. | nicht: castagne | tipp: il pronome sostituisce il nome: non ripetere il nome
+Regali i fiori alla nonna? – Sì, … | glieli regalo | Sì, glieli regalo. | nicht: fiori, nonna | tipp: il pronome sostituisce il nome: non ripetere il nome
+Ci racconti la leggenda? – Sì, … | ve la racconto | Sì, ve la racconto. | nicht: leggenda | tipp: il pronome sostituisce il nome: non ripetere il nome
+Spieghi il gioco ai bambini? – Sì, … | glielo spiego | Sì, glielo spiego. | nicht: gioco, bambini | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mi dai due biscotti? – Sì, … | te ne do due/te ne do | Sì, te ne do due. | nicht: biscotti | tipp: il pronome sostituisce il nome: non ripetere il nome
 ! mi → te, ci → ve nella risposta; a lui / a lei / a loro → glie- + lo, la, li, le. || In der Antwort: mi → te, ci → ve; a lui / a lei / a loro → glie- + lo, la, li, le.
 
 %übung schwer | Dove va il pronome?

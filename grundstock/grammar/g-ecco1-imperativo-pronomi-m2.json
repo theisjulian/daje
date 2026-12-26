@@ -63,7 +63,8 @@
      "modelAnswer": "No, non mangiarla!",
      "reject": [
       "torta"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -75,7 +76,8 @@
      "modelAnswer": "No, non prenderlo!",
      "reject": [
       "autobus"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -87,7 +89,8 @@
      "modelAnswer": "No, non comprarle!",
      "reject": [
       "scarpe"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -99,7 +102,8 @@
      "modelAnswer": "No, non chiamarlo!",
      "reject": [
       "Luca"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -111,7 +115,8 @@
      "modelAnswer": "No, non berlo!",
      "reject": [
       "latte"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s6",
@@ -122,9 +127,11 @@
       "non l’aprire"
      ],
      "modelAnswer": "No, non aprirla!",
+     "elision": "la",
      "reject": [
       "porta"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -137,7 +144,8 @@
      "reject": [
       "Sara",
       "Ada"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -149,7 +157,8 @@
      "modelAnswer": "No, non farla!",
      "reject": [
       "foto"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }

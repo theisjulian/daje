@@ -65,7 +65,10 @@
       "maglietta",
       "la voglio comprarla"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "maglietta": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s2",
@@ -79,7 +82,10 @@
       "compiti",
       "li devo farli"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "compiti": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s3",
@@ -93,7 +99,10 @@
       "Marco",
       "lo posso chiamarlo"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "Marco": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s4",
@@ -107,7 +116,10 @@
       "film",
       "lo vogliamo vederlo"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "film": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s5",
@@ -121,7 +133,10 @@
       "chiavi",
       "le devo prenderle"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "chiavi": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s6",
@@ -148,7 +163,10 @@
       "Anna",
       "la voglio invitarla"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "Anna": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     },
     {
      "id": "s8",
@@ -162,7 +180,10 @@
       "pane",
       "lo dobbiamo comprarlo"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "pane": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     }
    ]
   }

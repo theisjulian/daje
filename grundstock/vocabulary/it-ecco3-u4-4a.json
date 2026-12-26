@@ -70,6 +70,9 @@
    "translations": [
     "der Kampf"
    ],
+   "acceptedTranslations": [
+    "die Bekämpfung"
+   ],
    "definition": "Lo sforzo contro un nemico o un problema.",
    "example": "La lotta contro la mafia è difficile.",
    "related": "F lutte",
@@ -134,6 +137,9 @@
    "translations": [
     "die Gerechtigkeit"
    ],
+   "acceptedTranslations": [
+    "die Justiz"
+   ],
    "definition": "Il fatto che tutti abbiano quello che è giusto.",
    "example": "Le vittime chiedono giustizia.",
    "related": "E justice; F justice",
@@ -154,6 +160,9 @@
     "bewirtschaften",
     "anbauen"
    ],
+   "acceptedTranslations": [
+    "anpflanzen"
+   ],
    "definition": "Lavorare la terra per far crescere piante.",
    "example": "I miei nonni coltivano pomodori."
   },
@@ -163,6 +172,9 @@
    "translations": [
     "verschieden",
     "vielfältig"
+   ],
+   "acceptedTranslations": [
+    "abwechslungsreich"
    ],
    "definition": "Diverso, di molti tipi.",
    "example": "Il menù è molto vario.",
@@ -193,6 +205,9 @@
    "translations": [
     "die Soße"
    ],
+   "acceptedTranslations": [
+    "die Sauce"
+   ],
    "definition": "Un condimento liquido per la pasta o la carne.",
    "example": "La salsa di pomodoro è fatta in casa.",
    "grammar": {
@@ -211,6 +226,9 @@
    "translations": [
     "entschuldigen",
     "verzeihen"
+   ],
+   "acceptedTranslations": [
+    "vergeben"
    ],
    "definition": "Non essere più arrabbiati con qualcuno.",
    "example": "Perdonami, non volevo offenderti.",
@@ -377,6 +395,11 @@
    "translations": [
     "die Nutzung"
    ],
+   "acceptedTranslations": [
+    "der Gebrauch",
+    "die Benutzung",
+    "die Verwendung"
+   ],
    "definition": "L’uso.",
    "example": "L’utilizzo del cellulare in classe è vietato.",
    "grammar": {
@@ -432,6 +455,9 @@
    "translations": [
     "die Herkunft"
    ],
+   "acceptedTranslations": [
+    "der Ursprung"
+   ],
    "definition": "Il luogo da cui viene una persona o una cosa.",
    "example": "Sul pacchetto c’è la provenienza del caffè.",
    "grammar": {
@@ -449,6 +475,10 @@
    "target": "la peculiarità",
    "translations": [
     "die Besonderheit"
+   ],
+   "acceptedTranslations": [
+    "die Eigenheit",
+    "die Eigenart"
    ],
    "definition": "Una caratteristica speciale.",
    "example": "La peculiarità di questa città sono i portici.",
@@ -482,6 +512,10 @@
    "translations": [
     "biologisch"
    ],
+   "acceptedTranslations": [
+    "bio",
+    "Bio-"
+   ],
    "definition": "Coltivato o prodotto senza sostanze chimiche.",
    "example": "Compriamo solo frutta biologica."
   },
@@ -490,6 +524,9 @@
    "target": "il/la consumatore/consumatrice",
    "translations": [
     "der/die Verbraucher/in"
+   ],
+   "acceptedTranslations": [
+    "der/die Konsument/in"
    ],
    "definition": "Una persona che compra e usa prodotti.",
    "example": "I consumatori vogliono prodotti sani.",
@@ -521,6 +558,9 @@
    "translations": [
     "die Entfernung",
     "die Distanz"
+   ],
+   "acceptedTranslations": [
+    "der Abstand"
    ],
    "definition": "Lo spazio tra due posti.",
    "example": "La scuola è a una distanza di due chilometri.",

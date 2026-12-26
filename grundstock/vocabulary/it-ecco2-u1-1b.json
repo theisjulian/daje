@@ -52,6 +52,9 @@
     "die Erzählung",
     "die Geschichte"
    ],
+   "acceptedTranslations": [
+    "die Kurzgeschichte"
+   ],
    "definition": "Storia breve.",
    "example": "Leggo un racconto di fantascienza.",
    "family": "raccontare",
@@ -145,6 +148,10 @@
     "sich ärgern",
     "wütend werden"
    ],
+   "acceptedTranslations": [
+    "sich aufregen",
+    "sauer werden"
+   ],
    "definition": "Provare rabbia.",
    "example": "Mamma si arrabbia quando faccio tardi."
   },
@@ -207,6 +214,9 @@
    "translations": [
     "sich entschuldigen"
    ],
+   "acceptedTranslations": [
+    "um Entschuldigung bitten"
+   ],
    "definition": "Chiedere perdono.",
    "example": "Mi scuso per il ritardo."
   },
@@ -248,6 +258,9 @@
    "translations": [
     "sich etw. ausziehen",
     "etw. ablegen"
+   ],
+   "acceptedTranslations": [
+    "etw. ausziehen"
    ],
    "definition": "Levarsi un indumento.",
    "example": "Mi tolgo la giacca.",
@@ -316,6 +329,10 @@
     "grüßen",
     "begrüßen"
    ],
+   "acceptedTranslations": [
+    "sich verabschieden",
+    "verabschieden"
+   ],
    "definition": "Dire “ciao”.",
    "example": "Saluto i miei compagni.",
    "related": "F saluer"
@@ -325,6 +342,9 @@
    "target": "il momento",
    "translations": [
     "der Moment"
+   ],
+   "acceptedTranslations": [
+    "der Augenblick"
    ],
    "definition": "Breve periodo di tempo.",
    "example": "Un momento, arrivo subito!",
@@ -367,6 +387,9 @@
     "anhalten",
     "stoppen"
    ],
+   "acceptedTranslations": [
+    "aufhalten"
+   ],
    "definition": "Far smettere di muoversi.",
    "example": "Fermo l’autobus."
   },
@@ -375,6 +398,9 @@
    "target": "sconosciuto/-a",
    "translations": [
     "unbekannt"
+   ],
+   "acceptedTranslations": [
+    "fremd"
    ],
    "definition": "Che non si conosce.",
    "example": "Un uomo sconosciuto bussa alla porta.",
@@ -405,6 +431,9 @@
    "target": "la paura",
    "translations": [
     "die Angst"
+   ],
+   "acceptedTranslations": [
+    "die Furcht"
    ],
    "definition": "Sensazione che si prova davanti a un pericolo.",
    "example": "Ho paura del buio.",
@@ -438,6 +467,11 @@
    "translations": [
     "schaffen (etw. zu tun)"
    ],
+   "acceptedTranslations": [
+    "etw. können",
+    "etw. schaffen",
+    "gelingen"
+   ],
    "definition": "Avere successo in qualcosa.",
    "example": "Riesco a nuotare per un’ora.",
    "related": "F réussir",
@@ -455,6 +489,10 @@
    "translations": [
     "überzeugen",
     "überreden"
+   ],
+   "acceptedTranslations": [
+    "jdn überzeugen",
+    "jdn überreden"
    ],
    "definition": "Far cambiare idea a qualcuno.",
    "example": "Mi hanno convinto a venire.",
@@ -538,6 +576,10 @@
    "translations": [
     "das Päckchen",
     "das Paket"
+   ],
+   "acceptedTranslations": [
+    "die Packung",
+    "die Schachtel"
    ],
    "definition": "Piccola scatola o confezione.",
    "example": "Ho un pacchetto di biscotti.",

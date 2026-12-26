@@ -72,6 +72,11 @@
    "translations": [
     "das Zentrum"
    ],
+   "acceptedTranslations": [
+    "die Mitte",
+    "die Innenstadt",
+    "die Stadtmitte"
+   ],
    "definition": "La zona più importante di una città, con monumenti, negozi e uffici.",
    "example": "Il centro è bello.",
    "grammar": {
@@ -175,6 +180,9 @@
    "target": "importante",
    "translations": [
     "wichtig"
+   ],
+   "acceptedTranslations": [
+    "bedeutend"
    ],
    "definition": "Che ha molto valore o che conta molto.",
    "example": "È una persona importante per me.",
@@ -334,6 +342,9 @@
    "target": "passeggiare",
    "translations": [
     "spazieren gehen"
+   ],
+   "acceptedTranslations": [
+    "einen Spaziergang machen"
    ],
    "definition": "Camminare con calma, per piacere.",
    "example": "Passeggiamo nel parco."
