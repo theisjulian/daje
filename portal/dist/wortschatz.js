@@ -3,7 +3,7 @@
 let wsSynth = null;
 let wsBook = { get: () => null, set() {} };
 {
-  const ws = { coll: null, mode: 'lesson', sel: new Set(), from: '', to: '', cum: true, opt: true, multi: false };
+  const ws = { coll: null, mode: 'lesson', sel: new Set(), from: '', to: '', cum: false, opt: true, multi: false };
   const baseContentList = contentList;
   contentList = function (kind) {
     const list = baseContentList(kind);
@@ -88,12 +88,12 @@ let wsBook = { get: () => null, set() {} };
     const lead = teacher
       ? ''
       : `<section class="feature-card"><div><div class="eyebrow">Heute</div><h2>${due ? plural(due, 'Wort wartet', 'Wörter warten') + ' auf ein Wiedersehen.' : 'Eine kleine Runde passt immer.'}</h2><p>${done} von ${goal} Wörtern heute geübt.</p>${bar(goal, Math.min(goal, done))}</div><button class="button primary large" data-extra="recommend">${due ? 'Jetzt wiederholen' : 'Runde starten'}</button></section>`;
-    const books = cs => `<div class="ws-books">${cs.map(c => `<button class="ws-cover ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}" data-vol="${c.volume}">${c.img ? `<img class="wc-img" src="${esc(c.img)}" alt="" loading="lazy">` : ''}<span class="wc-pub">${esc(c.sub || 'Lehrwerk')}</span><span class="wc-series">${esc(c.label || c.series)}</span><span class="wc-num">${c.volume || ''}</span><span class="wc-foot"><span>${c.grade ? 'Klasse ' + c.grade : 'Lehrwerk'}</span><span>${plural(c.n, 'Wort', 'Wörter')}</span></span><span class="wc-bar" aria-hidden="true"><i style="width:${c.n ? Math.round((100 * c.seen) / c.n) : 0}%"></i></span></button>`).join('')}</div>`;
+    const books = cs => `<div class="ws-books">${cs.map(c => `<button class="ws-cover ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}" data-vol="${c.volume}">${c.img ? `<img class="wc-img" src="${esc(c.img)}" alt="" loading="lazy">` : ''}<span class="wc-pub">${esc(c.sub || 'Lehrwerk')}</span><span class="wc-series">${esc(c.label || c.series)}</span><span class="wc-num">${c.volume || ''}</span><span class="wc-foot"><span>${c.grade ? 'Klasse ' + c.grade : 'Lehrwerk'}</span><span>${plural(c.n, 'Wort', 'Wörter')}</span></span>${teacher ? '' : `<span class="wc-bar" aria-hidden="true"><i style="width:${c.n ? Math.round((100 * c.seen) / c.n) : 0}%"></i></span>`}</button>`).join('')}</div>`;
     const group = (title, kinds) => {
       const cs = all.filter(c => kinds.includes(c.kind));
       if (kinds[0] === 'Lehrwerk' && cs.length) return `${sectionHead('', title)}${books(cs)}`;
       return cs.length
-        ? `${sectionHead('', title)}<div class="cards-grid ws-colls">${cs.map(c => `<button class="ws-coll ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}">${c.img ? `<span class="ws-img"><img src="${esc(c.img)}" alt="" loading="lazy"></span>` : ''}<span class="ws-kind">${esc([c.kind === 'Automatisch' ? '' : c.kind, c.sub].filter(Boolean).join(' · '))}</span><b>${esc(c.title)}</b><span class="ws-meta">${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')}</span>${bar(c.n, c.seen)}<span class="ws-state">${c.seen} von ${c.n} schon geübt</span></button>`).join('')}</div>`
+        ? `${sectionHead('', title)}<div class="cards-grid ws-colls">${cs.map(c => `<button class="ws-coll ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}">${c.img ? `<span class="ws-img"><img src="${esc(c.img)}" alt="" loading="lazy"></span>` : ''}<span class="ws-kind">${esc([c.kind === 'Automatisch' ? '' : c.kind, c.sub].filter(Boolean).join(' · '))}</span><b>${esc(c.title)}</b><span class="ws-meta">${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')}</span>${teacher ? '' : `${bar(c.n, c.seen)}<span class="ws-state">${c.seen} von ${c.n} schon geübt</span>`}</button>`).join('')}</div>`
         : '';
     };
     $('main').innerHTML = `<div class="page">
@@ -144,11 +144,11 @@ let wsBook = { get: () => null, set() {} };
     });
     // Build 9 (S9-07): Mehrfachauswahl (Häkchen, „Bis Lektion …“, frühere Lernjahre) erst nach „Mehrere Abschnitte wählen“
     const multi = ws.multi || ws.sel.size > 0 || ws.mode === 'page';
-    const row = s => `<div class="ws-row">${multi ? `<label class="ws-pick"><input type="checkbox" data-ws="pick" data-key="${esc(s.key)}" ${ws.sel.has(s.key) ? 'checked' : ''}>` : '<span class="ws-pick">'}<span><b>${esc(s.title)}</b><small>${[pagesText(s.pages), plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span>${multi ? '</label>' : '</span>'}${bar(s.n, s.seen)}${s.id && typeof hwButton === 'function' ? hwButton('v:' + s.id) : ''}${s.id && isTeacher() ? (editorState.items.some(i => edId(i) === s.id) ? `<button class="quiet" data-ed-edit="${esc(s.id)}" title="Eigene Liste auf diesem Gerät">Eigene Liste · bearbeiten</button>` : typeof liveEditButton === 'function' ? liveEditButton(s.id, 'quiet') : '') : ''}<button class="button secondary" data-ws="one" data-key="${esc(s.key)}">Üben</button></div>`;
+    const row = s => `<div class="ws-row">${multi ? `<label class="ws-pick"><input type="checkbox" data-ws="pick" data-key="${esc(s.key)}" ${ws.sel.has(s.key) ? 'checked' : ''}>` : '<span class="ws-pick">'}<span><b>${esc(s.title)}</b><small>${[pagesText(s.pages), plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span>${multi ? '</label>' : '</span>'}${isTeacher() ? '' : bar(s.n, s.seen)}${s.id && typeof hwButton === 'function' ? hwButton('v:' + s.id) : ''}${s.id && isTeacher() ? (editorState.items.some(i => edId(i) === s.id) ? `<button class="quiet" data-ed-edit="${esc(s.id)}" title="Eigene Liste auf diesem Gerät">Eigene Liste · bearbeiten</button>` : typeof liveEditButton === 'function' ? liveEditButton(s.id, 'quiet') : '') : ''}<button class="button secondary" data-ws="one" data-key="${esc(s.key)}">Üben</button></div>`;
     // Sprung zu einer Lektion (lange Lernjahre: Lektion 5 lag ~2500 px tiefer)
     const jump = units.filter(u => u.name).length > 2 ? `<nav class="ws-jump chip-row" aria-label="Zu einer Lektion springen">${units.filter(u => u.name).map(u => `<button type="button" class="chip" data-ws="jump" data-unit="${esc(u.name)}">${esc(/^\d/.test(u.name) ? 'Lektion ' + u.name.match(/^\d+/)[0] : u.name.replace(/ · .*$/, ''))}</button>`).join('')}</nav>` : '';
     const tools = multi
-      ? `<div class="ws-tools"><label>Bis Abschnitt … alles <select data-ws="upto"><option value="">–</option>${c.secs.map(s => `<option value="${esc(s.key)}">${esc((s.unit ? s.unit + ' · ' : '') + s.title)}</option>`).join('')}</select></label><button class="quiet" data-ws="all">Alle</button><button class="quiet" data-ws="none">Keine</button><button class="quiet" data-ws="multi-off">Fertig mit Auswählen</button></div>`
+      ? `<div class="ws-tools"><label>Bis Abschnitt … alles <select data-ws="upto"><option value="">–</option>${c.secs.map(s => `<option value="${esc(s.key)}">${esc((s.unit ? s.unit + ' · ' : '') + s.title)}</option>`).join('')}</select></label><button class="quiet" data-ws="all">Alle</button>${ws.sel.size ? '<button class="quiet" data-ws="none">Auswahl aufheben</button>' : '<button class="quiet" data-ws="multi-off">Fertig mit Auswählen</button>'}</div>`
       : `<div class="ws-tools"><button class="quiet ws-multi-on" data-ws="multi-on">Mehrere Abschnitte wählen …</button></div>`;
     const lessonView = `${jump}${tools}${units.map(u => `<section class="ws-unit" data-unit="${esc(u.name || '')}">${u.name ? `<div class="ws-unit-head"><h3>${esc(u.name)}</h3>${u.items.length > 1 ? `<button class="quiet ws-unit-go" data-ws="unit" data-unit="${esc(u.name)}">${/^\d/.test(u.name) ? 'Lektion üben' : 'Alle üben'}</button>` : ''}</div>` : ''}${u.items.map(row).join('')}</section>`).join('')}`;
     const inRange = chosen(c);
@@ -157,17 +157,20 @@ let wsBook = { get: () => null, set() {} };
     const prior = chosen(c).length ? earlierVolumes(c) : [];
     const cumBox = c.volume > 1 && priorVolumes(c).length ? `<label class="ws-cum"><input type="checkbox" data-ws="cum" ${ws.cum ? 'checked' : ''}> <span>Wörter aus<b> ${esc(priorVolumes(c).map(z => z.title).join(', '))}</b> mit abfragen</span></label>` : '';
     const sel = chosen(c);
-    const words = [...prior.flatMap(z => z.secs), ...sel].reduce((s, z) => s + secWords(z).length, 0);
+    // Build 43 (L41-02): eigene Auswahl und frühere Lernjahre getrennt nennen; Lehrkräfte sehen dazu den Umfang als Liste
+    const zahl = zs => zs.reduce((s, z) => s + secWords(z).length, 0);
+    const words = zahl(sel), mehr = zahl(prior.flatMap(z => z.secs));
+    const mehrInfo = mehr ? `<small class="ws-mehr"><span>dazu ${mehr} aus</span> <span lang="it">${esc(prior.map(z => z.title).join(', '))}</span>${isTeacher() ? ` · <span>zusammen ${words + mehr} Wörter, als Liste etwa ${Math.ceil((words + mehr) / 38)} Seiten</span>` : ''}</small>` : '';
     // Runde 10 (IN-5, IN-2): Herkunft und offene Rechte der Liste – nur für Lehrkräfte, kein Knopf.
     const vocabAll = isTeacher() ? contentList('vocabulary') : [];
     const rightsNotes = [...new Set(c.secs.flatMap(z => (z.id ? (vocabAll.find(x => x.id === z.id) || {}).sources || [] : []).filter(q => q.rights === 'needs_review').map(q => q.citation)))];
     const rightsBox = rightsNotes.length ? `<p class="ws-rights-note"><span class="flag">Rechte offen</span> ${rightsNotes.map(t => `<span>${esc(t)}</span>`).join(' ')}</p>` : '';
     const optBox = c.secs.some(z => z.id && (contentList('vocabulary').find(x => x.id === z.id) || { entries: [] }).entries.some(w => (w.tags || []).includes('fakultativ'))) ? `<label class="ws-cum"><input type="checkbox" data-ws="opt" ${ws.opt ? 'checked' : ''}> Extra-Wörter mitüben</label>` : '';
     // Build 10 (R10-17): ohne Auswahl keine Leiste (sie schaute sonst leer unter der Tab-Leiste hervor)
-    const actionBar = words ? `<div class="ws-action on"><span><b>${plural(words, 'Wort', 'Wörter')}</b> · ${plural(sel.length + prior.reduce((n, z) => n + z.secs.length, 0), 'Abschnitt', 'Abschnitte')} ausgewählt</span><span class="ws-btns"><button class="button primary" data-ws="train">Auswahl üben</button>${isTeacher() ? `<button class="button secondary" data-ws="print">Drucken / Word</button>` : ''}</span></div>` : '';
+    const actionBar = words ? `<div class="ws-action on"><span><b>${plural(words, 'Wort', 'Wörter')}</b> · ${plural(sel.length, 'Abschnitt', 'Abschnitte')} ausgewählt${mehrInfo}</span><span class="ws-btns"><button class="button primary" data-ws="train">Auswahl üben</button>${isTeacher() ? `<button class="button secondary" data-ws="print">Drucken / Word</button>` : ''}</span></div>` : '';
     $('main').innerHTML = `<div class="page ws-page">
       <button class="quiet back-link" data-ws="home">Wortschatz</button>
-      <header class="page-head"><div class="eyebrow">${esc(c.label ? 'Italienisch' : c.kind)}${c.sub ? ' · ' + esc(c.sub) : ''}</div><h1${c.label ? ' lang="it"' : ''}>${esc(c.title)}</h1><p>${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')} · ${c.seen} geübt</p></header>
+      <header class="page-head"><div class="eyebrow">${esc(c.label ? 'Italienisch' : c.kind)}${c.sub ? ' · ' + esc(c.sub) : ''}</div><h1${c.label ? ' lang="it"' : ''}>${esc(c.title)}</h1><p>${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')}${isTeacher() ? '' : ` · ${c.seen} geübt`}</p></header>
       ${rightsBox}
       ${hasPages ? `<div class="ws-seg" role="tablist"><button role="tab" aria-selected="${ws.mode === 'lesson'}" data-ws="mode" data-wsmode="lesson">Nach Lektion</button><button role="tab" aria-selected="${ws.mode === 'page'}" data-ws="mode" data-wsmode="page">Nach Seiten</button></div>` : ''}
       ${multi ? cumBox : ''}
@@ -211,7 +214,7 @@ let wsBook = { get: () => null, set() {} };
     const wendung = secs.length && secs.every(z => /^it-redemittel-/.test(String(z.id || '')));
     if (wendung) {
       d.innerHTML = `<div class="dialog-head"><h2>${esc(label).replace(/ · /g, '&nbsp;· ')}</h2><button class="button secondary" data-close="ws-train-dialog">Schließen</button></div><p>${plural(n, 'Wendung', 'Wendungen')} · ${runden === 1 ? 'eine Runde' : 'etwa ' + runden + ' Runden'}</p>
-      <button class="mode mode-main" data-ws="go" data-training-mode="mix"><span class="mode-tag">Empfohlen</span><b>Gemischt</b><small>Ansehen, erkennen, erinnern – Italienisch → Bedeutung, mit Beispielsatz</small></button>
+      <button class="mode mode-main" data-ws="go" data-training-mode="mix">${isTeacher() ? '' : '<span class="mode-tag">Empfohlen</span>'}<b>Gemischt</b><small>Ansehen, erkennen, erinnern – Italienisch → Bedeutung, mit Beispielsatz</small></button>
       ${fast >= SCHNELL_MIN ? `<div class="mode-list mode-extra"><button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · zwei Bedeutungen zur Wahl · nur zum Spaß</small></button></div>` : ''}
       <h3 class="mode-sub">Einzelne Übungsarten</h3>
       <div class="mode-list">${[['cards', 'Karten', 'Bedeutung erinnern und selbst einschätzen'], ['match', 'Zuordnen', 'Wendungen und Bedeutungen verbinden']].map(mode).join('')}</div>${beamerKnopf(label)}`;
@@ -220,7 +223,7 @@ let wsBook = { get: () => null, set() {} };
     }
     // Build 10 (R10-14/R10-15): keine weitere Übungsart (Stopp); kurze Zeile; „Richtung“ gilt fürs Schreiben, auch in „Ganze Lektion abfragen“
     d.innerHTML = `<div class="dialog-head"><h2>${esc(label).replace(/ · /g, '&nbsp;· ')}</h2><button class="button secondary" data-close="ws-train-dialog">Schließen</button></div><p>${plural(n, 'Wort', 'Wörter')} · ${runden === 1 ? 'eine Runde' : 'etwa ' + runden + ' Runden'}</p>
-      <button class="mode mode-main" data-ws="go" data-training-mode="mix"><span class="mode-tag">Empfohlen</span><b>Gemischt</b><small>Erkennen, erinnern, schreiben im Wechsel – passend zu deinem Lernstand</small></button>
+      <button class="mode mode-main" data-ws="go" data-training-mode="mix">${isTeacher() ? '' : '<span class="mode-tag">Empfohlen</span>'}<b>Gemischt</b><small>${isTeacher() ? 'Erkennen, erinnern, schreiben im Wechsel' : 'Erkennen, erinnern, schreiben im Wechsel – passend zu deinem Lernstand'}</small></button>
       <div class="mode-list mode-extra"><button class="mode" data-ws="ganz" data-training-mode="ganz"><b>${lesson ? 'Ganze Lektion abfragen' : 'Alles abfragen'}</b><small>${g ? `${g.right.length} / ${g.total} schon richtig – weiter, wo du aufgehört hast` : 'Vor einem Test: jedes Wort selbst schreiben, Fehler kommen wieder, bis alles sitzt'}</small>${runden >= 3 ? '<small class="ganz-verteilen">1–2 Wochen vorher beginnen, 2–3 Runden pro Tag.</small>' : ''}</button>${fast >= SCHNELL_MIN ? `<button class="mode" data-ws="schnell" data-training-mode="schnell"><b>Schnell erkennen</b><small>1 Minute · ${plural(fast, 'bekanntes Wort', 'bekannte Wörter')}, zwei Bedeutungen zur Wahl · nur zum Spaß</small></button>` : ''}</div>
       <label class="field">Richtung beim Schreiben<select id="ws-direction"><option value="de-it">Deutsch → Italienisch</option><option value="it-de">Italienisch → Deutsch</option></select></label>
       <h3 class="mode-sub">Einzelne Übungsarten</h3>
@@ -228,7 +231,8 @@ let wsBook = { get: () => null, set() {} };
     d.showModal();
   }
   // Build 36 (V3): Lehrkräfte – „Am Beamer abfragen“ (beamer.js), mit den Wörtern dieses Blatts
-  const beamerKnopf = label => (typeof window.bmKartenKnopf === 'function' ? window.bmKartenKnopf('data-bm-karten="ws"', label) : '');
+  // Build 43 (L41-08): daneben dieselben Wörter als Liste oder Test drucken, ohne Umweg über „Mehrere Abschnitte wählen“
+  const beamerKnopf = label => (typeof window.bmKartenKnopf === 'function' ? window.bmKartenKnopf('data-bm-karten="ws"', label) : '') + (isTeacher() ? '<button class="button secondary ws-druck" data-ws="print-dialog">Als Liste drucken oder Word</button>' : '');
   window.wsDialogWoerter = () => {
     const d = $('ws-train-dialog');
     return d && d._secs ? d._secs.flatMap(secWords) : [];
@@ -450,8 +454,17 @@ let wsBook = { get: () => null, set() {} };
     markPortalNav('vokabeln');
   }
 
-  function printSel(c) {
-    const secs = allSecs(c);
+  // Titel aus der Auswahl: „Secondo anno · 1 · Ricordi“, „Secondo anno · Lektion 1–3“, sonst „… · Auswahl“
+  function printTitel(c, own) {
+    const units = [...new Set(own.map(z => z.unit || ''))];
+    if (units.length === 1 && units[0]) return [c.title, units[0], own.length === 1 && own[0].title !== units[0] ? own[0].title : ''].filter(Boolean).join(' · ');
+    if (own.length === 1) return c.title + ' · ' + own[0].title;
+    const nr = units.map(u => (/^\d+/.test(u) ? parseInt(u, 10) : NaN));
+    if (units.length > 1 && nr.every((n, i) => n === nr[0] + i)) return `${c.title} · Lektion ${nr[0]}–${nr[nr.length - 1]}`;
+    return c.title + (own.length === c.secs.length ? '' : ' · Auswahl');
+  }
+  function printSel(c, secs = allSecs(c), own = chosen(c)) {
+    if (!secs.length) return;
     const multi = new Set(secs.map(s => s.coll)).size > 1;
     const entries = secs.flatMap(s =>
       secWords(s).map((w, i) => ({
@@ -469,7 +482,7 @@ let wsBook = { get: () => null, set() {} };
         group: (multi ? s.coll + ' · ' : '') + s.title + (s.pages ? ' · ' + pagesText(s.pages) : '')
       }))
     );
-    wsSynth = { format: 'theis-learning-package', schemaVersion: '1.2', kind: 'vocabulary', id: 'ws-auswahl', title: c.title + ' · Auswahl', language: (contentList('vocabulary').find(x => x.id === secs.find(z => z.id)?.id) || {}).language || 'it', translationLanguage: 'de', level: 'A1', description: '', topics: [], collection: c.title, section: 'Auswahl', sources: [], entries };
+    wsSynth = { format: 'theis-learning-package', schemaVersion: '1.2', kind: 'vocabulary', id: 'ws-auswahl', title: printTitel(c, own), language: (contentList('vocabulary').find(x => x.id === secs.find(z => z.id)?.id) || {}).language || 'it', translationLanguage: 'de', level: 'A1', description: '', topics: [], collection: c.title, section: 'Auswahl', sources: [], entries };
     openVocabDoc('ws-auswahl');
   }
 
@@ -479,7 +492,7 @@ let wsBook = { get: () => null, set() {} };
     get: () => ws.coll,
     set(coll) {
       if (coll === ws.coll) return;
-      Object.assign(ws, { coll, mode: 'lesson', sel: new Set(), from: '', to: '', multi: false });
+      Object.assign(ws, { coll, mode: 'lesson', sel: new Set(), from: '', to: '', multi: false, cum: false });
     }
   };
 
@@ -503,7 +516,8 @@ let wsBook = { get: () => null, set() {} };
       ws.opt = keep;
     }
   };
-  window.wsUnits = () =>
+  // Lektionen für die Suche (Build 42, L41-04: hieß wsUnits und wurde von worksheet.js überschrieben – „Lektion 3“ fand nichts)
+  window.wsLektionen = () =>
     sections()
       .filter(c => c.kind === 'Lehrwerk')
       .flatMap(c => [...new Set(c.secs.map(s => s.unit).filter(Boolean))].map(u => ({ coll: c.id, book: c.title, sub: c.sub || '', grade: c.grade || 0, unit: u, n: c.secs.filter(s => s.unit === u).reduce((n, s) => n + s.n, 0) })));
@@ -515,7 +529,7 @@ let wsBook = { get: () => null, set() {} };
     if (!b || b.tagName === 'INPUT' || b.tagName === 'SELECT') return;
     const a = b.dataset.ws;
     // Build 10 (R10-16): Buch öffnen gleitet wie eine Unterseite von rechts herein, zurück von links
-    if (a === 'open') { ws.coll = b.dataset.coll; ws.mode = 'lesson'; ws.sel = new Set(); ws.multi = false; ws.from = ws.to = ''; render(); return typeof pageIn === 'function' && pageIn('vokabeln:buch'); }
+    if (a === 'open') { ws.coll = b.dataset.coll; ws.mode = 'lesson'; ws.sel = new Set(); ws.multi = ws.cum = false; ws.from = ws.to = ''; render(); return typeof pageIn === 'function' && pageIn('vokabeln:buch'); }
     if (a === 'home') { ws.coll = null; render(); return typeof pageIn === 'function' && pageIn('vokabeln'); }
     if (a === 'mode') { ws.mode = b.dataset.wsmode; return render(); }
     if (a === 'all') { current().secs.forEach(s => ws.sel.add(s.key)); return render(); }
@@ -551,6 +565,12 @@ let wsBook = { get: () => null, set() {} };
     // Eine ganze Lektion üben: nur ihre Abschnitte, ohne frühere Lernjahre und ohne die Auswahl darüber
     if (a === 'unit') return trainDialog(c.secs.filter(s => s.unit === b.dataset.unit), c.title + ' · ' + b.dataset.unit, { label: unitName(b.dataset.unit), sub: [c.title, c.grade ? 'Klasse ' + c.grade : ''].filter(Boolean).join(' · ') });
     if (a === 'print') return printSel(c);
+    if (a === 'print-dialog') {
+      const d = $('ws-train-dialog');
+      const eigene = d._secs.filter(z => c.secs.some(x => x.key === z.key));
+      d.close();
+      return printSel(c, d._secs, eigene);
+    }
     if (a === 'go') return go(b.dataset.trainingMode);
     if (a === 'ganz') {
       const d = $('ws-train-dialog');

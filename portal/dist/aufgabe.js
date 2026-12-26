@@ -68,8 +68,9 @@ function hwInbox() {
   return read(HW_INBOX, []).filter(x => x && typeof x === 'object' && typeof x.code === 'string' && Array.isArray(x.i));
 }
 function hwReceive(a) {
+  const alt = hwInbox().find(x => x.code === a.code);
   const list = hwInbox().filter(x => x.code !== a.code);
-  list.unshift({ code: a.code, t: a.t, i: a.i, at: new Date().toISOString() });
+  list.unshift({ code: a.code, t: a.t, i: a.i, at: new Date().toISOString(), ...(alt?.stufe ? { stufe: alt.stufe } : {}) });
   save(HW_INBOX, list.slice(0, 12));
 }
 const hwStatus = a => {
@@ -111,7 +112,7 @@ addEventListener('DOMContentLoaded', () => {
 });
 
 /* ---------- Aufgabenliste (Lernende) ---------- */
-function taskListHTML(rows, { title, name, extra = '', pick = null, kern = new Set(), opt = new Set() }) {
+function taskListHTML(rows, { title, name, extra = '', pick = null, kern = new Set(), opt = new Set(), link = false }) {
   // Build 9 (N7): Stehen Übungen verschiedener Stufen in der Liste, sehen Lernende die Stufe (neutral 1–3, ohne „einfach“)
   // Build 15: Kern-Übungen gelten für alle (ohne Stufe); „Mehr Übung“ und Zusatz der Lehrkraft sind freiwillig (opt).
   const STUFE = { leicht: 1, mittel: 2, schwer: 3 };
@@ -122,9 +123,11 @@ function taskListHTML(rows, { title, name, extra = '', pick = null, kern = new S
   // zeigt dann nur diese Stufe und Übungen ohne Stufe. Gemerkt auf dem Gerät (daje-klasse-v1, Feld stufe).
   const cur = pick && multiSt && present.includes(pick.cur) ? pick.cur : 0;
   if (cur) rows = rows.filter(r => !stOf(r) || stOf(r) === cur);
-  const chooser = pick && multiSt ? `<div class="hw-stufen" role="group" aria-label="Deine Stufe"><span>Deine Stufe:</span>${present.map(n => `<button type="button" class="pill" data-kl-stufe="${n}" aria-pressed="${cur === n}">Stufe ${n}</button>`).join('')}<button type="button" class="pill" data-kl-stufe="0" aria-pressed="${!cur}">alle</button>${cur ? '' : '<small class="muted hw-stufen-hint">Deine Lehrkraft sagt dir, welche Stufe du nimmst.</small>'}</div>` : '';
+  const chooser = pick && multiSt ? `<div class="hw-stufen" role="group" aria-label="Deine Stufe"><span>Deine Stufe:</span>${present.map(n => `<button type="button" class="pill" data-kl-stufe="${n}" aria-pressed="${cur === n}">Stufe ${n}</button>`).join('')}<button type="button" class="pill" data-kl-stufe="0" aria-pressed="${!cur}">alle</button>${cur ? '' : link ? '<small class="muted hw-stufen-hint">Such dir eine Stufe aus. Du kannst jederzeit wechseln.</small>' : '<small class="muted hw-stufen-hint">Deine Lehrkraft sagt dir, welche Stufe du nimmst.</small>'}</div>` : '';
   const must = rows.filter(r => !opt.has(r.x.id));
   const frei = rows.filter(r => opt.has(r.x.id));
+  // Build 43 (L41-10): Aufgabenlink mit Kern und Stufen – „Für alle“, darunter „Mehr Übung“ mit der Stufenwahl
+  const teile = link && must.length > 0 && frei.length > 0;
   const done = must.filter(hwDone).length;
   const li = r => {
     const ok = hwDone(r);
@@ -138,11 +141,11 @@ function taskListHTML(rows, { title, name, extra = '', pick = null, kern = new S
     return `<li class="${ok ? 'is-done' : ''}"><span class="hw-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="hw-text"><b>${esc(r.x.title)}</b>${sub}<small><span>${HW_KIND[r.kind]}</span>${multiSt && stOf(r) ? ` · <span class="hw-stufe">Stufe ${stOf(r)}</span>` : ''} · ${esc(portalLang(r.x.language))} · ${esc(r.x.level)}${ok ? ' · <span>erledigt</span>' : ''}</small>${wbar}</span>${action}</li>`;
   };
   return `<div class="page">
-    <header class="page-head"><div class="eyebrow">${name ? 'Klassensitzung · ' + esc(name) : 'Aufgaben für die Stunde'}</div><h1>${esc(title || 'Deine Aufgaben')}</h1><p>${done} von ${must.length} erledigt.</p>
-    <div class="lcard-progress" aria-hidden="true"><i style="width:${must.length ? Math.round((100 * done) / must.length) : 0}%"></i></div></header>
-    ${chooser}${extra}
-    <ol class="hw-tasks">${must.map(li).join('')}</ol>
-    ${frei.length ? `<h2 class="hw-frei-h">Mehr Übung <small>freiwillig, für alle, die fertig sind</small></h2><ol class="hw-tasks hw-frei">${frei.map(li).join('')}</ol>` : ''}
+    <header class="page-head"><div class="eyebrow">${name ? 'Klassensitzung · ' + esc(name) : 'Aufgaben für die Stunde'}</div><h1>${esc(title || 'Deine Aufgaben')}</h1>${must.length || !link ? `<p>${done} von ${must.length} erledigt.</p>
+    <div class="lcard-progress" aria-hidden="true"><i style="width:${must.length ? Math.round((100 * done) / must.length) : 0}%"></i></div>` : ''}</header>
+    ${teile ? '' : chooser}${extra}
+    ${teile ? '<h2 class="hw-frei-h">Für alle</h2>' : ''}<ol class="hw-tasks">${must.map(li).join('')}</ol>
+    ${frei.length ? `<h2 class="hw-frei-h">Mehr Übung <small>freiwillig, für alle, die fertig sind</small></h2>${teile ? chooser : ''}<ol class="hw-tasks hw-frei">${frei.map(li).join('')}</ol>` : ''}
   </div>`;
 }
 function hwPage() {
@@ -150,7 +153,27 @@ function hwPage() {
   if (!a) return nav('start');
   $('breadcrumb').textContent = 'Aufgaben';
   const { rows } = hwStatus(a);
-  $('main').innerHTML = taskListHTML(rows, { title: a.t, extra: rows.length < a.i.length ? '<p class="muted">Einige Inhalte gibt es in dieser Version nicht mehr.</p>' : '' });
+  // Build 43 (L41-10): Mappe mit Stufen („… · alle Stufen“, auch in schon verteilten Links): Kern und Stufen wie in der
+  // Klassensitzung, aber rein auf dem Gerät. Die gewählte Stufe steht beim Eintrag der Aufgabe (daje-aufgaben-v1).
+  const stufen = klAlleStufen(a.t);
+  const { kern, mehr } = klKernTeile(a.i, a.t);
+  // L41-12: ausgeblendete Hörübungen sind nicht „weg“ – die Lehrkraft zeigt sie im Unterricht
+  const fehlt = a.i.filter(k => !hwResolve(k));
+  const zu = fehlt.filter(k => k[0] === 'l' && hoerenVerborgen(k.slice(2))).length;
+  const extra =
+    (zu ? `<p class="muted">${zu === 1 ? 'Eine Übung zeigt dir deine Lehrkraft im Unterricht.' : zu + ' Übungen zeigt dir deine Lehrkraft im Unterricht.'}</p>` : '') +
+    (fehlt.length > zu ? '<p class="muted">Einige Inhalte gibt es in dieser Version nicht mehr.</p>' : '');
+  $('main').innerHTML = taskListHTML(rows, { title: stufen ? a.t.replace(/\s*·\s*alle Stufen\s*$/i, '') : a.t, extra, kern, opt: mehr, link: true, pick: stufen ? { cur: hwStufe(a.code) } : null });
+}
+const hwStufe = code => Number(hwInbox().find(x => x.code === code)?.stufe) || 0;
+function hwStufeSetzen(code, n) {
+  save(HW_INBOX, hwInbox().map(x => (x.code === code ? { ...x, stufe: n } : x)));
+}
+/* Startkarte: Pflicht ist der Kern; ohne Kern die gewählte Stufe */
+function hwPflicht(a) {
+  if (!klAlleStufen(a.t)) return a.i;
+  const { kern, mehr } = klKernTeile(a.i, a.t);
+  return klMyItems({ items: a.i, title: a.t, stufe: a.stufe }).filter(k => !kern.size || !mehr.has(k.slice(2)));
 }
 
 /* ---------- Klassensitzung (Lernende) ---------- */
@@ -234,7 +257,7 @@ function klTeilenHinweise(keys) {
   const xs = keys.map(k => findTask(k.slice(2))).filter(Boolean);
   const out = [];
   if (xs.some(x => x.questions.some(q => q.type === 'open_answer')))
-    out.push('Freie Texte bleiben auf den Geräten der Lernenden; du siehst nur „abgegeben“. Zum Einsammeln: Aufgabenblatt drucken oder als Word-Datei.');
+    out.push('Freie Texte bleiben auf den Geräten der Lernenden; du siehst nur „abgegeben“. Zum Einsammeln: Arbeitsblatt drucken oder als Word-Datei.');
   const zu = xs.filter(x => typeof listeningHiddenForLearners === 'function' && listeningHiddenForLearners(x));
   if (zu.length) out.push(`Für Lernende ausgeblendet (Rechte offen oder ohne Freigabe), dort nicht zu öffnen: ${zu.map(x => '„' + plainRich(x.title) + '“').join(', ')}.`);
   return out.map(t => `<p class="small kl-hinweis">${esc(t)}</p>`).join('');
@@ -758,7 +781,9 @@ async function klDashPage() {
   const beam = klBeam();
   const narrow = !beam && innerWidth < 600;
   const tasks = l.items.map(k => ({ key: k, id: k.slice(2), x: findTask(k.slice(2)) }));
-  const people = (ps || []).slice();
+  // Build 43 (L41-18): nach dem Ende keine Meldungen (✋) und kein „gerade aktiv“ mehr – es passiert nichts mehr
+  const beendet = l.closed || new Date(l.expires_at).getTime() < Date.now();
+  const people = (ps || []).map(p => (beendet ? { ...p, hand_at: null } : p));
   // Feste Nummer je Person nach Beitritt (für „Person 3“, unabhängig von der Sortierung)
   const joinNo = new Map(people.slice().sort((a, b) => new Date(a.joined_at) - new Date(b.joined_at) || String(a.id).localeCompare(String(b.id))).map((p, i) => [p.id, i + 1]));
   const res = (p, t) => (p.daje_results || []).find(z => z.task_id === t.id);
@@ -793,7 +818,7 @@ async function klDashPage() {
     const rs = tasks.map(t => res(p, t)).filter(r => r && r.done && r.total);
     return rs.length ? Math.round((100 * rs.reduce((s, r) => s + r.correct / r.total, 0)) / rs.length) : null;
   };
-  const online = p => Date.now() - new Date(p.last_seen).getTime() < 40000;
+  const online = p => !beendet && Date.now() - new Date(p.last_seen).getTime() < 40000;
   // Am Beamer keine Rangfolge: Reihenfolge des Beitritts
   const sort = beam ? 'beitritt' : opt.sort;
   if (sort === 'fortschritt') people.sort((a, b) => doneOf(b) - doneOf(a) || (pcOf(b) ?? -1) - (pcOf(a) ?? -1));
@@ -815,6 +840,11 @@ async function klDashPage() {
   const ago = t => {
     const m = Math.round((Date.now() - new Date(t).getTime()) / 60000);
     return m < 1 ? 'gerade eben' : m < 60 ? `vor ${m} Min.` : new Date(t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
+  };
+  // Build 43 (L41-18): „seit 1 Min.“ statt „seit vor 1 Min.“
+  const seit = t => {
+    const s = ago(t);
+    return /^gerade/.test(s) ? s : 'seit ' + s.replace(/^vor /, '');
   };
   // Je Aufgabe: erledigt und Durchschnitt (aus correct/total). Build 14 (U14-02): nur Ergebnisse mit total > 0;
   // offene Antworten und Sprachmittlung prüft daje nicht automatisch → „abgegeben · Selbstkontrolle“ statt „0 % richtig“.
@@ -892,8 +922,8 @@ async function klDashPage() {
   const noteHTML = part('note', l.message && !off ? (zusMsg ? `${klIco('plus')}Zusatz angekündigt: „${esc(zusMsg)}“ · Lernende sehen einen Hinweis, den sie ausblenden können.` : `${klIco('nachricht')}Gerade angezeigt: „${esc(l.message)}“`) : '', 'p', 'kl-note');
   const headHTML = `<header class="kl-head" data-kl-part="head"><div><div class="eyebrow">Klassensitzung · Code ${esc(l.code)}${off ? ' · beendet' : l.locked ? ' · angehalten' : ' · läuft'}</div><h1>${esc(l.title || 'Sitzung')}</h1>${beam ? '' : `<button class="quiet" data-kl-ctl="rename">${klIco('stift')}Umbenennen</button><p class="small muted kl-expiry">${klExpiry(l, off)}</p>`}
       ${!beam && !narrow ? `<p class="kl-beamview-row"><button type="button" class="button secondary kl-beamview" data-kl-beamview>${klIco('beamer')}Beamer-Ansicht</button><span class="small muted">Sieht die Klasse mit? Dann ohne Namen und ohne Werte je Person.</span></p>` : ''}
-      <p class="kl-summary"><b>${active.length}</b> ${active.length === 1 ? 'Person' : 'Personen'} · <b>${finished}</b> fertig · ${beam ? '' : `<b>${people.filter(online).length}</b> gerade aktiv · `}<b>${pcAll} %</b> erledigt${hands.length && !beam ? ` · <b class="kl-hands-n">✋ ${hands.length}</b>` : ''}</p>${narrow && people.length ? `<p class="kl-jump"><button type="button" class="pill" data-kl-jump="hard">Fehler ↓</button><button type="button" class="pill" data-kl-jump="people">Personen ↓</button></p>` : ''}</div>
-      <div class="kl-bar-wrap"><div class="tlive-bar" role="img" aria-label="${pcAll} Prozent erledigt"><i style="width:${pcAll}%"></i></div></div></header>`;
+      ${beam && !people.length ? '' : `<p class="kl-summary"><b>${active.length}</b> ${active.length === 1 ? 'Person' : 'Personen'} · <b>${finished}</b> fertig · ${beam || off ? '' : `<b>${people.filter(online).length}</b> gerade aktiv · `}<b>${pcAll} %</b> erledigt${hands.length && !beam ? ` · <b class="kl-hands-n">✋ ${hands.length}</b>` : ''}</p>`}${narrow && people.length ? `<p class="kl-jump"><button type="button" class="pill" data-kl-jump="hard">Fehler ↓</button><button type="button" class="pill" data-kl-jump="people">Personen ↓</button></p>` : ''}</div>
+      ${beam && !people.length ? '' : `<div class="kl-bar-wrap"><div class="tlive-bar" role="img" aria-label="${pcAll} Prozent erledigt"><i style="width:${pcAll}%"></i></div></div>`}</header>`;
   // Am Beamer: ruhiges Layout nur mit Klassenwerten (keine Kacheln je Person, keine Meldungen, keine Bedienung im ersten Bild)
   if (beam) {
     const joinCard = off ? '' : `<aside class="kl-beam-join glass"><div class="kl-joinqr">${qrSVG(klLink(l.code), 'QR-Code zur Klassensitzung')}</div><p>QR-Code scannen oder eingeben:</p><p class="kl-url"><b>${esc(klLink(l.code).replace(/^https?:\/\//, ''))}</b></p></aside>`;
@@ -929,7 +959,7 @@ async function klDashPage() {
   // Build 14 (U14-08): Die Liste der Übungen steht jetzt oben als „Je Übung“ (mit Nummern wie in den Kacheln).
   const twinHTML = people.length ? `<div class="kl-twin" data-kl-part="twin">${overview}${hardHTML}</div>` : '<span data-kl-part="twin" hidden></span>';
   const emptyHTML = people.length ? '' : `<p class="muted" data-kl-part="empty">Noch niemand beigetreten. Zeig den QR-Code oder teile den Link: <b>${esc(klLink(l.code))}</b></p>`;
-  const handsHTML = part('hands', hands.length ? (hide || zu ? `<h2>✋ Meldungen</h2><p>${plural(hands.length, 'Person meldet sich', 'Personen melden sich')}.</p>` : `<h2>✋ Meldungen</h2><ul>${hands.map(p => `<li><b>${esc(p.name)}</b><small>seit ${ago(p.hand_at)}</small><button class="pill" data-kl-p="hand" data-id="${p.id}">erledigt</button></li>`).join('')}</ul>`) : '', 'section', 'kl-hands');
+  const handsHTML = part('hands', hands.length ? (hide || zu ? `<h2>✋ Meldungen</h2><p>${plural(hands.length, 'Person meldet sich', 'Personen melden sich')}.</p>` : `<h2>✋ Meldungen</h2><ul>${hands.map(p => `<li><b>${esc(p.name)}</b><small>${seit(p.hand_at)}</small><button class="pill" data-kl-p="hand" data-id="${p.id}">erledigt</button></li>`).join('')}</ul>`) : '', 'section', 'kl-hands');
   const joinHTML = off ? '<span data-kl-part="join" hidden></span>' : `<details class="kl-joinbox glass" data-kl-part="join" data-kl-keep="join" ${people.length ? '' : 'open'}><summary>So treten Lernende bei</summary><div class="kl-joinbox-in"><div class="kl-joinqr">${qrSVG(klLink(l.code), 'QR-Code zur Klassensitzung')}</div><div><p>QR-Code mit dem iPad scannen oder Adresse eingeben:</p><p class="kl-url"><b>${esc(klLink(l.code).replace(/^https?:\/\//, ''))}</b></p><div class="kl-row-act"><button class="button primary" data-kl-beamer="${esc(l.code)}">Groß zeigen (Beamer)</button><button class="button secondary" data-qr-copy="${esc(klLink(l.code))}">Link kopieren</button></div></div></div></details>`;
   // Build 15 (Vereinfachen 5): kein „Aktualisieren“ – die Seite frischt sich alle 8 s selbst auf
   const endHTML = `<div class="kl-row-act kl-end" data-kl-part="end">${off ? '' : '<button class="button secondary" data-kl-close>Sitzung beenden</button>'}<button class="quiet danger" data-kl-delete>Sitzung und Ergebnisse löschen</button></div>`;
@@ -1330,11 +1360,11 @@ function klHomeCard() {
     if (rows.length && done < rows.length) return `<button class="hw-home" data-kl-go="${esc(code)}"><span class="eyebrow">Klassensitzung</span><b>${esc(me.title || 'Aufgaben für die Stunde')}</b><small>${done} von ${rows.length} erledigt</small></button>`;
   }
   const open = hwInbox()
-    .map(a => ({ a, s: hwStatus(a) }))
+    .map(a => ({ a, s: hwStatus({ ...a, i: hwPflicht(a) }) }))
     .filter(({ s }) => s.rows.length && s.done < s.rows.length);
   if (!open.length) return '';
   const { a, s: st } = open[0];
-  return `<button class="hw-home" data-hw-show="${esc(a.code)}"><span class="eyebrow">Aufgaben</span><b>${esc(a.t || 'Deine Aufgaben')}</b><small>${st.done} von ${st.rows.length} erledigt</small></button>`;
+  return `<button class="hw-home" data-hw-show="${esc(a.code)}"><span class="eyebrow">Aufgaben</span><b>${esc((a.t || 'Deine Aufgaben').replace(/\s*·\s*alle Stufen\s*$/i, ''))}</b><small>${st.done} von ${st.rows.length} erledigt</small></button>`;
 }
 document.addEventListener(
   'click',
@@ -1739,7 +1769,14 @@ function klMyItems(me) {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-kl-stufe]');
-  if (!b || !klCur) return;
+  if (!b) return;
+  if (view === 'aufgabe' && hwCurrent) {
+    hwStufeSetzen(hwCurrent.code, Number(b.dataset.klStufe) || 0);
+    hwPage();
+    document.querySelector(`[data-kl-stufe="${Number(b.dataset.klStufe) || 0}"]`)?.focus({ preventScroll: true });
+    return;
+  }
+  if (!klCur) return;
   klCur.stufe = Number(b.dataset.klStufe) || 0;
   const s = klStore();
   if (s.sessions[klCur.code]) (s.sessions[klCur.code].stufe = klCur.stufe), klSaveStore(s);

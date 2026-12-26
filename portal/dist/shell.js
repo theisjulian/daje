@@ -189,7 +189,7 @@ function setupShell() {
   iconButton(search, 'suche', 'Suchen');
 
   iconButton($('look-open'), 'look', 'Darstellung');
-  iconButton($('share'), 'share', 'Auswahl teilen');
+  iconButton($('share'), 'share', 'Teilen');
   const profile = $('profile-open');
   if (profile) iconButton(profile, 'profile', 'Lernprofil');
   [search, profile, $('share'), $('look-open')].filter(Boolean).forEach(b => actions.append(b));

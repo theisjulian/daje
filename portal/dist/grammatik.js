@@ -218,10 +218,8 @@ function grOverview() {
   if (!bands.includes(GR_STATE.band) && bands.length) GR_STATE.band = bands.includes(1) ? 1 : bands[0];
   // Suche: Thema, Lektion, Abschnitt, Lehrplan und Übungstitel, über alle Lernjahre
   const q = (GR_STATE.query || '').trim().toLocaleLowerCase();
-  const hay = t => [t.title, t.unit, t.section, t.curriculum || '', ...t.items.map(x => x.title)].join(' ');
-  // Deutsche Fachbegriffe finden die italienischen Themen („Perfekt“ → passato prossimo), siehe suche.js
-  const hit = t => !q || (typeof dajeSuche !== 'undefined' ? dajeSuche.match(hay(t), q, t.title) : hay(t).toLocaleLowerCase().includes(q));
-  const shown = grMerged(all.filter(t => (q ? true : grYear(t.band) === GR_STATE.band) && hit(t)), all);
+  // Deutsche Fachbegriffe, Klasse und Lernjahr („Perfekt“, „Modalverben Kl. 9“), das Naheliegendste zuerst: suche.js (Build 43)
+  const shown = grMerged(q ? dajeSuche.themen(q, all) : all.filter(t => grYear(t.band) === GR_STATE.band), all);
   const units = [];
   // Build 13 (R13-11): Sprachmittlung und Leseverstehen (ab Klasse 10) oben als eigener Abschnitt statt ganz unten
   // Build 16: dazu Schreiben (Teil B) und Kolloquium; der Titel nennt nur, was es in diesem Lernjahr gibt
