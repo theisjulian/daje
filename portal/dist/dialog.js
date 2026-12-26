@@ -1050,7 +1050,8 @@ document.addEventListener('change', e => {
 function dlgFileName() {
   const sheet = $('teaching-print');
   const title = (sheet?.dataset.title || 'Arbeitsblatt').trim();
-  const kind = (sheet?.querySelector('.hb-top span, .doc-head span')?.textContent || '').trim();
+  const art = sheet?.querySelector('.hb-top span, .doc-head span');
+  const kind = (art?.dataset.art || art?.textContent || '').trim(); // data-art: ohne Gesamtpunkte im Dateinamen
   const name = ['daje', title, kind && !title.includes(kind) ? kind : ''].filter(Boolean).join(' - ');
   // Build 10 (L16): nur ASCII im Dateinamen – mit „·“ oder Umlauten hieß die Datei in Chromium sonst „download“ ohne Endung
   const ascii = name

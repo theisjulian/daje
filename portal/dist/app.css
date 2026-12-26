@@ -18826,7 +18826,15 @@ html.is-beamer .l-tasks > .bm-titel { white-space: nowrap; overflow: hidden; tex
 #teaching-print#teaching-print .paper table.doc-table.doc-test:has(th:nth-child(3)) tr:not(.doc-sec) td:not(.blank) {
   border-bottom: 0.4pt solid var(--p-hair);
 }
-/* b: Gesamtpunkte im Kopf des Tests („Test · / 20“) */
+/* b: Gesamtpunkte im Kopf des Tests („Test · ___ / 20“): Linie für die erreichten Punkte */
+#teaching-print#teaching-print .paper .doc-ges {
+  white-space: nowrap;
+}
+#teaching-print#teaching-print .paper .doc-ges i {
+  display: inline-block;
+  width: 9mm;
+  border-bottom: 0.4pt solid var(--p-line);
+}
 #teaching-print#teaching-print .paper .doc-ges {
   font-weight: 400;
   color: var(--p-ink2);

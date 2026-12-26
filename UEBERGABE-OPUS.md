@@ -2256,7 +2256,7 @@ bleibt „20 Wörter = 1 Punkt“.
 mehr. Ab drei Spalten hat der Wortschatztest eine Haarlinie je Zeile. In Word stehen Linie, Höhe und Spaltenbreite direkt am Element,
 weil Textprogramme sie aus Klassen und `colgroup` nicht verlässlich lesen.
 
-**Test (b).** Rechts oben „Test · / n“, n = Zahl der Wörter, auch in Word; nicht auf Wortliste und Lösungsblatt. Der Schalter „Punkte je
+**Test (b).** Rechts oben „Test · ___ / n“ (kurze Linie für die erreichten Punkte), n = Zahl der Wörter, auch in Word, nicht im Dateinamen; nicht auf Wortliste und Lösungsblatt. Der Schalter „Punkte je
 Aufgabe“ gilt dort nicht, weil es ihn im Wortschatz-Dialog nicht gibt.
 
 **Kleineres.** Nummern bei Fortsetzung und „La tua risposta“ gleich (a). „…“ statt „….“, kein Umbruch in „nato/-a“ (f). Gleicher

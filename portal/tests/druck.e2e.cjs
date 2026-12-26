@@ -723,7 +723,10 @@ function messen() {
     const kopf = document.querySelector('#teaching-print .pages .hb-top')?.textContent.trim() || '';
     const test = dt.matches('.doc-test') && !document.querySelector('#teaching-print .pages td.filled');
     const n = ALL('table.doc-table tbody tr:not(.doc-sec)').length;
-    if (test && !kopf.endsWith(`Test · / ${n}`)) bad('R47', `b: Kopf „${kopf}“ statt „/ ${n}“`);
+    if (test && !kopf.replace(/\s+/g, ' ').endsWith(`Test · / ${n}`)) bad('R47', `b: Kopf „${kopf}“ statt „/ ${n}“`);
+    const ln = document.querySelector('#teaching-print .pages .doc-ges i');
+    if (test && !(ln && ln.getBoundingClientRect().width > 25 && parseFloat(getComputedStyle(ln).borderBottomWidth) > 0)) bad('R47', 'b: keine Linie für die erreichten Punkte');
+    if (test && /\d+$/.test(dlgFileName().replace(/\.\w+$/, '').split(' - ').pop())) bad('R47', `b: Punkte im Dateinamen „${dlgFileName()}“`);
     if (!test && /\/ \d+$/.test(kopf)) bad('R47', `b: Gesamtpunkte auf einer Liste „${kopf}“`);
   }
   // D47-17: Datenvermerk „(parte 1/2)“ nie auf dem Blatt · D47-18: 3.1/3.2 mit hängender Nummer · D47-19: Titel nicht doppelt
@@ -876,7 +879,7 @@ function messen() {
         const F = [];
         const d = new DOMParser().parseFromString(docWordHTML(), 'text/html').body;
         d.querySelectorAll('td.blank').forEach(t => /border-bottom:\s*0\.5pt solid/.test(t.getAttribute('style') || '') || F.push('Word: Schreibzelle ohne Linie'));
-        const kopf = [...document.querySelectorAll('#teaching-print .pages .doc-ges')].map(e => e.textContent.trim())[0];
+        const kopf = [...document.querySelectorAll('#teaching-print .pages .doc-ges')].map(e => e.textContent.trim().replace(/\s+\/ /, ' ____ / '))[0];
         if (kopf && !d.querySelector('.top')?.textContent.includes(kopf)) F.push('Word: Gesamtpunkte fehlen im Kopf');
         if (/…\s?\.(?!\.)/.test(d.textContent)) F.push('Word: „….“');
         return F;

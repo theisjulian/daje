@@ -192,12 +192,12 @@ function vocabDocHTML(x) {
   const relShown = order.some(([k]) => k === 'related') || side.some(([k]) => k === 'related');
   const used = relShown ? [...new Set(entries.flatMap(w => String(w.related || '').split(/;\s*/).map(p => (p.match(/^([A-Z](?:\/[A-Z])*)\s/) || [])[1] || '').join('/').split('/')).filter(k => DOC_REL[k]))] : [];
   const legend = used.length ? `<p class="doc-legend" lang="de">${used.sort().map(k => `${k} = ${DOC_REL[k]}`).join(' · ')}</p>` : '';
-  // Build 47 (b): im Test rechts oben dezent die Gesamtpunkte („Test · / 20“ = Zahl der Wörter) statt „20 Einträge“
+  // Build 47 (b): im Test rechts oben dezent die Gesamtpunkte („Test · ___ / 20“, kurze Linie für die erreichten Punkte, 20 = Zahl der Wörter) statt „20 Einträge“
   const punkte = test && !loesung;
   const meta = [portalLang(x.language), x.level && x.level !== 'A1' ? x.level : '', punkte ? '' : `${entries.length} Einträge`].filter(Boolean).join(' · ');
   // Build 34 · Druck (P4-02/P4-07): Sprache je Spalte (Deutsch „de“, sonst Zielsprache); Spaltenbreiten setzt dlgPaginate
   // einmal für alle Seiten (colgroup), die Schreibspalte der Testfassung bekommt 55 %.
-  return `<header class="hb-top" lang="de"><b>${esc(meta)}</b><span>${punkte ? `<span>Test</span><span class="doc-ges"> · / ${entries.length}</span>` : loesung ? 'Lösungsblatt' : test ? 'Test' : 'Wortliste'}</span></header>
+  return `<header class="hb-top" lang="de"><b>${esc(meta)}</b><span${punkte ? ' data-art="Test"' : ''}>${punkte ? `<span>Test</span><span class="doc-ges"> · <i></i> / ${entries.length}</span>` : loesung ? 'Lösungsblatt' : test ? 'Test' : 'Wortliste'}</span></header>
   <h1 lang="${esc(x.language || 'it')}">${esc(x.title.replace(/^Wortschatz · /, ''))}</h1>
   ${test && !loesung ? '<div class="hb-id" lang="de"><span>Name</span><span>Klasse</span><span>Datum</span></div>' : ''}
   <table class="doc-table${test ? ' doc-test' : ''}${order.length > 3 ? ' many' : ''}" lang="${esc(x.language || 'it')}" data-name="${test && !loesung ? 'Name' : ''}" data-cols="${esc(order.map(([k]) => k).join(' '))}"><thead lang="de"><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
@@ -272,6 +272,7 @@ function docWordHTML() {
   q('.hb-model > span:first-child').forEach(n => rep(n, `<p class="lab">${esc(n.textContent.trim())}</p>`));
   q('.doc-x').forEach(n => rep(n, `<p class="dx">${n.innerHTML}</p>`));
   q('.hb-id').forEach(n => rep(n, `<p class="id">${[...n.children].map(c => esc(c.textContent) + ': ' + '_'.repeat(c === n.firstElementChild ? 28 : 14)).join('&emsp;')}</p>`));
+  q('.doc-ges i').forEach(n => (n.textContent = '____'));
   q('.hb-top').forEach(n => rep(n, `<p class="top">${[...n.children].map(c => esc(c.textContent)).join(' · ')}</p>`));
   q('.hb-ex-title').forEach(n => {
     const no = n.querySelector('.hb-exn')?.textContent || '';
