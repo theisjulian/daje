@@ -80,6 +80,9 @@
    "translations": [
     "der Nachname"
    ],
+   "acceptedTranslations": [
+    "der Familienname"
+   ],
    "definition": "Il nome della famiglia, per esempio Rossi.",
    "example": "Il mio cognome è Bianchi.",
    "family": "il nome",
@@ -156,6 +159,9 @@
    "target": "l’indirizzo",
    "translations": [
     "die Adresse"
+   ],
+   "acceptedTranslations": [
+    "die Anschrift"
    ],
    "definition": "Via e numero della casa dove abiti.",
    "example": "Qual è il tuo indirizzo?",
@@ -275,6 +281,9 @@
     "mir gefällt + Sg.",
     "ich mag"
    ],
+   "acceptedTranslations": [
+    "es gefällt mir"
+   ],
    "definition": "Si dice per esprimere una cosa che trovi bella o buona.",
    "example": "Mi piace la pizza.",
    "family": "piacere",
@@ -317,6 +326,9 @@
    "target": "come",
    "translations": [
     "wie"
+   ],
+   "acceptedTranslations": [
+    "als"
    ],
    "definition": "Piccola parola per fare un confronto o per chiedere il modo.",
    "example": "Come stai?",
@@ -650,6 +662,10 @@
     "der Unterricht",
     "die Unterrichtsstunde"
    ],
+   "acceptedTranslations": [
+    "die Stunde",
+    "die Schulstunde"
+   ],
    "definition": "Ora in cui un insegnante spiega qualcosa.",
    "example": "La lezione dura cinquanta minuti.",
    "related": "E lesson; F la leçon",
@@ -668,6 +684,9 @@
    "target": "la danza",
    "translations": [
     "der Tanz"
+   ],
+   "acceptedTranslations": [
+    "das Tanzen"
    ],
    "definition": "Arte di muoversi a ritmo di musica.",
    "example": "La danza è la mia passione.",

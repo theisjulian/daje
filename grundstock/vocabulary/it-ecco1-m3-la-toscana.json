@@ -110,6 +110,10 @@
    "translations": [
     "normalerweise"
    ],
+   "acceptedTranslations": [
+    "gewöhnlich",
+    "in der Regel"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -136,6 +140,9 @@
    "target": "particolare",
    "translations": [
     "besonders"
+   ],
+   "acceptedTranslations": [
+    "speziell"
    ],
    "tags": [
     "fakultativ"
@@ -267,6 +274,9 @@
    "translations": [
     "nämlich",
     "tatsächlich"
+   ],
+   "acceptedTranslations": [
+    "in der Tat"
    ],
    "tags": [
     "fakultativ"
@@ -517,6 +527,9 @@
    "target": "il paese",
    "translations": [
     "das Dorf"
+   ],
+   "acceptedTranslations": [
+    "die Ortschaft"
    ],
    "tags": [
     "fakultativ"

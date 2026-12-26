@@ -364,6 +364,10 @@
    "translations": [
     "die Arbeit"
    ],
+   "acceptedTranslations": [
+    "der Beruf",
+    "der Job"
+   ],
    "definition": "Attività che si fa per guadagnare.",
    "example": "Il mio lavoro è interessante.",
    "related": "L labor",
@@ -458,6 +462,9 @@
    "translations": [
     "der Kindergarten"
    ],
+   "acceptedTranslations": [
+    "die Kita"
+   ],
    "definition": "Scuola per bambini piccoli.",
    "example": "Mia sorella va all’asilo.",
    "grammar": {
@@ -513,6 +520,10 @@
    "translations": [
     "das Abitur",
     "die Reife"
+   ],
+   "acceptedTranslations": [
+    "die Matura",
+    "das Abi"
    ],
    "definition": "Esame finale della scuola superiore.",
    "example": "Faccio la maturità in estate.",
@@ -596,6 +607,9 @@
    "translations": [
     "der/die Chef/in"
    ],
+   "acceptedTranslations": [
+    "der Boss"
+   ],
    "definition": "Persona che guida un gruppo.",
    "example": "Il capo è severo.",
    "related": "L caput",
@@ -615,6 +629,9 @@
    "translations": [
     "ergänzen",
     "hinzufügen"
+   ],
+   "acceptedTranslations": [
+    "dazugeben"
    ],
    "definition": "Mettere in più.",
    "example": "Aggiungo un po’ di sale.",

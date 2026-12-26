@@ -334,6 +334,10 @@
     "das Dessert",
     "die Süßspeise"
    ],
+   "acceptedTranslations": [
+    "die Nachspeise",
+    "die Süßigkeit"
+   ],
    "definition": "Parte finale del pasto, con zucchero.",
    "example": "Come dolce prendo il tiramisù.",
    "grammar": {

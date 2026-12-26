@@ -576,13 +576,13 @@ Ho comprato le pizze e [li=>le] ho mangiate con gli amici.
 
 %übung schwer | Rispondi con i pronomi
 ?ergaenzen | Rispondi e sostituisci le parole con ci, ne o i pronomi giusti. || Antworte und ersetze die Wörter durch ci, ne oder die passenden Pronomen.
-Hai dato i volantini a Luca? – Sì, … | glieli ho dati | Sì, glieli ho dati. | nicht: volantini, Luca
-Hai parlato del progetto ai tuoi genitori? – Sì, … | gliene ho parlato | Sì, gliene ho parlato. | nicht: progetto, genitori
-Mi presti la penna? – Sì, … | te la presto | Sì, te la presto. | nicht: penna
-Quante torte hai fatto? (tre) – … | Ne ho fatte | Ne ho fatte tre. | nicht: torte | muss: tre
-Giulia, sei andata alla mensa sabato? – Sì, … | ci sono andata | Sì, ci sono andata. | nicht: mensa
-Hai il numero di Sara? – Sì, … | ce l’ho | Sì, ce l’ho. | nicht: numero
-Mandi la mail alla preside? – Sì, … | gliela mando | Sì, gliela mando. | nicht: mail, preside
-Pensi tu alle bevande? – Sì, … | ci penso | Sì, ci penso io. | nicht: bevande | muss: io
-Vi ricordate della riunione? – Sì, … | ce ne ricordiamo | Sì, ce ne ricordiamo. | nicht: riunione
+Hai dato i volantini a Luca? – Sì, … | glieli ho dati | Sì, glieli ho dati. | nicht: volantini, Luca | tipp: il pronome sostituisce il nome: non ripetere il nome
+Hai parlato del progetto ai tuoi genitori? – Sì, … | gliene ho parlato | Sì, gliene ho parlato. | nicht: progetto, genitori | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mi presti la penna? – Sì, … | te la presto | Sì, te la presto. | nicht: penna | tipp: il pronome sostituisce il nome: non ripetere il nome
+Quante torte hai fatto? (tre) – … | Ne ho fatte | Ne ho fatte tre. | nicht: torte | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: tre
+Giulia, sei andata alla mensa sabato? – Sì, … | ci sono andata | Sì, ci sono andata. | nicht: mensa | tipp: il pronome sostituisce il nome: non ripetere il nome
+Hai il numero di Sara? – Sì, … | ce l’ho | Sì, ce l’ho. | elision: lo | nicht: numero | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mandi la mail alla preside? – Sì, … | gliela mando | Sì, gliela mando. | nicht: mail, preside | tipp: il pronome sostituisce il nome: non ripetere il nome
+Pensi tu alle bevande? – Sì, … | ci penso | Sì, ci penso io. | nicht: bevande | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: io
+Vi ricordate della riunione? – Sì, … | ce ne ricordiamo | Sì, ce ne ricordiamo. | nicht: riunione | tipp: il pronome sostituisce il nome: non ripetere il nome
 ! Con lo, la, li, le e ne il participio concorda: glieli ho dati, ne ho fatte tre. || Bei lo, la, li, le und ne wird das Partizip angeglichen: glieli ho dati, ne ho fatte tre.

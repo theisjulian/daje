@@ -85,6 +85,10 @@
    "translations": [
     "fürchten"
    ],
+   "acceptedTranslations": [
+    "Angst haben",
+    "befürchten"
+   ],
    "definition": "Avere paura di una cosa.",
    "example": "Temo che domani piova.",
    "related": "L timere"
@@ -107,6 +111,9 @@
    "target": "man mano",
    "translations": [
     "allmählich"
+   ],
+   "acceptedTranslations": [
+    "nach und nach"
    ],
    "definition": "Un po’ alla volta.",
    "example": "Man mano arrivano tutti gli ospiti."
@@ -144,6 +151,10 @@
    "translations": [
     "die Position",
     "die Haltung"
+   ],
+   "acceptedTranslations": [
+    "die Stellung",
+    "die Lage"
    ],
    "definition": "Il modo in cui stai o il posto dove sei.",
    "example": "Siediti in una posizione comoda.",
@@ -372,6 +383,10 @@
     "enorm",
     "gewaltig"
    ],
+   "acceptedTranslations": [
+    "riesig",
+    "sehr groß"
+   ],
    "definition": "Grandissimo.",
    "example": "C’è un cartellone enorme sulla piazza."
   },
@@ -436,6 +451,10 @@
    "translations": [
     "die Dimension"
    ],
+   "acceptedTranslations": [
+    "das Ausmaß",
+    "die Größe"
+   ],
    "definition": "La grandezza di una cosa.",
    "example": "Le dimensioni di queste navi sono incredibili.",
    "related": "E dimension; F dimension",
@@ -482,6 +501,9 @@
    "target": "il fascino",
    "translations": [
     "der Charme"
+   ],
+   "acceptedTranslations": [
+    "der Reiz"
    ],
    "definition": "Una forza che attira e piace.",
    "example": "Venezia ha un fascino speciale.",
@@ -591,6 +613,11 @@
    "translations": [
     "wieder anfangen"
    ],
+   "acceptedTranslations": [
+    "neu anfangen",
+    "wieder beginnen",
+    "von vorne anfangen"
+   ],
    "definition": "Cominciare di nuovo.",
    "example": "Dopo la pausa la lezione ricomincia."
   },
@@ -609,6 +636,9 @@
    "translations": [
     "der Ruf",
     "der Ruhm"
+   ],
+   "acceptedTranslations": [
+    "die Berühmtheit"
    ],
    "definition": "Il fatto di essere conosciuti da molte persone.",
    "example": "La fama di Venezia è enorme.",

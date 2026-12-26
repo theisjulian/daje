@@ -60,7 +60,8 @@
      "modelAnswer": "Sì, compralo!",
      "reject": [
       "pane"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -71,7 +72,8 @@
      "modelAnswer": "Sì, chiamala!",
      "reject": [
       "nonna"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -82,7 +84,8 @@
      "modelAnswer": "Sì, aprile!",
      "reject": [
       "finestre"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -93,7 +96,8 @@
      "modelAnswer": "Sì, invitali!",
      "reject": [
       "amici"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -112,7 +116,8 @@
      "modelAnswer": "Sì, falli adesso!",
      "reject": [
       "compiti"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -131,7 +136,8 @@
      "modelAnswer": "Sì, scrivigli!",
      "reject": [
       "Marco"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }

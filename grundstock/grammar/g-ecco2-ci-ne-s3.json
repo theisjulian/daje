@@ -61,6 +61,7 @@
      "reject": [
       "biblioteca"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "spesso"
      ]
@@ -75,6 +76,7 @@
      "reject": [
       "quaderni"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "due"
      ]
@@ -89,6 +91,7 @@
      "reject": [
       "sport"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "mai"
      ]
@@ -103,6 +106,7 @@
      "reject": [
       "vacanze"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "sempre"
      ]
@@ -116,7 +120,8 @@
      "modelAnswer": "Ne ho bisogno.",
      "reject": [
       "pausa"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s6",
@@ -128,6 +133,7 @@
      "reject": [
       "dolci"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "molti"
      ]
@@ -141,7 +147,8 @@
      "modelAnswer": "Non ci credo.",
      "reject": [
       "storia"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -153,6 +160,7 @@
      "reject": [
       "Firenze"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "tre giorni"
      ]
@@ -169,7 +177,10 @@
       "Napoli",
       "ci voglio andarci"
      ],
-     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato",
+     "rejectHints": {
+      "Napoli": "il pronome sostituisce il nome: non ripetere il nome"
+     }
     }
    ]
   }

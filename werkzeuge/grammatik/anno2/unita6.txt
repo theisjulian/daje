@@ -422,15 +422,15 @@ Le mie sorelle (tradurre) [stavano traducendo] un testo d’inglese.
 
 %übung mittel | Con il pronome
 ?ergaenzen | Riscrivi la frase: sostituisci le parole dopo il verbo con un pronome. || Schreibe den Satz neu: Ersetze die Wörter nach dem Verb durch ein Pronomen.
-Sto leggendo il libro. | Lo sto leggendo/Sto leggendolo | Lo sto leggendo. / Sto leggendolo. | nicht: libro, lo sto leggendolo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Stiamo guardando la partita. | La stiamo guardando/Stiamo guardandola | La stiamo guardando. / Stiamo guardandola. | nicht: partita, la stiamo guardandola | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Sara sta facendo i compiti. | li sta facendo/sta facendoli | Sara li sta facendo. / Sara sta facendoli. | nicht: compiti, li sta facendoli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Stavo cercando le chiavi. | Le stavo cercando/Stavo cercandole | Le stavo cercando. / Stavo cercandole. | nicht: chiavi, le stavo cercandole | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-I ragazzi stanno dipingendo il muro. | lo stanno dipingendo/stanno dipingendolo | I ragazzi lo stanno dipingendo. / I ragazzi stanno dipingendolo. | nicht: muro, lo stanno dipingendolo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Stai scrivendo a Luca? | Gli stai scrivendo/Stai scrivendogli | Gli stai scrivendo? / Stai scrivendogli? | nicht: Luca, gli stai scrivendogli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Stavamo aspettando Giulia. | La stavamo aspettando/Stavamo aspettandola | La stavamo aspettando. / Stavamo aspettandola. | nicht: Giulia, la stavamo aspettandola | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Sto bevendo il caffè. | Lo sto bevendo/Sto bevendolo | Lo sto bevendo. / Sto bevendolo. | nicht: caffè, lo sto bevendolo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-State ascoltando la canzone? | La state ascoltando/State ascoltandola | La state ascoltando? / State ascoltandola? | nicht: canzone, la state ascoltandola | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Sto leggendo il libro. | Lo sto leggendo/Sto leggendolo | Lo sto leggendo. / Sto leggendolo. | nicht: libro | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: lo sto leggendolo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Stiamo guardando la partita. | La stiamo guardando/Stiamo guardandola | La stiamo guardando. / Stiamo guardandola. | nicht: partita | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: la stiamo guardandola | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Sara sta facendo i compiti. | li sta facendo/sta facendoli | Sara li sta facendo. / Sara sta facendoli. | nicht: compiti | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: li sta facendoli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Stavo cercando le chiavi. | Le stavo cercando/Stavo cercandole | Le stavo cercando. / Stavo cercandole. | nicht: chiavi | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: le stavo cercandole | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+I ragazzi stanno dipingendo il muro. | lo stanno dipingendo/stanno dipingendolo | I ragazzi lo stanno dipingendo. / I ragazzi stanno dipingendolo. | nicht: muro | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: lo stanno dipingendolo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Stai scrivendo a Luca? | Gli stai scrivendo/Stai scrivendogli | Gli stai scrivendo? / Stai scrivendogli? | nicht: Luca | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: gli stai scrivendogli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Stavamo aspettando Giulia. | La stavamo aspettando/Stavamo aspettandola | La stavamo aspettando. / Stavamo aspettandola. | nicht: Giulia | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: la stavamo aspettandola | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Sto bevendo il caffè. | Lo sto bevendo/Sto bevendolo | Lo sto bevendo. / Sto bevendolo. | nicht: caffè | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: lo sto bevendolo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+State ascoltando la canzone? | La state ascoltando/State ascoltandola | La state ascoltando? / State ascoltandola? | nicht: canzone | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: la state ascoltandola | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 ! Due possibilità: pronome + stare + gerundio oppure stare + gerundio con il pronome attaccato. || Zwei Möglichkeiten: Pronomen vor stare oder ans Gerundium angehängt.
 
 %übung schwer | Trova gli errori

@@ -174,6 +174,9 @@
     "der Dokumentarfilm",
     "die Dokumentation"
    ],
+   "acceptedTranslations": [
+    "die Doku"
+   ],
    "definition": "Film che parla di fatti veri.",
    "example": "Guardo un documentario sull’Antartide.",
    "related": "E documentary",
@@ -282,6 +285,9 @@
     "bearbeiten",
     "retuschieren"
    ],
+   "acceptedTranslations": [
+    "nachbearbeiten"
+   ],
    "definition": "Migliorare una foto con un programma.",
    "example": "Ritocco la foto con il telefono."
   },
@@ -290,6 +296,9 @@
    "target": "lo schermo",
    "translations": [
     "der Bildschirm"
+   ],
+   "acceptedTranslations": [
+    "das Display"
    ],
    "definition": "Superficie su cui si vedono le immagini.",
    "example": "Lo schermo del telefono è rotto.",
@@ -319,6 +328,9 @@
     "die Recherche",
     "die Suche"
    ],
+   "acceptedTranslations": [
+    "die Forschung"
+   ],
    "definition": "Attività per trovare informazioni.",
    "example": "Faccio una ricerca su internet.",
    "grammar": {
@@ -336,6 +348,10 @@
    "target": "scaricare",
    "translations": [
     "herunterladen"
+   ],
+   "acceptedTranslations": [
+    "downloaden",
+    "runterladen"
    ],
    "definition": "Prendere un file dalla rete e metterlo sul proprio dispositivo.",
    "example": "Scarico una canzone."

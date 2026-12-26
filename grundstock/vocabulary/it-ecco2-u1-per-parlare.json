@@ -33,6 +33,9 @@
     "das Land (= Italia, Germania)",
     "das Dorf"
    ],
+   "acceptedTranslations": [
+    "die Ortschaft"
+   ],
    "definition": "Piccolo centro abitato; anche una nazione.",
    "example": "Il mio paese è piccolo.",
    "grammar": {
@@ -271,6 +274,9 @@
    "translations": [
     "das Gebirge"
    ],
+   "acceptedTranslations": [
+    "die Berge"
+   ],
    "definition": "Grande rilievo del terreno.",
    "example": "D’inverno andiamo in montagna.",
    "grammar": {
@@ -337,6 +343,9 @@
    "translations": [
     "das Feld"
    ],
+   "acceptedTranslations": [
+    "der Platz"
+   ],
    "definition": "Terreno coltivato.",
    "example": "Il contadino lavora nel campo.",
    "grammar": {
@@ -374,6 +383,9 @@
    "target": "trovarsi (nel nord)",
    "translations": [
     "sich (im Norden) befinden"
+   ],
+   "acceptedTranslations": [
+    "liegen"
    ],
    "definition": "Essere situato in un luogo.",
    "example": "Milano si trova nel nord Italia.",

@@ -33,6 +33,11 @@
     "die Rundfahrt",
     "der Spaziergang"
    ],
+   "acceptedTranslations": [
+    "die Runde",
+    "die Tour",
+    "der Ausflug"
+   ],
    "definition": "Percorso breve per vedere un posto o per passeggiare.",
    "example": "Facciamo un giro in centro.",
    "grammar": {
@@ -50,6 +55,10 @@
    "target": "il quartiere",
    "translations": [
     "das Wohnviertel"
+   ],
+   "acceptedTranslations": [
+    "das Stadtviertel",
+    "das Viertel"
    ],
    "definition": "Parte di una città dove abitano molte persone.",
    "example": "Il mio quartiere è tranquillo.",
@@ -80,6 +89,9 @@
    "translations": [
     "nehmen"
    ],
+   "acceptedTranslations": [
+    "mitnehmen"
+   ],
    "definition": "Mettere in mano o usare un mezzo di trasporto.",
    "example": "Prendo un caffè.",
    "related": "F prendre"
@@ -89,6 +101,9 @@
    "target": "la bicicletta",
    "translations": [
     "das Fahrrad"
+   ],
+   "acceptedTranslations": [
+    "das Rad"
    ],
    "definition": "Mezzo con due ruote e pedali.",
    "example": "Vado a scuola in bicicletta.",
@@ -164,6 +179,9 @@
    "translations": [
     "der Papa"
    ],
+   "acceptedTranslations": [
+    "der Vater"
+   ],
    "definition": "Il padre, detto in modo affettuoso.",
    "example": "Il papà prepara la cena.",
    "contrast": "il papà – der Papa; il papa – der Papst",
@@ -182,6 +200,10 @@
    "target": "fantastico/-a",
    "translations": [
     "fantastisch"
+   ],
+   "acceptedTranslations": [
+    "toll",
+    "super"
    ],
    "definition": "Bellissimo, meraviglioso.",
    "example": "Che film fantastico!",
@@ -255,6 +277,9 @@
    "translations": [
     "oft"
    ],
+   "acceptedTranslations": [
+    "häufig"
+   ],
    "definition": "Molte volte, di frequente.",
    "example": "Vado spesso al parco.",
    "usage": "avv."
@@ -265,6 +290,9 @@
    "translations": [
     "die Partie",
     "das Spiel (Ballsport)"
+   ],
+   "acceptedTranslations": [
+    "das Match"
    ],
    "definition": "Gara tra due squadre o due giocatori.",
    "example": "La partita comincia alle cinque.",
@@ -284,6 +312,10 @@
    "translations": [
     "danach",
     "dann"
+   ],
+   "acceptedTranslations": [
+    "später",
+    "hinterher"
    ],
    "definition": "In un momento successivo.",
    "example": "Prima faccio i compiti, dopo gioco.",
@@ -308,6 +340,9 @@
    "translations": [
     "das Feld",
     "das Spielfeld (Ballsport)"
+   ],
+   "acceptedTranslations": [
+    "der Platz"
    ],
    "definition": "Terreno dove si gioca una partita o dove crescono le piante.",
    "example": "I ragazzi giocano nel campo.",
@@ -481,6 +516,10 @@
     "zurückkehren",
     "zurückkommen"
    ],
+   "acceptedTranslations": [
+    "wiederkommen",
+    "heimkommen"
+   ],
    "definition": "Andare di nuovo nel posto da cui sei partito.",
    "example": "Torno a casa alle tre."
   },
@@ -532,6 +571,9 @@
    "target": "l’edificio",
    "translations": [
     "das Gebäude"
+   ],
+   "acceptedTranslations": [
+    "das Bauwerk"
    ],
    "definition": "Costruzione grande, come una casa o una scuola.",
    "example": "L’edificio ha cinque piani.",

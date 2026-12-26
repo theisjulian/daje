@@ -33,6 +33,9 @@
     "gewalttätig",
     "brutal"
    ],
+   "acceptedTranslations": [
+    "gewaltsam"
+   ],
    "definition": "Che usa la forza e fa male agli altri.",
    "example": "Non mi piacciono i film violenti.",
    "related": "E violent"
@@ -60,6 +63,9 @@
    "target": "la bandiera",
    "translations": [
     "die Fahne"
+   ],
+   "acceptedTranslations": [
+    "die Flagge"
    ],
    "definition": "Un pezzo di stoffa con i colori di un paese o di un gruppo.",
    "example": "La bandiera italiana è verde, bianca e rossa.",
@@ -89,6 +95,9 @@
    "target": "la manifestazione",
    "translations": [
     "die Veranstaltung"
+   ],
+   "acceptedTranslations": [
+    "die Demonstration"
    ],
    "definition": "Un evento pubblico, per esempio una festa o una gara.",
    "example": "In piazza c’è una manifestazione per la festa della città.",
@@ -129,6 +138,10 @@
    "translations": [
     "zuallererst",
     "vor allem"
+   ],
+   "acceptedTranslations": [
+    "zunächst",
+    "zuerst"
    ],
    "definition": "Prima di tutte le altre cose.",
    "example": "Innanzitutto grazie a tutti per essere venuti."
@@ -222,6 +235,9 @@
    "translations": [
     "der Grund"
    ],
+   "acceptedTranslations": [
+    "die Vernunft"
+   ],
    "definition": "Il perché di una cosa.",
    "example": "Per quale ragione non sei venuto alla festa?",
    "grammar": {
@@ -270,6 +286,10 @@
     "die Sichtweise",
     "der Standpunkt"
    ],
+   "acceptedTranslations": [
+    "der Gesichtspunkt",
+    "die Perspektive"
+   ],
    "definition": "Il modo in cui una persona vede una cosa.",
    "example": "Dal mio punto di vista il Palio è una bella tradizione.",
    "grammar": {
@@ -287,6 +307,9 @@
    "target": "la meta",
    "translations": [
     "das Ziel"
+   ],
+   "acceptedTranslations": [
+    "das Reiseziel"
    ],
    "definition": "Il posto dove vuoi arrivare.",
    "example": "Venezia è una meta molto amata dai turisti.",
@@ -348,6 +371,9 @@
    "translations": [
     "die Meinung"
    ],
+   "acceptedTranslations": [
+    "die Ansicht"
+   ],
    "definition": "Quello che una persona pensa di una cosa.",
    "example": "Qual è la tua opinione su questo film?",
    "related": "E opinion",
@@ -393,6 +419,9 @@
    "translations": [
     "schützen"
    ],
+   "acceptedTranslations": [
+    "beschützen"
+   ],
    "definition": "Fare in modo che niente di male succeda.",
    "example": "Dobbiamo proteggere gli animali in pericolo.",
    "related": "E to protect; F protéger",
@@ -431,6 +460,9 @@
    "target": "sebbene",
    "translations": [
     "obwohl"
+   ],
+   "acceptedTranslations": [
+    "obgleich"
    ],
    "definition": "Anche se.",
    "example": "Sebbene sia stanco, esco con gli amici.",
@@ -472,6 +504,9 @@
    "translations": [
     "sich wundern",
     "staunen"
+   ],
+   "acceptedTranslations": [
+    "erstaunt sein"
    ],
    "definition": "Essere sorpresi.",
    "example": "Mi stupisco che tu non conosca questa canzone.",
@@ -554,6 +589,9 @@
    "translations": [
     "außergewöhnlich"
    ],
+   "acceptedTranslations": [
+    "außerordentlich"
+   ],
    "definition": "Molto speciale, non normale.",
    "example": "È stata una giornata straordinaria."
   },
@@ -563,6 +601,10 @@
    "translations": [
     "zuallererst",
     "vorneweg"
+   ],
+   "acceptedTranslations": [
+    "zunächst",
+    "als Erstes"
    ],
    "definition": "Come prima cosa.",
    "example": "Prima di tutto vorrei presentarmi."
@@ -591,6 +633,10 @@
    "target": "soltanto",
    "translations": [
     "nur"
+   ],
+   "acceptedTranslations": [
+    "lediglich",
+    "bloß"
    ],
    "definition": "Non di più.",
    "example": "Ho soltanto dieci euro.",
@@ -661,6 +707,9 @@
    "translations": [
     "geeignet"
    ],
+   "acceptedTranslations": [
+    "passend"
+   ],
    "definition": "Giusto per una certa cosa.",
    "example": "Queste scarpe non sono adatte per la montagna."
   },
@@ -670,6 +719,9 @@
    "translations": [
     "durchführen",
     "verwirklichen"
+   ],
+   "acceptedTranslations": [
+    "umsetzen"
    ],
    "definition": "Fare diventare vero un progetto o un sogno.",
    "example": "Finalmente ho realizzato il mio sogno: un viaggio in Sicilia."
@@ -697,6 +749,9 @@
    "target": "benché",
    "translations": [
     "obwohl"
+   ],
+   "acceptedTranslations": [
+    "obgleich"
    ],
    "definition": "Anche se.",
    "example": "Benché sia tardi, non ho sonno.",

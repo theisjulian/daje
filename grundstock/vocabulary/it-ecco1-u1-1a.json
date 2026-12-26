@@ -32,6 +32,9 @@
    "translations": [
     "wohnen"
    ],
+   "acceptedTranslations": [
+    "leben"
+   ],
    "definition": "Vivere in una casa o in una città.",
    "example": "Abito a Milano.",
    "related": "F habiter; L habitare"
@@ -44,6 +47,11 @@
     "an",
     "bei"
    ],
+   "acceptedTranslations": [
+    "nach",
+    "zu",
+    "um"
+   ],
    "definition": "Piccola parola che indica luogo o direzione.",
    "example": "Vado a Roma.",
    "related": "F à; L ad"
@@ -55,6 +63,9 @@
     "da",
     "dort"
    ],
+   "acceptedTranslations": [
+    "dorthin"
+   ],
    "definition": "In un posto lontano da chi parla.",
    "example": "Là c’è la stazione.",
    "antonyms": "qui/qua",
@@ -65,6 +76,9 @@
    "target": "incontrare",
    "translations": [
     "treffen"
+   ],
+   "acceptedTranslations": [
+    "begegnen"
    ],
    "definition": "Vedere e parlare con qualcuno per caso o per appuntamento.",
    "example": "Incontro un’amica in centro."
@@ -84,6 +98,9 @@
    "target": "adesso",
    "translations": [
     "jetzt"
+   ],
+   "acceptedTranslations": [
+    "nun"
    ],
    "definition": "In questo momento.",
    "example": "Adesso ho lezione.",
@@ -143,6 +160,9 @@
    "target": "il gatto",
    "translations": [
     "die Katze"
+   ],
+   "acceptedTranslations": [
+    "der Kater"
    ],
    "definition": "Animale domestico che miagola.",
    "example": "Il gatto dorme sul divano.",
@@ -240,6 +260,9 @@
    "translations": [
     "ankommen"
    ],
+   "acceptedTranslations": [
+    "eintreffen"
+   ],
    "definition": "Raggiungere un luogo dopo un viaggio.",
    "example": "Arrivo alle otto.",
    "related": "E to arrive; F arriver"
@@ -306,6 +329,9 @@
    "translations": [
     "aber"
    ],
+   "acceptedTranslations": [
+    "sondern"
+   ],
    "definition": "Parola che introduce un’idea contraria.",
    "example": "Mi piace, ma è caro.",
    "related": "F mais"
@@ -315,6 +341,9 @@
    "target": "Dove?",
    "translations": [
     "Wo?"
+   ],
+   "acceptedTranslations": [
+    "Wohin?"
    ],
    "definition": "Domanda per sapere il luogo.",
    "example": "Dove abiti?",
@@ -432,6 +461,9 @@
    "translations": [
     "zusammen",
     "gemeinsam"
+   ],
+   "acceptedTranslations": [
+    "miteinander"
    ],
    "definition": "Con altre persone, non da soli.",
    "example": "Andiamo a scuola insieme.",

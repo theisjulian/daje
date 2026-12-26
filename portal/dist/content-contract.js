@@ -467,6 +467,19 @@
             if (v.reject !== undefined) o.reject = strings(v.reject, ip + '.reject');
             if (v.require !== undefined) o.require = strings(v.require, ip + '.require');
             if (v.hint !== undefined && v.hint !== '') o.hint = str(v.hint, ip + '.hint', 160);
+            // Build 46 (N45-02): eigener Tipp je Sperre, wenn er von hint abweicht ({ „maglietta“: „…“ }); N45-01: elision „lo“/„la“
+            if (v.rejectHints !== undefined) {
+              const rh = obj(v.rejectHints, ip + '.rejectHints');
+              o.rejectHints = {};
+              for (const k of Object.keys(rh)) {
+                if (!(o.reject || []).includes(k)) fail(ip + '.rejectHints', 'gehört zu keiner Sperre: ' + k);
+                else o.rejectHints[k] = str(rh[k], ip + '.rejectHints', 160);
+              }
+            }
+            if (v.elision !== undefined) {
+              if (!['lo', 'la'].includes(v.elision)) fail(ip + '.elision', '„lo“ oder „la“ erwartet');
+              else o.elision = v.elision;
+            }
             if (ids.has(o.id)) fail(path + '.items', 'doppelte Satz-ID');
             ids.add(o.id);
             return o;
@@ -636,17 +649,20 @@
     }
     return false;
   }
-  /* Build 15 (L15-01): Bei Umformungen (Sätze mit reject/require/hint) zählt, was geübt wird, nicht die Schreibweise:
-     - Elision frei: „lo hanno preso“ = „l’hanno preso“, „la aspetto“ = „l’aspetto“ (nur Pronomen/Artikel lo/la vor Vokal oder h);
+  /* Build 15 (L15-01): Bei Umformungen (Sätze mit require) zählt, was geübt wird, nicht die Schreibweise:
      - Zeitverschiebung in der indirekten Rede gleichwertig: l’indomani / il giorno seguente / il giorno successivo = il giorno dopo,
        il giorno precedente = il giorno prima;
      - Agens im Passiv: „da un giovane ingegnere“ ist auch mit nachgestelltem Adjektiv erfüllt („da un ingegnere giovane“) –
        gleiche Präposition (da/dal/dalla …), das Nomen (letztes Wort) folgt höchstens drei Wörter danach.
-     Andere Aufgaben (z. B. Artikel üben: „lo amico“ bleibt falsch) sind davon nicht betroffen. */
-  const ELIDE = /(^|[\s«"(])(lo|la) +(?=[aeiouhàèéìíòóù])/g;
+     Build 46 (N45-01): Eine Sperre (reject) oder ein Tipp allein macht keine Umformung. „lo“/„la“ vor Vokal zählt nur dort neben l’,
+     wo der Satz es selbst sagt: elision „lo“ (l’ho visto = lo ho visto) oder „la“ (l’ho scritta = la ho scritta), nie beides.
+     Vorher galten beide überall: „lo ho cercata“ (la chiave), „la una“, „lo albergo“ zählten als richtig. */
+  const nachApos = x => String(x ?? '').replace(/(^|[^\p{L}])(l|un|dall|all|dell|nell|sull|quell)(['’‘ʼ´`]) +(?=\p{L})/giu, '$1$2$3'); // „l’ ora“
+  const L_VOKAL = /(^|[\s«"(])l['’](?=[aeiouhàèéìíòóù])/gi;
+  const mitElision = it => (it.elision ? [...new Set(it.acceptedAnswers.flatMap(a => [a, a.replace(L_VOKAL, '$1' + it.elision + ' ')]))] : it.acceptedAnswers);
   const TIME_EQ = [[/\bl'indomani\b|\bil giorno (seguente|successivo)\b/g, 'il giorno dopo'], [/\bil giorno precedente\b/g, 'il giorno prima']];
   function umfCanon(x) {
-    let s = normAnswer(x).replace(/\b(l|un|dall|all|dell|nell|sull|quell)' +/g, "$1'").replace(ELIDE, "$1l'");
+    let s = normAnswer(x);
     for (const [re, to] of TIME_EQ) s = s.replace(re, to);
     return s;
   }
@@ -763,7 +779,9 @@
     return scToks(given).some(t => SC_STRONG.has(t) && !own.has(t));
   }
   function completionCheck(it, given, q) {
-    const umf = !!(it.reject || it.require || it.hint);
+    if (it.elision) it = { ...it, acceptedAnswers: mitElision(it) };
+    if (it.require || it.elision) given = nachApos(given); // „l’ ho visto“: nur dort, wo l’ nicht selbst geübt wird
+    const umf = !!it.require;
     const G = umf ? umfCanon(given) : given;
     const C = umf ? umfCanon : x => x;
     const key = it.acceptedAnswers.some(a => containsKey(G, C(a), it.start));

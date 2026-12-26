@@ -32,6 +32,10 @@
     "der Montag",
     "montags"
    ],
+   "acceptedTranslations": [
+    "am Montag",
+    "jeden Montag"
+   ],
    "grammar": {
     "partOfSpeech": "noun",
     "article": "il",
@@ -48,6 +52,10 @@
    "translations": [
     "der Dienstag",
     "dienstags"
+   ],
+   "acceptedTranslations": [
+    "am Dienstag",
+    "jeden Dienstag"
    ],
    "grammar": {
     "partOfSpeech": "noun",
@@ -66,6 +74,10 @@
     "der Mittwoch",
     "mittwochs"
    ],
+   "acceptedTranslations": [
+    "am Mittwoch",
+    "jeden Mittwoch"
+   ],
    "grammar": {
     "partOfSpeech": "noun",
     "article": "il",
@@ -83,6 +95,10 @@
     "der Donnerstag",
     "donnerstags"
    ],
+   "acceptedTranslations": [
+    "am Donnerstag",
+    "jeden Donnerstag"
+   ],
    "grammar": {
     "partOfSpeech": "noun",
     "article": "il",
@@ -99,6 +115,10 @@
    "translations": [
     "der Freitag",
     "freitags"
+   ],
+   "acceptedTranslations": [
+    "am Freitag",
+    "jeden Freitag"
    ],
    "grammar": {
     "partOfSpeech": "noun",
@@ -118,6 +138,12 @@
     "der Sonnabend",
     "samstags"
    ],
+   "acceptedTranslations": [
+    "am Samstag",
+    "am Sonnabend",
+    "sonnabends",
+    "jeden Samstag"
+   ],
    "grammar": {
     "partOfSpeech": "noun",
     "article": "il",
@@ -134,6 +160,10 @@
    "translations": [
     "der Sonntag",
     "sonntags"
+   ],
+   "acceptedTranslations": [
+    "am Sonntag",
+    "jeden Sonntag"
    ],
    "grammar": {
     "partOfSpeech": "noun",

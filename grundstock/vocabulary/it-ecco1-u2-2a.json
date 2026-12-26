@@ -89,6 +89,9 @@
    "translations": [
     "der Herr"
    ],
+   "acceptedTranslations": [
+    "der Mann"
+   ],
    "definition": "Uomo adulto, a cui si dà del Lei.",
    "example": "Il signore compra il giornale.",
    "grammar": {
@@ -154,6 +157,9 @@
    "translations": [
     "der Einkauf"
    ],
+   "acceptedTranslations": [
+    "die Einkäufe"
+   ],
    "definition": "Acquisto di cibo e prodotti per la casa.",
    "example": "Torno dal mercato con la spesa.",
    "grammar": {
@@ -191,6 +197,11 @@
     "hereinkommen (in)",
     "hineingehen (in)",
     "eintreten (in)"
+   ],
+   "acceptedTranslations": [
+    "hineinkommen",
+    "betreten",
+    "hereingehen"
    ],
    "definition": "Andare dentro un luogo.",
    "example": "Entro in casa.",
@@ -244,6 +255,9 @@
     "der Flur",
     "der Korridor"
    ],
+   "acceptedTranslations": [
+    "der Gang"
+   ],
    "definition": "Passaggio lungo dentro un edificio, tra le stanze.",
    "example": "Il corridoio è lungo.",
    "related": "E corridor",
@@ -263,6 +277,9 @@
    "target": "la cosa",
    "translations": [
     "die Sache"
+   ],
+   "acceptedTranslations": [
+    "das Ding"
    ],
    "definition": "Oggetto o fatto, quando non si dice il nome preciso.",
    "example": "Nello zaino ho molte cose.",
@@ -313,6 +330,9 @@
    "translations": [
     "die Unordnung"
    ],
+   "acceptedTranslations": [
+    "das Durcheinander"
+   ],
    "definition": "Situazione in cui le cose non sono al loro posto.",
    "example": "Dov’è lo zaino? Che disordine!",
    "synonyms": "caos",
@@ -353,6 +373,10 @@
     "legen",
     "stellen"
    ],
+   "acceptedTranslations": [
+    "setzen",
+    "tun"
+   ],
    "definition": "Collocare una cosa in un posto.",
    "example": "Filippo mette lo zaino in corridoio.",
    "related": "F mettre"
@@ -382,6 +406,10 @@
    "translations": [
     "noch"
    ],
+   "acceptedTranslations": [
+    "immer noch",
+    "noch immer"
+   ],
    "definition": "Parola che indica che qualcosa continua o si ripete.",
    "example": "Dormo ancora.",
    "related": "F encore",
@@ -393,6 +421,10 @@
    "translations": [
     "der Snack",
     "die Brotzeit"
+   ],
+   "acceptedTranslations": [
+    "die Zwischenmahlzeit",
+    "die Jause"
    ],
    "definition": "Piccolo pasto del pomeriggio.",
    "example": "Per merenda mangio un panino.",
@@ -413,6 +445,9 @@
     "der Föhn",
     "der Fön"
    ],
+   "acceptedTranslations": [
+    "der Haartrockner"
+   ],
    "definition": "Apparecchio che asciuga i capelli con aria calda.",
    "example": "Uso il fon dopo la doccia.",
    "grammar": {
@@ -430,6 +465,9 @@
    "target": "su",
    "translations": [
     "auf"
+   ],
+   "acceptedTranslations": [
+    "über"
    ],
    "definition": "Piccola parola che indica posizione sopra qualcosa.",
    "example": "Il libro è sul tavolo.",
@@ -487,6 +525,9 @@
    "translations": [
     "die (Bade-)Wanne"
    ],
+   "acceptedTranslations": [
+    "die Badewanne"
+   ],
    "definition": "Grande contenitore dove ci si lava nell’acqua.",
    "example": "Faccio il bagno nella vasca.",
    "acceptedAnswers": [
@@ -509,6 +550,9 @@
    "target": "il bagno",
    "translations": [
     "das Bad"
+   ],
+   "acceptedTranslations": [
+    "das Badezimmer"
    ],
    "definition": "Stanza dove ci si lava; anche il tuffarsi in acqua.",
    "example": "La vasca è in bagno.",
@@ -543,6 +587,9 @@
    "translations": [
     "unglaublich"
    ],
+   "acceptedTranslations": [
+    "unfassbar"
+   ],
    "definition": "Che sembra impossibile da credere.",
    "example": "È incredibile: ho vinto!",
    "related": "E incredible; F incroyable"
@@ -570,6 +617,9 @@
    "target": "la roba",
    "translations": [
     "das Zeug"
+   ],
+   "acceptedTranslations": [
+    "die Sachen"
    ],
    "definition": "Insieme di cose, vestiti o oggetti, senza nome preciso.",
    "example": "Che roba è questa?",
@@ -664,6 +714,11 @@
    "translations": [
     "die Kleidung"
    ],
+   "acceptedTranslations": [
+    "die Kleider",
+    "die Klamotten",
+    "die Anziehsachen"
+   ],
    "definition": "Cose che si indossano: pantaloni, magliette, giacche.",
    "example": "I vestiti sono nell’armadio.",
    "related": "L vestis",
@@ -684,6 +739,9 @@
    "translations": [
     "der Schrank"
    ],
+   "acceptedTranslations": [
+    "der Kleiderschrank"
+   ],
    "definition": "Grande mobile dove si tengono i vestiti.",
    "example": "Il cappotto è nell’armadio.",
    "related": "F l’armoire",
@@ -703,6 +761,9 @@
    "target": "la rivista",
    "translations": [
     "die Zeitschrift"
+   ],
+   "acceptedTranslations": [
+    "das Magazin"
    ],
    "definition": "Pubblicazione con articoli e immagini che esce ogni settimana o ogni mese.",
    "example": "Leggo una rivista di musica.",

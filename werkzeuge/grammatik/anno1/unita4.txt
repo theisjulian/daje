@@ -446,7 +446,7 @@ Il participio cambia come un aggettivo (**soggetto**):
 | essere → stato | vincere → vinto | ridere → riso |
 #regel-de
 Mit **essere** bilden das passato prossimo vor allem Verben der **Bewegung** und **Veränderung** sowie rimanere, stare, essere. Das Partizip richtet sich dann nach dem **Subjekt** (-o, -a, -i, -e): _Marco è andato, Giulia è andata, i ragazzi sono andati, le ragazze sono andate._
-**Achtung, anders als im Deutschen:** _camminare, viaggiare, ballare, nuotare_ bilden es mit **avere**: _Ho camminato molto._ (Ich bin viel gelaufen.)
+**Achtung, anders als im Deutschen:** _camminare, viaggiare, nuotare_ bilden es mit **avere**: _Ho camminato molto._ (Ich bin viel gelaufen.) Auch _ballare_ steht mit **avere**, wie „tanzen“ mit „haben“: _Ho ballato._
 Unregelmäßige Partizipien: fatto, preso, perso, visto, rimasto, deciso, letto, scritto, venuto, stato, vinto, riso.
 
 %übung leicht | Avere o essere?

@@ -62,6 +62,10 @@
     "falsch",
     "fehlerhaft"
    ],
+   "acceptedTranslations": [
+    "unkorrekt",
+    "inkorrekt"
+   ],
    "definition": "Che non è giusto.",
    "example": "Questa informazione è scorretta.",
    "antonyms": "corretto/-a",
@@ -133,6 +137,9 @@
    "translations": [
     "das Abonnement"
    ],
+   "acceptedTranslations": [
+    "das Abo"
+   ],
    "definition": "Un contratto per usare un servizio per un certo tempo.",
    "example": "Ho un abbonamento per lo streaming di musica.",
    "grammar": {
@@ -151,6 +158,11 @@
    "translations": [
     "jetzt",
     "nunmehr"
+   ],
+   "acceptedTranslations": [
+    "inzwischen",
+    "mittlerweile",
+    "nun"
    ],
    "definition": "A questo punto, adesso.",
    "example": "Ormai è tardi, andiamo a dormire."
@@ -260,6 +272,9 @@
    "translations": [
     "sparen"
    ],
+   "acceptedTranslations": [
+    "einsparen"
+   ],
    "definition": "Non spendere soldi per averne di più dopo.",
    "example": "Risparmio per comprare una chitarra."
   },
@@ -357,6 +372,9 @@
     "der Beitrag",
     "der Post"
    ],
+   "acceptedTranslations": [
+    "das Posting"
+   ],
    "definition": "Un messaggio pubblicato sui social.",
    "example": "Il suo ultimo post ha tanti like.",
    "family": "postare",
@@ -377,6 +395,9 @@
    "target": "godersi qs",
    "translations": [
     "etw. genießen"
+   ],
+   "acceptedTranslations": [
+    "etw. auskosten"
    ],
    "definition": "Trovare piacere in una cosa.",
    "example": "Mi godo le vacanze al mare.",
@@ -399,6 +420,9 @@
    "translations": [
     "vielleicht"
    ],
+   "acceptedTranslations": [
+    "eventuell"
+   ],
    "definition": "Forse, chissà.",
    "example": "Magari domani andiamo al cinema.",
    "synonyms": "forse"
@@ -408,6 +432,10 @@
    "target": "il divertimento",
    "translations": [
     "der Spaß"
+   ],
+   "acceptedTranslations": [
+    "das Vergnügen",
+    "die Unterhaltung"
    ],
    "definition": "Una cosa che piace e fa ridere.",
    "example": "Il divertimento è assicurato!",

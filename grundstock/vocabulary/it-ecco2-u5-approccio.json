@@ -150,6 +150,11 @@
     "das Schwimmbad",
     "der Pool"
    ],
+   "acceptedTranslations": [
+    "das Freibad",
+    "das Hallenbad",
+    "das Schwimmbecken"
+   ],
    "definition": "Grande vasca per nuotare.",
    "example": "D’estate vado in piscina.",
    "related": "F la piscine",
@@ -196,6 +201,9 @@
    "target": "nei dintorni",
    "translations": [
     "in der Umgebung"
+   ],
+   "acceptedTranslations": [
+    "in der Nähe"
    ],
    "definition": "Nella zona vicina.",
    "example": "Ci sono molti negozi nei dintorni."
@@ -253,6 +261,9 @@
    "translations": [
     "der Ausflug"
    ],
+   "acceptedTranslations": [
+    "die Wanderung"
+   ],
    "definition": "Gita breve in luoghi naturali.",
    "example": "Facciamo un’escursione in montagna.",
    "usage": "f.",
@@ -309,6 +320,9 @@
    "translations": [
     "die Zone",
     "die Gegend"
+   ],
+   "acceptedTranslations": [
+    "das Gebiet"
    ],
    "definition": "Parte di un territorio.",
    "example": "È una zona tranquilla.",
@@ -497,6 +511,9 @@
    "translations": [
     "das Fernrohr"
    ],
+   "acceptedTranslations": [
+    "das Teleskop"
+   ],
    "definition": "Strumento con lenti per guardare lontano.",
    "example": "Galileo ha osservato le stelle con il cannocchiale.",
    "grammar": {
@@ -535,6 +552,10 @@
    "translations": [
     "reduziert"
    ],
+   "acceptedTranslations": [
+    "ermäßigt",
+    "verringert"
+   ],
    "definition": "Più basso.",
    "example": "Il biglietto ridotto costa meno."
   },
@@ -544,6 +565,9 @@
    "translations": [
     "die Ermäßigung",
     "der Rabatt"
+   ],
+   "acceptedTranslations": [
+    "der Preisnachlass"
    ],
    "definition": "Riduzione di prezzo.",
    "example": "C’è uno sconto del dieci per cento.",
@@ -582,6 +606,9 @@
     "die Periode",
     "der Zeitabschnitt"
    ],
+   "acceptedTranslations": [
+    "die Zeit"
+   ],
    "definition": "Intervallo di tempo.",
    "example": "È un periodo di vacanza.",
    "related": "E period",
@@ -601,6 +628,10 @@
    "translations": [
     "kontaktieren"
    ],
+   "acceptedTranslations": [
+    "Kontakt aufnehmen mit",
+    "sich melden bei"
+   ],
    "definition": "Mettersi in comunicazione con qualcuno.",
    "example": "Contatto l’hotel via mail."
   },
@@ -610,6 +641,9 @@
    "translations": [
     "verfügbar"
    ],
+   "acceptedTranslations": [
+    "frei"
+   ],
    "definition": "Libero, che si può avere.",
    "example": "La camera è disponibile."
   },
@@ -618,6 +652,9 @@
    "target": "la stanza",
    "translations": [
     "das Zimmer"
+   ],
+   "acceptedTranslations": [
+    "der Raum"
    ],
    "definition": "Parte di un appartamento.",
    "example": "La mia stanza è grande.",
@@ -636,6 +673,9 @@
    "target": "l’aereo",
    "translations": [
     "das Flugzeug"
+   ],
+   "acceptedTranslations": [
+    "der Flieger"
    ],
    "definition": "Veicolo che vola.",
    "example": "L’aereo parte alle dieci.",
@@ -691,6 +731,9 @@
    "translations": [
     "danken"
    ],
+   "acceptedTranslations": [
+    "sich bedanken"
+   ],
    "definition": "Dire grazie.",
    "example": "Ringrazio i miei amici."
   },
@@ -700,6 +743,9 @@
    "translations": [
     "im Voraus",
     "zu früh"
+   ],
+   "acceptedTranslations": [
+    "vorzeitig"
    ],
    "definition": "Prima del tempo previsto.",
    "example": "Arrivo in anticipo."

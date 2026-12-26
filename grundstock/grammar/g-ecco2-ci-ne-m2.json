@@ -61,7 +61,7 @@
      "reject": [
       "cinema"
      ],
-     "hint": "il pronome sostituisce il nome: non ripetere il nome"
+     "hint": "parlando si dice anche «al cinema ci vado»; qui però usiamo la forma semplice, solo con ci"
     },
     {
      "id": "s2",
@@ -73,7 +73,7 @@
      "reject": [
       "messaggi"
      ],
-     "hint": "il pronome sostituisce il nome: non ripetere il nome"
+     "hint": "parlando si dice anche «di messaggi ne scrivo cinquanta»; qui però usiamo la forma semplice, solo con ne"
     },
     {
      "id": "s3",
@@ -86,7 +86,7 @@
      "reject": [
       "Venezia"
      ],
-     "hint": "il pronome sostituisce il nome: non ripetere il nome"
+     "hint": "parlando si dice anche «a Venezia non ci sono mai stata»; qui però usiamo la forma semplice, solo con ci"
     },
     {
      "id": "s4",
@@ -98,7 +98,7 @@
      "reject": [
       "fratelli"
      ],
-     "hint": "il pronome sostituisce il nome: non ripetere il nome"
+     "hint": "parlando si dice anche «di fratelli non ne ho»; qui però usiamo la forma semplice, solo con ne"
     },
     {
      "id": "s5",
@@ -110,7 +110,7 @@
      "reject": [
       "esami"
      ],
-     "hint": "il pronome sostituisce il nome: non ripetere il nome"
+     "hint": "parlando si dice anche «agli esami ci penso»; qui però usiamo la forma semplice, solo con ci"
     },
     {
      "id": "s6",
@@ -122,7 +122,7 @@
      "reject": [
       "politica"
      ],
-     "hint": "il pronome sostituisce il nome: non ripetere il nome"
+     "hint": "parlando si dice anche «di politica non ne parliamo»; qui però usiamo la forma semplice, solo con ne"
     },
     {
      "id": "s7",
@@ -142,7 +142,7 @@
      "reject": [
       "lingue"
      ],
-     "hint": "il pronome sostituisce il nome: non ripetere il nome"
+     "hint": "parlando si dice anche «di lingue ne parlo tre»; qui però usiamo la forma semplice, solo con ne"
     }
    ]
   }

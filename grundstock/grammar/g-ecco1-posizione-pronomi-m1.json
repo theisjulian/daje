@@ -61,7 +61,8 @@
      ],
      "modelAnswer": "Voglio comprarlo.",
      "reject": [
-      "lo comprarlo"
+      "lo comprarlo",
+      "lo voglio comprarlo"
      ],
      "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
@@ -73,7 +74,8 @@
      ],
      "modelAnswer": "Devo chiamarla.",
      "reject": [
-      "la chiamarla"
+      "la chiamarla",
+      "la devo chiamarla"
      ],
      "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
@@ -85,7 +87,8 @@
      ],
      "modelAnswer": "Posso prenderli.",
      "reject": [
-      "li prenderli"
+      "li prenderli",
+      "li posso prenderli"
      ],
      "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
@@ -97,7 +100,8 @@
      ],
      "modelAnswer": "Vogliamo vederle.",
      "reject": [
-      "le vederle"
+      "le vederle",
+      "le vogliamo vederle"
      ],
      "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },

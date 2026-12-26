@@ -873,7 +873,7 @@ function heuteKarte(due, review) {
   const plan = heutePlan();
   const nDue = plan.take.length,
     nNew = plan.neu.length;
-  const unit = plan.les ? String(plan.les.unit).replace(/^(\d+) · /, 'Lektion $1 · ') : '';
+  const unit = plan.les ? String(plan.les.unit).replace(/^(\d+) · /, 'Lektion\u00a0$1 · ') : '';
   const rm = !!plan.les?.wendungen; // Kl. 11–13: Neues aus den Redemitteln (L15-07)
   const card = (title, sub, button, extra) => ({ eyebrow: 'Für heute · Wortschatz', kind: 'Wortschatz', title, sub, attr: extra ? 'data-weiter="heute-extra"' : 'data-weiter="heute"', button });
   const restText = plan.rest > 0 && nDue >= plan.budget ? (plan.rest === 1 ? ' · 1 weiteres wartet bis morgen' : ` · weitere ${plan.rest} warten bis morgen`) : '';

@@ -41,6 +41,9 @@
    "translations": [
     "geboren werden"
    ],
+   "acceptedTranslations": [
+    "zur Welt kommen"
+   ],
    "definition": "Venire al mondo.",
    "example": "Sono nato a Torino.",
    "related": "L nasci",
@@ -172,6 +175,9 @@
    "translations": [
     "das Universum"
    ],
+   "acceptedTranslations": [
+    "das All"
+   ],
    "definition": "Spazio con stelle e pianeti.",
    "example": "L’universo è infinito.",
    "grammar": {
@@ -209,6 +215,11 @@
    "translations": [
     "schließlich",
     "letztendlich"
+   ],
+   "acceptedTranslations": [
+    "zuletzt",
+    "am Ende",
+    "zum Schluss"
    ],
    "definition": "Alla fine.",
    "example": "Infine abbiamo vinto.",
@@ -399,6 +410,9 @@
    "translations": [
     "der Kampf",
     "die Schlacht"
+   ],
+   "acceptedTranslations": [
+    "das Gefecht"
    ],
    "definition": "Scontro armato.",
    "example": "La battaglia è finita.",
@@ -599,6 +613,10 @@
     "offensichtlich",
     "selbstverständlich"
    ],
+   "acceptedTranslations": [
+    "klar",
+    "natürlich"
+   ],
    "definition": "Chiaro a tutti.",
    "example": "È ovvio che hai ragione.",
    "related": "E obvious"
@@ -641,6 +659,9 @@
    "translations": [
     "sich irren",
     "sich täuschen"
+   ],
+   "acceptedTranslations": [
+    "einen Fehler machen"
    ],
    "definition": "Commettere un errore.",
    "example": "Mi sono sbagliato."

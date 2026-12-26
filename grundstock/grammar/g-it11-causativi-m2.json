@@ -62,7 +62,8 @@
      "reject": [
       "foto",
       "Giulia"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -73,7 +74,8 @@
      "modelAnswer": "Sì, la faccio riparare.",
      "reject": [
       "bici"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -84,7 +86,8 @@
      "modelAnswer": "No, non lo lascio guidare.",
      "reject": [
       "fratello"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -95,7 +98,8 @@
      "modelAnswer": "Sì, te lo faccio sapere.",
      "reject": [
       "orario"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -107,7 +111,8 @@
      "reject": [
       "articolo",
       "studenti"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s6",
@@ -118,7 +123,8 @@
      "modelAnswer": "Sì, ve la faccio sentire.",
      "reject": [
       "canzone"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -138,7 +144,8 @@
      "reject": [
       "compiti",
       "prof"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }

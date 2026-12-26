@@ -311,14 +311,14 @@ la frutta > la
 
 %übung mittel | Rispondi con il pronome
 ?ergaenzen | Rispondi con il pronome diretto. || Antworte mit dem direkten Objektpronomen.
-Compri la maglietta? – Sì, … | la compro | Sì, la compro. | nicht: maglietta
-Prendi i jeans? – Sì, … | li prendo | Sì, li prendo. | nicht: jeans
-Provi le scarpe? – Sì, … | le provo | Sì, le provo. | nicht: scarpe
-Vedi il cappello? – No, … | non lo vedo | No, non lo vedo. | nicht: cappello
-Aspetti Sara? – Sì, … | la aspetto/l’aspetto | Sì, l’aspetto. | nicht: Sara
-Chiami i nonni? – Sì, … | li chiamo | Sì, li chiamo. | nicht: nonni
-Mangi la pasta? – No, … | non la mangio | No, non la mangio. | nicht: pasta
-Inviti le tue amiche? – Sì, … | le invito | Sì, le invito. | nicht: amiche
+Compri la maglietta? – Sì, … | la compro | Sì, la compro. | nicht: maglietta | tipp: il pronome sostituisce il nome: non ripetere il nome
+Prendi i jeans? – Sì, … | li prendo | Sì, li prendo. | nicht: jeans | tipp: il pronome sostituisce il nome: non ripetere il nome
+Provi le scarpe? – Sì, … | le provo | Sì, le provo. | nicht: scarpe | tipp: il pronome sostituisce il nome: non ripetere il nome
+Vedi il cappello? – No, … | non lo vedo | No, non lo vedo. | nicht: cappello | tipp: il pronome sostituisce il nome: non ripetere il nome
+Aspetti Sara? – Sì, … | la aspetto/l’aspetto | Sì, l’aspetto. | elision: la | nicht: Sara | tipp: il pronome sostituisce il nome: non ripetere il nome
+Chiami i nonni? – Sì, … | li chiamo | Sì, li chiamo. | nicht: nonni | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mangi la pasta? – No, … | non la mangio | No, non la mangio. | nicht: pasta | tipp: il pronome sostituisce il nome: non ripetere il nome
+Inviti le tue amiche? – Sì, … | le invito | Sì, le invito. | nicht: amiche | tipp: il pronome sostituisce il nome: non ripetere il nome
 ! la + aspetto → l’aspetto (davanti a vocale). || Vor Vokal wird lo/la zu l’.
 
 %übung mittel | Mi, ti, ci, vi
@@ -345,14 +345,14 @@ I pantaloni? [Le=>Li] compro domani.
 
 %übung schwer | Dal nome al pronome
 ?ergaenzen | Riscrivi la frase con il pronome. || Schreibe den Satz mit Pronomen.
-Compro il pane. → … | Lo compro | Lo compro. | nicht: pane
-Prendo la mozzarella. → … | La prendo | La prendo. | nicht: mozzarella
-Mangiamo i biscotti. → … | Li mangiamo | Li mangiamo. | nicht: biscotti
-Sara prova le scarpe. → … | le prova | Sara le prova. | nicht: scarpe
-Non vedo Marco. → … | Non lo vedo | Non lo vedo. | nicht: Marco
-Chiamiamo le nonne. → … | Le chiamiamo | Le chiamiamo. | nicht: nonne
-Aspetto Giulia. → … | La aspetto/L’aspetto | L’aspetto. | nicht: Giulia
-Invitate i vostri amici? → … | Li invitate | Li invitate? | nicht: amici
+Compro il pane. → … | Lo compro | Lo compro. | nicht: pane | tipp: il pronome sostituisce il nome: non ripetere il nome
+Prendo la mozzarella. → … | La prendo | La prendo. | nicht: mozzarella | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mangiamo i biscotti. → … | Li mangiamo | Li mangiamo. | nicht: biscotti | tipp: il pronome sostituisce il nome: non ripetere il nome
+Sara prova le scarpe. → … | le prova | Sara le prova. | nicht: scarpe | tipp: il pronome sostituisce il nome: non ripetere il nome
+Non vedo Marco. → … | Non lo vedo | Non lo vedo. | nicht: Marco | tipp: il pronome sostituisce il nome: non ripetere il nome
+Chiamiamo le nonne. → … | Le chiamiamo | Le chiamiamo. | nicht: nonne | tipp: il pronome sostituisce il nome: non ripetere il nome
+Aspetto Giulia. → … | La aspetto/L’aspetto | L’aspetto. | elision: la | nicht: Giulia | tipp: il pronome sostituisce il nome: non ripetere il nome
+Invitate i vostri amici? → … | Li invitate | Li invitate? | nicht: amici | tipp: il pronome sostituisce il nome: non ripetere il nome
 ! Il pronome va prima del verbo coniugato. || Das Pronomen steht vor dem konjugierten Verb.
 
 %übung schwer | Prepariamo la cena
@@ -719,12 +719,12 @@ E a me? Chi pensa a [me]?
 
 %übung schwer | Dal nome al pronome
 ?ergaenzen | Riscrivi con il pronome indiretto. || Schreibe mit indirektem Pronomen.
-Preparo la cena a Marco. → … | Gli preparo la cena/Gliela preparo | Gli preparo la cena. | nicht: Marco
-Do il libro a Sara. → … | Le do il libro/Glielo do | Le do il libro. | nicht: Sara
+Preparo la cena a Marco. → … | Gli preparo la cena/Gliela preparo | Gli preparo la cena. | nicht: Marco | tipp: il pronome sostituisce il nome: non ripetere il nome
+Do il libro a Sara. → … | Le do il libro/Glielo do | Le do il libro. | nicht: Sara | tipp: il pronome sostituisce il nome: non ripetere il nome
 Telefono ai nonni. → … | Gli telefono/Telefono loro | Gli telefono. | nicht: nonni, gli telefono loro | tipp: gli o loro, non tutti e due
 Scrivo una mail a te. → … | Ti scrivo una mail | Ti scrivo una mail. | nicht: a te | tipp: ti = a te, ci = a noi, vi = a voi: basta il pronome
-Il vestito piace a mia madre. → … | Le piace | Le piace il vestito. | nicht: madre
-Porto i fiori alla prof. → … | Le porto i fiori/Glieli porto | Le porto i fiori. | nicht: prof
+Il vestito piace a mia madre. → … | Le piace | Le piace il vestito. | nicht: madre | tipp: il pronome sostituisce il nome: non ripetere il nome
+Porto i fiori alla prof. → … | Le porto i fiori/Glieli porto | Le porto i fiori. | nicht: prof | tipp: il pronome sostituisce il nome: non ripetere il nome
 Rispondo a voi domani. → … | Vi rispondo domani | Vi rispondo domani. | nicht: a voi | tipp: ti = a te, ci = a noi, vi = a voi: basta il pronome
 Il gelato piace a noi. → … | Ci piace il gelato/Il gelato ci piace | Ci piace il gelato. | nicht: a noi | tipp: ti = a te, ci = a noi, vi = a voi: basta il pronome
 
@@ -807,10 +807,10 @@ Il latte? Non {lo bevo*|bevo lo}.
 
 %übung mittel | Riscrivi in un altro modo
 ?ergaenzen | Scrivi la frase nell’altro modo. || Schreibe den Satz auf die andere Art.
-Lo voglio comprare. → Voglio … | comprarlo | Voglio comprarlo. | nicht: lo comprarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-La devo chiamare. → Devo … | chiamarla | Devo chiamarla. | nicht: la chiamarla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Li posso prendere. → Posso … | prenderli | Posso prenderli. | nicht: li prenderli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Le vogliamo vedere. → Vogliamo … | vederle | Vogliamo vederle. | nicht: le vederle | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Lo voglio comprare. → Voglio … | comprarlo | Voglio comprarlo. | nicht: lo comprarlo, lo voglio comprarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+La devo chiamare. → Devo … | chiamarla | Devo chiamarla. | nicht: la chiamarla, la devo chiamarla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Li posso prendere. → Posso … | prenderli | Posso prenderli. | nicht: li prenderli, li posso prenderli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Le vogliamo vedere. → Vogliamo … | vederle | Vogliamo vederle. | nicht: le vederle, le vogliamo vederle | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Voglio invitarti. → … voglio invitare. | Ti | Ti voglio invitare. | nicht: invitarti | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Devo aiutarvi. → … devo aiutare. | Vi | Vi devo aiutare. | nicht: aiutarvi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Possiamo provarlo? → … possiamo provare? | Lo | Lo possiamo provare? | nicht: provarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
@@ -830,14 +830,14 @@ Ragazzi, posso (accompagnare + vi) [accompagnarvi]?
 
 %übung mittel | Con il pronome
 ?ergaenzen | Rispondi con modale + pronome (due modi possibili). || Antworte mit Modalverb + Pronomen.
-Vuoi comprare la maglietta? – Sì, … | la voglio comprare/voglio comprarla | Sì, voglio comprarla. | nicht: maglietta, la voglio comprarla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Devi fare i compiti? – Sì, … | li devo fare/devo farli | Sì, devo farli. | nicht: compiti, li devo farli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Puoi chiamare Marco? – Sì, … | lo posso chiamare/posso chiamarlo | Sì, posso chiamarlo. | nicht: Marco, lo posso chiamarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Volete vedere il film? – Sì, … | lo vogliamo vedere/vogliamo vederlo | Sì, vogliamo vederlo. | nicht: film, lo vogliamo vederlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Devi prendere le chiavi? – Sì, … | le devo prendere/devo prenderle | Sì, devo prenderle. | nicht: chiavi, le devo prenderle | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Vuoi comprare la maglietta? – Sì, … | la voglio comprare/voglio comprarla | Sì, voglio comprarla. | nicht: maglietta | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: la voglio comprarla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Devi fare i compiti? – Sì, … | li devo fare/devo farli | Sì, devo farli. | nicht: compiti | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: li devo farli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Puoi chiamare Marco? – Sì, … | lo posso chiamare/posso chiamarlo | Sì, posso chiamarlo. | nicht: Marco | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: lo posso chiamarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Volete vedere il film? – Sì, … | lo vogliamo vedere/vogliamo vederlo | Sì, vogliamo vederlo. | nicht: film | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: lo vogliamo vederlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Devi prendere le chiavi? – Sì, … | le devo prendere/devo prenderle | Sì, devo prenderle. | nicht: chiavi | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: le devo prenderle | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Puoi aiutare me? – Sì, … | ti posso aiutare/posso aiutarti | Sì, posso aiutarti. | nicht: ti posso aiutarti | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Vuoi invitare Anna? – No, … | non la voglio invitare/non voglio invitarla | No, non voglio invitarla. | nicht: Anna, la voglio invitarla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Dovete comprare il pane? – No, … | non lo dobbiamo comprare/non dobbiamo comprarlo | No, non dobbiamo comprarlo. | nicht: pane, lo dobbiamo comprarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Vuoi invitare Anna? – No, … | non la voglio invitare/non voglio invitarla | No, non voglio invitarla. | nicht: Anna | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: la voglio invitarla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Dovete comprare il pane? – No, … | non lo dobbiamo comprare/non dobbiamo comprarlo | No, non dobbiamo comprarlo. | nicht: pane | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: lo dobbiamo comprarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 ! Tutte e due le posizioni sono giuste. || Beide Stellungen sind richtig.
 
 %übung schwer | Trova gli errori
@@ -867,10 +867,10 @@ Le mie amiche? Voglio invitar[le] tutte!
 Ciao Leo, sabato faccio una cena. Ti voglio invitare! La pizza la preparo io. Le bibite puoi portarle tu? Anche Sara e Paolo vengono: li chiamo stasera.
 Zeilen: 5
 ?ergaenzen | E adesso riscrivi con il pronome attaccato. || Und jetzt mit angehängtem Pronomen.
-Ti voglio invitare. → Voglio … | invitarti | Voglio invitarti. | nicht: ti invitarti | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Lo puoi comprare? → Puoi … | comprarlo | Puoi comprarlo? | nicht: lo comprarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-Li devo chiamare. → Devo … | chiamarli | Devo chiamarli. | nicht: li chiamarli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
-La voglio preparare. → Voglio … | prepararla | Voglio prepararla. | nicht: la prepararla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Ti voglio invitare. → Voglio … | invitarti | Voglio invitarti. | nicht: ti invitarti, ti voglio invitarti | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Lo puoi comprare? → Puoi … | comprarlo | Puoi comprarlo? | nicht: lo comprarlo, lo puoi comprarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Li devo chiamare. → Devo … | chiamarli | Devo chiamarli. | nicht: li chiamarli, li devo chiamarli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+La voglio preparare. → Voglio … | prepararla | Voglio prepararla. | nicht: la prepararla, la voglio prepararla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 
 @thema cortesia | 6 · Vestiti e cibo | Parte B | La forma di cortesia e l’imperativo di cortesia | 8
 #lehrplan Jgst. 8 · höfliche Anrede in Singular und Plural; imperativo di cortesia (scusi, mi dica, mi dia); avere bisogno/voglia di

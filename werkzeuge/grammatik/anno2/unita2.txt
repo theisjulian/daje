@@ -487,16 +487,16 @@ fa’ | [fammi] | [fallo] | [fagli]
 
 %übung mittel | Sì, fallo!
 ?ergaenzen | Rispondi con l’imperativo (tu) e il pronome tra parentesi. || Antworte mit dem Imperativ (tu) und dem Pronomen in Klammern.
-Faccio subito i compiti? (li) – Sì, … | falli | Sì, falli subito! | nicht: compiti
-Do il libro a Marco? (gli) – Sì, … | dagli il libro/daglielo | Sì, dagli il libro! | nicht: Marco
-Dico a Sara che veniamo? (le) – Sì, … | dille che veniamo/diglielo | Sì, dille che veniamo! | nicht: Sara
-Vado io al supermercato? (ci) – Sì, … | vacci | Sì, vacci tu! | nicht: supermercato
+Faccio subito i compiti? (li) – Sì, … | falli | Sì, falli subito! | nicht: compiti | tipp: il pronome sostituisce il nome: non ripetere il nome
+Do il libro a Marco? (gli) – Sì, … | dagli il libro/daglielo | Sì, dagli il libro! | nicht: Marco | tipp: il pronome sostituisce il nome: non ripetere il nome
+Dico a Sara che veniamo? (le) – Sì, … | dille che veniamo/diglielo | Sì, dille che veniamo! | nicht: Sara | tipp: il pronome sostituisce il nome: non ripetere il nome
+Vado io al supermercato? (ci) – Sì, … | vacci | Sì, vacci tu! | nicht: supermercato | tipp: il pronome sostituisce il nome: non ripetere il nome
 Ti faccio vedere le foto? (mi) – Sì, … | fammi vedere le foto | Sì, fammi vedere le foto!
 Vi do il mio numero? (ci) – Sì, … | dacci il tuo numero | Sì, dacci il tuo numero!
-Faccio la torta per la festa? (la) – Sì, … | falla | Sì, falla! | nicht: torta
-Dico la notizia agli amici? (la) – Sì, … | dilla | Sì, dilla agli amici! | nicht: notizia
+Faccio la torta per la festa? (la) – Sì, … | falla | Sì, falla! | nicht: torta | tipp: il pronome sostituisce il nome: non ripetere il nome
+Dico la notizia agli amici? (la) – Sì, … | dilla | Sì, dilla agli amici! | nicht: notizia | tipp: il pronome sostituisce il nome: non ripetere il nome
 Ti do una mano? (mi) – Sì, … | dammi una mano | Sì, dammi una mano!
-Dico a Luca la verità? (gli) – Sì, … | digli la verità/digliela | Sì, digli la verità! | nicht: Luca
+Dico a Luca la verità? (gli) – Sì, … | digli la verità/digliela | Sì, digli la verità! | nicht: Luca | tipp: il pronome sostituisce il nome: non ripetere il nome
 
 %übung mittel | In chat con Matteo
 ?luecke | Completa la chat con l’imperativo (tu) e il pronome. || Ergänze den Chat mit dem Imperativ (tu) und dem Pronomen.
@@ -653,15 +653,15 @@ E il telefono? [Lo] lasciamo nello zaino!
 
 %übung mittel | Senza ripetere
 ?ergaenzen | Riscrivi la frase: sostituisci le parole in grassetto con un pronome. || Schreibe den Satz neu: Ersetze die fett gedruckten Wörter durch ein Pronomen.
-Guardo **il video**. → … | Lo guardo | Lo guardo. | nicht: video
-Scrivo **a Marta**. → … | Le scrivo | Le scrivo. | nicht: Marta
-Non conosco **quei ragazzi**. → … | Non li conosco | Non li conosco. | nicht: ragazzi
-Mando una mail **al professore**. → … | Gli mando una mail/Gliela mando | Gli mando una mail. | nicht: professore
-Carico **le foto** stasera. → … | Le carico | Le carico stasera. | nicht: foto | muss: stasera
-Vado **in biblioteca** ogni lunedì. → … | Ci vado | Ci vado ogni lunedì. | nicht: biblioteca | muss: ogni lunedì
-Uso **la password** solo a casa. → … | La uso | La uso solo a casa. | nicht: password | muss: solo, a casa
-Ho tre **profili**. → … | Ne ho tre | Ne ho tre. | nicht: profili
-Voglio vedere **il film**. → … | Lo voglio vedere/Voglio vederlo | Lo voglio vedere. (Anche: Voglio vederlo.) | nicht: film, lo voglio vederlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Guardo **il video**. → … | Lo guardo | Lo guardo. | nicht: video | tipp: il pronome sostituisce il nome: non ripetere il nome
+Scrivo **a Marta**. → … | Le scrivo | Le scrivo. | nicht: Marta | tipp: il pronome sostituisce il nome: non ripetere il nome
+Non conosco **quei ragazzi**. → … | Non li conosco | Non li conosco. | nicht: ragazzi | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mando una mail **al professore**. → … | Gli mando una mail/Gliela mando | Gli mando una mail. | nicht: professore | tipp: il pronome sostituisce il nome: non ripetere il nome
+Carico **le foto** stasera. → … | Le carico | Le carico stasera. | nicht: foto | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: stasera
+Vado **in biblioteca** ogni lunedì. → … | Ci vado | Ci vado ogni lunedì. | nicht: biblioteca | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: ogni lunedì
+Uso **la password** solo a casa. → … | La uso/L’uso | La uso solo a casa. | nicht: password | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: solo, a casa
+Ho tre **profili**. → … | Ne ho tre | Ne ho tre. | nicht: profili | tipp: il pronome sostituisce il nome: non ripetere il nome
+Voglio vedere **il film**. → … | Lo voglio vedere/Voglio vederlo | Lo voglio vedere. (Anche: Voglio vederlo.) | nicht: film | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: lo voglio vederlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Telefono **ai nonni** la domenica. → … | Gli telefono/Telefono loro | Gli telefono la domenica. (Anche: Telefono loro la domenica.) | nicht: nonni, gli telefono loro | muss: la domenica | tipp: gli o loro, non tutti e due
 ! Il pronome sta prima del verbo coniugato; con volere + infinito anche dopo l’infinito: voglio vederlo. || Das Pronomen steht vor dem konjugierten Verb; bei volere + Infinitiv auch am Infinitiv: voglio vederlo.
 

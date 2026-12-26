@@ -33,6 +33,9 @@
     "beliebt",
     "verbreitet"
    ],
+   "acceptedTranslations": [
+    "populär"
+   ],
    "definition": "Presente in molti posti.",
    "example": "Il calcio è lo sport più diffuso in Italia."
   },
@@ -92,6 +95,10 @@
    "target": "il club",
    "translations": [
     "der Verein"
+   ],
+   "acceptedTranslations": [
+    "der Club",
+    "der Klub"
    ],
    "definition": "Un gruppo di persone con un interesse comune, spesso sportivo.",
    "example": "Gioco a tennis in un club vicino a casa.",
@@ -159,6 +166,9 @@
    "target": "l’atleta",
    "translations": [
     "der/die Sportler/in"
+   ],
+   "acceptedTranslations": [
+    "der/die Athlet/in"
    ],
    "definition": "Una persona che fa sport a livello alto.",
    "example": "Gli atleti si allenano ogni giorno.",
@@ -499,6 +509,10 @@
     "etw. auf etw. gründen",
     "basieren auf etw."
    ],
+   "acceptedTranslations": [
+    "auf etw. basieren",
+    "etw. auf etw. basieren"
+   ],
    "definition": "Avere come base.",
    "example": "Il film è basato su una storia vera.",
    "acceptedAnswers": [
@@ -512,6 +526,9 @@
    "translations": [
     "der Beweggrund",
     "die Motivation"
+   ],
+   "acceptedTranslations": [
+    "der Grund"
    ],
    "definition": "Il motivo che spinge a fare una cosa.",
    "example": "La mia motivazione per studiare è il viaggio in Italia.",
@@ -565,6 +582,9 @@
    "translations": [
     "sich aufregen über jdn/etw."
    ],
+   "acceptedTranslations": [
+    "sich über jdn/etw. ärgern"
+   ],
    "definition": "Arrabbiarsi con qualcuno.",
    "example": "Non prendertela con me, non è colpa mia!",
    "acceptedAnswers": [
@@ -589,6 +609,9 @@
    "target": "appartenere a qn/qs",
    "translations": [
     "zu etw./jdm gehören"
+   ],
+   "acceptedTranslations": [
+    "angehören"
    ],
    "definition": "Essere di qualcuno; fare parte di un gruppo.",
    "example": "Questa bici appartiene a mio fratello.",
@@ -659,6 +682,9 @@
     "fahren",
     "steuern"
    ],
+   "acceptedTranslations": [
+    "lenken"
+   ],
    "definition": "Condurre una macchina o una bici.",
    "example": "Mio fratello sta imparando a guidare."
   },
@@ -667,6 +693,9 @@
    "target": "il desiderio",
    "translations": [
     "der Wunsch"
+   ],
+   "acceptedTranslations": [
+    "das Verlangen"
    ],
    "definition": "Una cosa che si vuole molto.",
    "example": "Il mio desiderio è vivere in Italia.",
@@ -717,6 +746,9 @@
    "target": "grandioso/-a",
    "translations": [
     "großartig"
+   ],
+   "acceptedTranslations": [
+    "grandios"
    ],
    "definition": "Molto grande e bello.",
    "example": "Lo spettacolo è stato grandioso.",

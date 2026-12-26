@@ -73,7 +73,8 @@
    ],
    "acceptedTranslations": [
     "deswegen",
-    "darum"
+    "darum",
+    "daher"
    ],
    "tags": [
     "fakultativ"
@@ -324,6 +325,9 @@
     "die Notizen",
     "die Aufzeichnungen"
    ],
+   "acceptedTranslations": [
+    "die Mitschrift"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -345,6 +349,9 @@
    "target": "l’elicottero",
    "translations": [
     "der Hubschrauber"
+   ],
+   "acceptedTranslations": [
+    "der Helikopter"
    ],
    "tags": [
     "fakultativ"
@@ -402,6 +409,10 @@
    "target": "misterioso/-a",
    "translations": [
     "geheimnisvoll"
+   ],
+   "acceptedTranslations": [
+    "mysteriös",
+    "rätselhaft"
    ],
    "tags": [
     "fakultativ"
@@ -477,6 +488,9 @@
    "translations": [
     "das Fernrohr"
    ],
+   "acceptedTranslations": [
+    "das Teleskop"
+   ],
    "tags": [
     "fakultativ"
    ],
@@ -540,6 +554,9 @@
    "translations": [
     "das Universum",
     "das Weltall"
+   ],
+   "acceptedTranslations": [
+    "das All"
    ],
    "tags": [
     "fakultativ"

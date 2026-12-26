@@ -67,7 +67,8 @@
      ],
      "modelAnswer": "Voglio invitarti.",
      "reject": [
-      "ti invitarti"
+      "ti invitarti",
+      "ti voglio invitarti"
      ],
      "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
@@ -79,7 +80,8 @@
      ],
      "modelAnswer": "Puoi comprarlo?",
      "reject": [
-      "lo comprarlo"
+      "lo comprarlo",
+      "lo puoi comprarlo"
      ],
      "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
@@ -91,7 +93,8 @@
      ],
      "modelAnswer": "Devo chiamarli.",
      "reject": [
-      "li chiamarli"
+      "li chiamarli",
+      "li devo chiamarli"
      ],
      "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
@@ -103,7 +106,8 @@
      ],
      "modelAnswer": "Voglio prepararla.",
      "reject": [
-      "la prepararla"
+      "la prepararla",
+      "la voglio prepararla"
      ],
      "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     }

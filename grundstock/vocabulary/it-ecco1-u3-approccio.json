@@ -33,6 +33,9 @@
     "der Stundenplan",
     "der Zeitplan"
    ],
+   "acceptedTranslations": [
+    "der Fahrplan"
+   ],
    "definition": "Tabella con le ore delle lezioni.",
    "example": "Abbiamo un nuovo orario.",
    "related": "F l’horaire",
@@ -268,6 +271,11 @@
    "translations": [
     "schrecklich"
    ],
+   "acceptedTranslations": [
+    "furchtbar",
+    "fürchterlich",
+    "schlimm"
+   ],
    "definition": "Molto brutto o molto forte.",
    "example": "Il nuovo orario è terribile.",
    "related": "E/F terrible"
@@ -306,7 +314,9 @@
     "früh"
    ],
    "acceptedTranslations": [
-    "bald"
+    "bald",
+    "schnell",
+    "zeitig"
    ],
    "definition": "Di buon’ora, prima del tempo normale.",
    "example": "La prima ora è troppo presto!",
@@ -330,6 +340,9 @@
     "Lieblings-",
     "bevorzugt"
    ],
+   "acceptedTranslations": [
+    "liebste(r, s)"
+   ],
    "definition": "Quello che ti piace di più.",
    "example": "La mia materia preferita è storia."
   },
@@ -349,6 +362,9 @@
    "translations": [
     "befragen",
     "ausfragen"
+   ],
+   "acceptedTranslations": [
+    "abfragen"
    ],
    "definition": "Fare domande a uno studente per verificare quanto sa.",
    "example": "La professoressa interroga Marco.",
@@ -391,6 +407,9 @@
    "translations": [
     "etwas",
     "ein bisschen"
+   ],
+   "acceptedTranslations": [
+    "ein wenig"
    ],
    "definition": "Una piccola quantità.",
    "example": "Parlo un po’ di italiano.",
@@ -445,7 +464,8 @@
     "vorher"
    ],
    "acceptedTranslations": [
-    "zuerst"
+    "zuerst",
+    "zuvor"
    ],
    "definition": "In un momento precedente.",
    "example": "Lisa! Parti da casa prima!",
@@ -469,7 +489,9 @@
     "also"
    ],
    "acceptedTranslations": [
-    "dann"
+    "dann",
+    "nun",
+    "na dann"
    ],
    "definition": "Parola che introduce una conseguenza.",
    "example": "Sei stanco? Allora riposa.",
@@ -544,6 +566,9 @@
     "(über)springen",
     "hier: ausfallen"
    ],
+   "acceptedTranslations": [
+    "hüpfen"
+   ],
    "definition": "Non fare qualcosa; alzarsi da terra con un movimento.",
    "example": "Che bello! La sesta ora salta!"
   },
@@ -606,6 +631,11 @@
     "wieder",
     "erneut"
    ],
+   "acceptedTranslations": [
+    "nochmal",
+    "noch einmal",
+    "schon wieder"
+   ],
    "definition": "Un’altra volta.",
    "example": "Provo di nuovo.",
    "family": "nuovo",
@@ -618,6 +648,9 @@
     "verspätet",
     "zu spät"
    ],
+   "acceptedTranslations": [
+    "zu spät dran"
+   ],
    "definition": "Dopo l’ora prevista.",
    "example": "Aiuto! Sono già le 8 e 15. Sono in ritardo.",
    "usage": "avv."
@@ -627,6 +660,10 @@
    "target": "sicuramente",
    "translations": [
     "sicher"
+   ],
+   "acceptedTranslations": [
+    "bestimmt",
+    "sicherlich"
    ],
    "definition": "Senza dubbio.",
    "example": "Sicuramente vengo!",

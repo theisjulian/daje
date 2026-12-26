@@ -491,14 +491,14 @@ gli occhiali > b
 
 %übung mittel | Rispondi!
 ?ergaenzen | Rispondi con ci o ne. || Antworte mit ci oder ne.
-– Vai spesso al cinema? – Sì, … | ci vado | Sì, ci vado spesso. | nicht: cinema | tipp: il pronome sostituisce il nome: non ripetere il nome
-– Quanti messaggi scrivi al giorno? (cinquanta) – … | ne scrivo cinquanta | Ne scrivo cinquanta. | nicht: messaggi | tipp: il pronome sostituisce il nome: non ripetere il nome
-– Sei mai stata a Venezia? – No, … | non ci sono mai stata/non ci sono stata | No, non ci sono mai stata. | nicht: Venezia | tipp: il pronome sostituisce il nome: non ripetere il nome
-– Hai fratelli? – No, … | non ne ho | No, non ne ho. | nicht: fratelli | tipp: il pronome sostituisce il nome: non ripetere il nome
-– Pensi spesso agli esami? – Sì, … | ci penso | Sì, ci penso spesso. | nicht: esami | tipp: il pronome sostituisce il nome: non ripetere il nome
-– Parlate mai di politica? – No, … | non ne parliamo | No, non ne parliamo mai. | nicht: politica | tipp: il pronome sostituisce il nome: non ripetere il nome
+– Vai spesso al cinema? – Sì, … | ci vado | Sì, ci vado spesso. | nicht: cinema | tipp: parlando si dice anche «al cinema ci vado»; qui però usiamo la forma semplice, solo con ci
+– Quanti messaggi scrivi al giorno? (cinquanta) – … | ne scrivo cinquanta | Ne scrivo cinquanta. | nicht: messaggi | tipp: parlando si dice anche «di messaggi ne scrivo cinquanta»; qui però usiamo la forma semplice, solo con ne
+– Sei mai stata a Venezia? – No, … | non ci sono mai stata/non ci sono stata | No, non ci sono mai stata. | nicht: Venezia | tipp: parlando si dice anche «a Venezia non ci sono mai stata»; qui però usiamo la forma semplice, solo con ci
+– Hai fratelli? – No, … | non ne ho | No, non ne ho. | nicht: fratelli | tipp: parlando si dice anche «di fratelli non ne ho»; qui però usiamo la forma semplice, solo con ne
+– Pensi spesso agli esami? – Sì, … | ci penso | Sì, ci penso spesso. | nicht: esami | tipp: parlando si dice anche «agli esami ci penso»; qui però usiamo la forma semplice, solo con ci
+– Parlate mai di politica? – No, … | non ne parliamo | No, non ne parliamo mai. | nicht: politica | tipp: parlando si dice anche «di politica non ne parliamo»; qui però usiamo la forma semplice, solo con ne
 – Quanto tempo ci vuole per andare a scuola? (dieci minuti) – … | ci vogliono dieci minuti | Ci vogliono dieci minuti.
-– Quante lingue parli? (tre) – … | ne parlo tre | Ne parlo tre. | nicht: lingue | tipp: il pronome sostituisce il nome: non ripetere il nome
+– Quante lingue parli? (tre) – … | ne parlo tre | Ne parlo tre. | nicht: lingue | tipp: parlando si dice anche «di lingue ne parlo tre»; qui però usiamo la forma semplice, solo con ne
 
 %übung mittel | Dove vanno ci e ne?
 ?ordnen | Metti le parti in ordine e forma una frase. || Bringe die Teile in die richtige Reihenfolge.
@@ -564,15 +564,15 @@ Ti piace ancora il tè tedesco? Se [ne] vuoi un pacco, scrivimi!
 
 %übung schwer | Senza ripetere
 ?ergaenzen | Riscrivi la frase: sostituisci le parole tra parentesi con ci o ne. || Schreibe den Satz neu: Ersetze die Wörter in Klammern durch ci oder ne.
-Vado spesso (in biblioteca). | ci vado | Ci vado spesso. | nicht: biblioteca | muss: spesso
-Compro due (quaderni). | ne compro | Ne compro due. | nicht: quaderni | muss: due
-Non parlo mai (di sport). | non ne parlo | Non ne parlo mai. | nicht: sport | muss: mai
-Penso sempre (alle vacanze). | ci penso | Ci penso sempre. | nicht: vacanze | muss: sempre
-Ho bisogno (di una pausa). | ne ho bisogno | Ne ho bisogno. | nicht: pausa
-Mangio molti (dolci). | ne mangio | Ne mangio molti. | nicht: dolci | muss: molti
-Non credo (a questa storia). | non ci credo | Non ci credo. | nicht: storia
-Siamo rimasti tre giorni (a Firenze). | ci siamo rimasti | Ci siamo rimasti tre giorni. | nicht: Firenze | muss: tre giorni
-Voglio andare (a Napoli). | voglio andarci/ci voglio andare | Voglio andarci. (Anche: Ci voglio andare.) | nicht: Napoli, ci voglio andarci | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Vado spesso (in biblioteca). | ci vado | Ci vado spesso. | nicht: biblioteca | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: spesso
+Compro due (quaderni). | ne compro | Ne compro due. | nicht: quaderni | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: due
+Non parlo mai (di sport). | non ne parlo | Non ne parlo mai. | nicht: sport | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: mai
+Penso sempre (alle vacanze). | ci penso | Ci penso sempre. | nicht: vacanze | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: sempre
+Ho bisogno (di una pausa). | ne ho bisogno | Ne ho bisogno. | nicht: pausa | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mangio molti (dolci). | ne mangio | Ne mangio molti. | nicht: dolci | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: molti
+Non credo (a questa storia). | non ci credo | Non ci credo. | nicht: storia | tipp: il pronome sostituisce il nome: non ripetere il nome
+Siamo rimasti tre giorni (a Firenze). | ci siamo rimasti | Ci siamo rimasti tre giorni. | nicht: Firenze | tipp: il pronome sostituisce il nome: non ripetere il nome | muss: tre giorni
+Voglio andare (a Napoli). | voglio andarci/ci voglio andare | Voglio andarci. (Anche: Ci voglio andare.) | nicht: Napoli | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: ci voglio andarci | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 
 %übung schwer | Ci e ne: tutto insieme
 ?mc | Quale frase è corretta? || Welcher Satz ist richtig?

@@ -498,14 +498,14 @@ Mia madre sa tutto sui computer: [le] domando sempre aiuto.
 
 %übung mittel | Con il pronome
 ?ergaenzen | Riscrivi la frase con un pronome. || Schreibe den Satz mit einem Pronomen neu.
-Aiuto Paolo. → … | Lo aiuto/L’aiuto | Lo aiuto. | nicht: Paolo
-Telefono a Marta. → … | Le telefono | Le telefono. | nicht: Marta
-Chiedo l’ora a un ragazzo. → … | Gli chiedo l’ora/Gliela chiedo | Gli chiedo l’ora. | nicht: ragazzo
-Ascoltiamo i nonni. → … | Li ascoltiamo | Li ascoltiamo. | nicht: nonni
-Telefonate ai vostri amici? → … | Gli telefonate/Telefonate loro | Gli telefonate? | nicht: amici, gli telefonate loro | tipp: gli o loro, non tutti e due
-Chiami la tua amica? → … | La chiami | La chiami? | nicht: amica
-Domando un esempio alla prof. → … | Le domando un esempio/Glielo domando | Le domando un esempio. | nicht: prof
-Aiutate la mamma? → … | La aiutate/L’aiutate | La aiutate? | nicht: mamma
+Aiuto Paolo. → … | Lo aiuto/L’aiuto | Lo aiuto. | elision: lo | nicht: Paolo | tipp: il pronome sostituisce il nome: non ripetere il nome
+Telefono a Marta. → … | Le telefono | Le telefono. | nicht: Marta | tipp: il pronome sostituisce il nome: non ripetere il nome
+Chiedo l’ora a un ragazzo. → … | Gli chiedo l’ora/Gliela chiedo | Gli chiedo l’ora. | nicht: ragazzo | tipp: il pronome sostituisce il nome: non ripetere il nome
+Ascoltiamo i nonni. → … | Li ascoltiamo | Li ascoltiamo. | nicht: nonni | tipp: il pronome sostituisce il nome: non ripetere il nome
+Telefonate ai vostri amici? → … | Gli telefonate/Telefonate loro | Gli telefonate? | nicht: amici | tipp: il pronome sostituisce il nome: non ripetere il nome | nicht: gli telefonate loro | tipp: gli o loro, non tutti e due
+Chiami la tua amica? → … | La chiami | La chiami? | nicht: amica | tipp: il pronome sostituisce il nome: non ripetere il nome
+Domando un esempio alla prof. → … | Le domando un esempio/Glielo domando | Le domando un esempio. | nicht: prof | tipp: il pronome sostituisce il nome: non ripetere il nome
+Aiutate la mamma? → … | La aiutate/L’aiutate | La aiutate? | elision: la | nicht: mamma | tipp: il pronome sostituisce il nome: non ripetere il nome
 ! Senza a → lo, la, li, le (Lo aiuto, Li ascoltiamo, La chiami, La aiutate). Con a → gli, le (Le telefono, Gli chiedo, Gli telefonate, Le domando). || Ohne a → lo, la, li, le; mit a → gli, le.
 
 %übung schwer | Trova gli errori

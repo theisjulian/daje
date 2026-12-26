@@ -63,7 +63,8 @@
      "reject": [
       "volantini",
       "Luca"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -75,7 +76,8 @@
      "reject": [
       "progetto",
       "genitori"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -86,7 +88,8 @@
      "modelAnswer": "Sì, te la presto.",
      "reject": [
       "penna"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -98,6 +101,7 @@
      "reject": [
       "torte"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "tre"
      ]
@@ -111,7 +115,8 @@
      "modelAnswer": "Sì, ci sono andata.",
      "reject": [
       "mensa"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s6",
@@ -120,9 +125,11 @@
       "ce l’ho"
      ],
      "modelAnswer": "Sì, ce l’ho.",
+     "elision": "lo",
      "reject": [
       "numero"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s7",
@@ -134,7 +141,8 @@
      "reject": [
       "mail",
       "preside"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -146,6 +154,7 @@
      "reject": [
       "bevande"
      ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome",
      "require": [
       "io"
      ]
@@ -159,7 +168,8 @@
      "modelAnswer": "Sì, ce ne ricordiamo.",
      "reject": [
       "riunione"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }

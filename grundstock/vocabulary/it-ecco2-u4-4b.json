@@ -129,6 +129,10 @@
     "dauernd",
     "ständig"
    ],
+   "acceptedTranslations": [
+    "andauernd",
+    "ununterbrochen"
+   ],
    "definition": "Che non si ferma.",
    "example": "C’è un rumore continuo.",
    "related": "E continuous; L continuus"
@@ -160,7 +164,9 @@
     "der Fremdenführer"
    ],
    "acceptedTranslations": [
-    "der/die Reiseführer/in"
+    "der/die Reiseführer/in",
+    "der Reiseleiter",
+    "die Reiseleiterin"
    ],
    "definition": "Persona che accompagna i turisti; anche il libro.",
    "example": "La guida racconta la storia della città.",
@@ -229,6 +235,10 @@
    "translations": [
     "das Unternehmen"
    ],
+   "acceptedTranslations": [
+    "die Firma",
+    "der Betrieb"
+   ],
    "definition": "Azienda, attività economica.",
    "example": "Mio padre ha un’impresa.",
    "family": "imprenditore/imprenditrice",
@@ -248,6 +258,10 @@
    "translations": [
     "richtig",
     "genau"
+   ],
+   "acceptedTranslations": [
+    "korrekt",
+    "exakt"
    ],
    "definition": "Giusto, senza errori.",
    "example": "La risposta è esatta.",
@@ -418,6 +432,9 @@
     "grundlegend",
     "wichtig"
    ],
+   "acceptedTranslations": [
+    "wesentlich"
+   ],
    "definition": "Molto importante.",
    "example": "È fondamentale studiare.",
    "related": "E fundamental"
@@ -427,6 +444,9 @@
    "target": "dovunque",
    "translations": [
     "überall"
+   ],
+   "acceptedTranslations": [
+    "überallhin"
    ],
    "definition": "In qualunque luogo.",
    "example": "Ho amici dovunque."
@@ -447,6 +467,9 @@
    "target": "la conoscenza",
    "translations": [
     "die Kenntnis"
+   ],
+   "acceptedTranslations": [
+    "das Wissen"
    ],
    "definition": "Quello che si sa.",
    "example": "La conoscenza delle lingue è utile.",
@@ -486,6 +509,9 @@
    "translations": [
     "durch",
     "über"
+   ],
+   "acceptedTranslations": [
+    "quer durch"
    ],
    "definition": "Da una parte all’altra.",
    "example": "Passo attraverso il parco."
@@ -582,6 +608,9 @@
     "die Gelegenheit",
     "die Chance"
    ],
+   "acceptedTranslations": [
+    "der Anlass"
+   ],
    "definition": "Momento favorevole.",
    "example": "È un’occasione da non perdere.",
    "related": "E occasion; L occasio",
@@ -635,6 +664,9 @@
    "translations": [
     "schnell"
    ],
+   "acceptedTranslations": [
+    "rasch"
+   ],
    "definition": "Che si muove in poco tempo, rapido.",
    "example": "La macchina è veloce.",
    "antonyms": "lento",
@@ -658,6 +690,11 @@
    "target": "il sito Internet",
    "translations": [
     "die Internetseite"
+   ],
+   "acceptedTranslations": [
+    "die Website",
+    "die Webseite",
+    "die Internet-Seite"
    ],
    "definition": "Insieme di pagine web.",
    "example": "Visito il sito della scuola.",

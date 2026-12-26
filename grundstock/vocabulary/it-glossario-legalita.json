@@ -122,6 +122,9 @@
    "translations": [
     "die Ermittlung"
    ],
+   "acceptedTranslations": [
+    "die Untersuchung"
+   ],
    "definition": "Il lavoro per scoprire chi ha commesso un reato.",
    "example": "Nel novembre 1983 il giudice Antonino Caponnetto formò una squadra di quattro magistrati, il cosiddetto «pool antimafia», che doveva occuparsi soltanto delle indagini sulla mafia.",
    "grammar": {
@@ -269,6 +272,10 @@
    "translations": [
     "die ehrenamtliche Arbeit",
     "der Freiwilligendienst"
+   ],
+   "acceptedTranslations": [
+    "das Ehrenamt",
+    "die Freiwilligenarbeit"
    ],
    "definition": "Un lavoro che si fa gratis per aiutare gli altri.",
    "example": "Tanti giovani scelgono di fare un’esperienza di volontariato nei campi «Restate Liberi» sui beni confiscati.",

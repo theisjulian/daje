@@ -529,11 +529,11 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   const { completionCheck } = require('../' + dir + '/content-contract.js');
   const TIME = ['stasera', 'la domenica', 'ogni lunedì', 'ogni anno', 'a dicembre', 'in passato', 'oggi', 'il giorno dopo', 'il giorno prima'];
   const cap = t => t.charAt(0).toLocaleUpperCase() + t.slice(1);
-  const varianten = m => {
+  // Build 46 (N45-01): „lo“/„la“ neben l’ nur, wo der Satz es sagt (elision), und nur in diesem Geschlecht – „lo ho cercata“ (la chiave) bleibt falsch
+  const varianten = (m, elision) => {
     const v = new Set([m]);
     for (const x of [...v]) {
-      v.add(x.replace(/\b([Ll])[’'](?=[aeiouhAEIOUH])/g, (_, l) => (l === 'L' ? 'Lo ' : 'lo ')));
-      v.add(x.replace(/\b([Ll])[’'](?=[aeiouhAEIOUH])/g, (_, l) => (l === 'L' ? 'La ' : 'la ')));
+      if (elision) v.add(x.replace(/\b([Ll])[’'](?=[aeiouhAEIOUH])/g, (_, l) => (l === 'L' ? cap(elision) : elision) + ' '));
       v.add(x.replace(/\b([Ll])([oa]) (?=[aeiouh])/g, '$1’'));
     }
     for (const x of [...v]) {
@@ -559,7 +559,7 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
           return [...haupt.split(' / '), ...(anche && /\s/.test(anche.replace(/\)\s*$/, '').trim()) && /^[A-ZÀ-Ü]/.test(anche) ? [anche.replace(/\)\s*$/, '')] : [])];
         });
         for (const m of muster)
-          for (const v of varianten(m.trim())) {
+          for (const v of varianten(m.trim(), s.elision)) {
             nv++;
             const r = completionCheck(s, v);
             if (!r.ok) fehler.push(x.id + ' ' + s.id + ': richtige Variante abgelehnt «' + v + '» ' + JSON.stringify(r));

@@ -152,6 +152,10 @@
    "translations": [
     "das Foto"
    ],
+   "acceptedTranslations": [
+    "die Fotografie",
+    "das Bild"
+   ],
    "definition": "Immagine scattata con la macchina o con il telefono.",
    "example": "Ho una foto della mia famiglia.",
    "usage": "pl. le foto",
@@ -229,6 +233,10 @@
     "der Wärter",
     "der Aufseher"
    ],
+   "acceptedTranslations": [
+    "der Hausmeister",
+    "der Aufpasser"
+   ],
    "definition": "Persona che sorveglia un edificio.",
    "example": "Il custode apre la scuola.",
    "related": "L custos",
@@ -271,6 +279,10 @@
     "hören",
     "fühlen"
    ],
+   "acceptedTranslations": [
+    "spüren",
+    "empfinden"
+   ],
    "definition": "Percepire un suono con le orecchie.",
    "example": "Sento la musica.",
    "related": "L sentire"
@@ -290,6 +302,9 @@
    "target": "la novità",
    "translations": [
     "die Neuigkeit"
+   ],
+   "acceptedTranslations": [
+    "die Neuheit"
    ],
    "definition": "Cosa nuova, che prima non c’era.",
    "example": "Lui sente sempre le ultime novità.",
@@ -331,6 +346,9 @@
     "umsonst",
     "kostenlos"
    ],
+   "acceptedTranslations": [
+    "gratis"
+   ],
    "definition": "Senza pagare.",
    "example": "Filippo va ai concerti gratis.",
    "usage": "avv."
@@ -351,6 +369,9 @@
    "target": "il computer",
    "translations": [
     "der Computer"
+   ],
+   "acceptedTranslations": [
+    "der Rechner"
    ],
    "definition": "Macchina elettronica per lavorare e giocare.",
    "example": "Uso il computer per i compiti.",
@@ -419,6 +440,9 @@
    "translations": [
     "sehr"
    ],
+   "acceptedTranslations": [
+    "viel"
+   ],
    "definition": "In grande quantità o intensità.",
    "example": "Il computer è molto importante.",
    "related": "L multum",
@@ -440,6 +464,9 @@
    "translations": [
     "nützlich"
    ],
+   "acceptedTranslations": [
+    "hilfreich"
+   ],
    "definition": "Che serve a qualcosa.",
    "example": "Il dizionario è utile.",
    "related": "F utile; L utilis"
@@ -449,6 +476,9 @@
    "target": "quasi",
    "translations": [
     "fast"
+   ],
+   "acceptedTranslations": [
+    "beinahe"
    ],
    "definition": "Poco meno di; non del tutto.",
    "example": "Sul computer ho quasi tutto.",
@@ -498,6 +528,9 @@
    "translations": [
     "die Erinnerung",
     "hier: der Speicherplatz"
+   ],
+   "acceptedTranslations": [
+    "das Gedächtnis"
    ],
    "definition": "Capacità di ricordare; spazio dove un computer conserva i dati.",
    "example": "Ho una buona memoria.",
@@ -565,6 +598,9 @@
    "translations": [
     "sehr schön"
    ],
+   "acceptedTranslations": [
+    "wunderschön"
+   ],
    "definition": "Molto bello.",
    "example": "Ho una casa bellissima."
   },
@@ -617,6 +653,9 @@
     "folgen",
     "verfolgen"
    ],
+   "acceptedTranslations": [
+    "jdm folgen"
+   ],
    "definition": "Andare dietro a una persona o controllare un’attività.",
    "example": "Seguo una serie TV.",
    "related": "L sequi",
@@ -629,6 +668,9 @@
    "target": "la notizia",
    "translations": [
     "die Nachricht"
+   ],
+   "acceptedTranslations": [
+    "die Neuigkeit"
    ],
    "definition": "Informazione su un fatto recente.",
    "example": "Greta non ha notizie degli amici.",
@@ -647,6 +689,9 @@
    "target": "l’idea",
    "translations": [
     "die Idee"
+   ],
+   "acceptedTranslations": [
+    "der Einfall"
    ],
    "definition": "Pensiero nuovo che viene in mente.",
    "example": "Ho un’idea!",
@@ -667,6 +712,9 @@
    "translations": [
     "zuhören",
     "anhören"
+   ],
+   "acceptedTranslations": [
+    "hören"
    ],
    "definition": "Fare attenzione ai suoni o alle parole.",
    "example": "Mi piace ascoltare musica.",
@@ -693,6 +741,10 @@
    "translations": [
     "das heißt",
     "besser gesagt"
+   ],
+   "acceptedTranslations": [
+    "also",
+    "nämlich"
    ],
    "definition": "Parola per spiegare meglio quello che si è detto.",
    "example": "Arrivo alle tre, cioè fra un’ora.",

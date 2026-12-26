@@ -526,13 +526,13 @@ loro | [danno] | [dicono]
 
 %übung mittel | Pronome invece del nome
 ?ergaenzen | Sostituisci le parole con un pronome. || Ersetze die Wörter durch ein Pronomen.
-Scrivo a Luca. → … scrivo. | Gli | Gli scrivo. | nicht: Luca
-Do un libro a Sara. → … do un libro. | Le | Le do un libro. | nicht: Sara
+Scrivo a Luca. → … scrivo. | Gli | Gli scrivo. | nicht: Luca | tipp: il pronome sostituisce il nome: non ripetere il nome
+Do un libro a Sara. → … do un libro. | Le | Le do un libro. | nicht: Sara | tipp: il pronome sostituisce il nome: non ripetere il nome
 Do il libro a te. → … do il libro. | Ti | Ti do il libro. | nicht: a te | tipp: ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome
 La prof dà i compiti a noi. → La prof … dà i compiti. | ci | La prof ci dà i compiti. | nicht: a noi | tipp: ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome
 Dico la verità a voi. → … dico la verità. | Vi | Vi dico la verità. | nicht: a voi | tipp: ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome
-Rispondo alla signora Rossi (formale). → … rispondo. | Le | Le rispondo. | nicht: signora
-Mando un messaggio a Paolo. → … mando un messaggio. | Gli | Gli mando un messaggio. | nicht: Paolo
+Rispondo alla signora Rossi (formale). → … rispondo. | Le | Le rispondo. | nicht: signora | tipp: il pronome sostituisce il nome: non ripetere il nome
+Mando un messaggio a Paolo. → … mando un messaggio. | Gli | Gli mando un messaggio. | nicht: Paolo | tipp: il pronome sostituisce il nome: non ripetere il nome
 Mamma dà un bacio a me. → Mamma … dà un bacio. | mi | Mamma mi dà un bacio. | nicht: a me | tipp: ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome
 ! Il pronome va prima del verbo. || Das Pronomen steht vor dem Verb.
 
@@ -558,14 +558,14 @@ Sara: Grazie! Allora noi [ti] (dare) [diamo] un gelato!
 
 %übung schwer | Che cosa regali?
 ?ergaenzen | Rispondi con il pronome indiretto. || Antworte mit dem indirekten Pronomen.
-Che cosa regali a tua madre? (un libro) | Le regalo un libro | Le regalo un libro. | nicht: madre | tipp: il pronome sostituisce la persona: non ripetere la persona
-Che cosa regali a tuo padre? (una felpa) | Gli regalo una felpa | Gli regalo una felpa. | nicht: padre | tipp: il pronome sostituisce la persona: non ripetere la persona
-Che cosa dici alla prof? (buongiorno) | Le dico buongiorno | Le dico buongiorno. | nicht: prof | tipp: il pronome sostituisce la persona: non ripetere la persona
-Che cosa date ai nonni? (una foto) | Gli diamo una foto/Diamo loro una foto | Gli diamo una foto. | nicht: nonni, gli diamo loro | tipp: gli o loro, senza «ai nonni»
+Che cosa regali a tua madre? (un libro) | Le regalo un libro | Le regalo un libro. | nicht: a mia madre, a tua madre, alla madre, alla mia madre, alla mamma | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa regali a tuo padre? (una felpa) | Gli regalo una felpa | Gli regalo una felpa. | nicht: a mio padre, a tuo padre, al padre, al mio padre, al papà | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa dici alla prof? (buongiorno) | Le dico buongiorno | Le dico buongiorno. | nicht: alla prof, a prof, alla mia prof, alla professoressa | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa date ai nonni? (una foto) | Gli diamo una foto/Diamo loro una foto | Gli diamo una foto. | nicht: ai nonni, ai nostri nonni, ai miei nonni, gli diamo loro | tipp: gli o loro, senza «ai nonni»
 Che cosa mi dai? (un gelato) | Ti do un gelato | Ti do un gelato. | nicht: a te | tipp: il pronome sostituisce la persona: non ripetere la persona
 Che cosa ci dite? (una cosa importante) | Vi diciamo una cosa importante | Vi diciamo una cosa importante. | nicht: a voi | tipp: il pronome sostituisce la persona: non ripetere la persona
-Che cosa scrivi a Giulia? (un messaggio) | Le scrivo un messaggio | Le scrivo un messaggio. | nicht: Giulia | tipp: il pronome sostituisce la persona: non ripetere la persona
-Che cosa porti al tuo amico? (i compiti) | Gli porto i compiti | Gli porto i compiti. | nicht: amico | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa scrivi a Giulia? (un messaggio) | Le scrivo un messaggio | Le scrivo un messaggio. | nicht: a Giulia | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa porti al tuo amico? (i compiti) | Gli porto i compiti | Gli porto i compiti. | nicht: al mio amico, al tuo amico, all’amico, a un amico | tipp: il pronome sostituisce la persona: non ripetere la persona
 ! a mia madre → le, a mio padre → gli, a me → ti (risposta), a noi → vi (risposta). || a mia madre → le, a mio padre → gli, a me → ti, a noi → vi.
 
 @mehr imperativo

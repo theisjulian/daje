@@ -847,9 +847,15 @@ const normalize = t =>
     .replace(/[.!?]+$/g, '')
     .trim()
     .replace(/\s+/g, ' ');
+// Teilen-Fenster ohne Link (N45-12): Feld und Knopf weg, der Hinweis bleibt
+const teilenZu = zu => {
+  for (const x of [$('share-url')?.closest('label'), $('copy-link')]) if (x) x.hidden = zu;
+};
 const noAccent = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 let synCache = { sig: '', map: null };
 const synKey = t => TheisGrading.norm(String(t).replace(/\s*\([^)]*\)/g, '').replace(/^hier:\s*/i, ''));
+// Nomen: nach der Angabe zur Wortart; fehlt sie („lo sportivo / la sportiva“), zählt der Artikel in beiden Sprachen (Build 46, N45-08)
+const istNomen = x => (x.grammar ? x.grammar.partOfSpeech === 'noun' : /^(?:(?:il|lo|la|i|gli|le)(?:\/(?:lo|la|le))?\s|l['’])\S/i.test(x.target) && /^(?:der|die|das)(?:\/\S+)?\s\S/.test(x.translations?.[0] || ''));
 // Gleichbedeutende Wörter: andere Einträge, die dieselbe (erste) Übersetzung teilen, z. B. adesso/ora = jetzt.
 function siblingsOf(w) {
   const all = allTrainingWords(),
@@ -867,7 +873,7 @@ function siblingsOf(w) {
     synCache = { sig, map };
   }
   const out = new Map(),
-    noun = x => x.grammar?.partOfSpeech === 'noun';
+    noun = istNomen;
   (w.translations || []).forEach((t, i) =>
     (synCache.map.get(synKey(t)) || []).forEach(e => {
       if (e.w.id === w.id || e.w.language !== w.language || noun(e.w) !== noun(w)) return;
@@ -1239,16 +1245,21 @@ document.addEventListener('click', e => {
       u.searchParams.set('hoeren', openedListening);
       $('share-url').value = u.href;
       // Bezeichnung nach Art der Übung (nicht jede Übung ist eine Hörübung)
-      const gram = typeof findTask === 'function' && findTask(openedListening)?.kind === 'grammar';
+      const task = typeof findTask === 'function' ? findTask(openedListening) : null;
+      const gram = task?.kind === 'grammar';
+      // Build 46 (N45-12): Hörübung, die Lernende nicht sehen → kein Link, kein QR-Code, nur der Hinweis
+      const zu = !!task && !gram && listeningHiddenForLearners(task);
+      teilenZu(zu);
       if ($('share-title')) $('share-title').textContent = 'Übung teilen';
-      if ($('share-lead')) $('share-lead').textContent = gram ? 'Der Link öffnet diese Grammatikübung. Antworten und Notizen werden nicht übertragen.' : 'Der Link öffnet diese Hörübung. Antworten und Notizen werden nicht übertragen.';
-      $('copy-result').textContent = typeof isTeacher === 'function' && isTeacher() ? 'Für die Klasse mit Übersicht, wer fertig ist: „Mit Klasse teilen“ in der Übung.' : '';
+      if ($('share-lead')) $('share-lead').textContent = zu ? 'Diese Hörübung ist nur für dich sichtbar. Ein Link öffnet sich bei Lernenden nicht. Zeig sie im Unterricht, zum Beispiel in der Beamer-Ansicht.' : gram ? 'Der Link öffnet diese Grammatikübung. Antworten und Notizen werden nicht übertragen.' : 'Der Link öffnet diese Hörübung. Antworten und Notizen werden nicht übertragen.';
+      $('copy-result').textContent = !zu && typeof isTeacher === 'function' && isTeacher() ? 'Für die Klasse mit Übersicht, wer fertig ist: „Mit Klasse teilen“ in der Übung.' : '';
       const sq = $('share-qr');
-      sq.innerHTML = typeof qrSVG === 'function' ? qrSVG(u.href, gram ? 'QR-Code zur Grammatikübung' : 'QR-Code zur Hörübung') : '';
+      sq.innerHTML = !zu && typeof qrSVG === 'function' ? qrSVG(u.href, gram ? 'QR-Code zur Grammatikübung' : 'QR-Code zur Hörübung') : '';
       sq.hidden = !sq.innerHTML;
       $('share-dialog').showModal();
       return;
     }
+    teilenZu(false);
     const seite = typeof dajeSeitenLink === 'function' ? dajeSeitenLink() : '';
     if (seite) {
       $('share-url').value = seite;

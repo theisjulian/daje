@@ -39,6 +39,8 @@ Typen:
   ergaenzen  Satzanfang | Lösung/Variante (optional: | Musterlösung)                        → sentence_completion
              Build 14 (D14-01), optional dahinter: „| nicht: domani, ieri“ (Wörter dürfen nicht mehr stehen),
              „| muss: il giorno dopo/l’indomani, da“ (Teile müssen stehen, „/“ = Varianten), „| tipp: domani → il giorno dopo“
+             Build 46: Ein „tipp:“ gilt für die „nicht:“ davor; mehrere Paare „| nicht: … | tipp: … | nicht: … | tipp: …“ sind möglich,
+             „| elision: lo“ (oder la) = l’ in der Lösung darf auch ausgeschrieben sein (l’ho visto = lo ho visto)
   tabelle    „Spalten: a | b | c“, dann Zeilen „x | [y] | [z/z2]“                           → table_fill
   frei       Musterlösung (mehrere Zeilen), optional „Zeilen: 4“                            → open_answer
              „?frei de | …“: Antwort und Musterlösung auf Deutsch (Sprachmittlung IT→DE) → answerLanguage „de“
@@ -166,18 +168,31 @@ def build_question(q, qid):
         for i, l in enumerate(L):
             parts = [p.strip() for p in l.split(' | ')]
             it = {'id': f's{i + 1}', 'start': parts[0], 'acceptedAnswers': alts(parts[1])}
+            gruppe, tipps = [], {}  # Build 46 (N45-02): ein „tipp:“ gehört zu den „nicht:“ direkt davor
             for extra in parts[2:]:
                 # Build 14 (D14-01): „nicht: domani, ieri“ → reject · „muss: il giorno dopo/l’indomani“ → require · „tipp: …“ → hint
                 if extra.startswith('nicht:'):
-                    it['reject'] = [w.strip() for w in extra[6:].split(',') if w.strip()]
+                    if tipps and gruppe and gruppe[0] in tipps:
+                        gruppe = []
+                    neu = [w.strip() for w in extra[6:].split(',') if w.strip()]
+                    gruppe = gruppe + neu
+                    it['reject'] = it.get('reject', []) + neu
                 elif extra.startswith('muss:'):
                     it['require'] = ['|'.join(alts(w)) for w in extra[5:].split(',') if w.strip()]
                 elif extra.startswith('tipp:'):
                     it['hint'] = extra[5:].strip()
+                    tipps.update({w: it['hint'] for w in gruppe})
+                elif extra.startswith('elision:'):
+                    # Build 46 (N45-01): l’ in der Lösung steht für „lo“ oder „la“ (l’ho visto = lo ho visto)
+                    it['elision'] = extra[8:].strip()
+                    assert it['elision'] in ('lo', 'la'), f'{qid}: elision: lo oder la'
                 elif 'modelAnswer' not in it:
                     it['modelAnswer'] = extra
                 else:
                     raise ValueError(f'{qid}: unbekannter Zusatz in ergaenzen: {extra}')
+            eigene = {w: t for w, t in tipps.items() if t != it['hint']}
+            if eigene:
+                it['rejectHints'] = eigene
             items.append(it)
         z.update(type='sentence_completion', items=items)
     elif t == 'tabelle':

@@ -208,6 +208,9 @@
    "translations": [
     "der Arzt / die Ärztin"
    ],
+   "acceptedTranslations": [
+    "der Doktor"
+   ],
    "definition": "Persona che cura i malati.",
    "example": "Il medico visita il paziente.",
    "grammar": {
@@ -273,6 +276,10 @@
    "target": "l’avvocato/-essa",
    "translations": [
     "der Anwalt / die Anwältin"
+   ],
+   "acceptedTranslations": [
+    "der Rechtsanwalt",
+    "die Rechtsanwältin"
    ],
    "definition": "Persona che difende qualcuno in tribunale.",
    "example": "L’avvocato difende il cliente.",

@@ -447,25 +447,25 @@ da’ + ci | dacci | dacci
 
 %übung mittel | Sì, fallo!
 ?ergaenzen | Rispondi con l’imperativo e il pronome. || Antworte mit Imperativ + Pronomen.
-Compro il pane? – Sì, … | compralo | Sì, compralo! | nicht: pane
-Chiamo la nonna? – Sì, … | chiamala | Sì, chiamala! | nicht: nonna
-Apro le finestre? – Sì, … | aprile | Sì, aprile! | nicht: finestre
-Invito i miei amici? – Sì, … | invitali | Sì, invitali! | nicht: amici
+Compro il pane? – Sì, … | compralo | Sì, compralo! | nicht: pane | tipp: il pronome sostituisce il nome: non ripetere il nome
+Chiamo la nonna? – Sì, … | chiamala | Sì, chiamala! | nicht: nonna | tipp: il pronome sostituisce il nome: non ripetere il nome
+Apro le finestre? – Sì, … | aprile | Sì, aprile! | nicht: finestre | tipp: il pronome sostituisce il nome: non ripetere il nome
+Invito i miei amici? – Sì, … | invitali | Sì, invitali! | nicht: amici | tipp: il pronome sostituisce il nome: non ripetere il nome
 Ti aspetto? – Sì, … | aspettami | Sì, aspettami!
-Faccio i compiti adesso? – Sì, … | falli | Sì, falli adesso! | nicht: compiti
+Faccio i compiti adesso? – Sì, … | falli | Sì, falli adesso! | nicht: compiti | tipp: il pronome sostituisce il nome: non ripetere il nome
 Ti scrivo domani? – Sì, … | scrivimi | Sì, scrivimi!
-Scrivo a Marco? – Sì, … | scrivigli | Sì, scrivigli! | nicht: Marco
+Scrivo a Marco? – Sì, … | scrivigli | Sì, scrivigli! | nicht: Marco | tipp: il pronome sostituisce il nome: non ripetere il nome
 
 %übung mittel | No, non farlo!
 ?ergaenzen | Rispondi al negativo: non + infinito + pronome. || Verneinter Imperativ.
-Mangio la torta? – No, … | non mangiarla/non la mangiare | No, non mangiarla! | nicht: torta
-Prendo l’autobus? – No, … | non prenderlo/non lo prendere | No, non prenderlo! | nicht: autobus
-Compro le scarpe? – No, … | non comprarle/non le comprare | No, non comprarle! | nicht: scarpe
-Chiamo Luca? – No, … | non chiamarlo/non lo chiamare | No, non chiamarlo! | nicht: Luca
-Bevo il latte? – No, … | non berlo/non lo bere | No, non berlo! | nicht: latte
-Apro la porta? – No, … | non aprirla/non la aprire/non l’aprire | No, non aprirla! | nicht: porta
-Invito Sara e Ada? – No, … | non invitarle/non le invitare | No, non invitarle! | nicht: Sara, Ada
-Faccio la foto? – No, … | non farla/non la fare | No, non farla! | nicht: foto
+Mangio la torta? – No, … | non mangiarla/non la mangiare | No, non mangiarla! | nicht: torta | tipp: il pronome sostituisce il nome: non ripetere il nome
+Prendo l’autobus? – No, … | non prenderlo/non lo prendere | No, non prenderlo! | nicht: autobus | tipp: il pronome sostituisce il nome: non ripetere il nome
+Compro le scarpe? – No, … | non comprarle/non le comprare | No, non comprarle! | nicht: scarpe | tipp: il pronome sostituisce il nome: non ripetere il nome
+Chiamo Luca? – No, … | non chiamarlo/non lo chiamare | No, non chiamarlo! | nicht: Luca | tipp: il pronome sostituisce il nome: non ripetere il nome
+Bevo il latte? – No, … | non berlo/non lo bere | No, non berlo! | nicht: latte | tipp: il pronome sostituisce il nome: non ripetere il nome
+Apro la porta? – No, … | non aprirla/non la aprire/non l’aprire | No, non aprirla! | elision: la | nicht: porta | tipp: il pronome sostituisce il nome: non ripetere il nome
+Invito Sara e Ada? – No, … | non invitarle/non le invitare | No, non invitarle! | nicht: Sara, Ada | tipp: il pronome sostituisce il nome: non ripetere il nome
+Faccio la foto? – No, … | non farla/non la fare | No, non farla! | nicht: foto | tipp: il pronome sostituisce il nome: non ripetere il nome
 ! non + infinito senza -e + pronome: non mangiar-la. || Infinitiv ohne -e + Pronomen.
 
 %übung mittel | In cucina con il nonno

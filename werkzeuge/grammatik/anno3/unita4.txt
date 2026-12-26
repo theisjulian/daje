@@ -308,9 +308,9 @@ Le vacanze cominciano [fra/tra] tre settimane: non vedo l’ora!
 
 %übung mittel | Rispondi alle domande
 ?ergaenzen | Rispondi con le parole tra parentesi e la parola di tempo giusta (da, per, fa, fra, in, entro, fino a …). || Antworte mit den Wörtern in Klammern und dem passenden Zeitwort (da, per, fa, fra, in, entro, fino a …).
-Da quanto tempo studi italiano? (due anni) – Lo studio … | da due anni | Lo studio da due anni. | nicht: fa | tipp: da + tempo: senza fa
+Da quanto tempo studi italiano? (due anni) – Lo studio … | da due anni | Lo studio da due anni. | nicht: anni fa | tipp: da + tempo: senza fa
 Per quanto tempo hai aspettato? (un’ora) – Ho aspettato … | per un’ora | Ho aspettato per un’ora.
-Quando sei arrivato? (tre giorni) – Sono arrivato … | tre giorni fa | Sono arrivato tre giorni fa. | nicht: da, prima, in, per | tipp: tempo + fa: senza un’altra parola prima
+Quando sei arrivato? (tre giorni) – Sono arrivato … | tre giorni fa | Sono arrivato tre giorni fa. | nicht: da tre giorni, in tre giorni, per tre giorni, prima tre giorni | tipp: tempo + fa: senza un’altra parola prima
 Quando parte il treno? (venti minuti) – Parte … | fra venti minuti/tra venti minuti | Parte fra venti minuti.
 Entro quando devi rispondere? (lunedì) – Devo rispondere … | entro lunedì | Devo rispondere entro lunedì.
 In quanto tempo hai letto il libro? (una settimana) – L’ho letto … | in una settimana | L’ho letto in una settimana.

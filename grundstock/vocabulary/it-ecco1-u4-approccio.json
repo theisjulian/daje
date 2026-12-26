@@ -99,6 +99,9 @@
    "translations": [
     "die Wohnung"
    ],
+   "acceptedTranslations": [
+    "das Apartment"
+   ],
    "definition": "Casa in un edificio con più piani.",
    "example": "Abito in un appartamento al terzo piano.",
    "related": "E apartment; F l’appartement",
@@ -167,6 +170,10 @@
     "besprechen",
     "diskutieren"
    ],
+   "acceptedTranslations": [
+    "streiten",
+    "debattieren"
+   ],
    "definition": "Parlare di qualcosa con altre persone, dando opinioni.",
    "example": "Mi piace discutere di politica.",
    "related": "F discuter"
@@ -224,6 +231,9 @@
    "target": "lo strumento",
    "translations": [
     "das Instrument"
+   ],
+   "acceptedTranslations": [
+    "das Musikinstrument"
    ],
    "definition": "Oggetto per fare musica.",
    "example": "Il mio strumento preferito è il pianoforte.",
@@ -370,6 +380,9 @@
    "translations": [
     "in Verbindung mit jdm/etw."
    ],
+   "acceptedTranslations": [
+    "verbunden mit jdm/etw."
+   ],
    "definition": "Unito, in relazione con qualcosa.",
    "example": "Con il computer sono collegato con gli amici.",
    "acceptedAnswers": [
@@ -381,6 +394,11 @@
    "target": "inoltre",
    "translations": [
     "außerdem"
+   ],
+   "acceptedTranslations": [
+    "darüber hinaus",
+    "zudem",
+    "ferner"
    ],
    "definition": "Parola che aggiunge un’altra informazione.",
    "example": "Amo il calcio e inoltre mi piace la musica.",
@@ -402,6 +420,9 @@
    "translations": [
     "vor allem",
     "hauptsächlich"
+   ],
+   "acceptedTranslations": [
+    "besonders"
    ],
    "definition": "In modo particolare.",
    "example": "Mi piace lo sport, soprattutto il calcio.",
@@ -432,6 +453,9 @@
    "translations": [
     "die Gruppe"
    ],
+   "acceptedTranslations": [
+    "die Band"
+   ],
    "definition": "Insieme di persone che stanno o fanno qualcosa insieme.",
    "example": "Siamo un gruppo di amici.",
    "related": "E group; F le groupe",
@@ -451,6 +475,9 @@
    "translations": [
     "die Rockband",
     "die Rock-Gruppe"
+   ],
+   "acceptedTranslations": [
+    "die Rockgruppe"
    ],
    "definition": "Insieme di musicisti che suonano musica rock.",
    "example": "Suono la chitarra in un gruppo rock.",
@@ -527,6 +554,9 @@
    "translations": [
     "der Applaus"
    ],
+   "acceptedTranslations": [
+    "der Beifall"
+   ],
    "definition": "Battere le mani per dire bravo.",
    "example": "Amo l’applauso quando ballo.",
    "grammar": {
@@ -544,6 +574,9 @@
    "target": "la fine",
    "translations": [
     "das Ende"
+   ],
+   "acceptedTranslations": [
+    "der Schluss"
    ],
    "definition": "Il momento in cui qualcosa finisce.",
    "example": "La fine del film è bella.",
@@ -584,6 +617,9 @@
    "translations": [
     "der Berg",
     "das Gebirge"
+   ],
+   "acceptedTranslations": [
+    "die Berge"
    ],
    "definition": "Grande elevazione del terreno.",
    "example": "Sabato vado in montagna.",

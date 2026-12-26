@@ -61,7 +61,11 @@
      ],
      "modelAnswer": "Le regalo un libro.",
      "reject": [
-      "madre"
+      "a mia madre",
+      "a tua madre",
+      "alla madre",
+      "alla mia madre",
+      "alla mamma"
      ],
      "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
@@ -73,7 +77,11 @@
      ],
      "modelAnswer": "Gli regalo una felpa.",
      "reject": [
-      "padre"
+      "a mio padre",
+      "a tuo padre",
+      "al padre",
+      "al mio padre",
+      "al papà"
      ],
      "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
@@ -85,7 +93,10 @@
      ],
      "modelAnswer": "Le dico buongiorno.",
      "reject": [
-      "prof"
+      "alla prof",
+      "a prof",
+      "alla mia prof",
+      "alla professoressa"
      ],
      "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
@@ -98,7 +109,9 @@
      ],
      "modelAnswer": "Gli diamo una foto.",
      "reject": [
-      "nonni",
+      "ai nonni",
+      "ai nostri nonni",
+      "ai miei nonni",
       "gli diamo loro"
      ],
      "hint": "gli o loro, senza «ai nonni»"
@@ -135,7 +148,7 @@
      ],
      "modelAnswer": "Le scrivo un messaggio.",
      "reject": [
-      "Giulia"
+      "a Giulia"
      ],
      "hint": "il pronome sostituisce la persona: non ripetere la persona"
     },
@@ -147,7 +160,10 @@
      ],
      "modelAnswer": "Gli porto i compiti.",
      "reject": [
-      "amico"
+      "al mio amico",
+      "al tuo amico",
+      "all’amico",
+      "a un amico"
      ],
      "hint": "il pronome sostituisce la persona: non ripetere la persona"
     }

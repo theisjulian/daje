@@ -180,6 +180,10 @@
     "die Zone",
     "das Gebiet"
    ],
+   "acceptedTranslations": [
+    "die Fläche",
+    "der Bereich"
+   ],
    "definition": "Una zona.",
    "example": "Quest’area è pericolosa per le frane.",
    "related": "E area",
@@ -200,6 +204,10 @@
     "unerlaubt",
     "illegal"
    ],
+   "acceptedTranslations": [
+    "nicht genehmigt",
+    "schwarz gebaut"
+   ],
    "definition": "Fatto senza permesso.",
    "example": "Molte case abusive sono state costruite vicino al vulcano."
   },
@@ -208,6 +216,10 @@
    "target": "eppure",
    "translations": [
     "dennoch"
+   ],
+   "acceptedTranslations": [
+    "trotzdem",
+    "und doch"
    ],
    "definition": "Ma nonostante questo.",
    "example": "È pericoloso, eppure la gente ci vive volentieri."
@@ -230,6 +242,10 @@
    "target": "il panorama",
    "translations": [
     "der Ausblick"
+   ],
+   "acceptedTranslations": [
+    "die Aussicht",
+    "das Panorama"
    ],
    "definition": "Quello che si vede da un posto alto.",
    "example": "Dal castello c’è un panorama bellissimo.",
@@ -261,6 +277,10 @@
    "translations": [
     "weggehen"
    ],
+   "acceptedTranslations": [
+    "fortgehen",
+    "wegfahren"
+   ],
    "definition": "Lasciare un posto.",
    "example": "Non voglio andare via da Napoli."
   },
@@ -269,6 +289,9 @@
    "target": "da nessuna parte",
    "translations": [
     "nirgends"
+   ],
+   "acceptedTranslations": [
+    "nirgendwo"
    ],
    "definition": "In nessun posto.",
    "example": "Non trovo il mio telefono da nessuna parte."
@@ -288,6 +311,9 @@
    "target": "l’alluvione",
    "translations": [
     "die Überschwemmung"
+   ],
+   "acceptedTranslations": [
+    "das Hochwasser"
    ],
    "definition": "Quando l’acqua di un fiume copre la terra e le case.",
    "example": "L’alluvione ha distrutto molte strade.",
@@ -357,6 +383,9 @@
    "translations": [
     "einzig",
     "einzigartig"
+   ],
+   "acceptedTranslations": [
+    "einmalig"
    ],
    "definition": "Solo uno; speciale.",
    "example": "Questa città è unica al mondo.",
@@ -434,6 +463,9 @@
    "translations": [
     "der Grund"
    ],
+   "acceptedTranslations": [
+    "das Motiv"
+   ],
    "definition": "La ragione per cui si fa una cosa.",
    "example": "Per quale motivo sei arrivato tardi?",
    "grammar": {
@@ -492,6 +524,9 @@
    "translations": [
     "verbrauchen"
    ],
+   "acceptedTranslations": [
+    "konsumieren"
+   ],
    "definition": "Usare qualcosa fino a finirlo.",
    "example": "La mia vecchia macchina consuma troppa benzina.",
    "related": "E to consume"
@@ -549,6 +584,9 @@
    "translations": [
     "lösen"
    ],
+   "acceptedTranslations": [
+    "klären"
+   ],
    "definition": "Trovare la soluzione.",
    "example": "Abbiamo risolto il problema insieme.",
    "related": "E to resolve",
@@ -559,6 +597,10 @@
    "target": "il settore",
    "translations": [
     "der Sektor"
+   ],
+   "acceptedTranslations": [
+    "der Bereich",
+    "die Branche"
    ],
    "definition": "Una parte dell’economia o di un’attività.",
    "example": "Il turismo è un settore molto importante in Italia.",
@@ -578,6 +620,9 @@
    "translations": [
     "einfach"
    ],
+   "acceptedTranslations": [
+    "leicht"
+   ],
    "definition": "Facile, non complicato.",
    "example": "Le domande dell’esame erano semplici.",
    "related": "E simple; F simple",
@@ -588,6 +633,9 @@
    "target": "pescare",
    "translations": [
     "fischen"
+   ],
+   "acceptedTranslations": [
+    "angeln"
    ],
    "definition": "Catturare animali acquatici con la canna o con la rete.",
    "example": "Mio nonno va a pescare ogni domenica."
@@ -666,6 +714,9 @@
    "target": "andarsene",
    "translations": [
     "weggehen"
+   ],
+   "acceptedTranslations": [
+    "fortgehen"
    ],
    "definition": "Lasciare un posto.",
    "example": "È tardi, me ne vado.",

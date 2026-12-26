@@ -43,6 +43,10 @@
    "translations": [
     "ruhig"
    ],
+   "acceptedTranslations": [
+    "still",
+    "friedlich"
+   ],
    "definition": "Senza agitazione.",
    "example": "Il quartiere è tranquillo.",
    "related": "F tranquille; L tranquillus"
@@ -103,6 +107,9 @@
    "translations": [
     "die Prüfung"
    ],
+   "acceptedTranslations": [
+    "das Examen"
+   ],
    "definition": "Verifica importante.",
    "example": "Sono nervoso – domani ho l’esame.",
    "related": "E exam",
@@ -142,6 +149,10 @@
    "translations": [
     "Verdammt!"
    ],
+   "acceptedTranslations": [
+    "Mist!",
+    "Verflixt!"
+   ],
    "definition": "Esclamazione di rabbia.",
    "example": "Maledizione, ho perso le chiavi!"
   },
@@ -171,6 +182,9 @@
    "target": "fare il bagno",
    "translations": [
     "baden (gehen)"
+   ],
+   "acceptedTranslations": [
+    "schwimmen (gehen)"
    ],
    "definition": "Entrare nell’acqua, al mare o in piscina.",
    "example": "Mi piace fare il bagno in mare.",
@@ -306,6 +320,10 @@
     "bevorzugen",
     "lieber machen"
    ],
+   "acceptedTranslations": [
+    "vorziehen",
+    "lieber mögen"
+   ],
    "definition": "Scegliere una cosa piuttosto che un’altra.",
    "example": "Non amo la montagna. Preferisco andare al mare.",
    "related": "E to prefer; F préférer",
@@ -321,6 +339,10 @@
     "daher",
     "deshalb"
    ],
+   "acceptedTranslations": [
+    "deswegen",
+    "darum"
+   ],
    "definition": "Per questo motivo.",
    "example": "Non mi piace la montagna, perciò vado al mare.",
    "usage": "cong."
@@ -332,6 +354,10 @@
     "ändern",
     "wechseln",
     "sich ändern"
+   ],
+   "acceptedTranslations": [
+    "umtauschen",
+    "verändern"
    ],
    "definition": "Trasformare o sostituire.",
    "example": "Ho cambiato il numero di cellulare. Guarda! Il tempo cambia."

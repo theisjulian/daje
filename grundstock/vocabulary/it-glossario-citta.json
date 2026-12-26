@@ -79,6 +79,10 @@
     "der Einwohner",
     "der Bewohner"
    ],
+   "acceptedTranslations": [
+    "der/die Bewohner/in",
+    "der/die Anwohner/in"
+   ],
    "definition": "Chi abita stabilmente in un luogo.",
    "example": "Nel centro storico vivevano 175.000 residenti nel 1951, ma solo 49.129 alla fine del 2023.",
    "grammar": {
@@ -188,6 +192,9 @@
    "translations": [
     "weggehen",
     "wegziehen"
+   ],
+   "acceptedTranslations": [
+    "fortgehen"
    ],
    "definition": "Lasciare un luogo.",
    "example": "Spesso chi abitava in affitto da molto tempo, o gli studenti, devono andarsene."

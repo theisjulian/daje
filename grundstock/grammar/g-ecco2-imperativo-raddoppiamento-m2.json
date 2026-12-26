@@ -60,7 +60,8 @@
      "modelAnswer": "Sì, falli subito!",
      "reject": [
       "compiti"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s2",
@@ -72,7 +73,8 @@
      "modelAnswer": "Sì, dagli il libro!",
      "reject": [
       "Marco"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s3",
@@ -84,7 +86,8 @@
      "modelAnswer": "Sì, dille che veniamo!",
      "reject": [
       "Sara"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s4",
@@ -95,7 +98,8 @@
      "modelAnswer": "Sì, vacci tu!",
      "reject": [
       "supermercato"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s5",
@@ -122,7 +126,8 @@
      "modelAnswer": "Sì, falla!",
      "reject": [
       "torta"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s8",
@@ -133,7 +138,8 @@
      "modelAnswer": "Sì, dilla agli amici!",
      "reject": [
       "notizia"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     },
     {
      "id": "s9",
@@ -153,7 +159,8 @@
      "modelAnswer": "Sì, digli la verità!",
      "reject": [
       "Luca"
-     ]
+     ],
+     "hint": "il pronome sostituisce il nome: non ripetere il nome"
     }
    ]
   }
