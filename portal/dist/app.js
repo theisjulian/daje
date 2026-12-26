@@ -170,6 +170,13 @@ document.addEventListener('keydown', e => {
 // R30-13: Eine offene Meldung liegt nicht über der Druckvorschau.
 addEventListener('DOMContentLoaded', () => {
   new MutationObserver(() => document.body.classList.contains('previewing-teaching') && !$('toast')?.hidden && toastHide()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  // Build 43 (L41-15): auch beim Start des Beamers – die Meldung läge sonst groß auf der Aufgabe
+  let warBeamer = false;
+  new MutationObserver(() => {
+    const an = document.documentElement.classList.contains('is-beamer');
+    if (an && !warBeamer && !$('toast')?.hidden) toastHide();
+    warBeamer = an;
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 });
 /* Build 37 (D36-03): Kommt die Tab-Leiste beim Hochscrollen zurück (body.tb-min weg) oder weicht sie aus, solange eine
    Meldung steht, rückt die Meldung mit – sofort und noch einmal nach dem Einblenden der Leiste (Übergang 0,3 s). */
@@ -1204,6 +1211,20 @@ document.addEventListener('click', e => {
       const sq = $('share-qr');
       sq.innerHTML = typeof qrSVG === 'function' ? qrSVG(u.href, gram ? 'QR-Code zur Grammatikübung' : 'QR-Code zur Hörübung') : '';
       sq.hidden = !sq.innerHTML;
+      $('share-dialog').showModal();
+      return;
+    }
+    const seite = typeof dajeSeitenLink === 'function' ? dajeSeitenLink() : '';
+    if (seite) {
+      $('share-url').value = seite;
+      if ($('share-title')) $('share-title').textContent = 'Diese Seite teilen';
+      if ($('share-lead')) $('share-lead').textContent = 'Der Link öffnet genau diese Seite. Dein Lernstand wird nicht übertragen.';
+      $('copy-result').textContent = '';
+      const sq = $('share-qr');
+      if (sq) {
+        sq.innerHTML = typeof qrSVG === 'function' ? qrSVG(seite, 'QR-Code zu dieser Seite') : '';
+        sq.hidden = !sq.innerHTML;
+      }
       $('share-dialog').showModal();
       return;
     }

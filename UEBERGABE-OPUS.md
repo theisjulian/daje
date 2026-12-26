@@ -2062,3 +2062,40 @@ sonst an den Canal Grande) → Westufer. Die Angabe ist im Zitat mit […] ausge
 
 **Bewusst nicht ergänzt:** «dell’Italia» beim Superlativ (üblich ist «d’Italia», Merkkasten); «nulla» bei vorgegebenem «niente» (9 Stellen);
 Sprachnamen mit Artikel bei reiner Umformung (Vorlage ohne Artikel).
+
+### 7k-b43-vorbereitung · Build 43: Vorbereitung der Lehrkraft – Suche, Wortschatztest, Teilen, Aufgabenlink mit Stufen, Sitzung am Beamer (25.12.2026)
+
+Grundlage: Prüfrunde 41 (`runde41/lehrkraft.md`, L41-01 … L41-21, Vorschläge V1/V2). Umgesetzt: L41-02 bis L41-05, L41-07 bis L41-21 und V1.
+**Nicht umgesetzt:** L41-01 (Namenskollision `wsUnits`, Build 42), L41-06/V2 (Wortschatz in die Mappe – Entscheidung des Inhabers, Rechte offen).
+
+**L41-04/05 Suche (`suche.js`).** Zwei Listen am Anfang der Datei: `GRAMMATIK` (Begriff → Anfänge von Thementiteln, **Reihenfolge = Rang**) und
+`THEMEN` (Sachthemen → ganze italienische Wörter in Lektions-, Übungs- und Hörtiteln). Links nur die Grundform eintragen: Mehrzahl, Beugung, ae/oe/ue
+und Zusammensetzungen erkennen `stamm()`/`begriff()`. `vorbereitung43.test` prüft, dass jeder Anfang etwas trifft und kein Begriff doppelt steht.
+`zerlegen()` liest Klasse („Kl. 9“, „9. Klasse“, „9b“, „Jgst.“, „12/13“), Lernjahr („2. Lernjahr“, „Secondo anno“), Oberstufe und Lektion heraus; sie
+grenzen ein. Eine Zahl am Ende („passato prossimo 9“) bevorzugt nur. Rang: genauer Titel, Wort im Titel, Fachbegriff in Listenfolge, Lektion/Übungstitel,
+Lehrplanbezug; bei Gleichstand die eigene Klasse. Kurze Wörter (≤ 3) erst als ganzes Wort, ein Tippfehler wird nur verziehen, wenn sonst nichts passt
+(„Gezeigt werden Treffer für …“). Dieselben Funktionen nutzen „Thema suchen“ in der Grammatik (`dajeSuche.themen`) und das Stichwortfeld der Mappe
+(`dajeSuche.uebungen`; eine Klasse im Feld gilt vor dem gewählten Lernjahr). Was daje nicht hat (Diktat, Aussprache, Alphabet, Begrüßung), findet weiter nichts.
+
+**L41-02** `cum` (frühere Lernjahre) ist aus und beim Öffnen eines Buchs wieder aus. Eingeschaltet nennt die Leiste „dazu 1026 aus Primo anno · zusammen
+1172 Wörter, als Liste etwa 31 Seiten“ (Schätzung mit 38 Wörtern je Seite; die genaue Zahl steht in der Vorschau).
+**L41-07** Der Test hat eigene Spalten: neues Feld `testCols` in `ripassa-doc-v1`, `cols` gilt nur noch für die Liste (alte Werte bleiben lesbar).
+`DOC_TEST_COLS` (docs.js) erlaubt je Richtung nur Spalten, die die Lösung nicht zeigen; kommt das Wort in einer Erklärung vor, steht dort „…“.
+**V1** Nur beim Test: Blatt „Test | Lösungsblatt“, „alle · 10 · 20 · 30“, „Neu mischen“. Vorgabe: bis 30 Wörter alle, sonst 20. „alle“ bleibt in
+Listenfolge mit Abschnitten, eine Stichprobe steht gemischt ohne Abschnitte; doppelte Wörter nur einmal. Zustand nur im Speicher (`docTest`), neu bei jeder Vorschau.
+Über dem Blatt steht „20 von 141 Wörtern · 1 Seite“ (`.doc-zahl`, nie gedruckt).
+**L41-08** Mit Auswahl heißt der Knopf „Auswahl aufheben“; im Übungsart-Blatt der Lehrkraft „Als Liste drucken oder Word“ für die ganze Lektion.
+**L41-03** `verlauf.js` `dajeSeitenLink()`: Teilen gibt die offene Seite weiter (Thema, Buch, Werkzeug, Hörliste, Aufgabe); auf anderen Seiten ist der Knopf
+ausgeblendet. „lernen“ teilt weiter die Trainingsauswahl.
+**L41-10** Aufgabenlink mit Titel „… · alle Stufen“ (auch schon verteilte): „Für alle“ (Kern) und „Mehr Übung – freiwillig“ mit Stufenwahl; Zähler und Startkarte
+zählen den Kern. Stufe im Eintrag von `daje-aufgaben-v1` (Feld `stufe`), nur auf dem Gerät. Andere Links bleiben eine flache Liste. Klassensitzungen unverändert.
+**L41-12** Ausgeblendete Hörübung im Link: „Eine Übung zeigt dir deine Lehrkraft im Unterricht.“ (`hoerenVerborgen`); auf der Karte „nur für dich sichtbar“.
+**L41-09** Sitzung am Beamer ohne Personen: keine Nullzeile, QR-Code an die Fensterhöhe gebunden, Adresse daneben. **L41-11** Korbnamen brechen um.
+**L41-13** Zahl „passende Übungen“ nach 200 ms Tipp-Pause. **L41-14** Titelzeile am Beamer misst die Leiste (`titelPlatz`). **L41-15** Beamer-Start schließt die Meldung.
+**L41-16** Feste Mindestbreite von `.ws-add`. **L41-17** „Arbeitsblatt“ und „Lösungsblatt“ überall (auch gedruckte Kopfzeile auf Deutsch); „Kurzer Schlüssel“ und die
+CILS-Bezeichnungen bleiben. **L41-18** „seit 1 Min.“; nach dem Ende keine Meldungen und kein „gerade aktiv“. **L41-19** Schalter nur, wenn etwas übrig bleibt.
+**L41-20** Keine Lernstand-Texte für Lehrkräfte; Titel aus der Auswahl. **L41-21** Wellenlinie statt Durchstreichen.
+
+**i18n:** `werkzeuge/i18n/rows_b43.py`. **Tests:** `portal/tests/vorbereitung43.test.cjs` (`npm test`), `portal/tests/vorbereitung43.e2e.cjs`
+(22 Schritte; `pruefen.py --browser`, `npm run test:vorbereitung43`, CI-Workflow). Bildschirmfotos: Sitzungsordner `runde43`.
+**Offen beim Inhaber:** L41-06/V2 (Wortschatz in der Mappe), P3-8 (Test „Italienisch eintragen“, unverändert vorhanden).

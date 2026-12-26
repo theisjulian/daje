@@ -56,7 +56,27 @@
     const s = q.toString();
     return location.pathname + (s ? '?' + s : '');
   }
+  /* Build 43 (L41-03): „Teilen“ gibt die Adresse der Seite weiter, die gerade offen ist (Thema, Buch, Werkzeug, Aufgabe).
+     Auf Seiten ohne teilbaren Inhalt (Start, Fortschritt, Klassen …) gibt es den Knopf nicht. „lernen“ teilt weiter die
+     Trainingsauswahl (app.js), Übungen ihren eigenen Link. */
+  const TEILBAR = ['grammatik', 'vokabeln', 'verben', 'zahlen', 'wuerfeln', 'hoeren', 'aufgabe'];
+  window.dajeSeitenLink = () => {
+    if (!TEILBAR.includes(view)) return '';
+    const u = dajeLinkBase();
+    const st = snapshot();
+    if (st.a) u.searchParams.set('aufgabe', st.a);
+    else {
+      u.searchParams.set('seite', st.v);
+      if (st.b) u.searchParams.set('buch', st.b);
+    }
+    return u.href;
+  };
+  function teilenKnopf() {
+    const geht = view === 'lernen' || view === 'hoeruebung' || TEILBAR.includes(view);
+    document.querySelectorAll('#share, [data-sheet-click="share"]').forEach(b => (b.hidden = !geht));
+  }
   function record() {
+    teilenKnopf();
     if (restoring) return;
     const st = snapshot();
     if (same(history.state, st) && !history.state.d) return;
@@ -147,6 +167,7 @@
       }
     } finally {
       restoring = false;
+      teilenKnopf();
     }
     const y = +st.y || 0;
     curY = y;
@@ -174,4 +195,5 @@
     }
   }
   history.replaceState(snapshot(), '', location.href);
+  teilenKnopf();
 }
