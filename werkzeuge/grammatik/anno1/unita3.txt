@@ -16,7 +16,7 @@
 **I giorni** (con la lettera minuscola): lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica.
 _Il lunedì ho matematica._ = ogni lunedì · _Lunedì ho un’interrogazione._ = questo lunedì.
 #regel-de
-**Che ore sono?** – Wie spät ist es? _È l’una. Sono le due._ · e un quarto (Viertel nach), e mezza (halb), meno un quarto (Viertel vor), è mezzogiorno / mezzanotte.
+**Che ore sono?** – Wie spät ist es? _È l’una. Sono le due._ · e un quarto (Viertel nach), e mezza (halb – Achtung: _le tre e mezza_ = halb **vier**!), meno un quarto (Viertel vor), è mezzogiorno / mezzanotte.
 **A che ora?** – Um wie viel Uhr? _all’una, alle otto, dalle otto alle due_ (von … bis).
 **Wochentage** klein: lunedì … domenica. _Il lunedì_ = montags (jeden Montag) · _Lunedì_ = am (nächsten) Montag.
 
@@ -115,9 +115,9 @@ A che ora comincia la scuola? (8.10) – … | alle otto e dieci | La scuola com
 A che ora hai inglese? (9.00) – … | alle nove | Ho inglese alle nove.
 Quando finisce la lezione? (1.00) – … | all’una | La lezione finisce all’una.
 A che ora mangi? (12.30) – … | alle dodici e mezza/alle dodici e mezzo/alle dodici e trenta/a mezzogiorno e mezzo/a mezzogiorno e mezza | Mangio a mezzogiorno e mezzo.
-Che ore sono? (3.40) – … | le quattro meno venti/le tre e quaranta | Sono le quattro meno venti.
+Che ore sono? (3.40) – … | le quattro meno venti/le tre e quaranta | Sono le quattro meno venti. | nicht: è le | tipp: l’una → è, tutte le altre ore → sono
 A che ora torni a casa? (2.15) – … | alle due e un quarto/alle due e quindici | Torno alle due e un quarto.
-Che ore sono? (1.30) – … | l’una e mezza/l’una e mezzo/l’una e trenta | È l’una e mezza.
+Che ore sono? (1.30) – … | l’una e mezza/l’una e mezzo/l’una e trenta | È l’una e mezza. | nicht: sono | tipp: l’una → è, tutte le altre ore → sono
 A che ora vai a letto? (10.00) – … | alle dieci | Vado a letto alle dieci.
 
 %übung schwer | Il lunedì o lunedì?
@@ -528,12 +528,12 @@ loro | [danno] | [dicono]
 ?ergaenzen | Sostituisci le parole con un pronome. || Ersetze die Wörter durch ein Pronomen.
 Scrivo a Luca. → … scrivo. | Gli | Gli scrivo. | nicht: Luca
 Do un libro a Sara. → … do un libro. | Le | Le do un libro. | nicht: Sara
-Do il libro a te. → … do il libro. | Ti | Ti do il libro.
-La prof dà i compiti a noi. → La prof … dà i compiti. | ci | La prof ci dà i compiti.
-Dico la verità a voi. → … dico la verità. | Vi | Vi dico la verità.
+Do il libro a te. → … do il libro. | Ti | Ti do il libro. | nicht: a te | tipp: ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome
+La prof dà i compiti a noi. → La prof … dà i compiti. | ci | La prof ci dà i compiti. | nicht: a noi | tipp: ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome
+Dico la verità a voi. → … dico la verità. | Vi | Vi dico la verità. | nicht: a voi | tipp: ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome
 Rispondo alla signora Rossi (formale). → … rispondo. | Le | Le rispondo. | nicht: signora
 Mando un messaggio a Paolo. → … mando un messaggio. | Gli | Gli mando un messaggio. | nicht: Paolo
-Mamma dà un bacio a me. → Mamma … dà un bacio. | mi | Mamma mi dà un bacio.
+Mamma dà un bacio a me. → Mamma … dà un bacio. | mi | Mamma mi dà un bacio. | nicht: a me | tipp: ti = a te, ci = a noi, vi = a voi, mi = a me: basta il pronome
 ! Il pronome va prima del verbo. || Das Pronomen steht vor dem Verb.
 
 %übung schwer | Trova gli errori
@@ -558,14 +558,14 @@ Sara: Grazie! Allora noi [ti] (dare) [diamo] un gelato!
 
 %übung schwer | Che cosa regali?
 ?ergaenzen | Rispondi con il pronome indiretto. || Antworte mit dem indirekten Pronomen.
-Che cosa regali a tua madre? (un libro) | Le regalo un libro | Le regalo un libro.
-Che cosa regali a tuo padre? (una felpa) | Gli regalo una felpa | Gli regalo una felpa.
-Che cosa dici alla prof? (buongiorno) | Le dico buongiorno | Le dico buongiorno.
-Che cosa date ai nonni? (una foto) | Gli diamo una foto/Diamo loro una foto | Gli diamo una foto.
-Che cosa mi dai? (un gelato) | Ti do un gelato | Ti do un gelato.
-Che cosa ci dite? (una cosa importante) | Vi diciamo una cosa importante | Vi diciamo una cosa importante.
-Che cosa scrivi a Giulia? (un messaggio) | Le scrivo un messaggio | Le scrivo un messaggio.
-Che cosa porti al tuo amico? (i compiti) | Gli porto i compiti | Gli porto i compiti.
+Che cosa regali a tua madre? (un libro) | Le regalo un libro | Le regalo un libro. | nicht: madre | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa regali a tuo padre? (una felpa) | Gli regalo una felpa | Gli regalo una felpa. | nicht: padre | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa dici alla prof? (buongiorno) | Le dico buongiorno | Le dico buongiorno. | nicht: prof | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa date ai nonni? (una foto) | Gli diamo una foto/Diamo loro una foto | Gli diamo una foto. | nicht: nonni, gli diamo loro | tipp: gli o loro, senza «ai nonni»
+Che cosa mi dai? (un gelato) | Ti do un gelato | Ti do un gelato. | nicht: a te | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa ci dite? (una cosa importante) | Vi diciamo una cosa importante | Vi diciamo una cosa importante. | nicht: a voi | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa scrivi a Giulia? (un messaggio) | Le scrivo un messaggio | Le scrivo un messaggio. | nicht: Giulia | tipp: il pronome sostituisce la persona: non ripetere la persona
+Che cosa porti al tuo amico? (i compiti) | Gli porto i compiti | Gli porto i compiti. | nicht: amico | tipp: il pronome sostituisce la persona: non ripetere la persona
 ! a mia madre → le, a mio padre → gli, a me → ti (risposta), a noi → vi (risposta). || a mia madre → le, a mio padre → gli, a me → ti, a noi → vi.
 
 @mehr imperativo

@@ -721,12 +721,12 @@ E a me? Chi pensa a [me]?
 ?ergaenzen | Riscrivi con il pronome indiretto. || Schreibe mit indirektem Pronomen.
 Preparo la cena a Marco. → … | Gli preparo la cena/Gliela preparo | Gli preparo la cena. | nicht: Marco
 Do il libro a Sara. → … | Le do il libro/Glielo do | Le do il libro. | nicht: Sara
-Telefono ai nonni. → … | Gli telefono/Telefono loro | Gli telefono. | nicht: nonni
-Scrivo una mail a te. → … | Ti scrivo una mail | Ti scrivo una mail.
+Telefono ai nonni. → … | Gli telefono/Telefono loro | Gli telefono. | nicht: nonni, gli telefono loro | tipp: gli o loro, non tutti e due
+Scrivo una mail a te. → … | Ti scrivo una mail | Ti scrivo una mail. | nicht: a te | tipp: ti = a te, ci = a noi, vi = a voi: basta il pronome
 Il vestito piace a mia madre. → … | Le piace | Le piace il vestito. | nicht: madre
 Porto i fiori alla prof. → … | Le porto i fiori/Glieli porto | Le porto i fiori. | nicht: prof
-Rispondo a voi domani. → … | Vi rispondo domani | Vi rispondo domani.
-Il gelato piace a noi. → … | Ci piace il gelato/Il gelato ci piace | Ci piace il gelato.
+Rispondo a voi domani. → … | Vi rispondo domani | Vi rispondo domani. | nicht: a voi | tipp: ti = a te, ci = a noi, vi = a voi: basta il pronome
+Il gelato piace a noi. → … | Ci piace il gelato/Il gelato ci piace | Ci piace il gelato. | nicht: a noi | tipp: ti = a te, ci = a noi, vi = a voi: basta il pronome
 
 %übung schwer | Regali per tutti
 #pruefstand unchecked
@@ -807,14 +807,14 @@ Il latte? Non {lo bevo*|bevo lo}.
 
 %übung mittel | Riscrivi in un altro modo
 ?ergaenzen | Scrivi la frase nell’altro modo. || Schreibe den Satz auf die andere Art.
-Lo voglio comprare. → Voglio … | comprarlo | Voglio comprarlo.
-La devo chiamare. → Devo … | chiamarla | Devo chiamarla.
-Li posso prendere. → Posso … | prenderli | Posso prenderli.
-Le vogliamo vedere. → Vogliamo … | vederle | Vogliamo vederle.
-Voglio invitarti. → … voglio invitare. | Ti | Ti voglio invitare.
-Devo aiutarvi. → … devo aiutare. | Vi | Vi devo aiutare.
-Possiamo provarlo? → … possiamo provare? | Lo | Lo possiamo provare?
-Puoi chiamarmi? → … puoi chiamare? | Mi | Mi puoi chiamare?
+Lo voglio comprare. → Voglio … | comprarlo | Voglio comprarlo. | nicht: lo comprarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+La devo chiamare. → Devo … | chiamarla | Devo chiamarla. | nicht: la chiamarla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Li posso prendere. → Posso … | prenderli | Posso prenderli. | nicht: li prenderli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Le vogliamo vedere. → Vogliamo … | vederle | Vogliamo vederle. | nicht: le vederle | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Voglio invitarti. → … voglio invitare. | Ti | Ti voglio invitare. | nicht: invitarti | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Devo aiutarvi. → … devo aiutare. | Vi | Vi devo aiutare. | nicht: aiutarvi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Possiamo provarlo? → … possiamo provare? | Lo | Lo possiamo provare? | nicht: provarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Puoi chiamarmi? → … puoi chiamare? | Mi | Mi puoi chiamare? | nicht: chiamarmi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 ! L’infinito perde la -e: comprare + lo → comprarlo. || Der Infinitiv verliert das -e.
 
 %übung mittel | Nel negozio
@@ -830,14 +830,14 @@ Ragazzi, posso (accompagnare + vi) [accompagnarvi]?
 
 %übung mittel | Con il pronome
 ?ergaenzen | Rispondi con modale + pronome (due modi possibili). || Antworte mit Modalverb + Pronomen.
-Vuoi comprare la maglietta? – Sì, … | la voglio comprare/voglio comprarla | Sì, voglio comprarla. | nicht: maglietta
-Devi fare i compiti? – Sì, … | li devo fare/devo farli | Sì, devo farli. | nicht: compiti
-Puoi chiamare Marco? – Sì, … | lo posso chiamare/posso chiamarlo | Sì, posso chiamarlo. | nicht: Marco
-Volete vedere il film? – Sì, … | lo vogliamo vedere/vogliamo vederlo | Sì, vogliamo vederlo. | nicht: film
-Devi prendere le chiavi? – Sì, … | le devo prendere/devo prenderle | Sì, devo prenderle. | nicht: chiavi
-Puoi aiutare me? – Sì, … | ti posso aiutare/posso aiutarti | Sì, posso aiutarti.
-Vuoi invitare Anna? – No, … | non la voglio invitare/non voglio invitarla | No, non voglio invitarla. | nicht: Anna
-Dovete comprare il pane? – No, … | non lo dobbiamo comprare/non dobbiamo comprarlo | No, non dobbiamo comprarlo. | nicht: pane
+Vuoi comprare la maglietta? – Sì, … | la voglio comprare/voglio comprarla | Sì, voglio comprarla. | nicht: maglietta, la voglio comprarla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Devi fare i compiti? – Sì, … | li devo fare/devo farli | Sì, devo farli. | nicht: compiti, li devo farli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Puoi chiamare Marco? – Sì, … | lo posso chiamare/posso chiamarlo | Sì, posso chiamarlo. | nicht: Marco, lo posso chiamarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Volete vedere il film? – Sì, … | lo vogliamo vedere/vogliamo vederlo | Sì, vogliamo vederlo. | nicht: film, lo vogliamo vederlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Devi prendere le chiavi? – Sì, … | le devo prendere/devo prenderle | Sì, devo prenderle. | nicht: chiavi, le devo prenderle | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Puoi aiutare me? – Sì, … | ti posso aiutare/posso aiutarti | Sì, posso aiutarti. | nicht: ti posso aiutarti | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Vuoi invitare Anna? – No, … | non la voglio invitare/non voglio invitarla | No, non voglio invitarla. | nicht: Anna, la voglio invitarla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Dovete comprare il pane? – No, … | non lo dobbiamo comprare/non dobbiamo comprarlo | No, non dobbiamo comprarlo. | nicht: pane, lo dobbiamo comprarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 ! Tutte e due le posizioni sono giuste. || Beide Stellungen sind richtig.
 
 %übung schwer | Trova gli errori
@@ -867,10 +867,10 @@ Le mie amiche? Voglio invitar[le] tutte!
 Ciao Leo, sabato faccio una cena. Ti voglio invitare! La pizza la preparo io. Le bibite puoi portarle tu? Anche Sara e Paolo vengono: li chiamo stasera.
 Zeilen: 5
 ?ergaenzen | E adesso riscrivi con il pronome attaccato. || Und jetzt mit angehängtem Pronomen.
-Ti voglio invitare. → Voglio … | invitarti | Voglio invitarti.
-Lo puoi comprare? → Puoi … | comprarlo | Puoi comprarlo?
-Li devo chiamare. → Devo … | chiamarli | Devo chiamarli.
-La voglio preparare. → Voglio … | prepararla | Voglio prepararla.
+Ti voglio invitare. → Voglio … | invitarti | Voglio invitarti. | nicht: ti invitarti | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Lo puoi comprare? → Puoi … | comprarlo | Puoi comprarlo? | nicht: lo comprarlo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Li devo chiamare. → Devo … | chiamarli | Devo chiamarli. | nicht: li chiamarli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+La voglio preparare. → Voglio … | prepararla | Voglio prepararla. | nicht: la prepararla | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 
 @thema cortesia | 6 · Vestiti e cibo | Parte B | La forma di cortesia e l’imperativo di cortesia | 8
 #lehrplan Jgst. 8 · höfliche Anrede in Singular und Plural; imperativo di cortesia (scusi, mi dica, mi dia); avere bisogno/voglia di
@@ -951,7 +951,7 @@ Come stai? → … | Come sta | Come sta?
 Di dove sei? → … | Di dov’è/Di dove è | Di dov’è?
 Che cosa vuoi? → … | Che cosa vuole | Che cosa vuole?
 Hai una penna? → … | Ha una penna | Ha una penna?
-Puoi aiutarmi? → … | Può aiutarmi/Mi può aiutare | Può aiutarmi?
+Puoi aiutarmi? → … | Può aiutarmi/Mi può aiutare | Può aiutarmi? | nicht: mi può aiutarmi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Parli inglese? → … | Parla inglese | Parla inglese?
 Dove abiti? → … | Dove abita | Dove abita?
 Che cosa prendi? → … | Che cosa prende | Che cosa prende?

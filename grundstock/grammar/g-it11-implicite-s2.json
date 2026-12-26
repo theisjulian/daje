@@ -58,7 +58,11 @@
      "acceptedAnswers": [
       "Non avendo la patente"
      ],
-     "modelAnswer": "Non avendo la patente, Davide andava al lavoro in bici."
+     "modelAnswer": "Non avendo la patente, Davide andava al lavoro in bici.",
+     "reject": [
+      "siccome"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s2",
@@ -66,7 +70,11 @@
      "acceptedAnswers": [
       "Aspettando l’autobus"
      ],
-     "modelAnswer": "Aspettando l’autobus, ho letto le notizie sul cellulare."
+     "modelAnswer": "Aspettando l’autobus, ho letto le notizie sul cellulare.",
+     "reject": [
+      "mentre"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s3",
@@ -74,7 +82,11 @@
      "acceptedAnswers": [
       "Usando meno la macchina"
      ],
-     "modelAnswer": "Usando meno la macchina, inquini di meno."
+     "modelAnswer": "Usando meno la macchina, inquini di meno.",
+     "reject": [
+      "se"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s4",
@@ -82,7 +94,11 @@
      "acceptedAnswers": [
       "Pur abitando lontano"
      ],
-     "modelAnswer": "Pur abitando lontano, Sara viene sempre a piedi."
+     "modelAnswer": "Pur abitando lontano, Sara viene sempre a piedi.",
+     "reject": [
+      "anche se"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s5",
@@ -90,7 +106,11 @@
      "acceptedAnswers": [
       "Avendo già visto il film"
      ],
-     "modelAnswer": "Avendo già visto il film, Luca è rimasto a casa."
+     "modelAnswer": "Avendo già visto il film, Luca è rimasto a casa.",
+     "reject": [
+      "poiché"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s6",
@@ -98,7 +118,11 @@
      "acceptedAnswers": [
       "Essendo arrivata troppo presto"
      ],
-     "modelAnswer": "Essendo arrivata troppo presto, Chiara ha fatto un giro in centro."
+     "modelAnswer": "Essendo arrivata troppo presto, Chiara ha fatto un giro in centro.",
+     "reject": [
+      "siccome"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s7",
@@ -106,7 +130,11 @@
      "acceptedAnswers": [
       "Leggendolo con attenzione"
      ],
-     "modelAnswer": "Leggendolo con attenzione, capirai l’articolo."
+     "modelAnswer": "Leggendolo con attenzione, capirai l’articolo.",
+     "reject": [
+      "se"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s8",
@@ -114,7 +142,11 @@
      "acceptedAnswers": [
       "Pur avendo studiato tutta la notte"
      ],
-     "modelAnswer": "Pur avendo studiato tutta la notte, Matteo non ricordava niente."
+     "modelAnswer": "Pur avendo studiato tutta la notte, Matteo non ricordava niente.",
+     "reject": [
+      "anche se"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s9",
@@ -122,7 +154,11 @@
      "acceptedAnswers": [
       "Conoscendo bene l’inglese"
      ],
-     "modelAnswer": "Conoscendo bene l’inglese, Giulia ha trovato subito uno stage."
+     "modelAnswer": "Conoscendo bene l’inglese, Giulia ha trovato subito uno stage.",
+     "reject": [
+      "dato che"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     }
    ]
   }

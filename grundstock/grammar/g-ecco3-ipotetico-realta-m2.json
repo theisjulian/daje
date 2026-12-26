@@ -75,7 +75,11 @@
      "acceptedAnswers": [
       "iscriviti a un corso"
      ],
-     "modelAnswer": "Se ti annoi il pomeriggio, iscriviti a un corso!"
+     "modelAnswer": "Se ti annoi il pomeriggio, iscriviti a un corso!",
+     "reject": [
+      "ti iscriviti"
+     ],
+     "hint": "nell’imperativo il pronome sta solo dopo il verbo"
     },
     {
      "id": "s4",
@@ -94,7 +98,11 @@
       "dillo con gentilezza alla famiglia",
       "dillo alla famiglia con gentilezza"
      ],
-     "modelAnswer": "Se il cibo non ti piace, dillo con gentilezza alla famiglia!"
+     "modelAnswer": "Se il cibo non ti piace, dillo con gentilezza alla famiglia!",
+     "reject": [
+      "lo dillo"
+     ],
+     "hint": "nell’imperativo il pronome sta solo dopo il verbo"
     },
     {
      "id": "s6",
@@ -110,7 +118,11 @@
      "acceptedAnswers": [
       "alzati prima"
      ],
-     "modelAnswer": "Se perdi sempre l’autobus, alzati prima!"
+     "modelAnswer": "Se perdi sempre l’autobus, alzati prima!",
+     "reject": [
+      "ti alzati"
+     ],
+     "hint": "nell’imperativo il pronome sta solo dopo il verbo"
     },
     {
      "id": "s8",

@@ -65,7 +65,11 @@
      "acceptedAnswers": [
       "invitarti"
      ],
-     "modelAnswer": "Voglio invitarti."
+     "modelAnswer": "Voglio invitarti.",
+     "reject": [
+      "ti invitarti"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s2",
@@ -73,7 +77,11 @@
      "acceptedAnswers": [
       "comprarlo"
      ],
-     "modelAnswer": "Puoi comprarlo?"
+     "modelAnswer": "Puoi comprarlo?",
+     "reject": [
+      "lo comprarlo"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s3",
@@ -81,7 +89,11 @@
      "acceptedAnswers": [
       "chiamarli"
      ],
-     "modelAnswer": "Devo chiamarli."
+     "modelAnswer": "Devo chiamarli.",
+     "reject": [
+      "li chiamarli"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s4",
@@ -89,7 +101,11 @@
      "acceptedAnswers": [
       "prepararla"
      ],
-     "modelAnswer": "Voglio prepararla."
+     "modelAnswer": "Voglio prepararla.",
+     "reject": [
+      "la prepararla"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     }
    ]
   }

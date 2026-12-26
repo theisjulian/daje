@@ -57,7 +57,12 @@
      "acceptedAnswers": [
       "bel panorama"
      ],
-     "modelAnswer": "Che bel panorama!"
+     "modelAnswer": "Che bel panorama!",
+     "reject": [
+      "un",
+      "uno"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     },
     {
      "id": "s2",
@@ -65,7 +70,12 @@
      "acceptedAnswers": [
       "bell’albergo"
      ],
-     "modelAnswer": "Che bell’albergo!"
+     "modelAnswer": "Che bell’albergo!",
+     "reject": [
+      "un",
+      "uno"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     },
     {
      "id": "s3",
@@ -73,7 +83,12 @@
      "acceptedAnswers": [
       "bello zaino"
      ],
-     "modelAnswer": "Che bello zaino!"
+     "modelAnswer": "Che bello zaino!",
+     "reject": [
+      "un",
+      "uno"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     },
     {
      "id": "s4",
@@ -81,7 +96,12 @@
      "acceptedAnswers": [
       "begli occhi"
      ],
-     "modelAnswer": "Che begli occhi!"
+     "modelAnswer": "Che begli occhi!",
+     "reject": [
+      "dei",
+      "degli"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     },
     {
      "id": "s5",
@@ -89,7 +109,12 @@
      "acceptedAnswers": [
       "bei colori"
      ],
-     "modelAnswer": "Che bei colori!"
+     "modelAnswer": "Che bei colori!",
+     "reject": [
+      "dei",
+      "degli"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     },
     {
      "id": "s6",
@@ -97,7 +122,11 @@
      "acceptedAnswers": [
       "bella spiaggia"
      ],
-     "modelAnswer": "Che bella spiaggia!"
+     "modelAnswer": "Che bella spiaggia!",
+     "reject": [
+      "una"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     },
     {
      "id": "s7",
@@ -105,7 +134,11 @@
      "acceptedAnswers": [
       "belle canzoni"
      ],
-     "modelAnswer": "Che belle canzoni!"
+     "modelAnswer": "Che belle canzoni!",
+     "reject": [
+      "delle"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     },
     {
      "id": "s8",
@@ -113,7 +146,12 @@
      "acceptedAnswers": [
       "bello spettacolo"
      ],
-     "modelAnswer": "Che bello spettacolo!"
+     "modelAnswer": "Che bello spettacolo!",
+     "reject": [
+      "un",
+      "uno"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     },
     {
      "id": "s9",
@@ -121,7 +159,12 @@
      "acceptedAnswers": [
       "begli stivali"
      ],
-     "modelAnswer": "Che begli stivali!"
+     "modelAnswer": "Che begli stivali!",
+     "reject": [
+      "dei",
+      "degli"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     },
     {
      "id": "s10",
@@ -129,7 +172,12 @@
      "acceptedAnswers": [
       "bell’orologio"
      ],
-     "modelAnswer": "Che bell’orologio!"
+     "modelAnswer": "Che bell’orologio!",
+     "reject": [
+      "un",
+      "uno"
+     ],
+     "hint": "dopo che non serve l’articolo: Che bel … !"
     }
    ]
   }

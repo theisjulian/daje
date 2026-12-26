@@ -65,7 +65,12 @@
      "acceptedAnswers": [
       "mille"
      ],
-     "modelAnswer": "mille abitanti"
+     "modelAnswer": "mille abitanti",
+     "reject": [
+      "un",
+      "uno"
+     ],
+     "hint": "mille: senza un"
     },
     {
      "id": "s3",

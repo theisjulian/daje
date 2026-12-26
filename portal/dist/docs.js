@@ -26,14 +26,17 @@ const DOC_COLUMNS = [
   ['related', 'Verwandte Wörter'],
   ['image', 'Bild']
 ];
-// font/accent: nur noch gespeichert (Build 32); points/zeilen: Zusätze im Anpassen-Dialog (Build 33); layout: Wortliste oder Testfassung
-let docState = { design: 'schlicht', font: 'auto', accent: 'schwarz', layout: 'list', cols: ['target', 'de'], points: true, zeilen: true };
+// font/accent: nur noch gespeichert (Build 32); points/zeilen: Zusätze im Anpassen-Dialog (Build 33); layout: Wortliste oder Testfassung;
+// cols: Spalten der Wortliste; testCols: Zusatzspalten des Tests (Build 43, L41-07 – getrennt, damit kein Beispielsatz aus der Liste in den Test gerät)
+let docState = { design: 'schlicht', font: 'auto', accent: 'schwarz', layout: 'list', cols: ['target', 'de'], testCols: [], points: true, zeilen: true };
 try {
   Object.assign(docState, JSON.parse(localStorage.getItem('ripassa-doc-v1') || '{}'));
 } catch {
   /* ohne Speicher */
 }
 if (!['list', 'test-de', 'test-it'].includes(docState.layout)) docState.layout = 'list';
+if (!Array.isArray(docState.cols)) docState.cols = ['target', 'de'];
+if (!Array.isArray(docState.testCols)) docState.testCols = [];
 if (!DOC_DESIGNS.some(d => d[0] === docState.design)) docState.design = 'schlicht';
 const saveDocState = () => {
   try {
@@ -53,9 +56,46 @@ function docColumnsFor(x) {
     k === 'target' || k === 'de' || x.entries.some(w => (k === 'definition' ? w.definition : k === 'example' ? w.example : w[k]));
   return DOC_COLUMNS.filter(([k]) => has(k)).map(([k, l]) => (k === 'target' ? [k, portalLang(x.language)] : [k, l]));
 }
-function docCell(w, k, layout) {
+/* Build 43 (L41-07): Der Test zeigt nie die Lösung. Je Richtung sind nur Spalten erlaubt, die sie nicht enthalten
+   können (Beispiel, Lautschrift, Synonyme, Wortfamilie … zeigen das italienische Wort oder seinen Stamm; Hinweis und
+   Unterscheide die deutsche Bedeutung). Kommt das Wort trotzdem vor (in einer Erklärung), steht dort „…“. */
+const DOC_TEST_COLS = { 'test-de': ['definition', 'image'], 'test-it': ['ipa', 'definition', 'example', 'synonyms', 'antonyms', 'family', 'image'] };
+const docNorm = t => String(t || '').toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const DOC_KLEIN = new Set('il lo la gli le un una uno di da in con su per che non si mi ti ci vi ne ed al del der die das den dem des ein eine sich und oder etwas jemand'.split(' '));
+function docStaemme(texte) {
+  const alle = docNorm(texte.join(' ')).match(/[\p{L}]+/gu) || [];
+  const woerter = alle.filter(w => w.length > 1 && !DOC_KLEIN.has(w));
+  return [...new Set(woerter.length ? woerter : alle)].map(w => {
+    const verb = w.length >= 6 && /(?:are|ere|ire|rsi)$/.test(w) ? w.replace(/(?:ar|er|ir)?si$|(?:are|ere|ire)$/, '') : '';
+    const st = verb.length >= 3 ? verb : w.length >= 5 ? w.replace(/[aeiou]$/, '') : w;
+    return { w, st: st.length >= 4 || verb ? st : '' };
+  });
+}
+function docOhneLoesung(w, text, layout) {
+  const st = docStaemme(layout === 'test-de' ? [w.target] : w.translations);
+  if (layout === 'test-it') {
+    // Italienischer Text: nur ein deutsches Wort, das nicht ohnehin im abgefragten Wort steht
+    const t = new Set(docNorm(w.target).match(/\p{L}+/gu) || []);
+    return String(text || '').replace(/[\p{L}\p{M}]+/gu, x => (st.some(s => s.w.length > 3 && s.w === docNorm(x) && !t.has(s.w)) ? '…' : x));
+  }
+  return String(text || '').replace(/[\p{L}\p{M}]+/gu, x => {
+    const n = docNorm(x);
+    return st.some(s => n === s.w || (s.st && n.startsWith(s.st) && n.length <= s.w.length + 5)) ? '…' : x;
+  });
+}
+// „Hallo! / Ciao!“: Übersetzungen, die das gesuchte Wort selbst sind, stehen nicht in der Frage (wenn es andere gibt)
+function docFrage(w) {
+  const andere = w.translations.filter(t => docNorm(t) !== docNorm(w.target));
+  return andere.length ? andere : w.translations;
+}
+function docCell(w, k, layout, loesung = false) {
   const t = layout === 'test-de' ? 'target' : layout === 'test-it' ? 'de' : null;
-  if (k === t) return '<td class="blank"></td>';
+  if (k === t)
+    return loesung
+      ? `<td class="blank filled"${k === 'de' ? ' lang="de"' : ''}>${esc(k === 'de' ? w.translations.join(' / ') : w.target)}</td>`
+      : '<td class="blank"></td>';
+  if (t && k === 'de') return `<td lang="de">${esc(docFrage(w).join(' / '))}</td>`;
+  if (t && k !== 'target' && k !== 'image' && k !== 'ipa') return `<td>${esc(docOhneLoesung(w, w[k], layout))}</td>`;
   switch (k) {
     case 'target':
       return `<td class="t">${esc(w.target)}</td>`;
@@ -82,11 +122,45 @@ const DOC_LAYOUTS = x => [
    Legende unter der Liste. */
 const DOC_SIDE = ['usage', 'contrast', 'synonyms', 'antonyms', 'family', 'related'];
 const DOC_REL = { E: 'Englisch', F: 'Französisch', L: 'Latein', S: 'Spanisch', D: 'Deutsch' };
+/* Build 43 (V1): Wörter des Tests – „alle · 10 · 20 · 30“ und „Neu mischen“. Gilt nur für die offene Vorschau (nichts
+   gespeichert); Test und Lösungsblatt nutzen dieselbe Reihenfolge. „alle“ bleibt in Listenfolge mit Abschnitten, eine
+   Stichprobe steht gemischt und ohne Abschnitte (sonst verriete der Abschnitt, was kommt). */
+const DOC_TEST_N = [10, 20, 30];
+let docTest = null; // { n: 0 = alle, perm: gemischte Einträge, gemischt, loesung }
+// Jedes Wort einmal (steht ein Wort in zwei Abschnitten, zählt die erste Stelle)
+const docTestWoerter = x => {
+  const da = new Set();
+  return x.entries.filter(w => !da.has(docNorm(w.target).trim()) && da.add(docNorm(w.target).trim()));
+};
+function docTestStand(x) {
+  if (!docTest || docTest.id !== x.id) {
+    const alle = docTestWoerter(x);
+    // Ab 31 Wörtern ist „alle“ kein Test mehr, sondern mehrere Seiten: 20 passen auf eine Seite
+    docTest = { id: x.id, n: alle.length > 30 ? 20 : 0, perm: shuffle([...alle]), gemischt: false, loesung: false };
+  }
+  return docTest;
+}
+function docTestListe(x) {
+  const t = docTestStand(x);
+  if (!t.n && !t.gemischt) return docTestWoerter(x);
+  return (t.n ? t.perm.slice(0, t.n) : t.perm).map(({ group, ...w }) => w);
+}
+// Wörter und Seiten vor dem Drucken, aus der fertigen Vorschau
+function docZahl(x) {
+  const n = $('teaching-print')?.querySelectorAll('.pages > .paper').length || 1;
+  const test = docState.layout !== 'list';
+  const alle = test ? docTestWoerter(x).length : x.entries.length;
+  const k = test ? docTestListe(x).length : alle;
+  return `<span>${k < alle ? `${k} von ${alle} Wörtern` : plural(alle, 'Wort', 'Wörter')}</span> · <span>${plural(n, 'Seite', 'Seiten')}</span>`;
+}
 function vocabDocHTML(x) {
-  const cols = docColumnsFor(x).filter(([k]) => docState.cols.includes(k) || k === 'target');
+  const layout = docState.layout;
+  const test = layout !== 'list';
+  const loesung = test && docTestStand(x).loesung;
+  const entries = test ? docTestListe(x) : x.entries;
+  const cols = docColumnsFor(x).filter(([k]) => k === 'target' || (test ? k === 'de' || (DOC_TEST_COLS[layout].includes(k) && docState.testCols.includes(k)) : docState.cols.includes(k)));
   let order = cols.length ? cols : [['target', portalLang(x.language)], ['de', 'Deutsch']];
-  const layout = order.some(([k]) => k === 'de') ? docState.layout : 'list';
-  // Zusatzangaben unter den Eintrag (nur Wortliste; die Testfassung zeigt sie wie gewählt)
+  // Zusatzangaben unter den Eintrag (nur Wortliste)
   const side = layout === 'list' && order.length >= 5 ? order.filter(([k]) => DOC_SIDE.includes(k)) : [];
   if (side.length && order.length - side.length >= 2) order = order.filter(([k]) => !DOC_SIDE.includes(k));
   else side.length = 0;
@@ -99,11 +173,11 @@ function vocabDocHTML(x) {
   };
   const head = order.map(([, l]) => `<th>${esc(l)}</th>`).join('');
   let last = null;
-  const rows = x.entries
+  const rows = entries
     .map(w => {
       const sec = w.group && w.group !== last ? `<tr class="doc-sec"><th colspan="${order.length}">${esc(w.group)}</th></tr>` : '';
       last = w.group || last;
-      const cells = order.map(([k]) => docCell(w, k, layout));
+      const cells = order.map(([k]) => docCell(w, k, layout, loesung));
       const xs = side.length ? sideHTML(w) : '';
       if (xs) cells[cells.length - 1] = cells[cells.length - 1].replace(/<\/td>$/, xs + '</td>');
       return sec + `<tr>${cells.join('')}</tr>`;
@@ -111,16 +185,15 @@ function vocabDocHTML(x) {
     .join('');
   // Legende der Sprachkürzel, wenn verwandte Wörter gedruckt werden
   const relShown = order.some(([k]) => k === 'related') || side.some(([k]) => k === 'related');
-  const used = relShown ? [...new Set(x.entries.flatMap(w => String(w.related || '').split(/;\s*/).map(p => (p.match(/^([A-Z](?:\/[A-Z])*)\s/) || [])[1] || '').join('/').split('/')).filter(k => DOC_REL[k]))] : [];
+  const used = relShown ? [...new Set(entries.flatMap(w => String(w.related || '').split(/;\s*/).map(p => (p.match(/^([A-Z](?:\/[A-Z])*)\s/) || [])[1] || '').join('/').split('/')).filter(k => DOC_REL[k]))] : [];
   const legend = used.length ? `<p class="doc-legend" lang="de">${used.sort().map(k => `${k} = ${DOC_REL[k]}`).join(' · ')}</p>` : '';
-  const test = layout !== 'list';
-  const meta = [portalLang(x.language), x.level && x.level !== 'A1' ? x.level : '', `${x.entries.length} Einträge`].filter(Boolean).join(' · ');
+  const meta = [portalLang(x.language), x.level && x.level !== 'A1' ? x.level : '', `${entries.length} Einträge`].filter(Boolean).join(' · ');
   // Build 34 · Druck (P4-02/P4-07): Sprache je Spalte (Deutsch „de“, sonst Zielsprache); Spaltenbreiten setzt dlgPaginate
   // einmal für alle Seiten (colgroup), die Schreibspalte der Testfassung bekommt 55 %.
-  return `<header class="hb-top" lang="de"><b>${esc(meta)}</b><span>${test ? 'Test' : 'Wortliste'}</span></header>
+  return `<header class="hb-top" lang="de"><b>${esc(meta)}</b><span>${loesung ? 'Lösungsblatt' : test ? 'Test' : 'Wortliste'}</span></header>
   <h1 lang="${esc(x.language || 'it')}">${esc(x.title.replace(/^Wortschatz · /, ''))}</h1>
-  ${test ? '<div class="hb-id" lang="de"><span>Name</span><span>Klasse</span><span>Datum</span></div>' : ''}
-  <table class="doc-table${test ? ' doc-test' : ''}${order.length > 3 ? ' many' : ''}" lang="${esc(x.language || 'it')}" data-name="${test ? 'Name' : ''}" data-cols="${esc(order.map(([k]) => k).join(' '))}"><thead lang="de"><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
+  ${test && !loesung ? '<div class="hb-id" lang="de"><span>Name</span><span>Klasse</span><span>Datum</span></div>' : ''}
+  <table class="doc-table${test ? ' doc-test' : ''}${order.length > 3 ? ' many' : ''}" lang="${esc(x.language || 'it')}" data-name="${test && !loesung ? 'Name' : ''}" data-cols="${esc(order.map(([k]) => k).join(' '))}"><thead lang="de"><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
   ${legend}${docFooter()}`;
 }
 let docCurrent = null;
@@ -128,6 +201,7 @@ function openVocabDoc(id) {
   const x = contentList('vocabulary').find(x => x.id === id);
   if (!x) return;
   docCurrent = { kind: 'vocab', id };
+  docTest = null; // jede Vorschau beginnt mit einer eigenen Stichprobe
   renderVocabDoc();
 }
 /* renderVocabDoc: dialog.js (Vorschau mit Anpassen-Dialog) */
@@ -289,7 +363,8 @@ document.addEventListener('click', e => {
   const col = e.target.closest('[data-doc-col]');
   if (col) {
     const k = col.dataset.docCol;
-    docState.cols = col.checked ? [...new Set([...docState.cols, k])] : docState.cols.filter(c => c !== k);
+    const feld = docState.layout === 'list' ? 'cols' : 'testCols';
+    docState[feld] = col.checked ? [...new Set([...docState[feld], k])] : docState[feld].filter(c => c !== k);
     saveDocState();
     renderVocabDoc();
   }
@@ -298,5 +373,20 @@ document.addEventListener('click', e => {
     docState.layout = lay.value || lay.dataset.docLayout;
     saveDocState();
     renderVocabDoc();
+  }
+  // Build 43 (V1): Anzahl, Mischen, Test oder Lösungsblatt – nur für diese Vorschau
+  const tn = e.target.closest('input[data-doc-n]');
+  const tl = e.target.closest('input[data-doc-loes]');
+  const tm = e.target.closest('[data-doc-mix]');
+  if ((tn || tl || tm) && docCurrent?.kind === 'vocab') {
+    const x = contentList('vocabulary').find(x => x.id === docCurrent.id);
+    if (!x) return;
+    const t = docTestStand(x);
+    if (tn) { t.n = Number(tn.value); if (!t.n) t.gemischt = false; }
+    if (tl) t.loesung = tl.value === '1';
+    if (tm) { t.perm = shuffle([...t.perm]); t.gemischt = true; }
+    renderVocabDoc();
+    if (tm) document.querySelector('#teaching-print [data-doc-mix]')?.focus({ preventScroll: true });
+    else document.querySelector(`#teaching-print input[${tn ? 'data-doc-n' : 'data-doc-loes'}]:checked`)?.focus({ preventScroll: true });
   }
 });

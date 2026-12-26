@@ -137,7 +137,11 @@
      "acceptedAnswers": [
       "si beve molto caffè"
      ],
-     "modelAnswer": "In Italia si beve molto caffè."
+     "modelAnswer": "In Italia si beve molto caffè.",
+     "reject": [
+      "la gente"
+     ],
+     "hint": "si = la gente, tutti: usa solo si"
     },
     {
      "id": "s9",

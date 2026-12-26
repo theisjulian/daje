@@ -92,7 +92,7 @@ I volontari hanno pulito le spiagge. | sono state pulite | Le spiagge sono state
 In passato i contadini coltivavano questi campi. | erano coltivati/venivano coltivati | In passato questi campi erano coltivati dai contadini. (Anche: venivano coltivati) | muss: dai contadini | tipp: chi fa l’azione? → da + articolo (da + i → dai)
 Bisogna rispettare le regole. (andare) | vanno rispettate | Le regole vanno rispettate.
 Bisogna spegnere i cellulari. (andare) | vanno spenti | I cellulari vanno spenti.
-In Italia la gente beve molto caffè. (si) | si beve molto caffè | In Italia si beve molto caffè.
+In Italia la gente beve molto caffè. (si) | si beve molto caffè | In Italia si beve molto caffè. | nicht: la gente | tipp: si = la gente, tutti: usa solo si
 Dante scrisse la Divina Commedia. | fu scritta/venne scritta/è stata scritta | La Divina Commedia fu scritta da Dante. (Anche: venne scritta) | muss: da Dante | tipp: chi fa l’azione? → da + nome
 Penso che la scuola organizzi lo scambio. (Penso che lo scambio …) | sia organizzato/venga organizzato | Penso che lo scambio sia organizzato dalla scuola. (Anche: venga organizzato) | muss: dalla scuola | tipp: chi fa l’azione? → da + articolo (da + la → dalla)
 ! Il participio concorda con il soggetto (le spiagge sono state pulite). Nei tempi composti solo essere: è stata inventata. andare + participio = deve / devono essere … || Das Partizip richtet sich nach dem Subjekt. In zusammengesetzten Zeiten nur essere (è stata inventata, nicht mit venire). andare + Partizip = „muss / müssen … werden“.
@@ -294,7 +294,7 @@ Nel suo blog Giulia [esprime] spesso la sua opinione su questi temi.
 %übung mittel | Una mail formale
 ?ergaenzen | Riscrivi la frase in modo formale (con il Lei). Usa le parole tra parentesi. || Schreibe den Satz formell um (mit Lei). Verwende die Wörter in Klammern.
 Voglio sapere quanto costa il corso. (desiderare) | desidererei sapere/desidero sapere | Desidererei sapere quanto costa il corso. (Anche: Desidero sapere …)
-Mi puoi mandare il programma? (potrebbe) | potrebbe mandarmi/mi potrebbe mandare | Potrebbe mandarmi il programma? (Anche: Mi potrebbe mandare il programma?)
+Mi puoi mandare il programma? (potrebbe) | potrebbe mandarmi/mi potrebbe mandare | Potrebbe mandarmi il programma? (Anche: Mi potrebbe mandare il programma?) | nicht: mi potrebbe mandarmi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Grazie per la risposta! (ringraziare) | La ringrazio | La ringrazio per la risposta.
 Rispondimi presto! (attendere, una Sua risposta) | attendo una Sua risposta/attendo una Sua cortese risposta/attendo la Sua risposta | Attendo una Sua risposta.
 Ti scrivo perché cerco un lavoro per l’estate. (un impiego) | Le scrivo perché cerco un impiego/Le scrivo perché sto cercando un impiego/Le scrivo poiché cerco un impiego | Le scrivo perché cerco un impiego per l’estate.

@@ -347,14 +347,14 @@ Lavoro volentieri con {chi*|che|cui} è gentile.
 
 %übung mittel | Le persone che … → Chi …
 ?ergaenzen | Riscrivi la frase con chi. Attenzione al verbo! || Schreibe den Satz mit chi neu. Achte auf das Verb!
-Le persone che studiano imparano. → … | Chi studia impara | Chi studia impara.
-Le persone che lavorano troppo dormono poco. → … | Chi lavora troppo dorme poco | Chi lavora troppo dorme poco.
-Le persone che parlano tre lingue trovano lavoro più facilmente. → … | Chi parla tre lingue trova lavoro più facilmente | Chi parla tre lingue trova lavoro più facilmente.
-Le persone che non hanno esperienza possono fare uno stage. → … | Chi non ha esperienza può fare uno stage | Chi non ha esperienza può fare uno stage.
-Le persone che vogliono lavorare in Italia devono imparare la lingua. → … | Chi vuole lavorare in Italia deve imparare la lingua | Chi vuole lavorare in Italia deve imparare la lingua.
-Le persone che arrivano tardi perdono il treno. → … | Chi arriva tardi perde il treno | Chi arriva tardi perde il treno.
-Le persone che fanno domande capiscono meglio. → … | Chi fa domande capisce meglio | Chi fa domande capisce meglio.
-Le persone che sanno ascoltare hanno molti amici. → … | Chi sa ascoltare ha molti amici | Chi sa ascoltare ha molti amici.
+Le persone che studiano imparano. → … | Chi studia impara | Chi studia impara. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che lavorano troppo dormono poco. → … | Chi lavora troppo dorme poco | Chi lavora troppo dorme poco. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che parlano tre lingue trovano lavoro più facilmente. → … | Chi parla tre lingue trova lavoro più facilmente | Chi parla tre lingue trova lavoro più facilmente. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che non hanno esperienza possono fare uno stage. → … | Chi non ha esperienza può fare uno stage | Chi non ha esperienza può fare uno stage. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che vogliono lavorare in Italia devono imparare la lingua. → … | Chi vuole lavorare in Italia deve imparare la lingua | Chi vuole lavorare in Italia deve imparare la lingua. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che arrivano tardi perdono il treno. → … | Chi arriva tardi perde il treno | Chi arriva tardi perde il treno. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che fanno domande capiscono meglio. → … | Chi fa domande capisce meglio | Chi fa domande capisce meglio. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che sanno ascoltare hanno molti amici. → … | Chi sa ascoltare ha molti amici | Chi sa ascoltare ha molti amici. | nicht: persone | tipp: chi = le persone che: usa solo chi
 ! le persone che + plurale → chi + singolare (tutti e due i verbi!). || le persone che + Plural → chi + Singular (beide Verben!).
 
 %übung mittel | Con chi? Con il collega che …

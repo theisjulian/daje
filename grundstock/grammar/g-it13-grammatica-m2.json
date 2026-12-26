@@ -110,7 +110,11 @@
      "acceptedAnswers": [
       "essendo stanca"
      ],
-     "modelAnswer": "Essendo stanca, Giulia è andata a letto presto."
+     "modelAnswer": "Essendo stanca, Giulia è andata a letto presto.",
+     "reject": [
+      "siccome"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s8",
@@ -118,7 +122,11 @@
      "acceptedAnswers": [
       "pur essendo giovane"
      ],
-     "modelAnswer": "Pur essendo giovane, Davide ha molta esperienza."
+     "modelAnswer": "Pur essendo giovane, Davide ha molta esperienza.",
+     "reject": [
+      "anche se"
+     ],
+     "hint": "il gerundio sostituisce già la congiunzione"
     },
     {
      "id": "s9",
@@ -126,7 +134,12 @@
      "acceptedAnswers": [
       "finita la lezione"
      ],
-     "modelAnswer": "Finita la lezione, siamo andati al bar."
+     "modelAnswer": "Finita la lezione, siamo andati al bar.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     },
     {
      "id": "s10",

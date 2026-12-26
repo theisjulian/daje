@@ -262,3 +262,13 @@ Texte unter derselben Lizenz. Lücken, Zusatzwörter, Worthilfen, Aufgaben und E
 | 202-167 (Kl. 8) | it.wikipedia „Steve Wozniak“, oldid 150343069 (24.04.2026): „Biografia“, „Fondazione di Apple“, „Declino in Apple“ | CC BY-SA 4.0 | ersetzt den eigenen Text „Due compagni, un progetto“ (stand auch in Kl. 9: 137, 145, 168); Funktionswörter (Pronomen, Konnektoren) als Lücken, zwei eigene Zusatzwörter; die „blue box“ der Voce ist bewusst weggelassen |
 | 202-109 (Kl. 9) | it.wikipedia „Piedibus“, oldid 151063880 (09.06.2026): Einleitung, „Storia“, „Caratteristiche“, „Finalità“, „Nome“ | CC BY-SA 4.0 | ersetzt die eigene Nachricht „Il messaggio della responsabile“ (steht weiter in Kl. 8: 110, 111, 116); zehn eigene Leseaufgaben, IDs wie bisher |
 | 202-166 (Kl. 8) | – | eigen | kein Lesetext mehr: zehn kurze eigene Situationen im Kulturzentrum (Modalverben, venire, sapere) statt des Dialogs, der auch in Kl. 9 stand (081, 187); kein echter Dialog im Kl.-8-Profil gefunden |
+
+## Build 45 · Zahl im Maxiprocesso, Datierung Fra Mauro, Sprachfehler Europeana (26.12.2026)
+
+Keine neuen Textquellen; geändert ist die Wiedergabe, jeweils mit Vermerk in der Zitierzeile (Lizenz unverändert CC BY-SA 4.0).
+
+| Paket | Änderung | Grund (abgerufen am 26.12.2026) |
+|---|---|---|
+| g-it11-societa-m1, -s1, g-daje-b1b2-196, it-glossario-legalita | „360 condanne“ → „più di 300 condanne“ | it.wikipedia zum Urteil vom 16.12.1987: „Giovanni Falcone“ (oldid 153850209) 360, „Maxiprocesso di Palermo“ 346 (dazu 114 assolti), „Paolo Borsellino“ 342; das Urteil selbst nicht ausgezählt |
+| g-daje-b1b2-091 | „tra il 1445 e il 1446“ → „verso il 1450“ | Voce „Fra Mauro“ widerspricht sich (Bildunterschrift „1450 ca.“, Register von 1448); Voce „Mappamondo di Fra Mauro“: „databile attorno al 1450“ |
+| g-daje-b1b2-081 | „alla metà dicembre“ → „a metà dicembre“ | Sprachfehler des Originals (Test `rest23`, `BERICHTIGT`) |

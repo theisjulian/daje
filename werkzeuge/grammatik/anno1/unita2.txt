@@ -81,13 +81,13 @@ I miei cugini [hanno] un cane enorme.
 
 %übung mittel | Domande sul profilo
 ?ergaenzen | Rispondi alle domande con una frase completa. || Beantworte die Fragen in ganzen Sätzen.
-Quanti anni hai? (13) – … | Ho tredici anni/Ho 13 anni | Ho tredici anni.
+Quanti anni hai? (13) – … | Ho tredici anni/Ho 13 anni | Ho tredici anni. | nicht: vecchio, vecchia, vecchi | tipp: in italiano basta avere … anni
 Hai fratelli? (sì, un fratello) – … | Sì, ho un fratello | Sì, ho un fratello.
 Avete un animale? (sì, un gatto) – … | abbiamo un gatto | Sì, abbiamo un gatto.
-Quanti anni ha tua sorella? (8) – … | ha otto anni/ha 8 anni | Mia sorella ha otto anni.
+Quanti anni ha tua sorella? (8) – … | ha otto anni/ha 8 anni | Mia sorella ha otto anni. | nicht: vecchio, vecchia, vecchi | tipp: in italiano basta avere … anni
 I tuoi nonni hanno una casa? (sì, al mare) – … | hanno una casa | Sì, hanno una casa al mare.
 Hai un computer? (no) – … | non ho un computer | No, non ho un computer.
-Quanti anni avete? (15) – … | Abbiamo quindici anni/Abbiamo 15 anni | Abbiamo quindici anni.
+Quanti anni avete? (15) – … | Abbiamo quindici anni/Abbiamo 15 anni | Abbiamo quindici anni. | nicht: vecchio, vecchia, vecchi | tipp: in italiano basta avere … anni
 Ha un cane Luca? (sì) – … | ha un cane | Sì, Luca ha un cane.
 ! A «hai» rispondiamo con «ho», a «avete» con «abbiamo». || Auf hai antwortet man mit ho, auf avete mit abbiamo.
 
@@ -239,25 +239,25 @@ Ti {piace*|piacciono} nuotare?
 
 %übung mittel | Domande e risposte
 ?ergaenzen | Rispondi come nell’esempio: Ti piace lo sport? (☺) – Sì, mi piace. || Antworte wie im Beispiel.
-Ti piace la scuola? (☺) – … | mi piace | Sì, mi piace.
-Ti piacciono i compiti? (☹) – … | non mi piacciono | No, non mi piacciono.
-Ti piace cantare? (☺) – … | mi piace | Sì, mi piace.
-Ti piacciono i cani? (☺) – … | mi piacciono | Sì, mi piacciono.
-Ti piace il calcio? (☹) – … | non mi piace | No, non mi piace.
-Ti piacciono le lingue? (☺) – … | mi piacciono | Sì, mi piacciono.
-Ti piace la pizza ai funghi? (☹) – … | non mi piace | No, non mi piace.
-Ti piacciono i videogiochi? (☺) – … | mi piacciono | Sì, mi piacciono.
+Ti piace la scuola? (☺) – … | mi piace | Sì, mi piace. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+Ti piacciono i compiti? (☹) – … | non mi piacciono | No, non mi piacciono. | nicht: a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+Ti piace cantare? (☺) – … | mi piace | Sì, mi piace. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+Ti piacciono i cani? (☺) – … | mi piacciono | Sì, mi piacciono. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+Ti piace il calcio? (☹) – … | non mi piace | No, non mi piace. | nicht: a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+Ti piacciono le lingue? (☺) – … | mi piacciono | Sì, mi piacciono. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+Ti piace la pizza ai funghi? (☹) – … | non mi piace | No, non mi piace. | nicht: a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+Ti piacciono i videogiochi? (☺) – … | mi piacciono | Sì, mi piacciono. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
 
 %übung mittel | Frasi da costruire
 ?ergaenzen | Forma la frase con mi piace / mi piacciono. || Bilde den Satz mit mi piace / mi piacciono.
-(☺ la musica) | Mi piace la musica | Mi piace la musica.
-(☹ i compiti) | Non mi piacciono i compiti | Non mi piacciono i compiti.
-(☺ ballare) | Mi piace ballare | Mi piace ballare.
-(☺ le vacanze) | Mi piacciono le vacanze | Mi piacciono le vacanze.
-(☹ il freddo) | Non mi piace il freddo | Non mi piace il freddo.
-(☺ i gatti) | Mi piacciono i gatti | Mi piacciono i gatti.
-(☹ alzarmi presto) | Non mi piace alzarmi presto | Non mi piace alzarmi presto.
-(☺ la mia camera) | Mi piace la mia camera | Mi piace la mia camera.
+(☺ la musica) | Mi piace la musica | Mi piace la musica. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+(☹ i compiti) | Non mi piacciono i compiti | Non mi piacciono i compiti. | nicht: a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+(☺ ballare) | Mi piace ballare | Mi piace ballare. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+(☺ le vacanze) | Mi piacciono le vacanze | Mi piacciono le vacanze. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+(☹ il freddo) | Non mi piace il freddo | Non mi piace il freddo. | nicht: a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+(☺ i gatti) | Mi piacciono i gatti | Mi piacciono i gatti. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+(☹ alzarmi presto) | Non mi piace alzarmi presto | Non mi piace alzarmi presto. | nicht: a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+(☺ la mia camera) | Mi piace la mia camera | Mi piace la mia camera. | nicht: a me mi, io mi | tipp: mi piace o a me piace: non tutti e due, e senza io
 
 %übung schwer | Mi piace – non mi piace
 ?frei | Che cosa ti piace e che cosa no? Scrivi due frasi per ogni forma: mi piace, mi piacciono, non mi piace, non mi piacciono. || Was magst du, was nicht? Schreibe je zwei Sätze.
@@ -284,14 +284,14 @@ Non mi [piace=>piacciono] i cani grandi.
 
 %übung schwer | Gusti diversi
 ?ergaenzen | Scrivi una frase con «ma», come nell’esempio: il mare (☺) e la montagna (☹) → Mi piace il mare, ma non mi piace la montagna. || Schreibe einen Satz mit „ma“ wie im Beispiel: Mi piace il mare, ma non mi piace la montagna.
-la pizza (☺) e il pesce (☹) | Mi piace la pizza, ma non mi piace il pesce | Mi piace la pizza, ma non mi piace il pesce.
-i gatti (☺) e i cani (☹) | Mi piacciono i gatti, ma non mi piacciono i cani | Mi piacciono i gatti, ma non mi piacciono i cani.
-nuotare (☺) e correre (☹) | Mi piace nuotare, ma non mi piace correre | Mi piace nuotare, ma non mi piace correre.
-la storia (☺) e le scienze (☹) | Mi piace la storia, ma non mi piacciono le scienze | Mi piace la storia, ma non mi piacciono le scienze.
-le vacanze (☺) e i compiti (☹) | Mi piacciono le vacanze, ma non mi piacciono i compiti | Mi piacciono le vacanze, ma non mi piacciono i compiti.
-il rock (☺) e il rap (☹) | Mi piace il rock, ma non mi piace il rap | Mi piace il rock, ma non mi piace il rap.
-le fragole (☺) e le banane (☹) | Mi piacciono le fragole, ma non mi piacciono le banane | Mi piacciono le fragole, ma non mi piacciono le banane.
-ballare (☺) e cantare (☹) | Mi piace ballare, ma non mi piace cantare | Mi piace ballare, ma non mi piace cantare.
+la pizza (☺) e il pesce (☹) | Mi piace la pizza, ma non mi piace il pesce | Mi piace la pizza, ma non mi piace il pesce. | nicht: a me mi, io mi, a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+i gatti (☺) e i cani (☹) | Mi piacciono i gatti, ma non mi piacciono i cani | Mi piacciono i gatti, ma non mi piacciono i cani. | nicht: a me mi, io mi, a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+nuotare (☺) e correre (☹) | Mi piace nuotare, ma non mi piace correre | Mi piace nuotare, ma non mi piace correre. | nicht: a me mi, io mi, a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+la storia (☺) e le scienze (☹) | Mi piace la storia, ma non mi piacciono le scienze | Mi piace la storia, ma non mi piacciono le scienze. | nicht: a me mi, io mi, a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+le vacanze (☺) e i compiti (☹) | Mi piacciono le vacanze, ma non mi piacciono i compiti | Mi piacciono le vacanze, ma non mi piacciono i compiti. | nicht: a me mi, io mi, a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+il rock (☺) e il rap (☹) | Mi piace il rock, ma non mi piace il rap | Mi piace il rock, ma non mi piace il rap. | nicht: a me mi, io mi, a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+le fragole (☺) e le banane (☹) | Mi piacciono le fragole, ma non mi piacciono le banane | Mi piacciono le fragole, ma non mi piacciono le banane. | nicht: a me mi, io mi, a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
+ballare (☺) e cantare (☹) | Mi piace ballare, ma non mi piace cantare | Mi piace ballare, ma non mi piace cantare. | nicht: a me mi, io mi, a me non mi, io non mi | tipp: mi piace o a me piace: non tutti e due, e senza io
 ! Ogni parte della frase ha la sua forma. || Jeder Satzteil hat seine eigene Form.
 
 @thema questo | 2 · La mia camera | Parte A | Questo, questa, questi, queste | 3
@@ -834,10 +834,10 @@ L’aggettivo cambia come il nome (genere e numero):
 | -e | grande | grande | grandi | grandi |
 
 **Posizione:** di solito **dopo** il nome: _un libro **interessante**, una camera **grande**._ Alcuni aggettivi brevi e frequenti stanno spesso prima: _un **bel** posto, un **piccolo** problema._
-**Attenzione:** _ultimo_ sta sempre prima: _l’ultima novità._
+**Attenzione:** _ultimo_ sta quasi sempre prima: _l’ultima novità._
 #regel-de
 Adjektive richten sich nach dem Nomen (Geschlecht und Zahl): nuovo, nuova, nuovi, nuove · grande, grandi.
-**Stellung:** meist **nach** dem Nomen: _un libro interessante._ Einige kurze, häufige Adjektive oft davor: _un bel posto, un piccolo problema._ _ultimo_ steht immer vorn.
+**Stellung:** meist **nach** dem Nomen: _un libro interessante._ Einige kurze, häufige Adjektive oft davor: _un bel posto, un piccolo problema._ _ultimo_ steht fast immer davor.
 
 %übung leicht | Quale desinenza?
 ?auswahl | Scegli la forma giusta. || Wähle die passende Form.

@@ -58,7 +58,12 @@
      "acceptedAnswers": [
       "Finita la lezione"
      ],
-     "modelAnswer": "Finita la lezione, siamo andati al bar."
+     "modelAnswer": "Finita la lezione, siamo andati al bar.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     },
     {
      "id": "s2",
@@ -66,7 +71,12 @@
      "acceptedAnswers": [
       "Arrivati a casa"
      ],
-     "modelAnswer": "Arrivati a casa, abbiamo cenato."
+     "modelAnswer": "Arrivati a casa, abbiamo cenato.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     },
     {
      "id": "s3",
@@ -74,7 +84,12 @@
      "acceptedAnswers": [
       "Letto il libro"
      ],
-     "modelAnswer": "Letto il libro, Sara l’ha prestato a un’amica."
+     "modelAnswer": "Letto il libro, Sara l’ha prestato a un’amica.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     },
     {
      "id": "s4",
@@ -82,7 +97,12 @@
      "acceptedAnswers": [
       "Finiti gli esami"
      ],
-     "modelAnswer": "Finiti gli esami, gli studenti hanno fatto una festa."
+     "modelAnswer": "Finiti gli esami, gli studenti hanno fatto una festa.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     },
     {
      "id": "s5",
@@ -90,7 +110,12 @@
      "acceptedAnswers": [
       "Tornata dall’Italia"
      ],
-     "modelAnswer": "Tornata dall’Italia, Giulia ha cominciato un corso di cucina."
+     "modelAnswer": "Tornata dall’Italia, Giulia ha cominciato un corso di cucina.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     },
     {
      "id": "s6",
@@ -98,7 +123,12 @@
      "acceptedAnswers": [
       "Chiusa la porta"
      ],
-     "modelAnswer": "Chiusa la porta, Marco è sceso in strada."
+     "modelAnswer": "Chiusa la porta, Marco è sceso in strada.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     },
     {
      "id": "s7",
@@ -106,7 +136,12 @@
      "acceptedAnswers": [
       "Passate le vacanze"
      ],
-     "modelAnswer": "Passate le vacanze, è ricominciata la scuola."
+     "modelAnswer": "Passate le vacanze, è ricominciata la scuola.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     },
     {
      "id": "s8",
@@ -114,7 +149,12 @@
      "acceptedAnswers": [
       "Usciti dal cinema"
      ],
-     "modelAnswer": "Usciti dal cinema, i ragazzi hanno discusso del film."
+     "modelAnswer": "Usciti dal cinema, i ragazzi hanno discusso del film.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     },
     {
      "id": "s9",
@@ -122,7 +162,12 @@
      "acceptedAnswers": [
       "Fatti i compiti"
      ],
-     "modelAnswer": "Fatti i compiti, Luca ha guardato una serie."
+     "modelAnswer": "Fatti i compiti, Luca ha guardato una serie.",
+     "reject": [
+      "dopo",
+      "quando"
+     ],
+     "hint": "comincia con il participio: senza dopo o quando"
     }
    ]
   }

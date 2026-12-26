@@ -60,7 +60,14 @@
       "aver fatto i compiti",
       "avere fatto i compiti"
      ],
-     "modelAnswer": "Dopo aver fatto i compiti, esco."
+     "modelAnswer": "Dopo aver fatto i compiti, esco.",
+     "reject": [
+      "di aver",
+      "di avere",
+      "che aver",
+      "che avere"
+     ],
+     "hint": "dopo + infinito: senza di o che"
     },
     {
      "id": "s2",
@@ -68,7 +75,12 @@
      "acceptedAnswers": [
       "essere arrivata a casa"
      ],
-     "modelAnswer": "Dopo essere arrivata a casa, Sara ha cenato."
+     "modelAnswer": "Dopo essere arrivata a casa, Sara ha cenato.",
+     "reject": [
+      "di essere",
+      "che essere"
+     ],
+     "hint": "dopo + infinito: senza di o che"
     },
     {
      "id": "s3",
@@ -77,7 +89,14 @@
       "aver provato la canzone",
       "avere provato la canzone"
      ],
-     "modelAnswer": "Dopo aver provato la canzone, i ragazzi l’hanno registrata."
+     "modelAnswer": "Dopo aver provato la canzone, i ragazzi l’hanno registrata.",
+     "reject": [
+      "di aver",
+      "di avere",
+      "che aver",
+      "che avere"
+     ],
+     "hint": "dopo + infinito: senza di o che"
     },
     {
      "id": "s4",
@@ -86,7 +105,14 @@
       "aver letto il messaggio",
       "avere letto il messaggio"
      ],
-     "modelAnswer": "Dopo aver letto il messaggio, l’ho cancellato."
+     "modelAnswer": "Dopo aver letto il messaggio, l’ho cancellato.",
+     "reject": [
+      "di aver",
+      "di avere",
+      "che aver",
+      "che avere"
+     ],
+     "hint": "dopo + infinito: senza di o che"
     },
     {
      "id": "s5",
@@ -94,7 +120,12 @@
      "acceptedAnswers": [
       "essere usciti"
      ],
-     "modelAnswer": "Dopo essere usciti, Luca e Davide hanno chiamato Matteo."
+     "modelAnswer": "Dopo essere usciti, Luca e Davide hanno chiamato Matteo.",
+     "reject": [
+      "di essere",
+      "che essere"
+     ],
+     "hint": "dopo + infinito: senza di o che"
     },
     {
      "id": "s6",
@@ -102,7 +133,12 @@
      "acceptedAnswers": [
       "essere tornate da scuola"
      ],
-     "modelAnswer": "Dopo essere tornate da scuola, Giulia e Chiara hanno mangiato."
+     "modelAnswer": "Dopo essere tornate da scuola, Giulia e Chiara hanno mangiato.",
+     "reject": [
+      "di essere",
+      "che essere"
+     ],
+     "hint": "dopo + infinito: senza di o che"
     }
    ]
   },

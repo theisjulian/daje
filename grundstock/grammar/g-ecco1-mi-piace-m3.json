@@ -57,7 +57,12 @@
      "acceptedAnswers": [
       "mi piace"
      ],
-     "modelAnswer": "Sì, mi piace."
+     "modelAnswer": "Sì, mi piace.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s2",
@@ -65,7 +70,12 @@
      "acceptedAnswers": [
       "non mi piacciono"
      ],
-     "modelAnswer": "No, non mi piacciono."
+     "modelAnswer": "No, non mi piacciono.",
+     "reject": [
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s3",
@@ -73,7 +83,12 @@
      "acceptedAnswers": [
       "mi piace"
      ],
-     "modelAnswer": "Sì, mi piace."
+     "modelAnswer": "Sì, mi piace.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s4",
@@ -81,7 +96,12 @@
      "acceptedAnswers": [
       "mi piacciono"
      ],
-     "modelAnswer": "Sì, mi piacciono."
+     "modelAnswer": "Sì, mi piacciono.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s5",
@@ -89,7 +109,12 @@
      "acceptedAnswers": [
       "non mi piace"
      ],
-     "modelAnswer": "No, non mi piace."
+     "modelAnswer": "No, non mi piace.",
+     "reject": [
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s6",
@@ -97,7 +122,12 @@
      "acceptedAnswers": [
       "mi piacciono"
      ],
-     "modelAnswer": "Sì, mi piacciono."
+     "modelAnswer": "Sì, mi piacciono.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s7",
@@ -105,7 +135,12 @@
      "acceptedAnswers": [
       "non mi piace"
      ],
-     "modelAnswer": "No, non mi piace."
+     "modelAnswer": "No, non mi piace.",
+     "reject": [
+      "a me non mi",
+      "io non mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     },
     {
      "id": "s8",
@@ -113,7 +148,12 @@
      "acceptedAnswers": [
       "mi piacciono"
      ],
-     "modelAnswer": "Sì, mi piacciono."
+     "modelAnswer": "Sì, mi piacciono.",
+     "reject": [
+      "a me mi",
+      "io mi"
+     ],
+     "hint": "mi piace o a me piace: non tutti e due, e senza io"
     }
    ]
   }

@@ -59,7 +59,11 @@
      "acceptedAnswers": [
       "Chi studia impara"
      ],
-     "modelAnswer": "Chi studia impara."
+     "modelAnswer": "Chi studia impara.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s2",
@@ -67,7 +71,11 @@
      "acceptedAnswers": [
       "Chi lavora troppo dorme poco"
      ],
-     "modelAnswer": "Chi lavora troppo dorme poco."
+     "modelAnswer": "Chi lavora troppo dorme poco.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s3",
@@ -75,7 +83,11 @@
      "acceptedAnswers": [
       "Chi parla tre lingue trova lavoro più facilmente"
      ],
-     "modelAnswer": "Chi parla tre lingue trova lavoro più facilmente."
+     "modelAnswer": "Chi parla tre lingue trova lavoro più facilmente.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s4",
@@ -83,7 +95,11 @@
      "acceptedAnswers": [
       "Chi non ha esperienza può fare uno stage"
      ],
-     "modelAnswer": "Chi non ha esperienza può fare uno stage."
+     "modelAnswer": "Chi non ha esperienza può fare uno stage.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s5",
@@ -91,7 +107,11 @@
      "acceptedAnswers": [
       "Chi vuole lavorare in Italia deve imparare la lingua"
      ],
-     "modelAnswer": "Chi vuole lavorare in Italia deve imparare la lingua."
+     "modelAnswer": "Chi vuole lavorare in Italia deve imparare la lingua.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s6",
@@ -99,7 +119,11 @@
      "acceptedAnswers": [
       "Chi arriva tardi perde il treno"
      ],
-     "modelAnswer": "Chi arriva tardi perde il treno."
+     "modelAnswer": "Chi arriva tardi perde il treno.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s7",
@@ -107,7 +131,11 @@
      "acceptedAnswers": [
       "Chi fa domande capisce meglio"
      ],
-     "modelAnswer": "Chi fa domande capisce meglio."
+     "modelAnswer": "Chi fa domande capisce meglio.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     },
     {
      "id": "s8",
@@ -115,7 +143,11 @@
      "acceptedAnswers": [
       "Chi sa ascoltare ha molti amici"
      ],
-     "modelAnswer": "Chi sa ascoltare ha molti amici."
+     "modelAnswer": "Chi sa ascoltare ha molti amici.",
+     "reject": [
+      "persone"
+     ],
+     "hint": "chi = le persone che: usa solo chi"
     }
    ]
   }

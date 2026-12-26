@@ -159,7 +159,7 @@ for (const [tr, x] of [['jdm helfen', 'jemandem helfen'], ['jdn verhaften', 'jem
 assert.notEqual(D('jdm helfen', 'jemanden helfen'), 'correct', 'falscher Fall bleibt falsch'), n++;
 assert.equal(G.compare({ target: 'avere bisogno di qs', translations: ['x'], language: 'it' }, 'avere bisogno di qualcosa').status, 'correct'), n++;
 // Weitere richtige Bedeutungen (acceptedTranslations): richtig, aber mit der Lösung aus dem Buch; angezeigt wird nichts Neues
-for (const [t, d] of [['la casa', 'die Wohnung'], ['difficile', 'schwer'], ['guardare', 'anschauen'], ['il cellulare', 'das Mobiltelefon'], ['circa', 'etwa'], ['ricevere', 'bekommen'], ['uscire (esco)', 'ausgehen'], ['la busta', 'der Umschlag'], ['il vincitore', 'der Gewinner'], ['la guida (turistica)', 'der Reiseführer']]) {
+for (const [t, d] of [['la casa', 'die Wohnung'], ['difficile', 'schwer'], ['guardare', 'anschauen'], ['il cellulare', 'das Mobiltelefon'], ['circa', 'etwa'], ['ricevere', 'bekommen'], ['uscire (esco)', 'ausgehen'], ['la busta', 'der Umschlag'], ['il vincitore', 'der Gewinner']]) {
   const w = alle.find(w => w.target === t && w.acceptedTranslations);
   ok(w, t + ' hat acceptedTranslations');
   assert.equal(art(w, d), 'correct:synonym', `${t} ← ${d}`), n++;

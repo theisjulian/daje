@@ -586,6 +586,7 @@
     if (!bar.dataset.b36) {
       bar.dataset.b36 = '1';
       new MutationObserver(() => !ordnet && ordnen(bar)).observe(bar, { childList: true, subtree: true });
+      if (typeof ResizeObserver === 'function') new ResizeObserver(() => titelPlatz()).observe(bar);
     }
     ordnen(bar);
     const x = aufgabe();
@@ -672,7 +673,24 @@
       t = tasks.firstElementChild;
     }
     if (t.textContent !== text) t.textContent = text;
+    titelPlatz();
   }
+  /* Build 43 (L41-14): Die Leiste wächst beim Vergleichen („k / n“, „Alle zeigen“). Die Titelzeile hält rechts genau so viel
+     Platz frei, wie die Leiste gerade breit ist, und kürzt mit „…“ statt darunter zu verschwinden. */
+  function titelPlatz() {
+    const t = main.querySelector('.l-tasks > .bm-titel');
+    if (!t || !beam()) return;
+    const bar = document.querySelector('.beamer-bar');
+    const br = bar && bar.getClientRects().length ? bar.getBoundingClientRect() : null;
+    const p = t.parentElement.getBoundingClientRect();
+    const z = t.parentElement.offsetWidth ? p.width / t.parentElement.offsetWidth : 1;
+    const frei = br ? Math.round((br.left - 16 - p.left) / (z || 1)) : 0;
+    // Hochkant liegt die Leiste über fast der ganzen Breite: dann springt die Titelzeile unter die Leiste (bmZurAufgabe)
+    const w = br && frei > 240 && frei * z < p.width ? frei + 'px' : '';
+    if (t.style.maxWidth !== w) t.style.maxWidth = w;
+  }
+  window.bmTitelPlatz = titelPlatz; // Tests
+  addEventListener('resize', () => requestAnimationFrame(titelPlatz));
   if (typeof window.bmZurAufgabe === 'function') {
     const base = window.bmZurAufgabe;
     window.bmZurAufgabe = function () {

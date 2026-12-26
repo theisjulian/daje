@@ -204,13 +204,13 @@ E questa è (io) [mia] cugina Sofia con (di Sofia) [sua] madre.
 
 %übung mittel | Intervista sulla famiglia
 ?ergaenzen | Rispondi con una frase completa e il possessivo giusto. || Antworte in ganzen Sätzen mit dem passenden Possessivbegleiter.
-Come si chiama tua madre? (Laura) – … | Mia madre si chiama Laura | Mia madre si chiama Laura.
+Come si chiama tua madre? (Laura) – … | Mia madre si chiama Laura | Mia madre si chiama Laura. | nicht: la mia madre | tipp: con mio, tua, nostro … + un solo parente: senza articolo
 Dove abitano i tuoi nonni? (a Roma) – … | I miei nonni abitano a Roma | I miei nonni abitano a Roma.
-Quanti anni ha tuo fratello? (12) – … | Mio fratello ha dodici anni/Mio fratello ha 12 anni | Mio fratello ha dodici anni.
+Quanti anni ha tuo fratello? (12) – … | Mio fratello ha dodici anni/Mio fratello ha 12 anni | Mio fratello ha dodici anni. | nicht: il mio fratello | tipp: con mio, tua, nostro … + un solo parente: senza articolo
 Com’è la tua famiglia? (grande) – … | La mia famiglia è grande | La mia famiglia è grande.
-Che lavoro fa vostro padre? (medico) – … | Nostro padre è medico/Nostro padre è un medico/Nostro padre fa il medico | Nostro padre è medico.
+Che lavoro fa vostro padre? (medico) – … | Nostro padre è medico/Nostro padre è un medico/Nostro padre fa il medico | Nostro padre è medico. | nicht: il nostro padre | tipp: con mio, tua, nostro … + un solo parente: senza articolo
 Come si chiamano le tue sorelle? (Ada e Bea) – … | Le mie sorelle si chiamano Ada e Bea | Le mie sorelle si chiamano Ada e Bea.
-Dove abita tua zia? (a Bari) – … | Mia zia abita a Bari | Mia zia abita a Bari.
+Dove abita tua zia? (a Bari) – … | Mia zia abita a Bari | Mia zia abita a Bari. | nicht: la mia zia | tipp: con mio, tua, nostro … + un solo parente: senza articolo
 Com’è il tuo papà? (simpatico) – … | Il mio papà è simpatico/Mio papà è simpatico | Il mio papà è simpatico.
 
 %übung schwer | Trova gli errori

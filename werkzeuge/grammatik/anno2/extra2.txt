@@ -354,14 +354,14 @@ Alla fine facciamo [delle] foto e a mezzanotte mangiamo [degli] spaghetti!
 
 %übung mittel | No, non ho …
 ?ergaenzen | Rispondi di no e ripeti il nome. Attenzione: dopo «non» niente partitivo! || Antworte mit Nein und wiederhole das Nomen. Achtung: Nach „non“ steht kein Teilungsartikel!
-Hai dei soldi? – No, … | non ho soldi/non ne ho | No, non ho soldi.
-Mangi della carne? – No, … | non mangio carne/non ne mangio | No, non mangio carne.
-Avete dei biglietti? – No, … | non abbiamo biglietti/non ne abbiamo | No, non abbiamo biglietti.
-C’è del pane? – No, … | non c’è pane/non ce n’è | No, non c’è pane.
-Bevi del caffè? – No, … | non bevo caffè/non ne bevo | No, non bevo caffè.
-Ci sono delle sedie libere? – No, … | non ci sono sedie libere/non ce ne sono | No, non ci sono sedie libere.
-Hai degli amici a Milano? – No, … | non ho amici a Milano/non ne ho | No, non ho amici a Milano.
-Compri dell’acqua? – No, … | non compro acqua/non ne compro | No, non compro acqua.
+Hai dei soldi? – No, … | non ho soldi/non ne ho | No, non ho soldi. | nicht: ne ho soldi, ne ho dei soldi | tipp: ne o il nome, non tutti e due
+Mangi della carne? – No, … | non mangio carne/non ne mangio | No, non mangio carne. | nicht: ne mangio carne, ne mangio della carne | tipp: ne o il nome, non tutti e due
+Avete dei biglietti? – No, … | non abbiamo biglietti/non ne abbiamo | No, non abbiamo biglietti. | nicht: ne abbiamo biglietti, ne abbiamo dei biglietti | tipp: ne o il nome, non tutti e due
+C’è del pane? – No, … | non c’è pane/non ce n’è | No, non c’è pane. | nicht: ce n’è pane, ce n’è del pane | tipp: ne o il nome, non tutti e due
+Bevi del caffè? – No, … | non bevo caffè/non ne bevo | No, non bevo caffè. | nicht: ne bevo caffè, ne bevo del caffè | tipp: ne o il nome, non tutti e due
+Ci sono delle sedie libere? – No, … | non ci sono sedie libere/non ce ne sono | No, non ci sono sedie libere. | nicht: ce ne sono sedie, ce ne sono delle sedie | tipp: ne o il nome, non tutti e due
+Hai degli amici a Milano? – No, … | non ho amici a Milano/non ne ho | No, non ho amici a Milano. | nicht: ne ho amici, ne ho degli amici | tipp: ne o il nome, non tutti e due
+Compri dell’acqua? – No, … | non compro acqua/non ne compro | No, non compro acqua. | nicht: ne compro acqua, ne compro dell’acqua | tipp: ne o il nome, non tutti e due
 ! Hai dei soldi? – No, non ho soldi. (senza partitivo) || Hai dei soldi? – No, non ho soldi. (ohne Teilungsartikel; deutsch: „kein Geld“)
 
 %übung mittel | Tre modi per dire «einige»

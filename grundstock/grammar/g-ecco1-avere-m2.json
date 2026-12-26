@@ -60,7 +60,13 @@
       "Ho tredici anni",
       "Ho 13 anni"
      ],
-     "modelAnswer": "Ho tredici anni."
+     "modelAnswer": "Ho tredici anni.",
+     "reject": [
+      "vecchio",
+      "vecchia",
+      "vecchi"
+     ],
+     "hint": "in italiano basta avere … anni"
     },
     {
      "id": "s2",
@@ -85,7 +91,13 @@
       "ha otto anni",
       "ha 8 anni"
      ],
-     "modelAnswer": "Mia sorella ha otto anni."
+     "modelAnswer": "Mia sorella ha otto anni.",
+     "reject": [
+      "vecchio",
+      "vecchia",
+      "vecchi"
+     ],
+     "hint": "in italiano basta avere … anni"
     },
     {
      "id": "s5",
@@ -110,7 +122,13 @@
       "Abbiamo quindici anni",
       "Abbiamo 15 anni"
      ],
-     "modelAnswer": "Abbiamo quindici anni."
+     "modelAnswer": "Abbiamo quindici anni.",
+     "reject": [
+      "vecchio",
+      "vecchia",
+      "vecchi"
+     ],
+     "hint": "in italiano basta avere … anni"
     },
     {
      "id": "s8",

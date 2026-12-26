@@ -17,6 +17,8 @@ Aufruf im Repo-Wurzelverzeichnis:
                                 Lehrkraft-Start, Mappe-Fußleiste, Word-Export,
                                 nachpruefung40.e2e.cjs: Build 40 – Tastatur/Presenter/Vollbild am Beamer, Sätze ergänzen,
                                 Ordnen als Satz, Leiste am iPad, Verlauf, Druck Ordnen,
+                                vorbereitung43.e2e.cjs: Build 43 – Suche, Wortschatztest, Teilen, Aufgabenlink mit Stufen,
+                                Sitzung am Beamer,
                                 lernweg42.e2e.cjs: Build 42 – Wertung im Wortschatz, nächster Schritt, Fehler wiederholen,
                                 Rückweg an die alte Stelle, Suche „Lektion 3“)
 Für den Browser-Test einen vorhandenen Chromium über CHROMIUM_PATH angeben, falls die
@@ -55,6 +57,7 @@ if '--browser' in sys.argv:
     subprocess.run(['node', 'tests/darstellung37.e2e.cjs'], cwd=src, check=True, env=env)
     subprocess.run(['node', 'tests/nacharbeit39.e2e.cjs'], cwd=src, check=True, env=env)
     subprocess.run(['node', 'tests/nachpruefung40.e2e.cjs'], cwd=src, check=True, env=env)
+    subprocess.run(['node', 'tests/vorbereitung43.e2e.cjs'], cwd=src, check=True, env=env)
     subprocess.run(['node', 'tests/lernweg42.e2e.cjs'], cwd=src, check=True, env=env)
 else:
     print('Browser-Test übersprungen (mit  python3 pruefen.py --browser  einschalten; braucht Playwright).')

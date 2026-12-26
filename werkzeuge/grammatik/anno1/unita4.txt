@@ -437,6 +437,7 @@ _andare, venire, arrivare, partire, tornare, uscire, entrare, cadere, rimanere, 
 Il participio cambia come un aggettivo (**soggetto**):
 - _Marco è andat**o**._ · _Giulia è andat**a**._
 - _I ragazzi sono andat**i**._ · _Le ragazze sono andat**e**._
+**Attenzione:** _camminare, viaggiare, ballare, nuotare_ vogliono **avere**: _**Ho** camminato molto._
 
 **Participi irregolari:**
 | fare → fatto | prendere → preso | perdere → perso |
@@ -445,6 +446,7 @@ Il participio cambia come un aggettivo (**soggetto**):
 | essere → stato | vincere → vinto | ridere → riso |
 #regel-de
 Mit **essere** bilden das passato prossimo vor allem Verben der **Bewegung** und **Veränderung** sowie rimanere, stare, essere. Das Partizip richtet sich dann nach dem **Subjekt** (-o, -a, -i, -e): _Marco è andato, Giulia è andata, i ragazzi sono andati, le ragazze sono andate._
+**Achtung, anders als im Deutschen:** _camminare, viaggiare, ballare, nuotare_ bilden es mit **avere**: _Ho camminato molto._ (Ich bin viel gelaufen.)
 Unregelmäßige Partizipien: fatto, preso, perso, visto, rimasto, deciso, letto, scritto, venuto, stato, vinto, riso.
 
 %übung leicht | Avere o essere?
@@ -678,7 +680,7 @@ Non avete {ancora*|già} finito?
 
 %übung mittel | Rispondi
 ?ergaenzen | Rispondi con già (sì) o non … ancora (no). || Antworte mit già (sì) oder non … ancora (no).
-Hai fatto i compiti? (sì) – Sì, … | ho già fatto i compiti/li ho già fatti | Sì, ho già fatto i compiti.
+Hai fatto i compiti? (sì) – Sì, … | ho già fatto i compiti/li ho già fatti | Sì, ho già fatto i compiti. | nicht: li ho già fatto | tipp: con li il participio cambia: li ho già fatti
 Hai visto il film? (no) – No, … | non ho ancora visto il film/non l’ho ancora visto | No, non ho ancora visto il film.
 Marco è tornato? (sì) – Sì, … | è già tornato | Sì, Marco è già tornato.
 Avete mangiato? (no) – No, … | non abbiamo ancora mangiato | No, non abbiamo ancora mangiato.
@@ -738,7 +740,7 @@ Non hai [già=>ancora] telefonato? Telefona adesso!
 (le ragazze / arrivare ✗) | Le ragazze non sono ancora arrivate | Le ragazze non sono ancora arrivate.
 (tu / leggere il libro? ✓) | Hai già letto il libro | Hai già letto il libro?
 (voi / finire ✗) | Non avete ancora finito | Non avete ancora finito.
-(mia madre / partire ✓) | Mia madre è già partita | Mia madre è già partita.
+(mia madre / partire ✓) | Mia madre è già partita | Mia madre è già partita. | nicht: la mia madre | tipp: un solo parente: senza articolo
 (io / scrivere la mail ✗) | Non ho ancora scritto la mail | Non ho ancora scritto la mail.
 
 @mehr gia-ancora

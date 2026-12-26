@@ -81,7 +81,11 @@
      "acceptedAnswers": [
       "Mia sorella si veste in fretta"
      ],
-     "modelAnswer": "Mia sorella si veste in fretta."
+     "modelAnswer": "Mia sorella si veste in fretta.",
+     "reject": [
+      "la mia sorella"
+     ],
+     "hint": "un solo parente: senza articolo"
     },
     {
      "id": "s4",

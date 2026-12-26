@@ -345,11 +345,11 @@ Mamma, {potresti*|potrebbe|potrei} darmi due euro?
 ?ergaenzen | Trasforma in una domanda gentile con potresti / potrebbe. || Mach eine höfliche Frage daraus.
 Chiudi la porta! (tu) | Potresti chiudere la porta | Potresti chiudere la porta?
 Ripeta! (Lei) | Potrebbe ripetere | Potrebbe ripetere?
-Aiutami! (tu) | Potresti aiutarmi/Mi potresti aiutare | Potresti aiutarmi?
+Aiutami! (tu) | Potresti aiutarmi/Mi potresti aiutare | Potresti aiutarmi? | nicht: mi potresti aiutarmi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Parli più piano! (Lei) | Potrebbe parlare più piano | Potrebbe parlare più piano?
 Spegni la musica! (tu) | Potresti spegnere la musica | Potresti spegnere la musica?
-Mi dica l’ora! (Lei) | Potrebbe dirmi l’ora/Mi potrebbe dire l’ora | Potrebbe dirmi l’ora?
-Prestami il libro! (tu) | Potresti prestarmi il libro/Mi potresti prestare il libro | Potresti prestarmi il libro?
+Mi dica l’ora! (Lei) | Potrebbe dirmi l’ora/Mi potrebbe dire l’ora | Potrebbe dirmi l’ora? | nicht: mi potrebbe dirmi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Prestami il libro! (tu) | Potresti prestarmi il libro/Mi potresti prestare il libro | Potresti prestarmi il libro? | nicht: mi potresti prestarmi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Apra la finestra! (Lei) | Potrebbe aprire la finestra | Potrebbe aprire la finestra?
 ! potresti + infinito (tu) · potrebbe + infinito (Lei). || potresti / potrebbe + Infinitiv.
 
@@ -403,12 +403,12 @@ Zeilen: 6
 #regel
 Con l’**imperativo** (tu, noi, voi) il pronome va **attaccato** al verbo:
 - _Compra**lo**!_ · _Chiama**mi**!_ · _Scrivete**le**!_
-Con **da’, di’, fa’, sta’, va’** la consonante del pronome **raddoppia**:
+Con **da’, di’, fa’, sta’, va’** la consonante del pronome **raddoppia** (ma non con **gli**: _digli, dagli_):
 - _di’ + mi → **dimmi**_ · _fa’ + lo → **fallo**_ · _da’ + mi → **dammi**_
 Con il **negativo** (tu): _**Non** lo comprare!_ o _Non comprar**lo**!_
 #regel-de
 Beim **Imperativ** (tu, noi, voi) hängt das Pronomen **am Verb**: _Compralo! Chiamami!_
-Bei da’, di’, fa’, sta’, va’ verdoppelt sich der Anlaut: **dimmi, fallo, dammi**.
+Bei da’, di’, fa’, sta’, va’ verdoppelt sich der Anlaut: **dimmi, fallo, dammi** (nur bei **gli** nicht: _digli, dagli_).
 Verneint (tu): _Non lo comprare!_ oder _Non comprarlo!_
 
 %übung leicht | Che cosa vuol dire?
@@ -634,10 +634,11 @@ Per dire **molto** + aggettivo usiamo **-issimo**:
 | facile → **facilissimo** | molto facile |
 | lungo → **lunghissimo** | molto lungo |
 **-issimo** concorda: _una pizza buon**issima**, due ragazzi simpatic**issimi**._
+Attenzione a -co: guarda il plurale: _bianchi → bian**ch**issimo_, ma _simpatici → simpati**c**issimo_.
 Anche con avverbi: _**benissimo**, **malissimo**, **tantissimo**_. E si può ripetere: _**piano piano**_ (molto piano).
 #regel-de
 **-issimo** heißt „sehr“: _bellissimo_ = sehr schön. Es passt sich an (-issimo/-issima/-issimi/-issime).
--co/-go → **-chissimo/-ghissimo** (lunghissimo). Auch: benissimo, tantissimo. Verdopplung: _piano piano_.
+-go → **-ghissimo** (lunghissimo). -co richtet sich nach dem männlichen Plural: bianchi → **bianchissimo**, aber simpatici → **simpaticissimo**. Auch: benissimo, tantissimo. Verdopplung: _piano piano_.
 
 %übung leicht | Molto = -issimo
 ?zuordnen | Abbina. || Verbinde.
@@ -692,7 +693,7 @@ largo → {larghissimo*|largissimo}
 bianco → {bianchissimo*|biancissimo}
 antico → {antichissimo*|anticissimo}
 poco → {pochissimo*|pocissimo}
-! -co/-go → -chissimo/-ghissimo, ma simpatico → simpaticissimo. || Achtung bei simpatico.
+! -go → -ghissimo; per -co guarda il plurale maschile: bianchi → bianchissimo, ma simpatici → simpaticissimo. || -go → -ghissimo; bei -co hilft der männliche Plural: bianchi → bianchissimo, aber simpatici → simpaticissimo.
 
 %übung mittel | Piano piano
 ?zuordnen | Abbina la ripetizione al significato. || Verbinde.

@@ -161,8 +161,10 @@
      ],
      "modelAnswer": "Lo voglio vedere. (Anche: Voglio vederlo.)",
      "reject": [
-      "film"
-     ]
+      "film",
+      "lo voglio vederlo"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s10",
@@ -173,11 +175,13 @@
      ],
      "modelAnswer": "Gli telefono la domenica. (Anche: Telefono loro la domenica.)",
      "reject": [
-      "nonni"
+      "nonni",
+      "gli telefono loro"
      ],
      "require": [
       "la domenica"
-     ]
+     ],
+     "hint": "gli o loro, non tutti e due"
     }
    ]
   }

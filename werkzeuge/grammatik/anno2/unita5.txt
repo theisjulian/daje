@@ -79,14 +79,14 @@ Il modo [in cui/con cui] comunichiamo è cambiato molto.
 
 %übung mittel | Una frase sola
 ?ergaenzen | Unisci le due frasi con preposizione + cui. || Verbinde die beiden Sätze mit Präposition + cui.
-Ho un’amica. Esco spesso con lei. → Ho un’amica … | con cui esco spesso/con cui spesso esco | Ho un’amica con cui esco spesso.
-Questo è il film. Ti ho parlato del film. → Questo è il film … | di cui ti ho parlato | Questo è il film di cui ti ho parlato.
-Ecco la casa. In questa casa abitavano i nonni. → Ecco la casa … | in cui abitavano i nonni/in cui i nonni abitavano | Ecco la casa in cui abitavano i nonni. (Anche: … in cui i nonni abitavano.)
-Lui è il ragazzo. Ho prestato il libro a lui. → Lui è il ragazzo … | a cui ho prestato il libro | Lui è il ragazzo a cui ho prestato il libro.
-Conosci la città? Giulia viene da questa città. → Conosci la città … | da cui viene Giulia/da cui Giulia viene | Conosci la città da cui viene Giulia? (Anche: … da cui Giulia viene?)
-Marco è un amico. Posso contare su di lui. → Marco è un amico … | su cui posso contare | Marco è un amico su cui posso contare.
-Questa è la ragione. Per questa ragione sono qui. → Questa è la ragione … | per cui sono qui | Questa è la ragione per cui sono qui.
-Dov’è la penna? Scrivevo con la penna. → Dov’è la penna … | con cui scrivevo | Dov’è la penna con cui scrivevo?
+Ho un’amica. Esco spesso con lei. → Ho un’amica … | con cui esco spesso/con cui spesso esco | Ho un’amica con cui esco spesso. | nicht: con lei | tipp: cui sostituisce già la persona o la cosa: non ripeterla
+Questo è il film. Ti ho parlato del film. → Questo è il film … | di cui ti ho parlato | Questo è il film di cui ti ho parlato. | nicht: del film, di questo film | tipp: cui sostituisce già la persona o la cosa: non ripeterla
+Ecco la casa. In questa casa abitavano i nonni. → Ecco la casa … | in cui abitavano i nonni/in cui i nonni abitavano | Ecco la casa in cui abitavano i nonni. (Anche: … in cui i nonni abitavano.) | nicht: in questa casa, nella casa | tipp: cui sostituisce già la persona o la cosa: non ripeterla
+Lui è il ragazzo. Ho prestato il libro a lui. → Lui è il ragazzo … | a cui ho prestato il libro | Lui è il ragazzo a cui ho prestato il libro. | nicht: a lui | tipp: cui sostituisce già la persona o la cosa: non ripeterla
+Conosci la città? Giulia viene da questa città. → Conosci la città … | da cui viene Giulia/da cui Giulia viene | Conosci la città da cui viene Giulia? (Anche: … da cui Giulia viene?) | nicht: da questa città | tipp: cui sostituisce già la persona o la cosa: non ripeterla
+Marco è un amico. Posso contare su di lui. → Marco è un amico … | su cui posso contare | Marco è un amico su cui posso contare. | nicht: su di lui | tipp: cui sostituisce già la persona o la cosa: non ripeterla
+Questa è la ragione. Per questa ragione sono qui. → Questa è la ragione … | per cui sono qui | Questa è la ragione per cui sono qui. | nicht: per questa ragione, per questo | tipp: cui sostituisce già la persona o la cosa: non ripeterla
+Dov’è la penna? Scrivevo con la penna. → Dov’è la penna … | con cui scrivevo | Dov’è la penna con cui scrivevo? | nicht: con la penna | tipp: cui sostituisce già la persona o la cosa: non ripeterla
 
 %übung mittel | Metti in ordine
 ?ordnen | Metti le parti in ordine e forma una frase. || Bringe die Teile in die richtige Reihenfolge.
@@ -404,7 +404,7 @@ Zeilen: 6
 @thema ci-ne | 5 · Ieri e oggi | Parte B | Ci e ne | 4
 #lehrplan Jgst. 9 · Pronominaladverbien ci und ne
 #regel
-**Ci** sostituisce un **luogo** (a, in, da + luogo) o **a + cosa**:
+**Ci** sostituisce un **luogo** dove sei o dove vai (a, in + luogo; da + persona: _Vai **dal medico**? – Sì, **ci** vado._) o **a + cosa**:
 - _– Vai **a Roma**? – Sì, **ci** vado domani._
 - pensare **a**, credere **a**, riuscire **a**: _– Pensi **al tuo compleanno**? – Sì, **ci** penso tanto. Non **ci** riesco!_
 **Ne** sostituisce una **quantità** o **di + cosa**:
@@ -416,7 +416,7 @@ Zeilen: 6
 | **ci vogliono** + plurale | _**Ci vogliono** due ore._ |
 **Posizione:** prima del verbo (_Non **ci** vado. **Ne** prendo due._) o attaccati all’infinito (_Voglio andar**ci**. Voglio comprar**ne** due._).
 #regel-de
-**Ci** ersetzt eine **Ortsangabe** (dort, dorthin) oder **a + Sache**: _Ci vado domani._ (Ich gehe morgen hin.) _Ci penso._ (Ich denke daran.) _Non ci credo._ _Non ci riesco._ (Ich schaffe es nicht.)
+**Ci** ersetzt eine **Ortsangabe** (dort, dorthin – nicht „von dort“) oder **a + Sache**: _Ci vado domani._ (Ich gehe morgen hin.) _Ci penso._ (Ich denke daran.) _Non ci credo._ _Non ci riesco._ (Ich schaffe es nicht.)
 **Ne** ersetzt eine **Menge** (davon) oder **di + Sache**: _Ne ho due._ (Ich habe zwei [davon].) _Ne parliamo._ (Wir sprechen darüber.) _Ne ho bisogno._ (Ich brauche es.) Achtung: Bei einer Mengenangabe muss **ne** stehen – im Deutschen fehlt „davon“ meistens!
 **ce n’è** (+ Singular) / **ce ne sono** (+ Plural) = es gibt davon … **Ci vuole** un’ora / **ci vogliono** due ore = man braucht …
 Stellung: vor dem konjugierten Verb oder an den Infinitiv angehängt: _Voglio andarci._
@@ -491,14 +491,14 @@ gli occhiali > b
 
 %übung mittel | Rispondi!
 ?ergaenzen | Rispondi con ci o ne. || Antworte mit ci oder ne.
-– Vai spesso al cinema? – Sì, … | ci vado | Sì, ci vado spesso.
-– Quanti messaggi scrivi al giorno? (cinquanta) – … | ne scrivo cinquanta | Ne scrivo cinquanta.
-– Sei mai stata a Venezia? – No, … | non ci sono mai stata/non ci sono stata | No, non ci sono mai stata.
-– Hai fratelli? – No, … | non ne ho | No, non ne ho.
-– Pensi spesso agli esami? – Sì, … | ci penso | Sì, ci penso spesso.
-– Parlate mai di politica? – No, … | non ne parliamo | No, non ne parliamo mai.
+– Vai spesso al cinema? – Sì, … | ci vado | Sì, ci vado spesso. | nicht: cinema | tipp: il pronome sostituisce il nome: non ripetere il nome
+– Quanti messaggi scrivi al giorno? (cinquanta) – … | ne scrivo cinquanta | Ne scrivo cinquanta. | nicht: messaggi | tipp: il pronome sostituisce il nome: non ripetere il nome
+– Sei mai stata a Venezia? – No, … | non ci sono mai stata/non ci sono stata | No, non ci sono mai stata. | nicht: Venezia | tipp: il pronome sostituisce il nome: non ripetere il nome
+– Hai fratelli? – No, … | non ne ho | No, non ne ho. | nicht: fratelli | tipp: il pronome sostituisce il nome: non ripetere il nome
+– Pensi spesso agli esami? – Sì, … | ci penso | Sì, ci penso spesso. | nicht: esami | tipp: il pronome sostituisce il nome: non ripetere il nome
+– Parlate mai di politica? – No, … | non ne parliamo | No, non ne parliamo mai. | nicht: politica | tipp: il pronome sostituisce il nome: non ripetere il nome
 – Quanto tempo ci vuole per andare a scuola? (dieci minuti) – … | ci vogliono dieci minuti | Ci vogliono dieci minuti.
-– Quante lingue parli? (tre) – … | ne parlo tre | Ne parlo tre.
+– Quante lingue parli? (tre) – … | ne parlo tre | Ne parlo tre. | nicht: lingue | tipp: il pronome sostituisce il nome: non ripetere il nome
 
 %übung mittel | Dove vanno ci e ne?
 ?ordnen | Metti le parti in ordine e forma una frase. || Bringe die Teile in die richtige Reihenfolge.
@@ -572,7 +572,7 @@ Ho bisogno (di una pausa). | ne ho bisogno | Ne ho bisogno. | nicht: pausa
 Mangio molti (dolci). | ne mangio | Ne mangio molti. | nicht: dolci | muss: molti
 Non credo (a questa storia). | non ci credo | Non ci credo. | nicht: storia
 Siamo rimasti tre giorni (a Firenze). | ci siamo rimasti | Ci siamo rimasti tre giorni. | nicht: Firenze | muss: tre giorni
-Voglio andare (a Napoli). | voglio andarci/ci voglio andare | Voglio andarci. (Anche: Ci voglio andare.) | nicht: Napoli
+Voglio andare (a Napoli). | voglio andarci/ci voglio andare | Voglio andarci. (Anche: Ci voglio andare.) | nicht: Napoli, ci voglio andarci | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 
 %übung schwer | Ci e ne: tutto insieme
 ?mc | Quale frase è corretta? || Welcher Satz ist richtig?

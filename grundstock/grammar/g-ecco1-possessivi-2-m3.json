@@ -57,7 +57,11 @@
      "acceptedAnswers": [
       "Mia madre si chiama Laura"
      ],
-     "modelAnswer": "Mia madre si chiama Laura."
+     "modelAnswer": "Mia madre si chiama Laura.",
+     "reject": [
+      "la mia madre"
+     ],
+     "hint": "con mio, tua, nostro … + un solo parente: senza articolo"
     },
     {
      "id": "s2",
@@ -74,7 +78,11 @@
       "Mio fratello ha dodici anni",
       "Mio fratello ha 12 anni"
      ],
-     "modelAnswer": "Mio fratello ha dodici anni."
+     "modelAnswer": "Mio fratello ha dodici anni.",
+     "reject": [
+      "il mio fratello"
+     ],
+     "hint": "con mio, tua, nostro … + un solo parente: senza articolo"
     },
     {
      "id": "s4",
@@ -92,7 +100,11 @@
       "Nostro padre è un medico",
       "Nostro padre fa il medico"
      ],
-     "modelAnswer": "Nostro padre è medico."
+     "modelAnswer": "Nostro padre è medico.",
+     "reject": [
+      "il nostro padre"
+     ],
+     "hint": "con mio, tua, nostro … + un solo parente: senza articolo"
     },
     {
      "id": "s6",
@@ -108,7 +120,11 @@
      "acceptedAnswers": [
       "Mia zia abita a Bari"
      ],
-     "modelAnswer": "Mia zia abita a Bari."
+     "modelAnswer": "Mia zia abita a Bari.",
+     "reject": [
+      "la mia zia"
+     ],
+     "hint": "con mio, tua, nostro … + un solo parente: senza articolo"
     },
     {
      "id": "s8",

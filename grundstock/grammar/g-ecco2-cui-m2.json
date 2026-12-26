@@ -58,7 +58,11 @@
       "con cui esco spesso",
       "con cui spesso esco"
      ],
-     "modelAnswer": "Ho un’amica con cui esco spesso."
+     "modelAnswer": "Ho un’amica con cui esco spesso.",
+     "reject": [
+      "con lei"
+     ],
+     "hint": "cui sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s2",
@@ -66,7 +70,12 @@
      "acceptedAnswers": [
       "di cui ti ho parlato"
      ],
-     "modelAnswer": "Questo è il film di cui ti ho parlato."
+     "modelAnswer": "Questo è il film di cui ti ho parlato.",
+     "reject": [
+      "del film",
+      "di questo film"
+     ],
+     "hint": "cui sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s3",
@@ -75,7 +84,12 @@
       "in cui abitavano i nonni",
       "in cui i nonni abitavano"
      ],
-     "modelAnswer": "Ecco la casa in cui abitavano i nonni. (Anche: … in cui i nonni abitavano.)"
+     "modelAnswer": "Ecco la casa in cui abitavano i nonni. (Anche: … in cui i nonni abitavano.)",
+     "reject": [
+      "in questa casa",
+      "nella casa"
+     ],
+     "hint": "cui sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s4",
@@ -83,7 +97,11 @@
      "acceptedAnswers": [
       "a cui ho prestato il libro"
      ],
-     "modelAnswer": "Lui è il ragazzo a cui ho prestato il libro."
+     "modelAnswer": "Lui è il ragazzo a cui ho prestato il libro.",
+     "reject": [
+      "a lui"
+     ],
+     "hint": "cui sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s5",
@@ -92,7 +110,11 @@
       "da cui viene Giulia",
       "da cui Giulia viene"
      ],
-     "modelAnswer": "Conosci la città da cui viene Giulia? (Anche: … da cui Giulia viene?)"
+     "modelAnswer": "Conosci la città da cui viene Giulia? (Anche: … da cui Giulia viene?)",
+     "reject": [
+      "da questa città"
+     ],
+     "hint": "cui sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s6",
@@ -100,7 +122,11 @@
      "acceptedAnswers": [
       "su cui posso contare"
      ],
-     "modelAnswer": "Marco è un amico su cui posso contare."
+     "modelAnswer": "Marco è un amico su cui posso contare.",
+     "reject": [
+      "su di lui"
+     ],
+     "hint": "cui sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s7",
@@ -108,7 +134,12 @@
      "acceptedAnswers": [
       "per cui sono qui"
      ],
-     "modelAnswer": "Questa è la ragione per cui sono qui."
+     "modelAnswer": "Questa è la ragione per cui sono qui.",
+     "reject": [
+      "per questa ragione",
+      "per questo"
+     ],
+     "hint": "cui sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s8",
@@ -116,7 +147,11 @@
      "acceptedAnswers": [
       "con cui scrivevo"
      ],
-     "modelAnswer": "Dov’è la penna con cui scrivevo?"
+     "modelAnswer": "Dov’è la penna con cui scrivevo?",
+     "reject": [
+      "con la penna"
+     ],
+     "hint": "cui sostituisce già la persona o la cosa: non ripeterla"
     }
    ]
   }

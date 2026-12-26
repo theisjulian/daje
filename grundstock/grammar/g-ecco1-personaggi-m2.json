@@ -101,8 +101,8 @@
    "id": "q1",
    "prompt": "In un’intervista immaginaria i quattro parlano di sé. Completa con il passato prossimo del verbo tra parentesi.",
    "promptHelp": "In einem erfundenen Interview sprechen die vier über sich. Ergänze das passato prossimo des Verbs in Klammern.",
-   "explanation": "Movimento e nascita con essere (sono nato, sono andato); gli altri verbi con avere. Participi irregolari: dipinto, scoperto, scritto. «Firenze mi ha condannato»: il soggetto è Firenze.",
-   "explanationHelp": "Bewegung und Geburt mit essere (sono nato, sono andato), die anderen mit avere. Unregelmäßig: dipinto, scoperto, scritto. Bei „Firenze mi ha condannato“ ist Florenz das Subjekt.",
+   "explanation": "Andare e nascere con essere (sono nato, sono andato); gli altri verbi del testo con avere. Participi irregolari: dipinto, scoperto, scritto. «Firenze mi ha condannato»: il soggetto è Firenze.",
+   "explanationHelp": "andare und nascere mit essere (sono nato, sono andato), die anderen Verben im Text mit avere. Unregelmäßig: dipinto, scoperto, scritto. Bei „Firenze mi ha condannato“ ist Florenz das Subjekt.",
    "type": "gap_fill",
    "text": "Leonardo: «Io [[g1]] (nascere) ad Anchiano nel 1452. A Milano [[g2]] (dipingere) l’Ultima Cena. Alla fine [[g3]] (andare) in Francia.»\nGalileo: «Nel 1609 [[g4]] (guardare) il cielo con il cannocchiale. Poi [[g5]] (scoprire) i satelliti di Giove.»\nDante: «Io [[g6]] (scrivere) la Commedia. Nel 1302 Firenze mi [[g7]] (condannare) all’esilio.»\nVerdi: «Nel 1842 il mio Nabucco [[g8]] (avere) un grande successo alla Scala.»",
    "gaps": [

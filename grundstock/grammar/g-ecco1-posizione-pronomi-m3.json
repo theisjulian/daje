@@ -62,8 +62,10 @@
      ],
      "modelAnswer": "Sì, voglio comprarla.",
      "reject": [
-      "maglietta"
-     ]
+      "maglietta",
+      "la voglio comprarla"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s2",
@@ -74,8 +76,10 @@
      ],
      "modelAnswer": "Sì, devo farli.",
      "reject": [
-      "compiti"
-     ]
+      "compiti",
+      "li devo farli"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s3",
@@ -86,8 +90,10 @@
      ],
      "modelAnswer": "Sì, posso chiamarlo.",
      "reject": [
-      "Marco"
-     ]
+      "Marco",
+      "lo posso chiamarlo"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s4",
@@ -98,8 +104,10 @@
      ],
      "modelAnswer": "Sì, vogliamo vederlo.",
      "reject": [
-      "film"
-     ]
+      "film",
+      "lo vogliamo vederlo"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s5",
@@ -110,8 +118,10 @@
      ],
      "modelAnswer": "Sì, devo prenderle.",
      "reject": [
-      "chiavi"
-     ]
+      "chiavi",
+      "le devo prenderle"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s6",
@@ -120,7 +130,11 @@
       "ti posso aiutare",
       "posso aiutarti"
      ],
-     "modelAnswer": "Sì, posso aiutarti."
+     "modelAnswer": "Sì, posso aiutarti.",
+     "reject": [
+      "ti posso aiutarti"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s7",
@@ -131,8 +145,10 @@
      ],
      "modelAnswer": "No, non voglio invitarla.",
      "reject": [
-      "Anna"
-     ]
+      "Anna",
+      "la voglio invitarla"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s8",
@@ -143,8 +159,10 @@
      ],
      "modelAnswer": "No, non dobbiamo comprarlo.",
      "reject": [
-      "pane"
-     ]
+      "pane",
+      "lo dobbiamo comprarlo"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     }
    ]
   }

@@ -68,7 +68,12 @@
       "dove facciamo skate",
       "in cui facciamo skate"
      ],
-     "modelAnswer": "Questo è il parco dove facciamo skate."
+     "modelAnswer": "Questo è il parco dove facciamo skate.",
+     "reject": [
+      "nel parco",
+      "lì"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s3",
@@ -76,7 +81,12 @@
      "acceptedAnswers": [
       "con cui faccio un corso di disegno"
      ],
-     "modelAnswer": "Ti presento Sara, con cui faccio un corso di disegno."
+     "modelAnswer": "Ti presento Sara, con cui faccio un corso di disegno.",
+     "reject": [
+      "con lei",
+      "con Sara"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s4",
@@ -92,7 +102,11 @@
      "acceptedAnswers": [
       "di cui ti ho parlato"
      ],
-     "modelAnswer": "Ecco la canzone di cui ti ho parlato."
+     "modelAnswer": "Ecco la canzone di cui ti ho parlato.",
+     "reject": [
+      "della canzone"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s6",
@@ -108,7 +122,12 @@
      "acceptedAnswers": [
       "a cui ho chiesto un consiglio"
      ],
-     "modelAnswer": "Questo è il professore a cui ho chiesto un consiglio."
+     "modelAnswer": "Questo è il professore a cui ho chiesto un consiglio.",
+     "reject": [
+      "al professore",
+      "a lui"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s8",
@@ -117,7 +136,11 @@
       "che mi hai regalato",
       "che tu mi hai regalato"
      ],
-     "modelAnswer": "Leggo il libro che mi hai regalato tu."
+     "modelAnswer": "Leggo il libro che mi hai regalato tu.",
+     "reject": [
+      "regalato il libro"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s9",
@@ -128,7 +151,11 @@
       "dove molti artisti vivono",
       "in cui molti artisti vivono"
      ],
-     "modelAnswer": "È una città dove vivono molti artisti."
+     "modelAnswer": "È una città dove vivono molti artisti.",
+     "reject": [
+      "nella città"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s10",
@@ -137,7 +164,11 @@
       "di cui tutti parlano",
       "di cui parlano tutti"
      ],
-     "modelAnswer": "Ho visto il film di cui tutti parlano."
+     "modelAnswer": "Ho visto il film di cui tutti parlano.",
+     "reject": [
+      "del film"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     }
    ]
   }

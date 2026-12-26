@@ -19,7 +19,7 @@ const WS_T = {
   en: ['Worksheet', 'Answer key', 'Sheet', 'Listen', 'Rule'],
   fr: ['Fiche de travail', 'Corrigé', 'Feuille', 'Écoute', 'Règle'],
   es: ['Ficha de trabajo', 'Soluciones', 'Hoja', 'Escucha', 'Regla'],
-  de: ['Arbeitsblatt', 'Lösungen', 'Blatt', 'Hören', 'Merkkasten']
+  de: ['Arbeitsblatt', 'Lösungsblatt', 'Blatt', 'Hören', 'Merkkasten']
 };
 function wsSave() {
   try {
@@ -199,9 +199,6 @@ function wsVertretung() {
 }
 // Build 12 (L7): Der Schnellweg auf der Startseite öffnet „Vertretung in 1 Minute“ (vtDialog, unten); die volle Mappe bleibt über „Selbst anpassen“.
 document.addEventListener('click', e => e.target.closest?.('[data-ws-vertretung]') && vtDialog());
-// Mehrere Themen: durch Komma oder Semikolon getrennt
-const wsqTerms = () => wsQuick.query.split(/[,;]+/).map(t => t.trim().toLocaleLowerCase()).filter(Boolean);
-const wsqHay = x => [x.title, x.description, x.grammar?.topicTitle, x.catalog?.textbook?.unit, ...(x.topics || [])].join(' ').toLocaleLowerCase();
 // Build 10 (L2): Themen in Lehrwerksfolge „von … bis …“ (einschließlich). Ohne eigene Wahl beginnt „von“ beim ersten
 // Thema des Lernjahrs von „bis“: Eine Schulaufgabe in Kl. 10 bekommt so Stoff aus Kl. 10, keine Zahlen aus Kl. 8.
 const wsqAllTopics = () => (typeof grTopics === 'function' ? grTopics().filter(t => t.lang === wsQuick.lang && t.band) : []);
@@ -264,23 +261,32 @@ function wsqGroups() {
     base.filter(x => x.kind === 'grammar' && ids.has(x.grammar.topic)).forEach(x => (by[x.grammar.topic] ||= []).push(x));
     return Object.values(by);
   }
-  const inBand = base.filter(x => x.kind !== 'grammar' || !wsQuick.band || grYear(grBand(x)) === wsQuick.band);
-  const terms = wsqTerms();
-  if (!terms.length) return [inBand];
-  return terms.map(t => inBand.filter(x => (typeof dajeSuche !== 'undefined' ? dajeSuche.match(wsqHay(x), t) : wsqHay(x).includes(t)))).filter(g => g.length);
+  // Build 43 (L41-04/05): Suchwörter, Klasse und Rang wie in der Suche (suche.js). Nennt das Feld selbst eine Klasse
+  // („Perfekt Kl. 9“), gilt sie statt des gewählten Lernjahrs – für alle mit Komma getrennten Themen.
+  const same = wsqThemaGleich();
+  if (same) return [base.filter(x => x.grammar?.topic === same.id)];
+  const z = dajeSuche.zerlegen(wsQuick.query);
+  const inBand = base.filter(x => x.kind !== 'grammar' || !wsQuick.band || z.jahre || grYear(grBand(x)) === wsQuick.band);
+  const terms = z.rest.split(/[,;]+/).map(t => t.trim()).filter(t => /[\p{L}\p{N}]/u.test(t));
+  const zusatz = (z.jahre ? z.jahre.map(j => ` ${j}. Lernjahr`).join('') : '') + (z.lektion !== null ? ' Lektion ' + z.lektion : '');
+  if (!terms.length) return [zusatz ? dajeSuche.uebungen(zusatz, inBand) : inBand];
+  return terms.map(t => dajeSuche.uebungen(t + zusatz, inBand)).filter(g => g.length);
 }
 function wsqPool() {
   return [...new Set(wsqGroups().flat())];
 }
 /* Build 15 (L15-07): „nach Thema“ mit genau einem Grammatikthema = dessen Kern in Stundenfolge (wie „Alle in die Mappe“),
    aufgefüllt mit „Mehr Übung“ desselben Themas. Mehrere Themen oder ein Stufen-Filter: gemischt wie bisher. */
+// Titel aus der Vorschlagsliste: ganzer Text gleich dem Thema (Titel enthalten oft Kommas, z. B. „(il, lo, la, l’)“)
+function wsqThemaGleich() {
+  const q = wsQuick.query.trim().toLocaleLowerCase();
+  return (q && typeof grTopics === 'function' && grTopics().find(t => t.lang === wsQuick.lang && String(t.title).toLocaleLowerCase() === q && (!wsQuick.band || grYear(t.band) === wsQuick.band))) || null;
+}
 function wsqKernThema() {
   if (wsQuick.mode !== 'thema' || wsQuick.kind === 'listening' || wsQuick.level || typeof grKern !== 'function') return null;
-  // Titel aus der Vorschlagsliste: ganzer Text gleich dem Thema (Titel enthalten oft Kommas, z. B. „(il, lo, la, l’)“)
-  const q = wsQuick.query.trim().toLocaleLowerCase();
-  const same = grTopics().find(t => t.lang === wsQuick.lang && String(t.title).toLocaleLowerCase() === q && (!wsQuick.band || grYear(t.band) === wsQuick.band));
+  const same = wsqThemaGleich();
   if (same) return same;
-  const terms = wsqTerms();
+  const terms = wsQuick.query.split(/[,;]+/).map(t => t.trim().toLocaleLowerCase()).filter(Boolean);
   if (terms.length !== 1) return null;
   const tids = [...new Set(wsqPool().filter(x => x.kind === 'grammar').map(x => x.grammar.topic))];
   const all = grTopics();
@@ -355,7 +361,7 @@ function wsQuickHTML(open) {
       <datalist id="wsq-topics">${topics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>`
       }
     </div>
-    <div class="ws-quick-act"><button type="button" class="button primary" data-wsq-go${bis && !wsQuick.until ? ' disabled' : ''}>${picks.length && !wsQuick.kernOf ? 'Neu mischen' : picks.length ? 'Neu zusammenstellen' : (Number(wsQuick.count) || 5) + ' Übungen zusammenstellen'}</button><span class="small muted">${plural(total, 'passende Übung', 'passende Übungen')}</span></div>
+    <div class="ws-quick-act"><button type="button" class="button primary" data-wsq-go${bis && !wsQuick.until ? ' disabled' : ''}>${picks.length && !wsQuick.kernOf ? 'Neu mischen' : picks.length ? 'Neu zusammenstellen' : (Number(wsQuick.count) || 5) + ' Übungen zusammenstellen'}</button><span class="small muted" id="wsq-zahl" role="status">${plural(total, 'passende Übung', 'passende Übungen')}</span></div>
     ${picks.length && wsQuick.kernOf ? `<p class="small muted ws-kern-note">Kern des Themas „${esc(wsQuick.kernOf)}“ in Stundenfolge, wie auf der Themenseite.</p>` : ''}
     ${
       picks.length
@@ -439,8 +445,16 @@ document.addEventListener('input', e => {
   if (e.target.id === 'wsq-query') {
     wsQuick.query = e.target.value;
     wsqSave();
+    // Build 43 (L41-13): Zahl nach einer Tipp-Pause mitführen – nur der Text, das Feld behält den Fokus
+    clearTimeout(wsqZahlTimer);
+    wsqZahlTimer = setTimeout(() => {
+      const el = $('wsq-zahl');
+      const t = plural(wsqPool().length, 'passende Übung', 'passende Übungen');
+      if (el && el.textContent !== t) el.textContent = t;
+    }, 200);
   }
 });
+let wsqZahlTimer = 0;
 
 /* Build 14 (U14-20): Einzelne Blätter mit eigener Sitzung: „Blatt 1 verwendet · Blatt 2, 3 noch nicht“ statt „Neue Mappe beginnen“. */
 function wsUsedSheetsHTML() {
@@ -568,9 +582,9 @@ function wsComposer() {
   const head = `<div class="dialog-head"><h2 id="ws-title">Unterrichtsmappe</h2><button class="button secondary" data-close="ws-dialog">Schließen</button></div>`;
   const intro = `<details class="ws-intro"${wsHandy() ? '' : ' open'}><summary>So funktioniert die Mappe</summary><p class="muted small">Sammle hier Material für die Stunde: mit „In die Mappe“ oder „Übungen zusammenstellen“. Ordne die Übungen am Griff ⠿ oder mit den Pfeilen. Daraus entstehen Arbeitsblatt, Lösungsblatt (PDF) oder eine Sitzung mit „Mit Klasse teilen“.</p></details>`;
   const sum = n ? `<p class="ws-sum"><b>${plural(n, 'Übung', 'Übungen')}</b> · <span>${plural(wsKnown().reduce((t, id) => t + wsUnitCount(findTask(id)), 0), 'Teilaufgabe', 'Teilaufgaben')}</span> · ${langs.map(l => esc(portalLang(l))).join(', ')}${kl ? ` · <span>${esc(kl)}</span>` : ''}${langs.length > 1 ? ' <span class="kl-warn">Achtung: mehrere Sprachen in der Mappe</span>' : kl.includes('+') ? ' <span class="kl-warn">Achtung: Übungen für mehrere Klassen</span>' : ''}</p>` : '';
-  const diffHint = n && wsDraft.sheets.length > 1 && wsStufen() > 1 ? `<p class="small muted ws-diff-hint">${ki ? 'Eine Sitzung für alle Stufen: Der Kern ist Pflicht für alle, „Mehr Übung“ ist freiwillig. Lernende wählen ihre Stufe, die Übersicht zeigt die Stufe je Person.' : 'Eine Sitzung für alle Stufen: Lernende wählen dort ihre Stufe, die Übersicht zeigt die Stufe je Person.'}</p>` : '';
+  const diffHint = n && wsDraft.sheets.length > 1 && wsStufen() > 1 ? `<p class="small muted ws-diff-hint">${typeof ACC !== 'undefined' && ACC.teacher !== 'approved' ? (ki ? 'Im Link steht der Kern unter „Für alle“, „Mehr Übung“ ist freiwillig. Lernende wählen dort ihre Stufe.' : 'Lernende wählen im Link ihre Stufe.') : ki ? 'Eine Sitzung für alle Stufen: Der Kern ist Pflicht für alle, „Mehr Übung“ ist freiwillig. Lernende wählen ihre Stufe, die Übersicht zeigt die Stufe je Person.' : 'Eine Sitzung für alle Stufen: Lernende wählen dort ihre Stufe, die Übersicht zeigt die Stufe je Person.'}</p>` : '';
   const diff = n && wsDraft.sheets.length === 1 && ki ? `<p class="ws-diff"><button class="button secondary" data-ws-diff-kern>Differenzieren</button><span class="small muted">Kern „${esc(ki.t.title)}“ für alle, dazu je Stufe bis zu zwei Übungen „Mehr Übung“ desselben Themas (freiwillig).</span></p>` : n && wsDraft.sheets.length === 1 && wsStufen() > 1 ? '<p class="ws-diff"><button class="button secondary" data-ws-stufen>Nach Stufe auf Blätter verteilen</button><span class="small muted">Je Stufe ein Blatt, z. B. für Basis und Plus.</span></p>' : '';
-  const opts = `<div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>${wsRuleWarnHTML()}</div>`;
+  const opts = `<div class="ws-opts"><label class="field">Titel<input id="ws-name" maxlength="120" value="${esc(wsDraft.title)}" placeholder="z. B. Wiederholung Unità 2"></label><label class="dlg-check"><input type="checkbox" id="ws-rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Arbeitsblatt)</small></span></label>${wsRuleWarnHTML()}</div>`;
   const undo = wsUndo && (!n || wsUndoSplit) ? `<p class="ws-undo" role="status"><span>${wsUndoSplit === 'kern' ? 'Differenziert: Kern für alle, Mehr Übung je Stufe.' : wsUndoSplit ? 'Nach Stufe auf Blätter verteilt.' : 'Die Mappe ist geleert.'}</span><button class="button secondary" data-ws-undo>Rückgängig</button></p>` : '';
   const liste = `<div class="ws-sheets">${sheets}</div>`;
   /* Build 31 (R30-03): Telefon – die gesammelten Übungen zuerst; Verteilen, Zusammenstellen, Titel und Merkkästen
@@ -1301,7 +1315,7 @@ function wsPrint(sol) {
       'Zusätze',
       dlgZusaetze(
         wsKnown().map(findTask),
-        `${wsKnown().some(id => findTask(id)?.grammar?.rule) ? `<label class="dlg-check"><input type="checkbox" data-ws-opt="rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Aufgabenblatt)</small></span></label>` : ''}${wsSession() ? `<label class="dlg-check"><input type="checkbox" data-ws-opt="sqr" ${wsDraft.sessionQr !== false ? 'checked' : ''}><span>QR-Code der Klassensitzung <small class="muted">(${esc(wsSession().title || '')})</small></span></label>` : ''}`
+        `${wsKnown().some(id => findTask(id)?.grammar?.rule) ? `<label class="dlg-check"><input type="checkbox" data-ws-opt="rule" ${wsDraft.rule ? 'checked' : ''}><span>Merkkästen mitdrucken <small class="muted">(nur im Arbeitsblatt)</small></span></label>` : ''}${wsSession() ? `<label class="dlg-check"><input type="checkbox" data-ws-opt="sqr" ${wsDraft.sessionQr !== false ? 'checked' : ''}><span>QR-Code der Klassensitzung <small class="muted">(${esc(wsSession().title || '')})</small></span></label>` : ''}`
       ) + '<button class="button secondary dlg-wide" data-ws-open="1">Zusammenstellung ändern</button>'
     );
   dlgShow({ title: wsDraft.title || 'Arbeitsblatt', side, paper: wsSheetHTML(wsDraft.sheets, sol, { title: wsDraft.title, rule: wsDraft.rule, session: wsDraft.sessionQr !== false ? wsSession() : null }) });

@@ -94,7 +94,8 @@ for (const id of GEAENDERT) {
     }
   }
   // N22-20: kein Moduswechsel im Vorschlagssatz
-  ok(/un giornale che esca poche volte all’anno, ma che abbia/.test(q184.text), '184: „che esca … che abbia“');
+  // Build 45: nach dem Konditional „preferirei“ congiuntivo imperfetto, wie es die Aufgabe selbst lehrt (vorrei che … potesse)
+  ok(/un giornale che uscisse poche volte all’anno, ma che avesse/.test(q184.text), '184: „che uscisse … che avesse“');
 }
 
 // N22-05 (P2): Reflexivpronomen – steht „si“ vor der Lücke, zählt die Form mit und ohne „si“

@@ -60,7 +60,11 @@
       "ho già fatto i compiti",
       "li ho già fatti"
      ],
-     "modelAnswer": "Sì, ho già fatto i compiti."
+     "modelAnswer": "Sì, ho già fatto i compiti.",
+     "reject": [
+      "li ho già fatto"
+     ],
+     "hint": "con li il participio cambia: li ho già fatti"
     },
     {
      "id": "s2",

@@ -60,7 +60,12 @@
       "non ho soldi",
       "non ne ho"
      ],
-     "modelAnswer": "No, non ho soldi."
+     "modelAnswer": "No, non ho soldi.",
+     "reject": [
+      "ne ho soldi",
+      "ne ho dei soldi"
+     ],
+     "hint": "ne o il nome, non tutti e due"
     },
     {
      "id": "s2",
@@ -69,7 +74,12 @@
       "non mangio carne",
       "non ne mangio"
      ],
-     "modelAnswer": "No, non mangio carne."
+     "modelAnswer": "No, non mangio carne.",
+     "reject": [
+      "ne mangio carne",
+      "ne mangio della carne"
+     ],
+     "hint": "ne o il nome, non tutti e due"
     },
     {
      "id": "s3",
@@ -78,7 +88,12 @@
       "non abbiamo biglietti",
       "non ne abbiamo"
      ],
-     "modelAnswer": "No, non abbiamo biglietti."
+     "modelAnswer": "No, non abbiamo biglietti.",
+     "reject": [
+      "ne abbiamo biglietti",
+      "ne abbiamo dei biglietti"
+     ],
+     "hint": "ne o il nome, non tutti e due"
     },
     {
      "id": "s4",
@@ -87,7 +102,12 @@
       "non c’è pane",
       "non ce n’è"
      ],
-     "modelAnswer": "No, non c’è pane."
+     "modelAnswer": "No, non c’è pane.",
+     "reject": [
+      "ce n’è pane",
+      "ce n’è del pane"
+     ],
+     "hint": "ne o il nome, non tutti e due"
     },
     {
      "id": "s5",
@@ -96,7 +116,12 @@
       "non bevo caffè",
       "non ne bevo"
      ],
-     "modelAnswer": "No, non bevo caffè."
+     "modelAnswer": "No, non bevo caffè.",
+     "reject": [
+      "ne bevo caffè",
+      "ne bevo del caffè"
+     ],
+     "hint": "ne o il nome, non tutti e due"
     },
     {
      "id": "s6",
@@ -105,7 +130,12 @@
       "non ci sono sedie libere",
       "non ce ne sono"
      ],
-     "modelAnswer": "No, non ci sono sedie libere."
+     "modelAnswer": "No, non ci sono sedie libere.",
+     "reject": [
+      "ce ne sono sedie",
+      "ce ne sono delle sedie"
+     ],
+     "hint": "ne o il nome, non tutti e due"
     },
     {
      "id": "s7",
@@ -114,7 +144,12 @@
       "non ho amici a Milano",
       "non ne ho"
      ],
-     "modelAnswer": "No, non ho amici a Milano."
+     "modelAnswer": "No, non ho amici a Milano.",
+     "reject": [
+      "ne ho amici",
+      "ne ho degli amici"
+     ],
+     "hint": "ne o il nome, non tutti e due"
     },
     {
      "id": "s8",
@@ -123,7 +158,12 @@
       "non compro acqua",
       "non ne compro"
      ],
-     "modelAnswer": "No, non compro acqua."
+     "modelAnswer": "No, non compro acqua.",
+     "reject": [
+      "ne compro acqua",
+      "ne compro dell’acqua"
+     ],
+     "hint": "ne o il nome, non tutti e due"
     }
    ]
   }

@@ -5,7 +5,7 @@ function dlgSeg(attr, name, opts, cur) {
   return `<div class="dlg-seg${v ? ' dlg-seg-v' : ''}">${opts.map(([val, l, d]) => `<label><input type="radio" name="${name}" ${attr} value="${val}" ${String(cur) === String(val) ? 'checked' : ''}><span>${l}${d ? `<small>${d}</small>` : ''}</span></label>`).join('')}</div>`;
 }
 /* Build 33 · Druck (WP10): Ausgabe für alle Blätter gleich benannt und beschrieben */
-const dlgAusgabe = (attr, name, cur, first = 'Aufgabenblatt', second = 'Lösungen') =>
+const dlgAusgabe = (attr, name, cur, first = 'Arbeitsblatt', second = 'Lösungsblatt') =>
   dlgSeg(attr, name, [[0, first, 'Für die Klasse, mit Namensfeld'], [1, second, 'Ausgefüllt, mit Erklärungen'], [2, 'Kurzer Schlüssel', 'Kompakt zum Korrigieren, mit Punkten']], cur);
 /* Zusätze, die es auf jedem Blatt gibt: Punkte; Zeilennummern nur, wenn ein Text sie hat */
 const dlgHatZeilen = xs => xs.some(x => x && x.reading && typeof lesetextTeile === 'function' && lesetextTeile(x).nummern);
@@ -896,12 +896,33 @@ const dlgBlock = (h, inner) => `<section class="dlg-block"><h4>${h}</h4>${inner}
 renderVocabDoc = function () {
   const x = contentList('vocabulary').find(x => x.id === docCurrent.id);
   const avail = docColumnsFor(x);
-  const L = portalLang(x.language);
+  const test = docState.layout !== 'list';
+  // Build 43 (V1): Anzahl, Neu mischen, Test oder Lösungsblatt – nur beim Test
+  const t = test ? docTestStand(x) : null;
+  const sizes = test ? DOC_TEST_N.filter(n => n < docTestWoerter(x).length) : [];
+  const testBlock = test
+    ? dlgBlock('Blatt', dlgSeg('data-doc-loes', 'doc-loes', [[0, 'Test'], [1, 'Lösungsblatt']], t.loesung ? 1 : 0)) +
+      dlgBlock('Wörter', (sizes.length ? dlgSeg('data-doc-n', 'doc-n', [[0, 'alle'], ...sizes.map(n => [n, String(n)])], t.n) : '') + `<button type="button" class="button secondary doc-mix" data-doc-mix>${icon('wuerfeln')}<span>Neu mischen</span></button>`)
+    : '';
+  // L41-07: Der Test hat eigene Spalten; nur solche, die die Lösung nicht zeigen (docs.js DOC_TEST_COLS)
+  const spalten = test ? avail.filter(([k]) => DOC_TEST_COLS[docState.layout].includes(k)) : avail;
+  const an = k => (test ? docState.testCols : docState.cols).includes(k) || k === 'target';
   const side =
-    dlgBlock('Ausgabe', dlgSeg('data-doc-layout', 'doc-layout', DOC_LAYOUTS(x).map(([k, l], i) => [k, l, ['Zum Lernen und als Lösung zum Test', 'Zielsprache leer, mit Namensfeld', 'Deutsch leer, mit Namensfeld'][i]]), docState.cols.includes('de') ? docState.layout : 'list')) +
-    dlgBlock('Spalten', avail.map(([k, l]) => `<label class="dlg-check"><input type="checkbox" data-doc-col="${k}" ${docState.cols.includes(k) || k === 'target' ? 'checked' : ''} ${k === 'target' ? 'disabled' : ''}><span>${l}</span></label>`).join('')) +
+    dlgBlock('Ausgabe', dlgSeg('data-doc-layout', 'doc-layout', DOC_LAYOUTS(x).map(([k, l], i) => [k, l, ['Zum Lernen', 'Zielsprache leer, mit Namensfeld', 'Deutsch leer, mit Namensfeld'][i]]), docState.layout)) +
+    testBlock +
+    (spalten.length ? dlgBlock(test ? 'Zusätzliche Spalten' : 'Spalten', spalten.map(([k, l]) => `<label class="dlg-check"><input type="checkbox" data-doc-col="${k}" ${an(k) ? 'checked' : ''} ${k === 'target' ? 'disabled' : ''}><span>${l}</span></label>`).join('')) : '') +
     dlgBlock('Gestaltung', dlgDesigns());
+  const offen = $('teaching-print')?.classList.contains('side-open') && document.body.classList.contains('previewing-teaching');
   dlgShow({ title: x.title.replace(/^Wortschatz · /, ''), side, paper: vocabDocHTML(x) });
+  // Auf schmalen Geräten bleibt „Anpassen“ offen, wenn darin etwas geändert wurde
+  if (offen) {
+    $('teaching-print').classList.add('side-open');
+    const b = $('teaching-print').querySelector('[data-dlg-side]');
+    if (b) b.setAttribute('aria-expanded', 'true'), (b.textContent = 'Fertig');
+    dlgFit();
+  }
+  // Build 43 (L41-02/V1): Wörter und Seiten über der Vorschau, vor dem Drucken sichtbar
+  $('teaching-print').querySelector('.dlg-prev')?.insertAdjacentHTML('afterbegin', `<p class="doc-zahl" role="status">${docZahl(x)}</p>`);
 };
 function printTeaching(solutions) {
   const x = findTask(teacherLessonId);

@@ -115,7 +115,11 @@
      "acceptedAnswers": [
       "più di Paolo"
      ],
-     "modelAnswer": "Giulia studia più di Paolo."
+     "modelAnswer": "Giulia studia più di Paolo.",
+     "reject": [
+      "di più di"
+     ],
+     "hint": "più di Paolo: senza un altro di prima"
     },
     {
      "id": "s8",
@@ -123,7 +127,11 @@
      "acceptedAnswers": [
       "meno di me"
      ],
-     "modelAnswer": "Tu dormi meno di me."
+     "modelAnswer": "Tu dormi meno di me.",
+     "reject": [
+      "di meno di"
+     ],
+     "hint": "meno di me: senza un altro di prima"
     }
    ]
   }

@@ -66,7 +66,12 @@
      "acceptedAnswers": [
       "di cui ti ho parlato"
      ],
-     "modelAnswer": "Questo è il libro di cui ti ho parlato."
+     "modelAnswer": "Questo è il libro di cui ti ho parlato.",
+     "reject": [
+      "del libro",
+      "di questo libro"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s3",
@@ -90,7 +95,11 @@
      "acceptedAnswers": [
       "con la quale lavoro"
      ],
-     "modelAnswer": "Ecco la collega con la quale lavoro."
+     "modelAnswer": "Ecco la collega con la quale lavoro.",
+     "reject": [
+      "con lei"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s6",
@@ -115,7 +124,11 @@
       "con i quali esco spesso",
       "coi quali esco spesso"
      ],
-     "modelAnswer": "Sono gli amici con i quali esco spesso. (anche: coi quali esco spesso)"
+     "modelAnswer": "Sono gli amici con i quali esco spesso. (anche: coi quali esco spesso)",
+     "reject": [
+      "con loro"
+     ],
+     "hint": "il relativo sostituisce già la persona o la cosa: non ripeterla"
     },
     {
      "id": "s9",

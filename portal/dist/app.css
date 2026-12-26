@@ -18626,6 +18626,41 @@ html.is-beamer #listening-form fieldset.q .q-options > .cat-row > .bm-cv { grid-
    „Mehr dazu“ in eine zweite Reihe. Der Text darf schmaler beginnen; Knopf und „Mehr dazu“ bleiben in derselben Reihe --- */
 .tdc-zeile > p { flex: 1 1 15em; min-width: 12em; }
 
+/* ===== Build 43 · Vorbereitung (Lehrkraft: Suche, Wortschatztest, Teilen, Beamer) ===== */
+/* L41-02/V1: Wörter und Seiten über der Vorschau; nie auf dem Papier */
+#teaching-print .dlg-prev:has(> .doc-zahl) { flex-direction: column; align-items: center; justify-content: flex-start; }
+#teaching-print .doc-zahl { margin: 0 0 12px; text-align: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--label); }
+#teaching-print .doc-mix { width: 100%; margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#teaching-print .doc-mix .ico { width: 18px; height: 18px; }
+@media print { #teaching-print .doc-zahl { display: none !important; } }
+/* Lösungsblatt des Tests: dieselbe Zeile, ausgefüllt */
+#teaching-print#teaching-print .paper table.doc-table.doc-test td.blank.filled { font-weight: 600; }
+/* L41-02: frühere Lernjahre kommen nur auf Wunsch dazu – dann steht es in der Leiste */
+.ws-action .ws-mehr { display: block; margin-top: 2px; font-size: 13px; color: var(--label-2); }
+/* L41-08: Drucken neben „Am Beamer abfragen“ */
+#ws-train-dialog .ws-druck { margin-inline-start: 8px; }
+@media (max-width: 460px) { #ws-train-dialog .ws-druck { margin: 8px 0 0; } }
+/* L41-16: beide Zustände gleich breit, damit die Karte beim Sammeln stehen bleibt */
+.ws-add { min-width: 10.6em; }
+/* L41-11: lange Korbnamen am Beamer brechen im Kasten um */
+html.is-beamer #listening-form fieldset.q .q-options > .cat-row .cat-opt { max-width: 100%; min-width: 0; }
+html.is-beamer #listening-form fieldset.q .q-options > .cat-row .cat-opt span { white-space: normal; overflow-wrap: anywhere; text-align: left; justify-content: flex-start; }
+/* L41-14: Titelzeile einzeilig; die Breite neben der Leiste misst beamer.js */
+html.is-beamer .l-tasks > .bm-titel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* L41-09: noch niemand da – der QR-Code gehört ganz ins erste Bild, die Adresse daneben */
+.page.kl-live.is-beam.is-leer { margin-top: -48px; padding-top: 10px; }
+.kl-live.is-beam.is-leer .kl-head { gap: 0; margin: 0; }
+.kl-live.is-beam.is-leer .kl-head h1 { margin: 0; font-size: 22px; line-height: 1.25; max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kl-live.is-beam.is-leer .kl-beam-grid { margin-top: 6px; gap: 6px; }
+.kl-live.is-beam.is-leer .kl-beam-leer { margin: 0; font-size: 1rem; }
+.kl-live.is-beam.is-leer .kl-beam-join { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 22px; align-items: center; max-width: 100%; text-align: left; }
+.kl-live.is-beam.is-leer .kl-beam-join .kl-joinqr { grid-row: 1 / -1; width: min(340px, 42vw / var(--beamer-zoom, 1), calc(100vh / var(--beamer-zoom, 1) - 246px)); margin: 0; }
+.kl-live.is-beam.is-leer .kl-beam-join > p { grid-column: 2; }
+.kl-live.is-beam.is-leer .kl-beam-join > p:not(.kl-url) { grid-row: 2; }
+.kl-live.is-beam.is-leer .kl-beam-join > .kl-url { grid-row: 3; }
+/* L41-21: Akzente bleiben lesbar („è“): Wellenlinie darunter statt Strich hindurch */
+.kl-runde-wrong q { text-decoration: underline wavy color-mix(in srgb, var(--red) 70%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
 /* ===== Build 42 · Lernweg ===== */
 /* L41-17: Lösung mit Lautsprecher in einer Zeile, auch bei „Richtig“ */
 .session .feedback div.fb-sol { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; }

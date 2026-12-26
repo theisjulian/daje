@@ -211,13 +211,16 @@
    "id": "u2-2a-013",
    "target": "professionista",
    "translations": [
-    "beruflich",
-    "professionell"
+    "professionell",
+    "Berufs-",
+    "Profi-",
+    "beruflich"
    ],
    "definition": "Che fa una cosa come lavoro, molto bene.",
    "example": "Mio cugino è un fotografo professionista.",
    "family": "la professione",
-   "related": "E professional; F professionnel(le)"
+   "related": "E professional; F professionnel(le)",
+   "usage": "un fotografo professionista = ein Berufsfotograf"
   },
   {
    "id": "u2-2a-014",

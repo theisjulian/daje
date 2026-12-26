@@ -107,8 +107,10 @@
      ],
      "modelAnswer": "Gli telefonate?",
      "reject": [
-      "amici"
-     ]
+      "amici",
+      "gli telefonate loro"
+     ],
+     "hint": "gli o loro, non tutti e due"
     },
     {
      "id": "s6",

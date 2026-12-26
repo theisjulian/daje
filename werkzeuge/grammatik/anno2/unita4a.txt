@@ -294,10 +294,10 @@ Cordiali saluti, Elena
 %übung schwer | Più gentile, per favore!
 ?ergaenzen | Riscrivi le frasi in modo più gentile: metti il verbo al condizionale. || Formuliere höflicher: Setze das Verb ins Konditional.
 Voglio un’informazione. | Vorrei un’informazione | Vorrei un’informazione.
-Mi può aiutare? | Mi potrebbe aiutare/Potrebbe aiutarmi | Mi potrebbe aiutare?
+Mi può aiutare? | Mi potrebbe aiutare/Potrebbe aiutarmi | Mi potrebbe aiutare? | nicht: mi potrebbe aiutarmi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Devi studiare di più. | Dovresti studiare di più | Dovresti studiare di più.
 Mi dai il tuo numero? | Mi daresti il tuo numero | Mi daresti il tuo numero?
-Sa dirmi l’ora? | Saprebbe dirmi l’ora/Mi saprebbe dire l’ora | Saprebbe dirmi l’ora?
+Sa dirmi l’ora? | Saprebbe dirmi l’ora/Mi saprebbe dire l’ora | Saprebbe dirmi l’ora? | nicht: mi saprebbe dirmi | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 Preferisco il turno di mattina. | Preferirei il turno di mattina | Preferirei il turno di mattina.
 Ci fate vedere l’ufficio? | Ci fareste vedere l’ufficio | Ci fareste vedere l’ufficio?
 Potete aspettare un momento? | Potreste aspettare un momento | Potreste aspettare un momento?
@@ -518,8 +518,8 @@ Io cucino male, mio fratello molto male. → Mio fratello cucina … | peggio di
 Il nonno guida lentamente, la nonna molto lentamente. → La nonna guida … | più lentamente del nonno | La nonna guida più lentamente del nonno.
 Chiara lavora attentamente, Davide poco attentamente. → Davide lavora … | meno attentamente di Chiara | Davide lavora meno attentamente di Chiara.
 Tu parli chiaramente, il prof molto chiaramente. → Il prof parla … | più chiaramente di te | Il prof parla più chiaramente di te.
-Paolo studia molto, Giulia moltissimo. → Giulia studia … | più di Paolo | Giulia studia più di Paolo.
-Io dormo poco, tu pochissimo. → Tu dormi … | meno di me | Tu dormi meno di me.
+Paolo studia molto, Giulia moltissimo. → Giulia studia … | più di Paolo | Giulia studia più di Paolo. | nicht: di più di | tipp: più di Paolo: senza un altro di prima
+Io dormo poco, tu pochissimo. → Tu dormi … | meno di me | Tu dormi meno di me. | nicht: di meno di | tipp: meno di me: senza un altro di prima
 ! «als» = di: di Luca, di me, del nonno. Prima di «di + persona» diciamo solo più / meno: studia più di Paolo. || „als“ = di: di Luca, di me, del nonno. Vor „di + Person“ steht nur più / meno: studia più di Paolo.
 
 %übung mittel | Costruisci la frase

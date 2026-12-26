@@ -93,7 +93,11 @@
       "Può aiutarmi",
       "Mi può aiutare"
      ],
-     "modelAnswer": "Può aiutarmi?"
+     "modelAnswer": "Può aiutarmi?",
+     "reject": [
+      "mi può aiutarmi"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s6",

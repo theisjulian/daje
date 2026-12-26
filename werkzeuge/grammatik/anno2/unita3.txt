@@ -7,14 +7,14 @@
 Il **superlativo assoluto** dice che una qualità è **molto** forte, senza confronto: _Roma è **bellissima**_ = _Roma è **molto bella**_.
 | aggettivo senza l’ultima vocale + **-issimo** | bell-o → bell**issimo** · grand-e → grand**issimo** |
 | concorda con il nome | un museo famosissim**o**, una piazza famosissim**a**, musei famosissim**i**, piazze famosissim**e** |
-| -co / -go → **-chissimo / -ghissimo** | antico → anti**ch**issimo · lungo → lun**gh**issimo · stanco → stan**ch**issimo |
+| plurale in -chi / -ghi → **-chissimo / -ghissimo** | antico → anti**ch**issimo · lungo → lun**gh**issimo · stanco → stan**ch**issimo |
 | plurale in -ci → **-cissimo** | simpatico (simpatici) → simpati**c**issimo |
 **Avverbi** (non cambiano mai): bene → **benissimo**, male → **malissimo**, molto → **moltissimo**, poco → **pochissimo**. _A Roma abbiamo mangiato benissimo._
 **Forme speciali:** buono → **ottimo** (o buonissimo), cattivo → **pessimo** (o cattivissimo).
 Attenzione: mai _molto_ insieme a _-issimo_! _molto bello_ **o** _bellissimo_.
 #regel-de
 Der **absolute Superlativ** drückt einen sehr hohen Grad aus, ohne Vergleich: _bellissimo_ = _molto bello_ = „sehr schön“. Im Deutschen gibt es dafür keine eigene Endung.
-Bildung: Adjektiv ohne Endvokal + **-issimo/-issima/-issimi/-issime** (richtet sich nach dem Nomen). -co/-go → **-chissimo/-ghissimo** (antichissimo, lunghissimo); aber simpatico (Plural simpatici) → simpaticissimo.
+Bildung: Adjektiv ohne Endvokal + **-issimo/-issima/-issimi/-issime** (richtet sich nach dem Nomen). -go → **-ghissimo** (lunghissimo). -co richtet sich nach dem männlichen Plural: antichi → **antichissimo**, aber simpatici → **simpaticissimo**.
 Adverbien bleiben unverändert: **benissimo, malissimo, moltissimo, pochissimo**. Sonderformen: **ottimo** (sehr gut), **pessimo** (sehr schlecht).
 Nie _molto_ und _-issimo_ zusammen.
 
@@ -43,7 +43,7 @@ In agosto a Roma fa {caldissimo*|caldissima|caldissimi}.
 I gelati sono {buonissimi*|buonissime|benissimo}.
 La sera siamo {stanchissimi*|stancissimi|stanchissimo}, ma felici.
 A Roma abbiamo mangiato {benissimo*|buonissimo|benissimi}.
-! -issimo concorda con il nome; -co/-go → -chissimo/-ghissimo; l’avverbio (benissimo) non cambia. || -issimo richtet sich nach dem Nomen; -co/-go → -chissimo/-ghissimo; das Adverb (benissimo) bleibt unverändert.
+! -issimo concorda con il nome; -go → -ghissimo; per -co guarda il plurale maschile: stanchi → stanchissimo, simpatici → simpaticissimo; l’avverbio (benissimo) non cambia. || -issimo richtet sich nach dem Nomen; -go → -ghissimo; bei -co hilft der männliche Plural: stanchi → stanchissimo, simpatici → simpaticissimo; das Adverb (benissimo) bleibt unverändert.
 
 %übung leicht | Aggettivo o avverbio?
 ?sortieren | La parola in -issimo (o ottimo / pessimo) è un aggettivo o un avverbio? || Ist das Wort auf -issimo (oder ottimo / pessimo) ein Adjektiv oder ein Adverb?
@@ -204,11 +204,11 @@ Il viaggio in pullman è più lungo [che] comodo.
 (il Colosseo / + antico / la Basilica di San Pietro) | Il Colosseo è più antico della Basilica di San Pietro | Il Colosseo è più antico della Basilica di San Pietro.
 (Sara / – alta / Giulia) | Sara è meno alta di Giulia | Sara è meno alta di Giulia.
 (il treno / + comodo / l’autobus) | Il treno è più comodo dell’autobus | Il treno è più comodo dell’autobus.
-(Luca / = simpatico / Matteo) | simpatico come Matteo/simpatico quanto Matteo | Luca è simpatico come Matteo. (Anche: Luca è simpatico quanto Matteo.)
+(Luca / = simpatico / Matteo) | simpatico come Matteo/simpatico quanto Matteo | Luca è simpatico come Matteo. (Anche: Luca è simpatico quanto Matteo.) | nicht: più, meno | tipp: più / meno … di, ma: … come (uguale), senza più
 (le scarpe / + care / i jeans) | Le scarpe sono più care dei jeans | Le scarpe sono più care dei jeans.
 (la metro / – lenta / il tram) | La metro è meno lenta del tram | La metro è meno lenta del tram.
 (Roma / + grande / Firenze) | Roma è più grande di Firenze | Roma è più grande di Firenze.
-(i musei / = interessanti / le chiese) | interessanti come le chiese/interessanti quanto le chiese | I musei sono interessanti come le chiese. (Anche: I musei sono interessanti quanto le chiese.)
+(i musei / = interessanti / le chiese) | interessanti come le chiese/interessanti quanto le chiese | I musei sono interessanti come le chiese. (Anche: I musei sono interessanti quanto le chiese.) | nicht: più, meno | tipp: più / meno … di, ma: … come (uguale), senza più
 (l’estate a Roma / + calda / l’estate a Monaco) | L’estate a Roma è più calda dell’estate a Monaco | L’estate a Roma è più calda dell’estate a Monaco.
 
 %übung mittel | Costruisci la frase
@@ -263,7 +263,7 @@ Luca è più alto di Marco. → Marco è … | meno alto di Luca/più basso di L
 Il treno è più caro dell’autobus. → L’autobus è … | meno caro del treno/più economico del treno/meno costoso del treno | L’autobus è meno caro del treno. (Anche: più economico del treno, meno costoso del treno.)
 Sara canta meglio di me. → Io canto … | peggio di Sara/meno bene di Sara | Io canto peggio di Sara. (Anche: meno bene di Sara.) | nicht: più peggio | tipp: più peggio → senza più
 Il primo film è migliore del secondo. → Il secondo film è … | peggiore del primo/meno buono del primo/meno bello del primo | Il secondo film è peggiore del primo. (Anche: meno buono del primo, meno bello del primo.) | nicht: più peggiore | tipp: più peggiore → senza più
-Giulia è alta 1,65 m e anche Chiara è alta 1,65 m. → Giulia è … | alta come Chiara/alta quanto Chiara | Giulia è alta come Chiara. (Anche: alta quanto Chiara.)
+Giulia è alta 1,65 m e anche Chiara è alta 1,65 m. → Giulia è … | alta come Chiara/alta quanto Chiara | Giulia è alta come Chiara. (Anche: alta quanto Chiara.) | nicht: più, meno | tipp: più / meno … di, ma: … come (uguale), senza più
 Mi piace leggere, ma mi piace di più viaggiare. → Mi piace più viaggiare … | che leggere | Mi piace più viaggiare che leggere.
 A Roma ci sono 30 gradi, a Monaco 22. → A Roma fa più caldo … | che a Monaco | A Roma fa più caldo che a Monaco.
 Paolo ha 20 anni, Tommaso ha 8 anni. → Paolo è … | maggiore di Tommaso/più grande di Tommaso/più vecchio di Tommaso | Paolo è maggiore di Tommaso. (Anche: più grande di Tommaso, più vecchio di Tommaso.) | nicht: più maggiore | tipp: più maggiore → senza più
@@ -684,15 +684,15 @@ La sera ho cercato la mia sciarpa, ma non [l’]ho (trovare) [trovata].
 
 %übung schwer | Non ripetere!
 ?ergaenzen | Riscrivi la seconda frase con un pronome (lo, la, li, le o ne). || Schreibe den zweiten Satz mit einem Pronomen neu (lo, la, li, le oder ne).
-Ho perso la chiave. Ho cercato la chiave dappertutto. → … | L’ho cercata | L’ho cercata dappertutto.
-Abbiamo comprato i biglietti. Abbiamo pagato i biglietti online. → … | Li abbiamo pagati | Li abbiamo pagati online.
-Sara ha fatto molte foto. Ha mandato le foto alla nonna. → … | Le ha mandate | Le ha mandate alla nonna.
-Ho letto il messaggio di Luca. Non ho capito il messaggio. → … | Non l’ho capito | Non l’ho capito.
-I ragazzi hanno trovato una trattoria. Hanno scelto la trattoria per la cena. → … | L’hanno scelta | L’hanno scelta per la cena.
-Ho scritto due mail. Ho spedito le mail stamattina. → … | Le ho spedite | Le ho spedite stamattina.
-Abbiamo visto i gladiatori davanti al Colosseo. Abbiamo fotografato i gladiatori. → … | Li abbiamo fotografati | Li abbiamo fotografati.
-Ho comprato sei cartoline. Ho spedito tre cartoline. (ne) → … | Ne ho spedite tre | Ne ho spedite tre.
-Davide ha ordinato due pizze. Ha mangiato solo una pizza. (ne) → … | Ne ha mangiata | Ne ha mangiata solo una.
+Ho perso la chiave. Ho cercato la chiave dappertutto. → … | L’ho cercata | L’ho cercata dappertutto. | nicht: cercata la chiave | tipp: il pronome sostituisce il nome: non ripetere il nome
+Abbiamo comprato i biglietti. Abbiamo pagato i biglietti online. → … | Li abbiamo pagati | Li abbiamo pagati online. | nicht: pagati i biglietti | tipp: il pronome sostituisce il nome: non ripetere il nome
+Sara ha fatto molte foto. Ha mandato le foto alla nonna. → … | Le ha mandate | Le ha mandate alla nonna. | nicht: mandate le foto | tipp: il pronome sostituisce il nome: non ripetere il nome
+Ho letto il messaggio di Luca. Non ho capito il messaggio. → … | Non l’ho capito | Non l’ho capito. | nicht: capito il messaggio | tipp: il pronome sostituisce il nome: non ripetere il nome
+I ragazzi hanno trovato una trattoria. Hanno scelto la trattoria per la cena. → … | L’hanno scelta | L’hanno scelta per la cena. | nicht: scelta la trattoria | tipp: il pronome sostituisce il nome: non ripetere il nome
+Ho scritto due mail. Ho spedito le mail stamattina. → … | Le ho spedite | Le ho spedite stamattina. | nicht: spedite le mail | tipp: il pronome sostituisce il nome: non ripetere il nome
+Abbiamo visto i gladiatori davanti al Colosseo. Abbiamo fotografato i gladiatori. → … | Li abbiamo fotografati | Li abbiamo fotografati. | nicht: fotografati i gladiatori | tipp: il pronome sostituisce il nome: non ripetere il nome
+Ho comprato sei cartoline. Ho spedito tre cartoline. (ne) → … | Ne ho spedite tre | Ne ho spedite tre. | nicht: tre cartoline | tipp: il pronome sostituisce il nome: non ripetere il nome
+Davide ha ordinato due pizze. Ha mangiato solo una pizza. (ne) → … | Ne ha mangiata | Ne ha mangiata solo una. | nicht: una pizza | tipp: il pronome sostituisce il nome: non ripetere il nome
 
 %übung schwer | I souvenir del viaggio
 #pruefstand unchecked

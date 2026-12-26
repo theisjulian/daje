@@ -487,8 +487,9 @@
    "id": "u6-6a-030",
    "target": "il politecnico",
    "translations": [
-    "die Ingenieurakademie",
-    "technische Hochschule"
+    "die Technische Universität",
+    "die technische Hochschule",
+    "die Ingenieurakademie"
    ],
    "tags": [
     "fakultativ"
@@ -572,12 +573,14 @@
    "id": "u6-6a-036",
    "target": "fortunato/-a",
    "translations": [
-    "glücklich"
+    "glücklich (im Sinn von: Glück habend)",
+    "vom Glück begünstigt"
    ],
    "definition": "Che ha la buona sorte dalla sua parte.",
    "example": "Sei fortunato!",
    "related": "E fortunate",
-   "usage": "essere fortunato = Glück haben"
+   "usage": "essere fortunato = Glück haben",
+   "contrast": "Sei fortunato! = Du hast Glück! – Sei felice! = Du bist glücklich!"
   },
   {
    "id": "u6-6a-037",

@@ -121,7 +121,7 @@ Zeilen: 6
 ?ergaenzen | E adesso scrivi le frasi. || Und jetzt schreibe die Sätze.
 (io / svegliarsi / alle sette) | Mi sveglio alle sette | Mi sveglio alle sette.
 (noi / divertirsi / al parco) | Ci divertiamo al parco | Ci divertiamo al parco.
-(mia sorella / vestirsi / in fretta) | Mia sorella si veste in fretta | Mia sorella si veste in fretta.
+(mia sorella / vestirsi / in fretta) | Mia sorella si veste in fretta | Mia sorella si veste in fretta. | nicht: la mia sorella | tipp: un solo parente: senza articolo
 (tu / riposarsi / il sabato?) | Ti riposi il sabato | Ti riposi il sabato?
 
 @thema tutto | 7 · Estate in Italia | Parte A | Tutto + articolo | 2

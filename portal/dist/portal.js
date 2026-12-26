@@ -103,6 +103,11 @@ function contentList(kind) {
   // Lehrkräfte sehen sie weiter mit Hinweis. Daten bleiben unverändert.
   return kind === 'listening' && !(typeof isTeacher === 'function' && isTeacher()) ? all.filter(x => ownIds.has(x.id) || !listeningHiddenForLearners(x)) : all;
 }
+/* Build 43 (L41-12): Gibt es die Hörübung, ist sie für Lernende nur ausgeblendet? (sonst: gelöscht oder unbekannt) */
+function hoerenVerborgen(id) {
+  if (typeof isTeacher === 'function' && isTeacher()) return false;
+  return [...LISTENING_SEEDS, ...LISTENING_REVIEW_SEEDS, ...STOCK_PACKAGES.filter(x => x.kind === 'listening')].some(x => x.id === id && listeningHiddenForLearners(x));
+}
 function listeningHiddenForLearners(x) {
   // Nur für Browsertests der Lernenden-Ansicht von YouTube-Übungen (Player, Fokus-Modus): wie ein freigegebenes Paket
   if (typeof window !== 'undefined' && window.DAJE_E2E && window.DAJE_E2E_ALLE_HOEREN) return false;
@@ -1165,10 +1170,10 @@ function showTeaching(id) {
     const parts = x.questions.reduce((n, q) => n + TheisContent.scoreAnswer(q, '').max, 0);
     const gaps = x.questions.every(q => ['gap_fill', 'gap_choice', 'note_fill', 'table_fill'].includes(q.type) || TheisContent.scoreAnswer(q, '').max <= 1);
     return parts > x.questions.length ? ' · ' + (gaps ? plural(parts, 'Lücke', 'Lücken') : plural(parts, 'Teil', 'Teile')) : '';
-  })()}</b><span>${formats.join(' · ')}</span></div></div>${/* Build 27 (D26-16): Beschreibung, die nur den Titel wiederholt, weglassen */ x.description && !String(x.description).includes(x.title) ? `<p>${esc(x.description)}</p>` : ''}${workingLessonNotice(x)}${x.media?.type === 'speech' ? '<div class="editor-banner">Demomaterial mit synthetischer Browserstimme. Keine redaktionell freigegebene authentische Prüfungsaufnahme.</div>' : ''}<h3>Drucken oder als PDF speichern</h3><p>In der Vorschau wählst du Design, Schrift und die Sprache der Arbeitsanweisungen.</p><div class="studio-actions teaching-print-actions"><button class="button primary" data-portal="print-questions">Aufgabenblatt</button><button class="button secondary" data-portal="print-solutions">Lösungen</button><button class="button secondary" data-portal="print-key">Kurzer Schlüssel</button></div><h3>Vor dem Einsatz</h3><p>${
+  })()}</b><span>${formats.join(' · ')}</span></div></div>${/* Build 27 (D26-16): Beschreibung, die nur den Titel wiederholt, weglassen */ x.description && !String(x.description).includes(x.title) ? `<p>${esc(x.description)}</p>` : ''}${workingLessonNotice(x)}${x.media?.type === 'speech' ? '<div class="editor-banner">Demomaterial mit synthetischer Browserstimme. Keine redaktionell freigegebene authentische Prüfungsaufnahme.</div>' : ''}<h3>Drucken oder als PDF speichern</h3><p>In der Vorschau wählst du Design, Schrift und die Sprache der Arbeitsanweisungen.</p><div class="studio-actions teaching-print-actions"><button class="button primary" data-portal="print-questions">Arbeitsblatt</button><button class="button secondary" data-portal="print-solutions">Lösungsblatt</button><button class="button secondary" data-portal="print-key">Kurzer Schlüssel</button></div><h3>Vor dem Einsatz</h3><p>${
     x.kind === 'grammar'
-      ? 'Passen Niveau und Länge zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Aufgabenblatt ausdrucken.'
-      : 'Passen Niveau, Länge und Medium zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Aufgabenblatt ausdrucken und das Medium im Unterricht abspielen.'
+      ? 'Passen Niveau und Länge zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Arbeitsblatt ausdrucken.'
+      : 'Passen Niveau, Länge und Medium zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Arbeitsblatt ausdrucken und das Medium im Unterricht abspielen.'
   }</p><div class="studio-actions"><button class="button primary" data-kl-one="${esc(x.id)}">Mit Klasse teilen</button><button class="button secondary" data-portal="back-lesson">${x.kind === 'grammar' ? 'Übung ansehen' : 'Hörübung ansehen'}</button><button class="button secondary" data-portal="copy-embed" data-id="${esc(x.id)}">Einbett-Code kopieren</button></div>`;
   dialog.showModal();
 }

@@ -76,15 +76,15 @@ Il murale [che] preferisco è vicino alla stazione.
 %übung mittel | Due frasi, una frase
 ?ergaenzen | Unisci le due frasi con che, preposizione + cui o dove. || Verbinde die zwei Sätze mit che, Präposition + cui oder dove.
 Ho un amico. L’amico suona la batteria. → Ho un amico … | che suona la batteria | Ho un amico che suona la batteria.
-Questo è il parco. Nel parco facciamo skate. → Questo è il parco … | dove facciamo skate/in cui facciamo skate | Questo è il parco dove facciamo skate.
-Ti presento Sara. Con Sara faccio un corso di disegno. → Ti presento Sara, … | con cui faccio un corso di disegno | Ti presento Sara, con cui faccio un corso di disegno.
+Questo è il parco. Nel parco facciamo skate. → Questo è il parco … | dove facciamo skate/in cui facciamo skate | Questo è il parco dove facciamo skate. | nicht: nel parco, lì | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
+Ti presento Sara. Con Sara faccio un corso di disegno. → Ti presento Sara, … | con cui faccio un corso di disegno | Ti presento Sara, con cui faccio un corso di disegno. | nicht: con lei, con Sara | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
 Ho comprato un poster. Il poster costa poco. → Ho comprato un poster … | che costa poco | Ho comprato un poster che costa poco.
-Ecco la canzone. Ti ho parlato della canzone. → Ecco la canzone … | di cui ti ho parlato | Ecco la canzone di cui ti ho parlato.
+Ecco la canzone. Ti ho parlato della canzone. → Ecco la canzone … | di cui ti ho parlato | Ecco la canzone di cui ti ho parlato. | nicht: della canzone | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
 Conosco una ragazza. La ragazza disegna fumetti. → Conosco una ragazza … | che disegna fumetti | Conosco una ragazza che disegna fumetti.
-Questo è il professore. Ho chiesto un consiglio al professore. → Questo è il professore … | a cui ho chiesto un consiglio | Questo è il professore a cui ho chiesto un consiglio.
-Leggo il libro. Tu mi hai regalato il libro. → Leggo il libro … | che mi hai regalato/che tu mi hai regalato | Leggo il libro che mi hai regalato tu.
-È una città. Nella città vivono molti artisti. → È una città … | dove vivono molti artisti/in cui vivono molti artisti/dove molti artisti vivono/in cui molti artisti vivono | È una città dove vivono molti artisti.
-Ho visto il film. Tutti parlano del film. → Ho visto il film … | di cui tutti parlano/di cui parlano tutti | Ho visto il film di cui tutti parlano.
+Questo è il professore. Ho chiesto un consiglio al professore. → Questo è il professore … | a cui ho chiesto un consiglio | Questo è il professore a cui ho chiesto un consiglio. | nicht: al professore, a lui | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
+Leggo il libro. Tu mi hai regalato il libro. → Leggo il libro … | che mi hai regalato/che tu mi hai regalato | Leggo il libro che mi hai regalato tu. | nicht: regalato il libro | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
+È una città. Nella città vivono molti artisti. → È una città … | dove vivono molti artisti/in cui vivono molti artisti/dove molti artisti vivono/in cui molti artisti vivono | È una città dove vivono molti artisti. | nicht: nella città | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
+Ho visto il film. Tutti parlano del film. → Ho visto il film … | di cui tutti parlano/di cui parlano tutti | Ho visto il film di cui tutti parlano. | nicht: del film | tipp: il relativo sostituisce già la persona o la cosa: non ripeterla
 ! La preposizione della seconda frase resta: con Sara → con cui, del film → di cui. || Die Präposition aus dem zweiten Satz bleibt erhalten: con Sara → con cui, del film → di cui.
 
 %übung mittel | Metti in ordine
@@ -144,12 +144,12 @@ Sabato c’è una festa [a cui] sei invitata anche tu!
 
 %übung schwer | Chi ama la musica …
 ?ergaenzen | Trasforma le frasi: usa chi. || Forme die Sätze um: Verwende chi.
-Le persone che amano la musica vengono qui. | Chi ama la musica viene qui | Chi ama la musica viene qui.
-Le persone che non hanno il biglietto non entrano. | Chi non ha il biglietto non entra | Chi non ha il biglietto non entra.
-Le persone che arrivano presto trovano posto. | Chi arriva presto trova posto | Chi arriva presto trova posto.
-Le persone che vogliono dipingere portano i colori. | Chi vuole dipingere porta i colori | Chi vuole dipingere porta i colori.
-Le persone che abitano in centro vanno a piedi. | Chi abita in centro va a piedi | Chi abita in centro va a piedi.
-Le persone che fanno sport stanno meglio. | Chi fa sport sta meglio | Chi fa sport sta meglio.
+Le persone che amano la musica vengono qui. | Chi ama la musica viene qui | Chi ama la musica viene qui. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che non hanno il biglietto non entrano. | Chi non ha il biglietto non entra | Chi non ha il biglietto non entra. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che arrivano presto trovano posto. | Chi arriva presto trova posto | Chi arriva presto trova posto. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che vogliono dipingere portano i colori. | Chi vuole dipingere porta i colori | Chi vuole dipingere porta i colori. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che abitano in centro vanno a piedi. | Chi abita in centro va a piedi | Chi abita in centro va a piedi. | nicht: persone | tipp: chi = le persone che: usa solo chi
+Le persone che fanno sport stanno meglio. | Chi fa sport sta meglio | Chi fa sport sta meglio. | nicht: persone | tipp: chi = le persone che: usa solo chi
 ! chi = le persone che, ma il verbo è al singolare. || chi = die Leute, die …; das Verb steht aber im Singular.
 ?frei | Descrivi il tuo quartiere o la tua città. Scrivi 5 frasi con che, preposizione + cui, dove, chi e quello che. || Beschreibe dein Viertel oder deine Stadt. Schreibe 5 Sätze mit che, Präposition + cui, dove, chi und quello che.
 Abito in un quartiere che è molto verde. La via in cui abito è tranquilla. Vicino a casa c’è un parco dove gioco a basket. Chi ama lo sport qui sta bene. Quello che mi manca è un cinema.
@@ -422,15 +422,15 @@ Le mie sorelle (tradurre) [stavano traducendo] un testo d’inglese.
 
 %übung mittel | Con il pronome
 ?ergaenzen | Riscrivi la frase: sostituisci le parole dopo il verbo con un pronome. || Schreibe den Satz neu: Ersetze die Wörter nach dem Verb durch ein Pronomen.
-Sto leggendo il libro. | Lo sto leggendo/Sto leggendolo | Lo sto leggendo. / Sto leggendolo. | nicht: libro
-Stiamo guardando la partita. | La stiamo guardando/Stiamo guardandola | La stiamo guardando. / Stiamo guardandola. | nicht: partita
-Sara sta facendo i compiti. | li sta facendo/sta facendoli | Sara li sta facendo. / Sara sta facendoli. | nicht: compiti
-Stavo cercando le chiavi. | Le stavo cercando/Stavo cercandole | Le stavo cercando. / Stavo cercandole. | nicht: chiavi
-I ragazzi stanno dipingendo il muro. | lo stanno dipingendo/stanno dipingendolo | I ragazzi lo stanno dipingendo. / I ragazzi stanno dipingendolo. | nicht: muro
-Stai scrivendo a Luca? | Gli stai scrivendo/Stai scrivendogli | Gli stai scrivendo? / Stai scrivendogli? | nicht: Luca
-Stavamo aspettando Giulia. | La stavamo aspettando/Stavamo aspettandola | La stavamo aspettando. / Stavamo aspettandola. | nicht: Giulia
-Sto bevendo il caffè. | Lo sto bevendo/Sto bevendolo | Lo sto bevendo. / Sto bevendolo. | nicht: caffè
-State ascoltando la canzone? | La state ascoltando/State ascoltandola | La state ascoltando? / State ascoltandola? | nicht: canzone
+Sto leggendo il libro. | Lo sto leggendo/Sto leggendolo | Lo sto leggendo. / Sto leggendolo. | nicht: libro, lo sto leggendolo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Stiamo guardando la partita. | La stiamo guardando/Stiamo guardandola | La stiamo guardando. / Stiamo guardandola. | nicht: partita, la stiamo guardandola | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Sara sta facendo i compiti. | li sta facendo/sta facendoli | Sara li sta facendo. / Sara sta facendoli. | nicht: compiti, li sta facendoli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Stavo cercando le chiavi. | Le stavo cercando/Stavo cercandole | Le stavo cercando. / Stavo cercandole. | nicht: chiavi, le stavo cercandole | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+I ragazzi stanno dipingendo il muro. | lo stanno dipingendo/stanno dipingendolo | I ragazzi lo stanno dipingendo. / I ragazzi stanno dipingendolo. | nicht: muro, lo stanno dipingendolo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Stai scrivendo a Luca? | Gli stai scrivendo/Stai scrivendogli | Gli stai scrivendo? / Stai scrivendogli? | nicht: Luca, gli stai scrivendogli | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Stavamo aspettando Giulia. | La stavamo aspettando/Stavamo aspettandola | La stavamo aspettando. / Stavamo aspettandola. | nicht: Giulia, la stavamo aspettandola | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+Sto bevendo il caffè. | Lo sto bevendo/Sto bevendolo | Lo sto bevendo. / Sto bevendolo. | nicht: caffè, lo sto bevendolo | tipp: il pronome sta una volta sola: prima del verbo o attaccato
+State ascoltando la canzone? | La state ascoltando/State ascoltandola | La state ascoltando? / State ascoltandola? | nicht: canzone, la state ascoltandola | tipp: il pronome sta una volta sola: prima del verbo o attaccato
 ! Due possibilità: pronome + stare + gerundio oppure stare + gerundio con il pronome attaccato. || Zwei Möglichkeiten: Pronomen vor stare oder ans Gerundium angehängt.
 
 %übung schwer | Trova gli errori
@@ -621,12 +621,12 @@ Sono andata a letto (senza / cenare) [senza cenare]: ero troppo stanca!
 
 %übung schwer | Prima … poi …
 ?ergaenzen | Trasforma le frasi con dopo + infinito passato. || Forme die Sätze mit dopo + Infinitiv der Vergangenheit um.
-Prima faccio i compiti, poi esco. → Dopo … | aver fatto i compiti/avere fatto i compiti | Dopo aver fatto i compiti, esco.
-Prima Sara è arrivata a casa, poi ha cenato. → Dopo … | essere arrivata a casa | Dopo essere arrivata a casa, Sara ha cenato.
-Prima i ragazzi hanno provato la canzone, poi l’hanno registrata. → Dopo … | aver provato la canzone/avere provato la canzone | Dopo aver provato la canzone, i ragazzi l’hanno registrata.
-Prima ho letto il messaggio, poi l’ho cancellato. → Dopo … | aver letto il messaggio/avere letto il messaggio | Dopo aver letto il messaggio, l’ho cancellato.
-Prima Luca e Davide sono usciti, poi hanno chiamato Matteo. → Dopo … | essere usciti | Dopo essere usciti, Luca e Davide hanno chiamato Matteo.
-Prima Giulia e Chiara sono tornate da scuola, poi hanno mangiato. → Dopo … | essere tornate da scuola | Dopo essere tornate da scuola, Giulia e Chiara hanno mangiato.
+Prima faccio i compiti, poi esco. → Dopo … | aver fatto i compiti/avere fatto i compiti | Dopo aver fatto i compiti, esco. | nicht: di aver, di avere, che aver, che avere | tipp: dopo + infinito: senza di o che
+Prima Sara è arrivata a casa, poi ha cenato. → Dopo … | essere arrivata a casa | Dopo essere arrivata a casa, Sara ha cenato. | nicht: di essere, che essere | tipp: dopo + infinito: senza di o che
+Prima i ragazzi hanno provato la canzone, poi l’hanno registrata. → Dopo … | aver provato la canzone/avere provato la canzone | Dopo aver provato la canzone, i ragazzi l’hanno registrata. | nicht: di aver, di avere, che aver, che avere | tipp: dopo + infinito: senza di o che
+Prima ho letto il messaggio, poi l’ho cancellato. → Dopo … | aver letto il messaggio/avere letto il messaggio | Dopo aver letto il messaggio, l’ho cancellato. | nicht: di aver, di avere, che aver, che avere | tipp: dopo + infinito: senza di o che
+Prima Luca e Davide sono usciti, poi hanno chiamato Matteo. → Dopo … | essere usciti | Dopo essere usciti, Luca e Davide hanno chiamato Matteo. | nicht: di essere, che essere | tipp: dopo + infinito: senza di o che
+Prima Giulia e Chiara sono tornate da scuola, poi hanno mangiato. → Dopo … | essere tornate da scuola | Dopo essere tornate da scuola, Giulia e Chiara hanno mangiato. | nicht: di essere, che essere | tipp: dopo + infinito: senza di o che
 ! ho fatto → dopo aver fatto; è arrivata → dopo essere arrivata; sono usciti → dopo essere usciti. || ho fatto → dopo aver fatto; è arrivata → dopo essere arrivata.
 ?frei | Racconta la tua giornata di ieri in 5 frasi. Usa prima di, dopo aver / dopo essere, per, senza e invece di + infinito. || Erzähle in 5 Sätzen von deinem gestrigen Tag. Verwende prima di, dopo aver / dopo essere, per, senza und invece di + Infinitiv.
 Prima di andare a scuola ho fatto colazione. Sono uscito senza prendere la giacca. Dopo essere tornato a casa, ho mangiato. Dopo aver fatto i compiti, sono andato al parco per giocare a basket. La sera, invece di guardare la TV, ho letto un fumetto.

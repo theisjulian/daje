@@ -495,13 +495,16 @@
    "id": "u4-4b-032",
    "target": "basare su qs",
    "translations": [
+    "etw. auf etw. stützen",
+    "etw. auf etw. gründen",
     "basieren auf etw."
    ],
    "definition": "Avere come base.",
    "example": "Il film è basato su una storia vera.",
    "acceptedAnswers": [
     "basare su"
-   ]
+   ],
+   "usage": "basarsi su / essere basato su qs = auf etw. basieren"
   },
   {
    "id": "u4-4b-033",

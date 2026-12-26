@@ -87,7 +87,9 @@ function lessonStatus(x) {
 function workingFlagsHTML(x) {
   const f = [];
   if (isUncheckedLesson(x)) f.push(x.kind === 'grammar' || !x.media ? '<span class="flag">Nicht fachlich geprüft</span>' : '<span class="flag">Nicht am Audio geprüft</span>');
-  if (lessonRightsOpen(x)) f.push('<span class="flag">Rechte offen</span>');
+  // Build 43 (L41-12): gleich sagen, was es für die Klasse heißt – Grund „Rechte offen“ steht auf der Übungsseite
+  if (x.kind !== 'grammar' && listeningHiddenForLearners(x)) f.push('<span class="flag">nur für dich sichtbar</span>');
+  else if (lessonRightsOpen(x)) f.push('<span class="flag">Rechte offen</span>');
   return f.join('') || '<span class="flag">Arbeitsfassung</span>';
 }
 function workingStatusHTML(x, gram) {
@@ -133,7 +135,7 @@ function lessonCard(x) {
       ${teacher || st.done || st.answered ? `<div class="lcard-state">${esc(state)}</div>` : ''}
       <div class="lcard-foot">
         <button class="button primary" data-lesson="${esc(x.id)}">${action}</button>
-        ${teacher ? `<button class="button secondary" data-teaching="${esc(x.id)}">Aufgabenblatt</button>` : ''}
+        ${teacher ? `<button class="button secondary" data-teaching="${esc(x.id)}">Arbeitsblatt</button>` : ''}
         ${favoriteButton('listening', x.id)}
       </div>
     </div>
@@ -713,7 +715,7 @@ function portalHome() {
 
 /* ---------- Katalog ---------- */
 
-function filteredLessons() {
+function filteredLessons(mitArbeit = false) {
   const f = portalFilters;
   return contentList('listening').filter(
     x =>
@@ -721,7 +723,7 @@ function filteredLessons() {
       (f.level === 'all' || x.level === f.level) &&
       (!f.media || f.media === 'all' || mediaKind(x) === f.media) &&
       (!f.series || x.series === f.series) &&
-      !(f.hideWorking && isTeacher() && isWorkingLesson(x)) &&
+      !(f.hideWorking && !mitArbeit && isTeacher() && isWorkingLesson(x)) &&
       (x.title + ' ' + x.description + ' ' + x.topics.join(' '))
         .toLocaleLowerCase()
         .includes(f.query.toLocaleLowerCase())
@@ -758,6 +760,10 @@ function refreshCatalog() {
       .sort((a, b) => hoerZielRang(a[0]) - hoerZielRang(b[0]) || a[1] - b[1])
       .map(([x]) => lessonCard(x))
       .join('') ||
+    (portalFilters.hideWorking && isTeacher() && filteredLessons(true).length
+      ? // Build 43 (L41-19): Der Leertext nennt den wahren Grund und bietet den Weg zurück
+        `<section class="empty"><h2>Alles ausgeblendet.</h2><p>Hier gibt es im Moment nur Arbeitsfassungen.</p><button class="button secondary" data-working-show>Arbeitsfassungen wieder zeigen</button></section>`
+      : '') ||
     emptyPortal(
       'Hier ist es noch ruhig.',
       'Für diese Auswahl gibt es noch keine Hörübung. Wähle eine andere Sprache oder ein anderes Niveau.'
@@ -805,7 +811,7 @@ function listeningCatalog() {
       ${chipRow('Niveau', 'level', [['all', 'Alle'], ...LEVELS.map(l => [l, l, !all.some(x => x.level === l)])])}
       ${/* Build 24 (L23-13): nur Medien, die es gibt (keine Computerstimme mehr → kein „Stimme“); bei nur einem Medium kein Filter */
       (kinds => (kinds.length > 1 || (portalFilters.media && portalFilters.media !== 'all') ? chipRow('Medium', 'media', [['all', 'Alle'], ...['video', 'audio', 'link', 'film', 'speech'].map(k => [k, MEDIA_LABELS[k], !kinds.includes(k)])]) : ''))([...new Set(all.map(mediaKind))])}
-      ${working ? `<label class="switch"><input id="hide-working" type="checkbox" ${portalFilters.hideWorking ? 'checked' : ''}><span>Arbeitsfassungen ausblenden (${working})</span></label>` : ''}
+      ${/* Build 43 (L41-19): Schalter nur, wenn ohne Arbeitsfassungen etwas übrig bleibt (oder er schon an ist) */ working && (working < all.length || portalFilters.hideWorking) ? `<label class="switch"><input id="hide-working" type="checkbox" ${portalFilters.hideWorking ? 'checked' : ''}><span>Arbeitsfassungen ausblenden (${working})</span></label>` : ''}
     </section>`}
     ${listenLevelNote(all)}
     <div class="catalog-count" id="catalog-count" aria-live="polite"></div>
@@ -814,6 +820,12 @@ function listeningCatalog() {
   refreshCatalog();
 }
 
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('[data-working-show]')) return;
+  portalFilters.hideWorking = false;
+  listeningCatalog();
+  $('main').querySelector('h1')?.focus?.({ preventScroll: true });
+});
 /* Leerer Zustand (Build 9, UI9-12): eine Komponente für Merkliste, Verlauf, Suche – Symbol, Titel, Satz, eine Aktion. */
 function emptyPortal(title, text, to = 'hoeren', label = 'Hörverstehen entdecken', sym = '') {
   const ico = sym && typeof icon === 'function' ? `<span class="empty-ico" aria-hidden="true">${icon(sym)}</span>` : '';

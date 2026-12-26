@@ -35,7 +35,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Paolo Borsellino“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 1. Dezember 2026, Version 153631714: https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&action=history). Beispielsätze wörtlich aus dem bearbeiteten Lesetext von g-it11-societa-m1; Text bearbeitet und vereinfacht (daje): Auswahl aus Einleitung, „Origini e formazione“ und „La strage di via D’Amelio“, stark gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "citation": "Text nach: Voce „Paolo Borsellino“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 1. Dezember 2026, Version 153631714: https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&action=history). Beispielsätze wörtlich aus dem bearbeiteten Lesetext von g-it11-societa-m1; Text bearbeitet und vereinfacht (daje): Auswahl aus Einleitung, „Origini e formazione“ und „La strage di via D’Amelio“, stark gekürzt, einfachere Sätze. Zahl der Verurteilungen 1987 als «più di 300», weil die Voci abweichen (342, 346, 360). Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
    "url": "https://it.wikipedia.org/w/index.php?title=Paolo_Borsellino&oldid=153631714",
    "rights": "cleared",
    "meta": {
@@ -160,7 +160,7 @@
     "die Verurteilung"
    ],
    "definition": "La decisione del giudice che stabilisce una pena.",
-   "example": "Il 16 dicembre 1987 la sentenza di primo grado stabilì 360 condanne.",
+   "example": "Il 16 dicembre 1987 la sentenza di primo grado stabilì più di 300 condanne.",
    "grammar": {
     "partOfSpeech": "noun",
     "article": "la",

@@ -108,7 +108,11 @@
       "possa fidarti",
       "ti possa fidare"
      ],
-     "modelAnswer": "Credo che tu possa fidarti di lei."
+     "modelAnswer": "Credo che tu possa fidarti di lei.",
+     "reject": [
+      "ti possa fidarti"
+     ],
+     "hint": "il pronome sta una volta sola: prima del verbo o attaccato"
     },
     {
      "id": "s8",

@@ -557,7 +557,7 @@ function edRightsHTML(x, open) {
   const cur = x.sources[0]?.rights || 'own';
   const body = `<p class="small">Darfst du das Material für deine Klasse verwenden? Das bestätigst du einmal pro Übung.</p>
       <div class="ed-rights-opts" role="radiogroup" aria-label="Nutzungsrechte">${ED_RIGHTS.map(([v, l, d]) => `<label class="ed-right ${cur === v ? 'on' : ''}"><input type="radio" name="ed-rights" data-ed="rights" value="${v}" ${cur === v ? 'checked' : ''}><span><b>${l}</b><small>${d}</small></span></label>`).join('')}</div>
-      ${edField('Quelle (steht auf dem Aufgabenblatt)', `<textarea data-ed="citation" rows="2" maxlength="1000">${esc(x.sources[0]?.citation || '')}</textarea>`, 'z. B. „Eigener Text“ oder „Video von RAI Scuola, YouTube“')}`;
+      ${edField('Quelle (steht auf dem Arbeitsblatt)', `<textarea data-ed="citation" rows="2" maxlength="1000">${esc(x.sources[0]?.citation || '')}</textarea>`, 'z. B. „Eigener Text“ oder „Video von RAI Scuola, YouTube“')}`;
   return open
     ? `<section class="ed-box ed-rights warn" id="ed-rights"><h3>Quelle und Rechte · noch zu klären</h3>${body}</section>`
     : `<details class="ed-box ed-rights" id="ed-rights"><summary>Quelle und Rechte · ${esc((ED_RIGHTS.find(r => r[0] === cur) || ED_RIGHTS[0])[1])}</summary>${body}</details>`;
@@ -854,7 +854,7 @@ function edQuestionHTML(q, i, n) {
   } else if (q.type === 'open_answer')
     body =
       edField('Mögliche Lösung (Erwartungshorizont)', `<textarea data-ed-q="${i}" data-k="model" rows="3">${esc(q.modelAnswer || '')}</textarea>`, 'Lernende sehen sie nach der Korrektur zum Vergleich. Keine automatische Bewertung.') +
-      `<div class="ed-grid">${edField('Schreibzeilen im Aufgabenblatt', `<select data-ed-q="${i}" data-k="lines">${[2, 3, 4, 6, 8, 10].map(n => `<option ${n === (q.lines || 4) ? 'selected' : ''}>${n}</option>`).join('')}</select>`)}${edField('Punkte', `<select data-ed-q="${i}" data-k="points">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option ${n === (q.points || 2) ? 'selected' : ''}>${n}</option>`).join('')}</select>`)}</div>`;
+      `<div class="ed-grid">${edField('Schreibzeilen im Arbeitsblatt', `<select data-ed-q="${i}" data-k="lines">${[2, 3, 4, 6, 8, 10].map(n => `<option ${n === (q.lines || 4) ? 'selected' : ''}>${n}</option>`).join('')}</select>`)}${edField('Punkte', `<select data-ed-q="${i}" data-k="points">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option ${n === (q.points || 2) ? 'selected' : ''}>${n}</option>`).join('')}</select>`)}</div>`;
   else if (q.type === 'true_false')
     body = edField(
       'Die Aussage ist …',

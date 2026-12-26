@@ -105,7 +105,11 @@
      "acceptedAnswers": [
       "Mia madre è già partita"
      ],
-     "modelAnswer": "Mia madre è già partita."
+     "modelAnswer": "Mia madre è già partita.",
+     "reject": [
+      "la mia madre"
+     ],
+     "hint": "un solo parente: senza articolo"
     },
     {
      "id": "s8",

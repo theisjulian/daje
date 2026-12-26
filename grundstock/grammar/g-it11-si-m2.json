@@ -56,7 +56,11 @@
      "acceptedAnswers": [
       "si cena presto"
      ],
-     "modelAnswer": "In Germania si cena presto."
+     "modelAnswer": "In Germania si cena presto.",
+     "reject": [
+      "la gente"
+     ],
+     "hint": "si = la gente, tutti, uno: usa solo si"
     },
     {
      "id": "s2",
@@ -64,7 +68,11 @@
      "acceptedAnswers": [
       "si mangia il panettone"
      ],
-     "modelAnswer": "A Natale si mangia il panettone."
+     "modelAnswer": "A Natale si mangia il panettone.",
+     "reject": [
+      "la gente"
+     ],
+     "hint": "si = la gente, tutti, uno: usa solo si"
     },
     {
      "id": "s3",
@@ -72,7 +80,11 @@
      "acceptedAnswers": [
       "si studiano due lingue"
      ],
-     "modelAnswer": "In questa scuola si studiano due lingue."
+     "modelAnswer": "In questa scuola si studiano due lingue.",
+     "reject": [
+      "tutti"
+     ],
+     "hint": "si = la gente, tutti, uno: usa solo si"
     },
     {
      "id": "s4",
@@ -80,7 +92,11 @@
      "acceptedAnswers": [
       "ci si alza presto"
      ],
-     "modelAnswer": "In montagna ci si alza presto."
+     "modelAnswer": "In montagna ci si alza presto.",
+     "reject": [
+      "la gente"
+     ],
+     "hint": "si = la gente, tutti, uno: usa solo si"
     },
     {
      "id": "s5",
@@ -88,7 +104,11 @@
      "acceptedAnswers": [
       "si leggono le notizie online"
      ],
-     "modelAnswer": "Oggi si leggono le notizie online."
+     "modelAnswer": "Oggi si leggono le notizie online.",
+     "reject": [
+      "tutti"
+     ],
+     "hint": "si = la gente, tutti, uno: usa solo si"
     },
     {
      "id": "s6",
@@ -96,7 +116,11 @@
      "acceptedAnswers": [
       "si è stanchi"
      ],
-     "modelAnswer": "Quando si è stanchi, si dorme male."
+     "modelAnswer": "Quando si è stanchi, si dorme male.",
+     "reject": [
+      "uno"
+     ],
+     "hint": "si = la gente, tutti, uno: usa solo si"
     },
     {
      "id": "s7",
@@ -104,7 +128,11 @@
      "acceptedAnswers": [
       "ci si saluta con due baci"
      ],
-     "modelAnswer": "In Italia ci si saluta con due baci."
+     "modelAnswer": "In Italia ci si saluta con due baci.",
+     "reject": [
+      "la gente"
+     ],
+     "hint": "si = la gente, tutti, uno: usa solo si"
     },
     {
      "id": "s8",
@@ -112,7 +140,11 @@
      "acceptedAnswers": [
       "si condividono troppe foto"
      ],
-     "modelAnswer": "Sui social si condividono troppe foto."
+     "modelAnswer": "Sui social si condividono troppe foto.",
+     "reject": [
+      "le persone"
+     ],
+     "hint": "si = la gente, tutti, uno: usa solo si"
     },
     {
      "id": "s9",
@@ -120,7 +152,11 @@
      "acceptedAnswers": [
       "si è giovani"
      ],
-     "modelAnswer": "Quando si è giovani, si vuole cambiare il mondo."
+     "modelAnswer": "Quando si è giovani, si vuole cambiare il mondo.",
+     "reject": [
+      "uno"
+     ],
+     "hint": "si = la gente, tutti, uno: usa solo si"
     }
    ]
   }
