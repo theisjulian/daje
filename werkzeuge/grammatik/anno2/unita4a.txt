@@ -43,27 +43,27 @@ Luca chiede {perché*|che|di} Giulia non risponde.
 ! frase → dice che · domanda → chiede se / dove / quando / perché · imperativo → dice di + infinito. || Aussage → dice che · Frage → chiede se / dove / quando / perché · Aufforderung → dice di + Infinitiv.
 
 %übung leicht | Chi è «io»?
-?mc | Qual è la frase giusta? || Welcher Satz gibt die Aussage richtig wieder?
+?mc | Qual è la frase giusta? || Welcher Satz gibt die Aussage richtig wieder?\nSara: «Il mio capo è simpatico.»
 Sara: «Il mio capo è simpatico.»
 * Sara dice che il suo capo è simpatico.
 - Sara dice che il mio capo è simpatico.
 - Sara dice che il tuo capo è simpatico.
-?mc | Qual è la frase giusta? || Welcher Satz gibt die Aussage richtig wieder?
+?mc | Qual è la frase giusta? || Welcher Satz gibt die Aussage richtig wieder?\nGiulia e Anna: «Cerchiamo un lavoro per l’estate.»
 Giulia e Anna: «Cerchiamo un lavoro per l’estate.»
 * Giulia e Anna dicono che cercano un lavoro per l’estate.
 - Giulia e Anna dicono che cerchiamo un lavoro per l’estate.
 - Giulia e Anna dicono che cercate un lavoro per l’estate.
-?mc | Qual è la frase giusta? || Welcher Satz gibt die Frage richtig wieder?
+?mc | Qual è la frase giusta? || Welcher Satz gibt die Frage richtig wieder?\nPaolo mi chiede: «Hai tempo?»
 Paolo mi chiede: «Hai tempo?»
 * Paolo mi chiede se ho tempo.
 - Paolo mi chiede se hai tempo.
 - Paolo mi chiede che ho tempo.
-?mc | Qual è la frase giusta? || Welcher Satz gibt die Aussage richtig wieder?
+?mc | Qual è la frase giusta? || Welcher Satz gibt die Aussage richtig wieder?\nChiara: «Mi piace il mio lavoro.»
 Chiara: «Mi piace il mio lavoro.»
 * Chiara dice che le piace il suo lavoro.
 - Chiara dice che mi piace il suo lavoro.
 - Chiara dice che le piace il mio lavoro.
-?mc | Qual è la frase giusta? || Welcher Satz gibt die Frage richtig wieder?
+?mc | Qual è la frase giusta? || Welcher Satz gibt die Frage richtig wieder?\nDavide mi chiede: «Dove lavora tua madre?»
 Davide mi chiede: «Dove lavora tua madre?»
 * Davide mi chiede dove lavora mia madre.
 - Davide mi chiede dove lavora tua madre.
@@ -159,7 +159,7 @@ Dice anche [di] non dimenticare un documento.
 Poi chiede [quando] finisce la scuola: a giugno o a luglio?
 Alla fine dice che Pietro (dovere) [deve] richiamare domani mattina.
 Io rispondo che mio fratello (essere) [è] ancora a scuola e che la (richiamare) [richiama] più tardi.
-?frei | Un amico italiano ti scrive: «Ciao! Come stai? Ho trovato un tirocinio in una pizzeria. Il lavoro mi piace. Vieni a trovarmi in estate? Scrivimi presto!» Racconta ai tuoi genitori che cosa dice e che cosa chiede (5 frasi). || Ein italienischer Freund schreibt dir. Erzähle deinen Eltern in 5 Sätzen, was er sagt und was er fragt.
+?frei | Un amico italiano ti scrive: «Ciao! Come stai? Ho trovato un tirocinio in una pizzeria. Il lavoro mi piace. Vieni a trovarmi in estate? Scrivimi presto!» Racconta ai tuoi genitori che cosa dice e che cosa chiede (5 frasi). || Ein italienischer Freund schreibt dir. Erzähle deinen Eltern in 5 Sätzen, was er sagt und was er fragt.\n«Ciao! Come stai? Ho trovato un tirocinio in una pizzeria. Il lavoro mi piace. Vieni a trovarmi in estate? Scrivimi presto!»
 Marco chiede come sto. Dice che ha trovato un tirocinio in una pizzeria. Dice che il lavoro gli piace. Chiede se vengo a trovarlo in estate. Dice di scrivergli presto.
 Zeilen: 5
 
@@ -289,7 +289,8 @@ I miei insegnanti (scrivere) [scriverebbero] volentieri una lettera per me.
 Io e mia madre (venire) [verremmo] volentieri a visitare l’agenzia.
 (sapere, Lei) [Saprebbe] dirmi quando è possibile?
 Mi (fare) [farebbe] molto piacere ricevere una Sua risposta.
-Cordiali saluti, Elena
+Cordiali saluti,
+Elena
 
 %übung schwer | Più gentile, per favore!
 ?ergaenzen | Riscrivi le frasi in modo più gentile: metti il verbo al condizionale. || Formuliere höflicher: Setze das Verb ins Konditional.
@@ -575,13 +576,16 @@ Alla fine la direttrice mi ha detto: «Hai lavorato {benissimo*|buonissimo|migli
 
 %übung schwer | Dopo il colloquio
 ?luecke | Completa la mail. + = comparativo (più …, meglio …), ++ = forma in -issimo. || Ergänze die Mail. + = Komparativ (più …, meglio …), ++ = Form auf -issimo.
-Cara Giulia, ieri ho fatto il colloquio: è andato (++ bene) [benissimo]!
+Cara Giulia,
+ieri ho fatto il colloquio: è andato (++ bene) [benissimo]!
 Mi sono preparato (+ bene) [meglio] dell’ultima volta.
 Ho parlato (+ lento) [più lentamente] e ho ascoltato (+ attento) [più attentamente].
 L’anno scorso invece il colloquio è andato (++ male) [malissimo].
 Ero nervoso e ho risposto (+ male) [peggio] degli altri candidati.
 Questo posto è (+ buono) [migliore] di quello dell’anno scorso: è anche vicino a casa.
-Devo rispondere alla direttrice il (+ presto) [più presto] possibile. A presto, Davide
+Devo rispondere alla direttrice il (+ presto) [più presto] possibile.
+A presto,
+Davide
 ! bene → meglio → benissimo · male → peggio → malissimo · buono (aggettivo) → migliore. || bene → meglio → benissimo · male → peggio → malissimo · buono (Adjektiv) → migliore.
 ?frei | Confronta te stesso/a con un amico o un’amica: che cosa fate meglio, peggio, di più, di meno, più velocemente …? Scrivi 5 frasi. || Vergleiche dich mit einem Freund oder einer Freundin: Was macht ihr besser, schlechter, mehr, weniger, schneller …? Schreibe 5 Sätze.
 Io disegno meglio di Lena, ma lei canta meglio di me. Lena corre più velocemente di me. Io leggo di più, lei fa più sport. In matematica lei capisce tutto più facilmente. Io invece parlo l’italiano benissimo!

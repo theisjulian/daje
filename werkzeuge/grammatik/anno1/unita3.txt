@@ -283,7 +283,8 @@ loro | [preferiscono] | [restituiscono] | [spediscono]
 
 %übung schwer | Una mail da scuola
 ?luecke | Scrivi i verbi (fare, capire, finire, preferire, dormire). || Ergänze die Verben.
-Ciao Lena! Oggi a scuola (fare, noi) [facciamo] un test di geografia.
+Ciao Lena!
+Oggi a scuola (fare, noi) [facciamo] un test di geografia.
 Io (capire) [capisco] tutto, ma la mia amica no.
 Il test (finire) [finisce] alle dieci.
 Dopo, noi (fare) [facciamo] educazione fisica: io (preferire) [preferisco] la pallavolo.
@@ -295,7 +296,10 @@ I miei compagni (preferire) [preferiscono] il basket.
 %übung schwer | Un’e-mail sulla mia scuola
 #pruefstand unchecked
 ?frei | Scrivi un’e-mail a Giulia sulla tua scuola (40–60 parole). Usa fare e almeno tre verbi in -isc- (capire, finire, preferire, pulire …). || Schreib Giulia eine E-Mail über deine Schule (40–60 Wörter). Verwende fare und mindestens drei Verben mit -isc- (capire, finire, preferire, pulire …).
-Cara Giulia, le lezioni cominciano alle otto e finiscono all’una. Il lunedì facciamo due ore di matematica. Io capisco bene la matematica, ma preferisco l’italiano! Alle dieci facciamo una pausa e mangiamo un panino. Dopo la lezione di arte puliamo i banchi. Il pomeriggio faccio i compiti. E tu che cosa preferisci? Ciao, Anna
+Cara Giulia,
+le lezioni cominciano alle otto e finiscono all’una. Il lunedì facciamo due ore di matematica. Io capisco bene la matematica, ma preferisco l’italiano! Alle dieci facciamo una pausa e mangiamo un panino. Dopo la lezione di arte puliamo i banchi. Il pomeriggio faccio i compiti. E tu che cosa preferisci?
+Ciao,
+Anna
 Zeilen: 6
 ! Controlla: (1) **Contenuto:** orario, materie, pausa, pomeriggio e una domanda a Giulia. (2) **Verbi in -isc-:** io capisco, tu preferisci, loro finiscono, ma noi puliamo (senza -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno. || Prüfe selbst: (1) **Inhalt:** Stundenplan, Fächer, Pause, Nachmittag und eine Frage an Giulia. (2) **Verben mit -isc-:** io capisco, tu preferisci, loro finiscono, aber noi puliamo (ohne -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno.
 

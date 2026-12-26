@@ -1419,7 +1419,7 @@ function titelAmbito(t) {
 function promptWahlHTML(p) {
   const teile = String(p || '').split(/(?=\*\*\d\.\d\*\*)/);
   if (teile.length < 3 || !/^\*\*\d\.1\*\*/.test(teile[1])) return rich(p);
-  return `${rich(teile[0].trim())}<ul class="q-wahl">${teile.slice(1).map(t => `<li>${rich(t.trim())}</li>`).join('')}</ul>`;
+  return `${rich(teile[0].trim())}<ul class="q-wahl">${teile.slice(1).map(t => { const m = /^\*\*(\d\.\d)\*\*\s*([\s\S]*)$/.exec(t); return `<li><b class="wahl-n">${m[1]} </b><span>${rich(m[2].trim())}</span></li>`; }).join('')}</ul>`;
 }
 /* Build 24 (S23-23): „Achte auf: <Thema>“ nur bei Grammatikthemen – bei den Lehrplanthemen (Feste, Geografia …) wiederholte
    die Zeile nur den Thementitel. */
@@ -1813,7 +1813,7 @@ function questionHTML(x, q, index, state) {
   // als Hauptanweisung da, die italienische klein darunter (kein „Auf Deutsch“-Knopf mehr nötig).
   const deFirst = !!q.promptHelp && typeof instrPref !== 'undefined' && instrPref === 'de';
   const promptHTML = deFirst
-    ? `<div class="q-prompt" lang="de">${rich(q.promptHelp)}</div><div class="q-prompt-ziel" lang="${esc(x.language)}">${rich(prompt)}</div>`
+    ? `<div class="q-prompt" lang="de">${rich(hilfeDaneben(q))}</div><div class="q-prompt-ziel" lang="${esc(x.language)}">${rich(prompt)}</div>`
     : `<div class="q-prompt">${promptWahlHTML(prompt)}</div>`;
   // Build 15 (L15-10): Sprachmittlung – der Auftrag steht auf dem iPhone schon ganz oben (auftragHTML). In der Aufgabe
   // dann nur ein kurzer Verweis „Auftrag oben · 70–100 Wörter“; wo die Karte fehlt (iPad/Laptop mit Textspalte), bleibt der
@@ -1821,9 +1821,9 @@ function questionHTML(x, q, index, state) {
   const ref = schreibArt(x) === 'sprachmittlung' && q.type === 'open_answer' && x.questions.find(z => z.type === 'open_answer') === q;
   // Build 29 (Stopp-Liste): der Umfang steht einmal – im Wortzähler am Feld („0 / 70–100 Wörter“), nicht noch im Verweis
   const refHTML = ref ? `<p class="auftrag-ref"><span>Auftrag oben</span> <a href="#auftrag-h" data-auftrag-oben>Ganzer Auftrag</a></p>` : '';
-  return `<fieldset class="q${index === focusIndex ? ' is-current' : ''}${ref ? ' hat-auftrag' : ''}" id="q-${esc(q.id)}" data-index="${index}"><legend class="sr-only">Frage ${index + 1}: ${deFirst ? `<span lang="de">${esc(q.promptHelp)}</span>` : `<span lang="${esc(x.language)}">${esc(plainRich(q.prompt))}</span>`}</legend>
+  return `<fieldset class="q${index === focusIndex ? ' is-current' : ''}${ref ? ' hat-auftrag' : ''}" id="q-${esc(q.id)}" data-index="${index}"><legend class="sr-only">Frage ${index + 1}: ${deFirst ? `<span lang="de">${esc(hilfeDaneben(q))}</span>` : `<span lang="${esc(x.language)}">${esc(plainRich(q.prompt))}</span>`}</legend>
     <div class="q-head" aria-hidden="true"><span class="q-num">${index + 1}</span><div><div class="q-type">${phase ? `<span class="q-phase">${esc(phase[1])}</span>` : ''}${LISTENING_FORMAT_LABELS[q.type]}</div>${promptHTML}</div></div>${refHTML}
-    ${q.promptHelp && !deFirst ? helpToggleHTML(q.promptHelp) : ''}${q.type === 'open_answer' ? key : ''}<div class="q-options">${field}</div>${q.type === 'open_answer' ? '' : key}${feedback}</fieldset>`;
+    ${q.promptHelp && !deFirst ? helpToggleHTML(hilfeDaneben(q)) : ''}${q.type === 'open_answer' ? key : ''}<div class="q-options">${field}</div>${q.type === 'open_answer' ? '' : key}${feedback}</fieldset>`;
 }
 /* Build 12 (FD-03 a): Grammatikaufgabe ohne eigene Erklärung, falsch oder teilweise richtig → Verweis auf den Merkkasten
    des Themas als Hinweis vor der Lösung. Öffnet auf dem Handy das Halbblatt, mittel das Seitenblatt, breit die linke Spalte. */
@@ -2458,10 +2458,19 @@ const RICH = [
 function rich(t) {
   // Build 24 (S23-22): Endungen wie „-ino“ nicht nach dem Bindestrich umbrechen (Text bleibt gleich, nur ein Rahmen)
   return RICH.reduce((h, [re, to]) => h.replace(re, to), esc(String(t ?? '')))
+    .replace(/(^|[\s(«„>])([^\s<>()«»„“/]{0,20}(?:\/-\p{L}{1,8})+)(?![\p{L}/-])/gu, '$1<span class="nw">$2</span>') // Build 47 (f): „partito/-a/-i/-e“ nie nach „/-“ umbrechen
     .replace(/(^|[\s(«„>])-(\p{L}{1,12})(?=[\s.,;:!?)»“/<]|$)/gu, '$1<span class="nw">-$2</span>')
     .replace(/\n/g, '<br>');
 }
 // Für Vorlesen, Bildschirmleser und Vergleiche: Auszeichnungszeichen entfernen
+/* Build 47 (D47-01): Die deutsche Anweisung enthält auch, was man zum Lösen braucht (Ausgangssatz, Situation, Felder …), denn
+   auf dem Blatt steht sie allein. In der App steht die italienische Anweisung daneben – dort entfallen die Zeilen, die
+   wörtlich auch in ihr stehen, sonst läse man sie zweimal. */
+function hilfeDaneben(q) {
+  const n = t => plainRich(t).toLocaleLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();
+  const p = n(q.prompt);
+  return String(q.promptHelp || '').split('\n').filter((z, i) => !i || !n(z) || !p.includes(n(z))).join('\n').trim();
+}
 const plainRich = t => String(t ?? '').replace(/\*\*|__|~~|==/g, '').replace(/(^|[\s(])[*_]([^\s*_](?:[^*_\n]*[^\s*_])?)[*_]/g, '$1$2');
 const readingInline = rich;
 // Build 13 (echte Texte): ehrlicher, ruhiger Hinweis bei selbst geschriebenen Übungstexten (reading.origin „own“).

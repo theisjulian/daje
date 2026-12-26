@@ -158,8 +158,8 @@ ok(/Fonte: Wikipedia \(dati ISTAT ed Eurostat\)\./.test(byId('g-ecco3-nordsud-s1
 {
   const q = Q('g-ecco1-feste-m1', 'q6');
   ok(!/ragazza giovane e bella|viene dal tedesco/.test(q.text), 'N19-10: Tatsachen-Sätze entfernt');
-  ok(/Secondo me a Ferragosto è meglio restare in città\.» – Tu: «\[\[g1\]\]: in città fa troppo caldo!»/.test(q.text), 'N19-10: g1 Meinung');
-  ok(/Per me la Befana fa un po’ paura\.» – Tu: «\[\[g4\]\]: è una vecchietta simpatica!»/.test(q.text), 'N19-10: g4 Meinung');
+  ok(/Secondo me a Ferragosto è meglio restare in città\.»\nTu: «\[\[g1\]\]: in città fa troppo caldo!»/.test(q.text), 'N19-10: g1 Meinung');
+  ok(/Per me la Befana fa un po’ paura\.»\nTu: «\[\[g4\]\]: è una vecchietta simpatica!»/.test(q.text), 'N19-10: g4 Meinung');
   ok(q.gaps.find(g => g.id === 'g1').answer === 'Non sono d’accordo' && q.gaps.find(g => g.id === 'g4').answer === 'Non sono d’accordo', 'N19-10: Lösung bleibt');
   ok(/Ma no, non è vero!/.test(q.explanation), 'N19-10: Hinweis auf „Ma no, non è vero“');
 }

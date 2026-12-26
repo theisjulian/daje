@@ -12,6 +12,9 @@ Format (eine Datei je Unità, mehrere Themen):
   #einstieg         danach „- “-Zeilen (Impulse zum Einstieg, für Lehrkräfte und Lernende)
   %übung <leicht|mittel|schwer> | <Titel>
   ?<typ> [wortkasten] | <Aufgabenstellung in der Zielsprache> || <dieselbe Anweisung auf Deutsch>
+                    „\\n“ in der Zeile = neue Zeile. Build 47 (D47-01): Die deutsche Anweisung steht auf dem Blatt allein.
+                    Was man zum Lösen braucht (Ausgangssatz, Situation, Wörter, Felder), gehört deshalb auch in sie –
+                    unverändert in der Zielsprache, am besten als eigene Zeile: „Was bedeutet der Satz?\\n«…»“
   … Zeilen je Typ …
   ! Erklärung in der Zielsprache || dieselbe Erklärung auf Deutsch (erscheint nach der Korrektur)
 
@@ -69,7 +72,8 @@ def alts(s):
 class Q:
     def __init__(self, typ, flags, prompt):
         prompt, _, help_ = prompt.partition('||')
-        self.typ, self.flags, self.prompt, self.help, self.lines, self.expl = typ, flags, prompt.strip(), help_.strip(), [], ''
+        prompt, help_ = (t.strip().replace('\\n', '\n') for t in (prompt, help_))  # Build 47: „\n“ = neue Zeile
+        self.typ, self.flags, self.prompt, self.help, self.lines, self.expl = typ, flags, prompt, help_, [], ''
         self.evidence = ''
 
 

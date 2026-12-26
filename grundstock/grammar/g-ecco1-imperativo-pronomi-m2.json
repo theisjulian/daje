@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Rispondi al negativo: non + infinito + pronome.",
-   "promptHelp": "Verneinter Imperativ.",
+   "promptHelp": "Antworte verneint: non + Infinitiv + Pronomen.",
    "explanation": "non + infinito senza -e + pronome: non mangiar-la.",
    "explanationHelp": "Infinitiv ohne -e + Pronomen.",
    "type": "sentence_completion",

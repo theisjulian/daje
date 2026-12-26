@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Completa con il condizionale di volere, potere o dovere.",
-   "promptHelp": "Ergänze das Konditional.",
+   "promptHelp": "Ergänze das Konditional von volere, potere oder dovere.",
    "type": "gap_fill",
    "text": "– Hotel Bellavista, buongiorno!\n– Buongiorno, (volere, io) [[g1]] prenotare una camera.\n– Certo. Per quante persone?\n– Siamo in tre: noi (volere) [[g2]] una camera tripla.\n– (potere, Lei) [[g3]] dirmi le date?\n– Dal 3 al 6 agosto. (potere, voi) [[g4]] anche preparare la colazione senza glutine?\n– Sì, ma (dovere, Lei) [[g5]] scriverci una mail.\n– Va bene. Mio figlio (volere) [[g6]] sapere se c’è la piscina.\n– Sì, c’è! (volere, voi) [[g7]] anche il parcheggio?\n– No, grazie, arriviamo in treno. (potere, io) [[g8]] pagare con la carta?",
    "gaps": [

@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Un compagno nuovo arriva da Firenze. Scrivi le domande.",
-   "promptHelp": "Schreibe die Fragen.",
+   "promptHelp": "Ein neuer Mitschüler kommt aus Florenz. Schreibe die Fragen.",
    "type": "sentence_completion",
    "items": [
     {

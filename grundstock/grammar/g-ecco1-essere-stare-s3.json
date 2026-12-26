@@ -52,7 +52,7 @@
    "explanation": "Stanco, simpatico, al lavoro → essere. Solo bene, male, così così → stare.",
    "explanationHelp": "stanco, simpatico, al lavoro → essere. Nur bene/male/così così → stare.",
    "type": "gap_fill",
-   "text": "Ciao Lena, io [[g1]] Marta e [[g2]] di Torino.\nOggi non [[g3]] bene, ho mal di testa.\nMio fratello Paolo [[g4]] molto simpatico.\nLui [[g5]] bene, ma [[g6]] stanco.\nI miei genitori [[g7]] al lavoro.\nE tu come [[g8]]? [[g9]] a casa oggi?\nNoi [[g10]] amiche da un mese, che bello!",
+   "text": "Ciao Lena,\nio [[g1]] Marta e [[g2]] di Torino.\nOggi non [[g3]] bene, ho mal di testa.\nMio fratello Paolo [[g4]] molto simpatico.\nLui [[g5]] bene, ma [[g6]] stanco.\nI miei genitori [[g7]] al lavoro.\nE tu come [[g8]]? [[g9]] a casa oggi?\nNoi [[g10]] amiche da un mese, che bello!",
    "gaps": [
     {
      "id": "g1",

@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Descrivi il tuo weekend ideale. Usa qualcuno, qualcosa (di/da), ognuno e ogni.",
-   "promptHelp": "Beschreibe dein ideales Wochenende.",
+   "promptHelp": "Beschreibe dein ideales Wochenende. Verwende qualcuno, qualcosa (di/da), ognuno und ogni.",
    "type": "open_answer",
    "modelAnswer": "Il mio weekend ideale: sabato mattina faccio qualcosa di sportivo. Poi incontro qualcuno al parco. La sera ogni amico porta qualcosa da mangiare e ognuno racconta una storia.",
    "lines": 5

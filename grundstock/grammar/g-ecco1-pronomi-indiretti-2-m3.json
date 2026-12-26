@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Completa con il pronome tonico, come nell’esempio: A me piace il blu, a lei (anche) → anche a lei.",
-   "promptHelp": "Ergänze wie im Beispiel.",
+   "promptHelp": "Ergänze das betonte Pronomen wie im Beispiel: A me piace il blu, a lei (anche) → anche a lei.",
    "explanation": "Per sottolineare o fare un contrasto: a me, a te, a lui …",
    "explanationHelp": "Zur Betonung oder für einen Gegensatz.",
    "type": "sentence_completion",

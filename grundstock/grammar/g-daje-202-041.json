@@ -106,7 +106,7 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text (nach Wikipedia, bearbeitet) mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achtung: Einzahl oder Mehrzahl?",
+   "promptHelp": "Ergänze den Text (nach Wikipedia, bearbeitet) mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achtung: Einzahl oder Mehrzahl?\nParole utili: gli artigiani = die Handwerker · gli apprendisti = die Lehrlinge · il Rinascimento = die Renaissance · il maestro = der Meister · sviluppare il talento = das Talent entwickeln · le fasi = die Schritte · la disciplina = das Fach · le basi = die Grundlagen · l’Ottocento = das 19. Jahrhundert · è cresciuta = ist gewachsen · la salumeria = das Wurst- und Feinkostgeschäft · il falegname = der Schreiner · scomparire, scomparse = verschwinden, verschwunden · i calzolai = die Schuster · i sarti = die Schneider",
    "extraWords": [
     "botteghe",
     "artisti"

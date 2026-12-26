@@ -94,7 +94,7 @@
   {
    "id": "q2",
    "prompt": "Leo dice: «Mamma, posso avere ancora un pochino di torta?» Che cosa vuol dire «un pochino»?",
-   "promptHelp": "Was bedeutet „un pochino“?",
+   "promptHelp": "Was bedeutet „un pochino“?\nLeo dice: «Mamma, posso avere ancora un pochino di torta?»",
    "type": "single_choice",
    "options": [
     {

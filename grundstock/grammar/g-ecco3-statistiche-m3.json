@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Metti le parole in ordine. Il sondaggio dice: 50 % della classe – Natale con i nonni.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nIl sondaggio dice: 50 % della classe – Natale con i nonni.",
    "type": "ordering",
    "items": [
     {
@@ -72,7 +72,7 @@
   {
    "id": "q2",
    "prompt": "Metti le parole in ordine. Il sondaggio dice: circa il 33 % degli studenti non conosce questa tradizione.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nIl sondaggio dice: circa il 33 % degli studenti non conosce questa tradizione.",
    "type": "ordering",
    "items": [
     {
@@ -96,7 +96,7 @@
   {
    "id": "q3",
    "prompt": "Metti le parole in ordine. Il sondaggio dice: Ferragosto – 10 % degli intervistati. È poco!",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nIl sondaggio dice: Ferragosto – 10 % degli intervistati. È poco!",
    "type": "ordering",
    "items": [
     {
@@ -124,7 +124,7 @@
   {
    "id": "q4",
    "prompt": "Metti le parole in ordine. Il sondaggio dice: quest’anno ci sono più risposte dell’anno scorso.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nIl sondaggio dice: quest’anno ci sono più risposte dell’anno scorso.",
    "type": "ordering",
    "items": [
     {

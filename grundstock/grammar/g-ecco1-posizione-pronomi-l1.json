@@ -195,7 +195,7 @@
   {
    "id": "q8",
    "prompt": "«Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.» Chi è «la» nella seconda frase?",
-   "promptHelp": "Wen meint „la“ im zweiten Satz?",
+   "promptHelp": "Wen meint „la“ im zweiten Satz?\n«Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.»",
    "type": "single_choice",
    "options": [
     {

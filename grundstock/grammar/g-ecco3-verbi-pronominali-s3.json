@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Metti in ordine la frase. Parla Anna. Significato: non ho avuto il coraggio di partire da sola.",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Anna spricht; die Bedeutung steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge.\nParla Anna. Significato: non ho avuto il coraggio di partire da sola.",
    "explanation": "**Sentirsela** = avere il coraggio: _Non me la sono sentita_ (passato prossimo con **essere**, participio in **-a**: parla Anna).",
    "explanationHelp": "**Sentirsela** = sich etwas zutrauen: _Non me la sono sentita_ (passato prossimo mit **essere**, Partizip auf **-a**: Anna spricht).",
    "type": "ordering",

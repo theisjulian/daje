@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** dove abiterai, lavoro, tempo libero e amici, una domanda al futuro. (2) **Futuro:** almeno sei forme, anche irregolari (avrai, sarà, farete, vedrai, andrai). (3) **Lingua:** espressioni di tempo (fra dieci anni, forse) e la forma giusta per tu o io.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** wo du wohnen wirst, Beruf, Freizeit und Freunde, eine Frage an die Zukunft. (2) **Futur:** mindestens sechs Formen, auch unregelmäßige (avrai, sarà, farete, vedrai, andrai). (3) **Sprache:** Zeitangaben (fra dieci anni, forse) und die richtige Form für tu oder io.",
    "type": "open_answer",
-   "modelAnswer": "Cara Lena del futuro, oggi ho quindici anni. Fra dieci anni ne avrai venticinque e forse abiterai in Italia, a Bologna. Lavorerai in un ospedale, perché vuoi aiutare le persone. Avrai un cane e andrai al lavoro in bici. Vedrai ancora i tuoi amici di scuola? Spero di sì! Farete una festa insieme e leggerete questa lettera. Sarà strano, ma bello! Un abbraccio, Lena di oggi",
+   "modelAnswer": "Cara Lena del futuro,\noggi ho quindici anni. Fra dieci anni ne avrai venticinque e forse abiterai in Italia, a Bologna. Lavorerai in un ospedale, perché vuoi aiutare le persone. Avrai un cane e andrai al lavoro in bici. Vedrai ancora i tuoi amici di scuola? Spero di sì! Farete una festa insieme e leggerete questa lettera. Sarà strano, ma bello!\nUn abbraccio,\nLena di oggi",
    "lines": 8
   }
  ],

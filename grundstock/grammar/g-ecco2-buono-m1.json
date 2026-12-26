@@ -52,7 +52,7 @@
    "explanation": "Davanti al nome: buon posto, buono stipendio, buono studio. Dopo essere: buono, buona, buoni, buone.",
    "explanationHelp": "Vor dem Nomen: buon posto, buono stipendio, buono studio. Nach essere: die volle Form.",
    "type": "gap_fill",
-   "text": "Cara Chiara, ti scrivo dal mio stage in un albergo. È un (buono) [[g1]] posto per imparare.\nIl direttore è una (buono) [[g2]] persona.\nNon ho ancora un (buono) [[g3]] stipendio, ma imparo molto.\nI colleghi mi danno sempre (buono) [[g4]] consigli.\nLa cucina dell’albergo è molto (buono) [[g5]].\nIeri ho ricevuto una (buono) [[g6]] notizia: posso restare un mese in più!\nI dolci del cuoco sono (buono) [[g7]].\nPer me è un (buono) [[g8]] inizio.\nAnche le recensioni dei clienti sono (buono) [[g9]].\nAdesso devo andare: (buono) [[g10]] studio e (buono) [[g11]] fortuna per l’esame!",
+   "text": "Cara Chiara,\nti scrivo dal mio stage in un albergo. È un (buono) [[g1]] posto per imparare.\nIl direttore è una (buono) [[g2]] persona.\nNon ho ancora un (buono) [[g3]] stipendio, ma imparo molto.\nI colleghi mi danno sempre (buono) [[g4]] consigli.\nLa cucina dell’albergo è molto (buono) [[g5]].\nIeri ho ricevuto una (buono) [[g6]] notizia: posso restare un mese in più!\nI dolci del cuoco sono (buono) [[g7]].\nPer me è un (buono) [[g8]] inizio.\nAnche le recensioni dei clienti sono (buono) [[g9]].\nAdesso devo andare: (buono) [[g10]] studio e (buono) [[g11]] fortuna per l’esame!",
    "gaps": [
     {
      "id": "g1",

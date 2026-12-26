@@ -59,13 +59,15 @@ Se pioverebbe, resteremo in albergo. > s
 
 %übung mittel | Una mail da Bologna
 ?luecke | Completa la mail: dopo **se** il presente, nella frase principale il futuro. || Ergänze die Mail: nach **se** Präsens, im Hauptsatz Futur.
-Cara Lena, tra due settimane arrivi a Bologna! Ecco qualche informazione.
+Cara Lena,
+tra due settimane arrivi a Bologna! Ecco qualche informazione.
 Se il tuo aereo (arrivare) [arriva] puntuale, noi ti (aspettare) [aspetteremo] all’uscita.
 Se (volere, tu) [vuoi], sabato (andare, noi) [andremo] insieme al mercato.
 Se (fare) [fa] bel tempo, domenica mio marito ti (portare) [porterà] in collina.
 Se non (capire, tu) [capisci] qualcosa a scuola, nostra figlia Marta ti (aiutare) [aiuterà].
 Se (avere, tu) [hai] voglia di fare sport, (potere, tu) [potrai] giocare a pallavolo con lei.
-A presto! Paola
+A presto!
+Paola
 
 %übung mittel | Consigli per un anno all’estero
 ?ergaenzen | Un amico ha un problema. Dai un consiglio con l’imperativo (tu). || Ein Freund hat ein Problem. Gib einen Rat im Imperativ (tu).
@@ -80,24 +82,24 @@ Voglio migliorare il mio inglese. (guardare i film in lingua originale) → Se v
 ! se + presente → imperativo: _Se hai un problema, parla con qualcuno!_ || se + Präsens → Imperativ.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parole in ordine. Situazione: un’amica passa un anno in Irlanda. Dille di chiamarti quando le manca casa. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: un’amica passa un anno in Irlanda. Dille di chiamarti quando le manca casa. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: un’amica passa un anno in Irlanda. Dille di chiamarti quando le manca casa.
 Se
 hai nostalgia
 di casa,
 chiamami!
-?ordnen | Metti le parole in ordine. Situazione: forse tu e un amico perdete l’autobus. In quel caso andate a piedi. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: forse tu e un amico perdete l’autobus. In quel caso andate a piedi. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: forse tu e un amico perdete l’autobus. In quel caso andate a piedi.
 Se
 perdiamo
 l’autobus,
 andiamo
 a piedi.
-?ordnen | Metti le parole in ordine. Situazione: un amico pensa di restare in Irlanda. Fai una previsione: come sarà il suo inglese? || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: un amico pensa di restare in Irlanda. Fai una previsione: come sarà il suo inglese? || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: un amico pensa di restare in Irlanda. Fai una previsione: come sarà il suo inglese?
 Se
 resti
 in Irlanda,
 imparerai bene
 l’inglese.
-?ordnen | Metti le parole in ordine. Situazione: forse due amici italiani vengono a Monaco. Prometti di mostrare loro la tua scuola. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: forse due amici italiani vengono a Monaco. Prometti di mostrare loro la tua scuola. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: forse due amici italiani vengono a Monaco. Prometti di mostrare loro la tua scuola.
 Se
 venite
 a Monaco,
@@ -106,7 +108,8 @@ la mia scuola.
 
 %übung schwer | La lettera di Jonas
 ?fehler | Jonas scrive a un’amica italiana, ma dopo **se** sbaglia sempre. Correggi i nove errori. || Jonas schreibt einer italienischen Freundin, macht aber nach **se** immer denselben Fehler. Korrigiere die neun Fehler.
-Cara Giulia, ad agosto parto per la Sicilia!
+Cara Giulia,
+ad agosto parto per la Sicilia!
 Se [avrei=>ho/avrò] tempo, ti scrivo ogni settimana.
 Se la mia famiglia ospitante [sarebbe=>è/sarà] simpatica, resterò tutto l’anno.
 Se [potrei=>posso/potrò], verrò a trovarti a Roma.
@@ -315,35 +318,35 @@ sei stato > pp
 eri stato > tp
 
 %übung leicht | Che cosa è successo prima?
-?mc | Quando Luca è arrivato alla festa, Sara era già andata via. Che cosa è successo **prima**? || Was ist **zuerst** passiert?
+?mc | Quando Luca è arrivato alla festa, Sara era già andata via. Che cosa è successo **prima**? || Was ist **zuerst** passiert?\nQuando Luca è arrivato alla festa, Sara era già andata via.
 * Sara è andata via.
 - Luca è arrivato alla festa.
 - Le due cose sono successe insieme.
-?mc | Ho mangiato il panino che avevo comprato in stazione. Che cosa è successo **prima**? || Was ist **zuerst** passiert?
+?mc | Ho mangiato il panino che avevo comprato in stazione. Che cosa è successo **prima**? || Was ist **zuerst** passiert?\nHo mangiato il panino che avevo comprato in stazione.
 - Ho mangiato il panino.
 * Ho comprato il panino.
 - Sono andato in stazione dopo pranzo.
-?mc | Giulia non ha trovato la strada perché aveva dimenticato il cellulare a casa. Che cosa è successo **prima**? || Was ist **zuerst** passiert?
+?mc | Giulia non ha trovato la strada perché aveva dimenticato il cellulare a casa. Che cosa è successo **prima**? || Was ist **zuerst** passiert?\nGiulia non ha trovato la strada perché aveva dimenticato il cellulare a casa.
 * Ha dimenticato il cellulare.
 - Non ha trovato la strada.
 - Ha comprato un cellulare nuovo.
-?mc | Avevamo appena finito di cenare quando è arrivato lo zio. Che cosa è successo **prima**? || Was ist **zuerst** passiert?
+?mc | Avevamo appena finito di cenare quando è arrivato lo zio. Che cosa è successo **prima**? || Was ist **zuerst** passiert?\nAvevamo appena finito di cenare quando è arrivato lo zio.
 - È arrivato lo zio.
 * Abbiamo finito di cenare.
 - Lo zio ha cenato con noi.
-?mc | Il treno era già partito quando siamo arrivati al binario. Che cosa è successo **prima**? || Was ist **zuerst** passiert?
+?mc | Il treno era già partito quando siamo arrivati al binario. Che cosa è successo **prima**? || Was ist **zuerst** passiert?\nIl treno era già partito quando siamo arrivati al binario.
 * Il treno è partito.
 - Siamo arrivati al binario.
 - Siamo saliti sul treno.
-?mc | Matteo ha superato l’esame perché aveva studiato tutta l’estate. Che cosa è successo **prima**? || Was ist **zuerst** passiert?
+?mc | Matteo ha superato l’esame perché aveva studiato tutta l’estate. Che cosa è successo **prima**? || Was ist **zuerst** passiert?\nMatteo ha superato l’esame perché aveva studiato tutta l’estate.
 - Ha superato l’esame.
 * Ha studiato tutta l’estate.
 - Ha fatto l’esame due volte.
-?mc | Quando ho aperto la valigia, ho visto che avevo preso quella di un altro passeggero. Che cosa è successo **prima**? || Was ist **zuerst** passiert?
+?mc | Quando ho aperto la valigia, ho visto che avevo preso quella di un altro passeggero. Che cosa è successo **prima**? || Was ist **zuerst** passiert?\nQuando ho aperto la valigia, ho visto che avevo preso quella di un altro passeggero.
 * Ho preso la valigia sbagliata.
 - Ho aperto la valigia.
 - Ho parlato con l’altro passeggero.
-?mc | La prof ci ha restituito i compiti che avevamo scritto la settimana prima. Che cosa è successo **prima**? || Was ist **zuerst** passiert?
+?mc | La prof ci ha restituito i compiti che avevamo scritto la settimana prima. Che cosa è successo **prima**? || Was ist **zuerst** passiert?\nLa prof ci ha restituito i compiti che avevamo scritto la settimana prima.
 - La prof ha restituito i compiti.
 * Abbiamo scritto i compiti.
 - La prof ha spiegato una regola nuova.

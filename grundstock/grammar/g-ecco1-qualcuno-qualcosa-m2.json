@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Completa con qualcuno, qualcosa, ognuno o ogni.",
-   "promptHelp": "Ergänze.",
+   "promptHelp": "Ergänze qualcuno, qualcosa, ognuno oder ogni.",
    "type": "gap_fill",
    "text": "Sabato c’è la festa di Matteo. [[g1]] porta [[g2]] da mangiare.\nIo porto una torta: la faccio [[g3]] anno.\nMatteo chiede: «C’è [[g4]] che porta la musica?»\nLia dice: «Io! Ho [[g5]] di nuovo da ascoltare.»\nAlla festa [[g6]] suona la chitarra.\nAlle undici [[g7]] torna a casa, stanco ma felice.\nMatteo dice: «Facciamo una festa [[g8]] mese!»",
    "gaps": [

@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Metti le parole in ordine. Situazione: incontri un amico in centro. Credevi che fosse già in vacanza.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nSituazione: incontri un amico in centro. Credevi che fosse già in vacanza.",
    "type": "ordering",
    "items": [
     {
@@ -72,7 +72,7 @@
   {
    "id": "q2",
    "prompt": "Metti le parole in ordine. Situazione: i tuoi cugini abitano lontano. Esprimi un desiderio: una loro visita.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nSituazione: i tuoi cugini abitano lontano. Esprimi un desiderio: una loro visita.",
    "type": "ordering",
    "items": [
     {
@@ -96,7 +96,7 @@
   {
    "id": "q3",
    "prompt": "Metti le parole in ordine. Situazione: tuo fratello parla di tutto, ma in realtà non sa molto.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nSituazione: tuo fratello parla di tutto, ma in realtà non sa molto.",
    "type": "ordering",
    "items": [
     {
@@ -120,7 +120,7 @@
   {
    "id": "q4",
    "prompt": "Metti le parole in ordine. Situazione: domani finiscono le vacanze, ma tu e la tua famiglia vorreste restare ancora sette giorni.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nSituazione: domani finiscono le vacanze, ma tu e la tua famiglia vorreste restare ancora sette giorni.",
    "type": "ordering",
    "items": [
     {

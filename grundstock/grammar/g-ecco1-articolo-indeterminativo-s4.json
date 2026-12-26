@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** almeno sei luoghi, anche una cosa che non c’è. (2) **Articolo:** uno davanti a s + consonante e z (uno stadio, uno zoo), un’ davanti a vocale femminile (un’edicola). (3) **Lingua:** c’è + singolare.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Orte, auch etwas, das es nicht gibt. (2) **Artikel:** uno vor s + Konsonant und z (uno stadio, uno zoo), un’ vor weiblichem Vokal (un’edicola). (3) **Sprache:** c’è + Singular.",
    "type": "open_answer",
-   "modelAnswer": "Ciao Marco! Nel mio quartiere c’è un parco con un piccolo lago. C’è una scuola, un’edicola e uno stadio. Vicino a casa mia c’è un bar e c’è anche una pizzeria. Non c’è un ospedale, ma c’è una farmacia. E nel tuo quartiere che cosa c’è? C’è uno zoo?",
+   "modelAnswer": "Ciao Marco!\nNel mio quartiere c’è un parco con un piccolo lago. C’è una scuola, un’edicola e uno stadio. Vicino a casa mia c’è un bar e c’è anche una pizzeria. Non c’è un ospedale, ma c’è una farmacia. E nel tuo quartiere che cosa c’è? C’è uno zoo?",
    "lines": 5
   }
  ],

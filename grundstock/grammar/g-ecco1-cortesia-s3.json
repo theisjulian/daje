@@ -48,9 +48,9 @@
   {
    "id": "q1",
    "prompt": "Scrivi un dialogo al mercato tra te e un venditore (forma di cortesia). Usa vorrei, mi dia, quanto costa, ho bisogno di.",
-   "promptHelp": "Schreibe einen Dialog auf dem Markt.",
+   "promptHelp": "Schreibe einen Dialog auf dem Markt zwischen dir und einem Verkäufer (Höflichkeitsform). Verwende vorrei, mi dia, quanto costa, ho bisogno di.",
    "type": "open_answer",
-   "modelAnswer": "– Buongiorno, mi dica! – Buongiorno, vorrei un chilo di mele. – Ecco. Altro? – Mi dia anche due etti di formaggio. Ho bisogno di basilico per la cena. – Ecco il basilico. – Quanto costa tutto? – Otto euro.",
+   "modelAnswer": "– Buongiorno, mi dica!\n– Buongiorno, vorrei un chilo di mele.\n– Ecco. Altro?\n– Mi dia anche due etti di formaggio. Ho bisogno di basilico per la cena.\n– Ecco il basilico.\n– Quanto costa tutto?\n– Otto euro.",
    "lines": 6
   },
   {

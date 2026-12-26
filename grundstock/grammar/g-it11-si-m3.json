@@ -173,7 +173,7 @@
   {
    "id": "q7",
    "prompt": "«In Italia si cena tardi.» Chi cena tardi?",
-   "promptHelp": "Wer isst spät zu Abend?",
+   "promptHelp": "Wer isst spät zu Abend?\n«In Italia si cena tardi.»",
    "type": "single_choice",
    "options": [
     {

@@ -125,7 +125,8 @@ Penso che la nostra band {abbia suonato*|suoni} alla festa della scuola già l�
 
 %übung schwer | Un messaggio dopo il festival
 ?luecke | Completa il messaggio di Sara con il congiuntivo presente o passato. || Ergänze Saras Nachricht mit dem congiuntivo presente oder passato.
-Ciao Matteo! Mi dispiace che ieri tu non (potere) [abbia potuto/sia potuto] venire al festival.
+Ciao Matteo!
+Mi dispiace che ieri tu non (potere) [abbia potuto/sia potuto] venire al festival.
 Penso che ieri (essere) [sia stata] la serata più bella dell’estate.
 Credo che il primo gruppo (cantare) [abbia cantato] almeno dieci canzoni.
 Spero che adesso tu (stare) [stia] meglio
@@ -449,27 +450,27 @@ prima che > b
 affinché > b
 
 %übung leicht | Prima, adesso o dopo?
-?mc | Penso che Marta abbia cantato bene. – Quando canta Marta? || Wann singt Marta?
+?mc | Penso che Marta abbia cantato bene. – Quando canta Marta? || Wann singt Marta?\nPenso che Marta abbia cantato bene.
 * prima (è già successo)
 - adesso
 - dopo (deve ancora succedere)
-?mc | Credo che il concerto cominci tra dieci minuti. – Quando comincia? || Wann beginnt es?
+?mc | Credo che il concerto cominci tra dieci minuti. – Quando comincia? || Wann beginnt es?\nCredo che il concerto cominci tra dieci minuti.
 * dopo (deve ancora succedere)
 - prima (è già successo)
 - adesso
-?mc | Spero che tu stia bene. – Quando? || Wann?
+?mc | Spero che tu stia bene. – Quando? || Wann?\nSpero che tu stia bene.
 * adesso
 - prima (è già successo)
 - ieri
-?mc | Mi dispiace che Luca sia partito. – Quando parte Luca? || Wann fährt Luca ab?
+?mc | Mi dispiace che Luca sia partito. – Quando parte Luca? || Wann fährt Luca ab?\nMi dispiace che Luca sia partito.
 * prima (è già successo)
 - adesso
 - dopo (deve ancora succedere)
-?mc | Spero che domani venga anche Sara. – Quando viene Sara? || Wann kommt Sara?
+?mc | Spero che domani venga anche Sara. – Quando viene Sara? || Wann kommt Sara?\nSpero che domani venga anche Sara.
 * dopo (deve ancora succedere)
 - prima (è già successo)
 - adesso
-?mc | Penso che i ragazzi abbiano già provato. – Quando provano? || Wann proben sie?
+?mc | Penso che i ragazzi abbiano già provato. – Quando provano? || Wann proben sie?\nPenso che i ragazzi abbiano già provato.
 * prima (è già successo)
 - adesso
 - dopo (deve ancora succedere)
@@ -569,14 +570,17 @@ Credo che l’anno scorso il festival [duri=>sia durato] tre giorni.
 %übung schwer | Una mail a Marta
 #kern aus
 ?luecke | Indicativo, congiuntivo presente o congiuntivo passato? Metti il verbo nella forma giusta. || Indikativ, congiuntivo presente oder congiuntivo passato? Setze das Verb in die richtige Form.
-Ciao Marta, so che ieri (rimanere, tu) [sei rimasta] a casa con la febbre.
+Ciao Marta,
+so che ieri (rimanere, tu) [sei rimasta] a casa con la febbre.
 Mi dispiace che tu non (vedere) [abbia visto] il nostro concerto.
 Penso che ieri (essere) [sia stata] una serata speciale.
 Secondo me Davide (essere) [è] il più bravo del gruppo, benché (avere) [abbia] solo quattordici anni.
 È chiaro che adesso tutti (volere) [vogliono] un altro concerto.
 Spero che sabato prossimo tu (stare) [stia] meglio e che (venire) [venga] a sentirci.
 Credo che Luca (mettere) [abbia messo] il video online ieri sera.
-Ti mando subito il link affinché tu (potere) [possa] ascoltare almeno una canzone. Un abbraccio, Chiara
+Ti mando subito il link affinché tu (potere) [possa] ascoltare almeno una canzone.
+Un abbraccio,
+Chiara
 
 %übung schwer | Che, di o indicativo?
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
@@ -590,5 +594,6 @@ Mi dispiace {di essere*|di avere|che sono} arrivata in ritardo.
 Benché ieri {abbia piovuto*|piove|piova} tutto il giorno, oggi il prato del festival è già asciutto.
 È chiaro che Matteo {ha*|abbia|avere} studiato musica per anni.
 ?frei | Scrivi un messaggio a un’amica o a un amico dopo un concerto (quattro o cinque frasi). Usa: so che …, penso che … (ieri), spero che … (domani), penso di … || Schreibe einer Freundin oder einem Freund nach einem Konzert (vier oder fünf Sätze). Verwende: so che …, penso che … (gestern), spero che … (morgen), penso di …
-Ciao Luca! So che ieri eri al concerto anche tu. Penso che la band abbia suonato benissimo. Sono stanca, ma oggi vado alle prove. Spero che domani tu venga con me. Penso di aver trovato la mia canzone preferita!
+Ciao Luca!
+So che ieri eri al concerto anche tu. Penso che la band abbia suonato benissimo. Sono stanca, ma oggi vado alle prove. Spero che domani tu venga con me. Penso di aver trovato la mia canzone preferita!
 Zeilen: 5

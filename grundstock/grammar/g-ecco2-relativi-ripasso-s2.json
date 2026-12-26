@@ -52,7 +52,7 @@
    "explanation": "partecipare a → a cui · parlare di → di cui · dipingere su → su cui · uscire con → con cui.",
    "explanationHelp": "Die Präposition hängt vom Verb ab: partecipare a → a cui, parlare di → di cui usw.",
    "type": "gap_fill",
-   "text": "Cara Chiara, ti scrivo dal laboratorio di street art [[g1]] partecipo questa settimana.\nIl posto [[g2]] lavoriamo è una vecchia fabbrica.\nL’artista [[g3]] ci insegna si chiama Davide.\nÈ una persona [[g4]] tutti parlano bene.\nIl muro [[g5]] dipingiamo è lungo venti metri.\nI ragazzi [[g6]] esco la sera sono molto simpatici.\n[[g7]] non sa disegnare può aiutare con i colori.\n[[g8]] mi piace di più è lavorare all’aperto.\nLa ragione [[g9]] ti scrivo, però, è un’altra.\nSabato c’è una festa [[g10]] sei invitata anche tu!",
+   "text": "Cara Chiara,\nti scrivo dal laboratorio di street art [[g1]] partecipo questa settimana.\nIl posto [[g2]] lavoriamo è una vecchia fabbrica.\nL’artista [[g3]] ci insegna si chiama Davide.\nÈ una persona [[g4]] tutti parlano bene.\nIl muro [[g5]] dipingiamo è lungo venti metri.\nI ragazzi [[g6]] esco la sera sono molto simpatici.\n[[g7]] non sa disegnare può aiutare con i colori.\n[[g8]] mi piace di più è lavorare all’aperto.\nLa ragione [[g9]] ti scrivo, però, è un’altra.\nSabato c’è una festa [[g10]] sei invitata anche tu!",
    "gaps": [
     {
      "id": "g1",

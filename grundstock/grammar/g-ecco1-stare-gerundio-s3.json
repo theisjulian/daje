@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Guarda fuori dalla finestra o pensa alla tua famiglia: che cosa succede proprio adesso? Scrivi 5 frasi con stare + gerundio.",
-   "promptHelp": "Was macht deine Familie gerade, was machen die Leute draußen? Schreibe 5 Sätze.",
+   "promptHelp": "Schau aus dem Fenster oder denk an deine Familie: Was passiert gerade? Schreibe 5 Sätze mit stare + Gerundium.",
    "type": "open_answer",
    "modelAnswer": "Mia madre sta lavorando. Mio fratello sta giocando ai videogiochi. Il cane sta dormendo. Due bambini stanno correndo nel parco. Io sto scrivendo questo testo.",
    "lines": 5

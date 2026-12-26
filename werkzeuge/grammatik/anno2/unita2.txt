@@ -212,7 +212,8 @@ Credo che Marta non {legga*|legge|leggere} mai le mail.
 
 %übung leicht | Un messaggio per Giulia
 ?luecke wortkasten | Completa il messaggio con i verbi del riquadro. || Ergänze die Nachricht mit den Verben aus dem Kasten.
-Ciao Giulia! Spero che tu [stia] bene.
+Ciao Giulia!
+Spero che tu [stia] bene.
 Penso che la festa di sabato [sia] una bella idea.
 Credo che Matteo [abbia] diciassette anni, come noi.
 È possibile che anche i miei cugini [vengano] con noi.
@@ -310,7 +311,7 @@ E voi? Pensate di (essere) [essere] al sicuro?
 ! secondo me, so che, è vero che → indicativo · pensate di + infinito (stesso soggetto). || secondo me, so che, è vero che → Indikativ · pensate di + Infinitiv (gleiches Subjekt).
 
 %übung schwer | La mia opinione sui social
-?frei | Che cosa pensi dei social? Scrivi 5 frasi. Usa: penso che, credo che, spero che, è importante che, secondo me. || Was denkst du über soziale Medien? Schreibe 5 Sätze mit den angegebenen Ausdrücken.
+?frei | Che cosa pensi dei social? Scrivi 5 frasi. Usa: penso che, credo che, spero che, è importante che, secondo me. || Was denkst du über soziale Medien? Schreibe 5 Sätze. Verwende: penso che, credo che, spero che, è importante che, secondo me.
 Penso che i social siano utili per parlare con gli amici. Credo che molti ragazzi passino troppo tempo online. Spero che i miei amici non pubblichino foto brutte di me. È importante che tutti rispettino gli altri. Secondo me, un giorno senza telefono fa bene.
 Zeilen: 6
 ?auswahl | Controlla: quale forma è giusta? || Prüfe: Welche Form ist richtig?
@@ -581,27 +582,27 @@ Um ein Pronomen zu verstehen, schau im Text **zurück**: männlich oder weiblich
 Achtung: **le** kann „ihr“ (_Le scrivo_) oder „sie“ (weiblich Plural: _Le guardo_) bedeuten. Anders als im Deutschen steht das Pronomen **vor** dem konjugierten Verb.
 
 %übung leicht | A chi? A che cosa?
-?mc | A che cosa si riferisce **lo**? || Worauf bezieht sich **lo**?
+?mc | A che cosa si riferisce **lo**? || Worauf bezieht sich **lo**?\nGiulia ha comprato un tablet per sua sorella. Lo usa anche lei.
 Giulia ha comprato un tablet per sua sorella. Lo usa anche lei.
 * al tablet
 - a Giulia
 - alla sorella
-?mc | A che cosa si riferisce **le**? || Worauf bezieht sich **le**?
+?mc | A che cosa si riferisce **le**? || Worauf bezieht sich **le**?\nMatteo manda le foto a Chiara. Lei le guarda subito.
 Matteo manda le foto a Chiara. Lei le guarda subito.
 * alle foto
 - a Chiara
 - a Matteo
-?mc | A chi si riferisce **gli**? || Auf wen bezieht sich **gli**?
+?mc | A chi si riferisce **gli**? || Auf wen bezieht sich **gli**?\nSara scrive spesso a suo fratello. Gli manda anche molti video.
 Sara scrive spesso a suo fratello. Gli manda anche molti video.
 * al fratello
 - a Sara
 - ai video
-?mc | A chi si riferisce **le**? || Auf wen bezieht sich **le**?
+?mc | A chi si riferisce **le**? || Auf wen bezieht sich **le**?\nLuca telefona alla nonna ogni domenica e le racconta la settimana.
 Luca telefona alla nonna ogni domenica e le racconta la settimana.
 * alla nonna
 - a Luca
 - alla settimana
-?mc | A chi si riferisce **li**? || Auf wen bezieht sich **li**?
+?mc | A chi si riferisce **li**? || Auf wen bezieht sich **li**?\nI miei amici giocano online ogni sera. Li vedo solo a scuola.
 I miei amici giocano online ogni sera. Li vedo solo a scuola.
 * agli amici
 - alle sere

@@ -50,7 +50,7 @@
    "prompt": "Completa con -issimo nella forma giusta.",
    "promptHelp": "Ergänze -issimo in der richtigen Form.",
    "type": "gap_fill",
-   "text": "Cara Lisa, Venezia è (bello) [[g1]]!\nI canali sono (stretto) [[g2]] e le gondole (elegante) [[g3]].\nIl gelato qui è (buono) [[g4]], ma (caro) [[g5]]!\nIeri abbiamo fatto una passeggiata (lungo) [[g6]].\nLe persone sono (gentile) [[g7]].\nIl nostro albergo è (piccolo) [[g8]], ma (pulito) [[g9]].\nSto (bene) [[g10]]! Un abbraccio, Mia",
+   "text": "Cara Lisa,\nVenezia è (bello) [[g1]]!\nI canali sono (stretto) [[g2]] e le gondole (elegante) [[g3]].\nIl gelato qui è (buono) [[g4]], ma (caro) [[g5]]!\nIeri abbiamo fatto una passeggiata (lungo) [[g6]].\nLe persone sono (gentile) [[g7]].\nIl nostro albergo è (piccolo) [[g8]], ma (pulito) [[g9]].\nSto (bene) [[g10]]!\nUn abbraccio,\nMia",
    "gaps": [
     {
      "id": "g1",

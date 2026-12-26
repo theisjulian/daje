@@ -209,7 +209,7 @@
   {
    "id": "q8",
    "prompt": "«Luca non ha ancora mangiato.» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\n«Luca non ha ancora mangiato.»",
    "explanation": "non … ancora = noch nicht: Luca deve ancora mangiare.",
    "explanationHelp": "non … ancora = noch nicht: Luca muss noch essen.",
    "type": "single_choice",

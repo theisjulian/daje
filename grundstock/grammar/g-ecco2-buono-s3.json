@@ -50,7 +50,7 @@
    "prompt": "Un amico o un’amica comincia uno stage. Scrivi un messaggio: fai gli auguri e dai tre consigli. Usa almeno tre volte buono e due volte bene.",
    "promptHelp": "Ein Freund oder eine Freundin beginnt ein Praktikum. Schreibe eine Nachricht mit guten Wünschen und drei Tipps. Verwende mindestens dreimal buono und zweimal bene.",
    "type": "open_answer",
-   "modelAnswer": "Ciao Sara! Domani cominci lo stage: buona fortuna! Fai una buona colazione e arriva puntuale. Ascolta bene quando il capo spiega. Un buono stagista fa molte domande. Se dormi bene, lavori meglio. Buon lavoro e a presto!",
+   "modelAnswer": "Ciao Sara!\nDomani cominci lo stage: buona fortuna! Fai una buona colazione e arriva puntuale. Ascolta bene quando il capo spiega. Un buono stagista fa molte domande. Se dormi bene, lavori meglio.\nBuon lavoro e a presto!",
    "lines": 6
   },
   {

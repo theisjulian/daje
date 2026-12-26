@@ -104,7 +104,7 @@ Due sciarpe [gialli=>gialle], per favore.
 ! bianco → bianche (f. plur.), grigio → grigi (m. plur.); blu, rosa, viola non cambiano. || bianco → bianche, grigio → grigi; blu, rosa, viola unverändert.
 
 %übung schwer | In vetrina
-?luecke | Descrivi la vetrina. Scrivi i colori nella forma giusta. || Beschreibe das Schaufenster.
+?luecke | Descrivi la vetrina. Scrivi i colori nella forma giusta. || Beschreibe das Schaufenster. Schreibe die Farben in der richtigen Form.
 In vetrina c’è un manichino con una camicia (bianco) [bianca] e dei pantaloni (blu) [blu].
 Vicino ci sono tre magliette (verde) [verdi] e due felpe (rosa) [rosa].
 Sotto ci sono scarpe (nero) [nere] e calzini (rosso) [rossi].
@@ -233,8 +233,13 @@ Quali scarpe? – [Quei=>Quelle] bianche.
 – [Quello] è Bobo!
 
 %übung schwer | Fare shopping
-?frei | Sei in un negozio con un’amica. Scrivi un piccolo dialogo con questo e quello. || Schreibe einen kleinen Dialog im Geschäft mit questo und quello.
-– Ti piace questa felpa? – No, preferisco quella grigia. – E quei jeans? – Sì, ma questi sono più belli. – Quanto costa quel cappello? – Venti euro.
+?frei | Sei in un negozio con un’amica. Scrivi un piccolo dialogo con questo e quello. || Du bist mit einer Freundin in einem Geschäft. Schreibe einen kleinen Dialog mit questo und quello.
+– Ti piace questa felpa?
+– No, preferisco quella grigia.
+– E quei jeans?
+– Sì, ma questi sono più belli.
+– Quanto costa quel cappello?
+– Venti euro.
 Zeilen: 5
 ?auswahl | Controlla: quale forma? || Prüfe: welche Form?
 Questa gonna? No, preferisco {quella*|quel|quelle} lunga.
@@ -482,7 +487,7 @@ Luca (tenere) [tiene] in mano due biglietti per un concerto!
 Sì, ma prima (fare, noi) [facciamo] i compiti!
 
 %übung schwer | E tu?
-?frei | Quando esci con gli amici? Che cosa bevete? Scrivi 4 frasi con uscire e bere. || Wann gehst du mit Freunden aus? Was trinkt ihr? Schreibe 4 Sätze.
+?frei | Quando esci con gli amici? Che cosa bevete? Scrivi 4 frasi con uscire e bere. || Wann gehst du mit Freunden aus? Was trinkt ihr? Schreibe 4 Sätze mit uscire und bere.
 Il sabato esco con i miei amici. Usciamo alle cinque. Di solito beviamo un succo in piazza. Mia sorella esce poco.
 Zeilen: 4
 ?luecke | E adesso completa. || Und jetzt ergänze.
@@ -598,7 +603,7 @@ Prima tagliamo i pomodori, poi mettiamo tutto sulle fette [di] pane.
 ! un po’ di, un pizzico di, uno spicchio d’aglio. || un po’ di, un pizzico di, uno spicchio d’aglio.
 
 %übung schwer | La tua lista
-?frei | Prepari una cena per gli amici. Scrivi la lista della spesa con almeno sei quantità. || Schreibe eine Einkaufsliste mit mindestens sechs Mengen.
+?frei | Prepari una cena per gli amici. Scrivi la lista della spesa con almeno sei quantità. || Du kochst für Freunde. Schreibe die Einkaufsliste mit mindestens sechs Mengen.
 un chilo di pasta, mezzo chilo di pomodori, due etti di parmigiano, una bottiglia d’olio, un mazzo di basilico, una scatola di biscotti, due litri d’acqua
 Zeilen: 5
 ?ergaenzen | E adesso scrivi la quantità in lettere. || Und jetzt die Menge in Worten.
@@ -684,7 +689,7 @@ Ragazzi, vengo con [voi]!
 ! con, per, di, a, senza + me, te, lui, lei, Lei, noi, voi, loro. || Nach Präpositionen: me, te, lui, lei, Lei, noi, voi, loro.
 
 %übung mittel | A me sì, a te no
-?ergaenzen | Completa con il pronome tonico, come nell’esempio: A me piace il blu, a lei (anche) → anche a lei. || Ergänze wie im Beispiel.
+?ergaenzen | Completa con il pronome tonico, come nell’esempio: A me piace il blu, a lei (anche) → anche a lei. || Ergänze das betonte Pronomen wie im Beispiel: A me piace il blu, a lei (anche) → anche a lei.
 A me piace il rosso, a lui (no) … | a lui no | A me piace il rosso, a lui no.
 A Sara piacciono i gatti, a me (anche) … | anche a me | Anche a me.
 A noi piace la pasta, a voi (no?) … | a voi no | A voi no?
@@ -776,7 +781,7 @@ Beim **Infinitiv** wird das Pronomen angehängt: _È bello vederti!_
 * Vi possiamo aiutare.
 - Possiamo vi aiutare.
 - Possiamo aiutare vi.
-?mc | «Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.» Chi è «la» nella seconda frase? || Wen meint „la“ im zweiten Satz?
+?mc | «Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.» Chi è «la» nella seconda frase? || Wen meint „la“ im zweiten Satz?\n«Marco cerca Giulia e il suo cane. Finalmente la vede in cortile.»
 * Giulia
 - il cane
 - Marco
@@ -863,8 +868,9 @@ Le mie amiche? Voglio invitar[le] tutte!
 ! Prima del verbo coniugato o attaccato all’infinito. || Vor dem konjugierten Verb oder an den Infinitiv angehängt.
 
 %übung schwer | Un messaggio
-?frei | Scrivi un messaggio a un amico: lo vuoi invitare a cena. Usa almeno quattro pronomi (lo, la, li, le, ti, vi …). || Schreibe eine Nachricht mit mindestens vier Pronomen.
-Ciao Leo, sabato faccio una cena. Ti voglio invitare! La pizza la preparo io. Le bibite puoi portarle tu? Anche Sara e Paolo vengono: li chiamo stasera.
+?frei | Scrivi un messaggio a un amico: lo vuoi invitare a cena. Usa almeno quattro pronomi (lo, la, li, le, ti, vi …). || Schreibe einem Freund eine Nachricht: Du möchtest ihn zum Abendessen einladen. Verwende mindestens vier Pronomen (lo, la, li, le, ti, vi …).
+Ciao Leo,
+sabato faccio una cena. Ti voglio invitare! La pizza la preparo io. Le bibite puoi portarle tu? Anche Sara e Paolo vengono: li chiamo stasera.
 Zeilen: 5
 ?ergaenzen | E adesso riscrivi con il pronome attaccato. || Und jetzt mit angehängtem Pronomen.
 Ti voglio invitare. → Voglio … | invitarti | Voglio invitarti. | nicht: ti invitarti | tipp: il pronome sta una volta sola: prima del verbo o attaccato
@@ -980,8 +986,14 @@ Buongiorno signora, come [stai=>sta]?
 [Dammi=>Mi dia] un etto di prosciutto, per favore.
 
 %übung schwer | Un dialogo al mercato
-?frei | Scrivi un dialogo al mercato tra te e un venditore (forma di cortesia). Usa vorrei, mi dia, quanto costa, ho bisogno di. || Schreibe einen Dialog auf dem Markt.
-– Buongiorno, mi dica! – Buongiorno, vorrei un chilo di mele. – Ecco. Altro? – Mi dia anche due etti di formaggio. Ho bisogno di basilico per la cena. – Ecco il basilico. – Quanto costa tutto? – Otto euro.
+?frei | Scrivi un dialogo al mercato tra te e un venditore (forma di cortesia). Usa vorrei, mi dia, quanto costa, ho bisogno di. || Schreibe einen Dialog auf dem Markt zwischen dir und einem Verkäufer (Höflichkeitsform). Verwende vorrei, mi dia, quanto costa, ho bisogno di.
+– Buongiorno, mi dica!
+– Buongiorno, vorrei un chilo di mele.
+– Ecco. Altro?
+– Mi dia anche due etti di formaggio. Ho bisogno di basilico per la cena.
+– Ecco il basilico.
+– Quanto costa tutto?
+– Otto euro.
 Zeilen: 6
 ?ergaenzen | E adesso trasforma in forma di cortesia (Lei). || Und jetzt in die Höflichkeitsform (Lei).
 Dammi due mele, per favore! → … | Mi dia due mele | Mi dia due mele, per favore!

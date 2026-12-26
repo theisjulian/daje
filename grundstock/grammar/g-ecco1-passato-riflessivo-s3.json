@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Racconta la tua giornata di ieri. Usa almeno 5 verbi riflessivi e piacere al passato prossimo.",
-   "promptHelp": "Erzähle deinen gestrigen Tag mit 5 reflexiven Verben.",
+   "promptHelp": "Erzähle, was du gestern gemacht hast. Verwende mindestens 5 reflexive Verben und piacere im passato prossimo.",
    "type": "open_answer",
    "modelAnswer": "Ieri mi sono svegliata alle sette. Mi sono lavata e mi sono vestita. A scuola mi sono annoiata un po’. Il pomeriggio mi sono incontrata con Sara. Il film di sera mi è piaciuto molto. Mi sono addormentata alle dieci.",
    "lines": 6

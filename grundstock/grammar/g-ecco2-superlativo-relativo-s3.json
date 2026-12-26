@@ -52,7 +52,7 @@
    "explanation": "C: più … di · R: (il / la) più … di, con un solo articolo · A: -issimo.",
    "explanationHelp": "C: più … di · R: (il / la) più … di, mit nur einem Artikel · A: -issimo.",
    "type": "gap_fill",
-   "text": "Ciao Luca! Roma è (bello / A) [[g1]].\nÈ (grande / C) [[g2]] di Firenze: infatti è la città (grande / R) [[g3]] d’Italia.\nIl Colosseo è il monumento (famoso / R) [[g4]] della città, ma per me il Pantheon è (interessante / C) [[g5]] del Colosseo.\nIeri abbiamo mangiato in una trattoria (piccolo / A) [[g6]]: la carbonara era (buono / R) [[g7]] della mia vita!\nIl caffè, invece, era (cattivo / C) [[g8]] del caffè della scuola.\nChiara è (stanco / R) [[g9]] del gruppo, io invece sto (bene / A) [[g10]].\nDomani visitiamo i Musei Vaticani: lì la fila è sempre (lungo / A) [[g11]].",
+   "text": "Ciao Luca!\nRoma è (bello / A) [[g1]].\nÈ (grande / C) [[g2]] di Firenze: infatti è la città (grande / R) [[g3]] d’Italia.\nIl Colosseo è il monumento (famoso / R) [[g4]] della città, ma per me il Pantheon è (interessante / C) [[g5]] del Colosseo.\nIeri abbiamo mangiato in una trattoria (piccolo / A) [[g6]]: la carbonara era (buono / R) [[g7]] della mia vita!\nIl caffè, invece, era (cattivo / C) [[g8]] del caffè della scuola.\nChiara è (stanco / R) [[g9]] del gruppo, io invece sto (bene / A) [[g10]].\nDomani visitiamo i Musei Vaticani: lì la fila è sempre (lungo / A) [[g11]].",
    "gaps": [
     {
      "id": "g1",

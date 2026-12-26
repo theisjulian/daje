@@ -52,7 +52,7 @@
    "explanation": "Davanti al nome: bel, bello, bell’, bei, begli. Dopo essere: bello, bella, belli, belle.",
    "explanationHelp": "Vor dem Nomen: bel, bello, bell’, bei, begli. Nach essere: bello, bella, belli, belle.",
    "type": "gap_choice",
-   "text": "Cara Lea, che [[g1]] posto!\nAbbiamo trovato [[g2]] vicino al mare.\nDalla finestra vedo un [[g3]] giardino.\nIeri abbiamo visto un [[g4]] spettacolo in piazza.\nQui ci sono tanti [[g5]] negozi.\nIl bagnino ha due [[g6]] occhi verdi!\nLe spiagge sono [[g7]].\nAnche i paesi qui vicino sono [[g8]].\nOggi è una [[g9]] giornata di sole.\nTi mando tre [[g10]] foto. Un abbraccio, Mia",
+   "text": "Cara Lea,\nche [[g1]] posto!\nAbbiamo trovato [[g2]] vicino al mare.\nDalla finestra vedo un [[g3]] giardino.\nIeri abbiamo visto un [[g4]] spettacolo in piazza.\nQui ci sono tanti [[g5]] negozi.\nIl bagnino ha due [[g6]] occhi verdi!\nLe spiagge sono [[g7]].\nAnche i paesi qui vicino sono [[g8]].\nOggi è una [[g9]] giornata di sole.\nTi mando tre [[g10]] foto.\nUn abbraccio,\nMia",
    "gaps": [
     {
      "id": "g1",

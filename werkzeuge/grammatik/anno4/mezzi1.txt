@@ -107,14 +107,16 @@ Dove sono gli occhiali? Li avrò [lasciato=>lasciati] in cucina.
 
 %übung schwer | Un anno a Dublino
 ?luecke | Davide scrive a Giulia. Usa il futuro anteriore per l’azione che viene prima (anche dopo «entro») e per le supposizioni sul passato; negli altri casi il futuro semplice. || Davide schreibt an Giulia. Verwende das futuro anteriore für die Handlung, die vorher abgeschlossen ist (auch nach „entro“), und für Vermutungen über Vergangenes; sonst das futuro semplice.
-Cara Giulia, ad agosto (partire, io) [partirò] per Dublino.
+Cara Giulia,
+ad agosto (partire, io) [partirò] per Dublino.
 Appena (trovare, io) [avrò trovato] una stanza, ti (mandare) [manderò] l’indirizzo.
 Entro Natale (imparare, io) [avrò imparato] bene l’inglese, spero!
 Dopo che (finire, io) [avrò finito] il corso di lingua, (cercare) [cercherò] un lavoro in un bar.
 Tu intanto (fare) [farai] la maturità.
 Quando (dare, tu) [avrai dato] l’ultimo esame, (venire) [verrai] a trovarmi, vero?
 La scuola di lingue non mi ha ancora risposto: forse (perdere, loro) [avranno perso] la mia mail.
-A presto, Davide
+A presto,
+Davide
 ! Prima → futuro anteriore, dopo → futuro semplice: Appena avrò trovato una stanza, ti manderò l’indirizzo. || Zuerst → futuro anteriore, danach → futuro semplice.
 
 %übung schwer | Fra dieci anni
@@ -205,23 +207,23 @@ Bisogna prenotare il colloquio. → Il colloquio … | va prenotato | Il colloqu
 ! bisogna + infinito = andare + participio: Bisogna firmare il contratto. = Il contratto va firmato. || bisogna + Infinitiv = andare + Partizip.
 
 %übung mittel | Costruisci la regola
-?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Bisogna compilare il modulo in stampatello.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Bisogna compilare il modulo in stampatello.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.\n«Bisogna compilare il modulo in stampatello.»
 Il modulo
 va
 compilato
 in stampatello.
-?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Non bisogna prendere queste medicine a stomaco vuoto.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Non bisogna prendere queste medicine a stomaco vuoto.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.\n«Non bisogna prendere queste medicine a stomaco vuoto.»
 Queste medicine
 non
 vanno
 prese
 a stomaco vuoto.
-?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Bisognava presentare la domanda entro ieri.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Bisognava presentare la domanda entro ieri.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.\n«Bisognava presentare la domanda entro ieri.»
 La domanda
 andava
 presentata
 entro ieri.
-?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Bisogna spegnere i telefoni durante l’esame.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.
+?ordnen | Riscrivi con andare + participio e metti le parole in ordine. «Bisogna spegnere i telefoni durante l’esame.» || Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.\n«Bisogna spegnere i telefoni durante l’esame.»
 I telefoni
 vanno
 spenti
@@ -361,7 +363,7 @@ Quando uno è giovane, vuole cambiare il mondo. → Quando …, si vuole cambiar
 * In Italia si beve molto caffè.
 - In Italia si bevono molto caffè.
 - In Italia uomo beve molto caffè.
-?mc | «In Italia si cena tardi.» Chi cena tardi? || Wer isst spät zu Abend?
+?mc | «In Italia si cena tardi.» Chi cena tardi? || Wer isst spät zu Abend?\n«In Italia si cena tardi.»
 * le persone in generale
 - una persona in particolare
 - solo io
@@ -489,23 +491,23 @@ Fai controllare i compiti alla prof? – Sì, … | glieli faccio controllare | 
 ! I pronomi stanno prima di fare / lasciare: gliele faccio vedere (non: faccio vederle a lei). || Die Pronomen stehen vor fare / lasciare.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parole in ordine. Situazione: sei dal parrucchiere. Non ti tagli i capelli tu, te li taglia il parrucchiere. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: sei dal parrucchiere. Non ti tagli i capelli tu, te li taglia il parrucchiere. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: sei dal parrucchiere. Non ti tagli i capelli tu, te li taglia il parrucchiere.
 Mi
 faccio
 tagliare
 i capelli.
-?ordnen | Metti le parole in ordine. Situazione: un amico non sa ancora se viene alla festa. Chiedigli di dirtelo presto. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: un amico non sa ancora se viene alla festa. Chiedigli di dirtelo presto. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: un amico non sa ancora se viene alla festa. Chiedigli di dirtelo presto.
 Fammelo
 sapere
 presto!
-?ordnen | Metti le parole in ordine. Situazione: Sara vorrebbe fare un viaggio da sola, ma i suoi genitori non glielo permettono. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: Sara vorrebbe fare un viaggio da sola, ma i suoi genitori non glielo permettono. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: Sara vorrebbe fare un viaggio da sola, ma i suoi genitori non glielo permettono.
 I suoi genitori
 non
 la
 lasciano
 viaggiare
 da sola.
-?ordnen | Metti le parole in ordine. Situazione: la vostra macchina era rotta. Non l’avete riparata voi, ma il meccanico. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: la vostra macchina era rotta. Non l’avete riparata voi, ma il meccanico. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: la vostra macchina era rotta. Non l’avete riparata voi, ma il meccanico.
 Abbiamo
 fatto
 riparare

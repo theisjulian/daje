@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Leggi la lista e scrivi già o ancora. ✓ = fatto, ✗ = non fatto.",
-   "promptHelp": "Lies die Liste und ergänze già oder ancora.",
+   "promptHelp": "Lies die Liste und ergänze già oder ancora. ✓ = erledigt, ✗ = nicht erledigt.",
    "type": "gap_fill",
    "text": "✓ biglietti: Ho [[g1]] comprato i biglietti.\n✗ valigia: Non ho [[g2]] fatto la valigia.\n✓ nonna: Ho [[g3]] telefonato alla nonna.\n✗ compiti: Non ho [[g4]] finito i compiti.\n✓ bici: Ho [[g5]] riparato la bici.\n✗ regalo: Non ho [[g6]] comprato il regalo per Leo.\n✓ camera: Ho [[g7]] messo in ordine la camera.\n✗ cane: Non ho [[g8]] portato fuori il cane.",
    "gaps": [

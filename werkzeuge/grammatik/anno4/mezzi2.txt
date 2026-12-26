@@ -121,22 +121,22 @@ Dopo aver fatto i compiti, Luca ha guardato una serie. → … | Fatti i compiti
 ! Il participio concorda: con l’oggetto (chiusa la porta, fatti i compiti) o, con i verbi con essere, con il soggetto (arrivati, tornata). || Das Partizip richtet sich nach dem Objekt (chiusa la porta) oder, bei Verben mit essere, nach dem Subjekt (arrivati, tornata).
 
 %übung mittel | Costruisci la frase
-?ordnen | Riscrivi in forma implicita e metti le parti in ordine. «Benché fossero molto stanchi, i ragazzi hanno finito il progetto.» || Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.
+?ordnen | Riscrivi in forma implicita e metti le parti in ordine. «Benché fossero molto stanchi, i ragazzi hanno finito il progetto.» || Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.\n«Benché fossero molto stanchi, i ragazzi hanno finito il progetto.»
 Pur essendo
 molto stanchi,
 i ragazzi hanno finito
 il progetto.
-?ordnen | Riscrivi in forma implicita e metti le parti in ordine. «Poiché l’ho già visto, non voglio rivedere quel film.» || Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.
+?ordnen | Riscrivi in forma implicita e metti le parti in ordine. «Poiché l’ho già visto, non voglio rivedere quel film.» || Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.\n«Poiché l’ho già visto, non voglio rivedere quel film.»
 Avendolo
 già visto,
 non voglio
 rivedere quel film.
-?ordnen | Riscrivi in forma implicita e metti le parti in ordine. «Dopo che la partita era finita, i tifosi sono tornati a casa.» || Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.
+?ordnen | Riscrivi in forma implicita e metti le parti in ordine. «Dopo che la partita era finita, i tifosi sono tornati a casa.» || Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.\n«Dopo che la partita era finita, i tifosi sono tornati a casa.»
 Finita
 la partita,
 i tifosi
 sono tornati a casa.
-?ordnen | Riscrivi in forma implicita e metti le parti in ordine. «Una lingua straniera si impara meglio se la si parla ogni giorno.» || Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.
+?ordnen | Riscrivi in forma implicita e metti le parti in ordine. «Una lingua straniera si impara meglio se la si parla ogni giorno.» || Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.\n«Una lingua straniera si impara meglio se la si parla ogni giorno.»
 Una lingua straniera
 si impara meglio
 parlandola
@@ -291,22 +291,22 @@ Non [la] sopporto più, questa canzone!
 ! Dislocazione: il pronome riprende il nome (la musica → la, a Matteo → gli, di soldi → ne, a casa di Sara → ci). || Dislocazione: Das Pronomen nimmt das Nomen wieder auf.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parti in ordine: «La professoressa ha proposto la gita a Torino.» Metti in rilievo «la professoressa». || Bringe die Teile in die richtige Reihenfolge: Hebe „la professoressa“ hervor.
+?ordnen | Metti le parti in ordine: «La professoressa ha proposto la gita a Torino.» Metti in rilievo «la professoressa». || Bringe die Teile in die richtige Reihenfolge. Hebe „la professoressa“ hervor.\n«La professoressa ha proposto la gita a Torino.»
 È stata
 la professoressa
 a proporre
 la gita a Torino.
-?ordnen | Metti le parti in ordine: «I giovani chiedono più attenzione per il clima.» Metti in rilievo «i giovani». || Bringe die Teile in die richtige Reihenfolge: Hebe „i giovani“ hervor.
+?ordnen | Metti le parti in ordine: «I giovani chiedono più attenzione per il clima.» Metti in rilievo «i giovani». || Bringe die Teile in die richtige Reihenfolge. Hebe „i giovani“ hervor.\n«I giovani chiedono più attenzione per il clima.»
 Sono
 i giovani
 che chiedono
 più attenzione per il clima.
-?ordnen | Metti le parti in ordine: «Ho già comprato il biglietto su Internet.» Metti in rilievo «il biglietto». || Bringe die Teile in die richtige Reihenfolge: Hebe „il biglietto“ hervor.
+?ordnen | Metti le parti in ordine: «Ho già comprato il biglietto su Internet.» Metti in rilievo «il biglietto». || Bringe die Teile in die richtige Reihenfolge. Hebe „il biglietto“ hervor.\n«Ho già comprato il biglietto su Internet.»
 Il biglietto,
 l’ho
 già comprato
 su Internet.
-?ordnen | Metti le parti in ordine: «Per questo non uso più i social.» Metti in rilievo «per questo». || Bringe die Teile in die richtige Reihenfolge: Hebe „per questo“ hervor.
+?ordnen | Metti le parti in ordine: «Per questo non uso più i social.» Metti in rilievo «per questo». || Bringe die Teile in die richtige Reihenfolge. Hebe „per questo“ hervor.\n«Per questo non uso più i social.»
 È per questo
 che non uso
 più

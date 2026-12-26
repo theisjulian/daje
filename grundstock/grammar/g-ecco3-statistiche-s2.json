@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Sondaggio (inventato) nella classe 3B, 20 studenti: «Con chi passi il Ferragosto?» Quest’anno: famiglia 12 · amici 6 · a casa da solo/a 2. L’anno scorso: famiglia 14 · amici 4 · a casa 2. Scegli l’espressione giusta.",
-   "promptHelp": "Erfundene Umfrage in der 3B (20 Schüler): Mit wem verbringst du Ferragosto? Wähle den passenden Ausdruck.",
+   "promptHelp": "Erfundene Umfrage in der 3B (20 Schüler): Mit wem verbringst du Ferragosto? Wähle den passenden Ausdruck.\n«Con chi passi il Ferragosto?» Quest’anno: famiglia 12 · amici 6 · a casa da solo/a 2. L’anno scorso: famiglia 14 · amici 4 · a casa 2.",
    "explanation": "12 su 20 = 60 % (più della metà); 6 su 20 = 30 % (quasi un terzo); 2 su 20 = 10 % (uno su dieci).",
    "explanationHelp": "12 von 20 = 60 % (mehr als die Hälfte); 6 von 20 = 30 % (fast ein Drittel); 2 von 20 = 10 % (einer von zehn).",
    "type": "gap_choice",

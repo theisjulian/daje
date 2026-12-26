@@ -48,9 +48,9 @@
   {
    "id": "q1",
    "prompt": "Sei in un negozio con un’amica. Scrivi un piccolo dialogo con questo e quello.",
-   "promptHelp": "Schreibe einen kleinen Dialog im Geschäft mit questo und quello.",
+   "promptHelp": "Du bist mit einer Freundin in einem Geschäft. Schreibe einen kleinen Dialog mit questo und quello.",
    "type": "open_answer",
-   "modelAnswer": "– Ti piace questa felpa? – No, preferisco quella grigia. – E quei jeans? – Sì, ma questi sono più belli. – Quanto costa quel cappello? – Venti euro.",
+   "modelAnswer": "– Ti piace questa felpa?\n– No, preferisco quella grigia.\n– E quei jeans?\n– Sì, ma questi sono più belli.\n– Quanto costa quel cappello?\n– Venti euro.",
    "lines": 5
   },
   {

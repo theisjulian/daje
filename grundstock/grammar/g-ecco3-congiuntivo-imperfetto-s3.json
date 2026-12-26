@@ -52,7 +52,7 @@
    "explanation": "spero che, penso che (presente) → congiuntivo presente; pensavo, voleva, come se, vorrei, mi piacerebbe → congiuntivo imperfetto.",
    "explanationHelp": "spero che, penso che (Präsens) → congiuntivo presente; pensavo, voleva, come se, vorrei, mi piacerebbe → congiuntivo imperfetto.",
    "type": "gap_choice",
-   "text": "Cara Chiara, ieri sono stata alla sagra del mio paese. Pensavo che [[g1]] noiosa, invece mi sono divertita tantissimo!\nNon immaginavo che così tante persone [[g2]] da altre città.\nMio padre voleva che io [[g3]] allo stand dei dolci, ma io volevo ballare.\nMia nonna ballava come se [[g4]] vent’anni!\nVorrei tanto che tu [[g5]] più vicino.\nSpero che la prossima volta tu [[g6]] con me.\nPenso che questa [[g7]] la festa più bella dell’anno.\nI miei genitori vorrebbero che tu [[g8]] qualche giorno da noi.\nMi piacerebbe che [[g9]] presto. Un abbraccio, Sara",
+   "text": "Cara Chiara,\nieri sono stata alla sagra del mio paese. Pensavo che [[g1]] noiosa, invece mi sono divertita tantissimo!\nNon immaginavo che così tante persone [[g2]] da altre città.\nMio padre voleva che io [[g3]] allo stand dei dolci, ma io volevo ballare.\nMia nonna ballava come se [[g4]] vent’anni!\nVorrei tanto che tu [[g5]] più vicino.\nSpero che la prossima volta tu [[g6]] con me.\nPenso che questa [[g7]] la festa più bella dell’anno.\nI miei genitori vorrebbero che tu [[g8]] qualche giorno da noi.\nMi piacerebbe che [[g9]] presto.\nUn abbraccio,\nSara",
    "gaps": [
     {
      "id": "g1",

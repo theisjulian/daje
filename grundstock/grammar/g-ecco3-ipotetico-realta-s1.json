@@ -52,7 +52,7 @@
    "explanation": "Dopo **se** mai il condizionale: _se ho, se è, se posso, se vieni_ …",
    "explanationHelp": "Nach **se** nie Konditional – anders als das deutsche „wenn ich … würde“.",
    "type": "error_correction",
-   "text": "Cara Giulia, ad agosto parto per la Sicilia!\nSe [[g1]] tempo, ti scrivo ogni settimana.\nSe la mia famiglia ospitante [[g2]] simpatica, resterò tutto l’anno.\nSe [[g3]], verrò a trovarti a Roma.\nSe tu [[g4]] a Palermo, ti porterò al mare.\nSe i miei compagni [[g5]] troppo in fretta, chiederò di ripetere.\nSe mi [[g6]] la scuola, forse resterò anche un secondo anno.\nSe [[g7]] troppo caldo, studierò in biblioteca.\nSe [[g8]] scegliere uno sport, sceglierò la vela.\nE se tu [[g9]] sapere di più, chiamami!",
+   "text": "Cara Giulia,\nad agosto parto per la Sicilia!\nSe [[g1]] tempo, ti scrivo ogni settimana.\nSe la mia famiglia ospitante [[g2]] simpatica, resterò tutto l’anno.\nSe [[g3]], verrò a trovarti a Roma.\nSe tu [[g4]] a Palermo, ti porterò al mare.\nSe i miei compagni [[g5]] troppo in fretta, chiederò di ripetere.\nSe mi [[g6]] la scuola, forse resterò anche un secondo anno.\nSe [[g7]] troppo caldo, studierò in biblioteca.\nSe [[g8]] scegliere uno sport, sceglierò la vela.\nE se tu [[g9]] sapere di più, chiamami!",
    "errors": [
     {
      "id": "g1",

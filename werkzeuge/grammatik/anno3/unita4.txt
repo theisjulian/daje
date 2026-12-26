@@ -345,7 +345,7 @@ Ho letto tutto il libro [per=>in] due giorni.
 ! Errori tipici dal tedesco: „seit“ = da + presente, „in zehn Minuten“ = fra dieci minuti, „bis Freitag abgeben“ = entro venerdì. || Typische Fehler aus dem Deutschen: „seit“ = da + Präsens, „in zehn Minuten“ = fra dieci minuti, „bis Freitag abgeben“ = entro venerdì.
 
 %übung schwer | La storia di nonna Rosa
-?luecke | Completa il racconto con: a partire da, a un tratto, al, da, dal, entro, fa, fino a, fra, il giorno dopo, nel frattempo, ogni volta che, per. (Un’espressione resta fuori.) || Ergänze die Erzählung mit den angegebenen Ausdrücken. (Ein Ausdruck bleibt übrig.)
+?luecke | Completa il racconto con: a partire da, a un tratto, al, da, dal, entro, fa, fino a, fra, il giorno dopo, nel frattempo, ogni volta che, per. (Un’espressione resta fuori.) || Ergänze die Erzählung mit: a partire da, a un tratto, al, da, dal, entro, fa, fino a, fra, il giorno dopo, nel frattempo, ogni volta che, per. (Ein Ausdruck bleibt übrig.)
 Mia nonna Rosa è nata in un piccolo paese della Basilicata.
 Sessant’anni [fa], quando aveva vent’anni, è partita per Torino.
 Ha lavorato in una fabbrica [per] quarant’anni, [dal/da] lunedì [al/a] sabato.
@@ -518,23 +518,23 @@ Per questa gara {ce la metto*|ce la faccio|me la sento} tutta.
 Perché non mi saluti? {Ce l’hai*|Te la cavi|Ci tieni} con me?
 
 %übung leicht | Hai capito bene?
-?mc | Sara dice: «Non me la sento di cantare davanti a tutti.» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | Sara dice: «Non me la sento di cantare davanti a tutti.» Che cosa vuol dire? || Was bedeutet der Satz?\nSara dice: «Non me la sento di cantare davanti a tutti.»
 * Non ha il coraggio di farlo.
 - Non sente bene la musica.
 - Non ha voglia di ascoltare.
-?mc | Luca dice: «Io non c’entro niente!» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | Luca dice: «Io non c’entro niente!» Che cosa vuol dire? || Was bedeutet der Satz?\nLuca dice: «Io non c’entro niente!»
 - Non posso entrare.
 * Non è colpa mia.
 - Non ho capito niente.
-?mc | Giulia dice: «Ci tengo molto alla nostra amicizia.» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | Giulia dice: «Ci tengo molto alla nostra amicizia.» Che cosa vuol dire? || Was bedeutet der Satz?\nGiulia dice: «Ci tengo molto alla nostra amicizia.»
 - La tengo segreta.
 - Non mi interessa più.
 * Per me è molto importante.
-?mc | La mamma chiede: «Quanto ci metti a prepararti?» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | La mamma chiede: «Quanto ci metti a prepararti?» Che cosa vuol dire? || Was bedeutet der Satz?\nLa mamma chiede: «Quanto ci metti a prepararti?»
 * Di quanto tempo hai bisogno?
 - Che vestiti ti metti?
 - Dove metti le tue cose?
-?mc | Il papà dice ai bambini: «Finitela!» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | Il papà dice ai bambini: «Finitela!» Che cosa vuol dire? || Was bedeutet der Satz?\nIl papà dice ai bambini: «Finitela!»
 - Finite i compiti!
 * Smettete subito!
 - Mangiate tutto!
@@ -606,7 +606,7 @@ ma (tenerci, io) [ci tengo] troppo ai miei amici di qui per (andarsene) [andarme
 E a giugno ho dato l’ultimo esame dell’anno: anche questa volta (farcela) [ce l’ho fatta]!
 
 %übung schwer | Ce l’ho fatta!
-?ordnen | Metti in ordine la frase. Parla Anna. Significato: non ho avuto il coraggio di partire da sola. || Bringe die Teile in die richtige Reihenfolge. Anna spricht; die Bedeutung steht auf Italienisch dabei.
+?ordnen | Metti in ordine la frase. Parla Anna. Significato: non ho avuto il coraggio di partire da sola. || Bringe die Teile in die richtige Reihenfolge.\nParla Anna. Significato: non ho avuto il coraggio di partire da sola.
 Non
 me la
 sono sentita

@@ -116,7 +116,7 @@
    "prompt": "Scrivi un breve dialogo (quattro-sei battute) fra due amici. Usa almeno tre espressioni con ci o ne.",
    "promptHelp": "Schreibe einen kurzen Dialog (vier bis sechs Äußerungen) zwischen zwei Freunden. Verwende mindestens drei Wendungen mit ci oder ne.",
    "type": "open_answer",
-   "modelAnswer": "– Sai una cosa? Il prof di matematica ha cancellato il compito in classe! – Non ci credo! – È vero! Allora oggi pomeriggio andiamo al parco? – Ci sto! Hai il pallone? – Sì, ce l’ho. – Perfetto, ci vediamo alle tre!",
+   "modelAnswer": "– Sai una cosa? Il prof di matematica ha cancellato il compito in classe!\n– Non ci credo!\n– È vero! Allora oggi pomeriggio andiamo al parco?\n– Ci sto! Hai il pallone?\n– Sì, ce l’ho.\n– Perfetto, ci vediamo alle tre!",
    "lines": 6
   }
  ],

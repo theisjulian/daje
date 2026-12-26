@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Rispondi come nell’esempio: Ti piace lo sport? (☺) – Sì, mi piace.",
-   "promptHelp": "Antworte wie im Beispiel.",
+   "promptHelp": "Antworte wie im Beispiel: Ti piace lo sport? (☺) – Sì, mi piace.",
    "type": "sentence_completion",
    "items": [
     {

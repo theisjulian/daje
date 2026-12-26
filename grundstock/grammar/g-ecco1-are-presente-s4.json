@@ -52,7 +52,7 @@
    "explanation": "Prima chiediti chi fa l’azione: io → -o, mio padre → -a, io e mio fratello = noi → -iamo.",
    "explanationHelp": "Zuerst klären, wer handelt: io → -o, mio padre → -a, io e mio fratello = noi → -iamo.",
    "type": "error_correction",
-   "text": "Ciao Giulia, io [[g1]] ad Amburgo.\nMio padre [[g2]] in un ospedale.\nIo e mio fratello [[g3]] a calcio.\nTu [[g4]] tedesco a scuola?\nI miei amici [[g5]] solo tedesco.\nVoi [[g6]] spesso la pizza?\nMia madre [[g7]] molto bene.\nIo [[g8]] la tua email!",
+   "text": "Ciao Giulia,\nio [[g1]] ad Amburgo.\nMio padre [[g2]] in un ospedale.\nIo e mio fratello [[g3]] a calcio.\nTu [[g4]] tedesco a scuola?\nI miei amici [[g5]] solo tedesco.\nVoi [[g6]] spesso la pizza?\nMia madre [[g7]] molto bene.\nIo [[g8]] la tua email!",
    "errors": [
     {
      "id": "g1",

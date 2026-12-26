@@ -50,7 +50,7 @@
    "prompt": "Scrivi i verbi nella forma giusta.",
    "promptHelp": "Setze die Verben in die richtige Form.",
    "type": "gap_fill",
-   "text": "Ciao Lena! Qui in Liguria (divertirsi, noi) [[g1]] tantissimo.\nLa mattina io (svegliarsi) [[g2]] alle nove,\nmio fratello invece (alzarsi) [[g3]] a mezzogiorno!\nPoi (mettersi, noi) [[g4]] il costume e andiamo in spiaggia.\nMia madre (riposarsi) [[g5]] sotto l’ombrellone.\nIl pomeriggio (annoiarsi, io) [[g6]] un po’, perché fa caldo.\nMa la sera (vestirsi, noi) [[g7]] bene e usciamo.\nE tu? Come (sentirsi) [[g8]] in vacanza?",
+   "text": "Ciao Lena!\nQui in Liguria (divertirsi, noi) [[g1]] tantissimo.\nLa mattina io (svegliarsi) [[g2]] alle nove,\nmio fratello invece (alzarsi) [[g3]] a mezzogiorno!\nPoi (mettersi, noi) [[g4]] il costume e andiamo in spiaggia.\nMia madre (riposarsi) [[g5]] sotto l’ombrellone.\nIl pomeriggio (annoiarsi, io) [[g6]] un po’, perché fa caldo.\nMa la sera (vestirsi, noi) [[g7]] bene e usciamo.\nE tu? Come (sentirsi) [[g8]] in vacanza?",
    "gaps": [
     {
      "id": "g1",

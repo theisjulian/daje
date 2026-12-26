@@ -50,7 +50,7 @@
    "prompt": "Completa la mail: dopo **se** il presente, nella frase principale il futuro.",
    "promptHelp": "Ergänze die Mail: nach **se** Präsens, im Hauptsatz Futur.",
    "type": "gap_fill",
-   "text": "Cara Lena, tra due settimane arrivi a Bologna! Ecco qualche informazione.\nSe il tuo aereo (arrivare) [[g1]] puntuale, noi ti (aspettare) [[g2]] all’uscita.\nSe (volere, tu) [[g3]], sabato (andare, noi) [[g4]] insieme al mercato.\nSe (fare) [[g5]] bel tempo, domenica mio marito ti (portare) [[g6]] in collina.\nSe non (capire, tu) [[g7]] qualcosa a scuola, nostra figlia Marta ti (aiutare) [[g8]].\nSe (avere, tu) [[g9]] voglia di fare sport, (potere, tu) [[g10]] giocare a pallavolo con lei.\nA presto! Paola",
+   "text": "Cara Lena,\ntra due settimane arrivi a Bologna! Ecco qualche informazione.\nSe il tuo aereo (arrivare) [[g1]] puntuale, noi ti (aspettare) [[g2]] all’uscita.\nSe (volere, tu) [[g3]], sabato (andare, noi) [[g4]] insieme al mercato.\nSe (fare) [[g5]] bel tempo, domenica mio marito ti (portare) [[g6]] in collina.\nSe non (capire, tu) [[g7]] qualcosa a scuola, nostra figlia Marta ti (aiutare) [[g8]].\nSe (avere, tu) [[g9]] voglia di fare sport, (potere, tu) [[g10]] giocare a pallavolo con lei.\nA presto!\nPaola",
    "gaps": [
     {
      "id": "g1",

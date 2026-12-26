@@ -50,7 +50,7 @@
    "prompt": "Scrivi una mail gentile a un albergo o a una scuola di lingua in Italia. Usa almeno 4 forme del condizionale (vorrei, potrebbe, …).",
    "promptHelp": "Schreibe eine höfliche Mail. Mindestens 4 Konditionalformen.",
    "type": "open_answer",
-   "modelAnswer": "Gentile signora, vorrei fare un corso di italiano a luglio. Potrebbe mandarmi il programma? Vorrei anche sapere il prezzo. Potrei abitare in famiglia? Grazie mille, cordiali saluti.",
+   "modelAnswer": "Gentile signora,\nvorrei fare un corso di italiano a luglio. Potrebbe mandarmi il programma? Vorrei anche sapere il prezzo. Potrei abitare in famiglia?\nGrazie mille, cordiali saluti.",
    "lines": 6
   },
   {

@@ -293,7 +293,7 @@
           explanation: str(q.explanation, path + '.explanation', 1500, true)
         };
         // Hilfe zur Arbeitsanweisung in der Muttersprache (z. B. Deutsch), per Knopf einblendbar.
-        if (q.promptHelp !== undefined && q.promptHelp !== '') z.promptHelp = str(q.promptHelp, path + '.promptHelp', 500);
+        if (q.promptHelp !== undefined && q.promptHelp !== '') z.promptHelp = str(q.promptHelp, path + '.promptHelp', 1500);
         if (q.explanationHelp !== undefined && q.explanationHelp !== '') z.explanationHelp = str(q.explanationHelp, path + '.explanationHelp', 1500);
         if (q.evidenceAt !== undefined) {
           if (!Number.isInteger(q.evidenceAt) || q.evidenceAt < 0 || q.evidenceAt > 86400)

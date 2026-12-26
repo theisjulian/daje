@@ -19,6 +19,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { nummernLesen, nummernPruefen, wordPruefen, bestandPruefen } = require('./fixtures/druck-nummern.js');
+const inhalt = require('./fixtures/druck-inhalt.js');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 
@@ -686,7 +687,72 @@ function messen() {
   // Fortsetzung in der Sprache des Blatts (auch der dritte Teil einer Aufgabe)
   if (L0 !== 'de') ALL('.hb-qh-cont, .hb-qh-lines').forEach(e => /Fortsetzung|Deine Antwort/i.test(e.textContent) && bad('R44', '5: „Fortsetzung“ auf einem fremdsprachigen Blatt'));
   // 19: Schreiblinie im Wortschatztest endet vor der nächsten Spalte
-  ALL('table.doc-test td.blank:not(:last-child)').slice(0, 1).forEach(e => /^100%/.test(getComputedStyle(e).backgroundSize) && bad('R44', '19: Schreiblinie stößt an die nächste Spalte'));
+  //     Build 47 (c): echte Linie in Farbe und Stärke der Arbeitsblätter (.hb-line), kein Farbverlauf
+  const probe = document.createElement('i');
+  probe.className = 'hb-line';
+  (document.querySelector('#teaching-print .pages .hb') || document.querySelector('#teaching-print .pages > .paper'))?.append(probe);
+  const muster = getComputedStyle(probe);
+  const sollLinie = [muster.borderBottomStyle, muster.borderBottomWidth, muster.borderBottomColor].join(' ');
+  probe.remove();
+  ALL('table.doc-table td.blank, table.hb-tbl td.blank').slice(0, 12).forEach(e => {
+    const a = getComputedStyle(e, '::after');
+    const ist = [a.borderBottomStyle, a.borderBottomWidth, a.borderBottomColor].join(' ');
+    if (ist !== sollLinie) bad('R47', `c: Schreiblinie der Tabelle „${ist}“, Arbeitsblatt „${sollLinie}“`);
+    if (/gradient/.test(getComputedStyle(e).backgroundImage)) bad('R47', 'c: Schreiblinie als Farbverlauf');
+    if (!e.matches(':last-child') && !(parseFloat(a.right) > 8)) bad('R44', '19: Schreiblinie stößt an die nächste Spalte');
+  });
+  /* Build 47 · Druck Runde 8 (R47) */
+  // a: alle Aufgabennummern (auch „Fortsetzung“ und „La tua risposta“) in einer Farbe und Stärke
+  const nrArt = new Set(ALL('.hb-qh .n, .hb-qh-cont .n').filter(e => e.textContent.trim()).map(e => getComputedStyle(e).color + ' ' + getComputedStyle(e).fontWeight));
+  if (nrArt.size > 1) bad('R47', `a: Nummern verschieden (${[...nrArt].join(' | ')})`);
+  // f: kein „….“, Formen mit „/-“ bleiben zusammen
+  if (/…\s?\.(?!\.)/.test(P.map(p => p.innerText).join(' '))) bad('R47', 'f: „….“');
+  const gang = document.createTreeWalker(document.querySelector('#teaching-print .pages'), NodeFilter.SHOW_TEXT);
+  for (let n; (n = gang.nextNode()); )
+    for (const t of n.data.matchAll(/[^\s/]\/-[\p{L}]/gu)) {
+      const g = document.createRange();
+      g.setStart(n, t.index);
+      g.setEnd(n, t.index + t[0].length);
+      const rs = [...g.getClientRects()].filter(b => b.width > 0.5);
+      if (rs.length > 1 && rs.some(b => b.top > rs[0].bottom - 1)) bad('R47', `f: Umbruch in „${n.data.slice(Math.max(0, t.index - 8), t.index + 6)}“`);
+    }
+  // b: Test: „/ n“ im Kopf, n = Zahl der Wörter; Wortliste und Lösungsblatt ohne
+  const dt = document.querySelector('#teaching-print .pages table.doc-table');
+  if (dt) {
+    const kopf = document.querySelector('#teaching-print .pages .hb-top')?.textContent.trim() || '';
+    const test = dt.matches('.doc-test') && !document.querySelector('#teaching-print .pages td.filled');
+    const n = ALL('table.doc-table tbody tr:not(.doc-sec)').length;
+    if (test && !kopf.endsWith(`Test · / ${n}`)) bad('R47', `b: Kopf „${kopf}“ statt „/ ${n}“`);
+    if (!test && /\/ \d+$/.test(kopf)) bad('R47', `b: Gesamtpunkte auf einer Liste „${kopf}“`);
+  }
+  // D47-17: Datenvermerk „(parte 1/2)“ nie auf dem Blatt · D47-18: 3.1/3.2 mit hängender Nummer · D47-19: Titel nicht doppelt
+  ALL('.hb-p, .q-wahl').forEach(e => /\((?:parte|Teil) \d+\/\d+\)/.test(e.textContent) && bad('R47', `D47-17: „${e.textContent.trim().slice(-20)}“`));
+  ALL('.q-wahl > li').forEach(li => {
+    const b = li.querySelector('.wahl-n')?.getBoundingClientRect(), s = li.querySelector(':scope > span');
+    const rs = s ? [...s.getClientRects()] : [];
+    if (!b || !rs.length || rs.some(z => z.left < b.right - 1)) bad('R47', 'D47-18: Text der Auswahl läuft unter die Nummer');
+  });
+  ALL('.hb-ex-title').forEach(e => {
+    const k = e.querySelector('small')?.textContent.trim().toLowerCase();
+    const o = e.cloneNode(true);
+    o.querySelectorAll('small, .hb-exn').forEach(x => x.remove());
+    if (k && o.textContent.trim().toLowerCase() === k) bad('R47', `D47-19: Titel doppelt „${k}“`);
+  });
+  // D47-08: nie nur der letzte kurze Satz der Musterlösung allein auf der Folgeseite
+  ALL('.hb-list > li.hb-q-cont').forEach(li => {
+    const m = li.querySelector('.hb-model');
+    if (m && li.querySelectorAll('.hb-model').length === 1 && m.textContent.trim().length < 110 && !li.nextElementSibling?.matches('.hb-q-cont') && !li.querySelector('.hb-check, .oa-grp, .hb-oa')) bad('R47', `D47-08: letzter Satz der Lösung allein „${m.textContent.trim().slice(0, 40)}“`);
+  });
+  // D47-11: im Schlüssel mindestens 6 mm zwischen Antwort und Punkten
+  ALL('.hb-keylist > li.hb-kq').forEach(li => {
+    const p = [...li.querySelectorAll('*')].find(e => /^\s*(?:\/\s*)?\d+\s*(?:P\.|punt[io]|pt\.?|Punkte?|punt\.)\s*$/i.test(e.textContent) && !e.children.length);
+    if (!p) return;
+    const q = p.getBoundingClientRect();
+    const g = document.createRange();
+    let r0 = 0;
+    li.querySelectorAll('.hb-k, .hb-model, .kk').forEach(k => (g.selectNodeContents(k), [...g.getClientRects()].forEach(b => b.bottom > q.top && b.top < q.bottom && b.right < q.left + 2 && (r0 = Math.max(r0, b.right)))));
+    if (r0 && (q.left - r0) / MM < 5.9) bad('R47', `D47-11: ${((q.left - r0) / MM).toFixed(1)} mm zwischen Antwort und Punkten`);
+  });
   // P2-2: Notizlinien zu einem langen Text füllen ihre Seite (kein leerer Raum unter sechs Linien)
   P.forEach((p, i) => {
     const fl = [...p.querySelectorAll('.hb-line.hb-fl')].pop();
@@ -803,6 +869,19 @@ function messen() {
       });
       if (w) fs.writeFileSync(path.join(outDir, name + '.doc.html'), w.t);
     }
+    // Build 47 (R47): Word – Schreibzellen mit Linie direkt am Element, Kopf „/ n“, kein „….“
+    if (await page.evaluate(() => !!document.querySelector('#teaching-print .pages :is(table.doc-table, table.hb-tbl)'))) {
+      const w = await page.evaluate(() => {
+        const F = [];
+        const d = new DOMParser().parseFromString(docWordHTML(), 'text/html').body;
+        d.querySelectorAll('td.blank').forEach(t => /border-bottom:\s*0\.5pt solid/.test(t.getAttribute('style') || '') || F.push('Word: Schreibzelle ohne Linie'));
+        const kopf = [...document.querySelectorAll('#teaching-print .pages .doc-ges')].map(e => e.textContent.trim())[0];
+        if (kopf && !d.querySelector('.top')?.textContent.includes(kopf)) F.push('Word: Gesamtpunkte fehlen im Kopf');
+        if (/…\s?\.(?!\.)/.test(d.textContent)) F.push('Word: „….“');
+        return F;
+      });
+      if (w.length) (m.fail.R47 = m.fail.R47 || []).push(...w);
+    }
     // R1: Vorschau = Druck (Zahl der Seiten und Lage jeder Einheit)
     if (vorschau.length !== druck.length) (m.fail.R1 = m.fail.R1 || []).push(`Vorschau ${vorschau.length} Seiten, Druck ${druck.length}`);
     else
@@ -867,7 +946,7 @@ function messen() {
   const rows = [];
   const ruleStat = {};
   let failed = 0;
-  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07', 'P5-01', 'P5-02', 'P5-03', 'P5-04', 'R38', 'R39', 'R44'];
+  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07', 'P5-01', 'P5-02', 'P5-03', 'P5-04', 'R38', 'R39', 'R44', 'R47'];
   const ptsOf = {};
   RULES.forEach(r => (ruleStat[r] = { ok: 0, fail: 0 }));
   const pagesOf = {};
@@ -959,6 +1038,40 @@ function messen() {
     const b = await page.evaluate(() => bestandPruefen());
     if (b.fehler.length) (failed++, console.log('FAIL Bestand: ' + b.fehler.slice(0, 10).join(' | ')));
     console.log(`Bestand: ${b.text}`);
+  }
+
+  /* Build 47 · Druck Runde 8 (D47-01/02/04/14): ganzer Bestand, Deutsch und Italienisch, Blatt und Word – jeder Ausgangstext und jede
+     Vorgabe aus den Daten steht auf dem Blatt. Schnell (ungeteiltes Blatt) in jedem Lauf, mit Seitenaufteilung bei ALLE=1. */
+  if (!filt && !process.env.CASES) {
+    await reset();
+    await page.evaluate(`UEBERSETZT=${JSON.stringify(inhalt.UEBERSETZT)};inhaltN=${inhalt.inhaltN};inhaltSaetze=${inhalt.inhaltSaetze};${['inhaltKoerper', 'inhaltVorgaben', 'inhaltPruefen', 'inhaltDaten'].map(k => `window.${k}=${inhalt[k]}`).join(';')};void 0`);
+    // D47-05: Word – die Schrift der Gestaltung, nicht Georgia („sans-serif“ ist keine Serifenschrift)
+    for (const [design, soll] of [['schlicht', /font-family:'?Inter/], ['leicht', /font-family:'?Atkinson/], ['klassisch', /font-family:'?Lora'?, Georgia/]]) {
+      await reset(design);
+      await page.evaluate(one('g-daje-202-003', 0));
+      const css = await page.evaluate(() => {
+        const oc = URL.createObjectURL, ck = HTMLAnchorElement.prototype.click;
+        let b = null;
+        URL.createObjectURL = x => ((b = x), 'blob:x');
+        HTMLAnchorElement.prototype.click = () => {};
+        try { docWordFile(); } finally { (URL.createObjectURL = oc), (HTMLAnchorElement.prototype.click = ck); }
+        return b.text().then(t => t.match(/body\{[^}]*\}/)[0]);
+      });
+      if (!soll.test(css) || (design !== 'klassisch' && /Georgia/.test(css))) (failed++, console.log(`FAIL Word-Schrift ${design}: ${css}`));
+    }
+    await reset();
+    const d = await page.evaluate(() => inhaltDaten());
+    if (d.fehler.length) (failed++, d.fehler.slice(0, 20).forEach(f => console.log('FAIL Daten: ' + f)));
+    console.log('Daten: ' + d.text);
+    const ids = await page.evaluate(() => contentList('grammar').filter(x => x.questions?.length).map(x => x.id)).then(a => (process.env.NUR ? a.filter(id => process.env.NUR.split(',').includes(id)) : a));
+    const e = { blaetter: 0, stuecke: 0, fehler: [] };
+    for (let i = 0; i < ids.length; i += 60) {
+      const r = await page.evaluate(([a, s]) => inhaltPruefen(a, s), [ids.slice(i, i + 60), !process.env.ALLE]);
+      (e.blaetter += r.blaetter), (e.stuecke += r.stuecke), e.fehler.push(...r.fehler);
+    }
+    if (e.fehler.length || !e.stuecke) (failed++, e.fehler.slice(0, 40).forEach(f => console.log('FAIL Inhalt: ' + f)));
+    console.log(`Inhalt: ${ids.length} Pakete, ${e.blaetter} Ausgaben (Deutsch/Italienisch, Blatt/Word${process.env.ALLE ? ', mit Seitenaufteilung' : ''}), ${e.stuecke} Textstücke, ${e.fehler.length} fehlen in ${new Set(e.fehler.map(f => f.split(' ')[0])).size} Paketen`);
+    await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(x => x.close()));
   }
 
   // ALLE=1: jedes Grammatik- und Hörpaket als Einzelblatt (nur DOM, ohne PDF)

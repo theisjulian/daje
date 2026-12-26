@@ -63,7 +63,7 @@ fare → {facendo*|fando|fatto}
 – Ok, ci sentiamo dopo! Io (uscire) [sto uscendo].
 
 %übung mittel | Adesso!
-?ergaenzen | Che cosa stanno facendo adesso? Scrivi con stare + gerundio. || Was machen sie gerade?
+?ergaenzen | Che cosa stanno facendo adesso? Scrivi con stare + gerundio. || Was machen sie gerade? Schreibe mit stare + Gerundium.
 (io / scrivere una mail) | Sto scrivendo una mail | Sto scrivendo una mail.
 (Marco / dormire) | sta dormendo | Marco sta dormendo.
 (noi / mangiare la pizza) | Stiamo mangiando la pizza | Stiamo mangiando la pizza.
@@ -98,7 +98,8 @@ Mio padre sta [beviendo=>bevendo] un caffè.
 
 %übung schwer | Un messaggio dalla gita
 ?luecke | Scrivi stare + gerundio. || Ergänze stare + Gerundium.
-Ciao mamma! Adesso (visitare, noi) [stiamo visitando] il Duomo di Firenze.
+Ciao mamma!
+Adesso (visitare, noi) [stiamo visitando] il Duomo di Firenze.
 Il prof (spiegare) [sta spiegando] la storia della città.
 Luca e Marco (fare) [stanno facendo] foto a tutto.
 Io (mangiare) [sto mangiando] un gelato buonissimo.
@@ -108,7 +109,7 @@ Papà (lavorare) [sta lavorando], vero?
 Ti chiamo stasera, adesso (partire, noi) [stiamo partendo] per Siena!
 
 %übung schwer | Proprio adesso
-?frei | Guarda fuori dalla finestra o pensa alla tua famiglia: che cosa succede proprio adesso? Scrivi 5 frasi con stare + gerundio. || Was macht deine Familie gerade, was machen die Leute draußen? Schreibe 5 Sätze.
+?frei | Guarda fuori dalla finestra o pensa alla tua famiglia: che cosa succede proprio adesso? Scrivi 5 frasi con stare + gerundio. || Schau aus dem Fenster oder denk an deine Familie: Was passiert gerade? Schreibe 5 Sätze mit stare + Gerundium.
 Mia madre sta lavorando. Mio fratello sta giocando ai videogiochi. Il cane sta dormendo. Due bambini stanno correndo nel parco. Io sto scrivendo questo testo.
 Zeilen: 5
 ?ergaenzen | E adesso scrivi il gerundio. || Und jetzt das Gerundium.
@@ -188,7 +189,7 @@ Non gioco {più*|mai|nessuno} a tennis, ora faccio nuoto.
 - Mangio mai la carne.
 - Non mai mangio la carne.
 ! niente, nessuno, mai o più dopo il verbo → non prima del verbo: Non vedo niente. Nessuno o niente all’inizio della frase → senza non: Nessuno parla. || Stehen niente, nessuno, mai oder più nach dem Verb, kommt non vor das Verb: Non vedo niente. Stehen nessuno oder niente am Satzanfang, gibt es kein non: Nessuno parla.
-?mc | «Non ho visto nessuno in cortile.» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | «Non ho visto nessuno in cortile.» Che cosa vuol dire? || Was bedeutet der Satz?\n«Non ho visto nessuno in cortile.»
 * In cortile non ho visto neanche una persona.
 - Ho visto una persona in cortile.
 - Ho visto tutti in cortile.
@@ -376,7 +377,7 @@ I miei amici [vorremmo=>vorrebbero] una pizza.
 Io [potrebbe=>potrei] avere il conto?
 
 %übung schwer | Una telefonata all’hotel
-?luecke | Completa con il condizionale di volere, potere o dovere. || Ergänze das Konditional.
+?luecke | Completa con il condizionale di volere, potere o dovere. || Ergänze das Konditional von volere, potere oder dovere.
 – Hotel Bellavista, buongiorno!
 – Buongiorno, (volere, io) [vorrei] prenotare una camera.
 – Certo. Per quante persone?
@@ -390,7 +391,9 @@ Io [potrebbe=>potrei] avere il conto?
 
 %übung schwer | Il mio desiderio
 ?frei | Scrivi una mail gentile a un albergo o a una scuola di lingua in Italia. Usa almeno 4 forme del condizionale (vorrei, potrebbe, …). || Schreibe eine höfliche Mail. Mindestens 4 Konditionalformen.
-Gentile signora, vorrei fare un corso di italiano a luglio. Potrebbe mandarmi il programma? Vorrei anche sapere il prezzo. Potrei abitare in famiglia? Grazie mille, cordiali saluti.
+Gentile signora,
+vorrei fare un corso di italiano a luglio. Potrebbe mandarmi il programma? Vorrei anche sapere il prezzo. Potrei abitare in famiglia?
+Grazie mille, cordiali saluti.
 Zeilen: 6
 ?auswahl | Quale forma? || Welche Form?
 {Vorrei*|Vorrebbe} prenotare una camera. (io)
@@ -457,7 +460,7 @@ Ti scrivo domani? – Sì, … | scrivimi | Sì, scrivimi!
 Scrivo a Marco? – Sì, … | scrivigli | Sì, scrivigli! | nicht: Marco
 
 %übung mittel | No, non farlo!
-?ergaenzen | Rispondi al negativo: non + infinito + pronome. || Verneinter Imperativ.
+?ergaenzen | Rispondi al negativo: non + infinito + pronome. || Antworte verneint: non + Infinitiv + Pronomen.
 Mangio la torta? – No, … | non mangiarla/non la mangiare | No, non mangiarla! | nicht: torta
 Prendo l’autobus? – No, … | non prenderlo/non lo prendere | No, non prenderlo! | nicht: autobus
 Compro le scarpe? – No, … | non comprarle/non le comprare | No, non comprarle! | nicht: scarpe
@@ -491,7 +494,7 @@ Non [mangiala=>mangiarla/la mangiare], la torta è per la festa!
 [Vaci=>Vacci] in bici, è vicino!
 
 %übung schwer | Consigli a un amico
-?luecke | Tommaso va per la prima volta a Roma. Completa i consigli. || Ergänze die Tipps.
+?luecke | Tommaso va per la prima volta a Roma. Completa i consigli. || Tommaso fährt zum ersten Mal nach Rom. Ergänze die Tipps.
 Il Colosseo? (visitare, lo) [Visitalo] la mattina presto!
 I biglietti? (comprare, li) [Comprali] online.
 La pizza al taglio? (provare, la) [Provala] a Trastevere!
@@ -502,7 +505,7 @@ E quando arrivi, (chiamare, mi) [chiamami]!
 E non (dimenticare, mi) [dimenticarmi/mi dimenticare]: (mandare, mi) [mandami] una foto!
 
 %übung schwer | Istruzioni
-?frei | Scrivi a un compagno nuovo 5 consigli per la vostra scuola. Usa l’imperativo con i pronomi. || 5 Tipps für einen neuen Mitschüler mit Imperativ + Pronomen.
+?frei | Scrivi a un compagno nuovo 5 consigli per la vostra scuola. Usa l’imperativo con i pronomi. || Schreibe einem neuen Mitschüler 5 Tipps für eure Schule. Verwende den Imperativ mit Pronomen.
 La mensa? Provala, è buona! Il prof di matematica? Ascoltalo bene. I compiti? Falli subito. Se hai problemi, chiamami! Il libro di storia? Non dimenticarlo!
 Zeilen: 5
 ?auswahl | Controlla: quale forma? || Welche Form?
@@ -605,7 +608,7 @@ Vado a casa perché sono stanca. | Perché vai a casa | Perché vai a casa?
 [Chi=>A che ora/Quando] arriva il treno? – Alle 10.
 
 %übung schwer | Un nuovo compagno
-?ergaenzen | Un compagno nuovo arriva da Firenze. Scrivi le domande. || Schreibe die Fragen.
+?ergaenzen | Un compagno nuovo arriva da Firenze. Scrivi le domande. || Ein neuer Mitschüler kommt aus Florenz. Schreibe die Fragen.
 (nome) | Come ti chiami/Qual è il tuo nome | Come ti chiami?
 (età) | Quanti anni hai | Quanti anni hai?
 (città di origine) | Di dove sei/Da dove vieni | Di dove sei?
@@ -616,7 +619,7 @@ Vado a casa perché sono stanca. | Perché vai a casa | Perché vai a casa?
 (tempo libero) | Che cosa fai nel tempo libero/Cosa fai nel tempo libero/Che fai nel tempo libero | Che cosa fai nel tempo libero?
 
 %übung schwer | Intervista una star
-?frei | Scrivi 8 domande per intervistare un cantante o una sportiva italiana. Usa parole interrogative diverse. || 8 Fragen an einen Star mit verschiedenen Fragewörtern.
+?frei | Scrivi 8 domande per intervistare un cantante o una sportiva italiana. Usa parole interrogative diverse. || Schreibe 8 Fragen für ein Interview mit einem italienischen Sänger oder einer italienischen Sportlerin. Verwende verschiedene Fragewörter.
 Come stai? Di dove sei? Quanti anni hai? Dove abiti adesso? Quando hai cominciato a cantare? Perché ami la musica? Qual è la tua canzone preferita? Che cosa fai nel tempo libero?
 Zeilen: 8
 ?auswahl | Controlla: quale parola interrogativa? || Prüfe: welches Fragewort?
@@ -675,13 +678,16 @@ Il cane è molto piccolo. → Il cane è … | piccolissimo | Il cane è piccoli
 
 %übung mittel | Una cartolina da Venezia
 ?luecke | Completa con -issimo nella forma giusta. || Ergänze -issimo in der richtigen Form.
-Cara Lisa, Venezia è (bello) [bellissima]!
+Cara Lisa,
+Venezia è (bello) [bellissima]!
 I canali sono (stretto) [strettissimi] e le gondole (elegante) [elegantissime].
 Il gelato qui è (buono) [buonissimo], ma (caro) [carissimo]!
 Ieri abbiamo fatto una passeggiata (lungo) [lunghissima].
 Le persone sono (gentile) [gentilissime].
 Il nostro albergo è (piccolo) [piccolissimo], ma (pulito) [pulitissimo].
-Sto (bene) [benissimo]! Un abbraccio, Mia
+Sto (bene) [benissimo]!
+Un abbraccio,
+Mia
 
 %übung mittel | -issimo o -hissimo?
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
@@ -844,7 +850,7 @@ A pranzo (noi, mangiare) [abbiamo mangiato] in una pizzeria.
 Tutti (divertirsi) [si sono divertiti] tantissimo!
 
 %übung schwer | La mia giornata di ieri
-?frei | Racconta la tua giornata di ieri. Usa almeno 5 verbi riflessivi e piacere al passato prossimo. || Erzähle deinen gestrigen Tag mit 5 reflexiven Verben.
+?frei | Racconta la tua giornata di ieri. Usa almeno 5 verbi riflessivi e piacere al passato prossimo. || Erzähle, was du gestern gemacht hast. Verwende mindestens 5 reflexive Verben und piacere im passato prossimo.
 Ieri mi sono svegliata alle sette. Mi sono lavata e mi sono vestita. A scuola mi sono annoiata un po’. Il pomeriggio mi sono incontrata con Sara. Il film di sera mi è piaciuto molto. Mi sono addormentata alle dieci.
 Zeilen: 6
 ?auswahl | Controlla: quale forma? || Welche Form?
@@ -912,7 +918,7 @@ Hai qualcosa {da*|di} mangiare?
 ! qualcosa di + aggettivo, qualcosa da + infinito. || di + Adjektiv, da + Infinitiv.
 
 %übung mittel | Alla festa di Matteo
-?luecke wortkasten | Completa con qualcuno, qualcosa, ognuno o ogni. || Ergänze.
+?luecke wortkasten | Completa con qualcuno, qualcosa, ognuno o ogni. || Ergänze qualcuno, qualcosa, ognuno oder ogni.
 Sabato c’è la festa di Matteo. [Ognuno/Qualcuno] porta [qualcosa] da mangiare.
 Io porto una torta: la faccio [ogni] anno.
 Matteo chiede: «C’è [qualcuno] che porta la musica?»
@@ -923,7 +929,7 @@ Matteo dice: «Facciamo una festa [ogni] mese!»
 + nessuno, niente
 
 %übung mittel | Domanda e risposta
-?ergaenzen | Rispondi di no con nessuno o niente. || Antworte verneinend.
+?ergaenzen | Rispondi di no con nessuno o niente. || Antworte verneinend mit nessuno oder niente.
 C’è qualcuno in cucina? – No, … | non c’è nessuno | No, non c’è nessuno.
 Hai mangiato qualcosa? – No, … | non ho mangiato niente | No, non ho mangiato niente.
 Conosci qualcuno qui? – No, … | non conosco nessuno | No, non conosco nessuno.
@@ -956,7 +962,7 @@ Alla fine si scopre: è il nuovo professore di arte! Ha fatto [qualcosa] di bell
 E da allora disegna sulla lavagna [ogni] lunedì.
 
 %übung schwer | Il mio weekend ideale
-?frei | Descrivi il tuo weekend ideale. Usa qualcuno, qualcosa (di/da), ognuno e ogni. || Beschreibe dein ideales Wochenende.
+?frei | Descrivi il tuo weekend ideale. Usa qualcuno, qualcosa (di/da), ognuno e ogni. || Beschreibe dein ideales Wochenende. Verwende qualcuno, qualcosa (di/da), ognuno und ogni.
 Il mio weekend ideale: sabato mattina faccio qualcosa di sportivo. Poi incontro qualcuno al parco. La sera ogni amico porta qualcosa da mangiare e ognuno racconta una storia.
 Zeilen: 5
 ?auswahl | Controlla. || Prüfe.

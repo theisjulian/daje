@@ -60,7 +60,7 @@ Il numero non cambia. > uguale
 Il numero è lo stesso dell’anno scorso. > uguale
 
 %übung mittel | Il sondaggio della 3B
-?luecke wortkasten | Sondaggio (inventato) nella classe 3B, 20 studenti: «Qual è la tua festa preferita?» Natale 10 · Carnevale 5 · Capodanno 3 · Ferragosto 2. Completa la presentazione. || Erfundene Umfrage in der Klasse 3B (20 Schüler): Lieblingsfest. Ergänze die Präsentation mit den Wörtern aus dem Kasten.
+?luecke wortkasten | Sondaggio (inventato) nella classe 3B, 20 studenti: «Qual è la tua festa preferita?» Natale 10 · Carnevale 5 · Capodanno 3 · Ferragosto 2. Completa la presentazione. || Erfundene Umfrage in der Klasse 3B (20 Schüler): Lieblingsfest. Ergänze die Präsentation mit den Wörtern aus dem Kasten.\n«Qual è la tua festa preferita?» Natale 10 · Carnevale 5 · Capodanno 3 · Ferragosto 2.
 Abbiamo fatto un sondaggio nella nostra classe: hanno risposto 20 studenti.
 Per [la metà] della classe la festa preferita è il Natale.
 Un [quarto] degli studenti, cioè il 25 per [cento], ha scelto il Carnevale.
@@ -85,23 +85,23 @@ Il numero sale. = Il numero è in … | aumento/crescita | Il numero è in aumen
 Il numero scende. = Il numero è in … | calo/diminuzione | Il numero è in calo. (anche: in diminuzione)
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parole in ordine. Il sondaggio dice: 50 % della classe – Natale con i nonni. || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Il sondaggio dice: 50 % della classe – Natale con i nonni. || Bringe die Wörter in die richtige Reihenfolge.\nIl sondaggio dice: 50 % della classe – Natale con i nonni.
 La metà
 della classe
 festeggia
 il Natale con i nonni.
-?ordnen | Metti le parole in ordine. Il sondaggio dice: circa il 33 % degli studenti non conosce questa tradizione. || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Il sondaggio dice: circa il 33 % degli studenti non conosce questa tradizione. || Bringe die Wörter in die richtige Reihenfolge.\nIl sondaggio dice: circa il 33 % degli studenti non conosce questa tradizione.
 Uno studente
 su tre
 non conosce
 questa tradizione.
-?ordnen | Metti le parole in ordine. Il sondaggio dice: Ferragosto – 10 % degli intervistati. È poco! || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Il sondaggio dice: Ferragosto – 10 % degli intervistati. È poco! || Bringe die Wörter in die richtige Reihenfolge.\nIl sondaggio dice: Ferragosto – 10 % degli intervistati. È poco!
 Solo
 il 10 per cento
 degli intervistati
 ha scelto
 il Ferragosto.
-?ordnen | Metti le parole in ordine. Il sondaggio dice: quest’anno ci sono più risposte dell’anno scorso. || Bringe die Wörter in die richtige Reihenfolge. Das Umfrageergebnis steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Il sondaggio dice: quest’anno ci sono più risposte dell’anno scorso. || Bringe die Wörter in die richtige Reihenfolge.\nIl sondaggio dice: quest’anno ci sono più risposte dell’anno scorso.
 Rispetto
 all’anno scorso,
 il numero delle risposte
@@ -122,7 +122,7 @@ Il numero delle risposte è in [aumenta=>aumento].
 ! Articolo prima della percentuale; uno **su** quattro; **la metà**; un **terzo**; rispetto **a**; in **aumento**. || Artikel vor der Prozentzahl; uno **su** quattro; **la metà**; un **terzo**; rispetto **a**; in **aumento**.
 
 %übung schwer | Con chi passi il Ferragosto?
-?auswahl | Sondaggio (inventato) nella classe 3B, 20 studenti: «Con chi passi il Ferragosto?» Quest’anno: famiglia 12 · amici 6 · a casa da solo/a 2. L’anno scorso: famiglia 14 · amici 4 · a casa 2. Scegli l’espressione giusta. || Erfundene Umfrage in der 3B (20 Schüler): Mit wem verbringst du Ferragosto? Wähle den passenden Ausdruck.
+?auswahl | Sondaggio (inventato) nella classe 3B, 20 studenti: «Con chi passi il Ferragosto?» Quest’anno: famiglia 12 · amici 6 · a casa da solo/a 2. L’anno scorso: famiglia 14 · amici 4 · a casa 2. Scegli l’espressione giusta. || Erfundene Umfrage in der 3B (20 Schüler): Mit wem verbringst du Ferragosto? Wähle den passenden Ausdruck.\n«Con chi passi il Ferragosto?» Quest’anno: famiglia 12 · amici 6 · a casa da solo/a 2. L’anno scorso: famiglia 14 · amici 4 · a casa 2.
 Nel nostro sondaggio {la maggior parte*|la metà|un terzo} della classe, cioè 12 studenti su 20, passa il Ferragosto con la famiglia: è {il 60*|il 12|l’80} per cento.
 Sei studenti, cioè {il*|l’|lo} 30 per cento, lo passano con gli amici: sono {quasi un terzo*|la metà|un quinto} della classe.
 Solo {uno su dieci*|uno su due|uno su cinque} resta a casa.
@@ -132,7 +132,7 @@ Conclusione: per {più della metà*|meno della metà|un quarto} della 3B il Ferr
 ! 12 su 20 = 60 % (più della metà); 6 su 20 = 30 % (quasi un terzo); 2 su 20 = 10 % (uno su dieci). || 12 von 20 = 60 % (mehr als die Hälfte); 6 von 20 = 30 % (fast ein Drittel); 2 von 20 = 10 % (einer von zehn).
 
 %übung schwer | Il nostro sondaggio
-?frei | Fai un piccolo sondaggio (vero o inventato) nella tua classe su una festa o una tradizione e presenta i risultati in 5–6 frasi. Usa: la metà, un terzo / un quarto, uno su …, il … per cento, rispetto a, in aumento / in calo. || Mach eine kleine (echte oder erfundene) Umfrage in deiner Klasse zu einem Fest oder Brauch und stelle die Ergebnisse in 5–6 Sätzen vor.
+?frei | Fai un piccolo sondaggio (vero o inventato) nella tua classe su una festa o una tradizione e presenta i risultati in 5–6 frasi. Usa: la metà, un terzo / un quarto, uno su …, il … per cento, rispetto a, in aumento / in calo. || Mach eine kleine (echte oder erfundene) Umfrage in deiner Klasse zu einem Fest oder Brauch und stelle die Ergebnisse in 5–6 Sätzen vor. Verwende: la metà, un terzo / un quarto, uno su …, il … per cento, rispetto a, in aumento / in calo.
 Abbiamo fatto un sondaggio nella nostra classe: «Qual è il tuo dolce di Natale preferito?» Hanno risposto 24 studenti. Il 50 per cento preferisce il panettone. Otto studenti, cioè un terzo, hanno scelto il pandoro. Solo uno studente su sei non mangia dolci di Natale. Rispetto all’anno scorso, il pandoro è in aumento.
 Zeilen: 6
 ?auswahl | Controlla: quale espressione è giusta? || Prüfe: Welcher Ausdruck ist richtig?
@@ -265,7 +265,8 @@ Temo che adesso Marco {dorma*|abbia dormito} ancora.
 
 %übung schwer | Una mail della nonna
 ?luecke | Dopo la Befana la nonna scrive a Giulia. Congiuntivo presente o passato? Decidi tu. || Nach dem Dreikönigsfest schreibt die Oma an Giulia. Congiuntivo presente oder passato? Entscheide selbst.
-Cara Giulia, spero che ieri sera tu (arrivare) [sia arrivata] bene a Monaco.
+Cara Giulia,
+spero che ieri sera tu (arrivare) [sia arrivata] bene a Monaco.
 Penso che il viaggio (essere) [sia stato] lungo.
 Mi dispiace che le tue vacanze qui (finire) [siano finite] già ieri!
 Credo che adesso tu (avere) [abbia] molto da studiare.
@@ -273,7 +274,9 @@ Credo che adesso tu (avere) [abbia] molto da studiare.
 Spero che la calza con i dolci ti (piacere) [sia piaciuta].
 Non credo però che tuo fratello (mangiare) [abbia mangiato] il carbone dolce!
 Mi sembra che lui (preferire) [preferisca] il cioccolato.
-Spero che voi (tornare) [torniate] presto: vi aspetto a Pasqua! Un abbraccio, la nonna
+Spero che voi (tornare) [torniate] presto: vi aspetto a Pasqua!
+Un abbraccio,
+La nonna
 
 @thema subordinate-congiuntivo | 1 · Tradizioni | Parte A | Il congiuntivo nelle subordinate | 3
 #lehrplan Jgst. 10 · congiuntivo nach Konjunktionen (benché, affinché, prima che, a meno che, purché …)
@@ -521,22 +524,22 @@ Mi sembrava che quella notte (essere) [fosse] magica.
 ! Dopo vorrei che, mi piacerebbe che e magari → congiuntivo imperfetto. || Nach vorrei che, mi piacerebbe che und magari → congiuntivo imperfetto.
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parole in ordine. Situazione: incontri un amico in centro. Credevi che fosse già in vacanza. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: incontri un amico in centro. Credevi che fosse già in vacanza. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: incontri un amico in centro. Credevi che fosse già in vacanza.
 Pensavo
 che tu
 fossi
 già partito.
-?ordnen | Metti le parole in ordine. Situazione: i tuoi cugini abitano lontano. Esprimi un desiderio: una loro visita. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: i tuoi cugini abitano lontano. Esprimi un desiderio: una loro visita. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: i tuoi cugini abitano lontano. Esprimi un desiderio: una loro visita.
 Vorrei
 che i miei cugini
 venissero
 a trovarci.
-?ordnen | Metti le parole in ordine. Situazione: tuo fratello parla di tutto, ma in realtà non sa molto. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: tuo fratello parla di tutto, ma in realtà non sa molto. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: tuo fratello parla di tutto, ma in realtà non sa molto.
 Mio fratello
 parla
 come se
 sapesse tutto.
-?ordnen | Metti le parole in ordine. Situazione: domani finiscono le vacanze, ma tu e la tua famiglia vorreste restare ancora sette giorni. || Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.
+?ordnen | Metti le parole in ordine. Situazione: domani finiscono le vacanze, ma tu e la tua famiglia vorreste restare ancora sette giorni. || Bringe die Wörter in die richtige Reihenfolge.\nSituazione: domani finiscono le vacanze, ma tu e la tua famiglia vorreste restare ancora sette giorni.
 Magari
 potessimo
 restare
@@ -570,7 +573,8 @@ Luca parla come se (conoscere) [conoscesse] tutte le tradizioni italiane.
 
 %übung schwer | Una mail dopo la sagra
 ?auswahl | Sara scrive a Chiara. Scegli la forma giusta. || Sara schreibt an Chiara. Wähle die richtige Form.
-Cara Chiara, ieri sono stata alla sagra del mio paese. Pensavo che {fosse*|sia|è} noiosa, invece mi sono divertita tantissimo!
+Cara Chiara,
+ieri sono stata alla sagra del mio paese. Pensavo che {fosse*|sia|è} noiosa, invece mi sono divertita tantissimo!
 Non immaginavo che così tante persone {venissero*|vengano|verranno} da altre città.
 Mio padre voleva che io {aiutassi*|aiuti|aiuto} allo stand dei dolci, ma io volevo ballare.
 Mia nonna ballava come se {avesse*|ha|abbia} vent’anni!
@@ -578,7 +582,9 @@ Vorrei tanto che tu {abitassi*|abiti|abiterai} più vicino.
 Spero che la prossima volta tu {venga*|venissi|vieni} con me.
 Penso che questa {sia*|siano|sono} la festa più bella dell’anno.
 I miei genitori vorrebbero che tu {passassi*|passi|passerai} qualche giorno da noi.
-Mi piacerebbe che {ci vedessimo*|ci vediamo|ci vedremo} presto. Un abbraccio, Sara
+Mi piacerebbe che {ci vedessimo*|ci vediamo|ci vedremo} presto.
+Un abbraccio,
+Sara
 ! spero che, penso che (presente) → congiuntivo presente; pensavo, voleva, come se, vorrei, mi piacerebbe → congiuntivo imperfetto. || spero che, penso che (Präsens) → congiuntivo presente; pensavo, voleva, come se, vorrei, mi piacerebbe → congiuntivo imperfetto.
 
 %übung schwer | Da piccolo credevo che …
@@ -638,27 +644,27 @@ Dai il carbone dolce ai bambini? – Sì, {glielo*|gliela|ce lo} do.
 ! Primo pronome = la persona (a chi?), secondo pronome = la cosa (lo, la, li, le, ne). || Erstes Pronomen = die Person (wem?), zweites Pronomen = die Sache (lo, la, li, le, ne).
 
 %übung leicht | A chi? Che cosa?
-?mc | «Gliela porto domani.» Che cosa può significare? || Was kann der Satz bedeuten?
+?mc | «Gliela porto domani.» Che cosa può significare? || Was kann der Satz bedeuten?\n«Gliela porto domani.»
 * Porto la torta alla zia.
 - Porto il vino alla zia.
 - Porto la torta a te.
-?mc | «Te li presto.» Che cosa può significare? || Was kann der Satz bedeuten?
+?mc | «Te li presto.» Che cosa può significare? || Was kann der Satz bedeuten?\n«Te li presto.»
 - Presto le mie scarpe a te.
 * Presto i miei guanti a te.
 - Presto i miei guanti a lui.
-?mc | «Ce lo ha regalato la nonna.» Che cosa può significare? || Was kann der Satz bedeuten?
+?mc | «Ce lo ha regalato la nonna.» Che cosa può significare? || Was kann der Satz bedeuten?\n«Ce lo ha regalato la nonna.»
 - La nonna ha regalato il gioco a voi.
 - La nonna ha regalato la bambola a noi.
 * La nonna ha regalato il gioco a noi.
-?mc | «Me le ha mandate Sara.» Che cosa può significare? || Was kann der Satz bedeuten?
+?mc | «Me le ha mandate Sara.» Che cosa può significare? || Was kann der Satz bedeuten?\n«Me le ha mandate Sara.»
 * Sara ha mandato le foto a me.
 - Sara ha mandato i messaggi a me.
 - Sara ha mandato le foto a lui.
-?mc | «Ve lo spiego dopo.» Che cosa può significare? || Was kann der Satz bedeuten?
+?mc | «Ve lo spiego dopo.» Che cosa può significare? || Was kann der Satz bedeuten?\n«Ve lo spiego dopo.»
 - Spiego la regola a voi.
 * Spiego il gioco a voi.
 - Spiego il gioco a loro.
-?mc | «Glieli ho dati ieri.» Che cosa può significare? || Was kann der Satz bedeuten?
+?mc | «Glieli ho dati ieri.» Che cosa può significare? || Was kann der Satz bedeuten?\n«Glieli ho dati ieri.»
 - Ho dato le chiavi a Marco.
 - Ho dato i biglietti a te.
 * Ho dato i biglietti a Marco.

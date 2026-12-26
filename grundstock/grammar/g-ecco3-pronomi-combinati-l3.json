@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "«Gliela porto domani.» Che cosa può significare?",
-   "promptHelp": "Was kann der Satz bedeuten?",
+   "promptHelp": "Was kann der Satz bedeuten?\n«Gliela porto domani.»",
    "type": "single_choice",
    "options": [
     {
@@ -69,7 +69,7 @@
   {
    "id": "q2",
    "prompt": "«Te li presto.» Che cosa può significare?",
-   "promptHelp": "Was kann der Satz bedeuten?",
+   "promptHelp": "Was kann der Satz bedeuten?\n«Te li presto.»",
    "type": "single_choice",
    "options": [
     {
@@ -90,7 +90,7 @@
   {
    "id": "q3",
    "prompt": "«Ce lo ha regalato la nonna.» Che cosa può significare?",
-   "promptHelp": "Was kann der Satz bedeuten?",
+   "promptHelp": "Was kann der Satz bedeuten?\n«Ce lo ha regalato la nonna.»",
    "type": "single_choice",
    "options": [
     {
@@ -111,7 +111,7 @@
   {
    "id": "q4",
    "prompt": "«Me le ha mandate Sara.» Che cosa può significare?",
-   "promptHelp": "Was kann der Satz bedeuten?",
+   "promptHelp": "Was kann der Satz bedeuten?\n«Me le ha mandate Sara.»",
    "type": "single_choice",
    "options": [
     {
@@ -132,7 +132,7 @@
   {
    "id": "q5",
    "prompt": "«Ve lo spiego dopo.» Che cosa può significare?",
-   "promptHelp": "Was kann der Satz bedeuten?",
+   "promptHelp": "Was kann der Satz bedeuten?\n«Ve lo spiego dopo.»",
    "type": "single_choice",
    "options": [
     {
@@ -153,7 +153,7 @@
   {
    "id": "q6",
    "prompt": "«Glieli ho dati ieri.» Che cosa può significare?",
-   "promptHelp": "Was kann der Satz bedeuten?",
+   "promptHelp": "Was kann der Satz bedeuten?\n«Glieli ho dati ieri.»",
    "type": "single_choice",
    "options": [
     {

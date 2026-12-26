@@ -90,7 +90,7 @@
   {
    "id": "q3",
    "prompt": "Vedo che … stanco: vai a letto!",
-   "promptHelp": "Welche Form passt?",
+   "promptHelp": "Welche Form passt?\nVedo che … stanco: vai a letto!",
    "type": "single_choice",
    "options": [
     {

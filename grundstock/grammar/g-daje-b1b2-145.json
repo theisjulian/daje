@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa le forme richieste. Persona, modo e tempo sono tra parentesi.",
+   "prompt": "Completa le forme richieste. Persona, modo e tempo sono indicati.",
    "text": "1. vendere — congiuntivo imperfetto — tu → [[g1]]\n2. controllare — congiuntivo presente — loro → [[g2]]\n3. andare — congiuntivo presente — io → [[g3]]\n4. parlare — congiuntivo imperfetto — noi → [[g4]]\n5. prendere — trapassato prossimo — voi → [[g5]]\n6. ascoltare — congiuntivo imperfetto — io → [[g6]]\n7. ricevere — passato prossimo — loro → [[g7]]\n8. avere — condizionale presente — io → [[g8]]\n9. lavorare — condizionale presente — voi → [[g9]]\n10. controllare — passato prossimo — voi → [[g10]]\n11. essere — condizionale presente — io → [[g11]]\n12. invitare — trapassato prossimo — lui/lei → [[g12]]\n13. dire — passato prossimo — voi → [[g13]]\n14. volere — condizionale presente — io → [[g14]]\n15. potere — congiuntivo imperfetto — tu → [[g15]]\n16. lavorare — passato prossimo — tu → [[g16]]\n17. vendere — presente — lui/lei → [[g17]]\n18. conservare — imperfetto — noi → [[g18]]\n19. ricevere — presente — noi → [[g19]]\n20. conservare — congiuntivo imperfetto — io → [[g20]]\n21. fare — passato prossimo — lui/lei → [[g21]]\n22. essere — condizionale presente — loro → [[g22]]\n23. telefonare — congiuntivo presente — io → [[g23]]\n24. telefonare — presente — tu → [[g24]]\n25. potere — condizionale presente — lui/lei → [[g25]]\n26. vendere — congiuntivo imperfetto — loro → [[g26]]\n27. lavorare — congiuntivo presente — loro → [[g27]]\n28. preparare — congiuntivo imperfetto — voi → [[g28]]",
    "gaps": [
     {
@@ -218,7 +218,7 @@
      ]
     }
    ],
-   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit stehen in Klammern."
+   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit sind angegeben."
   }
  ]
 }

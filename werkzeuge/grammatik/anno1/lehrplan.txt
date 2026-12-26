@@ -354,7 +354,7 @@ La nonna di Lucia è molto dolce: tutti la chiamano «(nonna) [nonnina]».
 Il giardino della nonna è (piccolo) [piccolino], ma è molto bello.
 Domenica Lucia prepara una (torta) [tortina] per il compleanno di Leo.
 ! paese → paesino, fratello → fratellino, letto → lettino, nonna → nonnina, piccolo → piccolino, torta → tortina. || Letzten Vokal weg, -ino / -ina dazu.
-?mc | Leo dice: «Mamma, posso avere ancora un pochino di torta?» Che cosa vuol dire «un pochino»? || Was bedeutet „un pochino“?
+?mc | Leo dice: «Mamma, posso avere ancora un pochino di torta?» Che cosa vuol dire «un pochino»? || Was bedeutet „un pochino“?\nLeo dice: «Mamma, posso avere ancora un pochino di torta?»
 * ein kleines bisschen
 - sehr viel
 - ein kleines Stück Papier
@@ -410,13 +410,20 @@ Quanti ne abbiamo oggi? = Den Wievielten haben wir heute?
 
 %übung mittel | La festa di Sara
 ?luecke wortkasten | Completa il dialogo con le espressioni del riquadro. Due espressioni non servono. || Ergänze den Dialog mit den Wendungen aus dem Kasten. Zwei Wendungen brauchst du nicht.
-Giulia: Sabato c’è la festa di Sara. Vieni anche tu? – Marco: Certo, [ci sto]!
-Giulia: Hai già la musica per la festa? – Marco: Sì, [ce l’ho] sul cellulare.
+Giulia: Sabato c’è la festa di Sara. Vieni anche tu?
+Marco: Certo, [ci sto]!
+Giulia: Hai già la musica per la festa?
+Marco: Sì, [ce l’ho] sul cellulare.
 Giulia: Ho un’idea: prepariamo una torta per Sara. [Che ne pensi]?
-Marco: Buona idea! Ma tu sai cucinare? – Giulia: Io? Ho vinto un premio di cucina! – Marco: Davvero? [Non ci credo]!
-Giulia: E Luca? Lui come sta? – Marco: Luca? Che cosa [c’entra] Luca adesso? Parliamo della festa!
-Giulia: E domani studiamo insieme per il compito di storia? – Marco: No, scusa, domani [non ne ho voglia].
-Giulia: Ma il compito è il quindici! Scusa, [quanti ne abbiamo] oggi? – Marco: Il tredici… Oh no, mancano solo due giorni!
+Marco: Buona idea! Ma tu sai cucinare?
+Giulia: Io? Ho vinto un premio di cucina!
+Marco: Davvero? [Non ci credo]!
+Giulia: E Luca? Lui come sta?
+Marco: Luca? Che cosa [c’entra] Luca adesso? Parliamo della festa!
+Giulia: E domani studiamo insieme per il compito di storia?
+Marco: No, scusa, domani [non ne ho voglia].
+Giulia: Ma il compito è il quindici! Scusa, [quanti ne abbiamo] oggi?
+Marco: Il tredici… Oh no, mancano solo due giorni!
 Marco: Uff, quante domande! [Ne ho abbastanza]! Ci vediamo sabato.
 + ce l’hai, che ne pensate
 ! ci sto (sì alla proposta) · ce l’ho (ho la musica) · che ne pensi? (opinione) · non ci credo (notizia incredibile) · c’entra (ha a che fare con) · non ne ho voglia · quanti ne abbiamo? (la data) · ne ho abbastanza (basta!). || ci sto = ich bin dabei · ce l’ho = ich habe es · che ne pensi? = was hältst du davon? · non ci credo = unglaublich · c’entra = hat damit zu tun · non ne ho voglia = keine Lust · quanti ne abbiamo? = welches Datum? · ne ho abbastanza = mir reicht’s.
@@ -434,7 +441,12 @@ Basta con questa musica! [Ci=>Ne] ho abbastanza!
 ! ce l’ho (senza è) · non ci credo · che ne pensi? · ci sto · non ne ho voglia · quanti ne abbiamo · c’entra (con l’apostrofo) · ne ho abbastanza. || ce l’ho (ohne è) · ci credo · ne pensi · ci sto · ne ho voglia · ne abbiamo · c’entra mit Apostroph · ne ho abbastanza.
 ?frei | Scrivi un breve dialogo (quattro-sei battute) fra due amici. Usa almeno tre espressioni con ci o ne. || Schreibe einen kurzen Dialog (vier bis sechs Äußerungen) zwischen zwei Freunden. Verwende mindestens drei Wendungen mit ci oder ne.
 Zeilen: 6
-– Sai una cosa? Il prof di matematica ha cancellato il compito in classe! – Non ci credo! – È vero! Allora oggi pomeriggio andiamo al parco? – Ci sto! Hai il pallone? – Sì, ce l’ho. – Perfetto, ci vediamo alle tre!
+– Sai una cosa? Il prof di matematica ha cancellato il compito in classe!
+– Non ci credo!
+– È vero! Allora oggi pomeriggio andiamo al parco?
+– Ci sto! Hai il pallone?
+– Sì, ce l’ho.
+– Perfetto, ci vediamo alle tre!
 
 @thema oggetto-diretto-indiretto | Lehrplan · Sprachliche Mittel |  | Lo aiuto, gli telefono: oggetto diretto o indiretto? | 6
 #lehrplan Jgst. 8 · direktes und indirektes Objekt, auch bei Verben wie domandare, telefonare, aiutare
@@ -548,6 +560,7 @@ Der aus Mehl, Milch, Eiern und etwas Zucker und Salz zubereitete Teig wird in ei
 #quelle https://de.wikipedia.org/w/index.php?title=Kaiserschmarrn&oldid=271159575 | Wikipedia-Autorinnen und -Autoren (Versionsgeschichte) | Kaiserschmarrn | Wikipedia (de.wikipedia.org) | 2026-10-08 | Text: Artikel „Kaiserschmarrn“. In: Wikipedia – Die freie Enzyklopädie (de.wikipedia.org), Bearbeitungsstand 8. Oktober 2026, Version 271159575: https://de.wikipedia.org/w/index.php?title=Kaiserschmarrn&oldid=271159575, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://de.wikipedia.org/w/index.php?title=Kaiserschmarrn&action=history). Wörtliche Auszüge aus Einleitung, „Legenden zur Wortherkunft“ und „Zubereitung“, gekürzt ([…]), Leerzeichen vereinheitlicht, sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).
 #pruefstand unchecked
 ?frei | Il tuo amico Luca di Bologna è da te in Baviera. Al ristorante legge sul menù „Kaiserschmarrn“ e ti chiede: «Che cos’è? Con che cosa si fa? Perché si chiama così?» Leggi il testo tedesco e scrivi a Luca un messaggio (60–80 parole). Rispondi alle sue tre domande. Parole utili: Kaiser = imperatore, Kaiserin = imperatrice, Pfanne = padella, Zwetschkenröster = prugne cotte (composta di prugne), Apfelmus = purea di mele. **Mediazione:** riferisci il contenuto con parole tue, non tradurre parola per parola. || Dein Freund Luca aus Bologna ist bei dir in Bayern. Im Restaurant liest er auf der Karte „Kaiserschmarrn“ und fragt dich: „Was ist das? Woraus macht man es? Warum heißt es so?“ Lies den deutschen Text und schreib Luca eine Nachricht auf Italienisch (60–80 Wörter). Beantworte seine drei Fragen. Nützliche Wörter: Kaiser = imperatore, Kaiserin = imperatrice, Pfanne = padella, Zwetschkenröster = prugne cotte (composta di prugne), Apfelmus = purea di mele. Sinngemäß, nicht Wort für Wort.
-Ciao Luca! Il Kaiserschmarrn è un dolce famoso della cucina austriaca. Si fa con farina, latte, uova, un po’ di zucchero e sale. Si cucina in padella con il burro e poi si taglia a pezzi. Sopra c’è lo zucchero a velo. Di solito si mangia con le prugne cotte o con la purea di mele. E il nome? „Kaiser“ vuol dire „imperatore“: secondo una leggenda, all’imperatrice Elisabetta il dolce non piace e allora l’imperatore Francesco Giuseppe mangia anche la sua porzione. Provalo!
+Ciao Luca!
+Il Kaiserschmarrn è un dolce famoso della cucina austriaca. Si fa con farina, latte, uova, un po’ di zucchero e sale. Si cucina in padella con il burro e poi si taglia a pezzi. Sopra c’è lo zucchero a velo. Di solito si mangia con le prugne cotte o con la purea di mele. E il nome? „Kaiser“ vuol dire „imperatore“: secondo una leggenda, all’imperatrice Elisabetta il dolce non piace e allora l’imperatore Francesco Giuseppe mangia anche la sua porzione. Provalo!
 Zeilen: 8
 ! Controlla: (1) **Contenuto:** che cos’è (un dolce austriaco), gli ingredienti principali, come si mangia, perché si chiama così. Le varianti (con mandorle, caramellato) e le parole dell’imperatore non servono a Luca. (2) **Destinatario:** messaggio a un amico, con saluto; rispondi alle sue tre domande. (3) **Parole tue:** spieghi „Kaiser“ con una parola italiana, frasi brevi, niente traduzione parola per parola. (4) **Lingua:** presente, «si fa / si mangia», articoli e accordi giusti (un dolce, la purea). || Prüfe selbst: (1) **Inhalt:** was es ist (österreichische Süßspeise), die wichtigsten Zutaten, wie man es isst, warum es so heißt. Die Varianten (mit Mandeln, karamellisiert) und das Zitat des Kaisers braucht Luca nicht. (2) **Adressat:** Nachricht an einen Freund mit Anrede; alle drei Fragen beantwortet. (3) **Eigene Worte:** „Kaiser“ mit einem italienischen Wort erklärt, kurze Sätze, nicht Wort für Wort übersetzt. (4) **Sprache:** Präsens, „si fa / si mangia“, Artikel und Angleichung richtig (un dolce, la purea).

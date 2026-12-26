@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Metti le parti in ordine. Realtà: non sapevo della festa, quindi non ho portato una torta.",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.",
+   "promptHelp": "Bilde die Annahme und bringe die Teile in die richtige Reihenfolge.\nRealtà: non sapevo della festa, quindi non ho portato una torta.",
    "type": "ordering",
    "items": [
     {
@@ -72,7 +72,7 @@
   {
    "id": "q2",
    "prompt": "Metti le parti in ordine. Realtà: Sara è partita tardi, quindi ha perso il treno.",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.",
+   "promptHelp": "Bilde die Annahme und bringe die Teile in die richtige Reihenfolge.\nRealtà: Sara è partita tardi, quindi ha perso il treno.",
    "type": "ordering",
    "items": [
     {
@@ -96,7 +96,7 @@
   {
    "id": "q3",
    "prompt": "Metti le parti in ordine. Realtà: avete dimenticato le chiavi, quindi non siamo entrati subito.",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.",
+   "promptHelp": "Bilde die Annahme und bringe die Teile in die richtige Reihenfolge.\nRealtà: avete dimenticato le chiavi, quindi non siamo entrati subito.",
    "type": "ordering",
    "items": [
     {
@@ -120,7 +120,7 @@
   {
    "id": "q4",
    "prompt": "Metti le parti in ordine. Realtà: non ci hanno chiesto aiuto, quindi non li abbiamo aiutati.",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.",
+   "promptHelp": "Bilde die Annahme und bringe die Teile in die richtige Reihenfolge.\nRealtà: non ci hanno chiesto aiuto, quindi non li abbiamo aiutati.",
    "type": "ordering",
    "items": [
     {

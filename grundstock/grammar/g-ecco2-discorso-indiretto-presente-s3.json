@@ -105,7 +105,7 @@
   {
    "id": "q2",
    "prompt": "Un amico italiano ti scrive: «Ciao! Come stai? Ho trovato un tirocinio in una pizzeria. Il lavoro mi piace. Vieni a trovarmi in estate? Scrivimi presto!» Racconta ai tuoi genitori che cosa dice e che cosa chiede (5 frasi).",
-   "promptHelp": "Ein italienischer Freund schreibt dir. Erzähle deinen Eltern in 5 Sätzen, was er sagt und was er fragt.",
+   "promptHelp": "Ein italienischer Freund schreibt dir. Erzähle deinen Eltern in 5 Sätzen, was er sagt und was er fragt.\n«Ciao! Come stai? Ho trovato un tirocinio in una pizzeria. Il lavoro mi piace. Vieni a trovarmi in estate? Scrivimi presto!»",
    "type": "open_answer",
    "modelAnswer": "Marco chiede come sto. Dice che ha trovato un tirocinio in una pizzeria. Dice che il lavoro gli piace. Chiede se vengo a trovarlo in estate. Dice di scrivergli presto.",
    "lines": 5

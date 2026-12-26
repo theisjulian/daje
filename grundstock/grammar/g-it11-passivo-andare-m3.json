@@ -47,7 +47,7 @@
   {
    "id": "q1",
    "prompt": "Riscrivi con andare + participio e metti le parole in ordine. «Bisogna compilare il modulo in stampatello.»",
-   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.",
+   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.\n«Bisogna compilare il modulo in stampatello.»",
    "type": "ordering",
    "items": [
     {
@@ -71,7 +71,7 @@
   {
    "id": "q2",
    "prompt": "Riscrivi con andare + participio e metti le parole in ordine. «Non bisogna prendere queste medicine a stomaco vuoto.»",
-   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.",
+   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.\n«Non bisogna prendere queste medicine a stomaco vuoto.»",
    "type": "ordering",
    "items": [
     {
@@ -99,7 +99,7 @@
   {
    "id": "q3",
    "prompt": "Riscrivi con andare + participio e metti le parole in ordine. «Bisognava presentare la domanda entro ieri.»",
-   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.",
+   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.\n«Bisognava presentare la domanda entro ieri.»",
    "type": "ordering",
    "items": [
     {
@@ -123,7 +123,7 @@
   {
    "id": "q4",
    "prompt": "Riscrivi con andare + participio e metti le parole in ordine. «Bisogna spegnere i telefoni durante l’esame.»",
-   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.",
+   "promptHelp": "Schreibe mit andare + Partizip um und bringe die Wörter in die richtige Reihenfolge.\n«Bisogna spegnere i telefoni durante l’esame.»",
    "type": "ordering",
    "items": [
     {

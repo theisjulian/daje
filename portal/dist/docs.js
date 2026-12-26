@@ -76,37 +76,39 @@ function docOhneLoesung(w, text, layout) {
   if (layout === 'test-it') {
     // Italienischer Text: nur ein deutsches Wort, das nicht ohnehin im abgefragten Wort steht
     const t = new Set(docNorm(w.target).match(/\p{L}+/gu) || []);
-    return String(text || '').replace(/[\p{L}\p{M}]+/gu, x => (st.some(s => s.w.length > 3 && s.w === docNorm(x) && !t.has(s.w)) ? '…' : x));
+    return String(text || '').replace(/[\p{L}\p{M}]+/gu, x => (st.some(s => s.w.length > 3 && s.w === docNorm(x) && !t.has(s.w)) ? '…' : x)).replace(/…\./g, '…');
   }
   return String(text || '').replace(/[\p{L}\p{M}]+/gu, x => {
     const n = docNorm(x);
     return st.some(s => n === s.w || (s.st && n.startsWith(s.st) && n.length <= s.w.length + 5)) ? '…' : x;
-  });
+  }).replace(/…\./g, '…'); // Build 47 (f): Auslassung am Satzende ist „…“, nie „….“
 }
 // „Hallo! / Ciao!“: Übersetzungen, die das gesuchte Wort selbst sind, stehen nicht in der Frage (wenn es andere gibt)
 function docFrage(w) {
   const andere = w.translations.filter(t => docNorm(t) !== docNorm(w.target));
   return andere.length ? andere : w.translations;
 }
+// Build 47 (f): Formen wie „nato/-a“ nie nach „/-“ umbrechen
+const docNw = t => esc(t).replace(/(^|[\s(])([^\s<>()/]{0,24}(?:\/-[^\s<>()/]{1,8})+)/g, '$1<span class="nw">$2</span>');
 function docCell(w, k, layout, loesung = false) {
   const t = layout === 'test-de' ? 'target' : layout === 'test-it' ? 'de' : null;
   if (k === t)
     return loesung
-      ? `<td class="blank filled"${k === 'de' ? ' lang="de"' : ''}>${esc(k === 'de' ? w.translations.join(' / ') : w.target)}</td>`
+      ? `<td class="blank filled"${k === 'de' ? ' lang="de"' : ''}>${docNw(k === 'de' ? w.translations.join(' / ') : w.target)}</td>`
       : '<td class="blank"></td>';
-  if (t && k === 'de') return `<td lang="de">${esc(docFrage(w).join(' / '))}</td>`;
-  if (t && k !== 'target' && k !== 'image' && k !== 'ipa') return `<td>${esc(docOhneLoesung(w, w[k], layout))}</td>`;
+  if (t && k === 'de') return `<td lang="de">${docNw(docFrage(w).join(' / '))}</td>`;
+  if (t && k !== 'target' && k !== 'image' && k !== 'ipa') return `<td>${docNw(docOhneLoesung(w, w[k], layout))}</td>`;
   switch (k) {
     case 'target':
-      return `<td class="t">${esc(w.target)}</td>`;
+      return `<td class="t">${docNw(w.target)}</td>`;
     case 'de':
-      return `<td lang="de">${esc(w.translations.join(' / '))}</td>`;
+      return `<td lang="de">${docNw(w.translations.join(' / '))}</td>`;
     case 'image':
       return `<td class="img">${w.image ? `<img src="${esc(w.image)}" alt="">` : ''}</td>`;
     case 'related':
       return `<td class="rel">${esc(String(w.related || '').replace(/;\s*/g, ' · '))}</td>`;
     default:
-      return `<td>${esc(w[k] || '')}</td>`;
+      return `<td>${docNw(w[k] || '')}</td>`;
   }
 }
 /* Build 33 · Druck (WP9): Wortliste wie die Blätter – Metazeile, Titel, in der Testfassung Name/Klasse/Datum und eine
@@ -190,10 +192,12 @@ function vocabDocHTML(x) {
   const relShown = order.some(([k]) => k === 'related') || side.some(([k]) => k === 'related');
   const used = relShown ? [...new Set(entries.flatMap(w => String(w.related || '').split(/;\s*/).map(p => (p.match(/^([A-Z](?:\/[A-Z])*)\s/) || [])[1] || '').join('/').split('/')).filter(k => DOC_REL[k]))] : [];
   const legend = used.length ? `<p class="doc-legend" lang="de">${used.sort().map(k => `${k} = ${DOC_REL[k]}`).join(' · ')}</p>` : '';
-  const meta = [portalLang(x.language), x.level && x.level !== 'A1' ? x.level : '', `${entries.length} Einträge`].filter(Boolean).join(' · ');
+  // Build 47 (b): im Test rechts oben dezent die Gesamtpunkte („Test · / 20“ = Zahl der Wörter) statt „20 Einträge“
+  const punkte = test && !loesung;
+  const meta = [portalLang(x.language), x.level && x.level !== 'A1' ? x.level : '', punkte ? '' : `${entries.length} Einträge`].filter(Boolean).join(' · ');
   // Build 34 · Druck (P4-02/P4-07): Sprache je Spalte (Deutsch „de“, sonst Zielsprache); Spaltenbreiten setzt dlgPaginate
   // einmal für alle Seiten (colgroup), die Schreibspalte der Testfassung bekommt 55 %.
-  return `<header class="hb-top" lang="de"><b>${esc(meta)}</b><span>${loesung ? 'Lösungsblatt' : test ? 'Test' : 'Wortliste'}</span></header>
+  return `<header class="hb-top" lang="de"><b>${esc(meta)}</b><span>${punkte ? `<span>Test</span><span class="doc-ges"> · / ${entries.length}</span>` : loesung ? 'Lösungsblatt' : test ? 'Test' : 'Wortliste'}</span></header>
   <h1 lang="${esc(x.language || 'it')}">${esc(x.title.replace(/^Wortschatz · /, ''))}</h1>
   ${test && !loesung ? '<div class="hb-id" lang="de"><span>Name</span><span>Klasse</span><span>Datum</span></div>' : ''}
   <table class="doc-table${test ? ' doc-test' : ''}${order.length > 3 ? ' many' : ''}" lang="${esc(x.language || 'it')}" data-name="${test && !loesung ? 'Name' : ''}" data-cols="${esc(order.map(([k]) => k).join(' '))}"><thead lang="de"><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
@@ -253,6 +257,16 @@ function docWordHTML() {
   q('.hb-sc-row > b, .hb-o > span > b:first-child, .hb-exn, b.gn, table.hb-grid td > b:first-child').forEach(n => n.insertAdjacentHTML('beforeend', '&ensp;'));
   // hochgestellte Lückennummer: Lage direkt am Element (Word liest sie aus Klassen nicht verlässlich) und etwas Abstand
   q('sup.gn').forEach(n => (n.setAttribute('style', 'vertical-align:super;font-size:8pt'), n.insertAdjacentHTML('beforeend', '&nbsp;')));
+  // Build 47 (c): Schreibzellen auch in Textprogrammen, die nur Angaben am Element lesen: Breite, Höhe und Linie direkt daran
+  q('table.doc-table, table.hb-tbl').forEach(t => {
+    t.setAttribute('width', '100%');
+    t.setAttribute('cellpadding', '4');
+    const cols = t.querySelectorAll('col');
+    cols.forEach((n, i) => n.style.width && t.rows[0]?.cells[i]?.setAttribute('width', Math.round(parseFloat(n.style.width)) + '%'));
+    t.querySelector('colgroup')?.remove();
+  });
+  q('td.blank').forEach(n => (n.setAttribute('style', 'border-bottom:0.5pt solid #777777;height:18pt'), n.textContent.trim() || (n.innerHTML = '&nbsp;')));
+  q('.oa-grp-h > span').forEach(n => n.insertAdjacentText('afterbegin', ' · ')); // Build 47 (D47-20): „Inhalt · im Abitur 40 %“
   q('.hb-qh-lines, .hb-qh-cont').forEach(n => n.remove());
   // Build 44 (9): Etikett „Mögliche Lösung“ in eigener Zeile; Zusatzangaben der Wortliste je in eigener Zeile
   q('.hb-model > span:first-child').forEach(n => rep(n, `<p class="lab">${esc(n.textContent.trim())}</p>`));
@@ -339,7 +353,7 @@ function docWordHTML() {
 function docWordFile() {
   const body = docWordHTML();
   const fam = (getComputedStyle($('teaching-print').querySelector('.paper') || document.body).fontFamily || 'Arial').replace(/"/g, "'").replace(/'(Inter|Lora) Druck'/g, '$1');
-  const wf = /Lora|serif/i.test(fam) ? `${fam.split(',')[0]}, Georgia, 'Times New Roman', serif` : `${fam.split(',')[0]}, Arial, Helvetica, sans-serif`;
+  const wf = /^\s*'?Lora/i.test(fam) /* Build 47 (D47-05): nur die erste Schrift zählt, „sans-serif“ ist keine Serifenschrift */ ? `${fam.split(',')[0]}, Georgia, 'Times New Roman', serif` : `${fam.split(',')[0]}, Arial, Helvetica, sans-serif`;
   const css = `@page{size:21cm 29.7cm;margin:1.4cm 1.5cm 1.4cm 2cm}body{font-family:${wf};font-size:11pt;line-height:1.4;color:#111}
 p{margin:0 0 6pt}.top{font-size:8pt;color:#555;border-bottom:.5pt solid #999;padding-bottom:3pt;margin-bottom:10pt}
 h1,h2,h3,h4{font-family:${wf};color:#000}
@@ -348,7 +362,7 @@ h1{font-size:20pt;margin:0 0 10pt;font-weight:bold}h2{font-size:12pt;margin:16pt
 .sub{font-size:8pt;font-weight:normal;color:#555}.id{margin:0 0 12pt;font-size:9pt}.pts{font-size:8pt;font-weight:normal;color:#555}
 .hb-qh{font-weight:bold;margin:10pt 0 4pt}.hb-note,.hb-hint{font-size:9pt;color:#555}.bank{border:.75pt solid #111;padding:4pt 6pt}
 .wl{border-bottom:.5pt solid #777;margin:0;line-height:22pt}.hb-o{margin:0 0 2pt}
-table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}table.m td{border:0;padding:1pt 6pt}table.m td.c{width:12mm;text-align:center}th{text-align:left;font-size:9pt;border-bottom:1pt solid #111;padding:3pt 6pt}td{border-bottom:.5pt solid #999;padding:3pt 6pt;vertical-align:top}td.blank{height:18pt;border-bottom:.75pt solid #000}
+table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}table.m td{border:0;padding:1pt 6pt}table.m td.c{width:12mm;text-align:center}th{text-align:left;font-size:9pt;border-bottom:1pt solid #111;padding:3pt 6pt}td{border-bottom:.5pt solid #999;padding:3pt 6pt;vertical-align:top}td.blank{height:18pt;border-bottom:.5pt solid #777}
 .hb-kq{margin:0 0 6pt}.hb-kt{font-weight:bold}
 .hb-box{border:.75pt solid #111;padding:4pt 6pt;margin:0 0 10pt}.boxh{margin:0 0 3pt}.boxl{font-size:9pt;margin:0 0 2pt}
 .hb-ins{display:block;font-weight:normal;font-size:9pt;color:#555;margin:2pt 0 0}.tf,.ord{margin:2pt 0 6pt}

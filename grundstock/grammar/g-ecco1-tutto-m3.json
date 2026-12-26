@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Riscrivi con tutto: «ogni estate» → «tutte le estati».",
-   "promptHelp": "Schreibe mit tutto um.",
+   "promptHelp": "Schreibe mit tutto um: „ogni estate“ → „tutte le estati“.",
    "explanation": "ogni + singolare = tutti/tutte + articolo + plurale.",
    "explanationHelp": "ogni + Singular = tutti/tutte + Artikel + Plural.",
    "type": "sentence_completion",

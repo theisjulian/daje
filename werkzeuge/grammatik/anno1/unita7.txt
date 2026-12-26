@@ -105,7 +105,8 @@ Devo [mi alzare=>alzarmi] presto domani.
 
 %übung schwer | Una mail dalla Liguria
 ?luecke | Scrivi i verbi nella forma giusta. || Setze die Verben in die richtige Form.
-Ciao Lena! Qui in Liguria (divertirsi, noi) [ci divertiamo] tantissimo.
+Ciao Lena!
+Qui in Liguria (divertirsi, noi) [ci divertiamo] tantissimo.
 La mattina io (svegliarsi) [mi sveglio] alle nove,
 mio fratello invece (alzarsi) [si alza] a mezzogiorno!
 Poi (mettersi, noi) [ci mettiamo] il costume e andiamo in spiaggia.
@@ -202,7 +203,7 @@ lo zaino | [tutto lo zaino]
 le cugine | [tutte le cugine]
 
 %übung mittel | Sempre o tutto il tempo?
-?ergaenzen | Riscrivi con tutto: «ogni estate» → «tutte le estati». || Schreibe mit tutto um.
+?ergaenzen | Riscrivi con tutto: «ogni estate» → «tutte le estati». || Schreibe mit tutto um: „ogni estate“ → „tutte le estati“.
 ogni giorno | tutti i giorni | tutti i giorni
 ogni sera | tutte le sere | tutte le sere
 ogni mattina | tutte le mattine | tutte le mattine

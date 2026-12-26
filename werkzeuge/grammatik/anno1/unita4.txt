@@ -278,7 +278,9 @@ Luca: Perfetto! (Volere, voi) [Volete] mangiare una pizza prima?
 %übung schwer | Le regole per la gita in montagna
 #pruefstand unchecked
 ?frei | Con la classe preparate una gita in montagna. Scrivi un messaggio alla classe (40–60 parole): che cosa dobbiamo portare, che cosa possiamo fare, che cosa vogliamo vedere? Usa dovere, potere, volere e sapere. || Ihr plant mit der Klasse einen Ausflug in die Berge. Schreib eine Nachricht an die Klasse (40–60 Wörter): Was müssen wir mitnehmen, was können wir machen, was wollen wir sehen? Verwende dovere, potere, volere und sapere.
-Ciao a tutti! Sabato andiamo in montagna. Dobbiamo essere alla stazione alle otto. Tutti devono portare un panino e una bottiglia d’acqua. Sul treno possiamo giocare a carte. Sara vuole vedere il lago e anch’io voglio fare il bagno! Chi sa nuotare bene? Attenzione: non potete portare il telefono in acqua! A sabato!
+Ciao a tutti!
+Sabato andiamo in montagna. Dobbiamo essere alla stazione alle otto. Tutti devono portare un panino e una bottiglia d’acqua. Sul treno possiamo giocare a carte. Sara vuole vedere il lago e anch’io voglio fare il bagno! Chi sa nuotare bene? Attenzione: non potete portare il telefono in acqua!
+A sabato!
 Zeilen: 5
 ! Controlla: (1) **Contenuto:** ora e luogo, che cosa portare, che cosa fare, una domanda alla classe. (2) **Modali + infinito:** dobbiamo essere, possiamo giocare, vuole vedere, sa nuotare. (3) **Forme:** devo, deve, dobbiamo, devono; posso, possiamo, potete; voglio, vuole; so, sa. || Prüfe selbst: (1) **Inhalt:** Zeit und Ort, was man mitnimmt, was man macht, eine Frage an die Klasse. (2) **Modalverb + Infinitiv:** dobbiamo essere, possiamo giocare, vuole vedere, sa nuotare. (3) **Formen:** devo, deve, dobbiamo, devono; posso, possiamo, potete; voglio, vuole; so, sa.
 
@@ -374,7 +376,8 @@ Ogni giorno Marco {lavora*|ha lavorato} in negozio.
 
 %übung mittel | Il diario di Giulia
 ?luecke | Scrivi i verbi al passato prossimo. || Setze die Verben ins passato prossimo.
-Caro diario, oggi (avere) [ho avuto] una giornata fantastica!
+Caro diario,
+oggi (avere) [ho avuto] una giornata fantastica!
 La mattina (ricevere, io) [ho ricevuto] un bel voto in matematica.
 A pranzo mia madre (cucinare) [ha cucinato] le lasagne.
 Nel pomeriggio io e Marta (giocare) [abbiamo giocato] a tennis.
@@ -407,7 +410,7 @@ I miei genitori (lavorare) [hanno lavorato] in giardino.
 La sera noi (mangiare) [abbiamo mangiato] insieme.
 
 %übung schwer | Presente o passato prossimo?
-?luecke | Scrivi il verbo al presente o al passato prossimo. Guarda le parole del tempo. || Setze die Verben im Präsens oder im passato prossimo ein.
+?luecke | Scrivi il verbo al presente o al passato prossimo. Guarda le parole del tempo. || Setze die Verben im Präsens oder im passato prossimo ein. Achte auf die Zeitangaben.
 Di solito il sabato io (giocare) [gioco] a calcio.
 Ma sabato scorso (giocare, io) [ho giocato] a tennis.
 Ogni giorno mia sorella (ascoltare) [ascolta] la radio.
@@ -637,7 +640,7 @@ Im passato prossimo stehen **già** (schon) und **ancora** (noch) **zwischen Hil
 - Già ho letto il libro.
 - Ho letto il già libro.
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
-?mc | «Luca non ha ancora mangiato.» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | «Luca non ha ancora mangiato.» Che cosa vuol dire? || Was bedeutet der Satz?\n«Luca non ha ancora mangiato.»
 * Luca deve ancora mangiare.
 - Luca ha appena mangiato.
 - Luca non mangia mai.
@@ -691,7 +694,7 @@ Sara è arrivata? (no) – No, … | non è ancora arrivata | No, Sara non è an
 ! già e ancora vanno tra l’ausiliare e il participio. || già und ancora stehen zwischen Hilfsverb und Partizip.
 
 %übung mittel | La lista delle cose da fare
-?luecke | Leggi la lista e scrivi già o ancora. ✓ = fatto, ✗ = non fatto. || Lies die Liste und ergänze già oder ancora.
+?luecke | Leggi la lista e scrivi già o ancora. ✓ = fatto, ✗ = non fatto. || Lies die Liste und ergänze già oder ancora. ✓ = erledigt, ✗ = nicht erledigt.
 ✓ biglietti: Ho [già] comprato i biglietti.
 ✗ valigia: Non ho [ancora] fatto la valigia.
 ✓ nonna: Ho [già] telefonato alla nonna.
@@ -773,6 +776,7 @@ arrivate.
 %übung schwer | Prima della festa: già fatto o non ancora?
 #pruefstand unchecked
 ?frei | Sabato c’è una festa a sorpresa per Sara. Scrivi un messaggio a un’amica (40–60 parole): che cosa avete già fatto? Che cosa non avete ancora fatto? Usa già e non … ancora. || Am Samstag gibt es eine Überraschungsparty für Sara. Schreib einer Freundin eine Nachricht (40–60 Wörter): Was habt ihr schon gemacht? Was habt ihr noch nicht gemacht? Verwende già und non … ancora.
-Ciao Marta! Per la festa di Sara ho già comprato le bibite e ho già scritto gli inviti. Luca ha già preparato la musica. Ma non abbiamo ancora fatto la torta e non ho ancora pulito la camera! E tu? Hai già trovato un regalo? Non ho ancora parlato con la mamma di Sara. Ci sentiamo stasera!
+Ciao Marta!
+Per la festa di Sara ho già comprato le bibite e ho già scritto gli inviti. Luca ha già preparato la musica. Ma non abbiamo ancora fatto la torta e non ho ancora pulito la camera! E tu? Hai già trovato un regalo? Non ho ancora parlato con la mamma di Sara. Ci sentiamo stasera!
 Zeilen: 5
 ! Controlla: (1) **Contenuto:** almeno tre cose già fatte e tre non ancora fatte, una domanda all’amica. (2) **Posizione:** già e ancora stanno tra avere/essere e il participio (ho già comprato, non ho ancora pulito). (3) **Lingua:** passato prossimo con il participio giusto (fatto, scritto). || Prüfe selbst: (1) **Inhalt:** mindestens drei erledigte und drei noch nicht erledigte Dinge, eine Frage an die Freundin. (2) **Stellung:** già und ancora stehen zwischen avere/essere und Partizip (ho già comprato, non ho ancora pulito). (3) **Sprache:** passato prossimo mit richtigem Partizip (fatto, scritto).

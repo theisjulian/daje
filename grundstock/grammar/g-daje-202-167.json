@@ -125,7 +125,7 @@
     }
    ],
    "wordBank": true,
-   "promptHelp": "Ergänze den Text (nach Wikipedia, bearbeitet) mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
+   "promptHelp": "Ergänze den Text (nach Wikipedia, bearbeitet) mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.\nParole utili: le basi = die Grundlagen · l’elettronica = die Elektronik · la stazione radio amatoriale = die Amateurfunkstation · il presidente = der Präsident · le riunioni = die Treffen · ha convinto = hat überzeugt · trasformare = verwandeln · i pezzi = die Bauteile · la calcolatrice = der Taschenrechner · il minibus = der Kleinbus · hanno raccolto = haben gesammelt · i dollari = die Dollar · i locali = die Räume · hanno fondato = haben gegründet · la zona = die Gegend · gli affari = die Geschäfte",
    "extraWords": [
     "le",
     "meno"

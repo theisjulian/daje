@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "A che cosa si riferisce **lo**?\nGiulia ha comprato un tablet per sua sorella. Lo usa anche lei.",
-   "promptHelp": "Worauf bezieht sich **lo**?",
+   "promptHelp": "Worauf bezieht sich **lo**?\nGiulia ha comprato un tablet per sua sorella. Lo usa anche lei.",
    "type": "single_choice",
    "options": [
     {
@@ -69,7 +69,7 @@
   {
    "id": "q2",
    "prompt": "A che cosa si riferisce **le**?\nMatteo manda le foto a Chiara. Lei le guarda subito.",
-   "promptHelp": "Worauf bezieht sich **le**?",
+   "promptHelp": "Worauf bezieht sich **le**?\nMatteo manda le foto a Chiara. Lei le guarda subito.",
    "type": "single_choice",
    "options": [
     {
@@ -90,7 +90,7 @@
   {
    "id": "q3",
    "prompt": "A chi si riferisce **gli**?\nSara scrive spesso a suo fratello. Gli manda anche molti video.",
-   "promptHelp": "Auf wen bezieht sich **gli**?",
+   "promptHelp": "Auf wen bezieht sich **gli**?\nSara scrive spesso a suo fratello. Gli manda anche molti video.",
    "type": "single_choice",
    "options": [
     {
@@ -111,7 +111,7 @@
   {
    "id": "q4",
    "prompt": "A chi si riferisce **le**?\nLuca telefona alla nonna ogni domenica e le racconta la settimana.",
-   "promptHelp": "Auf wen bezieht sich **le**?",
+   "promptHelp": "Auf wen bezieht sich **le**?\nLuca telefona alla nonna ogni domenica e le racconta la settimana.",
    "type": "single_choice",
    "options": [
     {
@@ -132,7 +132,7 @@
   {
    "id": "q5",
    "prompt": "A chi si riferisce **li**?\nI miei amici giocano online ogni sera. Li vedo solo a scuola.",
-   "promptHelp": "Auf wen bezieht sich **li**?",
+   "promptHelp": "Auf wen bezieht sich **li**?\nI miei amici giocano online ogni sera. Li vedo solo a scuola.",
    "type": "single_choice",
    "options": [
     {

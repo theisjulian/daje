@@ -48,9 +48,9 @@
   {
    "id": "q1",
    "prompt": "Scrivi una mail breve a un amico: spiega perché non sei venuto alla sua festa. Usa dovere, potere e volere al passato prossimo.",
-   "promptHelp": "Schreibe eine kurze Mail: Erkläre, warum du nicht zur Party gekommen bist.",
+   "promptHelp": "Schreibe einem Freund eine kurze Mail: Erkläre, warum du nicht zu seiner Party gekommen bist. Verwende dovere, potere und volere im passato prossimo.",
    "type": "open_answer",
-   "modelAnswer": "Ciao Luca, scusa! Sabato non sono potuto venire alla festa. Ho dovuto aiutare mio padre in negozio e poi sono dovuto andare dai nonni. Ho voluto scriverti per chiederti scusa. A presto!",
+   "modelAnswer": "Ciao Luca,\nscusa! Sabato non sono potuto venire alla festa. Ho dovuto aiutare mio padre in negozio e poi sono dovuto andare dai nonni. Ho voluto scriverti per chiederti scusa.\nA presto!",
    "lines": 5
   },
   {

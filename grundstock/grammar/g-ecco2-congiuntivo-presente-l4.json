@@ -50,7 +50,7 @@
    "prompt": "Completa il messaggio con i verbi del riquadro.",
    "promptHelp": "Ergänze die Nachricht mit den Verben aus dem Kasten.",
    "type": "gap_fill",
-   "text": "Ciao Giulia! Spero che tu [[g1]] bene.\nPenso che la festa di sabato [[g2]] una bella idea.\nCredo che Matteo [[g3]] diciassette anni, come noi.\nÈ possibile che anche i miei cugini [[g4]] con noi.\nMia madre vuole che io [[g5]] prima i compiti.\nSpero che tu [[g6]] restare fino a tardi.\nNon credo che Luca [[g7]] dove abito.\nAdesso è importante che io [[g8]] a dormire: domani ho un test!",
+   "text": "Ciao Giulia!\nSpero che tu [[g1]] bene.\nPenso che la festa di sabato [[g2]] una bella idea.\nCredo che Matteo [[g3]] diciassette anni, come noi.\nÈ possibile che anche i miei cugini [[g4]] con noi.\nMia madre vuole che io [[g5]] prima i compiti.\nSpero che tu [[g6]] restare fino a tardi.\nNon credo che Luca [[g7]] dove abito.\nAdesso è importante che io [[g8]] a dormire: domani ho un test!",
    "gaps": [
     {
      "id": "g1",

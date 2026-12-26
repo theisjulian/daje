@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Descrivi la vetrina. Scrivi i colori nella forma giusta.",
-   "promptHelp": "Beschreibe das Schaufenster.",
+   "promptHelp": "Beschreibe das Schaufenster. Schreibe die Farben in der richtigen Form.",
    "explanation": "Ogni colore va con il suo nome: genere e numero.",
    "explanationHelp": "Jede Farbe passt sich an ihr Nomen an.",
    "type": "gap_fill",

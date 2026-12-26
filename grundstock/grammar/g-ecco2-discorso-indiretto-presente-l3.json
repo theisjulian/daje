@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Qual è la frase giusta?\nSara: «Il mio capo è simpatico.»",
-   "promptHelp": "Welcher Satz gibt die Aussage richtig wieder?",
+   "promptHelp": "Welcher Satz gibt die Aussage richtig wieder?\nSara: «Il mio capo è simpatico.»",
    "type": "single_choice",
    "options": [
     {
@@ -69,7 +69,7 @@
   {
    "id": "q2",
    "prompt": "Qual è la frase giusta?\nGiulia e Anna: «Cerchiamo un lavoro per l’estate.»",
-   "promptHelp": "Welcher Satz gibt die Aussage richtig wieder?",
+   "promptHelp": "Welcher Satz gibt die Aussage richtig wieder?\nGiulia e Anna: «Cerchiamo un lavoro per l’estate.»",
    "type": "single_choice",
    "options": [
     {
@@ -90,7 +90,7 @@
   {
    "id": "q3",
    "prompt": "Qual è la frase giusta?\nPaolo mi chiede: «Hai tempo?»",
-   "promptHelp": "Welcher Satz gibt die Frage richtig wieder?",
+   "promptHelp": "Welcher Satz gibt die Frage richtig wieder?\nPaolo mi chiede: «Hai tempo?»",
    "type": "single_choice",
    "options": [
     {
@@ -111,7 +111,7 @@
   {
    "id": "q4",
    "prompt": "Qual è la frase giusta?\nChiara: «Mi piace il mio lavoro.»",
-   "promptHelp": "Welcher Satz gibt die Aussage richtig wieder?",
+   "promptHelp": "Welcher Satz gibt die Aussage richtig wieder?\nChiara: «Mi piace il mio lavoro.»",
    "type": "single_choice",
    "options": [
     {
@@ -132,7 +132,7 @@
   {
    "id": "q5",
    "prompt": "Qual è la frase giusta?\nDavide mi chiede: «Dove lavora tua madre?»",
-   "promptHelp": "Welcher Satz gibt die Frage richtig wieder?",
+   "promptHelp": "Welcher Satz gibt die Frage richtig wieder?\nDavide mi chiede: «Dove lavora tua madre?»",
    "type": "single_choice",
    "options": [
     {

@@ -420,6 +420,10 @@ function hbSplitter(li) {
       org: li,
       n: units.length,
       // Build 44 (22): Auf der Folgeseite stünde nur noch die Erklärung – ohne ihre Aufgabe sagt sie nichts
+      // Build 47 (D47-08): Grenze zwischen Musterlösung und Prüfliste – dort darf man immer trennen; nie nur der letzte kurze
+      // Satz der Musterlösung allein auf der Folgeseite
+      grenze: k => units[k].i !== units[k - 1].i,
+      bad: k => k > 0 && k < units.length && units[k].i === units[k - 1].i && units[k + 1]?.i !== units[k].i && String(units[k].html || '').replace(/<[^>]*>/g, '').length < 110,
       nurEx: k => units.slice(k).every(u => kids[u.i].matches('p.hb-ex')),
       make(a, b) {
         const c = li.cloneNode(true);
@@ -599,7 +603,7 @@ function hbPaginate() {
     // Kurzer Schreibauftrag (bis 8 Linien) bleibt ganz – lieber mit dem Auftrag auf die nächste Seite als 3 + 3 Linien
     if (linien && sp.n <= 8 && u.h <= capRun * 0.9) return null;
     if (k && k < minU) k = 0;
-    if (k && sp.n - k < minU) k = sp.n - minU;
+    if (k && k < sp.n && sp.n - k < minU && !sp.grenze?.(k)) k = sp.n - minU;
     // Fortsetzung nie nur eine Zeile: notfalls weitere Einheiten mitnehmen
     const hBox = j =>
       mess('box', j, sp.n, () => {

@@ -47,7 +47,7 @@
   {
    "id": "q1",
    "prompt": "Metti le parti in ordine: «La professoressa ha proposto la gita a Torino.» Metti in rilievo «la professoressa».",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: Hebe „la professoressa“ hervor.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Hebe „la professoressa“ hervor.\n«La professoressa ha proposto la gita a Torino.»",
    "type": "ordering",
    "items": [
     {
@@ -71,7 +71,7 @@
   {
    "id": "q2",
    "prompt": "Metti le parti in ordine: «I giovani chiedono più attenzione per il clima.» Metti in rilievo «i giovani».",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: Hebe „i giovani“ hervor.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Hebe „i giovani“ hervor.\n«I giovani chiedono più attenzione per il clima.»",
    "type": "ordering",
    "items": [
     {
@@ -95,7 +95,7 @@
   {
    "id": "q3",
    "prompt": "Metti le parti in ordine: «Ho già comprato il biglietto su Internet.» Metti in rilievo «il biglietto».",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: Hebe „il biglietto“ hervor.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Hebe „il biglietto“ hervor.\n«Ho già comprato il biglietto su Internet.»",
    "type": "ordering",
    "items": [
     {
@@ -119,7 +119,7 @@
   {
    "id": "q4",
    "prompt": "Metti le parti in ordine: «Per questo non uso più i social.» Metti in rilievo «per questo».",
-   "promptHelp": "Bringe die Teile in die richtige Reihenfolge: Hebe „per questo“ hervor.",
+   "promptHelp": "Bringe die Teile in die richtige Reihenfolge. Hebe „per questo“ hervor.\n«Per questo non uso più i social.»",
    "type": "ordering",
    "items": [
     {

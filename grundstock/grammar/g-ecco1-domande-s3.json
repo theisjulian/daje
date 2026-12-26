@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Scrivi 8 domande per intervistare un cantante o una sportiva italiana. Usa parole interrogative diverse.",
-   "promptHelp": "8 Fragen an einen Star mit verschiedenen Fragewörtern.",
+   "promptHelp": "Schreibe 8 Fragen für ein Interview mit einem italienischen Sänger oder einer italienischen Sportlerin. Verwende verschiedene Fragewörter.",
    "type": "open_answer",
    "modelAnswer": "Come stai? Di dove sei? Quanti anni hai? Dove abiti adesso? Quando hai cominciato a cantare? Perché ami la musica? Qual è la tua canzone preferita? Che cosa fai nel tempo libero?",
    "lines": 8

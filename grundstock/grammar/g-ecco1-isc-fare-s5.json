@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** orario, materie, pausa, pomeriggio e una domanda a Giulia. (2) **Verbi in -isc-:** io capisco, tu preferisci, loro finiscono, ma noi puliamo (senza -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Stundenplan, Fächer, Pause, Nachmittag und eine Frage an Giulia. (2) **Verben mit -isc-:** io capisco, tu preferisci, loro finiscono, aber noi puliamo (ohne -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno.",
    "type": "open_answer",
-   "modelAnswer": "Cara Giulia, le lezioni cominciano alle otto e finiscono all’una. Il lunedì facciamo due ore di matematica. Io capisco bene la matematica, ma preferisco l’italiano! Alle dieci facciamo una pausa e mangiamo un panino. Dopo la lezione di arte puliamo i banchi. Il pomeriggio faccio i compiti. E tu che cosa preferisci? Ciao, Anna",
+   "modelAnswer": "Cara Giulia,\nle lezioni cominciano alle otto e finiscono all’una. Il lunedì facciamo due ore di matematica. Io capisco bene la matematica, ma preferisco l’italiano! Alle dieci facciamo una pausa e mangiamo un panino. Dopo la lezione di arte puliamo i banchi. Il pomeriggio faccio i compiti. E tu che cosa preferisci?\nCiao,\nAnna",
    "lines": 6
   }
  ],

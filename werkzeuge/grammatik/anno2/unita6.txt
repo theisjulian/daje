@@ -130,7 +130,8 @@ Ecco il libro [quello che=>che] cercavi.
 
 %übung schwer | Una mail dal laboratorio
 ?luecke | Completa con che, chi, quello che, dove o preposizione + cui. || Ergänze che, chi, quello che, dove oder Präposition + cui.
-Cara Chiara, ti scrivo dal laboratorio di street art [a cui] partecipo questa settimana.
+Cara Chiara,
+ti scrivo dal laboratorio di street art [a cui] partecipo questa settimana.
 Il posto [dove/in cui] lavoriamo è una vecchia fabbrica.
 L’artista [che] ci insegna si chiama Davide.
 È una persona [di cui] tutti parlano bene.

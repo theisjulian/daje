@@ -50,7 +50,7 @@
    "prompt": "Completa la mail con il condizionale.",
    "promptHelp": "Ergänze die Mail mit dem Konditional.",
    "type": "gap_fill",
-   "text": "Gentile signora Bianchi,\nfrequento un liceo a Monaco e (volere) [[g1]] fare un tirocinio nella Sua agenzia di viaggi.\nMi (interessare) [[g2]] soprattutto il lavoro con i clienti.\n(essere) [[g3]] possibile cominciare a luglio?\nIn quel mese (avere, io) [[g4]] tre settimane libere.\nPer me (andare) [[g5]] bene anche lavorare il sabato.\n(potere, Lei) [[g6]] dirmi quali documenti servono?\n(dovere, io) [[g7]] mandare anche una foto?\nI miei insegnanti (scrivere) [[g8]] volentieri una lettera per me.\nIo e mia madre (venire) [[g9]] volentieri a visitare l’agenzia.\n(sapere, Lei) [[g10]] dirmi quando è possibile?\nMi (fare) [[g11]] molto piacere ricevere una Sua risposta.\nCordiali saluti, Elena",
+   "text": "Gentile signora Bianchi,\nfrequento un liceo a Monaco e (volere) [[g1]] fare un tirocinio nella Sua agenzia di viaggi.\nMi (interessare) [[g2]] soprattutto il lavoro con i clienti.\n(essere) [[g3]] possibile cominciare a luglio?\nIn quel mese (avere, io) [[g4]] tre settimane libere.\nPer me (andare) [[g5]] bene anche lavorare il sabato.\n(potere, Lei) [[g6]] dirmi quali documenti servono?\n(dovere, io) [[g7]] mandare anche una foto?\nI miei insegnanti (scrivere) [[g8]] volentieri una lettera per me.\nIo e mia madre (venire) [[g9]] volentieri a visitare l’agenzia.\n(sapere, Lei) [[g10]] dirmi quando è possibile?\nMi (fare) [[g11]] molto piacere ricevere una Sua risposta.\nCordiali saluti,\nElena",
    "gaps": [
     {
      "id": "g1",

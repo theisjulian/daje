@@ -51,7 +51,7 @@
    "explanation": "Prima → futuro anteriore, dopo → futuro semplice: Appena avrò trovato una stanza, ti manderò l’indirizzo.",
    "explanationHelp": "Zuerst → futuro anteriore, danach → futuro semplice.",
    "type": "gap_fill",
-   "text": "Cara Giulia, ad agosto (partire, io) [[g1]] per Dublino.\nAppena (trovare, io) [[g2]] una stanza, ti (mandare) [[g3]] l’indirizzo.\nEntro Natale (imparare, io) [[g4]] bene l’inglese, spero!\nDopo che (finire, io) [[g5]] il corso di lingua, (cercare) [[g6]] un lavoro in un bar.\nTu intanto (fare) [[g7]] la maturità.\nQuando (dare, tu) [[g8]] l’ultimo esame, (venire) [[g9]] a trovarmi, vero?\nLa scuola di lingue non mi ha ancora risposto: forse (perdere, loro) [[g10]] la mia mail.\nA presto, Davide",
+   "text": "Cara Giulia,\nad agosto (partire, io) [[g1]] per Dublino.\nAppena (trovare, io) [[g2]] una stanza, ti (mandare) [[g3]] l’indirizzo.\nEntro Natale (imparare, io) [[g4]] bene l’inglese, spero!\nDopo che (finire, io) [[g5]] il corso di lingua, (cercare) [[g6]] un lavoro in un bar.\nTu intanto (fare) [[g7]] la maturità.\nQuando (dare, tu) [[g8]] l’ultimo esame, (venire) [[g9]] a trovarmi, vero?\nLa scuola di lingue non mi ha ancora risposto: forse (perdere, loro) [[g10]] la mia mail.\nA presto,\nDavide",
    "gaps": [
     {
      "id": "g1",

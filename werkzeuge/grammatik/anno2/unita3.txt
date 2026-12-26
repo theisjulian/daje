@@ -61,12 +61,15 @@ Ieri abbiamo camminato tantissimo. > b
 
 %übung mittel | Una mail da Roma
 ?luecke | Completa con il superlativo assoluto in -issimo nella forma giusta. || Ergänze den absoluten Superlativ auf -issimo in der richtigen Form.
-Ciao Matteo, sono a Roma da tre giorni e la città è (bello) [bellissima].
+Ciao Matteo,
+sono a Roma da tre giorni e la città è (bello) [bellissima].
 Ieri abbiamo visitato il Colosseo: è (grande) [grandissimo] e (antico) [antichissimo].
 La fila per entrare era (lungo) [lunghissima], ma la guida era (simpatico) [simpaticissima].
 Le strade del centro sono (stretto) [strettissime] e i motorini sono (veloce) [velocissimi].
 Il gelato vicino al Pantheon costa (poco) [pochissimo] ed è (buono) [buonissimo/ottimo].
-Adesso sono (stanco) [stanchissimo], ma sto (bene) [benissimo]. A presto, Davide
+Adesso sono (stanco) [stanchissimo], ma sto (bene) [benissimo].
+A presto,
+Davide
 ! Guarda il nome: la città → bellissima, i motorini → velocissimi. Gli avverbi (pochissimo, benissimo) non cambiano. || Achte auf das Nomen: la città → bellissima, i motorini → velocissimi. Adverbien (pochissimo, benissimo) bleiben unverändert.
 
 %übung mittel | Dillo con una parola
@@ -411,7 +414,8 @@ Tutti i miei amici sono più puntuali di Luca. → Luca è … | il meno puntual
 
 %übung schwer | Un messaggio da Roma
 ?luecke | Completa con la forma giusta: C = comparativo, R = superlativo relativo, A = superlativo assoluto. || Ergänze die richtige Form: C = Komparativ, R = relativer Superlativ, A = absoluter Superlativ.
-Ciao Luca! Roma è (bello / A) [bellissima].
+Ciao Luca!
+Roma è (bello / A) [bellissima].
 È (grande / C) [più grande] di Firenze: infatti è la città (grande / R) [più grande] d’Italia.
 Il Colosseo è il monumento (famoso / R) [più famoso] della città, ma per me il Pantheon è (interessante / C) [più interessante] del Colosseo.
 Ieri abbiamo mangiato in una trattoria (piccolo / A) [piccolissima]: la carbonara era (buono / R) [la migliore/la più buona] della mia vita!
@@ -818,7 +822,8 @@ Racconta [tutto quello=>tutto quello che/tutto ciò che] sai!
 
 %übung schwer | Una mail a casa
 ?luecke | Completa la mail con che, quello che o che cosa. || Ergänze die Mail mit che, quello che oder che cosa.
-Cari mamma e papà, Roma è fantastica! [Quello che/Ciò che] mi piace di più è il centro storico.
+Cari mamma e papà,
+Roma è fantastica! [Quello che/Ciò che] mi piace di più è il centro storico.
 L’albergo [che] ha scelto la scuola è piccolo, ma pulito.
 La guida è bravissima: capisco quasi tutto [quello che/ciò che] dice.
 Ieri abbiamo visto il Colosseo. E [che cosa/cosa/che] ha detto Matteo davanti al Colosseo? «Sembra un film!»
@@ -827,7 +832,9 @@ Non tutto è perfetto: [quello che/ciò che] non mi piace è il traffico.
 Anche i panini [che] vendono vicino ai monumenti sono carissimi.
 Stasera possiamo fare [quello che/ciò che] vogliamo: la prof ci lascia due ore libere.
 E voi, [che cosa/cosa/che] fate senza di me?
-Quando torno vi racconto tutto [quello che/ciò che] ho visto. Un abbraccio, Giulia
+Quando torno vi racconto tutto [quello che/ciò che] ho visto.
+Un abbraccio,
+Giulia
 ! che ha sempre un nome davanti (l’albergo che, le foto che, i panini che); quello che no. || che hat immer ein Nomen vor sich (l’albergo che, le foto che, i panini che); quello che nicht.
 
 %übung schwer | Quello che penso io

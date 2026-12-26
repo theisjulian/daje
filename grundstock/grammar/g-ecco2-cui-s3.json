@@ -111,7 +111,7 @@
   {
    "id": "q4",
    "prompt": "«Ecco l’amica con cui studio ogni pomeriggio.» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\n«Ecco l’amica con cui studio ogni pomeriggio.»",
    "type": "single_choice",
    "options": [
     {

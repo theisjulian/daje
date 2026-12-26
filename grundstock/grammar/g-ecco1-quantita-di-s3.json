@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Prepari una cena per gli amici. Scrivi la lista della spesa con almeno sei quantità.",
-   "promptHelp": "Schreibe eine Einkaufsliste mit mindestens sechs Mengen.",
+   "promptHelp": "Du kochst für Freunde. Schreibe die Einkaufsliste mit mindestens sechs Mengen.",
    "type": "open_answer",
    "modelAnswer": "un chilo di pasta, mezzo chilo di pomodori, due etti di parmigiano, una bottiglia d’olio, un mazzo di basilico, una scatola di biscotti, due litri d’acqua",
    "lines": 5

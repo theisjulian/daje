@@ -135,7 +135,8 @@ Spero che [vieni=>venga/verrai] anche tu alla festa di sabato.
 
 %übung schwer | Dopo la maturità: una lettera
 ?luecke | Completa la lettera con la forma giusta del verbo (indicativo, congiuntivo o condizionale). || Ergänze den Brief mit der richtigen Verbform (Indikativ, Konjunktiv oder condizionale).
-Cara Elena, ti scrivo subito dopo l’esame di maturità.
+Cara Elena,
+ti scrivo subito dopo l’esame di maturità.
 Se un anno fa tu mi (chiedere) [avessi chiesto] come sarebbe andata, ti (rispondere, io) [avrei risposto] che non ce l’avrei mai fatta.
 Avevo paura che la prova scritta (essere) [fosse] troppo difficile.
 Invece è andata bene, sebbene la notte prima io non (dormire) [avessi dormito/abbia dormito] quasi per niente.
@@ -144,7 +145,8 @@ I miei genitori vorrebbero che io (iscriversi) [mi iscrivessi] subito all’univ
 Io invece penso che (essere) [sia] meglio fare prima un anno di volontariato.
 Qualunque cosa io (decidere) [decida], so che tu mi capirai.
 Adesso spero solo che anche tu (superare) [superi/supererai] l’esame orale della settimana prossima.
-A presto, Sofia
+A presto,
+Sofia
 ! Irrealtà nel passato: se + congiuntivo trapassato → condizionale passato; conseguenza oggi → condizionale presente (tipo misto). avevo paura che / vorrei che + congiuntivo imperfetto; sebbene + trapassato per un’azione precedente; qualunque cosa + congiuntivo. || Irreal in der Vergangenheit: se + congiuntivo trapassato → condizionale passato; Folge heute → condizionale presente (gemischter Typ). avevo paura che / vorrei che + congiuntivo imperfetto; sebbene + trapassato bei Vorzeitigkeit; qualunque cosa + Konjunktiv.
 
 @thema remoto-prod | Lehrplan · Sprachliche Mittel |  | Passato remoto: uso produttivo | 2

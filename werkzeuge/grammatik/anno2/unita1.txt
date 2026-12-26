@@ -36,7 +36,8 @@ due … alberghi > e
 
 %übung leicht | Una cartolina dalla Puglia
 ?auswahl | Scegli la forma giusta. || Wähle die richtige Form.
-Cara Lea, che {bel*|bello|bell’} posto!
+Cara Lea,
+che {bel*|bello|bell’} posto!
 Abbiamo trovato {un bell’albergo*|un bel albergo|un bello albergo} vicino al mare.
 Dalla finestra vedo un {bel*|bello|bei} giardino.
 Ieri abbiamo visto un {bello*|bel|bell’} spettacolo in piazza.
@@ -45,7 +46,9 @@ Il bagnino ha due {begli*|bei|belli} occhi verdi!
 Le spiagge sono {belle*|bei|bella}.
 Anche i paesi qui vicino sono {belli*|bei|begli}.
 Oggi è una {bella*|bel|bello} giornata di sole.
-Ti mando tre {belle*|bei|begli} foto. Un abbraccio, Mia
+Ti mando tre {belle*|bei|begli} foto.
+Un abbraccio,
+Mia
 ! Davanti al nome: bel, bello, bell’, bei, begli. Dopo essere: bello, bella, belli, belle. || Vor dem Nomen: bel, bello, bell’, bei, begli. Nach essere: bello, bella, belli, belle.
 
 %übung leicht | Prima o dopo il nome?
@@ -566,7 +569,7 @@ Chiara racconta: «L’anno scorso {sono stata*|ero} tre volte a Roma.»
 * Parlavamo tutti, ma all’improvviso è entrato il preside.
 - Abbiamo parlato tutti, ma all’improvviso entrava il preside.
 - Parlavamo tutti, ma all’improvviso entrava il preside.
-?mc | «Da bambino andavo al mare con i nonni.» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | «Da bambino andavo al mare con i nonni.» Che cosa vuol dire? || Was bedeutet der Satz?\n«Da bambino andavo al mare con i nonni.»
 * Ci andavo spesso, era un’abitudine.
 - Ci sono andato una volta sola.
 - Ci andrò l’estate prossima.

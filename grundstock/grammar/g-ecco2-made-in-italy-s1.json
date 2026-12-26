@@ -61,11 +61,11 @@
   {
    "id": "q1",
    "prompt": "In un forum per ragazzi la domanda è: «Comprate prodotti Made in Italy? Perché?» Scrivi un post (70–90 parole) con la tua opinione. Usa almeno tre connettivi (non solo … ma anche, perciò, comunque, da una parte … dall’altra, tutto sommato) e un’informazione del testo.",
-   "promptHelp": "In einem Jugendforum lautet die Frage: „Kauft ihr Made-in-Italy-Produkte? Warum?“ Schreib einen Beitrag (70–90 Wörter, auf Italienisch) mit deiner Meinung. Verwende mindestens drei Konnektoren und eine Information aus dem Text.",
+   "promptHelp": "In einem Jugendforum lautet die Frage: „Kauft ihr Made-in-Italy-Produkte? Warum?“ Schreib einen Beitrag (70–90 Wörter, auf Italienisch) mit deiner Meinung. Verwende mindestens drei Konnektoren (non solo … ma anche, perciò, comunque, da una parte … dall’altra, tutto sommato) und eine Information aus dem Text.",
    "explanation": "Controlla: (1) **Opinione:** dici chiaramente che cosa pensi (secondo me, per me). (2) **Connettivi:** almeno tre, usati in modo logico (perciò = conseguenza, comunque = anche se …). (3) **Testo:** almeno un’informazione vera del testo (le quattro A, la legge, fatto in Italia). (4) **Forum:** saluto e una domanda finale agli altri.",
    "explanationHelp": "Prüfe selbst: (1) **Meinung:** klar gesagt (secondo me, per me). (2) **Konnektoren:** mindestens drei, logisch verwendet. (3) **Text:** mindestens eine richtige Information aus dem Text. (4) **Forum:** Gruß und eine Schlussfrage an die anderen.",
    "type": "open_answer",
-   "modelAnswer": "Ciao a tutti! Io compro prodotti italiani non solo quando sono in vacanza in Italia, ma anche qui in Germania: per esempio la pasta e l’olio. Da una parte sono prodotti di buona qualità, dall’altra spesso costano di più. Perciò non li compro sempre. Ho letto che la scritta «Made in Italy» è permessa solo se il prodotto è fatto in Italia: comunque io leggo sempre bene l’etichetta. Tutto sommato, secondo me ne vale la pena. E voi?",
+   "modelAnswer": "Ciao a tutti!\nIo compro prodotti italiani non solo quando sono in vacanza in Italia, ma anche qui in Germania: per esempio la pasta e l’olio. Da una parte sono prodotti di buona qualità, dall’altra spesso costano di più. Perciò non li compro sempre. Ho letto che la scritta «Made in Italy» è permessa solo se il prodotto è fatto in Italia: comunque io leggo sempre bene l’etichetta. Tutto sommato, secondo me ne vale la pena. E voi?",
    "lines": 8
   }
  ],

@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Sondaggio (inventato) nella classe 3B, 20 studenti: «Qual è la tua festa preferita?» Natale 10 · Carnevale 5 · Capodanno 3 · Ferragosto 2. Completa la presentazione.",
-   "promptHelp": "Erfundene Umfrage in der Klasse 3B (20 Schüler): Lieblingsfest. Ergänze die Präsentation mit den Wörtern aus dem Kasten.",
+   "promptHelp": "Erfundene Umfrage in der Klasse 3B (20 Schüler): Lieblingsfest. Ergänze die Präsentation mit den Wörtern aus dem Kasten.\n«Qual è la tua festa preferita?» Natale 10 · Carnevale 5 · Capodanno 3 · Ferragosto 2.",
    "type": "gap_fill",
    "text": "Abbiamo fatto un sondaggio nella nostra classe: hanno risposto 20 studenti.\nPer [[g1]] della classe la festa preferita è il Natale.\nUn [[g2]] degli studenti, cioè il 25 per [[g3]], ha scelto il Carnevale.\nTre studenti [[g4]] venti preferiscono il Capodanno.\nSolo il 10 per cento ha indicato il Ferragosto: è la festa [[g5]] amata.\n[[g6]] nessuno, infatti, l’ha scelto: solo due studenti.\n[[g7]] al Natale, il Carnevale ha la metà dei voti.\nInsieme, Natale e Carnevale arrivano a [[g8]] dei voti.",
    "gaps": [

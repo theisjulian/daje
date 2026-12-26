@@ -51,7 +51,7 @@
    "lines": 15,
    "explanation": "Controlla: (1) **Contenuto:** tre alimenti preferiti, due che mangi raramente, un piatto che prepari volentieri. (2) **Lingua:** mi piace + singolare, mi piacciono + plurale; avverbi come spesso, raramente, volentieri. (3) **Lessico:** i nomi della lista con l’articolo giusto (le mele, il pesce, le uova). (4) **Lunghezza:** 80–110 parole.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** drei Lieblingslebensmittel, zwei, die du selten isst, ein Gericht, das du gern zubereitest. (2) **Sprache:** mi piace + Singular, mi piacciono + Plural; Adverbien wie spesso, raramente, volentieri. (3) **Wortschatz:** die Nomen aus der Liste mit dem richtigen Artikel (le mele, il pesce, le uova). (4) **Umfang:** 80–110 Wörter.",
-   "promptHelp": "Ordne zwölf Lebensmittel danach, wie gern du sie magst (die Liste steht in der Aufgabe). Schreibe dann 80–110 Wörter: Nenne drei Lieblingslebensmittel, zwei Lebensmittel, die du selten isst, und ein Gericht, das du gern zubereitest. Es gibt keine richtige Rangfolge."
+   "promptHelp": "Ordne zwölf Lebensmittel danach, wie gern du sie magst: mela, pera, pane, riso, pasta, ceci, carote, patate, yogurt, formaggio, pesce, uova. Schreibe dann 80–110 Wörter: Nenne drei Lieblingslebensmittel, zwei Lebensmittel, die du selten isst, und ein Gericht, das du gern zubereitest. Es gibt keine richtige Rangfolge."
   }
  ],
  "reviewStatus": "unchecked"

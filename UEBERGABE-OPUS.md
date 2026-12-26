@@ -2201,3 +2201,40 @@ englisch und wird niemandem angeboten (`LERN_ACTIVE`); die 58 Wortlisten rief da
 
 **Tests:** Regelgruppe `R44` und Nummernnachweis in `druck.e2e`. Nebenbei: Der dritte Teil einer geteilten Aufgabe hieß auf
 italienischen Blättern „Fortsetzung“ statt „continua“ (`hbContL`). Bildschirmfotos und Messungen: Sitzungsordner `runde44`.
+
+### 7k-b47-druck · Build 47: Druck, Runde 8 – die 20 Befunde aus runde47 und die Beobachtungen a–g (26.12.2026)
+
+**Das deutsche Blatt steht für sich (D47-01, D47-02).** Auf dem deutschen Blatt wird nur `promptHelp` gedruckt. Darum gehört in
+`promptHelp` alles, was man zum Lösen braucht und was nicht schon im Aufgabenkörper steht: Ausgangssatz, Situation, Felder, Beispiel,
+Wortliste, „Parole utili“. Diese Zeilen stehen auf Italienisch unter der deutschen Anweisung, je in eigener Zeile (in den
+txt-Quellen als `\n`, `werkzeuge/grammatik.py` macht daraus einen Umbruch). Der Vertrag erlaubt dafür 1500 statt 500 Zeichen.
+Gedruckt werden sie in normaler Schrift und mit `lang="it"` (`zeilen` in `hbHead`). In der App steht die italienische Anweisung
+daneben; `hilfeDaneben(q)` (views.js) lässt dort die Zeilen weg, die wörtlich auch in ihr stehen.
+
+**Dauerhafte Prüfung über den ganzen Bestand** (`portal/tests/fixtures/druck-inhalt.js`, läuft in jedem druck.e2e ohne `FALL`/`CASES`,
+mit `ALLE=1` auch mit Seitenaufteilung): Jedes Textstück der Daten steht auf dem fertigen Blatt und in Word, deutsch und
+italienisch. Zitate, die der deutsche Auftrag nur übersetzt, stehen von Hand geprüft in `UEBERSETZT`. Schlägt die Prüfung bei einer
+neuen Übung an, gehört die Vorgabe in `promptHelp`; nur eine echte Übersetzung kommt in die Liste. `inhaltDaten` prüft außerdem
+Anrede/Gruß/Sprecherwechsel in eigener Zeile, „tra parentesi“ und „riquadro“ gegen die Darstellung, Verweise auf nicht gedruckte
+Texte und Punkte = Raster.
+
+**Briefe und Dialoge (e, D47-03).** Anrede, Text, Gruß und Name bzw. jeder Sprecher stehen in den Daten in eigenen Zeilen. In
+`reading.text` trennt eine Leerzeile die Teile (einzelne Umbrüche werden dort nur bei langen Zeilen zu Absätzen). Lücken-Ids und ihre
+Folge, Nummern und Wertung sind gleich geblieben (alter gegen neuer Bestand verglichen). Bewusst unverändert: literarische
+Originale (b1b2-038, -083, -143, -149) und kurze Übungszeilen „– Frage? – Antwort“.
+
+**Punkte (g, D47-13).** Hat die Erklärung ein Raster „(0–6) … (0–10)“, gilt dessen Summe (`hbRaster`), auch vor `points`. Sonst
+bleibt „20 Wörter = 1 Punkt“.
+
+**Schreiblinien (c, D47-06, D47-09, D47-10).** `td.blank::after` mit echtem Rand, 0,4 pt in `--p-line`, wie `.hb-line`; keine Farbverläufe
+mehr. Ab drei Spalten hat der Wortschatztest eine Haarlinie je Zeile. In Word stehen Linie, Höhe und Spaltenbreite direkt am Element,
+weil Textprogramme sie aus Klassen und `colgroup` nicht verlässlich lesen.
+
+**Test (b).** Rechts oben „Test · / n“, n = Zahl der Wörter, auch in Word; nicht auf Wortliste und Lösungsblatt. Der Schalter „Punkte je
+Aufgabe“ gilt dort nicht, weil es ihn im Wortschatz-Dialog nicht gibt.
+
+**Kleineres.** Nummern bei Fortsetzung und „La tua risposta“ gleich (a). „…“ statt „….“, kein Umbruch in „nato/-a“ (f). Gleicher
+Anfang im Auftrag wird nur gekürzt, wenn der Rest neu ist (D47-04). Musterlösung ohne einzelnen Schlusssatz auf der Folgeseite
+(D47-08). Schlüssel mit mindestens 6 mm bis zu den Punkten (D47-11). „(parte 1/2)“ nicht im CILS-Heft (D47-17). 3.1/3.2 hängend
+(D47-18). Titel in Mappen nicht doppelt (D47-19). Word: Schrift der Gestaltung statt Georgia (D47-05), „Inhalt · im Abitur 40 %“ (D47-20).
+Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.

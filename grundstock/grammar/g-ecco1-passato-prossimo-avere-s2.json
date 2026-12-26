@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Scrivi il verbo al presente o al passato prossimo. Guarda le parole del tempo.",
-   "promptHelp": "Setze die Verben im Präsens oder im passato prossimo ein.",
+   "promptHelp": "Setze die Verben im Präsens oder im passato prossimo ein. Achte auf die Zeitangaben.",
    "explanation": "di solito, ogni giorno, adesso → presente · ieri, scorso → passato prossimo.",
    "explanationHelp": "di solito, ogni giorno, adesso → Präsens · ieri, sabato scorso, l’anno scorso → passato prossimo.",
    "type": "gap_fill",

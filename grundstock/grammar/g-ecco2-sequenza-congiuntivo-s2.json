@@ -51,7 +51,7 @@
    "prompt": "Indicativo, congiuntivo presente o congiuntivo passato? Metti il verbo nella forma giusta.",
    "promptHelp": "Indikativ, congiuntivo presente oder congiuntivo passato? Setze das Verb in die richtige Form.",
    "type": "gap_fill",
-   "text": "Ciao Marta, so che ieri (rimanere, tu) [[g1]] a casa con la febbre.\nMi dispiace che tu non (vedere) [[g2]] il nostro concerto.\nPenso che ieri (essere) [[g3]] una serata speciale.\nSecondo me Davide (essere) [[g4]] il più bravo del gruppo, benché (avere) [[g5]] solo quattordici anni.\nÈ chiaro che adesso tutti (volere) [[g6]] un altro concerto.\nSpero che sabato prossimo tu (stare) [[g7]] meglio e che (venire) [[g8]] a sentirci.\nCredo che Luca (mettere) [[g9]] il video online ieri sera.\nTi mando subito il link affinché tu (potere) [[g10]] ascoltare almeno una canzone. Un abbraccio, Chiara",
+   "text": "Ciao Marta,\nso che ieri (rimanere, tu) [[g1]] a casa con la febbre.\nMi dispiace che tu non (vedere) [[g2]] il nostro concerto.\nPenso che ieri (essere) [[g3]] una serata speciale.\nSecondo me Davide (essere) [[g4]] il più bravo del gruppo, benché (avere) [[g5]] solo quattordici anni.\nÈ chiaro che adesso tutti (volere) [[g6]] un altro concerto.\nSpero che sabato prossimo tu (stare) [[g7]] meglio e che (venire) [[g8]] a sentirci.\nCredo che Luca (mettere) [[g9]] il video online ieri sera.\nTi mando subito il link affinché tu (potere) [[g10]] ascoltare almeno una canzone.\nUn abbraccio,\nChiara",
    "gaps": [
     {
      "id": "g1",

@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Rispondi di no con nessuno o niente.",
-   "promptHelp": "Antworte verneinend.",
+   "promptHelp": "Antworte verneinend mit nessuno oder niente.",
    "type": "sentence_completion",
    "items": [
     {

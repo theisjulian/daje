@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Quando esci con gli amici? Che cosa bevete? Scrivi 4 frasi con uscire e bere.",
-   "promptHelp": "Wann gehst du mit Freunden aus? Was trinkt ihr? Schreibe 4 Sätze.",
+   "promptHelp": "Wann gehst du mit Freunden aus? Was trinkt ihr? Schreibe 4 Sätze mit uscire und bere.",
    "type": "open_answer",
    "modelAnswer": "Il sabato esco con i miei amici. Usciamo alle cinque. Di solito beviamo un succo in piazza. Mia sorella esce poco.",
    "lines": 4

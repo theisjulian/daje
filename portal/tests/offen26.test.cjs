@@ -93,7 +93,7 @@ const read = f => fs.readFileSync(path.join(dist, f), 'utf8');
   // Build 33 (Druck): das alte Druckblatt printBody war toter Code und ist entfernt; gedruckt wird über hoerblatt.js (gapHTML, s. u.)
   ok(!/function printBody\(/.test(V), 'views: kein totes Druckblatt printBody mehr');
   ok(/const html = gapHTML\(q\.text, id =>/.test(read('hoerblatt.js')) && !/esc\(q\.text\.slice/.test(read('hoerblatt.js')), 'hoerblatt: Lückentext über gapHTML');
-  ok(/<div class="q-prompt" lang="de">\$\{rich\(q\.promptHelp\)\}/.test(V), 'views: deutsche Anweisung zuerst mit rich');
+  ok(/<div class="q-prompt" lang="de">\$\{rich\(hilfeDaneben\(q\)\)\}/.test(V), 'views: deutsche Anweisung zuerst mit rich');
   ok(/<li>\$\{rich\(i\)\}<\/li>/.test(V), 'views: Unterrichtsnotizen mit rich');
   // Build 33: toter Druckweg in portal.js entfernt; Aufträge im Druck über hbHead mit rich (hoerblatt.js)
   ok(!/function printTeaching\(/.test(read('portal.js')) && /rich\(/.test(read('hoerblatt.js')), 'portal: kein toter Druckweg, Druck mit rich');

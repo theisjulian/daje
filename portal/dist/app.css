@@ -17793,9 +17793,6 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
   text-transform: uppercase;
   color: var(--p-ink2);
 }
-#teaching-print#teaching-print .paper .hb-qh-cont .n {
-  color: var(--p-ink2);
-}
 /* P4-23: gleicher Auftrag in Teilaufgaben nur einmal – die Teilaufgabe zeigt Buchstabe und Inhalt */
 #teaching-print#teaching-print .paper .hb-qh.same {
   min-height: 0;
@@ -17844,10 +17841,6 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
 #teaching-print#teaching-print .paper table.hb-tbl td.blank {
   min-width: 0;
   border-bottom: 0;
-  background: linear-gradient(var(--p-ink), var(--p-ink)) left bottom / calc(100% - 4mm) 0.5pt no-repeat;
-}
-#teaching-print#teaching-print .paper table.hb-tbl td.blank:last-child {
-  background-size: 100% 0.5pt;
 }
 #teaching-print#teaching-print .paper table.hb-tbl td:not(.blank) {
   border-bottom: 0;
@@ -17869,7 +17862,6 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
 }
 #teaching-print#teaching-print .paper table.doc-table td.blank {
   border-bottom: 0;
-  background: linear-gradient(var(--p-ink), var(--p-ink)) left bottom / calc(100% - 3mm) 0.5pt no-repeat;
 }
 #teaching-print#teaching-print .paper table.doc-table tr:has(td.blank) td {
   vertical-align: bottom;
@@ -17877,9 +17869,6 @@ html.is-beamer .tbl-wrap { overflow-x: visible; }
 /* P4-07: Testfassung – nur die Schreiblinie (schwarz) je Zeile, keine zweite graue Linie darunter */
 #teaching-print#teaching-print .paper table.doc-table.doc-test td {
   border-bottom: 0;
-}
-#teaching-print#teaching-print .paper table.doc-table.doc-test td.blank {
-  background-size: 100% 0.5pt;
 }
 /* P4-02: Die Silbentrennung für Italienisch in Chrome (Windows/Linux: Trennmuster hyph-it) trennt falsch („ent-rato“,
    „bigli-etto“). Italienische Texte stehen im Flattersatz und brauchen keine Trennung – lieber ganze Wörter. */
@@ -18755,11 +18744,6 @@ html.is-beamer .l-tasks > .bm-titel { white-space: nowrap; overflow: hidden; tex
 #teaching-print#teaching-print .paper table.hb-grid.weit th:not(:first-child) {
   width: 26mm;
 }
-/* 19: Wortschatztest – die Schreiblinie endet 4 mm vor dem deutschen Text (in der letzten Spalte am Rand) */
-#teaching-print#teaching-print .paper table.doc-table.doc-test td.blank:not(:last-child) {
-  background-size: calc(100% - 4mm) 0.5pt;
-  background-position: left bottom;
-}
 /* 18: gezeichnete Zeichen – tiefgestellte Ziffer (nie unter 8 pt), Punkt über dem E */
 #teaching-print#teaching-print .paper .pz-tief {
   font-size: max(8pt, 0.74em);
@@ -18780,4 +18764,49 @@ html.is-beamer .l-tasks > .bm-titel { white-space: nowrap; overflow: hidden; tex
   border-radius: 50%;
   border: 0.065em solid currentColor;
   box-sizing: border-box;
+}
+/* ===== Build 47 · Druck Runde 8 (7k-b47-druck) ===== */
+/* c / D47-06: Schreiblinien im Wortschatztest und in Ausfülltabellen wie .hb-line: echte Linie, gleiche Farbe und Stärke. Sie
+   endet 4 mm vor der nächsten Spalte (in der letzten Spalte am Rand). */
+#teaching-print#teaching-print .paper :is(table.hb-tbl, table.doc-table) td.blank {
+  position: relative;
+}
+#teaching-print#teaching-print .paper :is(table.hb-tbl, table.doc-table) td.blank::after {
+  content: '';
+  position: absolute;
+  right: 4mm;
+  bottom: 0;
+  left: 0;
+  border-bottom: 0.4pt solid var(--p-line);
+}
+#teaching-print#teaching-print .paper :is(table.hb-tbl, table.doc-table) td.blank:last-child::after {
+  right: 0;
+}
+/* D47-10: Text neben Schreibzellen klebt nie an der Linie darüber */
+#teaching-print#teaching-print .paper table.hb-tbl td {
+  padding-top: 1mm;
+}
+/* D47-09: Test mit Erklärung und Beispiel – Haarlinie je Zeile und Luft oben, damit jede Erklärung zu ihrem Wort gehört */
+#teaching-print#teaching-print .paper table.doc-table.doc-test:has(th:nth-child(3)) tr:not(.doc-sec) td {
+  padding-top: 1mm;
+}
+#teaching-print#teaching-print .paper table.doc-table.doc-test:has(th:nth-child(3)) tr:not(.doc-sec) td:not(.blank) {
+  border-bottom: 0.4pt solid var(--p-hair);
+}
+/* b: Gesamtpunkte im Kopf des Tests („Test · / 20“) */
+#teaching-print#teaching-print .paper .doc-ges {
+  font-weight: 400;
+  color: var(--p-ink2);
+}
+/* D47-11: Schlüssel – mindestens 6 mm zwischen der letzten Antwort und den Punkten */
+#teaching-print#teaching-print .paper .hb-keylist > li.hb-kq {
+  padding-right: 21mm;
+}
+/* D47-01/02: Ausgangssatz, Felder und Parole utili unter dem deutschen Auftrag – Vorgabe, nicht Anweisung: normale Schrift */
+#teaching-print#teaching-print .paper .hb-p[lang='de'] > span[lang]:not([lang='de']) {
+  font-weight: 400;
+}
+/* Mit Haarlinien je Zeile: Schreiblinie genau auf deren Höhe, sonst entsteht an der Spaltengrenze eine Stufe */
+#teaching-print#teaching-print .paper table.doc-table.doc-test:has(th:nth-child(3)) td.blank::after {
+  bottom: -0.4pt;
 }

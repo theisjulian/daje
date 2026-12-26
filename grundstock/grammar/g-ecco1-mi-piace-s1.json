@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Che cosa ti piace e che cosa no? Scrivi due frasi per ogni forma: mi piace, mi piacciono, non mi piace, non mi piacciono.",
-   "promptHelp": "Was magst du, was nicht? Schreibe je zwei Sätze.",
+   "promptHelp": "Was magst du, was nicht? Schreibe zu jeder Form zwei Sätze: mi piace, mi piacciono, non mi piace, non mi piacciono.",
    "type": "open_answer",
    "modelAnswer": "Mi piace la musica. Mi piace ballare. Mi piacciono i film italiani. Mi piacciono gli animali. Non mi piace il calcio. Non mi piacciono i compiti.",
    "lines": 6

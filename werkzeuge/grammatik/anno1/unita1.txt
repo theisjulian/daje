@@ -125,7 +125,8 @@ Mio fratello vuole vedere [lo] stadio della Juventus.
 [L’]amica di mia madre abita in via Garibaldi.
 [La] via è lunga e c’è [il] tram.
 Domani prendiamo [lo] zaino e andiamo al parco.
-Un abbraccio, Sara
+Un abbraccio,
+Sara
 ! fiume, ponte, museo, tram → il · stadio, zaino → lo · piazza, via → la · attrazione, amica → l’. || fiume, ponte, museo, tram → il · stadio, zaino → lo · piazza, via → la · attrazione, amica → l’.
 
 %übung mittel | Maschile o femminile? Con l’articolo
@@ -342,7 +343,8 @@ loro | [cercano] | [giocano] | [mangiano]
 
 %übung schwer | Un messaggio con errori
 ?fehler | Tim ha fatto otto errori. Correggi i verbi. || Tim hat acht Fehler gemacht. Korrigiere die Verben.
-Ciao Giulia, io [abita=>abito] ad Amburgo.
+Ciao Giulia,
+io [abita=>abito] ad Amburgo.
 Mio padre [lavoro=>lavora] in un ospedale.
 Io e mio fratello [giocano=>giochiamo] a calcio.
 Tu [studia=>studi] tedesco a scuola?
@@ -499,7 +501,8 @@ Zeilen: 4
 
 %übung schwer | essere o stare nel testo
 ?luecke | Leggi la mail e scrivi la forma giusta di essere o stare. || Lies die Mail und setze die richtige Form von essere oder stare ein.
-Ciao Lena, io [sono] Marta e [sono] di Torino.
+Ciao Lena,
+io [sono] Marta e [sono] di Torino.
 Oggi non [sto] bene, ho mal di testa.
 Mio fratello Paolo [è] molto simpatico.
 Lui [sta] bene, ma [è] stanco.
@@ -916,7 +919,7 @@ Lei (giocare) [gioca] a pallavolo.
 ! non va prima del verbo: Marta non abita a Milano. Attenzione: Marta abita a Torino, ma è di Napoli. || non steht vor dem Verb: Marta non abita a Milano. Achtung: Marta wohnt in Turin, kommt aber aus Neapel.
 
 %übung schwer | Rispondi e correggi
-?ergaenzen | Rispondi e correggi, come nell’esempio: Abiti a Milano? (Torino) – No, non abito a Milano. Abito a Torino. || Antworte und korrigiere wie im Beispiel.
+?ergaenzen | Rispondi e correggi, come nell’esempio: Abiti a Milano? (Torino) – No, non abito a Milano. Abito a Torino. || Antworte und korrigiere wie im Beispiel: Abiti a Milano? (Torino) – No, non abito a Milano. Abito a Torino.
 Come stai? Stai male? (bene) | No, non sto male. Sto bene | No, non sto male. Sto bene.
 Abitate a Milano? (Torino) | No, non abitiamo a Milano. Abitiamo a Torino | No, non abitiamo a Milano. Abitiamo a Torino.
 Ti chiami Marco? (Filippo) | No, non mi chiamo Marco. Mi chiamo Filippo | No, non mi chiamo Marco. Mi chiamo Filippo.
@@ -1065,7 +1068,8 @@ C’è … (università) | un’università | C’è un’università.
 %übung schwer | Che cosa c’è nel tuo quartiere?
 #pruefstand unchecked
 ?frei | Scrivi un messaggio a un amico italiano (40–60 parole): che cosa c’è nel tuo quartiere? Che cosa non c’è? Usa un, uno, una e un’. || Schreib einem italienischen Freund eine Nachricht (40–60 Wörter): Was gibt es in deinem Viertel? Was gibt es nicht? Verwende un, uno, una und un’.
-Ciao Marco! Nel mio quartiere c’è un parco con un piccolo lago. C’è una scuola, un’edicola e uno stadio. Vicino a casa mia c’è un bar e c’è anche una pizzeria. Non c’è un ospedale, ma c’è una farmacia. E nel tuo quartiere che cosa c’è? C’è uno zoo?
+Ciao Marco!
+Nel mio quartiere c’è un parco con un piccolo lago. C’è una scuola, un’edicola e uno stadio. Vicino a casa mia c’è un bar e c’è anche una pizzeria. Non c’è un ospedale, ma c’è una farmacia. E nel tuo quartiere che cosa c’è? C’è uno zoo?
 Zeilen: 5
 ! Controlla: (1) **Contenuto:** almeno sei luoghi, anche una cosa che non c’è. (2) **Articolo:** uno davanti a s + consonante e z (uno stadio, uno zoo), un’ davanti a vocale femminile (un’edicola). (3) **Lingua:** c’è + singolare. || Prüfe selbst: (1) **Inhalt:** mindestens sechs Orte, auch etwas, das es nicht gibt. (2) **Artikel:** uno vor s + Konsonant und z (uno stadio, uno zoo), un’ vor weiblichem Vokal (un’edicola). (3) **Sprache:** c’è + Singular.
 
@@ -1343,7 +1347,9 @@ loro | [parlano] | [leggono] | [scrivono]
 %übung schwer | Un messaggio a Giulia: la mia mattina
 #pruefstand unchecked
 ?frei | Scrivi un messaggio a Giulia (40–60 parole): come vai a scuola, che cosa leggi o scrivi, che cosa vedi dalla finestra della classe? Usa almeno cinque verbi in -ere (prendere, leggere, scrivere, vedere, rispondere …). || Schreib Giulia eine Nachricht (40–60 Wörter): Wie kommst du zur Schule, was liest oder schreibst du, was siehst du aus dem Klassenfenster? Verwende mindestens fünf Verben auf -ere (prendere, leggere, scrivere, vedere, rispondere …).
-Ciao Giulia! La mattina prendo l’autobus alle sette e mezza. Sull’autobus leggo un libro o scrivo messaggi. Dalla finestra della mia classe vedo un parco e un fiume. Il pomeriggio mio fratello e io prendiamo la bici. E tu? Prendi l’autobus anche tu? Che cosa leggi in questi giorni? Rispondi presto!
+Ciao Giulia!
+La mattina prendo l’autobus alle sette e mezza. Sull’autobus leggo un libro o scrivo messaggi. Dalla finestra della mia classe vedo un parco e un fiume. Il pomeriggio mio fratello e io prendiamo la bici. E tu? Prendi l’autobus anche tu? Che cosa leggi in questi giorni?
+Rispondi presto!
 Zeilen: 5
 ! Controlla: (1) **Contenuto:** come vai a scuola, che cosa fai sull’autobus o in classe, una domanda a Giulia. (2) **Verbi in -ere:** almeno cinque, con la desinenza giusta (io prendo, tu leggi, noi prendiamo). (3) **Lingua:** articoli giusti (l’autobus, la bici). || Prüfe selbst: (1) **Inhalt:** wie du zur Schule kommst, was du im Bus oder in der Klasse machst, eine Frage an Giulia. (2) **Verben auf -ere:** mindestens fünf, mit der richtigen Endung (io prendo, tu leggi, noi prendiamo). (3) **Sprache:** richtige Artikel (l’autobus, la bici).
 

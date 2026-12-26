@@ -52,7 +52,7 @@
    "explanation": "mia madre, mio cugino, tua sorella: senza articolo. Ma il pronome: la mia.",
    "explanationHelp": "mia madre, mio cugino, tua sorella: ohne Artikel. Aber das Pronomen: la mia.",
    "type": "gap_fill",
-   "text": "Ciao Davide, come va (tu) [[g1]] stage?\n(io) [[g2]] è cominciato lunedì.\n(io) [[g3]] madre dice che è un’esperienza importante.\nLavoro con (io) [[g4]] cugino Paolo: (noi) [[g5]] capo è molto gentile.\nPaolo ha già (lui) [[g6]] scrivania; (io) [[g7]] arriva domani.\nI colleghi mangiano in mensa con (loro) [[g8]] amici.\nE (voi) [[g9]] colleghi come sono? (noi) [[g10]] sono simpatici.\n(tu) [[g11]] sorella lavora ancora in farmacia? (io) [[g12]] ha cambiato lavoro.\nA presto, Matteo",
+   "text": "Ciao Davide,\ncome va (tu) [[g1]] stage?\n(io) [[g2]] è cominciato lunedì.\n(io) [[g3]] madre dice che è un’esperienza importante.\nLavoro con (io) [[g4]] cugino Paolo: (noi) [[g5]] capo è molto gentile.\nPaolo ha già (lui) [[g6]] scrivania; (io) [[g7]] arriva domani.\nI colleghi mangiano in mensa con (loro) [[g8]] amici.\nE (voi) [[g9]] colleghi come sono? (noi) [[g10]] sono simpatici.\n(tu) [[g11]] sorella lavora ancora in farmacia? (io) [[g12]] ha cambiato lavoro.\nA presto,\nMatteo",
    "gaps": [
     {
      "id": "g1",

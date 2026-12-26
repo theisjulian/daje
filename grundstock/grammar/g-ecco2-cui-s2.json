@@ -52,7 +52,7 @@
    "explanation": "che = soggetto o oggetto diretto (la foto che mi piace, gli amici che venivano). Con una preposizione: cui.",
    "explanationHelp": "che = Subjekt oder direktes Objekt. Mit Präposition: cui.",
    "type": "gap_fill",
-   "text": "Cara Giulia, ieri ho trovato una scatola [[g1]] c’erano molte vecchie foto.\nC’è una foto [[g2]] mi piace molto: è del giorno [[g3]] ho conosciuto il nonno.\nLui era il ragazzo [[g4]] tutte le mie amiche volevano ballare.\nIo invece ero la ragazza [[g5]] lui scriveva lettere lunghissime.\nIl paese [[g6]] veniva la sua famiglia era molto lontano.\nGli amici [[g7]] venivano a trovarci la domenica portavano sempre un dolce.\nNon avevamo la macchina: è il motivo [[g8]] andavamo dappertutto a piedi.\nSono ricordi [[g9]] parlo sempre volentieri.\nE tu, cara Giulia, sei la nipote [[g10]] posso sempre contare!",
+   "text": "Cara Giulia,\nieri ho trovato una scatola [[g1]] c’erano molte vecchie foto.\nC’è una foto [[g2]] mi piace molto: è del giorno [[g3]] ho conosciuto il nonno.\nLui era il ragazzo [[g4]] tutte le mie amiche volevano ballare.\nIo invece ero la ragazza [[g5]] lui scriveva lettere lunghissime.\nIl paese [[g6]] veniva la sua famiglia era molto lontano.\nGli amici [[g7]] venivano a trovarci la domenica portavano sempre un dolce.\nNon avevamo la macchina: è il motivo [[g8]] andavamo dappertutto a piedi.\nSono ricordi [[g9]] parlo sempre volentieri.\nE tu, cara Giulia, sei la nipote [[g10]] posso sempre contare!",
    "gaps": [
     {
      "id": "g1",

@@ -47,7 +47,7 @@
   {
    "id": "q1",
    "prompt": "Riscrivi in forma implicita e metti le parti in ordine. «Benché fossero molto stanchi, i ragazzi hanno finito il progetto.»",
-   "promptHelp": "Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.",
+   "promptHelp": "Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.\n«Benché fossero molto stanchi, i ragazzi hanno finito il progetto.»",
    "type": "ordering",
    "items": [
     {
@@ -71,7 +71,7 @@
   {
    "id": "q2",
    "prompt": "Riscrivi in forma implicita e metti le parti in ordine. «Poiché l’ho già visto, non voglio rivedere quel film.»",
-   "promptHelp": "Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.",
+   "promptHelp": "Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.\n«Poiché l’ho già visto, non voglio rivedere quel film.»",
    "type": "ordering",
    "items": [
     {
@@ -95,7 +95,7 @@
   {
    "id": "q3",
    "prompt": "Riscrivi in forma implicita e metti le parti in ordine. «Dopo che la partita era finita, i tifosi sono tornati a casa.»",
-   "promptHelp": "Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.",
+   "promptHelp": "Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.\n«Dopo che la partita era finita, i tifosi sono tornati a casa.»",
    "type": "ordering",
    "items": [
     {
@@ -119,7 +119,7 @@
   {
    "id": "q4",
    "prompt": "Riscrivi in forma implicita e metti le parti in ordine. «Una lingua straniera si impara meglio se la si parla ogni giorno.»",
-   "promptHelp": "Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.",
+   "promptHelp": "Schreibe in impliziter Form (Gerundium oder Partizip) um und bringe die Teile in die richtige Reihenfolge.\n«Una lingua straniera si impara meglio se la si parla ogni giorno.»",
    "type": "ordering",
    "items": [
     {

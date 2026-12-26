@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Rispondi e correggi, come nell’esempio: Abiti a Milano? (Torino) – No, non abito a Milano. Abito a Torino.",
-   "promptHelp": "Antworte und korrigiere wie im Beispiel.",
+   "promptHelp": "Antworte und korrigiere wie im Beispiel: Abiti a Milano? (Torino) – No, non abito a Milano. Abito a Torino.",
    "explanation": "Rispondi con io (domanda con tu) o con noi (domanda con voi).",
    "explanationHelp": "Antworte mit io (Frage mit tu) oder mit noi (Frage mit voi).",
    "type": "sentence_completion",

@@ -109,7 +109,8 @@ Sapevo che voi [avrete=>avreste] vinto il premio.
 
 %übung schwer | Una mail a Marta
 ?luecke | Condizionale presente o composto? Completa la mail di Elena. || Condizionale presente oder composto? Ergänze Elenas Mail.
-Cara Marta, ti scrivo dopo la giornata ecologica della scuola.
+Cara Marta,
+ti scrivo dopo la giornata ecologica della scuola.
 Sabato mattina (volere, io) [avrei voluto] dormire fino a tardi, e invece alle otto ero già al parco!
 All’inizio pensavo che (essere) [sarebbe stata] una giornata noiosa.
 Il prof aveva detto che (venire) [sarebbero venute] venti persone: ne sono arrivate cinquanta!
@@ -119,7 +120,8 @@ Tu (divertirsi) [ti saresti divertita] un sacco.
 Adesso (volere, io) [vorrei] organizzare un’altra giornata a maggio.
 La prossima volta (dovere, noi) [dovremmo] invitare anche i vicini.
 (venire, tu) [Verresti] con me?
-Un abbraccio, Elena
+Un abbraccio,
+Elena
 ! Passato (sabato, all’inizio) → condizionale composto; presente e futuro (adesso, la prossima volta) → condizionale presente. || Vergangenheit → composto; Gegenwart und Zukunft → presente.
 
 %übung schwer | Con il senno di poi
@@ -341,22 +343,22 @@ Luca e Paolo sono partiti tardi, quindi hanno trovato traffico. → Se Luca e Pa
 ! Realtà: non ho studiato → ipotesi: se avessi studiato. Realtà: ho perso l’autobus → ipotesi: se non avessi perso l’autobus. Attenzione alla negazione! || Wirklichkeit: non ho studiato → Annahme: se avessi studiato. Wirklichkeit: ho perso l’autobus → Annahme: se non avessi perso l’autobus. Achte auf die Verneinung!
 
 %übung mittel | Costruisci la frase
-?ordnen | Metti le parti in ordine. Realtà: non sapevo della festa, quindi non ho portato una torta. || Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.
+?ordnen | Metti le parti in ordine. Realtà: non sapevo della festa, quindi non ho portato una torta. || Bilde die Annahme und bringe die Teile in die richtige Reihenfolge.\nRealtà: non sapevo della festa, quindi non ho portato una torta.
 Se avessi
 saputo della festa,
 avrei portato
 una torta.
-?ordnen | Metti le parti in ordine. Realtà: Sara è partita tardi, quindi ha perso il treno. || Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.
+?ordnen | Metti le parti in ordine. Realtà: Sara è partita tardi, quindi ha perso il treno. || Bilde die Annahme und bringe die Teile in die richtige Reihenfolge.\nRealtà: Sara è partita tardi, quindi ha perso il treno.
 Se Sara
 fosse partita prima,
 non avrebbe
 perso il treno.
-?ordnen | Metti le parti in ordine. Realtà: avete dimenticato le chiavi, quindi non siamo entrati subito. || Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.
+?ordnen | Metti le parti in ordine. Realtà: avete dimenticato le chiavi, quindi non siamo entrati subito. || Bilde die Annahme und bringe die Teile in die richtige Reihenfolge.\nRealtà: avete dimenticato le chiavi, quindi non siamo entrati subito.
 Se non aveste
 dimenticato le chiavi,
 saremmo
 entrati subito.
-?ordnen | Metti le parti in ordine. Realtà: non ci hanno chiesto aiuto, quindi non li abbiamo aiutati. || Bringe die Teile in die richtige Reihenfolge. Die Wirklichkeit steht auf Italienisch dabei – bilde die Annahme.
+?ordnen | Metti le parti in ordine. Realtà: non ci hanno chiesto aiuto, quindi non li abbiamo aiutati. || Bilde die Annahme und bringe die Teile in die richtige Reihenfolge.\nRealtà: non ci hanno chiesto aiuto, quindi non li abbiamo aiutati.
 Se ci avessero
 chiesto aiuto,
 li avremmo

@@ -271,7 +271,9 @@ function bestandPruefen() {
       if (!z || !hbPoints(q, x)) return; // Teil B in Prozent, Kolloquium: ohne Punkte je Aufgabe
       schreiben++;
       const m = ((z.min || z.max) + (z.max || z.min)) / 2, p = hbPoints(q, x);
-      if (p !== Math.min(10, Math.max(2, Math.round(m / 20)))) F.push(`${x.id}: ${m} Wörter, ${p} Punkte`);
+      // Build 47 (D47-13): Hat die Lösung ein Raster „(0–6) … (0–10)“, gilt seine Summe, sonst 20 Wörter = 1 Punkt
+      const raster = [...String(q.explanation || '').matchAll(/\(0–(\d+)\)/g)].reduce((s, z) => s + +z[1], 0);
+      if (p !== (raster || Math.min(10, Math.max(2, Math.round(m / 20))))) F.push(`${x.id}: ${m} Wörter, ${p} Punkte`);
     }
   }));
   return { fehler: F, text: `${xs.length} Pakete, ${kasten} Wortkästen, ${schreiben} Schreibaufgaben mit Textlänge, ${F.length} Fehler` };

@@ -52,7 +52,7 @@
    "explanation": "che ha sempre un nome davanti (l’albergo che, le foto che, i panini che); quello che no.",
    "explanationHelp": "che hat immer ein Nomen vor sich (l’albergo che, le foto che, i panini che); quello che nicht.",
    "type": "gap_fill",
-   "text": "Cari mamma e papà, Roma è fantastica! [[g1]] mi piace di più è il centro storico.\nL’albergo [[g2]] ha scelto la scuola è piccolo, ma pulito.\nLa guida è bravissima: capisco quasi tutto [[g3]] dice.\nIeri abbiamo visto il Colosseo. E [[g4]] ha detto Matteo davanti al Colosseo? «Sembra un film!»\nLe foto [[g5]] ho fatto sono più di duecento!\nNon tutto è perfetto: [[g6]] non mi piace è il traffico.\nAnche i panini [[g7]] vendono vicino ai monumenti sono carissimi.\nStasera possiamo fare [[g8]] vogliamo: la prof ci lascia due ore libere.\nE voi, [[g9]] fate senza di me?\nQuando torno vi racconto tutto [[g10]] ho visto. Un abbraccio, Giulia",
+   "text": "Cari mamma e papà,\nRoma è fantastica! [[g1]] mi piace di più è il centro storico.\nL’albergo [[g2]] ha scelto la scuola è piccolo, ma pulito.\nLa guida è bravissima: capisco quasi tutto [[g3]] dice.\nIeri abbiamo visto il Colosseo. E [[g4]] ha detto Matteo davanti al Colosseo? «Sembra un film!»\nLe foto [[g5]] ho fatto sono più di duecento!\nNon tutto è perfetto: [[g6]] non mi piace è il traffico.\nAnche i panini [[g7]] vendono vicino ai monumenti sono carissimi.\nStasera possiamo fare [[g8]] vogliamo: la prof ci lascia due ore libere.\nE voi, [[g9]] fate senza di me?\nQuando torno vi racconto tutto [[g10]] ho visto.\nUn abbraccio,\nGiulia",
    "gaps": [
     {
      "id": "g1",

@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** almeno sei cose e il posto dove sono. (2) **Preposizioni articolate:** su + il = sul, in + lo = nello, di + la = della, a + la = alla. (3) **Lingua:** è + singolare, sono + plurale.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge und wo sie sind. (2) **Präposition + Artikel:** su + il = sul, in + lo = nello, di + la = della, a + la = alla. (3) **Sprache:** è + Singular, sono + Plural.",
    "type": "open_answer",
-   "modelAnswer": "Mamma, la mia camera è un disastro! Le scarpe sono sotto il letto, i libri sono sul pavimento e la giacca è sulla sedia. Nel cassetto della scrivania ci sono i biscotti. Il gatto dorme nell’armadio, tra i miei vestiti. Il telefono è nello zaino, vicino alla porta. E le chiavi? Sono sul tavolo della cucina!",
+   "modelAnswer": "Mamma,\nla mia camera è un disastro! Le scarpe sono sotto il letto, i libri sono sul pavimento e la giacca è sulla sedia. Nel cassetto della scrivania ci sono i biscotti. Il gatto dorme nell’armadio, tra i miei vestiti. Il telefono è nello zaino, vicino alla porta. E le chiavi? Sono sul tavolo della cucina!",
    "lines": 5
   }
  ],

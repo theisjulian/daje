@@ -767,7 +767,7 @@ if (typeof document !== 'undefined') {
             const one = x.questions.length === 1;
             // Build 32 · Druck: Aufgabe als eigene Einheit der Seitenaufteilung (wie im Arbeitsblatt)
             const pts = hbPtsHTML(hbPoints(q, x));
-            return `<li class="hb-q cs-q${one ? ' one' : ''}" lang="it" data-no="${nr}"><div class="hb-qh g${pts ? ' has-pts' : ''}"><b class="n">${nr}</b><div class="hb-p">${p ? rich(p) : ''}</div>${pts}</div>${hbBody(q, t, !!sol)}</li>`;
+            return `<li class="hb-q cs-q${one ? ' one' : ''}" lang="it" data-no="${nr}"><div class="hb-qh g${pts ? ' has-pts' : ''}"><b class="n">${nr}</b><div class="hb-p">${p ? rich(druckAuftrag(p)) : ''}</div>${pts}</div>${hbBody(q, t, !!sol)}</li>`;
           })
           .join('');
         // Build 33 · Druck (WP7): Kurz-Quelle unter dem Text, vollständige Angaben am Ende

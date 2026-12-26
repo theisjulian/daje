@@ -52,7 +52,7 @@
    "explanation": "Guarda il nome: la città → bellissima, i motorini → velocissimi. Gli avverbi (pochissimo, benissimo) non cambiano.",
    "explanationHelp": "Achte auf das Nomen: la città → bellissima, i motorini → velocissimi. Adverbien (pochissimo, benissimo) bleiben unverändert.",
    "type": "gap_fill",
-   "text": "Ciao Matteo, sono a Roma da tre giorni e la città è (bello) [[g1]].\nIeri abbiamo visitato il Colosseo: è (grande) [[g2]] e (antico) [[g3]].\nLa fila per entrare era (lungo) [[g4]], ma la guida era (simpatico) [[g5]].\nLe strade del centro sono (stretto) [[g6]] e i motorini sono (veloce) [[g7]].\nIl gelato vicino al Pantheon costa (poco) [[g8]] ed è (buono) [[g9]].\nAdesso sono (stanco) [[g10]], ma sto (bene) [[g11]]. A presto, Davide",
+   "text": "Ciao Matteo,\nsono a Roma da tre giorni e la città è (bello) [[g1]].\nIeri abbiamo visitato il Colosseo: è (grande) [[g2]] e (antico) [[g3]].\nLa fila per entrare era (lungo) [[g4]], ma la guida era (simpatico) [[g5]].\nLe strade del centro sono (stretto) [[g6]] e i motorini sono (veloce) [[g7]].\nIl gelato vicino al Pantheon costa (poco) [[g8]] ed è (buono) [[g9]].\nAdesso sono (stanco) [[g10]], ma sto (bene) [[g11]].\nA presto,\nDavide",
    "gaps": [
     {
      "id": "g1",

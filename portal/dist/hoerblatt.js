@@ -202,6 +202,11 @@ function hbHead(x, q, no, t, prompt, sol = 0) {
   }
   const pts = tb ? hbPctHTML(q) : hbPtsHTML(hbPoints(q, x));
   const noPts = !pts && hbPtsOn() && hbOral(x) ? ' no-pts' : '';
+  // Build 47 (D47-01): deutscher Auftrag mit italienischen Zeilen (Ausgangssatz, Situation, Felder, Parole utili) – diese
+  // Zeilen tragen ihre eigene Sprache (Silbentrennung, Vorlesen)
+  const ziel = deP ? new Set(String(q.prompt).split(/\n|(?<=[.!?:])\s+(?=[«\p{Lu}])/u).map(hbNormT)) : null;
+  const quelle = z => ziel.has(hbNormT(z)) || hbNormT(q.prompt).includes(hbNormT(z));
+  const zeilen = (h, satz) => (deP && (h.includes('\n') || h !== q.promptHelp) ? h.split('\n').map((z, i) => (z.trim() && (i || h !== q.promptHelp) && quelle(z) ? `<span lang="${esc(x.language)}">${satz(z)}</span>` : satz(z))).join('<br>') : satz(h));
   // Build 34 · Druck (P4-02): Auftrag in seiner Sprache (deutsch oder Zielsprache), Hinweise in der Sprache des Blatts
   const pl = deP ? 'de' : x.language;
   if (x.kind === 'grammar') {
@@ -209,7 +214,8 @@ function hbHead(x, q, no, t, prompt, sol = 0) {
     // Build 34 (P4-23): „Satz 4:“ streichen; gleicher Auftrag wie die Teilaufgabe davor → nur einmal
     if (x.questions.length > 1) p = p.replace(/^\s*(?:\*\*)?(?:Satz|Frase|Sentence|Phrase)\s+\d+(?:\*\*)?\s*:\s*/i, '');
     // Build 38 (P1-5): nur ausblenden, wenn die Aufgabe danach eigenen Inhalt hat (sonst stünde eine nackte Linie da)
-    const same = x.questions.length > 1 && p.trim() && p.trim() === hbHeadCtx.p && !['short_answer', 'open_answer'].includes(q.type);
+    // Build 47 (D47-04): auch bei einer offenen Aufgabe mit nummerierter Liste – die Liste ist ihr eigener Inhalt
+    const same = x.questions.length > 1 && p.trim() && p.trim() === hbHeadCtx.p && (!['short_answer', 'open_answer'].includes(q.type) || !!list);
     hbHeadCtx.p = p.trim();
     // Build 38 (P1-5): „Frase 2: riordina …“ → „Riordina …“ (Großbuchstabe nach dem gestrichenen Zähler)
     p = p.replace(/^(\s*(?:\*\*)?)(\p{Ll})/u, (m, a, c) => a + c.toLocaleUpperCase());
@@ -225,13 +231,19 @@ function hbHead(x, q, no, t, prompt, sol = 0) {
         b = hbSaetze(hbHeadCtx.full);
       let k = 0;
       while (k < a.length - 1 && k < b.length && a[k] === b[k]) k++;
-      if (k) p = a.slice(k).join(' ');
+      // Build 47 (D47-04): nur kürzen, wenn der Rest neu ist. Ist er es nicht (gleicher Auftrag bei einer offenen Aufgabe),
+      // blieb sonst ein Nebensatz ohne Anweisung stehen. Zeilenumbrüche im Rest bleiben erhalten.
+      if (k && a.slice(k).some(s => !b.includes(s))) {
+        let pos = 0;
+        a.slice(0, k).forEach(s => (pos = p.indexOf(s, pos) + s.length));
+        p = p.slice(pos).trim();
+      }
     }
     if (!same) hbHeadCtx.full = voll;
     hbHeadCtx.t = q.type;
     // Build 44 (6): ausgelassener bzw. gekürzter Auftrag liegt bereit – beginnt eine Seite mit dieser Teilaufgabe, setzt ihn
     // die Seitenaufteilung wieder ein (mitAuftrag in dialog.js)
-    const satz = h => (typeof promptWahlHTML === 'function' ? promptWahlHTML(h) : rich(h));
+    const satz = h => zeilen(h, typeof promptWahlHTML === 'function' ? promptWahlHTML : rich);
     const vorrat = same || p !== voll ? `<template class="hb-voll">${satz(hbHeadCtx.full)}${spanne}</template>` : '';
     const hint = showHint ? `<div class="hb-hint" lang="${esc(L)}">${esc(insP)}</div>` : '';
     // Build 32 · Druck (R30-08): Wahlaufgabe B.3 mit 3.1/3.2 als hängende Teile (wie in der App, promptWahlHTML)
@@ -242,11 +254,12 @@ function hbHead(x, q, no, t, prompt, sol = 0) {
   let insL = hbInsFor(p, ins);
   const zeigen = insL ? hbHintNeu(q, q.type + '|' + insL) : 0;
   if (zeigen !== 1) insL = '';
-  return `<div class="hb-qh${pts ? ' has-pts' : ''}${noPts}"><b class="n">${no}</b><div class="hb-p" lang="${esc(pl)}">${rich(p)}${zeigen === 2 ? hbSpanne(q) : ''}</div>${insL ? `<div class="hb-ins" lang="${esc(L)}">${esc(insL)}</div>` : ''}${pts}</div>`;
+  return `<div class="hb-qh${pts ? ' has-pts' : ''}${noPts}"><b class="n">${no}</b><div class="hb-p" lang="${esc(pl)}">${zeilen(p, rich)}${zeigen === 2 ? hbSpanne(q) : ''}</div>${insL ? `<div class="hb-ins" lang="${esc(L)}">${esc(insL)}</div>` : ''}${pts}</div>`;
 }
 /* Build 34 · Druck (P4-05): Kolloquium (mündlich) ohne Punkte – ein Referat wird nicht in Punkten je Auftrag gewertet. */
 const hbOral = x => !!(x && x.catalog && (x.catalog.tags || []).includes('kolloquium'));
 
+const hbRaster = q => [...String(q.explanation || q.explanationHelp || '').matchAll(/\(0\s*[–-]\s*(\d{1,2})(?:\s*(?:punti|Punkte|P\.|pt\.?))?\)/g)].reduce((s, m) => s + +m[1], 0);
 function hbPoints(q, x) {
   if (hbTeilB(q) || hbOral(x)) return 0; // Build 34 (P4-05): Teil B in Prozent, Kolloquium ohne Punkte
   if (q.type === 'matching') return q.pairs.length;
@@ -258,6 +271,10 @@ function hbPoints(q, x) {
   if (q.type === 'open_answer') {
     // Build 34 · Druck (P4-05): offene Aufgaben nach ihrem Umfang – Einträge der Liste, verlangte Zahl („Scrivi 5 frasi“),
     // sonst nach dem Schreibraum (je zwei Linien ein Punkt, 2–6)
+    // Build 47 (D47-13): Nennt die Prüfliste ein Raster („Inhalt … (0–4). · Aufbau … (0–4)“), ist dessen Summe die Punktzahl –
+    // Blatt und Lösung zeigen immer dieselbe Zahl.
+    const R = hbRaster(q);
+    if (R) return R;
     if (q.points) return q.points;
     const L = hbList(q);
     if (L) return L.items.length;
@@ -281,6 +298,31 @@ const hbGapMM = answers => {
   const n = Math.max(0, ...answers.map(a => String(a || '').trim().length));
   return Math.round(Math.min(60, Math.max(28, n * 2.6 + 8)));
 };
+/* Build 47 (D47-10): Ausfülltabelle – Spalten nur mit Text so breit wie ihr Inhalt, die Schreibspalten teilen sich den Rest
+   gleichmäßig; steht in einer Schreibspalte längerer Text („il quattordicesimo secolo“), bekommt sie so viel, wie er braucht.
+   Angaben in mm auf 168 mm Satzbreite, als Prozent ausgegeben. */
+function hbTblCols(q) {
+  const W = 168, n = q.columns.length;
+  const mm = t => String(t || '').trim().length * 2.25 + 5;
+  const leer = q.columns.map((_, i) => q.rows.some(r => typeof r[i] === 'object'));
+  const wort = i => Math.max(...[q.columns[i], ...q.rows.map(r => r[i])].filter(c => typeof c === 'string').flatMap(c => c.split(/\s+/)).map(mm));
+  const text = i => Math.max(...[...q.rows.map(r => r[i])].filter(c => typeof c === 'string').map(mm), 0);
+  const brauch = q.columns.map((_, i) => Math.max(wort(i), Math.min(text(i), 62), 16));
+  const w = brauch.slice();
+  const frei = leer.map((l, i) => (l ? i : -1)).filter(i => i >= 0);
+  const fest = brauch.reduce((s, b, i) => s + (leer[i] ? 0 : b), 0);
+  if (frei.length) {
+    // gleiche Teile; wer mehr braucht, bekommt es, die übrigen teilen neu
+    let offen = frei.slice(), rest = W - fest;
+    for (let eng; (eng = offen.filter(i => brauch[i] > rest / offen.length)).length && eng.length < offen.length; ) {
+      eng.forEach(i => (rest -= brauch[i]));
+      offen = offen.filter(i => !eng.includes(i));
+    }
+    if (rest > 0) offen.forEach(i => (w[i] = Math.max(brauch[i], rest / offen.length)));
+  }
+  const sum = w.reduce((s, b) => s + b, 0);
+  return `<colgroup>${w.map(b => `<col style="width:${((100 * b) / sum).toFixed(2)}%">`).join('')}</colgroup>`;
+}
 const hbGapW = answers => ` style="min-width:${hbGapMM([].concat(answers))}mm"`;
 /* Build 35 · Druck (Runde 5): Lückentext mit mehreren Zeilen (eine Zeile je Satz/Aussage) → je Zeile ein eigener Block mit
    gleichem Abstand; die Seitenaufteilung teilt nur zwischen den Zeilen, nie innerhalb (vorher ein Fließabsatz mit <br>:
@@ -451,7 +493,7 @@ function hbBody(q, t, sol) {
       );
     }
     case 'table_fill':
-      return `<table class="hb-tbl"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
+      return `<table class="hb-tbl">${hbTblCols(q)}<thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
         .map(r => `<tr>${r.map(c => (typeof c === 'string' ? `<td>${esc(c)}</td>` : `<td class="blank ${sol ? 'filled' : ''}">${sol ? esc(c.acceptedAnswers[0]) : ''}</td>`)).join('')}</tr>`)
         .join('')}</tbody></table>`;
     case 'categorize':

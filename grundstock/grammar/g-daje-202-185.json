@@ -47,7 +47,7 @@
       "id": "q1",
       "type": "gap_fill",
       "prompt": "Rocco risponde a Silvia. Completa con il participio passato dei verbi tra parentesi. Attenzione: con lo, la, li, le il participio si accorda.",
-      "text": "Ciao Silvia, ho fatto tutto. I cartelloni li ho [[g1]] (prendere) e li ho [[g2]] (mettere) vicino alla parete, ma non li ho [[g3]] (appendere). La colla l’ho [[g4]] (usare) soltanto sui fogli di prova. Le forbici le ho [[g5]] (trovare) nella scatola blu e le ho [[g6]] (controllare) prima di distribuirle. Emma è arrivata alle tre: l’ho [[g7]] (salutare) e le ho detto che il suo gruppo lavora vicino alla finestra. La pianta non l’ho [[g8]] (spostare). I libri con le immagini grandi li ho [[g9]] (portare) al gruppo. Alla fine ho raccolto gli strumenti, li ho [[g10]] (contare) e li ho [[g11]] (riporre) nella scatola. Ho chiuso le finestre e ho lasciato la chiave alla reception. A domani, Rocco.",
+      "text": "Ciao Silvia,\nho fatto tutto. I cartelloni li ho [[g1]] (prendere) e li ho [[g2]] (mettere) vicino alla parete, ma non li ho [[g3]] (appendere). La colla l’ho [[g4]] (usare) soltanto sui fogli di prova. Le forbici le ho [[g5]] (trovare) nella scatola blu e le ho [[g6]] (controllare) prima di distribuirle. Emma è arrivata alle tre: l’ho [[g7]] (salutare) e le ho detto che il suo gruppo lavora vicino alla finestra. La pianta non l’ho [[g8]] (spostare). I libri con le immagini grandi li ho [[g9]] (portare) al gruppo. Alla fine ho raccolto gli strumenti, li ho [[g10]] (contare) e li ho [[g11]] (riporre) nella scatola. Ho chiuso le finestre e ho lasciato la chiave alla reception.\nA domani,\nRocco",
       "gaps": [
         {
           "id": "g1",

@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Scrivi l’indovinello con che e il verbo al presente: «È un animale / una cosa / una persona che …».",
-   "promptHelp": "Schreibe das Rätsel mit che und dem Verb im Präsens.",
+   "promptHelp": "Schreibe das Rätsel mit che und dem Verb im Präsens: „È un animale / una cosa / una persona che …“.",
    "type": "sentence_completion",
    "items": [
     {

@@ -127,7 +127,8 @@ La persona [di cui=>a cui] telefono più spesso è mia nonna.
 
 %übung schwer | La lettera della nonna
 ?luecke | Completa la lettera con che o con preposizione + cui. || Ergänze den Brief mit che oder mit Präposition + cui.
-Cara Giulia, ieri ho trovato una scatola [in cui/dove] c’erano molte vecchie foto.
+Cara Giulia,
+ieri ho trovato una scatola [in cui/dove] c’erano molte vecchie foto.
 C’è una foto [che] mi piace molto: è del giorno [in cui] ho conosciuto il nonno.
 Lui era il ragazzo [con cui] tutte le mie amiche volevano ballare.
 Io invece ero la ragazza [a cui] lui scriveva lettere lunghissime.
@@ -151,7 +152,7 @@ E tu, cara Giulia, sei la nipote [su cui] posso sempre contare!
 - Il telefono cui ho comprato è nuovo.
 - Il telefono di cui ho comprato è nuovo.
 * Il telefono che ho comprato è nuovo.
-?mc | «Ecco l’amica con cui studio ogni pomeriggio.» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | «Ecco l’amica con cui studio ogni pomeriggio.» Che cosa vuol dire? || Was bedeutet der Satz?\n«Ecco l’amica con cui studio ogni pomeriggio.»
 * Studio insieme a questa amica.
 - Questa amica studia da sola.
 - Studio per questa amica.
@@ -247,7 +248,10 @@ A cena io [beverò=>berrò] solo acqua.
 %übung schwer | Una lettera per la capsula del tempo
 #pruefstand unchecked
 ?frei | La tua classe prepara una capsula del tempo e la apre fra dieci anni. Scrivi una lettera a te stesso o a te stessa (60–80 parole): dove abiterai, che lavoro farai, che cosa farai nel tempo libero? Usa almeno sei forme del futuro, anche irregolari (avrò, sarò, farò, vedrò …). || Deine Klasse bereitet eine Zeitkapsel vor und öffnet sie in zehn Jahren. Schreibe einen Brief an dich selbst (60–80 Wörter): Wo wirst du wohnen, welchen Beruf wirst du haben, was wirst du in der Freizeit machen? Verwende mindestens sechs Futurformen, auch unregelmäßige (avrò, sarò, farò, vedrò …).
-Cara Lena del futuro, oggi ho quindici anni. Fra dieci anni ne avrai venticinque e forse abiterai in Italia, a Bologna. Lavorerai in un ospedale, perché vuoi aiutare le persone. Avrai un cane e andrai al lavoro in bici. Vedrai ancora i tuoi amici di scuola? Spero di sì! Farete una festa insieme e leggerete questa lettera. Sarà strano, ma bello! Un abbraccio, Lena di oggi
+Cara Lena del futuro,
+oggi ho quindici anni. Fra dieci anni ne avrai venticinque e forse abiterai in Italia, a Bologna. Lavorerai in un ospedale, perché vuoi aiutare le persone. Avrai un cane e andrai al lavoro in bici. Vedrai ancora i tuoi amici di scuola? Spero di sì! Farete una festa insieme e leggerete questa lettera. Sarà strano, ma bello!
+Un abbraccio,
+Lena di oggi
 Zeilen: 8
 ! Controlla: (1) **Contenuto:** dove abiterai, lavoro, tempo libero e amici, una domanda al futuro. (2) **Futuro:** almeno sei forme, anche irregolari (avrai, sarà, farete, vedrai, andrai). (3) **Lingua:** espressioni di tempo (fra dieci anni, forse) e la forma giusta per tu o io. || Prüfe selbst: (1) **Inhalt:** wo du wohnen wirst, Beruf, Freizeit und Freunde, eine Frage an die Zukunft. (2) **Futur:** mindestens sechs Formen, auch unregelmäßige (avrai, sarà, farete, vedrai, andrai). (3) **Sprache:** Zeitangaben (fra dieci anni, forse) und die richtige Form für tu oder io.
 
@@ -397,7 +401,7 @@ Chi è [quel uomo=>quell’uomo] con il cappello?
 - quei amici
 - quelli amici
 * quegli amici
-?frei | Descrivi una vecchia foto (vera o inventata) in 5–6 frasi. Usa forme diverse di quello: quel, quella, quell’, quei, quegli, quelle. || Beschreibe ein altes Foto (echt oder erfunden) in 5–6 Sätzen. Verwende verschiedene Formen von quello.
+?frei | Descrivi una vecchia foto (vera o inventata) in 5–6 frasi. Usa forme diverse di quello: quel, quella, quell’, quei, quegli, quelle. || Beschreibe ein altes Foto (echt oder erfunden) in 5–6 Sätzen. Verwende verschiedene Formen von quello: quel, quella, quell’, quei, quegli, quelle.
 In questa foto ci sono i miei nonni da giovani. Quel ragazzo con la bicicletta è mio nonno. Quella ragazza con il vestito bianco è mia nonna. Quegli alberi sono nel giardino della loro prima casa. In quegli anni abitavano in un piccolo paese. Quell’estate si sono sposati.
 Zeilen: 6
 
@@ -550,7 +554,8 @@ Questo esercizio è difficile: non [riesco ci=>ci riesco].
 
 %übung schwer | Una mail da Berlino
 ?luecke | Chiara scrive al nonno. Completa con ci, ne o ce ne. || Chiara schreibt ihrem Opa. Ergänze ci, ne oder ce ne.
-Caro nonno, sono a Berlino da una settimana e [ci] sto benissimo.
+Caro nonno,
+sono a Berlino da una settimana e [ci] sto benissimo.
 La città è grande: per andare a scuola [ci] vogliono quaranta minuti!
 Di musei [ce ne] sono tantissimi: io [ne] ho già visitati tre.
 Ieri volevo andare allo zoo, ma non [ci] sono riuscita: pioveva troppo.
@@ -595,7 +600,7 @@ Voglio andare (a Napoli). | voglio andarci/ci voglio andare | Voglio andarci. (A
 - Ne prendo due, grazie.
 - Ne ho solo uno.
 * Ne parliamo domani con la prof.
-?frei | Rispondi alle domande con frasi complete. Usa ci e ne: Vai spesso al cinema? Quanti libri leggi in un anno? Pensi spesso al futuro? Quanto tempo ci vuole per andare a scuola? || Beantworte die Fragen in ganzen Sätzen. Verwende ci und ne.
+?frei | Rispondi alle domande con frasi complete. Usa ci e ne: Vai spesso al cinema? Quanti libri leggi in un anno? Pensi spesso al futuro? Quanto tempo ci vuole per andare a scuola? || Beantworte die Fragen in ganzen Sätzen. Verwende ci und ne.\nVai spesso al cinema? Quanti libri leggi in un anno? Pensi spesso al futuro? Quanto tempo ci vuole per andare a scuola?
 Sì, ci vado una volta al mese. Ne leggo cinque o sei all’anno. Sì, ci penso spesso, soprattutto la sera. Per andare a scuola ci vogliono venti minuti in autobus.
 Zeilen: 5
 
@@ -747,7 +752,7 @@ E so già che appena (leggere, lei) [leggerà/legge] questo testo, mi (telefonar
 - siamo andati
 - andavamo
 * andremo
-?mc | Vedo che … stanco: vai a letto! || Welche Form passt?
+?mc | Vedo che … stanco: vai a letto! || Welche Form passt?\nVedo che … stanco: vai a letto!
 * sei
 - eri
 - sarai

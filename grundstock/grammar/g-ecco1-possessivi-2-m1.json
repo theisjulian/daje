@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Scrivi i possessivi (con o senza articolo). Tra parentesi trovi chi possiede: io, noi, di Giulia …",
-   "promptHelp": "Ergänze die Possessivbegleiter (mit oder ohne Artikel). In Klammern steht, wem etwas gehört.",
+   "promptHelp": "Ergänze die Possessivbegleiter (mit oder ohne Artikel). In Klammern steht, wem etwas gehört: io, noi, di Giulia …",
    "explanation": "sua madre (parente al singolare), ma i suoi fratelli (plurale) e la sua famiglia.",
    "explanationHelp": "sua madre (Verwandte Singular), aber i suoi fratelli (Plural) und la sua famiglia.",
    "type": "gap_fill",

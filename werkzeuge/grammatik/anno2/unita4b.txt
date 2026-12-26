@@ -119,7 +119,8 @@ I tuoi genitori lavorano in centro, [i mie=>i miei] lavorano a casa.
 
 %übung schwer | Una mail dallo stage
 ?luecke | Completa con il possessivo. Attenzione: con l’articolo o senza? || Ergänze das Possessivum. Achtung: mit oder ohne Artikel?
-Ciao Davide, come va (tu) [il tuo] stage?
+Ciao Davide,
+come va (tu) [il tuo] stage?
 (io) [Il mio] è cominciato lunedì.
 (io) [Mia] madre dice che è un’esperienza importante.
 Lavoro con (io) [mio] cugino Paolo: (noi) [il nostro] capo è molto gentile.
@@ -127,7 +128,8 @@ Paolo ha già (lui) [la sua] scrivania; (io) [la mia] arriva domani.
 I colleghi mangiano in mensa con (loro) [i loro] amici.
 E (voi) [i vostri] colleghi come sono? (noi) [I nostri] sono simpatici.
 (tu) [Tua] sorella lavora ancora in farmacia? (io) [La mia] ha cambiato lavoro.
-A presto, Matteo
+A presto,
+Matteo
 ! mia madre, mio cugino, tua sorella: senza articolo. Ma il pronome: la mia. || mia madre, mio cugino, tua sorella: ohne Artikel. Aber das Pronomen: la mia.
 
 %übung schwer | La mia vita e la sua
@@ -202,7 +204,8 @@ Ho ricevuto due … notizie. > a
 
 %übung mittel | Una mail dall’albergo
 ?luecke | Scrivi la forma giusta di buono. || Schreibe die richtige Form von buono.
-Cara Chiara, ti scrivo dal mio stage in un albergo. È un (buono) [buon] posto per imparare.
+Cara Chiara,
+ti scrivo dal mio stage in un albergo. È un (buono) [buon] posto per imparare.
 Il direttore è una (buono) [buona] persona.
 Non ho ancora un (buono) [buono] stipendio, ma imparo molto.
 I colleghi mi danno sempre (buono) [buoni] consigli.
@@ -268,7 +271,9 @@ Ieri la nostra squadra ha giocato [cattivo=>male] e ha perso.
 
 %übung schwer | Auguri per il primo giorno
 ?frei | Un amico o un’amica comincia uno stage. Scrivi un messaggio: fai gli auguri e dai tre consigli. Usa almeno tre volte buono e due volte bene. || Ein Freund oder eine Freundin beginnt ein Praktikum. Schreibe eine Nachricht mit guten Wünschen und drei Tipps. Verwende mindestens dreimal buono und zweimal bene.
-Ciao Sara! Domani cominci lo stage: buona fortuna! Fai una buona colazione e arriva puntuale. Ascolta bene quando il capo spiega. Un buono stagista fa molte domande. Se dormi bene, lavori meglio. Buon lavoro e a presto!
+Ciao Sara!
+Domani cominci lo stage: buona fortuna! Fai una buona colazione e arriva puntuale. Ascolta bene quando il capo spiega. Un buono stagista fa molte domande. Se dormi bene, lavori meglio.
+Buon lavoro e a presto!
 Zeilen: 6
 ?auswahl | Controlla: quale parola? || Prüfe: welches Wort?
 {Buon*|Buono|Bene} inizio per il primo giorno!
@@ -335,7 +340,7 @@ Questa è la ditta {che*|chi} cerca stagisti.
 * Aiuto chi ha bisogno.
 - Aiuto che ha bisogno.
 - Aiuto chi hanno bisogno.
-?mc | «Chi arriva tardi aspetta fuori.» Che cosa vuol dire? || Was bedeutet der Satz?
+?mc | «Chi arriva tardi aspetta fuori.» Che cosa vuol dire? || Was bedeutet der Satz?\n«Chi arriva tardi aspetta fuori.»
 * Ogni persona che arriva tardi aspetta fuori.
 - Una persona in particolare arriva tardi.
 - Nessuno arriva tardi.

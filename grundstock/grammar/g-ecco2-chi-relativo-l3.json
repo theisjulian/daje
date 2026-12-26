@@ -132,7 +132,7 @@
   {
    "id": "q5",
    "prompt": "«Chi arriva tardi aspetta fuori.» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\n«Chi arriva tardi aspetta fuori.»",
    "type": "single_choice",
    "options": [
     {

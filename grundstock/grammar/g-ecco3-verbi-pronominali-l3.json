@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Sara dice: «Non me la sento di cantare davanti a tutti.» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\nSara dice: «Non me la sento di cantare davanti a tutti.»",
    "type": "single_choice",
    "options": [
     {
@@ -69,7 +69,7 @@
   {
    "id": "q2",
    "prompt": "Luca dice: «Io non c’entro niente!» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\nLuca dice: «Io non c’entro niente!»",
    "type": "single_choice",
    "options": [
     {
@@ -90,7 +90,7 @@
   {
    "id": "q3",
    "prompt": "Giulia dice: «Ci tengo molto alla nostra amicizia.» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\nGiulia dice: «Ci tengo molto alla nostra amicizia.»",
    "type": "single_choice",
    "options": [
     {
@@ -111,7 +111,7 @@
   {
    "id": "q4",
    "prompt": "La mamma chiede: «Quanto ci metti a prepararti?» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\nLa mamma chiede: «Quanto ci metti a prepararti?»",
    "type": "single_choice",
    "options": [
     {
@@ -132,7 +132,7 @@
   {
    "id": "q5",
    "prompt": "Il papà dice ai bambini: «Finitela!» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\nIl papà dice ai bambini: «Finitela!»",
    "type": "single_choice",
    "options": [
     {

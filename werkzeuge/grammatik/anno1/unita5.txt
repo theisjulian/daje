@@ -181,7 +181,7 @@ vostro fratello = euer Bruder
 ! Diminutivi (fratellino) e aggettivo davanti al nome (piccola sorella) → con articolo. || Verkleinerungsform (fratellino) und Adjektiv vor dem Nomen (piccola sorella) → mit Artikel.
 
 %übung mittel | La famiglia di Giulia
-?luecke | Scrivi i possessivi (con o senza articolo). Tra parentesi trovi chi possiede: io, noi, di Giulia … || Ergänze die Possessivbegleiter (mit oder ohne Artikel). In Klammern steht, wem etwas gehört.
+?luecke | Scrivi i possessivi (con o senza articolo). Tra parentesi trovi chi possiede: io, noi, di Giulia … || Ergänze die Possessivbegleiter (mit oder ohne Artikel). In Klammern steht, wem etwas gehört: io, noi, di Giulia …
 Giulia presenta (di Giulia) [la sua] famiglia.
 (di Giulia) [Suo] padre si chiama Paolo e (di Giulia) [sua] madre Laura.
 (di Giulia) [I suoi] fratelli sono gemelli.
@@ -347,7 +347,7 @@ Ho due fratelli … (giocare a calcio) | che giocano a calcio | Ho due fratelli 
 Ecco la torta … (fare mia nonna) | che fa mia nonna/che mia nonna fa | Ecco la torta che fa mia nonna.
 
 %übung schwer | Indovinelli
-?ergaenzen | Scrivi l’indovinello con che e il verbo al presente: «È un animale / una cosa / una persona che …». || Schreibe das Rätsel mit che und dem Verb im Präsens.
+?ergaenzen | Scrivi l’indovinello con che e il verbo al presente: «È un animale / una cosa / una persona che …». || Schreibe das Rätsel mit che und dem Verb im Präsens: „È un animale / una cosa / una persona che …“.
 (il gatto: dire «miao») | è un animale che dice miao | È un animale che dice «miao».
 (il frigorifero: tenere fresco il cibo) | è una cosa che tiene fresco il cibo/è un oggetto che tiene fresco il cibo/è un elettrodomestico che tiene fresco il cibo | È una cosa che tiene fresco il cibo.
 (la prof: insegnare a scuola) | è una persona che insegna a scuola | È una persona che insegna a scuola.
@@ -477,8 +477,10 @@ Perché tua madre non è venuta? (dovere lavorare) – … | Ha dovuto lavorare 
 Perché siete tornati presto? (dovere tornare per cena) – … | Siamo dovuti tornare/Siamo dovute tornare/Abbiamo dovuto tornare | Siamo dovuti tornare per cena.
 
 %übung schwer | Una mail di scuse
-?frei | Scrivi una mail breve a un amico: spiega perché non sei venuto alla sua festa. Usa dovere, potere e volere al passato prossimo. || Schreibe eine kurze Mail: Erkläre, warum du nicht zur Party gekommen bist.
-Ciao Luca, scusa! Sabato non sono potuto venire alla festa. Ho dovuto aiutare mio padre in negozio e poi sono dovuto andare dai nonni. Ho voluto scriverti per chiederti scusa. A presto!
+?frei | Scrivi una mail breve a un amico: spiega perché non sei venuto alla sua festa. Usa dovere, potere e volere al passato prossimo. || Schreibe einem Freund eine kurze Mail: Erkläre, warum du nicht zu seiner Party gekommen bist. Verwende dovere, potere und volere im passato prossimo.
+Ciao Luca,
+scusa! Sabato non sono potuto venire alla festa. Ho dovuto aiutare mio padre in negozio e poi sono dovuto andare dai nonni. Ho voluto scriverti per chiederti scusa.
+A presto!
 Zeilen: 5
 ?luecke | E adesso completa. || Und jetzt ergänze.
 Sabato non (potere) [sono potuto/sono potuta/ho potuto] venire alla festa.

@@ -48,9 +48,9 @@
   {
    "id": "q1",
    "prompt": "Scrivi un messaggio a un amico: lo vuoi invitare a cena. Usa almeno quattro pronomi (lo, la, li, le, ti, vi …).",
-   "promptHelp": "Schreibe eine Nachricht mit mindestens vier Pronomen.",
+   "promptHelp": "Schreibe einem Freund eine Nachricht: Du möchtest ihn zum Abendessen einladen. Verwende mindestens vier Pronomen (lo, la, li, le, ti, vi …).",
    "type": "open_answer",
-   "modelAnswer": "Ciao Leo, sabato faccio una cena. Ti voglio invitare! La pizza la preparo io. Le bibite puoi portarle tu? Anche Sara e Paolo vengono: li chiamo stasera.",
+   "modelAnswer": "Ciao Leo,\nsabato faccio una cena. Ti voglio invitare! La pizza la preparo io. Le bibite puoi portarle tu? Anche Sara e Paolo vengono: li chiamo stasera.",
    "lines": 5
   },
   {

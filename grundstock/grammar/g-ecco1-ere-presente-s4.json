@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** come vai a scuola, che cosa fai sull’autobus o in classe, una domanda a Giulia. (2) **Verbi in -ere:** almeno cinque, con la desinenza giusta (io prendo, tu leggi, noi prendiamo). (3) **Lingua:** articoli giusti (l’autobus, la bici).",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** wie du zur Schule kommst, was du im Bus oder in der Klasse machst, eine Frage an Giulia. (2) **Verben auf -ere:** mindestens fünf, mit der richtigen Endung (io prendo, tu leggi, noi prendiamo). (3) **Sprache:** richtige Artikel (l’autobus, la bici).",
    "type": "open_answer",
-   "modelAnswer": "Ciao Giulia! La mattina prendo l’autobus alle sette e mezza. Sull’autobus leggo un libro o scrivo messaggi. Dalla finestra della mia classe vedo un parco e un fiume. Il pomeriggio mio fratello e io prendiamo la bici. E tu? Prendi l’autobus anche tu? Che cosa leggi in questi giorni? Rispondi presto!",
+   "modelAnswer": "Ciao Giulia!\nLa mattina prendo l’autobus alle sette e mezza. Sull’autobus leggo un libro o scrivo messaggi. Dalla finestra della mia classe vedo un parco e un fiume. Il pomeriggio mio fratello e io prendiamo la bici. E tu? Prendi l’autobus anche tu? Che cosa leggi in questi giorni?\nRispondi presto!",
    "lines": 5
   }
  ],

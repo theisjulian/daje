@@ -132,7 +132,7 @@
   {
    "id": "q5",
    "prompt": "«Da bambino andavo al mare con i nonni.» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\n«Da bambino andavo al mare con i nonni.»",
    "type": "single_choice",
    "options": [
     {

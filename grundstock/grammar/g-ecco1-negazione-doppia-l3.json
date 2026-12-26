@@ -209,7 +209,7 @@
   {
    "id": "q8",
    "prompt": "«Non ho visto nessuno in cortile.» Che cosa vuol dire?",
-   "promptHelp": "Was bedeutet der Satz?",
+   "promptHelp": "Was bedeutet der Satz?\n«Non ho visto nessuno in cortile.»",
    "explanation": "non … nessuno = niemand: In cortile non c’era neanche una persona.",
    "explanationHelp": "non … nessuno = niemand: Im Hof war keine einzige Person.",
    "type": "single_choice",

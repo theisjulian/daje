@@ -46,7 +46,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa le forme richieste. Persona, modo e tempo sono tra parentesi.",
+   "prompt": "Completa le forme richieste. Persona, modo e tempo sono indicati.",
    "text": "1. fare — congiuntivo imperfetto — io → [[g1]]\n2. fare — congiuntivo imperfetto — tu → [[g2]]\n3. fare — congiuntivo imperfetto — lui/lei → [[g3]]\n4. fare — congiuntivo imperfetto — noi → [[g4]]\n5. fare — congiuntivo imperfetto — voi → [[g5]]\n6. fare — congiuntivo imperfetto — loro → [[g6]]\n7. dire — congiuntivo imperfetto — io → [[g7]]\n8. dire — congiuntivo imperfetto — tu → [[g8]]\n9. dire — congiuntivo imperfetto — lui/lei → [[g9]]\n10. dire — congiuntivo imperfetto — noi → [[g10]]\n11. dire — congiuntivo imperfetto — voi → [[g11]]\n12. dire — congiuntivo imperfetto — loro → [[g12]]\n13. potere — congiuntivo imperfetto — io → [[g13]]\n14. potere — congiuntivo imperfetto — tu → [[g14]]\n15. potere — congiuntivo imperfetto — lui/lei → [[g15]]\n16. potere — congiuntivo imperfetto — noi → [[g16]]\n17. potere — congiuntivo imperfetto — voi → [[g17]]\n18. potere — congiuntivo imperfetto — loro → [[g18]]\n19. volere — congiuntivo imperfetto — io → [[g19]]\n20. volere — congiuntivo imperfetto — tu → [[g20]]\n21. volere — congiuntivo imperfetto — lui/lei → [[g21]]\n22. volere — congiuntivo imperfetto — noi → [[g22]]\n23. volere — congiuntivo imperfetto — voi → [[g23]]\n24. volere — congiuntivo imperfetto — loro → [[g24]]\n25. andare — congiuntivo imperfetto — io → [[g25]]\n26. andare — congiuntivo imperfetto — tu → [[g26]]\n27. andare — congiuntivo imperfetto — lui/lei → [[g27]]\n28. andare — congiuntivo imperfetto — noi → [[g28]]\n29. andare — congiuntivo imperfetto — voi → [[g29]]\n30. andare — congiuntivo imperfetto — loro → [[g30]]",
    "gaps": [
     {
@@ -230,12 +230,12 @@
      ]
     }
    ],
-   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit stehen in Klammern."
+   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit sind angegeben."
   },
   {
    "id": "q2",
    "type": "gap_fill",
-   "prompt": "Completa le forme richieste. Persona, modo e tempo sono tra parentesi.",
+   "prompt": "Completa le forme richieste. Persona, modo e tempo sono indicati.",
    "text": "31. partire — congiuntivo imperfetto — io → [[g1]]\n32. partire — congiuntivo imperfetto — tu → [[g2]]\n33. partire — congiuntivo imperfetto — lui/lei → [[g3]]\n34. partire — congiuntivo imperfetto — noi → [[g4]]\n35. partire — congiuntivo imperfetto — voi → [[g5]]\n36. partire — congiuntivo imperfetto — loro → [[g6]]",
    "gaps": [
     {
@@ -275,7 +275,7 @@
      ]
     }
    ],
-   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit stehen in Klammern."
+   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit sind angegeben."
   }
  ]
 }

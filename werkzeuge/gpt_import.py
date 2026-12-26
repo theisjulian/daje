@@ -111,8 +111,8 @@ def inline_hints(text):
 
 
 PROMPTS = {
-    'Completa tutte le righe. Per le forme composte rispetta le indicazioni.': ('Completa le forme. Usa le indicazioni tra parentesi.', 'Ergänze die Formen. Beachte die Angaben in Klammern.'),
-    'Completa le forme richieste. Mantieni persona, modo e tempo indicati.': ('Completa le forme richieste. Persona, modo e tempo sono tra parentesi.', 'Bilde die verlangten Formen. Person, Modus und Zeit stehen in Klammern.'),
+    'Completa tutte le righe. Per le forme composte rispetta le indicazioni.': ('Completa le forme indicate.', 'Ergänze die angegebenen Formen.'),
+    'Completa le forme richieste. Mantieni persona, modo e tempo indicati.': ('Completa le forme richieste. Persona, modo e tempo sono indicati.', 'Bilde die verlangten Formen. Person, Modus und Zeit sind angegeben.'),
     'Applica lo stesso punto linguistico in contesti nuovi.': ('Usa la stessa struttura in frasi nuove.', 'Wende dieselbe Struktur in neuen Sätzen an.'),
     'Applicazione: completa le forme o le trasformazioni indicate dopo aver lavorato sul testo.': ('Completa le forme o le trasformazioni indicate.', 'Ergänze die angegebenen Formen bzw. Umformungen.'),
     'Completa il testo con il lessico specifico. Usa la banca delle parole e le definizioni.': ('Completa il testo con le parole date. Le definizioni ti aiutano.', 'Ergänze den Text mit den vorgegebenen Wörtern. Die Erklärungen helfen dir.'),

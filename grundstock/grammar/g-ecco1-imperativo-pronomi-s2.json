@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Tommaso va per la prima volta a Roma. Completa i consigli.",
-   "promptHelp": "Ergänze die Tipps.",
+   "promptHelp": "Tommaso fährt zum ersten Mal nach Rom. Ergänze die Tipps.",
    "type": "gap_fill",
    "text": "Il Colosseo? (visitare, lo) [[g1]] la mattina presto!\nI biglietti? (comprare, li) [[g2]] online.\nLa pizza al taglio? (provare, la) [[g3]] a Trastevere!\nLe cartoline? (scrivere, le) [[g4]] ai nonni.\nIl gelato? (mangiare, lo) [[g5]] in Piazza Navona.\nLa metro? (prendere, la) [[g6]], è comoda.\nE quando arrivi, (chiamare, mi) [[g7]]!\nE non (dimenticare, mi) [[g8]]: (mandare, mi) [[g9]] una foto!",
    "gaps": [

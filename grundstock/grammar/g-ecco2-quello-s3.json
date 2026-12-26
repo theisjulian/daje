@@ -153,7 +153,7 @@
   {
    "id": "q6",
    "prompt": "Descrivi una vecchia foto (vera o inventata) in 5–6 frasi. Usa forme diverse di quello: quel, quella, quell’, quei, quegli, quelle.",
-   "promptHelp": "Beschreibe ein altes Foto (echt oder erfunden) in 5–6 Sätzen. Verwende verschiedene Formen von quello.",
+   "promptHelp": "Beschreibe ein altes Foto (echt oder erfunden) in 5–6 Sätzen. Verwende verschiedene Formen von quello: quel, quella, quell’, quei, quegli, quelle.",
    "type": "open_answer",
    "modelAnswer": "In questa foto ci sono i miei nonni da giovani. Quel ragazzo con la bicicletta è mio nonno. Quella ragazza con il vestito bianco è mia nonna. Quegli alberi sono nel giardino della loro prima casa. In quegli anni abitavano in un piccolo paese. Quell’estate si sono sposati.",
    "lines": 6

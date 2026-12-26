@@ -50,7 +50,7 @@
    "prompt": "Scrivi stare + gerundio.",
    "promptHelp": "Ergänze stare + Gerundium.",
    "type": "gap_fill",
-   "text": "Ciao mamma! Adesso (visitare, noi) [[g1]] il Duomo di Firenze.\nIl prof (spiegare) [[g2]] la storia della città.\nLuca e Marco (fare) [[g3]] foto a tutto.\nIo (mangiare) [[g4]] un gelato buonissimo.\nGiulia (scrivere) [[g5]] una cartolina alla nonna.\nE voi? Che cosa (fare) [[g6]] a casa?\nPapà (lavorare) [[g7]], vero?\nTi chiamo stasera, adesso (partire, noi) [[g8]] per Siena!",
+   "text": "Ciao mamma!\nAdesso (visitare, noi) [[g1]] il Duomo di Firenze.\nIl prof (spiegare) [[g2]] la storia della città.\nLuca e Marco (fare) [[g3]] foto a tutto.\nIo (mangiare) [[g4]] un gelato buonissimo.\nGiulia (scrivere) [[g5]] una cartolina alla nonna.\nE voi? Che cosa (fare) [[g6]] a casa?\nPapà (lavorare) [[g7]], vero?\nTi chiamo stasera, adesso (partire, noi) [[g8]] per Siena!",
    "gaps": [
     {
      "id": "g1",

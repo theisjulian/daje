@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Metti le parole in ordine. Situazione: un’amica passa un anno in Irlanda. Dille di chiamarti quando le manca casa.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nSituazione: un’amica passa un anno in Irlanda. Dille di chiamarti quando le manca casa.",
    "type": "ordering",
    "items": [
     {
@@ -72,7 +72,7 @@
   {
    "id": "q2",
    "prompt": "Metti le parole in ordine. Situazione: forse tu e un amico perdete l’autobus. In quel caso andate a piedi.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nSituazione: forse tu e un amico perdete l’autobus. In quel caso andate a piedi.",
    "type": "ordering",
    "items": [
     {
@@ -100,7 +100,7 @@
   {
    "id": "q3",
    "prompt": "Metti le parole in ordine. Situazione: un amico pensa di restare in Irlanda. Fai una previsione: come sarà il suo inglese?",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nSituazione: un amico pensa di restare in Irlanda. Fai una previsione: come sarà il suo inglese?",
    "type": "ordering",
    "items": [
     {
@@ -128,7 +128,7 @@
   {
    "id": "q4",
    "prompt": "Metti le parole in ordine. Situazione: forse due amici italiani vengono a Monaco. Prometti di mostrare loro la tua scuola.",
-   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge. Die Situation steht auf Italienisch dabei.",
+   "promptHelp": "Bringe die Wörter in die richtige Reihenfolge.\nSituazione: forse due amici italiani vengono a Monaco. Prometti di mostrare loro la tua scuola.",
    "type": "ordering",
    "items": [
     {

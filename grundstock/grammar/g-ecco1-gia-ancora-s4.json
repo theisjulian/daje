@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** almeno tre cose già fatte e tre non ancora fatte, una domanda all’amica. (2) **Posizione:** già e ancora stanno tra avere/essere e il participio (ho già comprato, non ho ancora pulito). (3) **Lingua:** passato prossimo con il participio giusto (fatto, scritto).",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens drei erledigte und drei noch nicht erledigte Dinge, eine Frage an die Freundin. (2) **Stellung:** già und ancora stehen zwischen avere/essere und Partizip (ho già comprato, non ho ancora pulito). (3) **Sprache:** passato prossimo mit richtigem Partizip (fatto, scritto).",
    "type": "open_answer",
-   "modelAnswer": "Ciao Marta! Per la festa di Sara ho già comprato le bibite e ho già scritto gli inviti. Luca ha già preparato la musica. Ma non abbiamo ancora fatto la torta e non ho ancora pulito la camera! E tu? Hai già trovato un regalo? Non ho ancora parlato con la mamma di Sara. Ci sentiamo stasera!",
+   "modelAnswer": "Ciao Marta!\nPer la festa di Sara ho già comprato le bibite e ho già scritto gli inviti. Luca ha già preparato la musica. Ma non abbiamo ancora fatto la torta e non ho ancora pulito la camera! E tu? Hai già trovato un regalo? Non ho ancora parlato con la mamma di Sara. Ci sentiamo stasera!",
    "lines": 5
   }
  ],

@@ -48,7 +48,7 @@
   {
    "id": "q1",
    "prompt": "Scrivi a un compagno nuovo 5 consigli per la vostra scuola. Usa l’imperativo con i pronomi.",
-   "promptHelp": "5 Tipps für einen neuen Mitschüler mit Imperativ + Pronomen.",
+   "promptHelp": "Schreibe einem neuen Mitschüler 5 Tipps für eure Schule. Verwende den Imperativ mit Pronomen.",
    "type": "open_answer",
    "modelAnswer": "La mensa? Provala, è buona! Il prof di matematica? Ascoltalo bene. I compiti? Falli subito. Se hai problemi, chiamami! Il libro di storia? Non dimenticarlo!",
    "lines": 5

@@ -78,7 +78,7 @@
    "explanation": "Controlla: (1) **Saluto:** Cara … / Caro … all’inizio, un saluto alla fine. (2) **Dove:** il posto con la preposizione giusta (in Campania, a Palermo, sul Lago di Garda). (3) **Passato prossimo:** tre cose fatte, con essere o avere (siamo andati, abbiamo visto). (4) **Il posto:** una frase con un’informazione vera del testo.",
    "explanationHelp": "Prüfe selbst: (1) **Anrede und Gruß:** Cara … / Caro … am Anfang, Gruß am Ende. (2) **Wo:** Ort mit der richtigen Präposition. (3) **Passato prossimo:** drei Erlebnisse mit essere oder avere. (4) **Der Ort:** ein Satz mit einer richtigen Information aus dem Text.",
    "type": "open_answer",
-   "modelAnswer": "Cara Lena,\nsono in vacanza in Campania con la mia famiglia. Ieri siamo andati sul Vesuvio: è un vulcano ancora attivo! Abbiamo camminato per un’ora e dall’alto abbiamo visto il mare. Poi siamo tornati in albergo e abbiamo mangiato una pizza buonissima. Oggi fa molto caldo e andiamo in spiaggia. A presto!\nUn abbraccio,\nTim",
+   "modelAnswer": "Cara Lena,\nsono in vacanza in Campania con la mia famiglia. Ieri siamo andati sul Vesuvio: è un vulcano ancora attivo! Abbiamo camminato per un’ora e dall’alto abbiamo visto il mare. Poi siamo tornati in albergo e abbiamo mangiato una pizza buonissima. Oggi fa molto caldo e andiamo in spiaggia.\nA presto!\nUn abbraccio,\nTim",
    "lines": 7
   }
  ],

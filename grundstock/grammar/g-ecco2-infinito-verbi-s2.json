@@ -139,7 +139,7 @@
   {
    "id": "q2",
    "prompt": "Scrivi quattro o cinque frasi sui tuoi propositi per il prossimo anno scolastico. Usa almeno tre di queste espressioni: ho deciso di, voglio, cercherò di, comincerò a, bisogna, è importante.",
-   "promptHelp": "Schreibe vier oder fünf Sätze über deine Vorsätze für das nächste Schuljahr. Verwende mindestens drei der Ausdrücke.",
+   "promptHelp": "Schreibe vier oder fünf Sätze über deine Vorsätze für das nächste Schuljahr. Verwende mindestens drei dieser Ausdrücke: ho deciso di, voglio, cercherò di, comincerò a, bisogna, è importante.",
    "type": "open_answer",
    "modelAnswer": "Quest’anno ho deciso di organizzarmi meglio. Voglio fare i compiti subito dopo pranzo e cercherò di non lasciare tutto all’ultimo momento. Comincerò a leggere un libro italiano al mese. Secondo me è importante dormire abbastanza, quindi bisogna spegnere il telefono alle dieci.",
    "lines": 5

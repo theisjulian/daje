@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** ora e luogo, che cosa portare, che cosa fare, una domanda alla classe. (2) **Modali + infinito:** dobbiamo essere, possiamo giocare, vuole vedere, sa nuotare. (3) **Forme:** devo, deve, dobbiamo, devono; posso, possiamo, potete; voglio, vuole; so, sa.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Zeit und Ort, was man mitnimmt, was man macht, eine Frage an die Klasse. (2) **Modalverb + Infinitiv:** dobbiamo essere, possiamo giocare, vuole vedere, sa nuotare. (3) **Formen:** devo, deve, dobbiamo, devono; posso, possiamo, potete; voglio, vuole; so, sa.",
    "type": "open_answer",
-   "modelAnswer": "Ciao a tutti! Sabato andiamo in montagna. Dobbiamo essere alla stazione alle otto. Tutti devono portare un panino e una bottiglia d’acqua. Sul treno possiamo giocare a carte. Sara vuole vedere il lago e anch’io voglio fare il bagno! Chi sa nuotare bene? Attenzione: non potete portare il telefono in acqua! A sabato!",
+   "modelAnswer": "Ciao a tutti!\nSabato andiamo in montagna. Dobbiamo essere alla stazione alle otto. Tutti devono portare un panino e una bottiglia d’acqua. Sul treno possiamo giocare a carte. Sara vuole vedere il lago e anch’io voglio fare il bagno! Chi sa nuotare bene? Attenzione: non potete portare il telefono in acqua!\nA sabato!",
    "lines": 5
   }
  ],

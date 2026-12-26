@@ -137,7 +137,7 @@
     {
       "id": "q5",
       "type": "table_fill",
-      "prompt": "Secondo ascolto: Completa la tabella con una parola per ogni luogo: Via del Corso è la via dello …; il Colosseo è un grande … .",
+      "prompt": "Secondo ascolto: Completa la tabella con una parola per ogni luogo: Via del Corso è la via dello …; il Colosseo è un grande …",
       "explanation": "Via del Corso è nota per lo shopping, mentre il Colosseo è definito un grande anfiteatro.",
       "evidenceAt": 31,
       "evidence": "conosciuta come la via dello shopping",
