@@ -18812,3 +18812,5 @@ html.is-beamer .l-tasks > .bm-titel { white-space: nowrap; overflow: hidden; tex
 }
 /* Buchdeckel mit sehr großer Schrift: Luft zwischen zweizeiligem Titel und Ziffer */
 .ws-cover .wc-series { padding-bottom: 0.25em; }
+/* „Stufe 1“ in der Aufgabenliste nie getrennt */
+.hw-stufe { white-space: nowrap; }

@@ -140,7 +140,7 @@ function taskListHTML(rows, { title, name, extra = '', pick = null, kern = new S
     const sub = r.kind === 'grammar' && r.x.grammar ? `<small class="hw-topic" lang="${esc(r.x.language)}">${esc(r.x.grammar.topicTitle)}</small>` : '';
     const words = r.kind === 'vocabulary' ? hwWords(r.x) : null;
     const wbar = words ? `<span class="hw-words"><span class="hw-wbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round((100 * words.seen) / (words.need || 1)))}%"></i></span><small>${words.seen} von ${words.total} Wörtern geübt · erledigt ab ${words.need}</small></span>` : '';
-    return `<li class="${ok ? 'is-done' : ''}"><span class="hw-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="hw-text"><b>${esc(r.x.title)}</b>${sub}<small><span>${HW_KIND[r.kind]}</span>${multiSt && stOf(r) ? `&nbsp;· <span class="hw-stufe">Stufe&nbsp;${stOf(r)}</span>` : ''}&nbsp;· ${esc(portalLang(r.x.language))}&nbsp;· ${esc(r.x.level)}${ok ? '&nbsp;· <span>erledigt</span>' : ''}</small>${wbar}</span>${action}</li>`;
+    return `<li class="${ok ? 'is-done' : ''}"><span class="hw-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="hw-text"><b>${esc(r.x.title)}</b>${sub}<small><span>${HW_KIND[r.kind]}</span>${multiSt && stOf(r) ? `&nbsp;· <span class="hw-stufe">Stufe ${stOf(r)}</span>` : ''}&nbsp;· ${esc(portalLang(r.x.language))}&nbsp;· ${esc(r.x.level)}${ok ? '&nbsp;· <span>erledigt</span>' : ''}</small>${wbar}</span>${action}</li>`;
   };
   return `<div class="page">
     <header class="page-head"><div class="eyebrow">${name ? 'Klassensitzung · ' + esc(name) : 'Aufgaben für die Stunde'}</div><h1>${esc(title || 'Deine Aufgaben')}</h1>${must.length || !link ? `<p>${done} von ${must.length} erledigt.</p>
