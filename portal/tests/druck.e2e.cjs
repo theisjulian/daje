@@ -18,6 +18,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { nummernLesen, nummernPruefen, wordPruefen, bestandPruefen } = require('./fixtures/druck-nummern.js');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 
@@ -105,6 +106,10 @@ let CASES = [
   ['v-liste', `docState.cols=['target','de'];saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');`, 1, 'liste'],
   ['v-liste-voll', `docState.cols=['target','de','definition','example','usage','related'];saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');`, 4, 'liste'],
   ['v-liste-test', `docState.cols=['target','de'];docState.layout='test-de';saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');`, 2, 'liste'],
+  // Build 43/44: Wortschatztest mit eigenen Spalten, alle Wörter, und sein Lösungsblatt
+  ['v-test-spalten', `docState.layout='test-de';docState.testCols=['definition','example'];saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');docTest.n=0;renderVocabDoc();`, 3, 'liste'],
+  ['v-test-it', `docState.layout='test-it';docState.testCols=['definition','example','ipa'];saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');`, 3, 'liste'],
+  ['v-test-loesung', `docState.layout='test-de';docState.testCols=[];saveDocState();openVocabDoc('it-ecco1-m2-arte-cultura-scienze');docTest.loesung=true;renderVocabDoc();`, 2, 'liste'],
   ['d-ohne-punkte-zeilen', `docState.points=false;docState.zeilen=false;saveDocState();` + one('g-it13-leseverstehen-s1', 0), 3, 'blatt'],
   ['v-redemittel', `docState.cols=['target','de'];saveDocState();openVocabDoc('it-redemittel-referat');`, 1, 'liste'],
   // Gestaltungen, deutsche Anweisungen, CILS-Satz (R16)
@@ -562,9 +567,17 @@ function messen() {
     if (h < 7.9) bad('R38', `P1-2: Zeile im Wortschatztest nur ${h.toFixed(1)} mm`);
   });
   if (ALL('table.doc-test.dense').length) bad('R38', 'P1-2: Wortschatztest verdichtet');
+  // Build 44 (11): CILS-Prüfungsteil mit einer einzigen Aufgabe – ohne Nummer, auf dem Blatt wie in den Chiavi
+  const eineCils = n => {
+    if (!P[0].querySelector('.cs-h, .cs-cover') && !ALL('.cs-h').length) return false;
+    let k = 1;
+    const li = n.closest('li');
+    for (const d of ['previousElementSibling', 'nextElementSibling']) for (let e = li[d]; e && !e.matches('.cs-h'); e = e[d]) k += e.matches('.hb-q:not(.hb-q-cont)') ? 1 : 0;
+    return k === 1 || li.matches('.hb-q-cont');
+  };
   // P1-3 / P3-5: Nummer bzw. Buchstabe vor jeder Aufgabe im Schlüssel und vor jeder Fortsetzung („continua“)
   // (Sammelzeile mehrerer Kurzantworten: die Buchstaben stehen je Antwort in .kn)
-  ALL('li.hb-kq > b.n, .hb-qh-cont > b.n').forEach(n => !n.textContent.trim() && !n.parentElement.querySelector('.kn') && bad('R38', `P1-3: ohne Nummer „${n.parentElement.textContent.trim().slice(0, 30)}“`));
+  ALL('li.hb-kq > b.n, .hb-qh-cont > b.n').forEach(n => !n.textContent.trim() && !n.parentElement.querySelector('.kn') && !eineCils(n) && bad('R38', `P1-3: ohne Nummer „${n.parentElement.textContent.trim().slice(0, 30)}“`));
   // P1-4: keine Seite nur mit Quellen; eine Zwischenüberschrift im Lesetext steht nie allein am Seitenende
   P.forEach((p, i) => {
     if (!i || !p.querySelector('.hb-list, .hb-key')) return;
@@ -619,6 +632,61 @@ function messen() {
   ALL('table.hb-tbl tbody tr').forEach(tr => tr.querySelector('td.blank') && parseFloat(getComputedStyle(tr).borderBottomWidth) > 0 && bad('R38', 'P3-5: Doppellinie in der Ausfülltabelle'));
   const h1t = ALL('h1')[0]?.textContent.trim().toLocaleLowerCase();
   ALL('.hb-reading > h3').forEach(h => h1t && h.textContent.trim().toLocaleLowerCase() === h1t && bad('R38', `P3-5: Titel des Lesetexts wiederholt die Überschrift „${h1t.slice(0, 30)}“`));
+  /* Build 44 · Druck Runde 7 (R44): Befunde aus runde41/druck.md */
+  const oben = e => [...e.getClientRects()].filter(c => c.width > 0.5)[0];
+  // 4/10: Nummer, Lücke und Satzzeichen danach in einer Zeile
+  ALL('sup.gn').forEach(s => {
+    const g = s.nextElementSibling;
+    const a = oben(s), b = g && oben(g);
+    if (a && b && Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) > lineH(s.parentElement) * 0.8) bad('R44', `4: Nummer ${s.textContent} am Zeilenende, Lücke in der nächsten Zeile`);
+  });
+  ALL('.gp, .hb-gc').forEach(g => {
+    let t = g.nextSibling;
+    if (!t && g.closest('.gz')) t = g.closest('.gz').nextSibling;
+    if (!t || t.nodeType !== 3 || !/^[.,;:!?…»”’)\]]/.test(t.textContent)) return;
+    const w = document.createRange();
+    w.setStart(t, 0);
+    w.setEnd(t, 1);
+    const a = [...g.getClientRects()].pop(), b = w.getClientRects()[0];
+    if (a && b && b.top > a.bottom - 1) bad('R44', `10: Satzzeichen „${t.textContent.slice(0, 1)}“ allein in der nächsten Zeile`);
+  });
+  // 13: Lösung in der Lücke mittig (kein geerbter Einzug)
+  ALL('.gp.filled').forEach(g => parseFloat(getComputedStyle(g).textIndent) && bad('R44', '13: Lösung in der Lücke verschoben'));
+  P.forEach((p, i) => {
+    const lis = [...p.querySelectorAll('.hb-list > li')];
+    // 5: „Fortsetzung“ nur oben auf einer neuen Seite
+    lis.forEach((li, k) => {
+      const vor = lis[k - 1];
+      if (li.matches('.hb-q-cont') && vor && vor.matches('.hb-q')) bad('R44', `5: S.${i + 1} Fortsetzung mitten auf der Seite „${li.textContent.trim().slice(0, 30)}“`);
+    });
+    // 6: erste Teilaufgabe einer Seite immer mit vollem Auftrag
+    const e = i && lis.find(li => li.matches('.hb-q'));
+    if (e && e.querySelector(':scope > .hb-qh > template.hb-voll')) bad('R44', `6: S.${i + 1} beginnt ohne vollen Auftrag „${e.textContent.trim().slice(0, 40)}“`);
+    // 22: keine Seite, auf der von einer Aufgabe nur die Erklärung steht
+    const c = lis.find(li => li.matches('.hb-q-cont'));
+    if (c && ![...c.children].some(x => !x.matches('.hb-qh-cont, p.hb-ex, .n, template'))) bad('R44', `22: S.${i + 1} nur die Erklärung einer Aufgabe`);
+  });
+  // 3: „von 1 bis n“ stimmt für jede Ordnen-Aufgabe (zuletzt gedruckter Hinweis)
+  let bis = 0;
+  ALL('.hb-list > li').forEach(li => {
+    if (li.matches('.hb-ex-title, .hb-sheet, .cs-h')) bis = 0;
+    const k = li.querySelectorAll('.hb-ord:not(.hb-folge) i.bx.num').length;
+    if (!k || li.matches('.hb-q-cont')) return;
+    const h = [...li.querySelectorAll('.hb-qh :is(.hb-ins, .hb-hint, .hb-p)')].map(x => /(?:(?:da|von|from|de|del)\s+1\s+(?:a|bis|to|à|al)\s+|\(1–)(\d+)/.exec(x.textContent)).filter(Boolean).pop();
+    if (h) bis = +h[1];
+    if (bis && bis !== k && !li.nextElementSibling?.matches('.hb-q-cont')) bad('R44', `3: Hinweis „1–${bis}“ bei ${k} Teilen`);
+  });
+  // 14: „1. ___ · 2. ___“ als Paare; 15: zweite Zeile einer Möglichkeit unter dem Text
+  ALL('.hb-gap').forEach(g => /^\s*1[.)]\s*\S?\s*·\s*2[.)]/.test(g.textContent) && bad('R44', `14: Reihenfolge als Fließtext „${g.textContent.trim().slice(0, 30)}“`));
+  // 18: Zeichen ohne Glyphe in den Druckschriften nur gezeichnet
+  const roh = P.map(p => p.textContent).join(' ').match(/[≠↑↓☺☹ʃʒ₂⅓\u00AD]/);
+  if (roh) bad('R44', `18: Zeichen „${roh[0]}“ (U+${roh[0].codePointAt(0).toString(16)}) ohne Druckschrift`);
+  // 17: italienisches Blatt ohne deutsche Erklärung
+  if (L0 === 'it') ALL('p.hb-ex').forEach(e => !/ = /.test(e.textContent) && /(?:^|\s)(?:der|die|das|und|ist|wird|nicht|heißt)\s/.test(e.textContent.replace(/[„«“][^“”»]*[“”»]/g, '')) && bad('R44', `17: deutsche Erklärung auf italienischem Blatt „${e.textContent.trim().slice(0, 40)}“`));
+  // Fortsetzung in der Sprache des Blatts (auch der dritte Teil einer Aufgabe)
+  if (L0 !== 'de') ALL('.hb-qh-cont, .hb-qh-lines').forEach(e => /Fortsetzung|Deine Antwort/i.test(e.textContent) && bad('R44', '5: „Fortsetzung“ auf einem fremdsprachigen Blatt'));
+  // 19: Schreiblinie im Wortschatztest endet vor der nächsten Spalte
+  ALL('table.doc-test td.blank:not(:last-child)').slice(0, 1).forEach(e => /^100%/.test(getComputedStyle(e).backgroundSize) && bad('R44', '19: Schreiblinie stößt an die nächste Spalte'));
   // P2-2: Notizlinien zu einem langen Text füllen ihre Seite (kein leerer Raum unter sechs Linien)
   P.forEach((p, i) => {
     const fl = [...p.querySelectorAll('.hb-line.hb-fl')].pop();
@@ -799,7 +867,7 @@ function messen() {
   const rows = [];
   const ruleStat = {};
   let failed = 0;
-  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07', 'P5-01', 'P5-02', 'P5-03', 'P5-04', 'R38', 'R39'];
+  const RULES = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'Name', 'WP7', 'WP8', 'Pkt', 'P3', 'P4-01', 'P4-02', 'P4-03', 'P4-04', 'P4-06', 'P4-07', 'P5-01', 'P5-02', 'P5-03', 'P5-04', 'R38', 'R39', 'R44'];
   const ptsOf = {};
   RULES.forEach(r => (ruleStat[r] = { ok: 0, fail: 0 }));
   const pagesOf = {};
@@ -845,6 +913,54 @@ function messen() {
       console.log(`FAIL Pkt ${a}: Blatt ${ptsOf[a]} Punkte, Schlüssel ${b} ${ptsOf[b]}`);
     }
 
+  /* Build 44 · Druck Runde 7 (2): Nummernnachweis – jede sichtbare Nummer auf Blatt, Lösung und in Word gehört zur Antwort mit
+     derselben Nummer im Schlüssel. Fester Satz in jedem Lauf, der ganze Bestand mit ALLE=1. */
+  await reset();
+  await page.evaluate(`void 0;${[nummernLesen, nummernPruefen, wordPruefen, bestandPruefen].join(';')};Object.assign(window,{nummernLesen,nummernPruefen,wordPruefen,bestandPruefen})`);
+  const nachweis = (ids, art) =>
+    page.evaluate(
+      ([ids, art]) => {
+        const w = [];
+        const lies = (sol, wort) => {
+          document.querySelectorAll('dialog[open]').forEach(x => x.close());
+          if (art === 'mappe') (wsDraft = { title: 'Nummern', sheets: [[...ids]], rule: false, ruleSet: true }), wsPrint(sol);
+          else if (art === 'cils') ((docCurrent = { kind: 'cils', solutions: sol }), dlgShow({ title: 'CILS', side: '', paper: cilsSheetHTML(ids, sol, 'CILS') }));
+          else showTeaching(ids[0]), printTeaching(sol);
+          const r = nummernLesen();
+          if (wort) w.push(...wordPruefen(r, docWordHTML(), sol));
+          return r;
+        };
+        const xs = ids.map(findTask);
+        const a = lies(0, true), l = lies(1, true), k = lies(2, false);
+        const e = nummernPruefen(xs, a, l, k);
+        e.fehler.push(...w);
+        return e;
+      },
+      [ids, art]
+    ).catch(e => ({ aufgaben: 0, nummern: 0, fehler: ['Fehler: ' + e.message.split('\n')[0]] }));
+  let nrA = 0, nrN = 0, nrF = 0;
+  const NR_FEST = [
+    // eigene Nummern 31–36, 7a/7b, Text ordnen, zwei Lücken je Zeile, Fehler in anderer Reihenfolge, Tabelle, Zuordnen, Kategorien, Hören, Ordnen
+    ...['g-daje-202-043', 'g-daje-202-166', 'g-daje-202-126', 'g-daje-b1b2-134', 'g-daje-b1b2-198', 'g-daje-b1b2-047', 'g-daje-b1b2-001', 'g-it11-relativi-l3', 'g-it13-leseverstehen-s1', 'g-ecco1-ere-presente-m2', 'it-a2-ordine-al-bar'].map(id => [[id], '']),
+    [F5, 'mappe'],
+    [ABI, 'mappe'],
+    [['g-daje-202-043'], 'mappe'],
+    // CILS: Prüfungsteile mit einer und mit mehreren Aufgaben
+    [['g-it13-leseverstehen-s1', 'it-a2-ordine-al-bar', 'g-daje-202-012'], 'cils'],
+    [['g-it13-scrittura-s3'], 'cils'] // Teil B: B.1 auf Blatt und Schlüssel
+  ];
+  if (!filt && !process.env.CASES) {
+    for (const [ids, art] of NR_FEST) {
+      const e = await nachweis(ids, art);
+      (nrA += e.aufgaben), (nrN += e.nummern), (nrF += e.fehler.length);
+      if (e.fehler.length || !e.nummern) (failed++, console.log(`FAIL Nummern ${art} ${ids.join('+')}: ${e.fehler.slice(0, 4).join(' | ')}`));
+    }
+    console.log(`Nummern: ${NR_FEST.length} feste Fälle, ${nrA} Aufgaben, ${nrN} Nummern (Blatt und Lösung) gegen Schlüssel und Word, ${nrF} Fehler`);
+    const b = await page.evaluate(() => bestandPruefen());
+    if (b.fehler.length) (failed++, console.log('FAIL Bestand: ' + b.fehler.slice(0, 10).join(' | ')));
+    console.log(`Bestand: ${b.text}`);
+  }
+
   // ALLE=1: jedes Grammatik- und Hörpaket als Einzelblatt (nur DOM, ohne PDF)
   if (process.env.ALLE) {
     const ids = await page.evaluate(() => [...contentList('grammar'), ...contentList('listening')].filter(x => x.questions?.length).map(x => x.id)).then(a => (process.env.NUR ? a.filter(id => process.env.NUR.split(',').includes(id)) : a));
@@ -870,6 +986,19 @@ function messen() {
     }
     console.log(`ALLE: ${n - bad}/${n} Pakete ohne Befund; je Regel: ${JSON.stringify(perRule)}`);
     if (bad) failed++;
+    await reset();
+    await page.evaluate(`void 0;${[nummernLesen, nummernPruefen, wordPruefen, bestandPruefen].join(';')};Object.assign(window,{nummernLesen,nummernPruefen,wordPruefen,bestandPruefen})`);
+    // CILS-Heft: jedes Hörpaket und jedes zehnte Grammatikpaket einzeln (auch Prüfungsteile mit einer einzigen Aufgabe), Mappen zu fünft
+    const cils = ids.filter((id, i) => i % 10 === 0 || !/^g-/.test(id));
+    const mappen = Array.from({ length: Math.ceil(ids.length / 5) }, (_, i) => ids.slice(i * 5, i * 5 + 5)).filter((_, i) => i % 5 === 0);
+    let a = 0, z = 0, f = 0;
+    for (const [i, art] of [...ids.map(i => [[i], '']), ...cils.map(c => [[c], 'cils']), ...mappen.map(m => [m, 'mappe'])]) {
+      const e = await nachweis(i, art);
+      (a += e.aufgaben), (z += e.nummern);
+      if (e.fehler.length) f++, console.log(`FAIL Nummern ${i}: ${e.fehler.slice(0, 3).join(' | ')}`);
+    }
+    console.log(`ALLE Nummern: ${ids.length} Pakete einzeln, ${cils.length} im CILS-Heft, ${mappen.length} Mappen zu fünft: ${a} Aufgaben, ${z} Nummern geprüft, ${f} mit Fehler`);
+    if (f) failed++;
   }
 
   await browser.close();

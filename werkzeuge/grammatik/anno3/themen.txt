@@ -389,7 +389,7 @@ La Calabria, con capoluogo Catanzaro, è una delle regioni italiane più povere.
 Spalten: dato | Lombardia | Calabria
 capoluogo | [Milano] | [Catanzaro]
 abitanti per km² (2026) | [423/circa 423/ca. 423/422,6/422.6] | [120/circa 120/ca. 120/119,7/119.7]
-tasso di disoccu­pazione 2022 | [4,9 %/4,9%/4,9/4.9 %/4.9%/4.9/4,9 per cento] | [14,6 %/14,6%/14,6/14.6 %/14.6%/14.6/14,6 per cento]
+tasso di disoccupazione 2022 | [4,9 %/4,9%/4,9/4.9 %/4.9%/4.9/4,9 per cento] | [14,6 %/14,6%/14,6/14.6 %/14.6%/14.6/14,6 per cento]
 ! Dati citati da Wikipedia: abitanti al 30 settembre 2026 (ISTAT); disoccupazione 2022 in Lombardia (ISTAT) e in Calabria (Eurostat). || Daten zitiert nach Wikipedia: Einwohner am 30. September 2026 (ISTAT); Arbeitslosigkeit 2022 in der Lombardei (ISTAT) und in Kalabrien (Eurostat).
 
 ?mc | Che cosa dice il testo sul divario tra Nord e Sud? || Was sagt der Text über den Abstand zwischen Nord und Süd?
