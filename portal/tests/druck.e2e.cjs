@@ -54,6 +54,7 @@ const F12 = ['g-it12-grammatica-m2', 'g-it12-lessico-l1', 'g-it12-lessico-s2', '
 const ABI = ['g-it13-leseverstehen-s1', 'g-it13-scrittura-s1', 'g-it13-sprachmittlung-s2'];
 // [Name, Setup, Grenze der Seitenzahl (R8) oder 0, Art: blatt|loes|key|liste]
 let CASES = [
+  ['b47-alterati', one('g-ecco2-alterati-prefissi-l1', 0), 1, 'blatt'], // Build 47 (f): „-accio/-accia“ im Spaltenkopf
   ['t-luecke-liste', one('g-daje-202-003', 0), 1, 'blatt'],
   ['t-wortkasten', one('g-daje-202-012', 0), 1, 'blatt'],
   ['t-zuordnen', one('g-daje-202-020', 0), 1, 'blatt'],

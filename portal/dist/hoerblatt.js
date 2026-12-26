@@ -500,7 +500,7 @@ function hbBody(q, t, sol) {
     case 'speaker_match': {
       // Build 44 (20): bis drei Spalten mit langen Köpfen („azione unica e finita …“) breiter – der Kopf wird nicht fünf Zeilen hoch
       const weit = q.categories.length <= 3 && q.categories.some(c => c.label.length > 14) ? ' weit' : '';
-      return `<table class="hb-grid${weit}"><thead><tr><th></th>${q.categories.map(c => `<th>${esc(c.label)}</th>`).join('')}</tr></thead><tbody>${hbNums(q).parts
+      return `<table class="hb-grid${weit}"><thead><tr><th></th>${q.categories.map(c => `<th>${docNw(c.label)}</th>`).join('')}</tr></thead><tbody>${hbNums(q).parts
         .map(({ z: it, n }) => `<tr><td><b>${n}</b>${rich(it.text)}</td>${q.categories.map(c => `<td class="c"><i class="bx ${sol && it.category === c.id ? 'on' : ''}"></i></td>`).join('')}</tr>`)
         .join('')}</tbody></table>`;
     }
