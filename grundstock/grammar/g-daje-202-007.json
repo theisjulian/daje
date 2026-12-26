@@ -51,7 +51,9 @@
     "Nella sala verde",
     "In sala verde",
     "Sala verde",
-    "La sala verde"
+    "La sala verde",
+    "Si svolge nella sala verde",
+    "Lo scambio si svolge nella sala verde"
    ],
    "modelAnswer": "Nella sala verde.",
    "promptHelp": "Lies den Text und antworte mit wenigen Worten. Wo findet der Tausch statt, wenn es regnet?"
@@ -65,7 +67,9 @@
     "Giovedì pomeriggio",
     "Il giovedì",
     "Giovedì",
-    "Di giovedì pomeriggio"
+    "Di giovedì pomeriggio",
+    "Si registrano il giovedì pomeriggio",
+    "I racconti si registrano il giovedì pomeriggio"
    ],
    "modelAnswer": "Il giovedì pomeriggio.",
    "promptHelp": "Wann werden die Geschichten aufgenommen?"
@@ -81,7 +85,11 @@
     "Alle 20",
     "Fino alle 20:00",
     "Alle 20:00",
-    "Venti"
+    "Venti",
+    "Resta aperta fino alle venti",
+    "Resta aperta fino alle 20",
+    "La sala studio resta aperta fino alle venti",
+    "La sala studio resta aperta fino alle 20"
    ],
    "modelAnswer": "Fino alle venti.",
    "promptHelp": "Bis wie viel Uhr ist der Lernraum mittwochs geöffnet?"

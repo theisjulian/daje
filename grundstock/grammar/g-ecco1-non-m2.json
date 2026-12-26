@@ -65,7 +65,8 @@
      "id": "s2",
      "start": "Parli spagnolo?",
      "acceptedAnswers": [
-      "No, non parlo spagnolo"
+      "No, non parlo spagnolo",
+      "No, non parlo lo spagnolo"
      ],
      "modelAnswer": "No, non parlo spagnolo."
     },

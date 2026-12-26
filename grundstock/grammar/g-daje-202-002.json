@@ -106,7 +106,12 @@
     "I suoi racconti",
     "Un racconto",
     "Un racconto breve",
-    "Uno dei suoi racconti brevi"
+    "Uno dei suoi racconti brevi",
+    "Vuole leggere uno dei suoi racconti",
+    "Vuole leggere un suo racconto",
+    "Vuole leggere uno dei suoi testi",
+    "Viola vuole leggere uno dei suoi racconti",
+    "Viola vuole leggere uno dei suoi testi"
    ],
    "modelAnswer": "Uno dei suoi racconti.",
    "promptHelp": "Was möchte Viola im Radio vorlesen?"
@@ -118,7 +123,8 @@
    "acceptedAnswers": [
     "Il volume",
     "Volume",
-    "Controlla il volume"
+    "Controlla il volume",
+    "Karim controlla il volume"
    ],
    "modelAnswer": "Il volume.",
    "promptHelp": "Was überprüft Karim beim Radio?"

@@ -214,6 +214,7 @@ const OFFEN = [];
 // 6 · Build 24: Texte nur in einer Klasse – Pakete aus der OFFEN-Liste mit echtem Text (Wortlaut in fixtures/rest24-quellen.json)
 {
   const FX24 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'rest24-quellen.json'), 'utf8'));
+  const BERICHTIGT = { 'g-daje-b1b2-195': [['il sestiere di San Marco', 'i sestieri di San Marco']] };
   const ids24 = Object.keys(FX24).filter(k => k.startsWith('g-'));
   ok(ids24.length >= 20, 'Build 24: Pakete mit Fixture (' + ids24.length + ')');
   for (const id of ids24) {
@@ -238,7 +239,12 @@ const OFFEN = [];
       }
       // Fehlertexte: erst die Korrekturen einsetzen, dann gegen das Original prüfen
       const err = id => q.errors.find(e => e.id === id);
-      const t = q.type === 'error_correction' ? q.text.replace(/\[\[(e\d+)\]\]/g, (m, e) => err(e).acceptedAnswers[0]) : q.text;
+      let t = q.type === 'error_correction' ? q.text.replace(/\[\[(e\d+)\]\]/g, (m, e) => err(e).acceptedAnswers[0]) : q.text;
+      // Build 41: im Zitat berichtigter Sprachfehler des Originals – nur erlaubt, wenn der Quellenvermerk ihn nennt
+      for (const [neu, alt] of BERICHTIGT[id] || []) {
+        ok(t.includes(neu) && s.citation.includes('«' + alt + '» → «' + neu + '»'), id + ': Berichtigung im Quellenvermerk');
+        t = t.replace(neu, alt);
+      }
       wortlaut(t, q.gaps, F.text, id + '/' + q.id, z => (F.skip || []).some(r => new RegExp(r).test(z)));
       if (q.gaps && q.gaps.length) {
         const alle = Object.fromEntries(q.gaps.map(g => [g.id, g.answer || g.acceptedAnswers[0]]));

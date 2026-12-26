@@ -65,26 +65,37 @@
      "start": "Il treno è più caro dell’autobus. → L’autobus è …",
      "acceptedAnswers": [
       "meno caro del treno",
-      "più economico del treno"
+      "più economico del treno",
+      "meno costoso del treno"
      ],
-     "modelAnswer": "L’autobus è meno caro del treno. (Anche: più economico del treno.)"
+     "modelAnswer": "L’autobus è meno caro del treno. (Anche: più economico del treno, meno costoso del treno.)"
     },
     {
      "id": "s3",
      "start": "Sara canta meglio di me. → Io canto …",
      "acceptedAnswers": [
-      "peggio di Sara"
+      "peggio di Sara",
+      "meno bene di Sara"
      ],
-     "modelAnswer": "Io canto peggio di Sara."
+     "modelAnswer": "Io canto peggio di Sara. (Anche: meno bene di Sara.)",
+     "reject": [
+      "più peggio"
+     ],
+     "hint": "più peggio → senza più"
     },
     {
      "id": "s4",
      "start": "Il primo film è migliore del secondo. → Il secondo film è …",
      "acceptedAnswers": [
       "peggiore del primo",
-      "meno buono del primo"
+      "meno buono del primo",
+      "meno bello del primo"
      ],
-     "modelAnswer": "Il secondo film è peggiore del primo. (Anche: meno buono del primo.)"
+     "modelAnswer": "Il secondo film è peggiore del primo. (Anche: meno buono del primo, meno bello del primo.)",
+     "reject": [
+      "più peggiore"
+     ],
+     "hint": "più peggiore → senza più"
     },
     {
      "id": "s5",
@@ -119,7 +130,11 @@
       "più grande di Tommaso",
       "più vecchio di Tommaso"
      ],
-     "modelAnswer": "Paolo è maggiore di Tommaso. (Anche: più grande di Tommaso, più vecchio di Tommaso.)"
+     "modelAnswer": "Paolo è maggiore di Tommaso. (Anche: più grande di Tommaso, più vecchio di Tommaso.)",
+     "reject": [
+      "più maggiore"
+     ],
+     "hint": "più maggiore → senza più"
     },
     {
      "id": "s9",

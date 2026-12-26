@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 14,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -59,23 +59,19 @@
     },
     {
      "id": "i2",
-     "text": "ho ancora"
+     "text": "ho"
     },
     {
      "id": "i3",
-     "text": "fatto"
+     "text": "ancora"
     },
     {
      "id": "i4",
-     "text": "i compiti"
+     "text": "fatto i compiti"
     },
     {
      "id": "i5",
-     "text": "per"
-    },
-    {
-     "id": "i6",
-     "text": "domani."
+     "text": "per domani."
     }
    ]
   },
@@ -89,19 +85,15 @@
    "items": [
     {
      "id": "i1",
-     "text": "Abbiamo già"
+     "text": "Abbiamo"
     },
     {
      "id": "i2",
-     "text": "visto"
+     "text": "già"
     },
     {
      "id": "i3",
-     "text": "il"
-    },
-    {
-     "id": "i4",
-     "text": "film."
+     "text": "visto il film."
     }
    ]
   },

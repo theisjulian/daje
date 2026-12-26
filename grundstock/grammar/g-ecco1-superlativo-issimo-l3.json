@@ -57,7 +57,11 @@
      "acceptedAnswers": [
       "buonissimo"
      ],
-     "modelAnswer": "Il gelato è buonissimo."
+     "modelAnswer": "Il gelato è buonissimo.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s2",
@@ -65,7 +69,11 @@
      "acceptedAnswers": [
       "bellissima"
      ],
-     "modelAnswer": "La città è bellissima."
+     "modelAnswer": "La città è bellissima.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s3",
@@ -73,7 +81,11 @@
      "acceptedAnswers": [
       "facilissimo"
      ],
-     "modelAnswer": "Il test è facilissimo."
+     "modelAnswer": "Il test è facilissimo.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s4",
@@ -81,7 +93,11 @@
      "acceptedAnswers": [
       "bravissime"
      ],
-     "modelAnswer": "Le ragazze sono bravissime."
+     "modelAnswer": "Le ragazze sono bravissime.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s5",
@@ -89,7 +105,11 @@
      "acceptedAnswers": [
       "lunghissimo"
      ],
-     "modelAnswer": "Il viaggio è lunghissimo."
+     "modelAnswer": "Il viaggio è lunghissimo.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s6",
@@ -97,7 +117,11 @@
      "acceptedAnswers": [
       "carissimi"
      ],
-     "modelAnswer": "I libri sono carissimi."
+     "modelAnswer": "I libri sono carissimi.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s7",
@@ -105,7 +129,11 @@
      "acceptedAnswers": [
       "noiosissima"
      ],
-     "modelAnswer": "La lezione è noiosissima."
+     "modelAnswer": "La lezione è noiosissima.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s8",
@@ -113,7 +141,11 @@
      "acceptedAnswers": [
       "piccolissimo"
      ],
-     "modelAnswer": "Il cane è piccolissimo."
+     "modelAnswer": "Il cane è piccolissimo.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     }
    ]
   }

@@ -54,7 +54,8 @@
     "Consegna libri",
     "Consegna i libri",
     "Ines consegna libri",
-    "Libri a chi non può andare in biblioteca"
+    "Libri a chi non può andare in biblioteca",
+    "Ines consegna i libri"
    ],
    "modelAnswer": "Libri.",
    "promptHelp": "Lies den Text und antworte mit wenigen Worten. Was liefert Ines aus?"
@@ -68,7 +69,10 @@
     "Un suo collega",
     "Il collega",
     "Un collega con il furgone",
-    "Un collega col furgone"
+    "Un collega col furgone",
+    "La accompagna un collega",
+    "L’accompagna un collega",
+    "Un collega accompagna Ines"
    ],
    "modelAnswer": "Un collega.",
    "promptHelp": "Wer begleitet Ines, wenn es stark regnet?"
@@ -82,7 +86,9 @@
     "Sabato",
     "Di sabato",
     "Non lavora il sabato",
-    "Il sabato non lavora"
+    "Il sabato non lavora",
+    "Ines non lavora il sabato",
+    "Il sabato Ines non lavora"
    ],
    "modelAnswer": "Il sabato.",
    "promptHelp": "Wann arbeitet Ines nicht?"
@@ -96,7 +102,10 @@
     "Con la figlia",
     "Con la sua figlia",
     "Sua figlia",
-    "La figlia"
+    "La figlia",
+    "Cucina con sua figlia",
+    "Ines cucina con sua figlia",
+    "La sera Ines cucina con sua figlia"
    ],
    "modelAnswer": "Con sua figlia.",
    "promptHelp": "Mit wem kocht Ines abends?"
@@ -110,7 +119,10 @@
     "Lo zio",
     "Il suo zio",
     "Lo zio di Ayo",
-    "Gli ha insegnato suo zio"
+    "Gli ha insegnato suo zio",
+    "Suo zio gli ha insegnato",
+    "Gliel’ha insegnato suo zio",
+    "Suo zio ha insegnato ad Ayo a riparare biciclette"
    ],
    "modelAnswer": "Suo zio.",
    "promptHelp": "Wer hat Ayo beigebracht, Fahrräder zu reparieren?"
@@ -124,7 +136,10 @@
     "Una collega",
     "Con la sua collega",
     "Con una sua collega",
-    "Con la collega"
+    "Con la collega",
+    "Condivide l’officina con una collega",
+    "Ayo condivide l’officina con una collega",
+    "La condivide con una collega"
    ],
    "modelAnswer": "Con una collega.",
    "promptHelp": "Mit wem teilt sich Ayo die Werkstatt?"
@@ -139,7 +154,9 @@
     "Prima di cominciare il lavoro",
     "Prima di iniziare il lavoro",
     "Prima del lavoro",
-    "Prima della riparazione"
+    "Prima della riparazione",
+    "Lo spiegano prima di cominciare",
+    "Spiegano il costo prima di cominciare"
    ],
    "modelAnswer": "Prima di cominciare.",
    "promptHelp": "Wann erklären sie der Kundschaft die Kosten?"
@@ -151,7 +168,8 @@
    "acceptedAnswers": [
     "Lezioni di manutenzione",
     "Delle lezioni di manutenzione",
-    "Organizzano lezioni di manutenzione"
+    "Organizzano lezioni di manutenzione",
+    "Nei mesi tranquilli organizzano lezioni di manutenzione"
    ],
    "modelAnswer": "Lezioni di manutenzione.",
    "promptHelp": "Was organisieren sie in den ruhigen Monaten?"

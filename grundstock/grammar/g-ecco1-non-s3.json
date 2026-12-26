@@ -89,7 +89,10 @@
      "id": "s5",
      "start": "Parli francese? (inglese)",
      "acceptedAnswers": [
-      "No, non parlo francese. Parlo inglese"
+      "No, non parlo francese. Parlo inglese",
+      "No, non parlo il francese. Parlo l’inglese",
+      "No, non parlo il francese. Parlo inglese",
+      "No, non parlo francese. Parlo l’inglese"
      ],
      "modelAnswer": "No, non parlo francese. Parlo inglese."
     },
@@ -113,7 +116,10 @@
      "id": "s8",
      "start": "Studi tedesco? (italiano)",
      "acceptedAnswers": [
-      "No, non studio tedesco. Studio italiano"
+      "No, non studio tedesco. Studio italiano",
+      "No, non studio il tedesco. Studio l’italiano",
+      "No, non studio il tedesco. Studio italiano",
+      "No, non studio tedesco. Studio l’italiano"
      ],
      "modelAnswer": "No, non studio tedesco. Studio italiano."
     }

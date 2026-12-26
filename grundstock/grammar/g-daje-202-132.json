@@ -186,7 +186,8 @@
    "prompt": "Le fotografie? Li porto io.",
    "promptHelp": "Korrigiere den Fehler im Satz „Le fotografie? Li porto io.“.",
    "acceptedAnswers": [
-    "Le fotografie? Le porto io."
+    "Le fotografie? Le porto io.",
+    "Le porto io."
    ],
    "modelAnswer": "Le fotografie? Le porto io."
   },

@@ -80,7 +80,8 @@
      "id": "g4",
      "wrong": "Nessuno non parla",
      "acceptedAnswers": [
-      "Nessuno parla"
+      "Nessuno parla",
+      "Non parla nessuno"
      ]
     },
     {
@@ -109,6 +110,7 @@
      "wrong": "nessuno",
      "acceptedAnswers": [
       "niente",
+      "nulla",
       "mai",
       "più"
      ]

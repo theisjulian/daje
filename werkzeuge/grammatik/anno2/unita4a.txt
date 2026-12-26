@@ -513,8 +513,8 @@ Con questo programma lavoro (+ bene) [meglio] e (+ veloce) [più velocemente].
 %übung mittel | Confronta
 ?ergaenzen | Leggi e completa il confronto. || Lies und ergänze den Vergleich.
 Luca corre velocemente, Marco molto velocemente. → Marco corre … | più velocemente di Luca | Marco corre più velocemente di Luca.
-Anna canta bene, Sara molto bene. → Sara canta … | meglio di Anna | Sara canta meglio di Anna.
-Io cucino male, mio fratello molto male. → Mio fratello cucina … | peggio di me | Mio fratello cucina peggio di me.
+Anna canta bene, Sara molto bene. → Sara canta … | meglio di Anna | Sara canta meglio di Anna. | nicht: più meglio | tipp: più meglio → senza più
+Io cucino male, mio fratello molto male. → Mio fratello cucina … | peggio di me | Mio fratello cucina peggio di me. | nicht: più peggio | tipp: più peggio → senza più
 Il nonno guida lentamente, la nonna molto lentamente. → La nonna guida … | più lentamente del nonno | La nonna guida più lentamente del nonno.
 Chiara lavora attentamente, Davide poco attentamente. → Davide lavora … | meno attentamente di Chiara | Davide lavora meno attentamente di Chiara.
 Tu parli chiaramente, il prof molto chiaramente. → Il prof parla … | più chiaramente di te | Il prof parla più chiaramente di te.

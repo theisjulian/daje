@@ -152,10 +152,10 @@ Io [hai=>ho] una bici nuova.
 … ? – Sì, ho due sorelle. | Hai fratelli/Hai sorelle/Hai delle sorelle/Hai dei fratelli | Hai fratelli?
 … ? – No, non abbiamo animali. | Avete animali/Avete un animale/Avete degli animali | Avete animali?
 … ? – Mio fratello ha diciotto anni. | Quanti anni ha tuo fratello | Quanti anni ha tuo fratello?
-… ? – Sì, ho un cellulare nuovo. | Hai un cellulare | Hai un cellulare nuovo?
+… ? – Sì, ho un cellulare nuovo. | Hai un cellulare/Hai il cellulare | Hai un cellulare nuovo?
 … ? – I nonni hanno settant’anni. | Quanti anni hanno i nonni/Quanti anni hanno i tuoi nonni | Quanti anni hanno i tuoi nonni?
 … ? – Abbiamo quattordici anni. | Quanti anni avete | Quanti anni avete?
-… ? – No, Marco non ha fratelli. | Marco ha fratelli/Ha fratelli Marco | Marco ha fratelli?
+… ? – No, Marco non ha fratelli. | Marco ha fratelli/Ha fratelli Marco/Marco ha dei fratelli/Ha dei fratelli Marco | Marco ha fratelli?
 ! Domande con «quanti anni» + avere. || Fragen mit „quanti anni“ + avere.
 
 @thema mi-piace | 2 · La mia camera | Per cominciare | (Non) mi piace / mi piacciono | 2

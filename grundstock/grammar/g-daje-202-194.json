@@ -53,7 +53,10 @@
     "Si occuperà delle storie",
     "Le storie per i bambini",
     "La parte delle storie",
-    "Le storie e i racconti"
+    "Le storie e i racconti",
+    "Giada si occuperà delle storie",
+    "Seguirà le storie",
+    "Giada seguirà le storie"
    ],
    "modelAnswer": "Le storie.",
    "promptHelp": "Lies den Text und antworte mit wenigen Worten. Welchen Teil des Workshops wird Giada übernehmen?"
@@ -67,7 +70,11 @@
     "Durante la festa della scuola",
     "Alla festa scolastica",
     "A una festa della scuola",
-    "Alla festa della sua scuola"
+    "Alla festa della sua scuola",
+    "L’ha conosciuta alla festa della scuola",
+    "L’ha conosciuta durante la festa della scuola",
+    "Ha conosciuto la responsabile alla festa della scuola",
+    "Ha conosciuto la responsabile durante la festa della scuola"
    ],
    "modelAnswer": "Alla festa della scuola.",
    "promptHelp": "Wo hat Giada die Leiterin kennengelernt?"
@@ -88,7 +95,9 @@
     "Sei",
     "6",
     "Sei persone",
-    "6 persone"
+    "6 persone",
+    "Comprende sei persone",
+    "Il gruppo comprende sei persone"
    ],
    "modelAnswer": "Sei.",
    "promptHelp": "Wie viele Personen gehören zur Gruppe?"
@@ -102,7 +111,8 @@
     "2",
     "Due persone",
     "Due studiano musica",
-    "2 persone"
+    "2 persone",
+    "Due persone studiano musica"
    ],
    "modelAnswer": "Due.",
    "promptHelp": "Wie viele davon studieren Musik?"
@@ -122,7 +132,8 @@
    "acceptedAnswers": [
     "La responsabile",
     "La responsabile del centro",
-    "La responsabile del progetto"
+    "La responsabile del progetto",
+    "La responsabile aiuterà a semplificarli"
    ],
    "modelAnswer": "La responsabile.",
    "promptHelp": "Wer wird helfen, sie zu vereinfachen?"
@@ -136,7 +147,9 @@
     "Sabato mattina",
     "Il sabato",
     "Di sabato mattina",
-    "Sabato"
+    "Sabato",
+    "Saranno il sabato mattina",
+    "Gli incontri saranno il sabato mattina"
    ],
    "modelAnswer": "Il sabato mattina.",
    "promptHelp": "Wann finden die Treffen statt?"
@@ -191,7 +204,8 @@
     "In biblioteca",
     "Nella biblioteca",
     "In biblioteca domenica",
-    "Alla biblioteca"
+    "Alla biblioteca",
+    "Propone di incontrarsi in biblioteca"
    ],
    "modelAnswer": "In biblioteca.",
    "promptHelp": "Wo schlägt Giada vor, sich am Sonntag zu treffen?"

@@ -51,7 +51,10 @@
     "Officina Foto",
     "Il corso A",
     "Il corso Officina Foto",
-    "A"
+    "A",
+    "Officina Foto costa sessanta euro",
+    "Il corso Officina Foto costa sessanta euro",
+    "Il corso A costa sessanta euro"
    ],
    "modelAnswer": "Officina Foto.",
    "promptHelp": "Lies den Text und antworte mit wenigen Worten. Welcher Kurs kostet sechzig Euro?"
@@ -65,7 +68,10 @@
     "Il laboratorio B",
     "Il corso B",
     "Il laboratorio Sguardi di sabato",
-    "B"
+    "B",
+    "Sguardi di sabato si svolge il sabato",
+    "Il laboratorio B si svolge il sabato",
+    "Il corso B si svolge il sabato"
    ],
    "modelAnswer": "Sguardi di sabato.",
    "promptHelp": "Welcher Kurs findet am Samstag statt?"
@@ -78,7 +84,9 @@
     "Officina Foto",
     "Il corso A",
     "Il corso Officina Foto",
-    "A"
+    "A",
+    "Officina Foto permette di usare una macchina fotografica",
+    "Il corso A permette di usare una macchina fotografica"
    ],
    "modelAnswer": "Officina Foto.",
    "promptHelp": "In welchem Kurs kann man eine Kamera benutzen?"
@@ -92,7 +100,10 @@
     "Il laboratorio B",
     "Il corso B",
     "Il laboratorio Sguardi di sabato",
-    "B"
+    "B",
+    "Sguardi di sabato comprende tre incontri",
+    "Il laboratorio B comprende tre incontri",
+    "Il corso B comprende tre incontri"
    ],
    "modelAnswer": "Sguardi di sabato.",
    "promptHelp": "Welcher Kurs umfasst drei Treffen?"
@@ -106,7 +117,10 @@
     "Il laboratorio B",
     "Il gruppo di Sguardi di sabato",
     "Il gruppo B",
-    "B"
+    "B",
+    "Sguardi di sabato può avere quindici partecipanti",
+    "Il gruppo di Sguardi di sabato può avere quindici partecipanti",
+    "Il gruppo B può avere quindici partecipanti"
    ],
    "modelAnswer": "Sguardi di sabato.",
    "promptHelp": "Welche Gruppe kann fünfzehn Teilnehmende haben?"

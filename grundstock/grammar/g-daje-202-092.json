@@ -69,7 +69,9 @@
     "Il modulo firmato",
     "Il modulo",
     "Ha consegnato il modulo firmato",
-    "Ha già consegnato il modulo firmato"
+    "Ha già consegnato il modulo firmato",
+    "Elena ha consegnato il modulo firmato",
+    "Elena ha già consegnato il modulo firmato"
    ],
    "modelAnswer": "Il modulo firmato.",
    "promptHelp": "Was hat Elena schon abgegeben?"
@@ -82,7 +84,12 @@
     "Un laboratorio di fotografia",
     "Il laboratorio di fotografia",
     "Un laboratorio fotografico",
-    "Laboratorio di fotografia"
+    "Laboratorio di fotografia",
+    "Visiterà un laboratorio di fotografia",
+    "Il gruppo visiterà un laboratorio di fotografia",
+    "Visiteranno un laboratorio di fotografia",
+    "Visiterà un laboratorio fotografico",
+    "Il gruppo visiterà un laboratorio fotografico"
    ],
    "modelAnswer": "Un laboratorio di fotografia.",
    "promptHelp": "Was wird die Gruppe besichtigen?"
@@ -96,7 +103,9 @@
     "Il venerdì",
     "Lo comprerà venerdì",
     "Venerdì prossimo",
-    "Questo venerdì"
+    "Questo venerdì",
+    "Comprerà il quaderno venerdì",
+    "Elena comprerà il quaderno venerdì"
    ],
    "modelAnswer": "Venerdì.",
    "promptHelp": "Wann wird Elena das Heft kaufen?"
@@ -122,7 +131,10 @@
     "Soltanto una",
     "Solo una borsa",
     "1",
-    "Una sola"
+    "Una sola",
+    "Chiede di portare una sola borsa",
+    "La scuola chiede di portare una sola borsa",
+    "Chiede di portare una borsa"
    ],
    "modelAnswer": "Una.",
    "promptHelp": "Wie viele Taschen soll man laut der Schule mitbringen?"

@@ -67,7 +67,8 @@
      "id": "e3",
      "wrong": "dentro casa",
      "acceptedAnswers": [
-      "lontano da casa"
+      "lontano da casa",
+      "fuori casa"
      ]
     },
     {
@@ -88,7 +89,9 @@
      "id": "e6",
      "wrong": "posto rumorosamente",
      "acceptedAnswers": [
-      "posto tranquillo"
+      "posto tranquillo",
+      "posto silenzioso",
+      "posto libero"
      ]
     },
     {

@@ -46,7 +46,7 @@
   {
    "id": "q1s1",
    "type": "ordering",
-   "prompt": "Riordina i segmenti di ogni frase. Conserva maiuscole, punteggiatura e legami sintattici; sono accettabili varianti grammaticali che mantengono il significato.",
+   "prompt": "Riordina i segmenti di ogni frase. Fai attenzione a maiuscole, punteggiatura e legami sintattici.",
    "items": [
     {
      "id": "p1",
@@ -75,7 +75,7 @@
    ],
    "explanation": "Alla responsabile del centro civico: scrivo per segnalare un problema relativo al corso di fotografia iniziato lunedì.",
    "explanationHelp": "An die Leiterin des Bürgerzentrums: Ich schreibe, um auf ein Problem mit dem Fotokurs hinzuweisen, der am Montag begonnen hat.",
-   "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau; grammatisch richtige Varianten mit gleicher Bedeutung sind erlaubt."
+   "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau."
   },
   {
    "id": "q1s2",

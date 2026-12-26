@@ -67,7 +67,11 @@
      "acceptedAnswers": [
       "meglio di Anna"
      ],
-     "modelAnswer": "Sara canta meglio di Anna."
+     "modelAnswer": "Sara canta meglio di Anna.",
+     "reject": [
+      "più meglio"
+     ],
+     "hint": "più meglio → senza più"
     },
     {
      "id": "s3",
@@ -75,7 +79,11 @@
      "acceptedAnswers": [
       "peggio di me"
      ],
-     "modelAnswer": "Mio fratello cucina peggio di me."
+     "modelAnswer": "Mio fratello cucina peggio di me.",
+     "reject": [
+      "più peggio"
+     ],
+     "hint": "più peggio → senza più"
     },
     {
      "id": "s4",

@@ -87,7 +87,8 @@
      "id": "s4",
      "start": "Ecco la torta … (fare mia nonna)",
      "acceptedAnswers": [
-      "che fa mia nonna"
+      "che fa mia nonna",
+      "che mia nonna fa"
      ],
      "modelAnswer": "Ecco la torta che fa mia nonna."
     }

@@ -57,9 +57,15 @@
      "acceptedAnswers": [
       "il fiume più lungo d’Italia",
       "il fiume italiano più lungo",
-      "il più lungo fiume d’Italia"
+      "il più lungo fiume d’Italia",
+      "il più lungo d’Italia"
      ],
-     "modelAnswer": "Il Po è il fiume più lungo d’Italia. (Anche: il fiume italiano più lungo, il più lungo fiume d’Italia.)"
+     "modelAnswer": "Il Po è il fiume più lungo d’Italia. (Anche: il fiume italiano più lungo, il più lungo fiume d’Italia, il più lungo d’Italia.)",
+     "reject": [
+      "fiume il",
+      "fiume italiano il"
+     ],
+     "hint": "fiume il, fiume italiano il → l’articolo c’è una sola volta"
     },
     {
      "id": "s2",
@@ -67,17 +73,32 @@
      "acceptedAnswers": [
       "la città più grande d’Italia",
       "la città italiana più grande",
-      "la più grande città d’Italia"
+      "la più grande città d’Italia",
+      "la più grande d’Italia"
      ],
-     "modelAnswer": "Roma è la città più grande d’Italia. (Anche: la città italiana più grande, la più grande città d’Italia.)"
+     "modelAnswer": "Roma è la città più grande d’Italia. (Anche: la città italiana più grande, la più grande città d’Italia, la più grande d’Italia.)",
+     "reject": [
+      "città la",
+      "città italiana la"
+     ],
+     "hint": "città la, città italiana la → l’articolo c’è una sola volta"
     },
     {
      "id": "s3",
      "start": "Nella classe nessuno è più alto di Davide. → Davide è …",
      "acceptedAnswers": [
-      "il più alto della classe"
+      "il più alto della classe",
+      "il ragazzo più alto della classe",
+      "lo studente più alto della classe",
+      "l’alunno più alto della classe"
      ],
-     "modelAnswer": "Davide è il più alto della classe."
+     "modelAnswer": "Davide è il più alto della classe. (Anche: il ragazzo più alto della classe, lo studente più alto della classe.)",
+     "reject": [
+      "ragazzo il",
+      "studente il",
+      "alunno il"
+     ],
+     "hint": "ragazzo il, studente il, alunno il → l’articolo c’è una sola volta"
     },
     {
      "id": "s4",
@@ -85,9 +106,14 @@
      "acceptedAnswers": [
       "il mese più corto",
       "il più corto dell’anno",
-      "il più corto di tutti"
+      "il più corto di tutti",
+      "il più corto mese dell’anno"
      ],
-     "modelAnswer": "Febbraio è il mese più corto dell’anno. (Anche: il più corto dell’anno, il più corto di tutti.)"
+     "modelAnswer": "Febbraio è il mese più corto dell’anno. (Anche: il più corto dell’anno, il più corto di tutti.)",
+     "reject": [
+      "mese il"
+     ],
+     "hint": "mese il → l’articolo c’è una sola volta"
     },
     {
      "id": "s5",
@@ -98,7 +124,11 @@
       "la giocatrice migliore della squadra",
       "la giocatrice più brava della squadra"
      ],
-     "modelAnswer": "Giulia è la migliore della squadra. (Anche: la più brava della squadra, la giocatrice migliore della squadra, la giocatrice più brava della squadra.)"
+     "modelAnswer": "Giulia è la migliore della squadra. (Anche: la più brava della squadra, la giocatrice migliore della squadra, la giocatrice più brava della squadra.)",
+     "reject": [
+      "giocatrice la"
+     ],
+     "hint": "giocatrice la → l’articolo c’è una sola volta"
     },
     {
      "id": "s6",
@@ -107,7 +137,11 @@
       "l’albergo meno caro della città",
       "il meno caro della città"
      ],
-     "modelAnswer": "Questo è l’albergo meno caro della città. (Anche: il meno caro della città.)"
+     "modelAnswer": "Questo è l’albergo meno caro della città. (Anche: il meno caro della città.)",
+     "reject": [
+      "albergo il"
+     ],
+     "hint": "albergo il → l’articolo c’è una sola volta"
     },
     {
      "id": "s7",
@@ -117,7 +151,11 @@
       "la più alta montagna del mondo",
       "la più alta del mondo"
      ],
-     "modelAnswer": "L’Everest è la montagna più alta del mondo. (Anche: la più alta montagna del mondo, la più alta del mondo.)"
+     "modelAnswer": "L’Everest è la montagna più alta del mondo. (Anche: la più alta montagna del mondo, la più alta del mondo.)",
+     "reject": [
+      "montagna la"
+     ],
+     "hint": "montagna la → l’articolo c’è una sola volta"
     },
     {
      "id": "s8",

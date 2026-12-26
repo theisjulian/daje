@@ -2036,6 +2036,33 @@ Nebenbei (Chromium 161): Startseite ohne Konto bei 820 px – „Mehr dazu“ ru
 (`beamer36` F6 schlug unter 161 schon vor Build 40 fehl); Text darf schmaler beginnen (`flex: 1 1 15em`).
 Bildschirmfotos: Sitzungsordner `runde40/umsetzung`.
 
+### 7k-b41-inhalt · Build 41: Inhaltsdurchsicht Italienisch – Varianten, eindeutige Aufgaben, Zitat Rialto (25.12.2026)
+
+Grundlage: `runde41/inhalt.md` (24 Einträge, 9 × P2, 15 × P3), jeder Eintrag vor der Änderung an der Quelle geprüft. Alle umgesetzt,
+Nr. 4, 5, 19 leicht abweichend vom Vorschlag. Test: `portal/tests/inhalt41.test.cjs` (in `npm test`) prüft mit `scoreAnswer`: neue Variante zählt,
+typische Fehler nicht.
+
+**Grundsätze (gelten auch für neue Aufgaben)**
+- **nulla = niente**, wenn „niente“ nicht vorgegeben ist. Nennt der Auftrag, die Klammer oder der Ausgangssatz „niente“, bleibt es dabei.
+- **Ordnen** zählt genau eine Reihenfolge (die Bewertung kennt keine Alternativen). Also Karten so schneiden, dass nur eine möglich ist:
+  Satzzeichen an die letzte Karte, nur zusammenfassen, was nicht geübt wird. „già“/„ancora“ ist im Thema `gia-ancora` immer eine eigene Karte.
+  Kein Auftrag verspricht Varianten.
+- **Satzergänzung** sucht den Schlüssel **in** der Antwort. Wer Kurzformen ergänzt («il più lungo d’Italia»), muss den geübten Fehler
+  mit `nicht:` sperren («il fiume **il** più lungo d’Italia» enthält die Kurzform). Dazu `tipp:`, der das gesperrte Wort nennt.
+- **Kurzantworten zum Text**: neben dem Bruchstück auch den kurzen ganzen Satz hinterlegen.
+- **Zitate**: Sprachfehler des Originals nur berichtigen, wenn der Quellenvermerk es nennt; `rest23.test` (`BERICHTIGT`) verlangt das.
+
+**Dabei gefundene Lücken in der Bewertung (nicht in der Liste, behoben):** «la montagna la più alta del mondo», «più peggiore del primo»,
+«più meglio di Anna» und «molto buonissimo» zählten als richtig. 29 Sätze haben jetzt eine Sperre (`nicht:`): 7 in `superlativo-relativo-s2`,
+3 in `comparativo-s3`, 2 in `avverbi-confronto-m2`, 17 mit -issimo.
+
+**Rialto (`g-daje-b1b2-195`)**: Die zitierte Voce nennt den Markt „sulla sponda orientale“. it.wikipedia widerspricht dem selbst: „Rialto
+(Venezia)“ (Markt um San Giacomo di Rialto), „San Polo (sestiere di Venezia)“ (Rialto mit Markt gehört zu San Polo; das Viertel grenzt im Norden und Westen an Santa Croce,
+sonst an den Canal Grande) → Westufer. Die Angabe ist im Zitat mit […] ausgelassen, nicht umgeschrieben.
+
+**Bewusst nicht ergänzt:** «dell’Italia» beim Superlativ (üblich ist «d’Italia», Merkkasten); «nulla» bei vorgegebenem «niente» (9 Stellen);
+Sprachnamen mit Artikel bei reiner Umformung (Vorlage ohne Artikel).
+
 ### 7k-b42-lernweg · Build 42 · Lernweg und Wertung im Wortschatz
 
 Grundlage: `runde41/lernweg.md` (L41-01 … L41-22) und die Bewertungs-Abschnitte S1–S4 aus `runde42/wortschatz-erklaerungen.md`.

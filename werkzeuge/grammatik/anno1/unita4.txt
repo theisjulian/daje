@@ -31,7 +31,7 @@ Quando piove, = prendo l’ombrello.
 Quando fa caldo, = vado in piscina.
 Quando ho fame, = mangio un panino.
 Quando nevica, = facciamo un pupazzo di neve.
-Quando sono triste, = non ho voglia di ridere.
+Quando sono triste, = piango.
 Quando ho tempo libero, = leggo fumetti.
 Quando sono stanco, = vado a letto presto.
 Quando ho sete, = bevo un bicchiere d’acqua.
@@ -92,19 +92,19 @@ cinema
 perché
 non
 ho
-tempo
+tempo.
 ?ordnen | – Che cosa fate d’inverno con la neve? Rispondi. Metti in ordine. || – Was macht ihr im Winter bei Schnee? Antworte. Bringe die Teile in die richtige Reihenfolge.
 Quando
 nevica,
 andiamo
 in
-montagna
+montagna.
 ?ordnen | – Perché studi l’italiano? Rispondi. Metti in ordine. || – Warum lernst du Italienisch? Antworte. Bringe die Teile in die richtige Reihenfolge.
 Studio
 l’italiano
 perché
 mi piace
-la lingua
+la lingua.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
@@ -415,8 +415,8 @@ Ieri però (ascoltare, lei) [ha ascoltato] un podcast.
 Adesso noi (mangiare) [mangiamo] in cucina.
 Ieri sera (mangiare, noi) [abbiamo mangiato] in pizzeria.
 L’anno scorso voi (studiare) [avete studiato] il francese?
-Quest’anno (studiare, voi) [studiate] l’italiano.
-! di solito, ogni giorno, adesso, quest’anno → presente · ieri, scorso → passato prossimo. || di solito, ogni giorno, adesso → Präsens · ieri, sabato scorso, l’anno scorso → passato prossimo.
+Adesso invece (studiare, voi) [studiate] l’italiano.
+! di solito, ogni giorno, adesso → presente · ieri, scorso → passato prossimo. || di solito, ogni giorno, adesso → Präsens · ieri, sabato scorso, l’anno scorso → passato prossimo.
 
 %übung schwer | Errori nel racconto
 ?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
@@ -702,17 +702,15 @@ Sara è arrivata? (no) – No, … | non è ancora arrivata | No, Sara non è an
 %übung schwer | Metti in ordine
 ?ordnen | – Hai fatto i compiti per domani? Rispondi di no. Metti in ordine. || – Hast du die Hausaufgaben für morgen gemacht? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 Non
-ho ancora
-fatto
-i compiti
-per
-domani.
+ho
+ancora
+fatto i compiti
+per domani.
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | Un amico vi propone un film che conoscete bene. Che cosa dite? Metti in ordine. || Ein Freund schlägt euch einen Film vor, den ihr gut kennt. Was sagt ihr? Bringe die Teile in die richtige Reihenfolge.
-Abbiamo già
-visto
-il
-film.
+Abbiamo
+già
+visto il film.
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | Aspettate Giulia alla stazione. Chiedi a un amico: è qui? Metti in ordine. || Ihr wartet am Bahnhof auf Giulia. Frag einen Freund: Ist sie da? Bringe die Teile in die richtige Reihenfolge.
 Giulia
@@ -747,10 +745,9 @@ Non hai [già=>ancora] telefonato? Telefona adesso!
 %übung mittel | Già o non ancora?
 ?ordnen | – Ti è piaciuto il libro? Rispondi: non lo sai, perché … Metti in ordine. || – Hat dir das Buch gefallen? Antworte: Du weißt es nicht, weil … Bringe die Teile in die richtige Reihenfolge.
 Non
-ho ancora
-letto
-il
-libro.
+ho
+ancora
+letto il libro.
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | È l’una e mezza. Chiedi a tuo fratello: e il pranzo? Metti in ordine. || Es ist halb zwei. Frag deinen Bruder: Und das Mittagessen? Bringe die Teile in die richtige Reihenfolge.
 Hai
@@ -759,10 +756,9 @@ mangiato?
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | – Luca è ancora a scuola? Rispondi di no. Metti in ordine. || – Ist Luca noch in der Schule? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 Luca
-è già
-tornato
-a
-casa.
+è
+già
+tornato a casa.
 ! già e ancora stanno tra l’ausiliare e il participio: ho già visto, non ho ancora finito. || già und ancora stehen zwischen Hilfsverb und Partizip: ho già visto, non ho ancora finito.
 ?ordnen | – Le ragazze sono già qui? Rispondi di no. Metti in ordine. || – Sind die Mädchen schon da? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.
 Le ragazze

@@ -57,7 +57,11 @@
      "acceptedAnswers": [
       "antichissimo"
      ],
-     "modelAnswer": "Il Pantheon è antichissimo."
+     "modelAnswer": "Il Pantheon è antichissimo.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s2",
@@ -65,7 +69,11 @@
      "acceptedAnswers": [
       "altissima"
      ],
-     "modelAnswer": "La cupola è altissima."
+     "modelAnswer": "La cupola è altissima.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s3",
@@ -73,7 +81,11 @@
      "acceptedAnswers": [
       "carissimi"
      ],
-     "modelAnswer": "I biglietti sono carissimi."
+     "modelAnswer": "I biglietti sono carissimi.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s4",
@@ -81,7 +93,11 @@
      "acceptedAnswers": [
       "famosissime"
      ],
-     "modelAnswer": "Le piazze di Roma sono famosissime."
+     "modelAnswer": "Le piazze di Roma sono famosissime.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s5",
@@ -89,7 +105,11 @@
      "acceptedAnswers": [
       "lunghissimo"
      ],
-     "modelAnswer": "Il viaggio in treno è lunghissimo."
+     "modelAnswer": "Il viaggio in treno è lunghissimo.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s6",
@@ -97,7 +117,11 @@
      "acceptedAnswers": [
       "simpaticissime"
      ],
-     "modelAnswer": "Le guide sono simpaticissime."
+     "modelAnswer": "Le guide sono simpaticissime.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s7",
@@ -105,7 +129,11 @@
      "acceptedAnswers": [
       "malissimo"
      ],
-     "modelAnswer": "Ho dormito malissimo."
+     "modelAnswer": "Ho dormito malissimo.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s8",
@@ -113,7 +141,11 @@
      "acceptedAnswers": [
       "benissimo"
      ],
-     "modelAnswer": "La gita è andata benissimo."
+     "modelAnswer": "La gita è andata benissimo.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     },
     {
      "id": "s9",
@@ -121,7 +153,11 @@
      "acceptedAnswers": [
       "stanchissimi"
      ],
-     "modelAnswer": "Siamo stanchissimi."
+     "modelAnswer": "Siamo stanchissimi.",
+     "reject": [
+      "molto"
+     ],
+     "hint": "molto + -issimo: usa solo -issimo"
     }
    ]
   }

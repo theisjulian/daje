@@ -344,7 +344,7 @@ Zeilen: 4
 Ho un’amica … (abitare a Roma) | che abita a Roma | Ho un’amica che abita a Roma.
 Mio padre è una persona … (lavorare molto) | che lavora molto | Mio padre è una persona che lavora molto.
 Ho due fratelli … (giocare a calcio) | che giocano a calcio | Ho due fratelli che giocano a calcio.
-Ecco la torta … (fare mia nonna) | che fa mia nonna | Ecco la torta che fa mia nonna.
+Ecco la torta … (fare mia nonna) | che fa mia nonna/che mia nonna fa | Ecco la torta che fa mia nonna.
 
 %übung schwer | Indovinelli
 ?ergaenzen | Scrivi l’indovinello con che e il verbo al presente: «È un animale / una cosa / una persona che …». || Schreibe das Rätsel mit che und dem Verb im Präsens.
@@ -635,7 +635,7 @@ poco tempo = wenig Zeit
 molto bello = sehr schön
 troppa gente = zu viele Leute
 poche sedie = wenige Stühle
-+ zu wenig Zeit
++ keine Zeit
 
 %übung leicht | Con il nome
 ?auswahl | Scegli la forma giusta con il nome. || Wähle die passende Form vor dem Nomen.

@@ -222,24 +222,24 @@ Stasera non voglio vedere [nessuno] dei miei amici: vado a letto presto!
 ?ergaenzen | Scrivi il contrario con la doppia negazione. || Schreibe das Gegenteil mit doppelter Verneinung.
 Vado sempre in palestra. → … | Non vado mai in palestra | Non vado mai in palestra.
 C’è qualcuno in classe. → … | Non c’è nessuno in classe | Non c’è nessuno in classe.
-Vedo qualcosa. → … | Non vedo niente | Non vedo niente.
+Vedo qualcosa. → … | Non vedo niente/Non vedo nulla | Non vedo niente. (Anche: Non vedo nulla.)
 Abito ancora qui. → … | Non abito più qui | Non abito più qui.
 Mangio sempre la pizza. → … | Non mangio mai la pizza | Non mangio mai la pizza.
 Conosco qualcuno a Roma. → … | Non conosco nessuno a Roma | Non conosco nessuno a Roma.
-Compro qualcosa. → … | Non compro niente | Non compro niente.
+Compro qualcosa. → … | Non compro niente/Non compro nulla | Non compro niente. (Anche: Non compro nulla.)
 Studio ancora il francese. → … | Non studio più il francese | Non studio più il francese.
-! sempre ↔ non … mai · qualcuno ↔ non … nessuno · qualcosa ↔ non … niente · ancora ↔ non … più. || Gegensätze merken.
+! sempre ↔ non … mai · qualcuno ↔ non … nessuno · qualcosa ↔ non … niente (o nulla) · ancora ↔ non … più. || Gegensätze merken.
 
 %übung schwer | Trova gli errori
 ?fehler | Correggi gli otto errori. || Korrigiere die acht Fehler.
 [Vedo=>Non vedo] niente.
 [C’è=>Non c’è] nessuno.
 Non vado [niente=>mai/più] al cinema.
-[Nessuno non parla=>Nessuno parla].
+[Nessuno non parla=>Nessuno parla/Non parla nessuno].
 Non conosco [niente=>nessuno] qui.
 [Mangio=>Non mangio] mai il pesce.
 Non abito [mai=>più] a Torino, ora abito a Roma.
-Non compro [nessuno=>niente/mai/più].
+Non compro [nessuno=>niente/nulla/mai/più].
 ! niente = cose, nessuno = persone, mai = tempo, più = prima sì, adesso no. || niente = Dinge, nessuno = Personen, mai = Zeit, più = nicht mehr.
 
 %übung schwer | Un vecchio paese
@@ -663,14 +663,14 @@ La casa della nonna è {grandissima*|grandissimo|grandissime}.
 
 %übung leicht | Esagera!
 ?ergaenzen | Scrivi l’aggettivo con -issimo. || Schreibe das Adjektiv mit -issimo.
-Il gelato è molto buono. → Il gelato è … | buonissimo | Il gelato è buonissimo.
-La città è molto bella. → La città è … | bellissima | La città è bellissima.
-Il test è molto facile. → Il test è … | facilissimo | Il test è facilissimo.
-Le ragazze sono molto brave. → Le ragazze sono … | bravissime | Le ragazze sono bravissime.
-Il viaggio è molto lungo. → Il viaggio è … | lunghissimo | Il viaggio è lunghissimo.
-I libri sono molto cari. → I libri sono … | carissimi | I libri sono carissimi.
-La lezione è molto noiosa. → La lezione è … | noiosissima | La lezione è noiosissima.
-Il cane è molto piccolo. → Il cane è … | piccolissimo | Il cane è piccolissimo.
+Il gelato è molto buono. → Il gelato è … | buonissimo | Il gelato è buonissimo. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+La città è molto bella. → La città è … | bellissima | La città è bellissima. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+Il test è molto facile. → Il test è … | facilissimo | Il test è facilissimo. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+Le ragazze sono molto brave. → Le ragazze sono … | bravissime | Le ragazze sono bravissime. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+Il viaggio è molto lungo. → Il viaggio è … | lunghissimo | Il viaggio è lunghissimo. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+I libri sono molto cari. → I libri sono … | carissimi | I libri sono carissimi. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+La lezione è molto noiosa. → La lezione è … | noiosissima | La lezione è noiosissima. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
+Il cane è molto piccolo. → Il cane è … | piccolissimo | Il cane è piccolissimo. | nicht: molto | tipp: molto + -issimo: usa solo -issimo
 
 %übung mittel | Una cartolina da Venezia
 ?luecke | Completa con -issimo nella forma giusta. || Ergänze -issimo in der richtigen Form.
@@ -940,17 +940,17 @@ Ho sentito qualcosa [da=>di] interessante.
 [Ognuno=>Ogni] giorno vado a scuola.
 [Ogni=>Ognuno] porta un panino.
 Vado al cinema ogni [settimane=>settimana].
-Hai mangiato qualcosa? – No, [ho mangiato niente=>non ho mangiato niente].
+Hai mangiato qualcosa? – No, [ho mangiato niente=>non ho mangiato niente/non ho mangiato nulla].
 C’è qualcuno? – No, non c’è [niente=>nessuno].
 
 %übung schwer | Un mistero in classe
 ?luecke | Completa la storia. || Ergänze die Geschichte.
 Lunedì mattina in classe c’è [qualcosa] di strano: la lavagna è piena di disegni.
 «Chi è stato? [Qualcuno] è entrato di notte!», dice la prof.
-Nessuno sa [niente].
+Nessuno sa [niente/nulla].
 [Ognuno] guarda il compagno vicino.
 Poi Pietro dice: «Ho visto [qualcuno] con un cappello nero ieri sera.»
-La prof chiama il bidello: neanche lui ha visto [nessuno/niente].
+La prof chiama il bidello: neanche lui ha visto [nessuno/niente/nulla].
 Alla fine si scopre: è il nuovo professore di arte! Ha fatto [qualcosa] di bello per la classe.
 E da allora disegna sulla lavagna [ogni] lunedì.
 

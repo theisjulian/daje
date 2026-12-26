@@ -358,7 +358,7 @@ function renderMatching() {
   const same = tiles(m.last[0]).find(b => b.dataset.matchId === m.last[1]);
   (same || tiles(m.last[0])[0] || tiles(m.last[0] === 'left' ? 'right' : 'left')[0])?.focus({ preventScroll: true });
 }
-let profileState = null,
+let profileState = null;
 function newProfileId() {
   return typeof crypto.randomUUID === 'function'
     ? crypto.randomUUID()
