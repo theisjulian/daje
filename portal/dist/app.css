@@ -18702,6 +18702,86 @@ html.is-beamer .l-tasks > .bm-titel { white-space: nowrap; overflow: hidden; tex
 /* L41-19: Unterlängen von „Noch nicht am Audio geprüft“ */
 .lcard-meta > .flag.flag-unchecked { line-height: 1.35; }
 
+/* ===== Build 44 · Druck Runde 7 (7k-b44-druck: Befunde 1–25 aus runde41/druck.md) ===== */
+/* 4/10: Lückennummer, Lücke und das Satzzeichen danach bleiben in einer Zeile; in der Lücke selbst darf die Lösung umbrechen */
+#teaching-print#teaching-print .paper .gz {
+  white-space: nowrap;
+}
+#teaching-print#teaching-print .paper .gz > :is(.gp, .hb-gc) {
+  max-width: 100%;
+  white-space: normal;
+}
+/* 13: Lösung mittig auf der Linie (der hängende Einzug der Zeile vererbt sich sonst in die Lücke) */
+#teaching-print#teaching-print .paper .gp {
+  text-indent: 0;
+}
+/* 1: falsches Wort in der Lösung durchgestrichen, das richtige daneben fett auf der Linie */
+#teaching-print#teaching-print .paper .hb-ec s {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.75pt;
+}
+/* 12: Zuordnen – Abstand zwischen zweizeiligen Einträgen */
+#teaching-print#teaching-print .paper :is(.hb-m, .hb-r) {
+  padding: 0.8mm 0;
+}
+/* 14: Text ordnen – Nummer und Kästchen als festes Paar */
+#teaching-print#teaching-print .paper .hb-folge {
+  gap: 2.4mm 7mm;
+}
+#teaching-print#teaching-print .paper .hb-folge b.gn {
+  width: auto;
+}
+/* 15: Buchstabe bzw. Nummer und Text wie zwei Spalten – die zweite Zeile beginnt unter dem Text */
+#teaching-print#teaching-print .paper .hb-opts .hb-o > span {
+  padding-left: 6mm;
+  text-indent: -6mm;
+}
+#teaching-print#teaching-print .paper .hb-opts .hb-o > span > b:first-child {
+  width: 6mm;
+  min-width: 0;
+  text-indent: 0;
+}
+#teaching-print#teaching-print .paper table.hb-grid td:first-child {
+  padding-left: 7mm;
+  text-indent: -7mm;
+}
+#teaching-print#teaching-print .paper table.hb-grid td:first-child > b:first-child {
+  width: 7mm;
+  min-width: 0;
+  margin: 0;
+  text-indent: 0;
+}
+/* 20: bis drei Spalten mit langen Köpfen: breiter statt fünf Zeilen hoch */
+#teaching-print#teaching-print .paper table.hb-grid.weit th:not(:first-child) {
+  width: 26mm;
+}
+/* 19: Wortschatztest – die Schreiblinie endet 4 mm vor dem deutschen Text (in der letzten Spalte am Rand) */
+#teaching-print#teaching-print .paper table.doc-table.doc-test td.blank:not(:last-child) {
+  background-size: calc(100% - 4mm) 0.5pt;
+  background-position: left bottom;
+}
+/* 18: gezeichnete Zeichen – tiefgestellte Ziffer (nie unter 8 pt), Punkt über dem E */
+#teaching-print#teaching-print .paper .pz-tief {
+  font-size: max(8pt, 0.74em);
+  line-height: 0;
+  vertical-align: -0.24em;
+}
+#teaching-print#teaching-print .paper .pz-punkt {
+  position: relative;
+}
+#teaching-print#teaching-print .paper .pz-punkt::before {
+  content: '';
+  position: absolute;
+  top: -0.02em;
+  left: 50%;
+  width: 0.13em;
+  height: 0.13em;
+  margin-left: -0.05em;
+  border-radius: 50%;
+  border: 0.065em solid currentColor;
+  box-sizing: border-box;
+}
+
 /* ===== Build 46 · Nachprüfung ===== */
 /* N45-05: Lernjahre bleiben bei jeder Schriftgröße so breit wie ihr Text; passt die Reihe nicht, wird sie waagrecht gewischt. */
 :root .gr-page .ws-seg.gr-band > button,

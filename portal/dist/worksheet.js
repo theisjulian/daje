@@ -1114,7 +1114,8 @@ function hbExHTML(x, q, L) {
   // Build 14 (D14-11): freie Schreibaufgabe Kl. 8–11 ohne eigene Liste → Prüfliste der Textsorte (deutsch, daher nicht auf dem italienischen Blatt)
   const ts = !sc && L !== 'it' && typeof tsCheckHTML === 'function' ? tsCheckHTML(x, q, { lesen: true, blatt: 'de' }) : '';
   if (!sc && typeof hbExDup === 'function' && hbExDup(q)) return '';
-  return sc ? `<div class="hb-ex hb-sc-list">${sc}</div>` : `<p class="hb-ex">${typeof hbExpl === 'function' ? hbExpl(q.explanation, L) : rich(visibleText(q.explanation))}</p>${ts ? `<div class="hb-ex hb-sc-list">${ts}</div>` : ''}`;
+  const ex = sc ? '' : hbErkl(q, L); // Build 44 (17): in der Sprache des Blatts
+  return sc ? `<div class="hb-ex hb-sc-list">${sc}</div>` : `${ex ? `<p class="hb-ex">${ex}</p>` : ''}${ts ? `<div class="hb-ex hb-sc-list">${ts}</div>` : ''}`;
 }
 /* Build 14 (Ausbau 3): Läuft für diese Mappe eine Klassensitzung (Code aus klCreate, höchstens 30 Tage alt), trägt das
    Aufgabenblatt oben den QR-Code der Sitzung – Papier und iPad in einer Stunde, Abwesende haben Blatt und Link. */
@@ -1214,8 +1215,8 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
                 .map((q, qi) => {
                   no++;
                   total += hbPoints(q, x);
-                  const sub = WS_ABC[qi] || qi + 1;
-                  if (!multi) return hbKeyLi(q, t, no);
+                  const sub = hbAufgNr(x, qi, { multi, no });
+                  if (!multi) return hbKeyLi(q, t, sub);
                   if (x.questions.length === 1) return hbKeyLi(q, t, exN, xt);
                   const kth = qi ? '' : `<li class="hb-phase hb-ex-title hb-kth"><span class="hb-exn">${exN}</span>${xt}${pts ? `<small>${esc(t.pt(pts))}</small>` : ''}</li>`;
                   if (hbKurz(q) && !hbTeilB(q)) {
@@ -1249,13 +1250,13 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
                 if (g) {
                   const rows = [];
                   let gp = 0;
-                  const first = multi ? `${exN}${WS_ABC[qi] || qi + 1}` : String(no + 1);
+                  const first = `${multi ? exN : ''}${hbAufgNr(x, qi, { multi, no: no + 1 })}`;
                   for (let j = g.a; j < g.b; j++) {
                     no++;
                     const qq = x.questions[j];
                     total += hbPoints(qq, x);
                     gp += hbPoints(qq, x);
-                    rows.push({ n: multi ? WS_ABC[j] || String(j + 1) : String(no), stem: rich(g.words[j - g.a]), ans: qq.modelAnswer || qq.acceptedAnswers?.[0] || '' });
+                    rows.push({ n: hbAufgNr(x, j, { multi, no }), stem: rich(g.words[j - g.a]), ans: qq.modelAnswer || qq.acceptedAnswers?.[0] || '' });
                     if (j > g.a) gEnd[j] = true;
                   }
                   const ex = sol && [...new Set(x.questions.slice(g.a, g.b).map(z => z.explanation || ''))];
@@ -1265,7 +1266,7 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
                 no++;
                 total += hbPoints(q, x);
                 // Teilaufgabe: a, b, c … (bei nur einer Aufgabe in der Übung keine eigene Marke)
-                const sub = multi ? (x.questions.length > 1 ? WS_ABC[qi] || String(qi + 1) : '') : String(no);
+                const sub = hbAufgNr(x, qi, { multi, no });
                 const m = q.prompt.match(QUESTION_PHASE);
                 const prompt = m ? q.prompt.slice(m[0].length) : q.prompt;
                 // Build 34 · Druck (P4-04): Nummer für die Marke „Fortsetzung“ auf der Folgeseite
@@ -1277,9 +1278,9 @@ function wsSheetHTML(sheets, sol, { title = '', rule = true, session = null } = 
                   let lb = hbBody(q, t, false);
                   const notes = /class="hb-paper"/.test(lb);
                   if (notes) lb = lb.replace(/<div class="hb-notes-h"[^>]*>[^<]*<\/div>/, '');
-                  return `<li class="hb-auftrag${multi && !sub ? ' hb-q-solo' : ''}"${ql}>${hbHead(x, q, sub, t, prompt)}</li>${reading}<li class="hb-q hb-schreiblinien"${ql}><div class="hb-qh hb-qh-lines"><b class="n">${hbTeilB(q)?.nr || sub || exN}</b><span class="hb-fts">${esc(notes ? hbLbl(L).notes : hbLbl(L).ans)}</span></div>${lb}</li>`;
+                  return `<li class="hb-auftrag${multi && !sub ? ' hb-q-solo' : ''}"${ql}>${hbHead(x, q, sub, t, prompt, sol)}</li>${reading}<li class="hb-q hb-schreiblinien"${ql}><div class="hb-qh hb-qh-lines"><b class="n">${hbTeilB(q)?.nr || sub || exN}</b><span class="hb-fts">${esc(notes ? hbLbl(L).notes : hbLbl(L).ans)}</span></div>${lb}</li>`;
                 }
-                return `<li class="hb-q${multi && !sub ? ' hb-q-solo' : ''}"${ql}${multi && x.questions.length > 1 ? ` data-exg="${k}-${exN}"` : ''}>${hbHead(x, q, sub, t, prompt)}${hbBody(q, t, !!sol)}${sol && q.explanation ? hbExHTML(x, q, L) : ''}</li>`;
+                return `<li class="hb-q${multi && !sub ? ' hb-q-solo' : ''}"${ql}${multi && x.questions.length > 1 ? ` data-exg="${k}-${exN}"` : ''}>${hbHead(x, q, sub, t, prompt, sol)}${hbBody(q, t, !!sol)}${sol && q.explanation ? hbExHTML(x, q, L) : ''}</li>`;
               })
               .join('');
             return sec + r + link + (auftragZuerst ? '' : reading) + qs + srcLi;

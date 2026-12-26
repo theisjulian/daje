@@ -2176,3 +2176,54 @@ Lernjahr in der Mitte (`grBandMitte`); Rückweg an die alte Stelle: Verlaufseint
 **Namenskollisionen:** `lernweg42.test` bricht ab, wenn zwei global geladene Skripte denselben Namen anlegen; gewollte Umhüllungen stehen mit Grund in `ABSICHT`.
 **i18n:** `rows_b42.py`. **Tests:** `lernweg42.test.cjs` (alle Einträge, beide Richtungen), `lernweg42.e2e.cjs` (16 Schritte; `pruefen.py --browser`,
 `npm run test:lernweg42`, CI). Bildschirmfotos: Sitzungsordner `runde42/lernweg`.
+
+### 7k-b44-druck · Build 44: Druck, Runde 7 – die 25 Befunde aus runde41 (Nummern, Word, Seitenaufteilung, Tempo) (26.12.2026)
+
+Grundlage: Druck-Review `runde41/druck.md` (3 × P1, 14 × P2, 8 × P3). CSS in **einem** Block am Ende von `app.css`
+(„Build 44 · Druck Runde 7“). Keine neuen Oberflächentexte, daher keine `rows_b44.py`. Kein Datenbankzugriff.
+
+**Eine Zählung für alles (Befunde 2, 11, 14, 23).** `hbNums(q)` in `hoerblatt.js` ist die einzige Stelle, die Nummern vergibt. Blatt,
+Lösung (`hbGap`, `hbGapNums`) und Schlüssel (`hbKeyHTML`) lesen daraus, Word wandelt deren HTML um. **Nie wieder** `i + 1` in einer Ausgabe
+zählen. Arten: `keine` (eine Lücke), `eigen` (die Zeile trägt ihre Nummer, z. B. 31–36; mehrere Lücken in der Zeile: 7a, 7b), `folge`
+(„1. ___ · 2. ___“, Text ordnen → Nummer + Kästchen als Paar), `zeile` (eine Lücke je Zeile, Nummer hängend), `hoch` (kleine Nummer vor
+der Lücke, in Textreihenfolge). Aufgabennummern (1, 2 / a, b / leer bei einer einzigen Aufgabe) kommen aus `hbAufgNr`, auch bei CILS.
+`hbAnswer` und `hbKeyTable` (unbenutzt) sind entfernt.
+
+**Nachweis:** `portal/tests/fixtures/druck-nummern.js` liest nur das fertige DOM und die Übungsdaten, nicht `hbNums`: Jede sichtbare
+Nummer auf Blatt und Lösung muss im Schlüssel genau einmal stehen und zur Antwort der Daten führen (Lücken, Tabellen, Zuordnen über den
+Buchstaben, Kategorien, Ordnen, Auswahl, Drill, CILS, Mappe); `wordPruefen` vergleicht die Nummernfolge in Word und die Hervorhebung.
+`druck.e2e`: fester Satz (16 Fälle) in jedem Lauf, ganzer Bestand mit `ALLE=1`. Vorher: 19 Pakete mit 314 falschen Stellen.
+
+**Word (1, 9):** Lösung fett **und** unterstrichen, falsches Wort durchgestrichen (auch auf dem Lösungsblatt); Abstand nach Nummern;
+„Mögliche Lösung“ und Zusatzangaben der Wortliste in eigener Zeile; Texte nur für Bildschirmleser entfallen.
+
+**Seitenaufteilung (`dialog.js`):**
+- 4/10: Nummer, Lücke und Satzzeichen danach stehen in `.gz` (`white-space: nowrap`); die Lösung in der Lücke darf umbrechen.
+- 5: Geteilte Aufgaben merken ihre Teile (`teil`); landen beide auf derselben Seite, fügt `vereint()` sie zusammen.
+- 6: `hbHead` legt den vollen Auftrag in `template.hb-voll` bereit; beginnt eine Seite mit so einer Teilaufgabe, setzt ihn `mitAuftrag()` ein.
+- 22: Es wird nie so geteilt, dass auf der Folgeseite nur die Erklärung steht (`nurEx`).
+- Seiten unter 70 %: Die Fassung mit besser gefüllten vorderen Seiten gilt schon ab 72 % der Rechnung (Abstände am Seitenende zählen dort mit).
+- **Tempo:** `splitQ` maß jede mögliche Trennstelle einzeln, jedes Mal mit neuem Umbruch des ganzen Blatts. Jetzt Halbieren und Zwischenspeicher
+  je Aufgabe und Dichte (`teilerVon`). Ergebnis in 651 Fällen zeichengleich; große Mappen etwa dreimal so schnell (Mappe mit acht Übungen unter Last 8,0 → 2,3 s).
+
+**Ordnen (3):** Hinweis „Scrivi i numeri da 1 a n“ je Aufgabe berechnet; ändert sich n in einer Übung, steht „(1–5)“ hinter dem Auftrag
+(`hbHintNeu`, `hbSpanne`). Alle 40 Pakete mit wechselnder Zahl geprüft.
+
+**Punkte für Schreibaufgaben (8).** Nennt der Auftrag eine Textlänge (`wortZiel`), gilt: **je 20 Wörter ein Punkt**, gerechnet mit der
+Mitte der Spanne, gerundet, mindestens 2, höchstens 10. Beispiele: 40–60 → 3, 70–90 → 4, 80–100 → 5, 100–130 → 6, 120–150 → 7, ab 200 → 10.
+Zahlen im Auftrag wie „mindestens zwei Fragen“ zählen dann nicht mehr. Unverändert: `q.points`, Teil B (Prozent), Kolloquium (ohne Punkte), CILS.
+
+**Sprache der Erklärung (17):** deutsches Blatt → `explanationHelp`; sonst nur Erklärungen in der Sprache des Blatts (`hbErkl`). Belege aus
+dem Text („«…»“) und Gegenüberstellungen mit „=“ gelten auf beiden.
+
+**Kleinere:** 7 „(stile formale)“ doppelt (Quelle `mezzi2.txt`); 12 Abstand beim Zuordnen; 13 Lösung mittig; 15 hängender Einzug;
+16 kurze Klammern ungeteilt; 18 Zeichen ≠ ʃ ʒ ☺ ☹ ↑ ↓ ₂ ⅓ Ė in `DRUCK_ZEICHEN` gezeichnet, weiches Trennzeichen aus „disoccupazione“
+entfernt; 19 Linie im Wortschatztest 4 mm kürzer (Schreibspalte mit Zusatzspalten 42 bzw. 36 % statt 55 %); 20 breitere Spalten bei langen Köpfen (`.weit`); 21 fast leere Spalte der
+Wortliste wird Zusatzangabe; 24 Wortkasten ohne Satzanfänge (`HB_KLEIN`, geschlossene Liste, Bestandstest).
+
+**Kein Fehler (25, Testhilfe):** CILS „La formazione scuola-lavoro“ hat unter Chromium 161 vier statt drei Seiten, weil ein Absatz dort eine
+Zeile länger läuft; auch die dichteste Fassung passt dann nicht auf drei. Das nicht druckbare `eigen-interview-with-a-101-year--k5lj` ist
+englisch und wird niemandem angeboten (`LERN_ACTIVE`); die 58 Wortlisten rief das Skript des Reviews mit der falschen Funktion auf.
+
+**Tests:** Regelgruppe `R44` und Nummernnachweis in `druck.e2e`. Nebenbei: Der dritte Teil einer geteilten Aufgabe hieß auf
+italienischen Blättern „Fortsetzung“ statt „continua“ (`hbContL`). Bildschirmfotos und Messungen: Sitzungsordner `runde44`.

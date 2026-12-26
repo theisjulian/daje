@@ -161,8 +161,11 @@ function vocabDocHTML(x) {
   const cols = docColumnsFor(x).filter(([k]) => k === 'target' || (test ? k === 'de' || (DOC_TEST_COLS[layout].includes(k) && docState.testCols.includes(k)) : docState.cols.includes(k)));
   let order = cols.length ? cols : [['target', portalLang(x.language)], ['de', 'Deutsch']];
   // Zusatzangaben unter den Eintrag (nur Wortliste)
-  const side = layout === 'list' && order.length >= 5 ? order.filter(([k]) => DOC_SIDE.includes(k)) : [];
-  if (side.length && order.length - side.length >= 2) order = order.filter(([k]) => !DOC_SIDE.includes(k));
+  // Build 44 (21): Eine Spalte, die bei höchstens zwei (bzw. 10 %) der Einträge etwas enthält, wird ebenfalls Zusatzangabe
+  const duenn = k => !['target', 'de', 'image'].includes(k) && x.entries.filter(w => w[k]).length <= Math.max(2, x.entries.length * 0.1);
+  const neben = k => (order.length >= 5 && DOC_SIDE.includes(k)) || duenn(k);
+  const side = layout === 'list' ? order.filter(([k]) => neben(k)) : [];
+  if (side.length && order.length - side.length >= 2) order = order.filter(([k]) => !side.some(([z]) => z === k));
   else side.length = 0;
   const sideHTML = w => {
     const xs = side.map(([k, l]) => {
@@ -227,11 +230,15 @@ function docWordHTML() {
   q('.print-controls,.doc-options,.dlg-head,.dlg-side,img,.doc-pn,.zn,.hb-run,.doc-foot,.hb-cut').forEach(n => n.remove());
   // Build 38 (Runde 6): jedes Zeichen als es selbst (vorher wurde jedes Zeichen zu „→“)
   q('.pz').forEach(n => rep(n, esc(n.getAttribute('aria-label') || '→')));
+  // Build 44 (9): nur für Bildschirmleser bzw. die Seitenaufteilung gedacht – in Word stünde es doppelt im Text
+  q('.sr-only, template').forEach(n => n.remove());
   q('.gp').forEach(n => {
     const t = n.textContent.trim();
     const mm = parseFloat(n.style.minWidth) || 30;
-    rep(n, t ? `<u>${esc(t)}</u>` : '_'.repeat(Math.max(6, Math.round(mm / 2.4))));
+    // Build 44 (1): Lösung fett und unterstrichen, falsches Wort durchgestrichen (<s>) – auch schwarz-weiß eindeutig
+    rep(n, t ? `<b><u>${esc(t)}</u></b>` : '_'.repeat(Math.max(6, Math.round(mm / 2.4))));
   });
+  q('.hb-gc .ok').forEach(n => rep(n, `<b><u>${esc(n.textContent)}</u></b>`));
   q('i.bx').forEach(n => rep(n, n.classList.contains('num') ? `<span class="nw">[${n.textContent.trim() || '\u00a0\u00a0'}]</span> ` : n.classList.contains('on') || n.closest('.hb-o.ok') ? '☒ ' : '☐ '));
   // Build 34 · Druck (P4-14g): Schreiblinien als Tabelle mit Unterkante (Absatzrahmen zeigen Word/LibreOffice nicht verlässlich)
   q('.hb-line').forEach(n => {
@@ -242,8 +249,14 @@ function docWordHTML() {
   });
   q('.hb-line').forEach(n => n.remove());
   // P4-14a: Nummern mit Abstand zum Text („1 Oggi …“, nicht „1Oggi …“)
-  q('.hb-sc-row > b, .hb-o > span > b:first-child, .hb-exn').forEach(n => n.insertAdjacentHTML('beforeend', '&ensp;'));
+  // Build 44 (9): ebenso hängende Lückennummern („8 Nel 1957“) und die Nummern in Ankreuztabellen
+  q('.hb-sc-row > b, .hb-o > span > b:first-child, .hb-exn, b.gn, table.hb-grid td > b:first-child').forEach(n => n.insertAdjacentHTML('beforeend', '&ensp;'));
+  // hochgestellte Lückennummer: Lage direkt am Element (Word liest sie aus Klassen nicht verlässlich) und etwas Abstand
+  q('sup.gn').forEach(n => (n.setAttribute('style', 'vertical-align:super;font-size:8pt'), n.insertAdjacentHTML('beforeend', '&nbsp;')));
   q('.hb-qh-lines, .hb-qh-cont').forEach(n => n.remove());
+  // Build 44 (9): Etikett „Mögliche Lösung“ in eigener Zeile; Zusatzangaben der Wortliste je in eigener Zeile
+  q('.hb-model > span:first-child').forEach(n => rep(n, `<p class="lab">${esc(n.textContent.trim())}</p>`));
+  q('.doc-x').forEach(n => rep(n, `<p class="dx">${n.innerHTML}</p>`));
   q('.hb-id').forEach(n => rep(n, `<p class="id">${[...n.children].map(c => esc(c.textContent) + ': ' + '_'.repeat(c === n.firstElementChild ? 28 : 14)).join('&emsp;')}</p>`));
   q('.hb-top').forEach(n => rep(n, `<p class="top">${[...n.children].map(c => esc(c.textContent)).join(' · ')}</p>`));
   q('.hb-ex-title').forEach(n => {
@@ -339,8 +352,8 @@ table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}table.m td{border:0;p
 .hb-kq{margin:0 0 6pt}.hb-kt{font-weight:bold}
 .hb-box{border:.75pt solid #111;padding:4pt 6pt;margin:0 0 10pt}.boxh{margin:0 0 3pt}.boxl{font-size:9pt;margin:0 0 2pt}
 .hb-ins{display:block;font-weight:normal;font-size:9pt;color:#555;margin:2pt 0 0}.tf,.ord{margin:2pt 0 6pt}
-.hb-sc-ans{font-weight:bold}.hb-ord-s{font-weight:bold}.gn{font-size:8pt;font-weight:bold}.hb-kl{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555;margin:2pt 0 0}
-table.hb-ktbl td{padding:1pt 6pt}table.hb-ktbl td.ans{font-weight:bold}.hb-srcl{font-size:8pt;color:#333}.hb-srcl-1{border-top:.5pt solid #999;margin-top:12pt;padding-top:4pt}.hb-bl{font-size:8pt;color:#555}.kn{font-size:8pt;color:#555}.hb-mark{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555}
+.hb-sc-ans{font-weight:bold}b.gn{font-size:11pt}.hb-ord-s{font-weight:bold}.gn{font-size:8pt;font-weight:bold}.hb-kl{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555;margin:2pt 0 0}
+table.hb-ktbl td{padding:1pt 6pt}table.hb-ktbl td.ans{font-weight:bold}.hb-srcl{font-size:8pt;color:#333}.hb-srcl-1{border-top:.5pt solid #999;margin-top:12pt;padding-top:4pt}.hb-bl{font-size:8pt;color:#555}.kn{font-size:8pt;color:#555}.lab{font-size:8pt;color:#555;margin:2pt 0 0}.dx{font-size:9pt;margin:0}sup.gn{font-weight:normal}.hb-mark{font-size:8pt;text-transform:uppercase;letter-spacing:.5pt;color:#555}
 p.hb-gap,p.hb-gi,.hb-notes>div{line-height:2;margin:0 0 4pt}.hb-gis{margin:0 0 6pt}.hb-src{border-top:.5pt solid #999;margin-top:16pt;padding-top:4pt;font-size:8pt;color:#333}.foot{margin-top:18pt;font-size:8pt;color:#555}a{color:inherit;text-decoration:none}.hb-kt{display:inline}`;
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Dokument</title><style>${css}</style></head><body>${body}</body></html>`;
   // P4-14f: Dateiname ohne doppelte Leerzeichen

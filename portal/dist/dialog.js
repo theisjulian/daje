@@ -65,18 +65,29 @@ const DRUCK_ZEICHEN = {
   '✗': '<svg viewBox="0 0 10 10" width="0.6em" height="0.6em" aria-hidden="true"><path d="M1.6 1.6 8.4 8.4M8.4 1.6 1.6 8.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
   // Build 38 · Druck (Runde 6, P3-1): Sterne einer Bewertung („Voto: ★★★★☆“) – sonst Ersatzschrift als Type 3 im PDF
   '★': '<svg viewBox="0 0 24 24" width="0.82em" height="0.82em" aria-hidden="true"><path d="M12 2.6l2.85 6.05 6.65.8-4.9 4.55 1.28 6.55L12 17.3l-5.88 3.25 1.28-6.55-4.9-4.55 6.65-.8z" fill="currentColor"/></svg>',
-  '☆': '<svg viewBox="0 0 24 24" width="0.82em" height="0.82em" aria-hidden="true"><path d="M12 2.6l2.85 6.05 6.65.8-4.9 4.55 1.28 6.55L12 17.3l-5.88 3.25 1.28-6.55-4.9-4.55 6.65-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+  '☆': '<svg viewBox="0 0 24 24" width="0.82em" height="0.82em" aria-hidden="true"><path d="M12 2.6l2.85 6.05 6.65.8-4.9 4.55 1.28 6.55L12 17.3l-5.88 3.25 1.28-6.55-4.9-4.55 6.65-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  // Build 44 · Druck (18): weitere Zeichen, die in keiner Druckschrift stehen (↑ ↓ nur in Inter)
+  '≠': '<svg viewBox="0 0 12 12" width="0.66em" height="0.66em" aria-hidden="true"><path d="M1.4 4.2h9.2M1.4 7.8h9.2M8.6 1.2 3.4 10.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  '↑': '<svg viewBox="0 0 10 14" width="0.56em" height="0.78em" aria-hidden="true"><path d="M5 13V1.4M1.4 5 5 1.4 8.6 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  '↓': '<svg viewBox="0 0 10 14" width="0.56em" height="0.78em" aria-hidden="true"><path d="M5 1v11.6M1.4 9 5 12.6 8.6 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  '☺': '<svg viewBox="0 0 16 16" width="0.98em" height="0.98em" style="vertical-align:-0.14em" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="5.5" cy="6.2" r="1" fill="currentColor"/><circle cx="10.5" cy="6.2" r="1" fill="currentColor"/><path d="M4.4 9.6c1.6 2.7 5.6 2.7 7.2 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>',
+  '☹': '<svg viewBox="0 0 16 16" width="0.98em" height="0.98em" style="vertical-align:-0.14em" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="5.5" cy="6.2" r="1" fill="currentColor"/><circle cx="10.5" cy="6.2" r="1" fill="currentColor"/><path d="M4.4 11.8c1.6-2.5 5.6-2.5 7.2 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>',
+  'ʃ': '<svg viewBox="0 0 9 20" width="0.44em" height="0.98em" style="vertical-align:-0.24em" aria-hidden="true"><path d="M8 2.6C7.3 1.2 5.2 1.3 5 3.9L4.1 16c-.2 2.7-2.3 2.9-3.1 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  'ʒ': '<svg viewBox="0 0 11 17" width="0.54em" height="0.83em" style="vertical-align:-0.25em" aria-hidden="true"><path d="M1.4 1.4h7.8L4.8 7.2c3 0 4.8 1.6 4.8 4 0 2.6-2 4.5-4.8 4.5-1.6 0-2.9-.5-3.8-1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  '₂': '<span class="pz-tief">2</span>',
+  '⅓': '1/3',
+  'Ė': '<span class="pz-punkt">E</span>'
 };
 function druckZeichen(root) {
   druckTypo(root);
-  const re = /[→†↔≈✓✗★☆]/;
+  const re = new RegExp(`[${Object.keys(DRUCK_ZEICHEN).join('')}]`);
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: t => (re.test(t.textContent) && !t.parentElement.closest('svg') ? 1 : 2) });
   const nodes = [];
   for (let t = w.nextNode(); t; t = w.nextNode()) nodes.push(t);
   nodes.forEach(t => {
     const f = document.createDocumentFragment();
     // Build 35 · Druck: Pfeil bleibt beim folgenden Wort („scrivere / → scrissi“, nie „prendere → / presi“)
-    t.textContent.split(/([→†↔≈✓✗★☆])/).forEach((part, i, all) => {
+    t.textContent.split(new RegExp(`([${Object.keys(DRUCK_ZEICHEN).join('')}])`)).forEach((part, i, all) => {
       if (!part) return;
       if (/^[→↔≈]$/.test(all[i - 1] || '') && /^ \S/.test(part)) part = '\u00a0' + part.slice(1);
       if (DRUCK_ZEICHEN[part]) {
@@ -172,12 +183,12 @@ function dlgPaginate() {
     const r = rows.find(r => r.querySelector('td.blank'));
     return r ? [...r.cells].findIndex(c => c.matches('.blank')) : -1;
   })();
-  // Schreibspalte der Testfassung: 55 %, aber nie unter 60 mm und so, dass die Wörter daneben ganz passen
+  // Schreibspalte der Testfassung: 55 % (Build 44: mit Zusatzspalten 42 bzw. 36 %, sonst stehen Erklärung und Beispiel in Drei-Wort-Zeilen), aber nie unter 60 mm und so, dass die Wörter daneben ganz passen
   const minBlank = (60 / 25.4) * 96;
   let blankW = 0;
   if (blankIdx >= 0) {
     const others = minW.reduce((s, w, i) => s + (i === blankIdx ? 0 : w), 0);
-    blankW = Math.max(minBlank, Math.min(W * 0.55, W - others));
+    blankW = Math.max(minBlank, Math.min(W * (hcells.length > 3 ? 0.36 : hcells.length > 2 ? 0.42 : 0.55), W - others));
     minW[blankIdx] = want[blankIdx] = 0;
   }
   const avail = W - blankW;
@@ -279,15 +290,25 @@ function hbInlineUnits(p) {
   const escT = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const units = [];
   let cur = '';
+  let ende = false; // Build 44: Satzende in der Klammer .gz („___.“) – das Leerzeichen danach schließt die Einheit ab
   p.childNodes.forEach(nd => {
     if (nd.nodeType === 3) {
-      (nd.textContent.match(/[^.!?…]*[.!?…]+["»”’)\]]*\s*|[^.!?…]+$/g) || []).forEach(t => {
+      let text = nd.textContent;
+      const ws = ende && /^\s+/.exec(text);
+      if (ws) {
+        units.push(cur + ws[0]);
+        cur = '';
+        text = text.slice(ws[0].length);
+      }
+      ende = false;
+      (text.match(/[^.!?…]*[.!?…]+["»”’)\]]*\s*|[^.!?…]+$/g) || []).forEach(t => {
         cur += escT(t);
         if (/[.!?…]["»”’)\]]*\s+$/.test(t)) units.push(cur), (cur = '');
       });
       return;
     }
     cur += nd.outerHTML || '';
+    ende = !!nd.matches?.('.gz') && /[.!?…]["»”’)\]]*$/.test(nd.textContent);
     if (nd.nodeName === 'BR') units.push(cur), (cur = '');
   });
   if (cur.trim() || !units.length) units.push(cur);
@@ -295,8 +316,11 @@ function hbInlineUnits(p) {
 }
 /* Build 34 · Druck (P4-04): Fortsetzung einer Aufgabe auf der Folgeseite trägt ihre Nummer und „Fortsetzung“ / „continua“
    (8 pt grau in der Kopfzeile der Aufgabe), damit Schreiblinien, Prüflisten und Musterlösungen nie ohne Bezug stehen. */
+// Build 44: Sprache des Blatts merken – der dritte Teil einer Aufgabe entsteht aus einem abgelösten Teil ohne Blatt darüber
+// und hieß sonst „Fortsetzung“ auf einem italienischen Blatt
+let hbContL = 'de';
 function hbContMark(li) {
-  const L = li.closest('.hb')?.dataset.l || 'de';
+  const L = li.closest('.hb')?.dataset.l || hbContL;
   // Build 38 (P3-5): auch im Kurzschlüssel (Nummer direkt im li: <b class="n">B.3</b>)
   const no = li.dataset.no || li.querySelector('.hb-qh .n, :scope > b.n')?.textContent.trim() || '';
   const lbl = typeof hbLbl === 'function' ? hbLbl(L).cont : 'Fortsetzung';
@@ -328,6 +352,7 @@ function hbSplitter(li) {
     });
     if (units.length < 2) return null;
     return {
+      org: li,
       n: units.length,
       // nicht nach einer Zwischenüberschrift trennen
       bad: k => units[k - 1].head && units[k - 1].last,
@@ -392,7 +417,10 @@ function hbSplitter(li) {
     });
     if (units.length < 2) return null;
     return {
+      org: li,
       n: units.length,
+      // Build 44 (22): Auf der Folgeseite stünde nur noch die Erklärung – ohne ihre Aufgabe sagt sie nichts
+      nurEx: k => units.slice(k).every(u => kids[u.i].matches('p.hb-ex')),
       make(a, b) {
         const c = li.cloneNode(true);
         const ck = [...c.children];
@@ -418,6 +446,7 @@ function hbSplitter(li) {
   if (!info || info.n < 2) return null;
   const idx = body ? kids.indexOf(body) : -1;
   return {
+    org: li,
     n: info.n,
     make(a, b) {
       const c = li.cloneNode(true);
@@ -460,7 +489,7 @@ function hbPaginate() {
   const tr = hb.querySelector(':scope > .hb-tr'), src = hb.querySelector(':scope > .hb-src'), foot = hb.querySelector(':scope > .doc-foot');
   const body = list || key;
   if (!body) return;
-  const L = hb.dataset.l || 'de';
+  const L = (hbContL = hb.dataset.l || 'de');
   // Fuß aus dem Fluss nehmen: Er steht auf jeder Seite unten im Blatt (eigener Platz, siehe footH).
   if (foot) foot.remove();
   const head = [...hb.children].slice(0, [...hb.children].indexOf(body));
@@ -532,16 +561,30 @@ function hbPaginate() {
     end.remove();
     return h;
   };
+  /* Build 44 · Druck: Jede Messung setzt das ganze lange Blatt neu um. Höhe der ersten i Einheiten einer Aufgabe deshalb nur
+     einmal je Dichte messen und die Trennstelle durch Halbieren suchen (die Höhe wächst mit i) statt Einheit für Einheit. */
+  const teiler = new Map();
+  const teilerVon = node => {
+    let t = teiler.get(node);
+    if (!t || t.kinder !== node.childElementCount) teiler.set(node, (t = { kinder: node.childElementCount, sp: hbSplitter(node), h: {} }));
+    return t;
+  };
   // Lange Aufgabe an Zeilen- oder Satzgrenzen teilen; je Teil mindestens 2 Einheiten (keine einzelne Zeile allein).
   const splitQ = (u, room) => {
-    const sp = hbSplitter(u.node);
+    const merk = teilerVon(u.node);
+    const sp = merk.sp;
     if (!sp || sp.n < 2) return null;
+    const nichtHier = i => sp.bad?.(i) || (u.h <= capRun && sp.nurEx?.(i));
+    const mess = (art, a, b, f) => (merk.h[[hb.className, art, a, b]] ??= f());
+    const hTeil = (a, b) => mess('teil', a, b, () => hOf(sp.make(a, b)));
+    const hBis = i => hTeil(0, i);
     let k = 0;
-    for (let i = 1; i < sp.n; i++) {
-      if (hOf(sp.make(0, i)) <= room) {
-        if (!sp.bad?.(i)) k = i;
-      } else break;
+    for (let zu = sp.n; zu - k > 1; ) {
+      const i = (k + zu) >> 1;
+      if (hBis(i) <= room) k = i;
+      else zu = i;
     }
+    while (k && nichtHier(k)) k--;
     // Schreiblinien: auf jeder Seite mindestens zwei (R6), auch bei kurzen Aufträgen mit 4–5 Linien
     const linien = sp.n === u.node.querySelectorAll(':scope > .hb-line').length;
     // Build 34 · Druck (P4-04): Schreiblinien nie mit weniger als drei Linien auf einer Seite
@@ -550,8 +593,7 @@ function hbPaginate() {
     const minU = linien ? 3 : u.node.matches('.hb-reading') ? 1 : sp.n >= 6 ? 2 : 1;
     // Passen mindestens 75 % der Linien, wird gekürzt statt ein Rest von 1–3 Linien auf die nächste Seite getragen
     if (linien && k >= Math.ceil(sp.n * 0.75) && k < sp.n) {
-      const a = sp.make(0, k);
-      return [{ ...u, node: a, h: hOf(a), kurz: true }];
+      return [{ ...u, node: sp.make(0, k), h: hBis(k), kurz: true }];
     }
     if (sp.n < 2 * minU) return null;
     // Kurzer Schreibauftrag (bis 8 Linien) bleibt ganz – lieber mit dem Auftrag auf die nächste Seite als 3 + 3 Linien
@@ -559,30 +601,65 @@ function hbPaginate() {
     if (k && k < minU) k = 0;
     if (k && sp.n - k < minU) k = sp.n - minU;
     // Fortsetzung nie nur eine Zeile: notfalls weitere Einheiten mitnehmen
-    const hBox = node => {
-      list.append(node);
-      const h = node.getBoundingClientRect().height;
-      node.remove();
-      return h;
-    };
+    const hBox = j =>
+      mess('box', j, sp.n, () => {
+        const node = sp.make(j, sp.n);
+        list.append(node);
+        const h = node.getBoundingClientRect().height;
+        node.remove();
+        return h;
+      });
     // Build 33 · Druck: Lesetext nie mit weniger als drei Zeilen vor oder nach dem Seitenwechsel (Witwen und Waisen)
     const lesen = u.node.matches('.hb-reading');
     const lh = lesen ? parseFloat(getComputedStyle(u.node.querySelector(':scope > p') || u.node).lineHeight) || 22 : parseFloat(getComputedStyle(u.node).lineHeight) || 16;
     const zwei = (lesen ? 3 : 2) * lh - 2;
     // Lesetext: Ein angeschnittener Absatz hat auf beiden Seiten mindestens drei Zeilen.
-    const pH = (node, sel) => {
-      list.append(node);
-      const el = node.querySelector(sel);
-      const h = el ? el.getBoundingClientRect().height : 1e9;
-      node.remove();
-      return h;
-    };
-    const witwe = j => lesen && (pH(sp.make(j, sp.n), ':scope > p.hb-p-cont') < zwei || (sp.cutMid?.(j) && pH(sp.make(0, j), ':scope > p:last-of-type') < zwei));
+    const pH = (a, b, sel) =>
+      mess(sel, a, b, () => {
+        const node = sp.make(a, b);
+        list.append(node);
+        const el = node.querySelector(sel);
+        const h = el ? el.getBoundingClientRect().height : 1e9;
+        node.remove();
+        return h;
+      });
+    const witwe = j => lesen && (pH(j, sp.n, ':scope > p.hb-p-cont') < zwei || (sp.cutMid?.(j) && pH(0, j, ':scope > p:last-of-type') < zwei));
     // Build 38 (P1-4): auch beim Zurückgehen nie direkt nach einer Zwischenüberschrift trennen
-    while (k > 1 && (hBox(sp.make(k, sp.n)) < zwei || witwe(k) || sp.bad?.(k))) k--;
-    if (k <= 0 || hBox(sp.make(k, sp.n)) < zwei || witwe(k) || sp.bad?.(k)) return null;
+    while (k > 1 && (hBox(k) < zwei || witwe(k) || nichtHier(k))) k--;
+    if (k <= 0 || hBox(k) < zwei || witwe(k) || nichtHier(k)) return null;
     const a = sp.make(0, k), b = sp.make(k, sp.n);
-    return [{ ...u, node: a, h: hOf(a) }, { ...u, node: b, h: hOf(b), glue: false }];
+    // Build 44 (5): Herkunft der Teile merken – landen beide auf derselben Seite, fügt vereint() sie wieder zusammen
+    const t = u.teil && u.teil.b - u.teil.a === sp.n ? u.teil : { sp, a: 0, b: sp.n };
+    const teil = (x, y) => ({ sp: t.sp, a: t.a + x, b: t.a + y });
+    return [{ ...u, node: a, h: hBis(k), teil: teil(0, k) }, { ...u, node: b, h: hTeil(k, sp.n), glue: false, teil: teil(k, sp.n) }];
+  };
+  const vereint = page => {
+    const out = [];
+    page.forEach(x => {
+      const v = out[out.length - 1];
+      if (!(x.teil && v?.teil && v.teil.sp === x.teil.sp && v.teil.b === x.teil.a)) return out.push(x);
+      const { sp, a } = v.teil, b = x.teil.b;
+      const node = a === 0 && b === sp.n ? sp.org : sp.make(a, b);
+      out[out.length - 1] = { ...v, node, h: v.h + x.h, teil: { sp, a, b } };
+    });
+    return out;
+  };
+  // Build 44 (6): Beginnt eine Seite mit einer Teilaufgabe, deren gemeinsamer Auftrag oben ausgelassen ist, steht er hier wieder
+  const mitAuftrag = x => {
+    const tp = x.box === 'list' && x.node.querySelector?.(':scope > .hb-qh > template.hb-voll');
+    if (!tp) return x;
+    const node = x.node.cloneNode(true);
+    const qh = node.querySelector(':scope > .hb-qh'), v = qh.querySelector(':scope > template.hb-voll');
+    let p = qh.querySelector(':scope > .hb-p');
+    if (!p) {
+      p = document.createElement('div');
+      p.className = 'hb-p';
+      qh.querySelector(':scope > .n').after(p);
+    }
+    p.innerHTML = v.innerHTML;
+    v.remove();
+    qh.classList.remove('same');
+    return { ...x, node, h: hOf(node) };
   };
   const splittable = x => x && x.box === 'list' && (x.node.classList?.contains('hb-q') || x.node.classList?.contains('hb-reading'));
   // Teilbare Einheit eines Blocks: die letzte Aufgabe/der letzte Lesetext; danach angeheftete Einheiten (Quellenzeile).
@@ -602,12 +679,12 @@ function hbPaginate() {
     const x = b[idx];
     const n = x.node.querySelectorAll(':scope > .hb-line').length;
     if (n < 4) return null;
-    const sp = hbSplitter(x.node);
+    const { sp, h: H } = teilerVon(x.node);
     if (!sp || sp.n !== n) return null;
     const rest = b.reduce((s, y, i) => s + (i === idx ? 0 : y.h), 0);
     for (let k = n - 1; k >= Math.ceil(n * 0.75); k--) {
       const a = sp.make(0, k);
-      const h = hOf(a);
+      const h = (H[[hb.className, 'teil', 0, k]] ??= hOf(a));
       if (rest + h <= room) return [...b.slice(0, idx), { ...x, node: a, h, kurz: true }, ...b.slice(idx + 1)];
     }
     return null;
@@ -658,6 +735,11 @@ function hbPaginate() {
           cur.push({ ...phase, repeat: true });
           used += phase.h;
         }
+        const erste = mitAuftrag(b[0]);
+        if (erste !== b[0]) {
+          b = [erste, ...b.slice(1)];
+          bh = b.reduce((s, x) => s + x.h, 0);
+        }
       }
       // Auch auf einer frischen Seite zu lang (z. B. Überschrift + langer Lesetext): hier teilen.
       if (list && used + bh > cap) {
@@ -699,6 +781,7 @@ function hbPaginate() {
     }
     out.push(cur);
     useds.push(used);
+    out.forEach((page, i) => (out[i] = vereint(page)));
     return { out, fill: used / cap, low: Math.min(1, ...fills), useds };
   };
   /* Build 38 · Druck Runde 6 (P1-4): Seitenende eines Blatts (letzte Seite bzw. Seite vor einem neuen Blatt der Mappe) ohne
@@ -744,7 +827,8 @@ function hbPaginate() {
       stufe(dense);
       const p = split(measure(), { teilen });
       // Gleich viele Seiten, aber eine vordere Seite unter 70 % gefüllt: die Fassung nehmen, die die vorderen Seiten besser füllt.
-      if (p.out.length < best.plan.out.length || (dense < 2 && p.out.length === best.plan.out.length && best.plan.low < 0.7 && p.low > best.plan.low + 0.05)) best = { plan: p, dense, teilen };
+      // (72 %: Hier zählen auch die Abstände am Seitenende; sichtbar sind das 70 %.)
+      if (p.out.length < best.plan.out.length || (dense < 2 && p.out.length === best.plan.out.length && best.plan.low < 0.72 && p.low > best.plan.low + 0.05)) best = { plan: p, dense, teilen };
     }
     plan = best.plan;
     stufe(best.dense);

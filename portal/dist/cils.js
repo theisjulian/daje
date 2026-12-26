@@ -758,14 +758,16 @@ if (typeof document !== 'undefined') {
         const qs = x.questions
           .map(q => {
             n++;
+            const nr = hbAufgNr(x, n - 1, { allein: true }); // Build 44 (11): einzelne Aufgabe ohne Nummer – auch in den Chiavi
             q = q.type === 'multiple_choice' ? { ...q, options: q.options.map(o => ({ ...o, text: o.text.replace(/^[A-O]\. /, '') })) } : q;
             // Build 33 · Druck (WP8): kurzer Schlüssel wie bei den Blättern (Fließzeile mit Indizes, Punkte rechts)
-            if (sol === 2) return hbKeyLi(q, t, n, '', x);
-            const p = strip(q.prompt).trim();
+            if (sol === 2) return hbKeyLi(q, t, nr, '', x);
+            const tb = hbTeilB(q);
+            const p = (tb ? tb.strip(strip(q.prompt)) : strip(q.prompt)).trim();
             const one = x.questions.length === 1;
             // Build 32 · Druck: Aufgabe als eigene Einheit der Seitenaufteilung (wie im Arbeitsblatt)
             const pts = hbPtsHTML(hbPoints(q, x));
-            return `<li class="hb-q cs-q${one ? ' one' : ''}" lang="it" data-no="${n}"><div class="hb-qh g${pts ? ' has-pts' : ''}"><b class="n">${one ? '' : n}</b><div class="hb-p">${p ? rich(p) : ''}</div>${pts}</div>${hbBody(q, t, !!sol)}</li>`;
+            return `<li class="hb-q cs-q${one ? ' one' : ''}" lang="it" data-no="${nr}"><div class="hb-qh g${pts ? ' has-pts' : ''}"><b class="n">${nr}</b><div class="hb-p">${p ? rich(p) : ''}</div>${pts}</div>${hbBody(q, t, !!sol)}</li>`;
           })
           .join('');
         // Build 33 · Druck (WP7): Kurz-Quelle unter dem Text, vollständige Angaben am Ende
