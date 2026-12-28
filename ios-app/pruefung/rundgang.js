@@ -12,18 +12,17 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async (f, ms = 8000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (f()) return true; } catch {} await wait(100); } return false; };
   const zu = () => document.querySelectorAll('dialog[open]').forEach(d => d.close());
-  const hoer = () => contentList('listening').find(x => /youtu/.test(JSON.stringify(x)));
   const STEPS = [
     ['start', () => nav('start')],
     ['grammatik', () => nav('grammatik')],
     ['uebung', () => openListening('g-ecco1-artikel-sg-l1')],
-    ['uebung-korrigiert', () => { document.querySelector('#listening-form .checkbar [type=submit]').click(); scrollTo(0, 0); }],
+    ['uebung-korrigiert', () => { document.querySelectorAll('#listening-form select').forEach(e => { e.selectedIndex = 1; e.dispatchEvent(new Event('change', { bubbles: true })); }); document.querySelector('#listening-form .checkbar [type=submit]').click(); }],
     ['wortschatz', () => nav('vokabeln')],
     ['karten', () => { nav('lernen'); config.mode = 'cards'; document.querySelector('[data-action="start"]').click(); }],
     ['verben', () => nav('verben')],
     ['zahlen', () => nav('zahlen')],
     ['hoeren', () => nav('hoeren')],
-    ['video', () => openListening(hoer().id)],
+    ['video', async () => { openListening('eigen-roma-monumenti-e-luoghi-fa-4c9x'); await wait(800); loadYouTube(findTask('eigen-roma-monumenti-e-luoghi-fa-4c9x'), 5); await wait(9000); document.querySelector('#main iframe').scrollIntoView({ block: 'center' }); }],
     ['suche', () => nav('suche')],
     ['konto', () => { nav('start'); showTheisAccountSb(); }],
     ['rechtliches', () => nav('quellen')],
