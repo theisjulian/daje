@@ -1,44 +1,40 @@
 # Entwurf: Anfrage an den Verlag (Wortlisten nach „Ecco più“ 1–3)
 
-Stand: 23.12.2026 · Entwurf für den Betreiber, **noch nicht versendet**. Platzhalter in eckigen Klammern vor dem Versand ausfüllen.
+Stand: 28.12.2026 · Entwurf für den Betreiber, **noch nicht versendet**. Platzhalter in eckigen Klammern vor dem Versand ausfüllen.
 Empfänger: Cornelsen Verlag, Abteilung Rechte und Lizenzen (Adresse bitte auf der Verlagsseite nachsehen).
 Hintergrund: Prüfbericht Runde 10, IN-2 (`UEBERGABE-OPUS.md`, Abschnitt 7k-b10-inhalte). Keine Rechtsberatung.
 
 ---
 
-**Betreff:** Anfrage zur Nutzung der Vokabelverzeichnisse aus „Ecco più“ 1–3 in einer kostenlosen Lern-App für Schülerinnen und Schüler
+**Betreff:** Bitte um Nutzungserlaubnis: Vokabelverzeichnisse „Ecco più“ 1–3 in einer kostenlosen Lern-App
 
 Sehr geehrte Damen und Herren,
 
-ich bin [Name], [Funktion, z. B. Lehrkraft für Italienisch an einem bayerischen Gymnasium] und entwickle die kostenlose Lern-App **daje** für Italienisch als dritte Fremdsprache (Jahrgangsstufen 8 bis 13). Die App ist ohne Werbung und ohne Tracking und ist für Schülerinnen und Schüler sowie Lehrkräfte gedacht. Sie läuft im Browser und als iPhone-/iPad-App.
+ich bin [Funktion, z. B. Lehrkraft für Italienisch an einem bayerischen Gymnasium] und entwickle in meiner Freizeit die Lern-App **daje** für Italienisch als dritte Fremdsprache (Jahrgangsstufen 8 bis 13). Sie ist kostenlos, ohne Werbung und ohne Tracking. Sie läuft im Browser unter https://daje.theisapps.de; eine Veröffentlichung für iPhone und iPad im App Store von Apple ist geplant.
 
-Im Unterricht arbeiten wir mit Ihrem Lehrwerk „Ecco più“. Damit die Schülerinnen und Schüler den Wortschatz passend zum Unterricht wiederholen können, enthält daje Wortlisten, die sich an den Vokabelverzeichnissen (Lista cronologica) der Bände 1, 2 und 3 orientieren. In der App heißen sie „Primo anno“, „Secondo anno“ und „Terzo anno“.
+Im Unterricht arbeiten wir mit „Ecco più“. Damit die Schülerinnen und Schüler den passenden Wortschatz wiederholen können, enthält daje Wortlisten nach den Vokabelverzeichnissen der Bände 1 bis 3. Dafür bitte ich Sie um Ihre Erlaubnis.
 
-**Was aus dem Lehrwerk stammt**
-- die Auswahl der Wörter und Wendungen und ihre Reihenfolge nach Lektionen und Abschnitten (zusammen rund 2.600 Einträge in 76 Listen),
+**Aus dem Lehrwerk übernommen sind**
+- die Auswahl der Wörter und Wendungen und ihre Reihenfolge nach Lektionen und Abschnitten (76 Listen mit rund 2.640 Einträgen),
 - die deutschen Entsprechungen,
-- bei einem Teil der Einträge die Hinweise auf verwandte Wörter in anderen Sprachen (Englisch, Französisch, Latein).
+- bei rund 800 Einträgen die Hinweise auf verwandte Wörter in anderen Sprachen.
 
-**Was nicht aus dem Lehrwerk stammt**
-- Erklärungen auf Italienisch und Beispielsätze: eigene Formulierungen,
-- Übungsformen (Karteikarten, Zuordnen, Schreiben, Wiederholung nach Abstand): eigene Umsetzung.
-Lektionstexte, Übungen, Abbildungen, Hörtexte und Seitenzahlen des Lehrwerks übernehmen wir nicht.
+**Nicht übernommen sind** Lektionstexte, Übungen, Abbildungen und Hörtexte. Die Erklärungen auf Italienisch, die Beispielsätze und die Übungsformen in der App sind eigene Arbeiten.
 
-**Wie die Listen genutzt werden**
-- kostenlos und werbefrei, ohne Verkauf und ohne Bezahlfunktionen,
-- zum Wiederholen des Wortschatzes durch Schülerinnen und Schüler, die mit dem Lehrwerk lernen,
-- mit Quellenangabe in der App: „Wortauswahl, Reihenfolge und deutsche Entsprechungen nach dem Lehrwerk ‚Ecco più‘ 1–3 (Cornelsen), Vokabelverzeichnis“. Den Wortlaut passen wir gern an Ihre Vorgaben an.
+**Ich bitte um die Erlaubnis,** diese Wortlisten unentgeltlich
+- in der Web-App und in der App für iPhone und iPad öffentlich zugänglich zu machen,
+- in Übungen, Wortschatztests und ausdruckbaren Arbeitsblättern zu verwenden,
+- um eigene Erklärungen, Beispielsätze und weitere richtige Antworten zu ergänzen.
 
-**Unsere Bitte**
-Dürfen wir die Wortlisten in dieser Form weiter anbieten? Falls ja: Zu welchen Bedingungen (z. B. Wortlaut der Quellenangabe, Hinweis auf das Lehrwerk, Beschränkung auf angemeldete Klassen, Laufzeit)? Falls eine Lizenz nötig ist, schicken Sie uns bitte die Bedingungen. Falls Sie der Nutzung nicht zustimmen, nehmen wir die Listen aus dem öffentlichen Angebot und stellen auf eigene, thematisch gegliederte Listen um.
+Den Wortlaut einer Quellenangabe übernehme ich gern nach Ihren Vorgaben; derzeit nennt die App das Lehrwerk nicht beim Namen. Falls eine Lizenz oder eine Einschränkung nötig ist, etwa ein Zugang nur für Klassen, die mit „Ecco più“ arbeiten, teilen Sie mir bitte die Bedingungen mit.
+
+Weil Apple bei der Prüfung einen Nachweis über Rechte an fremden Inhalten verlangen kann, wäre ich für eine schriftliche Antwort dankbar, möglichst bis zum [Datum]. Wenn Sie der Nutzung nicht zustimmen, nehme ich die Listen aus der App und ersetze sie durch eigene, nach Themen gegliederte Listen.
 
 Für Rückfragen stehe ich gern zur Verfügung.
 
 Mit freundlichen Grüßen
 [Name]
-[E-Mail]
-[Schule oder Anschrift, falls gewünscht]
-[Link zur App bzw. zum Impressum]
+[Anschrift, E-Mail]
 
 ---
 
