@@ -63,7 +63,7 @@ Startseite der Lehrkräfte (Karte „Klassensitzungen“), Fenster „Mit Klasse
   soll die Sitzung samt Teilnehmenden und Ergebnissen löschen. Dass der Lauf in der Datenbank wirklich aktiv ist, wurde
   nicht geprüft (kein Datenbankzugriff in den Prüfrunden). So steht es auch im Fenster der App.
 - Die Lehrkraft kann eine Sitzung jederzeit beenden oder mit allen Ergebnissen löschen; Personen einzeln entfernen.
-- Löscht eine Lehrkraft ihr Konto, werden ihre Sitzungen mitgelöscht (`20261222_daje_konto_loeschen.sql`).
+- Löscht eine Lehrkraft ihr Konto, werden ihre Sitzungen mitgelöscht (`20261228_daje_konto_loeschen.sql`).
 
 ## 4a. Rechte der Betroffenen (Auskunft, Berichtigung, Löschung)
 

@@ -10,7 +10,7 @@
 const SB_URL = 'https://holpayuwppblpupcgulo.supabase.co';
 const SB_KEY = 'sb_publishable_XTGeidk-j1CEWZT6cxpR2w_QVwoYAbo'; // öffentlicher Schlüssel (nur mit Zugriffsregeln nutzbar)
 const ACC = { user: null, admin: false, syncing: false, lastSync: null, error: '', canDelete: false };
-/* Konto löschen (Apple 5.1.1(v), DSGVO Art. 17): braucht die Funktionen aus supabase/migrations/20261222_daje_konto_loeschen.sql.
+/* Konto löschen (Apple 5.1.1(v), DSGVO Art. 17): braucht die Funktionen aus supabase/migrations/20261228_daje_konto_loeschen.sql.
    true = Knopf immer zeigen. Bei false fragt die App nach der Anmeldung einmal daje_delete_account_ready() ab und zeigt
    den Knopf nur, wenn die Migration eingespielt ist; sonst steht dort der Weg per E-Mail. Siehe uebergabe/KONTO-LOESCHEN.md. */
 const ACCOUNT_DELETE_READY = false;

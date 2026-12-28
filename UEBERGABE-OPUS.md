@@ -473,7 +473,7 @@ Hinweis: Das Repo enthält keine Scans, keine Liedtexte, keine Schlüssel.
 ### 7z · Rechtliches und Konto löschen (22.12.2026)
 
 - Route `quellen` heißt jetzt „Rechtliches und Quellen“ (`app.js` `sources()`, Konstanten `LEGAL`, `LEGAL_PRIVACY`, `LEGAL_LIBS`): Karten Impressum (theisapps.de) / Datenschutz / Lizenzen, Datenschutz-Kurzfassung aufklappbar (nur aus dem Code belegt), Open-Source- und Schriftlizenzen mit beiliegenden Lizenztexten (neu: `vendor/LICENSE-qrcode.txt`), danach Bildnachweise. Erreichbar über Fußzeile/Seitenleiste (Impressum · Datenschutz · Quellen), Einstellungen → Rechtliches, Mehr-Blatt „Rechtliches“, Konto-Dialog; auch ohne Konto (Gast-Route).
-- Konto löschen: eigene Bestätigungsseite im Konto-Dialog (`konto.js` `accDeleteHTML`), Lernstand auf dem Gerät behalten oder löschen. Sichtbar erst, wenn `daje_delete_account_ready()` true liefert oder `ACCOUNT_DELETE_READY = true`; vorher Hinweis auf hallo@theisapps.de. Migration `supabase/migrations/20261222_daje_konto_loeschen.sql` noch nicht eingespielt: `uebergabe/KONTO-LOESCHEN.md`.
+- Konto löschen: eigene Bestätigungsseite im Konto-Dialog (`konto.js` `accDeleteHTML`), Lernstand auf dem Gerät behalten oder löschen. Sichtbar erst, wenn `daje_delete_account_ready()` true liefert oder `ACCOUNT_DELETE_READY = true`; vorher Hinweis auf hallo@theisapps.de. Migration `supabase/migrations/20261228_daje_konto_loeschen.sql` noch nicht eingespielt: `uebergabe/KONTO-LOESCHEN.md`.
 - Übersetzungen: `werkzeuge/i18n/rows_recht.py`.
 
 ### 7i · Mitschriften fremder Videos entfernt, TED/BBC-Pakete gelöscht (22.12.2026)
