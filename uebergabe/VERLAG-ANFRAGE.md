@@ -10,7 +10,7 @@ Hintergrund: Prüfbericht Runde 10, IN-2 (`UEBERGABE-OPUS.md`, Abschnitt 7k-b10-
 
 Sehr geehrte Damen und Herren,
 
-ich bin [Funktion, z. B. Lehrkraft für Italienisch an einem bayerischen Gymnasium] und entwickle in meiner Freizeit die Lern-App **daje** für Italienisch als dritte Fremdsprache (Jahrgangsstufen 8 bis 13). Sie ist kostenlos, ohne Werbung und ohne Tracking. Sie läuft im Browser unter https://daje.theisapps.de; eine Veröffentlichung für iPhone und iPad im App Store von Apple ist geplant.
+ich bin [Funktion, z. B. Lehrkraft für Italienisch an einem bayerischen Gymnasium] und entwickle in meiner Freizeit die Lern-App **daje** für Italienisch als dritte Fremdsprache (Jahrgangsstufen 8 bis 13). Sie ist kostenlos, ohne Werbung und ohne Tracking. Sie läuft im Browser unter [Link zur App]; eine Veröffentlichung für iPhone und iPad im App Store von Apple ist geplant.
 
 Im Unterricht arbeiten wir mit „Ecco più“. Damit die Schülerinnen und Schüler den passenden Wortschatz wiederholen können, enthält daje Wortlisten nach den Vokabelverzeichnissen der Bände 1 bis 3. Dafür bitte ich Sie um Ihre Erlaubnis.
 
@@ -34,7 +34,8 @@ Für Rückfragen stehe ich gern zur Verfügung.
 
 Mit freundlichen Grüßen
 [Name]
-[Anschrift, E-Mail]
+[Anschrift]
+[E-Mail]
 
 ---
 
