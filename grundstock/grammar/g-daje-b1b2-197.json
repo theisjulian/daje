@@ -6,7 +6,7 @@
  "title": "La fotografia tagliata",
  "language": "it",
  "level": "B1",
- "description": "Leggere, analizzare e riassumere · La fotografia tagliata · livello difficile.",
+ "description": "Leggere, analizzare e riassumere · La fotografia tagliata · livello medio.",
  "topics": [
   "Leggere, analizzare e riassumere",
   "Grammatik"
@@ -37,9 +37,11 @@
  "grammar": {
   "topic": "it11-lettura",
   "topicTitle": "Leggere, analizzare e riassumere",
-  "difficulty": "schwer",
+  "difficulty": "mittel",
   "origin": "own",
-  "order": 3197
+  "order": 3197,
+  "rule": "**Leggere un testo e dimostrare di averlo capito:**\n- Titolo e prima frase: di che cosa parla il testo?\n- Prima lettura: **chi? che cosa? quando? dove? perché?** Non fermarti a ogni parola nuova.\n- Domande con risposte a scelta: cerca **il punto del testo** che dimostra la risposta. Le parole possono cambiare, il senso no (_soltanto, nessuno, sempre_ fanno la differenza!).\n- **Cause e contrasti** si trovano vicino a _perché, infatti, per_ + infinito; _però, invece, benché, non solo … ma anche_.\n- Testo da completare: decidi prima **che tipo di parola** manca (nome, verbo, aggettivo) e in quale forma; poi scegli secondo il senso. Alla fine rileggi tutto.\n**Per rispondere:** _Secondo il testo … · Nel testo si legge che … · Lo capisco dalla frase «…»_",
+  "ruleHelp": "**Einen Text lesen und das Verständnis belegen:**\n- Überschrift und erster Satz: Worum geht es?\n- Erstes Lesen: **wer, was, wann, wo, warum?** Nicht an jedem neuen Wort hängen bleiben.\n- Auswahlfragen: Such **die Textstelle**, die die Antwort belegt. Der Wortlaut kann anders sein, der Sinn nicht; achte auf _soltanto_ (nur), _nessuno_ (kein), _sempre_ (immer).\n- **Gründe und Gegensätze** stehen bei _perché, infatti_ (nämlich), _per_ + Infinitiv (um zu); _però, invece_ (dagegen), _benché_ (obwohl), _non solo … ma anche_.\n- Lückentext: Überleg erst, **welche Wortart** und Form fehlt, dann entscheide nach dem Sinn. Lies am Ende alles noch einmal."
  },
  "estimatedMinutes": 10,
  "questions": [
@@ -47,7 +49,7 @@
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "Quando Lea aprì il vecchio album, trovò una [[g1]] tagliata a metà. Si [[g2]] un tavolo, una finestra e la mano di una persona. Il resto mancava. Sua zia disse che il bordo era già così quando l’album le era stato affidato. Non sapeva chi avesse tagliato l’immagine né per quale motivo. Lea immaginò subito un litigio, ma la zia le chiese su quali elementi basasse quella storia.\nLa ragazza guardò meglio. Sul tavolo c’era un piatto e [[g3]] alla finestra una tenda a fiori. Una scritta sul retro indicava un mese, ma l’anno era incompleto. Lea avrebbe [[g4]] trovare un indizio decisivo. Invece aveva soltanto dettagli che potevano [[g5]] a molte situazioni. Decise di cercare altre fotografie della stessa stanza.\nIn una scatola comparvero tre immagini. La tenda era simile, ma il tavolo aveva una forma diversa. La zia ricordò che la famiglia aveva cambiato casa. Questo aiutava a formulare una domanda nuova, non a risolvere tutto. Telefonarono a un cugino, che promise di controllare il proprio album. Disse che forse possedeva una copia completa, ma non ne era certo.\nLea preparò una scheda con ciò che vedeva, ciò che le era stato raccontato e ciò che immaginava. Nella terza colonna scrisse la storia del litigio, poi la barrò: non aveva prove. Al suo posto mise una domanda più semplice, «Esiste un’altra copia?». La ricerca divenne meno spettacolare e più concreta.\nQualche giorno dopo il cugino inviò una fotografia. Mostrava lo stesso tavolo, ma non era lo stesso momento. Lea provò delusione, poi notò un dettaglio utile: una lampada che nella fotografia tagliata compariva appena. La mostrò alla zia, che riconobbe finalmente la stanza di una vicina. Il mistero non era risolto, ma la direzione della ricerca era cambiata.\nLea conservò entrambe le immagini senza unirle artificialmente. Sotto quella incompleta scrisse che alcune informazioni restavano da verificare. Avrebbe potuto inventare un finale, ma preferì lasciare spazio a chi avrebbe guardato l’album dopo di lei.\nAccanto alla scheda lasciò anche la data della ricerca. In questo modo una scoperta futura avrebbe potuto essere aggiunta senza confondersi con ciò che sapevano allora.",
+   "text": "Quando Lea aprì il vecchio album, trovò una [[g1]] tagliata a metà. Si [[g2]] un tavolo, una finestra e la mano di una persona. Il resto mancava. Sua zia disse che il bordo era già così quando l’album le era stato affidato. Non sapeva chi avesse tagliato l’immagine né per quale motivo. Lea immaginò subito un litigio, ma la zia le chiese su quali elementi basasse quella storia.\nLa ragazza guardò meglio. Sul tavolo c’era un piatto e [[g3]] alla finestra una tenda a fiori. Una scritta sul retro indicava un mese, ma l’anno era incompleto. Lea avrebbe [[g4]] trovare un indizio decisivo. Invece aveva soltanto dettagli che potevano [[g5]] a molte situazioni. Decise di cercare altre fotografie della stessa stanza.\nQualche giorno dopo un cugino inviò un’altra fotografia. Mostrava lo stesso tavolo, ma non era lo stesso [[g6]]. Lea provò delusione, poi notò un [[g7]] utile: una lampada che nella fotografia tagliata si vedeva appena. La mostrò alla zia, che [[g8]] finalmente la stanza di una vicina. Il mistero non era [[g9]], ma la ricerca aveva preso una nuova direzione.",
    "gaps": [
     {
      "id": "g1",
@@ -77,6 +79,30 @@
      "id": "g5",
      "acceptedAnswers": [
       "appartenere"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "momento"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "dettaglio"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "riconobbe"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "risolto"
      ]
     }
    ],

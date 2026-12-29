@@ -1,122 +1,122 @@
 {
-  "format": "theis-learning-package",
-  "schemaVersion": "1.2",
-  "kind": "grammar",
-  "id": "g-daje-202-185",
-  "title": "Il messaggio della responsabile (4)",
-  "language": "it",
-  "level": "A2",
-  "description": "I pronomi diretti (lo, la, li, le …) · Il messaggio della responsabile (4) · livello medio.",
-  "topics": [
-    "I pronomi diretti (lo, la, li, le …)",
-    "Grammatik"
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-202-185",
+ "title": "Il messaggio della responsabile (4)",
+ "language": "it",
+ "level": "A2",
+ "description": "I pronomi diretti (lo, la, li, le …) · Il messaggio della responsabile (4) · livello difficile.",
+ "topics": [
+  "I pronomi diretti (lo, la, li, le …)",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "own",
+  "cefr": "A2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "6 · Vestiti e cibo",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "tags": [
+   "grammatik"
   ],
-  "sources": [
+  "curriculum": "It8 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco1-pronomi-diretti",
+  "topicTitle": "I pronomi diretti (lo, la, li, le …)",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 1185
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_fill",
+   "prompt": "Rocco risponde a Silvia. Completa con il participio passato dei verbi tra parentesi. Attenzione: con lo, la, li, le il participio si accorda.",
+   "text": "Ciao Silvia,\nho fatto tutto. I cartelloni li ho [[g1]] (prendere) e li ho [[g2]] (mettere) vicino alla parete, ma non li ho [[g3]] (appendere). La colla l’ho [[g4]] (usare) soltanto sui fogli di prova. Le forbici le ho [[g5]] (trovare) nella scatola blu e le ho [[g6]] (controllare) prima di distribuirle. Emma è arrivata alle tre: l’ho [[g7]] (salutare) e le ho detto che il suo gruppo lavora vicino alla finestra. La pianta non l’ho [[g8]] (spostare). I libri con le immagini grandi li ho [[g9]] (portare) al gruppo. Alla fine ho raccolto gli strumenti, li ho [[g10]] (contare) e li ho [[g11]] (riporre) nella scatola. Ho chiuso le finestre e ho lasciato la chiave alla reception.\nA domani,\nRocco",
+   "gaps": [
     {
-      "kind": "own",
-      "citation": "Eigene Übung (daje).",
-      "rights": "own"
-    }
-  ],
-  "estimatedMinutes": 15,
-  "catalog": {
-    "origin": "own",
-    "cefr": "A2",
-    "foreignLanguageNo": 3,
-    "textbook": {
-      "series": "Corso daje",
-      "volume": "1",
-      "unit": "6 · Vestiti e cibo",
-      "section": "Parte A"
+     "id": "g1",
+     "acceptedAnswers": [
+      "presi"
+     ]
     },
-    "grade": 8,
-    "tags": [
-      "grammatik"
-    ],
-    "curriculum": "It8 1.2 Grammatik"
-  },
-  "grammar": {
-    "topic": "ecco1-pronomi-diretti",
-    "topicTitle": "I pronomi diretti (lo, la, li, le …)",
-    "difficulty": "mittel",
-    "origin": "own",
-    "order": 1185
-  },
-  "questions": [
     {
-      "id": "q1",
-      "type": "gap_fill",
-      "prompt": "Rocco risponde a Silvia. Completa con il participio passato dei verbi tra parentesi. Attenzione: con lo, la, li, le il participio si accorda.",
-      "text": "Ciao Silvia,\nho fatto tutto. I cartelloni li ho [[g1]] (prendere) e li ho [[g2]] (mettere) vicino alla parete, ma non li ho [[g3]] (appendere). La colla l’ho [[g4]] (usare) soltanto sui fogli di prova. Le forbici le ho [[g5]] (trovare) nella scatola blu e le ho [[g6]] (controllare) prima di distribuirle. Emma è arrivata alle tre: l’ho [[g7]] (salutare) e le ho detto che il suo gruppo lavora vicino alla finestra. La pianta non l’ho [[g8]] (spostare). I libri con le immagini grandi li ho [[g9]] (portare) al gruppo. Alla fine ho raccolto gli strumenti, li ho [[g10]] (contare) e li ho [[g11]] (riporre) nella scatola. Ho chiuso le finestre e ho lasciato la chiave alla reception.\nA domani,\nRocco",
-      "gaps": [
-        {
-          "id": "g1",
-          "acceptedAnswers": [
-            "presi"
-          ]
-        },
-        {
-          "id": "g2",
-          "acceptedAnswers": [
-            "messi"
-          ]
-        },
-        {
-          "id": "g3",
-          "acceptedAnswers": [
-            "appesi"
-          ]
-        },
-        {
-          "id": "g4",
-          "acceptedAnswers": [
-            "usata"
-          ]
-        },
-        {
-          "id": "g5",
-          "acceptedAnswers": [
-            "trovate"
-          ]
-        },
-        {
-          "id": "g6",
-          "acceptedAnswers": [
-            "controllate"
-          ]
-        },
-        {
-          "id": "g7",
-          "acceptedAnswers": [
-            "salutata"
-          ]
-        },
-        {
-          "id": "g8",
-          "acceptedAnswers": [
-            "spostata"
-          ]
-        },
-        {
-          "id": "g9",
-          "acceptedAnswers": [
-            "portati"
-          ]
-        },
-        {
-          "id": "g10",
-          "acceptedAnswers": [
-            "contati"
-          ]
-        },
-        {
-          "id": "g11",
-          "acceptedAnswers": [
-            "riposti"
-          ]
-        }
-      ],
-      "promptHelp": "Rocco antwortet Silvia. Ergänze das Partizip Perfekt der Verben in Klammern. Achtung: Nach lo, la, li, le wird das Partizip angeglichen."
+     "id": "g2",
+     "acceptedAnswers": [
+      "messi"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "appesi"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "usata"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "trovate"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "controllate"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "salutata"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "spostata"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "portati"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "contati"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "riposti"
+     ]
     }
-  ]
+   ],
+   "promptHelp": "Rocco antwortet Silvia. Ergänze das Partizip Perfekt der Verben in Klammern. Achtung: Nach lo, la, li, le wird das Partizip angeglichen."
+  }
+ ]
 }

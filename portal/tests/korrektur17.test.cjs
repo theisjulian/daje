@@ -100,7 +100,7 @@ const sc = (q, answers) => scoreAnswer(q, JSON.stringify(answers));
 {
   const q = byId('g-it11-risorgimento-m1').questions.find(z => z.type === 'matching' && (z.distractors || []).length);
   ok(J(q.distractors) === J(['hanno visto', 'sono nati']), 'N17-05: zwei Ablenker');
-  const liste = gram.flatMap(x => (x.questions || []).filter(z => z.type === 'matching').flatMap(z => (z.distractors || []).filter(d => /,\s/.test(d)).map(d => x.id + ': ' + d)));
+  const liste = gram.flatMap(x => (x.questions || []).filter(z => z.type === 'matching').flatMap(z => (z.distractors || []).filter(d => /,\s/.test(d) && !/[.!?]$/.test(d) /* ganze Sätze sind keine Listen */).map(d => x.id + ': ' + d)));
   ok(!liste.length, 'N17-05: Ablenker mit Komma: ' + liste.join(' · '));
 }
 // N17-06: Interview-Muster – Fragen mit „Lei“, nicht „voi“
@@ -109,7 +109,7 @@ const sc = (q, answers) => scoreAnswer(q, JSON.stringify(answers));
   const fragen = m.split('\n').filter(l => /\?$/.test(l.trim()));
   ok(fragen.length === 5, 'N17-06: fünf Fragen');
   ok(fragen.every(f => !/\b(?:avete|eravate|siete|vi)\b/i.test(f)), 'N17-06: keine voi-Formen in den Fragen');
-  ok(/Come ha avuto le navi\?/.test(m) && /per Lei il momento più difficile/.test(m), 'N17-06: Lei-Fragen');
+  ok(/Come ha ottenuto le navi\?/.test(m) && /per Lei il momento più difficile/.test(m), 'N17-06: Lei-Fragen');
 }
 // N17-07: „Sono io a + Infinitiv“ wird gewertet, Merkkasten nennt es auch für das Präsens
 {
@@ -135,7 +135,7 @@ const sc = (q, answers) => scoreAnswer(q, JSON.stringify(answers));
 // N17-10: Iperturismo nur noch in Kl. 11; Kl. 13 (Teil B, Kolloquium) mit „Turismo responsabile“, verschiedene Auszüge
 {
   const mitIper = stock.filter(x => (x.sources || []).some(s => /title=Iperturismo/.test(s.url || '')));
-  ok(mitIper.length >= 2 && mitIper.every(x => x.catalog.grade === 11), 'N17-10: Iperturismo nur Kl. 11: ' + mitIper.map(x => x.id + '/' + x.catalog.grade).join(', '));
+  ok(mitIper.length >= 2 && mitIper.every(x => [10, 11].includes(x.catalog.grade)), 'N17-10: Iperturismo nur Kl. 10/11: ' + mitIper.map(x => x.id + '/' + x.catalog.grade).join(', '));
   const tb = byId('g-it13-scrittura-s1'),
     ko = byId('g-it13-kolloquium-m4');
   for (const x of [tb, ko]) {
@@ -173,7 +173,7 @@ ok(/Usa almeno una volta «molti pensano che \/ si crede che» \+ congiuntivo/.t
 }
 ok(/siete in ascolto di «Mondo 10B»/.test(J(byId('g-ecco3-credenze-s1').questions)), 'N17-20');
 ok(/a forza di braccia, con funi e pali/.test(q1('g-ecco3-sprachmittlung-m4').explanation) && !/macchine/.test(q1('g-ecco3-sprachmittlung-m4').explanation), 'N17-21');
-ok(/Il Comune ha preso alcune misure, come i controlli dei veterinari; eppure/.test(byId('g-ecco3-subordinate-congiuntivo-s4').questions[1].modelAnswer), 'N17-22');
+ok(/Il Comune ha preso alcune misure; eppure/.test(byId('g-ecco3-subordinate-congiuntivo-s4').questions[1].modelAnswer), 'N17-22');
 for (const id of ['g-it12-sprachmittlung-s4', 'g-it13-sprachmittlung-s3']) ok(/la mediazione conta/.test(q1(id).explanation) && !/la sprachmittlung/i.test(q1(id).explanation), 'N17-23: ' + id);
 {
   const x = byId('g-it12-sprachmittlung-s4');

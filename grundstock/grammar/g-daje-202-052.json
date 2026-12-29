@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 20,
  "catalog": {
   "origin": "own",
   "cefr": "A1",
@@ -40,7 +40,9 @@
   "topicTitle": "Informazioni e dialoghi",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1052
+  "order": 1052,
+  "rule": "**Leggere un avviso:** non devi capire ogni parola.\n- Leggi prima le domande: che cosa devi cercare?\n- Poi cerca nel testo le parole che rispondono:\n| Chi? | persone: _gli studenti, un’insegnante, i bambini_ |\n| Dove? | _**in** piazza, **al** primo piano, **vicino al** bar_ |\n| Quando? | _sabato (un sabato), **il** sabato (ogni sabato), **dalle** otto **alle** dieci_ |\n| Quanto? | _dieci euro, gratis, due ore_ |\n- Rispondi con poche parole: bastano le informazioni importanti.\n**Mettere in ordine un dialogo**\n- Il saluto è all’inizio; _grazie_ e _arrivederci_ sono alla fine.\n- Dopo una domanda cerca la risposta giusta.\n- Parole come _allora, a quell’ora, lì_ parlano di una frase precedente.",
+  "ruleHelp": "**Einen Aushang lesen:** Du musst nicht jedes Wort verstehen.\n- Lies zuerst die Fragen: Wonach suchst du?\n- Such dann die passenden Stellen: Chi? (wer), Dove? (wo), Quando? (wann), Quanto? (wie viel, wie lange).\n- Achtung: _sabato_ = am (kommenden) Samstag, _**il** sabato_ = samstags, jeden Samstag; _dalle … alle …_ = von … bis …\n- Antworte kurz, das Wichtige genügt.\n**Einen Dialog ordnen**\n- Die Begrüßung steht am Anfang, Dank und Abschied am Ende.\n- Such zu jeder Frage die passende Antwort.\n- Wörter wie _allora_ (dann, also), _a quell’ora_ (um diese Zeit), _lì_ (dort) beziehen sich auf etwas, das vorher gesagt wurde."
  },
  "questions": [
   {
@@ -76,22 +78,6 @@
    ],
    "modelAnswer": "Un collega.",
    "promptHelp": "Wer begleitet Ines, wenn es stark regnet?"
-  },
-  {
-   "id": "q1r3",
-   "type": "short_answer",
-   "prompt": "Quando non lavora Ines?",
-   "acceptedAnswers": [
-    "Il sabato",
-    "Sabato",
-    "Di sabato",
-    "Non lavora il sabato",
-    "Il sabato non lavora",
-    "Ines non lavora il sabato",
-    "Il sabato Ines non lavora"
-   ],
-   "modelAnswer": "Il sabato.",
-   "promptHelp": "Wann arbeitet Ines nicht?"
   },
   {
    "id": "q1r4",
@@ -181,18 +167,10 @@
    "promptHelp": "Warum möchte Ayo keinen größeren Laden?",
    "modelAnswer": "Preferisce migliorare il servizio e avere tempo per la famiglia.",
    "lines": 3
-  },
-  {
-   "id": "q1r10",
-   "type": "open_answer",
-   "prompt": "Che cosa paga Ayo insieme alla collega?",
-   "promptHelp": "Was bezahlt Ayo zusammen mit der Kollegin?",
-   "modelAnswer": "L’affitto del locale e gli attrezzi.",
-   "lines": 3
   }
  ],
  "reading": {
-  "text": "A — Mi chiamo Ines e vivo in una città di provincia. Lavoro in una cooperativa che consegna libri alle persone che non possono andare in biblioteca. Ogni mattina controllo le richieste, preparo le borse e organizzo il percorso. Uso una bicicletta elettrica per le consegne vicine. Quando piove molto, un collega mi accompagna con il furgone. Il lavoro richiede attenzione: non tutti desiderano gli stessi libri e qualcuno preferisce caratteri grandi. Ho una figlia che frequenta la scuola media. La sera cuciniamo insieme e ci raccontiamo la giornata. Non guadagno molto, ma mi piace un lavoro che mi permette di conoscere le persone. Per risparmiare tempo, faccio la spesa due volte alla settimana. Il sabato non lavoro e spesso incontro i miei amici.\nB — Io sono Ayo e riparo biciclette. Ho imparato da mio zio, poi ho seguito un corso professionale. Adesso condivido un’officina con una collega. Lei controlla i freni e le ruote; io mi occupo soprattutto delle luci e delle trasmissioni. I clienti arrivano da quartieri diversi. Alcuni usano la bicicletta tutti i giorni, altri soltanto nel fine settimana. Noi spieghiamo sempre il costo prima di cominciare. Paghiamo l’affitto del locale e compriamo gli attrezzi insieme. D’estate abbiamo molto lavoro; nei mesi tranquilli organizziamo lezioni di manutenzione. Non voglio aprire un negozio più grande: preferisco migliorare il servizio e avere tempo per la mia famiglia.\n\n**Parole utili:** consegna / consegne = liefert / Lieferungen · richieste = Anfragen · il furgone = der Lieferwagen · richiede = erfordert · i caratteri grandi = große Schrift · guadagno = ich verdiene · risparmiare = sparen · i freni = die Bremsen · le ruote = die Räder · la manutenzione = die Wartung · l’affitto = die Miete · desiderano = wünschen",
+  "text": "A — Mi chiamo Ines e vivo in una città di provincia. Lavoro in una cooperativa che consegna libri alle persone che non possono andare in biblioteca. Ogni mattina controllo le richieste, preparo le borse e organizzo il percorso. Uso una bicicletta elettrica per le consegne vicine. Quando piove molto, un collega mi accompagna con il furgone. Ho una figlia che frequenta la scuola media. La sera cuciniamo insieme e ci raccontiamo la giornata. Non guadagno molto, ma mi piace un lavoro che mi permette di conoscere le persone. Il sabato non lavoro e spesso incontro i miei amici.\nB — Io sono Ayo e riparo biciclette. Ho imparato da mio zio, poi ho seguito un corso professionale. Adesso condivido un’officina con una collega. Noi spieghiamo sempre il costo prima di cominciare. Paghiamo l’affitto del locale e compriamo gli attrezzi insieme. D’estate abbiamo molto lavoro; nei mesi tranquilli organizziamo lezioni di manutenzione. Non voglio aprire un negozio più grande: preferisco migliorare il servizio e avere tempo per la mia famiglia.\n\n**Parole utili:** consegna / consegne = liefert / Lieferungen · richieste = Anfragen · il furgone = der Lieferwagen · guadagno = ich verdiene · la manutenzione = die Wartung · l’affitto = die Miete",
   "origin": "own"
  },
  "reviewStatus": "unchecked"

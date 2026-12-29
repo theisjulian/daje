@@ -39,7 +39,9 @@
   "topicTitle": "Lessico, registri e significati nel contesto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3035
+  "order": 3035,
+  "rule": "**Registro:** scegli le parole secondo la persona e la situazione.\n| **colloquiale** | **neutro** | **formale** |\n| amici, famiglia, chat | quasi sempre | uffici, lettere, persone che non conosci |\n| Ciao! | Buongiorno! | Gentile signora Riva, |\n| Mi dai una mano? | Mi puoi aiutare? | Potrebbe aiutarmi? |\n| i soldi, un sacco di soldi | molti soldi | una somma elevata |\n| Mi scoccia. | Mi dispiace. | Sono spiacente. |\nNel registro formale: **Lei**, condizionale (_vorrei, potrebbe_), frasi complete, niente emoji.\n**Capire una parola dal contesto**\n- **Prima e dopo:** c’è una spiegazione, un esempio, un contrario?\n- **Che parola è?** Nome, verbo o aggettivo?\n- **Dentro la parola:** riconosci una parola che sai già? _infornare_ ← _forno_\n- **Prova:** metti il tuo significato nella frase. Funziona?\nMolte parole hanno **più significati**: _La **pianta** ha bisogno d’acqua. / Ecco la **pianta** della città._",
+  "ruleHelp": "**Register:** Wähle die Wörter nach Person und Situation. **colloquiale** = Umgangssprache (Freunde, Familie, Chat), **neutro** = passt fast immer, **formale** = Behörden, Briefe, Unbekannte: Lei-Form, condizionale (_vorrei, potrebbe_), ganze Sätze, keine Emojis.\n_Mi dai una mano?_ (Hilfst du mir mal?) – _Mi puoi aiutare?_ – _Potrebbe aiutarmi?_ (Könnten Sie mir helfen?) · _un sacco di_ = ein Haufen · _Mi scoccia._ = Das nervt mich / ist mir unangenehm.\n**Unbekannte Wörter erschließen:** 1. Lies den Satz davor und danach: Gibt es eine Erklärung, ein Beispiel, ein Gegenteil? 2. Welche Wortart ist es? 3. Steckt ein bekanntes Wort darin? _infornare_ (in den Ofen schieben) ← _forno_ 4. Setze deine Vermutung ein: Ergibt der Satz Sinn?\nViele Wörter haben **mehrere Bedeutungen**: _la pianta_ = Pflanze oder Stadtplan. Der Zusammenhang entscheidet."
  },
  "estimatedMinutes": 12,
  "questions": [
@@ -47,7 +49,7 @@
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "Intervistatrice: Come hai scelto il tuo [[g1]]?\nRestauratrice: Da ragazza disegnavo molto, ma non pensavo al restauro. Un giorno ho visitato un laboratorio e ho visto quanto tempo richiedeva [[g2]] un oggetto prima di toccarlo. Mi ha colpito soprattutto quella pazienza.\nIntervistatrice: Che cosa fai all’inizio di un lavoro?\nRestauratrice: Esamino il materiale e [[g3]] le informazioni disponibili. Non decido soltanto in base all’aspetto. Una crepa può avere una storia importante e un colore [[g4]] sporco può appartenere all’oggetto. Per questo documento ogni fase.\nIntervistatrice: Hai mai cambiato idea durante un intervento?\nRestauratrice: [[g5]]. Una volta avevo preparato un progetto molto dettagliato, poi un’analisi ha rivelato un materiale diverso da quello previsto. Abbiamo fermato il lavoro e discusso altre possibilità. Non è piacevole modificare un piano, ma sarebbe peggio continuare per orgoglio.\nIntervistatrice: Quale consiglio daresti a chi vuole [[g6]]?\nRestauratrice: Di osservare, fare domande e scrivere quello che non sa. Le mani sono importanti, ma lo sono anche la lettura e il confronto. Nessuno [[g7]] promettere risultati prima di [[g8]] il problema. Alla fine non cerchiamo di far sembrare nuovo ogni oggetto: cerchiamo una soluzione motivata, che possa essere spiegata anche a chi lavorerà dopo di noi.\nIntervistatrice: Come spieghi una scelta a chi ti ha affidato un oggetto?\nRestauratrice: [[g11]] una relazione con fotografie e descrizioni, quando le immagini sono autorizzate. Indico che cosa ho osservato, quali possibilità abbiamo valutato e perché ne abbiamo scelta una. Se un dettaglio resta incerto, lo scrivo. Il destinatario non deve fidarsi soltanto di una formula [[g12]] da capire.\nIntervistatrice: E quando il tempo disponibile è poco?\nRestauratrice: Ne parliamo prima. Non tutto può essere accelerato senza [[g13]]. Preferisco chiarire un limite e concordare un lavoro più [[g14]], invece di promettere un risultato che non posso motivare. Anche imparare a dire «questo richiede un altro controllo» fa parte del mestiere.",
+   "text": "Intervistatrice: Come hai scelto il tuo [[g1]]?\nRestauratrice: Da ragazza disegnavo molto, ma non pensavo al restauro. Un giorno ho visitato un laboratorio e ho visto quanto tempo richiedeva [[g2]] un oggetto prima di toccarlo. Mi ha colpito soprattutto quella pazienza.\nIntervistatrice: Che cosa fai all’inizio di un lavoro?\nRestauratrice: Esamino il materiale e [[g3]] le informazioni disponibili. Non decido soltanto in base all’aspetto. Una crepa può avere una storia importante e un colore [[g4]] sporco può appartenere all’oggetto. Per questo documento ogni fase.\nIntervistatrice: Hai mai cambiato idea durante un intervento?\nRestauratrice: [[g5]]. Una volta avevo preparato un progetto molto dettagliato, poi un’analisi ha rivelato un materiale diverso da quello previsto. Abbiamo fermato il lavoro e discusso altre possibilità. Non è piacevole modificare un piano, ma sarebbe peggio continuare per orgoglio.\nIntervistatrice: Quale consiglio daresti a chi vuole [[g6]]?\nRestauratrice: Di osservare, fare domande e scrivere quello che non sa. Le mani sono importanti, ma lo sono anche la lettura e il confronto. Nessuno [[g7]] promettere risultati prima di [[g8]] il problema. Alla fine non cerchiamo di far sembrare nuovo ogni oggetto: cerchiamo una soluzione motivata, che possa essere spiegata anche a chi lavorerà dopo di noi.\nIntervistatrice: E quando il tempo disponibile è poco?\nRestauratrice: Ne parliamo prima. Non tutto può essere accelerato senza [[g13]]. Preferisco chiarire un limite e concordare un lavoro più [[g14]], invece di promettere un risultato che non posso motivare. Anche imparare a dire «questo richiede un altro controllo» fa parte del mestiere.",
    "gaps": [
     {
      "id": "g1",
@@ -98,18 +100,6 @@
      ]
     },
     {
-     "id": "g11",
-     "acceptedAnswers": [
-      "Preparo"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "difficile"
-     ]
-    },
-    {
      "id": "g13",
      "acceptedAnswers": [
       "conseguenze"
@@ -126,7 +116,7 @@
    "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
    "extraWords": [
     "raccoglie",
-    "preparano"
+    "conosce"
    ]
   }
  ]

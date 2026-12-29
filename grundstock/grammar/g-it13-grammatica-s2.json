@@ -48,17 +48,18 @@
    "id": "q1",
    "prompt": "Trasforma le frasi 1–6 al discorso indiretto e le frasi 7–10 al passivo.",
    "promptHelp": "Setze die Sätze 1–6 in die indirekte Rede und die Sätze 7–10 ins Passiv.",
-   "explanation": "Discorso indiretto al passato: presente → imperfetto, futuro → condizionale passato, passato prossimo → trapassato, imperativo → di + infinito; domani → il giorno dopo, ieri → il giorno prima, questo → quello. Passivo: essere nello stesso tempo del verbo attivo + participio.",
-   "explanationHelp": "Indirekte Rede in der Vergangenheit: Präsens → imperfetto, Futur → condizionale passato, passato prossimo → trapassato, Imperativ → di + Infinitiv; domani → il giorno dopo, ieri → il giorno prima, questo → quello. Passiv: essere in der Zeit des aktiven Verbs + Partizip.",
+   "explanation": "Discorso indiretto al passato: presente → imperfetto, futuro → condizionale passato, passato prossimo → trapassato, imperativo → di + infinito; domani → il giorno dopo, ieri → il giorno prima, questo → quello. Se il soggetto è lo stesso, si può usare anche di + infinito: ha detto di essere stanca. Passivo: essere nello stesso tempo del verbo attivo + participio.",
+   "explanationHelp": "Indirekte Rede in der Vergangenheit: Präsens → imperfetto, Futur → condizionale passato, passato prossimo → trapassato, Imperativ → di + Infinitiv; domani → il giorno dopo, ieri → il giorno prima, questo → quello. Bei gleichem Subjekt geht auch di + Infinitiv: ha detto di essere stanca. Passiv: essere in der Zeit des aktiven Verbs + Partizip.",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
      "start": "1. Anna ha detto: «Sono stanca.»",
      "acceptedAnswers": [
-      "che era stanca"
+      "che era stanca",
+      "di essere stanca"
      ],
-     "modelAnswer": "Anna ha detto che era stanca."
+     "modelAnswer": "Anna ha detto che era stanca. (Anche: di essere stanca)"
     },
     {
      "id": "s2",
@@ -79,7 +80,9 @@
      "id": "s3",
      "start": "3. Marta ha detto: «Ieri ho visto un bel film.»",
      "acceptedAnswers": [
-      "aveva visto"
+      "aveva visto",
+      "di aver visto",
+      "di avere visto"
      ],
      "modelAnswer": "Marta ha detto che il giorno prima aveva visto un bel film.",
      "reject": [

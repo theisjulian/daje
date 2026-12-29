@@ -40,7 +40,8 @@
   "topicTitle": "Il passato prossimo con avere",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1080
+  "order": 1080,
+  "kern": false
  },
  "questions": [
   {

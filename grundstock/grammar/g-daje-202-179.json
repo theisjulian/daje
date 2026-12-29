@@ -6,7 +6,7 @@
  "title": "Uno spazio anche per noi",
  "language": "it",
  "level": "A2",
- "description": "I pronomi diretti (lo, la, li, le …) · Uno spazio anche per noi · livello medio.",
+ "description": "I pronomi diretti (lo, la, li, le …) · Uno spazio anche per noi · livello difficile.",
  "topics": [
   "I pronomi diretti (lo, la, li, le …)",
   "Grammatik"
@@ -38,9 +38,10 @@
  "grammar": {
   "topic": "ecco1-pronomi-diretti",
   "topicTitle": "I pronomi diretti (lo, la, li, le …)",
-  "difficulty": "mittel",
+  "difficulty": "schwer",
   "origin": "own",
-  "order": 1179
+  "order": 1179,
+  "kern": false
  },
  "questions": [
   {

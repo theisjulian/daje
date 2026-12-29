@@ -24,7 +24,7 @@
    "rights": "cleared"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -46,14 +46,15 @@
   "topicTitle": "Le preposizioni articolate",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1112
+  "order": 1112,
+  "kern": false
  },
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con le preposizioni date (semplici o articolate). Usa ogni parola una volta. Due parole non servono.",
-   "text": "Il Pantheon si trova [[g1]] Roma ed è anche una basilica. [[g2]] una visita, il Ministero della Cultura indica l’acquisto [[g3]] biglietti ufficiali [[g4]] portale Musei Italiani, [[g5]]app oppure presso le casse e i distributori automatici sul posto. Non sono previsti biglietti ufficiali per saltare la fila. Le visite seguono l’ordine [[g6]] arrivo. Conviene comunque controllare le condizioni aggiornate.\nUna classe prepara una visita. Gli studenti dividono il lavoro [[g7]] piccoli gruppi. Il primo gruppo cerca le informazioni ufficiali, il secondo prepara una mappa e il terzo raccoglie le domande. Ogni gruppo ha un portavoce. Prima [[g8]] partenza, tutti confrontano i risultati e controllano le fonti. La classe non usa messaggi pubblicitari come prova delle condizioni di ingresso. Durante la visita, gli studenti osservano l’edificio e prendono appunti. Dopo il ritorno, scrivono un breve resoconto e distinguono ciò che hanno visto [[g9]] informazioni lette. Chi non partecipa può lavorare [[g10]] immagini autorizzate e [[g11]] materiali ufficiali disponibili online.",
+   "text": "Il Pantheon si trova [[g1]] Roma ed è anche una basilica. [[g2]] una visita, il Ministero della Cultura indica l’acquisto [[g3]] biglietti ufficiali [[g4]] portale Musei Italiani, [[g5]]app oppure presso le casse e i distributori automatici sul posto. Le visite seguono l’ordine [[g6]] arrivo.\nUna classe prepara una visita. Gli studenti dividono il lavoro [[g7]] piccoli gruppi. Prima [[g8]] partenza, tutti confrontano i risultati e controllano le fonti. Dopo il ritorno, gli studenti distinguono ciò che hanno visto [[g9]] informazioni lette. Chi non partecipa può lavorare [[g10]] immagini autorizzate e [[g11]] materiali ufficiali disponibili online.",
    "gaps": [
     {
      "id": "g1",

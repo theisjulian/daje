@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-015",
- "title": "Tre voci per la radio della scuola",
+ "title": "Una voce per la radio della scuola",
  "language": "it",
  "level": "A1",
- "description": "I verbi in -are al presente · Tre voci per la radio della scuola · livello medio.",
+ "description": "I verbi in -are al presente · Una voce per la radio della scuola · livello medio.",
  "topics": [
   "I verbi in -are al presente",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "own",
   "cefr": "A1",
@@ -40,159 +40,83 @@
   "topicTitle": "I verbi in -are al presente",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1015
+  "order": 1015,
+  "kern": false
  },
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Per ogni forma verbale indica l’infinito e il tempo (esempio: andare; presente). Osserva il contesto del testo.",
+   "prompt": "Leggi il testo e scrivi l’infinito di ogni forma verbale (esempio: vado → andare).",
    "text": "sono → [[g1]]\nHo → [[g2]]\nvivo → [[g3]]\nFrequento → [[g4]]\npreparo → [[g5]]\nCerco → [[g6]]\nfaccio → [[g7]]\nregistro → [[g8]]\nparlo → [[g9]]\nsento → [[g10]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "essere; presente",
-      "essere, presente",
-      "essere presente",
-      "essere - presente",
-      "essere (presente)",
-      "essere;presente",
-      "essere,presente",
-      "essere – presente"
+      "essere"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "avere; presente",
-      "avere, presente",
-      "avere presente",
-      "avere - presente",
-      "avere (presente)",
-      "avere;presente",
-      "avere,presente",
-      "avere – presente"
+      "avere"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "vivere; presente",
-      "vivere, presente",
-      "vivere presente",
-      "vivere - presente",
-      "vivere (presente)",
-      "vivere;presente",
-      "vivere,presente",
-      "vivere – presente"
+      "vivere"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "frequentare; presente",
-      "frequentare, presente",
-      "frequentare presente",
-      "frequentare - presente",
-      "frequentare (presente)",
-      "frequentare;presente",
-      "frequentare,presente",
-      "frequentare – presente"
+      "frequentare"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "preparare; presente",
-      "preparare, presente",
-      "preparare presente",
-      "preparare - presente",
-      "preparare (presente)",
-      "preparare;presente",
-      "preparare,presente",
-      "preparare – presente"
+      "preparare"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "cercare; presente",
-      "cercare, presente",
-      "cercare presente",
-      "cercare - presente",
-      "cercare (presente)",
-      "cercare;presente",
-      "cercare,presente",
-      "cercare – presente"
+      "cercare"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "fare; presente",
-      "fare, presente",
-      "fare presente",
-      "fare - presente",
-      "fare (presente)",
-      "fare;presente",
-      "fare,presente",
-      "fare – presente"
+      "fare"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "registrare; presente",
-      "registrare, presente",
-      "registrare presente",
-      "registrare - presente",
-      "registrare (presente)",
-      "registrare;presente",
-      "registrare,presente",
-      "registrare – presente"
+      "registrare"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "parlare; presente",
-      "parlare, presente",
-      "parlare presente",
-      "parlare - presente",
-      "parlare (presente)",
-      "parlare;presente",
-      "parlare,presente",
-      "parlare – presente"
+      "parlare"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "sentire; presente",
-      "sentire, presente",
-      "sentire presente",
-      "sentire - presente",
-      "sentire (presente)",
-      "sentire;presente",
-      "sentire,presente",
-      "sentire – presente",
-      "sentirsi; presente",
-      "sentirsi, presente",
-      "sentirsi presente",
-      "sentirsi - presente",
-      "sentirsi (presente)",
-      "sentirsi;presente",
-      "sentirsi,presente",
-      "sentirsi – presente"
+      "sentire",
+      "sentirsi"
      ]
     }
    ],
-   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an (Beispiel: andare; presente). Achte auf den Zusammenhang im Text."
+   "promptHelp": "Lies den Text und schreibe zu jeder Verbform den Infinitiv (Beispiel: vado → andare)."
   }
  ],
  "reading": {
-  "text": "A — Ciao, sono Daria. Ho sedici anni e vivo a Ferrara con mio padre e mia sorella. Frequento un istituto tecnico e studio informatica. Il mercoledì preparo una trasmissione per la radio della scuola. Cerco storie curiose, faccio domande e registro le risposte. Non parlo molto davanti a tante persone, ma con un microfono mi sento tranquilla. Amo i gatti e leggo fumetti. Nel fine settimana lavoro qualche ora nel negozio di mia zia.\nB — Mi chiamo Karim e abito a Modena. Sono un amico di Daria, ma non studio nella sua scuola. Ho diciassette anni, suono il basso e ascolto musica di tanti paesi. Noi del gruppo proviamo il venerdì sera. I miei genitori hanno un piccolo ristorante. Quando posso, aiuto in cucina. Per la radio scelgo le canzoni e controllo il volume. Non canto: preferisco stare dietro al banco del suono.\nC — Io sono Viola, ho quindici anni e sono nuova nel gruppo. Vengo da una città sul mare, ma adesso abito vicino a Ferrara. Mi piacciono gli animali e le passeggiate. Scrivo brevi racconti e voglio leggere uno dei miei testi alla radio. Voi avete un consiglio per me? Siete esperti di registrazione? Io ho molte idee, ma ho ancora poca esperienza.",
+  "text": "Ciao, sono Daria. Ho sedici anni e vivo a Ferrara con mio padre e mia sorella. Frequento un istituto tecnico e studio informatica. Il mercoledì preparo una trasmissione per la radio della scuola. Cerco storie curiose, faccio domande e registro le risposte. Non parlo molto davanti a tante persone, ma con un microfono mi sento tranquilla. Amo i gatti e leggo fumetti. Nel fine settimana lavoro qualche ora nel negozio di mia zia.",
   "origin": "own"
  },
  "reviewStatus": "unchecked"

@@ -84,7 +84,7 @@
      "id": "g4",
      "options": [
       "Essendo usciti",
-      "Uscendo",
+      "Essendo uscito",
       "Avendo usciti"
      ],
      "answer": "Essendo usciti"
@@ -111,7 +111,7 @@
      "id": "g7",
      "options": [
       "avendo visto",
-      "vedendo",
+      "avendo visti",
       "essendo visto"
      ],
      "answer": "avendo visto"

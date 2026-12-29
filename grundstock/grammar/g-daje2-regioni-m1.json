@@ -1,0 +1,258 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje2-regioni-m1",
+ "title": "Regione, provincia, comune",
+ "language": "it",
+ "level": "A2",
+ "description": "L’Italia in venti regioni · Regione, provincia, comune · livello medio.",
+ "topics": [
+  "L’Italia in venti regioni",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Regioni d’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153921576: https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Einleitung, Tabelle (Stand 1.1.2025) und Geschichte ab 1947, stark gekürzt; Zahl der Gemeinden gerundet (7894 → quasi 7900). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Regioni d’Italia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Province d’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 28. November 2026, Version 153576452: https://it.wikipedia.org/w/index.php?title=Province_d%27Italia&oldid=153576452, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Province_d%27Italia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Zahl der Provinzen (110, mit città metropolitane; gerundet als „circa 110“) und Sonderfall Aostatal, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Province_d%27Italia&oldid=153576452",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Province_d%27Italia&oldid=153576452",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Province d’Italia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-28"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Città metropolitane d’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 14. Juni 2026, Version 151128488: https://it.wikipedia.org/w/index.php?title=Citt%C3%A0_metropolitane_d%27Italia&oldid=151128488, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Citt%C3%A0_metropolitane_d%27Italia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Zahl (15) und drei Beispiele. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Citt%C3%A0_metropolitane_d%27Italia&oldid=151128488",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Citt%C3%A0_metropolitane_d%27Italia&oldid=151128488",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Città metropolitane d’Italia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-06-14"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Comune (Italia)“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 27. Dezember 2026, Version 154002613: https://it.wikipedia.org/w/index.php?title=Comune_(Italia)&oldid=154002613, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Comune_(Italia)&action=history). Bearbeitet und vereinfacht für die Übung (daje): Organe, Wahl und Amtszeit des Bürgermeisters, Beispiele für Aufgaben, gekürzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Comune_(Italia)&oldid=154002613",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Comune_(Italia)&oldid=154002613",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Comune (Italia)",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-27"
+   }
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "regioni"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Gliederung Italiens (regioni, capoluoghi, province, comuni; Nord, Centro, Sud); Vergleiche"
+ },
+ "grammar": {
+  "topic": "daje2-regioni",
+  "topicTitle": "L’Italia in venti regioni",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 61,
+  "rule": "**Parlare delle regioni**\n**Dove?** Con le regioni si usa di solito **in**: _in Toscana, in Sicilia, in Piemonte_. Con **il Lazio** e **le Marche** si usa la preposizione con l’articolo: _**nel** Lazio, **nelle** Marche_. Con le città si usa **a**: _a Bologna_.\n**Confrontare due regioni**\n| più … di / meno … di | Il Molise è **più** piccolo **della** Puglia. |\n| più / meno + nome + che in | Nel Lazio ci sono **meno** comuni **che in** Piemonte. |\n| la più … | È la regione **più** grande **d’**Italia. |\n**Numeri grandi:** _un milione **di** abitanti_, ma _centomila abitanti_.",
+  "ruleHelp": "**Über die Regionen sprechen**\n**Wo?** Bei Regionen meist **in** (_in Toscana, in Sicilia_). Bei **il Lazio** und **le Marche** steht die Präposition mit Artikel: _**nel** Lazio, **nelle** Marche_. Bei Städten **a** (_a Bologna_).\n**Zwei Regionen vergleichen:** _più/meno … **di**_ vor Nomen (di + Artikel: _della Puglia_), aber _più/meno … **che**_, wenn ein Ausdruck mit Präposition folgt (_che in Piemonte_).\n**Große Zahlen:** _un milione **di** abitanti_, aber _centomila abitanti_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Metti in ordine: dalla parte più grande alla parte più piccola.",
+   "evidence": "Le regioni sono divise in province e le province sono divise in comuni.",
+   "promptHelp": "Bringe in die richtige Reihenfolge: vom größten Teil zum kleinsten.",
+   "explanation": "L’Italia è divisa in regioni, le regioni in province, le province in comuni.",
+   "explanationHelp": "Italien ist in Regionen eingeteilt, die Regionen in Provinzen, die Provinzen in Gemeinden.",
+   "type": "ordering",
+   "items": [
+    {
+     "id": "i1",
+     "text": "l’Italia"
+    },
+    {
+     "id": "i2",
+     "text": "la regione"
+    },
+    {
+     "id": "i3",
+     "text": "la provincia"
+    },
+    {
+     "id": "i4",
+     "text": "il comune"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Che cosa hanno in comune la Sicilia, la Sardegna e la Valle d’Aosta?",
+   "evidence": "Cinque regioni sono autonome, cioè hanno uno «statuto speciale»",
+   "promptHelp": "Was haben Sizilien, Sardinien und das Aostatal gemeinsam?",
+   "explanation": "Anche il Trentino-Alto Adige e il Friuli-Venezia Giulia hanno uno statuto speciale.",
+   "explanationHelp": "Auch Trentino-Südtirol und Friaul-Julisch Venetien haben ein Sonderstatut.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Sono tre isole."
+    },
+    {
+     "id": "o2",
+     "text": "Sono regioni con uno statuto speciale."
+    },
+    {
+     "id": "o3",
+     "text": "Non hanno comuni."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q3",
+   "prompt": "Prima del 1963 l’Abruzzo e il Molise erano una regione sola.",
+   "evidence": "Fino al 1963 le regioni erano diciannove: l’Abruzzo e il Molise erano una regione sola.",
+   "promptHelp": "Richtig oder falsch? Vor 1963 waren Abruzzen und Molise eine einzige Region.",
+   "explanation": "Vero. Dal 1963 le regioni sono venti.",
+   "explanationHelp": "Richtig. Seit 1963 gibt es zwanzig Regionen.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q4",
+   "prompt": "Tutte le regioni italiane sono divise in province.",
+   "evidence": "Solo una regione non è divisa in province: la piccola Valle d’Aosta.",
+   "promptHelp": "Richtig oder falsch? Alle italienischen Regionen sind in Provinzen eingeteilt.",
+   "explanation": "Falso. La Valle d’Aosta non è divisa in province.",
+   "explanationHelp": "Falsch. Das Aostatal ist nicht in Provinzen eingeteilt.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q5",
+   "prompt": "Che cosa c’è a Milano al posto della provincia?",
+   "evidence": "al posto della provincia c’è la «città metropolitana»",
+   "promptHelp": "Was gibt es in Mailand anstelle der Provinz?",
+   "explanation": "Le città metropolitane sono quindici; anche Roma e Napoli hanno la città metropolitana.",
+   "explanationHelp": "Es gibt fünfzehn Metropolitanstädte, auch Rom und Neapel gehören dazu.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Una regione autonoma."
+    },
+    {
+     "id": "o2",
+     "text": "Un municipio più grande."
+    },
+    {
+     "id": "o3",
+     "text": "La città metropolitana."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q6",
+   "prompt": "Chi elegge il sindaco o la sindaca?",
+   "evidence": "I cittadini del comune con più di diciotto anni lo eleggono per cinque anni.",
+   "promptHelp": "Wer wählt den Bürgermeister oder die Bürgermeisterin?",
+   "explanation": "Le cittadine e i cittadini votano ogni cinque anni.",
+   "explanationHelp": "Die Bürgerinnen und Bürger ab 18 wählen alle fünf Jahre.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "I cittadini del comune."
+    },
+    {
+     "id": "o2",
+     "text": "Il presidente della regione."
+    },
+    {
+     "id": "o3",
+     "text": "Le persone che lavorano nel municipio."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q7",
+   "prompt": "Abbina ogni parola alla sua spiegazione.",
+   "promptHelp": "Ordne jedem Wort die passende Erklärung zu.",
+   "explanation": "Il municipio è l’edificio, il comune è la parte più piccola con il suo sindaco. Una spiegazione resta fuori.",
+   "explanationHelp": "„Municipio“ ist das Gebäude (Rathaus), „comune“ die Gemeinde. Eine Erklärung bleibt übrig.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "il presidente",
+     "right": "il capo della regione"
+    },
+    {
+     "id": "p2",
+     "left": "il sindaco",
+     "right": "il capo del comune"
+    },
+    {
+     "id": "p3",
+     "left": "il municipio",
+     "right": "l’edificio dove lavora il sindaco"
+    },
+    {
+     "id": "p4",
+     "left": "la biblioteca",
+     "right": "un esempio di servizio del comune"
+    }
+   ],
+   "distractors": [
+    "il capo della provincia"
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Come è divisa l’Italia (da Wikipedia, adattato)",
+  "text": "L’Italia è divisa in venti regioni. Le regioni sono divise in province e le province sono divise in comuni.\n\n**La regione.** Il capo della regione è il presidente; di solito ci sono le elezioni ogni cinque anni. Cinque regioni sono autonome, cioè hanno uno «statuto speciale»: la Sicilia, la Sardegna, la Valle d’Aosta, il Trentino-Alto Adige e il Friuli-Venezia Giulia. Fino al 1963 le regioni erano diciannove: l’Abruzzo e il Molise erano una regione sola.\n\n**La provincia.** In Italia ci sono circa 110 province. In quindici casi, per esempio a Roma, a Milano e a Napoli, al posto della provincia c’è la «città metropolitana». Solo una regione non è divisa in province: la piccola Valle d’Aosta.\n\n**Il comune.** I comuni sono quasi 7900: ci sono comuni grandi, come Torino, e comuni molto piccoli. Il capo del comune è il sindaco o la sindaca. I cittadini del comune con più di diciotto anni lo eleggono per cinque anni. Il sindaco lavora in un edificio che si chiama «municipio». Il comune si occupa, per esempio, delle biblioteche, dei teatri e degli impianti sportivi.\n\n**Parole utili:** è divisa in = ist eingeteilt in · il capo = der Chef, das Oberhaupt · le elezioni = die Wahlen · lo statuto speciale = das Sonderstatut (mehr Selbstverwaltung) · la città metropolitana = die Metropolitanstadt (Großstadt mit Umland) · il comune = die Gemeinde · il sindaco, la sindaca = der Bürgermeister, die Bürgermeisterin · eleggere = wählen · l’edificio = das Gebäude · si occupa di = kümmert sich um · gli impianti sportivi = die Sportanlagen"
+ },
+ "reviewStatus": "unchecked"
+}

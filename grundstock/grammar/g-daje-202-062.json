@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 12,
  "catalog": {
   "origin": "own",
   "cefr": "A1",
@@ -40,7 +40,9 @@
   "topicTitle": "Informazioni e dialoghi",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1062
+  "order": 1062,
+  "rule": "**Leggere un avviso:** non devi capire ogni parola.\n- Leggi prima le domande: che cosa devi cercare?\n- Poi cerca nel testo le parole che rispondono:\n| Chi? | persone: _gli studenti, un’insegnante, i bambini_ |\n| Dove? | _**in** piazza, **al** primo piano, **vicino al** bar_ |\n| Quando? | _sabato (un sabato), **il** sabato (ogni sabato), **dalle** otto **alle** dieci_ |\n| Quanto? | _dieci euro, gratis, due ore_ |\n- Rispondi con poche parole: bastano le informazioni importanti.\n**Mettere in ordine un dialogo**\n- Il saluto è all’inizio; _grazie_ e _arrivederci_ sono alla fine.\n- Dopo una domanda cerca la risposta giusta.\n- Parole come _allora, a quell’ora, lì_ parlano di una frase precedente.",
+  "ruleHelp": "**Einen Aushang lesen:** Du musst nicht jedes Wort verstehen.\n- Lies zuerst die Fragen: Wonach suchst du?\n- Such dann die passenden Stellen: Chi? (wer), Dove? (wo), Quando? (wann), Quanto? (wie viel, wie lange).\n- Achtung: _sabato_ = am (kommenden) Samstag, _**il** sabato_ = samstags, jeden Samstag; _dalle … alle …_ = von … bis …\n- Antworte kurz, das Wichtige genügt.\n**Einen Dialog ordnen**\n- Die Begrüßung steht am Anfang, Dank und Abschied am Ende.\n- Such zu jeder Frage die passende Antwort.\n- Wörter wie _allora_ (dann, also), _a quell’ora_ (um diese Zeit), _lì_ (dort) beziehen sich auf etwas, das vorher gesagt wurde."
  },
  "questions": [
   {
@@ -105,7 +107,7 @@
   }
  ],
  "reading": {
-  "text": "Da lunedì 12 a venerdì 16 aprile, la sala principale del centro culturale resta chiusa per lavori. Le attività del mattino si svolgono nella sala verde, al piano terra. I corsi serali sono sospesi, tranne il laboratorio di scrittura del giovedì, che si tiene online. La biblioteca rimane aperta dalle nove alle diciassette; l’ingresso provvisorio è dal giardino. Sabato 17 aprile tutti i servizi riprendono normalmente. Chi ha prenotato un incontro nella sala principale può scegliere un’altra data oppure chiedere informazioni alla reception. Non occorre prenotare di nuovo le attività trasferite nella sala verde. Il prestito dei libri continua durante tutta la settimana. Per restituire libri dopo le diciassette si può usare la cassetta accanto al cancello. Il parcheggio delle biciclette resta accessibile. Il centro ringrazia i visitatori per la pazienza e invita a controllare il cartello all’ingresso prima di raggiungere le sale.\n\n**Parole utili:** i lavori = die Bauarbeiten · si svolgono = finden statt · sospesi = ausgesetzt · provvisorio = vorläufig · occorre = man muss · trasferite = verlegt · la cassetta = der Rückgabekasten · accessibile = zugänglich · riprendono = beginnen wieder",
+  "text": "Da lunedì 12 a venerdì 16 aprile, la sala principale del centro culturale resta chiusa per lavori. Le attività del mattino si svolgono nella sala verde, al piano terra. I corsi serali sono sospesi, tranne il laboratorio di scrittura del giovedì, che si tiene online. La biblioteca rimane aperta dalle nove alle diciassette; l’ingresso provvisorio è dal giardino. Sabato 17 aprile tutti i servizi riprendono normalmente. Chi ha prenotato un incontro nella sala principale può scegliere un’altra data oppure chiedere informazioni alla reception. Non occorre prenotare di nuovo le attività trasferite nella sala verde. Il prestito dei libri continua durante tutta la settimana. Per restituire libri dopo le diciassette si può usare la cassetta accanto al cancello. Il parcheggio delle biciclette resta accessibile. Il centro ringrazia i visitatori per la pazienza e invita a controllare il cartello all’ingresso prima di raggiungere le sale.\n\n**Parole utili:** i lavori = die Bauarbeiten · si svolgono = finden statt · sospesi = ausgesetzt · provvisorio = vorläufig · non occorre = man muss nicht · trasferite = verlegt · la cassetta = der Rückgabekasten · accessibile = zugänglich · riprendono = beginnen wieder",
   "origin": "own"
  },
  "reviewStatus": "unchecked"

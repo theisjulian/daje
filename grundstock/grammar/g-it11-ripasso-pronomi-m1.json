@@ -1,0 +1,176 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-ripasso-pronomi-m1",
+ "title": "Il mercatino dell’usato",
+ "language": "it",
+ "level": "B1",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · Il mercatino dell’usato · livello medio.",
+ "topics": [
+  "Ripasso: pronomi diretti, indiretti e combinati",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 20,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9/10"
+  },
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Objekt- und kombinierte Pronomen, ci/ne (Stoff It9/It10)"
+ },
+ "grammar": {
+  "topic": "it11-ripasso-pronomi",
+  "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 9210,
+  "rule": "**Quale pronome?** Guarda la preposizione: _vedo **Sara**_ → diretto; _scrivo **a Sara**_ → indiretto.\n| diretti (chi? che cosa?) | mi, ti, **lo / la**, ci, vi, **li / le** |\n| indiretti (a chi?) | mi, ti, **gli / le** (a lui / a lei), ci, vi, **gli** (a loro) |\n| ci / vi (formale) | luogo: _**Ci** vado._ · a + cosa: _**Ci** penso io._ |\n| ne | quantità: _**Ne** prendo due._ · di + cosa: _**Ne** parliamo._ |\n**Combinati** (indiretto + diretto o ne): mi, ti, ci, vi → **me lo, te la, ce li, ve ne**; gli / le → **glielo, gliela, gliene** (una parola).\n**Posizione:** prima del verbo (_**te lo** porto_), ma attaccato a infinito e imperativo con tu, noi, voi: _veder**lo**, spiega**glielo**, mandate**celo**_. Con il Lei: _**Me lo** dica!_ **Loro** (formale) sta dopo il verbo: _ho scritto **loro** una lettera_.\n**Participio:** con lo, la, li, le (e ne di quantità) concorda: _**le** ho vist**e**_, _gliel’ho mostrat**a**_, _**ne** ho comprat**i** due_.\n**Ripresa** (lingua parlata): _**Li** hai presi, **i libri**?_",
+  "ruleHelp": "**Welches Pronomen?** _vedere qualcuno_ → direkt (lo, la, li, le); _scrivere **a** qualcuno_ → indirekt (gli, le). Vorsicht bei _chiedere, telefonare, domandare_: im Italienischen mit **a**, also indirekt (_le telefono_ = ich rufe sie an).\n**ci / vi** (vi klingt gehoben) = dort, dorthin, daran; **ne** = davon, darüber.\n**Kombiniert:** erst indirekt, dann direkt. mi → **me** lo, ti → **te** la …; _gli_ und _le_ werden beide zu **glie-**: _glielo_ = es ihm / ihr / ihnen.\n**Stellung:** vor dem konjugierten Verb; angehängt an Infinitiv und Imperativ (tu, noi, voi): _mandamelo_. **loro** (formell für „ihnen“) steht nach dem Verb.\n**Partizip:** nach lo, la, li, le und mengenangebendem _ne_ wird es angeglichen: _le ho viste_.\nIn der gesprochenen Sprache nimmt das Pronomen ein Nomen oft vorweg: _Li hai presi, i libri?_"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_fill",
+   "prompt": "La classe organizza un mercatino dell’usato per pagare la gita. Completa il dialogo con i pronomi, semplici o combinati. Tra parentesi trovi che cosa devi sostituire.",
+   "promptHelp": "Die Klasse veranstaltet einen Flohmarkt, um den Ausflug zu bezahlen. Ergänze den Dialog mit einfachen oder kombinierten Pronomen. In Klammern steht, was du ersetzen sollst.",
+   "explanation": "Combinati: a Lei + la → gliela; a me + la → me la; a me + li → me li; alla signora + li → glieli; a noi + li → ce li. Attaccati all’infinito e all’imperativo con tu: dirglielo, riportamelo. «ne» per la quantità, «ci» per «pensare a qualcosa».",
+   "explanationHelp": "Kombiniert: gliela, me la, me li, glieli, ce li. An Infinitiv und Imperativ (tu) angehängt: dirglielo, riportamelo. ne für die Menge, ci bei pensare a qualcosa.",
+   "text": "Cliente: Buongiorno! Quanto costa questa lampada?\nMatteo: Dodici euro, ma [[g1]] (a Lei + la lampada) lascio a dieci.\nCliente: Va bene. [[g2]] (a me + la lampada) può incartare, per favore?\nMatteo: Certo, un attimo.\nAlice: Matteo, dove sono i libri di cucina? Una signora [[g3]] (a me + i libri) ha chiesti.\nMatteo: Sono lì, nella scatola blu. Quanti [[g4]] (di libri) vuole?\nAlice: Due. [[g5]] (alla signora + i due libri) porto subito.\nMatteo: E le tazze della nonna di Sofia?\nAlice: Un ragazzo [[g6]] (le tazze) ha comprate tutte!\nMatteo: Fantastico! Sofia non lo sa ancora: dobbiamo (dire + a Sofia + questo) [[g7]].\nAlice: Sì, ma prima bisogna contare i soldi. [[g8]] (a questo) pensi tu?\nMatteo: Va bene. Tu intanto prendi il registro e poi (riportare, imperativo con tu + a me + il registro) [[g9]].\nAlice: E i biscotti che sono rimasti?\nMatteo: Quelli non si vendono: [[g10]] (a noi + i biscotti) mangiamo noi!",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "gliela"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "Me la"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "me li"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "ne"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "Glieli"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "le"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "dirglielo"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "Ci"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "riportamelo"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "ce li"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "error_correction",
+   "prompt": "La sera Alice scrive alla classe. Correggi i cinque errori con i pronomi e con l’accordo.",
+   "promptHelp": "Am Abend schreibt Alice der Klasse. Korrigiere die fünf Fehler bei Pronomen und Angleichung.",
+   "explanation": "«le abbiamo regalato»: alla prof, indiretto femminile. «gli abbiamo venduto»: ai turisti, indiretto plurale. «li porta»: i vestiti, diretto. «me le riportate»: mi diventa me davanti a le. «le ho caricate»: con le (= le foto) il participio concorda.",
+   "explanationHelp": "le = der Lehrerin (indirekt), gli = den Touristen (indirekt), li = die Kleider (direkt). Vor le wird mi zu me: me le riportate. Nach le (= le foto) wird das Partizip angeglichen: caricate.",
+   "text": "Ciao a tutti! Il mercatino è stato un successo. È passata anche la prof d’arte: per ringraziarla dell’aiuto [[g1]] abbiamo regalato un piccolo quadro. Due turisti cercavano vecchie cartoline: [[g2]] abbiamo venduto le ultime tre.\nSono rimasti alcuni vestiti: Sofia [[g3]] porta domani a un’associazione. Chi ha le chiavi dell’aula? [[g4]] riportate lunedì, per favore?\nLe foto sono bellissime: le ho già [[g5]] sul nostro album. Buonanotte!",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "gli",
+     "acceptedAnswers": [
+      "le"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "li",
+     "acceptedAnswers": [
+      "gli"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "le",
+     "acceptedAnswers": [
+      "li"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "Mi le",
+     "acceptedAnswers": [
+      "Me le"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "caricato",
+     "acceptedAnswers": [
+      "caricate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "open_answer",
+   "prompt": "Hai prestato a un’amica o a un amico una cosa (una felpa, un libro, un caricatore …) e non l’hai ancora riavuta. Scrivi un messaggio gentile (50–70 parole): che cosa le/gli hai prestato, perché ti serve, quando e dove può riportartela. Usa almeno quattro pronomi, di cui due combinati.",
+   "promptHelp": "Du hast einer Freundin oder einem Freund etwas geliehen (Kapuzenpulli, Buch, Ladegerät …) und noch nicht zurückbekommen. Schreib eine freundliche Nachricht (50–70 Wörter): was du verliehen hast, warum du es brauchst, wann und wo du es zurückbekommen kannst. Verwende mindestens vier Pronomen, davon zwei kombinierte.",
+   "explanation": "Controlla: (1) l’oggetto, il motivo, quando e dove; (2) almeno due pronomi combinati (_te l’ho prestata, me la riporti_); (3) participio accordato (_te l’ho prestat**a**_ = la felpa); (4) tono gentile: _potresti …?, grazie mille_.",
+   "explanationHelp": "Prüfe: Gegenstand, Grund, Zeit und Ort; mindestens zwei kombinierte Pronomen (te l’ho prestata, me la riporti); Partizip angeglichen; freundlicher Ton (potresti …?, grazie mille).",
+   "modelAnswer": "Ciao Elena,\nti ricordi la mia felpa verde? Te l’ho prestata due settimane fa, dopo la partita. Adesso mi serve, perché sabato vado in montagna e senza felpa ho freddo! Potresti riportarmela domani a scuola? Se la dimentichi, non importa: vengo a prenderla io venerdì pomeriggio a casa tua. Così ti restituisco anche il libro: l’ho finito e te ne vorrei parlare.\nGrazie mille, a domani!\nAnna",
+   "lines": 8
+  }
+ ]
+}

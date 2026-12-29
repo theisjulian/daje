@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 10,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -40,7 +40,10 @@
   "topicTitle": "Raccontare un’esperienza",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1114
+  "order": 1114,
+  "kern": false,
+  "rule": "Chi racconta un’esperienza usa **due tempi** insieme:\n| **com’era? → imperfetto** | **che cosa è successo? → passato prossimo** |\n| la scena (tempo, luogo, età, emozioni): _**Era** tardi e **avevo** fame._ | i fatti, uno dopo l’altro: _**Ho chiuso** il libro e **sono uscita**._ |\n| un’azione in corso: _**Camminavo** verso casa …_ | un fatto nuovo: _… quando **ho visto** Luca._ |\n**Le parole del racconto** mettono in ordine i fatti:\n| l’inizio | un giorno, sabato scorso, all’inizio |\n| il seguito | prima … poi …, dopo, più tardi |\n| la sorpresa | all’improvviso, a un certo punto |\n| la fine | alla fine |\n**Un buon racconto:** la scena (chi? dove? quando?) → i fatti → la sorpresa o il problema → la fine e la tua opinione.",
+  "ruleHelp": "Beim Erzählen arbeiten **zwei Zeiten** zusammen:\n- **imperfetto** = Rahmen: Wie war es? (Wetter, Ort, Alter, Gefühle, eine Handlung, die gerade im Gang war)\n- **passato prossimo** = Handlung: Was ist passiert? Was kam dann?\n**Zeitmarker** ordnen die Ereignisse: un giorno (eines Tages), all’inizio (am Anfang), prima … poi … (zuerst … dann …), più tardi (später), all’improvviso (plötzlich), a un certo punto (irgendwann, auf einmal), alla fine (am Ende).\n**Aufbau:** Rahmen (wer? wo? wann?) → Ereignisse → Überraschung oder Problem → Schluss und deine Meinung."
  },
  "questions": [
   {

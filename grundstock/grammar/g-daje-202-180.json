@@ -40,7 +40,8 @@
   "topicTitle": "I pronomi diretti (lo, la, li, le …)",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1180
+  "order": 1180,
+  "kern": false
  },
  "questions": [
   {

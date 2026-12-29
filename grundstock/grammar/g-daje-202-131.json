@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 8,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -48,7 +48,7 @@
    "type": "gap_fill",
    "prompt": "Completa le forme indicate.",
    "promptHelp": "Ergänze die angegebenen Formen.",
-   "text": "1. essere · io · imperfetto → [[g1]]\n2. essere · tu · imperfetto → [[g2]]\n3. essere · lui/lei · imperfetto → [[g3]]\n4. essere · noi · imperfetto → [[g4]]\n5. essere · voi · imperfetto → [[g5]]\n6. essere · loro · imperfetto → [[g6]]\n7. avere · io · imperfetto → [[g7]]\n8. avere · tu · imperfetto → [[g8]]\n9. avere · lui/lei · imperfetto → [[g9]]\n10. avere · noi · imperfetto → [[g10]]\n11. avere · voi · imperfetto → [[g11]]\n12. avere · loro · imperfetto → [[g12]]\n13. potere · io · imperfetto → [[g13]]\n14. potere · tu · imperfetto → [[g14]]\n15. potere · lui/lei · imperfetto → [[g15]]\n16. potere · noi · imperfetto → [[g16]]\n17. potere · voi · imperfetto → [[g17]]\n18. potere · loro · imperfetto → [[g18]]\n19. volere · io · imperfetto → [[g19]]\n20. volere · tu · imperfetto → [[g20]]\n21. volere · lui/lei · imperfetto → [[g21]]\n22. volere · noi · imperfetto → [[g22]]\n23. volere · voi · imperfetto → [[g23]]\n24. volere · loro · imperfetto → [[g24]]\n25. dovere · io · imperfetto → [[g25]]\n26. dovere · tu · imperfetto → [[g26]]\n27. dovere · lui/lei · imperfetto → [[g27]]\n28. dovere · noi · imperfetto → [[g28]]\n29. dovere · voi · imperfetto → [[g29]]\n30. dovere · loro · imperfetto → [[g30]]",
+   "text": "1. essere · io · imperfetto → [[g1]]\n2. essere · tu · imperfetto → [[g2]]\n3. essere · lui/lei · imperfetto → [[g3]]\n4. essere · noi · imperfetto → [[g4]]\n5. essere · voi · imperfetto → [[g5]]\n6. essere · loro · imperfetto → [[g6]]\n7. avere · io · imperfetto → [[g7]]\n8. avere · noi · imperfetto → [[g10]]\n9. potere · tu · imperfetto → [[g14]]\n10. potere · loro · imperfetto → [[g18]]\n11. volere · lui/lei · imperfetto → [[g21]]\n12. dovere · voi · imperfetto → [[g29]]",
    "gaps": [
     {
      "id": "g1",
@@ -93,39 +93,9 @@
      ]
     },
     {
-     "id": "g8",
-     "acceptedAnswers": [
-      "avevi"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "aveva"
-     ]
-    },
-    {
      "id": "g10",
      "acceptedAnswers": [
       "avevamo"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "avevate"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "avevano"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "potevo"
      ]
     },
     {
@@ -135,39 +105,9 @@
      ]
     },
     {
-     "id": "g15",
-     "acceptedAnswers": [
-      "poteva"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "potevamo"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "potevate"
-     ]
-    },
-    {
      "id": "g18",
      "acceptedAnswers": [
       "potevano"
-     ]
-    },
-    {
-     "id": "g19",
-     "acceptedAnswers": [
-      "volevo"
-     ]
-    },
-    {
-     "id": "g20",
-     "acceptedAnswers": [
-      "volevi"
      ]
     },
     {
@@ -177,57 +117,9 @@
      ]
     },
     {
-     "id": "g22",
-     "acceptedAnswers": [
-      "volevamo"
-     ]
-    },
-    {
-     "id": "g23",
-     "acceptedAnswers": [
-      "volevate"
-     ]
-    },
-    {
-     "id": "g24",
-     "acceptedAnswers": [
-      "volevano"
-     ]
-    },
-    {
-     "id": "g25",
-     "acceptedAnswers": [
-      "dovevo"
-     ]
-    },
-    {
-     "id": "g26",
-     "acceptedAnswers": [
-      "dovevi"
-     ]
-    },
-    {
-     "id": "g27",
-     "acceptedAnswers": [
-      "doveva"
-     ]
-    },
-    {
-     "id": "g28",
-     "acceptedAnswers": [
-      "dovevamo"
-     ]
-    },
-    {
      "id": "g29",
      "acceptedAnswers": [
       "dovevate"
-     ]
-    },
-    {
-     "id": "g30",
-     "acceptedAnswers": [
-      "dovevano"
      ]
     }
    ]

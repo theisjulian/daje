@@ -1,0 +1,130 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-plurali-irregolari-s1",
+ "title": "Trova gli errori",
+ "language": "it",
+ "level": "A1",
+ "description": "L’uovo, le uova: plurali particolari · Trova gli errori · livello difficile.",
+ "topics": [
+  "L’uovo, le uova: plurali particolari",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Substantive: Singular/Plural (auch wichtige unregelmäßige Formen)"
+ },
+ "grammar": {
+  "topic": "daje1-plurali-irregolari",
+  "topicTitle": "L’uovo, le uova: plurali particolari",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 22,
+  "rule": "Alcuni nomi hanno un plurale **particolare**. Impara il nome con l’articolo!\n| singolare | plurale |\n| **l’**uov**o** (maschile) | **le** uov**a** (femminile!) |\n| **la** man**o** (femminile!) | **le** man**i** |\n| l’**uomo** | gli **uomini** |\n| **il** problem**a** (maschile!) | **i** problem**i** |\n- Come _uovo_: **il dito → le dita, il braccio → le braccia**.\n- **Non cambiano** le parole abbreviate (foto = fotografia) e le parole con l’accento alla fine: _la foto → le foto, il cinema → i cinema, l’università → le università_.\n- **-ca** diventa sempre **-che**: _la barca → le barche_.\n- **-co** diventa spesso **-chi** (_il bosco → i boschi_), ma: _l’amico → gli amici, il medico → i medici_.",
+  "ruleHelp": "Einige Nomen haben einen **besonderen Plural**. Lerne sie immer mit Artikel!\n**l’uovo** (das Ei) ist im Singular männlich, im Plural weiblich und endet auf **-a**: _le uova_. Genauso: _il dito → le dita_ (Finger), _il braccio → le braccia_ (Arme).\n**la mano** (die Hand) ist weiblich, obwohl sie auf -o endet: _le mani_. **il problema** ist männlich, obwohl es auf -a endet: _i problemi_. **l’uomo** (der Mann, der Mensch) → _gli uomini_.\n**Unverändert** bleiben Kurzwörter (_la foto_ von _fotografia_, _il cinema_ von _cinematografo_) und Wörter mit Akzent auf dem Endvokal (_l’università_).\nBei **-ca** bleibt der k-Laut immer erhalten: _le barche_. Bei **-co** meistens auch (_i boschi_), aber nicht bei _amici_ und _medici_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Correggi i nove errori.",
+   "promptHelp": "Korrigiere die neun Fehler.",
+   "explanation": "Attenzione all’articolo: i problemi (maschile), i cinema (davanti a c), le dita (femminile al plurale). -ca → -che: banche, amiche.",
+   "explanationHelp": "Achte auf den Artikel: i problemi (männlich), i cinema, le dita (im Plural weiblich). -ca wird zu -che: banche, amiche.",
+   "type": "error_correction",
+   "text": "Oggi fa freddo e ho le [[g1]] fredde.\nAl mercato compro dieci [[g2]] e un po’ di frutta.\nNel film due [[g3]] cercano un tesoro.\n[[g4]] di Giulia non sono grandi.\nIl lunedì [[g5]] di questa città sono chiusi.\nIl bambino conta con [[g6]]: uno, due, tre!\nLa domenica le [[g7]] sono chiuse.\nMarta e le sue [[g8]] giocano a tennis.\nLe [[g9]] della gita sono bellissime.",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "mane",
+     "acceptedAnswers": [
+      "mani"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "uovi",
+     "acceptedAnswers": [
+      "uova"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "uomi",
+     "acceptedAnswers": [
+      "uomini"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "Le problemi",
+     "acceptedAnswers": [
+      "I problemi"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "gli cinema",
+     "acceptedAnswers": [
+      "i cinema"
+     ]
+    },
+    {
+     "id": "g6",
+     "wrong": "i diti",
+     "acceptedAnswers": [
+      "le dita"
+     ]
+    },
+    {
+     "id": "g7",
+     "wrong": "bance",
+     "acceptedAnswers": [
+      "banche"
+     ]
+    },
+    {
+     "id": "g8",
+     "wrong": "amice",
+     "acceptedAnswers": [
+      "amiche"
+     ]
+    },
+    {
+     "id": "g9",
+     "wrong": "fote",
+     "acceptedAnswers": [
+      "foto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Sei in vacanza con la tua famiglia. Scrivi un messaggio (5–6 frasi) a un’amica italiana: che cosa c’è? Che cosa fate? Usa al plurale almeno cinque di questi nomi: il lago, il parco, l’amico, l’uovo, la città, la bici, la foto, il programma.",
+   "promptHelp": "Du bist mit deiner Familie im Urlaub. Schreibe einer italienischen Freundin eine Nachricht (5–6 Sätze): Was gibt es dort? Was macht ihr? Verwende mindestens fünf dieser Nomen im Plural.",
+   "type": "open_answer",
+   "modelAnswer": "Ciao Sara! Siamo in vacanza in Baviera. Qui ci sono molti laghi e due parchi grandi. La mattina mangiamo le uova con il pane e poi prendiamo le bici. Ho già due nuovi amici: si chiamano Leo e Max. Oggi ho fatto cento foto! Domani visitiamo due piccole città.",
+   "lines": 6
+  }
+ ]
+}

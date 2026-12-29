@@ -31,7 +31,7 @@
    }
   }
  ],
- "estimatedMinutes": 3,
+ "estimatedMinutes": 20,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -65,7 +65,7 @@
    "explanation": "Controlla: (1) **Votazione:** spieghi come avete votato (giuria, punti, «televoto» in classe). (2) **Classifica:** primo, secondo e terzo posto con gli ordinali giusti (al terzo posto, è arrivata prima). (3) **Superlativo:** per ogni canzone una frase con «la più … / la meno …» e un perché. (4) **Niente testi:** solo titoli e nomi, nessuna parte del testo della canzone.",
    "explanationHelp": "Prüfe selbst: (1) **Abstimmung:** erklärt, wie ihr abgestimmt habt. (2) **Rangliste:** erster, zweiter und dritter Platz mit den richtigen Ordnungszahlen. (3) **Superlativ:** zu jedem Lied ein Satz mit „la più … / la meno …“ und ein Grund. (4) **Keine Liedtexte:** nur Titel und Namen.",
    "type": "open_answer",
-   "modelAnswer": "Il «Festival della 9B»\nVenerdì abbiamo organizzato il nostro Festival in classe. Ognuno ha portato una canzone italiana; poi abbiamo votato come al televoto: ognuno poteva dare tre punti. Al terzo posto è arrivata «Grazie dei fiori» di Nilla Pizzi: è la canzone più vecchia della classifica, ma è piaciuta anche ai ragazzi. Al secondo posto c’è la canzone che ha portato Mia: è la più allegra di tutte. Al primo posto, con 41 punti, c’è la canzone di Tommaso: per noi è la più bella, perché la musica è molto originale!",
+   "modelAnswer": "Il «Festival della 9B»\nVenerdì abbiamo organizzato il nostro Festival in classe. Ognuno ha portato una canzone italiana e poi abbiamo votato: tre punti a testa. Al terzo posto è arrivata «Grazie dei fiori» di Nilla Pizzi: è la canzone più vecchia della classifica, ma è piaciuta a molti. Al secondo posto c’è la canzone che ha portato Mia: è la più allegra di tutte. Al primo posto, con 41 punti, c’è la canzone di Tommaso: per noi è la più bella, perché la musica è molto originale!",
    "lines": 9
   }
  ],

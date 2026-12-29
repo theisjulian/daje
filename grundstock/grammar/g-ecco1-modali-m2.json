@@ -50,7 +50,7 @@
    "prompt": "Scrivi i verbi nella forma giusta.",
    "promptHelp": "Ergänze die Verben in der richtigen Form.",
    "type": "gap_fill",
-   "text": "– Ragazzi, sabato (venire, voi) [[g1]] a Sestriere?\n– Io (volere) [[g2]] venire, ma (dovere) [[g3]] studiare.\n– E Marco? (Potere) [[g4]] venire?\n– Sì, ma non (sapere) [[g5]] sciare!\n– Non importa, noi (potere) [[g6]] imparare insieme!\n– E Giulia e Sara? (Venire, loro) [[g7]]?\n– No, (dovere, loro) [[g8]] andare dai nonni.\n– Peccato! Allora (venire, io) [[g9]] io con Marco.",
+   "text": "– Ragazzi, sabato (venire, voi) [[g1]] a Sestriere?\n– Io (volere) [[g2]] venire, ma (dovere) [[g3]] studiare.\n– E Marco? (Potere) [[g4]] venire?\n– Sì, ma non (sapere) [[g5]] sciare!\n– Non importa, noi (potere) [[g6]] imparare insieme!\n– E Giulia e Sara? (Venire, loro) [[g7]]?\n– No, (dovere, loro) [[g8]] andare dai nonni.\n– Peccato! Allora studio domenica e sabato (venire, io) [[g9]] anch’io, con Marco!",
    "gaps": [
     {
      "id": "g1",

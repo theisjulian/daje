@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 8,
  "catalog": {
   "origin": "own",
   "cefr": "A1",
@@ -40,7 +40,9 @@
   "topicTitle": "Numeri e quantità",
   "difficulty": "leicht",
   "origin": "own",
-  "order": 1004
+  "order": 1004,
+  "rule": "**0–10:** zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci\n**11–16** finiscono in **-dici**: un**dici**, do**dici**, tre**dici** … se**dici**\n**17–19** cominciano con **dici-**: **dici**assette, **dici**otto, **dici**annove\n**Decine:** venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento\n\nUn numero è una sola parola: _trentadue_. Con **uno** e **otto** cade la vocale: _ventuno, ventotto_. Con **tre** c’è l’accento: _ventitré_.",
+  "ruleHelp": "**11–16** enden auf **-dici**: undici, dodici, tredici … sedici. **17–19** beginnen mit **dici-**: diciassette, diciotto, diciannove.\nZahlen schreibt man in einem Wort, die Zehner zuerst: _trentadue_ (zweiunddreißig). Vor **uno** und **otto** fällt der Endvokal weg: _ventuno, ventotto_. **tre** am Wortende bekommt einen Akzent: _ventitré_."
  },
  "questions": [
   {

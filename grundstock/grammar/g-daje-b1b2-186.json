@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 20,
  "catalog": {
   "origin": "own",
   "cefr": "B2",
@@ -40,25 +40,21 @@
   "topicTitle": "Confrontare posizioni e argomentare",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3186
+  "order": 3186,
+  "rule": "**1. Introdurre** – _Oggi si discute molto di … · La questione è se sia giusto … · I pareri sono divisi._\n**2. Sostenere una tesi**\n- _Sono convinto/a che … · A mio avviso … · Ritengo che … (+ congiuntivo)_\n- ordinare gli argomenti: _in primo luogo … · inoltre … · soprattutto …_\n- motivare: _infatti … · dato che … · Questo dimostra che …_\n**3. Esemplificare** – _Basti pensare a … · Un esempio concreto è … · Lo si vede quando …_\n**4. Concedere e confutare**: prima riconosco il punto dell’altro, poi rispondo.\n| **È vero che** … (indicativo), **però** … | _È vero che costa, **però** a lungo termine conviene._ |\n| **Sebbene / Benché** + **congiuntivo** | _**Sebbene** costi molto, a lungo termine conviene._ |\n| **Anche se** + **indicativo** (per un fatto) | _**Anche se** costa molto, a lungo termine conviene._ |\n| confutare | _Questo argomento non convince, perché … · Non si tiene conto del fatto che …_ |\n**5. Concludere** – _Tutto sommato … · Per questi motivi … · In conclusione, sarebbe opportuno … (+ infinito)_\n**Regola d’oro:** un capoverso = un argomento + una motivazione + un esempio.",
+  "ruleHelp": "**1. Einleiten:** Heute wird viel über … diskutiert · Die Frage ist, ob … · Die Meinungen sind geteilt.\n**2. Eine These vertreten:** Ich bin überzeugt, dass … · Meiner Ansicht nach … · Ich finde, dass … (nach _ritengo che_ und _sono convinto/a che_ im gepflegten Stil congiuntivo). Ordnen: erstens …, außerdem …, vor allem … Begründen: nämlich …, da …, das zeigt, dass …\n**3. Beispiele geben:** Man denke nur an … · Ein konkretes Beispiel ist … · Man sieht es, wenn …\n**4. Einräumen und entkräften:** zuerst dem anderen Punkt etwas zugestehen, dann antworten.\n- _è vero che_ + Indikativ …, _però_ … = zwar …, aber …\n- _sebbene / benché_ + **congiuntivo** = obwohl\n- _anche se_ + **Indikativ** (bei Tatsachen) = auch wenn, obwohl\n- _Non si tiene conto del fatto che …_ = Dabei wird nicht berücksichtigt, dass …\n**5. Schließen:** Alles in allem … · Aus diesen Gründen … · Abschließend: Es wäre sinnvoll, … zu …\n**Faustregel:** ein Absatz = ein Argument + eine Begründung + ein Beispiel."
  },
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "A — Marta. Nel cortile della nostra scuola ci sono pochi luoghi dove fermarsi all’ombra. Vorrei aggiungere piante, ma prima chiederei a una persona competente quali [[g2]] adatte allo spazio. Non mi [[g3]] [[g4]] scegliere soltanto quelle che appaiono belle in una fotografia. Occorre considerare la manutenzione, l’acqua disponibile e il passaggio delle persone. Mi piacerebbe che il progetto durasse oltre la giornata inaugurale. Per questo proporrei di [[g5]] i compiti prima di acquistare qualcosa. Chi seguirà le piante durante le vacanze? Dove saranno conservati gli attrezzi? Non sono domande contrarie all’idea: servono a renderla realizzabile.\nB — Enrico. Sono d’accordo con Marta sulla manutenzione, ma vorrei che ascoltassimo anche chi usa il cortile per muoversi. Un grande vaso collocato male può diventare un ostacolo. Dovremmo disegnare prima i percorsi e verificare che restino liberi. Inoltre non trasformerei ogni angolo in un’attività obbligatoria. A volte cerco semplicemente un posto [[g6]] dove [[g7]] con un amico. Il cortile dovrebbe offrire possibilità diverse, senza imporre a tutti lo stesso modo di trascorrere la pausa. Se avessimo pochi soldi, preferirei un intervento piccolo e ben seguito a un progetto grande che poi nessuno riesce a curare.\nC — Sara. Vorrei aggiungere una fase di osservazione. Per [[g8]] giorni potremmo annotare quali zone vengono usate e in quali orari. Non occorre registrare i nomi delle persone o [[g9]]. Potremmo descrivere soltanto gli usi dello spazio: passaggio, gioco, conversazione, riposo. Questi appunti non [[g10]] una ricerca completa, ma aiuterebbero a discutere su qualcosa di più preciso delle impressioni. Se scoprissimo che una zona resta vuota, dovremmo ancora chiederci perché. Forse è scomoda, forse è troppo esposta, forse manca una possibilità che non abbiamo immaginato. Un numero non [[g11]] da solo la spiegazione.\nD — [[g12]]. Io mi occuperei della comunicazione. Nel primo avviso eviterei frasi come «trasformeremo il cortile per tutti», perché non sappiamo ancora che cosa potremo fare. Scriverei che stiamo raccogliendo proposte e indicherei come partecipare anche senza parlare durante un’assemblea. Alcuni compagni hanno buone idee ma non amano intervenire davanti a molti. Alla fine pubblicherei una risposta alle proposte ricevute: quali sono state [[g13]], quali richiedono altri controlli e quali non sono possibili [[g14]] condizioni attuali. Non prometterei che ogni desiderio sarà soddisfatto. Mi sembra però giusto spiegare una scelta a chi ha dedicato tempo al confronto.\nConclusione della moderatrice. I quattro interventi non sono identici: Marta insiste sulla continuità, Enrico sui diversi usi, Sara sull’osservazione e Paolo sulla partecipazione. Prima della riunione prepareremo un [[g15]] che mantenga queste differenze. Non voteremo fra quattro persone, ma discuteremo i problemi che [[g16]] ha reso visibili. Un progetto condiviso non richiede che tutti dicano la stessa cosa. Richiede che le decisioni possano essere comprese e riviste quando emergono informazioni nuove.",
+   "text": "A — Marta. Nel cortile della nostra scuola ci sono pochi luoghi dove fermarsi all’ombra. Vorrei aggiungere piante, ma prima chiederei a una persona competente quali [[g2]] adatte allo spazio. Non mi sembra [[g4]] scegliere soltanto quelle che appaiono belle in una fotografia. Occorre considerare la manutenzione, l’acqua disponibile e il passaggio delle persone. Mi piacerebbe che il progetto durasse oltre la giornata inaugurale. Per questo proporrei di [[g5]] i compiti prima di acquistare qualcosa. Chi seguirà le piante durante le vacanze? Dove saranno conservati gli attrezzi? Non sono domande contrarie all’idea: servono a renderla realizzabile.\nB — Enrico. Sono d’accordo con Marta sulla manutenzione, ma vorrei che ascoltassimo anche chi usa il cortile per muoversi. Un grande vaso collocato male può diventare un ostacolo. Dovremmo disegnare prima i percorsi e verificare che restino liberi. Inoltre non trasformerei ogni angolo in un’attività obbligatoria. A volte cerco semplicemente un posto [[g6]] dove parlare con un amico. Il cortile dovrebbe offrire possibilità diverse, senza imporre a tutti lo stesso modo di trascorrere la pausa. Se avessimo pochi soldi, preferirei un intervento piccolo e ben seguito a un progetto grande che poi nessuno riesce a curare.\nC — Sara. Vorrei aggiungere una fase di osservazione. Per [[g8]] giorni potremmo annotare quali zone vengono usate e in quali orari. Non occorre registrare i nomi delle persone o [[g9]]. Potremmo descrivere soltanto gli usi dello spazio: passaggio, gioco, conversazione, riposo. Questi appunti non [[g10]] una ricerca completa, ma aiuterebbero a discutere su qualcosa di più preciso delle impressioni. Se scoprissimo che una zona resta vuota, dovremmo ancora chiederci perché. Forse è scomoda, forse è troppo esposta, forse manca una possibilità che non abbiamo immaginato. Un numero non contiene da solo la spiegazione.\nD — Paolo. Io mi occuperei della comunicazione. Nel primo avviso eviterei frasi come «trasformeremo il cortile per tutti», perché non sappiamo ancora che cosa potremo fare. Scriverei che stiamo raccogliendo proposte e indicherei come partecipare anche senza parlare durante un’assemblea. Alcuni compagni hanno buone idee ma non amano intervenire davanti a molti. Alla fine pubblicherei una risposta alle proposte ricevute: quali sono state [[g13]], quali richiedono altri controlli e quali non sono possibili nelle condizioni attuali. Non prometterei che ogni desiderio sarà soddisfatto. Mi sembra però giusto spiegare una scelta a chi ha dedicato tempo al confronto.\nConclusione della moderatrice. I quattro interventi non sono identici: Marta insiste sulla continuità, Enrico sui diversi usi, Sara sull’osservazione e Paolo sulla partecipazione. Prima della riunione prepareremo un [[g15]] che mantenga queste differenze. Non voteremo fra quattro persone, ma discuteremo i problemi che [[g16]] ha reso visibili. Un progetto condiviso non richiede che tutti dicano la stessa cosa. Richiede che le decisioni possano essere comprese e riviste quando emergono informazioni nuove.",
    "gaps": [
     {
      "id": "g2",
      "acceptedAnswers": [
       "siano"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "sembra"
      ]
     },
     {
@@ -80,12 +76,6 @@
      ]
     },
     {
-     "id": "g7",
-     "acceptedAnswers": [
-      "parlare"
-     ]
-    },
-    {
      "id": "g8",
      "acceptedAnswers": [
       "alcuni"
@@ -104,27 +94,9 @@
      ]
     },
     {
-     "id": "g11",
-     "acceptedAnswers": [
-      "contiene"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "Paolo"
-     ]
-    },
-    {
      "id": "g13",
      "acceptedAnswers": [
       "accolte"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "nelle"
      ]
     },
     {
@@ -151,7 +123,7 @@
    "id": "q2r1",
    "type": "open_answer",
    "prompt": "Confronta le quattro voci del forum.\nQuale priorità distingue Marta?",
-   "modelAnswer": "Continuità della manutenzione e risorse.",
+   "modelAnswer": "Marta mette al primo posto la manutenzione: prima di comprare le piante bisogna decidere chi se ne occuperà, anche durante le vacanze, perché il progetto duri nel tempo.",
    "lines": 3,
    "promptHelp": "Vergleiche die vier Stimmen aus dem Forum. Welche Priorität unterscheidet Marta von den anderen?"
   },
@@ -160,7 +132,7 @@
    "type": "open_answer",
    "prompt": "Quale priorità distingue Enrico?",
    "promptHelp": "Welche Priorität unterscheidet Enrico von den anderen?",
-   "modelAnswer": "Pluralità degli usi e passaggi liberi.",
+   "modelAnswer": "Per Enrico contano soprattutto i diversi usi del cortile: i passaggi devono restare liberi e deve esserci anche un posto tranquillo. Preferisce un intervento piccolo ma ben curato.",
    "lines": 3
   },
   {
@@ -168,7 +140,7 @@
    "type": "open_answer",
    "prompt": "Quale priorità distingue Sara?",
    "promptHelp": "Welche Priorität unterscheidet Sara von den anderen?",
-   "modelAnswer": "Osservazione prima delle conclusioni.",
+   "modelAnswer": "Sara vuole prima osservare: per alcuni giorni si annota quali zone vengono usate e quando, così si discute su dati precisi e non su impressioni.",
    "lines": 3
   },
   {
@@ -176,7 +148,7 @@
    "type": "open_answer",
    "prompt": "Quale priorità distingue Paolo?",
    "promptHelp": "Welche Priorität unterscheidet Paolo von den anderen?",
-   "modelAnswer": "Partecipazione e spiegazione delle scelte.",
+   "modelAnswer": "Paolo pensa alla comunicazione: tutti devono poter partecipare, anche chi non ama parlare in pubblico, e alla fine bisogna spiegare perché una proposta è stata accolta o no.",
    "lines": 3
   }
  ]

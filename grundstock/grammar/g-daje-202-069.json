@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-069",
- "title": "Il presente: verbi regolari ed essere",
+ "title": "Il presente: due verbi in -ere e il verbo essere",
  "language": "it",
  "level": "A1",
- "description": "I verbi in -ere al presente · Il presente: verbi regolari ed essere · livello medio.",
+ "description": "I verbi in -ere al presente · Il presente: due verbi in -ere e il verbo essere · livello medio.",
  "topics": [
   "I verbi in -ere al presente",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -40,7 +40,8 @@
   "topicTitle": "I verbi in -ere al presente",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1069
+  "order": 1069,
+  "kern": false
  },
  "questions": [
   {
@@ -48,7 +49,7 @@
    "type": "gap_fill",
    "prompt": "Completa le forme del verbo al presente.",
    "promptHelp": "Ergänze die Verbformen im Präsens.",
-   "text": "1. prendere · io · presente → [[g1]]\n2. prendere · tu · presente → [[g2]]\n3. prendere · lui/lei · presente → [[g3]]\n4. prendere · noi · presente → [[g4]]\n5. prendere · voi · presente → [[g5]]\n6. prendere · loro · presente → [[g6]]\n7. chiudere · io · presente → [[g7]]\n8. chiudere · tu · presente → [[g8]]\n9. chiudere · lui/lei · presente → [[g9]]\n10. chiudere · noi · presente → [[g10]]\n11. chiudere · voi · presente → [[g11]]\n12. chiudere · loro · presente → [[g12]]\n13. aprire · io · presente → [[g13]]\n14. aprire · tu · presente → [[g14]]\n15. aprire · lui/lei · presente → [[g15]]\n16. aprire · noi · presente → [[g16]]\n17. aprire · voi · presente → [[g17]]\n18. aprire · loro · presente → [[g18]]\n19. capire · io · presente → [[g19]]\n20. capire · tu · presente → [[g20]]\n21. capire · lui/lei · presente → [[g21]]\n22. capire · noi · presente → [[g22]]\n23. capire · voi · presente → [[g23]]\n24. capire · loro · presente → [[g24]]\n25. essere · io · presente → [[g25]]\n26. essere · tu · presente → [[g26]]\n27. essere · lui/lei · presente → [[g27]]\n28. essere · noi · presente → [[g28]]\n29. essere · voi · presente → [[g29]]\n30. essere · loro · presente → [[g30]]",
+   "text": "1. prendere · io → [[g1]]\n2. prendere · tu → [[g2]]\n3. prendere · lui/lei → [[g3]]\n4. prendere · noi → [[g4]]\n5. prendere · voi → [[g5]]\n6. prendere · loro → [[g6]]\n7. chiudere · io → [[g7]]\n8. chiudere · tu → [[g8]]\n9. chiudere · lui/lei → [[g9]]\n10. chiudere · noi → [[g10]]\n11. chiudere · voi → [[g11]]\n12. chiudere · loro → [[g12]]\n13. essere · io → [[g25]]\n14. essere · tu → [[g26]]\n15. essere · lui/lei → [[g27]]\n16. essere · noi → [[g28]]\n17. essere · voi → [[g29]]\n18. essere · loro → [[g30]]",
    "gaps": [
     {
      "id": "g1",
@@ -120,78 +121,6 @@
      "id": "g12",
      "acceptedAnswers": [
       "chiudono"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "apro"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "apri"
-     ]
-    },
-    {
-     "id": "g15",
-     "acceptedAnswers": [
-      "apre"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "apriamo"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "aprite"
-     ]
-    },
-    {
-     "id": "g18",
-     "acceptedAnswers": [
-      "aprono"
-     ]
-    },
-    {
-     "id": "g19",
-     "acceptedAnswers": [
-      "capisco"
-     ]
-    },
-    {
-     "id": "g20",
-     "acceptedAnswers": [
-      "capisci"
-     ]
-    },
-    {
-     "id": "g21",
-     "acceptedAnswers": [
-      "capisce"
-     ]
-    },
-    {
-     "id": "g22",
-     "acceptedAnswers": [
-      "capiamo"
-     ]
-    },
-    {
-     "id": "g23",
-     "acceptedAnswers": [
-      "capite"
-     ]
-    },
-    {
-     "id": "g24",
-     "acceptedAnswers": [
-      "capiscono"
      ]
     },
     {

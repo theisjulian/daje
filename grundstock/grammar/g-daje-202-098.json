@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 10,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -46,9 +46,9 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Vuoi organizzare una mostra con la tua classe? [[g1]] (cominciare) da un tema preciso. [[g2]] (scegliere) poche immagini e [[g3]] (controllare) se puoi usarle. [[g4]] (leggere) le indicazioni sulle fonti e [[g5]] (scrivere) il nome dell’autore quando è necessario. [[g6]] (non copiare) fotografie trovate per caso online. [[g7]] (preparare) un titolo chiaro e [[g8]] (aggiungere) una breve spiegazione per ogni oggetto. [[g9]] (prendere) un foglio grande e [[g10]] (disegnare) la disposizione dei tavoli. [[g11]] (lasciare) spazio tra gli oggetti e [[g12]] (non bloccare) le porte. Chiedi a un compagno di leggere i cartelli: se una frase non è chiara, riscrivila. Metti le informazioni principali all’inizio e usa parole comprensibili. Guarda la sala da diversi punti e verifica se tutti possono leggere. Porta il materiale soltanto quando lo spazio è pronto. Prima dell’apertura, prova il percorso con due persone che non conoscono il progetto. Ascolta le loro domande, annota i problemi e correggi quello che serve. Durante la mostra saluta i visitatori, rispondi con calma e ammetti quando non conosci una risposta. Alla fine raccogli i commenti e conserva le idee utili per il prossimo lavoro.",
+   "prompt": "Completa il testo con l’imperativo (tu) dei verbi tra parentesi.",
+   "promptHelp": "Ergänze den Text mit dem Imperativ (du) der Verben in Klammern.",
+   "text": "Vuoi organizzare una mostra con la tua classe? [[g1]] (cominciare) da un tema preciso. [[g2]] (scegliere) poche immagini e [[g3]] (controllare) se puoi usarle. [[g4]] (leggere) le indicazioni sulle fonti e [[g5]] (scrivere) il nome dell’autore quando è necessario. [[g6]] (non copiare) fotografie trovate per caso online. [[g7]] (preparare) un titolo chiaro e [[g8]] (aggiungere) una breve spiegazione per ogni oggetto. [[g9]] (prendere) un foglio grande e [[g10]] (disegnare) la disposizione dei tavoli. [[g11]] (lasciare) spazio tra gli oggetti e [[g12]] (non bloccare) le porte.",
    "gaps": [
     {
      "id": "g1",

@@ -1,0 +1,138 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje12-istituzioni-s1",
+ "title": "La legge, la fiducia, la laicità",
+ "language": "it",
+ "level": "B2",
+ "description": "Istituzioni, Stato e Chiesa · La legge, la fiducia, la laicità · livello difficile.",
+ "topics": [
+  "Istituzioni, Stato e Chiesa",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Costituzione della Repubblica Italiana, Art. 7 Absatz 1; Art. 8 Absatz 1; Art. 83 Absatz 1; Art. 92 Absatz 2; Art. 94 Absatz 1 (Art. 83: https://www.governo.it/it/costituzione-italiana/parte-seconda-ordinamento-della-repubblica/titolo-ii-il-presidente-della; Art. 92 und 94: https://www.governo.it/it/costituzione-italiana/parte-seconda-ordinamento-della-repubblica/titolo-iii-il-governo/2854), wörtlich; Apostrophe typografisch vereinheitlicht. Textgrundlage: Governo Italiano, Presidenza del Consiglio dei Ministri (www.governo.it): https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839, abgerufen am 29.12.2026. Amtliches Werk: Gesetzestexte sind nach Art. 5 der Legge 22 aprile 1941, n. 633 (italienisches Urheberrechtsgesetz) vom Urheberrechtsschutz ausgenommen.",
+   "url": "https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839",
+    "author": "Assemblea Costituente",
+    "title": "Costituzione della Repubblica Italiana",
+    "site": "www.governo.it",
+    "date": "1947"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Sachangaben nach: Costituzione della Repubblica Italiana, Art. 70–74 (Gesetzgebung); eigene Formulierungen; die übrigen Titel der Verfassung sind auf derselben Seite verlinkt. Textgrundlage: Governo Italiano, Presidenza del Consiglio dei Ministri (www.governo.it): https://www.governo.it/it/costituzione-italiana/parte-seconda-ordinamento-della-repubblica/titolo-i-il-parlamento/2852, abgerufen am 29.12.2026. Amtliches Werk: Gesetzestexte sind nach Art. 5 der Legge 22 aprile 1941, n. 633 (italienisches Urheberrechtsgesetz) vom Urheberrechtsschutz ausgenommen.",
+   "url": "https://www.governo.it/it/costituzione-italiana/parte-seconda-ordinamento-della-repubblica/titolo-i-il-parlamento/2852",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://www.governo.it/it/costituzione-italiana/parte-seconda-ordinamento-della-repubblica/titolo-i-il-parlamento/2852",
+    "author": "Assemblea Costituente",
+    "title": "Costituzione della Repubblica Italiana",
+    "site": "www.governo.it",
+    "date": "1947"
+   }
+  }
+ ],
+ "estimatedMinutes": 45,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Kompetenzen und Themen",
+   "section": ""
+  },
+  "grade": 12,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It12/13 1.1 Schreiben; 5"
+ },
+ "grammar": {
+  "topic": "daje12-istituzioni",
+  "topicTitle": "Istituzioni, Stato e Chiesa",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 3203,
+  "rule": "**L’Italia è una Repubblica parlamentare.** I poteri sono divisi:\n| **il Parlamento** (Camera dei deputati + Senato della Repubblica) | fa le **leggi**, vota la **fiducia** al Governo; è eletto per 5 anni |\n| **il Governo** (presidente del Consiglio + ministri) | guida la politica del Paese; ha bisogno della fiducia di **tutte e due** le Camere |\n| **il presidente della Repubblica** (capo dello Stato, 7 anni) | rappresenta l’unità nazionale, **nomina** il presidente del Consiglio, **promulga** le leggi, può **sciogliere** le Camere |\n| **la magistratura** (i giudici) | amministra la **giustizia**; è indipendente dagli altri poteri |\n| **Regioni, Province, Città metropolitane, Comuni** | enti autonomi con statuti propri; le 20 Regioni fanno anche leggi, 5 hanno uno statuto speciale |\n**Stato e Chiesa** – La Costituzione li definisce «indipendenti e sovrani» (art. 7). I loro rapporti si basano sui **Patti Lateranensi** (1929); nel 1984 è stato modificato **il Concordato**. Tutte le confessioni sono libere davanti alla legge (art. 8).\n**Parole utili:** _eleggere_ (i cittadini un deputato) ≠ _nominare_ (il presidente un ministro) · _approvare_ → _promulgare_ → _entrare in vigore_ · _dare / negare la fiducia_ · _dimettersi_\n**Attenzione:** _il presidente **del Consiglio**_ = capo del Governo; _il presidente **della Repubblica**_ = capo dello Stato. _La Camera_ da sola = la Camera dei deputati.",
+  "ruleHelp": "**Italien ist eine parlamentarische Republik.** _il Parlamento_ (Abgeordnetenkammer + Senat) macht die Gesetze und spricht der Regierung das Vertrauen aus (_la fiducia_); _il Governo_ = Ministerpräsident/in (_presidente del Consiglio_) und Minister, braucht das Vertrauen **beider** Kammern; _il presidente della Repubblica_ = Staatsoberhaupt, auf 7 Jahre gewählt: ernennt den Regierungschef, verkündet Gesetze (_promulgare_), kann die Kammern auflösen (_sciogliere_); _la magistratura_ = Richterschaft, unabhängig; _Regioni, Province, Città metropolitane, Comuni_ = selbstständige Gebietskörperschaften, 5 der 20 Regionen mit Sonderstatut (_statuto speciale_).\n**Staat und Kirche:** laut Verfassung „unabhängig und souverän“ (Art. 7). Grundlage sind die Lateranverträge (_Patti Lateranensi_, 1929); 1984 wurde das Konkordat geändert. Alle Bekenntnisse (_confessioni_) sind vor dem Gesetz frei (Art. 8).\n**Wörter:** _eleggere_ = wählen ≠ _nominare_ = ernennen; _entrare in vigore_ = in Kraft treten; _dimettersi_ = zurücktreten.\n**Achtung:** _presidente del Consiglio_ = Regierungschef/in, _presidente della Repubblica_ = Staatsoberhaupt."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "ordering",
+   "prompt": "Il cammino di una legge: metti in ordine le tappe, dalla proposta all’entrata in vigore.",
+   "promptHelp": "Der Weg eines Gesetzes: Ordne die Etappen vom Vorschlag bis zum Inkrafttreten.",
+   "explanation": "Proposta → commissione → voto della prima Camera → voto della seconda Camera → promulgazione → pubblicazione → entrata in vigore. Se la seconda Camera cambia il testo, questo torna alla prima: tutte e due devono approvare la stessa versione.",
+   "explanationHelp": "Vorschlag → Ausschuss → Abstimmung in der ersten Kammer → Abstimmung in der zweiten Kammer → Verkündung (Unterschrift des Staatspräsidenten) → Veröffentlichung → Inkrafttreten. Ändert die zweite Kammer den Text, geht er an die erste zurück: Beide müssen dieselbe Fassung beschließen.",
+   "items": [
+    {
+     "id": "p1",
+     "text": "Il Governo, un parlamentare o almeno 50.000 elettori presentano una proposta."
+    },
+    {
+     "id": "p2",
+     "text": "Una commissione della prima Camera esamina il testo."
+    },
+    {
+     "id": "p3",
+     "text": "La prima Camera lo approva articolo per articolo e poi con un voto finale."
+    },
+    {
+     "id": "p4",
+     "text": "Anche l’altra Camera approva lo stesso testo, senza modifiche."
+    },
+    {
+     "id": "p5",
+     "text": "Il presidente della Repubblica promulga la legge, di norma entro un mese."
+    },
+    {
+     "id": "p6",
+     "text": "Subito dopo la firma, la legge viene pubblicata."
+    },
+    {
+     "id": "p7",
+     "text": "Il quindicesimo giorno dopo la pubblicazione, di regola, la legge entra in vigore."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "open_answer",
+   "prompt": "Un compagno del tuo scambio in Italia ti scrive: «Da noi comanda il presidente della Repubblica, perché lo eleggiamo noi cittadini. Il Governo dipende solo da lui e il Parlamento non può farci niente». Correggilo con gentilezza (70–100 parole). Usa gli articoli 83, 92 e 94, ma con parole tue.",
+   "promptHelp": "Ein italienischer Austauschpartner schreibt dir: „Bei uns bestimmt der Staatspräsident, denn wir Bürger wählen ihn. Die Regierung hängt nur von ihm ab, und das Parlament kann nichts machen.“ Berichtige ihn freundlich (70–100 Wörter). Nutze die Artikel 83, 92 und 94, aber mit eigenen Worten.",
+   "explanation": "Controlla i tre errori: (1) il presidente della Repubblica è eletto dal Parlamento, non direttamente dai cittadini; (2) nomina il presidente del Consiglio, ma non governa; (3) il Governo deve avere la fiducia di tutte e due le Camere. Hai distinto bene «eleggere» e «nominare»?",
+   "explanationHelp": "Prüfe die drei Fehler: (1) Der Staatspräsident wird vom Parlament gewählt, nicht direkt vom Volk; (2) er ernennt den Regierungschef, regiert aber nicht; (3) die Regierung braucht das Vertrauen beider Kammern. Hast du eleggere (wählen) und nominare (ernennen) sauber getrennt?",
+   "modelAnswer": "Ciao! Credo che tu confonda due presidenti. Il presidente della Repubblica non è eletto direttamente dai cittadini, ma dal Parlamento in seduta comune (art. 83). È il capo dello Stato, però non governa: la politica la fa il Governo, guidato dal presidente del Consiglio. È vero che il capo dello Stato lo nomina (art. 92), ma questo non basta. L’articolo 94, infatti, dice che il Governo deve avere la fiducia delle due Camere. Perciò il Parlamento può fare molto: se anche una sola Camera toglie la fiducia al Governo, questo deve dimettersi.",
+   "lines": 8
+  },
+  {
+   "id": "q3",
+   "type": "open_answer",
+   "prompt": "Stato e religione: separazione totale o dialogo? Prendi posizione in 120–150 parole. Parti dall’articolo 7 o dall’articolo 8, porta un argomento con un esempio, riconosci un argomento contrario e concludi.",
+   "promptHelp": "Staat und Religion: völlige Trennung oder Dialog? Nimm in 120–150 Wörtern Stellung. Geh von Artikel 7 oder 8 aus, bring ein Argument mit Beispiel, räume ein Gegenargument ein und zieh einen Schluss.",
+   "explanation": "Controlla: un riferimento preciso all’articolo; un argomento con esempio; una concessione (è vero che … però / sebbene + congiuntivo); una conclusione che risponde alla domanda. Parla delle istituzioni, non della fede delle persone. «laico» = indipendente da ogni religione, non «contro la religione».",
+   "explanationHelp": "Prüfe: ein genauer Bezug auf den Artikel; ein Argument mit Beispiel; ein Zugeständnis (è vero che … però / sebbene + congiuntivo); ein Schluss, der die Frage beantwortet. Sprich über die Institutionen, nicht über den Glauben einzelner Menschen. „laico“ = weltlich, von Religionen unabhängig, nicht „religionsfeindlich“.",
+   "modelAnswer": "L’articolo 7 definisce lo Stato e la Chiesa cattolica «indipendenti e sovrani», eppure la stessa Costituzione prevede accordi tra loro. È una contraddizione? Secondo me, no.\nIn primo luogo, separazione non significa silenzio. Molti cittadini sono credenti, e le comunità religiose aiutano, per esempio, anziani e persone in difficoltà. È giusto, quindi, che lo Stato parli con loro e stabilisca regole chiare.\nÈ vero, però, che un accordo può diventare un privilegio. Sebbene l’articolo 8 dica che tutte le confessioni sono «egualmente libere», una comunità piccola ha meno peso di una grande. Lo Stato dovrebbe perciò trattare tutti con gli stessi criteri, compreso chi non crede.\nIn conclusione, sono per una separazione netta nelle decisioni politiche, ma non per un muro: uno Stato laico ascolta tutti e non appartiene a nessuno.",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Dalla Costituzione della Repubblica Italiana",
+  "text": "Art. 7 (primo comma)\n\nLo Stato e la Chiesa cattolica sono, ciascuno nel proprio ordine, indipendenti e sovrani.\n\nArt. 8 (primo comma)\n\nTutte le confessioni religiose sono egualmente libere davanti alla legge.\n\nArt. 83 (primo comma)\n\nIl Presidente della Repubblica è eletto dal Parlamento in seduta comune dei suoi membri.\n\nArt. 92 (secondo comma)\n\nIl Presidente della Repubblica nomina il Presidente del Consiglio dei ministri e, su proposta di questo, i ministri.\n\nArt. 94 (primo comma)\n\nIl Governo deve avere la fiducia delle due Camere."
+ },
+ "reviewStatus": "unchecked"
+}

@@ -1,0 +1,314 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje2-regioni-l1",
+ "title": "Nord, Centro, Sud e isole",
+ "language": "it",
+ "level": "A2",
+ "description": "L’Italia in venti regioni · Nord, Centro, Sud e isole · livello facile.",
+ "topics": [
+  "L’Italia in venti regioni",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Regioni d’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153921576: https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Namen der 20 Regionen und ihre Hauptorte aus der Tabelle. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Regioni d’Italia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Italia settentrionale“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 11. November 2026, Version 153319209: https://it.wikipedia.org/w/index.php?title=Italia_settentrionale&oldid=153319209, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Italia_settentrionale&action=history). Bearbeitet und vereinfacht für die Übung (daje): Aufzählung der acht Regionen (Einleitung). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Italia_settentrionale&oldid=153319209",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Italia_settentrionale&oldid=153319209",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Italia settentrionale",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-11"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Italia centrale“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 24. Dezember 2026, Version 153963536: https://it.wikipedia.org/w/index.php?title=Italia_centrale&oldid=153963536, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Italia_centrale&action=history). Bearbeitet und vereinfacht für die Übung (daje): Aufzählung der vier Regionen und Hinweis zu den Abruzzen (Einleitung), einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Italia_centrale&oldid=153963536",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Italia_centrale&oldid=153963536",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Italia centrale",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Italia meridionale“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 8. Oktober 2026, Version 152830170: https://it.wikipedia.org/w/index.php?title=Italia_meridionale&oldid=152830170, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Italia_meridionale&action=history). Bearbeitet und vereinfacht für die Übung (daje): Aufzählung der sechs Regionen und Hinweis zum Mezzogiorno (Einleitung), einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Italia_meridionale&oldid=152830170",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Italia_meridionale&oldid=152830170",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Italia meridionale",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-08"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Italia insulare“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 7. Dezember 2026, Version 153718578: https://it.wikipedia.org/w/index.php?title=Italia_insulare&oldid=153718578, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Italia_insulare&action=history). Bearbeitet und vereinfacht für die Übung (daje): Nur die statistische Bedeutung (Sizilien und Sardinien). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Italia_insulare&oldid=153718578",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Italia_insulare&oldid=153718578",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Italia insulare",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-07"
+   }
+  }
+ ],
+ "estimatedMinutes": 9,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "regioni"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Gliederung Italiens (regioni, capoluoghi, province, comuni; Nord, Centro, Sud); Vergleiche"
+ },
+ "grammar": {
+  "topic": "daje2-regioni",
+  "topicTitle": "L’Italia in venti regioni",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 61,
+  "rule": "**Parlare delle regioni**\n**Dove?** Con le regioni si usa di solito **in**: _in Toscana, in Sicilia, in Piemonte_. Con **il Lazio** e **le Marche** si usa la preposizione con l’articolo: _**nel** Lazio, **nelle** Marche_. Con le città si usa **a**: _a Bologna_.\n**Confrontare due regioni**\n| più … di / meno … di | Il Molise è **più** piccolo **della** Puglia. |\n| più / meno + nome + che in | Nel Lazio ci sono **meno** comuni **che in** Piemonte. |\n| la più … | È la regione **più** grande **d’**Italia. |\n**Numeri grandi:** _un milione **di** abitanti_, ma _centomila abitanti_.",
+  "ruleHelp": "**Über die Regionen sprechen**\n**Wo?** Bei Regionen meist **in** (_in Toscana, in Sicilia_). Bei **il Lazio** und **le Marche** steht die Präposition mit Artikel: _**nel** Lazio, **nelle** Marche_. Bei Städten **a** (_a Bologna_).\n**Zwei Regionen vergleichen:** _più/meno … **di**_ vor Nomen (di + Artikel: _della Puglia_), aber _più/meno … **che**_, wenn ein Ausdruck mit Präposition folgt (_che in Piemonte_).\n**Große Zahlen:** _un milione **di** abitanti_, aber _centomila abitanti_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "In quale parte d’Italia è? Metti ogni regione al posto giusto.",
+   "promptHelp": "In welchem Teil Italiens liegt die Region? Ordne jede Region richtig ein.",
+   "explanation": "Il Nord ha otto regioni, il Centro quattro, il Sud sei. Le due isole grandi sono la Sicilia e la Sardegna. Attenzione all’Abruzzo: fa parte del Sud.",
+   "explanationHelp": "Der Norden hat acht Regionen, die Mitte vier, der Süden sechs, dazu die beiden großen Inseln. Achtung: Die Abruzzen gehören zum Süden.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "nord",
+     "label": "il Nord"
+    },
+    {
+     "id": "centro",
+     "label": "il Centro"
+    },
+    {
+     "id": "sud",
+     "label": "il Sud"
+    },
+    {
+     "id": "isole",
+     "label": "le isole"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "la Puglia",
+     "category": "sud"
+    },
+    {
+     "id": "i2",
+     "text": "il Veneto",
+     "category": "nord"
+    },
+    {
+     "id": "i3",
+     "text": "le Marche",
+     "category": "centro"
+    },
+    {
+     "id": "i4",
+     "text": "la Sardegna",
+     "category": "isole"
+    },
+    {
+     "id": "i5",
+     "text": "la Liguria",
+     "category": "nord"
+    },
+    {
+     "id": "i6",
+     "text": "l’Abruzzo",
+     "category": "sud"
+    },
+    {
+     "id": "i7",
+     "text": "la Toscana",
+     "category": "centro"
+    },
+    {
+     "id": "i8",
+     "text": "il Piemonte",
+     "category": "nord"
+    },
+    {
+     "id": "i9",
+     "text": "la Calabria",
+     "category": "sud"
+    },
+    {
+     "id": "i10",
+     "text": "la Sicilia",
+     "category": "isole"
+    },
+    {
+     "id": "i11",
+     "text": "l’Umbria",
+     "category": "centro"
+    },
+    {
+     "id": "i12",
+     "text": "l’Emilia-Romagna",
+     "category": "nord"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Abbina il capoluogo alla sua regione.",
+   "promptHelp": "Ordne den Hauptort seiner Region zu.",
+   "explanation": "Molti capoluoghi sono città famose, per esempio Torino e Bologna. Nel testo trovi il capoluogo tra parentesi, dopo il nome della regione.",
+   "explanationHelp": "Im Text steht der Hauptort in Klammern nach dem Namen der Region.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "Torino",
+     "right": "il Piemonte"
+    },
+    {
+     "id": "p2",
+     "left": "Genova",
+     "right": "la Liguria"
+    },
+    {
+     "id": "p3",
+     "left": "Bologna",
+     "right": "l’Emilia-Romagna"
+    },
+    {
+     "id": "p4",
+     "left": "Ancona",
+     "right": "le Marche"
+    },
+    {
+     "id": "p5",
+     "left": "Perugia",
+     "right": "l’Umbria"
+    },
+    {
+     "id": "p6",
+     "left": "Bari",
+     "right": "la Puglia"
+    },
+    {
+     "id": "p7",
+     "left": "Potenza",
+     "right": "la Basilicata"
+    },
+    {
+     "id": "p8",
+     "left": "Cagliari",
+     "right": "la Sardegna"
+    }
+   ],
+   "distractors": [
+    "la Campania"
+   ]
+  },
+  {
+   "id": "q3",
+   "prompt": "Che cosa significa «Mezzogiorno» in questo testo?",
+   "evidence": "Il Sud e le isole insieme si chiamano anche «Mezzogiorno».",
+   "promptHelp": "Was bedeutet „Mezzogiorno“ in diesem Text?",
+   "explanation": "«Mezzogiorno» può essere anche l’ora (le dodici), ma qui è una parte dell’Italia.",
+   "explanationHelp": "„Mezzogiorno“ kann auch die Uhrzeit (zwölf Uhr mittags) sein, hier ist es ein Teil Italiens.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Le quattro regioni del Centro."
+    },
+    {
+     "id": "o2",
+     "text": "Il Sud insieme alle isole."
+    },
+    {
+     "id": "o3",
+     "text": "Le regioni più vicine alla Svizzera."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q4",
+   "prompt": "Perché l’Abruzzo è un caso particolare?",
+   "evidence": "sulla carta geografica è al centro della penisola, ma per la sua storia, la sua lingua e la sua cultura fa parte dell’Italia meridionale",
+   "promptHelp": "Warum sind die Abruzzen ein Sonderfall?",
+   "explanation": "La geografia dice «centro», la storia, la lingua e la cultura dicono «sud».",
+   "explanationHelp": "Geografisch liegt die Region in der Mitte, Geschichte, Sprache und Kultur verbinden sie mit dem Süden.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché non ha un capoluogo."
+    },
+    {
+     "id": "o2",
+     "text": "Perché è un’isola, ma fa parte del Centro."
+    },
+    {
+     "id": "o3",
+     "text": "Perché geograficamente è al centro, ma fa parte del Sud."
+    }
+   ],
+   "correctOptionId": "o3"
+  }
+ ],
+ "reading": {
+  "title": "Le regioni d’Italia (da Wikipedia, adattato)",
+  "text": "L’Italia ha venti regioni. Ogni regione ha un capoluogo, cioè una città dove c’è il governo della regione. Possiamo dividere l’Italia in tre grandi parti: il Nord, il Centro e il Sud con le isole.\n\n**L’Italia settentrionale (il Nord)** ha otto regioni: la Valle d’Aosta (capoluogo: Aosta), il Piemonte (Torino), la Liguria (Genova), la Lombardia (Milano), il Trentino-Alto Adige (Trento), il Veneto (Venezia), il Friuli-Venezia Giulia (Trieste) e l’Emilia-Romagna (Bologna).\n\n**L’Italia centrale (il Centro)** ha quattro regioni: la Toscana (Firenze), l’Umbria (Perugia), le Marche (Ancona) e il Lazio (Roma).\n\n**L’Italia meridionale (il Sud)** ha sei regioni: l’Abruzzo (L’Aquila), il Molise (Campobasso), la Campania (Napoli), la Puglia (Bari), la Basilicata (Potenza) e la Calabria (Catanzaro).\n\n**L’Italia insulare (le isole)** ha due regioni: la Sicilia (Palermo) e la Sardegna (Cagliari). Il Sud e le isole insieme si chiamano anche «Mezzogiorno».\n\nUn caso particolare è l’Abruzzo: sulla carta geografica è al centro della penisola, ma per la sua storia, la sua lingua e la sua cultura fa parte dell’Italia meridionale.\n\n**Parole utili:** il capoluogo = die Hauptstadt (einer Region oder Provinz) · il governo = die Regierung · settentrionale = nördlich, Nord- · meridionale = südlich, Süd- · insulare = Insel- · il caso particolare = der Sonderfall · la carta geografica = die Landkarte · la penisola = die Halbinsel · fa parte di = gehört zu"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Welche italienischen Regionen kennst du schon – aus dem Urlaub, vom Essen, vom Fußball? Such sie auf einer Karte.",
+   "Was entspricht in Deutschland ungefähr einer regione, was einem comune? Wo passt der Vergleich nicht?"
+  ]
+ }
+}

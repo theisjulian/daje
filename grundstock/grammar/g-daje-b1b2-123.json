@@ -39,15 +39,17 @@
   "topicTitle": "Ripasso: i tempi del passato nel racconto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9305
+  "order": 9305,
+  "rule": "**Ogni tempo ha un compito nel racconto:**\n| imperfetto | sfondo: situazione, descrizione, abitudine | _**Pioveva** e la strada **era** vuota._ |\n| passato prossimo | azione conclusa: che cosa è successo? | _A un certo punto **è arrivato** un taxi._ |\n| trapassato prossimo | un fatto **ancora prima** | _**Avevo perso** l’ultimo autobus._ |\n| condizionale passato | futuro visto dal passato; desiderio non realizzato | _Ha detto che **sarebbe venuto**. **Avrei voluto** aspettare._ |\n**mentre** + imperfetto; durata chiusa (_per due ore_) + passato prossimo.\n**Ausiliare: essere** con i verbi riflessivi, molti verbi di movimento (_andare, uscire, salire, tornare_) e di cambiamento o stato (_nascere, diventare, rimanere, essere_); **avere** con l’oggetto diretto e con molti altri verbi (_camminare, dormire_).\n**Participio:** con essere concorda con il soggetto (_Marta è uscit**a**_); con avere resta in -o, ma concorda con lo, la, li, le (_**l’**ho incontrat**a**_).\nNei testi letterari c’è il **passato remoto** al posto del passato prossimo (_uscì_ = è uscito): basta riconoscerlo.",
+  "ruleHelp": "**Jede Zeit hat ihre Aufgabe:** **imperfetto** = Hintergrund, Beschreibung, Gewohnheit („wie war es?“); **passato prossimo** = abgeschlossene Handlung („was passierte dann?“); **trapassato prossimo** (_avevo / ero_ + Partizip) = war **vorher** schon geschehen (deutsch: „hatte / war …“); **condizionale passato** = Zukunft aus Sicht der Vergangenheit (_ha detto che sarebbe venuto_: er sagte, er würde kommen) oder unerfüllter Wunsch (_avrei voluto_: ich hätte gern …).\n_mentre_ + imperfetto; begrenzte Dauer (_per due ore_) + passato prossimo.\n**Hilfsverb:** _essere_ bei reflexiven Verben, vielen Verben der Bewegung und der Zustandsänderung; **anders als im Deutschen** auch bei _essere_ selbst (_sono stato_), aber _avere_ bei _ho camminato, ho nuotato_.\n**Partizip:** mit _essere_ an das Subjekt angleichen, mit _avere_ nur nach lo, la, li, le.\nDas **passato remoto** (_uscì_) in Erzähltexten musst du nur erkennen."
  },
- "estimatedMinutes": 12,
+ "estimatedMinutes": 10,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "La nostra famiglia [[g1]] (usare) un gruppo di messaggi per organizzare pranzi e visite. All’inizio [[g2]] (sembrare) comodo, poi sono aumentate le fotografie e le battute. Mia zia [[g3]] (cercare) l’orario di un appuntamento e non [[g4]] (riuscire) a trovarlo. Un giorno [[g5]] (scrivere): «Potete mandarmi soltanto l’informazione che serve?».\nNessuno [[g6]] (volere) escluderla. Mio cugino [[g7]] (proporre) un secondo gruppo per gli avvisi pratici. Gli abbiamo risposto che forse bastava usare un titolo chiaro. La nonna [[g8]] (spiegare) che leggeva i messaggi una volta al giorno, non continuamente. Le [[g9]] (chiedere, noi) quale sistema preferisse e lei [[g10]] (scegliere) una telefonata per gli accordi urgenti.\nDopo quella discussione abbiamo cambiato poche cose. Ogni avviso comincia con una data; le risposte importanti vengono ripetute in un messaggio conclusivo. Chi organizza qualcosa lo [[g11]] (comunicare) anche a chi non usa il gruppo. Le fotografie rimangono, ma prima di condividere immagini di altre persone chiediamo se [[g12]] (essere, presente) d’accordo.\nIl sistema non funziona sempre. A volte qualcuno dimentica il titolo o risponde a una domanda vecchia. Tuttavia discutiamo meno, perché sappiamo che una mancata risposta non significa automaticamente disinteresse. Un gruppo digitale è utile quando tiene conto delle abitudini reali delle persone. Non deve obbligarle tutte a essere presenti nello stesso modo e nello stesso momento.",
+   "prompt": "Troppi messaggi in famiglia: completa il testo con i verbi tra parentesi. Scegli tra imperfetto e passato prossimo.",
+   "text": "La nostra famiglia [[g1]] (usare) un gruppo di messaggi per organizzare pranzi e visite. All’inizio [[g2]] (sembrare) comodo, poi [[g13]] (aumentare) le fotografie e le battute. Mia zia [[g3]] (cercare) l’orario di un appuntamento e non [[g4]] (riuscire) a trovarlo. Un giorno [[g5]] (scrivere): «Potete mandarmi soltanto l’informazione che serve?».\nNessuno [[g6]] (volere) escluderla. Mio cugino [[g7]] (proporre) un secondo gruppo per gli avvisi pratici. Noi gli [[g14]] (rispondere) che forse [[g15]] (bastare) usare un titolo chiaro.",
    "gaps": [
     {
      "id": "g1",
@@ -60,6 +62,12 @@
      "id": "g2",
      "acceptedAnswers": [
       "sembrava"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "sono aumentate"
      ]
     },
     {
@@ -93,38 +101,22 @@
      ]
     },
     {
-     "id": "g8",
+     "id": "g14",
      "acceptedAnswers": [
-      "ha spiegato"
+      "abbiamo risposto"
      ]
     },
     {
-     "id": "g9",
+     "id": "g15",
      "acceptedAnswers": [
-      "abbiamo chiesto"
-     ]
-    },
-    {
-     "id": "g10",
-     "acceptedAnswers": [
-      "ha scelto"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "comunica"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "sono",
-      "siano"
+      "bastava",
+      "sarebbe bastato"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+   "promptHelp": "Zu viele Nachrichten in der Familie: Ergänze den Text mit den Verben in Klammern. Wähle zwischen imperfetto und passato prossimo.",
+   "explanation": "Imperfetto per la situazione: «usava», «sembrava», «cercava», «non riusciva», «voleva». Passato prossimo per i fatti che cambiano la situazione: «sono aumentate» (soggetto: le fotografie e le battute), «ha scritto», «ha proposto», «abbiamo risposto». Va bene anche «usa», se la famiglia usa ancora il gruppo, e «sarebbe bastato».",
+   "explanationHelp": "Imperfetto für die Situation, passato prossimo für die Ereignisse, die etwas verändern (sono aumentate richtet sich nach le fotografie e le battute). Auch „usa“ passt, wenn die Familie die Gruppe noch nutzt, ebenso „sarebbe bastato“."
   }
  ]
 }

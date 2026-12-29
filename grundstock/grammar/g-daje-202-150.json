@@ -47,7 +47,7 @@
    "id": "q1a",
    "type": "gap_fill",
    "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Attenzione: non tutte le forme sono all’imperfetto. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente). (parte 1/2)",
-   "text": "sono tornata → [[g1]]\nho attraversato → [[g2]]\nera → [[g3]]\nprevedeva → [[g4]]\nEravamo → [[g5]]\nconoscevano → [[g6]]\ncontrollavamo → [[g7]]\nriempivamo → [[g8]]\nPartivamo → [[g9]]\nfermavamo → [[g10]]",
+   "text": "sono tornata → [[g1]]\nho attraversato → [[g2]]\nera → [[g3]]\nprevedeva → [[g4]]\nriempivamo → [[g8]]\nfermavamo → [[g10]]",
    "gaps": [
     {
      "id": "g1",
@@ -102,45 +102,6 @@
      ]
     },
     {
-     "id": "g5",
-     "acceptedAnswers": [
-      "essere; imperfetto",
-      "essere, imperfetto",
-      "essere imperfetto",
-      "essere - imperfetto",
-      "essere: imperfetto",
-      "essere;imperfetto",
-      "essere,imperfetto",
-      "essere / imperfetto"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "conoscere; imperfetto",
-      "conoscere, imperfetto",
-      "conoscere imperfetto",
-      "conoscere - imperfetto",
-      "conoscere: imperfetto",
-      "conoscere;imperfetto",
-      "conoscere,imperfetto",
-      "conoscere / imperfetto"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "controllare; imperfetto",
-      "controllare, imperfetto",
-      "controllare imperfetto",
-      "controllare - imperfetto",
-      "controllare: imperfetto",
-      "controllare;imperfetto",
-      "controllare,imperfetto",
-      "controllare / imperfetto"
-     ]
-    },
-    {
      "id": "g8",
      "acceptedAnswers": [
       "riempire; imperfetto",
@@ -151,19 +112,6 @@
       "riempire;imperfetto",
       "riempire,imperfetto",
       "riempire / imperfetto"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "partire; imperfetto",
-      "partire, imperfetto",
-      "partire imperfetto",
-      "partire - imperfetto",
-      "partire: imperfetto",
-      "partire;imperfetto",
-      "partire,imperfetto",
-      "partire / imperfetto"
      ]
     },
     {
@@ -197,34 +145,8 @@
    "type": "gap_fill",
    "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Attenzione: non tutte le forme sono all’imperfetto. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente). (parte 2/2)",
    "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achtung: Nicht alle Formen stehen im imperfetto. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente). (Teil 2/2)",
-   "text": "avevo → [[g1]]\naspettavano → [[g2]]\nsentivo → [[g3]]\ncompravamo → [[g4]]\nsiamo rimasti → [[g5]]\nè arrivata → [[g6]]\nabbiamo preso → [[g7]]\nabbiamo percorso → [[g8]]\npiace → [[g9]]\nfaremo → [[g10]]",
+   "text": "sentivo → [[g3]]\nsiamo rimasti → [[g5]]\nè arrivata → [[g6]]\nabbiamo percorso → [[g8]]\npiace → [[g9]]\nfaremo → [[g10]]",
    "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "avere; imperfetto",
-      "avere, imperfetto",
-      "avere imperfetto",
-      "avere - imperfetto",
-      "avere: imperfetto",
-      "avere;imperfetto",
-      "avere,imperfetto",
-      "avere / imperfetto"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "aspettare; imperfetto",
-      "aspettare, imperfetto",
-      "aspettare imperfetto",
-      "aspettare - imperfetto",
-      "aspettare: imperfetto",
-      "aspettare;imperfetto",
-      "aspettare,imperfetto",
-      "aspettare / imperfetto"
-     ]
-    },
     {
      "id": "g3",
      "acceptedAnswers": [
@@ -244,19 +166,6 @@
       "sentirsi;imperfetto",
       "sentirsi,imperfetto",
       "sentirsi / imperfetto"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "comprare; imperfetto",
-      "comprare, imperfetto",
-      "comprare imperfetto",
-      "comprare - imperfetto",
-      "comprare: imperfetto",
-      "comprare;imperfetto",
-      "comprare,imperfetto",
-      "comprare / imperfetto"
      ]
     },
     {
@@ -283,19 +192,6 @@
       "arrivare;passato prossimo",
       "arrivare,passato prossimo",
       "arrivare / passato prossimo"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "prendere; passato prossimo",
-      "prendere, passato prossimo",
-      "prendere passato prossimo",
-      "prendere - passato prossimo",
-      "prendere: passato prossimo",
-      "prendere;passato prossimo",
-      "prendere,passato prossimo",
-      "prendere / passato prossimo"
      ]
     },
     {

@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "own",
   "cefr": "A1",
@@ -40,13 +40,14 @@
   "topicTitle": "L’articolo determinativo singolare (il, lo, la, l’)",
   "difficulty": "leicht",
   "origin": "own",
-  "order": 1055
+  "order": 1055,
+  "kern": false
  },
  "questions": [
   {
    "id": "q1a",
    "type": "categorize",
-   "prompt": "Scegli l’articolo determinativo giusto per ogni nome. (parte 1/3)",
+   "prompt": "Scegli l’articolo determinativo giusto per ogni nome. (parte 1/2)",
    "categories": [
     {
      "id": "c1",
@@ -119,13 +120,13 @@
      "category": "c3"
     }
    ],
-   "promptHelp": "Wähle für jedes Nomen den richtigen bestimmten Artikel. (Teil 1/3)"
+   "promptHelp": "Wähle für jedes Nomen den richtigen bestimmten Artikel. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "categorize",
-   "prompt": "Scegli l’articolo determinativo giusto per ogni nome. (parte 2/3)",
-   "promptHelp": "Wähle für jedes Nomen den richtigen bestimmten Artikel. (Teil 2/3)",
+   "prompt": "Scegli l’articolo determinativo giusto per ogni nome. (parte 2/2)",
+   "promptHelp": "Wähle für jedes Nomen den richtigen bestimmten Artikel. (Teil 2/2)",
    "categories": [
     {
      "id": "c1",
@@ -200,68 +201,6 @@
      "id": "i12",
      "text": "coltello",
      "category": "c1"
-    }
-   ]
-  },
-  {
-   "id": "q1c",
-   "type": "categorize",
-   "prompt": "Scegli l’articolo determinativo giusto per ogni nome. (parte 3/3)",
-   "promptHelp": "Wähle für jedes Nomen den richtigen bestimmten Artikel. (Teil 3/3)",
-   "categories": [
-    {
-     "id": "c1",
-     "label": "i"
-    },
-    {
-     "id": "c2",
-     "label": "gli"
-    },
-    {
-     "id": "c3",
-     "label": "le"
-    }
-   ],
-   "items": [
-    {
-     "id": "i1",
-     "text": "asciugamani",
-     "category": "c2"
-    },
-    {
-     "id": "i2",
-     "text": "scaffali",
-     "category": "c2"
-    },
-    {
-     "id": "i3",
-     "text": "piatti",
-     "category": "c1"
-    },
-    {
-     "id": "i4",
-     "text": "bicchieri",
-     "category": "c1"
-    },
-    {
-     "id": "i5",
-     "text": "cucchiai",
-     "category": "c1"
-    },
-    {
-     "id": "i6",
-     "text": "lenzuola",
-     "category": "c3"
-    },
-    {
-     "id": "i7",
-     "text": "cassetti",
-     "category": "c1"
-    },
-    {
-     "id": "i8",
-     "text": "posate",
-     "category": "c3"
     }
    ]
   }

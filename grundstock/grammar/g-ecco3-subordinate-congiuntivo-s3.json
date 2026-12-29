@@ -50,7 +50,7 @@
    "prompt": "Correggi i dieci errori (modo del verbo o infinito).",
    "promptHelp": "Korrigiere die zehn Fehler (Modus des Verbs oder Infinitiv).",
    "type": "error_correction",
-   "text": "Benché [[g1]] freddo, mangiamo in giardino.\nAnche se [[g2]] stanco, Luca va alla festa.\nTi scrivo l’indirizzo affinché Marta [[g3]] la casa.\nPrima [[g4]], salutiamo i nonni.\nDopo che [[g5]] finito i compiti, Sara esce con le amiche.\nVengo anch’io, a meno che non [[g6]] studiare.\nSebbene i nonni [[g7]] lontano, li vediamo a ogni festa.\nEsco piano piano, senza [[g8]] rumore.\nResto a casa perché [[g9]] il raffreddore.\nPuoi usare la mia bici purché tu [[g10]] attento.",
+   "text": "Benché [[g1]] freddo, mangiamo in giardino.\nAnche se [[g2]] stanco, Luca va alla festa.\nScrivo l’indirizzo a Marta affinché [[g3]] subito la casa.\nPrima [[g4]], salutiamo i nonni.\nDopo che [[g5]] finito i compiti, Sara esce con le amiche.\nVengo anch’io, a meno che non [[g6]] studiare.\nSebbene i nonni [[g7]] lontano, li vediamo a ogni festa.\nEsco piano piano, senza [[g8]] rumore.\nResto a casa perché [[g9]] il raffreddore.\nPuoi usare la mia bici purché tu [[g10]] attento.",
    "errors": [
     {
      "id": "g1",

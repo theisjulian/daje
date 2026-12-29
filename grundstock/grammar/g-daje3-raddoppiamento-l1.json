@@ -1,0 +1,134 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-raddoppiamento-l1",
+ "title": "Si allunga o no?",
+ "language": "it",
+ "level": "B1",
+ "description": "A casa, davvero, soprattutto: il raddoppiamento fonosintattico · Si allunga o no? · livello facile.",
+ "topics": [
+  "A casa, davvero, soprattutto: il raddoppiamento fonosintattico",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Terzo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · wortübergreifende Aussprachephänomene (z. B. raddoppiamento fonosintattico)"
+ },
+ "grammar": {
+  "topic": "daje3-raddoppiamento",
+  "topicTitle": "A casa, davvero, soprattutto: il raddoppiamento fonosintattico",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 23,
+  "rule": "Dopo alcune parole la **consonante iniziale** della parola seguente si pronuncia **più lunga**, come una doppia. Si scrive _a casa_, ma si sente «ac**c**asa».\n**Quando?** Nella pronuncia standard, per esempio:\n- dopo molti **monosillabi**: **a, e, è, ho, ha, fa, che, tra, più …** → _è vero_ «èv**v**ero», _ho visto_ «ov**v**isto»\n- dopo le parole con l’**accento sull’ultima vocale** → _città bella_ «cittàb**b**ella», _farò tutto_ «faròt**t**utto»\n**Quando no?** Dopo gli **articoli** (_la casa_), dopo **mi, ti, lo, la, ne …** (_lo vedo_) e dopo **di** (_di Napoli_). E mai se la parola seguente comincia con una **vocale**.\n**Dove si sente?** In Toscana, a Roma e al Sud (con differenze da regione a regione), a teatro e nella dizione degli attori. Al **Nord** di solito non si sente. Non è un errore: è una differenza regionale.\n**E nella scrittura?** Di solito non si vede. Ma quando due parole sono diventate **una parola sola**, la doppia si scrive: _sopra + tutto → soprat**t**utto, da + vero → dav**v**ero, da’ + mi → dam**m**i_.",
+  "ruleHelp": "Nach bestimmten Wörtern wird der **Anfangskonsonant** des nächsten Wortes **länger** gesprochen, wie ein Doppelkonsonant: _a casa_ klingt wie „accasa“. Das nennt man **raddoppiamento fonosintattico** (Konsonantendehnung über die Wortgrenze hinweg).\n**Wann?** In der Standardaussprache zum Beispiel nach vielen einsilbigen Wörtern (a, e, è, ho, ha, fa, che, tra, più …) und nach Wörtern mit **Akzent auf dem letzten Vokal** (città, perché, farò).\n**Wann nicht?** Nach Artikeln, nach unbetonten Pronomen (mi, ti, lo, la, ne …) und nach _di_. Beginnt das nächste Wort mit einem Vokal, gibt es nichts zu verlängern.\n**Wo?** In der Toskana, in Rom und im Süden (mit regionalen Unterschieden), im Theater und bei geschulten Sprechern. Im **Norden** hört man es meistens nicht. Beides ist in Ordnung: Du musst es nicht nachmachen, aber es hilft dir beim Hören.\n**In der Schrift** sieht man es nur, wenn zwei Wörter zu **einem** verschmolzen sind: _soprattutto_ (vor allem), _davvero_ (wirklich), _dammi_ (gib mir)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Nella pronuncia standard la consonante iniziale della seconda parola si allunga?",
+   "promptHelp": "Wird in der Standardaussprache der Anfangskonsonant des zweiten Wortes länger?",
+   "explanation": "Allungano la consonante a, è, ho, più, tra e le parole con l’accento finale (caffè, perché). Non la allungano mi, ti, di e gli articoli la, una.",
+   "explanationHelp": "Verlängernd wirken a, è, ho, più, tra und Wörter mit Akzent am Ende (caffè, perché). Nicht verlängernd: mi, ti, di und die Artikel la, una.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "s",
+     "label": "sì, si allunga"
+    },
+    {
+     "id": "n",
+     "label": "no"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "tra poco",
+     "category": "s"
+    },
+    {
+     "id": "i2",
+     "text": "la torta",
+     "category": "n"
+    },
+    {
+     "id": "i3",
+     "text": "è tardi",
+     "category": "s"
+    },
+    {
+     "id": "i4",
+     "text": "ti vedo",
+     "category": "n"
+    },
+    {
+     "id": "i5",
+     "text": "più forte",
+     "category": "s"
+    },
+    {
+     "id": "i6",
+     "text": "mi piace",
+     "category": "n"
+    },
+    {
+     "id": "i7",
+     "text": "ho fame",
+     "category": "s"
+    },
+    {
+     "id": "i8",
+     "text": "a Roma",
+     "category": "s"
+    },
+    {
+     "id": "i9",
+     "text": "caffè nero",
+     "category": "s"
+    },
+    {
+     "id": "i10",
+     "text": "una parola",
+     "category": "n"
+    },
+    {
+     "id": "i11",
+     "text": "di sera",
+     "category": "n"
+    },
+    {
+     "id": "i12",
+     "text": "perché no?",
+     "category": "s"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Auch im Deutschen verschmelzen Wörter beim Sprechen: „haste“, „isses“, „zum“. Was schreibt man, was hört man nur?",
+   "Sprecht _a casa_ einmal „nördlich“ (kurzes c) und einmal „römisch“ (langes c). Hört ihr den Unterschied zu _la casa_?"
+  ]
+ }
+}

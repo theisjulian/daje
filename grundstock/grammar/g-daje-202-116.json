@@ -48,7 +48,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Ciao Rocco,\nsono uscita prima del previsto perché mi hanno chiamata dalla scuola. Ti lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: [[g1]] (prendere + li) e [[g2]] (mettere + li) vicino alla parete, ma [[g3]] (non appendere + li) ancora. La colla è nell’armadio; [[g4]] (usare + la) soltanto sui fogli di prova. Ho comprato nuove forbici: le trovi nella scatola blu. [[g5]] (controllare + le) prima di distribuirle. Se arriva Emma, [[g6]] (dire + le) che il suo gruppo lavora vicino alla finestra. Ho già telefonato a suo padre e gli ho spiegato l’orario.\nPer favore, [[g7]] (preparare) i tavoli e [[g8]] (lasciare) libero il passaggio. [[g9]] (non spostare) la pianta: ieri l’ho sistemata lì perché riceve più luce. I libri li ho messi sullo scaffale; [[g10]] (scegliere) quelli con le immagini grandi e [[g11]] (portare + li) al gruppo. Se qualcuno ti chiede un foglio, [[g12]] (dare + gli) quelli nel primo cassetto. [[g13]] (ricordarsi) di fare una pausa e [[g14]] (non preoccuparsi) se non finite tutto. Mi interessa la partecipazione di tutti. [[g15]] (scrivere + mi) soltanto se c’è un problema urgente; altrimenti ci sentiamo quando torno. Alla fine [[g16]] (raccogliere) gli strumenti, contali e riponili nella scatola. Chiudi le finestre, spegni le luci e lascia la chiave alla reception.\nGrazie per il tuo aiuto,\nSilvia",
+   "text": "Ciao Rocco,\nsono uscita prima del previsto perché mi hanno chiamata dalla scuola. Ti lascio alcune indicazioni per il laboratorio di oggi. I cartelloni sono sul tavolo: [[g1]] (prendere + li) e [[g2]] (mettere + li) vicino alla parete, ma [[g3]] (non appendere + li) ancora. La colla è nell’armadio; [[g4]] (usare + la) soltanto sui fogli di prova. Se arriva Emma, [[g6]] (dire + le) che il suo gruppo lavora vicino alla finestra.\nPer favore, [[g7]] (preparare) i tavoli. [[g9]] (non spostare) la pianta: lì riceve più luce. I libri sono sullo scaffale; [[g10]] (scegliere) quelli con le immagini grandi e [[g11]] (portare + li) al gruppo. Se qualcuno ti chiede un foglio, [[g12]] (dare + gli) uno di quelli nel primo cassetto. [[g14]] (non preoccuparsi) se non finite tutto. [[g15]] (scrivere + mi) soltanto se c’è un problema urgente. Alla fine [[g16]] (raccogliere) gli strumenti e chiudi le finestre.\nGrazie per il tuo aiuto,\nSilvia",
    "gaps": [
     {
      "id": "g1",
@@ -76,12 +76,6 @@
      ]
     },
     {
-     "id": "g5",
-     "acceptedAnswers": [
-      "Controllale"
-     ]
-    },
-    {
      "id": "g6",
      "acceptedAnswers": [
       "dille"
@@ -91,12 +85,6 @@
      "id": "g7",
      "acceptedAnswers": [
       "prepara"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "lascia"
      ]
     },
     {
@@ -124,16 +112,10 @@
      ]
     },
     {
-     "id": "g13",
-     "acceptedAnswers": [
-      "Ricordati"
-     ]
-    },
-    {
      "id": "g14",
      "acceptedAnswers": [
-      "non preoccuparti",
-      "non ti preoccupare"
+      "Non preoccuparti",
+      "Non ti preoccupare"
      ]
     },
     {

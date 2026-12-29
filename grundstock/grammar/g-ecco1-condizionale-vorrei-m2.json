@@ -103,7 +103,11 @@
      "start": "Mi dica l’ora! (Lei)",
      "acceptedAnswers": [
       "Potrebbe dirmi l’ora",
-      "Mi potrebbe dire l’ora"
+      "Mi potrebbe dire l’ora",
+      "Potrebbe dirmi che ore sono",
+      "Mi potrebbe dire che ore sono",
+      "Potrebbe dirmi che ora è",
+      "Mi potrebbe dire che ora è"
      ],
      "modelAnswer": "Potrebbe dirmi l’ora?",
      "reject": [

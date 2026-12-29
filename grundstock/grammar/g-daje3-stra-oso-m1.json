@@ -1,0 +1,107 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-stra-oso-m1",
+ "title": "Una settimana in montagna",
+ "language": "it",
+ "level": "B1",
+ "description": "Strapieno, famoso: parole con stra- e -oso · Una settimana in montagna · livello medio.",
+ "topics": [
+  "Strapieno, famoso: parole con stra- e -oso",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Terzo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 9,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · gängige Wortbildungsmuster (z. B. stra-, -oso)"
+ },
+ "grammar": {
+  "topic": "daje3-stra-oso",
+  "topicTitle": "Strapieno, famoso: parole con stra- e -oso",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 22,
+  "rule": "**stra-** all’inizio = **molto, moltissimo** oppure **troppo**. Si usa soprattutto nella lingua parlata.\n| aggettivo | pieno → **stra**pieno | _Il teatro era **strapieno**._ (= pienissimo) |\n| verbo | perdere → **stra**perdere | _Abbiamo **straperso**: 0 a 6!_ (= perso nettamente) |\nCon stra- non ci vuole _molto_, e non tutti gli aggettivi lo prendono: _un tema **molto** interessante_.\n**-oso / -osa** alla fine: nome → **aggettivo**. Vuol dire **«pieno di, con, che ha …»**.\n| fama → fam**oso** | coraggio → coraggi**oso** | invidia → invidi**oso** |\nSi toglie la vocale finale del nome e si aggiunge **-oso, -osa, -osi, -ose**: l’aggettivo concorda con il nome (_due ragazze **coraggiose**_).\n**Attenzione:** _straniero, strada, strano_ non hanno il prefisso stra- = «molto»; _riposo_ e _sposo_ sono nomi, non aggettivi in -oso.",
+  "ruleHelp": "**stra-** verstärkt: „sehr, extrem“ oder „zu sehr, übermäßig“ – vor allem in der gesprochenen Sprache. _strapieno_ = rappelvoll, _straperdere_ = haushoch verlieren. Kein _molto_ dazu, und nicht jedes Adjektiv nimmt stra-.\n**-oso / -osa** macht aus einem Nomen ein **Adjektiv** („voll von, mit …“), im Deutschen oft **-ig, -lich, -voll, -reich**: _fama → famoso_ (berühmt), _coraggio → coraggioso_ (mutig), _invidia → invidioso_ (neidisch). Endvokal des Nomens weglassen, Suffix anhängen, an das Bezugswort angleichen.\n**Achtung:** In _straniero_ (Ausländer, fremd), _strada_ (Straße), _strano_ (seltsam) steckt nicht das verstärkende stra-; _riposo_ (Ruhe) und _sposo_ (Bräutigam) sind Nomen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Completa con l’aggettivo in -oso formato dal nome tra parentesi. Attenzione alla concordanza!",
+   "promptHelp": "Ergänze das Adjektiv auf -oso, das zum Nomen in Klammern gehört. Achte auf die Angleichung!",
+   "explanation": "Si toglie la vocale finale del nome: nuvol-a → nuvoloso, mister-o → misterioso (con i!), spazi-o → spaziosa. Poi la concordanza: i sentieri fangosi, la via pericolosa.",
+   "explanationHelp": "Endvokal weglassen: nuvol-a → nuvoloso, spazi-o → spaziosa; bei mistero kommt ein i dazu: misterioso. Dann angleichen: i sentieri fangosi, la via pericolosa.",
+   "type": "gap_fill",
+   "text": "La mattina il cielo era spesso (nuvola) [[g1]], ma il pomeriggio usciva il sole.\nLa nostra camera in albergo era luminosa e (spazio) [[g2]].\nPurtroppo i vicini di camera erano (rumore) [[g3]] e abbiamo dormito poco.\nI piatti del rifugio, invece, erano semplici e (gusto) [[g4]].\nDopo la pioggia i sentieri erano (fango) [[g5]]: che scarpe sporche!\nUna notte abbiamo sentito nel bosco un suono (mistero) [[g6]].\nLa guida ci ha detto di non prendere la via più breve, perché era troppo (pericolo) [[g7]].\nMia madre, sempre un po’ (ansia) [[g8]], telefonava ogni sera.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "nuvoloso"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "spaziosa"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "rumorosi"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "gustosi"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "fangosi"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "misterioso"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "pericolosa"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "ansiosa"
+     ]
+    }
+   ]
+  }
+ ]
+}

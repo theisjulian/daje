@@ -50,7 +50,7 @@
    "prompt": "Scegli la quantità giusta.",
    "promptHelp": "Wähle die passende Menge.",
    "type": "gap_choice",
-   "text": "Vorrei un [[g1]] di latte.\nMi dà due [[g2]] di prosciutto?\nPrendo un [[g3]] di mele.\nUna [[g4]] di acqua minerale, per favore.\nCompro un [[g5]] di spaghetti.\nMi dà una [[g6]] di torta?\nCi vuole un [[g7]] di basilico.\nVorrei mezzo [[g8]] di pane.",
+   "text": "Vorrei un [[g1]] di latte.\nMi dà due [[g2]] di prosciutto?\nPrendo un [[g3]] di mele.\nUna [[g4]] d’acqua minerale, per favore.\nCompro un [[g5]] di spaghetti.\nMi dà una [[g6]] di torta?\nCi vuole un [[g7]] di basilico.\nVorrei mezzo [[g8]] di pane.",
    "gaps": [
     {
      "id": "g1",

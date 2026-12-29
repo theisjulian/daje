@@ -39,15 +39,17 @@
   "topicTitle": "Forme del congiuntivo e del condizionale",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9600
+  "order": 9600,
+  "rule": "**Congiuntivo presente** – dopo _penso che, spero che, voglio che, è meglio che_:\n| -are → **-i** | parli, parli, parli, parliamo, parliate, parlino |\n| -ere, -ire → **-a** | prenda, prenda, prenda, prendiamo, prendiate, prendano |\n| irregolari | essere: **sia** · avere: **abbia** · andare: **vada** · fare: **faccia** · dire: **dica** · venire: **venga** · potere: **possa** · capire: **capisca** · volere: **voglia** |\n**Congiuntivo imperfetto** – dopo _pensavo che, speravo che, vorrei che_ e dopo **se** (ipotesi):\n| parlare | parla**ssi**, parla**ssi**, parla**sse**, parla**ssimo**, parla**ste**, parla**ssero** |\n| irregolari | essere: **fossi** · fare: **facessi** · dire: **dicessi** |\n**Condizionale presente** – desiderio, consiglio, conseguenza: tema del futuro + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**: _parl**e**rei, **sar**ei, **avr**ei, **potr**ei, **vorr**ei, **verr**ei_.\n_**Se avessi** tempo, **verrei**._ Mai il condizionale subito dopo il **se** dell’ipotesi!\n**Analizzare una forma:** infinito, modo, tempo, persona. _parli_ può essere indicativo (tu) o congiuntivo (io, tu, lui/lei): decide la frase.",
+  "ruleHelp": "**Congiuntivo presente** nach Meinung, Wunsch, Wille, Notwendigkeit (_penso che, spero che, voglio che_): die Vokale „tauschen“: -are → **-i**, -ere/-ire → **-a**. Die drei Singularformen sind gleich, deshalb nennt man oft das Subjekt.\n**Congiuntivo imperfetto:** Einleitung in der Vergangenheit (_pensavo che_) oder im condizionale (_vorrei che_) und nach **se** im irrealen Satz.\n**Condizionale:** Futurstamm + **-ei, -esti, -ebbe …** = „würde / könnte / hätte“. Verwechsle nicht _parleremo_ (Futur) und _parleremmo_ (condizionale).\n_Se avessi tempo, verrei_ = Wenn ich Zeit hätte, würde ich kommen. **Nach se steht hier kein condizionale**, auch wenn man auf Deutsch „wenn ich … würde“ sagt.\n**Formen bestimmen:** Infinitiv, Modus, Zeit, Person. _parli_ kann Indikativ (tu) oder congiuntivo (io, tu, lui/lei) sein; der Satz entscheidet."
  },
- "estimatedMinutes": 36,
+ "estimatedMinutes": 8,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa le forme richieste. Persona, modo e tempo sono indicati.",
-   "text": "1. essere — congiuntivo imperfetto — io → [[g1]]\n2. essere — congiuntivo imperfetto — tu → [[g2]]\n3. essere — congiuntivo imperfetto — lui/lei → [[g3]]\n4. essere — congiuntivo imperfetto — noi → [[g4]]\n5. essere — congiuntivo imperfetto — voi → [[g5]]\n6. essere — congiuntivo imperfetto — loro → [[g6]]\n7. avere — congiuntivo imperfetto — io → [[g7]]\n8. avere — congiuntivo imperfetto — tu → [[g8]]\n9. avere — congiuntivo imperfetto — lui/lei → [[g9]]\n10. avere — congiuntivo imperfetto — noi → [[g10]]\n11. avere — congiuntivo imperfetto — voi → [[g11]]\n12. avere — congiuntivo imperfetto — loro → [[g12]]\n13. parlare — congiuntivo imperfetto — io → [[g13]]\n14. parlare — congiuntivo imperfetto — tu → [[g14]]\n15. parlare — congiuntivo imperfetto — lui/lei → [[g15]]\n16. parlare — congiuntivo imperfetto — noi → [[g16]]\n17. parlare — congiuntivo imperfetto — voi → [[g17]]\n18. parlare — congiuntivo imperfetto — loro → [[g18]]\n19. ricevere — congiuntivo imperfetto — io → [[g19]]\n20. ricevere — congiuntivo imperfetto — tu → [[g20]]\n21. ricevere — congiuntivo imperfetto — lui/lei → [[g21]]\n22. ricevere — congiuntivo imperfetto — noi → [[g22]]\n23. ricevere — congiuntivo imperfetto — voi → [[g23]]\n24. ricevere — congiuntivo imperfetto — loro → [[g24]]\n25. dormire — congiuntivo imperfetto — io → [[g25]]\n26. dormire — congiuntivo imperfetto — tu → [[g26]]\n27. dormire — congiuntivo imperfetto — lui/lei → [[g27]]\n28. dormire — congiuntivo imperfetto — noi → [[g28]]\n29. dormire — congiuntivo imperfetto — voi → [[g29]]\n30. dormire — congiuntivo imperfetto — loro → [[g30]]",
+   "prompt": "Completa le frasi con il congiuntivo imperfetto del verbo tra parentesi.",
+   "text": "1. Se (essere, io) [[g1]] in te, parlerei con la prof.\n2. Pensavo che Giulia (essere) [[g3]] malata.\n3. Speravo che voi (essere) [[g5]] d’accordo.\n4. Credevo che i negozi (essere) [[g6]] ancora aperti.\n5. Non pensavo che tu (avere) [[g8]] già il biglietto.\n6. Se (avere, noi) [[g10]] più tempo, visiteremmo anche Siena.\n7. Vorrei che Marco (parlare) [[g15]] un po’ più piano.\n8. Sarebbe bello che voi (parlare) [[g17]] solo italiano durante lo scambio.\n9. Se (ricevere, io) [[g19]] un invito, accetterei subito.\n10. Era importante che tutti gli ospiti (ricevere) [[g24]] il programma.\n11. La luce era spenta: pensavo che tu (dormire) [[g26]].\n12. Se (dormire, noi) [[g28]] di più, saremmo meno stanchi.",
    "gaps": [
     {
      "id": "g1",
@@ -56,21 +58,9 @@
      ]
     },
     {
-     "id": "g2",
-     "acceptedAnswers": [
-      "fossi"
-     ]
-    },
-    {
      "id": "g3",
      "acceptedAnswers": [
       "fosse"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "fossimo"
      ]
     },
     {
@@ -86,21 +76,9 @@
      ]
     },
     {
-     "id": "g7",
-     "acceptedAnswers": [
-      "avessi"
-     ]
-    },
-    {
      "id": "g8",
      "acceptedAnswers": [
       "avessi"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "avesse"
      ]
     },
     {
@@ -110,39 +88,9 @@
      ]
     },
     {
-     "id": "g11",
-     "acceptedAnswers": [
-      "aveste"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "avessero"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "parlassi"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "parlassi"
-     ]
-    },
-    {
      "id": "g15",
      "acceptedAnswers": [
       "parlasse"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "parlassimo"
      ]
     },
     {
@@ -152,39 +100,9 @@
      ]
     },
     {
-     "id": "g18",
-     "acceptedAnswers": [
-      "parlassero"
-     ]
-    },
-    {
      "id": "g19",
      "acceptedAnswers": [
       "ricevessi"
-     ]
-    },
-    {
-     "id": "g20",
-     "acceptedAnswers": [
-      "ricevessi"
-     ]
-    },
-    {
-     "id": "g21",
-     "acceptedAnswers": [
-      "ricevesse"
-     ]
-    },
-    {
-     "id": "g22",
-     "acceptedAnswers": [
-      "ricevessimo"
-     ]
-    },
-    {
-     "id": "g23",
-     "acceptedAnswers": [
-      "riceveste"
      ]
     },
     {
@@ -194,21 +112,9 @@
      ]
     },
     {
-     "id": "g25",
-     "acceptedAnswers": [
-      "dormissi"
-     ]
-    },
-    {
      "id": "g26",
      "acceptedAnswers": [
       "dormissi"
-     ]
-    },
-    {
-     "id": "g27",
-     "acceptedAnswers": [
-      "dormisse"
      ]
     },
     {
@@ -216,66 +122,9 @@
      "acceptedAnswers": [
       "dormissimo"
      ]
-    },
-    {
-     "id": "g29",
-     "acceptedAnswers": [
-      "dormiste"
-     ]
-    },
-    {
-     "id": "g30",
-     "acceptedAnswers": [
-      "dormissero"
-     ]
     }
    ],
-   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit sind angegeben."
-  },
-  {
-   "id": "q2",
-   "type": "gap_fill",
-   "prompt": "Completa le forme richieste. Persona, modo e tempo sono indicati.",
-   "text": "31. venire — congiuntivo imperfetto — io → [[g1]]\n32. venire — congiuntivo imperfetto — tu → [[g2]]\n33. venire — congiuntivo imperfetto — lui/lei → [[g3]]\n34. venire — congiuntivo imperfetto — noi → [[g4]]\n35. venire — congiuntivo imperfetto — voi → [[g5]]\n36. venire — congiuntivo imperfetto — loro → [[g6]]",
-   "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "venissi"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "venissi"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "venisse"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "venissimo"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "veniste"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "venissero"
-     ]
-    }
-   ],
-   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit sind angegeben."
+   "promptHelp": "Ergänze die Sätze mit dem congiuntivo imperfetto des Verbs in Klammern."
   }
  ]
 }

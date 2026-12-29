@@ -135,43 +135,43 @@
    ],
    "items": [
     {
+     "id": "i5",
+     "text": "visitatori distribuiti in più zone della città",
+     "category": "s"
+    },
+    {
      "id": "i1",
-     "text": "Vecchi edifici diventano alberghi e B&B.",
+     "text": "vecchi edifici trasformati in alberghi e B&B",
+     "category": "c"
+    },
+    {
+     "id": "i7",
+     "text": "nuovi itinerari e nuove attrazioni",
+     "category": "s"
+    },
+    {
+     "id": "i4",
+     "text": "abitanti costretti ad andarsene",
      "category": "c"
     },
     {
      "id": "i2",
-     "text": "Gli affitti aumentano.",
+     "text": "affitti più alti",
      "category": "c"
-    },
-    {
-     "id": "i3",
-     "text": "I negozi di souvenir prendono il posto delle botteghe tradizionali.",
-     "category": "c"
-    },
-    {
-     "id": "i4",
-     "text": "Molti abitanti devono andarsene.",
-     "category": "c"
-    },
-    {
-     "id": "i5",
-     "text": "Distribuire i visitatori in più zone della città.",
-     "category": "s"
-    },
-    {
-     "id": "i6",
-     "text": "Distribuire i visitatori in più periodi dell’anno.",
-     "category": "s"
-    },
-    {
-     "id": "i7",
-     "text": "Creare nuovi itinerari e attrazioni.",
-     "category": "s"
     },
     {
      "id": "i8",
-     "text": "Coinvolgere sia gli abitanti sia i visitatori.",
+     "text": "abitanti e visitatori coinvolti nelle decisioni",
+     "category": "s"
+    },
+    {
+     "id": "i3",
+     "text": "negozi di souvenir al posto delle botteghe tradizionali",
+     "category": "c"
+    },
+    {
+     "id": "i6",
+     "text": "visitatori distribuiti in più periodi dell’anno",
      "category": "s"
     }
    ]

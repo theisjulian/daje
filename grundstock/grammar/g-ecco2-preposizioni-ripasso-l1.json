@@ -1,0 +1,168 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-preposizioni-ripasso-l1",
+ "title": "Due giorni a Genova",
+ "language": "it",
+ "level": "A2",
+ "description": "Preposizioni nel racconto · Due giorni a Genova · livello facile.",
+ "topics": [
+  "Preposizioni nel racconto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Ripasso"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch 9 (3. Fremdsprache), 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco2-preposizioni-ripasso",
+  "topicTitle": "Preposizioni nel racconto",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 1152,
+  "rule": "| **preposizione** | **si usa per …** | **esempi** |\n| **di** | possesso, tema, materia | _la bici **di** Sara, un libro **di** storia_ |\n| **a** | città, ora, destinatario | _**a** Siena, **alle** otto, scrivo **a** Luca_ |\n| **da** | provenienza, «a casa di», inizio nel tempo | _vengo **da** Berna, sono **dal** medico, studio qui **da** due anni_ |\n| **in** | Paese, regione, molti luoghi, mezzo | _**in** Italia, **in** Toscana, **in** centro, **in** autobus_ |\n| **con** | compagnia, strumento | _**con** gli amici, scrivo **con** la penna_ |\n| **su** | posizione, argomento | _il gatto è **sul** letto, un film **su** Roma_ |\n| **per** | scopo, destinatario, durata | _un regalo **per** te, ho dormito **per** dieci ore_ |\n| **tra / fra** | in mezzo a due cose, tempo futuro | _**tra** il bar e la banca, **tra** una settimana_ |\n**di, a, da, in, su + articolo** diventano una parola: _del, alla, dagli, nello, sui …_\n**Attenzione:** _vado **a** casa, **a** scuola_, ma _**in** classe, **in** ufficio_ · _prima **di** uscire_.",
+  "ruleHelp": "- **di**: wessen? worüber? welches Fach? · **a**: Städte, Uhrzeit, wem? · **da**: woher? bei/zu einer Person, seit wann?\n- **in**: Länder, Regionen, viele Orte, Verkehrsmittel · **con**: mit · **su**: auf, über (Thema)\n- **per**: für, um zu, wie lange? · **tra / fra**: zwischen, „in“ + Zeitraum in der Zukunft\nDrei Fallen: „**seit** zwei Jahren“ = _**da** due anni_ (mit Präsens) · „**in** einer Woche“ = _**tra** una settimana_ · „**zum** Arzt“ = _**dal** medico_.\n**di, a, da, in, su** verschmelzen mit dem bestimmten Artikel (_del, alla, dagli, nello, sui_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Irene scrive a un’amica. Scegli la preposizione giusta.",
+   "promptHelp": "Irene schreibt einer Freundin. Wähle die richtige Präposition.",
+   "explanation": "a Genova (città) · in treno (mezzo) · da Milano (provenienza) · con mia sorella (compagnia) · per due giorni (durata) · da due mesi (inizio nel passato, con il presente) · sulla storia (argomento) · tra il porto e la stazione (in mezzo) · da zia Carla (a casa di una persona) · di zia Carla (possesso) · a papà (destinatario) · tra un mese (futuro).",
+   "explanationHelp": "a + Stadt · in + Verkehrsmittel · da = woher · con = mit · per = wie lange · da due mesi = seit zwei Monaten (mit Präsens!) · su = über (Thema) · tra … e … = zwischen · da + Person = bei / zu · di = wessen · a = wem · tra un mese = in einem Monat.",
+   "type": "gap_choice",
+   "text": "Sabato vado finalmente [[g1]] Genova!\nParto alle sette [[g2]] treno.\nIl treno parte [[g3]] Milano, quindi devo alzarmi presto.\nViaggio [[g4]] mia sorella Anna.\nRestiamo lì [[g5]] due giorni.\nAspettiamo questo viaggio [[g6]] due mesi!\nNello zaino ho un libro [[g7]] storia della città.\nL’ostello è [[g8]] il porto e la stazione.\nSabato sera ceniamo [[g9]] zia Carla: cucina benissimo!\nIl numero di telefono [[g10]] zia Carla è già nel mio cellulare.\nAppena arriviamo, mando un messaggio [[g11]] papà.\nE [[g12]] un mese vieni a Genova anche tu, vero?",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "in",
+      "a",
+      "da"
+     ],
+     "answer": "a"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "in",
+      "con",
+      "su"
+     ],
+     "answer": "in"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "di",
+      "a",
+      "da"
+     ],
+     "answer": "da"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "con",
+      "da",
+      "in"
+     ],
+     "answer": "con"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "tra",
+      "per",
+      "in"
+     ],
+     "answer": "per"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "da",
+      "per",
+      "tra"
+     ],
+     "answer": "da"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "alla",
+      "nella",
+      "sulla"
+     ],
+     "answer": "sulla"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "tra",
+      "su",
+      "da"
+     ],
+     "answer": "tra"
+    },
+    {
+     "id": "g9",
+     "options": [
+      "a",
+      "da",
+      "in"
+     ],
+     "answer": "da"
+    },
+    {
+     "id": "g10",
+     "options": [
+      "da",
+      "a",
+      "di"
+     ],
+     "answer": "di"
+    },
+    {
+     "id": "g11",
+     "options": [
+      "di",
+      "a",
+      "da"
+     ],
+     "answer": "a"
+    },
+    {
+     "id": "g12",
+     "options": [
+      "da",
+      "tra",
+      "di"
+     ],
+     "answer": "tra"
+    }
+   ]
+  }
+ ]
+}

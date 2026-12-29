@@ -31,7 +31,7 @@
    }
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 40,
  "catalog": {
   "origin": "own",
   "cefr": "B2",
@@ -53,7 +53,9 @@
   "topicTitle": "Confrontare posizioni e argomentare",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3177
+  "order": 3177,
+  "rule": "**1. Introdurre** – _Oggi si discute molto di … · La questione è se sia giusto … · I pareri sono divisi._\n**2. Sostenere una tesi**\n- _Sono convinto/a che … · A mio avviso … · Ritengo che … (+ congiuntivo)_\n- ordinare gli argomenti: _in primo luogo … · inoltre … · soprattutto …_\n- motivare: _infatti … · dato che … · Questo dimostra che …_\n**3. Esemplificare** – _Basti pensare a … · Un esempio concreto è … · Lo si vede quando …_\n**4. Concedere e confutare**: prima riconosco il punto dell’altro, poi rispondo.\n| **È vero che** … (indicativo), **però** … | _È vero che costa, **però** a lungo termine conviene._ |\n| **Sebbene / Benché** + **congiuntivo** | _**Sebbene** costi molto, a lungo termine conviene._ |\n| **Anche se** + **indicativo** (per un fatto) | _**Anche se** costa molto, a lungo termine conviene._ |\n| confutare | _Questo argomento non convince, perché … · Non si tiene conto del fatto che …_ |\n**5. Concludere** – _Tutto sommato … · Per questi motivi … · In conclusione, sarebbe opportuno … (+ infinito)_\n**Regola d’oro:** un capoverso = un argomento + una motivazione + un esempio.",
+  "ruleHelp": "**1. Einleiten:** Heute wird viel über … diskutiert · Die Frage ist, ob … · Die Meinungen sind geteilt.\n**2. Eine These vertreten:** Ich bin überzeugt, dass … · Meiner Ansicht nach … · Ich finde, dass … (nach _ritengo che_ und _sono convinto/a che_ im gepflegten Stil congiuntivo). Ordnen: erstens …, außerdem …, vor allem … Begründen: nämlich …, da …, das zeigt, dass …\n**3. Beispiele geben:** Man denke nur an … · Ein konkretes Beispiel ist … · Man sieht es, wenn …\n**4. Einräumen und entkräften:** zuerst dem anderen Punkt etwas zugestehen, dann antworten.\n- _è vero che_ + Indikativ …, _però_ … = zwar …, aber …\n- _sebbene / benché_ + **congiuntivo** = obwohl\n- _anche se_ + **Indikativ** (bei Tatsachen) = auch wenn, obwohl\n- _Non si tiene conto del fatto che …_ = Dabei wird nicht berücksichtigt, dass …\n**5. Schließen:** Alles in allem … · Aus diesen Gründen … · Abschließend: Es wäre sinnvoll, … zu …\n**Faustregel:** ein Absatz = ein Argument + eine Begründung + ein Beispiel."
  },
  "questions": [
   {

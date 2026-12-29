@@ -1,0 +1,274 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-dialetti-l1",
+ "title": "Quattro dialetti, tante storie",
+ "language": "it",
+ "level": "B1",
+ "description": "Dialetti e lingue d’Italia · Quattro dialetti, tante storie · livello facile.",
+ "topics": [
+  "Dialetti e lingue d’Italia",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Lingua piemontese“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 12. Oktober 2026, Version 152885479: https://it.wikipedia.org/w/index.php?title=Lingua_piemontese&oldid=152885479, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lingua_piemontese&action=history). Bearbeitet und vereinfacht für die Übung (daje): Verbreitung und zwei Beispielwörter (làit, avril), gekürzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Lingua_piemontese&oldid=152885479",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Lingua_piemontese&oldid=152885479",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Lingua piemontese",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Vernacolo fiorentino“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 2. Oktober 2026, Version 152731037: https://it.wikipedia.org/w/index.php?title=Vernacolo_fiorentino&oldid=152731037, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Vernacolo_fiorentino&action=history). Bearbeitet und vereinfacht für die Übung (daje): Einleitung und ein Beispiel für den Artikel (i’ ggatto), gekürzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Vernacolo_fiorentino&oldid=152731037",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Vernacolo_fiorentino&oldid=152731037",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Vernacolo fiorentino",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-02"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Lingua napoletana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 8. Dezember 2026, Version 153734693: https://it.wikipedia.org/w/index.php?title=Lingua_napoletana&oldid=153734693, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lingua_napoletana&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“ und „Cultura di massa“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Lingua_napoletana&oldid=153734693",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Lingua_napoletana&oldid=153734693",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Lingua napoletana",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-08"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Lingua siciliana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 19. November 2026, Version 153441196: https://it.wikipedia.org/w/index.php?title=Lingua_siciliana&oldid=153441196, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lingua_siciliana&action=history). Bearbeitet und vereinfacht für die Übung (daje): Verbreitung, Scuola siciliana, griechische und arabische Wörter (Beispiel zagara, hier mit Akzent), gekürzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Lingua_siciliana&oldid=153441196",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Lingua_siciliana&oldid=153441196",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Lingua siciliana",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-19"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Dialetto“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 30. November 2026, Version 153616908: https://it.wikipedia.org/w/index.php?title=Dialetto&oldid=153616908, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Dialetto&action=history). Bearbeitet und vereinfacht für die Übung (daje): Gedanken zu „lingue sorelle“ und zur Unterscheidung von Sprache und Dialekt, gekürzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Dialetto&oldid=153616908",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Dialetto&oldid=153616908",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Dialetto",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Lingua italiana“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 11. November 2026, Version 153320436: https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Lingua_italiana&action=history). Bearbeitet und vereinfacht für die Übung (daje): Herkunft aus dem Florentinischen, Schätzungen für 1861, Verbreitung im 20. Jahrhundert, gekürzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Lingua_italiana&oldid=153320436",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Lingua italiana",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-11"
+   }
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "dialetti"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Sprachreflexion: regionale Varietäten (u. a. piemontese, napoletano) und ihr Alltag"
+ },
+ "grammar": {
+  "topic": "daje3-dialetti",
+  "topicTitle": "Dialetti e lingue d’Italia",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 81,
+  "rule": "**Parlare di lingue e di dati**\n**Verbi:** _parlare (**in**) dialetto, capire il dialetto, esprimersi **in** italiano_ · _una lingua deriva **dal** latino, una parola viene **dall’**arabo_\n**Percentuali:** davanti al numero c’è l’articolo: _**il** 20 per cento, **l’**80 per cento_; il verbo è di solito al singolare: _Il 20 per cento dei ragazzi **capisce** il dialetto._\n**Confronti e cambiamenti:**\n| crescere / essere in crescita ↔ calare / essere in diminuzione | L’uso dell’inglese **cresce**. |\n| passare da … a … | La quota **è passata da** un terzo **a** un quarto. |\n| in confronto a, tanto … quanto … | **In confronto al** passato si viaggia di più. |",
+  "ruleHelp": "**Über Sprachen und Daten sprechen:** _parlare (in) dialetto_ (Dialekt sprechen), _esprimersi in italiano_ (sich auf Italienisch ausdrücken), _derivare dal latino_ (vom Lateinischen abstammen).\n**Prozentzahlen** mit Artikel: _il 20 per cento, l’80 per cento_; das Verb steht meist im Singular: _Il 20 per cento dei ragazzi capisce il dialetto._\n**Vergleiche und Veränderungen:** _crescere_ (wachsen) ↔ _calare_ (sinken), _essere in diminuzione_ (abnehmen), _passare da … a …_ (von … auf … gehen), _in confronto a_ (im Vergleich zu)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Di quale lingua o dialetto si parla? Leggi il testo e metti ogni frase al posto giusto.",
+   "promptHelp": "Um welche Sprache oder welchen Dialekt geht es? Lies den Text und ordne jeden Satz richtig zu.",
+   "explanation": "Le parole chiave: vocali finali = piemontese; Trecento = fiorentino; canzoni e uffici del re = napoletano; Calabria e arabo = siciliano.",
+   "explanationHelp": "Schlüsselwörter: Endvokale = piemontese; 14. Jahrhundert = fiorentino; Lieder und königliche Verwaltung = napoletano; Kalabrien und Arabisch = siciliano.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "p",
+     "label": "il piemontese"
+    },
+    {
+     "id": "f",
+     "label": "il fiorentino"
+    },
+    {
+     "id": "n",
+     "label": "il napoletano"
+    },
+    {
+     "id": "s",
+     "label": "il siciliano"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "È la base dell’italiano di oggi.",
+     "category": "f"
+    },
+    {
+     "id": "i2",
+     "text": "Molte parole finiscono senza vocale.",
+     "category": "p"
+    },
+    {
+     "id": "i3",
+     "text": "Alcune sue parole vengono dall’arabo.",
+     "category": "s"
+    },
+    {
+     "id": "i4",
+     "text": "Le sue canzoni si conoscono anche in altri paesi.",
+     "category": "n"
+    },
+    {
+     "id": "i5",
+     "text": "Si parla anche in una parte della Calabria.",
+     "category": "s"
+    },
+    {
+     "id": "i6",
+     "text": "Nel Quattrocento si usava negli uffici del re.",
+     "category": "n"
+    },
+    {
+     "id": "i7",
+     "text": "«Latte» diventa «làit».",
+     "category": "p"
+    },
+    {
+     "id": "i8",
+     "text": "Si parla nella città di Firenze.",
+     "category": "f"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Il napoletano e il siciliano sono nati dall’italiano.",
+   "evidence": "il piemontese, il napoletano e il siciliano derivano dal latino, come l’italiano",
+   "promptHelp": "Richtig oder falsch? Neapolitanisch und Sizilianisch sind aus dem Italienischen entstanden.",
+   "explanation": "Falso. Derivano dal latino, come l’italiano.",
+   "explanationHelp": "Falsch. Sie stammen wie das Italienische vom Lateinischen ab.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q3",
+   "prompt": "Che cosa dice il testo sulla differenza tra lingua e dialetto?",
+   "evidence": "non esiste un criterio scientifico accettato da tutti",
+   "promptHelp": "Was sagt der Text über den Unterschied zwischen Sprache und Dialekt?",
+   "explanation": "Anche gli studiosi hanno opinioni diverse: non c’è una regola unica.",
+   "explanationHelp": "Auch in der Wissenschaft gibt es dafür keine einheitliche Regel.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Una lingua ha sempre più parole di un dialetto."
+    },
+    {
+     "id": "o2",
+     "text": "Non c’è una regola scientifica uguale per tutti."
+    },
+    {
+     "id": "o3",
+     "text": "Un dialetto non ha mai una letteratura."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q4",
+   "prompt": "Nel 1861 quasi tutti gli italiani parlavano italiano.",
+   "evidence": "Nel 1861 lo parlava solo una piccola parte della popolazione",
+   "promptHelp": "Richtig oder falsch? 1861 sprachen fast alle Italiener Italienisch.",
+   "explanation": "Falso. Secondo gli studiosi era solo il 2,5 o il 10 per cento.",
+   "explanationHelp": "Falsch. Je nach Schätzung waren es nur 2,5 oder 10 Prozent.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q5",
+   "prompt": "Che cosa ha aiutato l’italiano a diffondersi nel Novecento?",
+   "evidence": "Nel Novecento la televisione e le migrazioni dal Sud al Nord hanno aiutato l’italiano a diffondersi.",
+   "promptHelp": "Was half dem Italienischen im 20. Jahrhundert, sich zu verbreiten?",
+   "explanation": "Chi andava dal Sud al Nord aveva bisogno di una lingua comune; la televisione la faceva sentire a molte persone.",
+   "explanationHelp": "Wer vom Süden in den Norden zog, brauchte eine gemeinsame Sprache; durch das Fernsehen hörten sie viele Menschen.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "I poeti siciliani."
+    },
+    {
+     "id": "o2",
+     "text": "Un nuovo libro di grammatica."
+    },
+    {
+     "id": "o3",
+     "text": "La televisione e le migrazioni dentro l’Italia."
+    }
+   ],
+   "correctOptionId": "o3"
+  }
+ ],
+ "reading": {
+  "title": "Quattro dialetti d’Italia (da Wikipedia, adattato)",
+  "text": "In Italia, oltre all’italiano, si parlano molte lingue e molti dialetti. Eccone quattro.\n\n**Il piemontese** si parla in Piemonte e in alcune zone vicine. Quasi tutte le vocali finali non accentate cadono, ma la «a» resta. «Latte», per esempio, diventa «làit» e «aprile» diventa «avril».\n\n**Il fiorentino** è il dialetto di Firenze. È molto importante per la storia della lingua: l’italiano di oggi nasce dal fiorentino scritto del Trecento. Ma chi parla fiorentino non parla proprio come un libro: «il gatto», per esempio, diventa «i’ ggatto».\n\n**Il napoletano** è nato nell’Italia meridionale ed è documentato fin dal Medioevo. Per un periodo, nel Quattrocento, è stato anche la lingua degli uffici del re. In napoletano ci sono una ricca letteratura, opere di teatro e canzoni famose in diverse parti del mondo.\n\n**Il siciliano** si parla in Sicilia e nella punta più meridionale della Calabria. Già nel Duecento i poeti lo usavano per le loro opere. Nel siciliano ci sono parole di origine greca e araba, per esempio «zàgara», il fiore dell’arancio, che viene dall’arabo.\n\n**Lingua o dialetto?** Molti pensano che i dialetti siano «italiano sbagliato». Non è così: il piemontese, il napoletano e il siciliano derivano dal latino, come l’italiano. Per questo alcuni studiosi li chiamano «lingue sorelle» dell’italiano. Per distinguere una lingua da un dialetto, però, non esiste un criterio scientifico accettato da tutti.\n\n**E l’italiano?** Per molto tempo è stato soprattutto la lingua di chi scriveva. Nel 1861 lo parlava solo una piccola parte della popolazione: il 2,5 per cento secondo Tullio De Mauro, il 10 per cento secondo Arrigo Castellani. Nel Novecento la televisione e le migrazioni dal Sud al Nord hanno aiutato l’italiano a diffondersi.\n\n**Parole utili:** la vocale = der Vokal · accentato = betont · cadere = (hier) wegfallen · il Trecento = das 14. Jahrhundert · documentato = belegt · gli uffici del re = die königliche Verwaltung · la punta = die Spitze · il Duecento = das 13. Jahrhundert · l’arancio = der Orangenbaum · derivare da = abstammen von · lo studioso = der Wissenschaftler · distinguere = unterscheiden · il criterio = das Kriterium · diffondersi = sich verbreiten"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Welche Dialektwörter benutzt du zu Hause, welche nie in der Schule? Warum?",
+   "Mit wem sprichst du wie: Großeltern, Freunde, Lehrkräfte, Fremde? Vergleiche später mit Italien."
+  ]
+ }
+}

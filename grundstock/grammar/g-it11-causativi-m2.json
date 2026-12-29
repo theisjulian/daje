@@ -105,7 +105,8 @@
      "id": "s5",
      "start": "Fate leggere l’articolo agli studenti? – Sì, …",
      "acceptedAnswers": [
-      "glielo facciamo leggere"
+      "glielo facciamo leggere",
+      "lo facciamo leggere loro"
      ],
      "modelAnswer": "Sì, glielo facciamo leggere.",
      "reject": [

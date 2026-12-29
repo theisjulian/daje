@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "cefr": "A1",
@@ -40,7 +40,10 @@
   "topicTitle": "Informazioni e dialoghi",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1051
+  "order": 1051,
+  "kern": false,
+  "rule": "**Leggere un avviso:** non devi capire ogni parola.\n- Leggi prima le domande: che cosa devi cercare?\n- Poi cerca nel testo le parole che rispondono:\n| Chi? | persone: _gli studenti, un’insegnante, i bambini_ |\n| Dove? | _**in** piazza, **al** primo piano, **vicino al** bar_ |\n| Quando? | _sabato (un sabato), **il** sabato (ogni sabato), **dalle** otto **alle** dieci_ |\n| Quanto? | _dieci euro, gratis, due ore_ |\n- Rispondi con poche parole: bastano le informazioni importanti.\n**Mettere in ordine un dialogo**\n- Il saluto è all’inizio; _grazie_ e _arrivederci_ sono alla fine.\n- Dopo una domanda cerca la risposta giusta.\n- Parole come _allora, a quell’ora, lì_ parlano di una frase precedente.",
+  "ruleHelp": "**Einen Aushang lesen:** Du musst nicht jedes Wort verstehen.\n- Lies zuerst die Fragen: Wonach suchst du?\n- Such dann die passenden Stellen: Chi? (wer), Dove? (wo), Quando? (wann), Quanto? (wie viel, wie lange).\n- Achtung: _sabato_ = am (kommenden) Samstag, _**il** sabato_ = samstags, jeden Samstag; _dalle … alle …_ = von … bis …\n- Antworte kurz, das Wichtige genügt.\n**Einen Dialog ordnen**\n- Die Begrüßung steht am Anfang, Dank und Abschied am Ende.\n- Such zu jeder Frage die passende Antwort.\n- Wörter wie _allora_ (dann, also), _a quell’ora_ (um diese Zeit), _lì_ (dort) beziehen sich auf etwas, das vorher gesagt wurde."
  },
  "questions": [
   {

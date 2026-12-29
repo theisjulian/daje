@@ -31,7 +31,7 @@
    }
   }
  ],
- "estimatedMinutes": 11,
+ "estimatedMinutes": 35,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -53,7 +53,9 @@
   "topicTitle": "Identità culturale: film, musica, arte",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 42
+  "order": 42,
+  "rule": "**Scrivere di teatro e di cinema**\n**Il canovaccio** (schema di una scena, al presente, senza battute): titolo → personaggi, ognuno con **un** tratto (_la prof, sempre in ansia_) → azione in punti brevi → un _lazzo_ (una trovata comica).\n_Entra … · All’improvviso … · Intanto … · Alla fine tutti …_\n**La recensione:**\n| dati | _«…» è un film di … (anno), con la musica di …_ |\n| trama (al presente, senza il finale) | _Il film racconta la storia di … · La vicenda si svolge a …_ |\n| giudizio + motivi | _Secondo me … perché … · Mi ha colpito … · Il personaggio più riuscito è … · Mi è sembrato un po’ lento._ |\n| consiglio | _Lo consiglio a chi ama … · Se non vi piace …, forse non fa per voi._ |\nFatti (nomi, anni) e opinioni vanno tenuti separati.",
+  "ruleHelp": "**Über Theater und Film schreiben**\n**Canovaccio** = Handlungsskizze im Präsens, ohne ausformulierte Dialoge: Titel, Figuren mit je **einem** typischen Zug, Handlung in kurzen Punkten, ein _lazzo_ (komische Einlage).\n**Rezension:** Angaben zum Film; **Handlung** im Präsens, Ende nicht verraten (_racconta la storia di …, si svolge a …_ = spielt in); **Urteil mit Gründen** (_mi ha colpito …_ = beeindruckt hat mich, _il personaggio più riuscito_ = die gelungenste Figur); **Empfehlung** (_Lo consiglio a chi ama …_ = Ich empfehle ihn allen, die … lieben).\nTrenne Fakten (Namen, Jahreszahlen) und Meinung."
  },
  "questions": [
   {

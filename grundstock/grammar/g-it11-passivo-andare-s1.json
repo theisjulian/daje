@@ -71,7 +71,8 @@
      "id": "g3",
      "wrong": "è andata",
      "acceptedAnswers": [
-      "andava"
+      "andava",
+      "doveva essere"
      ]
     },
     {
@@ -85,7 +86,8 @@
      "id": "g5",
      "wrong": "va essere chiusa",
      "acceptedAnswers": [
-      "va chiusa"
+      "va chiusa",
+      "deve essere chiusa"
      ]
     },
     {

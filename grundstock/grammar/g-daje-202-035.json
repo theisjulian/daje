@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 10,
+ "estimatedMinutes": 9,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -46,22 +46,10 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Ciao Rami,\n[[g1]] (conoscere, presente) una persona che [[g2]] (potere, presente) aiutare il nostro gruppo: si [[g3]] (chiamare, presente) Elisa e [[g4]] (abitare, presente) vicino alla scuola. [[g5]] (studiare, presente) grafica e [[g6]] (disegnare, presente) molto bene. [[g7]] (parlare, presente) italiano e portoghese, [[g8]] (ascoltare, presente) con attenzione e [[g9]] (spiegare, presente) le sue idee in modo chiaro. Quando [[g10]] (lavorare, presente) con altri studenti, [[g11]] (preparare, presente) una lista delle attività e [[g12]] (controllare, presente) i tempi. Non [[g13]] (usare, presente) programmi complicati: prova soluzioni semplici e cerca materiali gratuiti. I suoi amici organizzano un piccolo festival ogni primavera. Lei cura i manifesti, fotografa gli spettacoli e racconta gli incontri sul giornale scolastico. Se tu desideri conoscerla, passa domani in biblioteca. Io arrivo alle quattro e porto i nostri disegni. Tu presenti il progetto, lei guarda il materiale e insieme decidiamo come continuare. Noi cerchiamo soprattutto una persona affidabile, e secondo me Elisa ha proprio questa qualità. Naturalmente anche lei deve capire se il lavoro le interessa. Non vogliamo assegnarle tutto: collaboriamo e dividiamo i compiti. Fammi sapere se vieni.\nA presto,\nPietro",
+   "prompt": "Completa il testo: scrivi i verbi tra parentesi al presente.",
+   "promptHelp": "Ergänze den Text: Schreibe die Verben in Klammern im Präsens.",
+   "text": "Ciao Rami,\nconosco una persona per il nostro gruppo: si [[g3]] (chiamare) Elisa e [[g4]] (abitare) vicino alla scuola. [[g5]] (studiare) grafica e [[g6]] (disegnare) molto bene. [[g7]] (parlare) italiano e portoghese e [[g9]] (spiegare) le sue idee in modo chiaro. I suoi amici [[g14]] (organizzare) un piccolo festival ogni primavera e lei [[g11]] (preparare) i manifesti.\nNoi [[g18]] (cercare) una persona affidabile, e secondo me Elisa è perfetta! Domani alle quattro io [[g15]] (arrivare) in biblioteca e [[g16]] (portare) i nostri disegni. [[g17]] (presentare, tu) il progetto a Elisa? Così tu e lei [[g19]] (lavorare) subito insieme.\nA presto,\nPietro",
    "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "conosco"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "può"
-     ]
-    },
     {
      "id": "g3",
      "acceptedAnswers": [
@@ -93,21 +81,15 @@
      ]
     },
     {
-     "id": "g8",
-     "acceptedAnswers": [
-      "ascolta"
-     ]
-    },
-    {
      "id": "g9",
      "acceptedAnswers": [
       "spiega"
      ]
     },
     {
-     "id": "g10",
+     "id": "g14",
      "acceptedAnswers": [
-      "lavora"
+      "organizzano"
      ]
     },
     {
@@ -117,15 +99,33 @@
      ]
     },
     {
-     "id": "g12",
+     "id": "g18",
      "acceptedAnswers": [
-      "controlla"
+      "cerchiamo"
      ]
     },
     {
-     "id": "g13",
+     "id": "g15",
      "acceptedAnswers": [
-      "usa"
+      "arrivo"
+     ]
+    },
+    {
+     "id": "g16",
+     "acceptedAnswers": [
+      "porto"
+     ]
+    },
+    {
+     "id": "g17",
+     "acceptedAnswers": [
+      "Presenti"
+     ]
+    },
+    {
+     "id": "g19",
+     "acceptedAnswers": [
+      "lavorate"
      ]
     }
    ]

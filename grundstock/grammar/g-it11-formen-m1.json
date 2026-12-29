@@ -1,0 +1,188 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-formen-m1",
+ "title": "Sei mesi a Dublino?",
+ "language": "it",
+ "level": "B1",
+ "description": "Forme del congiuntivo e del condizionale · Sei mesi a Dublino? · livello medio.",
+ "topics": [
+  "Forme del congiuntivo e del condizionale",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 20,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Formen-Training"
+  },
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Formen-Training: Konjunktiv und Konditional in Alltagssituationen (Wiederholung It10)"
+ },
+ "grammar": {
+  "topic": "it11-formen",
+  "topicTitle": "Forme del congiuntivo e del condizionale",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 9610,
+  "rule": "**Congiuntivo presente** – dopo _penso che, spero che, voglio che, è meglio che_:\n| -are → **-i** | parli, parli, parli, parliamo, parliate, parlino |\n| -ere, -ire → **-a** | prenda, prenda, prenda, prendiamo, prendiate, prendano |\n| irregolari | essere: **sia** · avere: **abbia** · andare: **vada** · fare: **faccia** · dire: **dica** · venire: **venga** · potere: **possa** · capire: **capisca** · volere: **voglia** |\n**Congiuntivo imperfetto** – dopo _pensavo che, speravo che, vorrei che_ e dopo **se** (ipotesi):\n| parlare | parla**ssi**, parla**ssi**, parla**sse**, parla**ssimo**, parla**ste**, parla**ssero** |\n| irregolari | essere: **fossi** · fare: **facessi** · dire: **dicessi** |\n**Condizionale presente** – desiderio, consiglio, conseguenza: tema del futuro + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**: _parl**e**rei, **sar**ei, **avr**ei, **potr**ei, **vorr**ei, **verr**ei_.\n_**Se avessi** tempo, **verrei**._ Mai il condizionale subito dopo il **se** dell’ipotesi!\n**Analizzare una forma:** infinito, modo, tempo, persona. _parli_ può essere indicativo (tu) o congiuntivo (io, tu, lui/lei): decide la frase.",
+  "ruleHelp": "**Congiuntivo presente** nach Meinung, Wunsch, Wille, Notwendigkeit (_penso che, spero che, voglio che_): die Vokale „tauschen“: -are → **-i**, -ere/-ire → **-a**. Die drei Singularformen sind gleich, deshalb nennt man oft das Subjekt.\n**Congiuntivo imperfetto:** Einleitung in der Vergangenheit (_pensavo che_) oder im condizionale (_vorrei che_) und nach **se** im irrealen Satz.\n**Condizionale:** Futurstamm + **-ei, -esti, -ebbe …** = „würde / könnte / hätte“. Verwechsle nicht _parleremo_ (Futur) und _parleremmo_ (condizionale).\n_Se avessi tempo, verrei_ = Wenn ich Zeit hätte, würde ich kommen. **Nach se steht hier kein condizionale**, auch wenn man auf Deutsch „wenn ich … würde“ sagt.\n**Formen bestimmen:** Infinitiv, Modus, Zeit, Person. _parli_ kann Indikativ (tu) oder congiuntivo (io, tu, lui/lei) sein; der Satz entscheidet."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_fill",
+   "prompt": "Marta potrebbe passare sei mesi in una scuola di Dublino. Tutti dicono la loro. Completa con il congiuntivo presente, il congiuntivo imperfetto o il condizionale presente.",
+   "promptHelp": "Marta könnte sechs Monate an einer Schule in Dublin verbringen. Alle sagen ihre Meinung. Ergänze congiuntivo presente, congiuntivo imperfetto oder condizionale presente.",
+   "explanation": "Congiuntivo presente dopo «ho paura che, è giusto che, non voglio che, spero che»: siano, conoscano, vada, dica. Congiuntivo imperfetto dopo «vorrei che», «credevo che» e nell’ipotesi con «se»: tornassi, facesse, piovesse, avessi, scrivessimo. Condizionale per la conseguenza: partirei, potrei, sembrerebbe.",
+   "explanationHelp": "Congiuntivo presente nach ho paura che, è giusto che, non voglio che, spero che; congiuntivo imperfetto nach vorrei che, credevo che und nach se; condizionale für die Folge: partirei, potrei, sembrerebbe.",
+   "text": "La madre: «Sono felice per te, ma ho paura che sei mesi (essere) [[g1]] troppi. Vorrei che tu (tornare) [[g2]] almeno a Natale.»\nIl padre: «È un’ottima idea! È giusto che i giovani (conoscere) [[g3]] il mondo. Se io (avere) [[g4]] la tua età, (partire) [[g5]] domani!»\nIl fratello Dario: «Senza di te (potere, io) [[g6]] usare la tua camera! Però non voglio che tu (andare) [[g7]] via per sempre.»\nLa nonna: «Una volta credevo che a Dublino (fare) [[g8]] sempre freddo e (piovere) [[g9]] ogni giorno. Invece la mia amica Pina ci vive benissimo.»\nL’amica Irene: «Mi mancherai moltissimo, ma spero che tu (dire) [[g10]] di sì. Se ci (scrivere, noi) [[g11]] ogni settimana, la distanza (sembrare) [[g12]] più piccola.»",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "siano"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "tornassi"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "conoscano"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "avessi"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "partirei"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "potrei"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "vada"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "facesse"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "piovesse"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "dica"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "scrivessimo"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "sembrerebbe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "error_correction",
+   "prompt": "Marta risponde a Irene in fretta. Correggi i cinque verbi sbagliati.",
+   "promptHelp": "Marta antwortet Irene in Eile. Korrigiere die fünf falschen Verbformen.",
+   "explanation": "Dopo «se» nell’ipotesi non c’è il condizionale: «Se fossi», «Se tu venissi». «Penso che» e «vuole che» chiedono il congiuntivo presente: «viva», «scriva». Il desiderio gentile sta al condizionale: «Mi piacerebbe».",
+   "explanationHelp": "Nach se steht im irrealen Satz kein condizionale: fossi, venissi. Nach penso che und vuole che steht der congiuntivo presente: viva, scriva. Höflicher Wunsch: condizionale (mi piacerebbe).",
+   "text": "Cara Irene,\nho deciso: parto! Se [[g1]] più coraggiosa, non avrei tutti questi dubbi, ma sono anche curiosa. Penso che la famiglia ospitante [[g2]] vicino al mare. La prof d’inglese vuole che io [[g3]] un diario online per la classe.\nMi [[g4]] incontrarti prima della partenza: hai tempo sabato? Se tu [[g5]] a trovarmi in primavera, ti farei vedere tutta la città.\nUn abbraccio\nMarta",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "sarei",
+     "acceptedAnswers": [
+      "fossi"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "vive",
+     "acceptedAnswers": [
+      "viva"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "scrivo",
+     "acceptedAnswers": [
+      "scriva"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "piacesse",
+     "acceptedAnswers": [
+      "piacerebbe"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "verresti",
+     "acceptedAnswers": [
+      "venissi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "open_answer",
+   "prompt": "Un’amica o un amico ha ricevuto la stessa proposta e non sa decidere. Scrivi un messaggio (60–80 parole) con un’opinione (_penso che …_), una speranza o un desiderio (_spero che …, vorrei che …_) e un consiglio (_se fossi in te …_).",
+   "promptHelp": "Eine Freundin oder ein Freund hat dasselbe Angebot bekommen und kann sich nicht entscheiden. Schreib eine Nachricht (60–80 Wörter) mit einer Meinung (penso che …), einer Hoffnung oder einem Wunsch (spero che …, vorrei che …) und einem Rat (se fossi in te …).",
+   "explanation": "Controlla: (1) opinione, speranza o desiderio, consiglio; (2) congiuntivo presente dopo «penso che, spero che»; (3) congiuntivo imperfetto dopo «vorrei che» e dopo «se»; (4) condizionale nel consiglio; (5) tono amichevole.",
+   "explanationHelp": "Prüfe: Meinung, Hoffnung oder Wunsch und Rat sind da; congiuntivo presente nach penso che, spero che; congiuntivo imperfetto nach vorrei che und se; condizionale im Rat; freundschaftlicher Ton.",
+   "modelAnswer": "Ciao Tommaso,\nche bella notizia! Capisco i tuoi dubbi, ma penso che sia un’occasione unica. In sei mesi impareresti la lingua molto meglio che a scuola. Se fossi in te, parlerei prima con qualcuno che è già partito e poi farei una lista dei pro e dei contro. Spero che i tuoi genitori siano d’accordo. Vorrei solo che tu non decidessi per paura: gli amici veri restano anche a distanza!\nUn abbraccio\nChiara",
+   "lines": 8
+  }
+ ]
+}

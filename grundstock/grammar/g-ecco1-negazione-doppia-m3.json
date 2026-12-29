@@ -57,7 +57,9 @@
      "id": "s1",
      "start": "Vado sempre in palestra. → …",
      "acceptedAnswers": [
-      "Non vado mai in palestra"
+      "Non vado mai in palestra",
+      "In palestra non vado mai",
+      "Non ci vado mai"
      ],
      "modelAnswer": "Non vado mai in palestra."
     },
@@ -65,7 +67,8 @@
      "id": "s2",
      "start": "C’è qualcuno in classe. → …",
      "acceptedAnswers": [
-      "Non c’è nessuno in classe"
+      "Non c’è nessuno in classe",
+      "In classe non c’è nessuno"
      ],
      "modelAnswer": "Non c’è nessuno in classe."
     },
@@ -98,7 +101,8 @@
      "id": "s6",
      "start": "Conosco qualcuno a Roma. → …",
      "acceptedAnswers": [
-      "Non conosco nessuno a Roma"
+      "Non conosco nessuno a Roma",
+      "A Roma non conosco nessuno"
      ],
      "modelAnswer": "Non conosco nessuno a Roma."
     },

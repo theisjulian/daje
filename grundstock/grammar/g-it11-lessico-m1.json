@@ -1,0 +1,169 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-lessico-m1",
+ "title": "Il telegiornale in titoli",
+ "language": "it",
+ "level": "B1",
+ "description": "Lessico, sinonimi e formazione delle parole · Il telegiornale in titoli · livello medio.",
+ "topics": [
+  "Lessico, sinonimi e formazione delle parole",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quarto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It11 1.2"
+ },
+ "grammar": {
+  "topic": "it11-lessico",
+  "topicTitle": "Lessico, sinonimi e formazione delle parole",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 42,
+  "rule": "**Dal verbo al nome** (che cosa si fa, che cosa succede)\n| **-zione, -sione** (femminile) | creare → **la creazione**, discutere → **la discussione** |\n| **-mento** (maschile) | insegnare → **l’insegnamento** |\n| **-ura, -enza** (femminile) | aprire → **l’apertura**, conoscere → **la conoscenza** |\n| senza suffisso | arrivare → **l’arrivo**, scegliere → **la scelta** |\n**Dall’aggettivo al nome** (una qualità, un’idea)\n| **-ità, -tà** (femminile) | curioso → **la curiosità** |\n| **-ezza** (femminile) | triste → **la tristezza** |\n| **-ismo** (maschile) | ottimista → **l’ottimismo** |\nIl nome rende la frase più breve e più formale: _Hanno aperto la mostra._ → _**l’apertura** della mostra_.\n**Aggettivi**\n- **-abile** (verbi in -are), **-ibile** (verbi in -ere, -ire) = che si può …: _lavabile, prevedibile_\n- **in-, dis-, s-** = contrario: _inutile, disordinato, sfortunato_. **in-** cambia: **im**possibile, **il**legale, **ir**regolare.\n**Perifrasi:** se ti manca una parola, spiegala!\n- _È **una persona che** … / **un oggetto che serve per** … / **un luogo dove** …_\n- _È **una specie di** … / **il contrario di** … / **quello che** si usa **quando** …_",
+  "ruleHelp": "**Nomen aus Verben:** -zione / -sione (weiblich, oft dt. „-ung“ oder „-ion“), -mento (männlich), -ura, -enza (weiblich); manche ohne Suffix: _arrivare → l’arrivo, scegliere → la scelta_. **Nomen aus Adjektiven:** -ità / -tà und -ezza (weiblich, dt. „-heit / -keit“), -ismo (männlich, dt. „-ismus“).\nWelches Suffix passt, lässt sich nicht immer vorhersagen: Lerne Verb und Nomen als Paar. Mit einem Nomen wird der Satz kürzer und formeller (Schlagzeile, Aufsatz): _l’apertura della mostra_ = die Eröffnung der Ausstellung.\n**Adjektive:** -abile (von -are), -ibile (von -ere, -ire) = „-bar“; **in-, dis-, s-** = „un-“. in- wird vor b, m, p zu **im-**, vor l zu **il-**, vor r zu **ir-**.\n**Umschreiben (perifrasi):** Fehlt dir ein Wort, erkläre es: _una persona che …_ (jemand, der …), _un oggetto che serve per …_ (ein Gegenstand zum …), _un luogo dove …_ (ein Ort, an dem …), _una specie di …_ (eine Art …), _il contrario di …_ (das Gegenteil von …)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Trasforma la notizia in un titolo: al posto del verbo usa il nome che viene da quel verbo.",
+   "promptHelp": "Mach aus der Nachricht eine Schlagzeile: Verwende statt des Verbs das Nomen, das von diesem Verb kommt.",
+   "explanation": "Con suffisso: chiusura, partenza, inaugurazione, diminuzione, pulizia. Senza suffisso: l’aumento, la protesta, la scoperta (dal participio, come la scelta). Nei titoli l’articolo spesso non c’è.",
+   "explanationHelp": "Mit Suffix: chiusura, partenza, inaugurazione, diminuzione, pulizia. Ohne Suffix: l’aumento, la protesta, la scoperta (vom Partizip, wie la scelta). In Schlagzeilen fehlt oft der Artikel.",
+   "type": "sentence_completion",
+   "items": [
+    {
+     "id": "s1",
+     "start": "Hanno chiuso il ponte per lavori. → … del ponte per lavori",
+     "acceptedAnswers": [
+      "chiusura"
+     ],
+     "modelAnswer": "Chiusura del ponte per lavori"
+    },
+    {
+     "id": "s2",
+     "start": "Le temperature aumentano in tutta Italia. → … delle temperature in tutta Italia",
+     "acceptedAnswers": [
+      "aumento"
+     ],
+     "modelAnswer": "Aumento delle temperature in tutta Italia"
+    },
+    {
+     "id": "s3",
+     "start": "Hanno scoperto una tomba etrusca vicino a Volterra. → … di una tomba etrusca vicino a Volterra",
+     "acceptedAnswers": [
+      "scoperta"
+     ],
+     "modelAnswer": "Scoperta di una tomba etrusca vicino a Volterra"
+    },
+    {
+     "id": "s4",
+     "start": "Gli studenti protestano contro i ritardi degli autobus. → … degli studenti contro i ritardi degli autobus",
+     "acceptedAnswers": [
+      "protesta"
+     ],
+     "modelAnswer": "Protesta degli studenti contro i ritardi degli autobus"
+    },
+    {
+     "id": "s5",
+     "start": "I volontari puliscono la spiaggia. → … della spiaggia con i volontari",
+     "acceptedAnswers": [
+      "pulizia"
+     ],
+     "modelAnswer": "Pulizia della spiaggia con i volontari"
+    },
+    {
+     "id": "s6",
+     "start": "Hanno inaugurato la pista ciclabile. → … della pista ciclabile",
+     "acceptedAnswers": [
+      "inaugurazione"
+     ],
+     "modelAnswer": "Inaugurazione della pista ciclabile"
+    },
+    {
+     "id": "s7",
+     "start": "Il traghetto per la Sardegna è partito in ritardo. → … in ritardo per il traghetto per la Sardegna",
+     "acceptedAnswers": [
+      "partenza"
+     ],
+     "modelAnswer": "Partenza in ritardo per il traghetto per la Sardegna"
+    },
+    {
+     "id": "s8",
+     "start": "Il numero dei turisti diminuisce. → … del numero dei turisti",
+     "acceptedAnswers": [
+      "diminuzione"
+     ],
+     "modelAnswer": "Diminuzione del numero dei turisti"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Una parola sola! Completa con l’aggettivo che ha lo stesso significato. Forma l’aggettivo dal verbo o dall’aggettivo a sinistra.",
+   "promptHelp": "Nur ein Wort! Ergänze das Adjektiv mit derselben Bedeutung. Bilde es aus dem Verb oder Adjektiv links.",
+   "explanation": "Che si può … = -abile; che non si può … = in- + -abile. Davanti a r: ir-; onesto vuole dis-.",
+   "explanationHelp": "„was man … kann“ = -abile, „was man nicht … kann“ = in- + -abile. Vor r: ir-. onesto bildet das Gegenteil mit dis-.",
+   "type": "gap_fill",
+   "text": "un errore che si può evitare = un errore [[g1]]\nun sogno che si può realizzare = un sogno [[g2]]\nun rumore che non si può sopportare = un rumore [[g3]]\nuna serata che non si può dimenticare = una serata [[g4]]\nuna persona che non è onesta = una persona [[g5]]\nun comportamento che non è responsabile = un comportamento [[g6]]",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "evitabile"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "realizzabile"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "insopportabile"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "indimenticabile"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "disonesta"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "irresponsabile"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -118,7 +118,7 @@ const before = r => r.key && !r.reject && !r.missing; // Bewertung bis Build 26
   ok(q21.type === 'gap_fill' && q21.gaps.length === 9, 'F26-11: b1b2-021 q2 als Lückentext');
   const r21 = scoreAnswer(q21, JSON.stringify({ g1: 'lunghissimo', g2: 'intensissima', g3: 'tranquillissime', g4: 'utilissime', g5: 'relativo', g6: 'assoluto', g7: 'relativo', g8: 'della', g9: 'dei' }));
   ok(r21.got === 9, 'F26-11: b1b2-021 Musterlösung volle Punkte');
-  for (const id of ['g-daje-202-200', 'g-daje-b1b2-031']) {
+  for (const id of ['g-daje-b1b2-031']) {
     const q2 = byId(id).questions.find(x => x.id === 'q2');
     ok(q2.type === 'gap_fill' && !/__/.test(q2.text) && !/→ \[\[g/.test(q2.text), 'F26-11: ' + id + ' Lücke steht im Satz (kein „__ … → ___“)');
   }

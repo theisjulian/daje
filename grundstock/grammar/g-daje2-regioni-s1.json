@@ -1,0 +1,134 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje2-regioni-s1",
+ "title": "Presento una regione",
+ "language": "it",
+ "level": "A2",
+ "description": "L’Italia in venti regioni · Presento una regione · livello difficile.",
+ "topics": [
+  "L’Italia in venti regioni",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Regioni d’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153921576: https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Einwohnerzahl, Fläche, Gemeinden, Hauptort und Provinzen von sechs Regionen aus der Tabelle (Stand 1.1.2025); Einwohnerzahlen und Flächen gerundet, die übrigen Zahlen wie in der Quelle. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Regioni d’Italia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-21"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Italia centrale“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 24. Dezember 2026, Version 153963536: https://it.wikipedia.org/w/index.php?title=Italia_centrale&oldid=153963536, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Italia_centrale&action=history). Bearbeitet und vereinfacht für die Übung (daje): Nur die Zuordnung von Toskana, Umbrien und Latium zur Mitte. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Italia_centrale&oldid=153963536",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Italia_centrale&oldid=153963536",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Italia centrale",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-24"
+   }
+  }
+ ],
+ "estimatedMinutes": 17,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "regioni"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Gliederung Italiens (regioni, capoluoghi, province, comuni; Nord, Centro, Sud); Vergleiche"
+ },
+ "grammar": {
+  "topic": "daje2-regioni",
+  "topicTitle": "L’Italia in venti regioni",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 61,
+  "rule": "**Parlare delle regioni**\n**Dove?** Con le regioni si usa di solito **in**: _in Toscana, in Sicilia, in Piemonte_. Con **il Lazio** e **le Marche** si usa la preposizione con l’articolo: _**nel** Lazio, **nelle** Marche_. Con le città si usa **a**: _a Bologna_.\n**Confrontare due regioni**\n| più … di / meno … di | Il Molise è **più** piccolo **della** Puglia. |\n| più / meno + nome + che in | Nel Lazio ci sono **meno** comuni **che in** Piemonte. |\n| la più … | È la regione **più** grande **d’**Italia. |\n**Numeri grandi:** _un milione **di** abitanti_, ma _centomila abitanti_.",
+  "ruleHelp": "**Über die Regionen sprechen**\n**Wo?** Bei Regionen meist **in** (_in Toscana, in Sicilia_). Bei **il Lazio** und **le Marche** steht die Präposition mit Artikel: _**nel** Lazio, **nelle** Marche_. Bei Städten **a** (_a Bologna_).\n**Zwei Regionen vergleichen:** _più/meno … **di**_ vor Nomen (di + Artikel: _della Puglia_), aber _più/meno … **che**_, wenn ein Ausdruck mit Präposition folgt (_che in Piemonte_).\n**Große Zahlen:** _un milione **di** abitanti_, aber _centomila abitanti_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Per una presentazione devi leggere bene i numeri. Abbina le cifre alle parole.",
+   "promptHelp": "Für einen Vortrag musst du Zahlen gut vorlesen. Ordne die Ziffern den Wörtern zu.",
+   "explanation": "In italiano i numeri fino a 999.999 si scrivono in una parola sola: ottocentocinquantunomila. «Mille» al plurale diventa «-mila». Dopo «milione/milioni» ci vuole «di» prima del nome: dieci milioni di abitanti.",
+   "explanationHelp": "Zahlen bis 999.999 schreibt man in einem Wort. Der Plural von „mille“ ist „-mila“. Nach „milione/milioni“ steht „di“ vor dem Nomen.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "92",
+     "right": "novantadue"
+    },
+    {
+     "id": "p2",
+     "left": "378",
+     "right": "trecentosettantotto"
+    },
+    {
+     "id": "p3",
+     "left": "1501",
+     "right": "millecinquecentouno"
+    },
+    {
+     "id": "p4",
+     "left": "8500",
+     "right": "ottomilacinquecento"
+    },
+    {
+     "id": "p5",
+     "left": "123.000",
+     "right": "centoventitremila"
+    },
+    {
+     "id": "p6",
+     "left": "851.000",
+     "right": "ottocentocinquantunomila"
+    }
+   ],
+   "distractors": [
+    "ottantacinquemila",
+    "millecentocinquanta"
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "La classe partner prepara un quiz sulle regioni. Scegli una delle sei regioni e presentala in un breve testo (80–100 parole): dov’è, qual è il capoluogo, quanti abitanti e quanti comuni ha. Confronta la regione con almeno un’altra regione. Alla fine di’ perché vuoi visitare la regione e fai una domanda per il quiz.",
+   "promptHelp": "Die Partnerklasse bereitet ein Quiz über die Regionen vor. Wähle eine der sechs Regionen und stelle sie in einem kurzen Text auf Italienisch vor (80–100 Wörter): Lage, Hauptort, Einwohner, Gemeinden. Vergleiche sie mit mindestens einer anderen Region. Sag am Ende, warum du sie besuchen willst, und stell eine Quizfrage.",
+   "explanation": "Controlla: (1) **Dati:** parte d’Italia, capoluogo, abitanti e comuni sono giusti? (2) **Confronto:** almeno una frase con «più/meno … di» o «più/meno … che in». (3) **Preposizioni:** in Umbria, ma nel Lazio. (4) **Fine:** un motivo e una domanda per il quiz.",
+   "explanationHelp": "Prüfe selbst: (1) **Daten:** Lage, Hauptort, Einwohner und Gemeinden richtig? (2) **Vergleich:** mindestens ein Satz mit „più/meno … di“ oder „più/meno … che in“. (3) **Präpositionen:** in Umbria, aber nel Lazio. (4) **Schluss:** ein Grund und eine Quizfrage.",
+   "type": "open_answer",
+   "modelAnswer": "Ciao a tutti! Vi presento l’Umbria. È una regione dell’Italia centrale e il suo capoluogo è Perugia. Le province sono solo due: Perugia e Terni. In Umbria vivono circa 851.000 persone e ci sono 92 comuni. È molto più piccola della Toscana e ha meno abitanti del Lazio, ma ha molti più abitanti della Valle d’Aosta. Vorrei visitare l’Umbria perché mi piacciono le città antiche e perché vorrei vedere una regione meno famosa. Ecco la mia domanda per il quiz: quale regione è più grande, l’Umbria o il Lazio?",
+   "lines": 9
+  }
+ ],
+ "reading": {
+  "title": "Sei regioni in cifre (da Wikipedia, adattato)",
+  "text": "Sei regioni in cifre (1° gennaio 2025, numeri arrotondati)\n\n**Lombardia** (Nord) · capoluogo: Milano · 10 milioni di abitanti · 23.900 km² · 1501 comuni\n\n**Valle d’Aosta** (Nord) · capoluogo: Aosta · 123.000 abitanti · 3300 km² · 74 comuni\n\n**Toscana** (Centro) · capoluogo: Firenze · 3,7 milioni di abitanti · 23.000 km² · 273 comuni\n\n**Umbria** (Centro) · capoluogo: Perugia · 851.000 abitanti · 8500 km² · 92 comuni · due province: Perugia e Terni\n\n**Lazio** (Centro) · capoluogo: Roma · 5,7 milioni di abitanti · 17.200 km² · 378 comuni\n\n**Sicilia** (isole) · capoluogo: Palermo · 4,8 milioni di abitanti · 25.800 km² · 391 comuni\n\nLa Sicilia è la regione più grande d’Italia, la Valle d’Aosta è la più piccola. La Lombardia è la regione con più abitanti e con più comuni.\n\n**Parole utili:** la cifra (le cifre) = die Zahl, die Ziffer · arrotondato (arrotondati) = gerundet · l’abitante = der Einwohner, die Einwohnerin · km² (chilometri quadrati) = Quadratkilometer"
+ },
+ "reviewStatus": "unchecked"
+}

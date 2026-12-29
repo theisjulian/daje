@@ -1,0 +1,138 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-in-primo-piano-l1",
+ "title": "Che cosa è in evidenza?",
+ "language": "it",
+ "level": "A1",
+ "description": "Il gelato lo prendo io: mettere in evidenza · Che cosa è in evidenza? · livello facile.",
+ "topics": [
+  "Il gelato lo prendo io: mettere in evidenza",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · einfacher Aussagesatz; gewöhnliche und markierte Stellung der Satzglieder (Lenkung des Fokus)"
+ },
+ "grammar": {
+  "topic": "daje1-in-primo-piano",
+  "topicTitle": "Il gelato lo prendo io: mettere in evidenza",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 24,
+  "rule": "L’ordine normale è **soggetto + verbo + oggetto**: _Marta prepara la cena._\nVuoi mettere una parola **in evidenza**? Cambia l’ordine!\n- **Il soggetto dopo il verbo**: è importante **chi** lo fa. _– Chi prepara la cena? – La prepara **Marta**!_ · _Oggi cucino **io**!_\n- Anche con **anche**: _Resto a casa **anch’io**._\n- **L’oggetto all’inizio + pronome**: parliamo di questa cosa. Il pronome **lo, la, li, le** va prima del verbo:\n| la cena | **La cena** **la** prepara Marta. |\n| i piatti | **I piatti** **li** lavo dopo. |\n| il pane | **Il pane** non **lo** compro oggi. |",
+  "ruleHelp": "Normal ist **Subjekt + Verb + Objekt**: _Marta prepara la cena._ Im Deutschen betonen wir ein Wort oft nur mit der Stimme („**Ich** koche!“). Im Italienischen ändert man dafür gern die **Stellung**:\n**Subjekt hinter das Verb**: Wichtig ist, **wer** es tut. _Oggi cucino io!_ (Heute koche **ich**!) Auch: _Resto a casa anch’io._ (Ich bleibe auch zu Hause.)\n**Objekt an den Anfang**: Das ist unser Thema. Dann kommt zusätzlich das passende **Pronomen** (lo, la, li, le) vor das Verb: _I piatti li lavo dopo._ (Das Geschirr spüle ich später ab.) Im Deutschen gibt es dieses zweite Pronomen nicht. **non** steht vor dem Pronomen: _Il pane non lo compro oggi._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Guarda l’ordine delle parole. Che cosa è in evidenza?",
+   "promptHelp": "Achte auf die Wortstellung. Was wird hervorgehoben?",
+   "explanation": "Offro io! = io, non un’altra persona. I compiti li faccio domani: l’oggetto è all’inizio e c’è il pronome li.",
+   "explanationHelp": "Offro io! = ich, niemand anderes. I compiti li faccio domani: Das Objekt steht vorn, dazu kommt das Pronomen li.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "n",
+     "label": "ordine normale"
+    },
+    {
+     "id": "s",
+     "label": "soggetto dopo il verbo"
+    },
+    {
+     "id": "o",
+     "label": "oggetto all’inizio"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Noi vediamo un film.",
+     "category": "n"
+    },
+    {
+     "id": "i2",
+     "text": "Stasera cucina papà.",
+     "category": "s"
+    },
+    {
+     "id": "i3",
+     "text": "Io preparo i panini.",
+     "category": "n"
+    },
+    {
+     "id": "i4",
+     "text": "La musica la metto dopo.",
+     "category": "o"
+    },
+    {
+     "id": "i5",
+     "text": "Paolo compra i biglietti.",
+     "category": "n"
+    },
+    {
+     "id": "i6",
+     "text": "Offro io!",
+     "category": "s"
+    },
+    {
+     "id": "i7",
+     "text": "Il cane lo porto al parco.",
+     "category": "o"
+    },
+    {
+     "id": "i8",
+     "text": "Mia sorella lava la macchina.",
+     "category": "n"
+    },
+    {
+     "id": "i9",
+     "text": "Telefoni tu al medico?",
+     "category": "s"
+    },
+    {
+     "id": "i10",
+     "text": "I compiti li faccio domani.",
+     "category": "o"
+    },
+    {
+     "id": "i11",
+     "text": "Viene anche Sara.",
+     "category": "s"
+    },
+    {
+     "id": "i12",
+     "text": "Le chiavi le ho in tasca.",
+     "category": "o"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Sagt den Satz „Ich bezahle heute“ dreimal und betont jedes Mal ein anderes Wort. Was ändert sich?",
+   "An der Eisdiele wollen alle zahlen. Was ruft ihr auf Italienisch?"
+  ]
+ }
+}

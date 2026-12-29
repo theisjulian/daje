@@ -51,7 +51,7 @@
    "explanation": "Verbo principale al presente → congiuntivo presente o passato; al passato (speravo, pensavo) → congiuntivo imperfetto o trapassato. dopo che + indicativo. Futuro nel passato → condizionale passato. Nel parlato si sente spesso l’indicativo anche dopo benché o sono contenta che, ma nei testi scritti e all’esame è considerato un errore.",
    "explanationHelp": "Hauptsatz im Präsens → congiuntivo presente oder passato; in der Vergangenheit (speravo, pensavo) → congiuntivo imperfetto oder trapassato. dopo che + Indikativ. Zukunft in der Vergangenheit → condizionale passato. In der gesprochenen Sprache hört man auch nach benché oder sono contenta che oft den Indikativ; in geschriebenen Texten und in Prüfungen gilt er als Fehler.",
    "type": "gap_choice",
-   "text": "Benché [[g1]] solo diciotto anni, Sara vive già da sola.\nTi presto il libro affinché tu [[g2]] preparare la relazione.\nNon usciamo, a meno che non [[g3]] di piovere.\nQualora [[g4]] bisogno di aiuto, può scrivermi a questo indirizzo.\nNonostante [[g5]] stanco, Luca ha finito il lavoro.\nSperavo che tu [[g6]] alla festa.\nSono contenta che ieri tu [[g7]] con noi.\nPensavo che il film [[g8]].\nDopo che [[g9]] la scuola, Matteo ha lavorato un anno in Spagna.\nIl professore ha detto che il giorno dopo [[g10]] i compiti.",
+   "text": "Benché [[g1]] solo diciotto anni, Sara vive già da sola.\nTi presto il libro affinché tu [[g2]] preparare la relazione.\nNon usciamo, a meno che non [[g3]] di piovere.\nQualora [[g4]] bisogno di aiuto, può scrivermi a questo indirizzo.\nNonostante [[g5]] stanco, Luca ha finito il lavoro.\nSperavo che tu [[g6]] alla festa.\nSono contenta che ieri tu [[g7]] con noi.\nPensavo che il film [[g8]].\nDopo che gli ospiti [[g9]], abbiamo riordinato la cucina.\nIl professore ha detto che il giorno dopo [[g10]] i compiti.",
    "gaps": [
     {
      "id": "g1",
@@ -128,11 +128,11 @@
     {
      "id": "g9",
      "options": [
-      "aveva finito",
-      "avesse finito",
-      "finisse"
+      "sono usciti",
+      "fossero usciti",
+      "uscissero"
      ],
-     "answer": "aveva finito"
+     "answer": "sono usciti"
     },
     {
      "id": "g10",

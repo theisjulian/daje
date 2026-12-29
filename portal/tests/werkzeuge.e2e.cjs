@@ -488,11 +488,12 @@ async function step(name, fn) {
     const tabs = await q.$$eval('[data-gr-band]', bs => bs.map(b => b.textContent.trim()));
     assert.ok(!tabs.some(t => /^6\. Lernjahr/.test(t)), tabs.join());
     assert.ok(tabs.includes('5./6. LernjahrKlasse 12/13'), tabs.join());
-    const titles = await q.$$eval('.gr-topic b', bs => bs.map(b => b.textContent));
-    assert.equal(new Set(titles).size, titles.length, 'doppelte Themen');
+    // Build 56: ein Thema darf bei mehreren Lehrplanpunkten stehen, aber je Punkt nur einmal
+    const doppelt = await q.$$eval('.et-punkte > li', ls => ls.filter(l => { const t = [...l.querySelectorAll('.et-zeile b')].map(b => b.textContent); return new Set(t).size !== t.length; }).length);
+    assert.equal(doppelt, 0, 'doppelte Themen');
     // Zwilling: Themenseite schaltet zwischen Klasse 12 und 13, IDs bleiben
-    // B13: Abschnitt „Abitur-Training“ steht oben – das erste Grammatikthema liegt danach
-    await q.click('.gr-unit:not(.gr-abi) .gr-topic');
+    await q.evaluate(() => document.querySelectorAll('details.et').forEach(d => (d.open = true)));
+    await q.click('.et-zeile[data-gr-topic="it12-grammatica"]');
     assert.equal(await q.evaluate(() => GR_STATE.topic), 'it12-grammatica');
     await q.click('.gr-twin [aria-selected="false"]');
     assert.equal(await q.evaluate(() => GR_STATE.topic), 'it13-grammatica');

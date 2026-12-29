@@ -1,0 +1,161 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje12-istituzioni-l1",
+ "title": "Chi fa che cosa?",
+ "language": "it",
+ "level": "B2",
+ "description": "Istituzioni, Stato e Chiesa · Chi fa che cosa? · livello facile.",
+ "topics": [
+  "Istituzioni, Stato e Chiesa",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Sachangaben nach: Costituzione della Repubblica Italiana, Art. 55, 70, 83, 87, 92–95, 101, 114, 117, 121; eigene Formulierungen; die übrigen Titel der Verfassung sind auf derselben Seite verlinkt. Textgrundlage: Governo Italiano, Presidenza del Consiglio dei Ministri (www.governo.it): https://www.governo.it/it/costituzione-italiana/parte-seconda-ordinamento-della-repubblica/titolo-i-il-parlamento/2852, abgerufen am 29.12.2026. Amtliches Werk: Gesetzestexte sind nach Art. 5 der Legge 22 aprile 1941, n. 633 (italienisches Urheberrechtsgesetz) vom Urheberrechtsschutz ausgenommen.",
+   "url": "https://www.governo.it/it/costituzione-italiana/parte-seconda-ordinamento-della-repubblica/titolo-i-il-parlamento/2852",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://www.governo.it/it/costituzione-italiana/parte-seconda-ordinamento-della-repubblica/titolo-i-il-parlamento/2852",
+    "author": "Assemblea Costituente",
+    "title": "Costituzione della Repubblica Italiana",
+    "site": "www.governo.it",
+    "date": "1947"
+   }
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Kompetenzen und Themen",
+   "section": ""
+  },
+  "grade": 12,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It12/13 5"
+ },
+ "grammar": {
+  "topic": "daje12-istituzioni",
+  "topicTitle": "Istituzioni, Stato e Chiesa",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 3200,
+  "rule": "**L’Italia è una Repubblica parlamentare.** I poteri sono divisi:\n| **il Parlamento** (Camera dei deputati + Senato della Repubblica) | fa le **leggi**, vota la **fiducia** al Governo; è eletto per 5 anni |\n| **il Governo** (presidente del Consiglio + ministri) | guida la politica del Paese; ha bisogno della fiducia di **tutte e due** le Camere |\n| **il presidente della Repubblica** (capo dello Stato, 7 anni) | rappresenta l’unità nazionale, **nomina** il presidente del Consiglio, **promulga** le leggi, può **sciogliere** le Camere |\n| **la magistratura** (i giudici) | amministra la **giustizia**; è indipendente dagli altri poteri |\n| **Regioni, Province, Città metropolitane, Comuni** | enti autonomi con statuti propri; le 20 Regioni fanno anche leggi, 5 hanno uno statuto speciale |\n**Stato e Chiesa** – La Costituzione li definisce «indipendenti e sovrani» (art. 7). I loro rapporti si basano sui **Patti Lateranensi** (1929); nel 1984 è stato modificato **il Concordato**. Tutte le confessioni sono libere davanti alla legge (art. 8).\n**Parole utili:** _eleggere_ (i cittadini un deputato) ≠ _nominare_ (il presidente un ministro) · _approvare_ → _promulgare_ → _entrare in vigore_ · _dare / negare la fiducia_ · _dimettersi_\n**Attenzione:** _il presidente **del Consiglio**_ = capo del Governo; _il presidente **della Repubblica**_ = capo dello Stato. _La Camera_ da sola = la Camera dei deputati.",
+  "ruleHelp": "**Italien ist eine parlamentarische Republik.** _il Parlamento_ (Abgeordnetenkammer + Senat) macht die Gesetze und spricht der Regierung das Vertrauen aus (_la fiducia_); _il Governo_ = Ministerpräsident/in (_presidente del Consiglio_) und Minister, braucht das Vertrauen **beider** Kammern; _il presidente della Repubblica_ = Staatsoberhaupt, auf 7 Jahre gewählt: ernennt den Regierungschef, verkündet Gesetze (_promulgare_), kann die Kammern auflösen (_sciogliere_); _la magistratura_ = Richterschaft, unabhängig; _Regioni, Province, Città metropolitane, Comuni_ = selbstständige Gebietskörperschaften, 5 der 20 Regionen mit Sonderstatut (_statuto speciale_).\n**Staat und Kirche:** laut Verfassung „unabhängig und souverän“ (Art. 7). Grundlage sind die Lateranverträge (_Patti Lateranensi_, 1929); 1984 wurde das Konkordat geändert. Alle Bekenntnisse (_confessioni_) sind vor dem Gesetz frei (Art. 8).\n**Wörter:** _eleggere_ = wählen ≠ _nominare_ = ernennen; _entrare in vigore_ = in Kraft treten; _dimettersi_ = zurücktreten.\n**Achtung:** _presidente del Consiglio_ = Regierungschef/in, _presidente della Repubblica_ = Staatsoberhaupt."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "categorize",
+   "prompt": "Chi ha questo compito in Italia? Abbina ogni compito all’istituzione giusta.",
+   "promptHelp": "Wer hat in Italien diese Aufgabe? Ordne jede Aufgabe der richtigen Institution zu.",
+   "explanation": "Il Parlamento fa le leggi, dà la fiducia ed elegge il capo dello Stato, insieme ai delegati delle Regioni. Il presidente della Repubblica nomina, promulga, rappresenta. I ministri guidano i ministeri. I giudici amministrano la giustizia. La carta d’identità si chiede al proprio Comune.",
+   "explanationHelp": "Das Parlament macht Gesetze, spricht das Vertrauen aus und wählt zusammen mit Delegierten der Regionen das Staatsoberhaupt. Der Staatspräsident ernennt, verkündet, repräsentiert. Die Minister leiten die Ministerien. Die Gerichte sprechen Recht. Den Personalausweis beantragt man bei der Gemeinde.",
+   "categories": [
+    {
+     "id": "p",
+     "label": "Parlamento"
+    },
+    {
+     "id": "g",
+     "label": "Governo"
+    },
+    {
+     "id": "r",
+     "label": "presidente della Repubblica"
+    },
+    {
+     "id": "m",
+     "label": "magistratura"
+    },
+    {
+     "id": "e",
+     "label": "Regioni e Comuni"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "discutere e approvare le leggi dello Stato",
+     "category": "p"
+    },
+    {
+     "id": "i2",
+     "text": "nominare il presidente del Consiglio",
+     "category": "r"
+    },
+    {
+     "id": "i3",
+     "text": "amministrare la giustizia in nome del popolo",
+     "category": "m"
+    },
+    {
+     "id": "i4",
+     "text": "chiedere la fiducia alle due Camere",
+     "category": "g"
+    },
+    {
+     "id": "i5",
+     "text": "rilasciare la carta d’identità ai cittadini",
+     "category": "e"
+    },
+    {
+     "id": "i6",
+     "text": "eleggere il capo dello Stato in seduta comune",
+     "category": "p"
+    },
+    {
+     "id": "i7",
+     "text": "promulgare le leggi",
+     "category": "r"
+    },
+    {
+     "id": "i8",
+     "text": "decidere se un accusato è colpevole o innocente",
+     "category": "m"
+    },
+    {
+     "id": "i9",
+     "text": "dirigere i ministeri",
+     "category": "g"
+    },
+    {
+     "id": "i10",
+     "text": "approvare le leggi regionali",
+     "category": "e"
+    },
+    {
+     "id": "i11",
+     "text": "rappresentare l’unità nazionale",
+     "category": "r"
+    },
+    {
+     "id": "i12",
+     "text": "dare o togliere la fiducia al Governo",
+     "category": "p"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Wer macht in Deutschland die Gesetze, wer ernennt die Regierung, wer vertritt den Staat? Sucht die italienischen Entsprechungen.",
+   "Vatikanstadt ist ein eigener Staat mitten in Rom. Was wisst ihr darüber, wie es dazu kam?"
+  ]
+ },
+ "reviewStatus": "unchecked"
+}

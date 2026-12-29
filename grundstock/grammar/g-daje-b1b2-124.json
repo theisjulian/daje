@@ -39,44 +39,48 @@
   "topicTitle": "Ripasso: i tempi del passato nel racconto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9306
+  "order": 9306,
+  "rule": "**Ogni tempo ha un compito nel racconto:**\n| imperfetto | sfondo: situazione, descrizione, abitudine | _**Pioveva** e la strada **era** vuota._ |\n| passato prossimo | azione conclusa: che cosa è successo? | _A un certo punto **è arrivato** un taxi._ |\n| trapassato prossimo | un fatto **ancora prima** | _**Avevo perso** l’ultimo autobus._ |\n| condizionale passato | futuro visto dal passato; desiderio non realizzato | _Ha detto che **sarebbe venuto**. **Avrei voluto** aspettare._ |\n**mentre** + imperfetto; durata chiusa (_per due ore_) + passato prossimo.\n**Ausiliare: essere** con i verbi riflessivi, molti verbi di movimento (_andare, uscire, salire, tornare_) e di cambiamento o stato (_nascere, diventare, rimanere, essere_); **avere** con l’oggetto diretto e con molti altri verbi (_camminare, dormire_).\n**Participio:** con essere concorda con il soggetto (_Marta è uscit**a**_); con avere resta in -o, ma concorda con lo, la, li, le (_**l’**ho incontrat**a**_).\nNei testi letterari c’è il **passato remoto** al posto del passato prossimo (_uscì_ = è uscito): basta riconoscerlo.",
+  "ruleHelp": "**Jede Zeit hat ihre Aufgabe:** **imperfetto** = Hintergrund, Beschreibung, Gewohnheit („wie war es?“); **passato prossimo** = abgeschlossene Handlung („was passierte dann?“); **trapassato prossimo** (_avevo / ero_ + Partizip) = war **vorher** schon geschehen (deutsch: „hatte / war …“); **condizionale passato** = Zukunft aus Sicht der Vergangenheit (_ha detto che sarebbe venuto_: er sagte, er würde kommen) oder unerfüllter Wunsch (_avrei voluto_: ich hätte gern …).\n_mentre_ + imperfetto; begrenzte Dauer (_per due ore_) + passato prossimo.\n**Hilfsverb:** _essere_ bei reflexiven Verben, vielen Verben der Bewegung und der Zustandsänderung; **anders als im Deutschen** auch bei _essere_ selbst (_sono stato_), aber _avere_ bei _ho camminato, ho nuotato_.\n**Partizip:** mit _essere_ an das Subjekt angleichen, mit _avere_ nur nach lo, la, li, le.\nDas **passato remoto** (_uscì_) in Erzähltexten musst du nur erkennen."
  },
- "estimatedMinutes": 12,
+ "estimatedMinutes": 10,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "La nostra famiglia usava un gruppo di messaggi per organizzare pranzi e visite. All’inizio sembrava comodo, poi [[g1]] (aumentare) le fotografie e le battute. Mia zia cercava l’orario di un appuntamento e non riusciva a trovarlo. Un giorno ha scritto: «Potete mandarmi soltanto l’informazione che serve?».\nNessuno voleva escluderla. Mio cugino ha proposto un secondo gruppo per gli avvisi pratici. Gli [[g2]] (rispondere, noi) che forse [[g3]] (bastare) usare un titolo chiaro. La nonna ha spiegato che [[g4]] (leggere) i messaggi una volta al giorno, non continuamente. Le abbiamo chiesto quale sistema [[g5]] (preferire) e lei ha scelto una telefonata per gli accordi urgenti.\nDopo quella discussione [[g6]] (cambiare, noi) poche cose. Ogni avviso comincia con una data; le risposte importanti [[g7]] (ripetere, passivo con venire) in un messaggio conclusivo. Chi organizza qualcosa lo comunica anche a chi non usa il gruppo. Le fotografie [[g8]] (rimanere), ma prima di condividere immagini di altre persone chiediamo se sono d’accordo.\nIl sistema non funziona sempre. A volte qualcuno [[g9]] (dimenticare) il titolo o risponde a una domanda vecchia. Tuttavia discutiamo meno, perché [[g10]] (sapere, noi) che una mancata risposta non significa automaticamente disinteresse. Un gruppo digitale è utile quando tiene conto delle abitudini reali delle persone. Non deve obbligarle tutte a essere presenti nello stesso modo e nello stesso momento.",
+   "prompt": "Nel gruppo di messaggi della famiglia arrivavano troppe battute e fotografie. Come hanno risolto il problema? Completa il testo: imperfetto e passato prossimo per quello che è successo, presente per come funziona oggi; una volta serve il congiuntivo imperfetto.",
+   "text": "La nonna [[g11]] (spiegare) che [[g4]] (leggere) i messaggi una volta al giorno, non continuamente. Noi le [[g12]] (chiedere) quale sistema [[g5]] (preferire) e lei [[g13]] (scegliere) una telefonata per gli accordi urgenti.\nDopo quella discussione noi [[g6]] (cambiare) poche cose. Ora ogni avviso comincia con una data; le risposte importanti [[g7]] (ripetere, passivo con venire) in un messaggio conclusivo. Le fotografie [[g8]] (rimanere), ma prima di condividere immagini di altre persone chiediamo se sono d’accordo.\nIl sistema non funziona sempre. A volte qualcuno [[g9]] (dimenticare) il titolo o risponde a una domanda vecchia. Tuttavia discutiamo meno, perché [[g10]] (sapere, noi) che una mancata risposta non significa automaticamente disinteresse.",
    "gaps": [
     {
-     "id": "g1",
+     "id": "g11",
      "acceptedAnswers": [
-      "sono aumentate"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "abbiamo risposto"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "bastava"
+      "ha spiegato"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "leggeva"
+      "leggeva",
+      "legge"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "abbiamo chiesto"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "preferisse"
+      "preferisse",
+      "preferiva"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "ha scelto"
      ]
     },
     {
@@ -110,7 +114,9 @@
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+   "promptHelp": "In der Nachrichtengruppe der Familie kamen zu viele Witze und Fotos. Wie wurde das gelöst? Ergänze den Text: imperfetto und passato prossimo für das, was geschah, presente für das, was heute gilt; einmal brauchst du den congiuntivo imperfetto.",
+   "explanation": "Fatti: «ha spiegato», «abbiamo chiesto», «ha scelto», «abbiamo cambiato». Abitudine: «leggeva» (o «legge», se lo fa ancora oggi). Domanda indiretta: «quale sistema preferisse» (nella lingua parlata anche «preferiva»). Da «Ora» in poi: presente.",
+   "explanationHelp": "Ereignisse im passato prossimo; Gewohnheit: leggeva (oder legge, wenn es heute noch gilt). Indirekte Frage: preferisse (umgangssprachlich auch preferiva). Ab „Ora“ steht das Präsens."
   }
  ]
 }

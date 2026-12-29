@@ -52,7 +52,7 @@
    "explanation": "rispondere **a** Sara → le rispondo · mandare le foto **a** Davide → gli mandiamo · dieci messaggi → ne leggo due.",
    "explanationHelp": "rispondere a Sara → le · mandare a Davide → gli · Menge → ne.",
    "type": "gap_fill",
-   "text": "La nostra classe ha una chat: [[g1]] usiamo per i compiti.\nIl prof di italiano non [[g2]] legge, perché a scuola non ha il telefono.\nQuando Davide è malato, [[g3]] mandiamo le foto della lavagna.\nLui [[g4]] guarda a casa e fa gli esercizi.\nChiara scrive dieci messaggi al giorno, ma io [[g5]] leggo solo due.\nAnche Sara scrive tanto: [[g6]] rispondo sempre con un’emoji.\nI video divertenti? Matteo [[g7]] manda ogni sera.\nIl sabato andiamo spesso al parco: [[g8]] andiamo in bici.\nE il telefono? [[g9]] lasciamo nello zaino!",
+   "text": "La nostra classe ha una chat: [[g1]] usiamo per i compiti.\nIl prof di italiano non [[g2]] legge: è solo per noi.\nQuando Davide è malato, [[g3]] mandiamo le foto della lavagna.\nLui [[g4]] guarda a casa e fa gli esercizi.\nChiara scrive dieci messaggi al giorno, ma io [[g5]] leggo solo due.\nAnche Sara scrive tanto: [[g6]] rispondo sempre con un’emoji.\nI video divertenti? Matteo [[g7]] manda ogni sera.\nIl sabato andiamo spesso al parco: [[g8]] andiamo in bici.\nE il telefono? [[g9]] lasciamo nello zaino!",
    "gaps": [
     {
      "id": "g1",

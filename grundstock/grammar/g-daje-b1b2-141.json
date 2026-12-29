@@ -39,32 +39,22 @@
   "topicTitle": "Forme del congiuntivo e del condizionale",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9601
+  "order": 9601,
+  "rule": "**Congiuntivo presente** – dopo _penso che, spero che, voglio che, è meglio che_:\n| -are → **-i** | parli, parli, parli, parliamo, parliate, parlino |\n| -ere, -ire → **-a** | prenda, prenda, prenda, prendiamo, prendiate, prendano |\n| irregolari | essere: **sia** · avere: **abbia** · andare: **vada** · fare: **faccia** · dire: **dica** · venire: **venga** · potere: **possa** · capire: **capisca** · volere: **voglia** |\n**Congiuntivo imperfetto** – dopo _pensavo che, speravo che, vorrei che_ e dopo **se** (ipotesi):\n| parlare | parla**ssi**, parla**ssi**, parla**sse**, parla**ssimo**, parla**ste**, parla**ssero** |\n| irregolari | essere: **fossi** · fare: **facessi** · dire: **dicessi** |\n**Condizionale presente** – desiderio, consiglio, conseguenza: tema del futuro + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**: _parl**e**rei, **sar**ei, **avr**ei, **potr**ei, **vorr**ei, **verr**ei_.\n_**Se avessi** tempo, **verrei**._ Mai il condizionale subito dopo il **se** dell’ipotesi!\n**Analizzare una forma:** infinito, modo, tempo, persona. _parli_ può essere indicativo (tu) o congiuntivo (io, tu, lui/lei): decide la frase.",
+  "ruleHelp": "**Congiuntivo presente** nach Meinung, Wunsch, Wille, Notwendigkeit (_penso che, spero che, voglio che_): die Vokale „tauschen“: -are → **-i**, -ere/-ire → **-a**. Die drei Singularformen sind gleich, deshalb nennt man oft das Subjekt.\n**Congiuntivo imperfetto:** Einleitung in der Vergangenheit (_pensavo che_) oder im condizionale (_vorrei che_) und nach **se** im irrealen Satz.\n**Condizionale:** Futurstamm + **-ei, -esti, -ebbe …** = „würde / könnte / hätte“. Verwechsle nicht _parleremo_ (Futur) und _parleremmo_ (condizionale).\n_Se avessi tempo, verrei_ = Wenn ich Zeit hätte, würde ich kommen. **Nach se steht hier kein condizionale**, auch wenn man auf Deutsch „wenn ich … würde“ sagt.\n**Formen bestimmen:** Infinitiv, Modus, Zeit, Person. _parli_ kann Indikativ (tu) oder congiuntivo (io, tu, lui/lei) sein; der Satz entscheidet."
  },
- "estimatedMinutes": 36,
+ "estimatedMinutes": 8,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa le forme richieste. Persona, modo e tempo sono indicati.",
-   "text": "1. fare — congiuntivo imperfetto — io → [[g1]]\n2. fare — congiuntivo imperfetto — tu → [[g2]]\n3. fare — congiuntivo imperfetto — lui/lei → [[g3]]\n4. fare — congiuntivo imperfetto — noi → [[g4]]\n5. fare — congiuntivo imperfetto — voi → [[g5]]\n6. fare — congiuntivo imperfetto — loro → [[g6]]\n7. dire — congiuntivo imperfetto — io → [[g7]]\n8. dire — congiuntivo imperfetto — tu → [[g8]]\n9. dire — congiuntivo imperfetto — lui/lei → [[g9]]\n10. dire — congiuntivo imperfetto — noi → [[g10]]\n11. dire — congiuntivo imperfetto — voi → [[g11]]\n12. dire — congiuntivo imperfetto — loro → [[g12]]\n13. potere — congiuntivo imperfetto — io → [[g13]]\n14. potere — congiuntivo imperfetto — tu → [[g14]]\n15. potere — congiuntivo imperfetto — lui/lei → [[g15]]\n16. potere — congiuntivo imperfetto — noi → [[g16]]\n17. potere — congiuntivo imperfetto — voi → [[g17]]\n18. potere — congiuntivo imperfetto — loro → [[g18]]\n19. volere — congiuntivo imperfetto — io → [[g19]]\n20. volere — congiuntivo imperfetto — tu → [[g20]]\n21. volere — congiuntivo imperfetto — lui/lei → [[g21]]\n22. volere — congiuntivo imperfetto — noi → [[g22]]\n23. volere — congiuntivo imperfetto — voi → [[g23]]\n24. volere — congiuntivo imperfetto — loro → [[g24]]\n25. andare — congiuntivo imperfetto — io → [[g25]]\n26. andare — congiuntivo imperfetto — tu → [[g26]]\n27. andare — congiuntivo imperfetto — lui/lei → [[g27]]\n28. andare — congiuntivo imperfetto — noi → [[g28]]\n29. andare — congiuntivo imperfetto — voi → [[g29]]\n30. andare — congiuntivo imperfetto — loro → [[g30]]",
+   "prompt": "Completa le frasi con il congiuntivo imperfetto del verbo tra parentesi.",
+   "text": "1. Se (fare, io) [[g1]] più sport, starei meglio.\n2. Se (fare, noi) [[g4]] una pausa, poi lavoreremmo meglio.\n3. Vorrei che i miei vicini (fare) [[g6]] meno rumore.\n4. Se tu mi (dire) [[g8]] la verità, potrei aiutarti.\n5. Speravo che il prof (dire) [[g9]] qualcosa sull’esame.\n6. Se (potere, io) [[g13]] scegliere, vivrei al mare.\n7. Sarebbe bello se (potere, voi) [[g17]] restare fino a domenica.\n8. Non credevo che i pesci (potere) [[g18]] dormire a occhi aperti.\n9. Se Luca (volere) [[g21]], troverebbe il tempo.\n10. Pensavo che voi (volere) [[g23]] mangiare fuori.\n11. E se (andare, noi) [[g28]] al cinema stasera?\n12. Credevo che i bambini (andare) [[g30]] a scuola in autobus.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
       "facessi"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "facessi"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "facesse"
      ]
     },
     {
@@ -74,21 +64,9 @@
      ]
     },
     {
-     "id": "g5",
-     "acceptedAnswers": [
-      "faceste"
-     ]
-    },
-    {
      "id": "g6",
      "acceptedAnswers": [
       "facessero"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "dicessi"
      ]
     },
     {
@@ -104,45 +82,9 @@
      ]
     },
     {
-     "id": "g10",
-     "acceptedAnswers": [
-      "dicessimo"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "diceste"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "dicessero"
-     ]
-    },
-    {
      "id": "g13",
      "acceptedAnswers": [
       "potessi"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "potessi"
-     ]
-    },
-    {
-     "id": "g15",
-     "acceptedAnswers": [
-      "potesse"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "potessimo"
      ]
     },
     {
@@ -158,27 +100,9 @@
      ]
     },
     {
-     "id": "g19",
-     "acceptedAnswers": [
-      "volessi"
-     ]
-    },
-    {
-     "id": "g20",
-     "acceptedAnswers": [
-      "volessi"
-     ]
-    },
-    {
      "id": "g21",
      "acceptedAnswers": [
       "volesse"
-     ]
-    },
-    {
-     "id": "g22",
-     "acceptedAnswers": [
-      "volessimo"
      ]
     },
     {
@@ -188,39 +112,9 @@
      ]
     },
     {
-     "id": "g24",
-     "acceptedAnswers": [
-      "volessero"
-     ]
-    },
-    {
-     "id": "g25",
-     "acceptedAnswers": [
-      "andassi"
-     ]
-    },
-    {
-     "id": "g26",
-     "acceptedAnswers": [
-      "andassi"
-     ]
-    },
-    {
-     "id": "g27",
-     "acceptedAnswers": [
-      "andasse"
-     ]
-    },
-    {
      "id": "g28",
      "acceptedAnswers": [
       "andassimo"
-     ]
-    },
-    {
-     "id": "g29",
-     "acceptedAnswers": [
-      "andaste"
      ]
     },
     {
@@ -230,52 +124,7 @@
      ]
     }
    ],
-   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit sind angegeben."
-  },
-  {
-   "id": "q2",
-   "type": "gap_fill",
-   "prompt": "Completa le forme richieste. Persona, modo e tempo sono indicati.",
-   "text": "31. partire — congiuntivo imperfetto — io → [[g1]]\n32. partire — congiuntivo imperfetto — tu → [[g2]]\n33. partire — congiuntivo imperfetto — lui/lei → [[g3]]\n34. partire — congiuntivo imperfetto — noi → [[g4]]\n35. partire — congiuntivo imperfetto — voi → [[g5]]\n36. partire — congiuntivo imperfetto — loro → [[g6]]",
-   "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "partissi"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "partissi"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "partisse"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "partissimo"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "partiste"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "partissero"
-     ]
-    }
-   ],
-   "promptHelp": "Bilde die verlangten Formen. Person, Modus und Zeit sind angegeben."
+   "promptHelp": "Ergänze die Sätze mit dem congiuntivo imperfetto des Verbs in Klammern."
   }
  ]
 }

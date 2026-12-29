@@ -1,0 +1,178 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-raddoppiamento-s1",
+ "title": "Perché si sente la doppia?",
+ "language": "it",
+ "level": "B1",
+ "description": "A casa, davvero, soprattutto: il raddoppiamento fonosintattico · Perché si sente la doppia? · livello difficile.",
+ "topics": [
+  "A casa, davvero, soprattutto: il raddoppiamento fonosintattico",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Terzo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 15,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · wortübergreifende Aussprachephänomene (z. B. raddoppiamento fonosintattico)"
+ },
+ "grammar": {
+  "topic": "daje3-raddoppiamento",
+  "topicTitle": "A casa, davvero, soprattutto: il raddoppiamento fonosintattico",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 23,
+  "rule": "Dopo alcune parole la **consonante iniziale** della parola seguente si pronuncia **più lunga**, come una doppia. Si scrive _a casa_, ma si sente «ac**c**asa».\n**Quando?** Nella pronuncia standard, per esempio:\n- dopo molti **monosillabi**: **a, e, è, ho, ha, fa, che, tra, più …** → _è vero_ «èv**v**ero», _ho visto_ «ov**v**isto»\n- dopo le parole con l’**accento sull’ultima vocale** → _città bella_ «cittàb**b**ella», _farò tutto_ «faròt**t**utto»\n**Quando no?** Dopo gli **articoli** (_la casa_), dopo **mi, ti, lo, la, ne …** (_lo vedo_) e dopo **di** (_di Napoli_). E mai se la parola seguente comincia con una **vocale**.\n**Dove si sente?** In Toscana, a Roma e al Sud (con differenze da regione a regione), a teatro e nella dizione degli attori. Al **Nord** di solito non si sente. Non è un errore: è una differenza regionale.\n**E nella scrittura?** Di solito non si vede. Ma quando due parole sono diventate **una parola sola**, la doppia si scrive: _sopra + tutto → soprat**t**utto, da + vero → dav**v**ero, da’ + mi → dam**m**i_.",
+  "ruleHelp": "Nach bestimmten Wörtern wird der **Anfangskonsonant** des nächsten Wortes **länger** gesprochen, wie ein Doppelkonsonant: _a casa_ klingt wie „accasa“. Das nennt man **raddoppiamento fonosintattico** (Konsonantendehnung über die Wortgrenze hinweg).\n**Wann?** In der Standardaussprache zum Beispiel nach vielen einsilbigen Wörtern (a, e, è, ho, ha, fa, che, tra, più …) und nach Wörtern mit **Akzent auf dem letzten Vokal** (città, perché, farò).\n**Wann nicht?** Nach Artikeln, nach unbetonten Pronomen (mi, ti, lo, la, ne …) und nach _di_. Beginnt das nächste Wort mit einem Vokal, gibt es nichts zu verlängern.\n**Wo?** In der Toskana, in Rom und im Süden (mit regionalen Unterschieden), im Theater und bei geschulten Sprechern. Im **Norden** hört man es meistens nicht. Beides ist in Ordnung: Du musst es nicht nachmachen, aber es hilft dir beim Hören.\n**In der Schrift** sieht man es nur, wenn zwei Wörter zu **einem** verschmolzen sind: _soprattutto_ (vor allem), _davvero_ (wirklich), _dammi_ (gib mir)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Leggi le frasi con la pronuncia standard. Che cosa fa allungare la consonante?",
+   "promptHelp": "Lies die Sätze in Standardaussprache. Was bewirkt, dass der Konsonant länger wird?",
+   "explanation": "a, è e ho sono monosillabi che allungano; perché, sarà e andrò hanno l’accento finale. «È orribile»: dopo è c’è una vocale. Ti e di non allungano la consonante.",
+   "explanationHelp": "a, è und ho sind verlängernde Einsilber; perché, sarà und andrò sind endbetont. „È orribile“: Nach è folgt ein Vokal. ti und di verlängern nicht.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "m",
+     "label": "un monosillabo"
+    },
+    {
+     "id": "a",
+     "label": "una parola con l’accento finale"
+    },
+    {
+     "id": "n",
+     "label": "niente: nessun raddoppiamento"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Perché ridi?",
+     "category": "a"
+    },
+    {
+     "id": "i2",
+     "text": "Sarà vero?",
+     "category": "a"
+    },
+    {
+     "id": "i3",
+     "text": "Il film è orribile.",
+     "category": "n"
+    },
+    {
+     "id": "i4",
+     "text": "Vado a teatro.",
+     "category": "m"
+    },
+    {
+     "id": "i5",
+     "text": "È finita!",
+     "category": "m"
+    },
+    {
+     "id": "i6",
+     "text": "Ho sonno.",
+     "category": "m"
+    },
+    {
+     "id": "i7",
+     "text": "Ti chiamo domani.",
+     "category": "n"
+    },
+    {
+     "id": "i8",
+     "text": "Andrò via.",
+     "category": "a"
+    },
+    {
+     "id": "i9",
+     "text": "Il pullman di Sara parte.",
+     "category": "n"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "In queste parole manca una doppia. Scrivile bene.",
+   "promptHelp": "In diesen Wörtern fehlt ein Doppelkonsonant. Schreibe sie richtig.",
+   "explanation": "chi + sa → chissà, così + detto → cosiddetto, fa’ + lo → fallo (il falò è un fuoco all’aperto), più + tosto → piuttosto, di’ + mi → dimmi, e + bene → ebbene.",
+   "explanationHelp": "Alle Wörter sind aus zwei Wörtern entstanden, der verlängerte Konsonant wird geschrieben. il falò (mit Akzent) ist ein Lagerfeuer. ebbene = nun, also.",
+   "type": "error_correction",
+   "text": "[[g1]] se domani viene anche Irene.\nIl [[g2]] esperto non sapeva rispondere.\nSe vuoi provare, [[g3]] subito!\nNon prendere la macchina: prendi [[g4]] la bici!\n[[g5]] la verità: sei arrabbiato con me?\n[[g6]], che cosa hai deciso?",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "Chisà",
+     "acceptedAnswers": [
+      "Chissà"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "cosidetto",
+     "acceptedAnswers": [
+      "cosiddetto"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "falo",
+     "acceptedAnswers": [
+      "fallo"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "piutosto",
+     "acceptedAnswers": [
+      "piuttosto"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "Dimi",
+     "acceptedAnswers": [
+      "Dimmi"
+     ]
+    },
+    {
+     "id": "g6",
+     "wrong": "Ebene",
+     "acceptedAnswers": [
+      "Ebbene"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "prompt": "Lena, una tua amica tedesca, è a Roma. Sente «vado accasa» e pensa che sia un errore. Scrivile un messaggio (5–7 frasi) e spiegale che cos’è, quando succede e dove si sente.",
+   "promptHelp": "Deine deutsche Freundin Lena ist in Rom. Sie hört „vado accasa“ und hält das für einen Fehler. Schreibe ihr eine Nachricht (5–7 Sätze) und erkläre ihr, was das ist, wann es passiert und wo man es hört.",
+   "type": "open_answer",
+   "modelAnswer": "Cara Lena, non è un errore! In italiano, dopo parole corte come «a», «è», «ho» o «più», la consonante iniziale della parola seguente si pronuncia più lunga. Succede anche dopo le parole con l’accento sull’ultima vocale, per esempio «città». Questo fenomeno si chiama raddoppiamento fonosintattico. Si sente in Toscana, a Roma e al Sud, mentre al Nord di solito non si sente. Quando scrivi, però, devi scrivere «a casa». La doppia si scrive solo in parole come «davvero» e «soprattutto».",
+   "lines": 7
+  }
+ ]
+}

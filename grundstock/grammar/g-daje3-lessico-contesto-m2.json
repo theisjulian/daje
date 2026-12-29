@@ -1,0 +1,233 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-lessico-contesto-m2",
+ "title": "Parole nuove? Guarda il contesto!",
+ "language": "it",
+ "level": "B1",
+ "description": "Lessico, registri e significati nel contesto · Parole nuove? Guarda il contesto! · livello medio.",
+ "topics": [
+  "Lessico, registri e significati nel contesto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Terzo anno, Extra · Approfondire · Laboratorio.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Approfondire",
+   "section": "Laboratorio"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It10: Textarbeit / Grammatik / sprachliche Mittel"
+ },
+ "grammar": {
+  "topic": "daje3-lessico-contesto",
+  "topicTitle": "Lessico, registri e significati nel contesto",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 43,
+  "rule": "**Registro:** scegli le parole secondo la persona e la situazione.\n| **colloquiale** | **neutro** | **formale** |\n| amici, famiglia, chat | quasi sempre | uffici, lettere, persone che non conosci |\n| Ciao! | Buongiorno! | Gentile signora Riva, |\n| Mi dai una mano? | Mi puoi aiutare? | Potrebbe aiutarmi? |\n| i soldi, un sacco di soldi | molti soldi | una somma elevata |\n| Mi scoccia. | Mi dispiace. | Sono spiacente. |\nNel registro formale: **Lei**, condizionale (_vorrei, potrebbe_), frasi complete, niente emoji.\n**Capire una parola dal contesto**\n- **Prima e dopo:** c’è una spiegazione, un esempio, un contrario?\n- **Che parola è?** Nome, verbo o aggettivo?\n- **Dentro la parola:** riconosci una parola che sai già? _infornare_ ← _forno_\n- **Prova:** metti il tuo significato nella frase. Funziona?\nMolte parole hanno **più significati**: _La **pianta** ha bisogno d’acqua. / Ecco la **pianta** della città._",
+  "ruleHelp": "**Register:** Wähle die Wörter nach Person und Situation. **colloquiale** = Umgangssprache (Freunde, Familie, Chat), **neutro** = passt fast immer, **formale** = Behörden, Briefe, Unbekannte: Lei-Form, condizionale (_vorrei, potrebbe_), ganze Sätze, keine Emojis.\n_Mi dai una mano?_ (Hilfst du mir mal?) – _Mi puoi aiutare?_ – _Potrebbe aiutarmi?_ (Könnten Sie mir helfen?) · _un sacco di_ = ein Haufen · _Mi scoccia._ = Das nervt mich / ist mir unangenehm.\n**Unbekannte Wörter erschließen:** 1. Lies den Satz davor und danach: Gibt es eine Erklärung, ein Beispiel, ein Gegenteil? 2. Welche Wortart ist es? 3. Steckt ein bekanntes Wort darin? _infornare_ (in den Ofen schieben) ← _forno_ 4. Setze deine Vermutung ein: Ergibt der Satz Sinn?\nViele Wörter haben **mehrere Bedeutungen**: _la pianta_ = Pflanze oder Stadtplan. Der Zusammenhang entscheidet."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "«Dopo tre ore di cammino sotto il sole ero **esausto**: non riuscivo più a fare un passo.» Che cosa vuol dire **esausto**?",
+   "promptHelp": "Was bedeutet **esausto**?\n«Dopo tre ore di cammino sotto il sole ero **esausto**: non riuscivo più a fare un passo.»",
+   "explanation": "L’indizio: «non riuscivo più a fare un passo».",
+   "explanationHelp": "Hinweis: Er konnte keinen Schritt mehr gehen. esausto = erschöpft.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "molto contento"
+    },
+    {
+     "id": "o2",
+     "text": "stanchissimo"
+    },
+    {
+     "id": "o3",
+     "text": "in ritardo"
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q2",
+   "prompt": "«Mio zio è **taccagno**: è ricco, ma non offre mai nemmeno un caffè.» Che cosa vuol dire **taccagno**?",
+   "promptHelp": "Was bedeutet **taccagno**?\n«Mio zio è **taccagno**: è ricco, ma non offre mai nemmeno un caffè.»",
+   "explanation": "L’indizio: è ricco, ma non offre mai niente. Quindi i soldi li ha, ma non li vuole spendere.",
+   "explanationHelp": "Hinweis: Er ist reich, gibt aber nie etwas aus. taccagno = geizig.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Non ama spendere."
+    },
+    {
+     "id": "o2",
+     "text": "Non ama il caffè."
+    },
+    {
+     "id": "o3",
+     "text": "Non ha soldi."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q3",
+   "prompt": "«Anna è caduta, ma non è grave: ha solo un **livido** sul braccio, una macchia blu che andrà via in pochi giorni.» Che cos’è un **livido**?",
+   "promptHelp": "Was ist ein **livido**?\n«Anna è caduta, ma non è grave: ha solo un **livido** sul braccio, una macchia blu che andrà via in pochi giorni.»",
+   "explanation": "La spiegazione sta subito dopo la virgola: «una macchia blu che andrà via in pochi giorni».",
+   "explanationHelp": "Die Erklärung steht gleich nach dem Komma. il livido = blauer Fleck.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "un braccio rotto"
+    },
+    {
+     "id": "o2",
+     "text": "un vestito sporco"
+    },
+    {
+     "id": "o3",
+     "text": "un segno sulla pelle dopo un colpo"
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q4",
+   "prompt": "«La fila non si muoveva da mezz’ora. Luca **sbuffava** e guardava continuamente l’orologio.» Che cosa fa una persona che **sbuffa**?",
+   "promptHelp": "Was tut jemand, der **sbuffa**?\n«La fila non si muoveva da mezz’ora. Luca **sbuffava** e guardava continuamente l’orologio.»",
+   "explanation": "Gli indizi: la fila è ferma, Luca guarda sempre l’orologio.",
+   "explanationHelp": "Hinweis: Die Schlange steht, Luca schaut ständig auf die Uhr. sbuffare = genervt schnaufen.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Mostra che è annoiata o impaziente."
+    },
+    {
+     "id": "o2",
+     "text": "Si addormenta."
+    },
+    {
+     "id": "o3",
+     "text": "Saluta gli altri."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q5",
+   "prompt": "«Non **mollare**! Manca solo un chilometro all’arrivo.» Che cosa vuol dire **non mollare**?",
+   "promptHelp": "Was bedeutet **non mollare**?\n«Non **mollare**! Manca solo un chilometro all’arrivo.»",
+   "explanation": "L’arrivo è vicino: chi parla vuole dare coraggio. È un’espressione colloquiale.",
+   "explanationHelp": "Das Ziel ist nah, jemand macht Mut. Non mollare! = Gib nicht auf! (umgangssprachlich)",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Non correre!"
+    },
+    {
+     "id": "o2",
+     "text": "Non rinunciare!"
+    },
+    {
+     "id": "o3",
+     "text": "Non partire!"
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q6",
+   "prompt": "«A teatro avevamo i posti in **galleria**: dall’alto si vedeva tutto il palco.» Che cos’è qui la **galleria**?",
+   "promptHelp": "Was ist hier die **galleria**?\n«A teatro avevamo i posti in **galleria**: dall’alto si vedeva tutto il palco.»",
+   "explanation": "La galleria può essere anche un tunnel o un luogo per l’arte, ma qui decidono «a teatro» e «dall’alto».",
+   "explanationHelp": "galleria kann auch Tunnel oder Kunstgalerie heißen. „A teatro“ und „dall’alto“ zeigen: Hier ist der obere Rang gemeint.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "una strada sotto una montagna"
+    },
+    {
+     "id": "o2",
+     "text": "una mostra di quadri"
+    },
+    {
+     "id": "o3",
+     "text": "i posti nella parte alta della sala"
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q7",
+   "prompt": "«Questa borsa è stata un **affare**: di solito costa cento euro, io l’ho pagata trenta.» Che cosa vuol dire qui **affare**?",
+   "promptHelp": "Was bedeutet hier **affare**?\n«Questa borsa è stata un **affare**: di solito costa cento euro, io l’ho pagata trenta.»",
+   "explanation": "L’indizio: trenta euro al posto di cento. (Ma: «Non è affar tuo» = non ti riguarda.)",
+   "explanationHelp": "Hinweis: dreißig statt hundert Euro. un affare = ein Schnäppchen. (Aber: Non è affar tuo = Das geht dich nichts an.)",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "un regalo"
+    },
+    {
+     "id": "o2",
+     "text": "un acquisto conveniente"
+    },
+    {
+     "id": "o3",
+     "text": "un problema"
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q8",
+   "prompt": "«Il gatto si è **rannicchiato** in un angolo del divano, piccolo piccolo, e si è addormentato.» Che cosa ha fatto il gatto?",
+   "promptHelp": "Was hat die Katze gemacht?\n«Il gatto si è **rannicchiato** in un angolo del divano, piccolo piccolo, e si è addormentato.»",
+   "explanation": "Gli indizi: «in un angolo», «piccolo piccolo», «si è addormentato».",
+   "explanationHelp": "Hinweise: in einer Ecke, ganz klein, eingeschlafen. rannicchiarsi = sich zusammenrollen.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Si è chiuso su sé stesso, come una palla."
+    },
+    {
+     "id": "o2",
+     "text": "È saltato giù dal divano."
+    },
+    {
+     "id": "o3",
+     "text": "Ha rotto il divano."
+    }
+   ],
+   "correctOptionId": "o1"
+  }
+ ]
+}

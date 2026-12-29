@@ -40,23 +40,24 @@
   "topicTitle": "Il passato prossimo con avere",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1176
+  "order": 1176,
+  "kern": false
  },
  "questions": [
   {
    "id": "q1a",
    "type": "open_answer",
-   "prompt": "Per ogni forma verbale indica l’infinito, il tempo e se il participio è regolare o irregolare. Osserva il contesto del testo. (parte 1/2)\n1. è rimasta\n2. ha fatto\n3. ha visto\n4. ha avvisato\n5. sono arrivati\n6. hanno raccolto\n7. hanno messo\n8. ha deciso",
-   "modelAnswer": "1. rimanere; passato prossimo; participio irregolare\n2. fare; passato prossimo; participio irregolare\n3. vedere; passato prossimo; participio irregolare\n4. avvisare; passato prossimo; participio regolare\n5. arrivare; passato prossimo; participio regolare\n6. raccogliere; passato prossimo; participio irregolare\n7. mettere; passato prossimo; participio irregolare\n8. decidere; passato prossimo; participio irregolare",
+   "prompt": "Per ogni forma verbale del testo scrivi l’infinito e indica se il participio è regolare o irregolare. (parte 1/2)\n1. è rimasta\n2. ha fatto\n3. ha visto\n4. ha avvisato\n5. sono arrivati\n6. hanno raccolto\n7. hanno messo\n8. ha deciso",
+   "modelAnswer": "1. rimanere; participio irregolare\n2. fare; participio irregolare\n3. vedere; participio irregolare\n4. avvisare; participio regolare\n5. arrivare; participio regolare\n6. raccogliere; participio irregolare\n7. mettere; participio irregolare\n8. decidere; participio irregolare",
    "lines": 9,
-   "promptHelp": "Gib zu jeder Verbform den Infinitiv, die Zeitform und an, ob das Partizip regelmäßig oder unregelmäßig ist. Achte auf den Zusammenhang im Text. (Teil 1/2)"
+   "promptHelp": "Schreibe zu jeder Verbform aus dem Text den Infinitiv und gib an, ob das Partizip regelmäßig oder unregelmäßig ist. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "open_answer",
-   "prompt": "Per ogni forma verbale indica l’infinito, il tempo e se il participio è regolare o irregolare. Osserva il contesto del testo. (parte 2/2)\n1. ha portato\n2. ha stampato\n3. ha chiesto\n4. ha prestato\n5. hanno lavorato\n6. hanno aggiunto\n7. hanno letto\n8. hanno fatto",
-   "promptHelp": "Gib zu jeder Verbform den Infinitiv, die Zeitform und an, ob das Partizip regelmäßig oder unregelmäßig ist. Achte auf den Zusammenhang im Text. (Teil 2/2)",
-   "modelAnswer": "1. portare; passato prossimo; participio regolare\n2. stampare; passato prossimo; participio regolare\n3. chiedere; passato prossimo; participio irregolare\n4. prestare; passato prossimo; participio regolare\n5. lavorare; passato prossimo; participio regolare\n6. aggiungere; passato prossimo; participio irregolare\n7. leggere; passato prossimo; participio irregolare\n8. fare; passato prossimo; participio irregolare",
+   "prompt": "Per ogni forma verbale del testo scrivi l’infinito e indica se il participio è regolare o irregolare. (parte 2/2)\n1. ha portato\n2. ha stampato\n3. ha chiesto\n4. ha prestato\n5. hanno lavorato\n6. hanno aggiunto\n7. hanno letto\n8. hanno fatto",
+   "promptHelp": "Schreibe zu jeder Verbform aus dem Text den Infinitiv und gib an, ob das Partizip regelmäßig oder unregelmäßig ist. (Teil 2/2)",
+   "modelAnswer": "1. portare; participio regolare\n2. stampare; participio regolare\n3. chiedere; participio irregolare\n4. prestare; participio regolare\n5. lavorare; participio regolare\n6. aggiungere; participio irregolare\n7. leggere; participio irregolare\n8. fare; participio irregolare",
    "lines": 9
   }
  ],

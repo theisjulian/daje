@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scegli la forma giusta per la proposta.",
-   "promptHelp": "Wähle die passende Form für den Vorschlag.",
+   "prompt": "Fai una proposta per tutti, anche per te: scegli la forma giusta.",
+   "promptHelp": "Mach einen Vorschlag für alle, auch für dich selbst: Wähle die passende Form.",
    "type": "gap_choice",
    "text": "Ragazzi, [[g1]] stasera!\nDai, [[g2]] la bici!\nNon [[g3]] a piedi, è lontano!\n[[g4]] Sara!\n[[g5]] insieme oggi!\nNon [[g6]] troppo!\n[[g7]] una foto!\n[[g8]] a carte!",
    "gaps": [

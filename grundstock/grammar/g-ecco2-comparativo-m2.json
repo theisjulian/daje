@@ -131,7 +131,9 @@
      "id": "s9",
      "start": "(l’estate a Roma / + calda / l’estate a Monaco)",
      "acceptedAnswers": [
-      "L’estate a Roma è più calda dell’estate a Monaco"
+      "L’estate a Roma è più calda dell’estate a Monaco",
+      "L’estate a Roma è più calda che a Monaco",
+      "L’estate a Roma è più calda di quella a Monaco"
      ],
      "modelAnswer": "L’estate a Roma è più calda dell’estate a Monaco."
     }

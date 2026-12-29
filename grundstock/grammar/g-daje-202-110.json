@@ -6,7 +6,7 @@
  "title": "Il messaggio della responsabile (1)",
  "language": "it",
  "level": "A2",
- "description": "I pronomi diretti (lo, la, li, le …) · Il messaggio della responsabile (1) · livello medio.",
+ "description": "I pronomi diretti (lo, la, li, le …) · Il messaggio della responsabile (1) · livello difficile.",
  "topics": [
   "I pronomi diretti (lo, la, li, le …)",
   "Grammatik"
@@ -38,9 +38,10 @@
  "grammar": {
   "topic": "ecco1-pronomi-diretti",
   "topicTitle": "I pronomi diretti (lo, la, li, le …)",
-  "difficulty": "mittel",
+  "difficulty": "schwer",
   "origin": "own",
-  "order": 1110
+  "order": 1110,
+  "kern": false
  },
  "questions": [
   {

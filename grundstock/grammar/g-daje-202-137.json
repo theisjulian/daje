@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -40,14 +40,16 @@
   "topicTitle": "Leggere, collegare e riformulare",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1137
+  "order": 1137,
+  "rule": "**Leggere:** leggi prima le domande, poi cerca nel testo la frase che risponde. Per «vero o falso» trova sempre la frase che lo dimostra.\n**Collegare:** per mettere in ordine un testo, cerca i legami tra le frasi:\n| tempo | _prima, poi, più tardi, il giorno dopo, alla fine_ |\n| pronomi | _Ho visto **Anna**. **Le** ho parlato._ (le = ad Anna) |\n| articoli | _C’era **un** cane. **Il** cane dormiva._ (prima un, poi il) |\n| causa, contrasto | _perché, quindi, però, invece_ |\n**Riformulare:** di’ la stessa cosa con altre parole:\n| sinonimo | _abitare → vivere_ |\n| contrario | _non è aperto → è chiuso_ |\n| verbo → nome | _arrivare → l’arrivo, informare → l’informazione_ |",
+  "ruleHelp": "**Lesen:** Lies zuerst die Fragen und such dann den Satz, der sie beantwortet. Bei „richtig oder falsch“ brauchst du immer eine Belegstelle.\n**Verbinden:** Wenn du einen Text ordnest, achte auf Zeitangaben (prima, poi, alla fine), Pronomen (auf wen beziehen sie sich?), Artikel (Neues mit **un/una**, schon Bekanntes mit **il/la**) und Konnektoren (perché, quindi, però, invece).\n**Umformulieren:** Sag dasselbe mit anderen Worten: Synonym, verneintes Gegenteil oder Nomen statt Verb (arrivare → l’arrivo, informare → l’informazione)."
  },
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "Io e Sami lavoriamo allo stesso giornale, ma affrontiamo i compiti in modo diverso. Io preparo [[g1]] prima di cominciare; lui preferisce discutere le idee [[g2]]. Quando mi siedo davanti al computer, voglio sapere [[g3]] scriverò. Sami, invece, apre molte pagine, prende appunti e trova collegamenti inattesi. [[g4]] mi sorprende con una proposta molto semplice che risolve un problema. Io gli ricordo [[g5]] e lui mi aiuta a non fermarmi al primo errore.\nDurante le interviste, io mi occupo [[g6]] e lui registra. Mi preoccupo se una risposta è troppo breve; Sami mi suggerisce [[g7]] e ascoltare. Spesso l’intervistato continua da solo. Quando rileggo il testo, mi accorgo di nuovi dettagli. A lui interessa soprattutto il ritmo del racconto, a me la chiarezza delle informazioni. Non siamo sempre d’accordo. Se una frase non funziona, la leggiamo a [[g8]] e chiediamo che cosa capisce. Così la discussione non diventa una gara tra noi.\nFuori dalla redazione abbiamo interessi diversi, ma questo rende il lavoro più ricco. Sami conosce molti musicisti; io seguo le attività della biblioteca. Ci scambiamo notizie e scegliamo insieme che cosa raccontare. Non devo diventare come lui e lui non deve diventare come me. Dobbiamo soltanto imparare a usare bene le nostre differenze.",
+   "text": "Io e Sami lavoriamo allo stesso giornale, ma affrontiamo i compiti in modo diverso. Io preparo [[g1]] prima di cominciare; lui preferisce discutere le idee [[g2]]. Quando mi siedo davanti al computer, voglio sapere [[g3]] scriverò. Sami, invece, apre molte pagine, prende appunti e trova collegamenti inattesi. [[g4]] mi sorprende con una proposta molto semplice che risolve un problema. Io gli ricordo [[g5]] e lui mi aiuta a non fermarmi al primo errore.\nDurante le interviste, io mi occupo [[g6]] e lui registra. Mi preoccupo se una risposta è troppo breve; Sami mi suggerisce [[g7]] e ascoltare. Spesso l’intervistato continua da solo. Quando rileggo il testo, mi accorgo di nuovi dettagli. A lui interessa soprattutto il ritmo del racconto, a me la chiarezza delle informazioni. Non siamo sempre d’accordo. Se una frase non funziona, la leggiamo a [[g8]] e chiediamo che cosa capisce. Così la discussione non diventa una gara tra noi.\nNon devo diventare come lui e lui non deve diventare come me. Dobbiamo soltanto imparare a usare bene le nostre differenze.",
    "gaps": [
     {
      "id": "g1",

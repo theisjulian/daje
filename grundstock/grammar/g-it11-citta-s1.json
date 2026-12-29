@@ -31,7 +31,7 @@
    }
   }
  ],
- "estimatedMinutes": 3,
+ "estimatedMinutes": 40,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -65,7 +65,7 @@
    "explanation": "Controlla: (1) saluto e firma formali; (2) tesi chiara con congiuntivo (sono convinto che … debba); (3) due argomenti con dati precisi del testo; (4) un’obiezione (È vero che …, ma …); (5) una proposta concreta (bisognerebbe, sarebbe utile); (6) conclusione. La proposta di limitare gli affitti brevi è un’opinione dell’autore, non un fatto del testo: va bene, ma deve essere chiaro.",
    "explanationHelp": "Prüfe: (1) förmliche Anrede und Unterschrift; (2) klare These mit congiuntivo; (3) zwei Argumente mit genauen Zahlen aus dem Text; (4) ein Einwand (È vero che …, ma …); (5) ein konkreter Vorschlag (bisognerebbe, sarebbe utile); (6) Schluss. Der Vorschlag, Kurzzeitvermietung zu begrenzen, ist eine Meinung, keine Tatsache aus dem Text – das ist in Ordnung, muss aber erkennbar sein.",
    "type": "open_answer",
-   "modelAnswer": "Gentile Direttore,\nsono uno studente tedesco e l’anno scorso ho visitato Venezia con la mia classe. Sono convinto che Venezia debba restare prima di tutto una città per chi ci abita.\nIn primo luogo, i dati sono chiari: nel 1951 nel centro storico vivevano 175.000 persone, alla fine del 2023 solo 49.129. In secondo luogo, i residenti occupano ormai solo il 30% del centro storico, perché molte case sono diventate alberghi, B&B o affitti brevi, e gli affitti sono aumentati.\nÈ vero che il turismo porta lavoro e denaro, ma una città senza abitanti diventa un museo. Bisognerebbe distribuire meglio i visitatori, in più zone e in più periodi dell’anno, come propone l’Organizzazione mondiale del turismo. Sarebbe utile anche limitare gli affitti brevi nel centro storico.\nIn conclusione, Venezia ha bisogno dei turisti, ma soprattutto dei veneziani.\nCordiali saluti\nPaul Schneider, Monaco di Baviera",
+   "modelAnswer": "Gentile Direttore,\nsono uno studente tedesco e l’anno scorso ho visitato Venezia con la mia classe. Sono convinto che Venezia debba restare prima di tutto una città per chi ci abita.\nIn primo luogo, i dati sono chiari: nel 1951 nel centro storico vivevano 175.000 persone, alla fine del 2023 solo 49.129. In secondo luogo, i residenti occupano ormai solo il 30% del centro storico, perché molte case sono diventate alberghi, B&B o affitti brevi, e gli affitti sono aumentati. Inoltre i negozi di souvenir hanno preso il posto delle botteghe tradizionali.\nÈ vero che il turismo porta lavoro e denaro, ma una città senza abitanti diventa un museo. Bisognerebbe distribuire meglio i visitatori, in più zone e in più periodi dell’anno, come propone l’Organizzazione mondiale del turismo. Sarebbe utile anche limitare gli affitti brevi nel centro storico.\nIn conclusione, Venezia ha bisogno dei turisti, ma soprattutto dei veneziani.\nCordiali saluti\nPaul Schneider, Monaco di Baviera",
    "lines": 14
   }
  ],

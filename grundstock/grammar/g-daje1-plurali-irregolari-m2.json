@@ -1,0 +1,119 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-plurali-irregolari-m2",
+ "title": "Dal singolare al plurale",
+ "language": "it",
+ "level": "A1",
+ "description": "L’uovo, le uova: plurali particolari · Dal singolare al plurale · livello medio.",
+ "topics": [
+  "L’uovo, le uova: plurali particolari",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Substantive: Singular/Plural (auch wichtige unregelmäßige Formen)"
+ },
+ "grammar": {
+  "topic": "daje1-plurali-irregolari",
+  "topicTitle": "L’uovo, le uova: plurali particolari",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 23,
+  "rule": "Alcuni nomi hanno un plurale **particolare**. Impara il nome con l’articolo!\n| singolare | plurale |\n| **l’**uov**o** (maschile) | **le** uov**a** (femminile!) |\n| **la** man**o** (femminile!) | **le** man**i** |\n| l’**uomo** | gli **uomini** |\n| **il** problem**a** (maschile!) | **i** problem**i** |\n- Come _uovo_: **il dito → le dita, il braccio → le braccia**.\n- **Non cambiano** le parole abbreviate (foto = fotografia) e le parole con l’accento alla fine: _la foto → le foto, il cinema → i cinema, l’università → le università_.\n- **-ca** diventa sempre **-che**: _la barca → le barche_.\n- **-co** diventa spesso **-chi** (_il bosco → i boschi_), ma: _l’amico → gli amici, il medico → i medici_.",
+  "ruleHelp": "Einige Nomen haben einen **besonderen Plural**. Lerne sie immer mit Artikel!\n**l’uovo** (das Ei) ist im Singular männlich, im Plural weiblich und endet auf **-a**: _le uova_. Genauso: _il dito → le dita_ (Finger), _il braccio → le braccia_ (Arme).\n**la mano** (die Hand) ist weiblich, obwohl sie auf -o endet: _le mani_. **il problema** ist männlich, obwohl es auf -a endet: _i problemi_. **l’uomo** (der Mann, der Mensch) → _gli uomini_.\n**Unverändert** bleiben Kurzwörter (_la foto_ von _fotografia_, _il cinema_ von _cinematografo_) und Wörter mit Akzent auf dem Endvokal (_l’università_).\nBei **-ca** bleibt der k-Laut immer erhalten: _le barche_. Bei **-co** meistens auch (_i boschi_), aber nicht bei _amici_ und _medici_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scrivi il nome tra parentesi al plurale (senza articolo).",
+   "promptHelp": "Setze das Nomen in Klammern in den Plural (ohne Artikel).",
+   "explanation": "banca → banche e parco → parchi (con h), ma amico → amici. Il programma è maschile: i programmi. Moto (= motocicletta) e università non cambiano.",
+   "explanationHelp": "banche und parchi mit h, aber amici ohne h. il programma ist männlich: i programmi. moto (von motocicletta) und università bleiben gleich.",
+   "type": "gap_fill",
+   "text": "La nonna fa la pasta con sei (uovo) [[g1]].\nPer suonare il pianoforte usiamo dieci (dito) [[g2]].\nIn centro ci sono tre (banca) [[g3]].\nA Monaco ci sono molti (parco) [[g4]].\nLuca e Paolo sono due miei (amico) [[g5]].\nAlla TV guardo pochi (programma) [[g6]].\nTre (uomo) [[g7]] aspettano l’autobus.\nIn inverno ho sempre freddo alle (mano) [[g8]].\nDavanti alla scuola ci sono due (moto) [[g9]].\nIn Italia ci sono molte (università) [[g10]].",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "uova"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "dita"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "banche"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "parchi"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "amici"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "programmi"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "uomini"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "mani"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "moto"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "università"
+     ]
+    }
+   ]
+  }
+ ]
+}

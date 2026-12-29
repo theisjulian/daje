@@ -51,7 +51,7 @@
    "explanation": "Singolare: un paio, un centinaio, un migliaio (maschile); una decina, una dozzina, una ventina (femminile). Plurale: due paia, centinaia, migliaia (femminile).",
    "explanationHelp": "Singular: un paio, un centinaio, un migliaio; una decina, una dozzina … Plural: paia, centinaia, migliaia (weiblich).",
    "type": "gap_choice",
-   "text": "Al concerto c’erano [[g1]] di persone.\nHo comprato due [[g2]] di scarpe.\nPer la torta compro una [[g3]] di uova.\nCi vediamo tra una [[g4]] di minuti.\nIn questo paesino vivono [[g5]] di persone.\nIl museo riceve [[g6]] di visitatori al giorno.\nMia nonna ha una [[g7]] d’anni.\nPrendo [[g8]] di giorni di vacanza.\nIn biblioteca ci sono [[g9]] di libri.",
+   "text": "Al concerto c’erano [[g1]] di persone.\nHo comprato due [[g2]] di scarpe.\nAl mercato compro una [[g3]] di uova.\nCi vediamo tra una [[g4]] di minuti.\nIn questo paesino vivono [[g5]] di persone.\nIl museo riceve [[g6]] di visitatori al giorno.\nMia nonna ha una [[g7]] d’anni.\nPrendo [[g8]] di giorni di vacanza.\nIn biblioteca ci sono [[g9]] di libri.",
    "gaps": [
     {
      "id": "g1",

@@ -47,10 +47,10 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi 4 frasi: quando fai il compleanno tu e la tua famiglia?",
+   "prompt": "Scrivi 4 frasi: quando è il tuo compleanno e quando festeggiano i tuoi familiari?",
    "promptHelp": "Schreibe 4 Sätze: Wann haben du und deine Familie Geburtstag?",
    "type": "open_answer",
-   "modelAnswer": "Il mio compleanno è il dodici luglio. Il compleanno di mia madre è il primo marzo. Mio padre festeggia l’otto settembre.",
+   "modelAnswer": "Il mio compleanno è il dodici luglio. Il compleanno di mia madre è il primo marzo. Mio padre festeggia l’otto settembre. Mia sorella festeggia il ventuno maggio.",
    "lines": 4
   },
   {

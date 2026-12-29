@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 12,
+ "estimatedMinutes": 5,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -40,7 +40,8 @@
   "topicTitle": "Gli aggettivi possessivi (1)",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1042
+  "order": 1042,
+  "kern": false
  },
  "questions": [
   {
@@ -48,14 +49,8 @@
    "type": "gap_fill",
    "prompt": "Completa con l’aggettivo possessivo giusto (senza articolo).",
    "promptHelp": "Ergänze das passende Possessivadjektiv (ohne Artikel).",
-   "text": "1. io → quaderno → [[g1]]\n2. io → penna → [[g2]]\n3. io → quaderni → [[g3]]\n4. io → penne → [[g4]]\n5. tu → quaderno → [[g5]]\n6. tu → penna → [[g6]]\n7. tu → quaderni → [[g7]]\n8. tu → penne → [[g8]]\n9. lui/lei → quaderno → [[g9]]\n10. lui/lei → penna → [[g10]]\n11. lui/lei → quaderni → [[g11]]\n12. lui/lei → penne → [[g12]]\n13. noi → quaderno → [[g13]]\n14. noi → penna → [[g14]]\n15. noi → quaderni → [[g15]]\n16. noi → penne → [[g16]]\n17. voi → quaderno → [[g17]]\n18. voi → penna → [[g18]]\n19. voi → quaderni → [[g19]]\n20. voi → penne → [[g20]]\n21. loro → quaderno → [[g21]]\n22. loro → penna → [[g22]]\n23. loro → quaderni → [[g23]]\n24. loro → penne → [[g24]]",
+   "text": "1. io → penna → [[g2]]\n2. io → quaderni → [[g3]]\n3. tu → penna → [[g6]]\n4. tu → quaderni → [[g7]]\n5. lui/lei → penna → [[g10]]\n6. lui/lei → quaderni → [[g11]]\n7. noi → penna → [[g14]]\n8. noi → quaderni → [[g15]]\n9. voi → penna → [[g18]]\n10. voi → quaderni → [[g19]]\n11. loro → penna → [[g22]]\n12. loro → quaderni → [[g23]]",
    "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "mio"
-     ]
-    },
     {
      "id": "g2",
      "acceptedAnswers": [
@@ -66,18 +61,6 @@
      "id": "g3",
      "acceptedAnswers": [
       "miei"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "mie"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "tuo"
      ]
     },
     {
@@ -93,18 +76,6 @@
      ]
     },
     {
-     "id": "g8",
-     "acceptedAnswers": [
-      "tue"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "suo"
-     ]
-    },
-    {
      "id": "g10",
      "acceptedAnswers": [
       "sua"
@@ -114,18 +85,6 @@
      "id": "g11",
      "acceptedAnswers": [
       "suoi"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "sue"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "nostro"
      ]
     },
     {
@@ -141,18 +100,6 @@
      ]
     },
     {
-     "id": "g16",
-     "acceptedAnswers": [
-      "nostre"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "vostro"
-     ]
-    },
-    {
      "id": "g18",
      "acceptedAnswers": [
       "vostra"
@@ -165,18 +112,6 @@
      ]
     },
     {
-     "id": "g20",
-     "acceptedAnswers": [
-      "vostre"
-     ]
-    },
-    {
-     "id": "g21",
-     "acceptedAnswers": [
-      "loro"
-     ]
-    },
-    {
      "id": "g22",
      "acceptedAnswers": [
       "loro"
@@ -184,12 +119,6 @@
     },
     {
      "id": "g23",
-     "acceptedAnswers": [
-      "loro"
-     ]
-    },
-    {
-     "id": "g24",
      "acceptedAnswers": [
       "loro"
      ]

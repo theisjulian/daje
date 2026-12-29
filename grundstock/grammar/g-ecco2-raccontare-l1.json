@@ -1,0 +1,153 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-raccontare-l1",
+ "title": "Un passeggero speciale",
+ "language": "it",
+ "level": "A2",
+ "description": "Raccontare un’esperienza · Un passeggero speciale · livello facile.",
+ "topics": [
+  "Raccontare un’esperienza",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Ripasso"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch 9 (3. Fremdsprache), 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco2-raccontare",
+  "topicTitle": "Raccontare un’esperienza",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 1091,
+  "rule": "Chi racconta un’esperienza usa **due tempi** insieme:\n| **com’era? → imperfetto** | **che cosa è successo? → passato prossimo** |\n| la scena (tempo, luogo, età, emozioni): _**Era** tardi e **avevo** fame._ | i fatti, uno dopo l’altro: _**Ho chiuso** il libro e **sono uscita**._ |\n| un’azione in corso: _**Camminavo** verso casa …_ | un fatto nuovo: _… quando **ho visto** Luca._ |\n**Le parole del racconto** mettono in ordine i fatti:\n| l’inizio | un giorno, sabato scorso, all’inizio |\n| il seguito | prima … poi …, dopo, più tardi |\n| la sorpresa | all’improvviso, a un certo punto |\n| la fine | alla fine |\n**Un buon racconto:** la scena (chi? dove? quando?) → i fatti → la sorpresa o il problema → la fine e la tua opinione.",
+  "ruleHelp": "Beim Erzählen arbeiten **zwei Zeiten** zusammen:\n- **imperfetto** = Rahmen: Wie war es? (Wetter, Ort, Alter, Gefühle, eine Handlung, die gerade im Gang war)\n- **passato prossimo** = Handlung: Was ist passiert? Was kam dann?\n**Zeitmarker** ordnen die Ereignisse: un giorno (eines Tages), all’inizio (am Anfang), prima … poi … (zuerst … dann …), più tardi (später), all’improvviso (plötzlich), a un certo punto (irgendwann, auf einmal), alla fine (am Ende).\n**Aufbau:** Rahmen (wer? wo? wann?) → Ereignisse → Überraschung oder Problem → Schluss und deine Meinung."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Alice racconta un viaggio in treno. Quali frasi descrivono la scena? Quali raccontano un fatto?",
+   "promptHelp": "Alice erzählt von einer Zugfahrt. Welche Sätze beschreiben den Rahmen (wie war es?), welche erzählen ein Ereignis (was ist passiert?)?",
+   "explanation": "La scena è all’imperfetto: era, dormiva, avevo. I fatti sono al passato prossimo: è uscito, è salito, si è svegliata, ho fatto.",
+   "explanationHelp": "Der Rahmen steht im imperfetto (era, dormiva, avevo), die Ereignisse stehen im passato prossimo (è uscito, è salito, si è svegliata, ho fatto).",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "s",
+     "label": "la scena: com’era?"
+    },
+    {
+     "id": "f",
+     "label": "un fatto: che cosa è successo?"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Era un sabato di maggio e faceva caldo.",
+     "category": "s"
+    },
+    {
+     "id": "i2",
+     "text": "Il treno per Bologna era quasi vuoto.",
+     "category": "s"
+    },
+    {
+     "id": "i3",
+     "text": "Una signora dormiva vicino al finestrino.",
+     "category": "s"
+    },
+    {
+     "id": "i4",
+     "text": "All’improvviso dalla sua borsa è uscito un gatto.",
+     "category": "f"
+    },
+    {
+     "id": "i5",
+     "text": "Il gatto era piccolo e tutto nero.",
+     "category": "s"
+    },
+    {
+     "id": "i6",
+     "text": "È salito sulle mie ginocchia.",
+     "category": "f"
+    },
+    {
+     "id": "i7",
+     "text": "Io avevo un po’ paura, ma ero anche contenta.",
+     "category": "s"
+    },
+    {
+     "id": "i8",
+     "text": "La signora si è svegliata e ha cominciato a ridere.",
+     "category": "f"
+    },
+    {
+     "id": "i9",
+     "text": "Prima di Bologna il gatto è tornato nella borsa.",
+     "category": "f"
+    },
+    {
+     "id": "i10",
+     "text": "Alla fine ho fatto una foto con la signora e il gatto.",
+     "category": "f"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Una torta per Marta: metti in ordine il racconto. Le parole del tempo ti aiutano.",
+   "promptHelp": "Eine Torte für Marta: Bring die Erzählung in die richtige Reihenfolge. Die Zeitwörter helfen dir.",
+   "explanation": "Sabato scorso (la scena) → prima → poi → mentre → all’improvviso (la sorpresa) → alla fine.",
+   "explanationHelp": "Sabato scorso (Rahmen) → prima (zuerst) → poi (dann) → mentre (während) → all’improvviso (plötzlich, die Überraschung) → alla fine (am Ende).",
+   "type": "ordering",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Sabato scorso era il compleanno di Marta e noi volevamo farle una sorpresa."
+    },
+    {
+     "id": "i2",
+     "text": "Prima abbiamo comprato il cioccolato, le uova e la farina."
+    },
+    {
+     "id": "i3",
+     "text": "Poi abbiamo preparato la torta a casa mia."
+    },
+    {
+     "id": "i4",
+     "text": "Mentre la torta era nel forno, abbiamo guardato un film."
+    },
+    {
+     "id": "i5",
+     "text": "All’improvviso abbiamo sentito un odore strano: la torta era tutta nera!"
+    },
+    {
+     "id": "i6",
+     "text": "Alla fine siamo andati in pasticceria. Marta non sa ancora niente!"
+    }
+   ]
+  }
+ ]
+}

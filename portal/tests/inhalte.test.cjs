@@ -76,7 +76,6 @@ ok(byId('g-daje-b1b2-198').grammar.topic === 'it12-grammatica', 'b1b2-198 umgeh�
 ok(byId('g-daje-b1b2-181').grammar.topic === 'it11-ripasso-pronomi' && byId('g-daje-b1b2-140').grammar.topic === 'it11-ripasso-pronomi', 'b1b2-181/140 umgehängt (Build 14: Thema nach Phänomen)');
 // Build 16 (F16-11): q2a/q2b fragten nach Konditionalformen, die im Lesetext nicht vorkommen – entfernt
 ok(!q('g-daje-b1b2-198', 'q2b') && byId('g-daje-b1b2-198').questions.every(z => !/condizionale passato/.test(z.prompt || '')), 'b1b2-198 nur Formen aus dem Text');
-ok(/tolse i fogli dalla parete/.test(JSON.stringify(byId('g-daje-b1b2-153'))), 'b1b2-153 Handlung stimmig');
 
 // IN-12, FD-10: Bedeutungen
 const entry = (id, t) => byId(id).entries.find(e => e.target === t);

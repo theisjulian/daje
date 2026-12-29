@@ -1,0 +1,138 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-plurali-irregolari-l1",
+ "title": "Uno o tanti?",
+ "language": "it",
+ "level": "A1",
+ "description": "L’uovo, le uova: plurali particolari · Uno o tanti? · livello facile.",
+ "topics": [
+  "L’uovo, le uova: plurali particolari",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 7,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Substantive: Singular/Plural (auch wichtige unregelmäßige Formen)"
+ },
+ "grammar": {
+  "topic": "daje1-plurali-irregolari",
+  "topicTitle": "L’uovo, le uova: plurali particolari",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 22,
+  "rule": "Alcuni nomi hanno un plurale **particolare**. Impara il nome con l’articolo!\n| singolare | plurale |\n| **l’**uov**o** (maschile) | **le** uov**a** (femminile!) |\n| **la** man**o** (femminile!) | **le** man**i** |\n| l’**uomo** | gli **uomini** |\n| **il** problem**a** (maschile!) | **i** problem**i** |\n- Come _uovo_: **il dito → le dita, il braccio → le braccia**.\n- **Non cambiano** le parole abbreviate (foto = fotografia) e le parole con l’accento alla fine: _la foto → le foto, il cinema → i cinema, l’università → le università_.\n- **-ca** diventa sempre **-che**: _la barca → le barche_.\n- **-co** diventa spesso **-chi** (_il bosco → i boschi_), ma: _l’amico → gli amici, il medico → i medici_.",
+  "ruleHelp": "Einige Nomen haben einen **besonderen Plural**. Lerne sie immer mit Artikel!\n**l’uovo** (das Ei) ist im Singular männlich, im Plural weiblich und endet auf **-a**: _le uova_. Genauso: _il dito → le dita_ (Finger), _il braccio → le braccia_ (Arme).\n**la mano** (die Hand) ist weiblich, obwohl sie auf -o endet: _le mani_. **il problema** ist männlich, obwohl es auf -a endet: _i problemi_. **l’uomo** (der Mann, der Mensch) → _gli uomini_.\n**Unverändert** bleiben Kurzwörter (_la foto_ von _fotografia_, _il cinema_ von _cinematografo_) und Wörter mit Akzent auf dem Endvokal (_l’università_).\nBei **-ca** bleibt der k-Laut immer erhalten: _le barche_. Bei **-co** meistens auch (_i boschi_), aber nicht bei _amici_ und _medici_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Attenzione all’ultima lettera! La parola è singolare, plurale o tutti e due?",
+   "promptHelp": "Achte auf den letzten Buchstaben! Ist das Wort Singular, Plural oder kann es beides sein?",
+   "explanation": "Le parole in -a non sono sempre singolari (le dita, le uova, le braccia) e non sono sempre femminili (il problema, il programma). Foto, cinema, città e bici non cambiano: la foto → le foto.",
+   "explanationHelp": "Wörter auf -a sind nicht immer Singular (le dita, le uova, le braccia) und nicht immer weiblich (il problema, il programma). foto, cinema, città und bici bleiben gleich.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "s",
+     "label": "singolare"
+    },
+    {
+     "id": "p",
+     "label": "plurale"
+    },
+    {
+     "id": "d",
+     "label": "singolare e plurale"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "città",
+     "category": "d"
+    },
+    {
+     "id": "i2",
+     "text": "braccia",
+     "category": "p"
+    },
+    {
+     "id": "i3",
+     "text": "bici",
+     "category": "d"
+    },
+    {
+     "id": "i4",
+     "text": "cinema",
+     "category": "d"
+    },
+    {
+     "id": "i5",
+     "text": "foto",
+     "category": "d"
+    },
+    {
+     "id": "i6",
+     "text": "uomini",
+     "category": "p"
+    },
+    {
+     "id": "i7",
+     "text": "dita",
+     "category": "p"
+    },
+    {
+     "id": "i8",
+     "text": "uova",
+     "category": "p"
+    },
+    {
+     "id": "i9",
+     "text": "problema",
+     "category": "s"
+    },
+    {
+     "id": "i10",
+     "text": "programma",
+     "category": "s"
+    },
+    {
+     "id": "i11",
+     "text": "uomo",
+     "category": "s"
+    },
+    {
+     "id": "i12",
+     "text": "mano",
+     "category": "s"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Im Deutschen heißt es „der Ball – die Bälle“, aber „der Lehrer – die Lehrer“. Welche besonderen Pluralformen kennt ihr schon auf Italienisch?",
+   "Zeigt auf Hand, Finger und Arm und nennt die italienischen Wörter: erst eins, dann zwei."
+  ]
+ }
+}

@@ -44,7 +44,7 @@
    }
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 12,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -66,7 +66,9 @@
   "topicTitle": "Collegare testi e gestire dialoghi",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3067
+  "order": 3067,
+  "rule": "Un testo è chiaro quando ogni frase **si collega** alla precedente.\n| richiamare | pronomi e dimostrativi: _Ho scritto a **Paola**. **Lei** non ha risposto: **questo** mi preoccupa._ |\n| ordinare | _innanzitutto, poi, inoltre, infine_ |\n| contrastare | _però, tuttavia, invece_ |\n| spiegare | _infatti, perché, cioè_ |\n| concludere | _quindi, perciò, insomma_ |\n**Per ricostruire un testo:** trova l’inizio (saluto, tema) e la fine (conclusione, congedo). Poi cerca le coppie: domanda e risposta, _una_ cosa nuova e _la_ stessa cosa già nota, un nome e il suo pronome.\n**In un dialogo**\n| prendere la parola | _Scusa se ti interrompo … · Posso dire una cosa?_ |\n| chiarire | _In che senso? · Vuoi dire che …?_ |\n| essere d’accordo, o no | _Hai ragione. · Capisco, però …_ |\n| proporre | _Che ne dici di …? · Facciamo così: …_ |",
+  "ruleHelp": "Ein Text ist gut verständlich, wenn jeder Satz an den vorigen **anknüpft**: durch Pronomen und Demonstrativa (questo, lei) und durch Konnektoren: _innanzitutto_ (zunächst), _inoltre_ (außerdem), _infine_ (schließlich), _tuttavia_ (dennoch), _invece_ (dagegen), _infatti_ (nämlich), _cioè_ (das heißt), _perciò_ (deshalb), _insomma_ (kurz gesagt).\n**Texte ordnen:** Such zuerst Anfang und Schluss, dann Paare: Frage und Antwort, etwas Neues mit **un/una** und dasselbe mit **il/la**, ein Nomen und sein Pronomen.\n**Im Gespräch:** das Wort ergreifen (_Scusa se ti interrompo_), nachfragen (_In che senso?_ = Wie meinst du das?), zustimmen oder widersprechen (_Hai ragione. / Capisco, però …_), vorschlagen (_Che ne dici di …?_ = Was hältst du von …?)."
  },
  "questions": [
   {

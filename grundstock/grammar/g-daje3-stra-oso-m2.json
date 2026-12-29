@@ -1,0 +1,122 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-stra-oso-m2",
+ "title": "Dillo con stra-!",
+ "language": "it",
+ "level": "B1",
+ "description": "Strapieno, famoso: parole con stra- e -oso · Dillo con stra-! · livello medio.",
+ "topics": [
+  "Strapieno, famoso: parole con stra- e -oso",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Terzo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 9,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · gängige Wortbildungsmuster (z. B. stra-, -oso)"
+ },
+ "grammar": {
+  "topic": "daje3-stra-oso",
+  "topicTitle": "Strapieno, famoso: parole con stra- e -oso",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 23,
+  "rule": "**stra-** all’inizio = **molto, moltissimo** oppure **troppo**. Si usa soprattutto nella lingua parlata.\n| aggettivo | pieno → **stra**pieno | _Il teatro era **strapieno**._ (= pienissimo) |\n| verbo | perdere → **stra**perdere | _Abbiamo **straperso**: 0 a 6!_ (= perso nettamente) |\nCon stra- non ci vuole _molto_, e non tutti gli aggettivi lo prendono: _un tema **molto** interessante_.\n**-oso / -osa** alla fine: nome → **aggettivo**. Vuol dire **«pieno di, con, che ha …»**.\n| fama → fam**oso** | coraggio → coraggi**oso** | invidia → invidi**oso** |\nSi toglie la vocale finale del nome e si aggiunge **-oso, -osa, -osi, -ose**: l’aggettivo concorda con il nome (_due ragazze **coraggiose**_).\n**Attenzione:** _straniero, strada, strano_ non hanno il prefisso stra- = «molto»; _riposo_ e _sposo_ sono nomi, non aggettivi in -oso.",
+  "ruleHelp": "**stra-** verstärkt: „sehr, extrem“ oder „zu sehr, übermäßig“ – vor allem in der gesprochenen Sprache. _strapieno_ = rappelvoll, _straperdere_ = haushoch verlieren. Kein _molto_ dazu, und nicht jedes Adjektiv nimmt stra-.\n**-oso / -osa** macht aus einem Nomen ein **Adjektiv** („voll von, mit …“), im Deutschen oft **-ig, -lich, -voll, -reich**: _fama → famoso_ (berühmt), _coraggio → coraggioso_ (mutig), _invidia → invidioso_ (neidisch). Endvokal des Nomens weglassen, Suffix anhängen, an das Bezugswort angleichen.\n**Achtung:** In _straniero_ (Ausländer, fremd), _strada_ (Straße), _strano_ (seltsam) steckt nicht das verstärkende stra-; _riposo_ (Ruhe) und _sposo_ (Bräutigam) sind Nomen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Completa la seconda frase con una sola parola con stra-. Il significato resta lo stesso.",
+   "promptHelp": "Vervollständige den zweiten Satz mit einem einzigen Wort mit stra-. Die Bedeutung bleibt gleich.",
+   "explanation": "Con gli aggettivi stra- = -issimo (stravecchio = vecchissimo). Con i verbi: stravincere = vincere nettamente, strapagare = pagare troppo. L’aggettivo concorda: Giulia è stracontenta.",
+   "explanationHelp": "Bei Adjektiven entspricht stra- dem -issimo. Bei Verben: stravincere = haushoch gewinnen, strapagare = viel zu viel bezahlen. Adjektive angleichen: Giulia è stracontenta.",
+   "type": "sentence_completion",
+   "items": [
+    {
+     "id": "s1",
+     "start": "Questo formaggio è vecchissimo. → Questo formaggio è …",
+     "acceptedAnswers": [
+      "stravecchio"
+     ],
+     "modelAnswer": "Questo formaggio è stravecchio."
+    },
+    {
+     "id": "s2",
+     "start": "L’autobus era carichissimo. → L’autobus era …",
+     "acceptedAnswers": [
+      "stracarico"
+     ],
+     "modelAnswer": "L’autobus era stracarico."
+    },
+    {
+     "id": "s3",
+     "start": "Lo zio di Irene è ricchissimo. → Lo zio di Irene è …",
+     "acceptedAnswers": [
+      "straricco"
+     ],
+     "modelAnswer": "Lo zio di Irene è straricco."
+    },
+    {
+     "id": "s4",
+     "start": "Giulia è contentissima del regalo. → Giulia è … del regalo.",
+     "acceptedAnswers": [
+      "stracontenta"
+     ],
+     "modelAnswer": "Giulia è stracontenta del regalo."
+    },
+    {
+     "id": "s5",
+     "start": "Abbiamo vinto 5 a 0, senza nessun problema. → Abbiamo …",
+     "acceptedAnswers": [
+      "stravinto"
+     ],
+     "modelAnswer": "Abbiamo stravinto."
+    },
+    {
+     "id": "s6",
+     "start": "La carne è rimasta in forno tre ore di troppo: è cotta troppo. → La carne è …",
+     "acceptedAnswers": [
+      "stracotta"
+     ],
+     "modelAnswer": "La carne è stracotta."
+    },
+    {
+     "id": "s7",
+     "start": "Quella società paga troppo i suoi giocatori. → Quella società … i suoi giocatori.",
+     "acceptedAnswers": [
+      "strapaga"
+     ],
+     "modelAnswer": "Quella società strapaga i suoi giocatori."
+    },
+    {
+     "id": "s8",
+     "start": "Marco è famosissimo nella sua scuola. → Marco è … nella sua scuola.",
+     "acceptedAnswers": [
+      "strafamoso"
+     ],
+     "modelAnswer": "Marco è strafamoso nella sua scuola."
+    }
+   ]
+  }
+ ]
+}

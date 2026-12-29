@@ -48,20 +48,8 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Il prossimo mese il nostro quartiere ospiterà una giornata di scambio di competenze. Gli abitanti potranno insegnare qualcosa che [[g1]] (sapere, presente) fare: cucire un bottone, riparare una ruota, raccontare una storia o disegnare una mappa. Il centro culturale aprirà le sale alle nove. I volontari prepareranno i tavoli e distribuiranno il programma. Ogni partecipante sceglierà due attività e riceverà una scheda per gli appunti. Non ci sarà una classifica. Le persone lavoreranno in piccoli gruppi e [[g2]] (cambiare, futuro) stanza dopo un’ora.\nLa mattina una sarta mostrerà alcune riparazioni semplici; due studenti [[g3]] (spiegare, futuro) come registrare un’intervista. Nel cortile un gruppo [[g4]] (costruire, futuro) cassette per le piante. Chi [[g5]] (preferire, futuro) leggere [[g6]] (trovare, futuro) uno spazio tranquillo con racconti brevi. A mezzogiorno tutti [[g7]] (fare, futuro) una pausa. Nel pomeriggio i gruppi [[g8]] (presentare, futuro) quello che hanno imparato. Gli organizzatori [[g9]] (raccogliere, futuro) le proposte e [[g10]] (pubblicare, futuro) un resoconto senza dati personali. Io [[g11]] (partecipare, futuro) al laboratorio di mappe; mia sorella [[g12]] (portare, futuro) vecchie stoffe e mio padre [[g13]] (aiutare, futuro) a sistemare le sedie. Se [[g14]] (piovere, futuro), [[g15]] (usare, futuro) soltanto gli spazi interni. Alla fine [[g16]] (avere, futuro) nuove idee e forse [[g17]] (conoscere, futuro) meglio i nostri vicini.",
+   "text": "Ecco il programma della giornata di quartiere del prossimo mese.\nLa mattina una sarta mostrerà alcune riparazioni semplici; due studenti [[g3]] (spiegare, futuro) come registrare un’intervista. Nel cortile un gruppo [[g4]] (costruire, futuro) cassette per le piante. Chi [[g5]] (preferire, futuro) leggere [[g6]] (trovare, futuro) uno spazio tranquillo con racconti brevi. A mezzogiorno tutti [[g7]] (fare, futuro) una pausa. Nel pomeriggio i gruppi [[g8]] (presentare, futuro) quello che hanno imparato. Gli organizzatori [[g9]] (raccogliere, futuro) le proposte e [[g10]] (pubblicare, futuro) un breve resoconto. Io [[g11]] (partecipare, futuro) al laboratorio di mappe; mia sorella [[g12]] (portare, futuro) vecchie stoffe e mio padre [[g13]] (aiutare, futuro) a sistemare le sedie. Se [[g14]] (piovere, futuro), [[g15]] (usare, futuro) soltanto gli spazi interni. Alla fine [[g16]] (avere, futuro) nuove idee e forse [[g17]] (conoscere, futuro) meglio i nostri vicini.",
    "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "sanno"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "cambieranno"
-     ]
-    },
     {
      "id": "g3",
      "acceptedAnswers": [

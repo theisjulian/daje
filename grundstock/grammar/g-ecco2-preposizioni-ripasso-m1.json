@@ -1,0 +1,140 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-preposizioni-ripasso-m1",
+ "title": "Sorpresa per Nico!",
+ "language": "it",
+ "level": "A2",
+ "description": "Preposizioni nel racconto · Sorpresa per Nico! · livello medio.",
+ "topics": [
+  "Preposizioni nel racconto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Ripasso"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch 9 (3. Fremdsprache), 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco2-preposizioni-ripasso",
+  "topicTitle": "Preposizioni nel racconto",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 1153,
+  "rule": "| **preposizione** | **si usa per …** | **esempi** |\n| **di** | possesso, tema, materia | _la bici **di** Sara, un libro **di** storia_ |\n| **a** | città, ora, destinatario | _**a** Siena, **alle** otto, scrivo **a** Luca_ |\n| **da** | provenienza, «a casa di», inizio nel tempo | _vengo **da** Berna, sono **dal** medico, studio qui **da** due anni_ |\n| **in** | Paese, regione, molti luoghi, mezzo | _**in** Italia, **in** Toscana, **in** centro, **in** autobus_ |\n| **con** | compagnia, strumento | _**con** gli amici, scrivo **con** la penna_ |\n| **su** | posizione, argomento | _il gatto è **sul** letto, un film **su** Roma_ |\n| **per** | scopo, destinatario, durata | _un regalo **per** te, ho dormito **per** dieci ore_ |\n| **tra / fra** | in mezzo a due cose, tempo futuro | _**tra** il bar e la banca, **tra** una settimana_ |\n**di, a, da, in, su + articolo** diventano una parola: _del, alla, dagli, nello, sui …_\n**Attenzione:** _vado **a** casa, **a** scuola_, ma _**in** classe, **in** ufficio_ · _prima **di** uscire_.",
+  "ruleHelp": "- **di**: wessen? worüber? welches Fach? · **a**: Städte, Uhrzeit, wem? · **da**: woher? bei/zu einer Person, seit wann?\n- **in**: Länder, Regionen, viele Orte, Verkehrsmittel · **con**: mit · **su**: auf, über (Thema)\n- **per**: für, um zu, wie lange? · **tra / fra**: zwischen, „in“ + Zeitraum in der Zukunft\nDrei Fallen: „**seit** zwei Jahren“ = _**da** due anni_ (mit Präsens) · „**in** einer Woche“ = _**tra** una settimana_ · „**zum** Arzt“ = _**dal** medico_.\n**di, a, da, in, su** verschmelzen mit dem bestimmten Artikel (_del, alla, dagli, nello, sui_)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Completa il racconto con la preposizione giusta: semplice (di, a, da …) o con l’articolo (del, alla, dal …).",
+   "promptHelp": "Ergänze die Erzählung mit der passenden Präposition: einfach (di, a, da …) oder mit Artikel (del, alla, dal …).",
+   "explanation": "il compleanno di Nico (possesso) · al supermercato · nel frigo (anche: in frigo) · sul tavolo · per quasi un’ora (durata) · dall’allenamento (da dove?) · in bicicletta (mezzo) · con la chiave (strumento) · tra i regali · un libro sui vulcani (argomento) · alla nonna (telefonare a) · prima di andare · da un anno (inizio nel passato, con il presente).",
+   "explanationHelp": "di = wessen · al supermercato = in den Supermarkt · per = wie lange · dall’allenamento = vom Training · in bicicletta = mit dem Fahrrad · con = womit · tra = zwischen, unter · su = über (Thema) · telefonare a = jemanden anrufen · prima di + Infinitiv = bevor · da un anno = seit einem Jahr (mit Präsens).",
+   "type": "gap_fill",
+   "text": "Ieri era il compleanno [[g1]] Nico e noi abbiamo organizzato una festa a sorpresa a casa sua.\nIl pomeriggio siamo andati [[g2]] supermercato e abbiamo comprato una torta.\nSua madre ha messo le bibite [[g3]] frigo e noi abbiamo messo i bicchieri [[g4]] tavolo.\nPoi abbiamo spento la luce e abbiamo aspettato [[g5]] quasi un’ora.\nVerso le sette Nico è tornato [[g6]]allenamento, come sempre [[g7]] bicicletta.\nHa aperto la porta [[g8]] la chiave … «Sorpresa!»\n[[g9]] i regali c’era anche un libro [[g10]] vulcani, la sua passione.\nNico ha telefonato subito [[g11]] nonna e le ha raccontato tutto.\nPrima [[g12]] andare via, abbiamo pulito la cucina.\nNico abita in questa città solo [[g13]] un anno, ma ha già tanti amici!",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "di"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "al"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "nel",
+      "in"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "sul"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "per"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "dall’"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "in"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "con"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "Tra",
+      "Fra"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "sui"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "alla"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "di"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "da"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -40,7 +40,9 @@
   "topicTitle": "Ripasso: preposizioni semplici e articolate",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9205
+  "order": 9205,
+  "rule": "| | il | lo | l’ | la | i | gli | le |\n| di | del | dello | dell’ | della | dei | degli | delle |\n| a | al | allo | all’ | alla | ai | agli | alle |\n| da | dal | dallo | dall’ | dalla | dai | dagli | dalle |\n| in | nel | nello | nell’ | nella | nei | negli | nelle |\n| su | sul | sullo | sull’ | sulla | sui | sugli | sulle |\n_con, per, tra/fra_ restano separati: _con il treno, per gli amici_.\n**Semplice o articolata?** Senza articolo: _in centro, a teatro, in macchina_. Con una precisazione spesso con l’articolo: _**nel** centro storico, **nella** macchina di Leo_.\n**Usi da ricordare**\n| materiale | _una borsa **di** (in) pelle_ |\n| chi fa l’azione nel passivo | _un quadro dipinto **da** Giotto_ |\n| ruolo, funzione | _lavora **come** cameriere, gli parlo **da** amico_ |\n| argomento | _un articolo **sul** clima, parlare **di** sport_ |\n| scopo | _studio **per** diventare medico_ |\n**Verbo + preposizione + infinito:** _cominciare **a**, riuscire **a**, provare **a** · cercare **di**, decidere **di**, avere paura **di**_.",
+  "ruleHelp": "**di, a, da, in, su** verschmelzen mit dem bestimmten Artikel, _con, per, tra/fra_ nicht.\n**Ohne oder mit Artikel?** Feste Ortsangaben ohne Artikel (_in centro, a teatro_); wird der Ort näher bestimmt, meist mit Artikel (_nel centro storico_).\n**Wichtige Verwendungen:** Material **di / in** · Urheber im Passiv **da** · Rolle „als“ **come / da** · Thema **su / di** · Zweck **per** + Infinitiv.\n**Verben vor Infinitiv** lernst du am besten gleich mit ihrer Präposition: _cominciare, riuscire, provare_ mit **a**; _cercare, decidere, avere paura_ mit **di**."
  },
  "questions": [
   {
@@ -132,22 +134,6 @@
     }
    ],
    "promptHelp": "Ergänze den Text mit den Präpositionen (einfach oder mit Artikel verschmolzen)."
-  },
-  {
-   "id": "q2r1",
-   "type": "open_answer",
-   "prompt": "Sposta anche e spiega come cambia il fuoco dell’aggiunta.\nAnche Gianni preparerà le domande.",
-   "modelAnswer": "Oltre ad altre persone, Gianni preparerà le domande.",
-   "lines": 3,
-   "promptHelp": "Verschiebe „anche“ und erkläre, wie sich der Schwerpunkt der Ergänzung verändert. Satz: „Anche Gianni preparerà le domande.“"
-  },
-  {
-   "id": "q2r2",
-   "type": "open_answer",
-   "prompt": "Gianni preparerà anche le domande.",
-   "promptHelp": "Hier steht „anche“ an einer anderen Stelle. Erkläre, worauf sich die Ergänzung jetzt bezieht.",
-   "modelAnswer": "Oltre ad altre cose, Gianni preparerà le domande.",
-   "lines": 3
   }
  ]
 }

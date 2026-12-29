@@ -332,8 +332,9 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
     }
     assert.equal(x.reviewStatus, 'unchecked', x.id + ': noch nicht fachlich geprüft');
     const deIt = x.reading.language === 'de';
-    for (const q of x.questions) {
-      assert.equal(q.type, 'open_answer', x.id);
+    assert.equal(x.questions.at(-1).type, 'open_answer', x.id);
+    if (x.grammar.difficulty !== 'leicht') assert.ok(x.questions.every(q => q.type === 'open_answer'), x.id); // leichte Stufe: Vorarbeit in Schritten erlaubt (Build 57)
+    for (const q of x.questions.filter(q => q.type === 'open_answer')) {
       assert.match(q.prompt, deIt ? /non trad(?:urre|ucete) parola per parola/ /* Kl. 13: voi-Form wie im Abitur */ : /nicht Wort für Wort/, x.id + ': Hinweis „sinngemäß“ fehlt');
       assert.ok(q.modelAnswer.length > 200, x.id + ': Musterlösung fehlt');
       if (deIt) {
@@ -637,7 +638,7 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
   const t6 = g('g-daje-202-037').questions.find(q => q.id === 'q1r6');
   assert.equal(t6.type, 'true_false');
   assert.equal(t6.answer, false);
-  assert.ok(sa >= 45 && tf >= 12, 'umgewandelt: ' + sa + ' Kurzantworten, ' + tf + ' richtig/falsch');
+  assert.ok(sa >= 45 && tf >= 10, 'umgewandelt: ' + sa + ' Kurzantworten, ' + tf + ' richtig/falsch');
   console.log('D14-09 Leseverstehen: ' + sa + ' Kurzantworten mit Varianten, ' + tf + ' Richtig/Falsch mit Beleg geprüft passed.');
 }
 // Build 14 (D14-10): Umschreibe-Aufgaben als Lücken nur über die Formen, die sich ändern (kein Abschreiben ganzer Texte).

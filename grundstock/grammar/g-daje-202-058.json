@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-058",
- "title": "L’ora e i giorni della settimana (2)",
+ "title": "Prima di oggi, oggi o dopo oggi?",
  "language": "it",
  "level": "A1",
- "description": "L’ora e i giorni della settimana · L’ora e i giorni della settimana (2) · livello facile.",
+ "description": "L’ora e i giorni della settimana · Prima di oggi, oggi o dopo oggi? · livello facile.",
  "topics": [
   "L’ora e i giorni della settimana",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "own",
   "cefr": "A1",

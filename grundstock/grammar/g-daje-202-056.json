@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 8,
  "catalog": {
   "origin": "own",
   "cefr": "A1",
@@ -40,7 +40,9 @@
   "topicTitle": "Lessico in contesto",
   "difficulty": "leicht",
   "origin": "own",
-  "order": 1056
+  "order": 1056,
+  "rule": "**Imparare le parole in gruppo** è più facile che una per una.\n| per tema | _la spiaggia: il mare, il sole, l’ombrellone_ |\n| per funzione | _per scrivere: la biro, il pennarello_ |\n| verbo → nome | _entrare → l’entrata, abitare → l’abitazione_ |\n**Quale parola non va bene?** Cerca prima che cosa hanno in comune le altre: _cane, gatto, cavallo, tavolo_ → tre sono animali.\n**Una parola nuova nel testo?**\n- Guarda le parole vicine: di che cosa parla la frase?\n- Assomiglia a una parola che conosci? (_la farmacia_, _la musica_)\n- Impara il nome con l’articolo: **la** mano, **il** problema.",
+  "ruleHelp": "**Wörter in Gruppen lernen** ist leichter als einzeln: nach Thema (Strand: Meer, Sonne, Sonnenschirm), nach Zweck („zum Schreiben“) oder als Paar Verb – Nomen (_entrare → l’entrata_).\n**Was passt nicht dazu?** Überlege zuerst, was die anderen gemeinsam haben.\n**Unbekanntes Wort im Text?**\n- Schau auf die Wörter daneben: Worum geht es im Satz?\n- Ähnelt es einem Wort, das du kennst, auch aus dem Deutschen, Englischen oder Lateinischen?\n- Lerne Nomen immer mit Artikel: **la** mano, **il** problema."
  },
  "questions": [
   {

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-180",
- "title": "Analizza le forme: indica infinito, modo, tempo e persona (2)",
+ "title": "Analizza le forme verbali (2)",
  "language": "it",
  "level": "B1",
- "description": "Forme del congiuntivo e del condizionale · Analizza le forme: indica infinito, modo, tempo e persona (2) · livello difficile.",
+ "description": "Forme del congiuntivo e del condizionale · Analizza le forme verbali (2) · livello difficile.",
  "topics": [
   "Forme del congiuntivo e del condizionale",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 12,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -40,32 +40,27 @@
   "topicTitle": "Forme del congiuntivo e del condizionale",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 9608
+  "order": 9608,
+  "kern": false,
+  "rule": "**Congiuntivo presente** – dopo _penso che, spero che, voglio che, è meglio che_:\n| -are → **-i** | parli, parli, parli, parliamo, parliate, parlino |\n| -ere, -ire → **-a** | prenda, prenda, prenda, prendiamo, prendiate, prendano |\n| irregolari | essere: **sia** · avere: **abbia** · andare: **vada** · fare: **faccia** · dire: **dica** · venire: **venga** · potere: **possa** · capire: **capisca** · volere: **voglia** |\n**Congiuntivo imperfetto** – dopo _pensavo che, speravo che, vorrei che_ e dopo **se** (ipotesi):\n| parlare | parla**ssi**, parla**ssi**, parla**sse**, parla**ssimo**, parla**ste**, parla**ssero** |\n| irregolari | essere: **fossi** · fare: **facessi** · dire: **dicessi** |\n**Condizionale presente** – desiderio, consiglio, conseguenza: tema del futuro + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**: _parl**e**rei, **sar**ei, **avr**ei, **potr**ei, **vorr**ei, **verr**ei_.\n_**Se avessi** tempo, **verrei**._ Mai il condizionale subito dopo il **se** dell’ipotesi!\n**Analizzare una forma:** infinito, modo, tempo, persona. _parli_ può essere indicativo (tu) o congiuntivo (io, tu, lui/lei): decide la frase.",
+  "ruleHelp": "**Congiuntivo presente** nach Meinung, Wunsch, Wille, Notwendigkeit (_penso che, spero che, voglio che_): die Vokale „tauschen“: -are → **-i**, -ere/-ire → **-a**. Die drei Singularformen sind gleich, deshalb nennt man oft das Subjekt.\n**Congiuntivo imperfetto:** Einleitung in der Vergangenheit (_pensavo che_) oder im condizionale (_vorrei che_) und nach **se** im irrealen Satz.\n**Condizionale:** Futurstamm + **-ei, -esti, -ebbe …** = „würde / könnte / hätte“. Verwechsle nicht _parleremo_ (Futur) und _parleremmo_ (condizionale).\n_Se avessi tempo, verrei_ = Wenn ich Zeit hätte, würde ich kommen. **Nach se steht hier kein condizionale**, auch wenn man auf Deutsch „wenn ich … würde“ sagt.\n**Formen bestimmen:** Infinitiv, Modus, Zeit, Person. _parli_ kann Indikativ (tu) oder congiuntivo (io, tu, lui/lei) sein; der Satz entscheidet."
  },
  "questions": [
   {
    "id": "q1a",
    "type": "open_answer",
-   "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 1/3)\n1. loro: «avevano venduto»\n2. noi: «abbiamo dormito»\n3. loro: «hanno fatto»\n4. noi: «avevamo temuto»\n5. tu: «osservi»\n6. loro: «vorrebbero»\n7. lui/lei: «aveva letto»\n8. loro: «osservavano»",
+   "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Attenzione: una forma con «tu» può essere indicativo o congiuntivo. (parte 1/2)\n1. loro: «avevano venduto»\n2. noi: «abbiamo dormito»\n3. loro: «hanno fatto»\n4. noi: «avevamo temuto»\n5. tu: «osservi»\n6. loro: «vorrebbero»\n7. lui/lei: «aveva letto»\n8. loro: «osservavano»",
    "modelAnswer": "1. vendere — indicativo — trapassato prossimo — loro\n2. dormire — indicativo — passato prossimo — noi\n3. fare — indicativo — passato prossimo — loro\n4. temere — indicativo — trapassato prossimo — noi\n5. osservare — indicativo oppure congiuntivo — presente — tu (le due forme coincidono)\n6. volere — condizionale — presente — loro\n7. leggere — indicativo — trapassato prossimo — lui/lei\n8. osservare — indicativo — imperfetto — loro",
    "lines": 9,
-   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 1/3)"
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Achtung: Eine Form mit „tu“ kann Indikativ oder Konjunktiv sein. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "open_answer",
-   "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 2/3)\n1. tu: «visiti»\n2. loro: «hanno conservato»\n3. lui/lei: «visiti»\n4. lui/lei: «lavora»\n5. io: «venda»\n6. lui/lei: «volesse»\n7. loro: «invitassero»\n8. lui/lei: «avesse»",
-   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 2/3)",
+   "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Attenzione: una forma con «tu» può essere indicativo o congiuntivo. (parte 2/2)\n1. tu: «visiti»\n2. loro: «hanno conservato»\n3. lui/lei: «visiti»\n4. lui/lei: «lavora»\n5. io: «venda»\n6. lui/lei: «volesse»\n7. loro: «invitassero»\n8. lui/lei: «avesse»",
+   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Achtung: Eine Form mit „tu“ kann Indikativ oder Konjunktiv sein. (Teil 2/2)",
    "modelAnswer": "1. visitare — indicativo oppure congiuntivo — presente — tu (le due forme coincidono)\n2. conservare — indicativo — passato prossimo — loro\n3. visitare — congiuntivo — presente — lui/lei\n4. lavorare — indicativo — presente — lui/lei\n5. vendere — congiuntivo — presente — io\n6. volere — congiuntivo — imperfetto — lui/lei\n7. invitare — congiuntivo — imperfetto — loro\n8. avere — congiuntivo — imperfetto — lui/lei",
    "lines": 9
-  },
-  {
-   "id": "q1c",
-   "type": "open_answer",
-   "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie. (parte 3/3)\n1. voi: «parlate»\n2. voi: «partiste»\n3. io: «parlerei»\n4. loro: «osservino»\n5. voi: «avete ricevuto»\n6. tu: «porteresti»\n7. noi: «temevamo»",
-   "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig. (Teil 3/3)",
-   "modelAnswer": "1. parlare — indicativo — presente — voi\n2. partire — congiuntivo — imperfetto — voi (uguale all’indicativo passato remoto: voi partiste)\n3. parlare — condizionale — presente — io\n4. osservare — congiuntivo — presente — loro\n5. ricevere — indicativo — passato prossimo — voi\n6. portare — condizionale — presente — tu\n7. temere — indicativo — imperfetto — noi",
-   "lines": 8
   }
  ]
 }

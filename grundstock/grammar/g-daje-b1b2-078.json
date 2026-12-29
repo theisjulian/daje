@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -40,14 +40,16 @@
   "topicTitle": "Lessico, registri e significati nel contesto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3078
+  "order": 3078,
+  "rule": "**Registro:** scegli le parole secondo la persona e la situazione.\n| **colloquiale** | **neutro** | **formale** |\n| amici, famiglia, chat | quasi sempre | uffici, lettere, persone che non conosci |\n| Ciao! | Buongiorno! | Gentile signora Riva, |\n| Mi dai una mano? | Mi puoi aiutare? | Potrebbe aiutarmi? |\n| i soldi, un sacco di soldi | molti soldi | una somma elevata |\n| Mi scoccia. | Mi dispiace. | Sono spiacente. |\nNel registro formale: **Lei**, condizionale (_vorrei, potrebbe_), frasi complete, niente emoji.\n**Capire una parola dal contesto**\n- **Prima e dopo:** c’è una spiegazione, un esempio, un contrario?\n- **Che parola è?** Nome, verbo o aggettivo?\n- **Dentro la parola:** riconosci una parola che sai già? _infornare_ ← _forno_\n- **Prova:** metti il tuo significato nella frase. Funziona?\nMolte parole hanno **più significati**: _La **pianta** ha bisogno d’acqua. / Ecco la **pianta** della città._",
+  "ruleHelp": "**Register:** Wähle die Wörter nach Person und Situation. **colloquiale** = Umgangssprache (Freunde, Familie, Chat), **neutro** = passt fast immer, **formale** = Behörden, Briefe, Unbekannte: Lei-Form, condizionale (_vorrei, potrebbe_), ganze Sätze, keine Emojis.\n_Mi dai una mano?_ (Hilfst du mir mal?) – _Mi puoi aiutare?_ – _Potrebbe aiutarmi?_ (Könnten Sie mir helfen?) · _un sacco di_ = ein Haufen · _Mi scoccia._ = Das nervt mich / ist mir unangenehm.\n**Unbekannte Wörter erschließen:** 1. Lies den Satz davor und danach: Gibt es eine Erklärung, ein Beispiel, ein Gegenteil? 2. Welche Wortart ist es? 3. Steckt ein bekanntes Wort darin? _infornare_ (in den Ofen schieben) ← _forno_ 4. Setze deine Vermutung ein: Ergibt der Satz Sinn?\nViele Wörter haben **mehrere Bedeutungen**: _la pianta_ = Pflanze oder Stadtplan. Der Zusammenhang entscheidet."
  },
  "questions": [
   {
    "id": "q1",
    "type": "error_correction",
-   "prompt": "Nel testo della merenda sono state sostituite parole del lessico quotidiano con parole incongrue. Ripristina una versione coerente. Il testo contiene 11 interventi da correggere.",
-   "text": "Per la merenda del laboratorio prepariamo un’insalata di frutta. Prima controlliamo quali ingredienti possono essere condivisi con il gruppo e teniamo disponibili le informazioni sui prodotti. Chi ha esigenze individuali concorda una soluzione con l’organizzatore; la ricetta non deve diventare un obbligo per partecipare.\nDisponiamo sul tavolo una [[e1]] grande, un [[e2]] pulito e gli [[e3]] necessari. [[e4]] la frutta, poi un adulto o una persona capace di usare gli strumenti si occupa dei tagli. Le mele vengono divise in piccoli [[e5]] e le banane in [[e6]]. Aggiungiamo qualche [[e7]] di mandarino, togliendo i [[e8]] quando ci sono. Non occorre ottenere forme identiche: serve che le porzioni siano comode da mangiare.\nMescoliamo con un [[e9]] e distribuiamo l’insalata in [[e10]]. Lasciamo a parte gli eventuali ingredienti aggiuntivi, con la loro confezione, invece di nasconderli nella preparazione. Ogni partecipante può scegliere se assaggiare. Prima di cominciare la lettura, rimettiamo in ordine il tavolo e puliamo le [[e11]] usate.\nUna persona annota quantità e osservazioni per il prossimo incontro. Se la frutta avanzata non può essere conservata nelle condizioni necessarie, chiediamo all’organizzatore come gestirla. Non scriviamo che la merenda è adatta a tutti: descriviamo ciò che contiene.",
+   "prompt": "In questa ricetta 11 parole sono state sostituite con parole senza senso. Trova la parola giusta.",
+   "text": "Per la merenda del laboratorio prepariamo un’insalata di frutta. Prima chiediamo se qualcuno è allergico a qualche frutto.\nDisponiamo sul tavolo una [[e1]] grande, un [[e2]] pulito e gli [[e3]] necessari. [[e4]] la frutta, poi un adulto o una persona capace di usare gli strumenti si occupa dei tagli. Le mele vengono divise in piccoli [[e5]] e le banane in [[e6]]. Aggiungiamo qualche [[e7]] di mandarino, togliendo i [[e8]] quando ci sono. I pezzi non devono essere tutti uguali, ma comodi da mangiare.\nMescoliamo con un [[e9]] e distribuiamo l’insalata in [[e10]]. Lasciamo a parte lo zucchero e le noci: ognuno decide se aggiungerli. Prima di cominciare la lettura, rimettiamo in ordine il tavolo e puliamo le [[e11]] usate.",
    "errors": [
     {
      "id": "e1",
@@ -148,7 +150,7 @@
    ],
    "explanation": "cuscino → ciotola: Per mescolare serve una ciotola. · calendario → tagliere: Superficie usata per tagliare. · vestiti → utensili: Strumenti di cucina. · Leggiamo → Laviamo: Azione adatta alla frutta. · pagine → pezzi: Parti della mela. · finestre → rondelle: Fette rotonde. · capitolo → spicchio: Parte del mandarino. · sedie → semi: Elementi che possono trovarsi nel frutto. · quaderno → cucchiaio: Utensile per mescolare. · scarpe → coppette: Recipienti per servire. · nuvole → superfici: Parti del tavolo da pulire.",
    "explanationHelp": "cuscino → ciotola: Zum Mischen braucht man eine Schüssel. · calendario → tagliere: Fläche zum Schneiden. · vestiti → utensili: Küchengeräte. · Leggiamo → Laviamo: Tätigkeit, die zum Obst passt. · pagine → pezzi: Teile des Apfels. · finestre → rondelle: runde Scheiben. · capitolo → spicchio: Teil der Mandarine. · sedie → semi: Dinge, die in der Frucht sein können. · quaderno → cucchiaio: Gerät zum Mischen. · scarpe → coppette: Gefäße zum Servieren. · nuvole → superfici: Teile des Tisches, die man putzen muss.",
-   "promptHelp": "Im Text über den Imbiss wurden Alltagswörter durch unpassende Wörter ersetzt. Stelle eine stimmige Fassung wieder her. Im Text sind 11 Stellen zu korrigieren."
+   "promptHelp": "In diesem Rezept wurden 11 Wörter durch unsinnige Wörter ersetzt. Finde das passende Wort."
   }
  ]
 }

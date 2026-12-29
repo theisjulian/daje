@@ -39,7 +39,9 @@
   "topicTitle": "Ripasso: articoli e accordo degli aggettivi",
   "difficulty": "leicht",
   "origin": "own",
-  "order": 9100
+  "order": 9100,
+  "rule": "**Gli articoli**\n| | **determinativo** | **indeterminativo** |\n| maschile + consonante | il treno, i treni | un treno |\n| maschile + s + consonante, z, ps, gn, y | lo sbaglio, gli sbagli | uno sbaglio |\n| maschile + vocale | l’esame, gli esami | un esame |\n| femminile + consonante | la strada, le strade | una strada |\n| femminile + vocale | l’idea, le idee | un’idea |\n**un, una** presentano una cosa nuova; **il, la …** indicano una cosa già nota o unica: _Ho letto **un** libro. **Il** libro parla di Napoli._\n**L’accordo degli aggettivi**\n| -o: quattro forme | nuov**o**, nuov**a**, nuov**i**, nuov**e** |\n| -e: due forme | gentil**e**, gentil**i** |\nCerca il nome a cui si riferisce l’aggettivo, anche se è lontano: _Le **camere** del vecchio albergo erano **fredde**._ Nomi maschili e femminili insieme → maschile plurale: _un tavolo e una sedia **rossi**_.",
+  "ruleHelp": "**Artikel:** Entscheidend sind Geschlecht, Zahl und der **Anlaut** des nächsten Wortes. _lo / gli / uno_ vor s + Konsonant, z, ps, gn, y; **un’** mit Apostroph nur weiblich (_un’idea_, aber _un esame_).\n**un, una** führt etwas Neues ein; **il, la …** steht bei Bekanntem oder Einmaligem.\n**Adjektive:** auf **-o** vier Formen (nuovo, nuova, nuovi, nuove), auf **-e** nur zwei (gentile, gentili). Such immer zuerst das Nomen, auf das sich das Adjektiv bezieht. Bei männlichen und weiblichen Nomen zusammen steht der männliche Plural."
  },
  "estimatedMinutes": 11,
  "questions": [

@@ -1,135 +1,123 @@
 {
-  "format": "theis-learning-package",
-  "schemaVersion": "1.2",
-  "kind": "grammar",
-  "id": "g-daje-202-049",
-  "title": "Un invito per il fine settimana (2)",
-  "language": "it",
-  "level": "A1",
-  "description": "Venire, sapere e i verbi modali · Un invito per il fine settimana (2) · livello medio.",
-  "topics": [
-    "Venire, sapere e i verbi modali",
-    "Grammatik"
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-202-049",
+ "title": "Un invito per il fine settimana (2)",
+ "language": "it",
+ "level": "A1",
+ "description": "Venire, sapere e i verbi modali · Un invito per il fine settimana (2) · livello medio.",
+ "topics": [
+  "Venire, sapere e i verbi modali",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "4 · Tempo libero",
+   "section": "Parte A"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
   ],
-  "sources": [
+  "curriculum": "It8 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco1-modali",
+  "topicTitle": "Venire, sapere e i verbi modali",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 1049,
+  "kern": false
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_fill",
+   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
+   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
+   "text": "Cari Lia e Neri,\nho finalmente il programma della festa del nostro centro culturale. So che [[g1]] (avere, presente) molti impegni, ma [[g2]] (potere, presente) venire anche soltanto per un pomeriggio. La festa è sabato e domenica. Voi [[g3]] (volere, presente) partecipare al laboratorio di cucina oppure [[g4]] (preferire, presente) ascoltare i racconti? Voi non [[g5]] (dovere, presente) portare nulla. Mia sorella vuole preparare un piccolo spettacolo: se [[g8]] (volere, presente), [[g9]] (potere, presente) aiutarla. Abbiamo anche una stanza per gli ospiti, quindi non [[g10]] (dovere, presente) tornare subito a casa. Il giardino è grande e tutti insieme [[g11]] (potere, noi, presente) cenare fuori. I vicini sono molto gentili e [[g12]] (volere, presente) conoscere i nostri amici. Fatemi sapere entro giovedì se [[g13]] (venire, presente).\nUn abbraccio,\nAda",
+   "gaps": [
     {
-      "kind": "own",
-      "citation": "Eigene Übung (daje).",
-      "rights": "own"
-    }
-  ],
-  "estimatedMinutes": 10,
-  "catalog": {
-    "origin": "own",
-    "textbook": {
-      "series": "Corso daje",
-      "volume": "1",
-      "unit": "4 · Tempo libero",
-      "section": "Parte A"
+     "id": "g1",
+     "acceptedAnswers": [
+      "avete"
+     ]
     },
-    "grade": 8,
-    "foreignLanguageNo": 3,
-    "cefr": "A1",
-    "tags": [
-      "grammatik"
-    ],
-    "curriculum": "It8 1.2 Grammatik"
-  },
-  "grammar": {
-    "topic": "ecco1-modali",
-    "topicTitle": "Venire, sapere e i verbi modali",
-    "difficulty": "mittel",
-    "origin": "own",
-    "order": 1049
-  },
-  "questions": [
     {
-      "id": "q1",
-      "type": "gap_fill",
-      "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-      "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-      "text": "Cari Lia e Neri,\nho finalmente il programma della festa del nostro centro culturale. So che [[g1]] (avere, presente) molti impegni, ma [[g2]] (potere, presente) venire anche soltanto per un pomeriggio. La festa è sabato e domenica; noi siamo liberi entrambi i giorni. Voi [[g3]] (volere, presente) partecipare al laboratorio di cucina oppure [[g4]] (preferire, presente) ascoltare i racconti? I vostri fratelli hanno la possibilità di provare alcuni strumenti musicali. Non [[g5]] (dovere, presente) portare nulla. Il laboratorio è gratuito, però dobbiamo prenotare i posti. Io ho il modulo e posso iscrivere anche voi. Mia sorella vuole preparare un piccolo spettacolo: ha bisogno di qualcuno che legga due frasi. Voi [[g6]] (essere, presente) bravi a leggere e non [[g7]] (avere, presente) paura del pubblico! Se [[g8]] (volere, presente), [[g9]] (potere, presente) aiutarla. Noi abbiamo anche una stanza per gli ospiti, quindi non [[g10]] (dovere, presente) tornare subito a casa. La nostra cucina è piccola, ma il giardino è grande e [[g11]] (potere, presente) cenare fuori. I vicini sono molto gentili e [[g12]] (volere, presente) conoscere i nostri amici. Fatemi sapere entro giovedì se [[g13]] (venire, presente). Ho ancora due giorni per organizzare tutto.\nUn abbraccio,\nAda",
-      "gaps": [
-        {
-          "id": "g1",
-          "acceptedAnswers": [
-            "avete"
-          ]
-        },
-        {
-          "id": "g2",
-          "acceptedAnswers": [
-            "potete"
-          ]
-        },
-        {
-          "id": "g3",
-          "acceptedAnswers": [
-            "volete"
-          ]
-        },
-        {
-          "id": "g4",
-          "acceptedAnswers": [
-            "preferite"
-          ]
-        },
-        {
-          "id": "g5",
-          "acceptedAnswers": [
-            "devono",
-            "dovete"
-          ]
-        },
-        {
-          "id": "g6",
-          "acceptedAnswers": [
-            "siete"
-          ]
-        },
-        {
-          "id": "g7",
-          "acceptedAnswers": [
-            "avete"
-          ]
-        },
-        {
-          "id": "g8",
-          "acceptedAnswers": [
-            "volete"
-          ]
-        },
-        {
-          "id": "g9",
-          "acceptedAnswers": [
-            "potete"
-          ]
-        },
-        {
-          "id": "g10",
-          "acceptedAnswers": [
-            "dovete"
-          ]
-        },
-        {
-          "id": "g11",
-          "acceptedAnswers": [
-            "possiamo"
-          ]
-        },
-        {
-          "id": "g12",
-          "acceptedAnswers": [
-            "vogliono"
-          ]
-        },
-        {
-          "id": "g13",
-          "acceptedAnswers": [
-            "venite"
-          ]
-        }
-      ]
+     "id": "g2",
+     "acceptedAnswers": [
+      "potete"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "volete"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "preferite"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "dovete"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "volete"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "potete"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "dovete"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "possiamo"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "vogliono"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "venite"
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

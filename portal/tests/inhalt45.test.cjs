@@ -83,7 +83,7 @@ for (const [id, g] of [['g-daje-b1b2-055', 'g10'], ['g-daje-b1b2-071', 'g8']]) {
 ok(/giornale che uscisse poche volte all’anno, ma che avesse/.test(frage('g-daje-b1b2-184', 'q1').text), '184: congiuntivo imperfetto');
 {
   const q = frage('g-daje-202-045', 'q1');
-  ok(/Il progetto però non \[\[g4\]\]/.test(q.text) && zaehlt(q, 'g4', 'deve') && !zaehlt(q, 'g4', 'debba'), '202-045: Kl. 8 ohne congiuntivo');
+  ok(!/dovere|congiuntivo/.test(q.text) && zaehlt(q, 'g5', 'scegliete'), '202-045: Kl. 8 nur Präsens, ohne congiuntivo');
 }
 ok(!zaehlt(frage('g-daje-202-167', 'q1'), 'g6', 'Cosi') && zaehlt(frage('g-daje-202-167', 'q1'), 'g6', 'Così'), '202-167: Così mit Akzent');
 ok(/verso il 1450/.test(JSON.stringify(paket('g-daje-b1b2-091'))) && /«tra il 1445 e il 1446» → «verso il 1450»/.test(JSON.stringify(paket('g-daje-b1b2-091').sources)), '091: Datierung mit Vermerk');

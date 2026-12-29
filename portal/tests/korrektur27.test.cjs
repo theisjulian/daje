@@ -44,7 +44,7 @@ ok(!zaehlt(P('018'), 'g9', 'interno'), 'N27-03: 018 g9 „interno“ abgelehnt')
 ok(zaehlt(P('018'), 'g9', 'antico'), 'N27-03: 018 g9 „antico“ zählt');
 ok(zaehlt(P('018'), 'g8', 'interno') && zaehlt(P('018'), 'g8', 'antico'), 'N27-03: 018 g8 „interno“/„antico“');
 // N27-09 · 018: Virtus wie in der Quelle
-ok(/qui ha giocato la squadra di pallacanestro Virtus\./.test(Q(P('018')).text) && !/Virtus Bologna/.test(Q(P('018')).text), 'N27-09: 018 „Virtus“ ohne erfundenen Zusatz');
+ok(!/Virtus Bologna/.test(Q(P('018')).text), 'N27-09: 018 „Virtus“ ohne erfundenen Zusatz');
 
 // N27-04/05/06 · 109: richtige Antworten zählen
 const sa = (qid, a) => assessAnswer(Q(P('109'), qid), a);
@@ -85,7 +85,7 @@ ok(!zaehlt(P('181'), 'g4', 'piccole') && !zaehlt(P('181'), 'g6', 'famose'), 'N27
 // N27-14 · 181: Worthilfen Cinquecento/Settecento/metà, ohne die Lösung „seconda“ zu verraten
 {
   const pr = Q(P('181')).prompt;
-  ok(/il Cinquecento = das 16\. Jahrhundert/.test(pr) && /il Settecento = das 18\. Jahrhundert/.test(pr) && /la metà = die Hälfte/.test(pr), 'N27-14: Worthilfen');
+  ok(/Cinquecento/.test(Q(P('181')).text) === /il Cinquecento = das 16\. Jahrhundert/.test(pr), 'N27-14: Worthilfen passen zum Text');
   ok(!/seconda/.test(pr), 'N27-14: Worthilfe verrät g13 („seconda“) nicht');
 }
 

@@ -1,0 +1,104 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje2-vacanze-s1",
+ "title": "Una mail al campeggio",
+ "language": "it",
+ "level": "A2",
+ "description": "Vacanze in Italia: mare, natura, arte · Una mail al campeggio · livello difficile.",
+ "topics": [
+  "Vacanze in Italia: mare, natura, arte",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Secondo anno, Extra · Lehrplanthemen.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 16,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "vacanze"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Italien als Urlaubsland (Meer, Natur, Kunststädte, agriturismo, campeggio); formelle Anfrage"
+ },
+ "grammar": {
+  "topic": "daje2-vacanze",
+  "topicTitle": "Vacanze in Italia: mare, natura, arte",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 71,
+  "rule": "**Parlare di vacanze**\n**Dove?** _**al** mare, **in** montagna, **in** campagna, **in** campeggio, **in** agriturismo, **in** albergo, **in** una città d’arte_\n**Desideri e richieste gentili (condizionale presente):**\n| io | mangerei, dormirei |\n| noi | mangeremmo, dormiremmo |\n| loro | mangerebbero, dormirebbero |\n**Una richiesta formale (Lei):** _Gentile signora …, · Le scrivo perché … · **Sarebbe** possibile …? · **Potrebbe** dirmi …? · La ringrazio. · Cordiali saluti_",
+  "ruleHelp": "**Über den Urlaub sprechen**\n**Wo?** _al mare_ (am Meer), _in montagna_ (in den Bergen), _in campagna_ (auf dem Land), _in campeggio_, _in agriturismo_, _in albergo_, _in una città d’arte_.\n**Wünsche und höfliche Bitten** stehen im **condizionale presente**: _mangerei, mangeremmo, mangerebbero_.\n**Formelle Anfrage (Sie-Form):** _Gentile signora …_ (Sehr geehrte Frau …), _Le scrivo perché …_ (Ich schreibe Ihnen, weil …), _Sarebbe possibile …?_ (Wäre es möglich …?), _Potrebbe dirmi …?_ (Könnten Sie mir sagen …?), _La ringrazio_ (Ich danke Ihnen), _Cordiali saluti_ (Mit freundlichen Grüßen)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Che cosa si scrive in una mail formale? Abbina ogni scopo alla frase giusta.",
+   "promptHelp": "Was schreibt man in einer formellen Mail? Ordne jedem Zweck den passenden Satz zu.",
+   "explanation": "Con una persona che non conosci usi il «Lei»: Le scrivo, La ringrazio, Potrebbe. «Ciao» e «Baci» vanno bene solo con gli amici.",
+   "explanationHelp": "Bei Unbekannten verwendet man „Lei“: Le scrivo, La ringrazio, Potrebbe. „Ciao“ und „Baci“ passen nur zu Freunden.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "cominciare la mail",
+     "right": "Gentile signora Rinaldi,"
+    },
+    {
+     "id": "p2",
+     "left": "dire perché scrivi",
+     "right": "Le scrivo perché vorremmo passare una settimana nel Suo agriturismo."
+    },
+    {
+     "id": "p3",
+     "left": "chiedere se c’è posto",
+     "right": "Avete ancora una camera libera dal 3 al 10 agosto?"
+    },
+    {
+     "id": "p4",
+     "left": "chiedere il prezzo",
+     "right": "Potrebbe dirmi quanto costa la mezza pensione?"
+    },
+    {
+     "id": "p5",
+     "left": "chiedere un favore",
+     "right": "Sarebbe possibile portare anche il nostro cane?"
+    },
+    {
+     "id": "p6",
+     "left": "finire la mail",
+     "right": "La ringrazio e La saluto cordialmente."
+    }
+   ],
+   "distractors": [
+    "Ciao, come stai?",
+    "Baci, a presto!"
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Quest’estate vuoi fare campeggio in Toscana con la tua famiglia, in tenda. Scrivi una mail al signor Conti, il direttore del campeggio (80–100 parole): chi siete, quando arrivate e quanto restate, di che cosa avete bisogno. Fai almeno tre domande gentili (per esempio: posto libero, prezzo, distanza dal mare, bici, animali). Dagli del Lei.",
+   "promptHelp": "Im Sommer willst du mit deiner Familie in der Toskana zelten. Schreib Herrn Conti, dem Leiter des Campingplatzes, eine Mail auf Italienisch (80–100 Wörter): wer ihr seid, wann ihr kommt und wie lange ihr bleibt, was ihr braucht. Stell mindestens drei höfliche Fragen (z. B. freier Platz, Preis, Entfernung zum Meer, Räder, Tiere). Verwende die Sie-Form („Lei“). Wortschatz: la piazzola = der Stellplatz, prenotare = reservieren.",
+   "explanation": "Controlla: (1) **Forma:** saluto all’inizio e alla fine, sempre il «Lei». (2) **Informazioni:** quante persone, date, tenda. (3) **Domande:** almeno tre, gentili, con il condizionale dove è possibile. (4) **Preposizioni:** dal … al …, in tenda, vicino al mare.",
+   "explanationHelp": "Prüfe selbst: (1) **Form:** Anrede und Gruß, durchgehend „Lei“. (2) **Informationen:** Personenzahl, Daten, Zelt. (3) **Fragen:** mindestens drei, höflich, möglichst im condizionale. (4) **Präpositionen:** dal … al …, in tenda, vicino al mare.",
+   "type": "open_answer",
+   "modelAnswer": "Gentile signor Conti,\nmi chiamo Jonas Huber e abito vicino a Monaco di Baviera. Con la mia famiglia vorrei passare le vacanze in Toscana. Siamo in quattro: i miei genitori, mia sorella e io. Arriveremo il 2 agosto e resteremo dieci giorni. Abbiamo una tenda grande e una macchina. Avrebbe ancora una piazzola libera, possibilmente all’ombra? Quanto costerebbe in tutto? Potrebbe dirmi anche quanto è lontano il mare e se si possono noleggiare le bici? Mia sorella ha un piccolo cane: potremmo portarlo?\nLa ringrazio per la Sua risposta.\nCordiali saluti\nJonas Huber",
+   "lines": 9
+  }
+ ],
+ "reviewStatus": "unchecked"
+}

@@ -1,0 +1,180 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-ripasso-pronomi-l1",
+ "title": "Una festa a sorpresa",
+ "language": "it",
+ "level": "B1",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · Una festa a sorpresa · livello facile.",
+ "topics": [
+  "Ripasso: pronomi diretti, indiretti e combinati",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9/10"
+  },
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: Objekt- und kombinierte Pronomen, ci/ne (Stoff It9/It10)"
+ },
+ "grammar": {
+  "topic": "it11-ripasso-pronomi",
+  "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 9209,
+  "rule": "**Quale pronome?** Guarda la preposizione: _vedo **Sara**_ → diretto; _scrivo **a Sara**_ → indiretto.\n| diretti (chi? che cosa?) | mi, ti, **lo / la**, ci, vi, **li / le** |\n| indiretti (a chi?) | mi, ti, **gli / le** (a lui / a lei), ci, vi, **gli** (a loro) |\n| ci / vi (formale) | luogo: _**Ci** vado._ · a + cosa: _**Ci** penso io._ |\n| ne | quantità: _**Ne** prendo due._ · di + cosa: _**Ne** parliamo._ |\n**Combinati** (indiretto + diretto o ne): mi, ti, ci, vi → **me lo, te la, ce li, ve ne**; gli / le → **glielo, gliela, gliene** (una parola).\n**Posizione:** prima del verbo (_**te lo** porto_), ma attaccato a infinito e imperativo con tu, noi, voi: _veder**lo**, spiega**glielo**, mandate**celo**_. Con il Lei: _**Me lo** dica!_ **Loro** (formale) sta dopo il verbo: _ho scritto **loro** una lettera_.\n**Participio:** con lo, la, li, le (e ne di quantità) concorda: _**le** ho vist**e**_, _gliel’ho mostrat**a**_, _**ne** ho comprat**i** due_.\n**Ripresa** (lingua parlata): _**Li** hai presi, **i libri**?_",
+  "ruleHelp": "**Welches Pronomen?** _vedere qualcuno_ → direkt (lo, la, li, le); _scrivere **a** qualcuno_ → indirekt (gli, le). Vorsicht bei _chiedere, telefonare, domandare_: im Italienischen mit **a**, also indirekt (_le telefono_ = ich rufe sie an).\n**ci / vi** (vi klingt gehoben) = dort, dorthin, daran; **ne** = davon, darüber.\n**Kombiniert:** erst indirekt, dann direkt. mi → **me** lo, ti → **te** la …; _gli_ und _le_ werden beide zu **glie-**: _glielo_ = es ihm / ihr / ihnen.\n**Stellung:** vor dem konjugierten Verb; angehängt an Infinitiv und Imperativ (tu, noi, voi): _mandamelo_. **loro** (formell für „ihnen“) steht nach dem Verb.\n**Partizip:** nach lo, la, li, le und mengenangebendem _ne_ wird es angeglichen: _le ho viste_.\nIn der gesprochenen Sprache nimmt das Pronomen ein Nomen oft vorweg: _Li hai presi, i libri?_"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_choice",
+   "prompt": "Nina e Teo organizzano una festa per Sara. Completa il dialogo: scegli il pronome giusto.",
+   "promptHelp": "Nina und Teo planen eine Party für Sara. Ergänze den Dialog: Wähle das richtige Pronomen.",
+   "explanation": "Indiretti (a chi?): «Le facciamo una festa» (a Sara), «Gli scrivo» (a Paolo). Diretti (chi? che cosa?): «saperlo» (questo), «la prepara» (la torta), «li vedo» (i gemelli), «ti chiamo». «ne» = di bottiglie: «ne compro dieci». «ci» = al negozio: «ci vado».",
+   "explanationHelp": "Indirekt (wem?): Le facciamo, Gli scrivo. Direkt (wen? was?): saperlo, la prepara, li vedo, ti chiamo. ne = davon (Flaschen), ci = dorthin (ins Geschäft).",
+   "text": "Teo: Sabato è il compleanno di Sara. [[g1]] facciamo una festa a sorpresa?\nNina: Che bella idea! Ma lei non deve [[g2]]: è un segreto. E gli amici del tennis?\nTeo: Conosco bene Paolo. [[g3]] scrivo stasera. E la torta, chi [[g4]] prepara?\nNina: Io! Faccio quella al cioccolato. Quante bottiglie d’acqua servono?\nTeo: Siamo in venti, quindi [[g5]] compro dieci.\nNina: Per la musica possiamo chiedere ai gemelli Rossi: [[g6]] vedo domani a scuola.\nTeo: Perfetto. E i palloncini? Passi tu al negozio?\nNina: Sì, [[g7]] vado dopo l’allenamento.\nTeo: Grazie, Nina! Allora [[g8]] chiamo venerdì sera e controlliamo tutto.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "Le",
+      "La",
+      "Gli"
+     ],
+     "answer": "Le"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "saperla",
+      "saperlo",
+      "saperle"
+     ],
+     "answer": "saperlo"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "Lo",
+      "Le",
+      "Gli"
+     ],
+     "answer": "Gli"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "la",
+      "le",
+      "ne"
+     ],
+     "answer": "la"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "le",
+      "ne",
+      "ci"
+     ],
+     "answer": "ne"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "gli",
+      "ne",
+      "li"
+     ],
+     "answer": "li"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "ci",
+      "lo",
+      "ne"
+     ],
+     "answer": "ci"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "te",
+      "ti",
+      "si"
+     ],
+     "answer": "ti"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "matching",
+   "prompt": "È sabato, la festa comincia. Abbina ogni domanda alla risposta giusta.",
+   "promptHelp": "Es ist Samstag, die Party beginnt. Ordne jeder Frage die passende Antwort zu.",
+   "explanation": "Nella risposta il pronome indiretto cambia persona e sta prima del diretto: mi presti? → te la presto; ci fai? → ve le faccio; a Sara + il regalo → glielo. Con «ne»: ce ne ho messe sedici (di candeline), non se n’è accorta (della sorpresa).",
+   "explanationHelp": "In der Antwort wechselt die Person, das indirekte Pronomen steht vor dem direkten: mi presti? → te la presto; ci fai? → ve le faccio; a Sara + il regalo → glielo. Mit ne: ce ne ho messe sedici (Kerzen), non se n’è accorta (hat nichts davon gemerkt).",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "Mi presti la tua sedia?",
+     "right": "Certo, te la lascio volentieri."
+    },
+    {
+     "id": "p2",
+     "left": "Quando diamo il regalo a Sara?",
+     "right": "Glielo diamo dopo la torta."
+    },
+    {
+     "id": "p3",
+     "left": "Ci fai due foto?",
+     "right": "Volentieri, ve le faccio subito."
+    },
+    {
+     "id": "p4",
+     "left": "Chi vi ha portato i bicchieri?",
+     "right": "Ce li ha portati Paolo."
+    },
+    {
+     "id": "p5",
+     "left": "Quante candeline hai messo sulla torta?",
+     "right": "Ce ne ho messe sedici."
+    },
+    {
+     "id": "p6",
+     "left": "Sara ha capito qualcosa della sorpresa?",
+     "right": "No, non se n’è accorta per niente."
+    },
+    {
+     "id": "p7",
+     "left": "Mi mandi i video domani?",
+     "right": "Sì, te li mando appena posso."
+    }
+   ],
+   "distractors": [
+    "Sì, gliele porto domani."
+   ]
+  }
+ ]
+}

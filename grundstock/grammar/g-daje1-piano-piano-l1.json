@@ -1,0 +1,107 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-piano-piano-l1",
+ "title": "Che cosa vuol dire?",
+ "language": "it",
+ "level": "A1",
+ "description": "Piano piano: raddoppiare una parola · Che cosa vuol dire? · livello facile.",
+ "topics": [
+  "Piano piano: raddoppiare una parola",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 7,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Adjektive; Modifizierung durch molto/poco und Doppelung"
+ },
+ "grammar": {
+  "topic": "daje1-piano-piano",
+  "topicTitle": "Piano piano: raddoppiare una parola",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 23,
+  "rule": "Per dire **molto** in italiano possiamo anche **dire la parola due volte**:\n| normale | con **molto** | con la parola doppia |\n| un paese piccolo | un paese **molto** piccolo | un paese **piccolo piccolo** |\n| Lui guida piano. | Lui guida **molto** piano. | Lui guida **piano piano**. |\n- L’aggettivo va d’accordo con il nome, tutte e due le volte: _una stanza **bianca bianca**, due occhi **neri neri**_.\n- **molto** e la parola doppia non vanno insieme: o _molto piccolo_ o _piccolo piccolo_.\n- La parola doppia si usa quando parliamo o raccontiamo, soprattutto con parole **corte**. **molto** va bene sempre: _un esercizio **molto** difficile_.\n- Due espressioni speciali: **così così** (né bene né male) e **quasi quasi** (ho una mezza idea: forse lo faccio).",
+  "ruleHelp": "Statt mit **molto** kann man auf Italienisch auch verstärken, indem man das Wort **verdoppelt**: _un paese piccolo piccolo_ = ein ganz, ganz kleiner Ort; _piano piano_ = ganz leise / ganz langsam.\nDas Adjektiv richtet sich beide Male nach dem Nomen: _una stanza bianca bianca_.\n**Entweder** molto **oder** Verdopplung, nie beides zusammen.\nDie Verdopplung klingt lebendig und passt zum Sprechen und Erzählen, vor allem bei **kurzen** Wörtern. **molto** passt immer, auch bei langen Wörtern: _molto difficile_.\nZwei feste Ausdrücke: **così così** = so lala; **quasi quasi** = „ich hätte fast Lust …“."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Abbina l’italiano al tedesco.",
+   "promptHelp": "Verbinde Italienisch und Deutsch.",
+   "explanation": "La parola doppia vuol dire «molto»: piccolo piccolo = molto piccolo. Così così e quasi quasi sono espressioni speciali.",
+   "explanationHelp": "Das doppelte Wort verstärkt: piccolo piccolo = sehr klein. così così (so lala) und quasi quasi (ich hätte fast Lust) sind feste Ausdrücke.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "un gatto piccolo piccolo",
+     "right": "eine klitzekleine Katze"
+    },
+    {
+     "id": "p2",
+     "left": "un caffè nero nero",
+     "right": "ein pechschwarzer Kaffee"
+    },
+    {
+     "id": "p3",
+     "left": "un cielo azzurro azzurro",
+     "right": "ein strahlend blauer Himmel"
+    },
+    {
+     "id": "p4",
+     "left": "una coda lunga lunga",
+     "right": "eine endlos lange Schlange"
+    },
+    {
+     "id": "p5",
+     "left": "Il nonno cammina piano piano.",
+     "right": "Opa geht ganz langsam."
+    },
+    {
+     "id": "p6",
+     "left": "Torno subito subito.",
+     "right": "Ich bin sofort wieder da."
+    },
+    {
+     "id": "p7",
+     "left": "Come stai? – Così così.",
+     "right": "Wie geht’s? – So lala."
+    },
+    {
+     "id": "p8",
+     "left": "Quasi quasi prendo un gelato.",
+     "right": "Ich hätte fast Lust auf ein Eis."
+    }
+   ],
+   "distractors": [
+    "Ich nehme zwei Eis."
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Wie verstärkt man im Deutschen? „ganz klein“, „klitzeklein“, „ein großer, großer Hund“: Sammelt Beispiele.",
+   "Sagt _piano piano_ einmal ganz leise und langsam, dann _forte forte_. Was bewirkt die Wiederholung?"
+  ]
+ }
+}

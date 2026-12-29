@@ -6,7 +6,7 @@
  "title": "Un nuovo equilibrio (2)",
  "language": "it",
  "level": "A2",
- "description": "Possessivi, tempo e quantità nel testo · Un nuovo equilibrio (2) · livello medio.",
+ "description": "Possessivi, tempo e quantità nel testo · Un nuovo equilibrio (2) · livello facile.",
  "topics": [
   "Possessivi, tempo e quantità nel testo",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -38,26 +38,82 @@
  "grammar": {
   "topic": "ecco2-possessivi-tempo",
   "topicTitle": "Possessivi, tempo e quantità nel testo",
-  "difficulty": "mittel",
+  "difficulty": "leicht",
   "origin": "own",
-  "order": 1198
+  "order": 1198,
+  "rule": "**I possessivi** concordano con la cosa, non con la persona, e di solito hanno l’articolo:\n| **il** mio libro | **la** mia bici | **i** miei compiti | **le** mie scarpe |\nCon una preposizione: _**nel** mio zaino, **alle** mie amiche_. Famiglia al singolare: senza articolo (_mia sorella_, ma _le mie sorelle_).\n**Quando?**\n| una volta | _lunedì, domani, nel fine settimana_ |\n| regolarmente | _**il** lunedì, **la** sera, ogni giorno, due volte **alla** settimana_ |\n| più o meno spesso | _sempre, spesso, a volte, mai_ |\n| inizio | _**da** domani, **da** gennaio_ |\n**Quanto?**\n| _molto, troppo, poco_ + nome | _troppo rumore, **molta** pazienza, **pochi** soldi_ |\n| **qualche** + singolare | _qualche libro_ (= alcuni libri) |\n| durata | _un’ora, tutta la mattina_ |",
+  "ruleHelp": "**Possessivbegleiter** richten sich nach der Sache, nicht nach der Person, und stehen meist mit Artikel (_il mio libro, la mia bici_), auch nach Präposition (_nel mio zaino_). Verwandte im Singular: ohne Artikel (_mia sorella_).\n**Wann?** _lunedì_ = am Montag, _**il** lunedì_ = montags · _due volte alla settimana_ = zweimal pro Woche · _a volte_ = manchmal · _**da** domani_ = ab morgen.\n**Wie viel?** molto, troppo, poco vor einem Nomen werden angeglichen (_molta pazienza_). **qualche** steht immer mit Singular, auch wenn mehrere gemeint sind: _qualche libro_ = einige Bücher."
  },
  "questions": [
   {
    "id": "q1a",
-   "type": "open_answer",
-   "prompt": "Analizza le espressioni nel contesto. Indica se ogni espressione risponde alla domanda «quando?» (tempo, frequenza) o «quanto?» (quantità, durata). (parte 1/2)\n1. In queste settimane\n2. molto\n3. troppo tempo\n4. Quando finisco i compiti\n5. subito\n6. La sera\n7. Da lunedì\n8. Due pomeriggi alla settimana",
-   "modelAnswer": "1. quando\n2. quanto\n3. quanto\n4. quando\n5. quando\n6. quando\n7. quando\n8. quando / frequenza",
-   "lines": 9,
-   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib an, ob jeder Ausdruck auf die Frage „quando?“ (wann? – Zeitpunkt, Häufigkeit) oder „quanto?“ (wie viel/wie lange? – Menge, Dauer) antwortet. (Teil 1/2)"
-  },
-  {
-   "id": "q1b",
-   "type": "open_answer",
-   "prompt": "Analizza le espressioni nel contesto. Indica se ogni espressione risponde alla domanda «quando?» (tempo, frequenza) o «quanto?» (quantità, durata). (parte 2/2)\n1. spesso\n2. qualche invito\n3. a volte\n4. mezz’ora\n5. Nel fine settimana\n6. della settimana successiva\n7. ogni minuto\n8. tutto subito",
-   "promptHelp": "Untersuche die Ausdrücke im Zusammenhang. Gib an, ob jeder Ausdruck auf die Frage „quando?“ (wann? – Zeitpunkt, Häufigkeit) oder „quanto?“ (wie viel/wie lange? – Menge, Dauer) antwortet. (Teil 2/2)",
-   "modelAnswer": "1. quando / frequenza\n2. quanto\n3. quando / frequenza\n4. quanto / durata\n5. quando\n6. quando\n7. quanto / scansione temporale\n8. tutto: quantità / subito: tempo",
-   "lines": 9
+   "type": "categorize",
+   "prompt": "Leggi la lettera. A quale domanda rispondono queste espressioni: «quando?» o «quanto?»",
+   "promptHelp": "Lies den Brief. Auf welche Frage antworten diese Ausdrücke: „quando?“ (wann, wie oft) oder „quanto?“ (wie viel, wie lange)?",
+   "explanation": "Quando? / Quante volte?: la sera, da lunedì, spesso, a volte. Quanto?: troppo tempo, mezz’ora, qualche invito.",
+   "explanationHelp": "Wann? / Wie oft?: la sera, da lunedì, spesso, a volte. Wie viel? / Wie lange?: troppo tempo, mezz’ora, qualche invito.",
+   "categories": [
+    {
+     "id": "t",
+     "label": "quando? (tempo, frequenza)"
+    },
+    {
+     "id": "q",
+     "label": "quanto? (quantità, durata)"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "in queste settimane",
+     "category": "t"
+    },
+    {
+     "id": "i2",
+     "text": "troppo tempo",
+     "category": "q"
+    },
+    {
+     "id": "i3",
+     "text": "la sera",
+     "category": "t"
+    },
+    {
+     "id": "i4",
+     "text": "da lunedì",
+     "category": "t"
+    },
+    {
+     "id": "i5",
+     "text": "spesso",
+     "category": "t"
+    },
+    {
+     "id": "i6",
+     "text": "qualche invito",
+     "category": "q"
+    },
+    {
+     "id": "i7",
+     "text": "a volte",
+     "category": "t"
+    },
+    {
+     "id": "i8",
+     "text": "mezz’ora",
+     "category": "q"
+    },
+    {
+     "id": "i9",
+     "text": "nel fine settimana",
+     "category": "t"
+    },
+    {
+     "id": "i10",
+     "text": "una giornata intera",
+     "category": "q"
+    }
+   ]
   }
  ],
  "reading": {

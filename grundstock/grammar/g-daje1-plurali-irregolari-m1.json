@@ -1,0 +1,131 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-plurali-irregolari-m1",
+ "title": "Quanti sono?",
+ "language": "it",
+ "level": "A1",
+ "description": "L’uovo, le uova: plurali particolari · Quanti sono? · livello medio.",
+ "topics": [
+  "L’uovo, le uova: plurali particolari",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Substantive: Singular/Plural (auch wichtige unregelmäßige Formen)"
+ },
+ "grammar": {
+  "topic": "daje1-plurali-irregolari",
+  "topicTitle": "L’uovo, le uova: plurali particolari",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 22,
+  "rule": "Alcuni nomi hanno un plurale **particolare**. Impara il nome con l’articolo!\n| singolare | plurale |\n| **l’**uov**o** (maschile) | **le** uov**a** (femminile!) |\n| **la** man**o** (femminile!) | **le** man**i** |\n| l’**uomo** | gli **uomini** |\n| **il** problem**a** (maschile!) | **i** problem**i** |\n- Come _uovo_: **il dito → le dita, il braccio → le braccia**.\n- **Non cambiano** le parole abbreviate (foto = fotografia) e le parole con l’accento alla fine: _la foto → le foto, il cinema → i cinema, l’università → le università_.\n- **-ca** diventa sempre **-che**: _la barca → le barche_.\n- **-co** diventa spesso **-chi** (_il bosco → i boschi_), ma: _l’amico → gli amici, il medico → i medici_.",
+  "ruleHelp": "Einige Nomen haben einen **besonderen Plural**. Lerne sie immer mit Artikel!\n**l’uovo** (das Ei) ist im Singular männlich, im Plural weiblich und endet auf **-a**: _le uova_. Genauso: _il dito → le dita_ (Finger), _il braccio → le braccia_ (Arme).\n**la mano** (die Hand) ist weiblich, obwohl sie auf -o endet: _le mani_. **il problema** ist männlich, obwohl es auf -a endet: _i problemi_. **l’uomo** (der Mann, der Mensch) → _gli uomini_.\n**Unverändert** bleiben Kurzwörter (_la foto_ von _fotografia_, _il cinema_ von _cinematografo_) und Wörter mit Akzent auf dem Endvokal (_l’università_).\nBei **-ca** bleibt der k-Laut immer erhalten: _le barche_. Bei **-co** meistens auch (_i boschi_), aber nicht bei _amici_ und _medici_."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scegli il plurale giusto.",
+   "promptHelp": "Wähle den richtigen Plural.",
+   "explanation": "l’uovo → le uova, il braccio → le braccia; la mano → le mani; l’uomo → gli uomini; il problema → i problemi; il medico → i medici. Foto e cinema non cambiano.",
+   "explanationHelp": "Männlich im Singular, weiblich auf -a im Plural: le uova, le braccia. foto und cinema bleiben unverändert; medico wird zu medici (ohne h).",
+   "type": "gap_choice",
+   "text": "Per questa torta servono quattro [[g1]].\nPrima di mangiare mi lavo [[g2]].\nIn palestra oggi ci sono due [[g3]] e tre donne.\nNon riesco a fare i compiti: ho due [[g4]] con la matematica.\nSul mio cellulare ci sono troppe [[g5]].\nNel nostro quartiere ci sono due [[g6]].\nIl padre e lo zio di Anna lavorano in ospedale: sono [[g7]].\nDopo la partita di pallavolo mi fanno male [[g8]].",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "uove",
+      "uovi",
+      "uova"
+     ],
+     "answer": "uova"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "i mani",
+      "le mani",
+      "le mane"
+     ],
+     "answer": "le mani"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "uomi",
+      "uome",
+      "uomini"
+     ],
+     "answer": "uomini"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "problemi",
+      "problema",
+      "probleme"
+     ],
+     "answer": "problemi"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "fote",
+      "foto",
+      "foti"
+     ],
+     "answer": "foto"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "cinemi",
+      "cinema",
+      "cineme"
+     ],
+     "answer": "cinema"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "medice",
+      "medichi",
+      "medici"
+     ],
+     "answer": "medici"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "le braccia",
+      "i braccie",
+      "le bracce"
+     ],
+     "answer": "le braccia"
+    }
+   ]
+  }
+ ]
+}

@@ -73,7 +73,8 @@
      "id": "s3",
      "start": "Abbiamo perso la partita. → Magari …",
      "acceptedAnswers": [
-      "non avessimo perso"
+      "non avessimo perso",
+      "avessimo vinto"
      ],
      "modelAnswer": "Magari non avessimo perso la partita!"
     },
@@ -81,7 +82,9 @@
      "id": "s4",
      "start": "Ho dimenticato l’ombrello. → Magari …",
      "acceptedAnswers": [
-      "non avessi dimenticato l’ombrello"
+      "non avessi dimenticato l’ombrello",
+      "avessi preso l’ombrello",
+      "avessi portato l’ombrello"
      ],
      "modelAnswer": "Magari non avessi dimenticato l’ombrello!"
     },
@@ -105,7 +108,8 @@
      "id": "s7",
      "start": "Chiara è andata via presto. → Magari Chiara …",
      "acceptedAnswers": [
-      "non fosse andata via"
+      "non fosse andata via",
+      "fosse rimasta"
      ],
      "modelAnswer": "Magari Chiara non fosse andata via così presto!"
     },

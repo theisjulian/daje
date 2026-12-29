@@ -1,0 +1,131 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-piano-piano-m2",
+ "title": "Quale va bene?",
+ "language": "it",
+ "level": "A1",
+ "description": "Piano piano: raddoppiare una parola · Quale va bene? · livello medio.",
+ "topics": [
+  "Piano piano: raddoppiare una parola",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Adjektive; Modifizierung durch molto/poco und Doppelung"
+ },
+ "grammar": {
+  "topic": "daje1-piano-piano",
+  "topicTitle": "Piano piano: raddoppiare una parola",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 24,
+  "rule": "Per dire **molto** in italiano possiamo anche **dire la parola due volte**:\n| normale | con **molto** | con la parola doppia |\n| un paese piccolo | un paese **molto** piccolo | un paese **piccolo piccolo** |\n| Lui guida piano. | Lui guida **molto** piano. | Lui guida **piano piano**. |\n- L’aggettivo va d’accordo con il nome, tutte e due le volte: _una stanza **bianca bianca**, due occhi **neri neri**_.\n- **molto** e la parola doppia non vanno insieme: o _molto piccolo_ o _piccolo piccolo_.\n- La parola doppia si usa quando parliamo o raccontiamo, soprattutto con parole **corte**. **molto** va bene sempre: _un esercizio **molto** difficile_.\n- Due espressioni speciali: **così così** (né bene né male) e **quasi quasi** (ho una mezza idea: forse lo faccio).",
+  "ruleHelp": "Statt mit **molto** kann man auf Italienisch auch verstärken, indem man das Wort **verdoppelt**: _un paese piccolo piccolo_ = ein ganz, ganz kleiner Ort; _piano piano_ = ganz leise / ganz langsam.\nDas Adjektiv richtet sich beide Male nach dem Nomen: _una stanza bianca bianca_.\n**Entweder** molto **oder** Verdopplung, nie beides zusammen.\nDie Verdopplung klingt lebendig und passt zum Sprechen und Erzählen, vor allem bei **kurzen** Wörtern. **molto** passt immer, auch bei langen Wörtern: _molto difficile_.\nZwei feste Ausdrücke: **così così** = so lala; **quasi quasi** = „ich hätte fast Lust …“."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scegli le parole giuste.",
+   "promptHelp": "Wähle die richtigen Wörter.",
+   "explanation": "O molto o la parola doppia, mai insieme: molto piccolo, piccola piccola. L’aggettivo va d’accordo con il nome (le guance rosse rosse); molto davanti a un aggettivo non cambia (molto interessante).",
+   "explanationHelp": "Entweder molto oder Verdopplung, nie beides. Das Adjektiv richtet sich nach dem Nomen (le guance rosse rosse); molto vor einem Adjektiv bleibt unverändert.",
+   "type": "gap_choice",
+   "text": "Shh! Il bambino dorme: parliamo [[g1]].\n– Come va la scuola? – [[g2]]. Non bene, ma neanche male.\nChe caldo! [[g3]] vado in piscina.\nOggi Leo ha le guance [[g4]]: ha la febbre?\nAbbiamo un cane [[g5]].\nLa favola comincia così: «In un paese [[g6]] vive un re».\nQuesto libro è [[g7]].\nLa pizza è buona, ma [[g8]]: ho ancora fame!",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "piani piani",
+      "molto piano piano",
+      "piano piano"
+     ],
+     "answer": "piano piano"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "Così così",
+      "Quasi quasi",
+      "Subito subito"
+     ],
+     "answer": "Così così"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "Così così",
+      "Molto molto",
+      "Quasi quasi"
+     ],
+     "answer": "Quasi quasi"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "rossa rosse",
+      "rosse rosse",
+      "rosso rosse"
+     ],
+     "answer": "rosse rosse"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "molto piccolo piccolo",
+      "molto piccolo",
+      "molti piccoli"
+     ],
+     "answer": "molto piccolo"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "molto lontano lontano",
+      "lontano lontano",
+      "lontani lontani"
+     ],
+     "answer": "lontano lontano"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "molta interessante",
+      "molti interessanti",
+      "molto interessante"
+     ],
+     "answer": "molto interessante"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "piccolo piccola",
+      "piccola piccola",
+      "molto piccola piccola"
+     ],
+     "answer": "piccola piccola"
+    }
+   ]
+  }
+ ]
+}

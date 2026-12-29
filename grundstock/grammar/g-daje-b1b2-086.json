@@ -66,7 +66,9 @@
   "topicTitle": "Leggere, argomentare e verificare le fonti",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3086
+  "order": 3086,
+  "rule": "Un testo argomentativo vuole **convincere**. Ecco le sue parti:\n| **parte** | **che cos’è?** | **espressioni utili** |\n| **tesi** | la tua opinione | Secondo me … · Penso che + congiuntivo · Sono favorevole a … / contrario a … |\n| **argomento** | perché la pensi così | Prima di tutto … · Inoltre … · Il motivo principale è che … |\n| **esempio** | un caso concreto | Per esempio … · Nella mia scuola … · Lo dimostra il fatto che … |\n| **obiezione** | che cosa dicono gli altri | È vero che …, però … · Alcuni pensano che + congiuntivo |\n| **conclusione** | la tesi in breve o una proposta | Per questo … · Insomma … · In conclusione … |\n**In breve:** _**Secondo me** la mensa deve offrire più verdura (tesi). **Il motivo principale è che** fa bene (argomento). **Per esempio**, il lunedì c’è solo pasta (esempio). **Per questo** propongo un’insalata al giorno (conclusione)._\n**Quando leggi:** è un **fatto** (si può controllare) o un’**opinione**? Chi scrive? Da dove viene l’informazione? _Secondo l’articolo … / L’autrice afferma che …_",
+  "ruleHelp": "Ein argumentierender Text will **überzeugen**: **tesi** = These, deine Meinung · **argomento** = Begründung · **esempio** = konkretes Beispiel · **obiezione** = Einwand der anderen Seite · **conclusione** = Schluss: These in Kurzform oder Vorschlag.\n_Secondo me_ (meiner Meinung nach) steht mit dem **Indikativ**, _penso che_ mit dem **congiuntivo**: _Secondo me è giusto. / Penso che sia giusto._ · _Sono favorevole / contrario a_ = ich bin für / gegen · _Prima di tutto_ = zuallererst · _Il motivo principale è che_ = der Hauptgrund ist, dass · _Lo dimostra il fatto che_ = das zeigt die Tatsache, dass · _È vero che …, però_ = zwar …, aber · _Insomma_ = kurz gesagt.\n**Beim Lesen:** Ist es eine **Tatsache** (nachprüfbar) oder eine **Meinung**? Wer schreibt? Woher stammt die Information? _L’autrice afferma che …_ = Die Autorin behauptet, dass …"
  },
  "questions": [
   {

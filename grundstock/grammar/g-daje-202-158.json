@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 6,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -40,7 +40,8 @@
   "topicTitle": "Gli aggettivi e la loro posizione",
   "difficulty": "leicht",
   "origin": "own",
-  "order": 1158
+  "order": 1158,
+  "kern": false
  },
  "questions": [
   {

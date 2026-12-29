@@ -1,0 +1,192 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-raccontare-m1",
+ "title": "Un rumore nella notte",
+ "language": "it",
+ "level": "A2",
+ "description": "Raccontare un’esperienza · Un rumore nella notte · livello medio.",
+ "topics": [
+  "Raccontare un’esperienza",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Ripasso"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch 9 (3. Fremdsprache), 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco2-raccontare",
+  "topicTitle": "Raccontare un’esperienza",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 1092,
+  "rule": "Chi racconta un’esperienza usa **due tempi** insieme:\n| **com’era? → imperfetto** | **che cosa è successo? → passato prossimo** |\n| la scena (tempo, luogo, età, emozioni): _**Era** tardi e **avevo** fame._ | i fatti, uno dopo l’altro: _**Ho chiuso** il libro e **sono uscita**._ |\n| un’azione in corso: _**Camminavo** verso casa …_ | un fatto nuovo: _… quando **ho visto** Luca._ |\n**Le parole del racconto** mettono in ordine i fatti:\n| l’inizio | un giorno, sabato scorso, all’inizio |\n| il seguito | prima … poi …, dopo, più tardi |\n| la sorpresa | all’improvviso, a un certo punto |\n| la fine | alla fine |\n**Un buon racconto:** la scena (chi? dove? quando?) → i fatti → la sorpresa o il problema → la fine e la tua opinione.",
+  "ruleHelp": "Beim Erzählen arbeiten **zwei Zeiten** zusammen:\n- **imperfetto** = Rahmen: Wie war es? (Wetter, Ort, Alter, Gefühle, eine Handlung, die gerade im Gang war)\n- **passato prossimo** = Handlung: Was ist passiert? Was kam dann?\n**Zeitmarker** ordnen die Ereignisse: un giorno (eines Tages), all’inizio (am Anfang), prima … poi … (zuerst … dann …), più tardi (später), all’improvviso (plötzlich), a un certo punto (irgendwann, auf einmal), alla fine (am Ende).\n**Aufbau:** Rahmen (wer? wo? wann?) → Ereignisse → Überraschung oder Problem → Schluss und deine Meinung."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Giulia racconta. Scegli tu il tempo: imperfetto o passato prossimo?",
+   "promptHelp": "Giulia erzählt. Entscheide selbst: imperfetto oder passato prossimo? Wörter: la tenda = Zelt, la torcia = Taschenlampe, il riccio = Igel.",
+   "explanation": "Imperfetto per la scena (era piccola, stava, era buio, pioveva, c’era) e per le azioni in corso (mentre giocavamo; il riccio mangiava). Passato prossimo per i fatti finiti, uno dopo l’altro: abbiamo sentito, ho preso, ho aperto, abbiamo riso, siamo andati, abbiamo comprato. «Una settimana» è un periodo finito: abbiamo passato.",
+   "explanationHelp": "imperfetto für den Rahmen (era piccola, stava, era buio, pioveva, c’era) und für Handlungen, die gerade im Gang waren (mentre giocavamo, mangiava). passato prossimo für die Ereignisse nacheinander. „Una settimana“ ist ein abgeschlossener Zeitraum: abbiamo passato.",
+   "type": "gap_fill",
+   "text": "L’estate scorsa io e mio fratello Pietro (passare) [[g1]] una settimana in campeggio.\nLa nostra tenda (essere) [[g2]] piccola e (stare) [[g3]] sotto un grande albero.\nLa seconda sera, mentre (noi, giocare) [[g4]] a carte, all’improvviso (noi, sentire) [[g5]] un rumore.\nFuori (essere) [[g6]] buio e (piovere) [[g7]] forte.\nAllora io (prendere) [[g8]] la torcia e (aprire) [[g9]] piano la tenda.\nDavanti a me (esserci) [[g10]] un riccio: (mangiare) [[g11]] tranquillo i nostri biscotti!\nIo e Pietro (ridere) [[g12]] per dieci minuti.\nLa mattina dopo (noi, andare) [[g13]] in paese e (noi, comprare) [[g14]] altri biscotti: due pacchi per noi e uno per lui.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "abbiamo passato"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "era"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "stava"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "giocavamo",
+      "stavamo giocando"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "abbiamo sentito"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "era"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "pioveva"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "ho preso"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "ho aperto"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "c’era"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "mangiava",
+      "stava mangiando"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "abbiamo riso"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "siamo andati"
+     ]
+    },
+    {
+     "id": "g14",
+     "acceptedAnswers": [
+      "abbiamo comprato"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Che mattina! Completa con le parole del racconto. Due espressioni non servono.",
+   "promptHelp": "Was für ein Morgen! Ergänze die Zeitwörter. Zwei Ausdrücke bleiben übrig.",
+   "explanation": "mentre + imperfetto: azione in corso. prima … poi: due fatti in ordine. all’improvviso: la sorpresa. alla fine: la conclusione. «Di solito» e «ogni giorno» raccontano un’abitudine, qui invece parliamo di una sola mattina.",
+   "explanationHelp": "mentre + imperfetto: Handlung im Gang. prima … poi: zwei Ereignisse nacheinander. all’improvviso: die Überraschung. alla fine: der Schluss. „Di solito“ (normalerweise) gehört zu einer Gewohnheit, hier geht es um einen einzigen Morgen.",
+   "type": "gap_fill",
+   "text": "[[g1]] facevo colazione, ho guardato l’orologio: erano già le otto meno dieci!\n[[g2]] ho cercato lo zaino, [[g3]] ho cercato le scarpe.\nSono corso alla fermata, ma l’autobus non c’era.\nAspettavo da cinque minuti quando [[g4]] è cominciato a piovere.\n[[g5]] ho capito perché ero solo alla fermata: era domenica!",
+   "wordBank": true,
+   "extraWords": [
+    "Di solito",
+    "Ogni giorno"
+   ],
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "Mentre"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "Prima"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "poi"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "all’improvviso"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "Alla fine"
+     ]
+    }
+   ]
+  }
+ ]
+}

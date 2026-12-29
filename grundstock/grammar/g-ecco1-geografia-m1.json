@@ -182,10 +182,10 @@
    "id": "q6",
    "prompt": "Completa con la preposizione giusta o con c’è / ci sono.",
    "promptHelp": "Ergänze die richtige Präposition oder c’è / ci sono.",
-   "explanation": "Città → a (a Ravenna, a Palermo); regione, paese, isola grande → in (in Campania, in Abruzzo, in Sicilia); con articolo → nel (nel Mare Adriatico); confinare con. Una cosa → c’è, più cose → ci sono.",
+   "explanation": "Città → a (a Roma, a Palermo); regione, paese, isola grande → in (in Campania, in Abruzzo, in Sicilia); con articolo → nel (nel Mare Adriatico); confinare con. Una cosa → c’è, più cose → ci sono.",
    "explanationHelp": "Stadt → a; Region, Land, große Insel → in; mit Artikel → nel; grenzen an → confinare con. Eine Sache → c’è, mehrere → ci sono.",
    "type": "gap_choice",
-   "text": "L’Italia confina [[g1]] la Francia e la Svizzera.\nIl Vesuvio è [[g2]] Campania.\nIl Po arriva [[g3]] Mare Adriatico.\nIl Gran Sasso è [[g4]] Abruzzo.\nDante è morto [[g5]] Ravenna.\nLa mia amica Sara abita [[g6]] Palermo, [[g7]] Sicilia.\nAl nord [[g8]] le Alpi.\nIn Campania [[g9]] un vulcano ancora attivo.\nDentro l’Italia [[g10]] due piccoli stati.",
+   "text": "L’Italia confina [[g1]] la Francia e la Svizzera.\nIl Vesuvio è [[g2]] Campania.\nIl Po arriva [[g3]] Mare Adriatico.\nIl Gran Sasso è [[g4]] Abruzzo.\nIl Colosseo è [[g5]] Roma.\nLa mia amica Sara abita [[g6]] Palermo, [[g7]] Sicilia.\nAl nord [[g8]] le Alpi.\nIn Campania [[g9]] un vulcano ancora attivo.\nDentro l’Italia [[g10]] due piccoli stati.",
    "gaps": [
     {
      "id": "g1",

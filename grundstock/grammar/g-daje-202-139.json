@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-139",
- "title": "Il passato prossimo con avere (2)",
+ "title": "Presente e passato prossimo: avere o essere? (2)",
  "language": "it",
  "level": "A2",
- "description": "Il passato prossimo con avere · Il passato prossimo con avere (2) · livello medio.",
+ "description": "Il passato prossimo con avere · Presente e passato prossimo: avere o essere? (2) · livello medio.",
  "topics": [
   "Il passato prossimo con avere",
   "Grammatik"
@@ -40,7 +40,8 @@
   "topicTitle": "Il passato prossimo con avere",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1139
+  "order": 1139,
+  "kern": false
  },
  "questions": [
   {

@@ -40,7 +40,8 @@
   "topicTitle": "Venire, sapere e i verbi modali",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1066
+  "order": 1066,
+  "kern": false
  },
  "questions": [
   {
@@ -48,7 +49,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "A — [[g1]] (essere, presente) Alessia e [[g2]] (cercare, presente) studenti curiosi per costruire una piccola guida del quartiere. [[g3]] (abitare, presente) qui da due anni e [[g4]] (conoscere, presente) alcune strade, ma [[g5]] (volere, presente) scoprire posti nuovi. Mi [[g6]] (interessare, presente) le botteghe, i cortili e le storie degli abitanti. Lavoro il martedì pomeriggio; negli altri giorni [[g7]] (essere, presente) libera dopo le quattro. [[g8]] (preferire, presente) un gruppo piccolo. Tu hai una macchina fotografica? Ti piace parlare con le persone? Scrivimi attraverso la bacheca della scuola.\nB — Noi siamo Tommaso e Nour. Frequentiamo il primo anno del liceo e prepariamo brevi video senza pubblicità. Abbiamo idee interessanti, però ci manca una persona esperta di suono. Non chiediamo strumenti professionali: basta un telefono e un ambiente silenzioso. [[g9]] (potere, presente) incontrarci il venerdì in biblioteca. Il progetto è gratuito e tutti [[g10]] (potere, presente) proporre un argomento. Io, Nour, scrivo i testi; Tommaso controlla le immagini. Alla fine leggiamo insieme ogni frase. [[g11]] (volere, presente) una guida chiara anche per le famiglie nuove del quartiere. Se non conosci ancora bene l’italiano, sei il benvenuto: le tue domande ci aiutano a migliorare.",
+   "text": "A — [[g1]] (essere, presente) Alessia e [[g2]] (cercare, presente) studenti curiosi per preparare una piccola guida del quartiere. [[g3]] (abitare, presente) qui da due anni e [[g4]] (conoscere, presente) alcune strade, ma [[g5]] (volere, presente) scoprire posti nuovi. Mi [[g6]] (interessare, presente) le botteghe, i cortili e le storie degli abitanti. Lavoro il martedì pomeriggio; negli altri giorni [[g7]] (essere, presente) libera dopo le quattro. [[g8]] (preferire, presente) un gruppo piccolo. Scrivimi attraverso la bacheca della scuola.\nB — Noi siamo Tommaso e Nour. Prepariamo brevi video e cerchiamo una persona esperta di suono. [[g9]] (potere, presente) incontrarci il venerdì in biblioteca. Il progetto è gratuito e tutti [[g10]] (potere, presente) proporre un argomento. [[g11]] (volere, presente) una guida chiara anche per le famiglie nuove del quartiere.",
    "gaps": [
     {
      "id": "g1",

@@ -40,7 +40,8 @@
   "topicTitle": "La cortesia e l’imperativo formale",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1187
+  "order": 1187,
+  "kern": false
  },
  "questions": [
   {

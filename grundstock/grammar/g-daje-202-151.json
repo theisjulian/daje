@@ -18,7 +18,7 @@
       "rights": "own"
     }
   ],
-  "estimatedMinutes": 15,
+  "estimatedMinutes": 12,
   "catalog": {
     "origin": "own",
     "cefr": "A2",
@@ -64,23 +64,13 @@
           "category": "c1"
         },
         {
-          "id": "i2",
-          "text": "riempivamo le borracce",
-          "category": "c1"
-        },
-        {
           "id": "i3",
           "text": "leggevamo insieme la mappa",
           "category": "c1"
         },
         {
           "id": "i4",
-          "text": "Partivamo verso le nove",
-          "category": "c1"
-        },
-        {
-          "id": "i5",
-          "text": "seguivamo strade tranquille",
+          "text": "partivamo verso le nove",
           "category": "c1"
         },
         {
@@ -104,19 +94,24 @@
           "category": "c1"
         },
         {
-          "id": "i10",
-          "text": "cercavamo un posto",
-          "category": "c1"
-        },
-        {
           "id": "i11",
           "text": "visitavamo un paese",
           "category": "c1"
         },
         {
-          "id": "i12",
-          "text": "Dormivamo in piccole strutture",
-          "category": "c1"
+          "id": "i13",
+          "text": "eravamo in dieci",
+          "category": "c3"
+        },
+        {
+          "id": "i14",
+          "text": "conoscevano bene il percorso",
+          "category": "c3"
+        },
+        {
+          "id": "i15",
+          "text": "qualcuno era stanco",
+          "category": "c3"
         }
       ],
       "promptHelp": "Lies die Ausdrücke aus dem Text. Bezeichnen sie eine gewohnheitsmäßige Handlung oder einen Zustand/Hintergrund (Gefühle, Beschreibung)?"

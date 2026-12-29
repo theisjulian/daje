@@ -1,0 +1,141 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-dialetti-s1",
+ "title": "Il dialetto ha ancora un futuro?",
+ "language": "it",
+ "level": "B1",
+ "description": "Dialetti e lingue d’Italia · Il dialetto ha ancora un futuro? · livello difficile.",
+ "topics": [
+  "Dialetti e lingue d’Italia",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Istat (Istituto nazionale di statistica): L’uso della lingua italiana, dei dialetti e delle lingue straniere. Anno 2024. Statistiche report, 27. Januar 2026: https://www.istat.it/wp-content/uploads/2026/01/REPORT_lingue-e-dialetti-def.pdf (Übersicht: https://www.istat.it/comunicato-stampa/luso-della-lingua-italiana-dei-dialetti-e-delle-lingue-straniere-anno-2024/), abgerufen am 29.12.2026. Bearbeitet und vereinfacht für die Übung (daje): Auswahl zum Dialektgebrauch, stark gekürzt, einfachere Sätze; Zahlen wie in der Quelle, Grundgesamtheit: Personen ab 6 Jahren. Istat hat die Bearbeitung weder geprüft noch gebilligt. Lizenz: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.it) laut https://www.istat.it/note-legali/.",
+   "url": "https://www.istat.it/wp-content/uploads/2026/01/REPORT_lingue-e-dialetti-def.pdf",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://www.istat.it/wp-content/uploads/2026/01/REPORT_lingue-e-dialetti-def.pdf",
+    "author": "Istat",
+    "title": "L’uso della lingua italiana, dei dialetti e delle lingue straniere. Anno 2024",
+    "site": "Istat (www.istat.it)",
+    "date": "2026-01-27"
+   }
+  }
+ ],
+ "estimatedMinutes": 22,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "dialetti"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Sprachreflexion: regionale Varietäten (u. a. piemontese, napoletano) und ihr Alltag"
+ },
+ "grammar": {
+  "topic": "daje3-dialetti",
+  "topicTitle": "Dialetti e lingue d’Italia",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 81,
+  "rule": "**Parlare di lingue e di dati**\n**Verbi:** _parlare (**in**) dialetto, capire il dialetto, esprimersi **in** italiano_ · _una lingua deriva **dal** latino, una parola viene **dall’**arabo_\n**Percentuali:** davanti al numero c’è l’articolo: _**il** 20 per cento, **l’**80 per cento_; il verbo è di solito al singolare: _Il 20 per cento dei ragazzi **capisce** il dialetto._\n**Confronti e cambiamenti:**\n| crescere / essere in crescita ↔ calare / essere in diminuzione | L’uso dell’inglese **cresce**. |\n| passare da … a … | La quota **è passata da** un terzo **a** un quarto. |\n| in confronto a, tanto … quanto … | **In confronto al** passato si viaggia di più. |",
+  "ruleHelp": "**Über Sprachen und Daten sprechen:** _parlare (in) dialetto_ (Dialekt sprechen), _esprimersi in italiano_ (sich auf Italienisch ausdrücken), _derivare dal latino_ (vom Lateinischen abstammen).\n**Prozentzahlen** mit Artikel: _il 20 per cento, l’80 per cento_; das Verb steht meist im Singular: _Il 20 per cento dei ragazzi capisce il dialetto._\n**Vergleiche und Veränderungen:** _crescere_ (wachsen) ↔ _calare_ (sinken), _essere in diminuzione_ (abnehmen), _passare da … a …_ (von … auf … gehen), _in confronto a_ (im Vergleich zu)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "In un commento ci sono dati, cause e opinioni. Metti ogni frase al posto giusto.",
+   "promptHelp": "Ein Kommentar enthält Daten, Ursachen und Meinungen. Ordne jeden Satz richtig zu.",
+   "explanation": "I dati hanno numeri che si possono controllare; le cause rispondono alla domanda «perché?»; le opinioni cominciano spesso con «secondo me», «penso che», «mi sembra».",
+   "explanationHelp": "Daten enthalten überprüfbare Zahlen, Ursachen antworten auf „warum?“, Meinungen beginnen oft mit „secondo me“, „penso che“, „mi sembra“.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "d",
+     "label": "un dato"
+    },
+    {
+     "id": "c",
+     "label": "una causa"
+    },
+    {
+     "id": "o",
+     "label": "un’opinione"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Secondo me il dialetto è divertente.",
+     "category": "o"
+    },
+    {
+     "id": "i2",
+     "text": "In Sicilia lo usa in famiglia il 61,5 % delle persone.",
+     "category": "d"
+    },
+    {
+     "id": "i3",
+     "text": "Molti ragazzi non lo imparano perché i genitori non lo parlano con loro.",
+     "category": "c"
+    },
+    {
+     "id": "i4",
+     "text": "Penso che la scuola debba dare spazio ai dialetti.",
+     "category": "o"
+    },
+    {
+     "id": "i5",
+     "text": "Tra gli anziani è il 19 %, tra i giovani il 2,7 %.",
+     "category": "d"
+    },
+    {
+     "id": "i6",
+     "text": "Con gli estranei si usa poco, perché non tutti lo capiscono.",
+     "category": "c"
+    },
+    {
+     "id": "i7",
+     "text": "Mi sembra un peccato perdere queste parole.",
+     "category": "o"
+    },
+    {
+     "id": "i8",
+     "text": "Con gli amici lo usa il 35,5 %.",
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Il giornalino della scuola partner cerca opinioni: «Il dialetto ha ancora un futuro?» Scrivi un commento (120–150 parole). Descrivi la situazione in Italia con almeno due dati del testo e spiega una causa possibile. Confronta con la tua esperienza: dove, quando e con chi senti o parli un dialetto o un’altra lingua? Alla fine di’ la tua opinione.",
+   "promptHelp": "Die Schülerzeitung der Partnerschule sucht Meinungen: „Hat der Dialekt noch eine Zukunft?“ Schreib einen Kommentar auf Italienisch (120–150 Wörter). Beschreibe die Lage in Italien mit mindestens zwei Zahlen aus dem Text und erkläre eine mögliche Ursache. Vergleiche mit deiner eigenen Erfahrung: Wo, wann und mit wem hörst oder sprichst du einen Dialekt oder eine andere Sprache? Sag am Ende deine Meinung.",
+   "explanation": "Controlla: (1) **Dati:** almeno due numeri giusti, con l’articolo (il 42 per cento). (2) **Causa:** perché, per questo. (3) **Esperienza:** da noi, a casa mia, con i nonni. (4) **Opinione:** secondo me, penso che + congiuntivo. (5) Rispetta tutte le lingue: nessuna è «sbagliata».",
+   "explanationHelp": "Prüfe selbst: (1) **Zahlen:** mindestens zwei, richtig und mit Artikel (il 42 per cento). (2) **Ursache:** perché, per questo. (3) **Erfahrung:** da noi, a casa mia, con i nonni. (4) **Meinung:** secondo me, penso che + congiuntivo. (5) Respektvoll bleiben: Keine Sprache ist „falsch“.",
+   "type": "open_answer",
+   "modelAnswer": "In Italia il dialetto si usa sempre meno. Nel 1988 il 32 per cento delle persone parlava in famiglia solo o soprattutto dialetto, nel 2024 solo il 9,6 per cento. Una causa possibile è la famiglia: se i genitori parlano italiano, anche i figli di solito parlano italiano.\nDa noi in Baviera la situazione mi sembra simile. I miei nonni parlano bavarese tutto il giorno, i miei genitori lo usano con loro e io lo capisco, ma lo parlo poco. A scuola parliamo quasi sempre tedesco, e una mia amica a casa parla turco.\nSecondo me il dialetto ha ancora un futuro, ma non da solo. Penso che sia bello conoscere più lingue: una per la scuola, una per gli amici e una per la famiglia. Il dialetto fa parte della nostra storia, perciò non dobbiamo vergognarci di parlarlo.",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Chi parla ancora dialetto? (da Istat, adattato)",
+  "text": "In Italia si parla sempre più italiano e sempre meno dialetto. Lo dice l’Istat, l’istituto italiano di statistica, in un’indagine del 2024 su persone dai 6 anni in su.\n\n**Con chi?** Il 42 % delle persone usa il dialetto almeno in una situazione, da solo o insieme all’italiano. Il dialetto è soprattutto la lingua delle persone vicine: lo usa il 38 % in famiglia e il 35,5 % con gli amici, ma solo il 13 % con gli estranei.\n\n**Ieri e oggi.** Nel 1988 il 32 % parlava in famiglia solo o soprattutto dialetto; nel 2024 era il 9,6 %. Nello stesso periodo il dialetto ha perso terreno anche tra amici e con gli estranei.\n\n**Giovani e anziani.** Tra i giovani dai 6 ai 24 anni solo il 2,7 % parla in famiglia quasi sempre dialetto; tra le persone di 65 anni e più è il 19 %. Conta molto l’esempio dei genitori: se tutti e due usano il dialetto, da solo o con l’italiano, lo parla anche il 60,8 % dei figli. Se i genitori parlano soprattutto italiano, è solo il 3,5 %.\n\n**Da Nord a Sud.** In Calabria (64 %), in Sicilia (61,5 %) e in Campania (61 %) più della metà delle persone usa il dialetto in famiglia, da solo o con l’italiano. Ma non è solo una questione del Sud: in Veneto è il 55,3 %. Nel Nord-ovest, invece, è circa una persona su cinque.\n\n**Parole utili:** l’indagine = die Erhebung, die Umfrage · dai 6 anni in su = ab 6 Jahren · almeno = mindestens · l’estraneo = der Fremde · perdere terreno = an Boden verlieren · l’anziano = der ältere Mensch · l’esempio = das Vorbild, das Beispiel · la questione = die Frage, das Thema · il Nord-ovest = der Nordwesten (Piemont, Aostatal, Ligurien, Lombardei)"
+ },
+ "reviewStatus": "unchecked"
+}

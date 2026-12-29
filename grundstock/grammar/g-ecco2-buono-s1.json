@@ -41,8 +41,8 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 61,
-  "rule": "**Buono** davanti a un nome al singolare cambia come **un / uno / una / un’**:\n| un lavoro | un **buon** lavoro |\n| un amico | un **buon** amico |\n| uno studente | un **buono** studente |\n| una scuola | una **buona** scuola |\n| un’amica | una **buon’**amica (anche: una **buona** amica) |\nAl plurale: **buoni** amici, **buone** idee. Dopo il nome o dopo **essere**: sempre _buono, buona, buoni, buone_: _Il caffè è **buono**._\n**Buono** è un **aggettivo** (com’è una cosa o una persona?), **bene** è un **avverbio** (come si fa qualcosa?) e non cambia mai:\n- _Sara è una **buona** pianista: suona **bene**._\n- _È un **cattivo** film._ · _Oggi sto **male**._ (cattivo → male)\nAuguri: _**Buon** viaggio! **Buona** fortuna! **Buon** appetito! **Buono** studio! **Buon** lavoro!_",
-  "ruleHelp": "**buono** vor einem Nomen im Singular verhält sich wie **un / uno / una / un’**: _buon lavoro, buon amico, buono studente, buona scuola, buon’amica_ (auch: _buona amica_). Plural: _buoni, buone_. Nach dem Nomen oder nach essere immer die volle Form: _Il caffè è buono._\n**buono** = Adjektiv (wie ist etwas?), **bene** = Adverb (wie tut man etwas?) und unveränderlich. Im Deutschen heißt beides „gut“: _eine gute Pianistin_ → _una buona pianista_; _sie spielt gut_ → _suona bene_. Genauso: **cattivo** (schlecht, Adjektiv) – **male** (schlecht, Adverb)."
+  "rule": "**Buono** davanti a un nome al singolare cambia come **un / uno / una / un’**:\n| un lavoro | un **buon** lavoro |\n| un amico | un **buon** amico |\n| uno studente | un **buono** studente |\n| una scuola | una **buona** scuola |\n| un’amica | una **buon’**amica (anche: una **buona** amica) |\nNella lingua parlata si sente spesso anche _un **buon** studente, un **buon** stipendio_. Qui usiamo la regola: **buono** come _uno_.\nAl plurale: **buoni** amici, **buone** idee. Dopo il nome o dopo **essere**: sempre _buono, buona, buoni, buone_: _Il caffè è **buono**._\n**Buono** è un **aggettivo** (com’è una cosa o una persona?), **bene** è un **avverbio** (come si fa qualcosa?) e non cambia mai:\n- _Sara è una **buona** pianista: suona **bene**._\n- _È un **cattivo** film._ · _Oggi sto **male**._ (cattivo → male)\nAuguri: _**Buon** viaggio! **Buona** fortuna! **Buon** appetito! **Buono** studio! **Buon** lavoro!_",
+  "ruleHelp": "**buono** vor einem Nomen im Singular verhält sich wie **un / uno / una / un’**: _buon lavoro, buon amico, buono studente, buona scuola, buon’amica_ (auch: _buona amica_). Im Alltag hört man oft auch _un buon studente, un buon stipendio_; hier üben wir die Regel (**buono** wie _uno_). Plural: _buoni, buone_. Nach dem Nomen oder nach essere immer die volle Form: _Il caffè è buono._\n**buono** = Adjektiv (wie ist etwas?), **bene** = Adverb (wie tut man etwas?) und unveränderlich. Im Deutschen heißt beides „gut“: _eine gute Pianistin_ → _una buona pianista_; _sie spielt gut_ → _suona bene_. Genauso: **cattivo** (schlecht, Adjektiv) – **male** (schlecht, Adverb)."
  },
  "questions": [
   {
@@ -52,7 +52,7 @@
    "explanation": "Con un verbo (parlare, andare, sentirsi, giocare): bene / male. Con un nome: buono / cattivo.",
    "explanationHelp": "Bei einem Verb: bene / male. Bei einem Nomen: buono / cattivo.",
    "type": "error_correction",
-   "text": "Marco parla molto [[g1]] il tedesco.\nQuesta pasta è proprio [[g2]].\n[[g3]] viaggio e a presto!\nHo trovato uno stage con un [[g4]] stipendio in una ditta di Torino.\nOggi mi sento [[g5]]: ho la febbre e resto a casa.\nElena è una [[g6]] collega.\nIl colloquio è andato [[g7]]!\nI tuoi voti non sono [[g8]] quest’anno.\n[[g9]] fortuna per il colloquio!\nIeri la nostra squadra ha giocato [[g10]] e ha perso.",
+   "text": "Marco parla molto [[g1]] il tedesco.\nQuesta pasta è proprio [[g2]].\n[[g3]] viaggio e a presto!\nNella ditta di Torino ho [[g4]] colleghi e un capo simpatico.\nOggi mi sento [[g5]]: ho la febbre e resto a casa.\nElena è una [[g6]] collega.\nIl colloquio è andato [[g7]]!\nI tuoi voti non sono [[g8]] quest’anno.\n[[g9]] fortuna per il colloquio!\nIeri la nostra squadra ha giocato [[g10]] e ha perso.",
    "errors": [
     {
      "id": "g1",
@@ -77,9 +77,9 @@
     },
     {
      "id": "g4",
-     "wrong": "buon",
+     "wrong": "buone",
      "acceptedAnswers": [
-      "buono"
+      "buoni"
      ]
     },
     {

@@ -39,15 +39,17 @@
   "topicTitle": "Lessico, registri e significati nel contesto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3100
+  "order": 3100,
+  "rule": "**Registro:** scegli le parole secondo la persona e la situazione.\n| **colloquiale** | **neutro** | **formale** |\n| amici, famiglia, chat | quasi sempre | uffici, lettere, persone che non conosci |\n| Ciao! | Buongiorno! | Gentile signora Riva, |\n| Mi dai una mano? | Mi puoi aiutare? | Potrebbe aiutarmi? |\n| i soldi, un sacco di soldi | molti soldi | una somma elevata |\n| Mi scoccia. | Mi dispiace. | Sono spiacente. |\nNel registro formale: **Lei**, condizionale (_vorrei, potrebbe_), frasi complete, niente emoji.\n**Capire una parola dal contesto**\n- **Prima e dopo:** c’è una spiegazione, un esempio, un contrario?\n- **Che parola è?** Nome, verbo o aggettivo?\n- **Dentro la parola:** riconosci una parola che sai già? _infornare_ ← _forno_\n- **Prova:** metti il tuo significato nella frase. Funziona?\nMolte parole hanno **più significati**: _La **pianta** ha bisogno d’acqua. / Ecco la **pianta** della città._",
+  "ruleHelp": "**Register:** Wähle die Wörter nach Person und Situation. **colloquiale** = Umgangssprache (Freunde, Familie, Chat), **neutro** = passt fast immer, **formale** = Behörden, Briefe, Unbekannte: Lei-Form, condizionale (_vorrei, potrebbe_), ganze Sätze, keine Emojis.\n_Mi dai una mano?_ (Hilfst du mir mal?) – _Mi puoi aiutare?_ – _Potrebbe aiutarmi?_ (Könnten Sie mir helfen?) · _un sacco di_ = ein Haufen · _Mi scoccia._ = Das nervt mich / ist mir unangenehm.\n**Unbekannte Wörter erschließen:** 1. Lies den Satz davor und danach: Gibt es eine Erklärung, ein Beispiel, ein Gegenteil? 2. Welche Wortart ist es? 3. Steckt ein bekanntes Wort darin? _infornare_ (in den Ofen schieben) ← _forno_ 4. Setze deine Vermutung ein: Ergibt der Satz Sinn?\nViele Wörter haben **mehrere Bedeutungen**: _la pianta_ = Pflanze oder Stadtplan. Der Zusammenhang entscheidet."
  },
- "estimatedMinutes": 25,
+ "estimatedMinutes": 12,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "Nella casa del farista c’era una chiave piccola legata a un filo rosso. Nessuna [[g1]] aveva una serratura [[g2]]. Il farista [[g3]] che era [[g4]], ma non [[g5]] perché. Una visitatrice [[g6]] [[g7]] a immaginare un tesoro; lui rise e le [[g8]] un cassetto vuoto.\nUn pomeriggio [[g9]] una busta gialla. Dentro c’era una [[g10]] sbiadita: due bambini [[g11]] a un cancello chiuso. Sul retro qualcuno aveva [[g12]] soltanto un indirizzo. La visitatrice pensò che il mistero fosse risolto, ma il farista [[g13]] la testa. Quel cancello non esisteva più.\nLa chiave, [[g14]] finalmente, [[g15]] alla casa in cui aveva imparato a leggere. La porta era stata sostituita molti anni prima, eppure lui [[g16]] l’oggetto. Non serviva a entrare in una stanza; gli [[g17]] la persona che gli aveva [[g18]] quella stanza quando era [[g19]]. Non c’erano documenti [[g20]] né monete antiche.\nLa visitatrice [[g21]] di nuovo il filo e notò un nodo irregolare. «Quello l’ho [[g22]] io», [[g23]] il farista. Il mistero non aveva una soluzione spettacolare. Aveva una storia che diventava visibile soltanto quando qualcuno decideva di raccontarla. La visitatrice rinunciò al titolo che aveva preparato e ne scrisse uno più [[g24]]: «Una chiave, una persona».",
+   "text": "Nella casa del guardiano del faro c’era una chiave piccola legata a un filo rosso. Nessuna [[g1]] aveva una serratura [[g2]]. Il guardiano diceva che era preziosa, ma non spiegava perché. Una visitatrice [[g6]] provò a immaginare un tesoro; lui rise e le [[g8]] un cassetto vuoto.\nUn pomeriggio arrivò una busta gialla. Dentro c’era una [[g10]] sbiadita: due bambini davanti a un cancello chiuso. Sul retro qualcuno aveva scritto soltanto un indirizzo. La visitatrice pensò che il mistero fosse risolto, ma il guardiano [[g13]] la testa. Quel cancello non esisteva più.\nLa chiave, raccontò finalmente, [[g15]] alla casa in cui aveva imparato a leggere. La porta era stata sostituita molti anni prima, eppure lui [[g16]] l’oggetto. Non serviva a entrare in una stanza; gli [[g17]] la persona che gli aveva [[g18]] quella stanza quando era bambino. Non c’erano documenti [[g20]] né monete antiche.\nLa visitatrice osservò di nuovo il filo e notò un nodo irregolare. «Quello l’ho fatto io», disse il guardiano. Il mistero non aveva una soluzione spettacolare. Aveva una storia che diventava visibile soltanto quando qualcuno decideva di raccontarla. La visitatrice rinunciò al titolo che aveva preparato e ne scrisse uno più [[g24]]: «Una chiave, una persona».",
    "gaps": [
     {
      "id": "g1",
@@ -62,35 +64,9 @@
      ]
     },
     {
-     "id": "g3",
-     "acceptedAnswers": [
-      "diceva",
-      "spiegava"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "preziosa"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "spiegava",
-      "diceva"
-     ]
-    },
-    {
      "id": "g6",
      "acceptedAnswers": [
       "curiosa"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "provò"
      ]
     },
     {
@@ -100,40 +76,15 @@
      ]
     },
     {
-     "id": "g9",
-     "acceptedAnswers": [
-      "arrivò"
-     ]
-    },
-    {
      "id": "g10",
      "acceptedAnswers": [
       "fotografia"
      ]
     },
     {
-     "id": "g11",
-     "acceptedAnswers": [
-      "davanti"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "scritto"
-     ]
-    },
-    {
      "id": "g13",
      "acceptedAnswers": [
       "scosse"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "raccontò",
-      "disse"
      ]
     },
     {
@@ -161,34 +112,9 @@
      ]
     },
     {
-     "id": "g19",
-     "acceptedAnswers": [
-      "bambino"
-     ]
-    },
-    {
      "id": "g20",
      "acceptedAnswers": [
       "segreti"
-     ]
-    },
-    {
-     "id": "g21",
-     "acceptedAnswers": [
-      "osservò"
-     ]
-    },
-    {
-     "id": "g22",
-     "acceptedAnswers": [
-      "fatto"
-     ]
-    },
-    {
-     "id": "g23",
-     "acceptedAnswers": [
-      "disse",
-      "raccontò"
      ]
     },
     {
@@ -201,7 +127,7 @@
    "wordBank": true,
    "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
    "extraWords": [
-    "provarono",
+    "mostrarono",
     "fotografie"
    ]
   }

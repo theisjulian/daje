@@ -39,9 +39,12 @@
   "topicTitle": "Coesione, connettivi e segnali discorsivi",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3194
+  "order": 3194,
+  "kern": false,
+  "rule": "I **connettivi** collegano le frasi e mostrano il rapporto tra le idee.\n| **funzione** | **+ indicativo** | **+ congiuntivo** |\n| aggiunta | inoltre, anche, non solo … ma anche | – |\n| contrasto | ma, però, tuttavia, invece, mentre | – |\n| causa | perché, poiché, siccome, dato che | – |\n| conseguenza | quindi, perciò, di conseguenza, così | – |\n| concessione | anche se | benché, sebbene, nonostante |\n| scopo | – | affinché, perché |\n| tempo | quando, mentre, appena, dopo che, finché | prima che |\n| condizione | se (ipotesi reale) | purché, a patto che |\n**Attenzione**\n- **perché** + indicativo = causa: _Ti aiuto **perché sei** mio amico._ · **perché** + congiuntivo = scopo: _Ti aiuto **perché** tu **possa** finire._\n- **anche se** e **benché** hanno lo stesso significato, ma un modo diverso: _**Anche se è** tardi, resto. **Benché sia** tardi, resto._\n- **siccome** sta di solito all’inizio: _**Siccome** è tardi, vado._\n- Stesso soggetto? Di solito **per** e **prima di** + infinito: _Esco presto **per** arrivare puntuale._",
+  "ruleHelp": "**Konnektoren** zeigen, wie zwei Gedanken zusammenhängen.\nZusatz: _inoltre_ (außerdem) · Gegensatz: _però, tuttavia_ (jedoch), _invece_ (dagegen), _mentre_ (während) · Grund: _poiché, siccome, dato che_ (da, weil) · Folge: _quindi, perciò, di conseguenza_ (also, deshalb, folglich) · Einräumung: _anche se, benché, sebbene, nonostante_ (obwohl) · Zweck: _affinché, perché_ (damit) · Zeit: _appena_ (sobald), _dopo che_ (nachdem), _finché_ (solange), _prima che_ (bevor) · Bedingung: _purché, a patto che_ (vorausgesetzt, dass).\n**Congiuntivo** steht nach benché, sebbene, nonostante, affinché, prima che, purché, a patto che. **Anche se** (obwohl) steht mit dem **Indikativ**.\n**perché** heißt mit Indikativ „weil“, mit congiuntivo „damit“. **siccome** steht meist am Satzanfang.\nGleiches Subjekt in beiden Sätzen: meist _per_ / _prima di_ + Infinitiv (um … zu / bevor)."
  },
- "estimatedMinutes": 10,
+ "estimatedMinutes": 6,
  "questions": [
   {
    "id": "q1",

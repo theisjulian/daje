@@ -1,0 +1,134 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-scienza-s1",
+ "title": "Basilico in aula: che cosa dicono i dati?",
+ "language": "it",
+ "level": "B2",
+ "description": "Scienza e tecnologia · Basilico in aula: che cosa dicono i dati? · livello difficile.",
+ "topics": [
+  "Scienza e tecnologia",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje). Der Lesetext, die Personen und die Daten sind für die Übung erfunden.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 35,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Kompetenzen und Themen",
+   "section": ""
+  },
+  "grade": 12,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It12/13 1.1 Schreiben; 5"
+ },
+ "grammar": {
+  "topic": "it12-scienza",
+  "topicTitle": "Scienza e tecnologia",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 3191,
+  "rule": "**1. Parole della ricerca**\n- **la ricerca, lo studio, l’esperimento, il campione** (le persone o gli oggetti esaminati), **i dati, il risultato, il limite**\n- **formulare / verificare / confermare / smentire** un’ipotesi · **raccogliere / analizzare** dati · **condurre** uno studio\n**2. Nominalizzazioni**: lo stile scientifico preferisce il nome al verbo (_verbo → nome + di_).\n| **-zione** (f.) | osservare → l’osserva**zione** · ridurre → la ridu**zione** |\n| **-mento** (m.) | cambiare → il cambia**mento** · inquinare → l’inquina**mento** |\n| senza suffisso | aumentare → l’**aumento** · analizzare → l’**analisi** (f.) |\n| dal participio | crescere → la cresc**ita** · scoprire → la **scoperta** |\n_La temperatura **aumenta** e danneggia i coralli._ → _**L’aumento della** temperatura danneggia i coralli._\n**3. Formulare ipotesi**\n- **è possibile / probabile che, sembra che** + **congiuntivo**: _È possibile che il caldo **influisca** sul risultato._\n- **potrebbe / dovrebbe** + infinito: _La causa **potrebbe essere** il clima._ · **probabilmente, forse** + indicativo\n- **Se** + congiuntivo imperfetto, condizionale: _**Se** l’ipotesi **fosse** giusta, il valore **scenderebbe**._\n**Attenzione:** _i dati **suggeriscono**_ (indizio) ≠ _i dati **dimostrano**_ (prova).",
+  "ruleHelp": "**1. Wortfeld:** _il campione_ = Stichprobe, _i dati_ = Daten, _il risultato_ = Ergebnis, _il limite_ = Grenze, Schwachpunkt; _condurre uno studio_ = eine Studie durchführen, _verificare_ = überprüfen, _confermare_ ↔ _smentire_ = bestätigen ↔ widerlegen.\n**2. Nominalisierungen:** Wissenschaftliche Texte machen aus dem Verb gern ein Nomen, das Subjekt oder Objekt folgt mit _di_: _la temperatura aumenta → l’aumento della temperatura_. **-zione** ist weiblich, **-mento** männlich. Ohne Suffix: _aumento_, _analisi_ (weiblich, im Plural unverändert). Vom Partizip: _la crescita, la scoperta_.\n**3. Hypothesen:** _è possibile / probabile che_ und _sembra che_ + congiuntivo; _potrebbe, dovrebbe_ + Infinitiv = könnte, müsste; _probabilmente, forse_ + Indikativ; _Se_ + congiuntivo imperfetto, im Hauptsatz condizionale.\n**Achtung:** _suggerire_ = nahelegen (Hinweis), _dimostrare_ = beweisen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "categorize",
+   "prompt": "Leggi la scheda dell’esperimento. Che tipo di frase è? Non tutto quello che si scrive è permesso dai dati!",
+   "promptHelp": "Lies das Versuchsprotokoll. Um welche Art von Satz handelt es sich? Nicht alles geben die Daten her!",
+   "explanation": "Un risultato si legge nella scheda. Un’ipotesi propone una spiegazione e lascia aperto il dubbio (potrebbe, è possibile che, se … fosse). Una conclusione è troppo forte quando generalizza (tutte, nessuna) o esclude altre cause (l’unica).",
+   "explanationHelp": "Ein Ergebnis steht im Protokoll. Eine Hypothese schlägt eine Erklärung vor und bleibt vorsichtig (potrebbe, è possibile che, se … fosse). Zu stark ist ein Schluss, der verallgemeinert (tutte, nessuna) oder andere Ursachen ausschließt (l’unica).",
+   "categories": [
+    {
+     "id": "r",
+     "label": "risultato"
+    },
+    {
+     "id": "i",
+     "label": "ipotesi prudente"
+    },
+    {
+     "id": "t",
+     "label": "conclusione troppo forte"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Due piante del gruppo B sono morte.",
+     "category": "r"
+    },
+    {
+     "id": "i2",
+     "text": "La differenza potrebbe dipendere dalla quantità di luce.",
+     "category": "i"
+    },
+    {
+     "id": "i3",
+     "text": "Tutte le piante crescono meglio vicino a una finestra.",
+     "category": "t"
+    },
+    {
+     "id": "i4",
+     "text": "Le piante del gruppo A hanno in media 22 foglie.",
+     "category": "r"
+    },
+    {
+     "id": "i5",
+     "text": "La luce è l’unica causa della differenza.",
+     "category": "t"
+    },
+    {
+     "id": "i6",
+     "text": "È possibile che il freddo abbia danneggiato alcune piante.",
+     "category": "i"
+    },
+    {
+     "id": "i7",
+     "text": "In fondo all’aula la temperatura era più bassa.",
+     "category": "r"
+    },
+    {
+     "id": "i8",
+     "text": "Con abbastanza luce nessuna pianta morirà più.",
+     "category": "t"
+    },
+    {
+     "id": "i9",
+     "text": "Se la luce fosse decisiva, una lampada dovrebbe ridurre la differenza.",
+     "category": "i"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "open_answer",
+   "prompt": "Scrivi per il blog scientifico della scuola una breve relazione sull’esperimento (120–150 parole): scopo e metodo, risultati, ipotesi, limiti. Usa almeno tre nominalizzazioni e due modi diversi di formulare un’ipotesi.",
+   "promptHelp": "Schreibe für den Wissenschaftsblog der Schule einen kurzen Versuchsbericht (120–150 Wörter): Ziel und Methode, Ergebnisse, Hypothese, Grenzen. Verwende mindestens drei Nominalisierungen und zwei verschiedene Formen der Vermutung.",
+   "explanation": "Controlla: (1) quattro parti riconoscibili e cifre uguali a quelle della scheda; (2) nominalizzazioni (la crescita, l’influenza, l’analisi, l’aumento); (3) ipotesi con congiuntivo, potrebbe o se + congiuntivo imperfetto; (4) almeno un limite: poche piante, temperatura diversa.",
+   "explanationHelp": "Prüfe: (1) vier erkennbare Teile, Zahlen wie im Protokoll; (2) Nominalisierungen (la crescita, l’influenza, l’analisi, l’aumento); (3) Vermutungen mit congiuntivo, potrebbe oder se + congiuntivo imperfetto; (4) mindestens eine Grenze: wenige Pflanzen, unterschiedliche Temperatur.",
+   "modelAnswer": "Il nostro esperimento voleva verificare l’influenza della luce sulla crescita del basilico. Per quattro settimane abbiamo osservato quaranta piante, divise in due gruppi: il primo vicino alla finestra, il secondo in fondo all’aula. La quantità d’acqua era la stessa.\nDall’analisi dei dati emerge una differenza chiara: in media le piante del gruppo A misurano 14 centimetri, quelle del gruppo B soltanto 9. Anche il numero delle foglie è più alto nel gruppo A.\nQuesti risultati suggeriscono che la luce favorisca la crescita. È possibile, però, che anche la temperatura abbia avuto un ruolo, perché vicino alla finestra faceva più caldo. Se ripetessimo l’esperimento, dovremmo quindi controllare la temperatura e aumentare il numero delle piante. Per ora la nostra resta un’ipotesi: probabile, ma non dimostrata.",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Scheda dell’esperimento (dati inventati per l’esercizio)",
+  "text": "Domanda: la posizione in aula influisce sulla crescita del basilico?\nDurata: quattro settimane\nPiante: 40, tutte della stessa altezza all’inizio, con la stessa quantità d’acqua\n\nGruppo A – 20 piante vicino alla finestra\nTemperatura media: 21 gradi · Altezza media alla fine: 14 centimetri · Foglie in media: 22 · Piante morte: 0\n\nGruppo B – 20 piante in fondo all’aula\nTemperatura media: 18 gradi · Altezza media alla fine: 9 centimetri · Foglie in media: 13 · Piante morte: 2",
+  "origin": "own"
+ },
+ "reviewStatus": "unchecked"
+}

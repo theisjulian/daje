@@ -40,18 +40,20 @@
   "topicTitle": "Lessico in contesto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1059
+  "order": 1059,
+  "rule": "**Imparare le parole in gruppo** è più facile che una per una.\n| per tema | _la spiaggia: il mare, il sole, l’ombrellone_ |\n| per funzione | _per scrivere: la biro, il pennarello_ |\n| verbo → nome | _entrare → l’entrata, abitare → l’abitazione_ |\n**Quale parola non va bene?** Cerca prima che cosa hanno in comune le altre: _cane, gatto, cavallo, tavolo_ → tre sono animali.\n**Una parola nuova nel testo?**\n- Guarda le parole vicine: di che cosa parla la frase?\n- Assomiglia a una parola che conosci? (_la farmacia_, _la musica_)\n- Impara il nome con l’articolo: **la** mano, **il** problema.",
+  "ruleHelp": "**Wörter in Gruppen lernen** ist leichter als einzeln: nach Thema (Strand: Meer, Sonne, Sonnenschirm), nach Zweck („zum Schreiben“) oder als Paar Verb – Nomen (_entrare → l’entrata_).\n**Was passt nicht dazu?** Überlege zuerst, was die anderen gemeinsam haben.\n**Unbekanntes Wort im Text?**\n- Schau auf die Wörter daneben: Worum geht es im Satz?\n- Ähnelt es einem Wort, das du kennst, auch aus dem Deutschen, Englischen oder Lateinischen?\n- Lerne Nomen immer mit Artikel: **la** mano, **il** problema."
  },
  "questions": [
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Ordina dodici alimenti secondo le tue preferenze: mela, pera, pane, riso, pasta, ceci, carote, patate, yogurt, formaggio, pesce, uova. Poi scrivi 80–110 parole: indica tre preferenze, due alimenti che mangi raramente e un pasto che prepari volentieri. Non esiste una classifica corretta.",
-   "modelAnswer": "Mi piacciono molto la pasta, il pane e le mele. Mangio volentieri anche il riso con le verdure, soprattutto quando cuciniamo insieme in famiglia. Il pesce mi piace meno e lo mangio raramente. Anche il formaggio non è tra i miei alimenti preferiti. A colazione scelgo spesso yogurt e frutta. Quando ho tempo preparo un’insalata di ceci con carote e pane. È un piatto semplice e posso portarlo a scuola. Le mie preferenze cambiano con le stagioni: in inverno ho voglia di piatti caldi, mentre in estate preferisco qualcosa di fresco.",
+   "prompt": "Leggi la lista degli alimenti: mela, pera, pane, riso, pasta, ceci, carote, patate, yogurt, formaggio, pesce, uova. Poi scrivi 60–80 parole: indica tre alimenti che ti piacciono molto, due alimenti che mangi raramente e un piatto che prepari volentieri.",
+   "modelAnswer": "Mi piacciono molto la pasta, il pane e le mele. Mangio volentieri anche il riso con le verdure, soprattutto quando cuciniamo insieme in famiglia. Il pesce mi piace meno e lo mangio raramente. Anche il formaggio lo mangio poco. A colazione prendo spesso yogurt e frutta. Quando ho tempo, preparo un’insalata di ceci con carote e pane. È un piatto semplice e posso portarlo a scuola.",
    "lines": 15,
-   "explanation": "Controlla: (1) **Contenuto:** tre alimenti preferiti, due che mangi raramente, un piatto che prepari volentieri. (2) **Lingua:** mi piace + singolare, mi piacciono + plurale; avverbi come spesso, raramente, volentieri. (3) **Lessico:** i nomi della lista con l’articolo giusto (le mele, il pesce, le uova). (4) **Lunghezza:** 80–110 parole.",
-   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** drei Lieblingslebensmittel, zwei, die du selten isst, ein Gericht, das du gern zubereitest. (2) **Sprache:** mi piace + Singular, mi piacciono + Plural; Adverbien wie spesso, raramente, volentieri. (3) **Wortschatz:** die Nomen aus der Liste mit dem richtigen Artikel (le mele, il pesce, le uova). (4) **Umfang:** 80–110 Wörter.",
-   "promptHelp": "Ordne zwölf Lebensmittel danach, wie gern du sie magst: mela, pera, pane, riso, pasta, ceci, carote, patate, yogurt, formaggio, pesce, uova. Schreibe dann 80–110 Wörter: Nenne drei Lieblingslebensmittel, zwei Lebensmittel, die du selten isst, und ein Gericht, das du gern zubereitest. Es gibt keine richtige Rangfolge."
+   "explanation": "Controlla: (1) **Contenuto:** tre alimenti preferiti, due che mangi raramente, un piatto che prepari volentieri. (2) **Lingua:** mi piace + singolare, mi piacciono + plurale; avverbi come spesso, raramente, volentieri. (3) **Lessico:** i nomi della lista con l’articolo giusto (le mele, il pesce, le uova). (4) **Lunghezza:** 60–80 parole.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** drei Lieblingslebensmittel, zwei, die du selten isst, ein Gericht, das du gern zubereitest. (2) **Sprache:** mi piace + Singular, mi piacciono + Plural; Adverbien wie spesso, raramente, volentieri. (3) **Wortschatz:** die Nomen aus der Liste mit dem richtigen Artikel (le mele, il pesce, le uova). (4) **Umfang:** 60–80 Wörter.",
+   "promptHelp": "Lies die Liste der Lebensmittel: mela, pera, pane, riso, pasta, ceci, carote, patate, yogurt, formaggio, pesce, uova. Schreibe dann 60–80 Wörter: Nenne drei Lebensmittel, die du sehr magst, zwei, die du selten isst, und ein Gericht, das du gern zubereitest."
   }
  ],
  "reviewStatus": "unchecked"

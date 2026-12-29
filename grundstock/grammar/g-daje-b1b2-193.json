@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-193",
- "title": "Leggere una percentuale",
+ "title": "Dati e fonti: dal singolare al plurale",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: passivo, congiuntivo e accordo nel testo · Leggere una percentuale · livello medio.",
+ "description": "Ripasso: passivo, congiuntivo e accordo nel testo · Dati e fonti: dal singolare al plurale · livello facile.",
  "topics": [
   "Ripasso: passivo, congiuntivo e accordo nel testo",
   "Grammatik"
@@ -24,7 +24,7 @@
    "rights": "cleared"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 6,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -44,15 +44,17 @@
  "grammar": {
   "topic": "it11-ripasso-passivo",
   "topicTitle": "Ripasso: passivo, congiuntivo e accordo nel testo",
-  "difficulty": "mittel",
+  "difficulty": "leicht",
   "origin": "own",
-  "order": 9405
+  "order": 9405,
+  "rule": "**Passivo = essere + participio passato.** Chi fa l’azione: **da** (_**dal** comune, **dalle** volontarie_).\n| presente | _Il formaggio **è fatto** a mano._ |\n| imperfetto | _Il latte **era venduto** in piazza._ |\n| passato prossimo | _La strada **è stata riparata**._ |\n| trapassato prossimo | _La chiesa **era stata chiusa**._ |\n**venire** + participio: solo nei tempi semplici (_**viene** fatto, **venivano** venduti_; mai «è venuto fatto»).\n**Accordo:** trova prima il nome a cui si riferisce il participio, anche se è lontano: _**il prezzo** dei biglietti è stat**o** ridott**o**_; _**la metà** dei posti è occupat**a**_. Al plurale cambiano verbo, participio e aggettivo: _la porta è chiusa → **le porte sono** chius**e**_.\n**Participio da solo** = frase relativa più breve: _un quadro **dipinto** da Raffaello_ (= che è stato dipinto).\n**Gerundio** = azione collegata: _**leggendo** la guida, ha scoperto un museo nuovo_.\n_fu pubblicato, venne posta_ = passivo al passato remoto: basta riconoscerlo.",
+  "ruleHelp": "**Passiv = essere + Partizip**, der Handelnde steht mit **da** („von“). Die Zeit steckt in der Form von _essere_: _è fatto_ (wird gemacht), _era venduto_ (wurde verkauft), _è stata riparata_ (ist repariert worden), _era stata chiusa_ (war geschlossen worden).\n**venire** statt _essere_ geht nur in einfachen Zeiten; es betont den Vorgang („werden“).\n**Angleichung:** Such zuerst das Bezugsnomen. Bei _il prezzo dei biglietti_ zählt **prezzo**, bei _la metà dei posti_ zählt **metà**. Im Plural ändern sich Verb, Partizip und Adjektiv.\nEin **Partizip allein** ersetzt einen Relativsatz: _un quadro dipinto da Raffaello_ = ein von Raffael gemaltes Bild. Das **gerundio** verbindet Handlungen: _leggendo la guida_ = beim Lesen des Reiseführers, indem man … liest.\n_fu pubblicato, venne posta_ (passato remoto) musst du nur erkennen."
  },
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Trasforma al plurale le espressioni usate per discutere dati e fonti. Mantieni il tempo e la struttura; queste frasi sono applicazioni linguistiche, non nuovi risultati Istat.",
+   "prompt": "Metti le frasi al plurale. Mantieni il tempo del verbo e fai attenzione all’accordo di participi e aggettivi.",
    "text": "Il dato è stato pubblicato → I dati … → [[g1]]\nLa percentuale è precisa → Le percentuali … → [[g2]]\nL’attività è gratuita → Le attività … → [[g3]]\nIl periodo è breve → I periodi … → [[g4]]\nLa domanda è stata corretta → Le domande … → [[g5]]\nL’esempio è inventato → Gli esempi … → [[g6]]\nLa fonte è indicata → Le fonti … → [[g7]]\nIl gruppo è distinto → I gruppi … → [[g8]]\nL’informazione è verificata → Le informazioni … → [[g9]]\nIl titolo è ingannevole → I titoli … → [[g10]]\nLa risposta è stata raccolta → Le risposte … → [[g11]]\nIl confronto è utile → I confronti … → [[g12]]",
    "gaps": [
     {
@@ -140,7 +142,7 @@
      ]
     }
    ],
-   "promptHelp": "Setze die Ausdrücke, mit denen man über Daten und Quellen spricht, in den Plural. Behalte Zeitform und Satzbau bei; die Sätze sind Sprachübungen, keine neuen Istat-Ergebnisse."
+   "promptHelp": "Setze die Sätze in den Plural. Behalte die Zeitform bei und achte auf die Angleichung von Partizipien und Adjektiven."
   }
  ]
 }

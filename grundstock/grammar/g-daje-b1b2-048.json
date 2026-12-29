@@ -39,26 +39,22 @@
   "topicTitle": "Forme dell’imperativo e del condizionale",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9402
+  "order": 9402,
+  "rule": "**L’imperativo**\n| | parlare | prendere | sentire | finire |\n| tu | parl**a** | prend**i** | sent**i** | finisc**i** |\n| Lei | parl**i** | prend**a** | sent**a** | finisc**a** |\n| noi | parl**iamo** | prend**iamo** | sent**iamo** | fin**iamo** |\n| voi | parl**ate** | prend**ete** | sent**ite** | fin**ite** |\n**Irregolari (tu / Lei):** _fa’ (fai) / faccia · di’ / dica · va’ (vai) / vada · da’ (dai) / dia · sta’ (stai) / stia · vieni / venga_\n**Negativo:** tu → **non + infinito** (_Non parlare!_), Lei → **non + imperativo** (_Non parli!_).\n**Il condizionale presente** = tema del futuro + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**\n| parlare → parl**er**ei | prendere → prender**ei** | sentire → sentir**ei** |\n**Temi irregolari:** _essere **sar-** · avere **avr-** · andare **andr-** · potere **potr-** · dovere **dovr-** · volere **vorr-** · venire **verr-** · fare **far-** · dire **dir-**_\n**Attenzione:** _parleremo_ (futuro, una m) ≠ _parleremmo_ (condizionale, due m).",
+  "ruleHelp": "**Imperativ:** Bei **-are** ist es genau umgekehrt wie bei -ere und -ire: _parl**a**_ (tu) / _parl**i**_ (Lei), aber _prend**i**_ (tu) / _prend**a**_ (Lei). Verneint: tu mit **non + Infinitiv** (_Non parlare!_), Lei mit der normalen Form (_Non parli!_).\n**Condizionale:** derselbe Stamm wie im Futur, dazu **-ei, -esti, -ebbe, -emmo, -este, -ebbero**. Bei -are wird a zu e: _parlerei_. Unregelmäßige Stämme auswendig lernen (sar-, avr-, andr-, potr-, dovr-, vorr-, verr-).\n**Achtung:** _parleremo_ (wir werden sprechen) mit einem m, _parleremmo_ (wir würden sprechen) mit zwei m."
  },
- "estimatedMinutes": 30,
+ "estimatedMinutes": 8,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa le forme richieste. Modo, tempo e persona sono indicati accanto al verbo.",
-   "text": "1. fare — condizionale presente — io → [[g1]]\n2. fare — condizionale presente — tu → [[g2]]\n3. fare — condizionale presente — lui/lei → [[g3]]\n4. fare — condizionale presente — noi → [[g4]]\n5. fare — condizionale presente — voi → [[g5]]\n6. fare — condizionale presente — loro → [[g6]]\n7. dire — condizionale presente — io → [[g7]]\n8. dire — condizionale presente — tu → [[g8]]\n9. dire — condizionale presente — lui/lei → [[g9]]\n10. dire — condizionale presente — noi → [[g10]]\n11. dire — condizionale presente — voi → [[g11]]\n12. dire — condizionale presente — loro → [[g12]]\n13. venire — condizionale presente — io → [[g13]]\n14. venire — condizionale presente — tu → [[g14]]\n15. venire — condizionale presente — lui/lei → [[g15]]\n16. venire — condizionale presente — noi → [[g16]]\n17. venire — condizionale presente — voi → [[g17]]\n18. venire — condizionale presente — loro → [[g18]]\n19. potere — condizionale presente — io → [[g19]]\n20. potere — condizionale presente — tu → [[g20]]\n21. potere — condizionale presente — lui/lei → [[g21]]\n22. potere — condizionale presente — noi → [[g22]]\n23. potere — condizionale presente — voi → [[g23]]\n24. potere — condizionale presente — loro → [[g24]]\n25. andare — condizionale presente — io → [[g25]]\n26. andare — condizionale presente — tu → [[g26]]\n27. andare — condizionale presente — lui/lei → [[g27]]\n28. andare — condizionale presente — noi → [[g28]]\n29. andare — condizionale presente — voi → [[g29]]\n30. andare — condizionale presente — loro → [[g30]]",
+   "text": "1. fare — condizionale presente — io → [[g1]]\n2. fare — condizionale presente — lui/lei → [[g3]]\n3. fare — condizionale presente — loro → [[g6]]\n4. dire — condizionale presente — tu → [[g8]]\n5. dire — condizionale presente — noi → [[g10]]\n6. dire — condizionale presente — voi → [[g11]]\n7. venire — condizionale presente — io → [[g13]]\n8. venire — condizionale presente — lui/lei → [[g15]]\n9. venire — condizionale presente — loro → [[g18]]\n10. potere — condizionale presente — tu → [[g20]]\n11. potere — condizionale presente — lui/lei → [[g21]]\n12. potere — condizionale presente — noi → [[g22]]\n13. andare — condizionale presente — io → [[g25]]\n14. andare — condizionale presente — voi → [[g29]]\n15. andare — condizionale presente — loro → [[g30]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
       "farei"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "faresti"
      ]
     },
     {
@@ -68,39 +64,15 @@
      ]
     },
     {
-     "id": "g4",
-     "acceptedAnswers": [
-      "faremmo"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "fareste"
-     ]
-    },
-    {
      "id": "g6",
      "acceptedAnswers": [
       "farebbero"
      ]
     },
     {
-     "id": "g7",
-     "acceptedAnswers": [
-      "direi"
-     ]
-    },
-    {
      "id": "g8",
      "acceptedAnswers": [
       "diresti"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "direbbe"
      ]
     },
     {
@@ -116,21 +88,9 @@
      ]
     },
     {
-     "id": "g12",
-     "acceptedAnswers": [
-      "direbbero"
-     ]
-    },
-    {
      "id": "g13",
      "acceptedAnswers": [
       "verrei"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "verresti"
      ]
     },
     {
@@ -140,27 +100,9 @@
      ]
     },
     {
-     "id": "g16",
-     "acceptedAnswers": [
-      "verremmo"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "verreste"
-     ]
-    },
-    {
      "id": "g18",
      "acceptedAnswers": [
       "verrebbero"
-     ]
-    },
-    {
-     "id": "g19",
-     "acceptedAnswers": [
-      "potrei"
      ]
     },
     {
@@ -182,39 +124,9 @@
      ]
     },
     {
-     "id": "g23",
-     "acceptedAnswers": [
-      "potreste"
-     ]
-    },
-    {
-     "id": "g24",
-     "acceptedAnswers": [
-      "potrebbero"
-     ]
-    },
-    {
      "id": "g25",
      "acceptedAnswers": [
       "andrei"
-     ]
-    },
-    {
-     "id": "g26",
-     "acceptedAnswers": [
-      "andresti"
-     ]
-    },
-    {
-     "id": "g27",
-     "acceptedAnswers": [
-      "andrebbe"
-     ]
-    },
-    {
-     "id": "g28",
-     "acceptedAnswers": [
-      "andremmo"
      ]
     },
     {

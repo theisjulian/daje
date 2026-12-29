@@ -48,8 +48,8 @@
    "id": "q1",
    "prompt": "Leggi le due biografie. Scrivi il passato prossimo che corrisponde al passato remoto in grassetto.",
    "promptHelp": "Lies die zwei Biografien. Schreibe das passato prossimo, das dem fett gedruckten passato remoto entspricht.",
-   "explanation": "nacque → è nato, visse → è vissuto, fu → è stato, ebbe → ha avuto, fece → ha fatto.",
-   "explanationHelp": "Die wichtigsten Entsprechungen: nacque → è nato, visse → è vissuto, fu → è stato.",
+   "explanation": "nacque → è nato, visse → ha vissuto / è vissuto, fu → è stato, ebbe → ha avuto, fece → ha fatto.",
+   "explanationHelp": "Die wichtigsten Entsprechungen: nacque → è nato, visse → ha vissuto / è vissuto, fu → è stato.",
    "type": "gap_fill",
    "text": "Dante Alighieri **nacque** (= [[g1]]) a Firenze nel 1265.\nDa giovane **scrisse** (= [[g2]]) poesie d’amore per Beatrice.\n**Ebbe** (= [[g3]]) anche un ruolo politico nella sua città.\nNel 1302 i suoi nemici lo **condannarono** (= [[g4]]) all’esilio e Dante non **tornò** (= [[g5]]) mai più a Firenze.\nNegli anni dell’esilio **lavorò** (= [[g6]]) alla Divina Commedia.\n**Visse** (= [[g7]]) gli ultimi anni a Ravenna, dove **morì** (= [[g8]]) nel 1321.\nLeonardo da Vinci, nato nel 1452, **fu** (= [[g9]]) pittore, scienziato e inventore.\n**Fece** (= [[g10]]) moltissimi disegni di macchine e del corpo umano.\nAlla fine della sua vita **andò** (= [[g11]]) in Francia, dove morì nel 1519.",
    "gaps": [
@@ -92,8 +92,8 @@
     {
      "id": "g7",
      "acceptedAnswers": [
-      "è vissuto",
-      "ha vissuto"
+      "ha vissuto",
+      "è vissuto"
      ]
     },
     {

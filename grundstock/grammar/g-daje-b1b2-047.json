@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 12,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -40,20 +40,23 @@
   "topicTitle": "Lessico, registri e significati nel contesto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3047
+  "order": 3047,
+  "rule": "**Registro:** scegli le parole secondo la persona e la situazione.\n| **colloquiale** | **neutro** | **formale** |\n| amici, famiglia, chat | quasi sempre | uffici, lettere, persone che non conosci |\n| Ciao! | Buongiorno! | Gentile signora Riva, |\n| Mi dai una mano? | Mi puoi aiutare? | Potrebbe aiutarmi? |\n| i soldi, un sacco di soldi | molti soldi | una somma elevata |\n| Mi scoccia. | Mi dispiace. | Sono spiacente. |\nNel registro formale: **Lei**, condizionale (_vorrei, potrebbe_), frasi complete, niente emoji.\n**Capire una parola dal contesto**\n- **Prima e dopo:** c’è una spiegazione, un esempio, un contrario?\n- **Che parola è?** Nome, verbo o aggettivo?\n- **Dentro la parola:** riconosci una parola che sai già? _infornare_ ← _forno_\n- **Prova:** metti il tuo significato nella frase. Funziona?\nMolte parole hanno **più significati**: _La **pianta** ha bisogno d’acqua. / Ecco la **pianta** della città._",
+  "ruleHelp": "**Register:** Wähle die Wörter nach Person und Situation. **colloquiale** = Umgangssprache (Freunde, Familie, Chat), **neutro** = passt fast immer, **formale** = Behörden, Briefe, Unbekannte: Lei-Form, condizionale (_vorrei, potrebbe_), ganze Sätze, keine Emojis.\n_Mi dai una mano?_ (Hilfst du mir mal?) – _Mi puoi aiutare?_ – _Potrebbe aiutarmi?_ (Könnten Sie mir helfen?) · _un sacco di_ = ein Haufen · _Mi scoccia._ = Das nervt mich / ist mir unangenehm.\n**Unbekannte Wörter erschließen:** 1. Lies den Satz davor und danach: Gibt es eine Erklärung, ein Beispiel, ein Gegenteil? 2. Welche Wortart ist es? 3. Steckt ein bekanntes Wort darin? _infornare_ (in den Ofen schieben) ← _forno_ 4. Setze deine Vermutung ein: Ergibt der Satz Sinn?\nViele Wörter haben **mehrere Bedeutungen**: _la pianta_ = Pflanze oder Stadtplan. Der Zusammenhang entscheidet."
  },
  "questions": [
   {
    "id": "q1",
    "type": "error_correction",
    "prompt": "Nel testo ci sono 8 parole o espressioni segnate che non hanno senso nel contesto. Scrivi al loro posto quella giusta. Il contesto ti aiuta.",
-   "text": "A — Lettera di Bianca. La biblioteca del nostro quartiere [[e1]], proprio quando molti avrebbero tempo nel pomeriggio. Vorrei proporre un’[[e2]] una volta al mese. Durante la settimana seguo un corso [[e3]] e riesco raramente a passarci. Non chiedo che il [[e8]] lavori senza pausa: immagino un orario diverso, da discutere con chi organizza il servizio. Mi piacerebbe soprattutto partecipare a un incontro in cui i lettori presentino un libro senza dover preparare una relazione lunga.\nHo parlato della proposta con mio fratello. Lui non legge molti romanzi, ma usa la biblioteca per studiare e cercare [[e4]]. Gli ho chiesto se verrebbe; mi ha risposto che dipenderebbe dal programma. Questa risposta mi sembra utile: un’apertura aggiuntiva non interessa automaticamente tutti. Per capire le esigenze, preparerei poche domande e le lascerei sia all’ingresso sia sul sito. Non userei soltanto un [[e5]], perché rischierei di non ascoltare alcuni frequentatori.\nB — Risposta di Karim. L’idea di Bianca mi interessa, ma prima di cambiare gli orari guarderei come viene usato lo spazio. Il sabato mattina accompagno mia sorella alla sezione ragazzi e spesso non troviamo un [[e6]]. Se aprissimo più a lungo senza organizzare meglio le sale, potremmo spostare il problema invece di risolverlo.\nPer questo proporrei un [[e7]]. Un pomeriggio sarebbe dedicato allo studio, un altro agli incontri. Alla fine raccoglieremmo osservazioni dai lettori e dal personale. Chi non partecipa dovrebbe poter spiegare perché: forse l’orario non va bene, forse non conosce l’iniziativa, forse cerca un servizio diverso. Non vorrei che il numero dei presenti diventasse l’unico criterio.\nSono disponibile ad aiutare nella comunicazione della prova, ma non a sostituire il lavoro di persone formate. Alla biblioteca chiediamo competenza, cura e continuità. Un progetto nato dai lettori può essere prezioso se riconosce queste esigenze.\nNota comune dei due autori: «Abbiamo scritto le nostre proposte e le abbiamo rilette insieme. Alla responsabile le manderemo una copia. Il calendario non lo decidiamo noi; ne discuteremo con chi organizza il servizio. I lettori possono darci suggerimenti. Se li raccogliamo con ordine, sarà più facile usarli. Nessuno dovrà giustificarsi se non verrà. A chi chiede una risposta promettiamo di scrivergli dopo il confronto; le domande aperte non le dimenticheremo».",
+   "text": "A — Lettera di Bianca. La biblioteca del nostro quartiere [[e1]], proprio quando molti avrebbero tempo nel pomeriggio. Vorrei proporre un’[[e2]] una volta al mese. Durante la settimana seguo un corso [[e3]] e riesco raramente a passarci. Non chiedo che il [[e8]] lavori senza pausa: immagino un orario diverso, da discutere con chi organizza il servizio. Mi piacerebbe soprattutto partecipare a un incontro in cui i lettori presentino un libro senza dover preparare una relazione lunga.\nHo parlato della proposta con mio fratello. Lui non legge molti romanzi, ma usa la biblioteca per studiare e cercare [[e4]]. Gli ho chiesto se verrebbe; mi ha risposto che dipenderebbe dal programma. Questa risposta mi sembra utile: un’apertura aggiuntiva non interessa automaticamente tutti. Per capire le esigenze, preparerei poche domande e le lascerei sia all’ingresso sia sul sito. Non userei soltanto un [[e5]], perché rischierei di non ascoltare alcuni frequentatori.\nB — Risposta di Karim. L’idea di Bianca mi interessa, ma prima di cambiare gli orari guarderei come viene usato lo spazio. Il sabato mattina accompagno mia sorella alla sezione ragazzi e spesso non troviamo un [[e6]]. Se aprissimo più a lungo senza organizzare meglio le sale, potremmo spostare il problema invece di risolverlo.\nPer questo proporrei un [[e7]]. Un pomeriggio sarebbe dedicato allo studio, un altro agli incontri. Alla fine raccoglieremmo osservazioni dai lettori e dal personale. Chi non partecipa dovrebbe poter spiegare perché: forse l’orario non va bene, forse non conosce l’iniziativa, forse cerca un servizio diverso. Non vorrei che il numero dei presenti diventasse l’unico criterio.",
    "errors": [
     {
      "id": "e1",
      "wrong": "chiude il sabato a mezzanotte",
      "acceptedAnswers": [
-      "chiude il sabato a mezzogiorno"
+      "chiude il sabato a mezzogiorno",
+      "chiude il sabato all’una"
      ]
     },
     {
@@ -75,14 +78,17 @@
      "id": "e4",
      "wrong": "manubri",
      "acceptedAnswers": [
-      "manuali"
+      "manuali",
+      "libri"
      ]
     },
     {
      "id": "e5",
      "wrong": "questionario in forno",
      "acceptedAnswers": [
-      "questionario online"
+      "questionario online",
+      "questionario digitale",
+      "questionario in rete"
      ]
     },
     {

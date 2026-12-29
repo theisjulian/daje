@@ -11,6 +11,7 @@
     "test:nachpruefung40": "node tests/nachpruefung40.e2e.cjs",
     "test:vorbereitung43": "node tests/vorbereitung43.e2e.cjs",
     "test:lernweg42": "node tests/lernweg42.e2e.cjs",
+    "test:lehrplan55": "node tests/lehrplan55.e2e.cjs",
     "test:nachpruefung46": "node tests/nachpruefung46.e2e.cjs",
     "format": "prettier --write \"dist/*.js\" \"dist/*.css\""
   },

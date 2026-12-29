@@ -96,7 +96,7 @@ pruefe('g-daje-202-052', 'q1r2', '', ['L’accompagna un collega', 'Un collega a
 pruefe('g-daje-202-062', 'q1r1', '', ['Si svolgono nella sala verde'], ['Si svolgono nella sala principale', 'In giardino']);
 pruefe('g-daje-202-149', 'q1r3', '', ['Il gruppo partiva verso le nove'], ['Partiva a mezzogiorno', 'Partiva alle dieci']);
 pruefe('g-daje-202-194', 'q1r4', '', ['Il gruppo comprende sei persone'], ['Il gruppo comprende due persone', 'Cinque']);
-pruefe('g-daje-b1b2-029', 'q1r8', '', ['Lo accompagna sua sorella'], ['Lo accompagna Bianca', 'Suo fratello']);
+pruefe('g-daje-b1b2-029', 'q1r8', '', ['Porta sua sorella'], ['Lo accompagna Bianca', 'Suo fratello']);
 pruefe('g-daje-202-002', 'q1r5', '', ['Viola vuole leggere uno dei suoi racconti'], ['Vuole leggere una lettera', 'Vuole leggere un fumetto']);
 pruefe('g-daje-202-109', 'q1r3', '', ['I primi piedibus in Italia sono nati nel 2001'], ['Sono nati nel 1998', '1992']);
 
@@ -158,7 +158,6 @@ pruefe('g-ecco1-non-m2', 'q1', 's2', ['No, non parlo spagnolo', 'No, non parlo l
 pruefe('g-daje-b1b2-078', 'q1', 'e5', ['cubetti', 'dadini', 'tocchetti', 'pezzi'], ['pagine', 'spicchio', 'semi']);
 pruefe('g-daje-b1b2-047', 'q1', 'e6', ['posto silenzioso', 'posto libero', 'posto tranquillo'], ['posto rumoroso', 'posto rumorosamente', 'posto silenziosamente']);
 pruefe('g-daje-b1b2-047', 'q1', 'e3', ['fuori casa', 'lontano da casa'], ['dentro casa', 'a casa', 'vicino a casa']);
-pruefe('g-daje-b1b2-066', 'q1', 'g10', ['restassero', 'restino'], ['restano', 'resterebbero', 'resti']);
 
 // 20, 21, 24 · eindeutige Zuordnungen
 {

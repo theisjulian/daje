@@ -40,7 +40,9 @@
   "topicTitle": "Possessivi, tempo e quantità nel testo",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1197
+  "order": 1197,
+  "rule": "**I possessivi** concordano con la cosa, non con la persona, e di solito hanno l’articolo:\n| **il** mio libro | **la** mia bici | **i** miei compiti | **le** mie scarpe |\nCon una preposizione: _**nel** mio zaino, **alle** mie amiche_. Famiglia al singolare: senza articolo (_mia sorella_, ma _le mie sorelle_).\n**Quando?**\n| una volta | _lunedì, domani, nel fine settimana_ |\n| regolarmente | _**il** lunedì, **la** sera, ogni giorno, due volte **alla** settimana_ |\n| più o meno spesso | _sempre, spesso, a volte, mai_ |\n| inizio | _**da** domani, **da** gennaio_ |\n**Quanto?**\n| _molto, troppo, poco_ + nome | _troppo rumore, **molta** pazienza, **pochi** soldi_ |\n| **qualche** + singolare | _qualche libro_ (= alcuni libri) |\n| durata | _un’ora, tutta la mattina_ |",
+  "ruleHelp": "**Possessivbegleiter** richten sich nach der Sache, nicht nach der Person, und stehen meist mit Artikel (_il mio libro, la mia bici_), auch nach Präposition (_nel mio zaino_). Verwandte im Singular: ohne Artikel (_mia sorella_).\n**Wann?** _lunedì_ = am Montag, _**il** lunedì_ = montags · _due volte alla settimana_ = zweimal pro Woche · _a volte_ = manchmal · _**da** domani_ = ab morgen.\n**Wie viel?** molto, troppo, poco vor einem Nomen werden angeglichen (_molta pazienza_). **qualche** steht immer mit Singular, auch wenn mehrere gemeint sind: _qualche libro_ = einige Bücher."
  },
  "questions": [
   {
@@ -48,7 +50,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
    "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
-   "text": "Caro Leo,\nho deciso che voglio organizzare meglio [[g1]]. In queste settimane studio molto e passo troppo tempo davanti allo schermo. [[g2]] manca una pausa vera. Quando finisco i compiti, controllo i messaggi e comincio subito un’altra attività. La sera sono stanca, ma ho la sensazione di non aver fatto quello che mi piace.\nDa lunedì cambierò alcune abitudini. Prima preparerò una lista breve e sceglierò le attività più importanti. Non riempirò ogni minuto. Due pomeriggi alla settimana uscirò per una passeggiata e lascerò il telefono nello zaino. Riprenderò anche [[g3]] di disegni. [[g4]] mi invitano spesso, però rispondo che non ho tempo; d’ora in poi accetterò qualche invito e proporrò incontri semplici. Non serve organizzare una giornata intera: a volte basta mezz’ora insieme.\nDurante [[g5]] leggerò qualcosa, se avrò voglia, ma non trasformerò ogni viaggio in un altro compito. Nel fine settimana controllerò il programma della settimana successiva e lascerò spazio agli imprevisti. So che non riuscirò a cambiare tutto subito. Se una scelta non funzionerà, la modificherò. [[g6]] non è fare sempre di più: è capire che cosa conta per me. Tu come organizzi [[g7]]? Mi interessa conoscere [[g8]]. Scrivimi quando hai un momento.\nA presto,\nEva",
+   "text": "Caro Leo,\nho deciso che voglio organizzare meglio [[g1]]. In queste settimane studio molto. [[g2]] manca una pausa vera: quando finisco i compiti, controllo i messaggi e comincio subito un’altra attività.\nDa lunedì cambierò alcune abitudini. Due pomeriggi alla settimana uscirò per una passeggiata e lascerò il telefono nello zaino. Riprenderò anche [[g3]] di disegni. [[g4]] mi invitano spesso, però rispondo che non ho tempo: d’ora in poi accetterò qualche invito.\nDurante [[g5]] leggerò qualcosa, se avrò voglia. [[g6]] non è fare sempre di più: è capire che cosa conta per me.\nTu come organizzi [[g7]]? Mi interessa conoscere [[g8]]. Scrivimi quando hai un momento.\nA presto,\nEva",
    "gaps": [
     {
      "id": "g1",

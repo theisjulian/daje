@@ -53,7 +53,8 @@
   "topicTitle": "Passato remoto: riconoscere e comprendere",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3127
+  "order": 3127,
+  "kern": false
  },
  "questions": [
   {

@@ -1,0 +1,172 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-sprachmittlung-l1",
+ "title": "Che cos’è un «Freibad»?",
+ "language": "it",
+ "level": "A2",
+ "description": "Spiega a Giulia: Sprachmittlung · Che cos’è un «Freibad»? · livello facile.",
+ "topics": [
+  "Spiega a Giulia: Sprachmittlung",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgabe, Situation und Musterlösung: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Artikel „Freibad“. In: Wikipedia – Die freie Enzyklopädie (de.wikipedia.org), Bearbeitungsstand 6. August 2026, Version 269431283: https://de.wikipedia.org/w/index.php?title=Freibad&oldid=269431283, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://de.wikipedia.org/w/index.php?title=Freibad&action=history). Wörtliche Auszüge aus Einleitung und „Funktion“, gekürzt ([…]), sonst unverändert. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Der Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://de.wikipedia.org/w/index.php?title=Freibad&oldid=269431283",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://de.wikipedia.org/w/index.php?title=Freibad&oldid=269431283",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Freibad",
+    "site": "Wikipedia (de.wikipedia.org)",
+    "date": "2026-08-06"
+   }
+  }
+ ],
+ "estimatedMinutes": 15,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Lehrplan · Sprachmittlung"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "sprachmittlung"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Sprachmittlung: wesentliche Informationen aus deutschen Sachtexten adressatengerecht und sinngemäß auf Italienisch weitergeben"
+ },
+ "grammar": {
+  "topic": "ecco2-sprachmittlung",
+  "topicTitle": "Spiega a Giulia: Sprachmittlung",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 50,
+  "rule": "**Mediazione:** un’amica italiana non capisce il tedesco. Tu le spieghi **con parole tue** le informazioni che le servono. Non tradurre parola per parola.\n- Leggi prima il compito: chi è la persona? Che cosa vuole sapere?\n- Nel testo cerca solo le informazioni utili per lei. Il resto lo lasci fuori.\n- Nomi, numeri e parole tedesche: spiegali, se servono.\n- Scrivi in breve: il tuo testo è molto più corto dell’originale.\n**Espressioni utili**\n| riferire | _Nel testo c’è scritto che … · Secondo il sito …_ |\n| spiegare una parola | _È una specie di … · Si chiama «Dult», cioè una festa con giostre e bancarelle._ |\n| semplificare i numeri | _circa cento, quasi mille, più di venti, verso le otto_ |\n| dare consigli | _Puoi … · Ti consiglio di … · Non dimenticare …_ |",
+  "ruleHelp": "**Sprachmittlung:** Eine italienische Freundin versteht kein Deutsch. Du erklärst ihr **sinngemäß in eigenen Worten**, was sie braucht. Nicht Wort für Wort übersetzen.\n- Lies zuerst den Auftrag: Wer ist die Person? Was will sie wissen?\n- Such im Text nur, was für sie nützlich ist. Alles andere lässt du weg.\n- Namen, Zahlen und deutsche Wörter: erkläre sie, wenn sie wichtig sind.\n- Fasse dich kurz: Dein Text ist viel kürzer als das Original.\n**Nützliche Wendungen**\n- wiedergeben: Nel testo c’è scritto che … (Im Text steht, dass …), Secondo il sito … (Laut der Website …)\n- ein Wort erklären: È una specie di … (Das ist eine Art …), cioè … (das heißt …)\n- Zahlen vereinfachen: circa (ungefähr), quasi (fast), più di (mehr als), verso le otto (gegen acht)\n- Tipps geben: Puoi … (Du kannst …), Ti consiglio di … (Ich rate dir, …), Non dimenticare … (Vergiss nicht …)"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Giulia viene da te a luglio per uno scambio. Ti chiede: «Che cos’è un Freibad? Che cosa si può fare lì? Si paga?» Leggi il testo tedesco. Quali informazioni servono a Giulia?",
+   "promptHelp": "Giulia kommt im Juli zum Austausch zu dir. Sie fragt: „Was ist ein Freibad? Was kann man dort machen? Kostet es etwas?“ Lies den deutschen Text. Welche Informationen braucht Giulia?",
+   "explanation": "A Giulia servono le risposte alle sue tre domande: che cos’è, che cosa si può fare, se si paga. Anche le cabine le interessano. Lunghezza, statistica e altri nomi non le servono.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "s",
+     "label": "serve a Giulia"
+    },
+    {
+     "id": "n",
+     "label": "non serve a Giulia"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "il Freibad è una piscina all’aperto",
+     "category": "s"
+    },
+    {
+     "id": "i2",
+     "text": "quanti metri è lunga la piscina",
+     "category": "n"
+    },
+    {
+     "id": "i3",
+     "text": "ci sono anche giochi e campi per lo sport",
+     "category": "s"
+    },
+    {
+     "id": "i4",
+     "text": "si può comprare qualcosa da mangiare",
+     "category": "s"
+    },
+    {
+     "id": "i5",
+     "text": "quanti Freibäder c’erano in Germania nel 2025",
+     "category": "n"
+    },
+    {
+     "id": "i6",
+     "text": "di solito bisogna pagare",
+     "category": "s"
+    },
+    {
+     "id": "i7",
+     "text": "ci sono cabine per cambiarsi",
+     "category": "s"
+    },
+    {
+     "id": "i8",
+     "text": "un altro nome del Freibad in alcune città",
+     "category": "n"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Giulia vede queste parole nel testo e non le capisce. Quale spiegazione va bene?",
+   "promptHelp": "Giulia sieht diese Wörter im Text und versteht sie nicht. Welche Erklärung passt?",
+   "explanation": "Non serve una traduzione precisa: spieghi a che cosa serve la cosa o fai un esempio.",
+   "explanationHelp": "Du brauchst keine genaue Übersetzung: Erkläre, wozu etwas da ist, oder nenne ein Beispiel.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "Umkleidekabine",
+     "right": "il posto dove ti metti il costume"
+    },
+    {
+     "id": "p2",
+     "left": "Rutsche",
+     "right": "scendi veloce e finisci nell’acqua"
+    },
+    {
+     "id": "p3",
+     "left": "Planschbecken",
+     "right": "una piscina piccola per i bambini"
+    },
+    {
+     "id": "p4",
+     "left": "Kiosk",
+     "right": "un piccolo bar, per esempio per gelati e panini"
+    },
+    {
+     "id": "p5",
+     "left": "Badesee",
+     "right": "un lago dove si può nuotare"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "prompt": "Adesso scrivi a Giulia un messaggio di 45–60 parole. Rispondi alle sue tre domande e dille che cosa deve portare. **Mediazione:** usa parole tue, non tradurre parola per parola.",
+   "promptHelp": "Schreib Giulia jetzt eine Nachricht von 45–60 Wörtern. Beantworte ihre drei Fragen und sag ihr, was sie mitbringen soll. Sinngemäß, nicht Wort für Wort.",
+   "explanation": "Controlla: (1) **Contenuto:** che cos’è, che cosa si può fare, si paga; un consiglio su che cosa portare. (2) **Destinataria:** saluti Giulia e le dai del tu. (3) **Parole tue:** niente parole tedesche senza spiegazione. (4) **Lunghezza:** 45–60 parole.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** was es ist, was man dort machen kann, ob es etwas kostet; ein Tipp zum Mitbringen. (2) **Adressatin:** Anrede und du-Form. (3) **Eigene Worte:** kein deutsches Wort ohne Erklärung. (4) **Länge:** 45–60 Wörter.",
+   "type": "open_answer",
+   "modelAnswer": "Ciao Giulia! Un «Freibad» è una piscina all’aperto, aperta solo quando fa caldo. Puoi nuotare, prendere il sole o giocare a ping-pong e a beach volley. C’è anche un piccolo bar. Di solito si paga l’ingresso. Porta il costume e un asciugamano: ci andiamo insieme! A presto!",
+   "lines": 6
+  }
+ ],
+ "reading": {
+  "title": "Freibad (Wikipedia, gekürzt)",
+  "text": "Ein Freibad ist eine im Freien angelegte öffentliche Badeanstalt. Diese Anlage besteht neben der eigentlichen Schwimmgelegenheit auch aus Umkleidekabinen, Toiletten, Liegeflächen und wird von Aufsichtspersonen überwacht. Für die Benutzung der Anlagen wird normalerweise eine Gebühr erhoben.\n\n[…] Die Schwimmbeckenlänge beträgt normalerweise 25 m oder 50 m. Oft ist auch ein Sprungturm vorhanden. Meist befinden sich auch Planschbecken für Kinder in einer solchen Anlage. Meist sind auch Rutschen vorhanden. Auf den Freiflächen werden zusätzliche Freizeitvergnügungen angeboten, wie z. B. Tischtennisplatten, Beach-Volleyball-Felder, Schachfelder. Für die Verköstigung sorgt meist ein Kiosk. In vielen Städten gibt es auch die Bezeichnung Sommerbad, da die Bäder in den kälteren Monaten geschlossen sind. […]\n\nIm Unterschied zu den meist kostenpflichtigen Freibädern gibt es Seen, die unentgeltlich zum Baden und Schwimmen genutzt werden. Diese werden Badeseen genannt […].\n\n2025 gab es in Deutschland 2.416 reine Freibäder, das sind 40 % aller Schwimmbäder.",
+  "language": "de"
+ },
+ "reviewStatus": "unchecked"
+}

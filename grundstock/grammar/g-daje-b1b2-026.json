@@ -39,14 +39,16 @@
   "topicTitle": "Ripasso: preposizioni semplici e articolate",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9200
+  "order": 9200,
+  "rule": "| | il | lo | l’ | la | i | gli | le |\n| di | del | dello | dell’ | della | dei | degli | delle |\n| a | al | allo | all’ | alla | ai | agli | alle |\n| da | dal | dallo | dall’ | dalla | dai | dagli | dalle |\n| in | nel | nello | nell’ | nella | nei | negli | nelle |\n| su | sul | sullo | sull’ | sulla | sui | sugli | sulle |\n_con, per, tra/fra_ restano separati: _con il treno, per gli amici_.\n**Semplice o articolata?** Senza articolo: _in centro, a teatro, in macchina_. Con una precisazione spesso con l’articolo: _**nel** centro storico, **nella** macchina di Leo_.\n**Usi da ricordare**\n| materiale | _una borsa **di** (in) pelle_ |\n| chi fa l’azione nel passivo | _un quadro dipinto **da** Giotto_ |\n| ruolo, funzione | _lavora **come** cameriere, gli parlo **da** amico_ |\n| argomento | _un articolo **sul** clima, parlare **di** sport_ |\n| scopo | _studio **per** diventare medico_ |\n**Verbo + preposizione + infinito:** _cominciare **a**, riuscire **a**, provare **a** · cercare **di**, decidere **di**, avere paura **di**_.",
+  "ruleHelp": "**di, a, da, in, su** verschmelzen mit dem bestimmten Artikel, _con, per, tra/fra_ nicht.\n**Ohne oder mit Artikel?** Feste Ortsangaben ohne Artikel (_in centro, a teatro_); wird der Ort näher bestimmt, meist mit Artikel (_nel centro storico_).\n**Wichtige Verwendungen:** Material **di / in** · Urheber im Passiv **da** · Rolle „als“ **come / da** · Thema **su / di** · Zweck **per** + Infinitiv.\n**Verben vor Infinitiv** lernst du am besten gleich mit ihrer Präposition: _cominciare, riuscire, provare_ mit **a**; _cercare, decidere, avere paura_ mit **di**."
  },
  "estimatedMinutes": 12,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
+   "prompt": "Completa il testo: coniuga i verbi tra parentesi; dove non c’è un verbo, manca una preposizione (semplice o articolata).",
    "text": "Caro Davide,\nti scrivo [[g1]] (provenienza) una piccola isola dove mia zia vive da anni. Prima della partenza avevo preparato un programma preciso: visite, passeggiate e fotografie. Adesso capisco che quel foglio mi [[g2]] (servire) poco. Qui le giornate [[g3]] (dipendere) anche dal vento e dalle persone che si incontrano.\nIeri sono uscita presto. Il porto era quasi vuoto e alcuni pescatori parlavano vicino alle barche. Una signora mi ha chiesto se [[g4]] (conoscere, io) la strada per la scuola. Lei aveva abitato sull’isola [[g5]] bambina, ma non riconosceva più il quartiere. L’edificio era stato trasformato in una sala per incontri.\nL’ho accompagnata e abbiamo trovato una mostra [[g6]] disegni. Suo padre [[g7]] (comparire) in una fotografia all’ingresso. La signora si è fermata a guardarla a lungo; io aspettavo accanto [[g8]] porta. Poi [[g9]] (bere, noi) un caffè e lei mi ha raccontato una storia che nessuna guida avrebbe potuto conoscere.\nOggi piove, così resto in casa con i miei appunti. Non cerco di ricordare tutto: scelgo un dettaglio e lo descrivo. Domani forse andrò alla spiaggia, oppure [[g10]] (aiutare, io) mia zia [[g11]] suo negozio. La tua idea di viaggiare senza prenotare ogni minuto comincia a sembrarmi ragionevole.\n[[g12]] presto,\nGiada",
    "gaps": [
     {
@@ -122,7 +124,7 @@
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+   "promptHelp": "Ergänze den Text: Setze die Verben in Klammern in die richtige Form; wo kein Verb steht, fehlt eine Präposition (einfach oder mit Artikel verschmolzen)."
   }
  ]
 }

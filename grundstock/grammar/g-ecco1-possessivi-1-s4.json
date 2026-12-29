@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 3,
+ "estimatedMinutes": 12,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -52,7 +52,7 @@
    "explanation": "Controlla: (1) **Contenuto:** almeno sei cose della tua camera. (2) **Possessivi:** con l’articolo (il mio letto, le mie piante); con i nomi di famiglia al singolare senza articolo (mio fratello). (3) **Lingua:** il possessivo si accorda con la cosa (la sua camera, i suoi giochi).",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deinem Zimmer. (2) **Possessiv:** mit Artikel (il mio letto, le mie piante); bei Familienmitgliedern im Singular ohne Artikel (mio fratello). (3) **Sprache:** Das Possessiv richtet sich nach der Sache (la sua camera, i suoi giochi).",
    "type": "open_answer",
-   "modelAnswer": "La mia camera è piccola, ma mi piace. Sul mio letto ci sono i miei cuscini colorati. La mia scrivania è vicino alla finestra: lì ci sono i miei libri e il mio computer. Le mie piante sono sulla finestra. Mio fratello ha la sua camera, ma i suoi giochi sono spesso nella mia!",
+   "modelAnswer": "La mia camera è piccola, ma mi piace. Sul mio letto ci sono i miei cuscini colorati. La mia scrivania è vicino alla finestra: lì ci sono i miei libri e il mio computer. Le mie piante sono sullo scaffale. Mio fratello ha la sua camera, ma i suoi giochi sono spesso nella mia!",
    "lines": 5
   }
  ],

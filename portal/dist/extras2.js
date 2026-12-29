@@ -225,6 +225,7 @@ function quellenSeite() {
   $('main').innerHTML = `<div class="page-title place-head"><h1>Hilfe</h1><p>Worauf sich daje stützt: Lehrplan und Forschung. ${n} Quellen, Stand ${Q.stand}.</p></div>
   <div class="tseg" role="group" aria-label="Bereich wählen"><button data-tip-view="hoeren" aria-pressed="false">Hören</button><button data-tip-view="wortschatz" aria-pressed="false">Wortschatz</button><button data-tip-view="quellen" aria-pressed="true">Quellen</button></div>
   <section class="qv-intro glass"><h2>So liest du das Verzeichnis</h2><p>Bei jeder Quelle steht, was sie sagt, was daje daraus macht, wo es steht und wie genau es geprüft ist.</p><p>Die meisten Studien liefen mit Studierenden, keine mit Italienisch als dritter Fremdsprache. Die Übungen sind deshalb begründet, aber nicht bewiesen. Wo der Beleg nur indirekt ist, steht in der App „Experimentell“.</p></section>
+  <section class="qv-plan glass"><div><h2>Nach dem Lehrplan geordnet</h2><p>Jeder Punkt des LehrplanPLUS mit den passenden Übungen, Lernjahr für Lernjahr.</p></div><button class="button secondary" data-lp-sicht="plan">Zur Lehrplanansicht</button></section>
   ${Q.gruppen.map((g, i) => `<section class="qv-gruppe"><h2>${esc(g.t)} <small>${g.q.length}</small></h2><div class="qv-liste glass">${g.q.map(karte).join('')}</div></section>`).join('')}
   <p class="small muted tfoot">Quellen zu Texten, Bildern und Aufnahmen stehen direkt bei der jeweiligen Übung. Lizenzen der Schriften und Bausteine: <button class="quiet" data-nav="quellen">Rechtliches</button></p>`;
 }

@@ -699,7 +699,7 @@ function teacherHome(list, p) {
       <article class="tdc tdc-material"><header><span class="tdc-ico">${icon('grammatik')}</span><div><h2>Material</h2><small>mit Lösungen und Druckfassung</small></div></header>
         <div class="tdc-body">${lernSwitch()}
 </div>
-        <div class="tdc-chips"><button class="chip" data-nav="grammatik">Grammatik</button><button class="chip" data-nav="vokabeln">Wortschatz</button><button class="chip" data-nav="hoeren">Hörverstehen</button><button class="chip" data-nav="verben">Verben</button><button class="chip" data-nav="wuerfeln">Neu würfeln</button></div></article>
+        <div class="tdc-chips"><button class="chip" data-nav="grammatik">Grammatik</button><button class="chip" data-lp-sicht="plan">Lehrplan</button><button class="chip" data-nav="vokabeln">Wortschatz</button><button class="chip" data-nav="hoeren">Hörverstehen</button><button class="chip" data-nav="verben">Verben</button><button class="chip" data-nav="wuerfeln">Neu würfeln</button></div></article>
       ${/* Build 36 (F6): ohne Konto ist die Klassensitzung (noch) nicht nutzbar – eine Zeile statt der größten Karte */ user ? '' : `<div class="tdc-live tdc-zeile"><span class="tdc-ico">${icon('klassen')}</span><p><b>Klassensitzungen</b> <span class="muted">mit Übersicht, wer woran arbeitet: kostenloses Konto und Freischaltung nötig.</span></p><button class="quiet" data-acc-open>Anmelden oder registrieren</button><details class="tdc-mehr"><summary>Mehr dazu</summary><p class="muted small">Klassensitzungen schaltet die Redaktion nach der Registrierung von Hand frei; das kann dauern (keine feste Frist). Für heute geht „Mit Klasse teilen“ ohne Anmeldung, nur ohne Übersicht.</p><p class="small"><button type="button" class="quiet kl-schule-link" data-kl-schule>Für Schulleitung und Datenschutz</button></p></details></div>`}
     </div>
   </section>`;
@@ -2448,7 +2448,7 @@ function ruleHTML(text, lang) {
         return `<div class="rule-scroll" tabindex="0"><table class="${cls}">${thead}<tbody>${body.map((r, ri) => `<tr${(boldHead || wordHead) && ri === 0 ? ' class="rt-headrow"' : ''}${srHead && ri === 0 ? ' aria-hidden="true"' : ''}>${r.map(corner && ri > 0 ? rowTd : td).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
       if (lines.every(l => /^\s*- /.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('')}</ul>`;
-      return `<p>${lines.map(inline).join('<br>')}</p>`;
+      return `<p>${lines.map(inline).join('</p><p class="rl">')}</p>`;
     })
     .join('');
 }
@@ -2710,7 +2710,7 @@ function renderListening(preview = false) {
     ${preview ? '<div class="draftbar"><b>Entwurf</b><span>Lokaler Redaktionsentwurf, nicht freigegeben.</span></div>' : ''}
     <header class="lesson-head">
       <div>
-        <div class="lesson-chips">${x.language === 'it' ? '' : `<span class="chip-solid">${esc(portalLang(x.language))}</span>`}${levelPill(x.level)}${gram ? `<span class="chip-plain gr-level gr-${x.grammar.difficulty}">${GRAMMAR_LEVELS[x.grammar.difficulty]}</span>${cils ? `<span class="chip-plain">${esc(x.catalog.textbook.unit || 'CILS')}</span>` : x.catalog?.textbook?.series ? ((t) => `<span class="chip-plain" title="${esc(t)}">${esc(t)}</span>`)((isCourseSeries(x.catalog.textbook.series) && ANNO_NAMES[x.catalog.textbook.volume] ? ANNO_NAMES[x.catalog.textbook.volume] : x.catalog.textbook.series + ' ' + (x.catalog.textbook.volume || '')) + ' · ' + (x.catalog.textbook.unit || '')) : ''}` : `<span class="chip-plain">${MEDIA_LABELS[mediaKind(x)]}</span>`}</div>
+        <div class="lesson-chips">${x.language === 'it' ? '' : `<span class="chip-solid">${esc(portalLang(x.language))}</span>`}${levelPill(x.level)}${gram ? `<span class="chip-plain gr-level gr-${x.grammar.difficulty}">${GRAMMAR_LEVELS[x.grammar.difficulty]}</span>${cils ? `<span class="chip-plain">${esc(x.catalog.textbook.unit || 'CILS')}</span>` : x.catalog?.textbook?.series ? ((t) => `<span class="chip-plain chip-ort" title="${esc(t)}">${esc(t)}</span>`)((isCourseSeries(x.catalog.textbook.series) && ANNO_NAMES[x.catalog.textbook.volume] ? ANNO_NAMES[x.catalog.textbook.volume] : x.catalog.textbook.series + ' ' + (x.catalog.textbook.volume || '')) + ' · ' + (x.catalog.textbook.unit || '').replace(/^(Lehrplan|Extra) · /, '')) : ''}` : `<span class="chip-plain">${MEDIA_LABELS[mediaKind(x)]}</span>`}</div>
         <h1 lang="${esc(x.language)}">${titelAmbito(plainRich(x.title))}</h1>
         ${gram && /·\s*livello (facile|medio|difficile)\.?$/.test(x.description || '') ? '' : `<p>${esc(plainRich(visibleText(x.description)))}</p>`}
       </div>

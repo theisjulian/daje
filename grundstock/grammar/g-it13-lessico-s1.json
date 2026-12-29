@@ -51,7 +51,7 @@
    "explanation": "secondo l’autore (laut) · il testo tratta di … · a mio avviso · essere d’accordo con · avere senso · la maggioranza · frequentare una scuola · interessarsi di · conoscere un luogo o una persona, sapere un fatto.",
    "explanationHelp": "secondo l’autore = laut dem Autor · il testo tratta di = der Text handelt von · a mio avviso · einverstanden mit = d’accordo con · Sinn machen/ergeben = avere senso · Mehrheit = la maggioranza · eine Schule besuchen = frequentare · sich interessieren für = interessarsi di · kennen = conoscere, wissen = sapere.",
    "type": "error_correction",
-   "text": "[[g1]] l’autore, i giovani leggono sempre meno.\nIl testo [[g2]] della vita degli immigrati italiani in Germania.\nL’articolo tratta [[g3]] problema della disoccupazione giovanile.\n[[g4]] mio avviso, l’autrice ha ragione.\nSono d’accordo [[g5]] l’autrice su questo punto.\nQuesto argomento non [[g6]] senso.\nLa [[g7]] dei giovani usa i social ogni giorno.\nDopo le elementari ho [[g8]] il liceo fino alla maturità.\nMi interesso molto [[g9]] politica.\n[[g10]] bene questa città, perché ci ho vissuto due anni.",
+   "text": "[[g1]] l’autore, i giovani leggono sempre meno.\nIl testo [[g2]] della vita degli immigrati italiani in Germania.\nL’articolo tratta [[g3]] problema della disoccupazione giovanile.\n[[g4]] mio avviso, l’autrice ha ragione.\nSono d’accordo [[g5]] l’autrice su questo punto.\nQuesta affermazione non [[g6]] senso.\nLa [[g7]] dei giovani usa i social ogni giorno.\nDopo le medie ho [[g8]] il liceo fino alla maturità.\nMi interesso molto [[g9]] politica.\n[[g10]] bene questa città, perché ci ho vissuto due anni.",
    "errors": [
     {
      "id": "g1",

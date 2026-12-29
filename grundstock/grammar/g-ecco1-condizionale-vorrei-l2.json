@@ -50,7 +50,7 @@
    "prompt": "Scegli la forma giusta.",
    "promptHelp": "Wähle die richtige Form.",
    "type": "gap_choice",
-   "text": "Io [[g1]] un cappuccino.\nSignora, che cosa [[g2]]?\nNoi [[g3]] due cornetti.\nLuca, [[g4]] una spremuta?\nRagazzi, [[g5]] qualcosa da bere?\nI miei amici [[g6]] un tavolo fuori.\nScusi, [[g7]] portare il conto?\nMamma, [[g8]] darmi due euro?",
+   "text": "Io [[g1]] un cappuccino.\nSignora, che cosa [[g2]]?\nNoi [[g3]] due cornetti.\nLuca, [[g4]] una spremuta?\nRagazzi, [[g5]] qualcosa da bere?\nI miei amici [[g6]] un tavolo fuori.\nScusi, [[g7]] portarci il conto?\nMamma, [[g8]] darmi due euro?",
    "gaps": [
     {
      "id": "g1",

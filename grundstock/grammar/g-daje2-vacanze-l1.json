@@ -1,0 +1,241 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje2-vacanze-l1",
+ "title": "Che vacanza vuoi?",
+ "language": "it",
+ "level": "A2",
+ "description": "Vacanze in Italia: mare, natura, arte · Che vacanza vuoi? · livello facile.",
+ "topics": [
+  "Vacanze in Italia: mare, natura, arte",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Turismo in Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 27. Dezember 2026, Version 153995396: https://it.wikipedia.org/w/index.php?title=Turismo_in_Italia&oldid=153995396, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Turismo_in_Italia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“, „Turismo artistico-culturale“, „balneare“, „invernale“, „naturalistico“ und „UNESCO“, gekürzt; Zahlen gerundet (87.897.260 → quasi 88 milioni; 53,2 % → più della metà). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Turismo_in_Italia&oldid=153995396",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Turismo_in_Italia&oldid=153995396",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Turismo in Italia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-27"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Campeggio“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 22. Juli 2026, Version 151739113: https://it.wikipedia.org/w/index.php?title=Campeggio&oldid=151739113, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Campeggio&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „Aree adibite a campeggio“, gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Campeggio&oldid=151739113",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Campeggio&oldid=151739113",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Campeggio",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-07-22"
+   }
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "vacanze"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Italien als Urlaubsland (Meer, Natur, Kunststädte, agriturismo, campeggio); formelle Anfrage"
+ },
+ "grammar": {
+  "topic": "daje2-vacanze",
+  "topicTitle": "Vacanze in Italia: mare, natura, arte",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 71,
+  "rule": "**Parlare di vacanze**\n**Dove?** _**al** mare, **in** montagna, **in** campagna, **in** campeggio, **in** agriturismo, **in** albergo, **in** una città d’arte_\n**Desideri e richieste gentili (condizionale presente):**\n| io | mangerei, dormirei |\n| noi | mangeremmo, dormiremmo |\n| loro | mangerebbero, dormirebbero |\n**Una richiesta formale (Lei):** _Gentile signora …, · Le scrivo perché … · **Sarebbe** possibile …? · **Potrebbe** dirmi …? · La ringrazio. · Cordiali saluti_",
+  "ruleHelp": "**Über den Urlaub sprechen**\n**Wo?** _al mare_ (am Meer), _in montagna_ (in den Bergen), _in campagna_ (auf dem Land), _in campeggio_, _in agriturismo_, _in albergo_, _in una città d’arte_.\n**Wünsche und höfliche Bitten** stehen im **condizionale presente**: _mangerei, mangeremmo, mangerebbero_.\n**Formelle Anfrage (Sie-Form):** _Gentile signora …_ (Sehr geehrte Frau …), _Le scrivo perché …_ (Ich schreibe Ihnen, weil …), _Sarebbe possibile …?_ (Wäre es möglich …?), _Potrebbe dirmi …?_ (Könnten Sie mir sagen …?), _La ringrazio_ (Ich danke Ihnen), _Cordiali saluti_ (Mit freundlichen Grüßen)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Che cosa cercano queste persone? Abbina ogni desiderio alla vacanza giusta.",
+   "promptHelp": "Was suchen diese Personen? Ordne jedem Wunsch den passenden Urlaub zu.",
+   "explanation": "Le informazioni sono nel testo: Dolomiti = sciare, campeggio = spendere meno, coste = spiagge, Roma e Firenze = arte.",
+   "explanationHelp": "Die Hinweise stehen im Text: Dolomiten = Ski fahren, Campingplatz = weniger ausgeben, Küste = Strände, Rom und Florenz = Kunst.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "Voglio nuotare e stare in spiaggia.",
+     "right": "una settimana sulla costa"
+    },
+    {
+     "id": "p2",
+     "left": "Mi interessano la storia e i musei.",
+     "right": "qualche giorno a Firenze o a Roma"
+    },
+    {
+     "id": "p3",
+     "left": "In inverno voglio sciare.",
+     "right": "un viaggio sulle Dolomiti"
+    },
+    {
+     "id": "p4",
+     "left": "Vorrei dormire in tenda e non spendere molto.",
+     "right": "una vacanza in campeggio"
+    }
+   ],
+   "distractors": [
+    "un corso di cucina a Torino"
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Il «Grand Tour» esiste solo da pochi anni.",
+   "evidence": "Già nel Settecento famiglie nobili dal nord dell’Europa",
+   "promptHelp": "Richtig oder falsch? Die „Grand Tour“ gibt es erst seit wenigen Jahren.",
+   "explanation": "Falso. Il «Grand Tour» c’era già nel Settecento, cioè nel diciottesimo secolo.",
+   "explanationHelp": "Falsch. Die „Grand Tour“ gab es schon im 18. Jahrhundert.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q3",
+   "prompt": "Nel 2025 i turisti hanno passato in località di mare più della metà delle notti.",
+   "evidence": "Nel 2025 i turisti hanno passato più della metà delle notti in località di mare.",
+   "promptHelp": "Richtig oder falsch? 2025 verbrachten die Touristen mehr als die Hälfte der Nächte in Badeorten.",
+   "explanation": "Vero. Il mare è molto importante per il turismo in Italia.",
+   "explanationHelp": "Richtig. Das Meer ist für den Tourismus in Italien sehr wichtig.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q4",
+   "prompt": "In che cosa l’Italia è prima nel mondo?",
+   "evidence": "L’Italia è il paese con più siti nella lista del Patrimonio dell’umanità dell’UNESCO",
+   "promptHelp": "Worin liegt Italien weltweit auf Platz eins?",
+   "explanation": "I siti italiani nella lista sono 61.",
+   "explanationHelp": "61 italienische Stätten stehen auf der Liste.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Nel numero di campeggi."
+    },
+    {
+     "id": "o2",
+     "text": "Nel numero di chilometri di costa."
+    },
+    {
+     "id": "o3",
+     "text": "Nel numero di siti UNESCO."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q5",
+   "prompt": "Che cosa significano le stelle di un campeggio?",
+   "evidence": "più stelle significa più servizi",
+   "promptHelp": "Was bedeuten die Sterne eines Campingplatzes?",
+   "explanation": "È come per gli alberghi: con più stelle ci sono più servizi.",
+   "explanationHelp": "Wie bei Hotels: mehr Sterne, mehr Ausstattung.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Quanti anni ha il campeggio."
+    },
+    {
+     "id": "o2",
+     "text": "Quanti servizi offre il campeggio."
+    },
+    {
+     "id": "o3",
+     "text": "Quanto è lontano il mare."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q6",
+   "prompt": "In vacanza dove si fanno queste cose? Metti le parole al posto giusto.",
+   "promptHelp": "Wo macht man das im Urlaub? Ordne die Wörter richtig ein.",
+   "explanation": "La spiaggia e il porto sono al mare, il museo e il centro storico in città, la tenda e la roulotte in campeggio.",
+   "explanationHelp": "Strand und Hafen gehören ans Meer, Museum und Altstadt in die Stadt, Zelt und Wohnwagen auf den Campingplatz.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "mare",
+     "label": "al mare"
+    },
+    {
+     "id": "citta",
+     "label": "in una città d’arte"
+    },
+    {
+     "id": "camp",
+     "label": "in campeggio"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "visitare un museo",
+     "category": "citta"
+    },
+    {
+     "id": "i2",
+     "text": "montare la tenda",
+     "category": "camp"
+    },
+    {
+     "id": "i3",
+     "text": "fare il bagno",
+     "category": "mare"
+    },
+    {
+     "id": "i4",
+     "text": "dormire in roulotte",
+     "category": "camp"
+    },
+    {
+     "id": "i5",
+     "text": "prendere il sole in spiaggia",
+     "category": "mare"
+    },
+    {
+     "id": "i6",
+     "text": "fotografare una chiesa del Rinascimento",
+     "category": "citta"
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Vacanze in Italia (da Wikipedia, adattato)",
+  "text": "L’Italia è uno dei paesi più visitati del mondo. Nel 2025 ci sono stati quasi 88 milioni di arrivi di turisti da altri paesi. Ma che tipo di vacanza si può fare in Italia?\n\n**Il mare.** Con le isole, le coste italiane sono lunghe almeno 8000 chilometri. Ci sono spiagge, alberghi, ristoranti e piccoli porti, ma anche centri storici da visitare. Nel 2025 i turisti hanno passato più della metà delle notti in località di mare.\n\n**L’arte.** L’Italia è il paese con più siti nella lista del Patrimonio dell’umanità dell’UNESCO: sono 61. Già nel Settecento famiglie nobili dal nord dell’Europa, soprattutto dalla Germania e dall’Inghilterra, facevano un lungo viaggio in Italia, il «Grand Tour». Visitavano città come Venezia, Firenze e Roma. Anche oggi Roma è molto amata: nel 2025 è stata la città italiana con più notti di turisti.\n\n**La natura.** In Italia ci sono molti parchi naturali, in montagna e al mare. In inverno molte persone vanno a sciare, per esempio sulle Dolomiti o in Valle d’Aosta.\n\n**Il campeggio.** Chi vuole spendere meno può andare in campeggio. Lì si dorme in tenda, in roulotte, in camper o in una casa mobile. Molti campeggi sono vicino al mare e in estate sono pieni. Anche i campeggi, come gli alberghi, hanno le stelle: più stelle significa più servizi.\n\n**Parole utili:** l’arrivo = die Ankunft · la costa = die Küste · la spiaggia = der Strand · il porto = der Hafen · la località di mare = der Badeort · il sito = die Stätte · il Patrimonio dell’umanità = das Welterbe · nobile = adelig · sciare = Ski fahren · il campeggio = der Campingplatz, das Zelten · la tenda = das Zelt · la roulotte = der Wohnwagen · il camper = das Wohnmobil · la casa mobile = das Mobilheim · i servizi = die Angebote, die Ausstattung"
+ },
+ "reviewStatus": "unchecked",
+ "teacherNotes": {
+  "warmup": [
+   "Mare, montagna, città d’arte oder campagna: Wohin würdest du fahren? Begründe kurz auf Italienisch.",
+   "Was braucht man für einen Urlaub im Zelt, was für einen Städteurlaub? Nenne je drei Dinge auf Italienisch."
+  ]
+ }
+}

@@ -40,7 +40,8 @@
   "topicTitle": "Passato prossimo e imperfetto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1192
+  "order": 1192,
+  "kern": false
  },
  "questions": [
   {

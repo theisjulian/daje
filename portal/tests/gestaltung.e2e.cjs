@@ -212,7 +212,7 @@ async function step(name, fn) {
       }, v);
       assert.deepEqual(h, ['34px', '700'], 'h1 in ' + v);
     }
-    const h2 = await p.evaluate(() => (nav('grammatik'), getComputedStyle(document.querySelector('#main .sec-head h2')).fontSize));
+    const h2 = await p.evaluate(() => (nav('start'), getComputedStyle(document.querySelector('#main .sec-head h2')).fontSize));
     assert.equal(h2, '22px');
     const tab = await p.evaluate(() => getComputedStyle(document.querySelector('.tabbar .nav-label')).fontSize);
     assert.equal(tab, '11px');
@@ -723,6 +723,11 @@ async function step(name, fn) {
   await step('Layout B11: Laptop/1920 – Textmaß begrenzt, Korrigieren-Leiste rechts mit Kürzeln, Ziffern wählen, Spalte unter der Kopfzeile (AL-13/17)', async () => {
     for (const [w, h] of [[1440, 900], [1920, 1080]]) {
       const { ctx, page } = await open({ viewport: { width: w, height: h } });
+      // Seit Build 57 hat jedes Thema einen Merkkasten; hier ohne, um die einspaltige Übung zu prüfen
+      await page.evaluate(id => {
+        const topic = contentList('grammar').find(x => x.id === id).grammar.topic;
+        contentList('grammar').filter(x => x.grammar.topic === topic).forEach(x => (delete x.grammar.rule, delete x.grammar.ruleHelp));
+      }, SOLO);
       await oeffne(page, SOLO);
       const r = await page.evaluate(() => {
         const q = document.querySelector('#listening-form fieldset.q').getBoundingClientRect();

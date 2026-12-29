@@ -1,0 +1,184 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-coesione-m1",
+ "title": "In treno a Lecce",
+ "language": "it",
+ "level": "B1",
+ "description": "Coesione, connettivi e segnali discorsivi · In treno a Lecce · livello medio.",
+ "topics": [
+  "Coesione, connettivi e segnali discorsivi",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quarto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It11 1.2"
+ },
+ "grammar": {
+  "topic": "it11-coesione",
+  "topicTitle": "Coesione, connettivi e segnali discorsivi",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 42,
+  "rule": "I **connettivi** collegano le frasi e mostrano il rapporto tra le idee.\n| **funzione** | **+ indicativo** | **+ congiuntivo** |\n| aggiunta | inoltre, anche, non solo … ma anche | – |\n| contrasto | ma, però, tuttavia, invece, mentre | – |\n| causa | perché, poiché, siccome, dato che | – |\n| conseguenza | quindi, perciò, di conseguenza, così | – |\n| concessione | anche se | benché, sebbene, nonostante |\n| scopo | – | affinché, perché |\n| tempo | quando, mentre, appena, dopo che, finché | prima che |\n| condizione | se (ipotesi reale) | purché, a patto che |\n**Attenzione**\n- **perché** + indicativo = causa: _Ti aiuto **perché sei** mio amico._ · **perché** + congiuntivo = scopo: _Ti aiuto **perché** tu **possa** finire._\n- **anche se** e **benché** hanno lo stesso significato, ma un modo diverso: _**Anche se è** tardi, resto. **Benché sia** tardi, resto._\n- **siccome** sta di solito all’inizio: _**Siccome** è tardi, vado._\n- Stesso soggetto? Di solito **per** e **prima di** + infinito: _Esco presto **per** arrivare puntuale._",
+  "ruleHelp": "**Konnektoren** zeigen, wie zwei Gedanken zusammenhängen.\nZusatz: _inoltre_ (außerdem) · Gegensatz: _però, tuttavia_ (jedoch), _invece_ (dagegen), _mentre_ (während) · Grund: _poiché, siccome, dato che_ (da, weil) · Folge: _quindi, perciò, di conseguenza_ (also, deshalb, folglich) · Einräumung: _anche se, benché, sebbene, nonostante_ (obwohl) · Zweck: _affinché, perché_ (damit) · Zeit: _appena_ (sobald), _dopo che_ (nachdem), _finché_ (solange), _prima che_ (bevor) · Bedingung: _purché, a patto che_ (vorausgesetzt, dass).\n**Congiuntivo** steht nach benché, sebbene, nonostante, affinché, prima che, purché, a patto che. **Anche se** (obwohl) steht mit dem **Indikativ**.\n**perché** heißt mit Indikativ „weil“, mit congiuntivo „damit“. **siccome** steht meist am Satzanfang.\nGleiches Subjekt in beiden Sätzen: meist _per_ / _prima di_ + Infinitiv (um … zu / bevor)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Matteo scrive a Irene, che era assente. Scegli il connettivo giusto. Guarda anche il modo del verbo!",
+   "promptHelp": "Matteo schreibt Irene, die gefehlt hat. Wähle den passenden Konnektor. Achte auch auf den Modus des Verbs!",
+   "explanation": "Il modo del verbo aiuta: anche se dura (indicativo), ma nonostante non ami, affinché possa, prima che sia (congiuntivo). Quindi introduce la conseguenza.",
+   "explanationHelp": "Der Modus hilft: anche se dura (Indikativ), aber nonostante non ami, affinché possa, prima che sia (congiuntivo). quindi leitet die Folge ein.",
+   "type": "gap_choice",
+   "text": "Cara Irene,\nl’assemblea di ieri è stata lunga, [[g1]] alla fine abbiamo deciso: andiamo a Lecce in treno!\n[[g2]] il viaggio dura molte ore, quasi tutti hanno votato a favore. Solo Luca, [[g3]], voleva prendere l’aereo.\n[[g4]] i gruppi pagano meno, risparmiamo anche un po’ di soldi.\nLa prof vuole i documenti entro venerdì [[g5]] la segreteria possa prenotare in tempo.\nMancano ancora tre iscrizioni, [[g6]] non conosciamo il prezzo definitivo.\n[[g7]] Paolo non ami i viaggi lunghi, ha già preparato lo zaino.\nE tu? Parla con i tuoi [[g8]] sia troppo tardi!\nUn abbraccio, Matteo",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "perché",
+      "ma",
+      "siccome"
+     ],
+     "answer": "ma"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "Anche se",
+      "Sebbene",
+      "Affinché"
+     ],
+     "answer": "Anche se"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "inoltre",
+      "perciò",
+      "invece"
+     ],
+     "answer": "invece"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "Benché",
+      "Dato che",
+      "Perciò"
+     ],
+     "answer": "Dato che"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "anche se",
+      "perciò",
+      "affinché"
+     ],
+     "answer": "affinché"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "quindi",
+      "nonostante",
+      "affinché"
+     ],
+     "answer": "quindi"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "Anche se",
+      "Siccome",
+      "Nonostante"
+     ],
+     "answer": "Nonostante"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "dopo che",
+      "prima che",
+      "appena"
+     ],
+     "answer": "prima che"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Indicativo o congiuntivo? Completa con il verbo al presente.",
+   "promptHelp": "Indikativ oder congiuntivo? Ergänze das Verb im Präsens.",
+   "explanation": "Congiuntivo dopo sebbene, prima che, a patto che e dopo perché = scopo (perché tu capisca). Indicativo dopo anche se, siccome e perché = causa (perché ho la febbre).",
+   "explanationHelp": "Congiuntivo nach sebbene, prima che, a patto che und nach perché = „damit“ (perché tu capisca). Indikativ nach anche se, siccome und perché = „weil“ (perché ho la febbre).",
+   "type": "gap_fill",
+   "text": "Sebbene oggi (essere) [[g1]] domenica, la biblioteca è aperta.\nAnche se oggi (essere) [[g2]] festa, devo studiare.\nOggi non vengo in piscina perché (avere, io) [[g3]] la febbre.\nTe lo spiego di nuovo perché tu lo (capire) [[g4]] bene.\nTorniamo a casa prima che (cominciare) [[g5]] a piovere.\nSiccome Giulia non (rispondere) [[g6]] al telefono, le scrivo un messaggio.\nPotete usare la palestra a patto che qualcuno la (chiudere) [[g7]] alla fine.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "sia"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "è"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "ho"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "capisca"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "cominci"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "risponde"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "chiuda"
+     ]
+    }
+   ]
+  }
+ ]
+}

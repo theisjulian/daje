@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 9,
+ "estimatedMinutes": 15,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -112,7 +112,7 @@
    "prompt": "Scrivi cinque frasi su una città o un viaggio: che cosa ti è piaciuto, che cosa no? Usa quello che, ciò che e tutto quello che.",
    "promptHelp": "Schreibe fünf Sätze über eine Stadt oder eine Reise: Was hat dir gefallen, was nicht? Verwende quello che, ciò che und tutto quello che.",
    "type": "open_answer",
-   "modelAnswer": "Quello che mi è piaciuto di più a Roma è il Colosseo. Ciò che non mi è piaciuto è il traffico. Tutto quello che abbiamo mangiato era buonissimo. Non ho capito tutto quello che ha detto la guida, ma quello che ho visto era bellissimo.",
+   "modelAnswer": "Quello che mi è piaciuto di più a Roma è il Colosseo. Ciò che non mi è piaciuto è il traffico. Tutto quello che abbiamo mangiato era buonissimo. Non ho capito tutto quello che ha detto la guida. Ma quello che ho visto era bellissimo!",
    "lines": 6
   }
  ]

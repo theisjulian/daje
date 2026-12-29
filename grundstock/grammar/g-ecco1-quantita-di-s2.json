@@ -52,7 +52,7 @@
    "explanation": "un po’ di, un pizzico di, uno spicchio d’aglio.",
    "explanationHelp": "un po’ di, un pizzico di, uno spicchio d’aglio.",
    "type": "gap_fill",
-   "text": "Per quattro persone ci vogliono:\notto fette [[g1]] pane,\nmezzo [[g2]] di pomodori maturi,\nun mazzo [[g3]] basilico,\ndue spicchi [[g4]] aglio,\nun po’ [[g5]] olio d’oliva\ne un pizzico [[g6]] sale.\nPer finire, una foglia [[g7]] basilico su ogni fetta.\nPrima tagliamo i pomodori, poi mettiamo tutto sulle fette [[g8]] pane.",
+   "text": "Per quattro persone ci vogliono:\notto fette [[g1]] pane,\nmezzo [[g2]] di pomodori maturi,\nun mazzo [[g3]] basilico,\ndue spicchi [[g4]] aglio,\nun po’ [[g5]] olio d’oliva\ne un pizzico [[g6]] sale.\nPrima tagliamo i pomodori, poi mettiamo tutto sulle fette [[g7]] pane.\nPer finire, una foglia [[g8]] basilico su ogni fetta.",
    "gaps": [
     {
      "id": "g1",

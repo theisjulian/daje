@@ -52,7 +52,7 @@
    "explanation": "Dopo pensavo che, credevo che, era strano che, avevo paura che, magari, come se: congiuntivo, non indicativo o condizionale.",
    "explanationHelp": "Nach diesen Ausdrücken steht der congiuntivo, nicht Indikativ oder Konditional.",
    "type": "error_correction",
-   "text": "Pensavo che Marta [[g1]] già tornata dal campo di lavoro.\nCredevamo che i ragazzi [[g2]] partiti il giorno prima.\nMagari [[g3]] ascoltato i tuoi consigli!\nMi guardava come se [[g4]] detto una cosa strana.\nEra strano che le ragazze non fossero [[g5]] alla riunione.\nNon pensavo che tu [[g6]] già letto il mio articolo.\nAvevo paura che voi vi [[g7]] dimenticati di me.\nTeneva la scopa in mano come se non ne [[g8]] mai vista una.",
+   "text": "Pensavo che Marta [[g1]] già tornata dal campo di volontariato.\nCredevamo che i ragazzi [[g2]] partiti il giorno prima.\nMagari [[g3]] ascoltato i tuoi consigli!\nMi guardava come se [[g4]] detto una cosa strana.\nEra strano che le ragazze non fossero [[g5]] alla riunione.\nNon pensavo che tu [[g6]] già letto il mio articolo.\nAvevo paura che voi vi [[g7]] dimenticati di me.\nTeneva la scopa in mano come se non ne [[g8]] mai vista una.",
    "errors": [
     {
      "id": "g1",

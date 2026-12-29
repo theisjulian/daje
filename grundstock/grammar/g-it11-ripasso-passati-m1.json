@@ -1,0 +1,195 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-ripasso-passati-m1",
+ "title": "Il treno sbagliato",
+ "language": "it",
+ "level": "B1",
+ "description": "Ripasso: i tempi del passato nel racconto · Il treno sbagliato · livello medio.",
+ "topics": [
+  "Ripasso: i tempi del passato nel racconto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 20,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9/10"
+  },
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: passato prossimo, imperfetto, trapassato prossimo im Text (Stoff It9/It10)"
+ },
+ "grammar": {
+  "topic": "it11-ripasso-passati",
+  "topicTitle": "Ripasso: i tempi del passato nel racconto",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 9310,
+  "rule": "**Ogni tempo ha un compito nel racconto:**\n| imperfetto | sfondo: situazione, descrizione, abitudine | _**Pioveva** e la strada **era** vuota._ |\n| passato prossimo | azione conclusa: che cosa è successo? | _A un certo punto **è arrivato** un taxi._ |\n| trapassato prossimo | un fatto **ancora prima** | _**Avevo perso** l’ultimo autobus._ |\n| condizionale passato | futuro visto dal passato; desiderio non realizzato | _Ha detto che **sarebbe venuto**. **Avrei voluto** aspettare._ |\n**mentre** + imperfetto; durata chiusa (_per due ore_) + passato prossimo.\n**Ausiliare: essere** con i verbi riflessivi, molti verbi di movimento (_andare, uscire, salire, tornare_) e di cambiamento o stato (_nascere, diventare, rimanere, essere_); **avere** con l’oggetto diretto e con molti altri verbi (_camminare, dormire_).\n**Participio:** con essere concorda con il soggetto (_Marta è uscit**a**_); con avere resta in -o, ma concorda con lo, la, li, le (_**l’**ho incontrat**a**_).\nNei testi letterari c’è il **passato remoto** al posto del passato prossimo (_uscì_ = è uscito): basta riconoscerlo.",
+  "ruleHelp": "**Jede Zeit hat ihre Aufgabe:** **imperfetto** = Hintergrund, Beschreibung, Gewohnheit („wie war es?“); **passato prossimo** = abgeschlossene Handlung („was passierte dann?“); **trapassato prossimo** (_avevo / ero_ + Partizip) = war **vorher** schon geschehen (deutsch: „hatte / war …“); **condizionale passato** = Zukunft aus Sicht der Vergangenheit (_ha detto che sarebbe venuto_: er sagte, er würde kommen) oder unerfüllter Wunsch (_avrei voluto_: ich hätte gern …).\n_mentre_ + imperfetto; begrenzte Dauer (_per due ore_) + passato prossimo.\n**Hilfsverb:** _essere_ bei reflexiven Verben, vielen Verben der Bewegung und der Zustandsänderung; **anders als im Deutschen** auch bei _essere_ selbst (_sono stato_), aber _avere_ bei _ho camminato, ho nuotato_.\n**Partizip:** mit _essere_ an das Subjekt angleichen, mit _avere_ nur nach lo, la, li, le.\nDas **passato remoto** (_uscì_) in Erzähltexten musst du nur erkennen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_fill",
+   "prompt": "Fabio racconta una gita con l’amico Karim. Completa con passato prossimo, imperfetto o trapassato prossimo.",
+   "promptHelp": "Fabio erzählt von einem Ausflug mit seinem Freund Karim. Ergänze passato prossimo, imperfetto oder trapassato prossimo.",
+   "explanation": "Sfondo: faceva, c’era, eravamo, si vedevano, andava, conoscevamo. Azioni: siamo saliti, ha spiegato, siamo scesi, abbiamo fatto, abbiamo visto. Prima: «La sera prima … avevamo deciso», «avevamo sbagliato binario» (va bene anche «abbiamo sbagliato», come commento).",
+   "explanationHelp": "Hintergrund: imperfetto (faceva, c’era, eravamo, si vedevano, andava, conoscevamo). Handlungen: passato prossimo (siamo saliti, ha spiegato, siamo scesi, abbiamo fatto, abbiamo visto). Vorher: trapassato (avevamo deciso, avevamo sbagliato; auch abbiamo sbagliato ist möglich).",
+   "text": "Era luglio e a Firenze (fare) [[g1]] un caldo terribile. La sera prima io e Karim (decidere) [[g2]] di passare la giornata al mare, a Viareggio. In stazione (esserci) [[g3]] molta gente e noi (essere) [[g4]] in ritardo. Così (salire, noi) [[g5]] di corsa sul primo treno senza guardare bene il tabellone.\nDopo un po’ Karim ha guardato fuori: (vedersi) [[g6]] soltanto boschi e montagne. «Strano», ha detto. In quel momento è passato il controllore e ci (spiegare) [[g7]] che quel treno (andare) [[g8]] a Faenza, dall’altra parte dell’Appennino. Nella fretta (sbagliare, noi) [[g9]] binario!\n(scendere, noi) [[g10]] a Marradi, un paese tra le montagne che non (conoscere, noi) [[g11]]. Lì abbiamo mangiato benissimo e poi (fare) [[g12]] una passeggiata di due ore lungo il fiume. E il mare? Lo (vedere, noi) [[g13]] la settimana dopo, con il treno giusto.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "faceva"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "avevamo deciso"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "c’era"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "eravamo"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "siamo saliti"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "si vedevano"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "ha spiegato"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "andava"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "avevamo sbagliato",
+      "abbiamo sbagliato"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "Siamo scesi"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "conoscevamo"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "abbiamo fatto"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "abbiamo visto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "error_correction",
+   "prompt": "Anche Karim racconta la storia, ma con cinque errori nei verbi. Correggili.",
+   "promptHelp": "Auch Karim erzählt die Geschichte, aber mit fünf Fehlern bei den Verben. Korrigiere sie.",
+   "explanation": "«sono arrivato»: arrivare vuole essere. «dormiva ancora quando l’ho chiamato»: azione in corso, imperfetto. «ci siamo seduti»: con essere il participio concorda con noi. «erano salite»: concorda con le due signore. «ci hanno offerto»: un fatto unico, passato prossimo.",
+   "explanationHelp": "arrivare mit essere; dormiva = lief gerade, imperfetto; mit essere wird das Partizip angeglichen: seduti, salite; ein einmaliges Ereignis steht im passato prossimo: hanno offerto.",
+   "text": "Io quella mattina [[g1]] in stazione puntuale. Fabio, invece, [[g2]] ancora quando l’ho chiamato: ecco perché poi abbiamo dovuto correre!\nSul treno ci siamo [[g3]] vicino a due signore di Marradi. Loro [[g4]] prima di noi e ci guardavano con curiosità. Quando hanno sentito la nostra storia, hanno riso e subito dopo ci [[g5]] due panini. È stata una giornata bellissima.",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "ho arrivato",
+     "acceptedAnswers": [
+      "sono arrivato"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "ha dormito",
+     "acceptedAnswers": [
+      "dormiva"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "seduto",
+     "acceptedAnswers": [
+      "seduti"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "erano saliti",
+     "acceptedAnswers": [
+      "erano salite"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "offrivano",
+     "acceptedAnswers": [
+      "hanno offerto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "open_answer",
+   "prompt": "E tu? Racconta di una volta in cui hai sbagliato o perso qualcosa (un autobus, una strada, un appuntamento, le chiavi …). Scrivi 70–100 parole: descrivi la situazione, racconta che cosa è successo e che cosa era successo prima. La storia può essere inventata.",
+   "promptHelp": "Und du? Erzähle von einem Mal, als du etwas verwechselt, verpasst oder verloren hast (Bus, Weg, Termin, Schlüssel …). Schreib 70–100 Wörter: Beschreibe die Situation, erzähle, was passierte und was vorher geschehen war. Die Geschichte darf erfunden sein.",
+   "explanation": "Controlla: (1) situazione all’imperfetto; (2) fatti al passato prossimo, con l’ausiliare giusto; (3) almeno un trapassato prossimo; (4) parole per ordinare il racconto: _all’inizio, all’improvviso, poi, alla fine_.",
+   "explanationHelp": "Prüfe: Situation im imperfetto; Ereignisse im passato prossimo mit richtigem Hilfsverb; mindestens ein trapassato prossimo; Wörter, die die Erzählung ordnen (all’inizio, all’improvviso, poi, alla fine).",
+   "modelAnswer": "Era un venerdì di novembre, pioveva e io tornavo a casa dall’allenamento. Davanti alla porta ho cercato le chiavi, ma nello zaino non c’erano. I miei genitori erano al cinema e avevano spento i telefoni. All’inizio ho aspettato sulle scale, poi ho suonato alla vicina, la signora Conti. Lei mi ha fatto entrare e mi ha preparato una cioccolata calda. Alla fine sono tornati i miei: ridevano, perché avevano trovato le chiavi in frigorifero. Le avevo lasciate lì la mattina, vicino al latte!",
+   "lines": 10
+  }
+ ]
+}

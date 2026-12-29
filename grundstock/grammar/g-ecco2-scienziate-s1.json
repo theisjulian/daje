@@ -44,7 +44,7 @@
    }
   }
  ],
- "estimatedMinutes": 3,
+ "estimatedMinutes": 20,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -78,7 +78,7 @@
    "explanation": "Controlla: (1) **Lei:** tutte le domande con il «Lei» (è nata, ha studiato, Le piaceva, Suo). (2) **Tempi:** fatti con una data al passato prossimo, abitudini e descrizioni all’imperfetto. (3) **Fatti veri:** date e informazioni come nel testo. (4) **Finzione chiara:** sopra c’è «Intervista immaginata».",
    "explanationHelp": "Prüfe selbst: (1) **Lei:** alle Fragen in der Sie-Form. (2) **Zeiten:** Ereignisse mit Datum im passato prossimo, Gewohnheiten und Beschreibungen im imperfetto. (3) **Echte Fakten:** Daten und Informationen wie im Text. (4) **Klar erfunden:** Darüber steht „Intervista immaginata“.",
    "type": "open_answer",
-   "modelAnswer": "Intervista immaginata\n– Professoressa Hack, dove è nata? – Sono nata a Firenze nel 1922.\n– Da giovane che cosa Le piaceva fare? – Facevo molto sport: ero campionessa di salto in alto e in lungo.\n– Che cosa ha studiato? – Fisica. Mi sono laureata nel 1945.\n– Qual è stato il Suo lavoro più importante? – Dal 1964 al 1987 ho diretto l’Osservatorio astronomico di Trieste.\n– Lei crede agli UFO? – No! Ma penso che nell’universo esistano altre forme di vita, solo che sono troppo lontane.\n– Grazie, professoressa!",
+   "modelAnswer": "Intervista immaginata\n– Professoressa Hack, dove è nata? – Sono nata a Firenze nel 1922.\n– Da giovane che cosa Le piaceva fare? – Facevo molto sport: ero campionessa di salto in alto e in lungo.\n– Che cosa ha studiato? – Fisica. Mi sono laureata nel 1945.\n– Qual è stato il Suo lavoro più importante? – Dal 1964 al 1987 ho diretto l’Osservatorio astronomico di Trieste.\n– Lei crede agli UFO? – No! Secondo me nell’universo esistono altre forme di vita, ma sono troppo lontane.\n– Grazie mille per l’intervista, professoressa!",
    "lines": 10
   }
  ],

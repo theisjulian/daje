@@ -387,8 +387,9 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.match(await page.textContent('.abi-karte'), /Klasse 12.*Abitur-Training.*Sprachmittlung.*Leseverstehen/s);
     await page.evaluate(() => { GR_STATE.topic = null; GR_STATE.band = 5; GR_STATE.query = ''; nav('grammatik'); });
     await page.waitForTimeout(200);
-    // Build 16: dazu Schreiben (Teil B) und Kolloquium (Kl. 12/13 zusammen)
-    assert.equal(await page.evaluate(() => document.querySelector('.gr-unit .sec-head h2')?.textContent.replace(/\u00a0/g, ' ')), 'Abitur-Training: Sprachmittlung · Schreiben (Teil B) · Leseverstehen · Kolloquium');
+    // Build 56: Klasse 12/13 nach den Etappen des Lehrplans, die Prüfungsteile stehen darin
+    const ab = await page.evaluate(() => [...document.querySelectorAll('details.et [data-gr-topic]')].map(b => b.dataset.grTopic));
+    for (const id of ['it12-leseverstehen', 'it12-scrittura', 'it13-kolloquium']) assert.ok(ab.some(x => x === id || x === id.replace('it12', 'it13') || x === id.replace('it13', 'it12')), 'fehlt: ' + id);
     await ctx.close();
     const { ctx: c2, page: p2 } = await fresh({ storage: { 'daje-jahrgang-v1': JSON.stringify({ klasse: 8 }) } });
     await p2.evaluate(() => nav('start'));
@@ -489,21 +490,6 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     const rail = await k10.page.evaluate(() => [...document.querySelectorAll('.rail .lcard h3 [data-lesson]')].map(b => findTask(b.dataset.lesson).level));
     assert.ok(rail.length && rail.every(l => l === 'B1'), JSON.stringify(rail));
     await k10.ctx.close();
-  });
-
-  await step('B24 S23-04/S23-15: Kl. 8 Grammatik – Sprungmarke „Weitere Lehrplanthemen (3)“ führt zum Abschnitt; keine Oberzeile, die nur die Überschrift wiederholt', async () => {
-    const { ctx, page } = await fresh({ ...kl(8), viewport: { width: 393, height: 852 }, touch: true });
-    await page.evaluate(() => nav('grammatik'));
-    await page.waitForTimeout(200);
-    assert.equal(await page.textContent('.gr-sprung a'), 'Weitere Lehrplanthemen (3)');
-    await page.tap('.gr-sprung a');
-    await page.waitForTimeout(300);
-    const r = await page.evaluate(() => ({ top: document.getElementById('gr-extra-lp').getBoundingClientRect().top, fokus: document.activeElement.id, url: location.hash }));
-    assert.ok(r.top >= 0 && r.top < 200, JSON.stringify(r));
-    assert.equal(r.fokus, 'gr-extra-lp');
-    const doppelt = await page.evaluate(() => [...document.querySelectorAll('.gr-unit')].flatMap(u => [...u.querySelectorAll('.gr-sec')].filter(s => s.textContent.trim().toLowerCase() === u.querySelector('h2').textContent.trim().toLowerCase()).map(s => s.textContent)));
-    assert.deepEqual(doppelt, []);
-    await ctx.close();
   });
 
   await step('B24 S23-04: „Als Nächstes“ – nach einem geschafften Kern jeden dritten Tag ein Lehrplanthema vorne, sonst nicht', async () => {

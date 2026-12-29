@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 12,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -40,7 +40,9 @@
   "topicTitle": "Leggere, collegare e riformulare",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1092
+  "order": 1092,
+  "rule": "**Leggere:** leggi prima le domande, poi cerca nel testo la frase che risponde. Per «vero o falso» trova sempre la frase che lo dimostra.\n**Collegare:** per mettere in ordine un testo, cerca i legami tra le frasi:\n| tempo | _prima, poi, più tardi, il giorno dopo, alla fine_ |\n| pronomi | _Ho visto **Anna**. **Le** ho parlato._ (le = ad Anna) |\n| articoli | _C’era **un** cane. **Il** cane dormiva._ (prima un, poi il) |\n| causa, contrasto | _perché, quindi, però, invece_ |\n**Riformulare:** di’ la stessa cosa con altre parole:\n| sinonimo | _abitare → vivere_ |\n| contrario | _non è aperto → è chiuso_ |\n| verbo → nome | _arrivare → l’arrivo, informare → l’informazione_ |",
+  "ruleHelp": "**Lesen:** Lies zuerst die Fragen und such dann den Satz, der sie beantwortet. Bei „richtig oder falsch“ brauchst du immer eine Belegstelle.\n**Verbinden:** Wenn du einen Text ordnest, achte auf Zeitangaben (prima, poi, alla fine), Pronomen (auf wen beziehen sie sich?), Artikel (Neues mit **un/una**, schon Bekanntes mit **il/la**) und Konnektoren (perché, quindi, però, invece).\n**Umformulieren:** Sag dasselbe mit anderen Worten: Synonym, verneintes Gegenteil oder Nomen statt Verb (arrivare → l’arrivo, informare → l’informazione)."
  },
  "questions": [
   {

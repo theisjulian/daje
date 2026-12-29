@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -47,7 +47,7 @@
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Il giorno dopo Silvia telefona a Rocco. Completa il dialogo con i pronomi dati. Alcune parole si usano più volte. Due parole non servono.",
-   "text": "Silvia: Pronto, Rocco? Sono Silvia. Com’è andato il laboratorio ieri?\nRocco: Bene, grazie! I cartelloni [[g1]] ho trovati subito sul tavolo.\nSilvia: E la colla? [[g2]] usi anche oggi?\nRocco: No, oggi non serve: dopo la pausa [[g3]] rimetto nell’armadio.\nSilvia: Hai visto Emma?\nRocco: Sì, [[g4]]ho vista alle tre e [[g5]] ho detto dove lavora il suo gruppo.\nSilvia: Perfetto. E le forbici nuove?\nRocco: [[g6]] ho controllate prima della lezione: funzionano tutte.\nSilvia: I libri con le immagini grandi sono piaciuti?\nRocco: Moltissimo. [[g7]] ho portati al gruppo dei più piccoli e adesso [[g8]] leggono ogni giorno.\nSilvia: E la pianta? È ancora vicino alla finestra?\nRocco: Sì, tranquilla, non [[g9]]ho toccata.\nSilvia: Grazie. Domani [[g10]] chiamo prima delle due.\nRocco: Va bene, [[g11]] aspetto in sala.",
+   "text": "Silvia: Pronto, Rocco? Sono Silvia. Com’è andato il laboratorio ieri?\nRocco: Bene, grazie! I cartelloni [[g1]] ho trovati subito sul tavolo.\nSilvia: E la colla? [[g2]] usi anche oggi?\nRocco: No, oggi non serve: dopo la pausa [[g3]] rimetto nell’armadio.\nSilvia: Hai visto Emma?\nRocco: Sì, [[g4]]ho vista alle tre e [[g5]] ho detto dove lavora il suo gruppo.\nSilvia: Perfetto. E le forbici nuove?\nRocco: [[g6]] ho controllate prima della lezione: funzionano tutte.\nSilvia: I libri con le immagini grandi sono piaciuti?\nRocco: Moltissimo. [[g7]] ho portati al gruppo dei più piccoli e oggi [[g8]] vogliono di nuovo.\nSilvia: E la pianta? È ancora vicino alla finestra?\nRocco: Sì, tranquilla, non [[g9]]ho toccata.\nSilvia: Grazie. Domani passo alle due e [[g10]] aiuto.\nRocco: Va bene, [[g11]] aspetto in sala.",
    "gaps": [
     {
      "id": "g1",

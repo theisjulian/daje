@@ -1,146 +1,146 @@
 {
-  "format": "theis-learning-package",
-  "schemaVersion": "1.2",
-  "kind": "grammar",
-  "id": "g-daje-202-040",
-  "title": "Costumi per una storia sul mare (2)",
-  "language": "it",
-  "level": "A1",
-  "description": "I colori · Costumi per una storia sul mare (2) · livello medio.",
-  "topics": [
-    "I colori",
-    "Grammatik"
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-202-040",
+ "title": "Costumi per una storia sul mare (2)",
+ "language": "it",
+ "level": "A1",
+ "description": "I colori · Costumi per una storia sul mare (2) · livello medio.",
+ "topics": [
+  "I colori",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "6 · Vestiti e cibo",
+   "section": "Per cominciare"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
   ],
-  "sources": [
+  "curriculum": "It8 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco1-colori",
+  "topicTitle": "I colori",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 1040
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "gap_fill",
+   "prompt": "Completa il testo con la forma giusta degli aggettivi tra parentesi. Attenzione: alcuni colori non cambiano.",
+   "promptHelp": "Ergänze den Text mit der richtigen Form der Adjektive in Klammern. Achtung: Manche Farben bleiben unverändert.",
+   "text": "Nel laboratorio di teatro prepariamo i costumi per una storia sul mare. La protagonista indossa una giacca [[g1]] (blu) e una gonna verde. I due pescatori hanno pantaloni [[g2]] (grigio) e maglie bianche. Le scarpe [[g3]] (nero) degli attori non si vedono dietro alle onde. Sulla scena arriva anche una turista [[g4]] (francese) con una valigia [[g5]] (rosso). Incontra un fotografo [[g6]] (spagnolo), due musicisti [[g7]] (italiano) e alcune viaggiatrici [[g8]] (tedesco). Non tutti parlano la stessa lingua, ma la musica li aiuta a capirsi. I personaggi indossano cappelli [[g9]] (diverso): quello della turista è [[g10]] (bianco), quello del fotografo è [[g11]] (marrone). Alla fine della storia, le luci diventano [[g12]] (viola) e tutti cantano insieme. I costumi non sono costosi: vengono dal mercatino della scuola. Gli studenti trasformano vestiti [[g13]] (usato) in oggetti [[g14]] (nuovo) e [[g15]] (originale).",
+   "gaps": [
     {
-      "kind": "own",
-      "citation": "Eigene Übung (daje).",
-      "rights": "own"
-    }
-  ],
-  "estimatedMinutes": 12,
-  "catalog": {
-    "origin": "own",
-    "textbook": {
-      "series": "Corso daje",
-      "volume": "1",
-      "unit": "6 · Vestiti e cibo",
-      "section": "Per cominciare"
+     "id": "g1",
+     "acceptedAnswers": [
+      "blu"
+     ]
     },
-    "grade": 8,
-    "foreignLanguageNo": 3,
-    "cefr": "A1",
-    "tags": [
-      "grammatik"
-    ],
-    "curriculum": "It8 1.2 Grammatik"
-  },
-  "grammar": {
-    "topic": "ecco1-colori",
-    "topicTitle": "I colori",
-    "difficulty": "mittel",
-    "origin": "own",
-    "order": 1040
-  },
-  "questions": [
     {
-      "id": "q1",
-      "type": "gap_fill",
-      "prompt": "Completa il testo con la forma giusta degli aggettivi tra parentesi. Attenzione: alcuni colori non cambiano.",
-      "promptHelp": "Ergänze den Text mit der richtigen Form der Adjektive in Klammern. Achtung: Manche Farben bleiben unverändert.",
-      "text": "Nel laboratorio di teatro prepariamo i costumi per una storia sul mare. La protagonista indossa una giacca [[g1]] (blu) e una gonna verde. I due pescatori hanno pantaloni [[g2]] (grigio) e maglie bianche. Le barche sono piccole, costruite con scatole leggere. Per le onde usiamo stoffe azzurre; per il sole un disco giallo. Una studentessa disegna pesci rossi e stelle arancioni. Gli sfondi sono semplici, ma molto colorati. Le scarpe [[g3]] (nero) degli attori non si vedono dietro alle onde. Sulla scena arriva anche una turista [[g4]] (francese) con una valigia [[g5]] (rosso). Incontra un fotografo [[g6]] (spagnolo), due musicisti [[g7]] (italiano) e alcune viaggiatrici [[g8]] (tedesco). Non tutti parlano la stessa lingua, ma la musica li aiuta a capirsi. I personaggi indossano cappelli [[g9]] (diverso): quello della turista è [[g10]] (bianco), quello del fotografo è [[g11]] (marrone). Alla fine della storia, le luci diventano [[g12]] (viola) e tutti cantano insieme. I costumi non sono costosi: vengono dal mercatino della scuola. Gli studenti trasformano vestiti [[g13]] (usato) in oggetti [[g14]] (nuovo) e [[g15]] (originale).",
-      "gaps": [
-        {
-          "id": "g1",
-          "acceptedAnswers": [
-            "blu"
-          ]
-        },
-        {
-          "id": "g2",
-          "acceptedAnswers": [
-            "grigi"
-          ]
-        },
-        {
-          "id": "g3",
-          "acceptedAnswers": [
-            "nere"
-          ]
-        },
-        {
-          "id": "g4",
-          "acceptedAnswers": [
-            "francese"
-          ]
-        },
-        {
-          "id": "g5",
-          "acceptedAnswers": [
-            "rossa"
-          ]
-        },
-        {
-          "id": "g6",
-          "acceptedAnswers": [
-            "spagnolo"
-          ]
-        },
-        {
-          "id": "g7",
-          "acceptedAnswers": [
-            "italiani"
-          ]
-        },
-        {
-          "id": "g8",
-          "acceptedAnswers": [
-            "tedesche"
-          ]
-        },
-        {
-          "id": "g9",
-          "acceptedAnswers": [
-            "diversi"
-          ]
-        },
-        {
-          "id": "g10",
-          "acceptedAnswers": [
-            "bianco"
-          ]
-        },
-        {
-          "id": "g11",
-          "acceptedAnswers": [
-            "marrone"
-          ]
-        },
-        {
-          "id": "g12",
-          "acceptedAnswers": [
-            "viola"
-          ]
-        },
-        {
-          "id": "g13",
-          "acceptedAnswers": [
-            "usati"
-          ]
-        },
-        {
-          "id": "g14",
-          "acceptedAnswers": [
-            "nuovi"
-          ]
-        },
-        {
-          "id": "g15",
-          "acceptedAnswers": [
-            "originali"
-          ]
-        }
-      ]
+     "id": "g2",
+     "acceptedAnswers": [
+      "grigi"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "nere"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "francese"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "rossa"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "spagnolo"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "italiani"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "tedesche"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "diversi"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "bianco"
+     ]
+    },
+    {
+     "id": "g11",
+     "acceptedAnswers": [
+      "marrone"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "viola"
+     ]
+    },
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "usati"
+     ]
+    },
+    {
+     "id": "g14",
+     "acceptedAnswers": [
+      "nuovi"
+     ]
+    },
+    {
+     "id": "g15",
+     "acceptedAnswers": [
+      "originali"
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

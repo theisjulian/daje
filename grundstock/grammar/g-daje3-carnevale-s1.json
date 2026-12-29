@@ -1,0 +1,180 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-carnevale-s1",
+ "title": "Festa dei veneziani o spettacolo per turisti?",
+ "language": "it",
+ "level": "B1",
+ "description": "Il Carnevale di Venezia · Festa dei veneziani o spettacolo per turisti? · livello difficile.",
+ "topics": [
+  "Il Carnevale di Venezia",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Venezia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 27. November 2026, Version 153574703: https://it.wikipedia.org/w/index.php?title=Venezia&oldid=153574703, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Venezia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Abschnitt „Turismo“ (Folgen für das historische Zentrum), gekürzt, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Venezia&oldid=153574703",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Venezia&oldid=153574703",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Venezia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-27"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Turismo di massa“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 18. November 2026, Version 153422379: https://it.wikipedia.org/w/index.php?title=Turismo_di_massa&oldid=153422379, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Turismo_di_massa&action=history). Bearbeitet und vereinfacht für die Übung (daje): Nur die Angaben zu Venedig (keine neuen Hotels seit 2017, Obergrenze am Markusplatz, contributo di accesso 2024), gekürzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Turismo_di_massa&oldid=153422379",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Turismo_di_massa&oldid=153422379",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Turismo di massa",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-11-18"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Iperturismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Oktober 2026, Version 153000686: https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Iperturismo&action=history). Bearbeitet und vereinfacht für die Übung (daje): Nur die Einwohnerzahlen des historischen Zentrums, gerundet (49.129 → circa 49.000). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Iperturismo&oldid=153000686",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Iperturismo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-10-21"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Carnevale di Venezia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. September 2026, Version 152553941: https://it.wikipedia.org/w/index.php?title=Carnevale_di_Venezia&oldid=152553941, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Carnevale_di_Venezia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Schlussabsatz: je ein Gedanke aus „Il carnevale“ und „Il Carnevale oggi“, einfachere Sätze. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Carnevale_di_Venezia&oldid=152553941",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Carnevale_di_Venezia&oldid=152553941",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Carnevale di Venezia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-09-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 20,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "carnevale"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Feste (Karneval in Venedig: Tradition, Tourismus, Kommerzialisierung); Vergangenheitstempora"
+ },
+ "grammar": {
+  "topic": "daje3-carnevale",
+  "topicTitle": "Il Carnevale di Venezia",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 71,
+  "rule": "**Raccontare una tradizione**\n| **imperfetto**: situazioni e abitudini del passato | Una volta la festa **finiva** dopo molte settimane. Ogni sera la gente **ballava**. |\n| **passato prossimo**: fatti precisi, cambiamenti | Nel 1999 una vecchia festa **è tornata** nel programma. |\n| **mentre** + imperfetto | **Mentre** la musica **suonava**, è cominciato lo spettacolo. |\n**Discutere vantaggi e problemi:** _**da un lato** …, **dall’altro** … · **è vero che** …, **ma** … · **per questo** … · **secondo me** …_\nParole utili: **la maschera** (Maske), **il costume** (Kostüm), **il giovedì grasso** (Donnerstag vor Aschermittwoch), **il martedì grasso** (Faschingsdienstag), **il Mercoledì delle Ceneri** (Aschermittwoch).",
+  "ruleHelp": "**Von einer Tradition erzählen:** **imperfetto** für Zustände und Gewohnheiten von früher (_Ogni sera la gente ballava_), **passato prossimo** für einzelne Ereignisse und Veränderungen (_Nel 1999 una vecchia festa è tornata_). Nach **mentre** (während) steht das imperfetto.\n**Vorteile und Probleme diskutieren:** _da un lato …, dall’altro …_ (einerseits …, andererseits …), _è vero che …, ma …_ (zwar …, aber …), _per questo_ (deshalb), _secondo me_ (meiner Meinung nach).\nWichtige Wörter: _il giovedì grasso_ (Donnerstag vor Aschermittwoch), _il martedì grasso_ (Faschingsdienstag), _il Mercoledì delle Ceneri_ (Aschermittwoch)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Prepara la discussione: metti ogni frase nella colonna giusta.",
+   "promptHelp": "Bereite die Diskussion vor: Ordne jeden Satz der richtigen Spalte zu.",
+   "explanation": "I vantaggi riguardano l’economia e la festa, i problemi la vita di chi abita in centro, le misure sono decisioni della città.",
+   "explanationHelp": "Vorteile betreffen Wirtschaft und Fest, Probleme den Alltag der Einwohner, Maßnahmen sind Entscheidungen der Stadt.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "v",
+     "label": "vantaggi del turismo"
+    },
+    {
+     "id": "p",
+     "label": "problemi per gli abitanti"
+    },
+    {
+     "id": "m",
+     "label": "misure della città"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "In centro è difficile trovare un appartamento.",
+     "category": "p"
+    },
+    {
+     "id": "i2",
+     "text": "In piazza San Marco c’è un numero massimo di persone.",
+     "category": "m"
+    },
+    {
+     "id": "i3",
+     "text": "Con i visitatori la città guadagna.",
+     "category": "v"
+    },
+    {
+     "id": "i4",
+     "text": "Ci sono pochi negozi per la spesa di tutti i giorni.",
+     "category": "p"
+    },
+    {
+     "id": "i5",
+     "text": "Chi viene solo per un giorno paga un contributo.",
+     "category": "m"
+    },
+    {
+     "id": "i6",
+     "text": "Persone di molti paesi conoscono una festa antica.",
+     "category": "v"
+    },
+    {
+     "id": "i7",
+     "text": "Asili e uffici postali sono più lontani.",
+     "category": "p"
+    },
+    {
+     "id": "i8",
+     "text": "Nel centro non aprono nuovi hotel.",
+     "category": "m"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Il sito della scuola partner chiede: «Il Carnevale di Venezia è ancora una festa dei veneziani o è solo uno spettacolo per turisti?» Scrivi un commento (120–150 parole). Spiega che cos’è il Carnevale, presenta un vantaggio e due problemi del turismo con informazioni dal testo, di’ la tua opinione e proponi una soluzione.",
+   "promptHelp": "Die Website der Partnerschule fragt: „Ist der Karneval in Venedig noch ein Fest der Venezianer oder nur ein Spektakel für Touristen?“ Schreib einen Kommentar auf Italienisch (120–150 Wörter). Erkläre, was der Karneval ist, stelle mit Informationen aus dem Text einen Vorteil und zwei Probleme des Tourismus vor, sag deine Meinung und schlage eine Lösung vor.",
+   "explanation": "Controlla: (1) **Contenuto:** hai spiegato la festa, un vantaggio, due problemi e una soluzione? (2) **Dati:** le informazioni sono giuste? (3) **Struttura:** da un lato … dall’altro …, per questo, secondo me. (4) **Tempi:** imperfetto per il passato lontano, passato prossimo per i cambiamenti. (5) Non c’è una sola risposta giusta: conta come spieghi la tua opinione.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Fest erklärt, ein Vorteil, zwei Probleme, eine Lösung? (2) **Fakten** richtig? (3) **Aufbau:** da un lato … dall’altro …, per questo, secondo me. (4) **Zeiten:** imperfetto für früher, passato prossimo für Veränderungen. (5) Es gibt nicht nur eine richtige Antwort: Es zählt, wie du deine Meinung begründest.",
+   "type": "open_answer",
+   "modelAnswer": "Il Carnevale di Venezia è una festa molto antica. Una volta i veneziani si mettevano la maschera per divertirsi; oggi arrivano anche migliaia di turisti da tutto il mondo.\nDa un lato il turismo è importante, perché porta soldi alla città. Dall’altro lato la vita degli abitanti è diventata più difficile: gli affitti sono alti e i negozi di alimentari sono pochi. Nel 1951 nel centro storico vivevano circa 175.000 persone, alla fine del 2023 solo circa 49.000.\nSecondo me il Carnevale può essere una festa per tutti, ma solo se a Venezia vive ancora qualcuno. Il limite di persone in piazza San Marco mi sembra una buona idea, ma non basta. Io proporrei anche feste più piccole nei quartieri, organizzate dagli abitanti. Così i turisti potrebbero conoscere la vera Venezia e i veneziani non sarebbero solo spettatori.",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Venezia e i suoi visitatori (da Wikipedia, adattato)",
+  "text": "Il turismo porta molti soldi a Venezia ed è fondamentale per la sua economia. Per chi abita nel centro storico, però, la vita quotidiana è diventata più difficile. I negozi di alimentari e le piccole botteghe artigiane sono pochi, mentre si vedono molti negozi di souvenir. Mancano gli appartamenti e gli affitti sono alti. Molte piccole imprese e anche servizi come asili e uffici postali si sono spostati sulla terraferma. Nel 1951 nel centro storico vivevano circa 175.000 persone; alla fine del 2023 erano circa 49.000.\n\nLa città ha cercato delle soluzioni. Dal 2017 non si possono aprire nuovi hotel nel centro, e durante il Carnevale c’è un limite di 20.000 persone in piazza San Marco. Nel 2024 il Comune ha introdotto anche un contributo di accesso: nei giorni con più visitatori chi veniva a Venezia solo per una giornata doveva pagare 5 euro.\n\nE il Carnevale? È una tradizione antica, nata per il divertimento dei veneziani, e allo stesso tempo un grande evento turistico, con migliaia di visitatori da tutto il mondo.\n\n**Parole utili:** fondamentale = grundlegend, sehr wichtig · la vita quotidiana = der Alltag · i negozi di alimentari = die Lebensmittelgeschäfte · la bottega artigiana = die Handwerkerwerkstatt · l’affitto = die Miete · l’impresa = das Unternehmen · l’asilo = der Kindergarten · spostarsi = umziehen, sich verlagern · la terraferma = das Festland · il contributo di accesso = die Eintrittsgebühr (für die Altstadt)"
+ },
+ "reviewStatus": "unchecked"
+}

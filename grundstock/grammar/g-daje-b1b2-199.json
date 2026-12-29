@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-199",
- "title": "Scrivi un invito formale a un incontro pubblico immaginario sul …",
+ "title": "Invito a un incontro sul giornale scolastico",
  "language": "it",
  "level": "B1",
- "description": "Scrivere per uno scopo · Scrivi un invito formale a un incontro pubblico immaginario sul … · livello difficile.",
+ "description": "Scrivere per uno scopo · Invito a un incontro sul giornale scolastico · livello difficile.",
  "topics": [
   "Scrivere per uno scopo",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 30,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -40,7 +40,9 @@
   "topicTitle": "Scrivere per uno scopo",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3199
+  "order": 3199,
+  "rule": "**Prima di scrivere:** chi legge? perché scrivo? che tipo di testo è? quante parole? Segna ogni punto della consegna.\n| messaggio, e-mail a un amico | tu; _Ciao …, / Come stai? / Non vedo l’ora di … / A presto_ |\n| invito formale | voi o Lei; _Gentili …, siamo lieti di invitarvi a … / L’incontro si terrà … / Vi preghiamo di confermare entro … / Cordiali saluti_ |\n| notizia | titolo; subito **chi, che cosa, dove, quando**, poi come e perché; tono neutro, niente «secondo me» |\n| proposta, itinerario | _Propongo … / La prima tappa è … / Poi si prosegue verso … / Ci vogliono circa … / Conviene controllare …_ |\n| riassunto | solo le idee principali, al **presente**, con parole tue; niente esempi, citazioni o opinioni |\n**Un’idea per paragrafo**, collegata con _prima, poi, inoltre, però, perciò, infine_.\n**Alla fine controlla:** tutti i punti? lunghezza? registro uguale dall’inizio alla fine? accordi, tempi, accenti?",
+  "ruleHelp": "**Vor dem Schreiben:** Wer liest? Wozu? Welche Textsorte? Wie viele Wörter? Markiere jeden Punkt der Aufgabe.\n**Nachricht an Freunde:** du, persönlich (_Non vedo l’ora di …_ = Ich freue mich schon auf …). **Formelle Einladung:** _siamo lieti di invitarvi a …_ (wir freuen uns, Sie einzuladen), _si terrà_ (findet statt), _entro_ (bis spätestens). **Meldung:** das Wichtigste zuerst (wer, was, wo, wann), sachlich, ohne Meinung. **Vorschlag, Route:** _tappa_ (Station), _ci vogliono circa …_ (man braucht etwa), _conviene controllare_ (man sollte prüfen). **Zusammenfassung:** nur Hauptgedanken, Grundzeit Präsens (Vorgeschichte im passato prossimo), eigene Worte.\n**Ein Gedanke pro Absatz**, mit Konnektoren verbunden.\n**Zum Schluss prüfen:** alle Punkte? Länge? Register durchgehend gleich? Angleichung, Zeiten, Akzente?"
  },
  "questions": [
   {

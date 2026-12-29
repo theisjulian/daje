@@ -1,0 +1,136 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it13-kolloquium-l1",
+ "title": "Dalla scaletta alla voce: autonomie e unità",
+ "language": "it",
+ "level": "B2",
+ "description": "Colloquio: preparare la relazione breve · Dalla scaletta alla voce: autonomie e unità · livello facile.",
+ "topics": [
+  "Colloquio: preparare la relazione breve",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Costituzione della Repubblica Italiana, Art. 5; Art. 6; Art. 114 Absatz 2 (Art. 114: https://www.governo.it/it/costituzione-italiana/parte-seconda-ordinamento-della-repubblica/titolo-v-le-regionile-province-e-i), wörtlich; Apostrophe typografisch vereinheitlicht. Regionen mit Sonderstatut: Art. 116. Textgrundlage: Governo Italiano, Presidenza del Consiglio dei Ministri (www.governo.it): https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839, abgerufen am 29.12.2026. Amtliches Werk: Gesetzestexte sind nach Art. 5 der Legge 22 aprile 1941, n. 633 (italienisches Urheberrechtsgesetz) vom Urheberrechtsschutz ausgenommen.",
+   "url": "https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839",
+    "author": "Assemblea Costituente",
+    "title": "Costituzione della Repubblica Italiana",
+    "site": "www.governo.it",
+    "date": "1947"
+   }
+  }
+ ],
+ "estimatedMinutes": 30,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "6",
+   "unit": "Lehrplan · Sprechen"
+  },
+  "grade": 13,
+  "foreignLanguageNo": 3,
+  "cefr": "B2",
+  "tags": [
+   "grammatik",
+   "kolloquium"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 13 · Sprechen (Kolloquium): Kurzreferat zu einem Themenfeld vorbereiten und auf Nachfragen reagieren",
+  "niveau": "beide"
+ },
+ "grammar": {
+  "topic": "it13-kolloquium",
+  "topicTitle": "Colloquio: preparare la relazione breve",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 90,
+  "rule": "**Il colloquio all’esame:** circa 30 minuti di preparazione, poi una relazione breve (circa 10 minuti) e un colloquio con la commissione.\n- **Scaletta:** solo parole chiave, non frasi intere. Non si legge: si parla.\n- **Struttura:** introduzione (tema e materiale) – presentazione del materiale – collegamenti con l’ambito tematico e con l’Italia di oggi – la vostra opinione – conclusione.\n- **Segnali per chi ascolta:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Domande della commissione:** ascoltate bene, rispondete in modo diretto e poi motivate con un esempio.\n- Nel colloquio contano circa 60 % lingua e capacità di dialogo, 40 % contenuto.",
+  "ruleHelp": "**Das Kolloquium im Abitur:** etwa 30 Minuten Vorbereitung, dann ein Kurzreferat (etwa 10 Minuten) und ein Gespräch mit dem Prüfungsausschuss.\n- **Stichwortzettel:** nur Schlüsselwörter, keine ganzen Sätze. Nicht ablesen, sondern frei sprechen.\n- **Aufbau:** Einleitung (Thema und Material) – Material vorstellen – Bezüge zum Themenfeld und zum heutigen Italien – eigene Meinung – Schluss.\n- **Signale für die Zuhörer:** Vorrei parlarvi di… · Prima di tutto… · Passo ora a… · Secondo me… · Per concludere…\n- **Nachfragen:** genau zuhören, direkt antworten, dann mit einem Beispiel begründen.\n- Im Kolloquium zählen etwa 60 % Sprache und Gesprächsfähigkeit, 40 % Inhalt."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "ordering",
+   "prompt": "Primo passo – la struttura. Metti in ordine le parti di questa relazione breve. Fai attenzione ai segnali: chi parla annuncia sempre che cosa viene dopo.",
+   "promptHelp": "Schritt 1 – der Aufbau. Bring die Teile dieses Kurzreferats in die richtige Reihenfolge. Achte auf die Signale: Wer vorträgt, kündigt immer an, was als Nächstes kommt.",
+   "explanation": "Saluto e tema → materiale → articolo principale → altri due articoli → esempio («Passo ora a …») → significato dell’esempio → opinione («Secondo me») → conclusione e ringraziamento.",
+   "explanationHelp": "Begrüßung und Thema → Material → wichtigster Artikel → die beiden anderen Artikel → Beispiel („Passo ora a …“) → Bedeutung des Beispiels → Meinung („Secondo me“) → Schluss und Dank.",
+   "items": [
+    {
+     "id": "p1",
+     "text": "Buongiorno. Vorrei parlarvi dell’autonomia delle regioni italiane."
+    },
+    {
+     "id": "p2",
+     "text": "Come materiale ho ricevuto tre articoli della Costituzione. Comincio dal più importante."
+    },
+    {
+     "id": "p3",
+     "text": "L’articolo 5 definisce la Repubblica «una e indivisibile», ma promuove anche le autonomie locali."
+    },
+    {
+     "id": "p4",
+     "text": "Gli altri due articoli completano il quadro: parlano di minoranze linguistiche e di statuti."
+    },
+    {
+     "id": "p5",
+     "text": "Passo ora dai testi a un esempio concreto: le cinque regioni a statuto speciale."
+    },
+    {
+     "id": "p6",
+     "text": "Questo esempio mostra a che cosa serve l’autonomia: a proteggere caratteristiche locali."
+    },
+    {
+     "id": "p7",
+     "text": "Secondo me, però, l’autonomia funziona solo se le regioni restano solidali tra loro."
+    },
+    {
+     "id": "p8",
+     "text": "Per concludere: unità e autonomia non si escludono. Vi ringrazio per l’attenzione."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "open_answer",
+   "prompt": "Secondo passo – le parole chiave. Leggi i tre articoli e prepara la tua scaletta per una relazione di circa tre minuti sullo stesso tema: sei righe, al massimo 50 parole, nessuna frase intera. Scegli tu l’esempio e la tua opinione.",
+   "promptHelp": "Schritt 2 – die Stichworte. Lies die drei Artikel und schreib deinen Stichwortzettel für ein Referat von etwa drei Minuten zum selben Thema: sechs Zeilen, höchstens 50 Wörter, keine ganzen Sätze. Beispiel und Meinung wählst du selbst.",
+   "explanation": "Controlla: una riga per ogni parte; segni come → ↔ + al posto dei verbi; solo citazioni brevissime. Se una riga si può leggere ad alta voce come frase, accorciala.",
+   "explanationHelp": "Prüfe: eine Zeile pro Teil; Zeichen wie → ↔ + statt Verben; nur ganz kurze Zitate. Wenn sich eine Zeile als Satz vorlesen lässt, kürze sie.",
+   "modelAnswer": "1. Tema: autonomia delle regioni ↔ unità\n2. Materiale: Cost. 1948 – art. 5: «una e indivisibile» + autonomie locali\n3. Art. 6: minoranze linguistiche; art. 114: statuti propri\n4. Esempio: 5 regioni a statuto speciale → Alto Adige, tre lingue\n5. Opinione: sì, ma solidarietà\n6. Conclusione: unità ≠ uniformità",
+   "lines": 7
+  },
+  {
+   "id": "q3",
+   "type": "open_answer",
+   "prompt": "Terzo passo – la voce. Parla per circa tre minuti con la tua scaletta davanti e registrati con il telefono. Poi riascoltati e scrivi qui: due cose che funzionano, una da migliorare e una frase detta male, corretta. Solo dopo confronta con il modello, che è un esempio di relazione completa. Infine parla una seconda volta.",
+   "promptHelp": "Schritt 3 – die Stimme. Sprich etwa drei Minuten mit deinem Stichwortzettel und nimm dich mit dem Handy auf. Hör dich dann an und notiere hier: zwei Dinge, die gelingen, eines, das besser werden soll, und einen misslungenen Satz in verbesserter Form. Vergleiche erst danach mit dem Muster, einem vollständigen Beispielreferat. Sprich zum Schluss ein zweites Mal.",
+   "explanation": "Ascolta con queste domande: Si capisce subito il tema? Senti almeno quattro segnali (Vorrei parlarvi di … / Passo ora a … / Secondo me … / Per concludere …)? Parli o leggi? Ci sono pause invece di «ehm»? C’è un’opinione con un motivo? Se ti blocchi: «Come dire …», «Mi spiego meglio», «Volevo dire che …».",
+   "explanationHelp": "Hör mit diesen Fragen zu: Ist das Thema sofort klar? Hörst du mindestens vier Signale? Sprichst du frei oder liest du ab? Gibt es Pausen statt „ähm“? Ist die Meinung begründet? Wenn du stecken bleibst: „Come dire …“ (wie soll ich sagen), „Mi spiego meglio“ (ich erkläre es genauer), „Volevo dire che …“ (ich wollte sagen, dass …).",
+   "modelAnswer": "Buongiorno. Vorrei parlarvi dell’autonomia delle regioni italiane e di una domanda che riguarda tutto il Paese: quanta autonomia può avere una regione in uno Stato unito?\nIl mio materiale sono tre articoli della Costituzione, in vigore dal 1948. L’articolo 5 mi sembra il più importante. Dice due cose: la Repubblica è «una e indivisibile», ma allo stesso tempo promuove le autonomie locali. Dunque l’autonomia non è contro l’unità, ne fa parte. L’articolo 6 aggiunge la tutela delle minoranze linguistiche, e l’articolo 114 parla di Comuni e Regioni con statuti propri.\nPasso ora a un esempio. Cinque regioni hanno uno statuto speciale, e una di queste è il Trentino-Alto Adige. In provincia di Bolzano si parlano italiano, tedesco e ladino. Qui si vede bene il legame tra gli articoli 5 e 6: l’autonomia aiuta a proteggere una lingua e una cultura.\nE la mia opinione? Secondo me l’autonomia è utile, perché chi vive in un territorio ne conosce meglio i problemi. Però c’è un rischio: se ogni regione pensasse solo a sé stessa, le differenze tra le zone ricche e quelle più povere potrebbero crescere. Per questo l’autonomia ha bisogno di solidarietà.\nPer concludere: essere uniti non significa essere tutti uguali. L’articolo 5 lo dice con poche parole, e mi sembra ancora attuale. Vi ringrazio e aspetto le vostre domande.",
+   "lines": 6
+  }
+ ],
+ "reading": {
+  "title": "Costituzione della Repubblica Italiana, artt. 5, 6 e 114 (secondo comma)",
+  "text": "Art. 5\n\nLa Repubblica, una e indivisibile, riconosce e promuove le autonomie locali; attua nei servizi che dipendono dallo Stato il più ampio decentramento amministrativo; adegua i principi ed i metodi della sua legislazione alle esigenze dell’autonomia e del decentramento.\n\nArt. 6\n\nLa Repubblica tutela con apposite norme le minoranze linguistiche.\n\nArt. 114 (secondo comma)\n\nI Comuni, le Province, le Città metropolitane e le Regioni sono enti autonomi con propri statuti, poteri e funzioni secondo i principi fissati dalla Costituzione."
+ },
+ "teacherNotes": {
+  "warmup": [
+   "Was macht ein Referat hörbar gut? Sammelt drei Punkte, die nichts mit dem Inhalt zu tun haben.",
+   "Welche Signale kennt ihr, um auf Italienisch einen neuen Punkt anzukündigen?"
+  ]
+ },
+ "reviewStatus": "unchecked"
+}

@@ -45,14 +45,16 @@
   "topicTitle": "Scienza e tecnologia",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3142
+  "order": 3142,
+  "rule": "**1. Parole della ricerca**\n- **la ricerca, lo studio, l’esperimento, il campione** (le persone o gli oggetti esaminati), **i dati, il risultato, il limite**\n- **formulare / verificare / confermare / smentire** un’ipotesi · **raccogliere / analizzare** dati · **condurre** uno studio\n**2. Nominalizzazioni**: lo stile scientifico preferisce il nome al verbo (_verbo → nome + di_).\n| **-zione** (f.) | osservare → l’osserva**zione** · ridurre → la ridu**zione** |\n| **-mento** (m.) | cambiare → il cambia**mento** · inquinare → l’inquina**mento** |\n| senza suffisso | aumentare → l’**aumento** · analizzare → l’**analisi** (f.) |\n| dal participio | crescere → la cresc**ita** · scoprire → la **scoperta** |\n_La temperatura **aumenta** e danneggia i coralli._ → _**L’aumento della** temperatura danneggia i coralli._\n**3. Formulare ipotesi**\n- **è possibile / probabile che, sembra che** + **congiuntivo**: _È possibile che il caldo **influisca** sul risultato._\n- **potrebbe / dovrebbe** + infinito: _La causa **potrebbe essere** il clima._ · **probabilmente, forse** + indicativo\n- **Se** + congiuntivo imperfetto, condizionale: _**Se** l’ipotesi **fosse** giusta, il valore **scenderebbe**._\n**Attenzione:** _i dati **suggeriscono**_ (indizio) ≠ _i dati **dimostrano**_ (prova).",
+  "ruleHelp": "**1. Wortfeld:** _il campione_ = Stichprobe, _i dati_ = Daten, _il risultato_ = Ergebnis, _il limite_ = Grenze, Schwachpunkt; _condurre uno studio_ = eine Studie durchführen, _verificare_ = überprüfen, _confermare_ ↔ _smentire_ = bestätigen ↔ widerlegen.\n**2. Nominalisierungen:** Wissenschaftliche Texte machen aus dem Verb gern ein Nomen, das Subjekt oder Objekt folgt mit _di_: _la temperatura aumenta → l’aumento della temperatura_. **-zione** ist weiblich, **-mento** männlich. Ohne Suffix: _aumento_, _analisi_ (weiblich, im Plural unverändert). Vom Partizip: _la crescita, la scoperta_.\n**3. Hypothesen:** _è possibile / probabile che_ und _sembra che_ + congiuntivo; _potrebbe, dovrebbe_ + Infinitiv = könnte, müsste; _probabilmente, forse_ + Indikativ; _Se_ + congiuntivo imperfetto, im Hauptsatz condizionale.\n**Achtung:** _suggerire_ = nahelegen (Hinweis), _dimostrare_ = beweisen."
  },
  "estimatedMinutes": 14,
  "questions": [
   {
    "id": "q1",
    "type": "gap_choice",
-   "prompt": "Completa il testo: scegli la forma giusta.",
+   "prompt": "Completa il testo: scegli la parola giusta.",
    "text": "Con il telerilevamento si ottengono informazioni a distanza, in breve tempo e su aree molto grandi, e le osservazioni si possono ripetere nel tempo. Per questo le immagini riprese da satelliti, aerei o droni aiutano a studiare [[g1]] che cambiano, come la crescita di una città, e a confrontare luoghi e momenti diversi.\nImmaginiamo ora una classe che confronta due immagini della stessa città. Nella prima si vede un grande [[g3]] [[g4]]; nella seconda la stessa area ospita edifici e strade. Un ragazzo conclude subito che la città è peggiorata. Una compagna gli chiede quali informazioni permettano di sostenerlo. L’immagine mostra una trasformazione, ma non racconta da sola chi abita nei nuovi edifici, quali servizi siano disponibili o quali [[g5]] abbiano preceduto i lavori.\nIl gruppo prepara allora due [[g6]]: «[[g7]]» e «vorremmo sapere». Nella prima scrive soltanto ciò che riesce a distinguere; nella seconda raccoglie le domande. Alcune zone sembrano più scure, ma questo basta per dire che contengano alberi? Le immagini sono [[g8]] riprese nella stessa stagione? L’[[g9]] di un edificio potrebbe essere scambiata per un oggetto diverso? Prima di discutere le conseguenze, occorre capire quanto sia affidabile il confronto.\nGli studenti decidono di aggiungere una passeggiata nel quartiere. Portano una mappa, annotano i luoghi accessibili e osservano come le persone usano gli spazi. Parlano con un bibliotecario, che suggerisce di cercare [[g10]] giornali locali. Le fonti non offrono tutte la stessa prospettiva: una mappa aiuta a orientarsi, un articolo riporta una discussione, un’immagine mostra una configurazione visibile in un certo momento.\nAlla fine il cartellone non contiene un verdetto definitivo. Presenta una trasformazione documentata, alcune possibili conseguenze e domande ancora aperte. Una studentessa propone il titolo «[[g11]] di più non significa sapere tutto». Il titolo riassume il lavoro senza svalutare gli strumenti: una nuova prospettiva diventa utile quando sappiamo quali domande può aiutare a risolvere.\nPrima di esporre il cartellone, ogni gruppo rilegge le conclusioni di un [[g13]]. Deve distinguere un fatto osservabile da una spiegazione [[g14]] e suggerire quale documento potrebbe aiutare a controllarla. Il confronto rende alcune frasi meno sicure, ma più precise.",
    "gaps": [
     {
@@ -69,7 +71,7 @@
      "options": [
       "terreno",
       "edificio",
-      "ghiaccio"
+      "quartiere"
      ],
      "answer": "terreno"
     },
@@ -85,9 +87,9 @@
     {
      "id": "g5",
      "options": [
-      "ombre",
-      "nuvole",
-      "decisioni"
+      "decisioni",
+      "conseguenze",
+      "nuvole"
      ],
      "answer": "decisioni"
     },
@@ -103,8 +105,8 @@
     {
      "id": "g7",
      "options": [
-      "cancelliamo",
       "osserviamo",
+      "supponiamo",
       "dimentichiamo"
      ],
      "answer": "osserviamo"
@@ -112,59 +114,59 @@
     {
      "id": "g8",
      "options": [
-      "fatte",
-      "dette",
-      "state"
+      "state",
+      "stati",
+      "essere"
      ],
      "answer": "state"
     },
     {
      "id": "g9",
      "options": [
-      "orbita",
-      "età",
-      "ombra"
+      "ombra",
+      "altezza",
+      "età"
      ],
      "answer": "ombra"
     },
     {
      "id": "g10",
      "options": [
-      "futuri",
       "vecchi",
-      "inesistenti"
+      "anziani",
+      "futuri"
      ],
      "answer": "vecchi"
     },
     {
      "id": "g11",
      "options": [
-      "Spendere",
-      "Correre",
-      "Vedere"
+      "Vedere",
+      "Vedendo",
+      "Visto"
      ],
      "answer": "Vedere"
     },
     {
      "id": "g13",
      "options": [
-      "nessuno",
       "altro",
-      "solo"
+      "altri",
+      "nessuno"
      ],
      "answer": "altro"
     },
     {
      "id": "g14",
      "options": [
+      "possibile",
       "visibile",
-      "presente",
-      "possibile"
+      "certa"
      ],
      "answer": "possibile"
     }
    ],
-   "promptHelp": "Ergänze den Text: Wähle die richtige Form."
+   "promptHelp": "Ergänze den Text: Wähle das richtige Wort."
   }
  ],
  "reviewStatus": "unchecked"

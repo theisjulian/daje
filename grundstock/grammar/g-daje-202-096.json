@@ -6,7 +6,7 @@
  "title": "L’ultima giornata del progetto (1)",
  "language": "it",
  "level": "A2",
- "description": "Il futuro semplice · L’ultima giornata del progetto (1) · livello medio.",
+ "description": "Il futuro semplice · L’ultima giornata del progetto (1) · livello facile.",
  "topics": [
   "Il futuro semplice",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 8,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -38,7 +38,7 @@
  "grammar": {
   "topic": "ecco2-futuro",
   "topicTitle": "Il futuro semplice",
-  "difficulty": "mittel",
+  "difficulty": "leicht",
   "origin": "own",
   "order": 1096,
   "kern": false
@@ -47,221 +47,71 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Per ogni forma verbale indica l’infinito e il tempo. Osserva il contesto del testo. Scrivi così: infinito; tempo (esempio: andare; presente).",
+   "prompt": "Leggi la lettera. Trovi lì queste forme del futuro: scrivi l’infinito.",
    "text": "presenteremo → [[g1]]\navrà → [[g2]]\npotrà → [[g3]]\nfaremo → [[g4]]\nraccoglieremo → [[g5]]\nandremo → [[g6]]\nPorteremo → [[g7]]\ndivideremo → [[g8]]\nsaranno → [[g9]]\nincontreremo → [[g10]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "presentare; futuro",
-      "presentare, futuro",
-      "presentare futuro",
-      "presentare - futuro",
-      "presentare: futuro",
-      "presentare;futuro",
-      "presentare,futuro",
-      "presentare / futuro",
-      "presentare; futuro semplice",
-      "presentare, futuro semplice",
-      "presentare futuro semplice",
-      "presentare - futuro semplice",
-      "presentare: futuro semplice",
-      "presentare;futuro semplice",
-      "presentare,futuro semplice",
-      "presentare / futuro semplice"
+      "presentare"
      ]
     },
     {
      "id": "g2",
      "acceptedAnswers": [
-      "avere; futuro",
-      "avere, futuro",
-      "avere futuro",
-      "avere - futuro",
-      "avere: futuro",
-      "avere;futuro",
-      "avere,futuro",
-      "avere / futuro",
-      "avere; futuro semplice",
-      "avere, futuro semplice",
-      "avere futuro semplice",
-      "avere - futuro semplice",
-      "avere: futuro semplice",
-      "avere;futuro semplice",
-      "avere,futuro semplice",
-      "avere / futuro semplice"
+      "avere"
      ]
     },
     {
      "id": "g3",
      "acceptedAnswers": [
-      "potere; futuro",
-      "potere, futuro",
-      "potere futuro",
-      "potere - futuro",
-      "potere: futuro",
-      "potere;futuro",
-      "potere,futuro",
-      "potere / futuro",
-      "potere; futuro semplice",
-      "potere, futuro semplice",
-      "potere futuro semplice",
-      "potere - futuro semplice",
-      "potere: futuro semplice",
-      "potere;futuro semplice",
-      "potere,futuro semplice",
-      "potere / futuro semplice"
+      "potere"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "fare; futuro",
-      "fare, futuro",
-      "fare futuro",
-      "fare - futuro",
-      "fare: futuro",
-      "fare;futuro",
-      "fare,futuro",
-      "fare / futuro",
-      "fare; futuro semplice",
-      "fare, futuro semplice",
-      "fare futuro semplice",
-      "fare - futuro semplice",
-      "fare: futuro semplice",
-      "fare;futuro semplice",
-      "fare,futuro semplice",
-      "fare / futuro semplice"
+      "fare"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "raccogliere; futuro",
-      "raccogliere, futuro",
-      "raccogliere futuro",
-      "raccogliere - futuro",
-      "raccogliere: futuro",
-      "raccogliere;futuro",
-      "raccogliere,futuro",
-      "raccogliere / futuro",
-      "raccogliere; futuro semplice",
-      "raccogliere, futuro semplice",
-      "raccogliere futuro semplice",
-      "raccogliere - futuro semplice",
-      "raccogliere: futuro semplice",
-      "raccogliere;futuro semplice",
-      "raccogliere,futuro semplice",
-      "raccogliere / futuro semplice"
+      "raccogliere"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "andare; futuro",
-      "andare, futuro",
-      "andare futuro",
-      "andare - futuro",
-      "andare: futuro",
-      "andare;futuro",
-      "andare,futuro",
-      "andare / futuro",
-      "andare; futuro semplice",
-      "andare, futuro semplice",
-      "andare futuro semplice",
-      "andare - futuro semplice",
-      "andare: futuro semplice",
-      "andare;futuro semplice",
-      "andare,futuro semplice",
-      "andare / futuro semplice"
+      "andare"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "portare; futuro",
-      "portare, futuro",
-      "portare futuro",
-      "portare - futuro",
-      "portare: futuro",
-      "portare;futuro",
-      "portare,futuro",
-      "portare / futuro",
-      "portare; futuro semplice",
-      "portare, futuro semplice",
-      "portare futuro semplice",
-      "portare - futuro semplice",
-      "portare: futuro semplice",
-      "portare;futuro semplice",
-      "portare,futuro semplice",
-      "portare / futuro semplice"
+      "portare"
      ]
     },
     {
      "id": "g8",
      "acceptedAnswers": [
-      "dividere; futuro",
-      "dividere, futuro",
-      "dividere futuro",
-      "dividere - futuro",
-      "dividere: futuro",
-      "dividere;futuro",
-      "dividere,futuro",
-      "dividere / futuro",
-      "dividere; futuro semplice",
-      "dividere, futuro semplice",
-      "dividere futuro semplice",
-      "dividere - futuro semplice",
-      "dividere: futuro semplice",
-      "dividere;futuro semplice",
-      "dividere,futuro semplice",
-      "dividere / futuro semplice"
+      "dividere"
      ]
     },
     {
      "id": "g9",
      "acceptedAnswers": [
-      "essere; futuro",
-      "essere, futuro",
-      "essere futuro",
-      "essere - futuro",
-      "essere: futuro",
-      "essere;futuro",
-      "essere,futuro",
-      "essere / futuro",
-      "essere; futuro semplice",
-      "essere, futuro semplice",
-      "essere futuro semplice",
-      "essere - futuro semplice",
-      "essere: futuro semplice",
-      "essere;futuro semplice",
-      "essere,futuro semplice",
-      "essere / futuro semplice"
+      "essere"
      ]
     },
     {
      "id": "g10",
      "acceptedAnswers": [
-      "incontrare; futuro",
-      "incontrare, futuro",
-      "incontrare futuro",
-      "incontrare - futuro",
-      "incontrare: futuro",
-      "incontrare;futuro",
-      "incontrare,futuro",
-      "incontrare / futuro",
-      "incontrare; futuro semplice",
-      "incontrare, futuro semplice",
-      "incontrare futuro semplice",
-      "incontrare - futuro semplice",
-      "incontrare: futuro semplice",
-      "incontrare;futuro semplice",
-      "incontrare,futuro semplice",
-      "incontrare / futuro semplice"
+      "incontrare"
      ]
     }
    ],
-   "promptHelp": "Gib zu jeder Verbform den Infinitiv und die Zeitform an. Achte auf den Zusammenhang im Text. Schreibe so: Infinitiv; Zeitform (Beispiel: andare; presente)."
+   "promptHelp": "Lies den Brief. Dort stehen diese Futurformen: Schreibe den Infinitiv."
   }
  ],
  "reading": {

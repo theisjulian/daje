@@ -39,15 +39,17 @@
   "topicTitle": "Lessico, registri e significati nel contesto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3010
+  "order": 3010,
+  "rule": "**Registro:** scegli le parole secondo la persona e la situazione.\n| **colloquiale** | **neutro** | **formale** |\n| amici, famiglia, chat | quasi sempre | uffici, lettere, persone che non conosci |\n| Ciao! | Buongiorno! | Gentile signora Riva, |\n| Mi dai una mano? | Mi puoi aiutare? | Potrebbe aiutarmi? |\n| i soldi, un sacco di soldi | molti soldi | una somma elevata |\n| Mi scoccia. | Mi dispiace. | Sono spiacente. |\nNel registro formale: **Lei**, condizionale (_vorrei, potrebbe_), frasi complete, niente emoji.\n**Capire una parola dal contesto**\n- **Prima e dopo:** c’è una spiegazione, un esempio, un contrario?\n- **Che parola è?** Nome, verbo o aggettivo?\n- **Dentro la parola:** riconosci una parola che sai già? _infornare_ ← _forno_\n- **Prova:** metti il tuo significato nella frase. Funziona?\nMolte parole hanno **più significati**: _La **pianta** ha bisogno d’acqua. / Ecco la **pianta** della città._",
+  "ruleHelp": "**Register:** Wähle die Wörter nach Person und Situation. **colloquiale** = Umgangssprache (Freunde, Familie, Chat), **neutro** = passt fast immer, **formale** = Behörden, Briefe, Unbekannte: Lei-Form, condizionale (_vorrei, potrebbe_), ganze Sätze, keine Emojis.\n_Mi dai una mano?_ (Hilfst du mir mal?) – _Mi puoi aiutare?_ – _Potrebbe aiutarmi?_ (Könnten Sie mir helfen?) · _un sacco di_ = ein Haufen · _Mi scoccia._ = Das nervt mich / ist mir unangenehm.\n**Unbekannte Wörter erschließen:** 1. Lies den Satz davor und danach: Gibt es eine Erklärung, ein Beispiel, ein Gegenteil? 2. Welche Wortart ist es? 3. Steckt ein bekanntes Wort darin? _infornare_ (in den Ofen schieben) ← _forno_ 4. Setze deine Vermutung ein: Ergibt der Satz Sinn?\nViele Wörter haben **mehrere Bedeutungen**: _la pianta_ = Pflanze oder Stadtplan. Der Zusammenhang entscheidet."
  },
- "estimatedMinutes": 18,
+ "estimatedMinutes": 12,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Le definizioni ti aiutano. Due parole non servono.",
-   "text": "La mattina della mostra la nostra classe aspettava il treno con un enorme plastico della città. Lo avevamo costruito durante l’inverno e lo avevamo sistemato dentro una scatola. Il cartone era resistente, ma le maniglie sembravano fragili. Per questo avevamo portato anche del nastro adesivo.\nSul [[g1]] (luogo della stazione dove passa il treno) c’erano molti viaggiatori. Il [[g2]] (pannello con orari e partenze) annunciava dieci minuti di [[g3]] (contrario di anticipo). La nostra [[g4]] (collegamento con un altro treno) sembrava a rischio. Un [[g5]] (persona incaricata di un servizio) ci ha indicato un altro [[g6]] (itinerario) e abbiamo controllato gli [[g7]] (indicazioni delle ore di partenza) sul telefono. I [[g8]] (documenti di viaggio) erano validi anche per quel collegamento.\nQuando il treno è arrivato, due compagni hanno sollevato la scatola. Una maniglia si è staccata, ma il plastico non è caduto: una [[g9]] (persona di genere femminile che viaggia) ha afferrato il bordo in tempo. Lei viaggiava con una valigia [[g10]] (di poco peso) e ci ha lasciato spazio vicino alla porta.\nDurante il [[g11]] (spostamento fra due luoghi) abbiamo riparato la [[g12]] (involucro esterno). La [[g13]] (luogo di arrivo) era ancora lontana, ma la [[g14]] (sentimento di chi teme un problema) era diminuita. All’arrivo, un volontario ci ha accompagnato all’[[g15]] (passaggio per lasciare un luogo). La mostra era cominciata da poco. Il nostro [[g16]] (lavoro pianificato) ha trovato posto su un [[g17]] (mobile con piano e gambe) vicino all’ingresso. Abbiamo aggiunto una [[g18]] (breve spiegazione accanto a un oggetto): «Questa città ha già fatto un viaggio».",
+   "text": "La mattina della mostra la nostra classe aspettava il treno con un enorme plastico della città. Lo avevamo costruito durante l’inverno e lo avevamo sistemato dentro una scatola. Il cartone era resistente, ma le maniglie sembravano fragili. Per questo avevamo portato anche del nastro adesivo.\nSul [[g1]] (luogo della stazione dove passa il treno) c’erano molti viaggiatori. Il [[g2]] (pannello con orari e partenze) annunciava dieci minuti di [[g3]] (contrario di anticipo). La nostra [[g4]] (collegamento con un altro treno) sembrava a rischio. Un [[g5]] (persona incaricata di un servizio) ci ha indicato un altro percorso e abbiamo controllato gli [[g7]] (indicazioni delle ore di partenza) sul telefono. I [[g8]] (documenti di viaggio) erano validi anche per quel collegamento.\nQuando il treno è arrivato, due compagni hanno sollevato la scatola. Una maniglia si è staccata, ma il plastico non è caduto: una viaggiatrice ha afferrato il bordo in tempo. Lei viaggiava con una valigia leggera e ci ha lasciato spazio vicino alla porta.\nDurante il [[g11]] (spostamento fra due luoghi) abbiamo riparato la scatola. La [[g13]] (luogo di arrivo) era ancora lontana, ma la [[g14]] (sentimento di chi teme un problema) era diminuita. All’arrivo, un volontario ci ha accompagnato all’[[g15]] (passaggio per lasciare un luogo). La mostra era cominciata da poco. Il nostro progetto ha trovato posto su un tavolo vicino all’ingresso. Abbiamo aggiunto una [[g18]] (breve spiegazione accanto a un oggetto): «Questa città ha già fatto un viaggio».",
    "gaps": [
     {
      "id": "g1",
@@ -80,12 +82,6 @@
      ]
     },
     {
-     "id": "g6",
-     "acceptedAnswers": [
-      "percorso"
-     ]
-    },
-    {
      "id": "g7",
      "acceptedAnswers": [
       "orari"
@@ -98,27 +94,9 @@
      ]
     },
     {
-     "id": "g9",
-     "acceptedAnswers": [
-      "viaggiatrice"
-     ]
-    },
-    {
-     "id": "g10",
-     "acceptedAnswers": [
-      "leggera"
-     ]
-    },
-    {
      "id": "g11",
      "acceptedAnswers": [
       "tragitto"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "confezione"
      ]
     },
     {
@@ -137,18 +115,6 @@
      "id": "g15",
      "acceptedAnswers": [
       "uscita"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "progetto"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "tavolo"
      ]
     },
     {

@@ -1343,9 +1343,9 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.ok(r.kern >= 4 && r.kern <= 6 && r.mehrZu && r.mehr > 0 && r.phasen === 0 && r.stand === '0 von ' + r.kern, JSON.stringify(r));
     const ph = await page.evaluate(() => grKern(grTopics().find(t => t.id === 'ecco1-riflessivi')).map(grPhase).join(''));
     assert.match(ph, /^E.*B.*A.*F$/, 'Reihenfolge ' + ph);
-    // Übersicht: „x von 5 im Kern“ statt „0 von 13 geübt“
+    // Übersicht: Ring je Thema, gezählt wird der Kern
     await page.evaluate(() => grGo(null));
-    assert.ok(await page.evaluate(() => [...document.querySelectorAll('.gr-topic .gr-state')].some(e => / im Kern$/.test(e.textContent))));
+    assert.ok(await page.evaluate(() => document.querySelectorAll('.et-zeile .et-ring').length > 30));
     // „Nächste Übung“ folgt dem Kern
     const nx = await page.evaluate(() => { const t = grTopics().find(t => t.id === 'ecco1-riflessivi'); const k = grKern(t); return nextInTopic(k[0])?.id === k[1].id; });
     assert.ok(nx, 'nextInTopic folgt dem Kern');
@@ -1369,7 +1369,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     const ea = await page.evaluate(() => nextGrammar(20).filter(x => grEA(x) || grTopicEA(grTopics().find(t => t.id === x.grammar.topic))).map(x => x.id));
     assert.deepEqual(ea, []);
     await page.evaluate(() => { GR_STATE.band = 5; grGo(null); });
-    assert.ok(await page.evaluate(() => document.querySelectorAll('.gr-topic .gr-ea').length >= 1));
+    assert.ok(await page.evaluate(() => document.querySelectorAll('.et-zeile .gr-ea').length >= 1));
     await page.evaluate(() => openSettings());
     await page.waitForTimeout(200);
     await page.click('#look-dialog [data-niveau="eA"]');

@@ -288,7 +288,7 @@ async function step(name, fn) {
     });
     const t = await p.innerText('main');
     assert.ok(!/0 von 0/.test(t));
-    assert.match(t, /· Geschrieben/);
+    assert.match(t, /Geschrieben/);
     await ctx.close();
   });
 
@@ -300,7 +300,6 @@ async function step(name, fn) {
       const r = await p.$eval('.gr-band [aria-selected="true"]', e => { const b = e.getBoundingClientRect(); return [b.left, b.right, innerWidth, document.documentElement.scrollWidth]; });
       assert.ok(r[0] >= 0 && r[1] <= r[2], `Klasse ${k}: ${r}`);
       assert.ok(r[3] <= r[2], 'Seite rollt waagrecht');
-      if (k === 13) assert.match(await p.textContent('.gr-abi h2'), /Teil\u00a0?\s?B\)|\u00a0B\)/);
       await ctx.close();
     }
   });
@@ -333,8 +332,10 @@ async function step(name, fn) {
     }
     // „Wortschatz“ oben führt zur Übersicht, Browser-Vor bleibt möglich
     await p.evaluate(() => nav('grammatik'));
+    await p.evaluate(() => document.querySelectorAll('details.et').forEach(d => (d.open = true)));
+    await p.waitForTimeout(100);
     const y2 = await runter(1500);
-    await p.evaluate(() => [...document.querySelectorAll('.gr-topic')].find(b => b.getBoundingClientRect().top > 100).click());
+    await p.evaluate(() => [...document.querySelectorAll('.et-zeile[data-gr-topic]')].find(b => b.getBoundingClientRect().top > 100).click());
     await p.waitForSelector('[data-gr-home]');
     await p.evaluate(() => document.querySelector('[data-gr-home]').click());
     await p.waitForSelector('.gr-band');

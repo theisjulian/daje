@@ -39,15 +39,17 @@
   "topicTitle": "Ripasso: i tempi del passato nel racconto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9307
+  "order": 9307,
+  "rule": "**Ogni tempo ha un compito nel racconto:**\n| imperfetto | sfondo: situazione, descrizione, abitudine | _**Pioveva** e la strada **era** vuota._ |\n| passato prossimo | azione conclusa: che cosa è successo? | _A un certo punto **è arrivato** un taxi._ |\n| trapassato prossimo | un fatto **ancora prima** | _**Avevo perso** l’ultimo autobus._ |\n| condizionale passato | futuro visto dal passato; desiderio non realizzato | _Ha detto che **sarebbe venuto**. **Avrei voluto** aspettare._ |\n**mentre** + imperfetto; durata chiusa (_per due ore_) + passato prossimo.\n**Ausiliare: essere** con i verbi riflessivi, molti verbi di movimento (_andare, uscire, salire, tornare_) e di cambiamento o stato (_nascere, diventare, rimanere, essere_); **avere** con l’oggetto diretto e con molti altri verbi (_camminare, dormire_).\n**Participio:** con essere concorda con il soggetto (_Marta è uscit**a**_); con avere resta in -o, ma concorda con lo, la, li, le (_**l’**ho incontrat**a**_).\nNei testi letterari c’è il **passato remoto** al posto del passato prossimo (_uscì_ = è uscito): basta riconoscerlo.",
+  "ruleHelp": "**Jede Zeit hat ihre Aufgabe:** **imperfetto** = Hintergrund, Beschreibung, Gewohnheit („wie war es?“); **passato prossimo** = abgeschlossene Handlung („was passierte dann?“); **trapassato prossimo** (_avevo / ero_ + Partizip) = war **vorher** schon geschehen (deutsch: „hatte / war …“); **condizionale passato** = Zukunft aus Sicht der Vergangenheit (_ha detto che sarebbe venuto_: er sagte, er würde kommen) oder unerfüllter Wunsch (_avrei voluto_: ich hätte gern …).\n_mentre_ + imperfetto; begrenzte Dauer (_per due ore_) + passato prossimo.\n**Hilfsverb:** _essere_ bei reflexiven Verben, vielen Verben der Bewegung und der Zustandsänderung; **anders als im Deutschen** auch bei _essere_ selbst (_sono stato_), aber _avere_ bei _ho camminato, ho nuotato_.\n**Partizip:** mit _essere_ an das Subjekt angleichen, mit _avere_ nur nach lo, la, li, le.\nDas **passato remoto** (_uscì_) in Erzähltexten musst du nur erkennen."
  },
  "estimatedMinutes": 15,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "Nel suo ultimo anno di scuola, Teresa partecipò alla redazione di un giornale. Il primo numero uscì con una pagina bianca. Non [[g1]] (essere) una scelta artistica: il gruppo [[g2]] (aspettare, forma composta) un’intervista che non arrivò in tempo. Quando il professore vide il fascicolo, non disse subito che cosa ne [[g3]] (pensare). Chiese agli studenti di spiegare la decisione.\nTeresa [[g4]] (ricordare) bene la discussione. Qualcuno [[g5]] (volere) inventare alcune risposte plausibili; altri proponevano di copiare un vecchio articolo. Lei [[g6]] (suggerire, forma composta) di dichiarare il problema. [[g7]] (avere) quindi scritto una nota: l’intervista non [[g8]] (essere) disponibile e sarebbe stata pubblicata soltanto dopo il controllo della persona interessata. La pagina rimasta vuota mostrava un limite del lavoro, ma evitava di nasconderlo.\nIl professore prese il fascicolo e lo portò in un’altra classe. Chiese se quella pagina fosse inutile. Alcuni ragazzi dissero di sì; altri notarono che insegnava qualcosa sul modo in cui si produce un giornale. Una risposta mancata non autorizza a creare una voce falsa. Il dibattito durò più della lettura degli altri articoli.\nMolti anni dopo Teresa ritrovò il fascicolo. [[g9]] (dimenticare, forma composta) quasi tutti i titoli, ma [[g10]] (ricordare) la pagina vuota. La mostrò a sua nipote, che stava preparando un blog. La ragazza domandò se avessero poi ricevuto l’intervista. Teresa non lo [[g11]] (sapere) più: possedeva soltanto il primo numero. Non trasformò quel vuoto di memoria in un finale perfetto. Disse che avrebbe cercato gli altri fascicoli e, se li avesse trovati, le avrebbe raccontato il seguito. Anche una storia personale può restare incompleta.\nLa nipote prese nota di quella distinzione: un ricordo sicuro, un dettaglio incerto e una domanda da controllare. Nel suo blog avrebbe potuto raccontare l’episodio della pagina bianca, ma avrebbe indicato che il seguito non [[g12]] (essere) noto. Non le sembrò una storia meno interessante. Le sembrò una storia in cui il lettore poteva capire meglio il confine fra testimonianza e ricostruzione.",
+   "prompt": "Completa il testo con i verbi tra parentesi: imperfetto o, dove c’è scritto «forma composta», trapassato prossimo.",
+   "text": "Nel suo ultimo anno di scuola, Teresa partecipò alla redazione di un giornale. Il primo numero uscì con una pagina bianca. Non [[g1]] (essere) una scelta artistica: il gruppo [[g2]] (aspettare, forma composta) un’intervista che non arrivò in tempo. Quando il professore vide il fascicolo, non disse subito che cosa ne [[g3]] (pensare). Chiese agli studenti di spiegare la decisione.\nTeresa [[g4]] (ricordare) bene la discussione. Qualcuno [[g5]] (volere) inventare alcune risposte plausibili; altri proponevano di copiare un vecchio articolo. Lei [[g6]] (suggerire, forma composta) di dichiarare il problema. [[g7]] (avere) quindi scritto una nota: l’intervista non [[g8]] (essere) disponibile e sarebbe stata pubblicata soltanto dopo il controllo della persona interessata. La pagina rimasta vuota mostrava un limite del lavoro, ma evitava di nasconderlo.\nIl professore prese il fascicolo e lo portò in un’altra classe. Chiese se quella pagina fosse inutile. Alcuni ragazzi dissero di sì; altri notarono che insegnava qualcosa sul modo in cui si produce un giornale. Una risposta mancata non autorizza a creare una voce falsa. Il dibattito durò più della lettura degli altri articoli.\nMolti anni dopo Teresa ritrovò il fascicolo. [[g9]] (dimenticare, forma composta) quasi tutti i titoli, ma [[g10]] (ricordare) la pagina vuota. La mostrò a sua nipote, che stava preparando un blog. La ragazza domandò se avessero poi ricevuto l’intervista. Teresa non lo [[g11]] (sapere) più: possedeva soltanto il primo numero. Non trasformò quel vuoto di memoria in un finale perfetto. Disse che avrebbe cercato gli altri fascicoli e, se li avesse trovati, le avrebbe raccontato il seguito. Anche una storia personale può restare incompleta.",
    "gaps": [
     {
      "id": "g1",
@@ -117,42 +119,9 @@
      "acceptedAnswers": [
       "sapeva"
      ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "era"
-     ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
-  },
-  {
-   "id": "q2",
-   "type": "gap_fill",
-   "prompt": "Completa le forme o le trasformazioni indicate.",
-   "text": "1. ricevere — passato prossimo — lui/lei → [[g1]]\n2. vendere — imperfetto — loro → [[g2]]\n3. ricevere — imperfetto — lui/lei → [[g3]]",
-   "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "ha ricevuto"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "vendevano"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "riceveva"
-     ]
-    }
-   ],
-   "promptHelp": "Ergänze die angegebenen Formen bzw. Umformungen."
+   "promptHelp": "Ergänze den Text mit den Verben in Klammern: imperfetto oder, wo „forma composta“ steht, trapassato prossimo."
   }
  ]
 }

@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 8,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -40,7 +40,8 @@
   "topicTitle": "Il futuro semplice",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1103
+  "order": 1103,
+  "kern": false
  },
  "questions": [
   {
@@ -48,24 +49,12 @@
    "type": "gap_fill",
    "prompt": "Completa le forme indicate.",
    "promptHelp": "Ergänze die angegebenen Formen.",
-   "text": "1. tornare · io · futuro → [[g1]]\n2. tornare · tu · futuro → [[g2]]\n3. tornare · lui/lei · futuro → [[g3]]\n4. tornare · noi · futuro → [[g4]]\n5. tornare · voi · futuro → [[g5]]\n6. tornare · loro · futuro → [[g6]]\n7. leggere · io · futuro → [[g7]]\n8. leggere · tu · futuro → [[g8]]\n9. leggere · lui/lei · futuro → [[g9]]\n10. leggere · noi · futuro → [[g10]]\n11. leggere · voi · futuro → [[g11]]\n12. leggere · loro · futuro → [[g12]]\n13. partire · io · futuro → [[g13]]\n14. partire · tu · futuro → [[g14]]\n15. partire · lui/lei · futuro → [[g15]]\n16. partire · noi · futuro → [[g16]]\n17. partire · voi · futuro → [[g17]]\n18. partire · loro · futuro → [[g18]]\n19. cercare · io · futuro → [[g19]]\n20. cercare · tu · futuro → [[g20]]\n21. cercare · lui/lei · futuro → [[g21]]\n22. cercare · noi · futuro → [[g22]]\n23. cercare · voi · futuro → [[g23]]\n24. cercare · loro · futuro → [[g24]]\n25. proporre · io · futuro → [[g25]]\n26. proporre · tu · futuro → [[g26]]\n27. proporre · lui/lei · futuro → [[g27]]\n28. proporre · noi · futuro → [[g28]]\n29. proporre · voi · futuro → [[g29]]\n30. proporre · loro · futuro → [[g30]]",
+   "text": "1. tornare · io · futuro → [[g1]]\n2. tornare · noi · futuro → [[g4]]\n3. tornare · loro · futuro → [[g6]]\n4. leggere · tu · futuro → [[g8]]\n5. leggere · lui/lei · futuro → [[g9]]\n6. leggere · voi · futuro → [[g11]]\n7. partire · io · futuro → [[g13]]\n8. partire · noi · futuro → [[g16]]\n9. partire · loro · futuro → [[g18]]\n10. cercare · io · futuro → [[g19]]\n11. cercare · lui/lei · futuro → [[g21]]\n12. cercare · voi · futuro → [[g23]]\n13. proporre · io · futuro → [[g25]]\n14. proporre · lui/lei · futuro → [[g27]]\n15. proporre · loro · futuro → [[g30]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
       "tornerò"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "tornerai"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "tornerà"
      ]
     },
     {
@@ -75,21 +64,9 @@
      ]
     },
     {
-     "id": "g5",
-     "acceptedAnswers": [
-      "tornerete"
-     ]
-    },
-    {
      "id": "g6",
      "acceptedAnswers": [
       "torneranno"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "leggerò"
      ]
     },
     {
@@ -105,21 +82,9 @@
      ]
     },
     {
-     "id": "g10",
-     "acceptedAnswers": [
-      "leggeremo"
-     ]
-    },
-    {
      "id": "g11",
      "acceptedAnswers": [
       "leggerete"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "leggeranno"
      ]
     },
     {
@@ -129,27 +94,9 @@
      ]
     },
     {
-     "id": "g14",
-     "acceptedAnswers": [
-      "partirai"
-     ]
-    },
-    {
-     "id": "g15",
-     "acceptedAnswers": [
-      "partirà"
-     ]
-    },
-    {
      "id": "g16",
      "acceptedAnswers": [
       "partiremo"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "partirete"
      ]
     },
     {
@@ -165,21 +112,9 @@
      ]
     },
     {
-     "id": "g20",
-     "acceptedAnswers": [
-      "cercherai"
-     ]
-    },
-    {
      "id": "g21",
      "acceptedAnswers": [
       "cercherà"
-     ]
-    },
-    {
-     "id": "g22",
-     "acceptedAnswers": [
-      "cercheremo"
      ]
     },
     {
@@ -189,39 +124,15 @@
      ]
     },
     {
-     "id": "g24",
-     "acceptedAnswers": [
-      "cercheranno"
-     ]
-    },
-    {
      "id": "g25",
      "acceptedAnswers": [
       "proporrò"
      ]
     },
     {
-     "id": "g26",
-     "acceptedAnswers": [
-      "proporrai"
-     ]
-    },
-    {
      "id": "g27",
      "acceptedAnswers": [
       "proporrà"
-     ]
-    },
-    {
-     "id": "g28",
-     "acceptedAnswers": [
-      "proporremo"
-     ]
-    },
-    {
-     "id": "g29",
-     "acceptedAnswers": [
-      "proporrete"
      ]
     },
     {

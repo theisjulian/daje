@@ -57,7 +57,9 @@
      "id": "s1",
      "start": "Giulia abita a Lecce. (Torino)",
      "acceptedAnswers": [
-      "non abita a Lecce, abita a Torino"
+      "non abita a Lecce, abita a Torino",
+      "non abita a Lecce, ma abita a Torino",
+      "non abita a Lecce, ma a Torino"
      ],
      "modelAnswer": "No, Giulia non abita a Lecce, abita a Torino."
     },
@@ -65,7 +67,9 @@
      "id": "s2",
      "start": "Torino è in Puglia. (Piemonte)",
      "acceptedAnswers": [
-      "non è in Puglia, è in Piemonte"
+      "non è in Puglia, è in Piemonte",
+      "non è in Puglia, ma è in Piemonte",
+      "non è in Puglia, ma in Piemonte"
      ],
      "modelAnswer": "No, Torino non è in Puglia, è in Piemonte."
     },
@@ -73,7 +77,9 @@
      "id": "s3",
      "start": "Leo parla cinese. (arabo)",
      "acceptedAnswers": [
-      "non parla cinese, parla arabo"
+      "non parla cinese, parla arabo",
+      "non parla cinese, ma parla arabo",
+      "non parla cinese, ma arabo"
      ],
      "modelAnswer": "No, Leo non parla cinese, parla arabo."
     },
@@ -81,7 +87,9 @@
      "id": "s4",
      "start": "Il Po è un lago. (un fiume)",
      "acceptedAnswers": [
-      "non è un lago, è un fiume"
+      "non è un lago, è un fiume",
+      "non è un lago, ma è un fiume",
+      "non è un lago, ma un fiume"
      ],
      "modelAnswer": "No, il Po non è un lago, è un fiume."
     },
@@ -89,7 +97,9 @@
      "id": "s5",
      "start": "Anna abita in periferia. (in centro)",
      "acceptedAnswers": [
-      "non abita in periferia, abita in centro"
+      "non abita in periferia, abita in centro",
+      "non abita in periferia, ma abita in centro",
+      "non abita in periferia, ma in centro"
      ],
      "modelAnswer": "No, Anna non abita in periferia, abita in centro."
     },
@@ -97,7 +107,9 @@
      "id": "s6",
      "start": "Filippo è di Torino. (di Lecce)",
      "acceptedAnswers": [
-      "non è di Torino, è di Lecce"
+      "non è di Torino, è di Lecce",
+      "non è di Torino, ma è di Lecce",
+      "non è di Torino, ma di Lecce"
      ],
      "modelAnswer": "No, Filippo non è di Torino, è di Lecce."
     },
@@ -105,7 +117,9 @@
      "id": "s7",
      "start": "I ragazzi prendono il treno. (la bici)",
      "acceptedAnswers": [
-      "non prendono il treno, prendono la bici"
+      "non prendono il treno, prendono la bici",
+      "non prendono il treno, ma prendono la bici",
+      "non prendono il treno, ma la bici"
      ],
      "modelAnswer": "No, i ragazzi non prendono il treno, prendono la bici."
     },
@@ -113,7 +127,9 @@
      "id": "s8",
      "start": "Marco sta male. (bene)",
      "acceptedAnswers": [
-      "non sta male, sta bene"
+      "non sta male, sta bene",
+      "non sta male, ma sta bene",
+      "non sta male, ma bene"
      ],
      "modelAnswer": "No, Marco non sta male, sta bene."
     }

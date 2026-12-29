@@ -40,7 +40,9 @@
   "topicTitle": "Testi e forme: ripasso",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1163
+  "order": 1163,
+  "rule": "**Come si completa un testo?** Leggi prima tutta la frase. Poi chiediti:\n| **Chi?** | il verbo concorda con la persona: _**i ragazzi** parl**ano**, **io e Luca** parl**iamo**_ |\n| **Quando?** | oggi, di solito → presente: _mangio_ · ieri, già → passato prossimo: _**ho** mangiato, **sono** andata_ |\n| **Un nome?** | guarda l’articolo: _**un** libro, **i** libri, **le** case_ |\n| **Un pronome?** | _Il libro? **Lo** leggo. La pizza? **La** mangio. A Sara? **Le** scrivo._ |\n**Due verbi importanti**\n| | io | tu | lui, lei | noi | voi | loro |\n| essere | sono | sei | è | siamo | siete | sono |\n| avere | ho | hai | ha | abbiamo | avete | hanno |\n**Le parole date:** comincia dalle lacune facili e cancella le parole già usate. Alla fine rileggi tutto.",
+  "ruleHelp": "**Lückentexte lösen:** Lies erst den ganzen Satz. Dann frage dich:\n- **Wer?** Das Verb richtet sich nach der Person (_i ragazzi parlano, io e Luca parliamo_).\n- **Wann?** heute, normalerweise → Präsens; gestern, schon → passato prossimo mit **avere** oder **essere**.\n- **Ein Nomen?** Der Artikel verrät Geschlecht und Zahl.\n- **Ein Pronomen?** _lo, la, li, le_ = ihn/es, sie (wen oder was?); _gli, le_ = ihm, ihr (wem?).\n**Wortkasten:** Fang mit den leichten Lücken an und streiche benutzte Wörter durch. Lies zum Schluss alles noch einmal."
  },
  "questions": [
   {
@@ -48,7 +50,7 @@
    "type": "gap_fill",
    "prompt": "Completa il racconto con il presente dei verbi tra parentesi.",
    "promptHelp": "Ergänze die Erzählung mit dem Präsens der Verben in Klammern.",
-   "text": "Oggi pomeriggio una classe [[g1]] (visitare) il centro culturale per preparare una mostra. Gli studenti [[g2]] (portare) fotografie, disegni e una scatola di vecchie cartoline. Quando [[g3]] (arrivare) nella sala, [[g4]] (mancare) proprio la scatola. La professoressa [[g5]] (chiedere) a tutti di controllare le borse. Due ragazzi [[g6]] (tornare) all’ingresso, mentre gli altri [[g7]] (cercare) vicino ai tavoli. Una volontaria [[g8]] (ricordare) che un gruppo precedente ha usato una scatola simile. [[g9]] (telefonare) al responsabile e gli [[g10]] (spiegare) il problema. Il responsabile [[g11]] (guardare) nel suo ufficio e [[g12]] (trovare) due scatole sullo scaffale. Una [[g13]] (contenere) fogli bianchi; l’altra è quella della classe. Un collega [[g14]] (dire): «Ho spostato la scatola per liberare il passaggio». La volontaria [[g15]] (scendere) nella sala e [[g16]] (consegnare) le cartoline agli studenti. Tutti controllano il contenuto: non manca nulla. Prima di cominciare il lavoro, una studentessa [[g17]] (scrivere) il nome della classe su un’etichetta. Alla fine del pomeriggio la mostra è pronta. La professoressa [[g18]] (ringraziare) i volontari e gli studenti [[g19]] (fotografare) il loro lavoro.",
+   "text": "Oggi pomeriggio una classe [[g1]] (visitare) il centro culturale per preparare una mostra. Gli studenti [[g2]] (portare) fotografie, disegni e una scatola di vecchie cartoline. Quando [[g3]] (arrivare) nella sala, [[g4]] (mancare) proprio la scatola. La professoressa [[g5]] (chiedere) a tutti di controllare le borse. Due ragazzi [[g6]] (tornare) all’ingresso, mentre gli altri [[g7]] (cercare) vicino ai tavoli. Una volontaria [[g9]] (telefonare) al responsabile e gli [[g10]] (spiegare) il problema. Il responsabile [[g11]] (guardare) nel suo ufficio e [[g12]] (trovare) la scatola sullo scaffale. La volontaria [[g15]] (scendere) nella sala e [[g16]] (consegnare) le cartoline agli studenti. Alla fine del pomeriggio la mostra è pronta e gli studenti [[g19]] (fotografare) il loro lavoro.",
    "gaps": [
     {
      "id": "g1",
@@ -93,15 +95,9 @@
      ]
     },
     {
-     "id": "g8",
-     "acceptedAnswers": [
-      "ricorda"
-     ]
-    },
-    {
      "id": "g9",
      "acceptedAnswers": [
-      "Telefona"
+      "telefona"
      ]
     },
     {
@@ -123,18 +119,6 @@
      ]
     },
     {
-     "id": "g13",
-     "acceptedAnswers": [
-      "contiene"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "dice"
-     ]
-    },
-    {
      "id": "g15",
      "acceptedAnswers": [
       "scende"
@@ -144,18 +128,6 @@
      "id": "g16",
      "acceptedAnswers": [
       "consegna"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "scrive"
-     ]
-    },
-    {
-     "id": "g18",
-     "acceptedAnswers": [
-      "ringrazia"
      ]
     },
     {

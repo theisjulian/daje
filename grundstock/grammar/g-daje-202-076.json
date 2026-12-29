@@ -46,7 +46,9 @@
   "topicTitle": "Informazioni e dialoghi",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1076
+  "order": 1076,
+  "rule": "**Leggere un avviso:** non devi capire ogni parola.\n- Leggi prima le domande: che cosa devi cercare?\n- Poi cerca nel testo le parole che rispondono:\n| Chi? | persone: _gli studenti, un’insegnante, i bambini_ |\n| Dove? | _**in** piazza, **al** primo piano, **vicino al** bar_ |\n| Quando? | _sabato (un sabato), **il** sabato (ogni sabato), **dalle** otto **alle** dieci_ |\n| Quanto? | _dieci euro, gratis, due ore_ |\n- Rispondi con poche parole: bastano le informazioni importanti.\n**Mettere in ordine un dialogo**\n- Il saluto è all’inizio; _grazie_ e _arrivederci_ sono alla fine.\n- Dopo una domanda cerca la risposta giusta.\n- Parole come _allora, a quell’ora, lì_ parlano di una frase precedente.",
+  "ruleHelp": "**Einen Aushang lesen:** Du musst nicht jedes Wort verstehen.\n- Lies zuerst die Fragen: Wonach suchst du?\n- Such dann die passenden Stellen: Chi? (wer), Dove? (wo), Quando? (wann), Quanto? (wie viel, wie lange).\n- Achtung: _sabato_ = am (kommenden) Samstag, _**il** sabato_ = samstags, jeden Samstag; _dalle … alle …_ = von … bis …\n- Antworte kurz, das Wichtige genügt.\n**Einen Dialog ordnen**\n- Die Begrüßung steht am Anfang, Dank und Abschied am Ende.\n- Such zu jeder Frage die passende Antwort.\n- Wörter wie _allora_ (dann, also), _a quell’ora_ (um diese Zeit), _lì_ (dort) beziehen sich auf etwas, das vorher gesagt wurde."
  },
  "questions": [
   {
@@ -70,7 +72,7 @@
    "id": "q1r3",
    "type": "open_answer",
    "prompt": "Come si dividono il lavoro gli studenti?",
-   "promptHelp": "Wie werden die Schülerinnen und Schüler die Arbeit aufteilen?",
+   "promptHelp": "Wie teilen die Schülerinnen und Schüler die Arbeit auf?",
    "modelAnswer": "In tre piccoli gruppi: informazioni ufficiali, mappa, domande.",
    "lines": 3
   },
@@ -79,12 +81,12 @@
    "type": "open_answer",
    "prompt": "Perché si devono verificare le condizioni prima di partire?",
    "promptHelp": "Warum muss man die Bedingungen vor der Abreise überprüfen?",
-   "modelAnswer": "Perché le condizioni possono cambiare.",
+   "modelAnswer": "Perché orari e prezzi possono cambiare.",
    "lines": 3
   }
  ],
  "reading": {
-  "text": "Il Pantheon si trova a Roma ed è anche una basilica. Per una visita, il Ministero della Cultura indica l’acquisto dei biglietti ufficiali sul portale Musei Italiani, nell’app oppure presso le casse e i distributori automatici sul posto. Non sono previsti biglietti ufficiali per saltare la fila. Le visite seguono l’ordine di arrivo. Prima della visita conviene verificare le condizioni aggiornate.\nUna classe prepara una visita. Gli studenti dividono il lavoro in piccoli gruppi. Il primo gruppo cerca le informazioni ufficiali, il secondo prepara una mappa e il terzo raccoglie le domande. Ogni gruppo ha un portavoce. Prima della partenza, tutti confrontano i risultati e controllano le fonti. La classe non usa messaggi pubblicitari come prova delle condizioni di ingresso. Durante la visita, gli studenti osservano l’edificio e prendono appunti. Dopo il ritorno, scrivono un breve resoconto e distinguono ciò che hanno visto dalle informazioni lette. Chi non partecipa può lavorare sulle immagini autorizzate e sui materiali ufficiali disponibili online.\n\n**Parole utili:** l’acquisto = der Kauf · presso = bei · la fila = die Schlange · conviene = es lohnt sich · verificare = überprüfen · il portavoce = der Sprecher · il resoconto = der Bericht · autorizzate = erlaubt",
+  "text": "Il Pantheon si trova a Roma ed è anche una basilica. Per una visita, il Ministero della Cultura indica l’acquisto dei biglietti ufficiali sul portale Musei Italiani, nell’app oppure presso le casse e i distributori automatici sul posto. Non sono previsti biglietti ufficiali per saltare la fila. Le visite seguono l’ordine di arrivo. Prima della visita conviene verificare le condizioni aggiornate, perché orari e prezzi possono cambiare.\nUna classe prepara una visita. Gli studenti dividono il lavoro in piccoli gruppi. Il primo gruppo cerca le informazioni ufficiali, il secondo prepara una mappa e il terzo raccoglie le domande. Ogni gruppo ha un portavoce. Prima della partenza, tutti confrontano i risultati e controllano le fonti. Durante la visita, gli studenti osservano l’edificio e prendono appunti. Dopo il ritorno, scrivono un breve resoconto.\n\n**Parole utili:** l’acquisto = der Kauf · presso = bei · la fila = die Schlange · conviene = es empfiehlt sich · verificare = überprüfen · il portavoce = der Sprecher · il resoconto = der Bericht",
   "origin": "own"
  },
  "reviewStatus": "unchecked"

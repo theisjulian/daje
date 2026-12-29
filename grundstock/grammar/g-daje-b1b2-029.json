@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 20,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -40,7 +40,8 @@
   "topicTitle": "Raccontare esperienze interculturali",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3029
+  "order": 3029,
+  "kern": false
  },
  "questions": [
   {
@@ -60,35 +61,11 @@
    "lines": 3
   },
   {
-   "id": "q1r3",
-   "type": "open_answer",
-   "prompt": "Chiede lavoro senza pause al personale?",
-   "promptHelp": "Verlangt Bianca vom Personal Arbeit ohne Pausen?",
-   "modelAnswer": "No; propone di discutere una diversa organizzazione dell’orario.",
-   "lines": 3
-  },
-  {
-   "id": "q1r4",
-   "type": "open_answer",
-   "prompt": "Quale incontro le piacerebbe?",
-   "promptHelp": "Welches Treffen würde Bianca gefallen?",
-   "modelAnswer": "Un incontro in cui i lettori presentino un libro senza una lunga relazione.",
-   "lines": 3
-  },
-  {
    "id": "q1r5",
    "type": "open_answer",
    "prompt": "Come usa la biblioteca suo fratello?",
    "promptHelp": "Wie nutzt Biancas Bruder die Bibliothek?",
    "modelAnswer": "Per studiare e cercare manuali.",
-   "lines": 3
-  },
-  {
-   "id": "q1r6",
-   "type": "open_answer",
-   "prompt": "La risposta del fratello è un sì incondizionato?",
-   "promptHelp": "Ist die Antwort des Bruders ein bedingungsloses Ja?",
-   "modelAnswer": "No, dipende dal programma.",
    "lines": 3
   },
   {
@@ -102,21 +79,19 @@
   {
    "id": "q1r8",
    "type": "short_answer",
-   "prompt": "Chi accompagna Karim in biblioteca?",
+   "prompt": "Il sabato mattina Karim non va in biblioteca da solo: chi porta con sé?",
    "acceptedAnswers": [
     "Sua sorella",
     "La sorella",
-    "La sua sorella",
     "Con sua sorella",
     "Va con sua sorella",
     "Accompagna sua sorella",
-    "Lo accompagna sua sorella",
-    "L’accompagna sua sorella",
-    "Sua sorella accompagna Karim",
-    "Karim accompagna sua sorella"
+    "Karim accompagna sua sorella",
+    "Porta sua sorella",
+    "Porta con sé sua sorella"
    ],
    "modelAnswer": "Sua sorella.",
-   "promptHelp": "Wer begleitet Karim in die Bibliothek?"
+   "promptHelp": "Samstagmorgens geht Karim nicht allein in die Bibliothek: Wen nimmt er mit?"
   },
   {
    "id": "q1r9",
@@ -127,27 +102,11 @@
    "lines": 3
   },
   {
-   "id": "q1r10",
-   "type": "open_answer",
-   "prompt": "Perché cambiare soltanto l’orario potrebbe non bastare?",
-   "promptHelp": "Warum könnte es nicht reichen, nur die Öffnungszeiten zu ändern?",
-   "modelAnswer": "Senza organizzare meglio gli spazi si potrebbe solo spostare il problema.",
-   "lines": 3
-  },
-  {
    "id": "q1r11",
    "type": "open_answer",
    "prompt": "Quale prova propone Karim?",
    "promptHelp": "Welchen Versuch schlägt Karim vor?",
    "modelAnswer": "Pomeriggi con usi diversi, poi raccolta di osservazioni.",
-   "lines": 3
-  },
-  {
-   "id": "q1r12",
-   "type": "open_answer",
-   "prompt": "Chi dovrebbe poter spiegare la propria scelta?",
-   "promptHelp": "Wer sollte die eigene Entscheidung erklären können?",
-   "modelAnswer": "Anche chi non partecipa.",
    "lines": 3
   },
   {

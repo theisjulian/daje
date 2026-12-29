@@ -47,31 +47,32 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Rispondi alle domande con perché. Attenzione all’ordine delle parole.",
-   "promptHelp": "Beantworte die Fragen mit perché. Achte auf die Wortstellung.",
-   "explanation": "La risposta comincia con perché.",
-   "explanationHelp": "Die Antwort beginnt mit perché.",
+   "prompt": "Rispondi alle domande con perché e il verbo al presente. Attenzione all’ordine delle parole.",
+   "promptHelp": "Beantworte die Fragen mit perché und dem Verb im Präsens. Achte auf die Wortstellung.",
+   "explanation": "La risposta comincia con perché; poi vengono la persona e il verbo coniugato: perché la mia bici è rotta.",
+   "explanationHelp": "Die Antwort beginnt mit perché; danach stehen Subjekt und konjugiertes Verb: perché la mia bici è rotta.",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "Perché studi l’italiano? (mi piace l’Italia)",
+     "start": "Perché studi l’italiano? (io / amare l’Italia)",
      "acceptedAnswers": [
-      "perché mi piace l’Italia"
+      "perché amo l’Italia"
      ],
-     "modelAnswer": "Perché mi piace l’Italia."
+     "modelAnswer": "Perché amo l’Italia."
     },
     {
      "id": "s2",
-     "start": "Perché resti a casa? (devo studiare)",
+     "start": "Perché resti a casa? (io / avere un compito domani)",
      "acceptedAnswers": [
-      "perché devo studiare"
+      "perché ho un compito domani",
+      "perché domani ho un compito"
      ],
-     "modelAnswer": "Perché devo studiare."
+     "modelAnswer": "Perché ho un compito domani."
     },
     {
      "id": "s3",
-     "start": "Perché vai in montagna? (amo la neve)",
+     "start": "Perché vai in montagna? (io / amare la neve)",
      "acceptedAnswers": [
       "perché amo la neve"
      ],
@@ -79,31 +80,32 @@
     },
     {
      "id": "s4",
-     "start": "Perché sei stanco? (ho giocato a calcio)",
+     "start": "Perché sei stanco? (io / dormire poco)",
      "acceptedAnswers": [
-      "perché ho giocato a calcio"
+      "perché dormo poco"
      ],
-     "modelAnswer": "Perché ho giocato a calcio."
+     "modelAnswer": "Perché dormo poco."
     },
     {
      "id": "s5",
-     "start": "Perché non vieni alla festa? (sono malato)",
+     "start": "Perché non vieni alla festa? (io / essere malato)",
      "acceptedAnswers": [
-      "perché sono malato"
+      "perché sono malato",
+      "perché sono malata"
      ],
      "modelAnswer": "Perché sono malato."
     },
     {
      "id": "s6",
-     "start": "Perché ti piace l’estate? (non c’è scuola)",
+     "start": "Perché ti piace l’estate? (noi / non avere scuola)",
      "acceptedAnswers": [
-      "perché non c’è scuola"
+      "perché non abbiamo scuola"
      ],
-     "modelAnswer": "Perché non c’è scuola."
+     "modelAnswer": "Perché non abbiamo scuola."
     },
     {
      "id": "s7",
-     "start": "Perché prendi l’autobus? (la mia bici è rotta)",
+     "start": "Perché prendi l’autobus? (la mia bici / essere rotta)",
      "acceptedAnswers": [
       "perché la mia bici è rotta"
      ],
@@ -111,9 +113,10 @@
     },
     {
      "id": "s8",
-     "start": "Perché sei contento? (oggi è il mio compleanno)",
+     "start": "Perché sei contento? (oggi / essere il mio compleanno)",
      "acceptedAnswers": [
-      "perché oggi è il mio compleanno"
+      "perché oggi è il mio compleanno",
+      "perché è il mio compleanno oggi"
      ],
      "modelAnswer": "Perché oggi è il mio compleanno."
     }

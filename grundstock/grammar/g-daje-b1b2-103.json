@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-103",
- "title": "Il sentiero interrotto (1)",
+ "title": "Il sentiero interrotto (2)",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: i tempi del passato nel racconto · Il sentiero interrotto (1) · livello medio.",
+ "description": "Ripasso: i tempi del passato nel racconto · Il sentiero interrotto (2) · livello medio.",
  "topics": [
   "Ripasso: i tempi del passato nel racconto",
   "Grammatik"
@@ -39,44 +39,40 @@
   "topicTitle": "Ripasso: i tempi del passato nel racconto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9300
+  "order": 9303,
+  "rule": "**Ogni tempo ha un compito nel racconto:**\n| imperfetto | sfondo: situazione, descrizione, abitudine | _**Pioveva** e la strada **era** vuota._ |\n| passato prossimo | azione conclusa: che cosa è successo? | _A un certo punto **è arrivato** un taxi._ |\n| trapassato prossimo | un fatto **ancora prima** | _**Avevo perso** l’ultimo autobus._ |\n| condizionale passato | futuro visto dal passato; desiderio non realizzato | _Ha detto che **sarebbe venuto**. **Avrei voluto** aspettare._ |\n**mentre** + imperfetto; durata chiusa (_per due ore_) + passato prossimo.\n**Ausiliare: essere** con i verbi riflessivi, molti verbi di movimento (_andare, uscire, salire, tornare_) e di cambiamento o stato (_nascere, diventare, rimanere, essere_); **avere** con l’oggetto diretto e con molti altri verbi (_camminare, dormire_).\n**Participio:** con essere concorda con il soggetto (_Marta è uscit**a**_); con avere resta in -o, ma concorda con lo, la, li, le (_**l’**ho incontrat**a**_).\nNei testi letterari c’è il **passato remoto** al posto del passato prossimo (_uscì_ = è uscito): basta riconoscerlo.",
+  "ruleHelp": "**Jede Zeit hat ihre Aufgabe:** **imperfetto** = Hintergrund, Beschreibung, Gewohnheit („wie war es?“); **passato prossimo** = abgeschlossene Handlung („was passierte dann?“); **trapassato prossimo** (_avevo / ero_ + Partizip) = war **vorher** schon geschehen (deutsch: „hatte / war …“); **condizionale passato** = Zukunft aus Sicht der Vergangenheit (_ha detto che sarebbe venuto_: er sagte, er würde kommen) oder unerfüllter Wunsch (_avrei voluto_: ich hätte gern …).\n_mentre_ + imperfetto; begrenzte Dauer (_per due ore_) + passato prossimo.\n**Hilfsverb:** _essere_ bei reflexiven Verben, vielen Verben der Bewegung und der Zustandsänderung; **anders als im Deutschen** auch bei _essere_ selbst (_sono stato_), aber _avere_ bei _ho camminato, ho nuotato_.\n**Partizip:** mit _essere_ an das Subjekt angleichen, mit _avere_ nur nach lo, la, li, le.\nDas **passato remoto** (_uscì_) in Erzähltexten musst du nur erkennen."
  },
  "estimatedMinutes": 10,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "La mattina della passeggiata Marta [[g1]] (controllare, imperfetto) il cielo dalla finestra. Durante la notte aveva piovuto e il gruppo aveva ricevuto un messaggio dalla guida. Il percorso previsto non [[g2]] (essere, imperfetto) praticabile. Marta aveva preparato lo zaino la sera prima ed era delusa, ma non voleva rinunciare all’intera giornata.\nLa guida [[g3]] (proporre, passato prossimo) un itinerario diverso, lungo una strada accessibile. Non sarebbe stato corretto cercare un passaggio improvvisato. Il gruppo ha accettato e si è fermato nel paese vicino. Una piccola esposizione raccontava la costruzione del vecchio acquedotto. Marta [[g4]] (conoscere, imperfetto) quel paese soltanto come un punto sulla carta; ora scopriva un motivo per visitarlo.\nAll’uscita un volontario ha mostrato alcune fotografie. Il gruppo [[g5]] (domandare, passato prossimo) chi le avesse scattate e se fosse possibile citarle nel diario di viaggio. Il volontario non sapeva rispondere per tutte le immagini e ha indicato i recapiti dell’archivio. Marta ha annotato la domanda invece di fotografare tutto senza pensarci.\nNel pomeriggio il tempo è migliorato, ma il percorso iniziale è rimasto escluso. La guida [[g6]] (spiegare, passato prossimo) che un cielo sereno non elimina automaticamente i problemi del terreno. Tornando a casa, Marta ha scritto che il viaggio non era andato come previsto. [[g7]] (avere, imperfetto) però imparato a cambiare programma senza trattare l’imprevisto come un fallimento.",
+   "prompt": "La passeggiata nel bosco non era possibile: Marta e il suo gruppo hanno visitato una piccola esposizione in paese. Completa la seconda parte del racconto. Usa le indicazioni tra parentesi.",
+   "text": "All’uscita un volontario ha mostrato alcune fotografie. Il gruppo [[g5]] (domandare, passato prossimo) chi le [[g8]] (scattare, congiuntivo trapassato) e se fosse possibile citarle nel diario di viaggio. Il volontario non sapeva rispondere per tutte le immagini e [[g9]] (indicare, passato prossimo) i recapiti dell’archivio. Marta ha annotato la domanda invece di fotografare tutto senza pensarci.\nNel pomeriggio il tempo è migliorato, ma il percorso iniziale [[g10]] (rimanere, passato prossimo) chiuso. La guida [[g6]] (spiegare, passato prossimo) che un cielo sereno non elimina automaticamente i problemi del terreno. Tornando a casa, Marta [[g11]] (scrivere, passato prossimo) nel diario che il viaggio non [[g12]] (andare, trapassato prossimo) come previsto. [[g7]] (avere, imperfetto) però imparato a cambiare programma senza trattare l’imprevisto come un fallimento.",
    "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "controllava"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "era"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "ha proposto"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "conosceva"
-     ]
-    },
     {
      "id": "g5",
      "acceptedAnswers": [
       "ha domandato"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "avesse scattate"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "ha indicato"
+     ]
+    },
+    {
+     "id": "g10",
+     "acceptedAnswers": [
+      "è rimasto"
      ]
     },
     {
@@ -86,13 +82,27 @@
      ]
     },
     {
+     "id": "g11",
+     "acceptedAnswers": [
+      "ha scritto"
+     ]
+    },
+    {
+     "id": "g12",
+     "acceptedAnswers": [
+      "era andato"
+     ]
+    },
+    {
      "id": "g7",
      "acceptedAnswers": [
       "Aveva"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+   "promptHelp": "Die Wanderung war nicht möglich: Marta und ihre Gruppe haben im Dorf eine kleine Ausstellung besucht. Ergänze den zweiten Teil der Erzählung. Beachte die Angaben in Klammern.",
+   "explanation": "Passato prossimo per le azioni in ordine: «ha domandato», «ha indicato», «ha spiegato», «ha scritto»; con rimanere si usa essere: «è rimasto». Trapassato per ciò che era successo prima: «era andato». Nella domanda indiretta: «chi le avesse scattate» (le = le fotografie, quindi -e).",
+   "explanationHelp": "Passato prossimo für die Handlungen der Reihe nach (rimanere mit essere); trapassato für das, was vorher war. Indirekte Frage: chi le avesse scattate (le = le fotografie, daher -e)."
   }
  ]
 }

@@ -58,7 +58,10 @@
      "acceptedAnswers": [
       "mi aspettassi",
       "mi fossi aspettato",
-      "mi fossi aspettata"
+      "mi fossi aspettata",
+      "pensassi",
+      "credessi",
+      "immaginassi"
      ],
      "modelAnswer": "La gita è stata più bella di quanto mi aspettassi."
     },
@@ -121,7 +124,10 @@
       "avessi creduto",
       "avessi pensato",
       "immaginassi",
-      "mi aspettassi"
+      "mi aspettassi",
+      "avessi immaginato",
+      "mi fossi aspettato",
+      "mi fossi aspettata"
      ],
      "modelAnswer": "La riunione è durata più di quanto credessi."
     }

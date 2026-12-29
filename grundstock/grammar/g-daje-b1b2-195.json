@@ -54,7 +54,7 @@
   "origin": "own",
   "order": 3195
  },
- "estimatedMinutes": 18,
+ "estimatedMinutes": 12,
  "questions": [
   {
    "id": "q1",
@@ -69,8 +69,8 @@
      "id": "g1",
      "options": [
       "Collega",
-      "Divide",
-      "Separa"
+      "Colloca",
+      "Raccoglie"
      ],
      "answer": "Collega"
     },
@@ -78,8 +78,8 @@
      "id": "g2",
      "options": [
       "raccordo",
-      "rottura",
-      "vista"
+      "accordo",
+      "ricordo"
      ],
      "answer": "raccordo"
     },
@@ -87,8 +87,8 @@
      "id": "g3",
      "options": [
       "traffico",
-      "silenzio",
-      "vuoto"
+      "trasloco",
+      "trasferimento"
      ],
      "answer": "traffico"
     },
@@ -96,8 +96,8 @@
      "id": "g4",
      "options": [
       "sostituito",
-      "sospeso",
-      "sottratto"
+      "restituito",
+      "istituito"
      ],
      "answer": "sostituito"
     },
@@ -105,8 +105,8 @@
      "id": "g5",
      "options": [
       "sollevata",
-      "affondata",
-      "chiusa"
+      "rilevata",
+      "allevata"
      ],
      "answer": "sollevata"
     },
@@ -114,8 +114,8 @@
      "id": "g6",
      "options": [
       "negozi",
-      "alberi",
-      "scuole"
+      "negoziati",
+      "negozianti"
      ],
      "answer": "negozi"
     },
@@ -123,8 +123,8 @@
      "id": "g7",
      "options": [
       "proventi",
-      "debiti",
-      "danni"
+      "provvedimenti",
+      "preventivi"
      ],
      "answer": "proventi"
     },
@@ -132,8 +132,8 @@
      "id": "g8",
      "options": [
       "manutenzione",
-      "distruzione",
-      "vendita"
+      "detenzione",
+      "manifestazione"
      ],
      "answer": "manutenzione"
     },
@@ -141,8 +141,8 @@
      "id": "g9",
      "options": [
       "danneggiato",
-      "inaugurato",
-      "restaurato"
+      "peggiorato",
+      "svantaggiato"
      ],
      "answer": "danneggiato"
     },
@@ -159,8 +159,8 @@
      "id": "g11",
      "options": [
       "bando",
-      "banco",
-      "bagno"
+      "comando",
+      "bilancio"
      ],
      "answer": "bando"
     },
@@ -168,8 +168,8 @@
      "id": "g12",
      "options": [
       "arcata",
-      "scala",
-      "torre"
+      "navata",
+      "cornice"
      ],
      "answer": "arcata"
     }

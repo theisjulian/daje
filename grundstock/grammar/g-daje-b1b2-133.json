@@ -31,7 +31,7 @@
    }
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 12,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -53,7 +53,8 @@
   "topicTitle": "Passato remoto: riconoscere e comprendere",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3133
+  "order": 3133,
+  "kern": false
  },
  "questions": [
   {

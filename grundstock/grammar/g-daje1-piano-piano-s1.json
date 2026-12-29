@@ -1,0 +1,130 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-piano-piano-s1",
+ "title": "C’era una volta …",
+ "language": "it",
+ "level": "A1",
+ "description": "Piano piano: raddoppiare una parola · C’era una volta … · livello difficile.",
+ "topics": [
+  "Piano piano: raddoppiare una parola",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Adjektive; Modifizierung durch molto/poco und Doppelung"
+ },
+ "grammar": {
+  "topic": "daje1-piano-piano",
+  "topicTitle": "Piano piano: raddoppiare una parola",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 23,
+  "rule": "Per dire **molto** in italiano possiamo anche **dire la parola due volte**:\n| normale | con **molto** | con la parola doppia |\n| un paese piccolo | un paese **molto** piccolo | un paese **piccolo piccolo** |\n| Lui guida piano. | Lui guida **molto** piano. | Lui guida **piano piano**. |\n- L’aggettivo va d’accordo con il nome, tutte e due le volte: _una stanza **bianca bianca**, due occhi **neri neri**_.\n- **molto** e la parola doppia non vanno insieme: o _molto piccolo_ o _piccolo piccolo_.\n- La parola doppia si usa quando parliamo o raccontiamo, soprattutto con parole **corte**. **molto** va bene sempre: _un esercizio **molto** difficile_.\n- Due espressioni speciali: **così così** (né bene né male) e **quasi quasi** (ho una mezza idea: forse lo faccio).",
+  "ruleHelp": "Statt mit **molto** kann man auf Italienisch auch verstärken, indem man das Wort **verdoppelt**: _un paese piccolo piccolo_ = ein ganz, ganz kleiner Ort; _piano piano_ = ganz leise / ganz langsam.\nDas Adjektiv richtet sich beide Male nach dem Nomen: _una stanza bianca bianca_.\n**Entweder** molto **oder** Verdopplung, nie beides zusammen.\nDie Verdopplung klingt lebendig und passt zum Sprechen und Erzählen, vor allem bei **kurzen** Wörtern. **molto** passt immer, auch bei langen Wörtern: _molto difficile_.\nZwei feste Ausdrücke: **così così** = so lala; **quasi quasi** = „ich hätte fast Lust …“."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "In ogni frase c’è un errore. Correggilo.",
+   "promptHelp": "In jedem Satz steckt ein Fehler. Korrigiere ihn.",
+   "explanation": "L’aggettivo va d’accordo con il nome (mele rosse rosse, la borsa piccola piccola). Molto va prima dell’aggettivo e mai con la parola doppia. Così così = né bene né male; quasi quasi = forse lo faccio.",
+   "explanationHelp": "Das Adjektiv richtet sich nach dem Nomen. molto steht vor dem Adjektiv und nie zusammen mit der Verdopplung. così così = so lala; quasi quasi = ich hätte fast Lust.",
+   "type": "error_correction",
+   "text": "Sul tavolo ci sono due mele [[g1]].\nSofia ha i capelli [[g2]].\n– Come stai? – [[g3]]. Ho un po’ di mal di testa.\nHo fame: [[g4]] prendo una pizza!\nIl treno parte [[g5]].\nLa borsa è [[g6]], ma costa cento euro.\nHa nevicato e le montagne sono [[g7]].\nOggi il mare è [[g8]]: andiamo a nuotare!",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "rossa rossa",
+     "acceptedAnswers": [
+      "rosse rosse",
+      "molto rosse"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "corto corto",
+     "acceptedAnswers": [
+      "corti corti",
+      "molto corti"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "Quasi quasi",
+     "acceptedAnswers": [
+      "Così così"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "così così",
+     "acceptedAnswers": [
+      "quasi quasi"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "molto piano piano",
+     "acceptedAnswers": [
+      "piano piano",
+      "molto piano",
+      "pian piano"
+     ]
+    },
+    {
+     "id": "g6",
+     "wrong": "piccolo piccolo",
+     "acceptedAnswers": [
+      "piccola piccola",
+      "molto piccola"
+     ]
+    },
+    {
+     "id": "g7",
+     "wrong": "bianche molto",
+     "acceptedAnswers": [
+      "molto bianche",
+      "bianche bianche"
+     ]
+    },
+    {
+     "id": "g8",
+     "wrong": "molto calmo calmo",
+     "acceptedAnswers": [
+      "calmo calmo",
+      "molto calmo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Scrivi l’inizio di una piccola favola (5–6 frasi al presente). Usa almeno tre parole doppie e una volta molto.",
+   "promptHelp": "Schreibe den Anfang eines kleinen Märchens (5–6 Sätze im Präsens). Verwende mindestens drei verdoppelte Wörter und einmal molto.",
+   "type": "open_answer",
+   "modelAnswer": "In un paese lontano lontano abita una bambina. La sua casa è piccola piccola, ma molto bella. Un giorno la bambina trova davanti alla porta un gatto nero nero. Il gatto ha fame e parla piano piano: «Quasi quasi mangio la tua pizza!» La bambina ride e mangia la pizza con lui.",
+   "lines": 6
+  }
+ ]
+}

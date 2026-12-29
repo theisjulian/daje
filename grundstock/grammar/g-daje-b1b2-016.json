@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -40,22 +40,24 @@
   "topicTitle": "Collegare testi e gestire dialoghi",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3016
+  "order": 3016,
+  "rule": "Un testo è chiaro quando ogni frase **si collega** alla precedente.\n| richiamare | pronomi e dimostrativi: _Ho scritto a **Paola**. **Lei** non ha risposto: **questo** mi preoccupa._ |\n| ordinare | _innanzitutto, poi, inoltre, infine_ |\n| contrastare | _però, tuttavia, invece_ |\n| spiegare | _infatti, perché, cioè_ |\n| concludere | _quindi, perciò, insomma_ |\n**Per ricostruire un testo:** trova l’inizio (saluto, tema) e la fine (conclusione, congedo). Poi cerca le coppie: domanda e risposta, _una_ cosa nuova e _la_ stessa cosa già nota, un nome e il suo pronome.\n**In un dialogo**\n| prendere la parola | _Scusa se ti interrompo … · Posso dire una cosa?_ |\n| chiarire | _In che senso? · Vuoi dire che …?_ |\n| essere d’accordo, o no | _Hai ragione. · Capisco, però …_ |\n| proporre | _Che ne dici di …? · Facciamo così: …_ |",
+  "ruleHelp": "Ein Text ist gut verständlich, wenn jeder Satz an den vorigen **anknüpft**: durch Pronomen und Demonstrativa (questo, lei) und durch Konnektoren: _innanzitutto_ (zunächst), _inoltre_ (außerdem), _infine_ (schließlich), _tuttavia_ (dennoch), _invece_ (dagegen), _infatti_ (nämlich), _cioè_ (das heißt), _perciò_ (deshalb), _insomma_ (kurz gesagt).\n**Texte ordnen:** Such zuerst Anfang und Schluss, dann Paare: Frage und Antwort, etwas Neues mit **un/una** und dasselbe mit **il/la**, ein Nomen und sein Pronomen.\n**Im Gespräch:** das Wort ergreifen (_Scusa se ti interrompo_), nachfragen (_In che senso?_ = Wie meinst du das?), zustimmen oder widersprechen (_Hai ragione. / Capisco, però …_), vorschlagen (_Che ne dici di …?_ = Was hältst du von …?)."
  },
  "questions": [
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Ricostruisci la mail di Pietro dai blocchi A–P: scrivi l’ordine delle lettere, per esempio «I – D – …». Alcune indicazioni possono stare anche in un altro punto: confronta poi con la proposta e controlla i collegamenti.",
-   "promptHelp": "Bringe Pietros Mail aus den Abschnitten A–P in eine Reihenfolge: Schreibe die Buchstaben der Reihe nach auf, z. B. „I – D – …“. Manche Hinweise passen auch an eine andere Stelle: Vergleiche danach mit dem Vorschlag und prüfe die Übergänge.",
-   "modelAnswer": "Proposta: I – D – E – K – M – F – L – O – B – G – A – P – C – J – N – H",
-   "explanation": "Fissi sono l’inizio (I, D) e la fine (N, H). M → F: «Chiedigli» si riferisce ai partecipanti. L → O: «I loro genitori … prenderle» si riferisce alle due ragazze nuove. P → C: «a tutte» sono le domande nella busta. Altre posizioni (per es. K, A, G) possono variare, se il testo resta logico.",
-   "explanationHelp": "Fest stehen der Anfang (I, D) und der Schluss (N, H). M → F: „Chiedigli“ meint die Teilnehmenden. L → O: „I loro genitori … prenderle“ meint die zwei neuen Mädchen. P → C: „a tutte“ sind die Fragen im Umschlag. Andere Stellen (z. B. K, A, G) können wechseln, wenn der Text logisch bleibt.",
+   "prompt": "Ricostruisci la mail di Pietro dai blocchi A–J: scrivi l’ordine delle lettere, per esempio «E – C – …». Poi confronta con la proposta e controlla i collegamenti.",
+   "promptHelp": "Bringe Pietros Mail aus den Abschnitten A–J in die richtige Reihenfolge: Schreibe die Buchstaben der Reihe nach auf, z. B. „E – C – …“. Vergleiche danach mit dem Vorschlag und prüfe die Übergänge.",
+   "modelAnswer": "Proposta: E – C – J – G – B – H – F – A – I – D",
+   "explanation": "E (saluto) apre la mail, D (saluto finale) la chiude. C → J: prima le chiavi, poi «quando sei dentro». B → H: «I loro genitori … prenderle» si riferisce alle due ragazze nuove. H → F: prima la scelta del libro, poi «dopo la lettura». F → A: «a tutte» sono le domande nella busta. I: «prima di uscire».",
+   "explanationHelp": "E (Begrüßung) eröffnet die Mail, D (Schlussgruß) beendet sie. C → J: erst die Schlüssel, dann „quando sei dentro“. B → H: „I loro genitori … prenderle“ meint die zwei neuen Mädchen. H → F: erst die Wahl des Buchs, dann „dopo la lettura“. F → A: „a tutte“ sind die Fragen im Umschlag. I: „prima di uscire“.",
    "lines": 3
   }
  ],
  "reading": {
-  "text": "A — Le forbici servono soltanto per il cartellone finale; tienile sul tavolo grande.\n\nB — Non leggere subito la tua scelta: lascia che siano loro a proporre un ordine.\n\nC — Non occorre rispondere a tutte oggi.\n\nD — Ti scrivo le cose essenziali, così non dovrai cercare ogni informazione nei vecchi messaggi.\n\nE — Prima di aprire la sala, prendi le chiavi dalla reception. La responsabile te le consegnerà dopo aver controllato il registro.\n\nF — Chiedigli di scegliere una sedia e di lasciare libero il passaggio.\n\nG — Se qualcuno si stanca, può sfogliare un altro volume nell’angolo tranquillo.\n\nH — A domani, Pietro.\n\nI — Ciao Nadia, grazie perché mi sostituisci al laboratorio di lettura.\n\nJ — Scrivimi quali temi hanno interessato di più il gruppo e se manca qualche materiale. Prima di uscire, controlla le finestre, spegni la luce e restituisci le chiavi.\n\nK — Il cartellone con i nomi è nel mio armadio: appendilo vicino alla porta.\n\nL — Le due ragazze nuove non conoscono ancora il gruppo: presentale agli altri, senza obbligarle a raccontare subito qualcosa.\n\nM — I partecipanti arrivano alle quattro.\n\nN — Il laboratorio riesce anche quando il programma cambia: l’importante è che tutti trovino un modo per partecipare.\n\nO — I loro genitori verranno a prenderle alle cinque e mezza. Per cominciare, mostra tre copertine e domanda quale libro incuriosisce di più.\n\nP — Dopo la lettura, raccogli le domande in una busta.",
+  "text": "A — Non occorre rispondere a tutte oggi: le riprenderemo la settimana prossima.\n\nB — Le due ragazze nuove non conoscono ancora il gruppo: presentale agli altri, senza obbligarle a raccontare subito qualcosa.\n\nC — Prima di aprire la sala, prendi le chiavi dalla reception. La responsabile te le consegnerà dopo aver controllato il registro.\n\nD — Il laboratorio riesce anche quando il programma cambia: l’importante è che tutti trovino un modo per partecipare. A domani, Pietro.\n\nE — Ciao Nadia, grazie di sostituirmi al laboratorio di lettura. Ti scrivo le cose essenziali, così non dovrai cercare ogni informazione nei vecchi messaggi.\n\nF — Dopo la lettura, raccogli in una busta le domande dei ragazzi.\n\nG — I partecipanti arrivano alle quattro. Chiedigli di scegliere una sedia e di lasciare libero il passaggio.\n\nH — I loro genitori verranno a prenderle alle cinque e mezza. Per cominciare la lettura, mostra tre copertine e chiedi quale libro incuriosisce di più il gruppo. Non dire subito quale sceglieresti tu.\n\nI — Prima di uscire, controlla le finestre, spegni la luce e restituisci le chiavi. Poi scrivimi quali temi hanno interessato di più il gruppo.\n\nJ — Quando sei dentro, prendi dal mio armadio il cartellone con i nomi: appendilo vicino alla porta.",
   "origin": "own"
  }
 }

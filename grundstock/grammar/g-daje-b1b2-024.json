@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 30,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -46,12 +46,12 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Racconta un’abitudine della tua infanzia e un episodio che l’ha cambiata. Distingui lo sfondo all’imperfetto dagli eventi al passato prossimo. Scrivi 160–220 parole.",
-   "modelAnswer": "Da bambino passavo quasi tutti i sabati dai miei nonni. Abitavano vicino a una piccola stazione e, dopo pranzo, andavamo a guardare i treni. Mio nonno conosceva gli orari a memoria, mentre io inventavo storie sulle persone che partivano. Pensavo che ogni viaggio dovesse portare molto lontano per essere interessante.\nUn sabato il nonno mi ha proposto di salire sul treno invece di osservarlo soltanto. Abbiamo comprato due biglietti per il paese successivo. Il viaggio è durato poco e all’inizio sono rimasto deluso: mi aspettavo montagne, gallerie e città sconosciute. Poi siamo scesi e abbiamo cercato un posto dove sederci.\nIn una piazza c’era un uomo che riparava una bicicletta. Gli abbiamo chiesto informazioni e lui ci ha raccontato la storia della fontana. Non era una storia straordinaria, ma io non l’avevo mai sentita. Abbiamo trascorso il pomeriggio parlando e osservando le strade.\nDa quel giorno ho continuato ad andare alla stazione, però guardavo anche i nomi delle fermate vicine. Avevo capito che la distanza non decide da sola quanto possa essere nuovo un luogo. A volte basta scendere dove prima passavamo senza fermarci.",
+   "prompt": "Racconta un’abitudine della tua infanzia e un episodio che l’ha cambiata. Distingui lo sfondo all’imperfetto dagli eventi al passato prossimo. Scrivi 140–180 parole.",
+   "modelAnswer": "Da bambino passavo quasi tutti i sabati dai miei nonni. Abitavano vicino a una piccola stazione e, dopo pranzo, andavamo a guardare i treni. Mio nonno conosceva gli orari a memoria, mentre io inventavo storie sulle persone che partivano. Pensavo che ogni viaggio dovesse portare molto lontano per essere interessante.\nUn sabato il nonno mi ha proposto di salire sul treno invece di osservarlo soltanto. Abbiamo comprato due biglietti per il paese successivo. Il viaggio è durato poco e all’inizio sono rimasto deluso: mi aspettavo montagne, gallerie e città sconosciute. Poi siamo scesi e abbiamo cercato un posto dove sederci.\nIn una piazza c’era un uomo che riparava una bicicletta. Gli abbiamo chiesto informazioni e lui ci ha raccontato la storia della fontana. Non era una storia straordinaria, ma io non l’avevo mai sentita. Abbiamo trascorso il pomeriggio parlando e osservando le strade.\nDa quel giorno ho continuato ad andare alla stazione, però guardavo anche i nomi delle fermate vicine. Avevo capito che la distanza non decide da sola quanto possa essere nuovo un luogo.",
    "lines": 15,
    "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
    "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",
-   "promptHelp": "Erzähle von einer Gewohnheit aus deiner Kindheit und einem Erlebnis, das sie verändert hat. Unterscheide den Hintergrund im imperfetto von den Ereignissen im passato prossimo. Schreibe 160–220 Wörter."
+   "promptHelp": "Erzähle von einer Gewohnheit aus deiner Kindheit und einem Erlebnis, das sie verändert hat. Unterscheide den Hintergrund im imperfetto von den Ereignissen im passato prossimo. Schreibe 140–180 Wörter."
   }
  ]
 }

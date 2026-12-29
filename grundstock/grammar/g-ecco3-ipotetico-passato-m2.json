@@ -57,7 +57,9 @@
      "id": "s1",
      "start": "Non ho studiato, quindi ho preso quattro. → Se avessi studiato, …",
      "acceptedAnswers": [
-      "non avrei preso quattro"
+      "non avrei preso quattro",
+      "avrei preso un voto migliore",
+      "avrei preso un bel voto"
      ],
      "modelAnswer": "Se avessi studiato, non avrei preso quattro."
     },
@@ -65,7 +67,9 @@
      "id": "s2",
      "start": "Luca è rimasto a casa, quindi ha perso il concerto. → Se Luca fosse venuto con noi, …",
      "acceptedAnswers": [
-      "non avrebbe perso il concerto"
+      "non avrebbe perso il concerto",
+      "avrebbe visto il concerto",
+      "avrebbe sentito il concerto"
      ],
      "modelAnswer": "Se Luca fosse venuto con noi, non avrebbe perso il concerto."
     },
@@ -73,7 +77,8 @@
      "id": "s3",
      "start": "Avete fatto tardi, quindi avete perso il film. → Se non aveste fatto tardi, …",
      "acceptedAnswers": [
-      "non avreste perso il film"
+      "non avreste perso il film",
+      "avreste visto il film"
      ],
      "modelAnswer": "Se non aveste fatto tardi, non avreste perso il film."
     },
@@ -81,7 +86,8 @@
      "id": "s4",
      "start": "Pioveva, quindi i ragazzi sono rimasti a casa. → Se non avesse piovuto, i ragazzi …",
      "acceptedAnswers": [
-      "non sarebbero rimasti a casa"
+      "non sarebbero rimasti a casa",
+      "sarebbero usciti"
      ],
      "modelAnswer": "Se non avesse piovuto, i ragazzi non sarebbero rimasti a casa."
     },
@@ -89,7 +95,8 @@
      "id": "s5",
      "start": "Hai spento il telefono, quindi non ti ho trovato. → Se tu …, ti avrei trovato.",
      "acceptedAnswers": [
-      "non avessi spento il telefono"
+      "non avessi spento il telefono",
+      "avessi lasciato acceso il telefono"
      ],
      "modelAnswer": "Se tu non avessi spento il telefono, ti avrei trovato."
     },
@@ -97,7 +104,8 @@
      "id": "s6",
      "start": "I ragazzi hanno perso l’autobus, quindi sono arrivati tardi. → Se i ragazzi …, non sarebbero arrivati tardi.",
      "acceptedAnswers": [
-      "non avessero perso l’autobus"
+      "non avessero perso l’autobus",
+      "avessero preso l’autobus"
      ],
      "modelAnswer": "Se i ragazzi non avessero perso l’autobus, non sarebbero arrivati tardi."
     },
@@ -105,7 +113,10 @@
      "id": "s7",
      "start": "Giulia ha dimenticato la crema solare, quindi si è bruciata. → Se Giulia …, non si sarebbe bruciata.",
      "acceptedAnswers": [
-      "non avesse dimenticato la crema"
+      "non avesse dimenticato la crema",
+      "avesse messo la crema",
+      "avesse portato la crema",
+      "avesse preso la crema"
      ],
      "modelAnswer": "Se Giulia non avesse dimenticato la crema solare, non si sarebbe bruciata."
     },
@@ -113,7 +124,9 @@
      "id": "s8",
      "start": "Luca e Paolo sono partiti tardi, quindi hanno trovato traffico. → Se Luca e Paolo …, non avrebbero trovato traffico.",
      "acceptedAnswers": [
-      "non fossero partiti tardi"
+      "non fossero partiti tardi",
+      "fossero partiti prima",
+      "fossero partiti presto"
      ],
      "modelAnswer": "Se Luca e Paolo non fossero partiti tardi, non avrebbero trovato traffico."
     }

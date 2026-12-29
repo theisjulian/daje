@@ -1,0 +1,195 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-coesione-l1",
+ "title": "A che cosa serve il connettivo?",
+ "language": "it",
+ "level": "B1",
+ "description": "Coesione, connettivi e segnali discorsivi · A che cosa serve il connettivo? · livello facile.",
+ "topics": [
+  "Coesione, connettivi e segnali discorsivi",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quarto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It11 1.2"
+ },
+ "grammar": {
+  "topic": "it11-coesione",
+  "topicTitle": "Coesione, connettivi e segnali discorsivi",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 41,
+  "rule": "I **connettivi** collegano le frasi e mostrano il rapporto tra le idee.\n| **funzione** | **+ indicativo** | **+ congiuntivo** |\n| aggiunta | inoltre, anche, non solo … ma anche | – |\n| contrasto | ma, però, tuttavia, invece, mentre | – |\n| causa | perché, poiché, siccome, dato che | – |\n| conseguenza | quindi, perciò, di conseguenza, così | – |\n| concessione | anche se | benché, sebbene, nonostante |\n| scopo | – | affinché, perché |\n| tempo | quando, mentre, appena, dopo che, finché | prima che |\n| condizione | se (ipotesi reale) | purché, a patto che |\n**Attenzione**\n- **perché** + indicativo = causa: _Ti aiuto **perché sei** mio amico._ · **perché** + congiuntivo = scopo: _Ti aiuto **perché** tu **possa** finire._\n- **anche se** e **benché** hanno lo stesso significato, ma un modo diverso: _**Anche se è** tardi, resto. **Benché sia** tardi, resto._\n- **siccome** sta di solito all’inizio: _**Siccome** è tardi, vado._\n- Stesso soggetto? Di solito **per** e **prima di** + infinito: _Esco presto **per** arrivare puntuale._",
+  "ruleHelp": "**Konnektoren** zeigen, wie zwei Gedanken zusammenhängen.\nZusatz: _inoltre_ (außerdem) · Gegensatz: _però, tuttavia_ (jedoch), _invece_ (dagegen), _mentre_ (während) · Grund: _poiché, siccome, dato che_ (da, weil) · Folge: _quindi, perciò, di conseguenza_ (also, deshalb, folglich) · Einräumung: _anche se, benché, sebbene, nonostante_ (obwohl) · Zweck: _affinché, perché_ (damit) · Zeit: _appena_ (sobald), _dopo che_ (nachdem), _finché_ (solange), _prima che_ (bevor) · Bedingung: _purché, a patto che_ (vorausgesetzt, dass).\n**Congiuntivo** steht nach benché, sebbene, nonostante, affinché, prima che, purché, a patto che. **Anche se** (obwohl) steht mit dem **Indikativ**.\n**perché** heißt mit Indikativ „weil“, mit congiuntivo „damit“. **siccome** steht meist am Satzanfang.\nGleiches Subjekt in beiden Sätzen: meist _per_ / _prima di_ + Infinitiv (um … zu / bevor)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Che cosa esprime il connettivo? Classifica le frasi.",
+   "promptHelp": "Was drückt der Konnektor aus? Ordne die Sätze zu.",
+   "explanation": "Causa: siccome, dato che. Conseguenza: perciò, di conseguenza. Scopo: per + infinito, affinché + congiuntivo. Aggiunta: inoltre, non solo … ma anche. Contrasto: eppure (= ma, sorprendentemente), però.",
+   "explanationHelp": "Grund: siccome, dato che. Folge: perciò, di conseguenza. Zweck: per + Infinitiv, affinché + congiuntivo. Zusatz: inoltre, non solo … ma anche. Gegensatz: eppure (und doch), però.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "a",
+     "label": "aggiunta: un’informazione in più"
+    },
+    {
+     "id": "b",
+     "label": "contrasto: ma …"
+    },
+    {
+     "id": "c",
+     "label": "causa: per quale motivo?"
+    },
+    {
+     "id": "d",
+     "label": "conseguenza: con quale risultato?"
+    },
+    {
+     "id": "e",
+     "label": "scopo: con quale obiettivo?"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Siccome piove, prendiamo l’autobus.",
+     "category": "c"
+    },
+    {
+     "id": "i2",
+     "text": "Il museo è chiuso, perciò andiamo al parco.",
+     "category": "d"
+    },
+    {
+     "id": "i3",
+     "text": "Studio in biblioteca per stare tranquilla.",
+     "category": "e"
+    },
+    {
+     "id": "i4",
+     "text": "L’ostello è comodo; inoltre costa poco.",
+     "category": "a"
+    },
+    {
+     "id": "i5",
+     "text": "È mezzanotte, eppure non ho sonno.",
+     "category": "b"
+    },
+    {
+     "id": "i6",
+     "text": "Dato che hai la patente, guidi tu.",
+     "category": "c"
+    },
+    {
+     "id": "i7",
+     "text": "Sofia non solo canta, ma suona anche il violino.",
+     "category": "a"
+    },
+    {
+     "id": "i8",
+     "text": "Parliamo piano affinché i bambini dormano.",
+     "category": "e"
+    },
+    {
+     "id": "i9",
+     "text": "Il film è lungo, però è bellissimo.",
+     "category": "b"
+    },
+    {
+     "id": "i10",
+     "text": "Non avevo il biglietto e di conseguenza ho pagato la multa.",
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Scegli il connettivo giusto.",
+   "promptHelp": "Wähle den passenden Konnektor.",
+   "explanation": "La causa sta dopo siccome (siccome c’è sciopero), la conseguenza dopo quindi. Per + infinito quando il soggetto è lo stesso.",
+   "explanationHelp": "Nach siccome steht der Grund, nach quindi die Folge. per + Infinitiv bei gleichem Subjekt (um … zu).",
+   "type": "gap_choice",
+   "text": "Non trovo le chiavi, [[g1]] aspetto mia sorella davanti a casa.\n[[g2]] domani c’è sciopero, vado a scuola in bicicletta.\n[[g3]] fa freddo, Luca esce senza giacca.\nMio fratello ama la montagna; io, [[g4]], preferisco il mare.\n[[g5]] cucinavo, è suonato il telefono.\nAccendo la luce [[g6]] leggere meglio.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "perché",
+      "quindi"
+     ],
+     "answer": "quindi"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "Siccome",
+      "Quindi"
+     ],
+     "answer": "Siccome"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "Anche se",
+      "Perciò"
+     ],
+     "answer": "Anche se"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "inoltre",
+      "invece"
+     ],
+     "answer": "invece"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "Mentre",
+      "Dopo"
+     ],
+     "answer": "Mentre"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "per",
+      "perché"
+     ],
+     "answer": "per"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Sammelt deutsche Konnektoren: Welche begründen, welche schränken ein, welche nennen eine Folge?",
+   "Verbindet die Sätze _È tardi_ und _Resto ancora un po’_ auf möglichst viele Arten."
+  ]
+ }
+}

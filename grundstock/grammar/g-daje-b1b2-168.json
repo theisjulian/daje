@@ -1,197 +1,200 @@
 {
-  "format": "theis-learning-package",
-  "schemaVersion": "1.2",
-  "kind": "grammar",
-  "id": "g-daje-b1b2-168",
-  "title": "Il sentiero interrotto",
-  "language": "it",
-  "level": "B1",
-  "description": "Coesione, connettivi e segnali discorsivi · Il sentiero interrotto · livello difficile.",
-  "topics": [
-    "Coesione, connettivi e segnali discorsivi",
-    "Grammatik"
-  ],
-  "sources": [
-    {
-      "kind": "own",
-      "citation": "Eigene Übung (daje).",
-      "rights": "own"
-    }
-  ],
-  "estimatedMinutes": 15,
-  "catalog": {
-    "origin": "own",
-    "cefr": "B1",
-    "foreignLanguageNo": 3,
-    "textbook": {
-      "series": "Corso daje",
-      "volume": "4",
-      "unit": "Lehrplan · Sprachliche Mittel",
-      "section": ""
-    },
-    "grade": 11,
-    "tags": [
-      "grammatik"
-    ],
-    "curriculum": "It11 1.2"
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-b1b2-168",
+ "title": "Il sentiero interrotto",
+ "language": "it",
+ "level": "B1",
+ "description": "Coesione, connettivi e segnali discorsivi · Il sentiero interrotto · livello medio.",
+ "topics": [
+  "Coesione, connettivi e segnali discorsivi",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 6,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B1",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Sprachliche Mittel",
+   "section": ""
   },
-  "grammar": {
-    "topic": "it11-coesione",
-    "topicTitle": "Coesione, connettivi e segnali discorsivi",
-    "difficulty": "schwer",
-    "origin": "own",
-    "order": 3168
-  },
-  "questions": [
+  "grade": 11,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It11 1.2"
+ },
+ "grammar": {
+  "topic": "it11-coesione",
+  "topicTitle": "Coesione, connettivi e segnali discorsivi",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 3168,
+  "kern": false,
+  "rule": "I **connettivi** collegano le frasi e mostrano il rapporto tra le idee.\n| **funzione** | **+ indicativo** | **+ congiuntivo** |\n| aggiunta | inoltre, anche, non solo … ma anche | – |\n| contrasto | ma, però, tuttavia, invece, mentre | – |\n| causa | perché, poiché, siccome, dato che | – |\n| conseguenza | quindi, perciò, di conseguenza, così | – |\n| concessione | anche se | benché, sebbene, nonostante |\n| scopo | – | affinché, perché |\n| tempo | quando, mentre, appena, dopo che, finché | prima che |\n| condizione | se (ipotesi reale) | purché, a patto che |\n**Attenzione**\n- **perché** + indicativo = causa: _Ti aiuto **perché sei** mio amico._ · **perché** + congiuntivo = scopo: _Ti aiuto **perché** tu **possa** finire._\n- **anche se** e **benché** hanno lo stesso significato, ma un modo diverso: _**Anche se è** tardi, resto. **Benché sia** tardi, resto._\n- **siccome** sta di solito all’inizio: _**Siccome** è tardi, vado._\n- Stesso soggetto? Di solito **per** e **prima di** + infinito: _Esco presto **per** arrivare puntuale._",
+  "ruleHelp": "**Konnektoren** zeigen, wie zwei Gedanken zusammenhängen.\nZusatz: _inoltre_ (außerdem) · Gegensatz: _però, tuttavia_ (jedoch), _invece_ (dagegen), _mentre_ (während) · Grund: _poiché, siccome, dato che_ (da, weil) · Folge: _quindi, perciò, di conseguenza_ (also, deshalb, folglich) · Einräumung: _anche se, benché, sebbene, nonostante_ (obwohl) · Zweck: _affinché, perché_ (damit) · Zeit: _appena_ (sobald), _dopo che_ (nachdem), _finché_ (solange), _prima che_ (bevor) · Bedingung: _purché, a patto che_ (vorausgesetzt, dass).\n**Congiuntivo** steht nach benché, sebbene, nonostante, affinché, prima che, purché, a patto che. **Anche se** (obwohl) steht mit dem **Indikativ**.\n**perché** heißt mit Indikativ „weil“, mit congiuntivo „damit“. **siccome** steht meist am Satzanfang.\nGleiches Subjekt in beiden Sätzen: meist _per_ / _prima di_ + Infinitiv (um … zu / bevor)."
+ },
+ "questions": [
+  {
+   "id": "q1s1",
+   "type": "ordering",
+   "prompt": "Riordina i segmenti di ogni frase. Fai attenzione a maiuscole, punteggiatura e legami sintattici.",
+   "items": [
     {
-      "id": "q1s1",
-      "type": "ordering",
-      "prompt": "Riordina i segmenti di ogni frase. Fai attenzione a maiuscole, punteggiatura e legami sintattici.",
-      "items": [
-        {
-          "id": "p1",
-          "text": "La mattina"
-        },
-        {
-          "id": "p2",
-          "text": "della passeggiata"
-        },
-        {
-          "id": "p3",
-          "text": "Marta controllava"
-        },
-        {
-          "id": "p4",
-          "text": "il cielo"
-        },
-        {
-          "id": "p5",
-          "text": "dalla finestra."
-        }
-      ],
-      "explanation": "La mattina della passeggiata Marta controllava il cielo dalla finestra.",
-      "explanationHelp": "Am Morgen der Wanderung beobachtete Marta vom Fenster aus den Himmel.",
-      "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau."
+     "id": "p1",
+     "text": "La mattina"
     },
     {
-      "id": "q1s2",
-      "type": "ordering",
-      "prompt": "Frase 2: riordina i gruppi di parole.",
-      "promptHelp": "Satz 2: Bring die Wortgruppen in die richtige Reihenfolge.",
-      "items": [
-        {
-          "id": "p1",
-          "text": "Durante la notte"
-        },
-        {
-          "id": "p2",
-          "text": "aveva piovuto e"
-        },
-        {
-          "id": "p3",
-          "text": "il gruppo aveva"
-        },
-        {
-          "id": "p4",
-          "text": "ricevuto un messaggio"
-        },
-        {
-          "id": "p5",
-          "text": "dalla guida."
-        }
-      ],
-      "explanation": "Durante la notte aveva piovuto e il gruppo aveva ricevuto un messaggio dalla guida.",
-      "explanationHelp": "In der Nacht hatte es geregnet, und die Gruppe hatte eine Nachricht von der Wanderleitung bekommen."
+     "id": "p2",
+     "text": "della passeggiata"
     },
     {
-      "id": "q1s3",
-      "type": "ordering",
-      "prompt": "Frase 3: riordina i gruppi di parole.",
-      "promptHelp": "Satz 3: Bring die Wortgruppen in die richtige Reihenfolge.",
-      "items": [
-        {
-          "id": "p1",
-          "text": "Il percorso"
-        },
-        {
-          "id": "p2",
-          "text": "previsto non"
-        },
-        {
-          "id": "p3",
-          "text": "era praticabile."
-        }
-      ],
-      "explanation": "Il percorso previsto non era praticabile.",
-      "explanationHelp": "Die geplante Strecke war nicht begehbar."
+     "id": "p3",
+     "text": "Marta controllava"
     },
     {
-      "id": "q1s4",
-      "type": "ordering",
-      "prompt": "Frase 4: riordina i gruppi di parole.",
-      "promptHelp": "Satz 4: Bring die Wortgruppen in die richtige Reihenfolge.",
-      "items": [
-        {
-          "id": "p1",
-          "text": "Marta aveva preparato"
-        },
-        {
-          "id": "p2",
-          "text": "lo zaino la"
-        },
-        {
-          "id": "p3",
-          "text": "sera prima ed"
-        },
-        {
-          "id": "p4",
-          "text": "era delusa, ma"
-        },
-        {
-          "id": "p5",
-          "text": "non voleva rinunciare"
-        },
-        {
-          "id": "p6",
-          "text": "all’intera giornata."
-        }
-      ],
-      "explanation": "Marta aveva preparato lo zaino la sera prima ed era delusa, ma non voleva rinunciare all’intera giornata.",
-      "explanationHelp": "Marta hatte am Abend vorher den Rucksack gepackt und war enttäuscht, aber sie wollte nicht auf den ganzen Tag verzichten."
+     "id": "p4",
+     "text": "il cielo"
     },
     {
-      "id": "q1s5",
-      "type": "ordering",
-      "prompt": "Frase 5: riordina i gruppi di parole.",
-      "promptHelp": "Satz 5: Bring die Wortgruppen in die richtige Reihenfolge.",
-      "items": [
-        {
-          "id": "p1",
-          "text": "La guida"
-        },
-        {
-          "id": "p2",
-          "text": "ha proposto"
-        },
-        {
-          "id": "p3",
-          "text": "un itinerario"
-        },
-        {
-          "id": "p4",
-          "text": "diverso, lungo"
-        },
-        {
-          "id": "p5",
-          "text": "una strada"
-        },
-        {
-          "id": "p6",
-          "text": "accessibile."
-        }
-      ],
-      "explanation": "La guida ha proposto un itinerario diverso, lungo una strada accessibile.",
-      "explanationHelp": "Die Wanderleitung hat eine andere Route vorgeschlagen, auf einem gut zugänglichen Weg."
+     "id": "p5",
+     "text": "dalla finestra."
     }
-  ]
+   ],
+   "explanation": "La mattina della passeggiata Marta controllava il cielo dalla finestra.",
+   "explanationHelp": "Am Morgen der Wanderung beobachtete Marta vom Fenster aus den Himmel.",
+   "promptHelp": "Bring die Teile jedes Satzes in die richtige Reihenfolge. Achte auf Großschreibung, Satzzeichen und Satzbau."
+  },
+  {
+   "id": "q1s2",
+   "type": "ordering",
+   "prompt": "Frase 2: riordina i gruppi di parole.",
+   "promptHelp": "Satz 2: Bring die Wortgruppen in die richtige Reihenfolge.",
+   "items": [
+    {
+     "id": "p1",
+     "text": "Durante la notte"
+    },
+    {
+     "id": "p2",
+     "text": "aveva piovuto e"
+    },
+    {
+     "id": "p3",
+     "text": "il gruppo aveva"
+    },
+    {
+     "id": "p4",
+     "text": "ricevuto un messaggio"
+    },
+    {
+     "id": "p5",
+     "text": "dalla guida."
+    }
+   ],
+   "explanation": "Durante la notte aveva piovuto e il gruppo aveva ricevuto un messaggio dalla guida.",
+   "explanationHelp": "In der Nacht hatte es geregnet, und die Gruppe hatte eine Nachricht von der Wanderleitung bekommen."
+  },
+  {
+   "id": "q1s3",
+   "type": "ordering",
+   "prompt": "Frase 3: riordina i gruppi di parole.",
+   "promptHelp": "Satz 3: Bring die Wortgruppen in die richtige Reihenfolge.",
+   "items": [
+    {
+     "id": "p1",
+     "text": "Il percorso"
+    },
+    {
+     "id": "p2",
+     "text": "previsto non"
+    },
+    {
+     "id": "p3",
+     "text": "era praticabile."
+    }
+   ],
+   "explanation": "Il percorso previsto non era praticabile.",
+   "explanationHelp": "Die geplante Strecke war nicht begehbar."
+  },
+  {
+   "id": "q1s4",
+   "type": "ordering",
+   "prompt": "Frase 4: riordina i gruppi di parole.",
+   "promptHelp": "Satz 4: Bring die Wortgruppen in die richtige Reihenfolge.",
+   "items": [
+    {
+     "id": "p1",
+     "text": "Marta aveva preparato"
+    },
+    {
+     "id": "p2",
+     "text": "lo zaino la"
+    },
+    {
+     "id": "p3",
+     "text": "sera prima ed"
+    },
+    {
+     "id": "p4",
+     "text": "era delusa, ma"
+    },
+    {
+     "id": "p5",
+     "text": "non voleva rinunciare"
+    },
+    {
+     "id": "p6",
+     "text": "all’intera giornata."
+    }
+   ],
+   "explanation": "Marta aveva preparato lo zaino la sera prima ed era delusa, ma non voleva rinunciare all’intera giornata.",
+   "explanationHelp": "Marta hatte am Abend vorher den Rucksack gepackt und war enttäuscht, aber sie wollte nicht auf den ganzen Tag verzichten."
+  },
+  {
+   "id": "q1s5",
+   "type": "ordering",
+   "prompt": "Frase 5: riordina i gruppi di parole.",
+   "promptHelp": "Satz 5: Bring die Wortgruppen in die richtige Reihenfolge.",
+   "items": [
+    {
+     "id": "p1",
+     "text": "La guida"
+    },
+    {
+     "id": "p2",
+     "text": "ha proposto"
+    },
+    {
+     "id": "p3",
+     "text": "un itinerario"
+    },
+    {
+     "id": "p4",
+     "text": "diverso, lungo"
+    },
+    {
+     "id": "p5",
+     "text": "una strada"
+    },
+    {
+     "id": "p6",
+     "text": "accessibile."
+    }
+   ],
+   "explanation": "La guida ha proposto un itinerario diverso, lungo una strada accessibile.",
+   "explanationHelp": "Die Wanderleitung hat eine andere Route vorgeschlagen, auf einem gut zugänglichen Weg."
+  }
+ ]
 }

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-172",
- "title": "Una richiesta precisa",
+ "title": "Il contrario giusto",
  "language": "it",
  "level": "B1",
- "description": "Lessico, sinonimi e formazione delle parole · Una richiesta precisa · livello difficile.",
+ "description": "Lessico, sinonimi e formazione delle parole · Il contrario giusto · livello medio.",
  "topics": [
   "Lessico, sinonimi e formazione delle parole",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 6,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -38,27 +38,29 @@
  "grammar": {
   "topic": "it11-lessico",
   "topicTitle": "Lessico, sinonimi e formazione delle parole",
-  "difficulty": "schwer",
+  "difficulty": "mittel",
   "origin": "own",
-  "order": 3172
+  "order": 3172,
+  "rule": "**Dal verbo al nome** (che cosa si fa, che cosa succede)\n| **-zione, -sione** (femminile) | creare → **la creazione**, discutere → **la discussione** |\n| **-mento** (maschile) | insegnare → **l’insegnamento** |\n| **-ura, -enza** (femminile) | aprire → **l’apertura**, conoscere → **la conoscenza** |\n| senza suffisso | arrivare → **l’arrivo**, scegliere → **la scelta** |\n**Dall’aggettivo al nome** (una qualità, un’idea)\n| **-ità, -tà** (femminile) | curioso → **la curiosità** |\n| **-ezza** (femminile) | triste → **la tristezza** |\n| **-ismo** (maschile) | ottimista → **l’ottimismo** |\nIl nome rende la frase più breve e più formale: _Hanno aperto la mostra._ → _**l’apertura** della mostra_.\n**Aggettivi**\n- **-abile** (verbi in -are), **-ibile** (verbi in -ere, -ire) = che si può …: _lavabile, prevedibile_\n- **in-, dis-, s-** = contrario: _inutile, disordinato, sfortunato_. **in-** cambia: **im**possibile, **il**legale, **ir**regolare.\n**Perifrasi:** se ti manca una parola, spiegala!\n- _È **una persona che** … / **un oggetto che serve per** … / **un luogo dove** …_\n- _È **una specie di** … / **il contrario di** … / **quello che** si usa **quando** …_",
+  "ruleHelp": "**Nomen aus Verben:** -zione / -sione (weiblich, oft dt. „-ung“ oder „-ion“), -mento (männlich), -ura, -enza (weiblich); manche ohne Suffix: _arrivare → l’arrivo, scegliere → la scelta_. **Nomen aus Adjektiven:** -ità / -tà und -ezza (weiblich, dt. „-heit / -keit“), -ismo (männlich, dt. „-ismus“).\nWelches Suffix passt, lässt sich nicht immer vorhersagen: Lerne Verb und Nomen als Paar. Mit einem Nomen wird der Satz kürzer und formeller (Schlagzeile, Aufsatz): _l’apertura della mostra_ = die Eröffnung der Ausstellung.\n**Adjektive:** -abile (von -are), -ibile (von -ere, -ire) = „-bar“; **in-, dis-, s-** = „un-“. in- wird vor b, m, p zu **im-**, vor l zu **il-**, vor r zu **ir-**.\n**Umschreiben (perifrasi):** Fehlt dir ein Wort, erkläre es: _una persona che …_ (jemand, der …), _un oggetto che serve per …_ (ein Gegenstand zum …), _un luogo dove …_ (ein Ort, an dem …), _una specie di …_ (eine Art …), _il contrario di …_ (das Gegenteil von …)."
  },
  "questions": [
   {
    "id": "q1s1",
    "type": "short_answer",
-   "prompt": "Scrivi il contrario della parola indicata.\nSostituisci con il contrario richiesto: «gratuito».",
+   "prompt": "Scrivi il contrario di «gratuito».",
    "acceptedAnswers": [
     "a pagamento"
    ],
    "modelAnswer": "a pagamento",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung.",
-   "promptHelp": "Schreibe das Gegenteil des angegebenen Wortes. Ersetze durch das verlangte Gegenteil: „gratuito“."
+   "explanation": "«Gratuito» non ha un contrario con prefisso: si dice «a pagamento» (un corso a pagamento).",
+   "explanationHelp": "„gratuito“ hat kein Gegenteil mit Vorsilbe: Man sagt „a pagamento“ (un corso a pagamento).",
+   "promptHelp": "Schreibe das Gegenteil von „gratuito“."
   },
   {
    "id": "q1s2",
    "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «chiaro».",
+   "prompt": "Scrivi il contrario di «chiaro».",
    "promptHelp": "Schreibe das Gegenteil von „chiaro“.",
    "acceptedAnswers": [
     "confuso",
@@ -67,38 +69,38 @@
     "poco chiaro"
    ],
    "modelAnswer": "confuso",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
+   "explanation": "Un testo chiaro si capisce subito, un testo confuso no. Per i colori: chiaro – scuro.",
+   "explanationHelp": "Ein klarer Text ist sofort verständlich, ein „testo confuso“ nicht. Bei Farben: chiaro – scuro."
   },
   {
    "id": "q1s3",
    "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «completo».",
+   "prompt": "Scrivi il contrario di «completo».",
    "promptHelp": "Schreibe das Gegenteil von „completo“.",
    "acceptedAnswers": [
     "incompleto",
     "parziale"
    ],
    "modelAnswer": "incompleto",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
+   "explanation": "Prefisso in-: completo → incompleto.",
+   "explanationHelp": "Vorsilbe in-: completo → incompleto."
   },
   {
    "id": "q1s4",
    "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «utile».",
+   "prompt": "Scrivi il contrario di «utile».",
    "promptHelp": "Schreibe das Gegenteil von „utile“.",
    "acceptedAnswers": [
     "inutile"
    ],
    "modelAnswer": "inutile",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
+   "explanation": "Prefisso in-: utile → inutile.",
+   "explanationHelp": "Vorsilbe in-: utile → inutile."
   },
   {
    "id": "q1s5",
    "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «semplice».",
+   "prompt": "Scrivi il contrario di «semplice».",
    "promptHelp": "Schreibe das Gegenteil von „semplice“.",
    "acceptedAnswers": [
     "complesso",
@@ -106,13 +108,13 @@
     "difficile"
    ],
    "modelAnswer": "complesso",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
+   "explanation": "Qui serve un’altra parola: semplice – complesso, complicato o difficile.",
+   "explanationHelp": "Hier braucht man ein anderes Wort: semplice – complesso, complicato oder difficile."
   },
   {
    "id": "q1s6",
    "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «preciso».",
+   "prompt": "Scrivi il contrario di «preciso».",
    "promptHelp": "Schreibe das Gegenteil von „preciso“.",
    "acceptedAnswers": [
     "impreciso",
@@ -120,13 +122,13 @@
     "approssimativo"
    ],
    "modelAnswer": "impreciso",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
+   "explanation": "Davanti a p, b e m il prefisso in- diventa im-: preciso → impreciso.",
+   "explanationHelp": "Vor p, b und m wird die Vorsilbe in- zu im-: preciso → impreciso."
   },
   {
    "id": "q1s7",
    "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «puntuale».",
+   "prompt": "Scrivi il contrario di «puntuale».",
    "promptHelp": "Schreibe das Gegenteil von „puntuale“.",
    "acceptedAnswers": [
     "in ritardo",
@@ -134,37 +136,13 @@
     "non puntuale"
    ],
    "modelAnswer": "in ritardo",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
-  },
-  {
-   "id": "q1s8",
-   "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «pubblico».",
-   "promptHelp": "Schreibe das Gegenteil von „pubblico“.",
-   "acceptedAnswers": [
-    "privato"
-   ],
-   "modelAnswer": "privato",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
-  },
-  {
-   "id": "q1s9",
-   "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «aperto».",
-   "promptHelp": "Schreibe das Gegenteil von „aperto“.",
-   "acceptedAnswers": [
-    "chiuso"
-   ],
-   "modelAnswer": "chiuso",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
+   "explanation": "Chi non è puntuale arriva in ritardo; chi arriva sempre tardi è ritardatario.",
+   "explanationHelp": "Wer nicht pünktlich ist, kommt „in ritardo“; wer immer zu spät kommt, ist „ritardatario“."
   },
   {
    "id": "q1s10",
    "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «disponibile».",
+   "prompt": "Scrivi il contrario di «disponibile».",
    "promptHelp": "Schreibe das Gegenteil von „disponibile“.",
    "acceptedAnswers": [
     "indisponibile",
@@ -172,46 +150,33 @@
     "occupato"
    ],
    "modelAnswer": "indisponibile",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
+   "explanation": "Prefisso in-: disponibile → indisponibile. Per una stanza o un posto si dice anche «occupato».",
+   "explanationHelp": "Vorsilbe in-: disponibile → indisponibile. Bei einem Raum oder Platz sagt man auch „occupato“."
   },
   {
    "id": "q1s11",
    "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «iniziale».",
+   "prompt": "Scrivi il contrario di «iniziale».",
    "promptHelp": "Schreibe das Gegenteil von „iniziale“.",
    "acceptedAnswers": [
     "finale",
     "conclusivo"
    ],
    "modelAnswer": "finale",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
-  },
-  {
-   "id": "q1s12",
-   "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «vicino».",
-   "promptHelp": "Schreibe das Gegenteil von „vicino“.",
-   "acceptedAnswers": [
-    "lontano",
-    "distante"
-   ],
-   "modelAnswer": "lontano",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
+   "explanation": "Iniziale viene da inizio, finale da fine.",
+   "explanationHelp": "„iniziale“ kommt von inizio, „finale“ von fine."
   },
   {
    "id": "q1s13",
    "type": "short_answer",
-   "prompt": "Sostituisci con il contrario richiesto: «possibile».",
+   "prompt": "Scrivi il contrario di «possibile».",
    "promptHelp": "Schreibe das Gegenteil von „possibile“.",
    "acceptedAnswers": [
     "impossibile"
    ],
    "modelAnswer": "impossibile",
-   "explanation": "Coppia di significato contrario nel senso indicato.",
-   "explanationHelp": "Gegensatzpaar in der angegebenen Bedeutung."
+   "explanation": "Davanti a p, b e m il prefisso in- diventa im-: possibile → impossibile.",
+   "explanationHelp": "Vor p, b und m wird die Vorsilbe in- zu im-: possibile → impossibile."
   }
  ]
 }

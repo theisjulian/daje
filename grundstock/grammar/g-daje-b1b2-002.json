@@ -40,7 +40,8 @@
   "topicTitle": "Il trapassato prossimo",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3002
+  "order": 3002,
+  "kern": false
  },
  "questions": [
   {

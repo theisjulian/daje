@@ -1,0 +1,105 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-media-s1",
+ "title": "«Fate girare prima che lo cancellino!»",
+ "language": "it",
+ "level": "B2",
+ "description": "Media, fonti e discorso pubblico · «Fate girare prima che lo cancellino!» · livello difficile.",
+ "topics": [
+  "Media, fonti e discorso pubblico",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje). Der Lesetext, die Personen und die Daten sind für die Übung erfunden.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 35,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Kompetenzen und Themen",
+   "section": ""
+  },
+  "grade": 12,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It12/13 1.1 Schreiben; 3; 4; 5"
+ },
+ "grammar": {
+  "topic": "it12-media",
+  "topicTitle": "Media, fonti e discorso pubblico",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 3161,
+  "rule": "**1. Parole dell’informazione**\n- **la notizia** (una!) è un fatto riportato; **le informazioni / l’informazione**; **la fonte** = da dove viene la notizia\n- **la testata** = il giornale; **il titolo**, **l’articolo**, **il comunicato stampa**; **la bufala** (colloquiale) = notizia falsa\n- pubblicare, diffondere, condividere · confermare ↔ smentire · verificare una notizia\n**2. Controllare una fonte: cinque domande**\n| **Chi** lo dice? | autore, testata, contatti |\n| **Quando** e **dove**? | data, luogo, contesto della foto |\n| **Quali prove** ci sono? | dati, documenti, nomi |\n| **Chi altro** lo conferma? | almeno una seconda fonte indipendente |\n| **Perché** lo pubblica? | informare, vendere, convincere |\n**3. Riferire senza garantire**\n- verbi: **afferma, sostiene, dichiara** che … (parla la fonte) · **secondo …, a quanto pare, stando a …**\n- **condizionale di dissociazione**: la notizia non è confermata, chi scrive prende le distanze.\n| presente: condizionale **semplice** | _Il sindaco **avrebbe** intenzione di dimettersi._ |\n| passato: condizionale **composto** | _Secondo la polizia, l’uomo **sarebbe fuggito** in auto._ |\n**Attenzione:** se il fatto è certo, si usa l’indicativo: _L’uomo **è fuggito** in auto._",
+  "ruleHelp": "**1. Wortfeld:** _la notizia_ = die (einzelne) Nachricht, _l’informazione_ = Information, _la fonte_ = Quelle, _la testata_ = Zeitung, Presseorgan, _il comunicato stampa_ = Pressemitteilung, _la bufala_ = Falschmeldung, Ente. _confermare_ bestätigen ↔ _smentire_ dementieren.\n**2. Quelle prüfen:** Wer sagt es? Wann und wo? Welche Belege gibt es? Wer bestätigt es unabhängig davon? Warum wird es veröffentlicht?\n**3. Wiedergeben, ohne sich zu verbürgen:** _afferma, sostiene, dichiara che_ = behauptet, vertritt die Ansicht, erklärt; _secondo, stando a_ = laut; _a quanto pare_ = anscheinend.\n**Condizionale di dissociazione:** Für nicht bestätigte Meldungen benutzt die italienische Presse das **condizionale**, wo wir „soll“ oder Konjunktiv sagen: _sarebbe fuggito_ = er soll geflohen sein. Gegenwart: einfaches condizionale; Vergangenheit: condizionale composto. Ist die Tatsache sicher, steht der Indikativ."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "matching",
+   "prompt": "Leggi il post e la verifica dei due studenti. Abbina ogni elemento del post al suo punto debole.",
+   "promptHelp": "Lies den Post und die Überprüfung der beiden Schüler. Ordne jedem Element des Posts seine Schwachstelle zu.",
+   "explanation": "Fonti senza nome, testimoni anonimi, foto fuori contesto, fretta e tono drammatico: ogni segnale da solo non prova che la notizia sia falsa, ma tutti insieme obbligano a controllare.",
+   "explanationHelp": "Quellen ohne Namen, anonyme Zeugen, Fotos ohne Kontext, Eile und dramatischer Ton: Ein Anzeichen allein beweist noch nicht, dass die Meldung falsch ist, aber zusammen zwingen sie zur Überprüfung.",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "«uno studio dell’università»",
+     "right": "Fonte vaga: mancano il nome, gli autori e la data."
+    },
+    {
+     "id": "p2",
+     "left": "«un amico che lavora al ministero»",
+     "right": "Testimone anonimo: nessuno può chiedergli conferma."
+    },
+    {
+     "id": "p3",
+     "left": "«I giornali non ne parlano perché qualcuno non vuole»",
+     "right": "Sospetto di complotto: la mancanza di conferme diventa una prova."
+    },
+    {
+     "id": "p4",
+     "left": "la foto con tanta gente",
+     "right": "Immagine fuori contesto: mostra un altro avvenimento."
+    },
+    {
+     "id": "p5",
+     "left": "«Fate girare prima che lo cancellino!!!»",
+     "right": "Pressione: si dovrebbe agire subito, senza riflettere."
+    },
+    {
+     "id": "p6",
+     "left": "«ATTENZIONE!!! … VIETATI in tutta Italia!»",
+     "right": "Tono sensazionalistico: punta sulle emozioni, non sui fatti."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "open_answer",
+   "prompt": "Il giornale della scuola ti chiede un breve commento (120–150 parole) sul post. Spiega con due prove perché non è affidabile, riferisci almeno un’affermazione del post con il condizionale di dissociazione e prendi posizione: anche chi condivide è responsabile? Concludi con un consiglio.",
+   "promptHelp": "Die Schülerzeitung bittet dich um einen kurzen Kommentar (120–150 Wörter) zu dem Post. Erkläre mit zwei Belegen, warum er nicht vertrauenswürdig ist, gib mindestens eine Behauptung im condizionale wieder und nimm Stellung: Ist auch verantwortlich, wer so etwas teilt? Schließe mit einem Rat.",
+   "explanation": "Controlla: (1) due prove prese dalla verifica, non solo «è strano»; (2) il condizionale per ciò che dice il post (sarebbero vietati), l’indicativo per ciò che è verificato (compare in un articolo di quattro anni fa); (3) una posizione chiara, un argomento contrario riconosciuto (è vero che … però), un consiglio concreto.",
+   "explanationHelp": "Prüfe: (1) zwei Belege aus der Überprüfung, nicht nur „komisch“; (2) condizionale für das, was der Post behauptet, Indikativ für das Geprüfte; (3) klare Position, ein eingeräumtes Gegenargument (è vero che … però) und ein konkreter Rat.",
+   "modelAnswer": "«Dal prossimo anno i compiti a casa sarebbero vietati»: così dice un post che circola nella nostra scuola. Ma ci possiamo fidare? Secondo me, no. In primo luogo, il post cita «uno studio dell’università» senza nominare né l’università né gli autori. Inoltre la foto sarebbe stata scattata ieri; in realtà compare già in un articolo di quattro anni fa su una manifestazione per il clima.\nÈ vero che la responsabilità è soprattutto di chi inventa queste notizie. Però anche chi le condivide fa la sua parte: senza i nostri clic, una bufala non andrebbe lontano. Sebbene controllare richieda qualche minuto, ne vale la pena.\nPerciò propongo una regola semplice: prima di condividere, cerchiamo una seconda fonte. Se non la troviamo, il post resta dove l’abbiamo trovato.",
+   "lines": 12
+  }
+ ],
+ "reading": {
+  "title": "Un post e la sua verifica (testo inventato per l’esercizio)",
+  "text": "IL POST\n«ATTENZIONE!!! Dal prossimo anno scolastico i compiti a casa saranno VIETATI in tutta Italia! Lo dice uno studio dell’università e me l’ha confermato un amico che lavora al ministero. I giornali non ne parlano perché qualcuno non vuole. La foto è di ieri, davanti al ministero: guardate quanta gente! Fate girare prima che lo cancellino!!!»\n\nLA VERIFICA\nDue studenti, Marta e Ilyas, hanno controllato il post. Ecco i loro appunti:\n– Sul sito del ministero non c’è nessun comunicato su questo tema.\n– Il post non dice quale università ha condotto lo studio, né chi sono gli autori.\n– Con la ricerca per immagini abbiamo trovato la stessa foto in un articolo di quattro anni fa: era una manifestazione per il clima.\n– Nessuna testata nazionale riporta la notizia.\n– Il profilo che ha pubblicato il post esiste da due settimane.",
+  "origin": "own"
+ },
+ "reviewStatus": "unchecked"
+}

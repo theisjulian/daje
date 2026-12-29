@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -40,7 +40,8 @@
   "topicTitle": "Pronomi e riferimenti nel testo",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1194
+  "order": 1194,
+  "kern": false
  },
  "questions": [
   {
@@ -103,40 +104,12 @@
    "promptHelp": "Wie viele Personen gehören zur Gruppe?"
   },
   {
-   "id": "q1r5",
-   "type": "short_answer",
-   "prompt": "Quante studiano musica?",
-   "acceptedAnswers": [
-    "Due",
-    "2",
-    "Due persone",
-    "Due studiano musica",
-    "2 persone",
-    "Due persone studiano musica"
-   ],
-   "modelAnswer": "Due.",
-   "promptHelp": "Wie viele davon studieren Musik?"
-  },
-  {
    "id": "q1r6",
    "type": "open_answer",
    "prompt": "Useranno tutti i racconti?",
    "promptHelp": "Werden sie alle Geschichten verwenden?",
    "modelAnswer": "No, alcuni sono troppo lunghi o difficili.",
    "lines": 3
-  },
-  {
-   "id": "q1r7",
-   "type": "short_answer",
-   "prompt": "Chi aiuterà a semplificarli?",
-   "acceptedAnswers": [
-    "La responsabile",
-    "La responsabile del centro",
-    "La responsabile del progetto",
-    "La responsabile aiuterà a semplificarli"
-   ],
-   "modelAnswer": "La responsabile.",
-   "promptHelp": "Wer wird helfen, sie zu vereinfachen?"
   },
   {
    "id": "q1r8",
@@ -155,14 +128,6 @@
    "promptHelp": "Wann finden die Treffen statt?"
   },
   {
-   "id": "q1r9",
-   "type": "open_answer",
-   "prompt": "Il progetto impedisce a Giada di nuotare?",
-   "promptHelp": "Hindert das Projekt Giada am Schwimmen?",
-   "modelAnswer": "No, il suo corso è al pomeriggio.",
-   "lines": 3
-  },
-  {
    "id": "q1r10",
    "type": "true_false",
    "prompt": "Giada e il gruppo riceveranno un compenso.",
@@ -170,23 +135,6 @@
    "evidence": "Non riceveremo un compenso",
    "promptHelp": "Richtig oder falsch? Giada und die Gruppe bekommen eine Bezahlung.",
    "explanation": "Falso. Nel testo: «Non riceveremo un compenso». Il centro fornirà i materiali e uno spazio per le prove."
-  },
-  {
-   "id": "q1r11",
-   "type": "open_answer",
-   "prompt": "Che cosa fornirà il centro?",
-   "promptHelp": "Was wird das Zentrum zur Verfügung stellen?",
-   "modelAnswer": "Materiali e spazio per le prove.",
-   "lines": 3
-  },
-  {
-   "id": "q1r12",
-   "type": "true_false",
-   "prompt": "Giada conosce già la data del primo laboratorio.",
-   "answer": false,
-   "evidence": "Non conosco ancora la data del primo laboratorio",
-   "promptHelp": "Richtig oder falsch? Giada kennt das Datum des ersten Workshops schon.",
-   "explanation": "Falso. Nel testo: «Non conosco ancora la data del primo laboratorio»."
   },
   {
    "id": "q1r13",

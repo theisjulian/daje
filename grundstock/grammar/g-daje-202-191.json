@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 14,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -46,9 +46,9 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Caro Leo,\nho deciso che [[g1]] (volere, presente) organizzare meglio il mio tempo. In queste settimane studio molto e passo troppo tempo davanti allo schermo. Nelle mie giornate [[g2]] (mancare, presente) una pausa vera. Quando [[g3]] (finire, presente) i compiti, [[g4]] (controllare, presente) i messaggi e [[g5]] (cominciare, presente) subito un’altra attività. La sera [[g6]] (essere, presente) stanca, ma [[g7]] (avere, presente) la sensazione di non aver fatto quello che mi [[g8]] (piacere, presente).\nDa lunedì [[g9]] (cambiare, futuro) alcune abitudini. Prima preparerò una lista breve e sceglierò le attività più importanti. Non riempirò ogni minuto. Due pomeriggi alla settimana uscirò per una passeggiata e lascerò il telefono nello zaino. [[g10]] (riprendere, futuro) anche il mio quaderno di disegni. I miei amici mi [[g11]] (invitare, presente) spesso, però [[g12]] (rispondere, presente) che non [[g13]] (avere, presente) tempo; d’ora in poi accetterò qualche invito e proporrò incontri semplici. Non [[g14]] (servire, presente) organizzare una giornata intera: a volte [[g15]] (bastare, presente) mezz’ora insieme.\nDurante i miei spostamenti leggerò qualcosa, se avrò voglia, ma non [[g16]] (trasformare, futuro) ogni viaggio in un altro compito. Nel fine settimana controllerò il programma della settimana successiva e lascerò spazio agli imprevisti. [[g17]] (sapere, presente) che non riuscirò a cambiare tutto subito. Se una scelta non [[g18]] (funzionare, futuro), la [[g19]] (modificare, futuro). Il mio obiettivo non è fare sempre di più: è capire che cosa [[g20]] (contare, presente) per me. Tu come [[g21]] (organizzare, presente) le tue pause? Mi interessa conoscere le tue idee. Scrivimi quando [[g22]] (avere, presente) un momento.\nA presto,\nEva",
+   "prompt": "Presente o futuro? Eva racconta com’è la sua vita adesso (presente) e che cosa vuole cambiare da lunedì (futuro). Completa.",
+   "promptHelp": "Präsens oder Futur? Eva erzählt, wie ihr Alltag jetzt ist (Präsens) und was sie ab Montag ändern will (Futur). Ergänze.",
+   "text": "Caro Leo,\nho deciso che [[g1]] (volere) organizzare meglio il mio tempo. In queste settimane studio molto e nelle mie giornate [[g2]] (mancare) una pausa vera. Quando [[g3]] (finire) i compiti, [[g4]] (controllare) i messaggi e comincio subito un’altra attività. La sera [[g6]] (essere) stanca, ma [[g7]] (avere) la sensazione di non aver fatto quello che mi [[g8]] (piacere). I miei amici mi [[g11]] (invitare) spesso, però io [[g12]] (rispondere) che non ho tempo.\nDa lunedì [[g9]] (cambiare) alcune abitudini. [[g10]] (riprendere) il mio quaderno di disegni e non [[g16]] (trasformare) ogni momento libero in un altro compito. Se una scelta non [[g18]] (funzionare), la [[g19]] (modificare).\nA presto,\nEva",
    "gaps": [
     {
      "id": "g1",
@@ -75,12 +75,6 @@
      ]
     },
     {
-     "id": "g5",
-     "acceptedAnswers": [
-      "comincio"
-     ]
-    },
-    {
      "id": "g6",
      "acceptedAnswers": [
       "sono"
@@ -99,18 +93,6 @@
      ]
     },
     {
-     "id": "g9",
-     "acceptedAnswers": [
-      "cambierò"
-     ]
-    },
-    {
-     "id": "g10",
-     "acceptedAnswers": [
-      "Riprenderò"
-     ]
-    },
-    {
      "id": "g11",
      "acceptedAnswers": [
       "invitano"
@@ -123,21 +105,15 @@
      ]
     },
     {
-     "id": "g13",
+     "id": "g9",
      "acceptedAnswers": [
-      "ho"
+      "cambierò"
      ]
     },
     {
-     "id": "g14",
+     "id": "g10",
      "acceptedAnswers": [
-      "serve"
-     ]
-    },
-    {
-     "id": "g15",
-     "acceptedAnswers": [
-      "basta"
+      "Riprenderò"
      ]
     },
     {
@@ -147,15 +123,10 @@
      ]
     },
     {
-     "id": "g17",
-     "acceptedAnswers": [
-      "So"
-     ]
-    },
-    {
      "id": "g18",
      "acceptedAnswers": [
-      "funzionerà"
+      "funzionerà",
+      "funziona"
      ]
     },
     {
@@ -163,59 +134,10 @@
      "acceptedAnswers": [
       "modificherò"
      ]
-    },
-    {
-     "id": "g20",
-     "acceptedAnswers": [
-      "conta"
-     ]
-    },
-    {
-     "id": "g21",
-     "acceptedAnswers": [
-      "organizzi"
-     ]
-    },
-    {
-     "id": "g22",
-     "acceptedAnswers": [
-      "hai"
-     ]
     }
-   ]
-  },
-  {
-   "id": "q2",
-   "type": "gap_fill",
-   "prompt": "Scegli: e oppure che?",
-   "promptHelp": "Wähle: e oder che?",
-   "text": "1. Ho capito [[g1]] il mio ritmo è troppo veloce.\n2. Studio [[g2]] preparo i materiali.\n3. Leo dice [[g3]] la pausa è utile.\n4. Esco [[g4]] incontro gli amici.",
-   "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "che"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "e"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "che"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "e"
-     ]
-    }
-   ]
+   ],
+   "explanation": "In queste settimane, spesso, quando finisco i compiti → **presente**. Da lunedì, i progetti di Eva → **futuro**. Dopo «se»: funzionerà o funziona.",
+   "explanationHelp": "In queste settimane, spesso, quando finisco i compiti → **Präsens** (so ist es jetzt). Da lunedì, Evas Pläne → **Futur**. Nach „se“ geht beides: funzionerà oder funziona."
   }
  ]
 }

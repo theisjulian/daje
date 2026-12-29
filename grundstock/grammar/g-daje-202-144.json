@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-202-144",
- "title": "Mi sono alzato: il passato prossimo dei verbi riflessivi",
+ "title": "Presente e passato prossimo",
  "language": "it",
  "level": "A2",
- "description": "Mi sono alzato: il passato prossimo dei verbi riflessivi · Mi sono alzato: il passato prossimo dei verbi riflessivi · livello medio.",
+ "description": "Mi sono alzato: il passato prossimo dei verbi riflessivi · Presente e passato prossimo · livello medio.",
  "topics": [
   "Mi sono alzato: il passato prossimo dei verbi riflessivi",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 10,
+ "estimatedMinutes": 8,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -48,7 +48,7 @@
    "type": "gap_fill",
    "prompt": "Completa le forme indicate.",
    "promptHelp": "Ergänze die angegebenen Formen.",
-   "text": "1. lavarsi · io · presente → [[g1]]\n2. lavarsi · io · passato prossimo → [[g2]]\n3. alzarsi · tu · presente → [[g3]]\n4. alzarsi · tu · passato prossimo → [[g4]]\n5. vestirsi · lui/lei · presente → [[g5]]\n6. vestirsi · lui/lei · passato prossimo → [[g6]]\n7. prepararsi · noi · presente → [[g7]]\n8. prepararsi · noi · passato prossimo → [[g8]]\n9. svegliarsi · voi · presente → [[g9]]\n10. svegliarsi · voi · passato prossimo → [[g10]]\n11. sedersi · loro · presente → [[g11]]\n12. sedersi · loro · passato prossimo → [[g12]]\n13. rilassarsi · io · presente → [[g13]]\n14. rilassarsi · io · passato prossimo → [[g14]]\n15. fermarsi · tu · presente → [[g15]]\n16. fermarsi · tu · passato prossimo → [[g16]]\n17. incontrarsi · lui/lei · presente → [[g17]]\n18. incontrarsi · lui/lei · passato prossimo → [[g18]]\n19. occuparsi · noi · presente → [[g19]]\n20. occuparsi · noi · passato prossimo → [[g20]]",
+   "text": "1. lavarsi · io · presente → [[g1]]\n2. lavarsi · io · passato prossimo → [[g2]]\n3. alzarsi · tu · presente → [[g3]]\n4. alzarsi · tu · passato prossimo → [[g4]]\n5. vestirsi · lui/lei · presente → [[g5]]\n6. vestirsi · lui/lei · passato prossimo → [[g6]]\n7. prepararsi · noi · presente → [[g7]]\n8. prepararsi · noi · passato prossimo → [[g8]]\n9. svegliarsi · voi · presente → [[g9]]\n10. svegliarsi · voi · passato prossimo → [[g10]]\n11. sedersi · loro · presente → [[g11]]\n12. sedersi · loro · passato prossimo → [[g12]]",
    "gaps": [
     {
      "id": "g1",
@@ -126,58 +126,6 @@
      "acceptedAnswers": [
       "si sono seduti",
       "si sono sedute"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "mi rilasso"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "mi sono rilassato",
-      "mi sono rilassata"
-     ]
-    },
-    {
-     "id": "g15",
-     "acceptedAnswers": [
-      "ti fermi"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "ti sei fermato",
-      "ti sei fermata"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "si incontra"
-     ]
-    },
-    {
-     "id": "g18",
-     "acceptedAnswers": [
-      "si è incontrato",
-      "si è incontrata"
-     ]
-    },
-    {
-     "id": "g19",
-     "acceptedAnswers": [
-      "ci occupiamo"
-     ]
-    },
-    {
-     "id": "g20",
-     "acceptedAnswers": [
-      "ci siamo occupati",
-      "ci siamo occupate"
      ]
     }
    ]

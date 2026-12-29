@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 13,
+ "estimatedMinutes": 9,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -40,7 +40,8 @@
   "topicTitle": "Il plurale: articolo e nome",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1053
+  "order": 1053,
+  "kern": false
  },
  "questions": [
   {
@@ -48,36 +49,12 @@
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Alcune parole si usano più volte. Due parole non servono.",
    "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Manche Wörter brauchst du mehrmals. Zwei Wörter brauchst du nicht.",
-   "text": "Una biblioteca non è soltanto una stanza piena di libri. Nel [[g1]] centro [[g2]], la biblioteca propone quattro servizi. Il [[g3]] è un banco per il prestito: una bibliotecaria spiega come cercare un titolo e controlla [[g4]] restituzioni. Il secondo è una sala per [[g5]] giornali e riviste. Qui [[g6]] persone parlano a voce [[g7]] e lasciano [[g8]] tavoli in ordine. [[g9]] terzo servizio è un laboratorio digitale. [[g10]] partecipanti imparano a usare [[g11]] catalogo, a scrivere un messaggio e a riconoscere informazioni poco [[g12]]. Non devono comunicare password o dati personali agli altri. [[g13]] quarto servizio è uno spazio per [[g14]] lingue. Una volta alla settimana si incontrano [[g15]] gruppi di conversazione. Ogni gruppo sceglie un tema semplice, come [[g16]] casa, [[g17]] tempo libero o [[g18]] cibo. Una volontaria prepara [[g19]] domande e aiuta chi non trova una parola. Gli incontri sono [[g20]]; per partecipare occorre prenotare un posto. [[g21]] attività cambiano ogni mese. [[g22]] orari aggiornati sono esposti vicino alla porta, insieme al programma degli incontri. Prima di andare via, ogni visitatore può lasciare una proposta nella scatola delle idee.",
+   "text": "Una biblioteca non è soltanto una stanza piena di libri. Nel nostro centro culturale, la biblioteca propone quattro servizi. Il primo è un banco per il prestito: una bibliotecaria spiega come cercare un titolo e controlla [[g4]] restituzioni. Il secondo è una sala per leggere giornali e riviste. Qui [[g6]] persone parlano a voce bassa e lasciano [[g8]] tavoli in ordine. Il terzo servizio è un laboratorio digitale. [[g10]] partecipanti imparano a usare [[g11]] catalogo e a riconoscere informazioni poco [[g12]].\nIl quarto servizio è uno spazio per [[g14]] lingue. Una volta alla settimana si incontrano [[g15]] gruppi di conversazione. Gli incontri sono [[g20]]. [[g21]] attività cambiano ogni mese. [[g22]] orari sono vicino alla porta.",
    "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "nostro"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "culturale"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "primo"
-     ]
-    },
     {
      "id": "g4",
      "acceptedAnswers": [
       "le"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "leggere"
      ]
     },
     {
@@ -87,21 +64,9 @@
      ]
     },
     {
-     "id": "g7",
-     "acceptedAnswers": [
-      "bassa"
-     ]
-    },
-    {
      "id": "g8",
      "acceptedAnswers": [
       "i"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "Il"
      ]
     },
     {
@@ -123,12 +88,6 @@
      ]
     },
     {
-     "id": "g13",
-     "acceptedAnswers": [
-      "Il"
-     ]
-    },
-    {
      "id": "g14",
      "acceptedAnswers": [
       "le"
@@ -138,30 +97,6 @@
      "id": "g15",
      "acceptedAnswers": [
       "piccoli"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "la"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "il"
-     ]
-    },
-    {
-     "id": "g18",
-     "acceptedAnswers": [
-      "il"
-     ]
-    },
-    {
-     "id": "g19",
-     "acceptedAnswers": [
-      "le"
      ]
     },
     {

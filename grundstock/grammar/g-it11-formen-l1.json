@@ -1,0 +1,201 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-formen-l1",
+ "title": "Lea va a Bologna",
+ "language": "it",
+ "level": "B1",
+ "description": "Forme del congiuntivo e del condizionale · Lea va a Bologna · livello facile.",
+ "topics": [
+  "Forme del congiuntivo e del condizionale",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Formen-Training"
+  },
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Formen-Training: Konjunktiv und Konditional in Alltagssituationen (Wiederholung It10)"
+ },
+ "grammar": {
+  "topic": "it11-formen",
+  "topicTitle": "Forme del congiuntivo e del condizionale",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 9609,
+  "rule": "**Congiuntivo presente** – dopo _penso che, spero che, voglio che, è meglio che_:\n| -are → **-i** | parli, parli, parli, parliamo, parliate, parlino |\n| -ere, -ire → **-a** | prenda, prenda, prenda, prendiamo, prendiate, prendano |\n| irregolari | essere: **sia** · avere: **abbia** · andare: **vada** · fare: **faccia** · dire: **dica** · venire: **venga** · potere: **possa** · capire: **capisca** · volere: **voglia** |\n**Congiuntivo imperfetto** – dopo _pensavo che, speravo che, vorrei che_ e dopo **se** (ipotesi):\n| parlare | parla**ssi**, parla**ssi**, parla**sse**, parla**ssimo**, parla**ste**, parla**ssero** |\n| irregolari | essere: **fossi** · fare: **facessi** · dire: **dicessi** |\n**Condizionale presente** – desiderio, consiglio, conseguenza: tema del futuro + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**: _parl**e**rei, **sar**ei, **avr**ei, **potr**ei, **vorr**ei, **verr**ei_.\n_**Se avessi** tempo, **verrei**._ Mai il condizionale subito dopo il **se** dell’ipotesi!\n**Analizzare una forma:** infinito, modo, tempo, persona. _parli_ può essere indicativo (tu) o congiuntivo (io, tu, lui/lei): decide la frase.",
+  "ruleHelp": "**Congiuntivo presente** nach Meinung, Wunsch, Wille, Notwendigkeit (_penso che, spero che, voglio che_): die Vokale „tauschen“: -are → **-i**, -ere/-ire → **-a**. Die drei Singularformen sind gleich, deshalb nennt man oft das Subjekt.\n**Congiuntivo imperfetto:** Einleitung in der Vergangenheit (_pensavo che_) oder im condizionale (_vorrei che_) und nach **se** im irrealen Satz.\n**Condizionale:** Futurstamm + **-ei, -esti, -ebbe …** = „würde / könnte / hätte“. Verwechsle nicht _parleremo_ (Futur) und _parleremmo_ (condizionale).\n_Se avessi tempo, verrei_ = Wenn ich Zeit hätte, würde ich kommen. **Nach se steht hier kein condizionale**, auch wenn man auf Deutsch „wenn ich … würde“ sagt.\n**Formen bestimmen:** Infinitiv, Modus, Zeit, Person. _parli_ kann Indikativ (tu) oder congiuntivo (io, tu, lui/lei) sein; der Satz entscheidet."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "categorize",
+   "prompt": "Lea parte per uno scambio a Bologna. Che forma è il verbo tra parentesi?",
+   "promptHelp": "Lea fährt zum Austausch nach Bologna. Welche Form hat das Verb in Klammern?",
+   "explanation": "Dopo «spero che, è meglio che, non credo che» c’è il congiuntivo presente. Dopo «avevo paura che», dopo «se» e dopo «sarebbe bello se» c’è il congiuntivo imperfetto (-ssi, -sse). Il condizionale finisce in -ei, -ebbe: esprime un desiderio, un consiglio o una conseguenza.",
+   "explanationHelp": "Nach spero che, è meglio che, non credo che steht der congiuntivo presente; nach avevo paura che und nach se der congiuntivo imperfetto (-ssi, -sse). Der condizionale endet auf -ei, -ebbe: Wunsch, Rat, Folge.",
+   "categories": [
+    {
+     "id": "p",
+     "label": "congiuntivo presente"
+    },
+    {
+     "id": "i",
+     "label": "congiuntivo imperfetto"
+    },
+    {
+     "id": "c",
+     "label": "condizionale presente"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Spero che la famiglia abbia un cane. (abbia)",
+     "category": "p"
+    },
+    {
+     "id": "i2",
+     "text": "Mi piacerebbe vedere una partita allo stadio. (piacerebbe)",
+     "category": "c"
+    },
+    {
+     "id": "i3",
+     "text": "Avevo paura che Giulia parlasse troppo in fretta. (parlasse)",
+     "category": "i"
+    },
+    {
+     "id": "i4",
+     "text": "È meglio che tu prenda il treno delle nove. (prenda)",
+     "category": "p"
+    },
+    {
+     "id": "i5",
+     "text": "Se avessi più soldi, resterei un mese. (avessi)",
+     "category": "i"
+    },
+    {
+     "id": "i6",
+     "text": "Con Giulia andrei anche in capo al mondo! (andrei)",
+     "category": "c"
+    },
+    {
+     "id": "i7",
+     "text": "Non credo che ad aprile faccia freddo. (faccia)",
+     "category": "p"
+    },
+    {
+     "id": "i8",
+     "text": "Sarebbe bello se venisse anche Paul. (venisse)",
+     "category": "i"
+    },
+    {
+     "id": "i9",
+     "text": "Al posto tuo porterei un regalo per i nonni. (porterei)",
+     "category": "c"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "gap_choice",
+   "prompt": "Lea scrive a Giulia, la ragazza che la ospita. Completa la chat: scegli la forma giusta.",
+   "promptHelp": "Lea schreibt Giulia, ihrer Gastschwester. Ergänze den Chat: Wähle die richtige Form.",
+   "explanation": "Congiuntivo presente: «Sono contenta che tu venga», «Spero che … basti», «È importante che tu mi dica». Condizionale per desideri e richieste gentili: «Vorrei», «Potresti». Ipotesi: se + congiuntivo imperfetto, poi condizionale: «Se fossi in te, porterei», «se non avessi lezione, verrei». Dopo un verbo al passato: «Pensavo che … lavorasse».",
+   "explanationHelp": "Congiuntivo presente nach Gefühl, Hoffnung, Notwendigkeit; condizionale für Wünsche und höfliche Bitten; irrealer Satz: se + congiuntivo imperfetto, dann condizionale; nach pensavo che der congiuntivo imperfetto.",
+   "text": "Giulia: Ciao Lea! Sono contenta che tu [[g1]] da noi.\nLea: Anch’io! [[g2]] portare qualcosa per i tuoi. Che cosa mi consigli?\nGiulia: Se [[g3]] in te, porterei dei dolci tedeschi. Mia madre li adora.\nLea: Perfetto. Siete in cinque: spero che una scatola [[g4]].\nGiulia: Ma certo! È importante che tu mi [[g5]] a che ora arrivi.\nLea: Alle 16.40. [[g6]] venire a prendermi?\nGiulia: Purtroppo no. Se non avessi lezione di nuoto, [[g7]] volentieri. Però c’è mio padre.\nLea: Che gentile! Pensavo che tuo padre [[g8]] fino a tardi.\nGiulia: Di solito sì, ma giovedì è libero. A presto!",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "venga",
+      "venissi",
+      "verresti"
+     ],
+     "answer": "venga"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "Volessi",
+      "Vorrei",
+      "Voglia"
+     ],
+     "answer": "Vorrei"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "sarei",
+      "sia",
+      "fossi"
+     ],
+     "answer": "fossi"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "basti",
+      "bastasse",
+      "basterebbe"
+     ],
+     "answer": "basti"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "dicessi",
+      "dica",
+      "diresti"
+     ],
+     "answer": "dica"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "Potessi",
+      "Possa",
+      "Potresti"
+     ],
+     "answer": "Potresti"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "verrei",
+      "venissi",
+      "venga"
+     ],
+     "answer": "verrei"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "lavori",
+      "lavorasse",
+      "lavorerebbe"
+     ],
+     "answer": "lavorasse"
+    }
+   ]
+  }
+ ]
+}

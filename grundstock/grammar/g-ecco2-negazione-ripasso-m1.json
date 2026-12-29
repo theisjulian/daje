@@ -83,7 +83,8 @@
      "id": "s4",
      "start": "Hai mai giocato a questo gioco? (mai) – No, …",
      "acceptedAnswers": [
-      "non ho mai giocato"
+      "non ho mai giocato",
+      "non ci ho mai giocato"
      ],
      "modelAnswer": "No, non ho mai giocato a questo gioco."
     },
@@ -103,7 +104,9 @@
       "non mi ha scritto neanche Sara",
       "neanche Sara mi ha scritto",
       "non mi ha scritto nemmeno Sara",
-      "nemmeno Sara mi ha scritto"
+      "nemmeno Sara mi ha scritto",
+      "non mi ha scritto neppure Sara",
+      "neppure Sara mi ha scritto"
      ],
      "modelAnswer": "No, non mi ha scritto neanche Sara. (Anche: Neanche Sara mi ha scritto.)"
     },

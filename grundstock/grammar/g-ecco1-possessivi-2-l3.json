@@ -49,10 +49,10 @@
    "id": "q1",
    "prompt": "Scegli la forma giusta.",
    "promptHelp": "Wähle die richtige Form.",
-   "explanation": "Diminutivi (fratellino) e aggettivo davanti al nome (piccola sorella) → con articolo.",
-   "explanationHelp": "Verkleinerungsform (fratellino) und Adjektiv vor dem Nomen (piccola sorella) → mit Artikel.",
+   "explanation": "Diminutivi (fratellino) e aggettivo davanti al nome (cara nonna) → con articolo.",
+   "explanationHelp": "Verkleinerungsform (fratellino) und Adjektiv vor dem Nomen (cara nonna) → mit Artikel.",
    "type": "gap_choice",
-   "text": "[[g1]] fratello ha sedici anni.\n[[g2]] fratelli sono più grandi di me.\n[[g3]] fratellino ha tre anni.\n[[g4]] zia è simpatica.\n[[g5]] cugine abitano a Napoli.\n[[g6]] figlio si chiama Matteo.\n[[g7]] nonno racconta sempre storie.\n[[g8]] piccola sorella va all’asilo.",
+   "text": "[[g1]] fratello ha sedici anni.\n[[g2]] fratelli sono più grandi di me.\n[[g3]] fratellino ha tre anni.\n[[g4]] zia è simpatica.\n[[g5]] cugine abitano a Napoli.\n[[g6]] figlio si chiama Matteo.\n[[g7]] nonno racconta sempre storie.\n[[g8]] cara nonna telefona ogni sera.",
    "gaps": [
     {
      "id": "g1",

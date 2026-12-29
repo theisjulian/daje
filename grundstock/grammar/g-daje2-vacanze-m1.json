@@ -1,0 +1,218 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje2-vacanze-m1",
+ "title": "In agriturismo",
+ "language": "it",
+ "level": "A2",
+ "description": "Vacanze in Italia: mare, natura, arte · In agriturismo · livello medio.",
+ "topics": [
+  "Vacanze in Italia: mare, natura, arte",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Secondo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Agriturismo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 15. Dezember 2026, Version 153836531: https://it.wikipedia.org/w/index.php?title=Agriturismo&oldid=153836531, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Agriturismo&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und „L’agriturismo in Italia“, gekürzt, einfachere Sätze; Zahlen für 2024 (Istat, in der Quelle zitiert) gerundet: 26.360 → più di 26.000, 54,8 % → più della metà. Worterklärung agricoltura + turismo ergänzt. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Agriturismo&oldid=153836531",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Agriturismo&oldid=153836531",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Agriturismo",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-12-15"
+   }
+  }
+ ],
+ "estimatedMinutes": 13,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik",
+   "vacanze"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 9 · Themengebiete: Italien als Urlaubsland (Meer, Natur, Kunststädte, agriturismo, campeggio); formelle Anfrage"
+ },
+ "grammar": {
+  "topic": "daje2-vacanze",
+  "topicTitle": "Vacanze in Italia: mare, natura, arte",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 71,
+  "rule": "**Parlare di vacanze**\n**Dove?** _**al** mare, **in** montagna, **in** campagna, **in** campeggio, **in** agriturismo, **in** albergo, **in** una città d’arte_\n**Desideri e richieste gentili (condizionale presente):**\n| io | mangerei, dormirei |\n| noi | mangeremmo, dormiremmo |\n| loro | mangerebbero, dormirebbero |\n**Una richiesta formale (Lei):** _Gentile signora …, · Le scrivo perché … · **Sarebbe** possibile …? · **Potrebbe** dirmi …? · La ringrazio. · Cordiali saluti_",
+  "ruleHelp": "**Über den Urlaub sprechen**\n**Wo?** _al mare_ (am Meer), _in montagna_ (in den Bergen), _in campagna_ (auf dem Land), _in campeggio_, _in agriturismo_, _in albergo_, _in una città d’arte_.\n**Wünsche und höfliche Bitten** stehen im **condizionale presente**: _mangerei, mangeremmo, mangerebbero_.\n**Formelle Anfrage (Sie-Form):** _Gentile signora …_ (Sehr geehrte Frau …), _Le scrivo perché …_ (Ich schreibe Ihnen, weil …), _Sarebbe possibile …?_ (Wäre es möglich …?), _Potrebbe dirmi …?_ (Könnten Sie mir sagen …?), _La ringrazio_ (Ich danke Ihnen), _Cordiali saluti_ (Mit freundlichen Grüßen)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Chi può aprire un agriturismo in Italia?",
+   "evidence": "lo possono fare solo le aziende agricole, e il lavoro nei campi deve restare più importante del turismo",
+   "promptHelp": "Wer darf in Italien einen agriturismo eröffnen?",
+   "explanation": "Un agriturismo è sempre anche un’azienda agricola.",
+   "explanationHelp": "Ein agriturismo ist immer auch ein landwirtschaftlicher Betrieb.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Tutte le persone con una casa in campagna."
+    },
+    {
+     "id": "o2",
+     "text": "Solo le aziende agricole."
+    },
+    {
+     "id": "o3",
+     "text": "Gli alberghi con almeno tre stelle."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q2",
+   "prompt": "In agriturismo si mangiano soprattutto prodotti della zona.",
+   "evidence": "A tavola ci sono soprattutto prodotti dell’azienda e di altre aziende della zona.",
+   "promptHelp": "Richtig oder falsch? Im agriturismo isst man vor allem Produkte aus der Gegend.",
+   "explanation": "Vero. I prodotti vengono dall’azienda o da aziende vicine.",
+   "explanationHelp": "Richtig. Die Produkte kommen vom Betrieb selbst oder aus der Nachbarschaft.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q3",
+   "prompt": "Che cosa è cambiato con il tempo?",
+   "evidence": "Oggi offre più comfort e di solito è aperto tutto l’anno.",
+   "promptHelp": "Was hat sich mit der Zeit geändert?",
+   "explanation": "All’inizio l’agriturismo era più semplice e spesso aperto solo in alcuni mesi.",
+   "explanationHelp": "Am Anfang war alles einfacher und oft nur einige Monate geöffnet.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Oggi è aperto solo d’estate."
+    },
+    {
+     "id": "o2",
+     "text": "Oggi si dorme solo in tenda."
+    },
+    {
+     "id": "o3",
+     "text": "Oggi c’è più comfort e di solito è aperto tutto l’anno."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q4",
+   "prompt": "Nel 2024 la maggior parte degli ospiti era italiana.",
+   "evidence": "Più della metà degli ospiti veniva da altri paesi.",
+   "promptHelp": "Richtig oder falsch? 2024 kamen die meisten Gäste aus Italien.",
+   "explanation": "Falso. Più della metà degli ospiti era straniera.",
+   "explanationHelp": "Falsch. Mehr als die Hälfte kam aus dem Ausland.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q5",
+   "prompt": "Perché l’agriturismo aiuta la campagna?",
+   "evidence": "gli agricoltori guadagnano qualcosa in più e le vecchie case non restano vuote",
+   "promptHelp": "Warum hilft der agriturismo dem ländlichen Raum?",
+   "explanation": "Il testo nomina due motivi: i soldi per gli agricoltori e le vecchie case.",
+   "explanationHelp": "Der Text nennt zwei Gründe: Einkommen für die Landwirte und Nutzung der alten Häuser.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché le vecchie case si usano di nuovo e gli agricoltori hanno più soldi."
+    },
+    {
+     "id": "o2",
+     "text": "Perché gli ospiti lavorano gratis nei campi."
+    },
+    {
+     "id": "o3",
+     "text": "Perché si costruiscono molti alberghi nuovi."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q6",
+   "prompt": "Dove andiamo? Quattro amici parlano delle vacanze. Metti i verbi tra parentesi al condizionale presente.",
+   "promptHelp": "Wohin fahren wir? Vier Freunde sprechen über die Ferien. Setze die Verben in Klammern in den condizionale presente.",
+   "explanation": "Verbi regolari: preferirei, aiuterebbero, spenderemmo, piacerebbe. Verbi particolari: volere → vorrei, potere → potremmo, avere → avresti, essere → sarebbe.",
+   "explanationHelp": "Regelmäßig: preferirei, aiuterebbero, spenderemmo, piacerebbe. Unregelmäßig: vorrei, potremmo, avresti, sarebbe.",
+   "type": "gap_fill",
+   "text": "Marta: Quest’estate io [[g1]] (volere) andare al mare.\nLuca: Ancora il mare? Io [[g2]] (preferire) una città d’arte.\nSara: E se andiamo in agriturismo? Lì noi [[g3]] (potere) fare gite in bici e mangiare bene.\nPaolo: A me [[g4]] (piacere) dormire in tenda.\nSara: Giusto! In campeggio noi [[g5]] (spendere) meno che in albergo.\nMarta: Luca, tu [[g6]] (avere) voglia di cercare un campeggio vicino a Pisa? Così abbiamo il mare e l’arte!\nLuca: Va bene. I miei genitori ci [[g7]] (aiutare) di sicuro con la prenotazione.\nPaolo: Allora partiamo a luglio! [[g8]] (essere) una vacanza perfetta.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "vorrei"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "preferirei"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "potremmo"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "piacerebbe"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "spenderemmo"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "avresti"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "aiuterebbero"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "Sarebbe"
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Che cos’è un agriturismo? (da Wikipedia, adattato)",
+  "text": "In agriturismo i turisti dormono in un’azienda agricola, cioè in campagna, dove lavorano gli agricoltori. La parola «agriturismo» è nata negli anni Sessanta: mette insieme «agricoltura» e «turismo».\n\nIn Italia non tutti possono aprire un agriturismo: lo possono fare solo le aziende agricole, e il lavoro nei campi deve restare più importante del turismo. Gli ospiti dormono in vecchie case dell’azienda o, in alcuni casi, in tenda. A tavola ci sono soprattutto prodotti dell’azienda e di altre aziende della zona. Molti agriturismi organizzano anche degustazioni, passeggiate, gite in mountain bike o a cavallo. Nelle «fattorie didattiche» gli studenti possono vedere come si fanno, per esempio, l’olio, il miele e il formaggio.\n\nAll’inizio l’agriturismo era molto semplice e spesso era aperto solo in alcuni mesi. Oggi offre più comfort e di solito è aperto tutto l’anno. Per la campagna è un aiuto importante: gli agricoltori guadagnano qualcosa in più e le vecchie case non restano vuote.\n\nNel 2024 in Italia c’erano più di 26.000 agriturismi con 4,7 milioni di ospiti. Più della metà degli ospiti veniva da altri paesi. La regione con più agriturismi è la Toscana.\n\n**Parole utili:** l’azienda agricola = der landwirtschaftliche Betrieb · l’agricoltore = der Landwirt · il campo = das Feld · l’ospite = der Gast · la degustazione = die Verkostung · la gita = der Ausflug · il cavallo = das Pferd · la fattoria didattica = der Lernbauernhof · il miele = der Honig · guadagnare = verdienen · vuoto = leer"
+ },
+ "reviewStatus": "unchecked"
+}

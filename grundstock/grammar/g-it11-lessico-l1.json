@@ -1,0 +1,175 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-lessico-l1",
+ "title": "La parola giusta e la parola spiegata",
+ "language": "it",
+ "level": "B1",
+ "description": "Lessico, sinonimi e formazione delle parole · La parola giusta e la parola spiegata · livello facile.",
+ "topics": [
+  "Lessico, sinonimi e formazione delle parole",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quarto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It11 1.2"
+ },
+ "grammar": {
+  "topic": "it11-lessico",
+  "topicTitle": "Lessico, sinonimi e formazione delle parole",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 41,
+  "rule": "**Dal verbo al nome** (che cosa si fa, che cosa succede)\n| **-zione, -sione** (femminile) | creare → **la creazione**, discutere → **la discussione** |\n| **-mento** (maschile) | insegnare → **l’insegnamento** |\n| **-ura, -enza** (femminile) | aprire → **l’apertura**, conoscere → **la conoscenza** |\n| senza suffisso | arrivare → **l’arrivo**, scegliere → **la scelta** |\n**Dall’aggettivo al nome** (una qualità, un’idea)\n| **-ità, -tà** (femminile) | curioso → **la curiosità** |\n| **-ezza** (femminile) | triste → **la tristezza** |\n| **-ismo** (maschile) | ottimista → **l’ottimismo** |\nIl nome rende la frase più breve e più formale: _Hanno aperto la mostra._ → _**l’apertura** della mostra_.\n**Aggettivi**\n- **-abile** (verbi in -are), **-ibile** (verbi in -ere, -ire) = che si può …: _lavabile, prevedibile_\n- **in-, dis-, s-** = contrario: _inutile, disordinato, sfortunato_. **in-** cambia: **im**possibile, **il**legale, **ir**regolare.\n**Perifrasi:** se ti manca una parola, spiegala!\n- _È **una persona che** … / **un oggetto che serve per** … / **un luogo dove** …_\n- _È **una specie di** … / **il contrario di** … / **quello che** si usa **quando** …_",
+  "ruleHelp": "**Nomen aus Verben:** -zione / -sione (weiblich, oft dt. „-ung“ oder „-ion“), -mento (männlich), -ura, -enza (weiblich); manche ohne Suffix: _arrivare → l’arrivo, scegliere → la scelta_. **Nomen aus Adjektiven:** -ità / -tà und -ezza (weiblich, dt. „-heit / -keit“), -ismo (männlich, dt. „-ismus“).\nWelches Suffix passt, lässt sich nicht immer vorhersagen: Lerne Verb und Nomen als Paar. Mit einem Nomen wird der Satz kürzer und formeller (Schlagzeile, Aufsatz): _l’apertura della mostra_ = die Eröffnung der Ausstellung.\n**Adjektive:** -abile (von -are), -ibile (von -ere, -ire) = „-bar“; **in-, dis-, s-** = „un-“. in- wird vor b, m, p zu **im-**, vor l zu **il-**, vor r zu **ir-**.\n**Umschreiben (perifrasi):** Fehlt dir ein Wort, erkläre es: _una persona che …_ (jemand, der …), _un oggetto che serve per …_ (ein Gegenstand zum …), _un luogo dove …_ (ein Ort, an dem …), _una specie di …_ (eine Art …), _il contrario di …_ (das Gegenteil von …)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Quale parola esiste davvero? Scegli.",
+   "promptHelp": "Welches Wort gibt es wirklich? Wähle aus.",
+   "explanation": "iscrivere → iscrizione, migliorare → miglioramento; gentile → gentilezza, creativo → creatività, egoista → egoismo; utilizzare → utilizzabile (-are → -abile); in- + leggibile → illeggibile.",
+   "explanationHelp": "Verben: iscrizione (Anmeldung), miglioramento (Besserung). Adjektive: gentilezza (Freundlichkeit), creatività, egoismo. Von -are kommt -abile: utilizzabile (nutzbar). in- wird vor l zu il-: illeggibile (unleserlich).",
+   "type": "gap_choice",
+   "text": "L’[[g1]] al corso di teatro costa venti euro.\nIl medico ha notato qualche [[g2]]: fra due giorni puoi tornare a scuola.\nTi ringrazio per la tua [[g3]]: mi hai aiutato molto.\nPer scrivere una canzone ci vuole molta [[g4]].\nL’app è [[g5]] anche senza Internet.\nLa sua scrittura è [[g6]]: non capisco nemmeno una parola!\nSu questo punto siamo in completo [[g7]]: io dico di sì, lui dice di no.\nL’[[g8]] di pochi rovina la festa a tutti.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "iscrivimento",
+      "iscrizione",
+      "iscrittezza"
+     ],
+     "answer": "iscrizione"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "miglioramento",
+      "migliorazione",
+      "migliorezza"
+     ],
+     "answer": "miglioramento"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "gentilmento",
+      "gentilizione",
+      "gentilezza"
+     ],
+     "answer": "gentilezza"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "creativezza",
+      "creatività",
+      "creativamento"
+     ],
+     "answer": "creatività"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "utilizzibile",
+      "utilizzosa",
+      "utilizzabile"
+     ],
+     "answer": "utilizzabile"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "illeggibile",
+      "inleggibile",
+      "disleggibile"
+     ],
+     "answer": "illeggibile"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "inaccordo",
+      "saccordo",
+      "disaccordo"
+     ],
+     "answer": "disaccordo"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "egoezza",
+      "egoismo",
+      "egoimento"
+     ],
+     "answer": "egoismo"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Ti manca una parola? Spiegala! Abbina ogni perifrasi alla parola giusta.",
+   "promptHelp": "Dir fehlt ein Wort? Umschreibe es! Ordne jeder Umschreibung das passende Wort zu.",
+   "type": "matching",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "un oggetto che serve per aprire le bottiglie di vino",
+     "right": "il cavatappi"
+    },
+    {
+     "id": "p2",
+     "left": "una persona che cura gli animali",
+     "right": "la veterinaria"
+    },
+    {
+     "id": "p3",
+     "left": "un luogo dove si lasciano le macchine",
+     "right": "il parcheggio"
+    },
+    {
+     "id": "p4",
+     "left": "una specie di giacca senza maniche",
+     "right": "il gilet"
+    },
+    {
+     "id": "p5",
+     "left": "il contrario di «successo»",
+     "right": "il fallimento"
+    },
+    {
+     "id": "p6",
+     "left": "quello che si paga quando si passa con il rosso",
+     "right": "la multa"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Welche deutschen Endungen machen aus Verben und Adjektiven Nomen? „-ung“, „-heit“, „-keit“: Sammelt Beispiele und sucht italienische Gegenstücke.",
+   "Beschreibt einen Gegenstand im Klassenzimmer auf Italienisch, ohne ihn zu nennen. Die anderen raten."
+  ]
+ }
+}

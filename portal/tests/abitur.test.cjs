@@ -108,7 +108,7 @@ ok(teilB.find(x => /Ci%C3%A0ula/.test(x.sources[1].url)).catalog.curriculum.ends
 
 // F16-15: Kolloquium – je Themenfeld (1, 3, 4, 5) eine Karte „Kurzreferat vorbereiten“, ohne Aufnahme
 // (Build 17, N17-25: im italienischen Titel „ambito tematico“ statt „Themenfeld“)
-const koll = gram.filter(x => x.grammar.topic === 'it13-kolloquium');
+const koll = gram.filter(x => x.grammar.topic === 'it13-kolloquium' && x.id !== 'g-it13-kolloquium-l1') /* l1 (Build 57): Einstieg in Schritten */;
 ok(koll.length === 4, 'Kolloquium: 4 Karten – ' + koll.length);
 for (const t of ['i media', 'l’individuo e la società', 'l’Italia nazione d’arte e cultura', 'il turismo']) ok(koll.some(x => x.title.includes('(ambito tematico: ' + t + ')')), 'Kolloquium Themenfeld ' + t);
 for (const x of koll) {

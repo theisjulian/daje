@@ -1,0 +1,218 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it12-scienza-m1",
+ "title": "Dal verbo al nome, dai dati all’ipotesi",
+ "language": "it",
+ "level": "B2",
+ "description": "Scienza e tecnologia · Dal verbo al nome, dai dati all’ipotesi · livello medio.",
+ "topics": [
+  "Scienza e tecnologia",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 15,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Kompetenzen und Themen",
+   "section": ""
+  },
+  "grade": 12,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It12/13 1.2; 5"
+ },
+ "grammar": {
+  "topic": "it12-scienza",
+  "topicTitle": "Scienza e tecnologia",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 3190,
+  "rule": "**1. Parole della ricerca**\n- **la ricerca, lo studio, l’esperimento, il campione** (le persone o gli oggetti esaminati), **i dati, il risultato, il limite**\n- **formulare / verificare / confermare / smentire** un’ipotesi · **raccogliere / analizzare** dati · **condurre** uno studio\n**2. Nominalizzazioni**: lo stile scientifico preferisce il nome al verbo (_verbo → nome + di_).\n| **-zione** (f.) | osservare → l’osserva**zione** · ridurre → la ridu**zione** |\n| **-mento** (m.) | cambiare → il cambia**mento** · inquinare → l’inquina**mento** |\n| senza suffisso | aumentare → l’**aumento** · analizzare → l’**analisi** (f.) |\n| dal participio | crescere → la cresc**ita** · scoprire → la **scoperta** |\n_La temperatura **aumenta** e danneggia i coralli._ → _**L’aumento della** temperatura danneggia i coralli._\n**3. Formulare ipotesi**\n- **è possibile / probabile che, sembra che** + **congiuntivo**: _È possibile che il caldo **influisca** sul risultato._\n- **potrebbe / dovrebbe** + infinito: _La causa **potrebbe essere** il clima._ · **probabilmente, forse** + indicativo\n- **Se** + congiuntivo imperfetto, condizionale: _**Se** l’ipotesi **fosse** giusta, il valore **scenderebbe**._\n**Attenzione:** _i dati **suggeriscono**_ (indizio) ≠ _i dati **dimostrano**_ (prova).",
+  "ruleHelp": "**1. Wortfeld:** _il campione_ = Stichprobe, _i dati_ = Daten, _il risultato_ = Ergebnis, _il limite_ = Grenze, Schwachpunkt; _condurre uno studio_ = eine Studie durchführen, _verificare_ = überprüfen, _confermare_ ↔ _smentire_ = bestätigen ↔ widerlegen.\n**2. Nominalisierungen:** Wissenschaftliche Texte machen aus dem Verb gern ein Nomen, das Subjekt oder Objekt folgt mit _di_: _la temperatura aumenta → l’aumento della temperatura_. **-zione** ist weiblich, **-mento** männlich. Ohne Suffix: _aumento_, _analisi_ (weiblich, im Plural unverändert). Vom Partizip: _la crescita, la scoperta_.\n**3. Hypothesen:** _è possibile / probabile che_ und _sembra che_ + congiuntivo; _potrebbe, dovrebbe_ + Infinitiv = könnte, müsste; _probabilmente, forse_ + Indikativ; _Se_ + congiuntivo imperfetto, im Hauptsatz condizionale.\n**Achtung:** _suggerire_ = nahelegen (Hinweis), _dimostrare_ = beweisen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "sentence_completion",
+   "prompt": "Rendi le frasi più scientifiche: trasforma il verbo in un nome e aggiungi l’articolo.",
+   "promptHelp": "Formuliere wissenschaftlicher: Ersetze das Verb durch das passende Nomen mit Artikel.",
+   "explanation": "raccogliere → la raccolta, confrontare → il confronto, diminuire → la diminuzione, verificare → la verifica, sciogliersi → lo scioglimento, consumare → il consumo, pubblicare → la pubblicazione, utilizzare → l’utilizzo (anche: l’uso, l’impiego).",
+   "explanationHelp": "Das Nomen steht mit Artikel, danach folgt di + Artikel. Merke die Nomen ohne Suffix: il confronto, la verifica, il consumo, l’utilizzo.",
+   "items": [
+    {
+     "id": "s1",
+     "start": "Gli studiosi raccolgono i dati per due anni. → … dei dati dura due anni.",
+     "acceptedAnswers": [
+      "la raccolta"
+     ],
+     "modelAnswer": "La raccolta dei dati dura due anni."
+    },
+    {
+     "id": "s2",
+     "start": "I ricercatori confrontano le due immagini e scoprono un errore. → … tra le due immagini rivela un errore.",
+     "acceptedAnswers": [
+      "il confronto"
+     ],
+     "modelAnswer": "Il confronto tra le due immagini rivela un errore."
+    },
+    {
+     "id": "s3",
+     "start": "Le api diminuiscono e questo preoccupa i biologi. → … delle api preoccupa i biologi.",
+     "acceptedAnswers": [
+      "la diminuzione",
+      "il calo"
+     ],
+     "modelAnswer": "La diminuzione delle api preoccupa i biologi."
+    },
+    {
+     "id": "s4",
+     "start": "Un secondo gruppo verifica i risultati: ci vogliono tre mesi. → … dei risultati richiede tre mesi.",
+     "acceptedAnswers": [
+      "la verifica"
+     ],
+     "modelAnswer": "La verifica dei risultati richiede tre mesi."
+    },
+    {
+     "id": "s5",
+     "start": "I ghiacciai si sciolgono e il livello del mare sale. → … dei ghiacciai fa salire il livello del mare.",
+     "acceptedAnswers": [
+      "lo scioglimento",
+      "la fusione"
+     ],
+     "modelAnswer": "Lo scioglimento dei ghiacciai fa salire il livello del mare."
+    },
+    {
+     "id": "s6",
+     "start": "Le famiglie consumano più energia in inverno. → In inverno … di energia delle famiglie aumenta.",
+     "acceptedAnswers": [
+      "il consumo"
+     ],
+     "modelAnswer": "In inverno il consumo di energia delle famiglie aumenta."
+    },
+    {
+     "id": "s7",
+     "start": "La rivista ha pubblicato lo studio e ne è nato un dibattito. → … dello studio ha aperto un dibattito.",
+     "acceptedAnswers": [
+      "la pubblicazione"
+     ],
+     "modelAnswer": "La pubblicazione dello studio ha aperto un dibattito."
+    },
+    {
+     "id": "s8",
+     "start": "Le aziende utilizzano i droni e risparmiano tempo. → … dei droni fa risparmiare tempo alle aziende.",
+     "acceptedAnswers": [
+      "l’utilizzo",
+      "l’utilizzazione",
+      "l’uso",
+      "l’impiego"
+     ],
+     "modelAnswer": "L’utilizzo dei droni fa risparmiare tempo alle aziende."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "gap_choice",
+   "prompt": "Una classe di liceo studia un piccolo lago (caso inventato). Scegli la forma giusta: quanto è sicuro ciò che dicono gli studenti?",
+   "promptHelp": "Eine Gymnasialklasse untersucht einen kleinen See (erfundener Fall). Wähle die richtige Form: Wie sicher ist, was sie sagen?",
+   "explanation": "Dopo «è possibile che» e «sembra che» ci vuole il congiuntivo; dopo «probabilmente» l’indicativo. «Se … fosse» → «sarebbero». I dati di pochi laghi suggeriscono un legame, ma non lo dimostrano.",
+   "explanationHelp": "Nach „è possibile che“ und „sembra che“ steht der congiuntivo, nach „probabilmente“ der Indikativ. „Se … fosse“ → „sarebbero“. Daten aus wenigen Seen legen einen Zusammenhang nahe, beweisen ihn aber nicht.",
+   "text": "Nel lago vicino alla scuola ci sono sempre meno rane. Perché? È possibile che l’acqua [[g1]] diventata più calda. Una seconda causa [[g2]] essere l’arrivo di una nuova specie di pesce, che mangia le uova delle rane.\nPer [[g3]] questa ipotesi, la classe osserva altri sei laghi della zona. Se i pesci fossero davvero la causa principale, nei laghi senza pesci le rane [[g4]] più numerose. In effetti è così in cinque casi su sei.\nI dati [[g5]] quindi un legame tra i pesci e il calo delle rane, ma non lo [[g6]]: sei laghi sono un campione molto piccolo. Sembra inoltre che anche il caldo [[g7]] un ruolo. [[g8]] le due cause agiscono insieme.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "è",
+      "sia",
+      "sarà"
+     ],
+     "answer": "sia"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "possa",
+      "potesse",
+      "potrebbe"
+     ],
+     "answer": "potrebbe"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "verificare",
+      "smettere",
+      "condurre"
+     ],
+     "answer": "verificare"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "fossero",
+      "sarebbero",
+      "siano"
+     ],
+     "answer": "sarebbero"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "suggeriscono",
+      "smentiscono",
+      "ignorano"
+     ],
+     "answer": "suggeriscono"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "negano",
+      "dimostrano",
+      "nascondono"
+     ],
+     "answer": "dimostrano"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "ha",
+      "abbia",
+      "avrà"
+     ],
+     "answer": "abbia"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "È probabile che",
+      "Probabilmente",
+      "Sembra che"
+     ],
+     "answer": "Probabilmente"
+    }
+   ]
+  }
+ ],
+ "teacherNotes": {
+  "warmup": [
+   "Aus Verb wird Nomen: „Die Temperatur steigt.“ → „der Anstieg der Temperatur“. Findet drei weitere deutsche Beispiele und ihre italienischen Entsprechungen.",
+   "Was ist der Unterschied zwischen „die Daten beweisen“ und „die Daten legen nahe“?"
+  ]
+ },
+ "reviewStatus": "unchecked"
+}

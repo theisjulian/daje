@@ -1,0 +1,131 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-in-primo-piano-m1",
+ "title": "Chi lo fa?",
+ "language": "it",
+ "level": "A1",
+ "description": "Il gelato lo prendo io: mettere in evidenza · Chi lo fa? · livello medio.",
+ "topics": [
+  "Il gelato lo prendo io: mettere in evidenza",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · einfacher Aussagesatz; gewöhnliche und markierte Stellung der Satzglieder (Lenkung des Fokus)"
+ },
+ "grammar": {
+  "topic": "daje1-in-primo-piano",
+  "topicTitle": "Il gelato lo prendo io: mettere in evidenza",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 24,
+  "rule": "L’ordine normale è **soggetto + verbo + oggetto**: _Marta prepara la cena._\nVuoi mettere una parola **in evidenza**? Cambia l’ordine!\n- **Il soggetto dopo il verbo**: è importante **chi** lo fa. _– Chi prepara la cena? – La prepara **Marta**!_ · _Oggi cucino **io**!_\n- Anche con **anche**: _Resto a casa **anch’io**._\n- **L’oggetto all’inizio + pronome**: parliamo di questa cosa. Il pronome **lo, la, li, le** va prima del verbo:\n| la cena | **La cena** **la** prepara Marta. |\n| i piatti | **I piatti** **li** lavo dopo. |\n| il pane | **Il pane** non **lo** compro oggi. |",
+  "ruleHelp": "Normal ist **Subjekt + Verb + Objekt**: _Marta prepara la cena._ Im Deutschen betonen wir ein Wort oft nur mit der Stimme („**Ich** koche!“). Im Italienischen ändert man dafür gern die **Stellung**:\n**Subjekt hinter das Verb**: Wichtig ist, **wer** es tut. _Oggi cucino io!_ (Heute koche **ich**!) Auch: _Resto a casa anch’io._ (Ich bleibe auch zu Hause.)\n**Objekt an den Anfang**: Das ist unser Thema. Dann kommt zusätzlich das passende **Pronomen** (lo, la, li, le) vor das Verb: _I piatti li lavo dopo._ (Das Geschirr spüle ich später ab.) Im Deutschen gibt es dieses zweite Pronomen nicht. **non** steht vor dem Pronomen: _Il pane non lo compro oggi._"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Scegli le parole giuste.",
+   "promptHelp": "Wähle die richtigen Wörter.",
+   "explanation": "Oggetto all’inizio → pronome prima del verbo: il giornale lo leggo, le fragole le compro. Dopo il verbo il soggetto è io, tu …: pago io, vengo anch’io.",
+   "explanationHelp": "Objekt am Anfang → Pronomen vor dem Verb. Hinter dem Verb steht das betonte Subjekt io, tu … (nicht me, mi): pago io, vengo anch’io.",
+   "type": "gap_choice",
+   "text": "Il giornale [[g1]] leggo la sera.\nLe fragole [[g2]] compro al mercato.\n– Chi paga? – Oggi pago [[g3]]!\nI libri di scuola [[g4]] porto nello zaino.\nLa pizza [[g5]] mangiamo stasera.\n– Vado al cinema. – Vengo [[g6]]!\n– Chi chiama la nonna? – [[g7]].\n– Il pane lo compri tu? – No, [[g8]].",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "la",
+      "li",
+      "lo"
+     ],
+     "answer": "lo"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "le",
+      "la",
+      "li"
+     ],
+     "answer": "le"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "me",
+      "io",
+      "mi"
+     ],
+     "answer": "io"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "li",
+      "le",
+      "lo"
+     ],
+     "answer": "li"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "le",
+      "lo",
+      "la"
+     ],
+     "answer": "la"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "anche mi",
+      "anch’io",
+      "anche me"
+     ],
+     "answer": "anch’io"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "Luca la nonna chiama",
+      "Chiama la Luca",
+      "La chiama Luca"
+     ],
+     "answer": "La chiama Luca"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "compra lo Giulia",
+      "compra Giulia lo",
+      "lo compra Giulia"
+     ],
+     "answer": "lo compra Giulia"
+    }
+   ]
+  }
+ ]
+}

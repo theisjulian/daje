@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 8,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -40,7 +40,8 @@
   "topicTitle": "La cortesia e l’imperativo formale",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1182
+  "order": 1182,
+  "kern": false
  },
  "questions": [
   {
@@ -132,7 +133,7 @@
    "type": "gap_fill",
    "prompt": "Rispondi alle definizioni. Scrivi una parola o una forma per riga. (parte 2/2)",
    "promptHelp": "Beantworte die Definitionen. Schreibe pro Zeile ein Wort oder eine Form. (Teil 2/2)",
-   "text": "Contrario di breve → [[g1]]\nPrima persona singolare di leggere al presente → [[g2]]\nFuturo di essere, lui → [[g3]]\nImperfetto di essere, lui → [[g4]]\nGerundio di aspettare → [[g5]]\nStare, io, presente → [[g6]]\nFotografia, plurale → [[g7]]\nQuattro in cifre → [[g8]]\nSessanta in cifre → [[g9]]\nPotere, tu, presente → [[g10]]\nTelefono, plurale → [[g11]]\nProgramma, plurale → [[g12]]",
+   "text": "Contrario di breve → [[g1]]\nPrima persona singolare di leggere al presente → [[g2]]\nFuturo di essere, lui → [[g3]]\nImperfetto di essere, lui → [[g4]]\nGerundio di aspettare → [[g5]]\nStare, io, presente → [[g6]]\nFotografia, plurale → [[g7]]\nPotere, tu, presente → [[g10]]\nTelefono, plurale → [[g11]]\nProgramma, plurale → [[g12]]",
    "gaps": [
     {
      "id": "g1",
@@ -175,18 +176,6 @@
      "id": "g7",
      "acceptedAnswers": [
       "fotografie"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "4"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "60"
      ]
     },
     {

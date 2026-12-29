@@ -1,0 +1,198 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-scrivere-a2-l1",
+ "title": "Due gemelli molto diversi",
+ "language": "it",
+ "level": "A2",
+ "description": "Descrivere e confrontare persone · Due gemelli molto diversi · livello facile.",
+ "topics": [
+  "Descrivere e confrontare persone",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "own",
+  "cefr": "A2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "4 · Lavoro e futuro",
+   "section": "Laboratorio testi"
+  },
+  "grade": 9,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch 9 (3. Fremdsprache), 1.1 kommunikative Fertigkeiten / 3 Text- und Medienkompetenzen"
+ },
+ "grammar": {
+  "topic": "daje-scrivere-a2",
+  "topicTitle": "Descrivere e confrontare persone",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 1169,
+  "rule": "**Prima di scrivere**\n- Fai una tabella con due colonne, una per persona: abitudini, interessi, modo di lavorare.\n- Confronta un tema alla volta: prima le abitudini di tutti e due, poi gli interessi …\n- Racconta fatti ed esempi, non dare giudizi: non _«Karim è disordinato»_, ma _«Karim lascia i libri sul divano»_.\n**Parole per confrontare**\n| differenza | mentre, invece, però | _Marta legge molto, Karim **invece** guarda i film._ |\n| somiglianza | anche, tutti e due / tutte e due | _**Tutti e due** amano il mare._ |\n| paragone | più / meno … di, come | _Marta è **più** tranquilla **di** Karim. È alta **come** lui._ |\n| soluzione | allora, così, insieme | _**Così** adesso cucinano **insieme**._ |\n**Alla fine controlla:** aggettivi concordati (_lei è sportiva, lui è sportivo_)? Verbi alla persona giusta?",
+  "ruleHelp": "**Vor dem Schreiben**\n- Leg eine Tabelle mit zwei Spalten an, eine je Person: Gewohnheiten, Interessen, Arbeitsweise.\n- Vergleiche Punkt für Punkt: erst die Gewohnheiten von beiden, dann die Interessen …\n- Beschreibe Tatsachen und Beispiele, statt zu urteilen: nicht „Karim ist unordentlich“, sondern „Karim lässt die Bücher auf dem Sofa liegen“.\n**Wörter zum Vergleichen:** mentre (während), invece (dagegen), però (aber) · anche (auch), tutti e due / tutte e due (alle beide) · più / meno … di (mehr / weniger … als), come (so … wie) · allora (dann, also), così (so, deshalb), insieme (gemeinsam).\n**Zum Schluss prüfen:** Adjektive angeglichen? Verben in der richtigen Person?"
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Leggi le due presentazioni e completa il confronto: quale espressione va bene?",
+   "promptHelp": "Lies die beiden Vorstellungen und ergänze den Vergleich: Welcher Ausdruck passt?",
+   "explanation": "Nora ed Elia: tutti e due (femminile + maschile = maschile). Differenza: invece, mentre, più … di, meno … di. Somiglianza: anche. Conseguenza o soluzione: così.",
+   "explanationHelp": "Nora und Elia: tutti e due (weiblich + männlich = männlich). Unterschied: invece (dagegen), mentre (während), più … di, meno … di. Gemeinsamkeit: anche (auch). Folge oder Lösung: così (so, deshalb).",
+   "type": "gap_choice",
+   "text": "Nora ed Elia sono gemelli: [[g1]] hanno quindici anni.\nLa mattina Nora si alza [[g2]] Elia.\nNora gioca a pallavolo, Elia [[g3]] preferisce gli scacchi.\nPer questo Nora è [[g4]] sportiva di suo fratello.\nLei studia in silenzio, [[g5]] lui ascolta la musica.\nNora suona la chitarra. [[g6]] Elia suona uno strumento: la batteria.\nIn gruppo Elia parla [[g7]] Nora, ma ascolta con attenzione.\nLa sera c’era spesso un problema: lui suonava e lei voleva studiare. [[g8]] hanno trovato una soluzione: Elia suona solo fino alle sei.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "tutte e due",
+      "tutti e due",
+      "mentre"
+     ],
+     "answer": "tutti e due"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "prima di",
+      "più tardi di",
+      "come"
+     ],
+     "answer": "prima di"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "anche",
+      "così",
+      "invece"
+     ],
+     "answer": "invece"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "più",
+      "meno",
+      "come"
+     ],
+     "answer": "più"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "allora",
+      "mentre",
+      "anche"
+     ],
+     "answer": "mentre"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "Invece",
+      "Così",
+      "Anche"
+     ],
+     "answer": "Anche"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "meno di",
+      "più di",
+      "come"
+     ],
+     "answer": "meno di"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "Anche",
+      "Così",
+      "Mentre"
+     ],
+     "answer": "Così"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Per descrivere una persona con rispetto servono fatti ed esempi. Che cosa trovi in queste frasi?",
+   "promptHelp": "Wer jemanden fair beschreiben will, braucht Tatsachen und Beispiele. Was findest du in diesen Sätzen?",
+   "explanation": "Un fatto si può osservare: «Arriva spesso in anticipo». Un giudizio dice soltanto che cosa pensi tu: «È noioso». Nel tuo testo scegli i fatti.",
+   "explanationHelp": "Eine Tatsache kann man beobachten: „Er kommt oft zu früh.“ Ein Urteil sagt nur, was du denkst: „Er ist langweilig.“ Nimm in deinem Text die Tatsachen.",
+   "type": "categorize",
+   "categories": [
+    {
+     "id": "f",
+     "label": "un fatto, un esempio"
+    },
+    {
+     "id": "g",
+     "label": "un giudizio"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Arriva spesso dieci minuti prima.",
+     "category": "f"
+    },
+    {
+     "id": "i2",
+     "text": "È proprio pigra.",
+     "category": "g"
+    },
+    {
+     "id": "i3",
+     "text": "Chiede scusa quando sbaglia.",
+     "category": "f"
+    },
+    {
+     "id": "i4",
+     "text": "Non capisce mai niente.",
+     "category": "g"
+    },
+    {
+     "id": "i5",
+     "text": "Durante la lezione fa molte domande.",
+     "category": "f"
+    },
+    {
+     "id": "i6",
+     "text": "È il più antipatico della classe.",
+     "category": "g"
+    },
+    {
+     "id": "i7",
+     "text": "Il venerdì cucina per tutta la famiglia.",
+     "category": "f"
+    },
+    {
+     "id": "i8",
+     "text": "È una persona noiosa.",
+     "category": "g"
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Nora ed Elia si presentano",
+  "text": "**Nora:** «Ho quindici anni e gioco a pallavolo tre volte alla settimana. La mattina mi alzo alle sei e mezza. Studio in camera mia, in silenzio. Nel tempo libero suono la chitarra. Quando lavoro in gruppo, parlo molto: ho sempre un’idea!»\n\n**Elia:** «Anch’io ho quindici anni, ma non faccio sport: gioco a scacchi. La mattina mi alzo alle sette e un quarto. Faccio i compiti in cucina, con la musica. Suono la batteria. In un gruppo parlo poco, ma ascolto bene gli altri.»",
+  "origin": "own"
+ },
+ "reviewStatus": "unchecked"
+}

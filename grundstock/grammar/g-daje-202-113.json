@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 10,
+ "estimatedMinutes": 5,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -40,7 +40,9 @@
   "topicTitle": "Raccontare un’esperienza",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1113
+  "order": 1113,
+  "rule": "Chi racconta un’esperienza usa **due tempi** insieme:\n| **com’era? → imperfetto** | **che cosa è successo? → passato prossimo** |\n| la scena (tempo, luogo, età, emozioni): _**Era** tardi e **avevo** fame._ | i fatti, uno dopo l’altro: _**Ho chiuso** il libro e **sono uscita**._ |\n| un’azione in corso: _**Camminavo** verso casa …_ | un fatto nuovo: _… quando **ho visto** Luca._ |\n**Le parole del racconto** mettono in ordine i fatti:\n| l’inizio | un giorno, sabato scorso, all’inizio |\n| il seguito | prima … poi …, dopo, più tardi |\n| la sorpresa | all’improvviso, a un certo punto |\n| la fine | alla fine |\n**Un buon racconto:** la scena (chi? dove? quando?) → i fatti → la sorpresa o il problema → la fine e la tua opinione.",
+  "ruleHelp": "Beim Erzählen arbeiten **zwei Zeiten** zusammen:\n- **imperfetto** = Rahmen: Wie war es? (Wetter, Ort, Alter, Gefühle, eine Handlung, die gerade im Gang war)\n- **passato prossimo** = Handlung: Was ist passiert? Was kam dann?\n**Zeitmarker** ordnen die Ereignisse: un giorno (eines Tages), all’inizio (am Anfang), prima … poi … (zuerst … dann …), più tardi (später), all’improvviso (plötzlich), a un certo punto (irgendwann, auf einmal), alla fine (am Ende).\n**Aufbau:** Rahmen (wer? wo? wann?) → Ereignisse → Überraschung oder Problem → Schluss und deine Meinung."
  },
  "questions": [
   {
@@ -48,7 +50,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Ciao redazione,\nmi [[g1]] (succedere, passato prossimo) una cosa spiacevole. [[g2]] (leggere, passato prossimo) un messaggio del mio gruppo e [[g3]] (pensare, passato prossimo): «I compagni [[g4]] (volere, presente) lavorare senza di me». [[g5]] (arrabbiarsi, passato prossimo) e [[g6]] (rispondere, passato prossimo) troppo in fretta. [[g7]] (scrivere, passato prossimo) che il progetto non mi interessava più. Poi una compagna mi [[g8]] (telefonare, passato prossimo) e mi ha spiegato la situazione: l’incontro era soltanto per chi doveva montare il video. Io, invece, dovevo preparare il testo con un altro compagno. Poi ho letto l’ultimo messaggio: i compiti erano indicati chiaramente.\nAdesso mi vergogno un po’. I miei amici mi conoscono e sanno che tengo molto al progetto, però le mie parole li hanno feriti. Ho chiesto scusa nella chat e ho proposto di parlarne a scuola. La mia compagna mi ha risposto con gentilezza. Mi ha detto che anche lei qualche volta interpreta male un messaggio breve. Domani incontrerò gli altri e ascolterò quello che vogliono dirmi. La prossima volta leggerò tutto con calma e farò una domanda prima di reagire. Non voglio decidere al posto degli altri che cosa pensano.\nUn saluto,\nChiara",
+   "text": "Ciao redazione,\nmi [[g1]] (succedere, passato prossimo) una cosa spiacevole. [[g2]] (leggere, passato prossimo) un messaggio del mio gruppo e [[g3]] (pensare, passato prossimo): «I compagni [[g4]] (volere, presente) lavorare senza di me». [[g5]] (arrabbiarsi, passato prossimo) e [[g6]] (rispondere, passato prossimo) troppo in fretta. [[g7]] (scrivere, passato prossimo) che il progetto non mi interessava più. Poi una compagna mi [[g8]] (telefonare, passato prossimo) e mi ha spiegato la situazione: l’incontro era soltanto per chi doveva montare il video. Io, invece, dovevo preparare il testo con un altro compagno. Poi ho letto l’ultimo messaggio: i compiti erano indicati chiaramente.\nAdesso mi vergogno un po’. Ho chiesto scusa nella chat e domani parlerò con gli altri.\nUn saluto,\nChiara",
    "gaps": [
     {
      "id": "g1",

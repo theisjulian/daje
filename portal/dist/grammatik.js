@@ -212,66 +212,46 @@ function grTrainers() {
   </section>`;
 }
 
+/* Build 56: Ein Lernjahr ist ein Weg aus Etappen zum Aufklappen (lehrplan.js) – nach Kapiteln oder nach dem Lehrplan. */
 function grOverview() {
   const all = grTopics();
   const bands = [...new Set(all.map(t => grYear(t.band)))];
   if (!bands.includes(GR_STATE.band) && bands.length) GR_STATE.band = bands.includes(1) ? 1 : bands[0];
+  const year = GR_STATE.band, teacher = isTeacher(), lvl = teacher ? GR_STATE.level : 'alle';
+  const hatPlan = !!LEHRPLAN[year];
+  const plan = lpPlan();
   // Suche: Thema, Lektion, Abschnitt, Lehrplan und Übungstitel, über alle Lernjahre
   const q = (GR_STATE.query || '').trim().toLocaleLowerCase();
   // Deutsche Fachbegriffe, Klasse und Lernjahr („Perfekt“, „Modalverben Kl. 9“), das Naheliegendste zuerst: suche.js (Build 43)
-  const shown = grMerged(q ? dajeSuche.themen(q, all) : all.filter(t => grYear(t.band) === GR_STATE.band), all);
-  const units = [];
-  // Build 13 (R13-11): Sprachmittlung und Leseverstehen (ab Klasse 10) oben als eigener Abschnitt statt ganz unten
-  // Build 16: dazu Schreiben (Teil B) und Kolloquium; der Titel nennt nur, was es in diesem Lernjahr gibt
-  const abi = q || GR_STATE.band < 3 ? [] : shown.filter(t => ABI_THEMA.test(t.id)).sort((a, b) => abiRang(a.id) - abiRang(b.id));
-  if (abi.length) units.push({ key: 'Abitur-Training: ' + [...new Set(abi.map(t => (typeof abiName === 'function' ? abiName(t.id) : ABI_TEILE[abiTeil(t.id)])))].join(' · ').replace(/ (·|B\))/g, '\u00a0$1'), topics: abi, abi: true }); // Build 42 (L41-20): kein Punkt und kein „B)“ am Zeilenanfang
-  shown.forEach(t => {
-    if (abi.includes(t)) return;
-    const key = q && t.band ? (t.twins || grYear(t.band) === 5 ? grYearGrade(t.band) : ANNO_NAMES[t.band]) + ' · ' + t.unit : t.unit;
-    let u = units.find(z => z.key === key);
-    if (!u) units.push((u = { key, series: t.series, topics: [] }));
-    u.topics.push(t);
-  });
-  const lvl = GR_STATE.level;
-  const card = t => {
-    const items = lvl === 'alle' ? t.items : t.items.filter(x => x.grammar.difficulty === lvl);
-    if (!items.length) return '';
-    const counts = GR_LEVELS.map(([k, l]) => [l, t.items.filter(x => x.grammar.difficulty === k).length, k]).filter(c => c[1]);
-    const done = grDone(items);
-    const sec = t.twins ? 'Klasse 12 und 13' : grYear(t.band) === 5 ? 'Klasse ' + (t.band + 7) : t.section || t.unit;
-    // Build 14 (D14-16): Lernende sehen den Kern („2 von 5 im Kern“) statt „0 von 21“; ist er geschafft, das ganze Thema
-    const kern = lvl === 'alle' && !t.twins ? grKern(t) : null;
-    const kd = kern ? grDone(kern) : 0;
-    const stand = !kern || kern.length === items.length ? `${grBar(items.length, done)}<span class="gr-state">${done} von ${items.length} geübt</span>` : kd < kern.length ? `${grBar(kern.length, kd)}<span class="gr-state">${kd} von ${kern.length} im Kern</span>` : `${grBar(items.length, done)}<span class="gr-state">Kern geschafft · ${done} von ${items.length}</span>`;
-    // Build 24 (S23-15): Oberzeile weglassen, wenn sie nur die Abschnittsüberschrift wiederholt
-    const secT = !q && sec === t.unit ? '' : sec;
-    return `<button class="gr-topic" data-gr-topic="${esc(t.id)}">${secT || grTopicEA(t) ? `<span class="gr-sec">${esc(secT)}${grTopicEA(t) ? (secT ? ' ' : '') + grEAchip() : ''}</span>` : ''}<b>${esc(t.title)}</b>${isTeacher() || lvl !== 'alle' || !kern /* Build 15 (L15-24): Lernende sehen nur den Kern-Stand */ ? `<span class="gr-counts">${counts.map(([l, n, k]) => `<span class="gr-level gr-${k}">${n} ${l}</span>`).join('')}</span>` : ''}${isTeacher() ? `<span class="gr-state">${plural(items.length, 'Übung', 'Übungen')}</span>` : stand}</button>`;
-  };
-  const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${GR_STATE.band === b}" data-gr-band="${b}">${b ? grYearName(b) : 'Weitere'}${b ? `<small class="band-grade">${grYearGrade(b)}</small>` : ''}</button>`).join('')}</div>`;
-  const lvlChips = `<div class="chip-row gr-filter" role="group" aria-label="Stufe">${[['alle', 'Alle Stufen'], ...GR_LEVELS].map(([k, l]) => `<button class="chip" data-gr-level="${k}" aria-pressed="${lvl === k}">${l}</button>`).join('')}</div>`;
-  // Build 24 (S23-04): Die Lehrplanthemen stehen am Ende der langen Liste (iPhone: rund 12 Bildschirme). Eine kleine Sprungmarke
-  // oben führt hin; ihr Platz in der Liste bleibt, bis die Inhaberin entscheidet.
-  let extraN = 0;
-  const body = units.length
-    ? units
-        .map(u => {
-          const cards = u.topics.map(card).join('');
-          if (!cards) return '';
-          const extra = !q && typeof EXTRA_LP !== 'undefined' && EXTRA_LP.test(u.key);
-          if (extra) extraN = u.topics.filter(card).length;
-          return `<section data-band="${GR_STATE.band}" class="gr-unit${u.abi ? ' gr-abi' : ''}"${extra ? ' id="gr-extra-lp" tabindex="-1"' : ''}>${sectionHead('', window.dajeLektionTitel ? window.dajeLektionTitel(u.key) : u.key)}<div class="gr-topics">${cards}</div></section>`;
-        })
-        .join('') || '<p class="muted">In dieser Stufe gibt es hier noch keine Übungen.</p>'
-    : `<p class="muted">${GR_STATE.band === 2 || GR_STATE.band === 3 ? 'Für dieses Lernjahr kommen die Grammatikübungen als Nächstes. Verben und Zahlen kannst du schon üben.' : 'Noch keine Übungen.'}</p>`;
-  $('main').innerHTML = `<div class="page gr-page">
-    <header class="page-head place-head"><h1>Grammatik</h1><p>${isTeacher() ? 'Wähle Lernjahr und Thema.' : 'Wähle dein Lernjahr und ein Thema. Fang mit „einfach“ an.'}</p></header>
-    ${grTrainers()}
-    ${q || !isTeacher() || typeof pruefOffenHTML !== 'function' ? '' : pruefOffenHTML()}
-    ${q || isTeacher() ? '' : ggKarteHTML(ggAngebot(), 'gr-gg')}
-    <label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>
-    ${q ? `<p class="small muted"><span>${plural(shown.length, 'Thema gefunden', 'Themen gefunden')}, in allen Lernjahren.</span> <button class="quiet" data-gr-clear>Suche löschen</button></p>` : bandSeg}${lvlChips}
-    ${extraN ? `<p class="gr-sprung"><a href="#gr-extra-lp" data-gr-sprung>Weitere Lehrplanthemen (${extraN})</a></p>` : ''}
-    ${body}
+  const shown = q ? grMerged(dajeSuche.themen(q, all), all) : [];
+  const themen = q ? [] : grMerged(all.filter(t => grYear(t.band) === year), all);
+  let body;
+  if (q) {
+    const units = new Map();
+    shown.forEach(t => {
+      const key = t.band ? grYearName(t.band) + ' · ' + grYearGrade(t.band) : 'Weitere';
+      units.set(key, [...(units.get(key) || []), t]);
+    });
+    body = [...units].map(([k, ts]) => `<section class="et is-suche"><h2 class="et-suchkopf">${esc(k)}</h2><div class="et-inhalt"><div class="et-themen">${ts.map(t => lpZeile({ art: 'thema', t }, { abschnitt: true })).join('')}</div></div></section>`).join('') || '<p class="muted">Nichts gefunden. Versuch es mit einem anderen Wort.</p>';
+  } else {
+    const ets = plan ? lpEtappen(year, all) : grKapitel(year, all);
+    const offen = lpOffenSet(year, plan, ets);
+    body = ets.map(e => lpEtappeHTML(e, year, offen.has(e.key), plan)).join('') || '<p class="muted">In dieser Stufe gibt es hier noch keine Übungen.</p>';
+  }
+  const bandSeg = `<div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3, 4, 5, 0].filter(b => bands.includes(b) || b === 1).map(b => `<button role="tab" aria-selected="${year === b}" data-gr-band="${b}">${b ? grYearName(b) : 'Weitere'}${b ? `<small class="band-grade">${grYearGrade(b)}</small>` : ''}</button>`).join('')}</div>`;
+  const sicht = hatPlan && year < 4 ? `<div class="ws-seg gr-sicht" role="tablist" aria-label="Ordnung">${[['kapitel', 'Kapitel'], ['plan', 'Lehrplan']].map(([k, l]) => `<button role="tab" aria-selected="${(k === 'plan') === plan}" data-lp-sicht="${k}">${l}</button>`).join('')}</div>` : '';
+  const lvlChips = teacher ? `<div class="chip-row gr-filter" role="group" aria-label="Stufe">${[['alle', 'Alle Stufen'], ...GR_LEVELS].map(([k, l]) => `<button class="chip" data-gr-level="${k}" aria-pressed="${lvl === k}">${l}</button>`).join('')}</div>` : '';
+  const suche = `<label class="searchbox gr-search"><span class="sr-only">Grammatik durchsuchen</span><input id="gr-search" type="search" placeholder="Thema suchen" value="${esc(GR_STATE.query || '')}" autocomplete="off"></label>`;
+  $('main').innerHTML = `<div class="page gr-page gr-weg" data-band="${year}">
+    <header class="page-head place-head"><h1>Grammatik</h1></header>
+    ${q ? '' : bandSeg + (year ? lpKopf(year, themen, plan) : '')}
+    ${q || !teacher || typeof pruefOffenHTML !== 'function' ? '' : pruefOffenHTML()}
+    ${q || teacher ? '' : ggKarteHTML(ggAngebot(), 'gr-gg')}
+    <div class="gr-leiste${q ? ' mit-suche' : ''}">${q ? '' : sicht}${suche}</div>
+    ${q ? `<p class="small muted"><span>${plural(shown.length, 'Thema gefunden', 'Themen gefunden')}, in allen Lernjahren.</span> <button class="quiet" data-gr-clear>Suche löschen</button></p>` : lvlChips}
+    <div class="et-liste${plan ? ' is-plan' : ''}">${body}</div>
+    ${plan && !q ? lpFuss(year) : ''}
+    ${q ? '' : `<h2 class="gr-tr-kopf">Formen trainieren</h2>${grTrainers()}`}
   </div>`;
   grBandMitte();
 }
@@ -311,11 +291,11 @@ function grTopicPage() {
   // Lernjahr 5/6: dasselbe Thema in Klasse 12 und Klasse 13 (eigene Übungen und Merkkasten), umschaltbar
   const tw = grTwin(t);
   const twinSeg = tw ? `<div class="ws-seg gr-twin" role="tablist" aria-label="Jahrgangsstufe">${[t, tw].sort((a, b) => a.band - b.band).map(z => `<button role="tab" aria-selected="${z === t}" data-gr-topic="${esc(z.id)}">Klasse ${z.band + 7}<small class="band-grade">${esc(ANNO_NAMES[z.band])} · ${plural(z.items.length, 'Übung', 'Übungen')}</small></button>`).join('')}</div>` : '';
-  const row = x => {
+  const row = (x, i, nr = false) => {
     const st = lessonStatus(x);
     // Build 42 (L41-05): nur offene Aufgaben (Teil B, Kolloquium) haben keine Punkte – „Geschrieben“ statt „0 von 0 richtig“
-    const state = st.done && !st.progress.lastResult.total ? 'Geschrieben' : st.done ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} richtig` : st.answered ? 'Angefangen' : 'Noch nicht geübt';
-    return `<li class="gr-ex ${st.done ? 'is-done' : ''}"><button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${typeof titelAmbito === 'function' ? titelAmbito(x.title) : esc(x.title)}</b><small>${teacher ? grPhChip(x) + ' ' + grNiveauChip(x) : ''}${grEA(x) && !grTopicEA(t) && !(teacher && grNiveauChip(x)) ? grEAchip() + ' ' : ''}${esc(grFormats(x))} · ${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}${teacher && x.reading?.origin === 'own' ? ' · <span class="text-herkunft">Übungstext (eigener Text)</span>' : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : 'Üben'}</button>`}</span></li>`;
+    const state = st.done && !st.progress.lastResult.total ? 'Geschrieben' : st.done ? `${st.progress.lastResult.correct} von ${st.progress.lastResult.total} richtig` : st.answered ? 'Angefangen' : '';
+    return `<li class="gr-ex ${st.done ? 'is-done' : ''}${nr ? ' hat-nr' : ''}">${nr ? `<span class="gr-nr" aria-hidden="true">${st.done ? '' : i + 1}</span>` : ''}<button class="gr-ex-text" data-lesson="${esc(x.id)}"><b>${typeof titelAmbito === 'function' ? titelAmbito(x.title) : esc(x.title)}</b><small>${teacher ? grPhChip(x) + ' ' + grNiveauChip(x) : ''}${grEA(x) && !grTopicEA(t) && !(teacher && grNiveauChip(x)) ? grEAchip() + ' ' : ''}<span>${esc(grFormats(x))}</span>${teacher || state ? `<span class="gr-st"><span class="gr-pkt"> · </span><span>${esc(teacher ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : state)}</span></span>` : ''}${teacher && typeof wsSize === 'function' ? ` · <span class="ws-size">${wsSize(x)}</span>` : ''}${teacher && x.reading?.origin === 'own' ? ' · <span class="text-herkunft">Übungstext (eigener Text)</span>' : ''}</small></button><span class="gr-ex-actions">${teacher && typeof wsButton === 'function' ? wsButton(x.id) : ''}${teacher && typeof liveEditButton === 'function' ? liveEditButton(x.id, 'quiet') : ''}${teacher && editorState.items.some(i => edId(i) === x.id) ? `<button class="quiet" data-ed-edit="${esc(x.id)}">Bearbeiten</button>` : ''}${teacher ? '' : `<button class="button ${st.done ? 'secondary' : 'primary'}" data-lesson="${esc(x.id)}">${st.done ? 'Noch einmal' : st.answered ? 'Weiter' : 'Üben'}</button>`}</span></li>`;
   };
   // Build 14 (D14-16/-08): Kern (Erkennen → Bilden → Anwenden → Frei) oben, der Rest eingeklappt nach Stufen.
   // Lehrkräfte sehen „Mehr Übung“ offen (Planung) und an jeder Übung die Phase.
@@ -323,20 +303,20 @@ function grTopicPage() {
   const rest = t.items.filter(x => !kern.includes(x));
   const levels = GR_LEVELS.map(([k, l]) => {
     const items = rest.filter(x => x.grammar.difficulty === k);
-    return items.length ? `<section class="gr-lvl"><h2><span class="gr-level gr-${k}">${l}</span></h2><ol class="gr-list">${items.map(row).join('')}</ol></section>` : '';
+    return items.length ? `<section class="gr-lvl"><h2><span class="gr-level gr-${k}">${l}</span></h2><ol class="gr-list">${items.map((x, i) => row(x, i)).join('')}</ol></section>` : '';
   }).join('');
   const kd = grDone(kern);
   // Build 15 (Lehrkraft L15-05/L15-21): die Unterzeile nennt nur Phasen, die der Kern wirklich hat
   const phs = new Set(kern.map(grPhase));
   const echt = phs.has('E') && phs.has('B') && phs.has('A');
   const kernInfo = !echt ? '' : `<p class="small muted gr-kern-info">${phs.has('F') ? (rest.length ? (teacher ? 'Eine Stundenfolge: erkennen, bilden, anwenden, frei schreiben.' : 'Diese Übungen zeigen dir das ganze Thema: erkennen, bilden, anwenden, frei schreiben.') : 'Erkennen, bilden, anwenden, frei schreiben.') : rest.length ? (teacher ? 'Eine Stundenfolge: erkennen, bilden, anwenden.' : 'Diese Übungen zeigen dir das ganze Thema: erkennen, bilden, anwenden.') : 'Erkennen, bilden, anwenden.'}</p>`;
-  const kernHTML = `<section class="gr-kern" aria-labelledby="gr-kern-h"><div class="gr-kern-kopf"><h2 id="gr-kern-h">${rest.length ? 'Kern' : 'Übungen'}</h2><span class="gr-kern-stand">${teacher ? plural(kern.length, 'Übung', 'Übungen') : kd >= kern.length ? 'Geschafft' : `${kd} von ${kern.length}`}</span>${teacher && typeof wsToggle === 'function' && !EMBED ? `<button class="quiet gr-kern-mappe" data-gr-kern-mappe="${esc(t.id)}">Alle in die Mappe</button>` : ''}</div>${kernInfo}<ol class="gr-list">${kern.map(row).join('')}</ol></section>`;
+  const kernHTML = `<section class="gr-kern" aria-labelledby="gr-kern-h"><div class="gr-kern-kopf"><h2 id="gr-kern-h">${rest.length ? 'Kern' : 'Übungen'}</h2><span class="gr-kern-stand">${teacher ? plural(kern.length, 'Übung', 'Übungen') : kd >= kern.length ? 'Geschafft' : `${kd} von ${kern.length}`}</span>${teacher && typeof wsToggle === 'function' && !EMBED ? `<button class="quiet gr-kern-mappe" data-gr-kern-mappe="${esc(t.id)}">Alle in die Mappe</button>` : ''}</div>${kernInfo}<ol class="gr-list">${kern.map((x, i) => row(x, i, !teacher)).join('')}</ol></section>`;
   const mehrHTML = rest.length ? `<details class="gr-mehr"${teacher ? ' open' : ''}><summary><span class="gr-mehr-pfeil" aria-hidden="true">›</span><b>Mehr Übung</b> <span class="gr-mehr-n">${plural(rest.length, 'weitere Übung', 'weitere Übungen')}</span></summary>${levels}</details>` : '';
   // Build 14 (D14-02): Formen-Training – Konjugationslisten ohne Text; der Verbtrainer übt dasselbe gezielter
   const formen = /-formen$/.test(t.id) ? '<p class="gr-formen" role="note"><b>Formen-Training.</b> <span>Hier übst du Formen ohne Text. Gezielter geht das im Verbtrainer.</span> <button class="quiet" data-nav="verben">Zum Verbtrainer</button></p>' : '';
   $('main').innerHTML = `<div class="page gr-page">
     <button class="quiet back-link" data-gr-home>Grammatik</button>
-    <header class="page-head"><div class="eyebrow">${esc(grEyebrow(t, tw))}</div><h1 lang="${esc(t.lang || 'it')}">${esc(t.title)}</h1>${t.section ? `<p class="gr-stufe-zeile"><span class="chip-plain">${esc(t.section)}</span></p>` : ''}${grTopicEA(t) ? `<p class="gr-ea-zeile">${grEAchip()} <span>Prüfungsstoff nur auf erhöhtem Niveau.</span></p>` : ''}${teacher && t.curriculum ? `<p class="small muted gr-lp"><b>Lehrplan:</b> ${esc(t.curriculum)}</p>` : ''}</header>
+    <header class="page-head"><div class="gr-ez"><div class="eyebrow">${esc(grEyebrow(t, tw))}</div>${t.section ? `<span class="chip-plain" lang="it">${esc(t.section)}</span>` : ''}</div><h1 lang="${esc(t.lang || 'it')}">${esc(t.title)}</h1>${grTopicEA(t) ? `<p class="gr-ea-zeile">${grEAchip()} <span>Prüfungsstoff nur auf erhöhtem Niveau.</span></p>` : ''}${lpBezugHTML(t)}</header>
     ${twinSeg}
     ${t.rule ? `<section class="rule-card is-page"><div class="eyebrow">Merkkasten</div>${ruleBodyHTML(t.rule, t.ruleHelp, t.lang)}</section>` : '<p class="gr-norule" role="note"><b>Ohne Merkkasten.</b> <span>Hier wendest du an, was du schon kennst. Die Regeln stehen bei den einzelnen Grammatikthemen.</span></p>'}
     ${teacher ? '<p class="small muted gr-teach-hint">Übung antippen zum Ansehen. „Mit Klasse teilen“ und „Beamer-Ansicht“ stehen in der geöffneten Übung.</p>' : ''}
@@ -348,7 +328,7 @@ function grTopicPage() {
 }
 
 function grammarPage() {
-  if (GR_STATE.topic) grTopicPage();
+  if (GR_STATE.topic && GR_STATE.topic !== LP_ID) grTopicPage();
   else grOverview();
 }
 document.addEventListener('click', e => {
@@ -359,6 +339,7 @@ document.addEventListener('click', e => {
   if (b.dataset.grBand) GR_STATE.band = Number(b.dataset.grBand);
   if (b.dataset.grLevel) GR_STATE.level = b.dataset.grLevel;
   grSave();
+  if (!LEHRPLAN[GR_STATE.band] && GR_STATE.topic === LP_ID) GR_STATE.topic = null;
   grammarPage();
 });
 /* Die Startseite nennt Grammatikthemen; beim ersten Aufbau war dieses Skript noch nicht geladen. */

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-165",
- "title": "Il prestito delle biciclette",
+ "title": "Glielo presto: pronomi combinati",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: pronomi diretti, indiretti e combinati · Il prestito delle biciclette · livello difficile.",
+ "description": "Ripasso: pronomi diretti, indiretti e combinati · Glielo presto: pronomi combinati · livello difficile.",
  "topics": [
   "Ripasso: pronomi diretti, indiretti e combinati",
   "Grammatik"
@@ -40,22 +40,24 @@
   "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 9204
+  "order": 9204,
+  "rule": "**Quale pronome?** Guarda la preposizione: _vedo **Sara**_ → diretto; _scrivo **a Sara**_ → indiretto.\n| diretti (chi? che cosa?) | mi, ti, **lo / la**, ci, vi, **li / le** |\n| indiretti (a chi?) | mi, ti, **gli / le** (a lui / a lei), ci, vi, **gli** (a loro) |\n| ci / vi (formale) | luogo: _**Ci** vado._ · a + cosa: _**Ci** penso io._ |\n| ne | quantità: _**Ne** prendo due._ · di + cosa: _**Ne** parliamo._ |\n**Combinati** (indiretto + diretto o ne): mi, ti, ci, vi → **me lo, te la, ce li, ve ne**; gli / le → **glielo, gliela, gliene** (una parola).\n**Posizione:** prima del verbo (_**te lo** porto_), ma attaccato a infinito e imperativo con tu, noi, voi: _veder**lo**, spiega**glielo**, mandate**celo**_. Con il Lei: _**Me lo** dica!_ **Loro** (formale) sta dopo il verbo: _ho scritto **loro** una lettera_.\n**Participio:** con lo, la, li, le (e ne di quantità) concorda: _**le** ho vist**e**_, _gliel’ho mostrat**a**_, _**ne** ho comprat**i** due_.\n**Ripresa** (lingua parlata): _**Li** hai presi, **i libri**?_",
+  "ruleHelp": "**Welches Pronomen?** _vedere qualcuno_ → direkt (lo, la, li, le); _scrivere **a** qualcuno_ → indirekt (gli, le). Vorsicht bei _chiedere, telefonare, domandare_: im Italienischen mit **a**, also indirekt (_le telefono_ = ich rufe sie an).\n**ci / vi** (vi klingt gehoben) = dort, dorthin, daran; **ne** = davon, darüber.\n**Kombiniert:** erst indirekt, dann direkt. mi → **me** lo, ti → **te** la …; _gli_ und _le_ werden beide zu **glie-**: _glielo_ = es ihm / ihr / ihnen.\n**Stellung:** vor dem konjugierten Verb; angehängt an Infinitiv und Imperativ (tu, noi, voi): _mandamelo_. **loro** (formell für „ihnen“) steht nach dem Verb.\n**Partizip:** nach lo, la, li, le und mengenangebendem _ne_ wird es angeglichen: _le ho viste_.\nIn der gesprochenen Sprache nimmt das Pronomen ein Nomen oft vorweg: _Li hai presi, i libri?_"
  },
  "questions": [
   {
    "id": "q1a",
    "type": "open_answer",
-   "prompt": "Nel contesto del prestito, riscrivi evitando le ripetizioni con pronomi diretti, indiretti e combinati. Segui i complementi indicati. (parte 1/2)\n1. Sostituisci a Sara + il programma: Mando il programma a Sara.\n2. Sostituisci a Paolo + la mappa: Consegno la mappa a Paolo.\n3. Sostituisci a noi + i fogli: Portano i fogli a noi.\n4. Sostituisci a te + le chiavi: Lascio le chiavi a te.\n5. Sostituisci a me + il quaderno: Restituisci il quaderno a me?\n6. Sostituisci a loro + le istruzioni: Spieghiamo le istruzioni a loro.",
+   "prompt": "Riscrivi le frasi: al posto dei complementi indicati usa i pronomi (combinati). (parte 1/2)\n1. Sostituisci a Sara + il programma: Mando il programma a Sara.\n2. Sostituisci a Paolo + la mappa: Consegno la mappa a Paolo.\n3. Sostituisci a noi + i fogli: Portano i fogli a noi.\n4. Sostituisci a te + le chiavi: Lascio le chiavi a te.\n5. Sostituisci a me + il quaderno: Restituisci il quaderno a me?\n6. Sostituisci a loro + le istruzioni: Spieghiamo le istruzioni a loro.",
    "modelAnswer": "1. Glielo mando.\n2. Gliela consegno.\n3. Ce li portano.\n4. Te le lascio.\n5. Me lo restituisci?\n6. Gliele spieghiamo.",
    "lines": 7,
-   "promptHelp": "Es geht ums Ausleihen: Schreibe die Sätze neu und vermeide Wiederholungen mit direkten, indirekten und kombinierten Pronomen. Halte dich an die angegebenen Satzergänzungen. (Teil 1/2)"
+   "promptHelp": "Schreibe die Sätze neu: Verwende statt der angegebenen Ergänzungen (kombinierte) Pronomen. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "open_answer",
-   "prompt": "Nel contesto del prestito, riscrivi evitando le ripetizioni con pronomi diretti, indiretti e combinati. Segui i complementi indicati. (parte 2/2)\n1. Sostituisci a lei + il libro: Ho prestato il libro a lei.\n2. Sostituisci a lui + la fotografia: Ho mostrato la fotografia a lui.\n3. Sostituisci a noi + due copie del testo: Danno due copie del testo a noi.\n4. Sostituisci a voi + tre biglietti: Porto tre biglietti a voi.\n5. Imperativo tu con a me + il testo: Porta il testo a me.\n6. Imperativo tu con a lei + la chiave: Consegna la chiave a lei.",
-   "promptHelp": "Es geht ums Ausleihen: Schreibe die Sätze neu und vermeide Wiederholungen mit direkten, indirekten und kombinierten Pronomen. Halte dich an die angegebenen Satzergänzungen. (Teil 2/2)",
+   "prompt": "Riscrivi le frasi: al posto dei complementi indicati usa i pronomi (combinati). (parte 2/2)\n1. Sostituisci a lei + il libro: Ho prestato il libro a lei.\n2. Sostituisci a lui + la fotografia: Ho mostrato la fotografia a lui.\n3. Sostituisci a noi + due copie del testo: Danno due copie del testo a noi.\n4. Sostituisci a voi + tre biglietti: Porto tre biglietti a voi.\n5. Imperativo tu con a me + il testo: Porta il testo a me.\n6. Imperativo tu con a lei + la chiave: Consegna la chiave a lei.",
+   "promptHelp": "Schreibe die Sätze neu: Verwende statt der angegebenen Ergänzungen (kombinierte) Pronomen. (Teil 2/2)",
    "modelAnswer": "1. Gliel’ho prestato.\n2. Gliel’ho mostrata.\n3. Ce ne danno due.\n4. Ve ne porto tre.\n5. Portamelo.\n6. Consegnagliela.",
    "lines": 7
   }

@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -72,7 +72,7 @@
    "type": "open_answer",
    "prompt": "ci ha lasciato spazio",
    "promptHelp": "Auf wen oder was verweist „ci ha lasciato spazio“? Nenne auch den Zusammenhang.",
-   "modelAnswer": "Ci = agli studenti del gruppo.",
+   "modelAnswer": "Ci = a noi, cioè alla classe che racconta.",
    "lines": 3
   },
   {

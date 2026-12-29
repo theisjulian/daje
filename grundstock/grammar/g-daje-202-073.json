@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 10,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -40,7 +40,8 @@
   "topicTitle": "I verbi in -ire e andare",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1073
+  "order": 1073,
+  "kern": false
  },
  "questions": [
   {
@@ -48,7 +49,7 @@
    "type": "gap_fill",
    "prompt": "Completa le forme del verbo al presente.",
    "promptHelp": "Ergänze die Verbformen im Präsens.",
-   "text": "1. andare · io · presente → [[g1]]\n2. andare · tu · presente → [[g2]]\n3. andare · lui/lei · presente → [[g3]]\n4. andare · noi · presente → [[g4]]\n5. andare · voi · presente → [[g5]]\n6. andare · loro · presente → [[g6]]\n7. venire · io · presente → [[g7]]\n8. venire · tu · presente → [[g8]]\n9. venire · lui/lei · presente → [[g9]]\n10. venire · noi · presente → [[g10]]\n11. venire · voi · presente → [[g11]]\n12. venire · loro · presente → [[g12]]\n13. fare · io · presente → [[g13]]\n14. fare · tu · presente → [[g14]]\n15. fare · lui/lei · presente → [[g15]]\n16. fare · noi · presente → [[g16]]\n17. fare · voi · presente → [[g17]]\n18. fare · loro · presente → [[g18]]",
+   "text": "1. andare · io → [[g1]]\n2. andare · tu → [[g2]]\n3. andare · lui/lei → [[g3]]\n4. andare · noi → [[g4]]\n5. andare · voi → [[g5]]\n6. andare · loro → [[g6]]\n7. venire · io → [[g7]]\n8. venire · tu → [[g8]]\n9. venire · lui/lei → [[g9]]\n10. venire · noi → [[g10]]\n11. venire · voi → [[g11]]\n12. venire · loro → [[g12]]\n13. fare · io → [[g13]]\n14. fare · tu → [[g14]]\n15. fare · lui/lei → [[g15]]\n16. fare · noi → [[g16]]\n17. fare · voi → [[g17]]\n18. fare · loro → [[g18]]",
    "gaps": [
     {
      "id": "g1",

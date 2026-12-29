@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 13,
+ "estimatedMinutes": 5,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -91,8 +91,8 @@
   },
   {
    "id": "q3",
-   "prompt": "Pensi che un amico non dica tutto. Che cosa gli chiedi? Metti in ordine.",
-   "promptHelp": "Du glaubst, ein Freund sagt nicht alles. Worum bittest du ihn? Bringe die Teile in die richtige Reihenfolge.",
+   "prompt": "Un amico non ti racconta tutto. Che cosa gli chiedi? Metti in ordine.",
+   "promptHelp": "Ein Freund erzählt dir nicht alles. Worum bittest du ihn? Bringe die Teile in die richtige Reihenfolge.",
    "explanation": "All’imperativo (tu, voi) il pronome si attacca al verbo: mangiala, mandatele; di’ + mi → dimmi. Negativo con tu: non + infinito + pronome: non guardarlo.",
    "explanationHelp": "Beim Imperativ (tu, voi) hängt das Pronomen am Verb: mangiala, mandatele; di’ + mi → dimmi. Verneint mit tu: non + Infinitiv + Pronomen: non guardarlo.",
    "type": "ordering",

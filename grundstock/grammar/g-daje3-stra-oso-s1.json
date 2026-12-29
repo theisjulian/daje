@@ -1,0 +1,121 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-stra-oso-s1",
+ "title": "Recensioni",
+ "language": "it",
+ "level": "B1",
+ "description": "Strapieno, famoso: parole con stra- e -oso · Recensioni · livello difficile.",
+ "topics": [
+  "Strapieno, famoso: parole con stra- e -oso",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Terzo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 14,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · gängige Wortbildungsmuster (z. B. stra-, -oso)"
+ },
+ "grammar": {
+  "topic": "daje3-stra-oso",
+  "topicTitle": "Strapieno, famoso: parole con stra- e -oso",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 22,
+  "rule": "**stra-** all’inizio = **molto, moltissimo** oppure **troppo**. Si usa soprattutto nella lingua parlata.\n| aggettivo | pieno → **stra**pieno | _Il teatro era **strapieno**._ (= pienissimo) |\n| verbo | perdere → **stra**perdere | _Abbiamo **straperso**: 0 a 6!_ (= perso nettamente) |\nCon stra- non ci vuole _molto_, e non tutti gli aggettivi lo prendono: _un tema **molto** interessante_.\n**-oso / -osa** alla fine: nome → **aggettivo**. Vuol dire **«pieno di, con, che ha …»**.\n| fama → fam**oso** | coraggio → coraggi**oso** | invidia → invidi**oso** |\nSi toglie la vocale finale del nome e si aggiunge **-oso, -osa, -osi, -ose**: l’aggettivo concorda con il nome (_due ragazze **coraggiose**_).\n**Attenzione:** _straniero, strada, strano_ non hanno il prefisso stra- = «molto»; _riposo_ e _sposo_ sono nomi, non aggettivi in -oso.",
+  "ruleHelp": "**stra-** verstärkt: „sehr, extrem“ oder „zu sehr, übermäßig“ – vor allem in der gesprochenen Sprache. _strapieno_ = rappelvoll, _straperdere_ = haushoch verlieren. Kein _molto_ dazu, und nicht jedes Adjektiv nimmt stra-.\n**-oso / -osa** macht aus einem Nomen ein **Adjektiv** („voll von, mit …“), im Deutschen oft **-ig, -lich, -voll, -reich**: _fama → famoso_ (berühmt), _coraggio → coraggioso_ (mutig), _invidia → invidioso_ (neidisch). Endvokal des Nomens weglassen, Suffix anhängen, an das Bezugswort angleichen.\n**Achtung:** In _straniero_ (Ausländer, fremd), _strada_ (Straße), _strano_ (seltsam) steckt nicht das verstärkende stra-; _riposo_ (Ruhe) und _sposo_ (Bräutigam) sind Nomen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Irene racconta un concerto. Forma con stra- o -oso la parola giusta dalla parola tra parentesi.",
+   "promptHelp": "Irene erzählt von einem Konzert. Bilde mit stra- oder -oso das passende Wort aus dem Wort in Klammern.",
+   "explanation": "Da un nome → -oso (favola, nebbia, armonia, pericolo); da un aggettivo o da un verbo → stra- (carico, grande, contento, pagare, fare). Attenzione: li abbiamo strapagati (concordanza con li = i biglietti).",
+   "explanationHelp": "Vom Nomen → -oso; vom Adjektiv oder Verb → stra-. Achtung: li abbiamo strapagati (Angleichung an li = i biglietti). la stragrande maggioranza = die überwältigende Mehrheit; strafare = es übertreiben.",
+   "type": "gap_fill",
+   "text": "Ieri sera sono andata a un concerto (favola) [[g1]]: che emozione!\nSiamo arrivati con un autobus (carico) [[g2]]: non c’era più nemmeno un posto in piedi!\nFuori era una serata fredda e (nebbia) [[g3]], ma dentro si moriva di caldo.\nPer i biglietti abbiamo speso una follia: li abbiamo proprio (pagare) [[g4]].\nLa cantante ha una voce calda e (armonia) [[g5]], che mi ha fatto venire i brividi.\nAlla fine, però, ha voluto (fare) [[g6]]: ballava, suonava tre strumenti insieme ed è caduta dal palco!\nPer fortuna non è stata una caduta (pericolo) [[g7]] e il concerto è continuato.\nLa (grande) [[g8]] maggioranza del pubblico ha applaudito per dieci minuti\ne io sono tornata a casa (contento) [[g9]].",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "favoloso"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "stracarico"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "nebbiosa"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "strapagati"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "armoniosa"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "strafare"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "pericolosa"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "stragrande"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "stracontenta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Scrivi una recensione (7–9 frasi) di un film, di un concerto o di un ristorante, vero o inventato. Usa almeno due parole con stra- e tre aggettivi in -oso.",
+   "promptHelp": "Schreibe eine Rezension (7–9 Sätze) zu einem Film, einem Konzert oder einem Restaurant, echt oder erfunden. Verwende mindestens zwei Wörter mit stra- und drei Adjektive auf -oso.",
+   "type": "open_answer",
+   "modelAnswer": "Sabato ho visto un nuovo film d’avventura al cinema del centro. La sala era strapiena e un po’ rumorosa, ma non importa. La protagonista è una ragazza coraggiosa che deve attraversare le montagne da sola. Durante il viaggio incontra un vecchio misterioso che sembra conoscere il suo passato. La musica è bellissima e gli attori sono bravi. Purtroppo il regista a volte ha voluto strafare con gli effetti speciali. L’ultima parte, inoltre, è un po’ noiosa. Io, comunque, sono uscita stracontenta: quattro stelle!",
+   "lines": 9
+  }
+ ]
+}

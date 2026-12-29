@@ -6,7 +6,7 @@
  "title": "Una palla di neve: ricostruisci il racconto",
  "language": "it",
  "level": "B1",
- "description": "Un romanzo per ragazzi: «Cuore» · Una palla di neve: ricostruisci il racconto · livello medio.",
+ "description": "Un romanzo per ragazzi: «Cuore» · Una palla di neve: ricostruisci il racconto · livello difficile.",
  "topics": [
   "Un romanzo per ragazzi: «Cuore»",
   "Grammatik"
@@ -50,9 +50,10 @@
  "grammar": {
   "topic": "ecco3-romanzo",
   "topicTitle": "Un romanzo per ragazzi: «Cuore»",
-  "difficulty": "mittel",
+  "difficulty": "schwer",
   "origin": "own",
-  "order": 52
+  "order": 52,
+  "kern": false
  },
  "questions": [
   {

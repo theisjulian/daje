@@ -51,7 +51,7 @@
    "explanation": "Soggetto singolare → va, plurale → vanno; il participio concorda con il soggetto.",
    "explanationHelp": "Subjekt im Singular → va, im Plural → vanno; das Partizip gleicht sich an das Subjekt an.",
    "type": "gap_choice",
-   "text": "La plastica [[g1]] buttata nel contenitore giusto.\nLe bottiglie di vetro [[g2]] portate alla campana del vetro.\nLa carta va [[g3]] prima di buttarla.\nI cartoni vanno [[g4]].\nLe pile scariche [[g5]] riportate al negozio.\nL’olio usato non va [[g6]] nel lavandino.\nI vestiti vecchi vanno [[g7]] negli appositi contenitori.\nIl sacco dei rifiuti organici [[g8]] chiuso bene.",
+   "text": "La plastica [[g1]] buttata nel contenitore giusto.\nLe bottiglie di vetro [[g2]] portate alla campana del vetro.\nLa carta va [[g3]] prima di essere buttata.\nI cartoni vanno [[g4]].\nLe pile scariche [[g5]] riportate al negozio.\nL’olio usato non va [[g6]] nel lavandino.\nI vestiti vecchi vanno [[g7]] negli appositi contenitori.\nIl sacco dei rifiuti organici [[g8]] chiuso bene.",
    "gaps": [
     {
      "id": "g1",

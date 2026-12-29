@@ -33,7 +33,7 @@ const norm = s => String(s || '').replace(/[’‘]/g, "'").replace(/[«»“”
   ok(norm(FX['g-daje-202-148'].text).includes('hanno risposto alle domande del pubblico e dei giornalisti'), 'N25-01: Quelle belegt den Satz');
   // N25-15: Passiv als Passiv benannt, Schwierigkeit passend zu drei Lücken
   const p = byId('g-daje-202-148');
-  ok(/passato prossimo in forma passiva/.test(Q('g-daje-202-148').explanation) && p.grammar.difficulty === 'leicht' && /livello facile/.test(p.description), 'N25-15: Erklärung Passiv, Stufe leicht');
+  ok(/passato prossimo in forma passiva/.test(Q('g-daje-202-148').explanation) && p.grammar.difficulty === 'schwer' && /livello difficile/.test(p.description), 'N25-15: Erklärung Passiv, Stufe passt zum Wissenschaftstext');
 }
 
 // N25-02 · 120: gleichwertige Artikel zählen

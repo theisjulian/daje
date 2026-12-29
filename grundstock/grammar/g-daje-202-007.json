@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 12,
  "catalog": {
   "origin": "own",
   "cefr": "A1",
@@ -40,7 +40,9 @@
   "topicTitle": "Informazioni e dialoghi",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1007
+  "order": 1007,
+  "rule": "**Leggere un avviso:** non devi capire ogni parola.\n- Leggi prima le domande: che cosa devi cercare?\n- Poi cerca nel testo le parole che rispondono:\n| Chi? | persone: _gli studenti, un’insegnante, i bambini_ |\n| Dove? | _**in** piazza, **al** primo piano, **vicino al** bar_ |\n| Quando? | _sabato (un sabato), **il** sabato (ogni sabato), **dalle** otto **alle** dieci_ |\n| Quanto? | _dieci euro, gratis, due ore_ |\n- Rispondi con poche parole: bastano le informazioni importanti.\n**Mettere in ordine un dialogo**\n- Il saluto è all’inizio; _grazie_ e _arrivederci_ sono alla fine.\n- Dopo una domanda cerca la risposta giusta.\n- Parole come _allora, a quell’ora, lì_ parlano di una frase precedente.",
+  "ruleHelp": "**Einen Aushang lesen:** Du musst nicht jedes Wort verstehen.\n- Lies zuerst die Fragen: Wonach suchst du?\n- Such dann die passenden Stellen: Chi? (wer), Dove? (wo), Quando? (wann), Quanto? (wie viel, wie lange).\n- Achtung: _sabato_ = am (kommenden) Samstag, _**il** sabato_ = samstags, jeden Samstag; _dalle … alle …_ = von … bis …\n- Antworte kurz, das Wichtige genügt.\n**Einen Dialog ordnen**\n- Die Begrüßung steht am Anfang, Dank und Abschied am Ende.\n- Such zu jeder Frage die passende Antwort.\n- Wörter wie _allora_ (dann, also), _a quell’ora_ (um diese Zeit), _lì_ (dort) beziehen sich auf etwas, das vorher gesagt wurde."
  },
  "questions": [
   {
@@ -99,12 +101,12 @@
    "type": "open_answer",
    "prompt": "Come puoi dimostrare che un oggetto trovato è tuo?",
    "promptHelp": "Wie kannst du beweisen, dass ein Fundstück dir gehört?",
-   "modelAnswer": "Descrivendo il colore e il giorno in cui è stato perso.",
+   "modelAnswer": "Devo indicare il colore e il giorno in cui l’ho perso.",
    "lines": 3
   }
  ],
  "reading": {
-  "text": "A — SCAMBIO DI PIANTE. Sabato dalle dieci alle dodici il cortile del centro culturale ospita uno scambio di piante. Porta una pianta piccola con il suo nome. I vasi devono essere puliti. Non si vendono prodotti. Se piove, l’incontro si svolge nella sala verde.\nB — CERCHIAMO VOCI. La radio del quartiere cerca persone per leggere racconti brevi. Le registrazioni sono il giovedì pomeriggio. Non occorre esperienza, ma è necessario partecipare a un incontro iniziale. Gli interessati possono lasciare il nome alla reception.\nC — SALA STUDIO. Da lunedì la sala studio apre alle otto e chiude alle diciotto. Il mercoledì resta aperta fino alle venti. Le telefonate si fanno nel corridoio. I tavoli vicino alle finestre sono riservati al lavoro individuale.\nD — OGGETTI TROVATI. Nell’armadio della reception ci sono una sciarpa, due borracce e un ombrello. Per ritirare un oggetto, descrivi il colore e il giorno in cui l’hai perso. Gli oggetti restano qui per un mese. La reception è chiusa la domenica.",
+  "text": "A — SCAMBIO DI PIANTE. Sabato dalle dieci alle dodici il cortile del centro culturale ospita uno scambio di piante. Porta una pianta piccola con il suo nome. I vasi devono essere puliti. Non si vendono prodotti. Se piove, l’incontro si svolge nella sala verde.\nB — CERCHIAMO VOCI. La radio del quartiere cerca persone per leggere racconti brevi. Le registrazioni sono il giovedì pomeriggio. Non occorre esperienza, ma è necessario partecipare a un incontro iniziale. Gli interessati possono lasciare il nome alla reception.\nC — SALA STUDIO. Da lunedì la sala studio apre alle otto e chiude alle diciotto. Il mercoledì resta aperta fino alle venti. Le telefonate si fanno nel corridoio. I tavoli vicino alle finestre sono riservati al lavoro individuale.\nD — OGGETTI TROVATI. Nell’armadio della reception ci sono una sciarpa, due borracce e un ombrello. Per ritirare un oggetto, indica il colore e il giorno in cui l’hai perso. Gli oggetti restano qui per un mese. La reception è chiusa la domenica.\n\n**Parole utili:** la bacheca = das Schwarze Brett · lo scambio = der Tausch · il cortile = der Innenhof · i vasi = die Töpfe · puliti = sauber · si svolge = findet statt · il quartiere = das Stadtviertel · le registrazioni = die Aufnahmen · non occorre = man braucht nicht · riservati a = reserviert für · la sciarpa = der Schal · le borracce = die Trinkflaschen · ritirare = abholen",
   "origin": "own"
  }
 }

@@ -40,7 +40,8 @@
   "topicTitle": "I pronomi combinati",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3033
+  "order": 3033,
+  "kern": false
  },
  "questions": [
   {

@@ -122,7 +122,9 @@
       "la migliore della squadra",
       "la più brava della squadra",
       "la giocatrice migliore della squadra",
-      "la giocatrice più brava della squadra"
+      "la giocatrice più brava della squadra",
+      "la migliore giocatrice della squadra",
+      "la più brava giocatrice della squadra"
      ],
      "modelAnswer": "Giulia è la migliore della squadra. (Anche: la più brava della squadra, la giocatrice migliore della squadra, la giocatrice più brava della squadra.)",
      "reject": [
@@ -135,7 +137,9 @@
      "start": "Tutti gli altri alberghi della città sono più cari di questo. → Questo è …",
      "acceptedAnswers": [
       "l’albergo meno caro della città",
-      "il meno caro della città"
+      "il meno caro della città",
+      "l’albergo più economico della città",
+      "il più economico della città"
      ],
      "modelAnswer": "Questo è l’albergo meno caro della città. (Anche: il meno caro della città.)",
      "reject": [

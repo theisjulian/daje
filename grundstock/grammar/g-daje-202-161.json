@@ -6,7 +6,7 @@
  "title": "I participi irregolari (1)",
  "language": "it",
  "level": "A2",
- "description": "Il passato prossimo con essere e i participi irregolari · I participi irregolari (1) · livello medio.",
+ "description": "Il passato prossimo con essere e i participi irregolari · I participi irregolari (1) · livello difficile.",
  "topics": [
   "Il passato prossimo con essere e i participi irregolari",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 20,
+ "estimatedMinutes": 10,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -38,9 +38,10 @@
  "grammar": {
   "topic": "ecco1-passato-prossimo-essere",
   "topicTitle": "Il passato prossimo con essere e i participi irregolari",
-  "difficulty": "mittel",
+  "difficulty": "schwer",
   "origin": "own",
-  "order": 1161
+  "order": 1161,
+  "kern": false
  },
  "questions": [
   {
@@ -48,7 +49,7 @@
    "type": "gap_fill",
    "prompt": "Scrivi il participio passato (maschile singolare) di ogni verbo.",
    "promptHelp": "Schreibe zu jedem Verb das Partizip Perfekt (maskulin Singular).",
-   "text": "1. accendere → participio passato maschile singolare → [[g1]]\n2. aggiungere → participio passato maschile singolare → [[g2]]\n3. aprire → participio passato maschile singolare → [[g3]]\n4. bere → participio passato maschile singolare → [[g4]]\n5. chiedere → participio passato maschile singolare → [[g5]]\n6. chiudere → participio passato maschile singolare → [[g6]]\n7. decidere → participio passato maschile singolare → [[g7]]\n8. descrivere → participio passato maschile singolare → [[g8]]\n9. dire → participio passato maschile singolare → [[g9]]\n10. discutere → participio passato maschile singolare → [[g10]]\n11. dividere → participio passato maschile singolare → [[g11]]\n12. esprimere → participio passato maschile singolare → [[g12]]\n13. essere → participio passato maschile singolare → [[g13]]\n14. fare → participio passato maschile singolare → [[g14]]\n15. leggere → participio passato maschile singolare → [[g15]]\n16. muovere → participio passato maschile singolare → [[g16]]\n17. morire → participio passato maschile singolare → [[g17]]\n18. nascere → participio passato maschile singolare → [[g18]]\n19. vedere → participio passato maschile singolare → [[g19]]\n20. mettere → participio passato maschile singolare → [[g20]]",
+   "text": "1. accendere → participio passato maschile singolare → [[g1]]\n2. aggiungere → participio passato maschile singolare → [[g2]]\n3. aprire → participio passato maschile singolare → [[g3]]\n4. bere → participio passato maschile singolare → [[g4]]\n5. chiedere → participio passato maschile singolare → [[g5]]\n6. chiudere → participio passato maschile singolare → [[g6]]\n7. decidere → participio passato maschile singolare → [[g7]]\n8. descrivere → participio passato maschile singolare → [[g8]]\n9. dire → participio passato maschile singolare → [[g9]]\n10. discutere → participio passato maschile singolare → [[g10]]",
    "gaps": [
     {
      "id": "g1",
@@ -109,137 +110,16 @@
      "acceptedAnswers": [
       "discusso"
      ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "diviso"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "espresso"
-     ]
-    },
-    {
-     "id": "g13",
-     "acceptedAnswers": [
-      "stato"
-     ]
-    },
-    {
-     "id": "g14",
-     "acceptedAnswers": [
-      "fatto"
-     ]
-    },
-    {
-     "id": "g15",
-     "acceptedAnswers": [
-      "letto"
-     ]
-    },
-    {
-     "id": "g16",
-     "acceptedAnswers": [
-      "mosso"
-     ]
-    },
-    {
-     "id": "g17",
-     "acceptedAnswers": [
-      "morto"
-     ]
-    },
-    {
-     "id": "g18",
-     "acceptedAnswers": [
-      "nato"
-     ]
-    },
-    {
-     "id": "g19",
-     "acceptedAnswers": [
-      "visto",
-      "veduto"
-     ]
-    },
-    {
-     "id": "g20",
-     "acceptedAnswers": [
-      "messo"
-     ]
     }
    ]
   },
   {
    "id": "q2",
    "type": "gap_fill",
-   "prompt": "Completa anche il passato prossimo (io).",
-   "promptHelp": "Ergänze auch das passato prossimo (ich).",
-   "text": "1. accendere · io · passato prossimo → [[g1]]\n2. aggiungere · io · passato prossimo → [[g2]]\n3. aprire · io · passato prossimo → [[g3]]\n4. bere · io · passato prossimo → [[g4]]\n5. chiedere · io · passato prossimo → [[g5]]\n6. chiudere · io · passato prossimo → [[g6]]\n7. decidere · io · passato prossimo → [[g7]]\n8. descrivere · io · passato prossimo → [[g8]]\n9. dire · io · passato prossimo → [[g9]]\n10. discutere · io · passato prossimo → [[g10]]\n11. dividere · io · passato prossimo → [[g11]]\n12. esprimere · io · passato prossimo → [[g12]]\n13. essere · io · passato prossimo → [[g13]]\n14. fare · io · passato prossimo → [[g14]]\n15. leggere · io · passato prossimo → [[g15]]\n16. muovere · io · passato prossimo → [[g16]]\n17. morire · lui/lei · passato prossimo → [[g17]]\n18. nascere · io · passato prossimo → [[g18]]\n19. vedere · io · passato prossimo → [[g19]]\n20. mettere · io · passato prossimo → [[g20]]",
+   "prompt": "E adesso altri dieci verbi: scrivi il passato prossimo (io).",
+   "promptHelp": "Und jetzt zehn weitere Verben: Schreibe das passato prossimo (ich).",
+   "text": "1. dividere · io · passato prossimo → [[g11]]\n2. esprimere · io · passato prossimo → [[g12]]\n3. essere · io · passato prossimo → [[g13]]\n4. fare · io · passato prossimo → [[g14]]\n5. leggere · io · passato prossimo → [[g15]]\n6. muovere · io · passato prossimo → [[g16]]\n7. morire · lui/lei · passato prossimo → [[g17]]\n8. nascere · io · passato prossimo → [[g18]]\n9. vedere · io · passato prossimo → [[g19]]\n10. mettere · io · passato prossimo → [[g20]]",
    "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "ho acceso"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "ho aggiunto"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "ho aperto"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "ho bevuto"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "ho chiesto"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "ho chiuso"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "ho deciso"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "ho descritto"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "ho detto"
-     ]
-    },
-    {
-     "id": "g10",
-     "acceptedAnswers": [
-      "ho discusso"
-     ]
-    },
     {
      "id": "g11",
      "acceptedAnswers": [

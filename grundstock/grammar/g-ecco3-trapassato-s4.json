@@ -31,7 +31,7 @@
    }
   }
  ],
- "estimatedMinutes": 3,
+ "estimatedMinutes": 25,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -66,7 +66,7 @@
    "explanation": "Controlla: (1) data e saluto come in un diario, (2) almeno quattro trapassati (avevo letto, avevo deciso, non avevo mai visto, erano entrati), (3) solo fatti del testo (treni, depositi, niente stivali, turni, pasti, vaccinazioni), (4) emozioni in prima persona. I dettagli personali (nome, università) sono inventati: va bene, è un personaggio.",
    "explanationHelp": "Prüfe: (1) Datum und Anrede wie im Tagebuch, (2) mindestens vier trapassati (avevo letto, avevo deciso, non avevo mai visto, erano entrati), (3) nur Fakten aus dem Text (Züge, Magazine, keine Stiefel, Schichten, Essen, Impfungen), (4) Gefühle in der Ich-Form. Persönliche Einzelheiten (Name, Universität) sind erfunden – das ist in Ordnung, es ist eine Figur.",
    "type": "open_answer",
-   "modelAnswer": "Firenze, 12 novembre 1966\nCaro diario,\nsono a Firenze da cinque giorni. Avevo letto dell’alluvione sul giornale e avevo deciso subito di partire con alcuni compagni dell’università. Le prime notti abbiamo dormito su un treno delle Ferrovie. Oggi sono scesa di nuovo nei depositi della Biblioteca Nazionale. Non avevo mai visto tanto fango! All’inizio non avevamo né stivali né guanti, ma adesso la biblioteca ci ha dato tutto: i turni, i pasti e anche il vaccino. Abbiamo portato fuori il fango e i libri bagnati fino a sera. Molti di noi non erano mai entrati in una biblioteca così grande. Sono stanchissima, ho le mani nere, ma sono contenta: oggi abbiamo salvato tanti libri. Domani si ricomincia.",
+   "modelAnswer": "Firenze, 12 novembre 1966\nCaro diario,\nsono a Firenze da cinque giorni. Avevo letto dell’alluvione sul giornale e avevo deciso subito di partire con alcuni compagni dell’università. Le prime notti abbiamo dormito su un treno delle Ferrovie. Oggi sono scesa di nuovo nei depositi della Biblioteca Nazionale. Non avevo mai visto tanto fango! All’inizio non avevamo né stivali né guanti, ma adesso la biblioteca ci ha dato tutto: i turni, i pasti e anche il vaccino. Abbiamo portato fuori il fango e i libri bagnati fino a sera. Molti di noi non erano mai entrati in una biblioteca così grande. Sono stanchissima, ho le mani nere, ma sono contenta: oggi abbiamo salvato tanti libri. Domani si ricomincia, ma adesso voglio solo dormire.",
    "lines": 12
   }
  ],

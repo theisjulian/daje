@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 10,
+ "estimatedMinutes": 7,
  "catalog": {
   "origin": "own",
   "textbook": {
@@ -40,15 +40,16 @@
   "topicTitle": "I verbi in -ere al presente",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1045
+  "order": 1045,
+  "kern": false
  },
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern.",
-   "text": "Cara Serena,\nnella tua lettera [[g1]] (descrivere, presente) una difficoltà molto comune. Voi [[g2]] (avere, presente) interessi diversi e non [[g3]] (potere, presente) incontrarvi ogni giorno. Il progetto però non [[g4]] (dovere, presente) finire per questo. Di solito, voi [[g5]] (scegliere, presente) un momento breve in cui tutti [[g6]] (essere, presente) disponibili. In quell’incontro ciascuno [[g7]] (spiegare, presente) quanto tempo [[g8]] (potere, presente) offrire. Poi voi [[g9]] (scrivere, presente) i compiti su un foglio e assegnate una scadenza realistica a ogni attività. Una persona [[g10]] (cercare, presente) informazioni, un’altra [[g11]] (controllare, presente) le fonti e una terza [[g12]] (preparare, presente) le immagini. Chi ha poco tempo può correggere un testo breve. Voi decidete insieme le parti importanti, ma non fate tutto insieme. Per i messaggi voi usate un solo canale e indicate chiaramente le domande. Se un compagno non risponde subito, aspettate prima di mandare altri messaggi. Alla fine di ogni settimana voi controllate i risultati e cambiate il piano se necessario. Un responsabile può ricordare le scadenze, però tutti mantengono una parte della responsabilità.\nBuon lavoro!",
+   "prompt": "Completa il testo: scrivi i verbi tra parentesi al presente.",
+   "promptHelp": "Ergänze den Text: Schreibe die Verben in Klammern im Präsens.",
+   "text": "Cara Serena,\nnella tua lettera [[g1]] (descrivere) una difficoltà molto comune. Voi [[g2]] (avere) interessi diversi e poco tempo, ma il progetto non è finito! Il mio consiglio è questo: prima voi [[g5]] (scegliere) un momento breve in cui tutti [[g6]] (essere) liberi. In quell’incontro ognuno [[g7]] (spiegare) quanto tempo ha. Poi voi [[g9]] (scrivere) i compiti su un foglio. Una persona [[g10]] (cercare) informazioni, un’altra [[g11]] (controllare) le fonti e una terza [[g12]] (preparare) le immagini. Alla fine della settimana guardate insieme i risultati.\nBuon lavoro!",
    "gaps": [
     {
      "id": "g1",
@@ -60,18 +61,6 @@
      "id": "g2",
      "acceptedAnswers": [
       "avete"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "potete"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "deve"
      ]
     },
     {
@@ -90,12 +79,6 @@
      "id": "g7",
      "acceptedAnswers": [
       "spiega"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "può"
      ]
     },
     {

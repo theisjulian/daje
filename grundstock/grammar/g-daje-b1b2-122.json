@@ -53,7 +53,9 @@
   "topicTitle": "Leggere, analizzare e riassumere",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3122
+  "order": 3122,
+  "rule": "**Leggere un testo e dimostrare di averlo capito:**\n- Titolo e prima frase: di che cosa parla il testo?\n- Prima lettura: **chi? che cosa? quando? dove? perché?** Non fermarti a ogni parola nuova.\n- Domande con risposte a scelta: cerca **il punto del testo** che dimostra la risposta. Le parole possono cambiare, il senso no (_soltanto, nessuno, sempre_ fanno la differenza!).\n- **Cause e contrasti** si trovano vicino a _perché, infatti, per_ + infinito; _però, invece, benché, non solo … ma anche_.\n- Testo da completare: decidi prima **che tipo di parola** manca (nome, verbo, aggettivo) e in quale forma; poi scegli secondo il senso. Alla fine rileggi tutto.\n**Per rispondere:** _Secondo il testo … · Nel testo si legge che … · Lo capisco dalla frase «…»_",
+  "ruleHelp": "**Einen Text lesen und das Verständnis belegen:**\n- Überschrift und erster Satz: Worum geht es?\n- Erstes Lesen: **wer, was, wann, wo, warum?** Nicht an jedem neuen Wort hängen bleiben.\n- Auswahlfragen: Such **die Textstelle**, die die Antwort belegt. Der Wortlaut kann anders sein, der Sinn nicht; achte auf _soltanto_ (nur), _nessuno_ (kein), _sempre_ (immer).\n- **Gründe und Gegensätze** stehen bei _perché, infatti_ (nämlich), _per_ + Infinitiv (um zu); _però, invece_ (dagegen), _benché_ (obwohl), _non solo … ma anche_.\n- Lückentext: Überleg erst, **welche Wortart** und Form fehlt, dann entscheide nach dem Sinn. Lies am Ende alles noch einmal."
  },
  "questions": [
   {

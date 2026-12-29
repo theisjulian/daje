@@ -39,7 +39,9 @@
   "topicTitle": "Lessico, registri e significati nel contesto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3018
+  "order": 3018,
+  "rule": "**Registro:** scegli le parole secondo la persona e la situazione.\n| **colloquiale** | **neutro** | **formale** |\n| amici, famiglia, chat | quasi sempre | uffici, lettere, persone che non conosci |\n| Ciao! | Buongiorno! | Gentile signora Riva, |\n| Mi dai una mano? | Mi puoi aiutare? | Potrebbe aiutarmi? |\n| i soldi, un sacco di soldi | molti soldi | una somma elevata |\n| Mi scoccia. | Mi dispiace. | Sono spiacente. |\nNel registro formale: **Lei**, condizionale (_vorrei, potrebbe_), frasi complete, niente emoji.\n**Capire una parola dal contesto**\n- **Prima e dopo:** c’è una spiegazione, un esempio, un contrario?\n- **Che parola è?** Nome, verbo o aggettivo?\n- **Dentro la parola:** riconosci una parola che sai già? _infornare_ ← _forno_\n- **Prova:** metti il tuo significato nella frase. Funziona?\nMolte parole hanno **più significati**: _La **pianta** ha bisogno d’acqua. / Ecco la **pianta** della città._",
+  "ruleHelp": "**Register:** Wähle die Wörter nach Person und Situation. **colloquiale** = Umgangssprache (Freunde, Familie, Chat), **neutro** = passt fast immer, **formale** = Behörden, Briefe, Unbekannte: Lei-Form, condizionale (_vorrei, potrebbe_), ganze Sätze, keine Emojis.\n_Mi dai una mano?_ (Hilfst du mir mal?) – _Mi puoi aiutare?_ – _Potrebbe aiutarmi?_ (Könnten Sie mir helfen?) · _un sacco di_ = ein Haufen · _Mi scoccia._ = Das nervt mich / ist mir unangenehm.\n**Unbekannte Wörter erschließen:** 1. Lies den Satz davor und danach: Gibt es eine Erklärung, ein Beispiel, ein Gegenteil? 2. Welche Wortart ist es? 3. Steckt ein bekanntes Wort darin? _infornare_ (in den Ofen schieben) ← _forno_ 4. Setze deine Vermutung ein: Ergibt der Satz Sinn?\nViele Wörter haben **mehrere Bedeutungen**: _la pianta_ = Pflanze oder Stadtplan. Der Zusammenhang entscheidet."
  },
  "estimatedMinutes": 15,
  "questions": [
@@ -53,8 +55,8 @@
      "id": "g1",
      "options": [
       "cerca",
-      "regala",
-      "strappa"
+      "trova",
+      "perde"
      ],
      "answer": "cerca"
     },
@@ -98,8 +100,8 @@
      "id": "g6",
      "options": [
       "direttore",
-      "silenzio",
-      "pavimento"
+      "pubblico",
+      "vicino"
      ],
      "answer": "direttore"
     },
@@ -107,8 +109,8 @@
      "id": "g7",
      "options": [
       "custode",
-      "concerto",
-      "cappotto"
+      "cliente",
+      "cuoco"
      ],
      "answer": "custode"
     },
@@ -133,18 +135,18 @@
     {
      "id": "g10",
      "options": [
-      "custodi",
+      "cassetti",
       "cartelloni",
-      "concerti"
+      "cantanti"
      ],
      "answer": "cartelloni"
     },
     {
      "id": "g11",
      "options": [
-      "domanda",
+      "cartolina",
       "cartella",
-      "finestra"
+      "cartina"
      ],
      "answer": "cartella"
     },
@@ -170,8 +172,8 @@
      "id": "g14",
      "options": [
       "occhi",
-      "armadi",
-      "cavi"
+      "orecchi",
+      "denti"
      ],
      "answer": "occhi"
     },

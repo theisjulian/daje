@@ -47,23 +47,23 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Completa con il pronome tonico, come nell’esempio: A me piace il blu, a lei (anche) → anche a lei.",
-   "promptHelp": "Ergänze das betonte Pronomen wie im Beispiel: A me piace il blu, a lei (anche) → anche a lei.",
+   "prompt": "Rispondi con il pronome tonico, come nell’esempio: A me piace il blu. E a Sara? (anche) → Anche a lei.",
+   "promptHelp": "Antworte mit dem betonten Pronomen wie im Beispiel: A me piace il blu. E a Sara? (anche) → Anche a lei.",
    "explanation": "Per sottolineare o fare un contrasto: a me, a te, a lui …",
    "explanationHelp": "Zur Betonung oder für einen Gegensatz.",
    "type": "sentence_completion",
    "items": [
     {
      "id": "s1",
-     "start": "A me piace il rosso, a lui (no) …",
+     "start": "A me piace il rosso. E a Marco? (no) – …",
      "acceptedAnswers": [
       "a lui no"
      ],
-     "modelAnswer": "A me piace il rosso, a lui no."
+     "modelAnswer": "A lui no."
     },
     {
      "id": "s2",
-     "start": "A Sara piacciono i gatti, a me (anche) …",
+     "start": "A Sara piacciono i gatti. E a te? (anche) – …",
      "acceptedAnswers": [
       "anche a me"
      ],
@@ -71,15 +71,15 @@
     },
     {
      "id": "s3",
-     "start": "A noi piace la pasta, a voi (no?) …",
+     "start": "A me piace la pasta. E a Giulia? (no) – …",
      "acceptedAnswers": [
-      "a voi no"
+      "a lei no"
      ],
-     "modelAnswer": "A voi no?"
+     "modelAnswer": "A lei no."
     },
     {
      "id": "s4",
-     "start": "A te piace il caffè? A me (no) …",
+     "start": "A Leo piace il caffè. E a te? (no) – …",
      "acceptedAnswers": [
       "a me no"
      ],
@@ -87,35 +87,38 @@
     },
     {
      "id": "s5",
-     "start": "A loro piace il mare, a noi (la montagna) …",
+     "start": "A loro piace il mare. E a voi? (la montagna) – …",
      "acceptedAnswers": [
-      "a noi la montagna"
+      "a noi la montagna",
+      "a noi piace la montagna"
      ],
      "modelAnswer": "A noi la montagna."
     },
     {
      "id": "s6",
-     "start": "A lei piacciono i gialli, a lui (i fumetti) …",
+     "start": "A Lucia piacciono i gialli. E a Paolo? (i fumetti) – …",
      "acceptedAnswers": [
-      "a lui i fumetti"
+      "a lui i fumetti",
+      "a lui piacciono i fumetti"
      ],
      "modelAnswer": "A lui i fumetti."
     },
     {
      "id": "s7",
-     "start": "A voi piace ballare? A noi (sì) …",
+     "start": "A noi piace ballare. E ai tuoi amici? (anche) – …",
      "acceptedAnswers": [
-      "a noi sì"
+      "anche a loro"
      ],
-     "modelAnswer": "A noi sì!"
+     "modelAnswer": "Anche a loro!"
     },
     {
      "id": "s8",
-     "start": "A me piacciono i cani, a te (i gatti) …",
+     "start": "A me piacciono i cani. E a tua sorella? (i gatti) – …",
      "acceptedAnswers": [
-      "a te i gatti"
+      "a lei i gatti",
+      "a lei piacciono i gatti"
      ],
-     "modelAnswer": "A te i gatti."
+     "modelAnswer": "A lei i gatti."
     }
    ]
   }

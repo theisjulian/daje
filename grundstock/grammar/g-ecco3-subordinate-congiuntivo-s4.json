@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 11,
+ "estimatedMinutes": 20,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -112,7 +112,7 @@
    "explanation": "Controlla: (1) saluto e tema, (2) una posizione chiara, (3) due argomenti con un fatto preciso, (4) un appello finale, (5) almeno tre congiuntivi dopo penso che / credo che / è necessario che / sebbene. Poi leggi il discorso ad alta voce: dura circa mezzo minuto?",
    "explanationHelp": "Prüfe: (1) Begrüßung und Thema, (2) klare Position, (3) zwei Argumente mit einer genauen Tatsache, (4) ein Appell am Schluss, (5) mindestens drei congiuntivi nach penso che / credo che / è necessario che / sebbene. Lies die Rede dann laut vor: Dauert sie etwa eine halbe Minute?",
    "type": "open_answer",
-   "modelAnswer": "Buongiorno a tutti! Oggi parliamo del Palio di Siena, una corsa di cavalli di origine medievale. Io penso che il Palio sia una tradizione importante per la città, ma credo che la sicurezza dei cavalli venga prima di tutto. Il Comune ha preso alcune misure, come i controlli dei veterinari; eppure, secondo la LAV, dal 1970 al 2007 sono morti 48 cavalli. Sebbene la tradizione conti molto per Siena, è necessario che la corsa diventi ancora più sicura. Ascoltate gli argomenti di tutti e poi decidete voi!",
+   "modelAnswer": "Buongiorno a tutti! Oggi parliamo del Palio di Siena, una corsa di cavalli di origine medievale. Penso che il Palio sia una tradizione importante per la città, ma credo che la sicurezza dei cavalli venga prima di tutto. Il Comune ha preso alcune misure; eppure, secondo la LAV, dal 1970 al 2007 sono morti 48 cavalli. Sebbene la tradizione conti molto, è necessario che la corsa diventi più sicura. Ascoltate tutti gli argomenti e poi decidete voi!",
    "lines": 7
   }
  ],

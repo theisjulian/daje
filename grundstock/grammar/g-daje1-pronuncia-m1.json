@@ -1,0 +1,131 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-pronuncia-m1",
+ "title": "Come si scrive?",
+ "language": "it",
+ "level": "A1",
+ "description": "Ciao, chiave, gnocchi: come si pronuncia? · Come si scrive? · livello medio.",
+ "topics": [
+  "Ciao, chiave, gnocchi: come si pronuncia?",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Aussprache: Palatale, Vokale (offen/geschlossen), Laute (stimmhaft/stimmlos), Doppelkonsonanten, Wortakzent"
+ },
+ "grammar": {
+  "topic": "daje1-pronuncia",
+  "topicTitle": "Ciao, chiave, gnocchi: come si pronuncia?",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 25,
+  "rule": "| si scrive | si pronuncia | esempi |\n| **ca, co, cu · che, chi** | k | _casa, anche_ |\n| **ce, ci · cia, cio, ciu** | tsch | _cena, ciao_ |\n| **ga, go, gu · ghe, ghi** | g | _gatto, righe_ |\n| **ge, gi · gia, gio, giu** | dsch | _gelato, giusto_ |\n| **sce, sci** | sch | _uscita_ |\n| **sca, sco, scu · sche, schi** | sk | _scuola, maschera_ |\n| **gn** | nj, un suono solo | _signora_ |\n| **gli** | lj, molto morbido | _figlio_ |\n- La **h** non si sente. Dopo **c** e **g** serve per il suono **duro**: _chilo_ (k), _righe_ (g).\n- **Consonante doppia** = suono più **lungo**. Cambia il significato: _caro_ (dt. „lieb, teuer“) – _carro_ (dt. „Wagen“).\n- **Accento**: di solito sulla **penultima** sillaba (_ra-**gaz**-zo_), a volte sulla **terzultima** (_**nu**-me-ro_). Se è sull’**ultima**, si scrive: _co**sì**, virt**ù**_.\n- Alla fine della parola **è** è aperta (_tè_), **é** è chiusa (_perché_).",
+  "ruleHelp": "**c** und **g** klingen vor **a, o, u** hart (k, g), vor **e, i** weich: ce/ci = „tsch“ wie in „Tschüss“, ge/gi = „dsch“ wie in „Dschungel“. Ein **h** macht den Laut wieder **hart**: _chilo_ spricht man „kilo“ (nicht wie deutsches „ch“!). Das **i** in cia, cio, ciu, gia, gio, giu hört man meistens nicht: _ciao, giusto_.\n**sce/sci** = deutsches „sch“; **sche/schi** = „sk“ (nicht „sch“!). **gn** klingt wie in „Champagner“, **gli** wie ein weiches „lj“.\n**Doppelkonsonanten** hält man hörbar länger, der Vokal davor ist kurz. Im Deutschen zeigt die Doppelschreibung nur den kurzen Vokal, im Italienischen spricht man den Konsonanten wirklich lang.\n**Wortakzent**: meist auf der vorletzten, manchmal auf der drittletzten Silbe. Liegt er auf der **letzten**, schreibt man ein Akzentzeichen: _così, virtù_. **è** = offenes e (wie in „Bett“), **é** = geschlossenes e (wie in „See“)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Quale parola è scritta bene?",
+   "promptHelp": "Welches Wort ist richtig geschrieben?",
+   "explanation": "Suono k o g prima di e, i → con h (zucchine, spaghetti, ghiaccio). Suono sch → sc (sciare). gn in montagna, gli in luglio. Attenzione alle doppie: zucchine, spaghetti, formaggio.",
+   "explanationHelp": "k- oder g-Laut vor e, i → mit h (zucchine, spaghetti, ghiaccio). sch-Laut → sc (sciare). Achte auf die Doppelkonsonanten: zucchine, spaghetti, formaggio.",
+   "type": "gap_choice",
+   "text": "Compro un chilo di [[g1]].\nPapà cucina gli [[g2]].\nIn inverno andiamo in [[g3]].\n[[g4]] è un mese molto caldo.\nA gennaio vado a [[g5]] con mio fratello.\nChe caldo! Vorrei un’acqua con il [[g6]].\nLa [[g7]] di Marco è bianca.\nPreferisci un panino al [[g8]] o al prosciutto?",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "zuccine",
+      "zucchine",
+      "zuchine"
+     ],
+     "answer": "zucchine"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "spagheti",
+      "spagetti",
+      "spaghetti"
+     ],
+     "answer": "spaghetti"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "montagna",
+      "montania",
+      "montanna"
+     ],
+     "answer": "montagna"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "Lullio",
+      "Luglio",
+      "Lulio"
+     ],
+     "answer": "Luglio"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "schiare",
+      "sciare",
+      "shiare"
+     ],
+     "answer": "sciare"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "giaccio",
+      "ghiaccio",
+      "ghiacco"
+     ],
+     "answer": "ghiaccio"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "camichia",
+      "camica",
+      "camicia"
+     ],
+     "answer": "camicia"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "formagio",
+      "formaggio",
+      "formagghio"
+     ],
+     "answer": "formaggio"
+    }
+   ]
+  }
+ ]
+}

@@ -44,7 +44,7 @@
    }
   }
  ],
- "estimatedMinutes": 3,
+ "estimatedMinutes": 30,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -78,7 +78,7 @@
    "explanation": "Controlla: (1) saluto iniziale e ringraziamento finale; (2) tre o quattro fatti del testo, con date o numeri corretti; (3) una spiegazione chiara del perché («perché …, ci insegna che …»); (4) frasi brevi, facili da leggere ad alta voce; (5) nessun dettaglio inventato sulle persone reali.",
    "explanationHelp": "Prüfe: (1) Begrüßung am Anfang und Dank am Schluss; (2) drei oder vier Fakten aus dem Text mit richtigen Daten oder Zahlen; (3) eine klare Begründung („perché …, ci insegna che …“); (4) kurze Sätze, gut vorzulesen; (5) keine erfundenen Einzelheiten über die realen Personen.",
    "type": "open_answer",
-   "modelAnswer": "Care compagne, cari compagni, cari professori,\ngrazie per l’invito. Oggi questa aula riceve il nome di due magistrati, Giovanni Falcone e Paolo Borsellino. Sono cresciuti tutti e due nella Kalsa, un quartiere di Palermo, e si sono conosciuti da ragazzi giocando a calcio. Più tardi hanno lavorato insieme nel «pool antimafia». Con il loro lavoro è nato il maxiprocesso: nel 1987 ci sono state più di 300 condanne. Nel 1992 Cosa nostra li ha uccisi, insieme ad agenti della scorta e alla moglie di Falcone.\nPerché li ricordiamo ancora oggi? Perché hanno dimostrato che lavorando insieme si può combattere la mafia. Il loro coraggio ci insegna che la legalità non è solo un compito dei giudici, ma di tutti.\nQuando entriamo in questa aula, pensiamo a loro. Grazie!",
+   "modelAnswer": "Care compagne, cari compagni, cari professori,\ngrazie per l’invito. Oggi quest’aula riceve il nome di due magistrati, Giovanni Falcone e Paolo Borsellino. Sono cresciuti tutti e due nella Kalsa, un quartiere di Palermo, e si sono conosciuti da ragazzi giocando a calcio. Più tardi hanno lavorato insieme nel «pool antimafia». Con il loro lavoro è nato il maxiprocesso: nel 1987 ci sono state più di 300 condanne. Nel 1992 Cosa nostra li ha uccisi, insieme ad agenti della scorta e alla moglie di Falcone.\nPerché li ricordiamo ancora oggi? Perché hanno dimostrato che lavorando insieme si può combattere la mafia. Il loro coraggio ci insegna che la legalità non è solo un compito dei giudici, ma di tutti.\nQuando entriamo in quest’aula, pensiamo a loro. Grazie!",
    "lines": 12
   }
  ],

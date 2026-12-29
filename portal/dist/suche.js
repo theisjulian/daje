@@ -374,6 +374,7 @@ const dajeSuche = (() => {
 
   // Bereiche und Seiten: Stichwörter → Ziel (vorhandene Knöpfe/Handler)
   const AREAS = [
+    { t: 'Lehrplan', s: 'Alle Übungen nach dem LehrplanPLUS geordnet', i: 'grammatik', a: 'data-lp-sicht="plan"', k: 'lehrplan lehrplanplus isb jahrgangsstufe kompetenzen themengebiete progression curriculum programma etappen kapitel' },
     { t: 'Verben', s: 'Alle Zeiten üben, gestaffelt nach Lernjahr', i: 'verben', a: 'data-nav="verben"', k: 'verben verb konjugation konjugieren verbtabelle zeiten zeitformen verbformen coniugazione verbi' },
     { t: 'Zahlen, Uhrzeit, Datum', s: 'Hören, lesen, schreiben', i: 'zahlen', a: 'data-nav="zahlen"', k: 'zahlen uhrzeit datum numeri ora wie spät 20 100 1000' },
     { t: 'Neu würfeln', s: 'Artikel, Plural, Endungen mit immer neuen Wörtern', i: 'wuerfeln', a: 'data-nav="wuerfeln"', k: 'wurfeln würfeln artikel plural endungen' },

@@ -183,7 +183,7 @@ ok(Q('g-ecco2-scienziate-m1', 'q3').prompt === 'Abbina ogni anno a che cosa è s
   const q = Q('g-ecco2-sagre-m2', 'q1');
   ok(!/Comincia si|pulisce si|tutti insieme/.test(J(q)), 'N19-15: unmögliche Formen entfernt');
   ok(J(q.gaps.find(g => g.id === 'g7').options) === J(['si pulisce', 'si puliscono', 'pulisce']), 'N19-15: g7 Optionen');
-  ok(/Dopo la festa \[\[g7\]\] il cortile, va bene\?/.test(q.text), 'N19-15: g7 Satz');
+  ok(/dopo la festa \[\[g7\]\] il cortile, va bene\?/.test(q.text), 'N19-15: g7 Satz');
 }
 {
   const m = byId('g-ecco1-personaggi-s1').questions[0].modelAnswer;

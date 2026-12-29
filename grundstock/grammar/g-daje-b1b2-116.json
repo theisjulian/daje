@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-116",
- "title": "Il sentiero interrotto (3)",
+ "title": "Il sentiero interrotto (1)",
  "language": "it",
  "level": "B1",
- "description": "Ripasso: i tempi del passato nel racconto · Il sentiero interrotto (3) · livello medio.",
+ "description": "Ripasso: i tempi del passato nel racconto · Il sentiero interrotto (1) · livello medio.",
  "topics": [
   "Ripasso: i tempi del passato nel racconto",
   "Grammatik"
@@ -39,16 +39,24 @@
   "topicTitle": "Ripasso: i tempi del passato nel racconto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9303
+  "order": 9300,
+  "rule": "**Ogni tempo ha un compito nel racconto:**\n| imperfetto | sfondo: situazione, descrizione, abitudine | _**Pioveva** e la strada **era** vuota._ |\n| passato prossimo | azione conclusa: che cosa è successo? | _A un certo punto **è arrivato** un taxi._ |\n| trapassato prossimo | un fatto **ancora prima** | _**Avevo perso** l’ultimo autobus._ |\n| condizionale passato | futuro visto dal passato; desiderio non realizzato | _Ha detto che **sarebbe venuto**. **Avrei voluto** aspettare._ |\n**mentre** + imperfetto; durata chiusa (_per due ore_) + passato prossimo.\n**Ausiliare: essere** con i verbi riflessivi, molti verbi di movimento (_andare, uscire, salire, tornare_) e di cambiamento o stato (_nascere, diventare, rimanere, essere_); **avere** con l’oggetto diretto e con molti altri verbi (_camminare, dormire_).\n**Participio:** con essere concorda con il soggetto (_Marta è uscit**a**_); con avere resta in -o, ma concorda con lo, la, li, le (_**l’**ho incontrat**a**_).\nNei testi letterari c’è il **passato remoto** al posto del passato prossimo (_uscì_ = è uscito): basta riconoscerlo.",
+  "ruleHelp": "**Jede Zeit hat ihre Aufgabe:** **imperfetto** = Hintergrund, Beschreibung, Gewohnheit („wie war es?“); **passato prossimo** = abgeschlossene Handlung („was passierte dann?“); **trapassato prossimo** (_avevo / ero_ + Partizip) = war **vorher** schon geschehen (deutsch: „hatte / war …“); **condizionale passato** = Zukunft aus Sicht der Vergangenheit (_ha detto che sarebbe venuto_: er sagte, er würde kommen) oder unerfüllter Wunsch (_avrei voluto_: ich hätte gern …).\n_mentre_ + imperfetto; begrenzte Dauer (_per due ore_) + passato prossimo.\n**Hilfsverb:** _essere_ bei reflexiven Verben, vielen Verben der Bewegung und der Zustandsänderung; **anders als im Deutschen** auch bei _essere_ selbst (_sono stato_), aber _avere_ bei _ho camminato, ho nuotato_.\n**Partizip:** mit _essere_ an das Subjekt angleichen, mit _avere_ nur nach lo, la, li, le.\nDas **passato remoto** (_uscì_) in Erzähltexten musst du nur erkennen."
  },
- "estimatedMinutes": 12,
+ "estimatedMinutes": 10,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo. Usa le indicazioni tra parentesi.",
-   "text": "La mattina della passeggiata Marta controllava il cielo dalla finestra. Durante la notte [[g1]] (piovere, trapassato prossimo) e il gruppo [[g2]] (ricevere, trapassato prossimo) un messaggio dalla guida. Il percorso previsto non era praticabile. Marta [[g3]] (preparare, trapassato prossimo) lo zaino la sera prima e [[g4]] (essere, imperfetto) delusa, ma non voleva rinunciare all’intera giornata.\nLa guida ha proposto un itinerario diverso, lungo una strada accessibile. Non [[g5]] (essere, condizionale passato) corretto cercare un passaggio improvvisato. Il gruppo ha accettato e [[g6]] (fermarsi, passato prossimo) nel paese vicino. Una piccola esposizione raccontava la costruzione del vecchio acquedotto. Marta conosceva quel paese soltanto come un punto sulla carta; ora [[g7]] (scoprire, imperfetto) un motivo per visitarlo.\nAll’uscita un volontario ha mostrato alcune fotografie. Il gruppo ha domandato chi le [[g8]] (scattare, congiuntivo trapassato) e se fosse possibile citarle nel diario di viaggio. Il volontario non sapeva rispondere per tutte le immagini e [[g9]] (indicare, passato prossimo) i recapiti dell’archivio. Marta ha annotato la domanda invece di fotografare tutto senza pensarci.\nNel pomeriggio il tempo è migliorato, ma il percorso iniziale [[g10]] (rimanere, passato prossimo; accordo con il soggetto) escluso. La guida ha spiegato che un cielo sereno non elimina automaticamente i problemi del terreno. Tornando a casa, Marta [[g11]] (scrivere, passato prossimo) che il viaggio non [[g12]] (andare, trapassato prossimo) come previsto. Aveva però imparato a cambiare programma senza trattare l’imprevisto come un fallimento.",
+   "prompt": "Una gita non va come previsto: completa la prima parte del racconto. Usa le indicazioni tra parentesi.",
+   "text": "La mattina della passeggiata Marta [[g13]] (controllare, imperfetto) il cielo dalla finestra. Durante la notte [[g1]] (piovere, trapassato prossimo) e il gruppo [[g2]] (ricevere, trapassato prossimo) un messaggio dalla guida. Il percorso previsto non era praticabile. Marta [[g3]] (preparare, trapassato prossimo) lo zaino la sera prima e [[g4]] (essere, imperfetto) delusa, ma non voleva rinunciare all’intera giornata.\nLa guida [[g14]] (proporre, passato prossimo) un itinerario diverso, lungo una strada accessibile. Non [[g5]] (essere, condizionale passato) corretto cercare un passaggio improvvisato. Il gruppo ha accettato e [[g6]] (fermarsi, passato prossimo) nel paese vicino. Una piccola esposizione raccontava la costruzione del vecchio acquedotto. Marta [[g15]] (conoscere, imperfetto) quel paese soltanto come un punto sulla carta; ora [[g7]] (scoprire, imperfetto) un motivo per visitarlo.",
    "gaps": [
+    {
+     "id": "g13",
+     "acceptedAnswers": [
+      "controllava"
+     ]
+    },
     {
      "id": "g1",
      "acceptedAnswers": [
@@ -75,6 +83,12 @@
      ]
     },
     {
+     "id": "g14",
+     "acceptedAnswers": [
+      "ha proposto"
+     ]
+    },
+    {
      "id": "g5",
      "acceptedAnswers": [
       "sarebbe stato"
@@ -87,43 +101,21 @@
      ]
     },
     {
+     "id": "g15",
+     "acceptedAnswers": [
+      "conosceva"
+     ]
+    },
+    {
      "id": "g7",
      "acceptedAnswers": [
       "scopriva"
      ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "avesse scattate"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "ha indicato"
-     ]
-    },
-    {
-     "id": "g10",
-     "acceptedAnswers": [
-      "è rimasto"
-     ]
-    },
-    {
-     "id": "g11",
-     "acceptedAnswers": [
-      "ha scritto"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "era andato"
-     ]
     }
    ],
-   "promptHelp": "Ergänze den Text. Beachte die Angaben in Klammern."
+   "promptHelp": "Ein Ausflug läuft anders als geplant: Ergänze den ersten Teil der Erzählung. Beachte die Angaben in Klammern.",
+   "explanation": "Trapassato prossimo per ciò che era successo prima di quella mattina: «aveva piovuto», «aveva ricevuto», «aveva preparato». Imperfetto per lo sfondo: «controllava», «era delusa», «conosceva». Passato prossimo per le azioni: «ha proposto», «si è fermato» (riflessivo: essere).",
+   "explanationHelp": "Trapassato prossimo für das, was vor diesem Morgen geschehen war; imperfetto für den Hintergrund; passato prossimo für die einzelnen Handlungen (fermarsi ist reflexiv: essere)."
   }
  ]
 }

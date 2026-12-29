@@ -40,7 +40,9 @@
   "topicTitle": "Presentarsi e scrivere messaggi",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1026
+  "order": 1026,
+  "rule": "**Prima di scrivere:** chi legge? Un amico (tu), un gruppo (voi) o un adulto (Lei)?\n| | **a un amico, a un gruppo** | **a un’insegnante, a un ufficio** |\n| saluto | _Ciao Leo, · Ciao a tutti,_ | _Gentile professoressa, · Buongiorno,_ |\n| richiesta | _Mi puoi aiutare? · Mi scrivi?_ | _Mi può aiutare? · È possibile …?_ |\n| fine | _A presto! · Un abbraccio_ | _Grazie e cordiali saluti_ |\n**Per presentarti**\n- _Mi chiamo … · Ho … anni. · Abito a … · Vado al liceo._\n- _Mi piace la musica. · Mi piacciono i gatti. · Nel tempo libero gioco a tennis._\n**Per chiedere aiuto**\n- _Ho un problema con … · Non ho capito … · Ho già letto …_\n**Alla fine controlla:** hai scritto tutte le informazioni? C’è il saluto? Il numero di parole va bene?",
+  "ruleHelp": "**Vor dem Schreiben:** Wer liest den Text? Ein Freund (tu), eine Gruppe (voi) oder ein Erwachsener (Lei)?\n- **Anrede:** _Ciao Leo_ (Freund) · _Gentile professoressa_ (Lehrerin)\n- **Bitte:** _Mi puoi aiutare?_ (du) · _Mi può aiutare?_ (Sie)\n- **Schluss:** _A presto!_ · _Cordiali saluti_\n**Dich vorstellen:** Name, Alter, Wohnort, Schule, Interessen. _mi piace_ + Singular, _mi piacciono_ + Plural. Alter mit **avere**: _Ho quattordici anni._\n**Um Hilfe bitten:** Problem nennen, sagen, was du schon gemacht hast, und dann fragen.\n**Zum Schluss prüfen:** Alles Verlangte drin? Anrede und Gruß da? Wortzahl eingehalten?"
  },
  "questions": [
   {

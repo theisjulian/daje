@@ -31,7 +31,7 @@
    }
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 20,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -53,7 +53,9 @@
   "topicTitle": "Leggere: a chi o a che cosa si riferisce?",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 73
+  "order": 73,
+  "rule": "**A chi, a che cosa si riferisce?**\n- Trova il verbo e chiediti: **chi** fa l’azione? Il soggetto può mancare (_Nel 1950 fondò …_): guarda la persona del verbo e la frase prima.\n- Per un pronome cerca il nome **con lo stesso genere e numero**, di solito poco prima. Poi **metti il nome al posto del pronome**: la frase ha senso?\n| lo, la, li, le | una persona o una cosa già nominata |\n| ne | di questo, di loro: _**ne** conosco molti_ |\n| ci, vi | lì; a questo: _**ci** credo_ |\n| esso, essa | cosa già nominata (lingua formale) |\n| ciò, questo | spesso **tutta la frase** precedente |\n| che | il nome subito prima |\n| chi | le persone che … (verbo al singolare) |\n| questo problema, questa idea | riassume quello che hai appena letto |\n| suo, loro | a chi appartiene? |\n**Rispondere:** _«Ne» si riferisce a … · «Ciò» riprende l’idea che … · Il soggetto è …_",
+  "ruleHelp": "**Worauf bezieht sich das?**\n- Such das Verb und frag: **Wer** tut es? Das Subjekt kann fehlen; dann helfen die Verbendung und der Satz davor.\n- Such zu einem Pronomen ein Nomen mit **gleichem Geschlecht und gleicher Zahl**, meist kurz davor. **Probe:** Setz das Nomen ein. Ergibt der Satz Sinn?\n_ne_ = davon, dessen, deren; _ci / vi_ = dort, daran; _esso, essa_ = er, sie, es (formell, für Dinge); _ciò_ = dies, das – oft der **ganze** vorige Gedanke; _chi_ = wer, diejenigen, die (Verb im Singular).\n_si_ + Verb ohne genannte Person = „man“ (_si parla molto di …_).\n**Antworten:** _«Ne» si riferisce a …_ (bezieht sich auf), _«Ciò» riprende l’idea che …_ (greift den Gedanken auf), _Il soggetto è …_"
  },
  "questions": [
   {

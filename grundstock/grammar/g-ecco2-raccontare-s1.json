@@ -1,0 +1,128 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco2-raccontare-s1",
+ "title": "Racconta tu!",
+ "language": "it",
+ "level": "A2",
+ "description": "Raccontare un’esperienza · Racconta tu! · livello difficile.",
+ "topics": [
+  "Raccontare un’esperienza",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 25,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "2",
+   "unit": "1 · Ricordi",
+   "section": "Ripasso"
+  },
+  "grade": 9,
+  "foreignLanguageNo": 3,
+  "cefr": "A2",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch 9 (3. Fremdsprache), 1.2 Grammatik"
+ },
+ "grammar": {
+  "topic": "ecco2-raccontare",
+  "topicTitle": "Raccontare un’esperienza",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 1093,
+  "rule": "Chi racconta un’esperienza usa **due tempi** insieme:\n| **com’era? → imperfetto** | **che cosa è successo? → passato prossimo** |\n| la scena (tempo, luogo, età, emozioni): _**Era** tardi e **avevo** fame._ | i fatti, uno dopo l’altro: _**Ho chiuso** il libro e **sono uscita**._ |\n| un’azione in corso: _**Camminavo** verso casa …_ | un fatto nuovo: _… quando **ho visto** Luca._ |\n**Le parole del racconto** mettono in ordine i fatti:\n| l’inizio | un giorno, sabato scorso, all’inizio |\n| il seguito | prima … poi …, dopo, più tardi |\n| la sorpresa | all’improvviso, a un certo punto |\n| la fine | alla fine |\n**Un buon racconto:** la scena (chi? dove? quando?) → i fatti → la sorpresa o il problema → la fine e la tua opinione.",
+  "ruleHelp": "Beim Erzählen arbeiten **zwei Zeiten** zusammen:\n- **imperfetto** = Rahmen: Wie war es? (Wetter, Ort, Alter, Gefühle, eine Handlung, die gerade im Gang war)\n- **passato prossimo** = Handlung: Was ist passiert? Was kam dann?\n**Zeitmarker** ordnen die Ereignisse: un giorno (eines Tages), all’inizio (am Anfang), prima … poi … (zuerst … dann …), più tardi (später), all’improvviso (plötzlich), a un certo punto (irgendwann, auf einmal), alla fine (am Ende).\n**Aufbau:** Rahmen (wer? wo? wann?) → Ereignisse → Überraschung oder Problem → Schluss und deine Meinung."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "In questo racconto otto verbi sono al tempo sbagliato. Correggili.",
+   "promptHelp": "In dieser Erzählung stehen acht Verben in der falschen Zeit. Korrigiere sie.",
+   "explanation": "avevo undici anni (età) · andavamo (ogni domenica) · mentre mangiavamo (azione in corso) · è suonato (all’improvviso) · ha cercato, ha guardato, ha aperto (fatti in ordine) · era tra il formaggio e le uova (situazione).",
+   "explanationHelp": "avevo (Alter) · andavamo (Gewohnheit: jeden Sonntag) · mangiavamo (mentre: Handlung im Gang) · è suonato (plötzliches Ereignis) · ha cercato, ha guardato, ha aperto (Ereignisse nacheinander) · era (Zustand).",
+   "type": "error_correction",
+   "text": "Quando [[g1]] undici anni, ogni domenica [[g2]] a pranzo dai nonni.\nUna domenica, mentre [[g3]], all’improvviso [[g4]] il cellulare della nonna. Il suono sembrava molto lontano.\nPrima la nonna [[g5]] il telefono in camera, poi [[g6]] sotto il divano: niente!\nA un certo punto il nonno [[g7]] il frigo per prendere l’acqua. Il telefono [[g8]] lì, tra il formaggio e le uova!",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "ho avuto",
+     "acceptedAnswers": [
+      "avevo"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "siamo andati",
+     "acceptedAnswers": [
+      "andavamo"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "abbiamo mangiato",
+     "acceptedAnswers": [
+      "mangiavamo",
+      "stavamo mangiando"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "suonava",
+     "acceptedAnswers": [
+      "è suonato",
+      "ha suonato"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "cercava",
+     "acceptedAnswers": [
+      "ha cercato"
+     ]
+    },
+    {
+     "id": "g6",
+     "wrong": "guardava",
+     "acceptedAnswers": [
+      "ha guardato"
+     ]
+    },
+    {
+     "id": "g7",
+     "wrong": "apriva",
+     "acceptedAnswers": [
+      "ha aperto"
+     ]
+    },
+    {
+     "id": "g8",
+     "wrong": "è stato",
+     "acceptedAnswers": [
+      "era"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Racconta in 90–110 parole un’esperienza vera o inventata: una sorpresa, un equivoco o un piccolo problema. Comincia con la scena, racconta i fatti in ordine e finisci con la tua opinione. Usa almeno quattro di queste espressioni: un giorno, prima, poi, mentre, all’improvviso, alla fine.",
+   "promptHelp": "Erzähle in 90–110 Wörtern ein echtes oder erfundenes Erlebnis: eine Überraschung, ein Missverständnis oder ein kleines Problem. Beginne mit dem Rahmen, erzähle die Ereignisse der Reihe nach und schließe mit deiner Meinung. Verwende mindestens vier der angegebenen Ausdrücke.",
+   "explanation": "Controlla: (1) **Contenuto:** la scena (chi, dove, quando), i fatti, la sorpresa o il problema, la fine con la tua opinione. (2) **Tempi:** imperfetto per la scena, passato prossimo per i fatti. (3) **Ordine:** almeno quattro parole del racconto. (4) **Lingua:** essere o avere? Participio con essere concordato (è arrivata).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Rahmen (wer, wo, wann), Ereignisse, Überraschung oder Problem, Schluss mit deiner Meinung. (2) **Zeiten:** imperfetto für den Rahmen, passato prossimo für die Handlung. (3) **Reihenfolge:** mindestens vier Zeitwörter. (4) **Sprache:** essere oder avere? Partizip nach essere angeglichen (è arrivata).",
+   "type": "open_answer",
+   "modelAnswer": "Un giorno ero in centro con la mia amica Lea. Faceva freddo e c’era molta gente. Prima abbiamo guardato i negozi, poi abbiamo preso una cioccolata calda in un bar. Mentre bevevamo, all’improvviso un ragazzo mi ha salutato: «Ciao, Sofia! Come sta tuo fratello?» Io non mi chiamo Sofia e non ho fratelli! Lui, però, era simpatico e abbiamo parlato per mezz’ora. Alla fine è arrivata la vera Sofia: portava una giacca come la mia e aveva i capelli corti come me. Abbiamo riso tutti insieme e abbiamo fatto una foto. È stato un equivoco divertente e adesso ho due nuovi amici.",
+   "lines": 12
+  }
+ ]
+}

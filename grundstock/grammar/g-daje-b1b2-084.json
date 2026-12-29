@@ -39,15 +39,17 @@
   "topicTitle": "Ripasso: verbi, connettivi e lessico nel testo",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9308
+  "order": 9308,
+  "rule": "**Come si completa un testo?** Leggi prima tutta la frase, poi fatti queste domande:\n| **Quando?** | adesso → presente · fatto finito → passato prossimo · scena, abitudine → imperfetto · fatto precedente → trapassato · domani → futuro |\n| **È un fatto o un’opinione?** | _So che **è** vero._ (indicativo) · _Penso che **sia** vero._ (congiuntivo) |\n| **È un desiderio, un consiglio?** | condizionale: _**Vorrei** un tè. **Dovresti** dormire._ |\n| **Che legame c’è?** | conseguenza: _quindi, perciò_ · contrasto: _però, tuttavia, invece_ · causa: _perché, siccome_ · aggiunta: _inoltre_ |\n| **A chi o a che cosa si riferisce?** | pronomi, aggettivi e participi concordano: _Le chiavi? **Le** ho **perse**._ |\n**Il superlativo:** _altissimo_ (senza confronto) · _**il più** alto **della** classe_ (in un gruppo).\nAlla fine rileggi tutto il testo: ha senso?",
+  "ruleHelp": "**Lückentexte lösen:** Lies erst den ganzen Satz und frage dich dann:\n- **Wann?** jetzt, abgeschlossen, Hintergrund, noch davor oder Zukunft → die passende Zeit\n- **Tatsache oder Meinung?** _so che_ + indicativo, _penso che, temo che, spero che_ + congiuntivo\n- **Wunsch, Bitte, Rat?** → condizionale\n- **Welche Verbindung?** Folge (quindi, perciò), Gegensatz (però, tuttavia, invece), Grund (perché, siccome), Ergänzung (inoltre)\n- **Worauf bezieht sich das Wort?** Pronomen, Adjektive und Partizipien angleichen.\n**Superlativ:** _altissimo_ = sehr groß, _il più alto della classe_ = der Größte der Klasse.\nLies zum Schluss alles noch einmal: Ergibt es Sinn?"
  },
- "estimatedMinutes": 23,
+ "estimatedMinutes": 12,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
-   "text": "Cara [[g1]],\nho letto la proposta di pubblicare ogni mese una [[g2]] dei lettori più attivi della biblioteca scolastica. Capisco che l’idea nasca dal desiderio di incoraggiare la lettura. Temo però che il numero dei [[g3]] diventi una misura [[g4]] semplice. È possibile che uno studente legga lentamente perché il [[g5]] è difficile; un altro [[g6]] prendere molti volumi senza finirli.\nNon penso che una gara sia sempre [[g7]]. Chiedo soltanto che si chiarisca lo [[g8]]. Se vogliamo condividere scoperte, sarebbe [[g9]] che ciascuno [[g10]] un passaggio interessante. Se invece desideriamo [[g11]] i bisogni dei lettori, vorrei che la biblioteca ascoltasse anche chi non prende [[g12]] in prestito.\nMi auguro che nessuno si senta escluso perché legge in un’altra [[g13]] o usa un [[g14]] diverso. Sarebbe utile che gli [[g15]] [[g16]] come partecipare senza esporre [[g17]] [[g18]]. Non credo che tutti [[g19]] [[g20]] di vedere il proprio nome in una graduatoria.\nPropongo quindi un muro di consigli anonimi. Ogni lettore potrebbe [[g21]] un libro e spiegare a chi lo consiglierebbe. Spero che questa alternativa permetta di parlare [[g22]] letture senza ridurle a un punteggio.",
+   "text": "Cara [[g1]],\nho letto la proposta di pubblicare ogni mese una [[g2]] dei lettori più attivi della biblioteca scolastica. Capisco che l’idea nasca dal desiderio di incoraggiare la lettura. Temo però che il numero dei prestiti diventi una misura [[g4]] semplice. È possibile che uno studente legga lentamente perché il [[g5]] è difficile; un altro [[g6]] prendere molti volumi senza finirli.\nNon penso che una gara sia sempre negativa. Chiedo soltanto che si chiarisca lo [[g8]]. Se vogliamo condividere scoperte, sarebbe meglio che ciascuno [[g10]] un passaggio interessante. Se invece desideriamo [[g11]] i bisogni dei lettori, vorrei che la biblioteca ascoltasse anche chi non prende libri in prestito.\nMi auguro che nessuno si senta escluso perché legge in un’altra [[g13]] o usa un [[g14]] diverso. Sarebbe utile che gli [[g15]] [[g16]] come partecipare senza esporre informazioni personali. Non credo che tutti [[g19]] voglia di vedere il proprio nome in una graduatoria.\nPropongo quindi un muro di consigli anonimi. Ogni lettore potrebbe [[g21]] un libro e spiegare a chi lo consiglierebbe. Spero che questa alternativa permetta di parlare delle letture senza ridurle a un punteggio.",
    "gaps": [
     {
      "id": "g1",
@@ -59,12 +61,6 @@
      "id": "g2",
      "acceptedAnswers": [
       "classifica"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "prestiti"
      ]
     },
     {
@@ -86,21 +82,9 @@
      ]
     },
     {
-     "id": "g7",
-     "acceptedAnswers": [
-      "negativa"
-     ]
-    },
-    {
      "id": "g8",
      "acceptedAnswers": [
       "scopo"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "meglio"
      ]
     },
     {
@@ -113,12 +97,6 @@
      "id": "g11",
      "acceptedAnswers": [
       "conoscere"
-     ]
-    },
-    {
-     "id": "g12",
-     "acceptedAnswers": [
-      "libri"
      ]
     },
     {
@@ -146,39 +124,15 @@
      ]
     },
     {
-     "id": "g17",
-     "acceptedAnswers": [
-      "informazioni"
-     ]
-    },
-    {
-     "id": "g18",
-     "acceptedAnswers": [
-      "personali"
-     ]
-    },
-    {
      "id": "g19",
      "acceptedAnswers": [
       "abbiano"
      ]
     },
     {
-     "id": "g20",
-     "acceptedAnswers": [
-      "voglia"
-     ]
-    },
-    {
      "id": "g21",
      "acceptedAnswers": [
       "suggerire"
-     ]
-    },
-    {
-     "id": "g22",
-     "acceptedAnswers": [
-      "delle"
      ]
     }
    ],

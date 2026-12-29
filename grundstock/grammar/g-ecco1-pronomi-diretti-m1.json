@@ -52,7 +52,7 @@
    "explanation": "Il pronome va prima del verbo; con non: non lo trovo.",
    "explanationHelp": "Das Pronomen steht vor dem Verb; mit non: non lo trovo.",
    "type": "gap_fill",
-   "text": "– Il pane? – [[g1]] compro io.\n– E la mozzarella? – [[g2]] prende Marco.\n– I pomodori? – [[g3]] porto dal mercato.\n– E le uova? – [[g4]] ho già in frigo.\n– Il basilico? – Non [[g5]] trovo!\n– La frutta? – [[g6]] compriamo dopo.\n– E i biscotti? – [[g7]] mangiamo stasera!\n– Le banane? – Non [[g8]] voglio, grazie.",
+   "text": "– Il pane? – [[g1]] compro io.\n– E la mozzarella? – [[g2]] prende Marco.\n– I pomodori? – [[g3]] porto io dal mercato.\n– E le uova? – [[g4]] ho già in frigo.\n– Il basilico? – Non [[g5]] trovo!\n– La frutta? – [[g6]] compriamo dopo.\n– E i biscotti? – [[g7]] mangiamo stasera!\n– Le banane? – Non [[g8]] voglio, grazie.",
    "gaps": [
     {
      "id": "g1",

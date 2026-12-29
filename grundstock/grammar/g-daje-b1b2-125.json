@@ -39,20 +39,22 @@
   "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 9200
+  "order": 9200,
+  "rule": "**Quale pronome?** Guarda la preposizione: _vedo **Sara**_ → diretto; _scrivo **a Sara**_ → indiretto.\n| diretti (chi? che cosa?) | mi, ti, **lo / la**, ci, vi, **li / le** |\n| indiretti (a chi?) | mi, ti, **gli / le** (a lui / a lei), ci, vi, **gli** (a loro) |\n| ci / vi (formale) | luogo: _**Ci** vado._ · a + cosa: _**Ci** penso io._ |\n| ne | quantità: _**Ne** prendo due._ · di + cosa: _**Ne** parliamo._ |\n**Combinati** (indiretto + diretto o ne): mi, ti, ci, vi → **me lo, te la, ce li, ve ne**; gli / le → **glielo, gliela, gliene** (una parola).\n**Posizione:** prima del verbo (_**te lo** porto_), ma attaccato a infinito e imperativo con tu, noi, voi: _veder**lo**, spiega**glielo**, mandate**celo**_. Con il Lei: _**Me lo** dica!_ **Loro** (formale) sta dopo il verbo: _ho scritto **loro** una lettera_.\n**Participio:** con lo, la, li, le (e ne di quantità) concorda: _**le** ho vist**e**_, _gliel’ho mostrat**a**_, _**ne** ho comprat**i** due_.\n**Ripresa** (lingua parlata): _**Li** hai presi, **i libri**?_",
+  "ruleHelp": "**Welches Pronomen?** _vedere qualcuno_ → direkt (lo, la, li, le); _scrivere **a** qualcuno_ → indirekt (gli, le). Vorsicht bei _chiedere, telefonare, domandare_: im Italienischen mit **a**, also indirekt (_le telefono_ = ich rufe sie an).\n**ci / vi** (vi klingt gehoben) = dort, dorthin, daran; **ne** = davon, darüber.\n**Kombiniert:** erst indirekt, dann direkt. mi → **me** lo, ti → **te** la …; _gli_ und _le_ werden beide zu **glie-**: _glielo_ = es ihm / ihr / ihnen.\n**Stellung:** vor dem konjugierten Verb; angehängt an Infinitiv und Imperativ (tu, noi, voi): _mandamelo_. **loro** (formell für „ihnen“) steht nach dem Verb.\n**Partizip:** nach lo, la, li, le und mengenangebendem _ne_ wird es angeglichen: _le ho viste_.\nIn der gesprochenen Sprache nimmt das Pronomen ein Nomen oft vorweg: _Li hai presi, i libri?_"
  },
- "estimatedMinutes": 12,
+ "estimatedMinutes": 10,
  "questions": [
   {
    "id": "q1",
    "type": "gap_fill",
    "prompt": "Completa il testo con i pronomi adatti. Le indicazioni tra parentesi dicono la funzione e il referente.",
-   "text": "La nostra famiglia usava un gruppo di messaggi per organizzare pranzi e visite. All’inizio sembrava comodo, poi sono aumentate le fotografie e le battute. Mia zia cercava l’orario di un appuntamento e non riusciva a trovar[[g1]] (diretto: l’orario). Un giorno ha scritto: «Potete mandar[[g2]] (indiretto: a me) soltanto l’informazione che serve?».\nNessuno voleva escluder[[g3]] (diretto: la zia). Mio cugino ha proposto un secondo gruppo per gli avvisi pratici. [[g4]] (indiretto: a mio cugino) abbiamo risposto che forse bastava usare un titolo chiaro. La nonna ha spiegato che leggeva i messaggi una volta al giorno, non continuamente. [[g5]] (indiretto: alla nonna) abbiamo chiesto quale sistema preferisse e lei ha scelto una telefonata per gli accordi urgenti.\nDopo quella discussione abbiamo cambiato poche cose. Ogni avviso comincia con una data; le risposte importanti vengono ripetute in un messaggio conclusivo. Chi organizza qualcosa [[g6]] (diretto: qualcosa) comunica anche a chi non usa il gruppo. Le fotografie rimangono, ma prima di condividere immagini di altre persone chiediamo se sono d’accordo.\nIl sistema non funziona sempre. A volte qualcuno dimentica il titolo o risponde a una domanda vecchia. Tuttavia discutiamo meno, perché sappiamo che una mancata risposta non significa automaticamente disinteresse. Un gruppo digitale è utile quando tiene conto delle abitudini reali delle persone. Non deve obbligar[[g7]] (diretto: le persone) tutte a essere presenti nello stesso modo e nello stesso momento.",
+   "text": "La nostra famiglia usa un gruppo di messaggi per organizzare pranzi e visite. Ma arrivano troppe battute e troppe fotografie. Mio zio cerca le indicazioni per un appuntamento e non riesce a trovar[[g1]] (diretto: le indicazioni). Allora scrive: «Potete mandar[[g2]] (indiretto: a me) soltanto l’informazione che serve?».\nNessuno vuole escluder[[g3]] (diretto: lo zio). Mia cugina propone un secondo gruppo per gli avvisi pratici. [[g4]] (indiretto: a mia cugina) rispondiamo che forse basta un titolo chiaro. Il nonno legge i messaggi soltanto una volta al giorno. [[g5]] (indiretto: al nonno) chiediamo che cosa preferisce: per gli accordi urgenti sceglie una telefonata.\nDa quel giorno ogni avviso comincia con una data. Se qualcuno organizza una festa, [[g6]] (diretto: la festa) comunica anche a chi non usa il gruppo. E prima di condividere una foto di altre persone, chiediamo sempre il permesso.\nUn gruppo digitale è utile quando rispetta le abitudini dei familiari. Non deve obbligar[[g7]] (diretto: i familiari) a essere sempre presenti.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "lo"
+      "le"
      ]
     },
     {
@@ -64,35 +66,37 @@
     {
      "id": "g3",
      "acceptedAnswers": [
-      "la"
+      "lo"
      ]
     },
     {
      "id": "g4",
      "acceptedAnswers": [
-      "Gli"
+      "Le"
      ]
     },
     {
      "id": "g5",
      "acceptedAnswers": [
-      "Le"
+      "Gli"
      ]
     },
     {
      "id": "g6",
      "acceptedAnswers": [
-      "lo"
+      "la"
      ]
     },
     {
      "id": "g7",
      "acceptedAnswers": [
-      "le"
+      "li"
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text mit den passenden Pronomen. Die Angaben in Klammern nennen die Funktion und das Bezugswort."
+   "promptHelp": "Ergänze den Text mit den passenden Pronomen. Die Angaben in Klammern nennen die Funktion und das Bezugswort.",
+   "explanation": "Diretti: «trovarle» (le indicazioni), «escluderlo» (lo zio), «la comunica» (la festa), «obbligarli» (i familiari: obbligare qualcuno). Indiretti: «mandarmi», «Le rispondiamo» (a mia cugina), «Gli chiediamo» (al nonno): si dice rispondere a, chiedere a. Con l’infinito il pronome si attacca al verbo.",
+   "explanationHelp": "Direkt: trovarle, escluderlo, la comunica, obbligarli (obbligare qualcuno). Indirekt: mandarmi, Le rispondiamo, Gli chiediamo, denn es heißt rispondere a, chiedere a. An den Infinitiv wird das Pronomen angehängt."
   }
  ]
 }

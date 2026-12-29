@@ -50,7 +50,7 @@
    "prompt": "Dai un consiglio con dovresti / dovreste.",
    "promptHelp": "Gib einen Rat mit dovresti / dovreste.",
    "type": "gap_fill",
-   "text": "Sei stanco? (dormire, tu) [[g1]] di più.\nAvete fame? (mangiare, voi) [[g2]] qualcosa.\nHai mal di testa? (bere, tu) [[g3]] più acqua.\nHai un brutto voto? (studiare, tu) [[g4]] un po’ di più.\nAvete freddo? (mettere, voi) [[g5]] la giacca.\nSei sempre al telefono? (uscire, tu) [[g6]] con gli amici.\nArrivate sempre tardi? (partire, voi) [[g7]] prima.\nNon capisci? (chiedere, tu) [[g8]] alla prof.",
+   "text": "Sei stanco? (dormire, tu) [[g1]] di più.\nAvete fame? (mangiare, voi) [[g2]] qualcosa.\nHai mal di testa? (bere, tu) [[g3]] più acqua.\nHai un brutto voto? (studiare, tu) [[g4]] un po’ di più.\nAvete freddo? (mettersi, voi) [[g5]] la giacca.\nSei sempre al telefono? (uscire, tu) [[g6]] con gli amici.\nArrivate sempre tardi? (partire, voi) [[g7]] prima.\nNon capisci? (chiedere, tu) [[g8]] alla prof.",
    "gaps": [
     {
      "id": "g1",
@@ -79,7 +79,8 @@
     {
      "id": "g5",
      "acceptedAnswers": [
-      "Dovreste mettere"
+      "Dovreste mettervi",
+      "Vi dovreste mettere"
      ]
     },
     {

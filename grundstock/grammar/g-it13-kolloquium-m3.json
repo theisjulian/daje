@@ -31,7 +31,7 @@
    }
   }
  ],
- "estimatedMinutes": 4,
+ "estimatedMinutes": 40,
  "catalog": {
   "origin": "textbook",
   "textbook": {
@@ -71,8 +71,8 @@
   },
   {
    "id": "q2",
-   "prompt": "La commissione vi chiede: «Avete parlato di Venezia. Che cosa è più importante: proteggere i monumenti o permettere a tutti di visitarli?» Preparate una risposta di quattro o cinque frasi.",
-   "promptHelp": "Der Ausschuss fragt: „Ihr habt Venedig erwähnt. Was ist wichtiger: die Denkmäler schützen oder allen den Besuch ermöglichen?“ Bereitet eine Antwort aus vier oder fünf Sätzen vor (auf Italienisch).",
+   "prompt": "La commissione vi chiede: «Città come Venezia sono visitate da moltissimi turisti. Che cosa è più importante: proteggere i monumenti o permettere a tutti di visitarli?» Preparate una risposta di quattro o cinque frasi.",
+   "promptHelp": "Der Ausschuss fragt: „Städte wie Venedig werden von sehr vielen Touristen besucht. Was ist wichtiger: die Denkmäler schützen oder allen den Besuch ermöglichen?“ Bereitet eine Antwort aus vier oder fünf Sätzen vor (auf Italienisch).",
    "explanation": "Controlla: (1) **Contenuto:** posizione chiara, argomento collegato al materiale («future generazioni»), proposte concrete. (2) **Lingua del dialogo:** Secondo me… ma…, Questo non significa…, futuro e periodo ipotetico (Se si rovina, nessuno potrà…), connettivi (per esempio, in questo modo).",
    "explanationHelp": "Prüft selbst: (1) **Inhalt:** klare Position, Argument mit Bezug zum Material („future generazioni“), konkrete Vorschläge. (2) **Gesprächssprache:** Secondo me… ma…, Questo non significa…, Futur und Bedingungssatz (Se si rovina, nessuno potrà…), Konnektoren (per esempio, in questo modo).",
    "type": "open_answer",

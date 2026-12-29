@@ -1,0 +1,130 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje1-pronuncia-s1",
+ "title": "Trova gli errori",
+ "language": "it",
+ "level": "A1",
+ "description": "Ciao, chiave, gnocchi: come si pronuncia? · Trova gli errori · livello difficile.",
+ "topics": [
+  "Ciao, chiave, gnocchi: come si pronuncia?",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Primo anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 12,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 8,
+  "foreignLanguageNo": 3,
+  "cefr": "A1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 8 · Aussprache: Palatale, Vokale (offen/geschlossen), Laute (stimmhaft/stimmlos), Doppelkonsonanten, Wortakzent"
+ },
+ "grammar": {
+  "topic": "daje1-pronuncia",
+  "topicTitle": "Ciao, chiave, gnocchi: come si pronuncia?",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 25,
+  "rule": "| si scrive | si pronuncia | esempi |\n| **ca, co, cu · che, chi** | k | _casa, anche_ |\n| **ce, ci · cia, cio, ciu** | tsch | _cena, ciao_ |\n| **ga, go, gu · ghe, ghi** | g | _gatto, righe_ |\n| **ge, gi · gia, gio, giu** | dsch | _gelato, giusto_ |\n| **sce, sci** | sch | _uscita_ |\n| **sca, sco, scu · sche, schi** | sk | _scuola, maschera_ |\n| **gn** | nj, un suono solo | _signora_ |\n| **gli** | lj, molto morbido | _figlio_ |\n- La **h** non si sente. Dopo **c** e **g** serve per il suono **duro**: _chilo_ (k), _righe_ (g).\n- **Consonante doppia** = suono più **lungo**. Cambia il significato: _caro_ (dt. „lieb, teuer“) – _carro_ (dt. „Wagen“).\n- **Accento**: di solito sulla **penultima** sillaba (_ra-**gaz**-zo_), a volte sulla **terzultima** (_**nu**-me-ro_). Se è sull’**ultima**, si scrive: _co**sì**, virt**ù**_.\n- Alla fine della parola **è** è aperta (_tè_), **é** è chiusa (_perché_).",
+  "ruleHelp": "**c** und **g** klingen vor **a, o, u** hart (k, g), vor **e, i** weich: ce/ci = „tsch“ wie in „Tschüss“, ge/gi = „dsch“ wie in „Dschungel“. Ein **h** macht den Laut wieder **hart**: _chilo_ spricht man „kilo“ (nicht wie deutsches „ch“!). Das **i** in cia, cio, ciu, gia, gio, giu hört man meistens nicht: _ciao, giusto_.\n**sce/sci** = deutsches „sch“; **sche/schi** = „sk“ (nicht „sch“!). **gn** klingt wie in „Champagner“, **gli** wie ein weiches „lj“.\n**Doppelkonsonanten** hält man hörbar länger, der Vokal davor ist kurz. Im Deutschen zeigt die Doppelschreibung nur den kurzen Vokal, im Italienischen spricht man den Konsonanten wirklich lang.\n**Wortakzent**: meist auf der vorletzten, manchmal auf der drittletzten Silbe. Liegt er auf der **letzten**, schreibt man ein Akzentzeichen: _così, virtù_. **è** = offenes e (wie in „Bett“), **é** = geschlossenes e (wie in „See“)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "In ogni frase una parola è scritta male. Correggila.",
+   "promptHelp": "In jedem Satz ist ein Wort falsch geschrieben. Korrigiere es.",
+   "explanation": "Accento: città; caffè con la e aperta. Doppie: nonno, palla, cappello. Suono g duro → gh: funghi. Suono sch → sce: pesce (le pesche sono frutta!). Nella parola bagno c’è gn.",
+   "explanationHelp": "Akzent: città; caffè mit offenem e (è). Doppelkonsonanten: nonno, palla, cappello. Harter g-Laut → gh: funghi. sch-Laut → sce: pesce (le pesche sind Pfirsiche!).",
+   "type": "error_correction",
+   "text": "Sabato vado in [[g1]] con mia sorella.\nIl padre di mia madre è mio [[g2]].\nGiochiamo a calcio con una [[g3]] nuova.\nC’è molto sole: metti il [[g4]]!\nA colazione mio padre beve un [[g5]].\nPaolo e Leo sono i miei [[g6]].\nMi piacciono le tagliatelle con i [[g7]].\nIl [[g8]] nuota nel mare.\nDov’è il [[g9]], per favore?",
+   "errors": [
+    {
+     "id": "g1",
+     "wrong": "citta",
+     "acceptedAnswers": [
+      "città"
+     ]
+    },
+    {
+     "id": "g2",
+     "wrong": "nono",
+     "acceptedAnswers": [
+      "nonno"
+     ]
+    },
+    {
+     "id": "g3",
+     "wrong": "pala",
+     "acceptedAnswers": [
+      "palla"
+     ]
+    },
+    {
+     "id": "g4",
+     "wrong": "capello",
+     "acceptedAnswers": [
+      "cappello"
+     ]
+    },
+    {
+     "id": "g5",
+     "wrong": "caffé",
+     "acceptedAnswers": [
+      "caffè"
+     ]
+    },
+    {
+     "id": "g6",
+     "wrong": "amichi",
+     "acceptedAnswers": [
+      "amici"
+     ]
+    },
+    {
+     "id": "g7",
+     "wrong": "fungi",
+     "acceptedAnswers": [
+      "funghi"
+     ]
+    },
+    {
+     "id": "g8",
+     "wrong": "pesche",
+     "acceptedAnswers": [
+      "pesce"
+     ]
+    },
+    {
+     "id": "g9",
+     "wrong": "banio",
+     "acceptedAnswers": [
+      "bagno"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Scrivi una piccola storia (4–6 frasi) con almeno sei di queste parole: chiave, chiesa, gnocchi, famiglia, sciarpa, giacca, zucchero, montagna, orologio, spaghetti. Poi leggi la storia a voce alta!",
+   "promptHelp": "Schreibe eine kleine Geschichte (4–6 Sätze) mit mindestens sechs dieser Wörter. Lies sie dann laut vor und achte auf die Aussprache!",
+   "type": "open_answer",
+   "modelAnswer": "La famiglia di Chiara abita in montagna. La domenica la mamma prepara gli gnocchi e il papà cucina gli spaghetti. Chiara mette la giacca e la sciarpa e va in chiesa. Poi torna a casa, ma non trova la chiave! Allora guarda l’orologio e aspetta davanti alla porta.",
+   "lines": 6
+  }
+ ]
+}

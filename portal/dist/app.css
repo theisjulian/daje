@@ -19325,3 +19325,152 @@ html:not(.is-beamer)[data-skin] .lesson-page .mt.is-streifen .mt-slot > .ix-chip
 #main .po-g + .po-g { border-top: 1px solid var(--hairline); }
 @media (max-width: 699px) { .lesson-page .checkbar .ex-wz > span:last-child { letter-spacing: -0.02em; } #main .checkbar .ex-wz[data-ex-blatt='regel'] { padding-inline: 7px; } }
 @media (max-width: 699px) { :root[data-skin]:not([data-skin='daje']) #main .result-banner:not(.is-klein) .retry-row { display: grid; justify-items: stretch; width: 100%; } :root[data-skin]:not([data-skin='daje']) #main .result-banner:not(.is-klein) .retry-row > .button { width: 100%; max-width: none; } }
+/* ===== Build 56 · Grammatik als Weg: Lernjahr, Etappen, Lehrplan (lehrplan.js) ===== */
+#main .gr-weg > .page-head { margin-bottom: 12px; }
+#main .gr-weg .gr-hero { justify-content: flex-end; min-height: 132px; margin: 12px 0 0; padding: 16px 18px; max-width: none; }
+#main .gr-weg .gr-hero .lj-name { font-size: clamp(27px, 4.6vw, 38px); }
+#main .gr-weg .gr-hero .lj-text { margin-top: 0; }
+#main .gr-weg .gr-hero .lj-stand { margin-top: 12px; }
+#main .gr-weg .ws-seg.gr-band { margin: 0; }
+.gr-weg .gr-leiste { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; }
+#main .gr-weg .gr-leiste .ws-seg { margin: 0; flex: none; display: flex; }
+#main .gr-weg .gr-leiste .searchbox { margin: 0; flex: 1; min-width: 0; }
+#main .gr-weg .gr-filter { margin: 12px 0 0; }
+.et-liste { position: relative; display: grid; gap: 12px; margin-top: 16px; }
+/* der Weg: eine feine Linie verbindet die Nummern (nur in den Zwischenräumen, damit sie nie durch Glasflächen scheint) */
+.et + .et:not(.is-suche)::before { content: ''; position: absolute; left: 37px; top: -13px; width: 2px; height: 12px; background: color-mix(in srgb, var(--et-a) 40%, transparent); }
+.gr-weg { --et-a: #c43458; --et-b: linear-gradient(150deg, #a3225f, #e2475f); }
+.gr-weg[data-band='2'] { --et-a: #0f8f94; --et-b: linear-gradient(150deg, #0b5575, #0f8f94); }
+.gr-weg[data-band='3'] { --et-a: #6a45dc; --et-b: linear-gradient(150deg, #3a2399, #6a45dc); }
+.gr-weg:is([data-band='4'], [data-band='5']) { --et-a: #b0660f; --et-b: linear-gradient(150deg, #7c3d10, #b0660f); }
+.et { position: relative; min-width: 0; border-radius: 22px; background: var(--glass-solid); border: 0.5px solid var(--hairline); box-shadow: var(--lift); scroll-margin-top: 76px; }
+.et > summary { display: flex; align-items: center; gap: 14px; min-height: 68px; box-sizing: border-box; padding: 12px 46px 12px 18px; border-radius: inherit; cursor: pointer; list-style: none; position: relative; -webkit-tap-highlight-color: transparent; }
+.et > summary::-webkit-details-marker { display: none; }
+.et > summary::after { content: ''; position: absolute; right: 21px; top: 50%; width: 9px; height: 9px; border: solid var(--label-3); border-width: 2px 2px 0 0; transform: translateY(-68%) rotate(135deg); transition: transform 0.2s ease; }
+.et[open] > summary::after { transform: translateY(-24%) rotate(-45deg); }
+.et .lj-nr { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-size: 18px; font-weight: 700; color: #fff; background: var(--et-b); }
+.et .lj-nr.is-plus { color: var(--et-a); background: color-mix(in srgb, var(--et-a) 13%, var(--glass-solid)); font-weight: 600; font-size: 21px; }
+.et-kopf { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.et-kopf b { font-family: var(--display); font-size: 19px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.22; text-wrap: balance; hyphens: manual; }
+.et-kopf small { font-size: 13.5px; line-height: 1.35; color: var(--label-2); }
+.et.is-fertig .et-kopf small { color: #1e7a4f; font-weight: 600; }
+.et-inhalt { padding: 0 0 8px; }
+.et-info { margin: 0; padding: 0 20px 14px; font-size: 15px; line-height: 1.45; color: var(--label-2); max-width: 68ch; text-wrap: pretty; }
+.et-themen { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 0.5px solid var(--hairline); padding-top: 4px; }
+.et-zeile { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; box-sizing: border-box; padding: 9px 40px 9px 20px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 14px; }
+.et-zeile::after { content: ''; position: absolute; right: 21px; top: 50%; width: 7px; height: 7px; border: solid var(--label-3); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+@media (hover: hover) { .et-zeile:hover { background: color-mix(in srgb, var(--et-a) 7%, transparent); } }
+.et-zeile:active { background: color-mix(in srgb, var(--et-a) 11%, transparent); }
+.et-t { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.et-t b { font-size: 16px; font-weight: 600; line-height: 1.32; text-wrap: pretty; overflow-wrap: break-word; }
+.et-t small { font-size: 13px; line-height: 1.4; color: var(--label-2); }
+.et-ring { flex: none; position: relative; width: 24px; height: 24px; margin: 0 8px; border-radius: 50%; background: conic-gradient(var(--et-a) calc(var(--p) * 1%), color-mix(in srgb, var(--label) 20%, transparent) 0); -webkit-mask: radial-gradient(circle, transparent 8.5px, #000 9px); mask: radial-gradient(circle, transparent 8.5px, #000 9px); }
+.et-ring.is-voll { background: #2a8a5b; -webkit-mask: none; mask: none; }
+.et-ring.is-voll::after { content: ''; position: absolute; left: 8.5px; top: 5px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(42deg); }
+.et-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--et-a); background: color-mix(in srgb, var(--et-a) 11%, transparent); }
+.et-ico svg { width: 21px; height: 21px; }
+/* Lehrplan: links der Punkt, rechts die Übungen dazu; auf dem Handy untereinander */
+.et-punkte { list-style: none; margin: 0; padding: 0; }
+.et-punkte > li { padding: 14px 0 6px; border-top: 0.5px solid var(--hairline); }
+.et-punkt { margin: 0; padding: 0 20px 4px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--label-2); text-wrap: pretty; }
+.et-punkte .et-zeile { min-height: 48px; padding-block: 7px; }
+.et-ohne { margin: 0; padding: 6px 20px 10px; font-size: 14.5px; line-height: 1.4; color: var(--label-2); }
+.lp-fuss { margin: 22px 0 0; padding: 20px; border-radius: 22px; background: color-mix(in srgb, var(--et-a) 7%, var(--glass-solid)); border: 0.5px solid var(--hairline); }
+.lp-fuss h2 { margin: 0 0 6px; font-size: 19px; }
+.lp-fuss p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; max-width: 70ch; }
+.lp-fuss p.small { font-size: 13px; color: var(--label-2); }
+.lp-fuss .button { margin-top: 4px; }
+#main .gr-tr-kopf { margin: 34px 0 12px; font-size: 21px; }
+.et-suchkopf { margin: 0; padding: 16px 20px 12px; font-size: 17px; }
+/* Themenseite: Bezug zum Lehrplan */
+.gr-lp { margin: 12px 0 0; }
+.gr-stufe-zeile + .gr-lp { margin-top: 14px; }
+:root[data-skin='glas'][data-theme='dark'] #main :is(.ws-seg button[aria-selected='true']) { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.lp-marke { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; max-width: 100%; box-sizing: border-box; min-height: 44px; align-content: center; padding: 8px 16px; border: 0.5px solid var(--hairline); border-radius: 16px; background: var(--glass-solid); color: var(--label); font: inherit; font-size: 14.5px; line-height: 1.35; text-align: left; cursor: pointer; }
+.lp-marke small { font-size: 12.5px; font-weight: 650; color: var(--blue); white-space: nowrap; }
+@media (min-width: 620px) {
+  /* breiter Kopf: das Bild steht rechts in natürlicher Größe und läuft links weich aus */
+  #main .gr-weg .gr-hero::before { background: linear-gradient(90deg, var(--lj-c) 0%, color-mix(in srgb, var(--lj-c) 60%, transparent) 34%, transparent 62%); }
+  .gr-weg .gr-hero .lj-bild { width: 400px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 46%); mask-image: linear-gradient(90deg, transparent, #000 46%); }
+}
+@media (min-width: 760px) {
+  #main .gr-weg .gr-hero { min-height: 168px; padding: 22px 24px; }
+  .gr-weg .gr-leiste { margin-top: 18px; }
+  #main .gr-weg .gr-leiste .ws-seg > button { min-width: 116px; }
+  .et-themen { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 6px 10px 2px; gap: 0 10px; }
+  .et-themen > .et-zeile { padding-left: 10px; }
+  .et-themen > .et-zeile::after { right: 16px; }
+  .et-punkte { padding: 0 24px; }
+  .et-punkte > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; padding: 6px 0; }
+  .et-punkt { padding: 13px 0 10px; font-size: 15px; color: var(--label); }
+  .et-ohne { padding: 13px 10px; }
+  .et-punkte .et-zeile { padding-left: 10px; }
+  .et-info { padding-inline: 24px; }
+}
+@media (max-width: 430px) {
+  :root:not([data-textsize='gross'], [data-textsize='sehrgross']) .et-kopf b { font-size: 18px; }
+  #main .gr-weg .gr-hero .lj-bar { flex-basis: 110px; }
+  #main .gr-weg .gr-hero .lj-pz { white-space: nowrap; }
+}
+@media (max-width: 759px) {
+  .gr-weg .gr-leiste { flex-wrap: wrap; }
+  #main .gr-weg .gr-leiste .ws-seg { flex: 1 1 100%; }
+  #main .gr-weg .gr-leiste .ws-seg > button { flex: 1; }
+  #main .gr-weg .gr-leiste .searchbox { flex: 1 1 100%; }
+  /* am Handy sucht die Lupe oben in allem, auch in den Themen */
+  #main .gr-weg .gr-leiste:not(.mit-suche):has(.gr-sicht) .searchbox { display: none; }
+  #main .gr-weg > .page-head { margin-bottom: 4px; padding-bottom: 0; }
+}
+:root[data-theme='dark'] .gr-weg { --et-a: #ff7d9a; }
+:root[data-theme='dark'] .gr-weg[data-band='2'] { --et-a: #4fd0c4; }
+:root[data-theme='dark'] .gr-weg[data-band='3'] { --et-a: #b39bff; }
+:root[data-theme='dark'] .gr-weg:is([data-band='4'], [data-band='5']) { --et-a: #ffbe6b; }
+:root[data-theme='dark'] .et.is-fertig .et-kopf small { color: #7fdcae; }
+@media (prefers-reduced-motion: reduce) { .et > summary::after { transition: none; } }
+/* Hilfe → Quellen: Weg zur Lehrplanansicht */
+.qv-plan { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; padding: 18px 20px; border-radius: 22px; margin: 12px 0 0; }
+.qv-plan h2 { margin: 0 0 4px; font-size: 19px; }
+.qv-plan p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--label-2); }
+.qv-plan > div { flex: 1 1 260px; }
+
+/* ---------- Build 58 · Themenseite: ein Weg aus nummerierten Schritten ---------- */
+.gr-ez { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+#main .gr-ez .eyebrow { margin: 0; }
+.gr-ez + h1 { margin-top: 8px; }
+/* Merkkasten: jede Zeile der Regel ist ein eigener Absatz; Luft dazwischen nur auf der Themenseite */
+.rule-body p:has(+ p.rl) { margin-bottom: 0 !important; }
+.rule-body p.rl { margin-top: 0 !important; }
+.gr-page .rule-body p.rl { padding-top: 9px; }
+.gr-nr { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--label-2); background: color-mix(in srgb, var(--label) 7%, transparent); }
+.gr-ex.is-done .gr-nr { background: #1e7a4f; }
+.gr-ex.is-done .gr-nr::before { content: ''; width: 13px; height: 7px; margin-top: -4px; border: solid #fff; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+:root[data-theme='dark'] .gr-ex.is-done .gr-nr { background: #2f9e6b; }
+@media (max-width: 599px) {
+  #main .gr-page .gr-ex.hat-nr { flex-wrap: nowrap; padding: 12px 12px 12px 14px; }
+  #main .gr-page .gr-ex.hat-nr .gr-ex-text { flex: 1 1 0; min-width: 0; }
+  #main .gr-page .gr-ex.hat-nr .gr-ex-actions { flex: none; }
+  #main .gr-page .gr-ex.hat-nr .gr-st { display: block; }
+  #main .gr-page .gr-ex.hat-nr .gr-pkt { display: none; }
+  #main .gr-page .gr-ex.hat-nr .button { padding: 0 14px; min-height: 44px; font-size: 15px; }
+}
+/* sehr große Schrift: Knopf unter den Titel, damit Wörter ganz bleiben */
+@media (max-width: 599px) { :root[data-textsize='sehrgross'] #main .gr-page .gr-ex.hat-nr { flex-wrap: wrap; } :root[data-textsize='sehrgross'] #main .gr-page .gr-ex.hat-nr .gr-ex-text { flex-basis: 200px; } }
+@media (min-width: 600px) {
+  #main .gr-page .gr-ex.hat-nr { flex-wrap: nowrap; }
+  #main .gr-page .gr-ex.hat-nr .gr-ex-text { flex: 1 1 0; min-width: 0; }
+  #main .gr-page .gr-ex.hat-nr .gr-ex-actions { flex: none; }
+}
+#main .gr-kern-kopf + .gr-list { margin-top: 12px; }
+/* Übersicht: ein ruhiger, enger Rhythmus, damit am Handy das erste Kapitel ohne Rollen zu sehen ist */
+#main .gr-weg { row-gap: 0; }
+#main .gr-weg > * { margin-top: 0; margin-bottom: 0; }
+#main .gr-weg > :not(.page-head) { margin-top: 16px; }
+#main .gr-weg > .et-liste { margin-top: 18px; }
+#main .gr-weg > .lp-fuss { margin-top: 28px; }
+#main .gr-weg > .gr-tr-kopf { margin-top: 40px; }
+#main .gr-weg > .gr-trainers { margin-top: 14px; }
+#main .gr-page .gr-ex.hat-nr .gr-st { white-space: nowrap; }
+#main .gr-weg > .gr-band.gr-band { margin-top: 14px; }
+
+/* Build 59 · Ortsmarke einer Übung bleibt einzeilig */
+#main .lesson-head .lesson-chips > .chip-plain.chip-ort { display: inline-block; padding-block: 0; line-height: 26px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

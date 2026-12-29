@@ -50,7 +50,7 @@
    "prompt": "Presenta la tua famiglia (6 frasi). Attenzione a mio/mia con e senza articolo.",
    "promptHelp": "Stell deine Familie vor (6 Sätze). Achte auf mio/mia mit und ohne Artikel.",
    "type": "open_answer",
-   "modelAnswer": "La mia famiglia non è grande. Mia madre si chiama Sabine e mio padre Thomas. Ho un fratello. Mio fratello ha dieci anni. I miei nonni abitano a Monaco.",
+   "modelAnswer": "La mia famiglia non è grande. Mia madre si chiama Sabine e mio padre Thomas. Ho un fratello. Mio fratello ha dieci anni. I miei nonni abitano a Monaco. Mio nonno racconta sempre storie divertenti.",
    "lines": 6
   },
   {

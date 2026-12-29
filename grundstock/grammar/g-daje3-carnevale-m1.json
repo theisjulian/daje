@@ -1,0 +1,240 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-carnevale-m1",
+ "title": "La fine e il ritorno",
+ "language": "it",
+ "level": "B1",
+ "description": "Il Carnevale di Venezia · La fine e il ritorno · livello medio.",
+ "topics": [
+  "Il Carnevale di Venezia",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Voce „Carnevale di Venezia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. September 2026, Version 152553941: https://it.wikipedia.org/w/index.php?title=Carnevale_di_Venezia&oldid=152553941, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Carnevale_di_Venezia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Lesetext: Auswahl aus „Il Carnevale antico“, „Gli eccessi e le limitazioni“ und „Il Carnevale oggi“; Lückentext: Abschnitte „Il Volo dell’Angelo“; stark gekürzt, einfachere Sätze im imperfetto und passato prossimo. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "url": "https://it.wikipedia.org/w/index.php?title=Carnevale_di_Venezia&oldid=152553941",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://it.wikipedia.org/w/index.php?title=Carnevale_di_Venezia&oldid=152553941",
+    "author": "Wikipedia-Autorinnen und -Autoren (Versionsgeschichte)",
+    "title": "Carnevale di Venezia",
+    "site": "Wikipedia (it.wikipedia.org)",
+    "date": "2026-09-21"
+   }
+  }
+ ],
+ "estimatedMinutes": 14,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "carnevale"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Feste (Karneval in Venedig: Tradition, Tourismus, Kommerzialisierung); Vergangenheitstempora"
+ },
+ "grammar": {
+  "topic": "daje3-carnevale",
+  "topicTitle": "Il Carnevale di Venezia",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 71,
+  "rule": "**Raccontare una tradizione**\n| **imperfetto**: situazioni e abitudini del passato | Una volta la festa **finiva** dopo molte settimane. Ogni sera la gente **ballava**. |\n| **passato prossimo**: fatti precisi, cambiamenti | Nel 1999 una vecchia festa **è tornata** nel programma. |\n| **mentre** + imperfetto | **Mentre** la musica **suonava**, è cominciato lo spettacolo. |\n**Discutere vantaggi e problemi:** _**da un lato** …, **dall’altro** … · **è vero che** …, **ma** … · **per questo** … · **secondo me** …_\nParole utili: **la maschera** (Maske), **il costume** (Kostüm), **il giovedì grasso** (Donnerstag vor Aschermittwoch), **il martedì grasso** (Faschingsdienstag), **il Mercoledì delle Ceneri** (Aschermittwoch).",
+  "ruleHelp": "**Von einer Tradition erzählen:** **imperfetto** für Zustände und Gewohnheiten von früher (_Ogni sera la gente ballava_), **passato prossimo** für einzelne Ereignisse und Veränderungen (_Nel 1999 una vecchia festa è tornata_). Nach **mentre** (während) steht das imperfetto.\n**Vorteile und Probleme diskutieren:** _da un lato …, dall’altro …_ (einerseits …, andererseits …), _è vero che …, ma …_ (zwar …, aber …), _per questo_ (deshalb), _secondo me_ (meiner Meinung nach).\nWichtige Wörter: _il giovedì grasso_ (Donnerstag vor Aschermittwoch), _il martedì grasso_ (Faschingsdienstag), _il Mercoledì delle Ceneri_ (Aschermittwoch)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Perché dopo il 1797 le maschere in strada sono state vietate?",
+   "evidence": "Per paura di ribellioni e disordini le maschere in strada sono state vietate",
+   "promptHelp": "Warum wurden die Masken auf der Straße nach 1797 verboten?",
+   "explanation": "Con la fine della Repubblica sono arrivati i francesi e poi gli austriaci, che temevano proteste.",
+   "explanationHelp": "Nach dem Ende der Republik kamen erst die Franzosen, dann die Österreicher. Man fürchtete Unruhen.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Perché la festa costava troppo."
+    },
+    {
+     "id": "o2",
+     "text": "Perché si temevano proteste e disordini."
+    },
+    {
+     "id": "o3",
+     "text": "Perché i veneziani non volevano più festeggiare."
+    }
+   ],
+   "correctOptionId": "o2"
+  },
+  {
+   "id": "q2",
+   "prompt": "Dopo il 1797 non si festeggiava più il Carnevale in nessun posto della laguna.",
+   "evidence": "Solo sulle isole più grandi della laguna, come Burano e Murano, la gente ha continuato a festeggiare",
+   "promptHelp": "Richtig oder falsch? Nach 1797 wurde nirgends in der Lagune mehr Karneval gefeiert.",
+   "explanation": "Falso. A Burano e a Murano la festa è continuata.",
+   "explanationHelp": "Falsch. Auf Burano und Murano ging das Fest weiter.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q3",
+   "prompt": "Chi ha avuto l’idea di riportare il Carnevale a Venezia?",
+   "evidence": "L’iniziativa è partita da alcune associazioni di cittadini",
+   "promptHelp": "Von wem ging die Idee aus, den Karneval nach Venedig zurückzuholen?",
+   "explanation": "Il Comune, il teatro, la Biennale e gli enti turistici hanno aiutato, ma l’iniziativa era dei cittadini.",
+   "explanationHelp": "Stadt, Theater, Biennale und Fremdenverkehrsämter halfen, die Initiative kam aber von Bürgervereinen.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Alcune associazioni di cittadini."
+    },
+    {
+     "id": "o2",
+     "text": "Un’agenzia di viaggi straniera."
+    },
+    {
+     "id": "o3",
+     "text": "Un gruppo di attori francesi."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q4",
+   "prompt": "Che differenza c’era tra il Carnevale antico e quello nuovo?",
+   "evidence": "Il programma ufficiale durava solo undici giorni",
+   "promptHelp": "Was unterschied den alten vom neuen Karneval?",
+   "explanation": "Una volta la festa durava molte settimane, il nuovo programma è più breve ma ricco di eventi.",
+   "explanationHelp": "Früher dauerte das Fest viele Wochen, das neue Programm ist kürzer, aber voller Veranstaltungen.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Quello nuovo era solo per i veneziani."
+    },
+    {
+     "id": "o2",
+     "text": "Quello nuovo non aveva balli in maschera."
+    },
+    {
+     "id": "o3",
+     "text": "Quello nuovo era più breve, con un programma ufficiale."
+    }
+   ],
+   "correctOptionId": "o3"
+  },
+  {
+   "id": "q5",
+   "prompt": "Il Volo dell’Angelo: scegli l’imperfetto o il passato prossimo.",
+   "promptHelp": "Der Engelsflug: Wähle imperfetto oder passato prossimo.",
+   "explanation": "Fatti precisi → passato prossimo (è salito, è diventato, è caduto). Abitudini e situazioni → imperfetto (ogni anno … scendeva, dava). Dopo «mentre» c’è l’imperfetto (gridava).",
+   "explanationHelp": "Einzelne Ereignisse → passato prossimo; Gewohnheiten und Zustände → imperfetto. Nach „mentre“ steht das imperfetto.",
+   "type": "gap_choice",
+   "text": "Un giorno di Carnevale, verso la metà del Cinquecento, un giovane acrobata turco [[g1]] su una lunga corda fino in cima al campanile di San Marco, mentre sotto la folla [[g2]]. Subito dopo l’acrobata [[g3]] fino al Palazzo Ducale e ha salutato il Doge.\nLo spettacolo ha avuto molto successo e in poco tempo [[g4]] una cerimonia ufficiale. Ogni anno, di solito il giovedì grasso, un acrobata [[g5]] dal campanile e alla fine il Doge gli [[g6]] sempre un regalo o dei soldi. Più tardi gli acrobati [[g7]] spesso delle ali: per questo si parlava di «Volo dell’Angelo».\nNel 1759, però, un acrobata [[g8]] tra la folla. Probabilmente per questo motivo il volo con una persona [[g9]]. Al posto dell’acrobata c’era una grande colomba di legno.\nNel 2001 il Volo dell’Angelo con una persona [[g10]] nel programma del Carnevale.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "saliva",
+      "è salito"
+     ],
+     "answer": "è salito"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "gridava",
+      "ha gridato"
+     ],
+     "answer": "gridava"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "è sceso",
+      "scendeva"
+     ],
+     "answer": "è sceso"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "diventava",
+      "è diventato"
+     ],
+     "answer": "è diventato"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "è sceso",
+      "scendeva"
+     ],
+     "answer": "scendeva"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "dava",
+      "ha dato"
+     ],
+     "answer": "dava"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "hanno avuto",
+      "avevano"
+     ],
+     "answer": "avevano"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "è caduto",
+      "cadeva"
+     ],
+     "answer": "è caduto"
+    },
+    {
+     "id": "g9",
+     "options": [
+      "veniva vietato",
+      "è stato vietato"
+     ],
+     "answer": "è stato vietato"
+    },
+    {
+     "id": "g10",
+     "options": [
+      "tornava",
+      "è tornato"
+     ],
+     "answer": "è tornato"
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Dal 1797 a oggi (da Wikipedia, adattato)",
+  "text": "Nel Settecento il Carnevale di Venezia era famoso in tutta l’Europa e attirava migliaia di visitatori. Nel 1797, però, la Repubblica di Venezia è caduta: prima sono arrivati i francesi di Napoleone, poi gli austriaci. Per paura di ribellioni e disordini le maschere in strada sono state vietate; erano permesse solo alle feste private nei palazzi e a un ballo del Teatro La Fenice. Nel centro storico la tradizione si è interrotta. Solo sulle isole più grandi della laguna, come Burano e Murano, la gente ha continuato a festeggiare, anche se in modo più semplice.\n\nNel 1979, quasi due secoli dopo, il Carnevale è tornato. L’iniziativa è partita da alcune associazioni di cittadini, con l’aiuto del Comune, del Teatro La Fenice, della Biennale e degli enti turistici. In pochi anni, anche grazie ai media, la festa ha avuto di nuovo un grande successo.\n\nIl nuovo Carnevale non era uguale a quello antico. Il programma ufficiale durava solo undici giorni, dal sabato prima del giovedì grasso fino al martedì grasso, ma era ricco di appuntamenti. Ancora oggi ci sono feste in piazza per tutti e balli in maschera nei grandi palazzi. A uno di questi balli, che esiste dal 1994, partecipano ogni anno circa quattrocento invitati in costume d’epoca.\n\nOggi il Carnevale è un grande evento turistico: migliaia di persone arrivano da tutto il mondo, soprattutto nei fine settimana.\n\n**Parole utili:** attirare = anziehen · cadere = fallen, untergehen · la ribellione = der Aufstand · i disordini = die Unruhen · vietare = verbieten · permesso = erlaubt · interrompersi = abbrechen, unterbrochen werden · la laguna = die Lagune · l’ente turistico = das Fremdenverkehrsamt · l’appuntamento = der Termin, die Veranstaltung · l’invitato = der geladene Gast · il costume d’epoca = das historische Kostüm"
+ },
+ "reviewStatus": "unchecked"
+}

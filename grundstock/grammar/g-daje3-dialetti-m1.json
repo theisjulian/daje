@@ -1,0 +1,244 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje3-dialetti-m1",
+ "title": "Chi parla ancora dialetto?",
+ "language": "it",
+ "level": "B1",
+ "description": "Dialetti e lingue d’Italia · Chi parla ancora dialetto? · livello medio.",
+ "topics": [
+  "Dialetti e lingue d’Italia",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Fragen, Lösungen und Erklärungen: eigene (daje), Terzo anno. Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text nach: Istat (Istituto nazionale di statistica): L’uso della lingua italiana, dei dialetti e delle lingue straniere. Anno 2024. Statistiche report, 27. Januar 2026: https://www.istat.it/wp-content/uploads/2026/01/REPORT_lingue-e-dialetti-def.pdf (Übersicht: https://www.istat.it/comunicato-stampa/luso-della-lingua-italiana-dei-dialetti-e-delle-lingue-straniere-anno-2024/), abgerufen am 29.12.2026. Bearbeitet und vereinfacht für die Übung (daje): Auswahl zum Dialektgebrauch, stark gekürzt, einfachere Sätze; Zahlen wie in der Quelle, Grundgesamtheit: Personen ab 6 Jahren. Istat hat die Bearbeitung weder geprüft noch gebilligt. Lizenz: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.it) laut https://www.istat.it/note-legali/.",
+   "url": "https://www.istat.it/wp-content/uploads/2026/01/REPORT_lingue-e-dialetti-def.pdf",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://www.istat.it/wp-content/uploads/2026/01/REPORT_lingue-e-dialetti-def.pdf",
+    "author": "Istat",
+    "title": "L’uso della lingua italiana, dei dialetti e delle lingue straniere. Anno 2024",
+    "site": "Istat (www.istat.it)",
+    "date": "2026-01-27"
+   }
+  }
+ ],
+ "estimatedMinutes": 14,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "Extra · Lehrplanthemen"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik",
+   "dialetti"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · Themengebiete: Sprachreflexion: regionale Varietäten (u. a. piemontese, napoletano) und ihr Alltag"
+ },
+ "grammar": {
+  "topic": "daje3-dialetti",
+  "topicTitle": "Dialetti e lingue d’Italia",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 81,
+  "rule": "**Parlare di lingue e di dati**\n**Verbi:** _parlare (**in**) dialetto, capire il dialetto, esprimersi **in** italiano_ · _una lingua deriva **dal** latino, una parola viene **dall’**arabo_\n**Percentuali:** davanti al numero c’è l’articolo: _**il** 20 per cento, **l’**80 per cento_; il verbo è di solito al singolare: _Il 20 per cento dei ragazzi **capisce** il dialetto._\n**Confronti e cambiamenti:**\n| crescere / essere in crescita ↔ calare / essere in diminuzione | L’uso dell’inglese **cresce**. |\n| passare da … a … | La quota **è passata da** un terzo **a** un quarto. |\n| in confronto a, tanto … quanto … | **In confronto al** passato si viaggia di più. |",
+  "ruleHelp": "**Über Sprachen und Daten sprechen:** _parlare (in) dialetto_ (Dialekt sprechen), _esprimersi in italiano_ (sich auf Italienisch ausdrücken), _derivare dal latino_ (vom Lateinischen abstammen).\n**Prozentzahlen** mit Artikel: _il 20 per cento, l’80 per cento_; das Verb steht meist im Singular: _Il 20 per cento dei ragazzi capisce il dialetto._\n**Vergleiche und Veränderungen:** _crescere_ (wachsen) ↔ _calare_ (sinken), _essere in diminuzione_ (abnehmen), _passare da … a …_ (von … auf … gehen), _in confronto a_ (im Vergleich zu)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Con chi si usa il dialetto? Completa la tabella con le percentuali del testo.",
+   "promptHelp": "Mit wem spricht man Dialekt? Ergänze die Tabelle mit den Prozentzahlen aus dem Text.",
+   "explanation": "Il dialetto si usa di più con le persone che conosciamo bene.",
+   "explanationHelp": "Dialekt spricht man vor allem mit Menschen, die man gut kennt.",
+   "type": "table_fill",
+   "columns": [
+    "Situazione",
+    "Usa il dialetto (da solo o con l’italiano)"
+   ],
+   "rows": [
+    [
+     "in famiglia",
+     {
+      "id": "a",
+      "acceptedAnswers": [
+       "38 %",
+       "38",
+       "38%",
+       "38 per cento"
+      ]
+     }
+    ],
+    [
+     "con gli amici",
+     {
+      "id": "b",
+      "acceptedAnswers": [
+       "35,5 %",
+       "35,5",
+       "35,5%",
+       "35,5 per cento"
+      ]
+     }
+    ],
+    [
+     "con gli estranei",
+     {
+      "id": "c",
+      "acceptedAnswers": [
+       "13 %",
+       "13",
+       "13%",
+       "13 per cento"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Tra i giovani solo pochi parlano in famiglia quasi sempre dialetto.",
+   "evidence": "Tra i giovani dai 6 ai 24 anni solo il 2,7 % parla in famiglia quasi sempre dialetto",
+   "promptHelp": "Richtig oder falsch? Nur wenige junge Leute sprechen in der Familie fast immer Dialekt.",
+   "explanation": "Vero. Tra le persone di 65 anni e più sono molti di più.",
+   "explanationHelp": "Richtig. Bei den über 65-Jährigen sind es viel mehr.",
+   "type": "true_false",
+   "answer": true
+  },
+  {
+   "id": "q3",
+   "prompt": "Quando un ragazzo parla più spesso dialetto?",
+   "evidence": "se tutti e due usano il dialetto, da solo o con l’italiano, lo parla anche il 60,8 % dei figli",
+   "promptHelp": "Wann spricht ein junger Mensch eher Dialekt?",
+   "explanation": "I figli parlano spesso come i genitori.",
+   "explanationHelp": "Kinder sprechen oft so wie ihre Eltern.",
+   "type": "single_choice",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Quando lo usano anche i genitori."
+    },
+    {
+     "id": "o2",
+     "text": "Quando abita nel Nord-ovest."
+    },
+    {
+     "id": "o3",
+     "text": "Quando parla con persone che non conosce."
+    }
+   ],
+   "correctOptionId": "o1"
+  },
+  {
+   "id": "q4",
+   "prompt": "Fuori dal Sud e dalla Sicilia quasi nessuno usa il dialetto.",
+   "evidence": "Ma non è solo una questione del Sud: in Veneto è il 55,3 %.",
+   "promptHelp": "Richtig oder falsch? Außerhalb des Südens und Siziliens benutzt fast niemand Dialekt.",
+   "explanation": "Falso. In Veneto più della metà delle persone usa il dialetto in famiglia.",
+   "explanationHelp": "Falsch. In Venetien nutzt mehr als die Hälfte den Dialekt in der Familie.",
+   "type": "true_false",
+   "answer": false
+  },
+  {
+   "id": "q5",
+   "prompt": "Un riassunto per il giornalino: scegli la forma giusta.",
+   "promptHelp": "Eine Zusammenfassung für die Schülerzeitung: Wähle die richtige Form.",
+   "explanation": "Percentuale con l’articolo (il 13 %, l’81 %); «dal … al …» per un cambiamento; «una persona su cinque»; «meno … che in»: davanti a una preposizione c’è «che».",
+   "explanationHelp": "Prozentzahl mit Artikel (il 13 %, l’81 %); „dal … al …“ für eine Veränderung; „una persona su cinque“; vor einer Präposition steht „che“.",
+   "type": "gap_choice",
+   "text": "In Italia l’uso del dialetto è [[g1]]. In famiglia la quota di chi parla solo o soprattutto dialetto è scesa [[g2]] 32 % nel 1988 [[g3]] 9,6 % nel 2024.\nPiù le persone sono giovani, [[g4]] usano il dialetto. In famiglia si parla più dialetto [[g5]] con gli estranei.\nNel Nord-ovest usa il dialetto in famiglia circa una persona [[g6]] cinque, in Calabria invece [[g7]] delle persone.\nE sul lavoro? Secondo l’Istat [[g8]] dei lavoratori usa soprattutto l’italiano.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "in calo",
+      "in aumento",
+      "stabile"
+     ],
+     "answer": "in calo"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "del",
+      "dal",
+      "nel"
+     ],
+     "answer": "dal"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "nel",
+      "sul",
+      "al"
+     ],
+     "answer": "al"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "meno",
+      "più",
+      "molto"
+     ],
+     "answer": "meno"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "di",
+      "che",
+      "come"
+     ],
+     "answer": "che"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "di",
+      "da",
+      "su"
+     ],
+     "answer": "su"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "un terzo",
+      "più della metà",
+      "la metà"
+     ],
+     "answer": "più della metà"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "il 81,1 %",
+      "l’81,1 %",
+      "lo 81,1 %"
+     ],
+     "answer": "l’81,1 %"
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Chi parla ancora dialetto? (da Istat, adattato)",
+  "text": "In Italia si parla sempre più italiano e sempre meno dialetto. Lo dice l’Istat, l’istituto italiano di statistica, in un’indagine del 2024 su persone dai 6 anni in su.\n\n**Con chi?** Il 42 % delle persone usa il dialetto almeno in una situazione, da solo o insieme all’italiano. Il dialetto è soprattutto la lingua delle persone vicine: lo usa il 38 % in famiglia e il 35,5 % con gli amici, ma solo il 13 % con gli estranei.\n\n**Ieri e oggi.** Nel 1988 il 32 % parlava in famiglia solo o soprattutto dialetto; nel 2024 era il 9,6 %. Nello stesso periodo il dialetto ha perso terreno anche tra amici e con gli estranei.\n\n**Giovani e anziani.** Tra i giovani dai 6 ai 24 anni solo il 2,7 % parla in famiglia quasi sempre dialetto; tra le persone di 65 anni e più è il 19 %. Conta molto l’esempio dei genitori: se tutti e due usano il dialetto, da solo o con l’italiano, lo parla anche il 60,8 % dei figli. Se i genitori parlano soprattutto italiano, è solo il 3,5 %.\n\n**Da Nord a Sud.** In Calabria (64 %), in Sicilia (61,5 %) e in Campania (61 %) più della metà delle persone usa il dialetto in famiglia, da solo o con l’italiano. Ma non è solo una questione del Sud: in Veneto è il 55,3 %. Nel Nord-ovest, invece, è circa una persona su cinque.\n\n**Parole utili:** l’indagine = die Erhebung, die Umfrage · dai 6 anni in su = ab 6 Jahren · almeno = mindestens · l’estraneo = der Fremde · perdere terreno = an Boden verlieren · l’anziano = der ältere Mensch · l’esempio = das Vorbild, das Beispiel · la questione = die Frage, das Thema · il Nord-ovest = der Nordwesten (Piemont, Aostatal, Ligurien, Lombardei)"
+ },
+ "reviewStatus": "unchecked"
+}

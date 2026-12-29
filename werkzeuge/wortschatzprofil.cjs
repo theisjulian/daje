@@ -93,6 +93,9 @@ function profil(text, K) {
   // Eigennamen: großgeschrieben und nicht am Satzanfang
   const namen = new Set();
   body.replace(/(^|[^.!?:\n—–-]\s+)([A-ZÀÈÉÌÒÙ][a-zàèéìòù]+)/g, (_, __, n) => namen.add(n.toLowerCase()));
+  // … auch in Aufzählungen wie „(Torino)“, „capoluogo: Aosta ·“ (Landeskunde)
+  body.replace(/[(:·]\s*([A-ZÀÈÉÌÒÙ][a-zàèéìòù]+)(?=\s*[)·,])/g, (_, n) => namen.add(n.toLowerCase()));
+  body.replace(/([A-ZÀÈÉÌÒÙ][a-zàèéìòù]+)-([A-ZÀÈÉÌÒÙ][a-zàèéìòù]+)/g, (_, a, b) => namen.add(a.toLowerCase()).add(b.toLowerCase()));
   const ws = tokens(body.replace(/\*\*|__|[_*#]/g, ' '));
   const unbekannt = ws.filter(w => !namen.has(w) && !erklaert.has(w) && !bekannt(w, K));
   return { woerter: ws.length, unbekannt, anteil: ws.length ? unbekannt.length / ws.length : 0 };

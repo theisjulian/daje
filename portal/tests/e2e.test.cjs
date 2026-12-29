@@ -683,6 +683,7 @@ async function step(name, fn) {
     await pp.goto(base + '?seite=grammatik', { waitUntil: 'networkidle' });
     const topics = await pp.$$eval('[data-gr-topic]', b => b.length);
     assert.ok(topics >= 30, 'Themen: ' + topics);
+    await pp.evaluate(() => document.querySelectorAll('details.et').forEach(d => (d.open = true)));
     await pp.click('[data-gr-topic="ecco1-artikel-sg"]');
     await pp.waitForSelector('.rule-card');
     const ids = await pp.evaluate(() => contentList('grammar').map(x => x.id));
@@ -753,6 +754,7 @@ async function step(name, fn) {
     await pp.goto(base + '?seite=grammatik', { waitUntil: 'networkidle' });
     await pp.click('button[data-audience="teach"]');
     await pp.waitForTimeout(200);
+    await pp.evaluate(() => document.querySelectorAll('details.et').forEach(d => (d.open = true)));
     await pp.click('[data-gr-topic="ecco1-are-presente"]');
     const adds = await pp.$$('[data-ws-add]');
     for (const b of adds.slice(0, 3)) await b.click();
@@ -860,6 +862,7 @@ async function step(name, fn) {
     await pp.evaluate(() => nav('grammatik'));
     await pp.click('[data-gr-band="1"]');
     const topic = await pp.evaluate(() => grTopics().find(t => t.title === 'Test Thema Artikel').id);
+    await pp.evaluate(() => document.querySelectorAll('details.et').forEach(d => (d.open = true)));
     await pp.click(`[data-gr-topic="${topic}"]`);
     assert.match(await pp.textContent('.rule-card'), /ragazza/);
     await pp.click('.gr-ex [data-lesson]');
@@ -974,6 +977,7 @@ async function step(name, fn) {
     // Betreiber: veröffentlichte Grammatikübung bearbeiten → Korrektur, dann entfernen → Entfernt-Vermerk
     await pp.evaluate(() => nav('grammatik'));
     await pp.click('[data-gr-band="1"]');
+    await pp.evaluate(() => document.querySelectorAll('details.et').forEach(d => (d.open = true)));
     await pp.click('[data-gr-topic="ecco1-a-in"]');
     await pp.click('[data-live-edit="g-ecco1-a-in-l1"]');
     await pp.waitForSelector('.ed-grammar');

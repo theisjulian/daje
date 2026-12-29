@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scegli la proposta.",
-   "promptHelp": "Wähle den Vorschlag.",
+   "prompt": "Fai una proposta per tutti, anche per te: scegli la forma giusta.",
+   "promptHelp": "Mach einen Vorschlag für alle, auch für dich selbst: Wähle die passende Form.",
    "type": "gap_choice",
    "text": "Che bella giornata! [[g1]] al parco!\nÈ tardi, [[g2]] un taxi!\nHo fame, [[g3]] una pizza!\nSiamo stanchi, [[g4]] una pausa!\nPiove, [[g5]] a casa!\nC’è un bel film, [[g6]] la TV!\nÈ il compleanno di Leo: [[g7]] un regalo!\nFa caldo, [[g8]] al mare!",
    "gaps": [

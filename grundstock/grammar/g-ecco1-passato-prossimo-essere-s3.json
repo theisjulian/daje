@@ -52,7 +52,7 @@
    "explanation": "essere → stato, vincere → vinto, ridere → riso, scrivere → scritto, prendere → preso.",
    "explanationHelp": "Unregelmäßige Partizipien beachten.",
    "type": "gap_fill",
-   "text": "Sabato scorso (io, Luca) (andare) [[g1]] in montagna con la classe.\n(Partire, noi) [[g2]] alle sette con il pullman.\nSulla neve (fare, noi) [[g3]] una gara di slittino.\nMarco (vincere) [[g4]] e Sara (ridere) [[g5]] tanto.\nIo (cadere) [[g6]] due volte!\nA pranzo (prendere, noi) [[g7]] una cioccolata calda.\nIl prof (scrivere) [[g8]] una cartolina alla preside.\nLa sera (essere, noi) [[g9]] molto stanchi.",
+   "text": "Sabato scorso (io, Luca) (andare) [[g1]] in montagna con la classe.\n(Partire, noi) [[g2]] alle sette con il pullman.\nSulla neve (fare, noi) [[g3]] una gara di slittino.\nMarco (vincere) [[g4]] e Sara (ridere) [[g5]] tanto.\nIo (cadere) [[g6]] due volte!\nA pranzo (prendere, noi) [[g7]] una cioccolata calda.\nIl prof (scrivere) [[g8]] una cartolina alla preside.\nPoi (essere, noi) [[g9]] ancora due ore sulla neve.",
    "gaps": [
     {
      "id": "g1",

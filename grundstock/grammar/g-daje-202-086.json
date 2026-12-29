@@ -1,191 +1,179 @@
 {
-  "format": "theis-learning-package",
-  "schemaVersion": "1.2",
-  "kind": "grammar",
-  "id": "g-daje-202-086",
-  "title": "Lessico in contesto (10)",
-  "language": "it",
-  "level": "A2",
-  "description": "Lessico in contesto · Lessico in contesto (10) · livello facile.",
-  "topics": [
-    "Lessico in contesto",
-    "Grammatik"
-  ],
-  "sources": [
-    {
-      "kind": "own",
-      "citation": "Eigene Übung (daje).",
-      "rights": "own"
-    }
-  ],
-  "estimatedMinutes": 15,
-  "catalog": {
-    "origin": "own",
-    "cefr": "A2",
-    "foreignLanguageNo": 3,
-    "textbook": {
-      "series": "Corso daje",
-      "volume": "1",
-      "unit": "6 · Vestiti e cibo",
-      "section": "Lessico"
-    },
-    "grade": 8,
-    "tags": [
-      "grammatik"
-    ],
-    "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch 8 (3. Fremdsprache), 1.1 kommunikative Fertigkeiten / 3 Text- und Medienkompetenzen"
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje-202-086",
+ "title": "Lessico in contesto (10)",
+ "language": "it",
+ "level": "A2",
+ "description": "Lessico in contesto · Lessico in contesto (10) · livello medio.",
+ "topics": [
+  "Lessico in contesto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 8,
+ "catalog": {
+  "origin": "own",
+  "cefr": "A2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "1",
+   "unit": "6 · Vestiti e cibo",
+   "section": "Lessico"
   },
-  "grammar": {
-    "topic": "daje-lessico-contesto",
-    "topicTitle": "Lessico in contesto",
-    "difficulty": "leicht",
-    "origin": "own",
-    "order": 1086
-  },
-  "questions": [
+  "grade": 8,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch 8 (3. Fremdsprache), 1.1 kommunikative Fertigkeiten / 3 Text- und Medienkompetenzen"
+ },
+ "grammar": {
+  "topic": "daje-lessico-contesto",
+  "topicTitle": "Lessico in contesto",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 1086,
+  "kern": false,
+  "rule": "**Imparare le parole in gruppo** è più facile che una per una.\n| per tema | _la spiaggia: il mare, il sole, l’ombrellone_ |\n| per funzione | _per scrivere: la biro, il pennarello_ |\n| verbo → nome | _entrare → l’entrata, abitare → l’abitazione_ |\n**Quale parola non va bene?** Cerca prima che cosa hanno in comune le altre: _cane, gatto, cavallo, tavolo_ → tre sono animali.\n**Una parola nuova nel testo?**\n- Guarda le parole vicine: di che cosa parla la frase?\n- Assomiglia a una parola che conosci? (_la farmacia_, _la musica_)\n- Impara il nome con l’articolo: **la** mano, **il** problema.",
+  "ruleHelp": "**Wörter in Gruppen lernen** ist leichter als einzeln: nach Thema (Strand: Meer, Sonne, Sonnenschirm), nach Zweck („zum Schreiben“) oder als Paar Verb – Nomen (_entrare → l’entrata_).\n**Was passt nicht dazu?** Überlege zuerst, was die anderen gemeinsam haben.\n**Unbekanntes Wort im Text?**\n- Schau auf die Wörter daneben: Worum geht es im Satz?\n- Ähnelt es einem Wort, das du kennst, auch aus dem Deutschen, Englischen oder Lateinischen?\n- Lerne Nomen immer mit Artikel: **la** mano, **il** problema."
+ },
+ "questions": [
+  {
+   "id": "q1a",
+   "type": "categorize",
+   "prompt": "Classifica le parole secondo il significato indicato. (parte 1/2)",
+   "categories": [
     {
-      "id": "q1a",
-      "type": "categorize",
-      "prompt": "Classifica le parole secondo il significato indicato. (parte 1/2)",
-      "categories": [
-        {
-          "id": "c1",
-          "label": "tipico del treno"
-        },
-        {
-          "id": "c2",
-          "label": "tipico del percorso a piedi"
-        },
-        {
-          "id": "c3",
-          "label": "utile in entrambi"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "scarpe comode",
-          "category": "c2"
-        },
-        {
-          "id": "i2",
-          "text": "stazione ferroviaria",
-          "category": "c1"
-        },
-        {
-          "id": "i3",
-          "text": "destinazione",
-          "category": "c3"
-        },
-        {
-          "id": "i4",
-          "text": "passeggiata",
-          "category": "c2"
-        },
-        {
-          "id": "i5",
-          "text": "cuccetta",
-          "category": "c1"
-        },
-        {
-          "id": "i6",
-          "text": "arrivo",
-          "category": "c3"
-        },
-        {
-          "id": "i7",
-          "text": "sentiero",
-          "category": "c2"
-        },
-        {
-          "id": "i8",
-          "text": "binario",
-          "category": "c1"
-        },
-        {
-          "id": "i9",
-          "text": "indicazioni",
-          "category": "c3"
-        },
-        {
-          "id": "i10",
-          "text": "mappa",
-          "category": "c3"
-        }
-      ],
-      "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/2)"
+     "id": "c1",
+     "label": "tipico del treno"
     },
     {
-      "id": "q1b",
-      "type": "categorize",
-      "prompt": "Classifica le parole secondo il significato indicato. (parte 2/2)",
-      "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 2/2)",
-      "categories": [
-        {
-          "id": "c1",
-          "label": "tipico del treno"
-        },
-        {
-          "id": "c2",
-          "label": "tipico del percorso a piedi"
-        },
-        {
-          "id": "c3",
-          "label": "utile in entrambi"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "partenza",
-          "category": "c3"
-        },
-        {
-          "id": "i2",
-          "text": "pedone",
-          "category": "c2"
-        },
-        {
-          "id": "i3",
-          "text": "capotreno",
-          "category": "c1"
-        },
-        {
-          "id": "i4",
-          "text": "percorso",
-          "category": "c3"
-        },
-        {
-          "id": "i5",
-          "text": "strisce pedonali",
-          "category": "c2"
-        },
-        {
-          "id": "i6",
-          "text": "carrozza",
-          "category": "c1"
-        },
-        {
-          "id": "i7",
-          "text": "viaggio",
-          "category": "c3"
-        },
-        {
-          "id": "i8",
-          "text": "orario",
-          "category": "c3"
-        },
-        {
-          "id": "i9",
-          "text": "orientamento",
-          "category": "c3"
-        },
-        {
-          "id": "i10",
-          "text": "centro",
-          "category": "c3"
-        }
-      ]
+     "id": "c2",
+     "label": "tipico del percorso a piedi"
+    },
+    {
+     "id": "c3",
+     "label": "utile in entrambi"
     }
-  ]
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "scarpe comode",
+     "category": "c2"
+    },
+    {
+     "id": "i2",
+     "text": "stazione ferroviaria",
+     "category": "c1"
+    },
+    {
+     "id": "i3",
+     "text": "destinazione",
+     "category": "c3"
+    },
+    {
+     "id": "i4",
+     "text": "passeggiata",
+     "category": "c2"
+    },
+    {
+     "id": "i5",
+     "text": "cuccetta",
+     "category": "c1"
+    },
+    {
+     "id": "i6",
+     "text": "arrivo",
+     "category": "c3"
+    },
+    {
+     "id": "i7",
+     "text": "sentiero",
+     "category": "c2"
+    },
+    {
+     "id": "i8",
+     "text": "binario",
+     "category": "c1"
+    },
+    {
+     "id": "i9",
+     "text": "indicazioni",
+     "category": "c3"
+    },
+    {
+     "id": "i10",
+     "text": "mappa",
+     "category": "c3"
+    }
+   ],
+   "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 1/2)"
+  },
+  {
+   "id": "q1b",
+   "type": "categorize",
+   "prompt": "Classifica le parole secondo il significato indicato. (parte 2/2)",
+   "promptHelp": "Ordne die Wörter nach der angegebenen Bedeutung. (Teil 2/2)",
+   "categories": [
+    {
+     "id": "c1",
+     "label": "tipico del treno"
+    },
+    {
+     "id": "c2",
+     "label": "tipico del percorso a piedi"
+    },
+    {
+     "id": "c3",
+     "label": "utile in entrambi"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "partenza",
+     "category": "c3"
+    },
+    {
+     "id": "i2",
+     "text": "pedone",
+     "category": "c2"
+    },
+    {
+     "id": "i3",
+     "text": "capotreno",
+     "category": "c1"
+    },
+    {
+     "id": "i4",
+     "text": "percorso",
+     "category": "c3"
+    },
+    {
+     "id": "i5",
+     "text": "strisce pedonali",
+     "category": "c2"
+    },
+    {
+     "id": "i6",
+     "text": "carrozza",
+     "category": "c1"
+    },
+    {
+     "id": "i9",
+     "text": "orientamento",
+     "category": "c3"
+    }
+   ]
+  }
+ ]
 }

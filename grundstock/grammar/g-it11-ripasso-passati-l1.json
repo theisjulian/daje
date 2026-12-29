@@ -1,0 +1,210 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-ripasso-passati-l1",
+ "title": "Il concerto al buio",
+ "language": "it",
+ "level": "B1",
+ "description": "Ripasso: i tempi del passato nel racconto · Il concerto al buio · livello facile.",
+ "topics": [
+  "Ripasso: i tempi del passato nel racconto",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje).",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 10,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Wiederholung und Formen-Training",
+   "section": "Wiederholung · Stoff Kl. 9/10"
+  },
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Wiederholung in It11: passato prossimo, imperfetto, trapassato prossimo im Text (Stoff It9/It10)"
+ },
+ "grammar": {
+  "topic": "it11-ripasso-passati",
+  "topicTitle": "Ripasso: i tempi del passato nel racconto",
+  "difficulty": "leicht",
+  "origin": "own",
+  "order": 9309,
+  "rule": "**Ogni tempo ha un compito nel racconto:**\n| imperfetto | sfondo: situazione, descrizione, abitudine | _**Pioveva** e la strada **era** vuota._ |\n| passato prossimo | azione conclusa: che cosa è successo? | _A un certo punto **è arrivato** un taxi._ |\n| trapassato prossimo | un fatto **ancora prima** | _**Avevo perso** l’ultimo autobus._ |\n| condizionale passato | futuro visto dal passato; desiderio non realizzato | _Ha detto che **sarebbe venuto**. **Avrei voluto** aspettare._ |\n**mentre** + imperfetto; durata chiusa (_per due ore_) + passato prossimo.\n**Ausiliare: essere** con i verbi riflessivi, molti verbi di movimento (_andare, uscire, salire, tornare_) e di cambiamento o stato (_nascere, diventare, rimanere, essere_); **avere** con l’oggetto diretto e con molti altri verbi (_camminare, dormire_).\n**Participio:** con essere concorda con il soggetto (_Marta è uscit**a**_); con avere resta in -o, ma concorda con lo, la, li, le (_**l’**ho incontrat**a**_).\nNei testi letterari c’è il **passato remoto** al posto del passato prossimo (_uscì_ = è uscito): basta riconoscerlo.",
+  "ruleHelp": "**Jede Zeit hat ihre Aufgabe:** **imperfetto** = Hintergrund, Beschreibung, Gewohnheit („wie war es?“); **passato prossimo** = abgeschlossene Handlung („was passierte dann?“); **trapassato prossimo** (_avevo / ero_ + Partizip) = war **vorher** schon geschehen (deutsch: „hatte / war …“); **condizionale passato** = Zukunft aus Sicht der Vergangenheit (_ha detto che sarebbe venuto_: er sagte, er würde kommen) oder unerfüllter Wunsch (_avrei voluto_: ich hätte gern …).\n_mentre_ + imperfetto; begrenzte Dauer (_per due ore_) + passato prossimo.\n**Hilfsverb:** _essere_ bei reflexiven Verben, vielen Verben der Bewegung und der Zustandsänderung; **anders als im Deutschen** auch bei _essere_ selbst (_sono stato_), aber _avere_ bei _ho camminato, ho nuotato_.\n**Partizip:** mit _essere_ an das Subjekt angleichen, mit _avere_ nur nach lo, la, li, le.\nDas **passato remoto** (_uscì_) in Erzähltexten musst du nur erkennen."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "categorize",
+   "prompt": "Un concerto in piazza, poi il buio. Che cosa racconta ogni frase?",
+   "promptHelp": "Ein Konzert auf dem Platz, dann wird es dunkel. Was erzählt jeder Satz?",
+   "explanation": "L’imperfetto descrive la situazione (era, faceva, aveva). Il passato prossimo racconta che cosa è successo (si è spenta, ha preso, abbiamo acceso). Il trapassato prossimo racconta un fatto precedente (avevamo comprato, aveva messo, aveva piovuto).",
+   "explanationHelp": "Das imperfetto beschreibt die Situation, das passato prossimo erzählt, was passierte, das trapassato prossimo (aveva / avevamo + Partizip), was vorher schon geschehen war.",
+   "categories": [
+    {
+     "id": "s",
+     "label": "la situazione: com’era?"
+    },
+    {
+     "id": "a",
+     "label": "il fatto: che cosa è successo?"
+    },
+    {
+     "id": "p",
+     "label": "ancora prima: che cosa era già successo?"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "La piazza era piena di gente.",
+     "category": "s"
+    },
+    {
+     "id": "i2",
+     "text": "Avevamo comprato i biglietti un mese prima.",
+     "category": "p"
+    },
+    {
+     "id": "i3",
+     "text": "All’improvviso si è spenta la luce.",
+     "category": "a"
+    },
+    {
+     "id": "i4",
+     "text": "Faceva caldo e tutti cantavano.",
+     "category": "s"
+    },
+    {
+     "id": "i5",
+     "text": "Il cantante ha preso una chitarra.",
+     "category": "a"
+    },
+    {
+     "id": "i6",
+     "text": "Per fortuna mia sorella aveva messo una torcia nello zaino.",
+     "category": "p"
+    },
+    {
+     "id": "i7",
+     "text": "Abbiamo acceso le luci dei telefoni.",
+     "category": "a"
+    },
+    {
+     "id": "i8",
+     "text": "Nessuno aveva paura.",
+     "category": "s"
+    },
+    {
+     "id": "i9",
+     "text": "Nel pomeriggio aveva piovuto.",
+     "category": "p"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "gap_choice",
+   "prompt": "Elena racconta la serata a un’amica. Scegli la forma giusta.",
+   "promptHelp": "Elena erzählt einer Freundin von dem Abend. Wähle die richtige Form.",
+   "explanation": "Essere con andare e arrivare: «siamo andate», «erano arrivate» (prima di noi: trapassato), «è andata via». «Mentre» + imperfetto: «aspettavamo». «Non sapevamo»: situazione. «Per dieci minuti»: durata chiusa, passato prossimo. «Prima di allora»: trapassato. Cominciare con «a» + infinito, continuare e applaudire vogliono avere.",
+   "explanationHelp": "essere bei andare und arrivare; mentre + imperfetto; per dieci minuti = abgeschlossene Dauer, passato prossimo; prima di allora („vorher“) verlangt das trapassato. cominciare a, continuare und applaudire stehen hier mit avere.",
+   "text": "Sabato scorso io e mia sorella [[g1]] a un concerto in piazza. Mentre [[g2]] l’inizio, abbiamo visto due compagne di scuola. Loro [[g3]] due ore prima di noi e avevano i posti migliori.\nAlle nove in punto il gruppo [[g4]] a suonare. All’improvviso, durante la terza canzone, la luce [[g5]] via. Noi non [[g6]] che cosa fare, ma il cantante [[g7]] a cantare senza microfono per dieci minuti!\nQuando la luce è tornata, tutti [[g8]]. Prima di allora non [[g9]] uno spettacolo così.",
+   "gaps": [
+    {
+     "id": "g1",
+     "options": [
+      "siamo andate",
+      "andavamo",
+      "abbiamo andato"
+     ],
+     "answer": "siamo andate"
+    },
+    {
+     "id": "g2",
+     "options": [
+      "abbiamo aspettato",
+      "aspettavamo",
+      "avevamo aspettato"
+     ],
+     "answer": "aspettavamo"
+    },
+    {
+     "id": "g3",
+     "options": [
+      "avevano arrivato",
+      "arrivavano",
+      "erano arrivate"
+     ],
+     "answer": "erano arrivate"
+    },
+    {
+     "id": "g4",
+     "options": [
+      "ha cominciato",
+      "è cominciato",
+      "ha cominciata"
+     ],
+     "answer": "ha cominciato"
+    },
+    {
+     "id": "g5",
+     "options": [
+      "ha andato",
+      "è andata",
+      "andava"
+     ],
+     "answer": "è andata"
+    },
+    {
+     "id": "g6",
+     "options": [
+      "abbiamo saputo",
+      "avevamo saputo",
+      "sapevamo"
+     ],
+     "answer": "sapevamo"
+    },
+    {
+     "id": "g7",
+     "options": [
+      "ha continuato",
+      "continuava",
+      "è continuato"
+     ],
+     "answer": "ha continuato"
+    },
+    {
+     "id": "g8",
+     "options": [
+      "sono applauditi",
+      "hanno applaudito",
+      "hanno applauditi"
+     ],
+     "answer": "hanno applaudito"
+    },
+    {
+     "id": "g9",
+     "options": [
+      "vedevo mai",
+      "ero mai vista",
+      "avevo mai visto"
+     ],
+     "answer": "avevo mai visto"
+    }
+   ]
+  }
+ ]
+}

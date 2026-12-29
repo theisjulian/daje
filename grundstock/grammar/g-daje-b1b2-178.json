@@ -40,22 +40,24 @@
   "topicTitle": "Ripasso: pronomi diretti, indiretti e combinati",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 9205
+  "order": 9205,
+  "rule": "**Quale pronome?** Guarda la preposizione: _vedo **Sara**_ → diretto; _scrivo **a Sara**_ → indiretto.\n| diretti (chi? che cosa?) | mi, ti, **lo / la**, ci, vi, **li / le** |\n| indiretti (a chi?) | mi, ti, **gli / le** (a lui / a lei), ci, vi, **gli** (a loro) |\n| ci / vi (formale) | luogo: _**Ci** vado._ · a + cosa: _**Ci** penso io._ |\n| ne | quantità: _**Ne** prendo due._ · di + cosa: _**Ne** parliamo._ |\n**Combinati** (indiretto + diretto o ne): mi, ti, ci, vi → **me lo, te la, ce li, ve ne**; gli / le → **glielo, gliela, gliene** (una parola).\n**Posizione:** prima del verbo (_**te lo** porto_), ma attaccato a infinito e imperativo con tu, noi, voi: _veder**lo**, spiega**glielo**, mandate**celo**_. Con il Lei: _**Me lo** dica!_ **Loro** (formale) sta dopo il verbo: _ho scritto **loro** una lettera_.\n**Participio:** con lo, la, li, le (e ne di quantità) concorda: _**le** ho vist**e**_, _gliel’ho mostrat**a**_, _**ne** ho comprat**i** due_.\n**Ripresa** (lingua parlata): _**Li** hai presi, **i libri**?_",
+  "ruleHelp": "**Welches Pronomen?** _vedere qualcuno_ → direkt (lo, la, li, le); _scrivere **a** qualcuno_ → indirekt (gli, le). Vorsicht bei _chiedere, telefonare, domandare_: im Italienischen mit **a**, also indirekt (_le telefono_ = ich rufe sie an).\n**ci / vi** (vi klingt gehoben) = dort, dorthin, daran; **ne** = davon, darüber.\n**Kombiniert:** erst indirekt, dann direkt. mi → **me** lo, ti → **te** la …; _gli_ und _le_ werden beide zu **glie-**: _glielo_ = es ihm / ihr / ihnen.\n**Stellung:** vor dem konjugierten Verb; angehängt an Infinitiv und Imperativ (tu, noi, voi): _mandamelo_. **loro** (formell für „ihnen“) steht nach dem Verb.\n**Partizip:** nach lo, la, li, le und mengenangebendem _ne_ wird es angeglichen: _le ho viste_.\nIn der gesprochenen Sprache nimmt das Pronomen ein Nomen oft vorweg: _Li hai presi, i libri?_"
  },
  "questions": [
   {
    "id": "q1a",
    "type": "open_answer",
-   "prompt": "Riscrivi le frasi di applicazione al racconto usando i pronomi indicati. Le ultime frasi ampliano la situazione per esercitare le combinazioni. (parte 1/2)\n1. La responsabile restituisce il quaderno al ragazzo. Sostituisci entrambi.\n2. Ada consegna l’avviso al collega. Sostituisci entrambi.\n3. Il ragazzo descrive la copertina alla responsabile. Sostituisci entrambi.\n4. La responsabile mostra l’etichetta al ragazzo. Sostituisci entrambi.\n5. Ada porta il quaderno alla reception. Sostituisci il quaderno.\n6. La responsabile chiede al ragazzo un dettaglio. Sostituisci al ragazzo.",
-   "modelAnswer": "1. La responsabile glielo restituisce.\n2. Ada glielo consegna.\n3. Il ragazzo gliela descrive.\n4. La responsabile gliela mostra.\n5. Ada lo porta alla reception.\n6. La responsabile gli chiede un dettaglio.",
+   "prompt": "Un quaderno dimenticato su un banco torna al suo proprietario. Riscrivi le frasi e sostituisci i complementi indicati con i pronomi. (parte 1/2)\n1. La responsabile restituisce il quaderno al ragazzo. Sostituisci entrambi.\n2. Ada consegna l’avviso al collega. Sostituisci entrambi.\n3. Il ragazzo descrive la copertina alla responsabile. Sostituisci entrambi.\n4. La responsabile mostra l’etichetta al ragazzo. Sostituisci entrambi.\n5. Ada porta il quaderno in portineria. Sostituisci il quaderno.\n6. La responsabile chiede al ragazzo un dettaglio. Sostituisci al ragazzo.",
+   "modelAnswer": "1. La responsabile glielo restituisce.\n2. Ada glielo consegna.\n3. Il ragazzo gliela descrive.\n4. La responsabile gliela mostra.\n5. Ada lo porta in portineria.\n6. La responsabile gli chiede un dettaglio.",
    "lines": 7,
-   "promptHelp": "Schreibe die Übungssätze zur Erzählung mit den angegebenen Pronomen neu. Die letzten Sätze erweitern die Situation, damit du die Kombinationen üben kannst. (Teil 1/2)"
+   "promptHelp": "Ein auf einer Schulbank vergessenes Heft kommt zu seinem Besitzer zurück. Schreibe die Sätze neu und ersetze die angegebenen Ergänzungen durch Pronomen. (Teil 1/2)"
   },
   {
    "id": "q1b",
    "type": "open_answer",
-   "prompt": "Riscrivi le frasi di applicazione al racconto usando i pronomi indicati. Le ultime frasi ampliano la situazione per esercitare le combinazioni. (parte 2/2)\n1. Il ragazzo lascia un messaggio alle addette. Sostituisci alle addette con loro dopo il verbo.\n2. Ada non legge le pagine. Sostituisci le pagine.\n3. La responsabile ha restituito la cartella a me. Sostituisci entrambi.\n4. Il collega ha dato i fogli a noi. Sostituisci entrambi.\n5. Il ragazzo porta due copie del messaggio a voi. Sostituisci a voi + del messaggio.\n6. Tu consegni il quaderno a me. Imperativo con entrambi i pronomi.",
-   "promptHelp": "Schreibe die Übungssätze zur Erzählung mit den angegebenen Pronomen neu. Die letzten Sätze erweitern die Situation, damit du die Kombinationen üben kannst. (Teil 2/2)",
+   "prompt": "Un quaderno dimenticato su un banco torna al suo proprietario. Riscrivi le frasi e sostituisci i complementi indicati con i pronomi. (parte 2/2)\n1. Il ragazzo lascia un messaggio alle addette. Sostituisci alle addette con loro dopo il verbo.\n2. Ada non legge le pagine. Sostituisci le pagine.\n3. La responsabile ha restituito la cartella a me. Sostituisci entrambi.\n4. Il collega ha dato i fogli a noi. Sostituisci entrambi.\n5. Il ragazzo porta due copie del messaggio a voi. Sostituisci a voi + del messaggio.\n6. Tu consegni il quaderno a me. Imperativo con entrambi i pronomi.",
+   "promptHelp": "Ein auf einer Schulbank vergessenes Heft kommt zu seinem Besitzer zurück. Schreibe die Sätze neu und ersetze die angegebenen Ergänzungen durch Pronomen. (Teil 2/2)",
    "modelAnswer": "1. Il ragazzo lascia loro un messaggio.\n2. Ada non le legge.\n3. La responsabile me l’ha restituita.\n4. Il collega ce li ha dati.\n5. Il ragazzo ve ne porta due copie.\n6. Consegnamelo.",
    "lines": 7
   }

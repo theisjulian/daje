@@ -1,0 +1,130 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-it11-lessico-s1",
+ "title": "Dirlo in modo più formale, spiegarlo con altre parole",
+ "language": "it",
+ "level": "B1",
+ "description": "Lessico, sinonimi e formazione delle parole · Dirlo in modo più formale, spiegarlo con altre parole · livello difficile.",
+ "topics": [
+  "Lessico, sinonimi e formazione delle parole",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Quarto anno, Lehrplan · Sprachliche Mittel.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 18,
+ "catalog": {
+  "origin": "own",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "4",
+   "unit": "Lehrplan · Sprachliche Mittel"
+  },
+  "grade": 11,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It11 1.2"
+ },
+ "grammar": {
+  "topic": "it11-lessico",
+  "topicTitle": "Lessico, sinonimi e formazione delle parole",
+  "difficulty": "schwer",
+  "origin": "own",
+  "order": 43,
+  "rule": "**Dal verbo al nome** (che cosa si fa, che cosa succede)\n| **-zione, -sione** (femminile) | creare → **la creazione**, discutere → **la discussione** |\n| **-mento** (maschile) | insegnare → **l’insegnamento** |\n| **-ura, -enza** (femminile) | aprire → **l’apertura**, conoscere → **la conoscenza** |\n| senza suffisso | arrivare → **l’arrivo**, scegliere → **la scelta** |\n**Dall’aggettivo al nome** (una qualità, un’idea)\n| **-ità, -tà** (femminile) | curioso → **la curiosità** |\n| **-ezza** (femminile) | triste → **la tristezza** |\n| **-ismo** (maschile) | ottimista → **l’ottimismo** |\nIl nome rende la frase più breve e più formale: _Hanno aperto la mostra._ → _**l’apertura** della mostra_.\n**Aggettivi**\n- **-abile** (verbi in -are), **-ibile** (verbi in -ere, -ire) = che si può …: _lavabile, prevedibile_\n- **in-, dis-, s-** = contrario: _inutile, disordinato, sfortunato_. **in-** cambia: **im**possibile, **il**legale, **ir**regolare.\n**Perifrasi:** se ti manca una parola, spiegala!\n- _È **una persona che** … / **un oggetto che serve per** … / **un luogo dove** …_\n- _È **una specie di** … / **il contrario di** … / **quello che** si usa **quando** …_",
+  "ruleHelp": "**Nomen aus Verben:** -zione / -sione (weiblich, oft dt. „-ung“ oder „-ion“), -mento (männlich), -ura, -enza (weiblich); manche ohne Suffix: _arrivare → l’arrivo, scegliere → la scelta_. **Nomen aus Adjektiven:** -ità / -tà und -ezza (weiblich, dt. „-heit / -keit“), -ismo (männlich, dt. „-ismus“).\nWelches Suffix passt, lässt sich nicht immer vorhersagen: Lerne Verb und Nomen als Paar. Mit einem Nomen wird der Satz kürzer und formeller (Schlagzeile, Aufsatz): _l’apertura della mostra_ = die Eröffnung der Ausstellung.\n**Adjektive:** -abile (von -are), -ibile (von -ere, -ire) = „-bar“; **in-, dis-, s-** = „un-“. in- wird vor b, m, p zu **im-**, vor l zu **il-**, vor r zu **ir-**.\n**Umschreiben (perifrasi):** Fehlt dir ein Wort, erkläre es: _una persona che …_ (jemand, der …), _un oggetto che serve per …_ (ein Gegenstand zum …), _un luogo dove …_ (ein Ort, an dem …), _una specie di …_ (eine Art …), _il contrario di …_ (das Gegenteil von …)."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Riscrivi in uno stile più formale: completa con un nome.",
+   "promptHelp": "Schreibe in einem formelleren Stil: Ergänze ein Nomen.",
+   "explanation": "Verbo → nome: mancanza, ritorno, partecipazione, collaborazione, decisione (decidere → -sione). Aggettivo → nome: onestà, semplicità, difficoltà. I nomi in -tà non cambiano al plurale.",
+   "explanationHelp": "Verb → Nomen: mancanza (Mangel), ritorno, partecipazione, collaborazione, decisione (decidere → -sione). Adjektiv → Nomen: onestà, semplicità, difficoltà. Nomen auf -tà bleiben im Plural gleich.",
+   "type": "sentence_completion",
+   "items": [
+    {
+     "id": "s1",
+     "start": "La festa è stata rinviata perché mancavano i volontari. → La festa è stata rinviata per … di volontari.",
+     "acceptedAnswers": [
+      "mancanza"
+     ],
+     "modelAnswer": "La festa è stata rinviata per mancanza di volontari."
+    },
+    {
+     "id": "s2",
+     "start": "Dopo che i nonni erano tornati, abbiamo cenato insieme. → Dopo il … dei nonni abbiamo cenato insieme.",
+     "acceptedAnswers": [
+      "ritorno"
+     ],
+     "modelAnswer": "Dopo il ritorno dei nonni abbiamo cenato insieme."
+    },
+    {
+     "id": "s3",
+     "start": "È importante che i giovani partecipino alla vita del quartiere. → La … dei giovani alla vita del quartiere è importante.",
+     "acceptedAnswers": [
+      "partecipazione"
+     ],
+     "modelAnswer": "La partecipazione dei giovani alla vita del quartiere è importante."
+    },
+    {
+     "id": "s4",
+     "start": "Tutti stimano Sara perché è sempre onesta. → Tutti stimano Sara per la sua …",
+     "acceptedAnswers": [
+      "onestà"
+     ],
+     "modelAnswer": "Tutti stimano Sara per la sua onestà."
+    },
+    {
+     "id": "s5",
+     "start": "Mi ha colpito quanto è semplice questo progetto. → Mi ha colpito la … di questo progetto.",
+     "acceptedAnswers": [
+      "semplicità"
+     ],
+     "modelAnswer": "Mi ha colpito la semplicità di questo progetto."
+    },
+    {
+     "id": "s6",
+     "start": "Se le due scuole collaborano, tutto diventa più facile. → Con la … delle due scuole tutto diventa più facile.",
+     "acceptedAnswers": [
+      "collaborazione"
+     ],
+     "modelAnswer": "Con la collaborazione delle due scuole tutto diventa più facile."
+    },
+    {
+     "id": "s7",
+     "start": "Il Comune ha deciso di chiudere la piscina e molti hanno protestato. → Dopo la … del Comune di chiudere la piscina molti hanno protestato.",
+     "acceptedAnswers": [
+      "decisione"
+     ],
+     "modelAnswer": "Dopo la decisione del Comune di chiudere la piscina molti hanno protestato."
+    },
+    {
+     "id": "s8",
+     "start": "Parlare in pubblico è difficile: tutti lo capiscono. → Tutti capiscono la … di parlare in pubblico.",
+     "acceptedAnswers": [
+      "difficoltà"
+     ],
+     "modelAnswer": "Tutti capiscono la difficoltà di parlare in pubblico."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Un’amica italiana viene a trovarti e non conosce queste parole: Schultüte, Wandertag, Abendbrot, Hausschuhe. Scegline tre e spiegale con una perifrasi, in due frasi per ogni parola.",
+   "promptHelp": "Eine italienische Freundin besucht dich und kennt diese Wörter nicht: Schultüte, Wandertag, Abendbrot, Hausschuhe. Wähle drei aus und umschreibe sie auf Italienisch, je Wort zwei Sätze.",
+   "type": "open_answer",
+   "modelAnswer": "La Schultüte è una specie di grande cono di cartone pieno di dolci e di piccoli regali. I bambini la ricevono dalla famiglia il primo giorno di scuola elementare.\nIl Wandertag è un giorno in cui la classe non fa lezione, ma va a camminare o visita un posto interessante. È quello che in Italia si chiama più o meno «gita di un giorno».\nL’Abendbrot è una cena semplice, di solito fredda, con pane, formaggio e salumi. È il contrario di una cena italiana con due piatti caldi.",
+   "lines": 8
+  }
+ ]
+}

@@ -3,10 +3,10 @@
  "schemaVersion": "1.2",
  "kind": "grammar",
  "id": "g-daje-b1b2-191",
- "title": "Scrivi una notizia inventata per il giornale scolastico su un …",
+ "title": "Un oggetto ritrovato: una notizia inventata",
  "language": "it",
  "level": "B1",
- "description": "Scrivere per uno scopo · Scrivi una notizia inventata per il giornale scolastico su un … · livello difficile.",
+ "description": "Scrivere per uno scopo · Un oggetto ritrovato: una notizia inventata · livello difficile.",
  "topics": [
   "Scrivere per uno scopo",
   "Grammatik"
@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 30,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -40,14 +40,16 @@
   "topicTitle": "Scrivere per uno scopo",
   "difficulty": "schwer",
   "origin": "own",
-  "order": 3191
+  "order": 3191,
+  "rule": "**Prima di scrivere:** chi legge? perché scrivo? che tipo di testo è? quante parole? Segna ogni punto della consegna.\n| messaggio, e-mail a un amico | tu; _Ciao …, / Come stai? / Non vedo l’ora di … / A presto_ |\n| invito formale | voi o Lei; _Gentili …, siamo lieti di invitarvi a … / L’incontro si terrà … / Vi preghiamo di confermare entro … / Cordiali saluti_ |\n| notizia | titolo; subito **chi, che cosa, dove, quando**, poi come e perché; tono neutro, niente «secondo me» |\n| proposta, itinerario | _Propongo … / La prima tappa è … / Poi si prosegue verso … / Ci vogliono circa … / Conviene controllare …_ |\n| riassunto | solo le idee principali, al **presente**, con parole tue; niente esempi, citazioni o opinioni |\n**Un’idea per paragrafo**, collegata con _prima, poi, inoltre, però, perciò, infine_.\n**Alla fine controlla:** tutti i punti? lunghezza? registro uguale dall’inizio alla fine? accordi, tempi, accenti?",
+  "ruleHelp": "**Vor dem Schreiben:** Wer liest? Wozu? Welche Textsorte? Wie viele Wörter? Markiere jeden Punkt der Aufgabe.\n**Nachricht an Freunde:** du, persönlich (_Non vedo l’ora di …_ = Ich freue mich schon auf …). **Formelle Einladung:** _siamo lieti di invitarvi a …_ (wir freuen uns, Sie einzuladen), _si terrà_ (findet statt), _entro_ (bis spätestens). **Meldung:** das Wichtigste zuerst (wer, was, wo, wann), sachlich, ohne Meinung. **Vorschlag, Route:** _tappa_ (Station), _ci vogliono circa …_ (man braucht etwa), _conviene controllare_ (man sollte prüfen). **Zusammenfassung:** nur Hauptgedanken, Grundzeit Präsens (Vorgeschichte im passato prossimo), eigene Worte.\n**Ein Gedanke pro Absatz**, mit Konnektoren verbunden.\n**Zum Schluss prüfen:** alle Punkte? Länge? Register durchgehend gleich? Angleichung, Zeiten, Akzente?"
  },
  "questions": [
   {
    "id": "q1",
    "type": "open_answer",
    "prompt": "Scrivi una notizia inventata per il giornale scolastico su un oggetto ritrovato. Indica chiaramente che è fittizia. Rispondi a chi, che cosa, dove, quando e come, senza dati personali reali. 120–180 parole.",
-   "modelAnswer": "Notizia fittizia — Ritrovato il quaderno della mostra\nLunedì pomeriggio un quaderno utilizzato per preparare la mostra scolastica è stato riconsegnato alla redazione del progetto. Era rimasto nella sala riunioni dopo l’incontro del venerdì. Una studentessa lo ha trovato mentre sistemava le sedie e lo ha portato alla reception senza fotografarne le pagine.\nIl personale ha pubblicato un avviso breve, chiedendo al proprietario di descrivere l’oggetto. La mattina seguente un componente della redazione ha indicato il colore della copertina e un’etichetta interna. Dopo il controllo, il quaderno è stato restituito.\nIl gruppo ha ringraziato chi aveva segnalato il ritrovamento. Per evitare altri problemi, conserverà una copia dei materiali del progetto in uno spazio condiviso e aggiungerà un recapito ai quaderni di lavoro. Non saranno pubblicati nomi o appunti personali. La vicenda mostra come un oggetto possa essere restituito senza trasformare il suo contenuto in una curiosità da diffondere.",
+   "modelAnswer": "Notizia fittizia — Ritrovato il quaderno della mostra\nLunedì pomeriggio un quaderno utilizzato per preparare la mostra scolastica è stato riconsegnato alla redazione del progetto. Era rimasto nella sala riunioni dopo l’incontro del venerdì. Una studentessa lo ha trovato mentre sistemava le sedie e lo ha portato in portineria senza fotografarne le pagine.\nIl personale ha pubblicato un avviso breve, chiedendo al proprietario di descrivere l’oggetto. La mattina seguente un componente della redazione ha indicato il colore della copertina e un’etichetta interna. Dopo il controllo, il quaderno è stato restituito.\nIl gruppo ha ringraziato chi aveva segnalato il ritrovamento. Per evitare altri problemi, conserverà una copia dei materiali del progetto in uno spazio condiviso e aggiungerà un recapito ai quaderni di lavoro. Non saranno pubblicati nomi o appunti personali. La vicenda mostra come un oggetto possa essere restituito senza trasformare il suo contenuto in una curiosità da diffondere.",
    "lines": 15,
    "explanation": "Controlla: Contenuto: tutti i punti richiesti sono sviluppati con dettagli pertinenti (0–4). · Organizzazione: ordine comprensibile, paragrafi e collegamenti adeguati (0–4). · Lingua: lessico appropriato e strutture richieste comprensibili e sufficientemente corrette (0–4). · Registro e consegna: destinatario, scopo e lunghezza rispettati (0–4).",
    "explanationHelp": "Prüfe: Inhalt: Alle verlangten Punkte sind mit passenden Details ausgeführt (0–4). · Aufbau: verständliche Reihenfolge, Absätze und passende Verknüpfungen (0–4). · Sprache: passender Wortschatz; die verlangten Strukturen sind verständlich und ausreichend korrekt (0–4). · Register und Aufgabe: Empfänger, Zweck und Länge sind eingehalten (0–4).",

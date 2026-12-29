@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 20,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -40,18 +40,20 @@
   "topicTitle": "Descrivere e confrontare persone",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1170
+  "order": 1170,
+  "rule": "**Prima di scrivere**\n- Fai una tabella con due colonne, una per persona: abitudini, interessi, modo di lavorare.\n- Confronta un tema alla volta: prima le abitudini di tutti e due, poi gli interessi …\n- Racconta fatti ed esempi, non dare giudizi: non _«Karim è disordinato»_, ma _«Karim lascia i libri sul divano»_.\n**Parole per confrontare**\n| differenza | mentre, invece, però | _Marta legge molto, Karim **invece** guarda i film._ |\n| somiglianza | anche, tutti e due / tutte e due | _**Tutti e due** amano il mare._ |\n| paragone | più / meno … di, come | _Marta è **più** tranquilla **di** Karim. È alta **come** lui._ |\n| soluzione | allora, così, insieme | _**Così** adesso cucinano **insieme**._ |\n**Alla fine controlla:** aggettivi concordati (_lei è sportiva, lui è sportivo_)? Verbi alla persona giusta?",
+  "ruleHelp": "**Vor dem Schreiben**\n- Leg eine Tabelle mit zwei Spalten an, eine je Person: Gewohnheiten, Interessen, Arbeitsweise.\n- Vergleiche Punkt für Punkt: erst die Gewohnheiten von beiden, dann die Interessen …\n- Beschreibe Tatsachen und Beispiele, statt zu urteilen: nicht „Karim ist unordentlich“, sondern „Karim lässt die Bücher auf dem Sofa liegen“.\n**Wörter zum Vergleichen:** mentre (während), invece (dagegen), però (aber) · anche (auch), tutti e due / tutte e due (alle beide) · più / meno … di (mehr / weniger … als), come (so … wie) · allora (dann, also), così (so, deshalb), insieme (gemeinsam).\n**Zum Schluss prüfen:** Adjektive angeglichen? Verben in der richtigen Person?"
  },
  "questions": [
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Confronta due persone inventate in 130–160 parole. Descrivi abitudini, interessi, modo di lavorare, una differenza che crea difficoltà e una soluzione condivisa. Evita caricature e giudizi assoluti.",
-   "modelAnswer": "Lena e Amir preparano insieme il giornale della scuola. Lena ama programmare ogni attività. Scrive una lista, controlla le scadenze e comincia dal compito più urgente. Amir preferisce raccogliere molte idee e decidere soltanto dopo aver parlato con gli altri. Lei lavora bene in silenzio, mentre lui trova utile discutere ad alta voce. Anche i loro interessi sono diversi: Lena segue le attività sportive, Amir si occupa di musica e teatro. Questa differenza permette al giornale di raccontare più aspetti della vita scolastica. A volte, però, Lena pensa che Amir perda tempo, mentre lui teme che una lista troppo precisa limiti le idee. Per risolvere il problema hanno diviso il lavoro in due momenti. Prima parlano liberamente per venti minuti; poi scelgono una proposta e preparano un piano. Lena controlla le informazioni, Amir organizza le interviste. Il progetto funziona meglio perché entrambi possono contribuire in modo diverso.",
+   "prompt": "Confronta due persone inventate in 100–130 parole. Descrivi abitudini, interessi, modo di lavorare, una differenza che crea difficoltà e una soluzione condivisa. Evita caricature e giudizi assoluti.",
+   "modelAnswer": "Lena e Amir preparano insieme il giornale della scuola. Lena organizza bene ogni attività: scrive una lista e comincia dal compito più urgente. Amir, invece, raccoglie molte idee e decide solo dopo una discussione con gli altri. Lei lavora meglio in silenzio, mentre lui parla volentieri con tutti. Anche i loro interessi sono diversi: Lena è più sportiva di Amir, lui si occupa di musica e teatro. A volte questa differenza crea problemi: per Lena le discussioni sono troppo lunghe, per Amir le liste sono troppo precise. Allora hanno trovato una soluzione: prima parlano liberamente per venti minuti, poi scelgono insieme una proposta e preparano un piano. Lena controlla le informazioni, Amir fa le interviste. Adesso il giornale è più interessante di prima e tutti e due sono contenti.",
    "lines": 15,
-   "explanation": "Controlla: (1) **Contenuto:** abitudini, interessi e modo di lavorare di tutte e due le persone, una differenza che crea difficoltà, una soluzione comune. (2) **Confronto:** mentre, invece, anche, tutti e due; comparativi (più … di). (3) **Rispetto:** niente caricature e niente giudizi assoluti (sempre, mai, tutti). (4) **Lingua:** presente per le abitudini, passato prossimo per la soluzione (hanno diviso), congiuntivo dopo pensare e temere (perda, limiti).",
-   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Gewohnheiten, Interessen und Arbeitsweise beider Personen, ein Unterschied, der Schwierigkeiten macht, eine gemeinsame Lösung. (2) **Vergleich:** mentre, invece, anche, tutti e due; Komparative (più … di). (3) **Respekt:** keine Übertreibungen und keine pauschalen Urteile (sempre, mai, tutti). (4) **Sprache:** Präsens für Gewohnheiten, passato prossimo für die Lösung (hanno diviso), congiuntivo nach pensare und temere (perda, limiti).",
-   "promptHelp": "Vergleiche zwei erfundene Personen in 130–160 Wörtern. Beschreibe Gewohnheiten, Interessen, Arbeitsweise, einen Unterschied, der Schwierigkeiten macht, und eine gemeinsame Lösung. Vermeide Übertreibungen und pauschale Urteile."
+   "explanation": "Controlla: (1) **Contenuto:** abitudini, interessi e modo di lavorare di tutte e due le persone, una differenza che crea difficoltà, una soluzione comune. (2) **Confronto:** mentre, invece, anche, tutti e due; comparativi (più … di). (3) **Rispetto:** niente caricature e niente giudizi assoluti (sempre, mai, tutti). (4) **Lingua:** presente per le abitudini, passato prossimo per la soluzione (hanno trovato).",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Gewohnheiten, Interessen und Arbeitsweise beider Personen, ein Unterschied, der Schwierigkeiten macht, eine gemeinsame Lösung. (2) **Vergleich:** mentre, invece, anche, tutti e due; Komparative (più … di). (3) **Respekt:** keine Übertreibungen und keine pauschalen Urteile (sempre, mai, tutti). (4) **Sprache:** Präsens für Gewohnheiten, passato prossimo für die Lösung (hanno trovato).",
+   "promptHelp": "Vergleiche zwei erfundene Personen in 100–130 Wörtern. Beschreibe Gewohnheiten, Interessen, Arbeitsweise, einen Unterschied, der Schwierigkeiten macht, und eine gemeinsame Lösung. Vermeide Übertreibungen und pauschale Urteile."
   }
  ],
  "reviewStatus": "unchecked"

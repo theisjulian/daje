@@ -1,0 +1,203 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-daje12-istituzioni-m2",
+ "title": "Stato e Chiesa: indipendenti e sovrani",
+ "language": "it",
+ "level": "B2",
+ "description": "Istituzioni, Stato e Chiesa · Stato e Chiesa: indipendenti e sovrani · livello medio.",
+ "topics": [
+  "Istituzioni, Stato e Chiesa",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Aufgaben und Lösungen: eigene (daje). Text: siehe nächste Quelle.",
+   "rights": "own"
+  },
+  {
+   "kind": "external",
+   "citation": "Text: Costituzione della Repubblica Italiana, Art. 3 Absatz 1; Art. 7; Art. 8, wörtlich; Apostrophe typografisch vereinheitlicht. Textgrundlage: Governo Italiano, Presidenza del Consiglio dei Ministri (www.governo.it): https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839, abgerufen am 29.12.2026. Amtliches Werk: Gesetzestexte sind nach Art. 5 der Legge 22 aprile 1941, n. 633 (italienisches Urheberrechtsgesetz) vom Urheberrechtsschutz ausgenommen.",
+   "url": "https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839",
+   "rights": "cleared",
+   "meta": {
+    "url": "https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839",
+    "author": "Assemblea Costituente",
+    "title": "Costituzione della Repubblica Italiana",
+    "site": "www.governo.it",
+    "date": "1947"
+   }
+  },
+  {
+   "kind": "external",
+   "citation": "Sachangaben zu 1870, 1929 und 1984 nach: Voce „Patti Lateranensi“, Wikipedia (it.wikipedia.org), https://it.wikipedia.org/wiki/Patti_Lateranensi, abgerufen am 29.12.2026; Daten und Inhalt der Änderung von 1984 abgeglichen mit Suchauszügen zur Legge 25 marzo 1985, n. 121 (www.normattiva.it) und zu Unterlagen von Senato und Camera dei deputati. Eigene Formulierungen.",
+   "url": "https://it.wikipedia.org/wiki/Patti_Lateranensi",
+   "rights": "cleared"
+  }
+ ],
+ "estimatedMinutes": 18,
+ "catalog": {
+  "origin": "own",
+  "cefr": "B2",
+  "foreignLanguageNo": 3,
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "5",
+   "unit": "Lehrplan · Kompetenzen und Themen",
+   "section": ""
+  },
+  "grade": 12,
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "It12/13 5"
+ },
+ "grammar": {
+  "topic": "daje12-istituzioni",
+  "topicTitle": "Istituzioni, Stato e Chiesa",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 3202,
+  "rule": "**L’Italia è una Repubblica parlamentare.** I poteri sono divisi:\n| **il Parlamento** (Camera dei deputati + Senato della Repubblica) | fa le **leggi**, vota la **fiducia** al Governo; è eletto per 5 anni |\n| **il Governo** (presidente del Consiglio + ministri) | guida la politica del Paese; ha bisogno della fiducia di **tutte e due** le Camere |\n| **il presidente della Repubblica** (capo dello Stato, 7 anni) | rappresenta l’unità nazionale, **nomina** il presidente del Consiglio, **promulga** le leggi, può **sciogliere** le Camere |\n| **la magistratura** (i giudici) | amministra la **giustizia**; è indipendente dagli altri poteri |\n| **Regioni, Province, Città metropolitane, Comuni** | enti autonomi con statuti propri; le 20 Regioni fanno anche leggi, 5 hanno uno statuto speciale |\n**Stato e Chiesa** – La Costituzione li definisce «indipendenti e sovrani» (art. 7). I loro rapporti si basano sui **Patti Lateranensi** (1929); nel 1984 è stato modificato **il Concordato**. Tutte le confessioni sono libere davanti alla legge (art. 8).\n**Parole utili:** _eleggere_ (i cittadini un deputato) ≠ _nominare_ (il presidente un ministro) · _approvare_ → _promulgare_ → _entrare in vigore_ · _dare / negare la fiducia_ · _dimettersi_\n**Attenzione:** _il presidente **del Consiglio**_ = capo del Governo; _il presidente **della Repubblica**_ = capo dello Stato. _La Camera_ da sola = la Camera dei deputati.",
+  "ruleHelp": "**Italien ist eine parlamentarische Republik.** _il Parlamento_ (Abgeordnetenkammer + Senat) macht die Gesetze und spricht der Regierung das Vertrauen aus (_la fiducia_); _il Governo_ = Ministerpräsident/in (_presidente del Consiglio_) und Minister, braucht das Vertrauen **beider** Kammern; _il presidente della Repubblica_ = Staatsoberhaupt, auf 7 Jahre gewählt: ernennt den Regierungschef, verkündet Gesetze (_promulgare_), kann die Kammern auflösen (_sciogliere_); _la magistratura_ = Richterschaft, unabhängig; _Regioni, Province, Città metropolitane, Comuni_ = selbstständige Gebietskörperschaften, 5 der 20 Regionen mit Sonderstatut (_statuto speciale_).\n**Staat und Kirche:** laut Verfassung „unabhängig und souverän“ (Art. 7). Grundlage sind die Lateranverträge (_Patti Lateranensi_, 1929); 1984 wurde das Konkordat geändert. Alle Bekenntnisse (_confessioni_) sind vor dem Gesetz frei (Art. 8).\n**Wörter:** _eleggere_ = wählen ≠ _nominare_ = ernennen; _entrare in vigore_ = in Kraft treten; _dimettersi_ = zurücktreten.\n**Achtung:** _presidente del Consiglio_ = Regierungschef/in, _presidente della Repubblica_ = Staatsoberhaupt."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "ordering",
+   "prompt": "Dall’Unità a oggi: metti gli avvenimenti in ordine cronologico.",
+   "promptHelp": "Von der Einigung bis heute: Bring die Ereignisse in die zeitliche Reihenfolge.",
+   "explanation": "1870: presa di Roma. 11 febbraio 1929: Patti Lateranensi. 1° gennaio 1948: entra in vigore la Costituzione. 18 febbraio 1984: accordo che modifica il Concordato.",
+   "explanationHelp": "1870: Einnahme Roms. 11. Februar 1929: Lateranverträge. 1. Januar 1948: Die Verfassung tritt in Kraft. 18. Februar 1984: Abkommen zur Änderung des Konkordats.",
+   "items": [
+    {
+     "id": "p1",
+     "text": "L’esercito italiano entra a Roma: i rapporti tra il Regno d’Italia e il papa si interrompono."
+    },
+    {
+     "id": "p2",
+     "text": "Mussolini e il cardinale Gasparri firmano i Patti Lateranensi: nasce lo Stato della Città del Vaticano."
+    },
+    {
+     "id": "p3",
+     "text": "Entra in vigore la Costituzione della Repubblica, che cita i Patti in uno dei suoi principi fondamentali."
+    },
+    {
+     "id": "p4",
+     "text": "Craxi e il cardinale Casaroli firmano un accordo che modifica il Concordato: il cattolicesimo non è più religione di Stato."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "matching",
+   "prompt": "Leggi i tre articoli. Che cosa significano, in parole semplici, queste espressioni?",
+   "promptHelp": "Lies die drei Artikel. Was bedeuten diese Ausdrücke in einfachen Worten?",
+   "explanation": "«in quanto» qui non vuol dire «perché»: con il congiuntivo (non contrastino) indica una condizione.",
+   "explanationHelp": "„in quanto“ heißt hier nicht „weil“: Mit dem congiuntivo (non contrastino) drückt es eine Bedingung aus („sofern“).",
+   "pairs": [
+    {
+     "id": "p1",
+     "left": "nel proprio ordine",
+     "right": "nel proprio campo"
+    },
+    {
+     "id": "p2",
+     "left": "eguali",
+     "right": "uguali"
+    },
+    {
+     "id": "p3",
+     "left": "senza distinzione di religione",
+     "right": "qualunque sia la fede di una persona"
+    },
+    {
+     "id": "p4",
+     "left": "le confessioni religiose",
+     "right": "le comunità di fede"
+    },
+    {
+     "id": "p5",
+     "left": "in quanto non contrastino con",
+     "right": "a condizione che non siano contrari a"
+    },
+    {
+     "id": "p6",
+     "left": "sulla base di intese",
+     "right": "partendo da accordi tra le due parti"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "categorize",
+   "prompt": "Vero, falso o non detto? Basati soltanto sui tre articoli, non su quello che sai già.",
+   "promptHelp": "Richtig, falsch oder nicht im Text? Stütze dich nur auf die drei Artikel, nicht auf dein Vorwissen.",
+   "explanation": "Falso: davanti alla legge la religione non conta (art. 3); se le due parti sono d’accordo, i Patti cambiano senza revisione della Costituzione (art. 7); lo Stato e la Chiesa sono indipendenti (art. 7). Sul numero dei cattolici e sulla scuola questi articoli non dicono niente.",
+   "explanationHelp": "Falsch: Vor dem Gesetz spielt die Religion keine Rolle (Art. 3); sind beide Seiten einverstanden, lassen sich die Verträge ohne Verfassungsänderung ändern (Art. 7); Staat und Kirche sind unabhängig (Art. 7). Zur Zahl der Katholiken und zur Schule sagen diese Artikel nichts.",
+   "categories": [
+    {
+     "id": "v",
+     "label": "vero"
+    },
+    {
+     "id": "f",
+     "label": "falso"
+    },
+    {
+     "id": "n",
+     "label": "non detto"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "Lo Stato e la Chiesa cattolica decidono ciascuno nel proprio campo.",
+     "category": "v"
+    },
+    {
+     "id": "i2",
+     "text": "La maggioranza degli italiani è cattolica.",
+     "category": "n"
+    },
+    {
+     "id": "i3",
+     "text": "Ogni modifica dei Patti richiede un cambiamento della Costituzione.",
+     "category": "f"
+    },
+    {
+     "id": "i4",
+     "text": "Le altre confessioni possono darsi statuti propri, ma devono rispettare le leggi italiane.",
+     "category": "v"
+    },
+    {
+     "id": "i5",
+     "text": "Chi non è cattolico ha meno diritti davanti alla legge.",
+     "category": "f"
+    },
+    {
+     "id": "i6",
+     "text": "Nelle scuole pubbliche si insegna la religione cattolica.",
+     "category": "n"
+    },
+    {
+     "id": "i7",
+     "text": "La Chiesa cattolica dipende dallo Stato italiano.",
+     "category": "f"
+    },
+    {
+     "id": "i8",
+     "text": "Anche con le altre confessioni lo Stato può raggiungere degli accordi.",
+     "category": "v"
+    }
+   ]
+  }
+ ],
+ "reading": {
+  "title": "Costituzione della Repubblica Italiana, artt. 3 (primo comma), 7 e 8",
+  "text": "Art. 3 (primo comma)\n\nTutti i cittadini hanno pari dignità sociale e sono eguali davanti alla legge, senza distinzione di sesso, di razza, di lingua, di religione, di opinioni politiche, di condizioni personali e sociali.\n\nArt. 7\n\nLo Stato e la Chiesa cattolica sono, ciascuno nel proprio ordine, indipendenti e sovrani.\n\nI loro rapporti sono regolati dai Patti Lateranensi. Le modificazioni dei Patti accettate dalle due parti, non richiedono procedimento di revisione costituzionale.\n\nArt. 8\n\nTutte le confessioni religiose sono egualmente libere davanti alla legge.\n\nLe confessioni religiose diverse dalla cattolica hanno diritto di organizzarsi secondo i propri statuti, in quanto non contrastino con l’ordinamento giuridico italiano.\n\nI loro rapporti con lo Stato sono regolati per legge sulla base di intese con le relative rappresentanze."
+ },
+ "reviewStatus": "unchecked"
+}

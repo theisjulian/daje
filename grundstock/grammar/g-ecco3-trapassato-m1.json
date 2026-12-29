@@ -1,0 +1,146 @@
+{
+ "format": "theis-learning-package",
+ "schemaVersion": "1.2",
+ "kind": "grammar",
+ "id": "g-ecco3-trapassato-m1",
+ "title": "La torta del nonno",
+ "language": "it",
+ "level": "B1",
+ "description": "Il trapassato prossimo · La torta del nonno · livello medio.",
+ "topics": [
+  "Il trapassato prossimo",
+  "Grammatik"
+ ],
+ "sources": [
+  {
+   "kind": "own",
+   "citation": "Eigene Übung (daje), Terzo anno, 2 · Vivere all’estero · Parte B.",
+   "rights": "own"
+  }
+ ],
+ "estimatedMinutes": 11,
+ "catalog": {
+  "origin": "textbook",
+  "textbook": {
+   "series": "Corso daje",
+   "volume": "3",
+   "unit": "2 · Vivere all’estero",
+   "section": "Parte B"
+  },
+  "grade": 10,
+  "foreignLanguageNo": 3,
+  "cefr": "B1",
+  "tags": [
+   "grammatik"
+  ],
+  "curriculum": "LehrplanPLUS Gymnasium Bayern, Italienisch (3. Fremdsprache), Jgst. 10 · trapassato prossimo (Indikativ)"
+ },
+ "grammar": {
+  "topic": "ecco3-trapassato",
+  "topicTitle": "Il trapassato prossimo",
+  "difficulty": "mittel",
+  "origin": "own",
+  "order": 31,
+  "rule": "Il **trapassato prossimo** = **imperfetto** di _avere_ o _essere_ + **participio passato**.\n| avere | **avevo, avevi, aveva, avevamo, avevate, avevano** + visto |\n| essere | **ero, eri, era, eravamo, eravate, erano** + partito / partita / partiti / partite |\nIndica un’azione che è successa **prima** di un’altra azione nel passato:\n_Quando ho acceso la TV, la partita **era** già **finita**._ (prima: la partita finisce · dopo: accendo la TV)\nSi usa spesso con **già**, **appena**, **non … ancora**, **mai … prima**: _Non **avevo** mai **visto** il mare prima._\nCon **essere** il participio concorda con il soggetto: _Sara **era** già **uscita**._",
+  "ruleHelp": "**Trapassato prossimo** (Plusquamperfekt) = Imperfekt von avere / essere + Partizip: _avevo visto_ (ich hatte gesehen), _ero partito/-a_ (ich war abgefahren).\nEs drückt aus, was **vor** einem anderen Ereignis in der Vergangenheit passiert war: _Quando ho acceso la TV, la partita era già finita._\nHäufig mit già, appena, non … ancora, mai … prima. Hilfsverb und Angleichung wie beim passato prossimo."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "prompt": "Jonas è in scambio a Torino. Che cosa era successo prima? Completa con il trapassato prossimo.",
+   "promptHelp": "Jonas ist zum Austausch in Turin. Was war vorher passiert? Ergänze das trapassato prossimo.",
+   "explanation": "Con essere: uscire, arrivare, succedere (erano usciti, ero arrivato, era successo). Gli altri verbi vogliono avere: aveva lasciato, aveva aperto. Mai sta tra l’ausiliare e il participio.",
+   "explanationHelp": "Mit essere: uscire, arrivare, succedere; das Partizip richtet sich nach dem Subjekt. Die übrigen Verben brauchen avere. mai steht zwischen Hilfsverb und Partizip.",
+   "type": "gap_fill",
+   "text": "La mia prima mattina a Torino mi sono svegliato alle dieci. In casa non c’era nessuno: i Ferrero (uscire) [[g1]] presto. Sul tavolo la signora Ferrero (lasciare) [[g2]] un biglietto, ma io non riuscivo a leggere la sua scrittura.\nAvevo una fame terribile. La sera prima (arrivare, io) [[g3]] a mezzanotte e non (mangiare) [[g4]] niente. Ho aperto il frigorifero e ho visto una torta al cioccolato. Ne ho preso una fetta, poi un’altra.\nA mezzogiorno è tornata Giulia. Ha guardato la torta ed è diventata pallida: «Non hai letto il biglietto?» Sua madre mi (chiedere) [[g5]] di non toccare la torta: era quella che la nonna (ordinare) [[g6]] in pasticceria per il compleanno del nonno!\nPer fortuna nella via accanto (aprire) [[g7]] da poco un’altra pasticceria. Siamo corsi lì e abbiamo comprato una torta nuova.\nAlla festa il nonno era felicissimo: «Non (mai · mangiare, io) [[g8]] una torta così buona!» Giulia e io ci siamo guardati. Nessuno ha mai saputo che cosa (succedere) [[g9]] quella mattina.",
+   "gaps": [
+    {
+     "id": "g1",
+     "acceptedAnswers": [
+      "erano usciti"
+     ]
+    },
+    {
+     "id": "g2",
+     "acceptedAnswers": [
+      "aveva lasciato"
+     ]
+    },
+    {
+     "id": "g3",
+     "acceptedAnswers": [
+      "ero arrivato"
+     ]
+    },
+    {
+     "id": "g4",
+     "acceptedAnswers": [
+      "avevo mangiato"
+     ]
+    },
+    {
+     "id": "g5",
+     "acceptedAnswers": [
+      "aveva chiesto"
+     ]
+    },
+    {
+     "id": "g6",
+     "acceptedAnswers": [
+      "aveva ordinato"
+     ]
+    },
+    {
+     "id": "g7",
+     "acceptedAnswers": [
+      "aveva aperto"
+     ]
+    },
+    {
+     "id": "g8",
+     "acceptedAnswers": [
+      "avevo mai mangiato"
+     ]
+    },
+    {
+     "id": "g9",
+     "acceptedAnswers": [
+      "era successo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "prompt": "Che cosa è successo prima, che cosa dopo? Metti i fatti in ordine cronologico.",
+   "promptHelp": "Was geschah zuerst, was danach? Bring die Ereignisse in die zeitliche Reihenfolge.",
+   "type": "ordering",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Jonas arriva a Torino."
+    },
+    {
+     "id": "i2",
+     "text": "La signora Ferrero scrive un biglietto ed esce."
+    },
+    {
+     "id": "i3",
+     "text": "Jonas mangia due fette di torta."
+    },
+    {
+     "id": "i4",
+     "text": "Giulia torna a casa."
+    },
+    {
+     "id": "i5",
+     "text": "Jonas e Giulia comprano una torta nuova."
+    },
+    {
+     "id": "i6",
+     "text": "Il nonno festeggia il compleanno."
+    }
+   ]
+  }
+ ]
+}

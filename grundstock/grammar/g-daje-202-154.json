@@ -40,7 +40,9 @@
     "topicTitle": "Preposizioni nel racconto",
     "difficulty": "mittel",
     "origin": "own",
-    "order": 1154
+    "order": 1154,
+    "rule": "| **preposizione** | **si usa per …** | **esempi** |\n| **di** | possesso, tema, materia | _la bici **di** Sara, un libro **di** storia_ |\n| **a** | città, ora, destinatario | _**a** Siena, **alle** otto, scrivo **a** Luca_ |\n| **da** | provenienza, «a casa di», inizio nel tempo | _vengo **da** Berna, sono **dal** medico, studio qui **da** due anni_ |\n| **in** | Paese, regione, molti luoghi, mezzo | _**in** Italia, **in** Toscana, **in** centro, **in** autobus_ |\n| **con** | compagnia, strumento | _**con** gli amici, scrivo **con** la penna_ |\n| **su** | posizione, argomento | _il gatto è **sul** letto, un film **su** Roma_ |\n| **per** | scopo, destinatario, durata | _un regalo **per** te, ho dormito **per** dieci ore_ |\n| **tra / fra** | in mezzo a due cose, tempo futuro | _**tra** il bar e la banca, **tra** una settimana_ |\n**di, a, da, in, su + articolo** diventano una parola: _del, alla, dagli, nello, sui …_\n**Attenzione:** _vado **a** casa, **a** scuola_, ma _**in** classe, **in** ufficio_ · _prima **di** uscire_.",
+    "ruleHelp": "- **di**: wessen? worüber? welches Fach? · **a**: Städte, Uhrzeit, wem? · **da**: woher? bei/zu einer Person, seit wann?\n- **in**: Länder, Regionen, viele Orte, Verkehrsmittel · **con**: mit · **su**: auf, über (Thema)\n- **per**: für, um zu, wie lange? · **tra / fra**: zwischen, „in“ + Zeitraum in der Zukunft\nDrei Fallen: „**seit** zwei Jahren“ = _**da** due anni_ (mit Präsens) · „**in** einer Woche“ = _**tra** una settimana_ · „**zum** Arzt“ = _**dal** medico_.\n**di, a, da, in, su** verschmelzen mit dem bestimmten Artikel (_del, alla, dagli, nello, sui_)."
   },
   "questions": [
     {
@@ -137,7 +139,7 @@
       "type": "gap_fill",
       "prompt": "Usa la stessa struttura in frasi nuove.",
       "promptHelp": "Wende dieselbe Struktur in neuen Sätzen an.",
-      "text": "1. Il corso comincia (a + le) nove. → [[g1]]\n2. La chiave è (in + lo) zaino. → [[g2]]\n3. Il programma è (su + la) porta. → [[g3]]\n4. Torniamo (da + il) museo. → [[g4]]\n5. Scrivo (a + gli) organizzatori. → [[g5]]\n6. I colori (di + le) fotografie sono vivaci. → [[g6]]\n7. Metto i libri (su + lo) scaffale. → [[g7]]\n8. Parliamo (di + i) risultati. → [[g8]]\n9. Aspetto (in + la) sala. → [[g9]]",
+      "text": "1. Il corso comincia (a + le) nove. → [[g1]]\n2. La chiave è (in + lo) zaino. → [[g2]]\n3. Il programma è (su + la) porta. → [[g3]]\n4. Torniamo (da + il) museo. → [[g4]]\n5. Scrivo (a + gli) organizzatori. → [[g5]]\n6. I colori (di + le) fotografie sono vivaci. → [[g6]]\n7. Metto i libri (su + lo) scaffale. → [[g7]]\n8. Parliamo (di + i) risultati. → [[g8]]\n9. Vi aspetto (in + la) piazza del museo. → [[g9]]",
       "gaps": [
         {
           "id": "g1",

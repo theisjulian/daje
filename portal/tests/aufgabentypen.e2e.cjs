@@ -748,6 +748,7 @@ const submit = async (page, how) => {
 
     await step('Zurück-Taste: Grammatikthema → Übung → zurück → vor; Antworten bleiben', async () => {
       await page.goto(base + '?seite=grammatik', { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.querySelectorAll('details.et').forEach(d => (d.open = true)));
       await page.locator('[data-gr-topic="ecco1-artikel-sg"]').first().tap();
       await page.waitForSelector('.rule-card');
       const id = await page.evaluate(() => contentList('grammar').find(x => x.grammar.topic === 'ecco1-artikel-sg' && x.questions[0].type === 'gap_choice').id);

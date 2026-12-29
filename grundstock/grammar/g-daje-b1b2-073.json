@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 30,
  "catalog": {
   "origin": "own",
   "cefr": "B1",
@@ -40,7 +40,8 @@
   "topicTitle": "Raccontare esperienze interculturali",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 3073
+  "order": 3073,
+  "kern": false
  },
  "questions": [
   {

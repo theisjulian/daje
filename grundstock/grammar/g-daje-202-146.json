@@ -18,7 +18,7 @@
    "rights": "own"
   }
  ],
- "estimatedMinutes": 15,
+ "estimatedMinutes": 8,
  "catalog": {
   "origin": "own",
   "cefr": "A2",
@@ -40,25 +40,20 @@
   "topicTitle": "L’imperfetto",
   "difficulty": "mittel",
   "origin": "own",
-  "order": 1146
+  "order": 1146,
+  "kern": false
  },
  "questions": [
   {
    "id": "q1a",
    "type": "gap_fill",
    "prompt": "Completa le forme dell’imperfetto. (parte 1/3)",
-   "text": "venire · imperfetto · io → [[g1]]\nvenire · imperfetto · tu → [[g2]]\nvenire · imperfetto · lui/lei → [[g3]]\nvenire · imperfetto · noi → [[g4]]\nvenire · imperfetto · voi → [[g5]]\nvenire · imperfetto · loro → [[g6]]\ncapire · imperfetto · io → [[g7]]\ncapire · imperfetto · tu → [[g8]]\ncapire · imperfetto · lui/lei → [[g9]]",
+   "text": "venire · imperfetto · io → [[g1]]\nvenire · imperfetto · lui/lei → [[g3]]\nvenire · imperfetto · noi → [[g4]]\ncapire · imperfetto · lui/lei → [[g9]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
       "venivo"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "venivi"
      ]
     },
     {
@@ -71,30 +66,6 @@
      "id": "g4",
      "acceptedAnswers": [
       "venivamo"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "venivate"
-     ]
-    },
-    {
-     "id": "g6",
-     "acceptedAnswers": [
-      "venivano"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "capivo"
-     ]
-    },
-    {
-     "id": "g8",
-     "acceptedAnswers": [
-      "capivi"
      ]
     },
     {
@@ -111,30 +82,12 @@
    "type": "gap_fill",
    "prompt": "Completa le forme dell’imperfetto. (parte 2/3)",
    "promptHelp": "Ergänze die Formen des imperfetto. (Teil 2/3)",
-   "text": "capire · imperfetto · noi → [[g1]]\ncapire · imperfetto · voi → [[g2]]\ncapire · imperfetto · loro → [[g3]]\nsapere · imperfetto · io → [[g4]]\nsapere · imperfetto · tu → [[g5]]\nsapere · imperfetto · lui/lei → [[g6]]\nsapere · imperfetto · noi → [[g7]]\nsapere · imperfetto · voi → [[g8]]\nsapere · imperfetto · loro → [[g9]]",
+   "text": "capire · imperfetto · loro → [[g3]]\nsapere · imperfetto · tu → [[g5]]\nsapere · imperfetto · voi → [[g8]]",
    "gaps": [
-    {
-     "id": "g1",
-     "acceptedAnswers": [
-      "capivamo"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "capivate"
-     ]
-    },
     {
      "id": "g3",
      "acceptedAnswers": [
       "capivano"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "sapevo"
      ]
     },
     {
@@ -144,27 +97,9 @@
      ]
     },
     {
-     "id": "g6",
-     "acceptedAnswers": [
-      "sapeva"
-     ]
-    },
-    {
-     "id": "g7",
-     "acceptedAnswers": [
-      "sapevamo"
-     ]
-    },
-    {
      "id": "g8",
      "acceptedAnswers": [
       "sapevate"
-     ]
-    },
-    {
-     "id": "g9",
-     "acceptedAnswers": [
-      "sapevano"
      ]
     }
    ]
@@ -174,36 +109,12 @@
    "type": "gap_fill",
    "prompt": "Completa le forme dell’imperfetto. (parte 3/3)",
    "promptHelp": "Ergänze die Formen des imperfetto. (Teil 3/3)",
-   "text": "uscire · imperfetto · io → [[g1]]\nuscire · imperfetto · tu → [[g2]]\nuscire · imperfetto · lui/lei → [[g3]]\nuscire · imperfetto · noi → [[g4]]\nuscire · imperfetto · voi → [[g5]]\nuscire · imperfetto · loro → [[g6]]\ndormire · imperfetto · io → [[g7]]\ngiocare · imperfetto · noi → [[g8]]\nleggere · imperfetto · tu → [[g9]]",
+   "text": "uscire · imperfetto · io → [[g1]]\nuscire · imperfetto · loro → [[g6]]\ndormire · imperfetto · io → [[g7]]\ngiocare · imperfetto · noi → [[g8]]\nleggere · imperfetto · tu → [[g9]]",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
       "uscivo"
-     ]
-    },
-    {
-     "id": "g2",
-     "acceptedAnswers": [
-      "uscivi"
-     ]
-    },
-    {
-     "id": "g3",
-     "acceptedAnswers": [
-      "usciva"
-     ]
-    },
-    {
-     "id": "g4",
-     "acceptedAnswers": [
-      "uscivamo"
-     ]
-    },
-    {
-     "id": "g5",
-     "acceptedAnswers": [
-      "uscivate"
      ]
     },
     {
