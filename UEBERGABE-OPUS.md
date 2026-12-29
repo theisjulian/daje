@@ -2276,3 +2276,12 @@ Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
 - **52:** Artikel- und Plurallisten am Handy mit Wort und Bedeutung in einer Spalte (`gcZeilen` in `views.js`); Verbfilter je eine wischbare Reihe.
 - **53–54:** Hören, Rückfragen, Vertretungsstunde und Unterrichtsmappe am Handy; Prüfliste mit eigenem Pfeil.
 - Durchsicht aller Hauptseiten auf vier Breiten: `portal/tests/darstellung50.e2e.cjs`.
+
+## Build 55–59 (29.12.2026): Lehrplan-Ansicht, Durchsicht aller Übungen
+
+- **Lehrplan:** `portal/dist/lehrplan-data.js` hält je Klasse Etappen, Punkte und zugehörige Themen; `lehrplan.js` zeigt sie. Zuordnung ist eigene Arbeit nach dem LehrplanPLUS, keine amtliche Freigabe: In der App steht deshalb „orientiert sich“. Punkte ohne Übung bleiben sichtbar. Zwillingsthemen von Kl. 12 und 13 zählt `lpEinmal` nur einmal.
+- **Neues Thema anlegen:** Paket in `grundstock/grammar`, Verweis in `lehrplan-data.js`; `lehrplan55.e2e.cjs` meldet jedes Thema ohne Platz und jeden Verweis ohne Ziel.
+- **Durchsicht:** rund 1650 Übungen einzeln gelesen (Italienisch, Didaktik, Länge, Stufe, Zeitangabe), rund 700 geändert. Doppelnde Übungen stehen mit `grammar.kern: false` nur unter „Mehr Übung“ (Vertrag erlaubt nur `false`). Alte Lernstände wurden gegen alle geänderten Übungen geprüft.
+- **Neu:** Regionen, Ferien, Karneval, Dialekte (Wikipedia, Istat), Institutionen/Staat und Kirche (Verfassung), Aussprache, Plurale, Einstiege und Lücken Kl. 9–13. Jedes Thema hat einen Merkkasten; Tabellen darin ohne Trennzeile `|---|`, erste Zeile fett.
+- **Nicht geprüft:** Die Jahre 1870, 1929 und 1984 in `g-daje12-istituzioni-m2` stützen sich auf Wikipedia und Suchauszüge, nicht auf den amtlichen Volltext. Neue Übungen mit fremden Quellen tragen „Noch nicht fachlich geprüft“, bis eine Lehrkraft sie freigibt.
+- **Einstieg** (`teacherNotes.warmup`) nur bei der ersten Übung eines Themas und so formuliert, dass er allein zu Hause funktioniert.
