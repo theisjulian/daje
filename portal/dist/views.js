@@ -609,7 +609,7 @@ function learnerHome(list, p) {
     const i = k.indexOf(x);
     return i >= 0 ? `Kern ${i + 1} von ${k.length}` : GRAMMAR_LEVELS[x.grammar.difficulty] || '';
   };
-  const gramCard = x => `<button class="next-card${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="eyebrow">${x === begun ? 'Angefangen' : x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(x === review ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : kernStand(x))}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
+  const gramCard = x => `<button class="next-card is-gram${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="ico" aria-hidden="true">${icon('grammatik')}</span><span class="eyebrow">${x === begun ? 'Angefangen' : x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(x === review ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : kernStand(x))}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
   const line = fresh
     ? 'Grammatik, Wortschatz, Verben und Hörverstehen. In deinem Tempo.'
     : doneToday >= goal
@@ -650,7 +650,7 @@ function learnerHome(list, p) {
     ${sectionHead('', 'Was möchtest du üben?')}
     ${areaTiles(false)}
     ${fresh && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
-    ${more.length && !(lang === 'it' && lj >= 5) ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail">${more.map(lessonCard).join('')}</div>` : ''}
+    ${more.length && !(lang === 'it' && lj >= 5) ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail is-reihen">${more.map(lessonCard).join('')}</div>` : ''}
     <div class="stat-row" aria-label="Dein Lernstand">
       <button data-nav="fortschritt"><b>Mein Fortschritt</b><span>Stärken und Schwächen${typeof ACC !== 'undefined' && ACC.user ? ' · im Konto gespeichert' : ''}</span></button>
       <button data-nav="sammlung"><b>Merkliste</b><span>${p.favorites.length ? `${p.favorites.length} gemerkt` : 'noch leer'}</span></button>
@@ -841,10 +841,10 @@ function playerHTML(x) {
     const host = (() => { try { return new URL(x.media.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
     // Build 24 (S23-11): Dauer aus der Beschreibung („(ca. 1,5 Minuten)“) als Chip; in der iOS-App ein Satz, wie man zurückkommt
     const dauer = /\(ca\. ([\d,–-]+) Minuten\)/.exec(x.description || '');
-    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}${dauer ? ` · <span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : '' /* Build 37 (D36-21): Dauer in der Zeile der Adresse, keine Kapsel */}</p></div></div><a class="button primary large link-go" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-offline">Braucht Internet</p><p class="player-note link-app-hinweis">Öffnet Safari · zurück oben links „◀ daje“</p><p class="player-note">${hoerVorherHTML(x) ? '' : 'Lies zuerst die Aufgaben. ' /* Build 42 (L41-21): sonst sagt es schon der Kasten darunter */}Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
+    return `<div class="player-frame film"><div class="film-card is-link"><span class="film-ico" aria-hidden="true">${icon('hoeren')}</span><span class="film-kicker">Weblink</span><b>${esc(x.media.provider || host)}</b><p>${esc(host)}${dauer ? ` · <span class="link-dauer">ca. ${esc(dauer[1])} Min.</span>` : '' /* Build 37 (D36-21): Dauer in der Zeile der Adresse, keine Kapsel */}</p></div></div><a class="button primary large link-go" href="${esc(x.media.url)}" target="_blank" rel="noopener noreferrer">Beim Anbieter öffnen</a><p class="player-note link-offline">Braucht Internet</p><p class="player-note link-app-hinweis">Öffnet Safari · zurück oben links „◀ daje“</p><p class="player-note">${hoerVorherHTML(x) ? '' : 'Lies zuerst die Aufgaben. ' /* Build 42 (L41-21): sonst sagt es schon der Kasten darunter */}Steht dort auch der Text, lies ihn erst nach dem Lösen.</p>`;
   }
   if (x.media.type === 'film') {
-    return `<div class="player-frame film"><div class="film-card"><span class="film-kicker">Film${x.media.year ? ' · ' + x.media.year : ''}</span><b>${esc(x.media.title)}</b>${x.media.scene ? `<p>${esc(x.media.scene)}</p>` : ''}</div></div><p class="player-note">Die Szene zeigt deine Lehrkraft im Unterricht. Die Aufgaben kannst du trotzdem schon ansehen und danach lösen.</p>${x.media.trailerVideoId ? `<p class="player-note"><a href="https://www.youtube.com/watch?v=${x.media.trailerVideoId}" target="_blank" rel="noopener">Trailer ansehen</a></p>` : ''}`;
+    return `<div class="player-frame film"><div class="film-card"><span class="film-ico is-film" aria-hidden="true"></span><span class="film-kicker">Film${x.media.year ? ' · ' + x.media.year : ''}</span><b>${esc(x.media.title)}</b>${x.media.scene ? `<p>${esc(x.media.scene)}</p>` : ''}</div></div><p class="player-note">Die Szene zeigt deine Lehrkraft im Unterricht. Die Aufgaben kannst du trotzdem schon ansehen und danach lösen.</p>${x.media.trailerVideoId ? `<p class="player-note"><a href="https://www.youtube.com/watch?v=${x.media.trailerVideoId}" target="_blank" rel="noopener">Trailer ansehen</a></p>` : ''}`;
   }
   if (x.media.type === 'youtube') {
     return `<div class="player-frame" id="youtube-container" data-cover>
@@ -1007,9 +1007,9 @@ function gcListe(text) {
 }
 /* Build 52: Zeilen „il / la / lo nome (die Bedeutung)“ als <span class="gcz"> – am Handy steht die Auswahl links, das Wort mit
    seiner Bedeutung rechts daneben in einer Spalte (CSS). Umbrüche bleiben im HTML, überall sonst sieht es aus wie vorher. */
-const gcZeilen = html => {
+const gcZeilen = (html, reihe = false) => {
   const zeilen = html.split(/<br>|\n/);
-  if (zeilen.length < 4 || !html.includes('class="gl-de"')) return html;
+  if (zeilen.length < 4 || !(reihe || html.includes('class="gl-de"'))) return html;
   const flach = l => l.replace(/<span class="nw">([^<]*)<\/span>/g, '$1').replace(/<span class="gl-de">([^<]*)<\/span>/g, '$1');
   const teile = zeilen.map(l => /^\s*<span class="(gc|gap-paar)[\s"]/.test(l) && flach(l).match(/^(.*<\/span>)\s*([^<>(]+)(\([^<>]*\))?\s*$/));
   if (!teile.every(Boolean)) return html;
@@ -1747,11 +1747,11 @@ function questionHTML(x, q, index, state) {
       '</div>';
   } else if (q.type === 'gap_choice')
     // Build 37 (D36-15): kurze Zeilen mit je einer Lücke („il / la / lo parco“) als Liste – ab 700 px zweispaltig (CSS .gc-liste)
-    field = `<p class="gap-text${gcListe(q.text) ? ' gc-liste' : ''}" ${gcListe(q.text) ? `style="--gc-b: ${gcBreite(q)}ch"` : ''} lang="${x.language}">${gcZeilen(gapHTML(q.text, (id, n) => {
+    field = `${gcReihe(q) ? '<div class="gc-rahmen">' : ''}<p class="gap-text${gcListe(q.text) ? ' gc-liste' : ''}${gcReihe(q) ? ' gc-reihe' + (q.gaps.some(g => g.options.length > 3 || g.options.join('').length > 6) || String(q.text).split('\n').some(l => plainRich(l.replace(GAP_MARK, '')).trim().length > 10) ? ' gc-lang' : '') : ''}" ${gcListe(q.text) ? `style="--gc-b: ${gcBreite(q)}ch"` : ''} lang="${x.language}">${gcZeilen(gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
       return mitNr(n, val === g.answer, ixChoiceGap(q, id, n, val, val === g.answer, state.checked));
-    }, true))}</p>`;
+    }, true), gcReihe(q))}</p>${gcReihe(q) ? '</div>' : ''}`;
   else if (q.type === 'note_fill') {
     const qAns = q.gaps.flatMap(g => g.acceptedAnswers);
     const html = gapHTML(q.text, (id, n) => {
@@ -2415,6 +2415,39 @@ function lessonSaveButton(id) {
   return `<button type="button" class="save-content save-icon${on ? ' saved' : ''}" data-favorite-kind="listening" data-favorite-id="${esc(id)}" aria-pressed="${on}" aria-label="Merken" title="${on ? 'Gemerkt' : 'Merken'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4.2L5.5 21V4.5a1 1 0 0 1 1-1Z"/></svg></button>`;
 }
 /* Merkkasten einer Grammatikübung: Absätze, Listen („- “), Tabellen („| a | b |“), **fett**, _kursiv_. */
+/* Build 68: Formenreihen im Merkkasten („essere → **sarò**, avere → **avrò**, …“) stehen am Bildschirm als Raster statt als
+   Fließtext. Der Text bleibt Zeichen für Zeichen gleich (Druck, Vorlesen, Suche); nur Zeilen ab fünf kurzen Paaren. */
+function rulePaare(zeile, lang) {
+  const PAAR = /^\s*(\S(?:.{0,22}\S)?) → (\S(?:.{0,26}\S)?)\s*$/;
+  const teile = [];
+  let rest = String(zeile), kopf = '', m;
+  // Anfang bis zum letzten Doppelpunkt vor dem ersten Pfeil ist die Überschrift der Reihe
+  const pfeil = rest.indexOf('→'), dp = rest.lastIndexOf(':', pfeil);
+  if (pfeil < 0) return '';
+  if (dp >= 0) {
+    const ende = /^:\*\*/.test(rest.slice(dp)) ? dp + 3 : dp + 1;
+    kopf = rest.slice(0, ende);
+    rest = rest.slice(ende);
+  }
+  let schluss = '';
+  // Nach dem letzten Paar darf ein ganzer Satz folgen (Beispiele)
+  const satz = rest.search(/\.(?:\s+|$)/);
+  if (satz >= 0) (schluss = rest.slice(satz)), (rest = rest.slice(0, satz));
+  const RE = /([,;·])\s+/;
+  while (rest) {
+    m = rest.match(RE);
+    teile.push(m ? [rest.slice(0, m.index), m[1]] : [rest, '']);
+    rest = m ? rest.slice(m.index + m[0].length) : '';
+  }
+  if (teile.length < 5 || !teile.every(([t]) => PAAR.test(t) && (t.match(/\*\*/g) || []).length % 2 === 0 && (t.match(/_/g) || []).length % 2 === 0)) return '';
+  const paare = teile
+    .map(([t, z]) => {
+      const [, a, b] = t.match(PAAR);
+      return `<span class="rp"><span class="rp-a">${rich(a)}</span> <span class="rp-z">→</span> <span class="rp-b">${rich(b)}</span><span class="rp-k">${z === '·' ? ' ·' : z}</span></span>`;
+    })
+    .join(' ');
+  return `${rich(kopf)} <span class="rule-paare" lang="${lang}">${paare}</span><span class="rp-k">${schluss ? '. ' : ''}</span>${rich(schluss.replace(/^\.\s*/, ''))}`;
+}
 function ruleHTML(text, lang) {
   const inline = rich; // gleiche Auszeichnungen wie in den Übungen
   // Zeilen nach Art gruppieren (Text, Liste, Tabelle), auch ohne Leerzeile dazwischen.
@@ -2474,7 +2507,7 @@ function ruleHTML(text, lang) {
         return `<div class="rule-scroll" tabindex="0"><table class="${cls}">${thead}<tbody>${body.map((r, ri) => `<tr${(boldHead || wordHead) && ri === 0 ? ' class="rt-headrow"' : ''}${srHead && ri === 0 ? ' aria-hidden="true"' : ''}>${r.map(corner && ri > 0 ? rowTd : td).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
       if (lines.every(l => /^\s*- /.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('')}</ul>`;
-      return `<p>${lines.map(inline).join('</p><p class="rl">')}</p>`;
+      return `<p>${lines.map(l => rulePaare(l, lang) || inline(l)).join('</p><p class="rl">')}</p>`;
     })
     .join('');
 }

@@ -19666,3 +19666,91 @@ html:not(.is-beamer)[data-skin] .lesson-page .mt.is-streifen .mt-slot > .ix-chip
 #main .is-runde > .vb-card { width: 100%; max-width: 760px; margin-inline: auto; }
 @media (min-width: 700px) { #main .is-runde > .runde-kopf { width: 100%; max-width: 760px; margin-inline: auto; } #main .is-runde > .vb-card { padding: 32px; } }
 @media (max-width: 560px) { #main .is-runde .vb-actions > .button.primary { flex: 1 1 100%; min-height: 50px; } }
+
+/* ===== Build 68 · Auswahl-Listen als Umschalter, Formenreihen im Merkkasten als Raster ===== */
+@media screen {
+  html:not(.is-beamer) .lesson-page .q .gap-text.gc-reihe { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 14px; columns: auto; line-height: 1.35; }
+  html:not(.is-beamer) .gap-text.gc-reihe > br { display: none; }
+  html:not(.is-beamer) .gap-text.gc-reihe > .gcz { grid-column: span 2; display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-columns: subgrid; column-gap: inherit; align-items: center; padding: 6px 0; border-top: 1px solid var(--hairline); }
+  html:not(.is-beamer) .gap-text.gc-reihe > .gcz:first-child { border-top: 0; }
+  .gap-text.gc-reihe > .gcz > .gcz-t { min-width: 0; font-size: 1.04em; }
+  .gap-text.gc-reihe > .gcz > .gcz-t::before { content: none; }
+  html:not(.is-beamer) .gc-reihe .gap-paar { display: flex; align-items: center; gap: 6px; }
+  html:not(.is-beamer)[data-skin] .lesson-page .gc-reihe .gc.gc:is(.gc, .is-set, .is-wrong) { display: flex; flex: 1; width: 100%; margin: 0; padding: 3px; gap: 2px; border-radius: 13px; background: color-mix(in srgb, var(--blue) 8%, transparent); box-shadow: none; }
+  html:not(.is-beamer) .lesson-page .gc-reihe .gc .gc-w { flex: 1 0 auto; display: flex; }
+  html:not(.is-beamer) .gc-reihe .gc-sep { display: none; }
+  html:not(.is-beamer)[data-skin] .lesson-page .gc-reihe.gap-text .gc :is(.gc-o, .gc-pick) { flex: 1; min-width: 46px; min-height: 40px; margin: 0; padding: 4px 10px; border: 0; border-radius: 10px; font: inherit; font-weight: 600; text-align: center; box-shadow: none; }
+  html:not(.is-beamer)[data-skin] .lesson-page .gc-reihe.gap-text .gc.is-set .gc-o { color: var(--label-2, var(--muted)); font-weight: 500; }
+  html:not(.is-beamer)[data-skin] .lesson-page .gc-reihe.gap-text .gc.is-set .gc-pick { background: var(--blue); color: var(--on-accent, #fff); box-shadow: 0 4px 10px -6px var(--blue); }
+  html:not(.is-beamer)[data-skin] .lesson-page .gc-reihe.gap-text .gc.is-correct .gc-pick { background: color-mix(in srgb, var(--ex-ok) 15%, transparent); color: color-mix(in srgb, var(--ex-ok) 80%, var(--label)); box-shadow: inset 0 0 0 1.5px var(--ex-ok); }
+  html:not(.is-beamer)[data-skin] .lesson-page .gc-reihe.gap-text .gc.is-wrong .gc-pick { background: color-mix(in srgb, var(--ex-bad) 13%, transparent); color: color-mix(in srgb, var(--ex-bad) 85%, var(--label)); box-shadow: inset 0 0 0 1.5px var(--ex-bad); }
+}
+html:not(.is-beamer) .gc-rahmen { container-type: inline-size; }
+@container (min-width: 540px) {
+  html:not(.is-beamer) .lesson-page .q .gap-text.gc-reihe:not(.gc-lang) { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
+  html:not(.is-beamer) .gap-text.gc-reihe:not(.gc-lang) > .gcz:nth-of-type(2) { border-top: 0; }
+}
+@media (max-width: 350px) { html:not(.is-beamer)[data-skin] .lesson-page .gc-reihe.gap-text .gc :is(.gc-o, .gc-pick) { min-width: 38px; padding-inline: 6px; } }
+@media screen {
+  html:not(.is-beamer) .rule-card .rule-paare { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--rp-b, 172px)), 1fr)); gap: 6px; margin: 8px 0 10px; }
+  html:not(.is-beamer) .rule-card .rp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; padding: 7px 11px; border-radius: 11px; background: color-mix(in srgb, var(--blue) 6%, transparent); line-height: 1.35; }
+  html:not(.is-beamer) .rule-card .rp-a { color: var(--label-2, var(--muted)); }
+  html:not(.is-beamer) .rule-card .rp-z { color: var(--blue); opacity: 0.7; }
+  html:not(.is-beamer) .rule-card .rp-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media screen and (max-width: 420px) {
+  html:not(.is-beamer)[data-skin] .lesson-page .gc-reihe.gap-text .gc:has(.gc-w:nth-child(4)) :is(.gc-o, .gc-pick) { min-width: 36px; padding-inline: 6px; }
+  .gap-text.gc-reihe > .gcz > .gcz-t { font-size: 1em; }
+}
+@container (min-width: 780px) {
+  html:not(.is-beamer) .lesson-page .q .gap-text.gc-reihe.gc-lang { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
+  html:not(.is-beamer) .gap-text.gc-reihe.gc-lang > .gcz:nth-of-type(2) { border-top: 0; }
+}
+@media screen and (max-width: 560px) { html:not(.is-beamer) .rule-card .rule-paare { --rp-b: 138px; font-size: 0.94em; } html:not(.is-beamer) .rule-card .rp { padding-inline: 9px; gap: 0 5px; } }
+
+/* ===== Build 69 · Startseite: Grammatikkarte mit Zeichen, Hörübungen als Liste; warme Fläche für Weblink und Film ===== */
+#main .next-card.is-gram { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; align-items: center; row-gap: 2px; }
+#main .next-card.is-gram > .ico { grid-row: 1 / span 3; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--blue), color-mix(in srgb, var(--ex-magenta, #a8327f) 80%, var(--blue))); color: #fff; }
+#main .next-card.is-gram > .ico svg { width: 24px; height: 24px; }
+#main .next-card.is-gram > :is(.eyebrow, b, small) { grid-column: 2; margin: 0; }
+#main .next-card.is-gram::after { content: ''; grid-column: 3; grid-row: 1 / span 3; width: 9px; height: 9px; margin-right: 6px; border: solid var(--label-3, var(--label-2)); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+#main .page > .cards-grid.rail.is-reihen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-inline: 0; padding: 0; overflow: hidden; -webkit-mask: none; mask: none; border-radius: var(--r-lg, 22px); background: var(--glass-solid); box-shadow: 0 0 0 1px var(--hairline), var(--sh-card, 0 0 #0000); grid-auto-flow: row; grid-auto-columns: auto; }
+#main .page > .cards-grid.rail.is-reihen > .lcard.is-zeile { width: auto; min-width: 0; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
+#main .page > .cards-grid.rail.is-reihen > .lcard + .lcard { border-top: 1px solid var(--hairline); }
+#main .cards-grid.rail.is-reihen > .lcard.is-zeile { grid-template-columns: 56px minmax(0, 1fr); }
+#main .cards-grid.rail.is-reihen > .lcard.is-zeile .lcard-media { width: 56px; height: 56px; border-radius: 14px; }
+.player-frame.film { background: radial-gradient(120% 140% at 100% 0%, #c8622c 0%, rgba(200, 98, 44, 0) 60%), linear-gradient(135deg, #5b34c9, #a02f78 62%, #b8482f); }
+html:not(.is-beamer) .lesson-page .player-frame.film { aspect-ratio: auto; min-height: 172px; padding: 22px 20px; }
+.film-card p, .film-kicker { opacity: 1; }
+.film-card b { text-wrap: balance; }
+html:not(.is-beamer) .lesson-page .film-card b { font-size: clamp(20px, 2.2vw, 25px); line-height: 1.2; }
+.film-ico { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+.film-ico svg { width: 24px; height: 24px; }
+.film-ico.is-film::before { content: ''; border: 8px solid transparent; border-left: 13px solid #fff; border-right: 0; margin-left: 4px; }
+html.is-beamer .film-ico { display: none; }
+#main .next-card.is-gram > .eyebrow::before { content: none; }
+html.is-beamer .gc-reihe .gc.is-set .gc-w:has(> .gc-o) { display: none; }
+.gr-ex:not(.is-done) .gr-nr { color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); }
+@media (min-width: 700px) { #main .backup-actions { grid-template-columns: repeat(2, minmax(max-content, 1fr)); } #main .backup-actions .button { white-space: nowrap; padding-inline: 14px; } }
+
+/* ===== Build 70 · Üben: Arten als Kacheln, Startknopf früher zu sehen ===== */
+@media (max-width: 700px) {
+  #main .training-layout .mode-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #main .training-layout .mode { min-height: 92px; padding: 54px 12px 12px; justify-content: flex-start; text-align: left; }
+  #main .training-layout .mode::before { left: 12px; top: 12px; margin-top: 0; width: 34px; height: 34px; }
+  #main .training-layout .mode::after { left: 20px; top: 20px; margin-top: 0; width: 18px; height: 18px; }
+  #main .training-layout .mode small { font-size: 12.5px; line-height: 1.3; }
+}
+#main .nu-card:has([data-nu='start']) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; row-gap: 2px; align-items: center; }
+#main .nu-card:has([data-nu='start']) > :not(.vb-actions) { grid-column: 1; margin: 0; }
+#main .nu-card.nu-card.vb-quiz:has([data-nu='start']) > h2 { font-size: 22px !important; line-height: 1.2; }
+#main .nu-card:has([data-nu='start']) > .muted { font-size: 14px; }
+#main .nu-card:has([data-nu='start']) > .vb-actions { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+@media (max-width: 350px) { #main .nu-card:has([data-nu='start']) { grid-template-columns: minmax(0, 1fr); } #main .nu-card:has([data-nu='start']) > .vb-actions { grid-column: 1; grid-row: auto; margin-top: 12px; } }
+/* Nummer der falschen Lücke ruhig am Zeilenende statt über der Ecke des Umschalters */
+@media screen {
+  html:not(.is-beamer) .gc-reihe > .gcz { position: relative; }
+  html:not(.is-beamer) .gc-reihe > .gcz .gap-paar { position: static; }
+  html:not(.is-beamer) .gc-reihe > .gcz .gap-n.gap-n { position: absolute; inset: 0 2px 0 auto; margin: auto 0; display: grid; place-items: center; min-width: 22px; width: auto; height: 22px; padding: 0 5px; border-radius: 8px; line-height: 1; transform: none; }
+  html:not(.is-beamer) .gc-reihe > .gcz:has(.gap-n) .gcz-t { padding-right: 28px; }
+}

@@ -520,7 +520,7 @@ function ggStart() {
   openListening(GG_ID);
 }
 const ggKarteHTML = (a, cls = 'next-card') =>
-  a ? `<button class="${cls} gg-karte is-review" data-gg-start><span class="eyebrow">${a.weiter ? `Angefangen · ${a.beantwortet} von ${a.n}` : 'Wiederholen'}</span><b>Gemischt wiederholen</b><small>${a.n} Aufgaben aus ${a.themen} Themen, die du schon geübt hast</small></button>` : '';
+  a ? `<button class="${cls} is-gram gg-karte is-review" data-gg-start><span class="ico" aria-hidden="true">${icon('grammatik')}</span><span class="eyebrow">${a.weiter ? `Angefangen · ${a.beantwortet} von ${a.n}` : 'Wiederholen'}</span><b>Gemischt wiederholen</b><small>${a.n} Aufgaben aus ${a.themen} Themen, die du schon geübt hast</small></button>` : '';
 document.addEventListener('click', e => {
   if (e.target.closest('[data-gg-start]')) ggStart();
 });

@@ -124,6 +124,43 @@ let fehler = 0;
       }
       await ctx.close();
     }],
+    ['Build 68–70: Auswahl-Liste als Umschalter, Formenreihen mit unverändertem Text, Hörübungen als Liste', async () => {
+      const { ctx, page } = await fresh(1180, 820);
+      const r = await page.evaluate(async () => {
+        const w = () => new Promise(r => setTimeout(r, 250));
+        const norm = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ''); };
+        const flach = z => norm(rich(z));
+        let reihen = 0;
+        const anders = [];
+        for (const t of grTopics()) for (const text of [t.rule, t.ruleHelp]) for (const z of ruleHoch(text || '').split('\n')) {
+          const h = rulePaare(z, 'it');
+          if (!h) continue;
+          reihen++;
+          if (norm(h) !== flach(z)) anders.push(z.slice(0, 80));
+        }
+        openListening('g-ecco1-artikel-sg-l1');
+        await w();
+        const gc = () => document.querySelector('.gc-reihe .gc');
+        const hoehe = Math.min(...[...document.querySelectorAll('.gc-reihe .gc-o')].map(b => b.getBoundingClientRect().height));
+        gc().querySelectorAll('.gc-o')[1].click();
+        await w();
+        const nachWahl = [gc().querySelectorAll('.gc-o').length, gc().querySelector('.gc-pick').textContent];
+        gc().querySelector('.gc-o').click();
+        await w();
+        const geaendert = [gc().querySelector('.gc-pick').textContent, gc().querySelector('.gc-pick').getAttribute('aria-label')];
+        nav('start');
+        await w();
+        const l = [...document.querySelectorAll('.is-reihen > .lcard')].map(e => Math.round(e.getBoundingClientRect().left));
+        return { reihen, anders, hoehe, nachWahl, geaendert, links: new Set(l).size };
+      });
+      assert.deepEqual(r.anders, []);
+      assert.ok(r.reihen >= 10, `${r.reihen} Formenreihen`);
+      assert.ok(r.hoehe >= 40, `Umschalter nur ${r.hoehe} px hoch`);
+      assert.deepEqual(r.nachWahl, [2, 'la']);
+      assert.deepEqual(r.geaendert, ['il', 'Lücke 1: il (ändern)']);
+      assert.equal(r.links, 1, 'Hörübungen stehen untereinander');
+      await ctx.close();
+    }],
     ['Neu würfeln am Handy: Auswahl links, Wort und Bedeutung bündig in einer Spalte – vor und nach dem Korrigieren', async () => {
       const { ctx, page } = await fresh(320, 700);
       await page.evaluate(() => [...document.querySelectorAll('#main button')].find(b => b.textContent.trim() === 'Klasse 9')?.click());

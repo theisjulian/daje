@@ -2314,3 +2314,14 @@ Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
 - Test: `darstellung50.e2e.cjs`, Schritt „Verben: eigenes Lernjahr vorgewählt …“.
 - **Build 67 – laufende Runde (Verben, Zahlen):** nur Kopfzeile und Aufgabe (`rundenKopf()`, `.is-runde`). „Auswahl ändern“ blendet die
   Einstellungen ein, die Runde läuft weiter (`quiz.offen`), bis etwas anderes gewählt wird.
+
+## Build 68–70 (29.12.2026): Auswahl-Listen, Merkkasten, Startseite, Hörseite
+
+- **Auswahl-Listen („il / la / lo parco“):** Zeilen, die mit der Lücke beginnen, haben einen Umschalter (`gcReihe()`, `ixChoicePick()` in
+  `uebung-ui.js`, CSS `.gc-reihe`). Alle Möglichkeiten bleiben nach der Wahl sichtbar, ändern mit einem Tipp; Wörter stehen in einer Spalte.
+  Zwei Spalten je nach Breite der Aufgabe (`.gc-rahmen`, Container-Abfrage), nicht des Fensters. Gilt nur für kurze Möglichkeiten (zusammen
+  höchstens 12 Zeichen, höchstens 4). Beamer und Druck unverändert.
+- **Merkkasten:** Reihen ab fünf Paaren „essere → sarò, …“ stehen am Bildschirm als Raster (`rulePaare()` in `views.js`). Der Text bleibt
+  gleich; ein Test vergleicht ihn für alle Themen.
+- **Start:** Grammatikkarten mit Zeichen und Pfeil, „Hörverstehen für dich“ als Liste. **Hörseite:** Weblink und Film mit warmer Fläche.
+- **Vokabelüben (Handy):** Arten als Kacheln in zwei Spalten. **Zahlen:** Startknopf neben „Zehn Aufgaben“, ohne Scrollen sichtbar.

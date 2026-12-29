@@ -192,11 +192,24 @@ const ixChoiceOpts = (opts, current) =>
   opts
     .map((o, i) => `<span class="gc-w"><button type="button" class="gc-o" data-ix-opt="${esc(o)}"${current === undefined ? '' : ` aria-pressed="${o === current}"`}>${esc(o)}</button>${i < opts.length - 1 ? '<span class="gc-sep" aria-hidden="true">/</span>' : ''}</span>`)
     .join(' ');
+/* Build 68: Zeilen, die mit der Auswahl beginnen („il / la / lo parco“), mit kurzen Möglichkeiten: alle bleiben als Umschalter
+   sichtbar, die gewählte ist markiert (.gc-pick) – ändern mit einem Tipp. */
+function gcReihe(q) {
+  const lines = String(q?.text || '').split('\n').filter(l => l.trim());
+  return q?.type === 'gap_choice' && lines.length >= 4 && lines.every(l => /^\s*\[\[[\w-]+\]\]\s*[^[\]*_]+$/.test(l)) &&
+    q.gaps.every(g => g.options.length <= 4 && g.options.join('').length <= 12);
+}
+const ixChoicePick = (q, id, val, name) => {
+  const pick = `<button type="button" class="gc-pick" data-ix-open${name ? ` aria-label="${esc(name)}: ${esc(val)} (ändern)"` : ''}>${esc(val)}</button>`;
+  if (!gcReihe(q)) return pick;
+  const g = q.gaps.find(v => v.id === id);
+  return [...g.options].sort((a, b) => a.localeCompare(b)).map(o => `<span class="gc-w">${o === val ? pick : `<button type="button" class="gc-o" data-ix-opt="${esc(o)}">${esc(o)}</button>`}</span>`).join(' ');
+};
 function ixChoiceGap(q, id, n, val, ok, checked) {
   const g = q.gaps.find(v => v.id === id);
   const opts = [...g.options].sort((a, b) => a.localeCompare(b));
   const m = checked && val ? (ok ? ' is-correct' : ' is-wrong') : checked ? ' is-wrong' : '';
-  if (val) return `<span class="gc is-set${m}" data-ix-gc="${esc(q.id)}" data-part="${esc(id)}"><button type="button" class="gc-pick" data-ix-open aria-label="Lücke ${n}: ${esc(val)} (ändern)">${esc(val)}</button></span>`;
+  if (val) return `<span class="gc is-set${m}" data-ix-gc="${esc(q.id)}" data-part="${esc(id)}">${ixChoicePick(q, id, val, 'Lücke ' + n)}</span>`;
   return `<span class="gc${m}" data-ix-gc="${esc(q.id)}" data-part="${esc(id)}" role="group" aria-label="Lücke ${n}">${ixChoiceOpts(opts)}</span>`;
 }
 function ixChoiceOpen(span, current) {
@@ -257,12 +270,12 @@ document.addEventListener('click', e => {
     const cur = Object.assign(Object.create(null), answerParts(st.answers[span.dataset.ixGc] || ''));
     cur[span.dataset.part] = opt.dataset.ixOpt;
     const had = span.contains(document.activeElement);
-    const gapName = span.getAttribute('aria-label') || span.dataset.gapName || '';
+    const gapName = span.getAttribute('aria-label') || span.dataset.gapName || (span.querySelector('.gc-pick')?.getAttribute('aria-label') || '').replace(/:.*$/, '');
     if (gapName) span.dataset.gapName = gapName;
     span.className = 'gc is-set';
     span.removeAttribute('role');
     span.removeAttribute('aria-label');
-    span.innerHTML = `<button type="button" class="gc-pick" data-ix-open${gapName ? ` aria-label="${esc(gapName)}: ${esc(opt.dataset.ixOpt)} (ändern)"` : ''}>${esc(opt.dataset.ixOpt)}</button>`;
+    span.innerHTML = ixChoicePick(ixQ(span.dataset.ixGc), span.dataset.part, opt.dataset.ixOpt, gapName);
     ixStore(span.dataset.ixGc, cur);
     // weiter zur nächsten offenen Lücke derselben Aufgabe; sonst bleibt der Fokus auf der gewählten Antwort (Tastatur)
     const nextGap = span.closest('fieldset')?.querySelector('.gc:not(.is-set) .gc-o');
